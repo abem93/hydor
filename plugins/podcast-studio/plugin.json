@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "podcast-studio",
+  "version": "1.0.0",
+  "description": "Reads the notes, pages and documents in a project's podcast/ folder as plain text, as the sources for a podcast-style conversation.",
+  "author": { "name": "Hydor Devs", "url": "https://hydor.app" },
+  "license": "AGPL-3.0-only",
+  "keywords": ["audio", "podcast", "sources"],
+  "extensions": {
+    "com.naget.agent": {
+      "title": "Podcast Studio",
+      "category": "creative",
+      "icon": "mic",
+      "requires": { "commands": [{ "name": "python3", "hint": "Python 3.9 or newer (python.org, or your system's package manager)" }] }
+    }
+  }
+}

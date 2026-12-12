@@ -91,7 +91,7 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-answers.webp" alt="The Trip planner app's answer: four days in Lisbon on a map, day by day" />
       <p><b><a href="docs/guide/10-apps.md">Answers you can use</a></b><br />
-      232 dynamic UIs (charts, maps, tables, quizzes, code you can run) and 45 ready-made apps that open their answer in a view of their own.</p>
+      232 dynamic UIs (charts, maps, tables, quizzes, code you can run) and 46 ready-made apps that open their answer in a view of their own.</p>
     </td>
   </tr>
   <tr>
@@ -182,7 +182,7 @@ You keep your plan, and you don't start from nothing.
   spreadsheet to open.
 - **"Every Monday at 8, sum up last week's sales"**: an agent of your own does it on schedule and tells you.
 - **"Remember that I'm vegetarian"**: every agent knows it from then on, in every project.
-- **"Turn my paper into a talk, a poster and a thread"**: one of 45 ready-made apps.
+- **"Turn my paper into a talk, a poster and a thread"**: one of 46 ready-made apps.
 - **"Make me an app that sums up a job offer and what to ask before signing"**: an agent builds it, with a form and a
   view for its answer, and you run it whenever you like.
 - **"Train this on a free GPU and tell me when it's done"**: the run waits for a GPU, then you get live charts and, for

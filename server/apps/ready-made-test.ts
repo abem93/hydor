@@ -322,7 +322,7 @@ test('Tiers: every ready-made app with an agent step thinks with a tier of its o
       assert.ok(t.tier && ['quick', 'standard', 'best'].includes(t.tier), `${t.id}: tier ${t.tier}`);
     } else assert.equal(t.tier, undefined, `${t.id} has no agent step: nothing for a tier to do`);
   }
-  assert.deepEqual(withAgents.sort(), ['deep-research', 'document-qa', 'explain-contract', 'figure-doctor', 'paper-to-talk', 'reproduce-paper', 'research-sprint', 'small-web-app', 'sweep-planner', 'trip-planner']);
+  assert.deepEqual(withAgents.sort(), ['deep-research', 'document-qa', 'explain-contract', 'figure-doctor', 'paper-to-talk', 'podcast-studio', 'reproduce-paper', 'research-sprint', 'small-web-app', 'sweep-planner', 'trip-planner']);
 });
 
 

@@ -216,9 +216,9 @@ test('form: a choice that allows several takes a list or lines, keeps the option
 /** The ten ready-made tasks of before the apps for everyday things (templates-more.ts), each made of several kinds of step. */
 const FIRST_TEN = ['deep-research', 'trip-planner', 'compare-products', 'document-qa', 'meeting-actions', 'cover-letter', 'lesson-plan', 'news-digest', 'explain-contract', 'small-web-app'];
 
-test('templates: forty-five tasks in steps, each checking out as a save checks it, using its needed fields, giving every answer field it needs, asking a person only when someone is there, its programs readable; five blocks, whose steps check out and use theirs', async () => {
+test('templates: forty-six tasks in steps, each checking out as a save checks it, using its needed fields, giving every answer field it needs, asking a person only when someone is there, its programs readable; five blocks, whose steps check out and use theirs', async () => {
   const tasks = TEMPLATES.filter((t) => !t.block);
-  assert.equal(tasks.length, 45);
+  assert.equal(tasks.length, 46);
   assert.deepEqual(tasks.slice(0, 10).map((t) => t.id), FIRST_TEN, 'the first ten keep their place');
   const blocks = TEMPLATES.filter((t) => t.block);
   assert.equal(blocks.length, 5);
@@ -239,7 +239,7 @@ test('templates: forty-five tasks in steps, each checking out as a save checks i
     // As a save checks it: nothing to fix; what may surprise is only a value that can be empty (a step skipped or failed, a path not taken), which the steps after it allow for.
     const checked = (await http.inject({ method: 'POST', url: '/api/apps/check', payload: { recipe: t } })).json();
     assert.deepEqual(checked.errors, [], `${t.id}: its steps check out`);
-    assert.deepEqual(checked.warnings.filter((w: string) => !/, which is empty when /.test(w)), [], `${t.id}: nothing it uses is missing`);
+    assert.deepEqual(checked.warnings.filter((w: string) => !(/, which is empty when /.test(w) || (t.requires?.plugins?.length && /^It needs the .+ plugin, which is not installed/.test(w)))), [], `${t.id}: nothing it uses is missing`);
     const steps = allSteps(t.flow!.steps);
     const used = new Set(refsIn(t.flow).map((r) => r.split(/[.[]/)[0]));
     for (const f of t.fields.filter((x) => x.required)) assert.ok(used.has(f.id), `${t.id}: ${f.id} unused`);
