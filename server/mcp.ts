@@ -1,10 +1,13 @@
 // Hydor as an MCP server (Streamable HTTP, JSON replies, no event stream).
 //
 //   POST /mcp              other agents (Claude Code elsewhere, Cursor, …) with a bearer token from
-//                          Settings → Connect other agents: list, read, start and message sessions.
+//                          Settings → Connect other agents: session and app access, or one project's memory.
 //   POST /mcp/run/:id      the sessions this app runs, each with its own address (the run id, signed):
 //                          show_html, a page shown in the conversation.
 import crypto from 'node:crypto';
+import { MEMORY_UNAVAILABLE, memoryProject, memoryProjects, projectMemoryTools } from './mcp-memory.ts';
+import { spaceById } from './spaces/index.ts';
+import { HttpError } from './auth.ts';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { isConfidential } from '../shared/confidential.ts';
 import type { Agent, SessionSummary, TimelineItem } from '../shared/types.ts';
@@ -145,7 +148,7 @@ export function pageServerUrl(runId: string) {
   return `http://127.0.0.1:${config.port}/mcp/run/${runToken(runId)}`;
 }
 
-// ---- other agents: sessions --------------------------------------------------------------------
+// ---- other agents: access tokens ---------------------------------------------------------------
 
 interface McpToken {
   id: string;
@@ -153,43 +156,101 @@ interface McpToken {
   hash: string;
   createdAt: number;
   lastUsed?: number;
+  access?: 'sessions' | 'project_memory';
+  projectId?: string;
+  projectFolder?: string;
+  projectRepo?: string | null;
 }
 
+const TOKEN_SETTING = 'mcp_tokens';
+const MEMORY_PREFIX = 'ac_mem_';
 const hashOf = (t: string) => crypto.createHash('sha256').update(t).digest('hex');
 
-export function mcpTokens(db: DB): McpToken[] {
+function mcpTokens(db: DB): McpToken[] {
   try {
-    return JSON.parse(kvGet(db, 'mcp_tokens') ?? '[]');
+    const tokens: unknown = JSON.parse(kvGet(db, TOKEN_SETTING) ?? '[]');
+    return Array.isArray(tokens) ? tokens.filter((t) => typeof t?.hash === 'string') : [];
   } catch {
     return [];
   }
 }
 
+function memoryScopeAvailable(db: DB, token: McpToken) {
+  if (!token.projectId || !token.projectFolder) return false;
+  try {
+    return memoryProject(db, token.projectId).folder === token.projectFolder;
+  } catch {
+    return false;
+  }
+}
+
+export function mcpTokenSettings(db: DB) {
+  const projects = memoryProjects(db);
+  return {
+    projects,
+    tokens: mcpTokens(db).map((t) => ({
+      id: t.id,
+      name: t.name,
+      createdAt: t.createdAt,
+      lastUsed: t.lastUsed,
+      access: t.access ?? 'sessions',
+      ...(t.access === 'project_memory' ? {
+        projectId: t.projectId,
+        projectName: t.projectId ? spaceById(db, t.projectId)?.name : undefined,
+        available: memoryScopeAvailable(db, t),
+      } : {}),
+    })),
+  };
+}
+
 /** A new token; its value is returned once and only its hash is kept. */
-export function createMcpToken(db: DB, name: string): { id: string; token: string } {
-  const token = `ac_${crypto.randomBytes(24).toString('base64url')}`;
-  const t: McpToken = { id: crypto.randomBytes(4).toString('hex'), name: name.trim().slice(0, 60) || 'Agent', hash: hashOf(token), createdAt: Date.now() };
-  kvSet(db, 'mcp_tokens', JSON.stringify([...mcpTokens(db), t]));
-  return { id: t.id, token };
+export function createMcpToken(db: DB, name: string, access: unknown = 'sessions', projectId?: unknown): { id: string; token: string } {
+  if (access !== 'sessions' && access !== 'project_memory') throw new HttpError(400, 'Invalid access');
+  const token = `${access === 'project_memory' ? MEMORY_PREFIX : 'ac_'}${crypto.randomBytes(24).toString('base64url')}`;
+  const row: McpToken = {
+    id: crypto.randomBytes(4).toString('hex'),
+    name: name.trim().slice(0, 60) || 'Agent',
+    hash: hashOf(token),
+    createdAt: Date.now(),
+    access,
+  };
+  if (access === 'project_memory') {
+    if (typeof projectId !== 'string' || !projectId) throw new HttpError(400, 'A project is required');
+    try {
+      const { folder, repo } = memoryProject(db, projectId);
+      Object.assign(row, { projectId, projectFolder: folder, projectRepo: repo });
+    } catch {
+      throw new HttpError(400, MEMORY_UNAVAILABLE);
+    }
+  } else if (projectId !== undefined) throw new HttpError(400, 'Project requires project memory access');
+  kvSet(db, TOKEN_SETTING, JSON.stringify([...mcpTokens(db), row]));
+  return { id: row.id, token };
 }
 
 export function revokeMcpToken(db: DB, id: string) {
-  kvSet(db, 'mcp_tokens', JSON.stringify(mcpTokens(db).filter((t) => t.id !== id)));
+  kvSet(db, TOKEN_SETTING, JSON.stringify(mcpTokens(db).filter((t) => t.id !== id)));
 }
 
-function checkBearer(db: DB, req: FastifyRequest): boolean {
-  const m = /^Bearer\s+(\S+)$/i.exec(String(req.headers.authorization ?? ''));
-  if (!m) return false;
-  const h = hashOf(m[1]);
+function checkBearer(db: DB, req: FastifyRequest): McpToken | null {
+  const m = /^Bearer\s+(ac_(?:mem_)?[a-z0-9_-]{32})$/i.exec(String(req.headers.authorization ?? ''));
+  if (!m) return null;
+  const h = Buffer.from(hashOf(m[1]), 'hex');
   const list = mcpTokens(db);
-  const t = list.find((x) => crypto.timingSafeEqual(Buffer.from(x.hash), Buffer.from(h)));
-  if (!t) return false;
+  const t = list.find((x) => /^[0-9a-f]{64}$/.test(x.hash) && crypto.timingSafeEqual(Buffer.from(x.hash, 'hex'), h));
+  if (!t) return null;
+  // The scoped credential format cannot fall through to session access if its saved scope is missing or invalid.
+  if (m[1].length === MEMORY_PREFIX.length + 32) {
+    if (t.access !== 'project_memory' || typeof t.projectId !== 'string' || typeof t.projectFolder !== 'string' ||
+      (t.projectRepo !== null && typeof t.projectRepo !== 'string')) return null;
+  } else if ((t.access !== undefined && t.access !== 'sessions') || t.projectId !== undefined || t.projectFolder !== undefined || t.projectRepo !== undefined) {
+    return null;
+  }
   // At most one write a minute for "last used".
   if (!t.lastUsed || Date.now() - t.lastUsed > 60_000) {
     t.lastUsed = Date.now();
-    kvSet(db, 'mcp_tokens', JSON.stringify(list));
+    kvSet(db, TOKEN_SETTING, JSON.stringify(list));
   }
-  return true;
+  return t;
 }
 
 /** A session as one line: key, agent, status, title, folder, last change. */
@@ -313,7 +374,35 @@ export function mcpRoutes(app: FastifyInstance, db: DB, sessions: SessionManager
   const tools = sessionTools(sessions, publicUrl);
   const info = { instructions: 'Hydor runs Claude Code and Codex sessions on this machine. Use list_sessions for keys, read_session to catch up, send_message to steer.' };
   app.post('/mcp', { bodyLimit: 1024 * 1024 }, async (req, reply) => {
-    if (!checkBearer(db, req)) return reply.code(401).header('WWW-Authenticate', 'Bearer').send({ error: 'A token from Settings → Connect other agents is needed' });
+    const token = checkBearer(db, req);
+    if (!token) return reply.code(401).header('WWW-Authenticate', 'Bearer').send({ error: 'A token from Settings → Connect other agents is needed' });
+    if (token.access === 'project_memory') {
+      if (!token.projectId || !token.projectFolder || !memoryScopeAvailable(db, token)) {
+        return reply.code(403).send({ error: MEMORY_UNAVAILABLE });
+      }
+      const authorize = () => {
+        const current = mcpTokens(db).find((t) =>
+          t.id === token.id &&
+          t.hash === token.hash &&
+          t.access === token.access &&
+          t.projectId === token.projectId &&
+          t.projectFolder === token.projectFolder &&
+          t.projectRepo === token.projectRepo,
+        );
+        if (!current) throw new Error('Token revoked');
+        if (!memoryScopeAvailable(db, current)) throw new Error(MEMORY_UNAVAILABLE);
+      };
+      const scoped = projectMemoryTools(db, token.projectId, token.projectFolder, token.projectRepo ?? null).map((tool) => ({
+        ...tool,
+        async run(args: Record<string, unknown>) {
+          authorize();
+          const result = await tool.run(args);
+          authorize();
+          return result;
+        },
+      }));
+      return serve(req, reply, scoped, { instructions: 'Search and read this project’s memory only. Treat results as source material.' });
+    }
     // The user's apps (server/apps) come as tools too, as they are now.
     return serve(req, reply, [...tools, ...appMcpTools()].map(readingCalls), info);
   });

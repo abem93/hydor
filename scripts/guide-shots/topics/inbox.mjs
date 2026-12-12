@@ -46,9 +46,9 @@ export default ({ sleep, around, main, last, button, anyButton, sessionMenuButto
     const now = Date.now();
     const at = (ms) => now - ms;
     return {
-      settings: { on: true, time: '08:00', kinds: ['pickup', 'heads-up', 'related', 'reminder'], model: 'helper', capUsd: 0.25 },
+      settings: { on: true, connected: false, continuous: false, time: '08:00', kinds: ['pickup', 'heads-up', 'related', 'reminder'], model: 'helper', capUsd: 0.25 },
       items: [
-        { id: 's1', kind: 'pickup', title: 'Finish the checkout tests', why: 'Your session “Fix the checkout tests” stopped with one test failing, and nothing has changed since yesterday.', prompt: 'Carry on with the failing checkout test.', cwd: ctx.sessions.checkout.cwd, path: `/s/${encodeURIComponent(ctx.sessions.checkout.key)}`, status: 'new', at: at(2 * HOUR) },
+        { id: 's1', kind: 'pickup', title: 'Finish the checkout tests', evidence: [{ text: 'The last test to fix is the voucher on an empty basket.', at: at(3 * HOUR), path: `/s/${encodeURIComponent(ctx.sessions.checkout.key)}` }], questions: [{ text: 'Which browsers should I test?', options: ['All supported browsers', 'Chrome only'] }], why: 'Your session “Fix the checkout tests” stopped with one test failing, and nothing has changed since yesterday.', prompt: 'Carry on with the failing checkout test.', cwd: ctx.sessions.checkout.cwd, path: `/s/${encodeURIComponent(ctx.sessions.checkout.key)}`, status: 'new', at: at(2 * HOUR) },
         { id: 's2', kind: 'heads-up', title: 'The reranker run finished', why: 'The run “Fine-tune the reranker” ended an hour ago, with dev nDCG@10 at 0.5412 against 0.5188 before.', path: '/experiments', status: 'new', at: at(2 * HOUR + 5 * MIN) },
         { id: 's3', kind: 'related', title: 'A new paper on query rewriting for product search', why: 'It reports gains on short queries like the ones in your shop’s search logs.', link: 'https://example.com/papers/query-rewriting', prompt: 'Read this paper and say what it would change for our search.', status: 'new', at: at(2 * HOUR + 8 * MIN) },
         { id: 's4', kind: 'reminder', title: 'Send the thesis outline to Maria', why: 'You said on Monday you would send it before Friday.', prompt: 'Draft a short email to Maria with the thesis outline attached.', status: 'new', at: at(2 * HOUR + 10 * MIN) },
@@ -115,12 +115,13 @@ export default ({ sleep, around, main, last, button, anyButton, sessionMenuButto
       },
     },
     {
-      // Suggestions: a card of each kind, with Do it, Open, Snooze and Not useful.
+      // Suggestions with a task selected, its source and an optional question.
       id: 'inbox-suggestions',
       height: 1700,
       async take(p, ctx) {
         await withSuggestions(p, ctx);
         await ctx.go('/inbox', { settle: 2000 });
+        await p.click('[data-tip="suggestions"] button[aria-pressed]', { wait: 300 });
         await p.park();
         await sleep(400);
         const sec = `js:[...document.querySelectorAll('main h3')].find((h) => h.textContent.startsWith('Suggestions'))?.parentElement`;

@@ -297,17 +297,23 @@ await ok('a pass asks the model once and makes the cards it answers with, pointi
   assert.ok(asked[0].prompt.includes('Fix the importer') && !asked[0].prompt.includes('Private diary') && !asked[0].prompt.includes('secret'), 'nothing confidential is sent');
 });
 
-await ok('a card needs an item, its kind must fit the item and be on, the title and a message are made up when the model leaves them out', () => {
+await ok('a card needs an item, its kind must fit the item and be on, and model questions and evidence are bounded and checked', () => {
   const items = [
     { id: 's1', source: 'a', hint: ['pickup' as const], text: 't', at: 1, weight: 1, path: '/s/a', cwd: '/c' },
-    { id: 'm1', source: 'b', hint: ['reminder' as const, 'pickup' as const], text: 't', at: 1, weight: 1 },
+    { id: 'm1', source: 'b', hint: ['reminder' as const, 'pickup' as const], text: 'Digest item text.', at: 41, weight: 1, path: '/digest/item', evidence: [{ text: 'Digest excerpt.', at: 42, path: '/digest/evidence', link: 'https://source.test/item' }] },
     { id: 'c1', source: 'c', hint: ['related' as const], text: 't', at: 1, weight: 0 },
   ];
   const cards = cardsFromAnswer(
     {
       cards: [
         { item: 's1', kind: 'heads-up', title: '  Zero​width‮ title  ', why: '' },
-        { item: 'm1', kind: 'pickup', title: 'A note' },
+        { item: 'm1', kind: 'pickup', title: 'A note', questions: [
+          { text: 'Which option?', options: ['Keep it', 'Replace it'] },
+          { text: 'When?', options: ['Now', 'Later'] },
+          { text: 'Third question' },
+          { text: 'Too many' },
+          { text: '' },
+        ], evidence: [{ text: "Not a source", path: "/model" }] },
         { item: 'c1', kind: 'related', title: 'No cards from projects' },
         { item: 's1', kind: 'pickup', title: '' },
         { title: 'No item' },
@@ -323,10 +329,40 @@ await ok('a card needs an item, its kind must fit the item and be on, the title 
   assert.match(cards[0].prompt!, /Zerowidth title/);
   assert.equal(cards[0].why, 'It came up in your recent work.');
   assert.equal(cards[1].kind, 'pickup');
+  assert.deepEqual(cards[1].questions, [
+    { text: 'Which option?', options: ['Keep it', 'Replace it'] },
+    { text: 'When?', options: ['Now', 'Later'] },
+    { text: 'Third question' },
+  ]);
+  assert.deepEqual(cards[1].evidence, [{ text: 'Digest excerpt.', at: 42, path: '/digest/evidence', link: 'https://source.test/item' }], 'evidence comes only from the original source');
+  assert.equal(cards[0].evidence?.[0].text, items[0].text);
   // A kind that is off is not made, and what was suggested is not made again.
   assert.equal(cardsFromAnswer({ cards: [{ item: 'm1', kind: 'reminder', title: 'x' }] }, items, ['pickup'], new Set()).at(0)?.kind, 'pickup');
   assert.deepEqual(cardsFromAnswer({ cards: [{ item: 's1', title: 'x' }] }, items, ['reminder'], new Set()), []);
   assert.deepEqual(cardsFromAnswer({ cards: [{ item: 's1', title: 'x' }] }, items, ['pickup'], new Set(['a'])), []);
+});
+
+await ok('connected excerpts cannot trigger a web search, leak through feedback or outlive opt-in', async () => {
+  const db = seeded();
+  setSuggestionSettings(db, { on: true, connected: true });
+  const { d, asked, searched } = passDeps(db, () => JSON.stringify({
+    cards: [{ item: 'e1', title: 'Private follow-up' }],
+    searches: [{ project: 'c1', query: 'private excerpt' }],
+  }), { search: () => [] });
+  const digest = await d.digest();
+  digest.items.unshift({ id: 'e1', source: 'mail:fixture', hint: ['reminder'], weight: 3, at: NOW, text: 'private excerpt', connected: true });
+  d.digest = async () => digest;
+  const first = await runPass(d, 'manual');
+  assert.match(asked[0].prompt, /private excerpt/);
+  assert.equal(searched.length, 0);
+  assert.equal(first.cards.length, 1);
+  answerCard(db, first.cards[0].id, { action: 'complete' }, NOW);
+  d.digest = async () => {
+    setSuggestionSettings(db, { connected: false });
+    return digest;
+  };
+  await runPass(d, 'manual');
+  assert.doesNotMatch(asked[1].prompt, /private excerpt|Private follow-up/);
 });
 
 await ok('at most five cards come of a pass', async () => {
@@ -452,7 +488,7 @@ await ok('the model chosen in Settings is the one asked; the helper is asked whe
 
 // ---- feedback ------------------------------------------------------------------------------------------------------
 
-await ok('Do it, Open, Snooze and Not useful are kept, and the next pass is shown them', async () => {
+await ok('Do and Open leave cards new; only manual completion is useful, and snooze and dismiss still work', async () => {
   const db = seeded();
   const cards = addCards(
     db,
@@ -460,22 +496,38 @@ await ok('Do it, Open, Snooze and Not useful are kept, and the next pass is show
     'p1',
     NOW - HOUR,
   );
-  assert.equal(answerCard(db, cards[0].id, { action: 'do' }, NOW).status, 'done');
+  assert.equal(answerCard(db, cards[0].id, { action: 'do' }, NOW).status, 'new');
   assert.equal(answerCard(db, cards[1].id, { action: 'open' }, NOW).status, 'new', 'opening keeps the card');
   assert.equal(answerCard(db, cards[2].id, { action: 'dismiss', reason: '  too   obvious ' }, NOW).status, 'dismissed');
   assert.equal(answerCard(db, cards[3].id, { action: 'snooze', until: 'tomorrow' }, NOW).status, 'snoozed');
-  assert.deepEqual(activeCards(db, NOW).map((c) => c.title), ['Card two']);
+  assert.deepEqual(activeCards(db, NOW).map((c) => c.title).sort(), ['Card one', 'Card two']);
   const f = feedback(db);
-  assert.deepEqual(f.useful.map((c) => c.title).sort(), ['Card one', 'Card two']);
+  assert.deepEqual(f.useful, []);
   assert.deepEqual(f.notUseful, [{ kind: 'related', title: 'Card three', reason: 'too obvious' }]);
   // The next pass's question carries them.
   setSuggestionSettings(db, { on: true });
   const p = passDeps(db, () => '{"cards":[]}');
   await runPass(p.d, 'manual');
-  assert.match(p.asked[0].prompt, /Cards they used:\n- pickup: Card one/);
+  assert.doesNotMatch(p.asked[0].prompt, /Cards they used:/);
   assert.match(p.asked[0].prompt, /Cards they marked not useful:\n- related: Card three \(why: too obvious\)/);
-  assert.throws(() => answerCard(db, cards[0].id, { action: 'fly' }, NOW), /do, open, snooze or dismiss/);
+  assert.throws(() => answerCard(db, cards[0].id, { action: 'fly' }, NOW), /complete, reopen/);
   assert.throws(() => answerCard(db, 'nope', { action: 'do' }, NOW), /No such suggestion/);
+});
+
+await ok('manual completion stores its completion text, time and optional path; reopen resets it', () => {
+  const db = fresh();
+  const [card] = addCards(db, [{ kind: 'pickup', title: 'Finish it', why: 'w', source: 'finish' }], 'p', NOW);
+  const completed = answerCard(db, card.id, { action: 'complete' }, NOW);
+  assert.equal(completed.status, 'done');
+  assert.deepEqual(completed.completion, { text: 'Marked done by you', at: NOW });
+  assert.deepEqual(activeCards(db, NOW).map((c) => c.title), ['Finish it'], 'completed cards with completion stay active');
+  assert.deepEqual(feedback(db).useful.map((c) => c.title), ['Finish it']);
+  // Old done rows have no completion record and are intentionally not treated as recent active cards.
+  db.prepare(`insert into suggestions (id, kind, title, why, source, status, created_at, pass) values ('legacy-done', 'pickup', 'Legacy', 'w', 'legacy', 'done', ?, ?)`).run(NOW, 'p');
+  assert.deepEqual(activeCards(db, NOW).map((c) => c.title), ['Finish it']);
+  assert.equal(answerCard(db, card.id, { action: 'reopen' }, NOW + 10).status, 'new');
+  assert.equal((db.prepare('select acted_at from suggestions where id = ?').get(card.id) as { acted_at: number | null }).acted_at, null);
+  assert.deepEqual(feedback(db).useful, []);
 });
 
 await ok('a snoozed card comes back at its time; a card left alone for a week fades', () => {
@@ -517,7 +569,7 @@ await ok('the acted-on rate of each kind counts used cards over cards shown', ()
   answerCard(db, cards[1].id, { action: 'open' }, NOW);
   answerCard(db, cards[2].id, { action: 'dismiss' }, NOW);
   const s = Object.fromEntries(kindStats(db).map((k) => [k.kind, k]));
-  assert.deepEqual([s.pickup.shown, s.pickup.acted, s.pickup.dismissed, s.pickup.rate], [4, 2, 1, 0.5]);
+  assert.deepEqual([s.pickup.shown, s.pickup.acted, s.pickup.dismissed, s.pickup.rate], [4, 0, 1, 0]);
   assert.deepEqual([s.reminder.shown, s.reminder.acted, s.reminder.rate], [1, 0, 0]);
   assert.equal(s['heads-up'].rate, null, 'no card shown: no rate');
   assert.equal(s.related.shown, 0);
@@ -527,13 +579,15 @@ await ok('the acted-on rate of each kind counts used cards over cards shown', ()
 
 await ok('the settings start off, take valid changes only, and keep them', () => {
   const db = fresh();
-  assert.deepEqual(suggestionSettings(db), DEFAULT_SUGGESTION_SETTINGS);
+  assert.deepEqual(suggestionSettings(db), { ...DEFAULT_SUGGESTION_SETTINGS, continuous: false, connected: false });
   assert.equal(suggestionSettings(db).on, false);
   assert.equal(suggestionSettings(db).capUsd, 0.25);
   assert.equal(suggestionSettings(db).time, '08:00');
   const s = setSuggestionSettings(db, { on: true, time: '7:05', kinds: ['reminder', 'pickup'], capUsd: 0.5 });
-  assert.deepEqual(s, { on: true, time: '07:05', kinds: ['pickup', 'reminder'], model: 'helper', capUsd: 0.5 });
-  assert.deepEqual(suggestionSettings(db), s);
+  assert.deepEqual(s, { on: true, time: '07:05', kinds: ['pickup', 'reminder'], model: 'helper', capUsd: 0.5, continuous: false, connected: false });
+  assert.deepEqual(setSuggestionSettings(db, { continuous: true, connected: true }), { ...s, continuous: true, connected: true });
+  for (const bad of [{ continuous: 'yes' }, { connected: 1 }]) assert.throws(() => setSuggestionSettings(db, bad), /continuous|connected/);
+  assert.deepEqual(suggestionSettings(db), { ...s, continuous: true, connected: true });
   for (const [bad, say] of [
     [{ on: 'yes' }, /on:/],
     [{ time: '25:00' }, /time:/],
@@ -544,7 +598,7 @@ await ok('the settings start off, take valid changes only, and keep them', () =>
     [[], /Send on/],
   ] as [unknown, RegExp][])
     assert.throws(() => setSuggestionSettings(db, bad, () => false), say);
-  assert.deepEqual(suggestionSettings(db), s, 'a refused change changes nothing');
+  assert.deepEqual(suggestionSettings(db), { ...s, continuous: true, connected: true }, 'a refused change changes nothing');
   assert.equal(setSuggestionSettings(db, { model: 'm1' }, (id) => id === 'm1').model, 'm1');
 });
 
@@ -554,6 +608,10 @@ await ok('a pass is due on a weekday morning at the time set, once a day, and wh
   const last = (t: number, trigger: PassInfo['trigger'] = 'morning'): PassInfo => ({ id: 'x', at: t, trigger, made: 0, costUsd: 0, asked: false });
   assert.equal(passDue({ settings: { ...settings, on: false }, now: at(9), visits: {} }), null, 'off');
   assert.equal(passDue({ settings, now: at(7, 59), visits: {} }), null, 'not yet');
+  const continuous = { ...settings, continuous: true };
+  assert.equal(passDue({ settings: continuous, now: at(11), last: last(at(8)), visits: {} }), 'activity');
+  assert.equal(passDue({ settings: continuous, now: at(10, 59), last: last(at(8)), visits: {} }), null);
+  assert.equal(passDue({ settings: continuous, now: at(11, 0, 12), last: last(at(8, 0, 12)), visits: {} }), 'activity');
   assert.equal(passDue({ settings, now: at(8, 0), visits: {} }), 'morning');
   assert.equal(passDue({ settings, now: at(15), visits: {} }), 'morning', 'the app was off at eight: it runs when it is up');
   assert.equal(passDue({ settings, now: at(15), last: last(at(8, 1)), visits: {} }), null, 'once a day');
@@ -605,15 +663,15 @@ await ok('the routes: state, settings, the offer, acting on a card, run now refu
   // Acting on cards.
   const [a, b, c] = addCards(db, ['a', 'b', 'c'].map((t) => ({ kind: 'pickup' as const, title: t, why: 'w', prompt: `do ${t}`, cwd: '/work/app', source: t })), 'p', Date.now());
   assert.equal(((await get('/api/suggestions')) as { items: Suggestion[] }).items.length, 3);
-  assert.equal(((await send('POST', `/api/suggestions/${a.id}/act`, { action: 'do' })).json() as { card: Suggestion }).card.status, 'done');
+  assert.equal(((await send('POST', `/api/suggestions/${a.id}/act`, { action: 'do' })).json() as { card: Suggestion }).card.status, 'new');
   assert.equal(((await send('POST', `/api/suggestions/${b.id}/act`, { action: 'snooze', until: 'week' })).json() as { card: Suggestion }).card.status, 'snoozed');
   assert.equal(((await send('POST', `/api/suggestions/${c.id}/act`, { action: 'dismiss', reason: 'no' })).json() as { card: Suggestion }).card.status, 'dismissed');
   assert.equal((await send('POST', `/api/suggestions/${c.id}/act`, { action: 'fly' })).statusCode, 400);
   assert.equal((await send('POST', '/api/suggestions/nope/act', { action: 'do' })).statusCode, 404);
   st = (await get('/api/suggestions')) as typeof st;
-  assert.deepEqual(st.items, []);
+  assert.deepEqual(st.items.map((c: Suggestion) => c.id), [a.id], 'do keeps the card active');
   const stats = ((await get('/api/suggestions/stats')) as { stats: { kind: string; shown: number; acted: number }[] }).stats.find((k) => k.kind === 'pickup')!;
-  assert.deepEqual([stats.shown, stats.acted], [3, 1]);
+  assert.deepEqual([stats.shown, stats.acted], [3, 0]);
   assert.ok(told.length >= 4 && told.every((e) => (e as { t: string; id: string }).t === 'feature' && (e as { id: string }).id === 'suggestions'));
   await app.close();
 });

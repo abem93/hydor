@@ -8,7 +8,7 @@ O Hydor funciona em qualquer navegador: no seu celular, em outro computador e em
 - trabalhar com outras máquinas em um só app;
 - executar uma sessão em uma máquina própria na nuvem;
 - compartilhar uma sessão com um link somente leitura;
-- permitir que agentes de outros lugares iniciem e conduzam sessões aqui;
+- permitir que agentes em outros lugares trabalhem em sessões ou leiam a memória de um projeto;
 - adicionar as contas do GitHub ou do Gitea com as quais os pull requests são abertos.
 
 ![O app em um celular: uma sessão que precisa de você](images/devices.webp)
@@ -520,12 +520,12 @@ A pessoa não vê a saída dos comandos, o raciocínio do agente, as imagens que
 
 ## Conectar outros agentes a este app
 
-Agentes que rodam em outro lugar (o Claude Code no seu notebook, o Codex, o Cursor ou qualquer cliente que fale MCP, o protocolo que os agentes usam para chamar ferramentas) podem listar, ler, iniciar e conduzir sessões nesta máquina por meio do servidor MCP do próprio app. Cada um precisa de um token, criado em [Configurações → App → Conectar outros agentes](/settings?s=connect). Um agente com um token pode iniciar e conduzir sessões aqui, como você faz.
+Agentes que rodam em outro lugar (o Claude Code no seu notebook, o Codex, o Cursor ou qualquer cliente que fale MCP, o protocolo que os agentes usam para chamar ferramentas) podem listar, ler, iniciar e conduzir sessões nesta máquina por meio do servidor MCP do próprio app. Cada um precisa de um token, criado em [Configurações → App → Conectar outros agentes](/settings?s=connect). Você escolhe o que cada token permite.
 
 ![O token que você copia ao criar um em Conectar outros agentes: o token e o que colar no Claude Code, no Codex ou em outro cliente](images/devices-connect.webp)
 
 1. Clique em [**Novo token**](/settings?s=connect&find=New%20token), ao lado do título do grupo **Tokens**.
-2. Em **Dê um nome conforme o destino**, digite algo como “Claude Code no meu notebook” e clique em **Criar token**.
+2. Em **Dê um nome conforme o destino**, digite um nome e escolha **Acesso**. Para **Memória de um projeto (somente leitura)**, escolha também o projeto. Clique em **Criar token**.
 3. Copie agora o que você precisa (ele não é exibido de novo):
    - **Token**, o próprio token.
    - **Claude Code**: um comando que adiciona o servidor, `claude mcp add --transport http hydor <address>/mcp --header "Authorization: Bearer <token>"`.
@@ -538,7 +538,9 @@ A lista **Tokens** mostra o nome de cada token, quando foi criado e quando foi u
 
 ### O que eles podem fazer
 
-A linha [**O que eles podem fazer**](/settings?s=connect&find=What%20they%20can%20do), abaixo dos tokens, tem um (i) que lista as ferramentas que um agente com token recebe:
+Com **Memória de um projeto (somente leitura)**, um agente pode usar `search_project_memory` e `read_project_memory` nas notas, no wiki e nos documentos do projeto. Ele não pode iniciar nem ler sessões, executar apps ou alterar a memória. Conceda esse acesso somente a um agente em que você confie para receber esses trechos.
+
+Com **Sessões e apps**, o agente pode iniciar e conduzir sessões como você. A linha [**O que eles podem fazer**](/settings?s=connect&find=What%20they%20can%20do), abaixo dos tokens, tem um (i) que lista as ferramentas que um agente com token recebe:
 
 - **list_sessions** e **read_session**: encontrar uma sessão e se atualizar sobre ela (suas mensagens e seus passos, pelo nome).
 - **start_session**: uma nova sessão do Claude Code ou do Codex com uma primeira mensagem, em qualquer pasta, opcionalmente em um worktree próprio. Ela responde com um link que você pode abrir.
@@ -589,7 +591,7 @@ Como os pull requests são abertos e acompanhados: [Abrir um pull request a part
 - “Quais máquinas na nuvem estão rodando, e quanto custaram até agora?”
 - “Traga de volta as alterações da minha máquina na nuvem e remova-a.”
 - “Remova as máquinas na nuvem após 15 minutos de inatividade em vez de 30.”
-- “Liste os tokens que outros agentes usam para acessar este app e revogue o chamado notebook antigo.”
+- “Quais tokens permitem que outros agentes leiam somente a memória de um projeto?”
 - “Adicione minha conta do GitHub usando o login da CLI do GitHub.”
 - “Envie aos meus chats do Telegram, do Discord e do Slack os avisos de todas as sessões, não só das que eles iniciaram.”
 - “Quais chats estão vinculados a este app, em cada app de chat?”

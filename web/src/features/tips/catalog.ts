@@ -15,7 +15,7 @@ export const TIP_TEXT: Record<TipId, { title: string; body: string }> = {
   },
   suggestions: {
     title: 'Suggestions',
-    body: 'A few cards a day on what you may want to do next, worked out from your own work. Do it hands one to an agent, and Not useful shows fewer like it.',
+    body: 'Review the source, answer questions and delegate. Follow the task here until you or a check confirms it is done.',
   },
   'session-menu': {
     title: 'More for this session',

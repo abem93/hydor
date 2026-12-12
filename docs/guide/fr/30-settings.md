@@ -107,9 +107,9 @@ Inutile de savoir où se trouve une option : tapez ce que vous voulez dans le c
 
 ### Connecter d’autres agents
 
-[Paramètres → Connecter d’autres agents](/settings?s=connect) : laissez des agents extérieurs démarrer et piloter des sessions ici, via le serveur MCP de cette app. Pour en savoir plus : [Téléphones, autres machines et partage](/guide/devices).
+[Paramètres → Connecter d’autres agents](/settings?s=connect) : donner aux agents externes l’accès aux sessions ou à la mémoire d’un projet en lecture seule via MCP. Pour en savoir plus : [Téléphones, autres machines et partage](/guide/devices).
 
-- [**Nouveau jeton**](/settings?s=connect&find=New%20token) : Un jeton pour qu’un agent situé ailleurs démarre et pilote des sessions ici.
+- [**Nouveau jeton**](/settings?s=connect&find=New%20token) : Choisissez pour chaque jeton l’accès aux sessions ou l’accès en lecture seule à la mémoire d’un projet.
 - [**Ce qu’ils peuvent faire**](/settings?s=connect&find=What%20they%20can%20do) : Les outils que reçoit un agent avec un jeton.
 
 ### Machines
@@ -426,6 +426,8 @@ Inutile de savoir où se trouve une option : tapez ce que vous voulez dans le c
 
 - [**Suggestions**](/settings?s=inbox&find=Suggestions) : Quelques cartes par jour dans la Boîte de réception : ce qu’il faut reprendre, ce qui a changé, ce qui est nouveau et concerne votre travail, et ce que vous avez dit que vous feriez.
 - [**Passe du matin**](/settings?s=inbox&find=Morning%20pass) : L’heure à laquelle la passe des jours de semaine parcourt votre travail ; elle s’exécute aussi à votre retour après plus d’un jour d’absence.
+- [**Rechercher une nouvelle activité**](/settings?s=inbox&find=Check%20for%20new%20activity) : Rechercher les nouveaux engagements et changements toutes les trois heures, y compris le week-end. Chaque passe a son propre plafond de coût.
+- [**E-mails, calendrier et comptes rendus de réunion**](/settings?s=inbox&find=Mail%2C%20calendar%20and%20meeting%20notes) : Inclure dans les rappels des extraits récents de ces sources. Le modèle de suggestion peut les recevoir.
 - [**Modèle de suggestion**](/settings?s=inbox&find=Suggestion%20model) : Le modèle qui écrit les cartes : le modèle d’appoint, ou l’un des modèles de Custom.
 - [**Coût maximal d’une passe**](/settings?s=inbox&find=Most%20a%20pass%20may%20cost) : Le maximum qu’une passe peut coûter ; elle réduit ce qu’elle envoie pour rester en dessous.
 - [**Exécuter maintenant**](/settings?s=inbox&find=Run%20now) : Parcourt votre travail récent et crée les cartes maintenant.
@@ -433,7 +435,7 @@ Inutile de savoir où se trouve une option : tapez ce que vous voulez dans le c
 - [**Suggestions d’alerte**](/settings?s=inbox&find=Heads-up%20suggestions) : Des cartes sur un changement concernant un travail en cours.
 - [**Suggestions liées**](/settings?s=inbox&find=Related%20suggestions) : Des cartes sur une nouveauté du web qui concerne un projet, trouvée avec la recherche de l’app.
 - [**Suggestions de rappel**](/settings?s=inbox&find=Reminder%20suggestions) : Des cartes sur ce que vous avez dit que vous feriez, et sur les projets datés dans vos notes de mémoire.
-- [**Suivies d’effet**](/settings?s=inbox&find=Acted%20on) : Combien de fois vous avez utilisé une carte, par type : Le faire ou Ouvrir sur l’ensemble des cartes affichées ; la prochaine passe en tient compte.
+- [**Suivies d’effet**](/settings?s=inbox&find=Acted%20on) : La fréquence à laquelle vous avez terminé une tâche parmi toutes les suggestions de ce type. La prochaine passe apprend des tâches terminées et de celles que vous marquez comme inutiles.
 
 ### Vos agents
 

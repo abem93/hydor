@@ -16,6 +16,7 @@ import { isSubscription } from '../shared/types.ts';
 import type { SessionExtra } from '../shared/features.ts';
 import { AuthManager, clientAddress, HttpError, SESSION_COOKIE } from './auth.ts';
 import { isInternal } from './internal.ts';
+import { delegate } from './suggestions/tracking.ts';
 import { config, ensureDirs, paths } from './config.ts';
 import { kvGet, kvSet, openDb } from './db.ts';
 import { agentBaseEnv } from './env.ts';
@@ -53,7 +54,7 @@ import { accessOk, accessTokenOf, accessTokens, bearerOf, createAccessToken, mac
 import { MachineClients } from './machine-clients.ts';
 import { useTransferClients, useTransferMachines } from './spaces/transfer/endpoints.ts';
 import { briefOf, newsOf } from './machine-news.ts';
-import { createMcpToken, mcpRoutes, mcpTokens, OFFLINE_PAGE_CSP, PAGE_CSP, PAGE_FRAME_HTML, revokeMcpToken, runOf } from './mcp.ts';
+import { createMcpToken, mcpRoutes, mcpTokenSettings, OFFLINE_PAGE_CSP, PAGE_CSP, PAGE_FRAME_HTML, revokeMcpToken, runOf } from './mcp.ts';
 import { ModelManager } from './models/manager.ts';
 import { initPlans, planChat, planModels } from './models/subscription.ts';
 import { ContextOverflow, setPlanGateway, StreamCut, type ChatMessage, type ToolSchema } from './agent/llm.ts';
@@ -634,7 +635,13 @@ app.post('/api/sessions', async (req) => {
   // The page's own id for this press of Start: sent again (its answer lost on the way), it makes no second session.
   const startId = typeof b.startId === 'string' && START_ID.test(b.startId) ? b.startId : undefined;
   const key = await sessions.startOnce(startId, async () => {
-    const key = await sessions.create(opts);
+    // Only a person starting a reviewed draft can link a task. Confidential sessions never feed the Inbox.
+    const task = b.suggestion;
+    if (task && (policy || !opts.person || isConfidential(extra) || typeof task.id !== 'string' || !prompt?.trim())) {
+      throw new HttpError(400, 'Start this suggestion as a regular session with a message.');
+    }
+    const start = () => sessions.create(opts);
+    const key = task ? await delegate(featureDeps(), task.id, task.rule, start) : await start();
     if (policy) setSessionOwner(db, key, user.id);
     // What a person typed names the programs its Hydor subagents may run on besides its own (server/children/asked.ts).
     if (opts.person) noteAsked(db, key, prompt);
@@ -2893,8 +2900,11 @@ app.register(async (scope) => {
   scope.get('/m/:id/ws', { websocket: true }, (ws: WebSocket, req) => machines.relay(ws, (req.params as { id: string }).id, rest(req)));
   scope.get('/m/:id/ws/term/:tid', { websocket: true }, (ws: WebSocket, req) => machines.relay(ws, (req.params as { id: string }).id, rest(req)));
 });
-app.get('/api/mcp/tokens', async () => ({ tokens: mcpTokens(db).map(({ id, name, createdAt, lastUsed }) => ({ id, name, createdAt, lastUsed })) }));
-app.post('/api/mcp/tokens', async (req) => createMcpToken(db, String((req.body as any)?.name ?? '')));
+app.get('/api/mcp/tokens', async () => mcpTokenSettings(db));
+app.post('/api/mcp/tokens', async (req) => {
+  const { name, access, projectId } = (req.body ?? {}) as Record<string, unknown>;
+  return createMcpToken(db, String(name ?? ''), access, projectId);
+});
 app.delete('/api/mcp/tokens/:id', async (req) => {
   revokeMcpToken(db, (req.params as { id: string }).id);
   return { ok: true };

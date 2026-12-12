@@ -8,7 +8,7 @@ Hydor funktioniert in jedem Browser: auf deinem Handy, auf einem anderen Compute
 - die Arbeit mit anderen Computern aus einer App;
 - eine Sitzung auf einer eigenen Cloud-Maschine ausführen;
 - eine Sitzung mit einem schreibgeschützten Link teilen;
-- Agenten an anderen Orten erlauben, hier Sitzungen zu starten und zu steuern;
+- Agenten an anderen Orten erlauben, in Sitzungen zu arbeiten oder das Memory eines Projekts zu lesen;
 - die GitHub- oder Gitea-Konten hinzufügen, mit denen Pull-Requests geöffnet werden.
 
 ![Die App auf einem Handy: eine Sitzung, die dich braucht](images/devices.webp)
@@ -520,12 +520,12 @@ Die Person sieht keine Befehlsausgaben, kein Nachdenken des Agenten, nicht die B
 
 ## Andere Agenten mit dieser App verbinden
 
-Agenten, die woanders laufen (Claude Code auf deinem Laptop, Codex, Cursor oder jeder Client, der MCP spricht, das Protokoll, mit dem Agenten Tools aufrufen), können Sitzungen auf diesem Computer über den eigenen MCP-Server der App auflisten, lesen, starten und steuern. Jeder braucht ein Token, das du unter [Einstellungen → App → Andere Agenten verbinden](/settings?s=connect) erstellst. Ein Agent mit einem Token kann hier Sitzungen starten und steuern, so wie du.
+Agenten, die woanders laufen (Claude Code auf deinem Laptop, Codex, Cursor oder jeder Client, der MCP spricht, das Protokoll, mit dem Agenten Tools aufrufen), können Sitzungen auf diesem Computer über den eigenen MCP-Server der App auflisten, lesen, starten und steuern. Jeder braucht ein Token, das du unter [Einstellungen → App → Andere Agenten verbinden](/settings?s=connect) erstellst. Du legst fest, was jedes Token erlaubt.
 
 ![Das Token, das du kopierst, wenn du unter „Andere Agenten verbinden“ eines erstellst: das Token und das, was du in Claude Code, Codex oder einen anderen Client einfügst](images/devices-connect.webp)
 
 1. Klicke auf [**Neues Token**](/settings?s=connect&find=New%20token), neben dem Titel der Gruppe **Token**.
-2. Gib unter **Benenne es nach dem Einsatzort** etwas wie „Claude Code auf meinem Laptop“ ein und klicke auf **Token erstellen**.
+2. Gib unter **Benenne es nach dem Einsatzort** einen Namen ein und wähle **Zugriff**. Wähle für **Memory eines Projekts (nur lesen)** auch das Projekt aus. Klicke auf **Token erstellen**.
 3. Kopiere jetzt, was du brauchst (es wird nicht noch einmal angezeigt):
    - **Token**: das Token selbst.
    - **Claude Code**: ein Befehl, der den Server hinzufügt, `claude mcp add --transport http hydor <address>/mcp --header "Authorization: Bearer <token>"`.
@@ -538,7 +538,9 @@ Die Liste **Token** zeigt für jedes Token den Namen, wann es erstellt wurde und
 
 ### Was sie tun können
 
-Die Zeile [**Was sie tun können**](/settings?s=connect&find=What%20they%20can%20do) unter den Token hat ein (i), das die Tools auflistet, die ein Agent mit einem Token bekommt:
+Mit **Memory eines Projekts (nur lesen)** kann ein Agent für dieses Projekt `search_project_memory` und `read_project_memory` verwenden, um Notizen, Wiki und Dokumente zu durchsuchen und zu lesen. Er kann keine Sitzungen starten oder lesen, Apps ausführen oder Memory ändern. Gib nur einem Agenten Zugriff, dem du diese Auszüge anvertraust.
+
+Mit **Sitzungen und Apps** kann der Agent wie du Sitzungen starten und steuern. Die Zeile [**Was sie tun können**](/settings?s=connect&find=What%20they%20can%20do) unter den Token hat ein (i), das die Tools auflistet, die ein Agent mit einem Token bekommt:
 
 - **list_sessions** und **read_session**: eine Sitzung finden und sich auf den neuesten Stand bringen (ihre Nachrichten und ihre Schritte mit Namen).
 - **start_session**: eine neue Claude-Code- oder Codex-Sitzung mit einer ersten Nachricht, in einem beliebigen Ordner, optional in einem eigenen Worktree. Sie antwortet mit einem Link, den du öffnen kannst.
@@ -589,7 +591,7 @@ Wie Pull-Requests geöffnet und verfolgt werden: [Einen Pull-Request aus einer S
 - „Welche Cloud-Boxen laufen, und was haben sie bisher gekostet?“
 - „Hol die Änderungen von meiner Cloud-Box zurück und entferne sie.“
 - „Entferne Cloud-Boxen nach 15 Minuten Leerlauf statt nach 30.“
-- „Liste die Token auf, mit denen andere Agenten diese App erreichen, und widerrufe das mit dem Namen old laptop.“
+- „Welche Token erlauben anderen Agenten, nur das Memory eines Projekts zu lesen?“
 - „Füge mein GitHub-Konto mit der Anmeldung der GitHub CLI hinzu.“
 - „Schicke meinen Chats in Telegram, Discord und Slack die Benachrichtigungen jeder Sitzung, nicht nur der Sitzungen, die sie gestartet haben.“
 - „Welche Chats sind in jeder Chat-App mit dieser App verknüpft?“

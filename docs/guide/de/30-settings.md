@@ -107,9 +107,9 @@ Du musst nicht wissen, wo eine Option liegt: Gib in der Suche (Strg+K, auf dem M
 
 ### Agenten verbinden
 
-[Einstellungen → Agenten verbinden](/settings?s=connect): Erlaube externen Agenten, über den MCP-Server dieser App hier Sitzungen zu starten und zu steuern.. Mehr dazu unter [Handys, andere Computer und Teilen](/guide/devices).
+[Einstellungen → Agenten verbinden](/settings?s=connect): Gib externen Agenten über MCP Sitzungszugriff oder Nur-Lese-Zugriff auf den Memory-Inhalt eines Projekts. Mehr dazu unter [Handys, andere Computer und Teilen](/guide/devices).
 
-- [**Neues Token**](/settings?s=connect&find=New%20token): Ein Token für einen Agenten an anderer Stelle, um hier Sitzungen zu starten und zu steuern.
+- [**Neues Token**](/settings?s=connect&find=New%20token): Wähle für jedes Token Sitzungszugriff oder Nur-Lese-Zugriff auf den Memory-Inhalt eines Projekts.
 - [**Was sie tun können**](/settings?s=connect&find=What%20they%20can%20do): Die Tools, die ein Agent mit einem Token erhält.
 
 ### Computer
@@ -336,7 +336,7 @@ Du musst nicht wissen, wo eine Option liegt: Gib in der Suche (Strg+K, auf dem M
 
 ### Nutzung
 
-[Einstellungen → Nutzung](/settings?s=usage): Tages- und Monatsbudgets für alle deine Sitzungen und was an ihren Limits passiert. Mehr dazu unter [Nutzung, Limits und Kosten](/guide/usage).
+[Einstellungen → Nutzung](/settings?s=usage): Tages- und Monatsbudgets für alle deine Sitzungen und was an ihren Limits passiert. Mehr dazu unter [Nutzung, Grenzen und Kosten](/guide/usage).
 
 - [**Tagesbudget**](/settings?s=usage&find=Daily%20budget): Der Höchstbetrag, den alle deine Sitzungen zusammen an einem Tag ausgeben dürfen, zu API-Preisen; er beginnt um Mitternacht neu.
 - [**Tägliche Checkpoints**](/settings?s=usage&find=Daily%20checkpoints): Wo das Tagesbudget dich vor seinem Limit fragt: Anteile davon oder Beträge.
@@ -426,6 +426,8 @@ Du musst nicht wissen, wo eine Option liegt: Gib in der Suche (Strg+K, auf dem M
 
 - [**Vorschläge**](/settings?s=inbox&find=Suggestions): Ein paar Karten pro Tag im Posteingang: was du weitermachen kannst, was sich geändert hat, was neu und für deine Arbeit relevant ist und was du dir vorgenommen hast.
 - [**Morgendurchlauf**](/settings?s=inbox&find=Morning%20pass): Die Uhrzeit, zu der der Wochentagsdurchlauf deine Arbeit durchsieht; er läuft auch, wenn du nach mehr als einem Tag Abwesenheit zurückkommst.
+- [**Nach neuen Aktivitäten suchen**](/settings?s=inbox&find=Check%20for%20new%20activity): Alle drei Stunden, auch am Wochenende, nach neuen Verpflichtungen und Änderungen suchen. Jeder Durchlauf hat ein eigenes Ausgabenlimit.
+- [**E-Mail, Kalender und Besprechungsnotizen**](/settings?s=inbox&find=Mail%2C%20calendar%20and%20meeting%20notes): Aktuelle Auszüge aus diesen Quellen in Erinnerungen einbeziehen. Das Vorschlagsmodell kann sie erhalten.
 - [**Vorschlagsmodell**](/settings?s=inbox&find=Suggestion%20model): Das Modell, das die Karten schreibt: das Hilfsmodell oder eines der Modelle von Custom.
 - [**Höchstkosten pro Durchlauf**](/settings?s=inbox&find=Most%20a%20pass%20may%20cost): Der höchste Betrag, den ein Durchlauf kosten darf; er kürzt, was er sendet, um darunter zu bleiben.
 - [**Jetzt ausführen**](/settings?s=inbox&find=Run%20now): Sieht deine letzte Arbeit durch und erstellt die Karten jetzt.
@@ -433,7 +435,7 @@ Du musst nicht wissen, wo eine Option liegt: Gib in der Suche (Strg+K, auf dem M
 - [**Hinweis-Vorschläge**](/settings?s=inbox&find=Heads-up%20suggestions): Karten zu Änderungen bei laufender Arbeit.
 - [**Verwandte Vorschläge**](/settings?s=inbox&find=Related%20suggestions): Karten zu Neuem im Web, das für ein Projekt relevant ist, gefunden mit der App-eigenen Suche.
 - [**Erinnerungs-Vorschläge**](/settings?s=inbox&find=Reminder%20suggestions): Karten zu dem, was du dir vorgenommen hast, und zu Plänen mit Datum in deinen Memory-Notizen.
-- [**Umgesetzt**](/settings?s=inbox&find=Acted%20on): Wie oft du eine Karte genutzt hast, nach Art: „Los“ oder „Öffnen“ von allen angezeigten; der nächste Durchlauf lernt daraus.
+- [**Umgesetzt**](/settings?s=inbox&find=Acted%20on): Wie oft du eine Aufgabe abgeschlossen hast, bezogen auf alle Vorschläge dieser Art. Der nächste Durchlauf lernt aus abgeschlossenen Aufgaben und deinen Markierungen als nicht nützlich.
 
 ### Deine Agenten
 

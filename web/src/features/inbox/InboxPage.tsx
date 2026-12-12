@@ -20,6 +20,7 @@ import { useConn } from '../connections/store';
 import { OutboxCard } from '../outbox/OutboxCard';
 import { useOutbox } from '../outbox/store';
 import { toast, toastError } from '../../lib/store';
+import { useSuggestions } from '../suggestions/state';
 import { SuggestionCards } from '../suggestions/SuggestionCards';
 
 /** One machine's list: '' is this server's own, "/m/<id>" another (null: it could not say, an older version). */
@@ -245,6 +246,7 @@ export function InboxPage() {
 
   const many = (sources ?? []).filter((s) => s.items?.length || s.waiting).length > 1 || machines.length > 0;
   const total = (sources ?? []).reduce((n, s) => n + (s.items?.length ?? s.waiting ?? 0), 0);
+  const hasTasks = useSuggestions((s) => !!s.state?.items.length);
   const ownName = useMachines((s) => s.self?.host);
 
   return (
@@ -256,7 +258,7 @@ export function InboxPage() {
             <div className="flex justify-center py-10 text-fg-3">
               <Throbber size={28} />
             </div>
-          ) : !total ? (
+          ) : !total && hasTasks ? null : !total ? (
             <Empty icon={<Inbox size={22} />} title="Nothing is waiting on you">
               When an agent asks for your approval, a question or a form, needs you in its browser or asks for a key, or calls a connected account’s tool you set to Ask first, it shows up here, from every session, scheduled task and machine.
             </Empty>
@@ -294,7 +296,7 @@ export function InboxPage() {
               ),
             )
           )}
-          {/* Suggestions wait on nobody, so they stay out of the list above, the counts and the notices of what waits on you. */}
+          {/* Only actual requests count toward approval badges. */}
           {sources && <SuggestionCards />}
         </div>
       </div>

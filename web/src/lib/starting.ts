@@ -11,6 +11,7 @@ import type { AccountAgent, Agent, LiveOverlay, LiveState, SessionSummary } from
 import { api, ApiError, enc, lostOnTheWay, post } from './api';
 import { sendingPictures, type Attachment } from './attachments';
 import { keepStartDraft, startDraft, type StartDraft } from './drafts';
+import { clearSuggestionDraft } from '../features/suggestions/draft';
 import { machineBase, viaLink } from './machine';
 import { go, sessionPath } from './nav';
 import { isDeleted, toast, useLive, useSessions, useTimeline } from './store';
@@ -128,6 +129,7 @@ export function startSession(s: StartShown, body: () => Promise<Record<string, u
       forget(id);
       return;
     }
+    if (draft.from) clearSuggestionDraft(draft.from);
     change(id, { key, reconnecting: false });
     // Its pictures show in your message until the agent has written it down, as when sent from a session's own box.
     sendingPictures(key, s.text, s.atts)(true);

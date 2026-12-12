@@ -30,6 +30,10 @@ export interface DigestItem {
   at: number;
   /** How much it matters, 0 to 3: what is cut first when the digest is too long. */
   weight: number;
+  /** Short, attributable excerpts; paths are Hydor routes and links are verified source URLs. */
+  evidence?: { text: string; at: number; path?: string; link?: string }[];
+  /** This item contains data from an opted-in connected source. */
+  connected?: boolean;
 }
 
 export interface Digest {
@@ -137,7 +141,7 @@ export async function buildDigest(src: DigestSources): Promise<Digest> {
   for (const r of rows) {
     if (secret.has(r.key)) continue;
     const extra = parseExtra(r.extra);
-    if (extra.confidential === true) continue;
+    if (extra.confidential === true || extra.parent) continue;
     const title = clip(r.a_title || r.title || r.first_prompt || r.a_first || 'A session', 90);
     const cwd = r.cwd ?? r.a_cwd ?? undefined;
     const space = spaceOf(extra, cwd);
@@ -184,8 +188,11 @@ export async function buildDigest(src: DigestSources): Promise<Digest> {
       info: string | null;
     }[];
     for (const r of runs) {
-      const by = parse<{ session?: string }>(r.spec)?.session ?? parse<{ session?: string }>(r.info)?.session;
-      if (by && secret.has(by)) continue;
+      type Provenance = { session?: string; startedBy?: { session?: string; for?: string }; confidential?: boolean };
+      const spec = parse<Provenance>(r.spec);
+      const info = parse<Provenance>(r.info);
+      if ([info, spec].some(data => data?.confidential === true ||
+        [data?.session, data?.startedBy?.session, data?.startedBy?.for].some(key => key && secret.has(key)))) continue;
       const failed = r.status !== 'done';
       add('r', {
         source: `run:${r.id}:${r.status}`,
@@ -210,8 +217,9 @@ export async function buildDigest(src: DigestSources): Promise<Digest> {
       data: string;
     }[];
     for (const j of jobs) {
-      const by = parse<{ session?: string }>(j.data)?.session;
-      if (by && secret.has(by)) continue;
+      const data = parse<{ session?: string | { key?: string }; metadata?: { session?: string | { key?: string }; confidential?: boolean }; confidential?: boolean }>(j.data);
+      const keys = [data?.session, data?.metadata?.session].map(s => typeof s === 'string' ? s : s?.key);
+      if (data?.confidential === true || data?.metadata?.confidential === true || keys.some(by => by && secret.has(by))) continue;
       add('j', {
         source: `job:${j.id}:${j.state}`,
         hint: ['heads-up'],
@@ -227,16 +235,21 @@ export async function buildDigest(src: DigestSources): Promise<Digest> {
   // Scheduled tasks that failed twice running, and sessions waiting for a usage limit to reset.
   if (has(db, 'tasks')) {
     const cols = new Set((db.prepare('pragma table_info(tasks)').all() as { name: string }[]).map((c) => c.name));
+    const extra = cols.has('extra') ? 'extra' : 'null as extra';
     if (cols.has('fails')) {
-      const bad = db.prepare(`select id, name, cwd, fails, last_at, paused_reason from tasks where fails >= 2 and coalesce(last_at, 0) > ? order by last_at desc limit 6`).all(now - 7 * DAY) as {
+      const bad = db.prepare(`select id, name, cwd, fails, last_at, paused_reason, target, last_key, ${extra} from tasks where fails >= 2 and coalesce(last_at, 0) > ? order by last_at desc limit 6`).all(now - 7 * DAY) as {
         id: string;
         name: string;
         cwd: string;
         fails: number;
         last_at: number;
         paused_reason: string | null;
+        target: string | null;
+        last_key: string | null;
+        extra: string | null;
       }[];
-      for (const t of bad)
+      for (const t of bad) {
+        if (parseExtra(t.extra).confidential === true || [t.target, t.last_key].some(key => key && secret.has(key))) continue;
         add('t', {
           source: `task:${t.id}:${t.last_at}`,
           hint: ['heads-up'],
@@ -246,17 +259,19 @@ export async function buildDigest(src: DigestSources): Promise<Digest> {
           cwd: t.cwd,
           text: `Scheduled task "${clip(t.name, 70)}" failed ${t.fails} times running${t.paused_reason ? ` and is paused: ${clip(t.paused_reason, 100)}` : ''}`,
         });
+      }
     }
     if (cols.has('resume')) {
-      const back = db.prepare(`select id, name, cwd, next_at, target from tasks where resume = 1 and enabled = 1 and next_at > ? and next_at <= ? order by next_at limit 4`).all(now, now + 36 * HOUR) as {
+      const back = db.prepare(`select id, name, cwd, next_at, target, ${extra} from tasks where resume = 1 and enabled = 1 and next_at > ? and next_at <= ? order by next_at limit 4`).all(now, now + 36 * HOUR) as {
         id: string;
         name: string;
         cwd: string;
         next_at: number;
         target: string | null;
+        extra: string | null;
       }[];
       for (const t of back) {
-        if (t.target && secret.has(t.target)) continue;
+        if (parseExtra(t.extra).confidential === true || (t.target && secret.has(t.target))) continue;
         add('t', {
           source: `resume:${t.id}:${t.next_at}`,
           hint: ['heads-up'],

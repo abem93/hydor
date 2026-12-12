@@ -221,6 +221,8 @@ function askedFor(path: string, body: Json): { level: Level; why: string } | nul
   const s = /^\/api\/sessions\/[^/]+(\/[^/]+)$/.exec(path);
   if (s?.[1] === '/config' && body.mode !== undefined) return { level: 'ask', why: PERMISSIONS };
   if (s?.[1] === '/extra' && body.capUsd !== undefined) return { level: 'ask', why: CAP };
+  if (path === '/api/suggestions/settings' && body.connected === true) return { level: 'ask', why: 'This lets the suggestion model read excerpts from mail, calendar and meeting notes.' };
+  if (/^\/api\/suggestions\/[^/]+\/act$/.test(path) && body.action === 'complete') return { level: 'ask', why: 'This marks an Inbox task done on your behalf.' };
   if (path === '/api/experiments/settings' && body.agentGpuHours !== undefined) return { level: 'ask', why: AGENT_HOURS };
   // The user's profile: what every agent is told about them is theirs to allow, on a card, every time.
   if (path === '/api/memory/profile') return { level: 'ask', why: PROFILE };

@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, 
 import { useSearch } from 'wouter';
 import { ArrowUp, ChevronRight, CircleHelp, Folder, GitBranch, MonitorUp, Paperclip, SlidersHorizontal, X } from 'lucide-react';
 import { startTour } from '../tour/Tour';
+import { clearSuggestionDraft, suggestionDraft } from '../suggestions/draft';
+import type { CompletionRule } from '@shared/suggestions';
 import type { Agent, StartPlace, StartRun, StartSettings } from '@shared/types';
 import type { SessionExtra } from '@shared/features';
 import { usd } from '@shared/budget';
@@ -63,7 +65,7 @@ const NEW_KINDS = ['page', 'design', 'slides', 'doc', 'sheet', 'tex', 'notebook'
 /** A prompt link (/?prompt=…&agent=…&model=…&cwd=…&confidential=1) fills the box; it never starts anything by itself. */
 function fromLink(search: string): { prompt?: string; agent?: Agent; model?: string; assistant?: string; confidential?: boolean; stripped: boolean } {
   const q = new URLSearchParams(search);
-  const raw = q.get('prompt') ?? undefined;
+  const raw = suggestionDraft(search)?.prompt ?? q.get('prompt') ?? undefined;
   // Zero-width and direction-control characters can hide text from you but not from the agent.
   const prompt = raw?.replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g, '');
   const agent = q.get('agent');
@@ -227,6 +229,8 @@ function StartComposer({
     if (!touched.current && !linkCwd && onPlace) enterPlace({ cwd: own.folder, task: false, space: own.id });
     else setExtra((x) => ({ ...x, space: own.id }));
   }, [spaces, extra.space, task, cwd]);
+  const [review, setReview] = useState(() => suggestionDraft(from || draft?.from || ''));
+  const [rule, setRule] = useState<CompletionRule>('manual');
   const [text, setText] = useState(() => (draft ? draft.text : (link?.prompt ?? '')));
   const [model, setModel] = useState<string | null>(null);
   const [effort, setEffort] = useState<string | null>(null);
@@ -485,6 +489,7 @@ function StartComposer({
       ...(Object.keys(extra).length || folderFits ? { extra: { ...extra, ...(folderFits ? { folder: inFolder!.id } : {}) } } : {}),
       // A person starting it: in a project with no wiki memory, the session may first ask to build it.
       askMemory: true,
+      ...(review && !confidential ? { suggestion: { id: review.id, rule } } : {}),
       ...attachmentPayload(atts),
     };
     const inTask = task;
@@ -647,6 +652,29 @@ function StartComposer({
     <div>
       <NewSpaceDialog open={newSpace} onClose={() => setNewSpace(false)} onMade={pickSpace} />
       {cloud.dialogs}
+      {review && (
+        <div className="relative mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2.5 pr-10 text-[13px]">
+          <div className="min-w-0 flex-1 basis-44">
+            <div className="text-xs text-fg-3">Inbox task</div>
+            <div className="break-words font-medium" translate="no">{review.title}</div>
+          </div>
+          {confidential || cloud.on ? (
+            <span className="text-fg-2">This session will stay separate from your Inbox.</span>
+          ) : (
+            <label className="flex min-w-0 max-w-full flex-col gap-1 text-xs text-fg-2">
+              Mark done
+              <select className="max-w-full rounded-lg border border-line bg-panel p-1.5 text-[13px] text-fg" value={rule} onChange={(e) => setRule(e.target.value as CompletionRule)}>
+                <option value="manual">After I review the result</option>
+                <option value="mail">When an Outbox email is sent</option>
+                <option value="merge">When the pull request merges</option>
+                <option value="run">When an experiment succeeds</option>
+                <option value="job">When a background job succeeds</option>
+              </select>
+            </label>
+          )}
+          <div className="absolute right-1.5 top-1.5"><IconButton label="Unlink Inbox task" onClick={() => { clearSuggestionDraft(); setReview(undefined); }}><X size={14} /></IconButton></div>
+        </div>
+      )}
       {accountAgent && <LimitBanner agent={accountAgent} account={acct} className="mb-3" />}
       <div
         data-tour="composer"
@@ -889,7 +917,7 @@ export function HomePage() {
   const booted = useApp((s) => !!s.boot);
   const host = useApp((s) => s.boot?.host);
   const search = useSearch();
-  const initialCwd = new URLSearchParams(search).get('cwd') ?? undefined;
+  const initialCwd = suggestionDraft(search)?.cwd ?? new URLSearchParams(search).get('cwd') ?? undefined;
   const initialFolder = new URLSearchParams(search).get('folder') ?? undefined;
   const link = useMemo(() => fromLink(search), [search]);
   useEffect(() => {

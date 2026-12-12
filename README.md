@@ -53,13 +53,16 @@ Six reasons to move your work here:
    vLLM or llama.cpp, with the same memory, tools and subagents as the rest.
    A weekly check runs every program you have through the same short tests and tells you in the Inbox where an update
    changed what Hydor relies on.
+   [Inbox suggestions](docs/guide/15-inbox.md#suggestions-what-to-do-next) show their sources and let you answer questions,
+   delegate work and follow it until you confirm completion or a check succeeds.
 2. **[A usage limit doesn't stop the work.](docs/guide/16-agents-models.md#use-all-your-accounts-switch-at-a-limit)**
    Sign in more than one Claude, ChatGPT or Grok account, a work and a personal one say. Each session starts on the one
    with the most usage left, and when one hits its limit, the session moves to another by itself, with its history, and
    carries on.
 3. **[One memory for all of them.](docs/guide/06-memory.md)** Tell one agent once and every agent knows, on every
    model. Read, edit or undo any note, bring in what ChatGPT and Claude already know about you, and keep your chats
-   with them where your agents can search them.
+   with them where your agents can search them. You can give an outside agent
+   [read-only access to one project’s memory](docs/guide/20-devices.md#connect-other-agents-to-this-app).
 4. **[Answers you can use.](docs/guide/10-apps.md)** Charts, maps, tables and UIs instead of walls of text, 45
    ready-made apps, and apps of your own that an agent builds from a description. Documents, slides and spreadsheets
    you edit in place.

@@ -107,9 +107,9 @@ No hace falta saber dónde está una opción: escribe lo que buscas en el cuadro
 
 ### Conectar otros agentes
 
-[Configuración → Conectar otros agentes](/settings?s=connect): permite que agentes de otros lugares inicien y dirijan sesiones aquí, mediante el servidor MCP de esta app. Más en [Teléfonos, otras máquinas y compartir](/guide/devices).
+[Configuración → Conectar otros agentes](/settings?s=connect): dar a agentes externos acceso a sesiones o acceso de solo lectura a la memoria de un proyecto mediante MCP. Más en [Teléfonos, otras máquinas y compartir](/guide/devices).
 
-- [**Nuevo token**](/settings?s=connect&find=New%20token): Un token para que un agente de otro lugar inicie y dirija sesiones aquí.
+- [**Nuevo token**](/settings?s=connect&find=New%20token): Elige acceso a sesiones o acceso de solo lectura a la memoria de un proyecto para cada token.
 - [**Qué pueden hacer**](/settings?s=connect&find=What%20they%20can%20do): Las herramientas que recibe un agente con un token.
 
 ### Máquinas
@@ -426,6 +426,8 @@ No hace falta saber dónde está una opción: escribe lo que buscas en el cuadro
 
 - [**Sugerencias**](/settings?s=inbox&find=Suggestions): Unas pocas tarjetas al día en la Bandeja de entrada sobre qué retomar, qué ha cambiado, qué hay de nuevo que afecta a tu trabajo y qué dijiste que harías.
 - [**Pasada de la mañana**](/settings?s=inbox&find=Morning%20pass): La hora del día en que la pasada de los días laborables revisa tu trabajo; también se ejecuta cuando vuelves tras más de un día fuera.
+- [**Buscar actividad nueva**](/settings?s=inbox&find=Check%20for%20new%20activity): Buscar compromisos y cambios nuevos cada tres horas, también los fines de semana. Cada pasada tiene su propio límite de gasto.
+- [**Correo, calendario y notas de reuniones**](/settings?s=inbox&find=Mail%2C%20calendar%20and%20meeting%20notes): Incluir extractos recientes de estas fuentes en los recordatorios. El modelo de sugerencias podría recibirlos.
 - [**Modelo de sugerencias**](/settings?s=inbox&find=Suggestion%20model): El modelo que escribe las tarjetas: el modelo auxiliar o uno de los modelos de Custom.
 - [**Máximo por pasada**](/settings?s=inbox&find=Most%20a%20pass%20may%20cost): Lo máximo que puede costar una pasada; recorta lo que envía para no superarlo.
 - [**Ejecutar ahora**](/settings?s=inbox&find=Run%20now): Revisa tu trabajo reciente y crea las tarjetas ahora.
@@ -433,7 +435,7 @@ No hace falta saber dónde está una opción: escribe lo que buscas en el cuadro
 - [**Sugerencias de aviso**](/settings?s=inbox&find=Heads-up%20suggestions): Tarjetas sobre algo que cambió en un trabajo en curso.
 - [**Sugerencias relacionadas**](/settings?s=inbox&find=Related%20suggestions): Tarjetas sobre algo nuevo en la web que afecta a un proyecto, encontrado con la búsqueda de la propia app.
 - [**Sugerencias de recordatorio**](/settings?s=inbox&find=Reminder%20suggestions): Tarjetas sobre lo que dijiste que harías y planes con fecha en tus notas de memoria.
-- [**Usadas**](/settings?s=inbox&find=Acted%20on): Con qué frecuencia usaste una tarjeta, por tipo: Hacerlo o Abrir, sobre el total de las mostradas; la siguiente pasada aprende de ello.
+- [**Usadas**](/settings?s=inbox&find=Acted%20on): Con qué frecuencia terminaste una tarea, del total de sugerencias de ese tipo. La siguiente pasada aprende de las tareas completadas y de lo que marcas como no útil.
 
 ### Tus agentes
 

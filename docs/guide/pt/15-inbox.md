@@ -124,7 +124,7 @@ Além do que espera por você, a caixa de entrada pode mostrar algumas **Sugest�
 
 Elas ficam desativadas até você ativá-las: a caixa de entrada as oferece uma vez, com **Ativar** e **Agora não**, e em [Configurações → Recursos → Caixa de entrada](/settings?s=inbox) fica a chave.
 
-![Quatro cartões de sugestão, um de cada tipo: Retomar, Aviso, Relacionados e Lembrete, cada um com Fazer isso, Abrir, Adiar e Não é útil](images/inbox-suggestions.webp)
+![Tarefas da Caixa de entrada com uma fonte, uma pergunta e a opção de revisar a mensagem antes de delegar](images/inbox-suggestions.webp)
 
 ### Os cartões
 
@@ -137,14 +137,12 @@ Cada cartão é de um destes quatro tipos:
 | **Relacionados** | Algo novo que tem a ver com um projeto, encontrado com a busca do próprio app, com o link e uma linha sobre por que isso importa. |
 | **Lembrete** | O que você disse que faria (“me lembre na sexta”, “vou conferir isto depois do prazo”) e planos com data nas suas notas de memória. |
 
-Um cartão tem um título, uma linha dizendo por que ele está ali agora e estes botões:
+Abra uma sugestão em **A fazer** para ver por que ela apareceu, a fonte e quando aconteceu. **Abrir** leva ao original. **Adiar** oculta até amanhã de manhã ou até a próxima segunda-feira. **Não é útil** dispensa a sugestão, com um motivo opcional. Um cartão sem interação desaparece depois de uma semana.
 
-- **Fazer isso** abre a página inicial na pasta certa com uma mensagem pronta, que você pode ler e alterar. Nada é enviado até você enviar.
-- **Abrir** vai ao assunto do cartão: a sessão, a execução, o job ou a página; em **Relacionados**, a página da web em uma nova aba. O cartão continua lá, então depois de olhar você ainda pode **Fazer isso**.
-- **Adiar** o esconde até amanhã de manhã ou até a próxima segunda-feira.
-- **Não é útil** o descarta e pergunta o motivo, se você quiser dizer.
-
-Um cartão que você deixa de lado some depois de uma semana.
+1. Responda às perguntas do cartão (até três) e escolha **Revisar e delegar**. Suas respostas entram em uma mensagem que você pode editar. Abrir a mensagem mantém o cartão em **A fazer**.
+2. Em **Marcar como concluído**, escolha como terminar. Por padrão, você revisa o resultado. Também pode escolher o primeiro e-mail enviado pela Caixa de saída, o pull request integrado, o experimento concluído ou o trabalho em segundo plano concluído na sessão iniciada. Escolha a conclusão automática somente quando esse evento bastar para concluir a tarefa. Sessões confidenciais e na nuvem continuam separadas.
+3. Envie a mensagem. A tarefa passa para **Em andamento**. Abra-a para ler as mensagens recentes. **Precisa de atenção** significa que o agente precisa de você, parou ou ainda não confirmou. O agente dizer que terminou não encerra a tarefa.
+4. **Marcar como concluído** confirma a conclusão por você. **Concluídas** mostra as 50 conclusões mais recentes com as evidências. **Reabrir** devolve uma tarefa para **A fazer**, para começar de novo.
 
 ### Como funciona uma rodada
 
@@ -169,11 +167,13 @@ Uma rodada tem um limite de custo, de US$ 0,25 no início. Ela reduz o que envia
 
 - [**Sugestões**](/settings?s=inbox&find=Suggestions): ligadas ou desligadas.
 - [**Rodada da manhã**](/settings?s=inbox&find=Morning%20pass): o horário do dia.
+- [**Buscar novas atividades**](/settings?s=inbox&find=Check%20for%20new%20activity) adiciona uma rodada para novos trabalhos a cada três horas, inclusive nos fins de semana. Cada rodada tem seu próprio limite de custo.
+- [**E-mail, calendário e notas de reuniões**](/settings?s=inbox&find=Mail%2C%20calendar%20and%20meeting%20notes) permite que as sugestões de **Lembrete** usem trechos dessas fontes. O modelo escolhido poderá recebê-los. As duas opções começam desativadas.
 - [**Modelo das sugestões**](/settings?s=inbox&find=Suggestion%20model): o modelo auxiliar ou um dos modelos do Custom ([Escolher o modelo auxiliar](/guide/agents-models#choose-the-helper-model)).
 - [**Máximo por rodada**](/settings?s=inbox&find=Most%20a%20pass%20may%20cost): o limite.
 - [**Executar agora**](/settings?s=inbox&find=Run%20now): faz os cartões agora e diz o que a última rodada achou e quanto custou.
 - **Tipos**: um interruptor para cada um dos quatro tipos.
-- [**Com ação**](/settings?s=inbox&find=Acted%20on): com que frequência você usou um cartão de cada tipo (**Fazer isso** ou **Abrir**, do total mostrado) e quantos marcou como não úteis.
+- [**Com ação**](/settings?s=inbox&find=Acted%20on): com que frequência você concluiu uma tarefa de cada tipo entre todas as exibidas e quantas marcou como não úteis.
 
 ## O número no botão da Caixa de entrada
 

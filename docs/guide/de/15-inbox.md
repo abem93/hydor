@@ -124,7 +124,7 @@ Neben dem, was auf dich wartet, kann der Posteingang täglich ein paar **Vorschl
 
 Sie sind ausgeschaltet, bis du sie aktivierst: Der Posteingang bietet sie einmal an, mit **Aktivieren** und **Nicht jetzt**, und unter [Einstellungen → Funktionen → Posteingang](/settings?s=inbox) findest du den Schalter.
 
-![Vier Vorschlagskarten, eine von jeder Art: Weitermachen, Hinweis, Verwandte und Erinnerung, jeweils mit Erledigen lassen, Öffnen, Zurückstellen und Nicht nützlich](images/inbox-suggestions.webp)
+![Aufgaben im Posteingang mit Quelle, Frage und der Möglichkeit, die Nachricht vor der Delegierung zu prüfen](images/inbox-suggestions.webp)
 
 ### Die Karten
 
@@ -137,14 +137,12 @@ Jede Karte gehört zu einer von vier Arten:
 | **Verwandte** | Etwas Neues, das für ein Projekt relevant ist, gefunden mit der eigenen Suche der App, mit dem Link und einer Zeile dazu, warum es wichtig ist. |
 | **Erinnerung** | Was du dir vorgenommen hast („erinnere mich am Freitag“, „ich sehe mir das nach der Frist an“), und Pläne mit Datum in deinen Memory-Notizen. |
 
-Eine Karte hat einen Titel, eine Zeile dazu, warum sie jetzt da ist, und diese Schaltflächen:
+Öffne einen Vorschlag unter **Zu erledigen**, um zu sehen, warum er erschienen ist, woher er stammt und wann es passiert ist. **Öffnen** führt dich zum Original. **Zurückstellen** blendet ihn bis morgen früh oder nächsten Montag aus. **Nicht nützlich** verwirft ihn; optional kannst du einen Grund angeben. Eine unangetastete Karte verblasst nach einer Woche.
 
-- **Erledigen lassen** öffnet die Startseite im passenden Ordner mit einer fertigen Nachricht, die du lesen und ändern kannst. Gesendet wird erst, wenn du sie sendest.
-- **Öffnen** führt zu dem, worum es auf der Karte geht: der Sitzung, dem Lauf, dem Job oder der Seite, bei **Verwandte** der Webseite in einem neuen Tab. Die Karte bleibt, du kannst also nach dem Ansehen noch **Erledigen lassen**.
-- **Zurückstellen** blendet sie bis morgen früh oder bis nächsten Montag aus.
-- **Nicht nützlich** wirft sie weg und fragt nach dem Grund, wenn du ihn nennen willst.
-
-Eine Karte, die du liegen lässt, verblasst nach einer Woche.
+1. Beantworte beliebige Fragen auf der Karte (bis zu drei) und wähle **Prüfen und delegieren**. Deine Antworten werden in eine Nachricht übernommen, die du bearbeiten kannst. Wenn du sie öffnest, bleibt die Karte unter **Zu erledigen**.
+2. Wähle unter **Als erledigt markieren**, wie die Aufgabe abgeschlossen werden soll. Standardmäßig prüfst du das Ergebnis selbst. Stattdessen kannst du die erste E-Mail aus dem Postausgang, einen zusammengeführten Pull-Request, ein erfolgreiches Experiment oder einen erfolgreichen Hintergrundjob in der gestarteten Sitzung auswählen. Wähle den automatischen Abschluss nur, wenn dieses Ereignis zum Abschließen der Aufgabe genügt. Vertrauliche Sitzungen und Cloud-Sitzungen bleiben getrennt.
+3. Sende die Nachricht. Die Aufgabe wechselt zu **In Bearbeitung**. Öffne sie, um die letzten Nachrichten zu lesen. **Benötigt deine Aufmerksamkeit** bedeutet, dass der Agent dich braucht, gestoppt hat oder noch keine Bestätigung vorliegt. Auch wenn ein Agent sagt, er sei fertig, bleibt die Aufgabe offen.
+4. Mit **Als erledigt markieren** bestätigst du den Abschluss selbst. Unter **Erledigt** siehst du die letzten 50 Abschlüsse samt Nachweisen. **Erneut öffnen** verschiebt eine Aufgabe zurück zu **Zu erledigen**, damit du neu starten kannst.
 
 ### So funktioniert ein Durchlauf
 
@@ -157,7 +155,7 @@ Ein Durchlauf läuft an Wochentagen morgens zur eingestellten Uhrzeit (zunächst
 Was ausgelassen wird und was gelernt wird:
 
 - [Vertrauliche Sitzungen](/guide/sessions#keep-a-session-confidential) werden nie gelesen, der Browser wird gar nicht gelesen, und was schon vorgeschlagen wurde, wird nicht erneut vorgeschlagen.
-- Was du nutzt und was du als **Nicht nützlich** markierst (mit deiner Begründung), wird dem Modell im nächsten Durchlauf gezeigt, sodass die Karten mit der Zeit besser zu dir passen.
+- Was du abschließt und als **Nicht nützlich** markierst (mit deiner Begründung), wird dem Modell im nächsten Durchlauf gezeigt, sodass die Karten mit der Zeit besser zu dir passen.
 
 Ein Durchlauf hat eine Kostenobergrenze, zuerst 0,25 $. Er kürzt, was er sendet, um darunter zu bleiben, und lässt die Frage aus, wenn selbst eine kurze nicht hineinpasst. Neben dem Schalter steht, was ein Durchlauf mit deinem Modell kostet: nichts bei einem Modell auf diesem Computer, und das Nutzungskontingent deines Tarifs bei einem Modell, das über einen Tarif läuft.
 
@@ -169,11 +167,13 @@ Ein Durchlauf hat eine Kostenobergrenze, zuerst 0,25 $. Er kürzt, was er sendet
 
 - [**Vorschläge**](/settings?s=inbox&find=Suggestions): an oder aus.
 - [**Morgendurchlauf**](/settings?s=inbox&find=Morning%20pass): die Uhrzeit.
+- [**Nach neuen Aktivitäten suchen**](/settings?s=inbox&find=Check%20for%20new%20activity) ergänzt alle drei Stunden, auch am Wochenende, einen Durchlauf für neue Arbeit. Jeder Durchlauf hat ein eigenes Ausgabenlimit.
+- [**E-Mail, Kalender und Besprechungsnotizen**](/settings?s=inbox&find=Mail%2C%20calendar%20and%20meeting%20notes) erlaubt **Erinnerungen**, Auszüge aus diesen Quellen zu verwenden. Das gewählte Modell kann sie erhalten. Beide Schalter sind anfangs ausgeschaltet.
 - [**Vorschlagsmodell**](/settings?s=inbox&find=Suggestion%20model): das Hilfsmodell oder eines der Modelle von Custom ([Hilfsmodell wählen](/guide/agents-models#choose-the-helper-model)).
 - [**Höchstkosten pro Durchlauf**](/settings?s=inbox&find=Most%20a%20pass%20may%20cost): die Obergrenze.
 - [**Jetzt ausführen**](/settings?s=inbox&find=Run%20now): macht die Karten sofort und sagt, was der letzte Durchlauf gefunden hat und was er kostete.
 - **Arten**: ein Schalter für jede der vier Arten.
-- [**Umgesetzt**](/settings?s=inbox&find=Acted%20on): wie oft du eine Karte jeder Art genutzt hast (**Erledigen lassen** oder **Öffnen**, von allen gezeigten), und wie viele du als nicht nützlich markiert hast.
+- [**Abgeschlossen**](/settings?s=inbox&find=Acted%20on): wie oft du eine Aufgabe jeder Art abgeschlossen hast, bezogen auf alle angezeigten, und wie viele du als nicht nützlich markiert hast.
 
 ## Die Zahl an der Posteingang-Schaltfläche
 
@@ -377,5 +377,5 @@ Agents können lesen, was auf dich wartet, und eine Testbenachrichtigung senden.
 - „Schalte diese Sitzung für eine Stunde stumm, sag mir aber Bescheid, wenn sie mich braucht.“ oder „Schalte die Benachrichtigungen für mein Projekt Dissertation bis morgen aus.“
 - „Bei welchen meiner Sitzungen und Projekte sind die Benachrichtigungen heruntergedreht?“
 - „Schalte die Vorschläge in meinem Posteingang ein und lass jetzt einen Durchlauf laufen.“
-- „Welche Arten von Vorschlagskarten nutze ich wirklich? Schalte die aus, die ich nie nutze.“
+- „Welche vorgeschlagenen Aufgaben habe ich diese Woche abgeschlossen, und was braucht noch meine Aufmerksamkeit?“
 - „Ist eine Sitzung an einem Ausgabe-Checkpoint angehalten?“

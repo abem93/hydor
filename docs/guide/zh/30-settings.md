@@ -107,9 +107,9 @@
 
 ### 连接其他智能体
 
-[设置 → 连接其他智能体](/settings?s=connect)：让其他地方的智能体通过本应用的 MCP 服务器，在这里启动和引导会话。详见[手机、其他机器与分享](/guide/devices)。
+[设置 → 连接其他智能体](/settings?s=connect)：通过 MCP 向外部智能体授予会话访问权限，或对一个项目的记忆进行只读访问。详见[手机、其他机器与分享](/guide/devices)。
 
-- [**新建令牌**](/settings?s=connect&find=New%20token)：供别处的智能体在这里启动和引导会话的令牌。
+- [**新建令牌**](/settings?s=connect&find=New%20token)：为每个令牌选择会话访问权限，或对一个项目的记忆进行只读访问。
 - [**它们能做什么**](/settings?s=connect&find=What%20they%20can%20do)：持有令牌的智能体能用的工具。
 
 ### 机器
@@ -336,7 +336,7 @@
 
 ### 用量
 
-[设置 → 用量](/settings?s=usage)：所有会话的每日和每月预算，以及达到上限时的处理方式。详见[用量、限额与费用](/guide/usage)。
+[设置 → 用量](/settings?s=usage)：所有会话的每日和每月预算，以及达到上限时的处理方式。详见[用量、限额和费用](/guide/usage)。
 
 - [**每日预算**](/settings?s=usage&find=Daily%20budget)：你的所有会话加在一起一天最多可花费的金额，按 API 价格计算；午夜重新计算。
 - [**每日检查点**](/settings?s=usage&find=Daily%20checkpoints)：每日预算在达到上限前询问你的时机：百分比或金额。
@@ -426,6 +426,8 @@
 
 - [**建议**](/settings?s=inbox&find=Suggestions)：收件箱里每天几张卡片，告诉你该接着做什么、有什么变化、有哪些与你的工作相关的新内容，以及你说过要做的事。
 - [**早间运行**](/settings?s=inbox&find=Morning%20pass)：工作日这一轮查看你工作的时间点；你离开超过一天后回来时也会运行。
+- [**检查新动态**](/settings?s=inbox&find=Check%20for%20new%20activity)：每三小时查找新的承诺和变化，包括周末。每轮都有单独的费用上限。
+- [**邮件、日历和会议记录**](/settings?s=inbox&find=Mail%2C%20calendar%20and%20meeting%20notes)：在提醒中包含这些来源的近期摘录。建议模型可能会收到这些内容。
 - [**建议模型**](/settings?s=inbox&find=Suggestion%20model)：生成卡片所用的模型：辅助模型，或 Custom 的某个模型。
 - [**每轮最多花费**](/settings?s=inbox&find=Most%20a%20pass%20may%20cost)：每轮最多可花费的金额；它会削减发送的内容以保持在此上限之内。
 - [**立即运行**](/settings?s=inbox&find=Run%20now)：立即查看你最近的工作并生成卡片。
@@ -433,7 +435,7 @@
 - [**变动通知建议**](/settings?s=inbox&find=Heads-up%20suggestions)：关于进行中工作发生变化的卡片。
 - [**相关建议**](/settings?s=inbox&find=Related%20suggestions)：关于网上与某个项目相关的新内容的卡片，通过应用自带的搜索找到。
 - [**提醒建议**](/settings?s=inbox&find=Reminder%20suggestions)：关于你说过要做的事，以及记忆备注中带日期的计划的卡片。
-- [**已采纳**](/settings?s=inbox&find=Acted%20on)：你使用卡片的频率（按类型）：在所有显示的卡片中点了“去做”或“打开”的比例；下一轮会据此学习。
+- [**已采纳**](/settings?s=inbox&find=Acted%20on)：此类建议中你完成任务的比例。下一轮会根据已完成的任务和你标记为没用的内容进行调整。
 
 ### 你的智能体
 

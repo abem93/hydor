@@ -8,7 +8,7 @@ Hydor fonctionne depuis n’importe quel navigateur : sur votre téléphone, sur
 - travailler avec d’autres machines depuis une seule app ;
 - exécuter une session sur un serveur cloud dédié ;
 - partager une session avec un lien en lecture seule ;
-- laisser des agents situés ailleurs démarrer et piloter des sessions ici ;
+- laisser des agents ailleurs travailler dans des sessions ou lire la mémoire d’un projet ;
 - ajouter les comptes GitHub ou Gitea avec lesquels les pull requests sont ouvertes.
 
 ![L’app sur un téléphone : une session qui a besoin de vous](images/devices.webp)
@@ -520,12 +520,12 @@ Elle ne voit ni la sortie des commandes, ni la réflexion de l’agent, ni les i
 
 ## Connecter d’autres agents à cette app
 
-Des agents qui tournent ailleurs (Claude Code sur votre portable, Codex, Cursor ou tout client qui parle MCP, le protocole que les agents utilisent pour appeler des outils) peuvent lister, lire, démarrer et piloter des sessions sur cette machine grâce au serveur MCP de l’app. Chacun a besoin d’un jeton, créé dans [Paramètres → App → Connecter d’autres agents](/settings?s=connect). Un agent muni d’un jeton peut démarrer et piloter des sessions ici, comme vous le feriez.
+Des agents qui tournent ailleurs (Claude Code sur votre portable, Codex, Cursor ou tout client qui parle MCP, le protocole que les agents utilisent pour appeler des outils) peuvent lister, lire, démarrer et piloter des sessions sur cette machine grâce au serveur MCP de l’app. Chacun a besoin d’un jeton, créé dans [Paramètres → App → Connecter d’autres agents](/settings?s=connect). Vous choisissez ce que chaque jeton autorise.
 
 ![Le jeton que vous copiez après l’avoir créé sous Connecter d’autres agents : le jeton et ce qu’il faut coller dans Claude Code, Codex ou un autre client](images/devices-connect.webp)
 
 1. Cliquez sur [**Nouveau jeton**](/settings?s=connect&find=New%20token), à côté du titre du groupe **Jetons**.
-2. Sous **Nommez-le d’après sa destination**, saisissez par exemple « Claude Code sur mon portable » et cliquez sur **Créer le jeton**.
+2. Sous **Nommez-le d’après sa destination**, saisissez un nom et choisissez **Accès**. Pour **Mémoire d’un projet (lecture seule)**, choisissez aussi le projet. Cliquez sur **Créer le jeton**.
 3. Copiez maintenant ce dont vous avez besoin (il ne sera plus affiché) :
    - **Jeton**, le jeton lui-même.
    - **Claude Code** : une commande qui ajoute le serveur, `claude mcp add --transport http hydor <address>/mcp --header "Authorization: Bearer <token>"`.
@@ -538,7 +538,9 @@ La liste **Jetons** affiche pour chaque jeton son nom, sa date de création et s
 
 ### Ce qu’ils peuvent faire
 
-La ligne [**Ce qu’ils peuvent faire**](/settings?s=connect&find=What%20they%20can%20do), sous les jetons, comporte un (i) qui liste les outils dont dispose un agent muni d’un jeton :
+Avec **Mémoire d’un projet (lecture seule)**, un agent peut utiliser `search_project_memory` et `read_project_memory` pour les notes, le wiki et les documents de ce projet. Il ne peut ni démarrer ni lire des sessions, ni exécuter des apps, ni modifier la mémoire. N’accordez cet accès qu’à un agent auquel vous faites confiance avec ces extraits.
+
+Avec **Sessions et apps**, l’agent peut démarrer et piloter des sessions comme vous. La ligne [**Ce qu’ils peuvent faire**](/settings?s=connect&find=What%20they%20can%20do), sous les jetons, comporte un (i) qui liste les outils dont dispose un agent muni d’un jeton :
 
 - **list_sessions** et **read_session** : retrouver une session et s’y remettre à jour (ses messages, et ses étapes par leur nom).
 - **start_session** : une nouvelle session Claude Code ou Codex avec un premier message, dans n’importe quel dossier, éventuellement dans son propre worktree. Elle répond par un lien que vous pouvez ouvrir.
@@ -589,7 +591,7 @@ Comment les pull requests sont ouvertes et suivies : [Ouvrir une pull request de
 - « Quelles machines cloud sont en cours d’exécution, et combien ont-elles coûté jusqu’ici ? »
 - « Rapatrie les modifications depuis ma machine cloud, puis supprime-la. »
 - « Supprime les machines cloud après 15 minutes d’inactivité au lieu de 30. »
-- « Liste les jetons que d’autres agents utilisent pour joindre cette app, et révoque celui qui s’appelle ancien portable. »
+- « Quels jetons permettent aux autres agents de lire uniquement la mémoire d’un projet ? »
 - « Ajoute mon compte GitHub avec la connexion de la CLI GitHub. »
 - « Envoie à mes discussions Telegram, Discord et Slack les notifications de toutes les sessions, pas seulement de celles qu’elles ont démarrées. »
 - « Quelles discussions sont liées à cette app, dans chaque app de messagerie ? »

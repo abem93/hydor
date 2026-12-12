@@ -137,14 +137,12 @@ Cada tarjeta es de uno de cuatro tipos:
 | **Relacionado** | Algo nuevo que afecta a un proyecto, encontrado con la búsqueda de la propia app, con el enlace y una línea sobre por qué importa. |
 | **Recordatorio** | Lo que dijiste que harías (“recuérdamelo el viernes”, “lo reviso después de la fecha límite”) y los planes con fecha en tus notas de memoria. |
 
-Una tarjeta tiene un título, una línea que dice por qué aparece ahora y estos botones:
+Abre una sugerencia en **Por hacer** para ver por qué apareció, su fuente y cuándo ocurrió. **Abrir** te lleva al original. **Posponer** la oculta hasta mañana por la mañana o el próximo lunes. **No es útil** la descarta y puedes indicar un motivo. Una tarjeta intacta se desvanece al cabo de una semana.
 
-- **Hazlo** abre la página de inicio en la carpeta correcta con un mensaje preparado, que puedes leer y cambiar. No se envía nada hasta que tú lo envías.
-- **Abrir** va a aquello de lo que trata la tarjeta: la sesión, la ejecución, el trabajo o la página; en **Relacionado**, la página web en una pestaña nueva. La tarjeta se queda, así que después de mirar aún puedes pulsar **Hazlo**.
-- **Posponer** la oculta hasta mañana por la mañana o hasta el próximo lunes.
-- **No es útil** la descarta y, si quieres, te pregunta por qué.
-
-Una tarjeta que dejas sin tocar se desvanece al cabo de una semana.
+1. Responde las preguntas que quieras de la tarjeta (hasta tres) y elige **Revisar y delegar**. Tus respuestas se incluyen en un mensaje que puedes editar. Al abrirlo, la tarjeta permanece en **Por hacer**.
+2. En **Marcar como completada**, elige cómo terminar. De forma predeterminada, tú revisas el resultado. También puedes elegir el primer correo enviado mediante la bandeja de salida, el pull request fusionado, el experimento completado correctamente o el trabajo en segundo plano completado correctamente en la sesión que empieces. Elige la finalización automática solo si ese evento basta para terminar la tarea. Las sesiones confidenciales y en la nube siguen separadas.
+3. Envía el mensaje. La tarea pasa a **En curso**. Ábrela para leer los mensajes recientes. **Necesita atención** significa que el agente te necesita, se detuvo o aún no hay confirmación. Aunque el agente diga que terminó, la tarea queda abierta.
+4. **Marcar como completada** confirma que la terminaste tú. **Completadas** muestra las 50 finalizaciones más recientes con sus pruebas. **Volver a abrir** devuelve una tarea a **Por hacer** para empezar de nuevo.
 
 ### Cómo funciona una pasada
 
@@ -157,7 +155,7 @@ Una pasada se ejecuta por las mañanas de los días laborables a la hora que ind
 Lo que deja fuera y lo que aprende:
 
 - Las [sesiones confidenciales](/guide/sessions#keep-a-session-confidential) nunca se leen, el navegador no se lee en absoluto, y lo que ya se sugirió no se vuelve a sugerir.
-- Lo que usas y lo que marcas como **No es útil** (con tu motivo) se muestra al modelo en la siguiente pasada, así que las tarjetas se ajustan mejor a ti con el tiempo.
+- Lo que terminas y lo que marcas como **No es útil** (con tu motivo) se muestra al modelo en la siguiente pasada, así que las tarjetas se ajustan mejor a ti con el tiempo.
 
 Una pasada tiene un tope de coste, de 0,25 $ al principio. Recorta lo que envía para quedar por debajo y omite la pregunta cuando ni una corta cabría. Junto al interruptor, la sección dice cuánto cuesta una pasada con tu modelo: nada con un modelo de este computador, y el uso de tu plan con un modelo que funciona con un plan.
 
@@ -169,11 +167,13 @@ Una pasada tiene un tope de coste, de 0,25 $ al principio. Recorta lo que envía
 
 - [**Sugerencias**](/settings?s=inbox&find=Suggestions): activadas o no.
 - [**Pasada de la mañana**](/settings?s=inbox&find=Morning%20pass): la hora del día.
+- [**Buscar actividad nueva**](/settings?s=inbox&find=Check%20for%20new%20activity) añade una pasada para buscar trabajo nuevo cada tres horas, también los fines de semana. Cada pasada tiene su propio límite de gasto.
+- [**Correo, calendario y notas de reuniones**](/settings?s=inbox&find=Mail%2C%20calendar%20and%20meeting%20notes) permite que las sugerencias de **Recordatorio** usen extractos de esas fuentes. El modelo que elijas podría recibirlos. Ambos interruptores vienen desactivados.
 - [**Modelo de sugerencias**](/settings?s=inbox&find=Suggestion%20model): el modelo auxiliar o uno de los modelos de Custom ([Elegir el modelo auxiliar](/guide/agents-models#choose-the-helper-model)).
 - [**Máximo por pasada**](/settings?s=inbox&find=Most%20a%20pass%20may%20cost): el tope.
 - [**Ejecutar ahora**](/settings?s=inbox&find=Run%20now): hace las tarjetas ahora y dice qué encontró y cuánto costó la última pasada.
 - **Tipos**: un interruptor para cada uno de los cuatro tipos.
-- [**Usadas**](/settings?s=inbox&find=Acted%20on): con qué frecuencia usaste una tarjeta de cada tipo (**Hazlo** o **Abrir**, sobre todas las mostradas) y cuántas marcaste como no útiles.
+- [**Completadas**](/settings?s=inbox&find=Acted%20on): con qué frecuencia completaste una tarea de cada tipo, del total mostrado, y cuántas marcaste como no útiles.
 
 ## El número en el botón de la bandeja de entrada
 
@@ -377,5 +377,5 @@ Los agentes pueden leer lo que está esperándote y enviar una notificación de 
 - «Silencia esta sesión durante una hora, pero avísame cuando me necesite.» o «Desactiva las notificaciones de mi proyecto Tesis hasta mañana.»
 - «¿Cuáles de mis sesiones y proyectos tienen las notificaciones reducidas?»
 - “Activa las sugerencias en mi bandeja de entrada y haz una pasada ahora.”
-- “¿Qué tipos de tarjetas de sugerencias uso de verdad? Desactiva los que nunca uso.”
+- “¿Qué tareas sugeridas completé esta semana y cuáles aún necesitan mi atención?”
 - “¿Hay alguna sesión en pausa en un punto de control de gasto?”

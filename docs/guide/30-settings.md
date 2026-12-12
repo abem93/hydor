@@ -107,9 +107,9 @@ You don’t have to know where an option lives: type what you want in the search
 
 ### Connect other agents
 
-[Settings → Connect other agents](/settings?s=connect): let agents elsewhere start and steer sessions here, through this app’s MCP server. More in [Phones, other machines and sharing](/guide/devices).
+[Settings → Connect other agents](/settings?s=connect): give outside agents session access or read-only access to one project’s memory through MCP. More in [Phones, other machines and sharing](/guide/devices).
 
-- [**New token**](/settings?s=connect&find=New%20token): A token for an agent elsewhere to start and steer sessions here.
+- [**New token**](/settings?s=connect&find=New%20token): Choose session access or read-only access to one project’s memory for each token.
 - [**What they can do**](/settings?s=connect&find=What%20they%20can%20do): The tools an agent with a token gets.
 
 ### Machines
@@ -426,6 +426,8 @@ You don’t have to know where an option lives: type what you want in the search
 
 - [**Suggestions**](/settings?s=inbox&find=Suggestions): A few cards a day in the Inbox on what to pick up, what changed, what is new that bears on your work and what you said you would do.
 - [**Morning pass**](/settings?s=inbox&find=Morning%20pass): The time of day the weekday pass looks through your work; it also runs when you come back after more than a day away.
+- [**Check for new activity**](/settings?s=inbox&find=Check%20for%20new%20activity): Look for new commitments and changes every three hours, including weekends. Each pass has its own cost cap.
+- [**Mail, calendar and meeting notes**](/settings?s=inbox&find=Mail%2C%20calendar%20and%20meeting%20notes): Include recent excerpts from these sources in reminders. The suggestion model may receive them.
 - [**Suggestion model**](/settings?s=inbox&find=Suggestion%20model): The model that writes the cards: the helper model, or one of Custom’s models.
 - [**Most a pass may cost**](/settings?s=inbox&find=Most%20a%20pass%20may%20cost): The most one pass may cost; it cuts what it sends to stay under it.
 - [**Run now**](/settings?s=inbox&find=Run%20now): Looks through your recent work and makes the cards now.
@@ -433,7 +435,7 @@ You don’t have to know where an option lives: type what you want in the search
 - [**Heads-up suggestions**](/settings?s=inbox&find=Heads-up%20suggestions): Cards about something that changed for work in progress.
 - [**Related suggestions**](/settings?s=inbox&find=Related%20suggestions): Cards about something new on the web that bears on a project, found with the app’s own search.
 - [**Reminder suggestions**](/settings?s=inbox&find=Reminder%20suggestions): Cards about what you said you would do, and plans with a date in your memory notes.
-- [**Acted on**](/settings?s=inbox&find=Acted%20on): How often you used a card, by kind: Do it or Open out of all shown; the next pass learns from it.
+- [**Acted on**](/settings?s=inbox&find=Acted%20on): How often you finished a task out of all the suggestions of that kind. The next pass learns from completed work and what you mark not useful.
 
 ### Your agents
 

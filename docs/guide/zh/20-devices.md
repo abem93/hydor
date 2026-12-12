@@ -520,12 +520,12 @@ flowchart TD
 
 ## 将其他智能体连接到此应用
 
-在其他地方运行的智能体（例如你笔记本电脑上的 Claude Code、Codex、Cursor，或任何支持 MCP 的客户端；MCP 是智能体调用工具时使用的协议），可以通过应用自带的 MCP 服务器，列出、读取、启动并引导这台机器上的会话。每个智能体都需要一个令牌，可在 [设置 → 应用 → 连接其他智能体](/settings?s=connect) 中创建。持有令牌的智能体可以像你一样，在这里启动并引导会话。
+在其他地方运行的智能体（例如你笔记本电脑上的 Claude Code、Codex、Cursor，或任何支持 MCP 的客户端；MCP 是智能体调用工具时使用的协议），可以通过应用自带的 MCP 服务器，列出、读取、启动并引导这台机器上的会话。每个智能体都需要一个令牌，可在 [设置 → 应用 → 连接其他智能体](/settings?s=connect) 中创建。你可以选择每个令牌允许的访问权限。
 
 ![在“连接其他智能体”下创建令牌后复制的内容：令牌本身，以及要粘贴到 Claude Code、Codex 或其他客户端中的内容](images/devices-connect.webp)
 
 1. 点击 **Tokens** 组标题旁边的 [**新建令牌**](/settings?s=connect&find=New%20token)。
-2. 在 **按它要用在哪里来命名** 下，输入类似“我笔记本上的 Claude Code”的名称，然后点击 **创建令牌**。
+2. 在 **按它要用在哪里来命名** 下输入名称，并选择 **访问权限**。若选择**一个项目的记忆（只读）**，还需选择项目。点击 **创建令牌**。
 3. 立即复制你需要的内容（之后不会再显示）：
    - **令牌**：令牌本身。
    - **Claude Code**：用于添加该服务器的命令，`claude mcp add --transport http hydor <address>/mcp --header "Authorization: Bearer <token>"`。
@@ -538,7 +538,9 @@ flowchart TD
 
 ### 它们能做什么
 
-令牌下方的 [**它们能做什么**](/settings?s=connect&find=What%20they%20can%20do) 一行有一个 (i)，其中列出了持有令牌的智能体可以使用的工具：
+选择**一个项目的记忆（只读）**后，智能体可以使用 `search_project_memory` 和 `read_project_memory` 搜索并读取该项目的备注、Wiki 和文档。它无法启动或读取会话、运行应用或更改记忆。只向你信任其查看这些摘录的智能体授予访问权限。
+
+选择**会话和应用**后，智能体可以像你一样启动并引导会话。令牌下方的 [**它们能做什么**](/settings?s=connect&find=What%20they%20can%20do) 一行有一个 (i)，其中列出了可用工具：
 
 - **list_sessions** 和 **read_session**：查找会话并了解其进展（它的消息，以及按名称列出的步骤）。
 - **start_session**：新建一个 Claude Code 或 Codex 会话并附带第一条消息，可在任意文件夹中，也可选择在它自己的工作树中。它会返回一个你可以打开的链接。

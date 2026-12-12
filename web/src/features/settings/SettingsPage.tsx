@@ -72,7 +72,7 @@ const GROUPS: { label: string; items: SectionDef[] }[] = [
       { id: 'users', label: 'Users', icon: Users, sub: 'Accounts, roles, permissions and monthly AI budgets for people using this Hydor' },
       { id: 'signatures', label: 'Signatures', icon: Signature, sub: 'Your signature and initials, drawn once and kept encrypted, for the documents you sign' },
       { id: 'scm', label: 'Source control', icon: GitPullRequest, sub: 'GitHub and Gitea accounts for opening pull requests' },
-      { id: 'connect', label: 'Connect other agents', icon: Cable, sub: 'Let agents elsewhere start and steer sessions here, through this app’s MCP server' },
+      { id: 'connect', label: 'Connect other agents', icon: Cable, sub: 'Give outside agents session access or read-only access to one project’s memory through MCP' },
       { id: 'machines', label: 'Machines', icon: Server, sub: 'Other machines running Hydor, to use from here, and access to this one' },
     ],
   },

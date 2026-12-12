@@ -20,7 +20,7 @@ interface Models {
 
 /** "3 of 8 used · 1 not useful", or that none was shown yet. */
 const rateText = (s: { shown: number; acted: number; dismissed: number; rate: number | null }) =>
-  s.rate === null ? 'No card yet' : `${s.acted} of ${s.shown} used (${Math.round(s.rate * 100)}%)${s.dismissed ? ` · ${s.dismissed} marked not useful` : ''}`;
+  s.rate === null ? 'No card yet' : `${s.acted} of ${s.shown} completed (${Math.round(s.rate * 100)}%)${s.dismissed ? ` · ${s.dismissed} marked not useful` : ''}`;
 
 export function SuggestionsSettingsBody() {
   const st = useSuggestions((x) => x.state);
@@ -54,13 +54,23 @@ export function SuggestionsSettingsBody() {
       <Group
         title="Suggestions"
         hint="A few cards a day in the Inbox: what to pick up, what changed, what is new that bears on your work, what you said you would do"
-        info="Most of the work is done on this computer from what the app keeps: your sessions, runs, jobs, scheduled tasks, pull requests and memory notes. One question goes to the model below, with what you used and what you marked not useful. Sessions marked Confidential are never read, and nothing is started or sent without you: Do it opens a message you can change first."
+        info="The model gets a summary of recent work, completed suggestions and feedback. Confidential sessions and browsing are excluded. You can review the message and choose how to confirm completion before you start a session."
       >
         <Row label="Suggestions" hint={st.costNote} control={<Switch on={s.on} onChange={(on) => void saveSuggestionSettings({ on })} label="Suggestions" />} />
         <Row
           label="Morning pass"
           hint={`Weekdays at ${time}, and when you come back after more than a day away`}
           control={<input type="time" aria-label="Morning pass" value={s.time} disabled={!s.on} onChange={(e) => e.target.value && void saveSuggestionSettings({ time: e.target.value })} className={`${inputCls} w-32`} />}
+        />
+        <Row
+          label="Check for new activity"
+          hint="Look for new commitments and changes every three hours, including weekends. Each pass has its own cost cap."
+          control={<Switch on={s.continuous} disabled={!s.on} onChange={(continuous) => void saveSuggestionSettings({ continuous })} label="Check for new activity" />}
+        />
+        <Row
+          label="Mail, calendar and meeting notes"
+          hint="Include recent excerpts from these sources in reminders. The suggestion model may receive them."
+          control={<Switch on={s.connected} disabled={!s.on || !s.kinds.includes('reminder')} onChange={(connected) => void saveSuggestionSettings({ connected })} label="Mail, calendar and meeting notes" />}
         />
         <Row
           label="Suggestion model"
@@ -96,7 +106,7 @@ export function SuggestionsSettingsBody() {
           <Row key={k.value} label={`${k.label} suggestions`} hint={k.hint} control={<Switch on={s.kinds.includes(k.value)} onChange={(on) => toggleKind(k.value, on)} label={`${k.label} suggestions`} />} />
         ))}
       </Group>
-      <Group title="Acted on" hint="How often you used a card: Do it or Open, out of all the cards of that kind. The next pass learns from this and from what you mark not useful">
+      <Group title="Acted on" hint="How often you finished a task out of all the suggestions of that kind. The next pass learns from completed work and what you mark not useful.">
         {st.stats.map((k) => (
           <Row key={k.kind} label={KIND_LABEL[k.kind]} control={<span className="text-[13px] text-fg-2">{rateText(k)}</span>} />
         ))}

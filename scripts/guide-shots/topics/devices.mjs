@@ -131,6 +131,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, sessio
         await p.click(anyButton('New token'), { wait: 800 });
         await p.click('[role="dialog"] input', { wait: 200 });
         await p.type('Claude Code on my laptop');
+        await p.eval(`(() => { const access = document.querySelector('[role="dialog"] select'); access.value = 'sessions'; access.dispatchEvent(new Event('change', { bubbles: true })); })()`);
         await p.click(button('Make token'), { wait: 1500 });
         await p.park();
         await sleep(400);

@@ -10,8 +10,19 @@ export const isSuggestionKind = (k: unknown): k is SuggestionKind => SUGGESTION_
 /** The words each kind goes by on the cards and in Settings. */
 export const KIND_LABEL: Record<SuggestionKind, string> = { pickup: 'Pick up', 'heads-up': 'Heads-up', related: 'Related', reminder: 'Reminder' };
 
-/** new: shown; done: Do it was pressed; snoozed: back after `snoozeUntil`; dismissed: Not useful; faded: left alone for a week. */
-export type SuggestionStatus = 'new' | 'done' | 'snoozed' | 'dismissed' | 'faded';
+/** Working and attention are linked to an actual session. Opening a draft never changes the status. */
+export type SuggestionStatus = 'new' | 'working' | 'attention' | 'done' | 'snoozed' | 'dismissed' | 'faded';
+
+export interface SuggestionEvidence {
+  text: string;
+  at: number;
+  path?: string;
+  link?: string;
+}
+
+/** Only the person choosing how to finish the task can opt into automatic checks. */
+export const COMPLETION_RULES = ['manual', 'mail', 'merge', 'run', 'job'] as const;
+export type CompletionRule = (typeof COMPLETION_RULES)[number];
 
 export interface Suggestion {
   id: string;
@@ -20,9 +31,9 @@ export interface Suggestion {
   title: string;
   /** Why now, in a sentence or two. */
   why: string;
-  /** The message Do it starts a session with (the person may edit it first); none for a card that only informs. */
+  /** The editable draft for a new session. A purely informational card has none. */
   prompt?: string;
-  /** The folder Do it starts in, and the project it belongs to. */
+  /** The folder a delegated session starts in, and the project it belongs to. */
   cwd?: string;
   space?: string;
   /** Where Open goes in the app (a session, a run, a page). */
@@ -32,12 +43,19 @@ export interface Suggestion {
   /** The session, run or job it is about. */
   about?: string;
   status: SuggestionStatus;
+  evidence?: SuggestionEvidence[];
+  questions?: { text: string; options?: string[] }[];
+  session?: string;
+  rule?: CompletionRule;
+  attention?: string;
+  completion?: SuggestionEvidence;
+  completedAt?: number;
   /** When it was made, and when it comes back if snoozed. */
   at: number;
   snoozeUntil?: number;
 }
 
-/** The acted-on rate of one kind: cards shown, those Do it or Open was pressed on, those marked Not useful. */
+/** The share of cards of this kind that were completed. */
 export interface KindStats {
   kind: SuggestionKind;
   shown: number;
@@ -52,7 +70,7 @@ export interface PassInfo {
   id: string;
   at: number;
   /** How it started: the morning's time, the person's return after a day or more, or Run now. */
-  trigger: 'morning' | 'return' | 'manual';
+  trigger: 'morning' | 'return' | 'manual' | 'activity';
   /** Cards it made. */
   made: number;
   /** What the model call cost, in US dollars (0: none was made, or it is not priced). */
@@ -65,6 +83,8 @@ export interface PassInfo {
 
 export interface SuggestionSettings {
   on: boolean;
+  continuous: boolean;
+  connected: boolean;
   /** Local time of the morning pass, "HH:MM". */
   time: string;
   kinds: SuggestionKind[];
@@ -74,7 +94,7 @@ export interface SuggestionSettings {
   capUsd: number;
 }
 
-export const DEFAULT_SUGGESTION_SETTINGS: SuggestionSettings = { on: false, time: '08:00', kinds: [...SUGGESTION_KINDS], model: 'helper', capUsd: 0.25 };
+export const DEFAULT_SUGGESTION_SETTINGS: SuggestionSettings = { on: false, continuous: false, connected: false, time: '08:00', kinds: [...SUGGESTION_KINDS], model: 'helper', capUsd: 0.25 };
 
 /** The most cards a pass makes, and how long an unanswered card stays. */
 export const MOST_PER_PASS = 5;

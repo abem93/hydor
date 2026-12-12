@@ -41,7 +41,7 @@ export async function saveSuggestionSettings(patch: Partial<SuggestionSettings>)
 }
 
 /** What the person did with a card. */
-export async function answerSuggestion(id: string, body: { action: 'do' | 'open' | 'snooze' | 'dismiss'; until?: 'tomorrow' | 'week'; reason?: string }) {
+export async function answerSuggestion(id: string, body: { action: 'do' | 'open' | 'snooze' | 'dismiss' | 'complete' | 'reopen'; until?: 'tomorrow' | 'week'; reason?: string }) {
   try {
     await post(`/api/suggestions/${encodeURIComponent(id)}/act`, body);
   } catch (e) {

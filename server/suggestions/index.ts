@@ -8,7 +8,7 @@
 //   GET/PUT /api/suggestions/settings   on, time, kinds, model, cost cap
 //   POST /api/suggestions/run           a pass now (Settings → Inbox → Run now)
 //   POST /api/suggestions/offer         the one-time offer in the Inbox: accepted or declined
-//   POST /api/suggestions/:id/act       do, open, snooze or dismiss a card
+//   POST /api/suggestions/:id/act       complete, reopen, snooze, dismiss or preview a card
 import type { SuggestionsState, PassInfo, SuggestionSettings } from '../../shared/suggestions.ts';
 import { minutesOf } from '../../shared/suggestions.ts';
 import type { ToolInfo } from '../../shared/types.ts';
@@ -20,6 +20,8 @@ import { customModel, helper, helperCost } from '../helper.ts';
 import { searchService } from '../search/index.ts';
 import { allSpaces } from '../spaces/index.ts';
 import { buildDigest } from './digest.ts';
+import { enrichDigest } from './sources.ts';
+import { isDelegating, refreshTasks } from './tracking.ts';
 import { runPass, type PassDeps } from './pass.ts';
 import { activeCards, answerCard, answerOffer, kindStats, lastPass, offerDeclined, setSuggestionSettings, suggestionSettings, suggestionTables, tidy } from './store.ts';
 
@@ -41,10 +43,12 @@ export function passDue(o: { settings: SuggestionSettings; now: number; last?: P
   const d = new Date(now);
   const day = d.getDay();
   const at = minutesOf(settings.time);
-  if (at === null || day === 0 || day === 6) return null;
+  // Opt-in background passes look at new activity only, at most once every three hours.
+  const activity = settings.continuous && now - since >= 3 * 3_600_000 ? 'activity' : null;
+  if (at === null || day === 0 || day === 6) return activity;
   const today = new Date(now);
   today.setHours(Math.floor(at / 60), at % 60, 0, 0);
-  return now >= today.getTime() && since < today.getTime() ? 'morning' : null;
+  return now >= today.getTime() && since < today.getTime() ? 'morning' : activity;
 }
 
 /** The pending to-dos a session's last to-do list left, from its transcript. */
@@ -60,7 +64,7 @@ let timer: NodeJS.Timeout | null = null;
 let running = false;
 let deps: Deps | null = null;
 
-function passDeps(d: Deps, now: () => number): PassDeps {
+function passDeps(d: Deps, now: () => number, since?: number): PassDeps {
   const db = d.db;
   return {
     db,
@@ -69,8 +73,9 @@ function passDeps(d: Deps, now: () => number): PassDeps {
       running = on;
       d.broadcast({ t: 'feature', id: 'suggestions', data: { running: on } });
     },
-    digest: () =>
-      buildDigest({
+    digest: async () => {
+      const settings = suggestionSettings(db);
+      let digest = await buildDigest({
         db,
         now: now(),
         spaces: allSpaces(db).map((s) => ({ id: s.id, name: s.name, folder: s.folder })),
@@ -81,7 +86,11 @@ function passDeps(d: Deps, now: () => number): PassDeps {
             return [];
           }
         },
-      }),
+      });
+      if (settings.kinds.includes('reminder')) digest = await enrichDigest(d, digest, settings.connected);
+      if (since !== undefined) digest.items = digest.items.filter((i) => i.at > since && !i.hint.includes('related'));
+      return digest;
+    },
     ask: (q) => helper(db, { system: q.system, prompt: q.prompt, model: q.model, maxTokens: q.maxTokens, timeoutMs: 120_000, task: 'writing your Inbox suggestions', onCost: q.onCost }),
     async search(query) {
       const s = searchService();
@@ -108,10 +117,19 @@ export function costNote(db: DB): string {
 }
 
 export function suggestionsState(d: Deps, now = Date.now()): SuggestionsState {
+  refreshTasks(d, now);
   const settings = suggestionSettings(d.db);
   return {
     settings,
-    items: activeCards(d.db, now),
+    items: activeCards(d.db, now).map((card) => {
+      if (!card.session) return card;
+      const linked = d.sessions.summary(card.session);
+      if (!linked || linked.extra?.confidential) {
+        delete card.session;
+        if (card.completion?.path?.startsWith('/s/')) delete card.completion.path;
+      }
+      return card;
+    }),
     stats: kindStats(d.db),
     last: lastPass(d.db),
     offer: !settings.on && !offerDeclined(d.db),
@@ -123,7 +141,8 @@ export function suggestionsState(d: Deps, now = Date.now()): SuggestionsState {
 /** Runs a pass now (a second one while one runs is refused). */
 export async function runNow(d: Deps, trigger: PassInfo['trigger']) {
   if (running) throw new HttpError(409, 'A pass is already running');
-  const r = await runPass(passDeps(d, Date.now), trigger);
+  const since = trigger === 'activity' ? (lastPass(d.db)?.at ?? Date.now() - 3 * 3_600_000) : undefined;
+  const r = await runPass(passDeps(d, Date.now, since), trigger);
   d.broadcast({ t: 'feature', id: 'suggestions', data: { changed: true } });
   return r;
 }
@@ -131,6 +150,7 @@ export async function runNow(d: Deps, trigger: PassInfo['trigger']) {
 async function tick() {
   if (!deps || running) return;
   try {
+    if (refreshTasks(deps)) deps.broadcast({ t: 'feature', id: 'suggestions', data: { changed: true } });
     const trigger = passDue({ settings: suggestionSettings(deps.db), now: Date.now(), last: lastPass(deps.db), visits: visitsOf(deps.db) });
     if (trigger) await runNow(deps, trigger);
   } catch (e) {
@@ -147,7 +167,7 @@ export const suggestions: Feature = {
     d.app.put('/api/suggestions/settings', async (req) => {
       const was = suggestionSettings(d.db);
       const next = setSuggestionSettings(d.db, req.body, (id) => !!customModel(id));
-      // Turning them on is answering the offer; turning them off puts away what waits.
+      // Turning suggestions on answers the offer. Existing tasks remain available.
       if (next.on && !was.on) answerOffer(d.db, 'accepted');
       d.broadcast({ t: 'feature', id: 'suggestions', data: { changed: true } });
       return next;
@@ -166,7 +186,9 @@ export const suggestions: Feature = {
     });
     d.app.post('/api/suggestions/:id/act', async (req) => {
       const b = (req.body ?? {}) as { action?: unknown; until?: unknown; reason?: unknown };
-      const card = answerCard(d.db, (req.params as { id: string }).id, b, Date.now());
+      const id = (req.params as { id: string }).id;
+      if (isDelegating(id)) throw new HttpError(409, 'Delegation is in progress.');
+      const card = answerCard(d.db, id, b, Date.now());
       d.broadcast({ t: 'feature', id: 'suggestions', data: { changed: true } });
       return { card };
     });

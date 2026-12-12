@@ -37,6 +37,10 @@ export function suggestionTables(db: DB) {
       id text primary key, at integer not null, trigger text not null, made integer not null, cost_usd real not null default 0, asked integer not null default 0, note text
     );
   `);
+  const columns = new Set((db.prepare('pragma table_info(suggestions)').all() as { name: string }[]).map((c) => c.name));
+  for (const name of ['evidence', 'questions', 'session', 'rule', 'attention', 'completion']) {
+    if (!columns.has(name)) db.exec(`alter table suggestions add column ${name} text`);
+  }
   made.add(db);
 }
 
@@ -52,6 +56,8 @@ export function suggestionSettings(db: DB): SuggestionSettings {
   const kinds = Array.isArray(v.kinds) ? SUGGESTION_KINDS.filter((k) => v.kinds!.includes(k)) : d.kinds;
   return {
     on: v.on === true,
+    continuous: v.continuous === true,
+    connected: v.connected === true,
     time: typeof v.time === 'string' && minutesOf(v.time) !== null ? v.time : d.time,
     kinds,
     model: typeof v.model === 'string' && v.model ? v.model : d.model,
@@ -68,6 +74,11 @@ export function setSuggestionSettings(db: DB, patch: unknown, knownModel: (id: s
   if (p.on !== undefined) {
     if (typeof p.on !== 'boolean') throw new HttpError(400, 'on: true to turn suggestions on, false to turn them off.');
     next.on = p.on;
+  }
+  for (const flag of ['continuous', 'connected'] as const) {
+    if (p[flag] === undefined) continue;
+    if (typeof p[flag] !== 'boolean') throw new HttpError(400, `${flag}: true or false`);
+    next[flag] = p[flag];
   }
   if (p.time !== undefined) {
     if (typeof p.time !== 'string' || minutesOf(p.time) === null) throw new HttpError(400, 'time: the morning pass’s time of day, like "08:00".');
@@ -111,6 +122,12 @@ interface Row {
   link: string | null;
   about: string | null;
   source: string;
+  evidence: string | null;
+  questions: string | null;
+  session: string | null;
+  rule: Suggestion['rule'] | null;
+  attention: string | null;
+  completion: string | null;
   status: SuggestionStatus;
   snooze_until: number | null;
   created_at: number;
@@ -131,6 +148,12 @@ const view = (r: Row): Suggestion => ({
   ...(r.link ? { link: r.link } : {}),
   ...(r.about ? { about: r.about } : {}),
   status: r.status,
+  ...(r.evidence ? { evidence: JSON.parse(r.evidence) } : {}),
+  ...(r.questions ? { questions: JSON.parse(r.questions) } : {}),
+  ...(r.session ? { session: r.session } : {}),
+  ...(r.rule ? { rule: r.rule } : {}),
+  ...(r.attention ? { attention: r.attention } : {}),
+  ...(r.completion ? { completion: JSON.parse(r.completion), completedAt: r.acted_at ?? undefined } : {}),
   at: r.created_at,
   ...(r.snooze_until ? { snoozeUntil: r.snooze_until } : {}),
 });
@@ -147,10 +170,12 @@ export function tidy(db: DB, now: number) {
   db.prepare(`update suggestions set status = 'new', snooze_until = null where status = 'snoozed' and snooze_until <= ?`).run(now);
 }
 
-/** The cards to show now: new ones, newest first. */
+/** Unfinished tasks never expire. Bound the history sent with every refresh. */
 export function activeCards(db: DB, now: number): Suggestion[] {
   tidy(db, now);
-  return (db.prepare(`select * from suggestions where status = 'new' order by created_at desc, rowid desc`).all() as Row[]).map(view);
+  const open = db.prepare(`select * from suggestions where status in ('new', 'working', 'attention') order by created_at desc, rowid desc`).all();
+  const history = db.prepare(`select * from suggestions where status = 'done' and completion is not null order by acted_at desc limit 50`).all();
+  return ([...open, ...history] as Row[]).map(view);
 }
 
 export function cardById(db: DB, id: string): Suggestion | null {
@@ -162,13 +187,13 @@ export function cardById(db: DB, id: string): Suggestion | null {
 export function addCards(db: DB, cards: NewCard[], pass: string, now: number): Suggestion[] {
   suggestionTables(db);
   const put = db.prepare(
-    `insert into suggestions (id, kind, title, why, prompt, cwd, space, path, link, about, source, status, created_at, pass) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?)`,
+    `insert into suggestions (id, kind, title, why, prompt, cwd, space, path, link, about, source, status, created_at, pass, evidence, questions) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?, ?, ?)`,
   );
   const out: Suggestion[] = [];
   for (const c of cards) {
     const id = crypto.randomUUID();
-    put.run(id, c.kind, c.title, c.why, c.prompt ?? null, c.cwd ?? null, c.space ?? null, c.path ?? null, c.link ?? null, c.about ?? null, c.source, now, pass);
-    out.push({ id, kind: c.kind, title: c.title, why: c.why, ...(c.prompt ? { prompt: c.prompt } : {}), ...(c.cwd ? { cwd: c.cwd } : {}), ...(c.space ? { space: c.space } : {}), ...(c.path ? { path: c.path } : {}), ...(c.link ? { link: c.link } : {}), ...(c.about ? { about: c.about } : {}), status: 'new', at: now });
+    put.run(id, c.kind, c.title, c.why, c.prompt ?? null, c.cwd ?? null, c.space ?? null, c.path ?? null, c.link ?? null, c.about ?? null, c.source, now, pass, c.evidence ? JSON.stringify(c.evidence) : null, c.questions ? JSON.stringify(c.questions) : null);
+    out.push(cardById(db, id)!);
   }
   return out;
 }
@@ -176,10 +201,10 @@ export function addCards(db: DB, cards: NewCard[], pass: string, now: number): S
 /** The sources suggested within REMEMBER_MS: what a new pass leaves out. */
 export function suggestedSources(db: DB, now: number): Set<string> {
   suggestionTables(db);
-  return new Set((db.prepare('select source from suggestions where created_at > ?').all(now - REMEMBER_MS) as { source: string }[]).map((r) => r.source));
+  return new Set((db.prepare("select source from suggestions where created_at > ? or status in ('working', 'attention')").all(now - REMEMBER_MS) as { source: string }[]).map((r) => r.source));
 }
 
-export type CardAction = 'do' | 'open' | 'snooze' | 'dismiss';
+export type CardAction = 'do' | 'open' | 'snooze' | 'dismiss' | 'complete' | 'reopen';
 const DAY = 86_400_000;
 
 /** The time a snooze ends: tomorrow at 08:00, next Monday at 08:00, or a given time. */
@@ -198,25 +223,36 @@ export function snoozeEnd(now: number, until: unknown): number {
   throw new HttpError(400, 'until: "tomorrow", "week", or a time in the future.');
 }
 
-/**
- * What the person did with a card. Do it marks it done; Open keeps it (you may look first, then still do it) but counts as
- * acting on it; Snooze hides it until its time; Not useful drops it, with a reason if given, which the next pass learns from.
- */
+/** A draft is only a preview. Finish explicitly or with evidence from the delegated session. */
+export function finishCard(db: DB, id: string, proof: NonNullable<Suggestion['completion']>, now: number) {
+  db.prepare(`update suggestions set status = 'done', acted_at = ?, action = 'complete', attention = null, completion = ?
+    where id = ? and status in ('new', 'working', 'attention')`).run(now, JSON.stringify(proof), id);
+}
+
 export function answerCard(db: DB, id: string, a: { action?: unknown; until?: unknown; reason?: unknown }, now: number): Suggestion {
   suggestionTables(db);
   const card = cardById(db, id);
   if (!card) throw new HttpError(404, 'No such suggestion');
   const action = a.action as CardAction;
-  if (action === 'do') {
-    db.prepare(`update suggestions set status = 'done', acted_at = coalesce(acted_at, ?), action = 'do' where id = ?`).run(now, id);
-  } else if (action === 'open') {
-    db.prepare(`update suggestions set acted_at = coalesce(acted_at, ?), action = coalesce(action, 'open') where id = ?`).run(now, id);
+  if (action === 'do' || action === 'open') return card;
+  if (!['snooze', 'dismiss', 'complete', 'reopen'].includes(action)) throw new HttpError(400, 'action: do, open, complete, reopen, snooze or dismiss.');
+  if (action === 'complete') {
+    if (card.status === 'done') return card;
+    if (!['new', 'working', 'attention'].includes(card.status)) throw new HttpError(409, 'This suggestion is no longer active.');
+    finishCard(db, id, { text: 'Marked done by you', at: now }, now);
+  } else if (action === 'reopen') {
+    if (card.status !== 'done') throw new HttpError(409, 'Only completed work can be reopened.');
+    // A reopened card must not close itself again on the same signal.
+    db.prepare(`update suggestions set status = 'new', acted_at = null, action = null, completion = null,
+      attention = null, session = null, rule = null, created_at = ? where id = ?`).run(now, id);
+  } else if (card.status !== 'new') {
+    throw new HttpError(409, 'This suggestion changed. Refresh the Inbox.');
   } else if (action === 'snooze') {
     db.prepare(`update suggestions set status = 'snoozed', snooze_until = ? where id = ?`).run(snoozeEnd(now, a.until), id);
   } else if (action === 'dismiss') {
     const reason = typeof a.reason === 'string' ? a.reason.replace(/\s+/g, ' ').trim().slice(0, 300) : '';
     db.prepare(`update suggestions set status = 'dismissed', action = 'dismiss', reason = ? where id = ?`).run(reason || null, id);
-  } else throw new HttpError(400, 'action: do, open, snooze or dismiss.');
+  }
   return cardById(db, id)!;
 }
 
@@ -232,8 +268,9 @@ export interface Feedback {
 /** The latest cards that were acted on, and those marked Not useful with why, for the model to see as examples. */
 export function feedback(db: DB, n = 6): Feedback {
   suggestionTables(db);
-  const useful = db.prepare(`select kind, title from suggestions where acted_at is not null and action != 'dismiss' order by acted_at desc limit ?`).all(n) as { kind: SuggestionKind; title: string }[];
-  const notUseful = db.prepare(`select kind, title, reason from suggestions where status = 'dismissed' order by created_at desc limit ?`).all(n) as { kind: SuggestionKind; title: string; reason: string | null }[];
+  const local = "source not like 'mail:%' and source not like 'calendar:%' and source not like 'app-run:%'";
+  const useful = db.prepare(`select kind, title from suggestions where status = 'done' and completion is not null and ${local} order by acted_at desc limit ?`).all(n) as { kind: SuggestionKind; title: string }[];
+  const notUseful = db.prepare(`select kind, title, reason from suggestions where status = 'dismissed' and ${local} order by created_at desc limit ?`).all(n) as { kind: SuggestionKind; title: string; reason: string | null }[];
   const faded = db.prepare(`select kind, count(*) as n from suggestions where status = 'faded' group by kind order by n desc`).all() as { kind: SuggestionKind; n: number }[];
   return {
     useful,
@@ -246,7 +283,7 @@ export function feedback(db: DB, n = 6): Feedback {
 export function kindStats(db: DB): KindStats[] {
   suggestionTables(db);
   const rows = db
-    .prepare(`select kind, count(*) as shown, sum(case when acted_at is not null and action != 'dismiss' then 1 else 0 end) as acted, sum(case when status = 'dismissed' then 1 else 0 end) as dismissed from suggestions group by kind`)
+    .prepare(`select kind, count(*) as shown, sum(case when status = 'done' and completion is not null then 1 else 0 end) as acted, sum(case when status = 'dismissed' then 1 else 0 end) as dismissed from suggestions group by kind`)
     .all() as { kind: SuggestionKind; shown: number; acted: number; dismissed: number }[];
   return SUGGESTION_KINDS.map((kind) => {
     const r = rows.find((x) => x.kind === kind);

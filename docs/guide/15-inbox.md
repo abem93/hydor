@@ -124,7 +124,7 @@ Besides what waits on you, the inbox can show a few **Suggestions** a day: cards
 
 They are off until you turn them on: the inbox offers them once, with **Turn on** and **Not now**, and [Settings → Capabilities → Inbox](/settings?s=inbox) has the switch.
 
-![Four suggestion cards, one of each kind: Pick up, Heads-up, Related and Reminder, each with Do it, Open, Snooze and Not useful](images/inbox-suggestions.webp)
+![Inbox tasks with a source, a question and the option to review the message before delegation](images/inbox-suggestions.webp)
 
 ### The cards
 
@@ -137,14 +137,12 @@ Each card is one of four kinds:
 | **Related** | Something new that bears on a project, found with the app's own search, with the link and a line on why it matters. |
 | **Reminder** | What you said you would do ("remind me on Friday", "I'll check this after the deadline"), and plans with a date in your memory notes. |
 
-A card has a title, a line on why it is there now, and these buttons:
+Open a suggestion under **To do** to see why it came up, the source and when it happened. **Open** takes you to the original. **Snooze** hides it until tomorrow morning or next Monday. **Not useful** dismisses it, with an optional reason. An untouched card fades after a week.
 
-- **Do it** opens the start page in the right folder with a message ready, which you can read and change. Nothing is sent until you send it.
-- **Open** goes to what the card is about: the session, run, job or page, or for **Related** the web page, in a new tab. The card stays, so you can still **Do it** after looking.
-- **Snooze** hides it until tomorrow morning or next Monday.
-- **Not useful** drops it, and asks why if you want to say.
-
-A card you leave alone fades after a week.
+1. Answer any of the questions on the card (up to three) and choose **Review & delegate**. Your answers go into a message you can edit. Opening it leaves the card in **To do**.
+2. Under **Mark done**, choose how to finish. By default you review the result yourself. You can instead choose the first email sent through the Outbox, merged pull request, successful experiment or successful background job in the session you start. Pick automatic completion only when that event is enough to finish the task. Confidential and cloud sessions stay separate.
+3. Send the message. The task moves to **Working**. Open it to read recent messages. **Needs attention** means the agent needs you, stopped or has no confirmation yet. An agent saying it finished leaves the task open.
+4. **Mark done** confirms completion yourself. **Done** shows the latest 50 completions with the evidence. **Reopen** returns one to **To do** for a fresh start.
 
 ### How a pass works
 
@@ -157,7 +155,7 @@ A pass runs on weekday mornings at the time you set (08:00 at first), and again 
 What it leaves out and what it learns:
 
 - [Confidential sessions](/guide/sessions#keep-a-session-confidential) are never read, the browser is not read at all, and what was suggested already is not suggested again.
-- What you use and what you mark **Not useful** (with your reason) is shown to the model in the next pass, so the cards fit you better over time.
+- What you finish and what you mark **Not useful** (with your reason) is shown to the model in the next pass, so the cards fit you better over time.
 
 A pass has a cost cap, $0.25 at first. It cuts what it sends to stay under it, and skips the question when even a short one would not fit. Beside the switch, the section says what a pass costs with your model: nothing for a model on this computer, and your plan's usage for a model that runs on a plan.
 
@@ -169,11 +167,13 @@ A pass has a cost cap, $0.25 at first. It cuts what it sends to stay under it, a
 
 - [**Suggestions**](/settings?s=inbox&find=Suggestions): on or off.
 - [**Morning pass**](/settings?s=inbox&find=Morning%20pass): the time of day.
+- [**Check for new activity**](/settings?s=inbox&find=Check%20for%20new%20activity) adds a pass for new work every three hours, including weekends. Each pass has its own cost cap.
+- [**Mail, calendar and meeting notes**](/settings?s=inbox&find=Mail%2C%20calendar%20and%20meeting%20notes) lets **Reminder** suggestions use excerpts from those sources. The model you choose may receive them. Both switches start off.
 - [**Suggestion model**](/settings?s=inbox&find=Suggestion%20model): the helper model, or one of Custom's models ([Choose the helper model](/guide/agents-models#choose-the-helper-model)).
 - [**Most a pass may cost**](/settings?s=inbox&find=Most%20a%20pass%20may%20cost): the cap.
 - [**Run now**](/settings?s=inbox&find=Run%20now): makes the cards now, and says what the last pass found and cost.
 - **Kinds**: a switch for each of the four kinds.
-- [**Acted on**](/settings?s=inbox&find=Acted%20on): how often you used a card of each kind (**Do it** or **Open**, out of all shown), and how many you marked not useful.
+- [**Acted on**](/settings?s=inbox&find=Acted%20on): how often you completed a task of each kind out of all shown, and how many you marked not useful.
 
 ## The number on the inbox button
 
@@ -377,5 +377,5 @@ Agents can read what waits on you and send a test notification. They can't answe
 - "Mute this session for an hour but tell me when it needs me." or "Turn off notifications for my Thesis project until tomorrow."
 - "Which of my sessions and projects have their notifications turned down?"
 - "Turn on suggestions in my inbox and run a pass now."
-- "Which kinds of suggestion cards do I actually use? Turn off the ones I never do."
+- "Which suggested tasks did I finish this week, and what still needs me?"
 - "Is any session paused at a spending checkpoint?"

@@ -107,9 +107,9 @@ Você não precisa saber onde fica uma opção: digite o que quer na caixa de bu
 
 ### Conectar outros agentes
 
-[Configurações → Conectar outros agentes](/settings?s=connect): deixe agentes de outros lugares começar e conduzir sessões aqui, pelo servidor MCP deste app. Mais em [Celulares, outras máquinas e compartilhamento](/guide/devices).
+[Configurações → Conectar outros agentes](/settings?s=connect): permita que agentes externos acessem sessões ou leiam a memória de um projeto por meio do MCP. Mais em [Celulares, outras máquinas e compartilhamento](/guide/devices).
 
-- [**Novo token**](/settings?s=connect&find=New%20token): Um token para um agente em outro lugar começar e conduzir sessões aqui.
+- [**Novo token**](/settings?s=connect&find=New%20token): Escolha acesso às sessões ou acesso somente para leitura à memória de um projeto para cada token.
 - [**O que eles podem fazer**](/settings?s=connect&find=What%20they%20can%20do): As ferramentas que um agente com um token recebe.
 
 ### Máquinas
@@ -426,6 +426,8 @@ Você não precisa saber onde fica uma opção: digite o que quer na caixa de bu
 
 - [**Sugestões**](/settings?s=inbox&find=Suggestions): Alguns cards por dia na Caixa de entrada sobre o que retomar, o que mudou, o que há de novo que importa para o seu trabalho e o que você disse que faria.
 - [**Rodada da manhã**](/settings?s=inbox&find=Morning%20pass): O horário em que a rodada dos dias úteis examina o seu trabalho; ela também é executada quando você volta depois de mais de um dia fora.
+- [**Buscar novas atividades**](/settings?s=inbox&find=Check%20for%20new%20activity): Busque novos compromissos e mudanças a cada três horas, inclusive nos fins de semana. Cada rodada tem seu próprio limite de custo.
+- [**E-mail, calendário e notas de reuniões**](/settings?s=inbox&find=Mail%2C%20calendar%20and%20meeting%20notes): Inclua trechos recentes destas fontes nos lembretes. O modelo de sugestões poderá recebê-los.
 - [**Modelo das sugestões**](/settings?s=inbox&find=Suggestion%20model): O modelo que escreve os cards: o modelo auxiliar ou um dos modelos do Custom.
 - [**Máximo por rodada**](/settings?s=inbox&find=Most%20a%20pass%20may%20cost): O máximo que uma rodada pode custar; ela reduz o que envia para ficar abaixo desse valor.
 - [**Executar agora**](/settings?s=inbox&find=Run%20now): Examina o seu trabalho recente e cria os cards agora.
@@ -433,7 +435,7 @@ Você não precisa saber onde fica uma opção: digite o que quer na caixa de bu
 - [**Sugestões de aviso**](/settings?s=inbox&find=Heads-up%20suggestions): Cards sobre algo que mudou em um trabalho em andamento.
 - [**Sugestões relacionadas**](/settings?s=inbox&find=Related%20suggestions): Cards sobre alguma novidade na web que importa para um projeto, encontrada com a busca do próprio app.
 - [**Sugestões de lembrete**](/settings?s=inbox&find=Reminder%20suggestions): Cards sobre o que você disse que faria e planos com data nas suas notas da memória.
-- [**Com ação**](/settings?s=inbox&find=Acted%20on): Com que frequência você usou um card, por tipo: Fazer ou Abrir, do total exibido; a próxima rodada aprende com isso.
+- [**Com ação**](/settings?s=inbox&find=Acted%20on): Com que frequência você concluiu uma tarefa entre todas as sugestões desse tipo. A próxima rodada aprende com o trabalho concluído e com o que você marcar como não útil.
 
 ### Seus agentes
 

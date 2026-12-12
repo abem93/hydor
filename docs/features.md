@@ -3202,13 +3202,14 @@ A table, a chart, key figures, a ranking, a histogram with box plots or values o
     - a **Heads-up**: a run in Experiments or a job that ended, a scheduled task that failed twice, a pull request whose checks fail, a usage limit that resets;
     - a **Related**: a new page that bears on a project, found with the app's own search, with its link and why it matters;
     - a **Reminder**: what you said you would do, and plans with a date in your memory notes.
-  - **What a card offers.** Each has Do it (the start page in the right folder with a message ready to read and change; nothing is sent until you send it), Open (the session, run, job or page, or the web page in a new tab; the card stays), Snooze (until tomorrow morning or next Monday) and Not useful (with a reason, if you like). A card left alone fades after a week.
-  - **When it runs.** A pass runs on weekday mornings at the time you set (08:00 at first) and again when you come back after more than a day away, or with Run now.
+  - **From suggestion to outcome.** Open a card to inspect the source and time. Answer up to three optional questions. Review & delegate puts the message and answers on the start page to edit. Sending it links the session. Open, Snooze and Not useful remain available before delegation.
+  - **To do, Working, Needs attention and Done.** Select a task for recent messages beside the list (below it on a phone). By default you mark the result done yourself. You can choose a sent Outbox email, a merged pull request, a successful experiment or a successful background job in that session as the completion check. An idle agent alone never completes a task. Done keeps the latest 50 with evidence and Reopen. Untouched suggestions fade after a week.
+  - **When it runs.** A pass runs on weekday mornings (08:00 initially), after a day away or with Run now. Check for new activity adds checks for changes every three hours. A separate switch includes mail, calendar and meeting notes in reminders. Both start off. Connected excerpts can go to the selected model. A pass containing them skips web searches.
   - **How it works.** Code builds a digest first, with no model: recent sessions (how their last turn ended, questions and to-dos left, branches without a pull request, what you said you would do), runs in Experiments, jobs, scheduled tasks that failed twice, pull requests, memory notes about plans and dates, and the projects with recent work.
-    - One question to the helper model (or a Custom model you pick) turns it into at most five cards, with the cards you used and those you marked not useful (with your reasons) as examples; for Related it may run up to three searches.
+    - One question to the helper model (or a Custom model you pick) turns it into at most five cards, with completed cards and those you marked not useful (with your reasons) as examples; for Related it may run up to three searches.
     - A card can only point at something in the digest, never at a path or link the model made up.
   - **Cost and privacy.** A day with nothing to say asks no model. Each pass has a cost cap ($0.25 at first) that the digest is cut to fit, shown with the cost beside the switch. Confidential sessions, what they started and the browser are never read, and nothing suggested within 30 days is suggested again.
-  - **Not Inbox items.** Suggestions wait on nobody, so they stay out of the Inbox's count, of notifications and of what agents read with `GET /api/inbox`. Settings shows how often each kind was used (Do it or Open, out of those shown).
+  - **Not Inbox items.** Suggestions wait on nobody, so they stay out of the Inbox's count, of notifications and of what agents read with `GET /api/inbox`. Settings shows completed tasks out of suggestions shown for each kind.
 
 ### Phone, chat apps and sharing
 
@@ -3418,7 +3419,7 @@ flowchart TD
 - **MCP servers** (Settings → MCP servers): add a command, HTTP or SSE server to Claude Code, Codex (through their own commands) or Custom (kept by Hydor, so no other program is needed), edit and remove Custom's, and **Check connections**.
   - An HTTP server that answers with OAuth details shows **Needs sign-in** for Custom. **Sign in** runs the same browser flow as connected apps (discovery, dynamic client registration or a client ID of yours), keeps the tokens sealed in the vault, adds them to requests itself, renews them, and asks to sign in again only when renewing fails.
   - This also covers the servers Custom reads from Claude Code, Codex and `.mcp.json`.
-- **An MCP server of its own**, so an agent elsewhere can list, read, start and steer sessions here.
+- **An MCP server of its own** with revocable tokens. Choose sessions and offered apps, or give an agent only `search_project_memory` and `read_project_memory` for the notes, wiki and documents of one project. A memory token cannot call session or app tools.
 
 ## In a terminal
 

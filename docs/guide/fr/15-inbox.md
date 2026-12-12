@@ -124,7 +124,7 @@ En plus de ce qui attend votre réponse, la boîte de réception peut afficher q
 
 Elles sont désactivées tant que vous ne les activez pas : la boîte de réception vous les propose une fois, avec **Activer** et **Pas maintenant**, et l’interrupteur se trouve dans [Paramètres → Capacités → Boîte de réception](/settings?s=inbox).
 
-![Quatre cartes de suggestion, une de chaque type : Reprendre, Alerte, Associé et Rappel, chacune avec Le faire, Ouvrir, Reporter et Pas utile](images/inbox-suggestions.webp)
+![Tâches de la boîte de réception avec une source, une question et la possibilité d’examiner le message avant de déléguer](images/inbox-suggestions.webp)
 
 ### Les cartes
 
@@ -137,14 +137,12 @@ Chaque carte est de l’un de ces quatre types :
 | **Associé** | Une nouveauté qui concerne un projet, trouvée avec la recherche de l’app, avec le lien et une ligne expliquant pourquoi elle compte. |
 | **Rappel** | Ce que vous avez dit que vous feriez (« rappelle-moi vendredi », « je vérifierai ça après l’échéance ») et les projets datés présents dans vos notes de mémoire. |
 
-Une carte a un titre, une ligne qui dit pourquoi elle est là maintenant, et ces boutons :
+Ouvrez une suggestion sous **À faire** pour voir pourquoi elle est apparue, sa source et sa date. **Ouvrir** mène à l’original. **Reporter** la masque jusqu’au lendemain matin ou au lundi suivant. **Pas utile** l’ignore, avec un motif facultatif. Une carte laissée sans réponse s’estompe au bout d’une semaine.
 
-- **Le faire** ouvre la page d’accueil dans le bon dossier avec un message prêt, que vous pouvez lire et modifier. Rien n’est envoyé avant que vous l’envoyiez.
-- **Ouvrir** mène à ce dont parle la carte : la session, l’exécution, le job ou la page ; pour **Associé**, la page web dans un nouvel onglet. La carte reste, vous pouvez donc encore **Le faire** après avoir regardé.
-- **Reporter** la cache jusqu’à demain matin ou jusqu’à lundi prochain.
-- **Pas utile** l’écarte, et demande pourquoi si vous voulez le dire.
-
-Une carte que vous laissez de côté s’efface au bout d’une semaine.
+1. Répondez aux questions de la carte (jusqu’à trois), puis choisissez **Examiner et déléguer**. Vos réponses sont ajoutées à un message que vous pouvez modifier. L’ouverture du message laisse la carte dans **À faire**.
+2. Sous **Marquer comme terminé**, choisissez comment terminer. Par défaut, vous examinez vous-même le résultat. Vous pouvez choisir à la place le premier e-mail envoyé par la boîte d’envoi, la pull request fusionnée, l’expérience réussie ou le travail en arrière-plan réussi dans la session démarrée. Choisissez la fin automatique uniquement si cet événement suffit à terminer la tâche. Les sessions confidentielles et cloud restent séparées.
+3. Envoyez le message. La tâche passe à **En cours**. Ouvrez-la pour lire les messages récents. **À vérifier** signifie que l’agent a besoin de vous, s’est arrêté ou n’a pas encore confirmé. Le fait qu’un agent dise avoir terminé ne ferme pas la tâche.
+4. **Marquer comme terminé** confirme vous-même la fin. **Terminées** affiche les 50 dernières tâches terminées avec leur preuve. **Rouvrir** renvoie une tâche dans **À faire** pour un nouveau départ.
 
 ### Comment fonctionne une passe
 
@@ -157,7 +155,7 @@ Une passe s’exécute les matins de semaine à l’heure que vous définissez (
 Ce qu’elle laisse de côté et ce qu’elle apprend :
 
 - Les [sessions confidentielles](/guide/sessions#keep-a-session-confidential) ne sont jamais lues, le navigateur n’est pas lu du tout, et ce qui a déjà été suggéré n’est pas suggéré de nouveau.
-- Ce que vous utilisez et ce que vous marquez **Pas utile** (avec votre raison) est montré au modèle à la passe suivante, de sorte que les cartes vous correspondent de mieux en mieux au fil du temps.
+- Ce que vous terminez et ce que vous marquez **Pas utile** (avec votre raison) est montré au modèle à la passe suivante, afin que les cartes vous correspondent de mieux en mieux.
 
 Une passe a un plafond de coût, de 0,25 $ au départ. Elle réduit ce qu’elle envoie pour rester dessous, et saute la question quand même une courte n’y tiendrait pas. À côté de l’interrupteur, la section dit ce que coûte une passe avec votre modèle : rien pour un modèle sur cet ordinateur, et l’utilisation de votre forfait pour un modèle qui passe par un forfait.
 
@@ -169,11 +167,13 @@ Une passe a un plafond de coût, de 0,25 $ au départ. Elle réduit ce qu’elle
 
 - [**Suggestions**](/settings?s=inbox&find=Suggestions) : activées ou non.
 - [**Passe du matin**](/settings?s=inbox&find=Morning%20pass) : l’heure.
+- [**Rechercher une nouvelle activité**](/settings?s=inbox&find=Check%20for%20new%20activity) ajoute une passe pour les nouveaux travaux toutes les trois heures, y compris le week-end. Chaque passe a son propre plafond de coût.
+- [**E-mails, calendrier et comptes rendus de réunion**](/settings?s=inbox&find=Mail%2C%20calendar%20and%20meeting%20notes) permet aux suggestions **Rappel** d’utiliser des extraits de ces sources. Le modèle choisi peut les recevoir. Les deux interrupteurs sont désactivés au départ.
 - [**Modèle de suggestion**](/settings?s=inbox&find=Suggestion%20model) : le modèle d’appoint, ou l’un des modèles de Custom ([Choisir le modèle d’appoint](/guide/agents-models#choose-the-helper-model)).
 - [**Coût maximal d’une passe**](/settings?s=inbox&find=Most%20a%20pass%20may%20cost) : le plafond.
 - [**Exécuter maintenant**](/settings?s=inbox&find=Run%20now) : fait les cartes tout de suite, et dit ce que la dernière passe a trouvé et coûté.
 - **Types** : un interrupteur pour chacun des quatre types.
-- [**Suivies d’effet**](/settings?s=inbox&find=Acted%20on) : combien de fois vous avez utilisé une carte de chaque type (**Le faire** ou **Ouvrir**, sur toutes celles montrées), et combien vous en avez marquées comme pas utiles.
+- [**Suivies d’effet**](/settings?s=inbox&find=Acted%20on) : la fréquence à laquelle vous avez terminé une tâche de chaque type parmi toutes celles affichées, et le nombre de cartes marquées comme inutiles.
 
 ## Le nombre sur le bouton de la Boîte de réception
 
@@ -377,5 +377,5 @@ Les agents peuvent lire ce qui vous attend et envoyer une notification de test. 
 - « Mets cette session en sourdine pendant une heure, mais préviens-moi quand elle a besoin de moi. » ou « Désactive les notifications de mon projet Thèse jusqu’à demain. »
 - « Lesquelles de mes sessions et de mes projets ont leurs notifications réduites ? »
 - « Active les suggestions dans ma Boîte de réception et lance une passe maintenant. »
-- « Quels types de cartes de suggestion est-ce que j’utilise vraiment ? Désactive ceux que je n’utilise jamais. »
+- « Quelles tâches suggérées ai-je terminées cette semaine, et lesquelles ont encore besoin de moi ? »
 - « Une session est-elle en pause à un point de contrôle des dépenses ? »

@@ -8,7 +8,7 @@ Hydor works from any browser: on your phone, on another computer, and across sev
 - working with other machines from one app;
 - running a session on a cloud box of its own;
 - sharing a session with a read-only link;
-- letting agents elsewhere start and steer sessions here;
+- letting agents elsewhere work in sessions or read one project’s memory;
 - adding the GitHub or Gitea accounts that pull requests open with.
 
 ![The app on a phone: a session that needs you](images/devices.webp)
@@ -520,12 +520,12 @@ They don't see command output, the agent's thinking, the images you attached (on
 
 ## Connect other agents to this app
 
-Agents running elsewhere (Claude Code on your laptop, Codex, Cursor or any client that speaks MCP, the protocol agents use to call tools) can list, read, start and steer sessions on this machine through the app's own MCP server. Each needs a token, made in [Settings → App → Connect other agents](/settings?s=connect). An agent with a token can start and steer sessions here, as you can.
+Agents running elsewhere (Claude Code on your laptop, Codex, Cursor or any client that speaks MCP, the protocol agents use to call tools) can list, read, start and steer sessions on this machine through the app's own MCP server. Each needs a token, made in [Settings → App → Connect other agents](/settings?s=connect). You choose what each token allows.
 
 ![The token you copy when you make one under Connect other agents: the token and what to paste into Claude Code, Codex or another client](images/devices-connect.webp)
 
 1. Click [**New token**](/settings?s=connect&find=New%20token), beside the title of the **Tokens** group.
-2. Under **Name it after where it goes**, type something like "Claude Code on my laptop" and click **Make token**.
+2. Under **Name it after where it goes**, type a name and choose **Access**. For **One project’s memory (read only)**, choose the project too. Click **Make token**.
 3. Copy what you need now (it is not shown again):
    - **Token**, the token itself.
    - **Claude Code**: a command that adds the server, `claude mcp add --transport http hydor <address>/mcp --header "Authorization: Bearer <token>"`.
@@ -538,7 +538,9 @@ The **Tokens** list shows each token's name, when it was made and when it was la
 
 ### What they can do
 
-The [**What they can do**](/settings?s=connect&find=What%20they%20can%20do) row, under the tokens, has an (i) that lists the tools an agent with a token gets:
+With **One project’s memory (read only)**, an agent can use `search_project_memory` and `read_project_memory` for that project’s notes, wiki and documents. It cannot start or read sessions, run apps or change memory. Give access only to an agent you trust with those excerpts.
+
+With **Sessions and apps**, the agent can start and steer sessions as you can. The [**What they can do**](/settings?s=connect&find=What%20they%20can%20do) row, under the tokens, has an (i) that lists the tools an agent with a token gets:
 
 - **list_sessions** and **read_session**: find a session and catch up on it (its messages, and its steps by name).
 - **start_session**: a new Claude Code or Codex session with a first message, in any folder, optionally in a worktree of its own. It answers with a link you can open.
@@ -589,7 +591,7 @@ How pull requests are opened and followed: [Open a pull request from a session](
 - "Which cloud boxes are running, and what have they cost so far?"
 - "Bring the changes back from my cloud box and remove it."
 - "Remove cloud boxes after 15 minutes of idle time instead of 30."
-- "List the tokens other agents use to reach this app, and revoke the one named old laptop."
+- "Which tokens let other agents read just one project’s memory?"
 - "Add my GitHub account using the GitHub CLI's sign-in."
 - "Send my chats in Telegram, Discord and Slack the notices of every session, not only the ones they started."
 - "Which chats are linked to this app, in each chat app?"

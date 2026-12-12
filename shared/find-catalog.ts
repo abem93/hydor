@@ -80,7 +80,7 @@ export const SECTIONS: [string, string, 'App' | 'Agents' | 'Capabilities', strin
   ['users', 'Users', 'App', 'Accounts, roles, permissions and monthly AI budgets for people using this Hydor'],
   ['signatures', 'Signatures', 'App', 'Your signature and initials, drawn once and kept encrypted, for the documents you sign'],
   ['scm', 'Source control', 'App', 'GitHub and Gitea accounts for opening pull requests'],
-  ['connect', 'Connect other agents', 'App', 'Let agents elsewhere start and steer sessions here, through this app’s MCP server'],
+  ['connect', 'Connect other agents', 'App', 'Give outside agents session access or read-only access to one project’s memory through MCP'],
   ['machines', 'Machines', 'App', 'Other machines running Hydor, to use from here, and access to this one'],
   ['accounts', 'Accounts', 'Agents', 'Link your Claude, ChatGPT, Grok and Google AI (Gemini) subscriptions'],
   ['agents', 'More agents', 'Agents', 'Gemini CLI, Antigravity CLI, Grok Build, OpenCode, Goose and other agents that speak ACP'],
@@ -176,8 +176,8 @@ export const OPTIONS: [string, string, string, string, string?][] = [
   // App › Source control
   ['scm', 'Add an account', 'github gitea token pull request', 'An account to open pull requests with', 'Add a GitHub or Gitea account'],
   // App › Connect other agents
-  ['connect', 'New token', 'mcp token claude code codex connect access', 'A token for an agent elsewhere to start and steer sessions here', 'Make a token for another agent'],
-  ['connect', 'What they can do', 'mcp tools list sessions start session send message', 'The tools an agent with a token gets'],
+  ['connect', 'New token', 'mcp token claude code codex connect access', 'Choose session access or read-only access to one project’s memory for each token', 'Make a token for another agent'],
+  ['connect', 'What they can do', 'mcp tools list sessions start session send message read only project memory wiki search', 'The tools an agent with a token gets'],
   // App › Machines
   ['machines', 'Add a machine', 'remote ssh server computer connect', 'Another machine running Hydor, to use from here'],
   ['machines', 'Machines that use this one', 'ask open laptop connected let both ways two way reach back', 'Machines connected to this one now, which it can ask to let it open them', 'Ask a machine to let this one open it'],
@@ -398,6 +398,8 @@ export const OPTIONS: [string, string, string, string, string?][] = [
   // Capabilities › Inbox
   ['inbox', 'Suggestions', 'inbox suggestions proactive agent cards pick up heads-up related reminder daily morning ideas what to do next on off turn on', 'A few cards a day in the Inbox on what to pick up, what changed, what is new that bears on your work and what you said you would do'],
   ['inbox', 'Morning pass', 'suggestions time morning hour weekday schedule when daily 08:00 come back away', 'The time of day the weekday pass looks through your work; it also runs when you come back after more than a day away'],
+  ['inbox', 'Check for new activity', 'suggestions continuous discovery updates follow up changes commitments', 'Look for new commitments and changes every three hours, including weekends. Each pass has its own cost cap.'],
+  ['inbox', 'Mail, calendar and meeting notes', 'suggestions connected email calendar transcripts commitments sources', 'Include recent excerpts from these sources in reminders. The suggestion model may receive them.'],
   ['inbox', 'Suggestion model', 'suggestions model helper model cheap quick which model writes the cards', 'The model that writes the cards: the helper model, or one of Custom’s models'],
   ['inbox', 'Most a pass may cost', 'suggestions cost cap budget dollars limit price spend per pass cheap', 'The most one pass may cost; it cuts what it sends to stay under it'],
   ['inbox', 'Run now', 'suggestions run now pass now make cards look through my work refresh', 'Looks through your recent work and makes the cards now'],
@@ -405,7 +407,7 @@ export const OPTIONS: [string, string, string, string, string?][] = [
   ['inbox', 'Heads-up suggestions', 'suggestions heads-up changed run job failed finished scheduled task failed pull request checks usage limit resets kind', 'Cards about something that changed for work in progress', 'Heads-up suggestions'],
   ['inbox', 'Related suggestions', 'suggestions related new paper release library page web search news bears on project kind', 'Cards about something new on the web that bears on a project, found with the app’s own search', 'Related suggestions'],
   ['inbox', 'Reminder suggestions', 'suggestions reminder remind me friday deadline said i would do plans dates memory kind', 'Cards about what you said you would do, and plans with a date in your memory notes', 'Reminder suggestions'],
-  ['inbox', 'Acted on', 'suggestions acted on rate used how often useful not useful statistics feedback learn', 'How often you used a card, by kind: Do it or Open out of all shown; the next pass learns from it'],
+  ['inbox', 'Acted on', 'suggestions acted on rate used how often useful not useful statistics feedback learn', 'How often you finished a task out of all the suggestions of that kind. The next pass learns from completed work and what you mark not useful.'],
   // Capabilities › Assistants
   ['assistants', 'Your agents', 'agents assistants presets researcher writer tutor make change your own', 'Your agents are on the Agents page'],
   ['assistants', 'Clean up after a task', 'cleanup tidy up remove temp files scratch branches worktrees leftovers', 'Agents remove what they made along the way and no longer need'],

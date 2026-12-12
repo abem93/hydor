@@ -998,6 +998,15 @@ row('inbox', 'Suggestions', 'switch', {
   write: put('/api/suggestions/settings', (v) => ({ on: v })),
   note: 'Off until you turn it on (the Inbox offers it once). A pass is one question to the model, never more than the cost cap.',
 });
+row('inbox', 'Check for new activity', 'switch', {
+  read: rd('/api/suggestions/settings', 'continuous'),
+  write: put('/api/suggestions/settings', (v) => ({ continuous: v })),
+});
+row('inbox', 'Mail, calendar and meeting notes', 'switch', {
+  read: rd('/api/suggestions/settings', 'connected'),
+  write: put('/api/suggestions/settings', (v) => ({ connected: v })),
+  note: 'Off by default. Requires Suggestions and Reminder suggestions. Excerpts may go to the suggestion model.',
+});
 row('inbox', 'Morning pass', 'choice', {
   choices: ['06:00', '07:00', '08:00', '09:00', '10:00'].map((v) => ({ value: v, label: v })),
   free: true,
@@ -1038,7 +1047,7 @@ for (const [label, kind] of [['Pick up suggestions', 'pickup'], ['Heads-up sugge
 row('inbox', 'Acted on', 'text', {
   readonly: true,
   read: { endpoint: '/api/suggestions/stats', pick: (d) => (d.stats as { kind: string; shown: number; acted: number; rate: number | null }[]).map((k) => `${k.kind}: ${k.rate === null ? 'none shown' : `${k.acted} of ${k.shown} (${Math.round(k.rate * 100)}%)`}`).join(', ') },
-  note: 'Read only: how often each kind of card was used (Do it or Open) out of those shown.',
+  note: 'Read only: completed tasks out of suggestions shown for each kind.',
 });
 row('assistants', 'Your agents', 'command', { command: 'hydor agents' });
 row('assistants', 'Clean up after a task', 'switch', { read: rd('/api/assistants', 'cleanUp'), write: put('/api/assistants/settings', (v) => ({ cleanUp: v })) });
