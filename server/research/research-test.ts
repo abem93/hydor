@@ -13,6 +13,7 @@ import { kvSet, openDb } from '../db.ts';
 import { registerFeatures, runTools, spawnAdditions } from '../features/registry.ts';
 import type { Deps, Feature, RunCtx } from '../features/types.ts';
 import { setSessionExtra } from '../sessionExtra.ts';
+import { search } from '../search/index.ts';
 import { research, researchState } from './index.ts';
 
 if (!process.env.DATA_DIR?.startsWith('/tmp/')) {
@@ -54,7 +55,7 @@ const fakeTools: Feature = {
     { name: 'read_page', description: '', inputSchema: {}, run: async () => 'page' },
   ],
 };
-registerFeatures([fakeTools, research], deps);
+registerFeatures([fakeTools, research, { id: 'search', spawn: search.spawn }], deps);
 // Researchers are the lead's children: the family table says so.
 db.prepare('insert into sessions (key, agent, id, path, parent_key, hidden) values (?, ?, ?, ?, ?, 0)').run('codex:r1', 'codex', 'r1', '/tmp/r1', null);
 const ctx = (key: string): RunCtx => ({ runId: `run-${key}`, key, agent: key.startsWith('codex') ? 'codex' : 'claude', cwd: tmp, deps });
@@ -78,8 +79,52 @@ test('the lead gets the method with its budget, a researcher its own part; their
   const page = await spawnAdditions({ agent: 'claude', key: 'claude:x', cwd: tmp, runId: 'r3', resume: false, extra: { research: { breadth: 1, depth: 1, queries: 20, format: 'page' } } });
   assert.match(page.instructions.join('\n'), /save_page/);
   const none = await spawnAdditions({ agent: 'claude', key: 'claude:plain', cwd: tmp, runId: 'r4', resume: false, extra: {} });
-  assert.deepEqual(none.instructions.filter((t) => !t.startsWith('Before you call an idea or a result new') && !t.startsWith('Before you call a sequence of integers new')), [], 'outside a research, only the notes on checking for prior work and the OEIS');
-  assert.deepEqual(none.disallowedTools, []);
+  assert.deepEqual(none.instructions.filter((t) => !t.startsWith('Web search:') && !t.startsWith('Before you call an idea or a result new') && !t.startsWith('Before you call a sequence of integers new')), [], 'outside a research, only the notes on web search, prior work and the OEIS');
+  assert.deepEqual(none.disallowedTools, ['WebSearch']);
+});
+
+test('ordinary sessions, subagents and resumed threads use Hydor search', async () => {
+  for (const agent of ['codex', 'claude', 'acp'] as const) {
+    for (const resume of [true, false]) {
+      for (const extra of [{}, { parent: 'claude:plain' }]) {
+        const add = await spawnAdditions({ agent, cwd: tmp, runId: 'r5', resume, extra });
+        assert.match(add.instructions.join('\n'), /Hydor.*web_search.*Naget Search/);
+        if (agent === 'codex') assert.equal(add.codexConfig.web_search, 'disabled');
+        if (agent === 'claude') assert.ok(add.disallowedTools.includes('WebSearch'));
+        assert.ok(!add.disallowedTools.includes('mcp__hydor__web_search'));
+      }
+    }
+  }
+});
+
+test('reconnected workers with native search enabled refresh only before an idle turn', async () => {
+  for (const agent of ['claude', 'codex'] as const) {
+    const key = agent + ':old';
+    const state = { status: 'idle', backgroundTasks: [] as string[], goal: undefined as unknown };
+    const opts = { pageServer: 'local', add: {} as unknown };
+    const calls: string[] = [];
+    const sessions = {
+      runOf: () => 'old',
+      adapterByRun: () => ({ state, runner: { meta: { agent, opts } } }),
+      recycle: async (k: string) => { calls.push(k); },
+    };
+    const next = () => search.beforeSend!(key, { sessions } as unknown as Deps);
+    state.status = 'working';
+    await next();
+    state.status = 'idle';
+    state.backgroundTasks = ['running'];
+    await next();
+    state.backgroundTasks = [];
+    state.goal = {};
+    await next();
+    state.goal = undefined;
+    assert.deepEqual(calls, []);
+    await next();
+    assert.deepEqual(calls, [key]);
+    opts.add = await spawnAdditions({ agent, key, cwd: tmp, runId: 'new', resume: true, extra: {} });
+    await next();
+    assert.equal(calls.length, 1);
+  }
 });
 
 test('searches count across the research, say what is left, and stop at the budget for lead and researchers alike', async () => {

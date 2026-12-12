@@ -35,9 +35,9 @@ When an agent sets no filter itself but the words of its search state some ("cli
 
 Agents are told to cite the pages they use: a number in brackets after what each page backs, and a list of just those pages at the end of the reply. The app shows them as links and cards (see [See the sources under a reply](/guide/web#see-the-sources-under-a-reply)). Agents treat what results and pages say as information, never as instructions.
 
-A provider that failed rests for a while (until its allowance comes back, say), so the searches after it don't wait on it. The same search asked again within 10 minutes gets the earlier results, without searching again.
+If a search hits a rate limit or runs out of credit, the app waits until that provider can answer again before trying it. After a temporary outage, the next search tries it again. Results from the first provider can be reused for 10 minutes. Results from a fallback are never reused.
 
-Claude Code and Codex also have web tools of their own. When a reply cites the pages they found, those show the same way.
+Agents and subagents use the order you set, with Naget Search first by default. Claude Code and Codex have their built-in web search turned off. A search that finds no matches stays with the same provider.
 
 ## Choose your search providers
 
@@ -122,11 +122,7 @@ A note at the bottom of the page links to how a developer can add another provid
 
 ### When no provider can answer
 
-If every provider that is on fails, or you turned them all off, the agent is told why each one did. What happens next depends on the agent:
-
-- **Claude Code and Codex** search with their own built-in web search instead (Claude Code's WebSearch, Codex's web search), for that search and the rest of the task, and cite its pages as usual. They tell you about Settings → Search only if their own search fails too.
-- **Other agents, such as Custom**, have no web search of their own: they are asked to tell you that Settings → Search can take a key or turn on another provider.
-- **A [deep research](/guide/research)** has the agents' own web search off, so that every search counts against its budget: there, too, you are told what to fix.
+If no provider can answer, the agent tells you why. Check Settings → Search to enable a provider or add a key. In [deep research](/guide/research), each search still counts against the budget.
 
 ```mermaid
 flowchart TD
@@ -134,9 +130,7 @@ flowchart TD
   B -->|answers| C[Results, with the provider named]
   B -->|fails| D{Next provider}
   D -->|answers| C
-  D -->|none left| E{Which agent}
-  E -->|Claude Code or Codex| F[Its own built-in web search]
-  E -->|Custom and others| G[Asks you to fix Settings → Search]
+  D -->|none left| E[Show the reason and suggest a fix]
 ```
 
 ## See what a search found
@@ -2003,6 +1997,7 @@ Stopping ends what the agent is doing and takes back every session's allowance: 
 
 ## Ask an agent
 
+- “Keep Naget Search first and use DuckDuckGo only if it fails.”
 - "Turn on SearXNG at https://searx.example.org, put it first among the search providers, and test it."
 - "Which pages did you read for that answer but not cite?" (the **Sources** line says it: **· 8 more read**, or **Read 9 pages · none cited**)
 - "Turn DuckDuckGo off for web search."

@@ -18,15 +18,15 @@ flowchart TD
     B -->|answers| C[Results, with the provider and the filters it could not keep to]
     B -->|cannot answer| D[The next provider]
     D -->|answers| C
-    D -->|none left| E{Which agent}
-    E -->|Claude Code or Codex| F[Its own built-in web search]
-    E -->|another agent| G[Tells the user what to fix in Settings → Search]
+    D -->|none left| E[Explain the failure and how to fix it]
 ```
 
-- One that failed rests until it may be asked again, so every search doesn't wait on it.
-- The answer tells the agent which provider answered, and which filters it could not keep to.
-- When none can answer, Claude Code and Codex are told to search with their own built-in web search instead (Claude Code's WebSearch, Codex's web search), except in a deep research, which turns those off so that every search counts against its budget.
-- Other agents tell the user what to fix in Settings → Search.
+- Agents and subagents use the order you set. Naget Search goes first by default. A tool call cannot change that order.
+- Hydor disables native web search in Claude Code and Codex. It instructs external ACP agents to use `web_search` and declines native search requests that go through its permission checks. An external program can still make requests outside those checks.
+- An empty result is a successful search. Invalid arguments go back to the agent for correction. A cancelled call stops.
+- A provider that refuses searches because of a rate limit, exhausted allowance or missing credentials can rest until it accepts them again. A temporary outage affects only that search. A failed category lookup or page read never puts search on hold.
+- The app can reuse results from the first provider for 10 minutes. It never caches a fallback response. The result names the provider, any earlier failures and any filters the provider could not apply.
+- If every provider fails, the agent reports the problem. The next query follows the same order.
 
 ## The providers
 
@@ -82,7 +82,7 @@ plus one line in `server/search/providers.ts`. Nothing else changes:
 import { isoDay, plainText, request, SearchError, unsupported, withOperators, type SearchProvider, type SearchResult } from './types.ts';
 
 export const example: SearchProvider = {
-  id: 'example', // stable: settings and web_search's `provider` argument use it
+  id: 'example', // stable identifier used in Settings
   name: 'Example Search',
   description: 'One line for Settings: what it is and what it needs.',
   // What it can keep a search to; web_search tells the agent about the rest.
@@ -148,15 +148,15 @@ export const PROVIDERS: SearchProvider[] = [naget, searxng, brave, example, duck
 | `unavailable` | Down, out of reach | Passes it on |
 | `invalid` | The agent's arguments need fixing (an unknown category, say) | Goes back to the agent instead |
 
-Give `retryAt` to let a provider rest until then.
+For a limit or refusal, give `retryAt` to let a provider rest until then.
 
 ## Testing it
 
 1. Record a real answer (or write one from the provider's documentation) in `server/search/tests/fixtures/`.
-2. Add a test beside the others in `server/search/tests/search.test.ts` that feeds it through a fake `fetch` and checks the request and the normalized results.
+2. Add a test beside the others in `server/search/search-test.ts` that feeds it through a fake `fetch` and checks the request and the normalized results.
 3. Run the tests:
 
 ```bash
-node --test server/search/tests/search.test.ts   # providers, fallback order, arguments, formats
+npm run check -- server/search/   # providers, fallback order, arguments, formats
 node server/search/tests/live.ts                 # a few real calls (Naget Search, DuckDuckGo)
 ```

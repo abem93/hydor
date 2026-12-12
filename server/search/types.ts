@@ -109,14 +109,15 @@ export class SearchError extends Error {
 export async function request(ctx: ProviderCtx, name: string, url: string, init: RequestInit & { timeoutMs?: number } = {}): Promise<{ data: any; res: Response }> {
   const signal = AbortSignal.any([ctx.signal, AbortSignal.timeout(init.timeoutMs ?? 30_000)]);
   let res: Response;
+  let text: string;
   try {
     res = await ctx.fetch(url, { ...init, signal });
+    text = await res.text();
   } catch (e) {
     if (ctx.signal.aborted) throw e;
     const why = (e as Error)?.name === 'TimeoutError' ? 'did not answer in time' : `could not be reached (${(e as Error)?.message ?? e})`;
     throw new SearchError('unavailable', `${name} ${why}`);
   }
-  const text = await res.text();
   let data: any = null;
   try {
     data = text ? JSON.parse(text) : null;

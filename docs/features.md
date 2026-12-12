@@ -524,7 +524,8 @@ Search, reading pages and sources that agents use, and the browser they drive.
 
 - **Search** with Naget Search (its own index of the web, papers, patents and filings; free daily searches without a key) or SearXNG, Brave Search and DuckDuckGo.
   - By category, site or date, up to 100 results.
-  - When no provider can answer, Claude Code and Codex search with their own web search instead.
+  - Agents and subagents follow your provider order. Naget Search is first by default. Claude Code and Codex have native search disabled.
+  - Only a provider failure triggers fallback. Zero matches count as success. If all providers fail, the agent explains why.
   - [Search providers](search-providers.md).
 - **Filters from words**: when an agent sets no filter but the words of a Naget Search state some, such as "papers on retrieval augmented generation since 2024", the helper model reads them first.
   - It takes about 8 seconds at most and runs for a few searches at a time.

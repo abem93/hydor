@@ -280,7 +280,7 @@ export async function callTool(tool: RunTool, args: Record<string, unknown>, ctx
     const failed = thrown !== undefined || (typeof out === 'object' && !!out.isError);
     // A page read whole that is only a bot check is no page.
     if (!failed && !(tool.name === 'read_page' && botWall(text))) {
-      if (key) keep(key, text, seconds);
+      if (key && !(typeof out === 'object' && out.cacheable === false)) keep(key, text, seconds);
       return { ok: true, text, tries };
     }
     failure = failed ? readFailure(out, thrown) : { text, kind: 'botwall' };

@@ -962,6 +962,17 @@ export class AcpLive extends LiveAdapter {
     // there than in Claude Code and Codex: used without asking, those that need the person's word asking for it themselves.
     const own = this.isOwnTool(p.tc) ? p.options.find((o) => o?.kind === 'allow_once' && o.optionId != null) : undefined;
     if (own) return this.allow(id, own.optionId);
+    // ACP has no common switch for native search. Reject it when a client asks for permission,
+    // including in Full access. Never classify a file search by its generic "search" kind.
+    const name = p.tc.name || p.tc.title;
+    const tool = name === 'use_tool' ? p.tc.rawInput?.tool_name : name;
+    if (this.o.pageServer && this.o.def.id !== CONSOLE_ID && /^(?:Run )?(?:web[_ -]?search|search[_ -]?web|google[_ -]?(?:web[_ -]?)?search|internet[_ -]?search)$/i.test(tool ?? '')) {
+      const deny = p.options.find((o) => o?.kind === 'reject_once' && o.optionId != null);
+      if (deny) return this.allow(id, deny.optionId);
+      this.reply(p.rpcId, { outcome: { outcome: 'cancelled' } });
+      this.permissions.delete(id);
+      return;
+    }
     const yes = goAhead(p.tc, p.options);
     // The person's rules (server/rules): a Block refuses the step, an Allow lets it through, and an Ask shows its card in
     // every mode. Custom checks its steps against them itself, before it asks (server/agent/main.ts).

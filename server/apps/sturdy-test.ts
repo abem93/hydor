@@ -229,6 +229,10 @@ test('a look-up is kept for the same call (five minutes), a step can say not to,
   await callTool(tool('web_search'), { query: 'tides' }, ctx);
   await callTool(tool('web_search'), { query: 'tides' }, ctx);
   assert.equal(count('tides'), 1);
+  answers.set('storms', [{ text: 'fallback', cacheable: false }, 'primary']);
+  const search = () => callTool(tool('web_search'), { query: 'storms' }, ctx);
+  assert.equal((await search()).text, 'fallback');
+  assert.equal((await search()).text, 'primary');
   const post = { method: 'POST', url: 'https://api.example/post', body: { a: 1 } };
   await callTool(tool('http_request'), post, ctx);
   await callTool(tool('http_request'), post, ctx);

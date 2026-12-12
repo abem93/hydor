@@ -133,7 +133,10 @@ interface Found {
   receipt?: string;
 }
 
-const rows = (data: any): unknown[] => (Array.isArray(data?.data) ? data.data : []);
+function rows(data: any): unknown[] {
+  if (!Array.isArray(data?.data)) throw new SearchError('unavailable', 'Naget Search sent no result list');
+  return data.data;
+}
 const objectOf = (v: unknown): Record<string, any> | undefined => (v && typeof v === 'object' ? (v as Record<string, any>) : undefined);
 const receiptOf = (data: any): string | undefined => str(data?.credits?.operation_id) ?? str(data?.id);
 

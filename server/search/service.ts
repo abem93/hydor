@@ -207,7 +207,7 @@ export class SearchService {
       if (saved) this.searcher.wake(id);
       return { ok: true, ms: Date.now() - at, count: r.results.length, sample: r.results.slice(0, 3).map((x) => ({ title: x.title, url: x.url })) };
     } catch (e) {
-      if (saved && e instanceof SearchError) this.searcher.rest(id, e);
+      if (saved && e instanceof SearchError) this.searcher.noteError(id, e);
       return { ok: false, ms: Date.now() - at, error: e instanceof SearchError ? e.message : `${c.provider.name} failed: ${(e as Error)?.message ?? e}` };
     } finally {
       if (saved) this.changed();
@@ -249,7 +249,7 @@ export class SearchService {
     } catch (e) {
       // Keep the last list read (or the documented one) until Naget answers; Settings shows why it did not.
       if (e instanceof SearchError && c.enabled) {
-        this.searcher.rest('naget', e);
+        this.searcher.noteError('naget', e);
         this.changed();
       }
     }

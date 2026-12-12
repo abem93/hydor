@@ -8,7 +8,6 @@ export class ArgError extends Error {}
 export interface ArgContext {
   /** Results when the agent does not say. */
   defaultK: number;
-  providers: { id: string; name: string }[];
   /** The category ids that exist, when known. */
   categories?: string[];
 }
@@ -110,8 +109,8 @@ function operators(text: string, q: Pick<SearchQuery, 'sites' | 'excludeSites' |
     .trim();
 }
 
-/** web_search's arguments as a query, and the provider asked for (if any). Throws ArgError. */
-export function searchArgs(a: Record<string, unknown>, c: ArgContext): { query: SearchQuery; provider?: string } {
+/** web_search's arguments as a query. Settings alone choose providers. Throws ArgError. */
+export function searchArgs(a: Record<string, unknown>, c: ArgContext): { query: SearchQuery } {
   const raw = a.query ?? a.q;
   if (typeof raw !== 'string' || !raw.trim()) throw new ArgError('query is needed: what to search for, in plain words');
   const q: SearchQuery = {
@@ -173,14 +172,7 @@ export function searchArgs(a: Record<string, unknown>, c: ArgContext): { query: 
     q.snippets = sn;
   }
 
-  let provider: string | undefined;
-  if (a.provider != null && a.provider !== '') {
-    const w = String(a.provider).toLowerCase().replace(/[^a-z0-9]/g, '');
-    const p = c.providers.find((x) => x.id === w || x.name.toLowerCase().replace(/[^a-z0-9]/g, '') === w || (w === 'ddg' && x.id === 'duckduckgo') || (w === 'naget' && x.id === 'naget'));
-    if (!p) throw new ArgError(`There is no provider "${a.provider}". Providers: ${c.providers.map((x) => x.id).join(', ')}`);
-    provider = p.id;
-  }
-  return { query: q, provider };
+  return { query: q };
 }
 
 /** The filters a query keeps to, in words, for the answer's first lines. */

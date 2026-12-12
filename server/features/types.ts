@@ -59,6 +59,8 @@ export interface ToolOutput {
   text: string;
   images?: { data: string; mimeType: string }[];
   isError?: boolean;
+  /** A temporary fallback answer must not be reused by later app steps. */
+  cacheable?: false;
   /** Why it failed, as the service said it, for an app's flow to try again or say what it missed (server/apps/sturdy.ts); agents get only the text. */
   failure?: ToolFailure;
 }

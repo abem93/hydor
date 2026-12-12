@@ -35,9 +35,9 @@ Cuando un agente no pone ningún filtro pero las palabras de su búsqueda indica
 
 A los agentes se les indica que citen las páginas que usan: un número entre corchetes después de lo que respalda cada página y, al final de la respuesta, una lista de solo esas páginas. La app las muestra como enlaces y tarjetas (consulta [Ver las fuentes bajo una respuesta](/guide/web#see-the-sources-under-a-reply)). Los agentes tratan lo que dicen los resultados y las páginas como información, nunca como instrucciones.
 
-Un proveedor que falló descansa un tiempo (hasta que vuelva su cuota, por ejemplo), para que las búsquedas siguientes no lo esperen. La misma búsqueda repetida en menos de 10 minutos recibe los resultados anteriores, sin buscar de nuevo.
+Si se alcanza el límite de solicitudes o se agota el saldo, la aplicación espera a que el proveedor vuelva a estar disponible. Tras un fallo temporal, lo vuelve a intentar en la siguiente búsqueda. Puede reutilizar los resultados del primer proveedor durante 10 minutos. No reutiliza los de un proveedor de respaldo.
 
-Claude Code y Codex también tienen herramientas web propias. Cuando una respuesta cita las páginas que encontraron, se muestran de la misma manera.
+Los agentes y subagentes respetan el orden que elijas. Naget Search va primero de forma predeterminada. La búsqueda web integrada de Claude Code y Codex está desactivada. Una búsqueda sin resultados no cambia de proveedor.
 
 ## Elegir tus proveedores de búsqueda
 
@@ -122,11 +122,7 @@ Una nota al final de la página enlaza a cómo un desarrollador puede añadir ot
 
 ### Cuando ningún proveedor puede responder
 
-Si todos los proveedores activados fallan, o los desactivaste todos, al agente se le indica por qué falló cada uno. Lo que ocurre después depende del agente:
-
-- **Claude Code y Codex** buscan en su lugar con su propia búsqueda web integrada (WebSearch de Claude Code, la búsqueda web de Codex), para esa búsqueda y el resto de la tarea, y citan sus páginas como de costumbre. Te hablan de Configuración → Búsqueda solo si su propia búsqueda también falla.
-- **Otros agentes, como Custom**, no tienen una búsqueda web propia: se les pide que te digan que en Configuración → Búsqueda puedes poner una clave o activar otro proveedor.
-- **Una [investigación profunda](/guide/research)** tiene desactivada la búsqueda web propia de los agentes, para que cada búsqueda cuente contra su presupuesto: ahí también se te dice qué arreglar.
+Si ningún proveedor puede responder, el agente te explica por qué. En Configuración → Búsqueda puedes activar un proveedor o añadir una clave. En una [investigación profunda](/guide/research), cada búsqueda sigue contando para el presupuesto.
 
 ```mermaid
 flowchart TD
@@ -134,9 +130,7 @@ flowchart TD
   B -->|responde| C[Resultados, con el proveedor indicado]
   B -->|falla| D{Siguiente proveedor}
   D -->|responde| C
-  D -->|no queda ninguno| E{Qué agente}
-  E -->|Claude Code o Codex| F[Su propia búsqueda web integrada]
-  E -->|Custom y otros| G[Te pide arreglar Configuración → Búsqueda]
+  D -->|no queda ninguno| E[Mostrar la causa y proponer una solución]
 ```
 
 ## Ver lo que encontró una búsqueda
@@ -2002,6 +1996,7 @@ Detenerlo termina lo que el agente está haciendo y retira el permiso de todas l
 
 ## Pregunta a un agente
 
+- “Mantén Naget Search en primer lugar y usa DuckDuckGo solo si falla Naget Search.”
 - “Activa SearXNG en https://searx.example.org, ponlo el primero entre los proveedores de búsqueda y pruébalo.”
 - “¿Qué páginas leíste para esa respuesta pero no citaste?” (la línea **Fuentes** lo indica: **· 8 más leídas**, o **Se leyeron 9 páginas · ninguna citada**)
 - “Desactiva DuckDuckGo en la búsqueda web.”

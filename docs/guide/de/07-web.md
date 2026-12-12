@@ -35,9 +35,9 @@ Wenn ein Agent selbst keinen Filter setzt, die Worte seiner Suche aber welche an
 
 Agents sollen die Seiten zitieren, die sie nutzen: eine Zahl in Klammern nach dem, was jede Seite belegt, und am Ende der Antwort eine Liste genau dieser Seiten. Die App zeigt sie als Links und Karten (siehe [Die Quellen unter einer Antwort sehen](/guide/web#see-the-sources-under-a-reply)). Agents behandeln das, was Ergebnisse und Seiten sagen, als Information, nie als Anweisung.
 
-Ein Anbieter, der fehlgeschlagen ist, ruht eine Weile (etwa bis sein Kontingent zurückkommt), damit die Suchen danach nicht auf ihn warten. Dieselbe Suche, innerhalb von 10 Minuten erneut gestellt, bekommt die früheren Ergebnisse, ohne erneut zu suchen.
+Ist das Anfragelimit erreicht oder das Guthaben aufgebraucht, wartet die App, bis der Anbieter wieder antworten kann. Nach einem vorübergehenden Ausfall versucht sie es bei der nächsten Suche erneut. Ergebnisse des ersten Anbieters kann sie 10 Minuten lang wiederverwenden. Ergebnisse eines Ersatzanbieters ruft sie nicht aus dem Speicher ab.
 
-Claude Code und Codex haben auch eigene Webwerkzeuge. Wenn eine Antwort die Seiten zitiert, die sie gefunden haben, werden diese genauso angezeigt.
+Agents und Subagents halten sich an deine Reihenfolge. Standardmäßig kommt Naget Search zuerst. Bei Claude Code und Codex ist die eingebaute Websuche ausgeschaltet. Auch bei null Treffern wechselt die App den Anbieter nicht.
 
 ## Deine Suchanbieter wählen
 
@@ -122,11 +122,7 @@ Ein Hinweis unten auf der Seite verweist darauf, wie ein Entwickler einen weiter
 
 ### Wenn kein Anbieter antworten kann
 
-Wenn jeder eingeschaltete Anbieter fehlschlägt oder du alle ausgeschaltet hast, wird dem Agent gesagt, warum jeder einzelne fehlgeschlagen ist. Was dann passiert, hängt vom Agent ab:
-
-- **Claude Code und Codex** suchen stattdessen mit ihrer eigenen eingebauten Websuche (WebSearch bei Claude Code, die Websuche bei Codex), für diese Suche und den Rest der Aufgabe, und zitieren ihre Seiten wie gewohnt. Sie weisen dich nur dann auf Einstellungen → Suchen hin, wenn auch ihre eigene Suche fehlschlägt.
-- **Andere Agents, etwa Custom**, haben keine eigene Websuche: Sie sollen dir sagen, dass du unter Einstellungen → Suchen einen Key hinterlegen oder einen anderen Anbieter einschalten kannst.
-- **Eine [Tiefenrecherche](/guide/research)** hat die eigene Websuche der Agents ausgeschaltet, damit jede Suche auf ihr Budget zählt: Auch dort wird dir gesagt, was du beheben musst.
+Kann kein Anbieter antworten, erklärt dir der Agent den Grund. Unter Einstellungen → Suchen kannst du einen Anbieter einschalten oder einen Schlüssel hinzufügen. Bei der [Tiefenrecherche](/guide/research) zählt jede Suche zum Budget.
 
 ```mermaid
 flowchart TD
@@ -134,9 +130,7 @@ flowchart TD
   B -->|antwortet| C[Ergebnisse, mit Nennung des Anbieters]
   B -->|schlägt fehl| D{Nächster Anbieter}
   D -->|antwortet| C
-  D -->|keiner mehr| E{Welcher Agent}
-  E -->|Claude Code oder Codex| F[Eigene eingebaute Websuche]
-  E -->|Custom und andere| G[Bittet dich, Einstellungen → Suchen zu beheben]
+  D -->|keiner mehr| E[Grund anzeigen und Abhilfe vorschlagen]
 ```
 
 ## Sehen, was eine Suche gefunden hat
@@ -2002,6 +1996,7 @@ Das Stoppen beendet, was der Agent gerade tut, und nimmt die Erlaubnis jeder Sit
 
 ## Einen Agenten fragen
 
+- “Lass Naget Search an erster Stelle und nutze DuckDuckGo nur, wenn Naget Search ausfällt.”
 - „Schalte SearXNG unter https://searx.example.org ein, setze es an die erste Stelle der Suchanbieter und teste es.“
 - „Welche Seiten hast du für diese Antwort gelesen, aber nicht zitiert?“ (die Zeile **Quellen** zeigt es: **· 8 weitere gelesen** oder **9 Seiten gelesen · keine zitiert**)
 - „Schalte DuckDuckGo für die Websuche aus.“

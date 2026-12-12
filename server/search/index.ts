@@ -4,7 +4,7 @@
 import type { SearchTestResult } from '../../shared/search.ts';
 import { HttpError } from '../auth.ts';
 import { kvGet, kvSet } from '../db.ts';
-import type { Feature } from '../features/types.ts';
+import type { Feature, SpawnAdditions } from '../features/types.ts';
 import { helper, helperParallel } from '../helper.ts';
 import { browsingPrefs } from '../browser/browsing.ts';
 import { blockedMatcher } from '../browser/serp.ts';
@@ -46,6 +46,25 @@ export const search: Feature = {
     });
   },
   tools: () => (svc ? searchTools(svc) : []),
-  spawn: () => ({ guides: [{ tools: ['web_search', 'read_page', 'find_media'], text: INSTRUCTIONS }] }),
+  // Apply to ordinary threads, resumes and children alike. Only Hydor can enforce provider order.
+  spawn: ({ agent }) => ({
+    guides: [{ tools: ['web_search', 'read_page', 'find_media'], text: INSTRUCTIONS }],
+    ...(agent === 'claude' && { disallowedTools: ['WebSearch'] }),
+    ...(agent === 'codex' && { codexConfig: { web_search: 'disabled' } }),
+  }),
+  async beforeSend(key, { sessions }) {
+    // A server update reattaches running workers. Pick up the new launch flags at the next
+    // idle turn only, without dropping work or restarting workers that already have them.
+    const run = sessions.runOf(key);
+    const live = run && sessions.adapterByRun(run);
+    if (!live || live.state.status !== 'idle' || live.state.goal || live.state.backgroundTasks?.length) return;
+    const { agent, opts } = live.runner.meta;
+    if (!opts.pageServer || !opts.add) return;
+    const add = opts.add as SpawnAdditions;
+    if ((agent === 'codex' && add.codexConfig?.web_search !== 'disabled') ||
+        (agent === 'claude' && !add.disallowedTools?.includes('WebSearch'))) {
+      await sessions.recycle(key);
+    }
+  },
   start: () => svc?.start(),
 };

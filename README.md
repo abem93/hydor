@@ -370,6 +370,7 @@ On a Mac, the app puts the command on your PATH by itself.
 
 **Research, answers and what you keep**
 
+- [Web search](docs/search-providers.md) follows your provider order across agents and subagents. Naget Search is first by default. Only a provider failure triggers a fallback.
 - Research with cited sources, deep research reports, and a browser you can watch and take over
   ([research](docs/guide/08-research.md)). In the desktop apps that browser runs inside the app, with nothing to install.
 - **A browser of your own** in the desktop app: tabs, an address bar that finds your tabs, bookmarks and history by

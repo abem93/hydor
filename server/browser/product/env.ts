@@ -57,7 +57,7 @@ export function checkEnv(db: DB, service: () => SearchService | null = searchSer
           if (f.text) return f.text;
         } catch (e) {
           if (signal.aborted) throw e;
-          if (e instanceof SearchError && e.kind !== 'invalid') s.searcher.rest('naget', e);
+          if (e instanceof SearchError && e.kind !== 'invalid') s.searcher.noteError('naget', e);
         }
       }
       return nearest(text, question, PASSAGE);

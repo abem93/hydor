@@ -91,17 +91,9 @@ export class Searcher {
     this.cache.clear();
   }
 
-  /** Notes a provider's failure (here or in another of its services): it rests until it may be asked again. */
-  rest(id: string, err: SearchError) {
+  /** Show errors in Settings. Only a failed search can affect the next search's route. */
+  noteError(id: string, err: SearchError) {
     this.lastError.set(id, { at: this.now(), kind: err.kind, message: err.message });
-    if (err.retryAt) this.resting.set(id, { until: err.retryAt, kind: err.kind, message: err.message });
-  }
-
-  /** The order to try: those on, the one asked for first. */
-  order(list: Configured[], prefer?: string): Configured[] {
-    const on = list.filter((c) => c.enabled);
-    const first = prefer ? on.find((c) => c.provider.id === prefer) : undefined;
-    return first ? [first, ...on.filter((c) => c !== first)] : on;
   }
 
   /** One provider, as set up, without falling back (Settings' Test button, and each step below). */
@@ -111,7 +103,7 @@ export class Searcher {
   }
 
   /** `read`: let a provider that reads filters from the query's words (Naget Search) do so; the agent's web_search asks for it. */
-  async search(q: SearchQuery, list: Configured[], o: { prefer?: string; signal?: AbortSignal; read?: boolean } = {}): Promise<SearchOutcome> {
+  async search(q: SearchQuery, list: Configured[], o: { signal?: AbortSignal; read?: boolean } = {}): Promise<SearchOutcome> {
     const drop = this.leaveOut?.() ?? null;
     if (!drop) return this.run(q, list, o);
     // The list is not put in the query (`-site:` terms): five hundred sites do not fit one, and the provider would learn the list. The provider is asked for
@@ -127,8 +119,9 @@ export class Searcher {
     return { ...out, results: kept, ...(leftOut ? { leftOut } : {}) };
   }
 
-  private async run(q: SearchQuery, list: Configured[], o: { prefer?: string; signal?: AbortSignal; read?: boolean }): Promise<SearchOutcome> {
-    const order = this.order(list, o.prefer);
+  private async run(q: SearchQuery, list: Configured[], o: { signal?: AbortSignal; read?: boolean }): Promise<SearchOutcome> {
+    o.signal?.throwIfAborted();
+    const order = list.filter((c) => c.enabled);
     const key = JSON.stringify([q, order.map((c) => c.provider.id), !!o.read]);
     const reader = this.reader;
     const read = o.read && reader ? (x: SearchQuery) => reader(x, o.signal) : undefined;
@@ -137,6 +130,7 @@ export class Searcher {
     if (hit && this.now() - hit.at < CACHE_MS) return { ...hit.out, charged: undefined };
     const failed: Attempt[] = [];
     for (const c of order) {
+      o.signal?.throwIfAborted();
       const p = c.provider;
       const why = missing(c);
       if (why) {
@@ -150,19 +144,22 @@ export class Searcher {
       }
       try {
         const a = await this.ask(c, q, o.signal, read);
+        o.signal?.throwIfAborted();
         this.resting.delete(p.id);
         this.lastError.delete(p.id);
         const out: SearchOutcome = { provider: p, results: a.results, ignored: a.ignored, failed, searched: a.searched, charged: a.charged };
-        this.cache.set(key, { at: this.now(), out });
+        // Never replay a backup's answer after the preferred provider has recovered.
+        if (!failed.length) this.cache.set(key, { at: this.now(), out });
         if (this.cache.size > 50) this.cache.delete(this.cache.keys().next().value!);
         return out;
       } catch (e) {
-        if (o.signal?.aborted) throw e;
-        const err = e instanceof SearchError ? e : new SearchError('unavailable', `${p.name} failed: ${(e as Error)?.message ?? e}`);
-        // The agent's arguments need fixing: another provider would only ignore them.
-        if (err.kind === 'invalid') throw err;
-        this.rest(p.id, err);
-        failed.push({ id: p.id, name: p.name, kind: err.kind, message: err.message });
+        o.signal?.throwIfAborted();
+        // Bad inputs and internal errors are not evidence of a provider outage.
+        if (!(e instanceof SearchError) || e.kind === 'invalid') throw e;
+        this.noteError(p.id, e);
+        // Honour a limit or refusal until it expires. A transient 5xx affects this search only.
+        if (e.retryAt && e.kind !== 'unavailable') this.resting.set(p.id, { until: e.retryAt, kind: e.kind, message: e.message });
+        failed.push({ id: p.id, name: p.name, kind: e.kind, message: e.message });
       }
     }
     throw new NoProvider(failed);

@@ -136,6 +136,20 @@ for (const [name, def, call] of [
   live.stop();
 }
 
+// Native web searches must use the session's web_search route. File searches and page reads stay separate.
+{
+  const { live, f } = await open(agyDef, { ownTools: () => new Set(['web_search']) });
+  for (const step of [{ name: 'search_web' }, { title: 'WebSearch' }, { title: 'use_tool', rawInput: { tool_name: 'web_search' } }]) {
+    const { answer } = await f.ask({ toolCallId: 's', kind: 'search', ...step }, OPTS);
+    assert.equal(answer?.result.outcome.optionId, 'deny');
+  }
+  const own = await f.ask({ toolCallId: 's', name: 'mcp_hydor_web_search', kind: 'other' }, OPTS);
+  assert.equal(own.answer?.result.outcome.optionId, 'allow');
+  const files = await f.ask({ toolCallId: 'f', name: 'grep', title: 'Search web_search', kind: 'search' }, OPTS);
+  assert.equal(files.answer, undefined);
+  live.stop();
+}
+
 // It takes the option that allows once, wherever it is listed, never one that allows always.
 {
   const { live, f } = await open(agyDef);

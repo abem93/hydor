@@ -1,29 +1,28 @@
 // Web search's tests: each provider's answers (recorded or as documented) normalized, the order
 // providers are tried in, the tools' arguments, the text formats, read_page and the settings.
-// Run: node --test server/search/tests/search.test.ts
+// Run: npm run check -- server/search/
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { describe, it, mock } from 'node:test';
-import Database from 'better-sqlite3';
-import { citedReply, citeNumbers, shortSite, spokenReply, CITE_RUN } from '../../../shared/citations.ts';
-import { codexCitations, FILE_CITATION, plainCodexCitations } from '../../../shared/file-citations.ts';
-import { formatPage, formatSearch, parsePage, parseSearch } from '../../../shared/search.ts';
-import type { Deps, RunCtx } from '../../features/types.ts';
-import { BlockedAddress, htmlMarkdown, type FetchedPage } from '../../web/fetch.ts';
-import { ArgError, filtersText, pageArgs, searchArgs } from '../args.ts';
-import { brave } from '../brave.ts';
-import { duckduckgo, parseDuckDuckGo } from '../duckduckgo.ts';
-import { articleMatch, asksOf, coverage, findMedia, nameWords, ownBadge, showsIt, youtubeId, type MediaDeps } from '../media.ts';
-import { FALLBACK_TAXONOMY, fetchTaxonomy, forgetNagetLegacy, naget, nagetRequest, nagetSearchRequest, readCredits, type Taxonomy } from '../naget.ts';
-import { nearest, parts, readPage, type ReadDeps } from '../page.ts';
-import { fallbackNote, NoProvider, Searcher, type Configured } from '../run.ts';
-import { QueryReader, readAnswer, readingPrompt, wantsReading } from '../reader.ts';
-import { searxng } from '../searxng.ts';
-import { SearchService } from '../service.ts';
-import { searchTools } from '../tools.ts';
-import { SearchError, type ProviderCtx, type SearchProvider, type SearchQuery } from '../types.ts';
+import { citedReply, citeNumbers, shortSite, spokenReply, CITE_RUN } from '../../shared/citations.ts';
+import { codexCitations, FILE_CITATION, plainCodexCitations } from '../../shared/file-citations.ts';
+import { formatPage, formatSearch, parsePage, parseSearch } from '../../shared/search.ts';
+import type { Deps, RunCtx } from '../features/types.ts';
+import { BlockedAddress, htmlMarkdown, type FetchedPage } from '../web/fetch.ts';
+import { ArgError, filtersText, pageArgs, searchArgs } from './args.ts';
+import { brave } from './brave.ts';
+import { duckduckgo, parseDuckDuckGo } from './duckduckgo.ts';
+import { articleMatch, asksOf, coverage, findMedia, nameWords, ownBadge, showsIt, youtubeId, type MediaDeps } from './media.ts';
+import { FALLBACK_TAXONOMY, fetchTaxonomy, forgetNagetLegacy, naget, nagetRequest, nagetSearchRequest, readCredits, type Taxonomy } from './naget.ts';
+import { nearest, parts, readPage, type ReadDeps } from './page.ts';
+import { fallbackNote, NoProvider, Searcher, type Configured } from './run.ts';
+import { QueryReader, readAnswer, readingPrompt, wantsReading } from './reader.ts';
+import { searxng } from './searxng.ts';
+import { SearchService } from './service.ts';
+import { searchTools } from './tools.ts';
+import { SearchError, type ProviderCtx, type SearchProvider, type SearchQuery } from './types.ts';
 
-const fixture = (name: string) => fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
+const fixture = (name: string) => fs.readFileSync(`server/search/tests/fixtures/${name}`, 'utf8');
 const json = (status: number, body: unknown, headers: Record<string, string> = {}) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...headers } });
 const html = (status: number, body: string) => new Response(body, { status, headers: { 'content-type': 'text/html' } });
 
@@ -288,7 +287,7 @@ describe('the order providers are tried in', () => {
     assert.equal(a.calls, 2, 'woken by a change to its settings');
   });
 
-  it('skips providers that are off or not set up, and tries the one asked for first', async () => {
+  it('skips only providers that are off or not set up, in the order chosen in Settings', async () => {
     const a = stub('a');
     const b = stub('b', { key: 'required' });
     const c = stub('c');
@@ -297,8 +296,8 @@ describe('the order providers are tried in', () => {
     assert.equal(out.provider.id, 'c');
     assert.deepEqual(out.failed, [{ id: 'b', name: 'B', kind: 'missing', message: 'needs a key' }]);
     assert.equal(a.calls, 0);
-    const first = await s.search(Q({ text: 'x' }), [on(a), on(b, { key: 'k' }), on(c)], { prefer: 'c' });
-    assert.equal(first.provider.id, 'c');
+    const first = await s.search(Q({ text: 'x' }), [on(a), on(b, { key: 'k' }), on(c)]);
+    assert.equal(first.provider.id, 'a');
     assert.equal(first.failed.length, 0);
   });
 
@@ -319,6 +318,13 @@ describe('the order providers are tried in', () => {
     assert.equal(b.calls, 0);
   });
 
+  it('does not expose the query to a backup on an internal exception', async () => {
+    const main = { ...stub('naget'), search: async () => { throw new Error('local code failed'); } };
+    const backup = stub('other');
+    await assert.rejects(new Searcher().search(Q(), [on(main), on(backup)]), /local code failed/);
+    assert.equal(backup.calls, 0);
+  });
+
   it('says why when none can answer', async () => {
     const a = stub('a', { fail: new SearchError('auth', 'A needs a key for now') });
     const b = stub('b', { fail: new SearchError('blocked', 'B asked to prove this is not a bot') });
@@ -332,11 +338,11 @@ describe('the order providers are tried in', () => {
 });
 
 describe('web_search’s arguments', () => {
-  const c = { defaultK: 20, providers: [naget, searxng, brave, duckduckgo], categories: ['academic', 'arxiv', 'uspto', 'news'] };
+  const c = { defaultK: 20, categories: ['academic', 'arxiv', 'uspto', 'news'] };
   const bad = (a: Record<string, unknown>, re: RegExp) => assert.throws(() => searchArgs(a, c), (e: unknown) => e instanceof ArgError && re.test(e.message));
 
   it('takes clear values in the shapes models write them', () => {
-    const { query, provider } = searchArgs(
+    const { query } = searchArgs(
       { query: '  graph neural networks ', k: '50', categories: 'papers, arxiv', sites: ['https://www.Nature.com/articles', 'arxiv.org'], exclude_sites: 'reddit.com', from: '2024', to: '2024-02', languages: ['English', 'de-DE'], file_types: '.PDF', homepages_only: 'true', snippets: 'filtered', provider: 'DDG' },
       c,
     );
@@ -353,7 +359,6 @@ describe('web_search’s arguments', () => {
       homepagesOnly: true,
       snippets: 'filtered',
     });
-    assert.equal(provider, 'duckduckgo');
     assert.equal(filtersText(query), 'categories academic, arxiv; sites nature.com, arxiv.org; leaving out reddit.com; from 2024-01-01 to 2024-02-29; languages en, de; PDFs only; home pages only');
   });
 
@@ -386,7 +391,6 @@ describe('web_search’s arguments', () => {
     bad({ query: 'x', file_types: ['docx'] }, /use "pdf" or "html"/);
     bad({ query: 'x', snippets: 'full' }, /"plain" or "filtered"/);
     bad({ query: 'x', homepages_only: 'maybe' }, /true or false/);
-    bad({ query: 'x', provider: 'google' }, /no provider "google"\. Providers: naget, searxng, brave, duckduckgo/);
     bad({ query: 'x', categories: 42 }, /list of strings/);
   });
 
@@ -546,13 +550,80 @@ const memory = () => {
 const run = (key = 'claude:s1') => ({ runId: 'r1', key, agent: 'claude', cwd: '/tmp', deps: {} as Deps }) as RunCtx;
 
 describe('the search service and its tools', () => {
+  it('keeps Naget first even for an old provider hint and treats zero matches as success', async () => {
+    const { f, calls } = fake(() => json(200, { data: [] }));
+    const [web] = searchTools(new SearchService({ kv: memory(), fetch: f }));
+    for (const agent of ['codex', 'claude', 'acp'] as const) {
+      const result = await web.run({ query: agent, provider: 'duckduckgo' }, { ...run(), agent });
+      const parsed = parseSearch(result as string)!;
+      assert.equal(parsed.provider, 'Naget Search');
+      assert.equal(parsed.count, 0);
+    }
+    assert.deepEqual(calls.map((c) => c.url), Array(3).fill('https://naget.com/v1/search'));
+  });
+
+  it('distinguishes a broken Naget response from a valid empty result list', async () => {
+    const { f, calls } = fake((_c, n) => n === 0 ? json(200, { data: null }) : html(200, fixture('duckduckgo.html')));
+    const [web] = searchTools(new SearchService({ kv: memory(), fetch: f }));
+    const result = await web.run({ query: 'storage', k: 1 }, run());
+    assert.match(typeof result === 'string' ? result : result.text, /so DuckDuckGo answered/);
+    assert.deepEqual(calls.map((c) => new URL(c.url).hostname), ['naget.com', 'html.duckduckgo.com']);
+  });
+
+  it('tries Naget again after a 502, even for the same query', async () => {
+    const { f, calls } = fake((c, n) => n === 0 ? json(502, {}) : c.url.startsWith('https://naget.com/') ? json(200, { data: [] }) : html(200, fixture('duckduckgo.html')));
+    const [web] = searchTools(new SearchService({ kv: memory(), fetch: f }));
+    const first = await web.run({ query: 'storage', k: 1 }, run());
+    assert.match(typeof first === 'string' ? first : first.text, /so DuckDuckGo answered/);
+    const second = await web.run({ query: 'storage', k: 1 }, run());
+    assert.match(typeof second === 'string' ? second : second.text, /^Web search via Naget Search:/);
+    assert.deepEqual(calls.map((c) => new URL(c.url).hostname), ['naget.com', 'html.duckduckgo.com', 'naget.com']);
+  });
+
+  it('only respects an active search limit, and retries Naget as soon as it expires', async () => {
+    let now = 100;
+    const opts: { fail?: SearchError } = { fail: new SearchError('limit', 'slow down', 120) };
+    const main = stub('naget', opts);
+    const backup = stub('other');
+    const searcher = new Searcher({ now: () => now });
+    const ask = () => searcher.search(Q(), [on(main), on(backup)]);
+    assert.equal((await ask()).provider.id, 'other');
+    delete opts.fail;
+    assert.equal((await ask()).provider.id, 'other');
+    assert.equal(main.calls, 1);
+    now = 120;
+    assert.equal((await ask()).provider.id, 'naget');
+  });
+
+  it('never skips the first provider because a taxonomy request or settings test failed', async () => {
+    for (const check of ['taxonomy', 'test']) {
+      const { f, calls } = fake((c, n) => n === 0 ? json(429, {}) : json(200, { data: [] }));
+      const svc = new SearchService({ kv: memory(), fetch: f });
+      if (check === 'taxonomy') await svc.refreshTaxonomy();
+      else await svc.test('naget');
+      const result = await searchTools(svc)[0].run({ query: 'storage' }, run());
+      assert.equal(new URL(calls[1].url).hostname, 'naget.com');
+      assert.match(typeof result === 'string' ? result : result.text, /^Web search via Naget Search:/);
+    }
+  });
+
+  it('does not submit cancelled searches to another provider', async () => {
+    const ctrl = new AbortController();
+    const { f, calls } = fake(() => { ctrl.abort(); return json(502, {}); });
+    const [web] = searchTools(new SearchService({ kv: memory(), fetch: f }));
+    await assert.rejects(async () => web.run({ query: 'storage' }, { ...run(), signal: ctrl.signal }));
+    assert.equal(calls.length, 1);
+    await assert.rejects(async () => web.run({ query: 'other' }, { ...run(), signal: ctrl.signal }));
+    assert.equal(calls.length, 1);
+  });
+
   it('falls back from Naget Search (refused for now) to DuckDuckGo, and says so', async () => {
     const { f, calls } = fake((c) => (c.url.startsWith('https://naget.com/') ? json(403, fixture('naget-403.json')) : c.url.startsWith('https://html.duckduckgo.com/') ? html(200, fixture('duckduckgo.html')) : json(404, {})));
     const svc = new SearchService({ kv: memory(), fetch: f });
     const [web] = searchTools(svc);
     const out = await web.run({ query: 'solid state battery', categories: ['uspto'], k: 4 }, run());
-    assert.equal(typeof out, 'string');
-    const p = parseSearch(out as string)!;
+    assert.ok(typeof out !== 'string' && out.cacheable === false);
+    const p = parseSearch(out.text)!;
     assert.equal(p.provider, 'DuckDuckGo');
     assert.equal(p.hits.length, 4);
     assert.deepEqual(p.notes, ['Naget Search could not answer (needs a key for now: add one in Settings → Search); so DuckDuckGo answered.', 'DuckDuckGo could not keep to: categories.']);
@@ -577,25 +648,19 @@ describe('the search service and its tools', () => {
     assert.equal(svc.searcher.resting.get('naget'), undefined, 'Naget Search does not rest');
   });
 
-  it('says clearly when no provider works, and sends Claude Code and Codex to their own web search', async () => {
+  it('reports a failure to every agent without directing later searches to native tools', async () => {
     const { f } = fake((c) => (c.url.startsWith('https://naget.com/') ? json(403, fixture('naget-403.json')) : html(202, fixture('duckduckgo-anomaly.html'))));
     const [web] = searchTools(new SearchService({ kv: memory(), fetch: f }));
     const as = async (agent: string, o: Partial<RunCtx> = {}) => (await web.run({ query: 'anything' }, { ...run(`${agent}:s1`), agent, ...o } as RunCtx)) as { text: string; isError?: boolean };
     const custom = await as('acp', { acpAgent: 'console' });
     assert.equal(custom.isError, true);
     assert.match(custom.text, /^No search provider could answer\. Naget Search: needs a key for now: add one in Settings → Search\. DuckDuckGo: asked to prove this is not a bot; it will be asked again in a while\. Tell the user: Settings → Search can take a key/);
-    const claude = await as('claude');
-    assert.equal(claude.isError, true);
-    assert.match(claude.text, /^No search provider could answer\..* Search with your own WebSearch tool instead, for this search and the rest of this task/);
-    assert.doesNotMatch(claude.text, /Tell the user/);
-    assert.match((await as('codex')).text, /Search with your own built-in web search \(not this hydor tool\) instead/);
-    // A research turns the agents' own web search off (every search counts there): nothing to fall back on.
-    const db = new Database(':memory:');
-    db.exec('create table app_sessions (key text primary key, agent text, extra text, created_at integer, updated_at integer)');
-    db.prepare("insert into app_sessions (key, agent, extra, created_at, updated_at) values (?, 'claude', ?, 0, 0)").run('claude:lead', JSON.stringify({ research: { queries: 30, breadth: 3, depth: 2 } }));
-    const lead = await as('claude', { key: 'claude:lead', deps: { db } as unknown as Deps });
-    assert.match(lead.text, /Tell the user: Settings → Search/);
-    assert.doesNotMatch(lead.text, /WebSearch/);
+    for (const agent of ['claude', 'codex', 'acp']) {
+      const failure = await as(agent);
+      assert.equal(failure.isError, true);
+      assert.equal(failure.text, custom.text);
+      assert.doesNotMatch(failure.text, /your own|built-in|WebSearch/);
+    }
   });
 
   it('returns bad arguments to the agent without searching', async () => {
@@ -613,7 +678,7 @@ describe('the search service and its tools', () => {
     assert.match(web.description, /Providers, tried in this order: Naget Search, DuckDuckGo\./);
     assert.match(web.description, /uspto: US patents/);
     assert.match(web.description, /up to 100/);
-    assert.deepEqual((web.inputSchema.properties as Record<string, { enum?: string[] }>).provider.enum, ['naget', 'duckduckgo']);
+    assert.ok(!Object.hasOwn(web.inputSchema.properties as object, 'provider'));
     assert.equal(read.name, 'read_page');
     svc.update({ provider: { id: 'naget', enabled: false } });
     assert.match(searchTools(svc)[0].description, /only Naget Search keeps to them, and it is off/);

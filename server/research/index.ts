@@ -98,9 +98,7 @@ export const research: Feature = {
       { tools: ['oeis_lookup'], text: OEIS_GUIDE },
     ];
     if (!r) return { guides };
-    // Every search goes through web_search, where the budget is kept: the agents' own web search is off.
-    const off = s.agent === 'claude' ? { disallowedTools: ['WebSearch'] } : s.agent === 'codex' ? { codexConfig: { web_search: 'disabled' } } : {};
-    return { guides, instructions: [r.role === 'lead' ? leadInstructions(r.settings) : RESEARCHER_INSTRUCTIONS], ...off };
+    return { guides, instructions: [r.role === 'lead' ? leadInstructions(r.settings) : RESEARCHER_INSTRUCTIONS] };
   },
 
   async beforeSend(key, d) {
