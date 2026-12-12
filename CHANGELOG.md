@@ -3,6 +3,15 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.153.0 · 12 December 2026
+
+Agents search with Naget first by default, and you can follow Inbox tasks through review and completion.
+
+- **Keep web searches in the order you chose.** Agents and subagents use your Search settings. Hydor turns off the built-in search in Codex and Claude Code. Another provider can answer only if the first one fails or is still unavailable. Zero matches count as a successful search. After a temporary outage, the next search tries the first provider again.
+- **Review work from your Inbox.** Suggestions show their sources and any questions to answer. You can follow the linked session, review its work and mark a task done. You can also let Hydor check activity and connected sources for suggestions.
+- **Share one project's memory with an outside tool.** A read-only token gives it access to just the project you choose.
+- **Get the rest of a subagent's reply.** If a usage limit interrupts the work or a background command finishes later, the lead receives the answer when the subagent continues.
+
 ## 0.152.0 · 12 December 2026
 
 Your sessions work together more like a team: you see how messages between them go, address several at once with &, schedule messages and pin the ones that matter.
