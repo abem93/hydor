@@ -28,7 +28,7 @@ import { helper, helperJson } from '../helper.ts';
 import { AGENT_FILE } from '../models/config.ts';
 import { addNote } from '../notes.ts';
 import { lastTurn, opensTurn, turnAt, turnsOf, type Turn } from '../opinion/turns.ts';
-import { childKeys, FROM_LEAD, holdsNewsFor, parentOf, reportBegins, reportEnds, stillAtWork, stillRunning } from './family.ts';
+import { childKeys, FROM_LEAD, holdsNewsFor, parentOf, reportBegins, reportEnds, stillAtWork, stillRunning, unreportedTurn } from './family.ts';
 import { effectiveChildMode, modeFamily } from './modes.ts';
 import { MESSAGE_SESSION, peerLogOf } from './peers.ts';
 import { mentionable, sendAnswersBack } from './mentions.ts';
@@ -75,6 +75,8 @@ const busy = (s?: SessionSummary | null) => !!s?.live && BUSY.has(s.live.status)
 const starting = new Map<string, number>();
 /** Turns already reported, so one is never sent twice. */
 const reported = new Set<string>();
+/** A final reply can arrive while the same child's progress report is being summarized. Deliver them in order. */
+const reportQueue = new Map<string, Promise<void>>();
 
 const ONE_LEVEL = 'This is a Hydor subagent: it cannot start Hydor subagents of its own (one level only). Do this part yourself, and say in your reply what else is needed.';
 
@@ -752,9 +754,6 @@ async function tellParent(d: Deps, parent: string, startedAt: number, text: stri
   return tell(d, parent, text);
 }
 
-/** The turn of a child last reported to its parent (the id of the message that began it). */
-const reportedTurn = (d: Deps, key: string) => parseExtra((d.db.prepare('select extra from app_sessions where key = ?').get(key) as { extra: string | null } | undefined)?.extra).reported;
-
 /**
  * Turns of children that ended while the app was down (or were missed) and were never reported: after a
  * start, each recent child that is not working and whose latest finished turn is not yet reported is.
@@ -770,7 +769,7 @@ export async function catchUp(d: Deps) {
     if (typeof x.parent !== 'string' || !s || busy(s) || s.external || !d.sessions.summary(x.parent) || (s.updatedAt ?? 0) < Date.now() - 24 * 3600_000) continue;
     try {
       const turn = lastTurn((await d.sessions.timeline(r.key)).parser.items);
-      if (turn?.prompt && turn.status && x.reported !== turn.prompt.id) await reportTurn(d, { key: r.key, startedAt: turn.prompt.ts ?? 0, external: false });
+      if (turn?.prompt && turn.status && unreportedTurn(turn, x)) await reportTurn(d, { key: r.key, startedAt: turn.prompt.ts ?? 0, external: false });
     } catch {}
   }
 }
@@ -783,9 +782,14 @@ export async function reportTurn(d: Deps, t: Pick<TurnInfo, 'key' | 'startedAt' 
   if (t.external) return;
   // On its way until it is sent: the round of its lead's goal (server/goals) is not over while its report is.
   reportBegins(t.key);
+  const previous = reportQueue.get(t.key);
+  const send = () => reportNow(d, t);
+  const current = previous ? previous.then(send, send) : send();
+  reportQueue.set(t.key, current);
   try {
-    await reportNow(d, t);
+    await current;
   } finally {
+    if (reportQueue.get(t.key) === current) reportQueue.delete(t.key);
     reportEnds(t.key);
   }
 }
@@ -807,14 +811,22 @@ async function reportNow(d: Deps, t: Pick<TurnInfo, 'key' | 'startedAt' | 'exter
     await tl.readMore().catch(() => {});
     turn = turnAt(tl.parser.items, t.endedAt);
   }
+  const extra = sessionExtra(d.db, t.key);
+  turn = turn && unreportedTurn(turn, extra);
   if (!turn?.prompt) return;
   // A later turn already going: the message that waited for this one went out as it ended.
   const latest = lastTurn(tl.parser.items);
-  const id = `${t.key}|${turn.prompt.id}`;
-  if (reported.has(id) || reportedTurn(d, t.key) === turn.prompt.id) return;
+  const prompt = turn.prompt.id;
+  const goneOn = !!latest?.prompt && latest.prompt.id !== prompt;
+  // A late end event during a switch to API credit can already see the resume prompt. Reporting it while
+  // it is still running would send "It wrote no reply", or even start a second copy of the same work.
+  if (!goneOn && (!turn.status || extra.reported === prompt) && busy(d.sessions.summary(t.key))) return;
+  const through = t.key.startsWith('claude:') ? turn.items.findLast((it) => it.kind === 'assistant')?.id ?? prompt : undefined;
+  const id = `${t.key}|${prompt}|${through ?? ''}`;
+  if (reported.has(id)) return;
   // Started by `hydor run` in its lead's session: the command printed this first reply (commandSubagent).
-  if (sessionExtra(d.db, t.key).command && turnsOf(tl.parser.items).find((x) => x.prompt)?.prompt?.id === turn.prompt.id) {
-    setSessionExtra(d.db, t.key, { reported: turn.prompt.id });
+  if (extra.command && turnsOf(tl.parser.items).find((x) => x.prompt)?.prompt?.id === prompt) {
+    setSessionExtra(d.db, t.key, { reported: prompt, reportedThrough: null });
     return;
   }
   reported.add(id);
@@ -826,9 +838,8 @@ async function reportNow(d: Deps, t: Pick<TurnInfo, 'key' | 'startedAt' | 'exter
   // restart before that finds the turn not reported and reports it again (catchUp), and until then the gate of its
   // lead's goal counts it as on its way (server/goals reportsPending). A rare report twice is better than one lost. One
   // that could not be handed over at all is let go here too, for a later catchUp to try.
-  const prompt = turn.prompt.id;
   const sent = (ok = true) => {
-    if (ok) setSessionExtra(d.db, t.key, { reported: prompt });
+    if (ok) setSessionExtra(d.db, t.key, { reported: prompt, reportedThrough: through });
     else reported.delete(id);
   };
   const after = await limitAfter(d, t.key, t.startedAt);
@@ -842,7 +853,7 @@ async function reportNow(d: Deps, t: Pick<TurnInfo, 'key' | 'startedAt' | 'exter
   // its news is held for its parent (stopped, its goal paused or at its limit since the turn began: R3): a new child
   // would start, unmarked, and spend after the stop; the reply goes as it is, held.
   // S3: and looked at again once its check returns (a judge may take 45 s): a stop meanwhile starts nothing either.
-  const up = after || holdsNewsFor(d.db, parent, t.startedAt) ? null : await stepUpCheck(d, t.key, turn, t.startedAt);
+  const up = after || extra.reported === prompt || holdsNewsFor(d.db, parent, t.startedAt) ? null : await stepUpCheck(d, t.key, turn, t.startedAt);
   if (up && !holdsNewsFor(d.db, parent, t.startedAt)) {
     try {
       sent(await tellParent(d, parent, t.startedAt, await stepUpChild(d, parent, t.key, up.next, up.why)));
@@ -867,7 +878,7 @@ async function reportNow(d: Deps, t: Pick<TurnInfo, 'key' | 'startedAt' | 'exter
     summary: await summary,
     after: after ?? undefined,
     still: (s && stillRunning(s)) || undefined,
-    goneOn: (!!latest?.prompt && latest.prompt.id !== turn.prompt.id) || undefined,
+    goneOn,
   });
   sent(await tellParent(d, parent, t.startedAt, msg));
 }

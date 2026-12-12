@@ -1543,6 +1543,101 @@ test('the turn that ended is reported, not the next one its waiting message bega
   assert.equal(sessions.delivered.length, n + 2);
 });
 
+test('a stale end event after a usage limit leaves the resumed turn for its final reply', async () => {
+  const parent = 'claude:limit-lead';
+  const key = 'claude:limit-child';
+  const began = Date.now() - 60_000;
+  const resumeAt = began + 50_000;
+  const first = { ...user('Run the benchmark.'), ts: began };
+  const resumed = { ...user('Continue on API credit.'), ts: resumeAt };
+  sessions.add(parent, { agent: 'claude', live: 'idle' });
+  sessions.add(key, { agent: 'claude', live: 'working', items: [first, end('failed'), resumed, step('job wait')] });
+  setSessionExtra(db, key, { parent });
+  sessions.afters.set(key, Promise.resolve({ goes: 'credit' }));
+  const before = sessions.delivered.length;
+  const queued = sessions.queued.length;
+  await reportTurn(deps, { key, startedAt: began, endedAt: resumeAt - 1000, external: false });
+  sessions.afters.delete(key);
+  assert.match(sessions.delivered.at(-1)!.text, /carries on with API credit/);
+  const stale = { key, startedAt: resumeAt, endedAt: resumeAt + 100, external: false };
+  await reportTurn(deps, stale);
+  const child = sessions.all.get(key)!;
+  child.items.push(said('Checking the output.'), step('cat results'));
+  await reportTurn(deps, stale);
+  await catchUp(deps);
+  assert.equal(sessions.delivered.length, before + 1, 'only the limit notice went out');
+  assert.equal(sessions.queued.length, queued);
+  assert.equal(sessionExtra(db, key).reported, first.id);
+
+  child.items.push(said('Benchmark complete.'), end());
+  child.live = 'idle';
+  const done = { ...stale, endedAt: Date.now() };
+  await reportTurn(deps, done);
+  assert.equal(sessions.delivered.at(-1)!.key, parent);
+  assert.match(sessions.delivered.at(-1)!.text, /Benchmark complete\.$/);
+  assert.equal(sessionExtra(db, key).reported, resumed.id);
+  await catchUp(deps);
+  await reportTurn(deps, done);
+  assert.equal(sessions.delivered.length, before + 2, 'one final reply even across catch-up and a duplicate callback');
+});
+
+test('a background completion can bring a new reply to the same Claude prompt, including across a restart', async () => {
+  const parent = 'claude:job-lead';
+  const key = 'claude:job-child';
+  const prompt = user('Build the index.');
+  const build = step('build');
+  const progress = said('Building the index.');
+  sessions.add(parent, { agent: 'claude', live: 'idle' });
+  sessions.add(key, {
+    agent: 'claude', live: 'idle', items: [prompt, build, progress, end()],
+    tasks: [{ id: 'task', description: 'build', kind: 'local_bash', status: 'running' }],
+  });
+  setSessionExtra(db, key, { parent });
+  const event = { key, startedAt: prompt.ts!, endedAt: Date.now(), external: false };
+  const before = sessions.delivered.length;
+  await reportTurn(deps, event);
+  assert.match(sessions.delivered.at(-1)!.text, /still working[\s\S]*Building the index\.$/);
+  const child = sessions.all.get(key)!;
+  child.tasks = [];
+  const notice: TimelineItem = { kind: 'system', id: 'notice', seq: ++seq, level: 'info', text: 'Background task completed: build' };
+  child.items.push(notice);
+  await reportTurn(deps, event);
+  assert.equal(sessions.delivered.length, before + 1, 'the task notification alone is not another reply');
+  // Claude records no new user prompt for a task notification. Reopening the file closes the turn at the end.
+  child.items = [prompt, build, progress, notice, said('The index is ready.'), end()];
+  await catchUp(deps);
+  assert.equal(sessions.delivered.at(-1)!.text.split('\n\n').at(-1), 'The index is ready.');
+  await reportTurn(deps, event);
+  await catchUp(deps);
+  assert.equal(sessions.delivered.length, before + 2, 'no duplicate from the callback or restart');
+});
+
+test('a final reply that arrives while a progress report is being summarized goes out after it', async () => {
+  const parent = 'claude:overlap-lead';
+  const key = 'claude:overlap-child';
+  const prompt = user('Run the benchmark.');
+  sessions.add(parent, { agent: 'claude', live: 'idle' });
+  sessions.add(key, { agent: 'claude', live: 'idle', items: [prompt, said('Progress. '.repeat(LONG_REPLY / 8)), end()] });
+  setSessionExtra(db, key, { parent });
+  const event = { key, startedAt: prompt.ts!, endedAt: Date.now(), external: false };
+  const before = sessions.delivered.length;
+  let final: Promise<void> | undefined;
+  onSummary = () => {
+    onSummary = undefined;
+    sessions.all.get(key)!.items.push(step('read results'), said('Benchmark complete.'));
+    final = reportTurn(deps, event);
+  };
+  try {
+    await reportTurn(deps, event);
+    await final;
+    await catchUp(deps);
+  } finally {
+    onSummary = undefined;
+  }
+  assert.equal(sessions.delivered.length, before + 2);
+  assert.match(sessions.delivered.at(-1)!.text, /Benchmark complete\.$/);
+});
+
 test('after a restart, a queue of what agents sent each other (or the goal loop sent) goes out for a session still at work; anything a person wrote, an attachment, or a Stop all after it keeps it for Resume', () => {
   const base = { key: 'acp:x', title: 'T', label: 'Custom · M', link: 'L' };
   const t = (o: Partial<{ reply: string; status: string }>) => ({ items: [], files: [], commands: [], last: end(), reply: '', ...o });

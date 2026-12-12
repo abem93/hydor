@@ -18,7 +18,7 @@ import { netCutAvailable, sandboxAvailable, sandboxShell, type Shell } from '../
 import { CUT_BY_RESTART } from '../agents/acp.ts';
 import { HttpError } from '../auth.ts';
 import { spending } from '../budget/spend.ts';
-import { ancestorsOf, betweenAgents, childKeys, parentOf as parentSession, reportOnItsWay, stillAtWork } from '../children/family.ts';
+import { ancestorsOf, betweenAgents, childKeys, parentOf as parentSession, reportOnItsWay, stillAtWork, unreportedTurn } from '../children/family.ts';
 import { modeFamily, neverAsks } from '../children/modes.ts';
 import { confidentialKey } from '../confidential/index.ts';
 import { customSettings } from '../custom/settings.ts';
@@ -526,8 +526,8 @@ async function workedSince(d: Deps, s: SessionSummary, at: number): Promise<bool
 /**
  * Whether a Hydor subagent of the session has a turn whose report has not reached it yet (server/children marks each
  * child's last reported turn as extra.reported): between a subagent's turn ending and its report arriving (seconds to
- * minutes) its lead is not done. Also while a report is being written (L3: reportTurn marks the turn reported before it
- * sends it, and a long reply is summarized first, up to a minute): the round would be checked, and judged, without what
+ * minutes) its lead is not done. Also while a report is being written (a long reply is summarized first, up to a
+ * minute) or while a background command's follow-up is on its way: the round would be checked without what
  * the subagent brought. Turns that ended more than ten minutes ago are left out (a report that never comes, as for a
  * confidential subagent of a session that is not, must not hold the goal for ever).
  */
@@ -539,7 +539,7 @@ export async function reportsPending(d: Deps, key: string, now = Date.now()): Pr
     if (reportOnItsWay(k)) return true;
     if (liveBusy(s) || (s.endedAt ?? 0) < now - 10 * 60_000) continue;
     const turn = lastTurn((await d.sessions.timeline(k).catch(() => null))?.parser.items ?? []);
-    if (turn?.prompt && turn.status && sessionExtra(d.db, k).reported !== turn.prompt.id) return true;
+    if (turn?.status && unreportedTurn(turn, sessionExtra(d.db, k))) return true;
   }
   return false;
 }

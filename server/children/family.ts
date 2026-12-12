@@ -5,6 +5,7 @@ import { PEER_TAG } from '../../shared/peer-message.ts';
 import type { BackgroundTask, LiveState, SessionSummary } from '../../shared/types.ts';
 import type { DB } from '../db.ts';
 import { loadGoal } from '../goals/store.ts';
+import { lastTurn, type Turn } from '../opinion/turns.ts';
 import { parseExtra, sessionExtra } from '../sessionExtra.ts';
 
 /** The session that started this one, when it is a child session. */
@@ -124,6 +125,23 @@ export function reportEnds(key: string) {
 }
 /** Whether a child's report is being written now (reportBegins … reportEnds). */
 export const reportOnItsWay = (key: string) => reporting.has(key);
+
+/**
+ * Claude Code can wake on a background command without a new prompt. The transcript then has two replies to
+ * one message. Keep the last assistant item sent to the lead, so a later report contains only the new words.
+ * A notification alone adds no reply. Older reports with just a prompt id stay reported across upgrades.
+ */
+export function unreportedTurn(turn: Turn, extra: SessionExtra): Turn | undefined {
+  if (!turn.prompt) return;
+  if (extra.reported !== turn.prompt.id) return turn;
+  const through = extra.reportedThrough;
+  if (typeof through !== 'string') return;
+  // An empty reply reached only the prompt itself.
+  const index = through === turn.prompt.id ? -1 : turn.items.findIndex((it) => it.id === through);
+  if (index < 0 && through !== turn.prompt.id) return;
+  const rest = turn.items.slice(index + 1);
+  if (rest.some((it) => it.kind === 'assistant' && it.text.trim())) return lastTurn([turn.prompt, ...rest]);
+}
 
 /**
  * Whether news for a lead (a Hydor subagent's report, its swarm board's batch) about work begun at `since` waits in its

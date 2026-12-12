@@ -2894,7 +2894,12 @@ test('R9: a Hydor subagent whose turn has not been reported to its lead yet is s
   assert.equal(goal(R9).rounds.length, 1, 'its subagent’s report is on its way: no check yet');
   await tick(deps);
   assert.equal(goal(R9).rounds.length, 1);
-  setSessionExtra(db, child, { reported: 'cp1' });
+  // The lead received the progress report, but Claude wrote another reply when its background command ended.
+  c.items.splice(1, 0, { kind: 'assistant', id: 'progress', seq: 1, text: 'Running.' }, { kind: 'assistant', id: 'final', seq: 2, text: 'Done.' });
+  setSessionExtra(db, child, { reported: 'cp1', reportedThrough: 'progress' });
+  await tick(deps);
+  assert.equal(goal(R9).rounds.length, 1, 'the final reply is still on its way');
+  setSessionExtra(db, child, { reportedThrough: 'final' });
   await tick(deps);
   assert.equal(goal(R9).rounds.length, 2);
   assert.equal(goal(R9).rounds[1].outcome, 'kept');
