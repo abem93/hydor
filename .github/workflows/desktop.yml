@@ -105,6 +105,19 @@ jobs:
           [ -n "$CSC_LINK" ] || unset CSC_LINK CSC_KEY_PASSWORD
           npm ci --no-audit --no-fund
           scripts/dist.sh
+      # macOS warns that an Apple silicon app with Intel code inside will stop working (issue 36): every Mach-O file in the
+      # app holds code for its own processor only.
+      - name: The Mac app holds code for its own processor only
+        if: runner.os == 'macOS'
+        run: |
+          want=arm64; [ "${{ matrix.name }}" = mac-x64 ] && want=x86_64
+          bad=0
+          while IFS= read -r -d '' f; do
+            case "$(file -b "$f")" in *Mach-O*) ;; *) continue ;; esac
+            archs="$(lipo -archs "$f" 2>/dev/null)" || continue
+            [ "$archs" = "$want" ] || { echo "$f: $archs"; bad=1; }
+          done < <(find "${{ matrix.unpacked }}" -type f -print0)
+          exit $bad
       - name: The app's server starts from inside it, and agents' commands (waitfor, edits, sym) run through the launchers it writes
         run: node desktop/scripts/smoke.mjs "${{ matrix.unpacked }}"
       - name: The hydor command runs, and the app puts it on a PATH

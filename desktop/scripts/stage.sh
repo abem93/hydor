@@ -77,6 +77,11 @@ tar -cf - \
   web/src/i18n docs/guide catalog skills plugins |
   tar -xf - -C "$out/server"
 (cd "$out/server" && npm ci --omit=dev --no-audit --no-fund --loglevel=error)
+# npm installs the electron package as a peer of @ghostery/adblocker-electron, with its downloader and a universal (x86_64 and
+# arm64) unzip module. The app never loads them: inside Electron, require('electron') is Electron's own module. So they go,
+# and with them the Intel code that made macOS warn on Apple silicon (github.com/algoprog/hydor/issues/36).
+rm -rf "$out/server/node_modules/electron" "$out/server/node_modules/@electron/get" "$out/server/node_modules/@electron-internal"
+rmdir "$out/server/node_modules/@electron" 2>/dev/null || true
 # Prebuilt binaries for other systems are dead weight (and Apple's notary checks every binary).
 plat="$os-$arch"
 find "$out/server/node_modules" -maxdepth 6 -type d -path '*/prebuilds/*' ! -name "$plat" ! -name 'darwin-x64+arm64' ! -name prebuilds -prune -exec rm -rf {} + 2>/dev/null || true
@@ -85,6 +90,21 @@ find "$out/server/node_modules/zeromq/build" -mindepth 1 -maxdepth 1 -type d ! -
 find "$out/server/node_modules/zeromq/build/$os" -mindepth 1 -maxdepth 1 -type d ! -name "$arch" -exec rm -rf {} + 2>/dev/null || true
 # node-pty starts shells through this helper on a Mac; packages sometimes lose its executable bit.
 find "$out/server/node_modules/node-pty" -name spawn-helper -exec chmod +x {} + 2>/dev/null || true
+# On a Mac, every program and native module holds code for this processor only: a universal file (a package's
+# darwin-x64+arm64 prebuild) is cut down to it, before the app is signed, and one without it stops the build. macOS warns
+# about apps that carry Intel code, and the notary checks each binary.
+if [ "$os" = darwin ]; then
+  macarch="$arch"; [ "$arch" = x64 ] && macarch=x86_64
+  while IFS= read -r -d '' f; do
+    case "$(file -b "$f")" in *Mach-O*) ;; *) continue ;; esac
+    archs="$(lipo -archs "$f")"
+    [ "$archs" = "$macarch" ] && continue
+    case " $archs " in
+      *" $macarch "*) lipo -thin "$macarch" "$f" -output "$f.thin" && mv "$f.thin" "$f" && echo "thinned to $macarch: ${f#"$out/"}" ;;
+      *) echo "No $macarch code in ${f#"$out/"} ($archs)." >&2; exit 1 ;;
+    esac
+  done < <(find "$out/server/node_modules" -type f \( -name '*.node' -o -name '*.dylib' -o -perm -u+x \) -print0)
+fi
 # The native modules load.
 for m in better-sqlite3 node-pty zeromq; do node -e "require('$(native "$out/server/node_modules/$m")')"; done
 # The Grayling engine's program for this system (the grayling package's optional dependency @algoprog/grayling-<platform>-<arch>, which
