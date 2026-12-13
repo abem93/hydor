@@ -287,7 +287,7 @@ flowchart TD
 ### On a phone
 
 1. Tap **Take over**. The browser opens full screen, and the page is laid out for your phone's screen while you drive. The bar with **Back**, **Reload** and the address is above it.
-2. Tap to click, drag to scroll. **Type** opens your phone's keyboard; the row beside it has Tab, Enter, Esc, ⌫ and the arrow keys.
+2. Tap to click, drag to scroll. **Type** opens your phone's keyboard; **Paste** types what you copied into the page (your phone asks once to allow it, and the agent never sees it); the row beside them has Tab, Enter, Esc, ⌫ and the arrow keys.
 3. Tap **Done** when you are finished. The page goes back to its usual size, and the agent goes on.
 
 ### Paying and ordering

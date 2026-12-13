@@ -287,7 +287,7 @@ flowchart TD
 ### Sur un téléphone
 
 1. Touchez **Prendre la main**. Le navigateur s’ouvre en plein écran, et la page est mise en forme pour l’écran de votre téléphone pendant que vous avez la main. La barre avec **Retour**, **Recharger** et l’adresse se trouve au-dessus.
-2. Touchez pour cliquer, faites glisser pour faire défiler. **Saisir** ouvre le clavier de votre téléphone ; la rangée à côté propose Tab, Entrée, Échap, ⌫ et les flèches.
+2. Touchez pour cliquer, faites glisser pour faire défiler. **Saisir** ouvre le clavier de votre téléphone ; **Coller** tape dans la page ce que vous avez copié (votre téléphone demande une fois l’autorisation, et l’agent ne le voit jamais) ; la rangée à côté propose Tab, Entrée, Échap, ⌫ et les flèches.
 3. Touchez **Terminé** quand vous avez fini. La page retrouve sa taille habituelle, et l’agent continue.
 
 ### Payer et commander

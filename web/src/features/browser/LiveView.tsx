@@ -13,6 +13,8 @@ export interface LiveViewApi {
   keyboard(): void;
   /** Presses a key, like "Enter" or "ArrowDown". */
   press(key: string): void;
+  /** Types text into the page, as the person (a paste from the clipboard). */
+  type(text: string): void;
 }
 
 export const KEYCODES: Record<string, number> = { Enter: 13, Tab: 9, Escape: 27, Backspace: 8, Delete: 46, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Home: 36, End: 35, PageUp: 33, PageDown: 34, ' ': 32 };
@@ -94,6 +96,9 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
       el.focus();
     },
     press: (key) => press(key),
+    type: (text) => {
+      if (text) send.push({ t: 'text', text });
+    },
   }));
 
   // The wheel needs a listener that may stop the app's own page from scrolling.

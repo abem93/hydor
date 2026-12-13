@@ -168,7 +168,7 @@ export const nativePages = (view: BrowserView | undefined) => !!desktopBrowser()
 export const PageView = forwardRef<LiveViewApi, PageViewProps>(function PageView({ tab, fit, ...p }, ref) {
   const live = useRef<LiveViewApi>(null);
   // The native page has the keyboard itself; only the picture and the canvas have keys of their own to press.
-  useImperativeHandle(ref, () => ({ keyboard: () => live.current?.keyboard(), press: (key) => live.current?.press(key) }));
+  useImperativeHandle(ref, () => ({ keyboard: () => live.current?.keyboard(), press: (key) => live.current?.press(key), type: (text) => live.current?.type(text) }));
   const target = tab ?? p.view.tabs.find((t) => t.active)?.id ?? p.view.tabs[0]?.id;
   // A tab the desktop app does not show (the server's Chromium, another machine's): the picture, for as long as it is that tab.
   const [refused, setRefused] = useState<string | null>(null);
@@ -717,7 +717,7 @@ const CanvasPage = forwardRef<LiveViewApi, PageViewProps & { target: string; onR
     send({ t: 'key', type: 'down', key, code: key.length === 1 ? '' : key, keyCode: KEYCODES[key] ?? (key.length === 1 ? key.toUpperCase().charCodeAt(0) : 0), text, mods: m });
     send({ t: 'key', type: 'up', key, code: key.length === 1 ? '' : key, keyCode: KEYCODES[key] ?? 0, mods: m });
   };
-  useImperativeHandle(ref, () => ({ keyboard: () => kb.current?.focus({ preventScroll: true }), press: (key) => press(key) }));
+  useImperativeHandle(ref, () => ({ keyboard: () => kb.current?.focus({ preventScroll: true }), press: (key) => press(key), type: (text) => text && send({ t: 'text', text }) }));
 
   // The wheel needs a listener that may stop the app's own page from scrolling; it goes to the page once you drive it.
   useEffect(() => {
@@ -740,6 +740,9 @@ const CanvasPage = forwardRef<LiveViewApi, PageViewProps & { target: string; onR
   const touch = useRef<{ id: number; x: number; y: number; px: number; py: number; drag: boolean } | null>(null);
   const lastMove = useRef(0);
   const down = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    // Without preventDefault the click's own default moves the focus to the body (the canvas cannot hold it),
+    // and the hidden field loses it at once: no key would reach the page (issue #37).
+    e.preventDefault();
     const p = at(e.currentTarget, e);
     kb.current?.focus({ preventScroll: true });
     if (e.pointerType === 'touch') {

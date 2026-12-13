@@ -287,7 +287,7 @@ flowchart TD
 ### Em um celular
 
 1. Toque em **Assumir**. O navegador abre em tela cheia, e a página é ajustada à tela do seu celular enquanto você está no comando. A barra com **Voltar**, **Recarregar** e o endereço fica acima dela.
-2. Toque para clicar, arraste para rolar. **Digitar** abre o teclado do celular; a fileira ao lado tem Tab, Enter, Esc, ⌫ e as setas.
+2. Toque para clicar, arraste para rolar. **Digitar** abre o teclado do celular; **Colar** digita na página o que você copiou (o celular pede permissão uma vez, e o agente nunca vê); a fileira ao lado tem Tab, Enter, Esc, ⌫ e as setas.
 3. Toque em **Concluído** quando terminar. A página volta ao tamanho habitual, e o agente continua.
 
 ### Pagar e fazer pedidos

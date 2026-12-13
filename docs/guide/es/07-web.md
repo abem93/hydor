@@ -287,7 +287,7 @@ flowchart TD
 ### En un teléfono
 
 1. Toca **Tomar el control**. El navegador se abre a pantalla completa, y la página se adapta a la pantalla de tu teléfono mientras manejas. La barra con **Atrás**, **Volver a cargar** y la dirección está encima.
-2. Toca para hacer clic, arrastra para desplazarte. **Escribir** abre el teclado de tu teléfono; la fila junto a él tiene Tab, Enter, Esc, ⌫ y las teclas de flecha.
+2. Toca para hacer clic, arrastra para desplazarte. **Escribir** abre el teclado de tu teléfono; **Pegar** escribe en la página lo que copiaste (tu teléfono pide permiso una vez y el agente nunca lo ve); la fila junto a ellos tiene Tab, Enter, Esc, ⌫ y las teclas de flecha.
 3. Toca **Hecho** cuando termines. La página vuelve a su tamaño habitual, y el agente continúa.
 
 ### Pagar y hacer pedidos

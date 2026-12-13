@@ -555,6 +555,7 @@ Agents open sites, click, type and read pages, in a browser of their own.
   - The field it types into is outlined, with scrolls and keys beside it.
   - Each step's picture is marked where it clicked.
 - **You take over** to log in, solve a check or pay, on a computer or a phone. In the desktop app a click or a key in the page takes over, and the agent waits.
+  - On a phone, a key row under the page: **Type** (the phone's keyboard), **Paste** (what you copied, typed into the page as you, never seen by the agent), Tab, Enter, Esc, ⌫ and the arrows.
 - **Signing in**: with a sign-in saved in the vault, the agent signs in itself, typing the password without seeing it, on that site only.
 - **Limits**:
   - Sites on your own network stay off limits unless you allow one.

@@ -2,7 +2,7 @@
 // view to watch (full screen on a phone), taking over to log in or pass a check, and handing back.
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowLeft, ChevronDown, ChevronUp, CreditCard, Ellipsis, FileDown, Globe, Hand, Keyboard, Maximize2, Minimize2, RotateCw, Server, ShieldAlert, X } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ChevronUp, ClipboardPaste, CreditCard, Ellipsis, FileDown, Globe, Hand, Keyboard, Maximize2, Minimize2, RotateCw, Server, ShieldAlert, X } from 'lucide-react';
 import type { BrowserAsk, BrowserView } from '@shared/browser';
 import type { SessionSummary } from '@shared/types';
 import { Button, cx, IconButton, inputCls, MenuItem, MenuLabel, MenuSep, Popover, useIsMobile } from '../../components/ui';
@@ -206,12 +206,24 @@ const KEYS: { label: ReactNode; key: string }[] = [
   { label: '↓', key: 'ArrowDown' },
 ];
 
-/** Under a live view a phone drives: its own keyboard (**Type**), and the keys phones lack. */
+/** Under a live view a phone drives: its own keyboard (**Type**), **Paste**, and the keys phones lack. */
 export function KeyRow({ live }: { live: RefObject<LiveViewApi | null> }) {
+  // What the clipboard holds goes to the page as typed text, as the person: the agent never sees it.
+  const paste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) live.current?.type(text);
+    } catch {
+      toastError('The clipboard could not be read: allow pasting when the phone asks.');
+    }
+  };
   return (
     <div className="flex shrink-0 gap-1 overflow-x-auto border-t border-line bg-bg-1 px-1.5 py-1.5 pb-[max(6px,var(--safe-bottom))] [&::-webkit-scrollbar]:hidden">
       <button onClick={() => live.current?.keyboard()} aria-label="Keyboard" className="flex h-9 shrink-0 items-center gap-1.5 rounded-md bg-accent px-3 text-[12.5px] font-medium text-accent-fg">
         <Keyboard size={15} /> Type
+      </button>
+      <button onClick={() => void paste()} aria-label="Paste" className="flex h-9 shrink-0 items-center gap-1.5 rounded-md bg-bg-3 px-2.5 text-[12.5px] text-fg">
+        <ClipboardPaste size={15} /> Paste
       </button>
       {KEYS.map((x) => (
         <button key={x.key} onClick={() => live.current?.press(x.key)} className="h-9 min-w-9 shrink-0 rounded-md bg-bg-3 px-2.5 font-mono text-[12.5px] text-fg">

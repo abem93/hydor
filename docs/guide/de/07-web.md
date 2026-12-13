@@ -287,7 +287,7 @@ flowchart TD
 ### Auf einem Handy
 
 1. Tippe auf **Übernehmen**. Der Browser öffnet sich im Vollbild, und die Seite wird für den Bildschirm deines Handys angepasst, während du steuerst. Die Leiste mit **Zurück**, **Neu laden** und der Adresse liegt darüber.
-2. Tippe zum Klicken, ziehe zum Scrollen. **Typ** öffnet die Tastatur deines Handys; die Reihe daneben hat Tab, Enter, Esc, ⌫ und die Pfeiltasten.
+2. Tippe zum Klicken, ziehe zum Scrollen. **Typ** öffnet die Tastatur deines Handys; **Einfügen** tippt, was du kopiert hast, in die Seite (dein Handy fragt einmal, ob es das darf, und der Agent sieht es nie); die Reihe daneben hat Tab, Enter, Esc, ⌫ und die Pfeiltasten.
 3. Tippe auf **Fertig**, wenn du fertig bist. Die Seite kehrt zu ihrer üblichen Größe zurück, und der Agent macht weiter.
 
 ### Bezahlen und Bestellen
