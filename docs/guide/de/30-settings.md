@@ -61,12 +61,13 @@ Du musst nicht wissen, wo eine Option liegt: Gib in der Suche (Strg+K, auf dem M
 
 ### Chat-Apps
 
-[Einstellungen → Chat-Apps](/settings?s=chat): Sprich über Telegram, Discord oder Slack mit deinen Agenten: Starte Sitzungen, sende Fotos, Dateien und Sprachnachrichten, erhalte Antworten und beantworte ihre Fragen.. Mehr dazu unter [Handys, andere Computer und Teilen](/guide/devices).
+[Einstellungen → Chat-Apps](/settings?s=chat): Sprich über Telegram, Discord, Slack oder Matrix mit deinen Agenten: Starte Sitzungen, sende Fotos, Dateien und Sprachnachrichten, erhalte Antworten und beantworte ihre Fragen.. Mehr dazu unter [Handys, andere Computer und Teilen](/guide/devices).
 
 - [**Telegram**](/settings?s=chat&find=Telegram): Ein eigener Telegram-Bot, erstellt mit @BotFather, mit dem deine Chats kommunizieren.
 - [**Discord**](/settings?s=chat&find=Discord): Dein eigener, im Developer Portal erstellter Discord-Bot, mit dem deine Chats kommunizieren.
 - [**Slack**](/settings?s=chat&find=Slack): Eine eigene Slack-App aus einem Manifest, mit der deine Chats kommunizieren.
-- [**Chat verknüpfen**](/settings?s=chat&find=Link%20a%20chat): Erlaubt einem Telegram-, Discord- oder Slack-Chat, deine Agenten mit einem einmal gültigen Code zu nutzen.
+- [**Matrix**](/settings?s=chat&find=Matrix): Ein eigener Matrix-Benutzer auf deinem Synapse (oder einem anderen Homeserver), mit dem deine Räume kommunizieren.
+- [**Chat verknüpfen**](/settings?s=chat&find=Link%20a%20chat): Erlaubt einem Telegram-, Discord-, Slack- oder Matrix-Chat, deine Agenten mit einem einmal gültigen Code zu nutzen.
 - [**Bot zu einem Server hinzufügen**](/settings?s=chat&find=Add%20the%20bot%20to%20a%20server): Der Link fügt deinen Discord-Bot mit den benötigten Berechtigungen zu einem deiner Server hinzu.
 - [**Manifest kopieren**](/settings?s=chat&find=Copy%20manifest): Manifest der Slack-App mit Socket Mode und benötigten Scopes, zum Einfügen beim Erstellen der App.
 - [**Neue Sitzungen verwenden**](/settings?s=chat&find=New%20sessions%20use): Agent für neue Sitzungen, die durch eine Chatnachricht gestartet werden.

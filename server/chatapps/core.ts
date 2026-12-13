@@ -1,8 +1,8 @@
-// What Discord and Slack share (Settings → Chat apps), the way Telegram does it (server/telegram): only the chats
+// What Discord, Slack and Matrix share (Settings → Chat apps), the way Telegram does it (server/telegram): only the chats
 // linked with a one-time code may use the bot; a message goes on with the session the chat is in, or starts one (in a
 // task folder of its own, as the start page does); the agent's reply comes back when its turn ends; what it asks comes
 // with buttons; /new, /sessions, /stop and /status steer it; and the other sessions' notices can come too.
-// A platform (discord.ts, slack.ts) brings its connection and a `Wire`: how words, replies, notices and "working…"
+// A platform (discord.ts, slack.ts, matrix.ts) brings its connection and a `Wire`: how words, replies, notices and "working…"
 // look there. Everything it keeps is under its own id in the key-value store ("discord.chats", "slack.notify"…).
 // Photos, files and voice messages sent with a message reach the session too, and /as starts one as one of the
 // person's own agents (start.ts and files.ts, which Telegram shares).
@@ -88,7 +88,7 @@ const readJson = <T>(db: DB, k: string, fallback: T): T => {
 };
 
 export interface ChatAppSpec {
-  id: 'discord' | 'slack';
+  id: 'discord' | 'slack' | 'matrix';
   /** As people read it. */
   label: string;
   /** How the app words where to link, in a chat: "Settings → Chat apps → Discord". */

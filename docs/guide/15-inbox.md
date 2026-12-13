@@ -227,7 +227,7 @@ A session that is not on All shows a small bell with a line through it beside it
 - **The unread dot** beside the title, on the project's heading and on the Projects page.
 - **The count in the browser tab** ("(2) Hydor") and on the desktop app's icon: a session on **None** is not counted (one on **Only when it needs me** is, while it waits for you).
 - **The machine switcher's counts** for sessions that finished, and for waiting ones on **None**.
-- **Every way of telling you**: the card in the app, the sound, your system's notification, a push to your phone, the desktop app's notification, and the messages in [Telegram, Discord and Slack](/guide/devices#talk-to-your-agents-from-telegram-discord-and-slack). The chat that runs a session, when you talk to it there, still gets what the session asks (an approval), because that is the conversation itself.
+- **Every way of telling you**: the card in the app, the sound, your system's notification, a push to your phone, the desktop app's notification, and the messages in [Telegram, Discord and Slack](/guide/devices#talk-to-your-agents-from-telegram-discord-slack-and-matrix). The chat that runs a session, when you talk to it there, still gets what the session asks (an approval), because that is the conversation itself.
 - **A notification an agent sends with its notify_user tool** from a session on **None**; on **Only when it needs me** it too is left out, since it is not a failure or a question.
 
 A scheduled task can start its sessions on **Only when it needs me**: the task's form has **Notifications of its sessions** (see [Notifications from a task](/guide/tasks#notifications-from-a-task)). Notices from another machine follow that machine's own choices.

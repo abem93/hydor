@@ -61,12 +61,13 @@
 
 ### チャットアプリ
 
-[設定 → チャットアプリ](/settings?s=chat)：Telegram、Discord、Slackからエージェントと会話：セッションの開始、写真・ファイル・音声メッセージの送信、返信の受け取り、質問への回答ができます。詳しくは[スマートフォン、他のマシン、共有](/guide/devices)。
+[設定 → チャットアプリ](/settings?s=chat)：Telegram、Discord、Slack、Matrixからエージェントと会話：セッションの開始、写真・ファイル・音声メッセージの送信、返信の受け取り、質問への回答ができます。詳しくは[スマートフォン、他のマシン、共有](/guide/devices)。
 
 - [**Telegram**](/settings?s=chat&find=Telegram)：@BotFatherで作成した専用のTelegramボット。チャットがこのボットと会話します。
 - [**Discord**](/settings?s=chat&find=Discord)：Developer Portalで作成した専用のDiscordボット。チャットがこのボットと会話します。
 - [**Slack**](/settings?s=chat&find=Slack)：マニフェストから作成した専用のSlackアプリ。チャットがこのアプリと会話します。
-- [**チャットをリンク**](/settings?s=chat&find=Link%20a%20chat)：1回だけ使えるコードで、Telegram、Discord、Slackのチャットからエージェントを使えるようにします。
+- [**Matrix**](/settings?s=chat&find=Matrix)：ご自分のSynapse（または別のホームサーバー）上の専用Matrixユーザー。ルームがこのユーザーと会話します。
+- [**チャットをリンク**](/settings?s=chat&find=Link%20a%20chat)：1回だけ使えるコードで、Telegram、Discord、Slack、Matrixのチャットからエージェントを使えるようにします。
 - [**ボットをサーバーに追加**](/settings?s=chat&find=Add%20the%20bot%20to%20a%20server)：必要な権限を付けて、Discordボットを自分のサーバーに追加するリンク。
 - [**マニフェストをコピー**](/settings?s=chat&find=Copy%20manifest)：ソケットモードと必要なスコープを含むSlackアプリのマニフェスト。アプリの作成時に貼り付けます。
 - [**新しいセッションで使うもの**](/settings?s=chat&find=New%20sessions%20use)：チャットがどのセッションにも属していないときに、チャットのメッセージが開始するエージェント。

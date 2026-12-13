@@ -61,12 +61,13 @@ No hace falta saber dónde está una opción: escribe lo que buscas en el cuadro
 
 ### Apps de chat
 
-[Configuración → Apps de chat](/settings?s=chat): habla con tus agentes desde Telegram, Discord o Slack: empieza sesiones, envía fotos, archivos y mensajes de voz, recibe sus respuestas y responde a lo que te pregunten. Más en [Teléfonos, otras máquinas y compartir](/guide/devices).
+[Configuración → Apps de chat](/settings?s=chat): habla con tus agentes desde Telegram, Discord, Slack o Matrix: empieza sesiones, envía fotos, archivos y mensajes de voz, recibe sus respuestas y responde a lo que te pregunten. Más en [Teléfonos, otras máquinas y compartir](/guide/devices).
 
 - [**Telegram**](/settings?s=chat&find=Telegram): Un bot de Telegram propio, creado con @BotFather, con el que hablan tus chats.
 - [**Discord**](/settings?s=chat&find=Discord): Un bot de Discord propio, creado en el Developer Portal, con el que hablan tus chats.
 - [**Slack**](/settings?s=chat&find=Slack): Una app de Slack propia, creada desde un manifiesto, con la que hablan tus chats.
-- [**Vincular un chat**](/settings?s=chat&find=Link%20a%20chat): Permite que un chat de Telegram, Discord o Slack use tus agentes, con un código que sirve una sola vez.
+- [**Matrix**](/settings?s=chat&find=Matrix): Un usuario de Matrix propio en tu Synapse (u otro homeserver), con el que hablan tus salas.
+- [**Vincular un chat**](/settings?s=chat&find=Link%20a%20chat): Permite que un chat de Telegram, Discord, Slack o Matrix use tus agentes, con un código que sirve una sola vez.
 - [**Añadir el bot a un servidor**](/settings?s=chat&find=Add%20the%20bot%20to%20a%20server): El enlace que añade tu bot de Discord a un servidor tuyo, con los permisos que necesita.
 - [**Copiar manifiesto**](/settings?s=chat&find=Copy%20manifest): El manifiesto de la app de Slack, con Socket Mode y los permisos que necesita, para pegarlo al crear la app.
 - [**Las sesiones nuevas usan**](/settings?s=chat&find=New%20sessions%20use): El agente con el que empieza un mensaje de un chat cuando el chat no está en ninguna sesión.

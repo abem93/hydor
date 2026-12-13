@@ -61,12 +61,13 @@ You don’t have to know where an option lives: type what you want in the search
 
 ### Chat apps
 
-[Settings → Chat apps](/settings?s=chat): talk to your agents from Telegram, Discord or Slack: start sessions, send photos, files and voice messages, get their replies, answer what they ask. More in [Phones, other machines and sharing](/guide/devices).
+[Settings → Chat apps](/settings?s=chat): talk to your agents from Telegram, Discord, Slack or Matrix: start sessions, send photos, files and voice messages, get their replies, answer what they ask. More in [Phones, other machines and sharing](/guide/devices).
 
 - [**Telegram**](/settings?s=chat&find=Telegram): A Telegram bot of your own, made with @BotFather, that your chats talk to.
 - [**Discord**](/settings?s=chat&find=Discord): A Discord bot of your own, made in the Developer Portal, that your chats talk to.
 - [**Slack**](/settings?s=chat&find=Slack): A Slack app of your own, made from a manifest, that your chats talk to.
-- [**Link a chat**](/settings?s=chat&find=Link%20a%20chat): Lets a Telegram, Discord or Slack chat use your agents, with a code that works once.
+- [**Matrix**](/settings?s=chat&find=Matrix): A Matrix user of your own on your Synapse (or another homeserver), that your rooms talk to.
+- [**Link a chat**](/settings?s=chat&find=Link%20a%20chat): Lets a Telegram, Discord, Slack or Matrix chat use your agents, with a code that works once.
 - [**Add the bot to a server**](/settings?s=chat&find=Add%20the%20bot%20to%20a%20server): The link that adds your Discord bot to a server of yours, with the permissions it needs.
 - [**Copy manifest**](/settings?s=chat&find=Copy%20manifest): The Slack app’s manifest, with Socket Mode and the scopes it needs, to paste when you create the app.
 - [**New sessions use**](/settings?s=chat&find=New%20sessions%20use): The agent a message from a chat starts when the chat is in no session.

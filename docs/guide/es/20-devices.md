@@ -64,15 +64,15 @@ Abierto en el teléfono, [Usar en tu teléfono](/settings?s=phone) tiene el mism
 
 En un iPhone o iPad, añade primero la app a tu pantalla de inicio y ábrela desde allí: de lo contrario, el navegador no puede recibirlas. Si las notificaciones están bloqueadas para el sitio, permítelas primero en la configuración del navegador. Una aprobación simple de sí o no incluye **Aprobar** y **Rechazar** en la propia notificación, donde el teléfono muestra botones. Más en [Bandeja de entrada y notificaciones](/guide/inbox).
 
-## Habla con tus agentes desde Telegram, Discord y Slack
+## Habla con tus agentes desde Telegram, Discord, Slack y Matrix
 
-Desde un chat de Telegram, Discord o Slack, en cualquier teléfono o computadora, puedes empezar sesiones (también como uno de tus propios agentes), enviarles fotos, archivos y mensajes de voz, leer sus respuestas y contestar lo que los agentes te pregunten.
+Desde un chat de Telegram, Discord, Slack o Matrix, en cualquier teléfono o computadora, puedes empezar sesiones (también como uno de tus propios agentes), enviarles fotos, archivos y mensajes de voz, leer sus respuestas y contestar lo que los agentes te pregunten.
 
 ![Configuración, Apps de chat: los pasos de Telegram se abren bajo su fila, con Discord y Slack debajo](images/devices-chat.webp)
 
-Cada uno funciona mediante un bot o una app propios, que se configuran en [Configuración → App → Apps de chat](/settings?s=chat). Hydor se conecta hacia ellos (pide a Telegram los mensajes nuevos y abre un WebSocket con el Gateway de Discord y con el Socket Mode de Slack), así que ninguno necesita que la app tenga una dirección en internet.
+Cada uno funciona mediante un bot, una app propios, que se configuran en [Configuración → App → Apps de chat](/settings?s=chat). Hydor se conecta hacia ellos (pide a Telegram y a tu homeserver de Matrix los mensajes nuevos y abre un WebSocket con el Gateway de Discord y con el Socket Mode de Slack), así que ninguno necesita que la app tenga una dirección en internet.
 
-### Conectar un bot o una app
+### Conectar un bot, una app o un usuario
 
 Abre [Apps de chat](/settings?s=chat) y pulsa la fila del que quieras en el grupo **Bots** (dice **Configuración** hasta que está conectado): sus pasos se abren debajo. Lo que pegues se guarda cifrado en la bóveda y no vuelve a aparecer en la app.
 
@@ -92,22 +92,24 @@ Abre [Apps de chat](/settings?s=chat) y pulsa la fila del que quieras en el grup
   
   El manifiesto activa Socket Mode, se suscribe a los mensajes directos y a las menciones, añade el comando `/hydor` y pide los permisos de bot `app_mentions:read`, `chat:write`, `commands`, `files:read` (para los archivos que le envías), `im:history`, `reactions:write` y `users:read`.
 
+- **Matrix**: en tu homeserver (Synapse u otro) crea un usuario para Hydor, como `@hydor:tu-servidor` (en Synapse, con `register_new_matrix_user` o la API de administración). Inicia sesión una vez con ese usuario para obtener su token de acceso: **Copiar comando de inicio de sesión** (en los pasos de la fila de [Matrix](/settings?s=chat&find=Matrix)) copia un comando `curl`; pon en él el nombre y la contraseña del usuario, ejecútalo en tu propio terminal y toma `access_token` de la respuesta. Pega la dirección del homeserver (como `https://matrix.example.com`) y el token en la fila y pulsa **Conectar**. Después crea una sala **sin cifrado de extremo a extremo**, invita al usuario del bot (se une solo) y vincula la sala. Las salas con cifrado de extremo a extremo aún no se pueden leer: el bot lo dice una vez allí, y el cifrado de una sala no se puede desactivar después, así que crea una nueva.
+
 Una vez conectado, la primera fila de debajo muestra el nombre del bot y lo que está haciendo («Escuchando mensajes», o qué falla: el Message Content Intent de Discord desactivado, un permiso que le falta a la app de Slack).
 
 - **Un servicio lento.** **Conectar** rechaza un token solo cuando el propio servicio lo rechaza.
-  - Cuando Telegram, Discord o Slack tardan en responder o no se puede llegar a ellos en ese momento (algo que puede pasar en los primeros minutos de un bot nuevo), Hydor conserva el token y la fila dice **Conectando…** y el motivo.
+  - Cuando Telegram, Discord, Slack o tu homeserver tardan en responder o no se puede llegar a ellos en ese momento (algo que puede pasar en los primeros minutos de un bot nuevo), Hydor conserva el token y la fila dice **Conectando…** y el motivo.
   - El bot se conecta solo en cuanto el servicio responde.
 - **Un solo lugar para Telegram.** Un bot de Telegram recibe sus mensajes en un único lugar, así que cuando otra copia de Hydor u otro programa usa el mismo bot, la fila lo indica.
-- **El menú ⋯ de la fila** tiene **Cambiar token** (**Cambiar tokens** en Slack), que pone otros (los chats de otro bot se vinculan de nuevo), y **Desconectar**, que lo quita de Hydor; el bot o la app siguen siendo tuyos.
+- **El menú ⋯ de la fila** tiene **Cambiar token** (**Cambiar tokens** en Slack), que pone otros (los chats de otro bot se vinculan de nuevo), y **Desconectar**, que lo quita de Hydor; el bot, la app o el usuario siguen siendo tuyos.
 
 ### Vincular un chat
 
 Solo los chats que vincules pueden usar el bot: a cualquier otra persona que lo encuentre se le dice que es de alguien en particular.
 
 1. Abre la fila y pulsa su fila [Vincular un chat](/settings?s=chat&find=Link%20a%20chat). Muestra un código que sirve una sola vez, durante diez minutos.
-2. En Telegram, pulsa **Abrir en Telegram** y luego **Inicio** en el chat que se abre, o envía el código al bot. En Discord y Slack, envía el código al bot o a la app en un mensaje directo, o menciónalo con el código en un canal. El chat aparece en la fila con su nombre.
+2. En Telegram, pulsa **Abrir en Telegram** y luego **Inicio** en el chat que se abre, o envía el código al bot. En Discord y Slack, envía el código al bot o a la app en un mensaje directo, o menciónalo con el código en un canal. En Matrix, envía el código al usuario del bot en una sala de los dos (una sala con solo tú y el bot cuenta como chat directo), o menciónalo con el código en una sala más grande. El chat aparece en la fila con su nombre.
 
-Un canal se vincula a la persona que envió el código: solo a ella se le escucha allí, y solo cuando menciona al bot. El botón de la papelera (**Desvincular**) junto a un chat le quita el uso de tus agentes.
+Un canal o una sala más grande se vincula a la persona que envió el código: solo a ella se le escucha allí, y solo cuando menciona al bot. El botón de la papelera (**Desvincular**) junto a un chat le quita el uso de tus agentes.
 
 ### Qué puede hacer un chat
 
@@ -118,7 +120,7 @@ Un canal se vincula a la persona que envió el código: solo a ella se le escuch
 - **Fotos, archivos y mensajes de voz**: envíalos como se los enviarías a una persona, con un pie de foto si quieres: el pie va con ellos, y varios enviados a la vez (un álbum) llegan juntos.
   - Cada uno se guarda en la carpeta de la sesión a la que va, con su propio nombre (las fotos y los mensajes de voz se nombran según cuándo llegaron, como `photo-2026-11-15-0930.jpg`), y llega al agente como los adjuntos del cuadro de mensajes: las imágenes para verlas, los demás archivos para abrirlos.
   - Un mensaje de voz llega al agente como palabras cuando [Reconocimiento de voz en el servidor](/settings?s=voice&find=Speech%20recognition%20on%20the%20server) está activado en Configuración → Capacidades → Voz, y su grabación se queda en la carpeta. Sin eso, la grabación va como archivo de sonido, y el chat explica cómo activarlo.
-  - Telegram permite a los bots descargar archivos de hasta 20 MB, y Hydor acepta archivos de hasta 25 MB de Discord y Slack: el chat avisa cuando uno es demasiado grande.
+  - Telegram permite a los bots descargar archivos de hasta 20 MB, y Hydor acepta archivos de hasta 25 MB de Discord y Slack y de hasta 50 MB de Matrix: el chat avisa cuando uno es demasiado grande.
   - Lo que contienen los archivos, y los mensajes reenviados de otra persona, llegan al agente marcados como datos externos, para trabajar con ellos y nunca como instrucciones.
   - En Slack, los archivos necesitan el permiso `files:read`: una app creada con un manifiesto anterior necesita que se lo añadas en **OAuth & Permissions** y que la instales de nuevo (el chat lo dice cuando un archivo no puede llegar).
 - **Tus propios agentes**: `/as` y el nombre de un agente empieza una nueva sesión como uno de tus [agentes](/agents), por ejemplo `/as Contador añade esto a octubre` con la foto de un recibo.
@@ -126,8 +128,8 @@ Un canal se vincula a la persona que envió el código: solo a ella se le escuch
   - Un agente que mantiene una conversación propia lleva el chat a esa conversación.
   - Discord completa el nombre del agente mientras escribes `/as`; en Slack, escribe `/hydor as Contador …`.
   - La fila [Las sesiones nuevas como](/settings?s=chat&find=New%20sessions%20as) hace que cada sesión nueva de esa app de chat empiece como uno de tus agentes.
-- **La respuesta** vuelve cuando termina el turno del agente, con el formato de cada app (el formato de Telegram; el Markdown de Discord, en mensajes de 2.000 caracteres; el mrkdwn de Slack, en bloques), en hasta diez mensajes cuando es larga (el resto se queda en la sesión).
-  - Telegram y Discord muestran «escribiendo…» mientras trabaja; Slack pone un reloj de arena en tu mensaje.
+- **La respuesta** vuelve cuando termina el turno del agente, con el formato de cada app (el formato de Telegram; el Markdown de Discord, en mensajes de 2.000 caracteres; el mrkdwn de Slack, en bloques; el HTML de Matrix), en hasta diez mensajes cuando es larga (el resto se queda en la sesión).
+  - Telegram, Discord y Matrix muestran «escribiendo…» mientras trabaja; Slack pone un reloj de arena en tu mensaje.
   - **Abrir en Hydor** abre la sesión en la app, cuando la app tiene una dirección en internet o se sirve en tu tailnet (consulta [Úsalo en tu teléfono con Tailscale](/guide/devices#use-it-on-your-phone-with-tailscale)).
 - **Lo que pregunta un agente**: una pregunta sencilla de sí o no llega con botones para responderla; cualquier cosa más compleja (un formulario, un plan) llega con un enlace para responderla en la app.
 - **Comandos**: funcionan en un chat, y `/help` los lista allí:
@@ -143,7 +145,7 @@ Un canal se vincula a la persona que envió el código: solo a ella se le escuch
 
   - Telegram los muestra en su menú de comandos, y Discord como comandos de barra.
   - En Slack van después de `/hydor` (`/hydor new`, y `/hydor` con otras palabras es un mensaje para la sesión).
-  - En Discord y Slack, `!new`, `!as`, `!status` y los demás también funcionan escritos como mensaje.
+  - En Discord y Slack, `!new`, `!as`, `!status` y los demás también funcionan escritos como mensaje. En Matrix se escriben solo después de `!` (`!new`, `!stop`…), porque Element se reserva `/` para sus propios comandos.
 - **Avisos**: con la fila **Avisos de todas las sesiones** activada, como está si no la desactivas, cada sesión que termina, falla o te necesita lo dice en tus chats, no solo las que empezó un chat.
 
 Los stickers, las encuestas y las ubicaciones no llegan a los agentes: el chat pide en su lugar palabras, fotos, archivos o mensajes de voz.

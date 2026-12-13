@@ -248,7 +248,7 @@ function refusedBody(method: string, path: string, body: Json, own: string): str
   const inner = (o: unknown, k: string) => (o && typeof o === 'object' ? (o as Json)[k] : undefined);
   const KEYS: [RegExp, (b: Json) => boolean, string][] = [
     [/^\/api\/search\/(settings|test)$/, (b) => given(b.key) || given(inner(b.provider, 'key')), 'Settings → Search'],
-    [/^\/api\/(telegram|discord|slack)$/, (b) => given(b.token) || given(b.botToken) || given(b.appToken), 'Settings → Chat apps'],
+    [/^\/api\/(telegram|discord|slack|matrix)$/, (b) => given(b.token) || given(b.botToken) || given(b.appToken), 'Settings → Chat apps'],
     [/^\/api\/voice$/, (b) => given(inner(b.endpoint, 'apiKey')), 'Settings → Voice'],
     [/^\/api\/scm\/accounts$/, (b) => given(b.token), 'Settings → Source control (or useGh: true, with gh signed in)'],
     [/^\/api\/machines(\/[^/]+)?$/, (b) => given(b.token), 'Settings → Machines'],

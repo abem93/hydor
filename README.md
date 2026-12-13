@@ -82,7 +82,7 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-phone.webp" alt="The same session on a phone, waiting for approval to run the tests" />
       <p><b><a href="docs/guide/20-devices.md">In your pocket</a></b><br />
-      Sessions keep running when you close the tab. Approve from the notification, or message your agents from Telegram, Discord or Slack.</p>
+      Sessions keep running when you close the tab. Approve from the notification, or message your agents from Telegram, Discord, Slack or Matrix.</p>
     </td>
   </tr>
   <tr>
@@ -190,7 +190,7 @@ You keep your plan, and you don't start from nothing.
   view for its answer, and you run it whenever you like.
 - **"Train this on a free GPU and tell me when it's done"**: the run waits for a GPU, then you get live charts and, for
   a sweep, a results table for your paper.
-- **From Telegram, Discord or Slack**: a photo of a receipt, a file or a voice message to one of your agents.
+- **From Telegram, Discord, Slack or Matrix**: a photo of a receipt, a file or a voice message to one of your agents.
 
 ## How it compares
 

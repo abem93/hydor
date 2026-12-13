@@ -30,7 +30,7 @@ People switch from OpenClaw to Hydor for what it is built around: the official C
 1. [Install Hydor](../install.md) and sign in to Claude Code and Codex with the plans you pay for, under [Settings → Agents → Accounts](/settings?s=accounts).
 2. Open [Settings → Memory → Bring in](/settings?s=memory&find=Bring%20in%E2%80%A6). It reads OpenClaw's MEMORY.md and USER.md and the skills you made in it (its workspace, shared and learned skills), and shows them as notes you pick from; you see it all first, and nothing is added until you pick it. The setup tour offers it too.
 3. Start your next job in Hydor, with Claude Code, Codex or Hydor's own agent, and follow it from your phone.
-4. To talk to your agents from a chat app, connect Telegram, Discord or Slack under **Settings → Chat apps**.
+4. To talk to your agents from a chat app, connect Telegram, Discord, Slack or Matrix under **Settings → Chat apps**.
 
 ## Sources
 

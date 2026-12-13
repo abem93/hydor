@@ -61,12 +61,13 @@ Inutile de savoir où se trouve une option : tapez ce que vous voulez dans le c
 
 ### Apps de messagerie
 
-[Paramètres → Apps de messagerie](/settings?s=chat) : parlez à vos agents depuis Telegram, Discord ou Slack : démarrez des sessions, envoyez des photos, des fichiers et des messages vocaux, recevez leurs réponses, répondez à leurs questions. Pour en savoir plus : [Téléphones, autres machines et partage](/guide/devices).
+[Paramètres → Apps de messagerie](/settings?s=chat) : parlez à vos agents depuis Telegram, Discord, Slack ou Matrix : démarrez des sessions, envoyez des photos, des fichiers et des messages vocaux, recevez leurs réponses, répondez à leurs questions. Pour en savoir plus : [Téléphones, autres machines et partage](/guide/devices).
 
 - [**Telegram**](/settings?s=chat&find=Telegram) : Un bot Telegram à vous, créé avec @BotFather, avec lequel vos discussions communiquent.
 - [**Discord**](/settings?s=chat&find=Discord) : Un bot Discord à vous, créé dans le Developer Portal, avec lequel vos discussions communiquent.
 - [**Slack**](/settings?s=chat&find=Slack) : Une app Slack à vous, créée à partir d’un manifeste, avec laquelle vos discussions communiquent.
-- [**Lier un chat**](/settings?s=chat&find=Link%20a%20chat) : Permet à une discussion Telegram, Discord ou Slack d’utiliser vos agents, avec un code à usage unique.
+- [**Matrix**](/settings?s=chat&find=Matrix) : Un utilisateur Matrix à vous sur votre Synapse (ou un autre homeserver), avec lequel vos salons communiquent.
+- [**Lier un chat**](/settings?s=chat&find=Link%20a%20chat) : Permet à une discussion Telegram, Discord, Slack ou Matrix d’utiliser vos agents, avec un code à usage unique.
 - [**Ajouter le bot à un serveur**](/settings?s=chat&find=Add%20the%20bot%20to%20a%20server) : Le lien qui ajoute votre bot Discord à l’un de vos serveurs, avec les autorisations dont il a besoin.
 - [**Copier le manifeste**](/settings?s=chat&find=Copy%20manifest) : Le manifeste de l’app Slack, avec Socket Mode et les scopes dont elle a besoin, à coller quand vous créez l’app.
 - [**Les nouvelles sessions utilisent**](/settings?s=chat&find=New%20sessions%20use) : L’agent que démarre un message d’une discussion quand celle-ci n’est dans aucune session.
