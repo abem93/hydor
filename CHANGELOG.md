@@ -3,6 +3,13 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.153.1 · 13 December 2026
+
+The Mac app for Apple silicon no longer carries Intel code, so macOS stops warning that Hydor will not work on a future version.
+
+- **No more "Support for Intel-based apps is ending" notice on Apple silicon Macs.** The app had picked up a component it never uses that held code for both Intel and Apple processors. It is gone, every other program inside the Mac app is cut down to your Mac's own processor, and each Mac build is checked for this before it is released.
+- **A smaller download on every system.** The desktop apps no longer include that unused component and its copies for other systems.
+
 ## 0.153.0 · 12 December 2026
 
 Agents search with Naget first by default, and you can follow Inbox tasks through review and completion.
