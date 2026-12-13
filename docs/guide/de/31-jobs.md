@@ -287,6 +287,7 @@ SLURM ist das Programm, mit dem viele Computercluster Arbeit in eine Reihe stell
 
 - Hydor entnimmt die Nummer des Jobs dem, was der Befehl ausgegeben hat, und prüft sie auf dem Cluster.
   - Hat der Befehl keine Nummer ausgegeben, nimmt Hydor deine Jobs, die in die Warteschlange dieses Clusters gelangt sind, während der Befehl lief; ein Job, den du in denselben Minuten selbst dorthin geschickt hast, würde also auch aufgelistet.
+  - Ein Skript, das der Agent im selben Befehl schreibt und dann ausführt, hier oder nachdem er es auf den Cluster kopiert hat, wird ebenfalls gelesen: Die Jobs, die es abschickt, werden gefunden.
   - Ein Probelauf (`sbatch --test-only`) oder ein Befehl, der nur eine Datei liest, deren Name auf `.sbatch` endet, ist kein Job.
 - Er wird unter dem Namen aufgelistet, den SLURM für ihn hat. Seine Zeile und **Wo** in seinem Panel nennen seine Nummer und seinen Cluster, etwa „SLURM 4815162 auf hpc“.
   - Solange er wartet, steht dort der Grund und, wenn SLURM es sagt, wann SLURM ihn zu starten erwartet.

@@ -3174,7 +3174,7 @@ A table, a chart, key figures, a ranking, a histogram with box plots or values o
   - Hydor marks every process an agent starts and adopts the top-most one that outlives the agent's command and leaves its process tree, as a job of that session, named by its command with its folder and its output when it writes to an ordinary file.
   - It works on Linux and macOS; not for work on another computer over ssh, in a container or as a systemd service, not started before this, and not helper daemons such as gpg-agent, ssh-agent, git's own background upkeep or ssh's shared connections.
   - It ends as Ended, and one that ends within a minute of being found leaves no row in Finished.
-- **SLURM jobs** that an agent submits with `sbatch`, on this computer or on a cluster over ssh, are found in the commands it ran (by the ids they print, confirmed on the cluster, or else from your queue there for the minutes the command ran) and followed as jobs of its session.
+- **SLURM jobs** that an agent submits with `sbatch`, on this computer or on a cluster over ssh, are found in the commands it ran (a script it writes and then runs in the same command included, here or copied to the cluster) (by the ids they print, confirmed on the cluster, or else from your queue there for the minutes the command ran) and followed as jobs of its session.
   - They show waiting with SLURM's reason in words, running, done, failed or stopped with why, an array as one job.
   - Each says where it runs ("SLURM 4815162 on hpc"), its panel shows the end of its output file, and **Stop** cancels it with `scancel`.
   - Hydor asks each cluster about once a minute with this computer's ssh keys; one that can't be reached keeps its jobs as last seen, for up to 3 days.

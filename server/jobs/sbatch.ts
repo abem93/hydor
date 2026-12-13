@@ -25,6 +25,9 @@ interface Simple {
   words: string[];
   /** The here-documents and here-strings it reads. */
   stdin: string[];
+  /** The files it reads (`< file`) and writes (`> file`, `>> file`). */
+  reads?: string[];
+  writes?: string[];
   /** It writes into the next one (a pipe). */
   piped?: boolean;
 }
@@ -43,7 +46,7 @@ function simpleCommands(source: string, depth = 0): Simple[] {
     let cmd: Simple = { words: [], stdin: [] };
     let word: string | null = null;
     /** What the next word is, when it is no word of the command. */
-    let next: 'redirect' | 'here-string' | 'delimiter' | 'delimiter-tabs' | null = null;
+    let next: 'redirect' | 'read' | 'write' | 'here-string' | 'delimiter' | 'delimiter-tabs' | null = null;
     let parens = 0;
     const heredocs: { end: string; tabs: boolean; into: Simple }[] = [];
 
@@ -54,6 +57,8 @@ function simpleCommands(source: string, depth = 0): Simple[] {
       if (word === null) return;
       if (next === 'delimiter' || next === 'delimiter-tabs') heredocs.push({ end: word, tabs: next === 'delimiter-tabs', into: cmd });
       else if (next === 'here-string') cmd.stdin.push(word);
+      else if (next === 'read') (cmd.reads ??= []).push(word);
+      else if (next === 'write') (cmd.writes ??= []).push(word);
       else if (next !== 'redirect') cmd.words.push(word);
       next = null;
       word = null;
@@ -154,7 +159,19 @@ function simpleCommands(source: string, depth = 0): Simple[] {
           // A process substitution: its commands are commands.
           list(true);
           add('$()');
-        } else next = op === '<<' ? 'delimiter' : op === '<<-' ? 'delimiter-tabs' : op === '<<<' ? 'here-string' : 'redirect';
+        } else
+          next =
+            op === '<<'
+              ? 'delimiter'
+              : op === '<<-'
+                ? 'delimiter-tabs'
+                : op === '<<<'
+                  ? 'here-string'
+                  : op === '<'
+                    ? 'read'
+                    : ['>', '>>', '>|', '&>', '&>>'].includes(op)
+                      ? 'write'
+                      : 'redirect';
       } else if (c === ';' || c === '&' || c === '|') {
         const pipe = c === '|' && after !== '|';
         endCommand(pipe);
@@ -369,11 +386,63 @@ function scriptHost(cmd: Simple, host: string | null): { host: string | null } |
 
 const quoted = (word: string) => `'${word.replace(/'/g, `'\\''`)}'`;
 
-function walk(script: string, host: string | null, out: CommandRead, depth: number) {
+/** scp's and rsync's options that take a value of their own. */
+const COPY_VALUE = new Set(['-P', '-i', '-o', '-F', '-J', '-c', '-l', '-S', '-e', '--rsh', '--port']);
+
+/**
+ * Scripts the command writes from a here-document (`cat > run.sh <<EOF`, `tee run.sh <<EOF`), by the path they are
+ * written to and those they are copied to (`scp run.sh hpc:/tmp/run.sh`): a script written first and run after
+ * (`bash run.sh`, `ssh hpc bash -s < run.sh`, `ssh hpc 'bash /tmp/run.sh'`) is read where it runs. A copy is known by
+ * its path alone, whichever computer it is on.
+ */
+type Files = Map<string, string>;
+/** A path as the files are known by: `./run.sh` is `run.sh`. */
+const pathKey = (path: string) => path.replace(/^(\.\/)+/, '');
+
+function remember(cmd: Simple, name: string, args: string[], files: Files) {
+  if (cmd.stdin.length && (name === 'cat' || name === 'tee')) {
+    const body = cmd.stdin.join('\n');
+    for (const f of [...(cmd.writes ?? []), ...(name === 'tee' ? args.filter((a) => !a.startsWith('-')) : [])]) files.set(pathKey(f), body);
+  }
+  if (name === 'scp' || name === 'rsync') {
+    const paths: string[] = [];
+    for (let k = 0; k < args.length; k++) {
+      if (args[k].startsWith('-')) {
+        if (COPY_VALUE.has(args[k])) k++;
+        continue;
+      }
+      paths.push(args[k]);
+    }
+    const dest = paths.pop();
+    if (!dest) return;
+    const to = dest.replace(/^[^/:]*:/, '');
+    for (const from of paths) {
+      const body = files.get(pathKey(from));
+      if (body === undefined) continue;
+      files.set(pathKey(!to || to.endsWith('/') || paths.length > 1 ? `${to}${to && !to.endsWith('/') ? '/' : ''}${base(from)}` : to), body);
+    }
+  }
+}
+
+/** The script a command runs from a file the command wrote: `bash run.sh`, `source run.sh`, `./run.sh`. */
+function scriptFile(words: string[], name: string, args: string[], files: Files): string | undefined {
+  if (SHELLS.has(name) || name === 'source' || name === '.') {
+    if (dashC(args) !== null) return undefined;
+    const file = args.find((a) => !a.startsWith('-') && !a.startsWith('+'));
+    return file === undefined ? undefined : files.get(pathKey(file));
+  }
+  const run = words.find((w) => base(w) === name);
+  return run && run.includes('/') ? files.get(pathKey(run)) : undefined;
+}
+
+function walk(script: string, host: string | null, out: CommandRead, depth: number, files: Files = new Map()) {
   if (depth > MAX_DEPTH) return;
   const commands = simpleCommands(script);
   commands.forEach((cmd, n) => {
     const { name, args } = program(cmd.words);
+    remember(cmd, name, args, files);
+    const ran = scriptFile(cmd.words, name, args, files);
+    if (ran !== undefined) walk(ran, host, out, depth + 1, files);
     if (name === 'sbatch') {
       const o = sbatchOptions(args);
       if (o) out.submissions.push({ host, ...o });
@@ -384,22 +453,28 @@ function walk(script: string, host: string | null, out: CommandRead, depth: numb
       const call = sshCall(args);
       if (call) {
         if (call.host && !out.sshHosts.includes(call.host)) out.sshHosts.push(call.host);
-        if (call.rest.length) walk(call.rest.join(' '), call.host, out, depth + 1);
+        if (call.rest.length) walk(call.rest.join(' '), call.host, out, depth + 1, files);
       }
     } else if (SHELLS.has(name) || name === 'su') {
       const c = dashC(args);
-      if (c !== null) walk(c, host, out, depth + 1);
-    } else if (name === 'eval') walk(args.join(' '), host, out, depth + 1);
+      if (c !== null) walk(c, host, out, depth + 1, files);
+    } else if (name === 'eval') walk(args.join(' '), host, out, depth + 1, files);
     else if ((name === 'job' || name === 'waitfor') && args.includes('--')) {
       // The app's own tools run the command after "--" (one word with shell syntax in it is a shell line).
       const run = args.slice(args.indexOf('--') + 1);
-      walk(run.length === 1 ? run[0] : run.map(quoted).join(' '), host, out, depth + 1);
+      walk(run.length === 1 ? run[0] : run.map(quoted).join(' '), host, out, depth + 1, files);
     }
-    if (!cmd.stdin.length) return;
-    // A here-document runs where it is fed to a shell: this command's, or the one it is piped into.
+    // What it is fed: its here-documents, a script it wrote read back (`< run.sh`, `cat run.sh |`).
+    const fed = [...cmd.stdin];
+    for (const f of [...(cmd.reads ?? []), ...(name === 'cat' ? args : [])]) {
+      const body = files.get(pathKey(f));
+      if (body !== undefined) fed.push(body);
+    }
+    if (!fed.length) return;
+    // It runs where it is fed to a shell: this command's, or the one it is piped into.
     let into = scriptHost(cmd, host);
     for (let m = n; !into && commands[m]?.piped && commands[m + 1]; m++) into = scriptHost(commands[m + 1], host);
-    if (into) for (const body of cmd.stdin) walk(body, into.host, out, depth + 1);
+    if (into) for (const body of fed) walk(body, into.host, out, depth + 1, files);
   });
 }
 

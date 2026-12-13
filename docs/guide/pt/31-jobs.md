@@ -287,6 +287,7 @@ SLURM é o programa que muitos clusters de computadores usam para organizar o tr
 
 - Ele pega o número do trabalho no que o comando imprimiu e o verifica no cluster.
   - Quando o comando não imprimiu nenhum número, ele pega os seus trabalhos que chegaram à fila daquele cluster enquanto o comando era executado; assim, um trabalho que você mesmo enviou para lá nesses mesmos minutos também seria listado.
+  - Um script que o agente escreve no mesmo comando e depois executa, aqui ou depois de copiá-lo para o cluster, também é lido: os trabalhos que ele envia são encontrados.
   - Uma execução de teste (`sbatch --test-only`) ou um comando que apenas lê um arquivo cujo nome termina em `.sbatch` não é um trabalho.
 - Ele é listado com o nome que o SLURM tem para ele. A linha dele, e **Onde** no painel, mostram o número e o cluster, como "SLURM 4815162 em hpc".
   - Enquanto espera, diz por quê e, se o SLURM informar, quando espera começar.

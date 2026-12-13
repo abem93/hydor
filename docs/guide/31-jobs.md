@@ -287,6 +287,7 @@ SLURM is the program many computer clusters use to line up work, and `sbatch` is
 
 - It takes the job's number from what the command printed, and checks it on the cluster.
   - When the command printed no number, it takes your jobs that reached that cluster's queue while the command ran, so a job you sent there yourself in those same minutes would be listed too.
+  - A script the agent writes in the same command and then runs, here or after copying it to the cluster, is read too: the jobs it submits are found.
   - A dry run (`sbatch --test-only`), or a command that only reads a file whose name ends in `.sbatch`, is no job.
 - It is listed under the name SLURM has for it. Its row, and **Where** in its panel, say its number and cluster, such as "SLURM 4815162 on hpc".
   - While it waits it says why, and when SLURM expects to start it, if SLURM says.

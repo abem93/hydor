@@ -275,6 +275,15 @@ test('which commands submit', () => {
     ['sbatch --parsable <<EOF\n#!/bin/bash\nsbatch next.sh\nEOF', ['']],
     ['git commit -m "$(cat <<\'EOF\'\nDon\'t run sbatch here)\nEOF\n)" && sbatch job.sh', ['']],
     ['sbatch a.sh; ssh other sbatch b.sh', ['', 'other']],
+    // A script written first and run after: here, copied and run there, fed to a shell there.
+    ["cat > run.sh <<'EOF'\nsbatch a.sh\nEOF\nbash run.sh", ['']],
+    ["cat <<'EOF' > run.sh\nsbatch a.sh\nEOF\nchmod +x run.sh && ./run.sh", ['']],
+    ["cat > /tmp/r.sh <<'EOF'\nset -u\nsub() { j=$(TAG=$2 sbatch --parsable --job-name=x-$1 p.sbatch $1); echo \"$1 $j\"; }\nsub a\nEOF\nscp -q /tmp/r.sh hpc:/tmp/r.sh && ssh hpc 'bash /tmp/r.sh; squeue -u me'", ['hpc']],
+    ["mkdir -p /tmp/x && cat > /tmp/x/run.sh <<'EOF'\nJ=$(sbatch --parsable a.sbatch)\necho \"job=$J\"\nEOF\nssh -o ConnectTimeout=20 hpc 'bash -s' < /tmp/x/run.sh; rm -rf /tmp/x", ['hpc']],
+    ["tee r.sh >/dev/null <<'EOF'\nsbatch a.sh\nEOF\ncat r.sh | ssh hpc bash", ['hpc']],
+    ["cat > r.sh <<'EOF'\nsbatch a.sh\nEOF\nscp r.sh hpc:runs/ && ssh hpc 'source runs/r.sh'", ['hpc']],
+    // A batch script it wrote is the job's, run later: its own sbatch is not this command's.
+    ["cat > job.sbatch <<'EOF'\n#!/bin/bash\nsbatch inner.sh\nEOF\nsbatch job.sbatch", ['']],
   ];
   for (const [command, where] of yes)
     assert.deepEqual(
@@ -301,6 +310,8 @@ test('which commands submit', () => {
     'bash jobs/run.sbatch',
     './submit.sbatch',
     "cat > submit.sh <<'EOF'\n#!/bin/bash\nsbatch a.sh\nEOF",
+    "cat > submit.sh <<'EOF'\nsbatch a.sh\nEOF\ncat submit.sh && bash other.sh",
+    "cat > submit.sh <<'EOF'\nsbatch a.sh\nEOF\nscp submit.sh hpc:/tmp/ && ssh hpc 'bash -c \"grep sbatch /tmp/submit.sh\"'",
     "python3 - <<'EOF'\nprint('x'); sbatch = 1\nEOF",
     'git commit -m "use sbatch"',
     "git log --grep 'sbatch; sbatch'",

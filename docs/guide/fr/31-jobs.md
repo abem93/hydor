@@ -287,6 +287,7 @@ SLURM est le programme que de nombreux clusters de calcul utilisent pour mettre 
 
 - Il relève le numéro de la tâche dans ce que la commande a affiché, et le vérifie sur le cluster.
   - Lorsque la commande n’a affiché aucun numéro, il retient vos tâches arrivées dans la file de ce cluster pendant l’exécution de la commande ; une tâche que vous y auriez envoyée vous-même dans ces mêmes minutes serait donc listée aussi.
+  - Un script que l’agent écrit dans la même commande puis exécute, ici ou après l’avoir copié sur le cluster, est lu lui aussi : les tâches qu’il soumet sont trouvées.
   - Un essai à blanc (`sbatch --test-only`), ou une commande qui ne fait que lire un fichier dont le nom se termine par `.sbatch`, n’est pas une tâche.
 - Elle est listée sous le nom que SLURM lui donne. Sa ligne, et **Où** dans son panneau, indiquent son numéro et son cluster, par exemple « SLURM 4815162 on hpc ».
   - Tant qu’elle attend, le panneau en donne la raison, et l’heure à laquelle SLURM prévoit de la démarrer, si SLURM l’indique.
