@@ -261,7 +261,7 @@ export function NewSpaceDialog({ open, onClose, onMade, group, folder }: { open:
     setAlso([]);
     setMore(false);
     setFind(false);
-    setAgent(true);
+    setAgent(false);
   }, [open, folder]);
   // The colour it gets unless one is picked: the next one no space has (as the server picks it).
   const used = new Set((spaces ?? []).map((x) => x.color));

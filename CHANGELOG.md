@@ -10,6 +10,7 @@ The Mac app for Apple silicon no longer carries Intel code, so macOS stops warni
 - **No more "Support for Intel-based apps is ending" notice on Apple silicon Macs.** The app had picked up a component it never uses that held code for both Intel and Apple processors. It is gone, every other program inside the Mac app is cut down to your Mac's own processor, and each Mac build is checked for this before it is released.
 - **A smaller download on every system.** The desktop apps no longer include that unused component and its copies for other systems.
 - **SLURM jobs sent by a script an agent writes first are followed.** When an agent saved its submit script to a file and then ran it, here or after copying it to the cluster, its jobs were missed and the session showed Ready while they still ran. They now show in Jobs and keep the session Working.
+- **New projects start without an agent of their own.** **An agent for it** in the New project window is off until you turn it on, as the guide says.
 
 ## 0.153.0 · 12 December 2026
 
