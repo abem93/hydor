@@ -3,6 +3,13 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.153.2 · 13 December 2026
+
+Typing works again when you take over an agent's browser tab in the desktop app, and phones get a Paste key under the page.
+
+- **Keys reach the page after Take over in the desktop app.** Clicks and scrolling worked in a tab an agent had opened, but typing, Tab and ⌘V did nothing, even after clicking into a field. Each click now keeps the keyboard on the page.
+- **Paste on a phone.** The key row under the page while you drive the browser has **Paste**: it types what you copied (a password or a code from another app) into the page as you, and the agent never sees it. Your phone asks once to allow it.
+
 ## 0.153.1 · 13 December 2026
 
 The Mac app for Apple silicon no longer carries Intel code, so macOS stops warning that Hydor will not work on a future version.
