@@ -82,6 +82,8 @@ tar -cf - \
 # and with them the Intel code that made macOS warn on Apple silicon (github.com/algoprog/hydor/issues/36).
 rm -rf "$out/server/node_modules/electron" "$out/server/node_modules/@electron/get" "$out/server/node_modules/@electron-internal"
 rmdir "$out/server/node_modules/@electron" 2>/dev/null || true
+# Their commands' links (.bin/electron, .bin/install-electron) would point nowhere, and the Mac packing stops on such a link.
+find "$out/server/node_modules/.bin" -type l ! -exec test -e {} \; -delete 2>/dev/null || true
 # Prebuilt binaries for other systems are dead weight (and Apple's notary checks every binary).
 plat="$os-$arch"
 find "$out/server/node_modules" -maxdepth 6 -type d -path '*/prebuilds/*' ! -name "$plat" ! -name 'darwin-x64+arm64' ! -name prebuilds -prune -exec rm -rf {} + 2>/dev/null || true
