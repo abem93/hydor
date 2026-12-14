@@ -1103,7 +1103,7 @@ Las sesiones interactivas de Claude Code y Codex en esta computadora aparecen en
 
 Un agente puede encargar partes de un trabajo a subagentes y recibir sus resultados. Hay dos tipos, y la app indica cuál es cuál.
 
-![La tarjeta de subagentes bajo un turno: tres subagentes de Hydor, dos trabajando con un botón Detener cada uno y uno terminado](images/sessions-subagents.webp)
+![Tres subagentes de Hydor: uno trabajando, uno esperando una dependencia y uno terminado](images/sessions-subagents.webp)
 
 ### Los dos tipos
 
@@ -1117,10 +1117,10 @@ Un agente puede encargar partes de un trabajo a subagentes y recibir sus resulta
 
 ### En la barra lateral y en la conversación
 
-En la barra lateral, los subagentes aparecen plegados bajo su sesión principal mientras trabajan o esperan por ti, los de Hydor y los del propio programa juntos, en una sola línea (“3 subagentes · 1 te necesita”, “2 subagentes”).
+En la barra lateral, los subagentes de Hydor quedan plegados bajo su sesión principal. Los del propio programa que están trabajando o te necesitan aparecen en la misma línea.
 
 - Haz clic en la línea para ver una fila por cada uno.
-- Uno que ha terminado sale de la barra lateral, salvo que lo estés viendo, y la línea sigue abierta mientras miras uno de ellos.
+- Los subagentes de Hydor siguen en la lista al terminar. Uno del programa que ya ha terminado sigue visible mientras lo consultas. La línea permanece abierta mientras consultas a cualquiera de ellos.
 - Los miembros de un enjambre se muestran como “miembros del enjambre”, y los de una campaña como “miembros de la campaña”.
 
 En la conversación de la sesión principal, los subagentes que inició un turno se muestran juntos en una tarjeta bajo ese turno: los subagentes de Hydor en una tarjeta, y los del propio programa (de Claude Code o de Codex) en otra.
@@ -1181,20 +1181,22 @@ Un subagente de Hydor es una sesión propia, pero acompaña a su responsable cua
 - Al archivar al responsable se archivan también las sesiones de sus subagentes, a cualquier profundidad, y al desarchivarlo se recuperan las que se archivaron con él.
 - Al eliminarlo se eliminan también ellas, las archivadas incluidas, después de una pregunta que indica cuántas son.
 - Al moverlo a otro proyecto, ellas también se mueven a ese proyecto.
-- Un subagente que ha terminado y ha salido de la barra lateral se archiva igualmente con su responsable.
 
 Consulta [Cambiar nombre, fijar, posponer, dar por terminada, archivar o eliminar](#rename-pin-snooze-settle-archive-or-delete).
 
 ### La bandeja de trabajo
 
-La bandeja de trabajo sobre el cuadro de mensajes lleva el título **Subagentes y tareas**. De un vistazo, cuenta lo que te necesita, lo que está en ejecución, los trabajos en espera, el trabajo fallido y el trabajo terminado.
+La bandeja de trabajo sobre el cuadro de mensajes se llama **Subagentes y tareas**. Indica qué te necesita, qué está en ejecución o en espera, qué está inactivo y qué ha terminado o fallado.
 
-- Despliégala para ver primero los subagentes que te necesitan, luego los subagentes y tareas en ejecución, después los trabajos en ejecución y en cola, y por último los subagentes y tareas fallidos.
+- Despliégala para ver, antes que el trabajo en curso o terminado, los subagentes que te necesitan o que esperan una dependencia. Una sesión de Hydor muestra **Inactiva** si no se ha registrado ningún resultado y no queda nada pendiente. **Terminado** indica que el turno acabó y todas las dependencias se resolvieron.
 - Toca un subagente para abrir su sesión, o toca una tarea o un trabajo para ver su salida.
+- Abre un motivo enlazado para ver qué sesión necesita tu respuesta, qué trabajo sigue ejecutándose o de qué sesión se espera respuesta. Una dependencia ausente no tiene un registro disponible. Una dependencia obsoleta carece de un resultado utilizable y no hay una forma conocida de que avance, por ejemplo cuando otra sesión termina su turno sin responder. En un ciclo, la espera vuelve a una sesión que ya estaba esperando en la cadena.
 - Donde una fila ofrece **Detener**, detiene ese subagente o esa tarea. Detener una tarea pregunta primero. Usa el menú de un trabajo para detenerlo. **Detener todo** detiene el turno, los subagentes y las tareas en segundo plano.
 - El trabajo terminado y detenido se pliega bajo un número mientras haya otro trabajo. Si solo queda trabajo terminado, al abrir la bandeja se muestran sus filas directamente.
 - Una sesión abierta en VS Code o en una terminal muestra sus tareas en la bandeja, pero no puede detenerlas.
 - Los miembros de un enjambre o de una campaña se muestran en su tablero, no aquí.
+
+Los agentes pueden consultar el estado de su equipo con `session_dependencies` e indicar que esperan a una sesión de su equipo de Hydor, a un trabajo propio o a la respuesta a un mensaje que enviaron a otra sesión. Al empezar otro turno se borra esa indicación. Hydor sigue los registros de subagentes, trabajos, aprobaciones y mensajes.
 
 ### Cuántos se ejecutan a la vez
 
@@ -1348,7 +1350,7 @@ El botón ⋯ en la esquina superior derecha de una sesión abre su menú. Algun
 - «¿Qué mensajes están esperando para enviarse más tarde en esta sesión? Cancela el del lunes».
 - “¿Qué significa el anillo giratorio en Detener?”
 - “Detén todo lo que ha empezado esta sesión: sus subagentes y sus tareas en segundo plano.”
-- “¿Qué cuenta la bandeja de trabajo **Subagentes y tareas** que está sobre el cuadro de mensaje y cómo se ordenan sus filas?”
+- «¿Qué subagente me necesita y cuáles esperan a otra sesión o a un trabajo?»
 - “¿Cuáles de estos subagentes empezó Hydor y cuáles Claude Code?”
 - “Abre el subagente que escribió las pruebas.”
 - "Cuéntale a la sesión que los scripts de evaluación movieron el retriever, y avísame si se detiene o llega a su límite."

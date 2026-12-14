@@ -10,8 +10,9 @@ import { tierLabel } from '@shared/tiers';
 import { AgentIcon } from '../../components/AgentIcon';
 import { useSessions } from '../../lib/store';
 import { openSession } from '../../lib/nav';
-import { childState, isLiveState } from '../../lib/work';
+import { canStopChild, childState } from '../../lib/work';
 import { ChildIcon, HYDOR_SUBAGENT_HINT, stopEverything } from '../session/WorkRow';
+import { waitLabel } from './WaitReasons';
 import { SubagentGroup, type GroupRow } from './SubagentGroup';
 
 /** What a subagent is, in a row or after the group's label: the agent of yours it works as, its program and model, then its tier. */
@@ -44,14 +45,14 @@ export function ChildGroup({ note, more, sessionKey }: { note: SessionNote; more
     title: s?.title ?? d.title,
     state,
     startedAt: s?.live?.turnStartedAt ?? d.startedAt,
-    endedAt: s?.updatedAt,
+    endedAt: s?.endedAt ?? s?.updatedAt,
     meta: <Kind d={d} />,
     cost: s?.stats?.costUsd,
     hint: d.steppedFrom ? `Stepped up from ${tierLabel(d.steppedFrom.tier)}: ${d.steppedFrom.why}` : undefined,
     // A removed session has nothing to stop.
-    status: s ? undefined : <span className="text-fg-3">Removed</span>,
-    onOpen: () => openSession(d.child),
-    onStop: s && isLiveState(state) ? () => void stopEverything(d.child) : undefined,
+    status: s ? (state === 'blocked' && s.workState ? <span className="text-warn">{waitLabel(s.workState)}</span> : undefined) : <span className="text-fg-3">Removed</span>,
+    onOpen: s ? () => openSession(d.child) : undefined,
+    onStop: s && canStopChild(s, state) ? () => void stopEverything(d.child) : undefined,
   }));
   const first = ds[0]!;
   const same = <K,>(f: (d: ChildNote) => K) => ds.every((d) => f(d) === f(first));

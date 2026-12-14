@@ -34,7 +34,10 @@ export function peerLogOf(d: Deps): PeerLog {
     limitUntil: (k) => s.limitUntil(k),
     titleOf: (k) => s.summary(k)?.title,
     tell: (k, text) => s.deliverOrQueue(k, text),
-    changed: (m) => d.toSubscribers(m.from, { t: 'feature', id: 'peer-messages', key: m.from, data: { message: m } }),
+    changed: (m) => {
+      s.queueSummary?.(m.from);
+      d.toSubscribers(m.from, { t: 'feature', id: 'peer-messages', key: m.from, data: { message: m } });
+    },
   });
   s.peerLog = log;
   return log;

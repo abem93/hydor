@@ -9,7 +9,7 @@ import { activityOf, isWorking, taskKindOf, type TaskKind } from './activity';
 export { taskKindOf, type TaskKind };
 
 /** needs: a child waits for you; running: at work; the rest ended. */
-export type WorkState = 'needs' | 'running' | 'done' | 'stopped' | 'failed';
+export type WorkState = 'needs' | 'running' | 'blocked' | 'idle' | 'done' | 'stopped' | 'failed';
 
 export type WorkItem =
   | { type: 'child'; id: string; state: WorkState; /** When it began, or when it last did something once it ended: what the order goes by. */ at: number; s: SessionSummary }
@@ -114,6 +114,11 @@ export const taskOfSub = (sub: ProgramSub, tasks: BackgroundTask[]): BackgroundT
 const STOP_SLACK_MS = 60_000;
 
 export function childState(s: SessionSummary): WorkState {
+  const reported = s.workState?.kind;
+  if (reported === 'working') return 'running';
+  if (reported === 'waiting-person') return 'needs';
+  if (reported === 'waiting-dependency') return 'blocked';
+  if (reported) return reported;
   const a = activityOf(s);
   if (a?.status === 'waiting') return 'needs';
   // An idle process with nothing under it is done; anything else alive (a turn, helpers of its own, stopping) is running.
@@ -132,7 +137,7 @@ export function childrenOf(byKey: Record<string, SessionSummary>, key: string): 
     .sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0) || a.key.localeCompare(b.key));
 }
 
-const RANK: Record<WorkState, number> = { needs: 0, running: 1, done: 2, stopped: 2, failed: 2 };
+const RANK: Record<WorkState, number> = { needs: 0, blocked: 1, running: 2, idle: 3, done: 4, stopped: 4, failed: 4 };
 
 /**
  * The tray's rows: what needs you on top, then what runs (the oldest first, so rows keep their places), then what ended,
@@ -142,7 +147,7 @@ const RANK: Record<WorkState, number> = { needs: 0, running: 1, done: 2, stopped
 export function workItems(children: SessionSummary[], tasks: BackgroundTask[], subs: ProgramSub[] = []): WorkItem[] {
   const items: WorkItem[] = children.map((s) => {
     const state = childState(s);
-    return { type: 'child', id: s.key, state, s, at: state === 'running' || state === 'needs' ? (s.live?.turnStartedAt ?? s.createdAt ?? 0) : (s.updatedAt ?? 0) };
+    return { type: 'child', id: s.key, state, s, at: isLiveState(state) ? (s.live?.turnStartedAt ?? s.createdAt ?? 0) : (s.updatedAt ?? 0) };
   });
   const seen = new Set<string>();
   const covered = (t: BackgroundTask) => taskKindOf(t.kind) === 'subagent' && subs.some((x) => x.id === t.id || (!!t.toolUseId && x.toolUseId === t.toolUseId));
@@ -161,7 +166,7 @@ export function workItems(children: SessionSummary[], tasks: BackgroundTask[], s
   return items.sort((a, b) => {
     if (RANK[a.state] !== RANK[b.state]) return RANK[a.state] - RANK[b.state];
     // Running ones keep their places by when they began; ended ones go newest first.
-    const d = RANK[a.state] === 2 ? b.at - a.at : a.at - b.at;
+    const d = RANK[a.state] === 4 ? b.at - a.at : a.at - b.at;
     return d || a.id.localeCompare(b.id);
   });
 }
@@ -173,6 +178,8 @@ export interface WorkSummary {
   finished: WorkItem[];
   /** Hydor subagents waiting for you. */
   needs: number;
+  blocked: number;
+  idle: WorkItem[];
   /** What runs of Hydor subagents (those waiting for you too). */
   children: number;
   /** What runs of background tasks and of the program's own subagents. */
@@ -180,13 +187,16 @@ export interface WorkSummary {
 }
 
 export function workSummary(items: WorkItem[]): WorkSummary {
-  const summary: WorkSummary = { active: [], failed: [], finished: [], needs: 0, children: 0, tasks: 0 };
+  const summary: WorkSummary = { active: [], failed: [], finished: [], needs: 0, blocked: 0, idle: [], children: 0, tasks: 0 };
   for (const item of items) {
     if (isLiveState(item.state)) {
       summary.active.push(item);
       if (item.state === 'needs') summary.needs++;
-      if (item.type === 'child') summary.children++;
+      if (item.state === 'blocked') summary.blocked++;
+      if (item.type === 'child' && canStopChild(item.s, item.state)) summary.children++;
       else if (item.state === 'running') summary.tasks++;
+    } else if (item.state === 'idle') {
+      summary.idle.push(item);
     } else if (item.state === 'failed') {
       summary.failed.push(item);
     } else {
@@ -197,10 +207,13 @@ export function workSummary(items: WorkItem[]): WorkSummary {
 }
 
 /** A state that is still going: waiting for you, or at work. */
-export const isLiveState = (state: WorkState): boolean => state === 'needs' || state === 'running';
+export const canStopWork = (state: WorkState): boolean => state === 'needs' || state === 'running';
+export const canStopChild = (s: SessionSummary, state = childState(s)): boolean =>
+  canStopWork(state) || (state === 'blocked' && isWorking(activityOf(s)));
+export const isLiveState = (state: WorkState): boolean => canStopWork(state) || state === 'blocked';
 
 /** The states a group's header counts, in the order it shows them. */
-const COUNT_ORDER: WorkState[] = ['needs', 'running', 'done', 'stopped', 'failed'];
+const COUNT_ORDER: WorkState[] = ['needs', 'blocked', 'running', 'idle', 'done', 'stopped', 'failed'];
 
 /** How many of a group's subagents stand in each state, only the states that have any, in the order the header shows them. */
 export function groupCounts(states: WorkState[]): { state: WorkState; n: number }[] {
@@ -221,8 +234,8 @@ export function groupOrder<T extends { state: WorkState; startedAt?: number; end
       .sort((a, b) => cmp(a.r, b.r) || a.i - b.i)
       .map((x) => x.r);
   return {
-    live: by((r) => isLiveState(r.state), (a, b) => Number(b.state === 'needs') - Number(a.state === 'needs') || at(a) - at(b)),
-    failed: by((r) => r.state === 'failed', (a, b) => at(a) - at(b)),
+    live: by((r) => isLiveState(r.state), (a, b) => RANK[a.state] - RANK[b.state] || at(a) - at(b)),
+    failed: by((r) => r.state === 'failed' || r.state === 'idle', (a, b) => RANK[a.state] - RANK[b.state] || at(a) - at(b)),
     ended: by((r) => r.state === 'done' || r.state === 'stopped', (a, b) => (b.endedAt ?? b.startedAt ?? 0) - (a.endedAt ?? a.startedAt ?? 0)),
   };
 }

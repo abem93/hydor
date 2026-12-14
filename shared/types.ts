@@ -3,6 +3,7 @@ import type { ScheduledMessage } from './automations.ts';
 import type { CheckKind } from './checks.ts';
 import type { Doing, DoingAlert, DoingStep, Need, SessionWork } from './doing.ts';
 import type { SessionExtra, SessionNote } from './features.ts';
+import type { SessionState } from './session-dependencies.ts';
 import type { ApprovalForm } from './forms.ts';
 import type { GoalStatus } from './goals.ts';
 import type { QuickAnswer } from './inbox.ts';
@@ -488,6 +489,8 @@ export interface ExternalState {
 }
 
 export interface SessionSummary {
+  /** Current work, including a Hydor dependency or a reason a person needs to act. */
+  workState?: SessionState;
   key: string;
   agent: Agent;
   id: string;

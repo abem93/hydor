@@ -50,6 +50,10 @@ function Status({ row, hideOnHover }: { row: GroupRow; hideOnHover?: boolean }) 
       return <span className={cx(cls, row.startedAt ? 'text-fg-3' : 'text-busy')}>{row.startedAt ? <Elapsed since={row.startedAt} /> : 'Working'}</span>;
     case 'needs':
       return <span className={cx(cls, 'text-warn')}>Needs you</span>;
+    case 'blocked':
+      return <span className={cx(cls, 'text-warn')}>Waiting on dependencies</span>;
+    case 'idle':
+      return <span className={cx(cls, 'text-fg-3')}>Idle</span>;
     case 'done':
       return <span className={cx(cls, 'text-fg-3')}>{row.endedAt ? ago(row.endedAt) : 'Done'}</span>;
     case 'stopped':
@@ -114,14 +118,18 @@ const lineCls = 'mx-1 flex h-7 w-[calc(100%-0.5rem)] items-center gap-2.5 rounde
 function Summary({ states }: { states: WorkState[] }) {
   const parts = groupCounts(states);
   return (
-    <span className="ml-auto flex shrink-0 items-center gap-1.5 text-[12px] whitespace-nowrap">
+    <span className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-x-1.5 text-[12px]">
       {parts.map((c, i) => (
-        <span key={c.state} className="flex items-center gap-1.5">
+        <span key={c.state} className="flex items-center gap-1.5 whitespace-nowrap">
           {i > 0 && <span className="text-fg-3">·</span>}
           {c.state === 'needs' ? (
             <span className="text-warn">{needsLine(c.n)}</span>
           ) : c.state === 'running' ? (
             <span className="text-busy">{`${c.n} working`}</span>
+          ) : c.state === 'blocked' ? (
+            <span className="text-warn">{`${c.n} waiting on dependencies`}</span>
+          ) : c.state === 'idle' ? (
+            <span className="text-fg-3">{`${c.n} idle`}</span>
           ) : c.state === 'done' ? (
             <span className="text-fg-3">{`${c.n} done`}</span>
           ) : c.state === 'stopped' ? (
@@ -204,7 +212,7 @@ export function SubagentGroup({
           aria-expanded={isOpen}
           aria-controls={listId}
           onClick={() => setOpen(!isOpen)}
-          className="flex h-9 min-w-0 flex-1 items-center gap-2 overflow-hidden px-3 text-left transition-colors hover:bg-bg-2"
+          className="flex min-h-9 min-w-0 flex-1 items-center gap-2 overflow-hidden px-3 text-left transition-colors hover:bg-bg-2"
         >
           <ChevronRight size={13} className={cx('shrink-0 text-fg-3 transition-transform duration-200', isOpen && 'rotate-90')} />
           <span className="shrink-0">{icon}</span>

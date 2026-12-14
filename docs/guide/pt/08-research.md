@@ -201,7 +201,7 @@ Você pode abrir um subagente do Hydor e conversar com ele como com qualquer out
 
 ### Acompanhe os subagentes
 
-![O cartão de um agente principal com três subagentes do Hydor: dois trabalhando, cada um com seu tempo e um botão Parar, e o que terminou recolhido em uma linha](images/research-subagents.webp)
+![Três subagentes do Hydor: um trabalhando, um aguardando uma dependência e um concluído](images/research-subagents.webp)
 
 - **Na conversa da sessão principal**: os subagentes iniciados por uma rodada aparecem juntos em um cartão abaixo dessa rodada, os do Hydor em um cartão e os do próprio programa em outro.
   - **A linha de cima** diz quantos são e de que tipo, com o que todos têm em comum (“3 subagentes do Hydor · Claude Code · Sonnet 5.5”, “6 subagentes do Claude Code · Sonnet 5.5”, “4 pesquisadores” em uma pesquisa profunda), e como estão (“5 trabalhando · 1 concluído”, também “1 precisa de você”, “1 interrompido”, “1 com falha”).
@@ -225,6 +225,8 @@ Você pode abrir um subagente do Hydor e conversar com ele como com qualquer out
   - Enviar uma mensagem a ele, retomá-lo, bifurcá-lo, transferi-lo ou excluí-lo é recusado: o programa dele o executa dentro da sessão principal, então converse com a sessão principal.
 
 Um subagente do Hydor que precisa da sua aprovação ou de uma resposta espera por você como qualquer sessão e aparece na Caixa de entrada ([Caixa de entrada e notificações](/guide/inbox)).
+
+Abra um motivo de espera na barra lateral ou na bandeja de trabalho para ver qual sessão ou trabalho está bloqueando um subagente do Hydor. O agente principal pode consultar o mesmo estado com `session_dependencies`.
 
 ### O que os subagentes do Hydor podem e não podem fazer
 
@@ -556,6 +558,7 @@ Cada novo subagente do Hydor recebe um limite próprio: uma parte igual do que r
 - "Pergunte a mim quando chegar a US$ 2 e a US$ 4 nesta sessão, com um limite de US$ 5."
 - "Permita até 6 subagentes trabalhando ao mesmo tempo por sessão e defina os enxames com 8 agentes."
 - "Quais destes subagentes foram iniciados pelo Hydor e quais pelo Claude Code?"
+- “Diga o que a equipe de pesquisa está aguardando e se alguém precisa da minha aprovação.”
 - "Peça uma segunda opinião sobre a última vez do agente na minha sessão “Billing refactor” e me diga o que foi encontrado."
 - "Quais modelos vencem na minha arena? Na última partida, mantenha a resposta do Claude Code."
 - "Faça um debate entre as respostas da minha última partida da arena por duas rodadas e depois una todas com o modelo mais bem avaliado."

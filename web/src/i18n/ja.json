@@ -34839,5 +34839,20 @@
   "Invalid Matrix messages page": "Matrix メッセージページが無効です",
   "Limited Matrix timeline has no pagination token": "制限付き Matrix タイムラインにページネーショントークンがありません",
   "Matrix pagination did not advance": "Matrix のページ送りが進みませんでした",
-  "The homeserver could not be checked: {0}": "ホームサーバーを確認できませんでした: {0}"
+  "The homeserver could not be checked: {0}": "ホームサーバーを確認できませんでした: {0}",
+  "Waiting on dependencies": "依存先を待機中",
+  "{0} waiting on dependencies": "依存先を待機中{0}件",
+  "{0} idle": "待機中{0}件",
+  "Dependency cycle": "依存関係の循環",
+  "Missing dependency": "依存先が見つかりません",
+  "Stale dependency": "依存先が失効",
+  "Failed dependency": "依存先で失敗",
+  "Needs approval": "承認が必要",
+  "Needs an answer": "回答が必要",
+  "Needs plan approval": "計画の承認が必要",
+  "Needs a form filled in": "フォームへの入力が必要",
+  "Needs a spending decision": "支出の判断が必要",
+  "Needs a memory decision": "メモリの判断が必要",
+  "Needs the queue resumed": "キューの再開が必要",
+  "Needs you in the other app": "別のアプリで対応が必要"
 }

@@ -49,8 +49,9 @@ What you see while an agent works, and how you stop it, message it and answer it
   - Once the turn is over, it stays, ring and all, while subagents or background tasks it started still run.
   - It stops all of them at once: the turn, the subagents, and the background tasks, with the ones they started (a stopped Hydor subagent does not report back and wake its parent). Pointing at it says what it stops ("Stops this turn, 2 subagents and 1 background task").
   - A stopped session shows stopped the moment Stop is pressed (here or in the header), while its agent takes a few seconds to finish, until the agent confirms it (or, still at work 20 seconds later, shows at work again).
-- **The Subagents and tasks tray** above the prompt bar counts what needs you, what is running, queued jobs, failed work and finished work.
-  - Open it to see subagents needing you first, then running subagents and tasks, running and queued jobs, and failed subagents and tasks.
+- **The Subagents and tasks tray** above the prompt bar shows what needs you, waits on a dependency, is running or idle, or has finished or failed.
+  - Open it to see subagents that need you and dependency waits ahead of running and finished work.
+  - Linked reasons open approvals in the session that needs you, the job's details, or the session whose reply is pending. Missing or stale dependencies, failed prerequisites and cycles are called out.
   - Tap a subagent to open its session, or tap a task or job to see its output. Where a row offers **Stop**, it stops that subagent or task. Jobs have their own controls.
   - Done and stopped rows fold under a count while other work is present. If only finished work remains, opening the tray shows those rows directly.
 - **How long it has worked.** While a session works, its line says how long this turn has run and, after earlier turns, how long it has worked in all ("Working · 2m 10s · 47m in all"), in the session and in the sidebar.
@@ -152,7 +153,7 @@ The rail, the sidebar's groups, folders for sessions, and picking several rows a
 - **What the sidebar lists.** Sessions on the machine, including interactive sessions open in VS Code or a terminal. It leaves out one-off `claude -p` and `codex exec` runs.
   - **Active** lists sessions with activity in the last five minutes, including finished ones, and moves them back to their usual group after five quiet minutes.
   - Sessions awaiting automatic resume after a usage limit stay in Active until that scheduled resume is cleared.
-  - So do sessions whose background agents, commands or monitors, Hydor subagents, or jobs it started (with `job`, or runs of Experiments) are still running, until those end. A session whose subagents still run shows as working, with no Done marker, and takes messages; so does one whose Hydor subagent's own background tasks or subagents still run, and one whose jobs wait or run, also after its agent has stopped.
+  - So do sessions whose background agents, commands or monitors, Hydor subagents, or jobs it started (with `job`, or runs of Experiments) are still running, until those end. These sessions still take messages. In the work tray and sidebar, a quiet lead shows the subagents or jobs it is waiting for.
   - An active session that is in a project, in a folder you made or in a folder's group under Projects shows there too while it is active (two rows for the one session, both opening it; when it is no longer active only the row in Active goes). A pinned one shows in Pinned too, instead of its place; one in no project and no folder only in Active; a snoozed one only in Snoozed.
 - **The groups, in order.** Active, then Pinned, then Folders (your own folders for sorting sessions that are in no project), then Projects: a group for each project and each folder you picked (task folders, the home folder and temporary ones go by day).
   - Groups are foldable and each starts folded. The Active, Pinned, Folders and Projects headings fold too, kept on each computer; folded, Active and Pinned show their count and a dot for a finished session.
@@ -1801,7 +1802,7 @@ flowchart TD
 
 How an agent hands parts of a job to others, which model each one thinks with, and the modes that send many agents at one question.
 
-![The subagents card under a turn: three Hydor subagents, two working with a Stop button each and one finished](guide/images/sessions-subagents.webp)
+![Three Hydor subagents: one working, one waiting on a dependency and one finished](guide/images/sessions-subagents.webp)
 
 ```mermaid
 flowchart TD
@@ -1818,7 +1819,8 @@ flowchart TD
   - A Hydor subagent is a session of its own that Hydor starts, on the program of the session that started it:
     - Another, such as Codex in a Claude Code session or one of Custom's models, only when the person names it in that conversation: what they typed (a message, the start page, a goal they set, a chat app or voice), never the app's notes or an agent's words. "Codex subagents", "Custom subagents" and plurals count; the lead then sets that program on each subagent the person meant, a swarm's or campaign's members included.
     - It is never another program because a usage limit stopped the session's own program, whose subagents wait for the limit to lift.
-  - It shows under its parent in the sidebar while it works or waits for you (and while you have it open), and in the work tray above the prompt bar, it opens to its reply, and you can talk to it.
+  - It shows under its parent in the sidebar and in the work tray above the prompt bar, with an explicit state and linked waiting reasons. Open it to see its reply or talk to it.
+  - Use `session_dependencies` to read the Hydor team's state. An agent can declare that it is waiting for a Hydor family session, its own job or a reply to a peer message it sent. A new turn clears that turn's declaration.
   - It goes with its lead when you archive, unarchive, delete or move the lead to another project.
   - Its reply wakes its parent, or goes into the parent's running turn between two steps (Claude Code, Codex, Custom, Antigravity CLI, Grok Build and Hermes; until the parent has it, it waits above the prompt bar with “goes in at the next step”, and Stop loses none).
   - Other ACP agents get the replies that came during a turn in one message when it ends.

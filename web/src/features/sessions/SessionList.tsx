@@ -50,6 +50,7 @@ import { SnoozeItems } from './SnoozeMenu';
 import { levelName, NotifyItems, projectNotify, setProjectNotify, setSessionNotify, untilText } from './NotifyMenu';
 import { rowClicked, selectRow, setRows, toggleRow, useSelection } from './selection';
 import { PrBadge } from '../session/PullRequest';
+import { WaitReasons } from '../children/WaitReasons';
 import { ChildNest, nestChildren } from '../children/Nest';
 import { AreaTouchSensor, MOUSE_DRAG, TOUCH_DRAG, touchDragArea } from '../../lib/dragTouch';
 import { setPlaceOrder, useToolOrder } from '../layout/toolOrder';
@@ -183,12 +184,16 @@ export function ActivityText({ s, className, row }: { s: SessionSummary; classNa
 /** A coloured dot for sessions that are running: blue working, amber waiting, green ready. */
 export function StatusDot({ s, className }: { s: SessionSummary; className?: string }) {
   const a = activityOf(s);
-  const kind = !a ? '' : isWorking(a) ? 'working' : a.status === 'waiting' ? 'waiting' : a.kind === 'external' ? 'external' : 'ready';
+  const reported = s.workState?.kind;
+  const waiting = reported === 'waiting-dependency' || reported === 'waiting-person';
+  const child = typeof s.extra?.parent === 'string';
+  const still = child && (reported === 'idle' || reported === 'done' || reported === 'failed' || reported === 'stopped');
+  const kind = waiting ? 'waiting' : still ? reported : !a ? '' : isWorking(a) ? 'working' : a.status === 'waiting' ? 'waiting' : a.kind === 'external' ? 'external' : 'ready';
   const flash = useStatusFlash(kind);
-  if (!a) return null;
+  if (!a && !waiting && !still) return null;
   // A turn with a warning (a command gone quiet or failing again) is amber but still breathes: it is working, not waiting.
-  const tone = isBusy(a) && s.live?.alert ? 'bg-warn' : isWorking(a) ? 'bg-busy' : a.status === 'waiting' ? 'bg-warn' : a.kind === 'external' ? 'bg-fg-3' : 'bg-ok';
-  return <span className={cx('status-dot inline-block h-2 w-2 shrink-0 rounded-full', tone, isWorking(a) && 'breathe', flash, className)} aria-hidden />;
+  const tone = kind === 'waiting' || (kind === 'working' && s.live?.alert) ? 'bg-warn' : kind === 'working' ? 'bg-busy' : kind === 'failed' ? 'bg-err' : kind === 'idle' || kind === 'stopped' || kind === 'external' ? 'bg-fg-3' : 'bg-ok';
+  return <span className={cx('status-dot inline-block h-2 w-2 shrink-0 rounded-full', tone, kind === 'working' && 'breathe', flash, className)} aria-hidden />;
 }
 
 /**
@@ -367,6 +372,7 @@ function useRowAgent(s: SessionSummary): Assistant | undefined {
  * it on a line of its own under the title, wherever the row is: beside the title it took the title's room.
  */
 const saysDoing = (s: SessionSummary) => {
+  if (s.workState?.kind === 'waiting-dependency' || (s.workState && typeof s.extra?.parent === 'string')) return true;
   const a = activityOf(s);
   return !!a && (isBusy(a) || inBackground(a) || a.status === 'waiting' || a.status === 'stopping');
 };
@@ -452,6 +458,10 @@ const RowBody = memo(function RowBody({
 }) {
   const a = activityOf(s);
   const running = !!a;
+  const reported = s.workState;
+  const child = typeof s.extra?.parent === 'string';
+  const wait = reported?.kind === 'waiting-dependency' || (child && reported?.kind === 'waiting-person') ? reported : undefined;
+  const childState = child && (reported?.kind === 'idle' || reported?.kind === 'done' || reported?.kind === 'stopped' || reported?.kind === 'failed') ? reported.kind : undefined;
   // What it is doing (lib/activity.ts): the line cross-fades when its kind changes, not its words.
   const line = a ? statusLine(s, { confidential: isConfidential(s.extra) }) : null;
   const agent = useRowAgent(s);
@@ -459,7 +469,7 @@ const RowBody = memo(function RowBody({
   const picked = useSelection((x) => !!selectable && x.keys.includes(s.key));
   const picking = useSelection((x) => !!selectable && x.keys.length > 0);
   // A turn finished since the session was last looked at.
-  const unread = !active && unreadOf(s) && !(a && (isWorking(a) || a.status === 'waiting'));
+  const unread = !active && !wait && unreadOf(s) && !(a && (isWorking(a) || a.status === 'waiting'));
   // A folder renamed anywhere shows its new name at once.
   useFolderNames((x) => x.mine);
   const where = folderName(s.cwd, home);
@@ -586,7 +596,11 @@ const RowBody = memo(function RowBody({
         <span className="mt-0.5 flex items-center gap-1 text-[12px] leading-4 text-fg-3">
           {/* The agent it works as stays put; the words after it cross-fade when the status changes: working, waiting, done, or the folder and time. */}
           {agent && <AgentTag a={agent} />}
-          <Swap id={unread && a && !isWorking(a) && !inBackground(a) ? 'done' : running ? (line?.id ?? 'running') : 'idle'}>
+          {wait ? <WaitReasons state={wait} compact className="flex-1" /> : childState ? (
+            <span className={cx('min-w-0 truncate', childState === 'failed' && 'text-err')}>
+              {childState === 'idle' ? 'Idle' : childState === 'done' ? 'Done' : childState === 'stopped' ? 'Stopped' : 'Failed'}
+            </span>
+          ) : <Swap id={unread && a && !isWorking(a) && !inBackground(a) ? 'done' : running ? (line?.id ?? 'running') : 'idle'}>
             {unread && a && !isWorking(a) && !inBackground(a) ? (
               <DoneLine s={s} />
             ) : running ? (
@@ -618,12 +632,12 @@ const RowBody = memo(function RowBody({
                 <span className="shrink-0">{timeAgo(s.updatedAt)}</span>
               </>
             )}
-          </Swap>
-          <span className="flex-1" />
+          </Swap>}
+          {!wait && <span className="flex-1" />}
           {!running && <DiffStat added={s.stats.linesAdded} removed={s.stats.linesRemoved} className="text-[11px] opacity-70" compact />}
         </span>
         {/* Between turns with runs or jobs left: how far the last of them is, in a bar of 2 px under the line. */}
-        {line?.bar !== undefined && !(unread && a && !isWorking(a) && !inBackground(a)) && (
+        {!wait && line?.bar !== undefined && !(unread && a && !isWorking(a) && !inBackground(a)) && (
           <span className="block h-[2px] overflow-hidden rounded-full bg-fg/10" aria-hidden>
             <span className="block h-full rounded-full bg-busy transition-[width] duration-500" style={{ width: `${Math.min(100, Math.max(2, line.bar))}%` }} />
           </span>

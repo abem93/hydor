@@ -1103,7 +1103,7 @@ Interaktive Claude-Code- und Codex-Sitzungen auf diesem Computer werden aufgelis
 
 Ein Agent kann Teile einer Aufgabe an Subagenten übergeben und bekommt deren Ergebnisse zurück. Es gibt zwei Arten, und die App zeigt dir, welche es ist.
 
-![Die Subagenten-Karte unter einem Durchgang: drei Hydor-Subagenten, zwei davon arbeiten und haben je eine Schaltfläche „Stoppen“, einer ist fertig](images/sessions-subagents.webp)
+![Drei Hydor-Subagenten: einer arbeitet, einer wartet auf eine Abhängigkeit und einer ist fertig](images/sessions-subagents.webp)
 
 ### Die zwei Arten
 
@@ -1117,10 +1117,10 @@ Ein Agent kann Teile einer Aufgabe an Subagenten übergeben und bekommt deren Er
 
 ### In der Seitenleiste und in der Unterhaltung
 
-In der Seitenleiste sind Subagenten unter ihrer übergeordneten Sitzung eingeklappt, solange sie arbeiten oder auf dich warten. Die Hydor-Subagenten und die des Programms selbst stehen zusammen in einer Zeile („3 Subagenten · 1 braucht dich“, „2 Subagenten“).
+In der Seitenleiste stehen Hydor-Subagenten eingeklappt unter ihrer übergeordneten Sitzung. Die Subagenten des Programms, die arbeiten oder dich brauchen, stehen in derselben Zeile.
 
 - Klicke auf die Zeile, um für jeden eine eigene Zeile zu sehen.
-- Ein Subagent, der fertig ist, verschwindet aus der Seitenleiste, es sei denn, du siehst ihn gerade an. Die Zeile bleibt geöffnet, solange du einen davon ansiehst.
+- Hydor-Subagenten bleiben nach Abschluss in der Liste. Ein fertiger Subagent des Programms bleibt sichtbar, während du ihn ansiehst. Die Zeile bleibt geöffnet, solange du einen davon ansiehst.
 - Die Mitglieder eines Schwarms erscheinen als „Schwarm-Mitglieder“, die einer Kampagne als „Kampagnen-Mitglieder“.
 
 In der Unterhaltung der übergeordneten Sitzung erscheinen die Subagenten, die ein Durchgang gestartet hat, gemeinsam als eine Karte unter diesem Durchgang: die Hydor-Subagenten in einer Karte, die des Programms selbst (von Claude Code oder Codex) in einer anderen.
@@ -1181,20 +1181,22 @@ Ein Hydor-Subagent ist eine eigene Sitzung, geht aber mit seinem Leiter, wenn du
 - Wenn du den Leiter archivierst, werden auch seine Subagenten-Sitzungen archiviert, in jeder Tiefe. Wenn du ihn aus dem Archiv holst, kommen die mit ihm archivierten zurück.
 - Wenn du ihn löschst, werden sie ebenfalls gelöscht, auch archivierte, nach einer Frage, die sagt, wie viele es sind.
 - Wenn du ihn in ein anderes Projekt verschiebst, werden sie ebenfalls in dieses Projekt verschoben.
-- Ein Subagent, der fertig ist und die Seitenleiste verlassen hat, wird trotzdem mit seinem Leiter archiviert.
 
 Siehe [Umbenennen, anheften, zurückstellen, abschließen, archivieren oder löschen](#rename-pin-snooze-settle-archive-or-delete).
 
 ### Das Arbeits-Tray
 
-Das Arbeits-Tray über dem Nachrichtenfeld trägt die Überschrift **Subagenten und Aufgaben**. Auf einen Blick zählt es, was dich braucht, was läuft, welche Jobs warten, was fehlgeschlagen ist und was fertig ist.
+Das Arbeits-Tray über dem Nachrichtenfeld heißt **Subagenten und Aufgaben**. Es zeigt, was dich braucht, was läuft oder wartet, was inaktiv ist und was fertig oder fehlgeschlagen ist.
 
-- Klappe es auf, um zuerst die Subagenten zu sehen, die dich brauchen, dann laufende Subagenten und Aufgaben, dann laufende und wartende Jobs, dann fehlgeschlagene Subagenten und Aufgaben.
+- Klappe es auf. Subagenten, die dich brauchen oder auf Abhängigkeiten warten, stehen vor laufender und abgeschlossener Arbeit. Eine ruhende Hydor-Sitzung zeigt **Inaktiv**, wenn kein Ergebnis erfasst ist und nichts mehr aussteht. **Fertig** bedeutet, dass ein Durchgang abgeschlossen ist und keine Abhängigkeiten ausstehen.
 - Tippe auf einen Subagenten, um seine Sitzung zu öffnen, oder auf eine Aufgabe oder einen Job, um ihre Ausgabe zu sehen.
+- Öffne einen verlinkten Grund, um die Sitzung zu sehen, die deine Antwort braucht, den laufenden Job oder die Sitzung, deren Antwort aussteht. Bei einer fehlenden Abhängigkeit ist kein Eintrag verfügbar. Bei einer veralteten Abhängigkeit fehlt ein brauchbares Ergebnis und es ist unklar, wie sie weitergehen kann, etwa wenn eine andere Sitzung ihren Durchgang ohne Antwort beendet hat. Eine zyklische Abhängigkeit führt zu einer bereits wartenden Sitzung in der Kette zurück.
 - Wo eine Zeile **Stoppen** anbietet, stoppt es diesen Subagenten oder diese Aufgabe. Beim Stoppen einer Aufgabe wird zuerst nachgefragt. Einen Job stoppst du über sein Menü. **Alle stoppen** stoppt den Durchgang, die Subagenten und die Hintergrundaufgaben.
 - Fertige und gestoppte Arbeit wird unter einer Zahl eingeklappt, solange andere Arbeit da ist. Bleibt nur fertige Arbeit übrig, zeigt das geöffnete Tray ihre Zeilen direkt.
 - Eine Sitzung, die in VS Code oder einem Terminal geöffnet ist, listet ihre Aufgaben im Tray auf, kann sie aber nicht stoppen.
 - Mitglieder von Schwärmen und Kampagnen werden auf ihrem Board angezeigt, nicht hier.
+
+Agenten können mit `session_dependencies` den Stand ihres Teams abrufen und melden, dass sie auf eine Hydor-Sitzung ihres Teams, ihren eigenen Job oder die Antwort auf eine gesendete Nachricht an eine andere Sitzung warten. Ein neuer Durchgang löscht die Meldung. Hydor verfolgt weiterhin die Einträge zu Subagenten, Jobs, Genehmigungen und Nachrichten.
 
 ### Wie viele gleichzeitig laufen
 
@@ -1348,7 +1350,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - „Welche Nachrichten warten in dieser Sitzung auf späteres Senden? Brich die vom Montag ab.“
 - „Was bedeutet der rotierende Ring am Stopp-Button?"
 - „Stoppe alles, was diese Sitzung gestartet hat: ihre Subagenten und ihre Hintergrundaufgaben."
-- „Was zählt die Arbeitsleiste **Subagenten und Aufgaben** über dem Nachrichtenfeld, und wie sind ihre Zeilen sortiert?"
+- „Welcher Subagent braucht dich, und welche warten auf eine andere Sitzung oder einen Job?“
 - „Welche dieser Subagenten hat Hydor gestartet, und welche Claude Code?"
 - „Öffne den Subagenten, der die Tests geschrieben hat."
 - „Sag der Sitzung Bescheid, dass die Eval-Skripte den Retriever verschoben haben, und lass es mich wissen, wenn sie stoppt oder ihr Limit erreicht."

@@ -419,7 +419,8 @@ On a Mac, the app puts the command on your PATH by itself.
   what a queued job is waiting for, and why a job failed. Open any job for its command and output. Agents can run one job
   after another, and the SLURM jobs they submit to a cluster are followed there too. On Linux, Hydor also detects servers
   left behind by a command when they listen only on this computer ([jobs](docs/guide/31-jobs.md)).
-  In a conversation, **Subagents and tasks** puts running and queued work ahead of finished work.
+  In a conversation, **Subagents and tasks** shows whether the lead and its subagents are working, done, idle, or waiting.
+  Follow a waiting reason to the session that needs an answer, the job, or the session whose reply is pending.
 - A paper radar and a check before you submit, experiments that wait for a free GPU, failed CI runs looked into,
   issues triaged, and large changes made by a team of agents ([researchers](docs/guide/25-researchers.md),
   [engineering](docs/guide/26-engineering.md)).

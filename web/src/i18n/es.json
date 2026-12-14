@@ -34838,5 +34838,20 @@
   "Invalid Matrix messages page": "Página de mensajes de Matrix no válida",
   "Limited Matrix timeline has no pagination token": "La cronología limitada de Matrix no tiene token de paginación",
   "Matrix pagination did not advance": "La paginación de Matrix no avanzó",
-  "The homeserver could not be checked: {0}": "No se pudo comprobar el servidor de inicio: {0}"
+  "The homeserver could not be checked: {0}": "No se pudo comprobar el servidor de inicio: {0}",
+  "Waiting on dependencies": "Esperando dependencias",
+  "{0} waiting on dependencies": "{0} esperando dependencias",
+  "{0} idle": "{0} en pausa",
+  "Dependency cycle": "Ciclo de dependencias",
+  "Missing dependency": "Dependencia ausente",
+  "Stale dependency": "Dependencia obsoleta",
+  "Failed dependency": "Dependencia fallida",
+  "Needs approval": "Necesita aprobación",
+  "Needs an answer": "Necesita una respuesta",
+  "Needs plan approval": "Necesita que apruebes el plan",
+  "Needs a form filled in": "Necesita que rellenes un formulario",
+  "Needs a spending decision": "Necesita una decisión sobre el gasto",
+  "Needs a memory decision": "Necesita una decisión sobre la memoria",
+  "Needs the queue resumed": "Necesita que reanudes la cola",
+  "Needs you in the other app": "Te necesita en la otra aplicación"
 }

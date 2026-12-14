@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { MAX_RUNNING_DEFAULT, MAX_RUNNING_LIMIT, SWARM_SIZE_DEFAULT, SWARM_SIZE_LIMIT, type ChildNote, type ChildSettings } from '../../shared/children.ts';
+import { dependencyStateWords } from '../../shared/session-dependencies.ts';
 import { researchOf } from '../../shared/research.ts';
 import { isSubscription, type Agent, type AgentModel, type SessionSummary } from '../../shared/types.ts';
 import { acpAgents, CONSOLE_ID, CUT_BY_RESTART } from '../agents/acp.ts';
@@ -553,6 +554,7 @@ export function commandSubagent(d: Pick<Deps, 'db' | 'sessions'>, token: unknown
 }
 
 function statusOf(s: SessionSummary | null): string {
+  if (s?.workState) return dependencyStateWords(s.workState);
   if (!s) return 'removed';
   const st = s.live?.status;
   if (st === 'working' || st === 'starting') return 'working';
@@ -573,7 +575,7 @@ const ago = (ts?: number) => {
 const LIST: RunTool = {
   name: 'child_sessions',
   description:
-    'Your Hydor subagents: what each is doing, its agent and model, when it last did something, what it has spent, and the start of its latest reply. With key, the whole latest reply of that Hydor subagent.',
+    'Your Hydor subagents: what each is doing or waiting on, including dependency issues, its agent and model, when it last did something, what it has spent, and the start of its latest reply. With key, the whole latest reply of that Hydor subagent.',
   inputSchema: { type: 'object', properties: { key: { type: 'string', description: 'One Hydor subagent’s key: its whole latest reply.' } } },
   annotations: { readOnlyHint: true },
   async run(a, ctx) {
@@ -632,7 +634,7 @@ const MESSAGE: RunTool = {
  * parent knows it is not finished. `goneOn`: it is at its next turn already (a message that waited for this one went
  * out as it ended), so the parent knows a reply to that comes too.
  */
-export function resultMessage(o: { key: string; title: string; label: string; link: string; turn: Turn; error?: string; stopped?: string; summary?: string; after?: LimitAfter; still?: string; goneOn?: boolean }, now = Date.now()): string {
+export function resultMessage(o: { key: string; title: string; label: string; link: string; turn: Turn; error?: string; stopped?: string; summary?: string; after?: LimitAfter; still?: string; waitingOn?: string; goneOn?: boolean }, now = Date.now()): string {
   const who = `Hydor subagent "${o.title}" (${o.key}, ${o.label})`;
   if (o.after) {
     const account = o.after.goes === 'account' ? o.after : null;
@@ -647,11 +649,13 @@ export function resultMessage(o: { key: string; title: string; label: string; li
       : o.error
         ? `[The ${who} stopped with an error: ${firstLine(o.error, 300)}]`
         : `[Reply from the ${who}]`;
-  const more = o.still
-    ? `\n(It is still working: ${o.still}; it goes on afterwards, and its next reply comes to you too.)`
-    : o.goneOn
-      ? '\n(It is at work again, on the next message it was sent; its reply to that comes to you too.)'
-      : '';
+  const more = o.waitingOn
+    ? `\n(Its turn ended and it is ${o.waitingOn}. session_dependencies shows how the team stands.)`
+    : o.still
+      ? `\n(It is still working: ${o.still}; it goes on afterwards, and its next reply comes to you too.)`
+      : o.goneOn
+        ? '\n(It is at work again, on the next message it was sent; its reply to that comes to you too.)'
+        : '';
   if (!reply) return `${head}${more}\n(It wrote no reply. child_sessions shows how it stands; the user can open it at ${o.link}.)`;
   if (o.summary) return `${head}${more}\nIts reply is long (${reply.length.toLocaleString('en-US')} characters), so here is a summary. child_sessions with key "${o.key}" gives the whole of it; the user can open it at ${o.link}.\n\n${o.summary.trim()}`;
   return `${head}${more}\n\n${reply}`;
@@ -853,7 +857,9 @@ async function reportNow(d: Deps, t: Pick<TurnInfo, 'key' | 'startedAt' | 'exter
   // its news is held for its parent (stopped, its goal paused or at its limit since the turn began: R3): a new child
   // would start, unmarked, and spend after the stop; the reply goes as it is, held.
   // S3: and looked at again once its check returns (a judge may take 45 s): a stop meanwhile starts nothing either.
-  const up = after || extra.reported === prompt || holdsNewsFor(d.db, parent, t.startedAt) ? null : await stepUpCheck(d, t.key, turn, t.startedAt);
+  const state = !goneOn && turn.status === 'completed' ? d.sessions.summary(t.key)?.workState : undefined;
+  const waitingOn = state?.kind === 'waiting-dependency' ? dependencyStateWords(state) : undefined;
+  const up = after || waitingOn || extra.reported === prompt || holdsNewsFor(d.db, parent, t.startedAt) ? null : await stepUpCheck(d, t.key, turn, t.startedAt);
   if (up && !holdsNewsFor(d.db, parent, t.startedAt)) {
     try {
       sent(await tellParent(d, parent, t.startedAt, await stepUpChild(d, parent, t.key, up.next, up.why)));
@@ -878,6 +884,7 @@ async function reportNow(d: Deps, t: Pick<TurnInfo, 'key' | 'startedAt' | 'exter
     summary: await summary,
     after: after ?? undefined,
     still: (s && stillRunning(s)) || undefined,
+    waitingOn,
     goneOn,
   });
   sent(await tellParent(d, parent, t.startedAt, msg));

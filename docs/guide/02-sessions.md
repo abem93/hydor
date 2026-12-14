@@ -1103,7 +1103,7 @@ Interactive Claude Code and Codex sessions on this computer are listed, includin
 
 An agent can hand parts of a job to subagents and get their results back. There are two kinds, and the app says which.
 
-![The subagents card under a turn: three Hydor subagents, two working with a Stop button each and one finished](images/sessions-subagents.webp)
+![Three Hydor subagents: one working, one waiting on a dependency and one finished](images/sessions-subagents.webp)
 
 ### The two kinds
 
@@ -1117,10 +1117,10 @@ An agent can hand parts of a job to subagents and get their results back. There 
 
 ### In the sidebar and in the conversation
 
-In the sidebar, subagents sit folded under their parent while they are at work or waiting for you, the Hydor ones and the program's own together, in one line ("3 subagents · 1 needs you", "2 subagents").
+In the sidebar, Hydor subagents sit folded under their lead. The program's own subagents that are at work or need you share the same line.
 
 - Click the line to see a row for each.
-- One that has finished leaves the sidebar, unless you are looking at it, and the line stays open while you look at one of them.
+- Hydor subagents stay listed after they finish. A program's own finished subagent stays while you have it open. The line stays open while you look at any of them.
 - A swarm's members show as "swarm members", a campaign's as "campaign members".
 
 In the parent's conversation, the subagents one turn started show together as one card under that turn: the Hydor subagents in one card, the program's own (Claude Code's or Codex's) in another.
@@ -1181,20 +1181,22 @@ A Hydor subagent is a session of its own, but it goes with its lead when you arc
 - Archiving the lead archives its subagent sessions too, at any depth, and unarchiving it brings back the ones archived with it.
 - Deleting it deletes them, archived ones included, after a question that says how many.
 - Moving it to another project moves them to that project too.
-- A subagent that has finished and left the sidebar is archived with its lead all the same.
 
 See [Rename, pin, snooze, settle, archive or delete](#rename-pin-snooze-settle-archive-or-delete).
 
 ### The work tray
 
-The work tray above the message box is headed **Subagents and tasks**. At a glance, it counts what needs you, what is running, jobs waiting, failed work, and finished work.
+The work tray above the message box is headed **Subagents and tasks**. It shows what needs you, what is running or waiting, what is idle, and what finished or failed.
 
-- Expand it to see subagents needing you first, then running subagents and tasks, then running and queued jobs, then failed subagents and tasks.
+- Expand it to see subagents that need you or are waiting on dependencies before running and finished work. A quiet Hydor session shows **Idle** if Hydor has no recorded result and nothing is waiting. **Done** means its turn finished and no dependencies remain.
 - Tap a subagent to open its session, or tap a task or job to see its output.
+- Open a linked reason to see the session that needs your answer, the job that is still running, or the session whose reply is needed. A missing dependency has no available record. A stale dependency has no usable result and no known way to progress, for example when a peer's turn ended without a reply. A dependency cycle means that the wait leads back to a session already waiting in the chain.
 - Where a row offers **Stop**, it stops that subagent or task. Stopping a task asks first. Use a job’s menu to stop it. **Stop all** stops the turn, subagents and background tasks.
 - Done and stopped work folds under a count while other work is present. If only finished work remains, opening the tray shows its rows directly.
 - A session open in VS Code or a terminal lists its tasks in the tray but cannot stop them.
 - Swarm and campaign members are shown on their board, not here.
+
+Agents can use `session_dependencies` to see their team's state and to report that they are waiting on a Hydor family session, their own job, or a reply to a peer message they sent. A new turn clears the reported wait. Hydor keeps following the child, job, approval and message records.
 
 ### How many run at once
 
@@ -1348,7 +1350,7 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 - "Which messages are waiting to be sent later in this session? Cancel the Monday one."
 - "What does the rotating ring on Stop mean?"
 - "Stop everything this session started: its subagents and its background tasks."
-- "What does the **Subagents and tasks** work tray above the message box count, and how are its rows ordered?"
+- "Which subagent needs me, and which ones are waiting for another session or job?"
 - "Which of these subagents did Hydor start, and which did Claude Code?"
 - "Open the subagent that wrote the tests."
 - "Tell the session about the retriever that the eval scripts moved, and let me know if it stops or hits its limit."

@@ -5,6 +5,7 @@ import type { MakeExtra } from './content-asks.ts';
 import type { GoalSettings } from './goals.ts';
 import type { NotifySetting } from './notify-level.ts';
 import type { ResearchSettings } from './research.ts';
+import type { DependencyRef } from './session-dependencies.ts';
 import type { WebKindPick } from './webapps.ts';
 
 /** Settings a session keeps beyond its agent's own. Each capability reads and writes its own fields. */
@@ -17,6 +18,9 @@ export interface SessionExtra {
   capUsd?: number;
   /** The session that started this one, for a child session. */
   parent?: string;
+  /** Work this session explicitly needs before continuing. */
+  dependencyWait?: DependencyRef[];
+  dependencyWaitAt?: number;
   /** Started by `hydor run` (or `hydor`) run inside its parent's session: the command prints its first reply, which is not sent to the parent again. */
   command?: boolean;
   /** Swarm: this session leads a team of agents that attack its task from different angles (true), or a campaign that makes one big change part by part ("campaign"). */

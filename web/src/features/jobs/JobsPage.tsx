@@ -1,5 +1,5 @@
 // Search and filter background work by status, project and kind. The timeline plots running and queued jobs.
-import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ChartGantt, ChevronDown, ChevronRight, Hourglass, List, SlidersHorizontal, Trash2 } from 'lucide-react';
 import { useSearch } from 'wouter';
 import type { JobEntry, JobsList } from '@shared/jobs';
@@ -149,6 +149,7 @@ export function JobsPage() {
   const timeline = view === 'timeline';
   const params = new URLSearchParams(useSearch());
   const tag = params.get('tag') || undefined;
+  const linkedJob = params.get('job');
   const untagged = !tag && params.get('untagged') === '1';
   const project = params.get('project') || undefined;
   const scroller = useRef<HTMLDivElement>(null);
@@ -162,7 +163,7 @@ export function JobsPage() {
   const narrowed = filtering(filter);
   const failedOnly = !timeline && scope === 'failed';
   const showHistory = timeline || scope === 'finished' || scope === 'all' || failedOnly;
-  const expandedRequested = narrowed || showHistory;
+  const expandedRequested = narrowed || showHistory || !!linkedJob;
   useJobsLive(expandedRequested);
   const { list, error, expanded } = useJobs();
   const now = useNow();
@@ -171,6 +172,13 @@ export function JobsPage() {
   const tags = useMemo(() => (list ? tagChips(projects ? filterList(list, { projects }) : list) : null), [list, projects]);
   const byProject = useMemo(() => (list ? projectCounts(list) : null), [list]);
   const { actions, byId, overlays, confirm } = useJobActions(list, now);
+  const openedLink = useRef<string | null>(null);
+  useEffect(() => {
+    if (!linkedJob) openedLink.current = null;
+    if (!linkedJob || openedLink.current === linkedJob || !byId.has(linkedJob)) return;
+    openedLink.current = linkedJob;
+    actions.onShow(linkedJob);
+  }, [linkedJob, byId, actions]);
   const groups = useMemo(() => {
     if (!shown) return [];
     const active = !timeline && (scope === 'active' || scope === 'all');

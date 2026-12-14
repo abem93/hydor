@@ -27,6 +27,7 @@ import { PrBadge, PullRequestDialog } from './PullRequest';
 import { SessionMenu } from './SessionMenu';
 import { useConvZoomInput, ZoomPill } from './ZoomControls';
 import { useConvZoom } from '../../lib/convZoom';
+import { waitLabel } from '../children/WaitReasons';
 import { ProgramDock, ProgramStop } from '../children/program';
 import { FindBar, showSeq } from './FindBar';
 import { FeatureDock, FeatureTop, sessionPaneOf, useSessionSide, type SessionPane } from '../registry';
@@ -66,8 +67,9 @@ function endedText(end: SessionEnd | null | undefined, program?: boolean): { lab
 
 function StatusPill({ s, end }: { s: SessionSummary; end: SessionEnd | null | undefined }) {
   const a = activityOf(s);
-  // Not running, and its timeline not read yet: no word rather than one that changes a moment later.
-  if (!a && end === undefined) return null;
+  const wait = s.workState && (s.workState.kind === 'waiting-dependency' || (s.workState.kind === 'waiting-person' && !a)) ? waitLabel(s.workState) : null;
+  // Until the timeline is read, a persisted wait is the only status of a session without activity.
+  if (!a && !wait && end === undefined) return null;
   const ended = endedText(end, !!s.subagentOf);
   let label = ended.label;
   let tone = end?.ended === 'done' ? 'text-fg-2' : end?.ended === 'failed' ? 'text-err' : 'text-fg-3';
@@ -80,9 +82,10 @@ function StatusPill({ s, end }: { s: SessionSummary; end: SessionEnd | null | un
     else if (inBackground(a)) [label, tone, dot] = [backgroundLine(a), 'text-busy', 'bg-busy'];
     else [label, tone, dot] = a.kind === 'external' ? [`Open${where}`, 'text-fg-2', 'bg-fg-3'] : ['Ready', 'text-ok', 'bg-ok'];
   }
+  if (wait && a?.status !== 'stopping') [label, tone, dot] = [wait, 'text-warn', 'bg-warn'];
   return (
-    <span title={a ? activityLabel(a) : ended.hint} className={cx('inline-flex h-5.5 max-w-[60%] min-w-0 shrink-0 items-center gap-1.5 rounded-full bg-bg-2 px-2 text-[12px] font-medium', tone)}>
-      {!a && end?.ended === 'done' ? <Check size={12} strokeWidth={2.6} className="shrink-0 text-ok" /> : <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', dot, isWorking(a) && 'breathe')} />}
+    <span title={wait ?? (a ? activityLabel(a) : ended.hint)} className={cx('inline-flex h-5.5 max-w-[60%] min-w-0 shrink-0 items-center gap-1.5 rounded-full bg-bg-2 px-2 text-[12px] font-medium', tone)}>
+      {!wait && !a && end?.ended === 'done' ? <Check size={12} strokeWidth={2.6} className="shrink-0 text-ok" /> : <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', dot, !wait && isWorking(a) && 'breathe')} />}
       <span className="truncate">{label}</span>
     </span>
   );
