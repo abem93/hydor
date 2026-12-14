@@ -36655,5 +36655,10 @@
   "Approve the script automatically": "Αυτόματη έγκριση σεναρίου",
   "With yes, nothing waits for you: the script is made and its audio is made at once, sent to the audio provider and billed by it, without you reading the script first. Needs “Make the audio too”": "Αν ενεργοποιήσετε αυτή την επιλογή, το σενάριο γράφεται, στέλνεται στον πάροχο ήχου και μετατρέπεται αμέσως σε ήχο, χωρίς να το διαβάσετε πρώτα. Ο πάροχος χρεώνει τη δημιουργία του ήχου. Απαιτείται η επιλογή «Δημιουργία και του ήχου».",
   "Ask for approval, unless it is automatic": "Αίτημα έγκρισης όταν δεν δίνεται αυτόματα",
-  "Conversation script": "Σενάριο της συζήτησης"
+  "Conversation script": "Σενάριο της συζήτησης",
+  "Audio generation was interrupted and may have been billed. It was not repeated.": "Η δημιουργία ήχου διακόπηκε και ενδέχεται να χρεώθηκε. Δεν επαναλήφθηκε.",
+  "The instructions and sources exceed 28,000 characters. Shorten the input for this step, which cannot read files.": "Οι οδηγίες και οι πηγές ξεπερνούν τους 28.000 χαρακτήρες. Συντομεύστε το κείμενο για αυτό το βήμα, που δεν μπορεί να διαβάσει αρχεία.",
+  "The review is too long to show in full. Shorten it before asking for approval.": "Το κείμενο είναι πολύ μεγάλο για να εμφανιστεί ολόκληρο. Συντομεύστε το πριν ζητήσετε έγκριση.",
+  "Prepare the sources": "Προετοιμασία των πηγών",
+  "Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.": "Να σταλούν οι παρακάτω λέξεις, φωνές και οδηγίες εκφοράς στο Gemini TTS μέσω OpenRouter; Ο πάροχος ενδέχεται να χρεώσει τη δημιουργία ήχου. Επιλέξτε «Όχι» για να κρατήσετε μόνο το σενάριο."
 }

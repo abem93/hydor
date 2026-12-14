@@ -34829,5 +34829,10 @@
   "Approve the script automatically": "台本を自動承認",
   "With yes, nothing waits for you: the script is made and its audio is made at once, sent to the audio provider and billed by it, without you reading the script first. Needs “Make the audio too”": "オンにすると、台本の作成後、確認を待たずに音声サービスへ台本が送られ、すぐに音声が生成されます。音声サービスから生成料金が請求されます。「音声も生成」をオンにする必要があります。",
   "Ask for approval, unless it is automatic": "自動承認がオフなら承認を求める",
-  "Conversation script": "会話の台本"
+  "Conversation script": "会話の台本",
+  "Audio generation was interrupted and may have been billed. It was not repeated.": "音声の生成が中断され、課金された可能性があります。再試行はしていません。",
+  "The instructions and sources exceed 28,000 characters. Shorten the input for this step, which cannot read files.": "指示とソースが28,000文字を超えています。ファイルを読み取れないこのステップの入力を短くしてください。",
+  "The review is too long to show in full. Shorten it before asking for approval.": "レビューが長すぎて全体を表示できません。承認を求める前に短くしてください。",
+  "Prepare the sources": "ソースを準備",
+  "Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.": "以下の文章、音声、読み上げ指示を OpenRouter 経由で Gemini TTS に送信しますか？音声の生成には料金がかかる場合があります。「いいえ」を選ぶと台本のみを保存します。"
 }

@@ -285,7 +285,8 @@ export async function callTool(tool: RunTool, args: Record<string, unknown>, ctx
     }
     failure = failed ? readFailure(out, thrown) : { text, kind: 'botwall' };
     if (host && failure.waitMs && (failure.status === 429 || failure.status === 503)) holdHost(host, failure.waitMs);
-    const wait = retryWait(failure, { tries, waited, safe, random: o.random });
+    // A later batch can fail after earlier audio has already been billed.
+    const wait = tool.name === 'voice_dialogue' ? null : retryWait(failure, { tries, waited, safe, random: o.random });
     if (wait === null) {
       // A page that keeps programs out: once in the browser.
       if (o.browser !== false && tool.name === 'read_page' && (failure.kind === 'botwall' || failure.status === 401 || failure.status === 403 || failure.status === 429)) {

@@ -35454,5 +35454,10 @@
   "Approve the script automatically": "Skript automatisch annehmen",
   "With yes, nothing waits for you: the script is made and its audio is made at once, sent to the audio provider and billed by it, without you reading the script first. Needs “Make the audio too”": "Bei Ja wartet nichts auf dich: Das Skript wird erstellt und sofort als Audio erzeugt. Dabei wird es an den Audio-Anbieter geschickt und von ihm abgerechnet, ohne dass du das Skript vorher liest. Braucht „Audio auch erzeugen“",
   "Ask for approval, unless it is automatic": "Freigabe einholen, außer sie ist automatisch",
-  "Conversation script": "Gesprächsskript"
+  "Conversation script": "Gesprächsskript",
+  "Audio generation was interrupted and may have been billed. It was not repeated.": "Die Audiogenerierung wurde unterbrochen und möglicherweise berechnet. Sie wurde nicht wiederholt.",
+  "The instructions and sources exceed 28,000 characters. Shorten the input for this step, which cannot read files.": "Anweisungen und Quellen überschreiten 28.000 Zeichen. Kürze die Eingabe für diesen Schritt, der keine Dateien lesen kann.",
+  "The review is too long to show in full. Shorten it before asking for approval.": "Die Prüfung ist zu lang, um sie vollständig anzuzeigen. Kürze sie, bevor du um Zustimmung bittest.",
+  "Prepare the sources": "Quellen vorbereiten",
+  "Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.": "Sollen die folgenden Wörter, Stimmen und Sprechhinweise über OpenRouter an Gemini TTS gesendet werden? Der Anbieter kann die Audiogenerierung berechnen. Wähle „Nein“, um nur das Skript zu behalten."
 }

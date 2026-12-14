@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MCP stdio server with one read-only tool: the text of a project's podcast/ folder."""
+"""MCP stdio server for preparing podcast sources and reviewed dialogue."""
 
 import json
 import os
@@ -22,6 +22,27 @@ TOOLS = [{
     },
     'annotations': {'readOnlyHint': True, 'openWorldHint': False},
 }]
+
+TOOLS.extend([
+    {
+        'name': 'prepare_sources',
+        'description': 'Prepare bounded, named excerpts from the podcast folder or supplied knowledge passages.',
+        'inputSchema': {'type': 'object', 'properties': {
+            'project_folder': {'type': 'string', 'description': 'Absolute project folder path.'},
+            'passages': {'type': 'array', 'items': {'type': 'object', 'properties': {'file': {'type': 'string'}, 'text': {'type': 'string'}}, 'required': ['file', 'text']}},
+        }},
+        'annotations': {'readOnlyHint': True, 'openWorldHint': False},
+    },
+    {
+        'name': 'prepare_script',
+        'description': 'Prepare the reviewed dialogue and voice turns for a two-speaker podcast.',
+        'inputSchema': {'type': 'object', 'properties': {
+            'lines': {'type': 'array', 'items': {'type': 'object', 'properties': {'speaker': {'type': 'string'}, 'text': {'type': 'string'}, 'manner': {'type': 'string'}, 'source': {'type': 'string'}}, 'required': ['speaker', 'text']}},
+            'voice_a': {'type': 'string'}, 'voice_b': {'type': 'string'},
+        }, 'required': ['lines', 'voice_a', 'voice_b']},
+        'annotations': {'readOnlyHint': True, 'openWorldHint': False},
+    },
+])
 
 
 class Text(HTMLParser):
@@ -62,6 +83,11 @@ def html_text(source):
     return page.text()
 
 
+def text_units(value):
+    """Count UTF-16 code units so limits also hold when the result reaches JavaScript."""
+    return len(value.encode('utf-16-le', errors='surrogatepass')) // 2
+
+
 def read_sources(project_folder):
     if not isinstance(project_folder, str) or not os.path.isabs(project_folder):
         raise ValueError('project_folder must be an absolute path')
@@ -97,6 +123,68 @@ def read_sources(project_folder):
     return {'sources': found}
 
 
+def prepare_sources(project_folder=None, passages=None):
+    if (project_folder is None) == (passages is None):
+        raise ValueError('Give either project_folder or passages.')
+    if project_folder is not None:
+        passages = read_sources(project_folder)['sources']
+    if not isinstance(passages, list):
+        raise ValueError('passages must be a list.')
+    entries = [(p['file'], p['text'].strip()) for p in passages
+               if isinstance(p, dict) and isinstance(p.get('file'), str) and p['file'].strip()
+               and isinstance(p.get('text'), str) and p['text'].strip()]
+    if not entries:
+        raise ValueError('No usable source text was found for this podcast.')
+    available = 13999 - sum(text_units(name) + 1 for name, _ in entries) - 2 * (len(entries) - 1)
+    if available < len(entries):
+        raise ValueError('The source filenames are too long to prepare excerpts.')
+    share = available // len(entries)
+    def excerpt(value):
+        return value.encode('utf-16-le', errors='surrogatepass')[:share * 2].decode('utf-16-le', errors='ignore')
+    return {'text': '\n\n'.join(name + '\n' + excerpt(text) for name, text in entries)}
+
+
+def prepare_script(lines, voice_a, voice_b):
+    if not isinstance(lines, list) or not 1 <= len(lines) <= 200:
+        raise ValueError('Give between 1 and 200 script lines.')
+    if not isinstance(voice_a, str) or not voice_a.split() or not isinstance(voice_b, str) or not voice_b.split():
+        raise ValueError('Give a voice for each speaker.')
+    voices = [voice_a.split()[0], voice_b.split()[0]]
+    speakers, turns, dialogue, review, total = [], [], [], [], 0
+    for line in lines:
+        if not isinstance(line, dict):
+            raise ValueError('Each script line must be a record.')
+        if any(not isinstance(line.get(k), str) or not line[k].strip() for k in ('speaker', 'text')):
+            raise ValueError('Each script line needs a speaker and text.')
+        if any(k in line and not isinstance(line[k], str) for k in ('manner', 'source')):
+            raise ValueError('Manner and source must be text.')
+        speaker, text = line['speaker'].strip(), line['text'].strip()
+        manner, source = line.get('manner', '').strip(), line.get('source', '').strip()
+        total += text_units(text) + text_units(manner)
+        if total > 40000:
+            raise ValueError('The script text and manner must be at most 40000 characters.')
+        if speaker not in speakers:
+            speakers.append(speaker)
+        if len(speakers) > 2:
+            raise ValueError('The script must have exactly two speakers.')
+        voice = voices[speakers.index(speaker)]
+        turn = {'text': text, 'voice': voice}
+        if manner:
+            turn['instructions'] = manner
+        turns.append(turn)
+        dialogue.append(speaker + ': ' + text)
+        review.append('Speaker: ' + speaker + '\nVoice: ' + voice + '\nInstructions: ' + manner + '\nSource: ' + source + '\nText: ' + text)
+    if len(speakers) != 2:
+        raise ValueError('The script must have exactly two speakers.')
+    # The review page renders Markdown and folds long code blocks. Escape syntax so all the
+    # words stay visible as ordinary wrapping text, even in a quotation containing markup.
+    # Backslash-escaped square brackets are math delimiters in Hydor, so use character references.
+    review_text = re.sub(r'[\\`*_{}\[\]<>~|$&!#+=\-]', lambda m: f'&#{ord(m[0])};', '\n\n'.join(review))
+    if text_units(review_text) > 80000:
+        raise ValueError('The script review must be at most 80000 characters.')
+    return {'turns': turns, 'dialogue': dialogue, 'review': review_text}
+
+
 def answer(method, params):
     if method == 'initialize':
         return {'protocolVersion': params.get('protocolVersion', '2025-06-18'), 'capabilities': {'tools': {}}, 'serverInfo': {'name': 'podcast-studio', 'version': '1.0.0'}}
@@ -106,9 +194,17 @@ def answer(method, params):
         return {'tools': TOOLS}
     if method == 'tools/call':
         try:
-            if params.get('name') != 'read_sources':
+            args = params.get('arguments') or {}
+            if not isinstance(args, dict):
+                raise ValueError('arguments must be a record')
+            if params.get('name') == 'read_sources':
+                result = read_sources(args.get('project_folder'))
+            elif params.get('name') == 'prepare_sources':
+                result = prepare_sources(args.get('project_folder'), args.get('passages'))
+            elif params.get('name') == 'prepare_script':
+                result = prepare_script(args.get('lines'), args.get('voice_a'), args.get('voice_b'))
+            else:
                 raise ValueError('unknown tool')
-            result = read_sources((params.get('arguments') or {}).get('project_folder'))
             return {'content': [{'type': 'text', 'text': json.dumps(result, ensure_ascii=False)}], 'structuredContent': result}
         except (OSError, ValueError) as error:
             return {'content': [{'type': 'text', 'text': str(error) if isinstance(error, ValueError) else 'the sources could not be read'}], 'isError': True}

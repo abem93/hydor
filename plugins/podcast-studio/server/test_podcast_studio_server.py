@@ -75,5 +75,71 @@ class Protocol(unittest.TestCase):
         self.assertIn('-32601', out[3])
 
 
+class PrepareSources(unittest.TestCase):
+    def test_passages_are_bounded_and_preserve_names(self):
+        result = s.prepare_sources(passages=[{'file': 'one.md', 'text': 'a' * 30000}, {'file': 'dir/two.pdf', 'text': 'b' * 30000}, {'file': 'small.txt', 'text': 'short'}])['text']
+        self.assertLess(len(result), 14000)
+        self.assertIn('one.md', result)
+        self.assertIn('dir/two.pdf', result)
+        self.assertIn('small.txt\nshort', result)
+        self.assertGreater(result.count('a'), 1000)
+        self.assertGreater(result.count('b'), 1000)
+        emoji = s.prepare_sources(passages=[{'file': 'sky.txt', 'text': '🌌' * 20000}])['text']
+        self.assertLess(s.text_units(emoji), 14000)
+
+    def test_reads_folder_and_rejects_empty(self):
+        with tempfile.TemporaryDirectory() as d:
+            make(d, {'a.txt': 'hello'})
+            self.assertEqual(s.prepare_sources(project_folder=d)['text'], 'a.txt\nhello')
+        for passages in ([], [{'file': 'empty', 'text': '   '}], [{'file': '', 'text': 'x'}]):
+            with self.assertRaisesRegex(ValueError, 'usable'):
+                s.prepare_sources(passages=passages)
+        with self.assertRaises(ValueError):
+            s.prepare_sources(passages=[], project_folder='/tmp')
+
+
+class PrepareScript(unittest.TestCase):
+    def test_speakers_are_mapped_by_first_appearance(self):
+        lines = [{'speaker': ' Ada ', 'text': ' One ', 'manner': ' calm ', 'source': ' a.md '},
+                 {'speaker': 'Ben', 'text': 'Two'}, {'speaker': 'Ada', 'text': 'Three', 'manner': 'bright'}]
+        result = s.prepare_script(lines, 'Kore – female, firm', 'Puck – male, upbeat')
+        self.assertEqual(result['turns'], [{'text': 'One', 'voice': 'Kore', 'instructions': 'calm'}, {'text': 'Two', 'voice': 'Puck'}, {'text': 'Three', 'voice': 'Kore', 'instructions': 'bright'}])
+        self.assertEqual(result['dialogue'], ['Ada: One', 'Ben: Two', 'Ada: Three'])
+        self.assertIn('Ada', result['review'])
+        self.assertIn('Kore', result['review'])
+        self.assertIn('calm', result['review'])
+        self.assertIn('a.md', result['review'])
+        self.assertIn('Three', result['review'])
+
+    def test_review_quotes_markup_without_changing_the_audio(self):
+        text = 'Pay attention.\n~~~~\n[unspoken?](hidden) <b>word</b>'
+        result = s.prepare_script([{'speaker': 'A', 'text': text}, {'speaker': 'B', 'text': 'Done.'}], 'Kore', 'Puck')
+        self.assertEqual(result['turns'][0]['text'], text)
+        from html import unescape
+        self.assertNotIn('~~~~', result['review'])
+        self.assertNotIn('[unspoken?]', result['review'])
+        self.assertIn(text, unescape(result['review']))
+
+    def test_rejects_bad_or_large_scripts(self):
+        good = [{'speaker': 'A', 'text': 'x'}, {'speaker': 'B', 'text': 'y'}]
+        for lines in ([], [good[0]], good + [{'speaker': 'C', 'text': 'z'}], good + [{'speaker': ' ', 'text': 'x'}], good + [{'speaker': 'A', 'text': ' '}], good * 101, [{'speaker': 'A', 'text': 'x' * 40000}, good[1]], good + [{'speaker': 'A', 'text': 'x', 'manner': 5}]):
+            with self.assertRaises(ValueError):
+                s.prepare_script(lines, 'Kore – female', 'Puck – male')
+        with self.assertRaises(ValueError):
+            s.prepare_script(good, '', 'Puck')
+        with self.assertRaises(ValueError):
+            s.prepare_script(good + [{'speaker': 'A', 'text': 'x', 'source': 'r' * 80001}], 'Kore', 'Puck')
+        long = [{'speaker': 'A' if i % 2 == 0 else 'B', 'text': 'x' * 199} for i in range(200)]
+        self.assertEqual(len(s.prepare_script(long, 'Kore', 'Puck')['turns']), 200)
+
+    def test_tools_return_structured_data_and_errors(self):
+        result = s.answer('tools/call', {'name': 'prepare_sources', 'arguments': {'passages': [{'file': 'x', 'text': 'text'}]}})
+        self.assertEqual(result['structuredContent'], {'text': 'x\ntext'})
+        result = s.answer('tools/call', {'name': 'prepare_script', 'arguments': {'lines': [], 'voice_a': 'Kore', 'voice_b': 'Puck'}})
+        self.assertTrue(result['isError'])
+        result = s.answer('tools/call', {'name': 'prepare_script', 'arguments': {'lines': [{'speaker': 'A', 'text': 'one'}, {'speaker': 'B', 'text': 'two'}], 'voice_a': 'Kore – female', 'voice_b': 'Puck – male'}})
+        self.assertEqual([t['voice'] for t in result['structuredContent']['turns']], ['Kore', 'Puck'])
+
+
 if __name__ == '__main__':
     unittest.main()

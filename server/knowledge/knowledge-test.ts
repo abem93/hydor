@@ -210,6 +210,14 @@ test('spaces: a space’s own base is searched by its sessions alone, the shared
   assert.match(await search('claude:thesis-child', 'dairy farmers cohort'), /notes\.md, Notes · Papers/);
   assert.match(await search(inThesis, 'sick leave doctor'), /leave\.md, Leave policy › Sick leave · Handbook/);
   assert.match(await search('claude:k', 'dairy farmers cohort'), /^Nothing in the knowledge bases matches/);
+  // A step that asks for the selected project alone must never inherit shared or member bases.
+  const passages = async (project: string, query: string) => JSON.parse(String(await tool('knowledge_search').run({ query, mode: 'words', projectOnly: true }, { ...ctx, key: inThesis, step: true, project }))).passages;
+  assert.deepEqual(await passages(thesis.id, 'sick leave doctor'), []);
+  assert.match((await passages(thesis.id, 'dairy farmers'))[0].file, /notes\.md/);
+  const overview = await passages(thesis.id, '');
+  assert.equal(overview.length, 1);
+  assert.match(overview[0].text, /412 dairy farmers/);
+  assert.deepEqual(await passages('', ''), []);
   // What agents are told: in the space, whose each base is; elsewhere, the shared ones alone.
   assert.match(knowledgeInstructions(db, thesis.id) ?? '', /Handbook \(3 documents, shared\), Papers \(1 document, this project’s own\)\./);
   assert.doesNotMatch(knowledgeInstructions(db) ?? '', /Papers/);
@@ -229,6 +237,8 @@ test('spaces: a space’s own base is searched by its sessions alone, the shared
   setSessionExtra(db, 'claude:group1', { space: group.id });
   assert.match(await search('claude:group1', 'dairy farmers cohort'), /notes\.md, Notes · Papers/);
   assert.match(knowledgeInstructions(db, group.id) ?? '', /Papers \(1 document, from the Thesis project\)/);
+  assert.deepEqual(await passages(group.id, 'dairy farmers'), []);
+  assert.deepEqual(await passages(group.id, ''), []);
   deleteSpace(db, group.id);
   // Deleting the space keeps its base, shared now.
   deleteSpace(db, thesis.id);

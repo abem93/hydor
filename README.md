@@ -39,7 +39,7 @@
 </p>
 
 <p align="center">
-  <b>232</b> answer UIs · <b>45</b> ready-made apps · <b>70+</b> skills · <b>8</b> languages · <b>zero</b> telemetry
+  <b>232</b> answer UIs · <b>46</b> ready-made apps · <b>70+</b> skills · <b>8</b> languages · <b>zero</b> telemetry
 </p>
 
 ## Why Hydor
@@ -63,7 +63,7 @@ Six reasons to move your work here:
    model. Read, edit or undo any note, bring in what ChatGPT and Claude already know about you, and keep your chats
    with them where your agents can search them. You can give an outside agent
    [read-only access to one project’s memory](docs/guide/20-devices.md#connect-other-agents-to-this-app).
-4. **[Answers you can use.](docs/guide/10-apps.md)** Charts, maps, tables and UIs instead of walls of text, 45
+4. **[Answers you can use.](docs/guide/10-apps.md)** Charts, maps, tables and UIs instead of walls of text, 46
    ready-made apps, and apps of your own that an agent builds from a description. Documents, slides and spreadsheets
    you edit in place.
 5. **[Work that gets finished.](docs/guide/29-goals.md)** Agree what "done" means and the agent keeps at it round after
@@ -185,6 +185,7 @@ You keep your plan, and you don't start from nothing.
   spreadsheet to open.
 - **"Every Monday at 8, sum up last week's sales"**: an agent of your own does it on schedule and tells you.
 - **"Remember that I'm vegetarian"**: every agent knows it from then on, in every project.
+- **[Podcast Studio](docs/guide/10-apps.md)** turns notes in a project’s `podcast/` folder or its indexed documents into a two-speaker script. Review the script before sending it for speech synthesis.
 - **"Turn my paper into a talk, a poster and a thread"**: one of 46 ready-made apps.
 - **"Make me an app that sums up a job offer and what to ask before signing"**: an agent builds it, with a form and a
   view for its answer, and you run it whenever you like.

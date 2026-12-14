@@ -129,7 +129,7 @@ export const knowledge: Feature = {
   routes,
   // Only once there is a knowledge base: otherwise they are just more tools to wade through. Each call
   // searches only the session's own bases (a new session's space may not be saved yet when tools are listed).
-  tools: (ctx) => (baseRows(ctx.deps.db).length ? knowledgeTools() : []),
+  tools: (ctx) => (baseRows(ctx.deps.db).length ? knowledgeTools(ctx.step) : []),
   spawn: (s, d) => {
     const t = knowledgeInstructions(d.db, spaceOfSession(d.db, s.extra), wikiChatEnabled(s.extra));
     return t ? { instructions: [t] } : undefined;

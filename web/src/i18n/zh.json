@@ -36653,5 +36653,10 @@
   "Approve the script automatically": "自动批准脚本",
   "With yes, nothing waits for you: the script is made and its audio is made at once, sent to the audio provider and billed by it, without you reading the script first. Needs “Make the audio too”": "开启后，脚本写好就会立即送到音频服务商生成音频，无需等你先阅读。服务商会收取生成音频的费用。此选项需要开启“同时生成音频”。",
   "Ask for approval, unless it is automatic": "未开启自动批准时请求批准",
-  "Conversation script": "对谈脚本"
+  "Conversation script": "对谈脚本",
+  "Audio generation was interrupted and may have been billed. It was not repeated.": "音频生成已中断，可能已产生费用。没有重新生成。",
+  "The instructions and sources exceed 28,000 characters. Shorten the input for this step, which cannot read files.": "说明和来源超过了 28,000 个字符。请缩短此步骤的输入，因为此步骤无法读取文件。",
+  "The review is too long to show in full. Shorten it before asking for approval.": "审核内容过长，无法完整显示。请在请求批准前缩短内容。",
+  "Prepare the sources": "准备来源",
+  "Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.": "要通过 OpenRouter 将以下文字、语音和表达方式指示发送给 Gemini TTS 吗？服务提供商可能会对音频收费。选择“否”以仅保留脚本。"
 }

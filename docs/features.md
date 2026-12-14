@@ -1954,6 +1954,10 @@ Small tools for one job that find things out and show them clearly: ready-made, 
 
 ![The Apps page: the column of places on the left, the find box and your own apps on the right](guide/images/apps-places.webp)
 
+- **Podcast Studio** turns excerpts from the project's `podcast/` folder or its own indexed knowledge into a two-speaker script. It needs the included Podcast Studio plugin.
+  - A topic searches the selected project's documents. Without one, Hydor samples passages across those documents. Shared and member projects' bases stay out. Empty sources stop the run.
+  - Review the complete script before making an MP3, or choose automatic approval. Gemini TTS receives the reviewed words, voices and delivery instructions through OpenRouter, which may charge for the audio. You can also keep just the script.
+
 - **Running an app and what it thinks with.** They run from the Apps page, the API, MCP, a public page, or once for each row of a CSV.
   - An app thinks with a tier or a model by name:
     - Edit → Who does it, a step's What it thinks with, or Change beside a ready-made app's "runs with": the Model menu lists Quick, Standard, Best and Max first, each with the model it means now for that program, then the models by name.

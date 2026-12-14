@@ -11,6 +11,7 @@ type Draft = Omit<AppTemplate, 'agent' | 'tools' | 'limits'>;
 /** Who is there to answer: a person at its form, a test or a session (never the API, rows or a schedule). */
 const someoneThere = (field: string) => `{{${field}}} and {{run.source}} = web or {{${field}}} and {{run.source}} = test or {{${field}}} and {{run.source}} = session`;
 
+const DISCLOSURE = 'Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.';
 const FILES = 'Files in the podcast folder';
 const KNOWLEDGE = 'Indexed knowledge of the project';
 const AUDIENCES = ['Everyone', 'Children aged 6 to 9', 'Children aged 10 to 12', 'Pupils aged 12 to 15 (school years 7 to 10)', 'Pupils aged 15 to 19 (upper school, years 11 to 13)', 'Students', 'Working people, for their job', 'Experts in the field', 'Researchers (scientific)'];
@@ -76,8 +77,9 @@ export const AUDIO: Draft[] = [
     prompt: '',
     flow: {
       steps: [
-        { id: 'files', title: 'Read the podcast folder', do: 'tool', if: `{{source}} = "${FILES}"`, tool: 'plugin:podcast-studio/read_sources', with: { project_folder: '{{project_folder}}' } },
-        { id: 'notes', title: 'Search the project’s knowledge', do: 'tool', if: `{{source}} = "${KNOWLEDGE}"`, tool: 'knowledge_search', with: { query: '{{topic}} {{project}}', limit: 12 } },
+        { id: 'files', title: 'Read the podcast folder', do: 'tool', if: `{{source}} = "${FILES}"`, tool: 'plugin:podcast-studio/prepare_sources', with: { project_folder: '{{project_folder}}' } },
+        { id: 'notes', title: 'Search the project’s knowledge', do: 'tool', if: `{{project}} and {{source}} = "${KNOWLEDGE}"`, tool: 'knowledge_search', with: { query: '{{topic}}', projectOnly: true, limit: 12 } },
+        { id: 'sources', title: 'Prepare the sources', do: 'tool', if: `{{source}} = "${KNOWLEDGE}"`, tool: 'plugin:podcast-studio/prepare_sources', with: { passages: '{{notes.data.passages}}' } },
         {
           id: 'script',
           title: 'Write the script',
@@ -127,13 +129,10 @@ Facts:
 - Write in the language of the sources, unless the topic asks for another.
 - manner: for every line a few words on how it is said, for a voice actor ("curious, a little faster", "dry, amused", "thoughtful, slower", "warm, surprised"). Change it from line to line as the conversation moves.
 
-Also write review_note, in the language of the script, for the person who reads it before any audio is made. Two short paragraphs: first "Sources used:" with the sources you used; then that making the audio sends only the words of this script, and nothing else from the project, to the audio model (Gemini TTS, through OpenRouter), that this may cost money which the provider bills, and that they answer yes to make the audio once, or no to keep only the script.
+Use exactly two distinct speaker names. The first line belongs to the first speaker. Use at most 200 turns.
 
-Sources from the podcast folder (each with its file):
-{{files.data.sources}}
-
-Passages from the project's knowledge:
-{{notes.text}}`,
+Sources (each with its file or path):
+{{files.data.text}}{{sources.data.text}}`,
           outputs: [
             { id: 'title', label: 'Title', type: 'text', required: true },
             {
@@ -148,11 +147,17 @@ Passages from the project's knowledge:
                 { id: 'source', label: 'Source', type: 'text' },
               ],
             },
-            { id: 'dialogue', label: 'Script as text', type: 'text', required: true, description: 'The same lines, one a line, as "Name: what they say"' },
             { id: 'used', label: 'Sources used', type: 'list' },
-            { id: 'review_note', label: 'Note before the audio', type: 'text', required: true, description: 'Two short paragraphs in the language of the script, as written in the instructions' },
           ],
         },
+        {
+          id: 'prepared',
+          title: 'Conversation script',
+          do: 'tool',
+          tool: 'plugin:podcast-studio/prepare_script',
+          with: { lines: '{{script.lines}}', voice_a: '{{voice_a}}', voice_b: '{{voice_b}}' },
+        },
+        { id: 'transcript', title: 'Script as text', do: 'value', op: 'join', of: '{{prepared.data.dialogue}}', arg: '\\n' },
         {
           id: 'approval',
           title: 'Ask for approval, unless it is automatic',
@@ -165,11 +170,9 @@ Passages from the project's knowledge:
               do: 'ask',
               if: someoneThere('audio'),
               failed: 'skip',
-              question: `**{{script.title}}**
+              question: `${DISCLOSURE}
 
-{{script.dialogue}}
-
-{{script.review_note}}`,
+{{prepared.data.review}}`,
               waitHours: 72,
             },
           ],
@@ -177,23 +180,13 @@ Passages from the project's knowledge:
         {
           id: 'voice',
           title: 'Make the audio',
-          do: 'agent',
-          if: '{{review.yes}} or {{audio}} and {{auto}} = "Yes"',
-          tools: ['generate_audio', 'edit_audio'],
-          instructions: `Make the audio of this conversation, with the same words in the same order.
-
-With generate_audio: kind speech, the lines as turns (one turn for each line, in order, the speaker's words only, without the name, and the line's manner as the turn's instructions, without adding to it), model google/gemini-3.8-flash-tts; voice: the speaker of the first line always gets {{voice_a}} (use the first word as the voice) and the other speaker always {{voice_b}} (likewise), in every turn of every part, never any other. If that voice is refused, the error lists the voices: tell the person which voice you took instead, and keep it for the whole audio. Give every turn its voice, and never leave it out or change it for a speaker. Ask false (the person has just agreed), format mp3. Do not change the words.
-
-One call takes at most 40 turns, and a long part may fail or sound worse, so for a script of more than 25 turns make it in parts of about 25 turns each, cut between two turns, each part made once. Name the parts after the title and their number. With several parts, join them into one mp3 with edit_audio: the first part is the sound, and each later part is mixed in (mix, volume 0) at the time the parts before it end, plus a third of a second (their lengths are in what generate_audio tells you). Give the joined file the title as its name and answer with that file only. If a part fails, make that part again once; if it fails again, say which part, and answer with the parts that were made.
-
-{{script.dialogue}}
-
-The manners, line by line:
-{{script.lines}}`,
-          outputs: [{ id: 'audio', label: 'Audio', type: 'media', required: true, description: 'The path of the audio file that was made' }],
+          do: 'tool',
+          if: '{{audio}} and {{review.yes}} or {{audio}} and {{auto}} = "Yes"',
+          tool: 'voice_dialogue',
+          with: { turns: '{{prepared.data.turns}}', name: '{{script.title}}' },
         },
       ],
-      outputs: { title: '{{script.title}}', dialogue: '{{script.dialogue}}', script: '{{script.lines}}', sources: '{{script.used}}', audio: '{{voice.audio}}' },
+      outputs: { title: '{{script.title}}', dialogue: '{{transcript.value}}', script: '{{script.lines}}', sources: '{{script.used}}', audio: '{{voice.text}}' },
     },
     examples: [
       { id: 'podcast-folder', name: 'From the podcast folder', inputs: { project: 'Example', source: FILES, topic: '', length: 'About 2 minutes', voice_a: 'Kore – female, firm', voice_b: 'Puck – male, upbeat', audio: 'No', auto: 'No' }, checks: ['{{answer.script}} is not empty'] },

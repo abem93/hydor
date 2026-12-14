@@ -17,6 +17,8 @@ import path from 'node:path';
 import type { AnswerField, AppField, AppRecipe, RunMiss, RunProgress, RunStepView } from '../../shared/apps.ts';
 import type { NotifyEvent } from '../../shared/types.ts';
 import { checkAnswer, cleanRecipe, isActive, MAX_MISSES, PUBLIC_WEB_TOOLS, questionLine, readDate, readNumber } from '../../shared/apps.ts';
+import { isLang } from '../../shared/i18n.ts';
+import { wordsForLang } from '../language/index.ts';
 import { cardLines } from '../../shared/app-cards.ts';
 import { languageLine, localeOf } from '../../shared/app-me.ts';
 import type { AskStep, CodeStep, DataStep, Flow, RepeatStep, Scope, Step, ValueStep } from '../../shared/app-manifest.ts';
@@ -309,6 +311,7 @@ async function body(x: Exec, s: Step, scope: Scope, prefix: string, at: string, 
     case 'model':
       return modelStep(x, s, scope, cost, at);
     case 'tool':
+      if (s.tool === 'voice_dialogue' && before?.status === 'running') throw new Error('Audio generation was interrupted and may have been billed. It was not repeated.');
       return toolStep(x, s, scope, at);
     case 'app':
       return appStep(x, s, scope, at, before);
@@ -340,9 +343,10 @@ function capFor(x: Exec, own?: number): number | undefined {
 }
 
 /** Instructions with their values; for an agent with files, long values go in files of the run's folder when the whole would be too long. */
-function agentPrompt(x: Exec, instructions: string, scope: Scope, at: string): string {
+function agentPrompt(x: Exec, instructions: string, scope: Scope, at: string, noTools: boolean): string {
   const whole = fillRefs(instructions, scope);
   if (whole.length <= 28_000) return whole;
+  if (noTools) throw new Error('The instructions and sources exceed 28,000 characters. Shorten the input for this step, which cannot read files.');
   if (x.pub) return fillRefs(instructions, scope, { max: 4000 }).slice(0, 29_000);
   // Beside the app's folders, not in the project's, when the run works in one.
   const dir = x.run.project ? path.join(WORK_DIR, x.slug, `run-${x.run.id}`, 'values') : path.join(x.folder, 'values');
@@ -585,7 +589,12 @@ export function askFields(fields: AppField[] | undefined, scope: Scope): AppFiel
 async function askStep(x: Exec, s: AskStep, scope: Scope, at: string, before: StepRecord | null): Promise<Record<string, unknown>> {
   if (x.pub) throw new Error('A run from a public page cannot ask a person');
   const again = before?.status === 'waiting' && typeof before.outputs?.question === 'string';
-  const question = again ? String(before!.outputs!.question) : fillRefs(s.question, scope).slice(0, 4000);
+  // Localize fixed paragraphs in built-in questions before inserting the user's content.
+  const translate = x.run.app.startsWith('tpl:') && isLang(x.run.lang) ? wordsForLang(x.run.lang) : undefined;
+  const template = translate ? s.question.split('\n\n').map((p) => p.includes('{{') ? p : translate(p)).join('\n\n') : s.question;
+  const question = again ? String(before!.outputs!.question) : fillRefs(template, scope, { max: 100_001 });
+  // A person must never approve content they could only see part of. Refuse oversize requests in full.
+  if (question.length > 100_000) throw new Error('The review is too long to show in full. Shorten it before asking for approval.');
   const fields = again && Array.isArray(before!.outputs!.fields) ? (before!.outputs!.fields as AppField[]) : askFields(s.fields, scope);
   const since = before?.startedAt ?? Date.now();
   record(x, at, s, { status: 'waiting', outputs: { question, ...(fields?.length ? { fields } : {}) } });
@@ -651,7 +660,7 @@ async function agentStep(x: Exec, s: Extract<Step, { do: 'agent' }>, scope: Scop
       effort: s.effort ?? (other || s.tier ? undefined : recipe.effort),
       mode: s.mode ?? recipe.mode,
       cwd: x.pub ? undefined : x.folder,
-      prompt: withLanguage(x, agentPrompt(x, s.instructions, scope, at)),
+      prompt: withLanguage(x, agentPrompt(x, s.instructions, scope, at, (s.tools ?? recipe.tools)?.length === 0)),
       fields: [],
       answer: s.outputs ?? [],
       tools: s.tools !== undefined ? s.tools : recipe.tools,

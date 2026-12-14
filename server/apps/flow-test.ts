@@ -1057,6 +1057,7 @@ test('Ask a person: the run waits for the answer (its page, the inbox, a notice)
   try {
     const a = app({
       name: 'Asks',
+      fields: [{ id: 'topic', label: 'Topic', type: 'long' }],
       data: { items: { title: 'text' } },
       answer: [{ id: 'note', label: 'Note', type: 'text', required: true }],
       flow: {
@@ -1092,6 +1093,14 @@ test('Ask a person: the run waits for the answer (its page, the inbox, a notice)
     const done = await ended(r.id);
     assert.equal(done.status, 'done', done.error);
     assert.equal(done.result!.note, 'Tide tables');
+    // The notification may be short. A decision must show even a long interpolated value in full.
+    const script = 'First line. '.repeat(2100) + 'Last line. Sending this to the provider can cost money.';
+    const review = startRun({ app: a.id, slug: a.slug, recipe: a, source: 'web', inputs: { topic: script } });
+    const shown = await asked(review.id, 'ok');
+    await http.inject({ method: 'POST', url: `/api/apps/runs/${review.id}/answer`, payload: { step: 'ok', yes: false } });
+    await ended(review.id);
+    assert.equal(shown.question.question.length, script.length + 6);
+    assert.equal(shown.question.question, `Keep ${script}?`);
     // As the server left another: waiting on its question since almost an hour, its limit.
     const later = store.insertRun(db, { app: a.id, appName: a.name, recipe: { ...a, answer: [], flow: { steps: [{ id: 'ok', do: 'ask', question: 'Changed since?', waitHours: 1 }] } } as any, source: 'api', inputs: { topic: 'x' }, status: 'waiting' });
     store.saveStep(db, { run: later.id, path: 'ok', id: 'ok', kind: 'ask', title: 'Ok', status: 'waiting', outputs: { question: 'Asked before the restart' }, startedAt: Date.now() - 3_600_000 + 1500 });

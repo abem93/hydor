@@ -38,6 +38,29 @@ export function knowledgeInstructions(db: DB, space: string | null = null, inclu
 /** Data files, whose content is analysed better with code than read as passages. */
 const DATA_FORMATS = new Set(['csv', 'tsv', 'json', 'jsonl', 'ndjson', 'xlsx', 'xls', 'ods']);
 
+// With no topic, sample the opening passages of different documents before taking more from any one.
+function projectOverview(db: DB, bases: BaseRow[], limit: number) {
+  const docs = bases.flatMap((b) => docsOf(db, b.id))
+    .filter((d) => d.status === 'indexed' && d.passages > 0)
+    .sort((a, b) => b.indexed_at - a.indexed_at || b.id - a.id);
+  const selected = [];
+  for (const doc of docs) {
+    if (!wikiDocumentVisible(db, doc.base, doc.path)) continue;
+    selected.push(doc);
+    if (selected.length >= limit) break;
+  }
+  const passages = [];
+  for (let i = 0; i < limit && passages.length < limit; i++) {
+    for (const d of selected) {
+      if (i >= d.passages) continue;
+      const [chunk] = chunksOf(db, d.id, i, 1);
+      if (chunk) passages.push({ file: citation({ title: d.title, part: chunk.part ?? undefined }), text: chunk.text });
+      if (passages.length >= limit) break;
+    }
+  }
+  return passages;
+}
+
 const SEARCH: RunTool = {
   name: 'knowledge_search',
   description: [
@@ -59,11 +82,17 @@ const SEARCH: RunTool = {
   async run(a, ctx) {
     const db = ctx.deps.db;
     const query = String(a.query ?? '').trim();
-    if (!query) throw new Error('query is empty');
-    const scope = basesOfCall(db, ctx);
-    if (!scope.length) return NONE;
+    // App steps can ask for structured passages from their chosen project only. A group member's bases
+    // also count as "own" in a normal session, so check actual ownership here.
+    const projectOnly = ctx.step && a.projectOnly === true;
+    if (!query && !projectOnly) throw new Error('query is empty');
+    const scope = basesOfCall(db, ctx).filter((b) => !projectOnly || (ctx.project && b.space === ctx.project));
+    if (!scope.length) return projectOnly ? JSON.stringify({ passages: [] }) : NONE;
+    const limit = Math.max(1, Math.min(Math.floor(Number(a.limit) || 8), 25));
+    if (!query) return JSON.stringify({ passages: projectOverview(db, scope, limit) });
     const mode = (['auto', 'words', 'meaning', 'exact'] as const).includes(a.mode) ? (a.mode as SearchMode) : undefined;
-    const r = await searchKnowledge(db, { query, mode, bases: a.base ? [String(a.base)] : undefined, within: scope.map((b) => b.id), limit: Math.min(Number(a.limit) || 8, 25) });
+    const r = await searchKnowledge(db, { query, mode, bases: a.base ? [String(a.base)] : undefined, within: scope.map((b) => b.id), limit });
+    if (projectOnly) return JSON.stringify({ passages: r.hits.map((h) => ({ file: citation(h), text: h.text })) });
     const byWordsOnly = mode !== 'exact' && mode !== 'words' && !r.meaning ? ` (by words only: search by meaning is ${meaningOn(db) ? 'not running yet' : 'off'})` : '';
     if (!r.hits.length) return `Nothing in the knowledge bases matches that${byWordsOnly}. Try other words${mode === 'exact' ? '' : ', or mode: "exact" for a name or a number'}.`;
     // What agents find is what the wiki reads first when a project has more documents than its limit.
@@ -155,4 +184,9 @@ const LIST: RunTool = {
   },
 };
 
-export const knowledgeTools = (): RunTool[] => [SEARCH, READ, LIST];
+export function knowledgeTools(step = false): RunTool[] {
+  if (!step) return [SEARCH, READ, LIST];
+  const projectOnly = { type: 'boolean', description: 'Return data.passages (file, text) from the selected project’s own bases only. A blank query samples documents.' };
+  const inputSchema = { ...SEARCH.inputSchema, properties: { ...SEARCH.inputSchema.properties as object, projectOnly } };
+  return [{ ...SEARCH, inputSchema }, READ, LIST];
+}

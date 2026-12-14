@@ -34829,5 +34829,10 @@
   "Approve the script automatically": "Aprovar o roteiro automaticamente",
   "With yes, nothing waits for you: the script is made and its audio is made at once, sent to the audio provider and billed by it, without you reading the script first. Needs “Make the audio too”": "Com esta opção ativa, o roteiro é escrito, enviado ao provedor de áudio e convertido em áudio na hora, sem que você precise ler antes. O provedor cobra pela geração do áudio. Requer “Gerar também o áudio”.",
   "Ask for approval, unless it is automatic": "Pedir aprovação se ela não for automática",
-  "Conversation script": "Roteiro da conversa"
+  "Conversation script": "Roteiro da conversa",
+  "Audio generation was interrupted and may have been billed. It was not repeated.": "A geração de áudio foi interrompida e pode ter sido cobrada. Ela não foi repetida.",
+  "The instructions and sources exceed 28,000 characters. Shorten the input for this step, which cannot read files.": "As instruções e as fontes excedem 28.000 caracteres. Encurte a entrada desta etapa, que não pode ler arquivos.",
+  "The review is too long to show in full. Shorten it before asking for approval.": "A revisão é longa demais para ser exibida por completo. Encurte-a antes de pedir aprovação.",
+  "Prepare the sources": "Preparar as fontes",
+  "Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.": "Enviar as palavras, vozes e instruções de fala abaixo ao Gemini TTS pelo OpenRouter? O provedor pode cobrar pelo áudio. Escolha “Não” para manter apenas o roteiro."
 }

@@ -40,6 +40,7 @@ import { OPENROUTER_URL } from '../models/openrouter.ts';
 import { appWords } from '../language/index.ts';
 import { getAsset, putAsset } from '../pages/assets.ts';
 import { sessionExtra } from '../sessionExtra.ts';
+import { dialogueTool } from './dialogue.ts';
 import {
   audioCost,
   audioModels,
@@ -1011,10 +1012,10 @@ export const images: Feature = {
       return { models: list.slice(0, 100) };
     });
   },
-  tools: ({ deps }) => [
-    ...(imagesSettings(deps.db).enabled ? [imageTool(deps.db), svgTool(deps.db)] : []),
-    ...(settings(deps.db, 'videos').enabled ? [videoTool(deps.db)] : []),
-    ...(audioSettings(deps.db).enabled ? [audioTool(deps.db)] : []),
+  tools: (ctx) => [
+    ...(imagesSettings(ctx.deps.db).enabled ? [imageTool(ctx.deps.db), svgTool(ctx.deps.db)] : []),
+    ...(settings(ctx.deps.db, 'videos').enabled ? [videoTool(ctx.deps.db)] : []),
+    ...(audioSettings(ctx.deps.db).enabled ? [audioTool(ctx.deps.db), ...(ctx.step ? [dialogueTool] : [])] : []),
   ],
   // Tools alone are not enough for agents to reach for them unasked: what to use when, as they make slides, documents and pages.
   spawn(s, d) {

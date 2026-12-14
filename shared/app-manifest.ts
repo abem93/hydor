@@ -467,6 +467,7 @@ export const STEP_TOOLS = [
   'http_request',
   'read_document',
   'generate_image',
+  'voice_dialogue',
   'knowledge_search',
   'knowledge_read',
   'recall',
@@ -499,7 +500,7 @@ export const STEP_TOOLS = [
  * Of those, the ones only steps have (agents in sessions don't): what the user is like, from memory and their sessions'
  * titles; papers ranked by it; what they did in a period; waiting hours for runs to end; papers found, read and kept.
  */
-export const STEP_ONLY_TOOLS = ['user_profile', 'rank_by_interest', 'work_log', 'experiment_wait', 'read_paper', 'reading_list', 'zotero_sync'];
+export const STEP_ONLY_TOOLS = ['voice_dialogue', 'user_profile', 'rank_by_interest', 'work_log', 'experiment_wait', 'read_paper', 'reading_list', 'zotero_sync'];
 
 /** What each {{me.…}} holds, for the pickers and the graph. */
 const ME_HINTS: Record<(typeof ME_REFS)[number], string> = {

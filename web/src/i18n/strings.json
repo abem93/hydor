@@ -34138,5 +34138,10 @@
 "Approve the script automatically":"server/apps/templates-audio.ts",
 "With yes, nothing waits for you: the script is made and its audio is made at once, sent to the audio provider and billed by it, without you reading the script first. Needs “Make the audio too”":"server/apps/templates-audio.ts",
 "Ask for approval, unless it is automatic":"server/apps/templates-audio.ts",
-"Conversation script":"server/apps/templates-audio.ts"
+"Conversation script":"server/apps/templates-audio.ts",
+"Audio generation was interrupted and may have been billed. It was not repeated.":"server/apps/flow.ts",
+"The instructions and sources exceed 28,000 characters. Shorten the input for this step, which cannot read files.":"server/apps/flow.ts",
+"The review is too long to show in full. Shorten it before asking for approval.":"server/apps/flow.ts",
+"Prepare the sources":"server/apps/templates-audio.ts",
+"Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.":"server/apps/templates-audio.ts"
 }
