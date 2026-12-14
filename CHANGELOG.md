@@ -3,6 +3,16 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.155.0 · 14 December 2026
+
+See what your agents are waiting for and replay how they worked together.
+
+- Follow a waiting reason in the sidebar or **Subagents and tasks** to the session or job holding things up. Hydor flags missing, failed and stale dependencies and warns when agents are waiting on each other in a circle.
+- Open **Execution replay** from the lead session’s menu to play through team messages, turns and file activity. Jump to the original step or see when agents touched the same file during overlapping turns.
+- Webhook tasks can now handle different issues or pull requests in parallel. Choose a subject key and decide whether to queue updates for a busy subject, keep only the latest or skip them. Existing tasks keep their current behavior.
+- A lead can limit a subagent to specific connected tools for a set time and revoke that access early. Retries keep the deadline, and calls waiting in the Outbox are checked again before they go out.
+- When the helper returns an unreadable app draft, Hydor now makes at most three attempts before offering a simple form.
+
 ## 0.154.0 · 14 December 2026
 
 Talk to your agents from Matrix and turn your project's notes into a two-speaker podcast.
