@@ -808,7 +808,7 @@ for (const s of [
 ])
   add(s, 'server/experiments/evolve.ts');
 // The names and lines of what ships, and of the choices the server offers (permission modes, the buttons of an approval).
-const NAMED = ['assistants/builtins', 'apps/templates', 'apps/templates-more', 'apps/templates-research', 'apps/templates-papers', 'apps/templates-lab', 'apps/explore', 'apps/draft', 'apps/screens', 'pages/latex-check', 'agents/claude', 'agents/codex', 'agents/elicit', 'agents/control', 'opinion/index', 'guide/form', 'guide/api', 'automations/account-watch'];
+const NAMED = ['assistants/builtins', 'apps/templates', 'apps/templates-more', 'apps/templates-research', 'apps/templates-papers', 'apps/templates-lab', 'apps/templates-audio', 'apps/explore', 'apps/draft', 'apps/screens', 'pages/latex-check', 'agents/claude', 'agents/codex', 'agents/elicit', 'agents/control', 'opinion/index', 'guide/form', 'guide/api', 'automations/account-watch'];
 for (const f of NAMED.map((x) => `server/${x}.ts`)) {
   const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
   for (const m of src.matchAll(/\b(name|label|description|detail|placeholder|help|title|category|note)\s*:\s*((['"`])(?:(?!\3)[^\\]|\\.)*\3)/g)) for (const s of literals(m[2])) add(s, f);
@@ -818,12 +818,14 @@ for (const f of NAMED.map((x) => `server/${x}.ts`)) {
   // The sentences the paper check puts together into one finding's text, one pushed at a time.
   if (f === 'server/pages/latex-check.ts') for (const m of src.matchAll(/\b(?:changed|said)\.push\(\s*((['"`])(?:(?!\2)[^\\]|\\.)*\2)/g)) for (const s of literals(m[1])) add(s, f);
   // A ready-made app's choices, which its form shows as chips (the answer sent stays the option as written).
-  if (/^server\/apps\/(templates(-(more|research|papers|lab))?|explore)\.ts$/.test(f)) for (const m of src.matchAll(/\boptions\s*:\s*\[([^\]]*)\]/g)) for (const o of m[1].matchAll(/'([^'\\]+)'/g)) add(o[1], f, true);
+  if (/^server\/apps\/(templates(-(more|research|papers|lab|audio))?|explore)\.ts$/.test(f)) for (const m of src.matchAll(/\boptions\s*:\s*\[([^\]]*)\]/g)) for (const o of m[1].matchAll(/'([^'\\]+)'/g)) add(o[1], f, true);
+  // The Podcast Studio keeps its choices in constants (its audiences, voices and sources), which its form shows as chips.
+  if (f === 'server/apps/templates-audio.ts') for (const m of src.matchAll(/^const [A-Z]+ = (\[[^\]]*\]|'[^'\n]*');$/gm)) for (const o of m[1].matchAll(/'([^'\\]+)'/g)) add(o[1], f, true);
 }
 // The ready-made apps' views: the words of their pages and elements, as the pages translate them (shared/app-ui.ts).
 {
   const built = buildSync({
-    stdin: { contents: "import { VIEWS } from './server/apps/views.ts'; import { MORE_VIEWS } from './server/apps/views-more.ts'; import { RESEARCH_VIEWS } from './server/apps/views-research.ts'; import { PAPER_VIEWS } from './server/apps/views-papers.ts'; import { LAB_VIEWS } from './server/apps/views-lab.ts'; import { EXPLORE_UI } from './server/apps/explore.ts'; import { uiTexts } from './shared/app-ui.ts'; export default [...Object.values(VIEWS), ...Object.values(MORE_VIEWS), ...Object.values(RESEARCH_VIEWS), ...Object.values(PAPER_VIEWS), ...Object.values(LAB_VIEWS), EXPLORE_UI].flatMap((v) => uiTexts(v));", resolveDir: ROOT, loader: 'ts' },
+    stdin: { contents: "import { VIEWS } from './server/apps/views.ts'; import { MORE_VIEWS } from './server/apps/views-more.ts'; import { RESEARCH_VIEWS } from './server/apps/views-research.ts'; import { PAPER_VIEWS } from './server/apps/views-papers.ts'; import { LAB_VIEWS } from './server/apps/views-lab.ts'; import { AUDIO_VIEWS } from './server/apps/templates-audio.ts'; import { EXPLORE_UI } from './server/apps/explore.ts'; import { uiTexts } from './shared/app-ui.ts'; export default [...Object.values(VIEWS), ...Object.values(MORE_VIEWS), ...Object.values(RESEARCH_VIEWS), ...Object.values(PAPER_VIEWS), ...Object.values(LAB_VIEWS), ...Object.values(AUDIO_VIEWS), EXPLORE_UI].flatMap((v) => uiTexts(v));", resolveDir: ROOT, loader: 'ts' },
     bundle: true,
     format: 'esm',
     platform: 'node',

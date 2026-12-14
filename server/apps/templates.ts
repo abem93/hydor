@@ -12,6 +12,7 @@ import type { AnswerField, AppTemplate } from '../../shared/apps.ts';
 import { cleanRecipe } from '../../shared/apps.ts';
 import type { Step } from '../../shared/app-manifest.ts';
 import { EXPLORE, EXPLORE_UI } from './explore.ts';
+import { AUDIO, AUDIO_VIEWS } from './templates-audio.ts';
 import { BODY, MORE } from './templates-more.ts';
 import { LAB } from './templates-lab.ts';
 import { PAPERS } from './templates-papers.ts';
@@ -3931,8 +3932,8 @@ return { summary: String(input.summary || '').trim() + '\n\n' + tested, files, n
  * settled for each run (runwith.ts): what the run picks, the choice kept for it, the setting; `agent` here is only the
  * program a model named by name would be for.
  */
-const ALL: Draft[] = [...T.filter((t) => !t.block), EXPLORE, ...RESEARCH, ...PAPERS, ...MORE, ...LAB, ...T.filter((t) => t.block)];
-const UIS = { ...VIEWS, ...MORE_VIEWS, ...RESEARCH_VIEWS, ...PAPER_VIEWS, ...LAB_VIEWS, [EXPLORE.id]: EXPLORE_UI };
+const ALL: Draft[] = [...T.filter((t) => !t.block), EXPLORE, ...RESEARCH, ...PAPERS, ...MORE, ...LAB, ...AUDIO, ...T.filter((t) => t.block)];
+const UIS = { ...VIEWS, ...MORE_VIEWS, ...RESEARCH_VIEWS, ...PAPER_VIEWS, ...LAB_VIEWS, ...AUDIO_VIEWS, [EXPLORE.id]: EXPLORE_UI };
 export const TEMPLATES: AppTemplate[] = ALL.map((t) => ({ ...cleanRecipe({ ...t, agent: 'claude', tools: null, limits: {}, ...(UIS[t.id] ? { ui: UIS[t.id] } : {}) }), id: t.id }));
 
 export const templateById = (id: string): AppTemplate | null => TEMPLATES.find((t) => t.id === id) ?? null;
