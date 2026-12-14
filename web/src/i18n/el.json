@@ -36660,5 +36660,10 @@
   "The instructions and sources exceed 28,000 characters. Shorten the input for this step, which cannot read files.": "Οι οδηγίες και οι πηγές ξεπερνούν τους 28.000 χαρακτήρες. Συντομεύστε το κείμενο για αυτό το βήμα, που δεν μπορεί να διαβάσει αρχεία.",
   "The review is too long to show in full. Shorten it before asking for approval.": "Το κείμενο είναι πολύ μεγάλο για να εμφανιστεί ολόκληρο. Συντομεύστε το πριν ζητήσετε έγκριση.",
   "Prepare the sources": "Προετοιμασία των πηγών",
-  "Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.": "Να σταλούν οι παρακάτω λέξεις, φωνές και οδηγίες εκφοράς στο Gemini TTS μέσω OpenRouter; Ο πάροχος ενδέχεται να χρεώσει τη δημιουργία ήχου. Επιλέξτε «Όχι» για να κρατήσετε μόνο το σενάριο."
+  "Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.": "Να σταλούν οι παρακάτω λέξεις, φωνές και οδηγίες εκφοράς στο Gemini TTS μέσω OpenRouter; Ο πάροχος ενδέχεται να χρεώσει τη δημιουργία ήχου. Επιλέξτε «Όχι» για να κρατήσετε μόνο το σενάριο.",
+  "A different homeserver needs a fresh access token.": "Για διαφορετικό homeserver χρειάζεται νέο διακριτικό πρόσβασης.",
+  "Invalid Matrix messages page": "Μη έγκυρη σελίδα μηνυμάτων Matrix",
+  "Limited Matrix timeline has no pagination token": "Το περιορισμένο χρονολόγιο Matrix δεν έχει διακριτικό σελιδοποίησης",
+  "Matrix pagination did not advance": "Η σελιδοποίηση Matrix δεν προχώρησε",
+  "The homeserver could not be checked: {0}": "Δεν ήταν δυνατός ο έλεγχος του homeserver: {0}"
 }

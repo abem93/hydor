@@ -34833,5 +34833,10 @@
   "The instructions and sources exceed 28,000 characters. Shorten the input for this step, which cannot read files.": "Les instructions et les sources dépassent 28 000 caractères. Raccourcissez la saisie de cette étape, qui ne peut pas lire de fichiers.",
   "The review is too long to show in full. Shorten it before asking for approval.": "La révision est trop longue pour être affichée en entier. Raccourcissez-la avant de demander l’approbation.",
   "Prepare the sources": "Préparer les sources",
-  "Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.": "Envoyer les mots, les voix et les consignes de diction ci-dessous à Gemini TTS via OpenRouter ? Le fournisseur peut facturer la génération audio. Choisissez « Non » pour ne conserver que le script."
+  "Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.": "Envoyer les mots, les voix et les consignes de diction ci-dessous à Gemini TTS via OpenRouter ? Le fournisseur peut facturer la génération audio. Choisissez « Non » pour ne conserver que le script.",
+  "A different homeserver needs a fresh access token.": "Un nouveau jeton d’accès est nécessaire pour un autre serveur d’accueil.",
+  "Invalid Matrix messages page": "Page de messages Matrix invalide",
+  "Limited Matrix timeline has no pagination token": "La chronologie Matrix limitée ne contient aucun jeton de pagination",
+  "Matrix pagination did not advance": "La pagination Matrix n’a pas avancé",
+  "The homeserver could not be checked: {0}": "Impossible de vérifier le serveur d’accueil : {0}"
 }

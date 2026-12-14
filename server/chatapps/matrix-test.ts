@@ -3,7 +3,7 @@
 // alone, news handled once and in order, a position the homeserver forgot, a refused token, a homeserver that is down),
 // a room linking with its code, a message starting a session or going on with one, the reply when the turn ends, what an
 // agent asks answered with a reaction, commands typed after "!", rooms of more than two needing a mention, encrypted rooms
-// told once, files (the newer and the older media address), and disconnecting; against a stand-in for a homeserver's
+// kept silent, files (the newer and the older media address), and disconnecting; against a stand-in for a homeserver's
 // client API and for the session manager, all in this script.
 //   OUTDIR=dist/dev node scripts/build-server.mjs server/chatapps/matrix-test.ts && DATA_DIR=/tmp/hydor-test-matrix node dist/dev/matrix-test.js
 import assert from 'node:assert/strict';
@@ -56,8 +56,20 @@ const summaries = new Map<string, SessionSummary>();
 const items = new Map<string, TimelineItem[]>();
 const started: Record<string, string[]> = {};
 let made = 0;
+let blockCreate: Promise<void> | null = null;
+let failedSend: string | undefined;
+let failedAnswer = false;
+const sessionStarts = new Map<string, string>();
 const sessions = {
+  async startOnce(id: string, make: () => Promise<string>) {
+    const existing = sessionStarts.get(id);
+    if (existing) return existing;
+    const key = await make();
+    sessionStarts.set(id, key);
+    return key;
+  },
   async create(o: { prompt?: string; cwd: string; paths?: string[] }) {
+    if (blockCreate) await blockCreate;
     const key = `claude:made-${++made}`;
     did.push({ what: 'create', key, text: o.prompt });
     if (o.paths) started[key] = o.paths;
@@ -66,6 +78,7 @@ const sessions = {
   },
   summary: (key: string) => summaries.get(key) ?? null,
   async send(key: string, text: string, _images: ImageInput[] = []) {
+    if (text === failedSend) throw new Error('Session temporarily unavailable');
     did.push({ what: 'send', key, text });
   },
   enqueue(key: string, text: string) {
@@ -75,6 +88,7 @@ const sessions = {
     did.push({ what: 'interrupt', key });
   },
   async answer(key: string, id: string, a: unknown) {
+    if (failedAnswer) throw new Error('Approval temporarily unavailable');
     did.push({ what: 'answer', key, text: id, a });
   },
   list: () => ({ sessions: [...summaries.values()], total: summaries.size }),
@@ -140,6 +154,9 @@ const ADA = '@ada:test.local';
 const DM = '!dm:test.local';
 const GROUP = '!group:test.local';
 const CRYPT = '!crypt:test.local';
+const INITIAL_TIMELINE_CRYPT = '!initial-timeline:test.local';
+const MESSAGE_CRYPT = '!ciphertext:test.local';
+const GAP_CRYPT = '!gap-encrypted:test.local';
 interface Sent {
   room: string;
   type: string;
@@ -149,8 +166,9 @@ interface Sent {
 const sent: Sent[] = [];
 const joined: string[] = [];
 const typingLog: { room: string; body: any }[] = [];
+const roomPuts: string[] = [];
 const files = new Map<string, Buffer>();
-const members: Record<string, string[]> = { [DM]: [BOT, ADA], [GROUP]: [BOT, ADA, '@bob:test.local'], [CRYPT]: [BOT, ADA] };
+const members: Record<string, string[]> = { [DM]: [BOT, ADA], [GROUP]: [BOT, ADA, '@bob:test.local'] };
 /** News the next /sync brings (the first ever one gets `first` instead). */
 let queue: { rooms?: any }[] = [];
 let first: any = {
@@ -158,23 +176,44 @@ let first: any = {
   join: {
     [DM]: { summary: { 'm.joined_member_count': 2 }, timeline: { events: [{ type: 'm.room.message', event_id: '$old', sender: ADA, origin_server_ts: Date.now(), content: { msgtype: 'm.text', body: 'history: not acted on' } }] } },
     [GROUP]: { summary: { 'm.joined_member_count': 3 } },
-    [CRYPT]: { summary: { 'm.joined_member_count': 2 } },
+    [INITIAL_TIMELINE_CRYPT]: { timeline: { events: [{ type: 'm.room.encryption', event_id: '$initial-encryption' }] } },
+    [MESSAGE_CRYPT]: { timeline: { events: [{ type: 'm.room.encrypted', event_id: '$initial-ciphertext', sender: ADA }] } },
+    [CRYPT]: { summary: { 'm.joined_member_count': 2 }, state: { events: [{ type: 'm.room.encryption', content: { algorithm: 'm.megolm.v1.aes-sha2' } }] } },
   },
 };
 const syncs: { since: string | null }[] = [];
+let replay: { since: string; next: string; rooms: { join: Record<string, unknown> } } | undefined;
+let failPage: string | undefined;
+let blockedPage: { from: string; gate: Promise<void> } | undefined;
+let failOutput: string | undefined;
+let failedOutputs = 0;
+const outputAccepted = new Map<string, Sent>();
+const outputAttempts: string[] = [];
+let blockSnapshot: Promise<void> | undefined;
+const replacementAuth: (string | undefined)[] = [];
+let replacementUnavailable = false;
+let replacementIdentity: unknown = { user_id: BOT };
+const FRESH = 'syt_fresh_test_access_token';
 const hs = { mode: '' as '' | '502' | 'unknown_token' | 'unknown_pos' | 'drop', whoamis: 0, v1: true, count: 0, limited: 0 };
 let batch = 0;
+const pages = new Map<string, { chunk: object[]; end?: string }>();
+const pageRequests: { from: string; to: string | null; dir: string | null }[] = [];
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', 'http://x');
   const body = await readBody(req);
   const p = decodeURIComponent(url.pathname);
   const auth = req.headers.authorization;
+  const roomRequest = /\/rooms\/([^/]+)\//.exec(p);
+  if (req.method === 'PUT' && roomRequest) roomPuts.push(roomRequest[1]);
   if (hs.mode === 'drop') return req.socket.destroy();
   if (hs.mode === '502') return (res.writeHead(502, { 'content-type': 'text/html' }), res.end('Bad Gateway'));
-  if (auth !== `Bearer ${TOKEN}`) return json(res, 401, { errcode: 'M_UNKNOWN_TOKEN', error: 'Unrecognised access token.' });
+  const replacement = p.startsWith('/other/');
+  if (replacement) replacementAuth.push(auth);
+  if (replacement && replacementUnavailable) return json(res, 502, { error: 'Replacement homeserver unavailable' });
+  if (auth !== `Bearer ${replacement ? FRESH : TOKEN}`) return json(res, 401, { errcode: 'M_UNKNOWN_TOKEN', error: 'Unrecognised access token.' });
   if (p.endsWith('/account/whoami')) {
     hs.whoamis++;
-    return json(res, 200, { user_id: BOT, device_id: 'DEV' });
+    return json(res, 200, replacement ? replacementIdentity : { user_id: BOT, device_id: 'DEV' });
   }
   if (p.endsWith('/sync')) {
     if (hs.mode === 'unknown_token') return json(res, 401, { errcode: 'M_UNKNOWN_TOKEN', error: 'Access token has expired.' });
@@ -184,16 +223,43 @@ const server = http.createServer(async (req, res) => {
       hs.mode = '';
       return json(res, 400, { errcode: 'M_UNKNOWN_POS', error: 'Unknown position' });
     }
+    if (replacement) {
+      if (url.searchParams.get('since')) await sleep(200);
+      if (!res.destroyed) return json(res, 200, { next_batch: 'replacement' });
+      return;
+    }
+    if (!url.searchParams.get('since') || url.searchParams.get('full_state') === 'true') await blockSnapshot;
     if (!url.searchParams.get('since')) return json(res, 200, { next_batch: `s${++batch}`, rooms: first });
-    for (let t = 0; t < 400 && !queue.length; t += 20) await sleep(20);
-    const next = queue.shift();
-    return json(res, 200, { next_batch: `s${++batch}`, rooms: next?.rooms });
+    for (let t = 0; t < 400 && !queue.length && replay?.since !== url.searchParams.get('since') && !res.destroyed; t += 20) await sleep(20);
+    if (res.destroyed) return;
+    const pending = replay?.since === url.searchParams.get('since') ? replay : undefined;
+    const next = pending ?? queue.shift();
+    const rooms = url.searchParams.get('full_state') === 'true'
+      ? { ...next?.rooms, join: { ...Object.fromEntries(Object.entries(first.join).map(([room, data]: [string, any]) => [room, { state: data.state, summary: data.summary }])), ...next?.rooms?.join } }
+      : next?.rooms;
+    return json(res, 200, { next_batch: pending?.next ?? (next ? `s${++batch}` : url.searchParams.get('since')), rooms });
   }
   let m: RegExpExecArray | null;
+  if (/\/rooms\/[^/]+\/messages$/.test(p)) {
+    const from = url.searchParams.get('from') ?? '';
+    pageRequests.push({ from, to: url.searchParams.get('to'), dir: url.searchParams.get('dir') });
+    if (from === blockedPage?.from) await blockedPage.gate;
+    if (from === failPage) return json(res, 503, { error: 'Pagination temporarily unavailable' });
+    return json(res, 200, pages.get(from) ?? { chunk: [] });
+  }
   if ((m = /\/join\/(.+)$/.exec(p))) return (joined.push(m[1]), json(res, 200, { room_id: m[1] }));
   if ((m = /\/rooms\/([^/]+)\/send\/([^/]+)\/[^/]+$/.exec(p))) {
-    const s = { room: m[1], type: m[2], body, id: `$sent${sent.length + 1}` };
-    sent.push(s);
+    if (typeof body.body === 'string') outputAttempts.push(body.body);
+    let s = outputAccepted.get(p);
+    if (!s) {
+      s = { room: m[1], type: m[2], body, id: `$sent${sent.length + 1}` };
+      sent.push(s);
+      outputAccepted.set(p, s);
+    }
+    if (failOutput && String(body.body).includes(failOutput)) {
+      failedOutputs++;
+      return json(res, 503, { error: 'Lost Matrix send acknowledgement' });
+    }
     return json(res, 200, { event_id: s.id });
   }
   if ((m = /\/rooms\/([^/]+)\/typing\//.exec(p))) return (typingLog.push({ room: m[1], body }), json(res, 200, {}));
@@ -216,6 +282,10 @@ const news = (room: string, events: object[]) =>
   queue.push({
     rooms: { join: { [room]: { timeline: { events: events.map((e: any) => ({ event_id: `$e${++n}`, origin_server_ts: Date.now(), sender: ADA, ...e })) } } } },
   });
+const messageEvent = (id: string, body: string, origin_server_ts = Date.now()) => ({
+  type: 'm.room.message', event_id: id, sender: ADA, origin_server_ts, content: { msgtype: 'm.text', body },
+});
+const sinceNow = () => (JSON.parse(kvGet(db, 'matrix.since') ?? '{}') as { since: string }).since;
 const say = (text: string, o: { room?: string; sender?: string; content?: object; ts?: number; id?: string } = {}) =>
   news(o.room ?? DM, [{ type: 'm.room.message', sender: o.sender ?? ADA, ...(o.ts ? { origin_server_ts: o.ts } : {}), ...(o.id ? { event_id: o.id } : {}), content: { msgtype: 'm.text', body: text, ...(o.content ?? {}) } }]);
 const react = (event: string, key: string, o: { room?: string; sender?: string } = {}) => news(o.room ?? DM, [{ type: 'm.reaction', sender: o.sender ?? ADA, content: { 'm.relates_to': { rel_type: 'm.annotation', event_id: event, key } } }]);
@@ -240,6 +310,16 @@ test('Matrix: the homeserver and the token are checked with the homeserver; the 
   assert.ok(!JSON.stringify(ok).includes(TOKEN), 'the token never comes back');
   assert.equal(readSecret(db, TOKEN_NAME)?.value, TOKEN);
   assert.equal(kvGet(db, 'matrix.bot'), BOT);
+});
+
+test('Matrix: changing homeserver requires a fresh token and leaves the working connection intact on failure', async () => {
+  const calls = replacementAuth.length;
+  assert.equal((await put({ homeserver: `${HOME}/other` })).statusCode, 400);
+  assert.equal((await put({ homeserver: `${HOME}/other`, token: ` ${TOKEN} ` })).statusCode, 400);
+  assert.equal(replacementAuth.length, calls, 'the stored token never reaches the changed homeserver');
+  assert.equal((await put({ homeserver: `${HOME}/other`, token: 'syt_wrong_token' })).statusCode, 400);
+  assert.equal((await app.inject({ method: 'GET', url: '/api/matrix' })).json().homeserver, HOME);
+  assert.equal(readSecret(db, TOKEN_NAME)?.value, TOKEN);
 });
 
 test('Matrix /sync: an invitation is joined, what was said before is left alone, and the bot is known', async () => {
@@ -447,15 +527,24 @@ test('Matrix: commands are typed after “!”: sessions to pick with numbers, s
   assert.ok(last().body.body.includes('!new:') && last().body.body.includes('!as and an agent’s name') && !/(^|\s)\/new/.test(last().body.body), last().body.body);
 });
 
-test('Matrix: an encrypted room is told once that it cannot be read', async () => {
-  const creates = did.filter((x) => x.what === 'create').length;
-  news(CRYPT, [{ type: 'm.room.encrypted', content: { algorithm: 'm.megolm.v1.aes-sha2', ciphertext: 'x' } }]);
-  await until('told', () => messages(CRYPT).length === 1);
-  assert.match(last(CRYPT).body.body, /encrypted.*without encryption/s);
-  news(CRYPT, [{ type: 'm.room.encrypted', content: { algorithm: 'm.megolm.v1.aes-sha2', ciphertext: 'y' } }]);
-  await sleep(150);
-  assert.equal(messages(CRYPT).length, 1, 'once');
-  assert.equal(did.filter((x) => x.what === 'create').length, creates, 'nothing reached an agent');
+test('Matrix: initial state, timeline encryption and ciphertext all block plaintext application content', async () => {
+  const before = did.length;
+  const rooms = [CRYPT, INITIAL_TIMELINE_CRYPT, MESSAGE_CRYPT];
+  for (const room of rooms) say('plaintext in an encrypted room', { room });
+  say('encryption check completed', { id: '$encryption-check-completed' });
+  await until('events in every encrypted room were processed', () => did.at(-1)?.text === 'encryption check completed');
+  assert.deepEqual(did.slice(before).map((x) => x.text), ['encryption check completed']);
+  assert.ok(roomPuts.every((room) => !rooms.includes(room)), 'initial history and plaintext produce zero PUTs');
+});
+
+test('Matrix: encrypted messages never cause a PUT, even when repeated', async () => {
+  const start = sinceNow();
+  news(CRYPT, [
+    { type: 'm.room.encrypted', content: { algorithm: 'm.megolm.v1.aes-sha2', ciphertext: 'x' } },
+    { type: 'm.room.encrypted', content: { algorithm: 'm.megolm.v1.aes-sha2', ciphertext: 'y' } },
+  ]);
+  await until('both ciphertext events are consumed', () => sinceNow() !== start);
+  assert.ok(!roomPuts.includes(CRYPT));
 });
 
 test('Matrix: pictures, files and voice messages come with the message, from the media address that needs a sign-in or, failing that, the older one; a caption is the words', async () => {
@@ -486,6 +575,151 @@ test('Matrix: pictures, files and voice messages come with the message, from the
 
 // ---- the connection itself ------------------------------------------------------------------------
 
+test('Matrix: limited timelines recover pages in chronological order and deduplicate events', async () => {
+  const event = (id: string, body: string) => ({ type: 'm.room.message', event_id: id, sender: ADA, origin_server_ts: Date.now(), content: { msgtype: 'm.text', body } });
+  pages.set('page1', { chunk: [event('$gap2', 'gap two'), event('$gap1', 'gap one')], end: 'page2' });
+  pages.set('page2', { chunk: [event('$gap0', 'gap zero')] });
+  const before = did.length;
+  queue.push({ rooms: { join: { [DM]: { timeline: { limited: true, prev_batch: 'page1', events: [event('$gap2', 'gap two'), event('$gap3', 'gap three')] } } } } });
+  await until('recovered messages', () => did.length >= before + 4);
+  assert.deepEqual(did.slice(before).map((x) => x.text), ['gap zero', 'gap one', 'gap two', 'gap three']);
+  assert.deepEqual(pageRequests.slice(-2).map((p) => p.from), ['page1', 'page2']);
+});
+
+test('Matrix: the sync position waits for dispatch to finish', async () => {
+  const previous = kvGet(db, 'matrix.since');
+  let release!: () => void;
+  blockCreate = new Promise<void>((resolve) => { release = resolve; });
+  const count = did.length;
+  news(DM, [
+    messageEvent('$blocked-first', '!new blocked dispatch'),
+    messageEvent('$blocked-second', 'after blocked dispatch'),
+  ]);
+  try {
+    await sleep(200);
+    assert.equal(kvGet(db, 'matrix.since'), previous);
+    assert.equal(did.length, count, 'later events wait for the blocked event');
+  } finally {
+    release();
+    blockCreate = null;
+  }
+  await until('position committed', () => kvGet(db, 'matrix.since') !== previous);
+  assert.deepEqual(did.slice(count).map((x) => x.text), ['blocked dispatch', 'after blocked dispatch']);
+});
+
+test('Matrix: a transient session failure holds the cursor and retries after a restart without delivering completed events again', async () => {
+  const key = did.findLast((x) => x.what === 'create')!.key!;
+  summaries.get(key)!.live = { status: 'idle' } as never;
+  const since = sinceNow();
+  const before = did.length;
+  failedSend = 'retry me';
+  replay = { since, next: 'retry-complete', rooms: { join: { [DM]: { timeline: { events: [
+    messageEvent('$retry-earlier', 'finish me'),
+    messageEvent('$retry-later', failedSend),
+    messageEvent('$retry-last', 'then me'),
+  ] } } } } };
+  try {
+    await viewUntil('the session error', (v) => v.note === 'Session temporarily unavailable');
+    assert.equal(sinceNow(), since);
+    assert.deepEqual(did.slice(before).map((x) => x.text), ['finish me']);
+    await stopMatrix();
+    failedSend = undefined;
+    matrix.start!(d);
+    await until('the whole batch commits', () => sinceNow() === 'retry-complete');
+    assert.deepEqual(did.slice(before).map((x) => x.text), ['finish me', 'retry me', 'then me']);
+  } finally {
+    failedSend = undefined;
+    replay = undefined;
+  }
+});
+
+test('Matrix: a lost send acknowledgement retries with the original transaction after restart, without repeating dispatch', async () => {
+  const since = sinceNow();
+  const before = did.length;
+  const sends = messages(DM).length;
+  failOutput = 'On it:';
+  const failures = failedOutputs;
+  replay = { since, next: 'outbox-complete', rooms: { join: { [DM]: { timeline: { events: [
+    messageEvent('$new-with-lost-ack', '!new Create exactly one session'),
+  ] } } } } };
+  try {
+    await until('the accepted message with a lost acknowledgement', () => failedOutputs > failures);
+    assert.equal(sinceNow(), since);
+    assert.equal(did.length, before + 1);
+    await stopMatrix();
+    failOutput = undefined;
+    // The age limit applies when accepting an inbound event. Already-queued replies must
+    // survive a longer outage, even if the new sync has a different timeline.
+    const aged = db.prepare('update matrix_events set expires_at = ? where id = ? and outbox is not null').run(Date.now() - 1000, '$new-with-lost-ack');
+    assert.equal(aged.changes, 1);
+    replay.rooms.join[DM] = { timeline: { events: [messageEvent('$after-lost-ack', 'After the pending reply')] } };
+    const attempted = outputAttempts.length;
+    matrix.start!(d);
+    await until('the pending send completes', () => sinceNow() === 'outbox-complete');
+    assert.deepEqual(did.slice(before).map((x) => x.text), ['Create exactly one session', 'After the pending reply']);
+    assert.deepEqual(outputAttempts.slice(attempted).filter((m) => m.startsWith('On it:')), [messages(DM)[sends].body.body]);
+    assert.equal(messages(DM).slice(sends).filter((m) => m.body.body.startsWith('On it:')).length, 1);
+  } finally {
+    failOutput = undefined;
+    replay = undefined;
+  }
+});
+
+test('Matrix: a transient approval failure retries the reaction before advancing the cursor', async () => {
+  const key = did.findLast((x) => x.what === 'create')!.key!;
+  await notice(d, {
+    key, kind: 'waiting', title: 'Retry approval', body: 'Needs your approval', agent: 'claude', at: Date.now(),
+    approval: { id: 'retry-approval', title: 'Confirm', detail: 'Details', approve: { id: 'allow', label: 'Allow' }, deny: { id: 'deny', label: 'Deny' } },
+  });
+  const since = sinceNow();
+  const previous = did.length;
+  const event = { ...messageEvent('$retry-approval', ''), type: 'm.reaction',
+    content: { 'm.relates_to': { rel_type: 'm.annotation', event_id: last().id, key: '✅' } } };
+  replay = { since, next: 'approval-complete', rooms: { join: { [DM]: { timeline: { events: [event] } } } } };
+  failedAnswer = true;
+  try {
+    await viewUntil('the approval error', (v) => v.note === 'Approval temporarily unavailable');
+    assert.equal(sinceNow(), since);
+    failedAnswer = false;
+    await until('the approval commits', () => sinceNow() === 'approval-complete');
+    assert.deepEqual(did.slice(previous).map((x) => x.text), ['retry-approval']);
+  } finally {
+    failedAnswer = false;
+    replay = undefined;
+  }
+});
+
+test('Matrix: a failed gap keeps the old cursor, paginates through filtered empty pages and ignores stale events', async () => {
+  const since = sinceNow();
+  pages.set('gap-empty', { chunk: [], end: 'gap-unavailable' });
+  pages.set('gap-unavailable', { chunk: [
+    messageEvent('$stale-recovered', 'must remain stale', Date.now() - 60 * 60_000),
+  ], end: 'gap-after-stale' });
+  pages.set('gap-after-stale', { chunk: [
+    messageEvent('$recovered', 'oldest recent message'),
+  ], end: since });
+  failPage = 'gap-unavailable';
+  const before = did.length;
+  const requests = pageRequests.length;
+  replay = { since, next: 'gap-complete', rooms: { join: { [DM]: { timeline: { limited: true, prev_batch: 'gap-empty', events: [
+    messageEvent('$after-gap', 'latest message'),
+  ] } } } } };
+  try {
+    await viewUntil('the page error', (v) => v.note === 'Pagination temporarily unavailable');
+    assert.equal(sinceNow(), since);
+    assert.equal(did.length, before);
+    failPage = undefined;
+    await until('the repaired gap commits', () => sinceNow() === 'gap-complete');
+    assert.deepEqual(did.slice(before).map((x) => x.text), ['oldest recent message', 'latest message']);
+    const recoveredPages = pageRequests.slice(requests);
+    assert.deepEqual(recoveredPages.slice(-3).map((q) => q.from), ['gap-empty', 'gap-unavailable', 'gap-after-stale']);
+    assert.ok(recoveredPages.every((q) => q.to === since && q.dir === 'b'));
+  } finally {
+    failPage = undefined;
+    replay = undefined;
+  }
+});
+
 test('Matrix: a position the homeserver forgot starts from the present; a homeserver that is down is waited for, and heard again when it is back', async () => {
   const opens = syncs.length;
   hs.mode = 'unknown_pos';
@@ -498,8 +732,123 @@ test('Matrix: a position the homeserver forgot starts from the present; a homese
   hs.mode = '';
   await viewUntil('running once it answers', (x) => x.state === 'running' && x.note === undefined, 8000);
   const count = did.length;
+  const position = sinceNow();
   say('Back again');
-  await until('heard', () => did.length > count);
+  await until('heard and committed', () => did.length > count && sinceNow() !== position);
+});
+
+test('Matrix: a limited timeline blocks outgoing content during pagination and after recovering encryption', async () => {
+  const beforePair = sinceNow();
+  const code = (await app.inject({ method: 'POST', url: '/api/matrix/pair' })).json().pairing.code;
+  say(code, { room: GAP_CRYPT });
+  await until('the room is linked and its acknowledgement is committed', () => sinceNow() !== beforePair && linkedChats(d).some((c) => c.id === GAP_CRYPT));
+  const puts = () => roomPuts.filter((r) => r === GAP_CRYPT).length;
+  const before = puts();
+  const sendNotification = () => notice(d, { key: 'codex:gap-notice', kind: 'done', title: 'Private results', body: 'Private detail', agent: 'codex', at: Date.now() });
+
+  let release!: () => void;
+  blockedPage = { from: 'encryption-after-stale', gate: new Promise<void>((resolve) => { release = resolve; }) };
+  const since = sinceNow();
+  pages.set('encryption-gap', {
+    chunk: [messageEvent('$stale-before-encryption-gap', 'Stale text', Date.now() - 60 * 60_000)],
+    end: 'encryption-after-stale',
+  });
+  pages.set('encryption-after-stale', {
+    chunk: [{ ...messageEvent('$recovered-encryption', '', Date.now() - 60 * 60_000), type: 'm.room.encryption' }],
+    end: since,
+  });
+  replay = { since, next: 'encryption-gap-complete', rooms: { join: { [GAP_CRYPT]: { timeline: { limited: true, prev_batch: 'encryption-gap', events: [
+    messageEvent('$after-encryption-gap', 'Do not answer or try to pair'),
+  ] } } } } };
+  try {
+    await until('pagination reaches the held page', () => pageRequests.some((p) => p.from === 'encryption-after-stale'));
+    await sendNotification();
+    assert.equal(puts(), before);
+    release();
+    await until('the gap with encryption commits', () => sinceNow() === 'encryption-gap-complete');
+    await sendNotification();
+    assert.equal(puts(), before);
+  } finally {
+    release();
+    blockedPage = undefined;
+    replay = undefined;
+    await app.inject({ method: 'DELETE', url: `/api/matrix/chats/${encodeURIComponent(GAP_CRYPT)}` });
+  }
+});
+
+test('Matrix: incremental encryption state blocks commands and existing approval buttons in the same batch', async () => {
+  const key = did.find((x) => x.text === 'Fix the login page')!.key!;
+  await notice(d, {
+    key, kind: 'waiting', title: 'Pending group approval', body: 'Needs your approval', agent: 'claude', at: Date.now(),
+    approval: { id: 'group-approval', title: 'Confirm', detail: 'Details', approve: { id: 'allow', label: 'Allow' }, deny: { id: 'deny', label: 'Deny' } },
+  });
+  const approval = last(GROUP);
+  const before = did.length;
+  const puts = roomPuts.length;
+  const since = sinceNow();
+  replay = { since, next: 'incremental-encryption-complete', rooms: { join: { [GROUP]: {
+    state: { events: [{ type: 'm.room.encryption', event_id: '$group-encryption' }] },
+    timeline: { events: [
+      messageEvent('$group-plaintext', `${BOT}: !new sensitive task`),
+      { ...messageEvent('$group-reaction', ''), type: 'm.reaction', content: { 'm.relates_to': { rel_type: 'm.annotation', event_id: approval.id, key: '✅' } } },
+    ] },
+  } } } };
+  try {
+    await until('incremental encryption commits', () => sinceNow() === 'incremental-encryption-complete');
+    assert.equal(did.length, before);
+    assert.equal(roomPuts.length, puts);
+  } finally {
+    replay = undefined;
+  }
+});
+
+test('Matrix: startup and encrypted rooms suppress replies, notifications, reactions, typing and inbound plaintext', async () => {
+  const key = did.findLast((x) => x.what === 'create')!.key!;
+  const notification: NotifyEvent = {
+    key, kind: 'waiting', title: 'Sensitive approval', body: 'Sensitive body', agent: 'claude', at: Date.now(),
+    approval: { id: 'sensitive', title: 'Confirm', detail: 'Sensitive details', approve: { id: 'allow', label: 'Allow' }, deny: { id: 'deny', label: 'Deny' } },
+  };
+  await notice(d, notification);
+  const approval = last().id;
+  const count = did.length;
+  const dmPuts = () => roomPuts.filter((room) => room === DM).length;
+  const puts = dmPuts();
+  let release!: () => void;
+  blockSnapshot = new Promise<void>((resolve) => { release = resolve; });
+  const since = sinceNow();
+  replay = { since, next: 'encrypted-complete', rooms: { join: { [DM]: { timeline: { events: [
+    messageEvent('$plaintext-before-encryption', 'Private application content'),
+    { ...messageEvent('$reaction-before-encryption', ''), type: 'm.reaction', content: { 'm.relates_to': { rel_type: 'm.annotation', event_id: approval, key: '✅' } } },
+    { type: 'm.room.encryption', event_id: '$switch-encryption', content: { algorithm: 'm.megolm.v1.aes-sha2' } },
+    { ...messageEvent('$encrypted-dm', ''), type: 'm.room.encrypted' },
+  ] } } } } };
+  try {
+    await stopMatrix();
+    matrix.start!(d);
+    await notice(d, notification);
+    await matrix.turnEnd!(turn(key), d);
+    assert.equal(dmPuts(), puts);
+    release();
+    blockSnapshot = undefined;
+    await until('the encryption batch commits', () => sinceNow() === 'encrypted-complete');
+    assert.equal(did.length, count);
+    assert.equal(dmPuts(), puts);
+    await stopMatrix();
+    replay = undefined;
+    matrix.start!(d);
+    say('still private', { id: '$plaintext-after-restart' });
+    news(DM, [{ type: 'm.room.encrypted' }]);
+    await viewUntil('running with persisted encryption', (v) => v.state === 'running');
+    await until('the post-restart events are consumed', () => queue.length === 0 && sinceNow() !== 'encrypted-complete');
+    await notice(d, notification);
+    await matrix.turnEnd!(turn(key), d);
+    assert.equal(did.length, count);
+    assert.equal(dmPuts(), puts);
+  } finally {
+    release();
+    blockSnapshot = undefined;
+    replay = undefined;
+  }
 });
 
 test('Matrix: a token the homeserver no longer takes is an error that says so, not a retry', async () => {
@@ -522,6 +871,56 @@ test('Matrix: disconnecting removes the token and unlinks every chat; unlinking 
   assert.equal((await app.inject({ method: 'POST', url: '/api/matrix/pair' })).statusCode, 400);
 });
 
+test('Matrix: a valid homeserver switch clears connection-specific state even with the same bot ID', async () => {
+  assert.equal((await put({ homeserver: HOME, token: TOKEN })).statusCode, 200);
+  await viewUntil('the original connection runs', (v) => v.state === 'running');
+  kvSet(db, 'matrix.chats', JSON.stringify([{ id: DM, user: ADA, name: 'Ada', kind: 'dm', at: Date.now() }]));
+  for (const name of ['sessions', 'current', 'asNext']) kvSet(db, `matrix.${name}`, JSON.stringify({ [DM]: 'old' }));
+  const position = kvGet(db, 'matrix.since');
+  const polls = syncs.length;
+  const links = linkedChats(d);
+  const pairing = (await app.inject({ method: 'POST', url: '/api/matrix/pair' })).json().pairing.code;
+  const previousChecks = hs.whoamis;
+  assert.equal((await put({ homeserver: ` ${HOME}/ ` })).statusCode, 200, 'the normalized address is unchanged');
+  assert.ok(hs.whoamis > previousChecks);
+  await viewUntil('the original connection resumes', (v) => v.state === 'running');
+  assert.deepEqual(linkedChats(d), links);
+  const saved = kvGet(db, 'matrix.since');
+  assert.ok(syncs.slice(polls).every((poll) => poll.since !== null), 'an equivalent homeserver never restarts from initial history');
+  assert.equal((await put({ homeserver: `${HOME}/other`, token: FRESH, as: 'missing-agent' })).statusCode, 404);
+  replacementIdentity = {};
+  assert.equal((await put({ homeserver: `${HOME}/other`, token: FRESH })).statusCode, 400);
+  assert.equal(kvGet(db, 'matrix.since'), saved);
+  assert.equal(readSecret(db, TOKEN_NAME)?.value, TOKEN);
+  assert.equal((await app.inject({ method: 'GET', url: '/api/matrix' })).json().pairing.code, pairing);
+  replacementUnavailable = true;
+  const unavailable = await put({ homeserver: `${HOME}/other`, token: FRESH });
+  replacementUnavailable = false;
+  assert.equal(unavailable.statusCode, 400);
+  assert.deepEqual(linkedChats(d), links);
+  assert.equal(kvGet(db, 'matrix.since'), saved);
+  assert.equal(readSecret(db, TOKEN_NAME)?.value, TOKEN);
+  const active = (await app.inject({ method: 'GET', url: '/api/matrix' })).json();
+  assert.equal(active.homeserver, HOME);
+  assert.equal(active.state, 'running');
+  const before = messages(DM).length;
+  say('!help');
+  await until('the original connection still replies', () => messages(DM).length === before + 1);
+  assert.match(last().body.body, /^Send what you want done/);
+  replacementIdentity = { user_id: BOT };
+  assert.equal((await put({ homeserver: `${HOME}/other`, token: FRESH })).statusCode, 200);
+  await viewUntil('the replacement connection runs', (v) => v.state === 'running' && v.homeserver.endsWith('/other'));
+  assert.equal(readSecret(db, TOKEN_NAME)?.value, FRESH);
+  assert.notEqual(kvGet(db, 'matrix.since'), position);
+  assert.equal(JSON.parse(kvGet(db, 'matrix.since')!).home, `${HOME}/other`);
+  assert.equal(kvGet(db, 'matrix.encrypted'), '');
+  assert.deepEqual(linkedChats(d), []);
+  for (const name of ['sessions', 'current', 'asNext']) assert.deepEqual(JSON.parse(kvGet(db, `matrix.${name}`) ?? '{}'), {});
+  assert.equal((await app.inject({ method: 'GET', url: '/api/matrix' })).json().pairing, undefined);
+  assert.equal((await put({ token: null })).statusCode, 200);
+  assert.equal((await put({ homeserver: HOME, token: TOKEN })).statusCode, 200);
+});
+
 for (const [name, fn] of tests) {
   try {
     await fn();
@@ -532,7 +931,7 @@ for (const [name, fn] of tests) {
     process.exitCode = 1;
   }
 }
-stopMatrix();
+await stopMatrix();
 server.close();
 server.closeAllConnections();
 await app.close();

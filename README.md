@@ -191,7 +191,7 @@ You keep your plan, and you don't start from nothing.
   view for its answer, and you run it whenever you like.
 - **"Train this on a free GPU and tell me when it's done"**: the run waits for a GPU, then you get live charts and, for
   a sweep, a results table for your paper.
-- **From Telegram, Discord, Slack or Matrix**: a photo of a receipt, a file or a voice message to one of your agents.
+- **From Telegram, Discord, Slack or Matrix**: a photo of a receipt, a file or a voice message to one of your agents. [Matrix](docs/guide/20-devices.md) works in unencrypted rooms only.
 
 ## How it compares
 

@@ -92,7 +92,7 @@ Hydor 可以在任何浏览器中使用：在你的手机上、在另一台电�
   
   清单会开启 Socket Mode，订阅私信和提及，添加 `/hydor` 命令，并请求这些机器人权限范围：`app_mentions:read`、`chat:write`、`commands`、`files:read`（用于你发给它的文件）、`im:history`、`reactions:write` 和 `users:read`。
 
-- **Matrix**：在你的 homeserver（Synapse 或其他）上为 Hydor 创建一个用户，如 `@hydor:your-server`（Synapse 可用 `register_new_matrix_user` 或管理 API）。用该用户登录一次以获取其访问令牌：**复制登录命令**（位于 [Matrix](/settings?s=chat&find=Matrix) 行的步骤中）会复制一条 `curl` 命令；填入用户名和密码，在你自己的终端中运行，并从返回结果中取出 `access_token`。把 homeserver 的地址（如 `https://matrix.example.com`）和令牌粘贴到该行，然后点按 **连接**。接着创建一个**不启用端到端加密**的房间，邀请机器人用户（它会自动加入），再关联该房间。启用了端到端加密的房间暂时无法读取：机器人会在那里说明一次，而房间的加密事后无法关闭，所以请新建一个房间。
+- **Matrix**：在你的 homeserver（Synapse 或其他）上为 Hydor 创建一个用户，如 `@hydor:your-server`（Synapse 可用 `register_new_matrix_user` 或管理 API）。用该用户登录一次以获取其访问令牌：**复制登录命令**（位于 [Matrix](/settings?s=chat&find=Matrix) 行的步骤中）会复制一条 `curl` 命令；填入用户名和密码，在你自己的终端中运行，并从返回结果中取出 `access_token`。把 homeserver 的地址（如 `https://matrix.example.com`）和令牌粘贴到该行，然后点按 **连接**。接着创建一个**不启用端到端加密**的房间，邀请机器人用户（它会自动加入），再关联该房间。房间启用加密后，Matrix 不会向其中发送回复、通知或审批请求。切换 homeserver 需要新令牌；新令牌验证成功前，当前连接会继续保持。
 
 连接之后，它下面的第一行会显示机器人的名称和它正在做什么（“正在监听消息”，或者出了什么问题：Discord 的 Message Content Intent 没有开启，或 Slack 应用缺少某个权限范围）。
 

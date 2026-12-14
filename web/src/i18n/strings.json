@@ -34143,5 +34143,10 @@
 "The instructions and sources exceed 28,000 characters. Shorten the input for this step, which cannot read files.":"server/apps/flow.ts",
 "The review is too long to show in full. Shorten it before asking for approval.":"server/apps/flow.ts",
 "Prepare the sources":"server/apps/templates-audio.ts",
-"Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.":"server/apps/templates-audio.ts"
+"Send the words, voices and delivery instructions below to Gemini TTS through OpenRouter? The provider may charge for the audio. Choose No to keep only the script.":"server/apps/templates-audio.ts",
+"A different homeserver needs a fresh access token.":"server/chatapps/matrix.ts",
+"Invalid Matrix messages page":"server/chatapps/matrix.ts",
+"Limited Matrix timeline has no pagination token":"server/chatapps/matrix.ts",
+"Matrix pagination did not advance":"server/chatapps/matrix.ts",
+"The homeserver could not be checked: {0}":"server/chatapps/matrix.ts"
 }
