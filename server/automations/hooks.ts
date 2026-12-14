@@ -113,13 +113,15 @@ export function hookRoutes(d: Deps) {
       const call: HookCall = { body: parseBody(raw, String(req.headers['content-type'] ?? '')), raw, headers: req.headers as Record<string, unknown>, query };
       const r = await d.scheduler.webhook((req.params as { secret: string }).secret, call);
       const url = (key?: string) => (key ? `${d.publicBase()}/s/${encodeURIComponent(key)}` : undefined);
-      if (r.status === 'skipped') return reply.code(200).send({ ok: true, status: 'skipped', reason: r.reason });
+      if (r.status === 'skipped') return reply.code(200).send({ ok: true, status: 'skipped', reason: r.reason, receipt: r.receipt, disposition: r.disposition });
+      if (r.status === 'queued' || r.status === 'coalesced') return reply.code(202).send({ ok: true, status: r.status, receipt: r.receipt });
       const dup = r.status === 'duplicate' ? { duplicate: true } : {};
+      const delivery = r.receipt ? { status: r.status, receipt: r.receipt, disposition: r.disposition } : {};
       const wait = Math.min(Math.max(Number(query.wait) || 0, 0), MAX_WAIT);
-      if (!wait) return reply.code(r.status === 'duplicate' ? 200 : 202).send({ ok: true, ...dup, session: r.key, run: r.runId, url: url(r.key) });
+      if (!wait || (r.receipt && !r.runId)) return reply.code(r.status === 'duplicate' ? 200 : 202).send({ ok: true, ...dup, ...delivery, session: r.key, run: r.runId, url: url(r.key) });
       const done = r.runId ? await d.scheduler.waitRun(r.runId, wait * 1000) : null;
-      if (!done) return reply.code(202).send({ status: 'running', ...dup, key: r.key, url: url(r.key), run: r.runId });
-      return reply.code(200).send({ status: done.status, ...dup, reply: done.reply ?? '', summary: done.summary, key: done.key, url: url(done.key), run: done.id });
+      if (!done) return reply.code(202).send({ ...delivery, status: 'running', ...dup, key: r.key, url: url(r.key), run: r.runId });
+      return reply.code(200).send({ ...delivery, status: done.status, ...dup, reply: done.reply ?? '', summary: done.summary, key: done.key, url: url(done.key), run: done.id });
     });
   });
 }

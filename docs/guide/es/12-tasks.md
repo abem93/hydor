@@ -255,7 +255,7 @@ Cómo se comporta un vigilante:
 
 ## Iniciar ejecuciones desde otro servicio con un webhook
 
-Un webhook es una dirección a la que llama otro servicio cuando ocurre algo: GitHub cuando se abre un pull request, un formulario cuando alguien lo envía, un script tuyo. Elige **Webhook** en **Cuándo** y guarda la tarea para obtener su dirección (“Guarda la tarea para obtener su dirección; cada llamada a ella inicia una ejecución”). Aparece en la fila de la tarea, con un botón de copiar.
+Un webhook es una dirección a la que llama otro servicio cuando ocurre algo: GitHub cuando se abre un pull request, un formulario cuando alguien lo envía, un script tuyo. Elige **Webhook** en **Cuándo** y guarda la tarea para obtener su dirección. Aparece en la fila de la tarea, con un botón de copiar.
 
 ![El formulario de una tarea con webhook: el secreto de firma, el encabezado de la firma y el filtro que solo deja pasar los pull requests abiertos](images/tasks-webhook.webp)
 
@@ -282,9 +282,23 @@ Las opciones bajo la dirección:
 Qué hace la dirección con las llamadas:
 
 - Un envío repetido con la misma Idempotency-Key o el mismo id de envío (GitHub, Gitea y GitLab dan uno a cada envío) se ejecuta una sola vez. Los ids se recuerdan durante una semana.
-- Una llamada que llega en los cinco segundos siguientes a la última ejecución de la tarea se rechaza, de modo que una ráfaga de llamadas inicia una sola ejecución.
+- Con **Predeterminado (sin clave de asunto)**, una llamada que llega en los cinco segundos siguientes a la última ejecución de la tarea se rechaza, de modo que una ráfaga de llamadas inicia una sola ejecución.
 - Una tarea pausada rechaza las llamadas. Una llamada puede tener hasta 2 MB.
 - La llamada se responde de inmediato, con un enlace a la sesión de la ejecución. Añade `?wait=60` a la dirección para esperar en la respuesta hasta 60 segundos la contestación del agente (hasta 300); una ejecución que siga en marcha para entonces responde con un enlace a ella.
+
+### Concurrencia de webhooks
+
+Elige qué ocurre cuando llega una llamada para un asunto que ya tiene una ejecución. En **Clave de asunto** introduce un campo como `{{body.pull_request.number}}`. Debe contener un número, texto no vacío o un valor booleano. Si la tarea recibe pull requests de varios repositorios, incluye el repositorio en el valor. Las llamadas sin un asunto válido se omiten.
+
+- **Poner en cola por orden de llegada** inicia las llamadas pendientes del asunto en el orden en que llegaron.
+- **Conservar solo la última llamada pendiente** reemplaza la llamada pendiente del asunto. La ejecución actual continúa.
+- **Omitir mientras esté ocupado** omite las nuevas llamadas para asuntos con una ejecución en curso o una entrega pendiente.
+
+Los asuntos distintos pueden ejecutarse en paralelo. Usa esta opción en tareas que abren una sesión nueva o ejecutan una app. Las ejecuciones y repeticiones manuales no tienen clave de asunto.
+
+Una tarea admite hasta 50 llamadas pendientes, con un máximo de 256 KiB de datos insertados por entrega. La cola se conserva al reiniciar o pausar. Si se alcanza el límite diario, las llamadas ya aceptadas pueden comenzar después de medianoche. Cambiar la asignación, la firma, el filtro, la instrucción o las respuestas de la app vacía la cola.
+
+Abre **Entregas del webhook** en el editor de la tarea guardada. Una llamada en cola o que reemplaza a otra devuelve un recibo de inmediato, aun con `?wait=60`. Una vez iniciada, repetirla con el mismo identificador de entrega devuelve su ejecución. Si el inicio se interrumpe, se registra el fallo y la cola puede continuar.
 
 ## Dar una nueva dirección a una tarea con webhook
 
@@ -539,6 +553,7 @@ Las opciones de **Cuándo** y los tipos de vigilante se desplazan hacia los lado
 
 ## Pídeselo a un agente
 
+- «En mi webhook de pull requests, ejecuta en paralelo los distintos pull requests y conserva solo la última actualización pendiente de cada uno».
 - “Cada día laborable a las 7:30, dame el tiempo en Atenas y las noticias de IA desde ayer.”
 - “Recuérdame el viernes a las 9 llamar al dentista.”
 - “Haz que mi resumen de la mañana se ejecute en Automático.”

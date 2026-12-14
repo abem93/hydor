@@ -255,7 +255,7 @@ Como um observador se comporta:
 
 ## Iniciar execuções a partir de outro serviço com um webhook
 
-Um webhook é um endereço que outro serviço chama quando algo acontece: o GitHub quando um pull request é aberto, um formulário quando alguém o envia, um script seu. Escolha **Webhook** em **Quando** e salve a tarefa para receber o endereço dela ("Salve a tarefa para obter o endereço; cada chamada a ele inicia uma execução"). Ele aparece na linha da tarefa, com um botão de copiar.
+Um webhook é um endereço que outro serviço chama quando algo acontece: o GitHub quando um pull request é aberto, um formulário quando alguém o envia, um script seu. Escolha **Webhook** em **Quando** e salve a tarefa para receber o endereço dela. Ele aparece na linha da tarefa, com um botão de copiar.
 
 ![O formulário de uma tarefa de webhook: o segredo de assinatura, o cabeçalho da assinatura e o filtro que deixa passar somente pull requests abertos](images/tasks-webhook.webp)
 
@@ -282,9 +282,23 @@ As opções abaixo do endereço:
 O que o endereço faz com as chamadas:
 
 - Uma entrega reenviada com a mesma Idempotency-Key ou o mesmo id de entrega (GitHub, Gitea e GitLab dão um a cada entrega) é executada uma só vez. Os ids são lembrados por uma semana.
-- Uma chamada feita até cinco segundos depois da última execução da tarefa é rejeitada, de modo que uma rajada de chamadas inicia uma única execução.
+- Com **Padrão (sem chave de assunto)**, uma chamada feita até cinco segundos depois da última execução da tarefa é rejeitada, de modo que uma rajada de chamadas inicia uma única execução.
 - Uma tarefa pausada recusa chamadas. Uma chamada pode ter até 2 MB.
 - A chamada é respondida na hora, com um link para a sessão da execução. Acrescente `?wait=60` ao endereço para esperar até 60 segundos pela resposta do agente (até 300); uma execução que ainda estiver em andamento até lá responde com um link para ela.
+
+### Concorrência de webhooks
+
+Escolha o que acontece quando chega uma chamada para um assunto que já está em execução. Em **Chave de assunto**, informe um campo como `{{body.pull_request.number}}`. O valor deve ser um número, texto não vazio ou um valor booleano. Se a tarefa receber pull requests de vários repositórios, inclua o repositório no valor do campo. Chamadas sem um assunto válido são ignoradas.
+
+- **Enfileirar por ordem de chegada** inicia as chamadas pendentes para o assunto na ordem em que chegaram.
+- **Manter só a chamada pendente mais recente** substitui a chamada que aguarda para o assunto. A execução atual continua.
+- **Ignorar enquanto estiver ocupado** ignora novas chamadas para um assunto que já tem uma execução ou uma entrega na fila.
+
+Assuntos diferentes podem rodar ao mesmo tempo. Use essa opção com tarefas que iniciam novas sessões ou executam um app. Execuções e repetições manuais não têm chave de assunto.
+
+Uma tarefa guarda até 50 chamadas pendentes, com até 256 KiB de dados preenchidos por entrega. A fila é preservada após reiniciar ou pausar. Se o limite diário for atingido, chamadas já aceitas podem começar depois da meia-noite. Mudar o encaminhamento, a assinatura, o filtro, o prompt ou as respostas do app limpa a fila.
+
+Abra **Entregas do webhook** no editor da tarefa salva. Uma chamada enfileirada ou que substitui outra retorna um recibo imediatamente, mesmo com `?wait=60`. Depois que ela começa, uma nova chamada com o mesmo identificador de entrega retorna sua execução. Se o início for interrompido, ele é registrado como falha e a fila pode continuar.
 
 ## Dar um novo endereço a uma tarefa de webhook
 
@@ -539,6 +553,7 @@ As opções de **Quando** e os tipos de observador rolam para o lado quando não
 
 ## Pedir a um agente
 
+- “No meu webhook de pull requests, execute pull requests diferentes em paralelo e guarde só a atualização pendente mais recente de cada um.”
 - “Todo dia útil às 7h30, me dê a previsão do tempo em Atenas e as notícias de IA desde ontem.”
 - “Me lembre na sexta às 9 de ligar para o dentista.”
 - “Faça meu resumo da manhã rodar em Automático.”

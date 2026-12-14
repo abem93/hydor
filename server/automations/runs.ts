@@ -34,6 +34,8 @@ export interface RunRow {
   end_task?: number | null;
   /** The template run it started (a task that runs a template). */
   app_run: string | null;
+  /** Digest of the subject whose webhook run this is, when concurrency was set. */
+  hook_subject: string | null;
 }
 
 /** Runs kept per task. */
@@ -53,6 +55,11 @@ export function migrateRuns(db: DB) {
   if (!cols.has('app_run')) db.exec('alter table task_runs add column app_run text');
   if (!cols.has('dry')) db.exec('alter table task_runs add column dry integer');
   if (!cols.has('end_task')) db.exec('alter table task_runs add column end_task integer');
+  if (!cols.has('hook_subject')) db.exec('alter table task_runs add column hook_subject text');
+  const deliveryCols = db.prepare('pragma table_info(hook_deliveries)').all() as { name: string }[];
+  if (!deliveryCols.some((c) => c.name === 'receipt')) db.exec('alter table hook_deliveries add column receipt integer');
+  db.exec('create index if not exists hook_deliveries_receipt on hook_deliveries(receipt) where receipt is not null');
+  db.exec("create index if not exists task_runs_hook_subject on task_runs(task_id, hook_subject) where hook_subject is not null and status = 'running'");
   db.exec('create index if not exists task_runs_app on task_runs(app_run)');
   db.exec('create index if not exists task_runs_end on task_runs(task_id) where end_task = 1');
 }
@@ -77,9 +84,9 @@ export function toRun(r: RunRow): TaskRun {
   };
 }
 
-export function startRun(db: DB, r: { taskId: string; trigger: RunTrigger; input: string; rerunOf?: string; dry?: boolean }): string {
+export function startRun(db: DB, r: { taskId: string; trigger: RunTrigger; input: string; rerunOf?: string; dry?: boolean; hookSubject?: string }): string {
   const id = crypto.randomBytes(8).toString('hex');
-  db.prepare(`insert into task_runs (id, task_id, trigger, started_at, status, input, rerun_of, dry) values (?, ?, ?, ?, 'running', ?, ?, ?)`).run(
+  db.prepare(`insert into task_runs (id, task_id, trigger, started_at, status, input, rerun_of, dry, hook_subject) values (?, ?, ?, ?, 'running', ?, ?, ?, ?)`).run(
     id,
     r.taskId,
     r.trigger,
@@ -87,10 +94,11 @@ export function startRun(db: DB, r: { taskId: string; trigger: RunTrigger; input
     r.input.slice(0, MAX_INPUT),
     r.rerunOf ?? null,
     r.dry ? 1 : null,
+    r.hookSubject ?? null,
   );
   if (r.taskId) {
     // The oldest go once a task has many.
-    db.prepare(`delete from task_runs where task_id = ? and id not in (select id from task_runs where task_id = ? order by started_at desc limit ${KEEP})`).run(r.taskId, r.taskId);
+    db.prepare(`delete from task_runs where task_id = ? and status != 'running' and id not in (select id from task_runs where task_id = ? order by started_at desc limit ${KEEP})`).run(r.taskId, r.taskId);
   }
   return id;
 }
@@ -187,12 +195,13 @@ export function dropRuns(db: DB, taskId: string) {
  * Notes a webhook delivery by its id: true the first time; false for one seen within a week (a
  * retry), with the run it started.
  */
-export function firstDelivery(db: DB, taskId: string, delivery: string): { first: true } | { first: false; runId: string | null } {
-  db.prepare('delete from hook_deliveries where at < ?').run(Date.now() - 7 * 86_400_000);
+export function firstDelivery(db: DB, taskId: string, delivery: string): { first: true } | { first: false; runId: string | null; receipt: number | null } {
+  db.prepare(`delete from hook_deliveries where at < ? and not exists
+    (select 1 from hook_activity where id = hook_deliveries.receipt and disposition = 'queued')`).run(Date.now() - 7 * 86_400_000);
   const r = db.prepare('insert into hook_deliveries (task_id, delivery, at) values (?, ?, ?) on conflict do nothing').run(taskId, delivery.slice(0, 200), Date.now());
   if (r.changes) return { first: true };
-  const seen = db.prepare('select run_id from hook_deliveries where task_id = ? and delivery = ?').get(taskId, delivery.slice(0, 200)) as { run_id: string | null } | undefined;
-  return { first: false, runId: seen?.run_id ?? null };
+  const seen = db.prepare('select run_id, receipt from hook_deliveries where task_id = ? and delivery = ?').get(taskId, delivery.slice(0, 200)) as { run_id: string | null; receipt: number | null } | undefined;
+  return { first: false, runId: seen?.run_id ?? null, receipt: seen?.receipt ?? null };
 }
 
 export function deliveryRun(db: DB, taskId: string, delivery: string, runId: string | null) {
