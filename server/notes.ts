@@ -51,7 +51,11 @@ export function removeNote(db: DB, id: string) {
 }
 
 /** A session's notes, oldest first; only one kind when given. */
-export function notesOf(db: DB, key: string, kind?: string): SessionNote[] {
+export function notesOf(db: DB, key: string, kind?: string, limit?: number): SessionNote[] {
+  if (kind && limit !== undefined) {
+    const rows = db.prepare('select * from session_notes where key = ? and kind = ? order by at desc, id desc limit ?').all(key, kind, limit) as Row[];
+    return rows.reverse().map(toNote);
+  }
   const rows = (kind ? db.prepare('select * from session_notes where key = ? and kind = ? order by at').all(key, kind) : db.prepare('select * from session_notes where key = ? order by at').all(key)) as Row[];
   return rows.map(toNote);
 }

@@ -1140,6 +1140,16 @@ Tant que d’autres travaillent encore, les sous-agents terminés se replient su
 
 Un tour qui n’a démarré qu’un seul sous-agent l’affiche comme une carte d’une ligne : son icône avec un point d’état, son titre, ce qu’il est (« Sous-agent Claude Code · Explore · Sonnet 5.5 », ou « Sous-agent Hydor · Claude Code · Sonnet 5.5 », avec l’agent sous lequel il travaille et son niveau s’il en a), et où il en est.
 
+### Rejouer le travail de l’équipe
+
+Ouvrez **⋯ → Relecture de l’exécution** dans la session principale pour voir le travail de ses sous-agents Hydor, y compris les membres d’un essaim ou d’une campagne, ainsi que celui des sous-agents du programme dont l’historique est enregistré.
+
+![Relecture de l’exécution avec quatre pistes d’agents et un fichier modifié pendant des tours qui se chevauchent](images/sessions-replay.webp)
+
+Chaque agent a sa piste. Les barres indiquent les tours enregistrés et les flèches relient les délégations et les messages. Utilisez **Lire**, **Pause**, le curseur ou la liste des événements pour parcourir la relecture. Sélectionnez une lecture ou une modification pour voir le chemin du fichier. Un indicateur de fichier partagé signale que deux agents ont accédé au même chemin pendant des tours qui se chevauchent et qu’au moins l’un d’eux l’a modifié.
+
+Sélectionnez **Aller à la source** pour ouvrir l’étape dans la conversation ou la publication sur le tableau de l’équipe, si elle est disponible. Les nombres de jetons et le coût s’affichent s’ils figurent dans l’historique. La relecture présente l’activité récente et datée des sessions que vous pouvez lire.
+
 ### Arrêter un sous-agent
 
 Pour en arrêter un, pointez sa ligne (ou atteignez-la avec Tab) : **Arrêter** s’affiche à la place de sa durée ; sur un écran tactile, un petit bouton d’arrêt est toujours présent.
@@ -1351,6 +1361,7 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 - « Que compte le panneau de travail **Sous-agents et tâches** au-dessus de la zone de message, et comment ses lignes sont-elles ordonnées ? »
 - « Parmi ces sous-agents, lesquels Hydor a-t-il démarrés, et lesquels Claude Code ? »
 - « Ouvre le sous-agent qui a écrit les tests. »
+- "Rejouez le travail de cette équipe et montrez-moi où deux agents ont accédé au même fichier."
 - « Préviens la session que le retriever a été déplacé par les scripts d’évaluation, et dis-moi si elle s’arrête ou atteint sa limite. »
 - « La session à laquelle j’ai écrit tout à l’heure a-t-elle répondu à mon message ? »
 - « Lie la pull request que tu as ouverte dans ta réponse, pour que je voie si elle est fusionnée et si ses vérifications passent. »

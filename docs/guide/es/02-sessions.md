@@ -1140,6 +1140,16 @@ Mientras otros siguen trabajando, los que han terminado se pliegan en una sola l
 
 Un turno que inició un solo subagente lo muestra como una tarjeta de una línea: su icono con un punto de estado, su título, qué es (“Subagente de Claude Code · Explore · Sonnet 5.5”, o “Subagente de Hydor · Claude Code · Sonnet 5.5”, con el agente con el que trabaja y su nivel cuando los tiene), y cómo va.
 
+### Reproducir el trabajo del equipo
+
+Abre **⋯ → Reproducción de la ejecución** en la sesión principal para ver el trabajo de sus subagentes de Hydor, incluidos los de enjambres y campañas, y el de los subagentes propios del programa que tienen historial guardado.
+
+![Reproducción de la ejecución con cuatro pistas de agentes y un archivo editado durante turnos superpuestos](images/sessions-replay.webp)
+
+Cada agente tiene una pista. Las barras muestran los turnos registrados y las flechas conectan las delegaciones y los mensajes. Usa **Reproducir**, **Pausa**, el control deslizante o la lista de eventos para recorrer la reproducción. Selecciona una lectura o una edición para ver la ruta del archivo. Un indicador de archivo compartido señala que dos agentes accedieron a la misma ruta durante turnos que se solaparon y que al menos uno la editó.
+
+Selecciona **Ir a la fuente** para abrir el paso en la conversación o la publicación del tablero del equipo, si está disponible. Los tokens y el coste aparecen si se registraron en el historial. La reproducción muestra la actividad reciente con fecha de las sesiones que puedes leer.
+
 ### Detener un subagente
 
 Para detener uno, apunta a su línea (o llega a ella con Tab) y **Detener** aparece en lugar de su tiempo; en una pantalla táctil siempre hay un pequeño botón de detener.
@@ -1351,6 +1361,7 @@ El botón ⋯ en la esquina superior derecha de una sesión abre su menú. Algun
 - “¿Qué cuenta la bandeja de trabajo **Subagentes y tareas** que está sobre el cuadro de mensaje y cómo se ordenan sus filas?”
 - “¿Cuáles de estos subagentes empezó Hydor y cuáles Claude Code?”
 - “Abre el subagente que escribió las pruebas.”
+- "Reproduce el trabajo de este equipo y muéstrame dónde dos agentes accedieron al mismo archivo."
 - "Cuéntale a la sesión que los scripts de evaluación movieron el retriever, y avísame si se detiene o llega a su límite."
 - "¿Respondió la sesión a la que escribí antes a mi mensaje?"
 - "Vincula el pull request que abriste en tu respuesta, para que pueda ver si se fusionó y si sus comprobaciones pasan."

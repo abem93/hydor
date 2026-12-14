@@ -129,6 +129,7 @@ import { memoryTouchRoutes, windowOf } from './memory/deliver.ts';
 import { endRoutes } from './memory/end.ts';
 import { triggerRoutes } from './memory/triggers.ts';
 import { exportRoutes } from './session-export.ts';
+import { executionReplay } from './replay/replay.ts';
 import { isConfidential } from '../shared/confidential.ts';
 import { makeOf } from '../shared/content-asks.ts';
 import { checkExtraChange, confidentialKey, privateHelper, privateNotice } from './confidential/index.ts';
@@ -764,6 +765,14 @@ app.get('/api/sessions/:key/last-reply', async (req) => {
   const key = K(req);
   if (!sessions.summary(key) && !sessions.lives.has(key)) throw new HttpError(404, 'Session not found');
   return { text: await sessions.lastText(key) };
+});
+
+app.get('/api/sessions/:key/replay', async (req, reply) => {
+  access(req, 'view');
+  const summary = sessions.summary(K(req));
+  if (!summary) throw new HttpError(404, 'Session not found');
+  reply.header('Cache-Control', 'private, no-store');
+  return executionReplay(db, sessions, summary, getRequestUser(req));
 });
 
 app.get('/api/sessions/:key/timeline', async (req) => {

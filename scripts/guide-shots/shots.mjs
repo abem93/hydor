@@ -172,6 +172,7 @@ const working = (since, summary) => ({
 
 // The Hydor subagents' lead, made once for both themes.
 let subagentsMade = null;
+let replayMade = null;
 // The plan of the Apple Pay session, made once.
 let planMade = false;
 // Alex's rules, made once.
@@ -362,6 +363,21 @@ const SESSIONS_SHOTS = [
       return subagentsMade.live;
     },
     clip: (p) => around(p, [`js:[...document.querySelectorAll('body *')].filter((e) => e.textContent.trim().startsWith('3 Hydor subagents') && ![...e.children].some((c) => c.textContent.trim().startsWith('3 Hydor subagents'))).pop()?.closest('.rounded-xl, .rounded-2xl')`], 14),
+  }),
+  sessionPart('sessions-replay', () => `/s/${encodeURIComponent(replayMade.key)}`, {
+    setup: async (ctx) => {
+      replayMade ??= await withDb(ctx, (d) => guideSubagents(d, { replay: true }));
+      return {};
+    },
+    prepare: async (p) => {
+      await p.click(sessionMenuButton);
+      await p.click(button('Execution replay'), { wait: 1000 });
+      await p.eval(`document.querySelector('[aria-hidden="true"] button[title="File edit"]')?.click()`);
+      await sleep(350);
+      if (!(await p.eval(`document.querySelector('[aria-label="Selected event"]')?.textContent.includes('Shared file during overlapping turns')`)))
+        throw new Error('The replay shot needs a file edit that overlaps a read.');
+    },
+    clip: (p) => around(p, ['[role="dialog"][aria-label="Execution replay"]'], 12),
   }),
 ];
 

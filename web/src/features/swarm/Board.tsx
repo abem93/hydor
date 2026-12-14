@@ -1,7 +1,7 @@
 // A swarm's board: its members (what each is doing, a way in, Stop) and what they posted, newest first, with
 // the findings and the questions a tap away. A campaign's board has its parts beside the posts instead: each
 // part with how it stands and the member on it, and the members working now. It follows the posts as they come.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronRight, Circle, CircleCheck, CircleDashed, CircleX, Square } from 'lucide-react';
 import { partsTally, swarmMode, type CampaignPart, type PartStatus, type SwarmKind, type SwarmPost } from '@shared/swarm';
 import type { SessionSummary } from '@shared/types';
@@ -100,10 +100,16 @@ function PartRow({ p, member, onOpen }: { p: CampaignPart; member?: SessionSumma
   );
 }
 
-function PostRow({ p, name }: { p: SwarmPost; name: (key: string) => string }) {
+function PostRow({ p, name, selected }: { p: SwarmPost; name: (key: string) => string; selected: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!selected || !ref.current) return;
+    ref.current.focus({ preventScroll: true });
+    ref.current.scrollIntoView({ block: 'center' });
+  }, [selected]);
   const k = KIND[p.kind] ?? KIND.note;
   return (
-    <div className="py-2.5">
+    <div ref={ref} tabIndex={selected ? -1 : undefined} className={cx('py-2.5', selected && 'rounded-md bg-accent/10 px-2 ring-1 ring-accent/50')}>
       <div className="flex min-w-0 items-center gap-1.5 text-[12px] text-fg-3">
         {/* A member by its title (theirs, as written); the lead by the word for it. */}
         <span translate={p.from === p.swarm ? undefined : 'no'} className="min-w-0 truncate font-medium text-fg-2">
@@ -136,7 +142,7 @@ function PostRow({ p, name }: { p: SwarmPost; name: (key: string) => string }) {
 }
 
 /** The posts, newest first, with the findings and the questions a tap away. */
-function Posts({ swarm, name }: { swarm: string; name: (key: string) => string }) {
+function Posts({ swarm, name, postId }: { swarm: string; name: (key: string) => string; postId?: number }) {
   const b = useBoards((x) => x.byKey[swarm]);
   const [filter, setFilter] = useState<'all' | 'finding' | 'question'>('all');
   const posts = (b?.posts ?? []).filter((p) => filter === 'all' || p.kind === filter).reverse();
@@ -158,7 +164,7 @@ function Posts({ swarm, name }: { swarm: string; name: (key: string) => string }
       {posts.length ? (
         <div className="divide-y divide-line">
           {posts.map((p) => (
-            <PostRow key={p.id} p={p} name={name} />
+            <PostRow key={p.id} p={p} name={name} selected={p.id === postId} />
           ))}
         </div>
       ) : (
@@ -168,7 +174,7 @@ function Posts({ swarm, name }: { swarm: string; name: (key: string) => string }
   );
 }
 
-export function BoardDialog({ swarm, open, onClose }: { swarm: string; open: boolean; onClose: () => void }) {
+export function BoardDialog({ swarm, open, onClose, postId }: { swarm: string; open: boolean; onClose: () => void; postId?: number }) {
   const b = useBoards((x) => x.byKey[swarm]);
   const byKey = useSessions((x) => x.byKey);
   const members = useMembers(swarm);
@@ -229,7 +235,7 @@ export function BoardDialog({ swarm, open, onClose }: { swarm: string; open: boo
             )}
             {openLead}
           </div>
-          <Posts swarm={swarm} name={name} />
+          <Posts swarm={swarm} name={name} postId={postId} />
         </div>
       </Dialog>
     );
@@ -256,7 +262,7 @@ export function BoardDialog({ swarm, open, onClose }: { swarm: string; open: boo
           )}
           {openLead}
         </section>
-        <Posts swarm={swarm} name={name} />
+        <Posts swarm={swarm} name={name} postId={postId} />
       </div>
     </Dialog>
   );

@@ -422,6 +422,7 @@ On a Mac, the app puts the command on your PATH by itself.
   after another, and the SLURM jobs they submit to a cluster are followed there too. On Linux, Hydor also detects servers
   left behind by a command when they listen only on this computer ([jobs](docs/guide/31-jobs.md)).
   In a conversation, **Subagents and tasks** puts running and queued work ahead of finished work.
+- Open **Execution replay** from a lead session’s menu to play through its team’s turns, messages and file activity, including shared files touched during overlapping turns ([replay the team’s work](docs/guide/02-sessions.md#replay-the-teams-work)).
 - A paper radar and a check before you submit, experiments that wait for a free GPU, failed CI runs looked into,
   issues triaged, and large changes made by a team of agents ([researchers](docs/guide/25-researchers.md),
   [engineering](docs/guide/26-engineering.md)).

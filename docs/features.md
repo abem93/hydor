@@ -367,6 +367,8 @@ Agents (on the rail; assistants before 0.37.0) are ready-made or your own helper
 
 #### Teams and subagents
 
+- **Execution replay** in the lead session’s **⋯** menu shows recent teamwork from the saved histories you can read. Play through the events or scrub to a point on the timeline. Lanes show each agent’s turns and file activity, with arrows for delegations and messages, board posts for swarms and campaigns, and source links where available. Shared-file markers highlight edits to paths another agent touched during overlapping turns. Token counts and costs appear where the history records them.
+
 An agent hands parts of its work to others, and steps up when a reply fails a check.
 
 - **Subagents**: plain subagents on a tier the lead picks (never above its own, nor the highest its agent allows), or named agents with their own settings.

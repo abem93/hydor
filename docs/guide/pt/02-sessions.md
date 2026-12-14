@@ -1140,6 +1140,16 @@ Enquanto outros ainda trabalham, os que terminaram se recolhem em uma só linha,
 
 Um turno que iniciou apenas um subagente o mostra como um cartão de uma linha: o ícone dele com um ponto de status, o título, o que ele é (“Subagente do Claude Code · Explore · Sonnet 5.5”, ou “Subagente do Hydor · Claude Code · Sonnet 5.5”, com o agente como o qual ele trabalha e o nível dele quando tem) e como ele está.
 
+### Reproduzir o trabalho da equipe
+
+Abra **⋯ → Reprodução da execução** na sessão principal para ver o trabalho dos subagentes do Hydor, incluindo membros de enxames e campanhas, e dos subagentes do próprio programa com histórico salvo.
+
+![Reprodução da execução com quatro faixas de agentes e um arquivo editado durante turnos sobrepostos](images/sessions-replay.webp)
+
+Cada agente tem sua própria faixa. As barras indicam os turnos registrados, e as setas conectam delegações e mensagens. Use **Reproduzir**, **Pausar**, o controle deslizante ou a lista de eventos para percorrer a reprodução. Selecione uma leitura ou edição para ver o caminho do arquivo. O indicador de arquivo compartilhado mostra que dois agentes acessaram o mesmo caminho durante turnos sobrepostos e que pelo menos um deles o editou.
+
+Selecione **Ir para a fonte** para abrir a etapa na conversa ou a publicação no quadro da equipe, quando estiver disponível. A contagem de tokens e o custo aparecem quando constam no histórico. A reprodução mostra a atividade recente com data das sessões que você pode ler.
+
 ### Parar um subagente
 
 Para parar um, aponte para a linha dele (ou chegue nela com Tab) e **Parar** aparece no lugar do tempo; em uma tela de toque, um pequeno botão de parar fica sempre visível.
@@ -1351,6 +1361,7 @@ O botão ⋯ no canto superior direito de uma sessão abre o menu dela. Alguns i
 - "O que a bandeja de trabalho **Subagentes e tarefas** acima da caixa de mensagem conta, e como as linhas são ordenadas?"
 - "Quais destes subagentes o Hydor começou, e quais o Claude Code começou?"
 - "Abra o subagente que escreveu os testes."
+- "Reproduza o trabalho desta equipe e me mostre onde dois agentes acessaram o mesmo arquivo."
 - "Avise a sessão sobre o retriever que os scripts de avaliação moveram, e me avise se ela parar ou atingir o limite."
 - "A sessão para a qual escrevi antes respondeu à minha mensagem?"
 - "Vincule o pull request que você abriu na sua resposta, para eu ver se ele foi mesclado e se as verificações passam."
