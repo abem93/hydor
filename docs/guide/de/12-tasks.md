@@ -255,7 +255,7 @@ Wie sich ein Watcher verhält:
 
 ## Läufe von einem anderen Dienst per Webhook starten
 
-Ein Webhook ist eine Adresse, die ein anderer Dienst aufruft, wenn etwas passiert: GitHub, wenn ein Pull-Request geöffnet wird, ein Formular, wenn jemand es abschickt, ein Skript von dir. Wähle unter **Wann** die Option **Webhook** und speichere die Aufgabe, um ihre Adresse zu erhalten („Speichere die Aufgabe, um ihre Adresse zu erhalten; jeder Aufruf startet einen Lauf“). Sie erscheint in der Zeile der Aufgabe, mit einer Schaltfläche zum Kopieren.
+Ein Webhook ist eine Adresse, die ein anderer Dienst aufruft, wenn etwas passiert: GitHub, wenn ein Pull-Request geöffnet wird, ein Formular, wenn jemand es abschickt, ein Skript von dir. Wähle unter **Wann** die Option **Webhook** und speichere die Aufgabe, um ihre Adresse zu erhalten. Sie erscheint in der Zeile der Aufgabe, mit einer Schaltfläche zum Kopieren.
 
 ![Das Formular einer Webhook-Aufgabe: das Signaturgeheimnis, der Signatur-Header und der Filter, der nur geöffnete Pull-Requests durchlässt](images/tasks-webhook.webp)
 
@@ -282,9 +282,23 @@ Die Optionen unter der Adresse:
 Was die Adresse mit Aufrufen macht:
 
 - Eine erneut gesendete Zustellung mit demselben Idempotency-Key oder derselben Delivery-ID (GitHub, Gitea und GitLab geben jeder Zustellung eine) läuft einmal. Die IDs werden eine Woche lang gespeichert.
-- Ein Aufruf innerhalb von fünf Sekunden nach dem letzten Lauf der Aufgabe wird abgewiesen, sodass eine Folge von Aufrufen einen Lauf startet.
+- Mit **Standard (ohne Themenschlüssel)** gilt: Ein Aufruf innerhalb von fünf Sekunden nach dem letzten Lauf der Aufgabe wird abgewiesen, sodass eine Folge von Aufrufen einen Lauf startet.
 - Eine pausierte Aufgabe lehnt Aufrufe ab. Ein Aufruf kann bis zu 2 MB enthalten.
 - Der Aufruf wird sofort beantwortet, mit einem Link zur Sitzung des Laufs. Hänge `?wait=60` an die Adresse, um in der Antwort bis zu 60 Sekunden auf die Antwort des Agenten zu warten (bis zu 300); ein Lauf, der dann noch läuft, wird mit einem Link darauf beantwortet.
+
+### Webhook-Parallelität
+
+Wähle, was passiert, wenn zu einem Thema mit laufender Verarbeitung ein Aufruf eintrifft. Gib unter **Themenschlüssel** ein Feld wie `{{body.pull_request.number}}` ein. Das Feld muss eine Zahl, nicht leeren Text oder einen Wahrheitswert liefern. Empfängt die Aufgabe Pull-Requests aus mehreren Repositorys, nimm das Repository in den Feldwert auf. Aufrufe ohne gültiges Thema werden übersprungen.
+
+- **Der Reihe nach einreihen** startet wartende Aufrufe für das Thema in ihrer Ankunftsreihenfolge.
+- **Nur den neuesten wartenden Aufruf behalten** ersetzt den wartenden Aufruf für das Thema. Der laufende Lauf geht weiter.
+- **Bei laufender Verarbeitung überspringen** überspringt neue Aufrufe für ein Thema mit einem laufenden oder wartenden Aufruf.
+
+Verschiedene Themen können gleichzeitig laufen. Verwende diese Einstellung für Aufgaben, die neue Unterhaltungen starten oder eine App ausführen. Manuell gestartete oder wiederholte Läufe haben keinen Themenschlüssel.
+
+Eine Aufgabe hält bis zu 50 wartende Aufrufe mit jeweils höchstens 256 KiB ausgefüllter Eingabe. Die Warteschlange bleibt bei Neustarts und Pausen erhalten. Erreicht die Aufgabe das Tageslimit, können bereits angenommene Aufrufe nach Mitternacht starten. Änderungen an Zuordnung, Signatur, Filter, Prompt oder App-Antworten leeren die Warteschlange.
+
+Öffne **Webhook-Zustellungen** im Formular der gespeicherten Aufgabe. Ein eingereihter oder ersetzender Aufruf gibt auch mit `?wait=60` sofort eine Quittung zurück. Sobald er gestartet ist, liefert dieselbe Zustellungs-ID den zugehörigen Lauf zurück. Ein unterbrochener Start wird als Fehler erfasst, danach kann die Warteschlange weiterlaufen.
 
 ## Einem Webhook eine neue Adresse geben
 
@@ -539,6 +553,7 @@ Die Auswahlmöglichkeiten unter **Wann** und die Arten eines Beobachters scrolle
 
 ## Einen Agenten fragen
 
+- „Führe Aufrufe meines Pull-Request-Webhooks für verschiedene Pull-Requests parallel aus und behalte pro Pull-Request nur die neueste wartende Änderung.“
 - „Gib mir werktags um 7:30 das Wetter in Athen und die KI-Nachrichten seit gestern.“
 - „Erinnere mich am Freitag um 9 daran, den Zahnarzt anzurufen.“
 - „Lass meinen Morning brief auf Automatisch laufen.“

@@ -29,6 +29,7 @@ export const automations: Feature = {
     const body = (req: { body: unknown }) => (req.body ?? {}) as Record<string, any>;
     // Run history.
     app.get('/api/automations/tasks/:id/runs', async (req) => ({ runs: scheduler.runs(id(req), 50) }));
+    app.get('/api/automations/tasks/:id/webhook-deliveries', async (req) => scheduler.webhookActivity(id(req)));
     app.get('/api/automations/runs/:id', async (req) => ({ run: scheduler.run1(id(req)) }));
     app.post('/api/automations/runs/:id/rerun', async (req) => scheduler.rerun(id(req)));
     // Schedules: everything that runs by itself over a week or a month, what ran and what will (the Agents page's view),

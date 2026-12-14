@@ -365,7 +365,8 @@ On a Mac, the app puts the command on your PATH by itself.
   the checks itself, keeps a round that got closer and, in a worktree, undoes one that made things worse, asks you at
   turning points (with a swarm, its members work on what does not hold yet each round), and only it says the goal is reached ([goals](docs/guide/29-goals.md)).
 - Scheduled tasks, watchers (a new email, deal, file or ticket in a connected app, or the half hour before a meeting),
-  webhooks, and goals an agent keeps working on, all on one week view ([tasks](docs/guide/12-tasks.md)).
+  webhooks, and goals an agent keeps working on, all on one week view ([tasks](docs/guide/12-tasks.md)). A webhook can
+  run different subjects in parallel and [queue, coalesce or skip calls for a busy subject](docs/guide/12-tasks.md#webhook-concurrency).
 - **Send later and repeat**: the arrow beside send holds a message for this evening, tomorrow morning, a time you pick or every weekday, and posts it as your own message when the time comes ([sessions](docs/guide/02-sessions.md#send-later-and-repeat)).
 - **Your email**: connect any mail account with an app password, and agents search, read, sort, draft and send.
 

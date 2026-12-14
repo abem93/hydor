@@ -4,7 +4,7 @@
 // the conversation, and the agent hears the answer as a message. Runs started by a schedule cannot
 // schedule more; they report how they went and keep a notepad across runs.
 import crypto from 'node:crypto';
-import { DAY_NAMES, OUTCOME_LABEL, scheduleText, type RunMark, type RunOutcome, type ScheduledTask, type TaskDraft, type TaskProposal, type TaskSchedule } from '../../shared/automations.ts';
+import { DAY_NAMES, OUTCOME_LABEL, WEBHOOK_POLICIES, scheduleText, type RunMark, type RunOutcome, type ScheduledTask, type TaskDraft, type TaskProposal, type TaskSchedule } from '../../shared/automations.ts';
 import { AUTO_MODEL } from '../../shared/tiers.ts';
 import { acpAgents } from '../agents/acp.ts';
 import { autoOffered } from '../assistants/auto.ts';
@@ -14,7 +14,7 @@ import type { DB } from '../db.ts';
 import type { Deps, RunCtx, RunTool } from '../features/types.ts';
 import { isConfidential } from '../../shared/confidential.ts';
 import type { NotifyEvent } from '../../shared/types.ts';
-import { cleanExtra } from '../scheduler.ts';
+import { cleanExtra, validSchedule } from '../scheduler.ts';
 import { getRun } from './runs.ts';
 import { sessionExtra } from '../sessionExtra.ts';
 import { userTimezone } from '../userPrefs.ts';
@@ -225,12 +225,12 @@ export function toolSchedule(x: unknown, tz: string, now = Date.now()): TaskSche
     case 'cron':
       return { kind: 'cron', expr: String(s.cron ?? s.expr ?? '') };
     case 'webhook':
-      return { kind: 'webhook' };
+      return validSchedule({ kind: 'webhook', concurrency: s.concurrency, perDay: s.perDay });
     case 'watch':
       // Addresses on this machine's network only when the user allows them in the form.
       return { kind: 'watch', minutes: Number(s.minutes) || 15, watch: { ...(s.watch ?? {}), local: false } };
   }
-  throw new Error('schedule.kind must be once, daily, every, cron or watch.');
+  throw new Error('schedule.kind must be once, daily, every, cron, webhook or watch.');
 }
 
 const agentLabel = (db: DB, t: Pick<ScheduledTask, 'agent' | 'acpAgent'>) =>
@@ -331,13 +331,23 @@ export function scheduleSchema(tz: string) {
     type: 'object',
     description: `When it runs. Times are wall-clock times in the user's time zone (${tz}).`,
     properties: {
-      kind: { type: 'string', enum: ['once', 'daily', 'every', 'cron', 'watch'] },
+      kind: { type: 'string', enum: ['once', 'daily', 'every', 'cron', 'webhook', 'watch'] },
       at: { type: 'string', description: 'once: the local date and time, "2026-11-06 09:00".' },
       in_minutes: { type: 'number', description: 'once: instead of at, this many minutes from now.' },
       time: { type: 'string', description: 'daily: "HH:MM".' },
       days: { type: 'array', items: { type: 'number' }, description: 'daily: the weekdays it runs on, 0 Sunday to 6 Saturday; leave out for every day.' },
       minutes: { type: 'number', description: 'every: the interval, at least 5. watch: how often to check (default 15).' },
       cron: { type: 'string', description: 'cron: five fields, minute hour day month weekday.' },
+      concurrency: {
+        type: 'object',
+        description: 'Optional for webhook tasks that start new sessions or run an app. Different subjects can run in parallel.',
+        properties: {
+          key: { type: 'string', description: 'One webhook field with a scalar value, such as {{body.pull_request.number}}.' },
+          policy: { type: 'string', enum: WEBHOOK_POLICIES, description: 'For a busy subject: queue in arrival order, keep only the latest waiting call, or skip.' },
+        },
+        required: ['key', 'policy'],
+      },
+      perDay: { type: 'number', description: 'Webhook: at most this many starts per day in the user’s time zone, from 1 to 1000.' },
       watch: WATCH_SCHEMA,
     },
     required: ['kind'],

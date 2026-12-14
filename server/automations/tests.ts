@@ -23,6 +23,7 @@ import { setSessionExtra, sessionExtra } from '../sessionExtra.ts';
 import type { SessionManager } from '../sessions.ts';
 import { automations } from './index.ts';
 import { getRun } from './runs.ts';
+import { MAX_HOOK_PENDING } from './hook-queue.ts';
 import { nextRun, nextRuns, parseCron, parseLocal, tzOffset, wallAt, zonedTime } from './schedule.ts';
 import { selectText } from './select.ts';
 import { draftFromSession } from './draft.ts';
@@ -88,6 +89,10 @@ class Sessions extends EventEmitter {
   }
   /** Sessions whose last turn their plan's usage limit stopped. */
   limited = new Set<string>();
+  stopped = new Set<string>();
+  stoppedByUser(key: string) {
+    return this.stopped.has(key);
+  }
   stoppedAtLimit(key: string) {
     return this.limited.has(key);
   }
@@ -743,6 +748,211 @@ await test('without ?wait: 202 at once, as before', async () => {
   // A burst right after starts nothing.
   assert.equal((await call(pr, { delivery: 'd-4' })).statusCode, 429);
 });
+const keyedTask = (policy: 'queue' | 'coalesce-latest' | 'skip-busy', perDay?: number) => scheduler.save({
+  ...base, name: 'Review by subject', prompt: 'Review {{body.name}}', failLimit: 0,
+  schedule: { kind: 'webhook', concurrency: { key: '{{request.body.subject}}', policy }, perDay },
+});
+const keyedCall = (task: { hookPath?: string }, subject: unknown, name: string, delivery = name, wait = '') => app.inject({
+  method: 'POST', url: task.hookPath! + wait, payload: { subject, name }, headers: { 'idempotency-key': delivery },
+});
+const activity = (task: { id: string }) => scheduler.webhookActivity(task.id);
+
+await test('keyed webhook settings reject invalid paths, policies and shared sessions', () => {
+  const sch = { kind: 'webhook', concurrency: { key: 'issue {{body.id}}', policy: 'queue' } };
+  assert.throws(() => validSchedule(sch), /Enter one subject field/);
+  assert.throws(() => validSchedule({ ...sch, concurrency: { key: '{{body.id}}', policy: 'parallel' } }), /Choose what happens/);
+  assert.throws(() => validSchedule({ ...sch, secret: 'test signing value', header: 'X-Payload-Token', concurrency: { key: '{{request.headers.x-payload-token}}', policy: 'queue' } }), /Enter one subject field/);
+  assert.throws(() => scheduler.save({ ...base, target: 'claude:fixed', schedule: { kind: 'webhook', concurrency: { key: '{{body.id}}', policy: 'queue' } } }), /needs a new session or an app/);
+});
+
+await test('keyed webhooks run distinct subjects concurrently and drain each subject in order on turn completion', async () => {
+  const t = keyedTask('queue');
+  const [first, other] = await Promise.all([keyedCall(t, 1, 'first'), keyedCall(t, 2, 'other')]);
+  assert.equal(first.statusCode, 202);
+  assert.equal(first.json().status, 'started');
+  assert.equal(other.json().status, 'started');
+  assert.notEqual(first.json().session, other.json().session);
+  const second = await keyedCall(t, 1, 'second', 'second', '?wait=10');
+  assert.equal(second.json().status, 'queued');
+  const duplicate = await keyedCall(t, 1, 'duplicate payload', 'second', '?wait=10');
+  assert.equal(duplicate.statusCode, 200);
+  assert.deepEqual(duplicate.json(), { ok: true, status: 'duplicate', duplicate: true, receipt: second.json().receipt, disposition: 'queued' });
+  await keyedCall(t, 1, 'third');
+  await sessions.endTurn(scheduler, first.json().session, 'First done');
+  assert.match(sessions.created.at(-1).prompt, /\nsecond\n/);
+  const secondRun = lastRun(t.id);
+  assert.equal(activity(t).pending, 1);
+  await sessions.endTurn(scheduler, secondRun.key!, 'Second done');
+  assert.match(sessions.created.at(-1).prompt, /\nthird\n/);
+  assert.equal(activity(t).pending, 0);
+  assert.equal(scheduler.run1(other.json().run).status, 'running');
+  scheduler.remove(t.id);
+});
+
+await test('coalescing retains just the latest waiting input and deduplicates a replaced delivery', async () => {
+  const t = keyedTask('coalesce-latest');
+  const active = (await keyedCall(t, false, 'active')).json();
+  const older = (await keyedCall(t, false, 'older')).json();
+  const latest = (await keyedCall(t, false, 'latest')).json();
+  assert.equal(latest.status, 'coalesced');
+  assert.notEqual(older.receipt, latest.receipt);
+  assert.equal((await keyedCall(t, false, 'older')).json().disposition, 'replaced');
+  await sessions.endTurn(scheduler, active.session, 'First done');
+  assert.match(sessions.created.at(-1).prompt, /\nlatest\n/);
+  const again = (await keyedCall(t, false, 'latest')).json();
+  assert.equal(again.run, lastRun(t.id).id);
+  assert.equal(again.disposition, 'started');
+  const apiActivity = await app.inject({ method: 'GET', url: `/api/automations/tasks/${t.id}/webhook-deliveries` });
+  assert.deepEqual(apiActivity.json(), activity(t));
+  assert.equal(apiActivity.body.includes('latest'), false, 'does not return the submitted fields');
+  scheduler.remove(t.id);
+});
+
+await test('skip busy reports a disposition and treats number and string keys as distinct', async () => {
+  const t = keyedTask('skip-busy');
+  const active = (await keyedCall(t, 0, 'active')).json();
+  const skipped = await keyedCall(t, 0, 'skipped');
+  assert.equal(skipped.statusCode, 200);
+  assert.equal(skipped.json().disposition, 'busy');
+  assert.equal((await keyedCall(t, '0', 'string')).json().status, 'started');
+  for (const [i, invalid] of [null, {}, [], '  ', 'x'.repeat(513)].entries()) {
+    assert.equal((await keyedCall(t, invalid, 'invalid ' + i)).json().disposition, 'invalid_subject');
+  }
+  await sessions.endTurn(scheduler, active.session, 'Done');
+  assert.equal((await keyedCall(t, 0, 'skipped')).json().status, 'duplicate');
+  assert.equal((await keyedCall(t, 0, 'new call')).json().status, 'started');
+  scheduler.remove(t.id);
+});
+
+await test('a webhook queue caps pending deliveries, survives a pause and clears obsolete input on edit', async () => {
+  const t = keyedTask('queue');
+  const active = (await keyedCall(t, 'one', 'active')).json();
+  for (let i = 0; i < MAX_HOOK_PENDING; i++) assert.equal((await keyedCall(t, 'one', 'waiting ' + i)).json().status, 'queued');
+  assert.equal((await keyedCall(t, 'one', 'too many')).json().disposition, 'queue_full');
+  const parallel = (await keyedCall(t, 'another', 'still parallel')).json();
+  assert.equal(parallel.status, 'started');
+  scheduler.setEnabled(t.id, false);
+  await sessions.endTurn(scheduler, active.session, 'Done');
+  await sessions.endTurn(scheduler, parallel.session, 'Also done');
+  assert.equal(activity(t).pending, MAX_HOOK_PENDING);
+  assert.match(scheduler.busy(t.id)!, /deliveries waiting/);
+  scheduler.setEnabled(t.id, true);
+  await sleep(0);
+  assert.match(sessions.created.at(-1).prompt, /\nwaiting 0\n/);
+  scheduler.save({ ...scheduler.task(t.id), prompt: 'Use the new prompt' });
+  assert.equal(activity(t).pending, 0);
+  assert.ok(activity(t).recent.some((r) => r.disposition === 'cancelled'));
+  scheduler.remove(t.id);
+  assert.equal(db.prepare('select 1 from hook_activity where task_id = ?').get(t.id), undefined);
+});
+
+await test('scheduler tick reloads persisted subjects and queues, recovering an interrupted start', async () => {
+  const t = keyedTask('queue');
+  const active = (await keyedCall(t, 'same', 'active')).json();
+  const waiting = (await keyedCall(t, 'same', 'waiting')).json();
+  // A server stop after registering a start and before any agent session could be recorded.
+  db.prepare('update task_runs set key = null where id = ?').run(active.run);
+  db.prepare('delete from app_sessions where key = ?').run(active.session);
+  const recovered = new Scheduler(db, sessions as unknown as SessionManager);
+  (recovered as any).tick();
+  await sleep(0);
+  assert.equal(recovered.run1(active.run).status, 'error');
+  assert.equal(activity(t).recent.find((x) => x.id === active.receipt)?.disposition, 'failed');
+  assert.equal(activity(t).recent.find((x) => x.id === waiting.receipt)?.disposition, 'started');
+  assert.match(sessions.created.at(-1).prompt, /\nwaiting\n/);
+  scheduler.remove(t.id);
+});
+
+await test('start failures and a stopped app run free the subject for the next delivery', async () => {
+  const running = new Set<string>();
+  const started: string[] = [];
+  scheduler.useApps({
+    id: (id) => id,
+    name: () => 'Test app',
+    start: async ({ inputs, outside, onStart }) => {
+      assert.deepEqual(outside, ['name']);
+      started.push(inputs.name);
+      if (inputs.name === 'fails') throw new Error('The app cannot start');
+      running.add(inputs.name);
+      onStart?.(inputs.name);
+      return { id: inputs.name };
+    },
+    ended: (id) => running.has(id) ? null : undefined,
+  });
+  const t = keyedTask('queue');
+  scheduler.save({ ...t, app: { id: 'test-app', inputs: { name: '{{body.name}}' } } });
+  try {
+    const active = (await keyedCall(t, 1, 'active')).json();
+    await keyedCall(t, 1, 'fails');
+    await keyedCall(t, 1, 'next');
+    assert.equal(active.status, 'started');
+    running.delete('active');
+    scheduler.appRunEnded('active', { status: 'stopped', summary: 'Stopped', url: '/apps/runs/active' });
+    await sleep(0);
+    assert.deepEqual(started, ['active', 'fails', 'next']);
+    assert.equal(activity(t).pending, 0);
+    assert.ok(activity(t).recent.some((r) => r.disposition === 'failed'));
+    assert.equal(scheduler.run1(active.run).status, 'error');
+  } finally {
+    scheduler.remove(t.id);
+    (scheduler as any).apps = undefined;
+  }
+});
+
+await test('stopping an agent releases its subject, while ending the schedule discards pending calls', async () => {
+  const t = keyedTask('queue');
+  const active = (await keyedCall(t, 1, 'active')).json();
+  const next = (await keyedCall(t, 1, 'next')).json();
+  sessions.stopped.add(active.session);
+  await sessions.endTurn(scheduler, active.session, '');
+  sessions.stopped.delete(active.session);
+  assert.equal(scheduler.run1(active.run).status, 'error');
+  const nextRun = lastRun(t.id);
+  assert.equal(activity(t).recent.find((entry) => entry.id === next.receipt)?.runId, nextRun.id);
+  const waiting = (await keyedCall(t, 1, 'waiting')).json();
+  assert.equal(scheduler.report(nextRun.id, 'done', 'Finished the schedule', true), true);
+  await sessions.endTurn(scheduler, nextRun.key!, 'Done');
+  assert.equal(activity(t).recent.find((entry) => entry.id === waiting.receipt)?.disposition, 'cancelled');
+  assert.equal(activity(t).pending, 0);
+  assert.equal(scheduler.runs(t.id).length, 2);
+  scheduler.remove(t.id);
+});
+
+await test('a signed keyed request still passes the payload filter before it can enqueue', async () => {
+  const t = scheduler.save({ ...base, schedule: {
+    kind: 'webhook', secret: 's3cret', filter: { path: 'body.action', value: 'opened' }, concurrency: { key: '{{headers.X-Subject}}', policy: 'queue' },
+  } });
+  const request = (action: string, signed = true) => {
+    const payload = JSON.stringify({ action });
+    return app.inject({ method: 'POST', url: t.hookPath!, payload, headers: {
+      'content-type': 'application/json', 'x-subject': '123', ...(signed ? { 'x-hub-signature-256': sign(payload) } : {}),
+    } });
+  };
+  assert.equal((await request('opened', false)).statusCode, 401);
+  assert.equal((await request('closed')).json().disposition, 'filtered');
+  assert.equal((await request('opened')).json().status, 'started');
+  assert.deepEqual(activity(t).recent.map((entry) => entry.disposition), ['started', 'filtered']);
+  scheduler.remove(t.id);
+});
+
+await test('the task-wide daily limit also applies to deliveries draining after completion', async () => {
+  const t = keyedTask('queue', 2);
+  const active = (await keyedCall(t, 1, 'active')).json();
+  await keyedCall(t, 1, 'waiting');
+  const other = (await keyedCall(t, 2, 'other')).json();
+  assert.equal(other.status, 'started');
+  assert.equal((await keyedCall(t, 3, 'over limit')).json().status, 'skipped');
+  await sessions.endTurn(scheduler, active.session, 'Done');
+  assert.equal(activity(t).pending, 1);
+  // Move one start outside the daily window and let the next tick find the available slot.
+  db.prepare('update hook_starts set at = ? where task_id = ? and rowid = (select min(rowid) from hook_starts where task_id = ?)').run(Date.now() - 2 * 86_400_000, t.id, t.id);
+  (scheduler as any).tick();
+  await sleep(0);
+  assert.equal(activity(t).pending, 0);
+  assert.match(sessions.created.at(-1).prompt, /\nwaiting\n/);
+  scheduler.remove(t.id);
+});
+
 await test('a form body, and an unknown or paused address', async () => {
   const plain = scheduler.save({ ...base, name: 'Form', prompt: 'Got {{body.name}}', schedule: { kind: 'webhook' } });
   const r = await app.inject({ method: 'POST', url: plain.hookPath!, payload: 'name=Ann', headers: { 'content-type': 'application/x-www-form-urlencoded' } });

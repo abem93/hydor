@@ -255,7 +255,7 @@ How a watcher behaves:
 
 ## Start runs from another service with a webhook
 
-A webhook is an address another service calls when something happens: GitHub when a pull request opens, a form when someone sends it, a script of yours. Pick **Webhook** under **When** and save the task to get its address ("Save the task to get its address; each call to it starts a run"). It shows in the task's row, with a copy button.
+A webhook is an address another service calls when something happens: GitHub when a pull request opens, a form when someone sends it, a script of yours. Pick **Webhook** under **When** and save the task to get its webhook address. It shows in the task's row, with a copy button.
 
 ![A webhook task's form: the signing secret, the signature header and the filter that lets only opened pull requests through](images/tasks-webhook.webp)
 
@@ -282,9 +282,23 @@ The options under the address:
 What the address does with calls:
 
 - A delivery sent again with the same Idempotency-Key or delivery id (GitHub, Gitea and GitLab give each delivery one) runs once. The ids are remembered for a week.
-- A call within five seconds of the task's last run is turned away, so a burst of calls starts one run.
+- With **Default (no subject key)**, a call within five seconds of the task's last run is turned away, so a burst of calls starts one run.
 - A paused task refuses calls. A call can carry up to 2 MB.
 - The call is answered at once, with a link to the run's session. Add `?wait=60` to the address to wait up to 60 seconds for the agent's reply in the answer (up to 300); a run still going by then answers with a link to it.
+
+### Webhook concurrency
+
+Choose what happens when a call arrives for a subject that already has a run. Enter one field in **Subject key**, such as `{{body.pull_request.number}}`. It must give a number, non-empty text, or true or false. Include the repository in the field's value if the same task receives pull requests from several repositories. Calls with a missing or invalid subject are skipped.
+
+- **Queue in order** starts waiting calls for that subject in the order they arrived.
+- **Keep only the latest waiting call** replaces any waiting call for the subject. Its current run continues.
+- **Skip while busy** skips a new call while the subject has a run or a delivery waiting.
+
+Different subjects can run at the same time. Use this with tasks that start new sessions or run an app. **Run now** and manual re-runs have no subject key.
+
+A task can hold up to 50 waiting calls, with up to 256 KiB of filled input per delivery. The queue survives restarts and pauses. If accepted calls are still waiting when the daily limit is reached, they can start after midnight. Editing the webhook's routing, signing or filter settings, prompt or app answers clears its waiting calls.
+
+Open **Webhook deliveries** in the saved task's editor to see how recent calls were handled. A queued or coalesced call returns a receipt immediately, even with `?wait=60`. Once it starts, retrying with the same delivery id returns its run. An interrupted start is recorded as a failure, then the queue can continue.
 
 ## Give a webhook task a new address
 
@@ -561,5 +575,6 @@ The choices under **When** and a watcher's kinds scroll sideways when they do no
 - "Test my invoice reminders without sending anything, and show me the emails it would have sent."
 - "Make this conversation a task that runs every Monday at 9."
 - "Run my Reading list app whenever this feed has a new post, with the post's link."
+- "For my pull request webhook, run different pull requests in parallel and keep only the latest waiting update for each."
 - "Set up a CI doctor for ~/code/shop on GitHub Actions that may re-run flaky jobs."
 - "Fix new issues in ~/code/shop labelled fix-me, three a day at most, as draft pull requests."

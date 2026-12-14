@@ -38,7 +38,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWi
       prompt: 'Review this pull request: {{body.pull_request.html_url}}. Say what it changes, what could break and what to fix first. Do not push or merge.',
       cwd: shop,
       mode: 'default',
-      schedule: { kind: 'webhook', secret: 'demo-signing-secret', filter: { path: 'body.action', value: 'opened' }, perDay: 20 },
+      schedule: { kind: 'webhook', secret: 'demo-signing-secret', concurrency: { key: '{{body.pull_request.number}}', policy: 'coalesce-latest' }, filter: { path: 'body.action', value: 'opened' }, perDay: 20 },
     });
     const report = await add('Weekly shop report', { prompt: 'Sales, refunds and the slowest pages of the shop last week, with what changed since the week before.', cwd: shop, schedule: { kind: 'daily', time: awayTime('08:00', '10:30', '16:00'), days: [1] } });
     const ids = Object.fromEntries([brief, invoices, review, report].map((t) => [t.name, t.id]));

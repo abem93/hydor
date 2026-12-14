@@ -102,6 +102,45 @@ export interface AccountFind {
 
 export type JsonOp = 'changed' | 'eq' | 'ne' | 'gt' | 'lt' | 'contains';
 
+export const WEBHOOK_POLICIES = ['queue', 'coalesce-latest', 'skip-busy'] as const;
+
+export interface WebhookConcurrency {
+  key: string;
+  policy: (typeof WEBHOOK_POLICIES)[number];
+}
+
+export const WEBHOOK_SECRET_HEADERS = /^(authorization|cookie|proxy-authorization|x-api-key|cf-access-.*|x-hub-signature.*|x-gitea-signature|x-gogs-signature|x-gitlab-token|x-webhook-token|x-signature.*|x-buildkite-token|x-buildkite-signature|circleci-signature|sentry-hook-signature)$/i;
+
+/** One scalar field, with the same roots and path syntax as a webhook prompt. */
+export function webhookSubjectField(key: string, signatureHeader?: string): string | undefined {
+  if (key.length > 256) return undefined;
+  const field = /^\{\{\s*((?:request\.)?(?:body(?:\.[\w-]+)*|(?:headers|query)(?:\.[\w-]+)+))\s*\}\}$/.exec(key.trim())?.[1]?.replace(/^request\./, '');
+  const header = field?.startsWith('headers.') ? field.split('.')[1].toLowerCase() : undefined;
+  if (header && (WEBHOOK_SECRET_HEADERS.test(header) || header === signatureHeader?.toLowerCase())) return undefined;
+  return field;
+}
+
+export const WEBHOOK_DISPOSITION_TEXT = {
+  queued: 'Queued',
+  started: 'Started',
+  busy: 'Skipped while the subject was busy',
+  replaced: 'Replaced by a newer delivery',
+  queue_full: 'Skipped because the queue was full',
+  filtered: 'Skipped by the payload filter',
+  daily_limit: 'Skipped because the daily limit was reached',
+  invalid_subject: 'Skipped because the subject was missing or invalid',
+  too_large: 'Skipped because the filled input was too large',
+  cancelled: 'Cancelled',
+  failed: 'Could not start',
+} as const;
+
+export interface WebhookActivity {
+  id: number;
+  at: number;
+  disposition: keyof typeof WEBHOOK_DISPOSITION_TEXT;
+  runId?: string;
+}
+
 /** When a task runs: every few minutes, at a time of day, once, by a cron expression, when its URL is called, or when a watcher sees a change. */
 export type TaskSchedule =
   | { kind: 'every'; minutes: number }
@@ -115,6 +154,7 @@ export type TaskSchedule =
       /** The header with the signature; the usual ones are tried when unset. */
       header?: string;
       filter?: PayloadFilter;
+      concurrency?: WebhookConcurrency;
       /** Start at most this many runs a day (until local midnight); a call past it is answered and starts nothing. */
       perDay?: number;
     }

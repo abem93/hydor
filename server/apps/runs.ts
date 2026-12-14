@@ -244,6 +244,8 @@ export interface StartInput {
    * for a webhook that fills none). Unset: the task is the person's alone.
    */
   outside?: string[];
+  /** Link a scheduled run before its app run can start or report completion. */
+  onStart?: (id: string) => void;
 }
 
 /** The questions a run answers: the template's form, or the inputs of the flow it runs. */
@@ -310,7 +312,12 @@ export function startRun(input: StartInput): RunRecord {
     if (f.data.length * 0.75 > maxFile) throw new HttpError(413, `${f.name} is too big (at most ${maxFile >> 20} MB)`);
   }
   const lang = runLanguage(d().db, o.lang, !!o.public);
-  const made = insertRun(d().db, { app: o.app, appName: o.recipe.name, recipe: o.recipe, source: o.source, inputs: values, status: o.queued ? 'queued' : 'starting', visitor: o.visitor, ip: o.ip, batch: o.batch, row: o.row, parent: o.parent, step: o.step, flow: o.flow, example: o.example, askedBy: o.askedBy, lang, person: o.person === undefined ? ownerOf(o) : o.person, ref: o.ref, project, outside });
+  const insert = () => insertRun(d().db, { app: o.app, appName: o.recipe.name, recipe: o.recipe, source: o.source, inputs: values, status: o.queued ? 'queued' : 'starting', visitor: o.visitor, ip: o.ip, batch: o.batch, row: o.row, parent: o.parent, step: o.step, flow: o.flow, example: o.example, askedBy: o.askedBy, lang, person: o.person === undefined ? ownerOf(o) : o.person, ref: o.ref, project, outside });
+  const made = o.onStart ? d().db.transaction(() => {
+    const run = insert();
+    o.onStart!(run.id);
+    return run;
+  })() : insert();
   // The functions of the web app it belongs to, for its agents (appfns.ts): read, and the app started, before the first agent does anything.
   const r = runFunctions()?.begin(made) ?? made;
   // The person's own answers to questions that remember theirs, for their next run.

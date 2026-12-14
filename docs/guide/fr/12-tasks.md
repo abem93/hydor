@@ -255,7 +255,7 @@ Comportement d’un observateur :
 
 ## Démarrer des exécutions depuis un autre service avec un webhook
 
-Un webhook est une adresse qu’un autre service appelle quand quelque chose se produit : GitHub quand une pull request s’ouvre, un formulaire quand quelqu’un l’envoie, un script à vous. Choisissez **Webhook** sous **Quand** et enregistrez la tâche pour obtenir son adresse (« Save the task to get its address; each call to it starts a run »). Elle s’affiche dans la ligne de la tâche, avec un bouton de copie.
+Un webhook est une adresse qu’un autre service appelle quand quelque chose se produit : GitHub quand une pull request s’ouvre, un formulaire quand quelqu’un l’envoie, un script à vous. Choisissez **Webhook** sous **Quand** et enregistrez la tâche pour obtenir son adresse. Elle s’affiche dans la ligne de la tâche, avec un bouton de copie.
 
 ![Le formulaire d’une tâche webhook : le secret de signature, l’en-tête de signature et le filtre qui ne laisse passer que les pull requests ouvertes](images/tasks-webhook.webp)
 
@@ -282,9 +282,23 @@ Les options sous l’adresse :
 Ce que l’adresse fait des appels :
 
 - Une livraison renvoyée avec la même Idempotency-Key ou le même identifiant de livraison (GitHub, Gitea et GitLab en donnent un à chaque livraison) n’est exécutée qu’une fois. Les identifiants sont conservés pendant une semaine.
-- Un appel reçu moins de cinq secondes après la dernière exécution de la tâche est rejeté, de sorte qu’une rafale d’appels ne démarre qu’une exécution.
+- Avec **Par défaut (sans clé de sujet)**, un appel reçu moins de cinq secondes après la dernière exécution de la tâche est rejeté, de sorte qu’une rafale d’appels ne démarre qu’une exécution.
 - Une tâche en pause refuse les appels. Un appel peut peser jusqu’à 2 Mo.
 - L’appel reçoit une réponse immédiate, avec un lien vers la session de l’exécution. Ajoutez `?wait=60` à l’adresse pour attendre jusqu’à 60 secondes la réponse de l’agent dans la réponse (jusqu’à 300) ; une exécution encore en cours à ce moment-là répond avec un lien vers elle.
+
+### Exécution parallèle des webhooks
+
+Choisissez quoi faire lorsqu’un appel arrive pour un sujet dont une exécution est en cours. Dans **Clé de sujet**, saisissez un champ comme `{{body.pull_request.number}}`. Il doit fournir un nombre, un texte non vide ou une valeur booléenne. Si la tâche reçoit des pull requests de plusieurs dépôts, incluez le dépôt dans la valeur du champ. Les appels sans sujet valide sont ignorés.
+
+- **Mettre en file dans l’ordre d’arrivée** démarre les appels en attente pour ce sujet dans leur ordre d’arrivée.
+- **Garder uniquement le dernier appel en attente** remplace l’appel qui attend pour ce sujet. L’exécution en cours continue.
+- **Ignorer si le sujet est occupé** ignore les nouveaux appels pour un sujet qui a une exécution en cours ou une livraison en attente.
+
+Des sujets différents peuvent s’exécuter en parallèle. Utilisez cette option avec des tâches qui ouvrent une nouvelle session ou exécutent une app. Les exécutions et relances manuelles se font sans clé de sujet.
+
+Une tâche peut garder jusqu’à 50 appels en attente, avec une limite de 256 Kio de données insérées par livraison. La file survit aux redémarrages et aux pauses. Lorsque la limite quotidienne est atteinte, les appels déjà acceptés peuvent démarrer après minuit. Modifier le routage, la signature, le filtre, la consigne ou les réponses de l’app vide la file.
+
+Ouvrez **Livraisons du webhook** dans l’éditeur de la tâche enregistrée. Un appel mis en file ou qui en remplace un autre renvoie immédiatement un reçu, même avec `?wait=60`. Après son démarrage, un nouvel appel portant le même identifiant de livraison renvoie son exécution. Un démarrage interrompu est enregistré comme un échec, puis la file peut reprendre.
 
 ## Donner une nouvelle adresse à une tâche webhook
 
@@ -539,6 +553,7 @@ Les choix sous **Quand** et les types d’observateur défilent latéralement qu
 
 ## Demander à un agent
 
+- « Pour mon webhook de pull requests, traite les pull requests différentes en parallèle et garde seulement la dernière mise à jour en attente pour chacune. »
 - « Chaque jour de semaine à 7 h 30, donne-moi la météo à Athènes et l’actualité de l’IA depuis hier. »
 - « Rappelle-moi vendredi à 9 h d’appeler le dentiste. »
 - « Fais en sorte que mon résumé du matin s’exécute en Automatique. »

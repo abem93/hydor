@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearch } from 'wouter';
 import { CalendarClock, CalendarDays, ChevronDown, Copy, CopyPlus, Eye, FlaskConical, LayoutDashboard, ListChecks, MailX, MessageSquare, MonitorUp, MoreHorizontal, Pencil, Play, Plus, Trash2, Webhook } from 'lucide-react';
-import { scheduleText, type ScheduledTask, type TaskApp, type TaskDraft, type TaskRun, type TaskSchedule } from '@shared/automations';
+import { scheduleText, webhookSubjectField, type ScheduledTask, type TaskApp, type TaskDraft, type TaskRun, type TaskSchedule } from '@shared/automations';
 import { isConfidential } from '@shared/confidential';
 import { hookHelp } from '@shared/engineering';
 import { AUTO_MODEL } from '@shared/tiers';
@@ -572,6 +572,7 @@ export function TaskEditor({
     if (confidential && d.model === AUTO_MODEL) setD((x) => ({ ...x, model: undefined }));
   }, [confidential, d.model]);
   const sch = d.schedule;
+  const invalidHook = sch.kind === 'webhook' && sch.concurrency && (!webhookSubjectField(sch.concurrency.key, sch.secret ? sch.header : undefined) || (!!d.target && !d.app));
   const recent = useMemo(
     () => sessions.order.map((k) => sessions.byKey[k]).filter((s) => s && !s.archived && !s.subagentOf && s.agent === d.agent && (d.agent !== 'acp' || s.acpAgent === d.acpAgent)).slice(0, 40),
     [sessions, d.agent, d.acpAgent],
@@ -645,10 +646,10 @@ export function TaskEditor({
       footer={
         <>
           <span className="mr-auto inline-flex items-center">
-            <Button variant="ghost" icon={<FlaskConical size={14} />} onClick={() => runTest()} disabled={testing || !d.name.trim() || (!d.app && !d.prompt.trim())} title="Run it once now, as the form is, without saving">
+            <Button variant="ghost" icon={<FlaskConical size={14} />} onClick={() => runTest()} disabled={testing || !!invalidHook || !d.name.trim() || (!d.app && !d.prompt.trim())} title="Run it once now, as the form is, without saving">
               {testing ? 'Starting…' : 'Test run'}
             </Button>
-            <IconButton ref={setTestAnchor} label="More ways to test" size="sm" disabled={testing || !d.name.trim() || (!d.app && !d.prompt.trim())} onClick={() => setTestMenu((m) => !m)}>
+            <IconButton ref={setTestAnchor} label="More ways to test" size="sm" disabled={testing || !!invalidHook || !d.name.trim() || (!d.app && !d.prompt.trim())} onClick={() => setTestMenu((m) => !m)}>
               <ChevronDown size={14} />
             </IconButton>
             <Popover anchor={{ current: testAnchor }} open={testMenu} onClose={() => setTestMenu(false)} align="start" prefer="above" width={340}>
@@ -670,7 +671,7 @@ export function TaskEditor({
           <Button variant="ghost" onClick={onClose}>
             Cancel
           </Button>
-          <Button variant="primary" onClick={save} disabled={busy || !d.name.trim() || (!d.app && !d.prompt.trim())}>
+          <Button variant="primary" onClick={save} disabled={busy || !!invalidHook || !d.name.trim() || (!d.app && !d.prompt.trim())}>
             {busy ? 'Saving…' : (submitLabel ?? (task ? 'Save' : 'Create task'))}
           </Button>
         </>
@@ -812,8 +813,8 @@ export function TaskEditor({
           {sch.kind === 'watch' && <WatchForm value={sch} onChange={(s) => set({ schedule: s })} cwd={d.cwd} />}
           {sch.kind === 'webhook' && (
             <>
-              <p className="text-[12.5px] text-fg-3">Save the task to get its address; each call to it starts a run.</p>
-              <HookOptions value={sch} onChange={(s) => set({ schedule: s })} />
+              <p className="text-[12.5px] text-fg-3">Save the task to get its webhook address.</p>
+              <HookOptions value={sch} onChange={(s) => set({ schedule: s })} taskId={open && task?.schedule.kind === 'webhook' ? task.id : undefined} postsIntoSession={!!d.target && !d.app} />
             </>
           )}
           {preview && preview.next.length > 0 && (
