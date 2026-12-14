@@ -28,6 +28,15 @@ for (const name of ['webapp_places', 'mcp__hydor__webapp_status', 'webapp_get', 
 assert.deepEqual(latestWebApp([tool('1', 'webapp_look', `A picture.\n[web app ${A}]`), tool('2', 'webapp_status', `Up.\n[web app ${B}]`)]), { item: '1', app: A });
 assert.deepEqual(latestWebApp([tool('1', 'webapp_contract_check', `All fine.\n[web app ${A}]`)]), { item: '1', app: A }, 'a name with an underscore is a web app call too');
 
+const services = (input: unknown) => {
+  const call = tool('2', 'mcp__hydor__webapp_services', `[web app ${B}]`);
+  if (call.kind === 'tool') call.tool.input = input;
+  return call;
+};
+assert.equal(latestWebApp([services({})]), null);
+assert.deepEqual(latestWebApp([tool('1', 'webapp_run', `[web app ${A}]`), services({ app: B })]), { item: '1', app: A });
+assert.deepEqual(latestWebApp([services({ need: 'mail' })]), { item: '2', app: B });
+
 // opened by hand wins; else the record's app, unless that call's app was closed; a newer call is new again
 assert.equal(webSideTarget(B, { item: '3', app: A }, '3'), B);
 assert.equal(webSideTarget(undefined, { item: '3', app: A }, undefined), A, 'after a reload: from the record');

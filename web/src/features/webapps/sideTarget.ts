@@ -16,6 +16,11 @@ export function latestWebApp(items: readonly TimelineItem[] | undefined): { item
   for (let i = (items?.length ?? 0) - 1; i >= 0; i--) {
     const it = items![i];
     if (it.kind !== 'tool' || !/(?:^|__)webapp_[a-z_]+$/.test(it.tool.name) || LOOKS_ONLY.test(it.tool.name) || it.tool.status === 'error') continue;
+    // With no need, services only lists the catalog and the app's existing choices.
+    if (/(?:^|__)webapp_services$/.test(it.tool.name)) {
+      const need = (it.tool.input as { need?: unknown } | undefined)?.need;
+      if (typeof need !== 'string' || !need.trim() || ['run', 'place'].includes(need.trim())) continue;
+    }
     const app = webAppOf(it.tool.output ?? '');
     if (app) return { item: it.id, app };
   }
