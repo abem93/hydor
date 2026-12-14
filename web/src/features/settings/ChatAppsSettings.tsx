@@ -1,12 +1,13 @@
-// Settings → Chat apps: your agents in a chat (server/telegram, server/chatapps). Telegram, Discord and Slack each
-// take a bot or app of your own: its token (or tokens) goes to the server's vault and never comes back here; then each
+// Settings → Chat apps: your agents in a chat (server/telegram, server/chatapps). Telegram, Discord, Slack and Matrix each
+// take a bot, app or user of your own: its token (or tokens) goes to the server's vault and never comes back here (Matrix
+// also takes the homeserver's address, which is not secret); then each
 // chat you link with a one-time code can start sessions, get their replies and answer what agents ask, and send photos,
 // files and voice messages; new sessions can start as one of your agents. One row each; the one you open shows its
 // steps, or its chats, with the rest of its options behind one menu.
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSearch } from 'wouter';
-import { Copy, ExternalLink, Hash, Link2, MessageCircle, Send, Trash2, type LucideIcon } from 'lucide-react';
-import { slackManifest, SLACK_MANIFEST } from '@shared/chat-apps';
+import { Copy, ExternalLink, Hash, Link2, MessageCircle, MessageSquare, Send, Trash2, type LucideIcon } from 'lucide-react';
+import { matrixLoginCommand, slackManifest, SLACK_MANIFEST } from '@shared/chat-apps';
 import { PROGRAM_IDS, PROGRAM_LABEL, programUsable } from '@shared/programs';
 import { api, del, put, post } from '../../lib/api';
 import { toast, toastError, useApp } from '../../lib/store';
@@ -15,7 +16,7 @@ import { EmptyRow, Group, MoreMenu, Notice, Row, Select, Stack } from './kit';
 import { LOCALE } from '../../i18n/locale';
 import { useAssistantsState } from '../assistants/state';
 
-type AppId = 'telegram' | 'discord' | 'slack';
+type AppId = 'telegram' | 'discord' | 'slack' | 'matrix';
 
 interface ChatView {
   connected: boolean;
@@ -32,12 +33,15 @@ interface ChatView {
   as?: string | null;
   pairing?: { code: string; link?: string; until: number };
   invite?: string;
+  /** Matrix: the homeserver's address. */
+  homeserver?: string;
 }
 
 const APPS: { id: AppId; name: string; icon: LucideIcon; line: string }[] = [
   { id: 'telegram', name: 'Telegram', icon: Send, line: 'A bot of your own, made with @BotFather' },
   { id: 'discord', name: 'Discord', icon: MessageCircle, line: 'A bot of your own, made in the Developer Portal' },
   { id: 'slack', name: 'Slack', icon: Hash, line: 'An app of your own, made from a manifest' },
+  { id: 'matrix', name: 'Matrix', icon: MessageSquare, line: 'A user of your own on your Synapse or another homeserver' },
 ];
 
 function Steps({ children }: { children: ReactNode[] }) {
@@ -68,12 +72,13 @@ const botLabel = (id: AppId, v: ChatView) => (!v.bot ? 'Connecting…' : id === 
 const statusOf = (id: AppId, v: ChatView) => (v.state === 'error' ? 'Needs attention' : `${v.state === 'running' ? botLabel(id, v) : 'Connecting…'}${v.chats.length ? ` · ${v.chats.length === 1 ? '1 chat' : `${v.chats.length} chats`}` : ''}`);
 
 function Panel({ id, v, setV }: { id: AppId; v: ChatView; setV: (v: ChatView) => void }) {
-  const [fields, setFields] = useState({ token: '', appToken: '' });
+  const [fields, setFields] = useState({ token: '', appToken: '', homeserver: v.homeserver ?? '' });
   const [changing, setChanging] = useState(false);
   const [busy, setBusy] = useState(false);
   const [confirm, confirmNode] = useConfirm();
   const name = APPS.find((a) => a.id === id)!.name;
   const slack = id === 'slack';
+  const matrix = id === 'matrix';
   // Your agents (the Agents page), to start new sessions as one.
   const agents = useAssistantsState()?.assistants ?? [];
   const programs = useApp((s) => s.boot?.programs);
@@ -90,10 +95,10 @@ function Panel({ id, v, setV }: { id: AppId; v: ChatView; setV: (v: ChatView) =>
       setBusy(false);
     }
   };
-  const ready = slack ? fields.token.trim() && fields.appToken.trim() : fields.token.trim();
+  const ready = slack ? fields.token.trim() && fields.appToken.trim() : matrix ? fields.token.trim() && fields.homeserver.trim() : fields.token.trim();
   const connect = async () => {
-    const body = slack ? { botToken: fields.token.trim(), appToken: fields.appToken.trim() } : { token: fields.token.trim() };
-    if (await change(body)) (setFields({ token: '', appToken: '' }), setChanging(false));
+    const body = slack ? { botToken: fields.token.trim(), appToken: fields.appToken.trim() } : matrix ? { homeserver: fields.homeserver.trim(), token: fields.token.trim() } : { token: fields.token.trim() };
+    if (await change(body)) (setFields((f) => ({ ...f, token: '', appToken: '' })), setChanging(false));
   };
   const remove = async () => {
     if (
@@ -127,15 +132,27 @@ function Panel({ id, v, setV }: { id: AppId; v: ChatView; setV: (v: ChatView) =>
   );
   const tokenBox = (
     <div className="flex flex-wrap items-center gap-2">
+      {matrix && (
+        <input
+          className={`${inputCls} min-w-[240px] flex-1 font-mono text-[12.5px]`}
+          placeholder="Homeserver: https://matrix.example.com"
+          value={fields.homeserver}
+          onChange={(e) => setFields((f) => ({ ...f, homeserver: e.target.value }))}
+          autoComplete="off"
+          spellCheck={false}
+          inputMode="url"
+        />
+      )}
       {slack && box(fields.token, (token) => setFields((f) => ({ ...f, token })), 'Bot token: xoxb-…')}
       {slack && box(fields.appToken, (appToken) => setFields((f) => ({ ...f, appToken })), 'App-level token: xapp-…')}
-      {!slack && box(fields.token, (token) => setFields((f) => ({ ...f, token })), id === 'telegram' ? '123456789:AA…' : 'Bot token')}
+      {!slack && box(fields.token, (token) => setFields((f) => ({ ...f, token })), id === 'telegram' ? '123456789:AA…' : matrix ? 'Access token of the bot user' : 'Bot token')}
       <Button variant="primary" disabled={busy || !ready} onClick={connect}>
         {v.connected ? 'Change' : 'Connect'}
       </Button>
     </div>
   );
   const copyManifest = () => navigator.clipboard.writeText(slackManifest()).then(() => toast('Copied the manifest', 'ok'), toastError);
+  const copyLogin = () => navigator.clipboard.writeText(matrixLoginCommand(fields.homeserver)).then(() => toast('Copied the command', 'ok'), toastError);
 
   if (!v.connected) {
     return (
@@ -178,6 +195,22 @@ function Panel({ id, v, setV }: { id: AppId; v: ChatView; setV: (v: ChatView) =>
             <p className="text-[12.5px] leading-snug text-fg-3">{`The manifest turns on Socket Mode and asks for these scopes: ${SLACK_MANIFEST.oauth_config.scopes.bot.join(', ')}.`}</p>
           </>
         )}
+        {matrix && (
+          <>
+            <Steps>
+              {[
+                'On your homeserver, make a user for Hydor (for Synapse: register_new_matrix_user, or the admin API), for example @hydor:your-server.',
+                'Sign that user in once to get its access token: Copy login command copies a command to fill in with the user’s name and password and run in your own terminal. The token is in its answer.',
+                'Paste the homeserver’s address and the token here.',
+                'Make a room without encryption, invite the bot user, and link the room with a code. Rooms with end-to-end encryption are not read yet.',
+              ]}
+            </Steps>
+            <button onClick={copyLogin} className="inline-flex items-center gap-1 text-[13px] text-accent hover:underline">
+              <Copy size={11} />
+              Copy login command
+            </button>
+          </>
+        )}
         {tokenBox}
         {confirmNode}
       </div>
@@ -192,7 +225,9 @@ function Panel({ id, v, setV }: { id: AppId; v: ChatView; setV: (v: ChatView) =>
         : 'Send the bot this code:'
       : id === 'discord'
         ? 'Send the bot this code in a direct message, or mention it with the code in a channel:'
-        : 'Send the app this code in a direct message, or mention it with the code in a channel:';
+        : matrix
+          ? 'Send the bot this code in a room of the two of you, or mention it with the code in a bigger room:'
+          : 'Send the app this code in a direct message, or mention it with the code in a channel:';
   return (
     <>
       <Row

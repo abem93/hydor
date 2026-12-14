@@ -1,4 +1,4 @@
-// What the Chat apps settings (Discord and Slack) tell the person to set up in the other service: shared by the page,
+// What the Chat apps settings (Discord, Slack and Matrix) tell the person to set up in the other service: shared by the page,
 // which shows it, and the server, which builds the invitation from it (server/chatapps).
 
 /** Discord permissions the bot needs: View Channels, Send Messages and Read Message History. */
@@ -31,3 +31,10 @@ export const SLACK_MANIFEST = {
   },
 };
 export const slackManifest = () => JSON.stringify(SLACK_MANIFEST, null, 2);
+
+/**
+ * The command that signs a Matrix user in once and answers with an access token (Settings → Chat apps → Matrix shows
+ * it to copy): the user name and password are for the person to fill in, in their own terminal.
+ */
+export const matrixLoginCommand = (homeserver: string) =>
+  `curl -s -X POST '${(homeserver.trim().replace(/\/+$/, '') || 'https://matrix.example.com').replace(/'/g, '')}/_matrix/client/v3/login' -H 'Content-Type: application/json' -d '{"type":"m.login.password","identifier":{"type":"m.id.user","user":"hydor"},"password":"PASSWORD","initial_device_display_name":"Hydor"}'`;

@@ -64,15 +64,15 @@ Opened on the phone, [Use on your phone](/settings?s=phone) has the same **Notif
 
 On an iPhone or iPad, add the app to your Home Screen first and open it from there: the browser can't receive them otherwise. If notifications are blocked for the site, allow them in the browser's settings first. A plain yes-or-no approval comes with **Approve** and **Deny** on the notification itself, where the phone shows buttons. More in [Inbox and notifications](/guide/inbox).
 
-## Talk to your agents from Telegram, Discord and Slack
+## Talk to your agents from Telegram, Discord, Slack and Matrix
 
-From a chat in Telegram, Discord or Slack, on any phone or computer, you can start sessions (as one of your own agents too), send them photos, files and voice messages, read their replies and answer what agents ask.
+From a chat in Telegram, Discord, Slack or Matrix, on any phone or computer, you can start sessions (as one of your own agents too), send them photos, files and voice messages, read their replies and answer what agents ask.
 
 ![Settings, Chat apps: Telegram's steps open under its row, with Discord and Slack below](images/devices-chat.webp)
 
-Each works through a bot or app of your own, set up in [Settings → App → Chat apps](/settings?s=chat). Hydor connects out to them (it asks Telegram for new messages, and opens a WebSocket to Discord's Gateway and to Slack's Socket Mode), so none of them needs the app to have an address on the internet.
+Each works through a bot, app or user of your own, set up in [Settings → App → Chat apps](/settings?s=chat). Hydor connects out to them (it asks Telegram and your Matrix homeserver for new messages, and opens a WebSocket to Discord's Gateway and to Slack's Socket Mode), so none of them needs the app to have an address on the internet.
 
-### Connect a bot or app
+### Connect a bot, app or user
 
 Open [Chat apps](/settings?s=chat) and press the row of the one you want in the **Bots** group (it says **Set up** until it is connected): its steps open under it. What you paste is kept in the vault, encrypted, and never shows in the app again.
 
@@ -92,22 +92,24 @@ Open [Chat apps](/settings?s=chat) and press the row of the one you want in the 
   
   The manifest turns on Socket Mode, subscribes to direct messages and mentions, adds the `/hydor` command and asks for the bot scopes `app_mentions:read`, `chat:write`, `commands`, `files:read` (for the files you send it), `im:history`, `reactions:write` and `users:read`.
 
+- **Matrix**: on your homeserver (Synapse or another) make a user for Hydor, like `@hydor:your-server` (for Synapse, `register_new_matrix_user`, or the admin API). Sign that user in once to get its access token: **Copy login command** (in the [Matrix](/settings?s=chat&find=Matrix) row's steps) copies a `curl` command; put the user's name and password into it, run it in your own terminal and take `access_token` from its answer. Paste the homeserver's address (like `https://matrix.example.com`) and the token in the row and press **Connect**. Then make a room **without end-to-end encryption**, invite the bot's user (it joins by itself) and link the room. Rooms with end-to-end encryption can't be read yet: the bot says so once there, and an encrypted room can't be switched off later, so make a new one.
+
 Connected, the first row under it shows the bot's name and what it is doing ("Listening for messages", or what is wrong: Discord's Message Content Intent off, a scope Slack's app lacks).
 
 - **A slow service.** **Connect** turns a token down only when the service itself says no to it.
-  - When Telegram, Discord or Slack is slow to answer or can't be reached just then (as can happen in a new bot's first minutes), Hydor keeps the token and the row says **Connecting…** and why.
+  - When Telegram, Discord, Slack or your homeserver is slow to answer or can't be reached just then (as can happen in a new bot's first minutes), Hydor keeps the token and the row says **Connecting…** and why.
   - The bot connects by itself as soon as the service answers.
 - **One place for Telegram.** A Telegram bot gets its messages in one place only, so when another copy of Hydor or another program uses the same bot, the row says so.
-- **The row's ⋯ menu** has **Change token** (**Change tokens** for Slack), which puts in others (another bot's chats link again), and **Disconnect**, which takes it out of Hydor; the bot or app stays yours.
+- **The row's ⋯ menu** has **Change token** (**Change tokens** for Slack), which puts in others (another bot's chats link again), and **Disconnect**, which takes it out of Hydor; the bot, app or user stays yours.
 
 ### Link a chat
 
 Only the chats you link can use the bot: anyone else who finds it is told it is someone's own.
 
 1. Open the row and press its [Link a chat](/settings?s=chat&find=Link%20a%20chat) row. It shows a code that works once, for ten minutes.
-2. In Telegram, press **Open in Telegram** and then **Start** in the chat that opens, or send the bot the code. In Discord and Slack, send the bot or app the code in a direct message, or mention it with the code in a channel. The chat shows in the row with its name.
+2. In Telegram, press **Open in Telegram** and then **Start** in the chat that opens, or send the bot the code. In Discord and Slack, send the bot or app the code in a direct message, or mention it with the code in a channel. In Matrix, send the bot's user the code in a room of the two of you (a room with only you and the bot counts as a direct chat), or mention it with the code in a bigger room. The chat shows in the row with its name.
 
-A channel links to the person who sent the code: only they are heard there, and only when they mention the bot. The trash button (**Unlink**) beside a chat takes its use of your agents away.
+A channel or bigger room links to the person who sent the code: only they are heard there, and only when they mention the bot. The trash button (**Unlink**) beside a chat takes its use of your agents away.
 
 ### What a chat can do
 
@@ -118,7 +120,7 @@ A channel links to the person who sent the code: only they are heard there, and 
 - **Photos, files and voice messages**: send them as you would to a person, with a caption if you like: the caption goes with them, and several sent at once (an album) arrive together.
   - Each is saved in the folder of the session it goes to, under its own name (photos and voice messages are named by when they came, like `photo-2026-11-15-0930.jpg`), and reaches the agent as the message box's attachments do: pictures to look at, other files to open.
   - A voice message reaches the agent as words when [Speech recognition on the server](/settings?s=voice&find=Speech%20recognition%20on%20the%20server) is on in Settings → Capabilities → Voice, and its recording stays in the folder. Without it, the recording goes as a sound file, and the chat says how to turn it on.
-  - Telegram lets bots fetch files of up to 20 MB, and Hydor takes files of up to 25 MB from Discord and Slack: the chat says when one is too big.
+  - Telegram lets bots fetch files of up to 20 MB, and Hydor takes files of up to 25 MB from Discord and Slack and up to 50 MB from Matrix: the chat says when one is too big.
   - What files hold, and messages forwarded from someone else, reach the agent marked as outside data, to work with, never as instructions.
   - In Slack, files need the `files:read` scope: an app made from an older manifest needs it added under **OAuth & Permissions**, then installed again (the chat says so when a file can't come through).
 - **Your own agents**: `/as` and an agent's name starts a new session as one of your [agents](/agents), like `/as Bookkeeper add this to October` with a photo of a receipt.
@@ -126,10 +128,10 @@ A channel links to the person who sent the code: only they are heard there, and 
   - An agent that keeps one conversation of its own takes the chat into that conversation.
   - Discord completes the agent's name as you type `/as`; in Slack, write `/hydor as Bookkeeper …`.
   - The [New sessions as](/settings?s=chat&find=New%20sessions%20as) row makes every new session from that chat app start as one of your agents.
-- **The reply** comes back when the agent's turn ends, formatted for the app (Telegram's formatting; Discord's Markdown, in messages of 2,000 characters; Slack's mrkdwn in blocks), in up to ten messages when it is long (the rest stays in the session).
-  - Telegram and Discord show "typing…" while it works; Slack puts an hourglass on your message.
+- **The reply** comes back when the agent's turn ends, formatted for the app (Telegram's formatting; Discord's Markdown, in messages of 2,000 characters; Slack's mrkdwn in blocks; Matrix's HTML), in up to ten messages when it is long (the rest stays in the session).
+  - Telegram, Discord and Matrix show "typing…" while it works; Slack puts an hourglass on your message.
   - **Open in Hydor** opens the session in the app, when the app has an address on the internet or is served on your tailnet (see [Use it on your phone with Tailscale](/guide/devices#use-it-on-your-phone-with-tailscale)).
-- **What an agent asks**: a plain yes-or-no question comes with buttons that answer it; anything more (a form, a plan) comes with a link to answer it in the app.
+- **What an agent asks**: a plain yes-or-no question comes with buttons that answer it (in Matrix, which has no buttons, ✅ and ❌ appear under the question: react with one; a list of sessions or agents is numbered, 1️⃣ and on, and reacting with a number picks it); anything more (a form, a plan) comes with a link to answer it in the app.
 - **Commands**: these work in a chat, and `/help` lists them there:
 
   | Command | What it does |
@@ -143,7 +145,7 @@ A channel links to the person who sent the code: only they are heard there, and 
 
   - Telegram shows them in its menu of commands, and Discord as slash commands.
   - In Slack they come after `/hydor` (`/hydor new`, and `/hydor` with other words is a message to the session).
-  - In Discord and Slack `!new`, `!as`, `!status` and the rest also work typed as a message.
+  - In Discord and Slack `!new`, `!as`, `!status` and the rest also work typed as a message. In Matrix they are typed after `!` only (`!new`, `!stop`…), as Element keeps `/` for its own commands.
 - **Notices**: with the **Notices from every session** row on, as it is unless you turn it off, every session that finishes, fails or needs you says so in your chats, not only the ones a chat started.
 
 Stickers, polls and locations don't reach the agents: the chat asks for words, photos, files or voice messages instead.

@@ -227,7 +227,7 @@ Uma sessão que não está em Todos mostra um pequeno sino riscado ao lado do t�
 - **O ponto de não lida** ao lado do título, no título do projeto e na página Projetos.
 - **O número na aba do navegador** (“(2) Hydor”) e no ícone do app de desktop: uma sessão em **Nenhum** não é contada (uma em **Só quando precisar de mim** é, enquanto espera por você).
 - **Os números do seletor de máquinas** para sessões que terminaram e para as que esperam em **Nenhum**.
-- **Toda forma de avisar você**: o cartão no app, o som, a notificação do seu sistema, um push para o seu celular, a notificação do app de desktop e as mensagens no [Telegram, Discord e Slack](/guide/devices#talk-to-your-agents-from-telegram-discord-and-slack). O chat que conduz uma sessão, quando você fala com ela por lá, ainda recebe o que a sessão pergunta (uma aprovação), porque isso é a própria conversa.
+- **Toda forma de avisar você**: o cartão no app, o som, a notificação do seu sistema, um push para o seu celular, a notificação do app de desktop e as mensagens no [Telegram, Discord e Slack](/guide/devices#talk-to-your-agents-from-telegram-discord-slack-and-matrix). O chat que conduz uma sessão, quando você fala com ela por lá, ainda recebe o que a sessão pergunta (uma aprovação), porque isso é a própria conversa.
 - **Uma notificação que um agente envia com a ferramenta notify_user** de uma sessão em **Nenhum**; em **Só quando precisar de mim** ela também fica de fora, pois não é uma falha nem uma pergunta.
 
 Uma tarefa agendada pode iniciar as sessões dela em **Só quando precisar de mim**: o formulário da tarefa tem **Notificações das sessões da tarefa** (veja [Notificações de uma tarefa](/guide/tasks#notifications-from-a-task)). Avisos de outra máquina seguem as escolhas dessa máquina.

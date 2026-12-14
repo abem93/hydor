@@ -61,12 +61,13 @@ Você não precisa saber onde fica uma opção: digite o que quer na caixa de bu
 
 ### Apps de chat
 
-[Configurações → Apps de chat](/settings?s=chat): fale com seus agentes pelo Telegram, Discord ou Slack: comece sessões, envie fotos, arquivos e mensagens de voz, receba as respostas deles e responda ao que perguntarem. Mais em [Celulares, outras máquinas e compartilhamento](/guide/devices).
+[Configurações → Apps de chat](/settings?s=chat): fale com seus agentes pelo Telegram, Discord, Slack ou Matrix: comece sessões, envie fotos, arquivos e mensagens de voz, receba as respostas deles e responda ao que perguntarem. Mais em [Celulares, outras máquinas e compartilhamento](/guide/devices).
 
 - [**Telegram**](/settings?s=chat&find=Telegram): Um bot do Telegram só seu, criado com @BotFather, com o qual seus chats conversam.
 - [**Discord**](/settings?s=chat&find=Discord): Um bot do Discord só seu, criado no Developer Portal, com o qual seus chats conversam.
 - [**Slack**](/settings?s=chat&find=Slack): Um app do Slack só seu, criado a partir de um manifesto, com o qual seus chats conversam.
-- [**Vincular um chat**](/settings?s=chat&find=Link%20a%20chat): Deixa um chat do Telegram, Discord ou Slack usar seus agentes, com um código que funciona uma vez.
+- [**Matrix**](/settings?s=chat&find=Matrix): Um usuário do Matrix só seu no seu Synapse (ou em outro homeserver), com o qual suas salas conversam.
+- [**Vincular um chat**](/settings?s=chat&find=Link%20a%20chat): Deixa um chat do Telegram, Discord, Slack ou Matrix usar seus agentes, com um código que funciona uma vez.
 - [**Adicionar o bot a um servidor**](/settings?s=chat&find=Add%20the%20bot%20to%20a%20server): O link que adiciona seu bot do Discord a um servidor seu, com as permissões de que ele precisa.
 - [**Copiar manifesto**](/settings?s=chat&find=Copy%20manifest): O manifesto do app do Slack, com o Socket Mode e os escopos de que ele precisa, para colar ao criar o app.
 - [**Novas sessões usam**](/settings?s=chat&find=New%20sessions%20use): O agente que uma mensagem de um chat inicia quando o chat não está em nenhuma sessão.

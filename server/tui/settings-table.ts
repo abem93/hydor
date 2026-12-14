@@ -271,8 +271,8 @@ row('phone', 'Stop serving', 'command', { command: 'hydor machines phone stop', 
 row('phone', 'Add to Home Screen', 'page', { note: 'Done on the phone itself: Share → Add to Home Screen on an iPhone, the browser’s menu on Android.' });
 
 // ---- App › Chat apps --------------------------------------------------------------------------------------------------
-const CHATS = ['telegram', 'discord', 'slack'] as const;
-const CHAT_NAME: Record<string, string> = { telegram: 'Telegram', discord: 'Discord', slack: 'Slack' };
+const CHATS = ['telegram', 'discord', 'slack', 'matrix'] as const;
+const CHAT_NAME: Record<string, string> = { telegram: 'Telegram', discord: 'Discord', slack: 'Slack', matrix: 'Matrix' };
 const chatEndpoints = CHATS.map((c) => `/api/${c}`);
 /** Writes to the chat apps that are connected (all of them when none is), whichever way they are set up. */
 const chatApply = (patch: (v: Value) => unknown) => async (api: Api, v: Value, cur: any) => {
@@ -303,6 +303,18 @@ row('chat', 'Slack', 'secret', {
   }),
   note: 'Both tokens, the Bot User OAuth Token (xoxb-…) then the App-Level Token (xapp-…), with a space between. An empty value removes the app and unlinks every chat.',
 });
+row('chat', 'Matrix', 'secret', {
+  read: { endpoint: '/api/matrix', pick: (d) => !!d.connected },
+  write: put('/api/matrix', (v) => {
+    const parts = String(v ?? '')
+      .split(/[\s,]+/)
+      .filter(Boolean);
+    if (!parts.length) return { token: null };
+    if (parts.length !== 2) throw new UsageError('Matrix takes the homeserver’s address (https://matrix.example.com) and the bot user’s access token, with a space between');
+    return { homeserver: parts[0], token: parts[1] };
+  }),
+  note: 'The homeserver’s address, then the bot user’s access token, with a space between. An empty value removes the bot and unlinks every chat.',
+});
 row('chat', 'Link a chat', 'action', {
   act: {
     run: async (api) => {
@@ -313,7 +325,7 @@ row('chat', 'Link a chat', 'action', {
         const r = await api<any>('POST', `/api/${c}/pair`);
         out.push(`${CHAT_NAME[c]}: send this code from the chat, within ten minutes: ${r.pairing?.code ?? '?'}`);
       }
-      return out.length ? out : ['No chat app is connected yet: set Telegram, Discord or Slack first.'];
+      return out.length ? out : ['No chat app is connected yet: set Telegram, Discord, Slack or Matrix first.'];
     },
   },
 });

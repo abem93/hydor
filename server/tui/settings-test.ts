@@ -219,6 +219,7 @@ test('reading gives each option’s value from the endpoint the page reads', asy
     '/api/telegram': { connected: true, notify: true, agent: 'codex' },
     '/api/discord': { connected: false, notify: false, agent: 'claude' },
     '/api/slack': { connected: false, notify: false, agent: 'claude' },
+    '/api/matrix': { connected: false, notify: false, agent: 'claude' },
   });
   const v = async (id: string) => readRow(ctl, findRow(id), new Map());
   assert.equal(await v('general.resume-after-usage-limits'), true);
@@ -351,6 +352,7 @@ test('bad values are usage errors that say what the option takes, and write noth
   await bad('voice.speech-recognition-on-the-server', 'sometimes', /takes one of/);
   await bad('general.delete-inactive-sessions', '5', /30 to 3650/);
   await bad('chat.slack', 'xoxb-1', /both tokens/);
+  await bad('chat.matrix', 'syt_1', /homeserver’s address/);
 });
 
 test('changes that take several calls, or need the state they replace, make them in order', async () => {
@@ -406,8 +408,8 @@ test('changes that take several calls, or need the state they replace, make them
   await setRow(f.ctl, findRow('chat.new-sessions-use'), 'codex');
   assert.deepEqual(
     f.writes().map((w) => w.path),
-    ['/api/telegram', '/api/discord', '/api/slack'],
-    'with none connected, all three',
+    ['/api/telegram', '/api/discord', '/api/slack', '/api/matrix'],
+    'with none connected, all four',
   );
   assert.deepEqual(f.writes()[0].body, { agent: 'codex' });
 });
@@ -479,6 +481,8 @@ test('secrets are read as set or not, and a value typed is sent but never printe
   const s = fake();
   await setRow(s.ctl, findRow('chat.slack'), 'xoxb-111 xapp-222');
   assert.deepEqual(s.writes(), [{ method: 'PUT', path: '/api/slack', body: { botToken: 'xoxb-111', appToken: 'xapp-222' } }]);
+  await setRow(s.ctl, findRow('chat.matrix'), 'https://matrix.example.com syt_333');
+  assert.deepEqual(s.writes().at(-1), { method: 'PUT', path: '/api/matrix', body: { homeserver: 'https://matrix.example.com', token: 'syt_333' } });
   const q = fake();
   await setRow(q.ctl, findRow('search.brave-search'), 'BSAkey');
   assert.deepEqual(q.writes(), [{ method: 'PUT', path: '/api/search/settings', body: { provider: { id: 'brave', key: 'BSAkey' } } }]);
@@ -567,7 +571,7 @@ test('a sweep: every option that can be changed makes calls to its own endpoint'
       case 'list':
         return r.id === 'browser.sites' ? 'allow:a.com' : r.id === 'general.limit-each-session' ? 'cpus=2' : r.id === 'search.providers' ? 'duckduckgo' : r.id === 'agentchecks.leave-out' ? 'goose' : /^usage\..*-checkpoints$/.test(r.id) ? '50%' : 'Sample';
       case 'secret':
-        return r.id === 'chat.slack' ? 'xoxb-1 xapp-2' : 'key-value';
+        return r.id === 'chat.slack' ? 'xoxb-1 xapp-2' : r.id === 'chat.matrix' ? 'https://matrix.example.com syt_1' : 'key-value';
       default:
         return r.id === 'agentchecks.day-and-time' ? 'Monday 03:00' : 'sample text';
     }

@@ -67,7 +67,7 @@ const GROUPS: { label: string; items: SectionDef[] }[] = [
       { id: 'general', label: 'General', icon: SlidersHorizontal, sub: 'Theme, and what Enter does while an agent works' },
       { id: 'notifications', label: 'Notifications', icon: Bell, sub: 'When a session finishes, fails or needs your answer' },
       { id: 'phone', label: 'Use on your phone', icon: Smartphone, sub: 'Open the app on your own phone, privately with Tailscale, and get its notifications there' },
-      { id: 'chat', label: 'Chat apps', icon: MessagesSquare, sub: 'Talk to your agents from Telegram, Discord or Slack: start sessions, send photos, files and voice messages, get their replies, answer what they ask' },
+      { id: 'chat', label: 'Chat apps', icon: MessagesSquare, sub: 'Talk to your agents from Telegram, Discord, Slack or Matrix: start sessions, send photos, files and voice messages, get their replies, answer what they ask' },
       { id: 'security', label: 'Password', icon: KeyRound, sub: 'The password for browsers and phones, and signing out' },
       { id: 'users', label: 'Users', icon: Users, sub: 'Accounts, roles, permissions and monthly AI budgets for people using this Hydor' },
       { id: 'signatures', label: 'Signatures', icon: Signature, sub: 'Your signature and initials, drawn once and kept encrypted, for the documents you sign' },
