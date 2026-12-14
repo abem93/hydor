@@ -1140,6 +1140,16 @@ Solange andere noch arbeiten, klappen die fertigen zu einer Zeile zusammen, etwa
 
 Ein Durchgang, der nur einen Subagenten gestartet hat, zeigt ihn als einzeilige Karte: sein Symbol mit einem Statuspunkt, sein Titel, was er ist („Claude-Code-Subagent · Explore · Sonnet 5.5“ oder „Hydor-Subagent · Claude Code · Sonnet 5.5“, mit dem Agenten, als der er arbeitet, und seiner Leistungsstufe, wenn er sie hat) und wie er dasteht.
 
+### Die Arbeit des Teams wiedergeben
+
+Öffne in der übergeordneten Sitzung **⋯ → Ausführungswiedergabe**. Dort siehst du die Arbeit ihrer Hydor-Subagenten, darunter Mitglieder eines Schwarms oder einer Kampagne, und der programmeigenen Subagenten mit gespeichertem Verlauf.
+
+![Ausführungswiedergabe mit vier Agentenspuren und einer während überlappender Züge bearbeiteten Datei](images/sessions-replay.webp)
+
+Jeder Agent hat eine eigene Spur. Balken zeigen aufgezeichnete Züge, Pfeile verbinden Aufgabenübergaben und Nachrichten. Navigiere mit **Abspielen**, **Pause**, dem Schieberegler oder der Ereignisliste durch die Wiedergabe. Wähle einen Lese- oder Bearbeitungsvorgang, um den Dateipfad zu sehen. Die Markierung für eine gemeinsame Datei bedeutet, dass zwei Agenten während sich überschneidender Züge auf denselben Pfad zugegriffen und mindestens einer ihn bearbeitet hat.
+
+Wähle **Zur Quelle springen**, um den Schritt in der Unterhaltung oder den Beitrag auf dem Team-Board zu öffnen, sofern er verfügbar ist. Tokenzahlen und Kosten werden angezeigt, wenn sie im Verlauf stehen. Die Wiedergabe zeigt die jüngsten datierten Aktivitäten aus den Sitzungen, die du lesen darfst.
+
 ### Einen Subagenten stoppen
 
 Um einen zu stoppen, zeige auf seine Zeile (oder erreiche sie mit der Tab-Taste). Dann erscheint **Stoppen** anstelle seiner Zeit. Auf einem Touchscreen ist immer eine kleine Stopp-Schaltfläche da.
@@ -1351,6 +1361,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - „Was zählt die Arbeitsleiste **Subagenten und Aufgaben** über dem Nachrichtenfeld, und wie sind ihre Zeilen sortiert?"
 - „Welche dieser Subagenten hat Hydor gestartet, und welche Claude Code?"
 - „Öffne den Subagenten, der die Tests geschrieben hat."
+- "Spiele die Arbeit dieses Teams ab und zeig mir, wo zwei Agenten auf dieselbe Datei zugegriffen haben."
 - „Sag der Sitzung Bescheid, dass die Eval-Skripte den Retriever verschoben haben, und lass es mich wissen, wenn sie stoppt oder ihr Limit erreicht."
 - „Hat die Sitzung, der ich vorhin geschrieben habe, auf meine Nachricht geantwortet?"
 - „Verknüpfe den Pull-Request, den du in deiner Antwort geöffnet hast, damit ich sehen kann, ob er gemergt ist und seine Prüfungen bestehen.“

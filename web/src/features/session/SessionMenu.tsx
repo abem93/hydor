@@ -2,7 +2,7 @@
 // in its place: Export, Folder and code, Session settings and More. Features add their items through the registry,
 // each saying which part they go in. The conversation's Zoom has a row of its own (ZoomControls.tsx).
 import { useState, type ReactNode, type RefObject } from 'react';
-import { AlarmClock, Archive, Bell, BellMinus, BellOff, ArrowRightLeft, CheckCheck, CircleEllipsis, Copy, FileDiff, FileDown, FileText, FolderCode, FolderOpen, GitBranch, GitFork, GitPullRequest, Link2, Pencil, Pin, Shrink, SlidersHorizontal, Square, SquareTerminal, Target, Trash2 } from 'lucide-react';
+import { AlarmClock, Archive, Bell, BellMinus, BellOff, ArrowRightLeft, CheckCheck, CircleEllipsis, Copy, FileDiff, FileDown, FileText, FolderCode, FolderOpen, GitBranch, GitFork, GitPullRequest, Link2, ListVideo, Pencil, Pin, Shrink, SlidersHorizontal, Square, SquareTerminal, Target, Trash2 } from 'lucide-react';
 import type { SessionSummary } from '@shared/types';
 import { isConfidential } from '@shared/confidential';
 import { enc, post } from '../../lib/api';
@@ -10,7 +10,7 @@ import { activityOf, isBusy } from '../../lib/activity';
 import { deleteSession, setFlags, settle, subagentSessionCount } from '../../lib/flags';
 import { go } from '../../lib/nav';
 import { canReveal, reveal, revealLabel } from '../../lib/reveal';
-import { toast, toastError, useApp, useUI } from '../../lib/store';
+import { toast, toastError, useApp, useSessions, useUI } from '../../lib/store';
 import { AgentIcon, agentName } from '../../components/AgentIcon';
 import { sameProgram, sessionPrograms, useCatalog } from '../../components/AgentPickers';
 import { MenuBack, MenuItem, MenuSep, Popover, useConfirm } from '../../components/ui';
@@ -26,9 +26,11 @@ import { SetGoal } from '../goal/SetGoal';
 import { ShareDialog } from './ShareDialog';
 import { WorktreeDialog } from './WorktreeDialog';
 import { ZoomRow } from './ZoomControls';
+import { useNotes } from '../../lib/notes';
+import { ReplayDialog } from '../replay/ReplayDialog';
 
 type Submenu = 'snooze' | 'notify' | 'continue' | 'export' | 'code' | 'settings' | 'more';
-type Shown = 'worktree' | 'goal' | 'share';
+type Shown = 'worktree' | 'goal' | 'share' | 'replay';
 
 interface Actions {
   anchor: RefObject<HTMLElement | null>;
@@ -41,9 +43,16 @@ interface Actions {
   onPullRequest: () => void;
   /** Custom has a model to run (Settings → Models), so a conversation can continue there. */
   customReady: boolean;
+  hasChildren: boolean;
 }
 
-export function SessionMenu({ s, anchor, open, onClose, onRename, onFork, onPullRequest }: { s: SessionSummary; anchor: RefObject<HTMLElement | null>; open: boolean; onClose: () => void; onRename: () => void; onFork: () => void; onPullRequest: () => void }) {
+export function useReplayChildren(s: SessionSummary): boolean {
+  const hasChildNote = useNotes((state) => state.byKey[s.key]?.some((note) => note.kind === 'child'));
+  const hasChildSession = useSessions((state) => Object.values(state.byKey).some((child) => child.extra?.parent === s.key));
+  return !!(s.programSubagents || s.helpers || hasChildNote || hasChildSession);
+}
+
+export function SessionMenu({ s, anchor, open, hasChildren, onClose, onRename, onFork, onPullRequest }: { s: SessionSummary; anchor: RefObject<HTMLElement | null>; open: boolean; hasChildren: boolean; onClose: () => void; onRename: () => void; onFork: () => void; onPullRequest: () => void }) {
   const [shown, setShown] = useState<Shown | null>(null);
   const [confirm, confirmNode] = useConfirm();
   const hide = () => setShown(null);
@@ -51,17 +60,18 @@ export function SessionMenu({ s, anchor, open, onClose, onRename, onFork, onPull
   const customReady = !!useCatalog('acp', 'console')?.models.length;
   return (
     <>
-      {open && <MenuBody s={s} anchor={anchor} close={onClose} show={setShown} confirm={confirm} onRename={onRename} onFork={onFork} onPullRequest={onPullRequest} customReady={customReady} />}
+      {open && <MenuBody s={s} anchor={anchor} close={onClose} show={setShown} confirm={confirm} onRename={onRename} onFork={onFork} onPullRequest={onPullRequest} customReady={customReady} hasChildren={hasChildren} />}
       {confirmNode}
       {s.worktree && <WorktreeDialog s={s} open={shown === 'worktree'} onClose={hide} />}
       <SetGoal s={s} open={shown === 'goal'} onClose={hide} />
       <ShareDialog s={s} open={shown === 'share'} onClose={hide} />
+      {shown === 'replay' && <ReplayDialog key={s.key} sessionKey={s.key} title={s.title} onClose={hide} />}
     </>
   );
 }
 
 /** There only while the menu is open, so it opens at its main list each time. */
-function MenuBody({ s, anchor, close, show, confirm, onRename, onFork, onPullRequest, customReady }: { s: SessionSummary } & Actions) {
+function MenuBody({ s, anchor, close, show, confirm, onRename, onFork, onPullRequest, customReady, hasChildren }: { s: SessionSummary } & Actions) {
   // A submenu in the main list's place; coming back slides the other way.
   const [at, setAt] = useState<{ sub: Submenu | null; back?: boolean }>({ sub: null });
   const enter = (sub: Submenu) => setAt({ sub });
@@ -85,6 +95,13 @@ function MenuBody({ s, anchor, close, show, confirm, onRename, onFork, onPullReq
       )
     : [];
   const resumeCmd = s.agent === 'claude' ? `cd ${s.cwd ?? '~'} && claude --resume ${s.id}` : `codex resume ${s.id}`;
+
+  const replay = hasChildren && (
+    <MenuItem icon={<ListVideo size={15} />} onClick={() => (close(), show('replay'))}>
+      Execution replay
+    </MenuItem>
+  );
+  if (s.subagentOf) return <Popover anchor={anchor} open onClose={close} align="end" width={260}>{replay}</Popover>;
 
   let items: ReactNode;
   if (at.sub === 'snooze')
@@ -250,6 +267,7 @@ function MenuBody({ s, anchor, close, show, confirm, onRename, onFork, onPullReq
             Fork
           </MenuItem>
         )}
+        {replay}
         {targets.length > 2 ? (
           <MenuItem icon={<ArrowRightLeft size={15} />} submenu onClick={() => enter('continue')}>
             Continue in

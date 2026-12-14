@@ -1140,6 +1140,16 @@ While others still work, the finished ones fold into one line, such as "4 finish
 
 A turn that started only one subagent shows it as a one-line card: its icon with a status dot, its title, what it is ("Claude Code subagent · Explore · Sonnet 5.5", or "Hydor subagent · Claude Code · Sonnet 5.5", with the agent it works as and its tier when it has them), and how it stands.
 
+### Replay the team’s work
+
+Open the lead session’s **⋯ → Execution replay** to see the work of its Hydor subagents, including swarm and campaign members, and any of its agent program’s own subagents with saved history.
+
+![Execution replay with four agent lanes and a file edited during overlapping turns](images/sessions-replay.webp)
+
+Each agent has a lane. The bars show recorded turns and arrows connect delegations and messages. Use **Play**, **Pause**, the slider or the event list to move through the replay. Select a file read or edit to see the path. A shared-file marker means two agents touched the same path during overlapping turns and at least one edited it.
+
+Select **Jump to source** to open the conversation step or team board post when it’s available. Token counts and cost appear where the history includes them. The replay shows recent, dated activity from the sessions you can read.
+
 ### Stop a subagent
 
 To stop one, point at its line (or reach it with Tab) and **Stop** shows in place of its time; on a touch screen a small stop button is always there.
@@ -1351,6 +1361,7 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 - "What does the **Subagents and tasks** work tray above the message box count, and how are its rows ordered?"
 - "Which of these subagents did Hydor start, and which did Claude Code?"
 - "Open the subagent that wrote the tests."
+- "Replay this team’s work and show me where two agents touched the same file."
 - "Tell the session about the retriever that the eval scripts moved, and let me know if it stops or hits its limit."
 - "Did the session I wrote to earlier answer my message?"
 - "Link the pull request you opened in your reply, so I can see whether it is merged and its checks pass."

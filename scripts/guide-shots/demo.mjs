@@ -2554,7 +2554,7 @@ export async function websiteSwarm({ home, db, api, sessions }) {
  * start_child_session leaves it. Call it once (a shot's `setup` keeps what it returns). Returns the lead's key and what
  * the pages are to be told is running (`live`, as `overrides` gives it): no agent runs here.
  */
-export async function guideSubagents({ home, db, api, sessions }) {
+export async function guideSubagents({ home, db, api, sessions }, { replay = false } = {}) {
   const cwd = sessions.checkout.cwd;
   const projects = path.join(home, '.claude/projects');
   const now = Date.now();
@@ -2574,12 +2574,21 @@ export async function guideSubagents({ home, db, api, sessions }) {
   for (const m of parts) {
     m.t.user(m.brief);
     m.t.wait(20_000).say([m.first], { out: 120 });
-    if (m.state === 'done') m.t.wait(3 * MIN).say(['Found it: the search loads every product with all its photos, then keeps the first twenty. It should ask the database for twenty and load the photos on demand (`src/search/query.ts`).'], { out: 120 });
+    if (replay) {
+      const file = path.join(cwd, m === parts[0] ? 'src/products.ts' : 'src/search/query.ts');
+      m.t.wait(14_000).tool('Read', { file_path: file }, { text: 'export const limit = 5000;' });
+      m.t.wait(65_000).say(['I checked the query against the new catalogue. Loading product photos accounts for most of the time.'], { out: 120 });
+    } else if (m.state === 'done') m.t.wait(3 * MIN).say(['Found it: the search loads every product with all its photos, then keeps the first twenty. It should ask the database for twenty and load the photos on demand (`src/search/query.ts`).'], { out: 120 });
     m.t.title(m.title).save(projects);
   }
-  const prompt = lead.entry('user', { message: { role: 'user', content: 'Product pages got slow with the new catalogue. Find out why, and don’t change anything yet.' } });
+  const prompt = lead.entry('user', { message: { role: 'user', content: replay ? 'Find out why product pages got slow, then fix the query.' : 'Product pages got slow with the new catalogue. Find out why, and don’t change anything yet.' } });
   lead.wait(30_000);
   lead.say(['I’ll split this into three parts that don’t overlap: time the queries, check the indexes and read the search code. I’ll put their findings together when they report back.'], { out: 200 });
+  if (replay) {
+    lead.wait(162_000).tool('Edit', { file_path: path.join(cwd, 'src/search/query.ts'), old_string: 'export const limit = 5000;', new_string: 'export const limit = 20;' }, { text: 'Updated src/search/query.ts.' });
+    lead.wait(98_000).user(`[Reply from the Hydor subagent "Read the search code" (${parts[2].t.key}, Claude Code)]\n\nThe photos should be loaded after the query limits the results.`);
+    lead.wait(7000).say(['The query now asks for twenty products before loading their photos.'], { out: 220 });
+  }
   lead.title('Why are the product pages slow?').save(projects);
   for (let i = 0; i < 60; i++) {
     const list = await api('GET', '/api/sessions?limit=300');
@@ -2590,7 +2599,7 @@ export async function guideSubagents({ home, db, api, sessions }) {
   const note = db.prepare("insert into session_notes (id, key, kind, at, anchor, data) values (?, ?, 'child', ?, ?, ?)");
   parts.forEach((m, i) => {
     const data = { child: m.t.key, agent: 'claude', model: 'claude-opus-5-5', label: 'Claude Code · Opus 5.5', title: m.title, brief: m.brief, cwd, startedAt: at(m.since) };
-    note.run(`demosub${i}`, lead.key, at(m.since), prompt.uuid, JSON.stringify(data));
+    note.run(`demosub${i}-${lead.id}`, lead.key, at(m.since), prompt.uuid, JSON.stringify(data));
   });
   const running = (since) => ({ live: { status: 'working', startedAt: at(since), turnStartedAt: at(since), pendingApprovals: 0, model: 'opus', effort: 'high', mode: 'default', contextTokens: 38_900, contextWindow: 200_000 }, overlay: { items: [], patches: {}, approvals: [] } });
   const live = { [lead.key]: running(8) };

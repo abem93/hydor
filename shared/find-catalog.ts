@@ -433,6 +433,7 @@ export const THEMES: [string, 'dark' | 'light'][] = [
 const PAGES: [string, string, string, string, string][] = [
   // id, title, path, other words, what it is
   ['new', 'New session', '/', 'start new chat conversation task claude codex agent', 'Start a session with any agent and model, in any folder'],
+  ['execution-replay', 'Execution replay', '/guide/sessions#replay-the-teams-work', 'subagents team timeline playback shared file overlapping turns messages delegation swarm campaign', 'Replay a team’s messages, turns and file activity'],
   [
     'confidential',
     'New confidential session',

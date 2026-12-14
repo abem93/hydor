@@ -185,6 +185,7 @@ export const ROUTE_POLICY: Record<string, RouteCheck> = {
   'GET /api/sessions/:key/subagents': session('view'),
   'GET /api/sessions/:key/last-reply': session('view'),
   'GET /api/sessions/:key/timeline': session('view'),
+  'GET /api/sessions/:key/replay': session('view'),
   'GET /api/sessions/:key/find': session('view'),
   'GET /api/sessions/:key/image': session('view'),
   'GET /api/sessions/:key/items/:id': session('view'),

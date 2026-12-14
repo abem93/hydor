@@ -6,6 +6,7 @@ import { api, enc } from '../../lib/api';
 import { useTimeline } from '../../lib/store';
 import { cx, Throbber, IconButton } from '../../components/ui';
 import { UNFOLD } from './items';
+import { revealStep } from './reveal';
 
 type Highlights = { set: (name: string, h: unknown) => void; delete: (name: string) => void };
 const highlights = () => (CSS as unknown as { highlights?: Highlights }).highlights;
@@ -36,6 +37,11 @@ function mark(el: HTMLElement | null, q: string) {
 async function reveal(key: string, seq: number, q: string) {
   for (let guard = 0; (useTimeline.getState().byKey[key]?.start ?? 0) > seq && guard < 200; guard++) await useTimeline.getState().loadEarlier(key);
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const step = !q && useTimeline.getState().byKey[key]?.items.find((i) => i.seq === seq && i.kind === 'tool');
+  if (step) {
+    revealStep(step.id);
+    return;
+  }
   let el = document.querySelector<HTMLElement>(`[data-seq="${seq}"]`);
   // A folded message of yours opens, so what was found is in sight.
   el?.dispatchEvent(new Event(UNFOLD));
@@ -57,8 +63,11 @@ async function reveal(key: string, seq: number, q: string) {
  * conversation has loaded, older pages are loaded until it is there, and it is scrolled into view and flashes.
  */
 export async function showSeq(key: string, seq: number) {
-  for (let i = 0; i < 100 && !useTimeline.getState().byKey[key]?.items; i++) await new Promise((r) => setTimeout(r, 100));
-  await reveal(key, seq, '');
+  for (let i = 0; i < 100; i++) {
+    const tl = useTimeline.getState().byKey[key];
+    if (tl && !tl.loading) return reveal(key, seq, '');
+    await new Promise((r) => setTimeout(r, 100));
+  }
 }
 
 /** `first`: words to look for at once (from the search box). */

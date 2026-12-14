@@ -1073,10 +1073,10 @@ const SegmentView = memo(function SegmentView({
   }, [lastReply, turn]);
 
   return (
-    <section className={cx('tl-seg space-y-2', isNew && !seg.prompt && 'anim-in')}>
+    <section data-seq={seg.end?.seq} className={cx('tl-seg space-y-2', isNew && !seg.prompt && 'anim-in')}>
       {seg.prompt && seg.runEnded === undefined && <UserBubble item={seg.prompt} arrive={isNew && !peerItem(seg.prompt)} sent={sent} />}
       {/* A subagent of the program's own that woke the agent shows as a reply; any other notice as a line. */}
-      {!quiet && seg.notice?.subagent && <ProgramReplyRow ts={seg.notice.ts} reply={seg.notice.subagent} />}
+      {!quiet && seg.notice?.subagent && <div data-seq={seg.notice.seq}><ProgramReplyRow ts={seg.notice.ts} reply={seg.notice.subagent} /></div>}
       {!quiet && seg.notice && !seg.notice.subagent && (
         <div className="flex items-center gap-2 px-2 pt-2 text-[12.5px] text-fg-3">
           <Info size={13} className="shrink-0" />
@@ -1098,7 +1098,7 @@ const SegmentView = memo(function SegmentView({
           // subagent's news (a message that joined the turn).
           if (r.kind === 'reply') {
             return quiet ? null : (
-              <div key={`reply:${r.id}`} className={cx(fresh(r.id) && 'anim-in')}>
+              <div key={`reply:${r.id}`} data-seq={r.item.seq} className={cx(fresh(r.id) && 'anim-in')}>
                 {r.item.kind === 'system' ? <ProgramReplyRow ts={r.item.ts} reply={r.item.subagent} /> : <ChildReplyRows ts={r.item.ts} text={r.item.text} />}
               </div>
             );

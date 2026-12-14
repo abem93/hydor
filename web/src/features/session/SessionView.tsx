@@ -24,7 +24,7 @@ import { useTaskPanel } from './TaskLog';
 import { TaskItem } from './WorkRow';
 import { Timeline } from './Timeline';
 import { PrBadge, PullRequestDialog } from './PullRequest';
-import { SessionMenu } from './SessionMenu';
+import { SessionMenu, useReplayChildren } from './SessionMenu';
 import { useConvZoomInput, ZoomPill } from './ZoomControls';
 import { useConvZoom } from '../../lib/convZoom';
 import { ProgramDock, ProgramStop } from '../children/program';
@@ -94,6 +94,7 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
   const cat = useCatalog(s.agent, s.acpAgent);
   const mobile = useIsMobile();
   const [menu, setMenu] = useState(false);
+  const hasReplayChildren = useReplayChildren(s);
   // The account it runs as (Settings → Accounts), by name, once its program has more than one.
   const acpDef = useApp((x) => (s.agent === 'acp' ? x.boot?.acpAgents?.find((a) => a.id === s.acpAgent) : undefined));
   const accountAgent = accountAgentOf(s.agent, acpDef);
@@ -216,8 +217,8 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
         >
           {!mobile && (!quiet && (st.linesAdded || st.linesRemoved) ? <DiffStat added={st.linesAdded} removed={st.linesRemoved} compact className="text-[12px]" /> : <span>Details</span>)}
         </Button>
-        {/* Nothing in the menu applies to a program's own subagent: it cannot be run, forked, moved, handed off or deleted. */}
-        {!program && (
+        {/* A program's own subagent gets a read-only menu if it has children to replay. */}
+        {(!program || hasReplayChildren) && (
           <>
             <IconButton ref={menuRef} data-tip="session-menu" label="Session menu" onClick={() => setMenu((m) => !m)}>
               <MoreHorizontal size={18} />
@@ -226,6 +227,7 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
               s={s}
               anchor={menuRef}
               open={menu}
+              hasChildren={hasReplayChildren}
               onClose={() => setMenu(false)}
               onRename={() => (setTitle(s.title), setRenaming(true))}
               onFork={onFork}
