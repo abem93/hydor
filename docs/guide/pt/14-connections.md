@@ -272,6 +272,8 @@ Serviços na internet seguem a mudança na hora. Os que rodam neste computador a
 
 Um agente também pode ativar contas para as sessões que começam como ele: veja [Agentes](/guide/agents).
 
+Para um novo subagente, você pode definir um prazo e permitir só ferramentas específicas de certas contas. O Hydor confere o prazo de novo quando você envia uma chamada pendente da Caixa de saída. Veja [o que os subagentes do Hydor podem fazer](/guide/research#what-hydor-subagents-can-and-cannot-do). O Hydor recusa formulários solicitados pelo serviço conectado durante a chamada.
+
 ## Como os agentes usam as contas conectadas
 
 - Todo tipo de agente recebe uma conta conectada do mesmo jeito: Claude Code, Codex, Custom e os agentes ACP recebem suas ferramentas sob o nome curto do serviço.
@@ -599,6 +601,7 @@ Os agentes podem fazer isto por você, com o seu OK em um cartão. Eles nunca di
 - “Desative o Gmail para todas as sessões, mas mantenha ativado nesta.”
 - “Mostre as ferramentas do Notion e desative as que excluem páginas.”
 - “Defina as ferramentas do Gmail que enviam ou excluem como Perguntar antes, e deixe o resto ativado.”
+- “Deixe um subagente usar só a busca de e-mails por 15 minutos e depois retire o acesso.”
 - “Adicione um servidor MCP para o Claude Code e o Codex que execute npx -y @modelcontextprotocol/server-memory e depois verifique se ele se conecta.”
 - “Adicione ao Custom o servidor MCP HTTP em https://mcp.example.com/mcp e me avise quando eu precisar apertar Entrar.”
 - “Mostre os plugins do Claude Code mais instalados e depois instale o que eu escolher.”

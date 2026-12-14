@@ -17,6 +17,8 @@ export interface SessionExtra {
   capUsd?: number;
   /** The session that started this one, for a child session. */
   parent?: string;
+  /** Server reference to the connected-tool restriction shared by a child and retries of its brief. */
+  connectionDelegation?: string;
   /** Started by `hydor run` (or `hydor`) run inside its parent's session: the command prints its first reply, which is not sent to the parent again. */
   command?: boolean;
   /** Swarm: this session leads a team of agents that attack its task from different angles (true), or a campaign that makes one big change part by part ("campaign"). */

@@ -20,6 +20,8 @@ import { getRequestUser } from '../users/request.ts';
 import { assertSessionAccess } from '../users/agent-isolation.ts';
 import { capReached, childShare, spending } from '../budget/index.ts';
 import { confidentialKey, confidentialRun, privateHelper } from '../confidential/index.ts';
+import { sessionChoices } from '../connections/apps.ts';
+import { createDelegation, delegationOf, describeDelegation, revokeDelegation } from '../connections/delegation.ts';
 import { kvGet, kvSet, type DB } from '../db.ts';
 import { parseExtra, sessionExtra, setSessionExtra } from '../sessionExtra.ts';
 import type { Deps, Feature, RunCtx, RunTool, SpawnAdditions, SpawnInfo, TurnInfo } from '../features/types.ts';
@@ -27,6 +29,7 @@ import type { LimitAfter } from '../sessions.ts';
 import { helper, helperJson } from '../helper.ts';
 import { AGENT_FILE } from '../models/config.ts';
 import { addNote } from '../notes.ts';
+import { isDry } from '../outbox/index.ts';
 import { lastTurn, opensTurn, turnAt, turnsOf, type Turn } from '../opinion/turns.ts';
 import { childKeys, FROM_LEAD, holdsNewsFor, parentOf, reportBegins, reportEnds, stillAtWork, stillRunning, unreportedTurn } from './family.ts';
 import { effectiveChildMode, modeFamily } from './modes.ts';
@@ -303,6 +306,7 @@ function startTool(d: Deps, max: number, local = false, named: Assistant[] = [],
       !local && out.length ? `${out.join(' and ')} ${out.length > 1 ? 'are' : 'is'} not signed in here: do not ask for ${out.length > 1 ? 'them' : 'it'}.` : '',
       `It starts at once and returns its key; when its turn ends, its reply comes to you as a message by itself, ${comesAs(d.db, lead)} (so never wait for it with a command, nor by asking child_sessions again and again).`,
       'A Hydor subagent sees nothing of this conversation: put everything it needs in the brief (the goal, the facts and files it needs, what to hand back).',
+      local ? '' : 'Use delegation to limit the subagent to exact Hydor connected-account tools for a fixed time. Use list_connections for names and an empty tools list to allow none. Rules and Ask first still apply. Use revoke_child_delegation to end that access early. This only covers the Hydor connected-account tools and their Outbox calls.',
       `Use it for parts that can be handed over whole, not for single steps you can take yourself. A Hydor subagent cannot start Hydor subagents; at most ${max} of yours run at once.`,
       local
         ? ''
@@ -338,6 +342,22 @@ function startTool(d: Deps, max: number, local = false, named: Assistant[] = [],
         ...(local
           ? {}
           : {
+              delegation: {
+                type: 'object',
+                properties: {
+                  expires_in_seconds: { type: 'integer', minimum: 1, description: 'Seconds from creation until the allowlist expires. Resuming or stepping up keeps that deadline.' },
+                  tools: {
+                    type: 'array',
+                    description: 'Exact remote or built-in connected-account tool pairs, or [] to allow none. Omit delegation entirely for the existing access behavior.',
+                    items: {
+                      type: 'object',
+                      properties: { connection: { type: 'string', description: 'Exact connected account id, e.g. hugging-face.' }, tool: { type: 'string', description: 'Exact tool name as listed by the connection, without an MCP prefix.' } },
+                      required: ['connection', 'tool'],
+                    },
+                  },
+                },
+                required: ['expires_in_seconds', 'tools'],
+              },
               tier: {
                 type: 'string',
                 enum: offered,
@@ -374,18 +394,27 @@ type StartCtx = Pick<RunCtx, 'key' | 'agent' | 'acpAgent' | 'cwd'> & { runId?: s
  * Starts a child session for a parent (start_child_session, and a step up): the agent and model (a named agent's own, or
  * a tier's), the mode no freer than the parent's, a share of its cap, and a card in its turn. `tierOverride` runs it on
  * that tier whatever was asked (a step up), `baseBrief` is the brief before the note a step up adds, `stepFrom` the child
- * it takes over from.
+ * it takes over from, with the same delegation reference when it had one.
  */
 async function startChild(
   d: Deps,
   ctx: StartCtx,
   a: Record<string, unknown>,
-  o: { max: number; local: boolean; models: AgentModel[]; tierOverride?: Tier; baseBrief?: string; stepFrom?: ChildNote['steppedFrom'] },
+  o: {
+    max: number;
+    local: boolean;
+    models: AgentModel[];
+    tierOverride?: Tier;
+    baseBrief?: string;
+    stepFrom?: ChildNote['steppedFrom'];
+    inheritedDelegation?: { id: string; connections: Record<string, boolean> };
+  },
 ): Promise<string> {
   const { max, local, models } = o;
   const brief = String(a.brief ?? '').trim();
   if (!brief) throw new Error('The brief is empty. Write a self-contained brief: the Hydor subagent sees nothing of this conversation.');
   if (parentOf(d.db, ctx.key)) throw new Error(ONE_LEVEL);
+  if (local && a.delegation !== undefined) throw new Error('Confidential sessions already have no access to connected-account tools.');
   const own = sessionExtra(d.db, ctx.key);
   const leadAgent = findAssistant(d.db, own.assistant);
   // One of the user's agents, by name: in this session's project, and allowed by the agent this session works as.
@@ -410,6 +439,8 @@ async function startChild(
   }
   // An agent that keeps a conversation of its own takes the brief in its inbox; its answer comes back as a message.
   if (named?.standing) {
+    if (a.delegation !== undefined || o.inheritedDelegation !== undefined)
+      throw new Error('A connected-tool delegation requires a new child session. This agent takes work in its existing inbox.');
     // Its own conversation's program, or the one it would start on: another than this session's only when the user asked.
     const kept = standingKey(d.db, named.id);
     const keptOn = kept ? d.sessions.summary(kept) : null;
@@ -479,6 +510,9 @@ async function startChild(
     tier && !local && tierRank(tier) < tierRank(ceiling)
       ? { tier, max: ceiling, brief: (o.baseBrief ?? brief).slice(0, 20_000), ...(agentArg ? { agent: agentArg } : {}), ...(named ? { as: named.id } : {}), cwd, ...(worktree ? { worktree } : {}), title }
       : undefined;
+  const childExtra = { ...(named ? assistantExtra(named) : {}), ...(o.inheritedDelegation ? { connections: o.inheritedDelegation.connections } : {}) };
+  let connectionDelegation = o.inheritedDelegation?.id;
+  if (!o.stepFrom && a.delegation !== undefined) connectionDelegation = createDelegation(d, ctx.key, a.delegation, { child: childExtra, dry: isDry(d.db, ctx.key) });
   starting.set(ctx.key, (starting.get(ctx.key) ?? 0) + 1);
   let key: string;
   try {
@@ -496,7 +530,7 @@ async function startChild(
       subagent: true,
       // On Automatic, as a session of its own: the account with the most usage left. One picked for its lead is its own too.
       account: target.agent === ctx.agent && target.acpAgent === ctx.acpAgent ? d.sessions.pickedAccount(ctx.key) : undefined,
-      extra: { parent: ctx.key, ...(capUsd != null ? { capUsd } : {}), ...(named ? assistantExtra(named) : {}), ...(stepRec ? { stepUp: stepRec } : {}) },
+      extra: { parent: ctx.key, ...(capUsd != null ? { capUsd } : {}), ...childExtra, ...(stepRec ? { stepUp: stepRec } : {}), ...(connectionDelegation !== undefined ? { connectionDelegation } : {}) },
     });
   } finally {
     const n = (starting.get(ctx.key) ?? 1) - 1;
@@ -524,6 +558,7 @@ async function startChild(
   addNote(d.db, { key: ctx.key, kind: 'child', anchor: await currentPrompt(d, ctx.key), data: note });
   return [
     `Started Hydor subagent ${key}: "${title}" (${target.label}${mode ? `, mode ${mode}` : ''}${s?.worktree ? `, on branch ${s.worktree.branch}` : ''}${capUsd != null ? `, spending cap $${capUsd.toFixed(2)}` : ''}).`,
+    ...(connectionDelegation === undefined ? [] : [describeDelegation(d.db, connectionDelegation)]),
     `It works on its own now. When its turn ends, its reply comes to you as a message, ${comesAs(d.db, ctx)}: go on with other work, or end your turn to wait for it.`,
     'child_sessions shows how your Hydor subagents are doing; message_child sends one more to do.',
   ].join('\n');
@@ -573,7 +608,7 @@ const ago = (ts?: number) => {
 const LIST: RunTool = {
   name: 'child_sessions',
   description:
-    'Your Hydor subagents: what each is doing, its agent and model, when it last did something, what it has spent, and the start of its latest reply. With key, the whole latest reply of that Hydor subagent.',
+    'Your Hydor subagents: what each is doing, its agent and model, when it last did something, what it has spent, any connected-tool delegation, and the start of its latest reply. With key, the whole latest reply of that Hydor subagent.',
   inputSchema: { type: 'object', properties: { key: { type: 'string', description: 'One Hydor subagent’s key: its whole latest reply.' } } },
   annotations: { readOnlyHint: true },
   async run(a, ctx) {
@@ -596,8 +631,10 @@ const LIST: RunTool = {
       const reply = s ? lastTurn((await d.sessions.timeline(k)).parser.items)?.reply : '';
       const spent = spending(d.db, k).ownUsd;
       const cap = typeof s?.extra?.capUsd === 'number' ? ` of $${s.extra.capUsd.toFixed(2)}` : '';
+      const grant = delegationOf(d.db, k);
       lines.push(
         `- ${k} · "${s?.title ?? '?'}" · ${s?.acpName ?? s?.agent ?? '?'}${s?.model ? ` · ${s.model}` : ''} · ${statusOf(s)} · last active ${ago(s?.updatedAt)} · spent $${spent.toFixed(2)}${cap}` +
+          (grant === undefined ? '' : `\n  ${describeDelegation(d.db, grant)}`) +
           (reply ? `\n  latest reply: ${firstLine(reply, 240)}` : ''),
       );
     }
@@ -619,6 +656,20 @@ const MESSAGE: RunTool = {
     const queued = busy(d.sessions.summary(key));
     await d.sessions.deliverOrQueue(key, `${FROM_LEAD}\n\n${text}`, { lead: true });
     return queued ? 'Queued: it goes to the Hydor subagent when its current turn ends. Its reply comes to you as a message.' : 'Sent. Its reply comes to you as a message when its turn ends.';
+  },
+};
+
+const REVOKE_DELEGATION: RunTool = {
+  name: 'revoke_child_delegation',
+  description: 'End the connected-tool delegation of one of your Hydor subagents. It also ends access for retries of that delegation and prevents pending Outbox calls from being sent. It does not cancel calls already sent.',
+  inputSchema: {
+    type: 'object',
+    properties: { key: { type: 'string', description: 'Your Hydor subagent’s session key.' } },
+    required: ['key'],
+  },
+  async run(a, ctx) {
+    revokeDelegation(ctx.deps.db, ctx.key, String(a.key ?? '').trim());
+    return 'Connected-tool delegation revoked for this subagent and its retries.';
   },
 };
 
@@ -956,7 +1007,9 @@ async function stepUpCheck(d: Deps, key: string, turn: Turn, startedAt = 0): Pro
 
 /** Runs a child's brief again on `tier`, as a new child of the same parent, told why the try before fell short; what the parent hears. */
 async function stepUpChild(d: Deps, parent: string, key: string, tier: Tier, why: string): Promise<string> {
-  const x = sessionExtra(d.db, key).stepUp as StepUp;
+  const extra = sessionExtra(d.db, key);
+  const { stepUp, connectionDelegation } = extra;
+  const x = stepUp as StepUp;
   const p = d.sessions.summary(parent);
   if (!p) throw new Error('Its parent session is gone');
   const brief = `${x.brief}\n\n(A try on ${tierLabel(x.tier)} fell short: ${why}. Do the whole job, and check your result before you reply.)`;
@@ -964,7 +1017,11 @@ async function stepUpChild(d: Deps, parent: string, key: string, tier: Tier, why
     d,
     { key: parent, agent: p.agent, acpAgent: p.acpAgent, cwd: p.cwd ?? x.cwd },
     { brief, agent: x.agent, as: x.as, cwd: x.cwd, worktree: x.worktree, title: x.title },
-    { max: maxFor(d.db, { key: parent }), local: false, models: customModels(), tierOverride: tier, baseBrief: x.brief, stepFrom: { key, tier: x.tier, why } },
+    {
+      max: maxFor(d.db, { key: parent }), local: false, models: customModels(), tierOverride: tier, baseBrief: x.brief,
+      stepFrom: { key, tier: x.tier, why },
+      ...(connectionDelegation === undefined ? {} : { inheritedDelegation: { id: connectionDelegation, connections: sessionChoices(extra) } }),
+    },
   );
   return `[The Hydor subagent "${x.title}" (${key}) on ${tierLabel(x.tier)} fell short: ${why}. It runs again on ${tierLabel(tier)}.]\n${started}`;
 }
@@ -1034,7 +1091,7 @@ export const children: Feature = {
     const start = startTool(d, maxFor(d.db, ctx), local, namedFor(d, ctx.key), ceilingOf(d, ctx, lead), teamOf(d.db).on && !swarm, { agent: ctx.agent, acpAgent: ctx.acpAgent });
     // Its own step up to Max: for a session on Automatic, where Max is another model than Best and its agent names no tier of its own.
     const self = !local && !swarm && tierProgram(ctx.agent, ctx.acpAgent) && !('no' in stepUpSelf(d, { agent: ctx.agent, acpAgent: ctx.acpAgent, key: ctx.key, assistant: x.assistant, auto: x.auto }));
-    return [start, LIST, MESSAGE, STEP_UP, ...(self ? [STEP_UP_SELF] : []), MESSAGE_SESSION];
+    return [start, LIST, MESSAGE, STEP_UP, ...(!local ? [REVOKE_DELEGATION] : []), ...(self ? [STEP_UP_SELF] : []), MESSAGE_SESSION];
   },
 
   spawn(s, d) {

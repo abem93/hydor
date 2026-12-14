@@ -29,17 +29,22 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import { config } from '../config.ts';
 import type { Deps } from '../features/types.ts';
 import { runOf } from '../mcp.ts';
-import { askMarked, gateCall, heldResult, isDry } from '../outbox/index.ts';
+import { askMarked, checkDelegatedSend, gateCall, heldResult, isDry } from '../outbox/index.ts';
+import { callTool } from '../outbox/call.ts';
 import { noteMade, ruledTools } from '../rules/store.ts';
 import { sessionExtra } from '../sessionExtra.ts';
 import { actsOutside } from '../../shared/outbox.ts';
 import { askTools, authHeaders, connection, localCommand, onFor, remoteUrl, setStatus, toolFilter, toolOn, toolState, type Conn } from './apps.ts';
+import { delegatedAccess, delegationRef } from './delegation.ts';
 import { viaBuiltin } from '../mail/mcp.ts';
+import { isIsolatedKey } from '../users/agent-isolation.ts';
 import { answerApp, askForm, withForms } from './forms.ts';
 import { isRequest, postHttp, SseLink, Unauthorized, type Rpc } from './upstream.ts';
 import { redact, VaultLocked } from './vault.ts';
 
 const LOOPBACK = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
+type ConnectionRun = { key: string; connectionDelegation?: string };
+const runDelegation = (d: Deps, run: ConnectionRun) => run.connectionDelegation ?? delegationRef(sessionExtra(d.db, run.key));
 
 // ---- a local app's command and environment, for the bridge ---------------------------------------------
 
@@ -54,6 +59,8 @@ function launchSpec(d: Deps, token: string, app: string): { status: number; body
   const runId = runOf(token);
   const live = runId ? d.sessions.liveByRun(runId) : null;
   if (!runId || !live) return { status: 404, body: { error: 'No session runs with that address' } };
+  if (runDelegation(d, live) !== undefined)
+    return { status: 403, body: { error: 'A restricted subagent cannot start a local connected app.' } };
   const c = connection(d.db, app);
   if (!c || c.entry.server.transport !== 'stdio') return { status: 404, body: { error: 'That service is not connected here' } };
   if (!onFor(c, sessionExtra(d.db, live.key))) return { status: 403, body: { error: `${c.entry.name} is turned off for this session` } };
@@ -82,6 +89,8 @@ function gateSpec(d: Deps, token: string, app: string, raw: string): { status: n
   const live = runId ? d.sessions.liveByRun(runId) : null;
   const c = connection(d.db, app);
   if (!runId || !live || !c) return { status: 404, body: { error: 'No session runs with that address' } };
+  if (runDelegation(d, live) !== undefined)
+    return { status: 403, body: { error: 'A restricted subagent cannot use the local connected-app bridge.' } };
   let m: { name?: unknown; arguments?: unknown; made?: unknown };
   try {
     m = JSON.parse(raw);
@@ -158,7 +167,10 @@ function elicitFromBridge(d: Deps, token: string, app: string, req: http.Incomin
   req.on('end', () => {
     const runId = runOf(token);
     const c = connection(d.db, app);
-    if (!runId || !d.sessions.liveByRun(runId) || !c) return done(404, { error: 'No session runs with that address' });
+    const live = runId ? d.sessions.liveByRun(runId) : null;
+    if (!runId || !live || !c) return done(404, { error: 'No session runs with that address' });
+    if (runDelegation(d, live) !== undefined)
+      return done(403, { error: 'A restricted subagent cannot use the local connected-app bridge.' });
     let params: any;
     try {
       params = JSON.parse(raw);
@@ -175,11 +187,11 @@ function elicitFromBridge(d: Deps, token: string, app: string, req: http.Incomin
 }
 
 /** The session a run token belongs to, if it runs, asked from this machine. */
-function runFor(d: Deps, req: FastifyRequest): { runId: string; key: string } | null {
+function runFor(d: Deps, req: FastifyRequest): (ConnectionRun & { runId: string }) | null {
   if (!LOOPBACK.has(req.ip)) return null;
   const runId = runOf(String((req.params as { token?: string }).token ?? ''));
   const live = runId ? d.sessions.liveByRun(runId) : null;
-  return runId && live ? { runId, key: live.key } : null;
+  return runId && live ? { runId, key: live.key, connectionDelegation: live.connectionDelegation } : null;
 }
 
 const send = (reply: FastifyReply, body: unknown, sessionId?: string) => {
@@ -264,6 +276,77 @@ async function viaHttp(d: Deps, c: Conn, run: { runId: string }, req: FastifyReq
   }
 }
 
+/** The child sees a tools-only MCP server. Hydor owns each upstream session and its credentials. */
+async function delegatedReplies(d: Deps, run: { runId: string; key: string }, app: string, expected: string, asked: Rpc[], signal: AbortSignal): Promise<Rpc[]> {
+  const replies: Rpc[] = [];
+  for (const m of asked) {
+    const ok = (result: unknown) => replies.push({ jsonrpc: '2.0', id: m.id, result });
+    const refuse = (message: string) => replies.push({ jsonrpc: '2.0', id: m.id, error: { code: -32000, message } });
+    const extra = sessionExtra(d.db, run.key);
+    const c = connection(d.db, app);
+    const live = d.sessions.liveByRun(run.runId);
+    const saved = delegationRef(extra);
+    const discovering = m.method !== 'tools/call' && saved === undefined && live?.connectionDelegation === expected ? expected : undefined;
+    if (!live || live.key !== run.key || (saved !== expected && discovering === undefined) || !c || isIsolatedKey(d.db, run.key)) {
+      refuse('This subagent’s connected-tool delegation is unavailable.');
+      continue;
+    }
+    const access = delegatedAccess(d, extra, c, undefined, discovering);
+    if ('error' in access) {
+      refuse(access.error);
+      continue;
+    }
+    switch (m.method) {
+      case 'initialize':
+        ok({ protocolVersion: '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: c.id, version: '1' } });
+        break;
+      case 'ping':
+        ok({});
+        break;
+      case 'tools/list':
+        ok({ tools: (c.tools ?? []).filter((t) => access.tools.includes(t.name)).map((t) => {
+          const listed = { ...t, inputSchema: t.inputSchema ?? { type: 'object' } };
+          return toolState(c, t.name) === 'ask' ? askMarked(listed) : listed;
+        }) });
+        break;
+      case 'tools/call': {
+        const tool = m.params?.name;
+        const args = m.params?.arguments ?? {};
+        if (typeof tool !== 'string' || !args || typeof args !== 'object' || Array.isArray(args)) {
+          refuse('Give an exact tool name and its arguments as an object.');
+          break;
+        }
+        const call = { key: run.key, conn: c, tool, args };
+        const held = gateCall(d, call);
+        if (held) {
+          ok({ ...heldResult(held.text), isError: !!held.error });
+          break;
+        }
+        try {
+          const authorize = () => {
+            if (signal.aborted || d.sessions.liveByRun(run.runId)?.key !== run.key) throw new Error('The subagent’s connection request ended.');
+            checkDelegatedSend(d, call, expected, false);
+          };
+          const r = await callTool(d, c, tool, args, { key: run.key, cwd: live.cwd, authorize, content: true });
+          const result = { content: r.content ?? [{ type: 'text', text: r.text }], ...(r.structured === undefined ? {} : { structuredContent: r.structured }), isError: r.isError };
+          if (!r.isError) {
+            try {
+              noteMade(d.db, run.key, c.id, tool, result);
+            } catch {}
+          }
+          ok(result);
+        } catch (e) {
+          ok({ ...heldResult((e as Error).message), isError: true });
+        }
+        break;
+      }
+      default:
+        replies.push({ jsonrpc: '2.0', id: m.id, error: { code: -32601, message: 'This delegation offers only tools.' } });
+    }
+  }
+  return replies;
+}
+
 // ---- routes -------------------------------------------------------------------------------------------
 
 export function relayRoutes(d: Deps) {
@@ -281,7 +364,14 @@ export function relayRoutes(d: Deps) {
       return send(reply, Array.isArray(body) ? all : all[0], sessionId);
     };
     const fail = (message: string) => out(asked.map((m) => ({ jsonrpc: '2.0', id: m.id, error: { code: -32000, message } })));
-    const c = connection(d.db, String((req.params as { app: string }).app));
+    const app = String((req.params as { app: string }).app);
+    const expected = runDelegation(d, run);
+    if (expected !== undefined) {
+      const ac = new AbortController();
+      reply.raw.once('close', () => ac.abort());
+      return out(await delegatedReplies(d, run, app, expected, asked, ac.signal));
+    }
+    const c = connection(d.db, app);
     if (!c || c.entry.server.transport === 'stdio') return fail('That service is not connected here');
     if (!onFor(c, sessionExtra(d.db, run.key))) return fail(`${c.entry.name} is turned off for this session`);
     if (c.status === 'signin') return fail(`${c.entry.name} needs connecting again (Apps → Connected apps)`);
@@ -348,6 +438,7 @@ export function relayRoutes(d: Deps) {
   d.app.get('/connections/mcp/:token/:app', async (_req, reply) => reply.code(405).header('Allow', 'POST, DELETE').send());
   d.app.delete('/connections/mcp/:token/:app', async (req, reply) => {
     const run = runFor(d, req);
+    if (run && runDelegation(d, run) !== undefined) return reply.code(204).send();
     const c = run ? connection(d.db, String((req.params as { app: string }).app)) : null;
     const sid = String(req.headers['mcp-session-id'] ?? '');
     if (run && c && sid) {
@@ -366,7 +457,10 @@ export function relayRoutes(d: Deps) {
 
   // Over HTTP only while the socket is not listening (it could not start).
   d.app.post('/connections/elicit/:token/:app', { bodyLimit: 1024 * 1024 }, async (req, reply) => {
-    if (socketFile || !runFor(d, req)) return reply.code(404).send({ error: 'No session runs with that address' });
+    const run = runFor(d, req);
+    if (socketFile || !run) return reply.code(404).send({ error: 'No session runs with that address' });
+    if (runDelegation(d, run) !== undefined)
+      return reply.code(403).send({ error: 'A restricted subagent cannot use the local connected-app bridge.' });
     const p = req.params as { token: string; app: string };
     const c = connection(d.db, p.app);
     if (!c) return reply.code(404).send({ error: 'That service is not connected here' });

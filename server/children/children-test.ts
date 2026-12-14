@@ -15,6 +15,7 @@ import { childLabel, childRepliesOf, childReplyOf, isChildNews, type ChildNote }
 import type { Agent, AgentModel, ExternalState, LiveState, SessionSummary, TimelineItem } from '../../shared/types.ts';
 import { HttpError } from '../auth.ts';
 import { budget } from '../budget/index.ts';
+import { delegationOf, describeDelegation } from '../connections/delegation.ts';
 import { kvSet, openDb } from '../db.ts';
 import type { Deps, RunCtx, RunTool } from '../features/types.ts';
 import { AGENT_FILE } from '../models/config.ts';
@@ -1304,9 +1305,41 @@ test('step_up_child: the lead runs a finished helper’s brief again one tier up
   await assert.rejects(call(k, 'step_up_child', { key: 'claude:nobody', why: 'x' }), /not one of your Hydor subagents/);
 });
 
+test('start_child_session: an optional restriction survives messages and a step up with the same deadline and revocation', async () => {
+  const k = leadKey('scoped');
+  const other = leadKey('unrelated-lead');
+  const brief = 'Write release notes from the local history.';
+  await assert.rejects(call(k, 'start_child_session', { brief, delegation: { tools: [] } }), /expires_in_seconds/);
+  const started = await call(k, 'start_child_session', { brief, tier: 'quick', delegation: { expires_in_seconds: 60, tools: [] } });
+  assert.match(started, /Allowlist: empty/);
+  const child = newest();
+  const ref = delegationOf(db, child)!;
+  assert.ok(ref);
+  assert.match(await call(k, 'child_sessions', {}), /Connected-tool delegation expires/);
+  assert.equal(children.tools!(ctxOf(child)).some((t) => t.name === 'revoke_child_delegation'), false);
+  await assert.rejects(call(other, 'revoke_child_delegation', { key: child }), /not one of your Hydor subagents/);
+  await call(k, 'message_child', { key: child, text: 'Add a summary.' });
+  assert.equal(delegationOf(db, child), ref);
+  setSessionExtra(db, child, { connections: { mail: false } });
+  finish(child, 'Notes.');
+  await call(k, 'step_up_child', { key: child, why: 'List the changes.' });
+  const retry = newest();
+  assert.notEqual(retry, child);
+  assert.equal(delegationOf(db, retry), ref);
+  assert.deepEqual(sessionExtra(db, retry).connections, { mail: false });
+  assert.equal(describeDelegation(db, ref), started.split('\n')[1]);
+  await call(k, 'revoke_child_delegation', { key: retry });
+  assert.match(describeDelegation(db, delegationOf(db, child)!), /revoked/);
+  assert.match(await call(k, 'child_sessions', {}), /Connected-tool delegation revoked/);
+  finish(retry, 'New notes.');
+  assert.match(await call(k, 'step_up_child', { key: retry, why: 'Check for omissions.' }), /delegation revoked/);
+  assert.equal(delegationOf(db, newest()), ref);
+});
+
 test('as: an agent that keeps a conversation of its own takes the brief in its inbox; its answer comes back as a message', async () => {
   const keeper = saveAssistant(db, { name: 'Docs keeper', description: 'Keeps the guide current', instructions: 'Keep the guide current.', standing: true });
   const k = leadKey('s6');
+  await assert.rejects(call(k, 'start_child_session', { brief: 'Update the guide.', as: 'Docs keeper', delegation: { expires_in_seconds: 60, tools: [] } }), /existing inbox/);
   const out = await call(k, 'start_child_session', { brief: 'Update the guide for the new Agents page.', as: 'Docs keeper' });
   assert.match(out, /Put in Docs keeper's inbox/);
   await new Promise((r) => setTimeout(r, 50));

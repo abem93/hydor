@@ -18,6 +18,16 @@ export interface CallResult {
   structured?: unknown;
   /** Its text parts one by one (a watcher reads JSON from them). */
   parts?: string[];
+  /** MCP content blocks, when forwarding the result to a restricted subagent. */
+  content?: unknown[];
+}
+
+interface CallOptions {
+  key?: string;
+  cwd?: string;
+  timeoutMs?: number;
+  authorize?: () => void;
+  content?: boolean;
 }
 
 /** How long a held call may take once sent. */
@@ -49,6 +59,7 @@ const asResult = (m: Rpc | null | undefined, name: string): CallResult => {
     text: resultText(m.result) || '(no text in its answer)',
     isError: m.result?.isError === true,
     ...(m.result?.structuredContent !== undefined ? { structured: m.result.structuredContent } : {}),
+    ...(Array.isArray(m.result?.content) ? { content: m.result.content } : {}),
     parts: textParts(m.result),
   };
 };
@@ -56,17 +67,17 @@ const asResult = (m: Rpc | null | undefined, name: string): CallResult => {
 /** What the app may ask of Hydor while it works: a ping is answered, a form declined (nobody waits on this call to fill one in). */
 const decline = async (m: Rpc): Promise<Rpc> => (m.method === 'ping' ? { jsonrpc: '2.0', id: m.id, result: {} } : m.method === 'elicitation/create' ? { jsonrpc: '2.0', id: m.id, result: { action: 'decline' } } : { jsonrpc: '2.0', id: m.id, error: { code: -32601, message: 'Not offered' } });
 
-async function viaHttp(d: Deps, c: Conn, call: Rpc, force = false, ms = CALL_MS): Promise<CallResult> {
+async function viaHttp(d: Deps, c: Conn, call: Rpc, force: boolean, { timeoutMs = CALL_MS, authorize }: CallOptions): Promise<CallResult> {
   const url = remoteUrl(c);
   const h = await authHeaders(d.db, c, force);
   const init = await postHttp(url, { jsonrpc: '2.0', id: 1, method: 'initialize', params: INIT_PARAMS }, h, { timeoutMs: 30_000, onRequest: decline });
   const r0 = init.replies[0];
   if (!r0) throw new Error(`${c.entry.name} answered ${init.status}${init.text ? `: ${init.text.replace(/\s+/g, ' ').slice(0, 200)}` : ''}`);
   if (r0.error) throw new Error(r0.error.message);
-  const o = { sessionId: init.sessionId, protocol: String(r0.result?.protocolVersion ?? INIT_PARAMS.protocolVersion), timeoutMs: ms, onRequest: decline };
+  const o = { sessionId: init.sessionId, protocol: String(r0.result?.protocolVersion ?? INIT_PARAMS.protocolVersion), timeoutMs, onRequest: decline };
   await postHttp(url, { jsonrpc: '2.0', method: 'notifications/initialized' }, h, o).catch(() => {});
   try {
-    const r = await postHttp(url, call, h, o);
+    const r = await postHttp(url, call, h, { ...o, authorize });
     if (!r.replies.length && r.status >= 400) return { text: `${c.entry.name} answered ${r.status}${r.text ? `: ${r.text.replace(/\s+/g, ' ').slice(0, 200)}` : ''}`, isError: true };
     return asResult(r.replies[0], c.entry.name);
   } finally {
@@ -74,7 +85,7 @@ async function viaHttp(d: Deps, c: Conn, call: Rpc, force = false, ms = CALL_MS)
   }
 }
 
-async function viaSse(d: Deps, c: Conn, call: Rpc, force = false, ms = CALL_MS): Promise<CallResult> {
+async function viaSse(d: Deps, c: Conn, call: Rpc, force: boolean, { timeoutMs = CALL_MS, authorize }: CallOptions): Promise<CallResult> {
   const url = remoteUrl(c);
   const h = await authHeaders(d.db, c, force);
   const link = await SseLink.open(url, h);
@@ -83,7 +94,7 @@ async function viaSse(d: Deps, c: Conn, call: Rpc, force = false, ms = CALL_MS):
     const init = await link.send({ jsonrpc: '2.0', id: 1, method: 'initialize', params: INIT_PARAMS }, h, { timeoutMs: 30_000 });
     if (init?.error) throw new Error(init.error.message);
     await link.send({ jsonrpc: '2.0', method: 'notifications/initialized' }, h);
-    return asResult(await link.send(call, h, { timeoutMs: ms }), c.entry.name);
+    return asResult(await link.send(call, h, { timeoutMs, authorize }), c.entry.name);
   } finally {
     link.close();
   }
@@ -157,33 +168,39 @@ function viaStdio(d: Deps, c: Conn, call: Rpc, cwd?: string, ms = CALL_MS): Prom
  * Calls one of a connected account's tools now, with `args`: what it answered. Throws when it could not be reached.
  * `timeoutMs`: how long the call may take (5 minutes when unset; a watcher's check waits less).
  */
-export async function callTool(d: Deps, c: Conn, tool: string, args: Record<string, unknown>, o: { key?: string; cwd?: string; timeoutMs?: number } = {}): Promise<CallResult> {
+export async function callTool(d: Deps, c: Conn, tool: string, args: Record<string, unknown>, o: CallOptions = {}): Promise<CallResult> {
   const call: Rpc = { jsonrpc: '2.0', id: 'held', method: 'tools/call', params: { name: tool, arguments: args } };
   const t = c.entry.server.transport as string;
+  o.authorize?.();
   let r: CallResult;
   if (t === 'builtin') {
     if (!builtin) throw new Error(`${c.entry.name} cannot be called from the Outbox in this version`);
     const x = await builtin(d, c, tool, args, o);
-    r = { text: resultText(x) || '(no text in its answer)', isError: x.isError === true, ...(x.structuredContent !== undefined ? { structured: x.structuredContent } : {}), parts: textParts(x) };
-  } else if (t === 'stdio') r = await viaStdio(d, c, call, o.cwd, o.timeoutMs);
-  else {
+    r = asResult({ result: x }, c.entry.name);
+  } else if (t === 'stdio') {
+    if (o.authorize) throw new Error('Local connected tools cannot be delegated.');
+    r = await viaStdio(d, c, call, o.cwd, o.timeoutMs);
+  } else {
     const via = t === 'sse' ? viaSse : viaHttp;
     try {
-      r = await via(d, c, call, false, o.timeoutMs);
+      r = await via(d, c, call, false, o);
     } catch (e) {
       if (!(e instanceof Unauthorized) || c.entry.auth.type !== 'oauth') throw e;
       // The token may have ended early: renewed once, then tried again.
-      r = await via(d, c, call, true, o.timeoutMs);
+      o.authorize?.();
+      r = await via(d, c, call, true, o);
     }
   }
   // Known secrets masked in all it gave (a value in the structured content too: masked in its JSON, read back).
-  let structured = r.structured;
-  if (structured !== undefined) {
+  const masked = <T>(value: T): T | undefined => {
+    if (value === undefined) return undefined;
     try {
-      structured = JSON.parse(redact(JSON.stringify(structured)));
+      return JSON.parse(redact(JSON.stringify(value))) as T;
     } catch {
-      structured = undefined;
+      return undefined;
     }
-  }
-  return { text: redact(r.text), isError: r.isError, ...(structured !== undefined ? { structured } : {}), ...(r.parts ? { parts: r.parts.map(redact) } : {}) };
+  };
+  const structured = masked(r.structured);
+  const content = o.content ? masked(r.content) : undefined;
+  return { text: redact(r.text), isError: r.isError, ...(structured !== undefined ? { structured } : {}), ...(content ? { content } : {}), ...(r.parts ? { parts: r.parts.map(redact) } : {}) };
 }

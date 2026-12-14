@@ -235,6 +235,8 @@ A Hydor subagent that needs your approval or an answer waits for you like any se
 - **A share of the cap.** If the parent has a spending cap, each new Hydor subagent gets a share of what is left of it, and the parent's cap covers them all ([Caps for subagents](/guide/research#caps-for-subagents)).
 - **The same account.** A Hydor subagent that runs the same agent as its parent (Claude Code or Codex) uses the parent's account.
 - **A few at a time.** Only so many of one session's Hydor subagents work at once; the agent waits for one to finish before it starts another.
+- **Temporary access to connected tools.** When your lead starts a subagent, ask it to allow only the tools you name from specific remote or built-in accounts for a set time. Each tool must already be available to the lead and to a new subagent. The lead can revoke the permission early. Resuming the subagent or retrying on a higher tier keeps the original deadline and revocation.
+  - Hydor checks the lead’s current access and both sessions’ rules on each call. **Ask first** still waits for you. At expiry or revocation, Hydor also refuses pending Outbox calls. Calls already sent can finish. This covers Hydor’s connected-account tools. A restricted subagent cannot use connected apps that launch a local command. Shell, browser, vault and independently configured tools have their own permissions.
 
 ### Set how many work at once
 
@@ -555,6 +557,7 @@ Each new Hydor subagent gets a cap of its own: an equal share of what is left of
 - "Put a $5 spending cap on this session, and tell me what it has spent so far."
 - "Ask me at $2 and $4 on this session, with a $5 cap."
 - "Let up to 6 subagents work at once per session, and make swarms 8 agents."
+- "Start a subagent that can only use the connected Email account’s search tool for 15 minutes. Revoke its access when it finishes."
 - "Which of these subagents did Hydor start, and which did Claude Code?"
 - "Get a second opinion on the last turn of my 'Billing refactor' session, and tell me what it found."
 - "Which models win in my arena? In the latest match, keep the Claude Code answer."

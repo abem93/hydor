@@ -1,5 +1,6 @@
 // Connected apps: which ones, their settings, their sign-ins (sealed in the vault), the tools that are
 // on, and whether a session gets each one.
+import { randomUUID } from 'node:crypto';
 import type { CatalogApp, ConnectionStatus, ConnectionView, SessionConnection } from '../../shared/connections.ts';
 import type { SessionExtra } from '../../shared/features.ts';
 import { actsOutside, type ToolState } from '../../shared/outbox.ts';
@@ -41,6 +42,7 @@ interface Row {
   tools: string | null;
   tool_prefs: string;
   ask_default: number;
+  auth_revision: string;
   tested_at: number | null;
   created_at: number;
   updated_at: number;
@@ -71,6 +73,8 @@ export interface Conn {
   prefs: Record<string, boolean | 'ask'>;
   /** Connected since Ask first came: its tools that act outside start on Ask first. */
   askDefault: boolean;
+  /** Changes on reconnect, but remains the same during automatic token renewal. */
+  authRevision: string;
   testedAt?: number;
   createdAt: number;
   updatedAt: number;
@@ -87,6 +91,7 @@ export function appTables(db: DB) {
   // tools that act outside on Ask first (saveConnection sets 1).
   const cols = new Set((db.prepare('pragma table_info(conn_apps)').all() as { name: string }[]).map((c) => c.name));
   if (!cols.has('ask_default')) db.exec('alter table conn_apps add column ask_default integer not null default 0');
+  if (!cols.has('auth_revision')) db.exec("alter table conn_apps add column auth_revision text not null default ''");
 }
 
 const json = <T>(s: string | null | undefined, d: T): T => {
@@ -125,6 +130,7 @@ function conn(r: Row): Conn {
     ...(r.tools ? { tools: json(r.tools, []) } : {}),
     prefs: json(r.tool_prefs, {}),
     askDefault: !!r.ask_default,
+    authRevision: r.auth_revision,
     ...(r.tested_at ? { testedAt: r.tested_at } : {}),
     createdAt: r.created_at,
     updatedAt: r.updated_at,
@@ -227,9 +233,9 @@ export function saveConnection(db: DB, entry: CatalogApp, o: { fields?: Record<s
   const now = Date.now();
   const old = connection(db, entry.id);
   db.prepare(
-    `insert into conn_apps (id, app, enabled, status, fields, cred, hint, ask_default, created_at, updated_at) values (?, ?, 1, ?, ?, ?, ?, 1, ?, ?)
+    `insert into conn_apps (id, app, enabled, status, fields, cred, hint, ask_default, created_at, updated_at, auth_revision) values (?, ?, 1, ?, ?, ?, ?, 1, ?, ?, ?)
      on conflict(id) do update set app = excluded.app, status = excluded.status, error = null, fields = excluded.fields, cred = excluded.cred,
-       hint = excluded.hint, updated_at = excluded.updated_at`,
+       hint = excluded.hint, updated_at = excluded.updated_at, auth_revision = excluded.auth_revision`,
   ).run(
     entry.id,
     JSON.stringify(entry),
@@ -239,13 +245,18 @@ export function saveConnection(db: DB, entry: CatalogApp, o: { fields?: Record<s
     o.hint === undefined ? old?.hint ?? null : o.hint,
     old?.createdAt ?? now,
     now,
+    randomUUID(),
   );
   invalidateMask();
   return connection(db, entry.id)!;
 }
 
-export function setCred(db: DB, id: string, cred: Cred) {
-  db.prepare('update conn_apps set cred = ?, updated_at = ? where id = ?').run(seal(JSON.stringify(cred), `app:${id}`), Date.now(), id);
+export function setCred(db: DB, id: string, cred: Cred, renewedFrom?: string) {
+  const c = connection(db, id);
+  if (!c || (renewedFrom !== undefined && c.authRevision !== renewedFrom))
+    throw new HttpError(409, 'The connected account changed. Try again with its current sign-in.');
+  db.prepare('update conn_apps set cred = ?, updated_at = ?, auth_revision = ? where id = ?')
+    .run(seal(JSON.stringify(cred), `app:${id}`), Date.now(), renewedFrom ?? randomUUID(), id);
   invalidateMask();
 }
 
@@ -407,13 +418,15 @@ export async function authHeaders(db: DB, c: Conn, force = false): Promise<Recor
 
 /** The OAuth tokens, renewed when they end within a minute (or `force`); one renewal at a time per app. */
 export const freshOAuth = (db: DB, c: Conn, o: OAuthCred, force = false): Promise<OAuthCred> =>
-  renewOAuth(`app:${c.id}`, o, {
+  renewOAuth(`app:${c.id}:${c.authRevision}`, o, {
     force,
     save: (next) => {
-      setCred(db, c.id, { ...readCred(db, c.id), oauth: next });
+      setCred(db, c.id, { ...readCred(db, c.id), oauth: next }, c.authRevision);
       if (c.status === 'signin') setStatus(db, c.id, 'untested');
     },
-    ended: () => setStatus(db, c.id, 'signin', 'The sign-in ended: connect again'),
+    ended: () => {
+      if (connection(db, c.id)?.authRevision === c.authRevision) setStatus(db, c.id, 'signin', 'The sign-in ended: connect again');
+    },
     lapsed: () => new HttpError(409, `${c.entry.name}'s sign-in ended: connect it again in Apps → Connected apps`),
   });
 

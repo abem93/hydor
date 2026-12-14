@@ -272,6 +272,8 @@ Dienste im Internet übernehmen die Änderung sofort. Dienste, die auf diesem Co
 
 Ein Agent kann auch Konten für die Sitzungen einschalten, die als er starten: siehe [Agents](/guide/agents).
 
+Für einen neuen Subagenten kannst du eine Frist setzen und nur bestimmte Werkzeuge bestimmter Konten zulassen. Hydor prüft die Frist erneut, wenn du einen ausstehenden Aufruf aus dem Postausgang sendest. Siehe [was Hydor-Subagenten können](/guide/research#what-hydor-subagents-can-and-cannot-do). Formulare, die der verbundene Dienst während des Aufrufs anfordert, lehnt Hydor ab.
+
 ## Wie Agents verbundene Konten nutzen
 
 - Jede Art von Agent bekommt ein verbundenes Konto auf dieselbe Weise: Claude Code, Codex, Custom und die ACP-Agents erhalten seine Werkzeuge unter dem Kurznamen des Dienstes.
@@ -599,6 +601,7 @@ Agenten können das für dich erledigen, mit deinem OK auf einer Karte. Sie tipp
 - „Schalte Gmail für alle Sitzungen aus, aber lass es in dieser an.“
 - „Zeige mir die Tools von Notion und schalte die aus, die Seiten löschen.“
 - „Stelle die Tools von Gmail, die senden oder löschen, auf Erst fragen, und lass den Rest an.“
+- „Lass einen Subagenten 15 Minuten lang nur die E-Mail-Suche nutzen und entziehe ihm danach den Zugriff.“
 - „Füge einen MCP-Server für Claude Code und Codex hinzu, der npx -y @modelcontextprotocol/server-memory ausführt, und prüfe dann, ob er sich verbindet.“
 - „Füge den HTTP-MCP-Server unter https://mcp.example.com/mcp zu Custom hinzu und sag mir, wann ich auf Anmelden klicken muss.“
 - „Zeige mir die am häufigsten installierten Claude-Code-Plugins und installiere dann das, das ich auswähle.“

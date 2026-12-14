@@ -161,6 +161,8 @@ Six reasons to move your work here:
 > 58 coding tasks the team solved the most (96.6%), for 18% less than its lead model doing all the work alone
 > ([the numbers](docs/plans/tiers-and-the-team.md)).
 
+Give a Hydor subagent a time-limited list of connected-account tools and ask its lead to revoke that access early. Approval rules still apply. [Subagent permissions](docs/guide/08-research.md#what-hydor-subagents-can-and-cannot-do)
+
 ## Switch in a few minutes
 
 You keep your plan, and you don't start from nothing.

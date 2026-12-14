@@ -372,6 +372,7 @@ An agent hands parts of its work to others, and steps up when a reply fails a ch
 - **Subagents**: plain subagents on a tier the lead picks (never above its own, nor the highest its agent allows), or named agents with their own settings.
   - Only those its Team lists (built-in agents may ask any).
   - Never a freer mode than the lead's: switching the lead's permissions switches its current and future subagents at once, and lets open approval cards the new mode allows go ahead.
+  - A lead can give a new subagent an expiring allowlist of exact remote or built-in connected-account tools, including an empty list. Hydor checks current access and approval rules for both sessions when a call is made, including when you send it from the Outbox. The lead can revoke the allowlist early, and retries and resumes keep its original deadline and revocation. Shell, browser and separately configured tools have their own permissions.
 - **Steps up**: a Hydor subagent on a tier whose reply to its brief fails a quick check by the helper model (or that stops with an error) runs again a tier up, as far as Best, with the lead told why.
   - Its later replies, to messages, are not checked.
   - A scheduled run that fails goes again a tier up, unless the agent turns it off.

@@ -235,6 +235,8 @@ Un sous-agent Hydor qui a besoin de votre approbation ou d’une réponse vous a
 - **Une part du plafond.** Si le parent a un plafond de dépenses, chaque nouveau sous-agent Hydor reçoit une part de ce qu’il en reste, et le plafond du parent les couvre tous ([Plafonds pour les sous-agents](/guide/research#caps-for-subagents)).
 - **Le même compte.** Un sous-agent Hydor qui exécute le même agent que son parent (Claude Code ou Codex) utilise le compte du parent.
 - **Quelques-uns à la fois.** Un nombre limité de sous-agents Hydor d’une même session travaillent en même temps ; l’agent attend qu’un sous-agent ait fini avant d’en lancer un autre.
+- **Accès temporaire aux outils connectés.** Au démarrage d’un sous-agent, demandez à votre agent principal d’autoriser uniquement les outils que vous indiquez, pour des comptes distants ou intégrés précis et pour une durée définie. Chaque outil doit déjà être accessible à l’agent principal et à un nouveau sous-agent. L’agent principal peut révoquer cet accès avant l’échéance. Une reprise ou une nouvelle tentative à un niveau supérieur conserve l’échéance d’origine et la révocation.
+  - Hydor vérifie l’accès actuel de l’agent principal et les règles des deux sessions à chaque appel. **Demander d’abord** exige toujours votre accord. À l’expiration ou à la révocation, Hydor refuse aussi les appels en attente dans la Boîte d’envoi. Les appels déjà envoyés peuvent se terminer. Cette limite couvre les outils des comptes connectés de Hydor. Un sous-agent soumis à cette limite ne peut pas utiliser les applications connectées qui lancent une commande locale. Le terminal, le navigateur, le coffre et les outils configurés séparément ont leurs propres autorisations.
 
 ### Définir combien travaillent en même temps
 
@@ -555,6 +557,7 @@ Chaque nouveau sous-agent Hydor reçoit son propre plafond : une part égale de 
 - « Mets un plafond de dépenses de 5 $ sur cette session et dis-moi combien elle a dépensé jusqu’ici. »
 - « Demande-moi mon accord à 2 $ et à 4 $ sur cette session, avec un plafond de 5 $. »
 - « Autorise jusqu’à 6 sous-agents en même temps par session, et fixe la taille des essaims à 8 agents. »
+- « Lancez un sous-agent qui peut uniquement utiliser la recherche du compte de messagerie connecté pendant 15 minutes. Révoquez son accès quand il a terminé. »
 - « Parmi ces sous-agents, lesquels ont été démarrés par Hydor et lesquels par Claude Code ? »
 - « Demande un deuxième avis sur le dernier tour de ma session « Billing refactor » et dis-moi ce qu’il a trouvé. »
 - « Quels modèles gagnent dans mon arène ? Dans le dernier match, garde la réponse de Claude Code. »

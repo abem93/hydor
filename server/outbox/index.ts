@@ -16,6 +16,7 @@ import type { NotifyEvent } from '../../shared/types.ts';
 import { HttpError } from '../auth.ts';
 import { getRun, openRunIn, runOfApp } from '../automations/runs.ts';
 import { connection, toolFacts, toolState, type Conn } from '../connections/apps.ts';
+import { delegatedAccess, delegationRef } from '../connections/delegation.ts';
 import { redact } from '../connections/vault.ts';
 import type { DB } from '../db.ts';
 import type { Deps, Feature } from '../features/types.ts';
@@ -25,6 +26,8 @@ import { sessionExtra } from '../sessionExtra.ts';
 import { callTool } from './call.ts';
 import { ruleLine } from '../rules/line.ts';
 import { blockedText, safeVerdict } from '../rules/store.ts';
+import { SEVERITY } from '../../shared/rules.ts';
+import { isIsolatedKey } from '../users/agent-isolation.ts';
 
 /** How long held calls (and their outcomes) are kept. */
 export const KEEP_MS = 30 * 24 * 3600_000;
@@ -36,6 +39,7 @@ interface Row {
   status: HeldStatus;
   key: string | null;
   run_id: string | null;
+  delegation: string | null;
   app: string;
   app_name: string;
   tool: string;
@@ -54,11 +58,13 @@ export function outboxTables(db: DB) {
   db.exec(`create table if not exists outbox_calls (
     id text primary key, status text not null, key text, run_id text, app text not null, app_name text not null, tool text not null,
     description text, input text not null, schema text, shape text not null, result text, note text, told integer not null default 1,
-    at integer not null, decided_at integer
+    at integer not null, decided_at integer, delegation text
   );
   create index if not exists outbox_calls_status on outbox_calls(status, at);
   create index if not exists outbox_calls_key on outbox_calls(key, at);
   create index if not exists outbox_calls_run on outbox_calls(run_id);`);
+  if (!(db.prepare('pragma table_info(outbox_calls)').all() as { name: string }[]).some((c) => c.name === 'delegation'))
+    db.exec('alter table outbox_calls add column delegation text');
 }
 
 const json = <T>(s: string | null, d: T): T => {
@@ -155,24 +161,54 @@ export const heldResult = (text: string) => ({ content: [{ type: 'text', text }]
  * otherwise the call is held (Ask first, or anything that acts outside during a test that sends nothing) and this is
  * the answer the agent gets in its place.
  */
-export function gateCall(d: Deps, o: { key: string; conn: Conn; tool: string; args: unknown }): { text: string; error?: boolean } | null {
+type ConnectedCall = { key: string; conn: Conn; tool: string; args: unknown };
+
+function callPolicy(d: Deps, o: ConnectedCall, expected?: string) {
+  const extra = sessionExtra(d.db, o.key);
+  const delegation = delegationRef(extra);
+  if (expected !== undefined && delegation !== expected) return { error: 'This subagent’s connected-tool delegation is unavailable.' } as const;
+  if (delegation !== undefined && isIsolatedKey(d.db, o.key)) return { error: 'Connected accounts are unavailable for this account.' } as const;
+  const access = delegation === undefined ? undefined : delegatedAccess(d, extra, o.conn, o.tool);
+  if (access && 'error' in access) return access;
+  const args = o.args && typeof o.args === 'object' && !Array.isArray(o.args) ? (o.args as Record<string, unknown>) : {};
+  const calls = [{ kind: 'tool' as const, app: o.conn.id, tool: o.tool, args }];
+  const check = (key: string) => safeVerdict(d.db, key, calls, d.sessions.summary(key)?.cwd ?? '');
+  const own = check(o.key);
+  const lead = access ? check(access.lead) : undefined;
+  const severity = (v: typeof own) => v.action ? SEVERITY[v.action] : 0;
+  const v = lead && severity(lead) > severity(own) ? lead : own;
+  const dry = isDry(d.db, o.key) || (!!access && (access.dry || isDry(d.db, access.lead)));
+  return { delegation, v, dry };
+}
+
+export function gateCall(d: Deps, o: ConnectedCall): { text: string; error?: boolean } | null {
+  const policy = callPolicy(d, o);
+  if (policy.error !== undefined) return { text: policy.error, error: true };
   const state = toolState(o.conn, o.tool);
   if (state === 'off') return null;
-  const dry = isDry(d.db, o.key);
-  // The person's rules (server/rules): a Block refuses the call, an Ask holds it here as Ask first does. An Allow does not
-  // lift the tool's own Ask first: the stricter of the two holds.
-  const args = o.args && typeof o.args === 'object' && !Array.isArray(o.args) ? (o.args as Record<string, unknown>) : {};
-  const v = safeVerdict(d.db, o.key, [{ kind: 'tool', app: o.conn.id, tool: o.tool, args }], d.sessions.summary(o.key)?.cwd ?? '');
+  const { v, dry } = policy;
   if (v.action === 'block' || (v.action === 'ask' && !dry)) void ruleLine(d, o.key, v, o.conn.entry.name).catch(() => {});
   if (v.action === 'block') return { text: blockedText(v), error: true };
   const ruled = v.action === 'ask';
   if (!(ruled || state === 'ask' || (dry && actsOutside(toolFacts(o.conn, o.tool))))) return null;
-  hold(d, { key: o.key, conn: o.conn, tool: o.tool, args: o.args, dry });
+  hold(d, { ...o, dry, delegation: policy.delegation });
   return { text: heldText(o.conn.entry.name, o.tool, dry, ruled ? v.rule?.words : undefined) };
 }
 
+/** Recheck just before sending upstream, including after sign-in or protocol handshakes. */
+export function checkDelegatedSend(d: Deps, o: ConnectedCall, expected: string, approved: boolean): void {
+  const current = connection(d.db, o.conn.id);
+  if (!current || current.authRevision !== o.conn.authRevision) throw new Error('The connected account changed before this call was sent.');
+  const policy = callPolicy(d, { ...o, conn: current }, expected);
+  if (policy.error !== undefined) throw new Error(policy.error);
+  if (policy.v.action === 'block') throw new Error(blockedText(policy.v));
+  if (policy.dry && (approved || actsOutside(toolFacts(current, o.tool)))) throw new Error('This test run sends nothing.');
+  if (!approved && (policy.v.action === 'ask' || toolState(current, o.tool) === 'ask'))
+    throw new Error('This tool now needs approval. Call it again to put it in the Outbox.');
+}
+
 /** Keeps a call instead of making it: in the Outbox (or as "would have sent"), with a line in its session and a notice. */
-export function hold(d: Deps, o: { key: string; conn: Conn; tool: string; args: unknown; dry?: boolean }): HeldCall {
+export function hold(d: Deps, o: ConnectedCall & { dry?: boolean; delegation?: string }): HeldCall {
   const facts = toolFacts(o.conn, o.tool);
   const input = o.args && typeof o.args === 'object' && !Array.isArray(o.args) ? (o.args as Record<string, unknown>) : {};
   const schema = facts.inputSchema && typeof facts.inputSchema === 'object' ? { properties: facts.inputSchema.properties, required: facts.inputSchema.required } : undefined;
@@ -191,9 +227,9 @@ export function hold(d: Deps, o: { key: string; conn: Conn; tool: string; args: 
   const now = Date.now();
   d.db
     .prepare(
-      `insert into outbox_calls (id, status, key, run_id, app, app_name, tool, description, input, schema, shape, told, at) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`,
+      `insert into outbox_calls (id, status, key, run_id, app, app_name, tool, description, input, schema, shape, told, at, delegation) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`,
     )
-    .run(id, o.dry ? 'dry' : 'held', o.key, run, o.conn.id, o.conn.entry.name, o.tool, facts.description ?? null, JSON.stringify(input), schema ? JSON.stringify(schema) : null, shape, now);
+    .run(id, o.dry ? 'dry' : 'held', o.key, run, o.conn.id, o.conn.entry.name, o.tool, facts.description ?? null, JSON.stringify(input), schema ? JSON.stringify(schema) : null, shape, now, o.delegation ?? null);
   const call = view(d, getRow(d.db, id)!);
   void lineFor(d, call).catch((e) => console.warn(`[outbox] no line in ${o.key}: ${(e as Error).message}`));
   if (!o.dry) {
@@ -273,7 +309,13 @@ export async function sendHeld(d: Deps, id: string, input?: unknown): Promise<He
   } else {
     try {
       const cwd = r.key ? d.sessions.summary(r.key)?.cwd : undefined;
-      const out = await callTool(d, c, r.tool, args, { key: r.key ?? undefined, cwd });
+      const expected = r.delegation;
+      const key = r.key;
+      const authorize = expected === null ? undefined : () => {
+        if (!key) throw new Error('The subagent that requested this call is unavailable.');
+        checkDelegatedSend(d, { key, conn: c, tool: r.tool, args }, expected, true);
+      };
+      const out = await callTool(d, c, r.tool, args, { key: key ?? undefined, cwd, authorize });
       status = out.isError ? 'failed' : 'sent';
       result = out.text.slice(0, MAX_RESULT);
     } catch (e) {

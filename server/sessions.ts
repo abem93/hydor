@@ -529,11 +529,13 @@ async function endProcess(pid: number) {
 }
 
 
-/** What a fork or an edit of a session keeps of its settings: confidential, and browser-only (server/browser/handoff.ts). */
+/** What a fork or edit keeps of its original session's restrictions. */
 function carried(db: DB, key: string): SessionExtra | undefined {
   const a = carriedExtra(db, key);
   const b = carriedBrowserOnly(db, key);
-  return a || b ? { ...a, ...b } : undefined;
+  const { connectionDelegation, parent, connections } = sessionExtra(db, key);
+  const delegation = connectionDelegation === undefined ? undefined : { connectionDelegation, parent, connections };
+  return a || b || delegation ? { ...a, ...b, ...delegation } : undefined;
 }
 /** An ACP agent's mode, as a catalog lists it. */
 const asMode = (m: AcpMode): AgentCatalog['modes'][number] => ({ value: m.id, label: m.name, description: m.description ?? '' });
@@ -586,7 +588,7 @@ export class SessionManager extends EventEmitter {
    * app's MCP servers for its tools while it starts, and the switch attaches it only after that (Claude Code's start
    * waits for its tools), so these answer for its session meanwhile: a 404 left it without them all session.
    */
-  private switchRuns = new Map<string, { key: string; agent: Agent; cwd: string; acpAgent?: string }>();
+  private switchRuns = new Map<string, { key: string; agent: Agent; cwd: string; acpAgent?: string; connectionDelegation?: string }>();
   private timelines = new Map<string, Timeline>();
   private liveTimers = new Map<string, NodeJS.Timeout>();
   /** What each running session is doing (server/doing): the tracker that holds it steady, and what was last sent to the list. */
@@ -2116,7 +2118,8 @@ export class SessionManager extends EventEmitter {
       const sessionId = opts.sessionId ?? crypto.randomUUID();
       // What the app's capabilities add: instructions (memory, the assistant), MCP servers, environment.
       const key = opts.key ?? `claude:${sessionId}`;
-      const add = await spawnAdditions({ agent, key, cwd, runId, resume: !!opts.resume || !!opts.forkFrom, extra: opts.extra ?? sessionExtra(this.db, key), prompt: opts.prompt, model: opts.model, path: env.PATH });
+      const extra = opts.extra ?? sessionExtra(this.db, key);
+      const add = await spawnAdditions({ agent, key, cwd, runId, resume: !!opts.resume || !!opts.forkFrom, extra, prompt: opts.prompt, model: opts.model, path: env.PATH });
       Object.assign(env, add.env);
       if (opts.subscriptionOnly) {
         // The alternate subscription is the authorization for this retry, even if the login shell sets different Claude credentials.
@@ -2125,7 +2128,7 @@ export class SessionManager extends EventEmitter {
         delete env.CLAUDE_CODE_OAUTH_TOKEN;
       }
       const o = { cwd, sessionId, resume: !!opts.resume, forkFrom: opts.forkFrom, forkAt: opts.forkAt, model: opts.model, effort: opts.effort, mode: opts.mode, pageServer: pageServerUrl(runId), add, runId };
-      const meta: RunMeta = { runId, agent, key, nativeKey: opts.key ? `claude:${sessionId}` : undefined, createdAt: Date.now(), cwd, opts: { ...o, account, apiCredit: !!credit || undefined } };
+      const meta: RunMeta = { runId, agent, key, nativeKey: opts.key ? `claude:${sessionId}` : undefined, createdAt: Date.now(), cwd, opts: { ...o, account, apiCredit: !!credit || undefined }, connectionDelegation: extra.connectionDelegation };
       // The user's own MCP servers, which an added account's folder does not have (not kept with the run: they may hold keys).
       const ownMcp = acct.CLAUDE_CONFIG_DIR ? ownMcpServers(acct.CLAUDE_CONFIG_DIR, cwd) : undefined;
       const runner = await this.startRunner(meta, claudeSpec({ ...o, ownMcp }, env), opts.detached);
@@ -2146,7 +2149,8 @@ export class SessionManager extends EventEmitter {
       return l;
     }
     const known = opts.key ?? (opts.threadId ? `codex:${opts.threadId}` : undefined);
-    const add = await spawnAdditions({ agent, key: known, cwd, runId, resume: !!opts.threadId, extra: opts.extra ?? (known ? sessionExtra(this.db, known) : {}), prompt: opts.prompt, model: opts.model, path: env.PATH });
+    const extra = opts.extra ?? (known ? sessionExtra(this.db, known) : {});
+    const add = await spawnAdditions({ agent, key: known, cwd, runId, resume: !!opts.threadId, extra, prompt: opts.prompt, model: opts.model, path: env.PATH });
     Object.assign(env, add.env);
     // Keep the bearer in the runner environment, never in the command or run metadata.
     const wikiHookCommand = env.HYDOR_WIKI_AUTO_HOOKS === '1' ? codexWikiHookCommand() : undefined;
@@ -2155,7 +2159,7 @@ export class SessionManager extends EventEmitter {
     const rulesHookCommand = env.HYDOR_RULES_HOOKS === '1' ? codexRulesHookCommand() : undefined;
     if (rulesHookCommand) env.HYDOR_RULES_HOOK_TOKEN = rulesHookToken(runId);
     const o = { cwd, threadId: opts.threadId, forkFrom: opts.forkFrom, forkLastTurn: opts.forkFrom ? opts.forkAt : undefined, model: opts.model, effort: opts.effort, mode: opts.mode, pageServer: pageServerUrl(runId), add, wikiHookCommand, rulesHookCommand };
-    const meta: RunMeta = { runId, agent, key: opts.key, nativeKey: opts.key ? '' : undefined, createdAt: Date.now(), cwd, opts: { ...o, account } };
+    const meta: RunMeta = { runId, agent, key: opts.key, nativeKey: opts.key ? '' : undefined, createdAt: Date.now(), cwd, opts: { ...o, account }, connectionDelegation: extra.connectionDelegation };
     const booted = this.markBooting(runId);
     try {
       const runner = await this.startRunner(meta, codexSpec(o, env), opts.detached);
@@ -2189,7 +2193,8 @@ export class SessionManager extends EventEmitter {
   private async startRunner(meta: RunMeta, spec: RunSpec, detached: boolean | undefined, acpAgent?: string): Promise<Runner> {
     if (!detached || !meta.key) return Runner.start(meta, spec);
     const { runId } = meta;
-    this.switchRuns.set(runId, { key: meta.key, agent: meta.agent, cwd: meta.cwd, acpAgent });
+    const { connectionDelegation } = meta;
+    this.switchRuns.set(runId, { key: meta.key, agent: meta.agent, cwd: meta.cwd, acpAgent, ...(connectionDelegation === undefined ? {} : { connectionDelegation }) });
     try {
       const runner = await Runner.start(meta, spec);
       runner.once('exit', () => this.switchRuns.delete(runId));
@@ -2233,12 +2238,13 @@ export class SessionManager extends EventEmitter {
     // Console asks the app to get its model ready (start a vLLM server) at this run's own address.
     if (def.id === CONSOLE_ID) env.HYDOR_RUNTIME = `http://127.0.0.1:${config.port}/agent/run/${runToken(runId)}`;
     const key = opts.key ?? `acp:${id}`;
-    const add = policy?.stripOwnerContext ? emptyAdditions() : await spawnAdditions({ agent: 'acp', acpAgent: def.id, key, cwd, runId, resume: !!opts.resume, extra: opts.extra ?? sessionExtra(this.db, key), prompt: opts.prompt, model: opts.model, path: env.PATH });
+    const extra = opts.extra ?? sessionExtra(this.db, key);
+    const add = policy?.stripOwnerContext ? emptyAdditions() : await spawnAdditions({ agent: 'acp', acpAgent: def.id, key, cwd, runId, resume: !!opts.resume, extra, prompt: opts.prompt, model: opts.model, path: env.PATH });
     Object.assign(env, add.env, acpEnvFor(def.command, env));
     if (policy) Object.assign(env, isolationEnv(policy));
     if (acct === 'antigravity') add.instructions.push(CALL_TOOL_NOTE, ANTIGRAVITY_WAKES_NOTE);
     const o = { cwd, id, def, acpSession: opts.resume ? acpSessionOf(transcript) : undefined, transcript, mode: opts.mode, model: opts.model, effort: opts.effort, account, pageServer: pageServerUrl(runId), add };
-    const meta: RunMeta = { runId, agent: 'acp', key, nativeKey: opts.key ? `acp:${id}` : undefined, createdAt: Date.now(), cwd, opts: o };
+    const meta: RunMeta = { runId, agent: 'acp', key, nativeKey: opts.key ? `acp:${id}` : undefined, createdAt: Date.now(), cwd, opts: o, connectionDelegation: extra.connectionDelegation };
     const runner = await this.startRunner(meta, { cmd, args: def.args, cwd, env }, opts.detached, def.id);
     const adapter = new AcpLive(runner, o);
     await runner.connect();
@@ -2564,6 +2570,7 @@ export class SessionManager extends EventEmitter {
     if (busy) throw new HttpError(409, busy);
     const s = this.summary(key);
     if (!s) throw new HttpError(404, 'Unknown session');
+    const kept = carried(this.db, key);
     if (!o.text.trim()) throw new HttpError(400, 'Write the new message');
     if (this.lives.get(key)?.adapter.state.status === 'working') throw new HttpError(409, 'Stop the agent first');
     const tl = await this.timeline(key);
@@ -2603,8 +2610,7 @@ export class SessionManager extends EventEmitter {
           remember: false,
           account: source ? accountOfPath(this.db, source.path) ?? undefined : this.accountOf(key),
           acpAgent: acp,
-          // An edit of a confidential session stays confidential; one of a browser-only session stays browser-only.
-          extra: carried(this.db, key),
+          extra: kept,
         });
     this.db.prepare('update app_sessions set title = ?, worktree = ? where key = ?').run(s.title, s.worktree ? JSON.stringify(s.worktree) : null, next);
     this.setFlags(key, { archived: true });
@@ -2886,10 +2892,11 @@ export class SessionManager extends EventEmitter {
 
     const context = buildHandoff(from, combinedItems, this.transcriptFor(fromKey), model ?? undefined, extras);
     const prompt = o.prompt?.trim() || 'Continue where the conversation left off.';
+    const { connectionDelegation, parent, connections } = from.extra ?? {};
     try {
       return await this.create({
         ...o, cwd, prompt, title: from.title, remember: false,
-        extra: { ...from.extra, auto: undefined, account: undefined, ...o.extra },
+        extra: { ...from.extra, auto: undefined, account: undefined, ...o.extra, ...(connectionDelegation !== undefined ? { connectionDelegation, parent, connections } : {}) },
       }, { key: fromKey, bundle: bundle.bundleId, context });
     } catch (e) {
       if (!this.agentParts(fromKey).some((p) => p.bundle === bundle.bundleId)) removeHandoffBundle(bundle.bundleId);
@@ -3002,6 +3009,7 @@ export class SessionManager extends EventEmitter {
     const from = this.summary(key);
     const cwd = this.sessionCwd(key);
     if (!from || !cwd) throw new HttpError(404, 'Unknown session');
+    const kept = carried(this.db, key);
     if (!o.prompt.trim() && !o.images?.length && !o.files?.length) throw new HttpError(400, 'Say what the fork should do');
     if (this.external.get(nativeKeyOf(this.db, key)) && !this.lives.has(key)) throw new HttpError(409, 'This session is open in another app; fork it there, or close it there first');
     if (!source && o.at && activePart(this.db, key)) {
@@ -3023,7 +3031,6 @@ export class SessionManager extends EventEmitter {
     // browser-only (without the tab it was given: its browser starts fresh).
     const secret = carriedExtra(this.db, key);
     if (secret) cfg.model = localModel(featureDeps(), cfg.model ?? from.model).id;
-    const kept = carried(this.db, key);
     const picked = this.pickedAccount(key);
     const extra = kept || picked ? { ...kept, ...(picked ? { account: picked } : {}) } : undefined;
     let l: Live;
@@ -5721,8 +5728,12 @@ export class SessionManager extends EventEmitter {
   }
 
   /** The live session an agent process belongs to, by the run id it was started with. */
-  liveByRun(runId: string): { key: string; agent: Agent; cwd: string; acpAgent?: string } | null {
-    for (const l of this.lives.values()) if (l.runner.meta.runId === runId) return { key: l.key, agent: l.agent, cwd: l.cwd, acpAgent: l.acpAgent };
+  liveByRun(runId: string): { key: string; agent: Agent; cwd: string; acpAgent?: string; connectionDelegation?: string } | null {
+    for (const l of this.lives.values()) {
+      if (l.runner.meta.runId !== runId) continue;
+      const { connectionDelegation } = l.runner.meta;
+      return { key: l.key, agent: l.agent, cwd: l.cwd, acpAgent: l.acpAgent, ...(connectionDelegation === undefined ? {} : { connectionDelegation }) };
+    }
     return this.switchRuns?.get(runId) ?? null;
   }
 

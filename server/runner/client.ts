@@ -25,6 +25,8 @@ export interface RunMeta {
   createdAt: number;
   cwd: string;
   opts: Record<string, unknown>;
+  /** Keep the connected-tool gate closed until the new session's restriction has been saved. */
+  connectionDelegation?: string;
   /** The systemd scope it runs in, with the limits it holds (Settings → General → Limit each session). */
   scope?: string;
   limits?: { memoryMb?: number; cpus?: number };

@@ -20,11 +20,15 @@ import type { CatalogApp } from '../../shared/connections.ts';
 import { actsOutside, heldShape } from '../../shared/outbox.ts';
 import { migrateRuns, startRun, finishRun } from '../automations/runs.ts';
 import { appTables, askOffer, connection, patchConnection, saveConnection, setTested, toolFilter, toolState, view } from '../connections/apps.ts';
+import { createDelegation, revokeDelegation } from '../connections/delegation.ts';
 import { relayRoutes } from '../connections/relay.ts';
 import { openDb } from '../db.ts';
 import type { Deps } from '../features/types.ts';
 import { runToken } from '../mcp.ts';
 import { notesOf } from '../notes.ts';
+import { deleteRule, saveRule } from '../rules/store.ts';
+import { setSessionExtra } from '../sessionExtra.ts';
+import { setBuiltinCaller } from './call.ts';
 import { dropHeld, heldCount, listHeld, outbox, outboxTables, outcomesFor, sendAll, sendHeld, sweepOld, KEEP_MS } from './index.ts';
 
 if (!process.env.DATA_DIR?.startsWith('/tmp/')) {
@@ -80,14 +84,32 @@ const TOOLS = [
   { name: 'label_email', description: 'Label a message.', inputSchema: { type: 'object', properties: { id: { type: 'string' } } } },
 ];
 const got: { name: string; arguments: any }[] = [];
+let duringHandshake: (() => void) | undefined;
+let stream: http.ServerResponse | undefined;
 const upstream = http.createServer((req, res) => {
+  if (req.method === 'GET' && req.url === '/sse') {
+    res.writeHead(200, { 'content-type': 'text/event-stream' });
+    stream = res;
+    res.write('event: endpoint\ndata: /sse\n\n');
+    res.once('close', () => { if (stream === res) stream = undefined; });
+    return;
+  }
   let body = '';
   req.on('data', (c) => (body += c));
   req.on('end', () => {
     if (req.method === 'DELETE') return void res.writeHead(204).end();
     const m = JSON.parse(body || '{}');
-    const reply = (result: unknown) => res.writeHead(200, { 'content-type': 'application/json', 'mcp-session-id': 'up-1' }).end(JSON.stringify({ jsonrpc: '2.0', id: m.id, result }));
-    if (m.method === 'initialize') return reply({ protocolVersion: '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'fake' } });
+    const reply = (result: unknown) => {
+      const payload = JSON.stringify({ jsonrpc: '2.0', id: m.id, result });
+      if (req.url === '/sse') {
+        res.writeHead(202).end();
+        stream?.write(`event: message\ndata: ${payload}\n\n`);
+      } else res.writeHead(200, { 'content-type': 'application/json', 'mcp-session-id': 'up-1' }).end(payload);
+    };
+    if (m.method === 'initialize') {
+      duringHandshake?.();
+      return reply({ protocolVersion: '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'fake' } });
+    }
     if (m.method === 'tools/list') return reply({ tools: TOOLS });
     if (m.method === 'tools/call') {
       got.push({ name: m.params.name, arguments: m.params.arguments });
@@ -139,8 +161,9 @@ await ok('the person sets a tool On, Ask first or Off; Off and On filter the bri
 const app = Fastify();
 const notices: any[] = [];
 const events: any[] = [];
+const extraRuns = new Map<string, { key: string; agent: 'claude'; cwd: string; connectionDelegation: string }>();
 const sessions = Object.assign(new EventEmitter(), {
-  liveByRun: (runId: string) => (runId === 'run-1' ? { key: 'claude:s1', agent: 'claude', cwd: tmp } : runId === 'run-2' ? { key: 'claude:s2', agent: 'claude', cwd: tmp } : null),
+  liveByRun: (runId: string) => extraRuns.get(runId) ?? (runId === 'run-1' ? { key: 'claude:s1', agent: 'claude', cwd: tmp } : runId === 'run-2' ? { key: 'claude:s2', agent: 'claude', cwd: tmp } : null),
   summary: (key: string) => ({ key, title: `Session ${key}`, agent: 'claude', cwd: tmp }),
   timeline: async () => ({ parser: { items: [] } }),
   adapterByRun: () => null,
@@ -379,6 +402,162 @@ await ok('a call to an account no longer connected fails on its card, and waits 
   assert.match(r.result!, /no longer connected/);
   assert.equal(listHeld(d)[0].id, c.id, 'still in the Outbox');
   dropHeld(d, c.id);
+});
+
+const lead = 'claude:scope-lead';
+const child = 'claude:scope-child';
+const delegatedTool = (tool: string) => ({ connection: 'mailold', tool });
+const scoped = async (tool: string) => relay('mailold', 'tools/call', { name: tool }, 'restricted');
+function restrict(tools: string[], seconds = 60) {
+  const connectionDelegation = createDelegation(d, lead, { expires_in_seconds: seconds, tools: tools.map(delegatedTool) });
+  extraRuns.set('restricted', { key: child, agent: 'claude', cwd: tmp, connectionDelegation });
+  setSessionExtra(db, child, { parent: lead, connectionDelegation });
+  return connectionDelegation;
+}
+
+await ok('delegation filters discovery and direct calls, and the run fails closed before its policy is saved', async () => {
+  const grant = restrict(['search_email']);
+  const before = got.length;
+  assert.deepEqual((await relay('mailold', 'tools/list', {}, 'restricted')).result.tools.map((t: { name: string }) => t.name), ['search_email']);
+  assert.match((await scoped('send_email')).result.content[0].text, /does not allow/);
+  assert.match((await relay('mailold', 'resources/read', { uri: 'x' }, 'restricted')).error.message, /only tools/);
+  saveConnection(db, entry('othermail'), {});
+  setTested(db, 'othermail', TOOLS);
+  assert.match((await relay('othermail', 'tools/call', { name: 'search_email' }, 'restricted')).error.message, /does not allow/);
+  assert.equal(got.length, before);
+  setSessionExtra(db, child, { connectionDelegation: null });
+  assert.deepEqual((await relay('mailold', 'tools/list', {}, 'restricted')).result.tools.map((t: { name: string }) => t.name), ['search_email']);
+  assert.match((await scoped('search_email')).error.message, /unavailable/);
+  const launch = await app.inject({ method: 'GET', url: `/connections/launch/${runToken('restricted')}/mailold` });
+  assert.equal(launch.statusCode, 403);
+  setSessionExtra(db, child, { connectionDelegation: grant });
+  assert.equal((await scoped('search_email')).result.content[0].text, 'did search_email');
+  assert.equal(got.length, before + 1);
+});
+
+await ok('delegation follows the current lead and child connection settings and tool state', async () => {
+  const before = got.length;
+  setSessionExtra(db, lead, { connections: { mailold: false } });
+  assert.match((await scoped('search_email')).error.message, /does not allow/);
+  assert.throws(() => restrict(['search_email']), /Cannot delegate/);
+  setSessionExtra(db, lead, { connections: null });
+  setSessionExtra(db, child, { connections: { mailold: false } });
+  assert.match((await scoped('search_email')).error.message, /does not allow/);
+  setSessionExtra(db, child, { connections: null });
+  patchConnection(db, 'mailold', { tools: { search_email: false } });
+  assert.match((await scoped('search_email')).error.message, /does not allow/);
+  patchConnection(db, 'mailold', { tools: { search_email: true } });
+  assert.throws(() => restrict(['*']), /Cannot delegate/);
+  assert.equal(got.length, before);
+});
+
+await ok('an Ask first call is held and only dispatched if the delegation still permits it at Send', async () => {
+  patchConnection(db, 'mailold', { tools: { send_email: 'ask' } });
+  restrict(['send_email']);
+  const before = got.length;
+  assert.match((await scoped('send_email')).result.content[0].text, /Held for/);
+  const pending = listHeld(d, { key: child })[0];
+  assert.equal(got.length, before);
+  assert.equal((await sendHeld(d, pending.id)).status, 'sent');
+  assert.equal(got.length, before + 1);
+
+  restrict(['send_email'], 1);
+  assert.match((await scoped('send_email')).result.content[0].text, /Held for/);
+  const expires = listHeld(d, { key: child }).find((c) => c.status === 'held')!;
+  const realNow = Date.now;
+  Date.now = () => realNow() + 2000;
+  try {
+    assert.match((await scoped('send_email')).error.message, /expired/);
+    const failed = await sendHeld(d, expires.id);
+    assert.equal(failed.status, 'failed');
+    assert.match(failed.result!, /expired/);
+    assert.equal(got.length, before + 1);
+  } finally {
+    Date.now = realNow;
+  }
+});
+
+await ok('the lead’s rules apply to a delegated call and to an edited Outbox Send', async () => {
+  restrict(['search_email']);
+  const before = got.length;
+  const targets = [{ kind: 'tool', app: 'mailold', tools: ['search_email'] }];
+  const rule = saveRule(db, { layer: 'session', scope: lead, action: 'ask', words: 'check delegated searches', targets });
+  assert.match((await scoped('search_email')).result.content[0].text, /check delegated searches/);
+  const pending = listHeld(d, { key: child })[0];
+  saveRule(db, { id: rule.id, layer: 'session', scope: lead, action: 'block', words: 'do not search now', targets });
+  assert.match((await scoped('search_email')).result.content[0].text, /do not search now/);
+  assert.match((await sendHeld(d, pending.id, { query: 'edited' })).result!, /do not search now/);
+  deleteRule(db, rule.id);
+  assert.equal(got.length, before);
+});
+
+await ok('revocation during an upstream handshake prevents dispatch and blocks pending Outbox calls', async () => {
+  restrict(['search_email', 'send_email']);
+  const before = got.length;
+  assert.match((await scoped('send_email')).result.content[0].text, /Held for/);
+  const pending = listHeld(d, { key: child }).find((c) => c.status === 'held')!;
+  duringHandshake = () => revokeDelegation(db, lead, child);
+  try {
+    assert.match((await scoped('search_email')).result.content[0].text, /revoked/);
+  } finally {
+    duringHandshake = undefined;
+  }
+  assert.match((await scoped('search_email')).error.message, /revoked/);
+  assert.match((await sendHeld(d, pending.id)).result!, /revoked/);
+  assert.equal(got.length, before);
+});
+
+await ok('reconnecting an account with the same id does not give an existing child the new sign-in', async () => {
+  restrict(['send_email']);
+  const before = got.length;
+  assert.match((await scoped('send_email')).result.content[0].text, /Held for/);
+  const pending = listHeld(d, { key: child }).find((c) => c.status === 'held')!;
+  const previous = connection(db, 'mailold')!;
+  const reconnected = saveConnection(db, entry('mailold'), {});
+  assert.equal(reconnected.createdAt, previous.createdAt);
+  assert.notEqual(reconnected.authRevision, previous.authRevision);
+  assert.match((await scoped('send_email')).error.message, /does not allow/);
+  assert.match((await sendHeld(d, pending.id)).result!, /does not allow/);
+  assert.equal(got.length, before);
+});
+
+await ok('built-in connected tools use the same gate, including the lead’s test that sends nothing', async () => {
+  saveConnection(db, { ...entry('testbuiltin'), server: { transport: 'builtin' } } as CatalogApp, {});
+  setTested(db, 'testbuiltin', TOOLS);
+  const invoked: string[] = [];
+  setBuiltinCaller(async (_deps, _conn, tool) => {
+    invoked.push(tool);
+    return { content: [{ type: 'text', text: `built-in did ${tool}` }] };
+  });
+  const connectionDelegation = createDelegation(d, lead, {
+    expires_in_seconds: 60,
+    tools: ['search_email', 'send_email'].map((tool) => ({ connection: 'testbuiltin', tool })),
+  }, { dry: true });
+  extraRuns.set('restricted', { key: child, agent: 'claude', cwd: tmp, connectionDelegation });
+  setSessionExtra(db, child, { connectionDelegation });
+  const builtin = (name: string) => relay('testbuiltin', 'tools/call', { name }, 'restricted');
+  assert.equal((await builtin('search_email')).result.content[0].text, 'built-in did search_email');
+  assert.match((await builtin('send_email')).result.content[0].text, /test that sends nothing/);
+  assert.match((await builtin('delete_email')).result.content[0].text, /does not allow/);
+  assert.deepEqual(invoked, ['search_email']);
+});
+
+await ok('SSE connected tools recheck the delegation after opening the upstream stream', async () => {
+  saveConnection(db, { ...entry('sse-mail'), server: { transport: 'sse', url: `http://127.0.0.1:${upPort}/sse` } }, {});
+  setTested(db, 'sse-mail', TOOLS);
+  const connectionDelegation = createDelegation(d, lead, { expires_in_seconds: 60, tools: [{ connection: 'sse-mail', tool: 'search_email' }] });
+  extraRuns.set('restricted', { key: child, agent: 'claude', cwd: tmp, connectionDelegation });
+  setSessionExtra(db, child, { connectionDelegation });
+  const ask = () => relay('sse-mail', 'tools/call', { name: 'search_email' }, 'restricted');
+  const before = got.length;
+  assert.equal((await ask()).result.content[0].text, 'did search_email');
+  duringHandshake = () => revokeDelegation(db, lead, child);
+  try {
+    assert.match((await ask()).result.content[0].text, /revoked/);
+  } finally {
+    duringHandshake = undefined;
+  }
+  assert.equal(got.length, before + 1);
 });
 
 await ok('calls older than 30 days go', () => {

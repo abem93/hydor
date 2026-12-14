@@ -235,6 +235,8 @@ Un subagente de Hydor que necesita tu aprobación o una respuesta te espera como
 - **Una parte del límite.** Si la sesión principal tiene un límite de gasto, cada nuevo subagente de Hydor recibe una parte de lo que queda, y el límite de la sesión principal los cubre a todos ([Límites para subagentes](/guide/research#caps-for-subagents)).
 - **La misma cuenta.** Un subagente de Hydor que ejecuta el mismo agente que su sesión principal (Claude Code o Codex) usa la cuenta de la sesión principal.
 - **Pocos a la vez.** Solo cierto número de subagentes de Hydor de una sesión trabaja a la vez; el agente espera a que uno termine antes de iniciar otro.
+- **Acceso temporal a herramientas conectadas.** Al iniciar un subagente, pide a tu agente principal que permita durante un tiempo determinado solo las herramientas que indiques de cuentas remotas o integradas concretas. Cada herramienta debe estar disponible para el agente principal y para un subagente nuevo. El agente principal puede revocar el acceso antes de tiempo. Si el subagente continúa o vuelve a intentarlo en un nivel superior, se mantienen el plazo original y la revocación.
+  - Hydor comprueba el acceso actual del agente principal y las reglas de ambas sesiones en cada llamada. **Preguntar primero** sigue esperando tu aprobación. Cuando el acceso caduca o se revoca, Hydor también rechaza las llamadas pendientes de la Bandeja de salida. Las llamadas ya enviadas pueden terminar. El límite abarca las herramientas de cuentas conectadas de Hydor. Un subagente restringido no puede usar apps conectadas que ejecuten un comando local. La terminal, el navegador, la bóveda y las herramientas configuradas por separado tienen sus propios permisos.
 
 ### Ajustar cuántos trabajan a la vez
 
@@ -555,6 +557,7 @@ Cada nuevo subagente de Hydor recibe un límite propio: una parte igual de lo qu
 - “Pon un límite de gasto de 5 $ en esta sesión y dime cuánto ha gastado hasta ahora.”
 - “Pregúntame al llegar a 2 $ y a 4 $ en esta sesión, con un límite de 5 $.”
 - “Permite hasta 6 subagentes trabajando a la vez por sesión, y haz que los enjambres sean de 8 agentes.”
+- «Inicia un subagente que solo pueda usar la herramienta de búsqueda de la cuenta de correo conectada durante 15 minutos. Revoca su acceso cuando termine.»
 - “¿Cuáles de estos subagentes empezó Hydor y cuáles Claude Code?”
 - “Pide una segunda opinión sobre el último turno de mi sesión ‘Billing refactor’ y dime qué encontró.”
 - “¿Qué modelos ganan en mi arena? En el último enfrentamiento, quédate con la respuesta de Claude Code.”

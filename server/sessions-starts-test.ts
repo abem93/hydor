@@ -294,8 +294,9 @@ test('a run an agent switch starts answers for its session at once, until it is 
     assert.equal(proto.liveByRun.call(m, 's1')?.key, LEAD);
     // A switch given up on: its process ends, and its address answers no more.
     m.lives.clear();
-    const dropped = await proto.startRunner.call(m, meta('s2', 'acp'), { cmd: 'agy', args: [], cwd: '/work', env: {} }, true, 'antigravity');
+    const dropped = await proto.startRunner.call(m, { ...meta('s2', 'acp'), connectionDelegation: 'grant' }, { cmd: 'agy', args: [], cwd: '/work', env: {} }, true, 'antigravity');
     assert.equal(proto.liveByRun.call(m, 's2')?.acpAgent, 'antigravity');
+    assert.equal(proto.liveByRun.call(m, 's2')?.connectionDelegation, 'grant');
     dropped.emit('exit');
     assert.equal(proto.liveByRun.call(m, 's2'), null);
     // A start that failed is not kept, and an ordinary start (attached as it starts) is never noted here.

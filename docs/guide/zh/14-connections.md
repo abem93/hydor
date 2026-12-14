@@ -272,6 +272,8 @@ flowchart TD
 
 智能体也可以为以它的身份启动的会话开启账户：见[智能体](/guide/agents)。
 
+你可以为新子代理设定期限，只允许它使用指定账户的指定工具。从发件箱发送待处理的调用时，Hydor 会再次检查期限。请参阅 [Hydor 子代理能做什么](/guide/research#what-hydor-subagents-can-and-cannot-do)。如果连接的服务在调用过程中要求填写表单，Hydor 会拒绝。
+
 ## 智能体如何使用已连接的账户
 
 - 每一种智能体获得已连接账户的方式都相同：Claude Code、Codex、Custom 和 ACP 智能体会以服务的简短名称获得它的工具。
@@ -599,6 +601,7 @@ Hydor 最多每 10 分钟向 Claude Code 请求一次插件列表，并在每次
 - “对所有会话关闭 Gmail，但在这个会话中保持开启。”
 - “给我看看 Notion 的工具，并关闭那些会删除页面的。”
 - “把 Gmail 中会发送或删除的工具设为先询问，其余的保持开启。”
+- “让子代理只使用 15 分钟的邮件搜索功能，然后撤销权限。”
 - “为 Claude Code 和 Codex 添加一个运行 npx -y @modelcontextprotocol/server-memory 的 MCP 服务器，然后检查它能否连接。”
 - “把 https://mcp.example.com/mcp 这个 HTTP MCP 服务器添加到 Custom，并在我需要点击“登录”时告诉我。”
 - “给我看看安装量最高的 Claude Code 插件，然后安装我选的那个。”

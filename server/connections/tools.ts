@@ -9,6 +9,7 @@ import { sessionExtra } from '../sessionExtra.ts';
 import { failureOf, retryAfterMs } from '../web/failure.ts';
 import { connections, isRemote, onFor, toolOn } from './apps.ts';
 import { asksForCard, createCard, FIELD_TYPES, parseCard, signInFields } from './cards.ts';
+import { delegatedAccess, delegationRef, describeDelegation } from './delegation.ts';
 import { httpCall, RefusedRequest } from './http.ts';
 import { OPENROUTER_REQUEST } from './openrouter-key.ts';
 import { listNames, runWithSecrets } from './run.ts';
@@ -347,19 +348,28 @@ const LIST_CONNECTIONS: RunTool = {
   async run(_a, ctx) {
     const db = ctx.deps.db;
     const extra = sessionExtra(db, ctx.key);
+    const delegation = delegationRef(extra);
     const apps = connections(db);
     const out: string[] = [];
-    const on = apps.filter((c) => onFor(c, extra));
-    const off = apps.filter((c) => !onFor(c, extra));
-    if (on.length) {
-      out.push('Connected accounts (their tools come from the MCP server of the same name):');
-      for (const c of on) {
-        const tools = c.tools?.filter((t) => toolOn(c, t.name)).map((t) => t.name);
-        const state = c.status === 'signin' ? ' — needs the user to connect it again (Apps → Connected apps)' : c.status === 'error' ? ` — not working: ${c.error ?? 'unknown error'}` : '';
-        out.push(`- ${c.id}: ${c.entry.name}, ${c.entry.description}${tools?.length ? ` Tools: ${tools.slice(0, 40).join(', ')}${tools.length > 40 ? '…' : ''}.` : ''}${isRemote(c.entry) ? '' : ' (runs on this computer)'}${state}`);
+    if (delegation !== undefined) {
+      out.push(describeDelegation(db, delegation));
+      for (const c of apps) {
+        const access = delegatedAccess(ctx.deps, extra, c);
+        if (!('error' in access)) out.push(`- ${c.id} (${c.entry.name}). Tools: ${access.tools.join(', ')}.`);
       }
-    } else out.push('No accounts are connected for this session. The user connects them in Apps → Connected apps.');
-    if (off.length) out.push('', `Off for this session (the user can turn them on in the session's menu, under Session settings → Connected accounts): ${off.map((c) => `${c.id} (${c.entry.name})`).join(', ')}.`);
+    } else {
+      const on = apps.filter((c) => onFor(c, extra));
+      const off = apps.filter((c) => !onFor(c, extra));
+      if (on.length) {
+        out.push('Connected accounts (their tools come from the MCP server of the same name):');
+        for (const c of on) {
+          const tools = c.tools?.filter((t) => toolOn(c, t.name)).map((t) => t.name);
+          const state = c.status === 'signin' ? ' — needs the user to connect it again (Apps → Connected apps)' : c.status === 'error' ? ` — not working: ${c.error ?? 'unknown error'}` : '';
+          out.push(`- ${c.id}: ${c.entry.name}, ${c.entry.description}${tools?.length ? ` Tools: ${tools.slice(0, 40).join(', ')}${tools.length > 40 ? '…' : ''}.` : ''}${isRemote(c.entry) ? '' : ' (runs on this computer)'}${state}`);
+        }
+      } else out.push('No accounts are connected for this session. The user connects them in Apps → Connected apps.');
+      if (off.length) out.push('', `Off for this session (the user can turn them on in the session's menu, under Session settings → Connected accounts): ${off.map((c) => `${c.id} (${c.entry.name})`).join(', ')}.`);
+    }
     const keys = listSecrets(db);
     out.push('');
     if (keys.length) {

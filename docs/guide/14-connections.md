@@ -272,6 +272,8 @@ Services on the internet follow the change at once. Those that run on this compu
 
 An agent can also turn accounts on for the sessions that start as it: see [Agents](/guide/agents).
 
+For a new subagent you can set a time limit and allow only specific tools from specific accounts. Hydor checks the limit again when you send a pending call from the Outbox. See [what Hydor subagents can do](/guide/research#what-hydor-subagents-can-and-cannot-do). Hydor declines any form the connected service requests during the call.
+
 ## How agents use connected accounts
 
 - Every kind of agent gets a connected account the same way: Claude Code, Codex, Custom and the ACP agents get its tools under the service's short name.
@@ -599,6 +601,7 @@ Agents can do these for you, with your OK on a card. They never type a key's val
 - "Turn Gmail off for every session, but keep it on in this one."
 - "Show me Notion's tools and turn off the ones that delete pages."
 - "Set Gmail's tools that send or delete to Ask first, and leave the rest on."
+- "Have a subagent use only Email’s search tool for 15 minutes, then take away its access."
 - "Add an MCP server for Claude Code and Codex that runs npx -y @modelcontextprotocol/server-memory, then check that it connects."
 - "Add the HTTP MCP server at https://mcp.example.com/mcp to Custom, and tell me when I need to press Sign in."
 - "Show me the most installed Claude Code plugins, then install the one I pick."

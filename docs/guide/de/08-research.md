@@ -235,6 +235,8 @@ Ein Hydor-Subagent, der deine Genehmigung oder eine Antwort braucht, wartet wie 
 - **Ein Anteil am Limit.** Wenn die übergeordnete Sitzung ein Ausgabenlimit hat, bekommt jeder neue Hydor-Subagent einen Anteil von dem, was davon übrig ist, und das Limit der übergeordneten Sitzung deckt alle ab ([Limits für Subagenten](/guide/research#caps-for-subagents)).
 - **Dasselbe Konto.** Ein Hydor-Subagent, der denselben Agenten wie seine übergeordnete Sitzung ausführt (Claude Code oder Codex), nutzt das Konto der übergeordneten Sitzung.
 - **Nur wenige gleichzeitig.** Nur so viele Hydor-Subagenten einer Sitzung arbeiten gleichzeitig; der Agent wartet, bis einer fertig ist, bevor er einen weiteren startet.
+- **Befristeter Zugriff auf verbundene Werkzeuge.** Bitte deinen leitenden Agenten beim Start eines Subagenten, nur die von dir genannten Werkzeuge bestimmter entfernter oder integrierter Konten für eine feste Zeit zuzulassen. Jedes Werkzeug muss bereits für den leitenden Agenten und einen neuen Subagenten verfügbar sein. Der leitende Agent kann den Zugriff vorzeitig entziehen. Die ursprüngliche Frist und der Entzug gelten auch beim Fortsetzen und bei einem neuen Versuch auf einer höheren Stufe.
+  - Hydor prüft bei jedem Aufruf den aktuellen Zugriff des leitenden Agenten und die Regeln beider Sitzungen. Bei **Vorher fragen** wartet der Aufruf weiterhin auf deine Zustimmung. Nach Ablauf oder Entzug lehnt Hydor auch ausstehende Aufrufe im Postausgang ab. Bereits gesendete Aufrufe können fertig werden. Das gilt für Hydors Werkzeuge verbundener Konten. Ein eingeschränkter Subagent kann keine verbundenen Apps nutzen, die einen lokalen Befehl starten. Shell, Browser, Tresor und separat eingerichtete Werkzeuge haben eigene Berechtigungen.
 
 ### Festlegen, wie viele gleichzeitig arbeiten
 
@@ -555,6 +557,7 @@ Jeder neue Hydor-Subagent bekommt ein eigenes Limit: einen gleichen Anteil von d
 - „Setze für diese Sitzung ein Ausgabenlimit von 5 $ und sag mir, wie viel sie bisher ausgegeben hat.“
 - „Frag mich in dieser Sitzung bei 2 $ und 4 $ nach, mit einem Limit von 5 $.“
 - „Lass pro Sitzung bis zu 6 Subagents gleichzeitig arbeiten und mach Schwärme 8 Agenten groß.“
+- „Starte einen Subagenten, der 15 Minuten lang nur die Suchfunktion des verbundenen E-Mail-Kontos nutzen darf. Entziehe ihm den Zugriff, sobald er fertig ist.“
 - „Welche dieser Subagents hat Hydor gestartet und welche Claude Code?“
 - „Hol eine zweite Meinung zum letzten Zug meiner Sitzung ‚Billing-Refactoring‘ ein und sag mir, was dabei herauskam.“
 - „Welche Modelle gewinnen in meiner Arena? Behalte im letzten Vergleich die Antwort von Claude Code.“

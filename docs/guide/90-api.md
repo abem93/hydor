@@ -425,6 +425,8 @@ Agents see the computer's screen and use its mouse and keyboard with their own t
 
 ## Subagents
 
+The lead can pass `delegation: { expires_in_seconds, tools: [{ connection, tool }] }` to `start_child_session` to allow only those exact Hydor connected-account tools. Both the lead and a new subagent must already have access to them. Use `list_connections` for the names and `tools: []` to allow none. `child_sessions` shows the deadline and revocation status. Call `revoke_child_delegation` with the child’s session `key` to end access early, including for any retry of its brief. Hydor applies both sessions’ rules, keeps **Ask first** in force and checks the delegation again when the user sends a held Outbox call.
+
 - `GET /api/children/settings` — Settings → Capabilities → Subagents. Returns: `{ maxRunning: number — Hydor subagents of one session working at once (1–12, default 4), swarmSize: number — members of one swarm working at once (1–16, default 5) }`.
 - `PUT /api/children/settings` — changes either or both; a field left out stays as it is. Body: `{ maxRunning?: integer 1–12, swarmSize?: integer 1–16 }` (400 "Pick a number from 1 to …" otherwise). Returns: the settings, as GET.
 

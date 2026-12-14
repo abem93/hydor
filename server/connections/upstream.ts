@@ -44,9 +44,10 @@ export const isRequest = (m: Rpc) => m.id !== undefined && m.id !== null && type
  * A request that carries an app's sign-in: a redirect is followed only within the same origin (a key in
  * a header of its own would otherwise go along to any host), and a POST only by 307 or 308.
  */
-export async function fetchSigned(url: string, init: RequestInit): Promise<{ res: Response; url: string }> {
+export async function fetchSigned(url: string, init: RequestInit, authorize?: () => void): Promise<{ res: Response; url: string }> {
   let u = new URL(url);
   for (let hop = 0; ; hop++) {
+    authorize?.();
     const res = await fetch(u, { ...init, redirect: 'manual' });
     const loc = res.headers.get('location');
     if (res.status < 300 || res.status >= 400 || !loc) return { res, url: u.toString() };
@@ -96,7 +97,7 @@ export async function postHttp(
   url: string,
   body: Rpc | Rpc[],
   headers: Record<string, string>,
-  o: { sessionId?: string; protocol?: string; signal?: AbortSignal; timeoutMs?: number; onRequest?: (m: Rpc) => Promise<Rpc> } = {},
+  o: { sessionId?: string; protocol?: string; signal?: AbortSignal; timeoutMs?: number; onRequest?: (m: Rpc) => Promise<Rpc>; authorize?: () => void } = {},
 ): Promise<HttpReply> {
   const list = Array.isArray(body) ? body : [body];
   const want = new Set(list.filter(isRequest).map((m) => String(m.id)));
@@ -113,7 +114,7 @@ export async function postHttp(
     },
     body: JSON.stringify(body),
     signal,
-  });
+  }, o.authorize);
   const sessionId = r.headers.get('mcp-session-id') ?? undefined;
   if (r.status === 401) {
     r.body?.cancel().catch(() => {});
@@ -230,14 +231,14 @@ export class SseLink {
     }
   }
 
-  private async post(m: Rpc, headers: Record<string, string>, signal?: AbortSignal): Promise<Response> {
-    const { res: r } = await fetchSigned(this.endpoint, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': UA, ...headers }, body: JSON.stringify(m), signal });
+  private async post(m: Rpc, headers: Record<string, string>, signal?: AbortSignal, authorize?: () => void): Promise<Response> {
+    const { res: r } = await fetchSigned(this.endpoint, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': UA, ...headers }, body: JSON.stringify(m), signal }, authorize);
     if (r.status === 401) throw new Unauthorized(`${new URL(this.url).host} refused the sign-in`);
     return r;
   }
 
   /** Sends one message; for a request, waits for its answer on the stream. */
-  async send(m: Rpc, headers: Record<string, string>, o: { timeoutMs?: number; signal?: AbortSignal } = {}): Promise<Rpc | null> {
+  async send(m: Rpc, headers: Record<string, string>, o: { timeoutMs?: number; signal?: AbortSignal; authorize?: () => void } = {}): Promise<Rpc | null> {
     if (this.closed) throw new Error('The connection to the app ended');
     this.lastUsed = Date.now();
     if (!isRequest(m)) {
@@ -257,7 +258,7 @@ export class SseLink {
     answer.catch(() => {});
     let r: Response;
     try {
-      r = await this.post({ ...m, id: mine }, headers, o.signal);
+      r = await this.post({ ...m, id: mine }, headers, o.signal, o.authorize);
     } catch (e) {
       clearTimeout(timer);
       this.waiting.delete(mine);

@@ -35,6 +35,7 @@ import {
 import { answerItem, cardMessage, cardTitles, cardView, closeCard, skipItem, usesOf, type Told } from './cards.ts';
 import { catalog, catalogApp } from './catalog.ts';
 import { connectPlain, finishOAuth, flowResult, startOAuth, testConnection } from './connect.ts';
+import { delegatedAccess, delegationRef, describeDelegation } from './delegation.ts';
 import { revoke } from './oauth.ts';
 import { launchSocket, relayRoutes, startLaunchSocket, sweepLinks } from './relay.ts';
 import { listNames } from './run.ts';
@@ -401,7 +402,8 @@ export const connections: Feature = {
   spawn(s, d) {
     // A confidential session reaches no connected app (server/confidential), nor does a browser-only one (Do this here).
     if (s.extra.confidential || s.extra.browserOnly) return undefined;
-    const apps = activeFor(d.db, s.extra);
+    const delegation = delegationRef(s.extra);
+    const apps = activeFor(d.db, s.extra).filter((c) => delegation === undefined || !('error' in delegatedAccess(d, s.extra, c)));
     const mcpServers: Record<string, McpServerSpec> = {};
     for (const c of apps) {
       try {
@@ -421,7 +423,12 @@ export const connections: Feature = {
         : [];
     return {
       mcpServers,
-      instructions: [instructions(d, apps.filter((c) => mcpServers[c.id]))],
+      instructions: [
+        instructions(d, apps.filter((c) => mcpServers[c.id])),
+        ...(delegation === undefined ? [] : [
+          `${describeDelegation(d.db, delegation)} Hydor checks the allowlist, the lead’s current access and approval rules every time. Tell the lead if an allowed tool is unavailable.`,
+        ]),
+      ],
       guides: [{ tools: ['request_secret', 'http_request', 'run_with_secrets', 'list_connections'], text: VAULT_GUIDE }],
       ...(allowedTools.length ? { allowedTools } : {}),
     };
