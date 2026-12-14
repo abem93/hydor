@@ -235,6 +235,7 @@ const fakeAdapter = {
   },
 };
 const sessions = {
+  summary: (key: string) => key === KEY ? { key, cwd: config.dataDir } : undefined,
   liveByRun: (id: string) => (id === RUN ? { key: KEY, agent: 'claude', cwd: config.dataDir } : null),
   adapterByRun: (id: string) => (id === RUN ? fakeAdapter : null),
   deliverOrQueue: async (key: string, text: string) => void delivered.push({ key, text }),
@@ -367,7 +368,7 @@ try {
   }
   const gem = await spawnFor('acp', 'gemini');
   check('another ACP agent reaches the remote app through the bridge (stdio relay)', gem.mcpServers!.fakeapp?.type === 'stdio' && (gem.mcpServers!.fakeapp as { args: string[] }).args.slice(1).join(' ') === `relay ${relayUrl}`, gem.mcpServers!.fakeapp);
-  check('the instructions name the apps and the key tools', /fakeapp \(Fake App\)/.test(gem.instructions!.join()) && /request_secret/.test(gem.instructions!.join()) && /http_request/.test(gem.instructions!.join()));
+  check('the instructions name the apps and the key tools', /fakeapp \(Fake App\)/.test(gem.instructions!.join()) && gem.guides?.some((g) => /request_secret/.test(g.text) && /http_request/.test(g.text)) === true);
   const off = await spawnFor('claude', undefined, { connections: { fakeapp: false } });
   check('an app turned off for the session is left out', !off.mcpServers!.fakeapp && !!off.mcpServers!.localtool);
   patchConnection(db, 'plaintool', { enabled: false });
@@ -604,7 +605,7 @@ try {
   const sl = (await app.inject({ method: 'GET', url: `/api/connections/requests?key=${encodeURIComponent(KEY)}&name=SLACK_TOKEN` })).json().request;
   const dis = await app.inject({ method: 'POST', url: `/api/connections/requests/${sl.id}/dismiss` });
   check('"Not now" settles it and tells the agent', dis.json().request.state === 'dismissed' && /rather not give SLACK_TOKEN/.test(delivered.at(-1)!.text));
-  check('the instructions point at sign-ins in the browser and in commands', /"secret": NAME/.test(gem.instructions!.join()) && /run_with_secrets/.test(gem.instructions!.join()));
+  check('the instructions point at sign-ins in the browser and in commands', /"secret": NAME/.test(gem.guides!.map((g) => g.text).join()) && /run_with_secrets/.test(gem.guides!.map((g) => g.text).join()));
 
   section('request_secret, a sign-in in several fields');
   const signIn = text(
