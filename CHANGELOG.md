@@ -3,6 +3,16 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.154.0 · 14 December 2026
+
+Talk to your agents from Matrix and turn your project's notes into a two-speaker podcast.
+
+- **Matrix.** In **Settings → Chat apps**, connect a Matrix user on your homeserver and link an unencrypted room with a one-time code. Send messages, files and voice notes, or answer approval requests with reactions. If the room switches on encryption, Hydor stops reading and sending messages there.
+- **Podcast Studio.** In **Apps → Writing**, use the Podcast Studio plugin to write a conversation from your project's `podcast/` folder or its own indexed documents. Choose the audience, length and voices. Leave the topic blank to let the sources guide the conversation. The plugin needs Python 3.9 or later.
+- **Review before recording.** Read the full script and keep it as text, or approve an MP3. The words, voices and delivery instructions go to Gemini TTS through OpenRouter, which may charge for the audio. You can also choose automatic approval. Episodes longer than 25 turns need ffmpeg to join the parts.
+
+Thanks to Eric (@wirrockendigital) for contributing both features.
+
 ## 0.153.2 · 13 December 2026
 
 Typing works again when you take over an agent's browser tab in the desktop app, and phones get a Paste key under the page.
