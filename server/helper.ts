@@ -382,12 +382,12 @@ function firstObject(raw: string): unknown {
 
 /**
  * The helper's answer as JSON (the first object in it); `what` names it in the error. A small model now and then
- * answers in prose or with broken JSON where the same question asked again answers well: it is asked once more, and
- * what it said is logged when neither answer parses.
+ * answers in prose or with broken JSON where the same question asked again answers well: it is asked once more by default.
+ * Log the last reply when none of the attempts parses.
  */
-export async function helperJson<T>(db: DB, q: HelperAsk, what: string): Promise<T> {
+export async function helperJson<T>(db: DB, q: HelperAsk, what: string, attempts = 2): Promise<T> {
   let raw = '';
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < attempts; attempt++) {
     if (q.signal?.aborted) break;
     raw = await helper(db, q);
     const parsed = firstObject(raw);
