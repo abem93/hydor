@@ -2550,7 +2550,7 @@ export async function websiteSwarm({ home, db, api, sessions }) {
 
 /**
  * A session that handed three parts of a job to Hydor subagents, for the guide's picture of their card: the lead in the
- * shop's folder, three subagent sessions (two at work, one finished) and their card in the lead's conversation, as
+ * shop's folder, three subagent sessions (one working, one waiting and one done) and their card in the lead's conversation, as
  * start_child_session leaves it. Call it once (a shot's `setup` keeps what it returns). Returns the lead's key and what
  * the pages are to be told is running (`live`, as `overrides` gives it): no agent runs here.
  */
@@ -2562,7 +2562,7 @@ export async function guideSubagents({ home, db, api, sessions }, { replay = fal
   const lead = new Transcript({ cwd, at: at(9), branch: 'main' });
   const parts = [
     { title: 'Time the product queries', state: 'working', since: 7, brief: 'Time each product query on the 5,000-product test data and list the slowest five.', first: 'I’ll run each query with the profiler on and note how long it takes.' },
-    { title: 'Check the indexes', state: 'working', since: 6.6, brief: 'Check which columns the product queries filter and sort on, and which of them have no index.', first: 'I’ll read the schema and the queries side by side.' },
+    { title: 'Check the indexes', state: 'waiting', since: 6.6, brief: 'Check which columns the product queries filter and sort on, and which of them have no index.', first: 'I’ll read the schema and the queries side by side.' },
     { title: 'Read the search code', state: 'done', since: 6.2, brief: 'Read how the search page builds its query and whether it loads more than it shows.', first: 'I’ll follow a search from the box to the database.' },
   ].map((m) => ({ ...m, t: new Transcript({ cwd, at: at(m.since), branch: 'main' }) }));
   const row = db.prepare(
@@ -2571,6 +2571,8 @@ export async function guideSubagents({ home, db, api, sessions }, { replay = fal
   );
   row.run(lead.key, JSON.stringify({}), at(9), at(1));
   parts.forEach((m) => row.run(m.t.key, JSON.stringify({ parent: lead.key }), at(m.since), at(1)));
+  const finished = parts.find((m) => m.state === 'done');
+  db.prepare("update app_sessions set ended = 'done', ended_at = ? where key = ?").run(at(2), finished.t.key);
   for (const m of parts) {
     m.t.user(m.brief);
     m.t.wait(20_000).say([m.first], { out: 120 });
@@ -2601,10 +2603,27 @@ export async function guideSubagents({ home, db, api, sessions }, { replay = fal
     const data = { child: m.t.key, agent: 'claude', model: 'claude-opus-5-5', label: 'Claude Code · Opus 5.5', title: m.title, brief: m.brief, cwd, startedAt: at(m.since) };
     note.run(`demosub${i}-${lead.id}`, lead.key, at(m.since), prompt.uuid, JSON.stringify(data));
   });
+  return { key: lead.key, live: guideSubagentsLive(lead.key, parts.map((m) => ({ key: m.t.key, title: m.title })), now) };
+}
+
+/** Shared live overlay for the subagent cards in the Sessions and Research topics. */
+export function guideSubagentsLive(key, children, now = Date.now()) {
+  const at = (min) => now - min * MIN;
   const running = (since) => ({ live: { status: 'working', startedAt: at(since), turnStartedAt: at(since), pendingApprovals: 0, model: 'opus', effort: 'high', mode: 'default', contextTokens: 38_900, contextWindow: 200_000 }, overlay: { items: [], patches: {}, approvals: [] } });
-  const live = { [lead.key]: running(8) };
-  for (const m of parts) if (m.state === 'working') live[m.t.key] = running(m.since);
-  return { key: lead.key, live };
+  const [timing, indexes] = children;
+  return {
+    [key]: running(8),
+    [timing.key]: { ...running(7), summary: { workState: { kind: 'working' } } },
+    [indexes.key]: {
+      live: null,
+      overlay: { items: [], patches: {}, approvals: [] },
+      summary: { workState: {
+        kind: 'waiting-dependency',
+        dependencies: [{ kind: 'session', id: timing.key, target: timing.key, condition: 'pending', title: timing.title, href: `/s/${encodeURIComponent(timing.key)}` }],
+        issues: [],
+      } },
+    },
+  };
 }
 
 /** The checkout session's goal as the loop keeps it (the Goals picture's), for the shots of the Goals topic to change into other states. */

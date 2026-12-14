@@ -201,7 +201,7 @@ Vous pouvez ouvrir un sous-agent Hydor et lui parler comme à n’importe quelle
 
 ### Suivre les sous-agents
 
-![La carte d’un chef avec trois sous-agents Hydor : deux au travail, chacun avec sa durée et un bouton Arrêter, et celui qui a terminé replié sur une ligne](images/research-subagents.webp)
+![Trois sous-agents Hydor : un au travail, un en attente d’une dépendance et un terminé](images/research-subagents.webp)
 
 - **Dans la conversation du parent** : les sous-agents lancés par un tour s’affichent ensemble dans une seule carte sous ce tour, ceux de Hydor dans une carte et ceux du programme dans une autre.
   - **Sa ligne du haut** indique combien il y en a et de quel type, avec ce qu’ils ont en commun (« 3 sous-agents Hydor · Claude Code · Sonnet 5.5 », « 6 sous-agents Claude Code · Sonnet 5.5 », « 4 chercheurs » dans une recherche approfondie), et où ils en sont (« 5 en cours · 1 terminé », mais aussi « 1 a besoin de vous », « 1 arrêté », « 1 en échec »).
@@ -225,6 +225,8 @@ Vous pouvez ouvrir un sous-agent Hydor et lui parler comme à n’importe quelle
   - Lui envoyer un message, le reprendre, le dupliquer, le transmettre ou le supprimer est refusé : son programme l’exécute à l’intérieur de la session du parent, c’est donc au parent qu’il faut parler.
 
 Un sous-agent Hydor qui a besoin de votre approbation ou d’une réponse vous attend comme n’importe quelle session, et apparaît dans la Boîte de réception ([Boîte de réception et notifications](/guide/inbox)).
+
+Ouvrez un motif d’attente dans la barre latérale ou le panneau de travail pour voir quelle session ou quel travail retient un sous-agent Hydor. Le chef peut consulter le même état avec `session_dependencies`.
 
 ### Ce que les sous-agents Hydor peuvent et ne peuvent pas faire
 
@@ -559,6 +561,7 @@ Chaque nouveau sous-agent Hydor reçoit son propre plafond : une part égale de 
 - « Autorise jusqu’à 6 sous-agents en même temps par session, et fixe la taille des essaims à 8 agents. »
 - « Lancez un sous-agent qui peut uniquement utiliser la recherche du compte de messagerie connecté pendant 15 minutes. Révoquez son accès quand il a terminé. »
 - « Parmi ces sous-agents, lesquels ont été démarrés par Hydor et lesquels par Claude Code ? »
+- « Dites-moi ce que l’équipe de recherche attend et si quelqu’un a besoin de mon approbation. »
 - « Demande un deuxième avis sur le dernier tour de ma session « Billing refactor » et dis-moi ce qu’il a trouvé. »
 - « Quels modèles gagnent dans mon arène ? Dans le dernier match, garde la réponse de Claude Code. »
 - « Fais débattre les réponses de mon dernier match d’arène pendant deux tours, puis fusionne-les avec le modèle le mieux noté. »

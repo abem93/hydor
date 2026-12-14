@@ -80,6 +80,7 @@ export const CONFIDENTIAL_TOOLS = new Set([
   'lean_verify',
   // Hydor subagents (child sessions), confidential too.
   'start_child_session',
+  'session_dependencies',
   'child_sessions',
   'message_child',
   // Answer UIs, the catalog of which is looked up on this computer (their pictures and maps from the web stay out).

@@ -101,6 +101,8 @@ export function createJobs(o: JobsOptions = {}): Jobs {
   let jobTasks = new Map<string, Set<string>>();
   /** By session: the jobs and runs at work for the list's line (SessionSummary.work), and each session's metric as last shown, for its trend. */
   let workBy = new Map<string, SessionWork>();
+  type DependencyJob = Pick<JobEntry, 'id' | 'name' | 'state' | 'exitUnknown'>;
+  let dependenciesBySession = new Map<string, DependencyJob[]>();
   const metricSeen = new Map<string, { name: string; value: number; trend?: 'up' | 'down' }>();
   /**
    * The session of each run of an agent, as it became known: a new Codex thread's processes carry only their run. A run's
@@ -356,6 +358,22 @@ export function createJobs(o: JobsOptions = {}): Jobs {
     for (const id of [...at.keys(), ...seen.hidden]) forgetSeen(d.db, id);
     before = at;
     const jobs = activeRegistered(d.db);
+    const next = new Map<string, DependencyJob[]>();
+    const add = (key: string | undefined, job: DependencyJob) => {
+      if (!key) return;
+      const list = next.get(key) ?? [];
+      list.push(job);
+      next.set(key, list);
+    };
+    for (const j of jobs) if (!j.server) add(j.session, { id: jobKey(j.id), name: j.name, state: j.state });
+    for (const { entry } of at.values()) {
+      if (entry.kind === 'experiment') add(entry.session?.key, { id: entry.id, name: entry.name, state: entry.state });
+    }
+    const was = dependenciesBySession;
+    dependenciesBySession = next;
+    for (const key of new Set([...was.keys(), ...next.keys()])) {
+      if (JSON.stringify(was.get(key)) !== JSON.stringify(next.get(key))) relist(key);
+    }
     follow(seen, jobs, now);
     perSession(seen, jobs);
     workNow(seen, jobs, now);
@@ -819,6 +837,14 @@ export function createJobs(o: JobsOptions = {}): Jobs {
       // A command that submits is at work while it is looked into, before it has become a job.
       d.sessions.jobsAtWork = (key) => atWork(key) + slurm.looking(key);
       d.sessions.workAt = (key) => workBy.get(key);
+      d.sessions.activeDependencyJobs = (key) => dependenciesBySession.get(key) ?? [];
+      d.sessions.dependencyJob = (key, raw) => {
+        const id = entryId(raw);
+        const job = getRegistered(d.db, id);
+        if (job) return job.session === key ? { id, name: job.name, state: job.state, exitUnknown: job.exitUnknown } : undefined;
+        const entry = before.get(id)?.entry ?? getSeen(d.db, id);
+        return entry?.session?.key === key ? { id, name: entry.name, state: entry.state, exitUnknown: entry.exitUnknown } : undefined;
+      };
       d.sessions.jobSessions = () => [...new Set([...[...bySession.keys()].filter((k) => atWork(k) > 0), ...slurm.lookingSessions()])];
       d.sessions.sweepDetached = () => sweepDetached(Date.now(), true);
       const idOf = (req: FastifyRequest) => (req.params as { id: string }).id;

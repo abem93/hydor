@@ -201,7 +201,7 @@ You can open a Hydor subagent and talk to it like any other session. Whatever it
 
 ### Follow subagents
 
-![A lead's card of three Hydor subagents: two at work, each with its time and a Stop button, and the finished one folded into a line](images/research-subagents.webp)
+![Three Hydor subagents: one working, one waiting on a dependency and one finished](images/research-subagents.webp)
 
 - **In the parent's conversation**: the subagents one turn started show together as one card under that turn, the Hydor ones in one card and the program's own in another.
   - **Its top line** says how many and of what kind, with what they all share ("3 Hydor subagents · Claude Code · Sonnet 5.5", "6 Claude Code subagents · Sonnet 5.5", "4 researchers" in a deep research), and how they stand ("5 working · 1 done", also "1 needs you", "1 stopped", "1 failed").
@@ -225,6 +225,8 @@ You can open a Hydor subagent and talk to it like any other session. Whatever it
   - Sending it a message, resuming, forking, handing it off or deleting it are refused: its program runs it inside the parent's session, so talk to the parent.
 
 A Hydor subagent that needs your approval or an answer waits for you like any session, and shows in the Inbox ([Inbox and notifications](/guide/inbox)).
+
+Open a waiting reason in the sidebar or work tray to see the session or job holding up a Hydor subagent. The lead can check the same state with `session_dependencies`.
 
 ### What Hydor subagents can and cannot do
 
@@ -559,6 +561,7 @@ Each new Hydor subagent gets a cap of its own: an equal share of what is left of
 - "Let up to 6 subagents work at once per session, and make swarms 8 agents."
 - "Start a subagent that can only use the connected Email account’s search tool for 15 minutes. Revoke its access when it finishes."
 - "Which of these subagents did Hydor start, and which did Claude Code?"
+- "Tell me what the research team is waiting on and whether anyone needs my approval."
 - "Get a second opinion on the last turn of my 'Billing refactor' session, and tell me what it found."
 - "Which models win in my arena? In the latest match, keep the Claude Code answer."
 - "Debate the answers of my latest arena match for two rounds, then merge them with the model rated highest."

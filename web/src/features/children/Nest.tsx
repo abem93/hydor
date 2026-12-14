@@ -1,7 +1,5 @@
-// Subagents in the sidebar: Hydor's (child sessions) and the ones Claude Code and Codex run themselves, under their
-// parent, folded by default, with a line on how many there are and what they are doing. Only those at work or waiting
-// for you show (and the one on screen): a finished one is in its turn's group in the session and in its work tray. Open while
-// one of them is on screen.
+// Subagents in the sidebar: Hydor’s under their lead, including finished ones, with the program’s own while working
+// or waiting. The group folds by default and stays open while one of its sessions is on screen.
 import { useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { swarmMode } from '@shared/swarm';
@@ -11,6 +9,7 @@ import { activityOf, isWorking } from '../../lib/activity';
 import { openSession } from '../../lib/nav';
 import { useSessions } from '../../lib/store';
 import { useProgramSubagentsOf } from './program';
+import { childState, isLiveState } from '../../lib/work';
 import { tr } from '../../i18n/runtime';
 
 /**
@@ -38,6 +37,7 @@ function membersLine(n: number, team: string | null | undefined): string {
 
 /** A subagent at work or waiting for you: the ones the sidebar shows. */
 function live(s: SessionSummary | undefined): boolean {
+  if (s?.workState && typeof s.extra?.parent === 'string') return isLiveState(childState(s));
   const act = activityOf(s);
   return isWorking(act) || act?.status === 'waiting';
 }
@@ -81,12 +81,11 @@ export function ChildNest({ parent, kids, activeKey, row }: { parent: string; ki
       list.push(known && (known.updatedAt ?? 0) >= (f.updatedAt ?? 0) ? known : f);
     }
     if (activeProgram && !list.some((k) => k.key === activeProgram.key)) list.push(activeProgram);
-    return list.filter((k) => live(k) || k.key === activeKey).sort(liveThenRecent);
+    return list.filter((k) => !k.subagentOf || live(k) || k.key === activeKey).sort(liveThenRecent);
   }, [kids, fetched, byKey, activeProgram, activeKey]);
-  const working = kids.filter((k) => isWorking(activityOf(k))).length + programsRunning;
-  const waiting = kids.filter((k) => activityOf(k)?.status === 'waiting').length;
-  // The one on screen, when it has finished: it stays while you look at it.
-  const total = working + waiting + (holdsActive && !live(active) ? 1 : 0);
+  const waiting = kids.filter((k) => childState(k) === 'needs').length;
+  const blocked = kids.filter((k) => childState(k) === 'blocked').length;
+  const total = kids.length + programsRunning + (activeProgram && !live(activeProgram) ? 1 : 0);
   if (!total) return null;
   const toggle = (e: MouseEvent) => {
     // On a phone a tap on a button in the list closes the drawer (it opened a session); this one stays.
@@ -108,6 +107,7 @@ export function ChildNest({ parent, kids, activeKey, row }: { parent: string; ki
         <span className="shrink-0">{membersLine(total, team)}</span>
         {/* Every one shown is at work or waits for you: only those that wait are said. */}
         {waiting > 0 && <span className="truncate text-warn">· {waiting === 1 ? tr('One needs you') : tr(`${waiting} need you`)}</span>}
+        {!waiting && blocked > 0 && <span className="truncate text-warn">· {tr(`${blocked} waiting on dependencies`)}</span>}
       </button>
       {open &&
         rows.map((c) => (

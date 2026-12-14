@@ -1103,7 +1103,7 @@ Les sessions interactives Claude Code et Codex sur cet ordinateur sont listées,
 
 Un agent peut confier des parties d’un travail à des sous-agents et en récupérer les résultats. Il en existe deux sortes, et l’app indique laquelle.
 
-![La carte des sous-agents sous un tour : trois sous-agents Hydor, deux au travail avec chacun un bouton Arrêter et un terminé](images/sessions-subagents.webp)
+![Trois sous-agents Hydor : un au travail, un en attente d’une dépendance et un terminé](images/sessions-subagents.webp)
 
 ### Les deux sortes
 
@@ -1117,10 +1117,10 @@ Un agent peut confier des parties d’un travail à des sous-agents et en récup
 
 ### Dans la barre latérale et dans la conversation
 
-Dans la barre latérale, les sous-agents sont repliés sous leur parent tant qu’ils travaillent ou qu’ils vous attendent, les sous-agents Hydor et ceux du programme ensemble, sur une seule ligne (« 3 sous-agents · 1 vous attend », « 2 sous-agents »).
+Dans la barre latérale, les sous-agents Hydor sont repliés sous leur session principale. Les sous-agents du programme qui travaillent ou qui ont besoin de vous figurent sur la même ligne.
 
 - Cliquez sur la ligne pour voir une ligne par sous-agent.
-- Un sous-agent terminé quitte la barre latérale, sauf si vous le consultez, et la ligne reste ouverte tant que vous en consultez un.
+- Les sous-agents Hydor restent dans la liste quand ils ont terminé. Un sous-agent du programme qui a terminé reste visible tant que vous le consultez. La ligne reste ouverte tant que vous consultez l’un d’eux.
 - Les membres d’un essaim apparaissent comme « membres de l’essaim », ceux d’une campagne comme « membres de la campagne ».
 
 Dans la conversation du parent, les sous-agents démarrés par un tour apparaissent ensemble dans une seule carte sous ce tour : les sous-agents Hydor dans une carte, ceux du programme (Claude Code ou Codex) dans une autre.
@@ -1191,20 +1191,22 @@ Un sous-agent Hydor est une session à part entière, mais il suit son responsab
 - Archiver le responsable archive aussi ses sessions de sous-agents, à toute profondeur, et le désarchiver rétablit celles qui avaient été archivées avec lui.
 - Le supprimer les supprime, y compris les sessions archivées, après une question qui indique combien il y en a.
 - Le déplacer vers un autre projet y déplace aussi ses sous-agents.
-- Un sous-agent terminé qui a quitté la barre latérale est tout de même archivé avec son responsable.
 
 Voir [Renommer, épingler, reporter, clore, archiver ou supprimer](#rename-pin-snooze-settle-archive-or-delete).
 
 ### Le panneau de travail
 
-Le panneau de travail au-dessus de la zone de message s’intitule **Sous-agents et tâches**. D’un coup d’œil, il compte ce qui a besoin de vous, ce qui tourne, les travaux en attente, les travaux en échec et les travaux terminés.
+Le panneau de travail au-dessus de la zone de message s’intitule **Sous-agents et tâches**. Il indique ce qui a besoin de vous, ce qui est en cours ou en attente, ce qui est inactif et ce qui a réussi ou échoué.
 
-- Dépliez-le pour voir d’abord les sous-agents qui ont besoin de vous, puis les sous-agents et tâches en cours, puis les travaux en cours et en file d’attente, puis les sous-agents et tâches en échec.
+- Dépliez-le pour voir les sous-agents qui ont besoin de vous ou qui attendent une dépendance avant les travaux en cours et terminés. Une session Hydor affiche **Inactif** si aucun résultat n’est enregistré et qu’elle n’attend rien. **Terminé** indique que le tour s’est achevé et qu’aucune dépendance ne reste en attente.
 - Touchez un sous-agent pour ouvrir sa session, ou une tâche ou un travail pour voir sa sortie.
+- Ouvrez un motif lié pour voir la session qui attend votre réponse, le travail encore en cours ou la session dont la réponse est attendue. Une dépendance manquante n’a aucun enregistrement disponible. Une dépendance obsolète n’a ni résultat exploitable ni moyen connu d’avancer, par exemple si une autre session termine son tour sans répondre. Un cycle ramène l’attente à une session qui attend déjà dans la chaîne.
 - Quand une ligne propose **Arrêter**, il arrête ce sous-agent ou cette tâche. Arrêter une tâche demande d’abord confirmation. Utilisez le menu d’un travail pour l’arrêter. **Tout arrêter** arrête le tour, les sous-agents et les tâches d’arrière-plan.
 - Les travaux terminés et arrêtés se replient sous un compteur tant que d’autres travaux sont présents. S’il ne reste que des travaux terminés, ouvrir le panneau affiche directement leurs lignes.
 - Une session ouverte dans VS Code ou dans un terminal liste ses tâches dans le panneau mais ne peut pas les arrêter.
 - Les membres d’un essaim ou d’une campagne s’affichent sur leur tableau de bord, pas ici.
+
+Les agents peuvent utiliser `session_dependencies` pour consulter l’état de leur équipe et signaler qu’ils attendent une session de leur équipe Hydor, un de leurs travaux ou une réponse à un message qu’ils ont envoyé à une autre session. Un nouveau tour efface ce signalement. Hydor continue de suivre les sous-agents, les travaux, les approbations et les messages.
 
 ### Combien tournent à la fois
 
@@ -1358,7 +1360,7 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 - « Quels messages attendent d’être envoyés plus tard dans cette session ? Annule celui de lundi. »
 - « Que signifie l’anneau qui tourne sur Arrêter ? »
 - « Arrête tout ce que cette session a démarré : ses sous-agents et ses tâches en arrière-plan. »
-- « Que compte le panneau de travail **Sous-agents et tâches** au-dessus de la zone de message, et comment ses lignes sont-elles ordonnées ? »
+- « Quel sous-agent a besoin de moi et lesquels attendent une autre session ou un travail ? »
 - « Parmi ces sous-agents, lesquels Hydor a-t-il démarrés, et lesquels Claude Code ? »
 - « Ouvre le sous-agent qui a écrit les tests. »
 - "Rejouez le travail de cette équipe et montrez-moi où deux agents ont accédé au même fichier."

@@ -1854,6 +1854,7 @@ signedOutTest('a stopped session waiting for a limit can be summarized without r
       row: proto.row.bind(t.m),
       summary: proto.summary.bind(t.m),
       rowToSummary: proto.rowToSummary.bind(t.m),
+      withDependencyStates: proto.withDependencyStates.bind(t.m),
       liveState: proto.liveState.bind(t.m),
       externalState: proto.externalState.bind(t.m),
       programCount: proto.programCount.bind(t.m),

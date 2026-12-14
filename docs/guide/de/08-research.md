@@ -201,7 +201,7 @@ Du kannst einen Hydor-Subagenten öffnen und wie jede andere Sitzung mit ihm spr
 
 ### Subagenten verfolgen
 
-![Die Karte eines Leads mit drei Hydor-Subagenten: zwei bei der Arbeit, jeweils mit ihrer Zeit und einer Schaltfläche „Stoppen“, und der fertige zu einer Zeile eingeklappt](images/research-subagents.webp)
+![Drei Hydor-Subagenten: einer arbeitet, einer wartet auf eine Abhängigkeit und einer ist fertig](images/research-subagents.webp)
 
 - **In der Unterhaltung der übergeordneten Sitzung**: Die Subagenten, die ein Durchgang gestartet hat, erscheinen zusammen als eine Karte unter diesem Durchgang, die Hydor-Subagenten in einer Karte und die des Programms selbst in einer anderen.
   - **Ihre oberste Zeile** sagt, wie viele es sind und von welcher Art, mit dem, was sie alle gemeinsam haben („3 Hydor-Subagenten · Claude Code · Sonnet 5.5“, „6 Claude-Code-Subagenten · Sonnet 5.5“, „4 Forscher“ bei einer Deep Research), und wie sie dastehen („5 arbeiten · 1 fertig“, auch „1 braucht dich“, „1 gestoppt“, „1 fehlgeschlagen“).
@@ -225,6 +225,8 @@ Du kannst einen Hydor-Subagenten öffnen und wie jede andere Sitzung mit ihm spr
   - Ihm eine Nachricht zu senden, ihn fortzusetzen, zu verzweigen, zu übergeben oder zu löschen wird abgelehnt: Sein Programm führt ihn innerhalb der Sitzung der übergeordneten Sitzung aus, also sprich mit der übergeordneten Sitzung.
 
 Ein Hydor-Subagent, der deine Genehmigung oder eine Antwort braucht, wartet wie jede Sitzung auf dich und erscheint im Posteingang ([Posteingang und Benachrichtigungen](/guide/inbox)).
+
+Öffne einen Wartegrund in der Seitenleiste oder im Arbeits-Tray, um zu sehen, welche Sitzung oder welcher Job einen Hydor-Subagenten aufhält. Der Lead kann denselben Stand mit `session_dependencies` abrufen.
 
 ### Was Hydor-Subagenten können und was nicht
 
@@ -559,6 +561,7 @@ Jeder neue Hydor-Subagent bekommt ein eigenes Limit: einen gleichen Anteil von d
 - „Lass pro Sitzung bis zu 6 Subagents gleichzeitig arbeiten und mach Schwärme 8 Agenten groß.“
 - „Starte einen Subagenten, der 15 Minuten lang nur die Suchfunktion des verbundenen E-Mail-Kontos nutzen darf. Entziehe ihm den Zugriff, sobald er fertig ist.“
 - „Welche dieser Subagents hat Hydor gestartet und welche Claude Code?“
+- „Worauf wartet das Rechercheteam, und braucht jemand meine Genehmigung?“
 - „Hol eine zweite Meinung zum letzten Zug meiner Sitzung ‚Billing-Refactoring‘ ein und sag mir, was dabei herauskam.“
 - „Welche Modelle gewinnen in meiner Arena? Behalte im letzten Vergleich die Antwort von Claude Code.“
 - „Lass die Antworten meines letzten Arena-Vergleichs zwei Runden lang debattieren und führe sie dann mit dem am höchsten bewerteten Modell zusammen.“

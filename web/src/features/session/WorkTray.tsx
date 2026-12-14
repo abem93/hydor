@@ -8,37 +8,40 @@ import { modelLabel, useCatalog } from '../../components/AgentPickers';
 import { cx } from '../../components/ui';
 import { openSession } from '../../lib/nav';
 import { useLive, useSessions, useTimeline } from '../../lib/store';
-import { childrenOf, needsLine, programSubs, workItems, workSummary, type WorkItem } from '../../lib/work';
+import { canStopChild, childrenOf, needsLine, programSubs, workItems, workSummary, type WorkItem } from '../../lib/work';
 import { stoppable } from '../children/ProgramCard';
 import { ChildIcon, ChildStatus, HYDOR_SUBAGENT_HINT, ProgramSubRow, stopEverything, TaskItem, WorkRow } from './WorkRow';
 import { agentName } from '../../components/AgentIcon';
 import { useTaskPanel } from './TaskLog';
+import { WaitReasons, waitLabel } from '../children/WaitReasons';
 import { useSessionJobRows } from '../jobs/SessionJobs';
 
 function ChildItem({ item }: { item: Extract<WorkItem, { type: 'child' }> }) {
   const s = item.s;
-  const live = item.state === 'running' || item.state === 'needs';
   // Its model by the name the model menu gives it ("Sonnet 5.5"), not its id.
   const cat = useCatalog(s.agent, s.acpAgent);
   const model = s.model ? modelLabel(cat, s.model) : undefined;
   const kind = [agentName(s.agent, s.acpName), model].filter(Boolean).join(' · ');
   return (
-    <WorkRow
-      icon={<ChildIcon s={s} agent={s.agent} />}
-      title={s.title}
-      kind={
-        <span className="truncate" title={HYDOR_SUBAGENT_HINT}>
-          <span className="sr-only">Hydor subagent</span>
-          <span translate="no">{kind}</span>
-        </span>
-      }
-      status={<ChildStatus s={s} state={item.state} />}
-      cost={s.stats?.costUsd}
-      onOpen={() => openSession(s.key)}
-      onStop={live ? () => void stopEverything(s.key) : undefined}
-      stopLabel="Stop this subagent"
-      compact
-    />
+    <div>
+      <WorkRow
+        icon={<ChildIcon s={s} agent={s.agent} />}
+        title={s.title}
+        kind={
+          <span className="truncate" title={HYDOR_SUBAGENT_HINT}>
+            <span className="sr-only">Hydor subagent</span>
+            <span translate="no">{kind}</span>
+          </span>
+        }
+        status={<ChildStatus s={s} state={item.state} />}
+        cost={s.stats?.costUsd}
+        onOpen={() => openSession(s.key)}
+        onStop={canStopChild(s, item.state) ? () => void stopEverything(s.key) : undefined}
+        stopLabel="Stop this subagent"
+        compact
+      />
+      <WaitReasons state={s.workState} personLink={false} className="px-3.5 pb-2 pl-10" />
+    </div>
   );
 }
 
@@ -74,11 +77,14 @@ export function WorkTray({ s }: { s: SessionSummary }) {
   const listId = useId();
   const finishedId = useId();
   const program = agentName(s.agent, s.acpName);
-  const runningCount = sum.active.length - sum.needs + jobs.running;
-  const going = runningCount + sum.needs + jobs.queued > 0;
+  const inTeam = kids.length > 0 || typeof s.extra?.parent === 'string' || !!s.helpers;
+  const waiting = s.workState?.kind === 'waiting-dependency' || (inTeam && s.workState?.kind === 'waiting-person') ? s.workState : undefined;
+  const quiet = inTeam && (s.workState?.kind === 'idle' || s.workState?.kind === 'done') ? s.workState.kind : undefined;
+  const runningCount = sum.active.length - sum.needs - sum.blocked + jobs.running;
+  const going = sum.active.length + jobs.running + jobs.queued > 0;
   const showFinishedToggle = sum.finished.length > 0 && (going || sum.failed.length > 0);
   const showFinished = !showFinishedToggle || finishedOpen;
-  if (!going && !sum.failed.length && !sum.finished.length) return null;
+  if (!waiting && !going && !sum.idle.length && !sum.failed.length && !sum.finished.length) return null;
   // Hydor subagents stop wherever the session is; its own tasks and subagents only while it runs here. Its jobs stop
   // from their own rows (and the Jobs page), not from Stop all.
   const canStopAll = sum.children > 0 || (here && sum.tasks > 0);
@@ -109,7 +115,11 @@ export function WorkTray({ s }: { s: SessionSummary }) {
           <span className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
             <span className="text-[13px] font-semibold text-fg">Subagents and tasks</span>
             <span className="flex min-w-0 flex-wrap gap-x-2.5 gap-y-0.5 text-[12px]">
+              {waiting && <span className="font-medium text-warn">{waitLabel(waiting)}</span>}
+              {quiet && <span className="text-fg-3">{quiet === 'idle' ? 'Idle' : 'Done'}</span>}
               {sum.needs > 0 && <span className="font-medium text-warn">{needsLine(sum.needs)}</span>}
+              {sum.blocked > 0 && <span className="font-medium text-warn">{`${sum.blocked} waiting on dependencies`}</span>}
+              {sum.idle.length > 0 && <span className="text-fg-3">{`${sum.idle.length} idle`}</span>}
               {runningCount > 0 && <span className="font-medium text-busy">{`${runningCount} running`}</span>}
               {jobs.queued > 0 && <span className="font-medium text-fg-2">{jobs.queued === 1 ? '1 job waiting' : `${jobs.queued} jobs waiting`}</span>}
               {sum.failed.length > 0 && <span className="font-medium text-err">{`${sum.failed.length} failed`}</span>}
@@ -129,7 +139,9 @@ export function WorkTray({ s }: { s: SessionSummary }) {
       </div>
       <div id={listId} hidden={!open} className="max-h-[min(290px,40dvh)] divide-y divide-line overflow-y-auto border-t border-line">
         {open && <>
+          {waiting && <WaitReasons state={waiting} className="flex px-3.5 py-2" />}
           {sum.active.map(row)}
+          {sum.idle.map(row)}
           {jobs.rows}
           {sum.failed.map(row)}
           {showFinishedToggle && (

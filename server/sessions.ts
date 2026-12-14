@@ -22,6 +22,9 @@ import { checkUserBudget, getSessionOwner, getUser as getHydorUser, recordUserSp
 import { spending } from './budget/spend.ts';
 import { config, paths } from './config.ts';
 import type { DB } from './db.ts';
+import { dependencyWaiters, endDependencyWait, withDependencyStates } from './children/dependencies.ts';
+import type { Ending } from '../shared/ending.ts';
+import type { JobEntry } from '../shared/jobs.ts';
 import { kvGet, kvSet } from './db.ts';
 import { answerHeld, heldCards } from './heldCards.ts';
 import { answersText, dropForm, recordStandingAnswer, standingForm, standingForms } from './openForms.ts';
@@ -626,7 +629,10 @@ export class SessionManager extends EventEmitter {
       this.flushSummaries();
       this.refreshSubCounts();
       const gone = removed.filter((k) => !activePart(this.db, k) && this.conversationKey(k) === k);
-      if (gone.length) this.emit('sessions', [], gone);
+      if (gone.length) {
+        for (const k of gone) this.queueSummary(k);
+        this.emit('sessions', [], gone);
+      }
     });
     setInterval(() => this.reapIdle(), 5 * 60_000).unref();
     // An account signed in again: the sessions its sign-out stopped go on. So do those its maker's account check
@@ -936,7 +942,7 @@ export class SessionManager extends EventEmitter {
     }
     // Live sessions float to the top with their current activity time.
     sessions.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
-    return { sessions, total: total + (sessions.length - rows.length) };
+    return { sessions: this.withDependencyStates(sessions, helpers), total: total + (sessions.length - rows.length) };
   }
 
   private row(key: string): Row | undefined {
@@ -970,7 +976,25 @@ export class SessionManager extends EventEmitter {
   summary(key: string): SessionSummary | null {
     const r = this.row(key);
     // A Claude Code subagent just started, which the index has not read yet: what its lead's agent says of it.
-    return r ? this.rowToSummary(r) : pendingSummary(leadsOf(this), key);
+    if (!r) return pendingSummary(leadsOf(this), key);
+    const children = this.runningHelpers();
+    return this.withDependencyStates([this.rowToSummary(r, children)], children)[0] ?? null;
+  }
+
+  private withDependencyStates(summaries: SessionSummary[], children: Map<string, Set<string>>): SessionSummary[] {
+    const ending = this.db.prepare('select ended from app_sessions where key = ?');
+    return withDependencyStates(summaries, {
+      db: this.db,
+      children,
+      read: (key) => {
+        const row = this.row(key);
+        return row ? this.rowToSummary(row, children) : null;
+      },
+      ending: (key) => (ending.get(key) as { ended: Ending | null } | undefined)?.ended ?? undefined,
+      jobs: this.activeDependencyJobs,
+      job: this.dependencyJob,
+      peers: this.peerLog,
+    });
   }
 
   /** The program subagents of a session, oldest first: those in the index, and those its running agent lists that are not there yet. */
@@ -1024,7 +1048,9 @@ export class SessionManager extends EventEmitter {
       const out: SessionSummary[] = [];
       const remove: string[] = [];
       const helpers = this.runningHelpers();
-      for (const k of this.pendingSummaries) {
+      const changed = dependencyWaiters(this.db, this.pendingSummaries, this.peerLog);
+      this.pendingSummaries.clear();
+      for (const k of changed) {
         // Subagent transcripts and Codex child threads come too: the app keeps those out of its lists itself (subagentOf).
         const r = this.row(k);
         if (r?.hidden && !r.parent_key && !r.created_by_app) {
@@ -1034,8 +1060,7 @@ export class SessionManager extends EventEmitter {
         const s = r ? this.rowToSummary(r, helpers) : pendingSummary(leadsOf(this), k);
         if (s) out.push(s);
       }
-      this.pendingSummaries.clear();
-      if (out.length || remove.length) this.emit('sessions', out, remove);
+      if (out.length || remove.length) this.emit('sessions', this.withDependencyStates(out, helpers), remove);
       // A subagent's turns are its lead's work: it has no notices of its own.
       this.watchStatus(out.filter((s) => !s.subagentOf));
     }, 250);
@@ -1838,6 +1863,8 @@ export class SessionManager extends EventEmitter {
     // The list shows the status and whether background tasks still run.
     let lastStatus = adapter.state.status;
     let lastTasks = 0;
+    let dependencyTurn = adapter.state.turnStartedAt;
+    endDependencyWait(this.db, key, dependencyTurn);
     let turnBegan = 0;
     let lastGoal = JSON.stringify(adapter.state.goal ?? null);
     // Its program's subagents (tasks of its own), by id: whether each ran at the last change.
@@ -1848,6 +1875,11 @@ export class SessionManager extends EventEmitter {
       emitLive();
       this.doingTouch?.(key);
       this.watchSubagents(l, subs);
+      if (adapter.state.turnStartedAt !== dependencyTurn && adapter.state.status === 'working') {
+        dependencyTurn = adapter.state.turnStartedAt;
+        endDependencyWait(this.db, key, dependencyTurn);
+        this.queueSummary(key);
+      }
       const now = Date.now();
       for (const [id, a] of adapter.approvals) if (!asked.has(id)) asked.set(id, { at: now, kind: a.kind });
       for (const [id, w] of asked)
@@ -5109,6 +5141,9 @@ export class SessionManager extends EventEmitter {
   scheduledLookup?: (key: string) => ScheduledMessage[] | undefined;
   /** Set by Jobs (server/jobs): how many jobs a session started wait or run beside its own background tasks (SessionSummary.jobs). */
   jobsAtWork?: (key: string) => number;
+  /** Jobs that still hold the session open, and lookup of one explicitly awaited Job owned by that session. */
+  activeDependencyJobs?: (key: string) => readonly Pick<JobEntry, 'id' | 'name' | 'state' | 'exitUnknown'>[];
+  dependencyJob?: (key: string, id: string) => Pick<JobEntry, 'id' | 'name' | 'state' | 'exitUnknown'> | undefined;
   /** The ids of a session's background tasks running now (as backgroundWork counts them): Jobs asks, to count a job its own task runs once. */
   runningTaskIds(key: string): Set<string> {
     const l = this.lives.get(key);
@@ -5857,6 +5892,7 @@ export class SessionManager extends EventEmitter {
     const tl = this.timelines.get(key);
     tl?.dispose();
     this.timelines.delete(key);
+    this.queueSummary(key);
     this.emit('sessions', [], [key]);
   }
 

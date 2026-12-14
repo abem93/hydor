@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { sessionState, type SessionStateEvidence } from './session-dependencies.ts';
+
+const dep = (id: string) => ({ kind: 'session' as const, id, condition: 'pending' as const });
+const graph = (...nodes: [string, SessionStateEvidence][]) => new Map(nodes);
+assert.deepEqual(sessionState('missing', graph()), undefined);
+assert.deepEqual(sessionState('a', graph(['a', { phase: 'idle' }])), { kind: 'idle' });
+assert.deepEqual(sessionState('a', graph(['a', { phase: 'done', dependencies: [dep('b')] }])), { kind: 'done' });
+assert.deepEqual(sessionState('a', graph(['a', { phase: 'waiting-person', dependencies: [dep('b')] }])), { kind: 'waiting-person' });
+assert.deepEqual(sessionState('a', graph(['a', { phase: 'idle', dependencies: [{ ...dep('b'), condition: 'done' }] }])), { kind: 'idle' });
+const d = { ...dep('b'), href: '/s/b' };
+assert.deepEqual(sessionState('a', graph(['a', { phase: 'idle', dependencies: [d] }])), { kind: 'waiting-dependency', dependencies: [d], issues: [] });
+const missing = { ...dep('b'), condition: 'missing' as const };
+const stale = { ...dep('c'), condition: 'stale' as const };
+assert.deepEqual(sessionState('a', graph(['a', { phase: 'idle', dependencies: [missing, stale] }])), { kind: 'waiting-dependency', dependencies: [missing, stale], issues: ['missing', 'stale'] });
+const cycle = graph(['a', { phase: 'idle', dependencies: [dep('b')] }], ['b', { phase: 'idle', dependencies: [dep('a')] }]);
+assert.deepEqual(sessionState('a', cycle), { kind: 'waiting-dependency', dependencies: [dep('b')], issues: ['cycle'] });
+const diamond = graph(['a', { phase: 'idle', dependencies: [dep('b'), dep('c')] }], ['b', { phase: 'idle', dependencies: [dep('d')] }], ['c', { phase: 'idle', dependencies: [dep('d')] }], ['d', { phase: 'idle' }]);
+assert.deepEqual(sessionState('a', diamond), { kind: 'waiting-dependency', dependencies: [dep('b'), dep('c')], issues: [] });
+console.log('session dependency states: passed');

@@ -195,3 +195,16 @@ test('an open group lists what needs you, then what runs in start order, then fa
 });
 
 console.log(`${passed}/${total} passed`);
+
+test('dependency waits stay near the top of the tray and idle entries never count as finished', () => {
+  const blocked = ses({ workState: { kind: 'waiting-dependency', dependencies: [], issues: ['cycle'] } });
+  const idle = ses({ workState: { kind: 'idle' } });
+  const done = ses({ workState: { kind: 'done' } });
+  const person = ses({ workState: { kind: 'waiting-person', person: { kind: 'approve' } } });
+  const work = workSummary(workItems([done, idle, blocked, person], []));
+  assert.deepEqual(work.active.map((x) => x.state), ['needs', 'blocked']);
+  assert.equal(work.blocked, 1);
+  assert.equal(work.children, 1);
+  assert.deepEqual(work.idle.map((x) => x.id), [idle.key]);
+  assert.deepEqual(work.finished.map((x) => x.id), [done.key]);
+});

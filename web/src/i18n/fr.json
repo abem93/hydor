@@ -34892,5 +34892,20 @@
   "webhook subject key queue order coalesce latest skip busy parallel delivery pull request automation": "webhook clé sujet file ordre dernier garder ignorer occupé parallèle livraison pull request automatisation",
   "Run webhook calls for different subjects in parallel and choose what happens when the same subject is busy": "Exécutez en parallèle les appels de webhook pour des sujets différents et choisissez quoi faire lorsqu’un même sujet est occupé",
   "Webhook deliveries · {0} pending": "Livraisons du webhook · {0} en attente",
-  "Its start was interrupted": "Le démarrage a été interrompu"
+  "Its start was interrupted": "Le démarrage a été interrompu",
+  "Waiting on dependencies": "En attente de dépendances",
+  "{0} waiting on dependencies": "{0} en attente de dépendances",
+  "{0} idle": "{0} inactifs",
+  "Dependency cycle": "Cycle de dépendances",
+  "Missing dependency": "Dépendance manquante",
+  "Stale dependency": "Dépendance obsolète",
+  "Failed dependency": "Dépendance en échec",
+  "Needs approval": "Nécessite une approbation",
+  "Needs an answer": "Attend une réponse",
+  "Needs plan approval": "Attend l’approbation du plan",
+  "Needs a form filled in": "Attend un formulaire rempli",
+  "Needs a spending decision": "Attend une décision sur les dépenses",
+  "Needs a memory decision": "Attend une décision concernant la mémoire",
+  "Needs the queue resumed": "Attend la reprise de la file d’attente",
+  "Needs you in the other app": "A besoin de vous dans l’autre application"
 }

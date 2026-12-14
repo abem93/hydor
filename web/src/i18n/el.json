@@ -36719,5 +36719,20 @@
   "webhook subject key queue order coalesce latest skip busy parallel delivery pull request automation": "webhook κλειδί θέματος ουρά σειρά τελευταία κλήση παράλειψη παράλληλη εκτέλεση παράδοση pull request αυτοματοποίηση",
   "Run webhook calls for different subjects in parallel and choose what happens when the same subject is busy": "Εκτελέστε παράλληλα κλήσεις webhook για διαφορετικά θέματα και επιλέξτε τι θα συμβαίνει όταν το ίδιο θέμα είναι απασχολημένο",
   "Webhook deliveries · {0} pending": "Παραδόσεις webhook · {0} σε αναμονή",
-  "Its start was interrupted": "Η εκκίνηση διακόπηκε"
+  "Its start was interrupted": "Η εκκίνηση διακόπηκε",
+  "Waiting on dependencies": "Αναμονή για εξαρτήσεις",
+  "{0} waiting on dependencies": "{0} σε αναμονή για εξαρτήσεις",
+  "{0} idle": "{0} ανενεργοί",
+  "Dependency cycle": "Κύκλος εξαρτήσεων",
+  "Missing dependency": "Λείπει εξάρτηση",
+  "Stale dependency": "Παρωχημένη εξάρτηση",
+  "Failed dependency": "Αποτυχημένη εξάρτηση",
+  "Needs approval": "Χρειάζεται έγκριση",
+  "Needs an answer": "Χρειάζεται απάντηση",
+  "Needs plan approval": "Χρειάζεται έγκριση σχεδίου",
+  "Needs a form filled in": "Χρειάζεται συμπλήρωση φόρμας",
+  "Needs a spending decision": "Χρειάζεται απόφαση για τις δαπάνες",
+  "Needs a memory decision": "Χρειάζεται απόφαση για τη μνήμη",
+  "Needs the queue resumed": "Χρειάζεται να συνεχίσετε την ουρά",
+  "Needs you in the other app": "Σας χρειάζεται στην άλλη εφαρμογή"
 }

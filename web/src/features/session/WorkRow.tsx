@@ -13,9 +13,10 @@ import { cx, IconButton } from '../../components/ui';
 import { isBusy, activityOf } from '../../lib/activity';
 import { ago } from '../../lib/format';
 import { stopSession } from '../../lib/store';
-import { taskKindLabel, taskKindOf, taskState, type ProgramSub, type WorkState } from '../../lib/work';
+import { childState, taskKindLabel, taskKindOf, taskState, type ProgramSub, type WorkState } from '../../lib/work';
 import { ActivityText, StatusDot } from '../sessions/SessionList';
 import { Elapsed } from './items';
+import { waitLabel } from '../children/WaitReasons';
 
 const KIND_ICON: Record<ReturnType<typeof taskKindOf>, LucideIcon> = { subagent: Bot, command: SquareTerminal, monitor: Activity, workflow: Workflow, task: SquareTerminal };
 
@@ -23,6 +24,8 @@ const KIND_ICON: Record<ReturnType<typeof taskKindOf>, LucideIcon> = { subagent:
 export const STATE_TONE: Record<WorkState, { text: string; dot: string }> = {
   needs: { text: 'text-warn', dot: 'bg-warn' },
   running: { text: 'text-busy', dot: 'bg-busy' },
+  blocked: { text: 'text-warn', dot: 'bg-warn' },
+  idle: { text: 'text-fg-3', dot: 'bg-fg-3' },
   done: { text: 'text-ok', dot: 'bg-ok' },
   stopped: { text: 'text-fg-3', dot: 'bg-fg-3' },
   failed: { text: 'text-err', dot: 'bg-err' },
@@ -65,10 +68,16 @@ export function ProgramStatus({ sub, className }: { sub: ProgramSub; className?:
 
 /** How a Hydor subagent stands: its activity while it works or waits, else "Done · 3 min ago", "Stopped" or "Failed". */
 export function ChildStatus({ s, state }: { s: SessionSummary; state: WorkState }) {
-  if (state === 'running' || state === 'needs') return <ActivityText s={s} className="min-w-0" />;
+  if (state === 'blocked' || state === 'needs') {
+    const label = s.workState && waitLabel(s.workState);
+    return label ? <span className="text-warn">{label}</span> : <ActivityText s={s} className="min-w-0" />;
+  }
+  if (state === 'running') return <ActivityText s={s} className="min-w-0" />;
+  if (state === 'idle') return <span className="text-fg-3">Idle</span>;
   if (state === 'failed') return <span className="truncate text-err">Failed</span>;
   if (state === 'stopped') return <span className="truncate text-fg-3">Stopped</span>;
-  const when = s.updatedAt ? ago(s.updatedAt) : '';
+  const finished = s.endedAt ?? s.updatedAt;
+  const when = finished ? ago(finished) : '';
   return <span className="truncate text-fg-3">{when ? `Done · ${when}` : 'Done'}</span>;
 }
 
@@ -78,7 +87,9 @@ export function ChildIcon({ s, agent, acpName }: { s?: SessionSummary; agent: Se
   return (
     <span className="relative block shrink-0">
       <AgentIcon agent={agent} name={s?.acpName ?? acpName} size={17} spinning={busy} />
-      {s && <StatusDot s={s} className="absolute -right-0.5 -bottom-0.5 ring-2 ring-panel" />}
+      {s?.workState && s.workState.kind !== 'working'
+        ? <StateDot state={childState(s)} className="absolute -right-0.5 -bottom-0.5 ring-2 ring-panel" />
+        : s && <StatusDot s={s} className="absolute -right-0.5 -bottom-0.5 ring-2 ring-panel" />}
     </span>
   );
 }

@@ -5,7 +5,7 @@
 // What they show is added once, to the demo: the subagents' lead (guideSubagents, shared with the Sessions topic's picture:
 // it is found by its title when it is there already), a swarm on a double charge (websiteSwarm), a second opinion on the
 // Invoices session, a match of three models and a cap on the Checkout session.
-import { Transcript, guideSubagents, websiteSwarm } from '../demo.mjs';
+import { Transcript, guideSubagents, guideSubagentsLive, websiteSwarm } from '../demo.mjs';
 import path from 'node:path';
 
 const MIN = 60_000;
@@ -16,10 +16,6 @@ export default ({ sleep, main, around, bottomOf, button, anyButton, last, chip, 
     if (!once.has(key)) once.set(key, work());
     return once.get(key);
   };
-  const running = (since, ctxTokens = 38_900) => ({
-    live: { status: 'working', startedAt: since, turnStartedAt: since, pendingApprovals: 0, model: 'opus', effort: 'high', mode: 'default', contextTokens: ctxTokens, contextWindow: 200_000 },
-    overlay: { items: [], patches: {}, approvals: [] },
-  });
   const enc = encodeURIComponent;
   const text = (t) => `js:[...document.querySelectorAll('body *')].filter((e) => e.textContent.trim().startsWith(${JSON.stringify(t)}) && ![...e.children].some((c) => c.textContent.trim().startsWith(${JSON.stringify(t)}))).pop()`;
   const card = (t) => `js:(${text(t).slice(3)})?.closest('.rounded-xl, .rounded-2xl')`;
@@ -27,18 +23,15 @@ export default ({ sleep, main, around, bottomOf, button, anyButton, last, chip, 
   /** The lead of three Hydor subagents (found when the Sessions topic made it already), its subagents and what the pages are told is running. */
   const lead = (ctx) =>
     doOnce('lead', async () => {
-      const all = async () => {
-        const r = await ctx.api('GET', '/api/sessions?limit=300');
-        return r.sessions ?? r;
-      };
-      const find = async () => (await all()).find((s) => s.title === 'Why are the product pages slow?');
-      let l = await find();
-      if (!l) l = await withDb(ctx, guideSubagents);
-      const kids = await withDb(ctx, ({ db }) => db.prepare("select key from app_sessions where json_extract(extra, '$.parent') = ? order by created_at").all(l.key).map((r) => r.key));
-      const live = { [l.key]: running(Date.now() - 8 * MIN) };
-      // The first two are at work, the third has finished.
-      kids.slice(0, 2).forEach((k) => (live[k] = running(Date.now() - 6.5 * MIN)));
-      return { key: l.key, kids, live };
+      const list = await ctx.api('GET', '/api/sessions?limit=300');
+      const lead = (list.sessions ?? list).find((s) => s.title === 'Why are the product pages slow?');
+      if (!lead) return withDb(ctx, guideSubagents);
+      const kids = await withDb(ctx, ({ db }) => db.prepare("select data from session_notes where key = ? and kind = 'child' order by at").all(lead.key)
+        .map(({ data }) => {
+          const { child, title } = JSON.parse(data);
+          return { key: child, title };
+        }));
+      return { key: lead.key, live: guideSubagentsLive(lead.key, kids) };
     });
 
   /** A swarm on a double charge, with its board (made for the website's picture of one). */

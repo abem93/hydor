@@ -36717,5 +36717,20 @@
   "webhook subject key queue order coalesce latest skip busy parallel delivery pull request automation": "Webhook 主题键 队列 顺序 最新 跳过 繁忙 并发 并行 投递 拉取请求 自动化",
   "Run webhook calls for different subjects in parallel and choose what happens when the same subject is busy": "并行运行不同主题的 Webhook 调用，并选择同一主题繁忙时的处理方式",
   "Webhook deliveries · {0} pending": "Webhook 投递 · {0} 个待处理",
-  "Its start was interrupted": "启动已中断"
+  "Its start was interrupted": "启动已中断",
+  "Waiting on dependencies": "正在等待依赖项",
+  "{0} waiting on dependencies": "{0} 个正在等待依赖项",
+  "{0} idle": "{0} 个空闲",
+  "Dependency cycle": "依赖循环",
+  "Missing dependency": "依赖项缺失",
+  "Stale dependency": "依赖项已失效",
+  "Failed dependency": "依赖项失败",
+  "Needs approval": "需要批准",
+  "Needs an answer": "需要回答",
+  "Needs plan approval": "需要批准计划",
+  "Needs a form filled in": "需要填写表单",
+  "Needs a spending decision": "需要决定是否继续支出",
+  "Needs a memory decision": "需要决定如何处理记忆",
+  "Needs the queue resumed": "需要恢复队列",
+  "Needs you in the other app": "需要你在另一款应用中处理"
 }
