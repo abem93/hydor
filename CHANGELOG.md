@@ -3,6 +3,14 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.156.0 · 15 December 2026
+
+Agents can see which Git branches your other sessions are using, and you can keep typing while an agent starts.
+
+- In a Git project, a new session sees branches and tasks from your other sessions in the same repository, including linked worktrees. This covers sessions working now or active in the last three hours, even when the tasks sound unrelated. Your agent can check again and coordinate before editing.
+- Start a session or switch agents and your message appears right away. You can draft a follow-up while you wait. If the request fails, the message returns to the box alongside anything you typed since.
+- Looking up the service catalog no longer opens the web app builder in an unrelated conversation.
+
 ## 0.155.0 · 14 December 2026
 
 See what your agents are waiting for and replay how they worked together.
