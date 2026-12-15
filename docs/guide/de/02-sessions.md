@@ -26,6 +26,8 @@ Kurz nach dem Start bekommt die Sitzung ihren Titel: ein paar Worte dazu, worum 
 - **Vertrauliche Sitzungen**: Eine [vertrauliche Sitzung](#keep-a-session-confidential) wird nur aus ihren ersten Wörtern oder von einem Hilfsmodell auf diesem Computer benannt, und nie ein zweites Mal.
 - **In der Seitenleiste** steht die Sitzung ab dem Moment, in dem du sie sendest, ganz oben unter **Aktiv** (**Wird gestartet**).
 
+Während die Sitzung startet, kannst du eine weitere Nachricht schreiben und sie senden, sobald du bereit bist.
+
 Die Reihe unter dem Nachrichtenfeld enthält **Ausführungsumgebung**, **Modell**, **Ordner** (oder **Projekt**), **Agent** und am Ende **Optionen**. Auf dem Smartphone öffnet sich jede davon als Sheet vom unteren Bildschirmrand.
 
 ### Den Agenten und sein Modell wählen
@@ -960,7 +962,7 @@ Dateien zurücksetzen:
 
 1. Öffne unter dem Nachrichtenfeld **Optionen** → **Modell**, wähle den Tab eines anderen Programms (oder suche in allen) und wähle ein Modell – oder öffne das Menü der Sitzung (⋯) → **Fortsetzen in** und wähle **Claude Code**, **Codex**, **Custom**, **Antigravity CLI**, **Grok Build** oder einen anderen hinzugefügten Agenten.
 2. Ein Hinweis über dem Nachrichtenfeld sagt, dass deine nächste Nachricht dorthin geht; die Auswahl von Modell, Aufwand und Berechtigungen gilt nun für den neuen Agenten. Drücke × („Hier bleiben“) oder wähle eines der eigenen Modelle dieser Sitzung, um abzubrechen.
-3. Schreibe eine Nachricht oder sende einfach, um fortzufahren.
+3. Schreibe eine Nachricht oder sende einfach, um fortzufahren. Wenn du eine Anfrage sendest, erscheint sie sofort in derselben Unterhaltung. Schlägt der Wechsel fehl, kommt dein Entwurf ins Nachrichtenfeld zurück.
 
 - Der Agent startet mit dem Modus, der vor dem Senden unter **Optionen → Berechtigungen** angezeigt wird, einschließlich des angezeigten Standards des neuen Programms, wenn du keinen Modus gewählt hast. Eine ausdrückliche Auswahl hat Vorrang; Codex behält zum Beispiel **Voller Zugriff**, wenn die Option das anzeigt.
 - Die Unterhaltung bleibt in derselben Sitzung und unter derselben URL, der frühere Chat bleibt sichtbar. Ordner, Projekt, Worktree, Dateien, gespeicherte Seiten und andere Artefakte bleiben bei ihr.
@@ -1270,6 +1272,8 @@ Wenn eine Sitzung startet und bei jeder weiteren Nachricht, informiert Hydor ihr
 
 Nur die wenigen, die am höchsten eingestuft sind, werden gemeldet, höchstens fünf. Zu jeder gehört, was sie gerade tut, ihr Planschritt, ihre Jobs und ihre nicht committeten Dateien, und dem Agenten wird geraten, sich mit `message_session` abzustimmen und die Änderungen der anderen Sitzung in Ruhe zu lassen. Eine spätere Nachricht erwähnt nur, was neu ist. Eine Sitzung in einem anderen Projekt zählt nur, wenn ihre Aufgabe der dieser Sitzung sehr ähnlich ist (doppelte Arbeit).
 
+Beim Start einer Sitzung in einem Git-Projekt erhält der Agent zusätzlich zur Rangliste eine kurze Liste deiner anderen Sitzungen im selben Repository, die dafür infrage kommen, auch in anderen Worktrees. Pro Sitzung zeigt sie den ausgecheckten Branch, die Sitzungskennung und die Aufgabe. Sitzungen, die gerade arbeiten oder in den letzten 3 Stunden aktiv waren (der Standardzeitraum), können auch bei unterschiedlichen Aufgaben erscheinen. Der Agent kann sich mit `message_session` abstimmen und die Branches bei Bedarf mit `sessions_at_work` und `branches: true` abfragen.
+
 - **Jederzeit abrufbar**: Agenten haben außerdem ein Tool `sessions_at_work`, das auf Anfrage dieselbe Rangliste liefert. Es nimmt ein paar Suchwörter, alle Projekte statt nur dieses, wie viele Stunden zurückgeschaut werden soll (1 bis 48, standardmäßig 3), wie viele Sitzungen angezeigt werden sollen (standardmäßig 10, höchstens 25) oder eine einzelne Sitzung im Detail: ihren Plan, ihre Anfragen und die Dateien, die sie in den letzten 24 Stunden geändert hat.
 - **Eine Warnung vor einer Kollision**: Wenn ein Agent eine Datei ändert, die eine andere arbeitende Sitzung geändert und nicht committet hat, wird er gewarnt. Claude Code hört es direkt vor der Änderung, Custom mit der Antwort auf die Änderung, und Codex und andere Agenten mit ihrem nächsten Schritt, der Hydor aufruft, oder mit der nächsten Nachricht. Jede Datei und jede andere Sitzung wird nur einmal gemeldet, und die Änderung wird nie blockiert.
 - **Wer ausgelassen wird**: Von einer [vertraulichen Sitzung](#keep-a-session-confidential) erfährt nie jemand, und ebenso wenig von Sitzungen anderer Personen. Die eigenen Hydor-Subagenten einer Sitzung und ihr Leiter werden ausgelassen (ihre Subagenten deckt das Arbeits-Tray **Subagenten und Aufgaben** und `child_sessions` ab), aber andere Subagenten desselben Leiters sind enthalten, da sie einen Checkout teilen.
@@ -1371,6 +1375,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - „Ich habe meine Frage mit & an die Datensitzung geschickt: Was hat sie geantwortet?“
 - „Arbeitet gerade eine andere Sitzung in diesem Repo, und ändert eine davon Dateien, die ich gleich bearbeiten will?“
 - „Welche meiner Sitzungen der letzten 24 Stunden hat die Dateien in `server/` angefasst? Zeig mir die, die dieser Aufgabe am meisten ähnelt.“
+- „Welche Branches nutzen meine laufenden oder zuletzt aktiven Sitzungen in diesem Repository, auch in anderen Worktrees? Zeig mir die Kennung und Aufgabe jeder Sitzung.“
 - „Erkläre, wie eine Wärmepumpe funktioniert, mit einem Diagramm des Kreislaufs und einem Bild von einer."
 - „Vergleiche die drei E-Reader in einer Tabelle und such mir einen aus."
 - „Behalte unsere Unterhaltung über E-Bikes als Dokument in meinem Projekt Abschlussarbeit."

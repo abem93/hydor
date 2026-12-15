@@ -31,7 +31,7 @@ import { queryTable, scale, scoreAt } from '../memory/vectors.ts';
 import { getPlan } from '../plan/store.ts';
 import { getSessionOwner } from '../users/store.ts';
 import { awareHookRunOf } from './hook-auth.ts';
-import { ago, briefing, isBusy, lineOf, rank, RANK, update, type Facts, type Place, type Ranked } from './rank.ts';
+import { ago, branchLabels, briefing, isBusy, lineOf, rank, RANK, stateOf, update, type Facts, type Place, type Ranked } from './rank.ts';
 
 const isCustom = (s: { agent?: string; acpAgent?: string } | null | undefined) => s?.agent === 'acp' && s.acpAgent === CONSOLE_ID;
 const programOf = (s: SessionSummary) => (isCustom(s) ? 'Custom' : (s.acpName ?? (s.agent === 'claude' ? 'Claude Code' : s.agent === 'codex' ? 'Codex' : s.agent)));
@@ -178,8 +178,73 @@ function eligible(db: DB, me: string, s: SessionSummary, family: { lead?: string
 
 const atWork = (s: SessionSummary, now: number, recentMs: number) => isBusy(statusOf(s)) || !!s.jobs || !!s.work?.running || (s.updatedAt ?? 0) >= now - recentMs;
 
+type Branches = { branch: string; lastReportedBranch?: string };
+type BranchSession = Pick<Facts, 'key' | 'title' | 'status' | 'updatedAt' | 'doing' | 'jobs'> & Branches;
+
+function activity(s: SessionSummary, now: number) {
+  return {
+    key: s.key,
+    title: s.title?.trim() || 'Untitled session',
+    status: statusOf(s),
+    updatedAt: s.updatedAt ?? 0,
+    doing: doingOf(s),
+    jobs: jobsOf(s, now),
+  };
+}
+
+/** Resolve symlink aliases when comparing session paths with Git's worktree paths. */
+function realPath(dir: string): string | null {
+  try { return fs.realpathSync.native(dir); } catch { return null; }
+}
+
+/** One worktree list for the repository, plus one local-ref lookup when a session reported a different branch. */
+async function branchesFor(top: string | null, sessions: SessionSummary[]): Promise<{ byKey: Map<string, Branches>; reportsKnown: boolean } | null> {
+  const byKey = new Map<string, Branches>();
+  if (!top) return { byKey, reportsKnown: true };
+  const trees = await git(top, ['worktree', 'list', '--porcelain', '-z'], 1500).catch(() => null);
+  if (!trees?.ok) return null;
+  const byCheckout = new Map<string, string>();
+  for (const record of trees.out.split('\0\0')) {
+    const fields = record.split('\0');
+    if (!fields[0].startsWith('worktree ') || fields.some((f) => f === 'detached' || f === 'prunable' || f.startsWith('prunable '))) continue;
+    const ref = fields.find((f) => f.startsWith('branch refs/heads/'));
+    const dir = ref && realPath(fields[0].slice('worktree '.length));
+    if (dir && ref) byCheckout.set(dir, ref.slice('branch refs/heads/'.length));
+  }
+
+  const reported = new Map<string, string>();
+  const checkouts = new Map<string, string | null>();
+  for (const s of sessions) {
+    // A managed worktree can be more up to date than the CWD in the transcript. Its path names the checkout root.
+    const metadataPath = s.worktree?.path;
+    const dir = metadataPath || s.cwd;
+    if (!dir) continue;
+    if (!checkouts.has(dir)) {
+      const checkout = checkoutOf(dir);
+      checkouts.set(dir, checkout ? realPath(checkout) : null);
+    }
+    const canonical = checkouts.get(dir);
+    if (metadataPath && canonical !== realPath(metadataPath)) continue;
+    const branch = canonical && byCheckout.get(canonical);
+    if (!branch) continue;
+    byKey.set(s.key, { branch });
+    if (s.gitBranch && s.gitBranch !== branch) reported.set(s.key, s.gitBranch);
+  }
+  if (!reported.size) return { byKey, reportsKnown: true };
+
+  const refs = await git(top, ['for-each-ref', '--format=%(refname:strip=2)', 'refs/heads'], 1000).catch(() => null);
+  if (refs?.ok) {
+    const local = new Set(refs.out.split('\n'));
+    for (const [key, branch] of reported) if (local.has(branch)) byKey.get(key)!.lastReportedBranch = branch;
+  }
+  return { byKey, reportsKnown: !!refs?.ok };
+}
+
 export interface Gathered {
   told: Ranked[];
+  branches: BranchSession[];
+  branchesKnown: boolean;
+  reportedBranchesKnown: boolean;
   /** How many sessions were at work or active lately, in every project. */
   counted: number;
 }
@@ -191,7 +256,7 @@ export interface Gathered {
 export async function gather(
   d: Pick<Deps, 'db' | 'sessions'>,
   me: { key: string; cwd: string; query?: string },
-  o: { k?: number; min?: number; recentMs?: number; vectorWaitMs?: number; all?: boolean } = {},
+  o: { k?: number; min?: number; recentMs?: number; vectorWaitMs?: number; all?: boolean; branchesOnly?: boolean } = {},
 ): Promise<Gathered> {
   const { db } = d;
   const now = Date.now();
@@ -202,10 +267,25 @@ export async function gather(
   const list = d.sessions
     .list({ limit: NEWEST })
     .sessions.filter((s) => atWork(s, now, recentMs) && eligible(db, me.key, s, family));
-  if (!list.length) return { told: [], counted: 0 };
+  if (!list.length) return { told: [], branches: [], branchesKnown: true, reportedBranchesKnown: true, counted: 0 };
   // Where each works.
-  const { list: projects } = targetsFor(db, me.key, me.cwd);
-  const mine = { cwd: me.cwd, project: projectOfSession(db, projects, me.key, me.cwd)?.id ?? null };
+  const { list: projects, space } = targetsFor(db, me.key, me.cwd);
+  const project = projectOfSession(db, projects, me.key, me.cwd);
+  const mine = { cwd: me.cwd, project: project?.id ?? null };
+  const myTop = checkoutOf(me.cwd);
+  const folder = project?.space.folder ?? space?.folder;
+  // Start Git while the similarity and uncommitted-file checks run.
+  const branchLookup = branchesFor((folder && checkoutOf(folder)) || myTop, list);
+  if (o.branchesOnly) {
+    // An explicit branch lookup needs no task embeddings, file history, plans or dirty working trees.
+    const lookedUp = await branchLookup;
+    const branches: BranchSession[] = [];
+    for (const s of list) {
+      const b = lookedUp?.byKey.get(s.key);
+      if (b) branches.push({ ...activity(s, now), ...b });
+    }
+    return { told: [], branches, branchesKnown: !!lookedUp, reportedBranchesKnown: !!lookedUp?.reportsKnown, counted: list.length };
+  }
   const places = new Map(list.map((s) => [s.key, placeOf(mine, { cwd: s.cwd, project: projectOfSession(db, projects, s.key, s.cwd)?.id ?? null })]));
   // What this one is about, and how alike each is: by meaning (the vectors the search box keeps for sessions), and by words.
   const self = d.sessions.summary(me.key);
@@ -226,7 +306,6 @@ export async function gather(
   // The files each changed lately, and which of them are not committed, for those in this checkout (or every one's own, with `all`).
   const files = filesChanged(db, [me.key, ...list.map((s) => s.key)], now - FILES_MS);
   const myFiles = new Set(files.get(me.key) ?? []);
-  const myTop = checkoutOf(me.cwd);
   const tops = new Map<string, Promise<Set<string> | null>>();
   const dirtyOf = async (s: SessionSummary): Promise<string[]> => {
     const changed = files.get(s.key);
@@ -245,15 +324,10 @@ export async function gather(
     list.map(async (s): Promise<Facts> => {
       const dirty = await dirtyOf(s);
       return {
-        key: s.key,
-        title: s.title?.trim() || 'Untitled session',
+        ...activity(s, now),
         program: programOf(s),
         cwd: s.cwd,
-        status: statusOf(s),
-        updatedAt: s.updatedAt ?? 0,
-        doing: doingOf(s),
         step: stepOf(db, s),
-        jobs: jobsOf(s, now),
         place: places.get(s.key) ?? 'other',
         relation: leadKids.has(s.key) ? 'sibling' : undefined,
         dirty: dirty.map(shown),
@@ -263,13 +337,56 @@ export async function gather(
       };
     }),
   );
-  return { told: rank(facts, now, { k: o.k, min: o.min, anyPlace: o.all }), counted: list.length };
+  const lookedUp = await branchLookup;
+  const branches: BranchSession[] = [];
+  for (const f of facts) {
+    const b = lookedUp?.byKey.get(f.key);
+    if (b) branches.push(Object.assign(f, b));
+  }
+  return {
+    told: rank(facts, now, { k: o.k, min: o.min, anyPlace: o.all }),
+    branches,
+    branchesKnown: !!lookedUp,
+    reportedBranchesKnown: !!lookedUp?.reportsKnown,
+    counted: list.length,
+  };
 }
 
 // ---- what each session was told ----------------------------------------------------------------------------------------
 
 /** What each session heard of others: the sessions, with the clashing files told of each. */
 const heard = new Map<string, Map<string, Set<string>>>();
+const heardBranches = new Map<string, Map<string, Branches>>();
+const BRANCH_HEADING = 'Branches in this repository (sessions can share a checkout):';
+const BRANCH_ADVICE = 'Coordinate related work via message_session.';
+const BRIEFING_BRANCH_LIMIT = 12;
+
+function branchLines(list: BranchSession[], now: number): string[] {
+  return list.map((f) => {
+    const title = f.title.replace(/\s+/g, ' ').slice(0, 80);
+    const activity = [stateOf(f, now), f.jobs].filter(Boolean).join(', ').replace(/\s+/g, ' ').slice(0, 100);
+    return `- ${branchLabels(f).join(' · ')} · ${f.key} · “${title}” · ${activity}`;
+  });
+}
+
+/** New checkout branches or new verified reports since the last briefing. Transient Git failures preserve history. */
+function branchNewsFor(key: string, g: Gathered): BranchSession[] {
+  if (!g.branchesKnown) return [];
+  const previous = heardBranches.get(key);
+  const next = new Map<string, Branches>();
+  const fresh = g.branches.filter((f) => {
+    const was = previous?.get(f.key);
+    next.set(f.key, { branch: f.branch, lastReportedBranch: g.reportedBranchesKnown ? f.lastReportedBranch : was?.lastReportedBranch });
+    return f.branch !== was?.branch || (!!f.lastReportedBranch && f.lastReportedBranch !== was?.lastReportedBranch);
+  });
+  if (next.size) {
+    heardBranches.set(key, next);
+    if (heardBranches.size > 2000) heardBranches.delete(heardBranches.keys().next().value!);
+  } else {
+    heardBranches.delete(key);
+  }
+  return fresh;
+}
 
 /** Of the sessions found, those `key` has not heard of, or with clashing files it has not heard of; marks them heard. */
 export function newsFor(key: string, found: Ranked[]): Ranked[] {
@@ -291,7 +408,10 @@ export function newsFor(key: string, found: Ranked[]): Ranked[] {
   return out;
 }
 
-export const forgetHeard = (key: string) => heard.delete(key);
+export function forgetHeard(key: string) {
+  heard.delete(key);
+  heardBranches.delete(key);
+}
 
 /** The note for a message of `key`'s: the briefing the first time, then only what is new. Never throws; '' for nothing. */
 async function noteFor(d: Pick<Deps, 'db' | 'sessions'>, key: string, text: string): Promise<string> {
@@ -305,8 +425,22 @@ async function noteFor(d: Pick<Deps, 'db' | 'sessions'>, key: string, text: stri
     const g = await withTimeout(gather(d, { key, cwd: s.cwd, query: asked }), 5000);
     if (!g) return '';
     const news = newsFor(key, g.told);
-    if (!news.length) return '';
-    return first ? briefing(news, g.counted, Date.now()) : update(news, Date.now());
+    const fresh = branchNewsFor(key, g);
+    const now = Date.now();
+    const main = first ? briefing(news, g.counted, now) : update(news, now);
+    // A busy shared checkout shouldn't crowd every other branch out of the first message.
+    const seen = new Set<string>();
+    const firstOnBranch: BranchSession[] = [];
+    const shared: BranchSession[] = [];
+    for (const f of fresh.sort((a, b) => Number(isBusy(b.status) || !!b.jobs) - Number(isBusy(a.status) || !!a.jobs) || b.updatedAt - a.updatedAt)) {
+      (seen.has(f.branch) ? shared : firstOnBranch).push(f);
+      seen.add(f.branch);
+    }
+    const shown = [...firstOnBranch, ...shared].slice(0, BRIEFING_BRANCH_LIMIT);
+    const branchNote = shown.length ? [BRANCH_HEADING, ...branchLines(shown, now)] : [];
+    if (fresh.length > shown.length) branchNote.push(`${fresh.length - shown.length} more; use sessions_at_work with branches: true.`);
+    if (shown.length && !main) branchNote.push(BRANCH_ADVICE);
+    return [main, branchNote.join('\n')].filter(Boolean).join('\n\n');
   } catch (e) {
     console.warn(`[aware] ${key}: ${(e as Error).message}`);
     return '';
@@ -423,12 +557,13 @@ export const SESSIONS_AT_WORK: RunTool = {
   name: 'sessions_at_work',
   annotations: { readOnlyHint: true },
   description:
-    'The user’s other sessions at work now or lately that bear most on yours, so you do not clash with them or redo their work: for each, what it is doing, its plan step, its jobs, and the files it changed and has not committed (those you changed too first). Ranked by where it works (the same checkout first), what may clash, whether it is at work now, and how alike its task is to yours or to `query`. Use it before you commit, restart a service, change shared files or start a big piece of work. With key, one session in detail: its plan, its requests and the files it changed. Confidential sessions are never shown.',
+    'The user’s other sessions at work now or lately that bear most on yours, so you do not clash with them or redo their work: for each, what it is doing, its plan step, its jobs, the files it changed and has not committed (those you changed too first), and its branch in this repository when known. Ranked by where it works (the same checkout first), what may clash, whether it is at work now, and how alike its task is to yours or to `query`. Use branches: true to list all eligible sessions with a checked-out branch in the project’s repository (or the working folder’s repository), including any different last-reported branch still present locally. Use it before you commit, restart a service, change shared files or start a big piece of work. With key, one session in detail: its plan, its requests and the files it changed. Confidential sessions are never shown.',
   inputSchema: {
     type: 'object',
     properties: {
       query: { type: 'string', description: 'What to look for: a task or a topic (default: this session’s own task).' },
       all: { type: 'boolean', description: 'Every project at its own worth (default: this checkout and project first; another project’s only for a task alike enough).' },
+      branches: { type: 'boolean', description: 'List all eligible sessions on branches in this repository, beyond the briefing cap. Includes distinct last-reported branches that still exist locally.' },
       hours: { type: 'number', description: 'How far back an idle session still counts (default 3, at most 48). Busy ones and those with jobs always count.' },
       limit: { type: 'number', description: 'How many (default 10, at most 25).' },
       key: { type: 'string', description: 'One session in detail, by its key.' },
@@ -439,10 +574,14 @@ export const SESSIONS_AT_WORK: RunTool = {
     if (typeof a.key === 'string' && a.key.trim()) return detailOf(d, ctx, a.key.trim());
     const hours = Math.min(Math.max(Number(a.hours) || 3, 0.1), 48);
     const limit = Math.min(Math.max(Number(a.limit) || 10, 1), 25);
-    const g = await gather(d, { key: ctx.key, cwd: ctx.cwd, query: typeof a.query === 'string' ? a.query : undefined }, { k: limit, min: 1.5, recentMs: hours * 3600_000, all: a.all === true, vectorWaitMs: 3000 });
-    if (!g.told.length) return g.counted ? `None of the ${g.counted} sessions at work or active in the last ${hours} h bears on yours.` : `No other session of the user’s is at work or was active in the last ${hours} h.`;
+    const g = await gather(d, { key: ctx.key, cwd: ctx.cwd, query: typeof a.query === 'string' ? a.query : undefined }, { k: limit, min: 1.5, recentMs: hours * 3600_000, all: a.all === true, branchesOnly: a.branches === true, vectorWaitMs: 3000 });
     const now = Date.now();
-    return [`${g.told.length} of ${g.counted} sessions at work or active in the last ${hours} h, the most relevant first:`, ...g.told.map((r) => lineOf(r, now)), 'key gives one in detail; message_session writes to one.'].join('\n');
+    if (a.branches === true) {
+      if (!g.branchesKnown) return 'Git could not verify the worktrees in this repository.';
+      return g.branches.length ? [BRANCH_HEADING, ...branchLines(g.branches, now), BRANCH_ADVICE].join('\n') : 'No eligible sessions with a verified checkout branch in this repository.';
+    }
+    if (!g.told.length) return g.counted ? `None of the ${g.counted} sessions at work or active in the last ${hours} h bears on yours.` : `No other session of the user’s is at work or was active in the last ${hours} h.`;
+    return [`${g.told.length} of ${g.counted} sessions at work or active in the last ${hours} h, the most relevant first:`, ...g.told.map((r) => lineOf(r, now, true)), 'key gives one in detail; message_session writes to one.'].join('\n');
   },
 };
 
@@ -495,6 +634,8 @@ export const aware: Feature = {
     if (s.agent === 'claude' && !confidentialKey(d.db, s.key)) return { env: { HYDOR_AWARE_HOOKS: '1' } };
     return undefined;
   },
+  // Custom builds context on every turn. Only an actual spawn should reset the briefing.
+  context: () => null,
   aboutMessage(text, key, d) {
     if (isCustom(d.sessions.summary(key))) return null;
     return noteFor(d, key, text);
@@ -512,7 +653,7 @@ export const aware: Feature = {
   },
   event(e, _d) {
     if (e.t === 'sessions' && e.remove?.length) for (const k of e.remove) {
-      heard.delete(k);
+      forgetHeard(k);
       pending.delete(k);
     }
   },

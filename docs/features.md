@@ -21,7 +21,7 @@ How the start page and the folder menu work, what the app remembers for each pla
   - A place you have not used opens with the defaults (the project's own agent, else General).
   - What you write in a message box, with the files you attach, waits there while you look at other pages.
 - **Start opens the session's page at once**, with your message and the agent at work on it (Working). It becomes the session as soon as the agent is up, with no loading in between. Pages, tabs, menus and dialogs open at once, with no fade.
-  - If it can't start, the page says why and your message goes back in the start page's box.
+  - You can draft a follow-up while it starts and send it when ready. If it can't start, the page says why and your message goes back in the start page's box.
   - If the connection drops before the app answers (a phone gone to sleep, a change of network), the page says Reconnecting… and asks the app what came of the start once it can. The session opens if it started, and one press of Start never makes two sessions.
   - After a minute out of reach, the page says so, with Try again.
 - **Build the project's memory first.** A session started in a project whose wiki memory is empty (but that has conversations, commits, documents, notes or a README to build one from) asks, in a card under your message, whether to build the memory.
@@ -223,6 +223,7 @@ Switching programs mid-session, which programs are offered, and how each added a
 
 - **Switch models, programs or assistants mid-session.** The model menu has tabs and cross-program search to switch from the current session's models to another program's (Claude Code, Codex, Antigravity CLI, Grok Build, Custom, or any other added ACP agent; Claude Code and Codex only when you are signed in to them).
   - The next message switches in the same session and URL, keeping the visible conversation, workspace, project and artifacts.
+  - Your request appears immediately in that conversation when you send it. If the switch fails, your draft returns to the message box.
   - The new agent gets the previous agent's native compaction when available, otherwise recent context, and a pointer to the full transcript.
   - Continue in in the session menu does the same; a fork remains a separate session.
   - The agent uses the mode shown under **Options → Permissions**, whether you picked it or the new program supplied its default. Another assistant applies from your next message, the conversation carrying on.
@@ -381,6 +382,7 @@ An agent hands parts of its work to others, and steps up when a reply fails a ch
   - A scheduled run that fails goes again a tier up, unless the agent turns it off.
 - **Sessions that know about each other**: with a session's first message, and with later ones for what's new, its agent hears of the few (five at most) of your other sessions that bear on its work, never all of them: ranked by where they work (the same checkout, the same repository in another worktree, the same project), files they changed and haven't committed (above all ones this session changed too), being at work or having jobs going, and how alike their task is (by meaning and by words).
   - Each comes with what it is doing, its plan step, its jobs and its uncommitted files, and the advice to coordinate with `message_session`; a session in another project counts only for a very alike task.
+  - At session start in a Git project, the agent gets a separate, short list showing the checked-out branch, key and task of your other eligible sessions in the same repository, including worktrees. Sessions at work now or active in the last 3 hours by default can appear even if their tasks are unrelated. The agent can coordinate with `message_session` and look up branches on demand with `sessions_at_work` and `branches: true`.
   - Agents also get `sessions_at_work` for the same ranking on demand (a query, every project, hours 1 to 48, a limit up to 25, or one session in detail).
   - An agent that changes a file another session at work changed and hasn't committed gets a warning once per file and session (Claude Code just before the edit, Custom with the edit's answer, Codex and other agents with their next step that calls Hydor); it never blocks the edit.
   - Confidential sessions and other people's sessions are never told of; there is no setting.

@@ -6,7 +6,7 @@
 // own APIs, so a script test runs it as it is (outgoing-test.ts).
 import { create } from 'zustand';
 import { splitAlsoSent } from '@shared/mentions';
-import type { QueuedMessage, TimelineItem, UserItem } from '@shared/types';
+import type { Agent, QueuedMessage, TimelineItem, UserItem } from '@shared/types';
 
 /** A sent message lists its other files (not pictures) at its end; split them off for display. */
 export function splitAttachedFiles(text: string): { text: string; files: string[] } {
@@ -26,6 +26,8 @@ export interface Outgoing {
   images: number;
   /** Its pictures as its box had them, to show while it waits in the queue (the conversation has them from lib/attachments.ts). */
   pictures: string[];
+  /** Target of an in-place handoff, including one with no message. */
+  target?: { agent: Agent; name?: string };
   /** When it was sent. */
   at: number;
   /** How many items the session's transcript had when it was sent: its copy there comes after them (null: not loaded then). */
@@ -84,6 +86,9 @@ export function sentShown(key: string, ids: string[]) {
   setTimeout(() => change(key, (l) => l.filter((o) => !ids.includes(o.id))), KEEP_MS);
 }
 
+// A switch without a prompt has no message to pair with the server's continuation.
+export const emptySwitch = (o: Outgoing) => !!o.target && !o.text && !o.files.length && !o.images;
+
 /** A message's words as the conversation shows them. */
 const wordsOf = (text: string) => splitAlsoSent(splitAttachedFiles(text).text).text.trim();
 
@@ -99,6 +104,7 @@ export function copiesInConversation(list: Outgoing[] | undefined, items: Timeli
   if (!list?.length) return out;
   const taken = new Set<number>();
   for (const o of [...list.filter((o) => !o.queued), ...list.filter((o) => o.queued)]) {
+    if (emptySwitch(o)) continue;
     const before = new Set(o.before);
     const earlier = (it: TimelineItem) => (o.after == null ? (it.ts ?? 0) < o.at - CLOCKS_MS : it.seq < o.after);
     for (let i = 0; i < items.length; i++) {
@@ -117,7 +123,7 @@ export function copiesInConversation(list: Outgoing[] | undefined, items: Timeli
 export function sendingItems(list: Outgoing[] | undefined, copies: Map<string, string>): UserItem[] {
   const out: UserItem[] = [];
   for (const o of list ?? []) {
-    if (o.queued || o.shown || copies.has(o.id)) continue;
+    if (o.queued || o.shown || copies.has(o.id) || emptySwitch(o)) continue;
     // Its files listed at its end, as the server lists them: the message shows them as it will once it is there.
     const text = o.files.length ? `${o.text ? `${o.text}\n\n` : ''}Attached files:\n${o.files.map((f) => `- ${f}`).join('\n')}` : o.text;
     out.push({ kind: 'user', id: o.id, seq: 0, ts: o.at, text, images: o.images || undefined, sending: true });
@@ -151,8 +157,10 @@ const SETTLE_MS = 1500;
  * work under it already, as under a session just started (StartingSession.tsx), until its session says so itself.
  * `workedAt`: when the session was last seen at work; a message sent before that was taken up already.
  */
-export const onItsWay = (list: Outgoing[] | undefined, now = Date.now(), workedAt = 0) =>
-  !!list?.some((o) => !o.queued && workedAt < o.at && (o.went == null || now - o.went < SETTLE_MS));
+export const pendingSend = (list: Outgoing[] | undefined, now = Date.now(), workedAt = 0) =>
+  list?.findLast((o) => !o.queued && workedAt < o.at && (o.went == null || now - o.went < SETTLE_MS));
+
+export const onItsWay = (list: Outgoing[] | undefined, now = Date.now(), workedAt = 0) => !!pendingSend(list, now, workedAt);
 
 /**
  * When onItsWay stops holding, once the server took each of them; null while none was sent, or one is still on its way

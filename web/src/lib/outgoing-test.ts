@@ -249,5 +249,21 @@ test('a sent message whose copy shows is marked shown', () => {
   assert.equal(useOutgoing.getState().byKey[key][0].shown, true);
 });
 
+test('a blank handoff shows no invented message and takes no blank conversation item', () => {
+  const m = out({ text: '', target: { agent: 'codex' } });
+  const copies = copiesInConversation([m], [user('blank', '')], 0);
+  assert.equal(copies.size, 0);
+  assert.deepEqual(sendingItems([m], copies), []);
+  assert.equal(onItsWay([m], 1001), true);
+});
+
+test('a handoff with attachments shows immediately and yields to its real copy', () => {
+  const m = out({ text: 'look', images: 1, files: ['notes.txt'], target: { agent: 'codex' } });
+  assert.equal(sendingItems([m], new Map()).length, 1);
+  const copies = copiesInConversation([m], [user('real', 'look\n\nAttached files:\n- notes.txt', { images: 1 })], 0);
+  assert.equal(copies.get(m.id), 'real');
+  assert.deepEqual(sendingItems([m], copies), []);
+});
+
 console.log(`${passed}/${total} passed`);
 process.exit(process.exitCode ?? 0);

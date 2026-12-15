@@ -298,8 +298,10 @@ On a Mac, the app puts the command on your PATH by itself.
   Standard or Enterprise licence); it has one sign-in and runs in sessions you start, which lead subagents on it as
   Claude Code's and Codex's do, and never from a schedule, within Google's terms ([Antigravity CLI](docs/guide/16-agents-models.md#antigravity-cli)).
   When Antigravity CLI asks a single question with numbered choices, you can pick one from a card in the conversation.
+- While a new session starts, you can draft a follow-up and send it when ready.
 - **Switch programs mid-conversation**: continue in another program with the model, effort and permissions shown in
-  **Options**, keeping the conversation, workspace and URL in the same session. [Continue in another agent](docs/guide/02-sessions.md#continue-in-another-agent).
+  **Options**, keeping the conversation, workspace and URL in the same session. Your request appears there immediately.
+  If the switch fails, your draft returns to the message box. [Continue in another agent](docs/guide/02-sessions.md#continue-in-another-agent).
 - **Several accounts of each**: sign in to Claude Code, Codex and Grok Build with your subscriptions, and add more than
   one account of each, a work and a personal one say, each with environment variables of its own (a proxy for Codex behind one, say)
   ([accounts](docs/guide/16-agents-models.md#sign-claude-code-codex-and-grok-build-in)). Each session starts on
@@ -424,6 +426,11 @@ On a Mac, the app puts the command on your PATH by itself.
   left behind by a command when they listen only on this computer ([jobs](docs/guide/31-jobs.md)).
   In a conversation, **Subagents and tasks** shows whether the lead and its subagents are working, done, idle, or waiting.
   Follow a waiting reason to the session that needs an answer, the job, or the session whose reply is pending.
+- At session start in a Git project, the agent sees a short list of checked-out branches, keys and tasks for your other
+  eligible sessions in the same repository, including worktrees. It covers active or recent sessions (3 hours by default)
+  separately from the ranked list of up to five, even if their tasks are unrelated. The agent can coordinate with
+  `message_session` and look up branches on demand with `sessions_at_work` and `branches: true`
+  ([sessions that know about each other](docs/guide/02-sessions.md#sessions-that-know-about-each-other)).
 - Open **Execution replay** from a lead session’s menu to play through its team’s turns, messages and file activity, including shared files touched during overlapping turns ([replay the team’s work](docs/guide/02-sessions.md#replay-the-teams-work)).
 - A paper radar and a check before you submit, experiments that wait for a free GPU, failed CI runs looked into,
   issues triaged, and large changes made by a team of agents ([researchers](docs/guide/25-researchers.md),

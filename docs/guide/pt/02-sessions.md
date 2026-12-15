@@ -26,6 +26,8 @@ Pouco depois de começar, a sessão recebe seu título: algumas palavras sobre o
 - **Sessões confidenciais**: uma [sessão confidencial](#keep-a-session-confidential) é nomeada apenas a partir das suas primeiras palavras ou por um modelo auxiliar neste computador, e nunca uma segunda vez.
 - **Na barra lateral**, a sessão aparece listada desde o momento em que você a envia, no topo de **Ativas** (**Iniciando**).
 
+Enquanto a sessão está começando, você pode preparar a próxima mensagem e enviá-la quando estiver pronta.
+
 A linha abaixo da caixa de mensagem tem **Executa em**, **Modelo**, **Pasta** (ou **Projeto**), **Agente** e, no final, **Opções**. No celular, cada um deles abre como uma folha na parte de baixo da tela.
 
 ### Escolher o agente e o modelo
@@ -960,7 +962,7 @@ Passe a conversa para outro agente e continue por lá:
 
 1. Abra **Opções** → **Modelo** sob a caixa de mensagem, escolha a aba de outro programa (ou pesquise em todos) e selecione um modelo — ou abra o menu da sessão (⋯) → **Continuar em** e escolha **Claude Code**, **Codex**, **Custom**, **Antigravity CLI**, **Grok Build** ou outro agente adicionado.
 2. Uma nota acima da caixa de mensagem avisa que sua próxima mensagem vai para lá; as escolhas de modelo, esforço e permissões passam a valer para o novo agente. Pressione × (“Ficar aqui”) ou escolha um dos modelos desta sessão para cancelar.
-3. Escreva uma mensagem ou apenas envie para continuar.
+3. Escreva uma mensagem ou apenas envie para continuar. Quando você envia um pedido, ele aparece na hora na mesma conversa. Se a troca falhar, seu rascunho volta para a caixa de mensagem.
 
 - O agente começa com o modo mostrado em **Opções → Permissões** antes de você enviar, incluindo o padrão exibido do novo programa quando você não escolheu um modo. Uma escolha explícita tem prioridade; por exemplo, o Codex mantém **Acesso total** quando é isso que a opção mostra.
 - A conversa continua na mesma sessão e no mesmo URL, com o chat anterior visível. A pasta, o projeto, a worktree, os arquivos, as páginas salvas e outros artefatos permanecem com ela.
@@ -1270,6 +1272,8 @@ Quando uma sessão começa, e a cada mensagem seguinte, o Hydor avisa o agente d
 
 Só as poucas que ficam mais no alto são avisadas, no máximo cinco. Cada uma vem com o que está fazendo agora, a etapa do plano, os jobs e os arquivos não commitados, e o agente é aconselhado a se coordenar com `message_session` e a deixar em paz as mudanças da outra sessão. Uma mensagem posterior só menciona o que é novo. Uma sessão de outro projeto só conta quando a tarefa dela é muito parecida com a desta (trabalho repetido).
 
+Quando uma sessão começa em um projeto Git, o agente recebe, além do ranking, uma lista curta das suas outras sessões que atendem aos critérios no mesmo repositório, incluindo as que trabalham em outros worktrees. Para cada sessão, a lista mostra o branch em uso, a chave e a tarefa. Sessões em andamento ou que estiveram ativas nas últimas 3 horas (o intervalo padrão) podem aparecer mesmo que as tarefas não tenham relação. O agente pode se coordenar com `message_session` e consultar os branches quando precisar com `sessions_at_work` e `branches: true`.
+
 - **Peça quando quiser**: os agentes também têm uma ferramenta `sessions_at_work` que dá o mesmo ranking sob demanda. Ela aceita algumas palavras para buscar, todos os projetos em vez de só este, quantas horas olhar para trás (de 1 a 48, 3 por padrão), quantas sessões mostrar (10 por padrão, no máximo 25) ou uma sessão em detalhe: o plano dela, os pedidos e os arquivos que ela alterou nas últimas 24 horas.
 - **Um aviso antes de um conflito**: quando um agente altera um arquivo que outra sessão em andamento alterou e não commitou, ele é avisado. O Claude Code ouve o aviso logo antes da edição, o Custom junto com a resposta da edição, e o Codex e outros agentes na próxima etapa que chamar o Hydor, ou na próxima mensagem. Cada arquivo e cada outra sessão são avisados uma única vez, e a edição nunca é bloqueada.
 - **Quem fica de fora**: de uma [sessão confidencial](#keep-a-session-confidential) nunca se avisa, nem das sessões de outra pessoa. Os subagentes do Hydor da própria sessão e o agente principal dela ficam de fora (a bandeja **Subagentes e tarefas** e `child_sessions` cuidam deles), mas os outros subagentes do mesmo agente principal entram, porque compartilham um checkout.
@@ -1371,6 +1375,7 @@ O botão ⋯ no canto superior direito de uma sessão abre o menu dela. Alguns i
 - "Enviei minha pergunta à sessão de dados com &: o que ela respondeu?"
 - "Alguma outra sessão está trabalhando agora neste repositório, e alguma delas está alterando arquivos que estou prestes a editar?"
 - "Qual das minhas sessões das últimas 24 horas mexeu nos arquivos de `server/`? Mostre-me a que mais se parece com esta tarefa."
+- "Quais branches minhas sessões ativas ou recentes usam neste repositório, incluindo as que estão em outros worktrees? Mostre a chave e a tarefa de cada sessão."
 - "Explique como funciona uma bomba de calor, com um diagrama do ciclo e uma imagem de uma."
 - "Compare os três e-readers em uma tabela e escolha um para mim."
 - "Guarde nossa conversa sobre bicicletas elétricas como um documento no meu projeto Tese."

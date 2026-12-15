@@ -4,18 +4,18 @@
 // start, it says why, and the start page has your message back. Should the app not answer (a lost connection), it says
 // so, and Try again asks the app what came of the start: the session opens if it started, and starts only once. An agent
 // whose account is signed out offers the sign-in, and the session starts once you have signed in.
-import { useCallback, useEffect } from 'react';
+import { useCallback, useLayoutEffect, useRef } from 'react';
 import { ArrowLeft, ArrowUp, ChevronRight, FileText, RotateCw, TriangleAlert } from 'lucide-react';
 import { ACCOUNT_AGENT_NAMES } from '@shared/account-agents';
 import { AgentIcon } from '../../components/AgentIcon';
 import { Button, cx } from '../../components/ui';
 import { basename, clockTime, tildify } from '../../lib/format';
 import { go, sessionPath } from '../../lib/nav';
-import { askedSignIn, forget, retryStart, useStarting } from '../../lib/starting';
+import { askedSignIn, editStartFollowUp, forget, rememberStartFocus, retryStart, startFollowUp, useStarting } from '../../lib/starting';
 import { useApp } from '../../lib/store';
 import { SignInToStart } from '../accounts/SignInPrompt';
 import { NavButton } from '../layout/PageHeader';
-import { isTouch, workingPlaceholder } from './Composer';
+import { isTouch } from './Composer';
 import { LiveHead } from './Timeline';
 
 export function StartingSession({ id }: { id: string }) {
@@ -23,9 +23,13 @@ export function StartingSession({ id }: { id: string }) {
   const home = useApp((x) => x.boot?.home);
   // Started and ready: the session itself, in this page's place (Back goes to the start page). Unknown (the app
   // was reloaded while it started): the start page; the session, if it started, is in the list.
-  useEffect(() => {
+  const box = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => {
     if (!st) go('/', true);
-    else if (st.ready && st.key) go(sessionPath(st.key), true);
+    else if (st.ready && st.key) {
+      if (box.current && document.activeElement === box.current) rememberStartFocus(st.key, box.current);
+      go(sessionPath(st.key), true);
+    }
   }, [st]);
   const asked = useCallback(() => askedSignIn(id), [id]);
   const signedIn = useCallback(() => retryStart(id), [id]);
@@ -147,10 +151,20 @@ export function StartingSession({ id }: { id: string }) {
         <div className="mx-auto max-w-[800px]">
           <div className="relative rounded-[22px] border border-line-2 bg-panel shadow-[0_8px_30px_rgba(0,0,0,0.10)]">
             <textarea
-              disabled
+              key={id}
+              ref={box}
+              autoFocus={!isTouch()}
+              disabled={failed}
+              defaultValue={startFollowUp(id)}
+              onChange={(e) => {
+                const el = e.currentTarget;
+                editStartFollowUp(id, el.value);
+                el.style.height = '0px';
+                el.style.height = Math.min(el.scrollHeight, window.innerHeight * 0.4) + 'px';
+              }}
               rows={1}
               aria-label="Message"
-              placeholder={lost ? 'The app could not be reached' : failed ? 'The session did not start' : workingPlaceholder(isTouch())}
+              placeholder={lost ? 'The app could not be reached' : failed ? 'The session did not start' : 'Draft a follow-up while the session starts'}
               className="block min-h-[48px] w-full resize-none bg-transparent px-5 pt-3.5 pb-1 text-[15px] leading-relaxed outline-none placeholder:text-fg-3 disabled:cursor-not-allowed"
             />
             <div className="flex items-center gap-1 px-2.5 pt-0.5 pb-2.5">

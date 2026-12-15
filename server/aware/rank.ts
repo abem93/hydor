@@ -13,6 +13,10 @@ export interface Facts {
   /** Claude Code, Codex, Custom… */
   program: string;
   cwd?: string;
+  /** Branch currently checked out in this session's worktree, as reported by git. */
+  branch?: string;
+  /** A different branch reported by the session that still exists locally. */
+  lastReportedBranch?: string;
   /** working, waiting, starting, idle… */
   status: string;
   updatedAt: number;
@@ -137,16 +141,24 @@ export function ago(ts: number | undefined, now = Date.now()): string {
 }
 
 /** Its state in a few words: what it does now, or when it was last active. */
-function stateOf(r: Facts, now: number): string {
+export function stateOf(r: Pick<Facts, 'status' | 'doing' | 'updatedAt'>, now: number): string {
   if (r.status === 'working' || r.status === 'starting') return r.doing ? `working now: ${r.doing}` : 'working now';
   if (r.status === 'waiting') return 'waiting for the user';
   return `idle, last active ${ago(r.updatedAt, now)}`;
 }
 
-/** One session as a line of the briefing. */
-export function lineOf(r: Ranked, now: number): string {
+export function branchLabels(r: Pick<Facts, 'branch' | 'lastReportedBranch'>): string[] {
+  const labels: string[] = [];
+  if (r.branch) labels.push(`checkout branch ${r.branch}`);
+  if (r.lastReportedBranch) labels.push(`last reported branch ${r.lastReportedBranch}`);
+  return labels;
+}
+
+/** One ranked session. The briefing shows branches in a separate section. */
+export function lineOf(r: Ranked, now: number, showBranches = false): string {
   const head = [r.key, r.program, stateOf(r, now), r.relation === 'lead' ? 'your lead session' : r.relation === 'sibling' ? 'another subagent of your lead' : ''].filter(Boolean).join(', ');
   const bits = [...r.why];
+  if (showBranches) bits.push(...branchLabels(r));
   if (r.step) bits.push(`plan step ${r.step}`);
   if (r.jobs) bits.push(r.jobs);
   if (r.place !== 'checkout' && r.cwd) bits.push(r.cwd);

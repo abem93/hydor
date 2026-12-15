@@ -2742,6 +2742,12 @@ export class SessionManager extends EventEmitter {
       cur = row?.handoff_from ?? null;
     }
 
+    // Read the checkout while the conversation loads. The bundle still waits for both.
+    const appRow = this.db.prepare('select worktree, pr from app_sessions where key = ?').get(fromKey) as { worktree: string | null; pr: string | null } | undefined;
+    const worktree = from.worktree ?? parseJson<WorktreeInfo>(appRow?.worktree);
+    const pr = from.pr ?? parseJson<PullRequestInfo>(appRow?.pr);
+    const readingGit = collectGitState(cwd, worktree, pr).catch(() => (worktree || pr ? { ...(worktree ? { worktree } : {}), ...(pr ? { pr } : {}) } : undefined));
+
     const combinedItems: TimelineItem[] = [];
     const chainMeta: { agent: Agent; acpAgent?: string; transcript: string | null }[] = [];
     let priorContext: string | undefined;
@@ -2769,11 +2775,7 @@ export class SessionManager extends EventEmitter {
       }
     }
 
-    const appRow = this.db.prepare('select worktree, pr from app_sessions where key = ?').get(fromKey) as { worktree: string | null; pr: string | null } | undefined;
-    const worktree = from.worktree ?? parseJson<WorktreeInfo>(appRow?.worktree);
-    const pr = from.pr ?? parseJson<PullRequestInfo>(appRow?.pr);
-    const gitState = await collectGitState(cwd, worktree, pr).catch(() => (worktree || pr ? { ...(worktree ? { worktree } : {}), ...(pr ? { pr } : {}) } : undefined));
-
+    const gitState = await readingGit;
     const model = this.lives.get(fromKey)?.adapter.state.model ?? from.prefs?.model ?? from.model;
     const bundle = prepareHandoffBundle({
       from,

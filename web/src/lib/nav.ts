@@ -118,7 +118,8 @@ export function go(path: string, replace = false) {
   const now = location.pathname;
   const target = to.split(/[?#]/)[0];
   const page = (p: string) => p.slice(machineBase.length).split('/')[1] ?? '';
-  if (replace || to.includes('#') || target === now || page(target) === 'browser' || page(now) === 'browser') return navigate(to, { replace });
+  // Starting a session is feedback for Send. Show it without waiting for a snapshot of the entire page.
+  if (replace || path.startsWith('/s/new-') || to.includes('#') || target === now || page(target) === 'browser' || page(now) === 'browser') return navigate(to, { replace });
   crossFade('page', () => navigate(to, { replace }));
 }
 

@@ -240,16 +240,19 @@ export async function featureContext(s: { key: string; cwd: string; extra: Sessi
   }
   // After every instruction is made: what goes with the message leaves out what they give (memory's block).
   // Nothing goes with a notice the app sends (runs ended, the goal loop).
-  if (s.query?.trim() && !isAppNotice(s.query))
-    for (const f of list) {
-      if (!f.turnNotes) continue;
+  if (s.query?.trim() && !isAppNotice(s.query)) {
+    const turn = { key: s.key, cwd: s.cwd, extra: s.extra, window: s.window, lean: s.lean, query: s.query };
+    const notes = await Promise.all(list.map(async (f) => {
+      if (!f.turnNotes) return;
       try {
-        const t = await f.turnNotes({ key: s.key, cwd: s.cwd, extra: s.extra, window: s.window, lean: s.lean, query: s.query }, deps);
-        if (t?.trim()) out.turn.push({ id: f.id, text: t.trim() });
+        const t = await f.turnNotes(turn, deps!);
+        if (t?.trim()) return { id: f.id, text: t.trim() };
       } catch (e) {
         warn(f, 'turnNotes', e);
       }
-    }
+    }));
+    for (const note of notes) if (note) out.turn.push(note);
+  }
   return out;
 }
 
@@ -298,7 +301,10 @@ export async function beforeSend(key: string) {
  */
 export async function messageNotes(key: string, text = ''): Promise<string> {
   if (!deps || isolatedKey(key)) return '';
-  const parts: string[] = [];
+  // Memory, app suggestions and the other sessions' Git status can take time independently.
+  // Start them together but keep their notes in registration order, after each feature's own updates.
+  const asked = text.trim() && !isAppNotice(text);
+  const parts: (string | Promise<string | null | undefined>)[] = [];
   for (const f of list) {
     try {
       const t = f.beforeMessage?.(key, deps);
@@ -306,13 +312,15 @@ export async function messageNotes(key: string, text = ''): Promise<string> {
     } catch (e) {
       warn(f, 'beforeMessage', e);
     }
-    if (!f.aboutMessage || !text.trim() || isAppNotice(text)) continue;
+    if (!f.aboutMessage || !asked) continue;
     try {
-      const t = await f.aboutMessage(text, key, deps);
-      if (t?.trim()) parts.push(t.trim());
+      parts.push(Promise.resolve(f.aboutMessage(text, key, deps)).catch((e) => {
+        warn(f, 'aboutMessage', e);
+        return null;
+      }));
     } catch (e) {
       warn(f, 'aboutMessage', e);
     }
   }
-  return parts.join('\n\n');
+  return (await Promise.all(parts)).map((t) => t?.trim()).filter(Boolean).join('\n\n');
 }

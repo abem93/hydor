@@ -10,7 +10,7 @@ import { create } from 'zustand';
 import type { AccountAgent, Agent, LiveOverlay, LiveState, SessionSummary } from '@shared/types';
 import { api, ApiError, enc, lostOnTheWay, post } from './api';
 import { sendingPictures, type Attachment } from './attachments';
-import { keepStartDraft, startDraft, type StartDraft } from './drafts';
+import { draftText, keepDraftText, keepStartDraft, startDraft, type StartDraft } from './drafts';
 import { clearSuggestionDraft } from '../features/suggestions/draft';
 import { machineBase, viaLink } from './machine';
 import { go, sessionPath } from './nav';
@@ -80,6 +80,25 @@ const showing = (path: string) => location.pathname === machineBase + path;
 /** Try again, for each start the server could not be reached for, or refused for its agent's sign-in. */
 const again = new Map<string, () => void>();
 
+// Keep typing off the sidebar's render path. A start can finish while its page is out of view.
+const followUps = new Map<string, string>();
+export const startFollowUp = (id: string) => followUps.get(id) ?? '';
+export function editStartFollowUp(id: string, text: string) {
+  followUps.set(id, text);
+}
+
+let focus: { key: string; start: number; end: number } | undefined;
+export function rememberStartFocus(key: string, el: HTMLTextAreaElement) {
+  focus = { key, start: el.selectionStart, end: el.selectionEnd };
+}
+export function restoreStartFocus(key: string, el: HTMLTextAreaElement | null) {
+  if (!el || focus?.key !== key) return;
+  const { start, end } = focus;
+  focus = undefined;
+  el.focus({ preventScroll: true });
+  el.setSelectionRange(start, end);
+}
+
 /**
  * Opens a new session's page at once and starts the session with what `body` makes (the body of POST /api/sessions,
  * made once: a task folder may be made for it). `draft`: the start page's box as it was sent, which gets it back
@@ -102,7 +121,11 @@ export function startSession(s: StartShown, body: () => Promise<Record<string, u
       const lost = e instanceof Unreached ? 'retry' : e instanceof Unsure ? 'unsure' : undefined;
       const why = lost === 'retry' ? RETRY : lost === 'unsure' ? UNSURE : (e as Error)?.message || 'The session did not start';
       // The box gets it back, unless something new was written there meanwhile.
-      if (showing(here) || !startDraft()) keepStartDraft(draft);
+      if (showing(here) || !startDraft()) {
+        const next = startFollowUp(id);
+        if (next) draft = { ...draft, text: [s.text, next].filter(Boolean).join('\n\n') };
+        keepStartDraft(draft);
+      }
       const refused = e instanceof ApiError ? (e.data?.signIn as { agent: AccountAgent; account?: string } | undefined) : undefined;
       if (lost === 'retry')
         again.set(id, () => {
@@ -139,6 +162,9 @@ export function startSession(s: StartShown, body: () => Promise<Record<string, u
       return;
     }
     // The stand-in, if it is on screen (now or when you come back to it), becomes the session.
+    const next = startFollowUp(id);
+    if (next) keepDraftText(key, [draftText(key), next].filter(Boolean).join('\n\n'));
+    followUps.delete(id);
     change(id, { ready: true });
     setTimeout(() => forget(id), 5 * 60_000);
   };
@@ -163,6 +189,7 @@ export function askedSignIn(id: string) {
 
 /** The stand-in is done with: a session that did not start, once you go back to the start page. */
 export function forget(id: string) {
+  followUps.delete(id);
   again.delete(id);
   useStarting.setState((s) => {
     if (!s.byId[id]) return s;

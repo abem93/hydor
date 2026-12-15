@@ -26,6 +26,8 @@ A moment after it starts, the session gets its title: a few words for what you a
 - **Confidential sessions**: a [confidential session](#keep-a-session-confidential) is named only from its first words or by a helper model on this computer, and never a second time.
 - **In the sidebar**, the session is listed from the moment you send it, at the top of **Active** (**Starting**).
 
+You can draft a follow-up while the session starts and send it when ready.
+
 The row under the message box holds **Runs on**, **Model**, **Folder** (or **Project**), **Agent** and, at its end, **Options**. On a phone each of them opens as a sheet from the bottom of the screen.
 
 ### Pick the agent and its model
@@ -960,7 +962,7 @@ Hand the conversation to another agent and carry on there:
 
 1. Open **Options** → **Model** under the message box, pick another program's tab (or search across all of them) and choose a model — or open the session's menu (⋯) → **Continue in** and pick **Claude Code**, **Codex**, **Custom**, **Antigravity CLI**, **Grok Build** or another added agent.
 2. A note above the message box says your next message goes there; the model, effort and permissions choices now apply to the new agent. Press × ("Stay here") or pick one of this session's own models to cancel.
-3. Write a message, or just send to continue.
+3. Write a message, or just send to continue. When you send a request, it appears immediately in the same conversation. If the switch fails, your draft returns to the message box.
 
 - The agent starts with the mode shown under **Options → Permissions** before you send, including the new program’s displayed default when you have not picked a mode. An explicit pick takes precedence; for example, Codex keeps **Full access** when that is what the option shows.
 - The conversation stays in the same session and at the same URL, with the earlier chat visible. The folder, project, worktree, files, saved pages and other artifacts stay with it.
@@ -1270,6 +1272,8 @@ When a session starts, and with each later message, Hydor tells its agent about 
 
 Only the few that rank highest are told, five at most. Each comes with what it is doing now, its plan step, its jobs and its uncommitted files, and the agent is advised to coordinate with `message_session` and to leave the other session's changes alone. A later message only mentions what's new. A session in another project counts only when its task is very alike to this one's (repeated work).
 
+At session start in a Git project, the agent also gets a short list of checked-out branches, keys and tasks for your other eligible sessions in the same repository, including sessions in other worktrees. This list is separate from the ranked list above. Sessions at work now or active in the last 3 hours by default can appear even if their tasks are unrelated. The agent can coordinate with `message_session` and look up branches on demand with `sessions_at_work` and `branches: true`.
+
 - **Ask for it any time**: agents also have a `sessions_at_work` tool that gives the same ranking on demand. It takes a few words to look for, every project instead of just this one, how many hours back to look (1 to 48, 3 by default), how many sessions to show (10 by default, 25 at most), or one session in detail: its plan, its requests and the files it changed in the last day.
 - **A warning before a clash**: when an agent changes a file that another session at work changed and hasn't committed, it is warned. Claude Code hears it just before the edit, Custom with the answer to the edit, and Codex and other agents with their next step that calls Hydor, or with the next message. Each file and other session is warned about once, and the edit is never blocked.
 - **Who is left out**: a [confidential session](#keep-a-session-confidential) is never told of, and neither are another person's sessions. A session's own Hydor subagents and its lead are left out (its subagents are covered by the **Subagents and tasks** tray and `child_sessions`), but other subagents of the same lead are included, since they share a checkout.
@@ -1371,6 +1375,7 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 - "I sent my question to the data session with &: what did it answer?"
 - "Is any other session working in this repo right now, and are any of them changing files I'm about to edit?"
 - "Which of my sessions in the last day touched the files in `server/`? Show me the one that looks most like this task."
+- "Which branches are my active or recent sessions using in this repository, including worktrees? Show me each session's key and task."
 - "Explain how a heat pump works, with a diagram of the cycle and a picture of one."
 - "Compare the three e-readers in a table and pick one for me."
 - "Keep our conversation about e-bikes as a document in my Thesis project."

@@ -11,7 +11,7 @@ import { experimentNoticeOf } from '@shared/experiments';
 import { OWN_ACCOUNT, accountAgentOf } from '@shared/account-agents';
 import { NEVER_ASKS } from '@shared/assistants';
 import { enc, lostOnTheWay, post } from '../../lib/api';
-import { warmMemory } from '../../lib/starting';
+import { restoreStartFocus, warmMemory } from '../../lib/starting';
 import { chatContext } from '../suggest/chat';
 import { useTextareaSuggest } from '../suggest/useTextareaSuggest';
 import { LOCALE } from '../../i18n/locale';
@@ -21,7 +21,7 @@ import { EffortPicker, modelLabel, ModelPicker, ModePicker, nextMode, sameProgra
 import { cx, MenuItem, Popover, SettingLayout, SheetsOnPhone, useConfirm } from '../../components/ui';
 import { activityOf, confirmResume, inBackground, takeoverDialog } from '../../lib/activity';
 import { attachmentPayload, canCaptureScreen, captureScreen, readAttachments, releaseAttachments, releaseSentPictures, sendingPictures, type Attachment } from '../../lib/attachments';
-import { clearDraft, draftFiles, draftText, keepDraftFiles, keepDraftText, keepSending, sendDone } from '../../lib/drafts';
+import { draftFiles, draftText, keepDraftFiles, keepDraftText, keepSending, sendDone } from '../../lib/drafts';
 import { sendingMessage } from '../../lib/outgoing';
 import { QUOTE_EVENT, quoteBlock } from './QuoteSelection';
 import { AttachmentList } from '../../components/Attachments';
@@ -231,6 +231,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
   const moveCat = useCatalog(move?.agent ?? s.agent, move ? move.acp : s.acpAgent);
   const moveOptions = move && handoffOptions(move, moveCat);
   const ta = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => restoreStartFocus(key, ta.current), [key]);
   const fileRef = useRef<HTMLInputElement>(null);
   // Sessions addressed with & (shared/mentions.ts): the chips picked, and those still written in the box.
   const [picked, setPicked] = useState<Mention[]>([]);
@@ -442,6 +443,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
     }
   };
 
+  const handingOff = useRef(false);
   /** `opposite`: Ctrl/Cmd+Enter, which steers instead of queueing (or the other way round). */
   // The id a message goes with: the same each time it is sent again (its answer lost on the way, or Send pressed again
   // after an error), so the server sends it once; a new one once it went, or once what is sent changes.
@@ -450,15 +452,17 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
   // Says whether it went (or is on its way): not when there was nothing to send, or a dialog said no.
   const send = async (opposite = false, override?: string, alone = false): Promise<boolean> => {
     const t = (override ?? text).trim();
+    if (busy || locked || handingOff.current) return false;
     if (move) {
-      await handOff(t);
-      return true;
+      if (!moveOptions) return false;
+      handingOff.current = true;
+    } else {
+      if (!t && !(atts.length && !alone)) return false;
+      if (takeover ? !(await confirm(takeoverDialog(s))) : !running && !(await confirmResume(s))) return false;
     }
-    if ((!t && !(atts.length && !alone)) || busy || locked) return false;
-    if (takeover ? !(await confirm(takeoverDialog(s))) : !running && !(await confirmResume(s))) return false;
     // Sent just after Stop: the session shows what it does with the message, no longer the stop.
     stopOverridden(key);
-    const queue = working && !takeover && (waitsMemory || (followUpPref() === 'queue') !== opposite);
+    const queue = !move && working && !takeover && (waitsMemory || (followUpPref() === 'queue') !== opposite);
     const list = alone ? [] : atts;
     setBusy(true);
     // The message shows these pictures the moment it does, not once the agent has written it down (lib/attachments.ts).
@@ -467,7 +471,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
     // and the box is free for the next (lib/outgoing.ts). Not a command ("/compact"): each agent shows those its own way.
     const tl = useTimeline.getState().byKey[key];
     const sent = list.filter((a) => !a.path);
-    const shown = t.startsWith('/')
+    const shown = !move && t.startsWith('/')
       ? null
       : sendingMessage(key, {
           text: t,
@@ -479,6 +483,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
           before: (useLive.getState().byKey[key]?.overlay.items ?? []).filter((i) => i.kind === 'user').map((i) => i.id),
           waiting: (s.queue ?? []).map((m) => m.id),
           queued: queue,
+          target: move ? { agent: move.agent, name: moveAcpName } : undefined,
         });
     // The box is empty again, but its text is kept until the server answers: should the page close, it comes back.
     keepSending(key, t);
@@ -487,12 +492,20 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
       setAtts([]);
     }
     window.dispatchEvent(new Event('wa:follow'));
-    // Sessions addressed with &: the box's own words only (not a card's), and not a takeover, which has nothing to copy.
-    const mentioned = alone || override !== undefined || takeover ? [] : mentionsIn(t, picked).map((m) => m.key);
-    const what = `${takeover ? 'takeover' : queue ? 'queue' : 'message'}\u0000${t}\u0000${list.map((a) => `${a.id}:${a.name}`).join('|')}\u0000${mentioned.join('|')}`;
-    if (sending.current?.what !== what) sending.current = { what, id: `send-${crypto.randomUUID().replace(/-/g, '').slice(0, 24)}` };
-    const sendId = sending.current.id;
     try {
+      if (move) {
+        // A switch has no send ID. Never retry it behind the user's back.
+        await post(`/api/sessions/${enc(key)}/handoff`, { ...moveOptions, text: t, ...attachmentPayload(list) });
+        went(true);
+        shown?.(true);
+        setMove((current) => current === move ? null : current);
+        return true;
+      }
+      // Sessions addressed with &: the box's own words only (not a card's), and not a takeover, which has nothing to copy.
+      const mentioned = alone || override !== undefined || takeover ? [] : mentionsIn(t, picked).map((m) => m.key);
+      const what = `${takeover ? 'takeover' : queue ? 'queue' : 'message'}\u0000${t}\u0000${list.map((a) => `${a.id}:${a.name}`).join('|')}\u0000${mentioned.join('|')}`;
+      if (sending.current?.what !== what) sending.current = { what, id: `send-${crypto.randomUUID().replace(/-/g, '').slice(0, 24)}` };
+      const sendId = sending.current.id;
       // An answer lost on the way is asked for again, with the same id: the message goes once.
       let r: { queued?: boolean } | undefined;
       for (let tries = 0; ; tries++) {
@@ -516,6 +529,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
       toastError(e);
     } finally {
       sendDone(key);
+      handingOff.current = false;
       setBusy(false);
     }
     // It went, or it failed on the way and is back in the box with a notice.
@@ -523,24 +537,6 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
   };
 
   sendRef.current = send;
-
-  /** Continues the conversation with the other agent. */
-  const handOff = async (t: string) => {
-    if (!moveOptions || busy) return;
-    setBusy(true);
-    try {
-      await post<{ key: string }>(`/api/sessions/${enc(key)}/handoff`, { ...moveOptions, text: t, ...attachmentPayload(atts) });
-      clearDraft(key);
-      setText('');
-      releaseAttachments(atts);
-      setAtts([]);
-      setMove(null);
-    } catch (e) {
-      toastError(e);
-    } finally {
-      setBusy(false);
-    }
-  };
 
   // Only the Stop button stops a turn: Esc closes what is open (the find bar, a menu, a list) and nothing more. It stops
   // what the session started too (its Hydor subagents and background tasks), which the tray above the box lists. Its program's
@@ -602,13 +598,12 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
         {!quiet && <WorkTray key={key} s={s} />}
         <QueueList s={s} />
         <ScheduledList s={s} />
-        {move && (
+        {move && !busy && (
           <div className="anim-pop mb-2 flex items-center gap-2 rounded-xl border border-accent/30 bg-accent-soft px-3 py-2 text-[12.5px]">
             <ArrowRightLeft size={14} className="shrink-0 text-accent" />
             <span className="min-w-0 flex-1">
               Your next message continues this conversation in <span className="font-medium">{moveTargetName}</span>
-              {moveCat?.models.length || move.model ? ` (${modelLabel(moveCat, move.model)})` : ''}: a new session in this
-              folder that starts with the conversation so far.
+              {moveCat?.models.length || move.model ? ` (${modelLabel(moveCat, move.model)})` : ''}.
             </span>
             <button onClick={() => setMove(null)} className="shrink-0 rounded-md p-1 text-fg-3 hover:bg-bg-2 hover:text-fg" aria-label="Stay here" title="Stay here">
               <X size={14} />
@@ -739,7 +734,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
             }}
             placeholder={
               move
-                ? `Message for ${moveTargetName}, or just send to continue`
+                ? busy ? 'Draft a follow-up while the session starts' : `Message for ${moveTargetName}, or just send to continue`
                 : locked
                 ? `Open in ${ext!.client} — continue there, or close it there to resume here`
                 : takeover

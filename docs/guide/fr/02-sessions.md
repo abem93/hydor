@@ -26,6 +26,8 @@ Un instant après son démarrage, la session reçoit son titre : quelques mots r
 - **Sessions confidentielles** : une [session confidentielle](#keep-a-session-confidential) est nommée uniquement à partir de ses premiers mots ou par un modèle d’appoint présent sur cet ordinateur, et jamais une seconde fois.
 - **Dans la barre latérale**, la session est listée dès l’instant où vous l’envoyez, en haut de **Actives** (**Démarrage**).
 
+Pendant le démarrage de la session, vous pouvez préparer votre prochain message et l’envoyer quand il est prêt.
+
 La rangée sous la zone de message contient **Fonctionne avec**, **Modèle**, **Dossier** (ou **Projet**), **Agent** et, tout au bout, **Options**. Sur un téléphone, chacun s’ouvre dans une feuille qui monte du bas de l’écran.
 
 ### Choisir l’agent et son modèle
@@ -960,7 +962,7 @@ Confiez la conversation à un autre agent et poursuivez avec lui :
 
 1. Ouvrez **Options** → **Modèle** sous la zone de message, choisissez l’onglet d’un autre programme (ou cherchez dans tous) et sélectionnez un modèle — ou ouvrez le menu de la session (⋯) → **Continuer dans** et choisissez **Claude Code**, **Codex**, **Custom**, **Antigravity CLI**, **Grok Build** ou un autre agent ajouté.
 2. Une note au-dessus de la zone de message indique que votre prochain message sera envoyé à cet agent ; les choix de modèle, d’effort et d’autorisations s’appliquent désormais au nouvel agent. Cliquez sur × (« Rester ici ») ou choisissez l’un des modèles de cette session pour annuler.
-3. Écrivez un message, ou envoyez simplement pour continuer.
+3. Écrivez un message, ou envoyez simplement pour continuer. Quand vous envoyez une demande, elle apparaît aussitôt dans la même conversation. Si le changement échoue, votre brouillon revient dans la zone de message.
 
 - L’agent démarre avec le mode affiché sous **Options → Autorisations** avant l’envoi, y compris le mode par défaut affiché du nouveau programme quand vous n’avez choisi aucun mode. Un choix explicite l’emporte ; par exemple, Codex garde **Accès complet** quand c’est ce que l’option indique.
 - La conversation reste dans la même session et à la même URL, avec la discussion précédente visible. Le dossier, le projet, le worktree, les fichiers, les pages enregistrées et les autres artefacts restent avec elle.
@@ -1270,6 +1272,8 @@ Quand une session démarre, et à chaque message suivant, Hydor informe son agen
 
 Seules les quelques sessions les mieux classées sont signalées, cinq au plus. Chacune vient avec ce qu’elle fait maintenant, son étape du plan, ses travaux et ses fichiers non commités, et l’agent est invité à se coordonner avec `message_session` et à laisser tranquilles les modifications de l’autre session. Un message ultérieur ne mentionne que ce qui est nouveau. Une session d’un autre projet ne compte que si sa tâche ressemble beaucoup à celle-ci (travail en double).
 
+Au démarrage d’une session dans un projet Git, l’agent reçoit, en plus du classement, une courte liste de vos autres sessions qui répondent aux critères dans le même dépôt, y compris celles qui travaillent dans d’autres worktrees. Pour chaque session, la liste indique la branche actuellement extraite, son identifiant et sa tâche. Les sessions en cours ou actives dans les 3 dernières heures (le délai par défaut) peuvent y figurer même si leurs tâches sont sans rapport. L’agent peut se coordonner avec `message_session` et consulter les branches à la demande avec `sessions_at_work` et `branches: true`.
+
 - **À demander quand vous voulez** : les agents disposent aussi d’un outil `sessions_at_work` qui donne le même classement à la demande. Il accepte quelques mots à chercher, tous les projets au lieu du seul projet courant, le nombre d’heures à remonter (de 1 à 48, 3 par défaut), le nombre de sessions à montrer (10 par défaut, 25 au plus) ou une session en détail : son plan, ses demandes et les fichiers qu’elle a modifiés ces dernières 24 heures.
 - **Un avertissement avant un conflit** : quand un agent modifie un fichier qu’une autre session en cours de travail a modifié sans le commiter, il est averti. Claude Code l’entend juste avant la modification, Custom avec la réponse de la modification, et Codex et les autres agents avec leur prochaine étape qui appelle Hydor, ou avec le message suivant. Chaque fichier et chaque autre session ne sont signalés qu’une fois, et la modification n’est jamais bloquée.
 - **Qui est laissé de côté** : une [session confidentielle](#keep-a-session-confidential) n’est jamais signalée, pas plus que les sessions d’une autre personne. Les sous-agents Hydor d’une session et son responsable sont laissés de côté (le panneau **Sous-agents et tâches** et `child_sessions` s’en chargent), mais les autres sous-agents du même responsable sont inclus, car ils partagent un checkout.
@@ -1371,6 +1375,7 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 - « J’ai envoyé ma question à la session des données avec & : qu’a-t-elle répondu ? »
 - « Une autre session travaille-t-elle en ce moment dans ce dépôt, et l’une d’elles modifie-t-elle des fichiers que je m’apprête à éditer ? »
 - « Laquelle de mes sessions des dernières 24 heures a touché aux fichiers de `server/` ? Montre-moi celle qui ressemble le plus à cette tâche. »
+- « Quelles branches mes sessions actives ou récentes utilisent-elles dans ce dépôt, y compris dans les autres worktrees ? Montrez-moi l’identifiant et la tâche de chaque session. »
 - « Explique comment fonctionne une pompe à chaleur, avec un diagramme du cycle et une image d’une pompe. »
 - « Compare les trois liseuses dans un tableau et choisis-en une pour moi. »
 - « Garde notre conversation sur les vélos électriques comme document dans mon projet Thèse. »

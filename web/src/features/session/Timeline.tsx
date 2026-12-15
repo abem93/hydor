@@ -4,7 +4,7 @@ import type { Agent, ApprovalRequest, ExternalState, FileChange, LiveOverlay, Li
 import { checkLite, checksPhrase, gitPhrase, turnChecks, type TurnChecks } from '@shared/receipt';
 import { api, enc } from '../../lib/api';
 import { sentPicturesOf, useSentPictures, type SentPictures } from '../../lib/attachments';
-import { copiesInConversation, onItsWay, sendingItems, sentShown, settlesAt, useOutgoing } from '../../lib/outgoing';
+import { copiesInConversation, emptySwitch, pendingSend, sendingItems, sentShown, settlesAt, useOutgoing } from '../../lib/outgoing';
 import { basename, dirname, duration, prettyPath } from '../../lib/format';
 import { openFile } from '../../lib/nav';
 import { useApp, useSessions, useStops, useTimeline } from '../../lib/store';
@@ -893,6 +893,7 @@ const WorkRun = memo(function WorkRun({
   onToggle,
   sessionKey,
   agent,
+  agentName,
   replying,
   fresh,
   className,
@@ -907,6 +908,7 @@ const WorkRun = memo(function WorkRun({
   onToggle: (id: string, open: boolean) => void;
   sessionKey: string;
   agent: Agent;
+  agentName?: string;
   replying: boolean;
   fresh: (id: string) => boolean;
   className?: string;
@@ -931,7 +933,7 @@ const WorkRun = memo(function WorkRun({
         >
           {!live && <ChevronRight size={15} className={cx('shrink-0 text-fg-3 transition-transform duration-200 group-hover:text-fg-2', expanded && 'rotate-90')} />}
           {live ? (
-            <LiveHead agent={agent} live={live} />
+            <LiveHead agent={agent} name={agentName} live={live} />
           ) : (
             <>
               <span className={cx('shrink-0 font-medium', status === 'interrupted' ? 'text-warn' : status === 'failed' ? 'text-err' : 'text-fg-2')}>{head}</span>
@@ -955,6 +957,7 @@ const SegmentView = memo(function SegmentView({
   seg,
   sessionKey,
   agent,
+  agentName,
   live,
   isNew,
   fresh,
@@ -966,6 +969,7 @@ const SegmentView = memo(function SegmentView({
   seg: Segment;
   sessionKey: string;
   agent: Agent;
+  agentName?: string;
   live: LiveInfo | null;
   isNew: boolean;
   fresh: (id: string) => boolean;
@@ -1121,6 +1125,7 @@ const SegmentView = memo(function SegmentView({
               onToggle={toggle}
               sessionKey={sessionKey}
               agent={agent}
+              agentName={agentName}
               replying={isLast && replying}
               fresh={fresh}
               className={cx(k === 0 && isNew && seg.prompt && 'anim-in [animation-delay:140ms]', k > 0 && fresh(r.id) && 'anim-in')}
@@ -1155,6 +1160,7 @@ const SegmentView = memo(function SegmentView({
 
 /** The agent as it shows under a message on its way to it (one object, so the turn under it is not drawn again for it). */
 const ON_ITS_WAY: LiveInfo = { status: 'working' };
+const SWITCHING: LiveInfo = { status: 'starting' };
 
 export function Timeline({
   sessionKey,
@@ -1442,7 +1448,10 @@ export function Timeline({
   const [drawn, redraw] = useReducer((n: number) => n + 1, 0);
   const workedAt = useRef(0);
   if (working) workedAt.current = Date.now();
-  const sendingNow = !working && onItsWay(outgoing, Date.now(), workedAt.current);
+  const pending = !working ? pendingSend(outgoing, Date.now(), workedAt.current) : undefined;
+  const pendingTarget = pending?.target;
+  const startingOnly = pending && emptySwitch(pending);
+  const sendingNow = !!pending;
   const settles = sendingNow ? settlesAt(outgoing) : null;
   useEffect(() => {
     if (settles == null) return;
@@ -1450,8 +1459,8 @@ export function Timeline({
     return () => clearTimeout(t);
   }, [settles, drawn]);
   const liveInfo: LiveInfo | null = !working
-    ? sendingNow
-      ? ON_ITS_WAY
+    ? sendingNow && !startingOnly
+      ? pendingTarget ? SWITCHING : ON_ITS_WAY
       : null
     : ext
       ? { status: ext.status, since: ext.since, worked, where: ext.client, note: ext.detail === 'input needed' ? undefined : ext.detail }
@@ -1804,7 +1813,8 @@ export function Timeline({
                     <SegmentView
                       seg={seg}
                       sessionKey={sessionKey}
-                      agent={agent}
+                      agent={isLast && pendingTarget && !startingOnly ? pendingTarget.agent : agent}
+                      agentName={isLast ? pendingTarget?.name : undefined}
                       live={isLast ? liveInfo : null}
                       isNew={fresh(seg.prompt?.id ?? seg.notice?.id ?? seg.work[0]?.id ?? seg.id)}
                       fresh={fresh}
@@ -1820,9 +1830,9 @@ export function Timeline({
             </ReplyFilesCtx.Provider>
             </RunNumbersCtx.Provider>
             {notes.length > 0 && <LooseNotes notes={notes} known={noteIds} sessionKey={sessionKey} complete={tl.start === 0} />}
-            {working && !segs.length && (
+            {(startingOnly || ((working || sendingNow) && !segs.length)) && (
               <div className="flex items-center gap-2.5 px-2 text-[13.5px] text-busy">
-                <WorkingIcon agent={agent} size={15} spinning /> Starting…
+                <WorkingIcon agent={pendingTarget?.agent ?? agent} name={pendingTarget?.name} size={15} spinning /> Starting…
               </div>
             )}
             {approvals.length > 0 && (

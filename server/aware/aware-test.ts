@@ -13,7 +13,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { openDb } from '../db.ts';
-import { checkoutOf, filesChanged, forgetHeard, newsFor, overlapFor, placeOf, uncommitted, wordMatch } from './index.ts';
+import type { Deps, RunCtx } from '../features/types.ts';
+import { setSessionExtra } from '../sessionExtra.ts';
+import { setSessionOwner } from '../users/store.ts';
+import { aware, checkoutOf, filesChanged, forgetHeard, newsFor, overlapFor, placeOf, SESSIONS_AT_WORK, uncommitted, wordMatch } from './index.ts';
 import { ADVICE, briefing, rank, scoreOf, update, type Facts, type Ranked } from './rank.ts';
 
 if (!process.env.DATA_DIR?.startsWith('/tmp/')) {
@@ -302,6 +305,77 @@ test('overlapFor: a committed, clean file gets no warning', async () => {
   const d = { db, sessions: { summary: (key: string) => (sessions.get(key) as never) ?? null } } as unknown as Parameters<typeof overlapFor>[0];
   insertFile('claude:other', file, now);
   assert.equal(await overlapFor(d, 'claude:me', file), '');
+});
+
+// ---- awareness integration --------------------------------------------------------------------------------------------
+
+function branchContext(cwd: string, others: { key: string; cwd: string; [field: string]: unknown }[]) {
+  const key = 'claude:branch-me';
+  forgetHeard(key);
+  const sessions = [{ key, cwd }, ...others].map((s) => ({ agent: 'claude', title: 'Clean up diagrams', updatedAt: Date.now(), stats: {}, ...s }));
+  const deps = { db, sessions: { summary: (k: string) => sessions.find((s) => s.key === k), list: () => ({ sessions }) } } as unknown as Deps;
+  const ctx = { key, cwd, deps } as RunCtx;
+  return {
+    note: async () => (await aware.aboutMessage!('Add lunar indexing', key, deps)) ?? '',
+    branches: async () => String(await SESSIONS_AT_WORK.run({ branches: true }, ctx)),
+  };
+}
+
+test('a recent clean worktree below the ranking bar is briefed once, and again on a branch change or restart', async () => {
+  const cwd = repo('branch');
+  const wt = path.join(tmpDir('linked'), 'a checkout');
+  git(cwd, 'worktree', 'add', '-q', '-b', 'design/charts', wt);
+  const { note, branches } = branchContext(cwd, [{ key: 'codex:linked', cwd: wt, updatedAt: Date.now() - 10 * 60_000 }]);
+  for (const text of [await note(), await branches()]) {
+    for (const part of ['codex:linked', 'Clean up diagrams', 'design/charts']) assert.ok(text.includes(part), text);
+  }
+  assert.equal(await note(), '');
+  git(wt, 'checkout', '-qb', 'other-figures');
+  assert.match(await note(), /other-figures/);
+  forgetHeard('claude:branch-me');
+  assert.match(await note(), /other-figures/);
+  git(wt, 'checkout', '-q', '--detach');
+  assert.doesNotMatch(await branches(), /other-figures/);
+});
+
+test('shared checkout includes recent sessions and older active ones, respecting privacy and repository boundaries', async () => {
+  const cwd = repo('filters');
+  setSessionExtra(db, 'acp:hidden', { confidential: true });
+  setSessionOwner(db, 'codex:private', 'another-user');
+  const { branches } = branchContext(cwd, [
+    { key: 'codex:old-working', cwd, updatedAt: NOW - 20 * DAY, live: { status: 'working' } },
+    { key: 'codex:same-checkout', cwd },
+    { key: 'codex:stale', cwd, updatedAt: NOW - 20 * DAY },
+    { key: 'codex:archived', cwd, archived: true },
+    { key: 'codex:other-repo', cwd: repo('elsewhere') },
+    { key: 'acp:hidden', cwd },
+    { key: 'codex:private', cwd },
+  ]);
+  const result = await branches();
+  for (const visible of ['codex:old-working', 'codex:same-checkout', 'main']) assert.ok(result.includes(visible), result);
+  for (const hidden of ['codex:stale', 'codex:archived', 'codex:other-repo', 'claude:branch-me', 'acp:hidden', 'codex:private']) assert.ok(!result.includes(hidden), result);
+});
+
+test('a session’s earlier branch is distinguished from the current checkout while it still exists', async () => {
+  const cwd = repo('branch-reports');
+  git(cwd, 'branch', 'earlier');
+  const { branches } = branchContext(cwd, [{ key: 'codex:recent', cwd, gitBranch: 'earlier' }]);
+  assert.match(await branches(), /checkout branch main.*last reported branch earlier/);
+  git(cwd, 'branch', '-d', 'earlier');
+  assert.doesNotMatch(await branches(), /earlier/);
+});
+
+test('the on-demand branch list reaches beyond the first briefing', async () => {
+  const cwd = repo('branch-cap');
+  const { note, branches } = branchContext(cwd, Array.from({ length: 15 }, (_, i) => ({ key: 'codex:cap-' + i, cwd, updatedAt: NOW - 60_000 })));
+  assert.match(await note(), /branches: true/);
+  assert.equal((await branches()).match(/codex:cap-/g)?.length, 15);
+});
+
+test('a folder without Git gets no branch briefing', async () => {
+  const cwd = tmpDir('no-repo');
+  const { note } = branchContext(cwd, [{ key: 'codex:plain', cwd, updatedAt: NOW - 60_000, gitBranch: 'stale-name' }]);
+  assert.equal(await note(), '');
 });
 
 // ---- run ---------------------------------------------------------------------------------------------------------------
