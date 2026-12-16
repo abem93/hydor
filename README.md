@@ -361,6 +361,9 @@ On a Mac, the app puts the command on your PATH by itself.
 
 **Agents and work that runs by itself**
 
+- [Team and Plans](docs/guide/01-start.md#find-your-way-around) are in the top bar for administrators, or in the menu on a phone.
+  Review requests in **Team** and see which sessions are working or waiting. In **Plans**, follow a session's progress
+  and see which subagent, job or reply it needs to continue.
 - **Agents of your own**: describe one and it is drafted for you, with schedules, a model tier, a monthly budget and
   the agents it may hand work to. Every change is a version, examples check it still does its job, and it travels as
   a file to install on another Hydor ([agents](docs/guide/05-agents.md)).
@@ -413,6 +416,8 @@ On a Mac, the app puts the command on your PATH by itself.
   [Grayling](https://github.com/algoprog/grayling) on your computer (on from the start: about 1.2 GB downloaded the first time
   you type). Nothing you type leaves it
   ([word suggestions](docs/guide/09-documents-voice.md#word-suggestions-as-you-type)).
+- In [Files](docs/guide/19-files-git.md#browse-a-folder) on a computer, keep folders open in tabs, press Space to preview
+  a file and choose **New session** to give an agent the files and folders you picked.
 - **Everything you keep is in the files of its project**: a project's details (from the sidebar) have a **Files** tab
   with tiles that show each file's picture and an **Upload** button. The pages, documents, slides, spreadsheets,
   pictures, videos and sounds made for it are real files in its folder (Word, Excel, PowerPoint and the like), kept in

@@ -18,7 +18,16 @@ Jede Unterhaltung mit einem Agenten ist eine **Sitzung**. Sitzungen laufen weite
 
 ## Orientierung
 
-Der Bildschirm besteht aus drei Teilen:
+Mit einem Administratorkonto siehst du auf dem Computer oberhalb der Leiste eine zusätzliche Menüleiste. In schmalen Fenstern siehst du bei manchen Schaltflächen nur das Symbol.
+
+- **Sitzungen** bringt dich zur letzten Sitzung in diesem Fenster zurück. Wenn du noch keine geöffnet hast, kommst du zur Startseite.
+- Unter [**Team**](/team) siehst du Anfragen auf diesem Computer. Du kannst eine Freigabe direkt auf der Karte erteilen oder eine Anfrage öffnen. Filtere die Sitzungen nach **Arbeitet** oder **Warten**. Auch die Zahl der laufenden Sitzungen führt hierher.
+- [**Pläne**](/plans) zeigt den aktuellen Schritt und wie Sitzungen einander Arbeit übergeben. Du siehst, auf welchen Subagenten, welchen Job oder welche Antwort eine Sitzung wartet. Wähle unter **Sitzungsplan** eine Sitzung aus, um ihre Schritte und Notizen zu sehen. Zum Bearbeiten öffnest du den Plan in der Unterhaltung.
+- Öffne [**Dateien**](/files) oder [**Zeitpläne**](/agents/schedules), wechsle zwischen Hell und Dunkel oder öffne mit **Hydor durchsuchen** dasselbe Suchfeld wie mit Strg+K.
+
+Auf dem Handy findest du **Team** und **Pläne** unter **Menü**. Beide Seiten findest du auch über die Suche.
+
+Der übrige Bildschirm besteht aus drei Teilen.
 
 - Der **Leiste**, einem schmalen Streifen mit Werkzeugen ganz links.
 - Einer **Spalte** daneben auf manchen Seiten: der **Seitenleiste** mit deinen Sitzungen auf der Startseite und in einer Sitzung, oder der eigenen Liste von Apps, Agenten, Hilfe oder Einstellungen.
@@ -695,6 +704,7 @@ Nach der Tour weisen Tipps auf den Rest der App hin, jeweils einen Teil nach dem
 ## Agenten fragen
 
 - „Welche meiner Sitzungen warten gerade auf mich, und was braucht jede davon?“
+- „Wie weit ist mein Bericht und auf wessen Antwort wartet die Sitzung?“
 - „Was macht jede meiner laufenden Sitzungen gerade?“
 - „Starte eine Codex-Sitzung in ~/code/shop, die dafür sorgt, dass die Checkout-Tests bestehen.“
 - „Finde die Sitzung, in der wir die Lissabon-Reise geplant haben, und hefte sie an.“

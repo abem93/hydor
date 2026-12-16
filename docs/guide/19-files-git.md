@@ -32,14 +32,14 @@ Below, a card for each tool; its title, or **Open**, opens its tab:
 
 ## Open the Files page
 
-Click **Files** on the rail, or go to [Files](/files). On a computer the page has two parts:
+Open [Files](/files) from the rail or the top bar. On a computer you can keep several folders and files open at once.
 
-- On the left, the **places**: the files you opened lately, your home folder, folders you pinned, your projects' folders, the folders sessions worked in, and the trash (see [Places](/guide/files-git#places)).
-- On the right, the folder you are in, with what is in it (see [Browse a folder](/guide/files-git#browse-a-folder)). Files you open show there too, each in a tab: the first tab goes back to the folder.
+- On the left, **Places** lists recent files, folders and the trash (see [Places](/guide/files-git#places)).
+- The folder tab shows the current folder and its contents (see [Browse a folder](/guide/files-git#browse-a-folder)). Press **+** to open another tab at the same place. Each folder tab keeps its own history, filter, selection and scroll position while the app is open.
 
-![The Files page: the places on the left, and the folder you are in on the right, as tiles with a picture of each file](images/files-git-files.webp)
+![The Files page with Places beside the open folder](images/files-git-files.webp)
 
-In a small window, the places fold into a button at the right of the title: it names the folder you are in, and a click on it lists the places.
+The buttons at the ends of the tab bar show or hide **Places** on the left and the inspector on the right. In a narrow window they open over the folder.
 
 On a phone the folder fills the screen. Its name at the top right opens the places, from the bottom of the screen; **‹** with the folder above's name, under the title, goes up a folder, and your phone's Back goes to the folder you were in before. A file opens on a page of its own, with **Back**.
 
@@ -64,26 +64,26 @@ Other ways in:
 - **Sessions worked in**: the folders sessions worked in lately.
 - **Trash**: what you deleted (see [Delete and put back](/guide/files-git#delete-and-put-back)).
 
-On a computer, drop files or rows on a folder among the places to put them there.
+Expand a folder in **Places** with its arrow. Ctrl+click (⌘+click on a Mac) or middle-click to open it in a new tab. Drop files on a folder here or on its tab.
 
 ## Browse a folder
 
-The bar over the folder holds, from the left:
+Use **Back** and **Forward** to retrace your steps in the current tab. The folder bar also has these controls.
 
 - **The folder above** (the up arrow).
 - The folder's path, in steps: a house for your home folder, then **code › shop**; a folder outside your home folder starts from **Computer** (`/`).
   - Click a step to go there, or drop rows on it to move them there.
   - A long path folds its middle into **…**, which lists the folders between.
-  - The last step, or the small arrow beside it, opens **Go to a folder**.
-- **Find in** *the folder*: narrows the list to the names that hold what you type, as you type. Enter, or the line **Search everything in … for "…", inside files too** at the top of the list, searches every folder under this one, file names and what is in the files (see [Search files](/guide/files-git#search-files)).
-- **Upload**: uploads files into the folder you are in (see [Upload files and folders](#upload-files-and-folders)). Its arrow (**More ways to upload**) has **Upload files** and **Upload a folder**.
+  - Click the last folder or the pencil to type a path such as `~/code` or `../notes`, then press Enter. The little arrow opens **Go to a folder**.
+- **Filter** narrows the list by name as you type. Press Enter to search names and contents in subfolders too (see [Search files](/guide/files-git#search-files)).
+- **Upload files** adds files to this folder (see [Upload files and folders](#upload-files-and-folders)). The arrow beside **New folder** opens **New**.
 - **New**: **New folder**, **New file**, **New notebook**, **Upload files** and **Upload a folder**. In a project's **Files** tab it also makes what the app makes, in the project (see [Files](/guide/projects#files)).
-- **As a list** or **As tiles, with pictures**: the switch between the two ways to show a folder. Folders show as tiles at first, until you pick the list yourself; the browser keeps your pick.
+- Switch between **As a list** and **As tiles, with pictures**. On a computer, the Files page starts with a list. The browser remembers your choice.
 - **More** (⋯): **Sort by** (**Name**, **Date changed**, **Size** or **Kind**, and **The other way round**), **Show hidden files**, **Pin to Places**, **New session in this folder**, **Open a terminal here**, **Copy path**, **Show in Finder**, **Show in File Explorer** or **Show in folder** (in the desktop app; see [Work with files and folders](/guide/files-git#work-with-files-and-folders)), **Download as .zip** and **Refresh**.
 
 ![A folder as a list, with the bar above it, two folders opened in place, and the letters git puts beside files: U for a new file, M for a changed one](images/files-git-folder.webp)
 
-**Tiles** are how folders show at first. Each tile has a picture of the file on top (4:3), a small badge with its kind for documents and the like (PDF, Word, Sheet, CSV, Slides, Notebook, LaTeX, HTML, Markdown, JSON, E-book, Archive, SVG, GIF, Video, Audio), its name and when it changed ("Changed 2 h ago"), and a ⋯ that shows when you point at it. A folder is a folder tile. The picture is:
+**Tiles** show the name, a picture and, for some files, a badge such as PDF or CSV. Point to a tile for its ⋯ menu. The picture depends on the file.
 
 - for pictures, the picture itself; for videos, a frame;
 - for PDFs, the first page; for Word, PowerPoint, Excel and OpenDocument files, their first page, slide or cells (or the picture the file carries);
@@ -97,11 +97,11 @@ A file it cannot draw (a kind it does not know, no tool for it here, a file that
 
 **The list** puts folders first. In it, pictures show a small thumbnail in place of their icon. For each thing it shows its name, when it changed ("just now", "5 min ago", the time for today, "Yesterday", or the date) and its size. Click a column's title to sort by it, and again for the other way round.
 
-In a narrow window the bar keeps the field behind a search button, and **As a list** and **As tiles, with pictures** move under **More**; the date and size columns give way to the names.
+On the Files page, click once to select a file or folder. The inspector shows a preview and details. For a saved page, it also links to the original session if available.
 
-- Click a folder to go into it, or its arrow to open it in place, as in a tree; the folder remembers which of its folders were open.
-- Click a file to open it.
-- The line at the bottom counts the folders and files and adds up their size.
+- Double-click or press Enter to open. On a touchscreen, tap once. In a project's Files tab, a single click opens the item too. A folder's arrow expands it in place.
+- Press Space for a read-only **Quick Look**. Use the arrow keys to browse, Enter to open and Esc to close. It lists up to 400 entries in a folder, shows text or code under 1 MB and plays audio or video. Other files may show only a thumbnail or icon.
+- The bottom bar shows the item count and the size of selected files.
 - The list refreshes every 5 seconds while you look at it, so files the agents make appear on their own.
 
 On a phone each row shows the size and date under the name; the search button opens the field, **More** holds **As a list**, **As tiles, with pictures** and **Pick several** too, and the **+** button at the bottom right adds a folder, a file or uploads.
@@ -124,7 +124,7 @@ Inside a git repository (a folder whose history git keeps), files with changes s
 
 Every row has a menu. Point at the row and click **More** (⋯) at its end, or right-click it; on a phone, tap its ⋯. It holds:
 
-- **Open**.
+- **Open**. For a folder, you can also choose **Open in new tab** on a computer.
 - **Edit the picture** or **Edit the video** (a picture or a video): it opens in the picture or video editor, where **Save** writes over the file (its old version goes to the Trash) and **Save a copy** puts "name (edited)" beside it (see [Edit pictures and videos](/guide/library#edit-pictures-and-videos)).
 - **Start a session with it** (a file; see [Start a session with files](/guide/files-git#start-a-session-with-files)), or **New session in this folder** (a folder: the start page, with that folder picked).
 - **Add to a project** (see [Add files to a project](/guide/files-git#add-files-to-a-project)).
@@ -143,25 +143,30 @@ To act on several things at once, pick them:
 - On a computer, click the box at the start of a row (it shows when you point at the row), Ctrl+click (⌘+click on a Mac) to add one, Shift+click to pick everything from the last one picked, or press Ctrl+A for all.
 - On a phone, press and hold a row, then tap the others; or **More** → **Pick several**.
 
-The bar then says how many are picked, with **Start a session**, **Add to a project**, **Move to**, **Delete**, and **More** (⋯) for the rest of the menu: **Copy to**, **Copy paths**, **Download as .zip** and so on. ✕ (or Esc) unpicks them all.
+The bar shows how many items you picked. Use ⋯ for actions such as moving, copying or deleting the items together. On a phone the actions are above the list. ✕ clears your selection.
 
 ### Use the keyboard
 
-With the list in use (click it first), on a computer:
+First click in the list or grid on the Files page. On a Mac, use ⌘ for Ctrl and Option for Alt.
 
 | Keys | What they do |
 | --- | --- |
 | ↑ ↓ | Move to the row above or below (Shift picks as it goes) |
 | → ← | Open or close a folder in place; in tiles, the tile beside |
 | Enter | Open |
-| Space | Pick or unpick |
-| Backspace | The folder above |
+| Space | **Quick Look** |
+| Alt+← / Alt+→ | **Back** / **Forward** |
+| Ctrl+F / Ctrl+L | **Filter** / Edit the folder path |
+| Ctrl+Shift+N | **New folder** |
+| Ctrl+X / Ctrl+C / Ctrl+V | **Cut** / **Copy** / **Paste** |
+| Shift+F10 | Open the item's menu |
+| Backspace / Alt+↑ | Go up a folder |
 | Delete | Delete |
 | F2 | Rename |
 | Ctrl+A | Pick all |
-| Esc | Unpick all, then empty the field |
+| Esc | Clear the file clipboard, then the selection, then the filter |
 
-Typing a letter starts **Find in** with it.
+Typing a letter starts filtering. If your browser takes Ctrl+L, use the pencil beside the path.
 
 ### Make a file or folder
 
@@ -182,6 +187,8 @@ A folder can't go into itself, and moving replaces nothing: if the place already
 
 - **Duplicate** makes a copy beside it, named with "copy" after the name (`report copy.pdf`, then `report copy 2.pdf`).
 - **Copy to** copies into another folder, picked as for **Move to**. If the name is taken there, the copy is named the same way. **Show** on the message opens that folder.
+
+On the Files page, choose **Cut** or **Copy**, open the destination folder and choose **Paste**. This works across tabs in the same Hydor window and leaves the system clipboard alone. Save edits before moving a file. A cut takes effect only when you paste.
 
 ### Delete and put back
 
@@ -237,9 +244,9 @@ Things you kept in a project before Hydor did this get their files shortly after
 
 **Open one.** In **Files** and in a project's **Files** tab, the file has a badge saying what it is (**Document**, **Slides**, **Picture**…).
 
-- A click opens it in Hydor's editor, or the picture's, video's or sound's own page, with its versions, comments and sharing.
+- Open it in Hydor's editor or on the picture, video or sound page to see versions, comments and sharing.
 - Its ⋯ menu is a file's menu (see [Work with files and folders](/guide/files-git#work-with-files-and-folders)); what belongs to the thing itself, such as sharing it, exporting it or moving it to **No project**, is on the page that opens.
-- A LaTeX document that is a folder has the **LaTeX** badge: a click opens the folder, and its main.tex there opens the document in Hydor's editor.
+- For a folder marked **LaTeX**, open the folder, then main.tex to edit the document.
 
 **Changes made outside Hydor.** When you, another program (such as Word) or an agent's script change the file, the change comes back in as a new version, which the thing's versions show as **changed in its file**. A picture, a video or a sound keeps the one it was among its **Earlier versions**.
 
@@ -262,19 +269,19 @@ Things you kept in a project before Hydor did this get their files shortly after
 
 To have a new session start with some files:
 
-1. Open the menu of a file (or pick several) and click **Start a session with it** (or **Start a session**, on the bar of what is picked).
+1. On a computer, pick up to 20 files or folders and choose **New session** in the inspector or bottom bar. For a single file, its menu also offers **Start a session with it**. On a phone, pick the files and tap **Start a session**.
 2. The start page opens with them in the message box, each marked "on this computer". Remove one with its ✕, add files from your device with the paperclip, pick the agent and folder as usual.
 3. Type what to do with them and press **Start**.
 
-Nothing is uploaded: the message names each file by its path, so the agent opens it where it is, and pictures (PNG, JPEG, GIF and WebP up to 5 MB) also go to the model to look at. Up to 20 files go with one message.
+The message gives the agent the paths on this computer. No upload is needed. Pictures (PNG, JPEG, GIF and WebP up to 5 MB) also go to the model.
 
-For a folder, **New session in this folder** opens the start page with the session set to work in it.
+To work in the current folder, clear the selection and choose **Use folder**. You can also choose **New session in this folder** from a folder's menu.
 
 **Start a session with it** is also in a file's **More** (⋯) in the editor, in the window a file opens in over a session, on the cards of files an agent handed you, and on pictures an agent made.
 
 ## Upload files and folders
 
-- **Upload** in the bar uploads files into the folder you are in; its arrow (**More ways to upload**), and **New**, have **Upload files** and **Upload a folder**. On a phone, the **+** button → **Upload files** picks files or photos from the phone.
+- Choose **Upload files** or **New** → **Upload a folder**. On a phone, tap **+** → **Upload files** to pick files or photos.
 - On a computer, drag files or whole folders from your desktop onto the folder, onto a folder in it, or onto a place ("Drop files here to upload them"). Empty folders come along too.
 
 Uploads show in the **Uploads** panel at the bottom right: how much has gone, file by file. **Cancel** stops one, and ✕ clears a finished one from the panel. Big files go up in 32 MB pieces.
@@ -287,7 +294,7 @@ Before anything is sent, the app checks for files with the same names in that fo
 
 ## Open and edit a file
 
-Click a file in the folder. It opens in the editor, in a tab of its own. The first tab goes back to the folder (or the search, the recent files or the trash) you opened it from. The last 12 files you opened stay as tabs: click one to go back to it, and close it with its ✕ or a middle click. **Recent files**, among the places, lists the ones you opened lately.
+On a computer, open a file in its own tab. Choose a folder tab to return to browsing. The last 12 files stay in tabs. Close one with ✕ or a middle click. **Recent files** lists files you opened lately.
 
 ![A file open in the editor: its path and tools above the text, and the cursor, language, indentation and line ends below](images/files-git-editor.webp)
 
@@ -598,7 +605,7 @@ The search box (Ctrl+K, ⌘K on a Mac) finds files by name too, from the same fo
 
 ## Search files
 
-One search finds files by their names and by the text inside them, everywhere under a folder. Type in a folder's **Find in** field and press Enter, or go to [Search in files](/search).
+To search names and contents throughout a folder, type in **Filter** and press Enter, or go to [Search in files](/search).
 
 ![A search for "discount" in a folder: the file with that name first, then the matching lines in each file with the word marked](images/files-git-search.webp)
 
@@ -1077,6 +1084,7 @@ It takes a reading every 2 seconds while the page is open and keeps the last 10 
 
 ## Ask an agent
 
+- "Compare the two files I attached and list the changes without editing either one."
 - "In the file I have open, add a comment over each function saying what it does."
 - "Share my ~/Documents/Thesis folder with anyone who has the link, view only, for a week."
 - "Who has access to the notes.md file I have open?"

@@ -32,14 +32,14 @@ Abaixo, um cartão para cada ferramenta; o título dele, ou **Abrir**, abre a ab
 
 ## Abrir a página Arquivos
 
-Clique em **Arquivos** na barra de ícones ou vá para [Arquivos](/files). Em um computador, a página tem duas partes:
+Abra [Arquivos](/files) pela barra de ícones ou pela barra superior. No computador, você pode manter várias pastas e arquivos abertos ao mesmo tempo.
 
-- À esquerda, os **lugares**: os arquivos que você abriu recentemente, sua pasta pessoal, as pastas que você fixou, as pastas dos seus projetos, as pastas em que sessões trabalharam e a lixeira (veja [Lugares](/guide/files-git#places)).
-- À direita, a pasta em que você está, com o que há nela (veja [Navegar por uma pasta](/guide/files-git#browse-a-folder)). Os arquivos que você abre também aparecem aí, cada um em uma aba: a primeira aba volta para a pasta.
+- À esquerda, **Locais** reúne os arquivos recentes, as pastas e a lixeira (veja [Locais](/guide/files-git#places)).
+- A pasta atual e seu conteúdo (veja [Navegar por uma pasta](/guide/files-git#browse-a-folder)). Clique em **+** para abrir outra aba no mesmo lugar. Enquanto o app estiver aberto, cada aba de pasta mantém o histórico, o filtro, a seleção e a posição de rolagem.
 
-![A página Arquivos: os lugares à esquerda e a pasta em que você está à direita, como blocos com a imagem de cada arquivo](images/files-git-files.webp)
+![A página Arquivos com os locais ao lado da pasta aberta](images/files-git-files.webp)
 
-Em uma janela pequena, os lugares se recolhem em um botão à direita do título: ele mostra o nome da pasta em que você está, e um clique nele lista os lugares.
+Os botões nas pontas da barra de abas mostram ou ocultam **Locais** à esquerda e o painel de detalhes à direita. Em uma janela estreita, eles se abrem sobre a pasta.
 
 No celular, a pasta ocupa a tela toda. O nome dela, no alto à direita, abre os lugares, a partir da parte de baixo da tela; **‹** com o nome da pasta acima, sob o título, sobe uma pasta, e o botão Voltar do celular volta para a pasta em que você estava antes. Um arquivo abre em uma página própria, com **Voltar**.
 
@@ -64,26 +64,26 @@ Outras formas de chegar lá:
 - **Sessões trabalhadas em**: as pastas em que sessões trabalharam recentemente.
 - **Lixeira**: o que você excluiu (veja [Excluir e restaurar](/guide/files-git#delete-and-put-back)).
 
-Em um computador, solte arquivos ou linhas sobre uma pasta entre os lugares para colocá-los lá.
+Em **Locais**, clique na seta de uma pasta para expandi-la. Use Ctrl+clique (⌘+clique no Mac) ou o botão do meio do mouse para abrir a pasta em outra aba. Solte arquivos sobre uma pasta da lista ou sobre a aba dela.
 
 ## Navegar por uma pasta
 
-A barra acima da pasta contém, a partir da esquerda:
+Use **Voltar** e **Avançar** para percorrer o histórico da aba atual. A barra da pasta também tem os controles a seguir.
 
 - **A pasta acima** (a seta para cima).
 - O caminho da pasta, em etapas: uma casa para a sua pasta pessoal, depois **code › shop**; uma pasta fora da sua pasta pessoal começa em **Computador** (`/`).
   - Clique em uma etapa para ir até ela, ou solte linhas sobre ela para movê-las para lá.
   - Um caminho longo recolhe o meio em **…**, que lista as pastas intermediárias.
-  - A última etapa, ou a pequena seta ao lado dela, abre **Ir para uma pasta**.
-- **Buscar em** *a pasta*: reduz a lista aos nomes que contêm o que você digita, enquanto você digita. Enter, ou a linha **Pesquisar tudo em … por “…”, inclusive dentro dos arquivos** no alto da lista, pesquisa todas as pastas abaixo desta, nos nomes de arquivo e no que há dentro deles (veja [Pesquisar arquivos](/guide/files-git#search-files)).
-- **Enviar**: envia arquivos para a pasta em que você está (veja [Enviar arquivos e pastas](#upload-files-and-folders)). A seta dele (**Mais formas de enviar**) tem **Enviar arquivos** e **Enviar uma pasta**.
+  - Clique na última pasta ou no lápis, digite um caminho como `~/code` ou `../notes` e pressione Enter. A seta pequena abre **Ir para uma pasta**.
+- O campo **Filtrar** restringe a lista pelo nome enquanto você digita. Pressione Enter para pesquisar nomes e conteúdo também nas subpastas (veja [Pesquisar arquivos](/guide/files-git#search-files)).
+- **Enviar arquivos** adiciona arquivos a esta pasta (veja [Enviar arquivos e pastas](#upload-files-and-folders)). A seta ao lado de **Nova pasta** abre **Nova**.
 - **Nova**: **Nova pasta**, **Novo arquivo**, **Novo notebook**, **Enviar arquivos** e **Enviar uma pasta**. Na aba **Arquivos** de um projeto, ela também cria o que o app cria, dentro do projeto (veja [Arquivos](/guide/projects#files)).
-- **Como lista** ou **Como blocos, com imagens**: a alternância entre as duas formas de mostrar uma pasta. As pastas aparecem como blocos no início, até você escolher a lista; o navegador guarda a sua escolha.
+- Alterne entre **Como lista** e **Como blocos, com imagens**. No computador, a página **Arquivos** começa com uma lista. O navegador lembra sua escolha.
 - **Mais** (⋯): **Ordenar por** (**Nome**, **Data de alteração**, **Tamanho** ou **Tipo**, e **Ordem inversa**), **Mostrar arquivos ocultos**, **Fixar em Locais**, **Nova sessão nesta pasta**, **Abrir um terminal aqui**, **Copiar caminho**, **Mostrar no Finder**, **Mostrar no Explorador de Arquivos** ou **Mostrar na pasta** (no app para desktop; veja [Trabalhar com arquivos e pastas](/guide/files-git#work-with-files-and-folders)), **Baixar como .zip** e **Atualizar**.
 
 ![Uma pasta como lista, com a barra acima dela, duas pastas abertas no próprio lugar e as letras que o git coloca ao lado dos arquivos: U para um arquivo novo, M para um alterado](images/files-git-folder.webp)
 
-Os **blocos** são a forma como as pastas aparecem no início. Cada bloco tem no alto uma imagem do arquivo (4:3), um pequeno selo com o tipo dele para documentos e similares (PDF, Word, Sheet, CSV, Slides, Notebook, LaTeX, HTML, Markdown, JSON, E-book, Archive, SVG, GIF, Video, Audio), o nome e quando ele foi alterado (“Changed 2 h ago”), e um ⋯ que aparece quando você aponta para ele. Uma pasta é um bloco de pasta. A imagem é:
+Os **blocos** mostram o nome, uma imagem e, para alguns arquivos, uma etiqueta como PDF ou CSV. Passe o ponteiro sobre um bloco para ver o menu ⋯. A imagem depende do tipo de arquivo.
 
 - para imagens, a própria imagem; para vídeos, um quadro;
 - para PDFs, a primeira página; para arquivos Word, PowerPoint, Excel e OpenDocument, a primeira página, o primeiro slide ou as primeiras células (ou a imagem que o arquivo traz);
@@ -97,11 +97,11 @@ Um arquivo que ele não consegue desenhar (um tipo que ele não conhece, sem fer
 
 **A lista** coloca as pastas primeiro. Nela, as imagens mostram uma pequena miniatura no lugar do ícone. Para cada item, ela mostra o nome, quando foi alterado (“agora há pouco”, “há 5 min”, a hora, se for hoje, “Ontem”, ou a data) e o tamanho. Clique no título de uma coluna para ordenar por ela e, de novo, para inverter a ordem.
 
-Em uma janela estreita, a barra mantém o campo atrás de um botão de busca, e **Como lista** e **Como blocos, com imagens** vão para **Mais**; as colunas de data e tamanho dão lugar aos nomes.
+Na página **Arquivos**, clique uma vez para selecionar um arquivo ou uma pasta. O painel de detalhes mostra uma prévia. Se for uma página salva, o painel inclui um link para a sessão que a criou, quando disponível.
 
-- Clique em uma pasta para entrar nela, ou na seta dela para abri-la no próprio lugar, como em uma árvore; a pasta se lembra de quais das suas pastas estavam abertas.
-- Clique em um arquivo para abri-lo.
-- A linha na parte de baixo conta as pastas e os arquivos e soma o tamanho deles.
+- Clique duas vezes ou pressione Enter para abrir o item. Em uma tela sensível ao toque, basta tocar uma vez. Na aba **Arquivos** de um projeto, um clique também basta. A seta de uma pasta a expande no lugar.
+- Pressione Espaço para abrir a **Visualização rápida** em modo somente leitura. Use as setas para navegar, Enter para abrir o item e Esc para fechar a prévia. Ela mostra até 400 itens de uma pasta e arquivos de texto ou código com menos de 1 MB. Também reproduz áudio e vídeo. Outros arquivos podem aparecer apenas como miniatura ou ícone.
+- A barra inferior mostra o número de itens e o tamanho dos arquivos selecionados.
 - A lista é atualizada a cada 5 segundos enquanto você a olha, então os arquivos que os agentes criam aparecem sozinhos.
 
 No celular, cada linha mostra o tamanho e a data sob o nome; o botão de busca abre o campo, **Mais** contém **Como lista**, **Como blocos, com imagens** e também **Selecionar vários**, e o botão **+** no canto inferior direito adiciona uma pasta, um arquivo ou envia arquivos.
@@ -124,7 +124,7 @@ Dentro de um repositório git (uma pasta cujo histórico o git guarda), os arqui
 
 Toda linha tem um menu. Aponte para a linha e clique em **Mais** (⋯) no fim dela, ou clique nela com o botão direito; no celular, toque no ⋯. Ele contém:
 
-- **Abrir**.
+- **Abrir**. No computador, para uma pasta, você também pode escolher **Abrir em nova aba**.
 - **Editar a imagem** ou **Editar o vídeo** (uma imagem ou um vídeo): abre no editor de imagens ou de vídeos, onde **Salvar** grava por cima do arquivo (a versão antiga vai para a Lixeira) e **Salvar uma cópia** coloca “nome (edited)” ao lado dele (veja [Editar imagens e vídeos](/guide/library#edit-pictures-and-videos)).
 - **Começar uma sessão com ele** (um arquivo; veja [Começar uma sessão com arquivos](/guide/files-git#start-a-session-with-files)), ou **Nova sessão nesta pasta** (uma pasta: a página inicial, com essa pasta escolhida).
 - **Adicionar a um projeto** (veja [Adicionar arquivos a um projeto](/guide/files-git#add-files-to-a-project)).
@@ -143,25 +143,30 @@ Para agir em várias coisas de uma vez, selecione-as:
 - No computador, clique na caixa no início de uma linha (ela aparece quando você aponta para a linha), use Ctrl+clique (⌘+clique no Mac) para adicionar uma, Shift+clique para selecionar tudo a partir da última selecionada, ou pressione Ctrl+A para selecionar tudo.
 - No celular, mantenha uma linha pressionada e depois toque nas outras; ou **Mais** → **Selecionar vários**.
 
-A barra então mostra quantas estão selecionadas, com **Começar uma sessão**, **Adicionar a um projeto**, **Mover para**, **Excluir** e **Mais** (⋯) para o resto do menu: **Copiar para**, **Copiar caminhos**, **Baixar como .zip** e assim por diante. ✕ (ou Esc) desfaz toda a seleção.
+A barra mostra quantos itens você selecionou. Use ⋯ para mover, copiar ou excluir todos juntos. No celular, as ações ficam acima da lista. ✕ limpa a seleção.
 
 ### Usar o teclado
 
-Com a lista em uso (clique nela primeiro), no computador:
+Primeiro, clique dentro de uma pasta na página **Arquivos**. No Mac, use ⌘ no lugar de Ctrl e Option no lugar de Alt.
 
 | Teclas | O que fazem |
 | --- | --- |
 | ↑ ↓ | Ir para a linha acima ou abaixo (com Shift, seleciona ao passar) |
 | → ← | Abrir ou fechar uma pasta no lugar; em blocos, o bloco ao lado |
 | Enter | Abrir |
-| Espaço | Selecionar ou desmarcar |
-| Backspace | A pasta acima |
+| Espaço | **Visualização rápida** |
+| Alt+← / Alt+→ | **Voltar** / **Avançar** |
+| Ctrl+F / Ctrl+L | **Filtrar** / Editar o caminho da pasta |
+| Ctrl+Shift+N | **Nova pasta** |
+| Ctrl+X / Ctrl+C / Ctrl+V | **Recortar** / **Copiar** / **Colar** |
+| Shift+F10 | Abrir o menu do item |
+| Backspace / Alt+↑ | Subir uma pasta |
 | Delete | Excluir |
 | F2 | Renomear |
 | Ctrl+A | Selecionar tudo |
-| Esc | Desfazer a seleção e, depois, esvaziar o campo |
+| Esc | Limpar a área de transferência de arquivos, depois a seleção e por fim o filtro |
 
-Digitar uma letra inicia **Find in** com ela.
+Digite uma letra para começar a filtrar. Se o navegador usar Ctrl+L, clique no lápis ao lado do caminho.
 
 ### Criar um arquivo ou uma pasta
 
@@ -182,6 +187,8 @@ Uma pasta não pode ir para dentro de si mesma, e mover não substitui nada: se 
 
 - **Duplicar** cria uma cópia ao lado, com “copy” depois do nome (`report copy.pdf`, depois `report copy 2.pdf`).
 - **Copiar para** copia para outra pasta, escolhida como em **Mover para**. Se o nome já existir lá, a cópia recebe um nome da mesma forma. **Mostrar** na mensagem abre essa pasta.
+
+Na página **Arquivos**, escolha **Recortar** ou **Copiar**, abra a pasta de destino e escolha **Colar**. Isso funciona entre abas da mesma janela do Hydor e preserva a área de transferência do sistema. Salve as alterações antes de mover o arquivo. Ao recortar, o arquivo só é movido quando você o cola.
 
 ### Excluir e restaurar
 
@@ -237,9 +244,9 @@ Os itens que você manteve em um projeto antes de o Hydor fazer isso ganham os a
 
 **Abrir um item.** Em **Arquivos** e na aba **Arquivos** de um projeto, o arquivo tem uma etiqueta que diz o que ele é (**Documento**, **Slides**, **Imagem**…).
 
-- Um clique o abre no editor do Hydor, ou na página própria da imagem, do vídeo ou do som, com as versões, os comentários e o compartilhamento dele.
+- Abra o arquivo no editor do Hydor ou na página da imagem, do vídeo ou do áudio para ver versões, comentários e opções de compartilhamento.
 - O menu ⋯ dele é o menu de um arquivo (veja [Trabalhar com arquivos e pastas](/guide/files-git#work-with-files-and-folders)); o que pertence ao próprio item, como compartilhá-lo, exportá-lo ou movê-lo para **Nenhum projeto**, fica na página que se abre.
-- Um documento LaTeX que é uma pasta tem a etiqueta **LaTeX**: um clique abre a pasta, e o main.tex dela abre o documento no editor do Hydor.
+- Se a pasta tiver a etiqueta **LaTeX**, abra a pasta e depois main.tex para editar o documento.
 
 **Alterações feitas fora do Hydor.** Quando você, outro programa (como o Word) ou um script de um agente altera o arquivo, a alteração volta como uma nova versão, que as versões do item mostram como **alterado no arquivo**. Uma imagem, um vídeo ou um som guarda a que era entre suas **Versões anteriores**.
 
@@ -262,19 +269,19 @@ Os itens que você manteve em um projeto antes de o Hydor fazer isso ganham os a
 
 Para fazer uma nova sessão começar com alguns arquivos:
 
-1. Abra o menu de um arquivo (ou selecione vários) e clique em **Começar uma sessão com ele** (ou em **Começar uma sessão**, na barra do que foi selecionado).
-2. A página inicial abre com eles na caixa de mensagem, cada um marcado como “on this computer”. Remova um com o ✕ dele, adicione arquivos do seu dispositivo com o clipe de papel e escolha o agente e a pasta como de costume.
+1. No computador, selecione até 20 arquivos ou pastas e escolha **Nova sessão** no painel de detalhes ou na barra inferior. O menu de um arquivo também oferece **Começar uma sessão com ele**. No celular, selecione os arquivos e toque em **Começar uma sessão**.
+2. A página inicial abre com eles na caixa de mensagem, cada um marcado como “neste computador”. Remova um com o ✕ dele, adicione arquivos do seu dispositivo com o clipe de papel e escolha o agente e a pasta como de costume.
 3. Digite o que fazer com eles e pressione **Início**.
 
-Nada é enviado: a mensagem cita cada arquivo pelo caminho dele, então o agente o abre onde ele está, e as imagens (PNG, JPEG, GIF e WebP de até 5 MB) também vão para o modelo olhar. Até 20 arquivos vão com uma mensagem.
+A mensagem informa ao agente os caminhos neste computador. Não é preciso fazer upload. As imagens (PNG, JPEG, GIF e WebP de até 5 MB) também são enviadas ao modelo.
 
-Para uma pasta, **Nova sessão nesta pasta** abre a página inicial com a sessão configurada para trabalhar nela.
+Para trabalhar na pasta atual, limpe a seleção e escolha **Usar pasta**. Você também pode escolher **Nova sessão nesta pasta** no menu de uma pasta.
 
 **Começar uma sessão com ele** também fica no **Mais** (⋯) de um arquivo no editor, na janela em que um arquivo abre sobre uma sessão, nos cartões de arquivos que um agente entregou a você e nas imagens que um agente criou.
 
 ## Enviar arquivos e pastas
 
-- **Enviar** na barra envia arquivos para a pasta em que você está; a seta dele (**Mais formas de enviar**) e **Nova** têm **Enviar arquivos** e **Enviar uma pasta**. No celular, o botão **+** → **Enviar arquivos** escolhe arquivos ou fotos do celular.
+- Escolha **Enviar arquivos** ou **Nova** → **Enviar uma pasta**. No celular, toque em **+** → **Enviar arquivos** para escolher arquivos ou fotos.
 - No computador, arraste arquivos ou pastas inteiras da sua área de trabalho para a pasta, para uma pasta dentro dela ou para um local (“Drop files here to upload them”). Pastas vazias também vão junto.
 
 Os envios aparecem no painel **Envios**, no canto inferior direito: quanto já foi, arquivo por arquivo. **Cancelar** interrompe um, e ✕ tira do painel um envio concluído. Arquivos grandes são enviados em partes de 32 MB.
@@ -287,7 +294,7 @@ Antes de qualquer coisa ser enviada, o app verifica se há arquivos com os mesmo
 
 ## Abrir e editar um arquivo
 
-Clique em um arquivo na pasta. Ele abre no editor, em uma aba própria. A primeira aba volta para a pasta (ou a busca, os arquivos recentes ou a lixeira) de onde você o abriu. Os últimos 12 arquivos que você abriu ficam como abas: clique em uma para voltar a ele e feche-a com o ✕ ou com um clique do meio. **Arquivos recentes**, entre os locais, lista os que você abriu há pouco.
+No computador, cada arquivo abre em sua própria aba. Escolha uma aba de pasta para voltar a navegar. Os últimos 12 arquivos ficam abertos em abas. Feche uma aba com ✕ ou com o botão do meio do mouse. **Arquivos recentes** lista os arquivos que você abriu há pouco.
 
 ![Um arquivo aberto no editor: o caminho e as ferramentas acima do texto, e o cursor, a linguagem, a indentação e as quebras de linha abaixo](images/files-git-editor.webp)
 
@@ -598,7 +605,7 @@ A caixa de pesquisa (Ctrl+K, ⌘K no Mac) também encontra arquivos pelo nome, n
 
 ## Pesquisar em arquivos
 
-Uma só pesquisa encontra arquivos pelo nome e pelo texto dentro deles, em qualquer lugar sob uma pasta. Digite no campo **Find in** de uma pasta e pressione Enter, ou vá para [Pesquisar em arquivos](/search).
+Para pesquisar nomes e conteúdo em toda a pasta, digite no campo **Filtrar** e pressione Enter ou vá para [Pesquisar em arquivos](/search).
 
 ![Uma pesquisa por “discount” em uma pasta: primeiro o arquivo com esse nome, depois as linhas correspondentes em cada arquivo, com a palavra marcada](images/files-git-search.webp)
 
@@ -1077,6 +1084,7 @@ Ele faz uma leitura a cada 2 segundos enquanto a página está aberta e guarda o
 
 ## Peça a um agente
 
+- “Compare os dois arquivos que anexei e liste as diferenças sem alterar nenhum deles.”
 - "No arquivo que tenho aberto, adicione um comentário acima de cada função dizendo o que ela faz."
 - "Compartilhe minha pasta ~/Documents/Thesis com quem tiver o link, somente para visualização, por uma semana."
 - "Quem tem acesso ao arquivo notes.md que tenho aberto?"

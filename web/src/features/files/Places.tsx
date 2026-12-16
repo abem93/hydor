@@ -2,13 +2,15 @@
 // each one a click away and a place to drop rows on; the last opens a field to go to any folder. And the
 // places: the files opened lately, home, folders you pinned, your spaces' folders, the folders sessions worked
 // in lately, and the trash. Each folder among them takes rows (and files from the computer) dropped on it.
-import { useRef, useState, type DragEvent, type ReactNode } from 'react';
-import { ChevronDown, ChevronRight, Clock, Folder, FolderOpen, House, Pin, Search, Trash2, X } from 'lucide-react';
+import { useEffect, useRef, useState, type DragEvent, type ReactNode } from 'react';
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Clock, Folder, FolderOpen, House, Pencil, Pin, Search, Trash2, X } from 'lucide-react';
 import { FolderFinder, useRecentFolders } from '../../components/FolderPicker';
-import { cx, MenuItem, Popover } from '../../components/ui';
+import { cx, IconButton, MenuItem, Popover } from '../../components/ui';
 import { basename, dirname, inside, isWinPath, joinPath, pathParts, sepOf, tildify } from '../../lib/format';
 import { go } from '../../lib/nav';
-import { useApp } from '../../lib/store';
+import { toast, toastError, useApp, useUI } from '../../lib/store';
+import { api } from '../../lib/api';
+import { resolveAddress } from './folderNavigation';
 import { SpaceMark } from '../spaces/parts';
 import { useSpaces } from '../spaces/state';
 import { dropInto, takesDrop } from './actions';
@@ -92,18 +94,45 @@ export function Crumbs({
   dir,
   onDir,
   base,
+  editable,
   after,
   className,
 }: {
   dir: string;
   onDir: (d: string) => void;
   base?: { path: string; label: string; icon?: ReactNode };
+  editable?: boolean;
   after?: () => void;
   className?: string;
 }) {
   const home = useApp((s) => s.boot?.home) ?? '';
   const [find, setFind] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [address, setAddress] = useState(dir);
+  const input = useRef<HTMLInputElement>(null);
+  const edit = () => { setAddress(dir); setEditing(true); };
+  const submit = async () => {
+    const field = input.current;
+    if (!field || !address.trim()) return;
+    const p = resolveAddress(address, dir, home);
+    try {
+      const st = await api<{ exists: boolean; dir?: boolean }>(`/api/fs/stat?path=${encodeURIComponent(p)}`);
+      if (field !== input.current || field.value !== address) return;
+      if (!st.exists || !st.dir) {
+        field.focus();
+        return toast('This folder can’t be opened', 'error');
+      }
+      setEditing(false);
+      onDir(p);
+    } catch (e) {
+      if (field === input.current) toastError(e);
+    }
+  };
   const [fold, setFold] = useState(false);
+  const crumbs = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (editable && !editing && crumbs.current) crumbs.current.scrollLeft = crumbs.current.scrollWidth;
+  }, [editable, editing, dir]);
   const findRef = useRef<HTMLButtonElement>(null);
   const foldRef = useRef<HTMLButtonElement>(null);
   const lead = useFolderLead((p) => (setFind(false), onDir(p)), dir);
@@ -124,13 +153,23 @@ export function Crumbs({
   // Five or more: the first, a fold with those between, and the last two.
   const folded = steps.length > 4 ? steps.slice(1, -2) : [];
   const shown = folded.length ? [steps[0], null, ...steps.slice(-2)] : steps;
+  if (editing) return (
+    <form className="flex min-w-0 flex-1 items-center gap-1" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+      <input ref={input} autoFocus onFocus={(e) => e.target.select()} aria-label="Folder path" value={address}
+        onChange={(e) => setAddress(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && setEditing(false)}
+        spellCheck={false} autoCapitalize="none" autoComplete="off"
+        className="h-[30px] min-w-0 flex-1 rounded-lg border border-line-2 bg-bg px-2 text-[13px] outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+      <IconButton type="submit" label="Go to path" size="sm" disabled={!address.trim()}><ArrowRight size={15} /></IconButton>
+      <IconButton type="button" label="Cancel" size="sm" onClick={() => setEditing(false)}><X size={14} /></IconButton>
+    </form>
+  );
   const sep = <ChevronRight size={13} className="shrink-0 text-fg-3/60" />;
   return (
-    <nav aria-label="Where this folder is" className={cx('flex min-w-0 items-center gap-0.5', className)}>
+    <nav ref={crumbs} aria-label="Where this folder is" className={cx('flex min-w-0 items-center gap-0.5', className)}>
       {shown.map((s, i) => {
         const last = i === shown.length - 1;
         return (
-          <span key={s ? s.dir : '…'} className={cx('flex items-center gap-0.5', last ? 'min-w-0' : 'shrink-0')}>
+          <span key={s ? s.dir : '…'} className={cx('flex items-center gap-0.5', last && !editable ? 'min-w-0' : 'shrink-0')}>
             {i > 0 && sep}
             {!s ? (
               <button
@@ -147,7 +186,8 @@ export function Crumbs({
               <Step dir={s.dir} label={s.label} appLabel={s.appLabel} icon={s.icon} onDir={() => {}} last />
             ) : last ? (
               <span className="flex min-w-0 items-center">
-                <Step dir={s.dir} label={s.label} appLabel={s.appLabel} icon={s.icon} onDir={() => setFind(true)} last />
+                <Step dir={s.dir} label={s.label} appLabel={s.appLabel} icon={s.icon} onDir={() => editable ? edit() : setFind(true)} last />
+                {editable && <IconButton data-edit-path label="Edit path" size="sm" onClick={edit}><Pencil size={13} /></IconButton>}
                 <button
                   ref={findRef}
                   type="button"
@@ -179,6 +219,13 @@ export function Crumbs({
   );
 }
 
+interface PlaceTree {
+  dir: string | null;
+  onDir: (dir: string) => void;
+  onNewTab: (dir: string) => void;
+  depth: number;
+}
+
 function PlaceRow({
   icon,
   label,
@@ -188,6 +235,7 @@ function PlaceRow({
   drop,
   after,
   onUnpin,
+  tree,
   appLabel,
 }: {
   icon: ReactNode;
@@ -198,43 +246,78 @@ function PlaceRow({
   drop?: string;
   after?: () => void;
   onUnpin?: () => void;
+  tree?: PlaceTree;
   appLabel?: boolean;
 }) {
   const d = useDropOn(drop ?? null, after);
+  const [expanded, setExpanded] = useState(false);
+  const [children, setChildren] = useState<string[] | null>(null);
+  const [limit, setLimit] = useState(100);
+  const hidden = useUI((s) => s.showHidden);
+  useEffect(() => {
+    if (!expanded || !drop) return;
+    setLimit(100);
+    const ctrl = new AbortController();
+    setChildren(null);
+    api<{ entries: { path: string }[] }>(`/api/fs/list?path=${encodeURIComponent(drop)}&dirs=1${hidden ? '&hidden=1' : ''}`, { signal: ctrl.signal }).then(
+      (r) => { if (!ctrl.signal.aborted) setChildren(r.entries.map((entry) => entry.path)); },
+      (e) => { if (!ctrl.signal.aborted) { setExpanded(false); toastError(e); } },
+    );
+    return () => ctrl.abort();
+  }, [expanded, drop, hidden]);
   return (
-    <div
-      className={cx('group flex items-center rounded-lg transition-colors', active ? 'bg-bg-3 text-fg' : 'text-fg-2 hover:bg-bg-2 hover:text-fg', d.on && 'bg-accent/15 ring-1 ring-accent/50')}
-      {...d.props}
-    >
-      <button
-        type="button"
-        onClick={onClick}
-        title={title}
-        aria-current={active ? 'page' : undefined}
-        className="flex h-8 min-w-0 flex-1 items-center gap-2.5 px-2.5 text-left text-[13.5px] max-md:h-11 max-md:text-[15px]"
+    <>
+      <div
+        className={cx('files-place group flex items-center rounded-lg transition-colors', active ? 'bg-bg-3 text-fg' : 'text-fg-2 hover:bg-bg-2 hover:text-fg', d.on && 'bg-accent/15 ring-1 ring-accent/50')}
+        {...d.props}
       >
-        <span className="flex w-4 shrink-0 items-center justify-center text-fg-3">{icon}</span>
-        {/* App labels are translatable; user-provided folder names stay untouched. */}
-        <span translate={appLabel ? undefined : "no"} className="min-w-0 truncate">
-          {label}
-        </span>
-      </button>
-      {onUnpin && (
+        {tree && drop && tree.depth < 8 ? (
+          <button type="button" aria-label={expanded ? `Collapse ${label}` : `Expand ${label}`} aria-expanded={expanded}
+            className="flex size-6 shrink-0 items-center justify-center rounded-md text-fg-3 hover:bg-bg-3 hover:text-fg"
+            onClick={() => setExpanded(!expanded)}>
+            <ChevronRight size={12} className={cx('motion-safe:transition-transform', expanded && 'rotate-90')} />
+          </button>
+        ) : tree && <span className="w-6 shrink-0" />}
         <button
           type="button"
-          onClick={onUnpin}
-          aria-label={`Unpin ${label}`}
-          title="Unpin from Places"
-          className="mr-1 flex size-6 shrink-0 items-center justify-center rounded-md text-fg-3 opacity-0 group-hover:opacity-100 hover:bg-bg-3 hover:text-fg max-md:hidden"
+          onClick={(e) => tree && drop && (e.metaKey || e.ctrlKey) ? tree.onNewTab(drop) : onClick()}
+          onAuxClick={(e) => e.button === 1 && drop && tree?.onNewTab(drop)}
+          title={title}
+          aria-current={active ? 'page' : undefined}
+          className={cx('flex h-8 min-w-0 flex-1 items-center gap-2.5 text-left max-md:h-11 max-md:text-[15px]', tree ? 'pr-1 text-[13px] font-[465]' : 'px-2.5 text-[13.5px]')}
         >
-          <X size={13} />
+          <span className={cx('flex w-4 shrink-0 items-center justify-center', onUnpin ? 'text-warn' : tree ? drop ? 'text-busy' : 'text-accent' : 'text-fg-3')}>{icon}</span>
+          {/* App labels are translatable; user-provided folder names stay untouched. */}
+          <span translate={appLabel ? undefined : "no"} className="min-w-0 truncate">
+            {label}
+          </span>
         </button>
+        {onUnpin && (
+          <button
+            type="button"
+            onClick={onUnpin}
+            aria-label={`Unpin ${label}`}
+            title="Unpin from Places"
+            className="mr-1 flex size-6 shrink-0 items-center justify-center rounded-md text-fg-3 opacity-0 group-hover:opacity-100 hover:bg-bg-3 hover:text-fg focus-visible:opacity-100 max-md:hidden"
+          >
+            <X size={13} />
+          </button>
+        )}
+      </div>
+      {tree && expanded && (
+        <div className="ml-3 border-l border-line pl-px">
+          {children?.length ? children.slice(0, limit).map((p) => (
+            <PlaceRow key={p} icon={<Folder size={15} />} label={basename(p)} title={p} active={tree.dir === p}
+              tree={{ ...tree, depth: tree.depth + 1 }} drop={p} onClick={() => tree.onDir(p)} after={after} />
+          )) : <div className="px-3 py-1 text-[12px] text-fg-3">{children ? 'Empty' : 'Loading…'}</div>}
+          {children && children.length > limit && <button className="h-8 px-3 text-[12px] text-accent hover:underline" onClick={() => setLimit(limit + 100)}>Show more</button>}
+        </div>
       )}
-    </div>
+    </>
   );
 }
 
-const Label = ({ children }: { children: ReactNode }) => <div className="px-2.5 pt-3 pb-1 text-[11.5px] font-medium text-fg-3">{children}</div>;
+const Label = ({ children }: { children: ReactNode }) => <div className="files-side-heading px-2.5 pt-3 pb-1 text-[11.5px] font-medium text-fg-3">{children}</div>;
 
 /**
  * The places, as a column beside the folder (or a sheet on a phone). `place` and `dir` say which is open.
@@ -245,6 +328,7 @@ export function Places({
   dir,
   onDir,
   onPlace,
+  onNewTab,
   onFind,
   after,
 }: {
@@ -253,6 +337,7 @@ export function Places({
   onDir: (d: string) => void;
   onPlace: (p: 'recent' | 'trash') => void;
   onFind?: (el: HTMLElement) => void;
+  onNewTab?: (dir: string) => void;
   after?: () => void;
 }) {
   const findRef = useRef<HTMLDivElement>(null);
@@ -265,64 +350,74 @@ export function Places({
   const listed = new Set([home, ...pins, ...(spaces ?? []).map((s) => s.folder)]);
   const others = boot?.defaultCwd && !listed.has(boot.defaultCwd) ? [boot.defaultCwd] : [];
   for (const p of others) listed.add(p);
+  const tree = onNewTab ? { onNewTab, onDir, dir: place === 'folder' ? dir : null, depth: 0 } : undefined;
   const lately = recent.filter((p) => !listed.has(p)).slice(0, 4);
   return (
-    <div className="px-2 py-2">
-      {onFind && (
-        <div ref={findRef}>
-          <PlaceRow icon={<Search size={15} />} label="Go to a folder" appLabel onClick={() => findRef.current && onFind(findRef.current)} />
-        </div>
-      )}
-      <PlaceRow icon={<Clock size={15} />} label="Recent files" appLabel active={place === 'recent'} onClick={() => onPlace('recent')} />
-      <PlaceRow icon={<House size={15} />} label="Home folder" appLabel title={home} active={here(home)} onClick={() => onDir(home)} drop={home} after={after} />
-      {others.map((p) => (
-        <PlaceRow key={p} icon={<FolderOpen size={15} />} label={basename(p)} title={tildify(p, home)} active={here(p)} onClick={() => onDir(p)} drop={p} after={after} />
-      ))}
-      {pins.length > 0 && (
-        <>
-          <Label>Pinned</Label>
-          {pins.map((p) => (
-            <PlaceRow
-              key={p}
-              icon={<Pin size={14} />}
-              label={basename(p) || p}
-              title={tildify(p, home)}
-              active={here(p)}
-              onClick={() => onDir(p)}
-              drop={p}
-              after={after}
-              onUnpin={() => void setPinned(p, false)}
-            />
-          ))}
-        </>
-      )}
-      {!!spaces?.length && (
-        <>
-          <Label>Projects</Label>
-          {spaces.slice(0, 8).map((s) => (
-            <PlaceRow
-              key={s.id}
-              icon={<SpaceMark s={s} size={15} />}
-              label={s.name}
-              title={tildify(s.folder, home)}
-              active={here(s.folder)}
-              onClick={() => onDir(s.folder)}
-              drop={s.folder}
-              after={after}
-            />
-          ))}
-          {spaces.length > 8 && <PlaceRow icon={<span className="text-[13px]">…</span>} label="All projects" appLabel onClick={() => go('/projects')} />}
-        </>
-      )}
-      {lately.length > 0 && (
-        <>
-          <Label>Sessions worked in</Label>
-          {lately.map((p) => (
-            <PlaceRow key={p} icon={<Folder size={14} />} label={basename(p) || p} title={tildify(p, home)} active={here(p)} onClick={() => onDir(p)} drop={p} after={after} />
-          ))}
-        </>
-      )}
-      <div className="mt-3 border-t border-line pt-2">
+    <div className={cx('px-2 pb-2', tree ? 'flex min-h-0 flex-1 flex-col' : 'pt-2')}>
+      <div className={tree ? 'min-h-0 flex-1 overflow-y-auto' : undefined}>
+        {tree && <Label>Places</Label>}
+        {onFind && (
+          <div ref={findRef}>
+            <PlaceRow icon={<Search size={15} />} label="Go to a folder" appLabel onClick={() => findRef.current && onFind(findRef.current)} />
+          </div>
+        )}
+        <PlaceRow tree={tree} icon={<Clock size={15} />} label="Recent files" appLabel active={place === 'recent'} onClick={() => onPlace('recent')} />
+        <PlaceRow tree={tree} icon={<House size={15} />} label="Home folder" appLabel title={home} active={here(home)} onClick={() => onDir(home)} drop={home} after={after} />
+        {others.map((p) => (
+          <PlaceRow tree={tree} key={p} icon={<FolderOpen size={15} />} label={basename(p)} title={tildify(p, home)} active={here(p)} onClick={() => onDir(p)} drop={p} after={after} />
+        ))}
+        {pins.length > 0 && (
+          <>
+            <Label>Pinned</Label>
+            {pins.map((p) => (
+              <PlaceRow
+                key={p}
+                tree={tree}
+                icon={<Pin size={14} />}
+                label={basename(p) || p}
+                title={tildify(p, home)}
+                active={here(p)}
+                onClick={() => onDir(p)}
+                drop={p}
+                after={after}
+                onUnpin={() => void setPinned(p, false)}
+              />
+            ))}
+          </>
+        )}
+        {!!spaces?.length && (
+          <>
+            <Label>
+              {tree ? <button type="button" className="flex h-6 items-center gap-1 hover:text-fg" title="All projects" onClick={() => go('/projects')}>
+                Projects <ArrowUpRight size={12} />
+              </button> : 'Projects'}
+            </Label>
+            {spaces.slice(0, 8).map((s) => (
+              <PlaceRow
+                key={s.id}
+                tree={tree}
+                icon={<SpaceMark s={s} size={15} />}
+                label={s.name}
+                title={tildify(s.folder, home)}
+                active={here(s.folder)}
+                onClick={() => onDir(s.folder)}
+                drop={s.folder}
+                after={after}
+              />
+            ))}
+            {spaces.length > 8 && <PlaceRow icon={<span className="text-[13px]">…</span>} label="All projects" appLabel onClick={() => go('/projects')} />}
+          </>
+        )}
+        {lately.length > 0 && (
+          <>
+            <Label>Sessions worked in</Label>
+            {lately.map((p) => (
+              <PlaceRow tree={tree} key={p} icon={<Folder size={14} />} label={basename(p) || p} title={tildify(p, home)} active={here(p)} onClick={() => onDir(p)} drop={p} after={after} />
+            ))}
+          </>
+        )}
+      </div>
+      <div className={tree ? 'mt-1' : 'mt-3 border-t border-line pt-2'}>
         <PlaceRow icon={<Trash2 size={15} />} label="Trash" appLabel active={place === 'trash'} onClick={() => onPlace('trash')} />
       </div>
     </div>
@@ -330,4 +425,4 @@ export function Places({
 }
 
 /** The folder above, unless this is the top one. */
-export const upOf = (dir: string) => (dir === '/' ? null : dirname(dir));
+export const upOf = (dir: string) => (dirname(dir) === dir ? null : dirname(dir));

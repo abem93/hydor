@@ -18,7 +18,16 @@ Chaque conversation avec un agent est une **session**. Les sessions continuent d
 
 ## Se repérer
 
-L’écran comporte trois parties :
+Avec un compte administrateur, vous disposez sur ordinateur d’une barre en haut de l’écran, au-dessus de la barre d’icônes. Dans une fenêtre étroite, certains boutons n’affichent que leur icône.
+
+- **Sessions** vous ramène à la dernière session de cette fenêtre, ou à la page de démarrage si vous n’en avez ouvert aucune.
+- [**Équipe**](/team) regroupe les demandes de cet ordinateur. Donnez votre accord sur la carte ou ouvrez une demande pour en voir le détail. Filtrez les sessions par état (**En cours** ou **En attente**). Le nombre de sessions en cours ouvre aussi cette page.
+- [**Plans**](/plans) montre l’étape en cours et le passage du relais entre sessions. Vous voyez quel sous-agent, quelle tâche ou quelle réponse une session attend. Dans **Plan de la session**, choisissez une session pour voir ses étapes et ses notes. Pour modifier le plan, ouvrez-le dans la conversation.
+- Ouvrez [**Fichiers**](/files) ou [**Planifications**](/agents/schedules), passez du mode clair au mode sombre ou utilisez **Rechercher dans Hydor** pour ouvrir le même champ de recherche qu’avec Ctrl+K.
+
+Sur un téléphone, ouvrez **Menu** pour accéder à **Équipe** et **Plans**. Vous trouverez aussi ces deux pages avec la recherche.
+
+Le reste de l’écran se divise en trois parties.
 
 - La **barre d’icônes**, une bande étroite d’outils tout à gauche.
 - Une **colonne** à côté, sur certaines pages : la **barre latérale** avec vos sessions sur la page de démarrage et dans une session, ou la liste propre aux Apps, aux Agents, à l’Aide ou aux Paramètres.
@@ -695,6 +704,7 @@ Après la visite, des astuces signalent le reste de l’app, une partie à la fo
 ## Demander à un agent
 
 - « Lesquelles de mes sessions attendent quelque chose de moi en ce moment, et que faut-il à chacune ? »
+- « Où en est mon rapport et de qui attend-on une réponse pour continuer ? »
 - « Que fait chacune de mes sessions en cours en ce moment ? »
 - « Démarre une session Codex dans ~/code/shop qui fait passer les tests du paiement. »
 - « Retrouve la session où nous avons préparé le voyage à Lisbonne et épingle-la. »

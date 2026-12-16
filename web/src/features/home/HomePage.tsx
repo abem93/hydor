@@ -108,6 +108,7 @@ function MoreOptions({ changed, title, children }: { changed: string[]; title: s
       <SettingChip
         ref={ref}
         label="Options"
+        className="border border-line-2 bg-panel max-md:min-h-10 max-md:gap-1 max-md:px-1.5 max-md:[&>svg]:hidden"
         icon={<SlidersHorizontal size={14} />}
         value={changed.length ? changed.join(' · ') : 'Options'}
         title={title}
@@ -647,7 +648,22 @@ function StartComposer({
   };
   // Confidential with no model on this computer can't start: its option says how to get one.
   const ready = !!cwd && !notSetUp && !noModel && !(confidential && local && !local.models.length);
-  const iconBtn = 'shrink-0 rounded-lg p-2 text-fg-3 transition-colors hover:bg-bg-2 hover:text-fg';
+  const iconBtn = 'press grid size-10 shrink-0 place-items-center rounded-[9px] text-fg-2 hover:bg-bg-2 hover:text-fg md:size-8';
+  // On phones leave two rows for the four choosers and put Options beside Start.
+  const options = (
+    <SettingLayout.Provider value="bare">
+      <SheetsOnPhone.Provider value>
+        <span data-tour="pickers" className="ml-auto flex max-w-[min(100%,18rem)] min-w-0">
+          <MoreOptions changed={changed} title={optionsTitle}>
+            <EffortPicker label="Effort" agent={agent} acp={acpId ?? undefined} model={effortModel} value={effort} onChange={(v) => (touch(), setEffort(v), keepRun({ effort: v }))} />
+            <ModePicker label="Permissions" agent={agent} acp={acpId ?? undefined} value={mode} onChange={(v) => (touch(), setMode(v), keepRun({ mode: v }))} />
+            {accounts.length > 1 && <AccountPicker accounts={accounts} value={acct} automatic={autoSwitch !== false} onChange={(id) => (setAccount(id), keepRun({ account: id }))} />}
+            <FeatureStartOptions part="rest" value={extra} cwd={cwd} onChange={onExtra} />
+          </MoreOptions>
+        </span>
+      </SheetsOnPhone.Provider>
+    </SettingLayout.Provider>
+  );
   return (
     <div>
       <NewSpaceDialog open={newSpace} onClose={() => setNewSpace(false)} onMade={pickSpace} />
@@ -679,9 +695,10 @@ function StartComposer({
       <div
         data-tour="composer"
         className={cx(
-          'relative rounded-[22px] border bg-panel shadow-[0_8px_30px_rgba(0,0,0,0.10)] transition-colors',
+          'relative rounded-2xl border bg-panel shadow-[0_4px_19px_rgb(0_0_0/0.06)] focus-within:ring-3 md:rounded-[18px]',
+          '[html:not([data-motion=off])_&]:transition-[border-color,box-shadow] [html:not([data-motion=off])_&]:duration-200',
           // Confidential: a calm tint, as in its session.
-          confidential ? 'border-ok/45 focus-within:border-ok/70' : 'border-line-2 focus-within:border-accent/50',
+          confidential ? 'border-ok/50 focus-within:border-ok focus-within:ring-ok/10' : 'border-line-2 focus-within:border-accent focus-within:ring-accent/12',
         )}
         onDragOver={(e) => e.dataTransfer.types.includes('Files') && e.preventDefault()}
         onDrop={(e) => {
@@ -733,11 +750,12 @@ function StartComposer({
             attach(files);
           }}
           placeholder="Describe a task or ask a question"
-          className="block w-full resize-none bg-transparent px-5 pt-4 pb-2 text-[15.5px] leading-relaxed outline-none placeholder:text-fg-3 focus-visible:outline-none"
+          aria-label="Describe a task or ask a question"
+          className="block w-full resize-none bg-transparent px-4 pt-4 pb-2 text-base leading-relaxed caret-accent outline-none placeholder:text-fg-3 focus-visible:outline-none md:px-5 md:text-[15px]"
         />
         {words.overlay}
-        <div className="flex items-center gap-0.5 px-2.5 pb-2.5">
-          <button className={iconBtn} onClick={() => fileRef.current?.click()} title="Attach files" aria-label="Attach files">
+        <div className="flex items-center gap-1 px-2.5 pb-2.5 md:px-3 md:pb-3 max-md:[&>button]:min-h-10 max-md:[&>button]:min-w-10">
+          <button className={cx(iconBtn, 'border border-line-2')} onClick={() => fileRef.current?.click()} title="Attach files" aria-label="Attach files">
             <Paperclip size={17} />
           </button>
           {canCaptureScreen() && (
@@ -764,17 +782,15 @@ function StartComposer({
               e.target.value = '';
             }}
           />
-          <span className="flex-1" />
+          {mobile ? options : <span className="flex-1" />}
           <button
             onClick={start}
             disabled={!ready}
             title="Start (Enter)"
             aria-label="Start"
             className={cx(
-              // A round arrow on phones.
-              'group inline-flex h-9 shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full pr-3 pl-3.5 text-[13.5px] font-medium transition duration-150 active:scale-95 max-md:w-9 max-md:px-0',
-              ready ? 'bg-accent text-accent-fg' : 'bg-bg-3 text-fg-3',
-              ready && 'hover:opacity-90',
+              'group press inline-flex h-9 shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-[10px] px-3.5 text-[13.5px] font-semibold max-md:ml-1 max-md:size-11 max-md:px-0',
+              ready ? 'bg-accent bg-linear-to-br from-white/10 to-transparent text-accent-fg shadow-sm hover:brightness-105' : 'bg-bg-3 text-fg-3',
             )}
           >
             <span className="max-md:hidden">Start</span>
@@ -786,7 +802,15 @@ function StartComposer({
         {/* Who does the work, where and as which assistant; the rest under Options. Each opens from the bottom on a phone. */}
         <SettingLayout.Provider value="bare">
           <SheetsOnPhone.Provider value>
-            <div data-tour="start-bar" className="flex flex-wrap items-center gap-0.5 rounded-b-[21px] border-t border-line bg-bg-1/70 px-2 py-1.5">
+            <div
+              data-tour="start-bar"
+              className={cx(
+                'items-center gap-1 rounded-b-[15px] border-t border-line bg-bg-1/70 p-2 md:rounded-b-[17px] md:px-2.5',
+                mobile
+                  ? 'grid grid-cols-2 [&>button]:min-h-10 [&>button]:justify-start [&>button]:text-left [&>button>.truncate]:line-clamp-2 [&>button>.truncate]:leading-4 [&>button>.truncate]:whitespace-normal'
+                  : 'flex flex-wrap',
+              )}
+            >
               <AgentPicker label="Runs on" agent={agent} acpId={acpId} acpList={acpList ?? []} onPick={(a, id) => (touch(), chooseAgent(a, id))} localOnly={confidential} badge={cloud.badge} more={cloud.more} />
               <ModelPicker label="Model" agent={agent} acp={acpId ?? undefined} value={model} onChange={(v) => (touch(), setModel(v), keepRun({ model: v }))} localOnly={confidential} auto={autoHint} />
               <WorkFolderChip
@@ -831,14 +855,7 @@ function StartComposer({
                 </span>
               )}
               <FeatureStartOptions part="lead" value={extra} cwd={cwd} onChange={onExtra} />
-              <span data-tour="pickers" className="ml-auto flex min-w-0">
-                <MoreOptions changed={changed} title={optionsTitle}>
-                  <EffortPicker label="Effort" agent={agent} acp={acpId ?? undefined} model={effortModel} value={effort} onChange={(v) => (touch(), setEffort(v), keepRun({ effort: v }))} />
-                  <ModePicker label="Permissions" agent={agent} acp={acpId ?? undefined} value={mode} onChange={(v) => (touch(), setMode(v), keepRun({ mode: v }))} />
-                  {accounts.length > 1 && <AccountPicker accounts={accounts} value={acct} automatic={autoSwitch !== false} onChange={(id) => (setAccount(id), keepRun({ account: id }))} />}
-                  <FeatureStartOptions part="rest" value={extra} cwd={cwd} onChange={onExtra} />
-                </MoreOptions>
-              </span>
+              {!mobile && options}
             </div>
           </SheetsOnPhone.Provider>
         </SettingLayout.Provider>
@@ -885,23 +902,25 @@ function RecentSessions() {
   const list = [...sortActive(all.filter((s) => activityOf(s))), ...all.filter((s) => !activityOf(s))].slice(0, 6);
   if (!list.length) return null;
   return (
-    <div data-tour="recent" className="mt-10">
+    <div data-tour="recent" className="mt-6">
       <div className="mb-2 flex items-center justify-between px-1">
-        <h2 className="text-[13px] font-medium text-fg-3">Recent</h2>
-        <button className="flex items-center gap-0.5 text-[13px] text-fg-3 hover:text-fg" onClick={() => useUI.getState().set(mobile ? { drawerOpen: true } : { sideOpen: true })}>
+        <h2 className="text-[13px] font-semibold text-fg-2">Recent</h2>
+        <button className="press flex min-h-9 items-center gap-0.5 text-[13px] text-fg-2 hover:text-fg" onClick={() => useUI.getState().set(mobile ? { drawerOpen: true } : { sideOpen: true })}>
           All sessions <ChevronRight size={14} />
         </button>
       </div>
       <div className="overflow-hidden rounded-2xl border border-line bg-panel">
         {list.map((s) => (
           <button key={s.key} onClick={() => openSession(s.key)} className="flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left last:border-0 active:bg-bg-2">
-            <AgentIcon agent={s.agent} name={s.acpName} size={16} />
+            <span className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-bg-2 inset-ring inset-ring-line">
+              <AgentIcon agent={s.agent} name={s.acpName} size={18} />
+            </span>
             <span className="min-w-0 flex-1">
-              <span translate="no" className="block truncate text-[14.5px]">
+              <span translate="no" className="block truncate text-[14px] font-medium">
                 {s.title}
               </span>
               <span className="mt-0.5 flex text-[12.5px] text-fg-3">
-                {activityOf(s) ? <ActivityText s={s} /> : <span className="truncate">{folderName(s.cwd, home)} · {timeAgo(s.updatedAt)}</span>}
+                {activityOf(s) ? <ActivityText s={s} /> : <span className="truncate"><span translate="no">{folderName(s.cwd, home)}</span> · {timeAgo(s.updatedAt)}</span>}
               </span>
             </span>
             <ChevronRight size={16} className="shrink-0 text-fg-3" />
@@ -980,17 +999,17 @@ export function HomePage() {
         )}
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto w-full max-w-[760px] px-4 pb-12 sm:px-6">
+        <div className="mx-auto w-full max-w-[848px] px-4 pb-[max(32px,var(--safe-bottom))] sm:px-6">
           {/* The tour's parts (data-tour) sit inside these, which have an entrance of their own. */}
-          <div className={cx('text-center', mobile ? 'pt-3' : 'pt-[11vh]')}>
+          <div className="pt-3 text-balance [html[data-motion=full]_&]:animate-[rise-in_200ms_var(--ease-app)_both] max-md:text-center md:pt-[clamp(12px,calc(18dvh-100px),112px)]">
             <div data-tour="home-title">
-              <h1 className="text-[23px] font-semibold tracking-tight sm:text-[30px]">What should we work on?</h1>
-              <p className="mt-1.5 text-[13.5px] text-fg-3 sm:mt-2 sm:text-[14.5px]">
+              <h1 className="text-[23px] leading-tight font-semibold tracking-[-0.035em] md:text-[28px]">What should we work on?</h1>
+              <p className="mt-2 text-[13.5px] leading-snug wrap-anywhere text-fg-3 md:text-[14px]">
                 {machineId ? `Ask for anything, on ${host ?? 'this machine'}: research, documents, plans, code.` : 'Ask for anything: research, documents, plans, code.'}
               </p>
             </div>
           </div>
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-5 md:mt-6">
             {/* It opens with the last picks, which come with the bootstrap. */}
             {booted ? (
               <StartComposer
@@ -1007,7 +1026,7 @@ export function HomePage() {
               <div className="h-[200px]" />
             )}
           </div>
-          <div className="mt-5 flex justify-center sm:mt-8">
+          <div className="mt-3 flex justify-center">
             <div data-tour="today">
               <TodayStrip />
             </div>

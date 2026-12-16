@@ -16,7 +16,8 @@ async function main(p, bottom) {
   const rail = await p.box('nav[data-rail]');
   const side = await p.box('aside[data-tour="sidebar"]');
   const x = Math.round(Math.max(rail ? rail.x + rail.width : 0, side ? side.x + side.width : 0));
-  return { x, y: 0, width: p.size.width - x, height: Math.min(p.size.height, bottom ?? p.size.height) };
+  const y = Math.round(rail?.y ?? 0);
+  return { x, y, width: p.size.width - x, height: Math.min(p.size.height, bottom ?? p.size.height) - y };
 }
 
 /** Where the last of these elements ends, plus some room. */

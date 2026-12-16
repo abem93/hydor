@@ -222,7 +222,7 @@ function VideoFrame({ path, mtime, onNone }: { path: string; mtime: number; onNo
  * What a tile's picture area shows for a file: fills it (the caller gives the area its shape). `path` and `mtime` make
  * it new again when the file changes.
  */
-export const FileThumb = memo(function FileThumb({ path, name, size, mtime }: { path: string; name: string; size: number; mtime: number }) {
+export const FileThumb = memo(function FileThumb({ path, name, size, mtime, large }: { path: string; name: string; size: number; mtime: number; large?: boolean }) {
   const plan = planOf(name, size);
   const key = `${path}|${mtime}`;
   // What it shows now: the server's picture first, then what the plan falls back to.
@@ -249,21 +249,21 @@ export const FileThumb = memo(function FileThumb({ path, name, size, mtime }: { 
     return (
       <div className={cx('absolute inset-0', plan === 'page' && PAPER)}>
         <img
-          src={thumbUrl(path, mtime)}
+          src={thumbUrl(path, mtime, large ? 800 : undefined)}
           alt=""
           loading="lazy"
           decoding="async"
           draggable={false}
           onLoad={(e) => setTall(e.currentTarget.naturalWidth < e.currentTarget.naturalHeight * 1.1)}
           onError={noPicture}
-          className={cx('absolute inset-0 h-full w-full', plan === 'page' ? (tall ? 'object-cover object-top' : 'object-contain') : 'object-cover')}
+          className={cx('absolute inset-0 h-full w-full', large ? 'object-contain' : plan === 'page' ? (tall ? 'object-cover object-top' : 'object-contain') : 'object-cover')}
         />
       </div>
     );
 
   // The server had no picture.
   if (plan === 'photo' && SHOWN_AS_IS.has(extOf(name)) && size <= PICTURE_MAX_FILE)
-    return <img src={rawUrl(path, mtime)} alt="" loading="lazy" decoding="async" draggable={false} onError={toIcon} className="absolute inset-0 h-full w-full object-cover" />;
+    return <img src={rawUrl(path, mtime)} alt="" loading="lazy" decoding="async" draggable={false} onError={toIcon} className={cx('absolute inset-0 h-full w-full', large ? 'object-contain' : 'object-cover')} />;
   if (plan === 'video' && size <= VIDEO_MAX_FILE) return <VideoFrame path={path} mtime={mtime} onNone={toIcon} />;
   return <IconFace path={path} />;
 });

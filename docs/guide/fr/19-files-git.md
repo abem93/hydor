@@ -32,14 +32,14 @@ En dessous, une carte pour chaque outil ; son titre, ou **Ouvrir**, ouvre son on
 
 ## Ouvrir la page Fichiers
 
-Cliquez sur **Fichiers** dans la barre d’icônes, ou allez à [Fichiers](/files). Sur un ordinateur, la page comporte deux parties :
+Ouvrez [Fichiers](/files) depuis la barre d’icônes ou la barre du haut. Sur ordinateur, vous pouvez garder plusieurs dossiers et fichiers ouverts à la fois.
 
-- À gauche, les **endroits** : les fichiers ouverts récemment, votre dossier personnel, les dossiers épinglés, les dossiers de vos projets, les dossiers où des sessions ont travaillé, et la corbeille (voir [Emplacements](/guide/files-git#places)).
-- À droite, le dossier où vous êtes, avec son contenu (voir [Parcourir un dossier](/guide/files-git#browse-a-folder)). Les fichiers que vous ouvrez s’affichent aussi là, chacun dans un onglet : le premier onglet ramène au dossier.
+- À gauche, **Emplacements** regroupe les fichiers récents, les dossiers et la corbeille (voir [Emplacements](/guide/files-git#places)).
+- Le dossier actuel et son contenu (voir [Parcourir un dossier](/guide/files-git#browse-a-folder)). Cliquez sur **+** pour ouvrir un autre onglet au même endroit. Tant que l’app reste ouverte, chaque onglet de dossier conserve son historique, son filtre, sa sélection et sa position de défilement.
 
-![La page Fichiers : les endroits à gauche, et le dossier où vous êtes à droite, en vignettes avec une image de chaque fichier](images/files-git-files.webp)
+![La page Fichiers avec les emplacements à côté du dossier ouvert](images/files-git-files.webp)
 
-Dans une petite fenêtre, les endroits se replient en un bouton à droite du titre : il porte le nom du dossier où vous êtes, et un clic dessus affiche la liste des endroits.
+Les boutons aux extrémités de la barre d’onglets affichent ou masquent les **Emplacements** à gauche et l’inspecteur à droite. Dans une fenêtre étroite, ils s’ouvrent par-dessus le dossier.
 
 Sur un téléphone, le dossier occupe tout l’écran. Son nom en haut à droite ouvre les endroits, depuis le bas de l’écran ; **‹** avec le nom du dossier parent, sous le titre, remonte d’un dossier, et le bouton Retour de votre téléphone ramène au dossier précédent. Un fichier s’ouvre sur une page à part, avec **Retour**.
 
@@ -64,26 +64,26 @@ Autres chemins d’accès :
 - **Sessions travaillées dans** : les dossiers où des sessions ont travaillé récemment.
 - **Corbeille** : ce que vous avez supprimé (voir [Supprimer et remettre en place](/guide/files-git#delete-and-put-back)).
 
-Sur un ordinateur, déposez des fichiers ou des lignes sur un dossier parmi les endroits pour les y placer.
+Dans **Emplacements**, dépliez un dossier avec sa flèche. Utilisez Ctrl+clic (⌘+clic sur Mac) ou le bouton du milieu pour l’ouvrir dans un nouvel onglet. Déposez des fichiers sur un dossier de cette liste ou sur son onglet.
 
 ## Parcourir un dossier
 
-La barre au-dessus du dossier contient, depuis la gauche :
+Utilisez **Retour** et **Suivant** pour parcourir l’historique de l’onglet actif. La barre du dossier propose aussi les commandes suivantes.
 
 - **Le dossier parent** (la flèche vers le haut).
 - Le chemin du dossier, par étapes : une maison pour votre dossier personnel, puis **code › shop** ; un dossier extérieur à votre dossier personnel part de **Ordinateur** (`/`).
   - Cliquez sur une étape pour y aller, ou déposez des lignes dessus pour les y déplacer.
   - Un long chemin replie son milieu en **…**, qui liste les dossiers intermédiaires.
-  - La dernière étape, ou la petite flèche à côté, ouvre **Aller à un dossier**.
-- **Rechercher dans** *le dossier* : réduit la liste aux noms qui contiennent ce que vous saisissez, au fur et à mesure. Entrée, ou la ligne **Rechercher partout dans … « … », y compris dans les fichiers** en haut de la liste, lance la recherche dans tous les dossiers situés sous celui-ci, dans les noms de fichiers et dans leur contenu (voir [Rechercher des fichiers](/guide/files-git#search-files)).
-- **Importer** : importe des fichiers dans le dossier où vous êtes (voir [Importer des fichiers et des dossiers](#upload-files-and-folders)). Sa flèche (**Autres façons de téléverser**) propose **Importer des fichiers** et **Importer un dossier**.
+  - Cliquez sur le dernier dossier ou sur le crayon, saisissez un chemin comme `~/code` ou `../notes`, puis appuyez sur Entrée. La petite flèche ouvre **Aller à un dossier**.
+- Le champ **Filtrer** restreint la liste par nom à mesure que vous tapez. Appuyez sur Entrée pour rechercher aussi dans les noms et le contenu des fichiers des sous-dossiers (voir [Rechercher des fichiers](/guide/files-git#search-files)).
+- **Importer des fichiers** ajoute des fichiers à ce dossier (voir [Importer des fichiers et des dossiers](#upload-files-and-folders)). La flèche à côté de **Nouveau dossier** ouvre **Nouveau**.
 - **Nouveau** : **Nouveau dossier**, **Nouveau fichier**, **Nouveau notebook**, **Importer des fichiers** et **Importer un dossier**. Dans l’onglet **Fichiers** d’un projet, il crée aussi ce que l’app sait créer, dans le projet (voir [Fichiers](/guide/projects#files)).
-- **En liste** ou **En vignettes, avec images** : le commutateur entre les deux façons d’afficher un dossier. Les dossiers s’affichent d’abord en vignettes, jusqu’à ce que vous choisissiez vous-même la liste ; le navigateur retient votre choix.
+- Choisissez **En liste** ou **En vignettes, avec images**. Sur ordinateur, la page **Fichiers** affiche d’abord une liste. Le navigateur retient votre choix.
 - **Plus** (⋯) : **Trier par** (**Nom**, **Date de modification**, **Taille** ou **Type**, et **Dans l’autre sens**), **Afficher les fichiers masqués**, **Épingler aux Emplacements**, **Nouvelle session dans ce dossier**, **Ouvrir un terminal ici**, **Copier le chemin**, **Afficher dans le Finder**, **Afficher dans l’Explorateur de fichiers** ou **Afficher dans le dossier** (dans l’app de bureau ; voir [Travailler avec des fichiers et des dossiers](/guide/files-git#work-with-files-and-folders)), **Télécharger en .zip** et **Actualiser**.
 
 ![Un dossier en liste, avec la barre au-dessus, deux dossiers ouverts sur place, et les lettres que git place à côté des fichiers : U pour un nouveau fichier, M pour un fichier modifié](images/files-git-folder.webp)
 
-Les **vignettes** sont la façon dont les dossiers s’affichent au départ. Chaque vignette porte en haut une image du fichier (4:3), un petit badge indiquant son type pour les documents et autres (PDF, Word, Sheet, CSV, Slides, Notebook, LaTeX, HTML, Markdown, JSON, E-book, Archive, SVG, GIF, Video, Audio), son nom et la date de sa modification (« Modifié il y a 2 h »), et un ⋯ qui apparaît quand on la pointe. Un dossier est une vignette de dossier. L’image est :
+Les **vignettes** affichent le nom, une image et parfois une étiquette comme PDF ou CSV. Survolez une vignette pour voir son menu ⋯. L’image dépend du type de fichier.
 
 - pour les images, l’image elle-même ; pour les vidéos, une image extraite de la vidéo ;
 - pour les PDF, la première page ; pour les fichiers Word, PowerPoint, Excel et OpenDocument, leur première page, diapositive ou cellules (ou l’image que porte le fichier) ;
@@ -97,11 +97,11 @@ Un fichier qu’elle ne sait pas dessiner (un type inconnu, aucun outil pour le 
 
 **La liste** place les dossiers en premier. Dans la liste, les images affichent une petite miniature à la place de leur icône. Pour chaque élément, elle indique son nom, la date de sa modification (« à l’instant », « il y a 5 min », l’heure pour aujourd’hui, « Hier », ou la date) et sa taille. Cliquez sur le titre d’une colonne pour trier selon elle, et de nouveau pour trier dans l’autre sens.
 
-Dans une fenêtre étroite, la barre range le champ derrière un bouton de recherche, et **En liste** et **En vignettes, avec images** passent sous **Plus** ; les colonnes de date et de taille cèdent la place aux noms.
+Sur la page **Fichiers**, un clic sélectionne un fichier ou un dossier. L’inspecteur affiche un aperçu. Pour une page enregistrée, il propose aussi un lien vers la session qui l’a créée si elle est disponible.
 
-- Cliquez sur un dossier pour y entrer, ou sur sa flèche pour l’ouvrir sur place, comme dans une arborescence ; le dossier se souvient de ceux de ses dossiers qui étaient ouverts.
-- Cliquez sur un fichier pour l’ouvrir.
-- La ligne en bas compte les dossiers et les fichiers et additionne leur taille.
+- Double-cliquez ou appuyez sur Entrée pour ouvrir l’élément. Sur un écran tactile, touchez-le une fois. Dans l’onglet **Fichiers** d’un projet, un clic suffit aussi. La flèche d’un dossier le déplie sur place.
+- Appuyez sur Espace pour ouvrir l’**Aperçu rapide** en lecture seule. Parcourez les éléments avec les flèches, ouvrez-en un avec Entrée et fermez l’aperçu avec Échap. Il affiche jusqu’à 400 éléments d’un dossier et les fichiers texte ou de code de moins de 1 Mo. Il lit aussi les sons et les vidéos. Les autres fichiers peuvent s’afficher sous forme de vignette ou d’icône.
+- La barre du bas indique le nombre d’éléments et la taille des fichiers sélectionnés.
 - La liste s’actualise toutes les 5 secondes pendant que vous la regardez, de sorte que les fichiers créés par les agents apparaissent d’eux-mêmes.
 
 Sur un téléphone, chaque ligne affiche la taille et la date sous le nom ; le bouton de recherche ouvre le champ, **Plus** contient aussi **En liste**, **En vignettes, avec images** et **En choisir plusieurs**, et le bouton **+** en bas à droite ajoute un dossier, un fichier ou importe des fichiers.
@@ -124,7 +124,7 @@ Dans un dépôt git (un dossier dont git garde l’historique), les fichiers mod
 
 Chaque ligne a un menu. Pointez la ligne et cliquez sur **Plus** (⋯) à son extrémité, ou faites un clic droit dessus ; sur un téléphone, touchez son ⋯. Il contient :
 
-- **Ouvrir**.
+- **Ouvrir**. Sur ordinateur, vous pouvez aussi choisir **Ouvrir dans un nouvel onglet** pour un dossier.
 - **Modifier l’image** ou **Modifier la vidéo** (une image ou une vidéo) : elle s’ouvre dans l’éditeur d’images ou de vidéos, où **Enregistrer** écrase le fichier (son ancienne version va dans la Corbeille) et **Enregistrer une copie** place « nom (modifié) » à côté (voir [Modifier des images et des vidéos](/guide/library#edit-pictures-and-videos)).
 - **Démarrer une session avec ce fichier** (un fichier ; voir [Démarrer une session avec des fichiers](/guide/files-git#start-a-session-with-files)), ou **Nouvelle session dans ce dossier** (un dossier : la page de démarrage, avec ce dossier choisi).
 - **Ajouter à un projet** (voir [Ajouter des fichiers à un projet](/guide/files-git#add-files-to-a-project)).
@@ -143,25 +143,30 @@ Pour agir sur plusieurs éléments à la fois, sélectionnez-les :
 - Sur un ordinateur, cliquez sur la case au début d’une ligne (elle apparaît quand vous pointez la ligne), Ctrl+clic (⌘+clic sur un Mac) pour en ajouter une, Maj+clic pour sélectionner tout depuis le dernier élément choisi, ou appuyez sur Ctrl+A pour tout sélectionner.
 - Sur un téléphone, appuyez longuement sur une ligne, puis touchez les autres ; ou **Plus** → **En choisir plusieurs**.
 
-La barre indique alors combien d’éléments sont sélectionnés, avec **Démarrer une session**, **Ajouter à un projet**, **Déplacer vers**, **Supprimer**, et **Plus** (⋯) pour le reste du menu : **Copier vers**, **Copier les chemins**, **Télécharger en .zip**, etc. ✕ (ou Échap) désélectionne tout.
+La barre indique le nombre d’éléments sélectionnés. Utilisez ⋯ pour les déplacer, les copier ou les supprimer ensemble. Sur un téléphone, les actions se trouvent au-dessus de la liste. ✕ annule la sélection.
 
 ### Utiliser le clavier
 
-Avec la liste active (cliquez d’abord dessus), sur un ordinateur :
+Cliquez d’abord dans un dossier de la page **Fichiers**. Sur Mac, utilisez ⌘ à la place de Ctrl et Option à la place d’Alt.
 
 | Touches | Effet |
 | --- | --- |
 | ↑ ↓ | Aller à la ligne du dessus ou du dessous (avec Maj, on sélectionne au passage) |
 | → ← | Ouvrir ou fermer un dossier sur place ; en mosaïque, la vignette voisine |
 | Entrée | Ouvrir |
-| Espace | Sélectionner ou désélectionner |
-| Retour arrière | Le dossier parent |
+| Espace | **Aperçu rapide** |
+| Alt+← / Alt+→ | **Retour** / **Suivant** |
+| Ctrl+F / Ctrl+L | **Filtrer** / Modifier le chemin du dossier |
+| Ctrl+Maj+N | **Nouveau dossier** |
+| Ctrl+X / Ctrl+C / Ctrl+V | **Couper** / **Copier** / **Coller** |
+| Maj+F10 | Ouvrir le menu de l’élément |
+| Retour arrière / Alt+↑ | Remonter d’un dossier |
 | Suppr | Supprimer |
 | F2 | Renommer |
 | Ctrl+A | Tout sélectionner |
-| Échap | Tout désélectionner, puis vider le champ |
+| Échap | Vider le presse-papiers de fichiers, puis annuler la sélection et enfin effacer le filtre |
 
-Taper une lettre lance **Rechercher dans** avec cette lettre.
+Tapez une lettre pour commencer à filtrer. Si votre navigateur utilise Ctrl+L, cliquez sur le crayon à côté du chemin.
 
 ### Créer un fichier ou un dossier
 
@@ -182,6 +187,8 @@ Un dossier ne peut pas être placé dans lui-même, et un déplacement ne rempla
 
 - **Dupliquer** crée une copie à côté, dont le nom comporte « copie » après le nom d’origine (`rapport copie.pdf`, puis `rapport copie 2.pdf`).
 - **Copier vers** copie dans un autre dossier, choisi comme pour **Déplacer vers**. Si le nom est déjà pris à cet endroit, la copie est nommée de la même façon. **Afficher** dans le message ouvre ce dossier.
+
+Sur la page **Fichiers**, choisissez **Couper** ou **Copier**, ouvrez le dossier de destination et choisissez **Coller**. Cela fonctionne entre les onglets d’une même fenêtre Hydor et laisse intact le presse-papiers du système. Enregistrez vos modifications avant de déplacer un fichier. Un fichier coupé ne change de place que lorsque vous le collez.
 
 ### Supprimer et remettre
 
@@ -237,9 +244,9 @@ Les éléments que vous aviez gardés dans un projet avant que Hydor ne fasse ce
 
 **Ouvrir un élément.** Dans **Fichiers** et dans l’onglet **Fichiers** d’un projet, le fichier porte un badge indiquant ce que c’est (**Document**, **Diapositives**, **Image**…).
 
-- Un clic l’ouvre dans l’éditeur de Hydor, ou sur la page propre à l’image, à la vidéo ou au son, avec ses versions, ses commentaires et son partage.
+- Ouvrez le fichier dans l’éditeur d’Hydor ou sur la page de l’image, de la vidéo ou du son pour voir les versions, les commentaires et les options de partage.
 - Son menu ⋯ est celui d’un fichier (voir [Travailler avec des fichiers et des dossiers](/guide/files-git#work-with-files-and-folders)) ; ce qui concerne l’élément lui-même, comme le partager, l’exporter ou le déplacer vers **Aucun projet**, se trouve sur la page qui s’ouvre.
-- Un document LaTeX qui est un dossier porte le badge **LaTeX** : un clic ouvre le dossier, et son main.tex ouvre le document dans l’éditeur de Hydor.
+- Si le dossier porte l’étiquette **LaTeX**, ouvrez-le puis ouvrez main.tex pour modifier le document.
 
 **Modifications faites hors de Hydor.** Quand vous, un autre programme (comme Word) ou le script d’un agent modifiez le fichier, la modification revient sous la forme d’une nouvelle version, que les versions de l’élément indiquent comme **modifié dans son fichier**. Une image, une vidéo ou un son conserve celle qu’il était parmi ses **Versions précédentes**.
 
@@ -262,19 +269,19 @@ Les éléments que vous aviez gardés dans un projet avant que Hydor ne fasse ce
 
 Pour qu’une nouvelle session démarre avec certains fichiers :
 
-1. Ouvrez le menu d’un fichier (ou sélectionnez-en plusieurs) et cliquez sur **Démarrer une session avec ce fichier** (ou **Démarrer une session**, sur la barre des éléments sélectionnés).
+1. Sur ordinateur, sélectionnez jusqu’à 20 fichiers ou dossiers et choisissez **Nouvelle session** dans l’inspecteur ou la barre du bas. Le menu d’un seul fichier propose aussi **Démarrer une session avec ce fichier**. Sur un téléphone, sélectionnez les fichiers et touchez **Démarrer une session**.
 2. La page de démarrage s’ouvre avec les fichiers dans la zone de message, chacun marqué « sur cet ordinateur ». Retirez-en un avec son ✕, ajoutez des fichiers de votre appareil avec le trombone, choisissez l’agent et le dossier comme d’habitude.
 3. Saisissez ce qu’il faut en faire et appuyez sur **Début**.
 
-Rien n’est importé : le message nomme chaque fichier par son chemin, de sorte que l’agent l’ouvre là où il se trouve, et les images (PNG, JPEG, GIF et WebP jusqu’à 5 Mo) sont aussi transmises au modèle pour qu’il les regarde. Jusqu’à 20 fichiers peuvent accompagner un message.
+Le message indique à l’agent les chemins sur cet ordinateur. Aucun import n’est nécessaire. Les images (PNG, JPEG, GIF et WebP jusqu’à 5 Mo) sont aussi transmises au modèle.
 
-Pour un dossier, **Nouvelle session dans ce dossier** ouvre la page de démarrage avec la session réglée pour travailler dedans.
+Pour travailler dans le dossier actuel, annulez la sélection et choisissez **Utiliser le dossier**. Vous pouvez aussi choisir **Nouvelle session dans ce dossier** dans le menu d’un dossier.
 
 **Démarrer une session avec ce fichier** figure aussi dans le menu **Plus** (⋯) d’un fichier dans l’éditeur, dans la fenêtre où un fichier s’ouvre au-dessus d’une session, sur les cartes des fichiers qu’un agent vous a remis et sur les images créées par un agent.
 
 ## Importer des fichiers et des dossiers
 
-- **Importer** dans la barre importe des fichiers dans le dossier où vous vous trouvez ; sa flèche (**Autres façons de téléverser**), et **Nouveau**, proposent **Importer des fichiers** et **Importer un dossier**. Sur un téléphone, le bouton **+** → **Importer des fichiers** permet de choisir des fichiers ou des photos du téléphone.
+- Choisissez **Importer des fichiers** ou **Nouveau** → **Importer un dossier**. Sur un téléphone, touchez **+** → **Importer des fichiers** pour choisir des fichiers ou des photos.
 - Sur un ordinateur, faites glisser des fichiers ou des dossiers entiers depuis votre bureau sur le dossier, sur un dossier qu’il contient ou sur un emplacement (« Déposez des fichiers ici pour les importer »). Les dossiers vides suivent aussi.
 
 Les imports s’affichent dans le panneau **Imports** en bas à droite : la progression, fichier par fichier. **Annuler** en arrête un, et ✕ retire du panneau un import terminé. Les gros fichiers sont envoyés par morceaux de 32 Mo.
@@ -287,7 +294,7 @@ Avant tout envoi, l’app vérifie s’il existe des fichiers de mêmes noms dan
 
 ## Ouvrir et modifier un fichier
 
-Cliquez sur un fichier dans le dossier. Il s’ouvre dans l’éditeur, dans un onglet à part. Le premier onglet ramène au dossier (ou à la recherche, aux fichiers récents ou à la corbeille) d’où vous l’avez ouvert. Les 12 derniers fichiers ouverts restent sous forme d’onglets : cliquez sur l’un d’eux pour y revenir, et fermez-le avec son ✕ ou d’un clic central. **Fichiers récents**, parmi les emplacements, liste ceux que vous avez ouverts récemment.
+Sur ordinateur, chaque fichier s’ouvre dans son propre onglet. Choisissez un onglet de dossier pour reprendre la navigation. Les 12 derniers fichiers restent ouverts dans des onglets. Fermez un onglet avec ✕ ou le bouton du milieu. **Fichiers récents** liste les fichiers ouverts récemment.
 
 ![Un fichier ouvert dans l’éditeur : son chemin et ses outils au-dessus du texte, et le curseur, le langage, l’indentation et les fins de ligne en dessous](images/files-git-editor.webp)
 
@@ -598,7 +605,7 @@ La zone de recherche (Ctrl+K, ⌘K sur un Mac) trouve aussi des fichiers par leu
 
 ## Rechercher dans les fichiers
 
-Une seule recherche trouve des fichiers par leur nom et par le texte qu’ils contiennent, partout sous un dossier. Saisissez votre recherche dans le champ **Rechercher dans** d’un dossier et appuyez sur Entrée, ou allez à [Rechercher dans les fichiers](/search).
+Pour rechercher dans les noms et le contenu des fichiers de tout un dossier, saisissez les mots dans **Filtrer** puis appuyez sur Entrée, ou allez à [Rechercher dans les fichiers](/search).
 
 ![Une recherche de « discount » dans un dossier : le fichier portant ce nom en premier, puis les lignes correspondantes de chaque fichier avec le mot mis en évidence](images/files-git-search.webp)
 
@@ -1077,6 +1084,7 @@ Une mesure est effectuée toutes les 2 secondes tant que la page est ouverte, et
 
 ## Demander à un agent
 
+- « Compare les deux fichiers joints et liste les différences sans modifier les fichiers. »
 - « Dans le fichier que j’ai ouvert, ajoute au-dessus de chaque fonction un commentaire disant ce qu’elle fait. »
 - « Partage mon dossier ~/Documents/Thesis avec toute personne disposant du lien, en lecture seule, pendant une semaine. »
 - « Qui a accès au fichier notes.md que j’ai ouvert ? »

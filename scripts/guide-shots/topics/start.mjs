@@ -19,7 +19,7 @@ export default ({ sleep, around, main, bottomOf, button, anyButton, last, chip, 
         await p.hover(railTile('Jobs'));
         await sleep(900);
         const r = await p.box(rail);
-        return p.shot(ctx.file, { clip: { x: 0, y: 0, width: r.width + 170, height: 800 } });
+        return p.shot(ctx.file, { clip: { x: r.x, y: r.y, width: r.width + 170, height: r.height } });
       },
     },
     {

@@ -485,6 +485,8 @@ const PAGES: [string, string, string, string, string][] = [
   ['new-picture', 'New picture', '/?new=picture', 'make create new picture image blank canvas paint draw edit photo size square post story hd a4 background transparent white photoshop pixels layers brush', 'A blank picture in the size you pick, to paint and edit in the picture editor and keep in a project’s files'],
   ['published', 'Published', '/published', 'published public share link site pages folder publish a folder unpublish', 'Pages and sites anyone with the link can open'],
   ['preview', 'Preview', '/preview', 'dev server localhost web app browser phone tablet screen picture screenshot', 'The web apps running on this computer, to look at from any device'],
+  ['team', 'Team', '/team', 'working sessions agents team approvals questions waiting needs you projects', 'Answer requests and see which agents are working across your projects'],
+  ['plans', 'Plans', '/plans', 'plans progress steps session handoffs dependencies subagents projects', 'Follow the steps of a session and the work it hands to other agents'],
   ['agents', 'Agents', '/agents', 'agents assistants presets team helpers subagents child sessions schedules scheduled automations tiers budget researcher writer coder tutor planner analyst results hand back history rows spreadsheet email report versions history undo go back bring back examples checks test try', 'Your agents: what each does, where and when it works, what it thinks with, and whom it asks'],
   [
     'schedules',

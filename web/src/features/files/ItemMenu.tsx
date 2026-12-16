@@ -59,6 +59,7 @@ export function ItemMenu({
   onOpen,
   onRename,
   showFolder,
+  shortcuts,
   extra,
 }: {
   items: Item[];
@@ -72,6 +73,7 @@ export function ItemMenu({
   onRename?: (item: Item) => void;
   /** "Show in its folder": where the item is not shown in its folder (search, recent files). */
   showFolder?: boolean;
+  shortcuts?: ReactNode;
   extra?: ReactNode;
 }) {
   const canAgents = useCanUseAgents();
@@ -122,6 +124,7 @@ export function ItemMenu({
                   Open
                 </MenuItem>
               )}
+              {shortcuts}
               {one && !one.dir && EDITABLE.test(one.name) && (
                 <MenuItem icon={<SlidersHorizontal size={14} />} onClick={act(() => void editFile(one.path, { after: () => after?.() }))}>
                   Edit the picture

@@ -32,14 +32,14 @@ Más abajo hay una tarjeta para cada herramienta; su título, o **Abrir**, abre 
 
 ## Abrir la página Archivos
 
-Haz clic en **Archivos** en la barra de iconos, o ve a [Archivos](/files). En una computadora, la página tiene dos partes:
+Abre [Archivos](/files) desde la barra de iconos o la barra superior. En una computadora puedes tener abiertas varias carpetas y archivos a la vez.
 
-- A la izquierda, los **lugares**: los archivos que abriste hace poco, tu carpeta personal, las carpetas que fijaste, las carpetas de tus proyectos, las carpetas donde trabajaron las sesiones y la papelera (consulta [Lugares](/guide/files-git#places)).
-- A la derecha, la carpeta en la que estás, con lo que contiene (consulta [Explorar una carpeta](/guide/files-git#browse-a-folder)). Los archivos que abres también se muestran ahí, cada uno en una pestaña: la primera pestaña vuelve a la carpeta.
+- A la izquierda, en **Lugares**, tienes los archivos recientes, las carpetas y la papelera (consulta [Lugares](/guide/files-git#places)).
+- La carpeta actual y su contenido (consulta [Explorar una carpeta](/guide/files-git#browse-a-folder)). Pulsa **+** para abrir otra pestaña en el mismo lugar. Mientras la app esté abierta, cada pestaña de carpeta conserva su historial, filtro, selección y posición en la lista.
 
-![La página Archivos: los lugares a la izquierda, y la carpeta en la que estás a la derecha, como mosaicos con una imagen de cada archivo](images/files-git-files.webp)
+![La página Archivos con los lugares junto a la carpeta abierta](images/files-git-files.webp)
 
-En una ventana pequeña, los lugares se pliegan en un botón a la derecha del título: indica la carpeta en la que estás, y al hacer clic en él se muestran los lugares.
+Los botones de los extremos de la barra de pestañas muestran u ocultan **Lugares** a la izquierda y el inspector a la derecha. En ventanas estrechas se abren sobre la carpeta.
 
 En un teléfono, la carpeta ocupa toda la pantalla. Su nombre, arriba a la derecha, abre los lugares desde la parte inferior de la pantalla; **‹**, con el nombre de la carpeta superior, bajo el título, sube una carpeta, y el botón Atrás de tu teléfono vuelve a la carpeta en la que estabas antes. Un archivo se abre en una página propia, con **Atrás**.
 
@@ -64,26 +64,26 @@ Otras formas de llegar:
 - **Sesiones con trabajo en**: las carpetas donde trabajaron las sesiones hace poco.
 - **Papelera**: lo que eliminaste (consulta [Eliminar y recuperar](/guide/files-git#delete-and-put-back)).
 
-En una computadora, suelta archivos o filas sobre una carpeta de los lugares para ponerlos allí.
+En **Lugares**, haz clic en la flecha de una carpeta para desplegarla. Usa Ctrl+clic (⌘+clic en un Mac) o el botón central para abrirla en otra pestaña. Puedes soltar archivos sobre una carpeta de esta lista o sobre su pestaña.
 
 ## Explorar una carpeta
 
-La barra sobre la carpeta contiene, de izquierda a derecha:
+Usa **Atrás** y **Adelante** para recorrer el historial de la pestaña actual. La barra de la carpeta también ofrece estos controles.
 
 - **La carpeta superior** (la flecha hacia arriba).
 - La ruta de la carpeta, por pasos: una casa para tu carpeta personal, luego **code › shop**; una carpeta fuera de tu carpeta personal empieza desde **Computadora** (`/`).
   - Haz clic en un paso para ir allí, o suelta filas sobre él para moverlas allí.
   - Una ruta larga pliega su parte central en **…**, que muestra las carpetas intermedias.
-  - El último paso, o la flechita junto a él, abre **Ir a una carpeta**.
-- **Buscar en** *la carpeta*: reduce la lista a los nombres que contienen lo que escribes, mientras escribes. Enter, o la línea **Buscar todo en … "…", también dentro de los archivos** al principio de la lista, busca en todas las carpetas que hay debajo de esta, en los nombres de archivo y en lo que contienen los archivos (consulta [Buscar archivos](/guide/files-git#search-files)).
-- **Subir**: sube archivos a la carpeta en la que estás (consulta [Subir archivos y carpetas](#upload-files-and-folders)). Su flecha (**Más formas de subir**) tiene **Subir archivos** y **Subir una carpeta**.
+  - Haz clic en la última carpeta o en el lápiz, escribe una ruta como `~/code` o `../notes` y pulsa Enter. La flecha pequeña abre **Ir a una carpeta**.
+- **Filtrar** reduce la lista por nombre mientras escribes. Pulsa Enter para buscar nombres y contenido también en las subcarpetas (consulta [Buscar archivos](/guide/files-git#search-files)).
+- **Subir archivos** añade archivos a esta carpeta (consulta [Subir archivos y carpetas](#upload-files-and-folders)). La flecha junto a **Nueva carpeta** abre **Nueva**.
 - **Nueva**: **Nueva carpeta**, **Nuevo archivo**, **Nuevo cuaderno**, **Subir archivos** y **Subir una carpeta**. En la pestaña **Archivos** de un proyecto también crea lo que crea la app, dentro del proyecto (consulta [Archivos](/guide/projects#files)).
-- **Como lista** o **Como mosaicos, con imágenes**: el interruptor entre las dos formas de mostrar una carpeta. Al principio las carpetas se muestran como mosaicos, hasta que eliges la lista tú mismo; el navegador recuerda tu elección.
+- Alterna entre **Como lista** y **Como mosaicos, con imágenes**. En una computadora, la página **Archivos** empieza en modo de lista. El navegador recuerda tu elección.
 - **Más** (⋯): **Ordenar por** (**Nombre**, **Fecha de modificación**, **Tamaño** o **Tipo**, y **Al revés**), **Mostrar archivos ocultos**, **Fijar en Lugares**, **Nueva sesión en esta carpeta**, **Abrir una terminal aquí**, **Copiar ruta**, **Mostrar en Finder**, **Mostrar en el Explorador de archivos** o **Mostrar en la carpeta** (en la app de escritorio; consulta [Trabajar con archivos y carpetas](/guide/files-git#work-with-files-and-folders)), **Descargar como .zip** y **Actualizar**.
 
 ![Una carpeta como lista, con la barra encima, dos carpetas abiertas en su lugar y las letras que git pone junto a los archivos: U para un archivo nuevo, M para uno modificado](images/files-git-folder.webp)
 
-Los **mosaicos** son la forma en que se muestran las carpetas al principio. Cada mosaico tiene arriba una imagen del archivo (4:3), una pequeña insignia con su tipo para documentos y similares (PDF, Word, Sheet, CSV, Slides, Notebook, LaTeX, HTML, Markdown, JSON, E-book, Archive, SVG, GIF, Video, Audio), su nombre y cuándo cambió ("Modificado hace 2 h"), y un ⋯ que aparece al señalarlo. Una carpeta es un mosaico de carpeta. La imagen es:
+Los **mosaicos** muestran el nombre, una imagen y, en algunos casos, una etiqueta como PDF o CSV. Apunta a un mosaico para ver el menú ⋯. La imagen depende del tipo de archivo.
 
 - para imágenes, la imagen misma; para videos, un fotograma;
 - para PDF, la primera página; para archivos de Word, PowerPoint, Excel y OpenDocument, su primera página, diapositiva o celdas (o la imagen que lleva el archivo);
@@ -97,11 +97,11 @@ Un archivo que no puede dibujar (un tipo que no conoce, sin herramienta para él
 
 **La lista** pone primero las carpetas. En ella, las imágenes muestran una pequeña miniatura en lugar de su icono. De cada elemento muestra su nombre, cuándo cambió ("ahora mismo", "hace 5 min", la hora si es de hoy, "Ayer", o la fecha) y su tamaño. Haz clic en el título de una columna para ordenar por ella, y otra vez para invertir el orden.
 
-En una ventana estrecha, la barra guarda el campo tras un botón de búsqueda, y **Como lista** y **Como mosaicos, con imágenes** pasan a **Más**; las columnas de fecha y tamaño ceden su lugar a los nombres.
+En la página **Archivos**, haz un clic para seleccionar un archivo o una carpeta. El inspector muestra una vista previa. Si es una página guardada, incluye un enlace a la sesión que la creó cuando está disponible.
 
-- Haz clic en una carpeta para entrar en ella, o en su flecha para abrirla en su lugar, como en un árbol; la carpeta recuerda cuáles de sus carpetas estaban abiertas.
-- Haz clic en un archivo para abrirlo.
-- La línea de abajo cuenta las carpetas y los archivos y suma su tamaño.
+- Haz doble clic o pulsa Enter para abrir el elemento. En una pantalla táctil basta con un toque, y en la pestaña **Archivos** de un proyecto, con un clic. La flecha de una carpeta la despliega en el mismo sitio.
+- Pulsa Espacio para abrir la **Vista rápida** de solo lectura. Usa las flechas para recorrer los elementos, Enter para abrir uno y Esc para cerrar la vista. Muestra hasta 400 elementos de una carpeta y archivos de texto o código de menos de 1 MB. También reproduce audio y video. Para otros archivos puede que solo veas una miniatura o un icono.
+- La barra inferior muestra el número de elementos y el tamaño de los archivos seleccionados.
 - La lista se actualiza cada 5 segundos mientras la miras, así que los archivos que crean los agentes aparecen solos.
 
 En un teléfono, cada fila muestra el tamaño y la fecha bajo el nombre; el botón de búsqueda abre el campo, **Más** contiene también **Como lista**, **Como mosaicos, con imágenes** y **Elegir varios**, y el botón **+** de abajo a la derecha agrega una carpeta o un archivo, o sube archivos.
@@ -124,7 +124,7 @@ Dentro de un repositorio git (una carpeta cuyo historial guarda git), los archiv
 
 Cada fila tiene un menú. Apunta a la fila y haz clic en **Más** (⋯) al final de ella, o haz clic derecho; en un teléfono, toca su ⋯. Contiene:
 
-- **Abrir**.
+- **Abrir**. En una computadora, para una carpeta también puedes elegir **Abrir en una pestaña nueva**.
 - **Editar la imagen** o **Editar el video** (una imagen o un video): se abre en el editor de imágenes o de video, donde **Guardar** sobrescribe el archivo (su versión anterior va a la Papelera) y **Guardar una copia** pone “nombre (edited)” a su lado (consulta [Editar imágenes y videos](/guide/library#edit-pictures-and-videos)).
 - **Empezar una sesión con él** (un archivo; consulta [Empezar una sesión con archivos](/guide/files-git#start-a-session-with-files)), o **Nueva sesión en esta carpeta** (una carpeta: la página de inicio, con esa carpeta elegida).
 - **Añadir a un proyecto** (consulta [Añadir archivos a un proyecto](/guide/files-git#add-files-to-a-project)).
@@ -143,25 +143,30 @@ Para actuar sobre varios elementos a la vez, elígelos:
 - En una computadora, haz clic en la casilla al inicio de una fila (aparece al apuntar a la fila), Ctrl+clic (⌘+clic en un Mac) para añadir uno, Mayús+clic para elegir todo desde el último elegido, o pulsa Ctrl+A para elegirlo todo.
 - En un teléfono, mantén pulsada una fila y luego toca las demás; o **Más** → **Elegir varios**.
 
-La barra indica entonces cuántos elementos hay elegidos, con **Empezar una sesión**, **Añadir a un proyecto**, **Mover a**, **Eliminar** y **Más** (⋯) para el resto del menú: **Copiar en**, **Copiar rutas**, **Descargar como .zip** y más. ✕ (o Esc) los deselecciona todos.
+La barra indica cuántos elementos seleccionaste. Usa ⋯ para moverlos, copiarlos o eliminarlos juntos. En el teléfono las acciones están encima de la lista. ✕ borra la selección.
 
 ### Usar el teclado
 
-Con la lista en uso (haz clic en ella primero), en una computadora:
+Primero haz clic dentro de una carpeta en la página **Archivos**. En un Mac, usa ⌘ en lugar de Ctrl y Opción en lugar de Alt.
 
 | Teclas | Qué hacen |
 | --- | --- |
 | ↑ ↓ | Pasar a la fila de arriba o de abajo (con Mayús se elige sobre la marcha) |
 | → ← | Abrir o cerrar una carpeta en su lugar; en mosaicos, el mosaico contiguo |
 | Enter | Abrir |
-| Espacio | Elegir o dejar de elegir |
-| Retroceso | La carpeta superior |
+| Espacio | **Vista rápida** |
+| Alt+← / Alt+→ | **Atrás** / **Adelante** |
+| Ctrl+F / Ctrl+L | **Filtrar** / Editar la ruta de la carpeta |
+| Ctrl+Mayús+N | **Nueva carpeta** |
+| Ctrl+X / Ctrl+C / Ctrl+V | **Cortar** / **Copiar** / **Pegar** |
+| Mayús+F10 | Abrir el menú del elemento |
+| Retroceso / Alt+↑ | Subir una carpeta |
 | Supr | Eliminar |
 | F2 | Cambiar nombre |
 | Ctrl+A | Elegir todo |
-| Esc | Deseleccionar todo y luego vaciar el campo |
+| Esc | Vaciar el portapapeles de archivos, luego quitar la selección y después borrar el filtro |
 
-Al escribir una letra se empieza **Buscar en** con ella.
+Escribe una letra para empezar a filtrar. Si tu navegador usa Ctrl+L, haz clic en el lápiz junto a la ruta.
 
 ### Crear un archivo o una carpeta
 
@@ -182,6 +187,8 @@ Una carpeta no puede entrar en sí misma, y mover no reemplaza nada: si el desti
 
 - **Duplicar** crea una copia a su lado, con “copy” después del nombre (`report copy.pdf`, luego `report copy 2.pdf`).
 - **Copiar en** copia en otra carpeta, elegida como en **Mover a**. Si el nombre ya existe allí, la copia se nombra de la misma manera. **Mostrar** en el mensaje abre esa carpeta.
+
+En la página **Archivos**, elige **Cortar** o **Copiar**, abre la carpeta de destino y elige **Pegar**. Funciona entre pestañas de la misma ventana de Hydor y deja intacto el portapapeles del sistema. Guarda los cambios antes de mover un archivo. Al cortar, el archivo solo se mueve cuando lo pegas.
 
 ### Eliminar y devolver
 
@@ -237,9 +244,9 @@ Lo que conservaste en un proyecto antes de que Hydor hiciera esto obtiene sus ar
 
 **Abrir uno.** En **Archivos** y en la pestaña **Archivos** de un proyecto, el archivo tiene una insignia que indica qué es (**Documento**, **Diapositivas**, **Imagen**…).
 
-- Un clic lo abre en el editor de Hydor, o en la página propia de la imagen, el video o el sonido, con sus versiones, comentarios y opciones para compartir.
+- Abre el archivo en el editor de Hydor o en la página de la imagen, el video o el audio para ver las versiones, los comentarios y las opciones para compartir.
 - Su menú ⋯ es el menú de un archivo (consulta [Trabajar con archivos y carpetas](/guide/files-git#work-with-files-and-folders)); lo que pertenece al elemento mismo, como compartirlo, exportarlo o moverlo a **Sin proyecto**, está en la página que se abre.
-- Un documento LaTeX que es una carpeta tiene la insignia **LaTeX**: un clic abre la carpeta, y su main.tex abre allí el documento en el editor de Hydor.
+- Si la carpeta lleva la etiqueta **LaTeX**, abre la carpeta y luego main.tex para editar el documento.
 
 **Cambios hechos fuera de Hydor.** Cuando tú, otro programa (como Word) o el script de un agente modifican el archivo, el cambio vuelve como una versión nueva, que las versiones del elemento muestran como **cambiado en su archivo**. Una imagen, un video o un sonido conserva la que era entre sus **Versiones anteriores**.
 
@@ -262,19 +269,19 @@ Lo que conservaste en un proyecto antes de que Hydor hiciera esto obtiene sus ar
 
 Para que una sesión nueva empiece con algunos archivos:
 
-1. Abre el menú de un archivo (o elige varios) y haz clic en **Empezar una sesión con él** (o **Empezar una sesión**, en la barra de lo elegido).
+1. En una computadora, selecciona hasta 20 archivos o carpetas y elige **Nueva sesión** en el inspector o la barra inferior. El menú de un archivo también ofrece **Empezar una sesión con él**. En el teléfono, selecciona los archivos y toca **Empezar una sesión**.
 2. Se abre la página de inicio con ellos en el cuadro de mensaje, cada uno marcado como “en esta computadora”. Quita uno con su ✕, añade archivos de tu dispositivo con el clip, y elige el agente y la carpeta como de costumbre.
 3. Escribe qué hacer con ellos y pulsa **Inicio**.
 
-No se sube nada: el mensaje nombra cada archivo por su ruta, así que el agente lo abre donde está, y las imágenes (PNG, JPEG, GIF y WebP de hasta 5 MB) también se envían al modelo para que las vea. Con un mensaje van hasta 20 archivos.
+El mensaje le da al agente las rutas en esta computadora. No hace falta subir nada. Las imágenes (PNG, JPEG, GIF y WebP de hasta 5 MB) también se envían al modelo.
 
-Para una carpeta, **Nueva sesión en esta carpeta** abre la página de inicio con la sesión configurada para trabajar en ella.
+Para trabajar en la carpeta actual, quita la selección y elige **Usar carpeta**. También puedes elegir **Nueva sesión en esta carpeta** en el menú de una carpeta.
 
 **Empezar una sesión con él** también está en **Más** (⋯) de un archivo en el editor, en la ventana en que se abre un archivo sobre una sesión, en las tarjetas de archivos que un agente te entregó y en las imágenes que creó un agente.
 
 ## Subir archivos y carpetas
 
-- **Subir** en la barra sube archivos a la carpeta en la que estás; su flecha (**Más formas de subir**) y **Nueva** tienen **Subir archivos** y **Subir una carpeta**. En un teléfono, el botón **+** → **Subir archivos** elige archivos o fotos del teléfono.
+- Elige **Subir archivos** o **Nueva** → **Subir una carpeta**. En el teléfono, toca **+** → **Subir archivos** para elegir archivos o fotos.
 - En una computadora, arrastra archivos o carpetas enteras desde tu escritorio a la carpeta, a una carpeta dentro de ella o a un lugar (“Suelta los archivos aquí para subirlos”). Las carpetas vacías también se incluyen.
 
 Las subidas aparecen en el panel **Subidas**, abajo a la derecha: cuánto se ha enviado, archivo por archivo. **Cancelar** detiene una, y ✕ quita del panel una ya terminada. Los archivos grandes se suben en fragmentos de 32 MB.
@@ -287,7 +294,7 @@ Antes de enviar nada, la app comprueba si hay archivos con los mismos nombres en
 
 ## Abrir y editar un archivo
 
-Haz clic en un archivo de la carpeta. Se abre en el editor, en una pestaña propia. La primera pestaña vuelve a la carpeta (o a la búsqueda, a los archivos recientes o a la papelera) desde la que lo abriste. Los últimos 12 archivos que abriste se quedan como pestañas: haz clic en una para volver a ella y ciérrala con su ✕ o con un clic con el botón central. **Archivos recientes**, entre los lugares, muestra los que abriste hace poco.
+En una computadora, cada archivo se abre en su propia pestaña. Elige la pestaña de una carpeta para seguir explorando. Los últimos 12 archivos se quedan en pestañas. Cierra una con ✕ o con el botón central del ratón. **Archivos recientes** muestra los archivos que abriste hace poco.
 
 ![Un archivo abierto en el editor: su ruta y las herramientas encima del texto, y el cursor, el lenguaje, la sangría y los finales de línea debajo](images/files-git-editor.webp)
 
@@ -598,7 +605,7 @@ El cuadro de búsqueda (Ctrl+K, ⌘K en un Mac) también encuentra archivos por 
 
 ## Buscar en los archivos
 
-Una sola búsqueda encuentra archivos por su nombre y por el texto que contienen, en cualquier lugar bajo una carpeta. Escribe en el campo **Buscar en** de una carpeta y pulsa Intro, o ve a [Buscar en archivos](/search).
+Para buscar nombres y contenido en toda una carpeta, escribe en **Filtrar** y pulsa Enter o ve a [Buscar en archivos](/search).
 
 ![Una búsqueda de “discount” en una carpeta: primero el archivo con ese nombre y luego las líneas coincidentes de cada archivo con la palabra marcada](images/files-git-search.webp)
 
@@ -1077,6 +1084,7 @@ Toma una lectura cada 2 segundos mientras la página está abierta y conserva lo
 
 ## Pregunta a un agente
 
+- “Compara los dos archivos que adjunté y enumera los cambios sin modificar ninguno de los dos.”
 - "En el archivo que tengo abierto, añade sobre cada función un comentario que explique lo que hace."
 - "Comparte mi carpeta ~/Documents/Thesis con cualquiera que tenga el enlace, solo para ver, durante una semana."
 - "¿Quién tiene acceso al archivo notes.md que tengo abierto?"

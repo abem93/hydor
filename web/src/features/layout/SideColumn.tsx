@@ -3,7 +3,7 @@ import { PanelLeftClose, WifiOff } from 'lucide-react';
 import type { TipId } from '@shared/tips';
 import { MOD } from '../../lib/format';
 import { motionFull } from '../../lib/motion';
-import { useApp, useUI } from '../../lib/store';
+import { useApp, useCurrentUser, useUI } from '../../lib/store';
 import { Wordmark } from '../../components/Logo';
 import { cx, IconButton } from '../../components/ui';
 import { RAIL_WIDTH } from './Rail';
@@ -33,6 +33,7 @@ export function useNavWidth() {
  */
 export function SideColumn({ label, actions, tour, tip, children }: { label: string; actions?: ReactNode; tour?: string; tip?: TipId; children: ReactNode }) {
   const sideOpen = useUI((s) => s.sideOpen);
+  const user = useCurrentUser();
   const connected = useApp((s) => s.connected);
   const { width } = useNavWidth();
   // Hiding and showing it slides it (Motion: Full): the column keeps its width inside and its box eases to it or to
@@ -70,7 +71,7 @@ export function SideColumn({ label, actions, tour, tip, children }: { label: str
       <aside aria-label={label} data-column data-tour={tour} className="flex h-full flex-col border-r border-line bg-sidebar pt-[var(--safe-top)]" style={{ width }}>
         <div data-tour={tour ? `${tour}-top` : undefined} className="flex h-14 shrink-0 items-center gap-1 pr-2 pl-4">
           <span data-tip={tip} className="flex min-w-0 flex-1 items-center text-fg">
-            <Wordmark height={16} tide />
+            {user && user.role !== 'admin' ? <Wordmark height={16} tide /> : <span className="truncate text-[15px] font-semibold tracking-tight">{label}</span>}
           </span>
           {!connected && (
             <span title="Reconnecting…" className="px-1 text-warn">

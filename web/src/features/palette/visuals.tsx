@@ -196,7 +196,7 @@ export function BigVisual({ v, title, onOpen }: { v: Visual; title: string; onOp
   }
   if (imageSrc)
     return (
-      <button type="button" onClick={onOpen} aria-label={title} translate="no" className="flex aspect-[16/10] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-xl bg-bg-2 text-fg-3 ring-1 ring-line">
+      <button type="button" onClick={onOpen} aria-label={title} translate="no" className="flex aspect-video max-h-[195px] w-full items-center justify-center overflow-hidden rounded-[10px] bg-radial-[at_50%_0%] from-bg-2 to-bg text-fg-3 ring-1 ring-line hover:ring-accent">
         {imageFailed ? (
           v.type === 'file' ? <FileIcon path={v.path} size={48} /> : <ImageIcon size={32} />
         ) : (
@@ -207,7 +207,7 @@ export function BigVisual({ v, title, onOpen }: { v: Visual; title: string; onOp
   if (v.type === 'page') {
     const kind = pageKind(v.page);
     return (
-      <button type="button" onClick={onOpen} aria-label={title} translate="no" className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl ring-1 ring-line">
+      <button type="button" onClick={onOpen} aria-label={title} translate="no" className="relative block aspect-video max-h-[195px] w-full overflow-hidden rounded-[10px] ring-1 ring-line hover:ring-accent">
         {pageSrc && !pageFailed ? (
           <img src={pageSrc} alt="" decoding="async" draggable={false} onError={onPageError} className="absolute inset-0 h-full w-full object-cover object-top" />
         ) : (

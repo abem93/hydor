@@ -229,8 +229,8 @@ export default ({ sleep, main, around, last, button, anyButton, chip, bottomOf }
   const blogOf = (ctx) => `${ctx.home}/code/blog`;
   /** Beside the places on the Files page: the folder, the file, the search. */
   const right = async (p, height) => {
-    const m = await main(p);
-    return { x: m.x + 232, y: 56, width: m.width - 232, height: Math.min(height ?? m.height - 56, m.height - 56) };
+    const tabs = await p.box('.files-tabs');
+    return { x: tabs.x, y: tabs.y, width: tabs.width, height: Math.min(height ?? p.size.height, p.size.height - tabs.y) };
   };
   /** The System pages as they would show a made-up computer, and what Preview shows (a small web server of the demo). */
   const fakeSystem = async (p, ctx) => {

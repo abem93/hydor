@@ -32,14 +32,14 @@ Darunter steht für jedes Werkzeug eine Karte; ihr Titel oder **Öffnen** öffne
 
 ## Die Seite „Dateien“ öffnen
 
-Klicke in der Leiste auf **Dateien** oder gehe zu [Dateien](/files). Auf einem Computer hat die Seite zwei Teile:
+Öffne [Dateien](/files) über die Leiste links oder oben. Auf dem Computer kannst du mehrere Ordner und Dateien gleichzeitig geöffnet lassen.
 
-- Links die **Orte**: die zuletzt geöffneten Dateien, dein persönlicher Ordner, angeheftete Ordner, die Ordner deiner Projekte, die Ordner, in denen Sitzungen gearbeitet haben, und der Papierkorb (siehe [Orte](/guide/files-git#places)).
-- Rechts der Ordner, in dem du bist, mit seinem Inhalt (siehe [Einen Ordner durchsuchen](/guide/files-git#browse-a-folder)). Dateien, die du öffnest, erscheinen auch dort, jede in einem Tab: Der erste Tab führt zurück zum Ordner.
+- Links unter **Orte** findest du zuletzt geöffnete Dateien, Ordner und den Papierkorb (siehe [Orte](/guide/files-git#places)).
+- Der aktuelle Ordner mit seinem Inhalt (siehe [Einen Ordner durchsuchen](/guide/files-git#browse-a-folder)). Mit **+** öffnest du einen weiteren Tab an derselben Stelle. Solange die App geöffnet ist, behält jeder Ordnertab seinen Verlauf, Filter, die Auswahl und die Scrollposition.
 
-![Die Seite „Dateien“: links die Orte, rechts der Ordner, in dem du bist, als Kacheln mit einem Bild jeder Datei](images/files-git-files.webp)
+![Die Seite Dateien mit den Orten neben dem geöffneten Ordner](images/files-git-files.webp)
 
-In einem kleinen Fenster werden die Orte zu einer Schaltfläche rechts neben dem Titel zusammengefaltet: Sie nennt den Ordner, in dem du bist, und ein Klick darauf listet die Orte auf.
+Mit den Schaltflächen an den Enden der Tableiste blendest du links **Orte** und rechts den Inspektor ein oder aus. In einem schmalen Fenster öffnen sie sich über dem Ordner.
 
 Auf dem Smartphone füllt der Ordner den Bildschirm. Sein Name oben rechts öffnet die Orte vom unteren Bildschirmrand aus; **‹** mit dem Namen des übergeordneten Ordners unter dem Titel geht einen Ordner nach oben, und die Zurück-Taste deines Smartphones führt zum vorherigen Ordner. Eine Datei öffnet sich auf einer eigenen Seite mit **Zurück**.
 
@@ -64,26 +64,26 @@ Weitere Wege dorthin:
 - **Bisherige Arbeitsordner der Sitzungen**: die Ordner, in denen Sitzungen zuletzt gearbeitet haben.
 - **Papierkorb**: was du gelöscht hast (siehe [Löschen und wiederherstellen](/guide/files-git#delete-and-put-back)).
 
-Auf einem Computer kannst du Dateien oder Zeilen auf einen Ordner unter den Orten ziehen, um sie dort abzulegen.
+Klappe unter **Orte** einen Ordner mit dem Pfeil auf. Strg+Klick (⌘+Klick auf dem Mac) oder ein Mittelklick öffnet ihn in einem neuen Tab. Ziehe Dateien auf einen Ordner in der Liste oder auf seinen Tab.
 
 ## Einen Ordner durchsuchen
 
-Die Leiste über dem Ordner enthält von links:
+Mit **Zurück** und **Vorwärts** wechselst du im aktuellen Tab zwischen besuchten Ordnern. In der Leiste über dem Ordner findest du weitere Funktionen.
 
 - **Übergeordneter Ordner** (der Pfeil nach oben).
 - Der Pfad des Ordners in Schritten: ein Haus für deinen persönlichen Ordner, dann **code › shop**; ein Ordner außerhalb deines persönlichen Ordners beginnt bei **Computer** (`/`).
   - Klicke auf einen Schritt, um dorthin zu gehen, oder ziehe Zeilen darauf, um sie dorthin zu verschieben.
   - Ein langer Pfad faltet seine Mitte zu **…** zusammen, das die Ordner dazwischen auflistet.
-  - Der letzte Schritt oder der kleine Pfeil daneben öffnet **Zu einem Ordner wechseln**.
-- **Suchen in** *dem Ordner*: grenzt die Liste beim Tippen auf die Namen ein, die enthalten, was du eingibst. Enter oder die Zeile **Alles in … nach „…“ durchsuchen, auch in Dateien** oben in der Liste durchsucht jeden Ordner darunter, Dateinamen und den Inhalt der Dateien (siehe [Dateien durchsuchen](/guide/files-git#search-files)).
-- **Hochladen**: lädt Dateien in den Ordner hoch, in dem du bist (siehe [Dateien und Ordner hochladen](#upload-files-and-folders)). Sein Pfeil (**Weitere Möglichkeiten zum Hochladen**) bietet **Dateien hochladen** und **Ordner hochladen**.
+  - Klicke auf den letzten Ordner oder den Stift, gib einen Pfad wie `~/code` oder `../notes` ein und drücke Enter. Der kleine Pfeil öffnet **Zu einem Ordner wechseln**.
+- **Filtern** grenzt die Liste beim Tippen nach Namen ein. Mit Enter durchsuchst du auch Unterordner nach Namen und Inhalten (siehe [Dateien durchsuchen](/guide/files-git#search-files)).
+- Mit **Dateien hochladen** lädst du Dateien in diesen Ordner hoch (siehe [Dateien und Ordner hochladen](#upload-files-and-folders)). Der Pfeil neben **Neuer Ordner** öffnet **Neu**.
 - **Neu**: **Neuer Ordner**, **Neue Datei**, **Neues Notebook**, **Dateien hochladen** und **Ordner hochladen**. Im Tab **Dateien** eines Projekts erstellt es auch, was die App erstellt, im Projekt (siehe [Dateien](/guide/projects#files)).
-- **Als Liste** oder **Als Kacheln mit Bildern**: der Wechsel zwischen den zwei Arten, einen Ordner anzuzeigen. Ordner erscheinen zuerst als Kacheln, bis du selbst die Liste wählst; der Browser merkt sich deine Wahl.
+- Wechsle zwischen **Als Liste** und **Als Kacheln mit Bildern**. Auf dem Computer zeigt die Seite **Dateien** anfangs eine Liste. Der Browser merkt sich deine Wahl.
 - **Mehr** (⋯): **Sortieren nach** (**Name**, **Änderungsdatum**, **Größe** oder **Typ** und **Reihenfolge umkehren**), **Versteckte Dateien anzeigen**, **An „Orte“ anheften**, **Neue Sitzung in diesem Ordner**, **Hier ein Terminal öffnen**, **Pfad kopieren**, **Im Finder anzeigen**, **Im Datei-Explorer anzeigen** oder **Im Ordner anzeigen** (in der Desktop-App; siehe [Mit Dateien und Ordnern arbeiten](/guide/files-git#work-with-files-and-folders)), **Als .zip herunterladen** und **Aktualisieren**.
 
 ![Ein Ordner als Liste, mit der Leiste darüber, zwei an Ort und Stelle geöffneten Ordnern und den Buchstaben, die Git neben Dateien setzt: U für eine neue Datei, M für eine geänderte](images/files-git-folder.webp)
 
-**Kacheln** sind die Art, wie Ordner zuerst angezeigt werden. Jede Kachel hat oben ein Bild der Datei (4:3), ein kleines Abzeichen mit ihrem Typ für Dokumente und Ähnliches (PDF, Word, Sheet, CSV, Slides, Notebook, LaTeX, HTML, Markdown, JSON, E-Book, Archiv, SVG, GIF, Video, Audio), ihren Namen und wann sie geändert wurde („Vor 2 Std. geändert“) und ein ⋯, das erscheint, wenn du darauf zeigst. Ein Ordner ist eine Ordnerkachel. Das Bild ist:
+**Kacheln** zeigen den Namen, ein Bild und bei manchen Dateien ein Kürzel wie PDF oder CSV. Zeige auf eine Kachel, um das ⋯-Menü zu sehen. Das Bild hängt von der Datei ab.
 
 - bei Bildern das Bild selbst; bei Videos ein Einzelbild;
 - bei PDFs die erste Seite; bei Word-, PowerPoint-, Excel- und OpenDocument-Dateien ihre erste Seite, Folie oder die ersten Zellen (oder das Bild, das die Datei mitbringt);
@@ -97,11 +97,11 @@ Eine Datei, die sie nicht zeichnen kann (ein unbekannter Typ, kein Werkzeug daf�
 
 **Die Liste** zeigt Ordner zuerst. In ihr zeigen Bilder eine kleine Vorschau anstelle ihres Symbols. Für jeden Eintrag zeigt sie seinen Namen, wann er geändert wurde („gerade eben“, „vor 5 Min.“, die Uhrzeit für heute, „Gestern“ oder das Datum) und seine Größe. Klicke auf den Titel einer Spalte, um danach zu sortieren, und noch einmal, um die Reihenfolge umzukehren.
 
-In einem schmalen Fenster hält die Leiste das Feld hinter einer Suchschaltfläche, und **Als Liste** und **Als Kacheln mit Bildern** wandern unter **Mehr**; die Spalten für Datum und Größe weichen den Namen.
+Auf der Seite **Dateien** wählst du eine Datei oder einen Ordner mit einem Klick aus. Rechts siehst du eine Vorschau und Details. Bei einer gespeicherten Seite führt ein Link zur Sitzung, die sie erstellt hat, sofern diese verfügbar ist.
 
-- Klicke auf einen Ordner, um hineinzugehen, oder auf seinen Pfeil, um ihn an Ort und Stelle zu öffnen wie in einem Baum; der Ordner merkt sich, welche seiner Ordner offen waren.
-- Klicke auf eine Datei, um sie zu öffnen.
-- Die Zeile unten zählt die Ordner und Dateien und addiert ihre Größe.
+- Öffne das ausgewählte Element mit einem Doppelklick oder mit Enter. Auf einem Touchscreen genügt einmaliges Tippen, im Tab **Dateien** eines Projekts ein Klick. Der Pfeil neben einem Ordner klappt ihn an Ort und Stelle auf.
+- Die Leertaste öffnet die schreibgeschützte **Schnellvorschau**. Blättere mit den Pfeiltasten, öffne das Element mit Enter oder schließe die Vorschau mit Esc. Sie zeigt bis zu 400 Einträge eines Ordners und Text oder Code unter 1 MB an und spielt Audio und Video ab. Bei anderen Dateien siehst du eventuell nur ein Vorschaubild oder ein Symbol.
+- Die untere Leiste zeigt die Anzahl der Elemente und die Größe der ausgewählten Dateien.
 - Die Liste aktualisiert sich alle 5 Sekunden, während du sie ansiehst, sodass Dateien, die die Agenten erstellen, von selbst erscheinen.
 
 Auf dem Smartphone zeigt jede Zeile Größe und Datum unter dem Namen; die Suchschaltfläche öffnet das Feld, **Mehr** enthält auch **Als Liste**, **Als Kacheln mit Bildern** und **Mehrere auswählen**, und die Schaltfläche **+** unten rechts fügt einen Ordner oder eine Datei hinzu oder lädt hoch.
@@ -124,7 +124,7 @@ In einem Git-Repository (einem Ordner, dessen Verlauf Git festhält) tragen Date
 
 Jede Zeile hat ein Menü. Zeige auf die Zeile und klicke am Ende auf **Mehr** (⋯) oder klicke mit der rechten Maustaste darauf; auf dem Smartphone tippst du auf ⋯. Es enthält:
 
-- **Öffnen**.
+- **Öffnen**. Auf dem Computer kannst du für einen Ordner auch **In neuem Tab öffnen** wählen.
 - **Bild bearbeiten** oder **Video bearbeiten** (bei einem Bild oder Video): Die Datei öffnet sich im Bild- bzw. Video-Editor. Dort überschreibt **Speichern** die Datei (die alte Version kommt in den Papierkorb) und **Kopie speichern** legt „Name (bearbeitet)“ daneben ab (siehe [Bilder und Videos bearbeiten](/guide/library#edit-pictures-and-videos)).
 - **Sitzung damit starten** (bei einer Datei; siehe [Sitzung mit Dateien starten](/guide/files-git#start-a-session-with-files)) oder **Neue Sitzung in diesem Ordner** (bei einem Ordner: die Startseite, auf der dieser Ordner ausgewählt ist).
 - **Zu einem Projekt hinzufügen** (siehe [Dateien zu einem Projekt hinzufügen](/guide/files-git#add-files-to-a-project)).
@@ -143,25 +143,30 @@ Um mehrere Dinge auf einmal zu bearbeiten, wähle sie aus:
 - Auf dem Computer klickst du auf das Kästchen am Anfang einer Zeile (es erscheint, wenn du auf die Zeile zeigst), mit Strg+Klick (⌘+Klick auf dem Mac) fügst du eines hinzu, mit Shift+Klick wählst du alles ab dem zuletzt Ausgewählten aus, und mit Strg+A wählst du alles aus.
 - Auf dem Smartphone hältst du eine Zeile gedrückt und tippst dann auf die anderen; oder **Mehr** → **Mehrere auswählen**.
 
-Die Leiste zeigt dann an, wie viele ausgewählt sind, mit **Sitzung starten**, **Zu einem Projekt hinzufügen**, **Verschieben nach**, **Löschen** und **Mehr** (⋯) für den Rest des Menüs: **Kopieren nach**, **Pfade kopieren**, **Als .zip herunterladen** und so weiter. Mit ✕ (oder Esc) hebst du die gesamte Auswahl auf.
+Die Leiste zeigt die Anzahl der ausgewählten Elemente. Über ⋯ kannst du sie gemeinsam verschieben, kopieren oder löschen. Auf dem Handy findest du die Aktionen über der Liste. ✕ hebt die Auswahl auf.
 
 ### Mit der Tastatur arbeiten
 
-Wenn die Liste aktiv ist (klicke zuerst darauf), auf dem Computer:
+Klicke zuerst auf der Seite **Dateien** in einen Ordner. Auf dem Mac verwendest du ⌘ für Strg und die Wahltaste für Alt.
 
 | Tasten | Was sie bewirken |
 | --- | --- |
 | ↑ ↓ | Zur Zeile darüber oder darunter gehen (mit Shift wird dabei ausgewählt) |
 | → ← | Einen Ordner direkt in der Liste öffnen oder schließen; bei Kacheln die Kachel daneben |
 | Enter | Öffnen |
-| Leertaste | Auswählen oder Auswahl aufheben |
-| Rücktaste | Der übergeordnete Ordner |
+| Leertaste | **Schnellvorschau** |
+| Alt+← / Alt+→ | **Zurück** / **Vorwärts** |
+| Strg+F / Strg+L | **Filtern** / Ordnerpfad bearbeiten |
+| Strg+Shift+N | **Neuer Ordner** |
+| Strg+X / Strg+C / Strg+V | **Ausschneiden** / **Kopieren** / **Einfügen** |
+| Shift+F10 | Menü des Elements öffnen |
+| Rücktaste / Alt+↑ | Zum übergeordneten Ordner wechseln |
 | Entf | Löschen |
 | F2 | Umbenennen |
 | Strg+A | Alles auswählen |
-| Esc | Auswahl aufheben, danach das Feld leeren |
+| Esc | Erst die Dateiablage leeren, dann die Auswahl aufheben, dann den Filter löschen |
 
-Wenn du einen Buchstaben tippst, beginnt damit **Suchen in**.
+Sobald du einen Buchstaben tippst, wird die Liste gefiltert. Wenn der Browser Strg+L abfängt, nutze den Stift neben dem Pfad.
 
 ### Datei oder Ordner anlegen
 
@@ -182,6 +187,8 @@ Ein Ordner kann nicht in sich selbst verschoben werden, und beim Verschieben wir
 
 - **Duplizieren** legt daneben eine Kopie an, deren Name hinter dem Namen „copy“ trägt (`report copy.pdf`, dann `report copy 2.pdf`).
 - **Kopieren nach** kopiert in einen anderen Ordner, den du wie bei **Verschieben nach** auswählst. Ist der Name dort vergeben, wird die Kopie auf dieselbe Weise benannt. **Anzeigen** in der Meldung öffnet diesen Ordner.
+
+Wähle auf der Seite **Dateien** die Aktion **Ausschneiden** oder **Kopieren**, öffne den Zielordner und wähle **Einfügen**. Das funktioniert auch zwischen Tabs im selben Hydor-Fenster. Die Zwischenablage des Systems bleibt unverändert. Speichere Änderungen vor dem Verschieben. Ausgeschnittene Dateien werden erst beim Einfügen verschoben.
 
 ### Löschen und wiederherstellen
 
@@ -237,9 +244,9 @@ Dinge, die du in einem Projekt behalten hast, bevor Hydor das tat, bekommen ihre
 
 **Eines öffnen.** In **Dateien** und im Tab **Dateien** eines Projekts trägt die Datei ein Kennzeichen, das sagt, was sie ist (**Dokument**, **Folien**, **Bild** …).
 
-- Ein Klick öffnet sie im Editor von Hydor oder auf der eigenen Seite des Bilds, Videos oder Tons, mit ihren Versionen, Kommentaren und dem Teilen.
+- Öffne die Datei im Editor von Hydor oder auf der Seite für das Bild, Video oder die Audiodatei, um Versionen, Kommentare und Freigaben zu sehen.
 - Ihr ⋯-Menü ist das Menü einer Datei (siehe [Mit Dateien und Ordnern arbeiten](/guide/files-git#work-with-files-and-folders)); was zum Ding selbst gehört, etwa Teilen, Exportieren oder das Verschieben nach **Kein Projekt**, findest du auf der Seite, die sich öffnet.
-- Ein LaTeX-Dokument, das ein Ordner ist, trägt das Kennzeichen **LaTeX**: Ein Klick öffnet den Ordner, und seine main.tex darin öffnet das Dokument im Editor von Hydor.
+- Bei einem Ordner mit der Kennzeichnung **LaTeX** öffnest du zuerst den Ordner und dann main.tex, um das Dokument zu bearbeiten.
 
 **Änderungen außerhalb von Hydor.** Wenn du, ein anderes Programm (etwa Word) oder das Skript eines Agenten die Datei ändert, kommt die Änderung als neue Version zurück, die in den Versionen des Dings als **in der Datei geändert** erscheint. Ein Bild, ein Video oder ein Ton behält die bisherige Fassung unter seinen **Früheren Versionen**.
 
@@ -262,19 +269,19 @@ Dinge, die du in einem Projekt behalten hast, bevor Hydor das tat, bekommen ihre
 
 So startet eine neue Sitzung mit einigen Dateien:
 
-1. Öffne das Menü einer Datei (oder wähle mehrere aus) und klicke auf **Sitzung damit starten** (oder auf **Sitzung starten** in der Leiste der Auswahl).
+1. Wähle auf dem Computer bis zu 20 Dateien oder Ordner aus und klicke rechts im Inspektor oder unten in der Leiste auf **Neue Sitzung**. Im Menü einer einzelnen Datei gibt es auch **Sitzung damit starten**. Auf dem Handy wählst du die Dateien aus und tippst auf **Sitzung starten**.
 2. Die Startseite öffnet sich mit den Dateien im Nachrichtenfeld, jede mit dem Vermerk „auf diesem Computer“. Entferne eine mit ihrem ✕, füge mit der Büroklammer Dateien von deinem Gerät hinzu und wähle wie gewohnt Agent und Ordner aus.
 3. Tippe, was damit geschehen soll, und drücke auf **Starten**.
 
-Es wird nichts hochgeladen: Die Nachricht nennt jede Datei mit ihrem Pfad, sodass der Agent sie dort öffnet, wo sie liegt, und Bilder (PNG, JPEG, GIF und WebP bis 5 MB) gehen zusätzlich an das Modell zum Ansehen. Bis zu 20 Dateien gehen mit einer Nachricht.
+In der Nachricht erhält der Agent die Pfade auf diesem Computer. Du musst nichts hochladen. Bilder (PNG, JPEG, GIF und WebP bis 5 MB) gehen zusätzlich an das Modell.
 
-Bei einem Ordner öffnet **Neue Sitzung in diesem Ordner** die Startseite mit einer Sitzung, die in diesem Ordner arbeitet.
+Um im aktuellen Ordner zu arbeiten, hebe die Auswahl auf und wähle **Ordner verwenden**. Du kannst auch im Menü eines Ordners **Neue Sitzung in diesem Ordner** wählen.
 
 **Sitzung damit starten** findest du auch unter **Mehr** (⋯) einer Datei im Editor, im Fenster, in dem sich eine Datei über einer Sitzung öffnet, auf den Karten von Dateien, die ein Agent dir übergeben hat, und bei Bildern, die ein Agent erstellt hat.
 
 ## Dateien und Ordner hochladen
 
-- **Hochladen** in der Leiste lädt Dateien in den Ordner, in dem du dich befindest; sein Pfeil (**Weitere Möglichkeiten zum Hochladen**) und **Neu** enthalten **Dateien hochladen** und **Ordner hochladen**. Auf dem Smartphone wählst du mit der Schaltfläche **+** → **Dateien hochladen** Dateien oder Fotos vom Smartphone aus.
+- Wähle **Dateien hochladen** oder **Neu** → **Ordner hochladen**. Auf dem Handy tippst du auf **+** → **Dateien hochladen**, um Dateien oder Fotos auszuwählen.
 - Auf dem Computer ziehst du Dateien oder ganze Ordner von deinem Desktop auf den Ordner, auf einen Ordner darin oder auf einen Ort („Dateien hier ablegen, um sie hochzuladen“). Leere Ordner kommen ebenfalls mit.
 
 Uploads erscheinen unten rechts im Bereich **Uploads**: wie viel schon übertragen ist, Datei für Datei. **Abbrechen** stoppt einen, und mit ✕ entfernst du einen abgeschlossenen aus dem Bereich. Große Dateien werden in 32-MB-Stücken hochgeladen.
@@ -287,7 +294,7 @@ Bevor etwas gesendet wird, prüft die App, ob es in diesem Ordner Dateien mit de
 
 ## Eine Datei öffnen und bearbeiten
 
-Klicke im Ordner auf eine Datei. Sie öffnet sich im Editor, in einem eigenen Tab. Der erste Tab führt zurück zum Ordner (oder zur Suche, zu den zuletzt geöffneten Dateien oder zum Papierkorb), aus dem du die Datei geöffnet hast. Die letzten 12 Dateien, die du geöffnet hast, bleiben als Tabs erhalten: Klicke auf einen, um zu ihm zurückzukehren, und schließe ihn mit seinem ✕ oder mit einem Mittelklick. **Zuletzt geöffnete Dateien** listet unter den Orten die Dateien auf, die du zuletzt geöffnet hast.
+Auf dem Computer öffnet sich eine Datei in einem eigenen Tab. Klicke auf einen Ordnertab, um weiterzublättern. Die letzten 12 Dateien bleiben als Tabs geöffnet. Mit ✕ oder einem Mittelklick schließt du einen Tab. Unter **Zuletzt geöffnete Dateien** findest du die zuletzt geöffneten Dateien.
 
 ![Eine im Editor geöffnete Datei: oberhalb des Textes ihr Pfad und die Werkzeuge, unterhalb der Cursor, die Sprache, die Einrückung und die Zeilenenden](images/files-git-editor.webp)
 
@@ -598,7 +605,7 @@ Auch das Suchfeld (Strg+K, ⌘K auf dem Mac) findet Dateien nach Namen, aus dems
 
 ## Dateien durchsuchen
 
-Eine Suche findet Dateien nach ihren Namen und nach dem Text in ihnen, überall unter einem Ordner. Tippe in das Feld **Find in** eines Ordners und drücke Enter, oder gehe zu [In Dateien suchen](/search).
+Um einen Ordner samt Unterordnern nach Namen und Inhalten zu durchsuchen, gib unter **Filtern** deinen Suchbegriff ein und drücke Enter oder gehe zu [In Dateien suchen](/search).
 
 ![Eine Suche nach „discount“ in einem Ordner: zuerst die Datei mit diesem Namen, dann die passenden Zeilen in jeder Datei mit markiertem Wort](images/files-git-search.webp)
 
@@ -1077,6 +1084,7 @@ Alle 2 Sekunden wird ein Messwert erfasst, solange die Seite geöffnet ist, und 
 
 ## Einen Agent fragen
 
+- „Vergleiche die beiden angehängten Dateien und liste die Unterschiede auf. Lass beide Dateien unverändert.“
 - „Füge in der Datei, die ich geöffnet habe, über jeder Funktion einen Kommentar hinzu, der beschreibt, was sie macht.“
 - „Teile meinen Ordner ~/Documents/Thesis eine Woche lang mit allen, die den Link haben, nur zum Ansehen.“
 - „Wer hat Zugriff auf die Datei notes.md, die ich geöffnet habe?“

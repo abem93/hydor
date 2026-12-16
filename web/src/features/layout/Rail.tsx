@@ -30,6 +30,9 @@ export const RAIL_WIDTH = 56;
 
 /** The session open last in this window: Sessions goes back to it. */
 let lastSession: string | null = null;
+export function openLastSession() {
+  go(lastSession && useSessions.getState().byKey[lastSession] ? sessionPath(lastSession) : '/');
+}
 
 /** A drop ends with a click on the tile under the pointer; that click is ignored. */
 let lastDragEnd = 0;
@@ -300,7 +303,7 @@ export const Rail = memo(function Rail() {
     const ui = useUI.getState();
     if (inSessions) return ui.set({ sideOpen: !ui.sideOpen });
     ui.set({ sideOpen: true });
-    go(lastSession && useSessions.getState().byKey[lastSession] ? sessionPath(lastSession) : '/');
+    openLastSession();
   };
 
   const group = (list: Tool[]) => (

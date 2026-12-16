@@ -3280,11 +3280,14 @@ The places beside the conversation: files, Git, preview, terminals, scheduled ta
 
 ### Files
 
-![The Files page: the places on the left, and the folder you are in on the right, as tiles with a picture of each file](guide/images/files-git-files.webp)
+![The Files page with Places beside the open folder](guide/images/files-git-files.webp)
 
 - **Places to start from**: recent files, home, pinned folders, your projects' folders, the folders sessions worked in, the trash.
   - Each folder shows as a list with dates, sizes and git status (folders open in place, as a tree) or as tiles with pictures.
-  - Sort, narrow as you type, pick several, drag to move (Alt copies) or to upload, keys for everything.
+  - On a computer, expand folders in **Places**, open folder tabs with **+** and go back or forward in each tab. Each keeps your filter, selection and scroll position while the app is open. The pencil lets you type a path such as `../notes`.
+  - On the Files page, click to select and see details, double-click or press Enter to open. A tap still opens on a phone. Press Space for a read-only preview, then use the arrow keys to browse. The inspector links a saved page to its source session when available.
+  - Sort, filter by name, drag to move (Alt copies) or upload. Cut, copy and paste files between folders in this window without changing the system clipboard. Save edits before moving a file.
+  - **New session** puts up to 20 selected files and folders in the message box by path. With nothing selected, **Use folder** sets the working folder for the new session.
 - **Each file or folder's menu:**
   - start a session with it (named by its path, nothing uploaded);
   - add it to a project (a file is copied into its folder, a folder joins those it works with);
@@ -3577,6 +3580,9 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ![The rail at the left edge, with the tooltip of the Jobs tile and the numbers on Jobs and Inbox](guide/images/start-rail.webp)
 
+- **The top bar** appears above the rail for administrators on a computer. **Sessions** returns to your last session. **Team**, **Plans**, **Files** and **Schedules** open their own pages. **Search Hydor** opens the same search as Ctrl+K. You can switch between light and dark here too. In a narrow window, icons take the place of labels. On a phone, **Team** and **Plans** are in the menu. Search finds both pages.
+  - **Team** also opens from the count of working sessions. Review requests on this machine, approve a request on its card or open it in its original context. Filter sessions by status, open a session or its project, or stop a running turn.
+  - **Plans** shows the current step and how sessions hand work to one another. Follow a link to the subagent, job or reply a session is waiting for. Choose a session under **Session plan** to see its steps and notes. Open the plan in the conversation to change it. The picker leaves out confidential sessions and subagents.
 - **The rail's icons** (a tooltip names each, with its shortcut):
   - Sessions (shows or hides the sidebar, or goes back to the session you had open);
   - then the sections (Browser, which is in the desktop app only, Projects, Files, Agents, Apps, Git, Experiments);

@@ -26,6 +26,9 @@ import { UsagePage } from '../usage/UsagePage';
 import { columnOf } from './column';
 import { PageHeader } from './PageHeader';
 import { Rail } from './Rail';
+import { WorkspaceBar } from './WorkspaceBar';
+import { TeamPage } from '../workspace/TeamPage';
+import { PlansPage } from '../workspace/PlansPage';
 import { Sidebar, UserPill } from './Sidebar';
 import { undoLast } from '../../lib/flags';
 import { CommandPalette, openPalette, usePalette } from '../palette/CommandPalette';
@@ -105,7 +108,7 @@ const Routes = memo(function Routes() {
 });
 
 /** Pages of the host (terminals, machines, system, git, agents, tasks…) that a non-admin account never opens. */
-const ADMIN_ONLY = ['/terminal', '/machines', '/connections', '/system', '/usage', '/stats', '/arena', '/git', '/experiments', '/jobs', '/browser', '/agents', '/tasks', '/preview', '/apps/connected', '/memory', '/wiki', '/inbox', '/knowledge', '/customize'];
+const ADMIN_ONLY = ['/team', '/plans', '/terminal', '/machines', '/connections', '/system', '/usage', '/stats', '/arena', '/git', '/experiments', '/jobs', '/browser', '/agents', '/tasks', '/preview', '/apps/connected', '/memory', '/wiki', '/inbox', '/knowledge', '/customize'];
 function blockedFor(loc: string, user: AuthStateUser | null): boolean {
   if (!user || user.role === 'admin') return false;
   // Apps start agents with the owner's tools and keys: a non-admin account never opens them.
@@ -181,6 +184,8 @@ function Page() {
     const q = new URLSearchParams(search);
     return <FilesPage path={loc === '/file' ? q.get('path') : null} line={Number(q.get('line')) || undefined} search={loc === '/search'} />;
   }
+  if (loc === '/team') return <TeamPage />;
+  if (loc === '/plans') return <PlansPage />;
   if (loc === '/terminal') return <TerminalPage />;
   if (loc === '/inbox') return <InboxPage />;
   if (loc === '/preview') return <PreviewPage />;
@@ -381,25 +386,28 @@ export function Shell() {
   }
 
   return (
-    <div data-shell className="flex h-dvh overflow-hidden bg-bg">
-      {scoped ? <ScopedRail /> : <Rail />}
-      {/* The sessions' column on the start page and in sessions; Settings and the other pages with one draw theirs, and the rest use the whole width. */}
-      {columnOf(loc) === 'sessions' && showSessions && <Sidebar />}
-      <main className="flex min-w-0 flex-1 flex-col">
-        <EditorHost>
-          <CrashGuard again={loc}>
-            <Routes />
-          </CrashGuard>
-        </EditorHost>
-        {!scoped && panelOpen && loc !== '/terminal' && (
-          <>
-            <div onPointerDown={dragPanel} className="h-1 shrink-0 cursor-row-resize border-t border-line hover:bg-accent/30" />
-            <div style={{ height: panelHeight }} className="shrink-0">
-              <TerminalPanel />
-            </div>
-          </>
-        )}
-      </main>
+    <div data-shell className="flex h-dvh flex-col overflow-hidden bg-bg">
+      {!scoped && <WorkspaceBar />}
+      <div className="flex min-h-0 flex-1">
+        {scoped ? <ScopedRail /> : <Rail />}
+        {/* The sessions' column on the start page and in sessions; Settings and the other pages with one draw theirs, and the rest use the whole width. */}
+        {columnOf(loc) === 'sessions' && showSessions && <Sidebar />}
+        <main className="flex min-w-0 flex-1 flex-col">
+          <EditorHost>
+            <CrashGuard again={loc}>
+              <Routes />
+            </CrashGuard>
+          </EditorHost>
+          {!scoped && panelOpen && loc !== '/terminal' && (
+            <>
+              <div onPointerDown={dragPanel} className="h-1 shrink-0 cursor-row-resize border-t border-line hover:bg-accent/30" />
+              <div style={{ height: panelHeight, maxHeight: 'calc(100% - 100px)' }} className="shrink-0">
+                <TerminalPanel />
+              </div>
+            </>
+          )}
+        </main>
+      </div>
       <UploadTrays />
       <QuickOpen />
       <CommandPalette />

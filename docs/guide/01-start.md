@@ -18,7 +18,16 @@ Each conversation with an agent is a **session**. Sessions keep running when you
 
 ## Find your way around
 
-The screen has three parts:
+On a computer, administrators see a bar above the rail. In a narrow window, some buttons show only their icons.
+
+- **Sessions** returns to your last session in this window, or the start page if you haven't opened one.
+- [**Team**](/team) shows requests on this machine. Approve a request on its card or open it for details. Filter sessions by **Working** or **Waiting**. The count of working sessions opens this page too.
+- [**Plans**](/plans) shows the current step and how sessions hand work to each other. See which subagent, job or reply a session is waiting for. Under **Session plan**, choose a session to see its steps and notes. Open the plan in the conversation to edit it.
+- Open [**Files**](/files) or [**Schedules**](/agents/schedules), switch between light and dark, or use **Search Hydor** to open the same search box as Ctrl+K.
+
+On a phone, open **Menu** for **Team** and **Plans**. You can also find both pages in search.
+
+The rest of the screen has three parts.
 
 - The **rail**, a narrow strip of tools at the far left.
 - A **column** beside it on some pages: the **sidebar** with your sessions on the start page and in a session, or the Apps', Agents', Help's or Settings' own list.
@@ -695,6 +704,7 @@ After the tour, tips point out the rest of the app, one part at a time, the firs
 ## Ask an agent
 
 - "Which of my sessions are waiting on me right now, and what does each one need?"
+- "How far along is my report, and whose reply do we need to finish it?"
 - "What is each of my running sessions doing right now?"
 - "Start a Codex session in ~/code/shop that makes the checkout tests pass."
 - "Find the session where we planned the Lisbon trip and pin it."

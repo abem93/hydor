@@ -4,7 +4,7 @@ import { useLocation } from 'wouter';
 import { closestCenter, DndContext, DragOverlay, MouseSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { arrayMove, rectSortingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Inbox, ListFilter, LogOut, RotateCcw, SquarePen, UserRound, WifiOff, X } from 'lucide-react';
+import { Bot, Workflow, Inbox, ListFilter, LogOut, RotateCcw, SquarePen, UserRound, WifiOff, X } from 'lucide-react';
 import { usualOrder, type SidebarTool } from '@shared/sidebar';
 import type { Assistant } from '@shared/assistants';
 import { post } from '../../lib/api';
@@ -414,6 +414,12 @@ export const Sidebar = memo(function Sidebar({ mobile }: { mobile?: boolean }) {
 
       {!scoped || showSessions ? list : <div className="flex-1" />}
 
+      {!scoped && (
+        <div className="mx-2 flex shrink-0 gap-2 border-t border-line pt-2">
+          <button type="button" onClick={() => nav('/team')} className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-bg-2 py-2 text-[13px]"><Bot size={16} />Team</button>
+          <button type="button" onClick={() => nav('/plans')} className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-bg-2 py-2 text-[13px]"><Workflow size={16} />Plans</button>
+        </div>
+      )}
       <UserPill nav={nav} />
       <ToolGrid nav={nav} close={close} />
     </aside>

@@ -30,7 +30,8 @@ export const itemOf = (path: string, dir = false, size?: number): Item => ({ pat
 const done = (text: string, action?: { label: string; run: () => void }) => useToasts.getState().push('ok', text, action);
 
 /** The Files page at a folder, with `select` picked in it (Show in its folder). */
-export const goFolder = (dir: string, select?: string, replace = false) => go(`/files?dir=${encodeURIComponent(dir)}${select ? `&sel=${encodeURIComponent(select)}` : ''}`, replace);
+export const folderUrl = (dir: string, select?: string) => `/files?dir=${encodeURIComponent(dir)}${select ? `&sel=${encodeURIComponent(select)}` : ''}`;
+export const goFolder = (dir: string, select?: string, replace = false) => go(folderUrl(dir, select), replace);
 
 /**
  * Adds them to a space: files are copied into its folder (`dir`: a folder picked inside it); folders join the folders
@@ -115,7 +116,8 @@ export async function saveToLibrary(item: Item, sessionKey?: string, space?: str
 }
 
 export function startSession(items: Item[]) {
-  startSessionWith(items.slice(0, 20).map((i) => ({ path: i.path, size: i.dir ? undefined : i.size, dir: i.dir })));
+  if (items.length > 20) return toast('Pick up to 20 files or folders for a session', 'error');
+  startSessionWith(items.map((i) => ({ path: i.path, size: i.dir ? undefined : i.size, dir: i.dir })));
 }
 
 /** The start page, with the session to work in this folder. */
@@ -165,7 +167,7 @@ export async function moveInto(items: Item[], dir: string, after?: () => void) {
     }
   }
   after?.();
-  if (!moved.length) return;
+  if (!moved.length) return moved;
   const to = basename(dir) || dir;
   done(moved.length === 1 ? `Moved ${basename(moved[0].from)} to ${to}` : `Moved ${moved.length} items to ${to}`, {
     label: 'Undo',
@@ -174,6 +176,7 @@ export async function moveInto(items: Item[], dir: string, after?: () => void) {
       after?.();
     },
   });
+  return moved;
 }
 
 /** Copies them into a folder (a free name for each that is taken there); Show opens the folder. */

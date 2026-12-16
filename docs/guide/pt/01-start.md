@@ -18,7 +18,16 @@ Cada conversa com um agente é uma **sessão**. As sessões continuam em execuç
 
 ## Conheça a tela
 
-A tela tem três partes:
+Se você usa uma conta de administrador no computador, a barra superior fica acima da barra de ícones. Em janelas estreitas, alguns botões mostram apenas o ícone.
+
+- **Sessões** leva você de volta à última sessão desta janela ou à página inicial se você ainda não abriu nenhuma.
+- [**Equipe**](/team) reúne as solicitações deste computador. Você pode dar sua aprovação no cartão ou abrir uma solicitação para ver o que falta. Filtre as sessões por **Em andamento** ou **Aguardando**. O número de sessões em andamento também abre essa página.
+- [**Planos**](/plans) mostra a etapa atual e como as sessões passam o trabalho de uma para outra. Veja qual subagente, tarefa ou resposta a sessão está aguardando. Em **Plano da sessão**, escolha uma sessão para ver as etapas e as notas. Para editar o plano, abra-o na conversa.
+- Abra [**Arquivos**](/files) ou [**Agendamentos**](/agents/schedules), alterne entre os modos claro e escuro ou use **Buscar no Hydor** para abrir a mesma caixa de pesquisa que Ctrl+K.
+
+No celular, abra o **Menu** para acessar **Equipe** e **Planos**. A pesquisa também encontra as duas páginas.
+
+O restante da tela se divide em três partes.
 
 - A **barra de ícones**, uma faixa estreita de ferramentas na extrema esquerda.
 - Uma **coluna** ao lado dela em algumas páginas: a **barra lateral** com suas sessões na página inicial e dentro de uma sessão, ou a lista própria de Apps, Agentes, Ajuda ou Configurações.
@@ -695,6 +704,7 @@ Depois do tour, dicas mostram o resto do app, uma parte de cada vez, na primeira
 ## Perguntar a um agente
 
 - "Quais das minhas sessões estão esperando por mim agora, e o que cada uma precisa?"
+- “Em que etapa está meu relatório e de quem falta uma resposta para continuar?”
 - “O que cada uma das minhas sessões em execução está fazendo agora?”
 - "Comece uma sessão do Codex em ~/code/shop que faça os testes do checkout passarem."
 - "Encontre a sessão em que planejamos a viagem a Lisboa e fixe-a."

@@ -41,7 +41,7 @@ export function ExploreButton() {
       onClick={() => go(appPath(EXPLORE_ID))}
       title={state.fresh ? 'A new edition of Explore is ready' : 'Explore: articles and news picked for you'}
       className={cx(
-        'relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-line bg-panel px-3.5 text-[13.5px] font-medium text-fg-2 transition-colors hover:border-fg/25 hover:text-fg',
+        'press relative inline-flex h-10 shrink-0 items-center gap-2 rounded-[9px] border border-line bg-panel px-3 text-[13px] font-medium text-fg-2 hover:border-line-2 hover:bg-bg-2 hover:text-fg md:h-8.5',
       )}
     >
       <Compass size={16} className="text-accent" />
