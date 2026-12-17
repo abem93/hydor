@@ -78,7 +78,28 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWi
       id: 'experiments-overview',
       height: 760,
       async take(p, ctx) {
+        // The demo's short CPU jobs have already finished. Illustrate the queue with those
+        // records so the overview shows more than a single Finished section.
+        await quiet(ctx);
+        const { runs } = await ctx.api('GET', '/api/experiments/runs?limit=500');
+        const { spaces } = await ctx.api('GET', '/api/projects');
+        const thesis = spaces.find((s) => s.name === 'Thesis');
+        const sample = runs.map((r, i) => {
+          if (i >= 5) return r;
+          const now = Date.now();
+          const status = ['running', 'running', 'waiting', 'failed', 'queued'][i];
+          const running = status === 'running';
+          return {
+            ...r, status, project: i === 1 || i === 4 ? thesis?.id : r.project,
+            startedAt: running ? now - 720000 : undefined, endedAt: undefined,
+            why: i === 2 ? 'Waiting for a GPU with 16 GB free.' : i === 3 ? 'Not enough GPU memory.' : undefined,
+            gpus: 1, gpuIds: running ? [i] : [],
+            metrics: running ? { ...r.metrics, progress: { done: i ? 32 : 68, total: 100, at: now } } : undefined,
+          };
+        });
+        p.routes.unshift({ test: /\/api\/experiments\/runs\?/, handler: async () => ({ json: { runs: sample } }) });
         await open(p, ctx, '/experiments');
+        await p.waitFor("document.querySelectorAll('.xpo-block[data-scope=running] .xpr-progress').length === 2");
         return p.shot(ctx.file, await full(p));
       },
     },

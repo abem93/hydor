@@ -36975,5 +36975,8 @@
   "VRAM ·": "显存 ·",
   "VRAM · {0} / {1}": "显存 · {0} / {1}",
   "Web apps running on this computer appear here.": "在这台电脑上运行的网页应用会显示在这里。",
-  "No results": "没有结果"
+  "No results": "没有结果",
+  "Filter by project": "按项目筛选",
+  "No matching runs": "没有匹配的运行",
+  "experiments::Compute": "计算"
 }

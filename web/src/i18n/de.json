@@ -35770,5 +35770,8 @@
   "Top processes": "Top-Prozesse",
   "VRAM ·": "VRAM ·",
   "VRAM · {0} / {1}": "VRAM · {0} / {1}",
-  "Web apps running on this computer appear here.": "Hier erscheinen die Web-Apps, die auf diesem Computer laufen."
+  "Web apps running on this computer appear here.": "Hier erscheinen die Web-Apps, die auf diesem Computer laufen.",
+  "Filter by project": "Nach Projekt filtern",
+  "No matching runs": "Keine passenden Läufe",
+  "experiments::Compute": "Rechenleistung"
 }

@@ -12,7 +12,7 @@ Os agentes também usam o Experimentos: peça a qualquer agente para treinar alg
 
 Clique em **Experimentos** na barra de ícones ou acesse [Experimentos](/experiments).
 
-![A página Experimentos em um computador: a linha da fila, as GPUs e os experimentos por categoria na coluna, e ao lado a Visão geral com as execuções em andamento e os experimentos em cartões](images/experiments-overview.webp)
+![Visão geral dos Experimentos com as execuções agrupadas por status, o filtro de projetos à esquerda e a fila e as GPUs em Computação](images/experiments-overview.webp)
 
 ### O tour
 
@@ -25,17 +25,17 @@ Na primeira vez que você abre a página, um tour curto, escrito para quem está
 
 ### A coluna
 
-Em um computador, uma coluna à esquerda fica ao lado de tudo o que você abre aqui. De cima para baixo:
+No computador, a coluna da esquerda continua visível quando você abre experimentos, avaliações e execuções.
 
-- **A linha da fila** diz o que está acontecendo (“2 em execução · 1 aguardando” ou “Nada em execução agora”).
-- **As GPUs**, logo abaixo: as GPUs deste computador como pequenos medidores que mostram a memória usada por cada uma.
+- Em **Projetos**, escolha um projeto para ver apenas as execuções dele na **Visão geral**. Escolha **Todos os projetos** para remover o filtro de projeto. Ao trocar de projeto, a busca de execuções é apagada e o filtro de status volta para **Todas as execuções**.
+- **Computação** mostra quantas execuções estão em andamento e quantas aguardam na fila. Cada GPU deste computador tem um medidor que mostra quanta memória ela usa.
   - Um medidor fica na cor de destaque quando uma das suas execuções o ocupa.
   - Aponte para um medidor para ver o quanto a GPU está ocupada e qual execução a usa; clique nele para abrir essa execução.
   - Quando você [limita as horas de GPU dos agentes](#what-agents-may-use-gpu-hours) e mais de quatro quintos do limite foram usados, uma linha abaixo das GPUs avisa: “Agentes: 92 de 100 horas de GPU em sete dias”.
 - **Buscar um experimento** filtra a lista conforme o que você digita: o título, a descrição e a categoria de um experimento, o que ele altera e o que aprendeu, o nome dele, e os nomes e comandos das suas execuções. Um experimento que corresponde apenas por causa das suas execuções informa quantas (“3 execuções correspondem”).
-- **Visão geral** leva você de volta à página descrita abaixo.
+- Quando você abre um experimento, uma execução ou uma avaliação, o link **Visão geral** aparece na coluna da esquerda. Clique nele para voltar à lista de execuções.
 - **Avaliações**, quando você tem alguma, com as pontuações mais recentes ([Avaliações](#evaluations-keeping-score-the-same-way)).
-- **Os experimentos**, agrupados por categoria.
+- Clique em um experimento na lista agrupada por categoria para abri-lo. Aqui você também pode abrir os experimentos arquivados.
 
 Os experimentos na coluna funcionam assim:
 
@@ -47,18 +47,20 @@ Os experimentos na coluna funcionam assim:
 
 ### A Visão geral
 
-A **Visão geral** mostra três coisas:
+Por padrão, a **Visão geral** agrupa as execuções **Por status**. As contagens de cada status e de **Todas as execuções** levam em conta o filtro de projeto e a busca. Escolha um status para ver só essas execuções ou **Todas as execuções** para remover o filtro de status.
 
-- **Executando agora**, quando algo está em execução ou na fila: um cartão para cada execução. Um cartão mostra:
-  - o status, o nome e o experimento;
-  - o quanto já avançou (“54% · faltam cerca de 41 min”);
-  - a métrica principal com uma pequena curva, e as GPUs.
+- **Executando agora** mostra as execuções em andamento e, quando disponíveis, o progresso, o tempo restante estimado, a métrica principal e as GPUs usadas.
+- **Precisa de você** reúne as execuções que falharam, as que sumiram e as que indicam **Espera por você**.
+- **Na fila** inclui as execuções que aguardam uma GPU ou a vez de executar.
+- **Concluídas** inclui as execuções que chegaram ao fim e as que foram interrompidas.
 
-  Uma execução que está aguardando diz o motivo. Clique em um cartão para abrir a execução. Quando mais de 12 estão em andamento, **Mostrar todas as N** exibe todas.
-- **Experimentos**: um cartão para cada um, com a categoria, o título e a descrição, quantas execuções tem, quantas estão em andamento e quando foi a última, além do melhor valor da métrica principal (“Melhor dev_bpb 1,599”). Clique em um para abri-lo.
-- **Últimas execuções**: uma tabela com as 10 execuções mais recentes entre os seus experimentos. **Mostrar todas as N execuções** exibe todas, com **Buscar uma execução** acima.
+Escolha **Por projeto** para ver os experimentos de cada projeto. Clique no título de um experimento para expandir ou recolher a lista de execuções.
 
-Em uma tela estreita não há coluna: a própria Visão geral começa com a linha da fila, as GPUs e **Buscar um experimento**, e mostra os experimentos como cartões.
+Com **Buscar uma execução**, você pode buscar por projeto, experimento, nome da execução, comando, métrica, tag, status ou local de execução. Clique em uma linha para abrir a execução. Para comparar execuções, marque as caixas ao lado delas e escolha **Comparar**.
+
+No fim da página, expanda **Experimentos** para ver um cartão por experimento. Clique em um cartão para abrir o experimento.
+
+Expanda **Últimas execuções** para ver as execuções filtradas em uma tabela. A tabela e a lista de execuções agrupadas usam os mesmos filtros de projeto e status e o mesmo campo **Buscar uma execução** na barra de ferramentas. Clique no cabeçalho de uma coluna para ordenar a tabela, navegue entre as páginas ou expanda uma execução para ver as tentativas anteriores.
 
 Quando ainda não há execuções, a página explica o que é o Experimentos, com **Nova execução**, ou diz: “peça a qualquer agente: ‘treine isto em uma GPU livre e me avise quando terminar’”.
 
@@ -68,7 +70,7 @@ Quando um agente inicia várias execuções separadas na mesma resposta, o resum
 
 ## Página de um experimento
 
-Clique em um experimento na coluna ou na Visão geral. No alto você encontra:
+Abra um experimento na lista por categoria à esquerda ou em um cartão da seção **Experimentos** na **Visão geral**. No alto da página, você encontra os detalhes a seguir.
 
 - **Seus nomes**: sua categoria e seu nome (o nome que suas execuções carregam, como você o digitou em **Experimento**), depois seu título em letras grandes e sua descrição. Uma descrição com mais de três linhas tem **Mais**.
 - **No que ele se baseia**, quando o experimento é construído sobre outro (veja [Experimentos construídos sobre outros](#experiments-built-on-others)): **Construída sobre** e o título do experimento de origem, **Mudanças:** e **Aprendizados:** com o que foi escrito, e **Baseado neste:** com os experimentos construídos sobre ele. Os títulos são links; cada linha só aparece quando há algo a dizer.
@@ -87,7 +89,7 @@ O menu ⋯ oferece:
 - **Comparar as 6 mais recentes** e **Marcar todas** (marca todas as execuções).
 - **Arquivar este experimento** (não enquanto houver execuções dele em andamento).
 
-Um experimento arquivado sai da coluna e da Visão geral, sem que nada seja excluído. **Arquivada · 3**, uma linha discreta no fim da coluna (e da Visão geral no celular), abre os arquivados, cada um com **Restaurar**. Uma execução iniciada em um experimento arquivado também o restaura. No celular, uma seta à esquerda do título volta à tela anterior.
+Ao arquivar um experimento, você o oculta da lista e da **Visão geral** sem excluir nada. Abra **Arquivados · N** na coluna (no celular, em **Experimentos**) e escolha **Restaurar** para recuperá-lo. Iniciar uma execução nesse experimento também o restaura. No celular, a seta ao lado do título leva você de volta à tela anterior.
 
 Abaixo dele há três abas: **Execuções** (com a quantidade), **Gráficos** e **Hiperparâmetros** (quando o experimento tem duas ou mais execuções que diferem em algum hiperparâmetro). A aba que você escolheu por último abre primeiro da próxima vez, neste dispositivo.
 
@@ -555,7 +557,7 @@ Assim, um sweep cujas execuções reescrevem cada uma um arquivo de resultados e
 
 ## A página de uma execução
 
-Clique em uma execução (em uma tabela, em um cartão ou no medidor de uma GPU). No computador, ela abre no lugar do experimento, com a coluna ainda à esquerda; em uma tela estreita, ocupa a tela inteira, com uma seta para voltar. O caminho de volta é o link no canto superior esquerdo, com o nome do experimento da execução (**Visão geral** para uma execução sem experimento).
+Clique na linha de uma execução na **Visão geral** ou em uma tabela, ou no medidor da GPU que ela usa. No computador, a coluna continua à esquerda. Em uma tela estreita, a execução ocupa a tela inteira e uma seta permite voltar. O link no canto superior esquerdo abre o experimento da execução ou a **Visão geral**, se a execução não fizer parte de um experimento.
 
 ![A página de uma execução: seu nome com uma estrela e Executar de novo, a linha de status, as abas Visão geral, Gráficos e Log, e suas métricas principais, hiperparâmetros e detalhes](images/experiments-run.webp)
 
@@ -705,7 +707,7 @@ Uma execução que um agente começou com “avise-me quando terminar” (report
 
 ## Títulos, descrições e categorias
 
-Cada experimento tem um título (poucas palavras simples: o que é treinado ou avaliado, em quê e o que varia), uma descrição (de uma a três frases) e uma categoria (de uma a três palavras que nomeiam a área ou a tarefa, como “Modelagem de linguagem”). Eles aparecem na página do experimento, na coluna e nos cartões da Visão geral, de modo que um nome como `e7-pretrain` vira uma linha que você entende, e a caixa de busca (Ctrl+K) e **Buscar um experimento** encontram um experimento por eles.
+Cada experimento tem um título (poucas palavras simples: o que é treinado ou avaliado, em quê e o que varia), uma descrição (de uma a três frases) e uma categoria (de uma a três palavras que nomeiam a área ou a tarefa, como “Modelagem de linguagem”). Eles aparecem na página do experimento e na lista de experimentos, de modo que um nome como `e7-pretrain` vira uma linha que você entende, e a caixa de busca (Ctrl+K) e **Buscar um experimento** encontram um experimento por eles.
 
 Quem os escreve:
 
@@ -742,7 +744,7 @@ O ganho em relação ao pai é calculado pelo app, não por um modelo.
 
 ## Comparar execuções
 
-Marque a caixa de cada execução que você quer em uma tabela de execuções (a caixa no cabeçalho da tabela marca todas as execuções exibidas). Uma barra na parte inferior diz “3 selecionadas” e oferece:
+Marque as caixas ao lado das execuções que você quer na **Visão geral** ou em uma tabela de execuções. A caixa no cabeçalho da tabela seleciona todas as execuções exibidas. A barra na parte inferior mostra quantas você escolheu (“3 selecionadas”) e o que pode fazer com elas.
 
 - **Comparar** (para 2 execuções ou mais, até 8);
 - **Estrela** (ou **Tirar estrela**);
@@ -785,7 +787,7 @@ Em um computador, a coluna lista as avaliações em **Avaliações**, acima dos 
 - sua última pontuação e como ela se compara à linha de base (“0,431 · 0,019 melhor”), ou
 - “Sem pontuação ainda”, “Pontuando…” enquanto uma está em execução, “Evoluindo · 37 de 200” enquanto o [Evoluir](#evolve-searching-for-a-better-version) trabalha nela, ou “alterada” com uma marca âmbar quando seus arquivos diferem.
 
-Em um celular, elas são cartões no topo da Visão geral.
+No celular, abra as avaliações pela **Visão geral**.
 
 ### Configurar uma
 
@@ -1165,7 +1167,7 @@ Sweeps funcionam: cada execução é um job. As execuções lá não contam nas 
 
 ## No celular
 
-Não há coluna: a Visão geral começa com a fila, as GPUs e **Buscar um experimento**, e lista as avaliações (quando você tem alguma) e os experimentos como cartões. Um experimento, uma avaliação e uma execução abrem no lugar dela, com uma seta para voltar.
+Em uma tela estreita, o seletor de projetos na **Visão geral** substitui a coluna da esquerda. Expanda **Computação** para ver a fila e as GPUs. No fim da página, expanda **Experimentos** para acessar **Buscar um experimento** e **Arquivados · N**. Toque na seta para voltar de um experimento, uma avaliação ou uma execução.
 
 - Uma tabela de execuções rola para os lados, com a caixa de seleção e o nome de cada execução sempre à vista.
 - As execuções nos gráficos ficam em uma fileira de chips acima deles, e **Suavização** está no menu **Opções do gráfico**.
@@ -1174,6 +1176,7 @@ Não há coluna: a Visão geral começa com a fila, as GPUs e **Buscar um experi
 
 ## Pergunte a um agente
 
+- "Como faço para mudar de “Por status” para “Por projeto” em Experimentos e ver quais execuções precisam de mim?"
 - "Treine isto em uma GPU gratuita e me avise quando terminar."
 - "Execute este treinamento com regras: pare se val_loss passar de 2,5 depois do passo 2.000, ou se ficar atrás da execução de referência por 3 leituras, e me avise quando não houver um novo melhor resultado em 2.000 passos."
 - "Execute a avaliação e peça que ela escreva uma linha no arquivo de notificações a cada checkpoint pontuado, para que você possa me avisar enquanto ela roda."

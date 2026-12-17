@@ -12,7 +12,7 @@ Les agents s’en servent aussi : demandez à n’importe quel agent d’entraî
 
 Cliquez sur **Expériences** dans la barre d’icônes, ou rendez-vous sur [Expériences](/experiments).
 
-![La page Expériences sur un ordinateur : la ligne de la file d’attente, les GPU et les expériences par catégorie dans la colonne, et à côté la Vue d’ensemble avec les exécutions en cours et les expériences sous forme de cartes](images/experiments-overview.webp)
+![Vue d’ensemble des expériences avec les exécutions regroupées par statut, le filtre par projet à gauche et, sous Calcul, la file d’attente et les GPU](images/experiments-overview.webp)
 
 ### La visite
 
@@ -25,17 +25,17 @@ La première fois que vous ouvrez la page, une courte visite écrite pour les pe
 
 ### La colonne
 
-Sur un ordinateur, une colonne à gauche reste à côté de tout ce que vous ouvrez ici. De haut en bas :
+Sur ordinateur, la colonne de gauche reste visible quand vous ouvrez une expérience, une évaluation ou une exécution.
 
-- **La ligne de la file d’attente** indique ce qui se passe (« 2 en cours · 1 en attente », ou « Rien en cours d’exécution »).
-- **Les GPU**, en dessous : les GPU de cet ordinateur sous forme de petits indicateurs montrant la mémoire utilisée par chacun.
+- Sous **Projets**, choisissez un projet pour ne voir que ses exécutions dans la **Vue d’ensemble**. Choisissez **Tous les projets** pour retirer ce filtre. Quand vous changez de projet, la recherche d’exécutions s’efface et le filtre par statut revient à **Toutes les exécutions**.
+- **Calcul** indique combien d’exécutions sont en cours et combien sont dans la file d’attente. Un indicateur montre la mémoire utilisée par chaque GPU de cet ordinateur.
   - Un indicateur prend la couleur d’accentuation quand l’une de vos exécutions l’occupe.
   - Pointez-en un pour voir son niveau d’occupation et l’exécution qui l’occupe ; cliquez dessus pour ouvrir cette exécution.
   - Lorsque vous [limitez les heures de GPU des agents](#what-agents-may-use-gpu-hours) et que plus des quatre cinquièmes de la limite sont utilisés, une ligne sous les GPU l’indique : « Agents : 92 heures de GPU sur 100 en sept jours ».
 - **Rechercher une expérience** filtre la liste selon ce que vous saisissez : le titre d’une expérience, sa description, sa catégorie, ce qu’elle modifie et ce qu’elle a appris, son nom, ainsi que les noms et les commandes de ses exécutions. Une expérience qui ne correspond que par ses exécutions indique leur nombre (« 3 exécutions correspondent »).
-- **Vue d’ensemble** vous ramène à la page décrite plus bas.
+- Quand vous ouvrez une expérience, une exécution ou une évaluation, le lien **Vue d’ensemble** apparaît dans la colonne de gauche. Cliquez dessus pour revenir à la liste des exécutions.
 - **Évaluations**, si vous en avez, avec leurs derniers scores ([Évaluations](#evaluations-keeping-score-the-same-way)).
-- **Les expériences**, regroupées par catégorie.
+- Cliquez sur une expérience dans la liste regroupée par catégorie pour l’ouvrir. Vous pouvez aussi y consulter les expériences archivées.
 
 Les expériences de la colonne fonctionnent ainsi :
 
@@ -47,18 +47,20 @@ Les expériences de la colonne fonctionnent ainsi :
 
 ### La Vue d’ensemble
 
-La **Vue d’ensemble** présente trois choses :
+Par défaut, la **Vue d’ensemble** regroupe les exécutions **Par statut**. Les nombres indiqués pour chaque statut et pour **Toutes les exécutions** tiennent compte du filtre par projet et de votre recherche. Choisissez un statut pour ne voir que les exécutions correspondantes ou **Toutes les exécutions** pour retirer le filtre par statut.
 
-- **En cours d’exécution**, quand quelque chose s’exécute ou attend : une carte pour chaque exécution. Une carte indique :
-  - son statut, son nom et son expérience ;
-  - son avancement (« 54 % · environ 41 min restantes ») ;
-  - sa métrique principale avec une petite courbe, et ses GPU.
+- **En cours d’exécution** affiche les exécutions en cours avec, si ces informations sont disponibles, leur progression, le temps restant estimé, la métrique principale et les GPU utilisés.
+- **Votre intervention est requise** regroupe les exécutions qui ont échoué, celles qui ont disparu et celles qui indiquent **Attend votre réponse**.
+- **En file d’attente** comprend les exécutions qui attendent un GPU ou leur tour dans la file.
+- **Terminées** comprend les exécutions qui sont allées jusqu’au bout et celles qui ont été arrêtées.
 
-  Une exécution en attente en donne la raison. Cliquez sur une carte pour ouvrir l’exécution. Quand plus de 12 sont en cours, **Tout afficher (N)** les affiche toutes.
-- **Expériences** : une carte pour chacune, avec sa catégorie, son titre et sa description, le nombre de ses exécutions, combien sont en cours et la date de la dernière, ainsi que la meilleure valeur de sa métrique principale (« Meilleur dev_bpb 1,599 »). Cliquez sur une carte pour l’ouvrir.
-- **Dernières exécutions** : un tableau des 10 dernières exécutions de l’ensemble de vos expériences. **Afficher les N exécutions** les affiche toutes, avec **Rechercher une exécution** au-dessus.
+Choisissez **Par projet** pour voir les expériences de chaque projet. Cliquez sur le titre d’une expérience pour déplier ou replier la liste de ses exécutions.
 
-Sur un écran étroit, il n’y a pas de colonne : la Vue d’ensemble commence elle-même par la ligne de la file d’attente, les GPU et **Rechercher une expérience**, et présente les expériences sous forme de cartes.
+**Rechercher une exécution** permet de chercher par projet, expérience, nom d’exécution, commande, métrique, tag, statut ou lieu d’exécution. Cliquez sur une ligne pour ouvrir l’exécution. Pour comparer plusieurs exécutions, cochez leurs cases et choisissez **Comparer**.
+
+En bas de la page, dépliez **Expériences** pour voir une carte par expérience. Cliquez sur une carte pour ouvrir l’expérience.
+
+Dépliez **Dernières exécutions** pour voir les exécutions filtrées dans un tableau. Le tableau et les exécutions regroupées partagent les filtres par projet et par statut ainsi que le champ **Rechercher une exécution** de la barre d’outils. Cliquez sur un en-tête de colonne pour trier le tableau, passez d’une page à l’autre ou dépliez une exécution pour voir ses tentatives précédentes.
 
 Tant qu’il n’y a aucune exécution, la page explique ce qu’est Expériences, avec **Nouvelle exécution**, ou « demandez à n’importe quel agent : “entraîne ça sur un GPU libre et préviens-moi quand c’est terminé” ».
 
@@ -68,7 +70,7 @@ Quand un agent lance plusieurs exécutions distinctes dans une même réponse, l
 
 ## Page d’une expérience
 
-Cliquez sur une expérience dans la colonne ou sur la vue d’ensemble. En haut, vous trouvez :
+Ouvrez une expérience dans la liste par catégorie à gauche ou depuis une carte de la section **Expériences** de la **Vue d’ensemble**. Vous trouverez les informations suivantes en haut de la page.
 
 - **Ses noms** : sa catégorie et son nom (le nom que portent ses exécutions, tel que vous l’avez saisi dans **Expérience**), puis son titre en grands caractères, et sa description. Une description de plus de trois lignes affiche **Plus**.
 - **Ce sur quoi elle repose**, quand l’expérience est construite à partir d’une autre (voir [Expériences construites à partir d’autres](#experiments-built-on-others)) : **Basé sur** et le titre du parent, **Modifications :** et **Enseignements :** avec ce qui a été écrit, et **Construit à partir de ceci :** avec les expériences construites à partir d’elle. Les titres sont des liens ; chaque ligne n’apparaît que s’il y a quelque chose à dire.
@@ -87,7 +89,7 @@ Le menu ⋯ propose :
 - **Comparer les 6 dernières**, et **Tout sélectionner** (coche toutes les exécutions).
 - **Archiver cette expérience** (impossible tant que des exécutions sont en cours).
 
-Une expérience archivée quitte la colonne et la vue d’ensemble, sans rien supprimer. **Archivée · 3**, une ligne discrète au bas de la colonne (et de la vue d’ensemble sur un téléphone), les ouvre, chacune avec **Rétablir**. Une exécution démarrée dans une expérience archivée la rétablit aussi. Sur un téléphone, une flèche à gauche du titre permet de revenir en arrière.
+Archiver une expérience la masque dans la liste et dans la **Vue d’ensemble** sans rien supprimer. Ouvrez **Archivées · N** dans la colonne (sur téléphone, sous **Expériences**) et choisissez **Rétablir** pour la retrouver. Démarrer une exécution dans cette expérience la rétablit aussi. Sur téléphone, la flèche à côté du titre permet de revenir en arrière.
 
 Dessous se trouvent trois onglets : **Exécutions** (avec leur nombre), **Graphiques** et **Hyperparamètres** (dès que l’expérience compte au moins deux exécutions qui diffèrent par un hyperparamètre). Le dernier onglet choisi s’ouvre en premier la fois suivante, sur cet appareil.
 
@@ -555,7 +557,7 @@ Ainsi, une série d’exécutions dont chacune réécrit un fichier de résultat
 
 ## La page d’une exécution
 
-Cliquez sur une exécution (dans un tableau, sur une carte ou sur le compteur d’un GPU). Sur ordinateur, elle s’ouvre à la place de l’expérience, la colonne restant à gauche ; sur un écran étroit, elle occupe tout l’écran, avec une flèche de retour. Le chemin du retour est le lien en haut à gauche, qui porte le nom de l’expérience de l’exécution (**Vue d’ensemble** pour une exécution sans expérience).
+Cliquez sur la ligne d’une exécution dans la **Vue d’ensemble** ou dans un tableau, ou sur l’indicateur du GPU qu’elle utilise. Sur ordinateur, la colonne reste visible à gauche. Sur un écran étroit, l’exécution occupe tout l’écran et une flèche permet de revenir en arrière. Le lien en haut à gauche ouvre l’expérience à laquelle appartient l’exécution ou, si elle n’en a pas, la **Vue d’ensemble**.
 
 ![La page d’une exécution : son nom avec une étoile et Exécuter de nouveau, la ligne d’état, les onglets Vue d’ensemble, Graphiques et Journal, puis ses métriques clés, ses hyperparamètres et ses détails](images/experiments-run.webp)
 
@@ -705,7 +707,7 @@ Une exécution qu’un agent a démarrée avec « préviens-moi quand elle se te
 
 ## Titres, descriptions et catégories
 
-Chaque expérience a un titre (quelques mots simples : ce qui est entraîné ou évalué, sur quoi, et ce qui varie), une description (une à trois phrases) et une catégorie (un à trois mots qui désignent le domaine ou la tâche, comme « Modélisation du langage »). Ils s’affichent sur sa page, dans la colonne et sur les cartes de l’Accueil, si bien qu’un nom comme `e7-pretrain` devient une ligne compréhensible, et que la zone de recherche (Ctrl+K) et **Rechercher une expérience** retrouvent une expérience grâce à eux.
+Chaque expérience a un titre (quelques mots simples : ce qui est entraîné ou évalué, sur quoi, et ce qui varie), une description (une à trois phrases) et une catégorie (un à trois mots qui désignent le domaine ou la tâche, comme « Modélisation du langage »). Ils s’affichent sur sa page et dans la liste des expériences, si bien qu’un nom comme `e7-pretrain` devient une ligne compréhensible, et que la zone de recherche (Ctrl+K) et **Rechercher une expérience** retrouvent une expérience grâce à eux.
 
 Qui les écrit :
 
@@ -742,7 +744,7 @@ Le gain par rapport au parent est calculé par l’app, pas par un modèle.
 
 ## Comparer des exécutions
 
-Cochez la case de chaque exécution voulue dans un tableau d’exécutions (la case de l’en-tête du tableau coche toutes les exécutions affichées). Une barre en bas indique « 3 sélectionnées » et propose :
+Cochez les cases des exécutions voulues dans la **Vue d’ensemble** ou dans un tableau d’exécutions. La case de l’en-tête du tableau sélectionne toutes les exécutions affichées. La barre du bas indique le nombre d’exécutions choisies (« 3 sélectionnées ») et les actions possibles.
 
 - **Comparer** (à partir de 2 exécutions, jusqu’à 8) ;
 - **Étoile** (ou **Retirer l’étoile**) ;
@@ -785,7 +787,7 @@ Sur un ordinateur, la colonne liste les évaluations sous **Évaluations**, au-d
 - son dernier score et sa position par rapport à la référence (« 0.431 · meilleur de 0.019 »), ou
 - « Aucun score pour l’instant », « Calcul du score… » pendant qu’un score est calculé, « Évolution · 37 sur 200 » pendant que [Faire évoluer](#evolve-searching-for-a-better-version) travaille dessus, ou « modifiée » avec une marque ambre quand ses fichiers diffèrent.
 
-Sur un téléphone, ce sont des cartes en haut de l’Accueil.
+Sur téléphone, ouvrez les évaluations depuis la **Vue d’ensemble**.
 
 ### La configurer
 
@@ -1165,7 +1167,7 @@ Les balayages fonctionnent&nbsp;: chaque exécution est un job. Les exécutions 
 
 ## Sur téléphone
 
-Il n’y a pas de colonne&nbsp;: l’Aperçu commence par la file, les GPU et **Rechercher une expérience**, et liste les évaluations (quand vous en avez) et les expériences sous forme de cartes. Une expérience, une évaluation et une exécution s’ouvrent à sa place, avec une flèche de retour.
+Sur un écran étroit, le sélecteur de projet de la **Vue d’ensemble** remplace la colonne de gauche. Dépliez **Calcul** pour consulter la file d’attente et les GPU. En bas de la page, dépliez **Expériences** pour accéder à **Rechercher une expérience** et à **Archivées · N**. Depuis une expérience, une évaluation ou une exécution, touchez la flèche de retour pour revenir à l’écran précédent.
 
 - Un tableau d’exécutions défile latéralement, la case à cocher et le nom de chaque exécution restant visibles.
 - Les exécutions sur les graphiques forment une rangée de pastilles au-dessus, et **Lissage** se trouve dans le menu **Options du graphique**.
@@ -1174,6 +1176,7 @@ Il n’y a pas de colonne&nbsp;: l’Aperçu commence par la file, les GPU et **
 
 ## Demander à un agent
 
+- « Dans Expériences, comment passer de “Par statut” à “Par projet” pour voir quelles exécutions demandent mon intervention ? »
 - « Entraîne ce modèle sur un GPU gratuit et dis-moi quand c’est terminé. »
 - « Exécute cet entraînement avec des règles : arrête-le si val_loss dépasse 2,5 après l’étape 2 000, ou s’il reste derrière l’exécution de référence pendant 3 relevés, et dis-moi quand il n’y a pas de nouveau meilleur résultat en 2 000 étapes. »
 - « Exécute l’évaluation, et fais-lui écrire une ligne dans son fichier de notification chaque fois qu’un checkpoint est noté, pour que tu puisses me le dire pendant l’exécution. »

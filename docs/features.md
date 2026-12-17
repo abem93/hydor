@@ -2666,7 +2666,7 @@ Keeping up with papers, reading and writing them, running experiments on your ow
 
 **Experiments** is on the rail (`/experiments`). Jobs wait for a GPU with enough free memory on any of your machines (or a SLURM cluster's queue over SSH), run in tmux and are kept as records.
 
-![The Experiments page on a computer: the queue line, the GPUs and the experiments by category in the column, and the Overview beside it with the runs going now and the experiments as cards](guide/images/experiments-overview.webp)
+![The Experiments overview with runs grouped by status, project filters and GPU usage](guide/images/experiments-overview.webp)
 
 ```mermaid
 flowchart TD
@@ -2696,7 +2696,8 @@ flowchart TD
 #### What a run keeps and how the page is laid out
 
 - **Records.** Each run keeps the commit and its changes, hyperparameters, seed, environment, log and metrics. What it prints again and again is drawn as curves, the most telling first; what it prints once is kept as values. It also shows how far the run has got with about how long is left.
-- **The page** has a column at the left (the queue, this computer's GPUs, **Find an experiment**, and the experiments by category) and an **Overview**: **Running now**, **Experiments** as cards and the **Latest runs**.
+- The **Overview** opens **By status**. **Running now** shows live progress, estimated time left and metrics when available. **Needs you** collects failures, lost runs and runs waiting for approval. **Queued** shows what runs are waiting for. **Finished** includes stopped runs.
+- Choose **By project** to see each project's runs grouped by experiment. Select a project or search for runs in either view. Expand **Latest runs** for the sortable table or **Experiments** for the cards. The left column keeps the project filters, queue, GPUs, evaluations and experiments by category. On a phone, the project picker and **Compute** sit above the list.
 - **Titles and descriptions.** Every experiment has a **title, a short description and a category**.
   - They are written by the helper model soon after its first run (and again when it has twice the runs), by an agent that starts runs (experiment_describe) or by you (**Edit the title and description**).
   - They are found by the search box and **Find an experiment**.

@@ -1,6 +1,6 @@
 // Experiments, a section of its own on the rail: jobs that wait for a free GPU on any of your machines (or a cluster's
 // queue), run on their own, and are kept so you can compare them. The address says what shows: /experiments is the
-// Overview (what runs now, the experiments as cards, the latest runs), ?e=<experiment> one experiment (its runs,
+// Overview (runs by status or project), ?e=<experiment> one experiment (its runs,
 // charts and hyperparameters; ?e= alone is the runs without one), ?evaluation=<id> one evaluation (&score=<id> one of
 // its scores), ?evolution=<id> one evolution (&try=<id> one of its tries), /experiments/<id> one run. A wide screen has
 // a sidebar with the queue, the GPUs, the evaluations and the experiments by category; a narrow one stacks the views.
@@ -32,6 +32,8 @@ import { EvolutionView } from './EvolutionView';
 import { evolvingBy } from './evolveWords';
 import { ExperimentView } from './Experiment';
 import { Home } from './Home';
+import { GroupSwitch, useRunOverview } from './RunOverview';
+import { ProjectNav } from './ProjectNav';
 import { NewRun } from './NewRun';
 import { nightDay } from './nightWords';
 import { PickedBar } from './PickedBar';
@@ -64,7 +66,7 @@ export function ExperimentsPage() {
   const search = useSearch();
   const q = new URLSearchParams(search);
   const wide = useMediaQuery('(min-width: 1024px)');
-  const { runs, error } = useRuns(true);
+  const { runs, error, reload } = useRuns(true);
   const { groups } = useGroups();
   const queue = useQueue();
   const [clusters, setClusters] = useState<ClusterSpec[]>([]);
@@ -161,6 +163,7 @@ export function ExperimentsPage() {
 
   const all = runs ?? [];
   const entries = useMemo(() => entriesOf(all, groups), [runs, groups]); // eslint-disable-line react-hooks/exhaustive-deps
+  const dashboard = useRunOverview(view === 'overview' ? runs : null, entries, placeOf);
   const categories = useMemo(() => [...new Set([...groups.values()].map((g) => g.category?.trim() ?? '').filter(Boolean))].sort((a, b) => a.localeCompare(b)), [groups]);
 
   // The night the address names, and its runs (this computer's; they may be older than the ones loaded).
@@ -262,6 +265,7 @@ export function ExperimentsPage() {
 
   const actions = (
     <div className="flex items-center gap-1">
+      {view === 'overview' && wide && <GroupSwitch view={dashboard} />}
       <TourButton id="experiments" />
       <Button data-intro="exp-new" size="sm" variant="primary" icon={<Plus size={15} />} onClick={() => setNewRun({ group: view === 'experiment' && experiment ? experiment : undefined })}>
         New run
@@ -388,6 +392,8 @@ export function ExperimentsPage() {
           )
         ) : (
           <Home
+            view={dashboard}
+            onRetry={reload}
             runs={runs}
             error={error}
             entries={entries}
@@ -420,6 +426,7 @@ export function ExperimentsPage() {
       <div className="flex min-h-0 flex-1">
         {wide && (
           <Sidebar
+            projects={view === 'overview' && runs?.length ? <ProjectNav {...dashboard.nav} narrow={false} /> : undefined}
             runs={runs}
             entries={entries}
             queue={queue}

@@ -12,7 +12,7 @@ Agents use it too: ask any agent to train something on a free GPU, and it starts
 
 Click **Experiments** on the rail, or go to [Experiments](/experiments).
 
-![The Experiments page on a computer: the queue line, the GPUs and the experiments by category in the column, and the Overview beside it with the runs going now and the experiments as cards](images/experiments-overview.webp)
+![The Experiments overview with runs grouped by status, the project filter on the left and the queue and GPUs under Compute](images/experiments-overview.webp)
 
 ### The tour
 
@@ -25,17 +25,17 @@ The first time you open the page, a short tour written for people new to experim
 
 ### The column
 
-On a computer, a column at the left stays beside everything you open here. From the top:
+On a computer, the left column stays in view as you open experiments, evaluations and runs.
 
-- **The queue line** says what is happening ("2 running · 1 waiting", or "Nothing running now").
-- **The GPUs**, under it: this computer's GPUs as small meters showing the memory each one uses.
+- Under **Projects**, choose a project to see just its runs in the **Overview**. Choose **All projects** to clear the project filter. Switching projects clears the run search and resets the status filter to **All runs**.
+- **Compute** shows how many runs are active and how many are waiting in the queue. A meter shows memory use for each GPU on this computer.
   - A meter is in the accent colour when one of your runs holds it.
   - Point at one to see how busy it is and which run holds it; click it to open that run.
   - When you [limit agents' GPU hours](#what-agents-may-use-gpu-hours) and more than four fifths of the limit is used, a line under the GPUs says so: "Agents: 92 of 100 GPU hours in seven days".
 - **Find an experiment** filters the list by what you type: an experiment's title, description, category, what it changes and what it learned, its name, and the names and commands of its runs. One that matches only by its runs says how many ("3 runs match").
-- **Overview** brings you back to the page described below.
+- When you open an experiment, run or evaluation, the **Overview** link appears in the left column. Click it to return to the list of runs.
 - **Evaluations**, when you have some, with their latest scores ([Evaluations](#evaluations-keeping-score-the-same-way)).
-- **The experiments**, grouped by category.
+- Click an experiment in the list grouped by category to open it. You can open the archive here too.
 
 The experiments in the column work like this:
 
@@ -47,18 +47,20 @@ The experiments in the column work like this:
 
 ### The Overview
 
-The **Overview** shows three things:
+In the **Overview**, **By status** is the default view. The counts for each status and **All runs** reflect your project filter and search. Choose a status to see just those runs, or **All runs** to clear the status filter.
 
-- **Running now**, when something runs or waits: a card for each run. A card shows:
-  - its status, name and experiment;
-  - how far it has got ("54% · about 41 min left");
-  - its main metric with a small curve, and its GPUs.
+- **Running now** shows active runs with their progress, estimated time left, main metric and GPUs when available.
+- **Needs you** lists runs that failed, went missing or have the status **Waits for you**.
+- **Queued** includes runs waiting for a GPU or their turn in the queue.
+- **Finished** includes runs that completed and those that were stopped.
 
-  A waiting run says why. Click a card to open the run. When more than 12 are going, **Show all N** shows them all.
-- **Experiments**: a card for each, with its category, title and description, how many runs it has, how many are going and when the last one was, and the best value of its main metric ("Best dev_bpb 1.599"). Click one to open it.
-- **Latest runs**: a table of the 10 latest runs across your experiments. **Show all N runs** shows them all, with **Find a run** above.
+Choose **By project** to see each project's experiments. Click an experiment heading to expand or collapse its runs.
 
-On a narrow screen there is no column: the Overview itself starts with the queue line, the GPUs and **Find an experiment**, and shows the experiments as cards.
+**Find a run** searches by project, experiment, run name, command, metric, tag, status or place. Click a row to open the run. To compare runs, tick their boxes and choose **Compare**.
+
+At the bottom of the page, expand **Experiments** to see a card for each experiment. Click a card to open it.
+
+Expand **Latest runs** at the bottom to see the filtered runs in a table. The table and the grouped runs share the project and status filters and the **Find a run** field in the toolbar. Click a column heading to sort the table. You can page through the results and expand a run to see earlier attempts.
 
 With no runs yet, the page says what Experiments is, with **New run**, or "ask any agent: “train this on a free GPU and tell me when it’s done”".
 
@@ -68,7 +70,7 @@ When an agent starts several individual runs in one reply, one compact **Experim
 
 ## An experiment's page
 
-Click an experiment in the column or on the Overview. At the top you find:
+Open an experiment from the list by category in the left column or from a card under **Experiments** in the **Overview**. The top of the page shows the following details.
 
 - **Its names**: its category and its name (the name its runs carry, as you typed it in **Experiment**), then its title in large letters, and its description. A description longer than three lines has **More**.
 - **What it builds on**, when the experiment is built on another (see [Experiments built on others](#experiments-built-on-others)): **Built on** and the parent's title, **Changes:** and **Learned:** with what was written, and **Built on this:** with the experiments built on it. The titles are links; each line shows only when there is something to say.
@@ -87,7 +89,7 @@ The ⋯ menu offers:
 - **Compare the latest 6**, and **Pick them all** (ticks every run).
 - **Archive this experiment** (not while runs of it go).
 
-An archived experiment leaves the column and the Overview, with nothing deleted. **Archived · 3**, a quiet line at the bottom of the column (and of the Overview on a phone), opens them, each with **Bring back**. A run started in an archived experiment brings it back too. On a phone, an arrow at the left of the title goes back.
+Archiving an experiment hides it from the list and the **Overview** without deleting anything. Open **Archived · N** in the column (on a phone, under **Experiments**) and choose **Bring back** to restore one. Starting a run in it also brings it back. On a phone, the arrow beside the title takes you back.
 
 Under it are three tabs: **Runs** (with how many), **Charts** and **Hyperparameters** (once the experiment has two runs or more that differ in a hyperparameter). The tab you picked last opens first the next time, on this device.
 
@@ -555,7 +557,7 @@ So a sweep whose runs each rewrite a results file runs in place. A run that rewr
 
 ## A run's page
 
-Click a run (in a table, on a card, or a GPU's meter). On a computer it opens in the place of the experiment, with the column still at the left; on a narrow screen it takes the whole screen, with an arrow back. The way back is the link at the top left, named for the run's experiment (**Overview** for a run without one).
+Click a run's row in the **Overview** or a table, or click the GPU meter for that run. On a computer, the column stays on the left. On a narrow screen, the run fills the screen and an arrow takes you back. The link at the top left opens the run's experiment, or the **Overview** for a run without one.
 
 ![A run's page: its name with a star and Run again, the status line, the Overview, Charts and Log tabs, and its key metrics, hyperparameters and details](images/experiments-run.webp)
 
@@ -705,7 +707,7 @@ A run an agent started with "tell me when it ends" (report) also sends that sess
 
 ## Titles, descriptions and categories
 
-Each experiment has a title (a few plain words: what is trained or evaluated, on what, and what is varied), a description (one to three sentences) and a category (one to three words naming the area or the task, such as "Language modelling"). They show on its page, in the column and on the Overview's cards, so a name like `e7-pretrain` becomes a line you understand, and the search box (Ctrl+K) and **Find an experiment** find an experiment by them.
+Each experiment has a title (a few plain words: what is trained or evaluated, on what, and what is varied), a description (one to three sentences) and a category (one to three words naming the area or the task, such as "Language modelling"). They identify the experiment on its page and in the experiment list, so a name like `e7-pretrain` becomes a line you understand, and the search box (Ctrl+K) and **Find an experiment** find an experiment by them.
 
 Who writes them:
 
@@ -742,7 +744,7 @@ The gain over the parent is worked out by the app, not by a model.
 
 ## Compare runs
 
-Tick the box of each run you want in a runs table (the box in the table's head ticks every run shown). A bar at the bottom says "3 picked" and offers:
+Tick the boxes beside the runs you want in the **Overview** or in a runs table. The box in a table's heading selects every run shown. A bar at the bottom shows how many you picked ("3 picked") and what you can do with them.
 
 - **Compare** (for 2 runs or more, up to 8);
 - **Star** (or **Unstar**);
@@ -785,7 +787,7 @@ On a computer, the column lists the evaluations under **Evaluations**, above the
 - its latest score and how it stands to the baseline ("0.431 · 0.019 better"), or
 - "No score yet", "Scoring…" while one runs, "Evolving · 37 of 200" while [Evolve](#evolve-searching-for-a-better-version) works on it, or "changed" with an amber mark when its files differ.
 
-On a phone they are cards at the top of the Overview.
+On a phone, open evaluations from the **Overview**.
 
 ### Set one up
 
@@ -1165,7 +1167,7 @@ Sweeps work: each run is one job. Runs there are not counted in the GPU hours ag
 
 ## On a phone
 
-There is no column: the Overview starts with the queue, the GPUs and **Find an experiment**, and lists the evaluations (when you have some) and the experiments as cards. An experiment, an evaluation and a run open in its place, with an arrow back.
+On a narrow screen, use the project picker in the **Overview** in place of the left column. Expand **Compute** to check the queue and GPUs. At the bottom, expand **Experiments** to reach **Find an experiment** and **Archived · N**. Tap the back arrow to return from an experiment, evaluation or run.
 
 - A runs table scrolls sideways, each run's checkbox and name staying in view.
 - The runs on the charts are a row of chips above them, and **Smoothing** is in the **Chart options** menu.
@@ -1174,6 +1176,7 @@ There is no column: the Overview starts with the queue, the GPUs and **Find an e
 
 ## Ask an agent
 
+- "How do I switch from ‘By status’ to ‘By project’ in Experiments and see which runs need my attention?"
 - "Train this on a free GPU and tell me when it's done."
 - "Run this training with rules: stop it if val_loss is over 2.5 after step 2,000, or if it falls behind the baseline run for 3 readings, and tell me when it has no new best in 2,000 steps."
 - "Run the evaluation, and have it write a line to its notify file when each checkpoint is scored, so you can tell me while it runs."

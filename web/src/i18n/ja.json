@@ -35151,5 +35151,8 @@
   "VRAM ·": "VRAM ·",
   "VRAM · {0} / {1}": "VRAM · {0} / {1}",
   "Web apps running on this computer appear here.": "このコンピューターで実行中のWebアプリがここに表示されます。",
-  "No results": "結果なし"
+  "No results": "結果なし",
+  "Filter by project": "プロジェクトで絞り込む",
+  "No matching runs": "一致する実行はありません",
+  "experiments::Compute": "コンピュート"
 }

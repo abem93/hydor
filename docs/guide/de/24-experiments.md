@@ -12,7 +12,7 @@ Auch Agenten nutzen es: Bitte einen beliebigen Agenten, etwas auf einer freien G
 
 Klicke in der Leiste auf **Experimente** oder gehe zu [Experimente](/experiments).
 
-![Die Seite „Experimente“ auf einem Computer: die Warteschlangenzeile, die GPUs und die Experimente nach Kategorie in der Spalte, daneben die Übersicht mit den gerade laufenden Läufen und den Experimenten als Karten](images/experiments-overview.webp)
+![Die Übersicht der Experimente mit Läufen nach Status, dem Projektfilter links und der Warteschlange und den GPUs unter „Rechenleistung“](images/experiments-overview.webp)
 
 ### Der Rundgang
 
@@ -25,17 +25,17 @@ Wenn du die Seite zum ersten Mal öffnest, zeigt dir ein kurzer Rundgang für Ne
 
 ### Die Spalte
 
-Auf einem Computer bleibt links eine Spalte neben allem stehen, was du hier öffnest. Von oben nach unten:
+Auf dem Computer bleibt die linke Spalte sichtbar, wenn du Experimente, Evaluationen und Läufe öffnest.
 
-- **Die Warteschlangenzeile** sagt, was gerade passiert („2 laufen · 1 wartet“ oder „Gerade läuft nichts“).
-- **Die GPUs** darunter: die GPUs dieses Computers als kleine Anzeigen, die den jeweils genutzten Speicher zeigen.
+- Wähle unter **Projekte** ein Projekt aus, um in der **Übersicht** nur dessen Läufe zu sehen. Mit **Alle Projekte** hebst du den Projektfilter auf. Wenn du das Projekt wechselst, wird das Suchfeld für Läufe geleert und der Statusfilter auf **Alle Läufe** zurückgesetzt.
+- Unter **Rechenleistung** siehst du, wie viele Läufe aktiv sind und wie viele in der Warteschlange stehen. Eine Anzeige pro GPU dieses Computers zeigt die Speicherbelegung.
   - Eine Anzeige hat die Akzentfarbe, wenn einer deiner Läufe die GPU belegt.
   - Zeige auf eine, um zu sehen, wie ausgelastet sie ist und welcher Lauf sie belegt; klicke darauf, um diesen Lauf zu öffnen.
   - Wenn du die [GPU-Stunden der Agenten begrenzt](#what-agents-may-use-gpu-hours) und mehr als vier Fünftel des Limits verbraucht sind, weist eine Zeile unter den GPUs darauf hin: „Agenten: 92 von 100 GPU-Stunden in sieben Tagen“.
 - **Experiment finden** filtert die Liste nach deiner Eingabe: Titel, Beschreibung und Kategorie eines Experiments, was es verändert und was es gelernt hat, sein Name sowie die Namen und Befehle seiner Läufe. Ein Experiment, das nur über seine Läufe passt, nennt die Anzahl („3 Läufe passen“).
-- **Übersicht** bringt dich zurück zur unten beschriebenen Seite.
+- Wenn du ein Experiment, einen Lauf oder eine Evaluation öffnest, erscheint in der linken Spalte der Link **Übersicht**. Darüber kommst du zur Liste der Läufe zurück.
 - **Evaluationen**, wenn du welche hast, mit ihren neuesten Ergebnissen ([Evaluationen](#evaluations-keeping-score-the-same-way)).
-- **Die Experimente**, nach Kategorie gruppiert.
+- Klicke in der nach Kategorien gruppierten Liste auf ein Experiment, um es zu öffnen. Hier findest du auch die archivierten Experimente.
 
 Die Experimente in der Spalte funktionieren so:
 
@@ -47,18 +47,20 @@ Die Experimente in der Spalte funktionieren so:
 
 ### Die Übersicht
 
-Die **Übersicht** zeigt drei Dinge:
+In der **Übersicht** sind die Läufe standardmäßig **Nach Status** gruppiert. Die Zahlen bei jedem Status und bei **Alle Läufe** berücksichtigen den Projektfilter und deine Suche. Wähle einen Status, um nur diese Läufe zu sehen. Mit **Alle Läufe** hebst du den Statusfilter auf.
 
-- **Läuft gerade**, wenn etwas läuft oder wartet: eine Karte für jeden Lauf. Eine Karte zeigt:
-  - seinen Status, Namen und sein Experiment;
-  - wie weit er ist („54 % · noch etwa 41 Min.“);
-  - seine Hauptmetrik mit einer kleinen Kurve und seine GPUs.
+- **Läuft gerade** zeigt aktive Läufe und, soweit bekannt, ihren Fortschritt, die geschätzte Restzeit, die Hauptmetrik und die GPUs.
+- **Braucht dich** zeigt fehlgeschlagene oder verschwundene Läufe und solche mit dem Status **Wartet auf dich**.
+- **In der Warteschlange** umfasst auch Läufe, die auf eine GPU warten oder noch nicht an der Reihe sind.
+- **Abgeschlossen** umfasst beendete und angehaltene Läufe.
 
-  Ein wartender Lauf nennt den Grund. Klicke auf eine Karte, um den Lauf zu öffnen. Wenn mehr als 12 laufen, zeigt **Alle N anzeigen** sie alle.
-- **Experimente**: eine Karte für jedes, mit Kategorie, Titel und Beschreibung, der Anzahl seiner Läufe, wie viele davon laufen und wann der letzte war, sowie dem besten Wert seiner Hauptmetrik („Bester dev_bpb 1,599“). Klicke auf eine, um sie zu öffnen.
-- **Neueste Läufe**: eine Tabelle der 10 neuesten Läufe deiner Experimente. **Alle N Läufe anzeigen** zeigt sie alle, mit **Lauf finden** darüber.
+Wähle **Nach Projekt**, um die Experimente jedes Projekts zu sehen. Klicke auf die Überschrift eines Experiments, um seine Läufe ein- oder auszuklappen.
 
-Auf einem schmalen Bildschirm gibt es keine Spalte: Die Übersicht selbst beginnt mit der Warteschlangenzeile, den GPUs und **Experiment finden** und zeigt die Experimente als Karten.
+Mit **Lauf finden** suchst du nach Projekt, Experiment, Laufname, Befehl, Metrik, Tag, Status oder Ausführungsort. Klicke auf eine Zeile, um den Lauf zu öffnen. Zum Vergleichen hake die Kästchen neben den Läufen an und wähle **Vergleichen**.
+
+Klappe unten auf der Seite **Experimente** auf, um für jedes Experiment eine Karte zu sehen. Klicke auf eine Karte, um das Experiment zu öffnen.
+
+Klappe **Neueste Läufe** auf, um die gefilterten Läufe als Tabelle zu sehen. Für die Tabelle gelten dieselben Projekt- und Statusfilter und dasselbe Suchfeld **Lauf finden** in der Werkzeugleiste wie für die gruppierten Läufe. Klicke zum Sortieren auf eine Spaltenüberschrift, blättere durch die Seiten oder klappe einen Lauf auf, um frühere Versuche zu sehen.
 
 Solange es noch keine Läufe gibt, erklärt die Seite, was Experimente ist, mit **Neuer Lauf** oder „Bitte einen beliebigen Agenten: ‚Trainiere das auf einer freien GPU und sag mir Bescheid, wenn es fertig ist‘“.
 
@@ -68,7 +70,7 @@ Startet ein Agent in einer Antwort mehrere einzelne Läufe, siehst du unter **Ex
 
 ## Die Seite eines Experiments
 
-Klicke in der Spalte oder in der Übersicht auf ein Experiment. Oben findest du:
+Öffne ein Experiment in der nach Kategorien geordneten Liste links oder über eine Karte unter **Experimente** in der **Übersicht**. Oben auf der Seite findest du folgende Angaben.
 
 - **Seine Namen**: seine Kategorie und sein Name (der Name, den seine Läufe tragen, so wie du ihn bei **Experiment** eingegeben hast), dann sein Titel in großen Buchstaben und seine Beschreibung. Bei einer Beschreibung, die länger als drei Zeilen ist, gibt es **Mehr**.
 - **Worauf es aufbaut**, wenn das Experiment auf einem anderen aufbaut (siehe [Experimente, die auf anderen aufbauen](#experiments-built-on-others)): **Baut auf** und der Titel des übergeordneten Experiments, **Änderungen:** und **Gelernt:** mit dem, was geschrieben wurde, und **Darauf aufgebaut:** mit den Experimenten, die darauf aufbauen. Die Titel sind Links; jede Zeile erscheint nur, wenn es etwas zu sagen gibt.
@@ -87,7 +89,7 @@ Das ⋯-Menü bietet:
 - **Die letzten 6 vergleichen** und **Alle auswählen** (setzt bei jedem Lauf ein Häkchen).
 - **Dieses Experiment archivieren** (nicht, solange Läufe davon aktiv sind).
 
-Ein archiviertes Experiment verschwindet aus der Spalte und aus der Übersicht, ohne dass etwas gelöscht wird. **Archiviert · 3**, eine unauffällige Zeile am Ende der Spalte (und auf einem Smartphone am Ende der Übersicht), öffnet sie, jedes mit **Wiederherstellen**. Ein Lauf, der in einem archivierten Experiment gestartet wird, holt es ebenfalls zurück. Auf einem Smartphone führt ein Pfeil links vom Titel zurück.
+Wenn du ein Experiment archivierst, verschwindet es aus der Liste und der **Übersicht**. Dabei wird nichts gelöscht. Öffne **Archiviert · N** in der Spalte (auf dem Smartphone unter **Experimente**) und wähle **Wiederherstellen**. Auch wenn du darin einen Lauf startest, erscheint das Experiment wieder. Auf dem Smartphone führt der Pfeil neben dem Titel zurück.
 
 Darunter liegen drei Tabs: **Ausführungen** (mit der Anzahl), **Diagramme** und **Hyperparameter** (sobald das Experiment zwei oder mehr Läufe hat, die sich in einem Hyperparameter unterscheiden). Der Tab, den du zuletzt gewählt hast, öffnet sich beim nächsten Mal zuerst, auf diesem Gerät.
 
@@ -555,7 +557,7 @@ Ein Sweep, dessen Läufe jeweils eine Ergebnisdatei neu schreiben, läuft also a
 
 ## Die Seite eines Laufs
 
-Klicke auf einen Lauf (in einer Tabelle, auf einer Karte oder in der Anzeige einer GPU). Auf einem Computer öffnet er sich anstelle des Experiments, wobei die Spalte links bleibt; auf einem schmalen Bildschirm füllt er den ganzen Bildschirm aus, mit einem Pfeil zurück. Der Weg zurück ist der Link oben links, benannt nach dem Experiment des Laufs (**Übersicht** bei einem Lauf ohne Experiment).
+Klicke in der **Übersicht** oder einer Tabelle auf die Zeile eines Laufs oder auf die Anzeige der zugehörigen GPU. Auf dem Computer bleibt die Spalte links sichtbar. Auf einem schmalen Bildschirm füllt der Lauf den Bildschirm aus und ein Pfeil führt zurück. Der Link oben links öffnet das Experiment des Laufs oder bei einem Lauf ohne Experiment die **Übersicht**.
 
 ![Die Seite eines Laufs: sein Name mit Stern und Erneut ausführen, die Statuszeile, die Tabs Übersicht, Diagramme und Protokoll sowie seine wichtigen Metriken, Hyperparameter und Details](images/experiments-run.webp)
 
@@ -705,7 +707,7 @@ Ein Lauf, den ein Agent mit „sag mir Bescheid, wenn er endet“ (report) gesta
 
 ## Titel, Beschreibungen und Kategorien
 
-Jedes Experiment hat einen Titel (ein paar einfache Wörter: was trainiert oder evaluiert wird, auf welchen Daten und was variiert wird), eine Beschreibung (ein bis drei Sätze) und eine Kategorie (ein bis drei Wörter für den Bereich oder die Aufgabe, zum Beispiel „Sprachmodellierung“). Sie werden auf der Seite des Experiments, in der Spalte und auf den Karten der Übersicht angezeigt. So wird aus einem Namen wie `e7-pretrain` eine Zeile, die du verstehst, und das Suchfeld (Ctrl+K) und **Experiment finden** finden ein Experiment anhand dieser Angaben.
+Jedes Experiment hat einen Titel (ein paar einfache Wörter: was trainiert oder evaluiert wird, auf welchen Daten und was variiert wird), eine Beschreibung (ein bis drei Sätze) und eine Kategorie (ein bis drei Wörter für den Bereich oder die Aufgabe, zum Beispiel „Sprachmodellierung“). Sie werden auf der Seite des Experiments und in der Experimentliste angezeigt. So wird aus einem Namen wie `e7-pretrain` eine Zeile, die du verstehst, und das Suchfeld (Ctrl+K) und **Experiment finden** finden ein Experiment anhand dieser Angaben.
 
 Wer sie schreibt:
 
@@ -742,7 +744,7 @@ Der Gewinn gegenüber dem Elternteil wird von der App berechnet, nicht von einem
 
 ## Läufe vergleichen
 
-Hake in einer Lauftabelle das Kästchen jedes Laufs an, den du haben möchtest (das Kästchen im Tabellenkopf wählt alle angezeigten Läufe aus). Eine Leiste am unteren Rand sagt „3 ausgewählt“ und bietet:
+Hake in der **Übersicht** oder in einer Lauftabelle die Kästchen neben den gewünschten Läufen an. Das Kästchen im Tabellenkopf wählt alle angezeigten Läufe aus. Die Leiste unten zeigt, wie viele du ausgewählt hast („3 ausgewählt“) und was du damit tun kannst.
 
 - **Vergleichen** (ab 2 Läufen, bis zu 8);
 - **Stern** (oder **Stern entfernen**);
@@ -785,7 +787,7 @@ Auf einem Computer listet die Spalte die Evaluationen unter **Evaluationen** üb
 - ihrem neuesten Score und wie er zur Baseline steht („0,431 · 0,019 besser“), oder
 - „Noch kein Score“, „Bewertung läuft …“, solange einer läuft, „Weiterentwicklung · 37 von 200“, während [Weiterentwickeln](#evolve-searching-for-a-better-version) daran arbeitet, oder „geändert“ mit einer gelben Markierung, wenn ihre Dateien abweichen.
 
-Auf einem Smartphone sind es Karten oben in der Übersicht.
+Auf dem Smartphone öffnest du Evaluationen in der **Übersicht**.
 
 ### Eine einrichten
 
@@ -1165,7 +1167,7 @@ Sweeps funktionieren: Jeder Lauf ist ein Job. Läufe dort zählen nicht zu den G
 
 ## Auf dem Smartphone
 
-Es gibt keine Spalte: Die Übersicht beginnt mit der Warteschlange, den GPUs und **Experiment finden** und listet die Auswertungen (wenn du welche hast) und die Experimente als Karten auf. Ein Experiment, eine Auswertung und ein Lauf öffnen sich an ihrer Stelle, mit einem Pfeil zurück.
+Auf schmalen Bildschirmen ersetzt die Projektauswahl in der **Übersicht** die linke Spalte. Klappe **Rechenleistung** auf, um die Warteschlange und die GPUs zu sehen. Klappe unten auf der Seite **Experimente** auf. Dort findest du **Experiment finden** und **Archiviert · N**. Der Zurück-Pfeil führt dich aus einem Experiment, einer Evaluation oder einem Lauf zurück.
 
 - Die Tabelle der Läufe scrollt seitwärts, wobei das Kontrollkästchen und der Name jedes Laufs sichtbar bleiben.
 - Die Läufe in den Diagrammen sind eine Reihe von Chips darüber, und die **Glättung** befindet sich im Menü **Diagrammoptionen**.
@@ -1174,6 +1176,7 @@ Es gibt keine Spalte: Die Übersicht beginnt mit der Warteschlange, den GPUs und
 
 ## Einen Agenten fragen
 
+- „Wie wechsle ich in den Experimenten von ‚Nach Status‘ zu ‚Nach Projekt‘ und sehe, welche Läufe mich brauchen?“
 - „Trainiere das auf einer kostenlosen GPU und sag mir Bescheid, wenn es fertig ist.“
 - „Starte dieses Training mit Regeln: Stoppe es, wenn val_loss nach Schritt 2.000 über 2,5 liegt oder wenn es bei 3 Messwerten hinter dem Baseline-Lauf zurückliegt, und sag mir Bescheid, wenn es in 2.000 Schritten kein neues Bestergebnis gibt.“
 - „Führe die Auswertung aus und lass sie eine Zeile in ihre Notify-Datei schreiben, sobald ein Checkpoint bewertet ist, damit du mir schon währenddessen Bescheid geben kannst.“

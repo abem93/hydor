@@ -144,7 +144,7 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-experiments.webp" alt="Experiments: a sweep's runs on shared charts, with the queue and the GPUs at the left" />
       <p><b><a href="docs/guide/24-experiments.md">Experiments</a></b><br />
-      Training and evaluation runs that wait for a free GPU here or on your clusters, or go to Hugging Face Jobs, with live charts, sweeps and results tables for your paper. Expand the summary in an agent’s reply to check each run and see what it’s waiting for.</p>
+      Follow training and evaluation runs by status or project. See progress, queue reasons and failures across your GPUs, clusters and Hugging Face Jobs. Compare runs with live charts, sweeps and results tables. Expand the summary in an agent’s reply to check each run and see what it’s waiting for.</p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/media/readme-browser.webp" alt="The desktop app's own browser: tabs grouped in a column, and a review article open" />

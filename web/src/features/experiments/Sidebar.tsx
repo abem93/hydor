@@ -4,7 +4,7 @@
 // each with its latest score. The sidebar shows on screens 1024px wide and up; the Overview shows the same pieces
 // itself on narrower ones. While an evolution works on an evaluation, its second line says so instead. Archived
 // experiments are left out of the list, behind a quiet line at its bottom.
-import { useMemo, useState } from 'react';
+import { type ReactNode, useMemo, useState } from 'react';
 import { ArchiveRestore, ChevronDown, ChevronRight, Home as HomeIcon, Search, X } from 'lucide-react';
 import type { ExperimentGroup, GpuNow, QueueNow, RunRecord } from '@shared/experiments';
 import type { FindingVerdict } from '@shared/findings';
@@ -376,7 +376,7 @@ const HEADING = 'truncate px-2.5 pt-2 pb-1 text-[11px] font-medium tracking-wide
  * and the experiments by category. `current` is the experiment open (its group, '' for the runs without one), null on
  * the Overview and on an evaluation (`evaluation`, its id).
  */
-export function Sidebar({ runs, entries, queue, q, onQ, current, onOverview, onOpen, onOpenRun, evaluations, scoring, evolving, evaluation, onOpenEvaluation }: { runs: RunRecord[] | null; entries: Entry[]; queue: QueueNow | null; q: string; onQ: (q: string) => void; current: string | null; onOverview: () => void; onOpen: (group: string) => void; onOpenRun: (id: string) => void; evaluations: EvaluationListed[]; scoring: Set<string>; evolving: Map<string, Evolution>; evaluation: string | null; onOpenEvaluation: (id: string) => void }) {
+export function Sidebar({ projects, runs, entries, queue, q, onQ, current, onOverview, onOpen, onOpenRun, evaluations, scoring, evolving, evaluation, onOpenEvaluation }: { projects?: ReactNode; runs: RunRecord[] | null; entries: Entry[]; queue: QueueNow | null; q: string; onQ: (q: string) => void; current: string | null; onOverview: () => void; onOpen: (group: string) => void; onOpenRun: (id: string) => void; evaluations: EvaluationListed[]; scoring: Set<string>; evolving: Map<string, Evolution>; evaluation: string | null; onOpenEvaluation: (id: string) => void }) {
   const listed = useMemo(() => entries.filter((e) => !e.archivedAt), [entries]);
   const archived = useMemo(() => entries.filter((e) => e.archivedAt), [entries]);
   const found = useMemo(() => findEntries(listed, q), [listed, q]);
@@ -386,20 +386,22 @@ export function Sidebar({ runs, entries, queue, q, onQ, current, onOverview, onO
   const hasCategories = blocks.some((b) => b.label !== null);
   const onOverviewNow = current === null && !evaluation;
   return (
-    <aside className="hidden min-h-0 w-[232px] shrink-0 flex-col border-r border-line lg:flex xl:w-[256px]">
+    <aside className="hidden min-h-0 w-[232px] overflow-y-auto shrink-0 flex-col border-r border-line lg:flex xl:w-[256px]">
       <div className="shrink-0 space-y-3 px-3 pt-3.5 pb-2">
+        {projects}
         <div data-intro="exp-queue" className="px-1 space-y-2.5">
+          {projects && <h2 className="border-t border-line pt-3 text-[13px] font-semibold text-fg-2">Compute</h2>}
           <QueueLine runs={runs ?? []} />
           {queue && <GpuMeters gpus={queue.gpus} runs={runs ?? []} onOpen={onOpenRun} />}
           <AgentHoursLine queue={queue} />
         </div>
         <FindBox value={q} onChange={onQ} />
       </div>
-      <nav aria-label="Experiments" data-intro={found.length ? 'exp-list' : undefined} className="min-h-0 flex-1 overflow-y-auto px-3 pt-1 pb-4">
-        <button type="button" onClick={onOverview} aria-current={onOverviewNow ? 'page' : undefined} className={cx('mb-2 flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-left text-[13px] font-medium transition-colors', onOverviewNow ? 'bg-bg-2 text-fg' : 'text-fg-2 hover:bg-bg-1')}>
+      <nav aria-label="Experiments" data-intro={found.length ? 'exp-list' : undefined} className="shrink-0 px-3 pt-1 pb-4">
+        {!projects && <button type="button" onClick={onOverview} aria-current={onOverviewNow ? 'page' : undefined} className={cx('mb-2 flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-left text-[13px] font-medium transition-colors', onOverviewNow ? 'bg-bg-2 text-fg' : 'text-fg-2 hover:bg-bg-1')}>
           <HomeIcon size={14} className="shrink-0 text-fg-3" />
           Overview
-        </button>
+        </button>}
         {evaluations.length > 0 && (
           <div data-intro="exp-evals" className="mb-2">
             <div className={HEADING}>Evaluations</div>

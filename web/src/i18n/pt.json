@@ -35151,5 +35151,8 @@
   "VRAM ·": "VRAM ·",
   "VRAM · {0} / {1}": "VRAM · {0} / {1}",
   "Web apps running on this computer appear here.": "Os apps web em execução neste computador aparecem aqui.",
-  "No results": "Nenhum resultado"
+  "No results": "Nenhum resultado",
+  "Filter by project": "Filtrar por projeto",
+  "No matching runs": "Nenhuma execução correspondente",
+  "experiments::Compute": "Computação"
 }
