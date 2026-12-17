@@ -35112,5 +35112,7 @@
   "Custom days": "曜日を指定",
   "Waiting for the agent to finish": "エージェントの作業完了待ち",
   "Share of total": "全体に占める割合",
-  "Your message from another session": "別のセッションから送ったメッセージ"
+  "Your message from another session": "別のセッションから送ったメッセージ",
+  "By status": "ステータス別",
+  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "バックグラウンドのジョブをステータス別、プロジェクト別、またはタイムラインで表示できます。タグで検索し、進捗、順番待ちの理由、失敗の内容、リアルタイムの出力を確認できます。"
 }

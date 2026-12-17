@@ -3171,11 +3171,11 @@ A table, a chart, key figures, a ranking, a histogram with box plots or values o
 **Jobs** is on the rail (`/jobs`, with a count of what runs; [guide](guide/31-jobs.md)). It searches and filters background commands, monitors, subagents, detached work, SLURM jobs and runs of Experiments in one place.
 
 - **Search and filters.** **Search jobs** matches words across names, session and project titles, commands, IDs, tags, queue reasons, progress and recent output.
-  - Jobs are grouped under expandable project headings. A group includes its projects' jobs. A job belongs to its session's project or to the innermost project containing its folder.
-  - The status menu shows active work, running or queued jobs, servers, the most recent 500 jobs from the last 7 days, or failures.
+  - **By status** opens with separate groups for running jobs, queued jobs and servers. Choose **By project** for expandable project headings. A project group includes its projects' jobs. A job belongs to its session's project or to the innermost project containing its folder.
+  - Pick a status and see counts on the left or above the list on smaller screens. **Finished** shows up to the most recent 500 jobs from the last 7 days. **Failed** isolates failures. Searching before picking a status searches **All jobs**, including history.
   - The project and tag filters stay in the address (`/jobs?tag=…`, `/jobs?untagged=1`, `/jobs?project=<id>` or `none`).
 - **The list and its rows.** The list shows each job's state, progress, time left, queue reason or result as available.
-  - Open a row to see its session, command, dependencies and live output.
+  - Open a row to see its session, command, dependencies and live output beside the list or in a sheet on smaller screens. Press **Esc** to return.
   - Its ⋯ menu also opens the session or run, changes tags, stops the job after asking, or removes a finished job from the list. **Clear history** clears all finished jobs after asking.
   - **Timeline** plots running and queued jobs and their dependencies with the same search and filters.
 - **Servers.** Long-lived dev, API, notebook and model servers appear with their project and have no finish estimate.

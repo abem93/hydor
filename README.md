@@ -438,8 +438,8 @@ On a Mac, the app puts the command on your PATH by itself.
 
 **For researchers and engineers**
 
-- **Jobs** lets you browse your background work by project and search or filter by status and kind of work. See progress and time left,
-  what a queued job is waiting for, and why a job failed. Open any job for its command and output. Agents can run one job
+- **Jobs** shows what's running, what's waiting and what failed, with progress and time left. Browse by status or project,
+  or follow dependencies on a timeline. Open a job to see its command and live output beside the list on wide screens. Agents can run one job
   after another, and the SLURM jobs they submit to a cluster are followed there too. On Linux, Hydor also detects servers
   left behind by a command when they listen only on this computer ([jobs](docs/guide/31-jobs.md)).
   In a conversation, **Subagents and tasks** shows whether the lead and its subagents are working, done, idle, or waiting.

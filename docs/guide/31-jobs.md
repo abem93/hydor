@@ -4,11 +4,11 @@ Jobs shows the long work that your sessions run in the background, all in one se
 
 You can read a job's output and stop it from there, and you can ask an agent to run one thing after another.
 
-![The Jobs page with search, status filters and expandable project groups](images/jobs.webp)
+![Jobs with status filters and counts beside separate groups for running jobs, queued jobs and servers](images/jobs.webp)
 
 ## What Jobs shows
 
-Click **Jobs** on the rail, or go to [Jobs](/jobs). On a phone it is among the tools at the bottom of the drawer. A number on its icon says how many jobs are running.
+Click **Jobs** on the rail, or go to [Jobs](/jobs). On a phone it is among the tools at the bottom of the drawer. The number on its icon counts running jobs, excluding servers.
 
 A job is any of these:
 
@@ -22,18 +22,20 @@ Type in **Search jobs** to find work by name, session, project, tag, command, jo
 
 Each word can come from a different part of the job. For example, `unity evaluation` can find an evaluation by the cluster it runs on.
 
-The status menu picks which jobs the page lists:
+The status filters and their job counts stay visible on the left. On smaller screens, scroll sideways through the filters above the list.
 
-- **Active** is the starting view. It shows running jobs, queued jobs and servers.
+- **Active** is the default filter. It shows running jobs, queued jobs and servers.
 - Pick **Running**, **Queued** or **Servers** to see one of those on its own.
-- Pick **Finished** or **Failed** for past jobs, or **All**.
-- If you start a search before picking a status, it searches **All**.
+- Pick **Finished** for recent history, **Failed** for failures only or **All jobs** for both active and past jobs.
+- If you start a search before picking a status, it searches **All jobs**.
 
 Use **All projects** and **All tags** to narrow any view. The page updates by itself.
 
 ## At work
 
-Jobs are grouped by project. Each project heading shows how much work is running or queued there. Click the heading to collapse or expand the project. Jobs without a project appear under **No project**. The number on the rail counts running jobs other than servers.
+**By status** is the default view. It separates **Running**, **Queued** and **Servers** and groups finished jobs by day.
+
+Choose **By project** to group the same jobs by project. Each heading shows how many jobs are running or queued. Click it to collapse or expand the group. Jobs without a project appear under **No project**.
 
 A job row shows its name and state and, when available, its session. For a job without a session title, a command preview can tell you what it runs. Click the row to open [the job's panel](#a-jobs-panel-and-stop), where you can read the full session title, command and output.
 
@@ -49,7 +51,7 @@ The **⋯** menu on a row has:
 
 A running job says how long it has run ("running for 12 min 05 s"). When the job says how far it is, there is a progress bar with a percentage. Point at the bar to see the job's own count, such as "step 120/500". When there is no time left to show, that count stands under the bar.
 
-![Running jobs: each row has its state, how long it has run, a progress bar with its percentage and the time left](images/jobs-running.webp)
+![Running jobs with elapsed time, progress bars, percentages and estimated time left](images/jobs-running.webp)
 
 ### Time left
 
@@ -70,7 +72,7 @@ Point at the time to see which one it is; the job's panel says it too.
 
 A queued job has not started yet. Its row says why:
 
-![Queued jobs: one waits for another job to finish, two take turns in the queue gpu, each with when it should start](images/jobs-queued.webp)
+![Queued jobs with the jobs they depend on, their place in the queue and estimated start times](images/jobs-queued.webp)
 
 - **Waits for** and the names of other jobs: it starts once they have all finished well. Click a name to open that job. The panel of a job that others wait for says **Then** and who comes next.
 - **Next in queue** and the queue's name, or its place, such as "3rd in queue gpu": a queue runs one job at a time, in the order they came, across all your sessions. The first in line may still be waiting for another job, and the ones behind it wait too.
@@ -101,9 +103,9 @@ flowchart TD
 
 Some commands never finish by themselves: a development server, a web or API server, a notebook or a model server that a session left running in the background. Jobs tells them apart by their command and shows them with their project.
 
-- Choose **Servers** from the status menu to see just servers.
+- Select **Servers** to see only servers.
 - They run until you stop them, with **Stop** as on any other command.
-- They are not counted among the jobs that run, and the **Timeline** view leaves them out.
+- Servers are excluded from the running count and from the chart in **Timeline**.
 - Once one ends it goes to **Finished**.
 
 Work an agent [left running on its own](#how-agents-put-work-here) goes here too when its command looks like a server or a worker: a development server, `http.server`, a command with `--port`, or one with the word serve, server, worker or daemon in it. Such a job does not keep its session working: the session can finish while the server runs on.
@@ -121,9 +123,9 @@ Nothing asks first, since you can undo it with one click.
 
 ## Finished
 
-**Finished** shows up to 500 jobs that ended in the last 7 days, grouped by project and ordered from newest to oldest within each project, under **Today**, **Yesterday** or the date. **Show more jobs** shows more of that project’s history. Each says how it ended and when. Open the job to see how long it took.
+**Finished** shows up to 500 jobs that ended in the last 7 days, newest first, under **Today**, **Yesterday** or the date. In **By project**, each project has its own history. Choose **Show more jobs** to see older entries. Each row shows when and how the job ended. Open it to see how long it took.
 
-![Finished jobs by project and day: Done, Ended, Failed with its exit code and the reason, and Never started because the job it waited for failed](images/jobs-finished.webp)
+![Finished jobs grouped by day, with the exit code and reason for a failure and an explanation for a job that never started](images/jobs-finished.webp)
 
 | Label | What happened |
 | --- | --- |
@@ -189,7 +191,7 @@ The tag you pick is part of the page's address, so you can bookmark it or send i
 
 ## See one project's jobs
 
-Open **All projects** to see the projects with jobs and how many of their jobs run or wait. Pick a project or choose **No project** to see jobs outside any project. Picking a project resets the tag filter. You can then pick a tag that project uses. Expand or collapse a project by clicking its heading.
+On wide screens, choose a project under **Projects** on the left. On smaller screens, open **All projects** to choose one. Pick **No project** to see jobs outside any project. Picking a project resets the tag filter. You can then pick a tag that project uses.
 
 The project you pick is part of the page's address too (`?project=` and its id, or `?project=none`), so you can bookmark it. A [group](/guide/projects#bring-projects-together-in-a-group)'s jobs include those of the projects it brings together. While a project has jobs running or waiting, or servers left running, its own page shows them under [Overview](/guide/projects#overview).
 
@@ -201,22 +203,24 @@ A job belongs to its session's project. When there is none, it belongs to the pr
 
 ## The Timeline view
 
-Switch between **List** and **Timeline** at the top right; the app remembers your choice in this browser. The timeline draws one bar for each job that runs or waits, along the clock, with a dot of its tag's colour before its name. **All tags**, **All projects** and **Search jobs** narrow it as they do the list.
+Choose **Timeline** to see when jobs run and when queued jobs should start. Each job has a bar, with a dot in its tag's colour next to its name. Use **Search jobs**, **All projects** and **All tags** as you would in the list. Choose **By status** or **By project** to return to the list. This browser remembers your view.
 
-![The Timeline view: a bar for each job along the clock, solid for what has run, striped for the estimate, dashed for jobs that wait, with the line for now](images/jobs-timeline.webp)
+![Timeline with solid bars for elapsed time, stripes for estimates, dashed outlines for queued jobs and a line marking the current time](images/jobs-timeline.webp)
 
 - **Run so far** is solid, and **Estimated** is the striped part beyond it.
 - **Queued** jobs are dashed, where they should start.
 - A bar with **No estimate** fades out.
 - The line marked **Now** is the present, and thin lines join a job to the ones that wait for it.
 
-A job over its estimate turns amber. Point at a bar to read its state and times, and click it to open the job's panel. On a narrow screen the chart scrolls sideways and the names stay put. The finished jobs are listed under it.
+A job over its estimate turns amber. Point at a bar to read its state and times, and click it to open the job's panel. On a narrow screen the chart scrolls sideways and the names stay put. Servers and finished jobs that match your filters are listed below the chart.
 
 ## A job's panel and Stop
 
-The panel opens over the right side of the page (the whole screen on a phone). At the top are the job's name, its state, its tags, **Open session** (or **Open run**) and **Stop**.
+Click a job or follow a link to its details. The panel opens beside the list on wide screens and as a sheet over the list on narrower screens. Choose **Close** or press **Esc** to dismiss it.
 
-![A job's panel: its state, progress and time left with why, its tags, Open session and Stop, then its session, project, folder, command and the end of its output](images/jobs-panel.webp)
+The panel shows the job's name, status, tags and any progress it reports. Use **Open session** or **Open run** to see the session or experiment run. Click the project name to open the project. **Stop** appears when you can stop the job.
+
+![Job details with progress, estimated time left, links to the session and project, controls, command and latest output](images/jobs-panel.webp)
 
 Below is what is known of it, such as its session, project and folder, when it started, how long it has left and why that estimate, what it waits for and how it ended. Under **Command**, you can copy the command it runs.
 
@@ -309,7 +313,7 @@ Some jobs are sent out of Hydor's sight, for example by a script that prints no 
 - "Run the evaluation as a job after the index build finishes."
 - "Tag the crawl as data-collection."
 - "Show me only the experiments that are running."
-- "What is running in my Thesis project?"
+- "Group my active jobs by project and tell me which ones are waiting."
 - "Find the evaluation on unity and tell me what it is waiting for."
 - "Submit the training to the cluster and tell me when it is done."
 - "Add cluster jobs 4815162 and 4815163 on hpc to Jobs."

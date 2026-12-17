@@ -1,14 +1,14 @@
 // Search and filter background work by status, project and kind. The timeline plots running and queued jobs.
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ChartGantt, ChevronDown, ChevronRight, Hourglass, List, SlidersHorizontal, Trash2 } from 'lucide-react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Activity, Boxes, ChartGantt, ChevronDown, ChevronRight, CircleAlert, CircleCheck, CirclePlay, Clock3, Folder, Hourglass, Layers, List, Server, Trash2 } from 'lucide-react';
 import { useSearch } from 'wouter';
 import type { JobEntry, JobsList } from '@shared/jobs';
 import { del } from '../../lib/api';
 import { go } from '../../lib/nav';
 import { toastError } from '../../lib/store';
-import { Button, cx, Empty, MenuItem, MenuSep, Popover, Segmented, Throbber } from '../../components/ui';
+import { Button, Empty, Throbber, useMediaQuery } from '../../components/ui';
 import { LOCALE } from '../../i18n/locale';
-import { PageHeader } from '../layout/PageHeader';
+import { NavButton, PageHeader } from '../layout/PageHeader';
 import { SpaceMark } from '../spaces/parts';
 import { useSpaces } from '../spaces/state';
 import { useJobActions } from './actions';
@@ -16,65 +16,115 @@ import { JobListRow } from './JobRow';
 import { HISTORY_LIMIT, LATEST_ENDED, loadJobs, useJobs, useJobsLive, useNow } from './store';
 import { byDay, filtering, filterList, groupProjects, NO_PROJECT, projectCounts, tagChips, type JobFilter, type ProjectJobGroup } from './tags';
 import { Timeline } from './Timeline';
-import { filterButton, Toolbar } from './Toolbar';
+import { jobsHref, Toolbar } from './Toolbar';
+import { jobCounts, jobsForScope, type Scope } from './scope';
 import { waitsFor } from './words';
+import './JobsPage.css';
 
-type View = 'list' | 'timeline';
-type Scope = 'all' | 'active' | 'running' | 'queued' | 'servers' | 'finished' | 'failed';
+type View = 'status' | 'project' | 'timeline';
 const VIEW_KEY = 'hydor.jobs.view';
 const HISTORY_PAGE = 25;
 const dayName = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
 
 function savedView(): View {
   try {
-    return localStorage.getItem(VIEW_KEY) === 'timeline' ? 'timeline' : 'list';
+    const view = localStorage.getItem(VIEW_KEY);
+    return view === 'timeline' || view === 'project' ? view : 'status';
   } catch {
-    return 'list';
+    return 'status';
   }
 }
 
-function StatusMenu({ scope, onChange, list, capped }: { scope: Scope; onChange: (scope: Scope) => void; list: JobsList; capped: boolean }) {
-  const [open, setOpen] = useState(false);
-  const anchor = useRef<HTMLButtonElement>(null);
-  const labelId = useId();
-  const valueId = useId();
-  const failed = list.ended.filter((job) => job.state === 'failed').length;
-  const options: { value: Scope; label: string; count?: number }[] = [
-    { value: 'all', label: 'All' },
-    { value: 'active', label: 'Active', count: list.running.length + list.queued.length + (list.servers?.length ?? 0) },
-    { value: 'running', label: 'Running', count: list.running.length },
-    { value: 'queued', label: 'Queued', count: list.queued.length },
-    { value: 'servers', label: 'Servers', count: list.servers?.length ?? 0 },
-    { value: 'finished', label: 'Finished' },
-    { value: 'failed', label: 'Failed', count: failed },
-  ];
+const scopes = [
+  ['active', 'Active', Activity],
+  ['running', 'Running', CirclePlay],
+  ['queued', 'Queued', Clock3],
+  ['servers', 'Servers', Server],
+  ['finished', 'Finished', CircleCheck],
+  ['failed', 'Failed', CircleAlert],
+  ['all', 'All jobs', Layers],
+] as const;
+
+const views = [
+  ['status', 'By status', List],
+  ['project', 'By project', Boxes],
+  ['timeline', 'Timeline', ChartGantt],
+] as const;
+
+function ScopeList({ scope, onChange, list, capped }: {
+  scope: Scope;
+  onChange: (scope: Scope) => void;
+  list: JobsList;
+  capped: boolean;
+}) {
+  const counts = jobCounts(list);
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current?.querySelector<HTMLElement>('[aria-pressed=true]');
+    if (el && ref.current && ref.current.scrollWidth > ref.current.clientWidth) {
+      el.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    }
+  }, [scope]);
   return (
-    <>
-      <button type="button" ref={anchor} aria-labelledby={`${labelId} ${valueId}`} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)} className={cx(filterButton, 'border-accent/50 bg-accent-soft text-fg')}>
-        <SlidersHorizontal size={14} aria-hidden className="hidden shrink-0 text-fg-3 sm:block" />
-        <span id={labelId} className="sr-only">Job status</span>
-        <span id={valueId} className="min-w-0 truncate">{options.find((option) => option.value === scope)?.label}</span>
-        <ChevronDown size={14} aria-hidden className="shrink-0 text-fg-3" />
+    <div ref={ref} className="jobs-scopes" role="group" aria-label="Job status">
+      {scopes.map(([key, label, Icon]) => (
+        <button key={key} type="button" data-job-scope={key} aria-pressed={scope === key} onClick={() => onChange(key)}>
+          <Icon size={16} aria-hidden />
+          <span>{label}</span>
+          <span className="jobs-count tnum" data-alert={key === 'failed' && counts.failed > 0}>
+            {counts[key]}{capped && (key === 'finished' || key === 'failed' || key === 'all') ? '+' : ''}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ProjectLinks({ list, project }: { list: JobsList; project?: string }) {
+  const spaces = useSpaces();
+  const { projects, none } = projectCounts(list);
+  const all = jobCounts(list).all;
+  if (!projects.length && !project) return null;
+  if (project && project !== NO_PROJECT && !projects.some((p) => p.id === project)) {
+    projects.push({ id: project, name: spaces?.find((s) => s.id === project)?.name ?? '…', atWork: 0, total: 0 });
+  }
+  return (
+    <div className="jobs-projects" role="group" aria-label="Projects">
+      <h2>Projects</h2>
+      <button type="button" aria-pressed={!project} onClick={() => go(jobsHref({}))}>
+        <Boxes size={15} aria-hidden /><span>All projects</span><span className="tnum">{all}</span>
       </button>
-      <Popover anchor={anchor} open={open} onClose={() => setOpen(false)} width={210} title="Job status">
-        <div className="px-2.5 pt-1.5 pb-1 text-[12px] font-medium text-fg-3">Job status</div>
-        {options.map(({ value, label, count }) => (
-          <div key={value}>
-            {value === 'finished' && <MenuSep />}
-            <MenuItem
-              checked={scope === value}
-              hint={count == null ? undefined : <span className={cx('tnum', value === 'failed' && count > 0 && 'text-err')}>{value === 'failed' && capped && count > 0 ? `${count}+` : count}</span>}
-              onClick={() => {
-                setOpen(false);
-                onChange(value);
-              }}
-            >
-              {label}
-            </MenuItem>
-          </div>
-        ))}
-      </Popover>
-    </>
+      {projects.map((p) => (
+        <button key={p.id} type="button" data-job-project={p.id} aria-pressed={project === p.id} onClick={() => go(jobsHref({ project: p.id }))}>
+          <SpaceMark s={spaces?.find((s) => s.id === p.id) ?? { name: p.name, color: '' }} size={16} />
+          <span translate="no" title={p.name} className="truncate">{p.name}</span>
+          <span className="tnum">{p.total}</span>
+        </button>
+      ))}
+      {(none.total > 0 || project === NO_PROJECT) && (
+        <button type="button" aria-pressed={project === NO_PROJECT} onClick={() => go(jobsHref({ project: NO_PROJECT }))}>
+          <Folder size={15} aria-hidden /><span>No project</span><span className="tnum">{none.total}</span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+function JobSection({ label, count, children, actions }: { label: string; count: number; children: ReactNode; actions?: ReactNode }) {
+  const [open, setOpen] = useState(true);
+  if (!count) return null;
+  return (
+    <section className="jobs-section">
+      <div className="jobs-group-head">
+        <h2>
+          <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <ChevronRight size={15} aria-hidden /><span>{label}</span><span className="jobs-count tnum">{count}</span>
+          </button>
+        </h2>
+        {actions}
+      </div>
+      {open && children}
+    </section>
   );
 }
 
@@ -85,7 +135,7 @@ function Rows({ children }: { children: ReactNode }) {
 function History({ jobs, now, row }: { jobs: JobEntry[]; now: number; row: (job: JobEntry) => ReactNode }) {
   const [limit, setLimit] = useState(HISTORY_PAGE);
   return (
-    <div className="space-y-3 p-3">
+    <div className="jobs-history space-y-3 p-3">
       {byDay(jobs.slice(0, limit), now).map(({ day, label, jobs }) => (
         <div key={day}>
           <h3 className="mb-1.5 px-0.5 text-[12px] font-medium text-fg-3">
@@ -147,6 +197,8 @@ export function JobsPage() {
   const [query, setQuery] = useState('');
   const scope = pickedScope ?? (query.trim() ? 'all' : 'active');
   const timeline = view === 'timeline';
+  const wide = useMediaQuery('(min-width: 960px)');
+  const inline = useMediaQuery('(min-width: 1100px)');
   const params = new URLSearchParams(useSearch());
   const tag = params.get('tag') || undefined;
   const linkedJob = params.get('job');
@@ -161,9 +213,9 @@ export function JobsPage() {
   const projects = useMemo<JobFilter['projects']>(() => (!project ? undefined : project === NO_PROJECT ? NO_PROJECT : [project, ...(members ?? [])]), [project, members]);
   const filter = { tag, untagged, projects, query };
   const narrowed = filtering(filter);
-  const failedOnly = !timeline && scope === 'failed';
-  const showHistory = timeline || scope === 'finished' || scope === 'all' || failedOnly;
-  const expandedRequested = narrowed || showHistory || !!linkedJob;
+  const failedOnly = scope === 'failed';
+  const showHistory = scope === 'finished' || scope === 'all' || failedOnly;
+  const expandedRequested = timeline || narrowed || showHistory || !!linkedJob;
   useJobsLive(expandedRequested);
   const { list, error, expanded } = useJobs();
   const now = useNow();
@@ -171,7 +223,10 @@ export function JobsPage() {
   const shown = useMemo(() => (list ? filterList(list, { tag, untagged, projects, query }) : null), [list, tag, untagged, projects, query]);
   const tags = useMemo(() => (list ? tagChips(projects ? filterList(list, { projects }) : list) : null), [list, projects]);
   const byProject = useMemo(() => (list ? projectCounts(list) : null), [list]);
-  const { actions, byId, overlays, confirm } = useJobActions(list, now);
+  const { actions, byId, overlays, confirm, selectedId, dismiss } = useJobActions(list, now, { inline });
+  const projectList = useMemo(() => list ? jobsForScope(filterList(list, { query }), scope) : null, [list, query, scope]);
+  // Keep the output open as a job finishes, but leave the previous selection behind on a new search.
+  useLayoutEffect(dismiss, [dismiss, scope, query, project, tag, untagged]);
   const openedLink = useRef<string | null>(null);
   useEffect(() => {
     if (!linkedJob) openedLink.current = null;
@@ -179,19 +234,10 @@ export function JobsPage() {
     openedLink.current = linkedJob;
     actions.onShow(linkedJob);
   }, [linkedJob, byId, actions]);
-  const groups = useMemo(() => {
-    if (!shown) return [];
-    const active = !timeline && (scope === 'active' || scope === 'all');
-    return groupProjects({
-      ...shown,
-      running: active || (!timeline && scope === 'running') ? shown.running : [],
-      queued: active || (!timeline && scope === 'queued') ? shown.queued : [],
-      servers: active || (!timeline && scope === 'servers') ? shown.servers : [],
-      ended: showHistory ? (failedOnly ? shown.ended.filter((job) => job.state === 'failed') : shown.ended) : [],
-    });
-  }, [shown, scope, timeline, showHistory, failedOnly]);
-  const chart = timeline && !!(shown?.running.length || shown?.queued.length);
-  const history = groups.some((group) => group.ended.length > 0);
+  const scoped = useMemo(() => shown ? jobsForScope(shown, scope) : null, [shown, scope]);
+  const groups = useMemo(() => view === 'project' && scoped ? groupProjects(scoped) : [], [scoped, view]);
+  const chart = timeline && !!(scoped?.running.length || scoped?.queued.length);
+  const history = !!scoped?.ended.length;
   const waitingForHistory = showHistory && !expanded && !error;
   const capped = !!list && list.ended.length >= (expanded ? HISTORY_LIMIT : LATEST_ENDED);
 
@@ -215,85 +261,103 @@ export function JobsPage() {
       danger: true,
     });
     if (!ok) return;
-    await del('/api/jobs/ended').catch(toastError);
+    await del('/api/jobs/ended').then(() => {
+      if (list?.ended.some((job) => job.id === selectedId)) dismiss();
+    }, toastError);
     await loadJobs();
   };
 
   const row = (job: JobEntry) => (
-    <JobListRow key={job.id} job={job} now={now} waits={waitsFor(job, byId)} projectShown actions={actions} />
+    <JobListRow key={job.id} job={job} now={now} waits={waitsFor(job, byId)}
+      projectShown={view === 'project' || (!!project && !members?.length)} selected={selectedId === job.id} actions={actions} />
   );
 
+  const viewsBar = (
+    <div className="jobs-views" role="group" aria-label="View">
+      {views.map(([id, label, Icon]) => (
+        <button key={id} type="button" data-job-view={id} aria-pressed={id === view} onClick={() => pickView(id)}>
+          <Icon size={15} aria-hidden /><span>{label}</span>
+        </button>
+      ))}
+    </div>
+  );
+
+  if (!list || !shown || !tags || !scoped || !byProject || !projectList) {
+    return (
+      <div className="flex h-full min-h-0 flex-col">
+        <PageHeader title="Jobs" tip="jobs" />
+        {error ? (
+          <Empty icon={<Hourglass size={20} />} title="The jobs could not be read">
+            <p>{error}</p>
+            <Button className="mt-4" variant="secondary" onClick={() => void loadJobs()}>Try again</Button>
+          </Empty>
+        ) : <div className="flex justify-center py-14"><Throbber size={28} /></div>}
+      </div>
+    );
+  }
+  const scopesNav = <ScopeList scope={scope} onChange={setScope} list={shown} capped={capped} />;
+  const clear = history && scope !== 'all' && (
+    <Button size="sm" variant="ghost" icon={<Trash2 size={13} />} onClick={() => void clearHistory()} className="text-fg-3">Clear history</Button>
+  );
   return (
-    <div data-i18n="jobs" className="flex h-full min-h-0 flex-col">
-      <PageHeader
-        title="Jobs"
-        tip="jobs"
-        actions={
-          <Segmented<View>
-            size="sm"
-            value={view}
-            onChange={pickView}
-            options={[
-              { value: 'list', label: 'List', icon: <List size={13} /> },
-              { value: 'timeline', label: 'Timeline', icon: <ChartGantt size={13} /> },
-            ]}
-          />
-        }
-      />
-      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto w-full max-w-5xl px-3 pb-[max(24px,var(--safe-bottom))] sm:px-6">
-          {list && error && <p role="status" className="pt-3 text-[12.5px] text-warn">This list could not be read again. It shows what was there before.</p>}
-          {!list || !shown || !tags || !byProject ? (
-            error ? (
-              <Empty icon={<Hourglass size={20} />} title="The jobs could not be read">
-                <p>{error}</p>
-                <Button className="mt-4" variant="secondary" onClick={() => void loadJobs()}>Try again</Button>
-              </Empty>
+    <div data-i18n="jobs" className="jobs-workspace" data-wide={wide}>
+      {wide && (
+        <aside className="jobs-sidebar">
+          <h1 data-tip="jobs">Jobs</h1>
+          {scopesNav}
+          <ProjectLinks list={projectList} project={project} />
+        </aside>
+      )}
+      <div className="jobs-center">
+        {!wide && (
+          <header className="jobs-top">
+            <div className="flex items-center gap-1">
+              <NavButton />
+              <h1 data-tip="jobs" className="text-[16px] font-semibold tracking-tight">Jobs</h1>
+            </div>
+            {viewsBar}
+          </header>
+        )}
+        <div className="jobs-tools">
+          {wide && viewsBar}
+          <Toolbar tags={tags} projects={byProject} tag={tag} untagged={untagged} project={project} query={query} onQuery={setQuery} showProjects={!wide} />
+          {!wide && scopesNav}
+        </div>
+        <div ref={scroller} className="jobs-scroll">
+          <div className="jobs-list" key={JSON.stringify([query, project, tag, untagged, scope, view])}>
+            {error && <p role="status" className="text-[12.5px] text-warn">This list could not be read again. It shows what was there before.</p>}
+            {view === 'project' ? (
+              <>
+                {clear && <div className="flex justify-end">{clear}</div>}
+                {groups.map((group) => <ProjectGroup key={group.project?.id ?? NO_PROJECT} group={group} now={now} row={row} />)}
+              </>
             ) : (
-              <div className="flex justify-center py-14 text-fg-3"><Throbber size={28} /></div>
-            )
-          ) : (
-            <>
-              <div className="sticky top-0 z-30 space-y-2 border-b border-line bg-bg py-3">
-                <Toolbar
-                  tags={tags}
-                  projects={byProject}
-                  tag={tag}
-                  untagged={untagged}
-                  project={project}
-                  query={query}
-                  onQuery={setQuery}
-                  status={!timeline && <StatusMenu scope={scope} onChange={setScope} list={shown} capped={capped} />}
-                />
-              </div>
-              <div className="space-y-3 pt-4">
-                {chart && <Timeline list={shown} now={now} onOpen={actions.onDetails} />}
-                {history && (timeline || scope !== 'all') && (
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-[14px] font-semibold text-fg">{failedOnly ? 'Failed' : 'Finished'}</h2>
-                    <Button size="sm" variant="ghost" icon={<Trash2 size={13} />} onClick={() => void clearHistory()} className="text-fg-3">Clear history</Button>
-                  </div>
+              <>
+                {chart ? <Timeline list={{ ...scoped, ended: shown.ended }} now={now} onOpen={actions.onDetails} /> : (
+                  <>
+                    <JobSection label="Running" count={scoped.running.length}><Rows>{scoped.running.map(row)}</Rows></JobSection>
+                    <JobSection label="Queued" count={scoped.queued.length}><Rows>{scoped.queued.map(row)}</Rows></JobSection>
+                  </>
                 )}
-                <div key={JSON.stringify([query, project, tag, untagged, scope, view])} className="space-y-3">
-                  {groups.map((group) => <ProjectGroup key={group.project?.id ?? NO_PROJECT} group={group} now={now} row={row} />)}
-                </div>
-                {history && expanded && capped && <p className="text-[12px] text-fg-3">History shows the 500 most recent finished jobs.</p>}
-                {waitingForHistory && (
-                  <div role="status" className="flex items-center gap-2 text-[13px] text-fg-3"><Throbber size={16} /> <span>Loading finished jobs…</span></div>
-                )}
-                {!groups.length && !chart && !waitingForHistory && (
-                  <Empty icon={<Hourglass size={20} />} title={narrowed || scope === 'running' || scope === 'queued' || scope === 'servers' ? 'No jobs match.' : failedOnly ? 'No failed jobs.' : scope === 'finished' ? 'No finished jobs.' : 'No active jobs.'}>
-                    {narrowed ? (
-                      <>
-                        {showHistory && expanded && capped && <p>History shows the 500 most recent finished jobs.</p>}
-                        <Button size="sm" variant="secondary" onClick={clearFilters}>Clear filters</Button>
-                      </>
-                    ) : !showHistory && scope === 'active' ? <p>Background work from your sessions appears here as it starts.</p> : null}
-                  </Empty>
-                )}
-              </div>
-            </>
-          )}
+                <JobSection label="Servers" count={scoped.servers.length}><Rows>{scoped.servers.map(row)}</Rows></JobSection>
+                <JobSection label={failedOnly ? 'Failed' : 'Finished'} count={scoped.ended.length} actions={clear}>
+                  <History jobs={scoped.ended} now={now} row={row} />
+                </JobSection>
+              </>
+            )}
+            {history && expanded && capped && <p className="text-[12px] text-fg-3">History shows the 500 most recent finished jobs.</p>}
+            {waitingForHistory && <div role="status" className="flex items-center gap-2 text-[13px] text-fg-3"><Throbber size={16} /> <span>Loading finished jobs…</span></div>}
+            {!jobCounts(scoped).all && !waitingForHistory && (
+              <Empty icon={<Hourglass size={20} />} title={narrowed || scope === 'running' || scope === 'queued' || scope === 'servers' ? 'No jobs match.' : failedOnly ? 'No failed jobs.' : scope === 'finished' || scope === 'all' ? 'No finished jobs.' : 'No active jobs.'}>
+                {narrowed ? (
+                  <>
+                    {showHistory && expanded && capped && <p>History shows the 500 most recent finished jobs.</p>}
+                    <Button size="sm" variant="secondary" onClick={clearFilters}>Clear filters</Button>
+                  </>
+                ) : scope === 'active' ? <p>Background work from your sessions appears here as it starts.</p> : null}
+              </Empty>
+            )}
+          </div>
         </div>
       </div>
       {overlays}

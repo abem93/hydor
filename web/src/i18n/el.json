@@ -36938,5 +36938,7 @@
   "Custom days": "Επιλεγμένες ημέρες",
   "Waiting for the agent to finish": "Αναμονή μέχρι να τελειώσει ο πράκτορας",
   "Share of total": "Ποσοστό συνόλου",
-  "Your message from another session": "Το μήνυμά σας από άλλη συνεδρία"
+  "Your message from another session": "Το μήνυμά σας από άλλη συνεδρία",
+  "By status": "Ανά κατάσταση",
+  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "Δείτε τις εργασίες παρασκηνίου ανά κατάσταση, ανά έργο ή σε χρονολόγιο. Αναζητήστε τις με βάση την ετικέτα και ελέγξτε την πρόοδο, τους λόγους αναμονής στην ουρά, τις αποτυχίες και την έξοδο σε πραγματικό χρόνο."
 }

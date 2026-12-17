@@ -3,7 +3,7 @@
 // right (below, on a phone) its progress and time left, or when it should start. The whole row opens its panel; ⋯ has
 // what else can be done with it.
 import { useRef, useState, type ReactNode } from 'react';
-import { Activity, Bot, ArrowDownToLine, ArrowUpFromLine, CircleStop, FlaskConical, Hourglass, MoreHorizontal, PanelRight, Server, SquareArrowOutUpRight, SquareTerminal, Tag, X, type LucideIcon } from 'lucide-react';
+import { Activity, Bot, ArrowDownToLine, ArrowUpFromLine, Ban, Check, CircleHelp, CircleStop, Clock3, FlaskConical, Folder, Hourglass, MoreHorizontal, PanelRight, Server, SquareArrowOutUpRight, SquareTerminal, Tag, X, type LucideIcon } from 'lucide-react';
 import type { JobEntry, JobKind } from '@shared/jobs';
 import { agentName } from '../../components/AgentIcon';
 import { Meter } from '../../components/charts';
@@ -15,6 +15,7 @@ import { LOCALE } from '../../i18n/locale';
 import { TagPills } from './TagPill';
 import { projectOf } from './tags';
 import { endedReason, endedWords, kindLabel, percent, progressText, queuePlace, runClock, slurmWords, startsIn, stateWords, timeLeft, tookTime, unreachableWords, waitingWords, type TimeLeft } from './words';
+import './JobListRow.css';
 
 const ICONS: Record<JobKind, LucideIcon> = { command: SquareTerminal, monitor: Activity, subagent: Bot, 'hydor-subagent': Bot, experiment: FlaskConical, job: Hourglass, server: Server, task: SquareTerminal };
 
@@ -371,46 +372,155 @@ export function JobRow({
   );
 }
 
-/** A compact row for the numbered sections on the Jobs page. */
-export function JobListRow({ job, now, waits, actions, projectShown }: {
+const statusIcons = { queued: Clock3, done: Check, failed: X, cancelled: Ban, stopped: CircleStop };
+
+function listIcon(job: JobEntry): LucideIcon {
+  if (job.exitUnknown) return CircleHelp;
+  if (job.state !== 'running') return statusIcons[job.state];
+  // An hourglass for a registered job would look like a wait.
+  return job.kind === 'job' ? Activity : ICONS[job.kind] ?? SquareTerminal;
+}
+
+/** An estimate alone never implies a fraction complete. Keep the job's own count when it has one. */
+function RunningProgress({ job, now }: { job: JobEntry; now: number }) {
+  const pct = percent(job);
+  const detail = progressText(job);
+  const left = timeLeft(job, now);
+  const count = pct != null && !left ? detail : null;
+  return (
+    <>
+      {pct != null ? (
+        <div className="job-list-meter">
+          <div className="min-w-0 flex-1" role="progressbar" aria-label="Progress" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+            <div translate="no" title={detail ?? undefined}>
+              <Meter percent={pct} height={5} color="var(--busy)" />
+            </div>
+          </div>
+          <span aria-hidden>{pct}%</span>
+        </div>
+      ) : detail ? (
+        <span className="max-w-full truncate text-fg-2" translate="no" title={detail}>{detail}</span>
+      ) : (
+        <span className="job-list-state">{stateWords(job)}</span>
+      )}
+      {(job.startedAt != null || left || count) && (
+        <div className="job-list-time">
+          {job.startedAt != null && <span className="shrink-0" title={fullDate(job.startedAt)}>{runClock(now - job.startedAt)}</span>}
+          {job.startedAt != null && (left || count) && <span aria-hidden>·</span>}
+          {left && <Left left={left} />}
+          {count && <span translate="no" title={count} className="truncate">{count}</span>}
+        </div>
+      )}
+    </>
+  );
+}
+
+/** The Jobs list keeps the links under the name and gives the right column to what matters for this state. */
+export function JobListRow({ job, now, waits, actions, projectShown, selected }: {
   job: JobEntry;
   now: number;
   waits: JobEntry[];
   actions: RowActions;
   projectShown?: boolean;
+  selected?: boolean;
 }) {
   const kind = useKindLabel(job);
   const state = toneState(job);
-  const tone = state === 'running' ? 'text-busy' : state === 'done' ? 'text-ok' : state === 'failed' ? 'text-err' : 'text-fg-2';
+  const Status = listIcon(job);
   const project = projectShown ? null : projectOf(job);
   const session = job.session;
+  const command = !session?.title && job.command?.trim() !== job.name.trim() ? job.command : null;
   const away = unreachableWords(job);
   const reason = endedReason(job) ?? (job.state === 'failed' ? job.lastLine : null);
+  const starts = startsIn(job, now);
+  const place = queuePlace(job);
+  const waiting = waitingWords(job, waits.length);
+  const statusId = `job-list-status-${job.id}`;
   return (
-    <div id={`job-${job.id}`} data-job={job.id} className="relative grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-2.5 rounded-[inherit] px-3 py-2.5 transition-colors hover:bg-bg-2/60 md:grid-cols-[auto_minmax(0,1fr)_auto_auto] md:items-center">
-      <span className="col-start-1 row-start-1 mt-0.5 self-start text-fg-2" title={kind}><JobIcon kind={job.kind} /></span>
-      <div className="col-start-2 row-start-1 min-w-0">
-        <button type="button" translate="no" onClick={() => actions.onDetails(job)} className="block max-w-full rounded text-left text-[14px] leading-5 font-semibold after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:ring-2 focus-visible:after:ring-accent break-words [overflow-wrap:anywhere] text-fg hover:underline focus-visible:ring-2 focus-visible:ring-accent">
-          {job.name}
-        </button>
-        <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-[18px] text-fg-3">
-          <span className={cx('inline-flex items-center gap-1 rounded-full bg-bg-2 px-2 font-medium', tone)}><JobDot state={state} className="!h-1.5 !w-1.5" />{stateWords(job)}</span>
-          {job.state === 'running' && job.startedAt && <span className="tnum">{runClock(now - job.startedAt)}</span>}
-          {job.state === 'queued' && standing(job, now, waits, actions.onShow).filter(Boolean).map((item, i) => <span key={i} className="relative min-w-0">{item}</span>)}
-          {isEnded(job) && job.endedAt && <span title={fullDate(job.endedAt)}>{ago(job.endedAt, now)}</span>}
-          {project && <button type="button" translate="no" onClick={() => openProject(project.id)} className={cx(linkCls, 'relative max-w-full')}>{project.name}</button>}
-        </div>
-        {reason && <div translate="no" className="mt-0.5 line-clamp-2 text-[12px] leading-[18px] break-words text-fg-2">{reason}</div>}
-        {session?.title && (
-          <button type="button" translate="no" onClick={() => openSession(session.key)} className="relative mt-0.5 line-clamp-2 max-w-full rounded text-left text-[12px] leading-[18px] break-words text-fg-3 hover:text-fg hover:underline">
-            {session.title}
+    <div
+      id={`job-${job.id}`}
+      data-job={job.id}
+      data-state={state}
+      data-selected={selected}
+      className="job-list-row"
+      onClick={(e) => {
+        // Leave the native controls, text selection and clicks in the menu portal alone.
+        const target = e.target as Element;
+        if (!e.currentTarget.contains(target) || target.closest('button') || window.getSelection()?.toString()) return;
+        actions.onDetails(job);
+      }}
+    >
+      <div className="job-list-grid">
+        <span className="job-list-tile" title={kind}>
+          <Status size={18} aria-hidden />
+          <span className="sr-only" id={statusId}><span>{kind}</span> · <span>{stateWords(job)}</span></span>
+        </span>
+        <div className="min-w-0">
+          <button
+            type="button"
+            translate="no"
+            aria-current={selected || undefined}
+            aria-describedby={statusId}
+            title={job.name}
+            onClick={() => actions.onDetails(job)}
+            className="job-list-name"
+          >
+            {job.name}
           </button>
-        )}
-        {!session?.title && job.command && job.command.trim() !== job.name.trim() && <div translate="no" title={job.command} className="mt-0.5 truncate font-mono text-[11.5px] text-fg-3">{job.command}</div>}
-        {away && <div className="mt-1 text-[12px] leading-[18px] break-words text-warn"><span>{away.what}</span> <span>{away.why}</span></div>}
+          <div className="job-list-context">
+            {project && (
+              <button type="button" onClick={() => openProject(project.id)} className="inline-flex items-center gap-1">
+                <Folder size={13} className="shrink-0" aria-hidden />
+                <span className="sr-only">Project </span>
+                <span translate="no" title={project.name} className="truncate">{project.name}</span>
+              </button>
+            )}
+            {project && (session || command) && <span aria-hidden>·</span>}
+            {session && (
+              <button type="button" onClick={() => openSession(session.key)}>
+                <span className={session.title ? 'sr-only' : undefined}>Session </span>
+                <span translate="no" title={session.title}>{session.title}</span>
+              </button>
+            )}
+            {session && command && <span aria-hidden>·</span>}
+            {command && <span translate="no" title={command} className="truncate font-mono text-[11.5px]">{command}</span>}
+            {!project && !session && !command && <span className="truncate">{kind}</span>}
+          </div>
+        </div>
+        <div className="job-list-info tnum">
+          {job.state === 'running' ? (
+            <RunningProgress job={job} now={now} />
+          ) : job.state === 'queued' ? (
+            <>
+              {waits.length > 0 && (
+                <div className="job-list-waits">
+                  <span>Waits for</span>
+                  <div className="flex min-w-0 flex-wrap gap-x-1">
+                    <JobLinks jobs={waits} onShow={actions.onShow} />
+                  </div>
+                </div>
+              )}
+              {place && <span className="job-list-reason text-fg-2" title={place}>{place}</span>}
+              {waiting && <span className="job-list-reason text-fg-2" title={waiting}>{waiting}</span>}
+              {starts && job.startsAt != null && <span title={fullDate(job.startsAt)}>{starts}</span>}
+            </>
+          ) : (
+            <>
+              <div className="job-list-time">
+                <span className="job-list-state">{stateWords(job)}</span>
+                {job.endedAt != null && <span title={fullDate(job.endedAt)}>{ago(job.endedAt, now)}</span>}
+              </div>
+              {reason && <span translate="no" className="job-list-reason" title={reason}>{reason}</span>}
+            </>
+          )}
+          {away && (
+            <div className="job-list-reason text-warn">
+              <span>{away.what}</span> <span translate="no" title={away.why}>{away.why}</span>
+            </div>
+          )}
+        </div>
+        <div className="job-list-menu"><RowMenu job={job} actions={actions} /></div>
       </div>
-      <Ahead job={job} now={now} layout="col-start-2 row-start-2 mt-1.5 max-w-80 md:col-start-3 md:row-start-1 md:mt-0 md:w-40 md:text-right" />
-      <div className="relative col-start-3 row-start-1 md:col-start-4"><RowMenu job={job} actions={actions} /></div>
     </div>
   );
 }

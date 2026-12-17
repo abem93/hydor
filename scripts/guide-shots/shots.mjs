@@ -601,7 +601,7 @@ export const SHOTS = [
     },
   },
   {
-    // Jobs: search, filters and active jobs grouped by project. The demo runs nothing, so the page is answered with made-up jobs
+    // Jobs: search, filters and active jobs grouped by status. The demo runs nothing, so the page is answered with made-up jobs
     // (`jobs`: demo.mjs, run.mjs).
     id: 'jobs',
     jobs: true,

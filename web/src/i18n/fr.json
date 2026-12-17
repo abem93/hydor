@@ -35111,5 +35111,7 @@
   "Custom days": "Jours personnalisés",
   "Waiting for the agent to finish": "En attente de la fin du travail de l’agent",
   "Share of total": "Part du total",
-  "Your message from another session": "Votre message d’une autre session"
+  "Your message from another session": "Votre message d’une autre session",
+  "By status": "Par statut",
+  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "Affichez les tâches en arrière-plan par statut, par projet ou sur une chronologie. Recherchez-les par étiquette et consultez leur progression, les motifs de mise en attente, les échecs et la sortie en temps réel."
 }

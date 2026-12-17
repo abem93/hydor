@@ -32,6 +32,8 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton }) => {
       height: 1000,
       async take(p, ctx) {
         await open(p, ctx);
+        await p.click('[data-job-scope="queued"]', { wait: 600 });
+        await p.park();
         return p.shot(ctx.file, { clip: await around(p, [row('Evaluate on TREC DL 2023'), row('Sweep: batch sizes')], 0) });
       },
     },
@@ -42,8 +44,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton }) => {
       height: 1400,
       async take(p, ctx) {
         await open(p, ctx, '/jobs');
-        await p.click(`js:[...document.querySelectorAll('button[aria-haspopup]')].find((b) => b.textContent.includes('Job status'))`, { wait: 600 });
-        await p.click(`js:[...document.querySelectorAll('[role="menuitem"], [role="menuitemradio"], [role="option"], button')].filter((e) => e.textContent.trim().startsWith('Finished')).pop()`, { wait: 1200 });
+        await p.click('[data-job-scope="finished"]', { wait: 1200 });
         await p.park();
         await sleep(400);
         const last = `js:[...document.querySelectorAll('main section')].at(-1)`;
@@ -89,10 +90,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton }) => {
         await p.park();
         await sleep(500);
         await hideHome(p);
-        const box = await p.box(dialog);
-        // The output box fills the panel: keep down to its last line of text.
-        const end = await p.eval(`(() => { const r = document.createRange(); r.selectNodeContents([...document.querySelectorAll('[role="dialog"] .term-out')].pop()); return r.getBoundingClientRect().bottom; })()`);
-        return p.shot(ctx.file, { clip: { x: box.x, y: box.y, width: box.width, height: Math.ceil(end + 16 - box.y) } });
+        return p.shot(ctx.file, { clip: await p.box('[data-job-inspector]') });
       },
     },
   ];

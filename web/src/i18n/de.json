@@ -35732,5 +35732,7 @@
   "Custom days": "Eigene Tage",
   "Waiting for the agent to finish": "Wartet, bis der Agent fertig ist",
   "Share of total": "Anteil am Gesamtwert",
-  "Your message from another session": "Deine Nachricht aus einer anderen Sitzung"
+  "Your message from another session": "Deine Nachricht aus einer anderen Sitzung",
+  "By status": "Nach Status",
+  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "Sieh dir Hintergrundaufgaben nach Status, nach Projekt oder auf einer Zeitleiste an. Suche nach Tags und prüfe den Fortschritt, die Gründe für Wartezeiten, Fehler und die laufende Ausgabe."
 }

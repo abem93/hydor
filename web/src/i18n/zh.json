@@ -36936,5 +36936,7 @@
   "Custom days": "自定义日期",
   "Waiting for the agent to finish": "正在等待智能体完成任务",
   "Share of total": "占比",
-  "Your message from another session": "你从另一个会话发来的消息"
+  "Your message from another session": "你从另一个会话发来的消息",
+  "By status": "按状态",
+  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "按状态或项目查看后台任务，也可以在时间线上查看。按标签搜索，查看进度、排队原因、失败信息和实时输出。"
 }
