@@ -46,7 +46,7 @@ Each limit caps usage over a period of time. A bar shows how much you’ve used,
 The limits vary by agent.
 
 - **Claude Code**: **Current session (5 h)**, **Weekly · all models**, and weekly limits for one model, such as **Weekly · Sonnet only**.
-- **Codex**: **5-hour window**, **Weekly**, or windows of other lengths. When Codex reports several limits, each bar is labelled with the limit’s name.
+- **Codex**: **5-hour window**, **Weekly**, or windows of other lengths. When Codex reports several limits, each bar is labelled with the limit’s name. After a plan change, choose **Refresh** to see the plan name Codex reports with your limits.
 - **Grok Build**: how much of the plan's usage the period has used, **Weekly** as a rule (or **Monthly** or **Daily**, as your plan's period is), with when it resets.
   - The numbers are Grok's own. The card also names the plan (SuperGrok Heavy, say).
   - Grok Build's own account has its card, and each Grok account you added has one.
@@ -376,6 +376,7 @@ You can clear the time selection without deleting any data. There is no button t
 ## Ask an agent
 
 - "How do I find my work Codex account and see how many tokens I used each day?"
+- "I changed my Codex plan. How do I refresh it in Hydor?"
 - "How much of my Grok plan is left this week?"
 - "How much of my Antigravity CLI plan is left, and when does it reset?"
 - "Turn on resuming sessions after usage limits."

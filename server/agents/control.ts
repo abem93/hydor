@@ -230,6 +230,15 @@ export class CodexControl extends EventEmitter {
     }
   }
 
+  // Codex's saved sign-in can lag a subscription change. Reuse the plan from limits
+  // only while the email and the plan on that sign-in still match the last reading.
+  private lastSignInPlan?: string;
+  private accountPlan(a: Json): string | undefined {
+    const last = this.lastUsage;
+    if (a.email && last?.ok && last.account?.email === a.email && this.lastSignInPlan === a.planType && last.account?.plan) return last.account.plan;
+    return a.planType ?? a.type;
+  }
+
   async account(): Promise<AccountStatus> {
     try {
       const r = await this.call('account/read', {});
@@ -237,7 +246,7 @@ export class CodexControl extends EventEmitter {
       this.emit('signin', !codexSignedOut(r), a?.email ?? undefined);
       // A model provider of its own that asks for no OpenAI sign-in (config.toml) works with none.
       if (!a) return { agent: 'codex', loggedIn: false, detail: r?.requiresOpenaiAuth ? 'Not signed in' : undefined, ...(r?.requiresOpenaiAuth === false ? { noSignInNeeded: true } : {}) };
-      return { agent: 'codex', loggedIn: true, email: a.email ?? undefined, plan: a.planType ?? a.type, method: a.type === 'chatgpt' ? 'ChatGPT' : a.type };
+      return { agent: 'codex', loggedIn: true, email: a.email ?? undefined, plan: this.accountPlan(a), method: a.type === 'chatgpt' ? 'ChatGPT' : a.type };
     } catch (e) {
       return { agent: 'codex', loggedIn: false, error: (e as Error).message };
     }
@@ -259,9 +268,10 @@ export class CodexControl extends EventEmitter {
         agent: 'codex',
         ok: true,
         fetchedAt,
-        account: acct?.account ? { email: acct.account.email ?? undefined, plan: acct.account.planType ?? acct.account.type } : undefined,
+        account: acct?.account ? { email: acct.account.email ?? undefined, plan: this.accountPlan(acct.account) } : undefined,
         windows: [],
       };
+      this.lastSignInPlan = acct?.account?.planType;
       applyCodexLimits(u, limits);
       // The limits did not come this time (a moment's network trouble, say): the same account's last ones stand, resets
       // and all, rather than none ("No usage limits reported").
@@ -371,6 +381,11 @@ export function applyCodexLimits(u: AgentUsage, limits: Json | null) {
   if (!limits) return;
   const snaps: Json[] = limits.rateLimitsByLimitId ? Object.values(limits.rateLimitsByLimitId) : limits.rateLimits ? [limits.rateLimits] : [];
   const windows: UsageWindow[] = [];
+  // The primary snapshot may carry the plan even when windows are grouped by limit ID.
+  const plan = [limits.rateLimits, limits.rateLimitsByLimitId?.codex, ...snaps]
+    .map((s) => s?.planType)
+    .find((p) => typeof p === 'string' && p && p !== 'unknown');
+  if (plan && u.account) u.account = { ...u.account, plan };
   const multi = snaps.length > 1;
   for (const s of snaps) {
     const prefix = multi ? `${s.limitName ?? s.limitId ?? 'Codex'} · ` : '';
@@ -389,7 +404,6 @@ export function applyCodexLimits(u: AgentUsage, limits: Json | null) {
       });
     }
     if (s.credits && !u.credits) u.credits = { balance: s.credits.balance ?? undefined, unlimited: !!s.credits.unlimited, hasCredits: !!s.credits.hasCredits };
-    if (s.planType && u.account && !u.account.plan) u.account.plan = s.planType;
   }
   u.windows = windows;
   // The backend says when usage is used up; percentages alone can lag.

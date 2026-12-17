@@ -46,7 +46,7 @@ Cada limite define um teto de uso para um período. Uma barra mostra o consumo, 
 Os limites variam conforme o agente.
 
 - **Claude Code**: **Sessão atual (5 h)**, **Semanal · todos os modelos** e limites semanais de um só modelo, como **Semanal · somente Sonnet**.
-- **Codex**: **Janela de 5 horas**, **Semanal**, ou janelas de outras durações. Quando o Codex informa vários limites, cada barra traz o nome do limite correspondente.
+- **Codex**: **Janela de 5 horas**, **Semanal**, ou janelas de outras durações. Quando o Codex informa vários limites, cada barra traz o nome do limite correspondente. Depois de mudar de plano, selecione **Atualizar** para ver o nome do plano que o Codex informa junto com seus limites.
 - **Grok Build**: quanto do uso do plano o período já consumiu, em regra **Semanal** (ou **Mensal** ou **Diário**, conforme o período do seu plano), com a data de renovação.
   - Os números são do próprio Grok. O cartão também informa o nome do plano (SuperGrok Heavy, por exemplo).
   - A conta própria do Grok Build tem o seu cartão, e cada conta Grok que você adicionou também tem um.
@@ -376,6 +376,7 @@ Quando você limpa a seleção de uma hora ou de um dia, os dados são mantidos.
 ## Pergunte a um agente
 
 - “Como encontro minha conta de trabalho do Codex e vejo quantos tokens usei por dia?”
+- “Mudei de plano no Codex. Como atualizo essa informação no Hydor?”
 - "Quanto do meu plano do Grok ainda resta esta semana?"
 - "Quanto do meu plano do Antigravity CLI ainda resta, e quando ele é zerado?"
 - "Ative a retomada de sessões após os limites de uso."

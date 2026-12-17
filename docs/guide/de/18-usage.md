@@ -46,7 +46,7 @@ Jedes Limit begrenzt die Nutzung in einem bestimmten Zeitraum. Ein Balken zeigt 
 Die Limits unterscheiden sich je nach Agent.
 
 - **Claude Code**: **Aktuelle Sitzung (5 h)**, **Wöchentlich · alle Modelle** und wöchentliche Limits für ein einzelnes Modell, etwa **Wöchentlich · nur Sonnet**.
-- **Codex**: **5-Stunden-Fenster**, **Wöchentlich** oder Fenster anderer Länge. Wenn Codex mehrere Limits meldet, trägt jeder Balken den Namen des jeweiligen Limits.
+- **Codex**: **5-Stunden-Fenster**, **Wöchentlich** oder Fenster anderer Länge. Wenn Codex mehrere Limits meldet, trägt jeder Balken den Namen des jeweiligen Limits. Nach einem Tarifwechsel wähle **Aktualisieren**, um den Tarifnamen zu sehen, den Codex zusammen mit deinen Limits meldet.
 - **Grok Build**: wie viel von der Nutzung des Tarifs der Zeitraum verbraucht hat, in der Regel **Wöchentlich** (oder **Monatlich** oder **Täglich**, je nach Zeitraum deines Tarifs), mit dem Zeitpunkt des Resets.
   - Die Zahlen stammen von Grok selbst. Die Karte nennt auch den Tarif (zum Beispiel SuperGrok Heavy).
   - Das eigene Konto von Grok Build hat seine Karte, und jedes Grok-Konto, das du hinzugefügt hast, hat eine.
@@ -376,6 +376,7 @@ Wenn du die Zeitauswahl aufhebst, bleiben alle Daten erhalten. Es gibt keine Sch
 ## Einen Agenten fragen
 
 - „Wie finde ich mein berufliches Codex-Konto und sehe, wie viele Token ich pro Tag verbraucht habe?“
+- „Ich habe meinen Codex-Tarif gewechselt. Wie aktualisiere ich ihn in Hydor?“
 - „Wie viel von meinem Grok-Tarif ist diese Woche noch übrig?“
 - „Wie viel von meinem Antigravity-CLI-Tarif ist noch übrig, und wann wird er zurückgesetzt?“
 - „Schalte das Fortsetzen von Sitzungen nach Nutzungslimits ein.“

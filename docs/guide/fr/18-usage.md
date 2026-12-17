@@ -46,7 +46,7 @@ Chaque limite fixe un plafond de consommation sur une période donnée. La barre
 Les limites varient selon l’agent.
 
 - **Claude Code** : **Session en cours (5 h)**, **Hebdomadaire · tous les modèles**, et des limites hebdomadaires pour un seul modèle, par exemple **Hebdomadaire · Sonnet uniquement**.
-- **Codex** : **Fenêtre de 5 heures**, **Hebdomadaire**, ou des fenêtres d’autres durées. Si Codex indique plusieurs limites, chaque barre porte le nom de la limite correspondante.
+- **Codex** : **Fenêtre de 5 heures**, **Hebdomadaire**, ou des fenêtres d’autres durées. Si Codex indique plusieurs limites, chaque barre porte le nom de la limite correspondante. Après un changement d’offre, choisissez **Actualiser** pour voir le nom de l’offre que Codex indique avec vos limites.
 - **Grok Build** : la part de l’utilisation de l’offre que la période a consommée, **Hebdomadaire** en règle générale (ou **Mensuel** ou **Quotidien**, selon la période de votre offre), avec le moment de la réinitialisation.
   - Les chiffres sont ceux de Grok. La carte indique aussi le nom de l’offre (SuperGrok Heavy, par exemple).
   - Le compte propre de Grok Build a sa carte, et chaque compte Grok que vous avez ajouté en a une.
@@ -376,6 +376,7 @@ Les données restent intactes lorsque vous annulez la sélection d’une heure o
 ## Demander à un agent
 
 - « Comment retrouver mon compte Codex professionnel et voir combien de jetons j’ai utilisés chaque jour ? »
+- « J’ai changé d’offre Codex. Comment l’actualiser dans Hydor ? »
 - « Combien reste-t-il de mon forfait Grok cette semaine ? »
 - « Combien reste-t-il de mon forfait Antigravity CLI, et quand se réinitialise-t-il ? »
 - « Active la reprise des sessions après les limites d’utilisation. »

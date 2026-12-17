@@ -573,6 +573,37 @@ try {
   }
 }
 
+// Codex can report a plan change in limits before its saved sign-in catches up.
+{
+  const codex = new CodexControl();
+  const account = { email: 'me@example.com', planType: 'prolite', type: 'chatgpt' };
+  let limits: object | null = { rateLimits: { planType: 'unknown' } };
+  (codex as any).call = async (method: string) => {
+    if (method === 'account/read') return { account };
+    if (method === 'account/rateLimits/read') {
+      if (!limits) throw new Error('network');
+      return limits;
+    }
+    return null;
+  };
+  assert.equal((await codex.usage()).account?.plan, 'prolite', 'unknown plan falls back to the sign-in');
+  limits = { rateLimits: { planType: 'pro' }, rateLimitsByLimitId: { codex: { limitId: 'codex' } } };
+  const upgraded = await codex.usage();
+  assert.equal(upgraded.account?.plan, 'pro', 'limits override the stale sign-in');
+  assert.equal((await codex.account()).plan, 'pro', 'Settings agrees with Usage');
+  limits = null;
+  assert.equal((await codex.usage()).account?.plan, 'pro', 'a failed read keeps the last plan');
+  account.planType = 'plus';
+  assert.equal((await codex.account()).plan, 'plus', 'a changed sign-in supersedes the cached plan');
+  account.planType = 'prolite';
+  account.email = 'other@example.com';
+  assert.equal((await codex.usage()).account?.plan, 'prolite', 'another account uses its own plan');
+
+  const merged = mergeCodexSnapshot(upgraded, { limitId: 'codex', planType: 'plus' });
+  assert.equal(merged?.account?.plan, 'plus', 'a live snapshot can lower the plan too');
+  assert.equal(upgraded.account?.plan, 'pro', 'snapshot merge leaves the previous report intact');
+}
+
 // CodexControl: no account is a signed-out reading, unless its model provider needs no sign-in.
 {
   const answer: { account: { email?: string; planType?: string; type?: string } | null; requiresOpenaiAuth?: boolean } = { account: null, requiresOpenaiAuth: true };
