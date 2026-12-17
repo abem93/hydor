@@ -195,6 +195,8 @@ export function plainUserAgent(ua: string): string {
 }
 
 interface LaunchOpts {
+  /** Personal browsing keeps OS credential protection and requires the Chromium sandbox. */
+  purpose?: 'automation' | 'personal';
   userDataDir: string;
   headless: boolean;
   shell?: boolean;
@@ -225,9 +227,7 @@ function args(o: LaunchOpts, sandbox: boolean): string[] {
     '--disable-dev-shm-usage',
     '--disable-features=Translate,MediaRouter,OptimizationHints,AutofillServerCommunication,InterestFeedContentSuggestions',
     '--metrics-recording-only',
-    '--password-store=basic',
-    '--use-mock-keychain',
-    '--mute-audio',
+    ...(o.purpose === 'personal' ? [] : ['--password-store=basic', '--use-mock-keychain', '--mute-audio']),
     '--force-color-profile=srgb',
     // WebRTC must not reveal or reach the local network either.
     '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
@@ -251,7 +251,10 @@ function args(o: LaunchOpts, sandbox: boolean): string[] {
 
 function start(bin: string, o: LaunchOpts, sandbox: boolean): Promise<Launched> {
   return new Promise((resolve, reject) => {
-    const proc = spawn(bin, args(o, sandbox), { stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env } });
+    const env = o.purpose === 'personal'
+      ? Object.fromEntries(['PATH', 'HOME', 'USER', 'LOGNAME', 'TMPDIR', 'LANG', 'LC_ALL', 'TZ', 'DISPLAY', 'XAUTHORITY', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP'].flatMap((key) => process.env[key] === undefined ? [] : [[key, process.env[key]!]]))
+      : { ...process.env };
+    const proc = spawn(bin, args(o, sandbox), { stdio: ['ignore', 'ignore', 'pipe'], env });
     let err = '';
     let done = false;
     const finish = (e: Error | null, url?: string) => {
@@ -281,6 +284,7 @@ export async function launchChrome(c: ChromeInfo, o: Omit<LaunchOpts, 'shell'>):
   if (c.source === 'desktop' || c.path === DESKTOP_CHROME) throw new Error('The desktop app’s own browser is started by the desktop app (launchDesktop), not run as a program');
   fs.mkdirSync(o.userDataDir, { recursive: true, mode: 0o700 });
   const opts = { ...o, shell: c.shell };
+  if (o.purpose === 'personal' && (c.shell || noSandbox.has(c.path))) throw new Error('Personal browsing requires a full Chromium with its sandbox');
   if (!noSandbox.has(c.path)) {
     try {
       return await start(c.path, opts, true);
@@ -288,6 +292,7 @@ export async function launchChrome(c: ChromeInfo, o: Omit<LaunchOpts, 'shell'>):
       const why = String((e as { stderr?: string }).stderr ?? '');
       // Ubuntu 23.10+ and containers often refuse the sandbox's user namespaces; so does running as root.
       if (!/sandbox|namespace|--no-sandbox|zygote/i.test(why)) throw new Error(`${(e as Error).message}${why ? `: ${lastLine(why)}` : ''}`);
+      if (o.purpose === 'personal') throw new Error('Personal browsing requires the Chromium sandbox; the browser did not start');
       noSandbox.add(c.path);
       const line = why.split('\n').find((l) => /sandbox/i.test(l)) ?? why;
       console.warn(`[browser] Chrome's sandbox is not available here; running without it (${lastLine(line)})`);
