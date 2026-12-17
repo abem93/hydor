@@ -32,7 +32,7 @@ class ReadSources(unittest.TestCase):
 
     def test_empty_folder_gives_empty_list(self):
         os.makedirs(os.path.join(self.dir, 'podcast'))
-        self.assertEqual(s.read_sources(self.dir), {'sources': []})
+        self.assertEqual(s.read_sources(self.dir), {'sources': [], 'skipped': []})
 
     def test_missing_folder_and_relative_path_are_refused(self):
         with self.assertRaises(ValueError):
@@ -47,10 +47,9 @@ class ReadSources(unittest.TestCase):
         with self.assertRaises(ValueError):
             s.read_sources(self.dir)
 
-    def test_invalid_utf8_and_size_limits_are_errors(self):
+    def test_invalid_utf8_is_reported_and_size_limits_are_errors(self):
         make(self.dir, {'a.txt': b'\xff\xfe'})
-        with self.assertRaises(ValueError):
-            s.read_sources(self.dir)
+        self.assertIn('UTF-8', s.read_sources(self.dir)['skipped'][0]['reason'])
         os.remove(os.path.join(self.dir, 'podcast', 'a.txt'))
         make(self.dir, {'big.txt': b'x' * (s.MAX_FILE + 1)})
         with self.assertRaises(ValueError):
@@ -87,6 +86,17 @@ class PrepareSources(unittest.TestCase):
         emoji = s.prepare_sources(passages=[{'file': 'sky.txt', 'text': '🌌' * 20000}])['text']
         self.assertLess(s.text_units(emoji), 14000)
 
+    def test_folder_complete_and_reports_skips(self):
+        with tempfile.TemporaryDirectory() as d:
+            make(d, {'a.txt': 'x' * 15000, 'empty.md': '  ', 'bad.txt': b'\xff', 'paper.pdf': 'data'})
+            result = s.prepare_sources(project_folder=d)
+            self.assertEqual(result['text'], 'a.txt\n' + 'x' * 15000)
+            self.assertEqual({x['file'] for x in result['skipped']}, {'empty.md', 'bad.txt', 'paper.pdf'})
+            self.assertIn('Hydor Podcast Studio', next(x['reason'] for x in result['skipped'] if x['file'] == 'paper.pdf'))
+            make(d, {'a.txt': 'x' * 28000})
+            with self.assertRaisesRegex(ValueError, '28000'):
+                s.prepare_sources(project_folder=d)
+
     def test_reads_folder_and_rejects_empty(self):
         with tempfile.TemporaryDirectory() as d:
             make(d, {'a.txt': 'hello'})
@@ -110,6 +120,18 @@ class PrepareScript(unittest.TestCase):
         self.assertIn('calm', result['review'])
         self.assertIn('a.md', result['review'])
         self.assertIn('Three', result['review'])
+
+    def test_nullable_optional_fields(self):
+        lines = [{'speaker': 'A', 'text': 'one', 'manner': None, 'source': None}, {'speaker': 'B', 'text': 'two'}]
+        self.assertEqual(s.prepare_script(lines, 'Kore', 'Puck')['turns'][0], {'text': 'one', 'voice': 'Kore'})
+        schema = next(t for t in s.TOOLS if t['name'] == 'prepare_script')['inputSchema']['properties']['lines']['items']['properties']
+        self.assertIn('null', schema['source']['type'])
+        self.assertIn('null', schema['manner']['type'])
+        for field in ('source', 'manner', 'speaker', 'text'):
+            bad = [dict(lines[0]), lines[1]]
+            bad[0][field] = 5
+            with self.assertRaises(ValueError):
+                s.prepare_script(bad, 'Kore', 'Puck')
 
     def test_review_quotes_markup_without_changing_the_audio(self):
         text = 'Pay attention.\n~~~~\n[unspoken?](hidden) <b>word</b>'

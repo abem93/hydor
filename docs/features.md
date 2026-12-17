@@ -1964,8 +1964,8 @@ Small tools for one job that find things out and show them clearly: ready-made, 
 
 ![The Apps page: the column of places on the left, the find box and your own apps on the right](guide/images/apps-places.webp)
 
-- **Podcast Studio** turns excerpts from the project's `podcast/` folder or its own indexed knowledge into a two-speaker script. It needs the included Podcast Studio plugin.
-  - A topic searches the selected project's documents. Without one, Hydor samples passages across those documents. Shared and member projects' bases stay out. Empty sources stop the run.
+- **Podcast Studio** uses Hydor to extract text from `.txt`, `.md`, `.html`, PDF, Office and OpenDocument files in the selected project's `podcast/` folder and draft a two-speaker script. It needs the included Podcast Studio plugin.
+  - It sends the extracted text from every usable file. If instructions plus source text exceed 28,000 characters, it stops before drafting. It reports included files and skipped files with reasons in **Sources used** and the pre-audio review. If no files are usable, it stops. Indexed knowledge searches the selected project's own documents or samples passages across them when the topic is blank. Shared and member projects stay out.
   - Review the complete script before making an MP3, or choose automatic approval. Gemini TTS receives the reviewed words, voices and delivery instructions through OpenRouter, which may charge for the audio. You can also keep just the script.
 
 - **Running an app and what it thinks with.** They run from the Apps page, the API, MCP, a public page, or once for each row of a CSV.

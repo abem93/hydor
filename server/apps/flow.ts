@@ -25,6 +25,7 @@ import type { AskStep, CodeStep, DataStep, Flow, RepeatStep, Scope, Step, ValueS
 import { allSteps, asText, cleanFlow, evalRule, FN_STEP_TOOL, fillRefs, FLOW_LIMITS, lookup, momentOf, order, pluginStepTool, refAlone, refsIn, STEP_TOOLS, titleOf, usedFrom, valueOf } from '../../shared/app-manifest.ts';
 import { CONSOLE_ID } from '../agents/acp.ts';
 import { isTier } from '../../shared/tiers.ts';
+import { readSourceFolder } from '../documents/folder.ts';
 import { extractText } from '../documents/extract.ts';
 import { runTools } from '../features/registry.ts';
 import { runFunctions } from './appfns.ts';
@@ -344,10 +345,15 @@ function capFor(x: Exec, own?: number): number | undefined {
 
 /** Instructions with their values; for an agent with files, long values go in files of the run's folder when the whole would be too long. */
 function agentPrompt(x: Exec, instructions: string, scope: Scope, at: string, noTools: boolean): string {
-  const whole = fillRefs(instructions, scope);
-  if (whole.length <= 28_000) return whole;
-  if (noTools) throw new Error('The instructions and sources exceed 28,000 characters. Shorten the input for this step, which cannot read files.');
-  if (x.pub) return fillRefs(instructions, scope, { max: 4000 }).slice(0, 29_000);
+  // A tool-free writer cannot retrieve anything omitted by the usual 20,000-character preview.
+  const whole = fillRefs(instructions, scope, noTools ? { max: 28_001, preserveWhitespace: true } : {});
+  if (noTools) {
+    const prompt = withLanguage(x, whole);
+    if (prompt.length > 28_000) throw new Error('The instructions and sources exceed 28,000 characters. Shorten the input or remove files and try again. This step has not called the model.');
+    return prompt;
+  }
+  if (whole.length <= 28_000) return withLanguage(x, whole);
+  if (x.pub) return withLanguage(x, fillRefs(instructions, scope, { max: 4000 }).slice(0, 29_000));
   // Beside the app's folders, not in the project's, when the run works in one.
   const dir = x.run.project ? path.join(WORK_DIR, x.slug, `run-${x.run.id}`, 'values') : path.join(x.folder, 'values');
   fs.mkdirSync(dir, { recursive: true });
@@ -365,7 +371,7 @@ function agentPrompt(x: Exec, instructions: string, scope: Scope, at: string, no
   const inputs = Object.fromEntries(Object.entries(scope.inputs).map(([k, v]) => [k, out(v)]));
   for (const [id, vals] of Object.entries(steps)) if (vals) steps[id] = Object.fromEntries(Object.entries(vals).map(([k, v]) => [k, out(v)]));
   for (const [k, v] of Object.entries(vars)) vars[k] = out(v);
-  return fillRefs(instructions, { inputs, steps, vars }).slice(0, 29_500);
+  return withLanguage(x, fillRefs(instructions, { inputs, steps, vars }).slice(0, 29_500));
 }
 
 /** Follows a run of a step until it ends: the flow waits as it does, and stopping the flow stops it. */
@@ -660,7 +666,7 @@ async function agentStep(x: Exec, s: Extract<Step, { do: 'agent' }>, scope: Scop
       effort: s.effort ?? (other || s.tier ? undefined : recipe.effort),
       mode: s.mode ?? recipe.mode,
       cwd: x.pub ? undefined : x.folder,
-      prompt: withLanguage(x, agentPrompt(x, s.instructions, scope, at, (s.tools ?? recipe.tools)?.length === 0)),
+      prompt: agentPrompt(x, s.instructions, scope, at, (s.tools ?? recipe.tools)?.length === 0),
       fields: [],
       answer: s.outputs ?? [],
       tools: s.tools !== undefined ? s.tools : recipe.tools,
@@ -947,6 +953,22 @@ async function toolStep(x: Exec, s: Extract<Step, { do: 'tool' }>, scope: Scope,
   else tool = runTools(ctx).find((t) => t.name === toolName);
   if (!tool) throw new Error(`The tool ${s.tool} is not here: is its part of Hydor turned on?`);
   const args = valueOf(s.with ?? {}, scope) as Record<string, unknown>;
+  // A folder read is only available to a local step, within its selected project. Keep
+  // the report separate from the text sent to the writer, including on a failed read.
+  if (s.tool === 'read_document' && args.folder === true) {
+    const name = args.path;
+    const t = isLang(x.run.lang) ? wordsForLang(x.run.lang) : (s: string) => s;
+    if (x.pub || !x.run.project || typeof name !== 'string' || !name || /[\\/:]/.test(name) || name === '.' || name === '..')
+      throw new Error(t('Choose a project and the name of a folder directly inside it.'));
+    const { text, report, error } = await readSourceFolder(path.join(x.run.project.folder, name), t);
+    // The approval question renders Markdown. Bracket escapes are math delimiters there.
+    const review = report.replace(/[\\`*_{}\[\]<>~|$&!#+=]/g, (c) => `&#${c.charCodeAt(0)};`);
+    if (error || review.length > 19_000) {
+      record(x, at, s, { outputs: { text: report, data: { sourceReview: '' } } });
+      throw new Error(error || t('The file list is too long to review. Use fewer files or shorter filenames.'));
+    }
+    return { text: report, data: { text, sourceReview: review } };
+  }
   // A step's search is an exact call: its words are searched as written. A search otherwise has filters read out of its
   // words, and a month and a year that are part of what a step looks for ("events in Lisbon December 2026") became a
   // filter on when the pages were published: none were, yet. A step that wants a filter sets it (from, to, sites…).
@@ -1309,6 +1331,8 @@ export function stepsOf(runId: string, o: { values?: boolean } = {}): RunStepVie
       if (st.endedAt) view.endedAt = st.endedAt;
     }
     if (o.values && st.outputs) {
+      const data = st.outputs.data as { sourceReview?: unknown } | undefined;
+      if (st.kind === 'tool' && typeof data?.sourceReview === 'string' && typeof st.outputs.text === 'string') view.sourceReport = st.outputs.text;
       // A step still asking shows its question; its form is on the run's card.
       const outs = st.kind === 'ask' && st.status === 'waiting' ? { question: st.outputs.question } : st.outputs;
       const s = JSON.stringify(outs);

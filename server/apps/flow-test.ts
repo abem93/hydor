@@ -24,6 +24,8 @@ import { kvSet, openDb } from '../db.ts';
 import { setTiers, tierPick } from '../assistants/tiers.ts';
 import { addNote, notesOf } from '../notes.ts';
 import { setSessionExtra } from '../sessionExtra.ts';
+import { createSpace } from '../spaces/index.ts';
+import { documents } from '../documents/index.ts';
 import { Scheduler } from '../scheduler.ts';
 import type { SessionManager } from '../sessions.ts';
 import { registerFeatures } from '../features/registry.ts';
@@ -169,7 +171,7 @@ http.setErrorHandler((err: Error, _req, reply) => {
 const scheduler = new Scheduler(db, sessions as unknown as SessionManager);
 const deps = { app: http, db, sessions: sessions as any, scheduler, models: null as any, broadcast: () => {}, toSubscribers: () => {}, publicBase: () => 'http://test.local' } as Deps;
 apps.routes!(deps);
-registerFeatures([fakeTools, automations], deps);
+registerFeatures([fakeTools, automations, documents], deps);
 startRuns(deps);
 await http.ready();
 setHelperModel(db, 'fake');
@@ -349,6 +351,39 @@ test('values: text, tables and lists; one value alone keeps its kind; sections; 
 });
 
 // ---- running ------------------------------------------------------------------------------------------------
+
+test('folder sources reach a tool-free writer whole or stop before a session starts', async () => {
+  const project = createSpace(db, { name: 'Podcast', folder: tmp });
+  const folder = path.join(tmp, 'podcast');
+  fs.mkdirSync(folder);
+  fs.writeFileSync(path.join(folder, 'ignored.bin'), 'not for the writer');
+  const podcast = templateById('podcast-studio')!;
+  const files = podcast.flow!.steps.find((s) => s.id === 'files')!;
+  const a = app({
+    fields: podcast.fields.filter((f) => ['project', 'source'].includes(f.id)),
+    flow: { steps: [files, { id: 'write', do: 'agent', instructions: 'Write from {{files.data.text}}', tools: [] }] },
+  });
+  const run = (size: number) => {
+    fs.writeFileSync(path.join(folder, 'notes.md'), 'a'.repeat(size) + ' END_MARKER\n\n\n{{today}}');
+    return startRun({ app: a.id, slug: a.slug, recipe: a, source: 'web', inputs: { project: project.id, source: 'Files in the podcast folder' } });
+  };
+  const fits = run(21_000);
+  const child = await agentAnswers(fits.id, 'write', null);
+  const prompt = sessions.made.find((m) => m.key === child.key)!.o.prompt;
+  assert.match(prompt, /a{21000} END_MARKER\n\n\n\{\{today\}\}/);
+  assert.doesNotMatch(prompt, /ignored.bin/);
+  assert.equal((await ended(fits.id)).status, 'done');
+  const before = sessions.made.length;
+  for (const size of [27_980, 56_822]) {
+    const stopped = await ended(run(size).id);
+    assert.equal(stopped.status, 'failed');
+    assert.match(stopped.error!, /28,000/);
+    const report = flowSteps(stopped.id, { values: true })[0].sourceReport!;
+    assert.match(report, /Included.*notes.md/);
+    assert.match(report, /Skipped.*ignored.bin/);
+    assert.equal(sessions.made.length, before);
+  }
+});
 
 test('a flow from the API: a model step, then an agent step that uses its values; each step shown, the answer by name', async () => {
   model.answer = (system) => (system.includes('angle') ? JSON.stringify({ angle: 'Throughput on one GPU', questions: ['How fast?', 'How cheap?'] }) : '{}');

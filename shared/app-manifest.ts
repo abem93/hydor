@@ -1332,7 +1332,7 @@ export function asText(v: unknown, max: number = FLOW_LIMITS.value): string {
 }
 
 /** Text with the values its {{names}} stand for; sections kept or dropped; names that mean nothing here stay as written. */
-export function fillRefs(tpl: string, s: Scope, o: { max?: number } = {}): string {
+export function fillRefs(tpl: string, s: Scope, o: { max?: number; preserveWhitespace?: boolean } = {}): string {
   let out = String(tpl ?? '');
   const section = new RegExp(`\\{\\{([#^])\\s*(${REF})\\s*\\}\\}((?:(?!\\{\\{[#^]\\s*\\2\\s*\\}\\})[\\s\\S])*?)\\{\\{\\/\\s*\\2\\s*\\}\\}`, 'g');
   for (let i = 0; i < 20; i++) {
@@ -1348,7 +1348,7 @@ export function fillRefs(tpl: string, s: Scope, o: { max?: number } = {}): strin
     const r = lookup(p, s);
     return r.found ? asText(r.value, o.max) : all;
   });
-  return out.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+  return o.preserveWhitespace ? out : out.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 /** The name a text is made of alone ({{find.items}}), or null. */

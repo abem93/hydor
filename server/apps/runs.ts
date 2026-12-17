@@ -553,7 +553,9 @@ async function launch(r: RunRecord, o: Pick<StartInput, 'app' | 'slug' | 'recipe
         docs.push(`<document name="${safeName(f.name)}">\n${text ? text.slice(0, 60_000) : '(This file could not be read as text.)'}\n</document>`);
       } else values[id] = file;
     }
-    let prompt = fillTemplate(recipe.prompt, values, { known: recipe.fields.map((f) => f.id), moment: momentOf(userTimezone(d().db)), vars: taskVars(r, !!o.public) });
+    // A step's instructions have already been filled by the flow. A literal {{today}}
+    // in a document is source text, not a second template to expand after the size check.
+    let prompt = r.source === 'step' ? recipe.prompt : fillTemplate(recipe.prompt, values, { known: recipe.fields.map((f) => f.id), moment: momentOf(userTimezone(d().db)), vars: taskVars(r, !!o.public) });
     // An app that answers in the person's language says so after its task.
     const tongue = recipe.language === 'person' ? languageLine(r.lang) : '';
     if (tongue) prompt = `${prompt}\n\n${tongue}`;
