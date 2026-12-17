@@ -115,6 +115,7 @@ class Sessions extends EventEmitter {
   queued: { key: string; text: string }[] = [];
   /** Makes create() wait, to see calls that overlap. */
   gate: Promise<void> | null = null;
+  afterRegistration?: () => Promise<void>;
   n = 0;
   add(key: string, f: Partial<Fake> & { agent: Agent }) {
     this.all.set(key, { cwd: tmp, title: key, items: [], ...f });
@@ -146,6 +147,8 @@ class Sessions extends EventEmitter {
     const key = `${o.agent}:child${this.created.length}`;
     this.add(key, { agent: o.agent, acpAgent: o.acpAgent, cwd: o.cwd, title: o.title ?? '', model: o.model, mode: o.mode, live: 'working', items: [{ kind: 'user', id: `${key}-u1`, seq: 0, ts: Date.now(), text: o.prompt ?? '' }] });
     if (o.extra) setSessionExtra(db, key, o.extra);
+    o.onRegistered?.(key);
+    await this.afterRegistration?.();
     return key;
   }
   async timeline(key: string) {
@@ -335,6 +338,25 @@ test('at most N working at once (busy children and ones still starting count)', 
   sessions.gate = null;
   await first;
   kvSet(db, 'children.maxRunning', '4');
+});
+
+test('a child visible before create returns occupies just one slot', async () => {
+  const k = 'codex:overlap';
+  sessions.add(k, { agent: 'codex', live: 'working' });
+  const start = () => call(k, 'start_child_session', { brief: 'Check the output.' });
+  kvSet(db, 'children.maxRunning', '2');
+  sessions.afterRegistration = async () => {
+    sessions.afterRegistration = undefined;
+    await start();
+    await assert.rejects(start(), /2 of your Hydor subagents are working already/);
+  };
+  try {
+    await start();
+    assert.equal(childKeys(db, k).length, 2);
+  } finally {
+    sessions.afterRegistration = undefined;
+    kvSet(db, 'children.maxRunning', '4');
+  }
 });
 
 test('a child gets a share of the parent’s cap; none when the cap is spent', async () => {
@@ -1072,13 +1094,41 @@ test('only the reply to the brief is checked: a later turn, answering a message,
 /** Runs `fn` with a plan's model among Custom's (as Settings → Models lists it when Claude Code is signed in), then puts them back. */
 async function withPlanModel(fn: () => Promise<void>) {
   const plan: AgentModel = { id: 'claude/sonnet', label: 'Claude Sonnet 5.5', provider: 'claude', baseUrl: '', model: 'sonnet', tools: 'text' };
-  fs.writeFileSync(AGENT_FILE, JSON.stringify({ models: [...MODELS, plan] }));
+  const astra: AgentModel = { id: 'codex/gpt-6.3-astra', label: 'GPT-6.3 Astra', provider: 'codex', baseUrl: '', model: 'gpt-6.3-astra', tools: 'native' };
+  fs.writeFileSync(AGENT_FILE, JSON.stringify({ models: [...MODELS, plan, astra] }));
   try {
     await fn();
   } finally {
     fs.writeFileSync(AGENT_FILE, JSON.stringify({ models: MODELS }));
   }
 }
+
+test('a Codex plan id or label starts on Codex and an explicit Custom request still needs permission', async () => {
+  await withPlanModel(async () => {
+    const k = 'codex:astra';
+    sessions.add(k, { agent: 'codex', live: 'working', items: [user('Use Astra agents.')] });
+    noteAsked(db, k, 'Use Astra agents.');
+    const schema = tool(k, 'start_child_session').inputSchema as any;
+    assert.match(schema.properties.model.description, /On Codex use gpt-6\.3-astra/);
+    for (const args of [
+      { brief: 'Use Astra agents.', model: 'codex/gpt-6.3-astra' },
+      { brief: 'Use Astra agents.', agent: 'codex', model: 'codex/gpt-6.3-astra' },
+      { brief: 'Use Astra agents.', model: 'GPT-6.3 Astra' },
+    ]) {
+      await call(k, 'start_child_session', args);
+      const o = sessions.created.at(-1)!;
+      assert.equal(o.agent, 'codex');
+      assert.equal(o.model, 'gpt-6.3-astra');
+    }
+    await assert.rejects(call(k, 'start_child_session', { brief: 'Use Astra agents.', agent: 'custom', model: 'codex/gpt-6.3-astra' }), /Custom .*works only when the user asks/);
+    noteAsked(db, k, 'Use the Custom model GPT-6.3 Astra through Custom for this part.');
+    await call(k, 'start_child_session', { brief: 'Use Astra agents.', agent: 'custom', model: 'codex/gpt-6.3-astra' });
+    const o = sessions.created.at(-1)!;
+    assert.equal(o.agent, 'acp');
+    assert.equal(o.acpAgent, 'console');
+    assert.equal(o.model, 'codex/gpt-6.3-astra');
+  });
+});
 
 test('a Claude Code parent’s Standard helper stays Claude Code on Sonnet, though Custom has a plan model of that name; its exact id, or a Custom parent, still gives Custom', async () => {
   await withPlanModel(async () => {
