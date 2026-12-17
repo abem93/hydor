@@ -5,13 +5,16 @@
   </picture>
 </h1>
 
-<h3 align="center">The everything app for AI agents</h3>
+<h3 align="center">The open-source AI workspace</h3>
 
 <p align="center">
-  <b>Give Claude Code, Codex or any model a goal, and come back to finished work.</b><br />
-  Hydor gives them a shared memory, a browser, subagents on cheaper models, and a schedule to run on. They answer with
-  charts, maps and apps, write documents, slides and spreadsheets you can edit in the app, and carry on with your other
-  account when one hits its limit. Your OK is a tap away on your phone.
+  <b>One workspace for you and all your AI agents with unified memory</b>
+</p>
+
+<p align="center">
+  Ask one agent to research a question and another to check the sources. Edit the report in Hydor, then turn it into
+  slides. Your agents share the project’s files and remember your decisions, so you can switch models without
+  explaining the project again.
 </p>
 
 <p align="center">
