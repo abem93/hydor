@@ -130,7 +130,7 @@ Du musst nicht wissen, wo eine Option liegt: Gib in der Suche (Strg+K, auf dem M
 - [**Konten**](/settings?s=accounts&find=Accounts): Die Claude-, ChatGPT-, Grok- und Google-AI-Pläne, die deine Sitzungen nutzen, und weitere Konten, die du hinzufügst.
 - [**Umgebungsvariablen**](/settings?s=accounts&find=Environment%20variables): NAME=Wert-Zeilen, mit denen die Programme eines Kontos starten, zum Beispiel der Proxy, den Codex für den Netzwerkzugriff braucht.
 - [**Bei erreichtem Limit das Konto wechseln**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit): Neue Sitzungen starten auf dem Konto mit der meisten verbleibenden Nutzung. Wenn bei einem Konto die Nutzung aufgebraucht ist oder es abgemeldet wird, läuft die Sitzung auf einem anderen Konto weiter.
-- [**Bei erreichtem Limit API-Guthaben verwenden**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit): Wenn jedes Claude Code-Konto sein Limit erreicht hat, werden die Sitzungen weiterhin über einen Anthropic-API-Key abgerechnet.
+- [**Bei erreichtem Limit API-Guthaben verwenden**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit): Wenn die Konten von Claude Code oder Codex ihr Nutzungslimit erreicht haben, können Sitzungen mit einem gespeicherten API-Key weiterlaufen. Die API-Nutzung wird separat abgerechnet.
 - [**Agentenprogramme**](/settings?s=accounts&find=Agent%20programs): Welche Agentenprogramme, darunter Grok Build, installiert sind, und die anderen installieren.
 - [**Automatisch aktualisieren**](/settings?s=accounts&find=Update%20automatically): Hält Claude Code, Codex und die anderen Agentenprogramme auf der neuesten Version.
 

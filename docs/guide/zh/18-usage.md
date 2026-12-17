@@ -124,9 +124,9 @@ Antigravity CLI 以同样的方式告知它的限额。当它的配额用完时�
 ```mermaid
 flowchart TD
   A[套餐的用量用完] --> B[这一轮停止，并出现通知]
-  B --> C{该智能体的另一个账户还有剩余用量?}
-  C -- 有，且“达到限额时切换账户”已开启 --> D[会话用那个账户继续]
-  C -- 没有 --> E{Claude Code 且“达到限额时使用 API 额度”已开启?}
+  B --> C{已开启账户切换，且另一个符合条件的套餐还有剩余用量？}
+  C -- 有 --> D[会话用那个账户继续]
+  C -- 没有 --> E{已开启 API 额度，且这次 Claude Code 或 Codex 会话有可用的已保存密钥？}
   E -- 是 --> F[会话继续，计入你的 API 密钥]
   E -- 否 --> G{“用量限制解除后继续”已开启，或已按下“重置时继续”?}
   G -- 是 --> H[会话在重置一分钟后继续]
@@ -158,9 +158,9 @@ flowchart TD
 
 ### 改用另一个账户继续
 
-当该智能体（Claude Code、Codex 或 Grok Build）有多个账户时，[**达到限额时切换账户**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit)会立刻用另一个账户继续会话，只有当每个账户都达到限额时才等待（见[智能体、账户和模型](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)）。
+对于 Claude Code、Codex 和 Grok Build，开启[**达到限额时切换账户**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit)后，会先尝试另一个有剩余用量且符合条件的账户（见[智能体、账户和模型](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)）。
 
-对 Claude Code 来说，[**达到限额时使用 API 额度**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit)可以在那时继续，计入你保存的 Anthropic API 密钥，而不是等待（见[当每个账户都达到限额时使用 API 额度](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)）。
+如果没有符合条件的可用账户，或者关闭了账户切换，Claude Code 和 Codex 可以通过[**达到限额时使用 API 额度**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit)继续，使用为同一程序保存的密钥计费（见[当每个账户都达到限额时使用 API 额度](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)）。OpenAI API 的费用与 ChatGPT 订阅和额度分开结算。
 
 ## 使用一次限额重置
 
@@ -381,6 +381,7 @@ flowchart TD
 - “我的 Antigravity CLI 套餐还剩多少，什么时候重置？”
 - “开启在用量限额后恢复会话。”
 - “等 Codex 的限额重置后，继续我的会话‘Refactor auth’。”
+- “Codex 会话改用 OpenAI API 密钥继续后，可以用我的 ChatGPT 额度支付吗？”
 - “过去 24 小时内，哪个程序的 API 估算费用最高？”
 - “过去 7 天里，哪天按 API 价格算的费用最高？列出当天各项目的明细。”
 - “按模型列出过去 30 天的缓存输入 token 数，并标出价格未知的模型。”

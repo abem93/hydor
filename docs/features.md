@@ -290,7 +290,7 @@ Several accounts per agent, which one a session uses, and what happens when one 
   - **Environment variables per account**, under each account's row in Settings → Agents → Accounts (the program's own sign-in too): `NAME=value` lines its programs start with, on top of your login shell's environment, for a proxy to reach the network (`https_proxy`, `http_proxy`, `all_proxy`, `no_proxy`), say.
     - The box is there as soon as the page opens, before the sign-in checks end (behind a proxy they can take up to a minute). Saving checks the row's sign-in again at once. A check that fails like a missing proxy (a timeout, a refused connection) says "Can't reach the network. Behind a proxy?" and opens the row's box; the sign-in dialog has a folded **Behind a proxy?** section with the same box, for before the first sign-in.
     - They apply to sessions started after you save. When a proxy variable is set, `no_proxy` and `NO_PROXY` also name localhost, 127.0.0.1 and ::1, so the agent still reaches the app's own tools.
-    - The app's own requests for the account (Custom's requests to your ChatGPT plan's models, an Anthropic API key check, Claude Code's limit resets) go through an `http://` or `https://` proxy from them; a `socks5://` one is left to the program.
+    - The app's own requests for the account (Custom's requests to your ChatGPT plan's models, Anthropic and OpenAI API key checks, Claude Code's limit resets) go through an `http://` or `https://` proxy from them; a `socks5://` one is left to the program.
     - A proxy for all of the app's own requests (model lists, OpenRouter, web search, reading pages): `https_proxy`, `http_proxy` and `no_proxy` in `~/.config/hydor.env` (the service and the desktop apps read it) or the shell the app starts from. localhost, 127.0.0.1 and ::1 stay direct, and an account's or endpoint's own proxy comes first.
     - At most 50 per account; `PATH`, `HOME`, `USER`, `SHELL`, the account folders' variables, `ANTHROPIC_API_KEY` and `HYDOR_…` are refused.
 - **Which account a session starts on.** The start page's Options → **Account**, shown with two or more to pick from, opens on **Automatic** ("Whichever has the most usage left").
@@ -306,13 +306,11 @@ Several accounts per agent, which one a session uses, and what happens when one 
 
 ```mermaid
 flowchart TD
-  A[A turn hits an account's limit] --> B{Switch accounts at a limit on?}
-  B -->|no| C[Session stops, or starts on the account you picked]
-  B -->|yes| D{Another account has usage left?}
+  A[A turn hits an account's limit] --> D{Account switching on and another eligible plan has usage left?}
   D -->|yes| E[Session moves with its history and carries on]
-  D -->|no| F{Use API credit at a limit on?}
+  D -->|no| F{API credit on and a key saved for this Claude Code or Codex session?}
   F -->|yes| G[Carries on billed to the API key, back to the plan when usage returns]
-  F -->|no| H[Waits and continues by itself on the first account back]
+  F -->|no| H[Waits for a reset or for you to resume it]
 ```
 
 - **Switch accounts at a limit** (on by default). A session whose account runs out of usage moves, with its history, to another account with usage left and carries on.
@@ -334,7 +332,7 @@ flowchart TD
   - The helper model's background jobs go to the next signed-in account, then Codex, then one of your Custom models: the one Custom's Quick tier names, then Standard, else the cheapest you added. Your Claude and ChatGPT plans' models are not used there, since they go through the same two programs; a linked Grok plan's are, through Grok Build.
   - Only when nothing could do the work does a card on every page ask you to sign in again (just "sign in" for a Claude Code or Codex never signed in here). While a session it stopped is on screen, that session's banner asks instead, so the card never covers it.
   - The Usage page leaves out a program's own account while it is signed out and you have added another.
-- **Use API credit at a limit** (off by default): Claude Code sessions carry on billed to an Anthropic API key saved for an account when every account is at its limit, and go back to the plan once it has usage again.
+- **Use API credit at a limit** is one switch for Claude Code and Codex, off by default. In **Accounts**, choose **⋯ → Add API key…** on a Claude Code account for an Anthropic key or on a Codex account for an OpenAI key. At a limit, Hydor tries another eligible plan first if account switching is on. If the session uses API credit, it uses its own account's key if saved, or another account's key for the same program. It returns to a plan when usage is available again. OpenAI API billing is separate from ChatGPT subscriptions and credits.
 
 ## Help with anything
 

@@ -124,9 +124,9 @@ Ce qui se produit dépend des réglages de la section suivante :
 ```mermaid
 flowchart TD
   A[Une offre n’a plus d’utilisation] --> B[Le tour s’arrête et un avis apparaît]
-  B --> C{Un autre compte de l’agent a-t-il encore de l’utilisation ?}
-  C -- oui, et Changer de compte à une limite est activé --> D[La session continue avec ce compte]
-  C -- non --> E{Claude Code avec Utiliser le crédit d’API à une limite activé ?}
+  B --> C{Changement de compte activé et utilisation disponible dans une autre offre compatible ?}
+  C -- oui --> D[La session continue avec ce compte]
+  C -- non --> E{Crédit d’API activé et clé enregistrée pour cette session Claude Code ou Codex ?}
   E -- oui --> F[La session continue, facturée à votre clé d’API]
   E -- non --> G{Reprendre après les limites d’utilisation activé, ou Reprendre à la réinitialisation pressé ?}
   G -- oui --> H[La session continue une minute après la réinitialisation]
@@ -158,9 +158,9 @@ Cela vaut avec le réglage activé ou avec **Reprendre à la réinitialisation**
 
 ### Continuer plutôt avec un autre compte
 
-Avec plus d’un compte pour l’agent (Claude Code, Codex ou Grok Build), [**Changer de compte à une limite**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) fait continuer la session avec un autre compte immédiatement, et n’attend que lorsque tous les comptes ont atteint leur limite (voir [Agents, comptes et modèles](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
+Pour Claude Code, Codex et Grok Build, [**Changer de compte à une limite**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) essaie d’abord un autre compte compatible qui a encore de l’utilisation disponible (voir [Agents, comptes et modèles](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
 
-Pour Claude Code, [**Utiliser le crédit d’API à une limite**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit) peut alors la faire continuer, facturée à une clé d’API Anthropic que vous avez enregistrée, au lieu d’attendre (voir [Utiliser le crédit d’API quand tous les comptes ont atteint leur limite](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)).
+Si aucun compte compatible n’est disponible ou que le changement de compte est désactivé, Claude Code et Codex peuvent continuer avec [**Utiliser le crédit d’API à une limite**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit), avec facturation sur une clé enregistrée pour le même programme (voir [Utiliser le crédit d’API quand tous les comptes ont atteint leur limite](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)). L’API OpenAI est facturée séparément de votre abonnement et de vos crédits ChatGPT.
 
 ## Utiliser une réinitialisation de limite
 
@@ -381,6 +381,7 @@ Les données restent intactes lorsque vous annulez la sélection d’une heure o
 - « Combien reste-t-il de mon forfait Antigravity CLI, et quand se réinitialise-t-il ? »
 - « Active la reprise des sessions après les limites d’utilisation. »
 - « Reprends ma session “Refactor auth” quand la limite de Codex se réinitialisera. »
+- « Mes crédits ChatGPT couvrent-ils une session Codex qui continue avec une clé d’API OpenAI ? »
 - « Quel programme a eu le coût d’API estimé le plus élevé ces dernières 24 heures ? »
 - « Sur les 7 derniers jours, quelle journée a coûté le plus cher aux tarifs de l’API ? Détaille le coût par projet. »
 - « Pour les 30 derniers jours, indique le nombre de jetons d’entrée en cache par modèle et signale les modèles dont le prix est inconnu. »

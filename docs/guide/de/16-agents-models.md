@@ -16,7 +16,7 @@ Dieses Thema erklärt:
 Ein Agent ist das Programm, das in einer Sitzung die Arbeit erledigt: Er liest deine Nachricht, nutzt Werkzeuge (Dateien, Befehle, das Web) und antwortet. Das Modell ist die KI dahinter. Jeder Agent hier bekommt von der App dieselbe Unterstützung (Websuche, den Browser, Memory, Skills, deine Verbindungen), aber sie unterscheiden sich darin, woher ihre Modelle kommen.
 
 - **Claude Code** (Anthropic). Läuft mit deinem Claude-Tarif oder rechnet über ein Anthropic-API-Konto ab. Seine Modelle sind die von Anthropic (Opus, Sonnet, Haiku). Er hat eigene Nutzungslimits, die die [Seite „Nutzung“](/usage) zeigt.
-- **Codex** (OpenAI). Läuft mit deinem ChatGPT-Tarif. Seine Modelle sind die von OpenAI. Auch er hat Nutzungslimits, die auf der Seite „Nutzung“ angezeigt werden. Codex wird mit der App geliefert.
+- **Codex** (OpenAI). Läuft mit deinem ChatGPT-Tarif. Wenn du API-Guthaben einschaltest, kann Codex am Nutzungslimit einen gespeicherten OpenAI-API-Key verwenden. Seine Modelle sind die von OpenAI. Auch er hat Nutzungslimits, die auf der Seite „Nutzung“ angezeigt werden. Codex wird mit der App geliefert.
 - **Custom**, der eigene Agent der App. Er führt die Modelle deiner Claude-, ChatGPT- und Grok-Tarife aus (über die Anmeldungen von Claude Code, Codex und Grok Build) sowie jedes Modell, das du unter [Einstellungen → Agenten → Modelle](/settings?s=models) hinzufügst:
   - Modelle über OpenRouter;
   - Modelle auf diesem Computer (mit Ollama oder vLLM);
@@ -334,7 +334,7 @@ Wenn der gewählte Agent zwei oder mehr Konten zur Auswahl hat, zeigt die **Opti
   - Laufende Sitzungen zählen ein wenig mit, sodass Sitzungen, die du zusammen startest, auf deine Konten verteilt werden.
   - Konten mit einem Tarif kommen zuerst, dann kostenlose Tarife, dann Konten ohne Tariflimits (Abrechnung nach Verbrauch).
   - Ein abgemeldetes Konto wird nie verwendet, ebenso keines, dessen Tarif das Modell abgelehnt hat.
-  - Wenn jedes Konto sein Limit erreicht hat, startet die Sitzung auf dem, das als Erstes zurückgesetzt wird (eine Claude-Code-Sitzung kann stattdessen mit API-Guthaben weiterlaufen, siehe unten).
+  - Wenn jedes Konto sein Limit erreicht hat, startet die Sitzung auf dem, das als Erstes zurückgesetzt wird (eine Sitzung mit Claude Code oder Codex kann stattdessen mit API-Guthaben weiterlaufen, siehe unten).
 - Jedes Konto hat unter seinem Namen eine Zeile: wie viel seiner Nutzung verbraucht ist („49 % genutzt“), „Am Limit · wird in 2 Tagen zurückgesetzt“, „Keine Tariflimits“ oder „Nicht angemeldet“ (dieses kannst du nicht auswählen).
   - Das eigene Konto eines Programms trägt den Namen seiner E-Mail-Adresse oder „Eigenes Konto von Claude Code“, solange seine E-Mail-Adresse nicht bekannt ist.
   - Die anderen tragen die Namen, die du ihnen gegeben hast.
@@ -365,7 +365,7 @@ Das solltest du wissen:
 - **Sie kommen nach der Umgebung deiner Login-Shell**, daher hat eine Variable hier Vorrang vor derselben Variable dort. Die Ordnervariablen des Kontos (`CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `GROK_HOME`) werden nie geändert.
 - **Limits.** Höchstens 50 Variablen pro Konto, Namen aus Buchstaben, Ziffern und `_` (nicht mit einer Ziffer am Anfang), Werte bis zu 4.096 Zeichen ohne Zeilenumbruch. Namen, die Hydor selbst setzt, werden abgelehnt: `PATH`, `HOME`, `USER`, `SHELL`, `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, `GROK_HOME`, `ANTHROPIC_API_KEY` (Hydor nutzt ihn für API-Guthaben) und alles, was mit `HYDOR_` beginnt.
 - **Ein Proxy lässt diesen Computer aus.** Wenn für ein Konto `http_proxy`, `https_proxy` oder `all_proxy` (in Klein- oder Großbuchstaben) gesetzt ist, fügt Hydor `localhost`, `127.0.0.1` und `::1` zu `no_proxy` und `NO_PROXY` hinzu (nach dem, was du geschrieben hast, keinen doppelt), damit der Agent die eigenen Tools von Hydor weiterhin erreicht.
-- **Auch Hydors eigene Anfragen für das Konto nutzen den Proxy**: die Anfragen von Custom an die Modelle deines ChatGPT-Tarifs, die Prüfung eines Anthropic-API-Keys, das Auslesen der Limit-Zurücksetzungen von Claude Code. Sie laufen über einen `http://`- oder `https://`-Proxy (mit Benutzer und Passwort, wenn die Adresse sie enthält) und überspringen Hosts, die `no_proxy` nennt. Ein `socks5://`-Proxy funktioniert für das Agentenprogramm selbst, das die Variable so bekommt, wie du sie geschrieben hast, aber nicht für diese Anfragen, die dann direkt gehen.
+- **Auch Hydors eigene Anfragen für das Konto nutzen den Proxy**: die Anfragen von Custom an die Modelle deines ChatGPT-Tarifs, die Prüfung von API-Keys für Anthropic und OpenAI, das Auslesen der Limit-Zurücksetzungen von Claude Code. Sie laufen über einen `http://`- oder `https://`-Proxy (mit Benutzer und Passwort, wenn die Adresse sie enthält) und überspringen Hosts, die `no_proxy` nennt. Ein `socks5://`-Proxy funktioniert für das Agentenprogramm selbst, das die Variable so bekommt, wie du sie geschrieben hast, aber nicht für diese Anfragen, die dann direkt gehen.
 - **Ein Proxy für alles, was Hydor selbst anfragt** (Modelllisten, OpenRouter, Websuche, Seiten lesen …) kommt in `~/.config/hydor.env` (unter Windows `%USERPROFILE%\.config\hydor.env`), die Datei, die der Dienst und die Desktop-Apps lesen: `https_proxy=http://localhost:7890`, `http_proxy=…` und, für Hosts, die direkt erreicht werden sollen, `no_proxy=…`, je eine pro Zeile. Starte Hydor danach neu (die Desktop-App beenden und wieder öffnen). Es funktioniert auch, Hydor aus einer Shell zu starten, die sie exportiert. `localhost`, `127.0.0.1` und `::1` bleiben immer direkt, der Proxy eines Kontos oder Endpunkts hat für dessen Anfragen Vorrang, und ein `socks5://`-Proxy wird für diese Anfragen nicht verwendet. Agentenprogramme bekommen diese Variablen nicht: Sie nutzen die oben beschriebenen Variablen des Kontos.
 - **Deine Login-Shell wird mit bash ausgelesen.** Was du in `.zshrc` oder in der Konfiguration von fish mit `export` setzt, wird nicht gesehen. Trage es also hier ein oder in `~/.bashrc` oder `~/.profile`.
 - **Die Werte stehen im Feld** für alle, die die Einstellungen öffnen können, also auch das Passwort eines Proxys.
@@ -388,13 +388,13 @@ So läuft es ab, wenn das Konto einer Sitzung ein Limit erreicht:
 ```mermaid
 flowchart TD
   A[Ein Zug endet, weil das Konto der Sitzung sein Nutzungslimit erreicht hat] --> B{Ist Bei erreichtem Limit das Konto wechseln eingeschaltet?}
-  B -- Nein --> Z[Die Sitzung bleibt auf ihrem Konto]
+  B -- Nein --> E
   B -- Ja --> C{Hat ein anderes angemeldetes Konto dieses Agents noch Nutzung für das Modell?}
   C -- Ja --> D[Die Sitzung wechselt mit ihrem gesamten Verlauf zum am wenigsten genutzten Konto und läuft weiter]
-  C -- Nein --> E{Claude Code, mit eingeschaltetem Bei erreichtem Limit API-Guthaben verwenden?}
+  C -- Nein --> E{API-Guthaben an und ein Key für diese Sitzung mit Claude Code oder Codex gespeichert?}
   E -- Ja --> F[Die Sitzung läuft weiter und wird über einen API-Key abgerechnet]
   E -- Nein --> G{Ist Nach dem Zurücksetzen von Nutzungslimits fortsetzen eingeschaltet?}
-  G -- Ja --> H[Sie läuft auf dem Konto weiter, das zuerst zurückgesetzt wird]
+  G -- Ja --> H[Sie läuft weiter, sobald wieder Tarifnutzung verfügbar ist]
   G -- Nein --> I[Sie wartet, bis du sie fortsetzt]
 ```
 
@@ -434,7 +434,7 @@ Stoppt Claude Code deine Anfrage wegen eines Abrechnungsproblems beim Abo (es ka
 
 ### Wenn jedes Konto sein Limit erreicht hat
 
-Nichts wechselt (außer **Bei erreichtem Limit API-Guthaben verwenden** ist eingeschaltet, siehe unten, für Claude Code). Ist **Nach dem Zurücksetzen von Nutzungslimits fortsetzen** eingeschaltet, läuft die Sitzung weiter, sobald das erste Konto zurückgesetzt wird, und zwar auf diesem Konto. Der Limit-Hinweis auf der Startseite nennt dann dieses Konto und wann es zurückgesetzt wird („Work resets first, in 3 h 36 min“). Das gilt auch für Grok-Build-Sitzungen. Mehr dazu unter [Nutzung, Limits und Kosten](/guide/usage#continue-sessions-automatically-after-a-limit).
+Claude Code und Codex können mit einem gespeicherten API-Key weiterlaufen, wenn **Bei erreichtem Limit API-Guthaben verwenden** eingeschaltet ist. Wartet eine Sitzung auf einen Reset, setzt **Nach dem Zurücksetzen von Nutzungslimits fortsetzen** sie automatisch fort, sobald wieder Tarifnutzung verfügbar ist. Bei eingeschaltetem Kontowechsel nennt der Limit-Hinweis auf der Startseite das Konto, das als Erstes zurückgesetzt wird, und den Zeitpunkt („Work resets first, in 3 h 36 min“). Das gilt auch für Grok-Build-Sitzungen. Mehr dazu unter [Nutzung, Limits und Kosten](/guide/usage#continue-sessions-automatically-after-a-limit).
 
 ### Wenn mehrere Sitzungen warten
 
@@ -519,22 +519,18 @@ Google kann das verlangen, bevor Antigravity CLI wieder funktioniert. Die Sitzun
 
 ## API-Guthaben verwenden, wenn jedes Konto am Limit ist
 
-Wenn du einen Anthropic-API-Key hast (von [console.anthropic.com](https://console.anthropic.com) → API keys), können deine Claude-Code-Sitzungen damit weitermachen, wenn jedes Claude-Code-Konto sein Nutzungslimit erreicht hat, statt anzuhalten. Das kostet Geld: Die Sitzung wird von Anthropic zu API-Preisen abgerechnet, solange sie so läuft, und ist nicht durch dein Abo gedeckt.
+Claude Code und Codex können am Tariflimit mit einem gespeicherten API-Key für das jeweilige Programm weiterlaufen. Anthropic rechnet API-Nutzung (mit einem Key von [console.anthropic.com](https://console.anthropic.com) → API keys) getrennt von deinem Claude-Abo ab. Die OpenAI-API wird getrennt von deinem ChatGPT-Abo und deinen ChatGPT-Credits abgerechnet.
 
-1. Öffne [Einstellungen → Agenten → Konten](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit). Klicke in der Zeile eines Claude-Code-Kontos unter **Konten** (das eigene Konto des Programms oder eines, das du hinzugefügt hast) auf **⋯** und dann auf **API-Key hinzufügen…**.
-2. Füge den Key unter **Anthropic-API-Key** ein und klicke auf **Key speichern**. Die App prüft ihn bei Anthropic und speichert ihn verschlüsselt auf diesem Computer. Die Zeile zeigt dann das Etikett **API-Guthaben**. **API-Key ändern…** ersetzt ihn, und **API-Key entfernen** löscht ihn.
-3. Aktiviere **Bei erreichtem Limit API-Guthaben verwenden** in der Gruppe **Nutzungslimit erreicht**. Sie wird angezeigt, sobald Claude Code angemeldet ist oder du ein Claude-Code-Konto hinzugefügt hast.
-   - Das (i) daneben sagt, dass Sitzungen, wenn jedes Claude-Code-Konto sein Nutzungslimit erreicht hat, über den Anthropic-API-Key eines Kontos abgerechnet weitermachen, statt anzuhalten.
-   - Es sagt auch, dass die Einstellung aus ist, bis du sie einschaltest.
+1. Öffne [Einstellungen → Agenten → Konten](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit). Klicke unter **Konten** in der Zeile eines Claude-Code- oder Codex-Kontos auf **⋯** und dann auf **API-Key hinzufügen…**. Verwende für Claude Code einen Anthropic-API-Key und für Codex einen OpenAI-API-Key.
+2. Klicke auf **Key speichern**. Die App prüft den Key beim Anbieter und speichert ihn verschlüsselt auf diesem Computer. In der Kontenzeile steht dann **API-Guthaben**. Mit **API-Key ändern…** ersetzt du den Key, mit **API-Key entfernen** löschst du ihn.
+3. Aktiviere **Bei erreichtem Limit API-Guthaben verwenden** unter **Nutzungslimit erreicht**. Der Schalter gilt für beide Programme und ist standardmäßig aus.
 
 Was dann passiert:
 
-- Erreicht das Konto einer Claude-Code-Sitzung sein Nutzungslimit, versucht die App zuerst, was **Bei erreichtem Limit das Konto wechseln** tut: ein anderes Konto mit übriger Nutzung. Nur wenn keines mehr etwas übrig hat und die Einstellung aktiviert ist, macht die Sitzung weiter und wird über den API-Key abgerechnet.
-- Die Sitzung bleibt bei ihrem eigenen Konto, ihr Verlauf wird also nicht verschoben. Hat dieses Konto keinen Key, wird der Key eines anderen Claude-Code-Kontos verwendet.
-- Die Sitzung zeigt oben neben ihrem Konto ein Etikett **API-Guthaben**. Fahre mit der Maus darüber, um den Grund zu sehen.
-- Hat ein Plan wieder Nutzung, geht die Sitzung nach dem Ende ihrer nächsten Runde dorthin zurück: zu ihrem eigenen Konto oder zu einem anderen mit übriger Nutzung. Du musst nichts tun.
-- Kann die App die Nutzung eines Kontos nicht auslesen, verlagert sie deine Arbeit nie auf die API-Abrechnung.
-- Codex ist nicht betroffen: Es hat kein API-Guthaben.
+- Wenn das Konto sein Nutzungslimit erreicht und **Bei erreichtem Limit das Konto wechseln** an ist, versucht die App zuerst ein anderes geeignetes Konto desselben Programms mit übriger Nutzung. Ist der Wechsel aus oder gibt es kein geeignetes Konto, kann die Sitzung mit einem gespeicherten API-Key für dieses Programm weiterlaufen.
+- Die Sitzung verwendet zuerst den Key ihres eigenen Kontos. Hat es keinen, verwendet sie den Key eines anderen Kontos desselben Programms. Ihr Verlauf bleibt erhalten und im Sitzungskopf steht **API-Guthaben**.
+- Sobald wieder Tarifnutzung verfügbar ist, kehrt die Sitzung nach dem laufenden Durchgang zu ihrem eigenen Tarif zurück oder wechselt bei eingeschaltetem Kontowechsel zu einem anderen geeigneten Tarif.
+- Damit die App auf API-Abrechnung umstellt, muss sie die Nutzung des Kontos lesen können.
 
 ## Gemini CLI, OpenCode und andere ACP-Agenten hinzufügen
 
@@ -1070,7 +1066,7 @@ Mit einem [Hugging-Face-Token](/settings?s=models&find=Hugging%20Face%20token) k
 - „Welche meiner Tarife stellen ihre Modelle für Custom bereit? Mach das neueste Modell meines Grok-Tarifs zum Hilfsmodell.“
 - „Stoppe das laufende vLLM-Modell, um die Grafikkarte freizugeben.“
 - „Verwende alle meine Claude-Konten: Wenn eines sein Limit erreicht, mach mit einem anderen weiter.“
-- „Wenn alle meine Claude-Konten aufgebraucht sind, mach mit meinem API-Guthaben weiter.“
+- „Wie lasse ich Codex mit meinem OpenAI-API-Key weiterlaufen, wenn mein ChatGPT-Tarif sein Limit erreicht?“
 - „Welches Modell verwendet jede Leistungsstufe bei Claude Code und Codex? Lass Max bei Claude Code Opus bedeuten.“
 - „Welche Modelle verwenden die Leistungsstufen von Custom, und warum ist Am besten leer?“
 - „Warum bittet mich Hydor, mich erneut bei Claude Code anzumelden?“

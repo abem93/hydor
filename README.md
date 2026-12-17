@@ -326,8 +326,8 @@ On a Mac, the app puts the command on your PATH by itself.
   one account of each, a work and a personal one say, each with environment variables of its own (a proxy for Codex behind one, say)
   ([accounts](docs/guide/16-agents-models.md#sign-claude-code-codex-and-grok-build-in)). Each session starts on
   the one with the most usage left (**Automatic**), or on the one you pick. When one hits its limit, the session moves to
-  another that has usage left, with its history. When every account is used up, a session can continue by itself once a
-  limit resets, or, for Claude Code, on an API key of yours if you turn that on
+  another that has usage left, with its history. With **Use API credit at a limit** on, Claude Code and Codex can also
+  continue on a saved Anthropic or OpenAI API key, billed separately. A session waiting for a reset can resume automatically
   ([switch at a limit](docs/guide/16-agents-models.md#use-all-your-accounts-switch-at-a-limit)).
 - When Claude Code stops with a **subscription billing error**, account switching can continue your last request
   on another signed-in Claude subscription with usage left ([switch at a limit](docs/guide/16-agents-models.md#use-all-your-accounts-switch-at-a-limit)).

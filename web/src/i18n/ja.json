@@ -35392,5 +35392,21 @@
   "Use Tailscale to follow your agents and reply securely from your phone.": "Tailscaleを使って、スマートフォンからエージェントを確認し、安全に返信できます。",
   "You can change your choices in Settings and replay this tour from Help.": "設定で選択を変更したり、ヘルプからこのツアーを再開したりできます。",
   "Installation required": "インストールが必要です",
-  "Create an API key and paste it below.": "APIキーを作成して下に貼り付けてください。"
+  "Create an API key and paste it below.": "APIキーを作成して下に貼り付けてください。",
+  "This account has a saved key for Use API credit at a limit": "このアカウントには「上限時にAPIクレジットを使う」ためのキーが保存されています。",
+  "Use a saved API key when no subscription usage is available": "サブスクリプションの利用枠がなくなったら、保存済みのAPIキーを使う",
+  "If a session reaches its usage limit and has no plan it can switch to, it can continue using a saved API key for the same program. Codex prefers the key saved on its own account. API usage is billed separately from subscriptions. Off until you turn it on.": "セッションが使用上限に達し、切り替えられるプランがない場合は、同じプログラムに保存されたAPIキーで続行できます。Codexは自身のアカウントに保存されたキーを優先します。APIの利用料金はサブスクリプションとは別に請求されます。この設定はオンにするまで無効です。",
+  "OpenAI API key": "OpenAI APIキー",
+  "sk-…": "sk-…",
+  "From platform.openai.com → API keys. Available when Codex reaches its usage limit, has no plan it can switch to, and Use API credit at a limit is on. API usage is billed separately from your ChatGPT subscription. Kept encrypted on this computer.": "platform.openai.comの「API keys」から取得できます。Codexが使用上限に達して切り替えられるプランがなく、「上限時にAPIクレジットを使う」がオンの場合に利用できます。APIの利用料金はChatGPTのサブスクリプションとは別に請求されます。キーはこのコンピューターに暗号化して保存されます。",
+  "This session is billed through a saved API key after reaching a subscription usage limit.": "サブスクリプションの使用上限に達したため、このセッションは保存済みのAPIキーを使って課金されます。",
+  "When Claude Code or Codex accounts are at their limits, sessions can continue using a saved API key, billed separately": "Claude CodeまたはCodexのアカウントが使用上限に達した場合、保存済みのAPIキーでセッションを続行できます。APIの利用料金は別途請求されます。",
+  "api credit key anthropic openai billing usage limit claude codex account carry on pay": "API クレジット キー Anthropic OpenAI 請求 使用上限 Claude Codex アカウント 続行 支払い",
+  "No such Codex account": "指定されたCodexアカウントが見つかりません",
+  "That is not an OpenAI API key": "OpenAIのAPIキーではありません",
+  "OpenAI refused that key": "OpenAIがこのキーを拒否しました",
+  "{0}: every {1} account is at its usage limit, so it continues on API credit": "{0}：すべての{1}アカウントが使用上限に達したため、APIクレジットで続行します",
+  "Codex could not isolate API credit from your sign-in. Update Codex and try again.": "CodexはAPIクレジットをサインインから分離できませんでした。Codexを更新して、もう一度お試しください。",
+  "Codex could not use the saved OpenAI API key.": "Codexは保存済みのOpenAI APIキーを使用できませんでした。",
+  "This Codex thread uses a different provider and cannot use OpenAI API credit.": "このCodexスレッドは別のプロバイダーを使用しているため、OpenAIのAPIクレジットを使用できません。"
 }

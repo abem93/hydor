@@ -37216,5 +37216,21 @@
   "Use Tailscale to follow your agents and reply securely from your phone.": "Χρησιμοποιήστε το Tailscale για να παρακολουθείτε τους πράκτορές σας και να απαντάτε με ασφάλεια από το τηλέφωνό σας.",
   "You can change your choices in Settings and replay this tour from Help.": "Μπορείτε να αλλάξετε τις επιλογές σας στις Ρυθμίσεις και να επαναλάβετε την περιήγηση από τη Βοήθεια.",
   "Installation required": "Απαιτείται εγκατάσταση",
-  "Create an API key and paste it below.": "Δημιουργήστε ένα κλειδί API και επικολλήστε το παρακάτω."
+  "Create an API key and paste it below.": "Δημιουργήστε ένα κλειδί API και επικολλήστε το παρακάτω.",
+  "This account has a saved key for Use API credit at a limit": "Αυτός ο λογαριασμός έχει αποθηκευμένο κλειδί για τη «Χρήση πίστωσης API στο όριο».",
+  "Use a saved API key when no subscription usage is available": "Χρήση αποθηκευμένου κλειδιού API όταν δεν απομένει διαθέσιμη χρήση από συνδρομή",
+  "If a session reaches its usage limit and has no plan it can switch to, it can continue using a saved API key for the same program. Codex prefers the key saved on its own account. API usage is billed separately from subscriptions. Off until you turn it on.": "Αν μια συνεδρία φτάσει στο όριο χρήσης της και δεν μπορεί να μεταβεί σε άλλη συνδρομή, μπορεί να συνεχίσει με αποθηκευμένο κλειδί API για το ίδιο πρόγραμμα. Το Codex προτιμά το κλειδί που έχει αποθηκευτεί στον δικό του λογαριασμό. Η χρήση του API χρεώνεται χωριστά από τις συνδρομές. Η ρύθμιση παραμένει ανενεργή μέχρι να την ενεργοποιήσετε.",
+  "OpenAI API key": "Κλειδί API της OpenAI",
+  "sk-…": "sk-…",
+  "From platform.openai.com → API keys. Available when Codex reaches its usage limit, has no plan it can switch to, and Use API credit at a limit is on. API usage is billed separately from your ChatGPT subscription. Kept encrypted on this computer.": "Θα το βρείτε στο platform.openai.com → API keys. Είναι διαθέσιμο όταν το Codex φτάσει στο όριο χρήσης του, δεν μπορεί να μεταβεί σε άλλη συνδρομή και η «Χρήση πίστωσης API στο όριο» είναι ενεργή. Η χρήση του API χρεώνεται χωριστά από τη συνδρομή σας στο ChatGPT. Το κλειδί αποθηκεύεται κρυπτογραφημένο σε αυτόν τον υπολογιστή.",
+  "This session is billed through a saved API key after reaching a subscription usage limit.": "Η συνεδρία χρεώνεται μέσω αποθηκευμένου κλειδιού API επειδή έφτασε στο όριο χρήσης μιας συνδρομής.",
+  "When Claude Code or Codex accounts are at their limits, sessions can continue using a saved API key, billed separately": "Όταν οι λογαριασμοί του Claude Code ή του Codex φτάσουν στα όρια χρήσης τους, οι συνεδρίες μπορούν να συνεχίσουν με αποθηκευμένο κλειδί API και χωριστή χρέωση.",
+  "api credit key anthropic openai billing usage limit claude codex account carry on pay": "πίστωση API κλειδί Anthropic OpenAI χρέωση χρήση όριο Claude Codex λογαριασμός συνέχεια πληρωμή",
+  "No such Codex account": "Δεν υπάρχει τέτοιος λογαριασμός Codex",
+  "That is not an OpenAI API key": "Αυτό δεν είναι κλειδί API της OpenAI",
+  "OpenAI refused that key": "Η OpenAI απέρριψε αυτό το κλειδί",
+  "{0}: every {1} account is at its usage limit, so it continues on API credit": "{0}: όλοι οι λογαριασμοί {1} έφτασαν στο όριο χρήσης, οπότε η συνεδρία συνεχίζει με πίστωση API",
+  "Codex could not isolate API credit from your sign-in. Update Codex and try again.": "Το Codex δεν μπόρεσε να διαχωρίσει την πίστωση API από τη σύνδεσή σας. Ενημερώστε το Codex και δοκιμάστε ξανά.",
+  "Codex could not use the saved OpenAI API key.": "Το Codex δεν μπόρεσε να χρησιμοποιήσει το αποθηκευμένο κλειδί API της OpenAI.",
+  "This Codex thread uses a different provider and cannot use OpenAI API credit.": "Αυτή η συνομιλία Codex χρησιμοποιεί διαφορετικό πάροχο και δεν μπορεί να χρησιμοποιήσει πίστωση API της OpenAI."
 }

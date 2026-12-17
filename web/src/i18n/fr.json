@@ -35391,5 +35391,21 @@
   "Use Tailscale to follow your agents and reply securely from your phone.": "Utilisez Tailscale pour suivre vos agents et répondre en toute sécurité depuis votre téléphone.",
   "You can change your choices in Settings and replay this tour from Help.": "Vous pouvez modifier vos choix dans Paramètres et relancer cette visite depuis Aide.",
   "Installation required": "Installation requise",
-  "Create an API key and paste it below.": "Créez une clé API et collez-la ci-dessous."
+  "Create an API key and paste it below.": "Créez une clé API et collez-la ci-dessous.",
+  "This account has a saved key for Use API credit at a limit": "Ce compte dispose d’une clé enregistrée pour l’option « Utiliser le crédit d’API à une limite ».",
+  "Use a saved API key when no subscription usage is available": "Utiliser une clé d’API enregistrée quand les quotas des abonnements sont épuisés",
+  "If a session reaches its usage limit and has no plan it can switch to, it can continue using a saved API key for the same program. Codex prefers the key saved on its own account. API usage is billed separately from subscriptions. Off until you turn it on.": "Si une session atteint sa limite d’utilisation et ne peut pas passer à un autre abonnement, elle peut continuer avec une clé d’API enregistrée pour le même programme. Codex utilise en priorité la clé enregistrée sur son propre compte. L’utilisation de l’API est facturée séparément des abonnements. L’option reste désactivée tant que vous ne l’activez pas.",
+  "OpenAI API key": "Clé d’API OpenAI",
+  "sk-…": "sk-…",
+  "From platform.openai.com → API keys. Available when Codex reaches its usage limit, has no plan it can switch to, and Use API credit at a limit is on. API usage is billed separately from your ChatGPT subscription. Kept encrypted on this computer.": "Récupérez-la sur platform.openai.com → API keys. Elle est disponible lorsque Codex atteint sa limite d’utilisation, qu’il ne peut pas passer à un autre abonnement et que l’option « Utiliser le crédit d’API à une limite » est activée. L’utilisation de l’API est facturée séparément de votre abonnement ChatGPT. La clé est conservée sous forme chiffrée sur cet ordinateur.",
+  "This session is billed through a saved API key after reaching a subscription usage limit.": "Cette session est facturée via une clé d’API enregistrée depuis qu’elle a atteint la limite d’utilisation d’un abonnement.",
+  "When Claude Code or Codex accounts are at their limits, sessions can continue using a saved API key, billed separately": "Lorsque les comptes Claude Code ou Codex ont atteint leur limite d’utilisation, les sessions peuvent continuer avec une clé d’API enregistrée et une facturation séparée.",
+  "api credit key anthropic openai billing usage limit claude codex account carry on pay": "API crédit clé Anthropic OpenAI facturation limite d’utilisation Claude Codex compte continuer payer",
+  "No such Codex account": "Ce compte Codex n’existe pas",
+  "That is not an OpenAI API key": "Ce n’est pas une clé d’API OpenAI",
+  "OpenAI refused that key": "OpenAI a refusé cette clé",
+  "{0}: every {1} account is at its usage limit, so it continues on API credit": "{0} : tous les comptes {1} ont atteint leur limite d’utilisation, la session continue donc sur le crédit API",
+  "Codex could not isolate API credit from your sign-in. Update Codex and try again.": "Codex n’a pas pu dissocier le crédit API de votre connexion. Mettez Codex à jour et réessayez.",
+  "Codex could not use the saved OpenAI API key.": "Codex n’a pas pu utiliser la clé API OpenAI enregistrée.",
+  "This Codex thread uses a different provider and cannot use OpenAI API credit.": "Ce fil Codex utilise un autre fournisseur et ne peut pas utiliser le crédit API OpenAI."
 }

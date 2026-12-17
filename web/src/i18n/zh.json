@@ -37214,5 +37214,21 @@
   "Use Tailscale to follow your agents and reply securely from your phone.": "使用 Tailscale 在手机上关注智能体并安全回复。",
   "You can change your choices in Settings and replay this tour from Help.": "你可以在设置中更改选择，并从帮助中重新观看此导览。",
   "Installation required": "需要安装",
-  "Create an API key and paste it below.": "创建 API 密钥并粘贴到下方。"
+  "Create an API key and paste it below.": "创建 API 密钥并粘贴到下方。",
+  "This account has a saved key for Use API credit at a limit": "此账户已保存密钥，供“达到限额时使用 API 额度”功能使用。",
+  "Use a saved API key when no subscription usage is available": "没有可用的订阅额度时，使用已保存的 API 密钥",
+  "If a session reaches its usage limit and has no plan it can switch to, it can continue using a saved API key for the same program. Codex prefers the key saved on its own account. API usage is billed separately from subscriptions. Off until you turn it on.": "会话达到使用限额且没有可切换的套餐时，可以使用为同一程序保存的 API 密钥继续运行。Codex 优先使用其自身账户保存的密钥。API 用量与订阅费用分开计费。此设置默认关闭。",
+  "OpenAI API key": "OpenAI API 密钥",
+  "sk-…": "sk-…",
+  "From platform.openai.com → API keys. Available when Codex reaches its usage limit, has no plan it can switch to, and Use API credit at a limit is on. API usage is billed separately from your ChatGPT subscription. Kept encrypted on this computer.": "在 platform.openai.com → API keys 获取密钥。当 Codex 达到使用限额、没有可切换的套餐，且已开启“达到限额时使用 API 额度”时，可以使用此密钥。API 用量与 ChatGPT 订阅分开计费。密钥加密保存在此电脑上。",
+  "This session is billed through a saved API key after reaching a subscription usage limit.": "此会话已达到订阅使用限额，现通过已保存的 API 密钥计费。",
+  "When Claude Code or Codex accounts are at their limits, sessions can continue using a saved API key, billed separately": "Claude Code 或 Codex 的账户达到使用限额时，会话可以使用已保存的 API 密钥继续运行，API 用量另行计费。",
+  "api credit key anthropic openai billing usage limit claude codex account carry on pay": "API 额度 密钥 Anthropic OpenAI 计费 用量 上限 Claude Codex 账户 继续 付费",
+  "No such Codex account": "没有这个 Codex 账户",
+  "That is not an OpenAI API key": "这不是 OpenAI API 密钥",
+  "OpenAI refused that key": "OpenAI 拒绝了此密钥",
+  "{0}: every {1} account is at its usage limit, so it continues on API credit": "{0}：所有 {1} 账户都已达到使用限额，因此改用 API 额度继续",
+  "Codex could not isolate API credit from your sign-in. Update Codex and try again.": "Codex 无法将 API 额度与您的登录分离。请更新 Codex 后重试。",
+  "Codex could not use the saved OpenAI API key.": "Codex 无法使用已保存的 OpenAI API 密钥。",
+  "This Codex thread uses a different provider and cannot use OpenAI API credit.": "此 Codex 会话使用其他提供商，无法使用 OpenAI API 额度。"
 }

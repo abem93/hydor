@@ -124,9 +124,9 @@ Which of these happens depends on the settings in the next section:
 ```mermaid
 flowchart TD
   A[A plan runs out of usage] --> B[The turn stops and a notice appears]
-  B --> C{Another account of the agent has usage left?}
-  C -- yes, and Switch accounts at a limit is on --> D[The session carries on with that account]
-  C -- no --> E{Claude Code with Use API credit at a limit on?}
+  B --> C{Account switching on and another eligible plan has usage left?}
+  C -- yes --> D[The session carries on with that account]
+  C -- no --> E{API credit on and a key saved for this Claude Code or Codex session?}
   E -- yes --> F[The session carries on, billed to your API key]
   E -- no --> G{Resume after usage limits on, or Resume at reset pressed?}
   G -- yes --> H[The session continues a minute after the reset]
@@ -158,9 +158,9 @@ This holds with the switch or with **Resume at reset**.
 
 ### Carry on with another account instead
 
-With more than one account for the agent (Claude Code, Codex or Grok Build), [**Switch accounts at a limit**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) carries the session on with another account right away instead, and waits only when every account is at its limit (see [Agents, accounts and models](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
+For Claude Code, Codex and Grok Build, [**Switch accounts at a limit**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) first tries another eligible account with usage left (see [Agents, accounts and models](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
 
-For Claude Code, [**Use API credit at a limit**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit) can carry it on then, billed to an Anthropic API key you saved, instead of waiting (see [Use API credit when every account is at its limit](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)).
+If no eligible account is available or account switching is off, Claude Code and Codex can carry on with [**Use API credit at a limit**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit), billed to a saved key for the same program (see [Use API credit when every account is at its limit](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)). OpenAI API charges are separate from your ChatGPT subscription and credits.
 
 ## Use a limit reset
 
@@ -381,6 +381,7 @@ You can clear the time selection without deleting any data. There is no button t
 - "How much of my Antigravity CLI plan is left, and when does it reset?"
 - "Turn on resuming sessions after usage limits."
 - "Continue my session 'Refactor auth' when the Codex limit resets."
+- "Will my ChatGPT credits cover a Codex session that continues on an OpenAI API key?"
 - "Which program had the highest estimated API cost in the last 24 hours?"
 - "Which day in the last 7 days cost the most at API prices? Break it down by project."
 - "For the last 30 days, show cached input by model and flag any models missing a price."

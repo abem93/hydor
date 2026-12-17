@@ -394,7 +394,7 @@ row('accounts', 'Switch accounts at a limit', 'switch', { read: rd('/api/app-set
 row('accounts', 'Use API credit at a limit', 'switch', {
   read: rd('/api/app-settings', 'apiCredit'),
   write: put('/api/app-settings', (v) => ({ apiCredit: v })),
-  note: 'The Anthropic API key itself is saved on the page.',
+  note: 'The Anthropic or OpenAI API key itself is saved on the page.',
 });
 row('accounts', 'Agent programs', 'action', {
   act: {

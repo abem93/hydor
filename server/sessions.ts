@@ -55,7 +55,7 @@ import { addNote, dropNotes } from './notes.ts';
 import { parseExtra, sessionExtra, setSessionExtra } from './sessionExtra.ts';
 import type { SessionExtra } from '../shared/features.ts';
 import { approvalKind, heldQuick, quickAnswer, type InboxItem } from '../shared/inbox.ts';
-import { accountById, accountEnv, accountOfPath, accountPool, apiCreditOn, apiKeyOf, autoSwitchOn, claudeTranscriptOf, clearRefused, clearWay, grokSessionMove, historyMoves, moveAcross, noteRefused, ownMcpServers, shareTrust, subscriptionRefused } from './accounts.ts';
+import { accountById, accountEnv, accountOfPath, accountPool, apiCreditOn, apiKeyOf, autoSwitchOn, claudeTranscriptOf, clearRefused, clearWay, grokSessionMove, hasApiKey, historyMoves, moveAcross, noteRefused, ownMcpServers, shareTrust, subscriptionRefused } from './accounts.ts';
 import { deletePath } from './files.ts';
 import { AcpLive, acpAgent, acpAgents, acpSessionOf, acpTranscriptPath, ACP_DIR, CONSOLE_ID, findCommand } from './agents/acp.ts';
 import { DEFAULT_MODE, modeMenu, type AcpMode } from './agents/acp-modes.ts';
@@ -320,8 +320,10 @@ interface Live {
   acpAgent?: string;
   /** What the capabilities have for the first message after the agent started (SpawnAdditions.notes), until it goes. */
   firstNotes?: string;
-  /** A Claude session billed to its account's API credit (an Anthropic API key), every account being at its limit. */
+  /** A Claude Code or Codex session running on API credit after a plan limit. */
   apiCredit?: boolean;
+  /** Compare a temporary Codex login with the current key before another turn. Never persisted. */
+  creditFingerprint?: string;
 }
 
 interface AgentPart {
@@ -1273,7 +1275,8 @@ export class SessionManager extends EventEmitter {
     const carry = () => {
       const lim = this.lastUsageOf(agent, this.accountOf(s.key) ?? s.account)?.limited;
       const resetsAt = lim?.resetsAt && lim.resetsAt > now ? lim.resetsAt : undefined;
-      return switching
+      const credit = !s.external && (agent === 'codex' || agent === 'claude') && apiCreditOn(this.db);
+      return switching || credit
         ? this.switchAtLimit(s.key, resetsAt).catch((e: Error) => {
             failed(e);
             // It stays on its account, so it continues when that resets, as when no other account has usage left.
@@ -1285,7 +1288,7 @@ export class SessionManager extends EventEmitter {
     };
     // An ACP agent's limit hit (Grok Build's, Antigravity CLI's) may say nothing of when it lifts: its usage is read afresh
     // first (see the limithit handler).
-    const read = isAcpAccountAgent(agent) ? this.limitReads.get(s.key) : undefined;
+    const read = this.limitReads.get(s.key);
     const after: Promise<LimitAfter | null | void> = read ? read.then(carry, carry) : carry();
     this.limitAfter.set(s.key, { at: now, after: after.then((a) => a ?? null) });
     // The messages other sessions sent this one that the limit holds: when it continues, or that it does not by itself.
@@ -1973,12 +1976,16 @@ export class SessionManager extends EventEmitter {
       if (this.acpAccountAgentOf(key) === 'antigravity') antigravityControl(this.db).notePlan(tier);
     });
     adapter.on('limithit', (hit?: { label: string; resetsAt: number | null }) => {
+      // An OpenAI API quota error is not a ChatGPT plan limit.
+      if (l.apiCredit && adapter.agent === 'codex') return;
       if (!this.userStopped.has(key)) this.limitHits.add(key);
       // Antigravity CLI's limit comes from its error (its usage is only read when a person looks): which one, of which models, and when it lifts.
       if (adapter.agent === 'acp' && hit?.label && this.acpAccountAgentOf(key) === 'antigravity') antigravityControl(this.db).noteLimit({ ...hit, model: agyGroup(adapter.state.model) });
       // An ACP agent's account has no rate-limit event (Grok Build, Antigravity CLI): its usage is read now, so the limit and
       // its reset are known.
-      const acct = adapter.agent === 'acp' ? this.acpAccountAgentOf(key) : null;
+      // Codex may report the error before its updated windows. Confirm the plan
+      // limit before an automatic retry could incur API charges.
+      const acct = adapter.agent === 'acp' ? this.acpAccountAgentOf(key) : adapter.agent === 'codex' && apiCreditOn(this.db) ? 'codex' : null;
       if (acct) {
         const read = this.usageOf(acct, this.lives.get(key)?.account, 0)
           .then(() => undefined)
@@ -2017,7 +2024,7 @@ export class SessionManager extends EventEmitter {
     adapter.on('toolstream', (e: unknown) => this.emit('toolstream', key, e));
     adapter.on('ratelimit', (info: any) => {
       // Plan limits are Claude Code's and Codex's: an ACP agent (Grok Build too) has none the app reads.
-      if (adapter.agent === 'acp') return;
+      if (adapter.agent === 'acp' || l.apiCredit) return;
       // Limits belong to the account the session runs as.
       const account = this.lives.get(key)?.account;
       const tell = (u: AgentUsage) => this.emit('usage', account ? { accounts: { [account]: u } } : { [adapter.agent]: u });
@@ -2165,9 +2172,9 @@ export class SessionManager extends EventEmitter {
     }
     // Claude Code keeps a copy of each file it edits, per message, so "Edit from here" can put them back.
     const env: Record<string, string> = agent === 'claude' ? { ...agentBaseEnv(), ...acct, CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING: '1' } : { ...agentBaseEnv(), ...acct };
-    // Every account at its limit and Use API credit on: Claude Code bills this run to the account's API key.
-    const credit = agent === 'claude' && !opts.subscriptionOnly ? await this.creditKey(account, claudeFamily(opts.model)) : null;
-    if (credit) env.ANTHROPIC_API_KEY = credit;
+    // Codex gets its temporary login over the runner pipe, outside its environment and run metadata.
+    const credit = opts.subscriptionOnly ? null : await this.creditKey(account, agent === 'claude' ? claudeFamily(opts.model) : null, agent);
+    if (credit && agent === 'claude') env.ANTHROPIC_API_KEY = credit;
     const runId = crypto.randomBytes(6).toString('hex');
     if (agent === 'claude') {
       const sessionId = opts.sessionId ?? crypto.randomUUID();
@@ -2213,15 +2220,15 @@ export class SessionManager extends EventEmitter {
     // The person's rules: Codex's hook before every step, where its version and settings take one (server/rules).
     const rulesHookCommand = env.HYDOR_RULES_HOOKS === '1' ? codexRulesHookCommand() : undefined;
     if (rulesHookCommand) env.HYDOR_RULES_HOOK_TOKEN = rulesHookToken(runId);
-    const o = { cwd, threadId: opts.threadId, forkFrom: opts.forkFrom, forkLastTurn: opts.forkFrom ? opts.forkAt : undefined, model: opts.model, effort: opts.effort, mode: opts.mode, pageServer: pageServerUrl(runId), add, wikiHookCommand, rulesHookCommand };
+    const o = { cwd, apiCredit: !!credit || undefined, threadId: opts.threadId, forkFrom: opts.forkFrom, forkLastTurn: opts.forkFrom ? opts.forkAt : undefined, model: opts.model, effort: opts.effort, mode: opts.mode, pageServer: pageServerUrl(runId), add, wikiHookCommand, rulesHookCommand };
     const meta: RunMeta = { runId, agent, key: opts.key, nativeKey: opts.key ? '' : undefined, createdAt: Date.now(), cwd, opts: { ...o, account }, connectionDelegation: extra.connectionDelegation };
     const booted = this.markBooting(runId);
     try {
-      const runner = await this.startRunner(meta, codexSpec(o, env), opts.detached);
+      const runner = await this.startRunner(meta, codexSpec(o, env, !!credit), opts.detached);
       const adapter = new CodexLive(runner, o);
       await runner.connect();
       try {
-        await adapter.boot();
+        await adapter.boot(credit);
       } catch (e) {
         const tail = lastWords(runner.stderrTail());
         runner.stop(500);
@@ -2236,7 +2243,7 @@ export class SessionManager extends EventEmitter {
         setHook(meta.key, adapter.rulesHook.on, adapter.rulesHook.why);
         if (adapter.rulesHook.on || adapter.rulesHook.version) setCodexHooks(adapter.rulesHook.on);
       }
-      const l: Live = { key: meta.key, agent, cwd, adapter, runner, account, firstNotes: add.notes.join('\n\n') || undefined };
+      const l: Live = { key: meta.key, agent, cwd, adapter, runner, account, apiCredit: o.apiCredit, creditFingerprint: credit ? crypto.createHash('sha256').update(credit).digest('hex') : undefined, firstNotes: add.notes.join('\n\n') || undefined };
       if (!opts.detached) this.attach(l);
       return l;
     } finally {
@@ -3587,6 +3594,7 @@ export class SessionManager extends EventEmitter {
       const family = this.familyOf(key);
       // In turn with the other sessions moving by themselves, and never onto an account kept for those moved there lately.
       const moved = await this.inTurn(agent, async (): Promise<{ value: LimitAfter | null; arrived?: Promise<void> }> => {
+        if (!autoSwitchOn(this.db)) return { value: null };
         const to = await this.freeAccount(agent, from, family, false, true);
         if (!to) return { value: null };
         // Its plan does not include the session's model, rather than a limit.
@@ -3604,7 +3612,7 @@ export class SessionManager extends EventEmitter {
         return { value: { goes: 'account', to: this.accountName(agent, to.id) }, arrived };
       });
       if (moved) return moved;
-      if (agent === 'claude' && (await this.toCredit(key))) {
+      if ((agent === 'claude' || agent === 'codex') && (await this.toCredit(key, agent))) {
         await this.deliverOrQueue(key, `${this.accountName(agent, from)} reached its usage limit and no other account has usage left, so this session now runs on API credit. Continue where you left off.${subagentsLine(stopped)}`, { resume: true });
         return { goes: 'credit' };
       }
@@ -3829,7 +3837,7 @@ export class SessionManager extends EventEmitter {
       const moved = byItself ? await this.inTurn(agent, move) : (await move()).value;
       if (moved) return moved;
     }
-    if (agent === 'claude' && (await this.toCredit(key))) return 'send';
+    if ((agent === 'claude' || agent === 'codex') && (await this.toCredit(key, agent))) return 'send';
     // Nowhere to go while a reading that worked says its own account is still at the limit (or its plan turned the model
     // away, or its subscription was refused): continued by itself, its message would only be turned away, so it waits for
     // the next account back. Yours goes.
@@ -3848,32 +3856,35 @@ export class SessionManager extends EventEmitter {
   }
 
   /**
-   * The API key a Claude run as this account bills to: with Use API credit on, when the account is at its plan's
+   * The API key a run as this account bills to: with Use API credit on, when the account is at its plan's
    * limit and no other has usage left (Switch accounts at a limit on), its own key, else another account's. Null
    * otherwise: a usage that could not be read never moves work onto API billing.
    */
-  private async creditKey(account: string | undefined, family: string | null = null): Promise<string | null> {
+  private async creditKey(account: string | undefined, family: string | null = null, agent: 'claude' | 'codex' = 'claude'): Promise<string | null> {
     if (!apiCreditOn(this.db)) return null;
-    const keys = [account, ...accountPool(this.db, 'claude').filter((id) => id !== account)].map((id) => apiKeyOf(this.db, id));
-    if (!keys.some(Boolean)) return null;
+    const pool = [account, ...accountPool(this.db, agent).filter((id) => id !== account)];
+    const source = pool.findIndex((id) => hasApiKey(this.db, id, agent));
+    if (source < 0) return null;
     // For the model it runs: a limit of another model alone leaves the plan, and a plan that turned that model away does not.
-    const own = await this.usageOf('claude', account);
-    if (!own?.ok || (!SessionManager.usedUp(own, family) && !this.refusesModel('claude', account, family) && !this.refusedSubscription('claude', account, own))) return null;
-    if (autoSwitchOn(this.db) && (await this.freeAccount('claude', account, family))) return null;
-    return keys.find(Boolean) ?? null;
+    const own = await this.usageOf(agent, account, agent === 'codex' ? 15_000 : undefined);
+    if (!own?.ok || own.signedOut || isSignedOut(agent, account)) return null;
+    if (agent === 'codex' && (this.controlFor('codex', account).limitsUnavailable || pastItsReset(own))) return null;
+    if (!SessionManager.usedUp(own, family) && !this.refusesModel(agent, account, family) && !this.refusedSubscription(agent, account, own)) return null;
+    if (autoSwitchOn(this.db) && (await this.freeAccount(agent, account, family))) return null;
+    return apiCreditOn(this.db) ? apiKeyOf(this.db, pool[source], agent) : null;
   }
 
   /**
-   * Moves a Claude session at its limit onto API credit when that is how it would run now: its agent process
+   * Moves a Claude Code or Codex session at its limit onto API credit when that is how it would run now: its agent process
    * stops, and the next message starts it again billed to the API key. True when it did.
    */
-  private async toCredit(key: string): Promise<boolean> {
+  private async toCredit(key: string, agent: 'claude' | 'codex'): Promise<boolean> {
     // Already on it: a limit now is the API's own (credit used up), and nothing changes.
     if (this.external.get(nativeKeyOf(this.db, key)) || this.lives.get(key)?.apiCredit) return false;
-    if (!(await this.creditKey(this.accountOf(key), this.familyOf(key)))) return false;
+    if (!(await this.creditKey(this.accountOf(key), this.familyOf(key), agent))) return false;
     await this.stopAndWait(key);
     const s = this.summary(key);
-    this.emit('toast', { level: 'info', text: `${s?.title ?? 'A session'}: every Claude account is at its usage limit, so it continues on API credit` });
+    this.emit('toast', { level: 'info', text: `${s?.title ?? 'A session'}: every ${agent === 'codex' ? 'Codex' : 'Claude'} account is at its usage limit, so it continues on API credit` });
     return true;
   }
 
@@ -3884,17 +3895,19 @@ export class SessionManager extends EventEmitter {
   private async leaveCredit(key: string) {
     const l = this.lives.get(key);
     if (!l?.apiCredit || this.switching.has(key)) return;
+    const agent = this.accountAgentOf(key);
+    if (agent !== 'claude' && agent !== 'codex') return;
     this.switching.add(key);
     try {
       const from = this.accountOf(key);
       const family = this.familyOf(key);
-      const own = await this.usageOf('claude', from, 600_000);
-      if (own?.ok && !SessionManager.usedUp(own, family) && !this.refusesModel('claude', from, family) && !this.refusedSubscription('claude', from, own)) {
+      const own = await this.usageOf(agent, from, 600_000);
+      if (own?.ok && !SessionManager.usedUp(own, family) && !this.refusesModel(agent, from, family) && !this.refusedSubscription(agent, from, own)) {
         if (this.lives.get(key) === l && l.adapter.state.status === 'idle') await this.stopAndWait(key);
         return;
       }
       if (!autoSwitchOn(this.db)) return;
-      const to = await this.freeAccount('claude', from, family);
+      const to = await this.freeAccount(agent, from, family);
       if (to && this.lives.get(key) === l && l.adapter.state.status === 'idle') await this.carryOver(key, from, to.id);
     } finally {
       this.switching.delete(key);
@@ -5285,6 +5298,14 @@ export class SessionManager extends EventEmitter {
 
   private async sendNow(key: string, text: string, images: ImageInput[], files: FileInput[], queued: () => 'queued', subscriptionOnly = false): Promise<'queued' | undefined> {
     await beforeSend(key);
+    // A key may have been removed, rotated or disabled while the session sat idle.
+    // Recheck the plan too, even on a single account with account switching off.
+    const paid = this.lives.get(key);
+    if (paid?.agent === 'codex' && paid.apiCredit && paid.adapter.state.status === 'idle') {
+      const current = await this.creditKey(paid.account, null, 'codex');
+      if (this.lives.get(key) === paid && paid.adapter.state.status === 'idle' &&
+          (!current || crypto.createHash('sha256').update(current).digest('hex') !== paid.creditFingerprint)) await this.stopAndWait(key);
+    }
     await this.switchBeforeSend(key).catch(() => {});
     if (subscriptionOnly && this.userStopped.has(key)) return;
     if (!this.lives.has(key)) await this.start(key, {}, undefined, subscriptionOnly);

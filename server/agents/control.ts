@@ -252,6 +252,10 @@ export class CodexControl extends EventEmitter {
     }
   }
 
+  // Keep the previous windows for display on a network error, but never use them
+  // to decide to start billing to an OpenAI API key.
+  limitsUnavailable = false;
+
   async usage(): Promise<AgentUsage> {
     const fetchedAt = Date.now();
     try {
@@ -260,6 +264,7 @@ export class CodexControl extends EventEmitter {
         this.call('account/rateLimits/read', null).catch(() => null),
         this.call('account/usage/read', null).catch(() => null),
       ]);
+      this.limitsUnavailable = !limits;
       const out = codexSignedOut(acct);
       this.emit('signin', !out, acct?.account?.email ?? undefined);
       // Its usage has no limits then, which must not read as none used. Its email stays, to name the account by.

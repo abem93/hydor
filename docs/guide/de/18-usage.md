@@ -124,9 +124,9 @@ Welcher dieser Schritte passiert, hängt von den Einstellungen im nächsten Absc
 ```mermaid
 flowchart TD
   A[Ein Tarif hat keine Nutzung mehr] --> B[Der Durchlauf stoppt und ein Hinweis erscheint]
-  B --> C{Hat ein anderes Konto des Agenten noch Nutzung übrig?}
-  C -- ja, und Bei erreichtem Limit das Konto wechseln ist an --> D[Die Sitzung läuft mit diesem Konto weiter]
-  C -- nein --> E{Claude Code mit eingeschaltetem Bei erreichtem Limit API-Guthaben verwenden?}
+  B --> C{Kontowechsel an und noch Nutzung in einem passenden Tarif?}
+  C -- ja --> D[Die Sitzung läuft mit diesem Konto weiter]
+  C -- nein --> E{API-Guthaben an und ein Key für diese Sitzung mit Claude Code oder Codex gespeichert?}
   E -- ja --> F[Die Sitzung läuft weiter, abgerechnet über deinen API-Key]
   E -- nein --> G{Nach dem Zurücksetzen von Nutzungslimits fortsetzen an, oder Beim Zurücksetzen fortsetzen gedrückt?}
   G -- ja --> H[Die Sitzung läuft eine Minute nach dem Zurücksetzen weiter]
@@ -158,9 +158,9 @@ Das gilt mit dem Schalter oder mit **Beim Zurücksetzen fortsetzen**.
 
 ### Stattdessen mit einem anderen Konto weitermachen
 
-Mit mehr als einem Konto für den Agenten (Claude Code, Codex oder Grok Build) führt [**Bei erreichtem Limit das Konto wechseln**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) die Sitzung stattdessen sofort mit einem anderen Konto weiter und wartet nur, wenn jedes Konto sein Limit erreicht hat (siehe [Agenten, Konten und Modelle](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
+Claude Code, Codex und Grok Build versuchen mit [**Bei erreichtem Limit das Konto wechseln**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) zuerst ein anderes geeignetes Konto mit übriger Nutzung (siehe [Agenten, Konten und Modelle](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
 
-Bei Claude Code kann [**Bei erreichtem Limit API-Guthaben verwenden**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit) sie dann stattdessen weiterführen, abgerechnet über einen von dir gespeicherten Anthropic-API-Key, statt zu warten (siehe [API-Guthaben verwenden, wenn jedes Konto sein Limit erreicht hat](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)).
+Ist kein geeignetes Konto verfügbar oder der Kontowechsel ausgeschaltet, können Claude Code und Codex mit [**Bei erreichtem Limit API-Guthaben verwenden**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit) auf einen gespeicherten Key für dasselbe Programm zurückgreifen (siehe [API-Guthaben verwenden, wenn jedes Konto sein Limit erreicht hat](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)). Die OpenAI-API wird getrennt von deinem ChatGPT-Abo und deinen ChatGPT-Credits abgerechnet.
 
 ## Einen Limit-Reset verwenden
 
@@ -381,6 +381,7 @@ Wenn du die Zeitauswahl aufhebst, bleiben alle Daten erhalten. Es gibt keine Sch
 - „Wie viel von meinem Antigravity-CLI-Tarif ist noch übrig, und wann wird er zurückgesetzt?“
 - „Schalte das Fortsetzen von Sitzungen nach Nutzungslimits ein.“
 - „Setze meine Sitzung ‚Refactor auth‘ fort, wenn das Codex-Limit zurückgesetzt wird.“
+- „Decken meine ChatGPT-Credits eine Codex-Sitzung ab, die mit einem OpenAI-API-Key weiterläuft?“
 - „Welches Programm hatte in den letzten 24 Stunden die höchsten geschätzten API-Kosten?“
 - „Welcher der letzten 7 Tage war zu API-Preisen am teuersten? Schlüssle die Kosten nach Projekt auf.“
 - „Zeig mir für die letzten 30 Tage die Eingabetoken aus dem Cache je Modell und markiere Modelle ohne bekannten Preis.“

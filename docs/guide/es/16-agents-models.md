@@ -16,7 +16,7 @@ Este tema explica:
 Un agente es el programa que hace el trabajo en una sesión: lee tu mensaje, usa herramientas (archivos, comandos, la web) y responde. El modelo es la IA que hay detrás. Todos los agentes de aquí reciben la misma ayuda de la app (búsqueda web, el navegador, la memoria, las habilidades, tus conexiones), pero se diferencian en de dónde vienen sus modelos.
 
 - **Claude Code** (Anthropic). Funciona con tu plan de Claude, o cobra a una cuenta de la API de Anthropic. Sus modelos son los de Anthropic (Opus, Sonnet, Haiku). Tiene sus propios límites de uso, que muestra la [página de Uso](/usage).
-- **Codex** (OpenAI). Funciona con tu plan de ChatGPT. Sus modelos son los de OpenAI. También tiene límites de uso, que se muestran en la página de Uso. Codex viene incluido con la app.
+- **Codex** (OpenAI). Funciona con tu plan de ChatGPT. Si activas el crédito de API, Codex puede usar una clave de API de OpenAI guardada al llegar al límite de uso. Sus modelos son los de OpenAI. También tiene límites de uso, que se muestran en la página de Uso. Codex viene incluido con la app.
 - **Custom**, el agente propio de la app. Ejecuta los modelos de tus planes de Claude, ChatGPT y Grok (mediante el inicio de sesión de Claude Code, Codex y Grok Build), y cualquier modelo que añadas en [Configuración → Agentes → Modelos](/settings?s=models):
   - modelos a través de OpenRouter;
   - modelos en esta computadora (con Ollama o vLLM);
@@ -334,7 +334,7 @@ Cuando el agente que elegiste tiene dos o más cuentas entre las que escoger, **
   - Las sesiones en curso cuentan un poco, así que las sesiones que empiezas a la vez se reparten entre tus cuentas.
   - Primero van las cuentas con un plan, luego los planes gratuitos, y después las cuentas sin límites de plan (facturadas por uso).
   - Nunca se usa una cuenta con la sesión cerrada, ni una cuyo plan rechazó el modelo.
-  - Cuando todas las cuentas están en su límite, la sesión empieza en la que se restablece antes (una sesión de Claude Code puede continuar con crédito de API, consulta más abajo).
+  - Cuando todas las cuentas están en su límite, la sesión empieza en la que se restablece antes (una sesión de Claude Code o Codex puede continuar con crédito de API, consulta más abajo).
 - Cada cuenta tiene una línea bajo su nombre: cuánto de su uso se ha consumido (“49 % usado”), “En su límite · se restablece en 2 días”, “Sin límites de plan” o “Sin sesión iniciada” (esa no se puede elegir).
   - La cuenta propia de un programa se nombra con su correo, o “Cuenta propia de Claude Code” mientras no se conoce su correo.
   - Las demás tienen los nombres que les diste.
@@ -365,7 +365,7 @@ Qué debes saber:
 - **Van después del entorno de tu shell de inicio de sesión**, así que una variable de aquí prevalece sobre la misma de allá. Las variables de carpeta propias de la cuenta (`CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `GROK_HOME`) nunca se modifican.
 - **Límites.** Como máximo 50 variables por cuenta, con nombres de letras, dígitos y `_` (sin empezar por un dígito), y valores de hasta 4.096 caracteres sin salto de línea. Los nombres que Hydor define por sí mismo se rechazan: `PATH`, `HOME`, `USER`, `SHELL`, `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, `GROK_HOME`, `ANTHROPIC_API_KEY` (Hydor la usa para el crédito de la API) y todo lo que empiece por `HYDOR_`.
 - **Un proxy deja fuera esta computadora.** Cuando `http_proxy`, `https_proxy` o `all_proxy` (en minúsculas o mayúsculas) queda definida para una cuenta, Hydor añade `localhost`, `127.0.0.1` y `::1` a `no_proxy` y `NO_PROXY` (después de lo que escribiste, sin repetir ninguno), para que el agente siga llegando a las herramientas propias de Hydor.
-- **Las solicitudes propias de Hydor para la cuenta también usan el proxy**: las solicitudes de Custom a los modelos de tu plan de ChatGPT, la comprobación de una clave de API de Anthropic y la lectura de los reinicios de límite de Claude Code. Pasan por un proxy `http://` o `https://` (con usuario y contraseña si la dirección los tiene) y omiten los hosts que `no_proxy` nombra. Un proxy `socks5://` funciona para el programa del agente, que recibe la variable tal como la escribiste, pero no para estas solicitudes, que entonces salen directamente.
+- **Las solicitudes propias de Hydor para la cuenta también usan el proxy**: las solicitudes de Custom a los modelos de tu plan de ChatGPT, la comprobación de claves de API de Anthropic y OpenAI y la lectura de los reinicios de límite de Claude Code. Pasan por un proxy `http://` o `https://` (con usuario y contraseña si la dirección los tiene) y omiten los hosts que `no_proxy` nombra. Un proxy `socks5://` funciona para el programa del agente, que recibe la variable tal como la escribiste, pero no para estas solicitudes, que entonces salen directamente.
 - **Un proxy para todo lo que Hydor solicita por sí mismo** (listas de modelos, OpenRouter, búsqueda web, lectura de páginas…) va en `~/.config/hydor.env` (`%USERPROFILE%\.config\hydor.env` en Windows), el archivo que leen el servicio y las apps de escritorio: `https_proxy=http://localhost:7890`, `http_proxy=…` y, para los hosts que deben ir directos, `no_proxy=…`, uno por línea. Después reinicia Hydor (cierra y vuelve a abrir la app de escritorio). También funciona iniciar Hydor desde una shell que las exporte. `localhost`, `127.0.0.1` y `::1` siempre van directos, el proxy de una cuenta o de un endpoint tiene prioridad para sus solicitudes, y un proxy `socks5://` no se usa para estas solicitudes. Los programas de los agentes no reciben estas variables: usan las de la cuenta, descritas arriba.
 - **Tu shell de inicio de sesión se lee con bash.** Lo que pongas con `export` en `.zshrc` o en la configuración de fish no se ve, así que ponlo aquí, o en `~/.bashrc` o `~/.profile`.
 - **Los valores se muestran en el cuadro** a cualquiera que pueda abrir Configuración, así que la contraseña de un proxy también.
@@ -388,13 +388,13 @@ Esto es lo que ocurre cuando la cuenta de una sesión llega a un límite:
 ```mermaid
 flowchart TD
   A[Un turno se detiene porque la cuenta de la sesión llegó a su límite de uso] --> B{¿Está activado Cambiar de cuenta en un límite?}
-  B -- No --> Z[La sesión se queda en su cuenta]
+  B -- No --> E
   B -- Sí --> C{¿Otra cuenta de ese agente con la sesión iniciada tiene uso disponible para el modelo?}
   C -- Sí --> D[La sesión pasa a la menos usada, con todo su historial, y continúa]
-  C -- No --> E{¿Es Claude Code, con Usar crédito de API en un límite activado?}
+  C -- No --> E{¿Crédito de API activado y una clave guardada para esta sesión de Claude Code o Codex?}
   E -- Sí --> F[La sesión continúa facturada a una clave de API]
   E -- No --> G{¿Está activado Reanudar tras los límites de uso?}
-  G -- Sí --> H[Continúa en la cuenta que se restablece primero]
+  G -- Sí --> H[Continúa cuando vuelve a haber uso disponible en un plan]
   G -- No --> I[Espera hasta que la reanudes]
 ```
 
@@ -434,7 +434,7 @@ Si Claude Code detiene tu solicitud por un problema de facturación de la suscri
 
 ### Cuando todas las cuentas están en su límite
 
-No se traslada nada (salvo que **Usar crédito de API en un límite** esté activado, más abajo, para Claude Code). Con **Reanudar tras los límites de uso** activado, la sesión continúa cuando se restablece la primera cuenta, en esa cuenta. El aviso de límite en la página de inicio nombra entonces esa cuenta y cuándo se restablece («Work resets first, in 3 h 36 min»). Esto vale también para las sesiones de Grok Build. Más información en [Uso, límites y costos](/guide/usage#continue-sessions-automatically-after-a-limit).
+Claude Code y Codex pueden continuar con una clave de API guardada si **Usar crédito de API en un límite** está activado. Si la sesión espera a un restablecimiento, **Reanudar tras los límites de uso** la reanuda automáticamente cuando vuelve a haber uso disponible en un plan. Si el cambio de cuenta está activado, el aviso de la página de inicio indica qué cuenta se restablece primero y cuándo («Work resets first, in 3 h 36 min»). Esto vale también para las sesiones de Grok Build. Más información en [Uso, límites y costos](/guide/usage#continue-sessions-automatically-after-a-limit).
 
 ### Cuando varias sesiones esperan
 
@@ -519,22 +519,18 @@ Google puede pedirlo antes de que Antigravity CLI vuelva a funcionar. Sus sesion
 
 ## Usar crédito de API cuando todas las cuentas están en su límite
 
-Si tienes una clave de API de Anthropic (de [console.anthropic.com](https://console.anthropic.com) → API keys), tus sesiones de Claude Code pueden continuar con ella cuando todas las cuentas de Claude Code están en su límite de uso, en lugar de detenerse. Cuesta dinero: Anthropic factura la sesión a precios de API mientras se ejecuta de este modo, y no la cubre tu suscripción.
+Claude Code y Codex pueden continuar al llegar al límite del plan con una clave de API guardada para ese programa. La API de Anthropic (con una clave de [console.anthropic.com](https://console.anthropic.com) → API keys) se factura por separado de tu suscripción a Claude. La facturación de la API de OpenAI es independiente de tu suscripción y tus créditos de ChatGPT.
 
-1. Abre [Configuración → Agentes → Cuentas](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit). En la fila de una cuenta de Claude Code en **Cuentas** (la cuenta propia del programa, o una que añadiste), haz clic en **⋯** y después en **Añadir clave de API…**.
-2. Pega la clave en **Clave de API de Anthropic** y haz clic en **Guardar clave**. La app la comprueba con Anthropic y la guarda cifrada en esta computadora. Entonces la fila muestra una etiqueta **Crédito de la API**. **Cambiar clave de API…** la reemplaza y **Quitar clave de API** la elimina.
-3. Activa **Usar crédito de API en un límite**, en el grupo **En un límite de uso**. Aparece cuando Claude Code tiene la sesión iniciada o has añadido una cuenta de Claude Code.
-   - Su (i) dice que, cuando todas las cuentas de Claude Code están en su límite de uso, las sesiones continúan facturadas a la clave de API de Anthropic de una cuenta en lugar de detenerse.
-   - También dice que el ajuste está desactivado hasta que lo actives.
+1. Abre [Configuración → Agentes → Cuentas](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit). En **Cuentas**, haz clic en **⋯** en la fila de una cuenta de Claude Code o Codex y elige **Añadir clave de API…**. Usa una clave de Anthropic para Claude Code o una de OpenAI para Codex.
+2. Haz clic en **Guardar clave**. La app comprueba la clave con su proveedor y la guarda cifrada en este equipo. La fila de la cuenta muestra la etiqueta **Crédito de la API**. Usa **Cambiar clave de API…** para sustituirla o **Quitar clave de API** para eliminarla.
+3. Activa **Usar crédito de API en un límite** en **En un límite de uso**. Este interruptor sirve para ambos programas y está desactivado de forma predeterminada.
 
-Qué ocurre entonces:
+Qué ocurre después:
 
-- Cuando la cuenta de una sesión de Claude Code llega a su límite de uso, la app primero intenta lo que hace **Cambiar de cuenta en un límite**: otra cuenta con uso disponible. Solo cuando ninguna tiene uso disponible, y el ajuste está activado, la sesión continúa facturada a la clave de API.
-- La sesión permanece en su propia cuenta, así que su historial no se mueve. Si esa cuenta no tiene clave, se usa la clave de otra cuenta de Claude Code.
-- La sesión muestra una etiqueta **Crédito de la API** junto a su cuenta, en la parte superior. Pasa el cursor por encima para ver el motivo.
-- Cuando un plan vuelve a tener uso, la sesión regresa a él después de que termine su siguiente turno: a su propia cuenta, o a otra con uso disponible. No tienes que hacer nada.
-- Si la app no puede leer el uso de una cuenta, nunca pasa tu trabajo a la facturación de la API.
-- Codex no se ve afectado: no tiene crédito de API.
+- Si la cuenta llega a su límite de uso y **Cambiar de cuenta en un límite** está activado, la app prueba primero otra cuenta compatible del mismo programa con uso disponible. Si el cambio está desactivado o no hay una cuenta compatible, la sesión puede seguir con una clave de API guardada para ese programa.
+- La sesión usa primero la clave de su propia cuenta. Si esa cuenta no tiene clave, usa la de otra cuenta del mismo programa. Conserva su historial y muestra la etiqueta **Crédito de la API** en la cabecera.
+- Cuando vuelve a haber uso disponible, la sesión vuelve a su propio plan al terminar el turno en curso. Si el cambio de cuenta está activado, también puede pasar a otro plan compatible.
+- Para pasar a la facturación de API, la app tiene que poder leer el uso de la cuenta.
 
 ## Añadir Gemini CLI, OpenCode y otros agentes ACP
 
@@ -1070,7 +1066,7 @@ Un [token de Hugging Face](/settings?s=models&find=Hugging%20Face%20token) permi
 - "¿Cuáles de mis planes prestan sus modelos a Custom? Haz que el modelo más reciente de mi plan de Grok sea el modelo auxiliar."
 - "Detén el modelo de vLLM que se está ejecutando para liberar la tarjeta gráfica."
 - "Usa todas mis cuentas de Claude: cuando una llegue a su límite, sigue con otra."
-- "Cuando se agoten todas mis cuentas de Claude, sigue con mi crédito de API."
+- «¿Cómo hago para que Codex siga con mi clave de API de OpenAI cuando mi plan de ChatGPT alcance su límite?»
 - "¿Qué modelo usa cada nivel para Claude Code y Codex? Haz que Máximo signifique Opus para Claude Code."
 - "¿Qué modelos usan los niveles de Custom y por qué Mejor está vacío?"
 - "¿Por qué Hydor me pide iniciar sesión de nuevo en Claude Code?"

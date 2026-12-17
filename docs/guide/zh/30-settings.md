@@ -130,7 +130,7 @@
 - [**账户**](/settings?s=accounts&find=Accounts)：你的会话所使用的 Claude、ChatGPT、Grok 和 Google AI 套餐，以及你添加的更多账户。
 - [**环境变量**](/settings?s=accounts&find=Environment%20variables)：账户的程序启动时使用的 NAME=value 行，例如 Codex 访问网络所需的代理。
 - [**达到限额时切换账户**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit)：新会话会从剩余用量最多的账户开始；如果某个账户用完用量或已退出登录，会话会改用另一个账户继续。
-- [**达到限额时使用 API 额度**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit)：所有 Claude Code 账户都达到上限时，会话继续运行，费用记在一个 Anthropic API 密钥上。
+- [**达到限额时使用 API 额度**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit)：Claude Code 或 Codex 的账户达到使用限额时，会话可以使用已保存的 API 密钥继续运行，API 用量另行计费。
 - [**智能体程序**](/settings?s=accounts&find=Agent%20programs)：已安装哪些智能体程序（包括 Grok Build），以及安装其他程序。
 - [**自动更新**](/settings?s=accounts&find=Update%20automatically)：让 Claude Code、Codex 和其他智能体程序保持最新版本。
 

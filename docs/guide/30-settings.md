@@ -130,7 +130,7 @@ You don’t have to know where an option lives: type what you want in the search
 - [**Accounts**](/settings?s=accounts&find=Accounts): The Claude, ChatGPT, Grok and Google AI plans your sessions use, and more accounts you add.
 - [**Environment variables**](/settings?s=accounts&find=Environment%20variables): NAME=value lines an account’s programs start with, such as the proxy Codex needs to reach the network.
 - [**Switch accounts at a limit**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit): New sessions start on the account with the most usage left, and one that runs out of usage or is signed out carries on with another.
-- [**Use API credit at a limit**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit): When every Claude Code account is at its limit, sessions carry on billed to an Anthropic API key.
+- [**Use API credit at a limit**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit): When Claude Code or Codex accounts are at their limits, sessions can continue using a saved API key, billed separately.
 - [**Agent programs**](/settings?s=accounts&find=Agent%20programs): Which agent programs, Grok Build among them, are installed, and installing the others.
 - [**Update automatically**](/settings?s=accounts&find=Update%20automatically): Keeps Claude Code, Codex and the other agent programs at their newest version.
 

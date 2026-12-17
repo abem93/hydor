@@ -572,7 +572,7 @@ export interface SessionSummary {
   limitKept?: { name: string; sessions: number };
   /** The added account it runs as (Settings → Accounts); missing for the program's own. */
   account?: string;
-  /** Running on its account's API credit (an Anthropic API key) because every Claude account is at its usage limit. */
+  /** Running on API credit for this program (Claude Code or Codex) after a plan limit. */
   apiCredit?: boolean;
   /** For an ACP session: which agent (its id in Settings → More agents) and its name. */
   acpAgent?: string;

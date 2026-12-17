@@ -124,9 +124,9 @@ O que acontece depende das configurações da próxima seção:
 ```mermaid
 flowchart TD
   A[O uso de um plano acaba] --> B[O turno é interrompido e um aviso aparece]
-  B --> C{Outra conta do agente ainda tem uso?}
-  C -- sim, e Trocar de conta no limite está ativado --> D[A sessão continua com essa conta]
-  C -- não --> E{Claude Code com Usar crédito de API no limite ativado?}
+  B --> C{A troca de conta está ativada e outro plano compatível tem uso disponível?}
+  C -- sim --> D[A sessão continua com essa conta]
+  C -- não --> E{Crédito de API ativado e uma chave salva para esta sessão do Claude Code ou do Codex?}
   E -- sim --> F[A sessão continua, cobrada na sua chave de API]
   E -- não --> G{Retomar após limites de uso ativado, ou Retomar na renovação pressionado?}
   G -- sim --> H[A sessão continua um minuto após a renovação]
@@ -158,9 +158,9 @@ Isto vale tanto com a opção ativada quanto com **Retomar na renovação**.
 
 ### Continuar com outra conta
 
-Com mais de uma conta para o agente (Claude Code, Codex ou Grok Build), [**Trocar de conta no limite**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) continua a sessão com outra conta na hora, e só espera quando todas as contas estão no limite (veja [Agentes, contas e modelos](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
+Para Claude Code, Codex e Grok Build, [**Trocar de conta no limite**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) tenta primeiro outra conta compatível com uso disponível (veja [Agentes, contas e modelos](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
 
-No Claude Code, [**Usar crédito de API no limite**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit) pode continuá-la nesse caso, cobrada em uma chave de API da Anthropic que você salvou, em vez de esperar (veja [Usar crédito de API quando todas as contas estão no limite](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)).
+Se não houver uma conta compatível disponível ou a troca de conta estiver desativada, Claude Code e Codex podem continuar com [**Usar crédito de API no limite**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit), com cobrança em uma chave salva para o mesmo programa (veja [Usar crédito de API quando todas as contas estão no limite](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)). A cobrança da API da OpenAI é separada da sua assinatura e dos seus créditos do ChatGPT.
 
 ## Usar uma renovação de limite
 
@@ -381,6 +381,7 @@ Quando você limpa a seleção de uma hora ou de um dia, os dados são mantidos.
 - "Quanto do meu plano do Antigravity CLI ainda resta, e quando ele é zerado?"
 - "Ative a retomada de sessões após os limites de uso."
 - "Continue minha sessão “Refatorar autenticação” quando o limite do Codex for zerado."
+- “Meus créditos do ChatGPT cobrem uma sessão do Codex que continua com uma chave de API da OpenAI?”
 - “Qual programa teve o maior custo estimado da API nas últimas 24 horas?”
 - “Qual dos últimos 7 dias teve o maior custo pelos preços da API? Detalhe o custo por projeto.”
 - “Mostre os tokens de entrada em cache por modelo nos últimos 30 dias e indique quais modelos estão sem preço conhecido.”

@@ -14,8 +14,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { accountById, addAccount, clearRefused, noteRefused, removeAccount, subscriptionRefused } from './accounts.ts';
+import { accountById, addAccount, clearRefused, noteRefused, removeAccount, setApiKey, subscriptionRefused } from './accounts.ts';
 import { config } from './config.ts';
+import { vaultTables } from './connections/vault.ts';
 import { HttpError } from './auth.ts';
 import { kvGet, kvSet, openDb } from './db.ts';
 import { LIMIT_RETRY_MS, REFUSED_LOOK_MS, SessionManager, subagentsLine } from './sessions.ts';
@@ -521,6 +522,79 @@ test('switchAtLimit says it moved to API credit when no account has usage left a
   assert.deepEqual(await t.switchAtLimit(KEY, undefined), { goes: 'credit' });
   assert.equal(t.calls.delivered.length, 1);
   assert.ok(t.calls.delivered[0].includes('API credit'), t.calls.delivered[0]);
+});
+
+test('Codex switches to credit after finding no free plan account', async () => {
+  const t = manager({ free: null });
+  const key = 'codex:credit-test';
+  t.m.lives.set(key, { adapter: t.adapter });
+  t.m.accountAgentOf = () => 'codex';
+  let called = 0;
+  t.m.toCredit = async (k: string) => { assert.equal(k, key); called++; return true; };
+  assert.deepEqual(await t.switchAtLimit(key, undefined), { goes: 'credit' });
+  assert.equal(called, 1);
+});
+
+test('Codex can continue on credit with account switching disabled, without moving to a spare account', async () => {
+  const t = manager();
+  const undoSwitch = kvTemp('auto_switch', '0');
+  const undoCredit = kvTemp('api_credit', '1');
+  try {
+    t.m.accountAgentOf = () => 'codex';
+    t.m.toCredit = async () => true;
+    t.m.afterTurn({ key: KEY, agent: 'codex' }, true, Date.now());
+    assert.deepEqual(await t.m.limitAfter.get(KEY).after, { goes: 'credit' });
+    assert.equal(t.calls.carryOver.length, 0);
+  } finally {
+    undoSwitch();
+    undoCredit();
+  }
+});
+
+test('Codex leaving credit checks the Codex plan and stops when it has room', async () => {
+  const t = manager();
+  const key = 'codex:credit-test';
+  t.m.lives.set(key, { adapter: t.adapter, apiCredit: true });
+  t.m.accountAgentOf = () => 'codex';
+  t.m.usageOf = async (...args: unknown[]) => { t.calls.usageOf.push(args); return { ok: true, limited: null, windows: [] }; };
+  let stopped = '';
+  t.m.stopAndWait = async (k: string) => { stopped = k; };
+  await proto.leaveCredit.call(t.m, key);
+  assert.deepEqual(t.calls.usageOf, [['codex', 'a', 600_000]]);
+  assert.equal(stopped, key);
+});
+
+test('Codex credit key requires its own key, readable limited usage and no spare plan', async () => {
+  const t = manager({ free: null });
+  const undoCredit = kvTemp('api_credit', '1');
+  const undoSwitch = kvTemp('auto_switch', '1');
+  vaultTables(db);
+  const credit = () => proto.creditKey.call(t.m, 'credit-test', null, 'codex');
+  try {
+    setApiKey(db, 'credit-test', 'fake-claude-key', 'test', 'claude');
+    t.m.usageOf = async () => okLimited;
+    assert.equal(await credit(), null, 'a Claude key cannot pay for Codex');
+    setApiKey(db, 'credit-test', 'fake-codex-key', 'test', 'codex');
+    t.m.usageOf = async () => null;
+    assert.equal(await credit(), null, 'unknown usage cannot start paid work');
+    t.m.usageOf = async () => ({ ok: false });
+    assert.equal(await credit(), null, 'signed-out or failed usage cannot start paid work');
+    t.m.usageOf = async () => okLimited;
+    t.m.freeAccount = async () => ({ id: 'spare' });
+    assert.equal(await credit(), null, 'a spare plan takes priority');
+    t.m.freeAccount = async () => null;
+    kvSet(db, 'api_credit', '0');
+    assert.equal(await credit(), null, 'credit is disabled');
+    kvSet(db, 'api_credit', '1');
+    assert.equal(await credit(), 'fake-codex-key');
+    t.m.controlFor = () => ({ limitsUnavailable: true });
+    assert.equal(await credit(), null, 'cached limits after a failed read cannot authorize a charge');
+  } finally {
+    setApiKey(db, 'credit-test', null, 'test', 'claude');
+    setApiKey(db, 'credit-test', null, 'test', 'codex');
+    undoCredit();
+    undoSwitch();
+  }
 });
 
 test('switchAtLimit with no account free and Resume after usage limits on says what the resume says', async () => {

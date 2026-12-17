@@ -275,8 +275,20 @@ export function codexEnv(base: Record<string, string>): Record<string, string> {
   return { ...base, CODEX_MANAGED_PACKAGE_ROOT: config.codexPackageRoot, CODEX_MANAGED_BY_NPM: '1' };
 }
 
-export function codexSpec(o: CodexOpts, env: Record<string, string>): RunSpec {
-  return { cmd: config.codexBin, args: ['app-server'], cwd: o.cwd, env: codexEnv(env) };
+const OPENAI_API = 'https://api.openai.com/v1';
+
+export function codexSpec(o: CodexOpts, env: Record<string, string>, apiCredit = false): RunSpec {
+  const args = ['app-server'];
+  const runEnv = codexEnv(env);
+  if (apiCredit) {
+    // Keep the OpenAI provider so a thread can resume in either direction. Only this
+    // app-server may use the temporary login. Never give the runner a key to persist.
+    args.push('-c', 'cli_auth_credentials_store="ephemeral"', '-c', 'model_provider="openai"', '-c', `openai_base_url="${OPENAI_API}"`);
+    delete runEnv.CODEX_API_KEY;
+    delete runEnv.OPENAI_API_KEY;
+    delete runEnv.OPENAI_BASE_URL;
+  }
+  return { cmd: config.codexBin, args, cwd: o.cwd, env: runEnv };
 }
 
 export function codexModels(list: Json[] | undefined): ModelOption[] {
@@ -495,12 +507,21 @@ export class CodexLive extends LiveAdapter {
   }
 
   /** Initializes a freshly started app server and starts or resumes the thread. */
-  async boot(): Promise<void> {
+  async boot(creditKey?: string | null): Promise<void> {
     const initialized = await this.rpc.call('initialize', {
       clientInfo: { name: 'web_agent', title: 'Web Agent', version: config.version },
       capabilities: { experimentalApi: true, requestAttestation: false },
     });
     this.rpc.notify('initialized');
+    if (creditKey) {
+      // Verify the effective settings before login. An older CLI ignoring the override
+      // could otherwise replace the ChatGPT sign-in shared with other processes.
+      const { config } = await this.rpc.call('config/read', { cwd: this.opts.cwd });
+      if (config?.cli_auth_credentials_store !== 'ephemeral' || config.model_provider !== 'openai' || config.openai_base_url !== OPENAI_API)
+        throw new Error('Codex could not isolate API credit from your sign-in. Update Codex and try again.');
+      const login = await this.rpc.call('account/login/start', { type: 'apiKey', apiKey: creditKey }).catch(() => null);
+      if (login?.type !== 'apiKey') throw new Error('Codex could not use the saved OpenAI API key.');
+    }
     // Skill folders from the capabilities (the app's skill library), for this process's threads.
     if (this.opts.add?.skillRoots?.length) await this.rpc.call('skills/extraRoots/set', { extraRoots: this.opts.add.skillRoots }).catch(() => {});
     const mode = codexMode(this.opts.mode);
@@ -564,6 +585,7 @@ export class CodexLive extends LiveAdapter {
       : this.opts.threadId
         ? await this.rpc.call('thread/resume', { threadId: this.opts.threadId, excludeTurns: true, ...common }, 120_000)
         : await this.rpc.call('thread/start', common, 120_000);
+    if (creditKey && r.modelProvider !== 'openai') throw new Error('This Codex thread uses a different provider and cannot use OpenAI API credit.');
     this.onThread(r);
     // A goal set before (in this app or the Codex CLI) shows from the start.
     this.rpc

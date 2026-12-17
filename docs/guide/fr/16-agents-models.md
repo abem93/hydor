@@ -16,7 +16,7 @@ Cette rubrique explique :
 Un agent est le programme qui fait le travail dans une session : il lit votre message, utilise des outils (fichiers, commandes, web) et répond. Le modèle est l’IA qui se trouve derrière. Chaque agent reçoit ici la même aide de la part de l’app (recherche web, Navigateur, Mémoire, Compétences, vos connexions), mais ils diffèrent par l’origine de leurs modèles.
 
 - **Claude Code** (Anthropic). Fonctionne avec votre forfait Claude, ou facture un compte d’API Anthropic. Ses modèles sont ceux d’Anthropic (Opus, Sonnet, Haiku). Il a ses propres limites d’utilisation, que la [page Utilisation](/usage) affiche.
-- **Codex** (OpenAI). Fonctionne avec votre forfait ChatGPT. Ses modèles sont ceux d’OpenAI. Il a lui aussi des limites d’utilisation, affichées sur la page Utilisation. Codex est fourni avec l’app.
+- **Codex** (OpenAI). Fonctionne avec votre forfait ChatGPT. Si vous activez le crédit d’API, Codex peut utiliser une clé d’API OpenAI enregistrée à la limite d’utilisation. Ses modèles sont ceux d’OpenAI. Il a lui aussi des limites d’utilisation, affichées sur la page Utilisation. Codex est fourni avec l’app.
 - **Custom**, l’agent propre à l’app. Il exécute les modèles de vos forfaits Claude, ChatGPT et Grok (via les connexions de Claude Code, de Codex et de Grok Build), ainsi que tout modèle que vous ajoutez dans [Paramètres → Agents → Modèles](/settings?s=models) :
   - des modèles via OpenRouter ;
   - des modèles sur cet ordinateur (avec Ollama ou vLLM) ;
@@ -334,7 +334,7 @@ Quand l’agent que vous avez choisi a deux comptes ou plus à proposer, les **O
   - Les sessions en cours comptent un peu, de sorte que les sessions que vous démarrez ensemble sont réparties sur vos comptes.
   - Les comptes avec forfait passent en premier, puis les forfaits gratuits, puis les comptes sans limites de forfait (facturés à l’usage).
   - Un compte déconnecté n’est jamais utilisé, pas plus qu’un compte dont le forfait a refusé le modèle.
-  - Quand tous les comptes ont atteint leur limite, la session démarre sur celui qui se réinitialise en premier (une session Claude Code peut continuer avec du crédit API à la place, voir plus bas).
+  - Quand tous les comptes ont atteint leur limite, la session démarre sur celui qui se réinitialise en premier (une session Claude Code ou Codex peut continuer avec du crédit API à la place, voir plus bas).
 - Chaque compte a une ligne sous son nom : la part de son utilisation consommée (« 49 % utilisé »), « À sa limite · se réinitialise dans 2 jours », « Aucune limite de forfait » ou « Non connecté » (vous ne pouvez pas choisir celui-là).
   - Le compte propre d’un programme porte le nom de son e-mail, ou « Compte propre de Claude Code » tant que son e-mail n’est pas connu.
   - Les autres portent les noms que vous leur avez donnés.
@@ -365,7 +365,7 @@ Un programme d’agent démarre avec l’environnement de votre shell de connexi
 - **Elles viennent après l’environnement de votre shell de connexion**, donc une variable définie ici l’emporte sur la même variable définie là. Les variables de dossier propres au compte (`CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `GROK_HOME`) ne sont jamais modifiées.
 - **Limites.** 50 variables au maximum par compte, des noms composés de lettres, de chiffres et de `_` (sans commencer par un chiffre), des valeurs de 4 096 caractères au plus, sans saut de ligne. Les noms que Hydor définit lui-même sont refusés : `PATH`, `HOME`, `USER`, `SHELL`, `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, `GROK_HOME`, `ANTHROPIC_API_KEY` (Hydor l’utilise pour le crédit d’API) et tout nom commençant par `HYDOR_`.
 - **Un proxy en exclut cet ordinateur.** Lorsque `http_proxy`, `https_proxy` ou `all_proxy` (en minuscules ou en majuscules) se retrouve définie pour un compte, Hydor ajoute `localhost`, `127.0.0.1` et `::1` à `no_proxy` et `NO_PROXY` (après ce que vous avez écrit, sans doublon), afin que l’agent atteigne toujours les outils propres à Hydor.
-- **Les requêtes propres à Hydor pour le compte passent aussi par le proxy** : les requêtes de Custom vers les modèles de votre forfait ChatGPT, la vérification d’une clé d’API Anthropic, la lecture des réinitialisations de limites de Claude Code. Elles passent par un proxy `http://` ou `https://` (avec un utilisateur et un mot de passe si l’adresse en contient), et ignorent les hôtes que nomme `no_proxy`. Un proxy `socks5://` fonctionne pour le programme d’agent lui-même, qui reçoit la variable telle que vous l’avez écrite, mais pas pour ces requêtes, qui passent alors en direct.
+- **Les requêtes propres à Hydor pour le compte passent aussi par le proxy** : les requêtes de Custom vers les modèles de votre forfait ChatGPT, la vérification des clés d’API Anthropic et OpenAI, la lecture des réinitialisations de limites de Claude Code. Elles passent par un proxy `http://` ou `https://` (avec un utilisateur et un mot de passe si l’adresse en contient), et ignorent les hôtes que nomme `no_proxy`. Un proxy `socks5://` fonctionne pour le programme d’agent lui-même, qui reçoit la variable telle que vous l’avez écrite, mais pas pour ces requêtes, qui passent alors en direct.
 - **Un proxy pour tout ce que Hydor demande lui-même** (listes de modèles, OpenRouter, recherche web, lecture de pages…) se met dans `~/.config/hydor.env` (`%USERPROFILE%\.config\hydor.env` sous Windows), le fichier que lisent le service et les apps de bureau : `https_proxy=http://localhost:7890`, `http_proxy=…` et, pour les hôtes à joindre directement, `no_proxy=…`, un par ligne. Redémarrez ensuite Hydor (quittez et rouvrez l’app de bureau). Lancer Hydor depuis un shell qui les exporte fonctionne aussi. `localhost`, `127.0.0.1` et `::1` restent toujours en direct, le proxy d’un compte ou d’un point de terminaison passe en premier pour ses requêtes, et un proxy `socks5://` n’est pas utilisé pour ces requêtes. Les programmes des agents ne reçoivent pas ces variables : ils utilisent celles du compte, décrites plus haut.
 - **Votre shell de connexion est lu avec bash.** Ce que vous `export` dans `.zshrc` ou dans la configuration de fish n’est pas pris en compte : mettez-le donc ici, ou dans `~/.bashrc` ou `~/.profile`.
 - **Les valeurs s’affichent dans la zone de saisie** pour toute personne pouvant ouvrir les Paramètres, y compris le mot de passe d’un proxy.
@@ -388,13 +388,13 @@ Voici ce qui se passe quand le compte d’une session atteint une limite :
 ```mermaid
 flowchart TD
   A[Un tour s’arrête parce que le compte de la session a atteint sa limite d’utilisation] --> B{Changer de compte à une limite est-il activé ?}
-  B -- Non --> Z[La session reste sur son compte]
+  B -- Non --> E
   B -- Oui --> C{Un autre compte connecté de cet agent a-t-il encore de l’utilisation pour le modèle ?}
   C -- Oui --> D[La session passe sur le moins utilisé, avec tout son historique, et continue]
-  C -- Non --> E{Claude Code, avec Utiliser le crédit d’API à une limite activé ?}
+  C -- Non --> E{Crédit d’API activé et clé enregistrée pour cette session Claude Code ou Codex ?}
   E -- Oui --> F[La session continue, facturée sur une clé d’API]
   E -- Non --> G{Reprendre après les limites d’utilisation est-il activé ?}
-  G -- Oui --> H[Elle continue sur le compte qui se réinitialise en premier]
+  G -- Oui --> H[Elle reprend dès qu’une offre a de l’utilisation disponible]
   G -- Non --> I[Elle attend que vous la repreniez]
 ```
 
@@ -434,7 +434,7 @@ Si Claude Code interrompt votre requête à cause d’un problème de facturatio
 
 ### Quand tous les comptes sont à leur limite
 
-Rien ne bouge (sauf si **Utiliser le crédit d’API à une limite** est activé, plus bas, pour Claude Code). Avec **Reprendre après les limites d’utilisation** activé, la session continue quand le premier compte se réinitialise, sur ce compte. L’avis de limite sur la page de démarrage nomme alors ce compte et indique quand il se réinitialise (« Work resets first, in 3 h 36 min »). Cela vaut aussi pour les sessions Grok Build. Plus de détails dans [Utilisation, limites et coûts](/guide/usage#continue-sessions-automatically-after-a-limit).
+Claude Code et Codex peuvent continuer avec une clé d’API enregistrée si **Utiliser le crédit d’API à une limite** est activé. Si la session attend une réinitialisation, **Reprendre après les limites d’utilisation** la relance automatiquement dès qu’une offre a de l’utilisation disponible. Si le changement de compte est activé, l’avis de limite sur la page de démarrage indique quel compte se réinitialisera en premier et quand (« Work resets first, in 3 h 36 min »). Cela vaut aussi pour les sessions Grok Build. Plus de détails dans [Utilisation, limites et coûts](/guide/usage#continue-sessions-automatically-after-a-limit).
 
 ### Quand plusieurs sessions attendent
 
@@ -519,22 +519,18 @@ Google peut exiger cette vérification avant qu’Antigravity CLI refonctionne. 
 
 ## Utiliser le crédit d’API quand tous les comptes sont à leur limite
 
-Si vous avez une clé d’API Anthropic (depuis [console.anthropic.com](https://console.anthropic.com) → API keys), vos sessions Claude Code peuvent continuer avec elle lorsque tous les comptes Claude Code ont atteint leur limite d’utilisation, au lieu de s’arrêter. Cela coûte de l’argent : la session est facturée par Anthropic aux tarifs de l’API tant qu’elle fonctionne ainsi, hors de votre abonnement.
+Claude Code et Codex peuvent continuer à la limite du forfait avec une clé d’API enregistrée pour le programme. L’API Anthropic (avec une clé de [console.anthropic.com](https://console.anthropic.com) → API keys) est facturée séparément de votre abonnement Claude. La facturation de l’API OpenAI est indépendante de votre abonnement et de vos crédits ChatGPT.
 
-1. Ouvrez [Paramètres → Agents → Comptes](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit). Sur la ligne d’un compte Claude Code dans **Comptes** (le compte propre du programme, ou un compte que vous avez ajouté), cliquez sur **⋯** puis sur **Ajouter une clé d’API…**.
-2. Collez la clé dans **Clé d’API Anthropic** et cliquez sur **Enregistrer la clé**. L’app la vérifie auprès d’Anthropic et la conserve chiffrée sur cet ordinateur. La ligne affiche alors une étiquette **Crédit API**. **Modifier la clé d’API…** la remplace et **Retirer la clé d’API** la supprime.
-3. Activez **Utiliser le crédit d’API à une limite**, dans le groupe **À une limite d’utilisation**. Il apparaît dès que Claude Code est connecté ou que vous avez ajouté un compte Claude Code.
-   - Son (i) explique que, lorsque tous les comptes Claude Code ont atteint leur limite d’utilisation, les sessions continuent, facturées à la clé d’API Anthropic d’un compte, au lieu de s’arrêter.
-   - Il précise aussi que le réglage est désactivé tant que vous ne l’activez pas.
+1. Ouvrez [Paramètres → Agents → Comptes](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit). Dans **Comptes**, cliquez sur **⋯** sur la ligne d’un compte Claude Code ou Codex, puis sur **Ajouter une clé d’API…**. Utilisez une clé Anthropic pour Claude Code ou une clé OpenAI pour Codex.
+2. Cliquez sur **Enregistrer la clé**. L’app vérifie la clé auprès du fournisseur et la conserve chiffrée sur cet ordinateur. La ligne du compte affiche l’étiquette **Crédit API**. **Modifier la clé d’API…** la remplace et **Retirer la clé d’API** la supprime.
+3. Activez **Utiliser le crédit d’API à une limite** dans **À une limite d’utilisation**. Ce réglage commun aux deux programmes est désactivé par défaut.
 
-Ce qui se passe ensuite :
+Ce qui se passe ensuite
 
-- Lorsque le compte d’une session Claude Code atteint sa limite d’utilisation, l’app essaie d’abord ce que fait **Changer de compte à une limite** : un autre compte qui a encore de l’utilisation disponible. Ce n’est que lorsqu’aucun n’en a plus, et que le réglage est activé, que la session continue, facturée à la clé d’API.
-- La session reste sur son propre compte, son historique ne bouge donc pas. Si ce compte n’a pas de clé, la clé d’un autre compte Claude Code est utilisée.
-- La session affiche une étiquette **Crédit API** à côté de son compte, en haut. Survolez-la pour voir pourquoi.
-- Lorsqu’un forfait dispose de nouveau d’utilisation, la session y revient après la fin de son prochain tour : vers son propre compte, ou vers un autre qui a de l’utilisation disponible. Vous n’avez rien à faire.
-- Si l’app ne peut pas lire l’utilisation d’un compte, elle ne bascule jamais votre travail vers la facturation à l’API.
-- Codex n’est pas concerné : il n’a pas de crédit d’API.
+- Si le compte atteint sa limite d’utilisation et que **Changer de compte à une limite** est activé, l’app essaie d’abord un autre compte compatible du même programme qui a encore de l’utilisation disponible. Si le changement est désactivé ou qu’aucun compte compatible n’est disponible, la session peut continuer avec une clé d’API enregistrée pour ce programme.
+- La session utilise d’abord la clé de son propre compte. Si ce compte n’a pas de clé, elle utilise celle d’un autre compte du même programme. Elle conserve son historique et affiche l’étiquette **Crédit API** dans son en-tête.
+- Dès qu’une offre a de nouveau de l’utilisation disponible, la session revient à l’offre de son compte à la fin du tour en cours. Si le changement de compte est activé, elle peut aussi passer à une autre offre compatible.
+- Pour passer à la facturation de l’API, l’app doit pouvoir lire l’utilisation du compte.
 
 ## Ajouter Gemini CLI, OpenCode et d’autres agents ACP
 
@@ -1070,7 +1066,7 @@ Un [jeton Hugging Face](/settings?s=models&find=Hugging%20Face%20token) permet �
 - « Lesquels de mes forfaits prêtent leurs modèles à Custom ? Choisis le modèle le plus récent de mon forfait Grok comme modèle d’appoint. »
 - « Arrête le modèle vLLM en cours d’exécution, pour libérer la carte graphique. »
 - « Utilise tous mes comptes Claude : quand l’un atteint sa limite, continue avec un autre. »
-- « Quand tous mes comptes Claude sont épuisés, continue avec mon crédit d’API. »
+- « Comment faire pour que Codex continue avec ma clé d’API OpenAI quand mon forfait ChatGPT atteint sa limite ? »
 - « Quel modèle chaque niveau utilise-t-il pour Claude Code et Codex ? Fais en sorte que Max signifie Opus pour Claude Code. »
 - « Quels modèles les niveaux de Custom utilisent-ils, et pourquoi Meilleur est-il vide ? »
 - « Pourquoi Hydor me demande-t-il de me connecter de nouveau à Claude Code ? »

@@ -124,9 +124,9 @@ Antigravity CLIも、上限を同じように伝えます。クォータが尽�
 ```mermaid
 flowchart TD
   A[プランの使用量がなくなる] --> B[ターンが止まり、通知が表示される]
-  B --> C{エージェントの別のアカウントに使用量が残っているか？}
-  C -- はい、かつ上限時にアカウントを切り替えがオン --> D[そのアカウントでセッションが続行される]
-  C -- いいえ --> E{Claude Codeで上限時にAPIクレジットを使うがオンか？}
+  B --> C{アカウントの切り替えがオンで、使用量が残っている対応プランがあるか？}
+  C -- はい --> D[そのアカウントでセッションが続行される]
+  C -- いいえ --> E{APIクレジットがオンで、このClaude CodeまたはCodexのセッションで使える保存済みのキーがあるか？}
   E -- はい --> F[セッションが続行され、APIキーに課金される]
   E -- いいえ --> G{使用量の上限後に再開がオン、またはリセット時に再開が押されたか？}
   G -- はい --> H[リセットの1分後にセッションが続行される]
@@ -158,9 +158,9 @@ flowchart TD
 
 ### 代わりに別のアカウントで続行する
 
-エージェントのアカウントが複数ある場合（Claude Code、Codex、Grok Build）、[**上限時にアカウントを切り替え**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit)を使うと、待たずにすぐ別のアカウントでセッションを続行します。待機するのは、すべてのアカウントが上限に達したときだけです（[エージェント、アカウント、モデル](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)を参照）。
+Claude Code、Codex、Grok Buildでは、[**上限時にアカウントを切り替え**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit)がオンの場合、使用量が残っている利用可能な別のアカウントが先に選ばれます（[エージェント、アカウント、モデル](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)を参照）。
 
-Claude Codeでは、[**上限時にAPIクレジットを使う**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit)を使うと、待つ代わりに、保存したAnthropic APIキーへの課金で続行できます（[すべてのアカウントが上限に達したときにAPIクレジットを使う](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)を参照）。
+利用できるアカウントがない場合やアカウントの切り替えがオフの場合は、Claude CodeとCodexは[**上限時にAPIクレジットを使う**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit)で続行でき、同じプログラムの保存済みのキーに課金されます（[すべてのアカウントが上限に達したときにAPIクレジットを使う](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)を参照）。OpenAI APIの利用料金は、ChatGPTのサブスクリプションやクレジットとは別です。
 
 ## 上限リセットを使う
 
@@ -381,6 +381,7 @@ flowchart TD
 - 「Antigravity CLIプランの残りと、リセットされる時刻を教えて」
 - 「使用上限のあとにセッションを再開する設定をオンにして」
 - 「Codexの上限がリセットされたら、セッション『Refactor auth』を続けて」
+- 「OpenAI APIキーで続行するCodexのセッションは、ChatGPTのクレジットで支払えますか？」
 - 「過去24時間でAPIコストの概算額が最も高かったプログラムはどれ？」
 - 「過去7日間でAPI料金でのコストが最も高かった日はいつ？その日の内訳をプロジェクト別に見せて」
 - 「過去30日間のキャッシュからの入力トークン数をモデル別に表示して、価格が不明なモデルを教えて」

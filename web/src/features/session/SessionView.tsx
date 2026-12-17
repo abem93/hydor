@@ -208,7 +208,7 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
             {s.pr && <PrBadge pr={s.pr} onClick={() => setPrOpen(true)} />}
             {accountName && <span className="flex min-w-0 items-center gap-1 whitespace-nowrap @max-[761px]:shrink-0"><UserRound size={13} className="shrink-0" /> <span translate="no" className="truncate" title={accountName}>{accountName}</span></span>}
             {s.apiCredit && (
-              <span className="shrink-0" title="Billed to the account's Anthropic API key: every Claude account is at its usage limit">
+              <span className="shrink-0" title="This session is billed through a saved API key after reaching a subscription usage limit.">
                 <Badge tone="warn">API credit</Badge>
               </span>
             )}
