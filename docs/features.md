@@ -2344,6 +2344,7 @@ Editors of their own for pictures, videos and sounds, in tabs inside the app, wi
 - **Clips and sound in the video editor.** Clips have their own part
   - Speed (pitch kept or not), backwards, steadied, held frames, crop and turn, fitted or filling the output's shape (16:9, 9:16, 1:1, 4:5), a picture's slow zoom and pan, their own sound or another in its place, unlinked (J and L cuts) and linked again.
   - Every sound (clips' own, music, voice-over) with its shape, trimmed, cut, silenced in parts, faded by handles (crossfades where two overlap), a volume line to click and drag, its channels (left or right only, one side on both, mono, swapped: a lapel microphone) and its own clean-up, evening out and normalizing, the sound editor for the rest.
+  - Sequences of cuts and transitions preserve the export frame rate at every transition.
   - Fourteen transitions; overlays placed, sized, see-through, keyed (green screen) and faded; words and captions made from what is said (whisper.cpp here) or imported from .srt and .vtt files, in five styles, saved as .srt or .vtt.
 - **Colour** as Resolve's Color page: wheels (lift, gamma, gain, offset), primaries, curves, twelve looks, vignette, sharpen, denoise, grain, before and after, and scopes (waveform, vectorscope, histogram), the preview exactly as made (one 3D table for the browser and ffmpeg).
 - **Audio**: a mixer (levels, meters, pan, mute, solo) and quick fixes (clean up voices, even out the loudness, lower the music under speech, fade the music).

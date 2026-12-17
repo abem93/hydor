@@ -2197,6 +2197,8 @@ A right-click on a clip has the clipboard commands, **Split at the playhead**, *
 
 ### Clips, transitions, overlays and words
 
+When you export cuts and transitions together, every transition uses the export frame rate, including after earlier cuts or transitions. This prevents later transitions from stopping the export.
+
 A clip picked shows in the inspector:
 
 - its part (**In** and **Out**, in its own video; or drag its ends), its **Speed** (0.25× to 4×), whether **Its sound keeps its pitch**, **Play it backwards** (kept whole in memory: at most about 13 seconds at 1080p), **Steady it (stabilize)** and **Hold this frame for 2 seconds** (the clip is split at the playhead with the frame held between).
@@ -2783,3 +2785,4 @@ Agents can read and change what you keep for you, with your OK on a card. A few 
 - "Keep the weather card on my Shop board updated every morning at 7."
 - "What refreshes on my Shop board, when, and what does it cost a month?"
 - "Stop refreshing the visitors card, and make the sales chart refresh on weekdays with Standard."
+- "Export these clips with cuts and dissolves at 30 frames a second."

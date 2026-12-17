@@ -387,6 +387,7 @@ const plan = (recipe: VideoRecipe, more: Partial<PlanInput> = {}) => {
 
 const tried: string[] = [];
 const card = (o: { encoders: string[]; works: string[]; nodes?: string[] }): GpuProbe => ({
+  platform: 'linux',
   encoders: async () => new Set(o.encoders),
   renderNodes: () => o.nodes ?? [],
   test: async (_bin, api, enc, device) => (tried.push(`${api}:${enc}${device ? `@${device}` : ''}`), o.works.includes(enc)),
@@ -566,6 +567,7 @@ if (ff) {
     const j = await finished(r.json().job);
     const len = 2 + 2 - 1 + 1.5 - 0.5;
     ok(j.status === 'done' && j.w === 180 && j.h === 180 && near(j.seconds, len, 0.01) && j.made?.gpu === false, `made: ${J(j)}`);
+    if (j.status !== 'done') throw new Error(`CPU edit failed: ${j.error}`);
     const pr = ffprobe(j.path);
     ok(near(Number(pr.format.duration), len, 0.15) && pr.streams.some((s: any) => s.codec_type === 'audio'), `its length: the clips less their overlaps (${pr.format.duration})`);
     ok(isRed(pixel(j.path, 0.3, 90, 90)) && isBlue(pixel(j.path, 2.2, 90, 90)), 'red first, then blue');

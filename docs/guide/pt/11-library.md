@@ -2195,6 +2195,8 @@ Um clique com o botão direito em um clipe mostra os comandos da área de transf
 
 ### Clipes, transições, sobreposições e textos
 
+Ao exportar cortes e transições juntos, cada transição usa a taxa de quadros da exportação, inclusive após cortes ou transições anteriores. Isso evita que transições posteriores interrompam a exportação.
+
 Um clipe selecionado aparece no inspetor:
 
 - sua parte (**Em** e **Saída**, no próprio vídeo; ou arraste as pontas), sua **Velocidade** (0,25× a 4×), se **O som mantém o tom**, **Reproduzir para trás** (mantido inteiro na memória: no máximo cerca de 13 segundos em 1080p), **Estabilizar** e **Manter este quadro por 2 segundos** (o clipe é dividido no cursor de reprodução, com o quadro congelado no meio).
@@ -2781,3 +2783,4 @@ Os agentes podem ler e alterar o que você guarda, com a sua autorização em um
 - "Mantenha o cartão do clima do meu painel Loja atualizado todas as manhãs às 7."
 - "O que é atualizado no meu painel Loja, quando e quanto isso custa por mês?"
 - "Pare de atualizar o cartão de visitantes e faça o gráfico de vendas ser atualizado nos dias úteis com Padrão."
+- "Exporte estes clipes com cortes e dissoluções a 30 quadros por segundo."

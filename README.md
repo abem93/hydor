@@ -529,3 +529,5 @@ The shared Codex adapter ignores stale idle/completion events during an active t
 Per-session QA panes have independent remembered width and compact-window height controls. Narrow layouts reserve conversation space and reconnect the same worktree terminal after reload. `HYDOR_RESPONSIVE_ONLY=1` with Keychain excluded exercises compact native WebKit resize, terminal input/reconnect and browser layout on generated local pages; this does not replace physical iPad/Stage Manager acceptance.
 
 Web-app code downloads preserve literal filenames on macOS and Linux. Linking flows checks the actual folder locations before moving them, including path aliases.
+
+Video exports preserve the chosen frame rate through sequences of cuts and transitions, including later transitions after earlier joins.

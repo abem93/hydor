@@ -2196,6 +2196,8 @@ Un clic derecho en un clip muestra los comandos del portapapeles, **Dividir en e
 
 ### Clips, transiciones, superposiciones y textos
 
+Al exportar cortes y transiciones juntos, cada transición usa la frecuencia de fotogramas de la exportación, incluso después de cortes o transiciones anteriores. Esto evita que las transiciones posteriores detengan la exportación.
+
 Un clip seleccionado se muestra en el inspector:
 
 - su parte (**En** y **Salida**, en su propio video; o arrastra sus extremos), su **Velocidad** (de 0,25× a 4×), si **Su sonido mantiene el tono**, **Reproducirlo hacia atrás** (se guarda completo en la memoria: como máximo unos 13 segundos a 1080p), **Estabilizarlo** y **Mantener este fotograma 2 segundos** (el clip se divide en el cursor de reproducción con el fotograma mantenido entre las dos partes).
@@ -2782,3 +2784,4 @@ Los agentes pueden leer y cambiar lo que guardas por ti, con tu visto bueno en u
 - “Mantén actualizada la tarjeta del tiempo de mi tablero Tienda todas las mañanas a las 7.”
 - “¿Qué se actualiza en mi tablero Tienda, cuándo y cuánto cuesta al mes?”
 - “Deja de actualizar la tarjeta de visitantes y haz que el gráfico de ventas se actualice los días laborables con Estándar.”
+- "Exporta estos clips con cortes y fundidos a 30 fotogramas por segundo."

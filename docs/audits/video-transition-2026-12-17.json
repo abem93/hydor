@@ -1,0 +1,21 @@
+{
+  "scope": "Shared backend video transition export; not a Tauri-only change",
+  "upstreamBase": "b069fdf14a75d6989e84cceca81bc53006180ed4",
+  "comparison": "Pinned upstream0.159.0snapshot has the same original video planner",
+  "before": "/tmp/hydor-node22-balk8ms4/run.log",
+  "diagnostic": "/tmp/hydor-qa-ffmpeg-debug/report-ffmpeg-20261217-164856.log",
+  "verifiedCause": "xfade receives variable frame rate1/0after earlier joins; AAC error is downstream",
+  "fix": "Normalize each transition input with existing allowed fps filter at selected export frame rate",
+  "after": "/tmp/hydor-node22-33suadqi/run.log",
+  "combinedChecks": "/tmp/hydor-node22-z1tqzeee/run.log",
+  "vectors": "/tmp/hydor-node22-kjutjb5w/run.log",
+  "testPrerequisites": {
+    "ffmpeg": "private pinned imageio-ffmpeg0.6.0wheel ffmpeg7.1",
+    "ffprobe": "private build of official FFmpeg7.1source, SHA25640973d44970dbc83ef302b0609f2e74982be2d85916dd2ee7472d30678a7abe6; no network/hardware acceleration; explicit system zlib and PNG/JPEG parsers",
+    "toolProvenance": "/tmp/hydor-qa-ffprobe-7.1/provenance.json"
+  },
+  "coverage": "Full existing CPU video suite: durations, transition pixels, audio, formats, PNG, simulated hardware policies; guides/search/types",
+  "realGPU": "none",
+  "realUserData": "none",
+  "nativePackageRefresh": "pending"
+}

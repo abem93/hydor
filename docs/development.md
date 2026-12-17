@@ -696,3 +696,5 @@ Web-app source archives use NUL-delimited file lists with ./ prefixes. macOS tar
 
 
 macOS key-leak tests inspect only the fixture app’s process tree, listing other processes by PID/parent IDs without reading their command lines. Linux retains its /proc check. The contract checker’s alternate-address/socket-inspection portability remains unverified; no IPv6 fallback change was accepted.
+
+The video planner normalizes both xfade inputs to the export frame rate. FFmpeg7.1can otherwise reject variable-rate metadata after earlier joins. CPU-generated media tests cover repeated transitions, timings, frame colours, audio and PNG exports. Use real ffmpeg and ffprobe prerequisites; never replace output probes with synthetic metadata or enable a real GPU for these checks.

@@ -291,7 +291,7 @@ export function editVideoTool(): RunTool {
         loudness: { type: 'string', enum: ['web', 'broadcast'], description: 'Even out the loudness: for the web and phones (-14 LUFS), or for broadcast (-23).' },
         format: { type: 'string', enum: ['mp4', 'mov', 'webm', 'gif', 'jpg', 'png'], description: 'mp4 (the default), mov, webm, gif; jpg or png with frame.' },
         codec: { type: 'string', enum: ['h264', 'h265', 'av1'], description: 'MP4’s codec: h264 plays everywhere (the default); h265 and av1 make smaller files, not every player plays them.' },
-        fps: { type: 'number', enum: [24, 25, 30, 50, 60], description: 'Frames a second (the first video’s own when left out).' },
+        fps: { type: 'number', enum: [24, 25, 30, 50, 60], description: 'Frames a second (the first video’s own when left out). Also used at every transition after cuts.' },
         quality: { type: 'string', enum: ['small', 'standard', 'high'], description: 'A smaller file, standard, or high quality.' },
         processor_only: { type: 'boolean', description: 'Make it on the processor even when a graphics card could.' },
         frame: { type: 'number', minimum: 0, description: 'Take this moment as a picture instead, in seconds of the edited video.' },

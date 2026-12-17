@@ -508,7 +508,13 @@ export function planVideo(p: PlanInput): Plan {
     if (video) {
       out.v = next('xv');
       const ff = VIDEO_TRANSITIONS.find((k) => k.id === t.kind)?.ff ?? 'fade';
-      chains.push({ ins: [x.v!, y.v!], filters: [F('xfade', ['transition', ff], ['duration', n(d)], ['offset', n(x.len - d)])], outs: [out.v] });
+      // concat and earlier transitions can lose constant-rate metadata required by xfade.
+      const inputs = [x.v!, y.v!].map((input) => {
+        const normalized = next('xfps');
+        chains.push({ ins: [input], filters: [F('fps', ['fps', n(fps, 3)])], outs: [normalized] });
+        return normalized;
+      });
+      chains.push({ ins: inputs, filters: [F('xfade', ['transition', ff], ['duration', n(d)], ['offset', n(x.len - d)])], outs: [out.v] });
     }
     if (sound) {
       out.a = next('xa');

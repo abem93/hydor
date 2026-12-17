@@ -2195,6 +2195,8 @@ Ein Rechtsklick auf einen Clip zeigt die Befehle der Zwischenablage, **Am Abspie
 
 ### Clips, Übergänge, Overlays und Text
 
+Wenn du Schnitte und Übergänge zusammen exportierst, verwendet jeder Übergang die Bildrate des Exports, auch nach vorherigen Schnitten oder Übergängen. Dadurch brechen spätere Übergänge den Export nicht ab.
+
 Ein ausgewählter Clip erscheint im Inspektor:
 
 - sein Ausschnitt (**In** und **Raus**, im eigenen Video; oder ziehe an seinen Enden), seine **Geschwindigkeit** (0,25× bis 4×), ob **Die Tonhöhe bleibt erhalten**, **Rückwärts abspielen** (komplett im Speicher gehalten: höchstens etwa 13 Sekunden bei 1080p), **Stabilisieren** und **Dieses Einzelbild zwei Sekunden lang halten** (der Clip wird an der Abspielposition geteilt, und das Einzelbild wird dazwischen gehalten).
@@ -2781,3 +2783,4 @@ Agenten können das, was du aufbewahrst, für dich lesen und ändern – mit dei
 - „Halte die Wetterkarte auf meinem Board Shop jeden Morgen um 7 Uhr aktuell.“
 - „Was wird auf meinem Board Shop wann aktualisiert und was kostet das im Monat?“
 - „Hör auf, die Besucherkarte zu aktualisieren, und lass das Umsatzdiagramm werktags mit Standard aktualisieren.“
+- "Exportiere diese Clips mit Schnitten und Überblendungen bei 30 Bildern pro Sekunde."

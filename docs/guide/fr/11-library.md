@@ -2196,6 +2196,8 @@ Un clic droit sur un clip donne accès aux commandes du presse-papiers, **Divise
 
 ### Clips, transitions, incrustations et texte
 
+Lorsque vous exportez des coupes et des transitions ensemble, chaque transition utilise la cadence de l’export, même après des coupes ou transitions précédentes. Cela évite que les transitions suivantes interrompent l’export.
+
 Un clip sélectionné s’affiche dans l’inspecteur :
 
 - sa partie (**Dans** et **Sortie**, dans sa propre vidéo ; ou faites glisser ses extrémités), sa **Vitesse** (0,25× à 4×), si **Son son garde sa hauteur**, **La lire à l’envers** (gardé entièrement en mémoire : au plus environ 13 secondes en 1080p), **Stabiliser** et **Maintenir cette image pendant 2 secondes** (le clip est divisé à la tête de lecture avec l’image maintenue entre les deux).
@@ -2782,3 +2784,4 @@ Les agents peuvent lire et modifier ce que vous conservez, avec votre accord sur
 - « Garde la carte météo de mon tableau de bord Boutique à jour tous les matins à 7 h. »
 - « Qu’est-ce qui s’actualise sur mon tableau de bord Boutique, quand, et combien cela coûte-t-il par mois ? »
 - « Arrête d’actualiser la carte des visiteurs et fais actualiser le graphique des ventes en semaine avec Standard. »
+- "Exportez ces clips avec des coupes et des fondus à 30 images par seconde."
