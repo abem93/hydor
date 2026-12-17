@@ -273,7 +273,7 @@ Os itens que você manteve em um projeto antes de o Hydor fazer isso ganham os a
 Para fazer uma nova sessão começar com alguns arquivos:
 
 1. No computador, selecione até 20 arquivos ou pastas e escolha **Nova sessão** no painel de detalhes ou na barra inferior. O menu de um arquivo também oferece **Começar uma sessão com ele**. No celular, selecione os arquivos e toque em **Começar uma sessão**.
-2. A página inicial abre com eles na caixa de mensagem, cada um marcado como “neste computador”. Remova um com o ✕ dele, adicione arquivos do seu dispositivo com o clipe de papel e escolha o agente e a pasta como de costume.
+2. A página inicial abre com os arquivos na caixa de mensagem, marcados como “neste computador”. Remova um arquivo com o ✕ ou use **Anexar arquivos** para adicionar um do seu dispositivo. Escolha a pasta na caixa de mensagem e o agente em **Opções → Agente**.
 3. Digite o que fazer com eles e pressione **Início**.
 
 A mensagem informa ao agente os caminhos neste computador. Não é preciso fazer upload. As imagens (PNG, JPEG, GIF e WebP de até 5 MB) também são enviadas ao modelo.

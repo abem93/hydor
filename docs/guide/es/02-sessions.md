@@ -6,9 +6,9 @@ Una sesión es una conversación con un agente, en una carpeta: tú dices lo que
 
 ## Empezar una sesión
 
-**Nueva sesión**, al principio de la barra lateral, abre la página de inicio. Escribe lo que quieres que se haga en el cuadro de mensaje, revisa la fila de opciones que hay debajo y pulsa Enter (o **Inicio**; en un teléfono, la flecha redonda). La página de la sesión se abre de inmediato, con tu mensaje y el agente trabajando en él (**Funcionando**).
+**Nueva sesión**, al principio de la barra lateral, abre la página de inicio. Escribe lo que quieres que se haga en el cuadro de mensaje, revisa las opciones dentro del cuadro y pulsa Enter (o **Inicio**; en un teléfono, la flecha redonda). La página de la sesión se abre de inmediato, con tu mensaje y el agente trabajando en él (**Funcionando**).
 
-![La página de inicio: el cuadro de mensaje y, debajo, la fila de opciones Se ejecuta en, Modelo, Carpeta, Agente y Opciones](images/sessions-start.webp)
+![La página de inicio con el modelo, la carpeta y las opciones dentro del cuadro de mensaje](images/sessions-start.webp)
 
 Si la sesión no puede empezar, su página explica por qué, y **Volver a la página de inicio** vuelve a poner tu mensaje (y lo que adjuntaste) en el cuadro.
 
@@ -28,11 +28,11 @@ Poco después de empezar, la sesión recibe su título: unas pocas palabras sobr
 
 Mientras arranca la sesión, puedes preparar el siguiente mensaje y enviarlo cuando lo tengas listo.
 
-La fila debajo del cuadro de mensaje contiene **Se ejecuta en**, **Modelo**, **Carpeta** (o **Proyecto**), **Agente** y, al final, **Opciones**. En un teléfono, cada una se abre como una hoja desde la parte inferior de la pantalla.
+En el cuadro de mensaje eliges **Modelo** y **Carpeta** o **Proyecto**. Abre **Opciones** para ver **Se ejecuta en**, **Agente**, **Esfuerzo**, **Permisos** y los demás ajustes. En el móvil estos menús se abren desde la parte inferior de la pantalla.
 
 ### Elegir el agente y su modelo
 
-**Se ejecuta en** muestra todos los programas que puedes usar, uno al lado del otro:
+En **Opciones → Se ejecuta en** se muestran los programas disponibles y eliges dónde se ejecutan.
 
 - **Claude Code**: el agente de Anthropic, con un plan de Claude o una clave de API.
 - **Codex**: el agente de OpenAI, con un plan de ChatGPT o una clave de API.
@@ -83,7 +83,7 @@ Que una sesión reciba por defecto una nueva carpeta de tarea depende del agente
 
 ### Elegir un agente
 
-**Agente** define como quién trabaja la sesión:
+En **Opciones → Agente** eliges quién lleva la sesión.
 
 - **General** (hasta que elijas otro; en un proyecto que tiene un agente propio, ese agente).
 - **Investigador**, **Redactor**, **Programador**, **Tutor**, **Planificador**, **Analista** o **Creador de apps**.
@@ -95,7 +95,7 @@ Señala uno para leer qué hace y qué programa y modelo usa. Al elegirlo tambi�
 
 **Opciones** reúne el resto. Su chip dice “Opciones”, o nombra lo que cambiaste respecto a lo habitual, por ejemplo “Esfuerzo alto · Plan · Tope de $5,00”. En una computadora, su menú termina con un recordatorio: Shift+Tab en el cuadro de mensaje cambia los permisos.
 
-![El menú Opciones en la página de inicio: Esfuerzo, Permisos, Confidencial, Memoria, Límite de gasto, Enjambre, Objetivo, Investigación y Arena](images/sessions-options.webp)
+![El menú Opciones de la página de inicio con Se ejecuta en, Agente, Esfuerzo, Permisos y otros ajustes](images/sessions-options.webp)
 
 - **Esfuerzo**: cuánto piensa el modelo.
   - **Predeterminado** usa el propio del modelo; después vienen los niveles que ofrece el modelo: **Bajo** (rápido, razonamiento ligero), **Media** (equilibrado), **Alto** (razonamiento más profundo), **Xhigh** (razonamiento extraprofundo), **Máximo** (razonamiento máximo) y, en algunos modelos, **Minimalista**, **Ninguno** o **Ultra**.
@@ -236,12 +236,12 @@ Lo que copias fuera de la sesión, o abres o envías tú mismo desde otro lugar 
 
 ### Adjuntar archivos, señalar archivos y usar comandos
 
-- **Adjuntar archivos** (el **+** a la izquierda de la fila inferior del cuadro), suelta archivos sobre el cuadro de mensaje, o pega imágenes y archivos en él.
+- Elige **Adjuntar archivos** en el menú **+** a la izquierda del cuadro de mensaje. Si no se puede capturar la pantalla, el botón de adjuntar abre directamente el selector de archivos. También puedes arrastrar o pegar archivos en el cuadro.
   - Un mensaje puede llevar hasta 25 MB de archivos.
   - Las imágenes (PNG, JPEG, GIF, WebP) llegan al modelo como imágenes, hasta 8 por mensaje; los demás archivos (hasta 20) se guardan en esta computadora y se enumeran al final de tu mensaje, para que el agente los abra.
   - Quita uno con su × antes de enviar.
   - Los archivos que has adjuntado esperan en el cuadro hasta que los envíes, incluso si vas a otra página (al recargar la página se borran).
-- **Adjuntar una captura de pantalla** (en el mismo menú **+**, en computadoras; donde el navegador no puede hacerla, el **+** es un clip que adjunta archivos): tu navegador te pregunta qué pantalla, ventana o pestaña, y se adjunta una imagen de ella.
+- **Adjuntar una captura de pantalla** está en el menú **+** si puedes capturar la pantalla. Elige una pantalla, ventana o pestaña cuando te lo pida el navegador.
 - **@**: escribe @ y parte del nombre de un archivo para ver una lista de los archivos de la carpeta que coinciden; ↑ ↓ para moverte, Enter o Tab para insertarlo, Esc para cerrar.
 - **/**: al comienzo del mensaje, / muestra los comandos y las habilidades del agente (los de Claude Code), con lo que hace cada uno.
 - **&**: escribe & y parte del título de una sesión para dirigir el mensaje también a otras sesiones; consulta [Dirige a otras sesiones con &](#address-other-sessions-with-).
@@ -816,7 +816,7 @@ Estos mensajes también aparecen en [Configuración → Tareas programadas](/set
 
 El cuadro de mensaje de una sesión tiene el **Agente** de la página de inicio y sus tres opciones **Modelo**, **Esfuerzo** y **Permisos**, en un solo chip junto al **+** (que abre **Opciones**, una hoja que sube desde abajo en un teléfono). El chip nombra el agente y el modelo, y el esfuerzo y los permisos cuando no son los habituales; se vuelve ámbar mientras el agente puede hacerlo todo sin preguntar (**Omitir**, o **Acceso total** de Codex).
 
-Debajo están el resto de las opciones de la página de inicio para esta sesión, en el mismo orden:
+El menú también incluye estos ajustes de la sesión.
 
 - **Cuenta**: otra cuenta se hace cargo de la sesión desde tu siguiente mensaje; se muestra cuando el agente tiene dos o más cuentas.
 - **Confidencial** y **Arena**: se muestran tal como están. Ambas se eligen al empezar una sesión, y un clic indica cómo conseguir la otra.
@@ -1348,6 +1348,7 @@ El botón ⋯ en la esquina superior derecha de una sesión abre su menú. Algun
 
 ## Pregunta a un agente
 
+- «¿Cómo adjunto una captura de pantalla a una sesión nueva?»
 - “¿Qué queda por hacer en este plan y en qué pasos se necesita mi ayuda?”
 - “¿Cómo abro la conversación desde una solicitud en mi bandeja de entrada?”
 - “Empieza una sesión de Claude Code en ~/code/blog en un nuevo worktree que añada un feed RSS, con un límite de gasto de 5 $.”

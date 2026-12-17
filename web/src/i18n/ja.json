@@ -18646,7 +18646,7 @@
   "Under Bot, press Reset Token and copy it, and turn on Message Content Intent.": "「Bot」で「Reset Token」を押してコピーし、「Message Content Intent」をオンにします。",
   "Under Install App, install it to your workspace and copy the Bot User OAuth Token.": "「Install App」でワークスペースにインストールし、Bot User OAuth Tokenをコピーします。",
   "Under an hour": "1時間未満",
-  "Under the box: the agent that does the work{0}, the AI model it thinks with, and the folder on this computer it may use. What you pick stays for next time.": "ボックスの下には、作業をするエージェント{0}、思考に使うAIモデル、使用を許可するこのコンピューター上のフォルダが並びます。選んだ内容は次回も保持されます。",
+  "Choose the model and working folder in the message box. Open Options to choose the program{0} and the agent. Your choices are saved for next time.": "メッセージ欄でモデルと作業フォルダーを選びます。オプションを開くと、プログラム{0}とエージェントを選べます。選択内容は次回のために保存されます。",
   "Underline": "下線",
   "Underline (Ctrl+U)": "下線（Ctrl+U）",
   "Underlined": "下線付き",

@@ -123,7 +123,7 @@ Você ainda pode editar tarefas em **Configurações → Tarefas agendadas**, os
 
 ### Modelo, esforço, permissões e outras opções
 
-A linha logo abaixo tem os seletores da página inicial:
+O editor de tarefas tem seus próprios controles para configurar a nova sessão.
 
 - **Modelo** e **Esforço**: o modelo e o quanto ele pensa. Se você não mexer, valem os padrões do agente.
   - **Automático** vem primeiro no menu **Modelo**, como na página inicial: as sessões da tarefa começam em Melhor, e o agente principal delas pode subir sozinho para Máximo quando um problema se mostra difícil demais (veja [Níveis: um modelo para cada tipo de trabalho](/guide/agents-models#tiers-a-model-for-each-kind-of-job)).

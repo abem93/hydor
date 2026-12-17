@@ -175,7 +175,7 @@ Vous démarrez une session dans un projet depuis le projet lui-même, ou en le c
 Il y a deux façons de faire :
 
 - **Depuis le projet** : cliquez sur le crayon au bout de son titre dans la barre latérale, ou sur **Nouvelle session** en haut de ses détails (sur un téléphone, le crayon). La page de démarrage s’ouvre avec le projet choisi et avec ce que vous y aviez choisi auparavant ; si vous n’y avez encore rien choisi, avec son agent s’il en a un.
-- **Depuis la page de démarrage** : ouvrez la pastille du dossier dans la rangée sous la zone de message. Son menu comporte deux courtes listes et un dernier élément :
+- **Depuis la page d’accueil**, ouvrez **Dossier** ou le projet actuel dans la zone de message. Le menu contient deux courtes listes et un dernier élément.
   - **Projets** : les cinq les plus récemment actifs (et celui qui est choisi, s’il n’en fait pas partie), chacun avec sa marque, son nom et son dossier. **Nouveau**, à côté du titre, crée un projet et le choisit.
   - **Dossiers** : le dossier en cours d’utilisation et ceux que vous avez utilisés en dernier.
   - **Nouveau dossier de tâche**.
@@ -184,7 +184,7 @@ Il y a deux façons de faire :
 
 Quand vous choisissez un projet, la pastille affiche sa marque et son nom à la place d’un dossier, et la session travaillera dans le dossier du projet.
 
-Dans un projet où vous n’avez encore rien choisi, la pastille **Agent** affiche l’agent propre au projet s’il en a un, avec le programme, le modèle et les autorisations que cet agent suggère, sinon **Général** ; dans un projet où vous avez déjà fait des choix, elle affiche ce que vous y avez choisi. Vous pouvez toujours modifier chacun d’eux avant de démarrer. Saisissez ensuite votre message et cliquez sur **Début**.
+Si vous n’avez encore rien choisi pour ce projet, **Options → Agent** affiche l’agent du projet s’il en a un, ou **Général**. L’agent du projet peut suggérer un programme, un modèle et des autorisations. Si vous avez déjà fait un choix pour ce projet, il s’affiche. Vous pouvez modifier ces réglages avant de saisir votre message et de cliquer sur **Début**.
 
 Chaque projet garde ses propres choix sur la page de démarrage : son programme, son modèle, son effort, ses autorisations, son agent, sa mémoire, son plafond de dépenses, **Confidentielle** et **Nouveau worktree** (voir [Ce dont se souvient la page de démarrage](/guide/sessions#what-the-start-page-remembers)). La page de démarrage retient le projet pour votre prochaine session, sur tout appareil que vous utilisez. Pour retravailler en dehors de lui, choisissez un dossier ou **Nouveau dossier de tâche** dans le même menu. Si un projet que vous aviez choisi est supprimé, la page de démarrage garde son dossier mais plus le projet.
 
@@ -389,7 +389,7 @@ Un projet peut avoir un agent conçu pour lui, avec **Un agent pour lui** quand 
 | Des images et des vidéos | un designer |
 | Des diapositives | un présentateur |
 
-Il porte le nom du projet (« Ingénieur Boutique »), travaille uniquement dans le projet et dans son dossier et, sauf si le projet désigne un autre agent, les sessions du projet démarrent avec lui. Modifiez-le comme n’importe lequel de vos agents. Quand vous créez un projet depuis la page de démarrage, sa pastille **Agent** passe à cet agent une fois qu’il est prêt, sauf si vous avez choisi un autre agent entre-temps.
+L’agent porte le nom du projet (« Ingénieur de la boutique ») et travaille uniquement dans ce projet et son dossier. Les nouvelles sessions utilisent cet agent, sauf si le projet en désigne un autre. Vous pouvez le modifier comme vos autres agents. Lorsque vous créez un projet depuis la page d’accueil, **Options → Agent** sélectionne l’agent du projet dès qu’il est prêt, sauf si vous en avez sélectionné un autre entre-temps.
 
 ### Règles
 

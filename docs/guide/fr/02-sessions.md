@@ -6,9 +6,9 @@ Une session est une conversation avec un agent, dans un dossier : vous dites ce 
 
 ## Démarrer une session
 
-**Nouvelle session**, en haut de la barre latérale, ouvre la page de démarrage. Écrivez ce que vous voulez obtenir dans la zone de message, vérifiez la rangée de choix en dessous, puis appuyez sur Entrée (ou sur **Début** ; sur un téléphone, sur la flèche ronde). La page de la session s’ouvre aussitôt, avec votre message et l’agent déjà à l’œuvre (**En cours**).
+**Nouvelle session**, en haut de la barre latérale, ouvre la page de démarrage. Écrivez ce que vous voulez obtenir dans la zone de message, vérifiez les réglages dans la zone de message, puis appuyez sur Entrée (ou sur **Début** ; sur un téléphone, sur la flèche ronde). La page de la session s’ouvre aussitôt, avec votre message et l’agent déjà à l’œuvre (**En cours**).
 
-![La page de démarrage : la zone de message, et en dessous la rangée de choix Fonctionne avec, Modèle, Dossier, Agent et Options](images/sessions-start.webp)
+![La page d’accueil avec le modèle, le dossier et les options dans la zone de message](images/sessions-start.webp)
 
 Si la session ne peut pas démarrer, sa page en donne la raison, et **Retour à la page de démarrage** remet votre message (et ce que vous aviez joint) dans la zone de saisie.
 
@@ -28,11 +28,11 @@ Un instant après son démarrage, la session reçoit son titre : quelques mots r
 
 Pendant le démarrage de la session, vous pouvez préparer votre prochain message et l’envoyer quand il est prêt.
 
-La rangée sous la zone de message contient **Fonctionne avec**, **Modèle**, **Dossier** (ou **Projet**), **Agent** et, tout au bout, **Options**. Sur un téléphone, chacun s’ouvre dans une feuille qui monte du bas de l’écran.
+Dans la zone de message, choisissez le **Modèle** et le **Dossier** ou le **Projet**. Ouvrez les **Options** pour accéder à **Fonctionne avec**, **Agent**, **Effort**, **Autorisations** et aux autres réglages. Sur téléphone, ces menus s’ouvrent depuis le bas de l’écran.
 
 ### Choisir l’agent et son modèle
 
-**Fonctionne avec** liste côte à côte tous les programmes que vous pouvez utiliser :
+Sous **Options → Fonctionne avec**, vous trouvez les programmes disponibles et choisissez où les exécuter.
 
 - **Claude Code** : l’agent d’Anthropic, avec un forfait Claude ou une clé d’API.
 - **Codex** : l’agent d’OpenAI, avec un forfait ChatGPT ou une clé d’API.
@@ -83,7 +83,7 @@ Selon l’agent, une session reçoit ou non un nouveau dossier de tâche par dé
 
 ### Choisir un agent
 
-**Agent** détermine en tant que qui la session travaille :
+Dans **Options → Agent**, choisissez qui prend en charge la session.
 
 - **Général** (tant que vous n’en choisissez pas un autre ; dans un projet qui a son propre agent, cet agent).
 - **Chercheur**, **Rédacteur**, **Développeur**, **Tuteur**, **Planificateur**, **Analyste** ou **Créateur d’apps**.
@@ -95,7 +95,7 @@ Survolez-en un pour lire ce qu’il fait et quels programme et modèle il utilis
 
 **Options** regroupe le reste. Sa pastille affiche « Options », ou nomme ce que vous avez réglé différemment de l’usage habituel, par exemple « Effort élevé · Plan · Plafond 5,00 $ ». Sur un ordinateur, son menu se termine par un rappel : Shift+Tab dans la zone de message change d’autorisations.
 
-![Le menu Options sur la page de démarrage : Effort, Autorisations, Confidentielle, Mémoire, Plafond de dépenses, Essaim, But, Recherche et Arène](images/sessions-options.webp)
+![Le menu Options de la page d’accueil avec Fonctionne avec, Agent, Effort, Autorisations et d’autres réglages](images/sessions-options.webp)
 
 - **Effort** : l’intensité de réflexion du modèle.
   - **Par défaut** utilise le niveau propre au modèle, puis viennent les niveaux que le modèle propose : **Bas** (raisonnement rapide et léger), **Moyen** (équilibré), **Élevé** (raisonnement plus poussé), **Xhigh** (raisonnement très poussé), **Max** (raisonnement maximal), et sur certains modèles **Minimal**, **Aucun** ou **Ultra**.
@@ -236,12 +236,12 @@ Ce que vous copiez hors de la session, ou ouvrez ou envoyez vous-même depuis ai
 
 ### Joindre des fichiers, désigner des fichiers, utiliser des commandes
 
-- **Joindre des fichiers** (le **+** à gauche de la rangée du bas de la zone de message), déposez des fichiers sur la zone de message, ou collez-y des images et des fichiers.
+- Choisissez **Joindre des fichiers** dans le menu **+**, à gauche de la zone de message. Si la capture d’écran est indisponible, le bouton de pièce jointe ouvre directement le sélecteur de fichiers. Vous pouvez aussi déposer ou coller des fichiers dans la zone.
   - Un message peut contenir jusqu’à 25 Mo de fichiers.
   - Les images (PNG, JPEG, GIF, WebP) sont envoyées au modèle en tant qu’images, jusqu’à 8 par message ; les autres fichiers (jusqu’à 20) sont enregistrés sur cet ordinateur et listés à la fin de votre message, afin que l’agent les ouvre.
   - Retirez-en un avec son × avant l’envoi.
   - Les fichiers joints restent dans la zone jusqu’à leur envoi, même si vous passez à une autre page (recharger la page les efface).
-- **Joindre une capture d’écran** (dans le même menu **+**, sur ordinateur ; là où le navigateur ne peut pas en faire, le **+** devient un trombone qui joint des fichiers) : votre navigateur demande quel écran, quelle fenêtre ou quel onglet, et une image de celui-ci est jointe.
+- **Joindre une capture d’écran** se trouve dans le menu **+** lorsque la capture est disponible. Choisissez un écran, une fenêtre ou un onglet quand le navigateur vous le demande.
 - **@** : saisissez @ et une partie du nom d’un fichier pour lister les fichiers correspondants du dossier ; ↑ ↓ pour vous déplacer, Entrée ou Tab pour l’insérer, Échap pour fermer.
 - **/** : tout au début du message, / liste les commandes et les compétences de l’agent (celles de Claude Code), avec ce que fait chacune.
 - **&** : saisissez & et une partie du titre d’une session pour adresser aussi le message à d’autres sessions ; voir [Adresser d’autres sessions avec &](#address-other-sessions-with-).
@@ -816,7 +816,7 @@ Ces messages figurent aussi dans [Paramètres → Tâches planifiées](/settings
 
 La zone de message d’une session reprend le choix **Agent** de la page de démarrage et ses trois choix **Modèle**, **Effort** et **Autorisations**, dans une seule pastille à côté du **+** (elle ouvre **Options**, une feuille qui monte du bas sur un téléphone). La pastille nomme l’agent et le modèle, ainsi que l’effort et les autorisations lorsqu’ils ne sont pas ceux d’usage ; elle devient ambrée tant que l’agent peut tout faire sans demander (**Contourner**, ou **Accès complet** de Codex).
 
-En dessous se trouvent les autres options de la page de démarrage pour cette session, dans le même ordre :
+Le menu contient aussi ces réglages pour la session.
 
 - **Compte** : un autre compte prend le relais de la session dès votre prochain message ; affiché lorsque l’agent a au moins deux comptes.
 - **Confidentielle** et **Arène** : affichées telles quelles. Les deux se choisissent au démarrage d’une session, et un clic indique comment obtenir l’autre.
@@ -1348,6 +1348,7 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 
 ## Demander à un agent
 
+- « Comment joindre une capture d’écran à une nouvelle session ? »
 - « Que reste-t-il à faire dans ce plan et quelles étapes nécessitent mon intervention ? »
 - « Comment ouvrir la conversation à partir d’une demande dans ma boîte de réception ? »
 - « Démarre une session Claude Code dans ~/code/blog dans un nouveau worktree qui ajoute un flux RSS, avec un plafond de dépenses de 5 $. »

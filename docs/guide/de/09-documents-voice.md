@@ -15,7 +15,7 @@ Und du kannst sprechen, statt zu tippen, dir Antworten vorlesen lassen oder die 
 
 Jeder Agent, den die App ausführt, kann Dokumente lesen: Claude Code, Codex, Custom und die Agenten, die ACP sprechen und MCP-Server unterstützen. Du musst vorher nichts umwandeln. Gib ihm das Dokument auf eine dieser Arten:
 
-1. **An deine Nachricht anhängen**: die Büroklammer (**Dateien anhängen**) im Nachrichtenfeld, oder zieh die Datei auf das Feld, oder füge sie ein.
+1. **Hänge es an deine Nachricht an**. Wähle **Dateien anhängen** im Menü **+**. Ohne Bildschirmaufnahme kannst du die Schaltfläche direkt verwenden. Du kannst die Datei auch ins Nachrichtenfeld ziehen oder einfügen.
    - Bilder gehen als Bilder an das Modell.
    - Jede andere Datei wird auf dem Computer gespeichert, auf dem Hydor läuft, und ihr Pfad wird deiner Nachricht hinzugefügt, damit der Agent sie öffnen kann.
    - Eine Nachricht kann bis zu 25 MB an Dateien enthalten.

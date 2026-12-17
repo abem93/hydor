@@ -123,7 +123,7 @@ Vous pouvez toujours modifier les tâches dans **Paramètres → Tâches planifi
 
 ### Modèle, effort, autorisations et autres options
 
-La ligne située en dessous reprend les sélecteurs de la page de démarrage :
+L’éditeur de tâches dispose de ses propres commandes pour régler la nouvelle session.
 
 - **Modèle** et **Effort** : le modèle et l’intensité de sa réflexion. Si vous n’y touchez pas, ce sont les valeurs par défaut de l’agent.
   - **Automatique** arrive en premier dans le menu **Modèle**, comme sur la page de démarrage : les sessions de la tâche démarrent sur Meilleur, et leur agent principal peut passer lui-même à Max lorsqu’un problème s’avère trop difficile (voir [Niveaux : un modèle pour chaque type de travail](/guide/agents-models#tiers-a-model-for-each-kind-of-job)).

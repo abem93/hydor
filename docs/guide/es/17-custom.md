@@ -32,15 +32,15 @@ Custom lee los archivos `AGENTS.md` o `CLAUDE.md` del proyecto y sigue tus [Paut
 
 ## Empezar una sesión con Custom
 
-Eliges Custom en el menú **Agente** de la página de inicio y luego un modelo en **Modelo**.
+Eliges Custom en el menú **Opciones → Se ejecuta en** de la página de inicio y luego un modelo en **Modelo**.
 
 ![El menú Agente de la página de inicio: Claude Code, Codex y Custom («Cualquier modelo: OpenRouter, Ollama, vLLM»), dónde se ejecuta, y Modelos para Custom](images/custom-agent.webp)
 
-1. En la página de inicio, haz clic en **Agente** y elige **Custom** («Cualquier modelo: OpenRouter, Ollama, vLLM»).
+1. En la página de inicio, haz clic en **Opciones → Se ejecuta en** y elige **Custom** («Cualquier modelo: OpenRouter, Ollama, vLLM»).
 2. Haz clic en **Modelo** y elige uno de tus modelos, o **Automático** cuando el menú lo ofrezca.
    - Los niveles de Custom se rellenan solos con los modelos que tiene: primero los de tu plan de Claude, luego los de tu plan de ChatGPT, luego los de tu plan de Grok y después los que añadiste que no están en esta computadora.
    - Cuando su nivel Mejor nombra un modelo, una sesión en Automático empieza con él y dirige a los subagentes (consulta [Niveles: un modelo para cada tipo de trabajo](/guide/agents-models#tiers-a-model-for-each-kind-of-job)).
-   - Si la lista está vacía, añade primero un modelo: **Agente** → **Modelos para Custom**.
+   - Si la lista está vacía, añade primero un modelo: **Opciones → Se ejecuta en** → **Modelos para Custom**.
 3. En **Opciones**, elige **Permisos** (consulta [Elegir qué puede hacer Custom sin preguntar](#choose-what-custom-may-do-without-asking)). **Esfuerzo** se ofrece para un modelo que razona; para los demás modelos, Custom no tiene ajuste de Esfuerzo. Lo que ofrece depende del modelo:
    - un modelo de tu plan de Claude, ChatGPT o Grok: los esfuerzos que su programa enumera para él (mientras esté elegido **Predeterminado**, los del propio programa);
    - un [modelo de OpenRouter](/guide/agents-models#effort-for-openrouter-models): los esfuerzos que OpenRouter enumera para él (medio mientras esté elegido **Predeterminado**);

@@ -23,7 +23,7 @@ What changes:
 
 - **The sidebar is a drawer.** Tap **Menu** (≡) at the top left of a page or session to open it. It fills the screen, with your sessions, the inbox and the tools; tap a session or a tool to go there, or **Close menu** (✕) to go back.
 - **Pickers open as sheets.** They rise from the bottom of the screen, clear of the keyboard, with the page dimmed behind. Dialogs rise from the bottom too.
-  - On the start page, the menus for the program, the model, the folder, the agent and **Options** are sheets; a setting under **Options** opens over its sheet.
+  - On the start page, **Model**, **Folder** and **Options** in the message box open as sheets. Settings inside **Options**, including **Runs on** and **Agent**, open above that sheet.
   - In a session, the message box's chip for the model (and its effort and permissions) opens a sheet the same way.
 - **One thing at a time.** Settings is a list, each section on a page of its own. Files shows one folder, named at the top (tap the name for the places, **‹** for the folder above), then a file on its own page with **Back**. The Git page lists your repositories, then opens one with a back arrow.
 - **Touch instead of a mouse.** In Files, a row's ⋯ opens its menu, and pressing and holding a row picks it, to act on several at once. The editor wraps long lines. The Terminal page adds a row of keys phones lack (Ctrl, Alt, Esc, Tab, the arrows and more).
@@ -438,7 +438,7 @@ To be asked, the laptop must be connected: Hydor running there and the laptop aw
 
 ## Run a session in the cloud
 
-A session can run on a machine of its own at a cloud provider instead of this computer: **Runs on** → **In the cloud** on the start page. Hydor starts a box at a provider you have a key for, installs Hydor there, joins it as one of your machines, copies the folder and starts the session.
+A session can run on a machine of its own at a cloud provider instead of this computer: **Options → Runs on** → **In the cloud** on the start page. Hydor starts a box at a provider you have a key for, installs Hydor there, joins it as one of your machines, copies the folder and starts the session.
 
 ![Settings, Cloud: the three providers with an Add key button each, and the boxes running](images/devices-cloud.webp)
 
@@ -458,8 +458,8 @@ The key stays in the vault for Hydor's server alone: no agent can use it or see 
 
 ### Start a session in the cloud
 
-1. On the start page, open **Runs on** and pick **In the cloud**, under **Where it runs**.
-2. Pick the provider and a size. Each size shows its price per hour. **Use it** keeps the choice, and **Runs on** shows a cloud beside the program.
+1. On the start page, open **Options → Runs on** and pick **In the cloud**, under **Where it runs**.
+2. Pick the provider and a size. Each size shows its price per hour. **Use it** keeps the choice, and a cloud appears beside **Options** in the message box.
 3. Write your message and press **Start**. A dialog shows the price per hour again, when the box is removed, what is sent (a repository's branch at its last commit, or the folder), how the changes come back, and whether the box's agent is signed in from here. Nothing starts until you click **Start the box**.
 4. The dialog follows the steps: starting the box, installing Hydor there, joining it as a machine, copying the folder and starting the session. Then the session opens on the box, as on any of your [other machines](#use-other-machines-from-one-app).
 
@@ -590,7 +590,7 @@ How pull requests are opened and followed: [Open a pull request from a session](
 - "Which of my machines can open this one through their own connection, and are they connected right now?"
 - "Stop letting my home server open this machine."
 - "Which sessions finished on my other machines while I was away?"
-- "Which cloud boxes are running, and what have they cost so far?"
+- “Where do I choose a cloud machine for a new session, and which cloud boxes are already running?”
 - "Bring the changes back from my cloud box and remove it."
 - "Remove cloud boxes after 15 minutes of idle time instead of 30."
 - "Which tokens let other agents read just one project’s memory?"

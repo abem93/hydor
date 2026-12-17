@@ -273,7 +273,7 @@ Lo que conservaste en un proyecto antes de que Hydor hiciera esto obtiene sus ar
 Para que una sesión nueva empiece con algunos archivos:
 
 1. En una computadora, selecciona hasta 20 archivos o carpetas y elige **Nueva sesión** en el inspector o la barra inferior. El menú de un archivo también ofrece **Empezar una sesión con él**. En el teléfono, selecciona los archivos y toca **Empezar una sesión**.
-2. Se abre la página de inicio con ellos en el cuadro de mensaje, cada uno marcado como “en esta computadora”. Quita uno con su ✕, añade archivos de tu dispositivo con el clip, y elige el agente y la carpeta como de costumbre.
+2. Se abre la página de inicio con los archivos en el cuadro de mensaje, marcados como «en esta computadora». Quita un archivo con su ✕ o usa **Adjuntar archivos** para añadir uno de tu dispositivo. Elige la carpeta en el cuadro y el agente en **Opciones → Agente**.
 3. Escribe qué hacer con ellos y pulsa **Inicio**.
 
 El mensaje le da al agente las rutas en esta computadora. No hace falta subir nada. Las imágenes (PNG, JPEG, GIF y WebP de hasta 5 MB) también se envían al modelo.

@@ -11716,7 +11716,7 @@
   "This computer": "这台电脑",
   "This computer is a little small for AI models. Pay as you go gives you the best ones without needing a strong computer, and you can add it any time.": "这台电脑跑 AI 模型有点吃力。按用量付费不需要很强的电脑就能用上最好的模型，而且随时都可以添加。",
   "Try it: put one in the box": "试一试：放一个到消息框里",
-  "Under the box: the agent that does the work{0}, the AI model it thinks with, and the folder on this computer it may use. What you pick stays for next time.": "消息框下面：做事的智能体{0}、它用来思考的 AI 模型，以及它可以使用的这台电脑上的文件夹。你选的会留到下次。",
+  "Choose the model and working folder in the message box. Open Options to choose the program{0} and the agent. Your choices are saved for next time.": "在消息框中选择模型和工作文件夹。打开选项以选择程序{0}和智能体。你的选择会保存供下次使用。",
   "vLLM needs an NVIDIA GPU or a Mac with Apple silicon, and neither is here": "vLLM 需要 NVIDIA GPU 或搭载 Apple 芯片的 Mac，这里两者都没有",
   "Voices and sounds": "语音和声音",
   "Watch it work": "看它工作",

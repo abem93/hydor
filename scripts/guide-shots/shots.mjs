@@ -121,7 +121,9 @@ const startMenu = (id, label, o = {}) => ({
       await p.click('textarea');
       await p.type(o.text);
     }
-    await p.click(chip('[data-tour="composer"]', label), { wait: 700 });
+    const nested = label === 'Agent' || label === 'Runs on';
+    await p.click(chip('[data-tour="composer"]', nested ? 'Options' : label), { wait: 700 });
+    if (nested) await p.click(chip('[role="dialog"]', label), { wait: 700 });
     if (o.then) await o.then(p);
     await p.park();
     await sleep(400);
@@ -516,7 +518,7 @@ export const SHOTS = [
       return p.shot(ctx.file, { clip: await main(p) });
     },
   },
-  startMenu('agents-models', 'Claude Code'),
+  startMenu('agents-models', 'Runs on'),
   startMenu('research', 'Options', {
     text: 'Which heat pumps work best below −20 °C? Compare the models sold in Maine.',
     alone: true,

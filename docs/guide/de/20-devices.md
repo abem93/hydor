@@ -23,7 +23,7 @@ Was sich ändert:
 
 - **Die Seitenleiste ist ein Drawer.** Tippe oben links auf einer Seite oder in einer Sitzung auf **Menü** (≡), um sie zu öffnen. Sie füllt den Bildschirm, mit deinen Sitzungen, dem Posteingang und den Werkzeugen. Tippe auf eine Sitzung oder ein Werkzeug, um dorthin zu gehen, oder auf **Menü schließen** (✕), um zurückzukehren.
 - **Auswahlmenüs öffnen sich als Sheets.** Sie fahren vom unteren Bildschirmrand hoch, oberhalb der Tastatur, und die Seite dahinter wird abgedunkelt. Auch Dialoge fahren von unten hoch.
-  - Auf der Startseite sind die Menüs für das Programm, das Modell, den Ordner, den Agenten und **Optionen** Sheets. Eine Einstellung unter **Optionen** öffnet sich über ihrem Sheet.
+  - Auf der Startseite öffnen sich **Modell**, **Ordner** und **Optionen** im Nachrichtenfeld als Menüs vom unteren Bildschirmrand. Einstellungen unter **Optionen**, darunter **Ausführungsumgebung** und **Agent**, öffnen sich darüber.
   - In einer Sitzung öffnet der Chip für das Modell (und seinen Aufwand und die Berechtigungen) im Nachrichtenfeld auf die gleiche Weise ein Sheet.
 - **Eins nach dem anderen.** Die Einstellungen sind eine Liste, jeder Abschnitt auf einer eigenen Seite. Dateien zeigt einen Ordner, oben benannt (tippe auf den Namen für die Orte, auf **‹** für den übergeordneten Ordner), dann eine Datei auf einer eigenen Seite mit **Zurück**. Die Git-Seite listet deine Repositories auf und öffnet dann eines mit einem Zurück-Pfeil.
 - **Touch statt Maus.** In Dateien öffnet das ⋯ einer Zeile ihr Menü, und langes Drücken auf eine Zeile wählt sie aus, um mehrere auf einmal zu bearbeiten. Der Editor bricht lange Zeilen um. Die Terminal-Seite ergänzt eine Tastenreihe mit Tasten, die Handys fehlen (Strg, Alt, Esc, Tab, die Pfeile und mehr).
@@ -438,7 +438,7 @@ Damit gefragt werden kann, muss der Laptop verbunden sein: Hydor läuft darauf u
 
 ## Eine Sitzung in der Cloud ausführen
 
-Eine Sitzung kann statt auf diesem Computer auf einem eigenen Computer bei einem Cloud-Anbieter laufen: **Ausführungsumgebung** → **In der Cloud** auf der Startseite. Hydor startet eine Box bei einem Anbieter, für den du einen Key hast, installiert Hydor dort, bindet sie als einen deiner Computer ein, kopiert den Ordner und startet die Sitzung.
+Eine Sitzung kann statt auf diesem Computer auf einem eigenen Computer bei einem Cloud-Anbieter laufen: **Optionen → Ausführungsumgebung** → **In der Cloud** auf der Startseite. Hydor startet eine Box bei einem Anbieter, für den du einen Key hast, installiert Hydor dort, bindet sie als einen deiner Computer ein, kopiert den Ordner und startet die Sitzung.
 
 ![Einstellungen, Cloud: die drei Anbieter mit je einem Button „Key hinzufügen“ und die laufenden Boxen](images/devices-cloud.webp)
 
@@ -458,8 +458,8 @@ Der Key bleibt im Tresor allein für den Server von Hydor: Kein Agent kann ihn n
 
 ### Eine Sitzung in der Cloud starten
 
-1. Öffne auf der Startseite **Ausführungsumgebung** und wähle unter **Ausführungsort** **In der Cloud**.
-2. Wähle den Anbieter und eine Größe. Jede Größe zeigt ihren Preis pro Stunde. **Benutze es** behält die Auswahl, und **Ausführungsumgebung** zeigt eine Wolke neben dem Programm.
+1. Öffne auf der Startseite **Optionen → Ausführungsumgebung** und wähle unter **Ausführungsort** **In der Cloud**.
+2. Wähle den Anbieter und eine Größe. Für jede Größe siehst du den Preis pro Stunde. **Benutze es** übernimmt deine Wahl. Im Nachrichtenfeld erscheint eine Wolke neben **Optionen**.
 3. Schreibe deine Nachricht und drücke auf **Starten**. Ein Dialog zeigt noch einmal den Preis pro Stunde, wann die Box entfernt wird, was gesendet wird (der Branch eines Repositorys beim letzten Commit oder der Ordner), wie die Änderungen zurückkommen und ob der Agent der Box von hier aus angemeldet wird. Nichts startet, bis du auf **Box starten** klickst.
 4. Der Dialog zeigt die Schritte: die Box starten, Hydor dort installieren, sie als Computer einbinden, den Ordner kopieren und die Sitzung starten. Dann öffnet sich die Sitzung auf der Box, wie auf deinen [anderen Computern](#use-other-machines-from-one-app).
 
@@ -590,7 +590,7 @@ Wie Pull-Requests geöffnet und verfolgt werden: [Einen Pull-Request aus einer S
 - „Welche meiner Computer können diesen über ihre eigene Verbindung öffnen, und sind sie gerade verbunden?“
 - „Erlaube meinem Heimserver nicht mehr, diesen Computer zu öffnen.“
 - „Welche Sitzungen wurden auf meinen anderen Computern beendet, während ich weg war?“
-- „Welche Cloud-Boxen laufen, und was haben sie bisher gekostet?“
+- „Wo wähle ich für eine neue Sitzung einen Cloud-Computer aus, und welche Cloud-Boxen laufen bereits?“
 - „Hol die Änderungen von meiner Cloud-Box zurück und entferne sie.“
 - „Entferne Cloud-Boxen nach 15 Minuten Leerlauf statt nach 30.“
 - „Welche Token erlauben anderen Agenten, nur das Memory eines Projekts zu lesen?“

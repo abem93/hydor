@@ -832,7 +832,7 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
       next: () => (useDefaultBrowser.getState().now?.state === 'yes' ? 'Next' : 'Skip'),
     });
   const names = [claude && 'Claude Code', codex && 'Codex', has('grok') && 'Grok Build', has('google') && 'Antigravity CLI', models && 'Custom with your models', has('agents') && 'the agents you added'].filter((x): x is string => !!x);
-  // The app arrives in this order, the message box before the row under it.
+  // The tour introduces the message box before Options and its model and folder choices.
   list.push(
     {
       id: 'composer',
@@ -850,7 +850,7 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
       route: '/',
       icon: <SlidersHorizontal size={16} />,
       title: 'Choose who does it, and where',
-      body: `Under the box: the agent that does the work${names.length ? ` (${either(names)})` : ''}, the AI model it thinks with, and the folder on this computer it may use. What you pick stays for next time.`,
+      body: `Choose the model and working folder in the message box. Open Options to choose the program${names.length ? ` (${either(names)})` : ''} and the agent. Your choices are saved for next time.`,
     },
     {
       id: 'pickers',

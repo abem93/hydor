@@ -123,7 +123,7 @@ You can still edit tasks in **Settings → Scheduled tasks**, an agent’s sched
 
 ### Model, effort, permissions and other options
 
-The row under them has the pickers of the start page:
+The task editor has its own controls for the settings a new session uses.
 
 - **Model** and **Effort**: the model and how hard it thinks. Left alone otherwise, the agent's defaults.
   - **Automatic** comes first in the **Model** menu, as on the start page: the task's sessions start on Best, and their main agent may move itself to Max when a problem proves too hard (see [Tiers: a model for each kind of job](/guide/agents-models#tiers-a-model-for-each-kind-of-job)).

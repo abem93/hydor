@@ -10,12 +10,12 @@ A session is one conversation with an agent in one folder. This part covers star
 
 How the start page and the folder menu work, what the app remembers for each place, and how sessions get their names.
 
-![The start page: the message box, and under it the row of choices Runs on, Model, Folder, Agent and Options](guide/images/sessions-start.webp)
+![The start page with model, folder and Options inside the message box](guide/images/sessions-start.webp)
 
 - **Start in any folder.** Start a Claude Code or Codex session in any folder, optionally in a worktree of its own (a new branch in a separate folder, so several agents can change one repository at once).
   - The folder menu lists your projects and the folders you used last under their own headings, each with where it is (a project's own folder only as the project), with Browse for any other folder and a new task folder.
   - It opens on the side of its chip with more room and fits without scrolling.
-  - Pick the model, how hard it thinks, and what it may do without asking you.
+  - Pick the model and folder in the message box. **Options** holds **Runs on** (the program and where it runs, including the cloud), **Agent**, **Effort** and **Permissions**. Use **+** to attach files or screenshots where capture is supported. On phones without capture, the attachment button opens the file picker directly.
 - **The start page remembers what you pick** for each project, each folder and the new task folder separately, on any device.
   - It keeps the program with its model, effort and permissions, the agent, memory, a spending cap (it asks you at 50% and 80% of it unless you change that), Confidential and the worktree switch.
   - A place you have not used opens with the defaults (the project's own agent, else General).
@@ -28,11 +28,12 @@ How the start page and the folder menu work, what the app remembers for each pla
   - **Build memory, then start** holds your message while the most important part is written (the session says Building memory, the card shows the progress, with Start now and Stop building) and sends it when that is read. What you send meanwhile goes after your first message, and the waiting survives a restart.
   - **Start without memory** starts now and does not ask that project for a week.
   - **Don't ask for this project** never asks again.
-- **Starter ideas** sit under the start page's empty message box ("Ask for anything: research, documents, plans, code.").
+- **Recent sessions** lists up to three sessions under the message box on desktop and phone, with active sessions first. **While you were away** appears in the same header when there’s activity to catch up on.
+  - **Today** appears below the sessions, for example, “Today · 7 sessions · 12 file edits · $0.84”. The amount is estimated at API prices. Point to it for the number of lines changed, tokens and prompts.
+- **Starter ideas** are folded under their heading when recent sessions exist and expanded otherwise. The start page opens straight into the message box.
   - They are three example requests that change each day (everyday work, research, documents, and code in a code folder), two of your apps (the ones you run most, else Deep research report and Trip planner) and an automation ("Every Monday at 8:00, send me …").
   - An example or the automation fills the box to change and send; an app opens its form.
   - They fold away as you type. Hide puts them away on every device (Settings → General → Starter ideas brings them back). On a phone they are one row that scrolls sideways.
-  - Under them, Today in a line: "Today · 7 sessions · 12 file edits · $0.84". The money is at API prices, which on a plan is not what you pay (its hover says so, with the lines, tokens and prompts).
 - **Sessions name themselves.** A moment after one starts with a request, the helper model gives it a title of a few words ("Weekend trip to Lisbon").
   - It shows in the sidebar, the header and the search box instead of the start of the message, and is passed to Claude Code and Codex for their own lists.
   - Nothing shows in the conversation; sessions started together with the same request share one title; a title you give it with Rename always stays.
@@ -190,9 +191,9 @@ The rail, the sidebar's groups, folders for sessions, and picking several rows a
 
 ![While you were away, opened to what failed: each row has the start of its last reply or what went wrong, how it ended and when](guide/images/start-away.webp)
 
-Under the start page's message box (above the starter ideas) shows what happened since your last visit, folded to a line with what matters first ("1 needs you · 1 failed · 3 done · next: Morning brief at 07:30 · Since yesterday 18:40").
+**While you were away** in the **Recent sessions** header sums up what happened since your last visit in a line with the most important items first, such as “1 needs you · 1 failed · 3 done”.
 
-- **Opening it.** Each part of the line opens it to just those (on a phone the whole line opens it, the time in the opened header). It stays folded until you open it, and as you left it on each device. Up to six rows are shown, most important first.
+- **Opening it.** On a computer, you can select a count to show just those items. On a phone, tap the summary to open it. The open panel shows how far back it goes. It remembers whether you left it open on each device. Up to six rows are shown, most important first.
 - **What it holds:**
   - what waits on you (approvals, questions, forms and calls held in the Outbox answered right there with the Inbox's own cards);
   - sessions that finished Done or Failed and that you have not opened since (the start of the last reply or the error, and the files made, each opening in Files; one whose subagents, background tasks or jobs still run waits until they end);

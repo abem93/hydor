@@ -18644,7 +18644,7 @@
   "Under Bot, press Reset Token and copy it, and turn on Message Content Intent.": "En Bot, pulsa Reset Token y cópialo, y activa Message Content Intent.",
   "Under Install App, install it to your workspace and copy the Bot User OAuth Token.": "En Install App, instálala en tu espacio de trabajo y copia el Bot User OAuth Token.",
   "Under an hour": "Menos de una hora",
-  "Under the box: the agent that does the work{0}, the AI model it thinks with, and the folder on this computer it may use. What you pick stays for next time.": "Bajo el cuadro: el agente que hace el trabajo{0}, el modelo de IA con el que piensa y la carpeta de esta computadora que puede usar. Lo que elijas se mantiene para la próxima vez.",
+  "Choose the model and working folder in the message box. Open Options to choose the program{0} and the agent. Your choices are saved for next time.": "Elige el modelo y la carpeta de trabajo en el cuadro de mensaje. Abre Opciones para elegir el programa{0} y el agente. Tus elecciones se guardarán para la próxima vez.",
   "Underline": "Subrayado",
   "Underline (Ctrl+U)": "Subrayado (Ctrl+U)",
   "Underlined": "Subrayado",

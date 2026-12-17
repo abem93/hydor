@@ -273,7 +273,7 @@ Dinge, die du in einem Projekt behalten hast, bevor Hydor das tat, bekommen ihre
 So startet eine neue Sitzung mit einigen Dateien:
 
 1. Wähle auf dem Computer bis zu 20 Dateien oder Ordner aus und klicke rechts im Inspektor oder unten in der Leiste auf **Neue Sitzung**. Im Menü einer einzelnen Datei gibt es auch **Sitzung damit starten**. Auf dem Handy wählst du die Dateien aus und tippst auf **Sitzung starten**.
-2. Die Startseite öffnet sich mit den Dateien im Nachrichtenfeld, jede mit dem Vermerk „auf diesem Computer“. Entferne eine mit ihrem ✕, füge mit der Büroklammer Dateien von deinem Gerät hinzu und wähle wie gewohnt Agent und Ordner aus.
+2. Die Startseite öffnet sich mit den Dateien im Nachrichtenfeld, jeweils mit dem Vermerk „auf diesem Computer“. Mit ✕ entfernst du eine Datei, mit **Dateien anhängen** fügst du eine von deinem Gerät hinzu. Wähle den Ordner im Nachrichtenfeld und den Agenten unter **Optionen → Agent**.
 3. Tippe, was damit geschehen soll, und drücke auf **Starten**.
 
 In der Nachricht erhält der Agent die Pfade auf diesem Computer. Du musst nichts hochladen. Bilder (PNG, JPEG, GIF und WebP bis 5 MB) gehen zusätzlich an das Modell.

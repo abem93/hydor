@@ -1,18 +1,18 @@
-// The Custom topic's pictures (docs/guide/17-custom.md): the start page's Agent menu with Custom in it, its Permissions
+// The Custom topic's pictures (docs/guide/17-custom.md): the start page's Runs on menu with Custom in it, its Permissions
 // menu, the card a command waits on, and Settings → Capabilities → Custom. Ids: custom-<part>.
 
 export default ({ sleep, around, main, last, button, anyButton, chip, settingsShot, sessionPart }) => {
   const composer = '[data-tour="composer"]';
-  /** The start page with Custom picked in the Agent menu. */
+  /** The start page with Custom picked in the Runs on menu. */
   const pickCustom = async (p, ctx) => {
     await ctx.go('/', { settle: 1800 });
-    // The agent last used is the one picked: Claude Code, or Custom from the earlier theme's shot.
-    await p.click(`js:[...document.querySelectorAll('${composer} button')].filter((b) => /Claude Code|Custom/.test(b.textContent)).sort((a, b) => a.textContent.length - b.textContent.length)[0]`, { wait: 700 });
+    await p.click(chip(composer, 'Options'), { wait: 700 });
+    await p.click(chip('[role="dialog"]', 'Runs on'), { wait: 700 });
   };
 
   return [
     {
-      // The start page's Agent menu: Custom beside Claude Code and Codex.
+      // The start page's Runs on menu: Custom beside Claude Code and Codex.
       id: 'custom-agent',
       height: 900,
       async take(p, ctx) {
@@ -28,12 +28,17 @@ export default ({ sleep, around, main, last, button, anyButton, chip, settingsSh
       height: 1000,
       async take(p, ctx) {
         await pickCustom(p, ctx);
-        await p.click(anyButton('Custom'), { wait: 900 });
-        await p.click(chip(composer, 'Options'), { wait: 800 });
-        await p.click(anyButton('Permissions'), { wait: 800 });
-        await p.park();
-        await sleep(400);
-        return p.shot(ctx.file, { clip: await around(p, [last('[role="dialog"]')], 0) });
+        // Restore the demo's program before taking other topics or the next theme.
+        const { start } = await ctx.api('GET', '/api/bootstrap');
+        try {
+          await p.click(anyButton('Custom'), { wait: 900 });
+          await p.click(anyButton('Permissions'), { wait: 800 });
+          await p.park();
+          await sleep(400);
+          return await p.shot(ctx.file, { clip: await around(p, [last('[role="dialog"]')], 0) });
+        } finally {
+          await ctx.api('PUT', '/api/start', { agent: start.agent, places: { task: start.places?.task ?? null } });
+        }
       },
     },
     // The card a command waits on, as Custom words it: Allow, Always allow … and Reject.

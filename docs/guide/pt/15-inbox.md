@@ -19,7 +19,7 @@ No computador, procure **Caixa de entrada** na barra de ícones. O ícone de ban
 
 O cabeçalho diz quantas coisas esperam por você ("3 esperando por você"). As mais recentes ficam no topo. A lista é atualizada sozinha quando as sessões começam e deixam de esperar, e verifica de novo a cada poucos segundos enquanto você a olha. Quando nada espera, aparece "Nada está esperando por você".
 
-A página inicial também mostra o que espera por você, primeiro em **Enquanto você estava fora**, abaixo da caixa de mensagem, com o que terminou e o que rodou sozinho desde a sua última visita (veja [Enquanto você estava fora](/guide/start#while-you-were-away)).
+Na página inicial, **Enquanto você estava fora**, no cabeçalho de **Sessões recentes**, mostra o que espera por você, o que terminou e o que rodou sozinho desde a sua última visita (veja [Enquanto você estava fora](/guide/start#while-you-were-away)).
 
 ## O que aparece na Caixa de entrada
 

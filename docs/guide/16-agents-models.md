@@ -48,9 +48,9 @@ Two more points:
 
 ## Pick the agent and model for a new session
 
-On the start page (`/`), the row under the message box says who does the work.
+On the start page (`/`), you choose the program under **Options** and the model directly in the message box.
 
-1. Click **Runs on**. The list shows:
+1. Open **Options → Runs on**. The list shows:
    - **Claude Code** ("Anthropic · Claude plan or API key");
    - **Codex** ("OpenAI · ChatGPT plan or API key");
    - **Custom** ("Any model: OpenRouter, Ollama, vLLM");
@@ -106,7 +106,7 @@ Grok's models take a reasoning effort, the same choice Claude Code and Codex giv
 - Grok 4.6 (and newer models that offer the same): **xhigh**, **high**, **medium** or **low**. **High** is the default.
 - Grok 4.5: **high**, **medium** or **low**.
 
-On the start page, pick **Grok Build** under **Runs on**, then **Options** → **Effort**: it lists the efforts of the model you picked, with **Default**. They show as soon as Grok Build is added, even before its first session.
+On the start page, pick **Grok Build** under **Options → Runs on**, then **Options** → **Effort**: it lists the efforts of the model you picked, with **Default**. They show as soon as Grok Build is added, even before its first session.
 
 A running Grok Build session changes its effort in its own **Effort** picker (the chip under the message box), and an [app](/guide/apps) run takes one too. When you switch a session to a model that does not take the effort you had (xhigh on Grok 4.5), the picker shows that model's default, and that is what the model runs with.
 
@@ -558,7 +558,7 @@ To add one:
 
 Gemini CLI is for a Gemini API key or a Gemini Code Assist Standard or Enterprise licence; its preset here starts it with `--acp`. Since 18 June 2026 it no longer serves Google AI Pro and Ultra (or Gemini Code Assist for individuals): use Antigravity CLI for those plans.
 
-The agent now shows in the start page's **Runs on** list.
+The agent now shows in the start page's **Options → Runs on** list.
 
 To change an added agent, click **Edit**. To take it out, open its **⋯** menu, choose **Remove** and confirm: its sessions stay listed, but continuing them needs the agent set up again. Custom is built in: its row says "Built in: models from OpenRouter, Ollama and vLLM, in Settings → Models" and has a **Models** button instead of Edit and Remove.
 

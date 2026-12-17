@@ -537,8 +537,8 @@ On its page, **Inbox** lists the messages, each with how it stands (**Waiting it
 
 ## Start a session as an agent
 
-1. Open the [start page](/). Under the message box, a row shows who does the work: the program, the model, the folder and the **Agent** chip, which names the agent picked now.
-2. Click **Agent**. Under **Start as**, the built-in agents come first, then your own under **Yours**: those that work everywhere and in the project picked.
+1. Open the [start page](/). The model and folder are in the message box, and **Options → Runs on** picks the program.
+2. Open **Options → Agent**. Under **Start as**, the built-in agents come first, then your own under **Yours**: those that work everywhere and in the project picked.
    - On a computer, the names sit in a grid, two to a row. Point at one to see its line under the grid: its description and, when it suggests a program, "Uses" followed by that program and its model.
    - On a phone, the menu opens as a sheet from the bottom of the screen and lists each agent with its line.
 3. Pick one. Then type your task and press Enter, or **Start**.

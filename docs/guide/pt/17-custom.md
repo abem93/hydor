@@ -32,15 +32,15 @@ O Custom lê os arquivos `AGENTS.md` ou `CLAUDE.md` do projeto e segue as suas [
 
 ## Começar uma sessão do Custom
 
-Você escolhe o Custom no menu **Agente** da página inicial e, depois, um modelo em **Modelo**.
+Você escolhe o Custom no menu **Opções → Executa em** da página inicial e, depois, um modelo em **Modelo**.
 
 ![O menu Agente da página inicial: Claude Code, Codex e Custom (“Qualquer modelo: OpenRouter, Ollama, vLLM”), onde ele executa, e Modelos do Custom](images/custom-agent.webp)
 
-1. Na página inicial, clique em **Agente** e escolha **Custom** (“Qualquer modelo: OpenRouter, Ollama, vLLM”).
+1. Na página inicial, clique em **Opções → Executa em** e escolha **Custom** (“Qualquer modelo: OpenRouter, Ollama, vLLM”).
 2. Clique em **Modelo** e escolha um dos seus modelos, ou **Automático** quando o menu oferecer.
    - Os níveis do Custom se preenchem sozinhos com os modelos que ele tem: primeiro os do seu plano Claude, depois os do plano ChatGPT, depois os do plano Grok e, por fim, os que você adicionou que não estão neste computador.
    - Quando o nível Melhor tiver um modelo, uma sessão em Automático começa com ele e lidera os subagentes (veja [Níveis: um modelo para cada tipo de trabalho](/guide/agents-models#tiers-a-model-for-each-kind-of-job)).
-   - Se a lista estiver vazia, adicione um modelo primeiro: **Agente** → **Modelos do Custom**.
+   - Se a lista estiver vazia, adicione um modelo primeiro: **Opções → Executa em** → **Modelos do Custom**.
 3. Em **Opções**, escolha **Permissões** (veja [Escolher o que o Custom pode fazer sem perguntar](#choose-what-custom-may-do-without-asking)). **Esforço** é oferecido para um modelo que raciocina; para os outros modelos, o Custom não tem a configuração de Esforço. O que ele oferece depende do modelo:
    - um modelo do seu plano Claude, ChatGPT ou Grok: os esforços que o programa lista para ele (enquanto **Padrão** estiver escolhido, o do próprio programa);
    - um [modelo do OpenRouter](/guide/agents-models#effort-for-openrouter-models): os esforços que o OpenRouter lista para ele (médio enquanto **Padrão** estiver escolhido);

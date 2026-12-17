@@ -23,7 +23,7 @@ Qué cambia:
 
 - **La barra lateral es un cajón.** Toca **Menú** (≡) en la parte superior izquierda de una página o sesión para abrirla. Ocupa toda la pantalla, con tus sesiones, la bandeja de entrada y las herramientas; toca una sesión o una herramienta para ir a ella, o **Cerrar menú** (✕) para volver.
 - **Los selectores se abren como hojas.** Suben desde la parte inferior de la pantalla, sin tapar el teclado, con la página atenuada detrás. Los cuadros de diálogo también suben desde abajo.
-  - En la página de inicio, los menús del programa, el modelo, la carpeta, el agente y **Opciones** son hojas; un ajuste dentro de **Opciones** se abre sobre su hoja.
+  - En la página de inicio, **Modelo**, **Carpeta** y **Opciones** se abren como paneles en el cuadro de mensaje. Al elegir un ajuste de **Opciones**, como **Se ejecuta en** o **Agente**, se abre encima.
   - En una sesión, el chip del modelo en el cuadro de mensaje (y su esfuerzo y permisos) abre una hoja de la misma manera.
 - **Una cosa a la vez.** Configuración es una lista, con cada sección en su propia página. Archivos muestra una carpeta, con su nombre arriba (toca el nombre para ver los lugares, **‹** para ir a la carpeta superior), y luego un archivo en su propia página con **Atrás**. La página de Git muestra tus repositorios y luego abre uno con una flecha para volver.
 - **Tacto en lugar de ratón.** En Archivos, el ⋯ de una fila abre su menú, y mantener pulsada una fila la selecciona, para actuar sobre varias a la vez. El editor ajusta las líneas largas. La página de Terminal añade una fila de teclas que los teléfonos no tienen (Ctrl, Alt, Esc, Tab, las flechas y más).
@@ -438,7 +438,7 @@ Para que se le pueda pedir, la laptop debe estar conectada: con Hydor en ejecuci
 
 ## Ejecutar una sesión en la nube
 
-Una sesión puede ejecutarse en una máquina propia de un proveedor de nube en lugar de en esta computadora: **Se ejecuta en** → **En la nube** en la página de inicio. Hydor inicia una caja en un proveedor del que tengas una clave, instala Hydor allí, la une como una de tus máquinas, copia la carpeta y empieza la sesión.
+Una sesión puede ejecutarse en una máquina propia de un proveedor de nube en lugar de en esta computadora: **Opciones → Se ejecuta en** → **En la nube** en la página de inicio. Hydor inicia una caja en un proveedor del que tengas una clave, instala Hydor allí, la une como una de tus máquinas, copia la carpeta y empieza la sesión.
 
 ![Configuración, Nube: los tres proveedores con un botón Añadir clave cada uno, y las cajas en ejecución](images/devices-cloud.webp)
 
@@ -458,8 +458,8 @@ La clave permanece en la bóveda solo para el servidor de Hydor: ningún agente 
 
 ### Empezar una sesión en la nube
 
-1. En la página de inicio, abre **Se ejecuta en** y elige **En la nube**, en **Dónde se ejecuta**.
-2. Elige el proveedor y un tamaño. Cada tamaño muestra su precio por hora. **Usarlo** conserva la elección, y **Se ejecuta en** muestra una nube junto al programa.
+1. En la página de inicio, abre **Opciones → Se ejecuta en** y elige **En la nube**, en **Dónde se ejecuta**.
+2. Elige el proveedor y un tamaño. Cada tamaño indica su precio por hora. **Usarlo** guarda la elección y aparece una nube junto a **Opciones** en el cuadro de mensaje.
 3. Escribe tu mensaje y pulsa **Inicio**. Un cuadro de diálogo vuelve a mostrar el precio por hora, cuándo se elimina la caja, qué se envía (la rama de un repositorio en su último commit, o la carpeta), cómo vuelven los cambios y si el agente de la caja inicia sesión desde aquí. No empieza nada hasta que haces clic en **Iniciar la caja**.
 4. El cuadro de diálogo sigue los pasos: iniciar la caja, instalar Hydor allí, unirla como máquina, copiar la carpeta y empezar la sesión. Después la sesión se abre en la caja, como en cualquiera de tus [otras máquinas](#use-other-machines-from-one-app).
 
@@ -590,7 +590,7 @@ Cómo se abren y se siguen los pull requests: [Abrir un pull request desde una s
 - “¿Cuáles de mis máquinas pueden abrir esta a través de su propia conexión y están conectadas ahora mismo?”
 - “Deja de permitir que mi servidor doméstico abra esta máquina.”
 - “¿Qué sesiones terminaron en mis otras máquinas mientras estaba fuera?”
-- “¿Qué cajas en la nube están en ejecución y cuánto han costado hasta ahora?”
+- «¿Dónde elijo una máquina en la nube para una sesión nueva y cuáles están en marcha?»
 - “Trae de vuelta los cambios de mi caja en la nube y elimínala.”
 - “Elimina las cajas en la nube tras 15 minutos de inactividad en lugar de 30.”
 - “¿Qué tokens permiten a otros agentes leer solo la memoria de un proyecto?”

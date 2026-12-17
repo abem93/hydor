@@ -244,7 +244,7 @@ On a phone the tiles sit two to a row, and some table columns are left out.
 
 ### Today on the start page
 
-The start page sums up today in a line under the message box once the agents did something today: "Today · 7 sessions · 12 file edits · $0.84", leaving out a part that is zero. The money is the day's **API cost (est.)**: on a plan (Claude Code, Codex) you pay your plan's fee instead, as its hover says.
+The start page sums up today in a line below the recent sessions once the agents did something today: "Today · 7 sessions · 12 file edits · $0.84", leaving out a part that is zero. The money is the day's **API cost (est.)**: on a plan (Claude Code, Codex) you pay your plan's fee instead, as its hover says.
 
 Hover over the line for the lines added and removed, the input and output tokens, and the prompts; click it to open Activity.
 

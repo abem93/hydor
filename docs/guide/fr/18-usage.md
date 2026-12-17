@@ -244,7 +244,7 @@ Sur un téléphone, les tuiles sont placées deux par ligne, et certaines colonn
 
 ### Aujourd’hui sur la page d’accueil
 
-La page d’accueil résume la journée en une ligne sous la zone de message dès que les agents ont fait quelque chose aujourd’hui : « Aujourd’hui · 7 sessions · 12 modifications de fichiers · 0,84 $ », en omettant une partie qui vaut zéro. L’argent est le **Coût API (est.)** du jour : avec un abonnement (Claude Code, Codex), vous payez plutôt le prix de votre abonnement, comme l’indique l’info-bulle.
+La page d’accueil résume la journée en une ligne sous les sessions récentes dès que les agents ont fait quelque chose aujourd’hui : « Aujourd’hui · 7 sessions · 12 modifications de fichiers · 0,84 $ », en omettant une partie qui vaut zéro. L’argent est le **Coût API (est.)** du jour : avec un abonnement (Claude Code, Codex), vous payez plutôt le prix de votre abonnement, comme l’indique l’info-bulle.
 
 Survolez la ligne pour voir les lignes ajoutées et retirées, les jetons d’entrée et de sortie, et les requêtes ; cliquez dessus pour ouvrir Activité.
 

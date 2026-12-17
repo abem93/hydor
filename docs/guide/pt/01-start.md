@@ -422,36 +422,33 @@ Uma sessão em andamento continua aparecendo em **Ativas** além de sua pasta, e
 
 ### A página inicial
 
-**Nova sessão** abre a página inicial. Ela pergunta “Em que vamos trabalhar?”, diz “Peça qualquer coisa: pesquisas, documentos, planos, código.” e traz uma caixa de mensagem grande com uma fileira de opções embaixo.
+**Nova sessão** abre diretamente a caixa de mensagem.
 
-![A página inicial: a caixa de mensagem com sua fileira de opções, a linha Enquanto você estava fora, as ideias para começar e a linha Hoje](images/start-page.webp)
+![A página inicial com modelo, pasta e opções dentro da caixa de mensagem e as sessões recentes abaixo](images/start-page.webp)
 
-A fileira de opções:
+As opções ficam dentro da caixa de mensagem.
 
-- **Executa em**: o programa que faz o trabalho (Claude Code, Codex, Custom ou outro agente que você adicionou).
+- Em **Opções → Executa em**, escolha o programa (Claude Code, Codex, Custom ou outro agente que você adicionou) e onde ele roda, inclusive na nuvem.
 - **Modelo**: o modelo desse agente.
-- **Pasta**: onde o agente trabalha, ou um projeto, ou uma nova pasta criada para a tarefa.
-- **Agente**: como a sessão trabalha (Geral, Pesquisador, Redator, Programador, Tutor, Planejador, Analista, Criador de apps, ou um dos seus; veja [Agentes](/guide/agents)).
-- **Opções**: esforço, permissões, memória, um limite de gastos e mais. O chip mostra o nome de qualquer uma que você tenha definido diferente do padrão.
+- Em **Pasta**, escolha um projeto, uma pasta existente ou uma nova pasta para a tarefa.
+- Em **Opções → Agente**, escolha quem assume a sessão (Geral, Pesquisador, Redator, Programador, Tutor, Planejador, Analista, Criador de apps ou um dos seus agentes, veja [Agentes](/guide/agents)).
+- Em **Opções**, você também pode ajustar **Esforço**, **Permissões**, memória, limite de gastos e mais. O botão mostra as configurações que você alterou.
 
-No computador, uma linha sob a caixa lembra: “Enter para começar · Shift+Enter para uma nova linha”. Quando o plano de um agente esgotou o uso, um aviso acima da caixa informa isso e quando ele é renovado.
+Quando o plano de um agente atinge o limite de uso, aparece um aviso acima da caixa com o horário da renovação.
 
-Quando algo aconteceu desde a sua última visita, **Enquanto você estava fora** aparece sob a caixa em uma linha: o que terminou, o que espera por você, o que rodou sozinho e o que será executado a seguir (veja [Enquanto você estava fora](#while-you-were-away)). Quando nada aconteceu, ela não aparece.
+**Sessões recentes** mostra até três sessões abaixo da caixa de mensagem no computador e no celular, com as ativas primeiro. Se houve atividade desde a última visita, **Enquanto você estava fora** aparece no mesmo cabeçalho (veja [Enquanto você estava fora](#while-you-were-away)).
 
-Enquanto a caixa está vazia, as **ideias para começar** ficam sob ela: três pedidos de exemplo, dois dos seus apps e uma automação.
+- **Hoje**, abaixo das sessões recentes, resume o dia em uma linha, como “Hoje · 7 sessões · 12 edições de arquivos · US$ 0,84”. As partes com valor zero são omitidas.
+  - O valor é quanto os tokens do dia custariam pelos preços da API, a mesma estimativa do **Custo da API (est.)** na página Atividade: em um plano (Claude Code, Codex) você paga a mensalidade do plano.
+  - Passe o mouse sobre a linha para ver as linhas alteradas, os tokens e os prompts; clique nela para abrir a página Atividade.
+
+Com a caixa vazia, **Ideias para começar** oferece três pedidos de exemplo, dois dos seus apps e uma automação.
 
 - Clique em um exemplo para colocá-lo na caixa. Altere como quiser e depois envie: nada é enviado até você fazer isso. Onde aparece “…”, entram as suas próprias palavras. Os exemplos mudam a cada dia e, em uma pasta com código, tratam de código.
 - Clique em um app para abrir o formulário dele: os dois apps que você mais executa, ou **Relatório de pesquisa aprofundada** e **Planejador de viagens** até você ter executado alguns (veja [Apps](/guide/apps)).
 - Clique na automação (“Toda segunda às 8:00, me envie …”) para colocá-la na caixa: complete e envie, e o agente a configura como uma [tarefa agendada](/guide/tasks).
 
-As ideias se recolhem assim que você começa a digitar. **Ocultar** as guarda de vez, em todos os dispositivos; ative [Ideias para começar](/settings?s=general&find=Starter%20ideas) em Configurações → App → Geral para trazê-las de volta. No celular, elas formam uma fileira que você rola para o lado.
-
-Abaixo delas:
-
-- **Hoje** resume o dia em uma linha: “Hoje · 7 sessões · 12 edições de arquivos · US$ 0,84”, omitindo a parte que for zero.
-  - O valor é quanto os tokens do dia custariam pelos preços da API, a mesma estimativa do **Custo da API (est.)** na página Atividade: em um plano (Claude Code, Codex) você paga a mensalidade do plano.
-  - Passe o mouse sobre a linha para ver as linhas alteradas, os tokens e os prompts; clique nela para abrir a página Atividade.
-- No celular, **Recentes** lista as suas seis sessões mais recentes sob a caixa.
+A seção **Ideias para começar** começa recolhida quando há sessões recentes e aberta quando não há. As ideias se recolhem assim que você começa a digitar. **Ocultar** as guarda de vez, em todos os dispositivos; ative [Ideias para começar](/settings?s=general&find=Starter%20ideas) em Configurações → App → Geral para trazê-las de volta. No celular, elas formam uma fileira que você rola para o lado.
 
 No canto superior direito, **Explorar** abre uma revista feita para você: artigos e notícias recentes sobre o que você trabalha e o que lhe interessa, escolhidos a partir do seu perfil e das suas últimas sessões (veja [Explorar](/guide/apps#explore)). Um ponto nele significa que há uma nova edição pronta que você ainda não abriu.
 
@@ -459,15 +456,15 @@ A página inicial guarda as escolhas separadamente para cada projeto, cada pasta
 
 ### Enquanto você estava fora
 
-Ao voltar ao app, você vê em um só lugar o que aconteceu enquanto esteve fora, sob a caixa de mensagem da página inicial (acima das ideias para começar). Ele fica recolhido em uma linha, com o que mais importa primeiro, como “1 precisa de você · 1 falhou · 3 concluídas · próxima: Resumo da manhã às 07:30 · Desde ontem 18:40”, omitindo a parte que for zero.
+**Enquanto você estava fora** resume em uma linha o que aconteceu desde a última visita, como “1 precisa de você · 1 falhou · 3 concluídas”. Os valores zero são omitidos.
 
 ![Enquanto você estava fora, aberto no que falhou: cada linha traz o início da última resposta ou o que deu errado, como terminou e quando](images/start-away.webp)
 
 Para abri-lo:
 
 - Clique na linha para abri-la, ou clique em uma de suas partes: **precisa de você**, **falhou** ou **concluídas** a abre apenas com esses itens (**Mostrar tudo** traz de volta o resto).
-- **próxima** abre as tarefas agendadas, e o horário mostra tudo.
-- No celular, a linha inteira é um único botão que a abre, e o horário fica no cabeçalho do bloco aberto.
+- Se a linha mostrar sua próxima tarefa, selecione o nome dela para abri-la.
+- No celular, toque no resumo para abri-lo. O painel aberto indica desde quando a atividade é mostrada.
 
 Aberto, ele mostra até seis linhas, as mais importantes primeiro (**Mostrar mais …** lista o resto):
 
@@ -500,7 +497,7 @@ Os passos abaixo levam você do login até a sua primeira mensagem. O único que
    - Claude Code, Codex, Grok Build e Antigravity CLI funcionam depois que você entra neles: abra [Configurações → Agentes → Contas](/settings?s=accounts&find=Accounts), encontre o grupo **Contas**, toque em **Entrar** ao lado do agente e siga os passos (você abre um link, aprova e cola ou digita um código).
    - O Custom precisa de um modelo: adicione um em [Configurações → Agentes → Modelos](/settings?s=models).
 2. Toque em **Nova sessão** no alto da barra lateral. O app também abre na página inicial.
-3. Toque em **Executa em** abaixo da caixa de mensagem e escolha o programa. **Modelo**, ao lado, escolhe o modelo dele; o marcado como “padrão” serve bem para começar.
+3. Na caixa de mensagem, abra **Opções → Executa em** e escolha o programa. Em **Modelo**, na mesma caixa, escolha o modelo. O marcado como padrão serve para começar.
 4. Toque em **Pasta** e escolha onde o agente trabalha:
    - um projeto, em **Projetos**, para trabalhar na pasta desse projeto, com os documentos e as diretrizes dele;
    - uma das pastas que você usou por último, em **Pastas**, ou outra: use **Procurar** para navegar pelas suas pastas, ou digite o nome ou o caminho de uma pasta em **Procure um projeto ou pasta, ou digite um caminho**;
@@ -508,7 +505,7 @@ Os passos abaixo levam você do login até a sua primeira mensagem. O único que
 
    A maioria dos agentes começa em uma nova pasta de tarefa se você não escolher uma pasta; o Programador trabalha na pasta que você escolher.
 5. Digite na caixa de mensagem o que você quer que seja feito: descreva uma tarefa ou faça uma pergunta.
-   - Adicione arquivos com o clipe de papel ou solte-os na caixa.
+   - Abra o menu **+** para anexar arquivos ou uma captura de tela onde houver suporte. No celular sem captura, **Anexar arquivos** abre diretamente o seletor de arquivos. Você também pode arrastar arquivos para a caixa.
    - Arquivos que já estão neste computador vêm da página Arquivos: **Começar uma sessão com ele** no menu de um arquivo (veja [Comece uma sessão com arquivos](/guide/files-git#start-a-session-with-files)).
 6. Pressione Enter ou **Início**. No celular, toque na seta redonda.
 
@@ -595,17 +592,17 @@ No iPhone ou iPad, as notificações funcionam só no app adicionado à tela ini
 
 ### Os menus abrem como folhas
 
-No celular, as opções abaixo da caixa de mensagem da página inicial (Executa em, Modelo, Pasta, Agente, Opções) abrem como folhas a partir da parte de baixo da tela, longe do teclado. O campo de busca da folha de pastas espera até você tocar nele, para que o teclado não cubra a lista.
+No celular, **Modelo**, **Pasta** e **Opções** abrem em painéis a partir da parte de baixo da tela. Uma configuração em **Opções** abre por cima do painel. O campo de busca de pastas só é ativado quando você toca nele, para que o teclado não cubra a lista.
 
 ### Digitar e enviar
 
-- A página inicial lista suas seis sessões mais recentes abaixo da caixa de mensagem, como **Recentes**; **Todas as sessões** abre a gaveta.
+- Toque em uma sessão recente para reabri-la ou no cabeçalho **Sessões recentes** para abrir a gaveta.
 - Enter começa uma nova linha. Toque na seta redonda para começar uma sessão ou enviar uma mensagem (com um teclado conectado, Ctrl+Enter ou ⌘Enter também envia).
 - Em uma sessão, a caixa de mensagem mostra um chip com o modelo (e o esforço e as permissões quando não são os habituais). Ele abre uma folha com **Modelo**, **Esforço**, **Permissões** e quanto do espaço da conversa já foi usado, com **Compactar**.
 - Para citar parte de uma resposta ou de uma mensagem sua, selecione-a: **Orçamento** aparece logo abaixo da seleção.
 - **Detalhes** abre sobre a conversa, só quando você pede.
 - A caixa de pesquisa ocupa a tela; **Cancelar** a fecha.
-- O botão de captura de tela existe só em computadores.
+- Sem captura de tela, **Anexar arquivos** abre diretamente o seletor de arquivos.
 
 ## Atalhos de teclado
 
@@ -715,8 +712,8 @@ Depois do tour, dicas mostram o resto do app, uma parte de cada vez, na primeira
 - "Mova minhas sessões de Lisboa para o projeto Viagens."
 - "Arquive todas as minhas sessões da semana passada que já terminaram, com seus subagentes."
 - "Como eu seleciono várias sessões na barra lateral e as adio juntas?"
-- "Da próxima vez que eu abrir a página inicial, deixe-a configurada com o Claude Code e o agente Pesquisador."
-- "Oculte as ideias iniciais embaixo da caixa de mensagem na página inicial."
+- “Onde escolho Claude Code e o Pesquisador para uma nova sessão?”
+- “Oculte **Ideias para começar** na página inicial.”
 - "O que aconteceu enquanto eu estava fora? Algo falhou?"
 - "Marque tudo em Enquanto você estava fora como visto."
 - "Quanto minhas sessões de hoje custaram pelos preços da API?"

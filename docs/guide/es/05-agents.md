@@ -537,8 +537,8 @@ En su página, **Bandeja de entrada** enumera los mensajes, cada uno con su esta
 
 ## Empezar una sesión como un agente
 
-1. Abre la [página de inicio](/). Bajo el cuadro de mensaje, una fila muestra quién hace el trabajo: el programa, el modelo, la carpeta y el chip **Agente**, que nombra al agente elegido ahora.
-2. Haz clic en **Agente**. En **Empezar como**, primero aparecen los agentes integrados y después los tuyos en **Tuyos**: los que funcionan en todas partes y en el proyecto elegido.
+1. Abre la [página de inicio](/). El modelo y la carpeta están en el cuadro de mensaje. En **Opciones → Se ejecuta en** eliges el programa.
+2. Abre **Opciones → Agente**. En **Empezar como** aparecen primero los agentes incluidos y luego, en **Tuyos**, los tuyos: los que trabajan en cualquier lugar y los del proyecto seleccionado.
    - En una computadora, los nombres están en una cuadrícula, de dos en dos. Apunta a uno para ver su línea bajo la cuadrícula: su descripción y, cuando sugiere un programa, "Usa" seguido de ese programa y su modelo.
    - En un teléfono, el menú se abre como una hoja desde la parte inferior de la pantalla y enumera cada agente con su línea.
 3. Elige uno. Luego escribe tu tarea y pulsa Enter, o **Inicio**.

@@ -244,7 +244,7 @@ Auf einem Smartphone sitzen die Kacheln zu zweit in einer Reihe, und einige Spal
 
 ### Heute auf der Startseite
 
-Die Startseite fasst den heutigen Tag in einer Zeile unter dem Nachrichtenfeld zusammen, sobald die Agenten heute etwas getan haben: „Heute · 7 Sitzungen · 12 Dateiänderungen · 0,84 $“, wobei ein Teil, der null ist, entfällt. Das Geld sind die **API-Kosten (geschätzt)** des Tages: Mit einem Tarif (Claude Code, Codex) zahlst du stattdessen die Gebühr deines Tarifs, wie es in der Hover-Info steht.
+Die Startseite fasst den heutigen Tag in einer Zeile unter den letzten Sitzungen zusammen, sobald die Agenten heute etwas getan haben: „Heute · 7 Sitzungen · 12 Dateiänderungen · 0,84 $“, wobei ein Teil, der null ist, entfällt. Das Geld sind die **API-Kosten (geschätzt)** des Tages: Mit einem Tarif (Claude Code, Codex) zahlst du stattdessen die Gebühr deines Tarifs, wie es in der Hover-Info steht.
 
 Fahre mit der Maus über die Zeile, um die hinzugefügten und entfernten Zeilen, die Eingabe- und Ausgabetoken und die Prompts zu sehen; klicke darauf, um die Aktivität zu öffnen.
 

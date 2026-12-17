@@ -244,7 +244,7 @@ No celular, os blocos ficam dois por linha, e algumas colunas da tabela são omi
 
 ### Hoje na página inicial
 
-A página inicial resume o dia em uma linha abaixo da caixa de mensagem assim que os agentes fizerem algo hoje: “Hoje · 7 sessões · 12 edições de arquivos · US$ 0,84”, omitindo a parte que for zero. O valor é o **Custo da API (est.)** do dia: em um plano (Claude Code, Codex) você paga a mensalidade do plano, como diz o texto ao passar o mouse.
+A página inicial resume o dia em uma linha abaixo das sessões recentes assim que os agentes fizerem algo hoje: “Hoje · 7 sessões · 12 edições de arquivos · US$ 0,84”, omitindo a parte que for zero. O valor é o **Custo da API (est.)** do dia: em um plano (Claude Code, Codex) você paga a mensalidade do plano, como diz o texto ao passar o mouse.
 
 Passe o mouse sobre a linha para ver as linhas adicionadas e removidas, os tokens de entrada e de saída e os prompts; clique nela para abrir Atividade.
 

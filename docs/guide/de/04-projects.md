@@ -175,7 +175,7 @@ Du startest eine Sitzung in einem Projekt vom Projekt aus oder indem du es auf d
 Es gibt zwei Wege:
 
 - **Vom Projekt aus**: Klicke auf den Stift am Ende seiner Überschrift in der Seitenleiste oder oben in seinen Details auf **Neue Sitzung** (auf dem Smartphone der Stift). Die Startseite öffnet sich mit dem gewählten Projekt und mit dem, was du dort zuvor gewählt hast; wenn du dort noch nichts gewählt hast, mit seinem Agenten, falls es einen hat.
-- **Von der Startseite aus**: Öffne den Ordner-Chip in der Zeile unter dem Nachrichtenfeld. Sein Menü hat zwei kurze Listen und einen letzten Eintrag:
+- **Von der Startseite aus** öffnest du **Ordner** oder das aktuelle Projekt im Nachrichtenfeld. Das Menü enthält zwei kurze Listen und einen letzten Eintrag.
   - **Projekte**: die fünf zuletzt aktiven (und das gewählte, falls es nicht darunter ist), jeweils mit Zeichen, Namen und Ordner. **Neu** neben der Überschrift erstellt ein Projekt und wählt es.
   - **Ordner**: der verwendete Ordner und die zuletzt verwendeten.
   - **Neuer Aufgabenordner**.
@@ -184,7 +184,7 @@ Es gibt zwei Wege:
 
 Wenn du ein Projekt wählst, zeigt der Chip statt eines Ordners sein Zeichen und seinen Namen, und die Sitzung arbeitet im Ordner des Projekts.
 
-In einem Projekt, in dem du noch nichts gewählt hast, zeigt der Chip **Agent** den eigenen Agenten des Projekts, falls es einen hat, mit Programm, Modell und Berechtigungen, die dieser Agent vorschlägt, sonst **Allgemein**; in einem Projekt, in dem du schon gewählt hast, zeigt er, was du dort gewählt hast. Du kannst jedes davon vor dem Start noch ändern. Gib dann deine Nachricht ein und klicke auf **Starten**.
+Wenn du in einem Projekt noch nichts gewählt hast, zeigt **Optionen → Agent** den Agenten des Projekts an, sofern es einen hat, sonst **Allgemein**. Der Agent kann ein Programm, ein Modell und Berechtigungen vorschlagen. Wenn du schon etwas ausgewählt hast, siehst du diese Auswahl. Du kannst die Einstellungen vor dem Start ändern. Gib dann deine Nachricht ein und klicke auf **Starten**.
 
 Jedes Projekt merkt sich seine eigenen Auswahlen auf der Startseite: sein Programm, Modell, den Aufwand, die Berechtigungen, den Agenten, Memory, das Ausgabenlimit, **Vertraulich** und **Neuer Worktree** (siehe [Was sich die Startseite merkt](/guide/sessions#what-the-start-page-remembers)). Die Startseite merkt sich das Projekt für deine nächste Sitzung, auf jedem Gerät, das du verwendest. Um wieder außerhalb davon zu arbeiten, wähle im selben Menü einen Ordner oder **Neuer Aufgabenordner**. Wird ein Projekt gelöscht, das du gewählt hattest, behält die Startseite seinen Ordner, aber nicht mehr das Projekt.
 
@@ -389,7 +389,7 @@ Ein Projekt kann einen eigens für es erstellten Agenten haben, mit **Ein Agent 
 | Bildern und Videos | ein Designer |
 | Folien | ein Präsentator |
 
-Er ist nach dem Projekt benannt („Shop-Entwickler“), arbeitet nur im Projekt und in seinem Ordner, und, sofern das Projekt keinen anderen Agenten nennt, starten die Sitzungen des Projekts mit ihm. Ändere ihn wie jeden deiner Agenten. Wenn du ein Projekt von der Startseite aus erstellst, wechselt sein Chip **Agent** zu diesem Agenten, sobald er fertig ist, es sei denn, du hast inzwischen einen anderen gewählt.
+Der Agent trägt den Namen des Projekts („Shop-Entwickler“) und arbeitet nur in diesem Projekt und seinem Ordner. Neue Sitzungen nutzen diesen Agenten, sofern das Projekt keinen anderen vorgibt. Du kannst ihn wie jeden deiner Agenten ändern. Erstellst du ein Projekt auf der Startseite, wählt **Optionen → Agent** den Projektagenten aus, sobald er bereit ist. Eine zwischenzeitliche Auswahl bleibt bestehen.
 
 ### Regeln
 

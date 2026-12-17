@@ -19,7 +19,7 @@ En la computadora, busca **Bandeja de entrada** en la barra de iconos. El icono 
 
 Su encabezado indica cuántas cosas esperan algo de ti ("3 esperan algo de ti"). Las más recientes aparecen arriba. La lista se actualiza sola cuando las sesiones empiezan o dejan de esperar, y vuelve a comprobar cada pocos segundos mientras la miras. Cuando no hay nada pendiente, dice "No hay nada esperando algo de ti".
 
-La página de inicio también muestra lo que espera tu respuesta, primero en **Mientras estabas fuera**, debajo del cuadro de mensajes, con lo que terminó y lo que se ejecutó solo desde tu última visita (consulta [Mientras estabas fuera](/guide/start#while-you-were-away)).
+En la página de inicio, **Mientras estabas fuera** aparece en la cabecera de **Sesiones recientes** y muestra qué espera tu respuesta, qué terminó y qué se ejecutó solo desde tu última visita (consulta [Mientras estabas fuera](/guide/start#while-you-were-away)).
 
 ## Qué aparece en la bandeja de entrada
 

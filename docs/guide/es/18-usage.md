@@ -244,7 +244,7 @@ En un teléfono los recuadros se colocan de dos en dos por fila, y se omiten alg
 
 ### Hoy en la página de inicio
 
-La página de inicio resume el día de hoy en una línea bajo el cuadro de mensajes cuando los agentes ya hicieron algo hoy: «Hoy · 7 sesiones · 12 ediciones de archivos · $0,84», omitiendo la parte que sea cero. El dinero es el **Costo de API (est.)** del día: con un plan (Claude Code, Codex) pagas en cambio la cuota de tu plan, como dice su texto al pasar el cursor.
+La página de inicio resume el día de hoy en una línea debajo de las sesiones recientes cuando los agentes ya hicieron algo hoy: «Hoy · 7 sesiones · 12 ediciones de archivos · $0,84», omitiendo la parte que sea cero. El dinero es el **Costo de API (est.)** del día: con un plan (Claude Code, Codex) pagas en cambio la cuota de tu plan, como dice su texto al pasar el cursor.
 
 Pasa el cursor sobre la línea para ver las líneas añadidas y eliminadas, los tokens de entrada y de salida, y los mensajes; haz clic en ella para abrir Actividad.
 

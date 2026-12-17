@@ -19,7 +19,7 @@ Sur ordinateur, repérez la vignette **Boîte de réception** à son icône en f
 
 Son en-tête indique combien d’éléments vous attendent (« 3 en attente de votre réponse »). Les plus récents sont en haut. La liste se met à jour toute seule quand des sessions commencent ou cessent d’attendre, et se revérifie toutes les quelques secondes pendant que vous la regardez. Quand rien n’attend, elle indique « Rien ne vous attend ».
 
-La page d’accueil montre aussi ce qui attend votre réponse, en premier dans **Pendant votre absence**, sous la zone de message, avec ce qui s’est terminé et ce qui s’est exécuté tout seul depuis votre dernière visite (voir [Pendant votre absence](/guide/start#while-you-were-away)).
+Sur la page d’accueil, **Pendant votre absence**, dans l’en-tête **Sessions récentes**, indique ce qui attend votre réponse, ce qui a abouti et ce qui s’est exécuté automatiquement depuis votre dernière visite (voir [Pendant votre absence](/guide/start#while-you-were-away)).
 
 ## Ce qui apparaît dans la Boîte de réception
 

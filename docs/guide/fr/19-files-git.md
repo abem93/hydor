@@ -273,7 +273,7 @@ Les éléments que vous aviez gardés dans un projet avant que Hydor ne fasse ce
 Pour qu’une nouvelle session démarre avec certains fichiers :
 
 1. Sur ordinateur, sélectionnez jusqu’à 20 fichiers ou dossiers et choisissez **Nouvelle session** dans l’inspecteur ou la barre du bas. Le menu d’un seul fichier propose aussi **Démarrer une session avec ce fichier**. Sur un téléphone, sélectionnez les fichiers et touchez **Démarrer une session**.
-2. La page de démarrage s’ouvre avec les fichiers dans la zone de message, chacun marqué « sur cet ordinateur ». Retirez-en un avec son ✕, ajoutez des fichiers de votre appareil avec le trombone, choisissez l’agent et le dossier comme d’habitude.
+2. La page d’accueil s’ouvre avec les fichiers dans la zone de message, tous marqués « sur cet ordinateur ». Retirez un fichier avec son ✕ ou utilisez **Joindre des fichiers** pour en ajouter un depuis votre appareil. Choisissez le dossier dans la zone de message et l’agent sous **Options → Agent**.
 3. Saisissez ce qu’il faut en faire et appuyez sur **Début**.
 
 Le message indique à l’agent les chemins sur cet ordinateur. Aucun import n’est nécessaire. Les images (PNG, JPEG, GIF et WebP jusqu’à 5 Mo) sont aussi transmises au modèle.

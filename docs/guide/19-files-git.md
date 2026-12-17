@@ -273,7 +273,7 @@ Things you kept in a project before Hydor did this get their files shortly after
 To have a new session start with some files:
 
 1. On a computer, pick up to 20 files or folders and choose **New session** in the inspector or bottom bar. For a single file, its menu also offers **Start a session with it**. On a phone, pick the files and tap **Start a session**.
-2. The start page opens with them in the message box, each marked "on this computer". Remove one with its ✕, add files from your device with the paperclip, pick the agent and folder as usual.
+2. The start page opens with the files in the message box, each marked “on this computer”. Remove a file with its ✕ or use **Attach files** to add one from your device. Choose the folder in the box and the agent under **Options → Agent**.
 3. Type what to do with them and press **Start**.
 
 The message gives the agent the paths on this computer. No upload is needed. Pictures (PNG, JPEG, GIF and WebP up to 5 MB) also go to the model.

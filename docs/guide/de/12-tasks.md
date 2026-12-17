@@ -123,7 +123,7 @@ Aufgaben kannst du weiterhin unter **Einstellungen → Geplante Aufgaben** bearb
 
 ### Modell, Aufwand, Berechtigungen und weitere Optionen
 
-Die Zeile darunter enthält die Auswahlfelder der Startseite:
+Die Einstellungen für die neue Sitzung findest du im Aufgabeneditor.
 
 - **Modell** und **Aufwand**: das Modell und wie gründlich es nachdenkt. Wenn du nichts änderst, gelten die Standardwerte des Agenten.
   - **Automatisch** steht im Menü **Modell** an erster Stelle, wie auf der Startseite: Die Sitzungen der Aufgabe starten auf „Am besten“, und ihr Haupt-Agent kann selbst zu „Max“ wechseln, wenn sich ein Problem als zu schwer erweist (siehe [Leistungsstufen: ein Modell für jede Art von Arbeit](/guide/agents-models#tiers-a-model-for-each-kind-of-job)).

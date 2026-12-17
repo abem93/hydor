@@ -19,7 +19,7 @@ Am Computer erkennst du die Kachel **Posteingang** am Ablagefach-Symbol. Sie ble
 
 Die Kopfzeile sagt, wie viele Dinge auf dich warten („3 warten auf dich“). Die neuesten stehen oben. Die Liste aktualisiert sich von selbst, wenn Sitzungen anfangen oder aufhören zu warten, und prüft alle paar Sekunden erneut, solange du sie ansiehst. Wenn nichts wartet, steht dort „Nichts wartet auf dich“.
 
-Auch die Startseite zeigt, was auf dich wartet, zuerst unter **Während du weg warst** unter dem Nachrichtenfeld, mit dem, was fertig wurde und was seit deinem letzten Besuch von selbst lief (siehe [Während du weg warst](/guide/start#while-you-were-away)).
+Auf der Startseite zeigt **Während du weg warst** in der Kopfzeile von **Letzte Sitzungen**, was auf dich wartet, was fertig wurde und was seit deinem letzten Besuch von selbst lief (siehe [Während du weg warst](/guide/start#while-you-were-away)).
 
 ## Was im Posteingang erscheint
 

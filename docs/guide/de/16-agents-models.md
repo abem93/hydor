@@ -48,9 +48,9 @@ Zwei weitere Punkte:
 
 ## Agent und Modell für eine neue Sitzung auswählen
 
-Auf der Startseite (`/`) zeigt die Zeile unter dem Nachrichtenfeld, wer die Arbeit erledigt.
+Auf der Startseite (`/`) wählst du das Programm unter **Optionen** und das Modell direkt im Nachrichtenfeld.
 
-1. Klicke auf **Ausführungsumgebung**. Die Liste zeigt:
+1. Öffne **Optionen → Ausführungsumgebung**. Die Liste zeigt:
    - **Claude Code** („Anthropic · Claude-Tarif oder API-Key“);
    - **Codex** („OpenAI · ChatGPT-Tarif oder API-Key“);
    - **Custom** („Beliebiges Modell: OpenRouter, Ollama, vLLM“);
@@ -106,7 +106,7 @@ Die Modelle von Grok kennen einen Denkaufwand, dieselbe Auswahl, die dir auch Cl
 - Grok 4.6 (und neuere Modelle, die dasselbe anbieten): **xhigh**, **hoch**, **mittel** oder **niedrig**. **Hoch** ist der Standard.
 - Grok 4.5: **hoch**, **mittel** oder **niedrig**.
 
-Wähle auf der Startseite unter **Ausführungsumgebung** **Grok Build**, dann **Optionen** → **Aufwand**: Er listet die Aufwandsstufen des gewählten Modells auf, mit **Standard**. Sie erscheinen, sobald Grok Build hinzugefügt ist, noch vor seiner ersten Sitzung.
+Wähle auf der Startseite unter **Optionen → Ausführungsumgebung** **Grok Build**, dann **Optionen** → **Aufwand**: Er listet die Aufwandsstufen des gewählten Modells auf, mit **Standard**. Sie erscheinen, sobald Grok Build hinzugefügt ist, noch vor seiner ersten Sitzung.
 
 Eine laufende Grok-Build-Sitzung ändert ihren Aufwand in ihrer eigenen Auswahl **Aufwand** (dem Chip unter dem Nachrichtenfeld), und auch ein Lauf einer [App](/guide/apps) nimmt einen an. Wechselst du eine Sitzung zu einem Modell, das den bisherigen Aufwand nicht kennt (xhigh bei Grok 4.5), zeigt die Auswahl den Standard dieses Modells, und damit läuft das Modell.
 
@@ -558,7 +558,7 @@ So fügst du einen hinzu:
 
 Gemini CLI ist für einen Gemini-API-Key oder eine Gemini-Code-Assist-Standard- oder -Enterprise-Lizenz gedacht; seine Voreinstellung startet es hier mit `--acp`. Seit dem 18. Juni 2026 bedient es Google AI Pro und Ultra (oder Gemini Code Assist for individuals) nicht mehr: Nutze für diese Tarife die Antigravity CLI.
 
-Der Agent erscheint jetzt in der Liste **Ausführungsumgebung** auf der Startseite.
+Der Agent erscheint jetzt in der Liste **Optionen → Ausführungsumgebung** auf der Startseite.
 
 Um einen hinzugefügten Agenten zu ändern, klicke auf **Bearbeiten**. Um ihn zu entfernen, öffne sein **⋯**-Menü, wähle **Entfernen** und bestätige: Seine Sitzungen bleiben aufgelistet, aber um sie fortzusetzen, muss der Agent wieder eingerichtet sein. Custom ist fest eingebaut: In seiner Zeile steht „Built in: models from OpenRouter, Ollama and vLLM, in Settings → Models“, und sie hat statt Bearbeiten und Entfernen eine Schaltfläche **Modelle**.
 

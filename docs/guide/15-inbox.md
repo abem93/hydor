@@ -19,7 +19,7 @@ On a computer, look for the tray icon on the **Inbox** tile. It stays just below
 
 Its header says how many things wait on you ("3 waiting on you"). The newest are at the top. The list updates by itself as sessions start and stop waiting, and checks again every few seconds while you look at it. When nothing waits, it says "Nothing is waiting on you".
 
-The start page shows what waits on you too, first in **While you were away** under the message box, with what finished and what ran by itself since your last visit (see [While you were away](/guide/start#while-you-were-away)).
+The start page also lists what waits on you in **While you were away**, in the **Recent sessions** header. It includes what finished and what ran by itself since your last visit (see [While you were away](/guide/start#while-you-were-away)).
 
 ## What shows in the inbox
 

@@ -175,7 +175,7 @@ You start a session in a project from the project itself, or by picking it on th
 There are two ways:
 
 - **From the project**: click the pen at the end of its heading in the sidebar, or **New session** at the top of its details (on a phone, the pen). The start page opens with the project picked and with what you picked in it before; if you have picked nothing there yet, with its agent when it has one.
-- **From the start page**: open the folder chip in the row under the message box. Its menu has two short lists and a last item:
+- **From the start page**, open **Folder** or the current project in the message box. Its menu has two short lists and a last item.
   - **Projects**: the five at work most recently (and the one picked, if it isn't among them), each with its mark, its name and its folder. **New**, beside the heading, makes a project and picks it.
   - **Folders**: the folder in use and the ones you used last.
   - **New task folder**.
@@ -184,7 +184,7 @@ There are two ways:
 
 When you pick a project, the chip shows its mark and name instead of a folder, and the session will work in the project's folder.
 
-In a project where you have not picked anything yet, the **Agent** chip shows the project's own agent when it has one, with any program, model and permissions that agent suggests, else **General**; in one where you have, it shows what you picked there. You can still change any of them before you start. Then type your message and click **Start**.
+If you have yet to make a choice for a project, **Options → Agent** shows the project’s own agent if it has one, or **General**. A project agent can suggest a program, model and permissions. If you’ve made a choice for this project before, it shows what you picked. You can change these settings before you type your message and click **Start**.
 
 Each project keeps its own picks on the start page: its program, model, effort, permissions, agent, memory, spending cap, **Confidential** and **New worktree** (see [What the start page remembers](/guide/sessions#what-the-start-page-remembers)). The start page remembers the project for your next session, on any device you use. To work outside it again, pick a folder or **New task folder** in the same menu. If a project you had picked is deleted, the start page keeps its folder but no longer the project.
 
@@ -389,7 +389,7 @@ A project can have an agent made for it, with **An agent for it** when you make 
 | Pictures and videos | a designer |
 | Slides | a presenter |
 
-It is named after the project ("Shop engineer"), works only in the project and in its folder, and, unless the project names another agent, the project's sessions start as it. Change it like any agent of yours. When you make a project from the start page, its **Agent** chip switches to this agent once it is ready, unless you picked another agent meanwhile.
+It is named after the project (“Shop engineer”) and works only in that project and its folder. New sessions in the project start as that agent unless the project names another. Change it like any agent of yours. When you make a project from the start page, **Options → Agent** selects the project agent once it is ready, unless you picked another agent meanwhile.
 
 ### Rules
 

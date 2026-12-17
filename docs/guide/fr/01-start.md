@@ -422,36 +422,33 @@ Une session en cours d’exécution apparaît toujours sous **Actives** en plus 
 
 ### La page de démarrage
 
-**Nouvelle session** ouvre la page de démarrage. Elle demande « Sur quoi travaillons-nous ? », indique « Demandez ce que vous voulez : recherche, documents, plans, code. » et propose une grande zone de message avec une rangée de choix en dessous.
+**Nouvelle session** ouvre directement la zone de message.
 
-![La page de démarrage : la zone de message avec sa rangée de choix, la ligne Pendant votre absence, les idées pour démarrer et la ligne Aujourd’hui](images/start-page.webp)
+![La page d’accueil avec le modèle, le dossier et les options dans la zone de message, puis les sessions récentes en dessous](images/start-page.webp)
 
-La rangée de choix :
+Les réglages se trouvent dans la zone de message.
 
-- **Fonctionne avec** : le programme qui fait le travail (Claude Code, Codex, Custom ou un autre agent que vous avez ajouté).
+- Dans **Options → Fonctionne avec**, choisissez le programme (Claude Code, Codex, Custom ou un autre agent que vous avez ajouté) et où il s’exécute, notamment dans le cloud.
 - **Modèle** : le modèle de cet agent.
-- **Dossier** : l’endroit où l’agent travaille, ou un projet, ou un nouveau dossier créé pour la tâche.
-- **Agent** : le rôle sous lequel la session travaille (Général, Chercheur, Rédacteur, Développeur, Tuteur, Planificateur, Analyste, Créateur d’apps, ou l’un des vôtres ; voir [Agents](/guide/agents)).
-- **Options** : effort, autorisations, mémoire, plafond de dépenses et plus encore. La puce nomme chacune de celles que vous avez réglées autrement que par défaut.
+- Dans **Dossier**, choisissez un projet, un dossier existant ou un nouveau dossier pour la tâche.
+- Dans **Options → Agent**, choisissez le rôle de la session (Général, Chercheur, Rédacteur, Développeur, Tuteur, Planificateur, Analyste, Créateur d’apps ou un de vos agents, voir [Agents](/guide/agents)).
+- Dans **Options**, vous pouvez également régler l’**Effort**, les **Autorisations**, la mémoire, le plafond de dépenses et d’autres paramètres. Le bouton indique les réglages que vous avez modifiés.
 
-Sur un ordinateur, une ligne sous la zone vous le rappelle : « Entrée pour démarrer · Maj+Entrée pour un retour à la ligne ». Lorsque le forfait d’un agent a épuisé son utilisation, une bannière au-dessus de la zone l’indique, avec la date de réinitialisation.
+Lorsque le quota d’un agent est épuisé, un bandeau au-dessus de la zone indique quand il sera renouvelé.
 
-Lorsqu’il s’est passé quelque chose depuis votre dernière visite, **Pendant votre absence** apparaît sous la zone en une ligne : ce qui est terminé, ce qui attend votre intervention, ce qui s’est exécuté tout seul et ce qui s’exécute ensuite (voir [Pendant votre absence](#while-you-were-away)). Lorsqu’il ne s’est rien passé, cette ligne n’apparaît pas.
+**Sessions récentes** affiche jusqu’à trois sessions sous la zone de message, sur ordinateur et sur téléphone, avec les sessions actives en premier. S’il y a eu de l’activité depuis votre dernière visite, **Pendant votre absence** apparaît dans le même en-tête (voir [Pendant votre absence](#while-you-were-away)).
 
-Tant que la zone est vide, des **idées pour démarrer** s’affichent dessous : trois exemples de demandes, deux de vos apps et une automatisation.
+- **Aujourd’hui**, sous les sessions récentes, résume la journée en une ligne, par exemple « Aujourd’hui · 7 sessions · 12 modifications de fichiers · 0,84 $ ». Les valeurs nulles sont omises.
+  - Le montant correspond à ce que coûteraient les tokens de la journée aux tarifs de l’API, la même estimation que **Coût API (est.)** sur la page Activité : avec un forfait (Claude Code, Codex), vous payez à la place le prix de votre forfait.
+  - Placez le pointeur sur la ligne pour voir les lignes modifiées, les tokens et les prompts ; cliquez dessus pour ouvrir la page Activité.
+
+Quand la zone est vide, **Idées pour démarrer** propose trois exemples de demandes, deux de vos apps et une automatisation.
 
 - Cliquez sur un exemple pour le placer dans la zone. Modifiez-le comme vous voulez, puis envoyez-le : rien n’est envoyé avant. Là où il y a « … », mettez vos propres mots. Les exemples changent chaque jour, et dans un dossier contenant du code, ils portent sur le code.
 - Cliquez sur une app pour ouvrir son formulaire : ce sont les deux apps que vous exécutez le plus, ou **Rapport de recherche approfondie** et **Planificateur de voyage** tant que vous n’en avez pas exécuté (voir [Apps](/guide/apps)).
 - Cliquez sur l’automatisation (« Tous les lundis à 8 h 00, envoie-moi … ») pour la placer dans la zone : complétez-la et envoyez-la, et l’agent la configure comme une [tâche planifiée](/guide/tasks).
 
-Les idées se replient dès que vous tapez. **Masquer** les range définitivement, sur tous les appareils ; activez [Idées pour démarrer](/settings?s=general&find=Starter%20ideas) dans Paramètres → App → Général pour les faire revenir. Sur un téléphone, elles forment une seule rangée que vous faites défiler latéralement.
-
-En dessous :
-
-- **Aujourd’hui** résume la journée en une ligne : « Aujourd’hui · 7 sessions · 12 modifications de fichiers · 0,84 $ », en omettant la partie qui vaut zéro.
-  - Le montant correspond à ce que coûteraient les tokens de la journée aux tarifs de l’API, la même estimation que **Coût API (est.)** sur la page Activité : avec un forfait (Claude Code, Codex), vous payez à la place le prix de votre forfait.
-  - Placez le pointeur sur la ligne pour voir les lignes modifiées, les tokens et les prompts ; cliquez dessus pour ouvrir la page Activité.
-- Sur un téléphone, **Récentes** liste vos six dernières sessions sous la zone.
+La rubrique **Idées pour démarrer** est repliée si vous avez des sessions récentes et déployée si vous n’en avez aucune. Les idées se replient dès que vous tapez. **Masquer** les range définitivement, sur tous les appareils ; activez [Idées pour démarrer](/settings?s=general&find=Starter%20ideas) dans Paramètres → App → Général pour les faire revenir. Sur un téléphone, elles forment une seule rangée que vous faites défiler latéralement.
 
 En haut à droite, **Explorer** ouvre un magazine fait pour vous : des articles et des actualités récentes sur ce qui vous occupe et vous intéresse, choisis d’après votre profil et vos dernières sessions (voir [Explorer](/guide/apps#explore)). Un point dessus signale qu’une nouvelle édition est prête et que vous ne l’avez pas encore ouverte.
 
@@ -459,15 +456,15 @@ La page de démarrage mémorise ses choix séparément pour chaque projet, chaqu
 
 ### Pendant votre absence
 
-Lorsque vous revenez dans l’app, vous voyez en un seul endroit ce qui s’est passé pendant votre absence, sous la zone de message de la page de démarrage (au-dessus des idées pour démarrer). Le bloc est replié sur une ligne, le plus important en premier, par exemple « 1 a besoin de vous · 1 échec · 3 terminées · suivant : Morning brief à 07:30 · Depuis hier 18:40 », en omettant la partie qui vaut zéro.
+**Pendant votre absence** résume ce qui s’est passé depuis votre dernière visite en une ligne, par exemple « 1 vous attend · 1 échec · 3 terminées ». Les valeurs nulles sont omises.
 
 ![Pendant votre absence, ouvert sur ce qui a échoué : chaque ligne montre le début de sa dernière réponse ou ce qui s’est mal passé, comment elle s’est terminée et quand](images/start-away.webp)
 
 Pour l’ouvrir :
 
 - Cliquez sur la ligne pour l’ouvrir, ou cliquez sur l’une de ses parties : **a besoin de vous**, **échec** ou **terminées** l’ouvre sur ces seules lignes (**Tout afficher** ramène le reste).
-- **suivant** ouvre les tâches planifiées, et l’heure affiche tout.
-- Sur un téléphone, toute la ligne est un seul bouton qui l’ouvre, et l’heure se trouve dans l’en-tête du bloc ouvert.
+- Si la ligne indique votre prochaine tâche, sélectionnez son nom pour l’ouvrir.
+- Sur téléphone, touchez le résumé pour l’ouvrir. Le panneau ouvert indique depuis quand l’activité est prise en compte.
 
 Une fois ouvert, le bloc affiche jusqu’à six lignes, les plus importantes en premier (**Afficher … de plus** liste les autres) :
 
@@ -500,7 +497,7 @@ Les étapes ci-dessous vous mènent de la connexion à votre premier message. Se
    - Claude Code, Codex, Grok Build et Antigravity CLI fonctionnent dès que vous y êtes connecté : ouvrez [Paramètres → Agents → Comptes](/settings?s=accounts&find=Accounts), repérez le groupe **Comptes**, appuyez sur **Se connecter** à côté de l’agent et suivez les étapes (vous ouvrez un lien, vous approuvez, puis vous collez ou saisissez un code).
    - Custom a besoin d’un modèle : ajoutez-en un dans [Paramètres → Agents → Modèles](/settings?s=models).
 2. Appuyez sur **Nouvelle session** en haut de la barre latérale. L’app s’ouvre aussi sur la page de démarrage.
-3. Appuyez sur **Fonctionne avec** sous la zone de message et choisissez le programme. **Modèle**, à côté, choisit son modèle ; celui marqué « par défaut » convient pour commencer.
+3. Dans la zone de message, ouvrez **Options → Fonctionne avec** et choisissez le programme. Utilisez **Modèle** dans la zone pour choisir son modèle. Celui marqué par défaut convient pour commencer.
 4. Appuyez sur **Dossier** et choisissez où l’agent travaille :
    - un projet, sous **Projets**, pour travailler dans le dossier de ce projet, avec ses documents et ses consignes ;
    - l’un des derniers dossiers que vous avez utilisés, sous **Dossiers**, ou un autre : **Parcourir** vos dossiers, ou saisissez le nom ou le chemin d’un dossier dans **Cherchez un projet ou un dossier, ou saisissez un chemin** ;
@@ -508,7 +505,7 @@ Les étapes ci-dessous vous mènent de la connexion à votre premier message. Se
 
    La plupart des agents démarrent dans un nouveau dossier de tâche si vous ne choisissez pas de dossier ; Développeur travaille dans le dossier que vous choisissez.
 5. Saisissez ce que vous voulez faire dans la zone de message : décrivez une tâche ou posez une question.
-   - Ajoutez des fichiers avec le trombone, ou déposez-les sur la zone.
+   - Ouvrez le menu **+** pour joindre des fichiers ou une capture d’écran si l’appareil le permet. Sur les téléphones sans capture, **Joindre des fichiers** ouvre directement le sélecteur de fichiers. Vous pouvez aussi déposer les fichiers dans la zone de message.
    - Les fichiers déjà présents sur cet ordinateur viennent de la page Fichiers : **Démarrer une session avec ce fichier** dans le menu d’un fichier (voir [Démarrer une session avec des fichiers](/guide/files-git#start-a-session-with-files)).
 6. Appuyez sur Entrée, ou sur **Début**. Sur un téléphone, touchez la flèche ronde.
 
@@ -595,17 +592,17 @@ Sur un iPhone ou un iPad, les notifications ne fonctionnent que dans l’app ajo
 
 ### Les menus s’ouvrent en feuilles
 
-Sur un téléphone, les choix sous la zone de message de la page de démarrage (Fonctionne avec, Modèle, Dossier, Agent, Options) s’ouvrent en feuilles depuis le bas de l’écran, au-dessus du clavier. Le champ de recherche de la feuille des dossiers attend que vous le touchiez, pour que le clavier ne cache pas la liste.
+Sur téléphone, **Modèle**, **Dossier** et **Options** s’ouvrent dans des panneaux depuis le bas de l’écran. Un réglage dans **Options** s’ouvre par-dessus. Le champ de recherche des dossiers s’active quand vous le touchez, pour que le clavier ne masque pas la liste.
 
 ### Saisir et envoyer
 
-- La page de démarrage liste vos six dernières sessions sous la zone de message, sous **Récentes** ; **Toutes les sessions** ouvre le tiroir.
+- Touchez une session récente pour la rouvrir ou l’en-tête **Sessions récentes** pour ouvrir le volet latéral.
 - Entrée passe à la ligne. Touchez la flèche ronde pour démarrer une session ou envoyer un message (avec un clavier branché, Ctrl+Entrée ou ⌘Entrée envoie aussi).
 - Dans une session, la zone de message affiche une pastille avec le modèle (et l’effort et les autorisations quand ils ne sont pas les habituels). Elle ouvre une feuille avec **Modèle**, **Effort**, **Autorisations** et la part de l’espace de la conversation déjà utilisée, avec **Compacter**.
 - Pour citer une partie d’une réponse ou de votre propre message, sélectionnez-la : **Devis** apparaît juste sous la sélection.
 - **Détails** s’ouvre par-dessus la conversation, seulement quand vous le demandez.
 - La zone de recherche occupe tout l’écran ; **Annuler** la ferme.
-- Le bouton de capture d’écran n’existe que sur les ordinateurs.
+- Sans capture d’écran, **Joindre des fichiers** ouvre directement le sélecteur de fichiers.
 
 ## Raccourcis clavier
 
@@ -715,8 +712,8 @@ Après la visite, des astuces signalent le reste de l’app, une partie à la fo
 - « Déplace mes sessions sur Lisbonne vers le projet Voyages. »
 - « Archive toutes mes sessions de la semaine dernière qui sont terminées, avec leurs sous-agents. »
 - « Comment sélectionner plusieurs sessions dans la barre latérale et les mettre en pause ensemble ? »
-- « La prochaine fois que j’ouvre la page de démarrage, règle-la sur Claude Code avec l’agent Chercheur. »
-- « Masque les idées de départ sous la zone de message de la page de démarrage. »
+- « Où choisir Claude Code et le Chercheur pour une nouvelle session ? »
+- « Masque **Idées pour démarrer** sur la page d’accueil. »
 - « Que s’est-il passé pendant mon absence ? Y a-t-il eu des échecs ? »
 - « Marque tout ce qui figure dans Pendant votre absence comme vu. »
 - « Combien mes sessions d’aujourd’hui ont-elles coûté aux tarifs de l’API ? »

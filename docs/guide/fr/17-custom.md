@@ -32,15 +32,15 @@ Custom lit les fichiers `AGENTS.md` ou `CLAUDE.md` du projet et suit vos [Consig
 
 ## Démarrer une session Custom
 
-Vous choisissez Custom dans le menu **Agent** de la page de démarrage, puis un modèle sous **Modèle**.
+Vous choisissez Custom dans le menu **Options → Fonctionne avec** de la page de démarrage, puis un modèle sous **Modèle**.
 
 ![Le menu Agent de la page de démarrage : Claude Code, Codex et Custom (« Any model: OpenRouter, Ollama, vLLM »), où il s’exécute, et Modèles pour Custom](images/custom-agent.webp)
 
-1. Sur la page de démarrage, cliquez sur **Agent** et choisissez **Custom** (« Any model: OpenRouter, Ollama, vLLM »).
+1. Sur la page de démarrage, cliquez sur **Options → Fonctionne avec** et choisissez **Custom** (« Any model: OpenRouter, Ollama, vLLM »).
 2. Cliquez sur **Modèle** et choisissez l’un de vos modèles, ou **Automatique** quand le menu le propose.
    - Les niveaux de Custom se remplissent d’eux-mêmes à partir des modèles dont il dispose : ceux de votre forfait Claude, puis de votre forfait ChatGPT, puis de votre forfait Grok, puis ceux que vous avez ajoutés et qui ne sont pas sur cet ordinateur.
    - Dès que son niveau Meilleur désigne un modèle, une session en mode Automatique démarre dessus et dirige les sous-agents (voir [Niveaux : un modèle pour chaque type de tâche](/guide/agents-models#tiers-a-model-for-each-kind-of-job)).
-   - Si la liste est vide, ajoutez d’abord un modèle : **Agent** → **Modèles pour Custom**.
+   - Si la liste est vide, ajoutez d’abord un modèle : **Options → Fonctionne avec** → **Modèles pour Custom**.
 3. Sous **Options**, choisissez **Autorisations** (voir [Choisir ce que Custom peut faire sans demander](#choose-what-custom-may-do-without-asking)). **Effort** est proposé pour un modèle qui raisonne ; pour les autres modèles, Custom n’a pas de réglage d’Effort. Ce qui est proposé dépend du modèle :
    - un modèle de votre forfait Claude, ChatGPT ou Grok : les efforts que son programme liste pour lui (tant que **Par défaut** est choisi, ceux du programme) ;
    - un [modèle OpenRouter](/guide/agents-models#effort-for-openrouter-models) : les efforts qu’OpenRouter liste pour lui (moyen tant que **Par défaut** est choisi) ;

@@ -537,8 +537,8 @@ Auf seiner Seite listet der **Posteingang** die Nachrichten auf, jede mit ihrem 
 
 ## Eine Sitzung als Agent starten
 
-1. Öffne die [Startseite](/). Unter dem Nachrichtenfeld zeigt eine Zeile, wer die Arbeit macht: das Programm, das Modell, der Ordner und der Chip **Agent**, der den aktuell gewählten Agenten nennt.
-2. Klicke auf **Agent**. Unter **Starten als** stehen zuerst die eingebauten Agenten, dann deine eigenen unter **Eigene**: die, die überall funktionieren, und die im gewählten Projekt.
+1. Öffne die [Startseite](/). Modell und Ordner stehen im Nachrichtenfeld. Unter **Optionen → Ausführungsumgebung** wählst du das Programm.
+2. Öffne **Optionen → Agent**. Unter **Starten als** kommen zuerst die vorgegebenen Agenten und dann unter **Eigene** deine eigenen: die, die überall oder im ausgewählten Projekt arbeiten.
    - Am Computer stehen die Namen in einem Raster, zwei pro Zeile. Zeige auf einen, um seine Zeile unter dem Raster zu sehen: seine Beschreibung und, wenn er ein Programm vorschlägt, „Nutzt“ gefolgt von diesem Programm und seinem Modell.
    - Auf dem Smartphone öffnet sich das Menü als Sheet vom unteren Bildschirmrand und listet jeden Agenten mit seiner Zeile auf.
 3. Wähle einen aus. Gib dann deine Aufgabe ein und drücke die Eingabetaste oder **Starten**.

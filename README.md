@@ -298,6 +298,13 @@ On a Mac, the app puts the command on your PATH by itself.
   Standard or Enterprise licence); it has one sign-in and runs in sessions you start, which lead subagents on it as
   Claude Code's and Codex's do, and never from a schedule, within Google's terms ([Antigravity CLI](docs/guide/16-agents-models.md#antigravity-cli)).
   When Antigravity CLI asks a single question with numbered choices, you can pick one from a card in the conversation.
+- **[Start a session](docs/guide/01-start.md#the-start-page)** directly from the message box. Choose the model and
+  project or folder there. **Options** holds **Runs on** for the program and cloud, **Agent** for who does the work,
+  plus effort and permissions. Use **+** for files or a screenshot where supported. On phones without screen capture,
+  the attachment button opens the file picker directly.
+- On desktop and phone, **Recent sessions** lists up to three sessions below the message box, with
+  **While you were away** in the same header and **Today** below. **Starter ideas** starts folded when there are
+  recent sessions and open when there are none.
 - While a new session starts, you can draft a follow-up and send it when ready.
 - The [message queue](docs/guide/02-sessions.md#manage-the-queue) previews the next message. Open it to read, edit or reorder waiting messages. If delivery is paused, resume the queue or send just one message.
 - [Sessions](docs/guide/02-sessions.md#follow-the-work-in-a-session) open directly in the conversation.

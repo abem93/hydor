@@ -48,9 +48,9 @@ Mais dois pontos:
 
 ## Escolher o agente e o modelo de uma nova sessão
 
-Na página inicial (`/`), a linha sob a caixa de mensagem diz quem faz o trabalho.
+Na página inicial (`/`), escolha o programa em **Opções** e o modelo diretamente na caixa de mensagem.
 
-1. Clique em **Executa em**. A lista mostra:
+1. Abra **Opções → Executa em**. A lista mostra:
    - **Claude Code** (“Anthropic · plano Claude ou chave de API”);
    - **Codex** (“OpenAI · plano ChatGPT ou chave de API”);
    - **Custom** (“Qualquer modelo: OpenRouter, Ollama, vLLM”);
@@ -106,7 +106,7 @@ Os modelos do Grok aceitam um esforço de raciocínio, a mesma escolha que Claud
 - Grok 4.6 (e modelos mais novos que ofereçam o mesmo): **xhigh**, **alto**, **médio** ou **baixo**. **Alto** é o padrão.
 - Grok 4.5: **alto**, **médio** ou **baixo**.
 
-Na página inicial, escolha **Grok Build** em **Executa em** e depois **Opções** → **Esforço**: a lista mostra os esforços do modelo escolhido, com **Padrão**. Eles aparecem assim que o Grok Build é adicionado, mesmo antes da primeira sessão.
+Na página inicial, escolha **Grok Build** em **Opções → Executa em** e depois **Opções** → **Esforço**: a lista mostra os esforços do modelo escolhido, com **Padrão**. Eles aparecem assim que o Grok Build é adicionado, mesmo antes da primeira sessão.
 
 Uma sessão do Grok Build em execução muda o esforço no próprio seletor de **Esforço** (o chip sob a caixa de mensagem), e a execução de um [app](/guide/apps) também aceita um. Quando você troca uma sessão para um modelo que não aceita o esforço que você tinha (xhigh no Grok 4.5), o seletor mostra o padrão desse modelo, e é com ele que o modelo roda.
 
@@ -558,7 +558,7 @@ Para adicionar um:
 
 O Gemini CLI serve para uma chave de API do Gemini ou uma licença Gemini Code Assist Standard ou Enterprise; a predefinição dele aqui o inicia com `--acp`. Desde 18 de junho de 2026 ele não atende mais o Google AI Pro e o Ultra (nem o Gemini Code Assist para indivíduos): use o Antigravity CLI para esses planos.
 
-O agente agora aparece na lista **Executa em** da página inicial.
+O agente agora aparece na lista **Opções → Executa em** da página inicial.
 
 Para alterar um agente adicionado, clique em **Editar**. Para tirá-lo, abra o menu **⋯** dele, escolha **Remover** e confirme: as sessões dele continuam na lista, mas para continuá-las é preciso configurar o agente de novo. O Custom é nativo: a linha dele diz “Nativo: modelos do OpenRouter, Ollama e vLLM, em Configurações → Modelos” e tem um botão **Modelos** no lugar de Editar e Remover.
 

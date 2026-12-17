@@ -6,9 +6,9 @@ A session is one conversation with an agent, in one folder: you say what you wan
 
 ## Start a session
 
-**New session** at the top of the sidebar opens the start page. Write what you want done in the message box, check the row of choices under it, and press Enter (or **Start**; on a phone, the round arrow). The session's page opens at once, with your message and the agent at work on it (**Working**).
+**New session** at the top of the sidebar opens the start page. Write what you want done in the message box, check the choices in it, and press Enter (or **Start**; on a phone, the round arrow). The session's page opens at once, with your message and the agent at work on it (**Working**).
 
-![The start page: the message box, and under it the row of choices Runs on, Model, Folder, Agent and Options](images/sessions-start.webp)
+![The start page with model, folder and Options inside the message box](images/sessions-start.webp)
 
 If the session can't start, its page says why, and **Back to the start page** puts your message (and what you attached) back in the box.
 
@@ -28,11 +28,11 @@ A moment after it starts, the session gets its title: a few words for what you a
 
 You can draft a follow-up while the session starts and send it when ready.
 
-The row under the message box holds **Runs on**, **Model**, **Folder** (or **Project**), **Agent** and, at its end, **Options**. On a phone each of them opens as a sheet from the bottom of the screen.
+In the message box, pick **Model** and the **Folder** or **Project**. Open **Options** for **Runs on**, **Agent**, **Effort**, **Permissions** and the other settings. On a phone these menus open from the bottom of the screen.
 
 ### Pick the agent and its model
 
-**Runs on** lists every program you can use, side by side:
+**Options → Runs on** lists every program you can use, side by side. It also lets you choose where to run.
 
 - **Claude Code**: Anthropic's agent, with a Claude plan or an API key.
 - **Codex**: OpenAI's agent, with a ChatGPT plan or an API key.
@@ -83,7 +83,7 @@ Whether a session gets a new task folder by default depends on the agent: most s
 
 ### Pick an agent
 
-**Agent** sets who the session works as:
+**Options → Agent** sets who the session works as:
 
 - **General** (until you pick another; in a project that has an agent of its own, that agent).
 - **Researcher**, **Writer**, **Coder**, **Tutor**, **Planner**, **Analyst** or **App builder**.
@@ -93,9 +93,9 @@ Point at one to read what it does and which program and model it uses. Picking o
 
 ### Options: effort, permissions and more
 
-**Options** holds the rest. Its chip reads "Options", or names what you set away from the usual, such as "High effort · Plan · $5.00 cap". On a computer, its menu ends with a reminder: Shift+Tab in the message box switches permissions.
+**Options** holds **Runs on**, **Agent**, effort, permissions and more. Its chip reads "Options", or names what you set away from the usual, such as "High effort · Plan · $5.00 cap". On a computer, its menu ends with a reminder: Shift+Tab in the message box switches permissions.
 
-![The Options menu on the start page: Effort, Permissions, Confidential, Memory, Spending cap, Swarm, Goal, Research and Arena](images/sessions-options.webp)
+![The Options menu on the start page, with Runs on, Agent, Effort, Permissions and other settings](images/sessions-options.webp)
 
 - **Effort**: how hard the model thinks.
   - **Default** uses the model's own, then the levels the model offers: **Low** (fast, light reasoning), **Medium** (balanced), **High** (deeper reasoning), **Xhigh** (extra-deep reasoning), **Max** (maximum reasoning), and on some models **Minimal**, **None** or **Ultra**.
@@ -236,12 +236,12 @@ What you copy out of the session, or open or send from elsewhere yourself (a lin
 
 ### Attach files, point at files, use commands
 
-- **Attach files** (the **+** at the left of the box's bottom row), drop files on the message box, or paste pictures and files into it.
+- Choose **Attach files** in the **+** menu at the left of the message box. Where screen capture is unavailable, the attachment button opens the file picker directly. You can also drop files or paste them into the box.
   - A message carries up to 25 MB of files.
   - Pictures (PNG, JPEG, GIF, WebP) go to the model as images, up to 8 a message; other files (up to 20) are saved on this computer and listed at the end of your message, so the agent opens them.
   - Remove one with its × before sending.
   - Files you have attached wait in the box until you send them, even while you go to another page (reloading the page clears them).
-- **Attach a screenshot** (in the same **+** menu, on computers; where the browser can't take one, the **+** is a paperclip that attaches files): your browser asks which screen, window or tab, and one picture of it is attached.
+- **Attach a screenshot** is in the **+** menu when screen capture is available. Choose a screen, window or tab when the browser asks.
 - **@**: type @ and part of a file's name to list matching files in the folder; ↑ ↓ to move, Enter or Tab to insert it, Esc to close.
 - **/**: at the very start of the message, / lists the agent's commands and skills (Claude Code's), with what each does.
 - **&**: type & and part of a session's title to address the message to other sessions too; see [Address other sessions with &](#address-other-sessions-with-).
@@ -816,7 +816,7 @@ These messages are also in [Settings → Scheduled tasks](/settings?s=tasks) wit
 
 The message box of a session has the start page's **Agent** and its three choices **Model**, **Effort** and **Permissions**, in one chip beside the **+** (it opens **Options**, a sheet from the bottom on a phone). The chip names the agent and the model, and the effort and permissions when they are not the usual; it turns amber while the agent may do anything without asking (**Bypass**, or Codex's **Full access**).
 
-Below them are the rest of the start page's options for this session, in the same order:
+The menu also has these settings for the session.
 
 - **Account**: another account takes the session over from your next message; shown when the agent has two or more accounts.
 - **Confidential** and **Arena**: shown as they are. Both are picked when a session starts, and a click says how to get the other.
@@ -1348,6 +1348,7 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 
 ## Ask an agent
 
+- “How do I attach a screenshot to a new session?”
 - "What’s left in this plan, and which steps need my input?"
 - "How do I open the conversation behind a request in my inbox?"
 - "Start a Claude Code session in ~/code/blog in a new worktree that adds an RSS feed, with a $5 spending cap."

@@ -175,7 +175,7 @@ Empiezas una sesión en un proyecto desde el propio proyecto, o eligiéndolo en 
 Hay dos maneras:
 
 - **Desde el proyecto**: haz clic en el lápiz al final de su encabezado en la barra lateral, o en **Nueva sesión** en la parte superior de sus detalles (en un teléfono, el lápiz). Se abre la página de inicio con el proyecto elegido y con lo que elegiste en él antes; si todavía no has elegido nada ahí, con su agente cuando tiene uno.
-- **Desde la página de inicio**: abre el chip de carpeta en la fila bajo el cuadro de mensaje. Su menú tiene dos listas cortas y un último elemento:
+- **Desde la página de inicio**, abre **Carpeta** o el proyecto actual en el cuadro de mensaje. El menú tiene dos listas cortas y un último elemento.
   - **Proyectos**: los cinco con trabajo más reciente (y el elegido, si no está entre ellos), cada uno con su marca, su nombre y su carpeta. **Nueva**, junto al encabezado, crea un proyecto y lo elige.
   - **Carpetas**: la carpeta en uso y las que usaste últimamente.
   - **Nueva carpeta de tarea**.
@@ -184,7 +184,7 @@ Hay dos maneras:
 
 Cuando eliges un proyecto, el chip muestra su marca y su nombre en lugar de una carpeta, y la sesión trabajará en la carpeta del proyecto.
 
-En un proyecto donde todavía no has elegido nada, el chip **Agente** muestra el agente propio del proyecto cuando lo tiene, con el programa, el modelo y los permisos que ese agente sugiere, si no **General**; en uno donde ya has elegido, muestra lo que elegiste ahí. Aun así puedes cambiar cualquiera de ellos antes de empezar. Luego escribe tu mensaje y haz clic en **Inicio**.
+Si todavía no has elegido nada para un proyecto, **Opciones → Agente** muestra el agente propio del proyecto si tiene uno, o **General**. El agente del proyecto puede sugerir un programa, un modelo y permisos. Si ya habías elegido algo para ese proyecto, se muestra tu selección. Puedes cambiar estos ajustes antes de escribir tu mensaje y pulsar **Inicio**.
 
 Cada proyecto conserva sus propias elecciones en la página de inicio: su programa, modelo, esfuerzo, permisos, agente, memoria, límite de gasto, **Confidencial** y **Nuevo worktree** (consulta [Qué recuerda la página de inicio](/guide/sessions#what-the-start-page-remembers)). La página de inicio recuerda el proyecto para tu próxima sesión, en cualquier dispositivo que uses. Para volver a trabajar fuera de él, elige una carpeta o **Nueva carpeta de tarea** en el mismo menú. Si se elimina un proyecto que habías elegido, la página de inicio conserva su carpeta pero ya no el proyecto.
 
@@ -389,7 +389,7 @@ Un proyecto puede tener un agente hecho para él, con **Un agente para él** cua
 | Imágenes y videos | un diseñador |
 | Diapositivas | un presentador |
 
-Lleva el nombre del proyecto («Ingeniero de Shop»), trabaja solo en el proyecto y en su carpeta y, a menos que el proyecto nombre a otro agente, las sesiones del proyecto empiezan con él. Cámbialo como cualquier agente tuyo. Cuando creas un proyecto desde la página de inicio, su chip **Agente** cambia a este agente en cuanto está listo, a menos que hayas elegido otro agente mientras tanto.
+El agente toma el nombre del proyecto («Ingeniero de la tienda») y trabaja solo en ese proyecto y su carpeta. Las sesiones del proyecto empiezan con él salvo que el proyecto designe a otro. Puedes cambiarlo como a cualquiera de tus agentes. Al crear un proyecto desde la página de inicio, **Opciones → Agente** selecciona el agente del proyecto cuando está listo, salvo que hayas elegido otro entretanto.
 
 ### Reglas
 

@@ -6,9 +6,9 @@ Eine Sitzung ist eine Unterhaltung mit einem Agenten in einem Ordner: Du sagst, 
 
 ## Eine Sitzung starten
 
-**Neue Sitzung** oben in der Seitenleiste öffnet die Startseite. Schreibe in das Nachrichtenfeld, was erledigt werden soll, prüfe die Reihe mit Auswahlmöglichkeiten darunter und drücke die Eingabetaste (oder **Starten**; auf dem Smartphone den runden Pfeil). Die Seite der Sitzung öffnet sich sofort, mit deiner Nachricht und dem Agenten bei der Arbeit daran (**Arbeitet**).
+**Neue Sitzung** oben in der Seitenleiste öffnet die Startseite. Schreibe in das Nachrichtenfeld, was erledigt werden soll, prüfe die Einstellungen darin und drücke die Eingabetaste (oder **Starten**; auf dem Smartphone den runden Pfeil). Die Seite der Sitzung öffnet sich sofort, mit deiner Nachricht und dem Agenten bei der Arbeit daran (**Arbeitet**).
 
-![Die Startseite: das Nachrichtenfeld und darunter die Reihe mit den Auswahlmöglichkeiten Ausführungsumgebung, Modell, Ordner, Agent und Optionen](images/sessions-start.webp)
+![Die Startseite mit Modell, Ordner und Optionen im Nachrichtenfeld](images/sessions-start.webp)
 
 Wenn die Sitzung nicht starten kann, steht auf ihrer Seite der Grund, und **Zurück zur Startseite** legt deine Nachricht (und alles, was du angehängt hast) wieder ins Feld.
 
@@ -28,11 +28,11 @@ Kurz nach dem Start bekommt die Sitzung ihren Titel: ein paar Worte dazu, worum 
 
 Während die Sitzung startet, kannst du eine weitere Nachricht schreiben und sie senden, sobald du bereit bist.
 
-Die Reihe unter dem Nachrichtenfeld enthält **Ausführungsumgebung**, **Modell**, **Ordner** (oder **Projekt**), **Agent** und am Ende **Optionen**. Auf dem Smartphone öffnet sich jede davon als Sheet vom unteren Bildschirmrand.
+Im Nachrichtenfeld wählst du **Modell** und **Ordner** oder **Projekt**. Unter **Optionen** findest du **Ausführungsumgebung**, **Agent**, **Aufwand**, **Berechtigungen** und die weiteren Einstellungen. Auf dem Smartphone öffnen sich diese Menüs vom unteren Bildschirmrand.
 
 ### Den Agenten und sein Modell wählen
 
-**Ausführungsumgebung** listet alle Programme auf, die du nutzen kannst, nebeneinander:
+Unter **Optionen → Ausführungsumgebung** findest du die Programme, die du nutzen kannst, und wählst, wo sie laufen.
 
 - **Claude Code**: der Agent von Anthropic, mit einem Claude-Tarif oder einem API-Key.
 - **Codex**: der Agent von OpenAI, mit einem ChatGPT-Tarif oder einem API-Key.
@@ -83,7 +83,7 @@ Ob eine Sitzung standardmäßig einen neuen Aufgabenordner bekommt, hängt vom A
 
 ### Einen Agenten wählen
 
-**Agent** legt fest, als wer die Sitzung arbeitet:
+Unter **Optionen → Agent** legst du fest, als wer die Sitzung arbeitet:
 
 - **Allgemein** (bis du einen anderen wählst; in einem Projekt mit eigenem Agenten dieser Agent).
 - **Forscher**, **Schriftsteller**, **Programmierer**, **Nachhilfelehrer**, **Planer**, **Analyst** oder **App builder**.
@@ -95,7 +95,7 @@ Zeige auf einen, um zu lesen, was er tut und welches Programm und Modell er verw
 
 **Optionen** enthält den Rest. Der zugehörige Chip zeigt „Optionen“ oder nennt, was du abweichend vom Üblichen eingestellt hast, etwa „Hoch Aufwand · Plan · $5.00 Limit“. Auf einem Computer endet das Menü mit einem Hinweis: Mit Shift+Tab im Nachrichtenfeld wechselst du die Berechtigungen.
 
-![Das Menü „Optionen“ auf der Startseite: Aufwand, Berechtigungen, Vertraulich, Memory, Ausgabenlimit, Schwarm, Ziel, Forschung und Arena](images/sessions-options.webp)
+![Das Menü „Optionen“ auf der Startseite mit Ausführungsumgebung, Agent, Aufwand, Berechtigungen und weiteren Einstellungen](images/sessions-options.webp)
 
 - **Aufwand**: wie intensiv das Modell nachdenkt.
   - **Standard** verwendet den Wert des Modells selbst, danach folgen die Stufen, die das Modell anbietet: **Niedrig** (schnelles, leichtes Nachdenken), **Mittel** (ausgewogen), **Hoch** (tieferes Nachdenken), **Xhigh** (besonders tiefes Nachdenken), **Max** (maximales Nachdenken) und bei einigen Modellen **Minimal**, **Keine** oder **Ultra**.
@@ -236,12 +236,12 @@ Was du aus der Sitzung kopierst oder von anderswo selbst öffnest oder sendest (
 
 ### Dateien anhängen, auf Dateien verweisen, Befehle nutzen
 
-- **Dateien anhängen** (das **+** links in der unteren Zeile des Eingabefelds), Dateien auf das Nachrichtenfeld ziehen oder Bilder und Dateien dort einfügen.
+- Wähle **Dateien anhängen** im Menü **+** links im Nachrichtenfeld. Ist keine Bildschirmaufnahme möglich, öffnet die Schaltfläche direkt die Dateiauswahl. Du kannst Dateien auch in das Nachrichtenfeld ziehen oder einfügen.
   - Eine Nachricht kann bis zu 25 MB an Dateien enthalten.
   - Bilder (PNG, JPEG, GIF, WebP) gehen als Bilder an das Modell, bis zu 8 pro Nachricht; andere Dateien (bis zu 20) werden auf diesem Computer gespeichert und am Ende deiner Nachricht aufgelistet, damit der Agent sie öffnet.
   - Entferne eine Datei vor dem Senden mit dem ×.
   - Angehängte Dateien warten im Feld, bis du sie sendest, auch wenn du zu einer anderen Seite wechselst (beim Neuladen der Seite werden sie entfernt).
-- **Screenshot anhängen** (im selben **+**-Menü, auf Computern; wo der Browser keinen aufnehmen kann, ist das **+** eine Büroklammer, mit der du Dateien anhängst): Dein Browser fragt, welchen Bildschirm, welches Fenster oder welchen Tab du teilen möchtest, und ein Bild davon wird angehängt.
+- **Screenshot anhängen** findest du im Menü **+**, wenn Bildschirmaufnahmen möglich sind. Wähle einen Bildschirm, ein Fenster oder einen Tab, wenn der Browser danach fragt.
 - **@**: Tippe @ und einen Teil eines Dateinamens, um passende Dateien im Ordner aufzulisten; mit ↑ ↓ wechselst du die Auswahl, mit Enter oder Tab fügst du die Datei ein, mit Esc schließt du die Liste.
 - **/**: Ganz am Anfang der Nachricht listet / die Befehle und Skills des Agenten (von Claude Code) auf, jeweils mit einer Erklärung.
 - **&**: Tippe & und einen Teil des Titels einer Sitzung, um die Nachricht auch an andere Sitzungen zu richten; siehe [Mit & andere Sitzungen ansprechen](#address-other-sessions-with-).
@@ -816,7 +816,7 @@ Diese Nachrichten stehen auch unter [Einstellungen → Geplante Aufgaben](/setti
 
 Das Nachrichtenfeld einer Sitzung hat den **Agent** der Startseite und seine drei Auswahlen **Modell**, **Aufwand** und **Berechtigungen** in einem Chip neben dem **+** (es öffnet **Optionen**, auf dem Handy ein Sheet von unten). Der Chip nennt den Agenten und das Modell sowie Aufwand und Berechtigungen, wenn sie vom Üblichen abweichen; er wird gelb, solange der Agent alles ohne Nachfrage tun darf (**Bypass** oder **Voller Zugriff** bei Codex).
 
-Darunter stehen die übrigen Optionen der Startseite für diese Sitzung, in derselben Reihenfolge:
+Darunter findest du weitere Einstellungen für die Sitzung.
 
 - **Konto**: Ein anderes Konto übernimmt die Sitzung ab deiner nächsten Nachricht; wird angezeigt, wenn der Agent zwei oder mehr Konten hat.
 - **Vertraulich** und **Arena**: werden so angezeigt, wie sie sind. Beide werden beim Start einer Sitzung gewählt, und ein Klick sagt, wie du die andere Variante bekommst.
@@ -1348,6 +1348,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 
 ## Einen Agenten fragen
 
+- „Wie hänge ich einen Screenshot an eine neue Sitzung an?“
 - „Was steht in diesem Plan noch aus und bei welchen Schritten ist meine Mithilfe gefragt?“
 - „Wie öffne ich von einer Anfrage im Posteingang aus die zugehörige Unterhaltung?“
 - „Starte eine Claude-Code-Sitzung in ~/code/blog in einem neuen Worktree, die einen RSS-Feed hinzufügt, mit einem Ausgabenlimit von 5 $."

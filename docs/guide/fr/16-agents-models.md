@@ -48,9 +48,9 @@ Deux précisions :
 
 ## Choisir l’agent et le modèle d’une nouvelle session
 
-Sur la page de démarrage (`/`), la ligne sous la zone de message indique qui fait le travail.
+Sur la page d’accueil (`/`), choisissez le programme dans les **Options** et le modèle directement dans la zone de message.
 
-1. Cliquez sur **Fonctionne avec**. La liste affiche :
+1. Ouvrez **Options → Fonctionne avec**. La liste affiche :
    - **Claude Code** (« Anthropic · forfait Claude ou clé d’API ») ;
    - **Codex** (« OpenAI · forfait ChatGPT ou clé d’API ») ;
    - **Custom** (« N’importe quel modèle : OpenRouter, Ollama, vLLM ») ;
@@ -106,7 +106,7 @@ Les modèles de Grok acceptent un effort de raisonnement, le même choix que cel
 - Grok 4.6 (et les modèles plus récents qui offrent la même chose) : **xhigh**, **haut**, **moyen** ou **bas**. **Élevé** est la valeur par défaut.
 - Grok 4.5 : **haut**, **moyen** ou **bas**.
 
-Sur la page de démarrage, choisissez **Grok Build** sous **Fonctionne avec**, puis **Options** → **Effort** : la liste affiche les efforts du modèle choisi, avec **Par défaut**. Ils s’affichent dès que Grok Build est ajouté, même avant sa première session.
+Sur la page de démarrage, choisissez **Grok Build** sous **Options → Fonctionne avec**, puis **Options** → **Effort** : la liste affiche les efforts du modèle choisi, avec **Par défaut**. Ils s’affichent dès que Grok Build est ajouté, même avant sa première session.
 
 Une session Grok Build en cours change son effort dans son propre sélecteur **Effort** (la pastille sous la zone de message), et une exécution d’une [app](/guide/apps) en accepte un aussi. Quand vous faites passer une session à un modèle qui n’accepte pas l’effort que vous aviez (xhigh sur Grok 4.5), le sélecteur affiche la valeur par défaut de ce modèle, et c’est avec celle-ci que le modèle fonctionne.
 
@@ -558,7 +558,7 @@ Pour en ajouter un :
 
 Gemini CLI convient à une clé d’API Gemini ou à une licence Gemini Code Assist Standard ou Enterprise ; son préréglage ici le démarre avec `--acp`. Depuis le 18 juin 2026, il ne prend plus en charge Google AI Pro et Ultra (ni Gemini Code Assist pour les particuliers) : utilisez Antigravity CLI pour ces formules.
 
-L’agent apparaît désormais dans la liste **Fonctionne avec** de la page de démarrage.
+L’agent apparaît désormais dans la liste **Options → Fonctionne avec** de la page de démarrage.
 
 Pour modifier un agent ajouté, cliquez sur **Modifier**. Pour le retirer, ouvrez son menu **⋯**, choisissez **Retirer** et confirmez : ses sessions restent listées, mais pour les poursuivre il faut configurer à nouveau l’agent. Custom est intégré : sa ligne indique « Intégré : modèles d’OpenRouter, d’Ollama et de vLLM, dans Paramètres → Modèles » et comporte un bouton **Modèles** au lieu de Modifier et Retirer.
 

@@ -11720,7 +11720,7 @@
   "This computer": "Αυτός ο υπολογιστής",
   "This computer is a little small for AI models. Pay as you go gives you the best ones without needing a strong computer, and you can add it any time.": "Αυτός ο υπολογιστής είναι λίγο μικρός για μοντέλα τεχνητής νοημοσύνης. Το «Πληρώνετε όσο χρησιμοποιείτε» σας δίνει τα καλύτερα χωρίς να χρειάζεται δυνατός υπολογιστής, και μπορείτε να το προσθέσετε όποτε θέλετε.",
   "Try it: put one in the box": "Δοκιμάστε: βάλτε ένα στο πλαίσιο",
-  "Under the box: the agent that does the work{0}, the AI model it thinks with, and the folder on this computer it may use. What you pick stays for next time.": "Κάτω από το πλαίσιο: ο πράκτορας που κάνει τη δουλειά{0}, το μοντέλο τεχνητής νοημοσύνης με το οποίο σκέφτεται, και ο φάκελος αυτού του υπολογιστή που μπορεί να χρησιμοποιεί. Ό,τι επιλέξετε μένει για την επόμενη φορά.",
+  "Choose the model and working folder in the message box. Open Options to choose the program{0} and the agent. Your choices are saved for next time.": "Επιλέξτε το μοντέλο και τον φάκελο εργασίας στο πλαίσιο μηνύματος. Ανοίξτε τις Επιλογές για να επιλέξετε το πρόγραμμα{0} και τον πράκτορα. Οι επιλογές σας αποθηκεύονται για την επόμενη φορά.",
   "vLLM needs an NVIDIA GPU or a Mac with Apple silicon, and neither is here": "Το vLLM χρειάζεται GPU της NVIDIA ή Mac με Apple silicon, και δεν υπάρχει κανένα από τα δύο εδώ",
   "Voices and sounds": "Φωνές και ήχοι",
   "Watch it work": "Δείτε το να δουλεύει",

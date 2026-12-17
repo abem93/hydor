@@ -23,7 +23,7 @@ O que muda:
 
 - **A barra lateral vira uma gaveta.** Toque em **Menu** (≡) no canto superior esquerdo de uma página ou sessão para abri-la. Ela ocupa a tela toda, com suas sessões, a Caixa de entrada e as ferramentas; toque em uma sessão ou ferramenta para ir até ela, ou em **Fechar menu** (✕) para voltar.
 - **Os seletores abrem como painéis.** Eles sobem da parte de baixo da tela, longe do teclado, com a página escurecida ao fundo. Os diálogos também sobem da parte de baixo.
-  - Na página inicial, os menus do programa, do modelo, da pasta, do agente e de **Opções** são painéis; uma configuração em **Opções** abre sobre o painel dela.
+  - Na página inicial, **Modelo**, **Pasta** e **Opções** na caixa de mensagem abrem em painéis. Configurações dentro de **Opções**, como **Executa em** e **Agente**, abrem por cima desse painel.
   - Em uma sessão, o chip do modelo (e do esforço e das permissões) na caixa de mensagem abre um painel da mesma forma.
 - **Uma coisa de cada vez.** Configurações é uma lista, com cada seção em uma página própria. Arquivos mostra uma pasta, com o nome no topo (toque no nome para ver os locais, em **‹** para ir à pasta acima), depois um arquivo em uma página própria com **Voltar**. A página do Git lista seus repositórios e abre um deles com uma seta de voltar.
 - **Toque em vez de mouse.** Em Arquivos, o ⋯ de uma linha abre o menu dela, e pressionar e segurar uma linha a seleciona, para agir em vários de uma vez. O editor quebra linhas longas. A página do Terminal acrescenta uma fileira de teclas que os celulares não têm (Ctrl, Alt, Esc, Tab, as setas e mais).
@@ -438,7 +438,7 @@ Para receber o pedido, o laptop precisa estar conectado: com o Hydor em execuç�
 
 ## Executar uma sessão na nuvem
 
-Uma sessão pode ser executada em uma máquina própria em um provedor de nuvem, em vez de neste computador: **Executa em** → **Na nuvem** na página inicial. O Hydor inicia uma caixa em um provedor para o qual você tem uma chave, instala o Hydor nela, a conecta como uma das suas máquinas, copia a pasta e começa a sessão.
+Uma sessão pode ser executada em uma máquina própria em um provedor de nuvem, em vez de neste computador: **Opções → Executa em** → **Na nuvem** na página inicial. O Hydor inicia uma caixa em um provedor para o qual você tem uma chave, instala o Hydor nela, a conecta como uma das suas máquinas, copia a pasta e começa a sessão.
 
 ![Configurações, Nuvem: os três provedores, cada um com um botão Adicionar chave, e as caixas em execução](images/devices-cloud.webp)
 
@@ -458,8 +458,8 @@ A chave fica no cofre apenas para o servidor do Hydor: nenhum agente pode usá-l
 
 ### Começar uma sessão na nuvem
 
-1. Na página inicial, abra **Executa em** e escolha **Na nuvem**, em **Onde executa**.
-2. Escolha o provedor e um tamanho. Cada tamanho mostra o preço por hora. **Usar** guarda a escolha, e **Executa em** mostra uma nuvem ao lado do programa.
+1. Na página inicial, abra **Opções → Executa em** e escolha **Na nuvem**, em **Onde executa**.
+2. Escolha um provedor e um tamanho. Cada tamanho mostra o preço por hora. **Usar** guarda a escolha, e uma nuvem aparece ao lado de **Opções** na caixa de mensagem.
 3. Escreva sua mensagem e pressione **Início**. Uma caixa de diálogo mostra de novo o preço por hora, quando a caixa é removida, o que é enviado (o branch de um repositório no último commit, ou a pasta), como as alterações voltam e se o agente da caixa entra a partir daqui. Nada começa até você clicar em **Iniciar a caixa**.
 4. A caixa de diálogo acompanha as etapas: iniciar a caixa, instalar o Hydor nela, conectá-la como máquina, copiar a pasta e começar a sessão. Depois a sessão se abre na caixa, como em qualquer uma das suas [outras máquinas](#use-other-machines-from-one-app).
 
@@ -590,7 +590,7 @@ Como os pull requests são abertos e acompanhados: [Abrir um pull request a part
 - “Quais das minhas máquinas podem abrir esta por meio da própria conexão, e elas estão conectadas agora?”
 - “Pare de deixar meu servidor doméstico abrir esta máquina.”
 - “Quais sessões terminaram nas minhas outras máquinas enquanto eu estava fora?”
-- “Quais máquinas na nuvem estão rodando, e quanto custaram até agora?”
+- “Onde escolho uma máquina na nuvem para uma sessão nova e quais já estão rodando?”
 - “Traga de volta as alterações da minha máquina na nuvem e remova-a.”
 - “Remova as máquinas na nuvem após 15 minutos de inatividade em vez de 30.”
 - “Quais tokens permitem que outros agentes leiam somente a memória de um projeto?”

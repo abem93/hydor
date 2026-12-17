@@ -175,7 +175,7 @@ Você começa uma sessão em um projeto a partir do próprio projeto, ou escolhe
 Há duas maneiras:
 
 - **A partir do projeto**: clique na caneta no fim do título dele na barra lateral, ou em **Nova sessão** no topo dos detalhes dele (em um celular, a caneta). A tela inicial se abre com o projeto escolhido e com o que você escolheu nele antes; se você ainda não escolheu nada ali, com o agente dele, quando houver um.
-- **A partir da tela inicial**: abra o chip de pasta na linha abaixo da caixa de mensagem. O menu dele tem duas listas curtas e um último item:
+- **Pela página inicial**, abra **Pasta** ou o projeto atual na caixa de mensagem. O menu tem duas listas curtas e um último item.
   - **Projetos**: os cinco em uso mais recente (e o escolhido, se não estiver entre eles), cada um com sua marca, seu nome e sua pasta. **Nova**, ao lado do título, cria um projeto e o escolhe.
   - **Pastas**: a pasta em uso e as que você usou por último.
   - **Nova pasta de tarefa**.
@@ -184,7 +184,7 @@ Há duas maneiras:
 
 Quando você escolhe um projeto, o chip mostra a marca e o nome dele no lugar de uma pasta, e a sessão trabalha na pasta do projeto.
 
-Em um projeto onde você ainda não escolheu nada, o chip **Agente** mostra o agente do próprio projeto, quando houver, com o programa, o modelo e as permissões que esse agente sugere, senão **Geral**; em um projeto onde você já escolheu, mostra o que você escolheu ali. Você ainda pode mudar qualquer um deles antes de começar. Depois digite sua mensagem e clique em **Início**.
+Se você ainda não fez uma escolha para um projeto, **Opções → Agente** mostra o agente do projeto, quando houver, ou **Geral**. O agente do projeto pode sugerir um programa, um modelo e permissões. Se você já fez uma escolha para esse projeto, ela é exibida. Você pode alterar essas configurações antes de digitar sua mensagem e clicar em **Início**.
 
 Cada projeto guarda suas próprias escolhas na tela inicial: programa, modelo, esforço, permissões, agente, memória, limite de gastos, **Confidencial** e **Novo worktree** (veja [O que a tela inicial lembra](/guide/sessions#what-the-start-page-remembers)). A tela inicial lembra o projeto para a sua próxima sessão, em qualquer dispositivo que você use. Para trabalhar fora dele de novo, escolha uma pasta ou **Nova pasta de tarefa** no mesmo menu. Se um projeto que você tinha escolhido for excluído, a tela inicial mantém a pasta dele, mas não o projeto.
 
@@ -389,7 +389,7 @@ Um projeto pode ter um agente feito para ele, com **Um agente para ele** ao cria
 | Imagens e vídeos | um designer |
 | Slides | um apresentador |
 
-Ele leva o nome do projeto ("Engenheiro da Loja"), trabalha só no projeto e na pasta dele e, a menos que o projeto indique outro agente, as sessões do projeto começam com ele. Altere-o como qualquer agente seu. Quando você cria um projeto pela página inicial, o chip **Agente** muda para este agente assim que ele fica pronto, a menos que você tenha escolhido outro agente nesse meio-tempo.
+O agente recebe o nome do projeto (“Engenheiro da loja”) e trabalha apenas nele e na sua pasta. Novas sessões do projeto começam com ele, a menos que o projeto indique outro. Altere-o como qualquer outro agente seu. Ao criar um projeto pela página inicial, **Opções → Agente** seleciona o agente do projeto assim que ele fica pronto, a menos que você tenha escolhido outro enquanto isso.
 
 ### Regras
 

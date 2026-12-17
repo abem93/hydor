@@ -422,36 +422,33 @@ A session that is working still shows under **Active** besides its folder, and a
 
 ### The start page
 
-**New session** opens the start page. It asks "What should we work on?", says "Ask for anything: research, documents, plans, code.", and holds a large message box with a row of choices under it.
+**New session** opens straight into the message box.
 
-![The start page: the message box with its row of choices, the While you were away line, the starter ideas and the Today line](images/start-page.webp)
+![The start page with the model, folder and Options in the composer, and recent sessions below](images/start-page.webp)
 
-The row of choices:
+The message box also holds your choices.
 
-- **Runs on**: the program that does the work (Claude Code, Codex, Custom, or another agent you added).
+- **Options → Runs on** picks the program (Claude Code, Codex, Custom, or another agent you added) and where it runs, including in the cloud.
 - **Model**: that agent's model.
-- **Folder**: where the agent works, or a project, or a new folder made for the task.
-- **Agent**: who the session works as (General, Researcher, Writer, Coder, Tutor, Planner, Analyst, App builder, or one of your own; see [Agents](/guide/agents)).
-- **Options**: effort, permissions, memory, a spending cap and more. The chip names any of them you set away from the usual.
+- **Folder** picks where the agent works. Choose a project, an existing folder or a new folder for the task.
+- **Options → Agent** picks who the session works as (General, Researcher, Writer, Coder, Tutor, Planner, Analyst, App builder, or one of your own; see [Agents](/guide/agents)).
+- Under **Options** you can also set **Effort**, **Permissions**, memory, a spending cap and more. The chip names settings you changed from the defaults.
 
-On a computer, a line under the box reminds you: "Enter to start · Shift+Enter for a new line". When an agent's plan has run out of usage, a banner above the box says so and when it resets.
+When an agent's plan has run out of usage, a banner above the box says so and when it resets.
 
-When something happened since your last visit, **While you were away** sits under the box in one line: what finished, what waits on you, what ran by itself and what runs next (see [While you were away](#while-you-were-away)). When nothing did, it is not there.
+**Recent sessions** lists up to three sessions under the message box on computers and phones, with active sessions first. **While you were away** appears in the same header when there’s activity to catch up on (see [While you were away](#while-you-were-away)).
 
-While the box is empty, **starter ideas** sit under it: three example requests, two of your apps and an automation.
+- **Today**, below the recent sessions, sums up the day in a line such as “Today · 7 sessions · 12 file edits · $0.84”, leaving out a part that is zero.
+  - The money is what the day's tokens would cost at API prices, the same estimate as **API cost (est.)** on the Activity page: on a plan (Claude Code, Codex) you pay your plan's fee instead.
+  - Hover over the line for the lines changed, the tokens and the prompts; click it for the Activity page.
+
+While the box is empty, **Starter ideas** offers three example requests, two of your apps and an automation.
 
 - Click an example to put it in the box. Change it as you like, then send it: nothing is sent until you do. Where it says "…", your own words go. The examples change each day, and in a folder with code they are about code.
 - Click an app to open its form: the two apps you run most, or **Deep research report** and **Trip planner** until you have run some (see [Apps](/guide/apps)).
 - Click the automation ("Every Monday at 8:00, send me …") to put it in the box: finish it and send it, and the agent sets it up as a [scheduled task](/guide/tasks).
 
-The ideas fold away as soon as you type. **Hide** puts them away for good, on every device; turn on [Starter ideas](/settings?s=general&find=Starter%20ideas) in Settings → App → General to bring them back. On a phone they are one row you scroll sideways.
-
-Below them:
-
-- **Today** sums up the day in a line: "Today · 7 sessions · 12 file edits · $0.84", leaving out a part that is zero.
-  - The money is what the day's tokens would cost at API prices, the same estimate as **API cost (est.)** on the Activity page: on a plan (Claude Code, Codex) you pay your plan's fee instead.
-  - Hover over the line for the lines changed, the tokens and the prompts; click it for the Activity page.
-- On a phone, **Recent** lists your six latest sessions under the box.
+If you have recent sessions, expand **Starter ideas** to see the suggestions. Otherwise they appear automatically. They fold away as soon as you type. **Hide** puts them away for good, on every device; turn on [Starter ideas](/settings?s=general&find=Starter%20ideas) in Settings → App → General to bring them back. On a phone they are one row you scroll sideways.
 
 At the top right, **Explore** opens a magazine made for you: articles and recent news on what you work on and care about, picked from your profile and your latest sessions (see [Explore](/guide/apps#explore)). A dot on it means a new edition is ready that you haven't opened yet.
 
@@ -459,15 +456,15 @@ The start page keeps its picks for each project, each folder and **New task fold
 
 ### While you were away
 
-Coming back to the app, you see in one place what happened while you were away, under the start page's message box (above the starter ideas). It is folded to one line, what matters most first, such as "1 needs you · 1 failed · 3 done · next: Morning brief at 07:30 · Since yesterday 18:40", leaving out a part that is zero.
+When you return to the app, the **Recent sessions** header shows what happened while you were away. It is folded to one line, what matters most first, such as "1 needs you · 1 failed · 3 done · next: Morning brief at 07:30", leaving out a part that is zero.
 
 ![While you were away, opened to what failed: each row has the start of its last reply or what went wrong, how it ended and when](images/start-away.webp)
 
 To open it:
 
 - Click the line to open it, or click one of its parts: **needs you**, **failed** or **done** opens it to just those (**Show all** brings back the rest).
-- **next** opens the scheduled tasks, and the time shows everything.
-- On a phone the whole line is one button that opens it, and the time is in the opened block's header.
+- If the line names your next task, select its name to open the task.
+- On a phone, tap the summary to open it. The open panel shows how far back it goes.
 
 Open, it shows up to six rows, the most important first (**Show … more** lists the rest):
 
@@ -500,7 +497,7 @@ The steps below take you from signing in to your first message. The one that nee
    - Claude Code, Codex, Grok Build and Antigravity CLI work once you are signed in to them: open [Settings → Agents → Accounts](/settings?s=accounts&find=Accounts), find the **Accounts** group, press **Sign in** next to the agent and follow the steps (you open a link, approve, and paste or enter a code).
    - Custom needs a model: add one in [Settings → Agents → Models](/settings?s=models).
 2. Press **New session** at the top of the sidebar. The app opens on the start page too.
-3. Press **Runs on** under the message box and pick the program. **Model** beside it picks its model; the one marked "default" is fine to start with.
+3. In the message box, open **Options → Runs on** and pick the program. Use **Model** in the box to pick its model. The one marked “default” is fine to start with.
 4. Press **Folder** and pick where the agent works:
    - a project, under **Projects**, to work in that project's folder with its documents and guidelines;
    - one of the folders you used last, under **Folders**, or another one: **Browse** your folders, or type a folder's name or path in **Find a project or folder, or type a path**;
@@ -508,7 +505,7 @@ The steps below take you from signing in to your first message. The one that nee
 
    Most agents start in a new task folder unless you pick a folder; Coder works in the folder you pick.
 5. Type what you want done in the message box: describe a task or ask a question.
-   - Add files with the paperclip, or drop them on the box.
+   - Open the **+** menu to attach files or a screenshot where capture is available. On phones without capture, **Attach files** opens the file picker directly. You can also drop files onto the message box.
    - Files already on this computer come along from the Files page: **Start a session with it** in a file's menu (see [Start a session with files](/guide/files-git#start-a-session-with-files)).
 6. Press Enter, or **Start**. On a phone, tap the round arrow.
 
@@ -595,17 +592,17 @@ On an iPhone or iPad, notifications work only in the app added to the home scree
 
 ### Menus open as sheets
 
-On a phone, the choices under the start page's message box (Runs on, Model, Folder, Agent, Options) open as sheets from the bottom of the screen, clear of the keyboard. The folder sheet's find field waits until you tap it, so the keyboard does not cover the list.
+On a phone, **Model**, **Folder** and **Options** inside the message box open as sheets from the bottom of the screen. A setting in **Options** opens above its sheet. The folder sheet's find field waits until you tap it, so the keyboard does not cover the list.
 
 ### Typing and sending
 
-- The start page lists your six latest sessions under the message box, as **Recent**; **All sessions** opens the drawer.
+- Tap a recent session to reopen it. Tap the **Recent sessions** heading to open the drawer.
 - Enter starts a new line. Tap the round arrow to start a session or send a message (with a keyboard attached, Ctrl+Enter or ⌘Enter sends too).
 - In a session, the message box shows one chip with the model (and the effort and permissions when they are not the usual). It opens a sheet with **Model**, **Effort**, **Permissions** and how much of the conversation's room is used, with **Compact**.
 - To quote part of a reply or of your own message, select it: **Quote** appears just below the selection.
 - **Details** opens over the conversation, only when you ask.
 - The search box fills the screen; **Cancel** closes it.
-- The screenshot button is only on computers.
+- Where screen capture is unavailable, **Attach files** opens the file picker directly.
 
 ## Keyboard shortcuts
 
@@ -715,8 +712,8 @@ After the tour, tips point out the rest of the app, one part at a time, the firs
 - "Move my Lisbon sessions to the Trips project."
 - "Archive all my sessions from last week that are done, with their subagents."
 - "How do I pick several sessions in the sidebar and snooze them together?"
-- "Next time I open the start page, have it set to Claude Code with the Researcher agent."
-- "Hide the starter ideas under the message box on the start page."
+- “Where do I pick Claude Code and the Researcher for a new session?”
+- “Hide **Starter ideas** on the start page.”
 - "What happened while I was away? Anything failed?"
 - "Mark everything in While you were away as seen."
 - "What did my sessions today cost at API prices?"

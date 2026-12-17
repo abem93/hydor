@@ -537,8 +537,8 @@ Sur sa page, **Boîte de réception** liste les messages, chacun avec son état 
 
 ## Démarrer une session en tant qu’agent
 
-1. Ouvrez la [page de démarrage](/). Sous la zone de message, une ligne indique qui fait le travail : le programme, le modèle, le dossier et la pastille **Agent**, qui nomme l’agent choisi actuellement.
-2. Cliquez sur **Agent**. Sous **Démarrer en tant que**, les agents intégrés viennent en premier, puis les vôtres sous **Les vôtres** : ceux qui fonctionnent partout et dans le projet choisi.
+1. Ouvrez la [page de démarrage](/). Le modèle et le dossier figurent dans la zone de message. **Options → Fonctionne avec** permet de choisir le programme.
+2. Ouvrez **Options → Agent**. Sous **Démarrer en tant que**, les agents intégrés apparaissent d’abord, puis les vôtres sous **Les vôtres** : ceux qui travaillent partout et ceux du projet sélectionné.
    - Sur ordinateur, les noms sont disposés en grille, deux par ligne. Pointez-en un pour voir sa ligne sous la grille : sa description et, quand il suggère un programme, « Utilise » suivi de ce programme et de son modèle.
    - Sur téléphone, le menu s’ouvre en feuille depuis le bas de l’écran et liste chaque agent avec sa ligne.
 3. Choisissez-en un. Saisissez ensuite votre tâche et appuyez sur Entrée, ou sur **Début**.

@@ -422,36 +422,33 @@ Una sesión que está trabajando sigue apareciendo en **Activas** además de en 
 
 ### La página de inicio
 
-**Nueva sesión** abre la página de inicio. Pregunta “¿En qué trabajamos?”, dice “Pide lo que quieras: investigación, documentos, planes, código.” y muestra un cuadro de mensaje grande con una fila de opciones debajo.
+**Nueva sesión** abre directamente el cuadro de mensaje.
 
-![La página de inicio: el cuadro de mensaje con su fila de opciones, la línea Mientras estabas fuera, las ideas para empezar y la línea Hoy](images/start-page.webp)
+![La página de inicio con el modelo, la carpeta y las opciones dentro del cuadro de mensaje y las sesiones recientes debajo](images/start-page.webp)
 
-La fila de opciones:
+Los controles también están dentro del cuadro de mensaje.
 
-- **Se ejecuta en**: el programa que hace el trabajo (Claude Code, Codex, Custom u otro agente que hayas agregado).
+- En **Opciones → Se ejecuta en** eliges el programa (Claude Code, Codex, Custom u otro agente que hayas añadido) y dónde se ejecuta, incluida la nube.
 - **Modelo**: el modelo de ese agente.
-- **Carpeta**: dónde trabaja el agente, o un proyecto, o una carpeta nueva creada para la tarea.
-- **Agente**: como quién trabaja la sesión (General, Investigador, Redactor, Programador, Tutor, Planificador, Analista, Creador de apps, o uno tuyo; consulta [Agentes](/guide/agents)).
-- **Opciones**: esfuerzo, permisos, memoria, un límite de gasto y más. El chip nombra las que hayas cambiado respecto a lo habitual.
+- En **Carpeta** eliges un proyecto, una carpeta existente o una nueva para la tarea.
+- En **Opciones → Agente** eliges quién lleva la sesión (General, Investigador, Redactor, Programador, Tutor, Planificador, Analista, Creador de apps o uno de los tuyos; consulta [Agentes](/guide/agents)).
+- En **Opciones** también puedes ajustar el **Esfuerzo**, los **Permisos**, la memoria, un límite de gasto y más. El botón indica qué ajustes has cambiado.
 
-En una computadora, una línea bajo el cuadro te recuerda: “Enter para empezar · Shift+Enter para una nueva línea”. Cuando el plan de un agente ha agotado su uso, un aviso sobre el cuadro lo indica y dice cuándo se restablece.
+Si el plan de un agente agota su cuota, aparece un aviso sobre el cuadro que indica cuándo se restablece.
 
-Cuando ha pasado algo desde tu última visita, **Mientras estabas fuera** aparece bajo el cuadro en una línea: lo que terminó, lo que te espera, lo que se ejecutó solo y lo que se ejecutará a continuación (consulta [Mientras estabas fuera](#while-you-were-away)). Cuando no ha pasado nada, no aparece.
+**Sesiones recientes** muestra hasta tres sesiones debajo del cuadro de mensaje, tanto en el ordenador como en el móvil, con las activas primero. Si ha habido actividad desde tu última visita, **Mientras estabas fuera** aparece en la misma cabecera (consulta [Mientras estabas fuera](#while-you-were-away)).
 
-Mientras el cuadro está vacío, las **ideas para empezar** aparecen debajo: tres peticiones de ejemplo, dos de tus apps y una automatización.
+- **Hoy**, debajo de las sesiones recientes, resume el día en una línea, por ejemplo, «Hoy · 7 sesiones · 12 cambios en archivos · 0,84 $». Las cifras en cero se omiten.
+  - El dinero es lo que costarían los tokens del día a precios de API, la misma estimación que **Costo de API (est.)** en la página de Actividad: con un plan (Claude Code, Codex) pagas en cambio la cuota de tu plan.
+  - Pasa el puntero sobre la línea para ver las líneas cambiadas, los tokens y las indicaciones; haz clic para ir a la página de Actividad.
+
+Con el cuadro vacío, **Ideas para empezar** ofrece tres peticiones de ejemplo, dos de tus apps y una automatización.
 
 - Haz clic en un ejemplo para ponerlo en el cuadro. Cámbialo como quieras y luego envíalo: no se envía nada hasta que lo hagas. Donde dice “…”, van tus propias palabras. Los ejemplos cambian cada día, y en una carpeta con código tratan de código.
 - Haz clic en una app para abrir su formulario: las dos apps que más ejecutas, o **Informe de investigación profunda** y **Planificador de viajes** hasta que hayas ejecutado alguna (consulta [Apps](/guide/apps)).
 - Haz clic en la automatización (“Todos los lunes a las 8:00, envíame …”) para ponerla en el cuadro: complétala y envíala, y el agente la configura como una [tarea programada](/guide/tasks).
 
-Las ideas se pliegan en cuanto empiezas a escribir. **Ocultar** las guarda para siempre, en todos los dispositivos; activa [Ideas para empezar](/settings?s=general&find=Starter%20ideas) en Configuración → App → General para recuperarlas. En un teléfono son una sola fila que se desplaza hacia los lados.
-
-Debajo de ellas:
-
-- **Hoy** resume el día en una línea: “Hoy · 7 sesiones · 12 ediciones de archivos · 0,84 US$”, omitiendo la parte que es cero.
-  - El dinero es lo que costarían los tokens del día a precios de API, la misma estimación que **Costo de API (est.)** en la página de Actividad: con un plan (Claude Code, Codex) pagas en cambio la cuota de tu plan.
-  - Pasa el puntero sobre la línea para ver las líneas cambiadas, los tokens y las indicaciones; haz clic para ir a la página de Actividad.
-- En un teléfono, **Recientes** lista tus seis últimas sesiones bajo el cuadro.
+**Ideas para empezar** aparece plegado si tienes sesiones recientes y desplegado si no tienes ninguna. Las ideas se pliegan en cuanto empiezas a escribir. **Ocultar** las guarda para siempre, en todos los dispositivos; activa [Ideas para empezar](/settings?s=general&find=Starter%20ideas) en Configuración → App → General para recuperarlas. En un teléfono son una sola fila que se desplaza hacia los lados.
 
 Arriba a la derecha, **Explorar** abre una revista hecha para ti: artículos y noticias recientes sobre lo que trabajas y te interesa, elegidos a partir de tu perfil y tus últimas sesiones (consulta [Explorar](/guide/apps#explore)). Un punto en ella significa que hay una nueva edición lista que aún no has abierto.
 
@@ -459,15 +456,15 @@ La página de inicio guarda sus elecciones por separado para cada proyecto, cada
 
 ### Mientras estabas fuera
 
-Al volver a la app, ves en un solo lugar lo que ocurrió mientras estabas fuera, bajo el cuadro de mensaje de la página de inicio (encima de las ideas para empezar). Está plegado en una línea, con lo más importante primero, como “1 te necesita · 1 falló · 3 hechas · siguiente: Resumen matutino a las 07:30 · Desde ayer 18:40”, omitiendo la parte que es cero.
+**Mientras estabas fuera** resume en una línea qué pasó desde tu última visita, por ejemplo, «1 te necesita · 1 falló · 3 terminadas». Las cifras en cero se omiten.
 
 ![Mientras estabas fuera, abierto en lo que falló: cada fila muestra el comienzo de su última respuesta o lo que salió mal, cómo terminó y cuándo](images/start-away.webp)
 
 Para abrirlo:
 
 - Haz clic en la línea para abrirlo, o en una de sus partes: **te necesita**, **falló** o **hechas** lo abre solo con esas (**Mostrar todo** recupera el resto).
-- **siguiente** abre las tareas programadas, y la hora muestra todo.
-- En un teléfono, toda la línea es un botón que lo abre, y la hora está en el encabezado del bloque abierto.
+- Si la línea muestra tu próxima tarea, pulsa su nombre para abrirla.
+- En el móvil, toca el resumen para abrirlo. El panel abierto indica desde cuándo abarca la actividad.
 
 Abierto, muestra hasta seis filas, las más importantes primero (**Mostrar … más** lista el resto):
 
@@ -500,7 +497,7 @@ Los pasos de abajo te llevan desde iniciar sesión hasta tu primer mensaje. El q
    - Claude Code, Codex, Grok Build y Antigravity CLI funcionan una vez que has iniciado sesión en ellos: abre [Configuración → Agentes → Cuentas](/settings?s=accounts&find=Accounts), busca el grupo **Cuentas**, pulsa **Iniciar sesión** junto al agente y sigue los pasos (abres un enlace, apruebas y pegas o escribes un código).
    - Custom necesita un modelo: añade uno en [Configuración → Agentes → Modelos](/settings?s=models).
 2. Pulsa **Nueva sesión** en la parte superior de la barra lateral. La app también se abre en la página de inicio.
-3. Pulsa **Se ejecuta en** debajo del cuadro de mensaje y elige el programa. **Modelo**, a su lado, elige su modelo; el marcado como "predeterminado" está bien para empezar.
+3. En el cuadro de mensaje, abre **Opciones → Se ejecuta en** y elige el programa. En **Modelo** puedes elegir su modelo. Para empezar, sirve el marcado como predeterminado.
 4. Pulsa **Carpeta** y elige dónde trabaja el agente:
    - un proyecto, en **Proyectos**, para trabajar en la carpeta de ese proyecto con sus documentos y pautas;
    - una de las carpetas que usaste últimamente, en **Carpetas**, u otra: **Examinar** tus carpetas, o escribe el nombre o la ruta de una carpeta en **Busca un proyecto o una carpeta, o escribe una ruta**;
@@ -508,7 +505,7 @@ Los pasos de abajo te llevan desde iniciar sesión hasta tu primer mensaje. El q
 
    La mayoría de los agentes empiezan en una carpeta de tarea nueva si no eliges una; Programador trabaja en la carpeta que elijas.
 5. Escribe en el cuadro de mensaje lo que quieres que se haga: describe una tarea o haz una pregunta.
-   - Añade archivos con el clip, o suéltalos sobre el cuadro.
+   - Abre el menú **+** para adjuntar archivos o una captura de pantalla si el dispositivo lo permite. En móviles sin captura, **Adjuntar archivos** abre directamente el selector de archivos. También puedes arrastrar archivos al cuadro.
    - Los archivos que ya están en esta computadora se envían desde la página Archivos: **Empezar una sesión con él** en el menú de un archivo (consulta [Empezar una sesión con archivos](/guide/files-git#start-a-session-with-files)).
 6. Pulsa Intro, o **Inicio**. En un teléfono, toca la flecha redonda.
 
@@ -595,17 +592,17 @@ En un iPhone o iPad, las notificaciones funcionan solo en la app añadida a la p
 
 ### Los menús se abren como hojas
 
-En un teléfono, las opciones bajo el cuadro de mensaje de la página de inicio (Se ejecuta en, Modelo, Carpeta, Agente, Opciones) se abren como hojas desde la parte inferior de la pantalla, sin quedar tapadas por el teclado. El campo de búsqueda de la hoja de carpetas espera hasta que lo toques, para que el teclado no cubra la lista.
+En el móvil, **Modelo**, **Carpeta** y **Opciones** se abren como paneles desde la parte inferior de la pantalla. Si eliges un ajuste de **Opciones**, se abre encima. El campo de búsqueda del panel de carpetas se activa cuando lo tocas para que el teclado no tape la lista.
 
 ### Escribir y enviar
 
-- La página de inicio lista tus seis sesiones más recientes bajo el cuadro de mensaje, como **Recientes**; **Todas las sesiones** abre el panel.
+- Toca una sesión reciente para reabrirla o la cabecera de **Sesiones recientes** para abrir el panel lateral.
 - Intro inicia una línea nueva. Toca la flecha redonda para empezar una sesión o enviar un mensaje (con un teclado conectado, Ctrl+Intro o ⌘Intro también envía).
 - En una sesión, el cuadro de mensaje muestra un chip con el modelo (y el esfuerzo y los permisos cuando no son los habituales). Abre una hoja con **Modelo**, **Esfuerzo**, **Permisos** y cuánto espacio de la conversación se ha usado, con **Compactar**.
 - Para citar parte de una respuesta o de tu propio mensaje, selecciónala: **Presupuesto** aparece justo debajo de la selección.
 - **Detalles** se abre sobre la conversación, solo cuando lo pides.
 - El cuadro de búsqueda ocupa toda la pantalla; **Cancelar** lo cierra.
-- El botón de captura de pantalla solo está en las computadoras.
+- Si tu móvil no puede capturar la pantalla, **Adjuntar archivos** abre directamente el selector de archivos.
 
 ## Atajos de teclado
 
@@ -715,8 +712,8 @@ Después del recorrido, unos consejos señalan el resto de la app, una parte cad
 - “Mueve mis sesiones de Lisboa al proyecto Viajes.”
 - “Archiva todas mis sesiones de la semana pasada que estén terminadas, con sus subagentes.”
 - “¿Cómo selecciono varias sesiones en la barra lateral y las pospongo juntas?”
-- “La próxima vez que abra la página de inicio, déjala configurada con Claude Code y el agente Investigador.”
-- “Oculta las ideas para empezar que hay debajo del cuadro de mensaje en la página de inicio.”
+- «¿Dónde elijo Claude Code y el Investigador para una sesión nueva?»
+- «Oculta **Ideas para empezar** en la página de inicio».
 - “¿Qué pasó mientras estuve fuera? ¿Falló algo?”
 - “Marca todo lo de Mientras no estabas como visto.”
 - “¿Cuánto costaron mis sesiones de hoy a precios de API?”

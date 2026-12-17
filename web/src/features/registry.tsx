@@ -295,8 +295,8 @@ export function FeatureSessionOptions({ s }: { s: SessionSummary }) {
 const startRank = (f: WebFeature) => (f.id === 'assistants' ? 0 : 1);
 
 /**
- * The capabilities' options for a new session; with `part`, only the one that leads (on the start page's
- * row, always there) or the rest (in its Options menu, there only while it is open).
+ * The scheduled task editor can render the assistant separately. The start page keeps its selection
+ * active even while Options is closed, and asks for the remaining rows here.
  */
 export function FeatureStartOptions({ part, ...p }: { value: SessionExtra; onChange: StartChange; cwd: string; part?: 'lead' | 'rest'; scheduled?: boolean }) {
   return (

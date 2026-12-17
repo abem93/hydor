@@ -20912,7 +20912,7 @@
   "Under Basic Information → App-Level Tokens, generate one with the connections:write scope.": "Erstelle unter Basic Information → App-Level Tokens ein Token mit dem Scope connections:write.",
   "Under Bot, press Reset Token and copy it, and turn on Message Content Intent.": "Wähle unter Bot die Option Reset Token, kopiere das Token und aktiviere Message Content Intent.",
   "Under Install App, install it to your workspace and copy the Bot User OAuth Token.": "Installiere die App unter Install App in deinem Workspace und kopiere das Bot User OAuth Token.",
-  "Under the box: the agent that does the work{0}, the AI model it thinks with, and the folder on this computer it may use. What you pick stays for next time.": "Unter dem Eingabefeld wählst du den Agenten für die Aufgabe{0}, sein KI-Modell und den Ordner auf diesem Computer, den er verwenden darf. Die Auswahl bleibt für das nächste Mal erhalten.",
+  "Choose the model and working folder in the message box. Open Options to choose the program{0} and the agent. Your choices are saved for next time.": "Wähle im Nachrichtenfeld das Modell und den Arbeitsordner aus. Öffne Optionen, um das Programm{0} und den Agenten auszuwählen. Deine Auswahl wird für das nächste Mal gespeichert.",
   "Underline": "Unterstreichen",
   "Underline (Ctrl+U)": "Unterstreichen (Strg+U)",
   "Underlined": "Unterstrichen",

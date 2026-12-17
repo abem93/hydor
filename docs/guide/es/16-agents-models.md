@@ -48,9 +48,9 @@ Dos puntos más:
 
 ## Elegir el agente y el modelo de una nueva sesión
 
-En la página de inicio (`/`), la fila bajo el cuadro de mensaje indica quién hace el trabajo.
+En la página de inicio (`/`), eliges el programa en **Opciones** y el modelo directamente en el cuadro de mensaje.
 
-1. Haz clic en **Se ejecuta en**. La lista muestra:
+1. Abre **Opciones → Se ejecuta en**. La lista muestra:
    - **Claude Code** («Anthropic · plan de Claude o clave de API»);
    - **Codex** («OpenAI · plan de ChatGPT o clave de API»);
    - **Custom** («Cualquier modelo: OpenRouter, Ollama, vLLM»);
@@ -106,7 +106,7 @@ Los modelos de Grok admiten un esfuerzo de razonamiento, la misma opción que te
 - Grok 4.6 (y los modelos más nuevos que ofrezcan lo mismo): **xhigh**, **alto**, **medio** o **bajo**. **Alto** es el predeterminado.
 - Grok 4.5: **alto**, **medio** o **bajo**.
 
-En la página de inicio, elige **Grok Build** en **Se ejecuta en**, luego **Opciones** → **Esfuerzo**: lista los esfuerzos del modelo que elegiste, con **Predeterminado**. Aparecen en cuanto se añade Grok Build, incluso antes de su primera sesión.
+En la página de inicio, elige **Grok Build** en **Opciones → Se ejecuta en**, luego **Opciones** → **Esfuerzo**: lista los esfuerzos del modelo que elegiste, con **Predeterminado**. Aparecen en cuanto se añade Grok Build, incluso antes de su primera sesión.
 
 Una sesión de Grok Build en ejecución cambia su esfuerzo en su propio selector de **Esfuerzo** (el chip bajo el cuadro de mensaje), y una ejecución de una [app](/guide/apps) también admite uno. Cuando cambias una sesión a un modelo que no admite el esfuerzo que tenías (xhigh en Grok 4.5), el selector muestra el predeterminado de ese modelo, y con ese se ejecuta el modelo.
 
@@ -558,7 +558,7 @@ Para añadir uno:
 
 Gemini CLI sirve para una clave de la API de Gemini o una licencia Standard o Enterprise de Gemini Code Assist; su preajuste aquí lo inicia con `--acp`. Desde el 18 de junio de 2026 ya no atiende a Google AI Pro y Ultra (ni a Gemini Code Assist for individuals): usa Antigravity CLI para esos planes.
 
-El agente aparece ahora en la lista **Se ejecuta en** de la página de inicio.
+El agente aparece ahora en la lista **Opciones → Se ejecuta en** de la página de inicio.
 
 Para cambiar un agente añadido, haz clic en **Editar**. Para quitarlo, abre su menú **⋯**, elige **Quitar** y confirma: sus sesiones siguen en la lista, pero para continuarlas habrá que volver a configurar el agente. Custom viene integrado: su fila dice “Integrado: modelos de OpenRouter, Ollama y vLLM, en Configuración → Modelos” y tiene un botón **Modelos** en lugar de Editar y Quitar.
 

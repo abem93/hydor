@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowRightLeft, ArrowUp, ChevronDown, MonitorUp, Paperclip, Plus, SlidersHorizontal, Square, X } from 'lucide-react';
+import { ArrowRightLeft, ArrowUp, ChevronDown, SlidersHorizontal, Square, X } from 'lucide-react';
 import type { Agent, SessionSummary } from '@shared/types';
 import { childReplyOf } from '@shared/children';
 import { peerItem } from '@shared/peer-message';
@@ -18,13 +18,13 @@ import { LOCALE } from '../../i18n/locale';
 import { stopOverridden, toast, toastError, useApp, useLive, useTimeline } from '../../lib/store';
 import { AgentIcon, agentName } from '../../components/AgentIcon';
 import { EffortPicker, modelLabel, ModelPicker, ModePicker, nextMode, sameProgram, sessionPrograms, useCatalog, type ProgramTarget } from '../../components/AgentPickers';
-import { cx, MenuItem, Popover, SettingLayout, SheetsOnPhone, useConfirm, useIsMobile } from '../../components/ui';
+import { cx, Popover, SettingLayout, SheetsOnPhone, useConfirm, useIsMobile } from '../../components/ui';
 import { activityOf, confirmResume, inBackground, takeoverDialog } from '../../lib/activity';
 import { attachmentPayload, canCaptureScreen, captureScreen, readAttachments, releaseAttachments, releaseSentPictures, sendingPictures, type Attachment } from '../../lib/attachments';
 import { draftFiles, draftText, keepDraftFiles, keepDraftText, keepSending, sendDone } from '../../lib/drafts';
 import { sendingMessage } from '../../lib/outgoing';
 import { QUOTE_EVENT, quoteBlock } from './QuoteSelection';
-import { AttachmentList } from '../../components/Attachments';
+import { AddButton, AttachmentList } from '../../components/Attachments';
 import { BlockedApproval } from './BlockedApproval';
 import { ContextBreakdown, contextLines, contextRows, SessionMeters } from './SessionMeters';
 import { stopWords, taskKindOf } from '../../lib/work';
@@ -116,34 +116,6 @@ function OptionsChip({
         <SettingLayout.Provider value="row">{children}</SettingLayout.Provider>
       </Popover>
     </SheetsOnPhone.Provider>
-  );
-}
-
-/** Attach files, or a screenshot where the browser can take one: one + button, its menu only when there are two. */
-function AddButton({ onFiles, onScreen, disabled }: { onFiles: () => void; onScreen?: () => void; disabled?: boolean }) {
-  const ref = useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = useState(false);
-  const cls = 'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-fg-2 transition-colors hover:bg-bg-2 hover:text-fg disabled:opacity-50';
-  if (!onScreen)
-    return (
-      <button type="button" className={cls} onClick={onFiles} disabled={disabled} title="Attach files" aria-label="Attach files">
-        <Paperclip size={16} />
-      </button>
-    );
-  return (
-    <>
-      <button ref={ref} type="button" className={cx(cls, open && 'bg-bg-2 text-fg')} onClick={() => setOpen((o) => !o)} disabled={disabled} title="Attach files or a screenshot" aria-label="Attach" aria-expanded={open}>
-        <Plus size={18} className={cx('transition-transform duration-150', open && 'rotate-45')} />
-      </button>
-      <Popover anchor={ref} open={open} onClose={() => setOpen(false)} width={220} prefer="above" sheet>
-        <MenuItem icon={<Paperclip size={15} />} onClick={() => (setOpen(false), onFiles())}>
-          Attach files
-        </MenuItem>
-        <MenuItem icon={<MonitorUp size={15} />} onClick={() => (setOpen(false), onScreen())}>
-          Attach a screenshot
-        </MenuItem>
-      </Popover>
-    </>
   );
 }
 

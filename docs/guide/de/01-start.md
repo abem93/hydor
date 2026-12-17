@@ -422,36 +422,33 @@ Eine Sitzung, die gerade arbeitet, erscheint neben ihrem Ordner weiterhin unter 
 
 ### Die Startseite
 
-**Neue Sitzung** öffnet die Startseite. Sie fragt „Woran sollen wir arbeiten?“, sagt „Frag nach allem: Recherche, Dokumente, Pläne, Code.“ und enthält ein großes Nachrichtenfeld mit einer Reihe von Auswahlmöglichkeiten darunter.
+**Neue Sitzung** öffnet direkt das Nachrichtenfeld.
 
-![Die Startseite: das Nachrichtenfeld mit seiner Reihe von Auswahlmöglichkeiten, die Zeile „Während du weg warst“, die Ideen für den Einstieg und die Zeile „Heute“](images/start-page.webp)
+![Die Startseite mit Modell, Ordner und Optionen im Nachrichtenfeld und den letzten Sitzungen darunter](images/start-page.webp)
 
-Die Reihe der Auswahlmöglichkeiten:
+Im Nachrichtenfeld findest du auch die Einstellungen.
 
-- **Ausführungsumgebung**: das Programm, das die Arbeit erledigt (Claude Code, Codex, Custom oder ein anderer Agent, den du hinzugefügt hast).
+- Unter **Optionen → Ausführungsumgebung** wählst du das Programm (Claude Code, Codex, Custom oder einen anderen Agent, den du hinzugefügt hast) und wo es läuft, etwa in der Cloud.
 - **Modell**: das Modell dieses Agents.
-- **Ordner**: wo der Agent arbeitet, oder ein Projekt, oder ein neuer, für die Aufgabe angelegter Ordner.
-- **Agent**: als wer die Sitzung arbeitet (Allgemein, Forscher, Schriftsteller, Programmierer, Nachhilfelehrer, Planer, Analyst, App builder oder einer deiner eigenen; siehe [Agenten](/guide/agents)).
-- **Optionen**: Aufwand, Berechtigungen, Memory, ein Ausgabenlimit und mehr. Der Chip nennt alle, die du abweichend vom Üblichen eingestellt hast.
+- Unter **Ordner** wählst du ein Projekt, einen vorhandenen Ordner oder einen neuen Ordner für die Aufgabe.
+- Unter **Optionen → Agent** wählst du, als wer die Sitzung arbeitet (Allgemein, Forscher, Schriftsteller, Programmierer, Nachhilfelehrer, Planer, Analyst, App builder oder einer deiner eigenen; siehe [Agenten](/guide/agents)).
+- Unter **Optionen** stellst du auch **Aufwand**, **Berechtigungen**, Memory, ein Ausgabenlimit und mehr ein. Der Chip nennt die Einstellungen, die du geändert hast.
 
-Auf einem Computer erinnert dich eine Zeile unter dem Feld: „Enter zum Starten · Umschalt+Enter für eine neue Zeile“. Wenn das Kontingent im Tarif eines Agents aufgebraucht ist, sagt das ein Banner über dem Feld, auch wann es zurückgesetzt wird.
+Wenn das Kontingent im Tarif eines Agents aufgebraucht ist, sagt dir ein Banner über dem Feld, wann es zurückgesetzt wird.
 
-Wenn seit deinem letzten Besuch etwas passiert ist, steht **Während du weg warst** in einer Zeile unter dem Feld: was fertig geworden ist, was auf dich wartet, was von selbst lief und was als Nächstes läuft (siehe [Während du weg warst](#while-you-were-away)). Wenn nichts passiert ist, fehlt sie.
+Unter **Letzte Sitzungen** stehen auf Computern und Smartphones bis zu drei Sitzungen unter dem Nachrichtenfeld, aktive zuerst. Wenn seit deinem letzten Besuch etwas passiert ist, erscheint **Während du weg warst** in derselben Kopfzeile (siehe [Während du weg warst](#while-you-were-away)).
 
-Solange das Feld leer ist, stehen darunter **Ideen für den Einstieg**: drei Beispielanfragen, zwei deiner Apps und eine Automatisierung.
+- **Heute** fasst unter den letzten Sitzungen den Tag in einer Zeile zusammen, etwa „Heute · 7 Sitzungen · 12 Dateiänderungen · 0,84 $“. Teile mit dem Wert null entfallen.
+  - Das Geld ist das, was die Tokens des Tages zu API-Preisen kosten würden, dieselbe Schätzung wie **API-Kosten (geschätzt)** auf der Seite „Aktivität“: Mit einem Tarif (Claude Code, Codex) zahlst du stattdessen die Gebühr deines Tarifs.
+  - Zeige auf die Zeile, um die geänderten Zeilen, die Tokens und die Prompts zu sehen; klicke darauf, um die Seite „Aktivität“ zu öffnen.
+
+Solange das Feld leer ist, findest du unter **Ideen für den Einstieg** drei Beispielanfragen, zwei deiner Apps und eine Automatisierung.
 
 - Klicke auf ein Beispiel, um es ins Feld zu setzen. Ändere es nach Belieben und sende es dann ab: Es wird nichts gesendet, bevor du es tust. Wo „…“ steht, kommen deine eigenen Worte hin. Die Beispiele wechseln jeden Tag, und in einem Ordner mit Code drehen sie sich um Code.
 - Klicke auf eine App, um ihr Formular zu öffnen: die zwei Apps, die du am häufigsten ausführst, oder **Bericht der tiefgehenden Recherche** und **Reiseplaner**, bis du welche ausgeführt hast (siehe [Apps](/guide/apps)).
 - Klicke auf die Automatisierung („Jeden Montag um 8:00 schick mir …“), um sie ins Feld zu setzen: Vervollständige und sende sie, dann richtet der Agent sie als [Geplante Aufgabe](/guide/tasks) ein.
 
-Die Ideen klappen weg, sobald du tippst. **Ausblenden** räumt sie dauerhaft weg, auf jedem Gerät; schalte [Ideen für den Einstieg](/settings?s=general&find=Starter%20ideas) unter Einstellungen → App → Allgemein ein, um sie zurückzuholen. Auf dem Smartphone sind sie eine Reihe, die du seitwärts scrollst.
-
-Darunter:
-
-- **Heute** fasst den Tag in einer Zeile zusammen: „Heute · 7 Sitzungen · 12 Dateiänderungen · 0,84 $“, wobei ein Teil, der null ist, weggelassen wird.
-  - Das Geld ist das, was die Tokens des Tages zu API-Preisen kosten würden, dieselbe Schätzung wie **API-Kosten (geschätzt)** auf der Seite „Aktivität“: Mit einem Tarif (Claude Code, Codex) zahlst du stattdessen die Gebühr deines Tarifs.
-  - Zeige auf die Zeile, um die geänderten Zeilen, die Tokens und die Prompts zu sehen; klicke darauf, um die Seite „Aktivität“ zu öffnen.
-- Auf dem Smartphone listet **Zuletzt verwendet** deine sechs neuesten Sitzungen unter dem Feld auf.
+Wenn es letzte Sitzungen gibt, sind die **Ideen für den Einstieg** zunächst eingeklappt. Sonst sind sie aufgeklappt. Die Ideen klappen weg, sobald du tippst. **Ausblenden** räumt sie dauerhaft weg, auf jedem Gerät; schalte [Ideen für den Einstieg](/settings?s=general&find=Starter%20ideas) unter Einstellungen → App → Allgemein ein, um sie zurückzuholen. Auf dem Smartphone sind sie eine Reihe, die du seitwärts scrollst.
 
 Oben rechts öffnet **Entdecken** ein Magazin, das für dich gemacht ist: Artikel und aktuelle Nachrichten zu dem, woran du arbeitest und was dir wichtig ist, ausgewählt anhand deines Profils und deiner letzten Sitzungen (siehe [Entdecken](/guide/apps#explore)). Ein Punkt daran bedeutet, dass eine neue Ausgabe bereitliegt, die du noch nicht geöffnet hast.
 
@@ -459,15 +456,15 @@ Die Startseite merkt sich ihre Auswahl für jedes Projekt, jeden Ordner und **Ne
 
 ### Während du weg warst
 
-Wenn du in die App zurückkommst, siehst du an einer Stelle, was passiert ist, während du weg warst: unter dem Nachrichtenfeld der Startseite (über den Ideen für den Einstieg). Es ist auf eine Zeile eingeklappt, das Wichtigste zuerst, etwa „1 braucht dich · 1 fehlgeschlagen · 3 erledigt · Weiter: Morgen-Briefing um 07:30 · Seit gestern 18:40“, wobei ein Teil, der null ist, weggelassen wird.
+**Während du weg warst** fasst in einer Zeile zusammen, was seit deinem letzten Besuch passiert ist, etwa „1 braucht dich · 1 fehlgeschlagen · 3 fertig“. Zahlen mit dem Wert null entfallen.
 
 ![Während du weg warst, geöffnet auf das, was fehlgeschlagen ist: Jede Zeile zeigt den Anfang ihrer letzten Antwort oder was schiefging, wie sie endete und wann](images/start-away.webp)
 
 So öffnest du es:
 
 - Klicke auf die Zeile, um sie zu öffnen, oder auf einen ihrer Teile: **braucht dich**, **fehlgeschlagen** oder **erledigt** öffnet sie nur mit diesen (**Alle anzeigen** bringt den Rest zurück).
-- **Weiter** öffnet die Geplanten Aufgaben, und die Uhrzeit zeigt alles.
-- Auf dem Smartphone ist die ganze Zeile eine Schaltfläche, die es öffnet, und die Uhrzeit steht in der Kopfzeile des geöffneten Blocks.
+- Wenn die Zeile deine nächste Aufgabe nennt, klicke auf ihren Namen, um sie zu öffnen.
+- Tippe auf dem Smartphone auf die Übersicht, um sie zu öffnen. Dort siehst du, bis wann sie zurückreicht.
 
 Geöffnet zeigt es bis zu sechs Zeilen, die wichtigsten zuerst (**… weitere anzeigen** listet den Rest auf):
 
@@ -500,7 +497,7 @@ Die folgenden Schritte führen dich von der Anmeldung bis zu deiner ersten Nachr
    - Claude Code, Codex, Grok Build und Antigravity CLI funktionieren, sobald du bei ihnen angemeldet bist: Öffne [Einstellungen → Agenten → Konten](/settings?s=accounts&find=Accounts), suche die Gruppe **Konten**, klicke neben dem Agenten auf **Anmelden** und folge den Schritten (du öffnest einen Link, genehmigst und fügst einen Code ein oder gibst ihn ein).
    - Custom braucht ein Modell: Füge eines unter [Einstellungen → Agenten → Modelle](/settings?s=models) hinzu.
 2. Klicke oben in der Seitenleiste auf **Neue Sitzung**. Die App öffnet sich auch auf der Startseite.
-3. Klicke unter dem Nachrichtenfeld auf **Ausführungsumgebung** und wähle das Programm. Mit **Modell** daneben wählst du dessen Modell; das mit „default“ markierte ist für den Anfang gut.
+3. Öffne im Nachrichtenfeld **Optionen → Ausführungsumgebung** und wähle das Programm. Unter **Modell** im Nachrichtenfeld wählst du sein Modell. Das als Standard markierte Modell eignet sich für den Anfang.
 4. Klicke auf **Ordner** und wähle, wo der Agent arbeitet:
    - ein Projekt unter **Projekte**, um im Ordner dieses Projekts mit seinen Dokumenten und Richtlinien zu arbeiten;
    - einen der zuletzt verwendeten Ordner unter **Ordner** oder einen anderen: Mit **Durchsuchen** blätterst du durch deine Ordner, oder du gibst den Namen oder Pfad eines Ordners in **Projekt oder Ordner suchen oder Pfad eingeben** ein;
@@ -508,7 +505,7 @@ Die folgenden Schritte führen dich von der Anmeldung bis zu deiner ersten Nachr
 
    Die meisten Agenten starten in einem neuen Aufgabenordner, wenn du keinen Ordner wählst; der Programmierer arbeitet in dem Ordner, den du wählst.
 5. Schreibe in das Nachrichtenfeld, was erledigt werden soll: Beschreibe eine Aufgabe oder stelle eine Frage.
-   - Füge Dateien mit der Büroklammer hinzu oder ziehe sie auf das Feld.
+   - Öffne das Menü **+**, um Dateien oder, wo möglich, einen Screenshot anzuhängen. Auf Smartphones ohne Aufnahmefunktion öffnet **Dateien anhängen** direkt die Dateiauswahl. Du kannst Dateien auch auf das Nachrichtenfeld ziehen.
    - Dateien, die schon auf diesem Computer liegen, übernimmst du von der Seite Dateien: **Sitzung damit starten** im Menü einer Datei (siehe [Sitzung mit Dateien starten](/guide/files-git#start-a-session-with-files)).
 6. Drücke die Eingabetaste oder klicke auf **Starten**. Tippe auf dem Smartphone auf den runden Pfeil.
 
@@ -595,17 +592,17 @@ Auf einem iPhone oder iPad funktionieren Benachrichtigungen nur in der App, die 
 
 ### Menüs öffnen sich als Sheets
 
-Auf dem Smartphone öffnen sich die Auswahlmöglichkeiten unter dem Nachrichtenfeld der Startseite (Ausführungsumgebung, Modell, Ordner, Agent, Optionen) als Sheets vom unteren Bildschirmrand, frei von der Tastatur. Das Suchfeld im Ordner-Sheet wartet, bis du es antippst, damit die Tastatur die Liste nicht verdeckt.
+Auf dem Smartphone öffnen sich **Modell**, **Ordner** und **Optionen** im Nachrichtenfeld als Menüs vom unteren Bildschirmrand. Eine Einstellung unter **Optionen** öffnet sich darüber. Die Suche im Ordnermenü wird erst aktiv, wenn du darauf tippst, damit die Tastatur die Liste nicht verdeckt.
 
 ### Tippen und Senden
 
-- Die Startseite listet deine sechs letzten Sitzungen unter dem Nachrichtenfeld als **Zuletzt verwendet**; **Alle Sitzungen** öffnet die Schublade.
+- Tippe auf eine der letzten Sitzungen, um sie erneut zu öffnen, oder auf die Überschrift **Letzte Sitzungen**, um die Seitenleiste zu öffnen.
 - Die Eingabetaste beginnt eine neue Zeile. Tippe auf den runden Pfeil, um eine Sitzung zu starten oder eine Nachricht zu senden (mit angeschlossener Tastatur sendet auch Strg+Eingabe oder ⌘Eingabe).
 - In einer Sitzung zeigt das Nachrichtenfeld einen Chip mit dem Modell (und dem Aufwand und den Berechtigungen, wenn sie vom Üblichen abweichen). Er öffnet ein Sheet mit **Modell**, **Aufwand**, **Berechtigungen** und der Angabe, wie viel vom Platz der Unterhaltung belegt ist, mit **Verdichten**.
 - Um einen Teil einer Antwort oder deiner eigenen Nachricht zu zitieren, markiere ihn: **Zitat** erscheint direkt unter der Markierung.
 - **Details** öffnet sich über der Unterhaltung, nur wenn du es verlangst.
 - Das Suchfeld füllt den Bildschirm; **Abbrechen** schließt es.
-- Die Screenshot-Schaltfläche gibt es nur auf Computern.
+- Ohne Bildschirmaufnahme öffnet **Dateien anhängen** direkt die Dateiauswahl.
 
 ## Tastenkürzel
 
@@ -715,8 +712,8 @@ Nach der Tour weisen Tipps auf den Rest der App hin, jeweils einen Teil nach dem
 - „Verschiebe meine Lissabon-Sitzungen in das Projekt Reisen.“
 - „Archiviere alle meine erledigten Sitzungen von letzter Woche samt ihren Subagenten.“
 - „Wie wähle ich mehrere Sitzungen in der Seitenleiste aus und stelle sie gemeinsam zurück?“
-- „Stelle die Startseite beim nächsten Öffnen auf Claude Code mit dem Agenten Forscher ein.“
-- „Blende die Startideen unter dem Nachrichtenfeld auf der Startseite aus.“
+- „Wo wähle ich Claude Code und den Forscher für eine neue Sitzung aus?“
+- „Blende **Ideen für den Einstieg** auf der Startseite aus.“
 - „Was ist passiert, während ich weg war? Ist etwas fehlgeschlagen?“
 - „Markiere alles unter „Während du weg warst“ als gesehen.“
 - „Was haben meine Sitzungen heute zu API-Preisen gekostet?“

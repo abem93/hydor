@@ -6,9 +6,9 @@ Uma sessão é uma conversa com um agente, em uma pasta: você diz o que quer, o
 
 ## Começar uma sessão
 
-**Nova sessão** no topo da barra lateral abre a página inicial. Escreva o que você quer que seja feito na caixa de mensagem, confira a linha de escolhas abaixo dela e pressione Enter (ou **Início**; no celular, a seta redonda). A página da sessão abre na hora, com a sua mensagem e o agente trabalhando nela (**Em andamento**).
+**Nova sessão** no topo da barra lateral abre a página inicial. Escreva o que você quer que seja feito na caixa de mensagem, confira as opções dentro da caixa e pressione Enter (ou **Início**; no celular, a seta redonda). A página da sessão abre na hora, com a sua mensagem e o agente trabalhando nela (**Em andamento**).
 
-![A página inicial: a caixa de mensagem e, abaixo dela, a linha de escolhas Executa em, Modelo, Pasta, Agente e Opções](images/sessions-start.webp)
+![A página inicial com modelo, pasta e opções dentro da caixa de mensagem](images/sessions-start.webp)
 
 Se a sessão não conseguir começar, a página dela explica o motivo, e **Voltar à página inicial** coloca sua mensagem (e o que você anexou) de volta na caixa.
 
@@ -28,11 +28,11 @@ Pouco depois de começar, a sessão recebe seu título: algumas palavras sobre o
 
 Enquanto a sessão está começando, você pode preparar a próxima mensagem e enviá-la quando estiver pronta.
 
-A linha abaixo da caixa de mensagem tem **Executa em**, **Modelo**, **Pasta** (ou **Projeto**), **Agente** e, no final, **Opções**. No celular, cada um deles abre como uma folha na parte de baixo da tela.
+Na caixa de mensagem, escolha **Modelo** e **Pasta** ou **Projeto**. Abra **Opções** para acessar **Executa em**, **Agente**, **Esforço**, **Permissões** e as outras configurações. No celular, esses menus abrem na parte de baixo da tela.
 
 ### Escolher o agente e o modelo
 
-**Executa em** lista todos os programas que você pode usar, lado a lado:
+Em **Opções → Executa em**, você encontra os programas disponíveis e escolhe onde vão rodar.
 
 - **Claude Code**: o agente da Anthropic, com um plano Claude ou uma chave de API.
 - **Codex**: o agente da OpenAI, com um plano ChatGPT ou uma chave de API.
@@ -83,7 +83,7 @@ Se uma sessão ganha uma nova pasta de tarefa por padrão depende do agente: a m
 
 ### Escolher um agente
 
-**Agente** define como a sessão trabalha:
+Em **Opções → Agente**, você escolhe quem assume a sessão.
 
 - **Geral** (até você escolher outro; em um projeto que tem um agente próprio, esse agente).
 - **Pesquisador**, **Redator**, **Programador**, **Tutor**, **Planejador**, **Analista** ou **Criador de apps**.
@@ -95,7 +95,7 @@ Aponte para um para ler o que ele faz e qual programa e modelo ele usa. Escolher
 
 **Opções** reúne o restante. O chip mostra "Opções" ou indica o que você definiu fora do padrão, como "Esforço alto · Planejar · Limite de $5,00". No computador, o menu termina com um lembrete: Shift+Tab na caixa de mensagem alterna as permissões.
 
-![O menu Opções na página inicial: Esforço, Permissões, Confidencial, Memória, Limite de gastos, Enxame, Objetivo, Pesquisa e Arena](images/sessions-options.webp)
+![O menu Opções da página inicial com Executa em, Agente, Esforço, Permissões e outras configurações](images/sessions-options.webp)
 
 - **Esforço**: quanto o modelo pensa.
   - **Padrão** usa o esforço do próprio modelo; depois vêm os níveis que o modelo oferece: **Baixo** (raciocínio rápido e leve), **Médio** (equilibrado), **Alto** (raciocínio mais profundo), **Xhigh** (raciocínio extra profundo), **Máximo** (raciocínio máximo) e, em alguns modelos, **Minimalista**, **Nenhum** ou **Ultra**.
@@ -236,12 +236,12 @@ O que você copia da sessão, ou abre ou envia de outro lugar por conta própria
 
 ### Anexar arquivos, apontar para arquivos, usar comandos
 
-- **Anexar arquivos** (o **+** à esquerda da linha de baixo da caixa), solte arquivos na caixa de mensagem ou cole imagens e arquivos nela.
+- Escolha **Anexar arquivos** no menu **+** à esquerda da caixa de mensagem. Se não houver captura de tela, o botão de anexar abre o seletor de arquivos diretamente. Você também pode arrastar ou colar arquivos na caixa.
   - Uma mensagem leva até 25 MB de arquivos.
   - As imagens (PNG, JPEG, GIF, WebP) vão para o modelo como imagens, até 8 por mensagem; os outros arquivos (até 20) são salvos neste computador e listados no fim da sua mensagem, para que o agente os abra.
   - Remova um deles com o × antes de enviar.
   - Os arquivos que você anexou ficam esperando na caixa até você enviá-los, mesmo que você vá para outra página (recarregar a página os remove).
-- **Anexar uma captura de tela** (no mesmo menu **+**, em computadores; onde o navegador não consegue fazer uma, o **+** é um clipe que anexa arquivos): seu navegador pergunta qual tela, janela ou aba, e uma imagem dela é anexada.
+- **Anexar uma captura de tela** fica no menu **+** quando há suporte a captura. Escolha uma tela, janela ou aba quando o navegador pedir.
 - **@**: digite @ e parte do nome de um arquivo para listar os arquivos correspondentes na pasta; use ↑ ↓ para se mover, Enter ou Tab para inseri-lo e Esc para fechar.
 - **/**: bem no início da mensagem, / lista os comandos e as habilidades do agente (do Claude Code), com o que cada um faz.
 - **&**: digite & e parte do título de uma sessão para endereçar a mensagem também a outras sessões; veja [Endereçar outras sessões com &](#address-other-sessions-with-).
@@ -816,7 +816,7 @@ Essas mensagens também aparecem em [Configurações → Tarefas agendadas](/set
 
 A caixa de mensagem de uma sessão tem o **Agente** da página inicial e as suas três escolhas **Modelo**, **Esforço** e **Permissões**, em um único botão ao lado do **+** (que abre **Opções**, uma folha que sobe da parte de baixo no celular). O botão mostra o agente e o modelo, e o esforço e as permissões quando não são os usuais; ele fica âmbar enquanto o agente pode fazer qualquer coisa sem perguntar (**Ignorar**, ou **Acesso total** do Codex).
 
-Abaixo deles estão as demais opções da página inicial para esta sessão, na mesma ordem:
+O menu também inclui estas configurações da sessão.
 
 - **Conta**: outra conta assume a sessão a partir da sua próxima mensagem; aparece quando o agente tem duas ou mais contas.
 - **Confidencial** e **Arena**: aparecem como estão. Os dois são escolhidos quando a sessão começa, e um clique diz como obter o outro.
@@ -1348,6 +1348,7 @@ O botão ⋯ no canto superior direito de uma sessão abre o menu dela. Alguns i
 
 ## Pedir a um agente
 
+- “Como anexo uma captura de tela a uma nova sessão?”
 - “O que falta fazer neste plano e quais etapas precisam da minha participação?”
 - “Como abro a conversa a partir de uma solicitação na minha caixa de entrada?”
 - "Comece uma sessão do Claude Code em ~/code/blog em um novo worktree que adicione um feed RSS, com um limite de gastos de US$ 5."

@@ -537,8 +537,8 @@ Na página dele, a **Caixa de entrada** lista as mensagens, cada uma com sua sit
 
 ## Começar uma sessão como um agente
 
-1. Abra a [página inicial](/). Sob a caixa de mensagem, uma linha mostra quem faz o trabalho: o programa, o modelo, a pasta e o chip **Agente**, que indica o agente escolhido no momento.
-2. Clique em **Agente**. Em **Começar como**, os agentes integrados vêm primeiro, depois os seus em **Seus**: os que funcionam em qualquer lugar e no projeto escolhido.
+1. Abra a [página inicial](/). O modelo e a pasta ficam na caixa de mensagem. Em **Opções → Executa em**, escolha o programa.
+2. Abra **Opções → Agente**. Em **Começar como**, os agentes integrados aparecem primeiro. Em **Seus**, vêm os seus: os que podem trabalhar em qualquer lugar e os do projeto selecionado.
    - No computador, os nomes ficam em uma grade, dois por linha. Aponte para um para ver a linha dele sob a grade: a descrição e, quando ele sugere um programa, “Usa” seguido desse programa e do modelo dele.
    - No celular, o menu abre como uma folha na parte de baixo da tela e lista cada agente com a sua linha.
 3. Escolha um. Depois digite sua tarefa e pressione Enter, ou **Início**.

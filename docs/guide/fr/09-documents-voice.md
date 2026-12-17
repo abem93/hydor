@@ -15,7 +15,7 @@ Et vous pouvez dicter au lieu de taper, faire lire les réponses à voix haute, 
 
 Tous les agents que l’app exécute savent lire des documents : Claude Code, Codex, Custom, et les agents qui parlent ACP et acceptent les serveurs MCP. Inutile de rien convertir au préalable. Donnez-lui le document de l’une de ces façons :
 
-1. **Le joindre à votre message** : le trombone (**Joindre des fichiers**) dans la zone de message, ou glissez le fichier sur la zone, ou collez-le.
+1. **Joignez-le à votre message**. Choisissez **Joindre des fichiers** dans le menu **+** ou utilisez directement le bouton de pièce jointe si la capture d’écran est indisponible. Vous pouvez aussi déposer ou coller le fichier dans la zone de message.
    - Les images sont transmises au modèle comme des images.
    - Tout autre fichier est enregistré sur l’ordinateur qui exécute Hydor, et son chemin est ajouté à votre message pour que l’agent puisse l’ouvrir.
    - Un message peut contenir jusqu’à 25 Mo de fichiers.

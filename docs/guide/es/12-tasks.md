@@ -123,7 +123,7 @@ Puedes seguir editando tareas en **Configuración → Tareas programadas**, las 
 
 ### Modelo, esfuerzo, permisos y otras opciones
 
-La fila de debajo tiene los selectores de la página de inicio:
+El editor de tareas tiene sus propios controles para configurar la nueva sesión.
 
 - **Modelo** y **Esfuerzo**: el modelo y cuánto se esfuerza en pensar. Si no los tocas, se usan los valores predeterminados del agente.
   - **Automático** aparece primero en el menú **Modelo**, como en la página de inicio: las sesiones de la tarea empiezan en Mejor, y su agente principal puede pasar a Máximo por su cuenta cuando un problema resulta demasiado difícil (consulta [Niveles: un modelo para cada tipo de trabajo](/guide/agents-models#tiers-a-model-for-each-kind-of-job)).
