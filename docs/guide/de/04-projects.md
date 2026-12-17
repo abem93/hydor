@@ -61,7 +61,7 @@ Ein Ordner, den du im Tab **Dateien** öffnest, steht ebenfalls in der Adresse, 
 
 ## Alle deine Projekte finden
 
-**Projekte** in der Leiste (direkt vor **Dateien**; auf einem Handy im Raster der Werkzeuge in der Schublade der Seitenleiste) öffnet die Seite „Projekte“, oder gehe zu [/projects](/projects). Sie listet jedes Projekt als Karte auf, über die ganze Breite der Seite, ohne Spalte neben der Leiste. Der Titel zeigt, wie viele es sind.
+Öffne **Projekte** in der Leiste oder gehe zu [/projects](/projects). Auf dem Handy findest du das Symbol im Werkzeugraster in der Schublade der Seitenleiste. Die Seite zeigt jedes Projekt als Karte und nutzt die ganze Breite, ohne Spalte neben der Leiste. Im Titel steht die Anzahl der Projekte.
 
 ![Die Seite „Projekte“: eine Karte für jedes Projekt, mit seinen Sitzungen, Dateien, der letzten Arbeit und dem, was seine letzten Wochen gekostet haben](images/projects-list.webp)
 

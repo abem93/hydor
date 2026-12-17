@@ -50,11 +50,11 @@ De cima para baixo:
   - Em qualquer outra página, mostra a barra lateral e leva você de volta à sessão que você abriu por último nesta janela, ou à página inicial quando não havia nenhuma.
   - Enquanto a barra lateral está oculta, um pequeno ponto neste bloco indica que algo aconteceu em outra máquina (veja [Alterne entre máquinas](/guide/devices#switch-between-machines)).
 
-Depois vêm as seções do app (o app de desktop tem oito; o app web e o celular têm sete, sem o **Navegador**):
+A barra de ícones do app para computador tem sete seções. **Navegador** só aparece nesse app. No celular, a gaveta também inclui **Arquivos** e **Pesquisa**.
 
 - **Navegador**: um navegador próprio, só no app de desktop, com abas, abas privadas, uma barra de endereço inteligente, tradução de páginas, modo de leitura, favoritos, histórico, um bloqueador de anúncios e extensões do Chrome, a partir do qual você pode passar uma página a um agente. Veja [Seu próprio navegador](/guide/web#your-own-browser).
 - **Projetos**: cada projeto como um cartão, com o que ele contém e quando esteve em atividade pela última vez; um clique no cartão abre os detalhes do projeto. Veja [Encontre todos os seus projetos](/guide/projects#find-all-your-projects).
-- **Arquivos**: os arquivos deste computador, para navegar, abrir e editar. Veja [Abra a página Arquivos](/guide/files-git#open-the-files-page).
+- No computador, **Arquivos** fica na barra superior. No celular, fica na gaveta, ao lado de **Projetos**. Veja [Abrir a página Arquivos](/guide/files-git#open-the-files-page).
 - **Agentes**: seus agentes, cada um com o que faz, onde e quando trabalha, com o que pensa e a quem pergunta, além dos que vêm com o app. Veja [Agentes](/guide/agents).
 - **Apps**: tarefas que você executa repetidamente: preencha um formulário e um agente faz o trabalho. Veja [Apps](/guide/apps).
 - **Git**: seus repositórios, suas alterações, branches e histórico, com um breve tour na primeira vez que você o abre. Veja [Veja seus repositórios na página Git](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -67,11 +67,11 @@ Logo abaixo deles, sempre neste lugar:
 
 Depois, após um espaço, as ferramentas:
 
-- **Uso**: quanto dos limites de cada plano você já usou e quando eles são renovados, com as abas **Atividade** e **Arena**. Veja [Uso, limites e custos](/guide/usage).
+- **Uso** mostra a estimativa de custos com base nos preços da API, quanto você já usou de cada plano e quando os limites são renovados. Também inclui as abas **Atividade** e **Arena**. Veja [Uso, limites e custos](/guide/usage).
   - Uma barra fina sob o ícone mostra quanto resta nas suas assinaturas pagas, ou nas gratuitas quando você não tem nenhuma paga, e fica vermelha quando não resta nada.
 - **Sistema**: este computador, com uma aba para cada uma de suas ferramentas. Veja [Arquivos, Git, Terminal e Prévia](/guide/files-git).
   - **Visão geral**: como ele está e o que suas ferramentas guardam agora.
-  - **Terminal**: shells que continuam em execução quando você sai da página.
+  - **Terminal** abre uma aba para cada shell. Os shells continuam em execução quando você sai da página.
   - **Prévia**: o servidor de desenvolvimento de um app web em execução aqui; só nas páginas desta própria máquina.
   - **Monitor**: processadores, placas de vídeo, memória, discos e os programas mais ocupados, ao vivo.
 - **Configurações**: tudo o que o app permite ajustar. Um ponto nele indica que há uma versão mais nova. Veja [Todas as configurações](/guide/settings).
@@ -79,11 +79,11 @@ Depois, após um espaço, as ferramentas:
 
 ### Mude a ordem da barra de ícones
 
-As seções aparecem na ordem Navegador, Projetos, Arquivos, Agentes, Apps, Git, Experimentos, Jobs, depois Caixa de entrada, e as ferramentas abaixo delas na ordem Uso, Sistema, Configurações, Ajuda: essa é a ordem padrão. Para mudá-la:
+Por padrão, as seções aparecem na ordem Navegador, Projetos, Agentes, Apps, Git, Experimentos, Jobs e depois Caixa de entrada. Abaixo delas ficam as ferramentas Uso, Sistema, Configurações e Ajuda, nessa ordem. Você pode mudar essa ordem.
 
 - Arraste um bloco para outro lugar dentro do seu próprio grupo (as seções, ou as ferramentas na parte de baixo). A caixa de entrada fica logo abaixo das seções.
 - Depois de movê-los, clique com o botão direito em um bloco e escolha **Voltar à ordem padrão** para colocar todos de volta.
-- Um bloco trazido por uma versão mais nova ocupa o lugar que lhe cabe na ordem que você definiu (Arquivos logo antes de Agentes, por exemplo), e não o fim da lista.
+- Quando uma nova versão adiciona um bloco, ele ocupa a posição habitual na ordem que você definiu, em vez de ir para o fim da lista. Por exemplo, Jobs fica logo depois de Experimentos.
 - Os blocos mantêm a ordem que você definiu em todos os dispositivos, em qualquer máquina que você olhe.
 
 Em uma janela baixa demais para todos os blocos, a barra de ícones rola.

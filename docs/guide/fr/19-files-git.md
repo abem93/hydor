@@ -1,6 +1,6 @@
 # Fichiers, Git, Terminal et Aperçu
 
-**Fichiers**, **Git** et **Système** dans la barre d’icônes sont votre porte d’entrée vers cet ordinateur : parcourir, trouver, ouvrir et modifier ses fichiers, les ajouter à des projets et à de nouvelles sessions, y faire des recherches, exécuter des notebooks Jupyter, faire des commits et des push avec Git, ouvrir des pull requests et examiner ce qu’une branche modifie.
+Avec **Fichiers** dans la barre du haut et **Git** et **Système** dans la barre d’icônes, vous pouvez parcourir, trouver, ouvrir et modifier les fichiers de cet ordinateur, les ajouter à des projets et à de nouvelles sessions et rechercher du texte dans leur contenu. Vous pouvez aussi exécuter des notebooks Jupyter, faire des commits et des push avec Git, ouvrir des pull requests et examiner les modifications d’une branche.
 
 Des terminaux, des aperçus des apps web qui tournent ici, des captures d’écran avant et après les modifications d’un agent, et une vue en direct de l’état de l’ordinateur (Moniteur) sont aussi à votre disposition, pour que vous puissiez vérifier et terminer le travail d’un agent sans quitter l’app.
 
@@ -17,7 +17,7 @@ Cliquez sur **Système** dans la barre d’icônes, ou allez à [Système](/syst
 
 Sur un téléphone, le titre indique la partie où vous êtes (**Système / Moniteur**) : touchez-le pour afficher toutes les parties de Système, quatre par rangée, puis touchez-en une pour y aller. Les boutons propres à un onglet (comme l’actualisation d’Aperçu) se trouvent à droite du titre.
 
-**Fichiers** et **Git** ne sont pas dans Système : chacun a sa propre icône dans la barre d’icônes (sur un téléphone, parmi les outils du tiroir). Cliquez dessus, ou allez à [Fichiers](/files) (voir [Ouvrir la page Fichiers](#open-the-files-page)) ou à [Git](/git) (voir [Voir vos dépôts sur la page Git](#see-your-repositories-on-the-git-page)). Expériences a aussi sa propre icône (voir [Expériences](/guide/experiments)).
+Ouvrez **Fichiers** dans la barre du haut ou **Git** dans la barre d’icônes. Sur téléphone, les deux se trouvent dans le tiroir. Vous pouvez aussi accéder à [Fichiers](/files) (voir [Ouvrir la page Fichiers](#open-the-files-page)) ou à [Git](/git) (voir [Voir vos dépôts sur la page Git](#see-your-repositories-on-the-git-page)). Expériences a aussi sa propre icône (voir [Expériences](/guide/experiments)).
 
 ## La vue d’ensemble
 
@@ -32,7 +32,7 @@ En dessous, une carte pour chaque outil ; son titre, ou **Ouvrir**, ouvre son on
 
 ## Ouvrir la page Fichiers
 
-Ouvrez [Fichiers](/files) depuis la barre d’icônes ou la barre du haut. Sur ordinateur, vous pouvez garder plusieurs dossiers et fichiers ouverts à la fois.
+Ouvrez [Fichiers](/files) depuis la barre du haut ou depuis le tiroir sur téléphone. La page s’ouvre là où vous l’aviez laissée. Sur ordinateur, vous pouvez garder plusieurs dossiers et fichiers ouverts à la fois.
 
 - À gauche, **Emplacements** regroupe les fichiers récents, les dossiers et la corbeille (voir [Emplacements](/guide/files-git#places)).
 - Le dossier actuel et son contenu (voir [Parcourir un dossier](/guide/files-git#browse-a-folder)). Cliquez sur **+** pour ouvrir un autre onglet au même endroit. Tant que l’app reste ouverte, chaque onglet de dossier conserve son historique, son filtre, sa sélection et sa position de défilement.
@@ -937,10 +937,12 @@ Les nouveaux fichiers que git ne suit pas encore sont affichés lorsqu’il s’
 
 Cliquez sur **Système**, puis sur **Terminal**, ou accédez à [Terminal](/terminal) : de vrais shells sur cet ordinateur. Si aucun n’est ouvert, un shell démarre dans votre dossier personnel.
 
-![La page Terminal : un shell, son onglet portant le nom de son dossier, et la sortie de commandes git](images/files-git-terminal.webp)
+![La page Terminal avec deux onglets de shell et la sortie de commandes Git dans l’onglet sélectionné](images/files-git-terminal.webp)
 
 - Chaque terminal est un onglet, nommé d’après son dossier et le programme qui s’y exécute. **Nouveau terminal** (+) en ouvre un autre, également dans votre dossier personnel.
-- Double-cliquez sur un onglet pour le renommer.
+- Quand vous revenez à un onglet, vous retrouvez le dossier de travail du shell, son historique de commandes, sa sortie et la commande que vous aviez commencé à saisir. Si vous avez beaucoup d’onglets ouverts, faites défiler la barre d’onglets. **Nouveau terminal** reste accessible.
+- Pour renommer un onglet, double-cliquez dessus ou placez le focus sur l’onglet et appuyez sur F2. Appuyez sur Entrée pour enregistrer le nom ou sur Échap pour annuler.
+- Quand un onglet a le focus, utilisez les flèches gauche et droite pour changer d’onglet, Début (Home) et Fin (End) pour passer au premier ou au dernier, et Suppr (Delete) pour le fermer.
 - ✕ ferme un terminal. Si un programme s’y exécute encore, l’app vous demande confirmation, car fermer le terminal met fin au shell et à tout ce qu’il exécute.
 - Les liens de la sortie s’ouvrent dans un nouvel onglet. Un long lien qu’un programme a coupé sur plusieurs lignes, comme un lien de connexion, s’ouvre en entier depuis n’importe laquelle de ses lignes, et se copie en entier lorsque vous le sélectionnez en entier.
 

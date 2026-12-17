@@ -6,13 +6,9 @@
 import type { Agent } from './types.ts';
 
 /**
- * Every tool, in its usual order: Browser, Projects, Files, Agents, Apps, Git, Experiments and Jobs (the sections, on the
- * rail's upper part, with the Inbox fixed below), then Usage, System, Settings and Help (its lower part).
- * A phone's drawer includes Search, which has its own place in the desktop workspace bar. Each group keeps its order on
- * the rail. Files and Git were tools of their own before 0.19.0, then tabs of System with Terminal, Preview and the
- * computer's monitor, and Experiments a tab of System since it came; all three are sections of their own again: Files
- * beside Projects, whose files it shows, Git and Experiments after Apps. Jobs (the work running in the background)
- * came as a section after Experiments. Usage was a tab of System from 0.37.0 to 0.82.0
+ * The phone drawer uses the complete order. The desktop rail leaves Files and Search in the workspace bar.
+ * Other sections appear above Inbox, with Usage, System, Settings and Help below the gap.
+ * Usage was a tab of System from 0.37.0 to 0.82.0
  * and is a tool of its own again. A capability's tool (Projects, Agents, Apps, Browser, Experiments, Jobs) gives its name with
  * its entry (WebFeature.nav). Orders kept on the server name them, so a name stays when its tool's page or label
  * changes. Projects had a tool until 0.92 and is one again (its page lists every project; a project's details open in
@@ -22,7 +18,7 @@ import type { Agent } from './types.ts';
 export const SIDEBAR_TOOLS = ['browser', 'spaces', 'files', 'agents', 'apps', 'git', 'experiments', 'jobs', 'search', 'usage', 'system', 'settings', 'help'] as const;
 export type SidebarTool = (typeof SIDEBAR_TOOLS)[number];
 
-/** The sections at the top of the desktop rail. The lower group contains the remaining tools except Search. */
+/** The section group in the shared order, including Files for phones. */
 export const SECTION_TOOLS: readonly SidebarTool[] = ['browser', 'spaces', 'files', 'agents', 'apps', 'git', 'experiments', 'jobs'];
 
 /** Tools that moved into System, or went away (Terminal, Preview and the Library, 'pages'): an order kept from before still names them, and they are passed over. */

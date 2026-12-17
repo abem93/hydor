@@ -47,9 +47,9 @@ Abra **Agentes** na barra de ícones ou acesse [/agents](/agents). No celular, a
   - **Integrado**: apenas os que vêm com o app; um clique em um deles abre a página própria dele.
   - **Precisa de você** e **Em um agendamento**: cada um aparece enquanto alguns dos seus agentes se encaixam.
   - **Em todos os lugares** e cada projeto que tem agentes próprios, em **Onde trabalham**.
-  - **Agendamentos**, depois de uma linha, mostra tudo o que roda sozinho em uma semana:
+  - **Agendamentos** abre uma página separada. Você também pode abri-la pela barra superior. Nela, você encontra
     - os agendamentos dos seus agentes com suas outras tarefas agendadas, os agendamentos dos seus apps, observadores e webhooks, cada execução colorida conforme o resultado;
-    - o que vai rodar em seguida e uma lista de todos eles com um interruptor para pausar cada um (veja [Ver a semana: o que rodou e o que vai rodar](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
+    - as próximas execuções, o histórico das execuções anteriores e os controles para pausar cada agendamento separadamente (veja [Veja a semana: o que rodou e o que roda em seguida](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
   - O lugar aberto fica marcado e o endereço o guarda (`/agents?place=mine`, `/agents/schedules`), então um link o abre.
 - No topo da página, o nome do lugar fica à esquerda e a caixa de busca à direita: **Encontrar um agente** reduz os cartões, e os agentes integrados, aos que têm no nome ou na descrição o que você digitar.
 - Seus agentes aparecem como cartões. Cada cartão mostra o nome do agente, sua descrição, o andamento dele (**Em andamento**, **Precisa de você** quando uma das sessões dele espera sua resposta, **Orçamento esgotado** ou **Ocioso**), os projetos em que ele trabalha (ou **Em todos os lugares**), seu nível, quando ele roda em seguida, quantas mensagens esperam na caixa de entrada dele e quanto ele gastou neste mês.

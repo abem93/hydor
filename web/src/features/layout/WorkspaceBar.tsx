@@ -8,6 +8,7 @@ import { MOD } from '../../lib/format';
 import { go } from '../../lib/nav';
 import { useSessions, useUI } from '../../lib/store';
 import { activeBase, switchTheme } from '../../lib/theme';
+import { filesPlace } from '../files/place';
 import { openPalette } from '../palette/CommandPalette';
 import { columnOf } from './column';
 import { openLastSession } from './Rail';
@@ -73,7 +74,7 @@ export const WorkspaceBar = memo(function WorkspaceBar() {
               if (path === '/') {
                 useUI.getState().set({ sideOpen: true });
                 if (current !== '/') openLastSession();
-              } else if (current !== path) go(path);
+              } else if (current !== path) go(path === '/files' ? filesPlace() : path);
             }}>
             <Icon size={16} /><span>{tr(title)}</span>
           </button>

@@ -299,10 +299,11 @@ On a Mac, the app puts the command on your PATH by itself.
   Claude Code's and Codex's do, and never from a schedule, within Google's terms ([Antigravity CLI](docs/guide/16-agents-models.md#antigravity-cli)).
   When Antigravity CLI asks a single question with numbered choices, you can pick one from a card in the conversation.
 - While a new session starts, you can draft a follow-up and send it when ready.
-- [Sessions](docs/guide/02-sessions.md#follow-the-work-in-a-session) open in **Focus**. Switch conversations with tabs
-  on a computer. **Review** counts sessions that need you and groups the list by project. Filter by status or program,
-  read a summary and open the conversation in **Focus** to reply. The header names the program. **Details** includes
-  **Output** and **Activity**.
+- The [message queue](docs/guide/02-sessions.md#manage-the-queue) shows who sent each incoming message and when the agent will read it.
+- [Sessions](docs/guide/02-sessions.md#follow-the-work-in-a-session) open directly in the conversation.
+  Switch sessions in the sidebar or the phone drawer. The header names the program. **Details** includes
+  **Output** and **Activity**. The [session plan](docs/guide/02-sessions.md#the-plan) shows active and upcoming
+  steps first, with completed steps and plan notes folded away.
 - **Switch programs mid-conversation**: continue in another program with the model, effort and permissions shown in
   **Options**, keeping the conversation, workspace and URL in the same session. Your request appears there immediately.
   If the switch fails, your draft returns to the message box. [Continue in another agent](docs/guide/02-sessions.md#continue-in-another-agent).
@@ -422,7 +423,13 @@ On a Mac, the app puts the command on your PATH by itself.
   [Grayling](https://github.com/algoprog/grayling) on your computer (on from the start: about 1.2 GB downloaded the first time
   you type). Nothing you type leaves it
   ([word suggestions](docs/guide/09-documents-voice.md#word-suggestions-as-you-type)).
-- In [Files](docs/guide/19-files-git.md#browse-a-folder) on a computer, keep folders open in tabs, press Space to preview
+- [Schedules](docs/guide/12-tasks.md) puts upcoming work, schedules by agent and run history on one page.
+  Choose a schedule to change its timing, pause it or check the result of a run.
+- [Usage](docs/guide/18-usage.md) estimates the value of your tokens at API prices. Break down the estimate
+  by program, model or project and check your subscription limits separately.
+- [Terminal](docs/guide/19-files-git.md#use-the-terminal) keeps independent shell tabs on the full page and
+  in the bottom panel. Rename tabs with F2 and switch between them with the arrow keys.
+- Open [Files](docs/guide/19-files-git.md#browse-a-folder) in the top bar to keep folders open in tabs, press Space to preview
   a file and choose **New session** to give an agent the files and folders you picked.
 - **Everything you keep is in the files of its project**: a project's details (from the sidebar) have a **Files** tab
   with tiles that show each file's picture and an **Upload** button. The pages, documents, slides, spreadsheets,

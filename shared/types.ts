@@ -1167,6 +1167,22 @@ export interface ProjectUsage extends StatsTotals {
   models: ModelUsage[];
 }
 
+/** Usage grouped by local date, program, model and project. The last 24 hours are kept separate within their dates. */
+export interface StatsUsageRow {
+  day: string;
+  /** Start (epoch ms) of one of the last 24 hourly buckets, including the current one. Absent on older rows. */
+  hour?: number;
+  agent: string;
+  model: string;
+  project: string | null;
+  prompts: number;
+  tokensIn: number;
+  tokensCached: number;
+  tokensOut: number;
+  /** Null when the model has no known price. Zero is a known price. */
+  cost: number | null;
+}
+
 export interface StatsBucket extends StatsTotals {
   key: string;
   label: string;
@@ -1213,6 +1229,8 @@ export interface StatsResponse {
   /** The whole window's totals, when the rest covers one period. */
   window?: StatsTotals;
   buckets: StatsBucket[];
+  /** Whole daily windows of 2–30 days. The current hour starts at currentHour (epoch ms), even with no activity. */
+  usage?: { currentHour: number; rows: StatsUsageRow[] };
   /** The window's totals, or the one period's. */
   totals: StatsTotals;
   /** The same number of buckets just before the window; for one period, the period before it, up to the same point while the period runs. */

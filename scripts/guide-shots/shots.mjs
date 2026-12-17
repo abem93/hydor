@@ -262,7 +262,7 @@ const SESSIONS_SHOTS = [
       [ctx.sessions.checkout.key]: working(ctx.sessions.checkout.since, {
         queue: [
           { id: 'q1', text: 'After that, add a test for rounding a 10% discount.', at: Date.now() - 20_000 },
-          { id: 'q2', text: 'Then add a line about it to CHANGELOG.md.', at: Date.now() - 12_000 },
+          { id: 'q2', text: '<hydor-session-message from="codex:qa" from-name="Checkout tests">\nI checked the receipt totals. The discount now rounds to the nearest cent.\n</hydor-session-message>', at: Date.now() - 12_000 },
         ],
       }),
     }),
@@ -302,12 +302,12 @@ const SESSIONS_SHOTS = [
     height: 800,
     prepare: async (p) => {
       await p.click('[data-tip="details"]', { wait: 1200 });
-      const more = '.session-mode-body aside [role="tab"][aria-haspopup="menu"]';
+      const more = '[data-session-canvas] + aside [role="tab"][aria-haspopup="menu"]';
       if (await p.box(more)) await p.click(more, { wait: 350 });
       await p.click(button('Info'), { wait: 1200 });
     },
     clip: async (p) => {
-      const panel = await p.box('.session-mode-body aside');
+      const panel = await p.box('[data-session-canvas] + aside');
       return { x: panel.x, y: panel.y, width: panel.width, height: 532 };
     },
   }),
@@ -468,10 +468,16 @@ export const SHOTS = [
   },
   {
     id: 'usage',
+    height: 930,
+    async setup(ctx) {
+      // Give the demo transcript a price even when the public table is unavailable.
+      await ctx.api('PUT', '/api/prices', { prices: { 'claude-opus-5-5': { input: 4, output: 20, cacheRead: 0.2 } } });
+      return {};
+    },
     async take(p, ctx) {
-      await ctx.go('/usage', { settle: 1500 });
+      await ctx.go('/usage', { settle: 2000 });
       await p.park();
-      return p.shot(ctx.file, { clip: await main(p, await bottomOf(p, last('main .rounded-2xl'), 32)) });
+      return p.shot(ctx.file, { clip: await main(p) });
     },
   },
   {

@@ -61,7 +61,7 @@ Uma pasta que você abre na aba **Arquivos** também fica no endereço, e Voltar
 
 ## Encontrar todos os seus projetos
 
-**Projetos** na barra de ícones (logo antes de **Arquivos**; no celular, na grade de ferramentas da gaveta da barra lateral) abre a página Projetos, ou vá para [/projects](/projects). Ela lista todos os projetos como cartões, na largura inteira da página, sem coluna ao lado da barra de ícones. O título mostra quantos são.
+Abra **Projetos** na barra de ícones ou acesse [/projects](/projects). No celular, o ícone fica na grade de ferramentas da gaveta da barra lateral. A página mostra cada projeto em um cartão e ocupa toda a largura, sem uma coluna ao lado da barra de ícones. O título mostra quantos projetos há.
 
 ![A página Projetos: um cartão para cada projeto, com suas sessões, arquivos, trabalho recente e o que custaram suas últimas semanas](images/projects-list.webp)
 

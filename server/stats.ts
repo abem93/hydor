@@ -6,7 +6,7 @@ import { ACP_PRESETS, acpAgents, CONSOLE_ID } from './agents/acp.ts';
 import { rateFor } from './prices.ts';
 import { sessionFacts } from './sessionFacts.ts';
 import { allSpaces } from './spaces/index.ts';
-import type { Agent, ModelUsage, ProjectUsage, PullRequestInfo, PullRequestStats, StatsBucket, StatsGranularity, StatsResponse, StatsTotals } from '../shared/types.ts';
+import type { Agent, ModelUsage, ProjectUsage, PullRequestInfo, PullRequestStats, StatsBucket, StatsGranularity, StatsResponse, StatsTotals, StatsUsageRow } from '../shared/types.ts';
 import type { DB } from './db.ts';
 
 interface Row {
@@ -69,6 +69,15 @@ function add(t: StatsTotals, r: Row, cost = 0) {
   t.genMs += r.gen_ms;
   t.workMs += r.work_ms;
   t.typed += r.typed;
+}
+
+/** A cost of zero is meaningful. An unknown model keeps its null cost at every level. */
+function addModelUsage(t: ModelUsage | StatsUsageRow, r: Row, cost: number) {
+  t.prompts = (t.prompts ?? 0) + r.prompts;
+  t.tokensIn += r.tokens_in;
+  t.tokensCached += r.tokens_cached;
+  t.tokensOut += r.tokens_out;
+  if (t.cost !== null) t.cost += cost;
 }
 
 /** Local calendar date and hour (y, m 1-12, d, h 0-23) of an instant in `tz`. */
@@ -285,6 +294,10 @@ export function computeStats(db: DB, q: { granularity: StatsGranularity; tz?: st
     if (!rates.has(m)) rates.set(m, rateFor(db, m));
     return rates.get(m)!;
   };
+  // Usage needs the same work grouped three ways in each bucket. Keep only the last 24 hours at hourly
+  // resolution, and avoid adding detail to Activity's period queries and the start page's single-day poll.
+  const currentHour = Math.floor(now / 3_600_000);
+  const usage = g === 'day' && !pKey && n >= 2 && n <= 30 ? new Map<string, StatsUsageRow>() : null;
   const byModel = new Map<string, ModelUsage & { roots: Set<string> }>();
   const byAgentId = new Map<string, StatsTotals & { roots: Set<string> }>();
   // Each project's totals and models (null: the sessions in no project).
@@ -359,12 +372,18 @@ export function computeStats(db: DB, q: { granularity: StatsGranularity; tz?: st
       let mu = byModel.get(model);
       if (!mu) byModel.set(model, (mu = { model, sessions: 0, prompts: 0, tokensIn: 0, tokensCached: 0, tokensOut: 0, cost: rt ? 0 : null, price: rt, roots: new Set() }));
       mu.roots.add(r.root);
-      mu.prompts! += r.prompts;
-      mu.tokensIn += r.tokens_in;
-      mu.tokensCached += r.tokens_cached;
-      mu.tokensOut += r.tokens_out;
-      if (mu.cost !== null) mu.cost += cost;
+      addModelUsage(mu, r, cost);
       const pid = projectOf(r);
+      if (usage && (r.prompts || r.tokens_in || r.tokens_cached || r.tokens_out)) {
+        const hour = r.hour > currentHour - 24 && r.hour <= currentHour ? r.hour * 3_600_000 : undefined;
+        const key = JSON.stringify([k, hour, aid, model, pid]);
+        let u = usage.get(key);
+        if (!u) {
+          u = { day: k, hour, agent: aid, model, project: pid, prompts: 0, tokensIn: 0, tokensCached: 0, tokensOut: 0, cost: rt ? 0 : null };
+          usage.set(key, u);
+        }
+        addModelUsage(u, r, cost);
+      }
       let pj = byProject.get(pid);
       if (!pj) byProject.set(pid, (pj = { ...emptyTotals(), roots: new Set(), models: new Map() }));
       add(pj, r, cost);
@@ -372,11 +391,7 @@ export function computeStats(db: DB, q: { granularity: StatsGranularity; tz?: st
       let pm = pj.models.get(model);
       if (!pm) pj.models.set(model, (pm = { model, sessions: 0, prompts: 0, tokensIn: 0, tokensCached: 0, tokensOut: 0, cost: rt ? 0 : null, price: rt, roots: new Set() }));
       pm.roots.add(r.root);
-      pm.prompts! += r.prompts;
-      pm.tokensIn += r.tokens_in;
-      pm.tokensCached += r.tokens_cached;
-      pm.tokensOut += r.tokens_out;
-      if (pm.cost !== null) pm.cost += cost;
+      addModelUsage(pm, r, cost);
     } else if (before) {
       add(previous, r, cost);
       prevRoots.add(r.root);
@@ -439,6 +454,7 @@ export function computeStats(db: DB, q: { granularity: StatsGranularity; tz?: st
     period: pKey ? { key: pKey, label: labelFor(g, pKey), start: keyStart(g, pKey), current: running } : undefined,
     window: pKey ? { ...win, sessions: winRoots.size } : undefined,
     buckets: [...buckets.values()].map(({ roots, ...b }) => ({ ...b, sessions: roots.size })),
+    usage: usage ? { currentHour: currentHour * 3_600_000, rows: [...usage.values()] } : undefined,
     totals,
     previous,
     byAgent,

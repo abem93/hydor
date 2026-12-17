@@ -1,8 +1,8 @@
 // The rail: a narrow column of icons at the left edge of every page on a computer. Sessions (which shows or hides the
-// sidebar), the sections (Browser, Projects, Agents, Apps), the inbox right under them, then, below
+// sidebar), the sections (Browser, Projects, Agents, Apps, Git, Experiments, Jobs), the inbox right under them, then, below
 // a gap, the tools (Usage, System, Settings, Help); a tooltip beside an icon names it (and its key) under the pointer or
 // the keyboard's focus. The sections and the tools each keep the order you drag them into, on every device.
-// Search lives in the workspace bar. On a phone the drawer (Sidebar.tsx) holds all the tools, including Search.
+// Files and Search live in the workspace bar. The phone drawer (Sidebar.tsx) keeps both in the shared order.
 import { cloneElement, createContext, isValidElement, memo, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'wouter';
@@ -270,11 +270,11 @@ export const Rail = memo(function Rail() {
     return () => (cancelAnimationFrame(raf), watch.disconnect());
   }, [placeBar]);
 
-  const tools = useTools(go, openPalette, true);
+  const tools = useTools(go, openPalette, true).filter((t) => t.id !== 'files' && t.id !== 'search');
   const [tip, tipApi] = useRailTip();
   tools.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const sections = tools.filter((t) => SECTION_TOOLS.includes(t.id));
-  const utilities = tools.filter((t) => !SECTION_TOOLS.includes(t.id) && t.id !== 'search');
+  const utilities = tools.filter((t) => !SECTION_TOOLS.includes(t.id));
   const dragging = dragId ? tools.find((t) => t.id === dragId) : undefined;
 
   const onDrop = ({ active, over }: DragEndEvent) => {

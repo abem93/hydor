@@ -50,11 +50,11 @@ De haut en bas :
   - Depuis toute autre page, elle affiche la barre latérale et vous ramène à la session que vous aviez ouverte en dernier dans cette fenêtre, ou à la page de démarrage s’il n’y en avait pas.
   - Tant que la barre latérale est masquée, un petit point sur cette tuile indique qu’il s’est passé quelque chose sur une autre machine (voir [Passer d’une machine à l’autre](/guide/devices#switch-between-machines)).
 
-Viennent ensuite les sections de l’app (l’app de bureau en compte huit ; l’app web et le téléphone en ont sept, sans **Navigateur**) :
+La barre d’icônes de l’app de bureau comporte sept sections. **Navigateur** apparaît uniquement dans cette app. Sur téléphone, le tiroir contient aussi **Fichiers** et **Recherche**.
 
 - **Navigateur** : un navigateur bien à vous, uniquement dans l’app de bureau, avec des onglets, des onglets privés, une barre d’adresse intelligente, la traduction des pages, le mode lecture, des favoris, un historique, un bloqueur de publicités et des extensions Chrome, depuis lequel vous pouvez confier une page à un agent. Voir [Votre propre navigateur](/guide/web#your-own-browser).
 - **Projets** : chaque projet sous forme de carte, avec ce qu’il contient et la date de sa dernière activité ; un clic sur une carte ouvre les détails du projet. Voir [Retrouver tous vos projets](/guide/projects#find-all-your-projects).
-- **Fichiers** : les fichiers de cet ordinateur, à parcourir, ouvrir et modifier. Voir [Ouvrir la page Fichiers](/guide/files-git#open-the-files-page).
+- Sur ordinateur, **Fichiers** se trouve dans la barre du haut. Sur téléphone, vous le trouverez dans le tiroir, à côté de **Projets**. Voir [Ouvrir la page Fichiers](/guide/files-git#open-the-files-page).
 - **Agents** : vos agents, avec pour chacun ce qu’il fait, où et quand il travaille, avec quoi il réfléchit et qui il sollicite, ainsi que ceux fournis avec l’app. Voir [Agents](/guide/agents).
 - **Apps** : les tâches que vous exécutez encore et encore : remplissez un formulaire, et un agent fait le travail. Voir [Apps](/guide/apps).
 - **Git** : vos dépôts, leurs modifications, leurs branches et leur historique, avec une courte visite guidée la première fois que vous l’ouvrez. Voir [Voir vos dépôts sur la page Git](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -67,11 +67,11 @@ Juste en dessous, toujours au même endroit :
 
 Puis, après un espace, les outils :
 
-- **Utilisation** : la part des limites de chaque forfait que vous avez utilisée et le moment où elles se réinitialisent, avec les onglets **Activité** et **Arène**. Voir [Utilisation, limites et coûts](/guide/usage).
+- **Utilisation** affiche une estimation des coûts aux tarifs de l’API, la part consommée de chaque forfait et la date de réinitialisation des limites. Vous y trouverez aussi les onglets **Activité** et **Arène**. Voir [Utilisation, limites et coûts](/guide/usage).
   - Une fine barre sous son icône montre ce qu’il reste sur l’ensemble de vos abonnements payants, ou de vos abonnements gratuits si vous n’en avez aucun de payant, en rouge quand il ne reste plus rien.
 - **Système** : cet ordinateur, avec un onglet pour chacun de ses outils. Voir [Fichiers, Git, Terminal et Aperçu](/guide/files-git).
   - **Vue d’ensemble** : son état, et ce que contiennent ses outils en ce moment.
-  - **Terminal** : des shells qui continuent de tourner quand vous quittez la page.
+  - **Terminal** affiche un onglet par shell. Les shells continuent de fonctionner quand vous quittez la page.
   - **Aperçu** : le serveur de développement d’une app web qui tourne ici ; uniquement sur les pages propres à cette machine.
   - **Moniteur** : processeurs, cartes graphiques, mémoire, disques et programmes les plus gourmands, en direct.
 - **Paramètres** : tout ce que l’app permet de régler. Un point dessus signifie qu’une version plus récente est disponible. Voir [Tous les paramètres](/guide/settings).
@@ -79,11 +79,11 @@ Puis, après un espace, les outils :
 
 ### Changer l’ordre de la barre d’icônes
 
-Les sections se suivent dans l’ordre Navigateur, Projets, Fichiers, Agents, Apps, Git, Expériences, Jobs, puis Boîte de réception, et les outils en dessous dans l’ordre Utilisation, Système, Paramètres, Aide : c’est leur ordre habituel. Pour le modifier :
+Les sections Navigateur, Projets, Agents, Apps, Git, Expériences, Jobs et Boîte de réception apparaissent habituellement dans cet ordre. En dessous se trouvent les outils Utilisation, Système, Paramètres et Aide, dans cet ordre. Vous pouvez modifier cet ordre.
 
 - Faites glisser une tuile à un autre endroit de son propre groupe (les sections, ou les outils en bas). La boîte de réception reste juste sous les sections.
 - Une fois les tuiles déplacées, faites un clic droit sur l’une d’elles et choisissez **Revenir à l’ordre habituel** pour toutes les remettre en place.
-- Une tuile apportée par une version plus récente prend sa place habituelle dans l’ordre que vous avez défini (Fichiers juste avant Agents, par exemple), et non la fin de la liste.
+- Quand une nouvelle version ajoute une tuile, celle-ci prend sa place habituelle dans l’ordre que vous avez défini, au lieu de se retrouver en fin de liste. Par exemple, Jobs se place juste après Expériences.
 - Les tuiles gardent l’ordre que vous avez défini sur tous vos appareils, quelle que soit la machine que vous regardez.
 
 Dans une fenêtre trop basse pour afficher toutes les tuiles, la barre d’icônes défile.

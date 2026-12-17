@@ -327,10 +327,21 @@ export default ({ sleep, main, around, last, button, anyButton, chip, bottomOf }
       settle: 3500,
       async prepare(p, ctx) {
         // The shell's prompt is this computer's (user, host, folder): give it the demo's own, and show what Alex would.
-        await p.click('.xterm, [class*="xterm"]', { wait: 400 });
+        const active = '.term-tabs [role="tab"][aria-selected="true"]';
+        for (const name of ['Tests', 'Shop API']) {
+          if (name === 'Shop API') await p.click('.term-new', { wait: 1200 });
+          await p.eval(`document.querySelector('${active}').focus()`);
+          await p.key('F2', 'F2', 113);
+          await sleep(300);
+          await p.type(name);
+          await p.key('Enter', 'Enter', 13);
+          await sleep(500);
+        }
+        await p.click('[role="tabpanel"]:not([hidden]) .xterm', { wait: 400 });
         await p.type(`cd ${ctx.home}/code/shop-api && PS1='alex@laptop:~/code/shop-api$ ' && clear && git status -sb && git log --oneline -4`);
         await p.key('Enter', 'Enter', 13);
         await sleep(1800);
+        await p.eval("document.querySelector('.term-host')?.replaceChildren('laptop')");
       },
       clip: async (p) => ({ ...(await main(p)), height: 300 }),
     }),

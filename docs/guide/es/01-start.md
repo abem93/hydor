@@ -50,11 +50,11 @@ De arriba abajo:
   - Desde cualquier otra página, muestra la barra lateral y te lleva de vuelta a la última sesión que tuviste abierta en esta ventana, o a la página de inicio si no había ninguna.
   - Mientras la barra lateral está oculta, un puntito en este icono indica que pasó algo en otra máquina (consulta [Cambiar entre máquinas](/guide/devices#switch-between-machines)).
 
-Después, las secciones de la app (la app de escritorio tiene ocho; la app web y un teléfono tienen siete, sin **Navegador**):
+La barra de iconos de la app de escritorio tiene siete secciones. **Navegador** solo aparece en esa app. En el teléfono, el panel lateral también incluye **Archivos** y **Búsqueda**.
 
 - **Navegador**: un navegador propio, solo en la app de escritorio, con pestañas, pestañas privadas, una barra de direcciones inteligente, traducción de páginas, vista de lectura, marcadores, historial, un bloqueador de anuncios y extensiones de Chrome, desde el cual puedes pasarle una página a un agente. Consulta [Tu propio navegador](/guide/web#your-own-browser).
 - **Proyectos**: cada proyecto como una tarjeta, con lo que contiene y cuándo trabajó por última vez; un clic en una tarjeta abre los detalles del proyecto. Consulta [Encontrar todos tus proyectos](/guide/projects#find-all-your-projects).
-- **Archivos**: los archivos de esta computadora, para explorar, abrir y editar. Consulta [Abrir la página Archivos](/guide/files-git#open-the-files-page).
+- En la computadora, **Archivos** está en la barra superior. En el teléfono, lo encontrarás en el panel lateral, junto a **Proyectos**. Consulta [Abrir la página Archivos](/guide/files-git#open-the-files-page).
 - **Agentes**: tus agentes, cada uno con lo que hace, dónde y cuándo trabaja, con qué piensa y a quién le pregunta, y los que vienen con la app. Consulta [Agentes](/guide/agents).
 - **Apps**: tareas que ejecutas una y otra vez: rellenas un formulario y un agente hace el trabajo. Consulta [Apps](/guide/apps).
 - **Git**: tus repositorios, sus cambios, ramas e historial, con un breve recorrido la primera vez que la abres. Consulta [Ver tus repositorios en la página Git](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -67,11 +67,11 @@ Justo debajo, siempre en este lugar:
 
 Luego, tras un espacio, las herramientas:
 
-- **Uso**: cuánto has gastado de los límites de cada plan y cuándo se restablecen, con las pestañas **Actividad** y **Arena**. Consulta [Uso, límites y costos](/guide/usage).
+- **Uso** muestra los costos estimados según las tarifas de la API, cuánto has consumido de cada plan y cuándo se restablecen sus límites. También incluye las pestañas **Actividad** y **Arena**. Consulta [Uso, límites y costos](/guide/usage).
   - Una barra fina bajo su icono muestra cuánto te queda en tus suscripciones de pago, o en las gratuitas si no tienes ninguna de pago; se pone roja cuando no queda nada.
 - **Sistema**: esta computadora, con una pestaña para cada una de sus herramientas. Consulta [Archivos, Git, Terminal y Vista previa](/guide/files-git).
   - **Resumen**: cómo está funcionando y qué contienen ahora sus herramientas.
-  - **Terminal**: shells que siguen ejecutándose cuando sales de la página.
+  - **Terminal** tiene una pestaña para cada shell. Los shells siguen ejecutándose cuando sales de la página.
   - **Vista previa**: el servidor de desarrollo de una app web que se ejecuta aquí; solo en las páginas propias de esta máquina.
   - **Monitor**: procesadores, tarjetas gráficas, memoria, discos y los programas más activos, en vivo.
 - **Configuración**: todo lo que se puede ajustar en la app. Un puntito indica que hay una versión más reciente. Consulta [Todos los ajustes](/guide/settings).
@@ -79,11 +79,11 @@ Luego, tras un espacio, las herramientas:
 
 ### Cambiar el orden de la barra de iconos
 
-Las secciones van en el orden Navegador, Proyectos, Archivos, Agentes, Apps, Git, Experimentos, Jobs, luego Bandeja de entrada, y las herramientas debajo en el orden Uso, Sistema, Configuración, Ayuda: ese es su orden habitual. Para cambiarlo:
+El orden habitual de las secciones es Navegador, Proyectos, Agentes, Apps, Git, Experimentos, Jobs y luego Bandeja de entrada. Debajo aparecen las herramientas Uso, Sistema, Configuración y Ayuda, en ese orden. Puedes cambiar el orden.
 
 - Arrastra un icono a otro lugar dentro de su propio grupo (las secciones, o las herramientas de abajo). La bandeja de entrada se queda justo debajo de las secciones.
 - Una vez que los hayas movido, haz clic con el botón derecho en un icono y elige **Volver al orden habitual** para dejarlos todos como estaban.
-- Un icono que trae una versión más reciente ocupa su lugar habitual en el orden que estableciste (Archivos justo antes de Agentes, por ejemplo), no el final de la lista.
+- Cuando una versión nueva añade un icono, este ocupa su lugar habitual en el orden que elegiste, en vez de ir al final de la lista. Por ejemplo, Jobs aparece justo después de Experimentos.
 - Los iconos conservan el orden que estableciste en todos los dispositivos, sea cual sea la máquina que mires.
 
 En una ventana demasiado baja para todos los iconos, la barra de iconos se desplaza.

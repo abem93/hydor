@@ -1,8 +1,8 @@
 # Uso, limites e custos
 
-Claude Code, Codex, Grok Build e Antigravity CLI (no seu plano Google AI) funcionam com planos que têm limites de uso, e cada chamada de modelo tem um preço. Este tópico mostra onde ver quanto de cada plano você já usou e quando ele é renovado, o que acontece ao atingir um limite (e como fazer as sessões continuarem sozinhas), o que os agentes fizeram ao longo do tempo e como o app estima os custos, incluindo os preços que você mesmo define.
+Em **Uso**, você vê quanto suas sessões custariam pelos preços da API e quanto resta de cada plano. Também pode conferir quando cada limite é renovado, configurar a retomada automática das sessões e definir seus próprios preços para os modelos.
 
-![Uso: quanto de cada plano você já usou e quando ele é renovado](images/usage.webp)
+![Uso com custo estimado da API em sete dias, detalhamento por programa e limites dos planos](images/usage.webp)
 
 ## Abrir a página Uso
 
@@ -12,27 +12,30 @@ Abra **Uso** na barra de ícones (no celular, abra primeiro a barra lateral). Um
 - Ela fica vermelha quando não resta nada.
 - Passe o mouse sobre ela para ver o que resta em cada assinatura. O Antigravity CLI é contado conforme a última leitura.
 
-A [página Uso](/usage) tem três abas:
+A [página Uso](/usage) abre com a opção **7 dias** selecionada, incluindo o dia de hoje. Tanto nessa opção quanto em **30 dias**, cada barra representa um dia no seu fuso horário. Em **24 horas**, há uma barra por hora, incluindo a hora atual. Se essa opção estiver indisponível em um computador com uma versão antiga do Hydor, atualize o app nesse computador.
 
-- **Limites** (`/usage`): quanto resta de cada plano e quando ele é renovado.
-- **Atividade** (`/stats`): linhas alteradas, tokens e sessões ao longo do tempo.
-- **Arena** (`/arena`): quais modelos se saem melhor nas suas próprias tarefas.
+- Escolha um total acima do gráfico para acompanhar sua evolução. **Custo da API (est.)** mostra quanto os tokens registrados custariam pelos preços da API, em dólares americanos. A estimativa exclui o valor das assinaturas. Sua fatura pode ser diferente.
+- **Total de tokens** soma os tokens de entrada normal, de entrada em cache e de saída. **Tokens de saída** conta o que os modelos escreveram. **Prompts** inclui as suas mensagens e as enviadas por apps e tarefas agendadas.
+- Em **Detalhamento**, escolha **Programa**, **Modelo** ou **Projeto**. As cores das barras correspondem às linhas da tabela. Cada porcentagem indica a participação da linha no total escolhido. As sessões sem projeto aparecem em **Nenhum projeto**. No celular, a tabela mostra o custo e mais um valor. Toque em um total para trocar esse valor.
+- Selecione uma barra para ver o detalhamento e o custo estimado daquela hora ou daquele dia. Os totais acima do gráfico continuam cobrindo o período inteiro. Para limpar a seleção, selecione a barra de novo, clique no **×** ao lado da data ou mude o período. Com o foco no gráfico, use as setas para a esquerda e para a direita para navegar, Enter para selecionar e Esc para limpar a seleção.
+
+Ao lado de **Uso**, abra **Atividade** (`/stats`) para acompanhar linhas alteradas, tokens e sessões ao longo do tempo ou **Arena** (`/arena`) para comparar os modelos nas suas tarefas. Em qualquer uma das duas abas, escolha **Limites** para voltar ao gráfico e à seção **Limites do plano**.
 
 ### Com que frequência os números são lidos
 
-O app lê o seu uso quando você abre a página e a cada cinco minutos enquanto o app está aberto. Na aba Limites, **Atualizar** faz a leitura de novo agora. Nesse meio-tempo, cada cartão também mostra o que as sessões daquela conta ouviram por último do provedor, então um limite que uma sessão acabou de atingir aparece no cartão na hora.
+O Hydor consulta o uso dos planos quando você abre a página e a cada cinco minutos enquanto o app está aberto. Clique em **Atualizar** ao lado de **Limites do plano** para atualizar os limites e o gráfico. Cada cartão mostra também os dados mais recentes que as sessões da conta receberam do provedor. Assim, você vê na hora se uma sessão atingiu um limite.
 
 - **Grok Build**: o uso é lido do agente dele com alguns minutos de intervalo, e **Atualizar** também o lê na hora.
-- **Antigravity CLI**: lido quando você abre a aba Limites (de novo após dois minutos), com **Atualizar** e logo depois de você entrar, nunca por relógio: o Google pede que os apps não leiam os planos por conta própria. O cartão informa há quanto tempo foi essa leitura, e um limite cuja renovação já passou aparece como não usado.
+- O **Antigravity CLI** é uma exceção. O Google pede que os apps evitem consultas automáticas. O Hydor consulta o plano quando você abre **Uso** (reaproveita os dados se tiverem menos de dois minutos), quando você clica em **Atualizar** e logo depois de entrar na conta. O cartão informa há quanto tempo os dados foram lidos. Passado o horário de renovação de um limite, o uso correspondente aparece zerado.
 - **Duas ou mais contas de um agente**: o app também as lê ao iniciar e quando uma sessão começa ou recebe uma mensagem e os números estão antigos.
 
 ## Ler os limites de um plano
 
-A aba **Limites** tem um cartão para o Claude Code, um para o Codex, um para o Grok Build e um para o Antigravity CLI (depois de configurados: com login em Contas, ou adicionados em [Configurações → Agentes → Mais agentes](/settings?s=agents)), e um para cada conta que você adicionou em [Configurações → Agentes → Contas](/settings?s=accounts).
+Em **Limites do plano**, você vê os cartões do Claude Code e do Codex. O Grok Build e o Antigravity CLI aparecem quando você entra nas respectivas contas em Contas ou adiciona os programas em [Configurações → Agentes → Mais agentes](/settings?s=agents). Cada conta que você adiciona em [Configurações → Agentes → Contas](/settings?s=accounts) tem seu próprio cartão.
 
-![A aba Limites: os cartões do Claude Code e do Codex, cada um com seus limites, barras e horários de renovação, além do uso extra, renovações de limite, superfícies e tokens diários](images/usage-limits.webp)
+![Limites dos planos do Claude Code e do Codex com barras de uso, horários de renovação, uso extra e créditos](images/usage-limits.webp)
 
-A conta própria de um programa não tem cartão enquanto estiver desconectada e o programa tiver uma conta adicionada: as sessões usam essa. Em tela larga, os cartões ficam dois por linha; no celular, um sob o outro.
+Se a conta própria do programa estiver desconectada e você tiver adicionado outra conta, as sessões usam a conta adicionada e só o cartão dela aparece. Em uma tela larga, os limites ficam à esquerda do gráfico. No celular, role a página até passar pela seção **Detalhamento**.
 
 Cada cartão mostra o e-mail e o plano da conta, há quanto tempo os números foram lidos e uma linha por limite (um intervalo de tempo com um teto de uso). Cada linha traz a porcentagem usada, uma barra, a porcentagem restante e quando ocorre a renovação (“renova em 2 h 15 min”; passe o mouse para ver a hora exata). Um sinal de alerta aparece a partir de 90%.
 
@@ -228,7 +231,7 @@ Mais abaixo, nas duas visualizações, o período até agora de novo, como os bl
 - **Por modelo**: as sessões, os prompts, a entrada, a entrada em cache, a saída e o custo da API de cada modelo.
   - Ele lista os modelos do Custom (OpenRouter, Ollama, vLLM…) tanto quanto os do Claude e do Codex, e os do Grok Build e do Antigravity CLI, que informam o que cada turno usou quando ele termina.
   - Clique em um modelo para ver a página inteira só para ele.
-  - Um modelo sem preço conhecido mostra **definir um preço** no lugar. Passe o mouse sobre um modelo para ver o preço por milhão de tokens e de onde ele vem (“seu preço” ou “tabela pública de preços”).
+  - Exceto nos modelos do OpenRouter, você verá **definir um preço** ao lado dos modelos sem preço conhecido. Passe o mouse sobre um modelo para ver o preço por milhão de tokens e de onde ele vem (“seu preço” ou “tabela pública de preços”).
 
 No celular, os blocos ficam dois por linha, e algumas colunas da tabela são omitidas.
 
@@ -240,7 +243,7 @@ Passe o mouse sobre a linha para ver as linhas adicionadas e removidas, os token
 
 ## Como os custos são estimados
 
-Os planos do Claude e do ChatGPT têm preço fixo, então o app mostra quanto o mesmo trabalho custaria pelos preços da API (preços por uso). Isso diz quanto você aproveita de um plano e quanto um modelo custaria pela API.
+Os planos do Claude e do ChatGPT têm preço fixo. Para ver quanto o mesmo trabalho custaria pela API, expanda **Preços dos modelos** abaixo do gráfico. Você verá os preços de **Entrada**, **Em cache** e **Saída** de cada modelo em dólares americanos por milhão de tokens, além da quantidade de tokens de cada tipo em todo o período.
 
 A mesma estimativa aparece em vários lugares:
 
@@ -254,7 +257,7 @@ Como os preços são calculados:
 - Os preços que você mesmo definir valem mais que os da tabela.
 - Os tokens de cada sessão são cobrados pelo preço do modelo dela; uma sessão que trocou de modelo é cobrada pelo último que usou.
 - A entrada em cache (texto que o modelo já leu antes, servido do seu cache) é cobrada pelo preço de cache, ou pelo preço de entrada quando não há preço de cache.
-- Modelos sem preço conhecido (apenas o nome de uma família, como “opus”, ou um modelo que a tabela não lista) contam zero nos totais e mostram **definir um preço** em Por modelo.
+- Os tokens de um modelo sem preço conhecido continuam na contagem. Um traço na coluna de custo indica que não há estimativa disponível. Um asterisco indica uma estimativa parcial. Abaixo do gráfico, uma nota informa quantos tokens ficaram de fora do cálculo do custo. Quando o preço conhecido é zero, o uso é considerado gratuito.
 
 Os modelos do OpenRouter usam preços obtidos automaticamente do OpenRouter, incluindo os preços de entrada em cache. Você não precisa digitá-los. Se o OpenRouter não tiver um preço disponível, **Por modelo** mostra um traço em vez de pedir que você defina um.
 
@@ -262,9 +265,9 @@ Os limites de gastos usam os mesmos preços, mas adotam o valor do próprio agen
 
 ## Defina seu próprio preço para um modelo
 
-1. Na aba **Atividade**, clique em **Preços dos modelos** no topo de **Por modelo**, ou em **definir um preço** ao lado de um modelo.
-2. A caixa de diálogo **Preços dos modelos** lista os modelos em exibição e os que você já precificou. Cada um tem **Entrada**, **Em cache** e **Saída**, em dólares por milhão de tokens. Os campos vazios usam o preço da tabela pública, mostrado em cinza.
-3. Digite seus preços. Entrada e saída são obrigatórias; o preço em cache é opcional (sem ele, vale o preço de entrada).
+1. Em **Uso**, expanda **Preços dos modelos** abaixo do gráfico e clique no botão de mesmo nome acima da tabela. Você também pode abrir **Atividade** e clicar em **Preços dos modelos** no topo de **Por modelo** ou em **definir um preço** ao lado de um modelo.
+2. Se você abrir **Preços dos modelos** em **Uso**, verá os modelos usados nos últimos 30 dias. Em **Atividade**, verá os da visualização atual. Nos dois casos, a lista inclui os modelos para os quais você já definiu preços. Os preços são em dólares americanos por milhão de tokens. Deixe toda a linha em branco para usar o preço público, quando disponível.
+3. Preencha os campos **Entrada** e **Saída**. Se você deixar **Em cache** em branco, o preço de entrada também valerá para os tokens em cache.
 4. Para precificar um modelo que não está na lista, digite o ID dele em **Outro ID de modelo** e clique em **Adicionar**.
 5. Clique em **Salvar preços**.
 
@@ -361,7 +364,7 @@ A aba classifica os modelos por uma pontuação (uma pontuação Elo, começando
 
 ## Posso zerar os números?
 
-Não há botão para limpar a Atividade. Excluir uma sessão por conta própria (no menu dela → **Excluir sessão**) também tira os números dela da Atividade; as sessões excluídas por inatividade mantêm os seus. Os limites da aba Limites são os dos seus próprios planos: eles são zerados no calendário do provedor ou com uma [redefinição de limite](#use-a-limit-reset).
+Quando você limpa a seleção de uma hora ou de um dia, os dados são mantidos. Não há botão para apagar toda a atividade. Se você escolher **Excluir sessão** no menu de uma sessão, os números dela deixam de aparecer em **Uso** e **Atividade**. As sessões excluídas por inatividade mantêm seus números. O provedor renova os limites do plano conforme o calendário dele. Você também pode usar uma [redefinição de limite](#use-a-limit-reset).
 
 ## Pergunte a um agente
 
@@ -370,6 +373,9 @@ Não há botão para limpar a Atividade. Excluir uma sessão por conta própria 
 - "Quanto do meu plano do Antigravity CLI ainda resta, e quando ele é zerado?"
 - "Ative a retomada de sessões após os limites de uso."
 - "Continue minha sessão “Refatorar autenticação” quando o limite do Codex for zerado."
+- “Qual programa teve o maior custo estimado da API nas últimas 24 horas?”
+- “Qual dos últimos 7 dias teve o maior custo pelos preços da API? Detalhe o custo por projeto.”
+- “Mostre os tokens de entrada em cache por modelo nos últimos 30 dias e indique quais modelos estão sem preço conhecido.”
 - "Quanto o trabalho do mês passado teria custado a preços de API, por modelo?"
 - "Quanto cada um dos meus projetos custou a preços de API neste mês, e com quais modelos?"
 - "Como esta semana se compara com a semana passada até agora?"

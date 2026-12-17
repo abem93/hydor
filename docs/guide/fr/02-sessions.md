@@ -290,9 +290,9 @@ La zone se vide au démarrage de la session : pendant que l’agent se met en ro
 
 ## Suivre le travail dans une session
 
-Les sessions s’ouvrent en mode **Focus**, qui affiche la conversation. Sur ordinateur, passez d’une session à l’autre avec les onglets. Quand vous fermez un onglet, la session est conservée et l’agent peut continuer à travailler.
+Sélectionnez une session dans la barre latérale pour ouvrir la conversation. Sur téléphone, ouvrez d’abord **Menu**. Vous pouvez changer de session pendant qu’un agent travaille. Chaque conversation conserve son propre brouillon.
 
-Le nombre à côté de **Relecture** indique combien de sessions attendent votre intervention. Choisissez **Relecture** pour voir les sessions regroupées par projet. Filtrez par programme, saisissez quelques mots ou choisissez un filtre comme **Votre intervention est requise**, **En cours** ou **Épinglées**. Sélectionnez une session pour lire son résumé. Choisissez **Ouvrir la session** (↗) pour afficher cette conversation en mode **Focus**.
+Pour retrouver une session, développez son projet dans la barre latérale ou choisissez **Filtrer et regrouper les sessions**. Pour répondre aux demandes de plusieurs sessions, ouvrez **Équipe** ou **Boîte de réception**.
 
 ### L’en-tête
 
@@ -570,7 +570,9 @@ Certains travaux s’exécutent à côté de la conversation et sont listés au-
 
 Une session peut avoir un **Plan** : les étapes du travail, chacune avec un état (**À faire**, **En cours**, **Terminé**, **Votre intervention est requise** ou **Échec**), une note quand elle est utile, et les versions précédentes du plan. Il s’affiche au-dessus de la conversation, replié sur une ligne (« Plan · 3 sur 7 terminées », avec l’étape en cours de l’agent), et se déploie sur ses étapes quand vous cliquez dessus. Ouvrez-le depuis le menu de la session (⋯) → **Ajouter un plan** ou **Afficher le plan**.
 
-![Le plan ouvert au-dessus de la conversation : cinq étapes avec leurs états, une zone pour ajouter une étape, et les boutons des versions précédentes et de l’effacement du plan](images/sessions-plan.webp)
+Ouvrez **Plan** pour voir le travail en cours, les étapes qui demandent votre attention et ce qui est prévu ensuite. **Terminé** affiche toutes les étapes dans leur ordre initial. **Notes** affiche les notes du plan, de la plus récente à la plus ancienne. Les deux sections sont repliées par défaut pour laisser de la place à la conversation.
+
+![Le plan ouvert avec l’étape en cours en surbrillance, les prochaines étapes et le nombre d’étapes terminées](images/sessions-plan.webp)
 
 L’agent n’a rien de nouveau à faire pour qu’il soit là. La liste de tâches de Claude Code et les mises à jour de plan de Codex y sont copiées au fur et à mesure que l’agent les écrit, et tous les agents peuvent aussi le lire et l’écrire avec leurs propres outils (`plan_get`, `plan_set`, `plan_step` et `plan_note`).
 
@@ -579,8 +581,8 @@ L’app conserve le plan dans sa propre base de données, en dehors de la conver
 Vous pouvez aussi le modifier :
 
 - **Modifier les étapes** : saisissez une étape sous **Ajouter une étape** et appuyez sur Entrée.
-  - Cliquez sur le texte d’une étape pour le reformuler, appuyez sur sa pastille ronde pour choisir un autre état, déplacez-la avec les flèches, ajoutez-lui une note avec **+**, ou retirez-la avec **×**.
-  - Les flèches, **+** et **×** apparaissent quand vous pointez une étape (toujours visibles sur un téléphone).
+  - Cliquez sur le texte d’une étape pour le modifier ou sur sa pastille ronde pour choisir un autre état.
+  - Ouvrez **Plus d’actions** (⋯) à côté de l’étape pour ajouter ou modifier une note, déplacer l’étape ou la retirer. Quand vous déplacez une étape, le plan s’affiche en entier pour que vous puissiez voir sa nouvelle position.
 - **Versions précédentes** : le bouton en forme d’horloge liste ce qui a changé, qui l’a changé et quand, avec **Y revenir** pour en rétablir une (sous la forme d’une nouvelle version). Chaque modification, par vous ou par l’agent, crée une version, et les 60 dernières sont conservées. Le bouton en forme de corbeille efface le plan.
 - **Informer l’agent** : ce que vous modifiez parvient à l’agent avec votre prochain message, sous la forme d’une courte note indiquant ce qui a changé et ce que le plan indique désormais. D’ici là, le plan affiche « Vos modifications parviendront à l’agent avec votre prochain message ».
   - Si l’agent écrit sa liste de tâches à partir d’un état antérieur à votre modification, vos changements prévalent, et `plan_set` lui montre d’abord votre version au lieu d’écrire par-dessus.
@@ -768,7 +770,9 @@ Un message parti pendant que l’agent travaillait affiche « envoyé pendant le
 
 Les messages en file d’attente patientent au-dessus de la zone de message, numérotés dans l’ordre où ils partent ; un message que vous mettez en file d’attente s’y affiche dès que vous l’envoyez. Un message part à chaque fin de tour, automatiquement.
 
-![Deux messages en file d’attente au-dessus de la zone de message, chacun avec son numéro, une poignée pour le déplacer et les boutons Envoyer maintenant, Modifier et Retirer](images/sessions-queue.webp)
+Pour chaque message provenant d’une autre session, vous voyez le nom de l’expéditeur et un aperçu. Sélectionnez l’aperçu pour lire le message en entier. Vous pouvez envoyer un message d’un autre agent ou le retirer de la file d’attente. Vous ne pouvez modifier que vos propres messages.
+
+![Un message de suivi en file d’attente et un message d’une autre session au-dessus de la zone de message](images/sessions-queue.webp)
 
 - Faites glisser un message par sa poignée pour changer l’ordre.
 - **Envoyer maintenant** (la flèche) : l’envoie tout de suite, dans le tour en cours.
@@ -1343,6 +1347,7 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 
 ## Demander à un agent
 
+- « Que reste-t-il à faire dans ce plan et quelles étapes nécessitent mon intervention ? »
 - « Comment trouver les sessions qui attendent mon intervention et revenir à la conversation ? »
 - « Démarre une session Claude Code dans ~/code/blog dans un nouveau worktree qui ajoute un flux RSS, avec un plafond de dépenses de 5 $. »
 - « Préviens-moi quand cette session aura dépensé 2 $, puis de nouveau à 4 $. »

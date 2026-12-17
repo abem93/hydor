@@ -290,9 +290,9 @@ The box empties when the session starts: while the agent gets going, the arrow o
 
 ## Follow the work in a session
 
-Sessions open in **Focus**, where you see the conversation. On a computer, use the tabs to switch between sessions. When you close a tab, the session stays available and the agent can keep working.
+Choose a session in the sidebar to open its conversation. On a phone, open **Menu** first. You can switch sessions while an agent is working. Each conversation keeps its own draft.
 
-The number beside **Review** tells you how many sessions need you. Choose **Review** to see sessions grouped by project. Filter by program, type a few words or pick a filter such as **Needs you**, **Working** or **Pinned**. Select a session to read its summary. Choose **Open session** (↗) to see that conversation in **Focus**.
+To find a session, expand its project in the sidebar or use **Filter and group sessions**. To answer requests across sessions, open **Team** or **Inbox**.
 
 ### The header
 
@@ -570,7 +570,9 @@ Some work runs beside the conversation, and is listed above the message box with
 
 A session can have a **Plan**: the steps of the work, each with a state (**To do**, **Working**, **Done**, **Needs you** or **Failed**), a note where one helps, and the plan's earlier versions. It shows above the conversation, folded to one line ("Plan · 3 of 7 done", with the step the agent is on), and opens to its steps when you click it. Open it from the session's menu (⋯) → **Add a plan** or **Show the plan**.
 
-![The plan opened above the conversation: five steps with their states, a box to add a step, and the buttons for earlier versions and for clearing the plan](images/sessions-plan.webp)
+Open **Plan** to see the work in progress, any steps that need attention and what comes next. **Completed** shows all steps in their original order. **Notes** opens the plan’s notes, newest first. Both start folded so there’s room for the conversation.
+
+![The open plan with the current step highlighted, upcoming steps and a count of completed steps](images/sessions-plan.webp)
 
 The agent does not have to do anything new for it to be there. Claude Code's to-do list and Codex's plan updates are copied into it as the agent writes them, and every agent can also read and write it with its own tools (`plan_get`, `plan_set`, `plan_step` and `plan_note`).
 
@@ -579,8 +581,8 @@ The app keeps the plan in its own database, outside the conversation, so it surv
 You can change it too:
 
 - **Edit the steps**: type a step under **Add a step** and press Enter.
-  - Click a step's words to reword them, press its round mark to pick another state, move it with the arrows, add a note to it with **+**, or remove it with **×**.
-  - The arrows, **+** and **×** show when you point at a step (always on a phone).
+  - Click the words of a step to change them or its round mark to choose another state.
+  - Open **More actions** (⋯) beside the step to add or edit a note, move the step or remove it. Moving a step shows the full plan so you can see its new position.
 - **Earlier versions**: the clock button lists what changed, who changed it and when, with **Go back to it** to put one back (as a new version). Every change by you or the agent makes one, and the last 60 are kept. The bin button clears the plan.
 - **Reaching the agent**: what you change reaches the agent with your next message, as a short note saying what changed and what the plan reads now; until then the plan says "Your changes reach the agent with your next message".
   - If the agent writes its to-do list from before your change, your changes stand, and `plan_set` shows it your version first instead of writing over it.
@@ -766,9 +768,11 @@ A message that went in while the agent worked shows "sent while working" under i
 
 ## Manage the queue
 
-Queued messages wait above the message box, numbered in the order they go out; one you queue shows there the moment you send it. One goes out each time a turn ends, by itself.
+Queued messages wait above the message box. When several are waiting, their numbers show the order they’ll go out. The next message goes out automatically when the agent finishes its turn.
 
-![Two queued messages above the message box, each with its number, a handle to drag, and the buttons Send now, Edit and Remove](images/sessions-queue.webp)
+A message from another session shows its sender and a preview. Select the preview to read the whole message. You can send or remove a message from another agent. Only your own messages can be edited.
+
+![A queued follow-up and a message from another session above the message box](images/sessions-queue.webp)
 
 - Drag a message by its handle to change the order.
 - **Send now** (the arrow): sends it at once, into the running turn.
@@ -1343,6 +1347,7 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 
 ## Ask an agent
 
+- "What’s left in this plan, and which steps need my input?"
 - "How do I find sessions that need me and get back to the conversation?"
 - "Start a Claude Code session in ~/code/blog in a new worktree that adds an RSS feed, with a $5 spending cap."
 - "Ask me when this session has spent $2, and again at $4."

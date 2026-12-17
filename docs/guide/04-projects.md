@@ -61,7 +61,7 @@ A folder you open on the **Files** tab is in the address too, and Back steps out
 
 ## Find all your projects
 
-**Projects** on the rail (right before **Files**; on a phone, in the grid of tools in the sidebar drawer) opens the Projects page, or go to [/projects](/projects). It lists every project as a card, on the whole width of the page, with no column beside the rail. The title shows how many there are.
+**Projects** on the rail (on a phone, in the grid of tools in the sidebar drawer) opens the Projects page, or go to [/projects](/projects). It lists every project as a card, on the whole width of the page, with no column beside the rail. The title shows how many there are.
 
 ![The Projects page: a card for each project, with its sessions, files, recent work and what its last weeks cost](images/projects-list.webp)
 

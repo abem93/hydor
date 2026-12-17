@@ -45,8 +45,7 @@ What you see while an agent works, and how you stop it, message it and answer it
 
 ![A finished turn: your message, the outline of the agent's work in four parts, its reply, and the Files changed chip opened to the two files](guide/images/sessions-turn.webp)
 
-- Sessions open in **Focus**, with the conversation in view. On a computer, switch sessions with tabs. Closing a tab keeps the session and any work in progress.
-- **Review** counts sessions that need you and groups the list by project. Filter by status, program or text, or choose **Pinned**. Select a session to read its summary, then choose **Open session** (↗) to see the conversation in **Focus**.
+- Choose a session in the sidebar or the phone drawer to open its conversation. Switching sessions leaves work running and keeps drafts separate. Open **Team** or **Inbox** to see requests across sessions.
 - The header names the program running the session. In **Details**, open files and pages from **Output** or see recent messages and actions in **Activity**. **Changes**, **Commands** and **Info** are in the same panel.
 - **The Stop button** on the prompt bar shows a rotating ring while a session starts or works, paused while waiting for you and respecting reduced-motion preferences.
   - Once the turn is over, it stays, ring and all, while subagents or background tasks it started still run.
@@ -69,7 +68,7 @@ What you see while an agent works, and how you stop it, message it and answer it
 - **Message the agent while it works.** Your note joins the running turn, or waits in a queue you can reorder and edit, attachments included. Quote any part of a reply, or of your own messages, into your next message.
   - Claude Code, Codex, Custom, Antigravity CLI, Grok Build and Hermes steer the running turn without cancelling it. Custom picks follow-ups up at the next model step after running tools finish, and an older Custom process kept across an app update queues the correction until the turn ends instead.
   - Other ACP agents that reject a second concurrent prompt cancel the current step and continue straight away with your message.
-  - A queued message has **Send now**.
+  - The queue shows when the agent will read a message. A message from another session has a sender and a preview you can expand. You can choose **Send now** or **Remove** and edit your own messages, including copies sent from another session.
 - **Send later and repeat.** The arrow beside the send button (a long press on it on a phone) holds the message for **In an hour**, **This evening**, **Tomorrow morning**, **Next Monday morning**, a time you **Pick…**, or on a repeat: every day, every weekday, every week on a day or every month on a date, with an end date if you like.
   - When the time comes it goes in as your own message, word for word, to the session's own agent, model and permissions, into the queue when the agent is at work. A one-time message deletes itself once sent.
   - Each waits under the queue above the message box on every device, with **Send now**, **Edit** and **Cancel**, and is in Settings → Scheduled tasks with a **Message** mark. Attachments go only with **Send now**; agents can set one up with the card they use for any task.
@@ -85,7 +84,8 @@ A plan the app keeps outside the conversation, and goals that agree what done me
 ![A session with a goal at work: its bar above the message box, with the checks, a rule of yours, the money and time used, and the list of rounds kept and undone](guide/images/goals.webp)
 
 - **The plan.** Every session can have a plan kept by the app in its own database, outside the conversation: steps, each To do, Working, Done, Needs you or Failed, with a note where one helps, notes on the plan itself, and its last 60 versions (what changed, who changed it, **Go back to it**).
-  - It shows folded to one line above the conversation ("Plan · 3 of 7 done" with the step the agent is on) and opens to its steps, which you add, reword, move, set a state on, note or remove (the session's menu → Add a plan).
+  - The folded plan shows progress and the current step. Open it to see active work and the remaining steps. **Completed** restores the full order and **Notes** shows the latest notes first.
+  - Change a step’s words or state directly. Its **More actions** menu lets you add or edit a note, move the step or remove it. The history button opens earlier versions.
   - Claude Code's to-do list and Codex's plan updates are copied into it as they are written, and every agent has `plan_get`, `plan_set`, `plan_step` and `plan_note`. A write made from an older read than your last change keeps your change and shows the agent your version first.
   - What you change reaches the agent with your next message as a short note. After a compaction, and when a stopped session starts again with a step left, the plan goes back to it in a note too.
   - A fork gets a copy; a scheduled task's next run gets the last run's plan and notes; a goal's rounds show among the steps (the goal keeps those); a confidential session's agent has no plan tools.
@@ -362,7 +362,7 @@ Agents (on the rail; assistants before 0.37.0) are ready-made or your own helper
   - An agent's page reads its settings as sentences whose underlined words change it in place; **All settings** opens the same window for it. Claude Code's agent files import.
 - **Where and when it works**:
   - Everywhere, or only in some projects (offered only there, in the project's folder).
-  - On its schedules: scheduled tasks that run as it, listed on its page and, on a week with every other task, in the page's Schedules place. They are deleted with it.
+  - On its schedules: scheduled tasks that run as it, listed on its page and alongside other tasks on the Schedules page. They are deleted with it.
   - A task without a folder gets one of its own (`~/Hydor/<date>-<task>`).
 - **Tier**: it thinks with Quick, Standard, Best or Max, whose model Settings → Models → Tiers sets for Claude Code, Codex and Custom. Automatic keeps the model picked where it starts.
 - **Budget**: an agent keeps to a monthly budget, which caps each of its sessions at what is left and refuses new ones once it is spent.
@@ -1227,7 +1227,7 @@ A project's sessions, files, documents, memory, guidelines, skills and assistant
   - Its sessions work in its own folder (a new one, or one you have) and any other folders of yours it works with.
   - They are told what its folder holds, remember what its earlier sessions learned and search its documents.
   - They get its guidelines and its own skills and start as its assistant.
-- **The Projects page** (Projects on the rail, right before Files, and in the phone's drawer; `/projects`) lists every project as a card, on the page's whole width. A card shows:
+- **The Projects page** (Projects on the rail and in the phone's drawer; `/projects`) lists every project as a card, on the page's whole width. A card shows:
   - A band in its colour with its mark and, for projects Hydor found, a Group, From Claude Code or From Codex chip.
   - Its name, what it is about (a group: Brings together …) and its folder.
   - What it holds (sessions, documents, skills, kept files, Shared with N people).
@@ -3350,6 +3350,7 @@ The places beside the conversation: files, Git, preview, terminals, scheduled ta
   - A screen goes to a new session as a picture, with a question.
   - **Mark up** (the pen button) picks parts of the page, draws on it and writes notes, then starts a session in the dev server's folder with the picture with the marks and each part's selector, words, HTML and source file and line.
 - **Terminal**: real shells that survive reloads and server restarts, with suggestions as you type (from your history, branches, scripts and folders, or written from a plain description) and an extra row of keys on phones.
+  - The page and bottom panel share a scrollable tab strip. Switch shells without losing output or a partly typed command. Double-click a tab or press F2 to rename it. On a focused tab, use the arrow keys, Home and End to switch or Delete to close.
   - A link a program broke over several rows opens and copies whole, and a terminal the app opens for a sign-in (an MCP server's, say) comes taller.
 
 ### Scheduled tasks
@@ -3402,9 +3403,10 @@ flowchart TD
   - It is made there paused, taken away here and only then turned on, so it never runs on both. Its notes, watcher state and last 50 runs go along; the sessions it started stay.
   - One running now doesn't move, and a copy that could not be taken away is deleted again.
 
-![Schedules: a week with each run as a block at its time, coloured by how it went, and the runs to come drawn faintly](guide/images/tasks-week.webp)
+![Schedules with upcoming work and the selected schedule’s details](guide/images/tasks-week.webp)
 
-- **Schedules** (a place in the Agents page's column, a tab on a phone; Settings → Scheduled tasks → Week view) shows everything that runs by itself: scheduled tasks, agents' and apps' schedules, board cards' refreshes, watchers and webhooks, on a week or a month in your time zone.
+- **Schedules** opens its own page from the top bar or Agents. Browse **Agenda**, **By agent** or **History**. Find a schedule by name or project, check a run and edit the schedule on the page.
+  - The calendar includes scheduled tasks, agents' and apps' schedules, board cards' refreshes, watchers and webhooks, on a week or a month in your time zone.
   - Each run that happened is a block at its time coloured by how it went (opening its session or its app run); the runs to come are drawn faintly with their names.
   - What runs more than eight times a day, watchers and webhooks show as one band a day with counts; five at once are gathered under "+N". Each day shows its cost, and there are filters by kind.
   - A list of them all has the last result, the next run, a pause switch, a delete button (not for a board card's refresh, which is stopped on its board) and a link to where each is changed.
@@ -3418,6 +3420,7 @@ flowchart TD
 ![Usage: how much of each plan you have used, and when it resets](guide/images/usage.webp)
 
 - **Usage** shows how much of each plan's limits (Claude Code, Codex, Grok Build and Antigravity CLI, each account) you have used and when they reset, what the same work would cost through the API, and activity over time.
+  - Select the last 24 hours, 7 days or 30 days. Choose a bar to inspect one hour or day and break down its costs by program, model or project. These estimates use API rates for input, cached input and output. They exclude tokens without a known price and do not represent subscription charges.
   - Antigravity CLI's is read when you look, as Google asks, and its card links to Google's page when Google wants the account verified.
   - Activity can be for every agent or one (Custom and the ACP agents by name), every model or one and every project or one (the sessions in no project too).
   - It covers today, this week, this month or this year so far, against the period before up to the same point, with a bar for each day, week, month or year.
@@ -3589,7 +3592,7 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
   - **Plans** shows the current step and how sessions hand work to one another. Follow a link to the subagent, job or reply a session is waiting for. Choose a session under **Session plan** to see its steps and notes. Open the plan in the conversation to change it. The picker leaves out confidential sessions and subagents.
 - **The rail's icons** (a tooltip names each, with its shortcut):
   - Sessions (shows or hides the sidebar, or goes back to the session you had open);
-  - then the sections (Browser, which is in the desktop app only, Projects, Files, Agents, Apps, Git, Experiments);
+  - then the sections (Browser, which is in the desktop app only, Projects, Agents, Apps, Git, Experiments and Jobs). **Files** and **Search Hydor** are in the top bar on a computer and in the drawer on a phone;
   - right under them Inbox (with a count of what waits on you);
   - and below, after some space, Usage, System, Settings and Help.
   - The current page's icon is lit, with a bar of the accent colour beside it.

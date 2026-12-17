@@ -47,9 +47,9 @@ Abre **Agentes** en la barra de iconos, o ve a [/agents](/agents). En un teléfo
   - **Integrado**: solo los que vienen con la app; al hacer clic en uno se abre su propia página.
   - **Te necesita** y **Con programación**: cada uno aparece mientras haya agentes tuyos en ese estado.
   - **En todas partes** y cada proyecto que tiene agentes propios, bajo **Dónde trabajan**.
-  - **Programaciones**, después de una línea, muestra todo lo que se ejecuta solo durante una semana:
+  - **Programaciones** abre una página independiente. También puedes abrirla desde la barra superior. Allí verás
     - las programaciones de tus agentes junto con tus otras tareas programadas, las programaciones de tus apps, los observadores y los webhooks, cada ejecución coloreada según cómo salió;
-    - lo que se ejecuta a continuación, y una lista de todo con un interruptor para pausar cada uno (consulta [Ver la semana: lo que se ejecutó y lo que se ejecutará](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
+    - lo que se ejecutará a continuación, el historial de ejecuciones anteriores y los controles para pausar cada programación por separado (consulta [Ver la semana: qué se ejecutó y qué se ejecuta después](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
   - El lugar abierto aparece marcado, y la dirección lo conserva (`/agents?place=mine`, `/agents/schedules`), así que un enlace lo abre.
 - Arriba de la página, el nombre del lugar está a la izquierda y el cuadro de búsqueda a la derecha: **Buscar un agente** reduce las tarjetas, y los agentes integrados, a los que tienen en su nombre o en su línea lo que escribes.
 - Tus agentes se muestran como tarjetas. Cada tarjeta tiene el nombre del agente, su línea, cómo le va (**Funcionando**, **Te necesita** cuando una de sus sesiones espera tu respuesta, **Presupuesto agotado** o **Inactivo**), los proyectos en los que trabaja (o **En todas partes**), su nivel, cuándo se ejecuta a continuación, cuántos mensajes esperan en su bandeja de entrada y lo que gastó este mes.

@@ -47,8 +47,9 @@ A task can also run one of your apps in place of a prompt: each time its trigger
 
 Times are in your time zone, which the app takes from your browser. A run that could not start at its time, because the computer was off or asleep or the app was not running, runs at the next chance.
 
-Your tasks are in [Settings → Scheduled tasks](/settings?s=tasks) (**Settings → Agents → Scheduled tasks**). The search box (Ctrl+K, ⌘K on a Mac) also finds a task by its name and opens it there. There are five ways to make one:
+Your tasks are in [Settings → Scheduled tasks](/settings?s=tasks) (**Settings → Agents → Scheduled tasks**). The search box (Ctrl+K, ⌘K on a Mac) also finds a task by its name and opens it there. You can create a task in several places.
 
+- In **Agents → Schedules**, select **New schedule**. On an agent’s own page, select **Add a schedule**.
 - **New task** in Settings, where you set every part yourself.
 - **Start from an example**: a short form for a common task.
 - Asking an agent in any conversation ("remind me Friday at 9"): it shows a card you confirm.
@@ -59,7 +60,7 @@ Continuing a session by itself once a plan's usage limit resets is a separate sw
 
 ## See your scheduled tasks
 
-[Settings → Scheduled tasks](/settings?s=tasks) has a group, **Your tasks**, whose line names your time zone (its (i) adds that a run that could not start, because the computer was off, runs at the next chance), and lists your tasks, oldest first. The list updates by itself as runs start and end. **Week view**, beside **New task**, shows them all on a calendar (see [See the week: what ran and what runs next](#see-the-week-what-ran-and-what-runs-next)). Each row shows:
+[Settings → Scheduled tasks](/settings?s=tasks) lists **Your tasks** oldest first, with your time zone above the list. It updates as runs start and end. **Week view**, beside **New task**, opens [Schedules](#see-the-week-what-ran-and-what-runs-next) on the day’s agenda. Each row shows the following details.
 
 ![Your tasks in Settings → Scheduled tasks: each with its trigger, its latest runs and the menu (⋯) open on one](images/tasks-row.webp)
 
@@ -79,53 +80,27 @@ With no tasks yet, the list says "No scheduled tasks yet: start from an example 
 
 ## See the week: what ran and what runs next
 
-Everything that runs by itself is in one place: [Agents → Schedules](/agents/schedules), the **Schedules** place in the Agents page's column (a tab at the top on a phone). **Week view** in Settings → Scheduled tasks opens it too, and so does the search box.
+Open [Agents → Schedules](/agents/schedules) to see tasks, agents’ schedules, app runs, board refreshes and messages you’ve set to send later. You can also open **Schedules** from the search box or **Week view** in Settings. The page opens on **Agenda**.
 
-![Schedules: a week with each run as a block at its time, coloured by how it went, and the runs to come drawn faintly](images/tasks-week.webp)
+![Schedules with the day’s runs and details of the selected entry](images/tasks-week.webp)
 
-It brings together your scheduled tasks, your agents' schedules, your apps' schedules (**Update automatically** too), the board cards that keep themselves up to date, watchers and webhooks, so you can see what runs tomorrow, why several started at 08:00, and how last week went.
+- **Agenda** lists past and upcoming runs for one day in time order. Pick a date on the small calendar, use the arrows or return to **Today**. **Now** marks the current time. Frequent runs and event triggers have daily totals.
+- **By agent** groups schedules by agent, app or board, with separate groups for other tasks and messages. Use a row’s switch to pause or resume it. The **+** beside an agent starts a schedule for that agent.
+- **History** shows up to 50 recent runs per schedule, newest first. Filter by outcome and select a run to see its result, duration and cost when available. Open its session or app run, or choose **View schedule**.
+- **Calendar** opens from the calendar button in **Agenda** or the side panel. In **Week**, colours show outcomes and dashed blocks mark upcoming runs. Select a block for details or a **+** count for overlapping runs. Schedules that run more than eight times a day, watchers and webhooks have a row of daily totals. In **Month**, select a date to open its week. The totals include failures and cost.
 
-- **The week**: seven days side by side, Monday to Sunday, the hours down the side and today marked, with a line at the time now.
-  - Each run that happened is a block at its time, coloured by how it went: green for **Done**, grey for **Nothing new**, amber for **Needs you** (partly done or blocked), red for **Failed** (or an error).
-  - Runs still to come are drawn faintly, with a dashed edge and their name.
-  - When more than three start at once, two show and a **+2** block (or more) lists the rest.
-- **Each day's column** says what its runs cost and how many failed.
-- **Every few minutes, watchers and webhooks**: what runs more than eight times a day, watchers and webhooks show as one band per task above the hours, rather than a block for each run.
-  - Each day has a bar of how its runs went, how many ran, and **+48** (say) for those still to come.
-  - Click the line to fold them away.
-- **Click a block** for its card:
-  - how it went, when, how long it took and what it cost, what started it (when it was not its schedule), the agent's one-line summary;
-  - **Open its session** (or **Open its run**, for an app), **Edit**, **Pause** (or **Turn on**) and **Delete**.
-  - A run to come says when it runs, with the same three buttons (**Edit**, **Pause** or **Turn on**, **Delete**).
-  - A band's day counts its runs by how they went, with **Open the latest** when it has a session and the same three.
-  - A board card's refresh has no **Delete**: stop it on its board.
-- **Right-click an entry** (a block, a run to come or a band's day) or a row of the list for a menu: **Edit**, **Pause** (or **Turn on**), **Move to another machine…** (see [Move a task to another machine](#move-a-task-to-another-machine)) and **Delete…**, which asks "Delete *name*?" first.
-  - **Move to another machine…** shows only when you have another machine to move it to, and not for a schedule that posts into a session.
-  - For a board card's refresh the menu says **Stop it on its board** instead, and takes you there; it has no **Move to another machine…**.
-  - With the keyboard, the menu key or Shift+F10 on a focused entry opens it and Esc closes it.
-  - Where there is no right-click (a phone or a tablet) press the entry: its card has the same buttons.
-- **‹** and **›** go to the week before or after, and **Today** comes back.
-- **Week** and **Month**, at the top right, switch to a month: each day with a bar of how its runs went, how many ran and failed, how many are to come (and **+48 repeats** for what runs every few minutes), and its cost. Click a day to open its week.
-- The line above the calendar adds up what is shown: how many ran, how many failed, what they cost and how many are to come, then what the colours mean and your time zone.
-- **The chips** at the top (**All**, **Tasks**, **Agents**, **Apps**, **Boards**, **Watchers**, **Webhooks**, **Paused**, each with how many) show only those: on the calendar, in its totals and in the list.
+Search by name, timing, instructions, agent, app, board or project. In **Calendar and filters**, choose a project or schedule type. Under **Manage**, **Needs attention** shows failed starts or checks, automatic pauses, and schedules whose latest run failed, was blocked or finished only partly. **Event triggers** lists watchers and webhooks. **Paused** shows schedules that are off. Use the × beside a project or type to remove that filter.
 
-Under the calendar, **Everything that runs by itself** lists each one: what runs next first, then watchers and webhooks, then what is paused. A row shows:
+Select an entry to see its instructions, last run and **Next run**. A watcher shows its next check instead, and a webhook waits for a request. Expand **Recent runs** entries for details. Depending on the entry, you can **Run now**, **Pause**, **Resume**, **Duplicate**, [move it to another machine](#move-a-task-to-another-machine) or **Delete** it. Right-click a row or calendar entry, or press Shift+F10, for its menu.
 
-- its name and whose it is (**Agent ·** and the agent, **App ·** and the app, **Board ·** and the board, or **Task**);
-- when it runs and when next, and why it paused itself;
-- dots for its latest runs with **Last run 3h ago:** and how it went, the agent's summary and **Open**.
+**New schedule**, **Edit** and **Duplicate** open an editor on the same page. A copy starts as a separate draft. Saving it leaves the original unchanged. On a future date in **Agenda**, a new schedule starts as a one-time run at 09:00 that day.
 
-At the right of a row:
+1. Give the schedule a name. Choose the agent, folder and program and enter **Instructions**, or check the answers for a scheduled app.
+2. Under **When to run**, choose **Weekly** for one day or **Custom days** for several. You can also choose a daily or weekday schedule, an interval, a single date, a cron expression, a watcher or a webhook. For timed schedules, check the time zone and **Next run**. Expand the time to see further runs when available.
+3. Open **Agent settings** for the model and permissions, or **Each run** for the session, limits and notifications. **Test run** runs the draft without saving. For a test that sends nothing, use the arrow beside it and choose **Test without sending**.
+4. Select **Save schedule** for a new schedule or copy, **Save changes** for an edit, or **Cancel**.
 
-- The switch pauses it or turns it on.
-- The bin deletes it after asking (not for a board card's refresh).
-- The pencil opens it where you change it:
-  - an agent's schedule on the agent's page;
-  - an app's under the app's **Runs** (or its page's **Settings**, for **Update automatically**);
-  - a board card's refreshes on its board (its **Keep it up to date…**: [Keep cards up to date](/guide/library#keep-cards-up-to-date));
-  - any other task here in Settings → Scheduled tasks, with its form open.
-
-Times are in your time zone. On a phone, Schedules shows one day at a time: **‹** and **›**, or a swipe sideways, go to the day before or after.
+You can still edit tasks in **Settings → Scheduled tasks**, an agent’s schedules on its page and an app’s schedules under **Runs**. Change a scheduled message in its session, **Update automatically** in the app’s settings and [card refreshes](/guide/library#keep-cards-up-to-date) on the board.
 
 ## Make a new task
 
@@ -423,7 +398,7 @@ If Hydor runs on more than one machine (see [Use other machines from one app](/g
 **Where.** **Move to another machine…** is in:
 
 - the task's menu (⋯) in [Settings → Scheduled tasks](/settings?s=tasks) (and in the same list under an app's **Runs**);
-- the right-click menu of an entry in [Schedules](/agents/schedules), which also has your agents' schedules and your apps'.
+- the details or right-click menu of an entry in [Schedules](/agents/schedules), including schedules for agents and apps.
 
 It shows once you have another machine to move to, that is, one in [Settings → Machines](/settings?s=machines) that this one can open (a machine that only uses this one is not one of them), or, on another machine's pages, this machine. It doesn't show for a board card's refresh, which stays with its board, nor for a task that posts into a session, which stays where that session is.
 
@@ -547,12 +522,13 @@ A reminder is a task whose run tells you something at a set time, as a notificat
 
 ## On a phone
 
-[Settings → Scheduled tasks](/settings?s=tasks) works the same on a phone, and [Schedules](/agents/schedules) shows one day at a time. The task form, the examples' forms and the confirmations (before **Delete** or **New address**) open as sheets from the bottom of the screen.
+[Settings → Scheduled tasks](/settings?s=tasks) opens forms and confirmations from the bottom of the screen. In [Schedules](/agents/schedules), tap a date in **Agenda** or open **Calendar and filters**. In **Calendar**, swipe sideways or use the arrows to move one day at a time. Tap an entry for its details. The editor fills the screen, with the save and cancel buttons at the bottom. Tap **← Schedules** to go back.
 
-The choices under **When** and a watcher's kinds scroll sideways when they do not fit, and the examples are one column of rows. To hear from your tasks with the app closed, turn on notifications for the phone (see [Inbox and notifications](/guide/inbox)).
+In Settings, the choices under **When** and a watcher's kinds scroll sideways when they do not fit, and the examples are one column of rows. To hear from your tasks with the app closed, turn on notifications for the phone (see [Inbox and notifications](/guide/inbox)).
 
 ## Ask an agent
 
+- "Which schedules need my attention? Show the latest problem and the next run for each."
 - "Every weekday at 7:30, give me the weather in Athens and the AI news since yesterday."
 - "Remind me on Friday at 9 to call the dentist."
 - "Make my morning brief run on Automatic."

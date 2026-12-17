@@ -290,9 +290,9 @@ El cuadro se vacía cuando empieza la sesión: mientras el agente se pone en mar
 
 ## Sigue el trabajo en una sesión
 
-Las sesiones se abren en **Enfoque**, donde ves la conversación. En la computadora, usa las pestañas para pasar de una sesión a otra. Al cerrar una pestaña, la sesión se conserva y el agente puede seguir trabajando.
+Elige una sesión en la barra lateral para abrir su conversación. En el teléfono, abre primero **Menú**. Puedes cambiar de sesión mientras un agente trabaja. Cada conversación conserva su propio borrador.
 
-El número junto a **Revisar** indica cuántas sesiones te necesitan. Elige **Revisar** para ver las sesiones agrupadas por proyecto. Filtra por programa, escribe unas palabras o elige un filtro como **Te necesita**, **Funcionando** o **Fijadas**. Selecciona una sesión para leer su resumen. Elige **Abrir sesión** (↗) para ver esa conversación en **Enfoque**.
+Para encontrar una sesión, despliega su proyecto en la barra lateral o elige **Filtrar y agrupar sesiones**. Para responder a solicitudes de distintas sesiones, abre **Equipo** o **Bandeja de entrada**.
 
 ### El encabezado
 
@@ -570,7 +570,9 @@ Parte del trabajo se ejecuta junto a la conversación y aparece sobre el cuadro 
 
 Una sesión puede tener un **Plan**: los pasos del trabajo, cada uno con un estado (**Por hacer**, **Funcionando**, **Hecho**, **Te necesita** o **Fallido**), una nota donde ayude y las versiones anteriores del plan. Se muestra sobre la conversación, plegado en una línea (“Plan · 3 de 7 hechos”, con el paso en que está el agente), y al hacer clic se abre y muestra sus pasos. Ábrelo desde el menú de la sesión (⋯) → **Añadir un plan** o **Mostrar el plan**.
 
-![El plan abierto sobre la conversación: cinco pasos con sus estados, un cuadro para añadir un paso y los botones de las versiones anteriores y para vaciar el plan](images/sessions-plan.webp)
+Abre **Plan** para ver qué está en curso, qué pasos requieren tu atención y qué viene después. En **Completado** verás todos los pasos en su orden original. En **Notas** verás las notas del plan, empezando por las más recientes. Al principio, ambas secciones están plegadas para dejar espacio para la conversación.
+
+![El plan abierto con el paso actual resaltado, los próximos pasos y el número de pasos completados](images/sessions-plan.webp)
 
 El agente no tiene que hacer nada nuevo para que exista. La lista de tareas de Claude Code y las actualizaciones del plan de Codex se copian en él a medida que el agente las escribe, y todos los agentes también pueden leerlo y escribirlo con sus propias herramientas (`plan_get`, `plan_set`, `plan_step` y `plan_note`).
 
@@ -579,8 +581,8 @@ La app guarda el plan en su propia base de datos, fuera de la conversación, as�
 Tú también puedes cambiarlo:
 
 - **Editar los pasos**: escribe un paso en **Añadir un paso** y pulsa Intro.
-  - Haz clic en las palabras de un paso para reformularlas, pulsa su marca redonda para elegir otro estado, muévelo con las flechas, añádele una nota con **+** o quítalo con **×**.
-  - Las flechas, **+** y **×** aparecen al apuntar a un paso (siempre visibles en un teléfono).
+  - Haz clic en el texto de un paso para cambiarlo o en su marca redonda para elegir otro estado.
+  - Abre **Más acciones** (⋯) junto al paso para añadir o editar una nota, mover el paso o quitarlo. Al mover un paso, se muestra el plan completo para que veas su nueva posición.
 - **Versiones anteriores**: el botón del reloj muestra qué cambió, quién lo cambió y cuándo, con **Volver a ella** para recuperar una (como una versión nueva). Cada cambio tuyo o del agente crea una, y se conservan las últimas 60. El botón de la papelera vacía el plan.
 - **Cómo le llega al agente**: lo que cambias le llega al agente con tu siguiente mensaje, como una nota breve que dice qué cambió y qué dice ahora el plan; hasta entonces, el plan muestra “Tus cambios llegan al agente con tu siguiente mensaje”.
   - Si el agente escribe su lista de tareas con datos anteriores a tu cambio, tus cambios prevalecen, y `plan_set` le muestra primero tu versión en lugar de sobrescribirla.
@@ -768,7 +770,9 @@ Un mensaje que entró mientras el agente trabajaba muestra “enviado mientras t
 
 Los mensajes en cola esperan encima del cuadro de mensaje, numerados en el orden en que saldrán; el que pones en la cola aparece ahí en el momento de enviarlo. Sale uno cada vez que termina un turno, por sí solo.
 
-![Dos mensajes en cola encima del cuadro de mensaje, cada uno con su número, un asa para arrastrar y los botones Enviar ahora, Editar y Quitar](images/sessions-queue.webp)
+Cuando llega un mensaje de otra sesión, ves quién lo envió y una vista previa. Selecciona la vista previa para leer el mensaje completo. Puedes enviar un mensaje de otro agente o quitarlo de la cola. Solo puedes editar tus propios mensajes.
+
+![Un mensaje de seguimiento en cola y un mensaje de otra sesión encima del cuadro de mensaje](images/sessions-queue.webp)
 
 - Arrastra un mensaje por su asa para cambiar el orden.
 - **Enviar ahora** (la flecha): lo envía al instante, al turno en curso.
@@ -1343,6 +1347,7 @@ El botón ⋯ en la esquina superior derecha de una sesión abre su menú. Algun
 
 ## Pregunta a un agente
 
+- “¿Qué queda por hacer en este plan y en qué pasos se necesita mi ayuda?”
 - “¿Cómo encuentro las sesiones que me necesitan y vuelvo a la conversación?”
 - “Empieza una sesión de Claude Code en ~/code/blog en un nuevo worktree que añada un feed RSS, con un límite de gasto de 5 $.”
 - “Pregúntame cuando esta sesión haya gastado 2 $, y otra vez a los 4 $.”

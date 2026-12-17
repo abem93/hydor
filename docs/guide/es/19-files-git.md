@@ -1,6 +1,6 @@
 # Archivos, Git, Terminal y Vista previa
 
-**Archivos**, **Git** y **Sistema** en la barra de iconos son tu puerta de entrada a esta computadora: explora, busca, abre y edita sus archivos, agrégalos a proyectos y a nuevas sesiones, busca dentro de ellos, ejecuta cuadernos de Jupyter, haz commit y push con Git, abre pull requests y revisa lo que cambia una rama.
+Con **Archivos** en la barra superior y **Git** y **Sistema** en la barra de iconos, puedes explorar, buscar, abrir y editar los archivos de esta computadora, agregarlos a proyectos y sesiones nuevas y buscar en su contenido. También puedes ejecutar cuadernos de Jupyter, hacer commit y push con Git, abrir pull requests y revisar los cambios de una rama.
 
 También encontrarás aquí terminales, vistas previas de las apps web que se ejecutan en esta computadora, capturas de pantalla de antes y después de los cambios que un agente hizo en una de ellas, y una vista en vivo de cómo va la computadora (Monitor), para que puedas comprobar y terminar el trabajo de un agente sin salir de la app.
 
@@ -17,7 +17,7 @@ Haz clic en **Sistema** en la barra de iconos, o ve a [Sistema](/system). Una fi
 
 En un teléfono, el título indica la parte en la que estás (**Sistema / Monitor**): tócalo para ver todas las partes de Sistema, de cuatro en cuatro por fila, y toca una para ir a ella. Los botones propios de una pestaña (como el de actualizar de Vista previa) quedan a la derecha del título.
 
-**Archivos** y **Git** no están dentro de Sistema: cada uno tiene su propio icono en la barra de iconos (en un teléfono, entre las herramientas del panel). Haz clic en él, o ve a [Archivos](/files) (consulta [Abrir la página Archivos](#open-the-files-page)) o a [Git](/git) (consulta [Ver tus repositorios en la página Git](#see-your-repositories-on-the-git-page)). Experimentos también tiene su propio icono (consulta [Experimentos](/guide/experiments)).
+Abre **Archivos** desde la barra superior o **Git** desde la barra de iconos. En el teléfono, ambos están en el panel lateral. También puedes ir a [Archivos](/files) (consulta [Abrir la página Archivos](#open-the-files-page)) o a [Git](/git) (consulta [Ver tus repositorios en la página de Git](#see-your-repositories-on-the-git-page)). Experimentos también tiene su propio icono (consulta [Experimentos](/guide/experiments)).
 
 ## El resumen
 
@@ -32,7 +32,7 @@ Más abajo hay una tarjeta para cada herramienta; su título, o **Abrir**, abre 
 
 ## Abrir la página Archivos
 
-Abre [Archivos](/files) desde la barra de iconos o la barra superior. En una computadora puedes tener abiertas varias carpetas y archivos a la vez.
+Abre [Archivos](/files) desde la barra superior o desde el panel lateral del teléfono. La página se abre donde la dejaste. En la computadora puedes mantener varias carpetas y archivos abiertos a la vez.
 
 - A la izquierda, en **Lugares**, tienes los archivos recientes, las carpetas y la papelera (consulta [Lugares](/guide/files-git#places)).
 - La carpeta actual y su contenido (consulta [Explorar una carpeta](/guide/files-git#browse-a-folder)). Pulsa **+** para abrir otra pestaña en el mismo lugar. Mientras la app esté abierta, cada pestaña de carpeta conserva su historial, filtro, selección y posición en la lista.
@@ -937,10 +937,12 @@ Los archivos nuevos que git aún no rastrea se muestran cuando son archivos de t
 
 Haz clic en **Sistema** y luego en **Terminal**, o ve a [Terminal](/terminal): shells reales en esta computadora. Si no hay ninguna abierta, se inicia una en tu carpeta de inicio.
 
-![La página Terminal: un shell, con su pestaña con el nombre de su carpeta, y la salida de comandos de git](images/files-git-terminal.webp)
+![La página Terminal con dos pestañas de shell y la salida de comandos de Git en la pestaña seleccionada](images/files-git-terminal.webp)
 
 - Cada terminal es una pestaña, con el nombre de su carpeta y del programa que se ejecuta en ella. **Nueva terminal** (+) abre otra, también en tu carpeta de inicio.
-- Haz doble clic en una pestaña para cambiarle el nombre.
+- Cuando vuelves a una pestaña, el shell conserva su carpeta de trabajo, el historial de comandos, la salida y el comando que dejaste a medio escribir. Si tienes muchas pestañas abiertas, desplázate por la barra de pestañas. **Nueva terminal** siempre queda a la vista.
+- Para cambiar el nombre de una pestaña, haz doble clic en ella o pon el foco en la pestaña y presiona F2. Presiona Enter para guardar el nombre o Escape para cancelar.
+- Con el foco en una pestaña, usa las flechas izquierda y derecha para cambiar de pestaña, Inicio (Home) o Fin (End) para ir a la primera o la última y Supr (Delete) para cerrarla.
 - ✕ cierra una terminal. Si aún hay un programa en ejecución, la app te pregunta antes, porque cerrarla termina el shell y todo lo que ejecuta.
 - Los enlaces de la salida se abren en una pestaña nueva. Un enlace largo que un programa partió en varias filas, como un enlace para iniciar sesión, se abre completo desde cualquiera de sus filas, y se copia completo cuando lo seleccionas entero.
 

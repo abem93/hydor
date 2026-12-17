@@ -61,7 +61,7 @@ Una carpeta que abres en la pestaña **Archivos** también aparece en la direcci
 
 ## Encontrar todos tus proyectos
 
-**Proyectos** en la barra de iconos (justo antes de **Archivos**; en un teléfono, en la cuadrícula de herramientas del panel de la barra lateral) abre la página Proyectos, o ve a [/projects](/projects). Muestra cada proyecto como una tarjeta, en todo el ancho de la página, sin columna junto a la barra de iconos. El título indica cuántos hay.
+Abre **Proyectos** desde la barra de iconos o ve a [/projects](/projects). En el teléfono, encontrarás el icono en la cuadrícula de herramientas del panel lateral. La página muestra una tarjeta por proyecto y ocupa todo el ancho, sin una columna junto a la barra de iconos. El título indica cuántos proyectos hay.
 
 ![La página Proyectos: una tarjeta por proyecto, con sus sesiones, archivos, trabajo reciente y lo que costaron sus últimas semanas](images/projects-list.webp)
 

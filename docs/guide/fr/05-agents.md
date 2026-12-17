@@ -47,9 +47,9 @@ Ouvrez **Agents** dans la barre d’icônes, ou allez à [/agents](/agents). Sur
   - **Intégré** : uniquement ceux fournis avec l’app ; un clic sur l’un d’eux ouvre sa propre page.
   - **Votre intervention est requise** et **Sur planification** : chacun s’affiche tant que certains de vos agents sont concernés.
   - **Partout** et chaque projet qui a ses propres agents, sous **Où ils travaillent**.
-  - **Planifications**, après une ligne de séparation, montre tout ce qui s’exécute automatiquement sur une semaine :
+  - **Planifications** ouvre une page distincte, également accessible depuis la barre du haut. Vous y trouverez
     - les planifications de vos agents avec vos autres tâches planifiées, les planifications de vos apps, les surveillances et les webhooks, chaque exécution étant colorée selon son déroulement ;
-    - ce qui s’exécute ensuite, et la liste de tout cela avec un interrupteur pour mettre chacun en pause (voir [Voir la semaine : ce qui s’est exécuté et ce qui s’exécute ensuite](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
+    - les prochaines exécutions, l’historique des exécutions passées et les commandes pour mettre en pause chaque planification séparément (voir [Voir la semaine : ce qui s’est exécuté et ce qui s’exécute ensuite](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
   - L’emplacement ouvert est repéré, et l’adresse le conserve (`/agents?place=mine`, `/agents/schedules`), de sorte qu’un lien l’ouvre.
 - En haut de la page, le nom de l’emplacement est à gauche et la zone de recherche à droite : **Trouver un agent** restreint les cartes, et les agents intégrés, à ceux dont le nom ou la ligne de description contient ce que vous saisissez.
 - Vos agents s’affichent sous forme de cartes. Chaque carte indique le nom de l’agent, sa ligne de description, où il en est (**En cours**, **Votre intervention est requise** quand l’une de ses sessions attend votre réponse, **Budget épuisé**, ou **Inactif**), les projets dans lesquels il travaille (ou **Partout**), son niveau, son prochain moment d’exécution, le nombre de messages qui attendent dans sa boîte de réception, et ce qu’il a dépensé ce mois-ci.

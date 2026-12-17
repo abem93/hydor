@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AlertTriangle, Coins, ExternalLink, TrendingUp } from 'lucide-react';
 import type { AccountAgent, AgentAccount, AgentUsage, UsageWindow } from '@shared/types';
 import { ago, compact, pct, untilText } from '../../lib/format';
@@ -6,8 +6,8 @@ import { go } from '../../lib/nav';
 import { useApp, useUsage } from '../../lib/store';
 import { ACCOUNT_AGENT_NAMES, OWN_ACCOUNT, isAcpAccountAgent } from '@shared/account-agents';
 import { AgentIcon } from '../../components/AgentIcon';
-import { Columns, Meter, severityColor } from '../../components/charts';
-import { Button, cx, Throbber, Tabs } from '../../components/ui';
+import { Columns, Meter } from '../../components/charts';
+import { Button, cx, IconButton, Throbber, Tabs } from '../../components/ui';
 import { PageHeader } from '../layout/PageHeader';
 import { StatsBody } from '../stats/StatsPage';
 import { ArenaBoard } from '../arena/ArenaBoard';
@@ -15,20 +15,21 @@ import { LimitBanner, ResetList } from './LimitReset';
 import { RefreshIcon } from '../../components/RefreshIcon';
 import { LOCALE } from '../../i18n/locale';
 import { Count } from '../../components/Count';
+import { UsageOverview } from './UsageOverview';
+import './Usage.css';
 
 function WindowRow({ w }: { w: UsageWindow }) {
   const left = w.usedPercent == null ? null : Math.max(0, 100 - w.usedPercent);
   const critical = (w.usedPercent ?? 0) >= 90;
   return (
-    <div className="py-2.5">
-      <div className="mb-1.5 flex items-baseline gap-2">
-        <span className="min-w-0 flex-1 truncate text-[13px] text-fg">{w.label}</span>
+    <div className="py-1.5">
+      <div className="mb-1.5 flex flex-wrap items-baseline gap-1 text-[12px]">
+        <span className="min-w-0 flex-1 basis-16 text-fg-2">{w.label}</span>
         {critical && <AlertTriangle size={13} className="shrink-0 self-center text-[var(--status-critical)]" aria-label="Nearly used up" />}
-        <span className="shrink-0 text-[15px] font-semibold">{w.usedPercent == null ? pct(null) : <Count value={w.usedPercent} format={pct} />}</span>
-        <span className="shrink-0 text-[12px] text-fg-3">used</span>
+        <span className="font-medium">{w.usedPercent == null ? pct(null) : <Count value={w.usedPercent} format={pct} />} used</span>
       </div>
-      <Meter percent={w.usedPercent} />
-      <div className="mt-1 flex justify-between gap-3 text-[11.5px] text-fg-3">
+      <Meter percent={w.usedPercent} height={5} />
+      <div className="mt-1 flex flex-wrap justify-between gap-x-2 text-[11.5px] text-fg-3">
         <span>{left == null ? '' : <Count value={left} format={(n) => `${pct(n)} left`} />}</span>
         <span title={w.resetsAt ? new Date(w.resetsAt).toLocaleString(LOCALE) : ''}>{w.resetsAt ? `resets ${untilText(w.resetsAt)}` : ''}</span>
       </div>
@@ -67,19 +68,17 @@ function Card({ u, agent, account, reading }: { u: AgentUsage | null; agent: Acc
   // Grok Build and Antigravity CLI are ACP agents: their sign-in is checked in Settings → Accounts.
   const acp = isAcpAccountAgent(agent);
   return (
-    <section className="min-w-0 rounded-2xl border border-line bg-panel p-4 sm:p-5">
-      <header className="mb-3 flex items-center gap-2.5">
-        <AgentIcon agent={agent} size={20} />
-        <div className="min-w-0 flex-1">
-          <div className="truncate text-[15px] font-semibold">
+    <section className="min-w-0">
+      <header className="mb-1.5">
+        <div className="flex items-center gap-2">
+          <AgentIcon agent={agent} size={16} />
+          <h3 className="min-w-0 flex-1 font-semibold" translate="no">
             {ACCOUNT_AGENT_NAMES[agent]}
             {account && <span className="font-normal text-fg-3"> · {account.name}</span>}
-          </div>
-          <div className="truncate text-[12px] text-fg-3">
-            {[u?.account?.email, u?.account?.plan].filter(Boolean).join(' · ') || '—'}
-          </div>
+          </h3>
+          {u && <span className="text-[11.5px] text-fg-3">{reading ? <Throbber /> : ago(u.fetchedAt)}</span>}
         </div>
-        {u && <span className="shrink-0 text-[12px] text-fg-3">{reading ? <Throbber /> : ago(u.fetchedAt)}</span>}
+        {u?.account && <div className="mt-1 text-[11.5px] text-fg-3" translate="no">{[u.account.email, u.account.plan].filter(Boolean).join(' · ')}</div>}
       </header>
       {!u ? (
         <div className="flex justify-center py-6 text-fg-3">
@@ -104,7 +103,7 @@ function Card({ u, agent, account, reading }: { u: AgentUsage | null; agent: Acc
         <>
           <LimitBanner agent={agent} account={account?.id ?? OWN_ACCOUNT} className="mb-2" alone />
           {u.verifyUrl && <VerifyAccount url={u.verifyUrl} className="mb-2" />}
-          <div className="divide-y divide-line">
+          <div>
             {u.windows.map((w) => (
               <WindowRow key={w.id} w={w} />
             ))}
@@ -124,7 +123,7 @@ function Card({ u, agent, account, reading }: { u: AgentUsage | null; agent: Acc
           </div>
           {u.extra && (
             <div className="mt-3 rounded-lg bg-bg-1 px-3 py-2 text-[12.5px]">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <TrendingUp size={13} className="text-fg-3" />
                 <span className="font-medium">{grok ? 'Pay as you go' : 'Extra usage'}</span>
                 <span className="ml-auto text-fg-3">{u.extra.enabled ? 'On' : 'Off'}</span>
@@ -154,7 +153,7 @@ function Card({ u, agent, account, reading }: { u: AgentUsage | null; agent: Acc
               <div className="mb-1.5 text-[11.5px] font-medium tracking-wide text-fg-3 uppercase">This week by surface</div>
               {u.breakdown.map((b) => (
                 <div key={b.label} className="flex items-center gap-2 py-1 text-[12.5px]">
-                  <span className="w-24 shrink-0 truncate text-fg-2">{b.label}</span>
+                  <span className="w-2/5 shrink-0 text-fg-2">{b.label}</span>
                   <Meter percent={b.percent} color="var(--viz-1)" className="flex-1" height={5} />
                   <span className="tnum w-10 shrink-0 text-right">{pct(b.percent)}</span>
                 </div>
@@ -163,7 +162,7 @@ function Card({ u, agent, account, reading }: { u: AgentUsage | null; agent: Acc
           )}
           {u.daily && u.daily.length > 0 && (
             <div className="mt-4">
-              <div className="mb-1 flex items-baseline justify-between">
+              <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3">
                 <span className="text-[11.5px] font-medium tracking-wide text-fg-3 uppercase">Tokens per day</span>
                 {u.lifetimeTokens ? <span className="text-[11.5px] text-fg-3">{compact(u.lifetimeTokens)} lifetime</span> : null}
               </div>
@@ -182,7 +181,7 @@ function Card({ u, agent, account, reading }: { u: AgentUsage | null; agent: Acc
   );
 }
 
-const SUBS = { limits: 'How much of each plan is left, and when it resets', activity: 'Lines changed, tokens and sessions over time', arena: 'Which models win on your own tasks' };
+const SUBS = { activity: 'Lines changed, tokens and sessions over time', arena: 'Which models win on your own tasks' };
 
 export function UsagePage({ tab, project = null }: { tab: 'limits' | 'activity' | 'arena'; project?: string | null }) {
   const { claude, codex, grok, antigravity, accounts: usageByAccount, loading, reading, refresh, readAntigravity } = useUsage();
@@ -195,7 +194,9 @@ export function UsagePage({ tab, project = null }: { tab: 'limits' | 'activity' 
   useEffect(() => {
     if (agy) readAntigravity().catch(() => {});
   }, [agy, readAntigravity]);
+  const [revision, setRevision] = useState(0);
   const again = () => {
+    setRevision((n) => n + 1);
     refresh(true).catch(() => {});
     if (agy) readAntigravity(true).catch(() => {});
   };
@@ -208,21 +209,32 @@ export function UsagePage({ tab, project = null }: { tab: 'limits' | 'activity' 
   ];
   // A program's own account, signed out, has no card while the program has an added account: the sessions use that one.
   const own = (u: AgentUsage | null, agent: AccountAgent) => !(u?.signedOut && added.some((a) => a.agent === agent));
+  if (tab === 'limits') {
+    return (
+      <div className="usage-page">
+        <div className="usage-workspace">
+          <UsageOverview revision={revision} />
+          <aside className="usage-side" aria-labelledby="usage-limits">
+            <div className="flex items-center justify-between gap-2">
+              <h2 id="usage-limits" className="text-[14px] font-semibold text-fg-2">Plan limits</h2>
+              <IconButton label="Refresh" onClick={again} disabled={loading || reading}>
+                <RefreshIcon size={15} busy={loading || reading} />
+              </IconButton>
+            </div>
+            <div className="usage-limits">
+              {programs.flatMap(([agent, u, shown]) => [
+                shown && own(u, agent) && <Card key={agent} u={u} agent={agent} reading={agent === 'antigravity' && reading} />,
+                ...added.filter((a) => a.agent === agent).map((a) => <Card key={a.id} u={usageByAccount[a.id] ?? null} agent={agent} account={a} />),
+              ])}
+            </div>
+          </aside>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="flex h-full min-h-0 flex-col">
-      {/* A tool of its own in the sidebar again since 0.82.0 (a tab of System from 0.37.0); Limits, Activity and the Arena are its own. */}
-      <PageHeader
-        title="Usage"
-        tip="usage"
-        sub={SUBS[tab]}
-        actions={
-          tab === 'limits' && (
-            <Button size="sm" variant="ghost" icon={<RefreshIcon size={14} busy={loading || reading} />} onClick={again} disabled={loading || reading}>
-              <span className="hidden sm:inline">Refresh</span>
-            </Button>
-          )
-        }
-      />
+      <PageHeader title="Usage" tip="usage" sub={SUBS[tab]} />
       <div className="shrink-0 border-b border-line px-2 sm:px-4">
         <Tabs
           value={tab}
@@ -235,20 +247,7 @@ export function UsagePage({ tab, project = null }: { tab: 'limits' | 'activity' 
         />
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
-        {tab === 'limits' ? (
-          <div className="mx-auto max-w-[1040px] px-3 py-4 sm:px-6 sm:py-6">
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {programs.flatMap(([agent, u, shown]) => [
-                shown && own(u, agent) && <Card key={agent} u={u} agent={agent} reading={agent === 'antigravity' && reading} />,
-                ...added.filter((a) => a.agent === agent).map((a) => <Card key={a.id} u={usageByAccount[a.id] ?? null} agent={agent} account={a} />),
-              ])}
-            </div>
-          </div>
-        ) : tab === 'arena' ? (
-          <ArenaBoard />
-        ) : (
-          <StatsBody project={project} />
-        )}
+        {tab === 'arena' ? <ArenaBoard /> : <StatsBody project={project} />}
       </div>
     </div>
   );

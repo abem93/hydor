@@ -1,6 +1,6 @@
 # Dateien, Git, Terminal und Vorschau
 
-**Dateien**, **Git** und **System** in der Leiste sind dein Zugang zu diesem Computer: Du kannst seine Dateien durchsuchen, finden, öffnen und bearbeiten, sie zu Projekten und neuen Sitzungen hinzufügen, in ihnen suchen, Jupyter-Notebooks ausführen, mit Git committen und pushen, Pull-Requests öffnen und prüfen, was ein Branch ändert.
+Über **Dateien** in der oberen Menüleiste sowie **Git** und **System** in der Leiste links kannst du die Dateien auf diesem Computer durchsuchen, finden, öffnen und bearbeiten, sie zu Projekten und neuen Sitzungen hinzufügen und ihren Inhalt durchsuchen. Du kannst Jupyter-Notebooks ausführen, mit Git committen und pushen, Pull-Requests öffnen und prüfen, was ein Branch ändert.
 
 Terminals, Vorschauen der hier laufenden Web-Apps, Vorher-nachher-Screenshots der Änderungen eines Agenten daran und eine Live-Ansicht, wie es dem Computer gerade geht (Überwachen), sind ebenfalls hier. So kannst du die Arbeit eines Agenten prüfen und abschließen, ohne die App zu verlassen.
 
@@ -17,7 +17,7 @@ Klicke in der Leiste auf **System** oder gehe zu [System](/system). Eine Reihe v
 
 Auf dem Smartphone nennt der Titel den Bereich, in dem du bist (**System / Überwachen**): Tippe darauf, um alle Bereiche von System zu sehen, vier pro Reihe, und tippe auf einen, um dorthin zu gehen. Die eigenen Schaltflächen eines Tabs (etwa „Aktualisieren“ der Vorschau) stehen rechts neben dem Titel.
 
-**Dateien** und **Git** gehören nicht zu System: Beide haben ein eigenes Symbol in der Leiste (auf dem Smartphone unter den Werkzeugen in der Schublade). Klicke darauf oder gehe zu [Dateien](/files) (siehe [Die Seite „Dateien“ öffnen](#open-the-files-page)) oder [Git](/git) (siehe [Deine Repositorys auf der Git-Seite ansehen](#see-your-repositories-on-the-git-page)). Auch Experimente hat ein eigenes Symbol (siehe [Experimente](/guide/experiments)).
+Öffne **Dateien** in der oberen Menüleiste oder **Git** in der Leiste links. Auf dem Handy findest du beides in der Schublade. Du kannst auch direkt zu [Dateien](/files) (siehe [Die Seite „Dateien“ öffnen](#open-the-files-page)) oder [Git](/git) (siehe [Deine Repositories auf der Git-Seite sehen](#see-your-repositories-on-the-git-page)) gehen. Auch Experimente hat ein eigenes Symbol (siehe [Experimente](/guide/experiments)).
 
 ## Die Übersicht
 
@@ -32,7 +32,7 @@ Darunter steht für jedes Werkzeug eine Karte; ihr Titel oder **Öffnen** öffne
 
 ## Die Seite „Dateien“ öffnen
 
-Öffne [Dateien](/files) über die Leiste links oder oben. Auf dem Computer kannst du mehrere Ordner und Dateien gleichzeitig geöffnet lassen.
+Öffne [Dateien](/files) über die obere Menüleiste oder auf dem Handy über die Schublade. Du kommst dorthin zurück, wo du aufgehört hast. Am Computer kannst du mehrere Ordner und Dateien gleichzeitig geöffnet lassen.
 
 - Links unter **Orte** findest du zuletzt geöffnete Dateien, Ordner und den Papierkorb (siehe [Orte](/guide/files-git#places)).
 - Der aktuelle Ordner mit seinem Inhalt (siehe [Einen Ordner durchsuchen](/guide/files-git#browse-a-folder)). Mit **+** öffnest du einen weiteren Tab an derselben Stelle. Solange die App geöffnet ist, behält jeder Ordnertab seinen Verlauf, Filter, die Auswahl und die Scrollposition.
@@ -937,10 +937,12 @@ Neue Dateien, die Git noch nicht verfolgt, werden angezeigt, wenn es kleine Text
 
 Klicke auf **System** und dann auf **Terminal** oder gehe zu [Terminal](/terminal): echte Shells auf diesem Computer. Ist keine geöffnet, startet eine in deinem Home-Ordner.
 
-![Die Terminal-Seite: eine Shell, ihr Tab nach ihrem Ordner benannt, und die Ausgabe von Git-Befehlen](images/files-git-terminal.webp)
+![Die Terminal-Seite mit zwei Shell-Tabs und der Ausgabe von Git-Befehlen im ausgewählten Tab](images/files-git-terminal.webp)
 
 - Jedes Terminal ist ein Tab, benannt nach seinem Ordner und dem darin laufenden Programm. **Neues Terminal** (+) öffnet ein weiteres, ebenfalls in deinem Home-Ordner.
-- Doppelklicke auf einen Tab, um ihn umzubenennen.
+- Wenn du zu einem Tab zurückwechselst, findest du dort das Arbeitsverzeichnis, den Befehlsverlauf, die Ausgabe und den angefangenen Befehl dieser Shell wieder. Bei vielen offenen Tabs kannst du durch die Tableiste scrollen. **Neues Terminal** bleibt erreichbar.
+- Doppelklicke auf einen Tab, um ihn umzubenennen, oder setze den Fokus auf den Tab und drücke F2. Mit der Eingabetaste (Enter) speicherst du den Namen, mit Esc brichst du ab.
+- Hat ein Tab den Fokus, wechselst du mit den Pfeiltasten nach links und rechts zwischen den Tabs. Mit Pos1 (Home) springst du zum ersten Tab, mit Ende (End) zum letzten. Mit Entf (Delete) schließt du den Tab.
 - ✕ schließt ein Terminal. Läuft darin noch ein Programm, fragt die App vorher nach, denn das Schließen beendet die Shell und alles, was darin läuft.
 - Links in der Ausgabe öffnen sich in einem neuen Tab. Ein langer Link, den ein Programm auf mehrere Zeilen umgebrochen hat, etwa ein Anmelde-Link, öffnet sich vollständig von jeder seiner Zeilen aus und wird vollständig kopiert, wenn du ihn ganz markierst.
 

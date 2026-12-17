@@ -13,7 +13,7 @@ import { Button, cx, IconButton, inputCls, Throbber } from '../../components/ui'
 import { localTime, OutcomeBadge, TriggerIcon } from './parts';
 import { WouldHaveSent } from '../outbox/WouldHaveSent';
 
-function RunRow({ r, onRerun }: { r: TaskRun; onRerun: () => void }) {
+export function RunRow({ r, onRerun, tz }: { r: TaskRun; onRerun: () => void; tz?: string }) {
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
   const long = !!r.reply && r.reply.length > (r.summary?.length ?? 0) + 20;
@@ -23,7 +23,7 @@ function RunRow({ r, onRerun }: { r: TaskRun; onRerun: () => void }) {
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px]">
           <OutcomeBadge status={r.status} />
-          <span className="text-fg-2">{localTime(r.startedAt)}</span>
+          <span className="text-fg-2">{localTime(r.startedAt, tz)}</span>
           <span className="text-fg-3">
             {r.dry ? 'Test without sending' : TRIGGER_LABEL[r.trigger]}
             {r.endedAt ? ` · ${duration(r.endedAt - r.startedAt)}` : ''}
@@ -31,13 +31,13 @@ function RunRow({ r, onRerun }: { r: TaskRun; onRerun: () => void }) {
           </span>
         </div>
         {(r.summary || r.error) && (
-          <button type="button" disabled={!long} aria-expanded={long ? open : undefined} onClick={() => setOpen((o) => !o)} className={cx('mt-0.5 block w-full text-left text-[12.5px] leading-snug text-fg-2', !open && 'line-clamp-2', long && 'cursor-pointer hover:text-fg')}>
+          <button type="button" translate="no" disabled={!long} aria-expanded={long ? open : undefined} onClick={() => setOpen((o) => !o)} className={cx('mt-0.5 block w-full text-left text-[12.5px] leading-snug text-fg-2', !open && 'line-clamp-2', long && 'cursor-pointer hover:text-fg')}>
             {r.summary ?? r.error}
           </button>
         )}
         {r.dry && <WouldHaveSent run={r.id} />}
         {open && r.reply && (
-          <div className="mt-1.5 rounded-lg border border-line px-3 py-2">
+          <div translate="no" className="mt-1.5 rounded-lg border border-line px-3 py-2">
             <ReplyMarkdown text={r.reply} breaks className="!text-[13px]" pinFrom={{ ...(r.taskId ? { task: r.taskId } : {}), ...(r.key ? { session: r.key } : {}) }} />
           </div>
         )}
@@ -80,7 +80,7 @@ function RunRow({ r, onRerun }: { r: TaskRun; onRerun: () => void }) {
   );
 }
 
-function Notepad({ taskId }: { taskId: string }) {
+export function Notepad({ taskId }: { taskId: string }) {
   const [text, setText] = useState<string | null>(null);
   const [edit, setEdit] = useState<string | null>(null);
   useEffect(() => {
@@ -121,7 +121,7 @@ function Notepad({ taskId }: { taskId: string }) {
       {edit !== null ? (
         <textarea value={edit} onChange={(e) => setEdit(e.target.value)} rows={4} className={cx(inputCls, 'mt-2 h-auto py-1.5 font-mono text-[12px]')} />
       ) : (
-        <p className={cx('mt-1 text-[12px] leading-relaxed whitespace-pre-wrap', text ? 'text-fg-2' : 'text-fg-3')}>{text || 'Empty. A run keeps what the next one should know here (what it reported, where it stopped).'}</p>
+        <p translate={text ? 'no' : undefined} className={cx('mt-1 text-[12px] leading-relaxed break-words whitespace-pre-wrap', text ? 'text-fg-2' : 'text-fg-3')}>{text || 'Empty. A run keeps what the next one should know here (what it reported, where it stopped).'}</p>
       )}
     </div>
   );

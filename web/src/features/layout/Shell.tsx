@@ -15,7 +15,6 @@ import { GitPage } from '../git/GitPage';
 import { HomePage } from '../home/HomePage';
 import { InboxPage } from '../inbox/InboxPage';
 import { SessionView } from '../session/SessionView';
-import { SessionModes, useSessionLayout } from '../session/SessionModes';
 import { StartingSession } from '../session/StartingSession';
 import { isStartingKey } from '../../lib/starting';
 import { isSettingsSection, SettingsPage } from '../settings/SettingsPage';
@@ -179,11 +178,7 @@ function Page() {
     const key = decodeURIComponent(params.key);
     // A session you just started, until the server has started it (lib/starting.ts).
     if (isStartingKey(key)) return <StartingSession id={key} />;
-    return (
-      <SessionModes key={key} sessionKey={key}>
-        <SessionView sessionKey={key} />
-      </SessionModes>
-    );
+    return <SessionView key={key} sessionKey={key} />;
   }
   if (isReview && rparams) return <ReviewPage sessionKey={decodeURIComponent(rparams.key)} />;
   if (loc === '/file' || loc === '/files' || loc === '/search') {
@@ -312,7 +307,6 @@ function editorsKey(e: KeyboardEvent, key: string): boolean {
 
 export function Shell() {
   const mobile = useIsMobile();
-  const { review } = useSessionLayout();
   const panelOpen = useUI((s) => s.panelOpen);
   const panelHeight = useUI((s) => Math.max(s.panelHeight, s.panelGrown));
   const [loc] = useLocation();
@@ -360,52 +354,21 @@ export function Shell() {
     if (!panelOpen && useUI.getState().panelGrown) useUI.getState().set({ panelGrown: 0 });
   }, [panelOpen]);
 
-  if (mobile) {
-    return (
-      <div data-shell className="flex h-dvh flex-col overflow-hidden bg-bg">
-        <EditorHost>
-          <CrashGuard again={loc}>
-            <Routes />
-          </CrashGuard>
-        </EditorHost>
-        <MobileDrawer />
-        <UploadTrays />
-        <QuickOpen />
-        <CommandPalette />
-        <CountVisits />
-        <ReleaseNotes />
-        <WhatsNew />
-        <FilePeek />
-        <ArxivHost />
-        <StudioHost />
-        <ProjectDialogHost />
-        <ShareDialogHost />
-<SendDialogHost />
-        <MoveDialogHost />
-        <MachineAsk />
-        <Lightbox />
-        <VideoBox />
-        <Tour />
-        <Tips />
-        <HandsFree />
-      </div>
-    );
-  }
-
+  // Keep the page mounted through a resize so an open editor, draft or chart selection survives.
   return (
     <div data-shell className="flex h-dvh flex-col overflow-hidden bg-bg">
-      {!scoped && <WorkspaceBar />}
+      {!mobile && !scoped && <WorkspaceBar />}
       <div className="flex min-h-0 flex-1">
-        {scoped ? <ScopedRail /> : <Rail />}
+        {!mobile && (scoped ? <ScopedRail /> : <Rail />)}
         {/* The sessions' column on the start page and in sessions; Settings and the other pages with one draw theirs, and the rest use the whole width. */}
-        {columnOf(loc) === 'sessions' && showSessions && !(loc.startsWith('/s/') && review) && <Sidebar />}
+        {!mobile && columnOf(loc) === 'sessions' && showSessions && <Sidebar />}
         <main className="flex min-w-0 flex-1 flex-col">
           <EditorHost>
             <CrashGuard again={loc}>
               <Routes />
             </CrashGuard>
           </EditorHost>
-          {!scoped && panelOpen && loc !== '/terminal' && (
+          {!mobile && !scoped && panelOpen && loc !== '/terminal' && (
             <>
               <div onPointerDown={dragPanel} className="h-1 shrink-0 cursor-row-resize border-t border-line hover:bg-accent/30" />
               <div style={{ height: panelHeight, maxHeight: 'calc(100% - 100px)' }} className="shrink-0">
@@ -415,6 +378,7 @@ export function Shell() {
           )}
         </main>
       </div>
+      {mobile && <MobileDrawer />}
       <UploadTrays />
       <QuickOpen />
       <CommandPalette />
@@ -426,7 +390,7 @@ export function Shell() {
       <StudioHost />
       <ProjectDialogHost />
       <ShareDialogHost />
-<SendDialogHost />
+      <SendDialogHost />
       <MoveDialogHost />
       <MachineAsk />
       <Lightbox />

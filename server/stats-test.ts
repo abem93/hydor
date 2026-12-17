@@ -243,6 +243,46 @@ test('the project filter: one project alone, "none" for the sessions in no proje
   setPriceOverrides(db, {});
 });
 
+test('Usage groups the filtered rows by local day, keeping the last 24 real hours, effective prices and projects', () => {
+  db.exec('delete from activity');
+  setPriceOverrides(db, { 'claude-opus-5-5': { input: 10, cacheRead: 1, output: 50 }, free: { input: 0, output: 0 } });
+  db.prepare("insert into sessions (key, agent, id, path, model, updated_at) values ('acp:x', 'acp', 'x', '/x', 'free', ?)").run(NOW);
+  db.prepare("insert into app_sessions (key, agent, acp_agent, created_at, updated_at) values ('acp:x', 'acp', 'console', 1, 1)").run();
+  const hour = at(2026, 11, 18, 15);
+  const add = (key: string, root: string, ago: number) =>
+    db.prepare('insert into activity (key, root, agent, hour, prompts, tokens_in, tokens_cached, tokens_out) values (?, ?, ?, ?, 1, 100000, 1000000, 20000)').run(key, root, key.split(':')[0], hour - ago);
+  add('claude:pa', 'claude:pa', 0);
+  add('claude:pa-sub', 'claude:pa', 0);
+  add('codex:pb', 'codex:pb', 23);
+  add('claude:none', 'claude:none', 24);
+  add('claude:none', 'claude:none', 25);
+  add('acp:x', 'acp:x', 12); // 03:00 UTC, still yesterday in New York.
+  add('claude:none', 'claude:none', 24 * 8);
+  const q = { granularity: 'day' as const, tz: 'America/New_York', count: 7, now: NOW };
+  const s = computeStats(db, q);
+  const { currentHour, rows } = s.usage!;
+  assert.equal(currentHour, hour * 3_600_000);
+  assert.equal(rows.length, 4);
+  assert.deepEqual(rows.find((r) => r.project === 'spa'), {
+    day: '2026-11-18', hour: currentHour, agent: 'claude', model: 'claude-opus-5-5', project: 'spa',
+    prompts: 2, tokensIn: 200000, tokensCached: 2000000, tokensOut: 40000, cost: 6,
+  });
+  const free = rows.find((r) => r.agent === 'acp:console')!;
+  assert.equal(free.day, '2026-11-17');
+  assert.equal(free.cost, 0);
+  const unknown = rows.find((r) => r.project === 'spb')!;
+  assert.equal(unknown.hour, currentHour - 23 * 3_600_000);
+  assert.equal(unknown.cost, null);
+  assert.equal(rows.find((r) => r.hour == null)!.prompts, 2);
+  assert.equal(rows.reduce((sum, r) => sum + (r.cost ?? 0), 0), s.totals.cost);
+  assert.deepEqual(computeStats(db, { ...q, project: 'spb', agent: 'codex' }).usage!.rows, [unknown]);
+  assert.deepEqual(computeStats(db, { ...q, model: 'free' }).usage!.rows, [free]);
+  assert.equal(computeStats(db, { ...q, period: 'current' }).usage, undefined);
+  assert.equal(computeStats(db, { ...q, count: 1 }).usage, undefined);
+  assert.equal(computeStats(db, { ...q, count: 31 }).usage, undefined);
+  setPriceOverrides(db, {});
+});
+
 // ---- agent time, messages typed, pull requests ---------------------------------------------------------------------
 
 test('agent time and typed messages: per period, per agent and project, with the period before; counted from when they are first known', () => {

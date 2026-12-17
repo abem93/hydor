@@ -47,8 +47,9 @@ Uma tarefa também pode executar um dos seus apps no lugar de um prompt: cada ve
 
 Os horários seguem o seu fuso horário, que o app pega do seu navegador. Uma execução que não pôde começar no horário, porque o computador estava desligado ou em repouso ou o app não estava aberto, é executada na próxima oportunidade.
 
-Suas tarefas ficam em [Configurações → Tarefas agendadas](/settings?s=tasks) (**Configurações → Agentes → Tarefas agendadas**). A caixa de busca (Ctrl+K, ⌘K no Mac) também encontra uma tarefa pelo nome e a abre ali. Há cinco maneiras de criar uma:
+Suas tarefas ficam em [Configurações → Tarefas agendadas](/settings?s=tasks) (**Configurações → Agentes → Tarefas agendadas**). A caixa de busca (Ctrl+K, ⌘K no Mac) também encontra uma tarefa pelo nome e a abre ali. Você pode criar uma tarefa em vários lugares.
 
+- Em **Agentes → Agendamentos**, selecione **Novo agendamento**. Na página de um agente, selecione **Adicionar um agendamento**.
 - **Nova tarefa** nas Configurações, onde você define cada parte por conta própria.
 - **Começar de um exemplo**: um formulário curto para uma tarefa comum.
 - Pedir a um agente em qualquer conversa (“me lembre na sexta às 9”): ele mostra um cartão que você confirma.
@@ -59,7 +60,7 @@ Continuar uma sessão sozinho quando o limite de uso de um plano é renovado é 
 
 ## Veja suas tarefas agendadas
 
-[Configurações → Tarefas agendadas](/settings?s=tasks) tem um grupo, **Suas tarefas**, cuja linha informa o seu fuso horário (o (i) dela acrescenta que uma execução que não pôde começar, porque o computador estava desligado, é executada na próxima oportunidade) e lista suas tarefas, das mais antigas para as mais recentes. A lista é atualizada sozinha conforme as execuções começam e terminam. **Visão semanal**, ao lado de **Nova tarefa**, mostra todas elas em um calendário (veja [Veja a semana: o que rodou e o que roda em seguida](#see-the-week-what-ran-and-what-runs-next)). Cada linha mostra:
+Em [Configurações → Tarefas agendadas](/settings?s=tasks), **Suas tarefas** mostra as tarefas mais antigas primeiro. O fuso horário aparece acima da lista, que se atualiza quando as execuções começam e terminam. **Visão semanal**, ao lado de **Nova tarefa**, abre [Agendamentos](#see-the-week-what-ran-and-what-runs-next) na agenda do dia. Cada linha mostra os dados a seguir.
 
 ![Suas tarefas em Configurações → Tarefas agendadas: cada uma com seu gatilho, suas últimas execuções e o menu (⋯) aberto em uma delas](images/tasks-row.webp)
 
@@ -79,53 +80,27 @@ Sem nenhuma tarefa ainda, a lista diz “Nenhuma tarefa agendada ainda: comece d
 
 ## Veja a semana: o que rodou e o que roda em seguida
 
-Tudo o que roda sozinho fica em um só lugar: [Agentes → Agendamentos](/agents/schedules), o lugar **Agendamentos** na coluna da página Agentes (uma aba no topo no celular). **Visão semanal** em Configurações → Tarefas agendadas também abre esse lugar, e a caixa de busca também.
+Abra [Agentes → Agendamentos](/agents/schedules) para ver tarefas, agendamentos dos agentes, execuções de apps, atualizações de painéis e mensagens que você programou para enviar mais tarde. Você também pode abrir **Agendamentos** pela caixa de busca ou em **Visão semanal** nas configurações. A página abre em **Agenda**.
 
-![Agendamentos: uma semana com cada execução como um bloco no seu horário, colorido conforme o resultado, e as próximas execuções desenhadas de forma suave](images/tasks-week.webp)
+![Agendamentos com as execuções do dia e os detalhes do item selecionado](images/tasks-week.webp)
 
-Ele reúne suas tarefas agendadas, os agendamentos dos seus agentes, os agendamentos dos seus apps (**Atualizar automaticamente** também), os cartões de painel que se mantêm atualizados, observadores e webhooks, para você ver o que roda amanhã, por que várias começaram às 08:00 e como foi a semana passada.
+- **Agenda** mostra as execuções passadas e previstas para o dia em ordem de horário. Escolha uma data no calendário pequeno, use as setas ou volte para **Hoje**. **Agora** indica a hora atual. As execuções frequentes e os gatilhos de eventos aparecem com os totais do dia.
+- **Por agente** agrupa os agendamentos por agente, app ou painel. As demais tarefas e as mensagens têm grupos próprios. Use o botão na linha para pausar ou retomar o agendamento. O **+** ao lado de um agente cria um agendamento para ele.
+- **Histórico** mostra até 50 execuções por agendamento, começando pelas mais recentes. Filtre por resultado e selecione uma execução para ver o resultado, a duração e o custo, quando disponíveis. Abra a sessão ou a execução do app ou escolha **Ver agendamento**.
+- Abra **Calendário** pelo botão de calendário em **Agenda** ou pelo painel lateral. Em **Semana**, as cores indicam os resultados e os blocos tracejados marcam as próximas execuções. Selecione um bloco para ver detalhes ou um número com **+** para ver execuções simultâneas. Agendamentos com mais de oito execuções por dia, observadores e webhooks têm uma linha de totais diários. Em **Mês**, selecione uma data para abrir a semana correspondente. Os totais incluem falhas e custos.
 
-- **A semana**: sete dias lado a lado, de segunda a domingo, as horas na lateral e hoje marcado, com uma linha no horário atual.
-  - Cada execução que aconteceu é um bloco no seu horário, colorido conforme o resultado: verde para **Concluído**, cinza para **Nada novo**, âmbar para **Precisa de você** (parcialmente concluída ou bloqueada), vermelho para **Falhou** (ou um erro).
-  - As execuções que ainda virão são desenhadas de forma suave, com borda tracejada e o nome.
-  - Quando mais de três começam ao mesmo tempo, duas aparecem e um bloco **+2** (ou mais) lista as demais.
-- **A coluna de cada dia** informa quanto as execuções custaram e quantas falharam.
-- **A cada poucos minutos, observadores e webhooks**: o que roda mais de oito vezes por dia, observadores e webhooks aparecem como uma faixa por tarefa acima das horas, em vez de um bloco para cada execução.
-  - Cada dia tem uma barra de como as execuções foram, quantas rodaram e **+48** (por exemplo) para as que ainda virão.
-  - Clique na linha para recolhê-las.
-- **Clique em um bloco** para ver o cartão dele:
-  - como foi, quando, quanto tempo levou e quanto custou, o que o iniciou (quando não foi o agendamento), o resumo de uma linha do agente;
-  - **Abrir a sessão** (ou **Abrir a execução**, no caso de um app), **Editar**, **Pausar** (ou **Ativar**) e **Excluir**.
-  - Uma execução futura informa quando vai rodar, com os mesmos três botões (**Editar**, **Pausar** ou **Ativar**, **Excluir**).
-  - O dia de uma faixa conta suas execuções por resultado, com **Abrir a mais recente** quando há uma sessão e os mesmos três.
-  - A atualização de um cartão de painel não tem **Excluir**: pare-a no painel.
-- **Clique com o botão direito em uma entrada** (um bloco, uma execução futura ou o dia de uma faixa) ou em uma linha da lista para abrir um menu: **Editar**, **Pausar** (ou **Ativar**), **Mover para outra máquina…** (veja [Mover uma tarefa para outra máquina](#move-a-task-to-another-machine)) e **Excluir…**, que antes pergunta “Excluir *nome*?”.
-  - **Mover para outra máquina…** só aparece quando você tem outra máquina para onde movê-la, e não para um agendamento que publica em uma sessão.
-  - Para a atualização de um cartão de painel, o menu mostra **Parar no painel** e leva você até lá; ele não tem **Mover para outra máquina…**.
-  - Com o teclado, a tecla de menu ou Shift+F10 em uma entrada com foco o abre, e Esc o fecha.
-  - Onde não há clique direito (um celular ou um tablet), toque na entrada: o cartão dela tem os mesmos botões.
-- **‹** e **›** vão para a semana anterior ou seguinte, e **Hoje** volta.
-- **Semana** e **Mês**, no canto superior direito, alternam para um mês: cada dia com uma barra de como as execuções foram, quantas rodaram e falharam, quantas ainda virão (e **+48 repetições** para o que roda a cada poucos minutos) e o custo. Clique em um dia para abrir a semana dele.
-- A linha acima do calendário soma o que está sendo mostrado: quantas rodaram, quantas falharam, quanto custaram e quantas ainda virão, depois o que significam as cores e o seu fuso horário.
-- **Os filtros** no topo (**Todos**, **Tarefas**, **Agentes**, **Apps**, **Painéis**, **Observadores**, **Webhooks**, **Pausado**, cada um com a quantidade) mostram apenas esses itens: no calendário, nos totais e na lista.
+Busque por nome, horário, instruções, agente, app, painel ou projeto. Em **Calendário e filtros**, escolha um projeto ou tipo de agendamento. Em **Gerenciar**, **Precisa de atenção** reúne falhas ao iniciar ou verificar, pausas automáticas e agendamentos cuja última execução falhou, ficou bloqueada ou foi concluída só em parte. **Gatilhos de evento** lista os observadores e webhooks. **Pausado** mostra os agendamentos desativados. Use o × ao lado de um projeto ou tipo para remover esse filtro.
 
-Abaixo do calendário, **Tudo o que roda sozinho** lista cada um: o que roda em seguida primeiro, depois observadores e webhooks, depois o que está pausado. Uma linha mostra:
+Selecione um item para ver as instruções, a última execução e a **Próxima execução**. Para um observador, aparece a próxima verificação. Um webhook aguarda uma solicitação. Expanda os itens em **Execuções recentes** para ver os detalhes. Dependendo do item, você pode escolher **Executar agora**, **Pausar**, **Retomar**, **Duplicar** ou **Excluir**, ou [mover o agendamento para outra máquina](#move-a-task-to-another-machine). Clique com o botão direito em uma linha ou item do calendário ou pressione Shift+F10 para abrir o menu.
 
-- o nome e de quem é (**Agente ·** e o agente, **App ·** e o app, **Painel ·** e o painel, ou **Tarefa**);
-- quando roda e quando é a próxima, e por que se pausou sozinha;
-- pontos das últimas execuções com **Última execução há 3 h:** e como foi, o resumo do agente e **Abrir**.
+**Novo agendamento**, **Editar** e **Duplicar** abrem o editor na mesma página. A cópia começa como um rascunho separado. Ao salvá-la, você mantém o agendamento original intacto. Se você escolher uma data futura em **Agenda**, o novo agendamento vem configurado para uma única execução às 9h daquele dia.
 
-Na direita de uma linha:
+1. Dê um nome ao agendamento. Escolha o agente, a pasta e o programa e preencha as **Instruções**. Para um app agendado, confira as respostas.
+2. Em **Quando executar**, escolha **Semanal** para um dia da semana ou **Dias personalizados** para vários. Você também pode escolher todos os dias, dias úteis, um intervalo, uma única data, uma expressão cron, um observador ou um webhook. Se houver horário marcado, confira o fuso horário e a **Próxima execução**. Expanda o horário para ver outras execuções previstas, se houver.
+3. Abra **Configurações do agente** para definir modelo e permissões ou **A cada execução** para configurar sessão, limites e notificações. **Execução de teste** executa o rascunho sem salvar. Para testar sem enviar nada, use a seta ao lado e escolha **Testar sem enviar**.
+4. Selecione **Salvar agendamento** para um novo agendamento ou uma cópia, **Salvar alterações** para uma edição ou **Cancelar** para sair sem salvar.
 
-- A chave a pausa ou a ativa.
-- A lixeira a exclui depois de perguntar (não para a atualização de um cartão de painel).
-- O lápis a abre onde você a altera:
-  - o agendamento de um agente na página do agente;
-  - o de um app nas **Execuções** do app (ou nas **Configurações** da página dele, para **Atualizar automaticamente**);
-  - as atualizações de um cartão de painel no painel dele (o **Manter atualizado…** dele: [Mantenha os cartões atualizados](/guide/library#keep-cards-up-to-date));
-  - qualquer outra tarefa aqui em Configurações → Tarefas agendadas, com o formulário aberto.
-
-Os horários seguem o seu fuso horário. No celular, Agendamentos mostra um dia por vez: **‹** e **›**, ou um deslize para o lado, vão para o dia anterior ou seguinte.
+Você ainda pode editar tarefas em **Configurações → Tarefas agendadas**, os agendamentos de um agente na página dele e os de um app em **Execuções**. Altere mensagens agendadas na própria sessão, **Atualizar automaticamente** nas configurações do app e as [atualizações de cartões](/guide/library#keep-cards-up-to-date) no painel.
 
 ## Criar uma nova tarefa
 
@@ -423,7 +398,7 @@ Se o Hydor roda em mais de uma máquina (veja [Usar outras máquinas a partir de
 **Onde.** **Mover para outra máquina…** fica em:
 
 - no menu (⋯) da tarefa em [Configurações → Tarefas agendadas](/settings?s=tasks) (e na mesma lista, em **Execuções** de um app);
-- no menu de clique com o botão direito de uma entrada em [Agendamentos](/agents/schedules), que também mostra os agendamentos dos seus agentes e dos seus apps.
+- nos detalhes ou no menu do botão direito de um item em [Agendamentos](/agents/schedules), inclusive nos agendamentos de agentes e apps.
 
 Ela aparece quando você tem outra máquina para a qual mover, ou seja, uma em [Configurações → Máquinas](/settings?s=machines) que esta consegue abrir (uma máquina que apenas usa esta não conta), ou, nas páginas de outra máquina, esta máquina. Não aparece para a atualização do cartão de um painel, que fica com o painel dela, nem para uma tarefa que publica em uma sessão, que fica onde essa sessão está.
 
@@ -547,12 +522,13 @@ Um lembrete é uma tarefa cuja execução avisa você de algo em um horário def
 
 ## No celular
 
-[Configurações → Tarefas agendadas](/settings?s=tasks) funciona do mesmo jeito no celular, e [Agendamentos](/agents/schedules) mostra um dia por vez. O formulário da tarefa, os formulários dos exemplos e as confirmações (antes de **Excluir** ou **Novo endereço**) abrem como painéis na parte de baixo da tela.
+Em [Configurações → Tarefas agendadas](/settings?s=tasks), os formulários e as confirmações se abrem na parte de baixo da tela. Em [Agendamentos](/agents/schedules), toque em uma data em **Agenda** ou abra **Calendário e filtros**. Em **Calendário**, deslize para os lados ou use as setas para mudar de dia. Toque em um item para ver os detalhes. O editor ocupa a tela toda e os botões para salvar e cancelar ficam na parte de baixo. Toque em **← Agendamentos** para voltar.
 
-As opções de **Quando** e os tipos de observador rolam para o lado quando não cabem, e os exemplos formam uma coluna de linhas. Para receber avisos das suas tarefas com o app fechado, ative as notificações do celular (veja [Caixa de entrada e notificações](/guide/inbox)).
+Nas configurações, as opções de **Quando** e os tipos de observador rolam para o lado quando não cabem, e os exemplos formam uma coluna de linhas. Para receber avisos das suas tarefas com o app fechado, ative as notificações do celular (veja [Caixa de entrada e notificações](/guide/inbox)).
 
 ## Pedir a um agente
 
+- “Quais agendamentos precisam da minha atenção? Mostre o último problema e a próxima execução de cada um.”
 - “No meu webhook de pull requests, execute pull requests diferentes em paralelo e guarde só a atualização pendente mais recente de cada um.”
 - “Todo dia útil às 7h30, me dê a previsão do tempo em Atenas e as notícias de IA desde ontem.”
 - “Me lembre na sexta às 9 de ligar para o dentista.”

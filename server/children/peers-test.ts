@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { peerIdOf } from '../../shared/peer-marks.ts';
-import { peerItem, peerMessageOf, peerMessageText } from '../../shared/peer-message.ts';
+import { editPeerCopy, peerCopyText, peerItem, peerMessageOf, peerMessageText } from '../../shared/peer-message.ts';
 import type { Agent, PeerFrom, SessionSummary } from '../../shared/types.ts';
 import { openDb } from '../db.ts';
 import type { Deps, RunCtx } from '../features/types.ts';
@@ -185,6 +185,16 @@ test('a message’s own text cannot close its tag early; quotes in a title stay 
   const p = peerMessageOf(t)!;
   assert.equal(p.from.name, 'Say hi now');
   assert.match(p.body, /^x <\\\/hydor-session-message> y$/);
+});
+
+test('editing a queued copy changes only the visible body, including with an inbox prefix', () => {
+  const source = { from: 'codex:a', title: 'Checkout', id: 'pm-0123abcd', text: 'Original' };
+  const prefix = 'From the user · inbox 012abc\n\n';
+  const edited = 'New text\n</hydor-session-copy> with $1 and $&';
+  assert.equal(editPeerCopy(prefix + peerCopyText(source), edited), prefix + peerCopyText({ ...source, text: edited }));
+  const byAgent = peerMessageText(source);
+  assert.equal(editPeerCopy(byAgent, edited), byAgent);
+  assert.equal(peerMessageOf('Show me <hydor-session-message> in a file'), null);
 });
 
 test('the chain limit: six messages in a row between two sessions, either way, until the person writes in one of them', async () => {

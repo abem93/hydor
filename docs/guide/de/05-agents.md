@@ -47,9 +47,9 @@ Ein Agent ist eine Rolle, die eine Sitzung annimmt. Text, den jeder Agent in jed
   - **Eingebaut**: nur die mit der App mitgelieferten; ein Klick auf einen öffnet seine eigene Seite.
   - **Braucht dich** und **Nach einem Zeitplan**: jeweils sichtbar, solange es welche von deinen betrifft.
   - **Überall** und jedes Projekt mit eigenen Agenten unter **Wo sie arbeiten**.
-  - **Zeitpläne** zeigt nach einer Linie alles, was in einer Woche von selbst läuft:
+  - **Zeitpläne** öffnet eine eigene Seite, die du auch über die obere Menüleiste erreichst. Dort siehst du
     - die Zeitpläne deiner Agenten zusammen mit deinen anderen geplanten Aufgaben, die Zeitpläne deiner Apps, Watcher und Webhooks, jede Ausführung eingefärbt danach, wie sie verlaufen ist;
-    - was als Nächstes läuft, und eine Liste von allen mit einem Schalter zum Pausieren jeder einzelnen (siehe [Die Woche ansehen: was lief und was als Nächstes läuft](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
+    - was als Nächstes läuft, den Verlauf der bisherigen Ausführungen und die Schalter, mit denen du einzelne Zeitpläne pausierst (siehe [Die Woche ansehen: was lief und was als Nächstes läuft](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
   - Der geöffnete Ort ist markiert, und die Adresse behält ihn (`/agents?place=mine`, `/agents/schedules`), sodass ein Link ihn öffnet.
 - Oben auf der Seite steht links der Name des Orts und rechts das Suchfeld: **Agent suchen** grenzt die Karten und die eingebauten Agenten auf die ein, in deren Name oder Zeile steht, was du eingibst.
 - Deine Agenten erscheinen als Karten. Jede Karte zeigt den Namen des Agenten, seine Zeile, seinen Stand (**Arbeitet**, **Braucht dich**, wenn eine seiner Sitzungen auf deine Antwort wartet, **Budget aufgebraucht** oder **Inaktiv**), die Projekte, in denen er arbeitet (oder **Überall**), seine Leistungsstufe, wann er als Nächstes läuft, wie viele Nachrichten in seinem Posteingang warten und was er diesen Monat ausgegeben hat.

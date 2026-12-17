@@ -1,6 +1,6 @@
 # Files, Git, Terminal and Preview
 
-**Files**, **Git** and **System** on the rail are your way into this computer: browse, find, open and edit its files, add them to projects and to new sessions, search inside them, run Jupyter notebooks, commit and push with Git, open pull requests and review what a branch changes.
+With **Files** in the top bar and **Git** and **System** on the rail, you can browse, find, open and edit its files, add them to projects and to new sessions, search inside them, run Jupyter notebooks, commit and push with Git, open pull requests and review what a branch changes.
 
 Terminals, previews of the web apps running here, before and after screenshots of an agent's changes to one, and a live view of how the computer is doing (Monitor) are here too, so you can check and finish an agent's work without leaving the app.
 
@@ -17,7 +17,7 @@ Click **System** on the rail, or go to [System](/system). A row of tabs under it
 
 On a phone the title names the part you are in (**System / Monitor**): tap it for all of System's parts, four to a row, and tap one to go there. A tab's own buttons (such as Preview's refresh) sit at the right of the title.
 
-**Files** and **Git** are not under System: each has an icon of its own on the rail (on a phone, among the tools in the drawer). Click it, or go to [Files](/files) (see [Open the Files page](#open-the-files-page)) or [Git](/git) (see [See your repositories on the Git page](#see-your-repositories-on-the-git-page)). Experiments has an icon of its own too (see [Experiments](/guide/experiments)).
+Open **Files** in the top bar or **Git** on the rail. On a phone, both are in the drawer. You can also go to [Files](/files) (see [Open the Files page](#open-the-files-page)) or [Git](/git) (see [See your repositories on the Git page](#see-your-repositories-on-the-git-page)). Experiments has an icon of its own too (see [Experiments](/guide/experiments)).
 
 ## The overview
 
@@ -32,7 +32,7 @@ Below, a card for each tool; its title, or **Open**, opens its tab:
 
 ## Open the Files page
 
-Open [Files](/files) from the rail or the top bar. On a computer you can keep several folders and files open at once.
+Open [Files](/files) from the top bar or the phone drawer. It opens where you left it. On a computer you can keep several folders and files open at once.
 
 - On the left, **Places** lists recent files, folders and the trash (see [Places](/guide/files-git#places)).
 - The folder tab shows the current folder and its contents (see [Browse a folder](/guide/files-git#browse-a-folder)). Press **+** to open another tab at the same place. Each folder tab keeps its own history, filter, selection and scroll position while the app is open.
@@ -937,10 +937,12 @@ New files git doesn't track yet are shown when they are small text files. Binary
 
 Click **System**, then **Terminal**, or go to [Terminal](/terminal): real shells on this computer. If none is open, one starts in your home folder.
 
-![The Terminal page: one shell, its tab named after its folder, and the output of git commands](images/files-git-terminal.webp)
+![The Terminal page: two shell tabs and the output of git commands in the selected tab](images/files-git-terminal.webp)
 
 - Each terminal is a tab, named after its folder and the program running in it. **New terminal** (+) opens another, also in your home folder.
-- Double-click a tab to rename it.
+- Switch tabs to return to a shell with its own working folder, command history, output and unfinished command. Scroll the tab strip when you have many open. **New terminal** stays in reach.
+- Double-click a tab to rename it, or focus the tab and press F2. Enter saves the name and Escape cancels.
+- With a tab focused, use the left and right arrows to switch tabs, Home or End to jump to the first or last, and Delete to close it.
 - ✕ closes a terminal. If a program is still running in it, the app asks first, since closing ends the shell and everything it runs.
 - Links in the output open in a new tab. A long link that a program broke over several rows, such as a sign-in link, opens whole from any of its rows, and copies whole when you select all of it.
 

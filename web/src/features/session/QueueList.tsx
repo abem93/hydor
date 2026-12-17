@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { closestCenter, DndContext, KeyboardSensor, MouseSensor, useSensor, useSensors, type DragEndEvent, type Modifier } from '@dnd-kit/core';
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Brain, ChevronRight, CornerDownLeft, FileText, FlaskConical, GripVertical, Paperclip, Pencil, Play, Reply, Send, Target, Trash2, X } from 'lucide-react';
+import { Bot, Brain, ChevronRight, Clock3, CornerDownLeft, FileText, FlaskConical, GripVertical, Paperclip, Pencil, Play, Reply, Send, Target, Trash2, User, X } from 'lucide-react';
+import { editPeerCopy, peerMessageOf } from '@shared/peer-message';
 import { childRepliesOf } from '@shared/children';
 import { goalMessageOf } from '@shared/goals';
 import { experimentNoticeOf } from '@shared/experiments';
@@ -69,7 +70,30 @@ function Chip({ sessionKey, m, a, sent, big, onRemove }: { sessionKey: string; m
   );
 }
 
-function QueueRow({ s, m, n, sent, onEdit }: { s: SessionSummary; m: QueuedMessage; n: number; sent?: SentPictures; onEdit: () => void }) {
+/** Keep the wire format out of the preview, including when the agent has already accepted the message. */
+function QueuedPeer({ peer }: { peer: NonNullable<ReturnType<typeof peerMessageOf>> }) {
+  const [expanded, setExpanded] = useState(false);
+  const { from, body } = peer;
+  const Icon = from.copy ? User : Bot;
+  return (
+    <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}
+      className="group/peer block w-full min-w-0 rounded-md text-left">
+      <span className="flex items-center gap-1.5 text-xs">
+        <Icon size={14} className="shrink-0 text-accent" />
+        <span className={cx('min-w-0 flex-1 text-fg-3 group-hover/peer:text-fg-2', !expanded && 'truncate')}>
+          {from.copy ? 'Your message from another session' : 'From another agent'}
+          {from.name && <span translate="no" className="font-medium text-fg-2 [overflow-wrap:anywhere]"> · {from.name}</span>}
+        </span>
+        <ChevronRight size={14} className={cx('shrink-0 text-fg-3 group-hover/peer:text-accent', expanded && 'rotate-90')} />
+      </span>
+      <span translate="no" className={cx('mt-1 text-[13.5px] leading-snug whitespace-pre-wrap text-fg [overflow-wrap:anywhere]', expanded ? 'block' : 'line-clamp-2')}>
+        {body}
+      </span>
+    </button>
+  );
+}
+
+function QueueRow({ s, m, n, multiple, sent, onEdit }: { s: SessionSummary; m: QueuedMessage; n: number; multiple: boolean; sent?: SentPictures; onEdit: () => void }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: m.id });
   const call = (path: string, then?: () => void) => post(`/api/sessions/${enc(s.key)}/queue/${enc(m.id)}${path}`).then(then, toastError);
   const replies = childRepliesOf(m.text);
@@ -81,28 +105,41 @@ function QueueRow({ s, m, n, sent, onEdit }: { s: SessionSummary; m: QueuedMessa
   const endNotice = memoryEndNoticeOf(m.text);
   // And the app's note on a message to another session that stopped.
   const delivery = deliveryNoteOf(m.text);
+  const peer = peerMessageOf(m.text);
   return (
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cx(
-        'group/q flex items-start gap-1.5 rounded-xl border py-2 pr-2 pl-1',
-        isDragging ? 'relative z-10 border-line-2 bg-elevated shadow-lg' : 'border-dashed border-line-2 bg-panel/60',
+        'rounded-xl border px-3 pt-1 pb-2.5',
+        isDragging ? 'relative z-10 border-line-2 bg-elevated shadow-lg' : 'border-line bg-panel',
       )}
     >
-      <button
-        ref={setActivatorNodeRef}
-        {...attributes}
-        {...listeners}
-        className="mt-px shrink-0 cursor-grab touch-none rounded p-0.5 text-fg-3 transition-colors hover:text-fg active:cursor-grabbing"
-        aria-label="Drag to change the order"
-        title="Drag to change the order"
-      >
-        <GripVertical size={14} />
-      </button>
-      <span className="tnum mt-0.5 w-3 shrink-0 text-[11px] text-fg-3">{n}</span>
-      <div className="min-w-0 flex-1">
-        {m.text && (
+      <div className="mb-1 flex items-center gap-1 text-xs text-fg-3">
+        {multiple ? (
+          <button type="button" ref={setActivatorNodeRef} {...attributes} {...listeners}
+            className="-ml-1 flex min-h-8 cursor-grab touch-none items-center gap-1 rounded px-1 hover:bg-bg-2 active:cursor-grabbing"
+            aria-label="Drag to change the order" title="Drag to change the order">
+            <GripVertical size={14} /><span className="tnum">{n}</span>
+          </button>
+        ) : <Clock3 size={13} className="mr-0.5 shrink-0" />}
+        <span className="min-w-0 flex-1">{s.queueHeld || multiple ? 'Queued' : 'Waiting for the agent to finish'}</span>
+        <button type="button" title="Send now, into the running turn" onClick={() => call('/send')}
+          className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-md px-1.5 font-medium text-accent hover:bg-accent-soft">
+          <CornerDownLeft size={13} /> Send now
+        </button>
+        {!goal && !notice && !endNotice && !delivery && !replies && (!peer || peer.from.copy) && (
+          <button type="button" title="Edit the text and attachments" onClick={onEdit} className="grid size-8 shrink-0 place-items-center rounded-md hover:bg-bg-2 hover:text-fg">
+            <Pencil size={14} />
+          </button>
+        )}
+        <button type="button" title="Remove" onClick={() => call('/delete', () => sent && dropSentPictures(s.key, sent.id))}
+          className="-mr-1.5 grid size-8 shrink-0 place-items-center rounded-md hover:bg-bg-2 hover:text-err">
+          <Trash2 size={14} />
+        </button>
+      </div>
+      <div className="min-w-0">
+        {peer ? <QueuedPeer peer={peer} /> : m.text && (
           <div className="line-clamp-2 text-[13.5px] leading-snug whitespace-pre-wrap text-fg-2">
             {goal ? (
               <span className="inline-flex items-center gap-1.5">
@@ -136,7 +173,7 @@ function QueueRow({ s, m, n, sent, onEdit }: { s: SessionSummary; m: QueuedMessa
             ) : replies ? (
               <ChildNewsLabel replies={replies} />
             ) : (
-              m.text
+              <span translate="no" className="[overflow-wrap:anywhere]">{m.text}</span>
             )}
           </div>
         )}
@@ -148,19 +185,6 @@ function QueueRow({ s, m, n, sent, onEdit }: { s: SessionSummary; m: QueuedMessa
           </div>
         )}
       </div>
-      <span className="flex shrink-0 items-center gap-0.5 opacity-70 transition-opacity group-hover/q:opacity-100">
-        <button title="Send now, into the running turn" onClick={() => call('/send')} className="rounded-md p-1 text-fg-3 hover:bg-bg-2 hover:text-fg">
-          <CornerDownLeft size={13} />
-        </button>
-        {!goal && !notice && !endNotice && (
-          <button title="Edit the text and attachments" onClick={onEdit} className="rounded-md p-1 text-fg-3 hover:bg-bg-2 hover:text-fg">
-            <Pencil size={13} />
-          </button>
-        )}
-        <button title="Remove" onClick={() => call('/delete', () => sent && dropSentPictures(s.key, sent.id))} className="rounded-md p-1 text-fg-3 hover:bg-bg-2 hover:text-err">
-          <Trash2 size={13} />
-        </button>
-      </span>
     </div>
   );
 }
@@ -168,12 +192,15 @@ function QueueRow({ s, m, n, sent, onEdit }: { s: SessionSummary; m: QueuedMessa
 /** A subagent's news already handed to the agent, in its line; it can be removed (`inside`: one of several, under their line). */
 function JoinedRow({ s, m, inside }: { s: SessionSummary; m: QueuedMessage; inside?: boolean }) {
   const replies = childRepliesOf(m.text);
+  const peer = peerMessageOf(m.text);
   return (
     <div className={cx('flex items-center gap-2 pr-2 pl-3', inside ? 'py-0.5' : 'py-1.5')}>
       <Reply size={13} className={cx('shrink-0 text-accent', inside && 'invisible')} />
       {/* On a phone the words go under the title, which is cut short rather than pushed away. */}
       <div className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-2">
-        <div className="min-w-0 truncate text-[13px] text-fg-2 sm:flex-1">{replies ? <ChildNewsLabel replies={replies} /> : <span translate="no">{m.text}</span>}</div>
+        <div className="min-w-0 text-[13px] text-fg-2 sm:flex-1">
+          {peer ? <QueuedPeer peer={peer} /> : replies ? <ChildNewsLabel replies={replies} /> : <span className="block truncate" translate="no">{m.text}</span>}
+        </div>
         {!inside && <div className="text-[11.5px] text-fg-3 sm:shrink-0">goes in at the next step</div>}
       </div>
       <button title="Remove" onClick={() => post(`/api/sessions/${enc(s.key)}/queue/${enc(m.id)}/delete`).catch(toastError)} className="shrink-0 rounded-md p-1 text-fg-3 opacity-70 hover:bg-bg-2 hover:text-err hover:opacity-100">
@@ -218,6 +245,7 @@ function Joining({ s, list }: { s: SessionSummary; list: QueuedMessage[] }) {
 
 /** A message sent to the queue from here, shown at once until the queue's copy takes its place (lib/outgoing.ts). */
 function SendingRow({ o, n }: { o: Outgoing; n: number }) {
+  const peer = peerMessageOf(o.text);
   return (
     <div className="flex items-start gap-1.5 rounded-xl border border-dashed border-line-2 bg-panel/60 py-2 pr-2 pl-1" title="Sending…">
       <span className="mt-px shrink-0 p-0.5 text-fg-3 opacity-40" aria-hidden>
@@ -225,7 +253,7 @@ function SendingRow({ o, n }: { o: Outgoing; n: number }) {
       </span>
       <span className="tnum mt-0.5 w-3 shrink-0 text-[11px] text-fg-3">{n}</span>
       <div className="min-w-0 flex-1">
-        {o.text && (
+        {peer ? <QueuedPeer peer={peer} /> : o.text && (
           <div translate="no" className="line-clamp-2 text-[13.5px] leading-snug whitespace-pre-wrap text-fg-2">
             {o.text}
           </div>
@@ -253,7 +281,8 @@ function SendingRow({ o, n }: { o: Outgoing; n: number }) {
 /** A waiting message opened for changes: its text, what stays attached, and new files. */
 function QueueEditor({ s, m, sent, onDone }: { s: SessionSummary; m: QueuedMessage; sent?: SentPictures; onDone: () => void }) {
   const { setNodeRef, transform, transition } = useSortable({ id: m.id, disabled: true });
-  const [text, setText] = useState(m.text);
+  const peer = peerMessageOf(m.text);
+  const [text, setText] = useState(peer?.body ?? m.text);
   const [keep, setKeep] = useState<string[]>(() => (m.att ?? []).map((a) => a.ref));
   const [added, setAdded] = useState<Attachment[]>([]);
   const [busy, setBusy] = useState(false);
@@ -272,7 +301,8 @@ function QueueEditor({ s, m, sent, onDone }: { s: SessionSummary; m: QueuedMessa
     if (!text.trim() && !kept.length && !added.length) return toast('A message needs some text or an attachment', 'error');
     setBusy(true);
     try {
-      await post(`/api/sessions/${enc(s.key)}/queue/${enc(m.id)}/edit`, { text, keep, ...attachmentPayload(added) });
+      const outgoing = peer ? editPeerCopy(m.text, text) : text;
+      await post(`/api/sessions/${enc(s.key)}/queue/${enc(m.id)}/edit`, { text: outgoing, keep, ...attachmentPayload(added) });
       // What it carries now comes from the server.
       if (sent) dropSentPictures(s.key, sent.id);
       onDone();
@@ -392,7 +422,7 @@ export function QueueList({ s }: { s: SessionSummary }) {
     });
   };
   return (
-    <div ref={touchDragArea} data-tip="queue" className="mb-2 space-y-1.5">
+    <div ref={touchDragArea} data-tip="queue" className="mb-2 max-h-[min(36dvh,320px)] space-y-1.5 overflow-y-auto overscroll-contain">
       {s.queueHeld && (
         <div className="flex items-center gap-2 rounded-xl border border-warn/40 bg-warn/10 px-3 py-1.5 text-[12.5px]">
           <span className="min-w-0 flex-1">The queue is paused (the agent was stopped, or the server restarted).</span>
@@ -402,13 +432,16 @@ export function QueueList({ s }: { s: SessionSummary }) {
         </div>
       )}
       {joined.length > 0 && <Joining s={s} list={joined} />}
+      {list.length > 1 && !s.queueHeld && (
+        <div className="flex items-center gap-1.5 px-1 text-xs text-fg-3"><Clock3 size={13} /> Waiting for the agent to finish</div>
+      )}
       <DndContext sensors={sensors} collisionDetection={closestCenter} modifiers={[vertical]} onDragEnd={onDragEnd}>
         <SortableContext items={list.map((m) => m.id)} strategy={verticalListSortingStrategy}>
           {list.map((m, i) =>
             editing === m.id ? (
               <QueueEditor key={m.id} s={s} m={m} sent={sent.get(m.id)} onDone={() => setEditing(null)} />
             ) : (
-              <QueueRow key={m.id} s={s} m={m} n={i + 1} sent={sent.get(m.id)} onEdit={() => setEditing(m.id)} />
+              <QueueRow key={m.id} s={s} m={m} n={i + 1} multiple={list.length > 1} sent={sent.get(m.id)} onEdit={() => setEditing(m.id)} />
             ),
           )}
         </SortableContext>

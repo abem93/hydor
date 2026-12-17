@@ -78,7 +78,7 @@ export default ({ sleep, main, around, button, last, session, withDb }) => {
   const fakeUsage = (p, usage, accounts = {}) =>
     p.routes.unshift({ test: /\/api\/usage(\?|$)/, handler: async (req) => (req.method === 'GET' ? { json: { ...usage, accounts } } : null) });
 
-  const cardOf = (n) => `js:document.querySelectorAll('main section')[${n}]`;
+  const cardOf = (n) => `js:document.querySelectorAll('.usage-limits section')[${n}]`;
   const dialog = last('[role="dialog"]');
   const noticeWith = (re) => `js:[...document.querySelectorAll('[role="status"]')].find((e) => ${re}.test(e.textContent))`;
 

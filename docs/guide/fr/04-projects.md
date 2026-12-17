@@ -61,7 +61,7 @@ Un dossier que vous ouvrez dans l’onglet **Fichiers** figure aussi dans l’ad
 
 ## Retrouver tous vos projets
 
-**Projets** dans la barre d’icônes (juste avant **Fichiers** ; sur un téléphone, dans la grille d’outils du tiroir de la barre latérale) ouvre la page Projets, ou allez sur [/projects](/projects). Elle liste chaque projet sous forme de carte, sur toute la largeur de la page, sans colonne à côté de la barre d’icônes. Le titre indique leur nombre.
+Ouvrez **Projets** dans la barre d’icônes ou accédez à [/projects](/projects). Sur téléphone, l’icône se trouve dans la grille d’outils du tiroir de la barre latérale. La page affiche chaque projet sous forme de carte sur toute la largeur, sans colonne à côté de la barre d’icônes. Le titre indique le nombre de projets.
 
 ![La page Projets : une carte par projet, avec ses sessions, ses fichiers, son travail récent et ce que ses dernières semaines ont coûté](images/projects-list.webp)
 

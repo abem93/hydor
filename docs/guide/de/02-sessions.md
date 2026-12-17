@@ -290,9 +290,9 @@ Das Feld leert sich, wenn die Sitzung startet: Während der Agent loslegt, läuf
 
 ## Der Arbeit in einer Sitzung folgen
 
-Sitzungen öffnen sich in der Ansicht **Fokus** mit der Unterhaltung. Am Computer wechselst du über die Tabs zwischen Sitzungen. Wenn du einen Tab schließt, bleibt die Sitzung erhalten und der Agent kann weiterarbeiten.
+Wähle in der Seitenleiste eine Sitzung aus, um die Unterhaltung zu öffnen. Auf dem Handy öffnest du zuerst **Menü**. Du kannst zwischen Sitzungen wechseln, während ein Agent arbeitet. Jede Unterhaltung behält ihren eigenen Entwurf.
 
-Die Zahl neben **Prüfung** zeigt, wie viele Sitzungen auf dich warten. Unter **Prüfung** sind die Sitzungen nach Projekt gruppiert. Filtere nach Programm, gib ein paar Wörter ein oder wähle einen Filter wie **Braucht dich**, **Arbeitet** oder **Angepinnt**. Wähle eine Sitzung aus, um die Zusammenfassung zu lesen. Mit **Sitzung öffnen** (↗) siehst du die Unterhaltung in der Ansicht **Fokus**.
+Um eine Sitzung zu finden, klappe ihr Projekt in der Seitenleiste auf oder wähle **Sitzungen filtern und gruppieren**. Anfragen aus mehreren Sitzungen beantwortest du unter **Team** oder **Posteingang**.
 
 ### Die Kopfzeile
 
@@ -570,7 +570,9 @@ Manche Arbeit läuft neben der Unterhaltung und wird zusammen mit den Subagenten
 
 Eine Sitzung kann einen **Plan** haben: die Schritte der Arbeit, jeweils mit einem Status (**Zu tun**, **Arbeitet**, **Fertig**, **Braucht dich** oder **Fehlgeschlagen**), einer Notiz, wo sie hilft, und den früheren Versionen des Plans. Er erscheint über der Unterhaltung, auf eine Zeile eingeklappt („Plan · 3 von 7 erledigt“, mit dem Schritt, an dem der Agent gerade arbeitet), und öffnet sich mit einem Klick auf seine Schritte. Öffne ihn über das Menü (⋯) der Sitzung → **Plan hinzufügen** oder **Plan anzeigen**.
 
-![Der geöffnete Plan über der Unterhaltung: fünf Schritte mit ihren Status, ein Feld zum Hinzufügen eines Schritts und die Schaltflächen für frühere Versionen und zum Leeren des Plans](images/sessions-plan.webp)
+Öffne **Plan**, um zu sehen, woran der Agent gerade arbeitet, welche Schritte deine Aufmerksamkeit brauchen und was als Nächstes ansteht. Unter **Abgeschlossen** siehst du alle Schritte in ihrer ursprünglichen Reihenfolge. Unter **Notizen** findest du die Notizen zum Plan, die neuesten zuerst. Beide Bereiche sind anfangs eingeklappt, damit Platz für die Unterhaltung bleibt.
+
+![Der geöffnete Plan mit dem hervorgehobenen aktuellen Schritt, den nächsten Schritten und der Anzahl der abgeschlossenen Schritte](images/sessions-plan.webp)
 
 Der Agent muss dafür nichts Neues tun. Die To-do-Liste von Claude Code und die Plan-Updates von Codex werden in den Plan übernommen, während der Agent sie schreibt, und jeder Agent kann ihn außerdem mit seinen eigenen Werkzeugen lesen und schreiben (`plan_get`, `plan_set`, `plan_step` und `plan_note`).
 
@@ -579,8 +581,8 @@ Die App speichert den Plan in ihrer eigenen Datenbank, außerhalb der Unterhaltu
 Du kannst ihn auch selbst ändern:
 
 - **Die Schritte bearbeiten**: Gib unter **Schritt hinzufügen** einen Schritt ein und drücke die Eingabetaste.
-  - Klicke auf den Text eines Schritts, um ihn umzuformulieren, auf seine runde Markierung, um einen anderen Status zu wählen, verschiebe ihn mit den Pfeilen, füge ihm mit **+** eine Notiz hinzu oder entferne ihn mit **×**.
-  - Die Pfeile, **+** und **×** erscheinen, wenn du auf einen Schritt zeigst (auf dem Smartphone immer).
+  - Klicke auf den Text eines Schritts, um ihn zu ändern, oder auf die runde Markierung, um einen anderen Status zu wählen.
+  - Öffne neben dem Schritt **Weitere Aktionen** (⋯), um eine Notiz hinzuzufügen oder zu bearbeiten, den Schritt zu verschieben oder ihn zu entfernen. Wenn du einen Schritt verschiebst, siehst du den ganzen Plan und damit auch die neue Position des Schritts.
 - **Frühere Versionen**: Die Uhr-Schaltfläche listet auf, was sich geändert hat, wer es geändert hat und wann; mit **Dorthin zurückgehen** stellst du eine Version wieder her (als neue Version). Jede Änderung von dir oder vom Agenten erzeugt eine, und die letzten 60 werden behalten. Die Papierkorb-Schaltfläche leert den Plan.
 - **Den Agenten erreichen**: Was du änderst, erreicht den Agenten mit deiner nächsten Nachricht, als kurze Notiz, die sagt, was sich geändert hat und was der Plan jetzt enthält; bis dahin steht im Plan „Deine Änderungen erreichen den Agenten mit deiner nächsten Nachricht“.
   - Schreibt der Agent seine To-do-Liste aus der Zeit vor deiner Änderung, bleiben deine Änderungen bestehen, und `plan_set` zeigt ihm zuerst deine Version, statt sie zu überschreiben.
@@ -768,7 +770,9 @@ Eine Nachricht, die während der Arbeit des Agenten hineinging, zeigt darunter �
 
 Nachrichten in der Warteschlange warten über dem Nachrichtenfeld, in der Reihenfolge ihres Versands nummeriert; eine, die du einreihst, erscheint dort in dem Moment, in dem du sie sendest. Jedes Mal, wenn ein Durchlauf endet, geht von selbst eine hinaus.
 
-![Zwei Nachrichten in der Warteschlange über dem Nachrichtenfeld, jeweils mit ihrer Nummer, einem Griff zum Ziehen und den Schaltflächen Jetzt senden, Bearbeiten und Entfernen](images/sessions-queue.webp)
+Bei einer Nachricht aus einer anderen Sitzung siehst du den Absender und eine Vorschau. Wähle die Vorschau aus, um die ganze Nachricht zu lesen. Du kannst eine Nachricht von einem anderen Agenten senden oder aus der Warteschlange entfernen. Bearbeiten kannst du nur deine eigenen Nachrichten.
+
+![Eine Folgenachricht in der Warteschlange und eine Nachricht aus einer anderen Sitzung über dem Nachrichtenfeld](images/sessions-queue.webp)
 
 - Ziehe eine Nachricht an ihrem Griff, um die Reihenfolge zu ändern.
 - **Jetzt senden** (der Pfeil): sendet sie sofort in den laufenden Durchlauf.
@@ -1343,6 +1347,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 
 ## Einen Agenten fragen
 
+- „Was steht in diesem Plan noch aus und bei welchen Schritten ist meine Mithilfe gefragt?“
 - „Wie finde ich Sitzungen, die auf mich warten, und wie komme ich zurück zur Unterhaltung?“
 - „Starte eine Claude-Code-Sitzung in ~/code/blog in einem neuen Worktree, die einen RSS-Feed hinzufügt, mit einem Ausgabenlimit von 5 $."
 - „Frag mich, wenn diese Sitzung 2 $ ausgegeben hat, und noch einmal bei 4 $."

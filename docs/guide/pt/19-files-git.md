@@ -1,6 +1,6 @@
 # Arquivos, Git, Terminal e Prévia
 
-**Arquivos**, **Git** e **Sistema** na barra de ícones são a sua porta de entrada para este computador: navegue, encontre, abra e edite os arquivos dele, adicione-os a projetos e a novas sessões, pesquise dentro deles, execute notebooks Jupyter, faça commit e push com o Git, abra pull requests e revise o que um branch altera.
+Com **Arquivos** na barra superior e **Git** e **Sistema** na barra de ícones, você pode explorar, encontrar, abrir e editar os arquivos deste computador, adicioná-los a projetos e a novas sessões e pesquisar no conteúdo deles. Também pode executar notebooks Jupyter, fazer commit e push com o Git, abrir pull requests e revisar as alterações de um branch.
 
 Terminais, prévias dos apps web que estão rodando aqui, capturas de tela de antes e depois das alterações de um agente em um deles e uma visão ao vivo de como o computador está (Monitor) também ficam aqui, para que você possa conferir e concluir o trabalho de um agente sem sair do app.
 
@@ -17,7 +17,7 @@ Clique em **Sistema** na barra de ícones ou vá para [Sistema](/system). Uma fi
 
 No celular, o título mostra a parte em que você está (**Sistema / Monitor**): toque nele para ver todas as partes do Sistema, quatro por linha, e toque em uma para ir até ela. Os botões de cada aba (como o de atualizar da Prévia) ficam à direita do título.
 
-**Arquivos** e **Git** não ficam em Sistema: cada um tem um ícone próprio na barra de ícones (no celular, entre as ferramentas da gaveta). Clique nele ou vá para [Arquivos](/files) (veja [Abrir a página Arquivos](#open-the-files-page)) ou [Git](/git) (veja [Ver seus repositórios na página Git](#see-your-repositories-on-the-git-page)). Experimentos também tem um ícone próprio (veja [Experimentos](/guide/experiments)).
+Abra **Arquivos** pela barra superior ou **Git** pela barra de ícones. No celular, ambos ficam na gaveta. Você também pode acessar [Arquivos](/files) (veja [Abrir a página Arquivos](#open-the-files-page)) ou [Git](/git) (veja [Ver seus repositórios na página Git](#see-your-repositories-on-the-git-page)). Experimentos também tem um ícone próprio (veja [Experimentos](/guide/experiments)).
 
 ## A visão geral
 
@@ -32,7 +32,7 @@ Abaixo, um cartão para cada ferramenta; o título dele, ou **Abrir**, abre a ab
 
 ## Abrir a página Arquivos
 
-Abra [Arquivos](/files) pela barra de ícones ou pela barra superior. No computador, você pode manter várias pastas e arquivos abertos ao mesmo tempo.
+Abra [Arquivos](/files) pela barra superior ou pela gaveta do celular. A página abre onde você parou. No computador, você pode manter várias pastas e arquivos abertos ao mesmo tempo.
 
 - À esquerda, **Locais** reúne os arquivos recentes, as pastas e a lixeira (veja [Locais](/guide/files-git#places)).
 - A pasta atual e seu conteúdo (veja [Navegar por uma pasta](/guide/files-git#browse-a-folder)). Clique em **+** para abrir outra aba no mesmo lugar. Enquanto o app estiver aberto, cada aba de pasta mantém o histórico, o filtro, a seleção e a posição de rolagem.
@@ -937,10 +937,12 @@ Os arquivos novos que o git ainda não rastreia aparecem quando são arquivos de
 
 Clique em **Sistema** e depois em **Terminal**, ou vá para [Terminal](/terminal): shells reais neste computador. Se nenhum estiver aberto, um é iniciado na sua pasta pessoal.
 
-![A página Terminal: um shell, com a aba nomeada segundo a pasta, e a saída de comandos git](images/files-git-terminal.webp)
+![A página Terminal com duas abas de shell e a saída de comandos do Git na aba selecionada](images/files-git-terminal.webp)
 
 - Cada terminal é uma aba, nomeada segundo a pasta e o programa que está rodando nela. **Novo terminal** (+) abre outro, também na sua pasta pessoal.
-- Clique duas vezes em uma aba para renomeá-la.
+- Ao voltar para uma aba, você encontra a pasta de trabalho do shell, o histórico de comandos, a saída e o comando que deixou pela metade. Se houver muitas abas abertas, role a barra de abas. **Novo terminal** fica sempre à vista.
+- Para renomear uma aba, clique duas vezes nela ou coloque o foco na aba e pressione F2. Pressione Enter para salvar o nome ou Escape para cancelar.
+- Com o foco em uma aba, use as setas para a esquerda e para a direita para trocar de aba. Pressione Home para ir à primeira aba, End para ir à última ou Delete para fechar a aba atual.
 - ✕ fecha um terminal. Se algum programa ainda estiver rodando nele, o app pergunta antes, porque fechar encerra o shell e tudo o que ele executa.
 - Os links na saída abrem em uma nova aba. Um link longo que um programa quebrou em várias linhas, como um link de login, abre inteiro a partir de qualquer uma das linhas e é copiado inteiro quando você seleciona tudo.
 

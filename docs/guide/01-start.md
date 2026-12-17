@@ -50,11 +50,11 @@ From the top:
   - From any other page it shows the sidebar and takes you back to the session you had open last in this window, or to the start page when there was none.
   - While the sidebar is hidden, a small dot on this tile says something happened on another machine (see [Switch between machines](/guide/devices#switch-between-machines)).
 
-Then the sections of the app (the desktop app has eight; the web app and a phone have seven, with no **Browser**):
+The desktop rail has seven sections. **Browser** appears only in the desktop app. On a phone the drawer includes **Files** and **Search** too.
 
 - **Browser**: a browser of your own, only in the desktop app, with tabs, private tabs, a smart address bar, page translation, reader view, bookmarks, history, an ad blocker and Chrome extensions, from which you can hand a page to an agent. See [Your own browser](/guide/web#your-own-browser).
 - **Projects**: every project as a card, with what it holds and when it was last at work; a click on a card opens the project's details. See [Find all your projects](/guide/projects#find-all-your-projects).
-- **Files**: the files on this computer, to browse, open and edit. See [Open the Files page](/guide/files-git#open-the-files-page).
+- On a computer, **Files** is in the top bar. On a phone, find it beside **Projects** in the drawer. See [Open the Files page](/guide/files-git#open-the-files-page).
 - **Agents**: your agents, each with what it does, where and when it works, what it thinks with and whom it asks, and the ones that come with the app. See [Agents](/guide/agents).
 - **Apps**: tasks you run again and again: fill in a form, and an agent does the job. See [Apps](/guide/apps).
 - **Git**: your repositories, their changes, branches and history, with a short tour the first time you open it. See [See your repositories on the Git page](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -67,11 +67,11 @@ Right under them, always in this place:
 
 Then, after some space, the tools:
 
-- **Usage**: how much of each plan's limits you have used and when they reset, with **Activity** and **Arena** tabs. See [Usage, limits and costs](/guide/usage).
+- **Usage**: estimated costs at API prices, how much of each plan you have used and when it resets, with **Activity** and **Arena** tabs. See [Usage, limits and costs](/guide/usage).
   - A thin bar under its icon shows how much is left across your paid subscriptions, or your free ones when you have no paid ones, red when nothing is left.
 - **System**: this computer, with a tab for each of its tools. See [Files, Git, Terminal and Preview](/guide/files-git).
   - **Overview**: how it is doing, and what its tools hold now.
-  - **Terminal**: shells that keep running when you leave the page.
+  - **Terminal**: a tab for each shell. Shells keep running when you leave the page.
   - **Preview**: a web app's development server running here; only on this machine's own pages.
   - **Monitor**: processors, graphics cards, memory, disks and the busiest programs, live.
 - **Settings**: everything the app can be set to. A dot on it means a newer version is out. See [Every setting](/guide/settings).
@@ -79,11 +79,11 @@ Then, after some space, the tools:
 
 ### Change the order of the rail
 
-The sections come in the order Browser, Projects, Files, Agents, Apps, Git, Experiments, Jobs, then Inbox, and the tools below them in the order Usage, System, Settings, Help: that is their usual order. To change it:
+The sections come in the order Browser, Projects, Agents, Apps, Git, Experiments, Jobs, then Inbox, and the tools below them in the order Usage, System, Settings, Help: that is their usual order. To change it:
 
 - Drag a tile to another place among its own group (the sections, or the tools at the bottom). Inbox stays right under the sections.
 - Once you have moved them, right-click a tile and choose **Back to the usual order** to put them all back.
-- A tile that a newer version brings takes its usual place in the order you set (Files right before Agents, say), not the end of the list.
+- A tile that a newer version brings takes its usual place in the order you set (Jobs right after Experiments, for example), not the end of the list.
 - The tiles keep the order you set on every device, whichever machine you look at.
 
 In a window too short for every tile, the rail scrolls.

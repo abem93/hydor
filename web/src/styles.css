@@ -786,16 +786,16 @@ html:not([data-motion=off]) .copy-swap.done > .copy-to path {
   transition: stroke-dashoffset 240ms var(--ease-app) 60ms;
 }
 
-/* A session's dot changes with its status: it turns green with one ring spreading when work finishes, and pulses
-   twice amber when it needs you, then holds still. Put on for a moment by the change (StatusDot), never on first sight. */
+/* Animate the dot's own outline. A positioned pseudo-element can instead size itself to the whole
+   session pane when a dot sits in a static container. Only status changes trigger the animation. */
 @keyframes dot-ripple {
   0% {
-    transform: scale(0.7);
-    opacity: 0.8;
+    outline-offset: 1px;
+    outline-color: var(--ok);
   }
   100% {
-    transform: scale(2.8);
-    opacity: 0;
+    outline-offset: 5px;
+    outline-color: transparent;
   }
 }
 @keyframes dot-pulse {
@@ -812,13 +812,8 @@ html:not([data-motion=off]) .copy-swap.done > .copy-to path {
 html:not([data-motion=off]) .status-dot {
   transition: background-color 200ms var(--ease-app);
 }
-html:not([data-motion=off]) .status-ready::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  border: 2px solid var(--ok);
-  opacity: 0;
+html:not([data-motion=off]) .status-dot.status-ready {
+  outline: 1px solid transparent;
   animation: dot-ripple 720ms var(--ease-app) 1 both;
 }
 html:not([data-motion=off]) .status-needs {

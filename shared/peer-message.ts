@@ -36,6 +36,16 @@ export function peerCopyText(o: { from: string; title: string; text: string; id?
   ].join('\n');
 }
 
+/** Edit only the person's words in a queued copy. Keep its address, tracking id and delivery instructions intact. */
+export function editPeerCopy(original: string, text: string): string {
+  const copy = peerMessageOf(original);
+  if (!copy?.from.copy) return original;
+  const start = original.indexOf('>', original.indexOf(`<${COPY_TAG}`)) + 1;
+  const end = original.indexOf(`</${COPY_TAG}>`, start);
+  const body = text.trim().replaceAll(`</${COPY_TAG}>`, `<\\/${COPY_TAG}>`);
+  return original.slice(0, start) + '\n' + body + '\n' + original.slice(end);
+}
+
 /** The head an agent's inbox puts before a message that went into its conversation ("From the user · inbox 1a2b3c"). */
 const INBOX_HEAD = '(?:From the user · inbox [0-9a-f]{6}\\n\\n)?';
 

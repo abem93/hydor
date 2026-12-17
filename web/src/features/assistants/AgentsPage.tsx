@@ -343,17 +343,16 @@ function AgentDetail({ id, onEdit, wide }: { id: string; onEdit: (a: Partial<Ass
 
 // ---- the page --------------------------------------------------------------------------------------------------
 
-/** Where the page is, on a computer: all the agents, a part of them, one of the ready-made ones' pages (an address of its own) or Schedules. */
-type Place = 'all' | 'mine' | 'builtin' | 'needs' | 'scheduled' | 'everywhere' | 'schedules' | `project:${string}`;
+/** Where the agents index is, on a computer. Schedules has a page of its own. */
+type Place = 'all' | 'mine' | 'builtin' | 'needs' | 'scheduled' | 'everywhere' | `project:${string}`;
 
-/** The address that keeps a place (so a link opens it): /agents, /agents?place=mine, /agents/schedules. */
+/** The address that keeps a place (so a link opens it): /agents, /agents?place=mine. */
 function addressOf(p: Place): string {
   if (p === 'all') return '/agents';
-  if (p === 'schedules') return '/agents/schedules';
   return `/agents?place=${encodeURIComponent(p)}`;
 }
 
-const PLACE_TITLES: Record<string, string> = { all: 'All agents', mine: 'Your agents', builtin: 'Built in', needs: 'Needs you', scheduled: 'On a schedule', everywhere: 'Everywhere', schedules: 'Schedules' };
+const PLACE_TITLES: Record<string, string> = { all: 'All agents', mine: 'Your agents', builtin: 'Built in', needs: 'Needs you', scheduled: 'On a schedule', everywhere: 'Everywhere' };
 
 /** New agent, with Import and Install under it: the page's actions, in the row of the logo on a computer. */
 function NewAgentMenu({ onImport, onInstall }: { onImport: () => void; onInstall: () => void }) {
@@ -382,6 +381,10 @@ function NewAgentMenu({ onImport, onInstall }: { onImport: () => void; onInstall
 
 export function AgentsPage() {
   const [path] = useLocation();
+  return path === '/agents/schedules' ? <SchedulesView /> : <AgentRoster path={path} />;
+}
+
+function AgentRoster({ path }: { path: string }) {
   const search = useSearch();
   const st = useAssistantsState();
   const spaces = useSpaces();
@@ -392,9 +395,7 @@ export function AgentsPage() {
   const [find, setFind] = useState('');
   const [importing, setImporting] = useState(false);
   const [installing, setInstalling] = useState(false);
-  // Schedules (/agents/schedules): everything that runs by itself, on a week; agents' own ids always end in -xxxx.
-  const schedules = path === '/agents/schedules';
-  const id = !schedules && path.startsWith('/agents/') ? decodeURIComponent(path.slice('/agents/'.length)) : null;
+  const id = path.startsWith('/agents/') ? decodeURIComponent(path.slice('/agents/'.length)) : null;
   const q = new URLSearchParams(search);
   const making = q.get('new') === '1';
   // The search box's Install an agent from a file.
@@ -416,8 +417,8 @@ export function AgentsPage() {
   const everywhere = mine.filter((a) => !a.projects?.length).length;
   // The place, on a computer: from the address (a place that is gone, as a project, shows All agents). Narrower, the chips pick the filter.
   const asked = q.get('place');
-  const place: Place = schedules ? 'schedules' : !wide || id ? 'all' : asked === 'mine' || asked === 'builtin' || asked === 'needs' || asked === 'scheduled' || asked === 'everywhere' ? asked : asked?.startsWith('project:') && projects.some((s) => `project:${s.id}` === asked) ? (asked as Place) : 'all';
-  const by = wide ? (place === 'all' || place === 'mine' || place === 'schedules' ? 'all' : place.startsWith('project:') ? place.slice(8) : place) : filter;
+  const place: Place = !wide || id ? 'all' : asked === 'mine' || asked === 'builtin' || asked === 'needs' || asked === 'scheduled' || asked === 'everywhere' ? asked : asked?.startsWith('project:') && projects.some((s) => `project:${s.id}` === asked) ? (asked as Place) : 'all';
+  const by = wide ? (place === 'all' || place === 'mine' ? 'all' : place.startsWith('project:') ? place.slice(8) : place) : filter;
   const words = (wide ? find : '').trim().toLowerCase();
   const found = (a: Assistant) => !words || `${a.name} ${a.description || a.instructions.slice(0, 160)}`.toLowerCase().includes(words);
   const shown = mine.filter((a) =>
@@ -477,7 +478,7 @@ export function AgentsPage() {
             </>
           )}
           <div className="mx-2.5 my-3 border-t border-line" />
-          <PlaceRow on={schedules} icon={icon(CalendarDays)} label="Schedules" onClick={() => go(addressOf('schedules'))} />
+          <PlaceRow on={false} icon={icon(CalendarDays)} label="Schedules" onClick={() => go('/agents/schedules')} />
         </nav>
       </ColumnScroll>
     </SideColumn>
@@ -485,7 +486,7 @@ export function AgentsPage() {
   const header = !wide && (
     <PageHeader
       title="Agents"
-      sub={schedules ? 'Everything that runs by itself: what ran, how it went, and what runs next' : 'Each agent: what it does, where and when it works, what it thinks with, and whom it asks'}
+      sub="Each agent: what it does, where and when it works, what it thinks with, and whom it asks"
       back={id ? { label: 'All agents', onClick: () => go('/agents') } : undefined}
       actions={
         <>
@@ -503,7 +504,7 @@ export function AgentsPage() {
     >
       {!id && (
         <Tabs
-          value={schedules ? 'schedules' : 'agents'}
+          value="agents"
           onChange={(t) => go(t === 'schedules' ? '/agents/schedules' : '/agents')}
           options={[
             { value: 'agents', label: 'Your agents' },
@@ -522,24 +523,22 @@ export function AgentsPage() {
         {project?.name ?? PLACE_TITLES[place]}
       </h2>
       <span className="flex-1 max-lg:hidden" />
-      {place !== 'schedules' && (
-        <label className="flex h-8.5 min-w-[180px] flex-1 items-center gap-2 rounded-xl border border-line bg-bg-1 px-2.5 focus-within:border-accent/60 lg:max-w-[280px]">
-          <Search size={14} className="shrink-0 text-fg-3" />
-          <input
-            value={find}
-            onChange={(e) => setFind(e.target.value)}
-            onKeyDown={(e) => e.key === 'Escape' && setFind('')}
-            placeholder="Find an agent"
-            enterKeyHint="go"
-            className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-fg-3"
-          />
-          {find && (
-            <button type="button" onClick={() => setFind('')} className="text-fg-3 hover:text-fg" aria-label="Clear">
-              <X size={13} />
-            </button>
-          )}
-        </label>
-      )}
+      <label className="flex h-8.5 min-w-[180px] flex-1 items-center gap-2 rounded-xl border border-line bg-bg-1 px-2.5 focus-within:border-accent/60 lg:max-w-[280px]">
+        <Search size={14} className="shrink-0 text-fg-3" />
+        <input
+          value={find}
+          onChange={(e) => setFind(e.target.value)}
+          onKeyDown={(e) => e.key === 'Escape' && setFind('')}
+          placeholder="Find an agent"
+          enterKeyHint="go"
+          className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-fg-3"
+        />
+        {find && (
+          <button type="button" onClick={() => setFind('')} className="text-fg-3 hover:text-fg" aria-label="Clear">
+            <X size={13} />
+          </button>
+        )}
+      </label>
     </div>
   );
   return (
@@ -551,9 +550,7 @@ export function AgentsPage() {
           <div className={cx('mx-auto max-w-[1120px] px-3 sm:px-6', wide ? (id ? 'py-6' : 'pt-3 pb-10') : 'py-5 sm:py-6')}>
             {toolbar}
             <div className={cx('space-y-6', wide && !id && 'pt-3')}>
-              {schedules ? (
-                <SchedulesView />
-              ) : id ? (
+              {id ? (
                 <AgentDetail id={id} onEdit={setEdit} wide={wide} />
               ) : !st ? (
                 <div className="flex justify-center py-10 text-fg-3">

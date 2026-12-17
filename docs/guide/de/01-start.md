@@ -50,11 +50,11 @@ Von oben nach unten:
   - Von jeder anderen Seite zeigt es die Seitenleiste und bringt dich zur Sitzung zurück, die du in diesem Fenster zuletzt geöffnet hattest, oder zur Startseite, falls es keine gab.
   - Solange die Seitenleiste ausgeblendet ist, zeigt ein kleiner Punkt auf dieser Kachel, dass auf einem anderen Computer etwas passiert ist (siehe [Zwischen Computern wechseln](/guide/devices#switch-between-machines)).
 
-Dann die Bereiche der App (die Desktop-App hat acht, die Web-App und ein Handy haben sieben, ohne **Browser**):
+Die Leiste der Desktop-App hat sieben Bereiche. **Browser** gibt es nur in der Desktop-App. Auf dem Handy findest du in der Schublade auch **Dateien** und **Suchen**.
 
 - **Browser**: ein eigener Browser, nur in der Desktop-App, mit Tabs, privaten Tabs, einer intelligenten Adressleiste, Seitenübersetzung, Leseansicht, Lesezeichen, Verlauf, Werbeblocker und Chrome-Erweiterungen, von dem aus du eine Seite an einen Agenten übergeben kannst. Siehe [Dein eigener Browser](/guide/web#your-own-browser).
 - **Projekte**: jedes Projekt als Karte, mit dem, was es enthält, und wann zuletzt daran gearbeitet wurde. Ein Klick auf eine Karte öffnet die Details des Projekts. Siehe [Alle deine Projekte finden](/guide/projects#find-all-your-projects).
-- **Dateien**: die Dateien auf diesem Computer, zum Durchsuchen, Öffnen und Bearbeiten. Siehe [Die Dateien-Seite öffnen](/guide/files-git#open-the-files-page).
+- Am Computer findest du **Dateien** in der oberen Menüleiste, auf dem Handy in der Schublade neben **Projekte**. Siehe [Die Seite „Dateien“ öffnen](/guide/files-git#open-the-files-page).
 - **Agenten**: deine Agenten, jeweils mit dem, was sie tun, wo und wann sie arbeiten, womit sie denken und wen sie fragen, dazu die Agenten, die mit der App mitkommen. Siehe [Agenten](/guide/agents).
 - **Apps**: Aufgaben, die du immer wieder ausführst: Du füllst ein Formular aus, und ein Agent erledigt die Arbeit. Siehe [Apps](/guide/apps).
 - **Git**: deine Repositorys, ihre Änderungen, Branches und ihr Verlauf, mit einer kurzen Tour beim ersten Öffnen. Siehe [Deine Repositorys auf der Git-Seite sehen](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -67,11 +67,11 @@ Direkt darunter, immer an dieser Stelle:
 
 Dann, nach etwas Abstand, die Werkzeuge:
 
-- **Nutzung**: wie viel der Limits jedes Tarifs du verbraucht hast und wann sie zurückgesetzt werden, mit den Tabs **Aktivität** und **Arena**. Siehe [Nutzung, Limits und Kosten](/guide/usage).
+- **Nutzung** zeigt dir die geschätzten Kosten zu API-Preisen, wie viel du von jedem Tarif verbraucht hast und wann die Limits zurückgesetzt werden. Hier findest du auch die Tabs **Aktivität** und **Arena**. Siehe [Nutzung, Grenzen und Kosten](/guide/usage).
   - Ein dünner Balken unter dem Symbol zeigt, wie viel von deinen bezahlten Abos übrig ist, oder von den kostenlosen, wenn du keine bezahlten hast. Er ist rot, wenn nichts mehr übrig ist.
 - **System**: dieser Computer, mit einem Tab für jedes seiner Werkzeuge. Siehe [Dateien, Git, Terminal und Vorschau](/guide/files-git).
   - **Übersicht**: wie es ihm geht und was seine Werkzeuge gerade enthalten.
-  - **Terminal**: Shells, die weiterlaufen, wenn du die Seite verlässt.
+  - **Terminal** öffnet für jede Shell einen eigenen Tab. Die Shells laufen weiter, wenn du die Seite verlässt.
   - **Vorschau**: der Entwicklungsserver einer Web-App, der hier läuft; nur auf den eigenen Seiten dieses Computers.
   - **Überwachen**: Prozessoren, Grafikkarten, Arbeitsspeicher, Datenträger und die aktivsten Programme, live.
 - **Einstellungen**: alles, was sich in der App einstellen lässt. Ein Punkt darauf bedeutet, dass eine neuere Version verfügbar ist. Siehe [Alle Einstellungen](/guide/settings).
@@ -79,11 +79,11 @@ Dann, nach etwas Abstand, die Werkzeuge:
 
 ### Die Reihenfolge der Leiste ändern
 
-Die Bereiche stehen in der Reihenfolge Browser, Projekte, Dateien, Agenten, Apps, Git, Experimente, Jobs, dann Posteingang, und die Werkzeuge darunter in der Reihenfolge Nutzung, System, Einstellungen, Hilfe: Das ist die gewohnte Reihenfolge. So änderst du sie:
+Die übliche Reihenfolge der Bereiche ist Browser, Projekte, Agenten, Apps, Git, Experimente, Jobs, dann Posteingang. Darunter folgen die Werkzeuge Nutzung, System, Einstellungen und Hilfe. Du kannst die Reihenfolge ändern.
 
 - Ziehe eine Kachel an eine andere Stelle innerhalb ihrer Gruppe (die Bereiche oder die Werkzeuge unten). Der Posteingang bleibt direkt unter den Bereichen.
 - Wenn du sie verschoben hast, klicke mit der rechten Maustaste auf eine Kachel und wähle **Zurück zur gewohnten Reihenfolge**, um alle zurückzusetzen.
-- Eine Kachel, die eine neuere Version mitbringt, nimmt ihren gewohnten Platz in der von dir festgelegten Reihenfolge ein (Dateien etwa direkt vor Agenten), nicht das Ende der Liste.
+- Neue Kacheln werden an ihrer üblichen Stelle in deine Reihenfolge eingefügt, etwa Jobs direkt nach „Experimente“. Sie landen also nicht einfach am Ende der Liste.
 - Die Kacheln behalten die von dir festgelegte Reihenfolge auf jedem Gerät, egal auf welchen Computer du schaust.
 
 In einem Fenster, das für alle Kacheln zu niedrig ist, lässt sich die Leiste scrollen.

@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { create } from 'zustand';
-import { ChevronDown, Plus, Sparkles, SquareTerminal, X } from 'lucide-react';
+import { ChevronDown, Plus, Sparkles, Terminal, X } from 'lucide-react';
 import { api, del, post } from '../../lib/api';
 import { basename, tildify } from '../../lib/format';
+import { LOCALE } from '../../i18n/locale';
+import { tr, trWith } from '../../i18n/runtime';
 import { go } from '../../lib/nav';
 import { toastError, useApp, useUI } from '../../lib/store';
 import { SystemHeader } from '../system/SystemHeader';
@@ -11,6 +13,10 @@ import { Suggester, type SuggestView } from './suggest';
 import { brokenLinkProvider, screenOf, selectedLink } from './links';
 import { TermSuggest } from './TermSuggest';
 import { machineBase, machineKey } from '../../lib/machine';
+import { selectedTerminal, tabDestination } from './tabs';
+import './terminal.css';
+
+const desktop = () => window.matchMedia('(min-width: 768px)').matches;
 
 export interface TerminalInfo {
   id: string;
@@ -31,19 +37,27 @@ useTerms.subscribe((s) => {
   if (s.active) localStorage.setItem(machineKey('wa.term.active'), s.active);
 });
 
+// A poll started before a new shell arrived must not remove it and detach its view.
+let revision = 0;
 export async function loadTerms() {
+  const request = ++revision;
   try {
-    const r = await api<{ terminals: TerminalInfo[] }>('/api/terminals');
-    const s = useTerms.getState();
-    const active = r.terminals.some((t) => t.id === s.active) ? s.active : (r.terminals[r.terminals.length - 1]?.id ?? null);
-    useTerms.setState({ list: r.terminals, active, loaded: true });
+    const { terminals } = await api<{ terminals: TerminalInfo[] }>('/api/terminals');
+    if (request !== revision) return;
+    useTerms.setState((s) => ({ list: terminals, active: selectedTerminal(s.list, terminals, s.active), loaded: true }));
+    return terminals;
   } catch {}
+}
+
+function addTerminal(t: TerminalInfo) {
+  revision++;
+  useTerms.setState((s) => ({ list: [...s.list.filter((x) => x.id !== t.id), t], active: t.id, loaded: true }));
 }
 
 /** A new shell in `cwd`; without one, in the home folder (the server's default folder), whatever folder the Files page shows. */
 export async function newTerminal(cwd?: string) {
   const t = await post<TerminalInfo>('/api/terminals', { cwd });
-  useTerms.setState((s) => ({ list: [...s.list.filter((x) => x.id !== t.id), t], active: t.id }));
+  addTerminal(t);
   return t;
 }
 
@@ -53,8 +67,8 @@ export async function newTerminal(cwd?: string) {
  * this tall until it is dragged or hidden.
  */
 export function showTerminal(t: TerminalInfo) {
-  useTerms.setState((s) => ({ list: [...s.list.filter((x) => x.id !== t.id), t], active: t.id }));
-  if (window.matchMedia('(min-width: 768px)').matches) useUI.getState().set({ panelOpen: true, panelGrown: Math.min(560, window.innerHeight - 200) });
+  addTerminal(t);
+  if (desktop()) useUI.getState().set({ panelOpen: true, panelGrown: Math.min(560, window.innerHeight - 200) });
   else go('/terminal');
 }
 
@@ -62,7 +76,7 @@ export function showTerminal(t: TerminalInfo) {
 export async function openTerminalAt(cwd: string) {
   try {
     await newTerminal(cwd);
-    if (window.matchMedia('(min-width: 768px)').matches) useUI.getState().set({ panelOpen: true });
+    if (desktop()) useUI.getState().set({ panelOpen: true });
     else go('/terminal');
   } catch (e) {
     toastError(e);
@@ -152,15 +166,27 @@ function applyMods(d: string, m: Mods): string {
   return s;
 }
 
-function TerminalView({ id, onReady }: { id: string; onReady?: (api: TermApi) => void }) {
+function TerminalView({ id, active, activeApi, extraKeys }: { id: string; active: boolean; activeApi: RefObject<TermApi | null>; extraKeys: boolean }) {
+  // Attach only on first selection. Keeping xterm and its socket together preserves the
+  // scroll position, draft, suggestions and output that arrives while another tab is open.
+  const [control, setControl] = useState<TermApi | null>(null);
+  const started = active || !!control;
+  useLayoutEffect(() => {
+    if (!active) return;
+    activeApi.current = control;
+    // Arrow navigation and inline renaming keep focus in the tab strip.
+    if (desktop() && !document.activeElement?.closest('.term-tabs')) control?.focus();
+    return () => { activeApi.current = null; };
+  }, [active, control, activeApi]);
   const box = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const mods = useRef<Mods>({ ctrl: false, alt: false });
   const sug = useRef<Suggester | null>(null);
   const [state, setState] = useState<'connecting' | 'open' | 'closed'>('connecting');
   const [view, setView] = useState<SuggestView>({ ghost: null, menu: null });
-  const [fontSize] = useState(() => (window.matchMedia('(min-width: 768px)').matches ? 13 : 12));
+  const [fontSize] = useState(() => (desktop() ? 13 : 12));
   useEffect(() => {
+    if (!started) return;
     let disposed = false;
     let ws: WebSocket | null = null;
     let term: import('@xterm/xterm').Terminal | null = null;
@@ -242,7 +268,9 @@ function TerminalView({ id, onReady }: { id: string; onReady?: (api: TermApi) =>
       t.onData((d) => {
         const m = mods.current;
         let out = d;
-        if (m.ctrl || m.alt) {
+        // tmux asks xterm to report focus changes. Tapping a modifier or switching
+        // tabs can send one before the next key, which must keep its modifier.
+        if ((m.ctrl || m.alt) && d !== '\x1b[I' && d !== '\x1b[O') {
           out = applyMods(d, m);
           m.onUse?.();
           mods.current = { ctrl: false, alt: false };
@@ -252,13 +280,15 @@ function TerminalView({ id, onReady }: { id: string; onReady?: (api: TermApi) =>
       });
       t.onResize(({ cols, rows }) => ws?.readyState === WebSocket.OPEN && ws.send(JSON.stringify({ t: 'resize', cols, rows })));
       ro = new ResizeObserver(() => {
+        // An inactive tab has no layout. Never resize the live shell to 2×1 on hide.
+        if (!el?.clientWidth || !el.clientHeight) return;
         try {
           fit.fit();
         } catch {}
       });
       ro.observe(host.current);
       window.addEventListener('wa:theme', onTheme);
-      onReady?.({
+      setControl({
         send: (d) => {
           sg.input(d);
           sendIn(d);
@@ -273,7 +303,6 @@ function TerminalView({ id, onReady }: { id: string; onReady?: (api: TermApi) =>
         },
         suggestKey: (seq) => sg.key(seq),
       });
-      if (window.matchMedia('(min-width: 768px)').matches) t.focus();
     })();
     return () => {
       disposed = true;
@@ -286,17 +315,21 @@ function TerminalView({ id, onReady }: { id: string; onReady?: (api: TermApi) =>
       ws?.close();
       term?.dispose();
     };
-  }, [id, onReady]);
+  }, [id, started, fontSize]);
+  if (!started) return null;
   return (
-    <div ref={box} className="relative h-full min-h-0 w-full bg-[var(--term-bg)]">
-      <div ref={host} className="xterm-host absolute inset-0" />
-      <TermSuggest view={view} font={{ family: TERM_FONT.family, size: fontSize }} onPick={(i) => sug.current?.pick(i)} />
-      {state === 'connecting' && (
-        <div className="pointer-events-none absolute top-2 right-3 text-fg-3">
-          <Throbber />
-        </div>
-      )}
-    </div>
+    <>
+      <div ref={box} className="relative min-h-0 w-full flex-1 bg-[var(--term-bg)]">
+        <div ref={host} translate="no" className="xterm-host absolute inset-0" />
+        <TermSuggest view={view} font={{ family: TERM_FONT.family, size: fontSize }} onPick={(i) => sug.current?.pick(i)} />
+        {state === 'connecting' && (
+          <div className="pointer-events-none absolute top-2 right-3 text-fg-3">
+            <Throbber />
+          </div>
+        )}
+      </div>
+      {extraKeys && <ExtraKeys api={control} />}
+    </>
   );
 }
 
@@ -363,103 +396,224 @@ function ExtraKeys({ api: term }: { api: TermApi | null }) {
   );
 }
 
+const runningProgram = (t: TerminalInfo) => t.command && !/^(bash|zsh|sh|fish)$/.test(t.command);
+
+function revealTab(strip: HTMLElement) {
+  const selected = strip.querySelector<HTMLElement>('[aria-selected="true"]')?.parentElement;
+  if (!selected) return;
+  const box = strip.getBoundingClientRect();
+  const tab = selected.getBoundingClientRect();
+  if (tab.left < box.left) strip.scrollLeft += tab.left - box.left;
+  else if (tab.right > box.right) strip.scrollLeft += tab.right - box.right;
+}
+
 export function TerminalPanel({ page }: { page?: boolean }) {
   const { list, active, loaded } = useTerms();
   const home = useApp((s) => s.boot?.home);
+  const host = useApp((s) => s.boot?.host);
   const [renaming, setRenaming] = useState<string | null>(null);
-  const [termApi, setTermApi] = useState<TermApi | null>(null);
   const [confirm, confirmNode] = useConfirm();
-  const onReady = useCallback((a: TermApi) => setTermApi(a), []);
-  // Phone keyboards lack Esc, Ctrl and arrows; desktops have them.
-  const touch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+  const termApi = useRef<TermApi | null>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  const add = useRef<HTMLButtonElement>(null);
+  const prefix = useId();
+  const tabId = (id: string) => `${prefix}-tab-${id}`;
+  const panelId = (id: string) => `${prefix}-panel-${id}`;
+  const focusTab = (id: string | null) => (id ? document.getElementById(tabId(id)) : add.current)?.focus({ preventScroll: true });
+  const touch = window.matchMedia('(pointer: coarse)').matches;
 
   useEffect(() => {
-    loadTerms().then(() => {
-      if (!useTerms.getState().list.length) newTerminal().catch(toastError);
+    let disposed = false;
+    loadTerms().then((terms) => {
+      if (!disposed && terms?.length === 0) newTerminal().catch(toastError);
     });
     const t = setInterval(loadTerms, 6000);
-    return () => clearInterval(t);
+    return () => {
+      disposed = true;
+      clearInterval(t);
+    };
   }, []);
 
-  const close = async (t: TerminalInfo) => {
-    if (t.command && !/^(bash|zsh|sh|fish)$/.test(t.command)) {
-      const ok = await confirm({ title: `Close ${t.name || t.id}?`, body: `${t.command} is still running in it. Closing ends the shell and everything it runs.`, confirm: 'Close', danger: true });
-      if (!ok) return;
+  useLayoutEffect(() => {
+    const el = strip.current!;
+    const resize = new ResizeObserver(() => revealTab(el));
+    resize.observe(el);
+    const wheel = (e: WheelEvent) => {
+      if (e.deltaX || e.ctrlKey || e.shiftKey) return;
+      const before = el.scrollLeft;
+      el.scrollLeft += e.deltaY * (e.deltaMode ? 16 : 1);
+      if (el.scrollLeft !== before) e.preventDefault();
+    };
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => {
+      resize.disconnect();
+      el.removeEventListener('wheel', wheel);
+    };
+  }, []);
+
+  // Reveal only on a change, not on each poll while someone scrolls to another tab.
+  const names = list.map((t) => t.name || basename(tildify(t.cwd, home)) || '~');
+  const counts = new Map<string, number>();
+  const labels = list.map((t, i) => {
+    const name = names[i];
+    const number = (counts.get(name) ?? 0) + 1;
+    counts.set(name, number);
+    const suffix = number > 1 ? ' · ' + number.toLocaleString(LOCALE) : '';
+    return name + suffix + (runningProgram(t) ? ' · ' + t.command : '');
+  });
+  const titles = labels.join('\n');
+  useLayoutEffect(() => {
+    revealTab(strip.current!);
+  }, [active, renaming, titles]);
+
+  const close = async (index: number, keyboard: boolean) => {
+    const { id } = list[index];
+    try {
+      // A foreground program may have started since the last six-second poll.
+      const { terminals } = await api<{ terminals: TerminalInfo[] }>('/api/terminals');
+      const t = terminals.find((term) => term.id === id);
+      if (t && runningProgram(t)) {
+        const ok = await confirm({
+          title: trWith('Close {0}?', t.name || labels[index]),
+          body: <span translate="no">{trWith('{0} is still running in it. Closing ends the shell and everything it runs.', t.command)}</span>,
+          confirm: 'Close',
+          danger: true,
+        });
+        if (!ok) {
+          if (keyboard) focusTab(id);
+          return;
+        }
+      }
+      if (t) await del(`/api/terminals/${id}`);
+      // Detaching also triggers a refresh. Resolve selection before restoring keyboard
+      // focus even if a previous list request is in flight.
+      revision++;
+      useTerms.setState((s) => {
+        const list = s.list.filter((term) => term.id !== id);
+        return { list, active: selectedTerminal(s.list, list, s.active) };
+      });
+      const selected = useTerms.getState().active;
+      if (keyboard || !selected) focusTab(selected);
+      else if (desktop()) termApi.current?.focus();
+    } catch (e) {
+      toastError(e);
     }
-    await del(`/api/terminals/${t.id}`).catch(toastError);
-    await loadTerms();
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-bg-1">
-      <div className="flex h-10 shrink-0 items-center gap-1 overflow-x-auto border-b border-line px-2 [&::-webkit-scrollbar]:hidden">
-        {!page && <SquareTerminal size={15} className="mx-1.5 shrink-0 text-fg-3" />}
-        {list.map((t) => (
-          <div
-            key={t.id}
-            onClick={() => useTerms.setState({ active: t.id })}
-            onDoubleClick={() => setRenaming(t.id)}
-            className={cx(
-              'group flex h-7.5 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg pr-1 pl-3 text-[12.5px] transition-colors',
-              t.id === active ? 'bg-bg-3 text-fg' : 'text-fg-3 hover:bg-bg-2 hover:text-fg-2',
-            )}
-            title={`${t.cwd} · ${t.command}`}
-          >
-            {renaming === t.id ? (
-              <input
-                autoFocus
-                defaultValue={t.name || basename(t.cwd)}
-                onBlur={async (e) => {
-                  setRenaming(null);
-                  await post(`/api/terminals/${t.id}/rename`, { name: e.target.value }).catch(toastError);
-                  loadTerms();
-                }}
-                onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
-                className="h-5 w-28 rounded border border-accent/60 bg-bg-1 px-1 outline-none"
-              />
-            ) : (
-              <span className="max-w-[160px] truncate">
-                {t.name || basename(tildify(t.cwd, home)) || '~'}
-                {t.command && !/^(bash|zsh|sh|fish)$/.test(t.command) && <span className="text-fg-3"> · {t.command}</span>}
-              </span>
-            )}
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                close(t);
-              }}
-              className="flex h-4.5 w-4.5 items-center justify-center rounded opacity-60 hover:bg-bg-3 hover:opacity-100"
-              aria-label="Close terminal"
-            >
-              <X size={11} />
-            </button>
-          </div>
-        ))}
-        <IconButton label="New terminal" size="sm" onClick={() => newTerminal().catch(toastError)}>
-          <Plus size={14} />
+    <div className="term-panel flex h-full min-h-0 min-w-0 flex-col bg-bg-1">
+      <div className="term-bar">
+        <div ref={strip} className="term-tabs" role="tablist" aria-label="Terminals">
+          {list.map((t, i) => {
+            const selected = active === t.id;
+            const editing = renaming === t.id;
+            const closeLabel = tr('Close terminal') + ' · ' + labels[i];
+            return (
+              <div key={t.id} className="term-tab" role="presentation">
+                <button
+                  type="button"
+                  role="tab"
+                  id={tabId(t.id)}
+                  aria-controls={panelId(t.id)}
+                  aria-selected={selected}
+                  aria-keyshortcuts="F2 Delete"
+                  tabIndex={selected ? 0 : -1}
+                  hidden={editing}
+                  translate="no"
+                  title={`${names[i]} · ${t.cwd} · ${t.command}\n${tr('Double-click to rename')} (F2)`}
+                  onClick={(e) => {
+                    // Mouse selection and Enter go straight to the shell. On a phone
+                    // leave the keyboard closed until a tap in the terminal.
+                    e.currentTarget.blur();
+                    if (!selected) useTerms.setState({ active: t.id });
+                    else if (!e.detail || desktop()) termApi.current?.focus();
+                  }}
+                  onDoubleClick={() => setRenaming(t.id)}
+                  onKeyDown={(e) => {
+                    if (e.nativeEvent.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+                    const index = tabDestination(e.key, i, list.length);
+                    if (index !== undefined) {
+                      const id = list[index].id;
+                      useTerms.setState({ active: id });
+                      focusTab(id);
+                    } else if (e.key === 'F2') setRenaming(t.id);
+                    else if (e.key === 'Delete') {
+                      if (!e.repeat) void close(i, true);
+                    } else return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }}
+                >
+                  <Terminal size={16} aria-hidden />
+                  <span className="truncate">{labels[i]}</span>
+                </button>
+                {editing && (
+                  <input
+                    autoFocus
+                    className="term-name"
+                    aria-label="Terminal name"
+                    maxLength={60}
+                    spellCheck={false}
+                    defaultValue={names[i]}
+                    onFocus={(e) => e.currentTarget.select()}
+                    onBlur={(e) => {
+                      setRenaming(null);
+                      if (e.currentTarget.value === names[i]) return;
+                      const name = e.currentTarget.value.trim();
+                      if (name !== names[i]) post(`/api/terminals/${t.id}/rename`, { name }).then(loadTerms).catch(toastError);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.nativeEvent.isComposing || (e.key !== 'Enter' && e.key !== 'Escape')) return;
+                      e.preventDefault();
+                      e.stopPropagation();
+                      if (e.key === 'Escape') e.currentTarget.value = names[i];
+                      e.currentTarget.blur();
+                      requestAnimationFrame(() => focusTab(t.id));
+                    }}
+                  />
+                )}
+                <button
+                  type="button"
+                  className="term-close"
+                  translate="no"
+                  aria-label={closeLabel}
+                  title={closeLabel}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={(e) => void close(i, e.detail === 0)}
+                >
+                  <X size={14} aria-hidden />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+        <IconButton ref={add} label="New terminal" className="term-new" onClick={() => newTerminal().catch(toastError)}>
+          <Plus size={18} />
         </IconButton>
         <span className="flex-1" />
-        <IconButton label="Suggestions (Ctrl+Space)" size="sm" onClick={() => termApi?.suggest()}>
-          <Sparkles size={14} />
+        {host && <span className="term-host truncate" translate="no" title={host}>{host}</span>}
+        <IconButton label="Suggestions (Ctrl+Space)" disabled={!active} onClick={() => termApi.current?.suggest()}>
+          <Sparkles size={15} />
         </IconButton>
         {!page && (
-          <IconButton label="Hide panel" size="sm" onClick={() => useUI.getState().set({ panelOpen: false })}>
-            <ChevronDown size={14} />
+          <IconButton label="Hide panel" onClick={() => useUI.getState().set({ panelOpen: false })}>
+            <ChevronDown size={16} />
           </IconButton>
         )}
       </div>
-      <div className="min-h-0 flex-1">
-        {!loaded ? (
-          <div className="flex h-full items-center justify-center text-fg-3">
-            <Throbber size={34} />
+      {!loaded ? (
+        <div className="flex flex-1 items-center justify-center text-fg-3">
+          <Throbber size={34} />
+        </div>
+      ) : list.length ? (
+        list.map((t) => (
+          <div key={t.id} id={panelId(t.id)} role="tabpanel" aria-labelledby={tabId(t.id)} hidden={active !== t.id} className="flex min-h-0 flex-1 flex-col">
+            <TerminalView id={t.id} active={active === t.id} activeApi={termApi} extraKeys={!!page && touch} />
           </div>
-        ) : active && list.some((t) => t.id === active) ? (
-          <TerminalView key={active} id={active} onReady={onReady} />
-        ) : (
-          <div className="flex h-full items-center justify-center text-[13px] text-fg-3">No terminal open</div>
-        )}
-      </div>
-      {page && touch && <ExtraKeys api={termApi} />}
+        ))
+      ) : (
+        <div className="flex flex-1 items-center justify-center text-[13px] text-fg-3">No terminal open</div>
+      )}
       {confirmNode}
     </div>
   );

@@ -47,8 +47,9 @@ Eine Aufgabe kann auch statt eines Prompts eine deiner Apps ausführen: Jedes Ma
 
 Die Zeiten richten sich nach deiner Zeitzone, die die App von deinem Browser übernimmt. Ein Lauf, der zu seiner Zeit nicht starten konnte, weil der Computer aus war oder im Ruhezustand oder die App nicht lief, wird bei der nächsten Gelegenheit ausgeführt.
 
-Deine Aufgaben findest du unter [Einstellungen → Geplante Aufgaben](/settings?s=tasks) (**Einstellungen → Agenten → Geplante Aufgaben**). Das Suchfeld (Ctrl+K, ⌘K auf dem Mac) findet eine Aufgabe auch über ihren Namen und öffnet sie dort. Es gibt fünf Wege, eine zu erstellen:
+Deine Aufgaben findest du unter [Einstellungen → Geplante Aufgaben](/settings?s=tasks) (**Einstellungen → Agenten → Geplante Aufgaben**). Das Suchfeld (Ctrl+K, ⌘K auf dem Mac) findet eine Aufgabe auch über ihren Namen und öffnet sie dort. Eine Aufgabe kannst du an mehreren Stellen erstellen.
 
+- Wähle unter **Agenten → Zeitpläne** die Option **Neuer Zeitplan** oder auf der Seite eines Agenten **Zeitplan hinzufügen**.
 - **Neue Aufgabe** in den Einstellungen, wo du jeden Teil selbst festlegst.
 - **Mit einem Beispiel beginnen**: ein kurzes Formular für eine übliche Aufgabe.
 - Einen Agent in einer beliebigen Unterhaltung bitten („Erinnere mich am Freitag um 9“): Er zeigt eine Karte, die du bestätigst.
@@ -59,7 +60,7 @@ Eine Sitzung von selbst fortzusetzen, sobald das Nutzungslimit eines Tarifs zur�
 
 ## Deine geplanten Aufgaben ansehen
 
-Unter [Einstellungen → Geplante Aufgaben](/settings?s=tasks) gibt es eine Gruppe **Deine Aufgaben**, deren Zeile deine Zeitzone nennt (ihr (i) ergänzt, dass ein Lauf, der nicht starten konnte, weil der Computer aus war, bei der nächsten Gelegenheit ausgeführt wird) und die deine Aufgaben auflistet, die älteste zuerst. Die Liste aktualisiert sich von selbst, wenn Läufe starten und enden. **Wochenansicht** neben **Neue Aufgabe** zeigt sie alle in einem Kalender (siehe [Die Woche ansehen: was lief und was als Nächstes läuft](#see-the-week-what-ran-and-what-runs-next)). Jede Zeile zeigt:
+Unter [Einstellungen → Geplante Aufgaben](/settings?s=tasks) siehst du **Deine Aufgaben**, die ältesten zuerst. Über der Liste steht deine Zeitzone. Die Liste aktualisiert sich, wenn Läufe beginnen oder enden. **Wochenansicht** neben **Neue Aufgabe** öffnet die Tagesansicht unter [Zeitpläne](#see-the-week-what-ran-and-what-runs-next). In jeder Zeile findest du diese Angaben.
 
 ![Deine Aufgaben unter Einstellungen → Geplante Aufgaben: jede mit ihrem Auslöser, ihren letzten Läufen und dem geöffneten Menü (⋯) bei einer](images/tasks-row.webp)
 
@@ -79,53 +80,27 @@ Solange es noch keine Aufgaben gibt, steht in der Liste: „Noch keine geplanten
 
 ## Die Woche ansehen: was lief und was als Nächstes läuft
 
-Alles, was automatisch läuft, ist an einem Ort: [Agenten → Zeitpläne](/agents/schedules), dem Ort **Zeitpläne** in der Spalte der Agenten-Seite (auf dem Handy ein Tab oben). **Wochenansicht** unter Einstellungen → Geplante Aufgaben öffnet ihn ebenfalls, und das Suchfeld auch.
+Unter [Agenten → Zeitpläne](/agents/schedules) siehst du Aufgaben, Zeitpläne deiner Agenten, App-Läufe, Aktualisierungen auf Boards und Nachrichten, die du später senden möchtest. Du erreichst **Zeitpläne** auch über das Suchfeld oder **Wochenansicht** in den Einstellungen. Die Seite öffnet sich mit **Tagesordnung**.
 
-![Zeitpläne: eine Woche, in der jeder Lauf ein Block zu seiner Uhrzeit ist, gefärbt danach, wie er lief, und die kommenden Läufe blass gezeichnet](images/tasks-week.webp)
+![Zeitpläne mit den Läufen des Tages und Details zum ausgewählten Eintrag](images/tasks-week.webp)
 
-Dort kommen deine geplanten Aufgaben, die Zeitpläne deiner Agenten, die Zeitpläne deiner Apps (auch **Automatisch aktualisieren**), die Board-Karten, die sich selbst aktuell halten, Beobachter und Webhooks zusammen. So siehst du, was morgen läuft, warum mehrere um 08:00 gestartet sind und wie die letzte Woche lief.
+- **Tagesordnung** zeigt bisherige und geplante Läufe eines Tages nach Uhrzeit. Wähle ein Datum im kleinen Kalender, nutze die Pfeile oder kehre mit **Heute** zum heutigen Tag zurück. **Jetzt** markiert die aktuelle Uhrzeit. Häufige Läufe und ereignisgesteuerte Auslöser sind pro Tag zusammengefasst.
+- **Nach Agent** gruppiert die Zeitpläne nach Agent, App oder Board. Andere Aufgaben und Nachrichten haben eigene Gruppen. Mit dem Schalter in der Zeile pausierst du einen Zeitplan oder setzt ihn fort. Über das **+** neben einem Agenten erstellst du einen Zeitplan für ihn.
+- **Verlauf** zeigt bis zu 50 Läufe pro Zeitplan, die neuesten zuerst. Filtere nach Ergebnis und wähle einen Lauf aus, um Ergebnis, Dauer und Kosten zu sehen, soweit verfügbar. Öffne die Sitzung oder den App-Lauf oder wähle **Zeitplan anzeigen**.
+- Den **Kalender** öffnest du über das Kalendersymbol in **Tagesordnung** oder über die Seitenleiste. In der Ansicht **Woche** zeigen Farben die Ergebnisse und gestrichelte Blöcke die kommenden Läufe. Wähle einen Block für Details oder die Zahl mit **+** für gleichzeitige Läufe. Zeitpläne mit mehr als acht Läufen am Tag, Beobachter und Webhooks haben je eine Zeile mit Tagessummen. In der Ansicht **Monat** öffnet ein Klick auf ein Datum die zugehörige Woche. Die Summen enthalten auch Fehler und Kosten.
 
-- **Die Woche**: sieben Tage nebeneinander, Montag bis Sonntag, die Stunden an der Seite und heute markiert, mit einer Linie bei der aktuellen Uhrzeit.
-  - Jeder Lauf, der stattgefunden hat, ist ein Block zu seiner Uhrzeit, gefärbt danach, wie er lief: grün für **Fertig**, grau für **Nichts Neues**, bernsteinfarben für **Braucht dich** (teilweise erledigt oder blockiert), rot für **Fehlgeschlagen** (oder einen Fehler).
-  - Kommende Läufe sind blass gezeichnet, mit gestricheltem Rand und ihrem Namen.
-  - Wenn mehr als drei gleichzeitig starten, werden zwei angezeigt, und ein Block **+2** (oder mehr) listet die übrigen auf.
-- **Die Spalte jedes Tages** nennt, was seine Läufe gekostet haben und wie viele fehlgeschlagen sind.
-- **Alle paar Minuten, Beobachter und Webhooks**: Was öfter als achtmal am Tag läuft, Beobachter und Webhooks, wird als ein Band pro Aufgabe über den Stunden gezeigt statt als Block für jeden Lauf.
-  - Jeder Tag hat einen Balken dafür, wie seine Läufe liefen, wie viele liefen, und **+48** (zum Beispiel) für die, die noch kommen.
-  - Klicke auf die Zeile, um sie einzuklappen.
-- **Klicke auf einen Block** für seine Karte:
-  - wie es lief, wann, wie lange es dauerte und was es kostete, was es gestartet hat (wenn es nicht der Zeitplan war), die einzeilige Zusammenfassung des Agents;
-  - **Sitzung öffnen** (oder **Lauf öffnen** bei einer App), **Bearbeiten**, **Pausieren** (oder **Aktivieren**) und **Löschen**.
-  - Ein kommender Lauf nennt, wann er läuft, mit denselben drei Buttons (**Bearbeiten**, **Pausieren** oder **Aktivieren**, **Löschen**).
-  - Der Tag eines Bands zählt seine Läufe danach, wie sie liefen, mit **Letzten Durchlauf öffnen**, wenn es eine Sitzung gibt, und denselben drei.
-  - Die Aktualisierung einer Board-Karte hat kein **Löschen**: Stoppe sie auf ihrem Board.
-- **Rechtsklick auf einen Eintrag** (einen Block, einen kommenden Lauf oder den Tag eines Bands) oder auf eine Zeile der Liste öffnet ein Menü: **Bearbeiten**, **Pausieren** (oder **Aktivieren**), **Auf einen anderen Computer verschieben …** (siehe [Eine Aufgabe auf einen anderen Computer verschieben](#move-a-task-to-another-machine)) und **Löschen …**, das zuerst „*Name* löschen?“ fragt.
-  - **Auf einen anderen Computer verschieben …** erscheint nur, wenn du einen anderen Computer hast, auf den du sie verschieben kannst, und nicht bei einem Zeitplan, der in eine Sitzung schreibt.
-  - Bei der Aktualisierung einer Board-Karte steht im Menü stattdessen **Auf ihrem Board stoppen**, und es führt dich dorthin; sie hat kein **Auf einen anderen Computer verschieben …**.
-  - Mit der Tastatur öffnet die Menütaste oder Shift+F10 auf einem fokussierten Eintrag das Menü, und Esc schließt es.
-  - Wo es keinen Rechtsklick gibt (Handy oder Tablet), tippe auf den Eintrag: Seine Karte hat dieselben Buttons.
-- **‹** und **›** gehen zur Woche davor oder danach, und **Heute** kehrt zurück.
-- **Woche** und **Monat** oben rechts wechseln zu einem Monat: jeder Tag mit einem Balken dafür, wie seine Läufe liefen, wie viele liefen und fehlschlugen, wie viele noch kommen (und **+48 Wiederholungen** für das, was alle paar Minuten läuft), und seinen Kosten. Klicke auf einen Tag, um seine Woche zu öffnen.
-- Die Zeile über dem Kalender addiert, was gezeigt wird: wie viele liefen, wie viele fehlschlugen, was sie kosteten und wie viele noch kommen, dann was die Farben bedeuten, und deine Zeitzone.
-- **Die Chips** oben (**Alle**, **Aufgaben**, **Agenten**, **Apps**, **Boards**, **Beobachter**, **Webhooks**, **Pausiert**, jeweils mit der Anzahl) zeigen nur diese: im Kalender, in seinen Summen und in der Liste.
+Suche nach Name, Zeit, Anweisungen, Agent, App, Board oder Projekt. Unter **Kalender und Filter** wählst du ein Projekt oder einen Zeitplantyp. Unter **Verwalten** zeigt **Handlungsbedarf** fehlgeschlagene Starts oder Prüfungen, automatische Pausen und Zeitpläne, deren letzter Lauf gescheitert, blockiert oder nur teilweise abgeschlossen ist. **Ereignisauslöser** listet Beobachter und Webhooks auf. Unter **Pausiert** siehst du die ausgeschalteten Zeitpläne. Mit dem × neben einem Projekt oder Typ entfernst du diesen Filter.
 
-Unter dem Kalender listet **Alles, was automatisch läuft** jeden Eintrag auf: zuerst, was als Nächstes läuft, dann Beobachter und Webhooks, dann was pausiert ist. Eine Zeile zeigt:
+Wähle einen Eintrag für die Anweisungen, den letzten Lauf und **Nächste Ausführung**. Bei einem Beobachter siehst du den nächsten Prüftermin, ein Webhook wartet auf eine Anfrage. Klappe die Einträge unter **Letzte Durchläufe** für Details auf. Je nach Eintrag kannst du **Jetzt ausführen**, **Pausieren**, **Fortsetzen**, **Duplizieren** oder **Löschen** wählen oder den Zeitplan [auf einen anderen Computer verschieben](#move-a-task-to-another-machine). Ein Rechtsklick auf eine Zeile oder einen Kalendereintrag oder Umschalt+F10 öffnet das Menü.
 
-- ihren Namen und wem sie gehört (**Agent ·** und der Agent, **App ·** und die App, **Board ·** und das Board oder **Aufgabe**);
-- wann sie läuft und wann das nächste Mal, und warum sie sich selbst pausiert hat;
-- Punkte für ihre letzten Läufe mit **Letzter Lauf vor 3 Std.:** und wie er lief, die Zusammenfassung des Agents und **Öffnen**.
+**Neuer Zeitplan**, **Bearbeiten** und **Duplizieren** öffnen den Editor auf derselben Seite. Eine Kopie ist zunächst ein eigener Entwurf. Beim Speichern bleibt das Original unverändert. Wählst du in **Tagesordnung** einen künftigen Tag, ist für einen neuen Zeitplan ein einmaliger Lauf um 09:00 Uhr an diesem Tag voreingestellt.
 
-Rechts in einer Zeile:
+1. Gib dem Zeitplan einen Namen. Wähle Agent, Ordner und Programm und gib **Anweisungen** ein. Bei einer geplanten App prüfst du stattdessen die Antworten.
+2. Wähle unter **Wann ausführen** für einen Wochentag **Wöchentlich**, für mehrere **Eigene Tage**. Du kannst auch tägliche Läufe, Werktage, ein Intervall, einen einzelnen Termin, einen Cron-Ausdruck, einen Beobachter oder einen Webhook wählen. Prüfe bei festen Zeiten die Zeitzone und **Nächste Ausführung**. Klappe die Zeit auf, um weitere Termine zu sehen, falls vorhanden.
+3. Öffne **Agenteneinstellungen** für Modell und Berechtigungen oder **Jeder Lauf** für Sitzung, Limits und Benachrichtigungen. **Testlauf** führt den Entwurf aus, ohne ihn zu speichern. Wenn dabei nichts versendet werden soll, wähle über den Pfeil daneben **Ohne Versand testen**.
+4. Wähle für einen neuen Zeitplan oder eine Kopie **Zeitplan speichern**, bei einer Bearbeitung **Änderungen speichern** oder sonst **Abbrechen**.
 
-- Der Schalter pausiert sie oder aktiviert sie.
-- Der Papierkorb löscht sie nach einer Rückfrage (nicht bei der Aktualisierung einer Board-Karte).
-- Der Stift öffnet sie dort, wo du sie änderst:
-  - der Zeitplan eines Agents auf der Seite des Agents;
-  - der einer App unter den **Ausführungen** der App (oder den **Einstellungen** ihrer Seite bei **Automatisch aktualisieren**);
-  - die Aktualisierungen einer Board-Karte auf ihrem Board (ihr **Aktuell halten…**: [Karten aktuell halten](/guide/library#keep-cards-up-to-date));
-  - jede andere Aufgabe hier unter Einstellungen → Geplante Aufgaben, mit geöffnetem Formular.
-
-Die Zeiten richten sich nach deiner Zeitzone. Auf dem Handy zeigt Zeitpläne einen Tag auf einmal: **‹** und **›** oder ein Wischen zur Seite gehen zum Tag davor oder danach.
+Aufgaben kannst du weiterhin unter **Einstellungen → Geplante Aufgaben** bearbeiten, Zeitpläne eines Agenten auf seiner Seite und die einer App unter **Ausführungen**. Ändere geplante Nachrichten in ihrer Sitzung, **Automatisch aktualisieren** in den App-Einstellungen und [Kartenaktualisierungen](/guide/library#keep-cards-up-to-date) auf dem Board.
 
 ## Neue Aufgabe erstellen
 
@@ -423,7 +398,7 @@ Wenn Hydor auf mehr als einem Computer läuft (siehe [Andere Computer von einer 
 **Wo.** **Auf einen anderen Computer verschieben …** findest du:
 
 - im Menü (⋯) der Aufgabe unter [Einstellungen → Geplante Aufgaben](/settings?s=tasks) (und in derselben Liste unter **Ausführungen** einer App);
-- im Rechtsklick-Menü eines Eintrags in [Zeitpläne](/agents/schedules); dort stehen auch die Zeitpläne deiner Agenten und deiner Apps.
+- in den Details oder im Rechtsklick-Menü eines Eintrags unter [Zeitpläne](/agents/schedules), auch bei Zeitplänen von Agenten und Apps.
 
 Der Eintrag erscheint, sobald es einen anderen Computer gibt, auf den du verschieben kannst. Das ist ein Computer unter [Einstellungen → Computer](/settings?s=machines), den dieser hier öffnen kann (ein Computer, der nur diesen hier nutzt, zählt nicht dazu), oder, auf den Seiten eines anderen Computers, dieser Computer. Er erscheint nicht bei der Aktualisierung einer Board-Karte, die bei ihrem Board bleibt, und auch nicht bei einer Aufgabe, die in eine Sitzung postet und dort bleibt, wo diese Sitzung ist.
 
@@ -547,12 +522,13 @@ Eine Erinnerung ist eine Aufgabe, deren Ausführung dir zu einem festgelegten Ze
 
 ## Auf dem Smartphone
 
-[Einstellungen → Geplante Aufgaben](/settings?s=tasks) funktioniert auf dem Smartphone genauso, und [Zeitpläne](/agents/schedules) zeigt jeweils einen Tag. Das Aufgabenformular, die Formulare der Beispiele und die Bestätigungen (vor **Löschen** oder **Neue Adresse**) öffnen sich als Sheets vom unteren Bildschirmrand.
+Unter [Einstellungen → Geplante Aufgaben](/settings?s=tasks) öffnen sich Formulare und Bestätigungen vom unteren Bildschirmrand. Tippe unter [Zeitpläne](/agents/schedules) in **Tagesordnung** auf ein Datum oder öffne **Kalender und Filter**. Im **Kalender** wechselst du durch seitliches Wischen oder mit den Pfeilen zwischen den Tagen. Tippe auf einen Eintrag für Details. Der Editor füllt den Bildschirm aus, die Schaltflächen zum Speichern und Abbrechen bleiben unten. Tippe auf **← Zeitpläne**, um zurückzugehen.
 
-Die Auswahlmöglichkeiten unter **Wann** und die Arten eines Beobachters scrollen seitwärts, wenn sie nicht passen, und die Beispiele sind eine Spalte aus Zeilen. Um von deinen Aufgaben zu hören, wenn die App geschlossen ist, aktiviere die Benachrichtigungen für das Smartphone (siehe [Posteingang und Benachrichtigungen](/guide/inbox)).
+In den Einstellungen lassen sich die Auswahlmöglichkeiten unter **Wann** und die Arten eines Beobachters seitwärts scrollen, wenn sie nicht passen, und die Beispiele sind eine Spalte aus Zeilen. Um von deinen Aufgaben zu hören, wenn die App geschlossen ist, aktiviere die Benachrichtigungen für das Smartphone (siehe [Posteingang und Benachrichtigungen](/guide/inbox)).
 
 ## Einen Agenten fragen
 
+- „Welche Zeitpläne brauchen meine Aufmerksamkeit? Zeig mir für jeden das letzte Problem und den nächsten Lauf.“
 - „Führe Aufrufe meines Pull-Request-Webhooks für verschiedene Pull-Requests parallel aus und behalte pro Pull-Request nur die neueste wartende Änderung.“
 - „Gib mir werktags um 7:30 das Wetter in Athen und die KI-Nachrichten seit gestern.“
 - „Erinnere mich am Freitag um 9 daran, den Zahnarzt anzurufen.“
