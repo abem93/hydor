@@ -1046,9 +1046,12 @@ if (canCapture()) {
 
   // ---- a database's newer views in Use: a formula and a sum, a calendar, a row's own page, a gallery and a timeline ----------
   {
+    // The calendar opens to the current month, even when the rows are from an earlier month.
+    const now = new Date();
+    const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     const schema = JSON.stringify({
       cols: [{ name: 'Task' }, { name: 'Cost', kind: 'number' }, { name: 'Qty', kind: 'number' }, { name: 'Total', kind: 'formula', formula: 'prop("Cost") * prop("Qty")' }, { name: 'Start', kind: 'date' }, { name: 'End', kind: 'date' }],
-      rows: [{ Task: 'Book', Cost: 3, Qty: 2, Start: '2026-11-10', End: '2026-11-12' }, { Task: 'Pack', Cost: 1, Qty: 5, Start: '2026-11-12' }],
+      rows: [{ Task: 'Book', Cost: 3, Qty: 2, Start: `${month}-10`, End: `${month}-12` }, { Task: 'Pack', Cost: 1, Qty: 5, Start: `${month}-12` }],
       calc: { Cost: 'sum' },
     }).replace(/"/g, '&quot;');
     const head = `<style id="n-kit">${KIT_CSS}</style><script>(${BRIDGE_SRC})(${JSON.stringify({ n: 't', theme: 'light', max: { key: 200, value: 600000 } })})</script><script>(${PAGE_DB_SRC})().run(null, null, { readOnly: false })</script>`;
@@ -1064,7 +1067,7 @@ if (canCapture()) {
       same(await js<string>('return [...R.querySelectorAll("tbody tr")].map(tr => tr.querySelectorAll("td")[3].textContent).join(",") + "|" + R.querySelector("tfoot td:nth-child(2)").textContent.replace(/\\s+/g, " ").trim()'), '6,5|Sum4', 'a formula column works its value out for each row, and the footer sums a column');
       ok((await tab.evaluate<number>('document.querySelector(".n-chart").shadowRoot.querySelectorAll("rect").length')) === 2, 'a chart draws the database’s numbers, a bar for each row’s group');
       await click('[...R.querySelectorAll(".tabs .b")].find(b => /Calendar/.test(b.textContent))');
-      same(await js<string>('return [...R.querySelectorAll(".cd")].filter(c => c.querySelector(".chip")).map(c => c.dataset.day + ":" + [...c.querySelectorAll(".chip")].map(x => x.textContent).join("+")).join(" ")'), '2026-11-10:Book 2026-11-12:Pack', 'the calendar shows each row on its day');
+      same(await js<string>('return [...R.querySelectorAll(".cd")].filter(c => c.querySelector(".chip")).map(c => c.dataset.day + ":" + [...c.querySelectorAll(".chip")].map(x => x.textContent).join("+")).join(" ")'), `${month}-10:Book ${month}-12:Pack`, 'the calendar shows each row on its day');
       await click('[...R.querySelectorAll(".chip")].find(c => c.textContent === "Book")');
       same(await js<string>('return R.querySelector(".peek .pkt")?.value ?? "none"'), 'Book', 'a row opens as a page of its own, its title on top');
       await click('R.querySelector(".peek .pkd")');
