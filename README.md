@@ -437,6 +437,7 @@ On a Mac, the app puts the command on your PATH by itself.
   left behind by a command when they listen only on this computer ([jobs](docs/guide/31-jobs.md)).
   In a conversation, **Subagents and tasks** shows whether the lead and its subagents are working, done, idle, or waiting.
   Follow a waiting reason to the session that needs an answer, the job, or the session whose reply is pending.
+  A session stays active while commands or jobs run, subagent replies arrive or the agent handles queued messages.
 - At session start in a Git project, the agent sees a short list of checked-out branches, keys and tasks for your other
   eligible sessions in the same repository, including worktrees. It covers active or recent sessions (3 hours by default)
   separately from the ranked list of up to five, even if their tasks are unrelated. The agent can coordinate with

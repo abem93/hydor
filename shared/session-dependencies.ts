@@ -1,4 +1,10 @@
 import type { NeedKind } from './doing.ts';
+import type { SessionSummary } from './types.ts';
+
+/** Work between turns. A held queue waits for the person, and a scheduled message is future work. */
+export function continuing(s: SessionSummary): boolean {
+  return !!s.delivering || (!!s.queue?.length && !s.queueHeld && !s.resumeAt) || s.goal?.status === 'active';
+}
 
 export type SessionPhase = 'working' | 'idle' | 'done' | 'waiting-person' | 'failed' | 'stopped';
 export type DependencyKind = 'session' | 'job' | 'peer';

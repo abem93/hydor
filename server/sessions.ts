@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { isAppNotice } from '../shared/app-notice.ts';
+import { continuing } from '../shared/session-dependencies.ts';
 import { isChildNews } from '../shared/children.ts';
 import { needOfCard, type Need, type SessionWork } from '../shared/doing.ts';
 import type { AccountAgent, Agent, AgentCatalog, AgentUsage, BackgroundTask, ExternalState, LiveOverlay, LiveState, ModelOption, NotifyEvent, PullRequestInfo, QueuedMessage, ScheduledMessage, SessionPrefs, SessionSummary, TimelineItem, ToolInfo, WorktreeInfo } from '../shared/types.ts';
@@ -85,7 +86,7 @@ import { opensTurn } from './opinion/turns.ts';
 import { gitReceipt, headOf, lastTurn, parseReceipt, ranCommit, receiptOf, recordReceipt } from './receipt/index.ts';
 import { filesOf, sessionEnd } from '../shared/ending.ts';
 import { recordEnding } from './away/index.ts';
-import { ancestorsOf, archiveCascade, childKeys, isRunningStatus, queueGoesOn, runningBelow, runningChildren, subagentLinks, subagentSessionsOf, workStatus } from './children/family.ts';
+import { ancestorsOf, archiveCascade, childKeys, isRunningStatus, queueGoesOn, reportBegins, reportEnds, reportingChildren, runningBelow, runningChildren, subagentLinks, subagentSessionsOf, workStatus } from './children/family.ts';
 import { effectiveChildMode, modeFamily } from './children/modes.ts';
 import type { PeerLog } from './children/peer-log.ts';
 import { hubDir, wikiMemoryOn, wikiSpaceOfSession } from './wiki/roots.ts';
@@ -490,7 +491,7 @@ export function onThisComputer(list: unknown): { paths: string[]; images: ImageI
 }
 
 /** A live session's program between turns: idle, with no background task of its own still running. */
-const resting = (a: LiveAdapter) => !a.exited && a.state.status === 'idle' && !a.state.backgroundTasks?.length;
+const resting = (a: LiveAdapter) => !a.exited && a.state.status === 'idle' && !a.state.backgroundTasks?.length && !a.state.openCommands;
 
 function alive(pid: number): boolean {
   try {
@@ -776,10 +777,14 @@ export class SessionManager extends EventEmitter {
    * turns whose background tasks still run counts: it is not finished.
    */
   private runningHelpers(): Map<string, Set<string>> {
-    const live = [...this.lives].map(([k, l]): [string, string] => [k, workStatus(l.adapter.state)]);
-    // So is one whose jobs wait or run, as one with background tasks is.
-    const jobs = (this.jobSessions?.() ?? []).map((k): [string, string] => [k, 'working']);
-    return runningChildren(this.db, [...live, ...jobs]);
+    const statuses = new Map([...this.lives].map(([k, l]) => [k, workStatus(l.adapter.state)]));
+    for (const k of this.jobSessions?.() ?? []) statuses.set(k, 'working');
+    // From the adapter's last event through the transcript delay and report delivery, even if the child exits.
+    for (const k of this.endedTurns.keys()) statuses.set(k, 'working');
+    for (const k of reportingChildren()) statuses.set(k, 'working');
+    for (const k of this.sending?.keys() ?? []) statuses.set(k, 'working');
+    for (const [k, q] of this.queues) if (q.length && !this.held.has(k) && !this.resumeLookup?.(k)) statuses.set(k, 'working');
+    return runningChildren(this.db, statuses);
   }
 
   private rowToSummary(r: Row, helpers: Map<string, Set<string>> = this.runningHelpers()): SessionSummary {
@@ -863,6 +868,7 @@ export class SessionManager extends EventEmitter {
       resumeAt,
       // Waiting out a limit although an account has room: that account is kept for the sessions moved there lately.
       limitKept: resumeAt !== undefined ? this.limitKept(r.key) : undefined,
+      delivering: this.sending?.has(r.key) || undefined,
       ...this.queueOf(r.key),
       scheduled: this.scheduledLookup?.(r.key),
       createdByApp: !!r.created_by_app,
@@ -1022,6 +1028,7 @@ export class SessionManager extends EventEmitter {
   atWork(key: string): boolean {
     const l = this.lives.get(key);
     if (this.gates.get(key)?.state === 'building') return true;
+    if (this.delivering(key) || (this.queues.get(key)?.length && !this.held.has(key) && !this.resumeLookup?.(key))) return true;
     if (l && isRunningStatus(workStatus(l.adapter.state))) return true;
     if (this.runningHelpers().get(key)?.size) return true;
     if (this.jobsAtWork?.(key)) return true;
@@ -1075,7 +1082,7 @@ export class SessionManager extends EventEmitter {
   private turnHeads = new Map<string, Promise<string | undefined>>();
   /**
    * "Finished" notices held back because the session was still at work when its turn ended (stillAtWork), by key: when
-   * the first turn held ended. Each goes out once that work is over: at the end of the next turn, however short (the
+   * the latest turn held ended. Each goes out once that work is over: at the end of the next turn, however short (the
    * agent woken by what it waited on), or a moment after the work ended when no turn follows (releaseHeld). In memory only.
    */
   private heldDone = new Map<string, number>();
@@ -1086,6 +1093,22 @@ export class SessionManager extends EventEmitter {
    */
   private watchStatus(list: SessionSummary[]) {
     const now = Date.now();
+    const scheduleEnd = (s: SessionSummary, status: 'idle' | 'error', startedAt: number, external: boolean) => {
+      const parent = !external && typeof s.extra?.parent === 'string' ? s.extra.parent : undefined;
+      if (parent) reportBegins(s.key);
+      setTimeout(() => {
+        // The children hook takes over the report while it reads, checks and hands the reply to the parent.
+        turnEnded({ key: s.key, agent: s.agent, cwd: s.cwd, status, startedAt, endedAt: now, external });
+        // turnEnded dispatches its hooks as microtasks. Release our count after the hook starts its own.
+        if (parent) {
+          queueMicrotask(() => {
+            reportEnds(s.key);
+            this.queueSummary(parent);
+          });
+        }
+      }, 1500);
+      setTimeout(() => this.chargeOwner(s.key, true), 2500);
+    };
     for (const s of list) {
       const st = phaseOf(s);
       const prev = this.statuses.get(s.key);
@@ -1098,8 +1121,7 @@ export class SessionManager extends EventEmitter {
         // one the plan's usage limit stopped goes on as below. A turn the agent starts by itself on a background task's
         // notice while its account is at the limit is that quick: the request is refused at once.
         if (ended !== undefined && (st === 'idle' || st === 'error')) {
-          const t = { key: s.key, agent: s.agent, cwd: s.cwd, status: st, startedAt: ended, endedAt: now, external: false };
-          setTimeout(() => turnEnded(t), 1500), setTimeout(() => this.chargeOwner(s.key, true), 2500);
+          scheduleEnd(s, st, ended, false);
           setTimeout(() => this.keepEnding(s.key, s.agent, st, now, s.live?.error, { startedAt: ended, cwd: s.cwd }), 2000);
           setTimeout(() => void this.retitle(s.key).catch(() => {}), 2000);
           const hit = this.limitHits.delete(s.key);
@@ -1165,8 +1187,7 @@ export class SessionManager extends EventEmitter {
       if (st === 'idle' && busy(prev.status) && this.lives.get(s.key)?.apiCredit) this.leaveCredit(s.key).catch(() => {});
       // The capabilities hear of every ended turn (memory notes, spending, automations), once its last lines are in.
       if ((st === 'idle' || st === 'error') && busy(prev.status)) {
-        const t = { key: s.key, agent: s.agent, cwd: s.cwd, status: st, startedAt: prev.turnStart, endedAt: now, external: !!s.external };
-        setTimeout(() => turnEnded(t), 1500), setTimeout(() => this.chargeOwner(s.key, true), 2500);
+        scheduleEnd(s, st, prev.turnStart, !!s.external);
         // How it ended, for the start page's "While you were away", once its last lines are in too.
         setTimeout(() => this.keepEnding(s.key, s.agent, st, now, s.live?.error, { startedAt: prev.turnStart, cwd: s.cwd }), 2000);
         setTimeout(() => void this.retitle(s.key).catch(() => {}), 2000);
@@ -1196,15 +1217,11 @@ export class SessionManager extends EventEmitter {
       return;
     }
     if (!long && held === undefined) return;
-    // Work the turn left running on its own is looked for now, so it holds the notice.
-    this.sweepDetached?.();
-    if (this.stillAtWork(s)) {
-      this.heldDone.set(s.key, held ?? now);
-      return;
-    }
-    this.heldDone.delete(s.key);
-    // The last lines of the transcript land a moment after the turn ends.
-    setTimeout(() => this.notify({ key: s.key, title: s.title, agent: s.agent, at: now, kind: 'done', body: this.lastReply(s.key) ?? 'Finished' } satisfies NotifyEvent), 1500);
+    // A process may have detached since the adapter's last event.
+    if (!s.jobs) this.sweepDetached?.();
+    // The transcript can land late. Keep the notice cancellable and recheck work even for a clean turn end.
+    this.heldDone.set(s.key, now);
+    if (!this.stillAtWork(s)) this.releaseHeld(s.key, 1500);
   }
 
   /**
@@ -1219,7 +1236,7 @@ export class SessionManager extends EventEmitter {
       if (!s) return void this.heldDone.delete(key);
       // One whose process ended is still held only for its jobs (watchStatus): it goes out once they end too.
       const st = phaseOf(s);
-      if ((st !== 'idle' && st !== 'off') || this.stillAtWork(s)) return;
+      if ((st !== 'idle' && st !== 'off') || s.live?.status === 'starting' || s.live?.status === 'stopping' || this.stillAtWork(s)) return;
       this.heldDone.delete(key);
       this.notify({ key, title: s.title, agent: s.agent, at: Date.now(), kind: 'done', body: this.lastReply(key) ?? 'Finished' } satisfies NotifyEvent);
     }, grace);
@@ -1508,10 +1525,9 @@ export class SessionManager extends EventEmitter {
    */
   stillAtWork(s: SessionSummary): boolean {
     // Asked of Jobs too: work found just now may be later than the summary.
-    if (s.jobs || this.jobsAtWork?.(s.key)) return true;
+    if (continuing(s) || s.jobs || this.jobsAtWork?.(s.key)) return true;
     const l = s.live && s.live.status !== 'exited' ? s.live : null;
-    const tasks = l ? (l.status === 'error' ? [] : l.backgroundTasks) : s.external?.backgroundTasks;
-    if ((tasks ?? []).some((t) => t.status === 'running')) return true;
+    if (l ? workStatus(l) === 'working' : s.external?.backgroundTasks?.some((t) => t.status === 'running')) return true;
     return (this.runningHelpers().get(s.key)?.size ?? 0) > 0;
   }
 
@@ -1863,6 +1879,7 @@ export class SessionManager extends EventEmitter {
     // The list shows the status and whether background tasks still run.
     let lastStatus = adapter.state.status;
     let lastTasks = 0;
+    let lastCommands = 0;
     let dependencyTurn = adapter.state.turnStartedAt;
     endDependencyWait(this.db, key, dependencyTurn);
     let turnBegan = 0;
@@ -1895,10 +1912,14 @@ export class SessionManager extends EventEmitter {
         lastGoal = goal;
         this.queueSummary(key);
       }
-      if (adapter.state.status !== lastStatus || tasks !== lastTasks) {
+      const commands = adapter.state.openCommands ?? 0;
+      if (adapter.state.status !== lastStatus || tasks !== lastTasks || commands !== lastCommands) {
         const was = lastStatus;
         lastStatus = adapter.state.status;
+        // Discover detached work before publishing idle, including quick turns that send no notice.
+        if (lastStatus === 'idle' && !tasks && !commands && (was === 'working' || was === 'waiting' || lastTasks || lastCommands)) this.sweepDetached?.();
         lastTasks = tasks;
+        lastCommands = commands;
         this.queueSummary(key);
         this.queueAncestors(key);
         // Noted for watchStatus, which looks only now and then and could miss a quick turn.
@@ -4822,12 +4843,18 @@ export class SessionManager extends EventEmitter {
   private async handing<T>(key: string, fn: () => Promise<T>): Promise<T> {
     const m = (this.sending ??= new Map());
     m.set(key, (m.get(key) ?? 0) + 1);
+    this.queueSummary(key);
+    this.queueAncestors(key);
     try {
       return await fn();
     } finally {
       const n = (m.get(key) ?? 1) - 1;
       if (n > 0) m.set(key, n);
-      else m.delete(key);
+      else {
+        m.delete(key);
+        this.queueSummary(key);
+        this.queueAncestors(key);
+      }
     }
   }
 
@@ -5479,7 +5506,7 @@ export class SessionManager extends EventEmitter {
       out.push({
         key: l.key,
         external: false,
-        status: l.adapter.exited ? 'exited' : s.status,
+        status: l.adapter.exited ? 'exited' : workStatus(s),
         error: s.error,
         startedAt: s.startedAt,
         turnStartedAt: s.turnStartedAt,
@@ -5936,7 +5963,7 @@ export class SessionManager extends EventEmitter {
       const s = l.adapter.state;
       // A session waiting on the memory question or its build has had no message yet: it is not idle, it is waiting for you.
       if (this.gates.has(l.key)) continue;
-      if (s.status === 'idle' && !s.pendingApprovals && !(s.backgroundTasks?.length) && now - l.adapter.lastActivity > config.idleStopMs) {
+      if (resting(l.adapter) && !s.pendingApprovals && now - l.adapter.lastActivity > config.idleStopMs) {
         console.log(`[idle] stopping ${l.key}`);
         l.adapter.stop();
       }

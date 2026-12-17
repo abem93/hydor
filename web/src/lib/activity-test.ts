@@ -44,6 +44,30 @@ test('a lead whose process has stopped between turns is still working while its 
   assert.equal(activityOf(ses({ live: null, helpers: 0 })), null);
 });
 
+test('automatic follow-ups bridge idle gaps, held messages and paused goals do not', () => {
+  const queue = [{ id: 'm', text: 'Continue', at: 1 }];
+  for (const extra of [{ queue }, { delivering: true }, { goal: { objective: 'Test', status: 'active' as const } }]) {
+    assert.equal(statusLine(ses({ live: live('idle'), ...extra }))?.id, 'working');
+  }
+  assert.equal(statusLine(ses({ live: live('idle'), queue, queueHeld: true }))?.id, 'ready');
+  assert.equal(statusLine(ses({ live: live('idle'), goal: { objective: 'Test', status: 'paused' } }))?.id, 'ready');
+  assert.equal(isWorking(activityOf(ses({ live: null, delivering: true }))), true);
+});
+
+test('an idle live event waits for the session summary to confirm that work ended', () => {
+  const s = ses({ live: live('idle'), workState: { kind: 'working' } });
+  assert.equal(statusLine(s)?.id, 'working');
+  assert.equal(statusLine({ ...s, workState: { kind: 'idle' } })?.id, 'ready');
+});
+
+test('an open command outliving its turn counts as background work', () => {
+  const a = activityOf(ses({ live: live('idle', { openCommands: 1 }) }))!;
+  assert.equal(isWorking(a), true);
+  assert.equal(inBackground(a), true);
+  assert.equal(activityLabel(a), 'Working · 1 background task running');
+  assert.equal(isWorking(activityOf(ses({ live: live('exited', { openCommands: 1 }) }))!), false);
+});
+
 test('background tasks and child sessions together, and neither: an idle lead is ready', () => {
   const both = activityOf(ses({ live: live('idle', { backgroundTasks: [{}, {}] }), helpers: 1 }))!;
   assert.equal(activityLabel(both), 'Working · 1 subagent and 2 background tasks running');

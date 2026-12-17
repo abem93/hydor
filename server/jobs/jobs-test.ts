@@ -1449,7 +1449,7 @@ const real = SessionManager.prototype as any;
 function manager() {
   const m: any = Object.create(real);
   const notices: unknown[] = [];
-  Object.assign(m, { db, lives: new Map(), heldDone: new Map(), jobsAtWork: sessions.jobsAtWork, jobSessions: sessions.jobSessions, sweepDetached: sessions.sweepDetached, notify: (n: unknown) => notices.push(n), lastReply: () => 'Started it.' });
+  Object.assign(m, { db, lives: new Map(), endedTurns: new Map(), queues: new Map(), summary: sessions.summary, heldDone: new Map(), jobsAtWork: sessions.jobsAtWork, jobSessions: sessions.jobSessions, sweepDetached: sessions.sweepDetached, notify: (n: unknown) => notices.push(n), lastReply: () => 'Started it.' });
   return { m, notices };
 }
 

@@ -835,8 +835,11 @@ export async function catchUp(d: Deps) {
  */
 export async function reportTurn(d: Deps, t: Pick<TurnInfo, 'key' | 'startedAt' | 'external'> & { endedAt?: number }) {
   if (t.external) return;
+  const parent = parentOf(d.db, t.key);
+  if (!parent) return;
   // On its way until it is sent: the round of its lead's goal (server/goals) is not over while its report is.
   reportBegins(t.key);
+  d.sessions.queueSummary(parent);
   const previous = reportQueue.get(t.key);
   const send = () => reportNow(d, t);
   const current = previous ? previous.then(send, send) : send();
@@ -846,6 +849,7 @@ export async function reportTurn(d: Deps, t: Pick<TurnInfo, 'key' | 'startedAt' 
   } finally {
     if (reportQueue.get(t.key) === current) reportQueue.delete(t.key);
     reportEnds(t.key);
+    d.sessions.queueSummary(parent);
   }
 }
 

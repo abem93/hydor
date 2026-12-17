@@ -302,6 +302,7 @@ The header shows the session’s icon, title, status and folder. It also names t
 
 - **The agent's icon and the title** (double-click it to rename), and a lock for a [confidential session](#keep-a-session-confidential).
 - **A status**: **Working**, **Needs you**, **Ready**, **Starting**, **Building memory**, **Stopping**, or "Open in VS Code" for a session running elsewhere. Point at it for what to do next.
+  - You’ll see **Ready** once the agent has finished, including its commands, background jobs and any replies from subagents. The session stays active while Hydor delivers those replies and the agent handles queued messages. Messages on hold and jobs under **Servers** don’t keep it active.
   - Once its agent is no longer running, the status says how the work ended.
   - **Done**: its last turn finished (with "· 2 files made" or "· 3 files changed" when it made or changed files).
   - **Stopped**: you stopped it or it was cut off before it finished.
@@ -1398,6 +1399,7 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 - "Show why attention weights sum to 1, with the equations and a numerical example."
 - "Chart the Sales tab of my Shop numbers spreadsheet by month, one line per region, and keep it current."
 - "Why did my new session ask whether to build the project's memory first, and what happens if I choose Start now?"
+- "Why is my session still Working after the agent replied?"
 - "Can I read along in Hydor while a Codex session runs in VS Code?"
 - "Tell my Codex session that its training scripts are in a new folder now, and ask whether its jobs still run."
 - "Make a rule for every session: never push to main in algoprog/hydor."

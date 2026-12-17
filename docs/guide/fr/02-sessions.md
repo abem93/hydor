@@ -302,6 +302,7 @@ L’en-tête affiche l’icône, le titre, le statut et le dossier de la session
 
 - **L’icône de l’agent et le titre** (double-cliquez dessus pour renommer), et un cadenas pour une [session confidentielle](#keep-a-session-confidential).
 - **Un statut** : **En cours**, **Votre intervention est requise**, **Prêt**, **Démarrage**, **Construction de la mémoire**, **Arrêt en cours**, ou « Open in VS Code » pour une session qui s’exécute ailleurs. Pointez-le pour savoir quoi faire ensuite.
+  - **Prêt** apparaît une fois que l’agent a terminé son travail, y compris les commandes et les tâches en arrière-plan. La session reste active pendant la transmission des réponses des sous-agents et le traitement des messages en file d’attente. Les messages suspendus et les tâches sous **Serveurs** ne comptent pas.
   - Une fois que son agent ne tourne plus, le statut indique comment le travail s’est terminé.
   - **Terminé** : son dernier tour s’est achevé (avec « · 2 files made » ou « · 3 files changed » lorsqu’il a créé ou modifié des fichiers).
   - **Arrêtées** : vous l’avez arrêtée ou elle a été interrompue avant la fin.
@@ -1398,6 +1399,7 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 - « Montre pourquoi les poids d’attention ont une somme égale à 1, avec les équations et un exemple numérique. »
 - « Fais un graphique de l’onglet Ventes de ma feuille de calcul des chiffres de la boutique par mois, une ligne par région, et garde-le à jour. »
 - « Pourquoi ma nouvelle session m’a-t-elle demandé s’il fallait d’abord construire la mémoire du projet, et que se passe-t-il si je choisis Démarrer maintenant ? »
+- « Pourquoi ma session est-elle encore en cours après la réponse de l’agent ? »
 - « Puis-je suivre dans Hydor pendant qu’une session Codex s’exécute dans VS Code ? »
 - « Dites à ma session Codex que ses scripts d’entraînement sont maintenant dans un nouveau dossier, et demandez-lui si ses tâches tournent encore. »
 - « Crée une règle pour toutes les sessions : ne jamais pousser sur main dans algoprog/hydor. »

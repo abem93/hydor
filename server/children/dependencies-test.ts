@@ -41,6 +41,20 @@ const wait = (state: SessionState) => {
   return state;
 };
 
+test('a finished child still has a report on the way, then the lead is delivering it', (t) => {
+  const f = fixture(t);
+  const parent = f.put(lead, { live: active('idle') });
+  f.put(child, { extra: { parent: lead }, live: active('idle'), endedAt: 30 });
+  f.outcomes.set(child, 'done');
+  f.children.set(lead, new Set([child]));
+  assert.equal(wait(f.get(lead)).dependencies[0]?.condition, 'pending');
+  f.children.clear();
+  parent.delivering = true;
+  assert.equal(f.get(lead).kind, 'working');
+  parent.delivering = false;
+  assert.equal(f.get(lead).kind, 'idle');
+});
+
 test('an idle lead waits on a real child approval, then the child is done while the lead becomes idle', (t) => {
   const f = fixture(t);
   f.put(lead);

@@ -302,6 +302,7 @@ Die Kopfzeile zeigt Symbol, Titel, Status und Ordner der Sitzung. Dort steht auc
 
 - **Das Symbol des Agenten und der Titel** (Doppelklick zum Umbenennen) und ein Schloss für eine [vertrauliche Sitzung](#keep-a-session-confidential).
 - **Ein Status**: **Arbeitet**, **Braucht dich**, **Bereit**, **Wird gestartet**, **Memory wird erstellt**, **Anhalten** oder „In VS Code öffnen“ bei einer Sitzung, die anderswo läuft. Zeige darauf, um zu sehen, was als Nächstes zu tun ist.
+  - **Bereit** erscheint erst, wenn der Agent, seine Befehle und Hintergrundjobs fertig sind. Solange Hydor Antworten von Subagenten zustellt oder der Agent Nachrichten aus der Warteschlange bearbeitet, bleibt die Sitzung aktiv. Zurückgehaltene Nachrichten und Jobs unter **Server** zählen dabei nicht mit.
   - Sobald ihr Agent nicht mehr läuft, sagt der Status, wie die Arbeit geendet hat.
   - **Fertig**: Ihre letzte Runde wurde abgeschlossen (mit „· 2 Dateien erstellt“ oder „· 3 Dateien geändert“, wenn Dateien erstellt oder geändert wurden).
   - **Angehalten**: Du hast sie gestoppt, oder sie wurde unterbrochen, bevor sie fertig war.
@@ -1398,6 +1399,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - „Zeig, warum die Attention-Gewichte sich zu 1 summieren, mit den Gleichungen und einem Zahlenbeispiel."
 - „Erstelle aus dem Tabellenblatt Sales in meiner Tabelle Shop-Zahlen ein Diagramm nach Monat, eine Linie pro Region, und halte es aktuell."
 - „Warum hat meine neue Sitzung gefragt, ob zuerst das Memory des Projekts aufgebaut werden soll, und was passiert, wenn ich „Jetzt starten“ wähle?"
+- „Warum steht meine Sitzung noch auf Arbeitet, nachdem der Agent geantwortet hat?“
 - „Kann ich in Hydor mitlesen, während eine Codex-Sitzung in VS Code läuft?"
 - „Sag meiner Codex-Sitzung, dass ihre Trainingsskripte jetzt in einem neuen Ordner liegen, und frag, ob ihre Jobs noch laufen.“
 - „Erstelle eine Regel für jede Sitzung: nie auf main in algoprog/hydor pushen."

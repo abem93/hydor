@@ -758,7 +758,8 @@ export class CodexLive extends LiveAdapter {
       case 'thread/status/changed': {
         const s = p.status ?? {};
         if (s.type === 'idle') {
-          if (!this.approvals.size) this.state.status = 'idle';
+          // Thread snapshots can lag the turn stream. Only the matching completion closes an active turn.
+          if (!this.turnId && !this.approvals.size) this.state.status = 'idle';
         } else if (s.type === 'active') {
           const flags: string[] = s.activeFlags ?? [];
           this.state.status = flags.length ? 'waiting' : 'working';
@@ -790,6 +791,7 @@ export class CodexLive extends LiveAdapter {
         break;
       case 'turn/completed': {
         const t = p.turn ?? {};
+        if (this.turnId && t.id && t.id !== this.turnId) break;
         this.turnId = undefined;
         this.steps.clear();
         this.writing.clear();
@@ -1168,7 +1170,8 @@ export class CodexLive extends LiveAdapter {
     this.changed();
     const r = await this.rpc.call('turn/start', { threadId: this.sessionId, input, clientUserMessageId: clientId, ...this.next });
     this.next = {};
-    if (r?.turn?.id) this.turnId = r.turn.id;
+    // A fast completion can arrive before the start response. Do not restore the finished turn's id.
+    if (r?.turn?.id && this.state.turnStartedAt && !this.turnId) this.turnId = r.turn.id;
   }
 
   /** Summarizes the thread so far to free up context. */

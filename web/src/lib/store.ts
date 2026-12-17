@@ -712,7 +712,7 @@ export function handleEvent(e: ServerEvent) {
       // Keep the open session's row in the list in step with its header (both as they show, with a stop they show).
       const cur = useSessions.getState().byKey[e.key];
       const shown = useLive.getState().byKey[e.key]?.live ?? null;
-      const tasks = (l: LiveState | null | undefined) => l?.backgroundTasks?.length ?? 0;
+      const tasks = (l: LiveState | null | undefined) => (l?.backgroundTasks?.length ?? 0) + (l?.openCommands ?? 0);
       if (cur && (cur.live?.status !== shown?.status || tasks(cur.live) !== tasks(shown))) useSessions.getState().upsert([{ ...cur, live: e.live, external: e.live ? null : cur.external }]);
       break;
     }

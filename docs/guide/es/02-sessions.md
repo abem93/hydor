@@ -302,6 +302,7 @@ El encabezado muestra el icono, el título, el estado y la carpeta de la sesión
 
 - **El icono del agente y el título** (haz doble clic para renombrarlo), y un candado para una [sesión confidencial](#keep-a-session-confidential).
 - **Un estado**: **Funcionando**, **Te necesita**, **Listo**, **Iniciando**, **Creando memoria**, **Deteniendo**, o "Open in VS Code" para una sesión que se ejecuta en otro lugar. Apunta con el cursor para ver qué hacer a continuación.
+  - **Listo** aparece cuando el agente termina su trabajo, incluidos los comandos y las tareas en segundo plano. La sesión sigue activa mientras Hydor entrega las respuestas de los subagentes o el agente procesa los mensajes en cola. Los mensajes retenidos y las tareas de **Servidores** no cuentan.
   - Cuando su agente ya no está en ejecución, el estado indica cómo terminó el trabajo.
   - **Hecho**: su último turno terminó (con "· 2 files made" o "· 3 files changed" cuando creó o cambió archivos).
   - **Detenidas**: la detuviste o se cortó antes de terminar.
@@ -1398,6 +1399,7 @@ El botón ⋯ en la esquina superior derecha de una sesión abre su menú. Algun
 - “Muestra por qué los pesos de atención suman 1, con las ecuaciones y un ejemplo numérico.”
 - “Haz un gráfico de la pestaña Ventas de mi hoja de cálculo de cifras de la tienda por mes, una línea por región, y mantenlo actualizado.”
 - “¿Por qué mi nueva sesión preguntó si construir primero la memoria del proyecto y qué pasa si elijo Start now?”
+- “¿Por qué mi sesión sigue funcionando después de que el agente haya respondido?”
 - “¿Puedo seguir la lectura en Hydor mientras una sesión de Codex se ejecuta en VS Code?”
 - “Dile a mi sesión de Codex que sus scripts de entrenamiento están ahora en una carpeta nueva, y pregúntale si sus trabajos siguen ejecutándose.”
 - “Crea una regla para todas las sesiones: nunca hacer push a main en algoprog/hydor.”

@@ -1,7 +1,7 @@
 // State for Hydor's lead and child sessions. Work that wakes a session is known to Hydor. A peer message or
 // a reference to another session only becomes a wait when the agent declares that it needs its result.
 import { isConfidential } from '../../shared/confidential.ts';
-import { sessionState, type DependencyRef, type SessionDependency, type SessionStateEvidence } from '../../shared/session-dependencies.ts';
+import { continuing, sessionState, type DependencyRef, type SessionDependency, type SessionStateEvidence } from '../../shared/session-dependencies.ts';
 import type { Ending } from '../../shared/ending.ts';
 import type { JobEntry } from '../../shared/jobs.ts';
 import type { SessionSummary } from '../../shared/types.ts';
@@ -9,7 +9,7 @@ import type { DB } from '../db.ts';
 import type { Feature, RunTool } from '../features/types.ts';
 import { parseExtra, sessionExtra, setSessionExtra } from '../sessionExtra.ts';
 import { getSessionOwner } from '../users/store.ts';
-import { childKeys, parentOf } from './family.ts';
+import { childKeys, parentOf, workStatus } from './family.ts';
 import { peerLogOf } from './peers.ts';
 import type { PeerLog } from './peer-log.ts';
 
@@ -55,7 +55,7 @@ function phaseOf(s: SessionSummary, ending?: Ending): SessionStateEvidence {
   if (status === 'working' || status === 'starting' || (status === 'stopping')) return { phase: 'working' };
   if (status === 'error' || s.live?.error) return { phase: 'failed' };
   if (s.queueHeld && s.queue?.length) return { phase: 'waiting-person', person: { kind: 'queue', href: sessionHref(s.key) } };
-  if ((s.live?.backgroundTasks ?? s.external?.backgroundTasks)?.some((t) => t.status === 'running') || s.live?.openCommands) return { phase: 'working' };
+  if (continuing(s) || (s.live ? workStatus(s.live) === 'working' : s.external?.backgroundTasks?.some((t) => t.status === 'running'))) return { phase: 'working' };
   const stopped = s.extra?.stoppedWithParent;
   if (typeof stopped === 'number' && (s.endedAt ?? 0) <= stopped && (s.live?.turnStartedAt ?? 0) <= stopped) return { phase: 'stopped' };
   const currentEnding = (s.live?.turnStartedAt ?? 0) <= (s.endedAt ?? 0) ? ending : undefined;
@@ -163,6 +163,8 @@ export function withDependencyStates(summaries: SessionSummary[], src: Dependenc
     const key = settled[i]!;
     const ending = graph.get(key)?.ending;
     for (const { from, dep: d } of dependents.get(key) ?? []) {
+      // The child can have a final answer while its report is still on the way to its lead.
+      if (src.children.get(from)?.has(key)) continue;
       d.condition = ending === 'done' ? 'done' : ending ? 'failed' : 'stale';
       if (d.condition !== 'done') continue;
       const n = (counts.get(from) ?? 0) - 1;

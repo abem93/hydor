@@ -32,7 +32,7 @@ function transcript(name: string): string {
   return file;
 }
 
-function manager(file: string, state: { status: string; backgroundTasks?: unknown[] } | null) {
+function manager(file: string, state: { status: string; backgroundTasks?: unknown[]; openCommands?: number } | null) {
   const m: any = {
     timelines: new Map(),
     lives: new Map(state ? [[KEY, { adapter: { state, exited: false, prune: () => {} } }]] : []),
@@ -47,7 +47,7 @@ function manager(file: string, state: { status: string; backgroundTasks?: unknow
   return m;
 }
 
-async function lastKind(name: string, state: { status: string; backgroundTasks?: unknown[] } | null): Promise<string | undefined> {
+async function lastKind(name: string, state: { status: string; backgroundTasks?: unknown[]; openCommands?: number } | null): Promise<string | undefined> {
   const m = manager(transcript(name), state);
   const tl = await proto.timeline.call(m, KEY);
   const items = tl.parser.items as { kind: string }[];
@@ -59,6 +59,7 @@ let passed = 0;
 const cases: [string, () => Promise<void>][] = [
   ['a session not running has its last turn closed', async () => assert.equal(await lastKind('gone', null), 'turn')],
   ['a live session resting between turns has its last turn closed', async () => assert.equal(await lastKind('idle', { status: 'idle', backgroundTasks: [] }), 'turn')],
+  ['a command still running after the agent replies keeps its last turn open', async () => assert.equal(await lastKind('cmd', { status: 'idle', openCommands: 1 }), 'assistant')],
   ['a live session at work keeps its last turn open', async () => assert.equal(await lastKind('working', { status: 'working' }), 'assistant')],
   [
     'an idle session with a background agent still running keeps its last turn open',

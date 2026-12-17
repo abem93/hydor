@@ -546,6 +546,8 @@ export interface SessionSummary {
    * session after that marks it seen, so the start page's "While you were away" does not list it.
    */
   endedAt?: number;
+  /** A message is on its way to the agent, possibly already off the queue but still starting the next turn. */
+  delivering?: boolean;
   /** Messages waiting for the running turn to end; `queueHeld` after you stopped the agent (or a restart). */
   queue?: QueuedMessage[];
   queueHeld?: boolean;

@@ -24,6 +24,7 @@ import { OWN_ACCOUNT } from '../shared/account-agents.ts';
 import { antigravityControl } from './agents/antigravity.ts';
 import { acpTranscriptPath } from './agents/acp.ts';
 import { setSessionExtra } from './sessionExtra.ts';
+import { reportBegins, reportEnds } from './children/family.ts';
 
 if (!process.env.DATA_DIR?.startsWith('/tmp/')) {
   console.error('Run with DATA_DIR=/tmp/… so nothing touches real data.');
@@ -196,7 +197,7 @@ function noticing() {
   let current: unknown = summary('idle');
   t.m.notify = (n: { kind: string }) => notices.push(n);
   t.m.stillAtWork = proto.stillAtWork.bind(t.m);
-  t.m.releaseHeld = (key: string) => proto.releaseHeld.call(t.m, key, 30);
+  t.m.releaseHeld = (key: string, grace = 30) => proto.releaseHeld.call(t.m, key, grace);
   t.m.summary = () => current;
   const look = (s: unknown) => {
     current = s;
@@ -211,6 +212,54 @@ function noticing() {
 }
 const command = (status = 'running') => ({ id: 'b1', kind: 'local_bash', description: 'npm run build', status });
 const done = (notices: { kind: string }[]) => notices.filter((n) => n.kind === 'done').length;
+
+test('a lead stays busy from child completion through the transcript delay and overlapping reports', async () => {
+  const { m, watchStatus } = manager();
+  const key = 'claude:report-child';
+  const parent = 'claude:report-lead';
+  setSessionExtra(db, key, { parent });
+  m.queues = new Map();
+  m.runningHelpers = proto.runningHelpers.bind(m);
+  const pending = () => m.runningHelpers().get(parent)?.size ?? 0;
+  m.endedTurns.set(key, Date.now() - 500);
+  assert.equal(pending(), 1, 'the first summary is built before watchStatus');
+  watchStatus([summary('idle', { key, extra: { parent } })]);
+  assert.equal(pending(), 1, 'waiting for the transcript');
+  reportBegins(key);
+  try {
+    await sleep(1600);
+    assert.equal(pending(), 1, 'the report is still being delivered');
+  } finally {
+    reportEnds(key);
+  }
+  assert.equal(pending(), 0);
+  db.prepare('delete from app_sessions where key = ?').run(key);
+});
+
+for (const fresh of ['job', 'turn'] as const) {
+  test(`finished notice: a fresh ${fresh} during the 1500 ms delay holds the notice until work ends`, async () => {
+    const { notices, look, turnEnds } = noticing();
+    turnEnds(60_000, []);
+    look(fresh === 'job' ? summary('idle', { jobs: 1 }) : summary('working'));
+    await sleep(1600);
+    const premature = done(notices);
+    look(summary('idle', { jobs: 0 }));
+    await sleep(1650);
+    assert.deepEqual([premature, done(notices)], [0, 1], `fresh ${fresh} holds the notice, then exactly one follows`);
+  });
+}
+
+test('finished notice: open commands hold it until completion', async () => {
+  const { t, notices, look } = noticing();
+  t.m.statuses.set(KEY, { status: 'working', turnStart: Date.now() - 60_000 });
+  look(summary('idle', { live: { status: 'idle', openCommands: 1 } }));
+  await sleep(1600);
+  assert.equal(done(notices), 0);
+  assert.ok(t.m.heldDone.has(KEY));
+  look(summary('idle', { live: { status: 'idle', openCommands: 0 } }));
+  await sleep(100);
+  assert.equal(done(notices), 1);
+});
 
 test('finished notice: held while a background command still runs, sent once it ends with no turn after it', async () => {
   const { t, notices, look, turnEnds } = noticing();
