@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { PanelLeftClose, WifiOff } from 'lucide-react';
 import type { TipId } from '@shared/tips';
 import { MOD } from '../../lib/format';
@@ -21,7 +21,7 @@ export function useNavWidth() {
   // The rail takes its width off the window's; the column and the page keep what is left.
   const max = Math.max(180, Math.min(560, windowWidth - RAIL_WIDTH - 320));
   const width = Math.max(180, Math.min(max, Number.isFinite(navigationWidth) ? navigationWidth : 280));
-  const set = (w: number) => useUI.getState().set({ navigationWidth: Math.max(180, Math.min(max, w)) });
+  const set = (w: number) => useUI.getState().set({ navigationWidth: Math.max(180, Math.min(max, Math.round(w))) });
   return { width, max, set };
 }
 
@@ -69,7 +69,7 @@ export function SideColumn({ label, actions, tour, tip, children }: { label: str
   return (
     <div className={cx('relative shrink-0', moving && 'col-slide overflow-hidden')} style={{ width: wide ? width : 0 }}>
       <aside aria-label={label} data-column data-tour={tour} className="flex h-full flex-col border-r border-line bg-sidebar pt-[var(--safe-top)]" style={{ width }}>
-        <div data-tour={tour ? `${tour}-top` : undefined} className="flex h-[46px] shrink-0 items-center gap-1 pr-2 pl-4">
+        <div data-tour={tour ? `${tour}-top` : undefined} className="@container/nav-head flex h-[46px] shrink-0 items-center gap-1 pr-2 pl-4">
           <span data-tip={tip} className="flex min-w-0 flex-1 items-center text-fg">
             {user && user.role !== 'admin' ? <Wordmark height={16} tide /> : <span className="truncate text-[15px] font-semibold tracking-tight">{label}</span>}
           </span>
@@ -90,6 +90,17 @@ export function SideColumn({ label, actions, tour, tip, children }: { label: str
   );
 }
 
+/** For a page with its own sidebar header or filters. The grip stays outside its scrolling content. */
+export function NavPane({ children, className }: { children: ReactNode; className?: string }) {
+  const { width } = useNavWidth();
+  return (
+    <div data-nav-pane className={cx('relative flex min-h-0 shrink-0 flex-col', className)} style={{ width }}>
+      {children}
+      <ColumnResizer />
+    </div>
+  );
+}
+
 /**
  * The edge of a column, dragged (or moved with the arrow keys) to change the width every column shares. Put it in the
  * column, which is placed beside the rail. `inside`: within the column's edge only, where a native page beside it (the
@@ -97,12 +108,20 @@ export function SideColumn({ label, actions, tour, tip, children }: { label: str
  */
 export function ColumnResizer({ inside }: { inside?: boolean }) {
   const { width, max, set } = useNavWidth();
+  const offset = useRef(0);
   return (
     <div
       role="separator" aria-label="Resize navigation" aria-orientation="vertical" aria-valuemin={180} aria-valuemax={max} aria-valuenow={width} tabIndex={0}
       className={cx('absolute top-0 right-0 z-20 h-full cursor-col-resize touch-none hover:bg-accent/30 focus-visible:bg-accent/30 focus-visible:outline-none', inside ? 'w-1' : 'w-2 translate-x-1/2')}
-      onPointerDown={(e) => { if (e.button === 0) { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); } }}
-      onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) set(e.clientX - RAIL_WIDTH); }}
+      onPointerDown={(e) => {
+        if (e.button !== 0 || !e.isPrimary) return;
+        e.preventDefault();
+        e.currentTarget.focus({ preventScroll: true });
+        // Preserve the grab point, including in a pane inset from the rail.
+        offset.current = e.clientX - width;
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }}
+      onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) set(e.clientX - offset.current); }}
       onPointerUp={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); }}
       onKeyDown={(e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); set(width + (e.key === 'ArrowLeft' ? -10 : 10)); } }}
     />

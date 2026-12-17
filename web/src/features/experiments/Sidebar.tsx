@@ -192,7 +192,7 @@ export function QueueLine({ runs }: { runs: RunRecord[] }) {
 export function GpuMeters({ gpus, runs, onOpen, className }: { gpus: GpuNow[]; runs: RunRecord[]; onOpen: (id: string) => void; className?: string }) {
   if (!gpus.length) return null;
   return (
-    <div className={cx('grid grid-cols-2 gap-x-3 gap-y-2', className)}>
+    <div className={cx('grid grid-cols-[repeat(auto-fit,minmax(min(110px,100%),1fr))] gap-x-3 gap-y-2', className)}>
       {gpus.map((g) => {
         const p = g.memTotal ? (g.memUsed / g.memTotal) * 100 : 0;
         // The run that holds it by its name (it may be one not listed any more).
@@ -386,7 +386,7 @@ export function Sidebar({ projects, runs, entries, queue, q, onQ, current, onOve
   const hasCategories = blocks.some((b) => b.label !== null);
   const onOverviewNow = current === null && !evaluation;
   return (
-    <aside className="hidden min-h-0 w-[232px] overflow-y-auto shrink-0 flex-col border-r border-line lg:flex xl:w-[256px]">
+    <aside className="flex h-full min-h-0 w-full flex-col overflow-y-auto border-r border-line">
       <div className="shrink-0 space-y-3 px-3 pt-3.5 pb-2">
         {projects}
         <div data-intro="exp-queue" className="px-1 space-y-2.5">

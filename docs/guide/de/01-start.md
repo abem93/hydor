@@ -30,12 +30,14 @@ Unter **Agenten** → [**Zeitpläne**](/agents/schedules) siehst du, was als Nä
 Der übrige Bildschirm besteht aus drei Teilen.
 
 - Der **Leiste**, einem schmalen Streifen mit Werkzeugen ganz links.
-- Einer **Spalte** daneben auf manchen Seiten: der **Seitenleiste** mit deinen Sitzungen auf der Startseite und in einer Sitzung, oder der eigenen Liste von Apps, Agenten, Hilfe oder Einstellungen.
+- Einer **Navigationsspalte** daneben auf manchen Seiten, etwa der **Seitenleiste** mit deinen Sitzungen oder der Spalte **Orte** unter **Dateien**.
 - Der Seite, auf der du gerade bist (die Startseite, eine Sitzung, die Einstellungen …).
 
 Die Leiste ist auf einem Computer immer da. Auf dem Handy gibt es keine Leiste: Die Seitenleiste ist eine Schublade, die hereingleitet und auch die Werkzeuge enthält (siehe [Die App auf dem Handy nutzen](#use-the-app-on-a-phone)).
 
-Auf einem Computer kannst du die Spalte breiter oder schmaler machen, von 180 bis 560 Pixeln: Ziehe ihren rechten Rand oder klicke auf den Rand und drücke die Pfeiltasten nach links und rechts. Die Breite ist für alle Spalten gleich und wird in diesem Browser gespeichert.
+Am Computer kannst du die Breite jeder linken Navigationsspalte ändern, indem du an ihrem rechten Rand ziehst. Mit der Tastatur drückst du die Tabulatortaste, bis der Rand den Fokus hat, und dann ← oder →.
+
+Für alle linken Navigationsspalten gilt die Breite, die du zuletzt in diesem Browser eingestellt hast (180 bis 560 Pixel). Bei wenig Platz wird die Spalte vorübergehend schmaler. Wenn du das Fenster wieder verbreiterst, nimmt die Spalte die gewählte Breite an, sobald genug Platz ist.
 
 ### Die Leiste
 
@@ -91,12 +93,18 @@ In einem Fenster, das für alle Kacheln zu niedrig ist, lässt sich die Leiste s
 
 ### Welche Seiten eine Spalte haben
 
+Am Computer blendest du mit **Strg+B** (⌘B auf dem Mac) die folgenden Spalten ein oder aus. Die Leiste bleibt sichtbar.
+
 - Die Seitenleiste mit deinen Sitzungen erscheint nur auf der Startseite, in einer Sitzung und in deren Review.
 - **Apps**, **Agenten**, **Hilfe** und **Einstellungen** haben jeweils eine Spalte mit ihrer eigenen Liste und **Seitenleiste ausblenden**. Mit einem Administratorkonto siehst du oben in der Spalte den Seitennamen.
 - Die Seite **Browser** zeigt ihre Tabs in einer eigenen Spalte.
-- Auf breiten Bildschirmen haben **Projekte** und **Posteingang** eine eigene Navigation, die bei Strg+B sichtbar bleibt. Seiten wie **Nutzung** und **System** nutzen die ganze Breite.
+- In einem breiten Fenster findest du unter **Agenten** → **Zeitpläne** eine Spalte mit Kalender und Filtern.
 
-**Ctrl+B** blendet die Spalte der Seite, auf der du bist, aus oder ein, und alle Spalten haben dieselbe Breite. Eine Spalte, die mehr enthält, als hineinpasst, zeigt ihre Scrollleiste, und ihr Fuß blendet aus, solange weiter unten mehr steht.
+In einem breiten Fenster gilt dieselbe gespeicherte Breite auch für **Orte** unter **Dateien** und die Navigationsspalten auf den Seiten **Projekte**, **Posteingang**, **Git**, **Experimente** und **Jobs**. Diese Spalten bleiben bei **Strg+B** sichtbar. **Orte** blendest du unter **Dateien** mit der Schaltfläche für die Seitenleiste ein oder aus.
+
+Seiten wie **Nutzung** und **System** nutzen die ganze Breite.
+
+Eine Spalte, die mehr enthält, als hineinpasst, zeigt ihre Scrollleiste, und ihr Fuß blendet aus, solange weiter unten mehr steht.
 
 Während sich die Seite wieder verbindet, erscheint oben in der Spalte ein durchgestrichenes WLAN-Symbol. Ist keine Spalte zu sehen, erscheint es oben in der Leiste links.
 
@@ -611,7 +619,8 @@ Auf einem Mac verwendest du ⌘ überall dort, wo in dieser Tabelle Ctrl steht, 
 | Tasten | Was sie bewirken | Wo |
 | --- | --- | --- |
 | Ctrl+K | Öffnet oder schließt das Suchfeld | Überall, außer beim Tippen in einem Code-Editor oder Terminal |
-| Ctrl+B | Zeigt oder verbirgt die Spalte neben der Leiste: die Seitenleiste oder die von Apps, Agenten, Hilfe oder Einstellungen (die Leiste bleibt) | Überall auf einem Computer, außer in einem Code-Editor |
+| Ctrl+B | Blendet die Navigationsspalte ein oder aus. Die Leiste bleibt sichtbar | Am Computer unter Sitzungen, Apps, Agenten, Hilfe, Einstellungen, Browser oder Zeitpläne, außer in einem Code-Editor |
+| ← / → | Macht die linke Navigationsspalte auf allen Seiten schmaler oder breiter | Am Computer, wenn der rechte Rand der Spalte den Fokus hat |
 | Ctrl+` | Zeigt oder verbirgt das Terminal-Panel am unteren Rand | Auf einem Computer |
 | Ctrl+P | Schnellöffnen: springt anhand eines Teils des Namens zu einer Datei im Ordner, den die Seite „Dateien“ zeigt | Überall |
 | Ctrl+Z | Macht Anheften, Lösen, Archivieren, Wiederherstellen aus dem Archiv oder Zurückstellen innerhalb von 8 Sekunden rückgängig | Außerhalb von Textfeldern |
@@ -707,6 +716,7 @@ Nach der Tour weisen Tipps auf den Rest der App hin, jeweils einen Teil nach dem
 - „Finde die Sitzung, in der wir die Lissabon-Reise geplant haben, und hefte sie an.“
 - „Warum steht eine Sitzung, die auf das Zurücksetzen der Nutzung wartet, noch unter Aktiv?“
 - „Liste meine Sitzungen in der Seitenleiste nach Tagen auf, ohne die Ordnergruppen.“
+- „Wie mache ich die Spalte **Orte** unter **Dateien** mit der Tastatur breiter? Wird dann auch die Seitenleiste mit meinen Sitzungen breiter?“
 - „Erstelle einen Ordner namens Reisen und lege meine Lissabon-Sitzungen hinein.“
 - „Erstelle in meinem Projekt Abschlussarbeit einen Ordner namens Gutachten und lege diese Sitzung hinein.“
 - „Verschiebe meine Lissabon-Sitzungen in das Projekt Reisen.“

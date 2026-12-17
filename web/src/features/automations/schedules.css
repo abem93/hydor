@@ -1,5 +1,5 @@
 /* Schedules uses the app theme. The editor and the full calendar keep their own controls. */
-.scPage { height: 100%; display: flex; flex-direction: column; background: var(--bg); --sc-pad: clamp(16px,2.2vw,40px); --sc-left: clamp(216px,18vw,285px); --sc-right: clamp(328px,28vw,430px); color: var(--fg); font-size: 13px; line-height: 1.45; letter-spacing: -.12px; }
+.scPage { height: 100%; display: flex; flex-direction: column; background: var(--bg); --sc-pad: clamp(16px,2.2vw,40px); --sc-right: clamp(328px,28vw,430px); color: var(--fg); font-size: 13px; line-height: 1.45; letter-spacing: -.12px; }
 .scPage :is(.scHead,.scSide,.scContent,.scInspector) :where(h1,h2,span,input,small) { min-width: 0; }
 .scPage :is(.scHead,.scSide,.scMain,.scPanel,.scRuleName) { min-width: 0; }
 .scPage :is(.scHead,.scSide,.scContent,.scInspector) svg { flex-shrink: 0; }
@@ -11,7 +11,8 @@
 
 .scHead,.scName,.scViews,.scFind,.scLine,.scLine>div,.scDateBar,.scDateBar>div,.scAgentHead,.scActions,.scOwner,.scFootActions,.scNow,.scFoot,.scSummary>.scLine,.scTriggers,.scHist>button,.scSection,.scEventBody,.scRun,.scRule,.scRuleName,.scBadge { display: flex; align-items: center; gap: 8px; }
 .scHead { min-height: 50px; flex: none; padding: 6px 12px 6px 20px; gap: 10px; border-bottom: 1px solid var(--line); background: var(--panel); }
-.scHead .scName { width: calc(var(--sc-left) - 29px); }
+.scHead .scName { width: calc(var(--sc-left,clamp(216px,18vw,285px)) - 29px); }
+.scWide .scName { min-width: max-content; max-width: 28%; }
 .scViews { border-radius: 10px; background: var(--sidebar); border: 1px solid var(--line); gap: 2px; padding: 3px; }
 .scViews button,.scPage :is(.scLink,.scToday,.scChip) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--fg-3); font-size: 12.5px; font-weight: 510; padding: 6px 11px; border-radius: 7px; white-space: nowrap; line-height: 1.45; }
 .scViews button:hover,.scPage :is(.scLink,.scToday,.scChip):hover,.scSideLink:hover,.scDay:hover,.scStrip button:hover,.scRun:hover,.scHist>button:hover,.scRule:hover { background: var(--bg-2); color: var(--fg); }
@@ -31,6 +32,13 @@
 .scFullCalendar .scContent { max-width: 1280px; }
 .scSide,.scPanel,.scMain { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
 .scSide { background: var(--sidebar); border-right: 1px solid var(--line); padding: 20px 13px 13px; display: flex; flex-direction: column; gap: 19px; }
+.scWide .scSide { overflow-wrap: anywhere; }
+.scWide .scCal .scLine>div { flex: none; }
+@container (max-width:215px) {
+ .scWide .scSide { padding-inline: 5px; }
+ .scWide .scSide .scCal { padding-inline: 0; }
+ .scWide .scSide .scSideLink { gap: 6px; }
+}
 .scPanel { border-left: 1px solid var(--line); background: var(--panel); }
 .scSide>* { flex: none; }
 .scFoot { margin-top: auto; color: var(--fg-3); font-size: 11px; padding: 7px; }
@@ -159,18 +167,20 @@
  .scViews button>svg { display: none; }
  .scPage { --sc-right: 317px; --sc-pad: 14px; }
 }
+.scCompact .scWork { grid-template-columns: minmax(0,1fr); }
+.scCompact.scWide .scWork { grid-template-columns: var(--sc-left) minmax(0,1fr); }
+.scCompact .scPanel,.scCompact.scPhoneDetail .scMain { display: none; }
+.scCompact.scPhoneDetail .scPanel { display: block; border: 0; }
+.scCompact.scPhoneDetail .scEditing { display: flex; flex-direction: column; }
+.scCompact .scEditing > [role=form] { flex: 1; height: auto; }
+.scCompact .scInspector { max-width: 590px; margin-inline: auto; }
+.scCompact .scReturn { display: flex; align-items: center; border-bottom: 1px solid var(--line); padding: 7px 10px; flex: none; position: sticky; top: 0; z-index: 1; background: var(--panel); }
 @media(max-width:839px) {
- .scWork { grid-template-columns: minmax(0,1fr); }
- .scPanel,.scPhoneDetail .scMain,.scPhoneDetail .scHead,.scPhoneNav .scHead,.scPhoneNav .scPanel { display: none; }
- .scPhoneDetail .scPanel { display: block; border: 0; }
- .scPhoneDetail .scEditing { display: flex; flex-direction: column; }
- .scEditing > [role=form] { flex: 1; height: auto; }
- .scInspector { max-width: 590px; margin-inline: auto; }
+ .scPhoneDetail .scHead,.scPhoneNav .scHead,.scPhoneNav .scPanel { display: none; }
  .scFind input[type=search],.scSide select,.scDateBar select { font-size: 16px; }
  .scSideLink,.scDay,.scActions button { min-height: 40px; }
  .scDay { max-width: none; }
  .scMain,.scInspector { padding-bottom: max(24px,var(--safe-bottom)); }
- .scPage .scReturn { display: flex; align-items: center; border-bottom: 1px solid var(--line); padding: 7px 10px; flex: none; position: sticky; top: 0; z-index: 1; background: var(--panel); }
  .scDateBar { margin-bottom: 9px; }
  .scHead .scName { margin-right: 0; }
  .scHead .scName h1 { font-size: 19px; }

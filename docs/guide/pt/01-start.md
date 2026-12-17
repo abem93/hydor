@@ -30,12 +30,14 @@ Para ver as próximas execuções, abra **Agentes** → [**Agendamentos**](/agen
 O restante da tela se divide em três partes.
 
 - A **barra de ícones**, uma faixa estreita de ferramentas na extrema esquerda.
-- Uma **coluna** ao lado dela em algumas páginas: a **barra lateral** com suas sessões na página inicial e dentro de uma sessão, ou a lista própria de Apps, Agentes, Ajuda ou Configurações.
+- Em algumas páginas, uma **coluna de navegação** ao lado da barra de ícones, como a **barra lateral** com suas sessões ou a coluna **Locais** em **Arquivos**.
 - A página em que você está (a página inicial, uma sessão, Configurações…).
 
 No computador, a barra de ícones está sempre presente. No celular não há barra de ícones: a barra lateral é uma gaveta que desliza para dentro e também guarda as ferramentas (veja [Use o app no celular](#use-the-app-on-a-phone)).
 
-No computador, você pode deixar a coluna mais larga ou mais estreita, de 180 a 560 pixels: arraste a borda direita dela, ou clique na borda e pressione as setas para a esquerda e para a direita. A largura é a mesma para todas as colunas e fica guardada neste navegador.
+No computador, arraste a borda direita de qualquer coluna de navegação à esquerda para ajustar a largura. Para usar o teclado, pressione Tab até que a borda receba o foco e depois pressione ← ou →.
+
+Todas as colunas de navegação à esquerda usam a última largura que você definiu neste navegador (de 180 a 560 pixels). Se faltar espaço, a coluna fica temporariamente mais estreita. Quando você amplia a janela, a coluna volta à largura escolhida assim que há espaço suficiente.
 
 ### A barra de ícones
 
@@ -91,12 +93,18 @@ Em uma janela baixa demais para todos os blocos, a barra de ícones rola.
 
 ### Quais páginas têm uma coluna
 
+No computador, **Ctrl+B** (⌘B no Mac) mostra ou oculta as seguintes colunas. A barra de ícones continua visível.
+
 - A barra lateral com suas sessões aparece só na página inicial, em uma sessão e na revisão dela.
 - **Apps**, **Agentes**, **Ajuda** e **Configurações** têm uma coluna com sua própria lista e o botão **Ocultar barra lateral**. Os administradores veem o nome da página no alto da coluna.
 - A página **Navegador** mostra suas abas em uma coluna própria.
-- Em telas largas, **Projetos** e **Caixa de entrada** têm navegação própria, que continua visível quando você pressiona Ctrl+B. Páginas como **Uso** e **Sistema** ocupam toda a largura.
+- Em uma janela larga, **Agentes** → **Agendamentos** tem uma coluna com o calendário e os filtros.
 
-**Ctrl+B** oculta ou mostra a coluna da página em que você está, e todas as colunas têm a mesma largura. Uma coluna que contém mais do que cabe mostra sua barra de rolagem, e o pé dela esmaece enquanto há mais conteúdo abaixo.
+Em uma janela larga, a coluna **Locais** em **Arquivos** e as colunas de navegação de **Projetos**, **Caixa de entrada**, **Git**, **Experimentos** e **Jobs** usam a mesma largura salva. Essas colunas continuam visíveis quando você pressiona **Ctrl+B**. Para ocultar ou mostrar **Locais**, use o botão da barra lateral em **Arquivos**.
+
+Páginas como **Uso** e **Sistema** ocupam toda a largura.
+
+Uma coluna que contém mais do que cabe mostra sua barra de rolagem, e o pé dela esmaece enquanto há mais conteúdo abaixo.
 
 Enquanto a página se reconecta, um ícone de Wi-Fi riscado aparece no alto da coluna. Se nenhuma coluna estiver visível, ele aparece no alto da barra de ícones.
 
@@ -611,7 +619,8 @@ Em um Mac, use ⌘ onde a tabela diz Ctrl, exceto em Ctrl+` e Ctrl+Space, que co
 | Teclas | O que faz | Onde |
 | --- | --- | --- |
 | Ctrl+K | Abre ou fecha a caixa de busca | Em qualquer lugar, exceto ao digitar em um editor de código ou terminal |
-| Ctrl+B | Mostra ou oculta a coluna ao lado da barra de ícones: a barra lateral, ou a de Apps, de agentes, da Ajuda ou de Configurações (a barra de ícones fica) | Em qualquer lugar em um computador, exceto em um editor de código |
+| Ctrl+B | Mostra ou oculta a coluna de navegação. A barra de ícones continua visível | No computador, em Sessões, Apps, Agentes, Ajuda, Configurações, Navegador ou Agendamentos, fora dos editores de código |
+| ← / → | Diminui ou aumenta a largura da coluna de navegação à esquerda em todas as páginas | No computador, com o foco na borda direita da coluna |
 | Ctrl+` | Mostra ou oculta o painel do terminal na parte de baixo | Em um computador |
 | Ctrl+P | Abertura rápida: vai até um arquivo por parte do nome, na pasta que a página Arquivos mostra | Em qualquer lugar |
 | Ctrl+Z | Desfaz fixar, desafixar, arquivar, desarquivar ou adiar uma sessão, em até 8 segundos | Fora dos campos de texto |
@@ -707,6 +716,7 @@ Depois do tour, dicas mostram o resto do app, uma parte de cada vez, na primeira
 - "Encontre a sessão em que planejamos a viagem a Lisboa e fixe-a."
 - "Por que uma sessão que espera a renovação do uso continua em Ativas?"
 - "Liste minhas sessões na barra lateral por dia, sem os grupos de pastas."
+- “Como faço para alargar a coluna **Locais** em **Arquivos** com o teclado? A barra lateral com minhas sessões também vai ficar mais larga?”
 - "Crie uma pasta chamada Viagens e coloque nela minhas sessões de Lisboa."
 - "Crie uma pasta chamada Revisões dentro do meu projeto Tese e coloque esta sessão nela."
 - "Mova minhas sessões de Lisboa para o projeto Viagens."

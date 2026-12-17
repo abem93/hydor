@@ -8,10 +8,9 @@
   --jobs-pad: clamp(16px, 2vw, 30px);
 }
 .jobs-sidebar {
-  flex: none;
-  width: clamp(198px, 17.5vw, 264px);
   padding: 0 11px 20px;
   overflow-y: auto;
+  overflow-wrap: anywhere;
   border-right: 1px solid var(--line);
   background: var(--sidebar);
 }
@@ -46,7 +45,7 @@
 .jobs-scopes [data-job-scope="servers"] svg { color: var(--viz-4); }
 .jobs-scopes [data-job-scope="failed"] svg { color: var(--err); }
 .jobs-scopes [data-job-scope="finished"] svg { color: var(--ok); }
-.jobs-projects .tnum { margin-left: auto; color: var(--fg-3); font-size: 12px; }
+.jobs-projects .tnum { flex: none; margin-left: auto; color: var(--fg-3); font-size: 12px; }
 .jobs-scopes button:hover, .jobs-projects button:hover { background: var(--bg-2); color: var(--fg); }
 .jobs-scopes button[aria-pressed=true], .jobs-projects button[aria-pressed=true] {
   background: var(--accent-soft);
@@ -182,9 +181,15 @@
 }
 @container (max-width: 455px) {
   .jobs-search { flex-wrap: wrap; }
+  .jobs-workspace[data-wide=true] .jobs-search { flex-basis: 0; }
+  .jobs-workspace[data-wide=true] .jobs-group-head { flex-wrap: wrap; }
   .jobs-search > :first-child { flex-basis: 100%; }
   .jobs-filters { width: 100%; max-width: none; }
   .jobs-filters button { flex: 1 1 0; }
+}
+@container (max-width: 210px) {
+  .jobs-sidebar { padding-inline: 7px; }
+  .jobs-sidebar button { padding-inline: 6px; gap: 6px; }
 }
 @media (max-height: 520px) {
   .jobs-center { overflow-y: auto; }

@@ -18,6 +18,8 @@ import { goFull } from '../../lib/nav';
 import { toast, toastError } from '../../lib/store';
 import { LOCALE } from '../../i18n/locale';
 import { PageHeader } from '../layout/PageHeader';
+import { RAIL_WIDTH } from '../layout/Rail';
+import { NavPane, useNavWidth } from '../layout/SideColumn';
 import { ApprovalCard } from '../session/Approval';
 import { useConn } from '../connections/store';
 import { OutboxCard } from '../outbox/OutboxCard';
@@ -331,6 +333,10 @@ function Offline({ source, history, retry }: { source: Source; history: boolean;
 export function InboxPage() {
   const mobile = useIsMobile();
   const wide = useMediaQuery('(min-width: 1100px)');
+  const { width } = useNavWidth();
+  // Beside the filters, leave 256px for requests and 384px for the open form, or put the form below.
+  const roomForBoth = useMediaQuery(`(min-width: ${RAIL_WIDTH + width + 640}px)`);
+  const stacked = wide && !roomForBoth;
   const [box, setBox] = useState<Box>('open');
   const [scope, setScope] = useState('');
   const [kind, setKind] = useState<Kind>('all');
@@ -407,8 +413,10 @@ export function InboxPage() {
     if (!focus) return;
     reader.current?.scrollTo(0, 0);
     if (mobile) reader.current?.focus();
-    else list.current?.querySelector<HTMLElement>('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
   }, [focus?.id, mobile]);
+  useLayoutEffect(() => {
+    if (focus && !mobile) list.current?.querySelector<HTMLElement>('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
+  }, [focus?.id, mobile, stacked]);
   const filters = (
     <nav ref={choices} aria-label="Filters" className="space-y-1 p-2.5">
       <Filter icon={Inbox} active={!history && !suggestions} count={total} pick={() => switchBox('open')}>Needs you</Filter>
@@ -468,7 +476,11 @@ export function InboxPage() {
         )}
       />
       <div className="flex min-h-0 min-w-0 flex-1">
-        {wide && <aside className="w-[clamp(200px,17vw,260px)] shrink-0 overflow-y-auto border-r border-line bg-bg-1 pt-1">{filters}</aside>}
+        {wide && (
+          <NavPane>
+            <aside className="h-full min-h-0 w-full overflow-y-auto border-r border-line bg-bg-1 pt-1">{filters}</aside>
+          </NavPane>
+        )}
         <div className={cx('min-h-0 min-w-0 flex-1 flex-col', suggestions ? 'hidden' : 'flex')}>
           {!phoneDetail && (scope || (!history && options.length > 1)) && (
             <div className="flex min-h-12 shrink-0 items-center gap-2 border-b border-line px-2 md:px-4">
@@ -483,13 +495,13 @@ export function InboxPage() {
               )}
             </div>
           )}
-          <div className="flex min-h-0 min-w-0 flex-1">
+          <div className={cx('flex min-h-0 min-w-0 flex-1', stacked && 'flex-col')}>
             <div
               ref={list}
               className={cx(
                 'min-h-0 min-w-0 overflow-y-auto p-2',
                 phoneDetail && 'hidden',
-                focus ? 'w-[clamp(256px,26vw,376px)] shrink-0 border-r border-line' : 'flex-1',
+                !focus ? 'flex-1' : stacked ? 'max-h-[35%] shrink-0 border-b border-line' : 'w-[clamp(256px,26vw,376px)] max-w-[calc(100%-384px)] shrink-0 border-r border-line',
               )}
             >
               {!sources ? (
@@ -523,7 +535,7 @@ export function InboxPage() {
                 </>
               )}
             </div>
-            <section ref={reader} tabIndex={-1} aria-label="Details" className={cx('min-w-0 flex-1 overflow-y-auto focus:outline-none', !focus && 'hidden')}>
+            <section ref={reader} tabIndex={-1} aria-label="Details" className={cx('min-h-0 min-w-0 flex-1 overflow-y-auto focus:outline-none', !focus && 'hidden')}>
               {/* Keep unfinished answers and edited calls across filters and the phone's Back button. */}
               {pending.map((g) => (
                 <Activity key={g.id} mode={!history && g.id === focus?.id ? 'visible' : 'hidden'}>

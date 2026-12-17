@@ -9,6 +9,8 @@ import { toastError } from '../../lib/store';
 import { Button, Empty, Throbber, useMediaQuery } from '../../components/ui';
 import { LOCALE } from '../../i18n/locale';
 import { NavButton, PageHeader } from '../layout/PageHeader';
+import { RAIL_WIDTH } from '../layout/Rail';
+import { NavPane, useNavWidth } from '../layout/SideColumn';
 import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { SpaceMark } from '../spaces/parts';
 import { useSpaces } from '../spaces/state';
@@ -199,7 +201,9 @@ export function JobsPage() {
   const scope = pickedScope ?? (query.trim() ? 'all' : 'active');
   const timeline = view === 'timeline';
   const wide = useMediaQuery('(min-width: 960px)');
-  const inline = useMediaQuery('(min-width: 1100px)');
+  const { width } = useNavWidth();
+  // Leave room for both the list and the inspector, otherwise open details in the sheet.
+  const inline = useMediaQuery(`(min-width: ${Math.max(1100, RAIL_WIDTH + width + 760)}px)`);
   const params = new URLSearchParams(useSearch());
   const tag = params.get('tag') || undefined;
   const linkedJob = params.get('job');
@@ -303,11 +307,13 @@ export function JobsPage() {
   return (
     <div data-i18n="jobs" className="jobs-workspace" data-wide={wide}>
       {wide && (
-        <aside className="jobs-sidebar">
-          <h1 data-tip="jobs">Jobs</h1>
-          {scopesNav}
-          <ProjectLinks list={projectList} project={project} />
-        </aside>
+        <NavPane className="@container">
+          <aside className="jobs-sidebar h-full min-h-0 w-full">
+            <h1 data-tip="jobs">Jobs</h1>
+            {scopesNav}
+            <ProjectLinks list={projectList} project={project} />
+          </aside>
+        </NavPane>
       )}
       <div className="jobs-center">
         {!wide && (

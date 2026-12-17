@@ -4,6 +4,7 @@ import { addDate, type ScheduleWeek } from '@shared/schedules';
 import { spaceColor, type SpaceView } from '@shared/spaces';
 import { cx, IconButton } from '../../components/ui';
 import { api } from '../../lib/api';
+import { NavPane } from '../layout/SideColumn';
 import { fmtDate, monthRange, shiftMonth, tallies } from './ScheduleCalendar';
 import { ranges } from './ScheduleLists';
 import { inRange, matchesSource, type Range, type Schedule, type Source, type View } from './scheduleRows';
@@ -62,7 +63,8 @@ function MiniCalendar({ day, today, onDay, pool, revision }: {
   );
 }
 
-export function ScheduleSidebar({ day, today, tz, pool, items, projects, project, source, range, view, revision, onDay, onRange, onProject, onSource, onCalendar, onBack }: {
+export function ScheduleSidebar({ desktop, day, today, tz, pool, items, projects, project, source, range, view, revision, onDay, onRange, onProject, onSource, onCalendar, onBack }: {
+  desktop: boolean;
   day: string;
   today: string;
   tz: string;
@@ -81,8 +83,8 @@ export function ScheduleSidebar({ day, today, tz, pool, items, projects, project
   onCalendar: () => void;
   onBack: () => void;
 }) {
-  return (
-    <aside className="scSide" aria-label="Calendar and filters">
+  const filters = (
+    <aside className={cx('scSide', desktop && 'h-full min-h-0 w-full')} aria-label="Calendar and filters">
       <button type="button" className="scBackRow scLink" onClick={onBack}><ArrowLeft size={16} />Back</button>
       <MiniCalendar key={day} day={day} today={today} onDay={onDay} pool={pool} revision={revision} />
       <div className="scGroup">
@@ -121,4 +123,5 @@ export function ScheduleSidebar({ day, today, tz, pool, items, projects, project
       <div className="scFoot"><Clock3 size={14} /><span translate="no">{tz}</span></div>
     </aside>
   );
+  return desktop ? <NavPane className="@container">{filters}</NavPane> : filters;
 }

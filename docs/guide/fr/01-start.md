@@ -30,12 +30,14 @@ Pour voir les prochaines exécutions, ouvrez **Agents** → [**Planifications**]
 Le reste de l’écran se divise en trois parties.
 
 - La **barre d’icônes**, une bande étroite d’outils tout à gauche.
-- Une **colonne** à côté, sur certaines pages : la **barre latérale** avec vos sessions sur la page de démarrage et dans une session, ou la liste propre aux Apps, aux Agents, à l’Aide ou aux Paramètres.
+- Sur certaines pages, une **colonne de navigation** à côté de la barre d’icônes, comme la **barre latérale** qui liste vos sessions ou la colonne **Emplacements** dans **Fichiers**.
 - La page où vous vous trouvez (la page de démarrage, une session, les Paramètres…).
 
 Sur un ordinateur, la barre d’icônes est toujours présente. Sur un téléphone, il n’y a pas de barre d’icônes : la barre latérale est un tiroir qui s’ouvre en glissant et qui contient aussi les outils (voir [Utiliser l’app sur un téléphone](#use-the-app-on-a-phone)).
 
-Sur un ordinateur, vous pouvez élargir ou rétrécir la colonne, de 180 à 560 pixels : faites glisser son bord droit, ou cliquez sur le bord et appuyez sur les flèches gauche et droite du clavier. La largeur est la même pour toutes les colonnes et elle est conservée dans ce navigateur.
+Sur ordinateur, faites glisser le bord droit d’une colonne de navigation située à gauche pour en régler la largeur. Au clavier, appuyez sur Tab jusqu’à ce que le bord soit en surbrillance, puis sur ← ou →.
+
+Toutes les colonnes de navigation à gauche reprennent la dernière largeur que vous avez choisie dans ce navigateur (de 180 à 560 pixels). Si la place manque, la colonne se rétrécit temporairement. Quand vous élargissez la fenêtre, la colonne retrouve la largeur choisie dès qu’il y a assez de place.
 
 ### La barre d’icônes
 
@@ -91,12 +93,18 @@ Dans une fenêtre trop basse pour afficher toutes les tuiles, la barre d’icôn
 
 ### Les pages qui ont une colonne
 
+Sur ordinateur, **Ctrl+B** (⌘B sur Mac) affiche ou masque les colonnes suivantes. La barre d’icônes reste visible.
+
 - La barre latérale avec vos sessions ne s’affiche que sur la page de démarrage, dans une session et dans sa relecture.
 - **Apps**, **Agents**, **Aide** et **Paramètres** ont chacun une colonne avec leur propre liste et le bouton **Masquer la barre latérale**. Les administrateurs voient le nom de la page en haut de la colonne.
 - La page **Navigateur** affiche ses onglets dans une colonne à elle.
-- Sur grand écran, **Projets** et **Boîte de réception** ont leur propre navigation, qui reste visible quand vous appuyez sur Ctrl+B. Les pages comme **Utilisation** et **Système** occupent toute la largeur.
+- Dans une fenêtre large, **Agents** → **Planifications** affiche une colonne avec le calendrier et les filtres.
 
-**Ctrl+B** masque ou affiche la colonne de la page où vous vous trouvez, et toutes les colonnes ont la même largeur. Une colonne qui contient plus que ce qui tient affiche sa barre de défilement, et son pied s’estompe tant qu’il reste du contenu en dessous.
+Dans une fenêtre large, la colonne **Emplacements** de **Fichiers** et les colonnes de navigation de **Projets**, **Boîte de réception**, **Git**, **Expériences** et **Jobs** reprennent la même largeur enregistrée. Ces colonnes restent visibles quand vous appuyez sur **Ctrl+B**. Pour masquer ou afficher **Emplacements**, utilisez le bouton de la barre latérale dans **Fichiers**.
+
+Les pages comme **Utilisation** et **Système** occupent toute la largeur.
+
+Une colonne qui contient plus que ce qui tient affiche sa barre de défilement, et son pied s’estompe tant qu’il reste du contenu en dessous.
 
 Pendant la reconnexion, une icône Wi-Fi barrée apparaît en haut de la colonne. Si aucune colonne n’est visible, elle apparaît en haut de la barre d’icônes.
 
@@ -611,7 +619,8 @@ Sur Mac, utilisez ⌘ là où ce tableau indique Ctrl, sauf pour Ctrl+` et Ctrl+
 | Touches | Action | Où |
 | --- | --- | --- |
 | Ctrl+K | Ouvre ou ferme la zone de recherche | Partout, sauf pendant la saisie dans un éditeur de code ou un terminal |
-| Ctrl+B | Affiche ou masque la colonne à côté de la barre d’icônes : la barre latérale, ou celle des Apps, des agents, de l’Aide ou des Paramètres (la barre d’icônes reste) | Partout sur ordinateur, sauf dans un éditeur de code |
+| Ctrl+B | Affiche ou masque la colonne de navigation. La barre d’icônes reste visible | Sur ordinateur, dans Sessions, Apps, Agents, Aide, Paramètres, Navigateur ou Planifications, hors des éditeurs de code |
+| ← / → | Rétrécit ou élargit la colonne de navigation de gauche sur toutes les pages | Sur ordinateur, quand le bord droit de la colonne est en surbrillance |
 | Ctrl+` | Affiche ou masque le panneau du terminal en bas | Sur ordinateur |
 | Ctrl+P | Ouverture rapide : accéder à un fichier à partir d’une partie de son nom, dans le dossier que montre la page Fichiers | Partout |
 | Ctrl+Z | Annule un épinglage, un désépinglage, un archivage, un désarchivage ou une mise en pause, dans les 8 secondes | En dehors des champs de texte |
@@ -707,6 +716,7 @@ Après la visite, des astuces signalent le reste de l’app, une partie à la fo
 - « Retrouve la session où nous avons préparé le voyage à Lisbonne et épingle-la. »
 - « Pourquoi une session qui attend la réinitialisation de son utilisation est-elle toujours dans Actives ? »
 - « Liste mes sessions de la barre latérale par jour, sans les groupes de dossiers. »
+- « Comment élargir la colonne **Emplacements** dans **Fichiers** avec le clavier ? La barre latérale de mes sessions s’élargira-t-elle aussi ? »
 - « Crée un dossier nommé Voyages et mets-y mes sessions sur Lisbonne. »
 - « Crée un dossier nommé Relectures dans mon projet Thèse et mets-y cette session. »
 - « Déplace mes sessions sur Lisbonne vers le projet Voyages. »

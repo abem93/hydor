@@ -30,12 +30,14 @@ To see what runs next, open **Agents** → [**Schedules**](/agents/schedules). T
 The rest of the screen has three parts.
 
 - The **rail**, a narrow strip of tools at the far left.
-- A **column** beside it on some pages: the **sidebar** with your sessions on the start page and in a session, or the Apps', Agents', Help's or Settings' own list.
+- A **navigation column** beside it on some pages, such as the **sidebar** with your sessions or **Places** in **Files**.
 - The page you are on (the start page, a session, Settings…).
 
 The rail is always there on a computer. On a phone there is no rail: the sidebar is a drawer that slides in and holds the tools too (see [Use the app on a phone](#use-the-app-on-a-phone)).
 
-On a computer you can make the column wider or narrower, from 180 to 560 pixels: drag its right edge, or click the edge and press the left and right arrow keys. The width is the same for every column and is kept in this browser.
+On a computer, drag the right edge of any left navigation column to resize it. To use the keyboard, press Tab until the edge has focus, then press ← or →.
+
+All left navigation columns use the last width you set in this browser (180 to 560 pixels). If space is tight, the column narrows to fit. When you widen the window, the column returns to your chosen width as soon as there’s room.
 
 ### The rail
 
@@ -91,12 +93,18 @@ In a window too short for every tile, the rail scrolls.
 
 ### Which pages have a column
 
+On a computer, **Ctrl+B** (⌘B on a Mac) shows or hides the following columns. The rail stays visible.
+
 - The sidebar with your sessions shows only on the start page, in a session and in its review.
 - **Apps**, **Agents**, **Help** and **Settings** each have a column with their own list and **Hide sidebar**. Administrators see the page name at the top of the column.
 - The **Browser** page shows its tabs in a column of its own.
-- On wide screens, **Projects** and **Inbox** have their own navigation that stays in place when you press Ctrl+B. Pages such as **Usage** and **System** use the whole width.
+- In a wide window, **Agents** → **Schedules** has a column with the calendar and filters.
 
-**Ctrl+B** hides or shows the column of the page you are on, and every column has the same width. A column that holds more than fits shows its scroll bar, and its foot fades while there is more below.
+When there’s room, **Files** shows **Places** in a column. It shares your saved width with the navigation columns in **Projects**, **Inbox**, **Git**, **Experiments** and **Jobs**. **Ctrl+B** leaves these columns in place. To hide or show **Places**, use the sidebar button in **Files**.
+
+Pages such as **Usage** and **System** use the whole width.
+
+A column that holds more than fits shows its scroll bar, and its foot fades while there is more below.
 
 While the page reconnects, a crossed-out Wi-Fi icon appears at the top of the column. If no column is visible, look at the top of the rail.
 
@@ -611,7 +619,8 @@ On a Mac, use ⌘ where this table says Ctrl, except for Ctrl+` and Ctrl+Space, 
 | Keys | What it does | Where |
 | --- | --- | --- |
 | Ctrl+K | Opens or closes the search box | Anywhere, except while typing in a code editor or terminal |
-| Ctrl+B | Shows or hides the column beside the rail: the sidebar, or the Apps', Agents', Help's or Settings' (the rail stays) | Anywhere on a computer, except in a code editor |
+| Ctrl+B | Shows or hides the navigation column. The rail stays visible | On a computer in Sessions, Apps, Agents, Help, Settings, Browser or Schedules, outside code editors |
+| ← / → | Narrows or widens the left navigation column on all pages | On a computer, with the column’s right edge focused |
 | Ctrl+` | Shows or hides the terminal panel at the bottom | On a computer |
 | Ctrl+P | Quick open: jump to a file by part of its name, in the folder the Files page shows | Anywhere |
 | Ctrl+Z | Undoes a pin, unpin, archive, unarchive or snooze, within 8 seconds | Outside text fields |
@@ -707,6 +716,7 @@ After the tour, tips point out the rest of the app, one part at a time, the firs
 - "Find the session where we planned the Lisbon trip and pin it."
 - "Why is a session waiting for its usage reset still in Active?"
 - "List my sessions in the sidebar by day, without the folder groups."
+- “How can I widen **Places** in **Files** with the keyboard? Will my sessions sidebar get wider too?”
 - "Make a folder called Trips and put my Lisbon sessions in it."
 - "Make a folder called Reviews inside my Thesis project and put this session in it."
 - "Move my Lisbon sessions to the Trips project."

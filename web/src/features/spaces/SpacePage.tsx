@@ -135,8 +135,8 @@ function Top({ s, view, tab, onTab, memory, files, page }: { s: Space; view?: Sp
           </div>
           {s.sync && <SyncBadge s={s} className="mt-0.5 max-w-full" />}
         </div>
-        {canAgents && <Button size="sm" variant="primary" icon={<SquarePen size={14} />} onClick={() => startInSpace(s)} aria-label={tr(`New session in ${s.name}`)} title={tr(`New session in ${s.name}`)} className="max-sm:w-8 max-sm:px-0">
-          <span className="max-sm:hidden">New session</span>
+        {canAgents && <Button size="sm" variant="primary" icon={<SquarePen size={14} />} onClick={() => startInSpace(s)} aria-label={tr(`New session in ${s.name}`)} title={tr(`New session in ${s.name}`)} className="max-sm:w-8 max-sm:px-0 @max-[480px]/project:w-8 @max-[480px]/project:px-0">
+          <span className="max-sm:hidden @max-[480px]/project:hidden">New session</span>
         </Button>}
         <SpaceMenu s={s} />
         {page ? <WorkspaceSearch /> : (

@@ -13,6 +13,7 @@ import { BranchSwitcher } from './BranchSwitcher';
 import { BranchesTab } from './BranchesTab';
 import { ChangesList, ChangesTab, useChanges } from './ChangesTab';
 import { NavButton, PageHeader } from '../layout/PageHeader';
+import { NavPane, useNavWidth } from '../layout/SideColumn';
 import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { HistoryTab } from './HistoryTab';
 import { askAgent, FailureBox, filesN, repoUrl, TABS, useWidth, type Tab } from './parts';
@@ -59,8 +60,9 @@ export function RepoView({ path, onChanged, onBack, onRemoved, picker, actions }
   const [remotes, setRemotes] = useState(false);
   const [confirm, confirmNode] = useConfirm();
   const [box, width] = useWidth<HTMLDivElement>();
+  const { width: navWidth } = useNavWidth();
   const docked = !phone && width >= 840;
-  const wide = !phone && width - (docked ? 284 : 0) >= 700;
+  const wide = !phone && width - (docked ? navWidth : 0) >= 700;
   const sidebar = !docked && showFiles;
   const changes = useChanges(path, repo);
   useEffect(() => {
@@ -189,37 +191,40 @@ export function RepoView({ path, onChanged, onBack, onRemoved, picker, actions }
     { value: 'branches' as const, icon: <GitBranch size={15} />, label: <span data-intro="git-branches">Branches</span>, title: 'Branches' },
     { value: 'stashes' as const, icon: <PackageOpen size={15} />, label: <span><span>Stashes</span>{repo.stashes.length > 0 && <span className="tnum ml-1 text-accent">{repo.stashes.length}</span>}</span>, title: 'Stashes' },
   ];
+  const navigation = (
+    <aside
+      aria-label="Repository"
+      className={cx('min-h-0 shrink-0 flex-col overflow-y-auto bg-bg-1', docked ? 'git-nav flex h-full w-full border-r border-line' : sidebar ? 'flex w-full' : 'hidden')}
+      onKeyDown={(e) => {
+        if (sidebar && e.key === 'Escape' && e.currentTarget.contains(e.target as Node)) setShowFiles(false);
+      }}
+    >
+      <div className="git-nav-heading flex min-h-[46px] shrink-0 items-center gap-0.5 px-2">
+        {onBack && <IconButton label="All repositories" onClick={onBack}><ArrowLeft size={17} /></IconButton>}
+        <h2 className="min-w-0 flex-1 truncate px-1.5 text-[13px] font-semibold">Repository</h2>
+        {actions}
+        {sidebar && <WorkspaceSearch />}
+        {sidebar && <IconButton ref={closeButton} label="Close" onClick={() => setShowFiles(false)}><X size={17} /></IconButton>}
+      </div>
+      <div className="shrink-0 space-y-2 px-3 pb-2">
+        {picker}
+        <BranchSwitcher repo={repo} apply={apply} confirm={confirm} />
+        <div data-intro="git-sync" className="flex flex-wrap items-center gap-1">
+          <div className="min-w-28 flex-1"><Standing repo={repo} onRemotes={() => setRemotes(true)} /></div>
+          <div className="git-sync-actions ml-auto flex items-center gap-1">
+            <SyncButton repo={repo} sync={sync} />
+            <RepoMenu repo={repo} apply={apply} sync={sync} confirm={confirm} onRemotes={() => setRemotes(true)} onRemoved={onRemoved} />
+          </div>
+        </div>
+      </div>
+      <ChangesList ctx={ctx} changes={changes} active={tab === 'changes'} />
+    </aside>
+  );
   return frame(
     <>
       <RemotesDialog repo={repo} apply={apply} open={remotes} onClose={() => setRemotes(false)} />
       <div className="flex min-h-0 flex-1 pt-[var(--safe-top)]">
-        <aside
-          aria-label="Repository"
-          className={cx('min-h-0 shrink-0 flex-col overflow-y-auto bg-bg-1', docked ? 'flex w-[284px] border-r border-line' : sidebar ? 'flex w-full' : 'hidden')}
-          onKeyDown={(e) => {
-            if (sidebar && e.key === 'Escape' && e.currentTarget.contains(e.target as Node)) setShowFiles(false);
-          }}
-        >
-          <div className="flex min-h-[46px] shrink-0 items-center gap-0.5 px-2">
-            {onBack && <IconButton label="All repositories" onClick={onBack}><ArrowLeft size={17} /></IconButton>}
-            <h2 className="min-w-0 flex-1 truncate px-1.5 text-[13px] font-semibold">Repository</h2>
-            {actions}
-            {sidebar && <WorkspaceSearch />}
-            {sidebar && <IconButton ref={closeButton} label="Close" onClick={() => setShowFiles(false)}><X size={17} /></IconButton>}
-          </div>
-          <div className="shrink-0 space-y-2 px-3 pb-2">
-            {picker}
-            <BranchSwitcher repo={repo} apply={apply} confirm={confirm} />
-            <div data-intro="git-sync" className="flex flex-wrap items-center gap-1">
-              <div className="min-w-28 flex-1"><Standing repo={repo} onRemotes={() => setRemotes(true)} /></div>
-              <div className="ml-auto flex items-center gap-1">
-                <SyncButton repo={repo} sync={sync} />
-                <RepoMenu repo={repo} apply={apply} sync={sync} confirm={confirm} onRemotes={() => setRemotes(true)} onRemoved={onRemoved} />
-              </div>
-            </div>
-          </div>
-          <ChangesList ctx={ctx} changes={changes} active={tab === 'changes'} />
-        </aside>
+        {docked ? <NavPane>{navigation}</NavPane> : navigation}
         <div className={cx('min-h-0 min-w-0 flex-1 flex-col', sidebar ? 'hidden' : 'flex')}>
           <header className="git-toolbar flex min-h-[46px] shrink-0 items-center gap-3 border-b border-line py-1 pr-3 pl-5 max-md:gap-1 max-md:px-2">
             <NavButton />

@@ -30,12 +30,14 @@ Para ver qué se ejecutará a continuación, abre **Agentes** → [**Programacio
 El resto de la pantalla se divide en tres partes.
 
 - La **barra de iconos**, una franja estrecha de herramientas en el extremo izquierdo.
-- Una **columna** a su lado en algunas páginas: la **barra lateral** con tus sesiones en la página de inicio y dentro de una sesión, o la lista propia de Apps, Agentes, Ayuda o Configuración.
+- En algunas páginas, una **columna de navegación** a su lado, como la **barra lateral** con tus sesiones o la columna **Lugares** de **Archivos**.
 - La página en la que estás (la página de inicio, una sesión, Configuración…).
 
 En una computadora, la barra de iconos siempre está. En un teléfono no hay barra de iconos: la barra lateral es un cajón que se desliza y también contiene las herramientas (consulta [Usar la app en un teléfono](#use-the-app-on-a-phone)).
 
-En una computadora puedes hacer la columna más ancha o más estrecha, de 180 a 560 píxeles: arrastra su borde derecho, o haz clic en el borde y pulsa las teclas de flecha izquierda y derecha. El ancho es el mismo para todas las columnas y se conserva en este navegador.
+En la computadora, arrastra el borde derecho de cualquier columna de navegación de la izquierda para cambiar su ancho. Si usas el teclado, pulsa Tab hasta que el borde tenga el foco y luego pulsa ← o →.
+
+Todas las columnas de navegación de la izquierda usan el último ancho que elegiste en este navegador (de 180 a 560 píxeles). Si falta espacio, la columna se estrecha temporalmente. Al ampliar la ventana, la columna recupera el ancho que elegiste en cuanto hay espacio suficiente.
 
 ### La barra de iconos
 
@@ -91,12 +93,18 @@ En una ventana demasiado baja para todos los iconos, la barra de iconos se despl
 
 ### Qué páginas tienen una columna
 
+En la computadora, **Ctrl+B** (⌘B en un Mac) muestra u oculta las siguientes columnas. La barra de iconos sigue visible.
+
 - La barra lateral con tus sesiones solo aparece en la página de inicio, dentro de una sesión y en su revisión.
 - **Apps**, **Agentes**, **Ayuda** y **Configuración** tienen una columna con su propia lista y el botón **Ocultar barra lateral**. Los administradores ven el nombre de la página en la parte superior de la columna.
 - La página **Navegador** muestra sus pestañas en una columna propia.
-- En pantallas anchas, **Proyectos** y **Bandeja de entrada** tienen su propia navegación, que permanece visible al pulsar Ctrl+B. Páginas como **Uso** y **Sistema** ocupan todo el ancho.
+- En una ventana ancha, **Agentes** → **Programaciones** tiene una columna con el calendario y los filtros.
 
-**Ctrl+B** oculta o muestra la columna de la página en la que estás, y todas las columnas tienen el mismo ancho. Una columna que contiene más de lo que cabe muestra su barra de desplazamiento, y su pie se desvanece mientras haya más contenido debajo.
+En una ventana ancha, **Lugares** en **Archivos** y las columnas de navegación de **Proyectos**, **Bandeja de entrada**, **Git**, **Experimentos** y **Jobs** usan el mismo ancho guardado. Estas columnas siguen visibles al pulsar **Ctrl+B**. Para ocultar o mostrar **Lugares**, usa el botón de la barra lateral en **Archivos**.
+
+Páginas como **Uso** y **Sistema** ocupan todo el ancho.
+
+Una columna que contiene más de lo que cabe muestra su barra de desplazamiento, y su pie se desvanece mientras haya más contenido debajo.
 
 Mientras la página se vuelve a conectar, aparece un icono de Wi-Fi tachado en la parte superior de la columna. Si no hay ninguna columna visible, aparece arriba en la barra de iconos.
 
@@ -611,7 +619,8 @@ En Mac, usa ⌘ donde esta tabla dice Ctrl, salvo en Ctrl+` y Ctrl+Space, que si
 | Teclas | Qué hace | Dónde |
 | --- | --- | --- |
 | Ctrl+K | Abre o cierra el cuadro de búsqueda | En cualquier lugar, salvo al escribir en un editor de código o en una terminal |
-| Ctrl+B | Muestra u oculta la columna junto a la barra de iconos: la barra lateral, o la de Apps, Agentes, Ayuda o Configuración (la barra de iconos se queda) | En cualquier lugar de una computadora, salvo en un editor de código |
+| Ctrl+B | Muestra u oculta la columna de navegación. La barra de iconos sigue visible | En la computadora, en Sesiones, Apps, Agentes, Ayuda, Configuración, Navegador o Programaciones, fuera de los editores de código |
+| ← / → | Reduce o aumenta el ancho de la columna de navegación izquierda en todas las páginas | En la computadora, con el foco en el borde derecho de la columna |
 | Ctrl+` | Muestra u oculta el panel de la terminal en la parte inferior | En una computadora |
 | Ctrl+P | Apertura rápida: salta a un archivo por una parte de su nombre, en la carpeta que muestra la página Archivos | En cualquier lugar |
 | Ctrl+Z | Deshace una acción de fijar, dejar de fijar, archivar, desarchivar o posponer, en un plazo de 8 segundos | Fuera de los campos de texto |
@@ -707,6 +716,7 @@ Después del recorrido, unos consejos señalan el resto de la app, una parte cad
 - “Busca la sesión en la que planificamos el viaje a Lisboa y fíjala.”
 - “¿Por qué una sesión que espera el reinicio de su uso sigue en Activas?”
 - “Muestra mis sesiones en la barra lateral por día, sin los grupos de carpetas.”
+- “¿Cómo puedo ensanchar la columna **Lugares** de **Archivos** con el teclado? ¿Se ensanchará también la barra lateral de mis sesiones?”
 - “Crea una carpeta llamada Viajes y pon dentro mis sesiones de Lisboa.”
 - “Crea una carpeta llamada Revisiones dentro de mi proyecto Tesis y pon esta sesión en ella.”
 - “Mueve mis sesiones de Lisboa al proyecto Viajes.”

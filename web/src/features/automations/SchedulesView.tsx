@@ -1,6 +1,6 @@
 // /agents/schedules has its own navigation. The calendar knows when things happen,
 // /api/tasks supplies the definitions for the inspector and the in-place editor.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
   ArrowLeft, Bot, Calendar, CalendarClock, Copy, History, LayoutDashboard, MonitorUp, PanelLeft, Pause, Pencil, Play, Plus, Search, Trash2, X,
 } from 'lucide-react';
@@ -15,6 +15,7 @@ import { toast, toastError, useApp, useUI } from '../../lib/store';
 import { loadActivity, scheduleDraft } from '../assistants/agentsState';
 import { useAssistantsState } from '../assistants/state';
 import { BackButton, NavButton } from '../layout/PageHeader';
+import { useNavWidth } from '../layout/SideColumn';
 import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { ContextMenu, type ContextMenuAt, type MenuEntry } from '../pages/common/menus';
 import { draftOf, TaskEditor } from '../settings/TasksSettings';
@@ -70,9 +71,12 @@ export function SchedulesView() {
   const spaces = useSpaces();
   const boot = useApp((s) => s.boot);
   const mobile = useIsMobile();
-  const compact = useMediaQuery('(max-width: 839px)');
   const wide = useMediaQuery('(min-width: 1150px)');
   const sideOpen = useUI((s) => s.sideOpen);
+  const sidebar = wide && sideOpen;
+  const { width } = useNavWidth();
+  // The list and details share one column when the space beside the filters is narrow.
+  const compact = useMediaQuery(`(max-width: ${839 + (sidebar ? width : 0)}px)`);
   const [view, setView] = useState<View>('agenda');
   const [date, setDate] = useState<string | null>(null);
   const [mode, setMode] = useState<CalendarMode>('week');
@@ -101,7 +105,6 @@ export function SchedulesView() {
   const data = result?.data;
   const project = spaces?.find((s) => s.id === projectId);
   const day = date ?? data?.today;
-  const sidebar = wide && sideOpen;
   const items = useMemo(() => {
     const list: Schedule[] = [];
     if (!result) return list;
@@ -304,7 +307,8 @@ export function SchedulesView() {
   return (
     <div
       data-i18n="schedules"
-      className={cx('scPage', sidebar && 'scWide', nav && 'scPhoneNav', showDetail && 'scPhoneDetail', searching && 'scSearching', view === 'calendar' && !editor && 'scFullCalendar')}
+      style={sidebar ? { '--sc-left': `${width}px` } as CSSProperties : undefined}
+      className={cx('scPage', sidebar && 'scWide', compact && 'scCompact', nav && 'scPhoneNav', showDetail && 'scPhoneDetail', searching && 'scSearching', view === 'calendar' && !editor && 'scFullCalendar')}
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || e.defaultPrevented || e.nativeEvent.isComposing || !e.currentTarget.contains(e.target as Node)) return;
         if (nav || editor || compact && detail) close();
@@ -341,7 +345,7 @@ export function SchedulesView() {
       </header>
       <div className="scWork">
         {(sidebar || nav) && (
-          <ScheduleSidebar day={day} today={data.today} tz={data.tz} pool={pool} items={items} projects={spaces ?? []} project={project?.id}
+          <ScheduleSidebar desktop={sidebar} day={day} today={data.today} tz={data.tz} pool={pool} items={items} projects={spaces ?? []} project={project?.id}
             source={source} range={range} view={view} revision={revision} onDay={showDay} onRange={(r) => changeView('agents', r)}
             onProject={(id) => { reset(); setProjectId(id); }} onSource={(s) => { reset(); setSource(s); }} onCalendar={showCalendar} onBack={close} />
         )}

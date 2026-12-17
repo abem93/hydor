@@ -535,7 +535,7 @@ function CommitBox({ ctx, picked, onStash }: { ctx: RepoCtx; picked: GitFileStat
           Amend the last commit
         </label>
       )}
-      <div className="flex flex-wrap gap-2">
+      <div className="git-commit-actions flex flex-wrap gap-2">
         <Button size="sm" variant="primary" className="flex-1 max-md:h-11" icon={<Check size={14} />} aria-keyshortcuts="Control+Enter Meta+Enter" disabled={!ready} onClick={() => commit(false)} title={`${picked.length === 1 ? '1 file' : filesN(picked.length)} (Ctrl+Enter)`}>
           {busy === 'commit' ? (amending ? 'Amending…' : 'Committing…') : amending ? 'Amend' : 'Commit'}
           {!busy && <span className="tnum rounded bg-accent-fg/15 px-1 text-[11px]" title={`${picked.length} of ${repo.files.length} in the commit`}>{picked.length}</span>}

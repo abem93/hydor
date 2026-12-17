@@ -309,6 +309,7 @@ On a Mac, the app puts the command on your PATH by itself.
   recent sessions and open when there are none.
 - While a new session starts, you can draft a follow-up and send it when ready.
 - The [message queue](docs/guide/02-sessions.md#manage-the-queue) previews the next message. Open it to read, edit or reorder waiting messages. If delivery is paused, resume the queue or send just one message.
+- Drag the right edge of a desktop sidebar to resize it. Hydor remembers that width as you switch sections and reopen the app.
 - [Sessions](docs/guide/02-sessions.md#follow-the-work-in-a-session) open directly in the conversation.
   Switch sessions in the sidebar or the phone drawer. The header names the program. **Details** includes
   **Output** and **Activity**. The [session plan](docs/guide/02-sessions.md#the-plan) shows active and upcoming

@@ -6,7 +6,6 @@
   --files-selection: linear-gradient(105deg, var(--files-tint), transparent), var(--accent-soft);
 }
 .files-side {
-  width: clamp(198px, 18cqw, 240px);
   background: linear-gradient(165deg, var(--files-tint), transparent 32%), var(--sidebar);
 }
 .files-side .files-place { height: 33px; margin-block: 1px; font-size: 13px; }
@@ -88,7 +87,12 @@
 @container (max-width: 680px) {
   .files-bar { flex-wrap: wrap; }
   .files-ops { width: 100%; }
-  .files-filter { flex: 1; }
+  .files-filter { flex: 1; min-width: 0; }
+}
+@container (max-width: 380px) {
+  .files-bar { padding-inline: 8px; }
+  .files-ops { gap: 2px; }
+  .files-filter { margin-right: 0; }
 }
 .files-browser {
   container: listing / inline-size;

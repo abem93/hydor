@@ -13,6 +13,7 @@ import { useApp, useUI } from '../../lib/store';
 import { FolderFinder } from '../../components/FolderPicker';
 import { cx, Throbber, IconButton, MenuBack, Popover, SheetsOnPhone, useIsMobile, useMediaQuery } from '../../components/ui';
 import { PageHeader } from '../layout/PageHeader';
+import { NavPane, useNavWidth } from '../layout/SideColumn';
 import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { rememberFilesPlace } from './place';
 import { dropInto, folderUrl, goFolder, takesDrop } from './actions';
@@ -61,6 +62,7 @@ const IN_EDITOR = {
   sheet: { label: 'Open in the spreadsheet editor', icon: <Sheet size={14} /> },
   tex: { label: 'Open in the LaTeX editor', icon: <Sigma size={14} /> },
 };
+const ASK_PANEL_WIDTH = 400;
 
 /**
  * A file: notebooks open as notebooks (with their JSON a click away); Word, Excel and LaTeX files in the editor of
@@ -70,20 +72,29 @@ const IN_EDITOR = {
  * `embedded`: in a dialog over another page (FilePeek), showing documents as they look first. A file opened at a line
  * (a search's match) shows as text, at that line.
  */
-export function FileView({ path, line, embedded, narrow, onDirty }: { path: string; line?: number; embedded?: boolean; narrow?: boolean; onDirty?: (dirty: boolean) => void }) {
+export function FileView({ path, line, embedded, narrow, onDirty, contentWidth }: {
+  path: string;
+  line?: number;
+  embedded?: boolean;
+  narrow?: boolean;
+  onDirty?: (dirty: boolean) => void;
+  contentWidth?: number;
+}) {
   const saveFirst = useRef<(() => Promise<boolean>) | null>(null);
-  const wide = useMediaQuery('(min-width: 1100px)');
+  // Leave at least 320px for the editor between Places and the Ask panel.
+  const wide = useMediaQuery('(min-width: 1100px)') && (contentWidth == null || contentWidth >= ASK_PANEL_WIDTH + 320);
   const ask = useFileAsk();
   if (embedded) return <FileBody path={path} line={line} embedded narrow={narrow} onDirty={onDirty} />;
   // Ask an agent about the file: beside it on a wide screen, over it otherwise (folding away to watch it change).
   const panel = ask.open && <FileAskPanel path={path} beforeSend={() => saveFirst.current?.() ?? Promise.resolve(true)} className={wide ? 'w-[400px] shrink-0 border-l border-line' : undefined} />;
+  const compact = contentWidth != null && contentWidth - (wide && ask.open ? ASK_PANEL_WIDTH : 0) < 640;
   return (
     <div className="flex h-full min-h-0">
       <div className="min-w-0 flex-1">
-        <FileBody path={path} line={line} onDirty={onDirty} saveFirst={saveFirst} />
+        <FileBody path={path} line={line} narrow={compact} onDirty={onDirty} saveFirst={saveFirst} />
       </div>
       {wide && (
-        <SlideColumn open={!!panel} width={400}>
+        <SlideColumn open={!!panel} width={ASK_PANEL_WIDTH}>
           {panel || null}
         </SlideColumn>
       )}
@@ -93,7 +104,7 @@ export function FileView({ path, line, embedded, narrow, onDirty }: { path: stri
   );
 }
 
-/** The file itself; `saveFirst` (the Files page, not a dialog) brings the Ask button. `narrow`: where there is little room across (the panel beside a conversation). */
+/** The Files page passes `saveFirst` for the Ask button. Use `narrow` where Places or a conversation leaves little room. */
 function FileBody({
   path,
   line,
@@ -326,9 +337,12 @@ export function FilesPage({ path, line, search }: { path: string | null; line?: 
   const [collapsed, setCollapsed] = useState(false);
   const [inspector, setInspector] = useState(true);
   const [overlay, setOverlay] = useState(false);
+  const { width: navWidth } = useNavWidth();
   const fold = !mobile && pageWidth > 0 && pageWidth < 680;
-  const small = pageWidth < 980;
   const side = !fold && !collapsed;
+  const contentWidth = pageWidth - (side ? navWidth : 0);
+  // Keep the inspector over the folder when its toolbar already needs two rows.
+  const small = pageWidth < 980 || contentWidth <= 680;
   const url = path ? null : search ? searchUrl(query) : place === 'folder' ? folderUrl(dir, params.get('sel') ?? undefined) : `/files?place=${place}`;
   const folders = useFolderTabs(url, root);
   const { tab } = folders;
@@ -474,16 +488,18 @@ export function FilesPage({ path, line, search }: { path: string | null; line?: 
       style={{ '--files-preview-width': `${Math.max(266, Math.min(pageWidth * .24, 312))}px` } as React.CSSProperties}>
       <UnsavedDialog />
       {side && (
-        <nav aria-label="Places" className="files-side flex shrink-0 flex-col border-r border-line">
-          <div className="flex h-[46px] shrink-0 items-center justify-between pt-1 pr-3 pl-5">
-            <h1 data-tip="files" className="text-[18px] font-semibold tracking-[-0.04em]">Files</h1>
-            <IconButton label="Hide sidebar" size="sm" onClick={() => setCollapsed(true)}><PanelLeft size={16} /></IconButton>
-          </div>
-          {placesList}
-          <Popover anchor={findAt} open={finding} onClose={() => setFinding(false)} width={340}>
-            {finder}
-          </Popover>
-        </nav>
+        <NavPane>
+          <nav aria-label="Places" className="files-side @container/places flex h-full min-h-0 w-full flex-col border-r border-line">
+            <div className="flex h-[46px] shrink-0 items-center justify-between pt-1 pr-3 pl-5">
+              <h1 data-tip="files" className="text-[18px] font-semibold tracking-[-0.04em]">Files</h1>
+              <IconButton label="Hide sidebar" size="sm" onClick={() => setCollapsed(true)}><PanelLeft size={16} /></IconButton>
+            </div>
+            {placesList}
+            <Popover anchor={findAt} open={finding} onClose={() => setFinding(false)} width={340}>
+              {finder}
+            </Popover>
+          </nav>
+        </NavPane>
       )}
       <div className="flex min-w-0 flex-1 flex-col">
         <FileTabs
@@ -504,7 +520,7 @@ export function FilesPage({ path, line, search }: { path: string | null; line?: 
             </IconButton>
           ) : arrows)}
         />
-        <div className="min-h-0 flex-1">{path ? <FileView key={path} path={path} line={line} /> : main}</div>
+        <div className="min-h-0 flex-1">{path ? <FileView key={path} path={path} line={line} contentWidth={contentWidth} /> : main}</div>
       </div>
       {fold && placesMenu}
     </div>

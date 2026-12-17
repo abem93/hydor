@@ -692,8 +692,8 @@ export function FileEditor({
           </div>
         </div>
       ) : (
-        <div className="flex h-10 shrink-0 items-center gap-1 border-b border-line px-3">
-          <PathCrumbs compact={narrow} path={path} after={unsaved} className="flex-1" />
+        <div className={cx('flex shrink-0 items-center gap-1 border-b border-line px-3', narrow && !embedded ? 'min-h-10 flex-wrap py-0.5' : 'h-10')}>
+          <PathCrumbs compact={narrow} path={path} after={unsaved} className={cx('flex-1', narrow && !embedded && 'basis-20')} />
           {text && (
             <>
               {(isMd || isHtml) && (

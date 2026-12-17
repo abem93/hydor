@@ -305,7 +305,7 @@ function PlaceRow({
         )}
       </div>
       {tree && expanded && (
-        <div className="ml-3 border-l border-line pl-px">
+        <div className="ml-3 border-l border-line pl-px @max-[240px]/places:ml-1">
           {children?.length ? children.slice(0, limit).map((p) => (
             <PlaceRow key={p} icon={<Folder size={15} />} label={basename(p)} title={p} active={tree.dir === p}
               tree={{ ...tree, depth: tree.depth + 1 }} drop={p} onClick={() => tree.onDir(p)} after={after} />

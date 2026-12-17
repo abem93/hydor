@@ -41,6 +41,7 @@ import { Places } from './Places';
 import { useExperimentMarks } from './marksStore';
 import { standingsOf } from './runList';
 import { RunView } from './RunView';
+import { NavPane } from '../layout/SideColumn';
 import { entriesOf, Sidebar } from './Sidebar';
 import { TableDialog, TablesList, type TableStart } from './TableDialog';
 import { EXPERIMENTS_TOUR } from './tour';
@@ -425,23 +426,25 @@ export function ExperimentsPage() {
       {!detailOnPhone && <PageHeader title="Experiments" actions={actions} />}
       <div className="flex min-h-0 flex-1">
         {wide && (
-          <Sidebar
-            projects={view === 'overview' && runs?.length ? <ProjectNav {...dashboard.nav} narrow={false} /> : undefined}
-            runs={runs}
-            entries={entries}
-            queue={queue}
-            q={find}
-            onQ={setFind}
-            current={current}
-            onOverview={overview}
-            onOpen={openExperiment}
-            onOpenRun={(id) => openRun({ id })}
-            evaluations={evals}
-            scoring={scoring}
-            evolving={evolving}
-            evaluation={evaluation ?? evolutionOf}
-            onOpenEvaluation={openEvaluation}
-          />
+          <NavPane>
+            <Sidebar
+              projects={view === 'overview' && runs?.length ? <ProjectNav {...dashboard.nav} narrow={false} /> : undefined}
+              runs={runs}
+              entries={entries}
+              queue={queue}
+              q={find}
+              onQ={setFind}
+              current={current}
+              onOverview={overview}
+              onOpen={openExperiment}
+              onOpenRun={(id) => openRun({ id })}
+              evaluations={evals}
+              scoring={scoring}
+              evolving={evolving}
+              evaluation={evaluation ?? evolutionOf}
+              onOpenEvaluation={openEvaluation}
+            />
+          </NavPane>
         )}
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           {body}

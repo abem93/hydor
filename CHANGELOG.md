@@ -7,7 +7,7 @@ Release notes, and says what is new after it updates.
 
 Manage agents and files side by side, follow work across projects and build playable games in Hydor.
 
-- Choose a model and folder in the new session message box. Open **Options** to change the agent, program, effort or permissions. **Search Hydor** now shares the page toolbar, leaving more room for your work.
+- Choose a model and folder in the new session message box. Open **Options** to change the agent, program, effort or permissions. **Search Hydor** now shares the page toolbar, leaving more room for your work. Drag the right edge of a sidebar to set its width across all sections.
 - Find agents by program or schedule, pin favorite apps and filter Inbox requests by project. Open a project’s **Sessions** tab to pick up a conversation. Settings and Help each have their own search.
 - Follow the current plan step and see what’s next. **Background work** groups subagents, tasks and jobs. The **Message queue** shows who sent each message and which one goes out next. Sessions stay active while commands, replies or follow-ups are still pending.
 - Keep folders open in **Files** tabs, press Space to preview a file and start a session with your selection. Compare changes side by side in **Git** and keep independent shells open in **Terminal** tabs.

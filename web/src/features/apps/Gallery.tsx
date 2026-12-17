@@ -59,8 +59,8 @@ function NewAppMenu({ onAddWeb, onChoose, onInstall }: { onInstall: () => void; 
   const btn = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <Button ref={btn} size="sm" variant="primary" icon={<Plus size={15} />} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        New app
+      <Button ref={btn} size="sm" variant="primary" icon={<Plus size={15} />} title="New app" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span className="@max-[235px]/nav-head:sr-only">New app</span>
         <ChevronDown size={14} className="-mr-1 opacity-70" />
       </Button>
       <LibraryMenu anchor={btn} open={open} onClose={() => setOpen(false)} align="end" width={290}>
