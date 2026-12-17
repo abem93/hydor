@@ -51,7 +51,7 @@ The page and the window show the same things:
   - On the project's page, an arrow at the top left (**All projects**) comes first.
   - On the right, **New session** starts a session in the project (on a phone, the pen) and **More** (⋯) has the project's menu (see [The project's menu](#the-projects-menu)).
   - The window also has ✕, which closes it.
-- **Its tabs**: **Overview**, **Files**, **Memory**, **Skills**, **Agents**, **Rules** and **Settings** (see [A project's details](#a-projects-details)).
+- **Its tabs**: **Overview**, **Files**, **Game** (individual projects), **Memory**, **Skills**, **Agents**, **Rules** and **Settings** (see [A project's details](#a-projects-details)).
 
 **On the project's page**, the arrow goes back to the Projects page, and so does the browser's Back; there is no ✕. The tab you are on is in the page's address (`/projects/<id>/files`, `/projects/<id>/memory`…), so a reload or a link keeps it.
 
@@ -209,7 +209,7 @@ A message says where it went, with **Undo**. To move many sessions at once, pick
 
 ## A project's details
 
-Open them as described in [Open a project's details](#open-a-projects-details). Their tabs are **Overview**, **Files**, **Memory**, **Research** (only in a project that has research in it: see below), **Skills**, **Agents**, **Rules** and **Settings**.
+Open them as described in [Open a project's details](#open-a-projects-details). Their tabs are **Overview**, **Files**, **Game** (individual projects), **Memory**, **Research** (only in a project that has research in it: see below), **Skills**, **Agents**, **Rules** and **Settings**.
 
 **Memory** and **Skills** have a count, except on a phone, where the tabs leave their counts out. On a phone (or in a narrow window), the tabs that do not fit are under **More** at the end of the row: tap it for a menu of them. While one of them is open, its name shows there in place of **More**. Each tab shows at once.
 
@@ -305,6 +305,18 @@ What you keep in a session with no project stays with that conversation (see [Ke
   - With a folder inside the project's folder open, the new thing is made in that folder.
 
 To add files from elsewhere in the app, use **Add to a project** on the Files page, in a file's window or on an agent's file cards: a file is copied into the project's folder (or a folder you pick inside it), a folder joins those it works with (see [Add files to a project](/guide/files-git#add-files-to-a-project)).
+
+### Game
+
+Open **Game** in an individual project. Hydor looks for game engines and browser builds in its files. You can connect an editor under **Tools**. Paid services also have their own optional setup.
+
+The **Game development** plugin is on by default. Its skills are available to agents automatically. At agent startup, Hydor loads the plugin’s MCP tools if you’ve asked the agent to make a game or if Hydor recognizes the current project as a game project. If you turn the plugin off or remove it in **Plugins**, Hydor remembers your choice.
+
+- In **Play**, open a browser build or create a playable HTML starter with Phaser (2D) or Three.js (3D). Each starter loads its engine from the jsDelivr CDN. Use **Save changes** to keep the starter’s speed and seed. You can undo that edit while the preview is open.
+- When the build reports its game state, you can pause and step one frame at a time. Choose **Record** to capture your inputs, play, then choose **Stop recording** and **Save test**. Restoring a checkpoint returns only the running game to its earlier state.
+- In **Tests**, replay a saved test against its original build to see whether the scene objects match the recording at the final frame.
+- In **Assets**, preview glTF or GLB models with embedded resources, slice a sprite sheet into frames and overlay the previous frame with onion skinning. You can also try fragment shaders and play audio or video. For text scenes and prefabs from Godot and Unity, select an object to inspect its properties.
+- In **Design**, create or open `GAME.md` for controls, art references and playtest goals.
 
 ### Memory
 
@@ -1071,6 +1083,7 @@ The knowledge tools never bring up another project's documents, not even when an
 
 ## Ask an agent
 
+- "Replay my saved playtest and tell me which scene objects changed at the final frame."
 - "Make a project called Taxes 2026 for my receipts and tax return. Its sessions should start as the Researcher, and every agent in it should know that amounts are in EUR."
 - "Make a project called Shop for my code in ~/code/shop."
 - "What does my Thesis project keep in its files? Move the reading tracker into it."

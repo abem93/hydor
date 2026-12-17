@@ -51,7 +51,7 @@ Die Seite und das Fenster zeigen dasselbe:
   - Auf der Seite des Projekts steht zuerst ein Pfeil oben links (**Alle Projekte**).
   - Rechts startet **Neue Sitzung** eine Sitzung im Projekt (auf einem Handy der Stift), und **Mehr** (⋯) enthält das Menü des Projekts (siehe [Das Menü des Projekts](#the-projects-menu)).
   - Das Fenster hat außerdem ✕, das es schließt.
-- **Seine Tabs**: **Übersicht**, **Dateien**, **Memory**, **Skills**, **Agenten**, **Regeln** und **Einstellungen** (siehe [Die Details eines Projekts](#a-projects-details)).
+- **Seine Tabs**: **Übersicht**, **Dateien**, **Spiel** (bei einzelnen Projekten), **Memory**, **Skills**, **Agenten**, **Regeln** und **Einstellungen** (siehe [Die Details eines Projekts](#a-projects-details)).
 
 **Auf der Seite des Projekts** führt der Pfeil zurück zur Seite „Projekte“, ebenso der Zurück-Button des Browsers; es gibt kein ✕. Der Tab, auf dem du bist, steht in der Adresse der Seite (`/projects/<id>/files`, `/projects/<id>/memory` …), sodass ein Neuladen oder ein Link ihn beibehält.
 
@@ -209,7 +209,7 @@ Eine Meldung sagt, wohin sie gekommen ist, mit **Rückgängig machen**. Um viele
 
 ## Die Details eines Projekts
 
-Öffne sie wie unter [Die Details eines Projekts öffnen](#open-a-projects-details) beschrieben. Ihre Tabs sind **Übersicht**, **Dateien**, **Memory**, **Forschung** (nur in einem Projekt, in dem es Forschung gibt: siehe unten), **Skills**, **Agenten**, **Regeln** und **Einstellungen**.
+Öffne sie wie unter [Die Details eines Projekts öffnen](#open-a-projects-details) beschrieben. Ihre Tabs sind **Übersicht**, **Dateien**, **Spiel** (bei einzelnen Projekten), **Memory**, **Forschung** (nur in einem Projekt, in dem es Forschung gibt: siehe unten), **Skills**, **Agenten**, **Regeln** und **Einstellungen**.
 
 **Memory** und **Skills** zeigen eine Zahl, außer auf dem Smartphone, wo die Tabs ihre Zahlen weglassen. Auf dem Smartphone (oder in einem schmalen Fenster) stehen die Tabs, die nicht passen, unter **Mehr** am Ende der Zeile: Tippe darauf, um ein Menü mit ihnen zu öffnen. Solange einer davon geöffnet ist, steht sein Name dort anstelle von **Mehr**. Jeder Tab wird sofort angezeigt.
 
@@ -305,6 +305,18 @@ Was du in einer Sitzung ohne Projekt behältst, bleibt bei dieser Unterhaltung (
   - Ist ein Ordner innerhalb des Projektordners geöffnet, wird die neue Sache in diesem Ordner erstellt.
 
 Um Dateien von anderswo in der App hinzuzufügen, nutze **Zu einem Projekt hinzufügen** auf der Seite „Dateien“, im Fenster einer Datei oder auf den Dateikarten eines Agenten: Eine Datei wird in den Ordner des Projekts kopiert (oder in einen Ordner darin, den du wählst), ein Ordner kommt zu denen, mit denen es arbeitet (siehe [Dateien zu einem Projekt hinzufügen](/guide/files-git#add-files-to-a-project)).
+
+### Spiel
+
+Öffne in einem einzelnen Projekt den Tab **Spiel**. Hydor sucht in den Projektdateien nach Spiel-Engines und Browser-Builds. Unter **Werkzeuge** kannst du einen Editor verbinden. Kostenpflichtige Dienste richtest du bei Bedarf separat ein.
+
+Das Plugin **Game development** ist standardmäßig eingeschaltet. Seine Skills stehen Agenten automatisch zur Verfügung. Hydor lädt die MCP-Werkzeuge des Plugins beim Start des Agenten, wenn du ihn bittest, ein Spiel zu entwickeln, oder wenn Hydor das aktuelle Projekt als Spielprojekt erkennt. Wenn du das Plugin unter **Plugins** ausschaltest oder entfernst, merkt sich Hydor deine Wahl.
+
+- Unter **Abspielen** kannst du einen Browser-Build öffnen oder ein spielbares HTML-Beispiel mit Phaser (2D) oder Three.js (3D) erstellen. Beide Beispiele laden ihre Engine vom CDN jsDelivr. Mit **Änderungen speichern** behältst du Geschwindigkeit und Startwert des Beispiels bei. Solange die Vorschau geöffnet ist, kannst du die Änderung rückgängig machen.
+- Wenn der Build seinen Spielzustand meldet, kannst du pausieren und bildweise weiterschalten. Wähle **Aufnahme**, um deine Eingaben aufzuzeichnen, spiele eine Runde und wähle dann **Aufnahme stoppen** und **Test speichern**. Wenn du einen Checkpoint wiederherstellst, setzt du nur den Zustand des laufenden Spiels zurück.
+- Unter **Tests** kannst du einen gespeicherten Test mit dem ursprünglichen Build wiederholen. Du siehst, ob die Szenenobjekte im letzten Frame mit der Aufnahme übereinstimmen.
+- Unter **Assets** siehst du eine Vorschau von glTF- und GLB-Modellen mit eingebetteten Ressourcen. Zerlege ein Sprite-Sheet in Einzelbilder und blende das jeweils vorherige Bild zum Vergleich ein. Du kannst auch Fragment-Shader ausprobieren und Audio oder Video abspielen. Bei textbasierten Szenen und Prefabs aus Godot und Unity kannst du ein Objekt auswählen und seine Eigenschaften ansehen.
+- Unter **Design** erstellst oder öffnest du `GAME.md` für die Steuerung, Bildreferenzen und Ziele deiner Spieltests.
 
 ### Memory
 
@@ -1071,6 +1083,7 @@ Die Wissenswerkzeuge zeigen nie Dokumente eines anderen Projekts, selbst dann ni
 
 ## Einen Agenten bitten
 
+- „Spiele meinen gespeicherten Test ab und sag mir, welche Szenenobjekte sich im letzten Frame geändert haben.“
 - „Leg ein Projekt namens Steuern 2026 für meine Belege und meine Steuererklärung an. Seine Sitzungen sollen als Forscher starten, und jeder Agent darin soll wissen, dass Beträge in EUR angegeben sind.“
 - „Leg ein Projekt namens Shop für meinen Code in ~/code/shop an.“
 - „Was enthält mein Projekt Abschlussarbeit in seinen Dateien? Verschiebe den Lese-Tracker hinein.“

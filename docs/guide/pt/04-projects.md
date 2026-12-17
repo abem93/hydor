@@ -51,7 +51,7 @@ A página e a janela mostram as mesmas coisas:
   - Na página do projeto, uma seta no canto superior esquerdo (**Todos os projetos**) vem primeiro.
   - À direita, **Nova sessão** começa uma sessão no projeto (no celular, a caneta) e **Mais** (⋯) tem o menu do projeto (veja [O menu do projeto](#the-projects-menu)).
   - A janela também tem ✕, que a fecha.
-- **Suas abas**: **Visão geral**, **Arquivos**, **Memória**, **Habilidades**, **Agentes**, **Regras** e **Configurações** (veja [Os detalhes de um projeto](#a-projects-details)).
+- **Suas abas**: **Visão geral**, **Arquivos**, **Jogo** (em projetos individuais), **Memória**, **Habilidades**, **Agentes**, **Regras** e **Configurações** (veja [Os detalhes de um projeto](#a-projects-details)).
 
 **Na página do projeto**, a seta volta para a página Projetos, e o botão Voltar do navegador também; não há ✕. A aba em que você está fica no endereço da página (`/projects/<id>/files`, `/projects/<id>/memory`…), então recarregar ou usar um link a mantém.
 
@@ -209,7 +209,7 @@ Uma mensagem diz para onde ela foi, com **Desfazer**. Para mover várias sessõe
 
 ## Detalhes de um projeto
 
-Abra-os como descrito em [Abrir os detalhes de um projeto](#open-a-projects-details). As abas são **Visão geral**, **Arquivos**, **Memória**, **Pesquisa** (só em um projeto que tenha pesquisa: veja abaixo), **Habilidades**, **Agentes**, **Regras** e **Configurações**.
+Abra-os como descrito em [Abrir os detalhes de um projeto](#open-a-projects-details). As abas são **Visão geral**, **Arquivos**, **Jogo** (em projetos individuais), **Memória**, **Pesquisa** (só em um projeto que tenha pesquisa: veja abaixo), **Habilidades**, **Agentes**, **Regras** e **Configurações**.
 
 **Memória** e **Habilidades** têm uma contagem, exceto em um celular, onde as abas deixam as contagens de fora. Em um celular (ou em uma janela estreita), as abas que não cabem ficam em **Mais**, no fim da linha: toque nele para ver um menu com elas. Enquanto uma delas está aberta, o nome dela aparece ali no lugar de **Mais**. Cada aba aparece de imediato.
 
@@ -305,6 +305,18 @@ O que você guarda em uma sessão sem projeto fica com essa conversa (veja [Guar
   - Com uma pasta dentro da pasta do projeto aberta, a coisa nova é feita nessa pasta.
 
 Para adicionar arquivos de outros lugares do app, use **Adicionar a um projeto** na página Arquivos, na janela de um arquivo ou nos cartões de arquivo de um agente: um arquivo é copiado para a pasta do projeto (ou para uma pasta que você escolher dentro dela), e uma pasta passa a fazer parte das que ele usa (veja [Adicionar arquivos a um projeto](/guide/files-git#add-files-to-a-project)).
+
+### Jogo
+
+Abra **Jogo** em um projeto individual. O Hydor procura motores de jogos e versões para navegador nos arquivos do projeto. Você pode conectar um editor em **Ferramentas**. Se quiser usar um serviço pago, pode configurá-lo separadamente.
+
+O plugin **Game development** vem ativado por padrão. Suas habilidades ficam disponíveis automaticamente para os agentes. Ao iniciar o agente, o Hydor carrega as ferramentas MCP do plugin se você pediu ao agente para criar um jogo ou se o Hydor identificou o projeto atual como um projeto de jogo. Se você desativar ou remover o plugin em **Plugins**, o Hydor mantém sua escolha.
+
+- Em **Reproduzir**, abra uma versão para navegador ou crie um jogo de exemplo em HTML com Phaser (2D) ou Three.js (3D). Cada exemplo carrega seu motor pela CDN do jsDelivr. Use **Salvar alterações** para manter a velocidade e a semente do exemplo. Você pode desfazer a alteração enquanto a prévia estiver aberta.
+- Quando o jogo informa seu estado, você pode pausar e avançar quadro a quadro. Clique em **Gravar** para gravar seus comandos, jogue e depois clique em **Parar de gravar** e **Salvar teste**. Restaurar um ponto de controle recupera apenas o estado do jogo em execução.
+- Em **Testes**, reproduza um teste salvo na versão original do jogo para ver se os objetos da cena correspondem aos da gravação no último quadro.
+- Em **Recursos**, visualize modelos glTF ou GLB com recursos incorporados, divida uma folha de sprites em quadros e sobreponha o quadro anterior como referência. Você também pode testar shaders de fragmentos e reproduzir áudio ou vídeo. Nas cenas e nos prefabs do Godot e do Unity em formato de texto, selecione um objeto para ver as propriedades.
+- Em **Design**, crie ou abra `GAME.md` para registrar os controles, as referências visuais e os objetivos dos testes de jogo.
 
 ### Memória
 
@@ -1071,6 +1083,7 @@ As ferramentas de conhecimento nunca trazem os documentos de outro projeto, nem 
 
 ## Peça a um agente
 
+- “Reproduza meu teste salvo e diga quais objetos da cena mudaram no último quadro.”
 - “Crie um projeto chamado Impostos 2026 para meus recibos e minha declaração de imposto de renda. As sessões dele devem começar como Pesquisador, e todos os agentes nele devem saber que os valores estão em EUR.”
 - “Crie um projeto chamado Loja para o meu código em ~/code/shop.”
 - “O que o meu projeto Tese guarda nos arquivos dele? Mova a planilha de acompanhamento de leituras para dentro dele.”

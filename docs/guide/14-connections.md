@@ -68,6 +68,8 @@ Some of what is there:
 - **AI and everyday life**: Hugging Face, Zapier, AllTrails, Kiwi.com, trivago, Strava.
 - **On this computer**: Files on this computer (the folders you choose), Git, Time and a memory graph.
 
+For game development, connect each editor through its own bridge. Use Godot to inspect scene nodes, Unity to read the console, Unreal Engine to list actors in a level, or Blender to inspect a model. Meshy can generate 3D models and PixelLab can generate pixel art and animations. Enable the generation tools you need. Generating assets can spend credits.
+
 When no service matches, the page says **No service matches**. You can add the service yourself: see [Add a service to the marketplace](/guide/connections#add-a-service-to-the-marketplace). New services arrive with the app's updates.
 
 ## Connect a service
@@ -593,6 +595,7 @@ Hydor asks Claude Code for the list of plugins at most every 10 minutes, and aga
 
 Agents can do these for you, with your OK on a card. They never type a key's value into the app: for a key or a sign-in, they show the card where you enter it.
 
+- "Test my Unity connection and read the latest console errors."
 - "Which accounts are connected? Test Notion and tell me if it works."
 - "Find this week's unread emails from my landlord and summarize them."
 - "Draft a reply to Anna's last email saying I can meet on Thursday, and save it in my Drafts."

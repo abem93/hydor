@@ -51,7 +51,7 @@ La página y la ventana muestran lo mismo:
   - En la página del proyecto, primero hay una flecha arriba a la izquierda (**Todos los proyectos**).
   - A la derecha, **Nueva sesión** empieza una sesión en el proyecto (en un teléfono, el lápiz) y **Más** (⋯) tiene el menú del proyecto (consulta [El menú del proyecto](#the-projects-menu)).
   - La ventana también tiene ✕, que la cierra.
-- **Sus pestañas**: **Resumen**, **Archivos**, **Memoria**, **Habilidades**, **Agentes**, **Reglas** y **Configuración** (consulta [Los detalles de un proyecto](#a-projects-details)).
+- **Sus pestañas**: **Resumen**, **Archivos**, **Juego** (en proyectos individuales), **Memoria**, **Habilidades**, **Agentes**, **Reglas** y **Configuración** (consulta [Los detalles de un proyecto](#a-projects-details)).
 
 **En la página del proyecto**, la flecha vuelve a la página Proyectos, y también lo hace el botón Atrás del navegador; no hay ✕. La pestaña en la que estás aparece en la dirección de la página (`/projects/<id>/files`, `/projects/<id>/memory`…), así que al recargar o seguir un enlace se conserva.
 
@@ -209,7 +209,7 @@ Un mensaje indica adónde fue, con **Deshacer**. Para mover muchas sesiones a la
 
 ## Los detalles de un proyecto
 
-Ábrelos como se describe en [Abrir los detalles de un proyecto](#open-a-projects-details). Sus pestañas son **Resumen**, **Archivos**, **Memoria**, **Investigación** (solo en un proyecto que tiene investigación: consulta más abajo), **Habilidades**, **Agentes**, **Reglas** y **Configuración**.
+Ábrelos como se describe en [Abrir los detalles de un proyecto](#open-a-projects-details). Sus pestañas son **Resumen**, **Archivos**, **Juego** (en proyectos individuales), **Memoria**, **Investigación** (solo en un proyecto que tiene investigación: consulta más abajo), **Habilidades**, **Agentes**, **Reglas** y **Configuración**.
 
 **Memoria** y **Habilidades** muestran un recuento, salvo en un teléfono, donde las pestañas omiten sus recuentos. En un teléfono (o en una ventana estrecha), las pestañas que no caben están bajo **Más** al final de la fila: tócala para ver un menú con ellas. Mientras una de ellas está abierta, su nombre aparece ahí en lugar de **Más**. Cada pestaña se muestra al instante.
 
@@ -305,6 +305,18 @@ Lo que conservas en una sesión sin proyecto se queda con esa conversación (con
   - Si hay abierta una carpeta dentro de la carpeta del proyecto, lo nuevo se crea en esa carpeta.
 
 Para añadir archivos desde otra parte de la app, usa **Añadir a un proyecto** en la página Archivos, en la ventana de un archivo o en las tarjetas de archivo de un agente: un archivo se copia en la carpeta del proyecto (o en una carpeta que elijas dentro de ella), y una carpeta se une a aquellas con las que trabaja (consulta [Añadir archivos a un proyecto](/guide/files-git#add-files-to-a-project)).
+
+### Juego
+
+Abre **Juego** en un proyecto individual. Hydor busca motores de juego y versiones para el navegador en los archivos del proyecto. Puedes conectar un editor en **Herramientas**. Si quieres usar servicios de pago, puedes configurarlos por separado.
+
+El plugin **Game development** está activado por defecto. Sus habilidades están disponibles automáticamente para los agentes. Al iniciar el agente, Hydor carga las herramientas MCP del plugin si le has pedido que cree un juego o si Hydor reconoce el proyecto actual como un proyecto de juego. Si desactivas o eliminas el plugin en **Plugins**, Hydor recuerda tu elección.
+
+- En **Reproducir**, abre una versión para el navegador o crea un juego de ejemplo en HTML con Phaser (2D) o Three.js (3D). Cada ejemplo carga su motor desde la CDN de jsDelivr. Usa **Guardar cambios** para conservar la velocidad y la semilla del ejemplo. Puedes deshacer el cambio mientras la vista previa esté abierta.
+- Si el juego comunica su estado, puedes pausarlo y avanzar fotograma a fotograma. Selecciona **Grabar** para registrar tus acciones, juega y luego selecciona **Detener la grabación** y **Guardar prueba**. Al restaurar un punto de control, solo se recupera el estado del juego en ejecución.
+- En **Pruebas**, reproduce una prueba guardada con su versión original del juego para ver si los objetos de la escena coinciden con los de la grabación en el último fotograma.
+- En **Recursos**, puedes previsualizar modelos glTF o GLB con recursos incrustados, dividir una hoja de sprites en fotogramas y superponer el fotograma anterior como referencia. También puedes probar shaders de fragmentos y reproducir audio o video. En las escenas y prefabs de Godot y Unity guardados como texto, elige un objeto para ver sus propiedades.
+- En **Diseño**, crea o abre `GAME.md` para documentar los controles, las referencias visuales y los objetivos de las pruebas de juego.
 
 ### Memoria
 
@@ -1071,6 +1083,7 @@ Las herramientas de conocimiento nunca muestran los documentos de otro proyecto,
 
 ## Pídeselo a un agente
 
+- “Reproduce mi prueba guardada y dime qué objetos de la escena cambiaron en el último fotograma.”
 - “Crea un proyecto llamado Impuestos 2026 para mis recibos y mi declaración de impuestos. Sus sesiones deben empezar como el Investigador, y todos los agentes del proyecto deben saber que los importes están en EUR.”
 - “Crea un proyecto llamado Tienda para mi código en ~/code/shop.”
 - “¿Qué guarda mi proyecto Tesis en sus archivos? Mueve a él el seguimiento de lecturas.”

@@ -446,6 +446,9 @@ On a Mac, the app puts the command on your PATH by itself.
 
 **For researchers and engineers**
 
+- Open [Game](docs/guide/04-projects.md#game) in a project to play a 2D or 3D starter, tune movement, inspect assets and record a test you can replay after a change.
+  The [Game development plugin](plugins/game-dev/README.md) is on by default. Ask an agent to make a game or work in a game project to use its tools for testing, Godot, Unity, Unreal Engine, Blender, Aseprite and Tiled.
+
 - **Jobs** shows what's running, what's waiting and what failed, with progress and time left. Browse by status or project,
   or follow dependencies on a timeline. Open a job to see its command and live output beside the list on wide screens. Agents can run one job
   after another, and the SLURM jobs they submit to a cluster are followed there too. On Linux, Hydor also detects servers

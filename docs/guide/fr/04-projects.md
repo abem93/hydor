@@ -51,7 +51,7 @@ La page et la fenêtre montrent les mêmes éléments :
   - Sur la page du projet, une flèche en haut à gauche (**Tous les projets**) vient en premier.
   - À droite, **Nouvelle session** démarre une session dans le projet (sur un téléphone, le stylo) et **Plus** (⋯) ouvre le menu du projet (voir [Le menu du projet](#the-projects-menu)).
   - La fenêtre comporte aussi ✕, qui la ferme.
-- **Ses onglets** : **Vue d’ensemble**, **Fichiers**, **Mémoire**, **Compétences**, **Agents**, **Règles** et **Paramètres** (voir [Les détails d’un projet](#a-projects-details)).
+- **Ses onglets** : **Vue d’ensemble**, **Fichiers**, **Jeu** (pour les projets individuels), **Mémoire**, **Compétences**, **Agents**, **Règles** et **Paramètres** (voir [Les détails d’un projet](#a-projects-details)).
 
 **Sur la page du projet**, la flèche revient à la page Projets, tout comme le bouton Précédent du navigateur ; il n’y a pas de ✕. L’onglet affiché figure dans l’adresse de la page (`/projects/<id>/files`, `/projects/<id>/memory`…), de sorte qu’un rechargement ou un lien le conserve.
 
@@ -209,7 +209,7 @@ Un message indique où elle est allée, avec **Annuler**. Pour déplacer beaucou
 
 ## Les détails d’un projet
 
-Ouvrez-les comme décrit dans [Ouvrir les détails d’un projet](#open-a-projects-details). Leurs onglets sont **Vue d’ensemble**, **Fichiers**, **Mémoire**, **Recherche** (uniquement dans un projet qui contient des recherches : voir plus bas), **Compétences**, **Agents**, **Règles** et **Paramètres**.
+Ouvrez-les comme décrit dans [Ouvrir les détails d’un projet](#open-a-projects-details). Leurs onglets sont **Vue d’ensemble**, **Fichiers**, **Jeu** (pour les projets individuels), **Mémoire**, **Recherche** (uniquement dans un projet qui contient des recherches : voir plus bas), **Compétences**, **Agents**, **Règles** et **Paramètres**.
 
 **Mémoire** et **Compétences** affichent un compteur, sauf sur un téléphone, où les onglets omettent leurs compteurs. Sur un téléphone (ou dans une fenêtre étroite), les onglets qui ne tiennent pas sont sous **Plus**, au bout de la rangée : touchez-le pour afficher un menu qui les regroupe. Quand l’un d’eux est ouvert, son nom s’affiche à la place de **Plus**. Chaque onglet s’affiche immédiatement.
 
@@ -305,6 +305,18 @@ Ce que vous gardez dans une session sans projet reste avec cette conversation (v
   - Quand un dossier situé dans le dossier du projet est ouvert, le nouvel élément est créé dans ce dossier.
 
 Pour ajouter des fichiers depuis un autre endroit de l’app, utilisez **Ajouter à un projet** sur la page Fichiers, dans la fenêtre d’un fichier ou sur les cartes de fichiers d’un agent : un fichier est copié dans le dossier du projet (ou dans un dossier que vous choisissez à l’intérieur), un dossier rejoint ceux avec lesquels il travaille (voir [Ajouter des fichiers à un projet](/guide/files-git#add-files-to-a-project)).
+
+### Jeu
+
+Dans un projet individuel, ouvrez **Jeu**. Hydor recherche dans les fichiers du projet les moteurs de jeu et les versions jouables dans un navigateur. Vous pouvez connecter un éditeur dans **Outils**. Si vous souhaitez utiliser un service payant, vous pouvez le configurer séparément.
+
+Le plugin **Game development** est activé par défaut. Ses compétences sont automatiquement à la disposition des agents. Au démarrage de l’agent, Hydor charge les outils MCP du plugin si vous avez demandé à l’agent de créer un jeu ou si Hydor reconnaît le projet en cours comme un projet de jeu. Si vous désactivez ou supprimez le plugin dans **Plugins**, Hydor conserve votre choix.
+
+- Dans **Lecture**, ouvrez une version pour navigateur ou créez un jeu de départ en HTML avec Phaser (2D) ou Three.js (3D). Ces jeux chargent leur moteur depuis le CDN de jsDelivr. Utilisez **Enregistrer les modifications** pour conserver la vitesse et la graine du jeu de départ. Vous pouvez annuler la modification tant que l’aperçu reste ouvert.
+- Si le jeu communique son état, vous pouvez le mettre en pause et avancer image par image. Cliquez sur **Enregistrer** pour enregistrer vos actions, jouez, puis cliquez sur **Arrêter l’enregistrement** et **Enregistrer le test**. Restaurer un point de contrôle rétablit uniquement l’état du jeu en cours.
+- Dans **Tests**, rejouez un test enregistré avec sa version d’origine du jeu pour voir si les objets de la scène correspondent à ceux de l’enregistrement à la dernière image.
+- Dans **Ressources**, prévisualisez des modèles glTF ou GLB dont les ressources sont intégrées, découpez une planche de sprites en images et superposez l’image précédente en transparence. Vous pouvez aussi essayer des shaders de fragments et lire des fichiers audio ou vidéo. Pour les scènes et les prefabs de Godot et Unity au format texte, sélectionnez un objet pour voir ses propriétés.
+- Dans **Design**, créez ou ouvrez `GAME.md` pour y consigner les commandes, les références visuelles et les objectifs des tests de jeu.
 
 ### Mémoire
 
@@ -1071,6 +1083,7 @@ Les outils de connaissances ne font jamais remonter les documents d’un autre p
 
 ## Demander à un agent
 
+- « Rejoue mon test enregistré et dis-moi quels objets de la scène ont changé à la dernière image. »
 - « Crée un projet appelé Impôts 2026 pour mes justificatifs et ma déclaration de revenus. Ses sessions doivent démarrer avec le Chercheur, et chaque agent doit savoir que les montants sont en EUR. »
 - « Crée un projet appelé Boutique pour mon code dans ~/code/shop. »
 - « Que contient mon projet Thèse dans ses fichiers ? Déplace-y le suivi de lectures. »

@@ -1,5 +1,6 @@
 // Every answer UI's view, by its name (shared/answer-ui has what each takes): what AnswerUi.tsx draws a ```ui block with.
 import type { AnswerUiView } from './kit';
+import { GAME_UIS } from './uis/games';
 import { CODE_UIS } from './uis/code';
 import { COMPARE_UIS } from './uis/compare';
 import { DATA_UIS } from './uis/data';
@@ -32,4 +33,5 @@ export const UIS: Record<string, AnswerUiView> = {
   ...PEOPLE_UIS,
   ...WRITING_UIS,
   ...CODE_UIS,
+  ...GAME_UIS,
 };

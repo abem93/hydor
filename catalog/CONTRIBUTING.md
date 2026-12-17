@@ -39,7 +39,7 @@ check a file against it through the `$schema` line.
 ### server
 
 - `"transport": "http"` for Streamable HTTP, `"sse"` for the older HTTP with server-sent events, with
-  `"url"`.
+  `"url"`. Use HTTPS, or HTTP on localhost or 127.0.0.1 with a fixed port for an editor on the same machine.
 - `"transport": "stdio"` for a command: `"command"` (one program: `npx`, `uvx`, `docker`…), `"args"`
   and `"env"`.
 - `{{NAME}}` in the address, arguments or environment is filled from a field (below).

@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "id": "meshy",
+  "name": "Meshy",
+  "description": "Create, track and download 3D models for games.",
+  "category": "design",
+  "icon": "meshy",
+  "color": "#288575",
+  "homepage": "https://docs.meshy.ai/en/api/remote-mcp",
+  "docs": "https://docs.meshy.ai/en/api/remote-mcp",
+  "server": {
+    "transport": "http",
+    "url": "https://mcp.meshy.ai/mcp"
+  },
+  "auth": {
+    "type": "oauth"
+  },
+  "defaultTools": [
+    "get_balance",
+    "get_account",
+    "get_task",
+    "list_tasks",
+    "list_animations"
+  ],
+  "notes": "Generation spends credits. Choose the tools to enable after connecting.",
+  "keywords": [
+    "game development",
+    "games",
+    "editor",
+    "meshy"
+  ],
+  "verified": null
+}

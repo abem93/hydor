@@ -1222,6 +1222,16 @@ A project's sessions, files, documents, memory, guidelines, skills and assistant
 
 ![The Projects page: a card for each project, with its sessions, files, recent work and what its last weeks cost](guide/images/projects-list.webp)
 
+#### Game development
+
+Open [Game](guide/04-projects.md#game) in an individual project. Hydor looks for engine markers, versions, scenes, art, browser builds and saved tests. It can recognize projects made with Godot, Unity, Unreal Engine, GameMaker, Defold, Construct, GDevelop, Bevy, Roblox, Ren’Py, Phaser, Three.js and other tools. An editor connection is separate.
+
+- **Play** opens an HTML build in a sandbox. The editable 2D and 3D starters use keyboard or touch. In a game that reports its state you can pause, step, inspect objects, adjust parameters, capture frames, restore a checkpoint and ask an agent about a specific moment. Save and undo changes to the two starters’ default speed and seed.
+- **Tests** replays recorded input with its initial state and compares scene objects at the recorded frame. Keep the earlier image, note and expected state in a project file. Use the file sharing dialog to share a build. A build with other files needs its assets too.
+- **Assets** shows the hierarchy and properties of text scenes in Godot and Unity, including Unity prefabs. Preview sprite sheets with onion skinning, embedded glTF and GLB files with animation and wireframe controls, GLSL fragments, sound and video. **Design** keeps controls, art direction and goals in a project’s GAME.md.
+- **Tools** connects to Godot, Unity, Unreal Engine and Blender through their editor bridges, or to PixelLab and Meshy. The [Game development plugin](../plugins/game-dev/README.md) is on by default. Its 12 skills join the skill library. Agents starting with a game development request or in a recognized game project get the game tools automatically. Turning it off or removing it in **Plugins** persists across restarts. Running a game or importing a project can execute its code. Use trusted projects.
+- In replies, agents can give you a game tuner, sprite inspector, combat balance calculator, replay scrubber, scene inspector, dialogue choices, tile painter with JSON export, animation state machine and frame profiler. These cards use the data in the reply. An agent can apply the values you send back.
+
 #### Starting and finding projects
 
 - **Pick a project by name** in the start page's folder menu instead of a folder (its own folder is listed only as the project, and starts sessions in it however it was picked).

@@ -19,11 +19,12 @@ import { HttpError } from '../auth.ts';
 import { APP_ROOT } from '../config.ts';
 import { vaultTables } from '../connections/vault.ts';
 import { openDb } from '../db.ts';
-import type { Deps } from '../features/types.ts';
+import type { Deps, SpawnInfo } from '../features/types.ts';
 import type { SessionManager } from '../sessions.ts';
-import { librarySkills, setFolders, viewSkills } from '../skillpack/library.ts';
+import { folders, librarySkills, setFolders, viewSkills } from '../skillpack/library.ts';
 import { ManifestError, readPlugin } from './manifest.ts';
 import { parseGitLink, plugins, setPluginRoots } from './index.ts';
+import { pluginRoots, saveInstalled, syncPluginSkills } from './store.ts';
 import { gpuPip, runSetup, setupEnv, setupHash, setupOf, setupTesting } from './setup.ts';
 import { requiresOf } from './manifest.ts';
 import { noRequires, type PluginRequires } from '../../shared/plugins.ts';
@@ -106,12 +107,13 @@ const deps: Deps = {
 plugins.routes!(deps);
 plugins.start!(deps);
 
-const call = async <T = any>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', url: string, payload?: unknown): Promise<T> => {
-  const r = await app.inject({ method, url, payload: payload as never });
+const callWith = (server: typeof app) => async <T = any>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', url: string, payload?: unknown): Promise<T> => {
+  const r = await server.inject({ method, url, payload: payload as never });
   const body = r.headers['content-type']?.toString().includes('json') ? r.json() : r.rawPayload;
   if (r.statusCode >= 400) throw new Error(`${method} ${url}: ${r.statusCode} ${(body as { error?: string }).error ?? ''}`);
   return body as T;
 };
+const call = callWith(app);
 const waitJob = async (job: PluginJob): Promise<PluginJob> => {
   for (let i = 0; i < 200; i++) {
     const j = (await call<{ job: PluginJob }>('GET', `/api/plugins/jobs/${job.id}`)).job;
@@ -582,6 +584,85 @@ if (process.env.HYDOR_TEST_REAL_SETUP === '1')
     const prof = execFileSync(py, [path.join(APP_ROOT, 'plugins/python-data/skills/python-data/scripts/profile_table.py'), path.join(root, 't.csv')], { encoding: 'utf8' });
     assert.match(prof, /2 rows x 2 columns/);
   });
+
+for (const existing of [false, true]) {
+  await test(`game-dev defaults, session tools and user choices on ${existing ? 'upgrade with another plugin' : 'a fresh database'}`, async () => {
+    const dir = fs.mkdtempSync(path.join(root, 'startup-'));
+    const cwd = path.join(dir, 'project');
+    fs.mkdirSync(cwd);
+    const local = { ...deps, app: Fastify(), db: openDb(path.join(dir, 'test.db')) };
+    const request = callWith(local.app);
+    const originalRoots = pluginRoots();
+    const originalFolders = folders();
+    const builtin = path.join(APP_ROOT, 'plugins');
+    const installed = async () => (await request<PluginList>('GET', '/api/plugins')).installed;
+    const gameSkills = () => librarySkills().filter((s) => s.plugin === 'game-dev').map((s) => s.name).sort();
+    const prompt = 'Make a 3D game using Godot';
+    const session = (overrides: Partial<SpawnInfo> = {}) =>
+      plugins.spawn!({ agent: 'claude', cwd, runId: 'r', resume: false, extra: {}, prompt, ...overrides }, local);
+    try {
+      setFolders({ bundled: path.join(APP_ROOT, 'skills'), learned: path.join(dir, 'learned'), view: path.join(dir, 'view') });
+      setPluginRoots({ base: path.join(dir, 'plugins'), builtin: BUILTIN });
+      vaultTables(local.db);
+      plugins.routes!(local);
+      if (existing) {
+        saveInstalled(local.db, [{ name: 'base-tools', source: { kind: 'folder', path: path.join(BUILTIN, 'base-tools') }, enabled: true, installedAt: 1 }]);
+        await plugins.start!(local);
+        assert.deepEqual((await installed()).map((p) => p.name), ['base-tools'], 'before game-dev ships');
+      }
+      setPluginRoots({ builtin });
+      await plugins.start!(local);
+      const game = (await installed()).find((p) => p.name === 'game-dev');
+      assert.ok(game?.enabled, 'game-dev is installed and enabled at startup');
+      assert.equal(game.source.kind, 'builtin');
+      const skills = readPlugin(path.join(builtin, 'game-dev')).skills.map((s) => s.name).sort();
+      assert.equal(skills.length, 12);
+      assert.deepEqual(gameSkills(), skills);
+      for (const name of skills) assert.ok(fs.existsSync(path.join(viewSkills(), name, 'SKILL.md')), name);
+
+      for (const agent of [{ agent: 'claude' }, { agent: 'codex' }, { agent: 'acp', acpAgent: 'console' }, { agent: 'acp', acpAgent: 'gemini' }] as const) {
+        const a = await session(agent);
+        assert.equal(a?.mcpServers?.['game-dev']?.type, 'stdio', JSON.stringify(agent));
+        assert.match(a?.instructions?.join('\n') ?? '', /game_inspect/, JSON.stringify(agent));
+      }
+      assert.equal(await session({ extra: { browserOnly: true } }), undefined);
+      assert.equal((await session({ extra: { confidential: true } }))?.mcpServers?.['game-dev'], undefined);
+      local.db.prepare('insert into app_sessions(key, first_prompt) values (?, ?)').run('codex:game', prompt);
+      assert.ok((await session({ key: 'codex:game', resume: true, prompt: 'Keep going' }))?.mcpServers?.['game-dev']);
+      assert.ok((await session({ extra: { parent: 'codex:game' }, prompt: 'Run the tests' }))?.mcpServers?.['game-dev']);
+      write(path.join(cwd, 'project.godot'), 'config_version=5');
+      assert.ok((await session({ prompt: 'Fix the jump' }))?.mcpServers?.['game-dev']);
+      fs.unlinkSync(path.join(cwd, 'project.godot'));
+      const unrelated = await session({ prompt: 'Summarize the meeting notes' });
+      assert.equal(unrelated?.mcpServers?.['game-dev'], undefined);
+      assert.doesNotMatch(unrelated?.instructions?.join('\n') ?? '', /game_inspect/);
+      if (existing) assert.ok(unrelated?.mcpServers?.echo, 'the other plugin remains available');
+
+      await request('POST', '/api/plugins/game-dev/disable');
+      await plugins.start!(local);
+      assert.equal((await installed()).find((p) => p.name === 'game-dev')?.enabled, false);
+      assert.deepEqual(gameSkills(), []);
+      assert.equal((await session())?.mcpServers?.['game-dev'], undefined);
+      await request('POST', '/api/plugins/game-dev/enable');
+      assert.deepEqual(gameSkills(), skills);
+      const enabled = await session();
+      assert.ok(enabled?.mcpServers?.['game-dev']);
+      assert.match(enabled.instructions?.join('\n') ?? '', /game_inspect/);
+
+      await request('POST', '/api/plugins/game-dev/remove');
+      await plugins.start!(local);
+      assert.ok(!(await installed()).some((p) => p.name === 'game-dev'));
+      assert.deepEqual(gameSkills(), []);
+      assert.equal((await session())?.mcpServers?.['game-dev'], undefined);
+    } finally {
+      setPluginRoots(originalRoots);
+      setFolders(originalFolders);
+      syncPluginSkills(db, { force: true });
+      await local.app.close();
+      local.db.close();
+    }
+  });
+}
 
 app.close();
 fs.rmSync(root, { recursive: true, force: true });

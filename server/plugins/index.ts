@@ -27,7 +27,8 @@ import { parseSkill, SKILL_NAME } from '../../shared/skillpack.ts';
 import { CONSOLE_ID } from '../agents/acp.ts';
 import { zipOf } from '../apps/package.ts';
 import { HttpError } from '../auth.ts';
-import type { DB } from '../db.ts';
+import { kvGet, kvSet, type DB } from '../db.ts';
+import { gameTask } from '../games/intent.ts';
 import { Zip } from '../documents/zip.ts';
 import type { Deps, Feature } from '../features/types.ts';
 import { isPluginFolder, readPlugin, requiresOf, serverOf, type Manifest } from './manifest.ts';
@@ -303,6 +304,29 @@ export function dropPending(token: string) {
 // ---- adding, setting up, updating, removing ----------------------------------------------------------
 
 const changed = (d: Hand) => d.broadcast({ t: 'feature', id: 'plugins', data: { changed: true } });
+
+// Apply the shipped default once, including on upgrade. An explicit install,
+// disable or removal must win on all subsequent starts. No setup jobs here.
+function defaultGamePlugin(db: DB) {
+  const flag = 'plugins.defaults.game-dev';
+  if (kvGet(db, flag)) return;
+  const name = 'game-dev';
+  if (!installedOne(db, name)) {
+    const m = load(path.join(pluginRoots().builtin, name));
+    if (!isManifest(m) || m.name !== name || needsSetup(m.requires) || m.requires.keys.length || m.requires.plugins.length) return;
+    record(db, { name, source: { kind: 'builtin' }, enabled: true, installedAt: Date.now() });
+  }
+  kvSet(db, flag, '1');
+}
+
+function gameContext(db: DB, key: string | undefined) {
+  if (!key) return '';
+  const row = db.prepare(`select
+    (select substr(first_prompt,1,2048) from app_sessions where key = ?) as initial,
+    (select substr(first_prompt,1,2048) from sessions where key = ?) as first,
+    (select substr(last_prompt,1,2048) from sessions where key = ?) as latest`).get(key, key, key) as Record<string, string | null>;
+  return Object.values(row).filter(Boolean).join('\n');
+}
 
 function refresh(d: Hand) {
   forgetRead();
@@ -824,7 +848,7 @@ export const plugins: Feature = {
       return reply.send(exportZip(root, name));
     });
   },
-  spawn(s, d) {
+  async spawn(s, d) {
     // A browser-only session (Do this here) has the browser and nothing else: no plugin's commands, agents or servers.
     if (s.extra.browserOnly) return undefined;
     try {
@@ -832,13 +856,22 @@ export const plugins: Feature = {
     } catch (e) {
       warn(e);
     }
-    const a = pluginAdditions(d.db, agentKind(s, CONSOLE_ID));
+    // Skills are discoverable through the standard library. Only bring the
+    // game server and its instructions into game work, including follow-ups.
+    const game = installedOne(d.db, 'game-dev');
+    let games = false;
+    if (game?.enabled && game.source.kind === 'builtin' && !s.extra.confidential) {
+      const context = gameContext(d.db, s.resume ? s.key : s.extra.parent);
+      games = await gameTask([s.prompt, context].filter(Boolean).join('\n'), s.cwd);
+    }
+    const a = pluginAdditions(d.db, agentKind(s, CONSOLE_ID), games);
     return Object.keys(a.mcpServers).length || a.instructions.length ? a : undefined;
   },
   start(d) {
     try {
       fs.rmSync(tmpDir(), { recursive: true, force: true });
     } catch {}
+    defaultGamePlugin(d.db);
     refresh(d);
     // Built-in plugins whose needs changed with the app: set up again, in the background.
     for (const i of installedList(d.db)) {

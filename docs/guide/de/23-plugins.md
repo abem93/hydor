@@ -55,12 +55,15 @@ Ein Plugin, das andere Plugins braucht, bringt sie mit: Sie werden zuerst hinzug
 | --- | --- | --- |
 | **Audio und Video** | Konvertiert, schneidet, verbindet, komprimiert und untersucht Audio und Video, extrahiert den Ton, gleicht die Lautstärke eines Podcasts an, kürzt lange Pausen, schneidet eine Aufnahme anhand einer Liste der zu behaltenden Teile, erstellt Hochformat-Clips, GIFs und Vorschaubilder, fügt Untertitel hinzu und lädt Medien herunter, für die du die Rechte hast. | ffmpeg auf diesem Computer (die Seite des Plugins sagt, wie du es bekommst). Es installiert yt-dlp in einer eigenen Umgebung. |
 | **E-Books** | Liest Details, Inhaltsverzeichnis und Text eines EPUB, erstellt aus einem Manuskript in Markdown oder HTML ein gültiges EPUB mit Cover und Inhaltsverzeichnis und prüft oder repariert eines, bevor es zu Kindle, Apple Books oder Kobo geht. | Es installiert die benötigten Python-Pakete in einer eigenen Umgebung. Mit EPUBCheck auf diesem Computer führt es auch die Prüfung aus, die die Stores verwenden, und mit pandoc verarbeitet es auch Word-Dateien. |
+| **Game development** | Prüft, testet und baut lokale Spielprojekte. Exportiert Sprite-Sheets mit Aseprite und Karten mit Tiled. | Python ab Version 3.9. Zum Ausführen nativer Werkzeuge brauchst du Linux oder macOS und den Befehl für das jeweilige Werkzeug. |
 | **Bibliotheksdokumentation** | Aktuelle Dokumentation und Codebeispiele für Programmierbibliotheken und Frameworks aus dem Dienst von Context7, damit Agenten Code für die Version schreiben, die du verwendest. | Es wird nichts installiert; die Anfragen gehen an Context7. |
 | **Besprechungsaufnahmen** | Verwandelt die Aufnahme einer Besprechung, eines Anrufs oder eines Interviews in Notizen: eine Zusammenfassung, Entscheidungen, Aufgaben mit Verantwortlichen und Terminen, offene Fragen und eine Follow-up-E-Mail, jeweils mit dem Zeitpunkt, zu dem es gesagt wurde. | Es bringt **Sprache zu Text** mit. |
 | **Python für Daten** | Ein eigenes Python mit pandas, NumPy, SciPy, Matplotlib, openpyxl und PyArrow, um Tabellen zu analysieren und Diagramme zu erstellen, ohne etwas in dein eigenes Python zu installieren. | Eine eigene Python-Umgebung. |
 | **Sprache zu Text** | Wandelt Aufnahmen, Sprachnotizen und Videos mit Whisper auf diesem Computer in Text und Untertitel um, in etwa 100 Sprachen. | Es bringt **Audio und Video** mit; seine Modelle werden einmalig beim ersten Gebrauch heruntergeladen. Zur Grafikkarte siehe unten. |
 | **SQLite-Datenbanken** | Werkzeuge, um in SQLite-Datenbanken hineinzusehen, sie sicher abzufragen, in einem Zug zu ändern und Daten aus und in CSV-Dateien zu übertragen. | Nur Python 3. |
 | **Text aus Bildern** | Liest den Text in Bildern, Fotos von Dokumenten, Screenshots, Belegen und gescannten PDFs auf diesem Computer. | Zur Grafikkarte siehe unten. |
+
+Das Plugin **Game development** ist standardmäßig eingeschaltet. Seine Skills stehen Agenten automatisch zur Verfügung. Hydor lädt die MCP-Werkzeuge des Plugins beim Start des Agenten, wenn du ihn bittest, ein Spiel zu entwickeln, oder wenn Hydor das aktuelle Projekt als Spielprojekt erkennt. Wenn du das Plugin unter **Plugins** ausschaltest oder entfernst, merkt sich Hydor deine Wahl. Ob du einen Editor oder einen kostenpflichtigen Dienst verbindest, entscheidest du separat.
 
 **Sprache zu Text** und **Text aus Bildern** nutzen die Grafikkarte, wenn es eine gibt, sonst die CPU:
 
@@ -227,6 +230,7 @@ Keys gehören nie in ein Plugin: Ein Plugin nennt die Keys, die es braucht, und 
 
 ## Einen Agenten fragen
 
+- „Starte mit Game development die Hauptszene meines Godot-Projekts und sag mir, ob sie läuft.“
 - „Welche Plugins habe ich, und was bietet jedes davon den Agenten?“
 - „Füge das Plugin Speech to text hinzu und transkribiere ~/Recordings/standup.m4a.“
 - „Schalte das Plugin Library docs aus.“

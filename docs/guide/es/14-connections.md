@@ -68,6 +68,8 @@ Algunos de los que hay:
 - **IA y vida diaria**: Hugging Face, Zapier, AllTrails, Kiwi.com, trivago, Strava.
 - **En esta computadora**: Archivos de esta computadora (las carpetas que elijas), Git, Hora y un grafo de memoria.
 
+Para desarrollar juegos, conecta cada editor con su propio puente. Con Godot puedes inspeccionar los nodos de una escena, con Unity leer la consola, con Unreal Engine listar los actores de un nivel y con Blender inspeccionar un modelo. Meshy genera modelos 3D y PixelLab genera gráficos de píxeles y animaciones. Activa las herramientas de generación que necesites. Generar recursos puede consumir créditos.
+
 Cuando ningún servicio coincide, la página dice **Ningún servicio coincide**. Puedes añadir el servicio tú mismo: consulta [Añadir un servicio al mercado](/guide/connections#add-a-service-to-the-marketplace). Los servicios nuevos llegan con las actualizaciones de la app.
 
 ## Conectar un servicio
@@ -593,6 +595,7 @@ Hydor pide a Claude Code la lista de plugins como máximo cada 10 minutos, y de 
 
 Los agentes pueden hacer esto por ti, con tu visto bueno en una tarjeta. Nunca escriben el valor de una clave en la app: para una clave o un inicio de sesión, muestran la tarjeta donde lo introduces tú.
 
+- “Prueba mi conexión con Unity y lee los errores más recientes de la consola.”
 - “¿Qué cuentas están conectadas? Prueba Notion y dime si funciona.”
 - “Busca los correos sin leer de esta semana de mi casero y resúmelos.”
 - “Redacta una respuesta al último correo de Anna diciendo que puedo reunirme el jueves, y guárdala en mis Borradores.”

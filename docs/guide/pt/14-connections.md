@@ -68,6 +68,8 @@ Alguns dos serviços disponíveis:
 - **IA e dia a dia**: Hugging Face, Zapier, AllTrails, Kiwi.com, trivago, Strava.
 - **Neste computador**: Arquivos neste computador (as pastas que você escolhe), Git, Hora e um grafo de memória.
 
+Para desenvolver jogos, conecte cada editor pela ponte correspondente. Com o Godot você pode inspecionar os nós de uma cena, com o Unity ler o console, com o Unreal Engine listar os atores de uma fase e com o Blender inspecionar um modelo. O Meshy gera modelos 3D e o PixelLab gera pixel art e animações. Ative as ferramentas de geração de que precisar. Gerar recursos pode consumir créditos.
+
 Quando nenhum serviço corresponde, a página diz **Nenhum serviço corresponde**. Você pode adicionar o serviço por conta própria: veja [Adicionar um serviço ao marketplace](/guide/connections#add-a-service-to-the-marketplace). Novos serviços chegam com as atualizações do app.
 
 ## Conectar um serviço
@@ -593,6 +595,7 @@ O Hydor pede ao Claude Code a lista de plugins no máximo a cada 10 minutos, e d
 
 Os agentes podem fazer isto por você, com o seu OK em um cartão. Eles nunca digitam o valor de uma chave no app: para uma chave ou um login, mostram o cartão onde você o informa.
 
+- “Teste minha conexão com o Unity e leia os erros mais recentes do console.”
 - “Quais contas estão conectadas? Teste o Notion e me diga se funciona.”
 - “Encontre os e-mails não lidos desta semana do meu locador e resuma.”
 - “Escreva um rascunho de resposta ao último e-mail da Anna dizendo que posso me encontrar na quinta e salve na minha pasta de Rascunhos.”

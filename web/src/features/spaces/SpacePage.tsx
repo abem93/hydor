@@ -8,8 +8,8 @@
 // (SpaceSkills), its agents and its settings. On its page the tab is in the address (replaced, so the browser's Back
 // leaves the project), and so is the folder its Files show; in the window they change in place. It shows at once from
 // the projects the app knows, and fills in what it fetches.
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Bot, Boxes, Brain, Check, ChevronRight, FlaskConical, FolderOpen, LayoutDashboard, MessagesSquare, ScrollText, Settings, Shield, Sparkles, SquarePen, Trash2, UserRound, X } from 'lucide-react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Bot, Boxes, Brain, Check, ChevronRight, FlaskConical, Gamepad2, FolderOpen, LayoutDashboard, MessagesSquare, ScrollText, Settings, Shield, Sparkles, SquarePen, Trash2, UserRound, X } from 'lucide-react';
 import type { SessionSummary } from '@shared/types';
 import { isGroup, MAX_SPACE_INSTRUCTIONS, MAX_TITLE_RULES, SPACE_COLORS, spaceColor, type Space, type SpaceView } from '@shared/spaces';
 import { AgentIcon } from '../../components/AgentIcon';
@@ -45,6 +45,8 @@ import { useFeatureEvent } from '../../lib/featureEvents';
 import { loadSpaces, useSpaces } from './state';
 import { projectNotify, setProjectNotify, untilText } from '../sessions/NotifyMenu';
 import { notifyUntil, type NotifyFor, type NotifyLevel, type NotifySetting } from '@shared/notify-level';
+
+const GameTab = lazy(() => import('../games/GameTab'));
 
 export type SpaceTab = ProjectTab;
 
@@ -153,6 +155,7 @@ function Top({ s, view, tab, onTab, memory, page }: { s: Space; view?: SpaceView
           options={[
             { value: 'overview', label: 'Overview', icon: <LayoutDashboard size={15} /> },
             { value: 'files', label: 'Files', icon: <FolderOpen size={15} /> },
+            ...(!isGroup(s) ? [{ value: 'game' as const, label: 'Game', icon: <Gamepad2 size={15} /> }] : []),
             { value: 'memory', label: 'Memory', count: wide ? memoryTotal(memory, view) : undefined, icon: <Brain size={15} /> },
             // Only a project with research in it (runs in its folder, a finding, an evaluation) has this tab.
             ...(view?.research || tab === 'research' ? [{ value: 'research' as const, label: trIn('research', 'Research'), icon: <FlaskConical size={15} />, tip: 'project-research' as const }] : []),
@@ -787,7 +790,9 @@ export function SpacePage({ id, tab: first, part: firstPart, share, dir, note: f
         <div className="min-h-0 flex-1 overflow-y-auto pb-[var(--safe-bottom)]">
           {/* On a wide page its cards keep the window's width, in the middle, as the Projects page's do. */}
           <div className="mx-auto max-w-[1120px] px-3 py-5 sm:px-6 sm:py-6">
-            {tab === 'research' ? (
+            {tab === 'game' && !isGroup(s) ? (
+              <Suspense fallback={<Throbber />}><GameTab key={s.id} s={s} /></Suspense>
+            ) : tab === 'research' ? (
               <ResearchTab s={s} onFinding={showFinding} />
             ) : tab === 'skills' ? (
               <SpaceSkillsTab s={s} />

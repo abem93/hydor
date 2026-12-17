@@ -309,13 +309,19 @@ export function pluginServers(db: DB, name: string): { name: string; spec: McpSe
  * which starts them in the plugin's folder with PLUGIN_ROOT, PLUGIN_DATA, its own packages and the keys it
  * names), and their instructions with a line on where each one's packages and files are.
  */
-export function pluginAdditions(db: DB, kind: PluginAgent): { mcpServers: Record<string, McpServerSpec>; instructions: string[] } {
+export function pluginAdditions(db: DB, kind: PluginAgent, games: boolean): { mcpServers: Record<string, McpServerSpec>; instructions: string[] } {
   const mcpServers: Record<string, McpServerSpec> = {};
   const lines: string[] = [];
   const used = new Set(['hydor', 'naget-agent']);
   for (const l of activePlugins(db)) {
     const { i, m } = l;
     if (!m.agents.includes(kind)) continue;
+    const game = i.name === 'game-dev' && i.source.kind === 'builtin';
+    if (game && !games) continue;
+    if (game && !hasCommand('python3')) {
+      lines.push('Game development skills are available. The game tools need Python 3.9 or newer on PATH as python3.');
+      continue;
+    }
     const data = dataOf(i.name);
     for (const s of m.servers) {
       let n = s.name;
@@ -334,7 +340,7 @@ export function pluginAdditions(db: DB, kind: PluginAgent): { mcpServers: Record
   }
   return {
     mcpServers,
-    instructions: lines.length ? [`Plugins the user turned on, and what they say:\n\n${lines.join('\n\n')}`] : [],
+    instructions: lines.length ? [`Active plugins for this task:\n\n${lines.join('\n\n')}`] : [],
   };
 }
 

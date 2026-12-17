@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "game-dev",
+  "version": "1.0.0",
+  "description": "Check, test and build trusted local game projects, export sprite sheets and tile maps, and inspect editors through configured MCP bridges.",
+  "author": {
+    "name": "Hydor Devs",
+    "url": "https://hydor.app"
+  },
+  "extensions": {
+    "com.naget.agent": {
+      "title": "Game development",
+      "category": "development",
+      "icon": "gamepad-2",
+      "requires": {
+        "commands": [
+          {
+            "name": "python3",
+            "hint": "Python 3.9 or newer"
+          }
+        ]
+      }
+    }
+  }
+}

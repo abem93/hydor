@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema.json",
+  "id": "pixellab",
+  "name": "PixelLab",
+  "description": "Generate pixel art characters, animations and tile sets for games.",
+  "category": "design",
+  "icon": "pixellab",
+  "color": "#9172CB",
+  "homepage": "https://www.pixellab.ai/mcp",
+  "docs": "https://www.pixellab.ai/mcp",
+  "server": {
+    "transport": "http",
+    "url": "https://api.pixellab.ai/mcp"
+  },
+  "auth": {
+    "type": "api_key",
+    "url": "https://www.pixellab.ai/account"
+  },
+  "defaultTools": [
+    "get_balance",
+    "list_characters"
+  ],
+  "notes": "Generation can spend credits. Choose the tools to enable after connecting.",
+  "keywords": [
+    "game development",
+    "games",
+    "editor",
+    "pixellab"
+  ],
+  "verified": null
+}

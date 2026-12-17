@@ -55,12 +55,15 @@ A plugin that needs other plugins brings them along: they are added first, and t
 | --- | --- | --- |
 | **Audio and video** | Converts, trims, joins, compresses and inspects audio and video, pulls out the sound, evens out a podcast's loudness, shortens long pauses, cuts a recording from a list of the parts to keep, makes vertical clips, GIFs and thumbnails, adds subtitles, and downloads media you have the right to. | ffmpeg on this computer (its page says how to get it). It installs yt-dlp in its own environment. |
 | **Ebooks** | Reads an EPUB's details, contents and text, makes a valid EPUB with a cover and a table of contents from a manuscript in Markdown or HTML, and checks or repairs one before it goes to Kindle, Apple Books or Kobo. | It installs the Python packages it needs in its own environment. With EPUBCheck on this computer it also runs the check the stores use, and with pandoc it takes Word files too. |
+| **Game development** | Checks, tests and builds local game projects. Exports sprite sheets with Aseprite and maps with Tiled. | Python 3.9 or later. Running native tools requires Linux or macOS and the command for the tool you use. |
 | **Library docs** | Current documentation and code examples for programming libraries and frameworks, from Context7's service, so agents write code for the version you use. | Nothing is installed; the questions go to Context7. |
 | **Meeting recordings** | Turns a recording of a meeting, call or interview into notes: a summary, decisions, action items with owners and dates, open questions and a follow-up email, each with the time it was said. | It brings **Speech to text** along. |
 | **Python for data** | A Python of its own with pandas, NumPy, SciPy, Matplotlib, openpyxl and PyArrow, to analyse tables and make charts without installing anything into your own Python. | Its own Python environment. |
 | **Speech to text** | Turns recordings, voice notes and videos into text and subtitles on this computer, with Whisper, in about 100 languages. | It brings **Audio and video** along; its models download once, the first time each is used. See below for the graphics card. |
 | **SQLite databases** | Tools to look inside SQLite databases, query them safely, change them in one go, and move data in and out of CSV files. | Only Python 3. |
 | **Text from pictures** | Reads the text in pictures, photos of documents, screenshots, receipts and scanned PDFs, on this computer. | See below for the graphics card. |
+
+The **Game development** plugin is on by default. Its skills are available to agents automatically. At agent startup, Hydor loads the plugin’s MCP tools if you’ve asked the agent to make a game or if Hydor recognizes the current project as a game project. If you turn the plugin off or remove it in **Plugins**, Hydor remembers your choice. Connecting an editor or a paid service is a separate, optional step.
 
 **Speech to text** and **Text from pictures** use the graphics card when there is one, and the CPU otherwise:
 
@@ -227,6 +230,7 @@ Keys never go in a plugin: a plugin names the keys it needs, and its servers get
 
 ## Ask an agent
 
+- "Use Game development to run my Godot project's main scene and tell me whether it starts."
 - "Which plugins do I have, and what does each give agents?"
 - "Add the Speech to text plugin and transcribe ~/Recordings/standup.m4a."
 - "Turn off the Library docs plugin."

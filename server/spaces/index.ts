@@ -19,6 +19,7 @@ import { isGroup, MAX_FOLDERS, MAX_GROUP, MAX_SPACE_INSTRUCTIONS, SPACE_COLORS, 
 import { taskRoot } from '../assistants/store.ts';
 import { HttpError } from '../auth.ts';
 import { hasLevel } from '../../shared/users.ts';
+import { createStarter, gameProject } from '../games/project.ts';
 import { isAdmin, projectPermission } from '../users/rbac.ts';
 import { confineProjectBody, folderTaken, workspaceProjectFolder } from '../users/route-policy.ts';
 import { getRequestUser } from '../users/request.ts';
@@ -418,6 +419,22 @@ export const spaces: Feature = {
       if (!hasLevel(projectPermission(d.db, user, s.id), 'view')) throw new HttpError(403, 'Permission denied');
       // memoryKey: where memory keeps the project's notes (its repository's root, the main one for a worktree, else its folder).
       return { space: s, sessions: sessionsIn(d.db, s.id), memoryKey: repoRoot(s.folder) ?? s.folder };
+    });
+    const gameSpace = (req: Parameters<typeof getRequestUser>[0]) => {
+      const s = spaceById(d.db, id(req));
+      if (!s || isGroup(s)) throw new HttpError(404, 'No such project');
+      const permission = projectPermission(d.db, getRequestUser(req), s.id);
+      if (!hasLevel(permission, 'view')) throw new HttpError(403, 'Permission denied');
+      return { folder: s.folder, canEdit: hasLevel(permission, 'edit') };
+    };
+    d.app.get('/api/projects/:id/game', async (req) => {
+      const { folder, canEdit } = gameSpace(req);
+      return gameProject(folder, canEdit);
+    });
+    d.app.post('/api/projects/:id/game', async (req) => {
+      const { folder, canEdit } = gameSpace(req);
+      if (!canEdit) throw new HttpError(403, 'Permission denied');
+      return createStarter(folder, body(req).kind);
     });
     d.app.patch('/api/projects/:id', async (req) => {
       const user = getRequestUser(req);
