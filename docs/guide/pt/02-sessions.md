@@ -755,7 +755,7 @@ Você pode digitar enquanto um turno está em andamento. O que a tecla Enter faz
 - **Entrar no turno** (o padrão): o Enter adiciona a sua mensagem ao turno em andamento, e o agente a leva em conta na hora. Ctrl+Enter (⌘Enter no Mac) a coloca na fila.
 - **Esperar**: o Enter coloca a sua mensagem na fila, para sair quando o turno terminar. Ctrl+Enter a adiciona ao turno.
 
-A caixa de mensagem diz qual dos dois vale: “Enviar uma mensagem de acompanhamento para o turno em andamento” ou “Colocar uma mensagem na fila para quando este turno terminar”. Em uma tela de toque, o botão de enviar faz o que o Enter faria.
+A caixa de mensagem mostra “Enviar uma mensagem agora” ou “Colocar uma mensagem na fila”. Em uma tela de toque, o botão de enviar faz o que o Enter faria.
 
 Todos os agentes aceitam entrar em um turno em andamento, tanto nas mensagens de acompanhamento enviadas enquanto ele trabalha quanto em **Enviar agora** em uma mensagem na fila:
 
@@ -768,20 +768,20 @@ Uma mensagem que entrou enquanto o agente trabalhava mostra “enviada durante o
 
 ## Gerenciar a fila
 
-As mensagens na fila esperam acima da caixa de mensagem, numeradas na ordem em que saem; uma que você coloca na fila aparece ali no momento em que você a envia. Uma sai cada vez que um turno termina, automaticamente.
+A **Fila de mensagens** aparece recolhida por padrão acima da caixa de mensagem. O cabeçalho mostra quantas mensagens estão na fila, quando serão enviadas e uma prévia da próxima. Toque nele para ver todas as mensagens. Ao abrir a fila, você recolhe o painel **Trabalho em segundo plano** e vice-versa.
 
 Quando chega uma mensagem de outra sessão, você vê quem a enviou e uma prévia do conteúdo. Selecione a prévia para ler a mensagem inteira. Você pode enviar uma mensagem de outro agente ou removê-la da fila. Só pode editar as suas próprias mensagens.
 
-![Uma mensagem de acompanhamento na fila e uma mensagem de outra sessão acima da caixa de mensagem](images/sessions-queue.webp)
+![A fila acima da caixa de mensagem mostra quantas mensagens aguardam o envio e qual será a próxima](images/sessions-queue.webp)
 
-- Arraste uma mensagem pela alça para mudar a ordem.
-- **Enviar agora** (a seta): a envia na hora, para o turno em andamento.
-- **Editar** (o lápis): mude o texto, tire anexos ou adicione mais (**Anexar**, ou cole ou solte arquivos). Enter salva, Esc cancela.
-- **Remover** (a lixeira): a tira da fila; os anexos dela são excluídos.
+- Se a fila não estiver em pausa, a próxima mensagem será enviada automaticamente quando o turno terminar. Se houver várias, os números indicam a ordem de envio. Arraste uma mensagem pela alça para mudar a ordem.
+- **Enviar agora** envia só aquela mensagem. Se o agente estiver trabalhando, ele a recebe no turno atual. Se a fila estiver em pausa, as demais mensagens continuam em pausa.
+- Na linha da sua mensagem, escolha **⋯ → Editar** para mudar o texto ou remover anexos. Para adicionar arquivos, use **Anexar**, cole os arquivos ou arraste-os para o campo de texto. Enter salva e Esc cancela.
+- **⋯ → Remover** tira a mensagem da fila e exclui os anexos dela.
 - A resposta de um subagente do Hydor não espera o fim do turno quando o agente consegue recebê-la enquanto trabalha ([Como as respostas voltam](/guide/research#how-replies-come-back)).
   - Ela aparece com “entra no próximo passo” até o agente recebê-la, e **Remover** a recolhe (o Codex não a devolve).
   - As respostas que esperam o fim do turno saem juntas, em uma só mensagem.
-- Quando você interrompe o agente, ou o app reinicia, a fila é pausada: “A fila está pausada (o agente foi interrompido, ou o servidor reiniciou).” **Retomar** deixa as mensagens saírem de novo conforme o agente fica livre.
+- Quando você para o agente ou o app reinicia, o cabeçalho mostra **Pausado**. Escolha **Retomar fila** para que as mensagens sejam enviadas em ordem à medida que o agente fica livre.
   - As mensagens que os agentes enviam entre si (as mensagens de uma sessão para os subagentes do Hydor e as respostas deles) não pausam com uma reinicialização: se o agente que elas esperam ainda está trabalhando, uma resposta entra no turno dele e as outras saem quando o turno termina.
   - Um limite de gastos atingido também segura a fila; aumentar o limite a deixa seguir.
 
@@ -917,7 +917,7 @@ Quando o turno termina, o botão Parar continua aparecendo, com o anel, enquanto
 
 Aponte para Parar para ver o que ele interrompe: “Interrompe este turno, 2 subagentes e 1 tarefa em segundo plano” ou “Interrompe 2 subagentes”. Ele interrompe tudo isso de uma vez: o turno, cada subagente em execução e cada tarefa em segundo plano em execução, além das que essas iniciaram.
 
-- Um subagente do Hydor interrompido dessa forma não reporta ao agente pai, e um relatório que já estava a caminho espera na fila pausada do pai em vez de acordá-lo; pressione **Retomar** para liberar a fila.
+- Um subagente do Hydor interrompido dessa forma não envia um relatório ao agente principal. Se o relatório já estiver a caminho, ele aguarda na fila pausada do agente principal sem reativá-lo. Pressione **Retomar fila** para liberar o envio.
 - Os Jobs que a sessão iniciou (com o comando `job` ou por execuções de Experimentos) e o trabalho que o agente deixou rodando por conta própria (o Hydor o encontra sozinho) mantêm a sessão trabalhando até terminarem: a linha dela na barra lateral mostra “Aguardando 2 jobs · etapa 1200/5000 · faltam 6 min” (ou “Aguardando 3 execuções · nDCG@10 0.412 ↑ · faltam 38 min”) e “Trabalhando · 1 em segundo plano” quando um comando próprio também está rodando. Parar não os interrompe, então o botão não aparece só por causa deles: interrompa-os em **Jobs**.
 
 O que você pode fazer:
@@ -1209,13 +1209,14 @@ Veja [Renomear, fixar, adiar, encerrar, arquivar ou excluir](#rename-pin-snooze-
 
 ### A bandeja de trabalho
 
-A bandeja de trabalho acima da caixa de mensagem se chama **Subagentes e tarefas**. Ela mostra o que precisa de você, o que está em execução ou aguardando, o que está inativo e o que foi concluído ou falhou.
+Acima da caixa de mensagem, **Trabalho em segundo plano** mostra quantos itens estão em execução, quantos estão aguardando e quantos falharam. A contagem de itens em espera inclui os jobs na fila e os subagentes que aguardam outra sessão, um job ou uma resposta.
 
-- Expanda a bandeja para ver os subagentes que precisam de você ou aguardam dependências antes dos trabalhos em execução e concluídos. Uma sessão do Hydor aparece como **Inativo** se não houver resultado registrado nem nada pendente. **Concluído** indica que o turno terminou e não há dependências pendentes.
+- Toque no cabeçalho para ver as linhas agrupadas por status. Os itens que precisam de você e os que falharam aparecem primeiro. Toque em um grupo para expandi-lo ou recolhê-lo. Uma sessão do Hydor aparece como **Ocioso** se não houver resultado registrado nem nada pendente. **Concluído** indica que o turno terminou e não há dependências pendentes.
 - Toque em um subagente para abrir a sessão dele, ou em uma tarefa ou trabalho para ver a saída.
 - Abra um motivo com link para ver a sessão que precisa da sua resposta, o trabalho que ainda está em execução ou a sessão da qual se espera uma resposta. Uma dependência ausente não tem registro disponível. Uma dependência desatualizada não tem resultado aproveitável nem forma conhecida de avançar, por exemplo quando outra sessão termina o turno sem responder. Em um ciclo, a espera volta a uma sessão que já está aguardando na sequência.
-- Onde uma linha oferece **Parar**, ele para esse subagente ou tarefa. Parar uma tarefa pergunta antes. Use o menu de um trabalho para pará-lo. **Parar tudo** interrompe o turno, os subagentes e as tarefas em segundo plano.
-- Os trabalhos concluídos e parados ficam recolhidos sob uma contagem enquanto há outros trabalhos. Se só restam trabalhos concluídos, abrir a bandeja mostra as linhas deles diretamente.
+- Quando a linha tiver o botão **Parar**, use-o para parar aquele subagente ou tarefa. O app pede confirmação antes de parar uma tarefa. Para parar um job, use o menu dele.
+- Ao lado de **Trabalho em segundo plano**, escolha **⋯ → Parar tudo** e confirme. O Hydor interrompe o turno atual, os subagentes e as tarefas que ele pode parar. As mensagens da fila ficam em pausa. Os jobs continuam em execução.
+- Enquanto houver trabalho em andamento, os itens ociosos, concluídos e interrompidos ficam recolhidos por padrão. Quando não houver mais trabalho ativo, as linhas aparecem assim que você abre a bandeja.
 - Uma sessão aberta no VS Code ou em um terminal lista as tarefas dela na bandeja, mas não pode pará-las.
 - Os membros de enxames e de campanhas aparecem no painel deles, não aqui.
 
@@ -1287,7 +1288,7 @@ Quando uma sessão começa em um projeto Git, o agente recebe, além do ranking,
 
 - **Peça quando quiser**: os agentes também têm uma ferramenta `sessions_at_work` que dá o mesmo ranking sob demanda. Ela aceita algumas palavras para buscar, todos os projetos em vez de só este, quantas horas olhar para trás (de 1 a 48, 3 por padrão), quantas sessões mostrar (10 por padrão, no máximo 25) ou uma sessão em detalhe: o plano dela, os pedidos e os arquivos que ela alterou nas últimas 24 horas.
 - **Um aviso antes de um conflito**: quando um agente altera um arquivo que outra sessão em andamento alterou e não commitou, ele é avisado. O Claude Code ouve o aviso logo antes da edição, o Custom junto com a resposta da edição, e o Codex e outros agentes na próxima etapa que chamar o Hydor, ou na próxima mensagem. Cada arquivo e cada outra sessão são avisados uma única vez, e a edição nunca é bloqueada.
-- **Quem fica de fora**: de uma [sessão confidencial](#keep-a-session-confidential) nunca se avisa, nem das sessões de outra pessoa. Os subagentes do Hydor da própria sessão e o agente principal dela ficam de fora (a bandeja **Subagentes e tarefas** e `child_sessions` cuidam deles), mas os outros subagentes do mesmo agente principal entram, porque compartilham um checkout.
+- **Quem fica de fora**: de uma [sessão confidencial](#keep-a-session-confidential) nunca se avisa, nem das sessões de outra pessoa. Os subagentes do Hydor da própria sessão e o agente principal dela ficam de fora (a bandeja **Trabalho em segundo plano** e `child_sessions` cuidam deles), mas os outros subagentes do mesmo agente principal entram, porque compartilham um checkout.
 - **Sempre ativo**: não há configuração para isso.
 
 ## Tudo no menu da sessão
@@ -1376,7 +1377,7 @@ O botão ⋯ no canto superior direito de uma sessão abre o menu dela. Alguns i
 - "Todo dia útil às 9, peça a esta sessão o status do build, até o fim do mês."
 - "Quais mensagens estão esperando para ser enviadas depois nesta sessão? Cancele a de segunda."
 - "O que significa o anel giratório no botão Parar?"
-- "Pare tudo o que esta sessão começou: seus subagentes e suas tarefas em segundo plano."
+- “Depois de usar Parar tudo, como envio só uma mensagem da fila e deixo as outras em pausa?”
 - “Qual subagente precisa de mim e quais estão esperando outra sessão ou um trabalho?”
 - "Quais destes subagentes o Hydor começou, e quais o Claude Code começou?"
 - "Abra o subagente que escreveu os testes."

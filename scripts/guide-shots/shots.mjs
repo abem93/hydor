@@ -260,12 +260,22 @@ const SESSIONS_SHOTS = [
   sessionPart('sessions-queue', 'checkout', {
     setup: (ctx) => ({
       [ctx.sessions.checkout.key]: working(ctx.sessions.checkout.since, {
+        queueHeld: true,
         queue: [
           { id: 'q1', text: 'After that, add a test for rounding a 10% discount.', at: Date.now() - 20_000 },
           { id: 'q2', text: '<hydor-session-message from="codex:qa" from-name="Checkout tests">\nI checked the receipt totals. The discount now rounds to the nearest cent.\n</hydor-session-message>', at: Date.now() - 12_000 },
         ],
       }),
     }),
+    prepare: async (p) => {
+      if (!(await p.eval(`document.querySelector('.queue-toggle[aria-expanded="false"]') && !!document.querySelector('.queue-resume')`))) {
+        throw new Error('Expected a folded, paused message queue');
+      }
+      await p.click('[data-tip="queue"] .queue-toggle', { wait: 350 });
+      if (!(await p.eval(`document.querySelectorAll('.queue-message-row').length === 2 && !document.querySelector('.session-queue').innerText.includes('<hydor-session-message')`))) {
+        throw new Error('Expected both queued messages with readable previews');
+      }
+    },
     clip: async (p) => {
       const m = await main(p);
       const q = await p.box('[data-tip="queue"]');

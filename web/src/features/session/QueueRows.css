@@ -1,0 +1,59 @@
+/* Keep the handle and actions by the first two lines when a preview opens. */
+.queue-message-row {
+  container: queue-message / inline-size;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 8px;
+  padding: 6px 8px;
+}
+
+.queue-row-grip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--fg-3);
+  font-size: 12px;
+}
+
+.queue-row-grip,
+.queue-row-actions > button,
+button.queue-row-preview,
+.queue-row-menu > button {
+  min-width: 32px;
+  min-height: 36px;
+}
+
+.queue-row-attachments > span {
+  max-width: min(100%, 220px);
+}
+
+/* The composer also gets narrow in a split view. Give the preview the full line then. */
+@container queue-message (max-width: 392px) {
+  .queue-row-content,
+  .queue-row-actions {
+    grid-column: 2 / -1;
+  }
+
+  .queue-row-actions {
+    justify-self: end;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 639px), (pointer: coarse) {
+  .queue-row-grip,
+  .queue-row-actions > button,
+  button.queue-row-preview,
+  .queue-row-menu > button {
+    min-width: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .queue-message-row,
+  .queue-row-menu > button {
+    transition: none !important;
+  }
+}

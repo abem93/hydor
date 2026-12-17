@@ -35114,5 +35114,18 @@
   "Share of total": "Percentual do total",
   "Your message from another session": "Sua mensagem de outra sessão",
   "By status": "Por status",
-  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "Veja os trabalhos em segundo plano por status, por projeto ou em uma linha do tempo. Busque por etiqueta e confira o progresso, os motivos da espera na fila, as falhas e a saída em tempo real."
+  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "Veja os trabalhos em segundo plano por status, por projeto ou em uma linha do tempo. Busque por etiqueta e confira o progresso, os motivos da espera na fila, as falhas e a saída em tempo real.",
+  "Background work": "Trabalho em segundo plano",
+  "Message queue": "Fila de mensagens",
+  "Messages are saved. Resume to send them in order when the agent is ready.": "As mensagens estão salvas. Retome a fila para enviá-las em ordem assim que o agente estiver pronto.",
+  "Queue a message": "Colocar uma mensagem na fila",
+  "Queue a message · Ctrl+Enter sends it now": "Colocar uma mensagem na fila · Ctrl+Enter envia agora",
+  "Queued jobs": "Jobs na fila",
+  "Resume queue": "Retomar fila",
+  "Send a message now": "Enviar uma mensagem agora",
+  "Send a message now · Ctrl+Enter queues it": "Enviar uma mensagem agora · Ctrl+Enter coloca na fila",
+  "Stop all?": "Parar tudo?",
+  "This stops the current turn, subagents and supported tasks. Messages will pause. Jobs keep running.": "O Hydor interrompe o turno atual, os subagentes e as tarefas que ele pode parar. O envio de mensagens fica em pausa. Os jobs continuam em execução.",
+  "Waiting for other work": "Aguardando outras tarefas",
+  "When the agent is ready": "Assim que o agente estiver pronto"
 }

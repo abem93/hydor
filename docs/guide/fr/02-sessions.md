@@ -755,7 +755,7 @@ Vous pouvez écrire pendant qu’un tour est en cours. Ce que fait alors Entrée
 - **Rejoindre le tour** (par défaut) : Entrée ajoute votre message au tour en cours, de sorte que l’agent en tient compte tout de suite. Ctrl+Entrée (⌘Entrée sur Mac) le place plutôt dans la file d’attente.
 - **Attendre qu’il se termine** : Entrée place votre message dans la file d’attente, pour qu’il parte à la fin du tour. Ctrl+Entrée l’ajoute plutôt au tour.
 
-La zone de message indique lequel des deux s’applique : « Envoyer un message de suivi dans le tour en cours » ou « Mettre un message en file d’attente pour la fin de ce tour ». Sur un écran tactile, le bouton d’envoi fait ce que ferait Entrée.
+La zone de message affiche « Envoyer un message maintenant » ou « Mettre un message en file d’attente ». Sur un écran tactile, le bouton d’envoi fait ce que ferait Entrée.
 
 Tous les agents permettent de rejoindre un tour en cours, aussi bien pour les messages de suivi envoyés pendant qu’il travaille que pour **Envoyer maintenant** sur un message en file d’attente :
 
@@ -768,20 +768,20 @@ Un message parti pendant que l’agent travaillait affiche « envoyé pendant le
 
 ## Gérer la file d’attente
 
-Les messages en file d’attente patientent au-dessus de la zone de message, numérotés dans l’ordre où ils partent ; un message que vous mettez en file d’attente s’y affiche dès que vous l’envoyez. Un message part à chaque fin de tour, automatiquement.
+La **File d’attente des messages** est repliée par défaut au-dessus de la zone de message. L’en-tête indique le nombre de messages en attente et le moment de l’envoi, avec un aperçu du prochain message. Touchez-le pour voir tous les messages. Ouvrir la file replie le panneau **Travail en arrière-plan** et inversement.
 
 Pour chaque message provenant d’une autre session, vous voyez le nom de l’expéditeur et un aperçu. Sélectionnez l’aperçu pour lire le message en entier. Vous pouvez envoyer un message d’un autre agent ou le retirer de la file d’attente. Vous ne pouvez modifier que vos propres messages.
 
-![Un message de suivi en file d’attente et un message d’une autre session au-dessus de la zone de message](images/sessions-queue.webp)
+![La file d’attente au-dessus de la zone de message indique combien de messages attendent et lequel partira en premier](images/sessions-queue.webp)
 
-- Faites glisser un message par sa poignée pour changer l’ordre.
-- **Envoyer maintenant** (la flèche) : l’envoie tout de suite, dans le tour en cours.
-- **Modifier** (le crayon) : change son texte, retire des pièces jointes ou en ajoute d’autres (**Joindre**, ou collez ou déposez des fichiers). Entrée enregistre, Échap annule.
-- **Retirer** (la corbeille) : le retire de la file d’attente ; ses pièces jointes sont supprimées.
+- Si la file n’est pas en pause, le message suivant part automatiquement à la fin du tour. Si plusieurs messages attendent, leurs numéros indiquent l’ordre d’envoi. Faites glisser un message par sa poignée pour changer cet ordre.
+- **Envoyer maintenant** envoie uniquement le message choisi. Si l’agent travaille, il le reçoit pendant le tour en cours. Si la file est en pause, les autres messages restent en pause.
+- Sur la ligne de votre message, choisissez **⋯ → Modifier** pour changer le texte ou retirer des pièces jointes. Pour en ajouter, utilisez **Joindre**, collez les fichiers ou faites-les glisser dans la zone de message. Entrée enregistre les modifications et Échap les annule.
+- **⋯ → Retirer** enlève le message de la file et supprime ses pièces jointes.
 - La réponse d’un sous-agent Hydor n’attend pas la fin du tour lorsque l’agent peut la prendre en compte pendant qu’il travaille ([Comment les réponses reviennent](/guide/research#how-replies-come-back)).
   - Elle s’affiche avec « part à la prochaine étape » tant que l’agent ne l’a pas reçue, et **Retirer** la reprend (Codex ne la rend pas).
   - Les réponses qui attendent la fin du tour partent ensemble, dans un seul message.
-- Lorsque vous arrêtez l’agent, ou que l’app redémarre, la file d’attente se met en pause : « La file d’attente est en pause (l’agent a été arrêté, ou le serveur a redémarré). » **Reprendre** permet aux messages de repartir dès que l’agent est libre.
+- Si vous arrêtez l’agent ou si l’app redémarre, l’en-tête affiche **En pause**. Choisissez **Reprendre la file** pour que les messages partent dans l’ordre à mesure que l’agent se libère.
   - Les messages que les agents s’envoient entre eux (les messages d’une session à ses sous-agents Hydor, et leurs réponses) ne se mettent pas en pause lors d’un redémarrage : si l’agent qu’ils attendent est encore au travail, une réponse entre dans son tour et les autres partent à la fin du tour.
   - Un plafond de dépenses atteint retient aussi la file d’attente ; relever le plafond lui permet de continuer.
 
@@ -917,7 +917,7 @@ Une fois le tour terminé, le bouton Arrêter reste affiché, avec son anneau, t
 
 Pointez Arrêter pour voir ce qu’il arrête : « Arrête ce tour, 2 sous-agents et 1 tâche en arrière-plan », ou « Arrête 2 sous-agents ». Il arrête tout cela d’un coup : le tour, chaque sous-agent en cours et chaque tâche en arrière-plan en cours, ainsi que ceux qu’ils ont eux-mêmes lancés.
 
-- Un sous-agent Hydor arrêté de cette façon ne fait pas de rapport à son parent, et un rapport déjà en route attend dans la file en pause du parent au lieu de le réveiller ; cliquez sur **Reprendre** pour libérer la file.
+- Un sous-agent Hydor arrêté de cette façon n’envoie pas de rapport à son agent principal. Un rapport déjà en route attend dans la file en pause de l’agent principal sans le réveiller. Appuyez sur **Reprendre la file** pour le transmettre.
 - Les jobs lancés par la session (avec la commande `job`, ou les exécutions d’Expériences) et le travail que son agent a laissé tourner de lui-même (Hydor le repère tout seul) la gardent au travail jusqu’à leur fin : sa ligne dans la barre latérale indique « En attente de 2 jobs · étape 1200/5000 · 6 min restantes » (ou « En attente de 3 exécutions · nDCG@10 0.412 ↑ · 38 min restantes »), et « En cours · 1 en arrière-plan » quand une commande à elle tourne aussi. Arrêter ne les arrête pas, donc le bouton ne s’affiche pas pour eux seuls : arrêtez-les dans **Jobs**.
 
 Ce que vous pouvez faire :
@@ -1209,13 +1209,14 @@ Voir [Renommer, épingler, reporter, clore, archiver ou supprimer](#rename-pin-s
 
 ### Le panneau de travail
 
-Le panneau de travail au-dessus de la zone de message s’intitule **Sous-agents et tâches**. Il indique ce qui a besoin de vous, ce qui est en cours ou en attente, ce qui est inactif et ce qui a réussi ou échoué.
+Au-dessus de la zone de message, **Travail en arrière-plan** indique combien d’éléments sont en cours, en attente ou en échec. Le nombre d’éléments en attente comprend les jobs en file d’attente et les sous-agents qui attendent une autre session, un job ou une réponse.
 
-- Dépliez-le pour voir les sous-agents qui ont besoin de vous ou qui attendent une dépendance avant les travaux en cours et terminés. Une session Hydor affiche **Inactif** si aucun résultat n’est enregistré et qu’elle n’attend rien. **Terminé** indique que le tour s’est achevé et qu’aucune dépendance ne reste en attente.
+- Touchez l’en-tête pour voir les lignes regroupées par état. Les éléments qui demandent votre intervention et les échecs apparaissent en premier. Touchez un groupe pour le déplier ou le replier. Une session Hydor affiche **Inactif** si aucun résultat n’est enregistré et qu’elle n’attend rien. **Terminé** indique que le tour s’est achevé et qu’aucune dépendance ne reste en attente.
 - Touchez un sous-agent pour ouvrir sa session, ou une tâche ou un travail pour voir sa sortie.
 - Ouvrez un motif lié pour voir la session qui attend votre réponse, le travail encore en cours ou la session dont la réponse est attendue. Une dépendance manquante n’a aucun enregistrement disponible. Une dépendance obsolète n’a ni résultat exploitable ni moyen connu d’avancer, par exemple si une autre session termine son tour sans répondre. Un cycle ramène l’attente à une session qui attend déjà dans la chaîne.
-- Quand une ligne propose **Arrêter**, il arrête ce sous-agent ou cette tâche. Arrêter une tâche demande d’abord confirmation. Utilisez le menu d’un travail pour l’arrêter. **Tout arrêter** arrête le tour, les sous-agents et les tâches d’arrière-plan.
-- Les travaux terminés et arrêtés se replient sous un compteur tant que d’autres travaux sont présents. S’il ne reste que des travaux terminés, ouvrir le panneau affiche directement leurs lignes.
+- Si la ligne propose **Arrêter**, utilisez ce bouton pour arrêter le sous-agent ou la tâche. L’arrêt d’une tâche demande confirmation. Pour arrêter un job, utilisez son propre menu.
+- À côté de **Travail en arrière-plan**, choisissez **⋯ → Tout arrêter** et confirmez. Hydor interrompt le tour en cours, les sous-agents et les tâches qu’il peut arrêter. Les messages en file d’attente sont mis en pause. Les jobs continuent de tourner.
+- Tant qu’il reste du travail en cours ou en attente, les éléments inactifs, terminés ou arrêtés sont repliés par défaut. Sinon, leurs lignes apparaissent dès l’ouverture du panneau.
 - Une session ouverte dans VS Code ou dans un terminal liste ses tâches dans le panneau mais ne peut pas les arrêter.
 - Les membres d’un essaim ou d’une campagne s’affichent sur leur tableau de bord, pas ici.
 
@@ -1287,7 +1288,7 @@ Au démarrage d’une session dans un projet Git, l’agent reçoit, en plus du 
 
 - **À demander quand vous voulez** : les agents disposent aussi d’un outil `sessions_at_work` qui donne le même classement à la demande. Il accepte quelques mots à chercher, tous les projets au lieu du seul projet courant, le nombre d’heures à remonter (de 1 à 48, 3 par défaut), le nombre de sessions à montrer (10 par défaut, 25 au plus) ou une session en détail : son plan, ses demandes et les fichiers qu’elle a modifiés ces dernières 24 heures.
 - **Un avertissement avant un conflit** : quand un agent modifie un fichier qu’une autre session en cours de travail a modifié sans le commiter, il est averti. Claude Code l’entend juste avant la modification, Custom avec la réponse de la modification, et Codex et les autres agents avec leur prochaine étape qui appelle Hydor, ou avec le message suivant. Chaque fichier et chaque autre session ne sont signalés qu’une fois, et la modification n’est jamais bloquée.
-- **Qui est laissé de côté** : une [session confidentielle](#keep-a-session-confidential) n’est jamais signalée, pas plus que les sessions d’une autre personne. Les sous-agents Hydor d’une session et son responsable sont laissés de côté (le panneau **Sous-agents et tâches** et `child_sessions` s’en chargent), mais les autres sous-agents du même responsable sont inclus, car ils partagent un checkout.
+- **Qui est laissé de côté** : une [session confidentielle](#keep-a-session-confidential) n’est jamais signalée, pas plus que les sessions d’une autre personne. Les sous-agents Hydor d’une session et son responsable sont laissés de côté (le panneau **Travail en arrière-plan** et `child_sessions` s’en chargent), mais les autres sous-agents du même responsable sont inclus, car ils partagent un checkout.
 - **Toujours actif** : il n’y a aucun réglage pour cela.
 
 ## Tout ce que contient le menu de la session
@@ -1376,7 +1377,7 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 - « Chaque jour ouvré à 9 h, demande à cette session l’état du build, jusqu’à la fin du mois. »
 - « Quels messages attendent d’être envoyés plus tard dans cette session ? Annule celui de lundi. »
 - « Que signifie l’anneau qui tourne sur Arrêter ? »
-- « Arrête tout ce que cette session a démarré : ses sous-agents et ses tâches en arrière-plan. »
+- « Après avoir choisi Tout arrêter, comment envoyer un seul message de la file et laisser les autres en pause ? »
 - « Quel sous-agent a besoin de moi et lesquels attendent une autre session ou un travail ? »
 - « Parmi ces sous-agents, lesquels Hydor a-t-il démarrés, et lesquels Claude Code ? »
 - « Ouvre le sous-agent qui a écrit les tests. »

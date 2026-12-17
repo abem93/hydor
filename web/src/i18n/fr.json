@@ -35113,5 +35113,18 @@
   "Share of total": "Part du total",
   "Your message from another session": "Votre message d’une autre session",
   "By status": "Par statut",
-  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "Affichez les tâches en arrière-plan par statut, par projet ou sur une chronologie. Recherchez-les par étiquette et consultez leur progression, les motifs de mise en attente, les échecs et la sortie en temps réel."
+  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "Affichez les tâches en arrière-plan par statut, par projet ou sur une chronologie. Recherchez-les par étiquette et consultez leur progression, les motifs de mise en attente, les échecs et la sortie en temps réel.",
+  "Background work": "Travail en arrière-plan",
+  "Message queue": "File d’attente des messages",
+  "Messages are saved. Resume to send them in order when the agent is ready.": "Les messages sont enregistrés. Reprenez la file d’attente pour les envoyer dans l’ordre dès que l’agent sera prêt.",
+  "Queue a message": "Mettre un message en file d’attente",
+  "Queue a message · Ctrl+Enter sends it now": "Mettre un message en file d’attente · Ctrl+Enter l’envoie maintenant",
+  "Queued jobs": "Jobs en attente",
+  "Resume queue": "Reprendre la file",
+  "Send a message now": "Envoyer un message maintenant",
+  "Send a message now · Ctrl+Enter queues it": "Envoyer un message maintenant · Ctrl+Enter le met en file d’attente",
+  "Stop all?": "Tout arrêter ?",
+  "This stops the current turn, subagents and supported tasks. Messages will pause. Jobs keep running.": "Hydor interrompt le tour en cours, les sous-agents et les tâches qu’il peut arrêter. L’envoi des messages est suspendu. Les jobs continuent de tourner.",
+  "Waiting for other work": "En attente d’autres tâches",
+  "When the agent is ready": "Dès que l’agent sera prêt"
 }

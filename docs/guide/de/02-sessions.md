@@ -755,7 +755,7 @@ Du kannst tippen, während ein Durchlauf läuft. Was die Eingabetaste dann bewir
 - **In laufenden Durchlauf senden** (Standard): Die Eingabetaste fügt deine Nachricht dem laufenden Durchlauf hinzu, sodass der Agent sie sofort berücksichtigt. Mit Strg+Eingabe (⌘Eingabe auf dem Mac) kommt sie stattdessen in die Warteschlange.
 - **Auf Ende warten**: Die Eingabetaste stellt deine Nachricht in die Warteschlange, damit sie am Ende des Durchlaufs rausgeht. Mit Strg+Eingabe wird sie stattdessen dem Durchlauf hinzugefügt.
 
-Das Nachrichtenfeld zeigt, was gilt: „Nachfrage in den laufenden Durchlauf senden“ oder „Nachricht für das Ende dieses Durchlaufs einreihen“. Auf einem Touchscreen tut die Senden-Schaltfläche, was die Eingabetaste täte.
+Im Nachrichtenfeld steht „Nachricht jetzt senden“ oder „Nachricht vormerken“. Auf einem Touchscreen tut die Senden-Schaltfläche, was die Eingabetaste täte.
 
 Jeder Agent unterstützt es, sich einem laufenden Durchlauf anzuschließen, sowohl bei Nachfragen, die während der Arbeit gesendet werden, als auch bei **Jetzt senden** für eine Nachricht in der Warteschlange:
 
@@ -768,20 +768,20 @@ Eine Nachricht, die während der Arbeit des Agenten hineinging, zeigt darunter �
 
 ## Die Warteschlange verwalten
 
-Nachrichten in der Warteschlange warten über dem Nachrichtenfeld, in der Reihenfolge ihres Versands nummeriert; eine, die du einreihst, erscheint dort in dem Moment, in dem du sie sendest. Jedes Mal, wenn ein Durchlauf endet, geht von selbst eine hinaus.
+Die **Nachrichtenwarteschlange** über dem Nachrichtenfeld ist zunächst eingeklappt. Die Kopfzeile zeigt, wie viele Nachrichten warten und wann sie gesendet werden. Du siehst auch eine Vorschau der nächsten Nachricht. Tippe darauf, um alle Nachrichten zu sehen. Öffnest du die Warteschlange, klappt **Hintergrundarbeit** zu und umgekehrt.
 
 Bei einer Nachricht aus einer anderen Sitzung siehst du den Absender und eine Vorschau. Wähle die Vorschau aus, um die ganze Nachricht zu lesen. Du kannst eine Nachricht von einem anderen Agenten senden oder aus der Warteschlange entfernen. Bearbeiten kannst du nur deine eigenen Nachrichten.
 
-![Eine Folgenachricht in der Warteschlange und eine Nachricht aus einer anderen Sitzung über dem Nachrichtenfeld](images/sessions-queue.webp)
+![Die Nachrichtenwarteschlange über dem Nachrichtenfeld zeigt, wie viele Nachrichten warten und welche als Nächstes gesendet wird](images/sessions-queue.webp)
 
-- Ziehe eine Nachricht an ihrem Griff, um die Reihenfolge zu ändern.
-- **Jetzt senden** (der Pfeil): sendet sie sofort in den laufenden Durchlauf.
-- **Bearbeiten** (der Stift): ändere ihren Text, entferne Anhänge oder füge weitere hinzu (**Anhängen** oder Dateien einfügen bzw. ablegen). Eingabe speichert, Esc bricht ab.
-- **Entfernen** (der Mülleimer): nimmt sie aus der Warteschlange; ihre Anhänge werden gelöscht.
+- Wenn die Warteschlange nicht pausiert ist, wird die nächste Nachricht am Ende des Durchlaufs automatisch gesendet. Warten mehrere, zeigen die Nummern die Reihenfolge an. Ziehe eine Nachricht am Griff, um die Reihenfolge zu ändern.
+- **Jetzt senden** sendet nur diese Nachricht. Arbeitet der Agent gerade, erhält er sie im aktuellen Durchlauf. Ist die Warteschlange pausiert, bleiben die übrigen Nachrichten pausiert.
+- Wähle in der Zeile deiner Nachricht **⋯ → Bearbeiten**, um den Text zu ändern oder Anhänge zu entfernen. Neue Dateien kannst du über **Anhängen** hinzufügen, einfügen oder ins Feld ziehen. Die Eingabetaste speichert, Esc bricht ab.
+- **⋯ → Entfernen** nimmt die Nachricht aus der Warteschlange und löscht ihre Anhänge.
 - Die Antwort eines Hydor-Subagenten wartet nicht auf das Ende des Durchlaufs, wenn der Agent sie während der Arbeit aufnehmen kann ([So kommen Antworten zurück](/guide/research#how-replies-come-back)).
   - Sie erscheint mit „goes in at the next step“, bis der Agent sie hat, und mit **Entfernen** holst du sie zurück (Codex gibt sie nicht zurück).
   - Antworten, die auf das Ende des Durchlaufs warten, gehen gemeinsam in einer Nachricht hinaus.
-- Wenn du den Agenten stoppst oder die App neu startet, pausiert die Warteschlange: „The queue is paused (the agent was stopped, or the server restarted).“ Mit **Fortsetzen** gehen die Nachrichten wieder hinaus, sobald der Agent frei wird.
+- Wenn du den Agenten stoppst oder die App neu startet, steht in der Kopfzeile **Pausiert**. Mit **Warteschlange fortsetzen** werden die Nachrichten der Reihe nach gesendet, sobald der Agent wieder frei ist.
   - Nachrichten, die Agenten einander senden (die Nachrichten einer Sitzung an ihre Hydor-Subagenten und deren Antworten), pausieren bei einem Neustart nicht: Arbeitet der Agent, auf den sie warten, noch, geht eine Antwort in seinen Durchlauf, und die anderen gehen hinaus, wenn der Durchlauf endet.
   - Auch ein erreichtes **Ausgabenlimit** hält die Warteschlange an; wenn du das Limit erhöhst, geht es weiter.
 
@@ -917,7 +917,7 @@ Nachdem der Turn vorbei ist, bleibt die Schaltfläche „Stoppen“ mit ihrem Ri
 
 Zeige auf „Stoppen“, um zu sehen, was es stoppt: „Stoppt diesen Turn, 2 Subagents und 1 Hintergrundaufgabe“ oder „Stoppt 2 Subagents“. Es stoppt all das auf einmal: den Turn, jeden laufenden Subagent und jede laufende Hintergrundaufgabe sowie die, die diese wiederum gestartet haben.
 
-- Ein auf diese Weise gestoppter Hydor-Subagent meldet sich nicht bei seinem übergeordneten Agenten zurück, und ein Bericht, der schon unterwegs war, wartet in der pausierten Warteschlange des übergeordneten Agenten, statt ihn aufzuwecken; drücke **Fortsetzen**, um die Warteschlange freizugeben.
+- Ein so gestoppter Hydor-Subagent meldet sich nicht bei seinem übergeordneten Agenten zurück. Ein Bericht, der schon unterwegs war, wartet in dessen pausierter Warteschlange, statt ihn aufzuwecken. Mit **Warteschlange fortsetzen** gibst du ihn frei.
 - Jobs, die die Sitzung gestartet hat (mit dem Befehl `job` oder durch Läufe von Experimenten), und Arbeit, die ihr Agent von selbst weiterlaufen ließ (Hydor findet sie selbst), halten sie bei der Arbeit, bis sie enden: Ihre Zeile in der Seitenleiste lautet „Wartet auf 2 Jobs · Schritt 1200/5000 · noch 6 Min.“ (oder „Wartet auf 3 Läufe · nDCG@10 0.412 ↑ · noch 38 Min.“) und „Arbeitet · 1 im Hintergrund“, wenn auch ein eigener Befehl läuft. „Stoppen“ stoppt sie nicht und erscheint deshalb für sie allein nicht: Stoppe sie unter **Jobs**.
 
 Was du tun kannst:
@@ -1209,13 +1209,14 @@ Siehe [Umbenennen, anheften, zurückstellen, abschließen, archivieren oder lös
 
 ### Das Arbeits-Tray
 
-Das Arbeits-Tray über dem Nachrichtenfeld heißt **Subagenten und Aufgaben**. Es zeigt, was dich braucht, was läuft oder wartet, was inaktiv ist und was fertig oder fehlgeschlagen ist.
+Unter **Hintergrundarbeit** über dem Nachrichtenfeld siehst du, wie viele Vorgänge laufen, warten oder fehlgeschlagen sind. Als wartend zählen Jobs in der Warteschlange und Subagenten, die auf eine andere Sitzung, einen Job oder eine Antwort warten.
 
-- Klappe es auf. Subagenten, die dich brauchen oder auf Abhängigkeiten warten, stehen vor laufender und abgeschlossener Arbeit. Eine ruhende Hydor-Sitzung zeigt **Inaktiv**, wenn kein Ergebnis erfasst ist und nichts mehr aussteht. **Fertig** bedeutet, dass ein Durchgang abgeschlossen ist und keine Abhängigkeiten ausstehen.
+- Tippe auf die Kopfzeile, um die Einträge nach Status gruppiert zu sehen. Oben steht, was dich braucht und was fehlgeschlagen ist. Tippe auf eine Gruppe, um sie auf- oder zuzuklappen. Eine ruhende Hydor-Sitzung zeigt **Inaktiv**, wenn kein Ergebnis erfasst ist und nichts mehr aussteht. **Fertig** bedeutet, dass ein Durchlauf abgeschlossen ist und keine Abhängigkeiten ausstehen.
 - Tippe auf einen Subagenten, um seine Sitzung zu öffnen, oder auf eine Aufgabe oder einen Job, um ihre Ausgabe zu sehen.
 - Öffne einen verlinkten Grund, um die Sitzung zu sehen, die deine Antwort braucht, den laufenden Job oder die Sitzung, deren Antwort aussteht. Bei einer fehlenden Abhängigkeit ist kein Eintrag verfügbar. Bei einer veralteten Abhängigkeit fehlt ein brauchbares Ergebnis und es ist unklar, wie sie weitergehen kann, etwa wenn eine andere Sitzung ihren Durchgang ohne Antwort beendet hat. Eine zyklische Abhängigkeit führt zu einer bereits wartenden Sitzung in der Kette zurück.
-- Wo eine Zeile **Stoppen** anbietet, stoppt es diesen Subagenten oder diese Aufgabe. Beim Stoppen einer Aufgabe wird zuerst nachgefragt. Einen Job stoppst du über sein Menü. **Alle stoppen** stoppt den Durchgang, die Subagenten und die Hintergrundaufgaben.
-- Fertige und gestoppte Arbeit wird unter einer Zahl eingeklappt, solange andere Arbeit da ist. Bleibt nur fertige Arbeit übrig, zeigt das geöffnete Tray ihre Zeilen direkt.
+- Mit **Stoppen** in einer Zeile stoppst du den jeweiligen Subagenten oder die Aufgabe, sofern die Schaltfläche verfügbar ist. Bei Aufgaben wirst du vorher um Bestätigung gebeten. Einen Job stoppst du über sein eigenes Menü.
+- Wähle neben **Hintergrundarbeit** den Eintrag **⋯ → Alle stoppen** und bestätige. Damit stoppst du den aktuellen Durchlauf, die Subagenten und alle Aufgaben, die Hydor stoppen kann. Nachrichten in der Warteschlange werden pausiert. Jobs laufen weiter.
+- Solange noch etwas läuft oder wartet, sind inaktive, fertige und gestoppte Einträge zunächst eingeklappt. Andernfalls siehst du die Zeilen beim Öffnen des Trays direkt.
 - Eine Sitzung, die in VS Code oder einem Terminal geöffnet ist, listet ihre Aufgaben im Tray auf, kann sie aber nicht stoppen.
 - Mitglieder von Schwärmen und Kampagnen werden auf ihrem Board angezeigt, nicht hier.
 
@@ -1287,7 +1288,7 @@ Beim Start einer Sitzung in einem Git-Projekt erhält der Agent zusätzlich zur 
 
 - **Jederzeit abrufbar**: Agenten haben außerdem ein Tool `sessions_at_work`, das auf Anfrage dieselbe Rangliste liefert. Es nimmt ein paar Suchwörter, alle Projekte statt nur dieses, wie viele Stunden zurückgeschaut werden soll (1 bis 48, standardmäßig 3), wie viele Sitzungen angezeigt werden sollen (standardmäßig 10, höchstens 25) oder eine einzelne Sitzung im Detail: ihren Plan, ihre Anfragen und die Dateien, die sie in den letzten 24 Stunden geändert hat.
 - **Eine Warnung vor einer Kollision**: Wenn ein Agent eine Datei ändert, die eine andere arbeitende Sitzung geändert und nicht committet hat, wird er gewarnt. Claude Code hört es direkt vor der Änderung, Custom mit der Antwort auf die Änderung, und Codex und andere Agenten mit ihrem nächsten Schritt, der Hydor aufruft, oder mit der nächsten Nachricht. Jede Datei und jede andere Sitzung wird nur einmal gemeldet, und die Änderung wird nie blockiert.
-- **Wer ausgelassen wird**: Von einer [vertraulichen Sitzung](#keep-a-session-confidential) erfährt nie jemand, und ebenso wenig von Sitzungen anderer Personen. Die eigenen Hydor-Subagenten einer Sitzung und ihr Leiter werden ausgelassen (ihre Subagenten deckt das Arbeits-Tray **Subagenten und Aufgaben** und `child_sessions` ab), aber andere Subagenten desselben Leiters sind enthalten, da sie einen Checkout teilen.
+- **Wer ausgelassen wird**: Von einer [vertraulichen Sitzung](#keep-a-session-confidential) erfährt nie jemand, und ebenso wenig von Sitzungen anderer Personen. Die eigenen Hydor-Subagenten einer Sitzung und ihr Leiter werden ausgelassen (ihre Subagenten deckt das Arbeits-Tray **Hintergrundarbeit** und `child_sessions` ab), aber andere Subagenten desselben Leiters sind enthalten, da sie einen Checkout teilen.
 - **Immer aktiv**: Dafür gibt es keine Einstellung.
 
 ## Alles im Menü der Sitzung
@@ -1376,7 +1377,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - „Frag diese Sitzung jeden Werktag um 9 nach dem Build-Status, bis Monatsende.“
 - „Welche Nachrichten warten in dieser Sitzung auf späteres Senden? Brich die vom Montag ab.“
 - „Was bedeutet der rotierende Ring am Stopp-Button?"
-- „Stoppe alles, was diese Sitzung gestartet hat: ihre Subagenten und ihre Hintergrundaufgaben."
+- „Wie sende ich nach ‚Alle stoppen‘ nur eine Nachricht aus der Warteschlange und lasse die übrigen pausiert?“
 - „Welcher Subagent braucht dich, und welche warten auf eine andere Sitzung oder einen Job?“
 - „Welche dieser Subagenten hat Hydor gestartet, und welche Claude Code?"
 - „Öffne den Subagenten, der die Tests geschrieben hat."

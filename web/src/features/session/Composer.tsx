@@ -18,7 +18,7 @@ import { LOCALE } from '../../i18n/locale';
 import { stopOverridden, toast, toastError, useApp, useLive, useTimeline } from '../../lib/store';
 import { AgentIcon, agentName } from '../../components/AgentIcon';
 import { EffortPicker, modelLabel, ModelPicker, ModePicker, nextMode, sameProgram, sessionPrograms, useCatalog, type ProgramTarget } from '../../components/AgentPickers';
-import { cx, MenuItem, Popover, SettingLayout, SheetsOnPhone, useConfirm } from '../../components/ui';
+import { cx, MenuItem, Popover, SettingLayout, SheetsOnPhone, useConfirm, useIsMobile } from '../../components/ui';
 import { activityOf, confirmResume, inBackground, takeoverDialog } from '../../lib/activity';
 import { attachmentPayload, canCaptureScreen, captureScreen, readAttachments, releaseAttachments, releaseSentPictures, sendingPictures, type Attachment } from '../../lib/attachments';
 import { draftFiles, draftText, keepDraftFiles, keepDraftText, keepSending, sendDone } from '../../lib/drafts';
@@ -33,6 +33,7 @@ import { WorkTray } from './WorkTray';
 import { useQuietWork } from '../webapps/simple/quiet';
 import { useComposerMenu } from '../../components/ComposerMenu';
 import { QueueList } from './QueueList';
+import './SessionActivity.css';
 import { ScheduledList, SendLater, useSendLaterPress } from './SendLater';
 import { GoalDock } from '../goal/GoalDock';
 import { LimitBanner } from '../usage/LimitReset';
@@ -62,11 +63,10 @@ export function followUpPref(): FollowUp {
   }
 }
 
-/** What the box says while the agent works (also on a session's page while it starts: StartingSession.tsx). */
-export function workingPlaceholder(touch: boolean): string {
-  return followUpPref() === 'queue'
-    ? `Queue a message for when this turn ends${touch ? '' : ' · Ctrl+Enter sends it now'}`
-    : `Send a follow-up into the running turn${touch ? '' : ' · Ctrl+Enter queues it'}`;
+/** A short prompt on phones, with the alternate action's shortcut on larger keyboards. */
+export function workingPlaceholder(compact: boolean): string {
+  if (followUpPref() === 'queue') return compact ? 'Queue a message' : 'Queue a message · Ctrl+Enter sends it now';
+  return compact ? 'Send a message now' : 'Send a message now · Ctrl+Enter queues it';
 }
 
 /** A finger rather than a mouse: Enter makes a new line, and no keyboard shortcuts are offered. */
@@ -555,6 +555,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
   const tokensMax = live?.contextWindow?.toLocaleString(LOCALE);
   const ctxTitle = [canCompact ? `${ctx}% of the context in use (${tokensNow} of ${tokensMax} tokens) · click to compact` : `${ctx}% of the context in use (${tokensNow} of ${tokensMax} tokens)`, ...contextLines(live)].join('\n');
   const touch = isTouch();
+  const mobile = useIsMobile();
   const canSend = (!!(text.trim() || atts.length) || !!move) && !busy && !locked;
   // Send later (the arrow beside Send, or a long press on it on a phone): not while the next message continues in another agent, nor in a session another program holds.
   const later = !move && !locked && !takeover;
@@ -591,12 +592,9 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
         <BlockedApproval sessionKey={key} agent={s.agent} running={running} mode={mode} />
         {signInNeed && <SignInBanner need={signInNeed} className="mb-2" />}
         {limitAgent && <LimitBanner agent={limitAgent} account={s.account ?? OWN_ACCOUNT} className="mb-2" session={{ key, resumeAt: s.resumeAt, busy: working, kept: s.limitKept }} />}
-        {/* Its key is its own: the tray below is keyed by the session too, and two siblings with one key leave a stale copy of the
-            first behind at every render (React finds only one of them again), which stacked goal bars above the message box. */}
+        {/* Give each session-owned panel a distinct key, so changing sessions clears the previous controls. */}
         <GoalDock key={`goal:${s.key}`} s={s} className="mb-2" />
-        {/* A web app's conversation with Technical details off keeps its commands and helpers out of sight. */}
-        {!quiet && <WorkTray key={key} s={s} />}
-        <QueueList s={s} />
+        <SessionActivity key={key} s={s} quiet={quiet} />
         <ScheduledList s={s} />
         {move && !busy && (
           <div className="anim-pop mb-2 flex items-center gap-2 rounded-xl border border-accent/30 bg-accent-soft px-3 py-2 text-[12.5px]">
@@ -742,7 +740,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
                   : waitsMemory
                     ? 'Add to your message…'
                     : working
-                      ? workingPlaceholder(touch)
+                      ? workingPlaceholder(touch || mobile)
                       : hint
                         ? hint
                         : running
@@ -892,6 +890,22 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
         </div>
       </div>
       {confirmNode}
+    </div>
+  );
+}
+
+/** A single disclosure at a time leaves space for the transcript and the message being written. */
+function SessionActivity({ s, quiet }: { s: SessionSummary; quiet: boolean }) {
+  const [open, setOpen] = useState<'work' | 'queue' | null>(null);
+  const toggle = (section: 'work' | 'queue') => setOpen((prev) => prev === section ? null : section);
+  const waiting = s.queue?.some((m) => !m.joins);
+  useEffect(() => {
+    if (!waiting && open === 'queue') setOpen(null);
+  }, [open, waiting]);
+  return (
+    <div className="session-activity">
+      {!quiet && <WorkTray s={s} open={open === 'work'} onToggle={() => toggle('work')} />}
+      <QueueList s={s} open={open === 'queue'} onToggle={() => toggle('queue')} />
     </div>
   );
 }

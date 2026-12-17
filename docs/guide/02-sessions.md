@@ -755,7 +755,7 @@ You can type while a turn runs. What Enter does then is set by **Sending while a
 - **Join the turn** (the default): Enter adds your message to the turn in progress, so the agent takes it into account right away. Ctrl+Enter (⌘Enter on a Mac) puts it in the queue instead.
 - **Wait for it**: Enter puts your message in the queue, to go out when the turn ends. Ctrl+Enter adds it to the turn instead.
 
-The message box says which: "Send a follow-up into the running turn" or "Queue a message for when this turn ends". On a touch screen the send button does what Enter would.
+The message box shows "Send a message now" or "Queue a message". On a touch screen the send button does what Enter would.
 
 Every agent supports joining a running turn, both follow-ups sent while it works and **Send now** on a queued message:
 
@@ -768,20 +768,20 @@ A message that went in while the agent worked shows "sent while working" under i
 
 ## Manage the queue
 
-Queued messages wait above the message box. When several are waiting, their numbers show the order they’ll go out. The next message goes out automatically when the agent finishes its turn.
+**Message queue** starts folded above the message box. Its heading shows how many messages are waiting, when they’ll go out and a preview of the next one. Tap the heading to see all the messages. Opening the queue folds **Background work** and vice versa.
 
 A message from another session shows its sender and a preview. Select the preview to read the whole message. You can send or remove a message from another agent. Only your own messages can be edited.
 
-![A queued follow-up and a message from another session above the message box](images/sessions-queue.webp)
+![Message queue above the message box showing how many messages are waiting and which goes next](images/sessions-queue.webp)
 
-- Drag a message by its handle to change the order.
-- **Send now** (the arrow): sends it at once, into the running turn.
-- **Edit** (the pencil): change its text, take attachments off, or add more (**Attach**, or paste or drop files). Enter saves, Esc cancels.
-- **Remove** (the bin): takes it off the queue; its attachments are deleted.
+- Unless the queue is paused, the next message goes out when the turn ends. The numbers show the order. Drag a message by its handle to change it.
+- **Send now** sends only that message. If the agent is working, the message joins the current turn. If the queue is paused, the rest stay paused.
+- On your message’s row, choose **⋯ → Edit** to change the text or remove attachments. To add files, use **Attach**, paste them or drop them in. Enter saves, Esc cancels.
+- **⋯ → Remove** takes the message out of the queue and deletes its attachments.
 - A Hydor subagent's reply does not wait for the turn to end when the agent can take it in as it works ([How replies come back](/guide/research#how-replies-come-back)).
   - It shows with "goes in at the next step" until the agent has it, and **Remove** takes it back (Codex does not give it back).
   - Replies that do wait for the end of the turn go out together, in one message.
-- When you stop the agent, or the app restarts, the queue pauses: "The queue is paused (the agent was stopped, or the server restarted)." **Resume** lets the messages go out again as the agent becomes free.
+- When you stop the agent or the app restarts, the heading shows **Paused**. Choose **Resume queue** to send the messages in order as the agent becomes available.
   - Messages that agents send each other (a session's messages to its Hydor subagents, and their replies) don't pause for a restart: if the agent they wait for is still at work, a reply goes into its turn and the others go out when the turn ends.
   - A spending cap that is reached holds the queue too; raising the cap lets it go on.
 
@@ -917,7 +917,7 @@ Once the turn is over, the Stop button stays, with its ring, for as long as back
 
 Point at Stop to see what it stops: "Stops this turn, 2 subagents and 1 background task", or "Stops 2 subagents". It stops all of that at once: the turn, each subagent that runs, and each background task that runs, and the ones those started in turn.
 
-- A Hydor subagent stopped this way does not report back to its parent, and a report that was already on its way waits in the parent's paused queue instead of waking it; press **Resume** to let the queue go.
+- A Hydor subagent stopped this way does not report back to its parent. A report already on its way waits in the parent’s paused queue instead of waking it. Press **Resume queue** to let it through.
 - Jobs the session started (with the `job` command, or runs of Experiments) and work its agent left running on its own (Hydor finds it by itself) keep it at work until they end: its row in the sidebar reads "Waiting on 2 jobs · step 1200/5000 · 6 min left" (or "Waiting on 3 runs · nDCG@10 0.412 ↑ · 38 min left"), and "Working · 1 in background" when a command of its own runs too. Stop does not stop them, so it does not show for them alone: stop them in **Jobs**.
 
 What you can do:
@@ -1209,13 +1209,14 @@ See [Rename, pin, snooze, settle, archive or delete](#rename-pin-snooze-settle-a
 
 ### The work tray
 
-The work tray above the message box is headed **Subagents and tasks**. It shows what needs you, what is running or waiting, what is idle, and what finished or failed.
+Above the message box, **Background work** shows how many items are running, waiting or failed. The waiting count includes queued jobs and subagents waiting for another session, a job or a reply.
 
-- Expand it to see subagents that need you or are waiting on dependencies before running and finished work. A quiet Hydor session shows **Idle** if Hydor has no recorded result and nothing is waiting. **Done** means its turn finished and no dependencies remain.
+- Tap the heading to see rows grouped by status, starting with work that needs you and work that failed. Tap a group to open or fold it. A Hydor session shows **Idle** if there’s no recorded result and nothing is waiting. **Done** means its turn finished and no dependencies remain.
 - Tap a subagent to open its session, or tap a task or job to see its output.
 - Open a linked reason to see the session that needs your answer, the job that is still running, or the session whose reply is needed. A missing dependency has no available record. A stale dependency has no usable result and no known way to progress, for example when a peer's turn ended without a reply. A dependency cycle means that the wait leads back to a session already waiting in the chain.
-- Where a row offers **Stop**, it stops that subagent or task. Stopping a task asks first. Use a job’s menu to stop it. **Stop all** stops the turn, subagents and background tasks.
-- Done and stopped work folds under a count while other work is present. If only finished work remains, opening the tray shows its rows directly.
+- Use **Stop** on a row, where available, to stop that subagent or task. Stopping a task asks for confirmation. To stop a job, use its own menu.
+- Choose **⋯ → Stop all** beside **Background work** and confirm to stop the current turn, subagents and any tasks Hydor can stop. Queued messages pause. Jobs keep running.
+- While work is active, idle, finished and stopped items start folded. Otherwise, you see their rows as soon as you open the tray.
 - A session open in VS Code or a terminal lists its tasks in the tray but cannot stop them.
 - Swarm and campaign members are shown on their board, not here.
 
@@ -1287,7 +1288,7 @@ At session start in a Git project, the agent also gets a short list of checked-o
 
 - **Ask for it any time**: agents also have a `sessions_at_work` tool that gives the same ranking on demand. It takes a few words to look for, every project instead of just this one, how many hours back to look (1 to 48, 3 by default), how many sessions to show (10 by default, 25 at most), or one session in detail: its plan, its requests and the files it changed in the last day.
 - **A warning before a clash**: when an agent changes a file that another session at work changed and hasn't committed, it is warned. Claude Code hears it just before the edit, Custom with the answer to the edit, and Codex and other agents with their next step that calls Hydor, or with the next message. Each file and other session is warned about once, and the edit is never blocked.
-- **Who is left out**: a [confidential session](#keep-a-session-confidential) is never told of, and neither are another person's sessions. A session's own Hydor subagents and its lead are left out (its subagents are covered by the **Subagents and tasks** tray and `child_sessions`), but other subagents of the same lead are included, since they share a checkout.
+- **Who is left out**: a [confidential session](#keep-a-session-confidential) is never told of, and neither are another person's sessions. A session's own Hydor subagents and its lead are left out (its subagents are covered by the **Background work** tray and `child_sessions`), but other subagents of the same lead are included, since they share a checkout.
 - **Always on**: there is no setting for it.
 
 ## Everything in the session's menu
@@ -1376,7 +1377,7 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 - "Every weekday at 9, ask this session for the build status, until the end of the month."
 - "Which messages are waiting to be sent later in this session? Cancel the Monday one."
 - "What does the rotating ring on Stop mean?"
-- "Stop everything this session started: its subagents and its background tasks."
+- "After I use Stop all, how do I send one queued message and leave the rest paused?"
 - "Which subagent needs me, and which ones are waiting for another session or job?"
 - "Which of these subagents did Hydor start, and which did Claude Code?"
 - "Open the subagent that wrote the tests."

@@ -1,0 +1,94 @@
+.session-activity {
+  --tray-content-height: min(290px, 32dvh);
+  container: session-activity / inline-size;
+  overflow: hidden;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--fg);
+  background: var(--panel);
+}
+.session-activity:empty { display: none; }
+.session-queue { max-height: calc(var(--tray-content-height) + 105px); overflow-y: auto; overscroll-behavior: contain; }
+.queue-joining { max-height: min(180px, 19dvh); overflow-y: auto; }
+.session-activity > * + *, .session-queue > * + .queue-head { border-top: 1px solid var(--line); }
+.session-activity button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.queue-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(38%);
+  align-items: center;
+  font-size: 12px;
+  line-height: 18px;
+}
+.queue-toggle {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 44px;
+  min-width: 0;
+  gap: 9px;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 18px;
+}
+.queue-toggle > svg { margin-top: 2px; }
+/* The next message is part of the same click target, including below the Resume button. */
+.queue-toggle::after { content: ''; position: absolute; inset: 0; }
+.queue-head:has(.queue-toggle:hover) { background: var(--bg-2); }
+.queue-head[data-preview=true] .queue-toggle { min-height: 34px; padding-bottom: 3px; }
+.queue-title, .queue-preview, .queue-resume, .queue-paused { display: flex; align-items: center; }
+.queue-title { gap: 3px 8px; flex-wrap: wrap; overflow-wrap: anywhere; }
+.queue-count {
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 550;
+  background: var(--bg-3);
+  color: var(--fg-2);
+}
+.queue-paused { gap: 4px; font-weight: 550; color: var(--warn); }
+.queue-preview { grid-column: 1; gap: 8px; padding: 0 12px 10px 37px; pointer-events: none; }
+.queue-preview > :last-child { font-size: 13px; }
+.queue-resume {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  position: relative;
+  justify-content: center;
+  min-height: 34px;
+  min-width: 0;
+  padding: 5px 11px;
+  margin: 5px 10px 5px 2px;
+  gap: 6px;
+  border-radius: 9px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-size: 12.5px;
+  line-height: 1.35;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.queue-resume svg { flex-shrink: 0; }
+.queue-resume:hover { background: color-mix(in srgb, var(--accent) 20%, var(--panel)); }
+.queue-resume:disabled { opacity: .6; }
+.queue-messages {
+  max-height: var(--tray-content-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+  background: var(--bg-1);
+}
+.queue-messages > * + * { border-top: 1px solid var(--line); }
+.queue-help { padding: 8px 12px; color: var(--fg-2); font-size: 12.5px; line-height: 1.45; }
+@container session-activity (max-width: 460px) {
+  .queue-toggle { padding: 9px 10px; gap: 6px; }
+  .queue-title { column-gap: 6px; }
+  .queue-resume { grid-row: 1; padding: 5px 8px; margin-right: 8px; min-height: 36px; gap: 4px; }
+  .queue-head[data-preview=true] .queue-toggle { padding-bottom: 8px; }
+  .queue-paused svg { display: none; }
+  .queue-preview { grid-column: 1 / -1; padding: 0 10px 8px; }
+}
+@media (max-height: 560px) {
+  .session-activity { max-height: 37dvh; overflow-y: auto; }
+}

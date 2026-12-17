@@ -299,7 +299,7 @@ On a Mac, the app puts the command on your PATH by itself.
   Claude Code's and Codex's do, and never from a schedule, within Google's terms ([Antigravity CLI](docs/guide/16-agents-models.md#antigravity-cli)).
   When Antigravity CLI asks a single question with numbered choices, you can pick one from a card in the conversation.
 - While a new session starts, you can draft a follow-up and send it when ready.
-- The [message queue](docs/guide/02-sessions.md#manage-the-queue) shows who sent each incoming message and when the agent will read it.
+- The [message queue](docs/guide/02-sessions.md#manage-the-queue) previews the next message. Open it to read, edit or reorder waiting messages. If delivery is paused, resume the queue or send just one message.
 - [Sessions](docs/guide/02-sessions.md#follow-the-work-in-a-session) open directly in the conversation.
   Switch sessions in the sidebar or the phone drawer. The header names the program. **Details** includes
   **Output** and **Activity**. The [session plan](docs/guide/02-sessions.md#the-plan) shows active and upcoming
@@ -442,7 +442,7 @@ On a Mac, the app puts the command on your PATH by itself.
   or follow dependencies on a timeline. Open a job to see its command and live output beside the list on wide screens. Agents can run one job
   after another, and the SLURM jobs they submit to a cluster are followed there too. On Linux, Hydor also detects servers
   left behind by a command when they listen only on this computer ([jobs](docs/guide/31-jobs.md)).
-  In a conversation, **Subagents and tasks** shows whether the lead and its subagents are working, done, idle, or waiting.
+  In a conversation, **Background work** groups subagents, tasks and jobs by status, with failures and requests for your input first.
   Follow a waiting reason to the session that needs an answer, the job, or the session whose reply is pending.
   A session stays active while commands or jobs run, subagent replies arrive or the agent handles queued messages.
 - At session start in a Git project, the agent sees a short list of checked-out branches, keys and tasks for your other

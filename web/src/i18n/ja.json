@@ -35114,5 +35114,18 @@
   "Share of total": "全体に占める割合",
   "Your message from another session": "別のセッションから送ったメッセージ",
   "By status": "ステータス別",
-  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "バックグラウンドのジョブをステータス別、プロジェクト別、またはタイムラインで表示できます。タグで検索し、進捗、順番待ちの理由、失敗の内容、リアルタイムの出力を確認できます。"
+  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "バックグラウンドのジョブをステータス別、プロジェクト別、またはタイムラインで表示できます。タグで検索し、進捗、順番待ちの理由、失敗の内容、リアルタイムの出力を確認できます。",
+  "Background work": "バックグラウンド作業",
+  "Message queue": "メッセージキュー",
+  "Messages are saved. Resume to send them in order when the agent is ready.": "メッセージは保存されています。キューを再開すると、エージェントの準備ができ次第、順番に送信されます。",
+  "Queue a message": "メッセージをキューに追加",
+  "Queue a message · Ctrl+Enter sends it now": "メッセージをキューに追加 · Ctrl+Enterで今すぐ送信",
+  "Queued jobs": "待機中のジョブ",
+  "Resume queue": "キューを再開",
+  "Send a message now": "メッセージを今すぐ送信",
+  "Send a message now · Ctrl+Enter queues it": "メッセージを今すぐ送信 · Ctrl+Enterでキューに追加",
+  "Stop all?": "すべて停止しますか？",
+  "This stops the current turn, subagents and supported tasks. Messages will pause. Jobs keep running.": "現在のターン、サブエージェント、停止可能なタスクを停止します。メッセージの送信は一時停止します。ジョブは引き続き実行されます。",
+  "Waiting for other work": "他の作業の完了待ち",
+  "When the agent is ready": "エージェントの準備ができ次第"
 }

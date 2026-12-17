@@ -36940,5 +36940,18 @@
   "Share of total": "Ποσοστό συνόλου",
   "Your message from another session": "Το μήνυμά σας από άλλη συνεδρία",
   "By status": "Ανά κατάσταση",
-  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "Δείτε τις εργασίες παρασκηνίου ανά κατάσταση, ανά έργο ή σε χρονολόγιο. Αναζητήστε τις με βάση την ετικέτα και ελέγξτε την πρόοδο, τους λόγους αναμονής στην ουρά, τις αποτυχίες και την έξοδο σε πραγματικό χρόνο."
+  "See background work by status, by project or on a timeline. Search by tag and check progress, queue reasons, failures and live output.": "Δείτε τις εργασίες παρασκηνίου ανά κατάσταση, ανά έργο ή σε χρονολόγιο. Αναζητήστε τις με βάση την ετικέτα και ελέγξτε την πρόοδο, τους λόγους αναμονής στην ουρά, τις αποτυχίες και την έξοδο σε πραγματικό χρόνο.",
+  "Background work": "Εργασίες στο παρασκήνιο",
+  "Message queue": "Ουρά μηνυμάτων",
+  "Messages are saved. Resume to send them in order when the agent is ready.": "Τα μηνύματα έχουν αποθηκευτεί. Πατήστε «Συνέχιση ουράς» για να σταλούν με τη σειρά μόλις ο πράκτορας είναι έτοιμος.",
+  "Queue a message": "Προσθήκη μηνύματος στην ουρά",
+  "Queue a message · Ctrl+Enter sends it now": "Προσθήκη μηνύματος στην ουρά · Ctrl+Enter για άμεση αποστολή",
+  "Queued jobs": "Εργασίες σε αναμονή",
+  "Resume queue": "Συνέχιση ουράς",
+  "Send a message now": "Αποστολή μηνύματος τώρα",
+  "Send a message now · Ctrl+Enter queues it": "Αποστολή μηνύματος τώρα · Ctrl+Enter για προσθήκη στην ουρά",
+  "Stop all?": "Διακοπή όλων;",
+  "This stops the current turn, subagents and supported tasks. Messages will pause. Jobs keep running.": "Σταματούν ο τρέχων γύρος, οι υποπράκτορες και όσες εργασίες παρασκηνίου μπορεί να διακόψει το Hydor. Η αποστολή μηνυμάτων παύει προσωρινά. Οι εργασίες στη σελίδα «Εργασίες» συνεχίζονται.",
+  "Waiting for other work": "Αναμονή για άλλες εργασίες",
+  "When the agent is ready": "Μόλις ο πράκτορας είναι έτοιμος"
 }
