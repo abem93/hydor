@@ -458,6 +458,8 @@ Bei jeder neuen Installation öffnet sich **Willkommen bei Hydor**, im Web direk
 
 ![Willkommen bei Hydor mit einem wassergefüllten Ω aus Glas](images/app-tour.webp)
 
+Auf kleinen Bildschirmen nutzt die Tour engere Abstände, damit Auswahlmöglichkeiten und Navigation sichtbar bleiben.
+
 Mit **Loslegen** öffnest du **Wähle deine Agenten** mit **Claude**, **ChatGPT**, **Google AI (Gemini)** und **Grok** in einer Liste. Unter **Weitere Optionen** findest du **Nach Verbrauch bezahlen**, **Kostenlos, auf diesem Computer** und **Andere Agenten**. Bereits ausgewählte Optionen aus diesem Bereich bleiben sichtbar.
 
 ### Das Gewählte einrichten

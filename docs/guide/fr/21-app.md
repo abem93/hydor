@@ -458,6 +458,8 @@ Une fois après la mise à jour de l’app, une note dans le coin affiche « Mis
 
 ![Bienvenue dans Hydor, avec un Ω en verre rempli d’eau](images/app-tour.webp)
 
+Sur les petits écrans, la visite réduit les espacements pour garder les choix et la navigation visibles.
+
 **Commencer** ouvre **Choisissez vos agents**, avec **Claude**, **ChatGPT**, **Google AI (Gemini)** et **Grok** dans une seule liste. **Plus d’options** affiche **Paiement à l’usage**, **Gratuit, sur cet ordinateur** et **Autres agents**. Les options supplémentaires déjà sélectionnées restent visibles.
 
 ### Configurer ce que vous avez choisi

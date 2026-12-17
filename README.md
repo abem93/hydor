@@ -271,7 +271,7 @@ git clone https://github.com/algoprog/hydor && cd hydor
 ./install.sh
 ```
 
-Open the setup link and choose a password to start the welcome tour. Tap the glass Ω to pause or play the water. If agent details fail to load, **Retry** keeps your choices.
+Open the setup link and choose a password to start the welcome tour. Tap the glass Ω to pause or play the water. If agent details fail to load, **Retry** keeps your choices. On small screens, tighter spacing keeps choices and navigation visible.
 Choose **Get started** to pick your agents and set up their plans or models.
 The desktop apps open straight to the tour. You can choose a password later to open Hydor from a browser or phone.
 To reach it from your phone, Settings → App → Use on your phone serves it privately to your own devices with Tailscale
@@ -307,7 +307,7 @@ On a Mac, the app puts the command on your PATH by itself.
 - **[Start a session](docs/guide/01-start.md#the-start-page)** directly from the message box. Choose the model and
   project or folder there. On desktop, switch programs with **Runs on** just before **Model**.
   **Options** holds **Runs on** for the program and cloud, **Agent** for who does the work,
-  plus effort and permissions. Use **+** for files or a screenshot where supported. On phones without screen capture,
+  plus effort and permissions. In a narrow session, look for the sliders icon to open **Options**. Use **+** for files or a screenshot where supported. On phones without screen capture,
   the attachment button opens the file picker directly.
 - On desktop and phone, **Recent sessions** lists up to three sessions below the message box, with
   **While you were away** in the same header and **Today** below. **Starter ideas** starts folded when there are

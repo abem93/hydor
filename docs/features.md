@@ -2951,6 +2951,7 @@ Custom is the app's own agent, for models beyond Claude Code's and Codex's, and 
 - **Skills by group.** Custom's instructions name its skills by group (the project's, yours, then the library's groups such as Coding or Documents) rather than listing each, up to 200 skills (at most 40 of the project's and yours).
   - The ones that fit a new session's first message come with what each is for, and its skill tool loads one by name or finds one by what the work is.
 - **How full the context is.** The ring beside the message box shows it as a percentage (point at it for the tokens).
+  - On narrow session message boxes, Options may show only its sliders icon. The context meter stays separate.
   - The Options menu has a Context row ("42% in use") with an arrow that shows or hides a breakdown (folded at first): Instructions, Project instructions, Memory, App features, Skills, Tools and Conversation, each with its tokens and a bar for its share, estimated from the text and scaled to what the model's server counted.
   - Custom condenses by itself, so there is no Compact for it.
 
@@ -3636,7 +3637,7 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ### Tour, tips and Help
 
-- **The welcome tour** opens on every new install, after you choose a password on the web. You can also start it from Help. Account, model and other agent details load in the background. If loading fails, choose **Retry** to keep your selections and try again.
+- **The welcome tour** opens on every new install, after you choose a password on the web. You can also start it from Help. Account, model and other agent details load in the background. If loading fails, choose **Retry** to keep your selections and try again. On small screens, tighter spacing keeps choices and navigation visible.
   - **Welcome to Hydor** shows a glass Ω filled with moving water. Tap it to pause or play. The water starts still if your device has **Reduce motion** on or Hydor's **Motion** is **Off**.
   - **Get started** opens **Choose your agents**, with **Claude**, **ChatGPT**, **Google AI (Gemini)** and **Grok** in one list. **More options** reveals **Pay as you go**, **Free, on this computer** and **Other agents**. Extra options that are already selected stay visible. Setup pages fill the screen and the progress dots adapt to your steps.
   - **The set-up:** sign-ins, the suggested OpenRouter models and those for pictures, music, voices and videos, or a model suggested for this computer installed with one click.

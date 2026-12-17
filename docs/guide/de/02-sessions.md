@@ -885,6 +885,8 @@ Mit **Details** in der Kopfzeile öffnest du ein Panel mit fünf Tabs. Auf einem
 
 ## Die Anzeigen lesen: Kontext, Cache und Geschwindigkeit
 
+In schmalen Nachrichtenfeldern zeigt **Optionen** gegebenenfalls nur das Schieberegler-Symbol. Die Kontextanzeige bleibt separat.
+
 Ein kleiner Ring mit einer Prozentzahl neben dem Mikrofon füllt sich, je mehr die Unterhaltung vom Kontextfenster des Modells belegt; der Rest steht am Ende des Menüs des Chips „Optionen“:
 
 - **Kontext**: der Ring und die Zeile **Kontext** in den Optionen („42 % belegt“). Zeige auf den Ring, um die genaue Anzahl der Tokens zu sehen. Über 85 % wird er bernsteinfarben.

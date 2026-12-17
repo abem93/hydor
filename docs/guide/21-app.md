@@ -458,6 +458,8 @@ Once after the app updates, a note in the corner says "Updated to Hydor …" wit
 
 ![Welcome to Hydor, with a glass Ω filled with water](images/app-tour.webp)
 
+On small screens, the tour uses tighter spacing to keep choices and navigation visible.
+
 **Get started** opens **Choose your agents**, with **Claude**, **ChatGPT**, **Google AI (Gemini)** and **Grok** in one list. **More options** reveals **Pay as you go**, **Free, on this computer** and **Other agents**. Extra options that are already selected stay visible.
 
 ### Setting up what you picked

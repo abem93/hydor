@@ -857,14 +857,12 @@ function placeCard(r: DOMRect | null, w: number, h: number, mobile: boolean, sid
   if (!r) return { left: (vw - w) / 2, top: clamp((vh - h) / 2, EDGE, vh - EDGE - h) };
   const below = r.bottom + PAD + GAP;
   const above = r.top - PAD - GAP - h;
-  if (mobile) {
-    if (below + h <= vh - EDGE) return { left: EDGE, top: below };
-    if (above >= EDGE) return { left: EDGE, top: above };
-    return { left: EDGE, top: vh - EDGE - h };
-  }
   const right = r.right + PAD + GAP;
   if (sidebar && right + w <= vw - EDGE) return { left: right, top: clamp(r.top + r.height / 2 - h / 2, EDGE, vh - EDGE - h) };
-  const left = clamp(r.left + r.width / 2 - w / 2, EDGE, vw - EDGE - w);
+  const beside = r.left - PAD - GAP - w;
+  if (!sidebar && beside >= EDGE && below + h > vh - EDGE && above < EDGE)
+    return { left: beside, top: clamp(r.top, EDGE, vh - EDGE - h) };
+  const left = mobile ? EDGE : clamp(r.left + r.width / 2 - w / 2, EDGE, vw - EDGE - w);
   if (below + h <= vh - EDGE) return { left, top: below };
   if (above >= EDGE) return { left, top: above };
   if (right + w <= vw - EDGE) return { left: right, top: clamp(r.top, EDGE, vh - EDGE - h) };
@@ -1169,7 +1167,12 @@ export function Tour() {
     const ro = new ResizeObserver(measure);
     ro.observe(inner);
     ro.observe(foot);
-    return () => ro.disconnect();
+    // The viewport can change even when neither the target nor the card changes size.
+    window.addEventListener('resize', measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
   }, [inner, foot]);
 
   const ready = !step?.ready || step.ready(uses);
@@ -1231,11 +1234,13 @@ export function Tour() {
   // a moment has gone by and it goes to the middle. It first comes in once it has a place.
   const coming = !!step.target && !target && waited !== step.id;
   const missing = coming && seen?.id === step.id;
-  const w = mobile ? window.innerWidth - EDGE * 2 : 372;
-  // On short phones keep the composer visible, scrolling the examples inside the card.
-  const roomBelow = step.focus === 'composer' || step.target === 'composer';
-  const below = mobile && roomBelow && target ? window.innerHeight - target.bottom - PAD - GAP - EDGE : 0;
-  const maxH = below >= 224 ? Math.floor(below) : window.innerHeight - EDGE * 2;
+  // Use the empty side of a short window when there isn't room below the message box.
+  const composer = step.focus === 'composer' || step.target === 'composer';
+  const width = mobile ? window.innerWidth - EDGE * 2 : 372;
+  const space = target && composer ? target.left : target && mobile && step.sidebar ? window.innerWidth - target.right : 0;
+  const beside = Math.floor(space - PAD - GAP - EDGE);
+  const w = window.innerHeight <= 540 && beside >= 210 ? Math.min(width, beside) : width;
+  const maxH = window.innerHeight - EDGE * 2;
   const want = size.inner + size.foot + 2;
   const h = size.inner ? Math.min(want, maxH) : 0;
   const place = onPage ? null : coming ? at : placeCard(target, w, h || 280, mobile, step.sidebar);
@@ -1278,7 +1283,7 @@ export function Tour() {
                       </h2>
                       <div className="tour-hint-body mt-2.5 text-[15px] leading-normal text-pretty text-fg-2">{step.body}</div>
                       {Extra && (
-                        <div className={cx('mt-4', step.id === 'notify' && 'tour-notify')}>
+                        <div className={cx('tour-hint-extra mt-4', step.id === 'notify' && 'tour-notify')}>
                           <Extra />
                         </div>
                       )}

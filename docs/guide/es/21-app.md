@@ -458,6 +458,8 @@ Cada instalación nueva abre la pantalla **Te damos la bienvenida a Hydor**, en 
 
 ![Te damos la bienvenida a Hydor, con una Ω de cristal llena de agua](images/app-tour.webp)
 
+En pantallas pequeñas, el recorrido usa espacios más ajustados para mantener visibles las opciones y la navegación.
+
 **Empezar** abre **Elige tus agentes**, con **Claude**, **ChatGPT**, **Google AI (Gemini)** y **Grok** en una sola lista. **Más opciones** muestra **Pago por uso**, **Gratis, en esta computadora** y **Otros agentes**. Las opciones adicionales que ya estén seleccionadas siguen visibles.
 
 ### Configurar lo que elegiste

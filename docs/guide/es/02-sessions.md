@@ -885,6 +885,8 @@ Pulsa Ctrl+F (⌘F) en una sesión. **Buscar en esta sesión** recorre tus mensa
 
 ## Interpretar los indicadores: contexto, caché y velocidad
 
+En cuadros de mensaje estrechos, **Opciones** puede mostrar solo el icono de controles deslizantes. El indicador de contexto permanece separado.
+
 Un pequeño anillo con un porcentaje junto al micrófono se va llenando a medida que la conversación consume la ventana de contexto del modelo; el resto está al pie del menú del chip Opciones:
 
 - **Contexto**: el anillo y la fila **Contexto** en Opciones («42 % en uso»). Apunta al anillo para ver el número exacto de tokens. Se vuelve ámbar por encima del 85 %.
