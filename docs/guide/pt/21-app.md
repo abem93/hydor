@@ -454,32 +454,29 @@ Uma vez depois que o app atualiza, uma nota no canto diz “Atualizado para o Hy
 
 ## Fazer o tour
 
-O tour de boas-vindas foi feito para quem é novo em IA. Ele começa com um pequeno filme de um pedido sendo atendido (você pede com suas próprias palavras, o agente trabalha passo a passo, o resultado fica pronto) e depois pergunta o que deve fazer o trabalho. O tour abre sozinho na primeira vez que você usa o app.
+Em toda instalação nova, abre a tela **Boas-vindas ao Hydor**, logo depois de você definir uma senha na web. Ela mostra um Ω de vidro cheio de água em movimento. Toque no Ω para pausar ou retomar a animação. A água começa parada se **Reduzir movimento** estiver ativado no dispositivo ou se a opção **Movimento** estiver em **Desativada** no Hydor. Você também pode iniciar o tour pela Ajuda.
 
-![A primeira página do tour de boas-vindas: Boas-vindas ao Hydor, com um pedido sendo atendido e Vamos configurar](images/app-tour.webp)
+![Boas-vindas ao Hydor, com um Ω de vidro cheio de água](images/app-tour.webp)
 
-Na página que pergunta o que deve fazer o trabalho, você escolhe um ou mais destes:
-
-- **Claude**, **ChatGPT**, **Grok** ou **Google AI (Gemini)**: com o plano que você já paga.
-- **Pague conforme o uso**: modelos de todas as empresas por meio do OpenRouter.
-- **Grátis, neste computador**: modelos que rodam aqui.
-- **Outros agentes**.
+**Começar** abre **Escolha seus agentes**, com **Claude**, **ChatGPT**, **Google AI (Gemini)** e **Grok** em uma só lista. **Mais opções** mostra **Pague conforme o uso**, **Grátis, neste computador** e **Outros agentes**. As opções extras já selecionadas continuam visíveis.
 
 ### Configurar o que você escolheu
 
-O tour configura cada item escolhido em páginas que ocupam a tela inteira, cada uma com a sua imagem e os seus textos no mesmo lugar:
+O tour configura cada opção que você escolher em páginas que ocupam a tela inteira:
 
 - entrar na conta;
 - adicionar a sua chave do OpenRouter e escolher os modelos para o seu agente, depois os modelos que criam imagens, músicas, vozes e vídeos;
 - instalar com um clique um dos modelos sugeridos para este computador.
 
-A imagem ao lado de cada página mostra o que você escolheu como fluxos correndo para um reservatório em volta do Ω, que se enche à medida que você escolhe mais. Pequenos pontos na parte de baixo mostram em que página você está, sobre um mar cujas ondas se movem suavemente.
+Os pontos na parte de baixo mostram onde você está e se ajustam às suas etapas.
 
 ### Trazer o que você já tem
 
-Mais uma página é para todos: **Vindo do ChatGPT ou do Claude?** Ela diz que você pode trazer o que esses assistentes sabem sobre você, a partir da exportação que eles enviam por e-mail (um .zip: no ChatGPT, Settings → Data controls → Export data; no Claude, Settings → Privacy → Export data), e abre [Trazer](/guide/memory#bring-in-from-other-assistants) sobre o tour para ler esse conteúdo e transformá-lo em notas entre as quais você escolhe.
+**Vindo do ChatGPT ou do Claude?** oferece a opção de importar uma exportação do ChatGPT ou do Claude. **Traga o que eles sabem** abre [Trazer](/guide/memory#bring-in-from-other-assistants) sobre o tour para você revisar as notas e escolher o que guardar.
 
-Quando a pasta de outro agente está neste computador (Claude Code, Codex ou outro), a página é **Vindo de outro agente?**: ela diz o que encontrou, menciona também a exportação, e o mesmo botão traz o que esse agente sabe e as habilidades que você criou. **Próxima** segue sem trazer nada.
+Para solicitar o arquivo .zip por e-mail, acesse Configurações → Controles de dados → Exportar dados no ChatGPT ou Configurações → Privacidade → Exportar dados no Claude.
+
+Se o Hydor encontrar outro agente neste computador, como Claude Code ou Codex, a página se chama **Vindo de outro agente?**. Ela lista os agentes encontrados e também oferece a opção de importar a memória e as habilidades deles. Escolha **Próxima** para continuar sem importar.
 
 ### Trazer seus favoritos e seu histórico
 
@@ -503,8 +500,8 @@ Enquanto outro navegador for o padrão do seu computador, a página seguinte per
 
 Depois, o tour mostra o app parte por parte, com algo para experimentar pelo caminho: uma primeira tarefa que você pode colocar na caixa de mensagem com um clique.
 
-- **A caixa de mensagem**: o passo dela também diz que as palavras em cinza que aparecem enquanto você digita são um palpite de como você vai continuar, e que Tab as aceita.
-- **As ferramentas**: o passo dela diz para que serve cada uma, entre elas **Arquivos**, **Agentes**, **Git**, **Experimentos** e **Jobs**, e **Navegador** no app para computador.
+- **A caixa de mensagem**: digite um pedido ou escolha um exemplo. Arraste arquivos ou imagens, pressione Tab para aceitar uma sugestão e Enter para enviar.
+- **Conheça o aplicativo** apresenta **Projetos**, **Arquivos**, **Caixa de entrada** e **Pesquisa** em um só passo, além de **Navegador** no app para computador.
 - **Apps**: o passo seguinte destaca **Apps** na barra lateral e traz três pedidos para experimentar, como “Planejar 4 dias em Lisboa em maio”.
   - Ele explica o que é um app: um trabalho que você faz várias vezes, que faz algumas perguntas e responde em uma tela própria, que os agentes executam para você em qualquer conversa e que você pode criar descrevendo-o.
 - **Ouça quando terminar**: ativa as notificações para este dispositivo. Em um app para computador, **Ativar notificações** mostra uma notificação de teste ou, quando o seu sistema ainda não exibe as notificações do Hydor, abre as configurações onde você as permite (no Mac, Ajustes do Sistema, nas notificações do Hydor) e verifica de novo quando você volta.
@@ -532,7 +529,7 @@ Elas também apontam recursos que só aparecem durante o uso:
 As páginas Git e Experimentos mostram um tour curto na primeira vez, que **Me mostre como funciona**, no canto superior direito da página, inicia de novo (veja [Veja seus repositórios na página Git](/guide/files-git#see-your-repositories-on-the-git-page) e [Abrir Experimentos](/guide/experiments#open-experiments)).
 
 - **Entendi**, ou usar a parte para a qual a dica aponta, guarda a dica para sempre, em todos os dispositivos.
-- **Pular dicas** interrompe todas elas, em todos os dispositivos. **Pular o tour** na primeira página do tour também faz isso; fechar o tour com ✕ mantém as dicas ativadas.
+- **Pular dicas** interrompe todas elas, em todos os dispositivos. **Pular o tour** nas primeiras telas pede confirmação e também desativa as dicas. Fechar o tour com ✕ ou Esc mantém a configuração das dicas.
 - Separadamente, na primeira vez que você escolhe um modo que custa várias vezes o que custa um agente (**Enxame**, **Campanha**, **Pesquisa aprofundada** ou **Arena**), uma caixa de diálogo explica para que ele serve e quanto custa antes de ele ser ativado.
   - Ela aparece uma vez para cada modo, em todos os dispositivos, com as dicas ativadas ou não.
   - Peça a um agente para mostrar as dicas de novo e ela também volta.
@@ -711,6 +708,7 @@ O resto é guardado pelo app e é igual em todos os dispositivos: os temas que v
 
 ## Peça a um agente
 
+- “O que acontece com as minhas dicas se eu escolher **Pular o tour** ou fechar o tour de boas-vindas com Esc?”
 - “Crie para mim um tema escuro com fundo verde-escuro e um destaque laranja.”
 - “Exclua o meu tema chamado Teste.”
 - “Existe uma versão mais nova do Hydor? O que mudou nela?”

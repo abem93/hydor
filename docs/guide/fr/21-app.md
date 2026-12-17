@@ -454,32 +454,29 @@ Une fois après la mise à jour de l’app, une note dans le coin affiche « Mis
 
 ## Faire la visite
 
-La visite de bienvenue est pensée pour les personnes qui découvrent l’IA. Elle s’ouvre sur un court film montrant une demande en cours de réalisation (vous demandez avec vos propres mots, l’agent travaille étape par étape, le résultat est prêt), puis demande ce qui doit faire le travail. La visite s’ouvre toute seule la première fois que vous utilisez l’app.
+À chaque nouvelle installation, **Bienvenue dans Hydor** s’ouvre, juste après le choix du mot de passe sur le web. Un Ω en verre contient de l’eau en mouvement. Touchez le Ω pour mettre l’animation en pause ou la reprendre. L’eau est immobile au départ si **Réduire les animations** est activé sur votre appareil ou si le réglage **Animations** est sur **Désactivé** dans Hydor. Vous pouvez aussi lancer la visite depuis l’Aide.
 
-![La première page de la visite de bienvenue : Bienvenue dans Hydor, avec une demande en cours de réalisation et Configurons tout ça](images/app-tour.webp)
+![Bienvenue dans Hydor, avec un Ω en verre rempli d’eau](images/app-tour.webp)
 
-Sur la page qui demande ce qui doit faire le travail, vous choisissez une ou plusieurs options parmi :
-
-- **Claude**, **ChatGPT**, **Grok** ou **Google AI (Gemini)** : avec l’abonnement que vous payez déjà.
-- **Paiement à l’usage** : des modèles de toutes les entreprises via OpenRouter.
-- **Gratuit, sur cet ordinateur** : des modèles qui s’exécutent ici.
-- **Autres agents**.
+**Commencer** ouvre **Choisissez vos agents**, avec **Claude**, **ChatGPT**, **Google AI (Gemini)** et **Grok** dans une seule liste. **Plus d’options** affiche **Paiement à l’usage**, **Gratuit, sur cet ordinateur** et **Autres agents**. Les options supplémentaires déjà sélectionnées restent visibles.
 
 ### Configurer ce que vous avez choisi
 
-La visite configure chaque option choisie sur des pages qui remplissent l’écran, chacune avec son image et ses mots au même endroit :
+La visite configure chaque option choisie sur des pages qui occupent tout l’écran :
 
 - la connexion ;
 - l’ajout de votre clé OpenRouter et le choix des modèles pour votre agent, puis des modèles qui créent des images, de la musique, des voix et des vidéos ;
 - l’installation en un clic de l’un des modèles suggérés pour cet ordinateur.
 
-L’image à côté de chaque page montre ce que vous avez choisi sous forme de flux qui coulent vers un bassin autour du Ω, lequel se remplit à mesure que vous choisissez davantage. De petits points en bas indiquent où vous en êtes, au-dessus d’une mer dont les vagues dérivent doucement.
+Les points en bas indiquent où vous en êtes et s’adaptent à vos étapes.
 
 ### Importer ce que vous avez déjà
 
-Une page de plus s’adresse à tout le monde : **Vous venez de ChatGPT ou de Claude ?** Elle explique que vous pouvez importer ce que ces assistants savent de vous, à partir de l’export qu’ils vous envoient par e-mail (un .zip : dans ChatGPT, Paramètres → Contrôles des données → Exporter les données ; dans Claude, Paramètres → Confidentialité → Exporter les données), et ouvre [Importer](/guide/memory#bring-in-from-other-assistants) par-dessus la visite pour le lire sous forme de notes parmi lesquelles vous choisissez.
+**Vous venez de ChatGPT ou de Claude ?** permet d’importer un export de ChatGPT ou de Claude. **Importez ce qu’ils savent** ouvre [Importer](/guide/memory#bring-in-from-other-assistants) par-dessus la visite pour que vous puissiez vérifier les notes et choisir celles à conserver.
 
-Lorsque le dossier d’un autre agent est présent sur cet ordinateur (Claude Code, Codex ou un autre), la page devient **Vous venez d’un autre agent ?** : elle indique ce qu’elle a trouvé, mentionne aussi l’export, et le même bouton importe ce que cet agent sait ainsi que les compétences que vous avez créées. **Suivant** continue sans importer.
+Pour demander le fichier .zip par e-mail, allez dans Paramètres → Contrôle des données → Exporter les données dans ChatGPT, ou dans Paramètres → Confidentialité → Exporter les données dans Claude.
+
+Si Hydor trouve un autre agent sur cet ordinateur, comme Claude Code ou Codex, la page s’intitule **Vous venez d’un autre agent ?**. Elle liste les agents trouvés et propose aussi d’importer leur mémoire et leurs compétences. Choisissez **Suivant** pour continuer sans importer.
 
 ### Importer vos favoris et votre historique
 
@@ -503,8 +500,8 @@ Tant qu’un autre navigateur est celui par défaut de votre ordinateur, la page
 
 Ensuite, la visite vous fait découvrir l’app partie par partie, avec quelque chose à essayer en chemin : une première tâche que vous pouvez placer d’un clic dans la zone de message.
 
-- **La zone de message** : son étape explique aussi que les mots grisés qui s’affichent pendant que vous écrivez sont une supposition de la suite, et que Tab les accepte.
-- **Les outils** : son étape dit à quoi sert chacun, dont **Fichiers**, **Agents**, **Git**, **Expériences** et **Jobs**, et **Navigateur** dans l’app de bureau.
+- **La zone de message** : saisissez une demande ou choisissez un exemple. Déposez des fichiers ou des images, appuyez sur Tab pour accepter une suggestion et sur Entrée pour envoyer.
+- **Repérez-vous** présente **Projets**, **Fichiers**, **Boîte de réception** et **Recherche** en une seule étape, ainsi que **Navigateur** dans l’app de bureau.
 - **Apps** : l’étape suivante met **Apps** en lumière dans la barre latérale et propose trois demandes à essayer, comme « Planifie 4 jours à Lisbonne en mai ».
   - Elle explique ce qu’est une app : une tâche que vous refaites sans cesse, qui pose quelques questions et répond dans une vue à elle, que les agents exécutent pour vous dans n’importe quelle conversation et que vous pouvez créer en la décrivant.
 - **Être prévenu à la fin** : active les notifications pour cet appareil. Dans une app de bureau, **Activer les notifications** affiche une notification de test ou, si votre système n’affiche pas encore les notifications de Hydor, ouvre ses réglages où vous les autorisez (sur un Mac, Réglages Système, section des notifications de Hydor) et vérifie à nouveau à votre retour.
@@ -532,7 +529,7 @@ Elles signalent aussi des fonctions qui n’apparaissent qu’à l’usage :
 Les pages Git et Expériences affichent à la place une courte visite la première fois, que **Faire la visite** en haut à droite de la page relance (voir [Voir vos dépôts sur la page Git](/guide/files-git#see-your-repositories-on-the-git-page) et [Ouvrir Expériences](/guide/experiments#open-experiments)).
 
 - **Compris**, ou l’utilisation de la partie qu’elle désigne, range une astuce pour de bon, sur tous les appareils.
-- **Ignorer les conseils** les arrête toutes, sur tous les appareils. **Passer la visite** sur la première page de la visite fait de même ; fermer la visite avec ✕ les laisse activées.
+- **Ignorer les conseils** les arrête toutes, sur tous les appareils. **Passer la visite** sur les premiers écrans demande une confirmation et désactive aussi les astuces. Fermer la visite avec ✕ ou Échap conserve le réglage des astuces.
 - Par ailleurs, la première fois que vous choisissez un mode qui coûte plusieurs fois ce que coûte un seul agent (**Essaim**, **Campagne**, **Recherche approfondie** ou **Arène**), une boîte de dialogue explique à quoi il sert et ce qu’il coûte avant son activation.
   - Elle s’affiche une seule fois pour chaque mode, sur tous les appareils, que les astuces soient activées ou non.
   - Demandez à un agent d’afficher à nouveau les astuces, et elle revient aussi.
@@ -711,6 +708,7 @@ Le reste est conservé par l’app et est identique sur tous les appareils : les
 
 ## Demander à un agent
 
+- « Qu’arrive-t-il à mes astuces si je choisis **Passer la visite** ou si je ferme la visite de bienvenue avec Échap ? »
 - « Crée-moi un thème sombre avec un fond vert profond et un accent orange. »
 - « Supprime mon thème nommé Test. »
 - « Existe-t-il une version plus récente de Hydor ? Qu’est-ce qui a changé ? »

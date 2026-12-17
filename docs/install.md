@@ -101,7 +101,7 @@ and it reads voice samples in any format (without it, WAV and MP3 only).
 
 ## The Mac app
 
-![The first page of the welcome tour: what should do the work, with the agents to pick from](guide/images/app-tour.webp)
+![Welcome to Hydor, with a glass Ω filled with water](guide/images/app-tour.webp)
 
 1. Download `Hydor-<version>-arm64-mac.dmg` (Apple silicon) or `…-x64-mac.dmg` (Intel) from the
    [Releases page](https://github.com/algoprog/hydor/releases/latest).

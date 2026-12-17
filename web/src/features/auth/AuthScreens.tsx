@@ -11,7 +11,7 @@ import { Wordmark } from '../../components/Logo';
 
 const n = (i: number) => ({ '--i': i }) as CSSProperties;
 
-/** The sign-in screens: the full logo over the still sea the welcome tour stands on, then the card fades in. */
+/** The sign-in screens: the full logo over the sea, then the card fades in. */
 function Shell({ title, sub, leaving, children }: { title: string; sub: ReactNode; leaving?: boolean; children: ReactNode }) {
   return (
     <div className="relative flex min-h-full items-center justify-center overflow-hidden bg-bg px-4 py-10">

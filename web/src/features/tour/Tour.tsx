@@ -1,34 +1,28 @@
-// The welcome tour. The first time someone opens the app (at once in the desktop app; in a browser, right after choosing the password of a new install), and
-// whenever they start it again from Help, it shows what Hydor is with a short film of a request being done, asks
-// what should do the work (Claude, ChatGPT's Codex, Grok, Google AI, models through OpenRouter or on this computer, other agents) and
-// sets up each one picked, on pages that fill the screen over a still sea that rises a little with each step, a
-// picture beside each page. Then it builds the app up as it shows it around: a step lights an element marked
-// data-tour="…", which arrives as the step comes, with the rest of the page dimmed around it and a card beside it,
-// some with something to try; whatever no step lights arrives when the tour ends. Little of it moves. After it, tips
-// (features/tips) show the rest of the app as you come to each part: finishing the tour turns them on, skipping it
-// turns them off for good. The pictures are in scenes.tsx; the words are short and plain, for people new to AI.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
+// The welcome and setup pages fill the window. Then the app appears one part
+// at a time, with each card beside its data-tour target. Optional steps follow account and device state.
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'wouter';
 import { create } from 'zustand';
-import { ArrowRight, Bell, Blocks, Check, Cloud, Cpu, Globe, Import, LayoutGrid, ListChecks, MessageSquareText, MessagesSquare, Plus, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles, X } from 'lucide-react';
+import { Bell, Blocks, Check, ChevronDown, ChevronLeft, Cloud, Cpu, Globe, Import, Plus, Smartphone, Sparkles, X } from 'lucide-react';
 import { programUsable } from '@shared/programs';
 import { acpAccountAgent } from '@shared/account-agents';
 import type { AccountAgent, AccountStatus, AcpAgentDef, ClientInfo, ModelsState, ProgramInstall } from '@shared/types';
 import { api, post } from '../../lib/api';
+import { motionOn } from '../../lib/motion';
 import { go, goApp } from '../../lib/nav';
 import { agentKey, lastAgent, saveStart, startSettings } from '../../lib/start';
 import { desktopSystem, enablePush, pushState, systemNotices, systemNoticesState, testSystemNotice, turnOnSystemNotices, whenBack, type PushState } from '../../lib/notify';
 import { isAdminNow, toastError, useApp, useIsAdmin, useUI } from '../../lib/store';
 import { live } from '../../lib/ws';
 import { AgentIcon, agentName } from '../../components/AgentIcon';
-import { Button, cx, Throbber, useIsMobile } from '../../components/ui';
-import { Wordmark } from '../../components/Logo';
+import { Button, cx, Dialog, Throbber, useIsMobile } from '../../components/ui';
+import { useTourWater } from './WaterMark';
 import { LoginDialog } from '../settings/AccountSettings';
 import { BringIn } from '../memory/BringIn';
 import { shortGpu } from '../settings/ModelsSettings';
 import { TourLocal, TourMedia, TourOpenRouter } from './TourModels';
-import { Sea, SourcesMap, TideMark, TourProgress, WelcomeFilm, type Use } from './scenes';
+import { Sea, TourProgress, type Use } from './scenes';
 import { machineBase, machineId } from '../../lib/machine';
 import { tourDone } from '../tips/state';
 import { ownBrowserHere, savePrefs } from '../browser/browsing';
@@ -60,8 +54,7 @@ function savedUses(): Use[] | null {
 interface Step {
   id: string;
   /** The element lit: [data-tour="…"]. It stays hidden until its step (or comes with the part it is one of, as
-   * Settings does with the tools), so name it in styles.css ("the tour builds the app up") too. None, after the
-   * pages: the card sits in the middle. */
+   * Settings does with the tools). Steps without a target are full-screen pages. */
   target?: string;
   /** What stays in the light around the target, when that is only a part of it (the whole message box for the row
    * under it): the ring marks the target, the card keeps clear of this. */
@@ -70,17 +63,10 @@ interface Step {
   body: ReactNode;
   /** Something to do right in the step. */
   Extra?: () => ReactNode;
-  /** A page's picture, beside its words, in the same place on every page (on a narrow screen only the welcome's, above
-   * its words). */
-  scene?: (uses: Use[]) => ReactNode;
-  /** A card's icon, in the app. */
-  icon?: ReactNode;
   /** The page the target is on. */
   route?: string;
   /** The target is in the sidebar: shown first (the drawer, on phones), and arriving with it. */
   sidebar?: boolean;
-  /** The card's width on wider screens. */
-  width?: number;
   /** Next waits for this. */
   ready?: (uses: Use[]) => boolean;
   /** Next's words, when not "Next" (a function when they change with what the person does in the step). */
@@ -102,7 +88,7 @@ interface TourState {
   uses: Use[];
   /** The uses came from the person (saved or picked), not from what is set up already. */
   picked: boolean;
-  /** Right after choosing the password: that screen was the welcome. */
+  /** A password step preceded the welcome on this install. */
   fresh: boolean;
   /** The other assistants with a folder on this computer (Hermes, pi…): when there are any, a step offers to bring in what they know. */
   found: string[];
@@ -126,7 +112,6 @@ let builtTimer = 0;
 /** The Browser page was told the import was offered (by the tour's page), this time. */
 let offered = false;
 
-
 /** Opens the tour, at its start or at one step. */
 export function startTour(from?: string, fresh = false) {
   // The tour sets up the owner's app (agents, accounts, folders): an account never sees it.
@@ -137,7 +122,7 @@ export function startTour(from?: string, fresh = false) {
   const uses = saved ?? [];
   resume = from ? null : savedResume();
   offered = false;
-  const i = from ? steps(uses, fresh, [], false).findIndex((s) => s.id === from) : 0;
+  const i = from ? steps(uses, [], false).findIndex((s) => s.id === from) : 0;
   useTour.setState({ open: true, closing: false, i: Math.max(0, i), signIn: null, install: null, uses, picked: !!saved, fresh, found: [], bringIn: false, browsers: false, defaultable: false });
   // Which assistants are here is looked up as the tour opens; the step comes (and the dots count it) once it is known.
   api<{ found: { name: string }[] }>('/api/memory/bring-in/found')
@@ -176,8 +161,8 @@ function forgetResume() {
  * a step wanted (the one the tour was left at) is jumped to when it appears, while the person is still on the first page. */
 function arrives(set: Partial<Pick<TourState, 'found' | 'browsers' | 'defaultable'>>) {
   const s = useTour.getState();
-  const before = steps(s.uses, s.fresh, s.found, s.browsers, s.defaultable);
-  const after = steps(s.uses, s.fresh, set.found ?? s.found, set.browsers ?? s.browsers, set.defaultable ?? s.defaultable);
+  const before = steps(s.uses, s.found, s.browsers, s.defaultable);
+  const after = steps(s.uses, set.found ?? s.found, set.browsers ?? s.browsers, set.defaultable ?? s.defaultable);
   let id = before[Math.min(s.i, before.length - 1)]?.id;
   if (resume && s.i === 0 && after.some((x) => x.id === resume)) {
     id = resume;
@@ -186,7 +171,6 @@ function arrives(set: Partial<Pick<TourState, 'found' | 'browsers' | 'defaultabl
   const at = after.findIndex((x) => x.id === id);
   useTour.setState(at >= 0 ? { ...set, i: at } : set);
 }
-
 
 /** Closes the tour as the rest of the app arrives; finishing it readies the message box. Finishing it turns the tips
  * after it on; skipping it turns them off; closing it (✕ or Esc) leaves them as they were. */
@@ -261,19 +245,6 @@ export function tryWords(text: string) {
 
 // ---- things to do inside steps ----------------------------------------------------------
 
-/** One thing about the app, on the welcome page. */
-function Point({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
-  return (
-    <div className="flex items-start gap-3.5">
-      <span className="tour-point-icon">{icon}</span>
-      <div className="min-w-0 pt-0.5">
-        <div className="text-[14.5px] font-medium text-fg">{title}</div>
-        <div className="mt-0.5 text-[13.5px] leading-snug text-balance text-fg-3">{children}</div>
-      </div>
-    </div>
-  );
-}
-
 function Loading() {
   return (
     <div className="flex items-center gap-2.5 py-5 text-[13.5px] text-fg-3">
@@ -292,13 +263,13 @@ const Connected = ({ label = 'Connected' }: { label?: string }) => (
 );
 
 const TILES: { id: Use; title: string; sub: string; icon: ReactNode }[] = [
-  { id: 'claude', title: 'Claude', sub: 'I pay for Claude (Pro or Max): use that plan', icon: <AgentIcon agent="claude" size={19} /> },
-  { id: 'codex', title: 'ChatGPT', sub: 'I pay for ChatGPT (Plus or Pro): use its agent, Codex', icon: <AgentIcon agent="codex" size={19} /> },
-  { id: 'grok', title: 'Grok', sub: 'I pay for SuperGrok or an X subscription: use that plan', icon: <AgentIcon agent="grok" size={19} /> },
-  { id: 'google', title: 'Google AI (Gemini)', sub: 'I pay for Google AI Plus, Pro or Ultra: use that plan', icon: <AgentIcon agent="antigravity" size={19} /> },
-  { id: 'openrouter', title: 'Pay as you go', sub: 'The best AI models from every company, with one account', icon: <Cloud size={18} /> },
-  { id: 'local', title: 'Free, on this computer', sub: 'Private AI that runs right here: nothing leaves this computer', icon: <Cpu size={18} /> },
-  { id: 'agents', title: 'Other agents', sub: 'I already use Gemini CLI, OpenCode, Goose or the like', icon: <Blocks size={18} /> },
+  { id: 'claude', title: 'Claude', sub: 'Pro or Max', icon: <AgentIcon agent="claude" size={21} /> },
+  { id: 'codex', title: 'ChatGPT', sub: 'Codex · Plus or Pro', icon: <AgentIcon agent="codex" size={21} /> },
+  { id: 'google', title: 'Google AI (Gemini)', sub: 'Plus, Pro or Ultra', icon: <AgentIcon agent="antigravity" size={21} /> },
+  { id: 'grok', title: 'Grok', sub: 'SuperGrok or X', icon: <AgentIcon agent="grok" size={21} /> },
+  { id: 'openrouter', title: 'Pay as you go', sub: 'OpenRouter', icon: <Cloud size={20} /> },
+  { id: 'local', title: 'Free, on this computer', sub: 'Local models', icon: <Cpu size={20} /> },
+  { id: 'agents', title: 'Other agents', sub: 'Gemini CLI, OpenCode, Goose', icon: <Blocks size={20} /> },
 ];
 
 /** How each program is signed in: by its own account, else by the first of the added ones that is (they are all equal). */
@@ -357,30 +328,33 @@ function UsesPicker() {
     }
     return null;
   };
+  // A saved or newly discovered choice should never be hidden behind More options.
+  const [more, setMore] = useState(false);
+  const row = (t: (typeof TILES)[number]) => {
+    const on = uses.includes(t.id);
+    const hint = status(t.id);
+    return (
+      <button key={t.id} type="button" aria-pressed={on} onClick={() => toggle(t.id)} className="tour-provider">
+        <span className="tour-tile-icon">{t.icon}</span>
+        <span className="tour-provider-info">
+          <span>{t.title}</span>
+          <span className={hint ? 'text-ok' : 'text-fg-3'}>{hint ?? t.sub}</span>
+        </span>
+        <span className="tour-check" aria-hidden>{on && <Check size={13} strokeWidth={3} />}</span>
+      </button>
+    );
+  };
+  const extra = TILES.filter((t) => !PLAN_AGENT[t.id]);
+  const hidden = extra.filter((t) => !uses.includes(t.id));
   return (
-    <div className="grid gap-2.5 sm:grid-cols-2">
-      {TILES.map((t) => {
-        const on = uses.includes(t.id);
-        const s = status(t.id);
-        return (
-          <button
-            key={t.id}
-            type="button"
-            aria-pressed={on}
-            onClick={() => toggle(t.id)}
-            className={cx('tour-tile group', on && 'tour-tile-on', t.id === 'agents' && 'sm:col-span-2')}
-          >
-            <span className="tour-tile-icon">{t.icon}</span>
-            <span className="min-w-0 flex-1 pt-px">
-              <span className="block text-[14.5px] leading-tight font-medium text-fg">{t.title}</span>
-              <span className={cx('mt-1 block text-[12.5px] leading-snug text-balance', s ? 'text-ok' : 'text-fg-3')}>{s ?? t.sub}</span>
-            </span>
-            <span className="tour-tile-check" aria-hidden>
-              {on && <Check size={11} strokeWidth={3} />}
-            </span>
-          </button>
-        );
-      })}
+    <div className="tour-providers">
+      {TILES.filter((t) => PLAN_AGENT[t.id]).map(row)}
+      {hidden.length > 0 && (
+        <button type="button" className="tour-more" aria-expanded={more} onClick={() => setMore(!more)}>
+          More options <ChevronDown size={16} />
+        </button>
+      )}
+      {extra.filter((t) => more || uses.includes(t.id)).map(row)}
     </div>
   );
 }
@@ -421,7 +395,7 @@ function AccountsSetup() {
             </span>
             <div className="min-w-0 flex-1">
               <div className="text-[14px] font-medium text-fg">{names[a]}</div>
-              <div className="truncate text-[12.5px] text-fg-3">
+              <div className="text-[12.5px] wrap-anywhere text-fg-3">
                 {!s ? 'Checking…' : s.loggedIn ? `${s.email ?? 'Signed in'}${s.plan ? ` · ${planName(s.plan)}` : ''}` : hint(a, s)}
               </div>
             </div>
@@ -589,7 +563,7 @@ function BringInStep() {
   const found = useTour((s) => s.found);
   return (
     <div className="grid gap-3">
-      <div className={cx('flex flex-wrap gap-2', !found.length && 'hidden')}>
+      <div className={cx('flex flex-wrap justify-center gap-2', !found.length && 'hidden')}>
         {found.map((n) => (
           <span key={n} className="rounded-full border border-line bg-bg-1 px-3 py-1 text-[13px] text-fg-2" translate="no">
             {n}
@@ -701,7 +675,7 @@ function DotsLegend() {
 /** "a, b or c" */
 const either = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}` : (xs[0] ?? ''));
 
-function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, defaultable = false): Step[] {
+function steps(uses: Use[], found: string[], browsers: boolean, defaultable = false): Step[] {
   const has = (u: Use) => uses.includes(u);
   const claude = has('claude');
   const codex = has('codex');
@@ -709,42 +683,22 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
   const plans = uses.filter((u) => PLAN_AGENT[u]);
   const models = has('openrouter') || has('local');
   const list: Step[] = [];
-  if (!fresh)
-    list.push({
+  list.push(
+    {
       id: 'welcome',
       title: 'Welcome to Hydor',
-      body: 'AI helpers, called agents, that do real work on this computer: they read and write files, search the web, make documents and write code.',
-      scene: () => (
-        <div className="flex w-full flex-col items-center gap-8">
-          <span className="max-lg:hidden">
-            <TideMark size={84} />
-          </span>
-          <WelcomeFilm />
-        </div>
-      ),
-      next: 'Let’s set it up',
-      Extra: () => (
-        <div className="grid gap-4">
-          <Point icon={<MessageSquareText size={17} />} title="Ask in your own words">
-            Like “sum up this report” or “plan a weekend in Rome”.
-          </Point>
-          <Point icon={<ListChecks size={17} />} title="Watch it work">
-            Every step shows as it happens, at your desk or on your phone.
-          </Point>
-          <Point icon={<ShieldCheck size={17} />} title="You stay in charge">
-            It asks before anything you haven’t allowed, and stops when you say.
-          </Point>
-        </div>
-      ),
-    });
-  list.push({
-    id: 'choose',
-    title: 'What should do the work?',
-    body: 'Pick one or more, and add others later. Already pay for Claude, ChatGPT, Grok or Google AI? Start with that. Not sure? Pay as you go suits everyone.',
-    scene: (u) => <SourcesMap on={u} />,
-    Extra: UsesPicker,
-    ready: (u) => u.length > 0,
-  });
+      body: 'Ask an AI agent to research a topic, organize your files, or build an app.',
+      next: 'Get started',
+    },
+    {
+      id: 'choose',
+      title: 'Choose your agents',
+      body: 'Select one or more. You can add others later in Settings.',
+      Extra: UsesPicker,
+      ready: (u) => u.length > 0,
+      next: 'Continue',
+    },
+  );
   if (plans.length)
     list.push({
       id: 'accounts',
@@ -753,7 +707,6 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
         plans.length > 1
           ? 'Hydor uses the plans you already pay for, so there is nothing more to pay. Sign in once to each, and they work on every device.'
           : 'Hydor uses the plan you already pay for, so there is nothing more to pay. Sign in once, and it works on every device.',
-      scene: (u) => <SourcesMap on={u} focus={['claude', 'codex', 'grok', 'google']} />,
       Extra: AccountsSetup,
     });
   if (has('openrouter'))
@@ -762,14 +715,12 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
         id: 'openrouter',
         title: 'Pay as you go',
         body: 'OpenRouter is one account for AI models from every company. Add a little credit there, and pay only for what you use: often cents a task.',
-        scene: (u) => <SourcesMap on={u} focus="openrouter" />,
         Extra: TourOpenRouter,
       },
       {
         id: 'media',
         title: 'Pictures, music, voices and videos',
         body: 'The same account lets any agent make these. Ask for “a logo for my bakery” or “a calm piano tune”, and see the price before it starts.',
-        scene: (u) => <SourcesMap on={u} focus="openrouter" />,
         Extra: TourMedia,
       },
     );
@@ -778,7 +729,6 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
       id: 'local',
       title: 'Free AI on this computer',
       body: 'These run right here, so nothing you do leaves your computer, and they cost nothing to use. Pick one that runs well on yours.',
-      scene: (u) => <SourcesMap on={u} focus="local" />,
       Extra: TourLocal,
     });
   if (has('agents'))
@@ -786,7 +736,6 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
       id: 'agents',
       title: 'Other agents',
       body: 'Agents you already use, such as Gemini CLI or Goose, work here too. The app installs those it knows; each asks you to sign in once.',
-      scene: (u) => <SourcesMap on={u} focus="agents" />,
       Extra: AgentsSetup,
     });
   // For everyone: what ChatGPT and Claude know comes from the export they email, and what another agent's folder on
@@ -794,13 +743,11 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
   list.push({
     id: 'bring-in',
     title: found.length ? 'Coming from another agent?' : 'Coming from ChatGPT or Claude?',
-    body: found.length
-      ? 'Hydor found these on this computer. Bring over what they know about you, and the skills you made, in one step. From ChatGPT or Claude, use the export they email you (a .zip file): in ChatGPT, Settings → Data controls → Export data; in Claude, Settings → Privacy → Export data. You see everything first, and nothing is added until you pick.'
-      : 'Bring over what they know about you. Both email you an export (a .zip file): in ChatGPT, Settings → Data controls → Export data; in Claude, Settings → Privacy → Export data. Hydor reads it into notes, and you pick which to keep. Nothing is added until you do.',
-    scene: () => (
-      <div className="flex w-full justify-center">
-        <TideMark size={84} />
-      </div>
+    body: (
+      <>
+        <div>Bring in an export from ChatGPT or Claude. Review the notes and choose what to keep. Nothing is added until you decide.</div>
+        {found.length > 0 && <div className="mt-2">You can also import memory and skills from the agents Hydor found on this computer.</div>}
+      </>
     ),
     Extra: BringInStep,
   });
@@ -810,11 +757,6 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
       id: 'browsers',
       title: 'Bring in your bookmarks and history?',
       body: 'Hydor has a browser of its own. Bring in what the browsers on this computer know, so your sites are a click away and the address bar suggests them. It all stays on this computer.',
-      scene: () => (
-        <div className="flex w-full justify-center">
-          <TideMark size={84} />
-        </div>
-      ),
       Extra: BrowsersStep,
     });
   // After it: Hydor as the default browser (desktop apps, while another browser is). Skip here asks nothing again.
@@ -823,11 +765,6 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
       id: 'default-browser',
       title: 'Make Hydor your default browser?',
       body: 'Links in your mail and other apps would open in a new tab of Hydor’s browser, where agents can help with the page. You can change it any time in Settings → Capabilities → Browser.',
-      scene: () => (
-        <div className="flex w-full justify-center">
-          <TideMark size={84} />
-        </div>
-      ),
       Extra: DefaultBrowserStep,
       next: () => (useDefaultBrowser.getState().now?.state === 'yes' ? 'Next' : 'Skip'),
     });
@@ -838,9 +775,8 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
       id: 'composer',
       target: 'composer',
       route: '/',
-      icon: <MessageSquareText size={16} />,
-      title: 'Ask for anything',
-      body: 'Write what you want done and press Enter: an agent gets to work. Drop in files and pictures too. Each conversation is called a session. As you type, grey words guess how you will go on: Tab takes them.',
+      title: 'Your first task',
+      body: 'Type a request or try an example. Drop in files or pictures, press Tab to accept a suggestion, and press Enter to send.',
       Extra: () => <TryThese />,
     },
     {
@@ -848,7 +784,6 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
       target: 'start-bar',
       focus: 'composer',
       route: '/',
-      icon: <SlidersHorizontal size={16} />,
       title: 'Choose who does it, and where',
       body: `Choose the model and working folder in the message box. Open Options to choose the program${names.length ? ` (${either(names)})` : ''} and the agent. Your choices are saved for next time.`,
     },
@@ -857,7 +792,6 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
       target: 'pickers',
       focus: 'composer',
       route: '/',
-      icon: <ShieldCheck size={16} />,
       title: 'Decide how much it may do',
       body: cli
         ? 'Options sets what the agent may do without asking you, from checking with you before every change to working on its own, and how hard it thinks. Change it any time.'
@@ -867,26 +801,26 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
       id: 'sessions',
       target: 'sessions',
       sidebar: true,
-      icon: <MessagesSquare size={16} />,
-      title: 'Your sessions',
-      body: 'Every conversation is listed here, and keeps going when you close the page. The dot beside each one says how it is doing:',
+      title: 'Pick up where you left off',
+      body: 'Each conversation is a session. An agent can keep working after you leave. The dot shows its status.',
       Extra: DotsLegend,
     },
     {
       id: 'tools',
       target: 'tools',
       sidebar: true,
-      icon: <LayoutGrid size={16} />,
-      title: 'Everything else',
-      body: ownBrowserHere()
-        ? 'Browser is a web browser of your own, with agents a click away. Projects keep each piece of work together, Files shows this computer’s files, Agents are the helpers a session can work as, Apps are the tasks you run again and again, Git keeps every version of your work, Experiments runs training jobs that wait for a free GPU, Jobs follows long work agents left running, Inbox is everything waiting on you, Search finds anything in the app, Usage shows what your plans have left, System is this computer’s terminals and how busy it is, and Help is the guide to every part of the app.'
-        : 'Projects keep each piece of work together, Files shows this computer’s files, Agents are the helpers a session can work as, Apps are the tasks you run again and again, Git keeps every version of your work, Experiments runs training jobs that wait for a free GPU, Jobs follows long work agents left running, Inbox is everything waiting on you, Search finds anything in the app, Usage shows what your plans have left, System is this computer’s terminals and how busy it is, and Help is the guide to every part of the app.',
+      title: 'Find your way around',
+      body: (
+        <>
+          <div>Open Projects to group related work, Files to browse this computer, or Inbox to see what needs you. Search finds anything in Hydor.</div>
+          {ownBrowserHere() && <div className="mt-2">Use Browser to open sites with an agent beside you.</div>}
+        </>
+      ),
     },
     {
       id: 'apps',
       target: 'nav-apps',
       sidebar: true,
-      icon: <LayoutGrid size={16} />,
       title: 'Apps for the jobs you repeat',
       body: 'An app is a job you do again and again: a trip plan, a product comparison, a news digest. Each asks a few questions and answers in a view of its own. Agents run them for you in any chat, and you can make your own by describing it.',
       Extra: () => <TryThese tasks={APP_TASKS} />,
@@ -895,7 +829,6 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
       id: 'notify',
       target: 'nav-settings',
       sidebar: true,
-      icon: <Bell size={16} />,
       title: 'Hear when it’s done',
       body: 'Get a notification when an agent finishes or needs you, even with the app closed. Settings holds this, and everything else you can change.',
       Extra: systemNotices ? SystemNotifySetup : NotifySetup,
@@ -907,7 +840,6 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
       id: 'phone',
       target: 'nav-settings',
       sidebar: true,
-      icon: <Smartphone size={16} />,
       title: 'Use it on your phone too?',
       body: 'Follow your agents and answer them from your phone, with notifications there. Only your own devices can reach the app, through Tailscale, a free app for them. It takes a few minutes, now or later in Settings.',
       next: 'Not now',
@@ -916,11 +848,9 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
   list.push(
     {
       id: 'done',
-      icon: <Check size={16} />,
       title: 'You’re all set',
       body: 'Agents are ready to help. Help explains every part of the app, and short tips will show you the rest as you go.',
-      width: 420,
-      next: 'Get started',
+      next: 'Finish',
       Extra: () => (
         <div className="grid gap-4">
           <TryThese finish />
@@ -944,8 +874,8 @@ function steps(uses: Use[], fresh: boolean, found: string[], browsers: boolean, 
 }
 
 // The new install's first screen counts the tour's steps without the tour (setup.ts): checked here while developing.
-if (import.meta.env.DEV && steps([], true, [], false).length + 1 !== TOUR_SETUP_STEPS)
-  console.warn(`TOUR_SETUP_STEPS is ${TOUR_SETUP_STEPS} in tour/setup.ts, but a new install's tour has ${steps([], true, [], false).length + 1} steps`);
+if (import.meta.env.DEV && steps([], [], false).length + 1 !== TOUR_SETUP_STEPS)
+  console.warn(`TOUR_SETUP_STEPS is ${TOUR_SETUP_STEPS} in tour/setup.ts, but a new install's tour has ${steps([], [], false).length + 1} steps`);
 
 // ---- the overlay ----------------------------------------------------------------------------
 
@@ -1026,137 +956,91 @@ function holePath(b: Box): string {
 
 const editable = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
-/**
- * A setup step: the whole screen, over the app that is not there yet. Its picture on the left, its words on the right,
- * each starting in the same place on every page, and all of it fits the screen (only a window too small for a page
- * scrolls its words); on a narrow screen the words alone, but for the welcome's picture above them. Back, where the
- * tour stands and Next stay put at the foot, over the sea, whose waves drift slowly and rise a little with each step.
- * The page goes (out) as the app comes in or the tour closes; a new install's first one follows the password screen
- * with no change between them.
- */
+/** Setup uses a single centered column. Only the content scrolls when the window is short. */
 function TourPage(p: {
-  list: Step[];
-  /** The step shown. */
-  k: number;
-  fresh: boolean;
-  uses: Use[];
+  step: Step;
+  at: number;
+  total: number;
   out: boolean;
-  now?: boolean;
   ready: boolean;
-  /** None while it goes: its buttons are still. */
   onBack?: () => void;
-  onNext?: () => void;
-  onSkip?: () => void;
-  nextRef?: RefObject<HTMLButtonElement | null>;
+  onNext: () => void;
+  onSkip: () => void;
+  water: ReactNode;
 }) {
-  const { list, k, fresh, out, ready } = p;
-  const step = list[k];
-  // The Make default step's Next says Skip until it is done.
-  useDefaultBrowser((s) => s.now?.state);
-  const phone = useIsMobile();
-  const [still] = useState(p.now);
-  const scroller = useRef<HTMLDivElement>(null);
-  // The words stay above the buttons, never under them.
-  const foot = useRef<HTMLDivElement>(null);
-  const [footH, setFootH] = useState(phone ? 132 : 104);
-  useLayoutEffect(() => {
-    const f = foot.current;
-    if (!f) return;
-    const measure = () => setFootH(f.offsetHeight);
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(f);
-    return () => ro.disconnect();
-  }, []);
-  // Each step starts at its top. (In braces: newer browsers return a promise from scrollTo, which React would take for
-  // the effect's cleanup and call.)
-  useEffect(() => {
-    scroller.current?.scrollTo({ top: 0 });
-  }, [k]);
+  const { step, at, total, out, ready } = p;
   const Extra = step.Extra;
-  const pages = list.findIndex((s) => !!s.target);
-  const at = k + (fresh ? 1 : 0);
-  const total = list.length + (fresh ? 1 : 0);
-  const where = ready ? <TourProgress at={at} total={total} /> : <span className="text-[12.5px] text-fg-3">Pick one or more</span>;
-  const back = (
-    <Button variant="ghost" className="h-10 rounded-xl px-3.5 text-[14px]" onClick={k > 0 ? p.onBack : p.onSkip} title={k > 0 ? undefined : 'No tour, and no tips later'}>
-      {k > 0 ? 'Back' : phone ? 'Skip' : 'Skip the tour'}
-    </Button>
-  );
-  const next = (
-    <Button ref={p.nextRef} variant="primary" className={cx('gap-2 rounded-xl px-5', phone ? 'h-11 flex-1 text-[15px]' : 'h-10 text-[14px]')} onClick={p.onNext} disabled={!ready}>
-      {nextWords(step)}
-      <ArrowRight size={16} />
-    </Button>
-  );
+  const intro = step.id === 'welcome' || step.id === 'choose';
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby={out ? undefined : 'tour-title'}
-      className={cx('tour-page fixed inset-0 overflow-hidden bg-bg', still && 'tour-page-now', out && 'tour-page-out pointer-events-none')}
+      inert={out}
+      data-step={step.id}
+      className={cx('tour-page fixed inset-0', out && 'tour-page-out')}
     >
-      <Sea level={pages > 0 ? Math.min(1, k / pages) : 0} />
-      <div className="absolute top-[calc(var(--safe-top)+18px)] left-5 z-10 text-fg sm:top-6 sm:left-7">
-        <Wordmark height={14} />
-      </div>
-      <button
-        onClick={() => endTour()}
-        className="absolute top-[calc(var(--safe-top)+12px)] right-3 z-10 rounded-lg p-1.5 text-fg-3 transition-colors hover:bg-fg/[0.06] hover:text-fg sm:top-5 sm:right-5"
-        aria-label="Close the tour"
-        title="Close the tour (Esc)"
-      >
-        <X size={18} />
-      </button>
-      <div ref={scroller} className="tour-scroll absolute inset-x-0 top-0 overflow-y-auto overscroll-contain" style={{ bottom: footH }}>
-        <div className="tour-stage mx-auto w-full max-w-[1060px] px-5 pt-[calc(var(--safe-top)+64px)] pb-8 sm:px-10 lg:pt-[clamp(76px,14vh,136px)]">
-          <div key={step.id} className="flex w-full flex-col gap-6 lg:flex-row lg:items-start lg:gap-16">
-            <div className={cx('tour-figure flex shrink-0 justify-center lg:w-[380px] lg:pt-1', step.id !== 'welcome' && 'max-lg:hidden')}>{step.scene?.(p.uses)}</div>
-            <div className="min-w-0 flex-1 lg:max-w-[580px]">
-              <div className="mb-2.5 text-[12px] font-medium tracking-[0.12em] text-fg-3 uppercase">{`Step ${at + 1} of ${total}`}</div>
-              <h2 id={out ? undefined : 'tour-title'} className="text-[26px] leading-[1.15] font-semibold tracking-tight text-balance text-fg sm:text-[32px]">
-                {step.title}
-              </h2>
-              <div className="mt-2.5 max-w-[34rem] text-[15px] leading-relaxed text-balance text-fg-2">{step.body}</div>
-              {Extra && (
-                <div className="mt-6">
-                  <Extra />
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-      <div ref={foot} className="tour-foot absolute inset-x-0 bottom-0 z-[1]">
-        {phone ? (
-          <div className="px-5 pt-3 pb-[calc(var(--safe-bottom)+18px)]">
-            <div className="mb-3.5 flex justify-center">{where}</div>
-            <div className="flex items-center gap-2">
-              {back}
-              {next}
-            </div>
-          </div>
+      <div className="tour-nav">
+        {p.onBack && <Back onClick={p.onBack} />}
+        {intro ? (
+          <button type="button" className="tour-skip" onClick={p.onSkip}>
+            Skip the tour
+          </button>
         ) : (
-          <div className="relative mx-auto flex w-full max-w-[1060px] items-center justify-between px-10 pt-4 pb-[clamp(24px,5vh,56px)]">
-            {back}
-            <span className="absolute left-1/2 -translate-x-1/2">{where}</span>
-            {next}
-          </div>
+          <CloseTour />
         )}
       </div>
+      <div className="tour-stage">
+        <div className="tour-scroll" key={step.id}>
+          {(step.id === 'welcome' || step.id === 'done') && p.water}
+          <h2 tabIndex={-1} id={out ? undefined : 'tour-title'}>
+            {step.title}
+          </h2>
+          <div className="tour-description">{step.body}</div>
+          {Extra && (
+            <div className="tour-extra">
+              <Extra />
+            </div>
+          )}
+        </div>
+        <div className="tour-foot">
+          <button type="button" data-tour-next className="tour-primary" onClick={p.onNext} disabled={!ready}>
+            {nextWords(step)}
+          </button>
+          <TourProgress at={at} total={total} />
+        </div>
+      </div>
     </div>
+  );
+}
+
+function Back({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" className="tour-back" aria-label="Back" onClick={onClick}>
+      <ChevronLeft size={19} />
+    </button>
+  );
+}
+
+function CloseTour() {
+  return (
+    <button type="button" className="tour-close" onClick={() => endTour()} aria-label="Close the tour" title="Close the tour (Esc)">
+      <X size={17} />
+    </button>
   );
 }
 
 export function Tour() {
   const { open, closing, i, signIn, install, uses, fresh, found, browsers, defaultable, bringIn } = useTour();
   useDefaultBrowser((s) => s.now?.state);
+  const water = useTourWater(open);
   // A dialog is open over the tour: the tour waits under it.
-  const over = !!signIn || bringIn;
+  const [skipping, setSkipping] = useState(false);
+  const over = !!signIn || bringIn || skipping;
   const boot = useApp((s) => s.boot);
   const mobile = useIsMobile();
   const [loc] = useLocation();
-  const list = useMemo(() => steps(uses, fresh, found, browsers, defaultable), [uses, fresh, found, browsers, defaultable]);
+  const list = useMemo(() => steps(uses, found, browsers, defaultable), [uses, found, browsers, defaultable]);
   const step = open ? list[Math.min(i, list.length - 1)] : undefined;
   // Its page is the offer of the import: the Browser page need not make it again.
   const offersImport = step?.id === 'browsers';
@@ -1180,11 +1064,8 @@ export function Tour() {
   const ring = useRef<HTMLDivElement>(null);
   const hole = useRef<Box | null>(null);
   const mark = useRef<Box | null>(null);
-  const nextBtn = useRef<HTMLButtonElement>(null);
   const auto = useRef(false);
-  // The steps before the first one in the app are pages.
-  const pages = list.findIndex((s) => !!s.target);
-  const onPage = i < pages;
+  const onPage = !step?.target;
   // A page stays a moment once the tour moves into the app (or closes), going as the app comes in.
   const [page, setPage] = useState<{ n: number; out: boolean } | null>(null);
   const pageNow = step && onPage && !closing ? i : null;
@@ -1192,7 +1073,7 @@ export function Tour() {
   else if (pageNow === null && page && !page.out) setPage({ n: page.n, out: true });
   useEffect(() => {
     if (!page?.out) return;
-    const t = setTimeout(() => setPage(null), 560);
+    const t = setTimeout(() => setPage(null), 220);
     return () => clearTimeout(t);
   }, [page]);
 
@@ -1236,7 +1117,7 @@ export function Tour() {
   // with no target both shut in the middle, and while one is still coming they stay where they are. The pages have no
   // light: it comes in where the app's first step points.
   useEffect(() => {
-    if (!open) return;
+    if (!open || onPage) return;
     const id = step?.id ?? '';
     const t = setTimeout(() => setWaited(id), WAIT);
     let raf = 0;
@@ -1272,7 +1153,7 @@ export function Tour() {
         hole.current = mark.current = null;
         setSeen(null);
       } else if (lit && ringed) {
-        const k = 1 - Math.exp(-dt / 85);
+        const k = motionOn() ? 1 - Math.exp(-dt / 55) : 1;
         const h = (hole.current = glide(hole.current, lit, k));
         const m = (mark.current = glide(mark.current, ringed, k));
         const key = [h.x, h.y, h.w, h.h, m.x, m.y, m.w, m.h].map((v) => v.toFixed(1)).join() + `,${innerWidth},${innerHeight}`;
@@ -1293,7 +1174,7 @@ export function Tour() {
       cancelAnimationFrame(raf);
       clearTimeout(t);
     };
-  }, [open, step, over]);
+  }, [open, step, over, onPage]);
 
   // The card grows and shrinks with what it holds.
   useLayoutEffect(() => {
@@ -1323,7 +1204,24 @@ export function Tour() {
   useEffect(() => {
     if (!step || over || closing) return;
     const k = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') {
+        const dialog = document.getElementById('tour-title')?.closest('[role="dialog"]');
+        if (!dialog) return;
+        const controls = Array.from(dialog.querySelectorAll<HTMLElement>('button:enabled, input:enabled, select:enabled, textarea:enabled, a[href], [tabindex="0"]')).filter((el) => el.getClientRects().length);
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (!dialog.contains(e.target as Node) || (e.shiftKey ? e.target === first : e.target === last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first)?.focus();
+        }
+        return;
+      }
       if (editable(e.target)) return;
+      if (e.key === 'Enter' && e.target === document.getElementById('tour-title')) {
+        e.preventDefault();
+        next();
+        return;
+      }
       if (e.key === 'Escape') {
         e.preventDefault();
         endTour();
@@ -1334,10 +1232,10 @@ export function Tour() {
     return () => window.removeEventListener('keydown', k, true);
   });
 
-  // Enter goes on: the next button takes the focus at each step (and as the card comes in).
+  // Announce a new step even when Continue is disabled. Enter still advances from the title.
   const cardIn = !!at;
   useEffect(() => {
-    if (step && !over) nextBtn.current?.focus({ preventScroll: true });
+    if (step && !over && !closing) document.getElementById('tour-title')?.focus({ preventScroll: true });
   }, [step?.id, over, cardIn]);
 
   if (!step) return null;
@@ -1348,23 +1246,25 @@ export function Tour() {
   // a moment has gone by and it goes to the middle. It first comes in once it has a place.
   const coming = !!step.target && !target && waited !== step.id;
   const missing = coming && seen?.id === step.id;
-  const w = mobile ? window.innerWidth - EDGE * 2 : (step.width ?? 372);
-  const maxH = window.innerHeight - EDGE * 2;
+  const w = mobile ? window.innerWidth - EDGE * 2 : 372;
+  // On short phones keep the composer visible, scrolling the examples inside the card.
+  const roomBelow = step.focus === 'composer' || step.target === 'composer';
+  const below = mobile && roomBelow && target ? window.innerHeight - target.bottom - PAD - GAP - EDGE : 0;
+  const maxH = below >= 224 ? Math.floor(below) : window.innerHeight - EDGE * 2;
   const want = size.inner + size.foot + 2;
   const h = size.inner ? Math.min(want, maxH) : 0;
   const place = onPage ? null : coming ? at : placeCard(target, w, h || 280, mobile, step.sidebar);
   if (place?.left !== at?.left || place?.top !== at?.top) setAt(place);
   if (!place && glides) setGlides(false);
   const Extra = step.Extra;
-  // A new install's password screen was step 1.
+  // Count the password screen on a fresh web install.
   const total = list.length + (fresh ? 1 : 0);
   const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
-  const last = i >= list.length - 1;
   return (
     <>
       {createPortal(
         // Under a sign-in's dialog while it is open.
-        <div className={cx('fixed inset-0', over ? 'z-[45]' : 'z-[55]', closing && 'pointer-events-none')} onPointerDown={(e) => e.target === e.currentTarget && e.preventDefault()}>
+        <div inert={over} className={cx('fixed inset-0', over ? 'z-[45]' : 'z-[55]', closing && 'pointer-events-none')} onPointerDown={(e) => e.target === e.currentTarget && e.preventDefault()}>
           {!onPage && (
             <>
               <div ref={scrim} className={cx('scrim tour-scrim pointer-events-none fixed inset-0', closing && 'opacity-0')} />
@@ -1375,38 +1275,23 @@ export function Tour() {
                   role="dialog"
                   aria-modal="true"
                   aria-labelledby="tour-title"
-                  className={cx('tour-card fixed flex flex-col overflow-hidden rounded-[20px] border border-line-2 bg-elevated', closing && 'tour-card-out', missing && 'pointer-events-none opacity-0')}
+                  className={cx('tour-card tour-hint fixed flex flex-col overflow-hidden border border-line-2', closing && 'tour-card-out', missing && 'pointer-events-none opacity-0')}
                   onAnimationEnd={(e) => e.target === e.currentTarget && setGlides(true)}
                   style={{
                     left: place.left,
                     top: place.top,
                     width: w,
                     height: h || undefined,
-                    transition: `${glides ? `left 520ms ${ease}, top 520ms ${ease}, ` : ''}width 420ms ${ease}, height 420ms ${ease}, opacity 200ms ease`,
+                    transition: `${glides ? `left 200ms ${ease}, top 200ms ${ease}, ` : ''}width 180ms ${ease}, height 180ms ${ease}, opacity 200ms ease`,
                   }}
                 >
-                  <button
-                    onClick={() => endTour()}
-                    className="absolute top-3.5 right-3.5 z-10 rounded-md p-1 text-fg-3 transition-colors hover:bg-bg-2 hover:text-fg"
-                    aria-label="Close the tour"
-                    title="Close the tour (Esc)"
-                  >
-                    <X size={15} />
-                  </button>
-                  <div className="min-h-0 flex-1" style={{ overflowY: want > maxH ? 'auto' : 'hidden' }}>
-                    <div ref={setInner} className="px-5 pt-5 pb-4">
-                      {last && (
-                        <div className="mb-6 flex justify-center pt-4">
-                          <TideMark size={60} />
-                        </div>
-                      )}
-                      <div className={cx('flex items-center gap-2.5 pr-7', last && 'justify-center pr-0')}>
-                        {!last && <span className="tour-card-icon">{step.icon}</span>}
-                        <h2 id="tour-title" className={cx('text-[17px] font-semibold tracking-tight text-fg', last && 'text-[20px]')}>
-                          {step.title}
-                        </h2>
-                      </div>
-                      <div className={cx('mt-2 text-[14px] leading-relaxed text-balance text-fg-2', last && 'text-center')}>{step.body}</div>
+                  <CloseTour />
+                  <div key={step.id} className="min-h-0 flex-1" style={{ overflowY: want > maxH ? 'auto' : 'hidden' }}>
+                    <div ref={setInner} className="tour-hint-content px-6 pt-6 pb-4">
+                      <h2 tabIndex={-1} id="tour-title" className="pr-6 text-[22px] leading-tight font-semibold tracking-tight text-fg">
+                        {step.title}
+                      </h2>
+                      <div className="tour-hint-body mt-2.5 text-[15px] leading-normal text-pretty text-fg-2">{step.body}</div>
                       {Extra && (
                         <div className="mt-4">
                           <Extra />
@@ -1414,17 +1299,12 @@ export function Tour() {
                       )}
                     </div>
                   </div>
-                  <div ref={setFoot} className="flex shrink-0 items-center gap-2 border-t border-line bg-bg-1/80 px-4 py-2.5">
-                    <Button size="sm" variant="ghost" onClick={i > 0 ? back : () => endTour(false, true)} title={i > 0 ? undefined : 'No tour, and no tips later'}>
-                      {i > 0 ? 'Back' : 'Skip the tour'}
-                    </Button>
-                    <span className="flex min-w-0 flex-1 justify-center">
-                      <TourProgress at={i + (fresh ? 1 : 0)} total={total} />
-                    </span>
-                    <Button ref={nextBtn} size="sm" variant="primary" className="gap-1.5 rounded-lg" onClick={next} disabled={!ready}>
+                  <div ref={setFoot} className="tour-hint-foot">
+                    <Back onClick={back} />
+                    <TourProgress at={i + (fresh ? 1 : 0)} total={total} />
+                    <button data-tour-next type="button" className="tour-primary" onClick={next} disabled={!ready}>
                       {nextWords(step)}
-                      {!last && <ArrowRight size={14} />}
-                    </Button>
+                    </button>
                   </div>
                 </div>
               )}
@@ -1432,19 +1312,44 @@ export function Tour() {
           )}
           {page && (
             <TourPage
-              list={list}
-              k={page.n}
-              fresh={fresh}
-              uses={uses}
+              step={list[page.n]}
+              at={page.n + (fresh ? 1 : 0)}
+              total={total}
               out={page.out}
-              now={fresh && page.n === 0}
               ready={page.out || ready}
-              {...(!page.out && { onBack: back, onNext: next, onSkip: () => endTour(false, true), nextRef: nextBtn })}
+              onBack={page.n > 0 ? back : undefined}
+              onNext={next}
+              onSkip={() => setSkipping(true)}
+              water={water}
             />
           )}
         </div>,
         document.body,
       )}
+      <Dialog
+        open={skipping}
+        onClose={() => setSkipping(false)}
+        title="Skip the tour?"
+        width={400}
+        footer={
+          <div className="flex w-full flex-wrap justify-end gap-2">
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setSkipping(false);
+                endTour(false, true);
+              }}
+            >
+              Skip the tour
+            </Button>
+            <Button autoFocus variant="primary" onClick={() => setSkipping(false)}>
+              Keep going
+            </Button>
+          </div>
+        }
+      >
+        Skipping also turns off tips. You can turn them back on in Settings.
+      </Dialog>
       {bringIn && <BringIn open onClose={() => useTour.setState({ bringIn: false })} />}
       {signIn && (
         <LoginDialog

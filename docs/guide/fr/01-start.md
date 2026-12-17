@@ -686,15 +686,22 @@ Ouvrez une section ou choisissez **Tout ouvrir**. Chaque sujet se termine par de
 
 La visite de bienvenue vous fait découvrir l’app et configure les agents que vous voulez utiliser. Lancez-la avec **Faire la visite** en haut de l’Aide, depuis [Faire la visite](/settings?s=general&find=Take%20the%20tour) dans Paramètres → App → Général, ou en saisissant « visite » dans la zone de recherche.
 
-Ses étapes :
+À chaque nouvelle installation, **Bienvenue dans Hydor** s’ouvre, juste après le choix du mot de passe sur le web. Un Ω en verre contient de l’eau en mouvement. Touchez le Ω pour mettre l’animation en pause ou la reprendre. L’eau est immobile au départ si **Réduire les animations** est activé sur votre appareil ou si le réglage **Animations** est sur **Désactivé** dans Hydor.
+
+**Commencer** ouvre **Choisissez vos agents**, avec **Claude**, **ChatGPT**, **Google AI (Gemini)** et **Grok** dans une seule liste. **Plus d’options** affiche **Paiement à l’usage**, **Gratuit, sur cet ordinateur** et **Autres agents**. Les options supplémentaires déjà sélectionnées restent visibles.
+
+Les pages de configuration occupent tout l’écran et les points de progression s’adaptent à vos étapes. **Passer la visite** sur les premiers écrans demande une confirmation et désactive les astuces. Échap ferme la visite sans modifier le réglage des astuces.
+
+Ce que vous verrez pendant la visite :
 
 - **Ce que d’autres assistants savent de vous.** Tout le monde a droit à une étape à ce sujet.
-  - S’il n’y a rien d’un autre agent sur cet ordinateur, c’est **Vous venez de ChatGPT ou de Claude ?** : elle explique comment leur demander vos données (l’export qu’ils vous envoient par e-mail, un .zip : dans ChatGPT, Paramètres → Contrôle des données → Exporter les données ; dans Claude, Paramètres → Confidentialité → Exporter les données).
-    - **Importez ce qu’ils savent** ouvre [l’import](/guide/memory#bring-in-from-other-assistants) par-dessus la visite, pour le lire sous forme de notes parmi lesquelles choisir.
-  - Si Hydor trouve sur cet ordinateur le dossier d’un autre agent que vous avez utilisé auparavant (Claude Code, Codex ou un autre), l’étape est **Vous venez d’un autre agent ?** : elle indique ce qui a été trouvé, mentionne aussi l’export, et le même bouton reprend ce que cet agent sait de vous ainsi que les compétences que vous avez créées.
-  - **Suivant** continue sans cela.
-- **Les outils de la barre latérale**, une étape chacun. Vient ensuite une étape pour **Apps**, avec trois demandes à essayer, et la dernière page propose **Voir ce que Hydor sait faire**, qui met fin à la visite et ouvre [Ce que Hydor sait faire](/guide#what-hydor-can-do) dans l’Aide.
-- **Dans une app de bureau**, d’autres étapes peuvent suivre :
+  - **Vous venez de ChatGPT ou de Claude ?** permet d’importer un export de ChatGPT ou de Claude. **Importez ce qu’ils savent** ouvre [l’import](/guide/memory#bring-in-from-other-assistants) par-dessus la visite pour que vous puissiez vérifier les notes et choisir celles à conserver.
+  - Pour demander le fichier .zip par e-mail, allez dans Paramètres → Contrôle des données → Exporter les données dans ChatGPT, ou dans Paramètres → Confidentialité → Exporter les données dans Claude.
+  - Si Hydor trouve un autre agent sur cet ordinateur, comme Claude Code ou Codex, la page s’intitule **Vous venez d’un autre agent ?**. Elle liste les agents trouvés et propose aussi d’importer leur mémoire et leurs compétences.
+  - Choisissez **Suivant** pour continuer sans importer.
+- **Repérez-vous** présente **Projets**, **Fichiers**, **Boîte de réception** et **Recherche** en une seule étape, ainsi que **Navigateur** dans l’app de bureau.
+- L’étape suivante met **Apps** en évidence et propose trois demandes à essayer. La dernière page propose **Voir ce que Hydor sait faire**, qui met fin à la visite et ouvre [Ce que Hydor sait faire](/guide#what-hydor-can-do) dans l’Aide.
+- **Dans une app de bureau**, vous pouvez aussi voir ces étapes :
   - Quand Hydor trouve d’autres navigateurs sur cet ordinateur, **Importer vos favoris et votre historique ?** liste chaque navigateur avec le nombre de ses favoris et de ses pages d’historique, et **Importer** à côté de l’un d’eux reprend ce qui est activé, **Favoris** et **Historique** (voir [Importer des favoris](/guide/web#bring-in-bookmarks) et [Historique](/guide/web#history)) ; **Suivant** continue sans importer.
   - Sur Mac, tant que macOS empêche Hydor de lire Safari, sa ligne propose **Ouvrir les Réglages Système** à la place d’**Importer** ; si Hydor doit se rouvrir après que vous l’avez autorisé là, la visite revient à cette étape.
   - Tant qu’un autre navigateur est votre navigateur par défaut, **Faire de Hydor votre navigateur par défaut ?** propose **Définir par défaut** et **Passer** (voir [Faire de Hydor votre navigateur par défaut](/guide/web#make-hydor-your-default-browser)).
@@ -709,6 +716,7 @@ Après la visite, des astuces signalent le reste de l’app, une partie à la fo
 
 ## Demander à un agent
 
+- « Comment configurer à la fois Claude et ChatGPT pendant la visite de bienvenue ? »
 - « Lesquelles de mes sessions attendent quelque chose de moi en ce moment, et que faut-il à chacune ? »
 - « Où en est mon rapport et de qui attend-on une réponse pour continuer ? »
 - « Que fait chacune de mes sessions en cours en ce moment ? »

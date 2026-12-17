@@ -454,32 +454,29 @@ Einmal nach dem Update der App sagt ein Hinweis in der Ecke „Auf Hydor … akt
 
 ## Rundgang starten
 
-Die Willkommenstour ist für Menschen gemacht, die neu bei KI sind. Sie beginnt mit einem kurzen Film, in dem eine Anfrage erledigt wird (du fragst in deinen eigenen Worten, der Agent arbeitet Schritt für Schritt, das Ergebnis liegt vor) und fragt dann, was die Arbeit erledigen soll. Beim ersten Mal öffnet sich die Tour von selbst, sobald du die App benutzt.
+Bei jeder neuen Installation öffnet sich **Willkommen bei Hydor**, im Web direkt nach dem Festlegen des Passworts. Ein gläsernes Ω ist mit Wasser gefüllt, das sich bewegt. Tippe auf das Ω, um die Bewegung anzuhalten oder fortzusetzen. Wenn **Bewegung reduzieren** auf deinem Gerät aktiv ist oder **Bewegung** in Hydor auf **Aus** steht, ist das Wasser anfangs still. Du kannst die Tour auch über die Hilfe starten.
 
-![Die erste Seite der Willkommenstour: Willkommen bei Hydor, mit einer Anfrage, die erledigt wird, und „Los, richten wir es ein“](images/app-tour.webp)
+![Willkommen bei Hydor mit einem wassergefüllten Ω aus Glas](images/app-tour.webp)
 
-Auf der Seite, die fragt, was die Arbeit erledigen soll, wählst du eines oder mehrere der folgenden aus:
-
-- **Claude**, **ChatGPT**, **Grok** oder **Google AI (Gemini)**: mit dem Tarif, den du bereits bezahlst.
-- **Nach Verbrauch bezahlen**: Modelle aller Anbieter über OpenRouter.
-- **Kostenlos, auf diesem Computer**: Modelle, die hier laufen.
-- **Andere Agenten**.
+Mit **Loslegen** öffnest du **Wähle deine Agenten** mit **Claude**, **ChatGPT**, **Google AI (Gemini)** und **Grok** in einer Liste. Unter **Weitere Optionen** findest du **Nach Verbrauch bezahlen**, **Kostenlos, auf diesem Computer** und **Andere Agenten**. Bereits ausgewählte Optionen aus diesem Bereich bleiben sichtbar.
 
 ### Das Gewählte einrichten
 
-Die Tour richtet jede Auswahl auf Seiten ein, die den ganzen Bildschirm füllen, jeweils mit ihrem Bild und ihren Worten an derselben Stelle:
+Die Tour richtet jede ausgewählte Option auf Seiten ein, die den ganzen Bildschirm füllen:
 
 - Anmelden;
 - deinen OpenRouter-Key hinzufügen und die Modelle für deinen Agenten wählen, dann die Modelle, die Bilder, Musik, Stimmen und Videos erzeugen;
 - eines der für diesen Computer vorgeschlagenen Modelle mit einem Klick installieren.
 
-Das Bild neben jeder Seite zeigt deine Auswahl als Ströme, die in ein Becken rund um das Ω fließen, das sich füllt, je mehr du auswählst. Kleine Punkte unten zeigen, wo du gerade bist, über einem Meer, dessen Wellen sanft dahintreiben.
+Die Punkte unten zeigen dir, wo du gerade bist, und passen sich an deine Schritte an.
 
 ### Mitbringen, was du schon hast
 
-Eine weitere Seite ist für alle da: **Du kommst von ChatGPT oder Claude?** Sie sagt, dass du übernehmen kannst, was diese Assistenten über dich wissen, aus dem Export, den sie dir per E-Mail schicken (eine .zip-Datei: in ChatGPT unter Settings → Data controls → Export data; in Claude unter Settings → Privacy → Export data), und öffnet [Importieren](/guide/memory#bring-in-from-other-assistants) über der Tour, um ihn in Notizen einzulesen, aus denen du auswählst.
+Unter **Du kommst von ChatGPT oder Claude?** kannst du einen Export aus ChatGPT oder Claude importieren. **Ihr Wissen übernehmen** öffnet [Importieren](/guide/memory#bring-in-from-other-assistants) über der Tour. Dort kannst du die Notizen durchsehen und entscheiden, was du behältst.
 
-Wenn der Ordner eines anderen Agenten auf diesem Computer liegt (Claude Code, Codex oder ein anderer), heißt die Seite **Nutzt du bereits einen anderen Agenten?**: Sie nennt, was sie gefunden hat, erwähnt auch den Export, und dieselbe Schaltfläche übernimmt, was dieser Agent weiß, und die Skills, die du erstellt hast. Mit **Weiter** geht es ohne sie weiter.
+Fordere die .zip-Datei per E-Mail an. Gehe dazu in ChatGPT zu Settings → Data controls → Export data oder in Claude zu Settings → Privacy → Export data.
+
+Wenn Hydor auf diesem Computer einen anderen Agenten wie Claude Code oder Codex findet, heißt die Seite **Nutzt du bereits einen anderen Agenten?**. Sie listet die gefundenen Agenten auf und bietet auch an, ihr Gedächtnis und ihre Skills zu übernehmen. Mit **Weiter** fährst du ohne Import fort.
 
 ### Lesezeichen und Verlauf importieren
 
@@ -503,8 +500,8 @@ Solange ein anderer Browser der Standard deines Computers ist, fragt die folgend
 
 Dann zeigt dir die Tour die App Teil für Teil, jeweils mit etwas zum Ausprobieren: eine erste Aufgabe, die du mit einem Klick in das Nachrichtenfeld setzen kannst.
 
-- **Das Nachrichtenfeld**: Sein Schritt erklärt auch, dass die grauen Wörter, die beim Tippen erscheinen, eine Vermutung sind, wie du weiterschreibst, und dass die Tab-Taste sie übernimmt.
-- **Die Werkzeuge**: Sein Schritt sagt, wofür jedes gedacht ist, darunter **Dateien**, **Agenten**, **Git**, **Experimente** und **Jobs**, in der Desktop-App auch **Browser**.
+- **Das Nachrichtenfeld**: Gib eine Anfrage ein oder wähle ein Beispiel. Ziehe Dateien oder Bilder hinein, übernimm einen Vorschlag mit Tab und sende die Anfrage mit Enter.
+- **Finde dich zurecht** stellt **Projekte**, **Dateien**, **Posteingang** und **Suchen** in einem Schritt vor, in der Desktop-App auch **Browser**.
 - **Apps**: Der Schritt danach hebt **Apps** in der Seitenleiste hervor und hat drei Anfragen zum Ausprobieren, etwa „Plane 4 Tage in Lissabon im Mai“.
   - Er erklärt, was eine App ist: eine Arbeit, die du immer wieder machst, die ein paar Fragen stellt und in einer eigenen Ansicht antwortet, die Agenten in jedem Chat für dich ausführen und die du erstellen kannst, indem du sie beschreibst.
 - **Benachrichtigung bei Abschluss**: schaltet Benachrichtigungen für dieses Gerät ein. In einer Desktop-App zeigt **Benachrichtigungen aktivieren** eine Testbenachrichtigung oder, wenn dein System die Benachrichtigungen von Hydor noch nicht anzeigt, öffnet die Einstellungen, in denen du sie erlaubst (auf einem Mac die Systemeinstellungen bei den Mitteilungen von Hydor), und prüft erneut, wenn du zurückkommst.
@@ -532,7 +529,7 @@ Sie weisen auch auf Funktionen hin, die sich erst im Gebrauch zeigen:
 Auf den Seiten Git und Experimente erscheint stattdessen beim ersten Mal eine kurze Tour, die **Rundgang zeigen** oben rechts auf der Seite neu startet (siehe [Deine Repositories auf der Git-Seite ansehen](/guide/files-git#see-your-repositories-on-the-git-page) und [Experimente öffnen](/guide/experiments#open-experiments)).
 
 - **Verstanden** oder die Nutzung des Teils, auf den der Tipp zeigt, legt einen Tipp für immer beiseite, auf jedem Gerät.
-- **Überspringen** beendet alle Tipps, auf jedem Gerät. **Tour überspringen** auf der ersten Seite der Tour tut das auch; schließt du die Tour mit ✕, bleiben sie an.
+- **Überspringen** beendet alle Tipps, auf jedem Gerät. **Tour überspringen** auf den ersten Seiten fragt nach einer Bestätigung und schaltet die Tipps ebenfalls aus. Wenn du die Tour mit ✕ oder Esc schließt, bleibt deine Einstellung für Tipps erhalten.
 - Unabhängig davon erklärt ein Dialog, wenn du zum ersten Mal einen Modus wählst, der ein Mehrfaches dessen kostet, was ein Agent kostet (**Schwarm**, **Kampagne**, **Tiefgehende Recherche** oder **Arena**), wofür er gut ist und was er kostet, bevor er eingeschaltet wird.
   - Er erscheint einmal pro Modus, auf jedem Gerät, egal ob Tipps an sind oder nicht.
   - Bitte einen Agenten, die Tipps wieder zu zeigen, dann kommt er ebenfalls zurück.
@@ -711,6 +708,7 @@ Der Rest wird von der App gespeichert und ist auf jedem Gerät gleich: von dir e
 
 ## Einen Agenten fragen
 
+- „Was passiert mit meinen Tipps, wenn ich **Tour überspringen** wähle oder die Willkommenstour mit Esc schließe?“
 - „Erstelle mir ein dunkles Design mit tiefgrünem Hintergrund und orangefarbenem Akzent.“
 - „Lösche mein Design namens Test.“
 - „Gibt es eine neuere Version von Hydor? Was hat sich darin geändert?“

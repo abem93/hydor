@@ -686,15 +686,22 @@ Open a section to read it, or choose **Open all**. Each topic ends with question
 
 The welcome tour shows you around and sets up the agents you want to use. Start it with **Take the tour** at the top of Help, from [Take the tour](/settings?s=general&find=Take%20the%20tour) in Settings → App → General, or by typing "tour" in the search box.
 
-Its steps:
+**Welcome to Hydor** opens on every new install, after you choose a password on the web. It shows a glass Ω filled with moving water. Tap the Ω to pause or play. The water starts still if your device has **Reduce motion** on or Hydor's **Motion** is **Off**.
+
+**Get started** opens **Choose your agents**, with **Claude**, **ChatGPT**, **Google AI (Gemini)** and **Grok** in one list. **More options** reveals **Pay as you go**, **Free, on this computer** and **Other agents**. Extra options that are already selected stay visible.
+
+Setup pages fill the screen and the progress dots adapt to your steps. **Skip the tour** on the opening screens asks for confirmation and turns off tips. Esc closes the tour without changing your tips.
+
+What you’ll see:
 
 - **About what other assistants know about you.** Everyone gets one step about this.
-  - With nothing of another agent on this computer it is **Coming from ChatGPT or Claude?**: it says how to ask them for your data (the export they email you, a .zip: in ChatGPT, Settings → Data controls → Export data; in Claude, Settings → Privacy → Export data).
-    - **Bring in what they know** opens [Bring in](/guide/memory#bring-in-from-other-assistants) over the tour, to read it into notes you pick from.
-  - If Hydor finds the folder of another agent you used before (Claude Code, Codex or another) on this computer, the step is **Coming from another agent?**: it names what it found, mentions the export too, and the same button brings over what that agent knows about you and the skills you made.
-  - **Next** goes on without it.
-- **The sidebar's tools**, one step each. After them comes one for **Apps**, with three requests to try, and the last page has **See what Hydor can do**, which ends the tour and opens [What Hydor can do](/guide#what-hydor-can-do) in Help.
-- **In a desktop app**, more steps may follow:
+  - On **Coming from ChatGPT or Claude?**, choose **Bring in what they know**. This opens [Bring in](/guide/memory#bring-in-from-other-assistants) over the tour so you can review notes from your data export and choose what to keep.
+  - To request the .zip by email, go to Settings → Data controls → Export data in ChatGPT, or Settings → Privacy → Export data in Claude.
+  - If Hydor finds another agent on this computer, such as Claude Code or Codex, the page is titled **Coming from another agent?**. It lists the agents it found and also offers to import their memory and skills.
+  - **Next** continues without importing.
+- **Find your way around** gives you one overview of **Projects**, **Files**, **Inbox** and **Search**, plus **Browser** in the desktop app.
+- The next step highlights **Apps** and gives you three requests to try. The last page has **See what Hydor can do**, which ends the tour and opens [What Hydor can do](/guide#what-hydor-can-do) in Help.
+- **In a desktop app**, you may also see these steps:
   - When Hydor finds other browsers on this computer, **Bring in your bookmarks and history?** lists each browser with how many bookmarks and pages of history it has, and **Import** beside one brings in what is switched on, **Bookmarks** and **History** (see [Bring in bookmarks](/guide/web#bring-in-bookmarks) and [History](/guide/web#history)); **Next** goes on without importing.
   - On a Mac, while macOS keeps Hydor from reading Safari, its row has **Open System Settings** in place of **Import**; if Hydor has to reopen after you allow it there, the tour comes back to this step.
   - While another browser is your default, **Make Hydor your default browser?** has **Make default** and **Skip** (see [Make Hydor your default browser](/guide/web#make-hydor-your-default-browser)).
@@ -709,6 +716,7 @@ After the tour, tips point out the rest of the app, one part at a time, the firs
 
 ## Ask an agent
 
+- "How do I set up both Claude and ChatGPT in the welcome tour?"
 - "Which of my sessions are waiting on me right now, and what does each one need?"
 - "How far along is my report, and whose reply do we need to finish it?"
 - "What is each of my running sessions doing right now?"

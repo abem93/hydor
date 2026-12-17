@@ -454,32 +454,29 @@ Una vez después de que la app se actualiza, una nota en la esquina dice «Actua
 
 ## Hacer el recorrido
 
-El recorrido de bienvenida está pensado para quienes empiezan con la IA. Se abre con una breve película de una petición que se lleva a cabo (pides lo que necesitas con tus propias palabras, el agente trabaja paso a paso y el resultado queda listo) y luego pregunta qué debe hacer el trabajo. El recorrido se abre solo la primera vez que usas la app.
+Cada instalación nueva abre la pantalla **Te damos la bienvenida a Hydor**, en la web justo después de elegir una contraseña. Verás una Ω de cristal llena de agua en movimiento. Toca la Ω para pausar o reanudar el movimiento. El agua empieza quieta si tienes activado **Reducir movimiento** en tu dispositivo o si **Movimiento** está en **Desactivado** en Hydor. También puedes iniciar el recorrido desde Ayuda.
 
-![La primera página del recorrido de bienvenida: Te damos la bienvenida a Hydor, con una petición que se lleva a cabo y Vamos a configurarlo](images/app-tour.webp)
+![Te damos la bienvenida a Hydor, con una Ω de cristal llena de agua](images/app-tour.webp)
 
-En la página que pregunta qué debe hacer el trabajo eliges una o más de estas opciones:
-
-- **Claude**, **ChatGPT**, **Grok** o **Google AI (Gemini)**: con el plan que ya pagas.
-- **Pago por uso**: modelos de todas las empresas a través de OpenRouter.
-- **Gratis, en esta computadora**: modelos que se ejecutan aquí.
-- **Otros agentes**.
+**Empezar** abre **Elige tus agentes**, con **Claude**, **ChatGPT**, **Google AI (Gemini)** y **Grok** en una sola lista. **Más opciones** muestra **Pago por uso**, **Gratis, en esta computadora** y **Otros agentes**. Las opciones adicionales que ya estén seleccionadas siguen visibles.
 
 ### Configurar lo que elegiste
 
-El recorrido configura cada opción que elijas en páginas que ocupan toda la pantalla, cada una con su imagen y sus palabras en el mismo lugar:
+El recorrido configura cada opción que elijas en páginas que ocupan toda la pantalla:
 
 - iniciar sesión;
 - añadir tu clave de OpenRouter y elegir los modelos para tu agente, y después los modelos que crean imágenes, música, voces y videos;
 - instalar con un clic uno de los modelos sugeridos para esta computadora.
 
-La imagen junto a cada página muestra lo que elegiste como corrientes que fluyen hacia una poza alrededor de la Ω, que se llena a medida que eliges más. Unos puntos pequeños en la parte inferior indican dónde estás, sobre un mar cuyas olas se mecen suavemente.
+Los puntos de abajo indican dónde estás y se ajustan a tus pasos.
 
 ### Traer lo que ya tienes
 
-Hay una página más para todos: **¿Vienes de ChatGPT o Claude?** Dice que puedes traer lo que esos asistentes saben de ti, a partir de la exportación que te envían por correo (un .zip: en ChatGPT, Settings → Data controls → Export data; en Claude, Settings → Privacy → Export data), y abre [Traer](/guide/memory#bring-in-from-other-assistants) sobre el recorrido para leerla y convertirla en notas entre las que eliges.
+**¿Vienes de ChatGPT o Claude?** te permite importar una exportación de ChatGPT o Claude. **Trae lo que saben** abre [Traer](/guide/memory#bring-in-from-other-assistants) sobre el recorrido para que revises las notas y elijas qué conservar.
 
-Cuando la carpeta de otro agente está en esta computadora (Claude Code, Codex u otro), la página es **¿Vienes de otro agente?**: nombra lo que encontró, menciona también la exportación, y el mismo botón trae lo que ese agente sabe y las habilidades que creaste. **Siguiente** continúa sin traerlo.
+Para pedir el archivo .zip por correo, ve a Configuración → Controles de datos → Exportar datos en ChatGPT, o a Configuración → Privacidad → Exportar datos en Claude.
+
+Si Hydor encuentra otro agente en esta computadora, como Claude Code o Codex, la página se llama **¿Vienes de otro agente?**. Enumera los agentes que encontró y también permite importar su memoria y sus habilidades. Con **Siguiente** puedes continuar sin importar nada.
 
 ### Traer tus marcadores y tu historial
 
@@ -503,8 +500,8 @@ Mientras otro navegador sea el predeterminado de tu computadora, la página sigu
 
 Después, el recorrido te muestra la app parte por parte, con algo que probar por el camino: una primera tarea que puedes poner en el cuadro de mensaje con un clic.
 
-- **El cuadro de mensaje**: su paso también explica que las palabras grises que aparecen mientras escribes son una suposición de cómo continuarás, y que Tab las acepta.
-- **Las herramientas**: su paso explica para qué sirve cada una, entre ellas **Archivos**, **Agentes**, **Git**, **Experimentos** y **Jobs**, y **Navegador** en la app de escritorio.
+- **El cuadro de mensaje**: escribe una petición o elige un ejemplo. Arrastra archivos o imágenes, pulsa Tab para aceptar una sugerencia y pulsa Intro para enviar.
+- **Conoce la aplicación** presenta **Proyectos**, **Archivos**, **Bandeja de entrada** y **Búsqueda** en un solo paso, además de **Navegador** en la app de escritorio.
 - **Apps**: el paso siguiente ilumina **Apps** en la barra lateral y propone tres peticiones para probar, como “Planifica 4 días en Lisboa en mayo”.
   - Explica qué es una app: un trabajo que haces una y otra vez, que te hace unas pocas preguntas y responde en una vista propia, que los agentes ejecutan por ti en cualquier chat y que puedes crear describiéndola.
 - **Escucha cuando termine**: activa las notificaciones en este dispositivo. En una app de escritorio, **Activar notificaciones** muestra una notificación de prueba o, si tu sistema aún no muestra las notificaciones de Hydor, abre su configuración donde puedes permitirlas (en una Mac, Configuración del Sistema en las notificaciones de Hydor) y vuelve a comprobar cuando regresas.
@@ -532,7 +529,7 @@ También señalan funciones que solo aparecen al usar la app:
 Las páginas Git y Experimentos muestran un recorrido breve la primera vez en su lugar, que **Muéstrame cómo funciona**, arriba a la derecha de la página, vuelve a iniciar (consulta [Ver tus repositorios en la página Git](/guide/files-git#see-your-repositories-on-the-git-page) y [Abrir Experimentos](/guide/experiments#open-experiments)).
 
 - **Entendido**, o usar la parte a la que señala, guarda un consejo para siempre, en todos los dispositivos.
-- **Omitir consejos** los detiene todos, en todos los dispositivos. **Omitir el recorrido** en la primera página del recorrido también lo hace; cerrar el recorrido con ✕ deja los consejos activados.
+- **Omitir consejos** los detiene todos, en todos los dispositivos. **Omitir el recorrido** en las primeras pantallas pide confirmación y también desactiva los consejos. Cerrar el recorrido con ✕ o Esc conserva el ajuste de los consejos.
 - Aparte, la primera vez que eliges un modo que cuesta varias veces lo que cuesta un agente (**Enjambre**, **Campaña**, **Investigación profunda** o **Arena**), un cuadro de diálogo explica para qué sirve y cuánto cuesta antes de activarlo.
   - Se muestra una vez por cada modo, en todos los dispositivos, estén o no activados los consejos.
   - Si le pides a un agente que vuelva a mostrar los consejos, también vuelve a aparecer.
@@ -711,6 +708,7 @@ El resto lo guarda la app y es igual en todos los dispositivos: los temas que cr
 
 ## Pregunta a un agente
 
+- «¿Qué pasa con mis consejos si elijo **Omitir el recorrido** o cierro el recorrido de bienvenida con Esc?»
 - «Hazme un tema oscuro con un fondo verde intenso y un acento naranja».
 - «Elimina mi tema llamado Prueba».
 - «¿Hay una versión más reciente de Hydor? ¿Qué cambió en ella?»

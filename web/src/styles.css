@@ -1077,14 +1077,7 @@ html[data-motion='full'] .anim-modal-soft {
 }
 
 /* ---- the welcome tour -------------------------------------------------------------------------- */
-/* Hydor is the Greek ὕδωρ, water, and the tour is drawn in it (Tour.tsx, scenes.tsx), quietly: its pages stand over a
-   sea whose waves drift slowly and rise a little with each step; where the tour stands is a row of small dots; the
-   welcome's film plays once; what does the work flows as streams into a pool around the Ω, whose water moves gently
-   as it fills. Every page keeps its picture and its words in the same place, and fits the screen without scrolling.
-   Icons are plain lines; things picked are edged in sea-blue (actions keep the gold accent); nothing glows or
-   splashes, and nothing is blurred (blurring the window again each frame made the tour stutter in the Mac app). */
-
-/* The sea under the pages and the sign-in screens. --level (0 to 1) raises it as the tour goes on. */
+/* Water behind the sign-in and update screens. */
 .tour-sea {
   position: absolute;
   inset: 0;
@@ -1155,37 +1148,403 @@ html[data-motion='full'] .anim-modal-soft {
   }
 }
 
-/* The setup pages fill the screen: the first comes in over the app (a new install's straight after the password
-   screen, which stands over the same sea), and the last goes as the app comes in. */
+/* Setup and the closing screen share a quiet full-screen surface. The middle can scroll
+   independently, so navigation stays in reach even with a long list or large text. */
 .tour-page {
-  animation: overlay-in 200ms ease-out backwards;
+  --tour-muted: var(--fg-3);
+  --tour-surface: var(--panel);
+  --tour-link: #1264c4;
+  display: flex;
+  flex-direction: column;
+  padding: calc(76px + var(--safe-top)) 12px calc(44px + var(--safe-bottom));
+  text-align: center;
+  color: var(--fg);
+  background: radial-gradient(ellipse 70% 75% at 50% 0, var(--panel), transparent 85%), var(--bg);
 }
-.tour-page.tour-page-now {
-  animation: none;
+.dark .tour-page {
+  --tour-muted: #acacb2;
+  --tour-surface: #1c1d21;
+  --tour-link: #71b2ff;
+  background: radial-gradient(ellipse 70% 75% at 50% 0, #12151b88, transparent 85%), #08090b;
+}
+.dark .tour-page:is([data-step='welcome'], [data-step='done']) {
+  background: radial-gradient(ellipse 60% 80% at 50% 17%, #111720 0%, #0b0d11 55%, #08090a 92%);
 }
 .tour-page.tour-page-out {
-  animation: tour-page-out 300ms ease-in forwards;
+  animation: tour-page-out 200ms ease-in forwards;
+  pointer-events: none;
 }
 @keyframes tour-page-out {
   to {
     opacity: 0;
   }
 }
-/* On a screen too small for a page, its words scroll above the buttons, fading out at their edge. */
+.tour-stage {
+  width: min(100%, 600px);
+  margin: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tour-page[data-step='welcome'] .tour-stage {
+  width: min(100%, 940px);
+}
+.tour-nav {
+  position: absolute;
+  inset: calc(24px + var(--safe-top)) 28px auto;
+  display: flex;
+  align-items: center;
+}
+.tour-back,
+.tour-skip,
+.tour-close,
+.tour-primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 36px;
+  border-radius: 100px;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+.tour-skip,
+.tour-close {
+  margin-left: auto;
+  color: var(--tour-muted, var(--fg-3));
+  font-size: 14px;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  padding: 0 12px;
+}
+.tour-back,
+.tour-close {
+  width: 36px;
+  padding: 0;
+  flex: none;
+  color: var(--fg-2);
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+:is(.tour-back, .tour-skip, .tour-close):hover {
+  background: color-mix(in srgb, var(--fg) 11%, transparent);
+  color: var(--fg);
+}
 .tour-scroll {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 12px;
 }
-@media (max-width: 1023px) {
-  .tour-figure .tour-film {
-    max-width: 320px;
-    font-size: 12px;
+#tour-title:focus {
+  outline: none;
+}
+.tour-scroll > h2 {
+  font-size: clamp(32px, 3.5vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.044em;
+  font-weight: 610;
+  text-wrap: balance;
+}
+.tour-description {
+  color: var(--tour-muted);
+  font-size: 17px;
+  max-width: 29em;
+  line-height: 1.47;
+  letter-spacing: -0.017em;
+  margin: 15px auto 0;
+  font-weight: 425;
+  text-wrap: balance;
+}
+.tour-extra {
+  margin: 25px auto 0;
+  text-align: left;
+}
+.tour-page:is([data-step='bring-in'], [data-step='default-browser'], [data-step='done']) .tour-extra {
+  text-align: center;
+}
+.tour-page[data-step='choose'] .tour-description {
+  max-width: 420px;
+}
+.tour-page[data-step='welcome'] h2 {
+  font-size: clamp(39px, 4.6vw, 70px);
+  letter-spacing: -0.05em;
+}
+.tour-page[data-step='welcome'] .tour-description {
+  font-size: clamp(17px, 1.54vw, 22px);
+  max-width: 25em;
+  line-height: 1.45;
+  margin-top: 18px;
+}
+.tour-water {
+  display: block;
+  width: clamp(156px, 14vw, 204px);
+  margin: 0 auto 36px;
+  aspect-ratio: 1;
+  border-radius: 24%;
+  touch-action: manipulation;
+}
+.tour-water canvas,
+.tour-water svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 15px #006ac327);
+}
+.tour-page[data-step='done'] .tour-water {
+  width: 122px;
+  margin-bottom: 25px;
+}
+.tour-page[data-step='done'] .tour-extra {
+  max-width: 400px;
+}
+.tour-page[data-step='done'] .tour-try {
+  text-align: center;
+}
+.tour-foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  gap: 24px;
+}
+.tour-page[data-step='welcome'] .tour-foot {
+  margin-top: 34px;
+  gap: 29px;
+}
+.tour-primary {
+  min-width: 169px;
+  min-height: 46px;
+  padding: 6px 28px;
+  font-size: 16px;
+  font-weight: 570;
+  letter-spacing: -0.018em;
+  background: var(--fg);
+  color: var(--bg);
+}
+.tour-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--fg) 88%, var(--bg));
+}
+.tour-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.tour-primary:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+:is(.tour-page, .tour-hint) .tour-dot {
+  width: 5px;
+}
+.tour-page .tour-dot-now {
+  transform: scale(1.3);
+}
+.tour-page .tour-progress {
+  gap: 7px;
+}
+
+/* Agent selection. */
+.tour-providers {
+  width: min(100%, 410px);
+  margin: auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--tour-surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 6%, transparent);
+}
+.tour-providers button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 55px;
+  padding: 8px 16px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.tour-check {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #787980;
+  flex: none;
+}
+[aria-pressed='true'] .tour-check {
+  border-color: transparent;
+  background: #1579e8;
+  color: white;
+}
+.tour-providers button + button {
+  border-top: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+}
+.tour-providers button:hover {
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+}
+.tour-providers button:focus-visible {
+  outline-offset: -3px;
+}
+.tour-provider-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  justify-content: space-between;
+}
+.tour-provider-info span + span {
+  font-size: 13px;
+  font-weight: 420;
+  text-align: right;
+}
+.tour-provider-info .text-fg-3 {
+  color: var(--tour-muted);
+}
+.tour-providers .tour-more {
+  color: var(--tour-link);
+  justify-content: space-between;
+  min-height: 46px;
+  font-weight: 450;
+}
+.tour-more[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+/* In the app, keep room for a different step count for each combination of agents. */
+.tour-hint {
+  background: var(--elevated);
+  border-radius: 23px;
+}
+.dark .tour-hint {
+  background: linear-gradient(125deg, #292b31, #1e1f24);
+  border-color: #ffffff22;
+}
+.tour-hint .tour-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  color: var(--fg-3);
+}
+.tour-hint .tour-close:hover {
+  background: var(--bg-2);
+  color: var(--fg);
+}
+.tour-hint-foot {
+  display: flex;
+  flex: none;
+  gap: 14px;
+  align-items: center;
+  padding: 4px 22px 20px;
+}
+.tour-hint .tour-primary {
+  min-width: 96px;
+  min-height: 38px;
+  max-width: 55%;
+  font-size: 14px;
+  padding: 6px 15px;
+}
+.tour-hint .tour-progress {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  gap: 3%;
+}
+.tour-hint .tour-dot {
+  flex-shrink: 1;
+  aspect-ratio: 1;
+  height: auto;
+}
+@media (max-width: 720px) {
+  .tour-page {
+    padding: calc(67px + var(--safe-top)) 6px calc(34px + var(--safe-bottom));
+  }
+  .tour-nav {
+    inset: calc(14px + var(--safe-top)) 14px auto;
+  }
+  .tour-scroll > h2 {
+    font-size: clamp(28px, 5.3vw, 36px);
+  }
+  .tour-description {
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  .tour-extra {
+    margin-top: 20px;
+  }
+  .tour-page[data-step='welcome'] h2 {
+    font-size: clamp(29px, 8.7vw, 44px);
+  }
+  .tour-page[data-step='welcome'] .tour-description {
+    margin-top: 15px;
+    max-width: 21em;
+  }
+  .tour-water {
+    width: 138px;
+    margin-bottom: 28px;
+  }
+  .tour-providers button {
+    padding: 8px 13px;
+    gap: 11px;
+  }
+  .tour-provider-info {
+    gap: 2px;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.22;
+  }
+  .tour-provider-info span + span {
+    font-size: 12.5px;
+    text-align: left;
+  }
+  .tour-hint-foot {
+    gap: 10px;
+    padding-inline: 16px;
+  }
+  .tour-hint .tour-primary {
+    min-width: 80px;
   }
 }
-@media (max-width: 640px) {
-  .tour-figure .tour-film {
-    zoom: 0.86;
+@media (max-height: 650px) {
+  .tour-page {
+    padding-block: calc(54px + var(--safe-top)) calc(16px + var(--safe-bottom));
   }
+  .tour-nav {
+    top: calc(8px + var(--safe-top));
+  }
+  .tour-page .tour-foot {
+    margin-top: 10px;
+    gap: 16px;
+  }
+  .tour-hint-content {
+    padding: 16px;
+  }
+  .tour-hint-body {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .tour-hint-foot {
+    padding-bottom: 12px;
+  }
+  .tour-water {
+    max-width: 22vh;
+    margin-bottom: 16px;
+  }
+}
+
+html[data-motion='full'] .tour-page:not(.tour-page-out),
+html[data-motion='full'] .tour-scroll {
+  animation: overlay-in 160ms ease-out backwards;
+}
+html[data-motion='off'] :is(.tour-page, .tour-hint, .tour-scrim, .tour-ring, .tour-invite),
+html[data-motion='off'] :is(.tour-page, .tour-hint) *,
+html[data-motion='off'][data-tour-build] [data-shell] :is([data-tour], [data-tour='tools'] > *, [data-tour='start-bar'] > *) {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-motion='off'] :is(.tour-page-out, .tour-hint.tour-card-out) {
+  opacity: 0;
 }
 
 /* Where the tour stands: a small dot for each step, those passed darker, the one now drawn out. */
@@ -1207,233 +1566,6 @@ html[data-motion='full'] .anim-modal-soft {
   background: var(--fg);
 }
 
-/* The mark: water at its level in the Ω, rising to it, its surface moving slowly (one wavelength, 180 units). */
-.tour-mark-level {
-  transition: transform 1300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.tour-mark-surface {
-  animation: tour-surface 7s linear infinite;
-}
-@keyframes tour-surface {
-  to {
-    transform: translateX(-180px);
-  }
-}
-
-/* The welcome's film, once: the request is typed, the agent's steps come one by one, the result arrives, and it all
-   stays. With reduced motion it shows only the end. */
-.tour-film {
-  --film: 5.4s;
-}
-.tour-film-ask {
-  animation: film-ask var(--film) ease-out both;
-}
-.tour-film-type {
-  display: inline-block;
-  animation: film-type var(--film) steps(36, end) both;
-}
-.tour-film-work {
-  animation: film-work var(--film) ease-out both;
-}
-.tour-film-step {
-  animation: film-step-1 var(--film) ease-out both;
-}
-.tour-film-step:nth-child(2) {
-  animation-name: film-step-2;
-}
-.tour-film-step:nth-child(3) {
-  animation-name: film-step-3;
-}
-.tour-film-busy {
-  animation: film-busy var(--film) linear both;
-}
-.tour-film-done {
-  animation: film-done var(--film) ease-out both;
-}
-@keyframes film-ask {
-  0% {
-    opacity: 0;
-  }
-  4%,
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes film-type {
-  0%,
-  4% {
-    clip-path: inset(0 100% 0 0);
-  }
-  26%,
-  100% {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@keyframes film-work {
-  0%,
-  27% {
-    opacity: 0;
-  }
-  33%,
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes film-step-1 {
-  0%,
-  36% {
-    opacity: 0;
-  }
-  41%,
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes film-step-2 {
-  0%,
-  50% {
-    opacity: 0;
-  }
-  55%,
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes film-step-3 {
-  0%,
-  64% {
-    opacity: 0;
-  }
-  69%,
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes film-busy {
-  0%,
-  31% {
-    opacity: 0;
-  }
-  34%,
-  76% {
-    opacity: 1;
-  }
-  80%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes film-done {
-  0%,
-  78% {
-    opacity: 0;
-  }
-  86%,
-  100% {
-    opacity: 1;
-  }
-}
-
-/* What does the work: a stream from each source into the pool around the Ω. Those picked run with water, the one a
-   step sets up a little stronger; the others are faint dry channels. */
-.tour-stream {
-  fill: none;
-  stroke: color-mix(in srgb, var(--fg) 11%, transparent);
-  stroke-width: 1;
-  stroke-linecap: round;
-  transition:
-    stroke 400ms ease,
-    stroke-width 400ms ease;
-}
-.tour-stream-on {
-  stroke: color-mix(in srgb, var(--water-2) 70%, transparent);
-  stroke-width: 1.5;
-}
-.tour-stream-focus {
-  stroke: var(--water-2);
-  stroke-width: 2;
-}
-.tour-pool {
-  fill: color-mix(in srgb, var(--water-2) 3%, transparent);
-  stroke: color-mix(in srgb, var(--fg) 13%, transparent);
-  stroke-width: 1;
-  transition:
-    fill 400ms ease,
-    stroke 400ms ease;
-}
-.tour-pool-on {
-  fill: color-mix(in srgb, var(--water-2) 7%, transparent);
-  stroke: color-mix(in srgb, var(--water-2) 45%, transparent);
-}
-.tour-pool-ripple {
-  fill: none;
-  stroke: color-mix(in srgb, var(--water-2) 10%, transparent);
-  stroke-width: 1;
-}
-.tour-pool-mark {
-  color: var(--fg);
-}
-.tour-pool-dry {
-  opacity: 0.1;
-}
-.tour-node {
-  display: flex;
-  width: 30px;
-  height: 30px;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: var(--panel);
-  box-shadow: 0 0 0 1px var(--line);
-  color: var(--fg-3);
-  transition:
-    box-shadow 300ms ease,
-    background-color 300ms ease,
-    color 300ms ease;
-}
-.tour-node > * {
-  opacity: 0.5;
-  filter: grayscale(1);
-  transition:
-    opacity 300ms ease,
-    filter 300ms ease;
-}
-.tour-node-on {
-  color: var(--fg);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--water-2) 55%, transparent);
-}
-.tour-node-on > * {
-  opacity: 1;
-  filter: none;
-}
-.tour-node-on.tour-node-focus {
-  background: color-mix(in srgb, var(--water-2) 9%, var(--panel));
-  box-shadow: 0 0 0 1.5px var(--water-2);
-}
-
-/* What can be picked: edged in sea-blue once picked. Icons are plain lines, with no tiles. */
-.tour-tile {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  border-radius: 16px;
-  padding: 12px 15px;
-  text-align: left;
-  background: color-mix(in srgb, var(--panel) 82%, transparent);
-  box-shadow: 0 0 0 1px var(--line);
-  transition:
-    box-shadow 180ms ease,
-    background-color 180ms ease;
-}
-.tour-tile:hover {
-  box-shadow: 0 0 0 1px var(--line-2);
-}
-.tour-tile-on,
-.tour-tile-on:hover {
-  background: color-mix(in srgb, var(--water-2) 6%, var(--panel));
-  box-shadow: 0 0 0 1.5px var(--water-2);
-}
 .tour-tile-icon {
   display: flex;
   width: 20px;
@@ -1442,40 +1574,10 @@ html[data-motion='full'] .anim-modal-soft {
   padding-top: 1px;
   color: var(--fg-2);
 }
-.tour-tile-check {
-  display: flex;
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px var(--line-2);
-  color: #fff;
-  transition: background-color 180ms ease;
-}
-.tour-tile-on .tour-tile-check {
-  box-shadow: none;
-  background: var(--water-2);
-}
-.tour-point-icon,
-.tour-card-icon,
 .tour-media-icon {
   display: flex;
   flex: none;
   justify-content: center;
-  color: var(--fg-2);
-}
-.tour-point-icon {
-  width: 22px;
-  padding-top: 2px;
-}
-.tour-card-icon {
-  width: 18px;
-  color: var(--fg-3);
-}
-.tour-media-icon {
   width: 20px;
   color: var(--fg-3);
 }
@@ -1500,18 +1602,18 @@ html[data-motion='full'] .anim-modal-soft {
 }
 /* Words to try, put in the message box. */
 .tour-try {
-  border-radius: 8px;
-  padding: 5px 10px;
-  box-shadow: inset 0 0 0 1px var(--line-2);
+  width: 100%;
+  min-height: 35px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
   color: var(--fg-2);
-  font-size: 12.5px;
+  font-size: 13.5px;
   text-align: left;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
+  transition: background-color 150ms ease;
 }
 .tour-try:hover {
-  background: var(--bg-2);
+  background: color-mix(in srgb, var(--fg) 10%, transparent);
   color: var(--fg);
 }
 
@@ -1520,8 +1622,8 @@ html[data-motion='full'] .anim-modal-soft {
   --scrim: 0.52;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  animation: overlay-in 360ms ease-out;
-  transition: opacity 320ms ease;
+  animation: overlay-in 180ms ease-out;
+  transition: opacity 180ms ease;
 }
 .tour-ring {
   transition: opacity 220ms ease;
@@ -1641,14 +1743,8 @@ html[data-motion='full'] .anim-modal-soft {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tour-film,
-  .tour-film *,
-  .tour-wave,
-  .tour-mark-surface {
+  .tour-wave {
     animation: none !important;
-  }
-  .tour-film-busy {
-    display: none;
   }
 }
 /* Tips after the tour: a still accent ring around the part a tip is about; the page around stays as it is (no

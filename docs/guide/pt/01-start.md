@@ -686,15 +686,22 @@ Abra uma seção ou escolha **Abrir tudo**. Cada tópico termina com perguntas p
 
 O tour de boas-vindas mostra o app e configura os agentes que você quer usar. Comece com **Fazer o tour** no alto da Ajuda, em [Fazer o tour](/settings?s=general&find=Take%20the%20tour) em Configurações → App → Geral, ou digitando "tour" na caixa de busca.
 
-Os passos:
+Em toda instalação nova, abre a tela **Boas-vindas ao Hydor**, logo depois de você definir uma senha na web. Ela mostra um Ω de vidro cheio de água em movimento. Toque no Ω para pausar ou retomar a animação. A água começa parada se **Reduzir movimento** estiver ativado no dispositivo ou se a opção **Movimento** estiver em **Desativada** no Hydor.
+
+**Começar** abre **Escolha seus agentes**, com **Claude**, **ChatGPT**, **Google AI (Gemini)** e **Grok** em uma só lista. **Mais opções** mostra **Pague conforme o uso**, **Grátis, neste computador** e **Outros agentes**. As opções extras já selecionadas continuam visíveis.
+
+As páginas de configuração ocupam a tela inteira e os pontos de progresso se ajustam às suas etapas. **Pular o tour** nas primeiras telas pede confirmação e desativa as dicas. Esc fecha o tour sem mudar a configuração das dicas.
+
+O que você verá no tour:
 
 - **Sobre o que outros assistentes sabem sobre você.** Todo mundo recebe um passo sobre isso.
-  - Sem nada de outro agente neste computador, ele é **Vindo do ChatGPT ou do Claude?**: diz como pedir seus dados a eles (a exportação que eles enviam por e-mail, um .zip: no ChatGPT, Configurações → Controles de dados → Exportar dados; no Claude, Configurações → Privacidade → Exportar dados).
-    - **Traga o que eles sabem** abre [Trazer conteúdo](/guide/memory#bring-in-from-other-assistants) sobre o tour, para ler o conteúdo em notas que você escolhe.
-  - Se o Hydor encontrar neste computador a pasta de outro agente que você usou antes (Claude Code, Codex ou outro), o passo é **Vindo de outro agente?**: ele diz o que encontrou, menciona também a exportação, e o mesmo botão traz o que esse agente sabe sobre você e as habilidades que você criou.
-  - **Próxima** segue sem isso.
-- **As ferramentas da barra lateral**, um passo para cada uma. Depois delas vem um para **Apps**, com três pedidos para experimentar, e a última página tem **Veja o que o Hydor pode fazer**, que encerra o tour e abre [O que o Hydor pode fazer](/guide#what-hydor-can-do) na Ajuda.
-- **Em um app para computador**, outros passos podem vir depois:
+  - **Vindo do ChatGPT ou do Claude?** oferece a opção de importar uma exportação do ChatGPT ou do Claude. **Traga o que eles sabem** abre [Trazer conteúdo](/guide/memory#bring-in-from-other-assistants) sobre o tour para você revisar as notas e escolher o que guardar.
+  - Para solicitar o arquivo .zip por e-mail, acesse Configurações → Controles de dados → Exportar dados no ChatGPT ou Configurações → Privacidade → Exportar dados no Claude.
+  - Se o Hydor encontrar outro agente neste computador, como Claude Code ou Codex, a página se chama **Vindo de outro agente?**. Ela lista os agentes encontrados e também oferece a opção de importar a memória e as habilidades deles.
+  - Escolha **Próxima** para continuar sem importar.
+- **Conheça o aplicativo** apresenta **Projetos**, **Arquivos**, **Caixa de entrada** e **Pesquisa** em um só passo, além de **Navegador** no app para computador.
+- O passo seguinte destaca **Apps** e traz três pedidos para experimentar. A última página tem **Veja o que o Hydor pode fazer**, que encerra o tour e abre [O que o Hydor pode fazer](/guide#what-hydor-can-do) na Ajuda.
+- **No app para computador**, você também pode ver estes passos:
   - Quando o Hydor encontra outros navegadores neste computador, **Trazer seus favoritos e seu histórico?** lista cada navegador com quantos favoritos e páginas de histórico ele tem, e **Importar** ao lado de um traz o que está ativado, **Favoritos** e **Histórico** (veja [Trazer favoritos](/guide/web#bring-in-bookmarks) e [Histórico](/guide/web#history)); **Próxima** segue sem importar.
   - Em um Mac, enquanto o macOS impede o Hydor de ler o Safari, a linha dele tem **Abrir Ajustes do Sistema** no lugar de **Importar**; se o Hydor precisar ser reaberto depois que você permitir lá, o tour volta a este passo.
   - Enquanto outro navegador for o seu padrão, **Tornar o Hydor o seu navegador padrão?** tem **Tornar padrão** e **Pular** (veja [Tornar o Hydor o seu navegador padrão](/guide/web#make-hydor-your-default-browser)).
@@ -709,6 +716,7 @@ Depois do tour, dicas mostram o resto do app, uma parte de cada vez, na primeira
 
 ## Perguntar a um agente
 
+- “Como configuro o Claude e o ChatGPT no mesmo tour de boas-vindas?”
 - "Quais das minhas sessões estão esperando por mim agora, e o que cada uma precisa?"
 - “Em que etapa está meu relatório e de quem falta uma resposta para continuar?”
 - “O que cada uma das minhas sessões em execução está fazendo agora?”

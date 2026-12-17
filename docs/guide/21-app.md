@@ -454,32 +454,29 @@ Once after the app updates, a note in the corner says "Updated to Hydor …" wit
 
 ## Take the tour
 
-The welcome tour is made for people new to AI. It opens with a short film of a request being done (you ask in your own words, the agent works step by step, the result is ready), then asks what should do the work. The tour opens by itself the first time you use the app.
+**Welcome to Hydor** opens on every new install, after you choose a password on the web. It shows a glass Ω filled with moving water. Tap the Ω to pause or play. The water starts still if your device has **Reduce motion** on or Hydor's **Motion** is **Off**. You can also start the tour from Help.
 
-![The first page of the welcome tour: Welcome to Hydor, with a request being done and Let's set it up](images/app-tour.webp)
+![Welcome to Hydor, with a glass Ω filled with water](images/app-tour.webp)
 
-On the page that asks what should do the work you pick one or more of:
-
-- **Claude**, **ChatGPT**, **Grok** or **Google AI (Gemini)**: with the plan you already pay for.
-- **Pay as you go**: models from every company through OpenRouter.
-- **Free, on this computer**: models that run here.
-- **Other agents**.
+**Get started** opens **Choose your agents**, with **Claude**, **ChatGPT**, **Google AI (Gemini)** and **Grok** in one list. **More options** reveals **Pay as you go**, **Free, on this computer** and **Other agents**. Extra options that are already selected stay visible.
 
 ### Setting up what you picked
 
-The tour sets up each one you pick on pages that fill the screen, each with its picture and its words in the same place:
+The tour sets up each option you pick on pages that fill the screen:
 
 - signing in;
 - adding your OpenRouter key and picking the models for your agent, then the models that make pictures, music, voices and videos;
 - installing one of the models suggested for this computer with one click.
 
-The picture beside each page shows what you picked as streams flowing into a pool around the Ω, which fills as you pick more. Small dots at the bottom show where you are, over a sea whose waves drift gently.
+Small dots at the bottom adapt to the steps and show where you are.
 
 ### Bringing over what you already have
 
-One more page is for everyone: **Coming from ChatGPT or Claude?** It says they can bring over what those assistants know about you, from the export they email you (a .zip: in ChatGPT, Settings → Data controls → Export data; in Claude, Settings → Privacy → Export data), and opens [Bring in](/guide/memory#bring-in-from-other-assistants) over the tour to read it into notes you pick from.
+On **Coming from ChatGPT or Claude?**, choose **Bring in what they know**. This opens [Bring in](/guide/memory#bring-in-from-other-assistants) over the tour so you can review notes from your data export and choose what to keep.
 
-When another agent's folder is on this computer (Claude Code, Codex or another), the page is **Coming from another agent?**: it names what it found, mentions the export too, and the same button brings over what that agent knows and the skills you made. **Next** goes on without it.
+To request the .zip by email, go to Settings → Data controls → Export data in ChatGPT, or Settings → Privacy → Export data in Claude.
+
+If Hydor finds another agent on this computer, such as Claude Code or Codex, the page is titled **Coming from another agent?**. It lists the agents it found and also offers to import their memory and skills. **Next** continues without importing.
 
 ### Bringing in your bookmarks and history
 
@@ -503,8 +500,8 @@ While another browser is your computer's default, the page after it asks **Make 
 
 Then the tour shows you around the app part by part, with something to try on the way: a first task you can put in the message box with one click.
 
-- **The message box**: its step also says the grey words that show as you type are a guess at how you will go on, and Tab takes them.
-- **The tools**: its step says what each is for, **Files**, **Agents**, **Git**, **Experiments** and **Jobs** among them, and **Browser** in the desktop app.
+- **The message box**: type a request or pick an example. Drop in files or pictures, press Tab to accept a suggestion, and press Enter to send.
+- **Find your way around** gives you one overview of **Projects**, **Files**, **Inbox** and **Search**, plus **Browser** in the desktop app.
 - **Apps**: the step after it lights **Apps** in the sidebar and has three requests to try, such as "Plan 4 days in Lisbon in May".
   - It says what an app is: a job you do again and again, which asks a few questions and answers in a view of its own, which agents run for you in any chat and which you can make by describing it.
 - **Hear when it’s done**: turns on notifications for this device. In a desktop app, **Turn on notifications** shows a test notification, or, when your system isn't showing Hydor's notifications yet, opens its settings where you allow them (on a Mac, System Settings at Hydor's notifications) and checks again when you come back.
@@ -532,7 +529,7 @@ They also point out features that only show up in use:
 The Git and Experiments pages show a short tour the first time instead, which **Show me around** at the top right of the page starts again (see [See your repositories on the Git page](/guide/files-git#see-your-repositories-on-the-git-page) and [Open Experiments](/guide/experiments#open-experiments)).
 
 - **Got it**, or using the part it points at, puts a tip away for good, on every device.
-- **Skip tips** stops them all, on every device. **Skip the tour** on the tour's first page does too; closing the tour with ✕ leaves them on.
+- **Skip tips** stops them all, on every device. **Skip the tour** on the opening screens asks for confirmation and stops them too. Closing the tour with ✕ or Esc keeps your current tips setting.
 - Separately, the first time you pick a mode that costs several times what one agent does (**Swarm**, **Campaign**, **Deep research** or **Arena**), a dialog explains what it is for and what it costs before it is on.
   - It shows once for each mode, on every device, whether tips are on or not.
   - Ask an agent to show the tips again and it comes back too.
@@ -711,6 +708,7 @@ The rest is kept by the app and is the same on every device: themes you made, **
 
 ## Ask an agent
 
+- "What happens to my tips if I choose **Skip the tour** or close the welcome tour with Esc?"
 - "Make me a dark theme with a deep green background and an orange accent."
 - "Delete my theme called Test."
 - "Is there a newer version of Hydor? What changed in it?"

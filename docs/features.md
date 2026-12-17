@@ -3534,7 +3534,7 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ### Desktop apps
 
-![The first page of the welcome tour: Welcome to Hydor, with a request being done and Let's set it up](guide/images/app-tour.webp)
+![The first page of the welcome tour: Welcome to Hydor, with a glass Ω filled with water](guide/images/app-tour.webp)
 
 - **Desktop apps** for Mac (macOS 12+, Apple silicon or Intel), Windows (10 and 11, x64) and Linux (x64 and ARM: a .deb for Ubuntu and Debian, an AppImage for the others).
   - The app includes its own server and Node.js, plus tmux on Mac and Linux. It can start in the background at login.
@@ -3637,20 +3637,19 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ### Tour, tips and Help
 
-- **The welcome tour** is short, made for people new to AI and drawn in water (Hydor is the Greek for it), calmly.
-  - **What should do the work.** A short film of a request being done, then what should do the work: Claude, ChatGPT, Grok or Google AI (Gemini) with the plan you pay for, pay as you go through OpenRouter, free models on this computer, other agents. Each is set up on a page that fits the screen, its picture and words always in the same place.
+- **The welcome tour** opens on every new install, after you choose a password on the web. You can also start it from Help.
+  - **Welcome to Hydor** shows a glass Ω filled with moving water. Tap it to pause or play. The water starts still if your device has **Reduce motion** on or Hydor's **Motion** is **Off**.
+  - **Get started** opens **Choose your agents**, with **Claude**, **ChatGPT**, **Google AI (Gemini)** and **Grok** in one list. **More options** reveals **Pay as you go**, **Free, on this computer** and **Other agents**. Extra options that are already selected stay visible. Setup pages fill the screen and the progress dots adapt to your steps.
   - **The set-up:** sign-ins, the suggested OpenRouter models and those for pictures, music, voices and videos, or a model suggested for this computer installed with one click.
-  - **The look.** Beside each page, streams flow from what you picked into a pool around the Ω; small dots show the steps, over a sea whose waves drift gently.
-  - **Showing you around.** Then it shows you around as the app builds itself up, a ring of water lighting each part as it is explained, with first tasks to put in the message box. The message box's step mentions the grey word suggestions, the tools' step Files, Git and Experiments, and a step of its own lights Apps (what an app is, with requests to try).
-  - **Coming from another assistant.** Everyone gets one page about what other assistants know about you: "Coming from ChatGPT or Claude?" says how to ask for the export they email you and opens Bring in over the tour. When the folder of Claude Code, Codex or another agent is on this computer, it is "Coming from another agent?" and names what it found too.
+  - **Coming from ChatGPT or Claude?** opens **Bring in** so you can review notes from your data export and choose what to keep. If Hydor finds a local agent like Claude Code or Codex, **Coming from another agent?** also offers to import its memory and skills.
+  - **Showing you around.** Try a first task in the message box. **Find your way around** introduces **Projects**, **Files**, **Inbox** and **Search** in one step, plus **Browser** in the desktop app. The next step highlights **Apps** and gives you three requests to try.
   - **The end.** The last page's "See what Hydor can do" ends the tour at Help's "What Hydor can do".
   - **Other browsers.** In the desktop apps, when other browsers are on this computer, "Bring in your bookmarks and history?" lists them, each with how many bookmarks and pages of history it has, and **Import** beside one brings in what is switched on (Bookmarks, History).
     - On a Mac while macOS keeps Hydor from reading Safari, **Open System Settings** is offered instead (the tour comes back to this page if Hydor has to reopen). Next goes on without.
-  - Help shows it again.
 - **Tips** introduce the rest of the app as you come to it: the first time a part is on screen, a small card beside it says what it is for, with Learn more for the guide.
   - The parts are the inbox, a session's menu and details, the queue, a goal, the browser's panel, a spending cap, the Apps page, Make an app, an answer card, an app's card in a conversation, the panel beside the conversation, the grey word suggestions, a session's plan and work tray, a message from another session, Jobs, your own Browser, Suggestions in the inbox, rules, data files as tables, a project's Research tab, Settings → Memory….
   - One at a time and a while apart, never while you type or a menu is open; each shows once, on every device.
-  - Skip tips, or skipping the tour, stops them; Settings → General → Tips turns them on again.
+  - **Skip tips** stops them. **Skip the tour** on the opening screens asks for confirmation and stops them too. Esc closes the tour without changing your tips. **Settings → General → Tips** turns them on again.
   - The Git and Experiments pages have a short tour of their own instead, which comes the first time you open each (while tips are on, after the welcome tour). It lights each part of the page with a card in plain words (Skip, Back, Next, Done; Esc closes it); **Show me around** (a compass at the top right) starts it again.
 
 ![The Help group of Settings → General: Welcome tour with Take the tour, Tips and Starter ideas](guide/images/app-help.webp)
