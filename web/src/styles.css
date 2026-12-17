@@ -1154,6 +1154,8 @@ html[data-motion='full'] .anim-modal-soft {
   --tour-muted: var(--fg-3);
   --tour-surface: var(--panel);
   --tour-link: #1264c4;
+  --tour-ice: #31abf5;
+  --tour-deep: #0047cb;
   display: flex;
   flex-direction: column;
   padding: calc(76px + var(--safe-top)) 12px calc(44px + var(--safe-bottom));
@@ -1165,6 +1167,8 @@ html[data-motion='full'] .anim-modal-soft {
   --tour-muted: #acacb2;
   --tour-surface: #1c1d21;
   --tour-link: #71b2ff;
+  --tour-ice: #b7ebff;
+  --tour-deep: #3284ff;
   background: radial-gradient(ellipse 70% 75% at 50% 0, #12151b88, transparent 85%), #08090b;
 }
 .dark .tour-page:is([data-step='welcome'], [data-step='done']) {
@@ -1188,6 +1192,51 @@ html[data-motion='full'] .anim-modal-soft {
 }
 .tour-page[data-step='welcome'] .tour-stage {
   width: min(100%, 940px);
+}
+/* Anchor the controls to the viewport. Only the contents between them scroll. */
+.tour-setup .tour-stage {
+  height: min(100%, 700px);
+}
+.tour-setup .tour-scroll {
+  flex: 1;
+  scrollbar-gutter: stable both-edges;
+  scrollbar-width: thin;
+}
+.tour-symbol {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  filter: drop-shadow(0 3px 10px #238aff30);
+}
+.tour-setup .tour-symbol + h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  letter-spacing: -0.036em;
+}
+.tour-symbol ~ .tour-description {
+  margin-top: 11px;
+  font-size: 16px;
+  max-width: 28em;
+}
+.tour-symbol ~ .tour-extra {
+  max-width: 500px;
+  margin-top: 30px;
+}
+.tour-page[data-step='agents'] .tour-stage {
+  width: min(100%, 656px);
+}
+.tour-page[data-step='agents'] .tour-extra {
+  max-width: 608px;
+}
+.tour-page[data-step='browsers'] .tour-extra {
+  max-width: 560px;
+}
+@media (min-height: 720px) {
+  .tour-single .tour-symbol {
+    margin-top: min(14vh, 135px);
+  }
+  .tour-page:is([data-step='bring-in'], [data-step='openrouter'], [data-step='local'], [data-step='default-browser']) .tour-symbol {
+    margin-top: clamp(22px, 7vh, 76px);
+  }
 }
 .tour-nav {
   position: absolute;
@@ -1296,9 +1345,6 @@ html[data-motion='full'] .anim-modal-soft {
 .tour-page[data-step='done'] .tour-extra {
   max-width: 400px;
 }
-.tour-page[data-step='done'] .tour-try {
-  text-align: center;
-}
 .tour-foot {
   display: flex;
   flex: none;
@@ -1342,13 +1388,166 @@ html[data-motion='full'] .anim-modal-soft {
 }
 
 /* Agent selection. */
+.tour-list,
 .tour-providers {
-  width: min(100%, 410px);
-  margin: auto;
+  width: 100%;
+  margin-inline: auto;
   overflow: hidden;
   border-radius: 20px;
   background: var(--tour-surface);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 6%, transparent);
+}
+.tour-list > * + *,
+.tour-providers button + button {
+  border-top: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
+}
+.tour-row,
+.tour-error {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 62px;
+  padding: 12px 18px;
+  overflow-wrap: anywhere;
+}
+.tour-error,
+.tour-caption {
+  color: var(--tour-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.tour-error {
+  justify-content: center;
+}
+.tour-accounts .tour-row {
+  min-height: 78px;
+}
+.tour-caption {
+  margin-top: 2px;
+}
+.tour-caption summary {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+.tour-caption summary::-webkit-details-marker {
+  display: none;
+}
+.tour-caption summary svg {
+  flex: none;
+}
+.tour-caption summary:hover {
+  color: var(--tour-link);
+}
+.tour-caption details[open] > summary,
+details.tour-caption[open] > summary {
+  display: flex;
+  margin-bottom: 4px;
+}
+.tour-caption details[open] > summary svg,
+details.tour-caption[open] > summary svg {
+  transform: rotate(180deg);
+}
+.tour-page .tour-action {
+  border-radius: 100px;
+  background: color-mix(in srgb, var(--tour-link) 11%, transparent);
+  box-shadow: none;
+  color: var(--tour-link);
+  font-weight: 550;
+  height: auto;
+  min-height: 34px;
+  padding: 7px 14px;
+  white-space: normal;
+}
+.tour-page .tour-action:hover {
+  background: color-mix(in srgb, var(--tour-link) 18%, transparent);
+}
+.tour-agents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tour-agents .tour-row {
+  gap: 10px;
+  min-height: 70px;
+  padding-inline: 15px;
+}
+.tour-agents .tour-row:nth-child(2) {
+  border-top: none;
+}
+.tour-agents .tour-row:nth-child(even) {
+  border-left: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
+}
+.tour-found {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--tour-muted);
+}
+.tour-placeholder {
+  height: 64px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.tour-checking,
+.tour-wait-button,
+.tour-placeholder::before,
+.tour-placeholder::after {
+  content: '';
+  display: block;
+  height: 10px;
+  width: 50%;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  border-radius: 100px;
+}
+.tour-checking {
+  margin-block: 5px;
+  width: 68%;
+}
+.tour-wait-button {
+  height: 32px;
+  width: 70px;
+}
+.tour-placeholder::before {
+  width: 22px;
+  height: 22px;
+}
+.tour-placeholder:nth-child(odd)::after {
+  width: 38%;
+}
+.tour-key {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 7px 8px 7px 18px;
+  border-radius: 17px;
+  background: var(--tour-surface);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.tour-key:focus-within {
+  box-shadow: inset 0 0 0 2px var(--tour-link);
+}
+.tour-media-preview .tour-row {
+  min-height: 50px;
+}
+.tour-preview-model {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tour-machine {
+  margin: 0 0 12px;
+  text-align: center;
+  text-wrap: balance;
+}
+.tour-machine summary {
+  justify-content: center;
+  min-height: 30px;
 }
 .tour-providers button {
   display: flex;
@@ -1376,9 +1575,6 @@ html[data-motion='full'] .anim-modal-soft {
   background: #1579e8;
   color: white;
 }
-.tour-providers button + button {
-  border-top: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
-}
 .tour-providers button:hover {
   background: color-mix(in srgb, var(--fg) 5%, transparent);
 }
@@ -1388,7 +1584,7 @@ html[data-motion='full'] .anim-modal-soft {
 .tour-provider-info {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px 14px;
   flex: 1;
   justify-content: space-between;
 }
@@ -1416,8 +1612,14 @@ html[data-motion='full'] .anim-modal-soft {
   border-radius: 23px;
 }
 .dark .tour-hint {
-  background: linear-gradient(125deg, #292b31, #1e1f24);
-  border-color: #ffffff22;
+  background: #1c1d21;
+  border-color: #ffffff18;
+}
+.tour-notify {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  min-height: 38px;
 }
 .tour-hint .tour-close {
   position: absolute;
@@ -1483,6 +1685,39 @@ html[data-motion='full'] .anim-modal-soft {
     width: 138px;
     margin-bottom: 28px;
   }
+  .tour-symbol {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 15px;
+  }
+  .tour-symbol ~ .tour-extra {
+    margin-top: 24px;
+  }
+  .tour-preview-model {
+    display: grid;
+    gap: 0;
+  }
+  .tour-media-preview .tour-row {
+    padding-block: 6px;
+  }
+  .tour-agents {
+    display: block;
+  }
+  .tour-agents .tour-row:nth-child(even) {
+    border-left: 0;
+  }
+  .tour-agents .tour-row:nth-child(2) {
+    border-top: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
+  }
+  .tour-row,
+  .tour-agents .tour-row {
+    min-height: 56px;
+    padding: 10px 13px;
+    gap: 10px;
+  }
+  .tour-accounts .tour-row {
+    min-height: 84px;
+  }
   .tour-providers button {
     padding: 8px 13px;
     gap: 11px;
@@ -1505,12 +1740,37 @@ html[data-motion='full'] .anim-modal-soft {
     min-width: 80px;
   }
 }
+@media (max-width: 380px) {
+  .tour-setup .tour-scroll {
+    scrollbar-gutter: auto;
+    padding-inline: 8px;
+  }
+  .tour-agents .tour-row,
+  .tour-row {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+  .tour-page .tour-action {
+    padding-inline: 10px;
+  }
+  .tour-agents .tour-action svg {
+    display: none;
+  }
+}
 @media (max-height: 650px) {
   .tour-page {
     padding-block: calc(54px + var(--safe-top)) calc(16px + var(--safe-bottom));
   }
   .tour-nav {
     top: calc(8px + var(--safe-top));
+  }
+  .tour-symbol {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 10px;
+  }
+  .tour-symbol ~ .tour-extra {
+    margin-top: 16px;
   }
   .tour-page .tour-foot {
     margin-top: 10px;
@@ -1533,9 +1793,25 @@ html[data-motion='full'] .anim-modal-soft {
   }
 }
 
-html[data-motion='full'] .tour-page:not(.tour-page-out),
-html[data-motion='full'] .tour-scroll {
-  animation: overlay-in 160ms ease-out backwards;
+html[data-motion='full'] .tour-scroll,
+html[data-motion='full'] .tour-hint-content {
+  animation: tour-part-in 180ms ease-out backwards;
+}
+/* A soft edge shows that more rows follow. It clears at the end of the list. */
+@supports (animation-timeline: scroll(self)) {
+  html[data-motion='full'] .tour-setup .tour-scroll {
+    mask-image: linear-gradient(black calc(100% - 24px), transparent);
+    mask-size: 100% calc(100% + 24px);
+    animation: tour-part-in 180ms ease-out backwards, tour-edge linear both;
+    animation-timeline: auto, scroll(self);
+  }
+  @keyframes tour-edge {
+    0%, 90% { mask-position: bottom; }
+    100% { mask-position: top; }
+  }
+}
+html[data-motion='full'] :is(.tour-list, .tour-found, .tour-action, .tour-notify > *) {
+  animation: overlay-in 140ms ease-out backwards;
 }
 html[data-motion='off'] :is(.tour-page, .tour-hint, .tour-scrim, .tour-ring, .tour-invite),
 html[data-motion='off'] :is(.tour-page, .tour-hint) *,
@@ -1582,15 +1858,21 @@ html[data-motion='off'] :is(.tour-page-out, .tour-hint.tour-card-out) {
   color: var(--fg-3);
 }
 .tour-num {
-  width: 16px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
   flex: none;
-  color: var(--fg-3);
+  font-size: 13px;
+  color: var(--fg-2);
   font-variant-numeric: tabular-nums;
 }
 .tour-note {
   color: var(--water-ink);
   font-size: 12.5px;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .tour-note-best {
   color: var(--accent);
@@ -1601,19 +1883,35 @@ html[data-motion='off'] :is(.tour-page-out, .tour-hint.tour-card-out) {
   transition: width 500ms ease;
 }
 /* Words to try, put in the message box. */
-.tour-try {
-  width: 100%;
-  min-height: 35px;
-  padding: 6px 10px;
-  border-radius: 11px;
+.tour-examples {
+  overflow: hidden;
+  border-radius: 14px;
   background: color-mix(in srgb, var(--fg) 5%, transparent);
+}
+.tour-examples .tour-try {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  gap: 10px;
+  padding: 8px 12px;
   color: var(--fg-2);
-  font-size: 13.5px;
+  font-size: 14px;
   text-align: left;
   transition: background-color 150ms ease;
 }
-.tour-try:hover {
-  background: color-mix(in srgb, var(--fg) 10%, transparent);
+.tour-try + .tour-try {
+  border-top: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
+}
+.tour-try svg {
+  flex: none;
+  color: var(--fg-3);
+}
+.tour-try:hover,
+.tour-try:focus-visible {
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  outline-offset: -3px;
   color: var(--fg);
 }
 
@@ -1681,29 +1979,6 @@ html[data-motion='off'] :is(.tour-page-out, .tour-hint.tour-card-out) {
     opacity 200ms ease,
     visibility 0s 200ms;
 }
-/* Tiles come in one after another: the chips under the message box, and the tools, four to a row. */
-:root[data-tour-build~='start-bar'] [data-shell] [data-tour='start-bar'] > *,
-:root[data-tour-build~='tools'] [data-shell] [data-tour='tools'] > * {
-  animation: tour-part-in 360ms calc(160ms + (var(--tour-c, 0) + var(--tour-r, 0)) * 35ms) ease-out backwards;
-}
-:root[data-tour-build] :is([data-tour='start-bar'], [data-tour='tools']) > :nth-child(4n + 2) {
-  --tour-c: 1;
-}
-:root[data-tour-build] :is([data-tour='start-bar'], [data-tour='tools']) > :nth-child(4n + 3) {
-  --tour-c: 2;
-}
-:root[data-tour-build] :is([data-tour='start-bar'], [data-tour='tools']) > :nth-child(4n + 4) {
-  --tour-c: 3;
-}
-:root[data-tour-build] :is([data-tour='start-bar'], [data-tour='tools']) > :nth-child(n + 5) {
-  --tour-r: 1;
-}
-:root[data-tour-build] [data-tour='tools'] > :nth-child(n + 9) {
-  --tour-r: 2;
-}
-:root[data-tour-build] [data-tour='tools'] > :nth-child(n + 13) {
-  --tour-r: 3;
-}
 /* The end: the rest arrives as the dimming lifts. */
 :root[data-tour-build~='all'] [data-shell] {
   visibility: visible;
@@ -1713,7 +1988,7 @@ html[data-motion='off'] :is(.tour-page-out, .tour-hint.tour-card-out) {
   visibility: visible;
   opacity: 1;
   transition: none;
-  animation: tour-part-in 360ms 80ms ease-out backwards;
+  animation: overlay-in 180ms ease-out backwards;
 }
 /* Each step's part, once the light is on its way. These come after "all", so a part already here keeps its
    animation (and doesn't play it again) as the tour ends. */
@@ -1727,14 +2002,11 @@ html[data-motion='off'] :is(.tour-page-out, .tour-hint.tour-card-out) {
   visibility: visible;
   opacity: 1;
   transition: none;
-  animation: tour-part-in 360ms 120ms ease-out backwards;
+  animation: overlay-in 180ms ease-out backwards;
 }
 :root[data-tour-build~='start-bar'] [data-shell] [data-tour='start-bar'],
 :root[data-tour-build~='tools'] [data-shell] [data-tour='tools'] {
-  animation: overlay-in 240ms 100ms ease-out backwards;
-}
-:root[data-tour-build~='tools'] [data-shell] :is([data-tour='nav-settings'], [data-tour='nav-system'], [data-tour='nav-apps']) {
-  animation-delay: calc(160ms + (var(--tour-c, 0) + var(--tour-r, 0)) * 35ms);
+  animation: overlay-in 160ms ease-out backwards;
 }
 @keyframes tour-part-in {
   from {

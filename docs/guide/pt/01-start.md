@@ -684,7 +684,7 @@ Abra uma seção ou escolha **Abrir tudo**. Cada tópico termina com perguntas p
 
 ### O tour de boas-vindas
 
-O tour de boas-vindas mostra o app e configura os agentes que você quer usar. Comece com **Fazer o tour** no alto da Ajuda, em [Fazer o tour](/settings?s=general&find=Take%20the%20tour) em Configurações → App → Geral, ou digitando "tour" na caixa de busca.
+O tour de boas-vindas mostra o app e configura os agentes que você quer usar. Comece com **Fazer o tour** no alto da Ajuda, em [Fazer o tour](/settings?s=general&find=Take%20the%20tour) em Configurações → App → Geral, ou digitando "tour" na caixa de busca. Os dados de contas, modelos e agentes carregam em segundo plano; se falharem, **Tentar novamente** os carrega no mesmo lugar e mantém suas escolhas de agentes.
 
 Em toda instalação nova, abre a tela **Boas-vindas ao Hydor**, logo depois de você definir uma senha na web. Ela mostra um Ω de vidro cheio de água em movimento. Toque no Ω para pausar ou retomar a animação. A água começa parada se **Reduzir movimento** estiver ativado no dispositivo ou se a opção **Movimento** estiver em **Desativada** no Hydor.
 
@@ -716,6 +716,7 @@ Depois do tour, dicas mostram o resto do app, uma parte de cada vez, na primeira
 
 ## Perguntar a um agente
 
+- “O que faço se os dados dos agentes não carregarem no tour de boas-vindas?”
 - “Como configuro o Claude e o ChatGPT no mesmo tour de boas-vindas?”
 - "Quais das minhas sessões estão esperando por mim agora, e o que cada uma precisa?"
 - “Em que etapa está meu relatório e de quem falta uma resposta para continuar?”

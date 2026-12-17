@@ -454,7 +454,7 @@ Einmal nach dem Update der App sagt ein Hinweis in der Ecke „Auf Hydor … akt
 
 ## Rundgang starten
 
-Bei jeder neuen Installation öffnet sich **Willkommen bei Hydor**, im Web direkt nach dem Festlegen des Passworts. Ein gläsernes Ω ist mit Wasser gefüllt, das sich bewegt. Tippe auf das Ω, um die Bewegung anzuhalten oder fortzusetzen. Wenn **Bewegung reduzieren** auf deinem Gerät aktiv ist oder **Bewegung** in Hydor auf **Aus** steht, ist das Wasser anfangs still. Du kannst die Tour auch über die Hilfe starten.
+Bei jeder neuen Installation öffnet sich **Willkommen bei Hydor**, im Web direkt nach dem Festlegen des Passworts. Ein gläsernes Ω ist mit Wasser gefüllt, das sich bewegt. Tippe auf das Ω, um die Bewegung anzuhalten oder fortzusetzen. Wenn **Bewegung reduzieren** auf deinem Gerät aktiv ist oder **Bewegung** in Hydor auf **Aus** steht, ist das Wasser anfangs still. Du kannst die Tour auch über die Hilfe starten. Konto-, Modell- und andere Agentendaten laden im Hintergrund; bei einem Fehler versucht **Erneut versuchen** es erneut und behält deine Agentenauswahl.
 
 ![Willkommen bei Hydor mit einem wassergefüllten Ω aus Glas](images/app-tour.webp)
 
@@ -708,6 +708,7 @@ Der Rest wird von der App gespeichert und ist auf jedem Gerät gleich: von dir e
 
 ## Einen Agenten fragen
 
+- “Was kann ich tun, wenn Agentendaten in der Willkommenstour nicht laden?”
 - „Was passiert mit meinen Tipps, wenn ich **Tour überspringen** wähle oder die Willkommenstour mit Esc schließe?“
 - „Erstelle mir ein dunkles Design mit tiefgrünem Hintergrund und orangefarbenem Akzent.“
 - „Lösche mein Design namens Test.“

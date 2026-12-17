@@ -454,7 +454,7 @@ Une fois après la mise à jour de l’app, une note dans le coin affiche « Mis
 
 ## Faire la visite
 
-À chaque nouvelle installation, **Bienvenue dans Hydor** s’ouvre, juste après le choix du mot de passe sur le web. Un Ω en verre contient de l’eau en mouvement. Touchez le Ω pour mettre l’animation en pause ou la reprendre. L’eau est immobile au départ si **Réduire les animations** est activé sur votre appareil ou si le réglage **Animations** est sur **Désactivé** dans Hydor. Vous pouvez aussi lancer la visite depuis l’Aide.
+À chaque nouvelle installation, **Bienvenue dans Hydor** s’ouvre, juste après le choix du mot de passe sur le web. Un Ω en verre contient de l’eau en mouvement. Touchez le Ω pour mettre l’animation en pause ou la reprendre. L’eau est immobile au départ si **Réduire les animations** est activé sur votre appareil ou si le réglage **Animations** est sur **Désactivé** dans Hydor. Vous pouvez aussi lancer la visite depuis l’Aide. Les comptes, modèles et autres détails des agents se chargent en arrière-plan ; en cas d’échec, **Réessayer** relance le chargement sur place et conserve vos choix d’agents.
 
 ![Bienvenue dans Hydor, avec un Ω en verre rempli d’eau](images/app-tour.webp)
 
@@ -708,6 +708,7 @@ Le reste est conservé par l’app et est identique sur tous les appareils : les
 
 ## Demander à un agent
 
+- “Que faire si les détails des agents ne se chargent pas pendant la visite de bienvenue ?”
 - « Qu’arrive-t-il à mes astuces si je choisis **Passer la visite** ou si je ferme la visite de bienvenue avec Échap ? »
 - « Crée-moi un thème sombre avec un fond vert profond et un accent orange. »
 - « Supprime mon thème nommé Test. »

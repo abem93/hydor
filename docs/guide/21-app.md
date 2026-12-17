@@ -454,7 +454,7 @@ Once after the app updates, a note in the corner says "Updated to Hydor …" wit
 
 ## Take the tour
 
-**Welcome to Hydor** opens on every new install, after you choose a password on the web. It shows a glass Ω filled with moving water. Tap the Ω to pause or play. The water starts still if your device has **Reduce motion** on or Hydor's **Motion** is **Off**. You can also start the tour from Help.
+**Welcome to Hydor** opens on every new install, after you choose a password on the web. It shows a glass Ω filled with moving water. Tap the Ω to pause or play. The water starts still if your device has **Reduce motion** on or Hydor's **Motion** is **Off**. You can also start the tour from Help. Account, model and other agent details load in the background. If loading fails, choose **Retry** to keep your selections and try again.
 
 ![Welcome to Hydor, with a glass Ω filled with water](images/app-tour.webp)
 
@@ -708,6 +708,7 @@ The rest is kept by the app and is the same on every device: themes you made, **
 
 ## Ask an agent
 
+- “What if agent details fail to load during the welcome tour?”
 - "What happens to my tips if I choose **Skip the tour** or close the welcome tour with Esc?"
 - "Make me a dark theme with a deep green background and an orange accent."
 - "Delete my theme called Test."

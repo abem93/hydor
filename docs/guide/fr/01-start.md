@@ -684,7 +684,7 @@ Ouvrez une section ou choisissez **Tout ouvrir**. Chaque sujet se termine par de
 
 ### La visite de bienvenue
 
-La visite de bienvenue vous fait découvrir l’app et configure les agents que vous voulez utiliser. Lancez-la avec **Faire la visite** en haut de l’Aide, depuis [Faire la visite](/settings?s=general&find=Take%20the%20tour) dans Paramètres → App → Général, ou en saisissant « visite » dans la zone de recherche.
+La visite de bienvenue vous fait découvrir l’app et configure les agents que vous voulez utiliser. Lancez-la avec **Faire la visite** en haut de l’Aide, depuis [Faire la visite](/settings?s=general&find=Take%20the%20tour) dans Paramètres → App → Général, ou en saisissant « visite » dans la zone de recherche. Les comptes, modèles et autres détails des agents se chargent en arrière-plan ; en cas d’échec, **Réessayer** relance le chargement sur place et conserve vos choix d’agents.
 
 À chaque nouvelle installation, **Bienvenue dans Hydor** s’ouvre, juste après le choix du mot de passe sur le web. Un Ω en verre contient de l’eau en mouvement. Touchez le Ω pour mettre l’animation en pause ou la reprendre. L’eau est immobile au départ si **Réduire les animations** est activé sur votre appareil ou si le réglage **Animations** est sur **Désactivé** dans Hydor.
 
@@ -716,6 +716,7 @@ Après la visite, des astuces signalent le reste de l’app, une partie à la fo
 
 ## Demander à un agent
 
+- “Que faire si les détails des agents ne se chargent pas pendant la visite de bienvenue ?”
 - « Comment configurer à la fois Claude et ChatGPT pendant la visite de bienvenue ? »
 - « Lesquelles de mes sessions attendent quelque chose de moi en ce moment, et que faut-il à chacune ? »
 - « Où en est mon rapport et de qui attend-on une réponse pour continuer ? »

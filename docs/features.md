@@ -3637,7 +3637,7 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ### Tour, tips and Help
 
-- **The welcome tour** opens on every new install, after you choose a password on the web. You can also start it from Help.
+- **The welcome tour** opens on every new install, after you choose a password on the web. You can also start it from Help. Account, model and other agent details load in the background. If loading fails, choose **Retry** to keep your selections and try again.
   - **Welcome to Hydor** shows a glass Ω filled with moving water. Tap it to pause or play. The water starts still if your device has **Reduce motion** on or Hydor's **Motion** is **Off**.
   - **Get started** opens **Choose your agents**, with **Claude**, **ChatGPT**, **Google AI (Gemini)** and **Grok** in one list. **More options** reveals **Pay as you go**, **Free, on this computer** and **Other agents**. Extra options that are already selected stay visible. Setup pages fill the screen and the progress dots adapt to your steps.
   - **The set-up:** sign-ins, the suggested OpenRouter models and those for pictures, music, voices and videos, or a model suggested for this computer installed with one click.

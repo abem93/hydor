@@ -270,7 +270,7 @@ git clone https://github.com/algoprog/hydor && cd hydor
 ./install.sh
 ```
 
-Open the setup link and choose a password to start the welcome tour. Tap the glass Ω to pause or play the water.
+Open the setup link and choose a password to start the welcome tour. Tap the glass Ω to pause or play the water. If agent details fail to load, **Retry** keeps your choices.
 Choose **Get started** to pick your agents and set up their plans or models.
 The desktop apps open straight to the tour. You can choose a password later to open Hydor from a browser or phone.
 To reach it from your phone, Settings → App → Use on your phone serves it privately to your own devices with Tailscale

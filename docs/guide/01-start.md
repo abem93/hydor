@@ -684,7 +684,7 @@ Open a section to read it, or choose **Open all**. Each topic ends with question
 
 ### The welcome tour
 
-The welcome tour shows you around and sets up the agents you want to use. Start it with **Take the tour** at the top of Help, from [Take the tour](/settings?s=general&find=Take%20the%20tour) in Settings → App → General, or by typing "tour" in the search box.
+The welcome tour shows you around and sets up the agents you want to use. Start it with **Take the tour** at the top of Help, from [Take the tour](/settings?s=general&find=Take%20the%20tour) in Settings → App → General, or by typing "tour" in the search box. Account, model and other agent details load in the background. If loading fails, choose **Retry** to keep your selections and try again.
 
 **Welcome to Hydor** opens on every new install, after you choose a password on the web. It shows a glass Ω filled with moving water. Tap the Ω to pause or play. The water starts still if your device has **Reduce motion** on or Hydor's **Motion** is **Off**.
 
@@ -716,6 +716,7 @@ After the tour, tips point out the rest of the app, one part at a time, the firs
 
 ## Ask an agent
 
+- “What if agent details fail to load during the welcome tour?”
 - "How do I set up both Claude and ChatGPT in the welcome tour?"
 - "Which of my sessions are waiting on me right now, and what does each one need?"
 - "How far along is my report, and whose reply do we need to finish it?"

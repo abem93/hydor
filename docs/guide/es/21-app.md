@@ -454,7 +454,7 @@ Una vez después de que la app se actualiza, una nota en la esquina dice «Actua
 
 ## Hacer el recorrido
 
-Cada instalación nueva abre la pantalla **Te damos la bienvenida a Hydor**, en la web justo después de elegir una contraseña. Verás una Ω de cristal llena de agua en movimiento. Toca la Ω para pausar o reanudar el movimiento. El agua empieza quieta si tienes activado **Reducir movimiento** en tu dispositivo o si **Movimiento** está en **Desactivado** en Hydor. También puedes iniciar el recorrido desde Ayuda.
+Cada instalación nueva abre la pantalla **Te damos la bienvenida a Hydor**, en la web justo después de elegir una contraseña. Verás una Ω de cristal llena de agua en movimiento. Toca la Ω para pausar o reanudar el movimiento. El agua empieza quieta si tienes activado **Reducir movimiento** en tu dispositivo o si **Movimiento** está en **Desactivado** en Hydor. También puedes iniciar el recorrido desde Ayuda. Los datos de cuentas, modelos y agentes se cargan en segundo plano; si fallan, **Reintentar** los carga de nuevo sin perder tu selección de agentes.
 
 ![Te damos la bienvenida a Hydor, con una Ω de cristal llena de agua](images/app-tour.webp)
 
@@ -708,6 +708,7 @@ El resto lo guarda la app y es igual en todos los dispositivos: los temas que cr
 
 ## Pregunta a un agente
 
+- “¿Qué hago si los datos de agentes no se cargan durante el recorrido de bienvenida?”
 - «¿Qué pasa con mis consejos si elijo **Omitir el recorrido** o cierro el recorrido de bienvenida con Esc?»
 - «Hazme un tema oscuro con un fondo verde intenso y un acento naranja».
 - «Elimina mi tema llamado Prueba».

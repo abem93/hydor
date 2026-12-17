@@ -454,7 +454,7 @@ Uma vez depois que o app atualiza, uma nota no canto diz “Atualizado para o Hy
 
 ## Fazer o tour
 
-Em toda instalação nova, abre a tela **Boas-vindas ao Hydor**, logo depois de você definir uma senha na web. Ela mostra um Ω de vidro cheio de água em movimento. Toque no Ω para pausar ou retomar a animação. A água começa parada se **Reduzir movimento** estiver ativado no dispositivo ou se a opção **Movimento** estiver em **Desativada** no Hydor. Você também pode iniciar o tour pela Ajuda.
+Em toda instalação nova, abre a tela **Boas-vindas ao Hydor**, logo depois de você definir uma senha na web. Ela mostra um Ω de vidro cheio de água em movimento. Toque no Ω para pausar ou retomar a animação. A água começa parada se **Reduzir movimento** estiver ativado no dispositivo ou se a opção **Movimento** estiver em **Desativada** no Hydor. Você também pode iniciar o tour pela Ajuda. Os dados de contas, modelos e agentes carregam em segundo plano; se falharem, **Tentar novamente** os carrega no mesmo lugar e mantém suas escolhas de agentes.
 
 ![Boas-vindas ao Hydor, com um Ω de vidro cheio de água](images/app-tour.webp)
 
@@ -708,6 +708,7 @@ O resto é guardado pelo app e é igual em todos os dispositivos: os temas que v
 
 ## Peça a um agente
 
+- “O que faço se os dados dos agentes não carregarem no tour de boas-vindas?”
 - “O que acontece com as minhas dicas se eu escolher **Pular o tour** ou fechar o tour de boas-vindas com Esc?”
 - “Crie para mim um tema escuro com fundo verde-escuro e um destaque laranja.”
 - “Exclua o meu tema chamado Teste.”

@@ -684,7 +684,7 @@ Abre una sección o elige **Abrir todo**. Cada tema termina con preguntas para u
 
 ### El recorrido de bienvenida
 
-El recorrido de bienvenida te muestra la app y configura los agentes que quieres usar. Empiézalo con **Hacer el recorrido** en la parte superior de Ayuda, desde [Hacer el recorrido](/settings?s=general&find=Take%20the%20tour) en Configuración → App → General, o escribiendo “recorrido” en el cuadro de búsqueda.
+El recorrido de bienvenida te muestra la app y configura los agentes que quieres usar. Empiézalo con **Hacer el recorrido** en la parte superior de Ayuda, desde [Hacer el recorrido](/settings?s=general&find=Take%20the%20tour) en Configuración → App → General, o escribiendo “recorrido” en el cuadro de búsqueda. Los datos de cuentas, modelos y agentes se cargan en segundo plano; si fallan, **Reintentar** los carga de nuevo sin perder tu selección de agentes.
 
 Cada instalación nueva abre la pantalla **Te damos la bienvenida a Hydor**, en la web justo después de elegir una contraseña. Verás una Ω de cristal llena de agua en movimiento. Toca la Ω para pausar o reanudar el movimiento. El agua empieza quieta si tienes activado **Reducir movimiento** en tu dispositivo o si **Movimiento** está en **Desactivado** en Hydor.
 
@@ -716,6 +716,7 @@ Después del recorrido, unos consejos señalan el resto de la app, una parte cad
 
 ## Preguntar a un agente
 
+- “¿Qué hago si los datos de agentes no se cargan durante el recorrido de bienvenida?”
 - «¿Cómo configuro Claude y ChatGPT en el mismo recorrido de bienvenida?»
 - “¿Cuáles de mis sesiones están esperando algo de mí ahora mismo y qué necesita cada una?”
 - “¿En qué paso va mi informe y de quién falta una respuesta para continuar?”

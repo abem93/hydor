@@ -684,7 +684,7 @@ Bei leerem Suchfeld öffnet **Agenten fragen** oben in der Hilfe das Panel. Auch
 
 ### Die Willkommenstour
 
-Die Willkommenstour zeigt dir die App und richtet die Agenten ein, die du verwenden möchtest. Starte sie mit **Take a tour** oben in der Hilfe, über [Take a tour](/settings?s=general&find=Take%20the%20tour) in Einstellungen → App → Allgemein oder indem du „Tour“ in das Suchfeld tippst.
+Die Willkommenstour zeigt dir die App und richtet die Agenten ein, die du verwenden möchtest. Starte sie mit **Take a tour** oben in der Hilfe, über [Take a tour](/settings?s=general&find=Take%20the%20tour) in Einstellungen → App → Allgemein oder indem du „Tour“ in das Suchfeld tippst. Konto-, Modell- und andere Agentendaten laden im Hintergrund; bei einem Fehler versucht **Erneut versuchen** es erneut und behält deine Agentenauswahl.
 
 Bei jeder neuen Installation öffnet sich **Willkommen bei Hydor**, im Web direkt nach dem Festlegen des Passworts. Ein gläsernes Ω ist mit Wasser gefüllt, das sich bewegt. Tippe auf das Ω, um die Bewegung anzuhalten oder fortzusetzen. Wenn **Bewegung reduzieren** auf deinem Gerät aktiv ist oder **Bewegung** in Hydor auf **Aus** steht, ist das Wasser anfangs still.
 
@@ -716,6 +716,7 @@ Nach der Tour weisen Tipps auf den Rest der App hin, jeweils einen Teil nach dem
 
 ## Agenten fragen
 
+- “Was kann ich tun, wenn Agentendaten in der Willkommenstour nicht laden?”
 - „Wie richte ich in der Willkommenstour sowohl Claude als auch ChatGPT ein?“
 - „Welche meiner Sitzungen warten gerade auf mich, und was braucht jede davon?“
 - „Wie weit ist mein Bericht und auf wessen Antwort wartet die Sitzung?“
