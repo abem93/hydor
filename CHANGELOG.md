@@ -3,6 +3,14 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.158.0 · 17 December 2026
+
+Set up your agents in a full-screen welcome tour and see session titles and status more clearly.
+
+- Choose **Get started** to go straight to **Choose your agents**. The tour adapts to your choices. Tap the glass Ω to pause or resume the water animation.
+- The tour keeps navigation in place as account and model details load. If those details fail to load, choose **Retry** without losing your selections.
+- On wider screens, the session title and status share the top row. The model, folder, Git branch and account appear underneath.
+
 ## 0.157.0 · 17 December 2026
 
 Manage agents and files side by side, follow work across projects and build playable games in Hydor.
