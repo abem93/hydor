@@ -163,10 +163,10 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
 
   return (
     <header className="@container shrink-0 border-b border-line pt-[var(--safe-top)]">
-      <div className="flex min-h-14 items-center gap-2 px-3 py-2 sm:px-5 @min-[761px]:min-h-[46px] @min-[761px]:py-1 md:pr-3 @max-[760px]:flex-wrap @max-[760px]:gap-y-1 @max-[760px]:py-1.5">
+      <div className="flex min-h-14 items-center gap-2 px-3 py-2 sm:px-5 md:pr-3 @max-[761px]:flex-wrap @max-[761px]:gap-y-1 @max-[761px]:py-1.5">
         <NavButton />
-        <div className="min-w-0 flex-1 @max-[760px]:contents @min-[761px]:flex @min-[761px]:items-center @min-[761px]:gap-3">
-          <div className="flex min-w-0 items-center gap-2 @max-[760px]:flex-1 @min-[761px]:max-w-[44%]">
+        <div className="min-w-0 flex-1 @max-[761px]:contents @min-[761px]:flex @min-[761px]:flex-col @min-[761px]:gap-1">
+          <div className="flex min-w-0 items-center gap-2 @max-[761px]:flex-1">
             {renaming ? (
               <input
                 autoFocus
@@ -185,26 +185,28 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
               </button>
             )}
             <ConfidentialLock s={s} />
+            <span className="hidden @min-[761px]:contents"><StatusPill s={s} end={end} /></span>
           </div>
-          <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto text-[12.5px] @min-[761px]:flex-1 text-fg-3 [scrollbar-width:none] @max-[760px]:order-last @max-[760px]:mt-0 @max-[760px]:w-full">
+          <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto text-[12.5px] @min-[761px]:gap-4 text-fg-3 [scrollbar-width:none] @max-[761px]:order-last @max-[761px]:w-full">
+            <span className="contents @min-[761px]:hidden"><StatusPill s={s} end={end} /></span>
             <span translate="no" className="flex max-w-[36%] shrink-0 items-center gap-1.5 font-medium text-fg-2">
               <AgentIcon agent={s.agent} name={s.acpName} size={14} />
               <span className="truncate">{agentName(s.agent, s.acpName)}</span>
+              {!mobile && model && <span className="truncate font-normal text-fg-3" title={modelLabel(cat, model)}>{modelLabel(cat, model)}</span>}
             </span>
-            {!mobile && model && <span translate="no" className="max-w-[25%] shrink-0 truncate" title={modelLabel(cat, model)}>· {modelLabel(cat, model)}</span>}
-            <StatusPill s={s} end={end} />
             {!quiet && s.cwd && (
-              <button className="min-w-0 truncate hover:text-fg" onClick={() => (useUI.getState().set({ explorerRoot: s.cwd! }), go('/files'))} title={s.cwd}>
-                {tildify(s.cwd, home)}
+              <button translate="no" className="flex min-w-0 items-center gap-1.5 hover:text-fg hover:underline @max-[761px]:shrink-0" onClick={() => (useUI.getState().set({ explorerRoot: s.cwd! }), go('/files'))} title={s.cwd}>
+                <FolderOpen size={13} className="hidden shrink-0 @min-[761px]:block" />
+                <span className="truncate">{tildify(s.cwd, home)}</span>
               </button>
             )}
             {!quiet && !mobile && s.gitBranch && s.gitBranch !== 'HEAD' && (
               <span className="flex max-w-[24%] shrink-0 items-center gap-1">
-                · <GitBranch size={12} className="shrink-0" /> <span translate="no" className="truncate" title={s.gitBranch}>{s.gitBranch}</span>
+                <GitBranch size={13} className="shrink-0" /> <span translate="no" className="truncate" title={s.gitBranch}>{s.gitBranch}</span>
               </span>
             )}
             {s.pr && <PrBadge pr={s.pr} onClick={() => setPrOpen(true)} />}
-            {accountName && <span className="flex min-w-0 items-center gap-1 whitespace-nowrap">· <UserRound size={12} className="shrink-0" /> <span translate="no" className="truncate">{accountName}</span></span>}
+            {accountName && <span className="flex min-w-0 items-center gap-1 whitespace-nowrap @max-[761px]:shrink-0"><UserRound size={13} className="shrink-0" /> <span translate="no" className="truncate" title={accountName}>{accountName}</span></span>}
             {s.apiCredit && (
               <span className="shrink-0" title="Billed to the account's Anthropic API key: every Claude account is at its usage limit">
                 <Badge tone="warn">API credit</Badge>
