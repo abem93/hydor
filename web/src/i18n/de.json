@@ -20861,7 +20861,7 @@
   "Two, one above the other": "Zwei übereinander",
   "Type ‘/’ for commands": "/ für Befehle eingeben",
   "Type “{0}”": "„{0}“ eingeben",
-  "type {0} in [{1}]": "{0} in [{1}] eingeben",
+  "type in [{0}]": "in [{0}] eingeben",
   "Type a cell (C12) or a range (B2:D9) and press Enter to go there": "Gib eine Zelle (C12) oder einen Bereich (B2:D9) ein und drücke Enter, um dorthin zu springen.",
   "Type a cell such as C12, a range such as B2:D9, or a named range.": "Gib eine Zelle wie C12, einen Bereich wie B2:D9 oder einen benannten Bereich ein.",
   "Type a link to see its code": "Gib einen Link ein, um den Code zu sehen",

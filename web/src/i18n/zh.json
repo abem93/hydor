@@ -8530,7 +8530,7 @@
   "Two themes share an id": "两个主题的 id 相同",
   "Type": "输入",
   "memory::Type": "类型",
-  "type {0} in [{1}]": "在 [{1}] 中输入 {0}",
+  "type in [{0}]": "在 [{0}] 中输入",
   "Type a cell (C12) or a range (B2:D9) and press Enter to go there": "输入单元格（C12）或区域（B2:D9），按 Enter 跳转过去",
   "Type a cell such as C12, or a range such as B2:D9.": "请输入单元格（如 C12）或区域（如 B2:D9）。",
   "Type a word to find files by their names and by the text inside them, everywhere in": "输入一个词，按名称和文件里的文字查找文件，范围是整个",

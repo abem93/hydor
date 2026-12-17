@@ -67,6 +67,12 @@ const site = http.createServer((req, res) => {
           <button type="submit">Create account</button></form>
           <p><a href="/links">More links</a></p>`,
       );
+    case '/input-nav':
+      return html(
+        'Input navigation',
+        `<label>First <input oninput="location.href='/done'"></label>
+         <label>Second <input></label>`,
+      );
     case '/done':
       return html('Welcome', `<h1>Welcome ${u.searchParams.get('name') ?? ''}</h1><p id=r>email=${u.searchParams.get('email')} country=${u.searchParams.get('country')} news=${u.searchParams.get('news') ?? 'off'} pwlen=${(u.searchParams.get('pw') ?? '').length}</p>`);
     case '/links':
@@ -206,6 +212,61 @@ async function main() {
     assert.match(r.text, /email=ada@example\.com country=Japan news=on pwlen=7/);
     assert.match(r.text, /pw=hidden/);
   });
+
+  await check('ordinary typing continues to the next field in the batch', async () => {
+    const form = await open(ctx, `${base}/form`, false, false);
+    const result = await act(ctx, [
+      { action: 'type', id: idOf(form.text, /textbox "Name"/), text: 'Ada' },
+      { action: 'type', id: idOf(form.text, /textbox "Email"/), text: 'ada@example.com' },
+    ], false);
+    assert.match(result.text, /ran 2 of 2 steps/);
+    assert.match(result.text, /textbox "Name" \(value "Ada"\)/);
+    assert.match(result.text, /textbox "Email" \(type=email, value "ada@example\.com"(?:, focused)?\)/);
+  });
+
+  await check('navigation triggered by typing stops the next step', async () => {
+    const form = await open(ctx, `${base}/input-nav`, false, false);
+    const result = await act(ctx, [
+      { action: 'type', id: idOf(form.text, /textbox "First"/), text: 'x' },
+      { action: 'type', id: idOf(form.text, /textbox "Second"/), text: 'must not run' },
+    ], false);
+    assert.match(result.text, /ran 1 of 2 steps/);
+    assert.match(result.text, /The page changed .*\/done\)\. Step 2 did not run\./);
+    assert.match(result.text, /Page: “Welcome”/);
+    assert.doesNotMatch(result.text, /^2\. /m);
+  });
+
+  for (const handBack of [false, true]) {
+    await check(handBack ? 'handing the browser back cannot resume a stale batch' : 'taking over between actions stops the remaining batch', async () => {
+      const r = await open(ctx, `${base}/form`, false, false);
+      const b = browserOf(KEY)!;
+      const tab = b.active!;
+      const lightReady = tab.lightReady;
+      // Hand control over after the first field, before the batch can start the second.
+      tab.lightReady = async () => {
+        await lightReady.call(tab);
+        await b.takeOver(true);
+        if (handBack) await b.takeOver(false);
+      };
+      try {
+        const result = await act(ctx, [
+          { action: 'type', id: idOf(r.text, /textbox "Name"/), text: 'Ada' },
+          { action: 'type', id: idOf(r.text, /textbox "Email"/), text: 'must-not-run@example.com' },
+        ], false);
+        assert.equal(b.driver, handBack ? 'agent' : 'user');
+        assert.match(result.text, /ran 1 of 2 steps/);
+        assert.match(result.text, handBack ? /handed the browser back/ : /The browser is waiting for the user/);
+        assert.match(result.text, /Step 2 did not run/);
+        assert.doesNotMatch(result.text, /^2\. /m);
+      } finally {
+        tab.lightReady = lightReady;
+        if (!handBack) await b.takeOver(false);
+      }
+      const state = await read(ctx, 'state', {});
+      assert.match(state.text, /textbox "Name" \(value "Ada"(?:, focused)?\)/);
+      assert.match(state.text, /textbox "Email" \(type=email, empty\)/);
+    });
+  }
 
   await check('the outline never shows a password field’s value', async () => {
     await open(ctx, `${base}/form`, false, false);
@@ -645,19 +706,17 @@ async function main() {
     assert.ok(events.some((e) => e.type === 'state'));
   });
 
-  await check('the agent’s pointer shows where it acts: a glide first while someone watches (the click waits for it), then what it did', async () => {
+  await check('the agent’s pointer shows where it acts: a glide while someone watches, then what it did', async () => {
     const b = browserOf(KEY)!;
     let r = await open(ctx, `${base}/form`, false, false);
     events.length = 0;
     await b.watch(800, 500);
     const box = idOf(r.text, /checkbox "Send me news"/);
-    const t0 = Date.now();
     r = await act(ctx, [{ action: 'click', id: box }, { action: 'type', id: idOf(r.text, /textbox "Email"/), text: 'seen@example.com' }, { action: 'keys', keys: 'Tab' }], false);
-    const took = Date.now() - t0;
     const shown = events.filter((e) => e.type === 'pointer').map((e) => (e as unknown as { pointer: AgentPointer }).pointer);
     assert.deepEqual(shown.map((p) => p.act), ['click', 'type', 'key']);
     assert.equal(shown[0].glide, GLIDE_MS, 'it glides to the checkbox first');
-    assert.ok(took >= 2 * GLIDE_MS, `the actions waited for their glides (${took} ms)`);
+    assert.equal(shown[1].glide, GLIDE_MS, 'it glides to the field');
     assert.ok(shown[1].box && shown[1].box.w > 0.05 && shown[1].box.h > 0.01, 'the field typed into is outlined');
     assert.equal(shown[2].keys, 'Tab');
     assert.equal(shown[2].glide, undefined, 'a key is pressed where it rests');
@@ -673,15 +732,13 @@ async function main() {
     const marks = readMarks(stepFile(KEY, n, 'json'));
     assert.deepEqual(marks.map((m) => m.act), ['click', 'type']);
     assert.deepEqual([marks[0].x, marks[0].y], [shown[0].x, shown[0].y]);
-    assert.ok(marks[1].box, 'with the field');
-    // Nobody watching: nothing glides, nothing waits.
+    assert.deepEqual([marks[1].x, marks[1].y, marks[1].box], [shown[1].x, shown[1].y, shown[1].box], 'the picture marks the same field');
+    // Nobody watching: the pointer event has no glide.
     b.watchUntil = 0;
     events.length = 0;
-    const t1 = Date.now();
     await act(ctx, [{ action: 'click', id: box }], false);
     const quiet = events.find((e) => e.type === 'pointer') as unknown as { pointer: AgentPointer } | undefined;
     assert.ok(quiet && quiet.pointer.act === 'click' && quiet.pointer.glide === undefined, 'shown, without a glide');
-    assert.ok(Date.now() - t1 < 2500);
   });
 
   await check('a click made while driving lands where it was made, the page’s scrollbar or not', async () => {

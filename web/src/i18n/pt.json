@@ -22850,7 +22850,7 @@
   "turns: a list of { text, voice?, instructions? }.": "turns: uma lista de { text, voice?, instructions? }.",
   "turns: at most 40 in one go.": "turns: no máximo 40 de uma vez.",
   "turns[{0}]: its words go in text.": "turns[{0}]: as palavras vão em text.",
-  "type {0} in [{1}]": "digitar {0} em [{1}]",
+  "type in [{0}]": "digitar em [{0}]",
   "typesets to {0} page{1}": "compila em {0} página(s)",
   "ui": "ui",
   "ui {0}": "ui {0}",

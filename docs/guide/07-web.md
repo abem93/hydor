@@ -193,6 +193,8 @@ Some sites need clicking, forms, logins or scripts, which a plain read can't get
   - Its pages draw fast in the app's window, you click into one to use it, and it keeps working with the window closed.
 - **Anywhere else** (the app in Docker or on a server, and a phone or any web page looking at it) it is a real Chromium that the app starts on the computer where it runs, which you see as a live picture.
 
+An agent can fill several fields in one step and read the updated page once at the end. On sites where you’re signed in, each action still has the same checks.
+
 With the browser on, every agent can:
 
 - open a page, in the tab it is on or a new one, with the page's scripts running;
@@ -242,14 +244,14 @@ In the desktop app, the live view is the page itself, drawn by the app and kept 
 
 The browser runs out of sight, so the live view draws the agent's pointer for you: a large arrow in the app's colour, with a soft halo and an **Agent** tag beside it.
 
-- Before the agent clicks, types or scrolls, its pointer glides from where it was to that place, in about a third of a second, so your eye can follow it. While you watch, the agent waits for it; when nobody watches the browser, it doesn't wait.
+- The pointer glides to each target as the agent clicks, types or scrolls. The agent can carry on while the pointer moves.
 - Where it clicks, a ring spreads (two for a double click).
 - The field it types into, or the list it chooses from, gets an outline for a moment.
 - A scroll shows its way with arrows beside the pointer, and the keys it presses (Enter, Tab, Ctrl+A) show beside the tag.
 - The pointer stays where the agent last acted. On the small picture of the folded panel, it shows as a small arrow.
 - While you drive, the agent's pointer goes from the live view: yours is the only one. It comes back when you hand the browser back.
 
-Each step the agent takes in the browser also shows in the conversation, among its other steps, as a line (“Opened github.com”, “Clicked [12] button "Sign in"”, “Asked you: Log in to GitHub”) with a small picture of the page after it. Click the line to see the picture larger and the agent's full answer.
+Each step the agent takes in the browser also shows in the conversation, among its other steps, as a line (“Opened github.com”, “Clicked [12] button "Sign in"”, “Asked you: Log in to GitHub”) with a small picture of the page after it. Click the line, or use the keyboard, to expand the picture and the agent's full answer. A step with several actions shows their count.
 
 - On the larger picture, a ring marks where the step clicked and a dashed outline the field it typed into, numbered when the step did several things.
 - The app keeps the pictures of each session's last 400 steps; those of sessions untouched for a month go.
@@ -1972,13 +1974,15 @@ While an agent works, a glow lines the edges of your screen, on every display, a
 
 The agent moves your own mouse pointer, which is small and easy to lose. So while it works, a large ring with a soft halo, in the glow's colours, circles the pointer, with an **Agent** tag beside it:
 
-- the pointer glides to each place in a quarter of a second instead of jumping there, and the ring goes with it, so your eye can follow;
+- the ring follows the pointer as it glides to each place, so you can follow it;
 - where it clicks, a ripple spreads (a dashed one for a right click, two for a double click), and while it holds the button down (a drag), the ring tightens and follows the drag;
 - the words it types, and the keys it presses (Ctrl+S, Enter), show beside the tag for a moment, and a scroll shows its way with arrows.
 
 The ring is part of the glow: clicks go through it, it never takes the keyboard, the agent's screenshots never show it, and on Linux it needs a desktop that composites its windows.
 
-Each step shows in the conversation as a line with a small picture of the screen after it: click the picture to see it large, and the line for the agent's full answer.
+For predictable actions, like clicking a field and typing in it, an agent can take one screenshot at the end of the group. If Hydor can’t verify which app opened, it stops before the next action.
+
+Each step shows in the conversation as a line with a small picture of the screen after it. Click the picture to see it large; click the line or use the keyboard to expand the full answer. A step with several actions shows their count.
 
 - Opened, the picture marks where the step acted: a ring where it clicked (two for a double click, dashed for a right click), a line along a drag, an arrow where it scrolled, numbered when the step did several things.
 - The app keeps the pictures of each session's last 200 steps; those of sessions untouched for a month go.
@@ -2087,6 +2091,6 @@ Stopping ends what the agent is doing and takes back every session's allowance: 
 - "Which Chrome extensions are in my browser, and which of them run in the agents' browsers too?"
 - "Add the extension at https://chromewebstore.google.com/detail/… to my browser." (the app asks you first, every time)
 - "Keep only my password manager on the toolbar, and the other extensions in the Extensions menu." (the pin beside each extension in the **Extensions** button's menu)
-- "Fill in the library card form at riverside.example.org for me; I'll watch." (its pointer shows in the live view where it clicks and types)
+- "Fill in the name and address together on the library card form at riverside.example.org. Let me check before you submit it." (its pointer shows in the live view where it clicks and types)
 - "Open Notes on my Mac and start a note with today's shopping list."
 - "Open Notepad and write down today's shopping list." (on Windows; the glow around the screen shows while it works, its ring shows where it points, and Esc stops it)

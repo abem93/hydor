@@ -279,6 +279,8 @@ In the desktop apps (Mac, Windows and Linux), a shortcut that works in any app o
 - [Settings → App → General → Quick ask](/settings?s=general&find=Quick%20ask%20shortcut) changes it.
 - The Hydor icon's menu has **Quick Ask** too.
 
+When dictation is available, press the microphone, speak, press it again, then review the text before sending.
+
 The window has a message box, the agent and the project to use (the ones you used last; change them in the window), and chips for what can come along. Nothing comes along unless you turn its chip on:
 
 - **Clipboard**: the text or the picture you copied, shown only when the clipboard holds something. A long text goes along as a file.

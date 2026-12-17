@@ -542,6 +542,14 @@ export class Tab {
     }
   }
 
+  /** Between ordinary fields, allow a paint and input handlers to run. A pending
+   * request (including form validation), popup or navigation gets the full wait. */
+  async lightReady() {
+    await sleep(60);
+    if (this.dialog || this.closed) return;
+    if (this.navigating || this.owner.opening() || this.busyRequests() || Date.now() - this.quietSince < 300) await this.settle();
+  }
+
   /** Resolves with true when a dialog opens before `p` settles (the page then waits for the user). */
   private async raceDialog<T>(p: Promise<T>): Promise<{ dialog: true } | { value: T }> {
     if (this.dialog) return { dialog: true };

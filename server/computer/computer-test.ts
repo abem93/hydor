@@ -21,7 +21,7 @@ process.env.HYDOR_COMPUTER_SETTLE_MS = '1';
 fs.rmSync(process.env.DATA_DIR, { recursive: true, force: true });
 fs.mkdirSync(process.env.DATA_DIR, { recursive: true });
 
-const { FLAGS, GLIDE_MS, LINUX_KEYS, WINDOWS_KEYS, describe, fitSize, jpegSize, marksFor, opsFor, parseInput, parseKeys, pngSize, pressesEscape, showFor, toPicture, toScreen } = await import('./plan.ts');
+const { FLAGS, GLIDE_MS, LINUX_KEYS, WINDOWS_KEYS, describe, fitSize, jpegSize, marksFor, opsFor, parseInput, parseKeys, pngSize, pressesEscape, repaintMs, showFor, toPicture, toScreen } = await import('./plan.ts');
 const { Helper } = await import('./helper.ts');
 const { execArgs, findEntry, wayland } = await import('./linux.ts');
 const { DRIVER } = await import('./driver.ts');
@@ -151,19 +151,19 @@ test('the driver’s steps: points on the screen, scroll deltas, keys or typed c
   assert.deepEqual(opsFor(p.actions, GEO), [
     { op: 'glide', x: 720, y: 450, ms: GLIDE_MS },
     { op: 'click', x: 720, y: 450, button: 1, count: 1, mods: [55], flags: FLAGS.cmd },
-    { op: 'sleep', ms: 120 },
+    { op: 'sleep', ms: 70 },
     { op: 'glide', x: 0, y: 0, ms: GLIDE_MS },
     { op: 'scroll', x: 0, y: 0, dy: -50, dx: 0, n: 2 },
-    { op: 'sleep', ms: 120 },
+    { op: 'sleep', ms: 70 },
     { op: 'glide', x: 0, y: 0, ms: GLIDE_MS },
     { op: 'drag', x1: 0, y1: 0, x2: 144, y2: 90 },
-    { op: 'sleep', ms: 120 },
+    { op: 'sleep', ms: 70 },
     { op: 'key', code: 9, mods: [55], flags: FLAGS.cmd },
     { op: 'sleep', ms: 40 },
     { op: 'type', text: 'a' },
-    { op: 'sleep', ms: 120 },
+    { op: 'sleep', ms: 70 },
     { op: 'hold', code: 56, mods: [], flags: FLAGS.shift, ms: 500 },
-    { op: 'sleep', ms: 120 },
+    { op: 'sleep', ms: 70 },
     { op: 'pos' },
   ]);
   assert.equal(describe(p.actions[0]), 'Right-clicked at (640, 400) holding cmd');
@@ -188,11 +188,12 @@ test('the overlay’s timeline: the pointer glides to each place first, then doe
   );
   assert.ok('actions' in p);
   const shown = showFor(p.actions, GEO);
+  const between = 70;
   assert.deepEqual(shown.slice(0, 4), [
     { at: 0, act: 'move', x: 720, y: 450, ms: GLIDE_MS },
     { at: GLIDE_MS + 50, act: 'click', x: 720, y: 450 },
-    { at: GLIDE_MS + 70 + 120, act: 'type', text: 'hi' },
-    { at: GLIDE_MS + 70 + 120 + 16 + 120, act: 'key', keys: 'cmd+s' },
+    { at: GLIDE_MS + 70 + between, act: 'type', text: 'hi' },
+    { at: GLIDE_MS + 70 + between + 16 + between, act: 'key', keys: 'cmd+s' },
   ]);
   const drag = shown.find((s) => s.act === 'drag')!;
   assert.deepEqual({ ...drag, at: undefined }, { at: undefined, act: 'drag', x: 144, y: 90, ms: 192 }, 'a drag goes along its way after the glide to its start');
@@ -351,7 +352,11 @@ test('the driver script types any character on key events, and pastes (clipboard
   assert.equal(pasted.out.typed, 'paste');
   assert.deepEqual(pasted.clipboard, ['(cleared)', 'héllo', '(cleared)', '(put back 1)']);
   assert.deepEqual(pasted.posted.filter((e) => e.kind === 'key').map((e) => [e.code, e.down]), [[55, true], [9, true], [9, false], [55, false]], 'cmd+v');
-  const info = runDriver([{ op: 'info' }]).out.info;
+});
+
+test('the driver script reports the main display ID alongside its bounds', () => {
+  const { info, displayId } = runDriver([{ op: 'info' }]).out;
+  assert.equal(displayId, 1);
   assert.deepEqual(info, { pos: { x: 10, y: 20 }, display: { x: 0, y: 0, w: 1440, h: 900 }, displays: 2, app: 'Finder' });
 });
 
@@ -381,7 +386,11 @@ machine.drive = async (ops, _signal, started) => {
 };
 const shows: { act: string }[][] = [];
 overlay.show = (steps) => void shows.push(steps);
-machine.screenshot = async () => ({ jpeg: Buffer.from('JPEG'), geo: GEO, app: 'Finder', pos: { x: 720, y: 450 }, displays: 1 });
+let captures = 0;
+machine.screenshot = async () => {
+  captures++;
+  return { jpeg: Buffer.from('JPEG'), geo: GEO, app: 'Finder', pos: { x: 720, y: 450 }, displays: 1 };
+};
 machine.openApp = async () => {};
 access.setComputerDeps(deps);
 let perms = { accessibility: true, screen: 'granted' as const };
@@ -407,6 +416,8 @@ test('only in a desktop app with Computer use on: no tools and no instructions o
   const told = given.guides.map((g) => g.text).join(' ');
   assert.match(told, /browser tools/);
   assert.match(told, /screenshot before acting/);
+  assert.match(told, /\bgroup\b[^.]*\bcomputer_act steps\b/i);
+  assert.doesNotMatch(told, /after each action before the next/);
   assert.match(told, /passwords/);
   assert.match(told, /this Mac/);
   assert.match(told, /Esc/);
@@ -462,6 +473,57 @@ test('the first use in a session asks on a card; no is respected; yes holds for 
   assert.deepEqual(readMarks(stepFile('a', step, 'json')), [], 'a look at the screen marks nothing');
   assert.deepEqual(access.activeView()?.key, 'a', 'the session is at the Mac');
   assert.ok(events.some((e) => (e as { data?: { active?: { key: string } } }).data?.active?.key === 'a'), 'the pages hear of it');
+});
+
+test('a click-and-type batch takes one screenshot by default and none with screenshot false', async () => {
+  const steps = [{ action: 'left_click', coordinate: [640, 400] }, { action: 'type', text: 'hi' }];
+  const before = captures;
+  const result = await call('a', 'computer_act', { steps });
+  assert.match(result.text, /1\. Clicked at \(640, 400\)\.\n2\. Typed “hi”\./);
+  assert.equal(captures, before + 1, 'one capture for the whole batch');
+  assert.equal(result.images?.length, 1, 'one image returned');
+
+  const withoutImage = await call('a', 'computer_act', { steps, screenshot: false });
+  assert.match(withoutImage.text, /1\. Clicked at \(640, 400\)\.\n2\. Typed “hi”\./);
+  assert.equal(captures, before + 1, 'no further capture');
+  assert.equal(withoutImage.images?.length ?? 0, 0, 'no image returned');
+});
+
+test('repaint delay follows the last screen change, even with a cursor query', () => {
+  assert.equal(repaintMs([{ do: 'cursor' }]), 0);
+  assert.equal(repaintMs([{ do: 'type', text: 'hi' }, { do: 'cursor' }]), 90);
+  assert.equal(repaintMs([{ do: 'scroll', direction: 'down', amount: 3 }]), 160);
+  assert.equal(repaintMs([{ do: 'key', strokes: [], keys: 'return' }]), 220);
+  assert.equal(repaintMs([{ do: 'type', text: 'hi' }, { do: 'wait', seconds: 1 }]), 0);
+  assert.equal(repaintMs([{ do: 'open', app: 'Finder' }]), 0);
+});
+
+test('opening an app needs stable focus before typing and no intermediate screenshots', async () => {
+  const original = machine.drive;
+  const steps = [{ action: 'open_app', app: 'Finder.app' }, { action: 'type', text: 'hi' }];
+  let apps = ['Finder', 'FINDER'];
+  let typed = 0;
+  machine.drive = async (ops, ...args) => {
+    if (ops[0]?.op === 'info') return { done: 1, positions: [], info: { app: apps.shift() ?? 'Mail' } };
+    if (ops.some((op) => op.op === 'type')) typed++;
+    return original(ops, ...args);
+  };
+  try {
+    const before = captures;
+    const ok = await call('a', 'computer_act', { steps });
+    assert.match(ok.text, /2\. Typed/);
+    assert.equal(typed, 1);
+    assert.equal(captures, before + 1);
+    apps = ['Finder', 'Mail'];
+    const stopped = await call('a', 'computer_act', { steps });
+    assert.match(stopped.text, /\nCould not verify the app in front/);
+    assert.doesNotMatch(stopped.text, /\n2\. /);
+    assert.equal(typed, 1, 'focus changed before typing');
+    assert.equal(captures, before + 2);
+    assert.equal(stopped.images?.length, 1);
+  } finally {
+    machine.drive = original;
+  }
 });
 
 test('one session at a time; Stop ends it, and the session asks again before it goes on', async () => {

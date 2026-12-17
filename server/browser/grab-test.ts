@@ -106,11 +106,17 @@ async function scratchChrome(chrome: ReturnType<typeof findChromes>[number]) {
   return {
     cdp,
     end: async () => {
+      // Let Chromium finish its profile writes before removing the test directory.
+      const gone = new Promise<void>((resolve) => {
+        if (proc.exitCode !== null || proc.signalCode !== null) resolve();
+        else proc.once('exit', () => resolve());
+      });
+      await cdp.send('Browser.close', {}, undefined, 1500).catch(() => {});
       cdp.close();
-      const gone = new Promise((r) => proc.once('exit', r));
-      proc.kill('SIGKILL');
+      const force = setTimeout(() => proc.kill('SIGKILL'), 2500);
       await Promise.race([gone, wait(5000)]);
-      fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+      clearTimeout(force);
+      await fs.promises.rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
     },
   };
 }

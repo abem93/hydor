@@ -22853,7 +22853,7 @@
   "turns: a list of { text, voice?, instructions? }.": "turns：{ text, voice?, instructions? } のリスト。",
   "turns: at most 40 in one go.": "turns：一度に最大40件まで。",
   "turns[{0}]: its words go in text.": "turns[{0}]：セリフはtextに入れてください。",
-  "type {0} in [{1}]": "[{1}]に{0}を入力",
+  "type in [{0}]": "[{0}]に入力",
   "typesets to {0} page{1}": "組版結果は{0}ページ",
   "ui": "UI",
   "ui {0}": "UI {0}",

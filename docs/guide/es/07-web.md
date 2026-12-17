@@ -193,6 +193,8 @@ Algunos sitios necesitan clics, formularios, inicios de sesión o scripts, que u
   - Sus páginas se dibujan rápido en la ventana de la app, haces clic en una para usarla, y sigue funcionando con la ventana cerrada.
 - **En cualquier otro lugar** (la app en Docker o en un servidor, y un teléfono o cualquier página web que la esté viendo) es un Chromium real que la app inicia en la computadora donde se ejecuta, y que ves como una imagen en vivo.
 
+Se pueden agrupar acciones del navegador en un paso y obtener un esquema de la página al final. Las protecciones para sitios con sesión iniciada se aplican a cada acción.
+
 Con el navegador activado, cada agente puede:
 
 - abrir una página, en la pestaña en la que está o en una nueva, con los scripts de la página en ejecución;
@@ -242,14 +244,14 @@ En la app de escritorio, la vista en vivo es la propia página, dibujada por la 
 
 El navegador se ejecuta fuera de la vista, así que la vista en vivo dibuja el puntero del agente por ti: una flecha grande del color de la app, con un halo suave y una etiqueta **Agente** a su lado.
 
-- Antes de que el agente haga clic, escriba o se desplace, su puntero se desliza desde donde estaba hasta ese lugar, en cerca de un tercio de segundo, para que tu vista pueda seguirlo. Mientras miras, el agente lo espera; cuando nadie mira el navegador, no espera.
+- El puntero se desliza hacia la acción sin retrasarla.
 - Donde hace clic, se extiende un anillo (dos en un doble clic).
 - El campo en el que escribe, o la lista de la que elige, recibe un contorno por un momento.
 - Un desplazamiento muestra su dirección con flechas junto al puntero, y las teclas que pulsa (Enter, Tab, Ctrl+A) aparecen junto a la etiqueta.
 - El puntero se queda donde el agente actuó por última vez. En la pequeña imagen del panel plegado, aparece como una flecha pequeña.
 - Mientras tú manejas, el puntero del agente desaparece de la vista en vivo: el tuyo es el único. Vuelve cuando devuelves el navegador.
 
-Cada paso que el agente da en el navegador también aparece en la conversación, entre sus otros pasos, como una línea (“Abrió github.com”, “Hizo clic en [12] botón "Iniciar sesión"”, “Te preguntó: Inicia sesión en GitHub”) con una pequeña imagen de la página a continuación. Haz clic en la línea para ver la imagen más grande y la respuesta completa del agente.
+Cada paso que el agente da en el navegador también aparece en la conversación, entre sus otros pasos, como una línea (“Abrió github.com”, “Hizo clic en [12] botón "Iniciar sesión"”, “Te preguntó: Inicia sesión en GitHub”) con una pequeña imagen de la página a continuación. Haz clic en la línea para ver la imagen más grande y la respuesta completa del agente. Las filas también se abren con el teclado; si hay varias acciones, muestran su número.
 
 - En la imagen más grande, un anillo marca dónde hizo clic el paso y un contorno discontinuo el campo en el que escribió, numerado cuando el paso hizo varias cosas.
 - La app conserva las imágenes de los últimos 400 pasos de cada sesión; las de las sesiones sin actividad durante un mes se eliminan.
@@ -1971,13 +1973,15 @@ Mientras un agente trabaja, un resplandor bordea los extremos de tu pantalla, en
 
 El agente mueve tu propio puntero del mouse, que es pequeño y fácil de perder. Por eso, mientras trabaja, un anillo grande con un halo suave, en los colores del resplandor, rodea el puntero, con una etiqueta **Agente** a su lado:
 
-- el puntero se desliza a cada lugar en un cuarto de segundo en lugar de saltar, y el anillo lo acompaña, para que tu vista pueda seguirlo;
+- El puntero se desliza brevemente hasta el destino, acompañado por el anillo.
 - donde hace clic, se expande una onda (discontinua para un clic derecho, dos para un doble clic), y mientras mantiene pulsado el botón (un arrastre), el anillo se estrecha y sigue el arrastre;
 - las palabras que escribe y las teclas que pulsa (Ctrl+S, Enter) aparecen un momento junto a la etiqueta, y un desplazamiento muestra su dirección con flechas.
 
 El anillo forma parte del resplandor: los clics lo atraviesan, nunca toma el teclado, las capturas de pantalla del agente nunca lo muestran y, en Linux, necesita un escritorio que componga sus ventanas.
 
-Cada paso aparece en la conversación como una línea con una pequeña imagen de la pantalla después de él: haz clic en la imagen para verla grande, y en la línea para ver la respuesta completa del agente.
+Si las acciones son previsibles, como hacer clic en un campo y escribir en él, basta una captura al final. Si Hydor no puede confirmar qué aplicación se abrió, se detiene antes de la siguiente acción.
+
+Cada paso aparece en la conversación como una línea con una pequeña imagen de la pantalla después de él: haz clic en la imagen para verla grande, y en la línea para ver la respuesta completa del agente. Las filas también se abren con el teclado; si hay varias acciones, muestran su número.
 
 - Al abrirla, la imagen marca dónde actuó el paso: un anillo donde hizo clic (dos para un doble clic, discontinuo para un clic derecho), una línea a lo largo de un arrastre, una flecha donde se desplazó, numerados cuando el paso hizo varias cosas.
 - La app conserva las imágenes de los últimos 200 pasos de cada sesión; las de las sesiones sin actividad durante un mes se eliminan.
@@ -2089,3 +2093,4 @@ Detenerlo termina lo que el agente está haciendo y retira el permiso de todas l
 - “Rellena por mí el formulario de la tarjeta de la biblioteca en riverside.example.org; yo miraré.” (su puntero se ve en la vista en vivo donde hace clic y escribe)
 - “Abre Notas en mi Mac y empieza una nota con la lista de la compra de hoy.”
 - “Abre el Bloc de notas y escribe la lista de la compra de hoy.” (en Windows; el resplandor alrededor de la pantalla se muestra mientras trabaja, su anillo indica adónde apunta y Esc lo detiene)
+- «Rellena el formulario de la biblioteca en un paso agrupado; estaré mirando».

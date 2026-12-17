@@ -1,11 +1,12 @@
 // The agent's pointer over the browser's live view, so you see where it points and what it does: a large arrow in the
 // app's accent colour, with a soft halo and an "Agent" tag. It glides from where it was to where the agent acts (the
-// server waits for it before the click lands), a ripple spreads from each click (two for a double click), the field it
+// action itself proceeds immediately), a ripple spreads from each click (two for a double click), the field it
 // types into is outlined, a scroll shows its way and keys their names beside it. It rests where it last acted; the
 // live view leaves it out while you drive, so yours is the only pointer then. Its size follows the view's.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { PointerBox, Way } from '@shared/pointer';
+import { motionLevel, reducedMotion } from '../../lib/motion';
 import { onPointer } from './store';
 
 type Spot = { x: number; y: number };
@@ -62,7 +63,7 @@ export function AgentPointer({ k, rest, small }: { k: string; rest?: Spot; small
   const sizeRef = useRef(scale);
   sizeRef.current = scale;
   useEffect(() => {
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const still = () => motionLevel() !== 'full' || reducedMotion();
     /** A ripple spreading from a click (its edge dashed for a right click), drawn and gone without React. */
     const ripple = (p: Spot, dashed: boolean, delay = 0) => {
       const el = layer.current;
@@ -72,14 +73,14 @@ export function AgentPointer({ k, rest, small }: { k: string; rest?: Spot; small
       const r = document.createElement('div');
       r.style.cssText = `position:absolute;left:${pct(p.x)};top:${pct(p.y)};width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;border-radius:50%;background:${ACCENT(30)};border:${Math.max(1.5, 3 * s)}px ${dashed ? 'dashed' : 'solid'} var(--accent);box-shadow:0 0 0 1px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.5);opacity:0`;
       el.appendChild(r);
-      const frames = still
+      const frames = still()
         ? [{ opacity: 0.85 }, { opacity: 0 }]
         : [
             { transform: 'scale(.2)', opacity: 1 },
             { transform: 'scale(.7)', opacity: 0.85, offset: 0.4 },
             { transform: 'scale(1)', opacity: 0 },
           ];
-      r.animate(frames, { duration: still ? 700 : 600, delay, easing: 'cubic-bezier(.2,.6,.35,1)' }).onfinish = () => r.remove();
+      r.animate(frames, { duration: still() ? 700 : 600, delay, easing: 'cubic-bezier(.2,.6,.35,1)' }).onfinish = () => r.remove();
     };
     /** A badge beside the pointer, its chevrons moving the way the page scrolls. */
     const scroll = (p: Spot, dir: Way) => {
@@ -98,7 +99,7 @@ export function AgentPointer({ k, rest, small }: { k: string; rest?: Spot; small
         )
         .join('');
       el.appendChild(c);
-      const to = still ? 'translate(0,0)' : `translate(${dx * 14 * s}px,${dy * 14 * s}px)`;
+      const to = still() ? 'translate(0,0)' : `translate(${dx * 14 * s}px,${dy * 14 * s}px)`;
       c.animate(
         [
           { opacity: 0, transform: 'translate(0,0)' },
@@ -109,9 +110,11 @@ export function AgentPointer({ k, rest, small }: { k: string; rest?: Spot; small
         { duration: 900, easing: 'ease-out' },
       ).onfinish = () => c.remove();
     };
+    let latest = 0;
     return onPointer(k, (p) => {
+      const seq = ++latest;
       const to = { x: p.x, y: p.y };
-      const ms = still ? 0 : Math.min(1000, Math.max(0, p.glide ?? 0));
+      const ms = still() ? 0 : Math.min(1000, Math.max(0, p.glide ?? 0));
       // The first time, it comes in from the middle of the page: drawn there first (its style worked out), then it glides.
       if (!where.current && ms && p.act !== 'key') {
         flushSync(() => {
@@ -129,6 +132,8 @@ export function AgentPointer({ k, rest, small }: { k: string; rest?: Spot; small
       }
       if (p.act !== 'type' && p.act !== 'select' && p.act !== 'key') setBox(null);
       later(() => {
+        // A quick batch may already be at another field. Don't put an old highlight over it.
+        if (seq !== latest) return;
         if (p.act === 'click' || p.act === 'right' || p.act === 'middle' || p.act === 'down') ripple(to, p.act === 'right');
         else if (p.act === 'double' || p.act === 'triple') for (let i = 0; i < (p.act === 'double' ? 2 : 3); i++) ripple(to, false, i * 160);
         else if (p.act === 'select') {

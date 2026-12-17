@@ -501,9 +501,29 @@ export type Op =
 
 const BUTTON: Record<Button, 0 | 1 | 2> = { left: 0, right: 1, middle: 2 };
 /** A pause between actions, for the app to take the last one in (a click that focuses a field before typing). */
-const BETWEEN = 120;
-/** How long the pointer glides to where an action is ("a quarter of a second"), instead of jumping there. */
-export const GLIDE_MS = 240;
+const BETWEEN = 70;
+/** A short, visible movement. The overlay uses the driver's exact timing. */
+export const GLIDE_MS = 96;
+
+/** Allow time for a repaint before returning the one final picture. A wait, an app launch
+ * and a cursor query don't need another delay. A trailing query doesn't cancel a repaint. */
+export function repaintMs(actions: Action[]): number {
+  const last = actions.findLast((a) => a.do !== 'cursor');
+  switch (last?.do) {
+    case undefined:
+    case 'wait':
+    case 'open':
+      return 0;
+    case 'type':
+    case 'down':
+    case 'move':
+      return 90;
+    case 'scroll':
+      return 160;
+    default:
+      return 220;
+  }
+}
 
 /** One action as the driver's steps: a glide to where it acts first, when it acts somewhere. */
 function opsOf(a: Action, g: Geometry | undefined): Op[] {

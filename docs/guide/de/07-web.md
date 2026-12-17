@@ -193,6 +193,8 @@ Manche Seiten brauchen Klicks, Formulare, Anmeldungen oder Skripte, die ein einf
   - Seine Seiten werden im Fenster der App schnell dargestellt, du klickst hinein, um ihn zu benutzen, und er arbeitet auch bei geschlossenem Fenster weiter.
 - **Überall sonst** (die App in Docker oder auf einem Server sowie ein Handy oder jede Webseite, die darauf zugreift) ist es ein echtes Chromium, das die App auf dem Computer startet, auf dem sie läuft, und das du als Live-Bild siehst.
 
+Browseraktionen lassen sich in einem Schritt bündeln; am Ende gibt es eine Seitenübersicht. Die Schutzregeln für angemeldete Seiten gelten für jede Aktion.
+
 Bei eingeschaltetem Browser kann jeder Agent:
 
 - eine Seite öffnen, im aktuellen Tab oder in einem neuen, wobei die Skripte der Seite laufen;
@@ -242,14 +244,14 @@ In der Desktop-App ist die Live-Ansicht die Seite selbst, von der App gezeichnet
 
 Der Browser läuft außer Sicht, daher zeichnet die Live-Ansicht den Mauszeiger des Agenten für dich: ein großer Pfeil in der Farbe der App, mit sanftem Lichthof und einem **Agent**-Etikett daneben.
 
-- Bevor der Agent klickt, tippt oder scrollt, gleitet sein Zeiger in etwa einer Drittelsekunde von seiner bisherigen Position an die neue Stelle, damit dein Auge ihm folgen kann. Während du zusiehst, wartet der Agent darauf; wenn niemand den Browser ansieht, wartet er nicht.
+- Der Zeiger gleitet zur Aktion, ohne sie aufzuhalten.
 - Dort, wo er klickt, breitet sich ein Ring aus (zwei bei einem Doppelklick).
 - Das Feld, in das er tippt, oder die Liste, aus der er wählt, bekommt kurz eine Umrandung.
 - Ein Scrollvorgang zeigt seine Richtung mit Pfeilen neben dem Zeiger, und die Tasten, die er drückt (Enter, Tab, Ctrl+A), erscheinen neben dem Etikett.
 - Der Zeiger bleibt dort, wo der Agent zuletzt gehandelt hat. Im kleinen Bild des eingeklappten Bereichs erscheint er als kleiner Pfeil.
 - Solange du steuerst, verschwindet der Zeiger des Agenten aus der Live-Ansicht: Nur deiner ist zu sehen. Er kommt zurück, wenn du den Browser zurückgibst.
 
-Jeder Schritt, den der Agent im Browser macht, erscheint außerdem in der Unterhaltung zwischen seinen anderen Schritten als Zeile („github.com geöffnet“, „Auf [12] Schaltfläche „Anmelden“ geklickt“, „Dich gefragt: Bei GitHub anmelden“) mit einem kleinen Bild der Seite danach. Klicke auf die Zeile, um das Bild größer und die vollständige Antwort des Agenten zu sehen.
+Jeder Schritt, den der Agent im Browser macht, erscheint außerdem in der Unterhaltung zwischen seinen anderen Schritten als Zeile („github.com geöffnet“, „Auf [12] Schaltfläche „Anmelden“ geklickt“, „Dich gefragt: Bei GitHub anmelden“) mit einem kleinen Bild der Seite danach. Klicke auf die Zeile, um das Bild größer und die vollständige Antwort des Agenten zu sehen. Zeilen lassen sich auch per Tastatur öffnen; bei mehreren Aktionen steht ihre Anzahl dabei.
 
 - Auf dem größeren Bild markiert ein Ring, wo der Schritt geklickt hat, und eine gestrichelte Umrandung das Feld, in das er getippt hat, nummeriert, wenn der Schritt mehrere Dinge getan hat.
 - Die App behält die Bilder der letzten 400 Schritte jeder Sitzung; die von Sitzungen, die einen Monat unberührt blieben, werden entfernt.
@@ -1971,13 +1973,15 @@ Während ein Agent arbeitet, säumt ein Leuchten die Ränder deines Bildschirms,
 
 Der Agent bewegt deinen eigenen Mauszeiger, der klein und leicht zu verlieren ist. Deshalb umkreist, solange er arbeitet, ein großer Ring mit weichem Schein in den Farben des Leuchtens den Zeiger, mit einem **Agent**-Etikett daneben:
 
-- der Zeiger gleitet in einer Viertelsekunde zu jedem Ort, statt dorthin zu springen, und der Ring begleitet ihn, sodass dein Auge folgen kann;
+- Der Zeiger gleitet kurz zum Ziel, begleitet vom Ring.
 - wo er klickt, breitet sich eine Welle aus (eine gestrichelte bei einem Rechtsklick, zwei bei einem Doppelklick), und solange er die Maustaste gedrückt hält (beim Ziehen), zieht sich der Ring zusammen und folgt dem Ziehen;
 - die Wörter, die er tippt, und die Tasten, die er drückt (Ctrl+S, Enter), erscheinen kurz neben dem Etikett, und ein Scrollen zeigt seine Richtung mit Pfeilen.
 
 Der Ring ist Teil des Leuchtens: Klicks gehen hindurch, er nimmt nie die Tastatur, die Screenshots des Agenten zeigen ihn nie, und unter Linux braucht er einen Desktop, der seine Fenster composited.
 
-Jeder Schritt erscheint in der Unterhaltung als Zeile mit einem kleinen Bild des Bildschirms danach: Klicke auf das Bild, um es groß zu sehen, und auf die Zeile, um die vollständige Antwort des Agenten zu sehen.
+Wenn die nächsten Aktionen feststehen, etwa in ein Feld zu klicken und Text einzugeben, reicht ein Bildschirmfoto am Ende. Kann Hydor die geöffnete App nicht bestätigen, hält es vor der nächsten Aktion an.
+
+Jeder Schritt erscheint in der Unterhaltung als Zeile mit einem kleinen Bild des Bildschirms danach: Klicke auf das Bild, um es groß zu sehen, und auf die Zeile, um die vollständige Antwort des Agenten zu sehen. Zeilen lassen sich auch per Tastatur öffnen; bei mehreren Aktionen steht ihre Anzahl dabei.
 
 - Geöffnet markiert das Bild, wo der Schritt gehandelt hat: ein Ring, wo geklickt wurde (zwei bei einem Doppelklick, gestrichelt bei einem Rechtsklick), eine Linie entlang eines Ziehens, ein Pfeil, wo gescrollt wurde, nummeriert, wenn der Schritt mehrere Dinge getan hat.
 - Die App behält die Bilder der letzten 200 Schritte jeder Sitzung; die von Sitzungen, die einen Monat unberührt blieben, verschwinden.
@@ -2089,3 +2093,4 @@ Das Stoppen beendet, was der Agent gerade tut, und nimmt die Erlaubnis jeder Sit
 - „Fülle das Bibliothekskarten-Formular auf riverside.example.org für mich aus; ich schaue zu.“ (Sein Zeiger zeigt in der Live-Ansicht, wo er klickt und tippt.)
 - „Öffne Notizen auf meinem Mac und beginne eine Notiz mit der heutigen Einkaufsliste.“
 - „Öffne Notepad und schreibe die heutige Einkaufsliste auf.“ (Unter Windows; das Leuchten um den Bildschirm zeigt sich, während er arbeitet, sein Ring zeigt, wohin er zeigt, und Esc stoppt ihn.)
+- „Fülle das Bibliotheksformular in einem gebündelten Schritt aus; ich sehe zu.“

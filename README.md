@@ -149,7 +149,7 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-browser.webp" alt="The desktop app's own browser: tabs grouped in a column, and a review article open" />
       <p><b><a href="docs/guide/07-web.md#your-own-browser">A browser of its own</a></b><br />
-      In the desktop apps: tabs, split view, saved passwords, an ad blocker, clean search results (hide the sites you never want to see, trusted ones first), any site changed in your own words (hide parts, bigger text), translation and reader view, a picture's text copied or its background removed on your computer, any page marked up for an agent (pick parts, draw, write a note beside each, and send a picture with your marks and each part's selector and source line), and agents that work in it while you watch.</p>
+      In the desktop apps: tabs, split view, saved passwords, an ad blocker, clean search results (hide the sites you never want to see, trusted ones first), any site changed in your own words (hide parts, bigger text), translation and reader view, a picture's text copied or its background removed on your computer, any page marked up for an agent (pick parts, draw, write a note beside each, and send a picture with your marks and each part's selector and source line), and agents that work in it while you watch, filling several fields in one step.</p>
     </td>
   </tr>
 </table>
@@ -449,7 +449,8 @@ On a Mac, the app puts the command on your PATH by itself.
 - Desktop apps for Mac, Windows and Linux, your phone's home screen with notifications, the share sheet on Android
   and computers, and several machines from one place (a laptop can let a server open it too, asked from either one; a session can run on a cloud box of its own at Hetzner Cloud, Modal or E2B, removed when it is done), with a project copied, moved, kept in sync across the machines you choose or linked by a shared folder, a scheduled task moved, and skills, plugins and connections kept the same
   ([devices](docs/guide/20-devices.md), [several machines](docs/machines.md)).
-- **Your computer too**: in the desktop apps, agents can use your screen, mouse and keyboard once you allow it.
+- In [Quick ask](docs/guide/21-app.md#ask-from-anywhere-with-quick-ask), dictate a request from any app, review it and optionally attach a screenshot.
+- **Your computer too**: in the desktop apps, agents can use your screen, mouse and keyboard once you allow it, with one screenshot after a group of actions.
 - **In your terminal**: the `hydor` command talks to an agent, runs one request from a script, and does everything
   the app does, with Tab completion for bash, zsh and fish ([terminal](docs/guide/27-terminal.md)).
 - In English, German, Spanish, French, Brazilian Portuguese, Greek, Japanese and Chinese.

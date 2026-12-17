@@ -1,16 +1,16 @@
-// The Mac's side of computer use: one JavaScript for Automation script, run as
-//   osascript -l JavaScript -e DRIVER '<steps as JSON>'
-// which posts mouse and keyboard events through CoreGraphics (CGEvent, the ObjC bridge; event types and flags as
+// The Mac's side of computer use: JavaScript for Automation in a persistent osascript process
+// (or as a single invocation if the persistent process cannot start).
+// It posts mouse and keyboard events through CoreGraphics (CGEvent, the ObjC bridge; event types and flags as
 // numbers, since not all of them are bridged), gliding the pointer to where it acts, and reads where things are. No native module and no build step: macOS
 // has osascript. The events count as Hydor's, the app the server runs in, so its Accessibility permission
 // is the one that matters.
 //
 // Typing text puts each character on a key event as Unicode (CGEventKeyboardSetUnicodeString), which types it whatever
 // the keyboard layout (Greek, Chinese input, emoji). How to hand the bridge a UniChar array is not documented, so the
-// script finds a way that works once per run: it sets a character no key types (☃) and reads it back from the event
+// script finds a way that works once per process: it sets a character no key types (☃) and reads it back from the event
 // (NSEvent's characters); failing all ways, it pastes the text and puts the clipboard back. Shortcuts (cmd+c) press keys
 // by their US-keyboard codes, as macOS matches shortcuts on most layouts. Steps are those of plan.ts (Op).
-export const DRIVER = String.raw`
+const OPERATIONS = String.raw`
 ObjC.import('CoreGraphics');
 ObjC.import('AppKit');
 
@@ -189,18 +189,19 @@ function type(text) {
 }
 
 // ---- where things are ----
-function info() {
+function info(result) {
   var out = { pos: here() };
   try {
-    var b = $.CGDisplayBounds($.CGMainDisplayID());
+    var id = $.CGMainDisplayID(), b = $.CGDisplayBounds(id);
     out.display = { x: b.origin.x, y: b.origin.y, w: b.size.width, h: b.size.height };
+    if (b.size.width > 0 && b.size.height > 0) result.displayId = Number(id);
   } catch (x) {}
   if (!out.display || !(out.display.w > 0)) {
     try { var f = $.NSScreen.screens.objectAtIndex(0).frame; out.display = { x: 0, y: 0, w: f.size.width, h: f.size.height }; } catch (x) {}
   }
   try { out.displays = $.NSScreen.screens.count; } catch (x) {}
   try { out.app = ObjC.unwrap($.NSWorkspace.sharedWorkspace.frontmostApplication.localizedName); } catch (x) {}
-  return out;
+  result.info = out;
 }
 // After a stop: no button or modifier left held down.
 function release() {
@@ -209,8 +210,8 @@ function release() {
   for (var i = 0; i < mods.length; i++) key(mods[i], false, 0);
 }
 
-function run(argv) {
-  var ops = JSON.parse(argv[0]), out = { done: 0, positions: [] };
+function runOps(ops) {
+  var out = { done: 0, positions: [] };
   for (var i = 0; i < ops.length; i++) {
     var o = ops[i];
     switch (o.op) {
@@ -226,14 +227,18 @@ function run(argv) {
       case 'hold': hold(o); break;
       case 'sleep': delay(o.ms / 1000); break;
       case 'pos': out.positions.push(here()); break;
-      case 'info': out.info = info(); break;
+      case 'info': info(out); break;
       case 'release': release(); break;
       default: throw new Error('unknown step: ' + o.op);
     }
     out.done = i + 1;
   }
-  return JSON.stringify(out);
+  return out;
 }
+`;
+
+export const DRIVER = OPERATIONS + String.raw`
+function run(argv) { return JSON.stringify(runOps(JSON.parse(argv[0]))); }
 `;
 
 /** What the driver answers. */
@@ -242,5 +247,48 @@ export interface DriverOut {
   positions: { x: number; y: number }[];
   /** How text was typed: on key events (array, string, nsevent) or pasted. */
   typed?: string;
+  /** The CoreGraphics ID of the main display whose point bounds are in info. */
+  displayId?: number;
   info?: { pos?: { x: number; y: number }; display?: { x: number; y: number; w: number; h: number }; displays?: number; app?: string; window?: string };
 }
+
+/** A blocking stdio loop: no run loop or temporary script is needed. */
+export const DRIVER_LOOP = OPERATIONS + String.raw`
+ObjC.import('Foundation');
+
+function run() {
+  var input = $.NSFileHandle.fileHandleWithStandardInput, output = $.NSFileHandle.fileHandleWithStandardOutput;
+  function send(v) { output.writeData($(JSON.stringify(v) + '\n').dataUsingEncoding($.NSUTF8StringEncoding)); }
+  function reply(line) {
+    var req;
+    try {
+      req = JSON.parse(line);
+    } catch (_) { return; }
+    if (!req || !Number.isSafeInteger(req.id) || req.id < 1) return;
+    var response;
+    try {
+      if (!Array.isArray(req.ops)) throw new Error('expected a list of operations');
+      response = { id: req.id, ok: true, out: runOps(req.ops) };
+    } catch (e) { response = { id: req.id, ok: false, error: String(e) }; }
+    // A broken output pipe ends the helper. A write failure must not produce a second reply.
+    send(response);
+  }
+  send({ ready: true });
+  var pending = '';
+  while (true) {
+    var pool = $.NSAutoreleasePool.alloc.init;
+    try {
+      var data = input.availableData;
+      if (!data.length) return; // An unterminated request at EOF was never fully sent.
+      // Helper escapes non-ASCII characters, so a read cannot split a UTF-8 character.
+      var chunk = ObjC.unwrap($.NSString.alloc.initWithDataEncoding(data, $.NSUTF8StringEncoding));
+      if (typeof chunk !== 'string') throw new Error('could not decode helper input');
+      var lines = (pending + chunk).split('\n');
+      pending = lines.pop();
+      for (var i = 0; i < lines.length; i++) reply(lines[i]);
+    } finally {
+      pool.drain;
+    }
+  }
+}
+`;

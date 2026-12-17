@@ -8536,7 +8536,7 @@
   "Two themes share an id": "Δύο θέματα έχουν το ίδιο id",
   "Type": "Πληκτρολόγηση",
   "memory::Type": "Τύπος",
-  "type {0} in [{1}]": "πληκτρολόγηση {0} στο [{1}]",
+  "type in [{0}]": "πληκτρολόγηση στο [{0}]",
   "Type a cell (C12) or a range (B2:D9) and press Enter to go there": "Πληκτρολογήστε ένα κελί (C12) ή μια περιοχή (B2:D9) και πατήστε Enter για να πάτε εκεί",
   "Type a cell such as C12, or a range such as B2:D9.": "Πληκτρολογήστε ένα κελί, όπως C12, ή μια περιοχή, όπως B2:D9.",
   "Type a word to find files by their names and by the text inside them, everywhere in": "Πληκτρολογήστε μια λέξη για να βρείτε αρχεία με το όνομά τους και με το κείμενο μέσα τους, παντού στο",

@@ -6,7 +6,7 @@
 // the glow around the screen and its pointer over the real one, a session's notice as the system's own notification)
 // and what to do (install; keep the computer awake while agents work, server/awake.ts), asks it what only it can find out or do (macOS's permissions
 // for computer use, and asking for them; hiding the glow for a moment while it looks at the screen; letting go of Esc
-// while the agent itself presses it; on Linux, a picture of the screen), and hears what you chose in its menus
+// while the agent itself presses it; on Linux and macOS, a picture of the screen), and hears what you chose in its menus
 // (Restart to Update, Stop, Esc) and, on Windows, that it should stop (quit: Windows has no signal a program can catch
 // for that).
 import crypto from 'node:crypto';
@@ -116,7 +116,7 @@ export type DesktopAsk =
   | { what: 'glow'; show: false }
   /** Let go of Esc (the agent is about to press it), and answer once it has; { type: 'esc' } takes it back. */
   | { what: 'esc'; on: false }
-  /** The main display as a JPEG at most `max` pixels on its longer side, the glow hidden meanwhile (Linux). */
+  /** The main display as a JPEG at most `max` pixels on its longer side, the glow hidden meanwhile (Linux and macOS). */
   | { what: 'screenshot'; max: number; quality: number }
   /** A page loaded off screen in your own browser's profile, for a watch (Tell me when…): answers { url, status, html }. */
   | { what: 'watch-check'; url: string }

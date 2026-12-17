@@ -1,5 +1,5 @@
-// A helper program that stays running while an agent uses the computer, on Windows (PowerShell with a little C#) and on
-// Linux (Python with X11's XTest): starting one takes a moment (a second or two for PowerShell to compile its C#), so
+// A helper program that stays running while an agent uses the computer, on Windows (PowerShell with a little C#),
+// macOS (osascript) and Linux (Python with X11's XTest). Starting one takes a moment, so
 // it is started once and asked again and again, one line of JSON each way:
 //   → {"id":1,"ops":[…]}            ← {"id":1,"ok":true,"out":{…}}   or   {"id":1,"ok":false,"error":"…"}
 // It says {"ready":true,…} first, with what it found (Linux: whether a compositor runs). Stop (or a call that takes too
@@ -126,6 +126,7 @@ export class Helper {
   async call(req: Record<string, unknown>, o: { signal?: AbortSignal; timeoutMs: number; sent?: () => void }): Promise<Record<string, unknown>> {
     if (o.signal?.aborted) throw new Error('Stopped');
     await this.start();
+    if (o.signal?.aborted) throw new Error('Stopped');
     const child = this.child;
     if (!child) throw new Error(`${this.spec.name} is not running`);
     if (this.idle) clearTimeout(this.idle);

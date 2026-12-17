@@ -193,6 +193,8 @@ Certains sites demandent de cliquer, de remplir des formulaires, de se connecter
   - Ses pages s’affichent rapidement dans la fenêtre de l’app, vous cliquez dans l’une d’elles pour l’utiliser, et il continue de fonctionner quand la fenêtre est fermée.
 - **Partout ailleurs** (l’app dans Docker ou sur un serveur, un téléphone ou toute page web qui y accède), c’est un vrai Chromium que l’app démarre sur l’ordinateur où elle s’exécute, et que vous voyez sous forme d’image en direct.
 
+Les actions du navigateur peuvent être regroupées en une étape, avec un seul aperçu de la page à la fin. Les protections des sites connectés s’appliquent à chaque action.
+
 Avec le navigateur activé, chaque agent peut :
 
 - ouvrir une page, dans l’onglet courant ou dans un nouveau, avec les scripts de la page en cours d’exécution ;
@@ -242,14 +244,14 @@ Dans l’app de bureau, la vue en direct est la page elle-même, dessinée par l
 
 Le navigateur s’exécute hors de vue, c’est pourquoi la vue en direct dessine pour vous le pointeur de l’agent : une grande flèche aux couleurs de l’app, avec un halo doux et une étiquette **Agent** à côté.
 
-- Avant que l’agent clique, saisisse ou fasse défiler, son pointeur glisse de sa position précédente jusqu’à cet endroit, en un tiers de seconde environ, pour que votre regard puisse le suivre. Tant que vous regardez, l’agent l’attend ; quand personne ne regarde le navigateur, il n’attend pas.
+- Le pointeur glisse vers l’action sans la retarder.
 - À l’endroit du clic, un anneau se propage (deux pour un double-clic).
 - Le champ dans lequel il saisit, ou la liste dans laquelle il choisit, est brièvement entouré d’un contour.
 - Un défilement montre sa direction avec des flèches à côté du pointeur, et les touches qu’il actionne (Entrée, Tab, Ctrl+A) s’affichent à côté de l’étiquette.
 - Le pointeur reste là où l’agent a agi en dernier. Sur la petite image du panneau replié, il apparaît sous forme de petite flèche.
 - Pendant que vous avez la main, le pointeur de l’agent disparaît de la vue en direct : le vôtre est le seul. Il revient quand vous rendez le navigateur.
 
-Chaque étape que l’agent réalise dans le navigateur apparaît aussi dans la conversation, parmi ses autres étapes, sous forme d’une ligne (« github.com ouvert », « Clic sur [12] bouton "Se connecter" », « Vous a demandé : se connecter à GitHub ») suivie d’une petite image de la page. Cliquez sur la ligne pour voir l’image en plus grand et la réponse complète de l’agent.
+Chaque étape que l’agent réalise dans le navigateur apparaît aussi dans la conversation, parmi ses autres étapes, sous forme d’une ligne (« github.com ouvert », « Clic sur [12] bouton "Se connecter" », « Vous a demandé : se connecter à GitHub ») suivie d’une petite image de la page. Cliquez sur la ligne pour voir l’image en plus grand et la réponse complète de l’agent. Les lignes s’ouvrent aussi au clavier ; celles qui regroupent plusieurs actions en indiquent le nombre.
 
 - Sur la plus grande image, un anneau marque l’endroit du clic de l’étape et un contour en pointillés le champ dans lequel elle a saisi, avec des numéros quand l’étape a fait plusieurs choses.
 - L’app garde les images des 400 dernières étapes de chaque session ; celles des sessions inutilisées depuis un mois disparaissent.
@@ -1971,13 +1973,15 @@ Pendant qu’un agent travaille, une lueur borde les bords de votre écran, sur 
 
 L’agent déplace votre propre pointeur de souris, qui est petit et facile à perdre. Aussi, pendant qu’il travaille, un grand anneau au halo doux, aux couleurs de la lueur, entoure le pointeur, avec une étiquette **Agent** à côté :
 
-- le pointeur glisse vers chaque endroit en un quart de seconde au lieu d’y sauter, et l’anneau le suit, pour que votre œil puisse suivre ;
+- Le pointeur glisse brièvement vers sa destination, accompagné de l’anneau.
 - là où il clique, une onde se propage (en pointillés pour un clic droit, deux pour un double-clic), et pendant qu’il maintient le bouton enfoncé (un glisser-déposer), l’anneau se resserre et suit le mouvement ;
 - les mots qu’il saisit et les touches qu’il presse (Ctrl+S, Entrée) s’affichent un instant à côté de l’étiquette, et un défilement montre son sens par des flèches.
 
 L’anneau fait partie de la lueur : les clics le traversent, il ne prend jamais le clavier, les captures d’écran de l’agent ne le montrent jamais, et sous Linux il faut un bureau qui compose ses fenêtres.
 
-Chaque étape apparaît dans la conversation sous forme de ligne accompagnée d’une petite image de l’écran qui la suit : cliquez sur l’image pour la voir en grand, et sur la ligne pour la réponse complète de l’agent.
+Pour des actions prévisibles, comme cliquer dans un champ puis y saisir du texte, une seule capture à la fin suffit. Si Hydor ne peut pas confirmer quelle application s’est ouverte, il s’arrête avant l’action suivante.
+
+Chaque étape apparaît dans la conversation sous forme de ligne accompagnée d’une petite image de l’écran qui la suit : cliquez sur l’image pour la voir en grand, et sur la ligne pour la réponse complète de l’agent. Les lignes s’ouvrent aussi au clavier ; celles qui regroupent plusieurs actions en indiquent le nombre.
 
 - Ouverte, l’image marque l’endroit où l’étape a agi : un anneau là où elle a cliqué (deux pour un double-clic, en pointillés pour un clic droit), une ligne le long d’un glisser-déposer, une flèche là où elle a fait défiler, numérotés lorsque l’étape a fait plusieurs choses.
 - L’app conserve les images des 200 dernières étapes de chaque session ; celles des sessions inactives depuis un mois disparaissent.
@@ -2089,3 +2093,4 @@ Arrêter met fin à ce que fait l’agent et retire l’autorisation de chaque s
 - « Remplis pour moi le formulaire de carte de bibliothèque sur riverside.example.org ; je regarde. » (son pointeur s’affiche dans la vue en direct à l’endroit où il clique et saisit)
 - « Ouvre Notes sur mon Mac et commence une note avec la liste de courses du jour. »
 - « Ouvre le Bloc-notes et note la liste de courses du jour. » (sous Windows ; la lueur autour de l’écran s’affiche pendant qu’il travaille, son anneau montre où il pointe, et Échap l’arrête)
+- « Remplissez le formulaire de la bibliothèque en une étape groupée ; je regarde. »

@@ -279,6 +279,8 @@ Dans les apps de bureau (Mac, Windows et Linux), un raccourci qui fonctionne dan
 - [Paramètres → App → Général → Demande rapide](/settings?s=general&find=Quick%20ask%20shortcut) permet de le modifier.
 - Le menu de l’icône Hydor propose aussi **Demande rapide**.
 
+Lorsque la dictée est disponible, appuyez sur le microphone, parlez, appuyez de nouveau dessus, puis relisez le texte avant de l’envoyer.
+
 La fenêtre comporte une zone de message, l’agent et le projet à utiliser (ceux que vous avez utilisés en dernier ; modifiez-les dans la fenêtre), et des pastilles pour ce qui peut être joint. Rien n’est joint tant que vous n’activez pas sa pastille :
 
 - **Presse-papiers** : le texte ou l’image que vous avez copiés, affiché seulement quand le presse-papiers contient quelque chose. Un texte long est joint sous forme de fichier.
