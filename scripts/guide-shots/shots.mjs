@@ -478,7 +478,7 @@ export const SHOTS = [
   },
   {
     id: 'usage',
-    height: 930,
+    height: 1030,
     async setup(ctx) {
       // Give the demo transcript a price even when the public table is unavailable.
       await ctx.api('PUT', '/api/prices', { prices: { 'claude-opus-5-5': { input: 4, output: 20, cacheRead: 0.2 } } });

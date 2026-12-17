@@ -292,7 +292,7 @@ El cuadro se vacía cuando empieza la sesión: mientras el agente se pone en mar
 
 Elige una sesión en la barra lateral para abrir su conversación. En el teléfono, abre primero **Menú**. Puedes cambiar de sesión mientras un agente trabaja. Cada conversación conserva su propio borrador.
 
-Para encontrar una sesión, despliega su proyecto en la barra lateral o elige **Filtrar y agrupar sesiones**. Para responder a solicitudes de distintas sesiones, abre **Equipo** o **Bandeja de entrada**.
+Para encontrar una sesión, despliega su proyecto en la barra lateral o elige **Filtrar y agrupar sesiones**. Para responder a solicitudes de distintas sesiones, abre la **Bandeja de entrada**.
 
 ### El encabezado
 
@@ -1349,7 +1349,7 @@ El botón ⋯ en la esquina superior derecha de una sesión abre su menú. Algun
 ## Pregunta a un agente
 
 - “¿Qué queda por hacer en este plan y en qué pasos se necesita mi ayuda?”
-- “¿Cómo encuentro las sesiones que me necesitan y vuelvo a la conversación?”
+- “¿Cómo abro la conversación desde una solicitud en mi bandeja de entrada?”
 - “Empieza una sesión de Claude Code en ~/code/blog en un nuevo worktree que añada un feed RSS, con un límite de gasto de 5 $.”
 - “Pregúntame cuando esta sesión haya gastado 2 $, y otra vez a los 4 $.”
 - “¿Qué sesiones terminaron desde esta mañana? Da por cerradas las que ya están listas y archiva las de la semana pasada.”

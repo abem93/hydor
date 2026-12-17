@@ -1,25 +1,33 @@
 .usage-page {
   height: 100%;
-  container: usage / inline-size;
   --usage-pad: clamp(20px, 2.4vw, 40px);
   --usage-surface: color-mix(in srgb, var(--sidebar) 72%, var(--panel));
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-.usage-workspace { height: 100%; display: flex; }
-.usage-main, .usage-side { min-width: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.usage-main { flex: 1; container: overview / inline-size; }
-.usage-side {
-  order: -1;
-  flex: none;
-  width: clamp(224px, 18vw, 268px);
-  padding: 19px 20px;
-  border-right: 1px solid var(--line);
-  background: var(--sidebar);
+.usage-main { height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; container: overview / size; }
+.usage-plans { scroll-margin-top: 16px; }
+/* Preserve the scroll position when a long list narrows to a few matches. */
+.usage-plans:has(.usage-account-search input:not(:placeholder-shown)) { min-height: calc(100cqh - 36px); }
+.usage-plans:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
+.usage-limits > section + section { border-top: 1px solid var(--line); }
+.usage-account-search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: min(248px, 45%);
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg-1);
+  color: var(--fg-3);
 }
-.usage-limits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 12px; }
-.usage-limits > section:not(:last-child) { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.usage-account-search:focus-within { border-color: var(--accent); }
+.usage-account-search svg { flex: none; }
+.usage-account-search input { color: var(--fg); background: transparent; width: 100%; min-width: 0; outline: none; }
+.usage-account-search input::placeholder { color: var(--fg-3); }
 .usage-content { max-width: 1400px; margin: auto; padding: 22px var(--usage-pad) 36px; }
 .usage-heading, .usage-break-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 .usage-heading { justify-content: space-between; margin-bottom: 18px; }
@@ -106,14 +114,6 @@
 .usage-share > span { flex: 1; background: var(--line-2); height: 5px; border-radius: 5px; }
 .usage-share > span > span { display: block; height: 100%; border-radius: inherit; }
 
-@container usage (width < 940px) {
-  .usage-workspace { display: block; overflow: auto; overscroll-behavior: contain; }
-  .usage-main { overflow: visible; }
-  .usage-content { padding-bottom: 0; }
-  .usage-side { width: 100%; border: none; background: none; padding: 16px var(--usage-pad) 28px; }
-  .usage-limits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .usage-limits > section, .usage-limits > section:not(:last-child) { background: var(--usage-surface); padding: 14px; border-radius: 12px; border: 0; }
-}
 @container overview (width < 760px) {
   .usage-chart { padding: 14px; }
   .usage-metrics { gap: 6px; }
@@ -124,7 +124,9 @@
   .usage-breakdown tr > :nth-child(n+5) { display: none; }
 }
 @container overview (width < 570px) {
-  .usage-content { padding-top: 14px; }
+  .usage-content { --usage-pad: 12px; padding-top: 14px; }
+  .usage-heading .usage-link { padding-inline: 4px; }
+  .usage-account-search { order: 1; width: 100%; min-height: 38px; }
   .usage-heading { margin-bottom: 14px; }
   .usage-heading h1 { font-size: 21px; }
   .usage-content [role="radio"] { flex: 1; font-size: 12px; padding-inline: 7px; }
@@ -148,10 +150,6 @@
   .usage-share > span { display: none; }
   .usage-name { gap: 5px; }
   .usage-name > span { width: 7px; height: 7px; }
-}
-@container usage (width < 570px) {
-  .usage-workspace { --usage-pad: 12px; }
-  .usage-limits { grid-template-columns: minmax(0, 1fr); }
 }
 @container overview (width < 400px) {
   .usage-chart { padding: 12px; }

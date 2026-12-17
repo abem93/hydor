@@ -368,9 +368,6 @@ On a Mac, the app puts the command on your PATH by itself.
 
 - [Search Hydor](docs/guide/01-start.md#search-everything-with-ctrlk) is in the top bar on a computer. Accounts without
   that bar have **Search** on the rail. Use Ctrl+K (⌘K on a Mac) or tap **Search** in the drawer on a phone.
-- [Team and Plans](docs/guide/01-start.md#find-your-way-around) are in the top bar for administrators, or in the menu on a phone.
-  Review requests in **Team** and see which sessions are working or waiting. In **Plans**, follow a session's progress
-  and see which subagent, job or reply it needs to continue.
 - **Agents of your own**: describe one and it is drafted for you, with schedules, a model tier, a monthly budget and
   the agents it may hand work to. Every change is a version, examples check it still does its job, and it travels as
   a file to install on another Hydor ([agents](docs/guide/05-agents.md)).
@@ -426,7 +423,7 @@ On a Mac, the app puts the command on your PATH by itself.
 - [Schedules](docs/guide/12-tasks.md) puts upcoming work, schedules by agent and run history on one page.
   Choose a schedule to change its timing, pause it or check the result of a run.
 - [Usage](docs/guide/18-usage.md) estimates the value of your tokens at API prices. Break down the estimate
-  by program, model or project and check your subscription limits separately.
+  by program, model or project. In **Plan limits**, search your accounts and compare their remaining usage and reset times.
 - [Terminal](docs/guide/19-files-git.md#use-the-terminal) keeps independent shell tabs on the full page and
   in the bottom panel. Rename tabs with F2 and switch between them with the arrow keys.
 - Open [Files](docs/guide/19-files-git.md#browse-a-folder) in the top bar to keep folders open in tabs, press Space to preview

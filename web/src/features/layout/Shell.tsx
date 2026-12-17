@@ -27,8 +27,6 @@ import { columnOf } from './column';
 import { PageHeader } from './PageHeader';
 import { Rail } from './Rail';
 import { WorkspaceBar } from './WorkspaceBar';
-import { TeamPage } from '../workspace/TeamPage';
-import { PlansPage } from '../workspace/PlansPage';
 import { Sidebar, UserPill } from './Sidebar';
 import { undoLast } from '../../lib/flags';
 import { CommandPalette, openPalette, usePalette } from '../palette/CommandPalette';
@@ -108,7 +106,7 @@ const Routes = memo(function Routes() {
 });
 
 /** Pages of the host (terminals, machines, system, git, agents, tasks…) that a non-admin account never opens. */
-const ADMIN_ONLY = ['/team', '/plans', '/terminal', '/machines', '/connections', '/system', '/usage', '/stats', '/arena', '/git', '/experiments', '/jobs', '/browser', '/agents', '/tasks', '/preview', '/apps/connected', '/memory', '/wiki', '/inbox', '/knowledge', '/customize'];
+const ADMIN_ONLY = ['/terminal', '/machines', '/connections', '/system', '/usage', '/stats', '/arena', '/git', '/experiments', '/jobs', '/browser', '/agents', '/tasks', '/preview', '/apps/connected', '/memory', '/wiki', '/inbox', '/knowledge', '/customize'];
 function blockedFor(loc: string, user: AuthStateUser | null): boolean {
   if (!user || user.role === 'admin') return false;
   // Apps start agents with the owner's tools and keys: a non-admin account never opens them.
@@ -185,8 +183,6 @@ function Page() {
     const q = new URLSearchParams(search);
     return <FilesPage path={loc === '/file' ? q.get('path') : null} line={Number(q.get('line')) || undefined} search={loc === '/search'} />;
   }
-  if (loc === '/team') return <TeamPage />;
-  if (loc === '/plans') return <PlansPage />;
   if (loc === '/terminal') return <TerminalPage />;
   if (loc === '/inbox') return <InboxPage />;
   if (loc === '/preview') return <PreviewPage />;
@@ -230,6 +226,9 @@ function Redirect({ to }: { to: string }) {
  * ?space=; until late November 2026 Experiments was a tab of System, /system/experiments…), or null.
  */
 function movedAddress(loc: string): string | null {
+  // Old workspace links in messages and bookmarks still open a relevant destination.
+  if (loc === '/team') return '/inbox';
+  if (loc === '/plans') return '/';
   // As the address has them: wouter's own search comes unescaped.
   const { search, hash } = window.location;
   if (loc === '/spaces' || loc.startsWith('/spaces/')) return `/projects${loc.slice('/spaces'.length)}${search}${hash}`;

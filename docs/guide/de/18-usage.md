@@ -2,7 +2,7 @@
 
 Unter **Nutzung** siehst du, was deine Sitzungen zu API-Preisen kosten würden und wie viel dir in jedem Tarif noch bleibt. Du kannst nachsehen, wann ein Limit zurückgesetzt wird, Sitzungen automatisch fortsetzen lassen und eigene Modellpreise festlegen.
 
-![Nutzung mit geschätzten API-Kosten für sieben Tage, Aufschlüsselung nach Programm und Tariflimits](images/usage.webp)
+![Nutzung mit Sprung zu den Tariflimits, geschätzten API-Kosten für sieben Tage und Aufschlüsselung nach Programm](images/usage.webp)
 
 ## Die Seite „Nutzung“ öffnen
 
@@ -31,18 +31,22 @@ Hydor liest die Tarifnutzung beim Öffnen der Seite und danach alle fünf Minute
 
 ## Die Limits eines Tarifs lesen
 
-Unter **Tariflimits** findest du Karten für Claude Code und Codex. Grok Build und Antigravity CLI erscheinen, sobald du dich unter „Konten“ anmeldest oder sie in [Einstellungen → Agenten → Weitere Agenten](/settings?s=agents) hinzufügst. Jedes Konto, das du in [Einstellungen → Agenten → Konten](/settings?s=accounts) hinzufügst, hat eine eigene Karte.
+Wähle am Computer oder auf dem Smartphone oben auf der Seite neben **Nutzung** die Option **Tariflimits**. So springst du direkt zu deinen Konten. Du kannst auch bis unter den Abschnitt **Aufschlüsselung** scrollen. Die Tariflimits nehmen die ganze Seitenbreite ein.
 
-![Tariflimits für Claude Code und Codex mit Nutzungsbalken, Rücksetzzeiten, zusätzlicher Nutzung und Guthaben](images/usage-limits.webp)
+Mit **Konten suchen** filterst du nach Programm, Kontoname, E-Mail-Adresse oder Tarif. Wenn **Keine passenden Konten** erscheint, lösche den Suchtext, um wieder alle Konten zu sehen.
 
-Ist das eigene Konto des Programms abgemeldet und hast du ein anderes hinzugefügt, verwenden die Sitzungen das hinzugefügte Konto. Nur dessen Karte erscheint. Auf einem breiten Bildschirm stehen die Limits links vom Diagramm. Auf dem Smartphone findest du sie unter der Aufschlüsselung.
+In der Liste findest du Claude Code und Codex. Grok Build und Antigravity CLI erscheinen, sobald du dich unter **Konten** anmeldest oder sie in [Einstellungen → Agenten → Weitere Agenten](/settings?s=agents) hinzufügst. Jedes Konto, das du in [Einstellungen → Agenten → Konten](/settings?s=accounts) hinzufügst, hat eine eigene Zeile. Ist das eigene Konto des Programms abgemeldet und hast du ein anderes hinzugefügt, verwenden die Sitzungen das hinzugefügte Konto. Nur dieses erscheint.
 
-Jede Karte zeigt die E-Mail-Adresse und den Tarif des Kontos, wie lange das Lesen der Zahlen her ist, und eine Zeile pro Limit (ein Zeitfenster mit einer Obergrenze für die Nutzung). Jede Zeile gibt den verbrauchten Prozentsatz, einen Balken, den verbleibenden Prozentsatz und den Zeitpunkt des Resets an („Reset in 2 h 15 min“; fahre mit der Maus darüber für die genaue Zeit). Ab 90 % erscheint ein Warnzeichen.
+![Tariflimits mit einer Zeile pro Konto, Nutzungsbalken und Rücksetzzeiten für Claude Code und Codex](images/usage-limits.webp)
 
-Die Zeilen unterscheiden sich je nach Agent:
+Die Karte jedes Kontos füllt eine kompakte Zeile. Sie zeigt die E-Mail-Adresse, den Tarif und die Zeit seit der letzten Aktualisierung. Bei ausreichend Platz stehen die Limits zusammen neben den Kontodaten.
+
+Jedes Limit begrenzt die Nutzung in einem bestimmten Zeitraum. Ein Balken zeigt den Verbrauch. Dazu siehst du den verbrauchten und den verbleibenden Anteil in Prozent sowie die Zeit bis zum Reset („Reset in 2 h 15 min“). Fahre mit der Maus über die Zeitangabe, um die genaue Uhrzeit zu sehen. Ab 90 % erscheint ein Warnzeichen.
+
+Die Limits unterscheiden sich je nach Agent.
 
 - **Claude Code**: **Aktuelle Sitzung (5 h)**, **Wöchentlich · alle Modelle** und wöchentliche Limits für ein einzelnes Modell, etwa **Wöchentlich · nur Sonnet**.
-- **Codex**: **5-Stunden-Fenster**, **Wöchentlich** oder Fenster anderer Länge. Hat Codex mehrere Limits, beginnt jede Zeile mit dem Namen des Limits.
+- **Codex**: **5-Stunden-Fenster**, **Wöchentlich** oder Fenster anderer Länge. Wenn Codex mehrere Limits meldet, trägt jeder Balken den Namen des jeweiligen Limits.
 - **Grok Build**: wie viel von der Nutzung des Tarifs der Zeitraum verbraucht hat, in der Regel **Wöchentlich** (oder **Monatlich** oder **Täglich**, je nach Zeitraum deines Tarifs), mit dem Zeitpunkt des Resets.
   - Die Zahlen stammen von Grok selbst. Die Karte nennt auch den Tarif (zum Beispiel SuperGrok Heavy).
   - Das eigene Konto von Grok Build hat seine Karte, und jedes Grok-Konto, das du hinzugefügt hast, hat eine.
@@ -60,6 +64,9 @@ Je nach Tarif zeigt die Karte außerdem:
   - Bei Grok Build ist es sein Prepaid-Guthaben in Dollar; bei Antigravity CLI die verbleibenden Google-AI-Credits.
 - **Nach Verbrauch bezahlen** (Grok Build): wenn der Tarif es aktiviert hat, was du diesen Monat dafür ausgegeben hast im Vergleich zum Limit („12,00 $ von 50,00 $ in diesem Monat“).
 - **Limit-Resets**: Resets, die du jetzt verwenden kannst (siehe [Einen Limit-Reset verwenden](#use-a-limit-reset)).
+
+Wenn es für das Konto Diagramme gibt, klappe in seiner Zeile **Details** auf, um sie zu sehen.
+
 - **Diese Woche nach Nutzungsbereich** (Claude): wie sich die Nutzung dieser Woche auf die Orte verteilt, an denen du Claude verwendest.
 - **Token pro Tag** (Codex): ein Diagramm der letzten 30 Tage mit deiner Gesamtsumme. Ein Token ist ein Wortstück; Modelle zählen ihr Lesen und Schreiben in Token.
 
@@ -368,7 +375,7 @@ Wenn du die Zeitauswahl aufhebst, bleiben alle Daten erhalten. Es gibt keine Sch
 
 ## Einen Agenten fragen
 
-- „Wie viel von meinem Claude-Tarif ist diese Woche noch übrig, und wann wird er zurückgesetzt?“
+- „Wie finde ich mein berufliches Codex-Konto und sehe, wie viele Token ich pro Tag verbraucht habe?“
 - „Wie viel von meinem Grok-Tarif ist diese Woche noch übrig?“
 - „Wie viel von meinem Antigravity-CLI-Tarif ist noch übrig, und wann wird er zurückgesetzt?“
 - „Schalte das Fortsetzen von Sitzungen nach Nutzungslimits ein.“

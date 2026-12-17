@@ -21,11 +21,7 @@ Jede Unterhaltung mit einem Agenten ist eine **Sitzung**. Sitzungen laufen weite
 Mit einem Administratorkonto siehst du auf dem Computer oberhalb der Leiste eine zusätzliche Menüleiste. In schmalen Fenstern siehst du bei manchen Schaltflächen nur das Symbol.
 
 - **Sitzungen** bringt dich zur letzten Sitzung in diesem Fenster zurück. Wenn du noch keine geöffnet hast, kommst du zur Startseite.
-- Unter [**Team**](/team) siehst du Anfragen auf diesem Computer. Du kannst eine Freigabe direkt auf der Karte erteilen oder eine Anfrage öffnen. Filtere die Sitzungen nach **Arbeitet** oder **Warten**. Auch die Zahl der laufenden Sitzungen führt hierher.
-- [**Pläne**](/plans) zeigt den aktuellen Schritt und wie Sitzungen einander Arbeit übergeben. Du siehst, auf welchen Subagenten, welchen Job oder welche Antwort eine Sitzung wartet. Wähle unter **Sitzungsplan** eine Sitzung aus, um ihre Schritte und Notizen zu sehen. Zum Bearbeiten öffnest du den Plan in der Unterhaltung.
 - Öffne [**Dateien**](/files) oder [**Zeitpläne**](/agents/schedules), wechsle zwischen Hell und Dunkel oder öffne mit **Hydor durchsuchen** dasselbe Suchfeld wie mit Strg+K.
-
-Auf dem Handy findest du **Team** und **Pläne** unter **Menü**. Beide Seiten findest du auch über die Suche.
 
 Der übrige Bildschirm besteht aus drei Teilen.
 

@@ -21,11 +21,7 @@ Each conversation with an agent is a **session**. Sessions keep running when you
 On a computer, administrators see a bar above the rail. In a narrow window, some buttons show only their icons.
 
 - **Sessions** returns to your last session in this window, or the start page if you haven't opened one.
-- [**Team**](/team) shows requests on this machine. Approve a request on its card or open it for details. Filter sessions by **Working** or **Waiting**. The count of working sessions opens this page too.
-- [**Plans**](/plans) shows the current step and how sessions hand work to each other. See which subagent, job or reply a session is waiting for. Under **Session plan**, choose a session to see its steps and notes. Open the plan in the conversation to edit it.
 - Open [**Files**](/files) or [**Schedules**](/agents/schedules), switch between light and dark, or use **Search Hydor** to open the same search box as Ctrl+K.
-
-On a phone, open **Menu** for **Team** and **Plans**. You can also find both pages in search.
 
 The rest of the screen has three parts.
 

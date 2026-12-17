@@ -35126,5 +35126,8 @@
   "Stop all?": "Tout arrêter ?",
   "This stops the current turn, subagents and supported tasks. Messages will pause. Jobs keep running.": "Hydor interrompt le tour en cours, les sous-agents et les tâches qu’il peut arrêter. L’envoi des messages est suspendu. Les jobs continuent de tourner.",
   "Waiting for other work": "En attente d’autres tâches",
-  "When the agent is ready": "Dès que l’agent sera prêt"
+  "When the agent is ready": "Dès que l’agent sera prêt",
+  "No matching accounts": "Aucun compte ne correspond",
+  "Search accounts": "Rechercher des comptes",
+  "usage limits plan quota reset tokens rail dollar cost API prices model project program accounts subscriptions": "utilisation limites offre quota réinitialisation jetons barre d’icônes dollar coût tarifs de l’API modèle projet programme comptes abonnements"
 }

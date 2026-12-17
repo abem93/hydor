@@ -2,7 +2,7 @@
 
 Dans **Utilisation**, vous pouvez voir combien coûteraient vos sessions aux tarifs de l’API et quelle part de chaque offre il vous reste. Vous pouvez aussi consulter les dates de réinitialisation des limites, configurer la reprise automatique des sessions et fixer vos propres prix par modèle.
 
-![Utilisation avec le coût estimé de l’API sur sept jours, la répartition par programme et les limites des offres](images/usage.webp)
+![Utilisation avec un raccourci vers les limites de l’offre, le coût estimé de l’API sur sept jours et la répartition par programme](images/usage.webp)
 
 ## Ouvrir la page Utilisation
 
@@ -31,18 +31,22 @@ Hydor consulte la consommation de vos offres à l’ouverture de la page, puis t
 
 ## Lire les limites d’une offre
 
-La rubrique **Limites de l’offre** affiche les cartes de Claude Code et de Codex. Grok Build et Antigravity CLI apparaissent dès que vous vous connectez depuis Comptes ou que vous les ajoutez dans [Paramètres → Agents → Plus d’agents](/settings?s=agents). Chaque compte que vous ajoutez dans [Paramètres → Agents → Comptes](/settings?s=accounts) a sa propre carte.
+Sur ordinateur comme sur téléphone, choisissez **Limites de l’offre** à côté de **Utilisation**, en haut de la page, pour accéder directement à vos comptes. Vous pouvez aussi faire défiler la page jusqu’en dessous de **Répartition**. La rubrique occupe toute la largeur de la page.
 
-![Limites des offres Claude Code et Codex, avec les barres de consommation, les heures de réinitialisation, l’utilisation supplémentaire et les crédits](images/usage-limits.webp)
+Dans **Rechercher des comptes**, filtrez la liste par programme, nom de compte, adresse e-mail ou offre. Si le message **Aucun compte ne correspond** s’affiche, effacez votre recherche pour revoir tous les comptes.
 
-Si le compte du programme est déconnecté et que vous avez ajouté un autre compte, les sessions utilisent ce dernier et seule sa carte apparaît. Sur grand écran, les limites se trouvent à gauche du graphique. Sur un téléphone, faites défiler la page au-delà de la rubrique **Répartition**.
+La liste comprend Claude Code et Codex. Grok Build et Antigravity CLI apparaissent dès que vous vous connectez depuis **Comptes** ou que vous les ajoutez dans [Paramètres → Agents → Plus d’agents](/settings?s=agents). Chaque compte ajouté dans [Paramètres → Agents → Comptes](/settings?s=accounts) a sa propre ligne. Si le compte du programme est déconnecté et que vous avez ajouté un autre compte, les sessions utilisent ce dernier et lui seul apparaît.
 
-Chaque carte indique l’e-mail et l’offre du compte, depuis combien de temps les chiffres ont été lus, et une ligne par limite (une fenêtre de temps avec un plafond d’utilisation). Chaque ligne donne le pourcentage utilisé, une barre, le pourcentage restant, et le moment de la réinitialisation (« se réinitialise dans 2 h 15 min » ; survolez pour l’heure exacte). Un signe d’avertissement apparaît à partir de 90 %.
+![Limites de l’offre avec une ligne par compte, les barres de consommation et les heures de réinitialisation de Claude Code et de Codex](images/usage-limits.webp)
 
-Les lignes diffèrent selon l’agent :
+La carte de chaque compte tient sur une ligne compacte. Elle indique l’adresse e-mail, l’offre et le temps écoulé depuis la dernière mise à jour. Si la place le permet, les limites sont regroupées à côté des informations du compte.
+
+Chaque limite fixe un plafond de consommation sur une période donnée. La barre de consommation indique en pourcentage ce que vous avez utilisé et ce qu’il vous reste. Vous voyez aussi le temps avant la réinitialisation (« se réinitialise dans 2 h 15 min »). Survolez le temps restant pour voir l’heure exacte. Un avertissement apparaît à partir de 90 %.
+
+Les limites varient selon l’agent.
 
 - **Claude Code** : **Session en cours (5 h)**, **Hebdomadaire · tous les modèles**, et des limites hebdomadaires pour un seul modèle, par exemple **Hebdomadaire · Sonnet uniquement**.
-- **Codex** : **Fenêtre de 5 heures**, **Hebdomadaire**, ou des fenêtres d’autres durées. Quand Codex a plusieurs limites, chaque ligne commence par le nom de la limite.
+- **Codex** : **Fenêtre de 5 heures**, **Hebdomadaire**, ou des fenêtres d’autres durées. Si Codex indique plusieurs limites, chaque barre porte le nom de la limite correspondante.
 - **Grok Build** : la part de l’utilisation de l’offre que la période a consommée, **Hebdomadaire** en règle générale (ou **Mensuel** ou **Quotidien**, selon la période de votre offre), avec le moment de la réinitialisation.
   - Les chiffres sont ceux de Grok. La carte indique aussi le nom de l’offre (SuperGrok Heavy, par exemple).
   - Le compte propre de Grok Build a sa carte, et chaque compte Grok que vous avez ajouté en a une.
@@ -60,6 +64,9 @@ Selon l’offre, la carte affiche aussi :
   - Pour Grok Build, c’est son solde prépayé en dollars ; pour Antigravity CLI, les crédits Google AI restants.
 - **Paiement à l’usage** (Grok Build) : quand l’offre l’a activé, ce que vous y avez dépensé ce mois-ci par rapport à son plafond (« 12,00 $ sur 50,00 $ ce mois-ci »).
 - **Réinitialisations de limite** : les réinitialisations que vous pouvez utiliser maintenant (voir [Utiliser une réinitialisation de limite](#use-a-limit-reset)).
+
+Si des graphiques sont disponibles pour un compte, dépliez **Détails** sur la ligne du compte pour les voir.
+
 - **Cette semaine par surface** (Claude) : comment l’utilisation de cette semaine se répartit entre les endroits où vous utilisez Claude.
 - **Jetons par jour** (Codex) : un graphique des 30 derniers jours, avec votre total cumulé. Un jeton est un morceau de mot ; les modèles comptent leur lecture et leur écriture en jetons.
 
@@ -368,7 +375,7 @@ Les données restent intactes lorsque vous annulez la sélection d’une heure o
 
 ## Demander à un agent
 
-- « Combien reste-t-il de mon forfait Claude cette semaine, et quand se réinitialise-t-il ? »
+- « Comment retrouver mon compte Codex professionnel et voir combien de jetons j’ai utilisés chaque jour ? »
 - « Combien reste-t-il de mon forfait Grok cette semaine ? »
 - « Combien reste-t-il de mon forfait Antigravity CLI, et quand se réinitialise-t-il ? »
 - « Active la reprise des sessions après les limites d’utilisation. »

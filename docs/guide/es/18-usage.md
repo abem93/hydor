@@ -2,7 +2,7 @@
 
 En **Uso** puedes ver cuánto costarían tus sesiones a precios de la API y cuánto te queda de cada plan. También puedes consultar cuándo se restablece cada límite, hacer que las sesiones se reanuden solas y definir tus propios precios para los modelos.
 
-![Uso con el costo estimado de la API durante siete días, el desglose por programa y los límites de los planes](images/usage.webp)
+![Uso con acceso directo a Límites del plan, costo estimado de la API durante siete días y desglose por programa](images/usage.webp)
 
 ## Abrir la página de Uso
 
@@ -31,18 +31,22 @@ Hydor consulta el uso de los planes cuando abres la página y cada cinco minutos
 
 ## Leer los límites de un plan
 
-En **Límites del plan** verás las tarjetas de Claude Code y Codex. Grok Build y Antigravity CLI aparecen cuando inicias sesión en Cuentas o los añades en [Configuración → Agentes → Más agentes](/settings?s=agents). Cada cuenta que añadas en [Configuración → Agentes → Cuentas](/settings?s=accounts) tiene su propia tarjeta.
+En la computadora o el teléfono, elige **Límites del plan** junto a **Uso** en la parte superior de la página para ir directamente a tus cuentas. También puedes desplazarte hacia abajo hasta pasar **Desglose**. La sección ocupa todo el ancho de la página.
 
-![Límites de los planes de Claude Code y Codex con barras de uso, horas de restablecimiento, uso adicional y créditos](images/usage-limits.webp)
+En **Buscar cuentas**, filtra por programa, nombre de cuenta, correo electrónico o plan. Si ves **No hay cuentas que coincidan**, borra la búsqueda para volver a ver todas las cuentas.
 
-Si la cuenta propia del programa tiene la sesión cerrada y añadiste otra cuenta, las sesiones usan la que añadiste y solo aparece su tarjeta. En pantallas anchas, los límites están a la izquierda del gráfico. En el teléfono, desplázate hasta debajo de **Desglose**.
+La lista incluye Claude Code y Codex. Grok Build y Antigravity CLI aparecen cuando inicias sesión en **Cuentas** o los añades en [Configuración → Agentes → Más agentes](/settings?s=agents). Cada cuenta que añadas en [Configuración → Agentes → Cuentas](/settings?s=accounts) tiene su propia fila. Si la cuenta propia del programa tiene la sesión cerrada y añadiste otra, las sesiones usan la cuenta que añadiste y solo se muestra esa cuenta.
 
-Cada tarjeta muestra el correo y el plan de la cuenta, hace cuánto se leyeron los números y una fila por límite (un periodo de tiempo con un tope de uso). Cada fila indica el porcentaje usado, una barra, el porcentaje restante y cuándo se restablece («se restablece en 2 h 15 min»; pasa el cursor para ver la hora exacta). Aparece un signo de advertencia al llegar al 90 % o más.
+![Límites del plan con una fila por cuenta, barras de uso y horas de restablecimiento de Claude Code y Codex](images/usage-limits.webp)
 
-Las filas varían según el agente:
+La tarjeta de cada cuenta ocupa una fila compacta. Muestra el correo electrónico, el plan y el tiempo transcurrido desde la última actualización. Si hay espacio, los límites aparecen juntos al lado de los datos de la cuenta.
+
+Cada límite fija un máximo de uso para un periodo. Una barra muestra el consumo, junto con el porcentaje usado, el porcentaje restante y el tiempo que falta para que se restablezca el límite (“se restablece en 2 h 15 min”). Pasa el cursor sobre el tiempo restante para ver la hora exacta. A partir del 90 % aparece una advertencia.
+
+Los límites varían según el agente.
 
 - **Claude Code**: **Sesión actual (5 h)**, **Semanal · todos los modelos**, y límites semanales de un solo modelo, como **Semanal · solo Sonnet**.
-- **Codex**: **Ventana de 5 horas**, **Semanal**, o ventanas de otras duraciones. Cuando Codex tiene varios límites, cada fila empieza con el nombre del límite.
+- **Codex**: **Ventana de 5 horas**, **Semanal**, o ventanas de otras duraciones. Si Codex indica varios límites, cada barra lleva el nombre del límite correspondiente.
 - **Grok Build**: cuánto del uso del plan ha gastado el periodo, **Semanal** por regla general (o **Mensual** o **Diario**, según el periodo de tu plan), con cuándo se restablece.
   - Los números son los propios de Grok. La tarjeta también nombra el plan (SuperGrok Heavy, por ejemplo).
   - La cuenta propia de Grok Build tiene su tarjeta, y cada cuenta de Grok que añadiste tiene una.
@@ -60,6 +64,9 @@ Según el plan, la tarjeta también muestra:
   - En Grok Build es su saldo prepagado en dólares; en Antigravity CLI, los créditos de Google AI que quedan.
 - **Pago por uso** (Grok Build): cuando el plan lo tiene activado, lo que gastaste este mes frente a su tope («$12.00 de $50.00 este mes»).
 - **Restablecimientos de límite**: restablecimientos que puedes usar ahora (consulta [Usar un restablecimiento de límite](#use-a-limit-reset)).
+
+Si la cuenta tiene gráficos, despliega **Detalles** en su fila para verlos.
+
 - **Esta semana por superficie** (Claude): cómo se reparte el uso de esta semana entre los lugares donde usas Claude.
 - **Tokens por día** (Codex): un gráfico de los últimos 30 días, con tu total acumulado. Un token es un trozo de palabra; los modelos cuentan su lectura y escritura en tokens.
 
@@ -368,7 +375,7 @@ Al borrar la selección de una hora o un día, se conservan todos los datos. No 
 
 ## Pregunta a un agente
 
-- "¿Cuánto me queda de mi plan de Claude esta semana y cuándo se restablece?"
+- “¿Cómo encuentro mi cuenta de trabajo de Codex y veo cuántos tokens usé cada día?”
 - "¿Cuánto me queda de mi plan de Grok esta semana?"
 - "¿Cuánto me queda de mi plan de Antigravity CLI y cuándo se restablece?"
 - "Activa que las sesiones se reanuden después de los límites de uso."

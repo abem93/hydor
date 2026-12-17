@@ -4,7 +4,7 @@
 // says where it is and goes there: a setting opens its section and points at it by its words (`find=`,
 // lib/pointAt.ts).
 import type { ReactNode } from 'react';
-import { Workflow, Activity, ArrowRight, AudioLines, Blocks, Bookmark, BotMessageSquare, Boxes, Compass, FileDown, MonitorCog, BookOpen, Bot, Cable, CalendarClock, Clock, CircleHelp, FileSearch, Folders, FolderTree, Gauge, GitBranch, Globe, Headphones, History, ImageIcon, LayoutGrid, Library, MonitorSmartphone, Moon, Palette, PanelLeft, Pin, Play, ScrollText, Settings, Sparkles, SquarePen, SlidersHorizontal, SquareTerminal, TrendingUp, User, ZoomIn, ZoomOut } from 'lucide-react';
+import { Activity, ArrowRight, AudioLines, Blocks, Bookmark, BotMessageSquare, Boxes, Compass, FileDown, MonitorCog, BookOpen, Bot, Cable, CalendarClock, Clock, CircleHelp, FileSearch, Folders, FolderTree, Gauge, GitBranch, Globe, Headphones, History, ImageIcon, LayoutGrid, Library, MonitorSmartphone, Moon, Palette, PanelLeft, Pin, Play, ScrollText, Settings, Sparkles, SquarePen, SlidersHorizontal, SquareTerminal, TrendingUp, User, ZoomIn, ZoomOut } from 'lucide-react';
 import type { Findable } from '@shared/find';
 import { catalogItems, type CatalogItem } from '@shared/find-catalog';
 import { AGENT_TOPICS, plainText } from '@shared/guide';
@@ -86,8 +86,6 @@ const BROWSING_OPTIONS = new Set(['Bookmarks', 'Extensions', 'Browser settings',
 const settingsAt = (s: string, find?: string) => `/settings?s=${encodeURIComponent(s)}${find ? `&find=${encodeURIComponent(find)}` : ''}`;
 
 const PAGE_ICONS: Record<string, ReactNode> = {
-  'go:team': <Bot size={15} />,
-  'go:plans': <Workflow size={15} />,
   'go:new': <SquarePen size={15} />,
   'go:files': <FolderTree size={15} />,
   'go:search-files': <FileSearch size={15} />,
@@ -145,7 +143,6 @@ export function staticEntries(): Entry[] {
   const own = ownBrowserHere();
   for (const it of catalogItems()) {
     if (!own && browserOnly(it)) continue;
-    if ((it.path === '/team' || it.path === '/plans') && !isAdminUser(useApp.getState().authInfo)) continue;
     const base = { id: it.id, group: it.group as Group, title: it.title, keywords: it.keywords, text: it.text, where: it.where, body: it.text };
     if (it.path) out.push({ ...base, icon: PAGE_ICONS[it.id] ?? <ArrowRight size={15} />, opens: `Opens ${it.title}`, run: () => go(it.path!) });
     else if (it.act) {

@@ -2,7 +2,7 @@
 
 Use **Usage** to see what your sessions would cost at API prices and how much of each plan you have left. You can also check when a limit resets, have sessions resume automatically and set your own model prices.
 
-![Usage with estimated API costs for seven days, the breakdown by program and plan limits](images/usage.webp)
+![Usage with a shortcut to Plan limits, estimated API costs for seven days and a breakdown by program](images/usage.webp)
 
 ## Open the Usage page
 
@@ -31,18 +31,22 @@ Hydor reads plan usage when you open the page and every five minutes while the a
 
 ## Read a plan's limits
 
-Under **Plan limits** you’ll find cards for Claude Code and Codex. Grok Build and Antigravity CLI appear once you sign in under Accounts or add them in [Settings → Agents → More agents](/settings?s=agents). Each account you add in [Settings → Agents → Accounts](/settings?s=accounts) has its own card.
+Choose **Plan limits** beside **Usage** at the top of the page to jump straight to your accounts. On both desktop and phone, you can also scroll down to the full-width section below **Breakdown**.
 
-![Plan limits for Claude Code and Codex, with usage bars, reset times, extra usage and credits](images/usage-limits.webp)
+Use **Search accounts** to filter by program, account name, email or plan. If you see **No matching accounts**, clear the search to show all accounts again.
 
-If a program's own account is signed out and you added another, sessions use the added account and only its card appears. On a wide screen, the limits are to the left of the chart. On a phone, scroll past **Breakdown** to see them.
+The list includes Claude Code and Codex. Grok Build and Antigravity CLI appear once you sign in under **Accounts** or add them in [Settings → Agents → More agents](/settings?s=agents). Each account you add in [Settings → Agents → Accounts](/settings?s=accounts) has its own row. If a program’s own account is signed out and you’ve added another, sessions use the added account and only that account appears.
 
-Each card shows the account's email and plan, how long ago the numbers were read, and one row per limit (a window of time with a cap on use). Each row gives the percentage used, a bar, the percentage left, and when it resets ("resets in 2 h 15 min"; hover for the exact time). A warning sign appears at 90% or more.
+![Plan limits with one row per account, usage bars and reset times for Claude Code and Codex](images/usage-limits.webp)
 
-The rows differ by agent:
+Each account card fits in one compact row. It shows the email, plan and time since the last update. When there’s room, the limits appear together beside the account information.
+
+Each limit caps usage over a period of time. A bar shows how much you’ve used, with the percentages used and left and the time until the limit resets (“resets in 2 h 15 min”). Hover over the countdown for the exact time. A warning appears at 90% or more.
+
+The limits vary by agent.
 
 - **Claude Code**: **Current session (5 h)**, **Weekly · all models**, and weekly limits for one model, such as **Weekly · Sonnet only**.
-- **Codex**: **5-hour window**, **Weekly**, or windows of other lengths. When Codex has several limits, each row starts with the limit's name.
+- **Codex**: **5-hour window**, **Weekly**, or windows of other lengths. When Codex reports several limits, each bar is labelled with the limit’s name.
 - **Grok Build**: how much of the plan's usage the period has used, **Weekly** as a rule (or **Monthly** or **Daily**, as your plan's period is), with when it resets.
   - The numbers are Grok's own. The card also names the plan (SuperGrok Heavy, say).
   - Grok Build's own account has its card, and each Grok account you added has one.
@@ -60,6 +64,9 @@ Depending on the plan, the card also shows:
   - For Grok Build it is its prepaid balance in dollars; for Antigravity CLI, the Google AI credits left.
 - **Pay as you go** (Grok Build): when the plan has it turned on, what you spent on it this month against its cap ("$12.00 of $50.00 this month").
 - **Limit resets**: resets you can use now (see [Use a limit reset](#use-a-limit-reset)).
+
+If the account has charts, expand **Details** in its row to see them.
+
 - **This week by surface** (Claude): how this week's use splits between the places you use Claude.
 - **Tokens per day** (Codex): a chart of the last 30 days, with your lifetime total. A token is a piece of a word; models count their reading and writing in tokens.
 
@@ -368,7 +375,7 @@ You can clear the time selection without deleting any data. There is no button t
 
 ## Ask an agent
 
-- "How much of my Claude plan is left this week, and when does it reset?"
+- "How do I find my work Codex account and see how many tokens I used each day?"
 - "How much of my Grok plan is left this week?"
 - "How much of my Antigravity CLI plan is left, and when does it reset?"
 - "Turn on resuming sessions after usage limits."

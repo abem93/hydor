@@ -292,7 +292,7 @@ Das Feld leert sich, wenn die Sitzung startet: Während der Agent loslegt, läuf
 
 Wähle in der Seitenleiste eine Sitzung aus, um die Unterhaltung zu öffnen. Auf dem Handy öffnest du zuerst **Menü**. Du kannst zwischen Sitzungen wechseln, während ein Agent arbeitet. Jede Unterhaltung behält ihren eigenen Entwurf.
 
-Um eine Sitzung zu finden, klappe ihr Projekt in der Seitenleiste auf oder wähle **Sitzungen filtern und gruppieren**. Anfragen aus mehreren Sitzungen beantwortest du unter **Team** oder **Posteingang**.
+Um eine Sitzung zu finden, klappe ihr Projekt in der Seitenleiste auf oder wähle **Sitzungen filtern und gruppieren**. Anfragen aus mehreren Sitzungen beantwortest du im **Posteingang**.
 
 ### Die Kopfzeile
 
@@ -1349,7 +1349,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 ## Einen Agenten fragen
 
 - „Was steht in diesem Plan noch aus und bei welchen Schritten ist meine Mithilfe gefragt?“
-- „Wie finde ich Sitzungen, die auf mich warten, und wie komme ich zurück zur Unterhaltung?“
+- „Wie öffne ich von einer Anfrage im Posteingang aus die zugehörige Unterhaltung?“
 - „Starte eine Claude-Code-Sitzung in ~/code/blog in einem neuen Worktree, die einen RSS-Feed hinzufügt, mit einem Ausgabenlimit von 5 $."
 - „Frag mich, wenn diese Sitzung 2 $ ausgegeben hat, und noch einmal bei 4 $."
 - „Welche Sitzungen sind seit heute Morgen fertig geworden? Schließe die abgeschlossenen ab und archiviere die von letzter Woche."

@@ -292,7 +292,7 @@ La zone se vide au démarrage de la session : pendant que l’agent se met en ro
 
 Sélectionnez une session dans la barre latérale pour ouvrir la conversation. Sur téléphone, ouvrez d’abord **Menu**. Vous pouvez changer de session pendant qu’un agent travaille. Chaque conversation conserve son propre brouillon.
 
-Pour retrouver une session, développez son projet dans la barre latérale ou choisissez **Filtrer et regrouper les sessions**. Pour répondre aux demandes de plusieurs sessions, ouvrez **Équipe** ou **Boîte de réception**.
+Pour retrouver une session, développez son projet dans la barre latérale ou choisissez **Filtrer et regrouper les sessions**. Pour répondre aux demandes de plusieurs sessions, ouvrez la **Boîte de réception**.
 
 ### L’en-tête
 
@@ -1349,7 +1349,7 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 ## Demander à un agent
 
 - « Que reste-t-il à faire dans ce plan et quelles étapes nécessitent mon intervention ? »
-- « Comment trouver les sessions qui attendent mon intervention et revenir à la conversation ? »
+- « Comment ouvrir la conversation à partir d’une demande dans ma boîte de réception ? »
 - « Démarre une session Claude Code dans ~/code/blog dans un nouveau worktree qui ajoute un flux RSS, avec un plafond de dépenses de 5 $. »
 - « Préviens-moi quand cette session aura dépensé 2 $, puis de nouveau à 4 $. »
 - « Quelles sessions se sont terminées depuis ce matin ? Règle celles qui sont terminées et archive celles de la semaine dernière. »

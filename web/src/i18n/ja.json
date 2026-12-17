@@ -35127,5 +35127,8 @@
   "Stop all?": "すべて停止しますか？",
   "This stops the current turn, subagents and supported tasks. Messages will pause. Jobs keep running.": "現在のターン、サブエージェント、停止可能なタスクを停止します。メッセージの送信は一時停止します。ジョブは引き続き実行されます。",
   "Waiting for other work": "他の作業の完了待ち",
-  "When the agent is ready": "エージェントの準備ができ次第"
+  "When the agent is ready": "エージェントの準備ができ次第",
+  "No matching accounts": "一致するアカウントはありません",
+  "Search accounts": "アカウントを検索",
+  "usage limits plan quota reset tokens rail dollar cost API prices model project program accounts subscriptions": "使用量 上限 プラン 割り当て リセット トークン アイコンバー ドル 費用 API料金 モデル プロジェクト プログラム アカウント サブスクリプション"
 }

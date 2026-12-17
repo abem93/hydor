@@ -431,6 +431,7 @@ test('places: each address as the search box lists it', () => {
   assert.equal(placeOf('/published', '', pages), 'go:published');
   assert.equal(placeOf('/browser', '?panel=later', pages), 'go:browser-later', 'a panel of the Browser');
   assert.equal(placeOf('/library', '?tab=published', pages), null, 'the Library’s old address is no place of its own');
+  for (const old of ['/team', '/plans']) assert.equal(placeOf(old, '', pages), null, `${old} is only a redirect`);
   assert.equal(placeOf('/pages/p1', '', pages), 'page:p1');
   assert.equal(placeOf('/media/0a1b2c3d4e', '', pages), 'media:0a1b2c3d4e');
   assert.equal(placeOf('/projects', '', pages), 'go:spaces');

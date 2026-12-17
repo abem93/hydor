@@ -292,7 +292,7 @@ The box empties when the session starts: while the agent gets going, the arrow o
 
 Choose a session in the sidebar to open its conversation. On a phone, open **Menu** first. You can switch sessions while an agent is working. Each conversation keeps its own draft.
 
-To find a session, expand its project in the sidebar or use **Filter and group sessions**. To answer requests across sessions, open **Team** or **Inbox**.
+To find a session, expand its project in the sidebar or use **Filter and group sessions**. To answer requests across sessions, open **Inbox**.
 
 ### The header
 
@@ -1349,7 +1349,7 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 ## Ask an agent
 
 - "What’s left in this plan, and which steps need my input?"
-- "How do I find sessions that need me and get back to the conversation?"
+- "How do I open the conversation behind a request in my inbox?"
 - "Start a Claude Code session in ~/code/blog in a new worktree that adds an RSS feed, with a $5 spending cap."
 - "Ask me when this session has spent $2, and again at $4."
 - "Which sessions finished since this morning? Settle the ones that are done and archive the ones from last week."

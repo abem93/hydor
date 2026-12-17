@@ -52,26 +52,19 @@
 .workspace-search button:hover { border-color: var(--line-2); }
 .workspace-search span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; }
 .workspace-search kbd { line-height: 18px; font-family: inherit; font-size: 11px; border: 1px solid var(--line-2); border-radius: 5px; padding: 1px 5px; }
-.workspace-running > span:first-child { display: flex; align-items: center; gap: 2px; height: 17px; }
-.workspace-running i { background: var(--ok); width: 2px; height: 7px; border-radius: 2px; }
-.workspace-running i:nth-child(2) { height: 14px; animation-delay: -.7s }
-.workspace-running i:nth-child(3) { height: 10px; animation-delay: -.45s }
-.workspace-running i:nth-child(4) { height: 5px; animation-delay: -.2s }
-@keyframes working-bars { to { transform: scaleY(.44) } }
 @media (prefers-reduced-motion: no-preference) {
   html[data-motion=full] .workspace-tabs::before { transition: transform .21s ease-out, width .18s ease-out; }
-  html[data-motion=full] .workspace-running i { animation-name: working-bars; animation-duration: .76s; animation-direction: alternate; animation-iteration-count: infinite; }
 }
-@media (max-width: 1200px) {
+@media (max-width: 1040px) {
   .workspace-schedules span { display: none; }
   .workspace-tabs button { padding-inline: 8px; }
   .workspace-bar { gap: 3px; padding-inline: 10px; }
 }
-@media (max-width: 1080px) {
+@media (max-width: 920px) {
   .workspace-bar .workspace-brand, .workspace-search kbd { display: none; }
 }
-@media (max-width: 940px) {
-  .workspace-bar .workspace-running, .workspace-tabs svg { display: none; }
+@media (max-width: 840px) {
+  .workspace-tabs svg { display: none; }
   .workspace-search { padding-inline: 0; }
 }
 @media (max-height: 730px) {

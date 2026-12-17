@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ChevronDown, X } from 'lucide-react';
 import type { ModelUsage, StatsResponse } from '@shared/types';
 import { Segmented, Throbber } from '../../components/ui';
@@ -151,7 +151,8 @@ function Plot({ buckets, colors, metric, hourly, selected, pick }: {
   );
 }
 
-export function UsageOverview({ revision }: { revision: number }) {
+export function UsageOverview({ revision, children }: { revision: number; children: ReactNode }) {
+  const limits = useRef<HTMLElement>(null);
   const [range, setRange] = useState<UsageRange>('7d');
   const [metric, setMetric] = useState<Metric>('cost');
   const [group, setGroup] = useState<Group>('agent');
@@ -200,6 +201,10 @@ export function UsageOverview({ revision }: { revision: number }) {
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <NavButton />
             <h1 data-tip="usage">Usage</h1>
+            <button className="usage-link" onClick={() => {
+              limits.current?.focus({ preventScroll: true });
+              limits.current?.scrollIntoView({ block: 'start' });
+            }}>Plan limits</button>
             <button className="usage-link" onClick={() => go('/stats', true)}>Activity</button>
             <button className="usage-link" onClick={() => go('/arena', true)}>Arena</button>
           </div>
@@ -308,6 +313,9 @@ export function UsageOverview({ revision }: { revision: number }) {
             </div>
           </>
         )}
+        <section ref={limits} tabIndex={-1} className="usage-plans" aria-labelledby="usage-limits">
+          {children}
+        </section>
       </div>
     </div>
   );

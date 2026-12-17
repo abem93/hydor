@@ -36953,5 +36953,8 @@
   "Stop all?": "Διακοπή όλων;",
   "This stops the current turn, subagents and supported tasks. Messages will pause. Jobs keep running.": "Σταματούν ο τρέχων γύρος, οι υποπράκτορες και όσες εργασίες παρασκηνίου μπορεί να διακόψει το Hydor. Η αποστολή μηνυμάτων παύει προσωρινά. Οι εργασίες στη σελίδα «Εργασίες» συνεχίζονται.",
   "Waiting for other work": "Αναμονή για άλλες εργασίες",
-  "When the agent is ready": "Μόλις ο πράκτορας είναι έτοιμος"
+  "When the agent is ready": "Μόλις ο πράκτορας είναι έτοιμος",
+  "No matching accounts": "Δεν βρέθηκαν λογαριασμοί που να ταιριάζουν",
+  "Search accounts": "Αναζήτηση λογαριασμών",
+  "usage limits plan quota reset tokens rail dollar cost API prices model project program accounts subscriptions": "χρήση όρια συνδρομή ποσόστωση επαναφορά tokens στήλη εικονιδίων δολάριο κόστος τιμές API μοντέλο έργο πρόγραμμα λογαριασμοί συνδρομές"
 }

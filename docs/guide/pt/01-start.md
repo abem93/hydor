@@ -21,11 +21,7 @@ Cada conversa com um agente é uma **sessão**. As sessões continuam em execuç
 Se você usa uma conta de administrador no computador, a barra superior fica acima da barra de ícones. Em janelas estreitas, alguns botões mostram apenas o ícone.
 
 - **Sessões** leva você de volta à última sessão desta janela ou à página inicial se você ainda não abriu nenhuma.
-- [**Equipe**](/team) reúne as solicitações deste computador. Você pode dar sua aprovação no cartão ou abrir uma solicitação para ver o que falta. Filtre as sessões por **Em andamento** ou **Aguardando**. O número de sessões em andamento também abre essa página.
-- [**Planos**](/plans) mostra a etapa atual e como as sessões passam o trabalho de uma para outra. Veja qual subagente, tarefa ou resposta a sessão está aguardando. Em **Plano da sessão**, escolha uma sessão para ver as etapas e as notas. Para editar o plano, abra-o na conversa.
 - Abra [**Arquivos**](/files) ou [**Agendamentos**](/agents/schedules), alterne entre os modos claro e escuro ou use **Buscar no Hydor** para abrir a mesma caixa de pesquisa que Ctrl+K.
-
-No celular, abra o **Menu** para acessar **Equipe** e **Planos**. A pesquisa também encontra as duas páginas.
 
 O restante da tela se divide em três partes.
 

@@ -3421,6 +3421,7 @@ flowchart TD
 
 - **Usage** shows how much of each plan's limits (Claude Code, Codex, Grok Build and Antigravity CLI, each account) you have used and when they reset, what the same work would cost through the API, and activity over time.
   - Select the last 24 hours, 7 days or 30 days. Choose a bar to inspect one hour or day and break down its costs by program, model or project. These estimates use API rates for input, cached input and output. They exclude tokens without a known price and do not represent subscription charges.
+  - Choose **Plan limits** at the top to jump to the full-width section below **Breakdown**. Compare each account’s usage and reset times or search by program, account name, email or plan. **Details** opens the additional charts when available.
   - Antigravity CLI's is read when you look, as Google asks, and its card links to Google's page when Google wants the account verified.
   - Activity can be for every agent or one (Custom and the ACP agents by name), every model or one and every project or one (the sessions in no project too).
   - It covers today, this week, this month or this year so far, against the period before up to the same point, with a bar for each day, week, month or year.
@@ -3587,9 +3588,7 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ![The rail at the left edge, with the tooltip of the Jobs tile and the numbers on Jobs and Inbox](guide/images/start-rail.webp)
 
-- **The top bar** appears above the rail for administrators on a computer. **Sessions** returns to your last session. **Team**, **Plans**, **Files** and **Schedules** open their own pages. **Search Hydor** opens the same search as Ctrl+K. You can switch between light and dark here too. In a narrow window, icons take the place of labels. On a phone, **Team** and **Plans** are in the menu. Search finds both pages.
-  - **Team** also opens from the count of working sessions. Review requests on this machine, approve a request on its card or open it in its original context. Filter sessions by status, open a session or its project, or stop a running turn.
-  - **Plans** shows the current step and how sessions hand work to one another. Follow a link to the subagent, job or reply a session is waiting for. Choose a session under **Session plan** to see its steps and notes. Open the plan in the conversation to change it. The picker leaves out confidential sessions and subagents.
+- **The top bar** appears above the rail for administrators on a computer. **Sessions** returns to your last session. **Files** and **Schedules** open their own pages. **Search Hydor** opens the same search as Ctrl+K. You can switch between light and dark here too. In a narrow window, icons take the place of labels.
 - **The rail's icons** (a tooltip names each, with its shortcut):
   - Sessions (shows or hides the sidebar, or goes back to the session you had open);
   - then the sections (Browser, which is in the desktop app only, Projects, Agents, Apps, Git, Experiments and Jobs). **Files** and **Search Hydor** are in the top bar on a computer and in the drawer on a phone;

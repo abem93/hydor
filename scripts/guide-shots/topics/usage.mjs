@@ -78,20 +78,20 @@ export default ({ sleep, main, around, button, last, session, withDb }) => {
   const fakeUsage = (p, usage, accounts = {}) =>
     p.routes.unshift({ test: /\/api\/usage(\?|$)/, handler: async (req) => (req.method === 'GET' ? { json: { ...usage, accounts } } : null) });
 
-  const cardOf = (n) => `js:document.querySelectorAll('.usage-limits section')[${n}]`;
   const dialog = last('[role="dialog"]');
   const noticeWith = (re) => `js:[...document.querySelectorAll('[role="status"]')].find((e) => ${re}.test(e.textContent))`;
 
   return [
     {
-      // Limits: the Claude Code and Codex cards, with the extra usage, the resets, the surfaces and the daily tokens.
+      // The account comparison section with all four providers, independent of the activity chart's height.
       id: 'usage-limits',
       height: 1180,
       async take(p, ctx) {
         await fakeUsage(p, plans(Date.now()));
         await ctx.go('/usage', { settle: 2000 });
+        await p.click(button('Plan limits'));
         await p.park();
-        return p.shot(ctx.file, { clip: await around(p, [cardOf(0), cardOf(1)], 14) });
+        return p.shot(ctx.file, { clip: await around(p, ['.usage-plans'], 12) });
       },
     },
     {
@@ -130,6 +130,7 @@ export default ({ sleep, main, around, button, last, session, withDb }) => {
       async take(p, ctx) {
         await fakeUsage(p, plans(Date.now(), { limited: true }));
         await ctx.go('/usage', { settle: 2000 });
+        await p.click(button('Plan limits'));
         await p.click(button('Use'), { wait: 700 }).catch(() => {});
         await p.park();
         await sleep(400);

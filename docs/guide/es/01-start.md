@@ -21,11 +21,7 @@ Cada conversación con un agente es una **sesión**. Las sesiones siguen ejecut�
 Si tienes una cuenta de administrador, en la computadora verás una barra superior sobre la barra de iconos. En ventanas estrechas, algunos botones solo muestran el icono.
 
 - **Sesiones** te lleva a la última sesión de esta ventana o a la página de inicio si aún no has abierto ninguna.
-- [**Equipo**](/team) muestra las solicitudes de esta computadora. Puedes dar tu aprobación en la tarjeta o abrir una solicitud para ver qué hace falta. Filtra las sesiones por **Funcionando** o **Esperando**. El número de sesiones en curso también abre esta página.
-- [**Planes**](/plans) muestra el paso actual y cómo se pasan el trabajo las sesiones. Puedes ver si una sesión espera a un subagente, a que termine un trabajo o a que llegue una respuesta. En **Plan de la sesión**, elige una sesión para ver sus pasos y notas. Para editar el plan, ábrelo en la conversación.
 - Abre [**Archivos**](/files) o [**Programaciones**](/agents/schedules), cambia entre el modo claro y el oscuro o usa **Buscar en Hydor** para abrir el mismo cuadro de búsqueda que con Ctrl+K.
-
-En el teléfono, abre **Menú** para acceder a **Equipo** y **Planes**. También puedes encontrar ambas páginas con la búsqueda.
 
 El resto de la pantalla se divide en tres partes.
 

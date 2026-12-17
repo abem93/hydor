@@ -292,7 +292,7 @@ A caixa se esvazia quando a sessão começa: enquanto o agente se prepara, a set
 
 Escolha uma sessão na barra lateral para abrir a conversa. No celular, abra primeiro o **Menu**. Você pode trocar de sessão enquanto um agente trabalha. Cada conversa mantém seu próprio rascunho.
 
-Para encontrar uma sessão, expanda o projeto dela na barra lateral ou escolha **Filtrar e agrupar sessões**. Para responder às solicitações de várias sessões, abra **Equipe** ou **Caixa de entrada**.
+Para encontrar uma sessão, expanda o projeto dela na barra lateral ou escolha **Filtrar e agrupar sessões**. Para responder às solicitações de várias sessões, abra a **Caixa de entrada**.
 
 ### O cabeçalho
 
@@ -1349,7 +1349,7 @@ O botão ⋯ no canto superior direito de uma sessão abre o menu dela. Alguns i
 ## Pedir a um agente
 
 - “O que falta fazer neste plano e quais etapas precisam da minha participação?”
-- “Como encontro as sessões que precisam de mim e volto para a conversa?”
+- “Como abro a conversa a partir de uma solicitação na minha caixa de entrada?”
 - "Comece uma sessão do Claude Code em ~/code/blog em um novo worktree que adicione um feed RSS, com um limite de gastos de US$ 5."
 - "Me pergunte quando esta sessão tiver gastado US$ 2, e de novo aos US$ 4."
 - "Quais sessões terminaram desde esta manhã? Conclua as que estão prontas e arquive as da semana passada."

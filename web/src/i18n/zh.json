@@ -36951,5 +36951,8 @@
   "Stop all?": "全部停止？",
   "This stops the current turn, subagents and supported tasks. Messages will pause. Jobs keep running.": "Hydor 会停止当前轮次、子智能体及其支持停止的任务。队列中的消息会暂停发送。作业会继续运行。",
   "Waiting for other work": "等待其他任务完成",
-  "When the agent is ready": "智能体就绪时"
+  "When the agent is ready": "智能体就绪时",
+  "No matching accounts": "没有匹配的账户",
+  "Search accounts": "搜索账户",
+  "usage limits plan quota reset tokens rail dollar cost API prices model project program accounts subscriptions": "用量 限制 套餐 配额 重置 token 图标栏 美元 费用 API 价格 模型 项目 程序 账户 订阅"
 }
