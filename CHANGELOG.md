@@ -3,6 +3,13 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.159.1 · 17 December 2026
+
+The message box and welcome tour fit better on small screens.
+
+- In a narrow session, **Options** turns into a sliders button so it stays clear of the context percentage. If space runs out, the voice and send controls move together to a second row.
+- The welcome tour uses tighter spacing on short screens and places instructions beside the choices in landscape, so you can see the examples and navigation without scrolling.
+
 ## 0.159.0 · 17 December 2026
 
 Codex can continue on an OpenAI API key when your ChatGPT plan reaches its limit.
