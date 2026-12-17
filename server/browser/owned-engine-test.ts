@@ -11,7 +11,7 @@ fs.mkdirSync(config.dataDir, {recursive:true});
 const root = fs.realpathSync(fs.mkdtempSync(path.join(config.dataDir, 'owned-engine-')));
 const record = path.join(root, 'launches.jsonl');
 const worker = path.join(root, 'worker.cjs');
-fs.writeFileSync(worker, `const fs=require('node:fs');const mode=process.argv[2];fs.appendFileSync(${JSON.stringify(record)},JSON.stringify({mode,args:process.argv.slice(3),env:process.env})+'\\n');if(mode==='sandbox'){process.stderr.write('No usable sandbox\\n');process.exit(1)}process.stderr.write('DevTools listening on ws://'+(mode==='foreign'?'192.0.2.1':'127.0.0.1')+':12345/devtools/browser/generated\\n');setInterval(()=>{},1000);`);
+fs.writeFileSync(worker, `const fs=require('node:fs');const mode=process.argv[2];fs.appendFileSync(${JSON.stringify(record)},JSON.stringify({mode,pid:process.pid,args:process.argv.slice(3),env:process.env})+'\\n');if(mode==='sandbox'){process.stderr.write('No usable sandbox\\n');process.exit(1)}if(mode==='hung'){setInterval(()=>{},1000);return;}process.stderr.write('DevTools listening on ws://'+(mode==='foreign'?'192.0.2.1':'127.0.0.1')+':12345/devtools/browser/generated\\n');setInterval(()=>{},1000);`);
 const quote = (s:string) => "'"+s.replaceAll("'", "'\\''")+"'";
 const executable = (mode:string):ChromeInfo => {
   const file=path.join(root,mode+'.sh');fs.writeFileSync(file,`#!/bin/sh\nexec ${quote(process.execPath)} ${quote(worker)} ${quote(mode)} "$@"\n`,{mode:0o700});
@@ -44,6 +44,13 @@ try {
   assert.throws(()=>ownedBrowserProfile('linked'),/private real directories/);
   await assert.rejects(launchOwnedBrowser({...executable('ok'),shell:true},{profile:'shell',headless:true}),/full Chromium/);
   await assert.rejects(launchOwnedBrowser(executable('foreign'),{profile:'foreign',headless:true}),/unexpected debugging endpoint/);
+  const timeout=globalThis.setTimeout;
+  try {
+    globalThis.setTimeout=((fn: (...args: any[])=>void, ms?: number, ...args: any[])=>timeout(fn,ms===30_000?1000:ms,...args)) as typeof setTimeout;
+    await assert.rejects(launchOwnedBrowser(executable('hung'),{profile:'timeout',headless:true}),/did not start in time/);
+  } finally { globalThis.setTimeout=timeout; }
+  const timedOut=records().find(x=>x.mode==='hung');assert(timedOut,'timeout fixture started');
+  assert.throws(()=>process.kill(timedOut.pid,0),(error:unknown)=>(error as NodeJS.ErrnoException).code==='ESRCH','startup rejection must wait until the owned process exits');
   console.log('PASS owned browser launch: private profile confinement, no lock adoption, OS credential flags, stripped backend secrets, sandbox required and loopback-only CDP.');
 } finally {
   if(proc&&proc.exitCode===null&&proc.signalCode===null){proc.kill('SIGTERM');await once(proc,'exit');}

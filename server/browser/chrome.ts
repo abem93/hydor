@@ -262,10 +262,15 @@ function start(bin: string, o: LaunchOpts, sandbox: boolean): Promise<Launched> 
       done = true;
       clearTimeout(timer);
       if (e) {
+        const waitForExit = o.purpose === 'personal' && proc.pid !== undefined && proc.exitCode === null && proc.signalCode === null;
+        if (waitForExit) proc.once('exit', () => reject(e));
         try {
           proc.kill('SIGKILL');
-        } catch {}
-        reject(e);
+        } catch (error) {
+          reject(error);
+          return;
+        }
+        if (!waitForExit) reject(e);
       } else resolve({ proc, wsUrl: url! });
     };
     const timer = setTimeout(() => finish(new Error(`The browser did not start in time${err ? `: ${err.trim().split('\n').pop()}` : ''}`)), 30_000);

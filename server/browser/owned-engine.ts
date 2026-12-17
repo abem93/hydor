@@ -26,14 +26,14 @@ export function ownedBrowserProfile(profile: string): string {
 
 const activeProfiles = new Set<string>();
 
-export async function launchOwnedBrowser(chrome: ChromeInfo, options: { profile: string; headless: boolean }): Promise<Launched> {
+export async function launchOwnedBrowser(chrome: ChromeInfo, options: { profile: string; headless: boolean; proxy?: number; extensions?: string[] }): Promise<Launched> {
   if (!path.isAbsolute(chrome.path)) throw new Error('Owned browsing requires a full executable path');
   const userDataDir = ownedBrowserProfile(options.profile);
   if (activeProfiles.has(userDataDir)) throw new Error('The browser profile is already owned');
   activeProfiles.add(userDataDir);
   let launched: Launched | undefined;
   try {
-    launched = await launchChrome(chrome, { userDataDir, headless: options.headless, purpose: 'personal' });
+    launched = await launchChrome(chrome, { userDataDir, headless: options.headless, proxy: options.proxy, extensions: options.extensions, purpose: 'personal' });
     launched.proc.once('exit', () => activeProfiles.delete(userDataDir));
     if (launched.proc.exitCode !== null || launched.proc.signalCode !== null) throw new Error('The owned browser stopped during startup');
     const endpoint = new URL(launched.wsUrl);

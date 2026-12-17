@@ -16,6 +16,7 @@ import { addNote, notesOf, updateNote } from '../notes.ts';
 import { Cdp, CdpSession } from './cdp.ts';
 import type { SleepFacts } from './sleep.ts';
 import { BROWSER_DIR, launchChrome, pickChrome, plainUserAgent } from './chrome.ts';
+import { launchOwnedBrowser, ownedBrowserProfile } from './owned-engine.ts';
 import { launchDesktop, onDesktopFront, onDesktopInput, sendExtensions } from './desktopEngine.ts';
 import { addDownload } from './downloads.ts';
 import { extensionsFor, onExtensionsChange } from './extensions.ts';
@@ -77,7 +78,7 @@ function extensionsOf(profile: string): { id: string; path: string }[] {
   }
 }
 
-class Chromium {
+export class Chromium {
   readonly cdp: Cdp;
   ua = '';
   closed = false;
@@ -106,6 +107,7 @@ class Chromium {
     private proxy: BrowserProxy,
     /** The desktop app's connection to its own browser (desktopEngine.ts), when this is that one. */
     readonly conn: string | null = null,
+    private readonly stopped: Promise<void> = Promise.resolve(),
   ) {
     this.cdp = cdp;
     cdp.onClose(() => this.gone());
@@ -115,7 +117,9 @@ class Chromium {
   static async start(profile: string, chrome: ChromeInfo, headless: boolean): Promise<Chromium> {
     // The desktop app's own browser keeps its profiles itself (in its own folder): no folder here.
     const own = chrome.path === DESKTOP_CHROME;
-    const dir = own ? '' : profile ? profileDir(profile) : path.join(BROWSER_DIR, 'run', `fresh-${process.pid}`);
+    const personal = profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri';
+    if (personal && own) throw new Error('Tauri personal browsing requires an owned Chromium executable');
+    const dir = own ? '' : personal ? ownedBrowserProfile('personal') : profile ? profileDir(profile) : path.join(BROWSER_DIR, 'run', `fresh-${process.pid}`);
     if (!profile && dir) fs.rmSync(dir, { recursive: true, force: true });
     // Everything outside a session's own context goes through the process's proxy: a named profile's
     // sessions (they share its context), and the pages the app opens for itself.
@@ -145,23 +149,35 @@ class Chromium {
     }
     let launched: Awaited<ReturnType<typeof launchChrome>>;
     try {
-      launched = await launchChrome(chrome, { userDataDir: dir, headless, proxy: proxy.port, extensions: extensionsOf(profile).map((x) => x.path) });
+      const extensions = extensionsOf(profile).map((x) => x.path);
+      launched = personal
+        ? await launchOwnedBrowser(chrome, { profile: 'personal', headless, proxy: proxy.port, extensions })
+        : await launchChrome(chrome, { userDataDir: dir, headless, proxy: proxy.port, extensions });
     } catch (e) {
       proxy.close();
       throw e;
     }
     const { proc, wsUrl } = launched;
+    const stopped = proc.exitCode !== null || proc.signalCode !== null ? Promise.resolve() : new Promise<void>((resolve) => proc.once('exit', () => resolve()));
     rememberPid(proc.pid, true);
     let cdp: Cdp;
     try {
       cdp = await Cdp.connect(wsUrl);
     } catch (e) {
       proc.kill('SIGKILL');
+      await stopped;
+      rememberPid(proc.pid, false);
       proxy.close();
       throw e;
     }
-    const c = (self = new Chromium(profile, chrome, dir, proc, cdp, proxy));
-    await c.init();
+    const c = (self = new Chromium(profile, chrome, dir, proc, cdp, proxy, null, stopped));
+    try {
+      await c.init();
+    } catch (e) {
+      c.gone();
+      await stopped;
+      throw e;
+    }
     return c;
   }
 
@@ -529,7 +545,10 @@ class Chromium {
   }
 
   async close() {
-    if (this.closed) return;
+    if (this.closed) {
+      await this.stopped;
+      return;
+    }
     try {
       await this.cdp.send('Browser.close', {}, undefined, 5000);
     } catch {}
@@ -538,6 +557,7 @@ class Chromium {
       this.proc.kill('SIGKILL');
     } catch {}
     this.gone();
+    await this.stopped;
   }
 
   gone() {
