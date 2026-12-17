@@ -3,6 +3,14 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.159.0 · 17 December 2026
+
+Codex can continue on an OpenAI API key when your ChatGPT plan reaches its limit.
+
+- In **Settings → Agents → Accounts**, open **⋯ → Add API key…** on a Codex account. **Use API credit at a limit** is shared with Claude Code and is off by default. OpenAI bills API usage separately from your ChatGPT subscription and credits.
+- With account switching on, Hydor tries another available Codex plan first. If it needs API credit, it prefers the session account’s key and can use another Codex account’s key. The session keeps its history and returns to a plan when usage is available again.
+- After a plan change, choose **Refresh** in **Usage**. Usage and Accounts now show the plan Codex reports with your limits, even when your saved sign-in still lists the previous plan.
+
 ## 0.158.1 · 17 December 2026
 
 Switch programs beside the model picker on desktop and get the current Codex model list after signing in or updating.
