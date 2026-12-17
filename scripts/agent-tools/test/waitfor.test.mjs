@@ -370,7 +370,7 @@ exec sh -c "$*"
 
 function fakeEnv(extra = {}) {
   const dir = fs.mkdtempSync(path.join(TMP, 'fake-'));
-  return { dir, env: { PATH: `${FAKE}:${process.env.PATH}`, FAKE_DIR: dir, ...extra } };
+  return { dir, env: { PATH: `${FAKE}:${process.env.PATH}`, FAKE_DIR: dir, WAITFOR_FAKE_PLATFORM: 'linux', ...extra } };
 }
 const sysOut = (dir, text, n = '') => fs.writeFileSync(path.join(dir, n ? `systemctl.out.${n}` : 'systemctl.out'), text);
 
@@ -727,6 +727,12 @@ test('CPU use while waiting is negligible', async () => {
   const p = start(['--log', f, '--match', 'NEVER', '--proc', 'sleep 9\\.123', '--file', tmp('cpu-never'), '--timeout', '30s']);
   await delay(300);
   const stat = () => {
+    if (process.platform === 'darwin') {
+      const out = spawnSync('ps', ['-o', 'time=', '-p', String(p.child.pid)], { encoding: 'utf8' });
+      assert.equal(out.status, 0, out.stderr);
+      assert.match(out.stdout.trim(), /^\d+(?::\d+){1,2}(?:\.\d+)?$/);
+      return out.stdout.trim().split(':').reduce((seconds, part) => seconds * 60 + Number(part), 0) * 100;
+    }
     const s = fs.readFileSync(`/proc/${p.child.pid}/stat`, 'utf8');
     const fld = s.slice(s.lastIndexOf(')') + 2).split(' ');
     return Number(fld[11]) + Number(fld[12]); // utime + stime in clock ticks (100/s)
@@ -1234,12 +1240,16 @@ test('--help names the platform limits and stays under 45 lines', async () => {
   assert.match(l, /PowerShell/);
 });
 
-test('pid (Linux /proc): a zombie that nobody has reaped counts as exited', async () => {
+test('pid: a real zombie that nobody has reaped counts as exited', async () => {
   // `sleep 0.2` becomes a zombie of the `sleep 4` that sh turns into with exec (it never calls wait)
   const holder = spawn('sh', ['-c', 'sleep 0.2 & echo $!; exec sleep 4'], { stdio: ['ignore', 'pipe', 'ignore'] });
   const zpid = await new Promise((resolve) => holder.stdout.once('data', (d) => resolve(Number(String(d).trim()))));
   await delay(600);
-  assert.match(fs.readFileSync(`/proc/${zpid}/stat`, 'utf8'), /^\d+ \(sleep\) Z /, 'is a zombie');
+  if (process.platform === 'darwin') {
+    const state = spawnSync('ps', ['-o', 'stat=', '-p', String(zpid)], { encoding: 'utf8' });
+    assert.equal(state.status, 0, state.stderr);
+    assert.match(state.stdout.trim(), /^Z/, 'is a zombie');
+  } else assert.match(fs.readFileSync(`/proc/${zpid}/stat`, 'utf8'), /^\d+ \(sleep\) Z /, 'is a zombie');
   const t0 = Date.now();
   const r = await run(['--pid', String(zpid), '--every', '100ms', '--timeout', '8s']);
   holder.kill();

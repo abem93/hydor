@@ -879,7 +879,9 @@ describe('--check', () => {
     assert.match(r.out, /--- check\nnpm-args:\nsrc\/a\.txt\|src\/b\.txt\n$/);
     const bad = repo('npm', 5);
     const r2 = run(bad, ['--check'], sec('src/a.txt', blk('a', 'A')));
-    assert.equal(r2.code, 5, r2.all);
+    const direct = spawnSync('npm', ['run', 'check', '--silent', '--', 'src/a.txt'], { cwd: bad, encoding: 'utf8' });
+    assert.ok(Number.isInteger(direct.status) && direct.status > 0, 'the reference npm script fails');
+    assert.equal(r2.code, direct.status, r2.all);
     assert.match(r2.out, /check failed/);
   });
 
