@@ -160,7 +160,7 @@ if (!REAL) {
     [
       '#!/bin/bash',
       `echo "$@" >> ${uvLog}`,
-      'if [ "$1" = venv ]; then dir="${@: -1}"; mkdir -p "$dir/bin"; ln -sf "$(command -v python3)" "$dir/bin/python"; exit 0; fi',
+      "if [ \"$1\" = venv ]; then dir=\"${@: -1}\"; mkdir -p \"$dir/bin\"; printf '#!/bin/sh\\nexec \"%s\" \"$@\"\\n' \"$(command -v python3)\" > \"$dir/bin/python\"; chmod +x \"$dir/bin/python\"; exit 0; fi",
       `if [ "$1" = pip ] && [ "$2" = install ] && [ -f ${gpuFail} ] && echo "$@" | grep -q onnxruntime-gpu; then echo "error: no wheels for onnxruntime-gpu on this platform" >&2; exit 2; fi`,
       `if [ "$1" = pip ]; then sleep 0.4; if [ -f ${uvFail} ]; then echo "error: no wheels for onnxruntime on this platform" >&2; exit 2; fi; exit 0; fi`,
       'exit 1',
@@ -282,7 +282,7 @@ for line in sys.stdin:
           .filter((l) => l.startsWith('{'))
           .map((l) => JSON.parse(l))
       : [];
-  setPictureToolsForTests({ models: fakeModels(), worker: fakeWorker, freeMb: () => 64_000 });
+  setPictureToolsForTests({ models: fakeModels(), worker: fakeWorker, freeMb: () => 64_000, apple: false });
 
   // OpenRouter's way (make.ts's edit), stood in for: what it was asked, and a green picture back.
   const asked: any[] = [];
@@ -746,7 +746,8 @@ for line in sys.stdin:
     );
     ok(r.ok && /^rows 3$/m.test(r.stdout), `it runs, with its files: ${r.stdout} ${r.stderr}`);
     ok(Object.keys(r.files).sort().join() === 'out.txt,sub/plot.svg' && r.files['out.txt'].toString() === '3', `what it wrote comes back, nothing else: ${Object.keys(r.files)}`);
-    ok(/^home \/tmp\/hydor-python-[^/\n]+\/home$/m.test(r.stdout) && /^env Agg None ''$/m.test(r.stdout), `a small environment of its own (no keys, a home of its own): ${r.stdout}`);
+    const runHome = /^home (.+)\/home$/m.exec(r.stdout)?.[1];
+    ok(!!runHome && /^hydor-python-[^/]+$/.test(path.basename(runHome)) && fs.realpathSync(path.dirname(runHome)) === fs.realpathSync(os.tmpdir()) && /^env Agg None ''$/m.test(r.stdout), `a small environment of its own (no keys, a home of its own): ${r.stdout}`);
     ok(/^path False False$/m.test(r.stdout), 'its folder is not where Python looks for modules (a planted json.py stays put)');
     const bad = await runPython("raise ValueError('bad data')", { cwd: path.join(tmp, 'plot2'), timeoutMs: 20_000 });
     ok(!bad.ok && /ValueError: bad data/.test(bad.stderr), 'an error comes back as it was');
@@ -1015,7 +1016,7 @@ for line in sys.stdin:
     pictureTools.start!(deps);
     ok(!fs.existsSync(path.join(pictures, 'coreml', 'old0123456789abc')), 'what Core ML compiled of a model no longer used goes');
     stopPictureTools();
-    setPictureToolsForTests({ apple: null });
+    setPictureToolsForTests({ apple: false });
     ok((await state()).device === 'cpu', 'and elsewhere, the CPU');
   }
 
