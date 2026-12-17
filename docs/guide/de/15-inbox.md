@@ -12,7 +12,7 @@ Der Posteingang kann außerdem ein paar optionale **Vorschläge** pro Tag dazu z
 
 ## Den Posteingang öffnen
 
-Der Posteingang ist die Kachel **Posteingang** in der Leiste, mit dem Ablagefach-Symbol, direkt unter **Experimente** und über **Suchen** (sie bleiben dort, wenn du die anderen Kacheln verschiebst). Eine Zahl an der Ecke zeigt, wie viele Dinge auf dich warten. [Posteingang öffnen](/inbox).
+Am Computer erkennst du die Kachel **Posteingang** am Ablagefach-Symbol. Sie bleibt in der Leiste direkt unter den Bereichen, auch wenn du deren Reihenfolge änderst. Eine Zahl an der Ecke zeigt, wie viele Dinge auf dich warten. [Posteingang öffnen](/inbox).
 
 - **Auf dem Handy** öffnest du zuerst die Seitenleiste mit **Menü** (≡): Die Schaltfläche ist oben in der Leiste.
 - **Über das Suchfeld**: Tippe „Posteingang“ ein (Ctrl+K, auf dem Mac ⌘K).

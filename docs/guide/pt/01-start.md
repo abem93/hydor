@@ -64,7 +64,6 @@ Depois vêm as seções do app (o app de desktop tem oito; o app web e o celular
 Logo abaixo deles, sempre neste lugar:
 
 - **Caixa de entrada**: tudo o que espera por você, como aprovações, perguntas e formulários, de todas as sessões, tarefas agendadas e máquinas. Um número no canto indica quantas coisas esperam por você agora. Veja [Caixa de entrada e notificações](/guide/inbox).
-- **Pesquisa**: abre a caixa de pesquisa (o mesmo que Ctrl+K).
 
 Depois, após um espaço, as ferramentas:
 
@@ -80,9 +79,9 @@ Depois, após um espaço, as ferramentas:
 
 ### Mude a ordem da barra de ícones
 
-As seções aparecem na ordem Navegador, Projetos, Arquivos, Agentes, Apps, Git, Experimentos, Jobs, depois Caixa de entrada e Pesquisa, e as ferramentas abaixo delas na ordem Uso, Sistema, Configurações, Ajuda: essa é a ordem padrão. Para mudá-la:
+As seções aparecem na ordem Navegador, Projetos, Arquivos, Agentes, Apps, Git, Experimentos, Jobs, depois Caixa de entrada, e as ferramentas abaixo delas na ordem Uso, Sistema, Configurações, Ajuda: essa é a ordem padrão. Para mudá-la:
 
-- Arraste um bloco para outro lugar dentro do seu próprio grupo (as seções, ou as ferramentas na parte de baixo). Caixa de entrada e Pesquisa ficam logo abaixo das seções.
+- Arraste um bloco para outro lugar dentro do seu próprio grupo (as seções, ou as ferramentas na parte de baixo). A caixa de entrada fica logo abaixo das seções.
 - Depois de movê-los, clique com o botão direito em um bloco e escolha **Voltar à ordem padrão** para colocar todos de volta.
 - Um bloco trazido por uma versão mais nova ocupa o lugar que lhe cabe na ordem que você definiu (Arquivos logo antes de Agentes, por exemplo), e não o fim da lista.
 - Os blocos mantêm a ordem que você definiu em todos os dispositivos, em qualquer máquina que você olhe.
@@ -117,7 +116,7 @@ De cima para baixo, ela tem:
 - **Nova sessão**, que abre a [página inicial](#the-start-page).
 - A lista de sessões (veja [A lista de sessões](#the-session-list)).
 
-Para encontrar uma sessão, use a caixa de pesquisa: **Pesquisa** na barra de ícones (no celular, **Pesquisa** entre as ferramentas na parte de baixo da gaveta), ou Ctrl+K (⌘K em um Mac). Ela encontra sessões por:
+Para encontrar uma sessão, pressione Ctrl+K (⌘K no Mac) ou, no celular, toque em **Pesquisa** na gaveta. A caixa de pesquisa encontra sessões por:
 
 - o título e a pasta delas;
 - o agente com o qual foram iniciadas (digite Tutor para encontrar as sessões iniciadas como Tutor; Geral fica de fora);
@@ -518,7 +517,7 @@ Próximo: [Sessões](/guide/sessions) explica tudo o que você pode fazer em uma
 
 ## Pesquise tudo com Ctrl+K
 
-A caixa de pesquisa encontra qualquer coisa no app enquanto você digita, como o Spotlight no Mac. Abra-a com Ctrl+K (⌘K no Mac) em qualquer página, exceto enquanto você digita em um editor de código ou em um terminal. O bloco **Pesquisa** na barra de ícones (no celular, **Pesquisa** entre as ferramentas da gaveta) também a abre. Pressione Ctrl+K de novo, ou Esc, para fechar.
+A caixa de pesquisa encontra qualquer coisa no app enquanto você digita, como o Spotlight no Mac. Abra-a com Ctrl+K (⌘K no Mac) em qualquer página, exceto enquanto você digita em um editor de código ou em um terminal. No computador, escolha **Buscar no Hydor** na barra superior. Se a sua conta não tiver essa barra, escolha **Pesquisa** na barra de ícones. No celular, toque em **Pesquisa** entre as ferramentas na parte de baixo da gaveta. Pressione Ctrl+K de novo, ou Esc, para fechar.
 
 ![A caixa de pesquisa com “bonde” digitado: grupos de resultados à esquerda e uma prévia da imagem escolhida à direita](images/start-search.webp)
 
@@ -720,6 +719,7 @@ Depois do tour, dicas mostram o resto do app, uma parte de cada vez, na primeira
 - "O que aconteceu enquanto eu estava fora? Algo falhou?"
 - "Marque tudo em Enquanto você estava fora como visto."
 - "Quanto minhas sessões de hoje custaram pelos preços da API?"
+- “Onde encontro a pesquisa no celular?”
 - "Faça minha caixa de busca procurar só nas minhas sessões e páginas."
 - "A caixa de busca consegue encontrar a página sobre hotéis em Lisboa que visitei no mês passado?" (no app para computador: seu histórico, favoritos e downloads, pelas palavras ou pelo assunto; os agentes não podem vê-los, apenas os chats de IA que você guarda)
 - "Coloque Configurações em primeiro lugar entre as ferramentas na parte de baixo da minha barra de ícones."

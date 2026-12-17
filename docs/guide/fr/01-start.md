@@ -64,7 +64,6 @@ Viennent ensuite les sections de l’app (l’app de bureau en compte huit ; l�
 Juste en dessous, toujours au même endroit :
 
 - **Boîte de réception** : tout ce qui vous attend, comme les approbations, les questions et les formulaires, de toutes les sessions, tâches planifiées et machines. Un nombre sur son coin indique combien de choses vous attendent en ce moment. Voir [Boîte de réception et notifications](/guide/inbox).
-- **Recherche** : ouvre la zone de recherche (comme Ctrl+K).
 
 Puis, après un espace, les outils :
 
@@ -80,9 +79,9 @@ Puis, après un espace, les outils :
 
 ### Changer l’ordre de la barre d’icônes
 
-Les sections se suivent dans l’ordre Navigateur, Projets, Fichiers, Agents, Apps, Git, Expériences, Jobs, puis Boîte de réception et Recherche, et les outils en dessous dans l’ordre Utilisation, Système, Paramètres, Aide : c’est leur ordre habituel. Pour le modifier :
+Les sections se suivent dans l’ordre Navigateur, Projets, Fichiers, Agents, Apps, Git, Expériences, Jobs, puis Boîte de réception, et les outils en dessous dans l’ordre Utilisation, Système, Paramètres, Aide : c’est leur ordre habituel. Pour le modifier :
 
-- Faites glisser une tuile à un autre endroit de son propre groupe (les sections, ou les outils en bas). La Boîte de réception et la Recherche restent juste sous les sections.
+- Faites glisser une tuile à un autre endroit de son propre groupe (les sections, ou les outils en bas). La boîte de réception reste juste sous les sections.
 - Une fois les tuiles déplacées, faites un clic droit sur l’une d’elles et choisissez **Revenir à l’ordre habituel** pour toutes les remettre en place.
 - Une tuile apportée par une version plus récente prend sa place habituelle dans l’ordre que vous avez défini (Fichiers juste avant Agents, par exemple), et non la fin de la liste.
 - Les tuiles gardent l’ordre que vous avez défini sur tous vos appareils, quelle que soit la machine que vous regardez.
@@ -117,7 +116,7 @@ De haut en bas, elle comprend :
 - **Nouvelle session**, qui ouvre la [page de démarrage](#the-start-page).
 - La liste des sessions (voir [La liste des sessions](#the-session-list)).
 
-Pour trouver une session, utilisez la zone de recherche : **Recherche** dans la barre d’icônes (sur un téléphone, **Recherche** parmi les outils au bas du tiroir), ou Ctrl+K (⌘K sur un Mac). Elle trouve les sessions d’après :
+Pour trouver une session, appuyez sur Ctrl+K (⌘K sur Mac) ou, sur téléphone, touchez **Recherche** dans le tiroir. La zone de recherche trouve les sessions d’après :
 
 - leur titre et leur dossier ;
 - l’agent avec lequel elles ont été démarrées (tapez Tuteur pour trouver les sessions démarrées avec Tuteur ; Général est exclu) ;
@@ -518,7 +517,7 @@ Suite : [Sessions](/guide/sessions) explique tout ce que vous pouvez faire dans 
 
 ## Tout rechercher avec Ctrl+K
 
-La zone de recherche trouve tout ce qui se trouve dans l’app pendant que vous saisissez, comme Spotlight sur un Mac. Ouvrez-la avec Ctrl+K (⌘K sur un Mac) depuis n’importe quelle page, sauf pendant que vous écrivez dans un éditeur de code ou un terminal. La tuile **Recherche** de la barre d’icônes (sur un téléphone, **Recherche** parmi les outils du tiroir) l’ouvre aussi. Appuyez de nouveau sur Ctrl+K, ou sur Échap, pour la fermer.
+La zone de recherche trouve tout ce qui se trouve dans l’app pendant que vous saisissez, comme Spotlight sur un Mac. Ouvrez-la avec Ctrl+K (⌘K sur un Mac) depuis n’importe quelle page, sauf pendant que vous écrivez dans un éditeur de code ou un terminal. Sur ordinateur, choisissez **Rechercher dans Hydor** dans la barre du haut. Si votre compte n’affiche pas cette barre, choisissez **Recherche** dans la barre d’icônes. Sur téléphone, touchez **Recherche** parmi les outils au bas du tiroir. Appuyez de nouveau sur Ctrl+K, ou sur Échap, pour la fermer.
 
 ![La zone de recherche avec « tram » saisi : les groupes de résultats à gauche, et un aperçu de l’image choisie à droite](images/start-search.webp)
 
@@ -720,6 +719,7 @@ Après la visite, des astuces signalent le reste de l’app, une partie à la fo
 - « Que s’est-il passé pendant mon absence ? Y a-t-il eu des échecs ? »
 - « Marque tout ce qui figure dans Pendant votre absence comme vu. »
 - « Combien mes sessions d’aujourd’hui ont-elles coûté aux tarifs de l’API ? »
+- « Où se trouve la recherche sur mon téléphone ? »
 - « Fais en sorte que ma zone de recherche ne cherche que dans mes sessions et mes pages. »
 - « La zone de recherche peut-elle retrouver la page sur les hôtels de Lisbonne que j’ai consultée le mois dernier ? » (dans l’app de bureau : votre historique, vos favoris et vos téléchargements, par leurs mots ou par leur sujet ; les agents ne peuvent pas les consulter, seulement les conversations avec l’IA que vous gardez)
 - « Mets Paramètres en premier parmi les outils en bas de ma barre d’icônes. »

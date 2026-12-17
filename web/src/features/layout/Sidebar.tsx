@@ -325,7 +325,7 @@ export const Sidebar = memo(function Sidebar({ mobile }: { mobile?: boolean }) {
   // What narrows the list: the column's own action, and a button of the drawer's header on phones.
   const filterButton = (
     <>
-      {/* Search is the rail's (and Ctrl+K's): it finds sessions with the rest. What stays here narrows the list itself. */}
+      {/* Universal search (Ctrl+K) finds sessions with the rest. This filter narrows the list itself. */}
       <IconButton ref={filterRef} label="Filter and group sessions" active={filtered} onClick={() => setFilterOpen((o) => !o)}>
         <ListFilter size={16} className={cx(filtered && 'text-accent')} />
       </IconButton>

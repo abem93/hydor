@@ -15,6 +15,7 @@ import { GitPage } from '../git/GitPage';
 import { HomePage } from '../home/HomePage';
 import { InboxPage } from '../inbox/InboxPage';
 import { SessionView } from '../session/SessionView';
+import { SessionModes, useSessionLayout } from '../session/SessionModes';
 import { StartingSession } from '../session/StartingSession';
 import { isStartingKey } from '../../lib/starting';
 import { isSettingsSection, SettingsPage } from '../settings/SettingsPage';
@@ -177,7 +178,12 @@ function Page() {
   if (isSession && params) {
     const key = decodeURIComponent(params.key);
     // A session you just started, until the server has started it (lib/starting.ts).
-    return isStartingKey(key) ? <StartingSession id={key} /> : <SessionView sessionKey={key} />;
+    if (isStartingKey(key)) return <StartingSession id={key} />;
+    return (
+      <SessionModes key={key} sessionKey={key}>
+        <SessionView sessionKey={key} />
+      </SessionModes>
+    );
   }
   if (isReview && rparams) return <ReviewPage sessionKey={decodeURIComponent(rparams.key)} />;
   if (loc === '/file' || loc === '/files' || loc === '/search') {
@@ -306,6 +312,7 @@ function editorsKey(e: KeyboardEvent, key: string): boolean {
 
 export function Shell() {
   const mobile = useIsMobile();
+  const { review } = useSessionLayout();
   const panelOpen = useUI((s) => s.panelOpen);
   const panelHeight = useUI((s) => Math.max(s.panelHeight, s.panelGrown));
   const [loc] = useLocation();
@@ -391,7 +398,7 @@ export function Shell() {
       <div className="flex min-h-0 flex-1">
         {scoped ? <ScopedRail /> : <Rail />}
         {/* The sessions' column on the start page and in sessions; Settings and the other pages with one draw theirs, and the rest use the whole width. */}
-        {columnOf(loc) === 'sessions' && showSessions && <Sidebar />}
+        {columnOf(loc) === 'sessions' && showSessions && !(loc.startsWith('/s/') && review) && <Sidebar />}
         <main className="flex min-w-0 flex-1 flex-col">
           <EditorHost>
             <CrashGuard again={loc}>

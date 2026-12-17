@@ -25,6 +25,9 @@ const done = session('done', { extra: { parent: 'lead' }, workState: { kind: 'do
 assert.equal(sessionStatus(lead), 'waiting');
 assert.equal(sessionStatus(session('stopping', { live: { status: 'stopping' } as SessionSummary['live'] })), 'stopping');
 assert.equal(sessionStatus(done), 'ready');
+assert.equal(sessionStatus({ ...done, helpers: 1 }), 'working');
+assert.equal(sessionStatus({ ...done, jobs: 1 }), 'working');
+assert.equal(sessionStatus({ ...done, live: { status: 'idle', backgroundTasks: [{ kind: 'command' }] } as SessionSummary['live'] }), 'working');
 assert.equal(sessionStatus(session('reply', { workState: { kind: 'waiting-person', person: { kind: 'queue' } } })), 'needs');
 assert.equal(sessionStatus(session('error', { workState: { kind: 'failed' } })), 'failed');
 assert.equal(sessionStatus(session('stop', { workState: { kind: 'stopped' } })), 'stopped');

@@ -290,9 +290,13 @@ El cuadro se vacía cuando empieza la sesión: mientras el agente se pone en mar
 
 ## Sigue el trabajo en una sesión
 
+Las sesiones se abren en **Enfoque**, donde ves la conversación. En la computadora, usa las pestañas para pasar de una sesión a otra. Al cerrar una pestaña, la sesión se conserva y el agente puede seguir trabajando.
+
+El número junto a **Revisar** indica cuántas sesiones te necesitan. Elige **Revisar** para ver las sesiones agrupadas por proyecto. Filtra por programa, escribe unas palabras o elige un filtro como **Te necesita**, **Funcionando** o **Fijadas**. Selecciona una sesión para leer su resumen. Elige **Abrir sesión** (↗) para ver esa conversación en **Enfoque**.
+
 ### El encabezado
 
-En la parte superior de una sesión ves su icono y título, su estado y dónde trabaja.
+El encabezado muestra el icono, el título, el estado y la carpeta de la sesión. También indica en qué programa se ejecuta, por ejemplo, Claude Code o Codex.
 
 ![El encabezado de una sesión terminada: su estado con los archivos que cambió, la carpeta, la rama y el modelo, Reanudar, Detalles con sus líneas añadidas y eliminadas, y el menú](images/sessions-header.webp)
 
@@ -859,10 +863,12 @@ Pulsa Ctrl+F (⌘F) en una sesión. **Buscar en esta sesión** recorre tus mensa
 
 ## El panel de detalles: cambios, comandos e información
 
-**Detalles** en el encabezado abre un panel con tres pestañas. En una pantalla ancha se coloca junto a la conversación y se mantiene abierto cuando pasas de una sesión a otra; en una más estrecha se desliza sobre la página; en un teléfono solo se abre cuando lo pides.
+**Detalles** en el encabezado abre un panel con cinco pestañas. En una pantalla ancha se coloca junto a la conversación y se mantiene abierto cuando pasas de una sesión a otra. En una pantalla más estrecha se desliza sobre la página. En el teléfono solo se abre cuando lo pides.
 
 ![La pestaña Información del panel de detalles: el agente, el estado, la carpeta, la rama y el modelo, cuándo empezó, su actividad, los tokens, la velocidad de salida y dónde se inició](images/sessions-details.webp)
 
+- En **Salida** puedes abrir archivos y páginas de la sesión.
+- **Actividad** muestra los mensajes y las acciones recientes, con lo más reciente primero.
 - **Cambios**: todos los archivos que la sesión modificó, primero los que más cambiaron, con las líneas añadidas y eliminadas. Haz clic en un archivo para ver el diff de cada edición; **Abrir** abre el archivo.
 - **Comandos**: todos los comandos de shell que ejecutó el agente, los más recientes primero, con los filtros **Todos**, **Fallido** y **Fondo**. Haz clic en uno para ver su salida.
 - **Información**: los datos de la sesión.
@@ -1336,6 +1342,7 @@ El botón ⋯ en la esquina superior derecha de una sesión abre su menú. Algun
 
 ## Pregunta a un agente
 
+- “¿Cómo encuentro las sesiones que me necesitan y vuelvo a la conversación?”
 - “Empieza una sesión de Claude Code en ~/code/blog en un nuevo worktree que añada un feed RSS, con un límite de gasto de 5 $.”
 - “Pregúntame cuando esta sesión haya gastado 2 $, y otra vez a los 4 $.”
 - “¿Qué sesiones terminaron desde esta mañana? Da por cerradas las que ya están listas y archiva las de la semana pasada.”

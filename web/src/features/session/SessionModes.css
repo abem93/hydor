@@ -1,0 +1,79 @@
+.session-mode-bar {
+  container-type: inline-size;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 45%, var(--sidebar));
+}
+.session-mode-bar [role="radiogroup"] { flex: none; }
+.session-mode-bar [aria-checked="true"] svg { color: var(--accent); }
+.session-mode-count {
+  min-width: 17px;
+  padding-inline: 4px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 17px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--warn) 13%, transparent);
+  color: var(--warn);
+}
+
+.session-tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.session-tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: min(136px, 100%);
+  max-width: min(100%, clamp(170px, 18vw, 260px));
+  height: 32px;
+  padding: 0 3px 0 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--fg-3);
+}
+.session-tab > button:first-child {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.session-tab > button:last-child { width: 24px; height: 24px; }
+.session-tab button:focus-visible { outline-offset: -2px; }
+.session-tab:hover { background: var(--bg-2); color: var(--fg); }
+.session-tab > button:last-child:hover { background: var(--bg-3); }
+.session-tab:has([aria-current]) {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: var(--fg);
+}
+.session-tab [aria-current] { font-weight: 600; }
+
+@media (width < 768px) {
+  .session-tabs { display: none; }
+  .session-mode-bar { position: relative; justify-content: center; padding-top: calc(6px + var(--safe-top)); }
+  .session-mode-bar > button { position: absolute; inset-inline-start: 8px; }
+  .session-mode-bar > .review-new { inset-inline: auto 8px; }
+  .session-mode-bar [data-seg] { height: 32px; padding-inline: 14px; }
+  .session-mode-body { --safe-top: 0px; }
+}
+/* The sidebar can leave just 320px for the conversation even on a computer. */
+@container (width < 340px) {
+  .session-mode-bar [data-seg] svg { display: none; }
+  .session-mode-bar [data-seg] { padding-inline: 10px; }
+}

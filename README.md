@@ -299,6 +299,10 @@ On a Mac, the app puts the command on your PATH by itself.
   Claude Code's and Codex's do, and never from a schedule, within Google's terms ([Antigravity CLI](docs/guide/16-agents-models.md#antigravity-cli)).
   When Antigravity CLI asks a single question with numbered choices, you can pick one from a card in the conversation.
 - While a new session starts, you can draft a follow-up and send it when ready.
+- [Sessions](docs/guide/02-sessions.md#follow-the-work-in-a-session) open in **Focus**. Switch conversations with tabs
+  on a computer. **Review** counts sessions that need you and groups the list by project. Filter by status or program,
+  read a summary and open the conversation in **Focus** to reply. The header names the program. **Details** includes
+  **Output** and **Activity**.
 - **Switch programs mid-conversation**: continue in another program with the model, effort and permissions shown in
   **Options**, keeping the conversation, workspace and URL in the same session. Your request appears there immediately.
   If the switch fails, your draft returns to the message box. [Continue in another agent](docs/guide/02-sessions.md#continue-in-another-agent).
@@ -361,6 +365,8 @@ On a Mac, the app puts the command on your PATH by itself.
 
 **Agents and work that runs by itself**
 
+- [Search Hydor](docs/guide/01-start.md#search-everything-with-ctrlk) is in the top bar on a computer. Accounts without
+  that bar have **Search** on the rail. Use Ctrl+K (⌘K on a Mac) or tap **Search** in the drawer on a phone.
 - [Team and Plans](docs/guide/01-start.md#find-your-way-around) are in the top bar for administrators, or in the menu on a phone.
   Review requests in **Team** and see which sessions are working or waiting. In **Plans**, follow a session's progress
   and see which subagent, job or reply it needs to continue.

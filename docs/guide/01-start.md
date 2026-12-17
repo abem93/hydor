@@ -64,7 +64,6 @@ Then the sections of the app (the desktop app has eight; the web app and a phone
 Right under them, always in this place:
 
 - **Inbox**: everything waiting on you, such as approvals, questions and forms, from every session, scheduled task and machine. A number on its corner says how many things wait on you right now. See [Inbox and notifications](/guide/inbox).
-- **Search**: opens the search box (the same as Ctrl+K).
 
 Then, after some space, the tools:
 
@@ -80,9 +79,9 @@ Then, after some space, the tools:
 
 ### Change the order of the rail
 
-The sections come in the order Browser, Projects, Files, Agents, Apps, Git, Experiments, Jobs, then Inbox and Search, and the tools below them in the order Usage, System, Settings, Help: that is their usual order. To change it:
+The sections come in the order Browser, Projects, Files, Agents, Apps, Git, Experiments, Jobs, then Inbox, and the tools below them in the order Usage, System, Settings, Help: that is their usual order. To change it:
 
-- Drag a tile to another place among its own group (the sections, or the tools at the bottom). Inbox and Search stay right under the sections.
+- Drag a tile to another place among its own group (the sections, or the tools at the bottom). Inbox stays right under the sections.
 - Once you have moved them, right-click a tile and choose **Back to the usual order** to put them all back.
 - A tile that a newer version brings takes its usual place in the order you set (Files right before Agents, say), not the end of the list.
 - The tiles keep the order you set on every device, whichever machine you look at.
@@ -117,7 +116,7 @@ From the top it has:
 - **New session**, which opens the [start page](#the-start-page).
 - The session list (see [The session list](#the-session-list)).
 
-To find a session, use the search box: **Search** on the rail (on a phone, **Search** among the tools at the bottom of the drawer), or Ctrl+K (⌘K on a Mac). It finds sessions by:
+To find a session, press Ctrl+K (⌘K on a Mac) or tap **Search** in the drawer on a phone. The search box finds sessions by:
 
 - their title and their folder;
 - the agent they were started as (type Tutor to find the sessions started as Tutor; General is left out);
@@ -518,7 +517,7 @@ Next: [Sessions](/guide/sessions) explains everything you can do in a session.
 
 ## Search everything with Ctrl+K
 
-The search box finds anything in the app as you type, like Spotlight on a Mac. Open it with Ctrl+K (⌘K on a Mac) from any page, except while you type in a code editor or a terminal. The **Search** tile on the rail (on a phone, **Search** among the tools in the drawer) opens it too. Press Ctrl+K again, or Esc, to close it.
+The search box finds anything in the app as you type, like Spotlight on a Mac. Open it with Ctrl+K (⌘K on a Mac) from any page, except while you type in a code editor or a terminal. On a computer, choose **Search Hydor** in the top bar. If your account has no top bar, choose **Search** on the rail. On a phone, tap **Search** among the tools at the bottom of the drawer. Press Ctrl+K again, or Esc, to close it.
 
 ![The search box with "tram" typed: groups of results on the left, and a preview of the picture picked on the right](images/start-search.webp)
 
@@ -720,6 +719,7 @@ After the tour, tips point out the rest of the app, one part at a time, the firs
 - "What happened while I was away? Anything failed?"
 - "Mark everything in While you were away as seen."
 - "What did my sessions today cost at API prices?"
+- "Where do I find Search on my phone?"
 - "Make my search box look only in my sessions and pages."
 - "Can the search box find the page about Lisbon hotels I visited last month?" (in the desktop app: your history, bookmarks and downloads, by their words or what they are about; agents can't look at them, only at the AI chats you keep)
 - "Put Settings first among the tools at the bottom of my rail."

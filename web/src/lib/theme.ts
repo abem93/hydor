@@ -60,6 +60,7 @@ const varsOf = (t: AppTheme) => (isBuiltIn(t) ? {} : themeVars(t));
 export function paintTheme(t: AppTheme) {
   const root = document.documentElement;
   root.classList.toggle('dark', t.base === 'dark');
+  root.toggleAttribute('data-hydor-dark', t.id === DEFAULT_THEME.dark);
   for (const k of ALL_VARS) root.style.removeProperty(`--${k}`);
   for (const [k, v] of Object.entries(varsOf(t))) root.style.setProperty(`--${k}`, v);
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColors(t).bg);

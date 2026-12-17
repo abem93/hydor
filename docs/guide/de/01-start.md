@@ -64,7 +64,6 @@ Dann die Bereiche der App (die Desktop-App hat acht, die Web-App und ein Handy h
 Direkt darunter, immer an dieser Stelle:
 
 - **Posteingang**: alles, was auf dich wartet, etwa Genehmigungen, Fragen und Formulare, aus jeder Sitzung, jeder geplanten Aufgabe und von jedem Computer. Eine Zahl an der Ecke sagt, wie viele Dinge gerade auf dich warten. Siehe [Posteingang und Benachrichtigungen](/guide/inbox).
-- **Suchen**: öffnet das Suchfeld (wie Ctrl+K).
 
 Dann, nach etwas Abstand, die Werkzeuge:
 
@@ -80,9 +79,9 @@ Dann, nach etwas Abstand, die Werkzeuge:
 
 ### Die Reihenfolge der Leiste ändern
 
-Die Bereiche stehen in der Reihenfolge Browser, Projekte, Dateien, Agenten, Apps, Git, Experimente, Jobs, dann Posteingang und Suchen, und die Werkzeuge darunter in der Reihenfolge Nutzung, System, Einstellungen, Hilfe: Das ist die gewohnte Reihenfolge. So änderst du sie:
+Die Bereiche stehen in der Reihenfolge Browser, Projekte, Dateien, Agenten, Apps, Git, Experimente, Jobs, dann Posteingang, und die Werkzeuge darunter in der Reihenfolge Nutzung, System, Einstellungen, Hilfe: Das ist die gewohnte Reihenfolge. So änderst du sie:
 
-- Ziehe eine Kachel an eine andere Stelle innerhalb ihrer Gruppe (die Bereiche oder die Werkzeuge unten). Posteingang und Suchen bleiben direkt unter den Bereichen.
+- Ziehe eine Kachel an eine andere Stelle innerhalb ihrer Gruppe (die Bereiche oder die Werkzeuge unten). Der Posteingang bleibt direkt unter den Bereichen.
 - Wenn du sie verschoben hast, klicke mit der rechten Maustaste auf eine Kachel und wähle **Zurück zur gewohnten Reihenfolge**, um alle zurückzusetzen.
 - Eine Kachel, die eine neuere Version mitbringt, nimmt ihren gewohnten Platz in der von dir festgelegten Reihenfolge ein (Dateien etwa direkt vor Agenten), nicht das Ende der Liste.
 - Die Kacheln behalten die von dir festgelegte Reihenfolge auf jedem Gerät, egal auf welchen Computer du schaust.
@@ -117,7 +116,7 @@ Von oben nach unten enthält sie:
 - **Neue Sitzung**, das die [Startseite](#the-start-page) öffnet.
 - Die Sitzungsliste (siehe [Die Sitzungsliste](#the-session-list)).
 
-Um eine Sitzung zu finden, nutze das Suchfeld: **Suchen** in der Leiste (auf dem Handy **Suchen** bei den Werkzeugen unten in der Schublade) oder Ctrl+K (⌘K auf einem Mac). Es findet Sitzungen anhand von:
+Um eine Sitzung zu finden, drücke Strg+K (⌘K auf dem Mac) oder tippe auf dem Smartphone in der Schublade auf **Suchen**. Das Suchfeld findet Sitzungen anhand von:
 
 - ihrem Titel und ihrem Ordner;
 - dem Agenten, als der sie gestartet wurden (tippe Nachhilfelehrer, um die als Nachhilfelehrer gestarteten Sitzungen zu finden; Allgemein ist ausgenommen);
@@ -518,7 +517,7 @@ Weiter: [Sitzungen](/guide/sessions) erklärt alles, was du in einer Sitzung tun
 
 ## Alles mit Strg+K durchsuchen
 
-Das Suchfeld findet beim Tippen alles in der App, ähnlich wie Spotlight auf dem Mac. Öffne es auf jeder Seite mit Strg+K (⌘K auf dem Mac), außer während du in einem Code-Editor oder einem Terminal tippst. Auch die Kachel **Suchen** in der Leiste (auf dem Smartphone **Suchen** unter den Werkzeugen in der Schublade) öffnet es. Drücke noch einmal Strg+K oder Esc, um es zu schließen.
+Das Suchfeld findet beim Tippen alles in der App, ähnlich wie Spotlight auf dem Mac. Öffne es auf jeder Seite mit Strg+K (⌘K auf dem Mac), außer während du in einem Code-Editor oder einem Terminal tippst. Am Computer wählst du in der oberen Menüleiste **Hydor durchsuchen**. Wenn dein Konto keine obere Menüleiste hat, wähle **Suchen** in der Leiste links. Auf dem Smartphone tippst du unten in der Schublade bei den Werkzeugen auf **Suchen**. Drücke noch einmal Strg+K oder Esc, um es zu schließen.
 
 ![Das Suchfeld mit der Eingabe „tram“: links Gruppen von Ergebnissen, rechts eine Vorschau des ausgewählten Bildes](images/start-search.webp)
 
@@ -720,6 +719,7 @@ Nach der Tour weisen Tipps auf den Rest der App hin, jeweils einen Teil nach dem
 - „Was ist passiert, während ich weg war? Ist etwas fehlgeschlagen?“
 - „Markiere alles unter „Während du weg warst“ als gesehen.“
 - „Was haben meine Sitzungen heute zu API-Preisen gekostet?“
+- „Wo finde ich die Suche auf dem Smartphone?“
 - „Stelle mein Suchfeld so ein, dass es nur in meinen Sitzungen und Seiten sucht.“
 - „Kann das Suchfeld die Seite über Hotels in Lissabon finden, die ich letzten Monat besucht habe?“ (in der Desktop-App: dein Verlauf, deine Lesezeichen und Downloads, nach ihren Wörtern oder danach, worum es geht; Agenten können sie nicht ansehen, nur die KI-Chats, die du behältst)
 - „Setze Einstellungen an die erste Stelle der Werkzeuge unten in meiner Leiste.“

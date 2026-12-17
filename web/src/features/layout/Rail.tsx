@@ -1,8 +1,8 @@
 // The rail: a narrow column of icons at the left edge of every page on a computer. Sessions (which shows or hides the
-// sidebar), the sections (Browser, Projects, Agents, Apps), the inbox and Search right under them (they stay there), then, below
+// sidebar), the sections (Browser, Projects, Agents, Apps), the inbox right under them, then, below
 // a gap, the tools (Usage, System, Settings, Help); a tooltip beside an icon names it (and its key) under the pointer or
 // the keyboard's focus. The sections and the tools each keep the order you drag them into, on every device.
-// A phone has no rail: its drawer (Sidebar.tsx) holds the same.
+// Search lives in the workspace bar. On a phone the drawer (Sidebar.tsx) holds all the tools, including Search.
 import { cloneElement, createContext, isValidElement, memo, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'wouter';
@@ -185,7 +185,6 @@ function ToolTile({ t, drag, floating, onMenu }: { t: Tool; drag?: DragBits; flo
       onClick={t.go}
       extra={t.extra}
       tour={t.tour}
-      dataTip={t.id === 'search' ? 'search' : undefined}
       drag={drag}
       floating={floating}
       onMenu={onMenu}
@@ -275,8 +274,6 @@ export const Rail = memo(function Rail() {
   const [tip, tipApi] = useRailTip();
   tools.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const sections = tools.filter((t) => SECTION_TOOLS.includes(t.id));
-  // Search sits under the Inbox and is not dragged: the tools below the gap are the rest.
-  const search = tools.find((t) => t.id === 'search');
   const utilities = tools.filter((t) => !SECTION_TOOLS.includes(t.id) && t.id !== 'search');
   const dragging = dragId ? tools.find((t) => t.id === dragId) : undefined;
 
@@ -343,7 +340,6 @@ export const Rail = memo(function Rail() {
           <Tile label="Sessions" keys={inSessions ? `${MOD}B` : undefined} icon={<MessagesSquare size={19} />} current={inSessions} onClick={sessions} extra={<ElsewhereDot hidden={inSessions && sideOpen} />} />
           {group(sections)}
           <InboxTile current={loc === '/inbox'} />
-          {search && <ToolTile t={search} />}
           <div className="min-h-2 flex-1" />
           {group(utilities)}
         </div>

@@ -12,7 +12,7 @@ La bandeja de entrada también puede mostrar al día unas pocas **Sugerencias** 
 
 ## Abrir la bandeja de entrada
 
-La bandeja de entrada es el icono **Bandeja de entrada** de la barra de iconos, con el símbolo de una bandeja, justo debajo de **Experimentos** y con **Búsqueda** debajo (se quedan ahí aunque arrastres los demás iconos). Un número en su esquina indica cuántas cosas esperan algo de ti. [Abrir la bandeja de entrada](/inbox).
+En la computadora, busca **Bandeja de entrada** en la barra de iconos. El icono de la bandeja se queda justo debajo de las secciones aunque cambies su orden. Un número en su esquina indica cuántas cosas esperan algo de ti. [Abrir la bandeja de entrada](/inbox).
 
 - **En un teléfono**, abre primero la barra lateral con **Menú** (≡): el botón está en la parte superior del panel.
 - **Desde el cuadro de búsqueda**: escribe "bandeja de entrada" (Ctrl+K, ⌘K en Mac).

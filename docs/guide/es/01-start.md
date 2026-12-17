@@ -64,7 +64,6 @@ Después, las secciones de la app (la app de escritorio tiene ocho; la app web y
 Justo debajo, siempre en este lugar:
 
 - **Bandeja de entrada**: todo lo que espera tu respuesta, como aprobaciones, preguntas y formularios, de todas las sesiones, tareas programadas y máquinas. Un número en su esquina indica cuántas cosas esperan tu respuesta ahora mismo. Consulta [Bandeja de entrada y notificaciones](/guide/inbox).
-- **Búsqueda**: abre el cuadro de búsqueda (igual que Ctrl+K).
 
 Luego, tras un espacio, las herramientas:
 
@@ -80,9 +79,9 @@ Luego, tras un espacio, las herramientas:
 
 ### Cambiar el orden de la barra de iconos
 
-Las secciones van en el orden Navegador, Proyectos, Archivos, Agentes, Apps, Git, Experimentos, Jobs, luego Bandeja de entrada y Búsqueda, y las herramientas debajo en el orden Uso, Sistema, Configuración, Ayuda: ese es su orden habitual. Para cambiarlo:
+Las secciones van en el orden Navegador, Proyectos, Archivos, Agentes, Apps, Git, Experimentos, Jobs, luego Bandeja de entrada, y las herramientas debajo en el orden Uso, Sistema, Configuración, Ayuda: ese es su orden habitual. Para cambiarlo:
 
-- Arrastra un icono a otro lugar dentro de su propio grupo (las secciones, o las herramientas de abajo). Bandeja de entrada y Búsqueda se quedan justo debajo de las secciones.
+- Arrastra un icono a otro lugar dentro de su propio grupo (las secciones, o las herramientas de abajo). La bandeja de entrada se queda justo debajo de las secciones.
 - Una vez que los hayas movido, haz clic con el botón derecho en un icono y elige **Volver al orden habitual** para dejarlos todos como estaban.
 - Un icono que trae una versión más reciente ocupa su lugar habitual en el orden que estableciste (Archivos justo antes de Agentes, por ejemplo), no el final de la lista.
 - Los iconos conservan el orden que estableciste en todos los dispositivos, sea cual sea la máquina que mires.
@@ -117,7 +116,7 @@ De arriba abajo tiene:
 - **Nueva sesión**, que abre la [página de inicio](#the-start-page).
 - La lista de sesiones (consulta [La lista de sesiones](#the-session-list)).
 
-Para encontrar una sesión, usa el cuadro de búsqueda: **Búsqueda** en la barra de iconos (en un teléfono, **Búsqueda** entre las herramientas al final del cajón), o Ctrl+K (⌘K en un Mac). Encuentra sesiones por:
+Para encontrar una sesión, pulsa Ctrl+K (⌘K en un Mac) o, en el teléfono, toca **Búsqueda** en el cajón. El cuadro de búsqueda encuentra sesiones por:
 
 - su título y su carpeta;
 - el agente con el que se empezaron (escribe Tutor para encontrar las sesiones empezadas como Tutor; General queda fuera);
@@ -518,7 +517,7 @@ Siguiente: [Sesiones](/guide/sessions) explica todo lo que puedes hacer en una s
 
 ## Busca todo con Ctrl+K
 
-El cuadro de búsqueda encuentra cualquier cosa de la app mientras escribes, como Spotlight en un Mac. Ábrelo con Ctrl+K (⌘K en un Mac) desde cualquier página, salvo mientras escribes en un editor de código o en una terminal. El icono **Búsqueda** de la barra de iconos (en un teléfono, **Búsqueda** entre las herramientas del panel) también lo abre. Pulsa Ctrl+K otra vez, o Esc, para cerrarlo.
+El cuadro de búsqueda encuentra cualquier cosa de la app mientras escribes, como Spotlight en un Mac. Ábrelo con Ctrl+K (⌘K en un Mac) desde cualquier página, salvo mientras escribes en un editor de código o en una terminal. En la computadora, elige **Buscar en Hydor** en la barra superior. Si tu cuenta no tiene barra superior, elige **Búsqueda** en la barra de iconos. En el teléfono, toca **Búsqueda** entre las herramientas al final del cajón. Pulsa Ctrl+K otra vez, o Esc, para cerrarlo.
 
 ![El cuadro de búsqueda con "tram" escrito: grupos de resultados a la izquierda y una vista previa de la imagen elegida a la derecha](images/start-search.webp)
 
@@ -720,6 +719,7 @@ Después del recorrido, unos consejos señalan el resto de la app, una parte cad
 - “¿Qué pasó mientras estuve fuera? ¿Falló algo?”
 - “Marca todo lo de Mientras no estabas como visto.”
 - “¿Cuánto costaron mis sesiones de hoy a precios de API?”
+- “¿Dónde encuentro la búsqueda en el teléfono?”
 - “Haz que mi cuadro de búsqueda solo busque en mis sesiones y páginas.”
 - “¿Puede el cuadro de búsqueda encontrar la página sobre hoteles en Lisboa que visité el mes pasado?” (en la app de escritorio: tu historial, marcadores y descargas, por sus palabras o por lo que son; los agentes no pueden verlos, solo los chats de IA que conservas)
 - “Pon Configuración primero entre las herramientas de la parte inferior de mi barra de iconos.”

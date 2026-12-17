@@ -290,9 +290,13 @@ A caixa se esvazia quando a sessão começa: enquanto o agente se prepara, a set
 
 ## Acompanhar o trabalho em uma sessão
 
+As sessões abrem em **Foco**, onde você vê a conversa. No computador, use as abas para alternar entre as sessões. Quando você fecha uma aba, a sessão fica salva e o agente pode continuar trabalhando.
+
+O número ao lado de **Revisão** indica quantas sessões precisam de você. Escolha **Revisão** para ver as sessões agrupadas por projeto. Filtre por programa, digite algumas palavras ou escolha um filtro como **Precisa de você**, **Em andamento** ou **Fixados**. Selecione uma sessão para ler o resumo. Escolha **Abrir sessão** (↗) para ver essa conversa em **Foco**.
+
 ### O cabeçalho
 
-No topo de uma sessão você vê o ícone e o título, o status e onde ela trabalha.
+O cabeçalho mostra o ícone, o título, o status e a pasta da sessão. Também indica o nome do programa em que a sessão é executada, como Claude Code ou Codex.
 
 ![O cabeçalho de uma sessão concluída: o status com os arquivos que ela alterou, a pasta, o branch e o modelo, Retomar, Detalhes com as linhas adicionadas e removidas, e o menu](images/sessions-header.webp)
 
@@ -859,10 +863,12 @@ Pressione Ctrl+F (⌘F) em uma sessão. **Buscar nesta sessão** procura nas sua
 
 ## O painel de detalhes: alterações, comandos e informações
 
-**Detalhes** no cabeçalho abre um painel com três abas. Em uma tela larga, ele fica ao lado da conversa e continua aberto enquanto você passa de uma sessão para outra; em uma tela mais estreita, ele desliza sobre a página; no celular, só abre quando você pede.
+**Detalhes** no cabeçalho abre um painel com cinco abas. Em uma tela larga, ele fica ao lado da conversa e continua aberto enquanto você passa de uma sessão para outra. Em uma tela mais estreita, ele desliza sobre a página. No celular, só abre quando você pede.
 
 ![A aba Info do painel de detalhes: o agente, o status, a pasta, o branch e o modelo, quando começou, a atividade, os tokens, a velocidade de saída e onde foi iniciada](images/sessions-details.webp)
 
+- Em **Saída**, você pode abrir arquivos e páginas da sessão.
+- **Atividade** mostra as mensagens e ações recentes, começando pelas mais novas.
 - **Alterações**: todos os arquivos que a sessão alterou, os mais alterados primeiro, com as linhas adicionadas e removidas. Clique em um arquivo para ver o diff de cada edição; **Abrir** abre o arquivo.
 - **Comandos**: todos os comandos de shell que o agente executou, os mais recentes primeiro, com os filtros **Todos**, **Falhou** e **Fundo**. Clique em um comando para ver a saída dele.
 - **Info**: os dados da sessão.
@@ -1336,6 +1342,7 @@ O botão ⋯ no canto superior direito de uma sessão abre o menu dela. Alguns i
 
 ## Pedir a um agente
 
+- “Como encontro as sessões que precisam de mim e volto para a conversa?”
 - "Comece uma sessão do Claude Code em ~/code/blog em um novo worktree que adicione um feed RSS, com um limite de gastos de US$ 5."
 - "Me pergunte quando esta sessão tiver gastado US$ 2, e de novo aos US$ 4."
 - "Quais sessões terminaram desde esta manhã? Conclua as que estão prontas e arquive as da semana passada."

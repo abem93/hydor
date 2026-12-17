@@ -290,9 +290,13 @@ La zone se vide au démarrage de la session : pendant que l’agent se met en ro
 
 ## Suivre le travail dans une session
 
+Les sessions s’ouvrent en mode **Focus**, qui affiche la conversation. Sur ordinateur, passez d’une session à l’autre avec les onglets. Quand vous fermez un onglet, la session est conservée et l’agent peut continuer à travailler.
+
+Le nombre à côté de **Relecture** indique combien de sessions attendent votre intervention. Choisissez **Relecture** pour voir les sessions regroupées par projet. Filtrez par programme, saisissez quelques mots ou choisissez un filtre comme **Votre intervention est requise**, **En cours** ou **Épinglées**. Sélectionnez une session pour lire son résumé. Choisissez **Ouvrir la session** (↗) pour afficher cette conversation en mode **Focus**.
+
 ### L’en-tête
 
-En haut d’une session, vous voyez son icône et son titre, son statut et l’endroit où elle travaille.
+L’en-tête affiche l’icône, le titre, le statut et le dossier de la session. Il indique aussi le nom du programme qui exécute la session, par exemple Claude Code ou Codex.
 
 ![L’en-tête d’une session terminée : son statut avec les fichiers modifiés, le dossier, la branche et le modèle, Reprendre, Détails avec ses lignes ajoutées et supprimées, et le menu](images/sessions-header.webp)
 
@@ -859,10 +863,12 @@ Appuyez sur Ctrl+F (⌘F) dans une session. **Rechercher dans cette session** pa
 
 ## Le panneau Détails : modifications, commandes et infos
 
-**Détails** dans l’en-tête ouvre un panneau à trois onglets. Sur un grand écran, il se place à côté de la conversation et reste ouvert quand vous passez d’une session à l’autre ; sur un écran plus étroit, il se glisse par-dessus la page ; sur un téléphone, il ne s’ouvre que si vous le demandez.
+**Détails** dans l’en-tête ouvre un panneau à cinq onglets. Sur un grand écran, il se place à côté de la conversation et reste ouvert quand vous passez d’une session à l’autre. Sur un écran plus étroit, il se glisse par-dessus la page. Sur téléphone, il ne s’ouvre que si vous le demandez.
 
 ![L’onglet Info du panneau Détails : l’agent, l’état, le dossier, la branche et le modèle, l’heure de démarrage, l’activité, les tokens, la vitesse de sortie et l’endroit où la session a été démarrée](images/sessions-details.webp)
 
+- **Sortie** permet d’ouvrir les fichiers et les pages de la session.
+- **Activité** affiche les derniers messages et actions, du plus récent au plus ancien.
 - **Modifications** : tous les fichiers modifiés par la session, du plus modifié au moins modifié, avec les lignes ajoutées et supprimées. Cliquez sur un fichier pour voir le diff de chaque modification ; **Ouvrir** ouvre le fichier.
 - **Commandes** : toutes les commandes shell exécutées par l’agent, de la plus récente à la plus ancienne, avec les filtres **Tout**, **Échec** et **Arrière-plan**. Cliquez sur une commande pour voir sa sortie.
 - **Info** : les informations sur la session.
@@ -1336,6 +1342,7 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 
 ## Demander à un agent
 
+- « Comment trouver les sessions qui attendent mon intervention et revenir à la conversation ? »
 - « Démarre une session Claude Code dans ~/code/blog dans un nouveau worktree qui ajoute un flux RSS, avec un plafond de dépenses de 5 $. »
 - « Préviens-moi quand cette session aura dépensé 2 $, puis de nouveau à 4 $. »
 - « Quelles sessions se sont terminées depuis ce matin ? Règle celles qui sont terminées et archive celles de la semaine dernière. »

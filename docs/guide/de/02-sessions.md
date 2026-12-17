@@ -290,9 +290,13 @@ Das Feld leert sich, wenn die Sitzung startet: Während der Agent loslegt, läuf
 
 ## Der Arbeit in einer Sitzung folgen
 
+Sitzungen öffnen sich in der Ansicht **Fokus** mit der Unterhaltung. Am Computer wechselst du über die Tabs zwischen Sitzungen. Wenn du einen Tab schließt, bleibt die Sitzung erhalten und der Agent kann weiterarbeiten.
+
+Die Zahl neben **Prüfung** zeigt, wie viele Sitzungen auf dich warten. Unter **Prüfung** sind die Sitzungen nach Projekt gruppiert. Filtere nach Programm, gib ein paar Wörter ein oder wähle einen Filter wie **Braucht dich**, **Arbeitet** oder **Angepinnt**. Wähle eine Sitzung aus, um die Zusammenfassung zu lesen. Mit **Sitzung öffnen** (↗) siehst du die Unterhaltung in der Ansicht **Fokus**.
+
 ### Die Kopfzeile
 
-Oben in einer Sitzung siehst du ihr Symbol und ihren Titel, ihren Status und den Ort, an dem sie arbeitet.
+Die Kopfzeile zeigt Symbol, Titel, Status und Ordner der Sitzung. Dort steht auch der Name des Programms, in dem die Sitzung läuft, etwa Claude Code oder Codex.
 
 ![Die Kopfzeile einer abgeschlossenen Sitzung: ihr Status mit den geänderten Dateien, der Ordner, der Branch und das Modell, Fortsetzen, Details mit den hinzugefügten und entfernten Zeilen und das Menü](images/sessions-header.webp)
 
@@ -859,10 +863,12 @@ Drücke Strg+F (⌘F) in einer Sitzung. **In dieser Sitzung suchen** durchsucht 
 
 ## Das Details-Panel: Änderungen, Befehle und Infos
 
-**Details** in der Kopfzeile öffnet ein Panel mit drei Tabs. Auf einem breiten Bildschirm liegt es neben der Unterhaltung und bleibt offen, wenn du zwischen Sitzungen wechselst; auf einem schmaleren schiebt es sich über die Seite; auf einem Smartphone öffnet es sich nur, wenn du es aufrufst.
+Mit **Details** in der Kopfzeile öffnest du ein Panel mit fünf Tabs. Auf einem breiten Bildschirm liegt es neben der Unterhaltung und bleibt offen, wenn du zwischen Sitzungen wechselst. Auf einem schmaleren Bildschirm schiebt es sich über die Seite. Auf dem Smartphone öffnet es sich nur, wenn du es aufrufst.
 
 ![Der Tab „Infos“ des Details-Panels: der Agent, Status, Ordner, Branch und Modell, wann die Sitzung gestartet wurde, ihre Aktivität, Tokens, Ausgabegeschwindigkeit und wo sie gestartet wurde](images/sessions-details.webp)
 
+- Unter **Ausgabe** kannst du Dateien und Seiten aus der Sitzung öffnen.
+- **Aktivität** zeigt die letzten Nachrichten und Aktionen, die neuesten zuerst.
 - **Änderungen**: jede Datei, die die Sitzung geändert hat, die am stärksten geänderten zuerst, mit hinzugefügten und entfernten Zeilen. Klicke auf eine Datei, um den Diff jeder Bearbeitung zu sehen; mit **Öffnen** öffnest du die Datei.
 - **Befehle**: jeder Shell-Befehl, den der Agent ausgeführt hat, die neuesten zuerst, mit den Filtern **Alle**, **Fehlgeschlagen** und **Hintergrund**. Klicke auf einen Befehl, um seine Ausgabe zu sehen.
 - **Infos**: die Fakten zur Sitzung.
@@ -1336,6 +1342,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 
 ## Einen Agenten fragen
 
+- „Wie finde ich Sitzungen, die auf mich warten, und wie komme ich zurück zur Unterhaltung?“
 - „Starte eine Claude-Code-Sitzung in ~/code/blog in einem neuen Worktree, die einen RSS-Feed hinzufügt, mit einem Ausgabenlimit von 5 $."
 - „Frag mich, wenn diese Sitzung 2 $ ausgegeben hat, und noch einmal bei 4 $."
 - „Welche Sitzungen sind seit heute Morgen fertig geworden? Schließe die abgeschlossenen ab und archiviere die von letzter Woche."

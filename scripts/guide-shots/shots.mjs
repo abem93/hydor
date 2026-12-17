@@ -222,7 +222,7 @@ const SESSIONS_SHOTS = [
   },
   startMenu('sessions-options', 'Options', { alone: true }),
   // The header of a finished session: status with its files, folder, branch, model, Resume, Details with its lines and the menu.
-  sessionPart('sessions-header', 'invoices', { clip: (p) => main(p, 84) }),
+  sessionPart('sessions-header', 'invoices', { clip: async (p) => main(p, await bottomOf(p, '[data-session-canvas] > header', 1)) }),
   // A finished turn: its outline of parts, then the reply and the chips under it.
   sessionPart('sessions-turn', 'invoices', {
     height: 900,
@@ -301,13 +301,14 @@ const SESSIONS_SHOTS = [
   sessionPart('sessions-details', 'invoices', {
     height: 800,
     prepare: async (p) => {
-      await p.click(`js:document.querySelector('[title^="Changes, commands"]')`, { wait: 1200 });
+      await p.click('[data-tip="details"]', { wait: 1200 });
+      const more = '.session-mode-body aside [role="tab"][aria-haspopup="menu"]';
+      if (await p.box(more)) await p.click(more, { wait: 350 });
       await p.click(button('Info'), { wait: 1200 });
     },
     clip: async (p) => {
-      const tab = await p.box(button('Changes'));
-      const x = Math.round(tab.x - 26);
-      return { x, y: 0, width: p.size.width - x, height: 532 };
+      const panel = await p.box('.session-mode-body aside');
+      return { x: panel.x, y: panel.y, width: panel.width, height: 532 };
     },
   }),
   // Settings → Capabilities → Rules, with three rules of Alex's.

@@ -1,5 +1,4 @@
-// The tools on the rail at the left edge (Browser, Projects, Files, Agents, Apps, Git, Experiments, Jobs, then Inbox
-// and Search, and Usage, System…)
+// The tools on the desktop rail and in the phone drawer
 // and the order you drag them into, which the server keeps for every device (server/sidebar). An order names the tools
 // first to last; any it leaves out (one a newer version brings) take their usual place: right before the next tool
 // that comes after them in the usual order, else last. The groups of projects and folders among the sessions
@@ -8,8 +7,8 @@ import type { Agent } from './types.ts';
 
 /**
  * Every tool, in its usual order: Browser, Projects, Files, Agents, Apps, Git, Experiments and Jobs (the sections, on the
- * rail's upper part, with the Inbox and Search right under them, which stay where they are), then Usage, System, Settings and
- * Help (its lower part); a phone's drawer shows them all in one grid, six to a row. Each group keeps its own order on
+ * rail's upper part, with the Inbox fixed below), then Usage, System, Settings and Help (its lower part).
+ * A phone's drawer includes Search, which has its own place in the desktop workspace bar. Each group keeps its order on
  * the rail. Files and Git were tools of their own before 0.19.0, then tabs of System with Terminal, Preview and the
  * computer's monitor, and Experiments a tab of System since it came; all three are sections of their own again: Files
  * beside Projects, whose files it shows, Git and Experiments after Apps. Jobs (the work running in the background)
@@ -23,7 +22,7 @@ import type { Agent } from './types.ts';
 export const SIDEBAR_TOOLS = ['browser', 'spaces', 'files', 'agents', 'apps', 'git', 'experiments', 'jobs', 'search', 'usage', 'system', 'settings', 'help'] as const;
 export type SidebarTool = (typeof SIDEBAR_TOOLS)[number];
 
-/** The tools that are sections of the app, on the rail's upper part; the rest are its lower part (Search sits under the sections, not among them). */
+/** The sections at the top of the desktop rail. The lower group contains the remaining tools except Search. */
 export const SECTION_TOOLS: readonly SidebarTool[] = ['browser', 'spaces', 'files', 'agents', 'apps', 'git', 'experiments', 'jobs'];
 
 /** Tools that moved into System, or went away (Terminal, Preview and the Library, 'pages'): an order kept from before still names them, and they are passed over. */

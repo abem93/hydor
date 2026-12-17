@@ -12,7 +12,7 @@ La boîte de réception peut aussi afficher quelques **Suggestions** par jour su
 
 ## Ouvrir la boîte de réception
 
-La boîte de réception est la vignette **Boîte de réception** de la barre d’icônes, avec l’icône de bac, juste sous **Expériences** et au-dessus de **Recherche** (elles restent là quand vous déplacez les autres vignettes). Un nombre sur son coin indique combien d’éléments vous attendent. [Ouvrir la boîte de réception](/inbox).
+Sur ordinateur, repérez la vignette **Boîte de réception** à son icône en forme de bac. Elle reste juste sous les sections de la barre d’icônes, même si vous changez leur ordre. Un nombre sur son coin indique combien d’éléments vous attendent. [Ouvrir la boîte de réception](/inbox).
 
 - **Sur un téléphone**, ouvrez d’abord la barre latérale avec **Menu** (≡) : le bouton se trouve en haut du panneau.
 - **Depuis la zone de recherche** : saisissez « boîte de réception » (Ctrl+K, ⌘K sur Mac).

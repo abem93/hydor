@@ -45,6 +45,9 @@ What you see while an agent works, and how you stop it, message it and answer it
 
 ![A finished turn: your message, the outline of the agent's work in four parts, its reply, and the Files changed chip opened to the two files](guide/images/sessions-turn.webp)
 
+- Sessions open in **Focus**, with the conversation in view. On a computer, switch sessions with tabs. Closing a tab keeps the session and any work in progress.
+- **Review** counts sessions that need you and groups the list by project. Filter by status, program or text, or choose **Pinned**. Select a session to read its summary, then choose **Open session** (↗) to see the conversation in **Focus**.
+- The header names the program running the session. In **Details**, open files and pages from **Output** or see recent messages and actions in **Activity**. **Changes**, **Commands** and **Info** are in the same panel.
 - **The Stop button** on the prompt bar shows a rotating ring while a session starts or works, paused while waiting for you and respecting reduced-motion preferences.
   - Once the turn is over, it stays, ring and all, while subagents or background tasks it started still run.
   - It stops all of them at once: the turn, the subagents, and the background tasks, with the ones they started (a stopped Hydor subagent does not report back and wake its parent). Pointing at it says what it stops ("Stops this turn, 2 subagents and 1 background task").
@@ -3587,10 +3590,10 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 - **The rail's icons** (a tooltip names each, with its shortcut):
   - Sessions (shows or hides the sidebar, or goes back to the session you had open);
   - then the sections (Browser, which is in the desktop app only, Projects, Files, Agents, Apps, Git, Experiments);
-  - right under them Inbox (with a count of what waits on you) and Search;
+  - right under them Inbox (with a count of what waits on you);
   - and below, after some space, Usage, System, Settings and Help.
   - The current page's icon is lit, with a bar of the accent colour beside it.
-- **Ordering the rail.** Each group stays in the order you drag it into, as sessions do, the same on every device (Inbox and Search stay right under the sections).
+- **Ordering the rail.** Each group stays in the order you drag it into, as sessions do, the same on every device (Inbox stays right under the sections).
   - A tool a newer version brings, such as Files, takes its usual place among its own group in an order you set: right before the next tool of its group that follows it in the usual order (else right after the one before it, as Git after Apps), not the end.
   - A phone has no rail, and its drawer holds them in one grid (hold one a moment to pick it up; the drawer's header has the Inbox).
   - On a computer, right-click an icon for Back to the usual order.
@@ -3598,7 +3601,7 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ### Search
 
-- **One search for everything**, like Spotlight: `Ctrl+K` (⌘K on a Mac) or Search on the rail finds, as you type:
+- **One search for everything.** Use **Search Hydor** in the top bar or press `Ctrl+K` (⌘K on a Mac). Accounts without the top bar have **Search** on the rail. On a phone, tap **Search** in the drawer. As you type, it finds:
   - pages, every setting, sessions (by title, folder, first message and the agent they started as, archived ones too, marked Archived) and what was said in them;
   - memory notes, projects, apps, scheduled tasks, assistants, skills, plugins, kept pages, pictures and videos, connections, themes and files.
   - `Ctrl+F` finds within a conversation.

@@ -80,7 +80,7 @@ export const WorkspaceBar = memo(function WorkspaceBar() {
         ))}
       </div>
       <div className="workspace-search">
-        <button type="button" onClick={openPalette} aria-label="Search Hydor" aria-keyshortcuts="Control+k Meta+k">
+        <button type="button" onClick={openPalette} data-tip="search" aria-label="Search Hydor" aria-keyshortcuts="Control+k Meta+k">
           <Search size={16} /><span>Search Hydor</span><kbd translate="no">{MOD}K</kbd>
         </button>
       </div>

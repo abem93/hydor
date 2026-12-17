@@ -123,6 +123,12 @@
   --shadow-lg: 0 2px 8px rgba(0, 0, 0, 0.65), 0 24px 60px rgba(0, 0, 0, 0.7);
 }
 
+/* The conversation and its sticky controls share a black canvas only in Hydor Dark. */
+[data-hydor-dark] [data-session-canvas] {
+  --bg: #000;
+  background-color: var(--bg);
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-1: var(--bg-1);

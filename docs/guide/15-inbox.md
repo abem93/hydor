@@ -12,7 +12,7 @@ The inbox can also show a few optional **Suggestions** a day on what to do next,
 
 ## Open the inbox
 
-The inbox is the **Inbox** tile on the rail, with the tray icon, right under **Experiments** with **Search** below it (they stay there when you drag the other tiles). A number on its corner says how many things wait on you. [Open the inbox](/inbox).
+On a computer, look for the tray icon on the **Inbox** tile. It stays just below the sections on the rail, even when you reorder them. A number on its corner says how many things wait on you. [Open the inbox](/inbox).
 
 - **On a phone**, open the sidebar with **Menu** (≡) first: the button is at the top of the drawer.
 - **From the search box**: type "inbox" (Ctrl+K, ⌘K on a Mac).

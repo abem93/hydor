@@ -12,7 +12,7 @@ A caixa de entrada também pode mostrar algumas **Sugestões** por dia sobre o q
 
 ## Abrir a caixa de entrada
 
-A caixa de entrada é o bloco **Caixa de entrada** na barra de ícones, com o ícone de bandeja, logo abaixo de **Experimentos** e com **Pesquisa** abaixo dela (eles ficam ali mesmo quando você arrasta os outros blocos). Um número no canto indica quantas coisas esperam por você. [Abrir a caixa de entrada](/inbox).
+No computador, procure **Caixa de entrada** na barra de ícones. O ícone de bandeja fica logo abaixo das seções, mesmo quando você muda a ordem delas. Um número no canto indica quantas coisas esperam por você. [Abrir a caixa de entrada](/inbox).
 
 - **No celular**, abra primeiro a barra lateral com **Menu** (≡): o botão fica no topo da gaveta.
 - **Pela caixa de pesquisa**: digite "caixa de entrada" (Ctrl+K, ⌘K no Mac).

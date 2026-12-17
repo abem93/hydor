@@ -1,22 +1,20 @@
 import type { SessionSummary } from '@shared/types';
 import type { SessionDependency } from '@shared/session-dependencies';
+import { activityOf, isWorking } from '../../lib/activity';
 
 export type Status = 'needs' | 'working' | 'waiting' | 'ready' | 'stopping' | 'stopped' | 'failed';
 
 /** A reported wait takes precedence over background activity (the helpers or jobs the session is waiting for). */
 export function sessionStatus(s: SessionSummary): Status {
   const state = s.workState?.kind;
-  const live = s.live?.status;
-  if (live === 'stopping') return 'stopping';
-  if (state === 'waiting-person' || live === 'waiting' || s.live?.pendingApprovals) return 'needs';
+  const activity = activityOf(s);
+  if (activity?.status === 'stopping') return 'stopping';
+  if (state === 'waiting-person' || activity?.status === 'waiting' || s.live?.pendingApprovals) return 'needs';
   if (state === 'waiting-dependency') return 'waiting';
-  if (state === 'working' || live === 'working' || live === 'starting') return 'working';
+  if (!state && s.queueHeld && s.queue?.length) return 'needs';
+  if (state === 'working' || isWorking(activity)) return 'working';
   if (state === 'failed' || state === 'stopped') return state;
-  if (!state) {
-    if (s.external?.status === 'waiting' || (s.queueHeld && s.queue?.length)) return 'needs';
-    if (live === 'error') return 'failed';
-    if (s.external?.status === 'working' || s.helpers || s.jobs || s.live?.backgroundTasks?.length) return 'working';
-  }
+  if (!state && s.live?.status === 'error') return 'failed';
   return s.resumeAt ? 'waiting' : 'ready';
 }
 

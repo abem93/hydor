@@ -290,9 +290,13 @@ The box empties when the session starts: while the agent gets going, the arrow o
 
 ## Follow the work in a session
 
+Sessions open in **Focus**, where you see the conversation. On a computer, use the tabs to switch between sessions. When you close a tab, the session stays available and the agent can keep working.
+
+The number beside **Review** tells you how many sessions need you. Choose **Review** to see sessions grouped by project. Filter by program, type a few words or pick a filter such as **Needs you**, **Working** or **Pinned**. Select a session to read its summary. Choose **Open session** (↗) to see that conversation in **Focus**.
+
 ### The header
 
-At the top of a session you see its icon and title, its status and where it works.
+The header shows the session’s icon, title, status and folder. It also names the program running the session, such as Claude Code or Codex.
 
 ![The header of a finished session: its status with the files it changed, the folder, branch and model, Resume, Details with its added and removed lines, and the menu](images/sessions-header.webp)
 
@@ -859,10 +863,12 @@ Press Ctrl+F (⌘F) in a session. **Find in this session** looks through your me
 
 ## The details panel: changes, commands and info
 
-**Details** in the header opens a panel with three tabs. On a wide screen it sits beside the conversation and stays open as you move between sessions; on a narrower one it slides over the page; on a phone it opens only when you ask.
+**Details** in the header opens a panel with five tabs. On a wide screen it sits beside the conversation and stays open as you move between sessions. On a narrower screen it slides over the page. On a phone it opens only when you ask.
 
 ![The Info tab of the details panel: the agent, status, folder, branch and model, when it started, its activity, tokens, output speed and where it was started](images/sessions-details.webp)
 
+- **Output** lets you open files and pages from the session.
+- **Activity** shows recent messages and actions, newest first.
 - **Changes**: every file the session changed, the most changed first, with lines added and removed. Click a file for each edit's diff; **Open** opens the file.
 - **Commands**: every shell command the agent ran, newest first, with **All**, **Failed** and **Background** filters. Click one for its output.
 - **Info**: the facts about the session.
@@ -1336,6 +1342,7 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 
 ## Ask an agent
 
+- "How do I find sessions that need me and get back to the conversation?"
 - "Start a Claude Code session in ~/code/blog in a new worktree that adds an RSS feed, with a $5 spending cap."
 - "Ask me when this session has spent $2, and again at $4."
 - "Which sessions finished since this morning? Settle the ones that are done and archive the ones from last week."
