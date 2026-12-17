@@ -62,6 +62,10 @@ Auf einem schmalen Bildschirm gibt es keine Spalte: Die Übersicht selbst beginn
 
 Solange es noch keine Läufe gibt, erklärt die Seite, was Experimente ist, mit **Neuer Lauf** oder „Bitte einen beliebigen Agenten: ‚Trainiere das auf einer freien GPU und sag mir Bescheid, wenn es fertig ist‘“.
 
+Startet ein Agent in einer Antwort mehrere einzelne Läufe, siehst du unter **Experimentläufe** auf einen Blick, wie viele laufen, warten, fertig sind, fehlgeschlagen sind oder angehalten wurden. Klappe die Zusammenfassung auf, um die Namen der Läufe, die bisherige Laufzeit aktiver Läufe, gemeldete Metriken und Gründe für Wartezeiten oder Fehler zu sehen. Warten mehrere Läufe aus demselben Grund, erscheint er nur einmal. Wähle eine Zeile, um den Lauf zu öffnen. Ein einzelner Lauf öffnet sich direkt. Sweeps und Freigaben funktionieren wie gewohnt.
+
+![Die aufgeklappte Zusammenfassung „Experimentläufe“ in der Antwort eines Agenten mit der Anzahl der Läufe je Status und einer Zeile pro Lauf](images/experiments-session.webp)
+
 ## Die Seite eines Experiments
 
 Klicke in der Spalte oder in der Übersicht auf ein Experiment. Oben findest du:
@@ -1181,6 +1185,7 @@ Es gibt keine Spalte: Die Übersicht beginnt mit der Warteschlange, den GPUs und
 - „Stell die Baseline für heute Nacht in die Warteschlange und ändere dann weiter den Code für das nächste Experiment.“
 - „Führe eval.py auf dem Unity-Cluster mit 2 GPUs für 4 Stunden aus.“
 - „Führe train.py auf Hugging Face Jobs mit einer a10g-small für 2 Stunden aus und sag mir, was es gekostet hat.“
+- „Starte diese drei Auswertungen als einzelne Läufe in derselben Antwort, damit ich sie zusammen verfolgen kann.“
 - „Variiere die Lernrate über 1e-4, 3e-4 und 1e-3 mit den Seeds 1, 2 und 3 und stoppe die schlechten Läufe früh.“
 - „Warum ist mein letzter Lauf fehlgeschlagen? Wenn die Lösung klar ist, führe ihn noch einmal aus.“
 - „Vermerke beim Baseline-Lauf von gestern, dass der Tokenizer-Fehler noch darin war.“

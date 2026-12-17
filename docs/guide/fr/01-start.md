@@ -18,10 +18,14 @@ Chaque conversation avec un agent est une **session**. Les sessions continuent d
 
 ## Se repérer
 
-Avec un compte administrateur, vous disposez sur ordinateur d’une barre en haut de l’écran, au-dessus de la barre d’icônes. Dans une fenêtre étroite, certains boutons n’affichent que leur icône.
+Sur ordinateur, les deux premières icônes à gauche sont **Sessions** et [**Fichiers**](/files).
 
-- **Sessions** vous ramène à la dernière session de cette fenêtre, ou à la page de démarrage si vous n’en avez ouvert aucune.
-- Ouvrez [**Fichiers**](/files) ou [**Planifications**](/agents/schedules), passez du mode clair au mode sombre ou utilisez **Rechercher dans Hydor** pour ouvrir le même champ de recherche qu’avec Ctrl+K.
+Avec un compte administrateur, vous voyez aussi une barre en haut de l’écran avec deux boutons.
+
+- Cliquez sur le logo Hydor à gauche pour démarrer une nouvelle session.
+- Cliquez sur la loupe en haut à droite (**Rechercher dans Hydor**) pour ouvrir la même fenêtre de recherche qu’avec Ctrl+K (⌘K sur un Mac).
+
+Pour voir les prochaines exécutions, ouvrez **Agents** → [**Planifications**](/agents/schedules). Pour changer de thème, choisissez **Basculer entre clair et sombre** dans la zone de recherche.
 
 Le reste de l’écran se divise en trois parties.
 
@@ -39,18 +43,19 @@ La barre d’icônes est une colonne d’icônes ; pointez-en une, ou rejoignez-
 
 ![La barre d’icônes au bord gauche, avec l’infobulle de la tuile Jobs et les nombres sur Jobs et Boîte de réception](images/start-rail.webp)
 
-De haut en bas :
+Les deux icônes du haut gardent toujours leur place.
 
 - **Sessions** : affiche vos sessions dans la barre latérale.
   - Quand vous êtes sur la page de démarrage ou dans une session, elle masque ou affiche la barre latérale (comme Ctrl+B).
   - Depuis toute autre page, elle affiche la barre latérale et vous ramène à la session que vous aviez ouverte en dernier dans cette fenêtre, ou à la page de démarrage s’il n’y en avait pas.
   - Tant que la barre latérale est masquée, un petit point sur cette tuile indique qu’il s’est passé quelque chose sur une autre machine (voir [Passer d’une machine à l’autre](/guide/devices#switch-between-machines)).
+- **Fichiers** se trouve juste sous **Sessions**. La page s’ouvre là où vous l’aviez laissée.
 
-La barre d’icônes de l’app de bureau comporte sept sections. **Navigateur** apparaît uniquement dans cette app. Sur téléphone, le tiroir contient aussi **Fichiers** et **Recherche**.
+Vous pouvez changer l’ordre des sections sous ces deux icônes. **Navigateur** apparaît uniquement dans l’app de bureau.
 
 - **Navigateur** : un navigateur bien à vous, uniquement dans l’app de bureau, avec des onglets, des onglets privés, une barre d’adresse intelligente, la traduction des pages, le mode lecture, des favoris, un historique, un bloqueur de publicités et des extensions Chrome, depuis lequel vous pouvez confier une page à un agent. Voir [Votre propre navigateur](/guide/web#your-own-browser).
 - **Projets** : chaque projet sous forme de carte, avec ce qu’il contient et la date de sa dernière activité ; un clic sur une carte ouvre les détails du projet. Voir [Retrouver tous vos projets](/guide/projects#find-all-your-projects).
-- Sur ordinateur, **Fichiers** se trouve dans la barre du haut. Sur téléphone, vous le trouverez dans le tiroir, à côté de **Projets**. Voir [Ouvrir la page Fichiers](/guide/files-git#open-the-files-page).
+  - Sur téléphone, **Fichiers** vient par défaut juste après **Projets** dans le tiroir. Voir [Ouvrir la page Fichiers](/guide/files-git#open-the-files-page).
 - **Agents** : vos agents, avec pour chacun ce qu’il fait, où et quand il travaille, avec quoi il réfléchit et qui il sollicite, ainsi que ceux fournis avec l’app. Voir [Agents](/guide/agents).
 - **Apps** : les tâches que vous exécutez encore et encore : remplissez un formulaire, et un agent fait le travail. Voir [Apps](/guide/apps).
 - **Git** : vos dépôts, leurs modifications, leurs branches et leur historique, avec une courte visite guidée la première fois que vous l’ouvrez. Voir [Voir vos dépôts sur la page Git](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -80,7 +85,7 @@ Les sections Navigateur, Projets, Agents, Apps, Git, Expériences, Jobs et Boît
 - Faites glisser une tuile à un autre endroit de son propre groupe (les sections, ou les outils en bas). La boîte de réception reste juste sous les sections.
 - Une fois les tuiles déplacées, faites un clic droit sur l’une d’elles et choisissez **Revenir à l’ordre habituel** pour toutes les remettre en place.
 - Quand une nouvelle version ajoute une tuile, celle-ci prend sa place habituelle dans l’ordre que vous avez défini, au lieu de se retrouver en fin de liste. Par exemple, Jobs se place juste après Expériences.
-- Les tuiles gardent l’ordre que vous avez défini sur tous vos appareils, quelle que soit la machine que vous regardez.
+- L’ordre choisi s’applique à tous vos appareils, quelle que soit la machine que vous consultez. Sur téléphone, vous pouvez aussi déplacer **Fichiers** et **Recherche** dans le tiroir.
 
 Dans une fenêtre trop basse pour afficher toutes les tuiles, la barre d’icônes défile.
 
@@ -513,7 +518,7 @@ Suite : [Sessions](/guide/sessions) explique tout ce que vous pouvez faire dans 
 
 ## Tout rechercher avec Ctrl+K
 
-La zone de recherche trouve tout ce qui se trouve dans l’app pendant que vous saisissez, comme Spotlight sur un Mac. Ouvrez-la avec Ctrl+K (⌘K sur un Mac) depuis n’importe quelle page, sauf pendant que vous écrivez dans un éditeur de code ou un terminal. Sur ordinateur, choisissez **Rechercher dans Hydor** dans la barre du haut. Si votre compte n’affiche pas cette barre, choisissez **Recherche** dans la barre d’icônes. Sur téléphone, touchez **Recherche** parmi les outils au bas du tiroir. Appuyez de nouveau sur Ctrl+K, ou sur Échap, pour la fermer.
+La zone de recherche trouve tout ce qui se trouve dans l’app pendant que vous saisissez, comme Spotlight sur un Mac. Ouvrez-la avec Ctrl+K (⌘K sur un Mac) depuis n’importe quelle page, sauf pendant que vous écrivez dans un éditeur de code ou un terminal. Sur ordinateur, la loupe en haut à droite (**Rechercher dans Hydor**) ouvre la même zone de recherche. Si votre compte n’affiche pas cette barre, choisissez **Recherche** dans la barre d’icônes. Sur téléphone, touchez **Recherche** parmi les outils au bas du tiroir. Utilisez le même raccourci ou appuyez sur Échap pour la fermer.
 
 ![La zone de recherche avec « tram » saisi : les groupes de résultats à gauche, et un aperçu de l’image choisie à droite](images/start-search.webp)
 
@@ -719,7 +724,7 @@ Après la visite, des astuces signalent le reste de l’app, une partie à la fo
 - « Fais en sorte que ma zone de recherche ne cherche que dans mes sessions et mes pages. »
 - « La zone de recherche peut-elle retrouver la page sur les hôtels de Lisbonne que j’ai consultée le mois dernier ? » (dans l’app de bureau : votre historique, vos favoris et vos téléchargements, par leurs mots ou par leur sujet ; les agents ne peuvent pas les consulter, seulement les conversations avec l’IA que vous gardez)
 - « Mets Paramètres en premier parmi les outils en bas de ma barre d’icônes. »
-- « Mets Projets en premier parmi les sections de ma barre d’icônes. »
+- « Sur mon ordinateur, mets Projets en première position parmi les sections sous Fichiers. »
 - « Mets mon projet Thèse en premier parmi les groupes de ma barre latérale. »
 - « Lesquels de mes projets Hydor a-t-il créés à partir de mes sessions Claude Code et Codex ? »
 - « Que contient ma boîte de réception ? »

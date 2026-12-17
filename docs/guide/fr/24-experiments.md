@@ -62,6 +62,10 @@ Sur un écran étroit, il n’y a pas de colonne : la Vue d’ensemble commence 
 
 Tant qu’il n’y a aucune exécution, la page explique ce qu’est Expériences, avec **Nouvelle exécution**, ou « demandez à n’importe quel agent : “entraîne ça sur un GPU libre et préviens-moi quand c’est terminé” ».
 
+Quand un agent lance plusieurs exécutions distinctes dans une même réponse, le résumé **Exécutions d’expériences** indique combien sont en cours, en attente, terminées, en échec ou arrêtées. Dépliez-le pour voir le nom de chaque exécution, le temps écoulé pour celles en cours, les métriques communiquées et les raisons des attentes ou des échecs. Si plusieurs exécutions attendent pour la même raison, celle-ci ne s’affiche qu’une fois. Sélectionnez une ligne pour ouvrir l’exécution correspondante. Une exécution unique s’ouvre directement. Les balayages et les demandes d’approbation fonctionnent comme d’habitude.
+
+![Le résumé « Exécutions d’expériences » déplié dans la réponse d’un agent, avec le nombre d’exécutions par statut et une ligne par exécution](images/experiments-session.webp)
+
 ## Page d’une expérience
 
 Cliquez sur une expérience dans la colonne ou sur la vue d’ensemble. En haut, vous trouvez :
@@ -1181,6 +1185,7 @@ Il n’y a pas de colonne&nbsp;: l’Aperçu commence par la file, les GPU et **
 - « Mets la référence en file d’attente pour cette nuit, puis continue à modifier le code pour la prochaine expérience. »
 - « Exécute eval.py sur le cluster Unity avec 2 GPU pendant 4 heures. »
 - « Exécute train.py sur Hugging Face Jobs avec un a10g-small pendant 2 heures, et dis-moi combien cela a coûté. »
+- « Lance ces trois évaluations séparément dans une même réponse pour que je puisse les suivre ensemble. »
 - « Fais varier le taux d’apprentissage sur 1e-4, 3e-4 et 1e-3 avec les seeds 1, 2 et 3, et arrête tôt les mauvaises exécutions. »
 - « Pourquoi ma dernière exécution a-t-elle échoué ? Si la correction est évidente, relance-la. »
 - « Note sur l’exécution de référence d’hier que le bug du tokenizer s’y trouvait encore. »

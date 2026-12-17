@@ -47,7 +47,7 @@ Open **Agents** on the rail, or go to [/agents](/agents). On a phone the sidebar
   - **Built in**: only the ones that come with the app; a click on one opens its own page.
   - **Needs you** and **On a schedule**: each shows while some of yours do.
   - **Everywhere** and each project that has agents of its own, under **Where they work**.
-  - **Schedules** opens a separate page. You can also open it from the top bar. It shows
+  - **Schedules** opens a separate page. It shows
     - your agents' schedules with your other scheduled tasks, your apps' schedules, watchers and webhooks, each run coloured by how it went;
     - what runs next, the history of past runs and controls to pause individual schedules (see [See the week: what ran and what runs next](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
   - The open place is marked, and the address keeps it (`/agents?place=mine`, `/agents/schedules`), so a link opens it.

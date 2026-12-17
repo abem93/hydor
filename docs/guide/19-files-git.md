@@ -1,6 +1,6 @@
 # Files, Git, Terminal and Preview
 
-With **Files** in the top bar and **Git** and **System** on the rail, you can browse, find, open and edit its files, add them to projects and to new sessions, search inside them, run Jupyter notebooks, commit and push with Git, open pull requests and review what a branch changes.
+From **Files**, **Git** and **System** on the rail, you can browse, find, open and edit the files on this computer, add them to projects and to new sessions, search inside them, run Jupyter notebooks, commit and push with Git, open pull requests and review what a branch changes.
 
 Terminals, previews of the web apps running here, before and after screenshots of an agent's changes to one, and a live view of how the computer is doing (Monitor) are here too, so you can check and finish an agent's work without leaving the app.
 
@@ -10,29 +10,32 @@ Terminals, previews of the web apps running here, before and after screenshots o
 
 Click **System** on the rail, or go to [System](/system). A row of tabs under its title takes you to each part, and each keeps its own address:
 
-- **Overview** ([open it](/system)): the computer at a glance, and what its tools hold now (see [The overview](#the-overview)).
+- **Overview** ([open it](/system)) shows resource use, active sessions, terminals and previews. See [The overview](#the-overview).
 - **Terminal** ([open it](/terminal)): shells on this computer (see [Use the terminal](#use-the-terminal)).
 - **Preview** ([open it](/preview)): the web apps running here (see [Look at a dev server with Preview](#look-at-a-dev-server-with-preview)). It shows only on this machine's own pages, not while you look at another machine.
-- **Monitor** ([open it](/system/monitor)): how busy the computer is (see [Watch this computer in Monitor](#watch-this-computer-in-monitor)).
+- **Monitor** ([open it](/system/monitor)) has detailed charts and shows how much CPU and memory sessions and processes use. See [Watch this computer in Monitor](#watch-this-computer-in-monitor).
 
 On a phone the title names the part you are in (**System / Monitor**): tap it for all of System's parts, four to a row, and tap one to go there. A tab's own buttons (such as Preview's refresh) sit at the right of the title.
 
-Open **Files** in the top bar or **Git** on the rail. On a phone, both are in the drawer. You can also go to [Files](/files) (see [Open the Files page](#open-the-files-page)) or [Git](/git) (see [See your repositories on the Git page](#see-your-repositories-on-the-git-page)). Experiments has an icon of its own too (see [Experiments](/guide/experiments)).
+Open **Files** or **Git** on the rail. On a phone, both are in the drawer. You can also go to [Files](/files) (see [Open the Files page](#open-the-files-page)) or [Git](/git) (see [See your repositories on the Git page](#see-your-repositories-on-the-git-page)). Experiments has an icon of its own too (see [Experiments](/guide/experiments)).
 
 ## The overview
 
-**Overview** shows, at the top, the computer's name, its system and how long it has been up, with four meters: **Processor**, **Memory**, **Disk** (the main disk, with its free space) and **Graphics** (when it has NVIDIA graphics cards). A meter turns red as it nears full. Click them to open **Monitor**.
+**Overview** shows the computer's name, operating system and how long it has been running.
 
-![System, Overview: the computer's name and its meters for processor, memory and disk, and a card each for Terminal and Preview](images/files-git-overview.webp)
+Check **Processor** (CPU) and **Memory** use, incoming and outgoing **Network** traffic and, when available, **Graphics** use. Small charts show recent changes. The **Disk** gauge shows how full the main disk is and how much space is free. Click a reading to go straight to that resource in **Monitor**.
 
-Below, a card for each tool; its title, or **Open**, opens its tab:
+![System overview with recent resource trends, CPU and memory use by session, running terminals and web app previews](images/files-git-overview.webp)
 
-- **Terminal**: the shells running, and **New** for another.
-- **Preview**: the web apps running here, each with its port. Click one to look at it.
+Filter the lists of sessions, terminals and previews by name, folder or port. Click a list's heading to open its full view.
+
+- When available, **Sessions** shows live CPU and memory use for each active session. Click a session to open it.
+- Click a terminal to return to its shell or choose **New terminal** to start another.
+- **Preview** lists web apps running here and their ports. Click an app to preview it. **Preview** is hidden when you switch to a remote computer.
 
 ## Open the Files page
 
-Open [Files](/files) from the top bar or the phone drawer. It opens where you left it. On a computer you can keep several folders and files open at once.
+On a computer, open [Files](/files) on the rail, just below **Sessions**. On a phone, open it from the drawer. It opens where you left it. On a computer you can keep several folders and files open at once.
 
 - On the left, **Places** lists recent files, folders and the trash (see [Places](/guide/files-git#places)).
 - The folder tab shows the current folder and its contents (see [Browse a folder](/guide/files-git#browse-a-folder)). Press **+** to open another tab at the same place. Each folder tab keeps its own history, filter, selection and scroll position while the app is open.
@@ -1056,33 +1059,33 @@ The pictures the app takes of a web app are taken on this computer by a Chromium
 
 ## Watch this computer in Monitor
 
-Click **System**, then **Monitor**, or go to [Monitor](/system/monitor). At the top: the computer's name, its processor, how many threads it has, how long it has been up, and its operating system.
+Click **System**, then **Monitor**, or go to [Monitor](/system/monitor). The top shows the computer's name and how long it has been running. Wider windows also show the operating system.
 
-![Monitor: tiles for CPU, memory, network and disk with a small chart each, and below them larger charts for the processor and its cores, memory, network and storage](images/files-git-monitor.webp)
+![Monitor with live readings, six sections and charts for CPU, memory, network and storage](images/files-git-monitor.webp)
 
-The tiles at the top show, with a small chart of the last two minutes:
+The small charts show the last two minutes. Click a reading to open its detailed view.
 
-- **CPU**: how busy the processor is, and the load averages.
-- **Memory**: how much is used, of how much.
-- **GPU × n** (when there are NVIDIA GPUs): average use, and graphics memory used.
-- **Network**: data in and out per second.
-- **Disk I/O**: data read and written per second.
+- **CPU** shows processor use and load averages. **Memory** shows used and total RAM.
+- **GPU × n** shows average use and graphics memory in use when NVIDIA GPUs are available.
+- **Network** shows data received and sent per second. **Storage** shows data read and written per second.
 
-Below, in more detail:
+Use the bar below the readings to switch between six sections. It stays in view as you scroll.
 
-- **CPU**: a chart, every core's load, and the temperature when known.
-- **Memory**: a chart, RAM used with cache and buffers, swap, and how much is available.
-- One card per **GPU**: use, graphics memory, power against its limit, temperature, fan, performance state and clock speed (on a phone, without its chart).
-- **Network**: download and upload, and each network connection.
-- **Storage**: reads and writes, and every disk with its free space, filesystem and how full it is.
-- **Sensors**: temperatures, red from 85 °C.
-- **Notebook kernels** (while any run): each with its environment, state, memory, **Show in Finder**, **Show in File Explorer** or **Show in folder** (in the desktop app) for its notebook, and **Shut down**.
-- **Sessions** (while any run, on Linux and a Mac): each live session's programs (its agent's, the commands it runs, the servers it started), the most memory first, with how many there are, their CPU and their memory.
-  - On the right, the limits sessions run under: click them to change them ([Limit each session](/guide/app#limit-each-session)).
-  - Click a session to open it.
-- **Processes**: the 12 busiest programs by **CPU** or **Memory** (or **GPU**, for those using one), with process ID, user, CPU and memory. Point at a row for its full command.
+- **Charts** opens first. It shows CPU, memory, network and storage activity. You can also check each core's load, CPU temperature when available, used and available RAM, cache, buffers and swap. Choose **Details** on the network or storage chart for a closer look.
+- On Linux and Mac, **Sessions** shows how many programs each active session runs and how much CPU and memory they use. Sessions using the most memory come first. Click a session's name to open it.
+  - Click the limits at the top to change them, even when no sessions are running ([Limit each session](/guide/app#limit-each-session)).
+- In **Processes**, choose **CPU** or **Memory** to see the top 12 programs by usage. Choose **GPU** when available to sort by graphics memory (VRAM).
+  - Search by process name, command, user or process ID (PID). The search looks across all three lists when available and sorts matches by the resource you picked.
+  - Click a process name to see its command, PID and user. Click again to hide the details. You can also point at a row to see the command.
+- **Network** shows download and upload speeds over time and the current rates for each network interface.
+- **Storage** shows read and write speeds over time and each disk's filesystem, capacity, used space and free space.
+- **Hardware** shows the processor model, thread count, operating system, kernel and, when available, graphics memory.
+  - **Sensors** shows temperatures, including GPU temperatures. Values of 85 °C or more appear in red.
+  - Each **GPU** has a usage chart, memory and power readings with their limits, temperature, fan speed, performance state and clock speed.
 
-It takes a reading every 2 seconds while the page is open and keeps the last 10 minutes.
+**Charts** and **Sessions** also show **Notebook kernels** while any are running, with their environment, state and memory use. Click a notebook's name to open it. In the desktop app, use **Show in Finder**, **Show in File Explorer** or **Show in folder** to locate it. Choose **Shut down** to stop a kernel.
+
+The charts update every 2 seconds while the page is open and show up to 10 minutes of history.
 
 ## Ask an agent
 
@@ -1114,4 +1117,4 @@ It takes a reading every 2 seconds while the page is open and keeps the last 10 
 - "Which dev servers are running on this computer right now?"
 - "Make the checkout page's button bigger, and show me before and after on a phone, in the dark theme."
 - "Run the Playwright tests that take screenshots of each page, then show me them under a heading for each part of the app, with the phone ones beside the computer ones."
-- "What's using the most memory on this computer?"
+- "How can I tell which session is using the most memory? How do I find a process by PID in Monitor?"

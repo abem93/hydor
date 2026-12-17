@@ -2,7 +2,7 @@
 // hyperparameters, New run and New sweep, a run's page, Compare, an evaluation, an evolution, a results table and Where runs go.
 // The demo's three experiments of a dense retriever, its evaluation and its finished evolution (demo.mjs) are what they show;
 // every run is a few lines of Python or awk on the CPU, and the GPUs are made up (run.mjs).
-export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWith }) => {
+export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWith, session }) => {
   /** Waits for the demo's own runs to end: they take a few seconds. */
   const quiet = async (ctx) => {
     for (let i = 0; i < 90; i++) {
@@ -33,6 +33,47 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWi
   const full = async (p) => ({ clip: await main(p) });
 
   return [
+    {
+      // Show the launches in one reply, without submitting work to the real queue.
+      id: 'experiments-session',
+      height: 1020,
+      async take(p, ctx) {
+        const now = Date.now();
+        const runs = ['Short queries', 'Long queries', 'Passages', 'Articles', 'Baseline'].map((label, i) => ({
+          id: 'a0010' + i, name: 'Retriever | ' + label, status: ['running', 'running', 'waiting', 'waiting', 'done'][i],
+          startedAt: now - (6 - i) * 60_000,
+          why: i === 2 || i === 3 ? 'Waiting for one of your runs without a GPU to end.' : undefined,
+        }));
+        const items = [
+          { kind: 'user', text: 'Compare the retrievers and tell me which runs are still waiting.' },
+          ...runs.map((r) => ({ kind: 'tool', tool: { name: 'mcp__hydor__experiment_run', category: 'other', status: 'ok', title: r.name, output: JSON.stringify({ id: r.id, name: r.name }) } })),
+          { kind: 'assistant', text: 'The baseline finished. Two runs are still waiting.' },
+          { kind: 'turn', status: 'completed', durationMs: 5000 },
+        ].map((item, seq) => ({ ...item, seq, id: 'comparison' + seq, ts: now - 10_000 + seq * 1000 }));
+        // Ignore the demo transcript's live edits. Its turn end would replace the second
+        // launch in the mocked timeline, splitting the group in the first capture.
+        await p.initScript(`(() => {
+          const on = Object.getOwnPropertyDescriptor(WebSocket.prototype, 'onmessage');
+          Object.defineProperty(WebSocket.prototype, 'onmessage', { ...on, set(fn) {
+            on.set.call(this, fn && function (ev) {
+              const update = JSON.parse(ev.data);
+              if (update.t !== 'items' || update.key !== ${JSON.stringify(ctx.sessions.pretrain.key)}) fn.call(this, ev);
+            });
+          }});
+        })();`);
+        p.routes.unshift(
+          { test: /\/api\/sessions\/[^/]+\/timeline\b/, handler: async () => ({ json: { items, total: items.length, start: 0 } }) },
+          { test: /\/api\/experiments\/runs\/a0010\d/, handler: async (req) => ({ json: { run: runs.find((r) => new URL(req.url).pathname.endsWith('/' + r.id)) } }) },
+        );
+        await ctx.go(session(ctx, 'pretrain'), { settle: 1900 });
+        await p.waitFor("document.querySelector('.turn-runs .tr-counts')?.textContent.includes('2 running')");
+        await p.eval("document.querySelector('.turn-runs details').open = true");
+        await p.waitFor("document.querySelectorAll('.turn-runs details[open] .tr-row').length === 5");
+        await sleep(450);
+        await p.park();
+        return p.shot(ctx.file, { clip: await around(p, ['.turn-runs:has(details[open])'], 12) });
+      },
+    },
     {
       id: 'experiments-overview',
       height: 760,

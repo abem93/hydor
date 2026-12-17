@@ -18,10 +18,14 @@ Jede Unterhaltung mit einem Agenten ist eine **Sitzung**. Sitzungen laufen weite
 
 ## Orientierung
 
-Mit einem Administratorkonto siehst du auf dem Computer oberhalb der Leiste eine zusätzliche Menüleiste. In schmalen Fenstern siehst du bei manchen Schaltflächen nur das Symbol.
+Am Computer sind **Sitzungen** und [**Dateien**](/files) die ersten beiden Symbole links.
 
-- **Sitzungen** bringt dich zur letzten Sitzung in diesem Fenster zurück. Wenn du noch keine geöffnet hast, kommst du zur Startseite.
-- Öffne [**Dateien**](/files) oder [**Zeitpläne**](/agents/schedules), wechsle zwischen Hell und Dunkel oder öffne mit **Hydor durchsuchen** dasselbe Suchfeld wie mit Strg+K.
+Mit einem Administratorkonto siehst du oben außerdem eine Leiste mit zwei Schaltflächen.
+
+- Klicke links auf das Hydor-Logo, um eine neue Sitzung zu starten.
+- Mit der Lupe oben rechts (**Hydor durchsuchen**) öffnest du dasselbe Suchfenster wie mit Strg+K (⌘K auf dem Mac).
+
+Unter **Agenten** → [**Zeitpläne**](/agents/schedules) siehst du, was als Nächstes läuft. Um das Design zu wechseln, wähle im Suchfeld **Zwischen Hell und Dunkel wechseln**.
 
 Der übrige Bildschirm besteht aus drei Teilen.
 
@@ -39,18 +43,19 @@ Die Leiste ist eine Spalte mit Symbolen. Zeige auf eines oder gehe mit der Tab-T
 
 ![Die Leiste am linken Rand mit dem Tooltip der Kachel Jobs und den Zahlen bei Jobs und Posteingang](images/start-rail.webp)
 
-Von oben nach unten:
+Die beiden obersten Symbole haben feste Plätze.
 
 - **Sitzungen**: zeigt deine Sitzungen in der Seitenleiste.
   - Auf der Startseite oder in einer Sitzung blendet es die Seitenleiste aus oder ein (wie Ctrl+B).
   - Von jeder anderen Seite zeigt es die Seitenleiste und bringt dich zur Sitzung zurück, die du in diesem Fenster zuletzt geöffnet hattest, oder zur Startseite, falls es keine gab.
   - Solange die Seitenleiste ausgeblendet ist, zeigt ein kleiner Punkt auf dieser Kachel, dass auf einem anderen Computer etwas passiert ist (siehe [Zwischen Computern wechseln](/guide/devices#switch-between-machines)).
+- **Dateien** steht direkt unter **Sitzungen**. Du kommst dorthin zurück, wo du aufgehört hast.
 
-Die Leiste der Desktop-App hat sieben Bereiche. **Browser** gibt es nur in der Desktop-App. Auf dem Handy findest du in der Schublade auch **Dateien** und **Suchen**.
+Die Bereiche unter diesen beiden Symbolen kannst du neu anordnen. **Browser** gibt es nur in der Desktop-App.
 
 - **Browser**: ein eigener Browser, nur in der Desktop-App, mit Tabs, privaten Tabs, einer intelligenten Adressleiste, Seitenübersetzung, Leseansicht, Lesezeichen, Verlauf, Werbeblocker und Chrome-Erweiterungen, von dem aus du eine Seite an einen Agenten übergeben kannst. Siehe [Dein eigener Browser](/guide/web#your-own-browser).
 - **Projekte**: jedes Projekt als Karte, mit dem, was es enthält, und wann zuletzt daran gearbeitet wurde. Ein Klick auf eine Karte öffnet die Details des Projekts. Siehe [Alle deine Projekte finden](/guide/projects#find-all-your-projects).
-- Am Computer findest du **Dateien** in der oberen Menüleiste, auf dem Handy in der Schublade neben **Projekte**. Siehe [Die Seite „Dateien“ öffnen](/guide/files-git#open-the-files-page).
+  - Auf dem Handy folgt **Dateien** in der Schublade standardmäßig auf **Projekte**. Siehe [Die Seite „Dateien“ öffnen](/guide/files-git#open-the-files-page).
 - **Agenten**: deine Agenten, jeweils mit dem, was sie tun, wo und wann sie arbeiten, womit sie denken und wen sie fragen, dazu die Agenten, die mit der App mitkommen. Siehe [Agenten](/guide/agents).
 - **Apps**: Aufgaben, die du immer wieder ausführst: Du füllst ein Formular aus, und ein Agent erledigt die Arbeit. Siehe [Apps](/guide/apps).
 - **Git**: deine Repositorys, ihre Änderungen, Branches und ihr Verlauf, mit einer kurzen Tour beim ersten Öffnen. Siehe [Deine Repositorys auf der Git-Seite sehen](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -80,7 +85,7 @@ Die übliche Reihenfolge der Bereiche ist Browser, Projekte, Agenten, Apps, Git,
 - Ziehe eine Kachel an eine andere Stelle innerhalb ihrer Gruppe (die Bereiche oder die Werkzeuge unten). Der Posteingang bleibt direkt unter den Bereichen.
 - Wenn du sie verschoben hast, klicke mit der rechten Maustaste auf eine Kachel und wähle **Zurück zur gewohnten Reihenfolge**, um alle zurückzusetzen.
 - Neue Kacheln werden an ihrer üblichen Stelle in deine Reihenfolge eingefügt, etwa Jobs direkt nach „Experimente“. Sie landen also nicht einfach am Ende der Liste.
-- Die Kacheln behalten die von dir festgelegte Reihenfolge auf jedem Gerät, egal auf welchen Computer du schaust.
+- Die Reihenfolge gilt auf allen Geräten, egal welchen Computer du gerade ansiehst. Auf dem Handy kannst du in der Schublade auch **Dateien** und **Suchen** verschieben.
 
 In einem Fenster, das für alle Kacheln zu niedrig ist, lässt sich die Leiste scrollen.
 
@@ -513,7 +518,7 @@ Weiter: [Sitzungen](/guide/sessions) erklärt alles, was du in einer Sitzung tun
 
 ## Alles mit Strg+K durchsuchen
 
-Das Suchfeld findet beim Tippen alles in der App, ähnlich wie Spotlight auf dem Mac. Öffne es auf jeder Seite mit Strg+K (⌘K auf dem Mac), außer während du in einem Code-Editor oder einem Terminal tippst. Am Computer wählst du in der oberen Menüleiste **Hydor durchsuchen**. Wenn dein Konto keine obere Menüleiste hat, wähle **Suchen** in der Leiste links. Auf dem Smartphone tippst du unten in der Schublade bei den Werkzeugen auf **Suchen**. Drücke noch einmal Strg+K oder Esc, um es zu schließen.
+Das Suchfeld findet beim Tippen alles in der App, ähnlich wie Spotlight auf dem Mac. Öffne es auf jeder Seite mit Strg+K (⌘K auf dem Mac), außer während du in einem Code-Editor oder einem Terminal tippst. Am Computer öffnest du dasselbe Suchfeld mit der Lupe oben rechts (**Hydor durchsuchen**). Wenn dein Konto keine obere Menüleiste hat, wähle **Suchen** in der Leiste links. Auf dem Smartphone tippst du unten in der Schublade bei den Werkzeugen auf **Suchen**. Mit derselben Tastenkombination oder mit Esc schließt du das Suchfeld wieder.
 
 ![Das Suchfeld mit der Eingabe „tram“: links Gruppen von Ergebnissen, rechts eine Vorschau des ausgewählten Bildes](images/start-search.webp)
 
@@ -719,7 +724,7 @@ Nach der Tour weisen Tipps auf den Rest der App hin, jeweils einen Teil nach dem
 - „Stelle mein Suchfeld so ein, dass es nur in meinen Sitzungen und Seiten sucht.“
 - „Kann das Suchfeld die Seite über Hotels in Lissabon finden, die ich letzten Monat besucht habe?“ (in der Desktop-App: dein Verlauf, deine Lesezeichen und Downloads, nach ihren Wörtern oder danach, worum es geht; Agenten können sie nicht ansehen, nur die KI-Chats, die du behältst)
 - „Setze Einstellungen an die erste Stelle der Werkzeuge unten in meiner Leiste.“
-- „Setze Projekte an die erste Stelle der Bereiche meiner Leiste.“
+- „Setze Projekte auf meinem Computer als ersten Bereich direkt unter Dateien.“
 - „Setze mein Projekt Abschlussarbeit an die erste Stelle der Gruppen in meiner Seitenleiste.“
 - „Welche meiner Projekte hat Hydor aus meinen Claude-Code- und Codex-Sitzungen erstellt?“
 - „Was ist in meinem Posteingang?“

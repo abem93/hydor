@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { FlaskConical, Gauge, Lock, Sprout, Table2, Waypoints } from 'lucide-react';
 import type { EvalScore, EvalSpec, EvaluationListed } from '@shared/evaluations';
 import type { EvolveSpec } from '@shared/evolve';
-import type { ResultsTable, RunRecord } from '@shared/experiments';
+import type { ResultsTable } from '@shared/experiments';
 import type { ToolInfo, ToolItem } from '@shared/types';
 import { api } from '../../lib/api';
 import { useFeatureEvent } from '../../lib/featureEvents';
@@ -16,8 +16,8 @@ import { toast } from '../../lib/store';
 import { Button, cx } from '../../components/ui';
 import { StepRow } from '../automations/StepRow';
 import type { WebFeature } from '../registry';
-import { copy, metricsLine, runPath, statusTone, statusWords } from './api';
-import { saidByStatus } from './nightWords';
+import { copy } from './api';
+import { TurnRuns } from './TurnRuns';
 import { evaluationPath, scoreUrl } from './evalApi';
 import { betterWords, isOpen, meanStd, standing, toneClass } from './evalWords';
 import { evolutionPath } from './evolveApi';
@@ -47,46 +47,21 @@ function ToolCard({ icon, children }: { icon: React.ReactNode; children: React.R
   );
 }
 
-/** A run an agent started: its status as it goes, and a way to it. */
-function RunCard({ item, sessionKey }: { item: ToolItem; sessionKey: string }) {
-  const out = outOf<{ id: string; name?: string }>(item.tool);
-  const [run, setRun] = useState<RunRecord | null>(null);
-  const load = () =>
-    out &&
-    api<{ run: RunRecord }>(`/api/experiments/runs/${out.id}?lines=0`)
-      .then((r) => setRun(r.run))
-      .catch(() => {});
-  useEffect(() => {
-    load();
-  }, [out?.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  useFeatureEvent('experiments', (e) => {
-    if (out && (e.data as { runs?: string[] })?.runs?.includes(out.id)) load();
-  });
-  if (!out) return <StepRow item={item} sessionKey={sessionKey} />;
-  const m = run ? metricsLine(run) : '';
+/** Group launches from this reply. Keep pending calls and non-run responses as individual steps. */
+function RunCard({ item, more, sessionKey }: { item: ToolItem; more?: ToolItem[]; sessionKey: string }) {
+  const names = new Map<string, string>();
+  const steps: ToolItem[] = [];
+  for (const call of [item, ...(more ?? [])]) {
+    const out = outOf<{ id?: string; name?: string }>(call.tool);
+    if (typeof out?.id === 'string' && /^[a-z0-9]{4,32}$/.test(out.id)) {
+      names.set(out.id, typeof out.name === 'string' && out.name ? out.name : arg(call.tool, 'name') ?? out.id);
+    } else steps.push(call);
+  }
   return (
-    <ToolCard icon={<FlaskConical size={15} />}>
-      <div className="flex items-center gap-2">
-        <span translate="no" className="min-w-0 flex-1 truncate text-[13.5px] font-medium">
-          {run?.name ?? out.name ?? out.id}
-        </span>
-        <Button size="sm" variant="ghost" className="-my-1 -mr-1.5" onClick={() => go(runPath({ id: out.id }))}>
-          Open
-        </Button>
-      </div>
-      <div className="flex min-w-0 items-center gap-1.5 text-[12px] text-fg-3">
-        {run && <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', statusTone(run.status))} />}
-        <span className="truncate" title={run?.why}>
-          {run ? statusWords(run) : 'In line'}
-          {run?.why && !saidByStatus(run.why) && (run.status === 'waiting' || run.status === 'failed') ? <>{': '}{run.why.replace(/^Waits for you: /, '')}</> : ''}
-        </span>
-      </div>
-      {m && (
-        <div translate="no" className="tnum truncate text-[12px] text-fg-2">
-          {m}
-        </div>
-      )}
-    </ToolCard>
+    <>
+      {names.size > 0 && <TurnRuns names={names} />}
+      {steps.map((step) => <StepRow key={step.id} item={step} sessionKey={sessionKey} />)}
+    </>
   );
 }
 
@@ -347,7 +322,7 @@ export const experimentsFeature: WebFeature = {
   nav: [{ id: 'experiments', path: '/experiments', label: 'Experiments', icon: <FlaskConical size={17} />, match: (p) => p === '/experiments' || p.startsWith('/experiments/') }],
   routes: [{ match: (p) => p === '/experiments' || p.startsWith('/experiments/'), Page: ExperimentsPage }],
   toolViews: {
-    experiment_run: { place: 'answer', failed: 'Could not start the run', Row: RunCard, step: (t) => ({ verb: going(t) ? 'Starting' : 'Started', title: arg(t, 'name') ?? arg(t, 'command') ?? 'a run' }) },
+    experiment_run: { place: 'answer', many: 'experiment_run', failed: 'Could not start the run', Row: RunCard, step: (t) => ({ verb: going(t) ? 'Starting' : 'Started', title: arg(t, 'name') ?? arg(t, 'command') ?? 'a run' }) },
     experiment_sweep: { place: 'answer', failed: 'Could not start the sweep', Row: SweepCard, step: (t) => ({ verb: going(t) ? 'Starting' : 'Started', title: `a sweep${arg(t, 'group') ? `: ${arg(t, 'group')}` : ''}` }) },
     experiment_table: { place: 'answer', failed: 'Could not make the results table', Row: TableCard, step: () => ({ verb: 'Made', title: 'a results table' }) },
     experiment_list: { Row: StepRow, step: (t) => ({ category: 'read', verb: going(t) ? 'Looking at' : 'Looked at', title: arg(t, 'group') ? `the runs of ${arg(t, 'group')}` : 'the runs' }) },

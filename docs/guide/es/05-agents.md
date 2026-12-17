@@ -47,7 +47,7 @@ Abre **Agentes** en la barra de iconos, o ve a [/agents](/agents). En un teléfo
   - **Integrado**: solo los que vienen con la app; al hacer clic en uno se abre su propia página.
   - **Te necesita** y **Con programación**: cada uno aparece mientras haya agentes tuyos en ese estado.
   - **En todas partes** y cada proyecto que tiene agentes propios, bajo **Dónde trabajan**.
-  - **Programaciones** abre una página independiente. También puedes abrirla desde la barra superior. Allí verás
+  - **Programaciones** abre una página independiente. Allí verás
     - las programaciones de tus agentes junto con tus otras tareas programadas, las programaciones de tus apps, los observadores y los webhooks, cada ejecución coloreada según cómo salió;
     - lo que se ejecutará a continuación, el historial de ejecuciones anteriores y los controles para pausar cada programación por separado (consulta [Ver la semana: qué se ejecutó y qué se ejecuta después](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
   - El lugar abierto aparece marcado, y la dirección lo conserva (`/agents?place=mine`, `/agents/schedules`), así que un enlace lo abre.

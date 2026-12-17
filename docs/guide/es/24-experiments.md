@@ -62,6 +62,10 @@ En una pantalla estrecha no hay columna: el propio Resumen empieza con la línea
 
 Si aún no hay ejecuciones, la página explica qué es Experimentos, con **Nueva ejecución**, o “pide a cualquier agente: “entrena esto en una GPU libre y avísame cuando termine””.
 
+Si un agente inicia varias ejecuciones por separado en una misma respuesta, el resumen **Ejecuciones de experimentos** indica cuántas están en curso, cuántas esperan y cuántas han terminado, han fallado o se han detenido. Despliégalo para ver el nombre de cada ejecución, cuánto tiempo llevan las que siguen en curso, las métricas disponibles y los motivos de las esperas o los fallos. Si varias esperan por el mismo motivo, este solo aparece una vez. Selecciona una fila para abrir esa ejecución. Una ejecución individual se abre directamente. Los barridos y las aprobaciones funcionan como siempre.
+
+![El resumen “Ejecuciones de experimentos” desplegado en la respuesta de un agente, con el número de ejecuciones por estado y una fila por ejecución](images/experiments-session.webp)
+
 ## Página de un experimento
 
 Haz clic en un experimento en la columna o en el Resumen. En la parte superior encontrarás:
@@ -1181,6 +1185,7 @@ No hay columna: el Resumen empieza con la cola, las GPU y **Buscar un experiment
 - “Pon en cola la línea base para esta noche y sigue cambiando el código del próximo experimento.”
 - “Ejecuta eval.py en el clúster Unity con 2 GPU durante 4 horas.”
 - “Ejecuta train.py en Hugging Face Jobs con una a10g-small durante 2 horas y dime cuánto costó.”
+- “Inicia estas tres evaluaciones como ejecuciones independientes en una misma respuesta para que pueda seguirlas juntas.”
 - “Barre la tasa de aprendizaje con 1e-4, 3e-4 y 1e-3, con las semillas 1, 2 y 3, y detén pronto las ejecuciones malas.”
 - “¿Por qué falló mi última ejecución? Si la solución es clara, ejecútala de nuevo.”
 - “Anota en la ejecución de referencia de ayer que todavía tenía el error del tokenizador.”

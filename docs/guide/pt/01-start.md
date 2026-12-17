@@ -18,10 +18,14 @@ Cada conversa com um agente é uma **sessão**. As sessões continuam em execuç
 
 ## Conheça a tela
 
-Se você usa uma conta de administrador no computador, a barra superior fica acima da barra de ícones. Em janelas estreitas, alguns botões mostram apenas o ícone.
+No computador, os dois primeiros ícones à esquerda são **Sessões** e [**Arquivos**](/files).
 
-- **Sessões** leva você de volta à última sessão desta janela ou à página inicial se você ainda não abriu nenhuma.
-- Abra [**Arquivos**](/files) ou [**Agendamentos**](/agents/schedules), alterne entre os modos claro e escuro ou use **Buscar no Hydor** para abrir a mesma caixa de pesquisa que Ctrl+K.
+Se você usa uma conta de administrador, também vê uma barra com dois botões na parte superior da tela.
+
+- Clique no logotipo do Hydor à esquerda para começar uma nova sessão.
+- A lupa no canto superior direito (**Buscar no Hydor**) e o atalho Ctrl+K (⌘K no Mac) abrem a mesma caixa de pesquisa.
+
+Para ver as próximas execuções, abra **Agentes** → [**Agendamentos**](/agents/schedules). Para mudar o tema, escolha **Alternar entre claro e escuro** na caixa de pesquisa.
 
 O restante da tela se divide em três partes.
 
@@ -39,18 +43,19 @@ A barra de ícones é uma coluna de ícones; aponte para um deles, ou vá até e
 
 ![A barra de ícones na borda esquerda, com a dica do bloco Jobs e os números em Jobs e Caixa de entrada](images/start-rail.webp)
 
-De cima para baixo:
+Os dois primeiros ícones têm posições fixas.
 
 - **Sessões**: mostra suas sessões na barra lateral.
   - Enquanto você está na página inicial ou em uma sessão, oculta ou mostra a barra lateral (o mesmo que Ctrl+B).
   - Em qualquer outra página, mostra a barra lateral e leva você de volta à sessão que você abriu por último nesta janela, ou à página inicial quando não havia nenhuma.
   - Enquanto a barra lateral está oculta, um pequeno ponto neste bloco indica que algo aconteceu em outra máquina (veja [Alterne entre máquinas](/guide/devices#switch-between-machines)).
+- **Arquivos** fica logo abaixo de **Sessões**. A página abre onde você parou.
 
-A barra de ícones do app para computador tem sete seções. **Navegador** só aparece nesse app. No celular, a gaveta também inclui **Arquivos** e **Pesquisa**.
+Você pode mudar a ordem das seções abaixo desses dois ícones. **Navegador** só aparece no app para computador.
 
 - **Navegador**: um navegador próprio, só no app de desktop, com abas, abas privadas, uma barra de endereço inteligente, tradução de páginas, modo de leitura, favoritos, histórico, um bloqueador de anúncios e extensões do Chrome, a partir do qual você pode passar uma página a um agente. Veja [Seu próprio navegador](/guide/web#your-own-browser).
 - **Projetos**: cada projeto como um cartão, com o que ele contém e quando esteve em atividade pela última vez; um clique no cartão abre os detalhes do projeto. Veja [Encontre todos os seus projetos](/guide/projects#find-all-your-projects).
-- No computador, **Arquivos** fica na barra superior. No celular, fica na gaveta, ao lado de **Projetos**. Veja [Abrir a página Arquivos](/guide/files-git#open-the-files-page).
+  - No celular, **Arquivos** fica logo depois de **Projetos** na gaveta por padrão. Veja [Abrir a página Arquivos](/guide/files-git#open-the-files-page).
 - **Agentes**: seus agentes, cada um com o que faz, onde e quando trabalha, com o que pensa e a quem pergunta, além dos que vêm com o app. Veja [Agentes](/guide/agents).
 - **Apps**: tarefas que você executa repetidamente: preencha um formulário e um agente faz o trabalho. Veja [Apps](/guide/apps).
 - **Git**: seus repositórios, suas alterações, branches e histórico, com um breve tour na primeira vez que você o abre. Veja [Veja seus repositórios na página Git](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -80,7 +85,7 @@ Por padrão, as seções aparecem na ordem Navegador, Projetos, Agentes, Apps, G
 - Arraste um bloco para outro lugar dentro do seu próprio grupo (as seções, ou as ferramentas na parte de baixo). A caixa de entrada fica logo abaixo das seções.
 - Depois de movê-los, clique com o botão direito em um bloco e escolha **Voltar à ordem padrão** para colocar todos de volta.
 - Quando uma nova versão adiciona um bloco, ele ocupa a posição habitual na ordem que você definiu, em vez de ir para o fim da lista. Por exemplo, Jobs fica logo depois de Experimentos.
-- Os blocos mantêm a ordem que você definiu em todos os dispositivos, em qualquer máquina que você olhe.
+- A ordem que você escolhe vale para todos os dispositivos, seja qual for a máquina que você estiver usando. No celular, você também pode mover **Arquivos** e **Pesquisa** na gaveta.
 
 Em uma janela baixa demais para todos os blocos, a barra de ícones rola.
 
@@ -513,7 +518,7 @@ Próximo: [Sessões](/guide/sessions) explica tudo o que você pode fazer em uma
 
 ## Pesquise tudo com Ctrl+K
 
-A caixa de pesquisa encontra qualquer coisa no app enquanto você digita, como o Spotlight no Mac. Abra-a com Ctrl+K (⌘K no Mac) em qualquer página, exceto enquanto você digita em um editor de código ou em um terminal. No computador, escolha **Buscar no Hydor** na barra superior. Se a sua conta não tiver essa barra, escolha **Pesquisa** na barra de ícones. No celular, toque em **Pesquisa** entre as ferramentas na parte de baixo da gaveta. Pressione Ctrl+K de novo, ou Esc, para fechar.
+A caixa de pesquisa encontra qualquer coisa no app enquanto você digita, como o Spotlight no Mac. Abra-a com Ctrl+K (⌘K no Mac) em qualquer página, exceto enquanto você digita em um editor de código ou em um terminal. No computador, a lupa no canto superior direito (**Buscar no Hydor**) abre a mesma caixa de pesquisa. Se a sua conta não tiver essa barra, escolha **Pesquisa** na barra de ícones. No celular, toque em **Pesquisa** entre as ferramentas na parte de baixo da gaveta. Use o mesmo atalho ou pressione Esc para fechar a caixa de pesquisa.
 
 ![A caixa de pesquisa com “bonde” digitado: grupos de resultados à esquerda e uma prévia da imagem escolhida à direita](images/start-search.webp)
 
@@ -719,7 +724,7 @@ Depois do tour, dicas mostram o resto do app, uma parte de cada vez, na primeira
 - "Faça minha caixa de busca procurar só nas minhas sessões e páginas."
 - "A caixa de busca consegue encontrar a página sobre hotéis em Lisboa que visitei no mês passado?" (no app para computador: seu histórico, favoritos e downloads, pelas palavras ou pelo assunto; os agentes não podem vê-los, apenas os chats de IA que você guarda)
 - "Coloque Configurações em primeiro lugar entre as ferramentas na parte de baixo da minha barra de ícones."
-- "Coloque Projetos em primeiro lugar entre as seções da minha barra de ícones."
+- "Coloque Projetos como a primeira seção abaixo de Arquivos no meu computador."
 - "Coloque meu projeto Tese em primeiro lugar entre os grupos da minha barra lateral."
 - "Quais dos meus projetos o Hydor criou a partir das minhas sessões do Claude Code e do Codex?"
 - "O que há na minha caixa de entrada?"

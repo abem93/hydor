@@ -1,8 +1,8 @@
 // The rail: a narrow column of icons at the left edge of every page on a computer. Sessions (which shows or hides the
-// sidebar), the sections (Browser, Projects, Agents, Apps, Git, Experiments, Jobs), the inbox right under them, then, below
+// sidebar), Files, the sections (Browser, Projects, Agents, Apps, Git, Experiments, Jobs), the inbox right under them, then, below
 // a gap, the tools (Usage, System, Settings, Help); a tooltip beside an icon names it (and its key) under the pointer or
 // the keyboard's focus. The sections and the tools each keep the order you drag them into, on every device.
-// Files and Search live in the workspace bar. The phone drawer (Sidebar.tsx) keeps both in the shared order.
+// Files stays below Sessions. Search lives in the workspace bar. The phone drawer (Sidebar.tsx) keeps both in the shared order.
 import { cloneElement, createContext, isValidElement, memo, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'wouter';
@@ -30,7 +30,7 @@ export const RAIL_WIDTH = 56;
 
 /** The session open last in this window: Sessions goes back to it. */
 let lastSession: string | null = null;
-export function openLastSession() {
+function openLastSession() {
   go(lastSession && useSessions.getState().byKey[lastSession] ? sessionPath(lastSession) : '/');
 }
 
@@ -188,7 +188,7 @@ function ToolTile({ t, drag, floating, onMenu }: { t: Tool; drag?: DragBits; flo
       drag={drag}
       floating={floating}
       onMenu={onMenu}
-      sorted
+      sorted={!!drag}
     />
   );
 }
@@ -270,7 +270,9 @@ export const Rail = memo(function Rail() {
     return () => (cancelAnimationFrame(raf), watch.disconnect());
   }, [placeBar]);
 
-  const tools = useTools(go, openPalette, true).filter((t) => t.id !== 'files' && t.id !== 'search');
+  const available = useTools(go, openPalette, true);
+  const files = available.find((t) => t.id === 'files');
+  const tools = available.filter((t) => t !== files && t.id !== 'search');
   const [tip, tipApi] = useRailTip();
   tools.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const sections = tools.filter((t) => SECTION_TOOLS.includes(t.id));
@@ -338,6 +340,7 @@ export const Rail = memo(function Rail() {
         <div ref={areaRef} onScroll={() => tipApi.hide(true)} className="relative flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-2 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <span ref={bar} aria-hidden className={cx('rail-bar', glide && 'glide')} style={{ opacity: 0 }} />
           <Tile label="Sessions" keys={inSessions ? `${MOD}B` : undefined} icon={<MessagesSquare size={19} />} current={inSessions} onClick={sessions} extra={<ElsewhereDot hidden={inSessions && sideOpen} />} />
+          {files && <ToolTile t={files} />}
           {group(sections)}
           <InboxTile current={loc === '/inbox'} />
           <div className="min-h-2 flex-1" />

@@ -1,6 +1,6 @@
 # Arquivos, Git, Terminal e Prévia
 
-Com **Arquivos** na barra superior e **Git** e **Sistema** na barra de ícones, você pode explorar, encontrar, abrir e editar os arquivos deste computador, adicioná-los a projetos e a novas sessões e pesquisar no conteúdo deles. Também pode executar notebooks Jupyter, fazer commit e push com o Git, abrir pull requests e revisar as alterações de um branch.
+Com **Arquivos**, **Git** e **Sistema** na barra de ícones, você pode explorar, encontrar, abrir e editar os arquivos deste computador, adicioná-los a projetos e a novas sessões e pesquisar no conteúdo deles. Também pode executar notebooks Jupyter, fazer commit e push com o Git, abrir pull requests e revisar as alterações de um branch.
 
 Terminais, prévias dos apps web que estão rodando aqui, capturas de tela de antes e depois das alterações de um agente em um deles e uma visão ao vivo de como o computador está (Monitor) também ficam aqui, para que você possa conferir e concluir o trabalho de um agente sem sair do app.
 
@@ -10,29 +10,32 @@ Terminais, prévias dos apps web que estão rodando aqui, capturas de tela de an
 
 Clique em **Sistema** na barra de ícones ou vá para [Sistema](/system). Uma fileira de abas sob o título leva você a cada parte, e cada uma tem o seu próprio endereço:
 
-- **Visão geral** ([abrir](/system)): o computador em resumo e o que as ferramentas dele contêm agora (veja [A visão geral](#the-overview)).
+- A **Visão geral** ([abrir](/system)) mostra o uso de recursos, as sessões ativas, os terminais e as prévias. Veja [A visão geral](#the-overview).
 - **Terminal** ([abrir](/terminal)): shells neste computador (veja [Usar o terminal](#use-the-terminal)).
 - **Prévia** ([abrir](/preview)): os apps web que estão rodando aqui (veja [Ver um servidor de desenvolvimento na Prévia](#look-at-a-dev-server-with-preview)). Ela aparece apenas nas páginas da própria máquina, não enquanto você olha outra máquina.
-- **Monitor** ([abrir](/system/monitor)): o quanto o computador está ocupado (veja [Acompanhar este computador no Monitor](#watch-this-computer-in-monitor)).
+- O **Monitor** ([abrir](/system/monitor)) mostra gráficos detalhados e indica quais sessões e processos usam os recursos do computador. Veja [Acompanhar este computador no Monitor](#watch-this-computer-in-monitor).
 
 No celular, o título mostra a parte em que você está (**Sistema / Monitor**): toque nele para ver todas as partes do Sistema, quatro por linha, e toque em uma para ir até ela. Os botões de cada aba (como o de atualizar da Prévia) ficam à direita do título.
 
-Abra **Arquivos** pela barra superior ou **Git** pela barra de ícones. No celular, ambos ficam na gaveta. Você também pode acessar [Arquivos](/files) (veja [Abrir a página Arquivos](#open-the-files-page)) ou [Git](/git) (veja [Ver seus repositórios na página Git](#see-your-repositories-on-the-git-page)). Experimentos também tem um ícone próprio (veja [Experimentos](/guide/experiments)).
+Abra **Arquivos** ou **Git** pela barra de ícones. No celular, ambos ficam na gaveta. Você também pode acessar [Arquivos](/files) (veja [Abrir a página Arquivos](#open-the-files-page)) ou [Git](/git) (veja [Ver seus repositórios na página Git](#see-your-repositories-on-the-git-page)). Experimentos também tem um ícone próprio (veja [Experimentos](/guide/experiments)).
 
 ## A visão geral
 
-A **Visão geral** mostra, no alto, o nome do computador, o sistema e há quanto tempo ele está ligado, com quatro medidores: **Processador**, **Memória**, **Disco** (o disco principal, com o espaço livre) e **Gráficos** (quando ele tem placas gráficas NVIDIA). Um medidor fica vermelho quando chega perto de encher. Clique neles para abrir o **Monitor**.
+A **Visão geral** mostra o nome do computador, o sistema operacional e há quanto tempo ele está ligado.
 
-![Sistema, Visão geral: o nome do computador e seus medidores de processador, memória e disco, e um cartão para o Terminal e outro para a Prévia](images/files-git-overview.webp)
+Confira o uso do **Processador** (CPU) e da **Memória**, o tráfego de entrada e saída da **Rede** e, quando disponível, o uso da placa de vídeo em **Gráficos**. Pequenos gráficos mostram as mudanças recentes. O indicador de **Disco** mostra o espaço ocupado e livre no disco principal. Clique em um valor para abrir a seção correspondente no **Monitor**.
 
-Abaixo, um cartão para cada ferramenta; o título dele, ou **Abrir**, abre a aba correspondente:
+![Visão geral do sistema com as tendências recentes de uso de recursos, o consumo de CPU e memória por sessão, os terminais abertos e as prévias dos apps web](images/files-git-overview.webp)
 
-- **Terminal**: os shells em execução, e **Nova** para abrir outro.
-- **Prévia**: os apps web que estão rodando aqui, cada um com a sua porta. Clique em um para vê-lo.
+Você pode filtrar as listas de sessões, terminais e prévias por nome, pasta ou porta. Clique no título de uma lista para abrir a visualização completa.
+
+- Quando há dados disponíveis, **Sessões** mostra em tempo real o uso de CPU e memória de cada sessão ativa. Clique em uma sessão para abri-la.
+- Clique em um terminal para voltar ao shell ou escolha **Novo terminal** para abrir outro.
+- A **Prévia** lista os apps web que estão rodando aqui e suas portas. Clique em um app para vê-lo. Quando você muda para um computador remoto, a **Prévia** fica oculta.
 
 ## Abrir a página Arquivos
 
-Abra [Arquivos](/files) pela barra superior ou pela gaveta do celular. A página abre onde você parou. No computador, você pode manter várias pastas e arquivos abertos ao mesmo tempo.
+No computador, abra [Arquivos](/files) na barra de ícones à esquerda, logo abaixo de **Sessões**. No celular, abra a página pela gaveta. A página abre onde você parou. No computador, você pode manter várias pastas e arquivos abertos ao mesmo tempo.
 
 - À esquerda, **Locais** reúne os arquivos recentes, as pastas e a lixeira (veja [Locais](/guide/files-git#places)).
 - A pasta atual e seu conteúdo (veja [Navegar por uma pasta](/guide/files-git#browse-a-folder)). Clique em **+** para abrir outra aba no mesmo lugar. Enquanto o app estiver aberto, cada aba de pasta mantém o histórico, o filtro, a seleção e a posição de rolagem.
@@ -1056,33 +1059,33 @@ As imagens que o app captura de um app web são feitas neste computador por um C
 
 ## Acompanhar este computador no Monitor
 
-Clique em **Sistema** e depois em **Monitor**, ou vá para o [Monitor](/system/monitor). No topo: o nome do computador, o processador, quantas threads ele tem, há quanto tempo está ligado e o sistema operacional.
+Clique em **Sistema** e depois em **Monitor**, ou vá para o [Monitor](/system/monitor). No topo, você vê o nome do computador e há quanto tempo ele está ligado. Em janelas mais largas, também aparece o sistema operacional.
 
-![Monitor: blocos de CPU, memória, rede e disco, cada um com um gráfico pequeno, e abaixo deles gráficos maiores do processador e de seus núcleos, da memória, da rede e do armazenamento](images/files-git-monitor.webp)
+![Monitor com leituras em tempo real, seis seções e gráficos de CPU, memória, rede e armazenamento](images/files-git-monitor.webp)
 
-Os blocos no topo mostram, com um gráfico pequeno dos últimos dois minutos:
+Os gráficos pequenos mostram os últimos dois minutos. Clique em um indicador para ver os detalhes.
 
-- **CPU**: o quanto o processador está ocupado e as médias de carga.
-- **Memória**: quanto está em uso, de quanto no total.
-- **GPU × n** (quando há GPUs NVIDIA): uso médio e memória gráfica usada.
-- **Rede**: dados recebidos e enviados por segundo.
-- **E/S de disco**: dados lidos e gravados por segundo.
+- **CPU** mostra o uso do processador e as médias de carga. **Memória** indica quanto do total de RAM está em uso.
+- **GPU × n** mostra o uso médio e a memória gráfica em uso quando há GPUs NVIDIA.
+- **Rede** mostra quantos dados são recebidos e enviados por segundo. **Armazenamento** mostra quantos dados são lidos e gravados por segundo.
 
-Abaixo, com mais detalhes:
+Use a barra abaixo dos indicadores para alternar entre as seis seções. Ela continua visível quando você rola a página.
 
-- **CPU**: um gráfico, a carga de cada núcleo e a temperatura, quando conhecida.
-- **Memória**: um gráfico, a RAM usada com cache e buffers, a swap e quanto está disponível.
-- Um cartão por **GPU**: uso, memória gráfica, consumo de energia em relação ao limite, temperatura, ventoinha, estado de desempenho e velocidade do clock (no celular, sem o gráfico).
-- **Rede**: download e upload, e cada conexão de rede.
-- **Armazenamento**: leituras e gravações, e cada disco com seu espaço livre, sistema de arquivos e o quanto está cheio.
-- **Sensores**: temperaturas, em vermelho a partir de 85 °C.
-- **Kernels de notebook** (enquanto algum estiver em execução): cada um com seu ambiente, estado, memória, **Mostrar no Finder**, **Mostrar no Explorador de Arquivos** ou **Mostrar na pasta** (no app para desktop) para o notebook dele, e **Encerrar**.
-- **Sessões** (enquanto alguma estiver em execução, no Linux e no Mac): os programas de cada sessão ativa (os do agente, os comandos que ele executa, os servidores que iniciou), com os que usam mais memória primeiro, com quantos são, o uso de CPU e de memória.
-  - À direita, os limites sob os quais as sessões são executadas: clique neles para alterá-los ([Limitar cada sessão](/guide/app#limit-each-session)).
-  - Clique em uma sessão para abri-la.
-- **Processos**: os 12 programas mais ocupados por **CPU** ou **Memória** (ou **GPU**, para os que usam uma), com ID do processo, usuário, CPU e memória. Passe o ponteiro sobre uma linha para ver o comando completo.
+- **Gráficos** é a primeira seção a abrir. Ela mostra a atividade da CPU, da memória, da rede e do armazenamento. Confira a carga de cada núcleo, a temperatura da CPU quando disponível, a RAM usada e disponível, o cache, os buffers e a memória de troca (swap). Escolha **Detalhes** no gráfico de rede ou de armazenamento para saber mais.
+- **Sessões** mostra, no Linux e no Mac, quantos programas cada sessão ativa executa e quanto de CPU e memória eles usam. As sessões que mais usam memória aparecem primeiro. Clique no nome de uma sessão para abri-la.
+  - Clique nos limites no topo para alterá-los, mesmo quando não há sessões ativas ([Limitar cada sessão](/guide/app#limit-each-session)).
+- **Processos** mostra até 12 dos programas que mais usam **CPU** ou **Memória**. Escolha **GPU**, quando disponível, para ordenar pelo uso da memória gráfica (VRAM).
+  - Pesquise por nome do processo, comando, usuário ou ID do processo (PID). A busca abrange todas essas listas e ordena os resultados pelo recurso escolhido.
+  - Clique no nome de um processo para ver o comando, o PID e o usuário. Clique de novo para ocultar os detalhes. Você também pode passar o ponteiro sobre uma linha para ver o comando.
+- **Rede** mostra como as velocidades de download e upload variam ao longo do tempo e as taxas atuais de cada interface de rede.
+- **Armazenamento** mostra como variam as velocidades de leitura e gravação e, para cada disco, o sistema de arquivos, a capacidade e o espaço usado e livre.
+- **Hardware** mostra o modelo do processador, o número de threads, o sistema operacional, o kernel e a memória gráfica quando disponível.
+  - **Sensores** mostra as temperaturas, inclusive as das GPUs. Valores a partir de 85 °C aparecem em vermelho.
+  - Cada **GPU** tem um gráfico de uso. Você também vê o uso de memória e o consumo de energia com seus limites, a temperatura, a velocidade da ventoinha, o estado de desempenho e a frequência de clock.
 
-Ele faz uma leitura a cada 2 segundos enquanto a página está aberta e guarda os últimos 10 minutos.
+Em **Gráficos** e **Sessões**, você também vê os **Kernels de notebook** em execução, com o ambiente, o estado e o uso de memória de cada um. Clique no nome de um notebook para abri-lo. No app para desktop, use **Mostrar no Finder**, **Mostrar no Explorador de Arquivos** ou **Mostrar na pasta** para localizá-lo. Escolha **Encerrar** para parar um kernel.
+
+Enquanto a página está aberta, os gráficos são atualizados a cada 2 segundos e mostram até 10 minutos de histórico.
 
 ## Peça a um agente
 
@@ -1114,4 +1117,4 @@ Ele faz uma leitura a cada 2 segundos enquanto a página está aberta e guarda o
 - "Quais servidores de desenvolvimento estão em execução neste computador agora?"
 - "Aumente o botão da página de checkout e me mostre o antes e o depois em um celular, no tema escuro."
 - "Execute os testes do Playwright que tiram capturas de tela de cada página e depois me mostre as capturas sob um título para cada parte do app, com as do celular ao lado das do computador."
-- "O que está usando mais memória neste computador?"
+- "Como vejo qual sessão usa mais memória? Como encontro um processo pelo PID no Monitor?"

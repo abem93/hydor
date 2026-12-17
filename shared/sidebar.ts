@@ -6,7 +6,7 @@
 import type { Agent } from './types.ts';
 
 /**
- * The phone drawer uses the complete order. The desktop rail leaves Files and Search in the workspace bar.
+ * The phone drawer uses the complete order. The desktop rail fixes Files below Sessions and leaves Search in the workspace bar.
  * Other sections appear above Inbox, with Usage, System, Settings and Help below the gap.
  * Usage was a tab of System from 0.37.0 to 0.82.0
  * and is a tool of its own again. A capability's tool (Projects, Agents, Apps, Browser, Experiments, Jobs) gives its name with

@@ -1,0 +1,132 @@
+.turn-runs {
+  container: turn-runs / inline-size;
+  min-width: 0;
+  margin-block: 8px;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--fg);
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.turn-runs summary,
+.turn-runs .tr-row {
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.turn-runs summary:hover,
+.turn-runs .tr-row:hover { background: var(--bg-2); }
+.turn-runs summary:focus-visible,
+.turn-runs .tr-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Reserve the right edge for the disclosure even when the counts wrap. */
+.turn-runs summary {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-inline-end: 36px;
+  list-style: none;
+}
+.turn-runs summary::-webkit-details-marker { display: none; }
+.turn-runs .tr-title,
+.turn-runs .tr-counts {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  align-items: center;
+  gap: 2px 7px;
+  font-weight: 600;
+}
+.turn-runs .tr-title > svg { flex: none; color: var(--accent); }
+.turn-runs .tr-title b {
+  min-width: 20px;
+  padding-inline: 5px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.turn-runs .tr-prefix,
+.turn-runs .tr-counts {
+  color: var(--fg-3);
+  font-size: 12px;
+  font-weight: 500;
+}
+.turn-runs .tr-counts { column-gap: 10px; }
+.turn-runs .tr-arrow,
+.turn-runs .tr-row > svg {
+  width: 15px;
+  height: 15px;
+  color: var(--fg-3);
+}
+.turn-runs .tr-arrow {
+  position: absolute;
+  inset-inline-end: 12px;
+  inset-block: 0;
+  margin-block: auto;
+}
+.turn-runs details[open] .tr-arrow { transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='full'] .turn-runs .tr-arrow { transition: transform 150ms var(--ease-app); }
+}
+
+/* The summary stays outside the scroller. A single run uses the full height of its content. */
+.turn-runs details > .tr-list {
+  max-height: min(45dvh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+}
+.turn-runs .tr-batch + .tr-batch,
+.turn-runs .tr-batch > * + * { border-top: 1px solid var(--line); }
+.turn-runs .tr-reason {
+  padding: 7px 12px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  font-size: 12px;
+}
+.turn-runs .tr-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(40%) auto;
+  gap: 3px 10px;
+  width: 100%;
+  color: var(--fg-2);
+  text-align: start;
+  font-variant-numeric: inherit;
+}
+.turn-runs .tr-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  min-width: 0;
+  color: var(--fg);
+  font-weight: 550;
+}
+.turn-runs .tr-metrics { color: var(--fg-3); font-size: 12px; font-weight: 400; }
+.turn-runs .tr-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+}
+.turn-runs .tr-state i { flex: none; width: 6px; height: 6px; border-radius: 50%; }
+
+@container turn-runs (max-width: 440px) {
+  .turn-runs .tr-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .turn-runs .tr-row > svg { grid-column: 2; grid-row: 1 / 3; }
+}

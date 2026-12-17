@@ -1,0 +1,181 @@
+.system-resources {
+  container: resources / inline-size;
+  min-width: 0;
+}
+
+.system-resources > header {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 16px;
+}
+
+.system-resources > header button {
+  grid-column: -2;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 32px;
+  height: auto;
+  padding-block: 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.system-resources .resource-os {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg-3);
+  font-size: 12.5px;
+}
+
+.system-resources [role='status']:last-child {
+  min-height: 120px;
+}
+
+/* The gaps show the panel's dividers, also when the strip wraps. */
+.system-resources .resource-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1px;
+  padding-top: 1px;
+  background: var(--line);
+}
+
+.system-resources [data-resource='cpu'] { --resource-color: var(--viz-1); }
+.system-resources [data-resource='memory'] { --resource-color: var(--viz-7); }
+.system-resources [data-resource='disk'] { --resource-color: var(--viz-2); }
+.system-resources [data-resource='gpu'] { --resource-color: var(--viz-5); }
+.system-resources [data-resource='network'] { --resource-color: var(--viz-3); }
+
+.system-resources .resource-icon {
+  color: color-mix(in srgb, var(--resource-color) 85%, var(--fg));
+}
+
+.system-resources [data-resource] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  padding: 12px 16px;
+  background: var(--panel);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.system-resources [data-resource]:is(:hover, :focus-visible) {
+  background: var(--bg-1);
+}
+
+.system-resources [data-resource]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.system-resources [data-resource]:active {
+  background: var(--bg-2);
+}
+
+.system-resources .resource-value {
+  margin-top: 4px;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.system-resources .resource-detail {
+  color: var(--fg-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.system-resources [data-resource='gpu'] .resource-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.system-resources [data-resource='network'] :is(.resource-value, .resource-detail) svg {
+  display: inline;
+  margin-right: 4px;
+  vertical-align: -0.08em;
+}
+
+.system-resources .resource-plot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  height: 24px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+@container resources (width < 880px) {
+  .system-resources [data-resource] { padding-inline: 12px; }
+  .system-resources .resource-value { font-size: 20px; }
+}
+
+@container resources (width < 760px) {
+  .system-resources .resource-strip {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .system-resources [data-resource]:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    column-gap: 24px;
+  }
+
+  .system-resources [data-resource]:last-child:nth-child(odd) .resource-plot {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: center;
+    margin-top: 0;
+  }
+}
+
+@container resources (width < 540px) {
+  .system-resources > header {
+    grid-template-columns: minmax(0, 1fr) fit-content(62%);
+    gap: 4px 8px;
+    padding: 8px 12px;
+  }
+
+  .system-resources .resource-os { grid-column: 1 / -1; }
+}
+
+@container resources (width < 330px) {
+  .system-resources [data-resource] { padding-inline: 8px; }
+  .system-resources .resource-value { font-size: 18px; }
+}
+
+@container resources (width < 248px) {
+  .system-resources > header,
+  .system-resources .resource-strip,
+  .system-resources [data-resource]:last-child:nth-child(odd) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .system-resources .resource-os { flex-wrap: wrap; }
+  .system-resources > header button,
+  .system-resources [data-resource]:last-child:nth-child(odd) .resource-plot {
+    grid-area: auto;
+  }
+}
+
+@media (pointer: coarse) {
+  .system-resources > header button,
+  .system-resources button { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .system-resources * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

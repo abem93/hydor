@@ -62,6 +62,10 @@ On a narrow screen there is no column: the Overview itself starts with the queue
 
 With no runs yet, the page says what Experiments is, with **New run**, or "ask any agent: “train this on a free GPU and tell me when it’s done”".
 
+When an agent starts several individual runs in one reply, one compact **Experiment runs** summary shows how many are running, waiting, finished, failed or stopped. Expand it to see each run's name, elapsed time for active runs, any reported metrics and reasons for waits or failures. If several runs are waiting for the same reason, it appears only once. Select a row to open that run. A single run opens directly. Sweeps and approvals work as usual.
+
+![The expanded Experiment runs summary in an agent's reply, with counts by status and a row for each run](images/experiments-session.webp)
+
 ## An experiment's page
 
 Click an experiment in the column or on the Overview. At the top you find:
@@ -1181,6 +1185,7 @@ There is no column: the Overview starts with the queue, the GPUs and **Find an e
 - "Queue the baseline for tonight, then go on changing the code for the next experiment."
 - "Run eval.py on the Unity cluster with 2 GPUs for 4 hours."
 - "Run train.py on Hugging Face Jobs on an a10g-small for 2 hours, and tell me what it cost."
+- "Start these three evaluations as separate runs in one reply so I can follow them together."
 - "Sweep the learning rate over 1e-4, 3e-4 and 1e-3 with seeds 1, 2 and 3, and stop the bad runs early."
 - "Why did my last run fail? If the fix is clear, run it again."
 - "Note on yesterday's baseline run that the tokenizer bug was still in it."

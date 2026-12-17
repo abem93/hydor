@@ -2718,6 +2718,7 @@ flowchart TD
 - **A run's page** has **Overview** (key metrics with their curves, hyperparameters, values, details, code, command, environment and what happened), **Charts** and **Log**.
   - Runs on this computer record what they used over time (GPU memory and use, processor and memory, under **System** on Charts) and the most of it.
 - **Try it first** (in New run, or experiment_try for agents) runs a command for 90 seconds and says whether it runs, what memory it used and how long the whole run should take. The memory is remembered for the same command.
+- **Experiment runs in a reply.** A single run opens directly. Multiple runs started together share one expandable summary with live counts. Open it to see the run names, timings, reported metrics and reasons for waits or failures. A shared wait explanation appears once. Select a row to open that run.
 - **Numbers in an agent's replies, linked to their runs.** A number in a reply (in a sentence or a table cell) that is a value the session read from a run's or a score's record (experiment_get, experiment_list, experiment_table, evaluation_score, evaluation_get, experiment_try) has a dotted underline and a card on hover or tap: "nDCG@10 of run bm25-base · exp-1", linked to that run's page, the evaluation's score or the table.
   - It is the same value at the reply's precision (0.41234 is 0.41, 0.412 and 0.4123; 41.2% is 0.412; a single decimal needs an exact value); whole numbers only under a metric's name, never counts, steps, seeds or years. Only records read before the reply count.
   - In a turn that read records, a decimal or percentage no record has, in a sentence or table row that names a metric they do have, gets a small muted **?** ("Not found in the runs this session read"). Versions, dates, money, sizes, times, changes, settings, p-values and section numbers are never marked, nor anything in code, links, maths or answer cards.
@@ -3405,7 +3406,7 @@ flowchart TD
 
 ![Schedules with upcoming work and the selected schedule’s details](guide/images/tasks-week.webp)
 
-- **Schedules** opens its own page from the top bar or Agents. Browse **Agenda**, **By agent** or **History**. Find a schedule by name or project, check a run and edit the schedule on the page.
+- **Schedules** opens from Agents or search. Browse **Agenda**, **By agent** or **History**. Find a schedule by name or project, check a run and edit the schedule on the page.
   - The calendar includes scheduled tasks, agents' and apps' schedules, board cards' refreshes, watchers and webhooks, on a week or a month in your time zone.
   - Each run that happened is a block at its time coloured by how it went (opening its session or its app run); the runs to come are drawn faintly with their names.
   - What runs more than eight times a day, watchers and webhooks show as one band a day with counts; five at once are gathered under "+N". Each day shows its cost, and there are filters by kind.
@@ -3433,10 +3434,10 @@ flowchart TD
 
 ### System, settings and MCP
 
-![Monitor: tiles for CPU, memory, network and disk with a small chart each, and below them larger charts for the processor and its cores, memory, network and storage](guide/images/files-git-monitor.webp)
+![Monitor with resource readings, detailed charts and shortcuts to sessions and processes](guide/images/files-git-monitor.webp)
 
-- **System**: this computer under one tool on the rail, a tab each for Terminal, Preview and Monitor, and an overview with how it is doing and what its tools hold now (the shells running, the web apps to preview). Files, Git and Experiments each have an icon of their own on the rail.
-  - **Monitor** shows CPU, memory, GPUs, disks, network, each live session's programs and the busiest processes, live.
+- **System** shows the computer’s resource use and the sessions, terminals and local web apps running on it. Filter by name, folder or port and open an item directly. Choose a reading to inspect it in Monitor.
+  - **Monitor** shows live CPU, memory, GPU, disk and network charts. Jump to a session’s resource use or search the busiest processes by name, command, user or process ID.
 - **Each session's share of the computer**: its programs (the agent's, the commands it runs, the servers it starts) with their CPU and memory, in its Info and in Monitor.
   - On Linux, Settings → General → Limit each session puts each session in a systemd scope of its own with at most that much memory and so many processors, so a program that runs away is stopped alone, never the app or another session.
 - **Settings**: sign the agents in and out from the browser, and manage MCP servers, skills, plugins, Agent Guidelines and the CLAUDE.md / AGENTS.md instruction files.
@@ -3588,15 +3589,16 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ![The rail at the left edge, with the tooltip of the Jobs tile and the numbers on Jobs and Inbox](guide/images/start-rail.webp)
 
-- **The top bar** appears above the rail for administrators on a computer. **Sessions** returns to your last session. **Files** and **Schedules** open their own pages. **Search Hydor** opens the same search as Ctrl+K. You can switch between light and dark here too. In a narrow window, icons take the place of labels.
+- **The top bar** appears above the rail for administrators on a computer. Click the Hydor logo to start a session or the magnifying glass at the top right to search.
 - **The rail's icons** (a tooltip names each, with its shortcut):
   - Sessions (shows or hides the sidebar, or goes back to the session you had open);
-  - then the sections (Browser, which is in the desktop app only, Projects, Agents, Apps, Git, Experiments and Jobs). **Files** and **Search Hydor** are in the top bar on a computer and in the drawer on a phone;
+  - **Files**, directly below Sessions, reopens the folder or file you last used. On a phone **Files** and **Search** are in the drawer.
+  - then the sections (Browser, which is in the desktop app only, Projects, Agents, Apps, Git, Experiments and Jobs);
   - right under them Inbox (with a count of what waits on you);
   - and below, after some space, Usage, System, Settings and Help.
   - The current page's icon is lit, with a bar of the accent colour beside it.
-- **Ordering the rail.** Each group stays in the order you drag it into, as sessions do, the same on every device (Inbox stays right under the sections).
-  - A tool a newer version brings, such as Files, takes its usual place among its own group in an order you set: right before the next tool of its group that follows it in the usual order (else right after the one before it, as Git after Apps), not the end.
+- **Ordering the rail.** Sessions and Files stay at the top on desktop. Drag the other sections and the lower tools into your preferred order. Inbox stays right under the sections.
+  - A tool a newer version brings, such as Jobs, takes its usual place among its own group in an order you set: right before the next tool of its group that follows it in the usual order (else right after the one before it, as Git after Apps), not the end.
   - A phone has no rail, and its drawer holds them in one grid (hold one a moment to pick it up; the drawer's header has the Inbox).
   - On a computer, right-click an icon for Back to the usual order.
 - **Columns beside the rail.** The sessions' sidebar shows on the start page and in a session only; Apps, Agents, Help and Settings have a column of the same kind (logo, their list, Hide), and the Browser draws one of its own. The rail shows the offline mark when no column does. Sessions are found with the search box, not a field in the sidebar.

@@ -1,6 +1,6 @@
 # Dateien, Git, Terminal und Vorschau
 
-Über **Dateien** in der oberen Menüleiste sowie **Git** und **System** in der Leiste links kannst du die Dateien auf diesem Computer durchsuchen, finden, öffnen und bearbeiten, sie zu Projekten und neuen Sitzungen hinzufügen und ihren Inhalt durchsuchen. Du kannst Jupyter-Notebooks ausführen, mit Git committen und pushen, Pull-Requests öffnen und prüfen, was ein Branch ändert.
+Über **Dateien**, **Git** und **System** in der Leiste links kannst du die Dateien auf diesem Computer durchsuchen, finden, öffnen und bearbeiten, sie zu Projekten und neuen Sitzungen hinzufügen und ihren Inhalt durchsuchen. Du kannst Jupyter-Notebooks ausführen, mit Git committen und pushen, Pull-Requests öffnen und prüfen, was ein Branch ändert.
 
 Terminals, Vorschauen der hier laufenden Web-Apps, Vorher-nachher-Screenshots der Änderungen eines Agenten daran und eine Live-Ansicht, wie es dem Computer gerade geht (Überwachen), sind ebenfalls hier. So kannst du die Arbeit eines Agenten prüfen und abschließen, ohne die App zu verlassen.
 
@@ -10,29 +10,32 @@ Terminals, Vorschauen der hier laufenden Web-Apps, Vorher-nachher-Screenshots de
 
 Klicke in der Leiste auf **System** oder gehe zu [System](/system). Eine Reihe von Tabs unter dem Titel führt dich zu den einzelnen Bereichen, und jeder hat seine eigene Adresse:
 
-- **Übersicht** ([öffnen](/system)): der Computer auf einen Blick und was seine Werkzeuge gerade enthalten (siehe [Die Übersicht](#the-overview)).
+- Die **Übersicht** ([öffnen](/system)) zeigt die Ressourcennutzung, aktive Sitzungen, Terminals und Vorschauen. Siehe [Die Übersicht](#the-overview).
 - **Terminal** ([öffnen](/terminal)): Shells auf diesem Computer (siehe [Das Terminal verwenden](#use-the-terminal)).
 - **Vorschau** ([öffnen](/preview)): die hier laufenden Web-Apps (siehe [Einen Dev-Server in der Vorschau ansehen](#look-at-a-dev-server-with-preview)). Sie erscheint nur auf den eigenen Seiten dieses Computers, nicht, während du einen anderen Computer ansiehst.
-- **Überwachen** ([öffnen](/system/monitor)): wie ausgelastet der Computer ist (siehe [Diesen Computer in „Überwachen“ beobachten](#watch-this-computer-in-monitor)).
+- Unter **Überwachen** ([öffnen](/system/monitor)) findest du ausführliche Diagramme und siehst, welche Sitzungen und Prozesse den Computer auslasten. Siehe [Diesen Computer in „Überwachen“ beobachten](#watch-this-computer-in-monitor).
 
 Auf dem Smartphone nennt der Titel den Bereich, in dem du bist (**System / Überwachen**): Tippe darauf, um alle Bereiche von System zu sehen, vier pro Reihe, und tippe auf einen, um dorthin zu gehen. Die eigenen Schaltflächen eines Tabs (etwa „Aktualisieren“ der Vorschau) stehen rechts neben dem Titel.
 
-Öffne **Dateien** in der oberen Menüleiste oder **Git** in der Leiste links. Auf dem Handy findest du beides in der Schublade. Du kannst auch direkt zu [Dateien](/files) (siehe [Die Seite „Dateien“ öffnen](#open-the-files-page)) oder [Git](/git) (siehe [Deine Repositories auf der Git-Seite sehen](#see-your-repositories-on-the-git-page)) gehen. Auch Experimente hat ein eigenes Symbol (siehe [Experimente](/guide/experiments)).
+Öffne **Dateien** oder **Git** in der Leiste links. Auf dem Handy findest du beides in der Schublade. Du kannst auch direkt zu [Dateien](/files) (siehe [Die Seite „Dateien“ öffnen](#open-the-files-page)) oder [Git](/git) (siehe [Deine Repositories auf der Git-Seite sehen](#see-your-repositories-on-the-git-page)) gehen. Auch Experimente hat ein eigenes Symbol (siehe [Experimente](/guide/experiments)).
 
 ## Die Übersicht
 
-**Übersicht** zeigt oben den Namen des Computers, sein System und wie lange er schon läuft, dazu vier Anzeigen: **Prozessor**, **Memory**, **Datenträger** (der Hauptdatenträger mit seinem freien Platz) und **Grafik** (wenn er NVIDIA-Grafikkarten hat). Eine Anzeige wird rot, wenn sie fast voll ist. Ein Klick darauf öffnet **Überwachen**.
+In der **Übersicht** siehst du den Namen des Computers, sein Betriebssystem und wie lange er schon läuft.
 
-![System, Übersicht: der Name des Computers und seine Anzeigen für Prozessor, Memory und Datenträger sowie je eine Karte für Terminal und Vorschau](images/files-git-overview.webp)
+Du siehst, wie stark **Prozessor** (CPU) und **Arbeitsspeicher** ausgelastet sind und wie viele Daten über das **Netzwerk** ein- und ausgehen. Wenn verfügbar, siehst du auch die Auslastung der **Grafik**. Kleine Diagramme zeigen, wie sich die Werte zuletzt entwickelt haben. Unter **Datenträger** siehst du, wie voll der Hauptdatenträger ist und wie viel Platz noch frei ist. Klicke auf einen Messwert, um unter **Überwachen** direkt zum passenden Abschnitt zu gelangen.
 
-Darunter steht für jedes Werkzeug eine Karte; ihr Titel oder **Öffnen** öffnet den zugehörigen Tab:
+![Systemübersicht mit dem Verlauf der Ressourcennutzung, CPU-Last und Arbeitsspeicher pro Sitzung, laufenden Terminals und Vorschauen der Web-Apps](images/files-git-overview.webp)
 
-- **Terminal**: die laufenden Shells und **Neu** für eine weitere.
-- **Vorschau**: die hier laufenden Web-Apps, jede mit ihrem Port. Klicke auf eine, um sie anzusehen.
+Du kannst die Listen der Sitzungen, Terminals und Vorschauen nach Name, Ordner oder Port filtern. Klicke auf die Überschrift einer Liste, um die vollständige Ansicht zu öffnen.
+
+- Wenn die Daten verfügbar sind, siehst du unter **Sitzungen** die aktuelle CPU-Last und den Speicherverbrauch jeder aktiven Sitzung. Klicke auf eine Sitzung, um sie zu öffnen.
+- Klicke auf ein Terminal, um zu seiner Shell zurückzukehren. Mit **Neues Terminal** startest du eine weitere.
+- Die **Vorschau** listet die hier laufenden Web-Apps mit ihren Ports auf. Klicke auf eine App, um sie anzusehen. Wenn du zu einem entfernten Computer wechselst, ist die **Vorschau** ausgeblendet.
 
 ## Die Seite „Dateien“ öffnen
 
-Öffne [Dateien](/files) über die obere Menüleiste oder auf dem Handy über die Schublade. Du kommst dorthin zurück, wo du aufgehört hast. Am Computer kannst du mehrere Ordner und Dateien gleichzeitig geöffnet lassen.
+Am Computer findest du [Dateien](/files) in der Leiste links direkt unter **Sitzungen**. Auf dem Handy öffnest du die Seite über die Schublade. Du kommst dorthin zurück, wo du aufgehört hast. Am Computer kannst du mehrere Ordner und Dateien gleichzeitig geöffnet lassen.
 
 - Links unter **Orte** findest du zuletzt geöffnete Dateien, Ordner und den Papierkorb (siehe [Orte](/guide/files-git#places)).
 - Der aktuelle Ordner mit seinem Inhalt (siehe [Einen Ordner durchsuchen](/guide/files-git#browse-a-folder)). Mit **+** öffnest du einen weiteren Tab an derselben Stelle. Solange die App geöffnet ist, behält jeder Ordnertab seinen Verlauf, Filter, die Auswahl und die Scrollposition.
@@ -1056,33 +1059,33 @@ Die Bilder, die die App von einer Web-App macht, werden auf diesem Computer von 
 
 ## Diesen Computer im Monitor beobachten
 
-Klicke auf **System** und dann auf **Monitor**, oder gehe zu [Monitor](/system/monitor). Ganz oben stehen: der Name des Computers, sein Prozessor, wie viele Threads er hat, wie lange er schon läuft und sein Betriebssystem.
+Klicke auf **System** und dann auf **Überwachen** oder gehe zu [Überwachen](/system/monitor). Oben siehst du den Namen des Computers und wie lange er schon läuft. In breiteren Fenstern steht dort auch das Betriebssystem.
 
-![Monitor: Kacheln für CPU, Arbeitsspeicher, Netzwerk und Festplatte mit je einem kleinen Diagramm, darunter größere Diagramme für den Prozessor und seine Kerne, den Arbeitsspeicher, das Netzwerk und den Datenträger](images/files-git-monitor.webp)
+![Aktuelle Messwerte, sechs Bereiche und Diagramme für CPU, Arbeitsspeicher, Netzwerk und Datenträger unter „Überwachen“](images/files-git-monitor.webp)
 
-Die Kacheln oben zeigen mit einem kleinen Diagramm der letzten zwei Minuten:
+Die kleinen Diagramme zeigen den Verlauf der letzten zwei Minuten. Klicke auf einen Messwert, um die Detailansicht zu öffnen.
 
-- **CPU**: wie stark der Prozessor ausgelastet ist, und die durchschnittliche Last.
-- **Memory**: wie viel belegt ist, von wie viel insgesamt.
-- **GPU × n** (wenn NVIDIA-GPUs vorhanden sind): durchschnittliche Auslastung und belegter Grafikspeicher.
-- **Netzwerk**: eingehende und ausgehende Daten pro Sekunde.
-- **Festplatten-E/A**: gelesene und geschriebene Daten pro Sekunde.
+- **CPU** zeigt die Prozessorauslastung und die durchschnittliche Last. Unter **Arbeitsspeicher** siehst du, wie viel vom gesamten RAM belegt ist.
+- **GPU × n** zeigt bei NVIDIA-Grafikkarten die durchschnittliche Auslastung und den belegten Grafikspeicher.
+- **Netzwerk** zeigt, wie viele Daten pro Sekunde ein- und ausgehen. Unter **Datenträger** siehst du, wie viele Daten pro Sekunde gelesen und geschrieben werden.
 
-Weiter unten, ausführlicher:
+Mit der Leiste unter den Messwerten wechselst du zwischen sechs Bereichen. Sie bleibt beim Scrollen sichtbar.
 
-- **CPU**: ein Diagramm, die Last jedes Kerns und die Temperatur, wenn sie bekannt ist.
-- **Memory**: ein Diagramm, belegter RAM mit Cache und Puffern, Swap und wie viel noch verfügbar ist.
-- Eine Karte pro **GPU**: Auslastung, Grafikspeicher, Leistungsaufnahme im Verhältnis zum Limit, Temperatur, Lüfter, Leistungszustand und Taktfrequenz (auf einem Smartphone ohne Diagramm).
-- **Netzwerk**: Download und Upload sowie jede Netzwerkverbindung.
-- **Datenträger**: Lese- und Schreibvorgänge und jede Festplatte mit ihrem freien Speicherplatz, Dateisystem und Füllstand.
-- **Sensoren**: Temperaturen, ab 85 °C rot.
-- **Notebook-Kernel** (solange welche laufen): jeweils mit Umgebung, Status, Speicher, **Im Finder anzeigen**, **Im Datei-Explorer anzeigen** oder **Im Ordner anzeigen** (in der Desktop-App) für das zugehörige Notebook und **Herunterfahren**.
-- **Sitzungen** (solange welche laufen, unter Linux und auf einem Mac): die Programme jeder laufenden Sitzung (die ihres Agents, die Befehle, die er ausführt, die Server, die er gestartet hat), nach Speicherbedarf absteigend sortiert, mit der Anzahl, ihrer CPU-Last und ihrem Speicherverbrauch.
-  - Rechts stehen die Limits, unter denen Sitzungen laufen: Klicke darauf, um sie zu ändern ([Jede Sitzung begrenzen](/guide/app#limit-each-session)).
-  - Klicke auf eine Sitzung, um sie zu öffnen.
-- **Prozesse**: die 12 aktivsten Programme nach **CPU** oder **Memory** (oder **GPU**, bei Programmen, die eine nutzen), mit Prozess-ID, Benutzer, CPU und Speicher. Zeige auf eine Zeile, um den vollständigen Befehl zu sehen.
+- **Diagramme** öffnet sich zuerst. Hier siehst du die Aktivität von CPU, Arbeitsspeicher, Netzwerk und Datenträgern. Du kannst die Last jedes Kerns, die CPU-Temperatur (falls verfügbar), den belegten und verfügbaren RAM, Cache, Puffer und Swap prüfen. Klicke im Netzwerk- oder Datenträgerdiagramm auf **Details**, um mehr zu sehen.
+- **Sitzungen** zeigt unter Linux und auf dem Mac, wie viele Programme zu jeder aktiven Sitzung gehören und wie viel CPU und Arbeitsspeicher sie nutzen. Sitzungen mit dem höchsten Speicherverbrauch stehen oben. Klicke auf den Namen einer Sitzung, um sie zu öffnen.
+  - Klicke oben auf die Limits, um sie zu ändern. Das geht auch, wenn gerade keine Sitzung läuft ([Jede Sitzung begrenzen](/guide/app#limit-each-session)).
+- **Prozesse** listet bis zu 12 Programme mit der höchsten **CPU**-Last oder dem größten Bedarf an **Arbeitsspeicher** auf. Wähle **GPU**, falls verfügbar, um nach belegtem Grafikspeicher (VRAM) zu sortieren.
+  - Suche nach Prozessname, Befehl, Benutzer oder Prozess-ID (PID). Dabei werden alle diese Listen gemeinsam durchsucht und die Treffer nach der gewählten Ressource sortiert.
+  - Klicke auf einen Prozessnamen, um Befehl, PID und Benutzer zu sehen. Ein weiterer Klick blendet die Details aus. Du kannst auch auf eine Zeile zeigen, um den Befehl zu sehen.
+- **Netzwerk** zeigt, den Verlauf der Download- und Uploadraten sowie die aktuellen Übertragungsraten jeder Netzwerkschnittstelle.
+- **Datenträger** zeigt den Verlauf der Lese- und Schreibgeschwindigkeit sowie Dateisystem, Kapazität, belegten und freien Platz jedes Datenträgers.
+- **Hardware** zeigt das Prozessormodell, die Anzahl der Threads, Betriebssystem, Kernel und, falls verfügbar, Grafikspeicher.
+  - Unter **Sensoren** siehst du die Temperaturen, auch die der GPUs. Werte ab 85 °C erscheinen rot.
+  - Für jede **GPU** siehst du die Auslastung im Diagramm, den Speicherverbrauch und die Leistungsaufnahme mit den jeweiligen Limits sowie Temperatur, Lüfterdrehzahl, Leistungszustand und Taktfrequenz.
 
-Alle 2 Sekunden wird ein Messwert erfasst, solange die Seite geöffnet ist, und die letzten 10 Minuten werden gespeichert.
+Unter **Diagramme** und **Sitzungen** siehst du auch laufende **Notebook-Kernel** mit Umgebung, Status und Speicherverbrauch. Klicke auf den Namen eines Notebooks, um es zu öffnen. In der Desktop-App findest du es mit **Im Finder anzeigen**, **Im Datei-Explorer anzeigen** oder **Im Ordner anzeigen**. Mit **Herunterfahren** beendest du einen Kernel.
+
+Die Diagramme werden bei geöffneter Seite alle 2 Sekunden aktualisiert und zeigen bis zu 10 Minuten Verlauf.
 
 ## Einen Agent fragen
 
@@ -1114,4 +1117,4 @@ Alle 2 Sekunden wird ein Messwert erfasst, solange die Seite geöffnet ist, und 
 - „Welche Entwicklungsserver laufen gerade auf diesem Computer?“
 - „Mach den Button auf der Checkout-Seite größer und zeig mir vorher und nachher auf einem Smartphone, im dunklen Design.“
 - „Führe die Playwright-Tests aus, die von jeder Seite Screenshots machen, und zeige sie mir dann unter einer Überschrift für jeden Teil der App, mit den Smartphone-Bildern neben denen vom Computer.“
-- „Was belegt auf diesem Computer am meisten Speicher?“
+- „Wie sehe ich, welche Sitzung den meisten Arbeitsspeicher belegt? Wie finde ich unter ‚Überwachen‘ einen Prozess anhand seiner PID?“

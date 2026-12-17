@@ -18,10 +18,14 @@ Each conversation with an agent is a **session**. Sessions keep running when you
 
 ## Find your way around
 
-On a computer, administrators see a bar above the rail. In a narrow window, some buttons show only their icons.
+On a computer, the first two icons on the left are **Sessions** and [**Files**](/files).
 
-- **Sessions** returns to your last session in this window, or the start page if you haven't opened one.
-- Open [**Files**](/files) or [**Schedules**](/agents/schedules), switch between light and dark, or use **Search Hydor** to open the same search box as Ctrl+K.
+Administrators also see a bar at the top with two buttons.
+
+- Click the Hydor logo on the left to start a new session.
+- Click the magnifying glass at the top right (**Search Hydor**) to open the same search dialog as Ctrl+K (⌘K on a Mac).
+
+To see what runs next, open **Agents** → [**Schedules**](/agents/schedules). To change the theme, choose **Switch between light and dark** in the search box.
 
 The rest of the screen has three parts.
 
@@ -39,18 +43,19 @@ The rail is a column of icons; point at one, or move to it with Tab, and a toolt
 
 ![The rail at the left edge, with the tooltip of the Jobs tile and the numbers on Jobs and Inbox](images/start-rail.webp)
 
-From the top:
+The top two icons stay in place.
 
 - **Sessions**: shows your sessions in the sidebar.
   - While you are on the start page or in a session, it hides or shows the sidebar (the same as Ctrl+B).
   - From any other page it shows the sidebar and takes you back to the session you had open last in this window, or to the start page when there was none.
   - While the sidebar is hidden, a small dot on this tile says something happened on another machine (see [Switch between machines](/guide/devices#switch-between-machines)).
+- **Files** is just below **Sessions**. It opens where you left it.
 
-The desktop rail has seven sections. **Browser** appears only in the desktop app. On a phone the drawer includes **Files** and **Search** too.
+You can reorder the sections below these two icons. **Browser** appears only in the desktop app.
 
 - **Browser**: a browser of your own, only in the desktop app, with tabs, private tabs, a smart address bar, page translation, reader view, bookmarks, history, an ad blocker and Chrome extensions, from which you can hand a page to an agent. See [Your own browser](/guide/web#your-own-browser).
 - **Projects**: every project as a card, with what it holds and when it was last at work; a click on a card opens the project's details. See [Find all your projects](/guide/projects#find-all-your-projects).
-- On a computer, **Files** is in the top bar. On a phone, find it beside **Projects** in the drawer. See [Open the Files page](/guide/files-git#open-the-files-page).
+  - On a phone, **Files** follows **Projects** in the drawer by default. See [Open the Files page](/guide/files-git#open-the-files-page).
 - **Agents**: your agents, each with what it does, where and when it works, what it thinks with and whom it asks, and the ones that come with the app. See [Agents](/guide/agents).
 - **Apps**: tasks you run again and again: fill in a form, and an agent does the job. See [Apps](/guide/apps).
 - **Git**: your repositories, their changes, branches and history, with a short tour the first time you open it. See [See your repositories on the Git page](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -80,7 +85,7 @@ The sections come in the order Browser, Projects, Agents, Apps, Git, Experiments
 - Drag a tile to another place among its own group (the sections, or the tools at the bottom). Inbox stays right under the sections.
 - Once you have moved them, right-click a tile and choose **Back to the usual order** to put them all back.
 - A tile that a newer version brings takes its usual place in the order you set (Jobs right after Experiments, for example), not the end of the list.
-- The tiles keep the order you set on every device, whichever machine you look at.
+- Your devices share the order you set, whichever machine you look at. On a phone, you can also move **Files** and **Search** in the drawer.
 
 In a window too short for every tile, the rail scrolls.
 
@@ -513,7 +518,7 @@ Next: [Sessions](/guide/sessions) explains everything you can do in a session.
 
 ## Search everything with Ctrl+K
 
-The search box finds anything in the app as you type, like Spotlight on a Mac. Open it with Ctrl+K (⌘K on a Mac) from any page, except while you type in a code editor or a terminal. On a computer, choose **Search Hydor** in the top bar. If your account has no top bar, choose **Search** on the rail. On a phone, tap **Search** among the tools at the bottom of the drawer. Press Ctrl+K again, or Esc, to close it.
+The search box finds anything in the app as you type, like Spotlight on a Mac. Open it with Ctrl+K (⌘K on a Mac) from any page, except while you type in a code editor or a terminal. On a computer, the magnifying glass at the top right (**Search Hydor**) opens the same search box. If your account has no top bar, choose **Search** on the rail. On a phone, tap **Search** among the tools at the bottom of the drawer. Use the same shortcut or press Esc to close it.
 
 ![The search box with "tram" typed: groups of results on the left, and a preview of the picture picked on the right](images/start-search.webp)
 
@@ -719,7 +724,7 @@ After the tour, tips point out the rest of the app, one part at a time, the firs
 - "Make my search box look only in my sessions and pages."
 - "Can the search box find the page about Lisbon hotels I visited last month?" (in the desktop app: your history, bookmarks and downloads, by their words or what they are about; agents can't look at them, only at the AI chats you keep)
 - "Put Settings first among the tools at the bottom of my rail."
-- "Put Projects first among the sections of my rail."
+- "Make Projects the first section below Files on my computer."
 - "Put my Thesis project first among the groups in my sidebar."
 - "Which of my projects did Hydor make from my Claude Code and Codex sessions?"
 - "What is in my inbox?"

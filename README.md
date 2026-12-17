@@ -118,7 +118,7 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-library.webp" alt="Slides an agent made, open in the app's editor" />
       <p><b><a href="docs/guide/11-library.md">Documents they write in</a></b><br />
-      Documents, slides, spreadsheets, LaTeX and diagrams you edit like Word, PowerPoint, Excel and Overleaf, kept in the files of their project. When a LaTeX package is missing, Hydor tries to install it and retries the preview; it reports missing project files and installs that cannot finish. Comment on text or a spot in a LaTeX PDF preview and have an agent resolve the comments.</p>
+      Documents, slides, spreadsheets, LaTeX and diagrams you edit like Word, PowerPoint, Excel and Overleaf, kept in the files of their project.</p>
     </td>
   </tr>
 </table>
@@ -144,7 +144,7 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-experiments.webp" alt="Experiments: a sweep's runs on shared charts, with the queue and the GPUs at the left" />
       <p><b><a href="docs/guide/24-experiments.md">Experiments</a></b><br />
-      Training and evaluation runs that wait for a free GPU here or on your clusters, or go to Hugging Face Jobs, with live charts, sweeps and results tables for your paper. Agents start and watch them.</p>
+      Training and evaluation runs that wait for a free GPU here or on your clusters, or go to Hugging Face Jobs, with live charts, sweeps and results tables for your paper. Expand the summary in an agent’s reply to check each run and see what it’s waiting for.</p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/media/readme-browser.webp" alt="The desktop app's own browser: tabs grouped in a column, and a review article open" />
@@ -424,9 +424,11 @@ On a Mac, the app puts the command on your PATH by itself.
   Choose a schedule to change its timing, pause it or check the result of a run.
 - [Usage](docs/guide/18-usage.md) estimates the value of your tokens at API prices. Break down the estimate
   by program, model or project. In **Plan limits**, search your accounts and compare their remaining usage and reset times.
+- [System](docs/guide/19-files-git.md#the-overview) shows which sessions are using the computer. Find a terminal
+  or local web app, and open a resource chart to see what’s keeping the machine busy.
 - [Terminal](docs/guide/19-files-git.md#use-the-terminal) keeps independent shell tabs on the full page and
   in the bottom panel. Rename tabs with F2 and switch between them with the arrow keys.
-- Open [Files](docs/guide/19-files-git.md#browse-a-folder) in the top bar to keep folders open in tabs, press Space to preview
+- Open [Files](docs/guide/19-files-git.md#browse-a-folder) below Sessions on the rail to keep folders open in tabs, press Space to preview
   a file and choose **New session** to give an agent the files and folders you picked.
 - **Everything you keep is in the files of its project**: a project's details (from the sidebar) have a **Files** tab
   with tiles that show each file's picture and an **Upload** button. The pages, documents, slides, spreadsheets,

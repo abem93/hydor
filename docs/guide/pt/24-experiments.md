@@ -62,6 +62,10 @@ Em uma tela estreita não há coluna: a própria Visão geral começa com a linh
 
 Quando ainda não há execuções, a página explica o que é o Experimentos, com **Nova execução**, ou diz: “peça a qualquer agente: ‘treine isto em uma GPU livre e me avise quando terminar’”.
 
+Quando um agente inicia várias execuções separadas na mesma resposta, o resumo **Execuções de experimentos** mostra quantas estão em andamento, quantas estão aguardando e quantas foram concluídas, falharam ou foram interrompidas. Expanda o resumo para ver o nome de cada execução, o tempo decorrido nas que estão em andamento, as métricas informadas e os motivos de espera ou falha. Se várias execuções aguardam pelo mesmo motivo, ele aparece uma só vez. Selecione uma linha para abrir a execução correspondente. Uma execução individual abre diretamente. Os sweeps e as aprovações funcionam como sempre.
+
+![O resumo “Execuções de experimentos” expandido na resposta de um agente, com a contagem por status e uma linha por execução](images/experiments-session.webp)
+
 ## Página de um experimento
 
 Clique em um experimento na coluna ou na Visão geral. No alto você encontra:
@@ -1181,6 +1185,7 @@ Não há coluna: a Visão geral começa com a fila, as GPUs e **Buscar um experi
 - "Coloque o baseline na fila para esta noite e continue mudando o código do próximo experimento."
 - "Execute eval.py no cluster Unity com 2 GPUs por 4 horas."
 - "Execute train.py no Hugging Face Jobs em uma a10g-small por 2 horas e me diga quanto custou."
+- "Inicie estas três avaliações como execuções separadas na mesma resposta para que eu possa acompanhá-las juntas."
 - "Varie a taxa de aprendizado entre 1e-4, 3e-4 e 1e-3 com as seeds 1, 2 e 3, e pare cedo as execuções ruins."
 - "Por que minha última execução falhou? Se a correção for clara, execute de novo."
 - "Anote na execução de referência de ontem que o bug do tokenizador ainda estava nela."

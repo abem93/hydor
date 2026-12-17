@@ -236,6 +236,22 @@ export default ({ sleep, main, around, last, button, anyButton, chip, bottomOf }
   const fakeSystem = async (p, ctx) => {
     startDevServer();
     await p.route(/\/api\/system(\?|$)/, async (req) => (req.method === 'GET' ? { json: { info: FAKE_INFO(), history: fakeSamples(300, Date.now()) } } : null));
+    // Match before the demo's catch-all /sessions/:key route.
+    p.routes.unshift({ test: /\/api\/sessions\/resources(\?|$)/, handler: async () => ({
+      json: {
+        measured: true, support: { ok: true }, limits: {},
+        sessions: [
+          { key: ctx.sessions.pretrain.key, agent: 'claude', title: 'Pretraining for long queries', cpu: 46.2, memory: 1.8 * GB, procs: 7 },
+          { key: ctx.sessions.checkout.key, agent: 'claude', title: 'Fix the checkout tests', cpu: 12.3, memory: 690 * 2 ** 20, procs: 3 },
+        ],
+      },
+    }) });
+    await p.route(/\/api\/terminals(\?|$)/, async () => ({
+      json: { terminals: [
+        { id: 'shop', name: 'Shop API', cwd: ctx.sessions.checkout.cwd, command: 'bash', createdAt: Date.now() - 16 * 60_000, attached: 0 },
+        { id: 'training', name: 'Model evaluation', cwd: ctx.sessions.pretrain.cwd, command: 'bash', createdAt: Date.now() - 83 * 60_000, attached: 0 },
+      ] },
+    }));
     await p.route(/\/api\/preview(\?|$)/, async (req) =>
       req.method === 'GET'
         ? {
@@ -345,7 +361,7 @@ export default ({ sleep, main, around, last, button, anyButton, chip, bottomOf }
       },
       clip: async (p) => ({ ...(await main(p)), height: 300 }),
     }),
-    systemShot('files-git-overview', '/system', { height: 640, clip: async (p) => ({ ...(await main(p)), height: 430 }) }),
+    systemShot('files-git-overview', '/system', { height: 950, clip: async (p) => ({ ...(await main(p)), height: 790 }) }),
     systemShot('files-git-preview', '/preview?port=8842', { height: 700, settle: 5000, clip: (p) => main(p) }),
     systemShot('files-git-monitor', '/system/monitor', { height: 1500, clip: async (p) => ({ ...(await main(p)), height: 922 }) }),
   ];

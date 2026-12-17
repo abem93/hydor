@@ -47,7 +47,7 @@ Abra **Agentes** na barra de ícones ou acesse [/agents](/agents). No celular, a
   - **Integrado**: apenas os que vêm com o app; um clique em um deles abre a página própria dele.
   - **Precisa de você** e **Em um agendamento**: cada um aparece enquanto alguns dos seus agentes se encaixam.
   - **Em todos os lugares** e cada projeto que tem agentes próprios, em **Onde trabalham**.
-  - **Agendamentos** abre uma página separada. Você também pode abri-la pela barra superior. Nela, você encontra
+  - **Agendamentos** abre uma página separada. Nela, você encontra
     - os agendamentos dos seus agentes com suas outras tarefas agendadas, os agendamentos dos seus apps, observadores e webhooks, cada execução colorida conforme o resultado;
     - as próximas execuções, o histórico das execuções anteriores e os controles para pausar cada agendamento separadamente (veja [Veja a semana: o que rodou e o que roda em seguida](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
   - O lugar aberto fica marcado e o endereço o guarda (`/agents?place=mine`, `/agents/schedules`), então um link o abre.
