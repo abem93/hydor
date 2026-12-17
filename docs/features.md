@@ -3524,7 +3524,8 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 ![The first page of the welcome tour: Welcome to Hydor, with a request being done and Let's set it up](guide/images/app-tour.webp)
 
 - **Desktop apps** for Mac (macOS 12+, Apple silicon or Intel), Windows (10 and 11, x64) and Linux (x64 and ARM: a .deb for Ubuntu and Debian, an AppImage for the others).
-  - The server and Node.js are in one app (and tmux on a Mac and on Linux), in a window of its own, in the menu bar (the notification area, the system tray) when the window is closed, opening at login.
+  - The app includes its own server and Node.js, plus tmux on Mac and Linux. It can start in the background at login.
+  - Closing the window keeps Hydor running in the Dock and menu bar on Mac, the notification area on Windows or the system tray on Linux. Click the Dock icon to reopen the window, or right-click it and choose **Quit**.
   - They find your programs through your login shell's PATH (on Windows, your own environment).
 - **Notifications.** They show a session's notices as the system's own notifications (Notification Center on a Mac, which asks once to allow them), even with the window closed, and click one to open its session.
   - When they are not allowed, the welcome tour's Turn on notifications and the Notify this device switch open System Settings at Hydor's notifications.

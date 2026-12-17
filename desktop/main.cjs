@@ -1245,13 +1245,12 @@ function openWindow(at) {
     win.once('ready-to-show', () => win && win.show());
     win.on('close', (e) => {
       if (quitting) return;
-      // Closing the window keeps the app (and its agents) going, in the menu bar (the notification area, the tray).
+      // Keep the app and its agents running. On macOS the Dock icon lets you reopen Hydor or choose Quit.
       e.preventDefault();
       try {
         fs.writeFileSync(path.join(DATA, 'window.json'), JSON.stringify(win.getBounds()));
       } catch {}
       win.hide();
-      app.dock?.hide();
       if (!MAC && !exists(TRAY_TOLD)) {
         try {
           fs.writeFileSync(TRAY_TOLD, String(Date.now()));

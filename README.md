@@ -242,6 +242,8 @@ Download the app for Mac, Windows or Linux with the buttons above, or from the
 up to date; on Windows, install [Git for Windows](https://git-scm.com/download/win) too.
 [Installation](docs/install.md) has the details.
 
+On a Mac, closing the window leaves Hydor running. Click its Dock icon to reopen it, or right-click the icon and choose **Quit**.
+
 With Docker, on Linux, macOS or Windows (Intel/AMD and ARM):
 
 ```bash

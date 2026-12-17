@@ -244,6 +244,8 @@ What the switch can do depends on how the app runs, and the line under it (and i
 | **In a desktop app** | It opens in the background when you log in, with its icon in the menu bar (on Windows in the notification area of the taskbar, on Linux in the system tray) and its window closed. It is on from the first time you open it (the Mac app from the Applications folder) |
 | **Started some other way** | Turning it on sets it up as a service of your user. Where that isn't possible (no systemd for your user), the line says so |
 
+On a Mac, closing the window leaves Hydor running in the Dock and menu bar. Click the Dock icon to reopen the window, or right-click it and choose **Quit** to exit Hydor. When Hydor starts in the background at login, the window stays hidden.
+
 While the app loads, in a browser or while a desktop app starts, its logo shows with a stream of bright water running through the Ω. As soon as the app is ready it is there under the logo, which fades away as the Ω lights up whole and the screen around it clears. You can click and type straight away. If your device asks for reduced motion, the logo simply goes.
 
 ## Keep the computer awake
@@ -713,6 +715,7 @@ The rest is kept by the app and is the same on every device: themes you made, **
 - "Install the new version of Hydor that is waiting, now."
 - "Turn off automatic updates."
 - "Make sure the app starts when this computer starts."
+- "How do I quit Hydor on my Mac after closing its window?"
 - "Keep my computer awake only while agents work, not before scheduled tasks."
 - "Change the Quick ask shortcut to Alt+Space." or "Turn off the Quick ask shortcut."
 - "Why does Quick ask not open when I press its shortcut?"

@@ -244,6 +244,8 @@ Ce que l’interrupteur peut faire dépend de la manière dont l’app s’exéc
 | **Dans une app de bureau** | Elle s’ouvre en arrière-plan quand vous vous connectez, avec son icône dans la barre des menus (sous Windows dans la zone de notification de la barre des tâches, sous Linux dans la zone de notification du système) et sa fenêtre fermée. Elle est activée dès la première ouverture (l’app Mac depuis le dossier Applications) |
 | **Lancée d’une autre manière** | L’activer la configure comme un service de votre utilisateur. Quand ce n’est pas possible (pas de systemd pour votre utilisateur), la ligne l’indique |
 
+Sur Mac, quand vous fermez la fenêtre, Hydor continue de fonctionner et son icône reste dans le Dock et la barre des menus. Cliquez sur l’icône du Dock pour rouvrir la fenêtre. Pour quitter Hydor, faites un clic droit sur cette icône et choisissez **Quitter**. Quand Hydor démarre en arrière-plan à l’ouverture de session, la fenêtre reste masquée.
+
 Pendant le chargement de l’app, dans un navigateur ou au démarrage d’une app de bureau, son logo s’affiche avec un filet d’eau vive qui traverse le Ω. Dès que l’app est prête, elle apparaît sous le logo, qui s’efface tandis que le Ω s’illumine entièrement et que l’écran autour se dégage. Vous pouvez cliquer et saisir du texte immédiatement. Si votre appareil demande de réduire les animations, le logo disparaît simplement.
 
 ## Garder l’ordinateur éveillé
@@ -713,6 +715,7 @@ Le reste est conservé par l’app et est identique sur tous les appareils : les
 - « Installe maintenant la nouvelle version de Hydor qui est en attente. »
 - « Désactive les mises à jour automatiques. »
 - « Assure-toi que l’app démarre au démarrage de cet ordinateur. »
+- « Comment quitter Hydor sur mon Mac après avoir fermé sa fenêtre ? »
 - « Garde mon ordinateur éveillé uniquement pendant que les agents travaillent, pas avant les tâches planifiées. »
 - « Change le raccourci Quick ask en Alt+Espace. » ou « Désactive le raccourci Quick ask. »
 - « Pourquoi Quick ask ne s’ouvre-t-il pas quand j’appuie sur son raccourci ? »

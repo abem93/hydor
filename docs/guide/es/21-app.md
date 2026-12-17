@@ -244,6 +244,8 @@ Lo que puede hacer el interruptor depende de cómo se ejecuta la app, y la líne
 | **En una app de escritorio** | Se abre en segundo plano cuando inicias sesión, con su icono en la barra de menús (en Windows, en el área de notificaciones de la barra de tareas; en Linux, en la bandeja del sistema) y con su ventana cerrada. Está activado desde la primera vez que la abres (la app de Mac, desde la carpeta Aplicaciones) |
 | **Iniciada de otra forma** | Al activarlo, se configura como servicio de tu usuario. Donde eso no es posible (no hay systemd para tu usuario), la línea lo indica |
 
+Cuando cierras la ventana en tu Mac, Hydor sigue funcionando y su icono permanece en el Dock y en la barra de menús. Haz clic en el icono del Dock para volver a abrir la ventana. Para cerrar Hydor por completo, haz clic derecho en el icono y elige **Salir**. Si Hydor se abre en segundo plano al iniciar sesión, la ventana permanece oculta.
+
 Mientras la app se carga, en un navegador o mientras se inicia una app de escritorio, aparece su logotipo con una corriente de agua brillante que recorre la Ω. En cuanto la app está lista, aparece bajo el logotipo, que se desvanece mientras la Ω se ilumina por completo y la pantalla a su alrededor se aclara. Puedes hacer clic y escribir de inmediato. Si tu dispositivo pide reducir el movimiento, el logotipo simplemente desaparece.
 
 ## Mantener la computadora activa
@@ -713,6 +715,7 @@ El resto lo guarda la app y es igual en todos los dispositivos: los temas que cr
 - «Instala ahora la nueva versión de Hydor que está esperando».
 - «Desactiva las actualizaciones automáticas».
 - «Asegúrate de que la app se inicie cuando arranque esta computadora».
+- «¿Cómo salgo de Hydor en mi Mac después de cerrar la ventana?»
 - «Mantén mi computadora despierta solo mientras trabajan los agentes, no antes de las tareas programadas».
 - «Cambia el atajo de Quick ask a Alt+Space». o «Desactiva el atajo de Quick ask».
 - «¿Por qué Quick ask no se abre cuando pulso su atajo?»

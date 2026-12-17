@@ -244,6 +244,8 @@ Was der Schalter tun kann, hängt davon ab, wie die App läuft. Die Zeile darunt
 | **In einer Desktop-App** | Sie öffnet sich beim Anmelden im Hintergrund, mit ihrem Symbol in der Menüleiste (unter Windows im Infobereich der Taskleiste, unter Linux im System-Tray) und mit geschlossenem Fenster. Sie ist ab dem ersten Öffnen eingeschaltet (die Mac-App aus dem Ordner „Programme“) |
 | **Anders gestartet** | Beim Einschalten wird sie als Dienst deines Benutzers eingerichtet. Wo das nicht möglich ist (kein systemd für deinen Benutzer), sagt die Zeile das |
 
+Auf dem Mac läuft Hydor nach dem Schließen des Fensters weiter und bleibt im Dock und in der Menüleiste sichtbar. Klicke auf das Dock-Symbol, um das Fenster wieder zu öffnen. Um Hydor zu beenden, klicke mit der rechten Maustaste auf das Symbol und wähle **Beenden**. Wenn Hydor bei der Anmeldung im Hintergrund startet, bleibt das Fenster ausgeblendet.
+
 Während die App lädt, im Browser oder beim Start einer Desktop-App, erscheint ihr Logo mit einem Strom hellen Wassers, der durch das Ω fließt. Sobald die App bereit ist, liegt sie unter dem Logo, das verblasst, während das Ω ganz aufleuchtet und der Bildschirm darum klar wird. Du kannst sofort klicken und tippen. Wenn dein Gerät reduzierte Bewegung verlangt, verschwindet das Logo einfach.
 
 ## Computer wach halten
@@ -713,6 +715,7 @@ Der Rest wird von der App gespeichert und ist auf jedem Gerät gleich: von dir e
 - „Installiere jetzt die neue Version von Hydor, die bereitsteht.“
 - „Schalte automatische Updates aus.“
 - „Sorge dafür, dass die App startet, wenn dieser Computer startet.“
+- „Wie beende ich Hydor auf meinem Mac, wenn ich das Fenster schon geschlossen habe?“
 - „Halte meinen Computer nur wach, solange Agenten arbeiten, nicht schon vor Geplanten Aufgaben.“
 - „Ändere den Schnellfrage-Kurzbefehl auf Alt+Space.“ oder „Schalte den Schnellfrage-Kurzbefehl aus.“
 - „Warum öffnet sich die Schnellfrage nicht, wenn ich ihren Kurzbefehl drücke?“

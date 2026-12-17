@@ -124,8 +124,9 @@ folder, the app offers to move itself to Applications, where it can update itsel
 
 The app runs the server inside it, with the Node.js and tmux that come with it, and shows Hydor in its own window.
 
-- **Closing the window** keeps it running, with its icon in the menu bar (**Open Hydor**, **Open in Browser**,
-  **Settings…**, **Quit Hydor**). Other devices reach it as they would any copy: see [Remote access](remote-access.md).
+- **Closing the window** leaves Hydor running in the Dock and menu bar. Click the Dock icon to reopen the window,
+  or right-click it and choose **Quit**. The menu bar still offers **Open Hydor**, **Open in Browser**, **Settings…**
+  and **Quit Hydor**. Other devices can still connect while Hydor is running (see [Remote access](remote-access.md)).
 - **At login.** It opens in the background when you log in (Settings → General → **Start when this computer starts**).
 - **Sleep.** While agents work, and from a few minutes before a scheduled task is due until it starts, it keeps the Mac
   from going to sleep by itself (Settings → General → **Keep the computer awake**); the screen may still turn off, and

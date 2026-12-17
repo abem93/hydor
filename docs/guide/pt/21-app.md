@@ -244,6 +244,8 @@ O que a chave pode fazer depende de como o app é executado, e a linha abaixo de
 | **Em um app de desktop** | Ele abre em segundo plano quando você entra, com o ícone na barra de menus (no Windows, na área de notificação da barra de tarefas; no Linux, na bandeja do sistema) e com a janela fechada. Fica ativado desde a primeira vez que você o abre (o app do Mac, a partir da pasta Aplicativos) |
 | **Iniciado de outra forma** | Ativar configura o app como um serviço do seu usuário. Onde isso não é possível (sem systemd para o seu usuário), a linha informa |
 
+No Mac, quando você fecha a janela, o Hydor continua em execução e o ícone permanece no Dock e na barra de menus. Clique no ícone do Dock para reabrir a janela. Para encerrar o Hydor, clique com o botão direito nesse ícone e escolha **Encerrar**. Se o Hydor iniciar em segundo plano quando você entrar no Mac, a janela ficará oculta.
+
 Enquanto o app carrega, em um navegador ou enquanto um app de desktop inicia, o logotipo aparece com um fluxo de água brilhante correndo pelo Ω. Assim que o app fica pronto, ele aparece atrás do logotipo, que se dissolve enquanto o Ω se acende por inteiro e a tela ao redor clareia. Você pode clicar e digitar imediatamente. Se o seu dispositivo pedir movimento reduzido, o logotipo simplesmente some.
 
 ## Manter o computador ativo
@@ -713,6 +715,7 @@ O resto é guardado pelo app e é igual em todos os dispositivos: os temas que v
 - “Instale agora a nova versão do Hydor que está esperando.”
 - “Desative as atualizações automáticas.”
 - “Faça o app iniciar quando este computador ligar.”
+- “Como faço para encerrar o Hydor no Mac depois de fechar a janela?”
 - “Mantenha meu computador ativo só enquanto os agentes trabalham, não antes das tarefas agendadas.”
 - “Mude o atalho de Pergunta rápida para Alt+Espaço.” ou “Desative o atalho de Pergunta rápida.”
 - “Por que a Pergunta rápida não abre quando aperto o atalho?”
