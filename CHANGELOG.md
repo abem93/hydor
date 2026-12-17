@@ -3,6 +3,14 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.158.1 · 17 December 2026
+
+Switch programs beside the model picker on desktop and get the current Codex model list after signing in or updating.
+
+- On the desktop start page, choose Claude Code, Codex or Custom just before **Model**. On phones, use **Options → Runs on** as before.
+- Hydor now includes Codex 0.178.0. Reopen **Model** after signing in or updating to see the models available to your account, including GPT-6.2 Sol and GPT-6.3 Astra on supported plans.
+- **Settings → Accounts → Agent programs** checks the Codex executable that sessions use. **Update now** can repair a missing platform package and retry a failed automatic update.
+
 ## 0.158.0 · 17 December 2026
 
 Set up your agents in a full-screen welcome tour and see session titles and status more clearly.
