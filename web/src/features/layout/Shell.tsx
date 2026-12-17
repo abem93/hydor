@@ -26,7 +26,6 @@ import { UsagePage } from '../usage/UsagePage';
 import { columnOf } from './column';
 import { PageHeader } from './PageHeader';
 import { Rail } from './Rail';
-import { WorkspaceBar } from './WorkspaceBar';
 import { Sidebar, UserPill } from './Sidebar';
 import { undoLast } from '../../lib/flags';
 import { CommandPalette, openPalette, usePalette } from '../palette/CommandPalette';
@@ -356,7 +355,6 @@ export function Shell() {
   // Keep the page mounted through a resize so an open editor, draft or chart selection survives.
   return (
     <div data-shell className="flex h-dvh flex-col overflow-hidden bg-bg">
-      {!mobile && !scoped && <WorkspaceBar />}
       <div className="flex min-h-0 flex-1">
         {!mobile && (scoped ? <ScopedRail /> : <Rail />)}
         {/* The sessions' column on the start page and in sessions; Settings and the other pages with one draw theirs, and the rest use the whole width. */}

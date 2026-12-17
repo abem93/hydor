@@ -1,7 +1,5 @@
-// Help: the guide to every part of the app (docs/guide, from /api/guide). Its first page asks what you need (a
-// box that finds sections as you type and asks an agent on Enter) and shows the topics by group; a topic shows
-// its sections to open one by one. An agent's answer shows in a panel beside the guide on wide screens, over it
-// elsewhere. Links in the guide open the place in the app they name.
+// Help: the same guide, search field and Ask panel on the home page and inside every topic.
+// Narrow layouts replace the grouped column with a topic picker.
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'wouter';
@@ -10,13 +8,14 @@ import { Button, cx, Empty, IconButton, Throbber, useIsMobile, useMediaQuery } f
 import { go, goApp } from '../../lib/nav';
 import { isAdminNow, toastError, useUI } from '../../lib/store';
 import { ColumnScroll } from '../layout/ColumnScroll';
-import { NavButton, PageHeader } from '../layout/PageHeader';
+import { PageHeader } from '../layout/PageHeader';
+import { RAIL_WIDTH } from '../layout/Rail';
 import { SideColumn } from '../layout/SideColumn';
 import { startTour } from '../tour/Tour';
 import { closeAsk, openAsk, reopenAsk, useAsk } from './ask';
-import { AskBox, TopicIcon } from './AskBox';
+import { useGuideSearch } from './AskBox';
 import { AskPanel } from './AskPanel';
-import { HelpPlaces } from './HelpColumn';
+import { HelpPlaces, TopicPicker } from './HelpColumn';
 import { HelpHome } from './HelpHome';
 import { examplesOf } from './search';
 import { loadGuide, useGuide } from './state';
@@ -84,12 +83,13 @@ const MOVED: Record<string, { to: string; sections: Record<string, string> }> = 
 export function GuidePage() {
   const [loc] = useLocation();
   const mobile = useIsMobile();
-  const wide = useMediaQuery('(min-width: 1280px)');
-  // On a computer the guide has a column of its own, as on the Apps and Settings pages; narrower, the page keeps its header.
   const column = useMediaQuery('(min-width: 1024px)');
   const topics = useGuide((s) => s.topics);
   const ask = useAsk();
   const sideOpen = useUI((s) => s.sideOpen);
+  // A widened column can leave too little room to read alongside the 420px answer panel.
+  const navWidth = useUI((s) => (s.sideOpen ? s.navigationWidth : 0));
+  const wide = useMediaQuery(`(min-width: ${Math.max(1280, RAIL_WIDTH + navWidth + 420 + 440)}px)`);
   const scroller = useRef<HTMLDivElement>(null);
   useEffect(() => {
     loadGuide().catch(toastError);
@@ -120,11 +120,22 @@ export function GuidePage() {
   }, [loc]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const open = (t: string, s?: string) => goApp(`/guide/${encodeURIComponent(t)}${s ? `#${encodeURIComponent(s)}` : ''}`);
+  const search = useGuideSearch(topics, topic?.id, open);
+  const home = () => {
+    search.clear();
+    go('/guide');
+    if (scroller.current) scroller.current.scrollTop = 0;
+  };
+  const places = { topics, current: topic?.id ?? null, onHome: home, onOpen: open };
   const examples = useMemo(() => {
     const t = topics?.find((x) => x.id === ask.topic);
     return t ? examplesOf(t) : [];
   }, [topics, ask.topic]);
-  const showAsk = () => (ask.key || ask.pending ? reopenAsk() : openAsk({ topic: topic?.id }));
+  const showAsk = () => {
+    if (search.results) search.ask();
+    else if (ask.key || ask.pending) reopenAsk();
+    else openAsk({ topic: topic?.id });
+  };
 
   const content = !topics ? (
     <div className="flex justify-center py-16 text-fg-3">
@@ -135,95 +146,61 @@ export function GuidePage() {
       The guide comes with the app, in its docs/guide folder.
     </Empty>
   ) : topic ? (
-    <TopicPage key={topic.id} topic={topic} topics={topics} onOpen={open} column={column} />
+    <TopicPage key={topic.id} topic={topic} topics={topics} onOpen={open} />
   ) : id ? (
     <Empty icon={<BookOpen size={22} />} title="No such topic">
-      <Button size="sm" onClick={() => go('/guide')}>
+      <Button size="sm" onClick={home}>
         See all topics
       </Button>
     </Empty>
   ) : (
-    <HelpHome topics={topics} onOpen={open} column={column} listed={column && sideOpen} />
+    <HelpHome topics={topics} onOpen={open} onQuestion={search.suggest} />
   );
 
-  const home = (
-    <button onClick={() => go('/guide')} disabled={!topic} className="rounded-md text-left enabled:hover:text-fg-2">
-      Help
-    </button>
-  );
-  const header = mobile ? (
+  const picker = (!column || !sideOpen) && <TopicPicker {...places} />;
+  const header = (
     <PageHeader
       title="Help"
-      back={topic ? { label: 'All topics', onClick: () => go('/guide') } : undefined}
+      back={id && (!column || !sideOpen) ? { label: 'Help home', onClick: home } : undefined}
       actions={
         <>
-          {!topic && isAdminNow() && (
+          {!mobile && (
+            <div className={cx('flex items-center gap-2', picker ? 'w-[min(53cqw,400px)]' : 'w-[clamp(140px,40cqw,300px)]')}>
+              {picker}
+              {search.field}
+            </div>
+          )}
+          {!id && isAdminNow() && (
             <IconButton label="Take the tour" onClick={() => startTour()}>
-              <Signpost size={18} />
+              <Signpost size={17} />
             </IconButton>
           )}
           {!ask.open && (
-            <IconButton label="Ask an agent" onClick={showAsk}>
-              <Sparkles size={18} />
-            </IconButton>
+            <button
+              aria-label="Ask an agent"
+              title="Ask an agent"
+              onClick={showAsk}
+              className="flex h-8.5 min-w-8.5 items-center justify-center gap-1.5 rounded-lg text-[13px] font-medium text-accent hover:bg-accent-soft @2xl:px-2"
+            >
+              <Sparkles size={17} />
+              <span className="hidden max-w-36 truncate @3xl:block">Ask an agent</span>
+            </button>
           )}
         </>
       }
-    />
-  ) : (
-    <PageHeader
-      title={home}
-      sub={topic ? undefined : 'The guide to every part of Hydor'}
-      actions={
-        <>
-          {topic ? (
-            <AskBox topics={topics} onOpen={open} topic={topic.id} className="w-64" />
-          ) : (
-            isAdminNow() && (
-              <Button size="sm" variant="ghost" icon={<Signpost size={14} />} onClick={() => startTour()}>
-                Take the tour
-              </Button>
-            )
-          )}
-          {!(ask.open && wide) && (
-            <Button size="sm" variant={topic ? 'ghost' : 'secondary'} icon={<Sparkles size={14} />} onClick={showAsk}>
-              Ask an agent
-            </Button>
-          )}
-        </>
-      }
-    />
-  );
-
-  // The row at the top of the page on a computer, as on the other pages: in a topic, its title at the left and the find box at
-  // the right, over the text's column; on the home (its own big box below), Take the tour in the page's top right corner.
-  const toolbar = column && (
-    <div className={cx('mx-auto flex min-h-8.5 items-center gap-x-3 px-4 pt-5 sm:px-6', topic ? 'max-w-[820px]' : 'max-w-none')}>
-      <NavButton />
-      {/* A topic's title; the first page has its own big question, so no title here. */}
-      {topic && (
-        <h2 translate="no" className="flex min-w-0 items-center gap-2.5 text-[17px] font-semibold tracking-tight">
-          <TopicIcon id={topic.id} size="sm" />
-          <span className="truncate">{topic.title}</span>
-        </h2>
+    >
+      {mobile && (
+        <div className="flex items-center gap-2 px-1 pb-2.5">
+          {picker}
+          {search.field}
+        </div>
       )}
-      <span className="flex-1" />
-      {topic ? (
-        <AskBox bar topics={topics} onOpen={open} topic={topic.id} className="min-w-[180px] flex-1 lg:max-w-[280px]" />
-      ) : (
-        !id && isAdminNow() && (
-          <Button size="sm" variant="ghost" icon={<Signpost size={14} />} onClick={() => startTour()}>
-            Take the tour
-          </Button>
-        )
-      )}
-    </div>
+    </PageHeader>
   );
   const sideColumn = column && (
     <SideColumn label="Help">
-      <h1 className="sr-only">Help</h1>
       <ColumnScroll className="px-3 pt-1 pb-4">
-        <HelpPlaces topics={topics} current={topic?.id ?? null} onHome={() => go('/guide')} onOpen={open} />
+        <HelpPlaces {...places} />
       </ColumnScroll>
     </SideColumn>
   );
@@ -232,10 +209,10 @@ export function GuidePage() {
   return (
     <div className="flex h-full min-h-0">
       {sideColumn}
-      <div className="flex min-w-0 flex-1 flex-col">
-        {!column && header}
-        <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
-          {toolbar}
+      <div className="@container flex min-w-0 flex-1 flex-col">
+        {header}
+        {search.results}
+        <div ref={scroller} hidden={!!search.results} className="min-h-0 flex-1 overflow-y-auto">
           {content}
         </div>
       </div>

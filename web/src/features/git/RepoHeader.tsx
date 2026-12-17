@@ -178,8 +178,7 @@ export function Standing({ repo, onRemotes }: { repo: GitRepoDetail; onRemotes: 
             Up to date
           </span>
         )}
-        {dot}
-        <span>{repo.fetchedAt ? `fetched ${ago(repo.fetchedAt)}` : 'never fetched'}</span>
+        <span className="basis-full text-[11.5px]">{repo.fetchedAt ? `fetched ${ago(repo.fetchedAt)}` : 'never fetched'}</span>
       </>
     );
   return (

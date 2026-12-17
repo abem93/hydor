@@ -10,7 +10,7 @@ import { cx, IconButton, Popover } from '../../components/ui';
 
 /** Groups of a section, one under another, spaced alike. */
 export function Stack({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx('space-y-7', className)}>{children}</div>;
+  return <div className={cx('space-y-7 [[data-settings-body]_&]:space-y-6', className)}>{children}</div>;
 }
 
 /**
@@ -39,20 +39,20 @@ export function Group({
   return (
     <section className={cx('min-w-0', className)}>
       {(title || actions) && (
-        <header className="mb-2 flex min-h-8 items-end gap-3 px-1">
-          <div className="min-w-0 flex-1">
+        <header className="mb-2 flex min-h-8 items-end gap-3 px-1 [[data-settings-body]_&]:mb-2.5 [[data-settings-body]_&]:min-h-5 [[data-settings-body]_&]:flex-wrap [[data-settings-body]_&]:items-center [[data-settings-body]_&]:gap-y-2 [[data-settings-body]_&]:px-0">
+          <div className="min-w-0 flex-1 [[data-settings-body]_&]:min-w-[min(100%,8rem)]">
             {title && (
-              <h3 className="flex items-center gap-1 text-[13px] font-semibold text-fg-2">
+              <h3 className="flex items-center gap-1 text-[13px] font-semibold text-fg-2 [[data-settings-body]_&]:text-[15px] [[data-settings-body]_&]:tracking-tight [[data-settings-body]_&]:text-fg">
                 <span className="min-w-0">{title}</span>
                 {info && <Info>{info}</Info>}
               </h3>
             )}
             {hint && <p className="mt-0.5 text-[12.5px] leading-snug text-fg-3">{hint}</p>}
           </div>
-          {actions && <div className="-mb-0.5 flex shrink-0 items-center gap-1">{actions}</div>}
+          {actions && <div className="-mb-0.5 flex shrink-0 items-center gap-1 [[data-settings-body]_&]:max-w-full [[data-settings-body]_&]:flex-wrap">{actions}</div>}
         </header>
       )}
-      {bare ? children : <div className="divide-y divide-line rounded-xl border border-line bg-panel">{children}</div>}
+      {bare ? children : <div className="divide-y divide-line rounded-xl border border-line bg-panel [[data-settings-body]_&]:bg-sidebar">{children}</div>}
     </section>
   );
 }

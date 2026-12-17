@@ -305,7 +305,7 @@ export default ({ sleep, main, around, last, button, anyButton, chip, bottomOf }
     shot('files-git-table', fileAt('Documents/orders.jsonl'), { settle: 3500, clip: (p) => right(p) }),
     shot('files-git-search', (ctx) => `/search?q=discount&in=${encodeURIComponent(shopOf(ctx))}`, { settle: 3000, clip: (p) => right(p, 410) }),
     shot('files-git-notebook', fileAt('code/analysis/orders-by-region.ipynb'), { settle: 3500, clip: (p) => right(p, 500) }),
-    shot('files-git-repos', gitAt(), { clip: async (p) => ({ ...(await main(p)), height: 275, width: 800 }) }),
+    shot('files-git-repos', gitAt(), { clip: async (p) => ({ ...(await main(p)), height: 290 }) }),
     shot('files-git-sync', gitAt('branches'), {
       async prepare(p) {
         await p.click('button[aria-label="More"]', { wait: 700 });
@@ -319,7 +319,7 @@ export default ({ sleep, main, around, last, button, anyButton, chip, bottomOf }
         await p.type('Round the total once, after the discount and tax');
         await sleep(300);
       },
-      clip: async () => ({ x: 304, y: 164, width: 340, height: 476 }),
+      clip: (p) => around(p, ['aside[aria-label="Repository"]'], 0),
     }),
     shot('files-git-history', gitAt('history'), {
       height: 640,

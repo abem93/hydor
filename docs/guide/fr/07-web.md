@@ -404,10 +404,10 @@ Son comportement :
 
 ### La barre et la zone d’adresse
 
-Une barre court en haut de la page. À sa gauche, au-dessus de la colonne d’onglets, se trouvent le logo de l’app, **Nouvel onglet** (+) et **Masquer les onglets** (comme Ctrl+B), qui replie la colonne d’onglets jusqu’à ce que **Afficher les onglets** la ramène. Le reste de la barre concerne la page où vous êtes :
+**Nouvel onglet** se trouve en haut de la colonne des onglets. **Masquer les onglets** (Ctrl+B) replie la colonne et **Afficher les onglets** la rétablit. **Rechercher dans Hydor** est tout à droite de la barre. Dans une fenêtre étroite, cliquez sur **Plus d’actions** dans la barre d’adresse pour afficher les outils de la page.
 
 - **Retour**, **Suivant**, **Recharger** et **Accueil** sont à gauche de la zone. Pendant le chargement d’une page, Recharger devient **Arrêter**. **Accueil** ouvre votre page d’accueil dans l’onglet courant, comme **Nouvel onglet** le fait dans un nouvel onglet.
-- **La zone** au milieu est la barre d’adresse.
+- Dans la barre d’adresse, **Go** ouvre une adresse ou recherche des mots. Avec **Recherche**, vous pouvez même rechercher une adresse. Sur un site web, choisissez **Demander** pour poser une question sur la page ou **Déléguer** pour qu’un agent travaille dans son propre onglet. Saisissez votre demande et appuyez sur Entrée. Le sélecteur revient à **Go**.
   - Au repos, elle affiche l’adresse de la page par son site, le reste de l’adresse dans une couleur plus pâle, et le rappel **Ctrl+L**. Cliquez dessus, ou appuyez sur Ctrl+L, et elle affiche l’adresse complète à modifier. Ce que vous y saisissez reste pendant que vous êtes dans une autre app ; un clic dans la page remet l’adresse.
   - Saisissez une adresse, avec ou sans https:// (`example.com`, `localhost:3000`, `192.168.1.5`, une adresse `file://`), et appuyez sur Entrée pour l’ouvrir.
   - Tout le reste est recherché avec votre moteur de recherche (Google au départ ; voir [Paramètres du navigateur](/guide/web#browser-settings)). Un raccourci comme `yt` suivi d’une espace avant vos mots lance la recherche sur ce site (voir [Suggestions](/guide/web#suggestions)).
@@ -487,7 +487,7 @@ La colonne à gauche de la page liste, du haut vers le bas (**Masquer les onglet
   - Ctrl+clic (⌘+clic sur Mac) ou Maj+clic sélectionne des lignes pour [poser une question sur plusieurs onglets](/guide/web#ask-about-several-tabs). Faites un clic droit sur une ligne, ou appuyez sur son **⋯**, pour le menu de l’onglet (voir [Groupes d’onglets et menu de l’onglet](/guide/web#tab-groups-and-the-tab-menu)).
   - Les onglets que vous placez dans un groupe se trouvent sous l’en-tête du groupe, et le bouton d’étincelles à la fin du libellé **Onglets** regroupe vos onglets avec l’IA.
   - Un onglet qui émet du son affiche un haut-parleur : cliquez dessus pour couper le son de l’onglet, et encore une fois pour l’entendre. Un onglet muet garde son haut-parleur.
-  - **Nouvel onglet** à la fin ouvre votre page d’accueil. Fermer le dernier onglet en laisse un vide.
+  - **Nouvel onglet** ouvre votre page d’accueil. Cliquez sur **+** à côté du nom d’un groupe pour y ouvrir un onglet. Si vous fermez le dernier onglet, il en reste un vide.
 - **Lire plus tard**, sous les onglets : les pages que vous mettez de côté (voir [Lire plus tard](/guide/web#read-later)), les plus récentes d’abord, chacune avec son icône et son titre, et le nombre de pages en attente.
   - Elle est repliée tant que rien n’attend ; sa flèche l’ouvre. Cliquez sur une ligne pour ouvrir cette page dans un nouvel onglet.
   - Pointez une ligne pour **Marquer comme lu** (elle quitte la liste) et **Retirer**.
@@ -2013,7 +2013,7 @@ Arrêter met fin à ce que fait l’agent et retire l’autorisation de chaque s
 - « Comment vérifier si mes mots de passe enregistrés figuraient dans une fuite de données ? » (**Rechercher des fuites de données** dans le panneau **Mots de passe** ; les agents ne voient jamais vos mots de passe, donc c’est à vous d’appuyer dessus)
 - « Arrête de me demander confirmation avant que les agents appuient sur Envoyer ou Supprimer sur les sites où ils sont connectés. » (c’est Paramètres → Navigateur → Demander avant d’envoyer sur les sites connectés ; réactivez-le de la même façon)
 - « Le navigateur de mes agents est-il celui de l’app de bureau ou un Chromium ? »
-- « Comment donner à un agent la page que je regarde dans la page Navigateur ? » (**Poser une question sur cette page** lui en donne une copie ; **Agir** dans Demander lui donne un onglet à lui, sur cette page)
+- « Comment poser une question sur la page sans permettre à un agent de l’utiliser ? » (Choisissez **Demander** dans la barre d’adresse et saisissez votre question. L’agent reçoit une copie de la page. Avec **Déléguer**, il dispose de son propre onglet.)
 - « Demande à un agent de remplir le formulaire de cette page à ma place. » (**Demander** dans la barre, puis **Agir** ; il obtient un onglet à lui, connecté comme vous sur ce site, et demande avant d’envoyer)
 - « Comment faire une recherche sur YouTube ou Wikipédia directement depuis la barre d’adresse ? » (un raccourci de recherche : tapez `yt` ou `wiki`, un espace et vos mots ; **Paramètres du navigateur** → **Raccourcis de recherche** permet d’ajouter les vôtres)
 - « Agrandis les pages web par défaut et désactive le correcteur orthographique. » (**Paramètres du navigateur** → **Pages** → **Zoom des pages** et **Vérifier l’orthographe**)

@@ -6,7 +6,7 @@
 // find what broke something since it (Find what broke it, also beside the search).
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearch } from 'wouter';
-import { ChevronDown, Copy, Ellipsis, GitBranchPlus, GitCommitHorizontal, History, RotateCcw, Search, SearchCode, Sparkles, Tag, Undo2, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, Copy, Ellipsis, GitBranchPlus, GitCommitHorizontal, History, RotateCcw, Search, SearchCode, Sparkles, Tag, Undo2, X } from 'lucide-react';
 import type { GitActionResult, GitCommitDetail, GitLogCommit } from '@shared/types';
 import { api, post } from '../../lib/api';
 import { timeAgo } from '../../lib/format';
@@ -92,10 +92,10 @@ export function HistoryTab({ ctx }: { ctx: RepoCtx }) {
       </div>
     );
 
-  const height = phone ? 54 : 34;
+  const height = 62;
   const listPane = (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex h-11 shrink-0 items-center gap-1.5 border-b border-line px-2">
+      <div className="flex min-h-14 shrink-0 items-center gap-1 px-3 py-2">
         <div className="relative min-w-0 flex-1">
           <Search size={14} className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-fg-3" />
           <input
@@ -106,7 +106,7 @@ export function HistoryTab({ ctx }: { ctx: RepoCtx }) {
             aria-label="Find a commit by words, author or hash"
             title="Words in its message, its author, or its hash"
             spellCheck={false}
-            className="h-8 w-full rounded-lg bg-bg-2 pr-7 pl-8 text-[13px] outline-none placeholder:text-fg-3 max-md:h-10 max-md:text-[15px]"
+            className="h-8.5 w-full rounded-lg border border-line bg-bg-1 pr-7 pl-8 text-[13px] placeholder:text-fg-3 max-md:h-10 max-md:text-[16px]"
           />
           {q && (
             <button onClick={() => setQ('')} aria-label="Clear" className="absolute top-1/2 right-1.5 flex size-5 -translate-y-1/2 items-center justify-center rounded text-fg-3 hover:text-fg">
@@ -135,7 +135,17 @@ export function HistoryTab({ ctx }: { ctx: RepoCtx }) {
           <SearchCode size={15} />
         </IconButton>
       </div>
-      <div className={cx('@container min-h-0 flex-1 overflow-y-auto', stale && 'opacity-60')}>
+      <div className={cx('@container mx-3 mb-3 min-h-0 flex-1 overflow-y-auto rounded-xl border border-line', stale && 'opacity-60')}
+        onKeyDown={(e) => {
+          if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+          const commits = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[data-git-hash]')];
+          const i = commits.indexOf(e.target as HTMLButtonElement);
+          if (i < 0) return;
+          e.preventDefault();
+          const next = commits[i + (e.key === 'ArrowDown' ? 1 : -1)];
+          next?.focus();
+          if (wide) next?.click();
+        }}>
         {!data ? (
           <div className="flex justify-center py-10 text-fg-3">
             <Throbber size={26} />
@@ -174,7 +184,7 @@ export function HistoryTab({ ctx }: { ctx: RepoCtx }) {
     );
   return (
     <div className="flex h-full min-h-0">
-      <div className="w-[46%] max-w-[600px] min-w-[300px] shrink-0 border-r border-line">{listPane}</div>
+      <div className="w-[40%] max-w-[540px] min-w-[322px] shrink-0">{listPane}</div>
       <div className="flex min-w-0 flex-1 flex-col">{shown ? <CommitView key={shown} ctx={ctx} hash={shown} onBisect={(good) => setBisect({ good })} /> : null}</div>
       {bisectDialog}
     </div>
@@ -205,9 +215,12 @@ const CommitRow = memo(function CommitRow({
   return (
     <button
       onClick={onOpen}
+      data-git-hash={c.hash}
+      aria-current={active || undefined}
+      aria-keyshortcuts="ArrowDown ArrowUp"
       style={{ height }}
       title={local ? 'Not on the remote yet' : undefined}
-      className={cx('flex w-full items-center gap-1.5 pr-3 text-left', !row && 'pl-3', active ? 'bg-bg-3' : 'hover:bg-bg-2 max-md:active:bg-bg-2')}
+      className={cx('flex w-full items-center gap-2 px-2 text-left shadow-[inset_0_-1px_0_var(--line)] last:shadow-none', active ? 'bg-accent/10' : 'hover:bg-bg-2 max-md:active:bg-bg-2')}
     >
       {row && <GraphCell row={row} height={height} lanes={lanes} local={local} head={c.head} merge={c.parents.length > 1} />}
       <span className="min-w-0 flex-1">
@@ -220,30 +233,18 @@ const CommitRow = memo(function CommitRow({
               {extra > 0 && <span className="shrink-0 text-[11px] text-fg-3">+{extra}</span>}
             </span>
           )}
-          <span translate="no" className={cx('min-w-0 flex-1 truncate text-[13px] max-md:text-[14.5px]', c.parents.length > 1 && 'text-fg-2')}>
+          <span translate="no" className={cx('min-w-0 flex-1 truncate text-[13.5px] font-medium max-md:text-[14px]', c.parents.length > 1 && 'text-fg-2')}>
             {c.subject}
           </span>
         </span>
-        {phone && (
-          <span className="mt-0.5 flex items-center gap-1 text-[12px] text-fg-3">
-            <span translate="no" className="truncate">
-              {c.author}
-            </span>
-            <span>·</span>
-            <span className="shrink-0">{timeAgo(c.ts)}</span>
-          </span>
-        )}
+        <span className="mt-1 flex min-w-0 items-center gap-1.5 text-[12px] text-fg-3">
+          <span translate="no" className="truncate">{c.author}</span>
+          <span>·</span>
+          <span className="shrink-0" title={full.format(c.ts)}>{timeAgo(c.ts)}</span>
+          <code className="ml-auto shrink-0 font-mono text-[11.5px]">{short(c.hash)}</code>
+        </span>
       </span>
-      {!phone && (
-        <>
-          <span translate="no" className="w-28 shrink-0 truncate text-right text-[12px] text-fg-3 @max-[520px]:hidden">
-            {c.author}
-          </span>
-          <span className="tnum min-w-9 shrink-0 text-right text-[12px] whitespace-nowrap text-fg-3" title={full.format(c.ts)}>
-            {timeAgo(c.ts)}
-          </span>
-        </>
-      )}
+      <ChevronRight size={14} className="shrink-0 text-fg-3 @max-[310px]:hidden" />
     </button>
   );
 });
@@ -329,7 +330,7 @@ function CommitView({ ctx, hash, onBack, onBisect }: { ctx: RepoCtx; hash: strin
     <>
       {top}
       <div ref={pane} className="min-h-0 flex-1 overflow-y-auto">
-        <div className={cx('mx-auto max-w-[980px]', onBack ? 'px-3 py-3' : 'px-5 py-4')}>
+        <div className={cx('mx-auto max-w-[980px]', onBack ? 'px-3 py-3' : 'pt-4 pr-5 pb-4 pl-2')}>
           <div className="flex items-start gap-2">
             <h2 translate="no" className="min-w-0 flex-1 text-[16px] leading-snug font-semibold tracking-tight break-words">
               {subject}
@@ -374,7 +375,7 @@ function CommitView({ ctx, hash, onBack, onBisect }: { ctx: RepoCtx; hash: strin
             </pre>
           )}
           <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-fg-3">
-            <span translate="no" className="text-fg-2" title={d.email}>
+            <span translate="no" className="text-fg-2 [overflow-wrap:anywhere]" title={d.email}>
               {d.author}
             </span>
             <span>·</span>
@@ -392,7 +393,7 @@ function CommitView({ ctx, hash, onBack, onBisect }: { ctx: RepoCtx; hash: strin
                 <RefChip key={r.kind + r.name} r={r} />
               ))}
               {d.parents.length > 1 && (
-                <span className="flex items-center gap-1">
+                <span className="flex flex-wrap items-center gap-1">
                   {`A merge of ${d.parents.length}:`}
                   {d.parents.map((p) => (
                     <button key={p} onClick={() => open({ c: p }, !wide)} className="font-mono text-fg-2 hover:text-accent hover:underline">
@@ -411,7 +412,7 @@ function CommitView({ ctx, hash, onBack, onBisect }: { ctx: RepoCtx; hash: strin
               </Button>
             </div>
           )}
-          <div className="mt-4 mb-2 flex items-center gap-2">
+          <div className="mt-4 mb-2 flex flex-wrap items-center gap-2">
             <span className="text-[13px] font-medium">{filesN(d.files.length)}</span>
             <span className="flex-1" />
             {roomy && d.files.length > 0 && <DiffLayoutSwitch value={layoutPref} onChange={setLayout} />}

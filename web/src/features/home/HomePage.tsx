@@ -28,6 +28,7 @@ import { EffortPicker, findModel, ModelPicker, ModePicker, nextMode, useCatalog 
 import { AddButton, AttachmentList } from '../../components/Attachments';
 import { cx, IconButton, Popover, SettingChip, SettingLayout, SheetsOnPhone, Switch, useIsMobile } from '../../components/ui';
 import { NavButton } from '../layout/PageHeader';
+import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { ActivityText, folderName, sortActive } from '../sessions/SessionList';
 import { TodayStrip } from '../stats/StatsPage';
 import { LimitBanner } from '../usage/LimitReset';
@@ -977,11 +978,12 @@ export function HomePage() {
   const cur = round.search === search ? round : { search, n: 0 };
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div data-tour="home-top" className="flex h-14 shrink-0 items-center gap-1.5 px-3 pt-[var(--safe-top)] sm:px-6">
+      <div data-tour="home-top" className="flex h-14 md:h-[46px] md:pr-3 shrink-0 items-center gap-1.5 px-3 pt-[var(--safe-top)] sm:px-6">
         <NavButton />
         <span className="flex-1" />
         {/* Explore: the magazine made for you, one click away. */}
         <ExploreButton />
+        <WorkspaceSearch />
         {/* Desktop has the ? in the bottom-right corner. */}
         {mobile && isAdminNow() && (
           <IconButton label="Take the tour" onClick={() => startTour()}>

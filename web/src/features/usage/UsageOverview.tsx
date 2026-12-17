@@ -8,6 +8,7 @@ import { api } from '../../lib/api';
 import { usd } from '../../lib/format';
 import { go } from '../../lib/nav';
 import { NavButton } from '../layout/PageHeader';
+import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { ModelPricesDialog } from '../stats/ModelPrices';
 import { dailySummary, noPrice, share, usageSeries, type Amounts, type Bucket, type Group, type GroupId, type Metric, type UsageRange } from './usageSeries';
 
@@ -208,16 +209,19 @@ export function UsageOverview({ revision, children }: { revision: number; childr
             <button className="usage-link" onClick={() => go('/stats', true)}>Activity</button>
             <button className="usage-link" onClick={() => go('/arena', true)}>Arena</button>
           </div>
-          <Segmented<UsageRange>
-            label="Time range"
-            value={range}
-            onChange={(r) => { pick(null); setRange(r); }}
-            options={[
-              { value: '24h', label: '24 hours', disabled: !data?.usage, title: data && !data.usage ? 'Update Hydor on this computer for hourly usage' : undefined },
-              { value: '7d', label: '7 days' },
-              { value: '30d', label: '30 days' },
-            ]}
-          />
+          <div className="flex items-center gap-2">
+            <Segmented<UsageRange>
+              label="Time range"
+              value={range}
+              onChange={(r) => { pick(null); setRange(r); }}
+              options={[
+                { value: '24h', label: '24 hours', disabled: !data?.usage, title: data && !data.usage ? 'Update Hydor on this computer for hourly usage' : undefined },
+                { value: '7d', label: '7 days' },
+                { value: '30d', label: '30 days' },
+              ]}
+            />
+            <WorkspaceSearch />
+          </div>
         </header>
         {!data || !series || !total ? (result?.failed ? failed : loading) : (
           <>

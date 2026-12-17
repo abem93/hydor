@@ -88,17 +88,20 @@ async function copyTheme(t: { name: string; base: ThemeBase; colors: Partial<The
   }
 }
 
+function chooseMode(theme: Theme) {
+  useUI.getState().set({ theme });
+  switchTheme();
+}
+
 /** Dark, light, or the device's: beside the Appearance group's title. */
 export function ThemeMode() {
   const mode = useUI((s) => s.theme);
   return (
     <Segmented<Theme>
+      label="Appearance"
       size="sm"
       value={mode}
-      onChange={(m) => {
-        useUI.getState().set({ theme: m });
-        switchTheme();
-      }}
+      onChange={chooseMode}
       options={[
         { value: 'dark', label: 'Dark', icon: <Moon size={13} /> },
         { value: 'light', label: 'Light', icon: <Sun size={13} /> },
@@ -139,25 +142,30 @@ export function ThemePicker() {
   };
 
   return (
-    <div className="p-4">
-      <div className="space-y-4">
-        {/* Small cards, dark and light side by side where there is room; on phones two to a row. */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-x-8">
-          {(['dark', 'light'] as const).map((base) => (
-            <div key={base} className="min-w-0">
-              <div className="mb-2 flex items-baseline gap-2 text-[12px]">
-                <span className="font-medium text-fg-2">{base === 'dark' ? 'Dark' : 'Light'}</span>
-                {mode === 'system' && <span className="text-fg-3">{base === showing ? 'showing now' : `when your device is ${base}`}</span>}
-              </div>
-              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
-                {all
-                  .filter((t) => t.base === base)
-                  .map((t) => (
+    <div className="@container">
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 items-start gap-2.5 @[520px]:gap-4">
+          {(['dark', 'light'] as const).map((base) => {
+            const active = base === showing;
+            const choice = all.find((t) => t.id === picked(base))!;
+            const Icon = base === 'dark' ? Moon : Sun;
+            return (
+              <div key={base} className={cx('min-w-0 rounded-xl border bg-sidebar', active ? 'border-accent ring-1 ring-accent' : 'border-line-2')}>
+                <button type="button" className="block w-full rounded-t-[11px] text-left hover:bg-bg-2" onClick={() => chooseMode(base)} aria-pressed={active}>
+                  <ModePreview theme={choice} />
+                  <span className="flex min-h-10 flex-wrap items-center gap-1.5 px-2 py-2 @[520px]:gap-2 @[520px]:px-3.5">
+                    <Icon size={15} className="shrink-0" aria-hidden />
+                    <span className="text-[13.5px] font-medium">{base === 'dark' ? 'Dark' : 'Light'}</span>
+                    {mode === 'system' && <span className="text-[12px] text-fg-3">{active ? 'showing now' : `when your device is ${base}`}</span>}
+                    {active && <Check size={18} className="ml-auto shrink-0 rounded-full bg-accent p-[3px] text-accent-fg" strokeWidth={3} aria-hidden />}
+                  </span>
+                </button>
+                <div className="divide-y divide-line border-t border-line">
+                  {all.filter((t) => t.base === base).map((t) => (
                     <ThemeCard
                       key={t.id}
                       theme={t}
-                      picked={picked(base) === t.id}
-                      showing={picked(base) === t.id && base === showing}
+                      picked={choice.id === t.id}
                       onPick={() => pickTheme(t)}
                       menu={(close) => (
                         <>
@@ -184,9 +192,10 @@ export function ThemePicker() {
                       )}
                     />
                   ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         <div className="flex flex-wrap gap-2">
           <Button size="sm" variant="secondary" icon={<Plus size={14} />} disabled={custom.length >= MAX_THEMES} onClick={() => setDraft({ ...draftFrom(current, true), name: 'My theme' })}>
@@ -204,17 +213,34 @@ export function ThemePicker() {
   );
 }
 
-function ThemeCard({ theme, picked, showing, onPick, menu }: { theme: AppTheme; picked: boolean; showing: boolean; onPick: () => void; menu: (close: () => void) => ReactNode }) {
+/** A wide preview of the actual theme selected for each mode, including custom colours. */
+function ModePreview({ theme }: { theme: AppTheme }) {
+  const colors = themeColors(theme);
+  return (
+    <span aria-hidden className="relative block h-20 overflow-hidden rounded-t-[11px] border-b border-line @[520px]:h-28" style={{ background: colors.bg }}>
+      <span className="absolute inset-y-0 left-0 w-[29%]" style={{ background: colors.sidebar }} />
+      <span className="absolute inset-x-0 top-0 h-[19%]" style={{ background: colors.panel }} />
+      <span className="absolute top-[8%] left-[5%] h-[4%] w-[11%] rounded-full" style={{ background: colors.accent }} />
+      <span className="absolute top-1/3 left-[5%] flex h-[48%] w-[17%] flex-col justify-between">
+        {[1, 2, 3, 4].map((line) => <span key={line} className="h-[10%] rounded-full opacity-65" style={{ background: colors['fg-3'] }} />)}
+      </span>
+      <span className="absolute top-1/3 left-[36%] h-[5%] w-[42%] rounded-full" style={{ background: colors.accent }} />
+      <span className="absolute top-1/2 left-[36%] flex h-1/4 w-[42%] flex-col justify-between">
+        {[1, 2, 3].map((line) => <span key={line} className="h-1/5 rounded-full" style={{ background: colors['bg-2'] }} />)}
+      </span>
+    </span>
+  );
+}
+
+function ThemeCard({ theme, picked, onPick, menu }: { theme: AppTheme; picked: boolean; onPick: () => void; menu: (close: () => void) => ReactNode }) {
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLButtonElement>(null);
   return (
-    <div className={cx('group relative rounded-[11px] border p-1 transition-colors sm:w-[144px]', showing ? 'border-accent ring-2 ring-accent/25' : picked ? 'border-line-2' : 'border-line hover:border-line-2')}>
-      <button type="button" onClick={onPick} aria-pressed={picked} className="block w-full text-left">
-        <ThemeThumb theme={theme} className="block aspect-[16/10] w-full overflow-hidden rounded-[7px] ring-1 ring-line" />
-        <span className="flex items-center gap-1 px-1 pt-1 pr-6">
-          <span translate="no" className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-fg">{theme.name}</span>
-          {picked && <Check size={13} strokeWidth={2.5} className={showing ? 'shrink-0 text-accent' : 'shrink-0 text-fg-3'} />}
-        </span>
+    <div className="group flex min-h-11 items-center gap-0.5 pr-1 last:rounded-b-[11px] hover:bg-bg-2 @[520px]:pr-2">
+      <button type="button" onClick={onPick} aria-pressed={picked} className="grid min-h-11 min-w-0 flex-1 grid-cols-[1fr_auto] items-center gap-x-1.5 gap-y-1 py-1.5 pl-2 text-left @[420px]:flex @[520px]:gap-2.5 @[520px]:pl-3">
+        <ThemeThumb theme={theme} className="aspect-[16/10] w-9 shrink-0 rounded ring-1 ring-line-2 @[420px]:w-10" />
+        <span translate="no" title={theme.name} className="col-span-2 row-start-2 line-clamp-2 min-w-0 flex-1 text-[12.5px] font-medium wrap-anywhere text-fg @[520px]:text-[13px]">{theme.name}</span>
+        {picked && <Check size={14} strokeWidth={2.5} className="shrink-0 text-accent" aria-hidden />}
       </button>
       {/* Quoted names remain literal when the surrounding label is translated. */}
       <button
@@ -223,11 +249,7 @@ function ThemeCard({ theme, picked, showing, onPick, menu }: { theme: AppTheme; 
         aria-label={`More for “${theme.name}”`}
         title="More"
         onClick={() => setOpen((o) => !o)}
-        className={cx(
-          'absolute right-1 bottom-1 flex h-5.5 w-5.5 items-center justify-center rounded-md text-fg-3 transition-opacity hover:bg-bg-2 hover:text-fg',
-          'opacity-100 md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100',
-          open && 'md:opacity-100',
-        )}
+        className={cx('grid size-8 shrink-0 place-items-center rounded-md text-fg-3 hover:bg-bg-3 hover:text-fg', open && 'bg-bg-3 text-fg')}
       >
         <MoreHorizontal size={14} />
       </button>

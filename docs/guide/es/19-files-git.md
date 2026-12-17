@@ -703,12 +703,12 @@ Ctrl+S (⌘S en una Mac) guarda. Como con otros archivos, si el cuaderno cambia 
 
 ## Ver tus repositorios en la página de Git
 
-Haz clic en **Git** en la barra de iconos, o ve a [Git](/git). A la izquierda aparece la lista de tus repositorios git, con los usados más recientemente primero:
+Abre **Git** en la barra de iconos o ve a [Git](/git). Pulsa el nombre del repositorio en la barra lateral para ver tus repositorios, empezando por los que usaste más recientemente.
 
 - aquellos en los que trabajaron tus sesiones (la carpeta de una sesión, o un archivo que editó una sesión; los lugares temporales como `/tmp` se dejan fuera);
 - los que añadiste tú.
 
-Cuando hay más de seis, un campo en la parte superior permite buscar uno por nombre.
+Escribe un nombre o una carpeta en el campo de búsqueda para filtrar la lista.
 
 ![La lista de repositorios, cada uno con su rama y marcas de cambios y de commits por enviar, y el nombre, la rama y las pestañas del repositorio abierto](images/files-git-repos.webp)
 
@@ -716,7 +716,7 @@ La primera vez que abres la página de Git, un recorrido breve, pensado para qui
 
 Una tarjeta explica con palabras sencillas qué es Git (puntos de guardado para una carpeta: commits, en un repositorio); después se ilumina cada parte de la página, una por una, con su propia tarjeta: tus repositorios, **Cambios**, **Commit**, mantener una copia en línea (**Push** y **Pull**), **Historial**, **Ramas**, y que puedes simplemente pedírselo a un agente.
 
-Avanza con **Siguiente** y **Atrás**; **Hecho** lo termina, y **Omitir** o Esc lo cierran antes. **Muéstrame cómo funciona** (el botón de la brújula, arriba a la derecha de la página) lo inicia de nuevo cuando quieras.
+Avanza con **Siguiente** y **Atrás**; **Hecho** lo termina, y **Omitir** o Esc lo cierran antes. **Muéstrame cómo funciona** (el botón de la brújula, junto al botón de actualizar) lo inicia de nuevo cuando quieras.
 
 Cada repositorio muestra su nombre y su rama, y pequeñas marcas cuando hay algo por hacer:
 
@@ -727,11 +727,11 @@ Cada repositorio muestra su nombre y su rama, y pequeñas marcas cuando hay algo
 
 En la parte superior de la página, **Traer los datos del remoto de cada repositorio** (la nube) pregunta a cada remoto qué hay de nuevo, y **Actualizar** vuelve a leer la lista.
 
-Haz clic en un repositorio para abrirlo junto a la lista. En su parte superior: su nombre y su carpeta, la rama en la que estás, una línea sobre cómo está respecto al remoto, **Sincronizar** y un menú ⋯. Debajo, cuatro pestañas: **Cambios**, **Historial**, **Ramas** y **Stashes**.
+Elige un repositorio. El botón bajo su nombre te permite cambiar de rama. La barra lateral muestra el estado de tu rama respecto al remoto, **Sincronizar**, el menú ⋯, los archivos modificados y el mensaje del commit. Todo sigue ahí al pasar de **Cambios** a **Historial**, **Ramas** o **Stashes**.
 
 - En una computadora, se abre el repositorio que usaste por última vez cuando entras a la página.
-- En una ventana pequeña, la lista se pliega en el título de la página (haz clic en el nombre del repositorio para elegir otro).
-- En un teléfono, la lista es una página aparte, y un repositorio se abre encima con una flecha para volver.
+- En una ventana pequeña o en el teléfono, pulsa la barra con los nombres del repositorio y de la rama para abrir la barra lateral. Elige un archivo para ver sus cambios o cierra la barra lateral para volver.
+- En el teléfono, primero elige un repositorio de la lista. La flecha de la barra lateral te devuelve a la lista.
 
 ### Añadir un repositorio
 
@@ -789,16 +789,16 @@ El git de la app nunca pide una contraseña: enviar y traer usan las claves SSH 
 
 ![La pestaña Cambios: cada archivo modificado con su letra y las líneas añadidas y eliminadas, la casilla que lo incluye en el commit, y debajo el resumen, la descripción, Escribir mensaje, Commit y Commit y push](images/files-git-commit.webp)
 
-Haz clic en un archivo para ver sus cambios junto a la lista (en un teléfono, en una página aparte). Donde hay espacio, **Unificada** y **Lado a lado** muestran las líneas antiguas y nuevas una debajo de otra o una junto a otra.
+Las flechas bajo las diferencias te permiten pasar de un archivo a otro. Haz clic en un archivo para ver sus cambios junto a la lista (en un teléfono, en una página aparte). Donde hay espacio, **Unificada** y **Lado a lado** muestran las líneas antiguas y nuevas una debajo de otra o una junto a otra.
 
-No hay un paso de preparación (staging) aparte: cada archivo tiene una casilla que lo incluye en el próximo commit (al principio, todos), y la casilla de arriba los marca o desmarca todos (“3 de 4 en el commit”).
+Al principio se seleccionan todos los archivos modificados. Los dos grupos muestran qué archivos entrarán en el próximo commit y cuáles quedarán fuera. Marca o desmarca la casilla de un archivo, usa el botón sobre sus diferencias o cambia la selección de todo el grupo. Hasta que hagas el commit, la selección no modifica el índice de Git.
 
 - **Descartar esta parte**, en la parte superior de cada parte de los cambios de un archivo, devuelve solo esas líneas a como estaban en el último commit (después de una pregunta).
 - El menú ⋯ de un archivo:
   - **Abrir el archivo**, **Mostrar en Archivos**, **Mostrar en Finder**, **Mostrar en el Explorador de archivos** o **Mostrar en la carpeta** (en la app de escritorio).
   - **Descartar los cambios** (para un archivo nuevo, **Eliminar el archivo nuevo**; ambos preguntan antes y no se pueden deshacer).
   - **Ignorarlo** (un archivo nuevo) o **Dejar de rastrear e ignorar** (un archivo que git conserva: el próximo commit lo saca del repositorio, y sigue en esta computadora). Ambos lo añaden a `.gitignore`.
-- El icono de caja en la parte superior de la lista aparta todos los cambios en un stash (consulta [Apartar cambios con un stash](/guide/files-git#put-changes-aside-with-a-stash)).
+- El icono de caja junto al mensaje del commit aparta todos los cambios en un stash (consulta [Apartar cambios con un stash](/guide/files-git#put-changes-aside-with-a-stash)).
 
 Para hacer un commit, en la parte inferior de la lista:
 
@@ -813,7 +813,7 @@ Cuando todo está confirmado, Cambios dice **Nada que confirmar** y muestra el �
 
 ## Cuando un merge se detiene por conflictos
 
-Cuando ambos lados cambiaron las mismas líneas (una sincronización que trae commits, fusionar una rama, revertir un commit), git se detiene a medias, y el repositorio lo indica sobre sus pestañas: “Merging origin/main into main stopped: 1 file clashes”. Los archivos en conflicto aparecen ahí y están marcados con **C** en Cambios; haz clic en uno para verlo.
+Cuando ambos lados cambiaron las mismas líneas (una sincronización que trae commits, fusionar una rama, revertir un commit), git se detiene a medias, y el repositorio lo indica debajo de sus pestañas: “Merging origin/main into main stopped: 1 file clashes”. Los archivos en conflicto aparecen ahí y están marcados con **C** en Cambios; haz clic en uno para verlo.
 
 En cada uno de esos archivos, git ha puesto ambas versiones entre marcadores: `<<<<<<<` y la tuya, `=======`, y luego la otra hasta `>>>>>>>`. Abre el archivo, deja lo que deba quedarse y elimina los marcadores. Un archivo aparece como resuelto, con una marca de verificación, cuando ya no quedan marcadores. Después:
 
@@ -1112,7 +1112,7 @@ Mientras la página esté abierta, los gráficos se actualizan cada 2 segundos y
 - "¿Ya pasaron las comprobaciones del pull request de esta sesión?"
 - "Escribe una guía de lectura de lo que cambia esta rama."
 - "Resuelve los conflictos de fusión en ~/code/shop-api: conserva lo que quiso decir cada lado y luego dime qué elegiste."
-- "¿Qué cambió en ~/code/shop-api esta semana? Resume los commits con palabras sencillas."
+- "¿Cómo reviso cada cambio de ~/code/shop-api y dejo los archivos de prueba fuera del próximo commit?"
 - "La búsqueda se volvió lenta después de v2.3 en ~/code/shop-api: encuentra el commit que la hizo lenta."
 - "¿Qué servidores de desarrollo se están ejecutando ahora mismo en esta computadora?"
 - "Haz más grande el botón de la página de pago y muéstrame el antes y el después en un teléfono, con el tema oscuro."

@@ -13,6 +13,8 @@ Wie die App für dich aussieht und sich verhält und wie sie sich selbst aktuell
 
 ## Dunkel, Hell oder den Modus deines Geräts wählen
 
+In den **Einstellungen** kannst du nach dem Namen eines Bereichs oder einer Option suchen. Unter dem Suchfeld siehst du die aktuellen Werte für **Darstellung**, **Sprache**, **Bewegung** und **Textgröße** auf diesem Gerät. Wähle einen davon aus, um direkt zur Einstellung zu springen.
+
 Öffne [Einstellungen → App → Allgemein](/settings?s=general&find=Appearance). Die Gruppe **Darstellung** hat neben ihrem Titel einen Schalter:
 
 - **Dunkel**: immer ein dunkles Design.
@@ -23,7 +25,7 @@ Der Modus wird in diesem Browser gespeichert, daher können sich dein Handy und 
 
 ## Ein Design auswählen
 
-Unter dem Titel, im Kasten der Gruppe, erscheinen die Designs als kleine Bilder der App in ihren Farben, in zwei Reihen: **Dunkel** und **Hell**. Jedes Bild hat ein Menü (⋯, auf dem Computer sichtbar, wenn du mit dem Zeiger darüberfährst).
+Die Vorschauen **Dunkel** und **Hell** zeigen das gewählte Design für jeden Modus. Wähle eine Vorschau, um den Modus zu wechseln. Darunter markiert ein Häkchen das gewählte Design. Jedes Design hat ein eigenes Menü (⋯).
 
 ![Die Design-Bilder, mit geöffnetem Menü eines Designs: Kopie zum Bearbeiten erstellen und Zum Teilen kopieren](images/app-theme-menu.webp)
 
@@ -37,10 +39,10 @@ Vier Designs gehören zur App:
 Klicke auf ein Design, um es zu verwenden. Es wird zum Design für seinen Modus, und der Modus wechselt dorthin (außer der Modus ist **System**: Dann wird es angezeigt, sobald dein Gerät in diesem Modus ist).
 
 - Jeder Modus merkt sich seine eigene Wahl, du kannst also nachts Mitternacht und tagsüber Salbei haben.
-- Ist **System** aktiv, steht in den Reihen, welches Design „gerade angezeigt“ wird.
-- Auch wenn du den Namen eines Designs ins Suchfeld tippst, wird es gefunden, und beim Auswählen wechselst du dorthin.
+- Bei **System** steht an der aktiven Vorschau, dass dieses Design gerade angezeigt wird.
+- Drücke Strg+K (auf dem Mac ⌘K), gib den Namen eines Designs ein und wähle es aus, um es zu verwenden.
 
-Das Menü an jedem Bild (⋯) enthält:
+Öffne ⋯ neben einem Design, um diese Optionen zu sehen.
 
 - **Kopie zum Bearbeiten erstellen**: öffnet den Design-Editor mit einer Kopie des Designs.
 - **Zum Teilen kopieren**: kopiert das Design als Text, um es woanders zu importieren.
@@ -91,7 +93,7 @@ Das Design wird zu deinen eigenen hinzugefügt und sofort verwendet. Ist der Tex
 
 ## Die Sprache ändern
 
-[Einstellungen → App → Allgemein → Darstellung → Sprache](/settings?s=general&find=Language) ist ein Menü mit den Sprachen, in denen die App angezeigt wird.
+[Einstellungen → App → Allgemein → Einstellungen → Sprache](/settings?s=general&find=Language) ist ein Menü mit den Sprachen, in denen die App angezeigt wird.
 
 ![Das geöffnete Sprachmenü mit den acht Sprachen, in denen die App angezeigt wird](images/app-language.webp)
 
@@ -120,9 +122,9 @@ Agenten schreiben dir in der Sprache, die du wählst: Sie werden darum gebeten, 
 
 ## Festlegen, wie viel sich bewegt
 
-[Einstellungen → App → Allgemein → Darstellung → Bewegung](/settings?s=general&find=Motion) legt fest, wie viel sich in der App auf diesem Gerät bewegt.
+[Einstellungen → App → Allgemein → Einstellungen → Bewegung](/settings?s=general&find=Motion) legt fest, wie viel sich in der App auf diesem Gerät bewegt.
 
-![Die Zeilen Sprache, Bewegung und Textgröße der Gruppe Darstellung](images/app-motion.webp)
+![Die Zeilen Sprache, Bewegung und Textgröße der Gruppe Einstellungen](images/app-motion.webp)
 
 Einige Beispiele dafür, was sich bewegt:
 
@@ -166,7 +168,7 @@ Ein Bereich an der Seite (die Details einer Sitzung auf einem schmalen Bildschir
 
 ## Den Text größer machen
 
-Wenn der Text klein zu lesen ist, zum Beispiel auf dem Handy, macht ihn [Einstellungen → App → Allgemein → Darstellung → Textgröße](/settings?s=general&find=Text%20size) auf diesem Gerät größer:
+Wenn der Text klein zu lesen ist, zum Beispiel auf dem Handy, macht ihn [Einstellungen → App → Allgemein → Einstellungen → Textgröße](/settings?s=general&find=Text%20size) auf diesem Gerät größer:
 
 | Wahl | Größe |
 | --- | --- |
@@ -659,7 +661,7 @@ Wer kein Admin ist, findet eine kleinere App vor: die Projekte, Seiten, Dateien,
 - ihr Name, Benutzername und ihre Rolle sowie was sie tun dürfen (**Was du tun kannst**);
 - was sie in diesem Monat von ihrem Budget ausgegeben haben;
 - **Passwort ändern** (das eigene, mit Eingabe des aktuellen) und **Abmelden**;
-- **Darstellung** (Design und Sprache für ihren Browser).
+- **Darstellung** und **Einstellungen** (Design und Sprache für ihren Browser).
 
 Ein Admin-Konto sieht alles, was du auch siehst.
 
@@ -730,3 +732,4 @@ Der Rest wird von der App gespeichert und ist auf jedem Gerät gleich: von dir e
 - „Wie meldet sich jemand mit einem Konto an, und was können seine Agenten?“
 - „Lass die Zeilen sich bewegen, wenn ich eine Tabelle sortiere, aber Tool-Ergebnisse sofort öffnen.“ oder „Schalte die Animationen auf diesem Gerät aus.“
 - „Mach den Text auf diesem Gerät größer.“ oder „Stelle die Textgröße auf Größer.“
+- „Wie komme ich in den Einstellungen auf dem Handy direkt zur Textgröße?“

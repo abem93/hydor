@@ -17,11 +17,11 @@ import { go, openProject, useFilePeek } from '../../lib/nav';
 import { toastError, useApp, useToasts } from '../../lib/store';
 import { dropInto, goFolder, takesDrop } from '../files/actions';
 import { FolderView } from '../files/FolderView';
-import { keptFile, KeptThings, useKept } from '../pages/kept';
+import { keptFile, KeptThings, type Kept } from '../pages/kept';
 import { SpaceMark } from './parts';
 import { loadSpaces } from './state';
 
-export function SpaceFiles({ s, asked, onSaved }: { s: Space; asked?: string; onSaved: (next: Space) => void }) {
+export function SpaceFiles({ s, kept, asked, onSaved }: { s: Space; kept: Kept[] | null; asked?: string; onSaved: (next: Space) => void }) {
   const home = useApp((x) => x.boot?.home);
   const roots = [s.folder, ...(s.folders ?? [])];
   const under = (p: string, r: string) => p === r || p.startsWith(`${r}/`);
@@ -31,7 +31,6 @@ export function SpaceFiles({ s, asked, onSaved }: { s: Space; asked?: string; on
   const root = under(dir, s.folder) ? s.folder : (roots.filter((r) => under(dir, r)).sort((a, b) => b.length - a.length)[0] ?? s.folder);
   const [attach, setAttach] = useState(false);
   const attachRef = useRef<HTMLButtonElement>(null);
-  const kept = useKept(s.id);
   // Those with a file of their own show as that file, in the folder it is in. The rest come at the top of the project's
   // own folder, not in its subfolders or the other folders it works with.
   const extra = useMemo(() => {

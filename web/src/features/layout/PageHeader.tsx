@@ -5,6 +5,7 @@ import { MOD } from '../../lib/format';
 import { useUI } from '../../lib/store';
 import { cx, IconButton, useIsMobile } from '../../components/ui';
 import { useLocation } from 'wouter';
+import { WorkspaceSearch } from './WorkspaceBar';
 import { columnOf } from './column';
 
 /** Opens the navigation: the drawer on phones; on a computer the hidden column of the page (the sessions', the Library's, Settings'), and nothing on a page that has none. */
@@ -57,7 +58,7 @@ export function PageHeader({
 }) {
   return (
     <header className={cx('shrink-0 border-b border-line bg-bg pt-[var(--safe-top)]', className)}>
-      <div className="flex h-14 items-center gap-2 px-3 sm:px-6">
+      <div className="flex min-h-14 items-center gap-2 px-3 sm:px-5 md:min-h-[46px] md:py-1 md:pr-3">
         <NavButton />
         {back && <BackButton label={back.label} onClick={back.onClick} />}
         <div className="min-w-0 flex-1">
@@ -73,6 +74,7 @@ export function PageHeader({
           {sub && <div className="truncate text-[12.5px] text-fg-3">{sub}</div>}
         </div>
         {actions && <div className="flex shrink-0 items-center gap-1.5">{actions}</div>}
+        <WorkspaceSearch />
       </div>
       {children && <div className="-mb-px px-2 sm:px-4">{children}</div>}
     </header>

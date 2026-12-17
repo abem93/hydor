@@ -13,6 +13,8 @@ How the app looks and behaves for you, and how it keeps itself up to date. This 
 
 ## Pick dark, light or your device's mode
 
+In **Settings**, search for a section or option by name. Below the search field, **Appearance**, **Language**, **Motion** and **Text size** show the current values on this device. Select one to go straight to its controls.
+
 Open [Settings → App → General](/settings?s=general&find=Appearance). The **Appearance** group has a switch beside its title:
 
 - **Dark**: always a dark theme.
@@ -23,7 +25,7 @@ The mode is kept in this browser, so your phone and your computer can differ. Th
 
 ## Choose a theme
 
-Under the title, in the group's box, the themes show as small pictures of the app in their colours, in two rows: **Dark** and **Light**. Each picture has a menu (⋯, shown when you point at it on a computer).
+The **Dark** and **Light** previews show the theme you picked for each mode. Choose a preview to switch modes. Under each preview, a check marks the selected theme and each theme has its own menu (⋯).
 
 ![The theme pictures, with the menu of one open: Make a copy to edit and Copy to share](images/app-theme-menu.webp)
 
@@ -37,10 +39,10 @@ Four themes come with the app:
 Click a theme to use it. It becomes the theme for its mode, and the mode switches to it (unless the mode is **System**: then it shows whenever your device is in that mode).
 
 - Each mode keeps its own pick, so you can have Midnight at night and Sage by day.
-- With **System** on, the rows say which one is "showing now".
-- Typing a theme's name in the search box finds it too, and picking it switches to it.
+- With **System** on, the active preview says “showing now”.
+- To switch themes by name, press Ctrl+K (⌘K on a Mac), type the name and choose the theme.
 
-The menu on each picture (⋯) has:
+Open ⋯ beside a theme to see these options.
 
 - **Make a copy to edit**: opens the theme editor with a copy of it.
 - **Copy to share**: copies the theme as text, to import elsewhere.
@@ -91,7 +93,7 @@ The theme is added to your own and used at once. If the text isn't a theme, the 
 
 ## Change the language
 
-[Settings → App → General → Appearance → Language](/settings?s=general&find=Language) is a menu with the languages the app is shown in.
+[Settings → App → General → Preferences → Language](/settings?s=general&find=Language) is a menu with the languages the app is shown in.
 
 ![The Language menu open, with the eight languages the app is shown in](images/app-language.webp)
 
@@ -120,9 +122,9 @@ Agents write to you in the language you pick: they are asked to, unless you writ
 
 ## Choose how much moves
 
-[Settings → App → General → Appearance → Motion](/settings?s=general&find=Motion) decides how much of the app moves on this device.
+[Settings → App → General → Preferences → Motion](/settings?s=general&find=Motion) decides how much of the app moves on this device.
 
-![The Language, Motion and Text size rows of the Appearance group](images/app-motion.webp)
+![The Language, Motion and Text size rows of the Preferences group](images/app-motion.webp)
 
 Some examples of what moves:
 
@@ -166,7 +168,7 @@ A panel at the side (a session's details on a narrow screen, a background task's
 
 ## Make the text bigger
 
-If the text is small to read, for instance on a phone, [Settings → App → General → Appearance → Text size](/settings?s=general&find=Text%20size) makes it bigger on this device:
+If the text is small to read, for instance on a phone, [Settings → App → General → Preferences → Text size](/settings?s=general&find=Text%20size) makes it bigger on this device:
 
 | Choice | Size |
 | --- | --- |
@@ -659,7 +661,7 @@ Someone who isn't an admin finds a smaller app: the projects, pages, files, fold
 - their name, username and role, and what they may do (**What you can do**);
 - what they spent this month of their budget;
 - **Change password** (their own, with the current one) and **Sign out**;
-- **Appearance** (theme and language for their browser).
+- **Appearance** and **Preferences** (theme and language for their browser).
 
 An admin account sees everything you do.
 
@@ -730,3 +732,4 @@ The rest is kept by the app and is the same on every device: themes you made, **
 - "How does someone with an account sign in, and what can their agents do?"
 - "Keep the rows moving when I sort a table, but open tool results instantly." or "Turn off the animations on this device."
 - "Make the text bigger on this device." or "Set Text size to Larger."
+- "How do I get straight to Text size from the Settings list on my phone?"

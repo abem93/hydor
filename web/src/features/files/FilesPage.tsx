@@ -13,6 +13,7 @@ import { useApp, useUI } from '../../lib/store';
 import { FolderFinder } from '../../components/FolderPicker';
 import { cx, Throbber, IconButton, MenuBack, Popover, SheetsOnPhone, useIsMobile, useMediaQuery } from '../../components/ui';
 import { PageHeader } from '../layout/PageHeader';
+import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { rememberFilesPlace } from './place';
 import { dropInto, folderUrl, goFolder, takesDrop } from './actions';
 import { newTab, step, visit, type FolderTab } from './folderNavigation';
@@ -289,6 +290,7 @@ function FileTabs({ current, folders, home, before, after }: {
       <IconButton label="New folder tab" size="sm" onClick={() => folders.add()}><Plus size={16} /></IconButton>
       <span className="flex-1" />
       {after}
+      <WorkspaceSearch />
     </div>
   );
 }

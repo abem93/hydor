@@ -26,10 +26,10 @@ export function useNavWidth() {
 }
 
 /**
- * The column beside the rail on a computer, the same on every page that has a list beside it: the logo, then the
+ * The column beside the rail on a computer, the same on every page that has a list beside it: the title, then the
  * page's own `actions` and Hide sidebar (Ctrl+B) in a row, and the page's list under it (`children`, which scrolls
  * itself). Its width is dragged, or moved with the arrow keys, and shared. Shown while the sidebar is open; the pages
- * that use it show nothing here on a phone. `label`: its name for screen readers; `tip`: the tip the logo points at.
+ * that use it show nothing here on a phone. `label`: its name for screen readers; `tip`: the tip for the heading.
  */
 export function SideColumn({ label, actions, tour, tip, children }: { label: string; actions?: ReactNode; tour?: string; tip?: TipId; children: ReactNode }) {
   const sideOpen = useUI((s) => s.sideOpen);
@@ -69,7 +69,7 @@ export function SideColumn({ label, actions, tour, tip, children }: { label: str
   return (
     <div className={cx('relative shrink-0', moving && 'col-slide overflow-hidden')} style={{ width: wide ? width : 0 }}>
       <aside aria-label={label} data-column data-tour={tour} className="flex h-full flex-col border-r border-line bg-sidebar pt-[var(--safe-top)]" style={{ width }}>
-        <div data-tour={tour ? `${tour}-top` : undefined} className="flex h-14 shrink-0 items-center gap-1 pr-2 pl-4">
+        <div data-tour={tour ? `${tour}-top` : undefined} className="flex h-[46px] shrink-0 items-center gap-1 pr-2 pl-4">
           <span data-tip={tip} className="flex min-w-0 flex-1 items-center text-fg">
             {user && user.role !== 'admin' ? <Wordmark height={16} tide /> : <span className="truncate text-[15px] font-semibold tracking-tight">{label}</span>}
           </span>

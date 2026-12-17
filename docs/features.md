@@ -141,9 +141,9 @@ The rail, the sidebar's groups, folders for sessions, and picking several rows a
 
 ![The filter menu: chips for Agent, Runs on and Project, each with how many sessions it would show, and the switch Group by folder or project](guide/images/start-filter.webp)
 
-- **The rail and the sidebar.** A rail of tool icons sits at the left edge of every page on a computer (a tooltip names each one, with its shortcut, under the pointer or the keyboard). On the start page and in a session, the sidebar with your sessions sits beside it (its header: the logo, a filter and group button, and Hide).
+- **The rail and the sidebar.** A rail of tool icons sits at the left edge of every page on a computer (a tooltip names each one, with its shortcut, under the pointer or the keyboard). On the start page and in a session, the sidebar with your sessions sits beside it (its header shows Sessions, a filter and group button, and Hide).
   - A session started as an agent other than the usual one names it at the start of its row's second line (its icon and name). The usual one is its project's own agent for a session in a project that has one, General otherwise. Sessions started outside Hydor and deleted agents are not named either, and under Projects such a row keeps a second line for it.
-  - Apps, Agents, Help and Settings have a column of the same kind (the logo, their own list, Hide), the Browser its own tab column, and the other pages (Projects, Inbox, Usage, System…) use the whole width.
+  - Apps, Agents, Help and Settings have the same kind of column. The Browser keeps tabs in its own column. Projects and Inbox show their own navigation on wide screens.
   - `Ctrl+B` (or Sessions on the rail) hides and shows the column of the page you are on.
   - The column's width, 180 to 560 pixels, is the same in all of them, set by dragging its edge or with the arrow keys on it, and kept.
   - A column's list shows its scroll bar whenever it holds more than fits (macOS would hide it until you scroll), and its foot fades while more is below.
@@ -350,12 +350,12 @@ Agents (on the rail; assistants before 0.37.0) are ready-made or your own helper
 - **Start as a built-in or your own agent**: a Researcher, Writer, Tutor, Planner, Analyst, Coder or App builder, or one of your own.
   - The App builder makes apps. The others answer in the answer UIs that suit their work: the Tutor with practice problems and flashcards, the Planner with itineraries and calendars, the Analyst with key figures and charts.
   - Switch to another agent in the session's message box when the work changes.
-- **The Agents page** shows each of yours as a card with how it is doing (working, needs you, budget spent), its projects, tier, next run and what it spent this month.
-  - On a computer it has a column beside the rail, as Apps': the logo, **New**, then the places to look.
+- **The Agents page** puts each agent's program, project, schedule and status on one row. Choose an agent to see its sessions, budget and settings.
+  - Use the filters to narrow the list by program, project or schedule. The find box searches within the selection.
     - **New**'s menu has New agent, Install an agent from a file, Import Claude Code agent files, and Hide.
-    - The places: All agents, Your agents, Needs you and On a schedule when some of yours are, Everywhere and each project that has agents of its own, Built in, and Schedules.
+    - **Schedules** opens the agenda for all agents.
   - All agents lists the built-in ones too, under yours.
-  - A row with the place's name has a find box (by name and line). An agent's own page keeps the column beside it; a phone keeps its header, tabs and chips.
+  - A phone stacks the same details under the agent's name.
   - An agent's page lists its recent sessions, with a link that shows all of them in the sidebar (filtered to that agent).
 - **New agent** opens a window in two steps.
   1. You say what it should do, or pick an idea (Paper digest, Weekly report, Change reviewer, Translator). The helper model drafts its instructions, tools (switches for reading, editing, commands, the web, a browser, the computer and other tools), tier and a schedule, or you set it up yourself.
@@ -583,7 +583,7 @@ The **Browser** tool on the rail, in the desktop app only: the web app and a pho
 
 #### Layout: a bar and three columns
 
-- **The bar** across the top holds back, forward, reload, home, the address box, **Save**, **Ask**, the buttons of the extensions you pinned, **Extensions**, **Add to Hydor** on a Web Store page, and a ⋯ menu.
+- **The address bar** lets you choose **Go**, **Search**, **Ask** or **Delegate**. The toolbar also holds back, forward, reload, home, **Save**, **Ask**, the buttons of the extensions you pinned, **Extensions**, **Add to Hydor** on a Web Store page, and a ⋯ menu.
   - **Extensions** (the puzzle piece) lists every extension that is on, to use, pin or unpin.
   - A purple **Private** chip shows in a private tab.
   - The translate and reader view buttons sit at the end of the address box when a page can use them.
@@ -1238,10 +1238,10 @@ Open [Game](guide/04-projects.md#game) in an individual project. Hydor looks for
   - Its sessions work in its own folder (a new one, or one you have) and any other folders of yours it works with.
   - They are told what its folder holds, remember what its earlier sessions learned and search its documents.
   - They get its guidelines and its own skills and start as its assistant.
-- **The Projects page** (Projects on the rail and in the phone's drawer; `/projects`) lists every project as a card, on the page's whole width. A card shows:
-  - A band in its colour with its mark and, for projects Hydor found, a Group, From Claude Code or From Codex chip.
+- **The Projects page** (on the rail and in the phone's drawer, `/projects`) has a project switcher on wide screens. Open a project's **Sessions** to see its conversations. The overview cards show the following.
+  - Its origin, such as a group or a project found through Claude Code or Codex.
   - Its name, what it is about (a group: Brings together …) and its folder.
-  - What it holds (sessions, documents, skills, kept files, Shared with N people).
+  - Counts that open its sessions, kept files and documents.
   - N working while its sessions work, and a dot when one finished since you last looked; when it was last at work.
   - Small bars for its last four weeks of messages, and what those weeks' tokens would cost at API prices (from a cent, its tokens on hover).
 - **Page controls**:
@@ -1960,8 +1960,8 @@ Small tools for one job that find things out and show them clearly: ready-made, 
 
 - **Apps** are small tools for one job that find things out and show them clearly, each with a form and a view of its answer:
   - Ready-made or your own (described to the App builder, built from scratch, or installed from a file, all under one New app menu).
-- **The Apps page.** On a computer the Apps page has a column of places beside the rail
-  - The same kind as the sessions' (the logo, New app and Hide sidebar, then All apps, Pinned, Recently used and Your own apps, a Kinds label over a row for each kind of app with its count, and, after a divider, Connected apps).
+- **The Apps page** groups your apps and ready-made apps in a searchable library.
+  - Choose **Favorites**, **Recent**, **Your own apps**, **Web apps**, a category or **Connected apps**. On a phone, use the filters above the apps.
   - The place is in the address (/apps, /apps?place=pinned, /apps?kind=Research), and the open one fills the page under a row with its name and the find box.
   - All apps has the apps you pin at its very top:
     - Big tiles in your order, dragged or moved from a tile's menu, up to 12, the same on every device.
@@ -3218,7 +3218,7 @@ A table, a chart, key figures, a ranking, a histogram with box plots or values o
   - A desktop app shows the system's own notifications, with its window in front, behind or closed, none for the session you are looking at, and a click opens the session.
   - Agents and apps' steps can also send you one themselves (notify_user) for what cannot wait.
   - A plain yes-or-no approval has Approve and Deny right on the notification (where the browser shows buttons; a desktop app's have none: click to open the session).
-- **The Inbox** lists everything waiting on you across sessions, scheduled tasks and machines, with approvals, questions and forms answered right there (and the notes of your browser's watches, with Dismiss).
+- **The Inbox** collects requests across sessions, scheduled tasks and machines. Filter by project or kind, then open one to answer a question, fill in a form or approve a request beside the list. On a phone, go back to the list after reading. **History** shows recorded Outbox calls you sent or dropped.
 
 ![The Outbox at the top of the Inbox: an email an agent wrote, held for your OK, with Send and Drop](guide/images/connections-outbox.webp)
 
@@ -3339,10 +3339,11 @@ The places beside the conversation: files, Git, preview, terminals, scheduled ta
 
 ### Git
 
-![The list of repositories, each with its branch and marks for changes and commits to push, and the open repository's name, branch and tabs](guide/images/files-git-repos.webp)
+![The Git sidebar with the repository, branch, sync status and files in the commit](guide/images/files-git-repos.webp)
 
 - **Your repositories** (those sessions worked in, and any you add: a folder on this computer, which can start a repository, or a clone from a link) with what changed and one Sync button.
   - Sync brings in and sends up commits, asking in plain words how to put them together when both sides moved on (your commits on top, or a merge).
+- **The Git sidebar** groups changes by what goes into the commit. Open the repository picker to find a repository by name or folder. On a phone, tap the repository and branch to open the sidebar.
 - **Commit from the app.**
   - Pick the files, see each diff unified or side by side, put back one part of a file.
   - Have the message drafted from the changes.
@@ -3452,6 +3453,7 @@ flowchart TD
   - **Monitor** shows live CPU, memory, GPU, disk and network charts. Jump to a session’s resource use or search the busiest processes by name, command, user or process ID.
 - **Each session's share of the computer**: its programs (the agent's, the commands it runs, the servers it starts) with their CPU and memory, in its Info and in Monitor.
   - On Linux, Settings → General → Limit each session puts each session in a systemd scope of its own with at most that much memory and so many processors, so a program that runs away is stopped alone, never the app or another session.
+- **Search settings** finds both sections and individual options. Choose a result to jump to the control. The directory keeps appearance, language, motion and text size at the top.
 - **Settings**: sign the agents in and out from the browser, and manage MCP servers, skills, plugins, Agent Guidelines and the CLAUDE.md / AGENTS.md instruction files.
 - **MCP servers** (Settings → MCP servers): add a command, HTTP or SSE server to Claude Code, Codex (through their own commands) or Custom (kept by Hydor, so no other program is needed), edit and remove Custom's, and **Check connections**.
   - An HTTP server that answers with OAuth details shows **Needs sign-in** for Custom. **Sign in** runs the same browser flow as connected apps (discovery, dynamic client registration or a client ID of yours), keeps the tokens sealed in the vault, adds them to requests itself, renews them, and asks to sign in again only when renewing fails.
@@ -3602,7 +3604,7 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ![The rail at the left edge, with the tooltip of the Jobs tile and the numbers on Jobs and Inbox](guide/images/start-rail.webp)
 
-- **The top bar** appears above the rail for administrators on a computer. Click the Hydor logo to start a session or the magnifying glass at the top right to search.
+- **Start a session** from the Hydor logo above the Sessions icon on a computer with an administrator account. The magnifying glass shares the toolbar with the page's controls.
 - **The rail's icons** (a tooltip names each, with its shortcut):
   - Sessions (shows or hides the sidebar, or goes back to the session you had open);
   - **Files**, directly below Sessions, reopens the folder or file you last used. On a phone **Files** and **Search** are in the drawer.
@@ -3614,11 +3616,11 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
   - A tool a newer version brings, such as Jobs, takes its usual place among its own group in an order you set: right before the next tool of its group that follows it in the usual order (else right after the one before it, as Git after Apps), not the end.
   - A phone has no rail, and its drawer holds them in one grid (hold one a moment to pick it up; the drawer's header has the Inbox).
   - On a computer, right-click an icon for Back to the usual order.
-- **Columns beside the rail.** The sessions' sidebar shows on the start page and in a session only; Apps, Agents, Help and Settings have a column of the same kind (logo, their list, Hide), and the Browser draws one of its own. The rail shows the offline mark when no column does. Sessions are found with the search box, not a field in the sidebar.
+- **Columns beside the rail.** The sessions' sidebar shows on the start page and in a session only; Apps, Agents, Help and Settings have a column of the same kind (page name, list, Hide), and the Browser draws one of its own. The rail shows the offline mark when no column does. Sessions are found with the search box, not a field in the sidebar.
 
 ### Search
 
-- **One search for everything.** Use **Search Hydor** in the top bar or press `Ctrl+K` (⌘K on a Mac). Accounts without the top bar have **Search** on the rail. On a phone, tap **Search** in the drawer. As you type, it finds:
+- **One search for everything.** Use **Search Hydor** at the top right of the page or press `Ctrl+K` (⌘K on a Mac). Non-admin accounts have **Search** on the rail. On a phone, tap **Search** in the drawer. As you type, it finds:
   - pages, every setting, sessions (by title, folder, first message and the agent they started as, archived ones too, marked Archived) and what was said in them;
   - memory notes, projects, apps, scheduled tasks, assistants, skills, plugins, kept pages, pictures and videos, connections, themes and files.
   - `Ctrl+F` finds within a conversation.
@@ -3652,12 +3654,9 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ![The Help group of Settings → General: Welcome tour with Take the tour, Tips and Starter ideas](guide/images/app-help.webp)
 
-- **Help** (on the rail) is a guide to every part of the app, its topics grouped on one page as cards.
-  - **Layout.** In a wide window it sits in a column of the same kind as the sessions' instead, with Hide sidebar beside the logo.
-  - **The first page** keeps its box, a few questions and "What Hydor can do": a card each for bringing in from ChatGPT or Claude, apps, making your own, answer cards, word suggestions, documents, deep research, work that runs by itself, goals, experiments, the phone and, in the desktop apps, the browser.
-  - **Each card** has a request to try or a place to open and a link to the guide.
-  - Each topic has a picture of that part of the app and its sections to open one at a time.
-  - **Asking.** One box finds sections as you type, or asks an agent on Enter: the answer, from the guide with links that open the place they name, shows in a panel beside it, and the agent can set things up for you there too.
+- **Help** opens with keyboard shortcuts linked to the matching guide sections, related guides and suggested questions.
+  - Choose a topic in the column or use **Topics** in a narrow window. **Search the guide** shows matches in the reading area.
+  - **Ask an agent** lets you ask about Hydor while you read. Follow the answer's links to the guide or the controls it describes.
   - Its sections show in the search box as well. The same guide is in [docs/guide](guide/).
 
 ### Updating and several machines

@@ -34,7 +34,7 @@ A project can also bring other projects together. That is a **group**: see [Brin
 
 ## Open a project's details
 
-Where a project's details show depends on where you are. In the **Projects** section (the Projects page, or a project's page) they are the project's own page, in the list's place. From anywhere else (a session, Settings…) they open in a window over the page you are on, which stays behind it, dimmed. There are several ways in:
+Where a project's details show depends on where you are. In the **Projects** section (the Projects page, or a project's page) they are the project's own page. From anywhere else (a session, Settings…) they open in a window over the page you are on, which stays behind it, dimmed. There are several ways in:
 
 - **From the Projects page**: click a project's card (see [Find all your projects](#find-all-your-projects)). The project's page opens.
 - **From the sidebar**: in the session list, click the project's name in its heading. Its ⋯ menu has **Project details** too, as its first item.
@@ -61,7 +61,7 @@ A folder you open on the **Files** tab is in the address too, and Back steps out
 
 ## Find all your projects
 
-**Projects** on the rail (on a phone, in the grid of tools in the sidebar drawer) opens the Projects page, or go to [/projects](/projects). It lists every project as a card, on the whole width of the page, with no column beside the rail. The title shows how many there are.
+Open **Projects** on the rail or go to [/projects](/projects). On a phone, use the tools in the sidebar drawer. On a wide screen the list stays beside the project you open. Select its name for **Overview**, or pick **All projects** to see the cards and **Recent sessions**. The number beside each name counts sessions.
 
 ![The Projects page: a card for each project, with its sessions, files, recent work and what its last weeks cost](images/projects-list.webp)
 
@@ -71,13 +71,13 @@ A folder you open on the **Files** tab is in the address too, and Back steps out
 
 Each card shows:
 
-- a band in the project's colour with its mark, and chips: **Group** for a group, and **From Claude Code** or **From Codex** for a project Hydor found (see [Projects found in Claude Code and Codex](#projects-found-in-claude-code-and-codex));
+- **Group** for a group, and **From Claude Code** or **From Codex** for a project Hydor found (see [Projects found in Claude Code and Codex](#projects-found-in-claude-code-and-codex));
 - its name, what it is about (a group says "Brings together" and the names of its projects), and its folder;
-- what it holds: its sessions, documents, skills and kept files, and "Shared with 2 people" once you share it;
+- **Sessions**, **Kept files** and **Documents** with their counts. Select a count to open the session list, **Files**, or **Memory** filtered to documents. The card also shows the project's own skills and how many people you share it with.
 - "2 working" while its sessions are at work, and a dot when a session finished since you last looked;
 - when it was last at work, small bars for the messages of its last four weeks, and what those weeks' tokens would cost at API prices, such as "$12.40" (point at it for how many tokens that is; see [How costs are estimated](/guide/usage#how-costs-are-estimated)).
 
-Point at a card (on a touch screen they are always there) and **New session** starts a session in the project, and **More** (⋯) has the project's menu:
+The pen starts a new session in the project. **More** (⋯) opens the project's menu.
 
 - **Open its folder in Files**, and in the desktop app **Show in Finder**, **Show in File Explorer** or **Show in folder**.
 - **Only its sessions in the sidebar**.
@@ -209,7 +209,7 @@ A message says where it went, with **Undo**. To move many sessions at once, pick
 
 ## A project's details
 
-Open them as described in [Open a project's details](#open-a-projects-details). Their tabs are **Overview**, **Files**, **Game** (individual projects), **Memory**, **Research** (only in a project that has research in it: see below), **Skills**, **Agents**, **Rules** and **Settings**.
+Open them as described in [Open a project's details](#open-a-projects-details). Their tabs are **Overview**, **Files**, **Game** (individual projects), **Memory**, **Research** (only in a project that has research in it: see below), **Skills**, **Agents**, **Rules** and **Settings**. On the project's own page, **Sessions** lists its conversations, most recent first. The **Files** count includes kept items and files at the top of the project folder, counting each once.
 
 **Memory** and **Skills** have a count, except on a phone, where the tabs leave their counts out. On a phone (or in a narrow window), the tabs that do not fit are under **More** at the end of the row: tap it for a menu of them. While one of them is open, its name shows there in place of **More**. Each tab shows at once.
 
@@ -1092,7 +1092,7 @@ The knowledge tools never bring up another project's documents, not even when an
 - "Which of my projects came from Claude Code or Codex?"
 - "Move my session about the tax forms into the Taxes 2026 project."
 - "Take these three sessions out of their project."
-- "Open the Projects page and sort my projects by most sessions."
+- "Open Projects and show me the most recent sessions in my Thesis project."
 - "Which of my projects has had no session for a month?"
 - "Share my Thesis project with anyone who has the link, view only, for a week."
 - "Give Maria's account edit access to my Thesis project."

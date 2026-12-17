@@ -1,14 +1,14 @@
 // Settings → General: theme, language, how sessions behave, starting and updating the app, Lean (the proof checker),
 // the tour and tips, and what version this is.
 import { useEffect, useState, type ReactNode } from 'react';
-import { CircleHelp } from 'lucide-react';
+import { CircleHelp, Keyboard, Link2 } from 'lucide-react';
 import { isLang, LANGS } from '@shared/i18n';
 import { MAX_TITLE_RULES } from '@shared/spaces';
 import type { KeepAwakeMode, KeepAwakeState, RetentionSettings, StartupState, UpdateState } from '@shared/types';
 import { api, post, put } from '../../lib/api';
 import { deviceNews } from '../../lib/notify';
 import { ago, MOD } from '../../lib/format';
-import { go } from '../../lib/nav';
+import { go, goApp } from '../../lib/nav';
 import { toast, toastError, useApp, useUI, type Motion, type TextSize } from '../../lib/store';
 import { Button, cx, inputCls, Throbber, Segmented, Switch } from '../../components/ui';
 import { currentLang, setLang } from '../../i18n';
@@ -37,11 +37,17 @@ export function GeneralSettings() {
   const [follow, setFollow] = useState<FollowUp>(followUpPref);
   return (
     <Stack>
-      <Group title="Appearance" actions={<ThemeMode />}>
+      <Group title="Appearance" actions={<ThemeMode />} bare>
         <ThemePicker />
+      </Group>
+      <Group title="Preferences">
         <Row label="Language" hint="Shown in the app; agents write to you in it too" control={<LanguageSelect />} />
         <MotionSetting />
         <TextSizeSetting />
+      </Group>
+      <Group title="Quick links">
+        <Row icon={<Keyboard size={17} />} label="Keyboard shortcuts" onClick={() => goApp('/guide/start#keyboard-shortcuts')} />
+        <Row icon={<Link2 size={17} />} label="Connected apps" onClick={() => go('/apps/connected')} />
       </Group>
       <Group title="Sessions">
         <Row
@@ -49,6 +55,7 @@ export function GeneralSettings() {
           hint={follow === 'steer' ? `Enter joins the running turn; ${MOD}Enter waits for it to end` : `Enter waits for the turn to end; ${MOD}Enter joins it`}
           control={
             <Segmented<FollowUp>
+              label="Sending while an agent works"
               size="sm"
               value={follow}
               onChange={(x) => {
@@ -128,6 +135,7 @@ function MotionSetting() {
         // "Full" here is how much moves (its own entry in the dictionaries: "motion::Full").
         <span data-i18n="motion">
           <Segmented<Motion>
+            label="Motion"
             size="sm"
             value={motion}
             onChange={(m) => useUI.getState().set({ motion: m })}
@@ -154,6 +162,7 @@ function TextSizeSetting() {
         // The sizes are their own entries in the dictionaries ("textsize::Default": not the default of a setting).
         <span data-i18n="textsize">
           <Segmented<TextSize>
+            label="Text size"
             size="sm"
             value={textSize}
             onChange={(t) => useUI.getState().set({ textSize: t })}

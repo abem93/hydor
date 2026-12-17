@@ -36,7 +36,7 @@ Abra a página Apps pelo bloco **Apps** na barra de ícones, ou acesse [/apps](/
 
 ## Conheça a página Apps
 
-No computador, a página tem uma coluna ao lado da barra de ícones, como as Configurações. No topo ficam o logotipo do Hydor, **Novo app** e **Ocultar barra lateral** (Ctrl+B; **Mostrar barra lateral** a traz de volta). Abaixo ficam os lugares da página, cada um com o número de apps que contém e o lugar aberto marcado.
+No computador, a coluna **Biblioteca** ao lado da barra de ícones mostra a seção aberta e o número de apps. No topo, **Novo app** abre o menu de criação. Use **Ocultar barra lateral** e **Mostrar barra lateral** (Ctrl+B) para ocultar ou exibir a coluna.
 
 ![A página Apps: a coluna de lugares à esquerda, a caixa de busca e seus próprios apps à direita](images/apps-places.webp)
 
@@ -50,10 +50,8 @@ No computador, a página tem uma coluna ao lado da barra de ícones, como as Con
 Os lugares da coluna:
 
 - **Todos os apps**: a página inteira, como descrito abaixo.
-- **Fixados**, **Usados recentemente** e **Seus próprios apps**: cada um mostra apenas essa parte.
-  - **Fixados** e **Usados recentemente** aparecem quando passam a ter algo.
-  - **Seus próprios apps** sempre aparece, com **Criar um app**.
-- **Tipos**: um rótulo sobre uma linha para cada tipo de app com sua contagem (**Pesquisa**, **Planejando**, **Compras**, **Trabalho**, **Escrita**, **Aprendizado**, **Construir**, **Clima**, **Esportes**, **Comida**, **Diversão**, **Laboratório** e assim por diante, quando há dois ou mais). Um tipo mostra os apps desse tipo, os seus e os prontos.
+- **Favoritos** mostra os apps fixados, **Recentes** os que você executou há pouco e **Seus próprios apps** os que você criou ou adicionou. As três seções aparecem mesmo vazias.
+- Em **Categorias**, você vê quantos apps há em cada categoria. Escolha **Pesquisa**, **Compras** ou outra categoria para ver seus apps junto com os apps prontos.
 - **Apps web**: os apps web que você criou ou adicionou ([Um app web em palavras simples](#a-web-app-in-plain-words)).
 - **Apps conectados**, depois de uma linha: os serviços que todo agente pode usar, conectados uma só vez, com as chaves que eles usam ([Abrir Apps conectados](/guide/connections#open-connected-apps)). A linha dele os conta.
 
@@ -64,42 +62,35 @@ O lugar fica no endereço, então um link o abre:
 - `/apps?place=web`
 - `/apps/connected`
 
-No topo da página, uma linha mostra o nome do lugar à esquerda (**Todos os apps**, **Fixados**, **Pesquisa**, **Apps conectados**) e a caixa de busca à direita. Ao lado fica o que esse lugar oferece: a ordenação de **Seus próprios apps**, ou **Últimas execuções** de **Usados recentemente**. Ao escolher outro lugar, a caixa de busca é esvaziada.
-
-Em uma janela estreita e no celular não há coluna. A página tem o título **Apps**, com duas abas, **Apps de agentes** e **Apps conectados**, cada uma contando o que tem. **Novo app** fica no topo de **Apps de agentes**, e os tipos são chips abaixo da linha com o título.
+No celular ou em uma janela estreita, use o menu abaixo de **Apps** para acessar as mesmas seções, incluindo **Apps web** e **Apps conectados**. **Novo app** continua no topo.
 
 **Todos os apps**, de cima para baixo (os outros lugares mostram apenas a sua parte, sob a mesma linha):
 
-- **Encontre um app: clima, receitas, uma viagem…**: uma caixa que encontra qualquer app enquanto você digita, pelo nome, pelo tipo ou pelo que ele faz.
+- **Buscar apps** procura por nome, categoria ou descrição na seção atual. A busca é limpa quando você muda de seção. Em **Todos os apps**, você pesquisa em toda a biblioteca.
   - Cada palavra digitada precisa corresponder a algo, e um plural encontra o singular: “receitas” encontra um app de receita.
   - Ela procura entre os seus, os prontos, os que você desinstalou e os blocos de construção, com a melhor correspondência primeiro.
   - Enter abre o primeiro; Esc limpa a caixa.
-  - Ela fica à direita da linha com o título da página (**Todos os apps**, ou o lugar escolhido), e permanece no topo enquanto a página rola.
-  - No lugar de um tipo, ela procura entre os apps desse tipo; nos outros, entre todos.
-  - Sem a coluna, abaixo dela, um chip para cada tipo de app mostra quantos ele tem (**Todos** primeiro, depois os tipos dos apps prontos), para mostrar um só tipo.
-- **Fixados**: os apps que você mais usa, como blocos grandes na ordem que você definiu, cada um a um toque de abrir.
+- **Favoritos** aparece primeiro. Selecione **Usar** para abrir o formulário ou a página de um app. Toque no alfinete no canto superior direito do cartão para adicionar o app aos favoritos ou removê-lo.
   - **Fixar no topo**, no **Mais** (⋯) do cartão de um app ou no menu **Mais** da página dele, o coloca aqui, e **Desafixar** ali o tira.
   - Arraste um bloco para movê-lo (no celular, pressione e segure primeiro), ou use o **Mais** (⋯) do bloco: **Desafixar**, **Mover para a esquerda** e **Mover para a direita**.
   - Até 12 apps; o app os guarda, então todos os dispositivos mostram os mesmos.
-- **Usados recentemente**: os apps que você executou há pouco, cada um uma vez, o mais recente primeiro (até 8).
+- **Recentes**: os apps que você executou há pouco, cada um uma vez, o mais recente primeiro (até 8).
   - Conta as execuções feitas pelo formulário, pela página ou tela do próprio app, ou executadas para você por um agente em um chat.
   - Cada cartão diz o que foi pedido por último, em que pé está essa execução e quando.
   - Seus botões: **Abrir o resultado** (um app com visualização própria abre na página dele), **Responder** enquanto espera por você, **Acompanhar** enquanto trabalha, ou **Abrir a execução** quando falhou ou foi interrompida; e **Executar de novo**, que abre o formulário preenchido com as mesmas respostas.
   - **Últimas execuções**, ao lado do título, desdobra suas últimas execuções (até seis) como uma lista. Antes de você usar um app, elas são a parte, sob esse nome.
   - As execuções a partir de linhas de um CSV e de páginas públicas ficam fora dessa lista, sob o app delas. O mesmo vale para as de um app que abre em página própria (Explore), que mostra as últimas execuções ali.
-  - Até você fixar um, uma linha diz para fixar os que você mais usa pelo menu ⋯ deles.
-- **Começar com**: antes de você executar qualquer app, quatro apps prontos que a maioria das pessoas usa (**Previsão do tempo**, **Planejador de viagens**, **Cozinhe com o que você tem** e **Comparar produtos**), cada um a um clique do formulário, com uma linha sobre o que são apps e **Saiba mais** ([O que é um app](#what-an-app-is)).
+- Antes da primeira execução, **Começar com** oferece até quatro apps instalados, como **Previsão do tempo** e **Planejador de viagens**. Os apps fixados ficam em **Favoritos**. **Saiba mais** abre [O que é um app](#what-an-app-is).
 - **Seus próprios apps**: os que você criou ou instalou a partir de um arquivo, com a contagem, e o bloco **Criar um app**, que abre [O que você quer criar?](#choose-what-to-make). A partir de quatro apps seus, o botão ao lado do título os ordena por **Mais usados**, **De A a Z** ou **Mais recentes**; este dispositivo lembra sua escolha.
 - **Apps prontos**: os que vêm com o Hydor, instalados, sob os tipos deles (**Pesquisa**, **Planejando**, **Compras**, **Clima**, **Esportes**, **Comida**, **Diversão** e os demais): execute um ou faça dele o seu para alterá-lo.
 
 Todo cartão, inclusive os seus, tem o mesmo tamanho. Ele mostra:
 
 - o ícone, o nome e o que o app faz;
-- o que ele pede (as perguntas do formulário, ou **Pronto para executar**);
 - pequenas marcas (aponte para uma para ver o texto): a resposta abre em uma visualização própria, com mapas, gráficos e tabelas; funciona em chats, então você pode pedir o que ele faz em qualquer sessão e o agente o executa ali; precisa de uma chave que o app ainda não tem; **Público** quando a página pública está aberta;
 - **Não instalado** ou **Bloco de construção**, quando for o caso, e quando foi executado pela última vez.
 
-O **Mais** dele (⋯, no canto superior direito; no computador aparece quando você aponta para o cartão) tem **Abrir**, **Fixar no topo** (ou **Desafixar**) e **Baixar como arquivo**. Quando nada corresponde ao que você digitou, a página diz “Nenhum app faz isso ainda”, com **Descreva para um agente**, que inicia o Criador de apps com suas palavras.
+Em **Mais** (⋯), no canto inferior direito, você encontra as perguntas do formulário e as opções **Abrir**, **Fixar no topo** ou **Desafixar** e **Baixar como arquivo**. Se não encontrar nada em **Todos os apps**, **Descreva para um agente** inicia o Criador de apps com suas palavras.
 
 Abaixo deles:
 
@@ -1622,6 +1613,7 @@ O arquivo de um app pronto diz de qual app se trata: onde você desinstalou esse
 
 Os agentes do Hydor podem criar e executar apps para você pela API dele, com o seu OK em um cartão. Por exemplo:
 
+- "Adicione o Planejador de viagens aos meus favoritos e mantenha os outros apps fixados na mesma ordem."
 - "Use o Podcast Studio para criar um roteiro com a minha pasta podcast/ e me mostre quais arquivos foram ignorados."
 - "Faça um app chamado Relatório semanal que pergunte um projeto e um período, e responda com um resumo e uma tabela do que mudou."
 - "Faça um app que me diga os melhores dias de praia desta semana perto de uma cidade que eu indicar." (o Criador de apps mostra primeiro um esboço e cria o app quando você mandar)

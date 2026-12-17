@@ -36,7 +36,7 @@ Jedes Mal, wenn du eine App ausführst, startet Hydor eine Sitzung mit der ausge
 
 ## Dich auf der Seite „Apps“ zurechtfinden
 
-Auf einem Computer hat die Seite neben der Leiste eine Spalte, so wie die Einstellungen. Oben stehen das Hydor-Logo, **Neue App** und **Seitenleiste ausblenden** (Ctrl+B; **Seitenleiste einblenden** bringt sie zurück). Darunter stehen die Orte der Seite, jeweils mit der Anzahl der Apps, die er enthält, und der geöffnete ist markiert.
+Am Computer siehst du in der **Bibliothek** neben der Leiste den aktuellen Bereich und die Anzahl der Apps. Oben öffnet **Neue App** das Menü. Mit **Seitenleiste ausblenden** und **Seitenleiste einblenden** (Ctrl+B) kannst du die Spalte aus- und einblenden.
 
 ![Die Seite „Apps“: links die Spalte mit den Orten, rechts das Suchfeld und deine eigenen Apps](images/apps-places.webp)
 
@@ -50,10 +50,8 @@ Auf einem Computer hat die Seite neben der Leiste eine Spalte, so wie die Einste
 Die Orte in der Spalte:
 
 - **Alle Apps**: die ganze Seite, wie unten beschrieben.
-- **Angepinnt**, **Kürzlich verwendet** und **Deine eigenen Apps**: Jeder zeigt nur diesen Teil.
-  - **Angepinnt** und **Kürzlich verwendet** sind da, sobald sie etwas enthalten.
-  - **Deine eigenen Apps** ist immer da, mit **App erstellen**.
-- **Arten**: eine Beschriftung über einer Zeile für jede Art von App mit ihrer Anzahl (**Forschung**, **Planung**, **Einkaufen**, **Arbeit**, **Schreiben**, **Lernen**, **Build**, **Wetter**, **Sport**, **Essen**, **Spaß**, **Labor** und so weiter, sobald es zwei oder mehr gibt). Eine Art zeigt die Apps dieser Art, deine eigenen und die fertigen.
+- **Favoriten** zeigt deine angehefteten Apps, **Zuletzt verwendet** die zuletzt ausgeführten und **Deine eigenen Apps** die von dir erstellten oder hinzugefügten. Alle drei Bereiche bleiben auch dann sichtbar, wenn sie leer sind.
+- Unter **Kategorien** siehst du die Anzahl der Apps pro Kategorie. Wähle etwa **Forschung** oder **Planung**, um deine eigenen und die fertigen Apps dieser Kategorie zu sehen.
 - **Web-Apps**: die Web-Apps, die du erstellt oder hinzugefügt hast ([Eine Web-App in einfachen Worten](#a-web-app-in-plain-words)).
 - **Verbundene Apps**, nach einer Trennlinie: die Dienste, die jeder Agent verwenden kann, einmal verbunden, mit den Keys, die sie nutzen ([Verbundene Apps öffnen](/guide/connections#open-connected-apps)). Ihre Zeile zählt sie.
 
@@ -64,42 +62,35 @@ Der Ort steht in der Adresse, deshalb öffnet ihn ein Link:
 - `/apps?place=web`
 - `/apps/connected`
 
-Oben auf der Seite nennt eine Zeile links den Ort (**Alle Apps**, **Angepinnt**, **Forschung**, **Verbundene Apps**) und hat rechts das Suchfeld. Daneben steht, was dieser Ort bietet: die Sortierung von **Deine eigenen Apps** oder **Neueste Läufe** bei **Kürzlich verwendet**. Wenn du einen anderen Ort wählst, wird das Suchfeld geleert.
-
-In einem schmalen Fenster und auf dem Smartphone gibt es keine Spalte. Die Seite hat die Überschrift **Apps** mit zwei Tabs, **Agenten-Apps** und **Verbundene Apps**, die jeweils zählen, was sie enthalten. **Neue App** steht oben bei **Agenten-Apps**, und die Arten sind Chips unter der Zeile mit dem Titel.
+Auf dem Smartphone oder in einem schmalen Fenster findest du dieselben Bereiche im Menü unter **Apps**, auch **Web-Apps** und **Verbundene Apps**. **Neue App** bleibt oben.
 
 **Alle Apps**, von oben nach unten (die anderen Orte zeigen nur ihren Teil, unter derselben Zeile):
 
-- **App suchen: Wetter, Rezepte, Reise …**: ein Feld, das jede App schon beim Tippen findet, nach ihrem Namen, ihrer Art oder dem, was sie tut.
+- **Apps suchen** sucht im aktuellen Bereich nach Name, Kategorie oder Beschreibung. Beim Wechsel des Bereichs wird das Suchfeld geleert. Unter **Alle Apps** durchsuchst du die gesamte Bibliothek.
   - Jedes Wort, das du eingibst, muss irgendwo passen, und ein Plural findet seinen Singular: „Rezepte“ findet eine Rezept-App.
   - Es sucht unter deinen Apps, den fertigen, denen, die du deinstalliert hast, und den Bausteinen, die beste Übereinstimmung zuerst.
   - Enter öffnet die erste; Esc leert das Feld.
-  - Es sitzt rechts in der Zeile mit dem Titel der Seite (**Alle Apps** oder der gewählte Ort) und bleibt beim Scrollen oben.
-  - Bei dem Ort einer Art sucht es unter den Apps dieser Art, bei den anderen unter allen.
-  - Ohne die Spalte zeigt darunter ein Chip für jede Art von App, wie viele es davon gibt (zuerst **Alle**, dann die Arten der fertigen Apps), um eine Art anzuzeigen.
-- **Angepinnt**: die Apps, die du am meisten nutzt, als große Kacheln in der Reihenfolge, die du festgelegt hast, jede nur einen Tipp vom Öffnen entfernt.
+- **Favoriten** steht ganz oben. Mit **Benutzen** öffnest du das Formular oder die Seite einer App. Über die Stecknadel rechts oben auf der Kachel fügst du sie den Favoriten hinzu oder entfernst sie wieder.
   - **Oben anheften** in der **Mehr**-Schaltfläche (⋯) der Karte einer App oder im Menü **Mehr** ihrer eigenen Seite legt sie hier ab, und **Lösen** dort nimmt sie wieder heraus.
   - Ziehe eine Kachel, um sie zu verschieben (auf dem Smartphone halte sie zuerst gedrückt), oder verwende das **Mehr** (⋯) der Kachel: **Lösen**, **Nach links verschieben** und **Nach rechts verschieben**.
   - Bis zu 12 Apps; die App merkt sie sich, sodass jedes Gerät dieselben zeigt.
-- **Kürzlich verwendet**: die Apps, die du zuletzt ausgeführt hast, jede einmal, die neueste zuerst (bis zu 8).
+- **Zuletzt verwendet**: die Apps, die du zuletzt ausgeführt hast, jede einmal, die neueste zuerst (bis zu 8).
   - Es zählt Läufe aus ihrem Formular, von ihrer eigenen Seite oder ihrem Bildschirm oder von einem Agenten in einem Chat für dich ausgeführte.
   - Jede Karte sagt, was zuletzt angefragt wurde, wie dieser Lauf steht und wann.
   - Ihre Schaltflächen: **Ergebnis öffnen** (eine App mit eigener Ansicht öffnet sich auf ihrer Seite), **Antworten**, solange sie auf dich wartet, **Verfolgen**, solange sie arbeitet, oder **Lauf öffnen**, wenn sie fehlgeschlagen ist oder angehalten wurde; und **Erneut ausführen**, was ihr Formular mit denselben Antworten ausgefüllt öffnet.
   - **Neueste Läufe** neben dem Titel klappt deine letzten Läufe (bis zu sechs) als Liste auf. Bevor du eine App verwendet hast, sind sie der Teil unter diesem Namen.
   - Läufe aus Zeilen einer CSV und von öffentlichen Seiten bleiben aus dieser Liste heraus, unter ihrer eigenen App. Ebenso die einer App, die auf ihrer eigenen Seite öffnet (Explore), die dort ihren letzten Lauf zeigt.
-  - Solange du keine angeheftet hast, sagt eine Zeile, dass du die am meisten genutzten über ihr ⋯-Menü anheften sollst.
-- **Beginne mit**: bevor du eine App ausgeführt hast, vier fertige, die die meisten verwenden (**Wetterausblick**, **Reiseplaner**, **Kochen mit deinen Vorräten** und **Produkte vergleichen**), jede einen Klick von ihrem Formular entfernt, mit einer Zeile darüber, was Apps sind, und **Mehr erfahren** ([Was eine App ist](#what-an-app-is)).
+- **Beginne mit** bietet dir vor dem ersten Lauf bis zu vier installierte Apps an, etwa **Wetterausblick** und **Reiseplaner**. Angeheftete Apps bleiben unter **Favoriten**. **Mehr erfahren** öffnet [Was eine App ist](#what-an-app-is).
 - **Deine eigenen Apps**: die, die du erstellt oder von einer Datei installiert hast, mit der Anzahl, und die Kachel **App erstellen**, die [Was möchtest du erstellen?](#choose-what-to-make) öffnet. Ab vier eigenen Apps sortiert die Schaltfläche neben dem Titel sie nach **Am häufigsten verwendet**, **A bis Z** oder **Neueste**; dieses Gerät merkt sich deine Wahl.
 - **Fertige Apps**: die, die mit Hydor kommen, installiert, unter ihren Arten (**Forschung**, **Planung**, **Einkaufen**, **Wetter**, **Sport**, **Essen**, **Spaß** und die übrigen): Führe eine aus oder mache sie zu deiner eigenen, um sie zu ändern.
 
 Jede Karte, auch deine eigene, hat dieselbe Größe. Sie zeigt:
 
 - ihr Symbol, ihren Namen und was sie tut;
-- was sie abfragt (die Fragen ihres Formulars oder **Bereit zur Ausführung**);
 - kleine Markierungen (zeige darauf, um ihre Worte zu sehen): ihre Antwort öffnet sich in einer eigenen Ansicht mit Karten, Diagrammen und Tabellen; sie funktioniert in Chats, sodass du in jeder Sitzung um das bitten kannst, was sie tut, und der Agent sie dort ausführt; sie braucht einen Key, den die App noch nicht hat; **Öffentlich**, wenn ihre öffentliche Seite offen ist;
 - **Nicht installiert** oder **Baustein**, wo das zutrifft, und wann sie zuletzt lief.
 
-Ihr **Mehr** (⋯, oben rechts; auf einem Computer erscheint es, wenn du auf die Karte zeigst) hat **Öffnen**, **Oben anheften** (oder **Lösen**) und **Als Datei herunterladen**. Wenn nichts zu dem passt, was du getippt hast, sagt die Seite „Keine App kann das bisher“, mit **Einem Agenten beschreiben**, was den App builder mit deinen Worten startet.
+Unter **Mehr** (⋯) rechts unten findest du die Formularfragen sowie **Öffnen**, **Oben anheften** oder **Lösen** und **Als Datei herunterladen**. Findest du unter **Alle Apps** nichts, startet **Einem Agenten beschreiben** den App-Builder mit deinem Suchtext.
 
 Darunter:
 
@@ -1622,6 +1613,7 @@ Die Datei einer fertigen App legt fest, um welche App es sich handelt: Wenn du d
 
 Agenten in Hydor können über die API Apps für dich erstellen und ausführen, mit deinem OK auf einer Karte. Zum Beispiel:
 
+- "Füge den Reiseplaner meinen Favoriten hinzu und lass die anderen angehefteten Apps in ihrer bisherigen Reihenfolge."
 - "Erstelle mit Podcast Studio ein Skript aus meinem Ordner podcast/ und zeig mir die übersprungenen Dateien."
 - „Erstelle eine App namens Wochenbericht, die nach einem Projekt und einem Zeitraum fragt und mit einer Zusammenfassung und einer Tabelle der Änderungen antwortet.“
 - „Erstelle mir eine App, die mir sagt, an welchen Tagen diese Woche das beste Strandwetter in der Nähe einer Stadt ist, die ich nenne.“ (der App builder zeigt zuerst eine Skizze und baut sie, wenn du es sagst)

@@ -375,8 +375,15 @@ On a Mac, the app puts the command on your PATH by itself.
 
 **Agents and work that runs by itself**
 
-- [Search Hydor](docs/guide/01-start.md#search-everything-with-ctrlk) is in the top bar on a computer. Accounts without
-  that bar have **Search** on the rail. Use Ctrl+K (⌘K on a Mac) or tap **Search** in the drawer on a phone.
+- On a computer, use the Hydor logo above **Sessions** and **Files** to start a session.
+  [Search Hydor](docs/guide/01-start.md#search-everything-with-ctrlk) shares the page toolbar at the top right.
+  Non-admin accounts have **Search** on the rail. Press Ctrl+K (⌘K on a Mac) or tap **Search** in the phone drawer.
+- [Projects](docs/guide/04-projects.md) brings each project's sessions, files and memory together.
+  Compare agents by program, schedule and status in [Agents](docs/guide/05-agents.md), find favorite and recent
+  [apps](docs/guide/10-apps.md) and answer requests by project in the [Inbox](docs/guide/15-inbox.md).
+- Review changes and choose files beside the diff in [Git](docs/guide/19-files-git.md). The desktop
+  [Browser](docs/guide/07-web.md) lets you search, ask or delegate from the address bar. Search for an option
+  in [Settings](docs/guide/21-app.md) or find its instructions in [Help](docs/guide/01-start.md).
 - **Agents of your own**: describe one and it is drafted for you, with schedules, a model tier, a monthly budget and
   the agents it may hand work to. Every change is a version, examples check it still does its job, and it travels as
   a file to install on another Hydor ([agents](docs/guide/05-agents.md)).

@@ -451,8 +451,7 @@ export const SHOTS = [
     async take(p, ctx) {
       await ctx.go('/apps', { settle: 1500 });
       await p.park();
-      const firstKind = `js:[...document.querySelectorAll('main section')].find((s) => /Ready-made apps/.test(s.querySelector('h2')?.textContent ?? ''))?.querySelector('.grid')?.lastElementChild`;
-      return p.shot(ctx.file, { clip: await main(p, await bottomOf(p, firstKind, 24)) });
+      return p.shot(ctx.file, { clip: await main(p) });
     },
   },
   {
@@ -475,7 +474,7 @@ export const SHOTS = [
     async take(p, ctx) {
       await ctx.go('/inbox', { settle: 1500 });
       await p.park();
-      return p.shot(ctx.file, { clip: await main(p, await bottomOf(p, last('main .rounded-xl'), 32)) });
+      return p.shot(ctx.file, { clip: await main(p, await bottomOf(p, last('main section > button[aria-pressed]'), 40)) });
     },
   },
   {
@@ -626,7 +625,7 @@ export const SHOTS = [
     },
   },
   settingsShot('custom', 'models', { height: 1101 }),
-  settingsShot('app', 'general', { until: button('Import') }),
+  settingsShot('app', 'general', { height: 850 }),
   ...SESSIONS_SHOTS,
   ...TOPIC_SHOTS,
 ];

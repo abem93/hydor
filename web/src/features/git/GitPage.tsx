@@ -1,13 +1,10 @@
-// The Git page. On the left, the repositories: those your sessions worked in and those you added (a folder on
-// this computer, or a clone from a link), the most recently used first, each with its branch and small marks
-// for files changed, commits to push and to pull. On the right, the repository picked (RepoView). In a window
-// too narrow for both, the list folds into the page's title; on a phone the list is a page and a repository
-// another, with a way back.
+// The repository picker keeps the same list and status marks on every screen. On phones the list
+// also has its own address, so Back from the first repository returns to it.
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, ChevronDown, CloudDownload, GitBranch, Search, TriangleAlert } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronDown, CloudDownload, FolderGit2, GitBranch, Search, TriangleAlert } from 'lucide-react';
 import type { GitRepo } from '@shared/types';
 import { api, post } from '../../lib/api';
-import { timeAgo, tildify } from '../../lib/format';
+import { basename, timeAgo, tildify } from '../../lib/format';
 import { go } from '../../lib/nav';
 import { toast, toastError, useApp } from '../../lib/store';
 import { RefreshIcon } from '../../components/RefreshIcon';
@@ -15,7 +12,7 @@ import { cx, Empty, IconButton, Popover, SheetsOnPhone, Throbber, useIsMobile } 
 import { PageHeader } from '../layout/PageHeader';
 import { PageTour, TourButton } from '../tips/PageTour';
 import { AddRepo } from './AddRepo';
-import { repoUrl, useWidth } from './parts';
+import { repoUrl } from './parts';
 import { RepoView } from './RepoView';
 import { GIT_TOUR } from './tour';
 
@@ -43,6 +40,7 @@ function RepoRow({ r, active, onPick }: { r: GitRepo; active: boolean; onPick: (
   return (
     <button
       onClick={onPick}
+      title={r.path}
       aria-current={active ? 'page' : undefined}
       className={cx('flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors max-md:py-3', active ? 'bg-bg-3' : 'hover:bg-bg-2 max-md:active:bg-bg-2')}
     >
@@ -92,13 +90,12 @@ function RepoRow({ r, active, onPick }: { r: GitRepo; active: boolean; onPick: (
   );
 }
 
-/** The repositories, with a field to find one once there are more than a few. `limit`: how many show before typing. */
-function RepoList({ repos, selected, onPick, limit, find }: { repos: GitRepo[]; selected: string | null; onPick: (p: string) => void; limit?: number; find?: boolean }) {
+/** The repositories, with a field to find one in the picker or when there are many. */
+function RepoList({ repos, selected, onPick, find }: { repos: GitRepo[]; selected: string | null; onPick: (p: string) => void; find?: boolean }) {
   const home = useApp((s) => s.boot?.home);
   const [q, setQ] = useState('');
   const text = q.trim().toLowerCase();
   const found = text ? repos.filter((r) => r.name.toLowerCase().includes(text) || tildify(r.path, home).toLowerCase().includes(text)) : repos;
-  const shown = limit && !text ? found.slice(0, limit) : found;
   return (
     <div data-intro="git-repos" className="p-2">
       {(find || repos.length > 6) && (
@@ -112,17 +109,16 @@ function RepoList({ repos, selected, onPick, limit, find }: { repos: GitRepo[]; 
             placeholder="Find a repository"
             aria-label="Find a repository"
             spellCheck={false}
-            className="h-8.5 w-full rounded-lg bg-bg-2 pr-2.5 pl-8 text-[13px] outline-none placeholder:text-fg-3 max-md:h-10 max-md:text-[15px]"
+            className="h-8.5 w-full rounded-lg bg-bg-2 pr-2.5 pl-8 text-[13px] placeholder:text-fg-3 max-md:h-10 max-md:text-[16px]"
           />
         </div>
       )}
       <div className="space-y-px">
-        {shown.map((r) => (
+        {found.map((r) => (
           <RepoRow key={r.path} r={r} active={r.path === selected} onPick={() => onPick(r.path)} />
         ))}
       </div>
       {text && !found.length && <div className="px-2.5 py-2 text-[12.5px] text-fg-3">No repository by that name</div>}
-      {!text && found.length > shown.length && <div className="px-2.5 py-1.5 text-[12px] text-fg-3">{`${found.length - shown.length} more: type to find them`}</div>}
     </div>
   );
 }
@@ -132,8 +128,7 @@ export function GitPage({ selected }: { selected: string | null }) {
   const mobile = useIsMobile();
   const [repos, setRepos] = useState<GitRepo[] | null>(null);
   const [busy, setBusy] = useState<'refresh' | 'fetch' | null>(null);
-  const [page, pageWidth] = useWidth<HTMLDivElement>();
-  const fold = !mobile && pageWidth > 0 && pageWidth < 840;
+  const home = useApp((s) => s.boot?.home);
   const [picker, setPicker] = useState(false);
   const titleRef = useRef<HTMLButtonElement>(null);
 
@@ -186,7 +181,7 @@ export function GitPage({ selected }: { selected: string | null }) {
   const actions = (
     <>
       <span data-intro="git-add" className="flex">
-        <AddRepo onAdded={onAdded} compact={mobile} />
+        <AddRepo onAdded={onAdded} compact={!!selected || mobile} />
       </span>
       <IconButton label="Fetch every repository’s remote" onClick={fetchAll} disabled={!!busy}>
         {busy === 'fetch' ? <Throbber /> : <CloudDownload size={16} />}
@@ -216,73 +211,51 @@ export function GitPage({ selected }: { selected: string | null }) {
     <RepoList repos={repos} selected={selected} onPick={pick} />
   );
 
-  if (mobile)
-    return (
-      <SheetsOnPhone.Provider value>
-        {selected ? (
-          <div className="h-full">
-            <RepoView key={selected} path={selected} onChanged={onChanged} onBack={() => go('/git')} onRemoved={() => onRemoved(selected)} />
-          </div>
-        ) : (
-          <div className="flex h-full min-h-0 flex-col">
-            <PageHeader title="Git" actions={actions} />
-            <div className="min-h-0 flex-1 overflow-y-auto">{list}</div>
-          </div>
-        )}
-        {tour}
-      </SheetsOnPhone.Provider>
-    );
-
   const current = repos?.find((r) => r.path === selected);
-  const title = fold ? (
-    <button ref={titleRef} data-intro="git-repos" type="button" onClick={() => setPicker((o) => !o)} className="-ml-1 flex max-w-full min-w-0 items-center gap-1 rounded-lg px-1 text-left hover:bg-bg-2" aria-label="Repositories">
-      <span translate="no" className="truncate">
-        {current?.name ?? 'Git'}
-      </span>
-      <ChevronDown size={15} className="shrink-0 text-fg-3" />
-    </button>
-  ) : (
-    'Git'
+  const switcher = selected && (
+    <>
+      <button
+        type="button"
+        ref={titleRef}
+        data-intro="git-repos"
+        aria-label="Repositories"
+        aria-haspopup="dialog"
+        aria-expanded={picker}
+        onClick={() => setPicker(!picker)}
+        className="flex min-h-10 w-full items-center gap-2 rounded-lg border border-line bg-bg px-2.5 py-1.5 text-left hover:border-line-2 max-md:min-h-11"
+      >
+        <FolderGit2 size={16} className="shrink-0 text-accent" />
+        <span translate="no" className="min-w-0 flex-1" title={selected}>
+          <span className="block truncate text-[13px] font-semibold">{current?.name ?? basename(selected)}</span>
+          <span className="block truncate font-mono text-[11px] text-fg-3">{tildify(selected, home)}</span>
+        </span>
+        <ChevronDown size={14} className="shrink-0 text-fg-3" />
+      </button>
+      <Popover anchor={titleRef} open={picker} onClose={() => setPicker(false)} width={340} title="Repositories">
+        {repos ? <RepoList repos={repos} selected={selected} onPick={pick} find /> : list}
+      </Popover>
+    </>
   );
+
   return (
-    <div ref={page} className="flex h-full min-h-0 flex-col">
-      <PageHeader
-        title="Git"
-        actions={
-          fold ? (
-            <>
-              {title}
-              {actions}
-            </>
-          ) : (
-            actions
-          )
-        }
-      />
-      <div className="flex min-h-0 flex-1">
-        {!fold && !!repos?.length && (
-          <nav aria-label="Repositories" className="w-[248px] shrink-0 overflow-y-auto border-r border-line bg-bg-1">
-            {list}
-          </nav>
-        )}
-        <div className="min-w-0 flex-1">
-          {selected ? (
-            <RepoView key={selected} path={selected} onChanged={onChanged} onRemoved={() => onRemoved(selected)} />
-          ) : repos && !repos.length ? (
-            empty
-          ) : (
-            <div className="flex h-full items-center justify-center text-fg-3">
-              <Throbber size={28} />
-            </div>
-          )}
+    <SheetsOnPhone.Provider value={mobile}>
+      {selected ? (
+        <RepoView
+          key={selected}
+          path={selected}
+          onChanged={onChanged}
+          onBack={mobile ? () => go('/git') : undefined}
+          onRemoved={() => onRemoved(selected)}
+          picker={switcher}
+          actions={actions}
+        />
+      ) : (
+        <div className="flex h-full min-h-0 flex-col">
+          <PageHeader title="Git" actions={actions} />
+          <div className="min-h-0 flex-1 overflow-y-auto">{list}</div>
         </div>
-      </div>
-      {fold && repos && (
-        <Popover anchor={titleRef} open={picker} onClose={() => setPicker(false)} width={320} title="Repositories">
-          <RepoList repos={repos} selected={selected} onPick={pick} limit={8} find />
-        </Popover>
       )}
       {tour}
-    </div>
+    </SheetsOnPhone.Provider>
   );
 }

@@ -703,12 +703,12 @@ Ctrl+S (⌘S auf dem Mac) speichert. Wie bei anderen Dateien gilt: Ändert sich 
 
 ## Deine Repositories auf der Git-Seite sehen
 
-Klicke in der Leiste auf **Git** oder gehe zu [Git](/git). Links werden deine Git-Repositories aufgelistet, die zuletzt verwendeten zuerst:
+Klicke in der Leiste auf **Git** oder gehe zu [Git](/git). Klicke in der Seitenleiste auf den Namen des Repositorys. In der Liste stehen die zuletzt verwendeten Repositorys zuerst.
 
 - die, in denen deine Sitzungen gearbeitet haben (der Ordner einer Sitzung oder eine Datei, die eine Sitzung bearbeitet hat; vorübergehende Orte wie `/tmp` bleiben außen vor);
 - die, die du selbst hinzugefügt hast.
 
-Ab mehr als sechs findest du über ein Feld oben eines per Name.
+Gib einen Namen oder Ordner ins Suchfeld ein, um die Liste einzugrenzen.
 
 ![Die Liste der Repositories, jedes mit seinem Branch und Markierungen für Änderungen und zu pushende Commits, sowie Name, Branch und Tabs des geöffneten Repositorys](images/files-git-repos.webp)
 
@@ -716,7 +716,7 @@ Wenn du die Git-Seite zum ersten Mal öffnest, zeigt dir ein kurzer Rundgang fü
 
 Eine Karte erklärt in einfachen Worten, was Git ist (Speicherpunkte für einen Ordner: Commits, in einem Repository). Danach leuchtet jeder Teil der Seite nacheinander mit einer eigenen Karte auf: deine Repositories, **Änderungen**, **Commit**, eine Kopie online halten (**Push** und **Pull**), **Verlauf**, **Branches** und dass du einfach einen Agenten fragen kannst.
 
-Mit **Weiter** und **Zurück** gehst du voran bzw. zurück; **Fertig** beendet ihn, und **Überspringen** oder Esc schließt ihn früher. **Rundgang zeigen** (die Kompass-Schaltfläche oben rechts auf der Seite) startet ihn jederzeit neu.
+Mit **Weiter** und **Zurück** gehst du voran bzw. zurück; **Fertig** beendet ihn, und **Überspringen** oder Esc schließt ihn früher. **Rundgang zeigen** (die Kompass-Schaltfläche neben der Schaltfläche zum Aktualisieren) startet ihn jederzeit neu.
 
 Jedes Repository zeigt seinen Namen und Branch sowie kleine Markierungen, wenn etwas zu tun ist:
 
@@ -727,11 +727,11 @@ Jedes Repository zeigt seinen Namen und Branch sowie kleine Markierungen, wenn e
 
 Oben auf der Seite fragt **Remotes aller Repositories abrufen** (die Wolke) bei jedem Remote nach Neuem, und **Aktualisieren** liest die Liste neu ein.
 
-Klicke auf ein Repository, um es neben der Liste zu öffnen. Oben stehen: sein Name und Ordner, der aktuelle Branch, eine Zeile dazu, wo es im Vergleich zum Remote steht, **Synchronisieren** und ein ⋯-Menü. Darunter vier Tabs: **Änderungen**, **Verlauf**, **Branches** und **Stashes**.
+Wähle ein Repository aus. Über die Schaltfläche darunter wechselst du den Branch. Die Seitenleiste zeigt den Stand gegenüber dem Remote, **Synchronisieren**, das ⋯-Menü, die geänderten Dateien und die Commit-Nachricht. Das bleibt zusammen, wenn du zwischen **Änderungen**, **Verlauf**, **Branches** und **Stashes** wechselst.
 
 - Am Computer öffnet sich beim Aufruf der Seite das Repository, das du zuletzt verwendet hast.
-- In einem kleinen Fenster klappt die Liste in den Titel der Seite zusammen (klicke auf den Namen des Repositorys, um ein anderes zu wählen).
-- Auf dem Smartphone ist die Liste eine eigene Seite, und ein Repository öffnet sich darüber mit einem Zurück-Pfeil.
+- In kleinen Fenstern und auf dem Smartphone öffnest du die Seitenleiste über die Leiste mit Repository und Branch. Wähle eine Datei, um ihre Änderungen zu sehen, oder schließe die Seitenleiste, um zurückzukehren.
+- Auf dem Smartphone wählst du zuerst ein Repository aus der Liste. Der Zurück-Pfeil in der Seitenleiste bringt dich wieder zur Liste.
 
 ### Ein Repository hinzufügen
 
@@ -789,16 +789,16 @@ Das Git der App fragt nie nach einem Passwort: Push und Pull nutzen die SSH-Keys
 
 ![Der Tab „Änderungen“: jede geänderte Datei mit ihrem Buchstaben und den hinzugefügten und entfernten Zeilen, dem Kästchen, das sie in den Commit aufnimmt, und darunter der Zusammenfassung, der Beschreibung, Nachricht schreiben, Commit und Commit & Push](images/files-git-commit.webp)
 
-Klicke auf eine Datei, um ihre Änderungen neben der Liste zu sehen (auf dem Smartphone auf einer eigenen Seite). Wo genug Platz ist, zeigen **Einheitlich** und **Seite an Seite** die alten und neuen Zeilen untereinander oder nebeneinander.
+Mit den Pfeilen unter dem Diff wechselst du zwischen den Dateien. Klicke auf eine Datei, um ihre Änderungen neben der Liste zu sehen (auf dem Smartphone auf einer eigenen Seite). Wo genug Platz ist, zeigen **Einheitlich** und **Seite an Seite** die alten und neuen Zeilen untereinander oder nebeneinander.
 
-Es gibt keinen eigenen Staging-Schritt: Jede Datei hat ein Kästchen, das sie in den nächsten Commit aufnimmt (zuerst alle), und das Kästchen oben setzt oder entfernt alle Häkchen auf einmal („3 von 4 im Commit“).
+Anfangs sind alle geänderten Dateien ausgewählt. In zwei Gruppen siehst du, welche Dateien in den nächsten Commit kommen und welche draußen bleiben. Setze oder entferne das Häkchen, nutze die Schaltfläche über dem Diff oder ändere die Auswahl für eine ganze Gruppe. Bis zum Commit bleibt der Git-Index unverändert.
 
 - **Diesen Teil verwerfen** oben an jedem Teil der Änderungen einer Datei setzt nur diese Zeilen wieder so zurück, wie sie im letzten Commit waren (nach einer Rückfrage).
 - Das ⋯-Menü einer Datei:
   - **Datei öffnen**, **In Dateien anzeigen**, **Im Finder anzeigen**, **Im Datei-Explorer anzeigen** oder **Im Ordner anzeigen** (in der Desktop-App).
   - **Änderungen verwerfen** (bei einer neuen Datei **Neue Datei löschen**; beides fragt vorher nach und lässt sich nicht rückgängig machen).
   - **Ignoriere es** (eine neue Datei) oder **Nicht mehr verfolgen und ignorieren** (eine Datei, die Git verfolgt: Der nächste Commit nimmt sie aus dem Repository, auf diesem Computer bleibt sie erhalten). Beides trägt sie in `.gitignore` ein.
-- Das Kasten-Symbol oben in der Liste legt alle Änderungen in einem Stash beiseite (siehe [Änderungen mit einem Stash beiseitelegen](/guide/files-git#put-changes-aside-with-a-stash)).
+- Das Kasten-Symbol neben der Commit-Nachricht legt alle Änderungen in einem Stash beiseite (siehe [Änderungen mit einem Stash beiseitelegen](/guide/files-git#put-changes-aside-with-a-stash)).
 
 So committest du, unten in der Liste:
 
@@ -813,7 +813,7 @@ Ist alles committet, steht unter Änderungen **Keine Änderungen zum Committen**
 
 ## Wenn ein Merge bei Konflikten stoppt
 
-Wenn beide Seiten dieselben Zeilen geändert haben (bei einem Sync, der Commits holt, beim Mergen eines Branches oder beim Rückgängigmachen eines Commits), bleibt Git auf halbem Weg stehen, und das Repository meldet das über seinen Tabs: „Merge von origin/main in main angehalten: 1 Datei im Konflikt“. Die betroffenen Dateien sind dort aufgelistet und in Änderungen mit **C** markiert; klicke auf eine, um sie zu sehen.
+Wenn beide Seiten dieselben Zeilen geändert haben (bei einem Sync, der Commits holt, beim Mergen eines Branches oder beim Rückgängigmachen eines Commits), bleibt Git auf halbem Weg stehen, und das Repository meldet das unter seinen Tabs: „Merge von origin/main in main angehalten: 1 Datei im Konflikt“. Die betroffenen Dateien sind dort aufgelistet und in Änderungen mit **C** markiert; klicke auf eine, um sie zu sehen.
 
 In jeder dieser Dateien hat Git beide Versionen zwischen Markierungen gesetzt: `<<<<<<<` und deine, `=======`, dann die der anderen Seite bis `>>>>>>>`. Öffne die Datei, behalte, was bleiben soll, und lösche die Markierungen. Eine Datei gilt mit einem Häkchen als erledigt, sobald keine Markierungen mehr übrig sind. Danach:
 
@@ -1112,7 +1112,7 @@ Die Diagramme werden bei geöffneter Seite alle 2 Sekunden aktualisiert und zeig
 - „Sind die Prüfungen für den Pull-Request dieser Sitzung schon durchgelaufen?“
 - „Schreibe eine Leseanleitung für das, was dieser Branch ändert.“
 - „Löse die Merge-Konflikte in ~/code/shop-api: Behalte, was jede Seite beabsichtigt hat, und sag mir dann, was du gewählt hast.“
-- „Was hat sich diese Woche in ~/code/shop-api geändert? Fasse die Commits in einfachen Worten zusammen.“
+- „Wie prüfe ich jede Änderung in ~/code/shop-api und lasse die Testdateien beim nächsten Commit weg?“
 - „Die Suche wurde nach v2.3 in ~/code/shop-api langsam: Finde den Commit, der sie langsam gemacht hat.“
 - „Welche Entwicklungsserver laufen gerade auf diesem Computer?“
 - „Mach den Button auf der Checkout-Seite größer und zeig mir vorher und nachher auf einem Smartphone, im dunklen Design.“

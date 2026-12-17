@@ -3,7 +3,6 @@
 // thing's own file there shows once, as the thing. A click opens one: a kept thing in its own editor, a file in a
 // window over the page. All files opens the Files tab. Nothing shows while the project has no files.
 import { useEffect, useMemo, useState } from 'react';
-import type { Space } from '@shared/spaces';
 import { api } from '../../lib/api';
 import { ago } from '../../lib/format';
 import { useFilePeek } from '../../lib/nav';
@@ -39,20 +38,32 @@ function FileTile({ e }: { e: FsEntry }) {
   );
 }
 
-/** The project's newest files as a card's grid, with All files; null while there are none (or they are not known yet). */
-export function RecentFiles({ s, card }: { s: Space; card: (count: number, body: React.ReactNode) => React.ReactNode }) {
-  const kept = useKept(s.id);
+/** The selected project's Files count and Overview preview share the same folder listing.
+ * Leaving Files refreshes the listing after uploads, moves and renames. */
+export function useRecentFiles(id: string, folder: string | undefined, browsing: boolean) {
+  const kept = useKept(id);
   const [files, setFiles] = useState<FsEntry[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const path = browsing && files ? undefined : folder;
   useEffect(() => {
+    if (!path) return;
     let live = true;
-    api<{ entries: FsEntry[] }>(`/api/fs/list?path=${encodeURIComponent(s.folder)}`).then(
-      (r) => live && setFiles(r.entries.filter((e) => !isDir(e) && e.type === 'file' && !e.name.startsWith('.'))),
-      () => live && setFiles([]),
+    api<{ entries: FsEntry[] }>(`/api/fs/list?path=${encodeURIComponent(path)}`).then(
+      (r) => {
+        if (!live) return;
+        setFiles(r.entries.filter((e) => !isDir(e) && e.type === 'file' && !e.name.startsWith('.')));
+        setFailed(false);
+      },
+      () => {
+        if (!live) return;
+        setFiles([]);
+        setFailed(true);
+      },
     );
     return () => {
       live = false;
     };
-  }, [s.folder]);
+  }, [path]);
   // The files less those that are one of the kept things' own: the thing shows, not its file too.
   const others = useMemo(() => {
     const here = new Set((kept ?? []).map((k) => k.page?.id ?? k.media?.id));
@@ -64,7 +75,14 @@ export function RecentFiles({ s, card }: { s: Space; card: (count: number, body:
     return all.sort((a, b) => b.at - a.at).slice(0, SHOWN);
   }, [kept, others]);
   const count = (kept?.length ?? 0) + others.length;
-  if (!kept || !files || !count) return null;
+  return { newest, kept, count: kept && files ? count : undefined, failed };
+}
+
+export type ProjectFiles = ReturnType<typeof useRecentFiles>;
+
+/** The project's newest files as a card's grid, with All files; null while there are none (or they are not known yet). */
+export function RecentFiles({ files: { newest, count }, card }: { files: ProjectFiles; card: (count: number, body: React.ReactNode) => React.ReactNode }) {
+  if (!count) return null;
   return card(
     count,
     <div className="grid grid-cols-2 gap-2.5 border-t border-line p-3 sm:grid-cols-3">

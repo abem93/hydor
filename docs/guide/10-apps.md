@@ -36,7 +36,7 @@ Open the Apps page from the **Apps** tile on the rail, or go to [/apps](/apps). 
 
 ## Find your way around the Apps page
 
-On a computer the page has a column beside the rail, as Settings does. At its top are the Hydor logo, **New app** and **Hide sidebar** (Ctrl+B; **Show sidebar** brings it back). Under them are the places of the page, each with how many apps it holds and the open one marked.
+On a computer the **Library** column sits beside the rail. It shows the current section and app counts. At the top, **New app** opens the creation menu. **Hide sidebar** and **Show sidebar** (Ctrl+B) give you more space or bring the column back.
 
 ![The Apps page: the column of places on the left, the find box and your own apps on the right](images/apps-places.webp)
 
@@ -50,10 +50,8 @@ On a computer the page has a column beside the rail, as Settings does. At its to
 The places in the column:
 
 - **All apps**: the whole page, as described below.
-- **Pinned**, **Recently used** and **Your own apps**: each shows that part alone.
-  - **Pinned** and **Recently used** are there once they have something.
-  - **Your own apps** always is, with **Make an app**.
-- **Kinds**: a label over a row for each kind of app with its count (**Research**, **Planning**, **Shopping**, **Work**, **Writing**, **Learning**, **Build**, **Weather**, **Sports**, **Food**, **Fun**, **Lab** and so on, once there are two or more). A kind shows the apps of that kind, yours and the ready-made ones.
+- **Favorites** shows your pinned apps, **Recent** shows the ones you ran lately, and **Your own apps** shows the ones you made or added. All three are available even when empty.
+- **Categories** shows how many apps are in each category. Choose **Research**, **Planning** or another category to see your apps alongside the ready-made ones.
 - **Web apps**: the web apps you made or added ([A web app in plain words](#a-web-app-in-plain-words)).
 - **Connected apps**, after a line: the services every agent can use, connected once, with the keys they use ([Open Connected apps](/guide/connections#open-connected-apps)). Its row counts them.
 
@@ -64,42 +62,35 @@ The place is in the address, so a link opens it:
 - `/apps?place=web`
 - `/apps/connected`
 
-At the top of the page a row names the place at the left (**All apps**, **Pinned**, **Research**, **Connected apps**) and has the find box at the right. Beside it is what that place has: the sort of **Your own apps**, or **Latest runs** of **Recently used**. Picking another place empties the find box.
-
-In a narrow window and on a phone there is no column. The page is headed **Apps**, with two tabs, **Agent apps** and **Connected apps**, each counting what it has. **New app** is at the top of **Agent apps**, and the kinds are chips under the row with the title.
+On a phone or in a narrow window, use the menu below **Apps** to switch between the same sections, including **Web apps** and **Connected apps**. **New app** stays at the top.
 
 **All apps**, from the top down (the other places show their part alone, under the same row):
 
-- **Find an app: weather, recipes, a trip…**: a box that finds any app as you type, by its name, its kind or what it does.
+- **Search apps** looks in the current section by name, category or description. Switching sections clears the search. In **All apps**, it searches the entire library.
   - Every word you type must fit somewhere, and a plural finds its singular: "recipes" finds a recipe app.
   - It looks among yours, the ready-made ones, those you uninstalled and the building blocks, the best fit first.
   - Enter opens the first; Esc clears the box.
-  - It sits at the right of the row with the page's title (**All apps**, or the place you picked), and stays at the top as the page scrolls.
-  - On a kind's place it finds among that kind's apps; on the others, among all of them.
-  - Without the column, under it, a chip for each kind of app shows how many it has (**All** first, then the ready-made apps' kinds), to show one kind.
-- **Pinned**: the apps you use most, as big tiles in the order you put them, each a tap from opening.
+- **Favorites** appears first. Select **Use** to open an app’s form or page. Select the pin in the top right of a tile to add or remove that app from your favorites.
   - **Pin to the top**, in an app's card's **More** (⋯) or in the **More** menu of its own page, puts it here, and **Unpin** there takes it off.
   - Drag a tile to move it (on a phone, press and hold it first), or use the tile's **More** (⋯): **Unpin**, **Move left** and **Move right**.
   - Up to 12 apps; the app keeps them, so every device shows the same ones.
-- **Recently used**: the apps you ran lately, each once, the latest first (up to 8).
+- **Recent**: the apps you ran lately, each once, the latest first (up to 8).
   - It counts runs from their form, from their own page or screen, or run for you by an agent in a chat.
   - Each card says what it was last asked, how that run stands and when.
   - Its buttons: **Open the result** (an app with a view of its own opens on its page), **Answer it** while it waits for you, **Follow it** while it works, or **Open the run** when it failed or stopped; and **Run again**, which opens its form filled in with the same answers.
   - **Latest runs**, beside the title, unfolds your latest runs (up to six) as a list. Before you have used an app, they are the part, under that name.
   - Runs from rows of a CSV and from public pages stay out of that list, under their own app. So do those of an app that opens on its own page (Explore), which shows its latest there.
-  - Until you pin one, a line says to pin the ones you use most from their ⋯ menu.
-- **Start with**: before you have run any app, four ready-made ones most people use (**Weather outlook**, **Trip planner**, **Cook with what you have** and **Compare products**), each a click from its form, with a line on what apps are and **Learn more** ([What an app is](#what-an-app-is)).
+- **Start with** offers up to four installed apps before your first run, including **Weather outlook** and **Trip planner**. Apps already in **Favorites** stay there. **Learn more** opens [What an app is](#what-an-app-is).
 - **Your own apps**: the ones you made or installed from a file, with how many, and the **Make an app** tile, which opens [What do you want to make?](#choose-what-to-make). From four apps of yours, the button beside the title sorts them **Most used**, **A to Z** or **Newest**; this device remembers your choice.
 - **Ready-made apps**: the ones that come with Hydor, installed, under their kinds (**Research**, **Planning**, **Shopping**, **Weather**, **Sports**, **Food**, **Fun** and the rest): run one, or make it yours to change it.
 
 Every card, yours too, is the same size. It shows:
 
 - its icon, name and what it does;
-- what it asks for (its form's questions, or **Ready to run**);
 - small marks (point at one for its words): its answer opens in a view of its own, with maps, charts and tables; it works in chats, so you can ask for what it does in any session and the agent runs it there; it needs a key the app does not have yet; **Public** when its public page is open;
 - **Not installed** or **Building block** where that is so, and when it last ran.
 
-Its **More** (⋯, at its top right; on a computer it shows when you point at the card) has **Open**, **Pin to the top** (or **Unpin**) and **Download as a file**. When nothing matches what you typed, the page says "No app does that yet", with **Describe it to an agent**, which starts the App builder with your words.
+Open **More** (⋯) at the bottom right to see the form questions and the actions **Open**, **Pin to the top** or **Unpin**, and **Download as a file**. If a search in **All apps** finds nothing, **Describe it to an agent** starts the App builder with your words.
 
 Below them:
 
@@ -1622,6 +1613,7 @@ A ready-made app's file says which app it is: where you uninstalled that app, in
 
 Agents in Hydor can make and run apps for you through its API, with your OK on a card. For example:
 
+- "Add Trip planner to my favorites and keep my other pinned apps in the same order."
 - "Use Podcast Studio to draft a script from my podcast/ folder and show me any files it skipped."
 - "Make an app called Weekly report that asks for a project and a date range, and answers with a summary and a table of what changed."
 - "Make me an app that tells me the best beach days this week near a town I name." (the App builder shows a sketch first, and builds it when you say so)

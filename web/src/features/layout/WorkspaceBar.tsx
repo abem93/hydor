@@ -1,30 +1,28 @@
-import { memo } from 'react';
 import { Search } from 'lucide-react';
-import { Wordmark } from '../../components/Logo';
+import { useIsMobile } from '../../components/ui';
 import { tr } from '../../i18n/runtime';
 import { MOD } from '../../lib/format';
-import { go } from '../../lib/nav';
+import { useIsAdmin } from '../../lib/store';
 import { openPalette } from '../palette/CommandPalette';
-import './WorkspaceBar.css';
 
-export const WorkspaceBar = memo(function WorkspaceBar() {
+/** The desktop search action shares the page's toolbar. The phone drawer and scoped rail have their own entry. */
+export function WorkspaceSearch() {
+  const mobile = useIsMobile();
+  const admin = useIsAdmin();
+  if (mobile || !admin) return null;
   return (
-    <nav className="workspace-bar" aria-label="Workspace" data-i18n="nav">
-      <button type="button" aria-label="New session" className="workspace-brand" onClick={() => go('/')}>
-        <Wordmark height={17} tide />
-      </button>
-      <button
-        type="button"
-        className="workspace-search"
-        data-tip="search"
-        aria-label="Search Hydor"
-        aria-haspopup="dialog"
-        aria-keyshortcuts="Control+k Meta+k"
-        title={`${tr('Search Hydor')} (${MOD}K)`}
-        onClick={openPalette}
-      >
-        <Search size={19} aria-hidden />
-      </button>
-    </nav>
+    <button
+      type="button"
+      className="workspace-search grid size-[34px] shrink-0 place-items-center rounded-lg text-fg-2 transition-colors hover:bg-bg-2 hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
+      data-tip="search"
+      data-i18n="nav"
+      aria-label="Search Hydor"
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Control+k Meta+k"
+      title={`${tr('Search Hydor')} (${MOD}K)`}
+      onClick={openPalette}
+    >
+      <Search size={18} aria-hidden />
+    </button>
   );
-});
+}

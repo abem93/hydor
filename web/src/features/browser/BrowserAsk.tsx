@@ -6,7 +6,7 @@
 // is kept on this device, and the address bar's row for the page follows it.
 import { useEffect, useRef, useState } from 'react';
 import { create } from 'zustand';
-import { ArrowUp, ChevronDown, ExternalLink, FileText, Image as ImageIcon, MonitorPlay, Quote, RotateCcw, ShieldCheck, Sparkles, WandSparkles, X } from 'lucide-react';
+import { ArrowUp, Bot, ChevronDown, ExternalLink, FileText, Globe, Image as ImageIcon, MessageSquare, MonitorPlay, Quote, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import type { BrowserTab } from '@shared/browser';
 import { programUsable } from '@shared/programs';
 import { enc, post } from '../../lib/api';
@@ -192,7 +192,7 @@ function DoAgent({ who, label, onPick }: { who: Who; label: string; onPick: (w: 
         title="Only Claude Code and Custom can be kept to one tab"
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex min-w-0 flex-1 items-center gap-1.5 rounded-md py-0.5 text-left text-[12px] text-fg-3 hover:text-fg-2"
+        className="flex h-8 min-w-0 flex-1 items-center gap-1.5 rounded-md text-left text-[12.5px] text-fg-2 hover:text-fg"
       >
         <AgentIcon agent={pick.agent} name={pick.agent === 'acp' ? 'Custom' : undefined} size={13} className="shrink-0" />
         <span translate="no" className="truncate">
@@ -248,21 +248,14 @@ function Start({ tab, onStarted }: { tab: BrowserTab; onStarted: (key: string) =
     if (ok) setText('');
   };
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-6">
-      {!paper && (
-        <Segmented<AskMode>
-          size="sm"
-          value={mode}
-          onChange={setAskMode}
-          options={[
-            { value: 'ask', label: 'Ask', icon: <Sparkles size={13} /> },
-            { value: 'do', label: 'Do', icon: <WandSparkles size={13} /> },
-          ]}
-        />
-      )}
-      <div className="mt-3 text-[13.5px] font-medium">{doing ? 'What should an agent do on this page?' : paper ? 'What do you want to know about this paper?' : picked?.image ? 'What do you want to know about this picture?' : 'What do you want to know about this page?'}</div>
-      <div translate="no" className="mt-0.5 truncate text-[12px] text-fg-3">
-        {tab.title || tab.url}
+    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pt-4 pb-4">
+      <div className="flex items-start gap-2.5">
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent">
+          {doing ? <Bot size={17} /> : paper ? <FileText size={16} /> : picked?.image ? <ImageIcon size={16} /> : <Globe size={16} />}
+        </span>
+        <div translate="no" title={tab.title || tab.url} className="line-clamp-3 min-w-0 self-center text-[14px] leading-snug font-medium [overflow-wrap:anywhere]">
+          {tab.title || tab.url}
+        </div>
       </div>
       {paper && (
         <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-line bg-bg-2 py-2 pr-1.5 pl-3">
@@ -288,7 +281,34 @@ function Start({ tab, onStarted }: { tab: BrowserTab; onStarted: (key: string) =
           </IconButton>
         </div>
       )}
-      <div className="relative mt-3 rounded-[14px] border border-line-2 bg-bg-2 transition-colors focus-within:border-accent/50">
+      {doing ? (
+        <p className="mt-4 flex items-start gap-2 text-[13.5px] leading-relaxed text-fg-2">
+          <ShieldCheck size={15} className="mt-0.5 shrink-0 text-accent" />
+          <span>The agent gets this page in a tab of its own, with your sign-ins on this site and only the browser, and asks before it sends, posts, deletes or pays. You watch it work in the page’s place.</span>
+        </p>
+      ) : (
+        <p className="mt-4 text-[13.5px] leading-relaxed text-fg-2">
+          {paper ? 'The agent gets the paper as a file, only when you ask: its record and the text of an open copy, else what is on the page. It cannot use the page itself.' : 'The agent gets a copy of what is on the page. It cannot use the page itself. Pick Do to have an agent work in the page.'}
+        </p>
+      )}
+      <div className="mt-auto pt-6 text-[13.5px] font-medium">
+        {doing ? 'What should an agent do on this page?' : paper ? 'What do you want to know about this paper?' : picked?.image ? 'What do you want to know about this picture?' : 'What do you want to know about this page?'}
+      </div>
+      {!doing && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {(paper ? QUICK_PAPER : picked?.image ? QUICK_IMAGE : QUICK).map((w) => (
+            <button
+              key={w}
+              disabled={!can || busy}
+              onClick={() => void send(tr(QUICK_WORDS[w]))}
+              className="min-h-8 rounded-lg border border-line-2 px-2.5 py-1 text-[12.5px] text-accent transition-colors hover:bg-accent-soft disabled:pointer-events-none disabled:opacity-45"
+            >
+              {w}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="relative mt-3 shrink-0 rounded-[14px] border border-line-2 bg-bg transition-colors focus-within:border-accent/70 focus-within:ring-2 focus-within:ring-accent/10">
         <textarea
           ref={ta}
           value={text}
@@ -301,52 +321,28 @@ function Start({ tab, onStarted }: { tab: BrowserTab; onStarted: (key: string) =
               void send(text);
             }
           }}
-          rows={4}
+          rows={3}
           placeholder={doing ? (can ? 'For example: fill in the form with my details' : 'Open a page on a website to have it done there') : paper ? 'For example: how was it evaluated?' : can ? 'For example: what is this page about?' : 'Open a web page to ask about it'}
           aria-label={doing ? 'What the agent should do on this page' : 'Your question about this page'}
-          className="block w-full resize-none bg-transparent px-3.5 pt-3 text-[14px] leading-relaxed outline-none placeholder:text-fg-3"
+          className="block w-full resize-none bg-transparent px-3.5 pt-3 text-[14px] leading-relaxed outline-none max-md:text-[16px] placeholder:text-fg-3"
         />
         {words.overlay}
         <div className="flex items-center gap-2 px-2.5 pb-2.5">
           {doing ? (
             <DoAgent who={who} label={doRun.label} onPick={setWho} />
           ) : (
-            <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[12px] text-fg-3" title="The agent and model picked last on the start page">
+            <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[12.5px] text-fg-2" title="The agent and model picked last on the start page">
               <AgentIcon agent={run.agent} size={13} className="shrink-0" />
               <span translate="no" className="truncate">
                 {run.label}
               </span>
             </span>
           )}
-          <Button size="sm" variant="primary" disabled={!text.trim() || busy || !can} onClick={() => void send(text)} title={`${MOD}Enter`} icon={busy ? <Throbber size={14} /> : doing ? <WandSparkles size={14} /> : <ArrowUp size={14} />}>
+          <Button size="sm" variant="primary" disabled={!text.trim() || busy || !can} onClick={() => void send(text)} title={`${MOD}Enter`} icon={busy ? <Throbber size={14} /> : doing ? <Bot size={15} /> : <ArrowUp size={14} />}>
             {doing ? 'Do it' : 'Ask'}
           </Button>
         </div>
       </div>
-      {!doing && (
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {(paper ? QUICK_PAPER : picked?.image ? QUICK_IMAGE : QUICK).map((w) => (
-            <button
-              key={w}
-              disabled={!can || busy}
-              onClick={() => void send(tr(QUICK_WORDS[w]))}
-              className="rounded-full border border-line px-3 py-1 text-[12.5px] text-fg-2 transition-colors hover:border-line-2 hover:bg-bg-2 hover:text-fg disabled:pointer-events-none disabled:opacity-45"
-            >
-              {w}
-            </button>
-          ))}
-        </div>
-      )}
-      {doing ? (
-        <p className="mt-4 flex items-start gap-2 text-[12.5px] leading-relaxed text-fg-3">
-          <ShieldCheck size={15} className="mt-0.5 shrink-0" />
-          <span>The agent gets this page in a tab of its own, with your sign-ins on this site and only the browser, and asks before it sends, posts, deletes or pays. You watch it work in the page’s place.</span>
-        </p>
-      ) : (
-        <p className="mt-4 text-[12.5px] leading-relaxed text-fg-3">
-          {paper ? 'The agent gets the paper as a file, only when you ask: its record and the text of an open copy, else what is on the page. It cannot use the page itself.' : 'The agent gets a copy of what is on the page. It cannot use the page itself. Pick Do to have an agent work in the page.'}
-        </p>
-      )}
     </div>
   );
 }
@@ -358,14 +354,33 @@ function Start({ tab, onStarted }: { tab: BrowserTab; onStarted: (key: string) =
 export function BrowserAskPanel({ tab, onClose, onStarted, onWatch }: { tab: BrowserTab; onClose: () => void; onStarted: (key: string) => void; onWatch: (key: string) => void }) {
   const at = useBrowserAsk((s) => s.byTab[tab.id]);
   const key = at?.key ?? null;
+  const mode = useAskMode((s) => s.mode);
+  const picked = useBrowserAsk((s) => s.picked[tab.id]);
+  const paper = picked?.paper && picked.url === tab.url;
   return (
-    <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col bg-bg-1">
-      <div className="flex h-11 shrink-0 items-center gap-1 border-b border-line pr-2 pl-4">
-        {at?.do ? <WandSparkles size={15} className="mr-1 shrink-0 text-accent" /> : <Sparkles size={15} className="mr-1 shrink-0 text-accent" />}
-        <div className="shrink-0 text-[14px] font-semibold">Ask</div>
-        <div translate="no" className="ml-1.5 min-w-0 flex-1 truncate text-[12.5px] text-fg-3">
-          {at?.title || tab.title || tab.url}
-        </div>
+    <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col bg-sidebar">
+      <div className="flex min-h-14 shrink-0 items-center gap-1 border-b border-line py-2 pr-2 pl-4">
+        {!key && !at?.pending && !paper ? (
+          <div className="min-w-0 flex-1">
+            <Segmented<AskMode>
+              label="Ask"
+              value={mode}
+              onChange={setAskMode}
+              options={[
+                { value: 'ask', label: 'Ask', icon: <MessageSquare size={15} /> },
+                { value: 'do', label: 'Do', icon: <Bot size={16} /> },
+              ]}
+            />
+          </div>
+        ) : (
+          <>
+            {at?.do ? <Bot size={16} className="mr-1 shrink-0 text-accent" /> : <MessageSquare size={15} className="mr-1 shrink-0 text-accent" />}
+            <div className="shrink-0 text-[14px] font-semibold">{at?.do ? 'Do' : 'Ask'}</div>
+            <div translate="no" className="ml-1.5 min-w-0 flex-1 truncate text-[12.5px] text-fg-2">
+              {at?.title || tab.title || tab.url}
+            </div>
+          </>
+        )}
         {key && at?.do && (
           <IconButton label="Watch it work" size="sm" onClick={() => onWatch(key)}>
             <MonitorPlay size={15} />

@@ -13,6 +13,8 @@ Comment l’app s’affiche et se comporte pour vous, et comment elle se met à 
 
 ## Choisir le mode sombre, clair ou celui de votre appareil
 
+Dans **Paramètres**, recherchez une section ou une option par son nom. Sous le champ de recherche, **Apparence**, **Langue**, **Animations** et **Taille du texte** indiquent les valeurs actuelles sur cet appareil. Sélectionnez-en une pour accéder directement au réglage.
+
 Ouvrez [Paramètres → App → Général](/settings?s=general&find=Appearance). Le groupe **Apparence** a un sélecteur à côté de son titre :
 
 - **Sombre** : toujours un thème sombre.
@@ -23,7 +25,7 @@ Le mode est conservé dans ce navigateur : votre téléphone et votre ordinateur
 
 ## Choisir un thème
 
-Sous le titre, dans l’encadré du groupe, les thèmes apparaissent sous forme de petites images de l’app à leurs couleurs, sur deux rangées : **Sombre** et **Clair**. Chaque image a un menu (⋯, affiché au survol sur un ordinateur).
+Les aperçus **Sombre** et **Clair** montrent le thème choisi pour chaque mode. Sélectionnez un aperçu pour changer de mode. Sous chaque aperçu, une coche indique le thème sélectionné. Chaque thème a son propre menu (⋯).
 
 ![Les images des thèmes, avec le menu de l’une d’elles ouvert : Créer une copie à modifier et Copier pour partager](images/app-theme-menu.webp)
 
@@ -37,10 +39,10 @@ Quatre thèmes sont fournis avec l’app :
 Cliquez sur un thème pour l’utiliser. Il devient le thème de son mode, et le mode passe sur celui-ci (sauf si le mode est **Système** : le thème s’affiche alors chaque fois que votre appareil est dans ce mode).
 
 - Chaque mode garde son propre choix : vous pouvez avoir Minuit la nuit et Sauge le jour.
-- Quand **Système** est activé, les rangées indiquent lequel est « affiché maintenant ».
-- Saisir le nom d’un thème dans la zone de recherche le trouve aussi, et le choisir y bascule.
+- En mode **Système**, l’aperçu actif indique quel thème est affiché.
+- Pour changer de thème par son nom, appuyez sur Ctrl+K (⌘K sur Mac), saisissez le nom et choisissez le thème.
 
-Le menu de chaque image (⋯) propose :
+Ouvrez ⋯ à côté d’un thème pour afficher les options suivantes.
 
 - **Créer une copie à modifier** : ouvre l’éditeur de thème avec une copie du thème.
 - **Copier pour partager** : copie le thème sous forme de texte, à importer ailleurs.
@@ -91,7 +93,7 @@ Le thème est ajouté aux vôtres et utilisé aussitôt. Si le texte n’est pas
 
 ## Changer de langue
 
-[Paramètres → App → Général → Apparence → Langue](/settings?s=general&find=Language) est un menu qui propose les langues dans lesquelles l’app est affichée.
+[Paramètres → App → Général → Préférences → Langue](/settings?s=general&find=Language) est un menu qui propose les langues dans lesquelles l’app est affichée.
 
 ![Le menu Langue ouvert, avec les huit langues dans lesquelles l’app est affichée](images/app-language.webp)
 
@@ -120,9 +122,9 @@ Les agents vous écrivent dans la langue que vous choisissez : on le leur demand
 
 ## Choisir la part de mouvement
 
-[Paramètres → App → Général → Apparence → Mouvement](/settings?s=general&find=Motion) détermine la part de l’app qui bouge sur cet appareil.
+[Paramètres → App → Général → Préférences → Animations](/settings?s=general&find=Motion) détermine la part de l’app qui bouge sur cet appareil.
 
-![Les lignes Langue, Mouvement et Taille du texte du groupe Apparence](images/app-motion.webp)
+![Les lignes Langue, Animations et Taille du texte du groupe Préférences](images/app-motion.webp)
 
 Quelques exemples de ce qui bouge :
 
@@ -166,7 +168,7 @@ Un panneau latéral (les détails d’une session sur un écran étroit, le pann
 
 ## Agrandir le texte
 
-Si le texte est petit à lire, par exemple sur un téléphone, [Paramètres → App → Général → Apparence → Taille du texte](/settings?s=general&find=Text%20size) l’agrandit sur cet appareil :
+Si le texte est petit à lire, par exemple sur un téléphone, [Paramètres → App → Général → Préférences → Taille du texte](/settings?s=general&find=Text%20size) l’agrandit sur cet appareil :
 
 | Choix | Taille |
 | --- | --- |
@@ -659,7 +661,7 @@ Une personne qui n’est pas admin trouve une app plus réduite : les projets, p
 - son nom, son nom d’utilisateur et son rôle, et ce qu’elle peut faire (**Ce que vous pouvez faire**) ;
 - ce qu’elle a dépensé ce mois-ci sur son budget ;
 - **Changer le mot de passe** (le sien, avec l’actuel) et **Se déconnecter** ;
-- **Apparence** (thème et langue pour son navigateur).
+- **Apparence** et **Préférences** (thème et langue pour son navigateur).
 
 Un compte admin voit tout ce que vous voyez.
 
@@ -730,3 +732,4 @@ Le reste est conservé par l’app et est identique sur tous les appareils : les
 - « Comment une personne qui a un compte se connecte-t-elle, et que peuvent faire ses agents ? »
 - « Garde les lignes animées quand je trie un tableau, mais ouvre les résultats d’outils instantanément. » ou « Désactive les animations sur cet appareil. »
 - « Agrandis le texte sur cet appareil. » ou « Règle la Taille du texte sur Plus grand. »
+- « Comment accéder directement à Taille du texte depuis la liste des paramètres sur mon téléphone ? »

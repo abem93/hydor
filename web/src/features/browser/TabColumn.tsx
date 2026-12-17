@@ -2,12 +2,13 @@
 // at work, and your tabs, one row each. Ctrl+B folds it away. An agent's row shows its browser in the page's place
 // (the page column and the right column take it over); a click on one of your tabs leaves it again.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Bookmark, Check, ChevronDown, ChevronRight, Columns2, Copy, CopyPlus, Ellipsis, FolderMinus, Folders, Link, Moon, Palette, Pencil, Plus, RotateCcw, RotateCw, Sparkles, Sun, Ungroup, VenetianMask, X, XCircle } from 'lucide-react';
+import { Bookmark, Bot, Check, ChevronDown, ChevronRight, Clock, Columns2, Copy, CopyPlus, Ellipsis, Folder, FolderMinus, Folders, Link, Moon, Palette, Pencil, Plus, RotateCcw, RotateCw, Sparkles, Sun, Ungroup, VenetianMask, X, XCircle } from 'lucide-react';
 import { GROUP_COLORS, inTabOrder, type BrowserGroup, type BrowserView, type GroupColor, type LaterItem } from '@shared/browser';
 import { Throbber } from '../../components/ui';
 import { ContextMenu, isMenuKey, type ContextMenuAt, type MenuEntry } from '../pages/common/menus';
 import { toast, useSessions } from '../../lib/store';
 import { AgentIcon } from '../../components/AgentIcon';
+import { MOD } from '../../lib/format';
 import { tr } from '../../i18n/runtime';
 import { FadeText } from '../../components/FadeText';
 import { cx } from '../../components/ui';
@@ -34,15 +35,15 @@ function markdownLink(title: string, url: string): string {
 function Label({ children, open, onToggle, hint, actions, icon, tone }: { children: string; open: boolean; onToggle: () => void; hint?: string; actions?: ReactNode; icon?: ReactNode; tone?: string }) {
   return (
     <div className="group flex h-7 items-center pr-1.5">
-      <button onClick={onToggle} aria-expanded={open} className={cx('flex h-7 min-w-0 flex-1 items-center gap-1 pl-3.5 text-left text-[12px]', tone ?? 'text-fg-3 hover:text-fg-2')}>
+      <button onClick={onToggle} aria-expanded={open} className={cx('flex h-7 min-w-0 flex-1 items-center gap-2 pl-4 text-left text-[12px] font-medium', tone ?? 'text-fg-2 hover:text-fg')}>
         {icon}
-        <span>{children}</span>
-        {hint && <span className="tnum">{hint}</span>}
+        <span className="truncate">{children}</span>
+        {hint && <span className="tnum text-fg-3">{hint}</span>}
         <span className="flex-1" />
       </button>
       {actions}
       <button onClick={onToggle} tabIndex={-1} aria-hidden className="flex h-7 w-6 items-center justify-center text-fg-3 hover:text-fg-2">
-        {open ? <ChevronDown size={13} className="opacity-0 group-hover:opacity-100" /> : <ChevronRight size={13} />}
+        {open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
       </button>
     </div>
   );
@@ -66,29 +67,30 @@ function AgentRow({ b, selected, onOpen, onMenu }: { b: AgentBrowser; selected: 
         }
       }}
       title={titleOf(b, s?.title)}
-      className={cx('group relative flex h-[46px] w-full items-center gap-2.5 rounded-lg pr-2 pl-3 text-left transition-colors', selected ? 'bg-bg-2' : 'hover:bg-bg-2/60')}>
+      aria-pressed={selected}
+      className={cx('group relative flex h-12 w-full items-center gap-2.5 rounded-lg px-2 text-left transition-colors', selected ? 'bg-bg-2' : 'hover:bg-bg-2/60')}>
       {selected && <span className={cx('absolute top-2 bottom-2 left-0 w-0.5 rounded-full', waits ? 'bg-warn' : 'bg-accent')} />}
-      <span className="relative flex h-6 w-6 shrink-0 items-center justify-center">
-        {s ? <AgentIcon agent={s.agent} name={s.acpName} size={18} spinning={busy && !waits} /> : <AgentIcon agent="claude" size={18} />}
-        {(waits || busy) && <span className={cx('absolute -right-0.5 -bottom-0.5 h-2 w-2 rounded-full ring-2 ring-sidebar', waits ? 'bg-warn' : 'bg-busy')} />}
+      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent">
+        {s ? <AgentIcon agent={s.agent} name={s.acpName} size={17} spinning={busy && !waits} /> : <Bot size={17} />}
       </span>
       <span className="min-w-0 flex-1">
-        <FadeText text={titleOf(b, s?.title)} className="text-[13.5px] leading-tight" />
-        <span className={cx('block truncate text-[12px] leading-tight', waits ? 'text-warn' : 'text-fg-3')}>{st.text}</span>
+        <FadeText text={titleOf(b, s?.title)} className="text-[13px] leading-snug font-medium" />
+        <span translate={!waits && typeof b.busy === 'string' ? 'no' : undefined} className={cx('block truncate text-[12px] leading-snug', waits ? 'text-warn' : 'text-fg-3')}>{st.text}</span>
       </span>
+      {(waits || busy) && <span className={cx('size-2 shrink-0 rounded-full', waits ? 'bg-warn' : 'bg-busy')} />}
     </button>
   );
 }
 
 /** The colours of a group: its mark, and the line down its tabs (written out so the stylesheet has them). */
-const TONE: Record<GroupColor, { dot: string; line: string; label: string }> = {
-  grey: { dot: 'bg-fg-3', line: 'border-fg-3', label: 'Grey' },
-  blue: { dot: 'bg-info', line: 'border-info', label: 'Blue' },
-  green: { dot: 'bg-ok', line: 'border-ok', label: 'Green' },
-  amber: { dot: 'bg-warn', line: 'border-warn', label: 'Amber' },
-  orange: { dot: 'bg-claude', line: 'border-claude', label: 'Orange' },
-  red: { dot: 'bg-err', line: 'border-err', label: 'Red' },
-  purple: { dot: 'bg-codex', line: 'border-codex', label: 'Purple' },
+const TONE: Record<GroupColor, { dot: string; icon: string; line: string; label: string }> = {
+  grey: { dot: 'bg-fg-3', icon: 'text-fg-3', line: 'border-fg-3', label: 'Grey' },
+  blue: { dot: 'bg-info', icon: 'text-info', line: 'border-info', label: 'Blue' },
+  green: { dot: 'bg-ok', icon: 'text-ok', line: 'border-ok', label: 'Green' },
+  amber: { dot: 'bg-warn', icon: 'text-warn', line: 'border-warn', label: 'Amber' },
+  orange: { dot: 'bg-claude', icon: 'text-claude', line: 'border-claude', label: 'Orange' },
+  red: { dot: 'bg-err', icon: 'text-err', line: 'border-err', label: 'Red' },
+  purple: { dot: 'bg-codex', icon: 'text-codex', line: 'border-codex', label: 'Purple' },
 };
 
 type Tab = BrowserView['tabs'][number];
@@ -123,6 +125,7 @@ function TabRow({ t, on, watching, onLeave, onMenu, onPick, ghost }: { t: Tab; o
         !t.active && void switchTab(t.id);
       }}
       onKeyDown={(e) => {
+        if (e.currentTarget !== e.target) return;
         if (e.key === 'Enter' || e.key === ' ') (e.preventDefault(), watching && onLeave(), void switchTab(t.id));
         else if (isMenuKey(e)) {
           e.preventDefault();
@@ -135,7 +138,7 @@ function TabRow({ t, on, watching, onLeave, onMenu, onPick, ghost }: { t: Tab; o
       onMouseDown={(e) => e.button === 1 && e.preventDefault()}
       onAuxClick={(e) => e.button === 1 && (e.preventDefault(), void closeTab(t.id))}
       className={cx(
-        'group press flex h-[34px] cursor-default items-center gap-2.5 rounded-lg pr-1 pl-2.5 text-[13px] transition-colors select-none',
+        'group press flex h-9 cursor-default items-center gap-2 rounded-lg pr-1 pl-2 text-[13px] transition-colors select-none',
         ghost && 'pointer-events-none',
         picked && 'ring-1 ring-accent/50 ring-inset',
         on ? (t.private ? 'bg-codex/12 font-medium text-fg' : 'bg-bg-2 font-medium text-fg') : t.private ? 'bg-codex/5 text-fg-2 hover:bg-codex/10 hover:text-fg' : 'text-fg-2 hover:bg-bg-2/60 hover:text-fg',
@@ -168,7 +171,7 @@ function TabRow({ t, on, watching, onLeave, onMenu, onPick, ghost }: { t: Tab; o
         title="Close tab"
         tabIndex={ghost ? -1 : undefined}
         onClick={(e) => (e.stopPropagation(), void closeTab(t.id))}
-        className={cx('h-6 w-6 shrink-0 items-center justify-center rounded-md text-fg-3 hover:bg-bg-3 hover:text-fg', on ? 'flex' : 'hidden group-hover:flex group-focus-within:flex')}
+        className={cx('flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-fg-3 hover:bg-bg-3 hover:text-fg', !on && 'opacity-50 group-hover:opacity-100 group-focus-within:opacity-100')}
       >
         <X size={14} />
       </button>
@@ -177,7 +180,7 @@ function TabRow({ t, on, watching, onLeave, onMenu, onPick, ghost }: { t: Tab; o
 }
 
 /** A group's header: its colour, name and how many tabs it has; a click folds it, a double click renames it, and it has a menu of its own. */
-function GroupHeader({ g, count, over, renaming, onRename, onMenu }: { g: BrowserGroup; count: number; over: boolean; renaming: boolean; onRename: (done: boolean) => void; onMenu: (at: ContextMenuAt) => void }) {
+function GroupHeader({ g, count, over, renaming, onRename, onNew, onMenu }: { g: BrowserGroup; count: number; over: boolean; renaming: boolean; onRename: (done: boolean) => void; onNew: () => void; onMenu: (at: ContextMenuAt) => void }) {
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (renaming) input.current?.select();
@@ -185,15 +188,9 @@ function GroupHeader({ g, count, over, renaming, onRename, onMenu }: { g: Browse
   const toggle = () => void editGroup(g.id, { folded: !g.folded });
   return (
     <div
-      role="button"
-      tabIndex={0}
-      aria-expanded={!g.folded}
-      onClick={() => !renaming && toggle()}
-      onDoubleClick={() => onRename(false)}
       onKeyDown={(e) => {
         if (renaming) return;
-        if (e.key === 'Enter' || e.key === ' ') (e.preventDefault(), toggle());
-        else if (e.key === 'F2') (e.preventDefault(), onRename(false));
+        if (e.key === 'F2') (e.preventDefault(), onRename(false));
         else if (isMenuKey(e)) {
           e.preventDefault();
           const r = e.currentTarget.getBoundingClientRect();
@@ -201,10 +198,8 @@ function GroupHeader({ g, count, over, renaming, onRename, onMenu }: { g: Browse
         }
       }}
       onContextMenu={(e) => (e.preventDefault(), onMenu({ x: e.clientX, y: e.clientY }))}
-      className={cx('group mt-0.5 flex h-[30px] cursor-default items-center gap-2 rounded-lg pr-1 pl-2 text-[13px] transition-colors select-none', over ? 'bg-accent-soft' : 'hover:bg-bg-2/60')}
+      className={cx('group mt-1 flex h-8 cursor-default items-center gap-1.5 rounded-lg pr-1 pl-1.5 text-[13px] transition-colors select-none', over ? 'bg-accent-soft' : 'hover:bg-bg-2/60')}
     >
-      <ChevronRight size={13} className={cx('shrink-0 text-fg-3 transition-transform', !g.folded && 'rotate-90')} />
-      <span className={cx('h-2.5 w-2.5 shrink-0 rounded-full', TONE[g.color].dot)} aria-hidden />
       {renaming ? (
         <input
           ref={input}
@@ -228,11 +223,30 @@ function GroupHeader({ g, count, over, renaming, onRename, onMenu }: { g: Browse
           className="h-6 min-w-0 flex-1 rounded-md border border-line bg-bg px-1.5 text-[13px] text-fg outline-none focus:border-accent"
         />
       ) : (
-        <span translate="no" className={cx('min-w-0 flex-1 truncate font-medium', !g.name && 'text-fg-3')}>
-          {g.name || 'Unnamed group'}
-        </span>
+        <button
+          aria-expanded={!g.folded}
+          onClick={toggle}
+          onDoubleClick={() => onRename(false)}
+          className="flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-lg text-left"
+        >
+          <ChevronRight size={13} className={cx('shrink-0 text-fg-3 transition-transform', !g.folded && 'rotate-90')} />
+          <Folder size={15} className={cx('shrink-0 fill-current/15', TONE[g.color].icon)} aria-hidden />
+          <span translate={g.name ? 'no' : undefined} title={g.name} className={cx('min-w-0 flex-1 truncate font-medium', !g.name && 'text-fg-3')}>
+            {g.name || 'Unnamed group'}
+          </span>
+          <span className="tnum shrink-0 text-[12px] text-fg-3">{count}</span>
+        </button>
       )}
-      {!renaming && <span className="tnum shrink-0 text-[12px] text-fg-3">{count}</span>}
+      {!renaming && (
+        <button
+          aria-label="New tab in group"
+          title="New tab in group"
+          onClick={onNew}
+          className="grid size-6 shrink-0 place-items-center rounded-md text-fg-2 hover:bg-bg-3 hover:text-fg"
+        >
+          <Plus size={15} />
+        </button>
+      )}
       {!renaming && (
         <button
           aria-label="More about this group"
@@ -293,8 +307,8 @@ function ReadLater({ onOpen }: { onOpen: (url: string) => void }) {
   const isOpen = open ?? waiting > 0;
   if (!loaded) return null;
   return (
-    <div className="mt-2">
-      <Label open={isOpen} onToggle={() => setOpen(!isOpen)} hint={waiting ? String(waiting) : undefined}>
+    <div className="mt-3 border-t border-line pt-2">
+      <Label icon={<Clock size={14} />} open={isOpen} onToggle={() => setOpen(!isOpen)} hint={waiting ? String(waiting) : undefined}>
         Read later
       </Label>
       {isOpen && (
@@ -477,11 +491,19 @@ export function TabColumn({ view, watching, onWatch, onLeave }: { view: BrowserV
 
   return (
     <nav aria-label="Browser tabs" className="relative flex h-full shrink-0 flex-col border-r border-line bg-sidebar" style={{ width }}>
+      <button
+        title={`New tab (${MOD}T)`}
+        onClick={() => (watching && onLeave(), setTabsOpen(true), void newTab())}
+        className="press mx-3 mb-1 flex h-9 shrink-0 items-center gap-2 rounded-[10px] border border-line bg-bg-2 px-3 text-left text-[13px] font-medium hover:bg-bg-3"
+      >
+        <Plus size={16} />
+        New tab
+      </button>
       <ColumnScroll className="flex flex-col pb-3">
         <PinnedTiles />
         {browsers.length > 0 && (
           <div className="mt-2">
-            <Label open={agentsOpen} onToggle={() => setAgentsOpen((o) => !o)}>
+            <Label hint={String(browsers.length)} open={agentsOpen} onToggle={() => setAgentsOpen((o) => !o)}>
               Agents at work
             </Label>
             {agentsOpen && (
@@ -532,6 +554,7 @@ export function TabColumn({ view, watching, onWatch, onLeave }: { view: BrowserV
         <div className="mt-2">
           <Label
             open={tabsOpen}
+            hint={String(rows.length)}
             onToggle={() => setTabsOpen((o) => !o)}
             actions={
               <button
@@ -539,7 +562,7 @@ export function TabColumn({ view, watching, onWatch, onLeave }: { view: BrowserV
                 title="Group my tabs with AI: the tabs’ titles and addresses go to the helper model"
                 disabled={grouping}
                 onClick={() => void groupWithAi()}
-                className={cx('flex h-6 w-6 items-center justify-center rounded-md text-fg-3 hover:bg-bg-2 hover:text-fg disabled:hover:bg-transparent', !grouping && 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100')}
+                className="flex size-6 items-center justify-center rounded-md text-fg-3 hover:bg-bg-2 hover:text-fg disabled:hover:bg-transparent"
               >
                 {grouping ? <Throbber size={13} /> : <Sparkles size={13} />}
               </button>
@@ -590,6 +613,7 @@ export function TabColumn({ view, watching, onWatch, onLeave }: { view: BrowserV
                       count={view.tabs.filter((t) => t.group === g.id).length}
                       over={overGroup === g.id}
                       renaming={renaming === g.id}
+                      onNew={() => (watching && onLeave(), void newTabIn(g.id))}
                       onRename={(done) => setRenaming(done ? null : g.id)}
                       onMenu={(at) => setMenu({ at, group: g.id })}
                     />
@@ -597,10 +621,6 @@ export function TabColumn({ view, watching, onWatch, onLeave }: { view: BrowserV
                   </div>
                 );
               })}
-              <button onClick={() => (watching && onLeave(), void newTab())} className="flex h-[34px] w-full items-center gap-2.5 rounded-lg pl-2.5 text-left text-[13px] text-fg-3 transition-colors hover:bg-bg-2/60 hover:text-fg-2">
-                <Plus size={16} />
-                New tab
-              </button>
             </div>
           )}
         </div>

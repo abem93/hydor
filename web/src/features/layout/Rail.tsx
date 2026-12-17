@@ -2,7 +2,7 @@
 // sidebar), Files, the sections (Browser, Projects, Agents, Apps, Git, Experiments, Jobs), the inbox right under them, then, below
 // a gap, the tools (Usage, System, Settings, Help); a tooltip beside an icon names it (and its key) under the pointer or
 // the keyboard's focus. The sections and the tools each keep the order you drag them into, on every device.
-// Files stays below Sessions. Search lives in the workspace bar. The phone drawer (Sidebar.tsx) keeps both in the shared order.
+// Files stays below Sessions. Search lives in each page's toolbar. The phone drawer (Sidebar.tsx) keeps both in the shared order.
 import { cloneElement, createContext, isValidElement, memo, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'wouter';
@@ -17,6 +17,7 @@ import { MOD } from '../../lib/format';
 import { go, sessionPath } from '../../lib/nav';
 import { isStartingKey } from '../../lib/starting';
 import { useApp, useSessions, useUI } from '../../lib/store';
+import { Logo } from '../../components/Logo';
 import { Count } from '../../components/Count';
 import { cx, Kbd, MenuItem, Popover, useMediaQuery } from '../../components/ui';
 import { openPalette } from '../palette/CommandPalette';
@@ -316,9 +317,12 @@ export const Rail = memo(function Rail() {
   );
 
   return (
-    <nav data-rail data-tour="tools" data-i18n="nav" aria-label="Tools" className="flex h-full w-[56px] shrink-0 flex-col border-r border-line bg-sidebar pt-[calc(var(--safe-top)+8px)]">
+    <nav data-rail data-tour="tools" data-i18n="nav" aria-label="Tools" className="flex h-full w-[56px] shrink-0 flex-col border-r border-line bg-sidebar pt-[var(--safe-top)]">
       <TipCtx.Provider value={tipApi}>
-      {/* Offline: said beside the logo at the top of the column, or here while no column shows it. */}
+      <div className="grid h-[46px] shrink-0 place-items-center">
+        <Tile label="New session" icon={<Logo size={27} />} onClick={() => go('/')} />
+      </div>
+      {/* Offline: shown here when the open page has no column. */}
       {!connected && !columnShows && (
         <span title="Reconnecting…" className="flex h-8 shrink-0 items-center justify-center text-warn">
           <WifiOff size={15} />

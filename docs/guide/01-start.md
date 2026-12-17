@@ -18,12 +18,12 @@ Each conversation with an agent is a **session**. Sessions keep running when you
 
 ## Find your way around
 
-On a computer, the first two icons on the left are **Sessions** and [**Files**](/files).
+On a computer, **Sessions** and [**Files**](/files) are near the top of the rail on the left.
 
-Administrators also see a bar at the top with two buttons.
+If you’re an administrator, you have two shortcuts.
 
-- Click the Hydor logo on the left to start a new session.
-- Click the magnifying glass at the top right (**Search Hydor**) to open the same search dialog as Ctrl+K (⌘K on a Mac).
+- Click the Hydor logo above **Sessions** to start a new session.
+- Click the magnifying glass (**Search Hydor**) at the right end of any page’s toolbar to open the same search as Ctrl+K (⌘K on a Mac).
 
 To see what runs next, open **Agents** → [**Schedules**](/agents/schedules). To change the theme, choose **Switch between light and dark** in the search box.
 
@@ -43,7 +43,7 @@ The rail is a column of icons; point at one, or move to it with Tab, and a toolt
 
 ![The rail at the left edge, with the tooltip of the Jobs tile and the numbers on Jobs and Inbox](images/start-rail.webp)
 
-The top two icons stay in place.
+**Sessions** and **Files** stay together at the top of the rail, just below the Hydor logo for administrators.
 
 - **Sessions**: shows your sessions in the sidebar.
   - While you are on the start page or in a session, it hides or shows the sidebar (the same as Ctrl+B).
@@ -92,13 +92,13 @@ In a window too short for every tile, the rail scrolls.
 ### Which pages have a column
 
 - The sidebar with your sessions shows only on the start page, in a session and in its review.
-- The **Apps**, **Agents**, **Help** and **Settings** have a column of the same kind, with the logo, their own list (the places of the Apps page and the Agents page, the guide's topics, Settings' sections) and **Hide sidebar**.
+- **Apps**, **Agents**, **Help** and **Settings** each have a column with their own list and **Hide sidebar**. Administrators see the page name at the top of the column.
 - The **Browser** page shows its tabs in a column of its own.
-- The other pages (Projects, Inbox, Usage, System…) use the whole width.
+- On wide screens, **Projects** and **Inbox** have their own navigation that stays in place when you press Ctrl+B. Pages such as **Usage** and **System** use the whole width.
 
 **Ctrl+B** hides or shows the column of the page you are on, and every column has the same width. A column that holds more than fits shows its scroll bar, and its foot fades while there is more below.
 
-While the page reconnects to the app, a crossed-out Wi-Fi icon shows beside the logo at the top of the column, or at the top of the rail when no column is showing (it is hidden, or the page has none).
+While the page reconnects, a crossed-out Wi-Fi icon appears at the top of the column. If no column is visible, look at the top of the rail.
 
 ### The sidebar
 
@@ -108,7 +108,7 @@ The sidebar is the column beside the rail. It holds your sessions, in groups, un
 
 From the top it has:
 
-- The **HYDΩR** logo, with the **Filter and group sessions** button and **Hide sidebar** (Ctrl+B) at the end.
+- **Sessions** for administrators, or the **HYDΩR** logo for other accounts, followed by **Filter and group sessions** and **Hide sidebar** (Ctrl+B).
   - While the sidebar is hidden, the button at the top left of the page shows it again, and the rail stays.
   - On a phone the drawer has the logo, the inbox, the filter button and **Close menu** here instead.
 - A machine switcher, only once you have added other machines in [Settings → Machines](/settings?s=machines).
@@ -515,7 +515,7 @@ Next: [Sessions](/guide/sessions) explains everything you can do in a session.
 
 ## Search everything with Ctrl+K
 
-The search box finds anything in the app as you type, like Spotlight on a Mac. Open it with Ctrl+K (⌘K on a Mac) from any page, except while you type in a code editor or a terminal. On a computer, the magnifying glass at the top right (**Search Hydor**) opens the same search box. If your account has no top bar, choose **Search** on the rail. On a phone, tap **Search** among the tools at the bottom of the drawer. Use the same shortcut or press Esc to close it.
+The search box finds anything in the app as you type, like Spotlight on a Mac. Open it with Ctrl+K (⌘K on a Mac) from any page, except while you type in a code editor or a terminal. On a computer, administrators can also click **Search Hydor** at the right end of the page toolbar. With any other account, choose **Search** on the rail. On a phone, tap **Search** among the tools at the bottom of the drawer. Use the same shortcut or press Esc to close it.
 
 ![The search box with "tram" typed: groups of results on the left, and a preview of the picture picked on the right](images/start-search.webp)
 
@@ -640,24 +640,24 @@ On a Mac, use ⌘ where this table says Ctrl, except for Ctrl+` and Ctrl+Space, 
 
 ## Get help
 
-**Help** on the rail (in the drawer on a phone) opens this guide. Its first page shows a box where you type a question or a few words, a few questions people often ask and **What Hydor can do** (below).
+Open **Help** on the rail or in the phone drawer. The first page shows **Keyboard shortcuts**. Select a row to read the section that explains it. Below the list you’ll find related guides, common questions and **What Hydor can do**.
 
-![Help's first page: the column of topics, the box to ask or search, a few questions to ask, and the cards of What Hydor can do](images/start-help.webp)
+![Help with topics on the left, guide search in the toolbar and keyboard shortcuts beside the topics](images/start-help.webp)
 
 How the guide is laid out:
 
-- **In a wide window** it has a column of the same kind as the sidebar's: the logo and **Hide sidebar** in a row, then **Help home** and every topic, grouped as the first page groups them, each with its icon and the open one marked. With the column hidden, the cards are on the first page too.
-- **In a narrower window or on a phone** the first page's cards open the topics, and **All topics** at the top of a topic goes back.
+- **In a wide window**, choose a topic in the column on the left. The guide opens beside it and marks the current topic. Choose **Keyboard shortcuts** to return to the first page.
+- **On a phone or when the column is hidden**, open **Topics** beside the guide search field to choose from the same list. The back arrow returns to the first page.
 
-Type a question or a few words in the box on its first page:
+Type a question or a few words in the search field at the top of any guide page. You can also choose a question on the first page to fill in the field.
 
-- **Sections that match** show as you type; click one to open it. The search box (Ctrl+K) finds them too. While you type, the questions and **What Hydor can do** step aside.
-- **Press Enter**, or click **Ask**, and an agent answers in a panel beside the guide, with links to the right place. It can also change a setting or set something up for you, once you confirm the change on a card.
+- **Matching sections** appear as you type. Click one, or use ↓ and ↑ then Enter to open it. Esc clears the field. Ctrl+K also finds guide sections.
+- To send your question, choose **Ask an agent** or press Enter with that row selected. An agent answers in a panel with links to the relevant sections. It can change a setting or set something up for you once you confirm on a card.
   - The answer is an ordinary session, with the agent and model you picked last on the start page: ask more in the panel, or open it on its own page with the arrow at the panel's top.
 
 ### What Hydor can do
 
-Under the box, the first page has **What Hydor can do**, a card for each thing people tend to miss: **Bring in from ChatGPT or Claude**, **Apps**, **Make your own app**, **Answer cards**, **Word suggestions**, **Documents, slides and spreadsheets**, **Deep research**, **Work that runs by itself**, **Goals**, **Experiments**, **On your phone** and, in the desktop apps, **A browser of its own**.
+Below the common questions, the first page has **What Hydor can do**, a card for each thing people tend to miss: **Bring in from ChatGPT or Claude**, **Apps**, **Make your own app**, **Answer cards**, **Word suggestions**, **Documents, slides and spreadsheets**, **Deep research**, **Work that runs by itself**, **Goals**, **Experiments**, **On your phone** and, in the desktop apps, **A browser of its own**.
 
 Each card has a line on what it does and what to do first:
 
@@ -669,9 +669,9 @@ The section has an address of its own, [Help → What Hydor can do](/guide#what-
 
 ### Ask from a topic
 
-In a narrow window or on a phone, **Ask an agent** at the top right opens the same panel; so does "Ask an agent about the app" in the search box. The topics are grouped under the box as cards, or in the column in a wide window.
+With the guide search field empty, **Ask an agent** at the top opens the question panel. You can also open it with “Ask an agent about the app” in Hydor’s search box.
 
-In a topic, the box at the top right finds sections and asks an agent too. Each topic opens its sections one at a time (**Open all** shows them all) and ends with things to ask an agent: click one to put it in the panel's box, change it if you like, and send it.
+Open a section to read it, or choose **Open all**. Each topic ends with questions for an agent. Select one to put it in the panel, edit it if you like, then send it.
 
 ### The welcome tour
 
@@ -718,6 +718,7 @@ After the tour, tips point out the rest of the app, one part at a time, the firs
 - "Mark everything in While you were away as seen."
 - "What did my sessions today cost at API prices?"
 - "Where do I find Search on my phone?"
+- "Which keyboard shortcuts in Help let me find a file or search a session?"
 - "Make my search box look only in my sessions and pages."
 - "Can the search box find the page about Lisbon hotels I visited last month?" (in the desktop app: your history, bookmarks and downloads, by their words or what they are about; agents can't look at them, only at the AI chats you keep)
 - "Put Settings first among the tools at the bottom of my rail."

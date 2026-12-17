@@ -17,6 +17,7 @@ import { DiffStat, DiffView } from '../../components/DiffView';
 import { CopyButton } from '../../components/Markdown';
 import { Badge, Button, cx, Dialog, Throbber, Empty, IconButton, inputCls, Segmented, Tabs, useConfirm, useIsMobile, useMediaQuery } from '../../components/ui';
 import { NavButton } from '../layout/PageHeader';
+import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { Composer, handoffName } from './Composer';
 import { WikiCheckpoint } from './WikiCheckpoint';
 import { SessionCtx, ToolRow } from './items';
@@ -162,10 +163,10 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
 
   return (
     <header className="@container shrink-0 border-b border-line pt-[var(--safe-top)]">
-      <div className="flex min-h-14 items-center gap-2 px-3 py-2 sm:px-5 @max-[760px]:flex-wrap @max-[760px]:gap-y-1 @max-[760px]:py-1.5">
+      <div className="flex min-h-14 items-center gap-2 px-3 py-2 sm:px-5 @min-[761px]:min-h-[46px] @min-[761px]:py-1 md:pr-3 @max-[760px]:flex-wrap @max-[760px]:gap-y-1 @max-[760px]:py-1.5">
         <NavButton />
-        <div className="min-w-0 flex-1 @max-[760px]:contents">
-          <div className="flex min-w-0 items-center gap-2 @max-[760px]:flex-1">
+        <div className="min-w-0 flex-1 @max-[760px]:contents @min-[761px]:flex @min-[761px]:items-center @min-[761px]:gap-3">
+          <div className="flex min-w-0 items-center gap-2 @max-[760px]:flex-1 @min-[761px]:max-w-[44%]">
             {renaming ? (
               <input
                 autoFocus
@@ -185,7 +186,7 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
             )}
             <ConfidentialLock s={s} />
           </div>
-          <div className="mt-1 flex min-w-0 items-center gap-1.5 overflow-x-auto text-[12.5px] text-fg-3 [scrollbar-width:none] @max-[760px]:order-last @max-[760px]:mt-0 @max-[760px]:w-full">
+          <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto text-[12.5px] @min-[761px]:flex-1 text-fg-3 [scrollbar-width:none] @max-[760px]:order-last @max-[760px]:mt-0 @max-[760px]:w-full">
             <span translate="no" className="flex max-w-[36%] shrink-0 items-center gap-1.5 font-medium text-fg-2">
               <AgentIcon agent={s.agent} name={s.acpName} size={14} />
               <span className="truncate">{agentName(s.agent, s.acpName)}</span>
@@ -244,6 +245,7 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
             />
           </>
         )}
+        <WorkspaceSearch />
       </div>
       {confirmNode}
       {s.cwd && <PullRequestDialog s={s} open={prOpen} onClose={() => setPrOpen(false)} />}

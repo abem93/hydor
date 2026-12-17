@@ -404,10 +404,10 @@ How it behaves:
 
 ### The bar and the box
 
-A bar runs across the top of the page. At its left, over the tab column, are the app's logo, **New tab** (+) and **Hide tabs** (the same as Ctrl+B), which folds the tab column away until **Show tabs** brings it back. The rest of the bar is for the page you are on:
+**New tab** is at the top of the tab column. **Hide tabs** (Ctrl+B) folds the column away and **Show tabs** brings it back. **Search Hydor** is at the far right of the bar. In a narrow window, **More actions** in the address bar reveals the page tools.
 
 - **Back**, **Forward**, **Reload** and **Home** are at the left of the box. While a page loads, Reload is **Stop**. **Home** opens your home page in the tab you are on, as **New tab** does in a new one.
-- **The box** in the middle is the address bar.
+- In the address bar, **Go** opens an address or searches for words. Pick **Search** to search even for an address. On a website, pick **Ask** to ask about the page or **Delegate** to have an agent work in its own tab. Type your request and press Enter. The picker returns to **Go**.
   - At rest it shows the page's address as its site, with the rest of the address in a paler colour, and the reminder **Ctrl+L**. Click it, or press Ctrl+L, and it shows the whole address to change. What you type there stays while you are in another app; a click into the page puts the address back.
   - Type an address, with or without https:// (`example.com`, `localhost:3000`, `192.168.1.5`, a `file://` address), and press Enter to open it.
   - Anything else you type is searched for with your search engine (Google at first; see [Browser settings](/guide/web#browser-settings)). A shortcut such as `yt` and a space before your words searches that site instead (see [Suggestions](/guide/web#suggestions)).
@@ -487,7 +487,7 @@ The column at the left of the page lists, from the top (**Hide tabs**, or Ctrl+B
   - Ctrl+click (⌘+click on a Mac) or Shift+click picks rows to [ask about several tabs](/guide/web#ask-about-several-tabs). Right-click a row, or press its **⋯**, for the tab's menu (see [Tab groups and the tab menu](/guide/web#tab-groups-and-the-tab-menu)).
   - Tabs you put in a group sit under the group's header, and the sparkles button at the end of the **Tabs** label groups your tabs with AI.
   - A tab that plays sound shows a speaker: click it to mute the tab, and again to hear it. A muted tab keeps its speaker.
-  - **New tab** at the end opens your home page. Closing the last tab leaves a blank one.
+  - **New tab** opens your home page. Press **+** beside a group’s name to open a tab in that group. Closing the last tab leaves a blank one.
 - **Read later**, under the tabs: the pages you set aside (see [Read later](/guide/web#read-later)), newest first, each with its icon and title, and the number waiting.
   - It is folded while nothing waits; its arrow opens it. Click a row to open that page in a new tab.
   - Point at a row for **Mark as read** (it leaves the list) and **Remove**.
@@ -2014,7 +2014,7 @@ Stopping ends what the agent is doing and takes back every session's allowance: 
 - "How do I check whether my saved passwords were in a data breach?" (**Check for breaches** in the **Passwords** panel; agents never see your passwords, so pressing it is yours)
 - "Stop asking me before agents press Send or Delete on sites they're signed in to." (it is Settings → Browser → Ask before sending on signed-in sites; turn it back on the same way)
 - "Is my agents' browser the desktop app's own or a Chromium?"
-- "How do I give an agent the page I'm looking at in the Browser page?" (**Ask about this page** gives it a copy; **Do** in Ask gives it a tab of its own at the page)
+- "How can I ask about the page without letting an agent use it?" (pick **Ask** in the address bar and type your question. The agent gets a copy of the page. **Delegate** gives it a tab of its own.)
 - "Have an agent fill in the form on this page for me." (**Ask** in the bar, then **Do**; it gets a tab of its own, signed in as you on that site, and asks before it sends)
 - "How do I search YouTube or Wikipedia straight from the address bar?" (a search shortcut: type `yt` or `wiki`, a space and your words; **Browser settings** → **Search shortcuts** adds your own)
 - "Make web pages bigger by default, and turn off the spell checker." (**Browser settings** → **Pages** → **Page zoom** and **Check spelling**)

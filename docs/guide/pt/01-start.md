@@ -18,12 +18,12 @@ Cada conversa com um agente é uma **sessão**. As sessões continuam em execuç
 
 ## Conheça a tela
 
-No computador, os dois primeiros ícones à esquerda são **Sessões** e [**Arquivos**](/files).
+No computador, **Sessões** e [**Arquivos**](/files) ficam no alto da barra de ícones à esquerda.
 
-Se você usa uma conta de administrador, também vê uma barra com dois botões na parte superior da tela.
+Com uma conta de administrador, você tem dois atalhos.
 
-- Clique no logotipo do Hydor à esquerda para começar uma nova sessão.
-- A lupa no canto superior direito (**Buscar no Hydor**) e o atalho Ctrl+K (⌘K no Mac) abrem a mesma caixa de pesquisa.
+- Clique no logotipo do Hydor acima de **Sessões** para iniciar uma nova sessão.
+- A lupa à direita da barra de ferramentas de cada página (**Buscar no Hydor**) abre a mesma caixa de pesquisa que Ctrl+K (⌘K no Mac).
 
 Para ver as próximas execuções, abra **Agentes** → [**Agendamentos**](/agents/schedules). Para mudar o tema, escolha **Alternar entre claro e escuro** na caixa de pesquisa.
 
@@ -43,7 +43,7 @@ A barra de ícones é uma coluna de ícones; aponte para um deles, ou vá até e
 
 ![A barra de ícones na borda esquerda, com a dica do bloco Jobs e os números em Jobs e Caixa de entrada](images/start-rail.webp)
 
-Os dois primeiros ícones têm posições fixas.
+**Sessões** e **Arquivos** ficam sempre no alto da barra de ícones, logo abaixo do logotipo do Hydor para administradores.
 
 - **Sessões**: mostra suas sessões na barra lateral.
   - Enquanto você está na página inicial ou em uma sessão, oculta ou mostra a barra lateral (o mesmo que Ctrl+B).
@@ -92,13 +92,13 @@ Em uma janela baixa demais para todos os blocos, a barra de ícones rola.
 ### Quais páginas têm uma coluna
 
 - A barra lateral com suas sessões aparece só na página inicial, em uma sessão e na revisão dela.
-- **Apps**, **Agentes**, **Ajuda** e **Configurações** têm uma coluna do mesmo tipo, com o logo, a própria lista (os lugares da página Apps e da página Agentes, os tópicos do guia, as seções de Configurações) e **Ocultar barra lateral**.
+- **Apps**, **Agentes**, **Ajuda** e **Configurações** têm uma coluna com sua própria lista e o botão **Ocultar barra lateral**. Os administradores veem o nome da página no alto da coluna.
 - A página **Navegador** mostra suas abas em uma coluna própria.
-- As outras páginas (Projetos, Caixa de entrada, Uso, Sistema…) usam a largura toda.
+- Em telas largas, **Projetos** e **Caixa de entrada** têm navegação própria, que continua visível quando você pressiona Ctrl+B. Páginas como **Uso** e **Sistema** ocupam toda a largura.
 
 **Ctrl+B** oculta ou mostra a coluna da página em que você está, e todas as colunas têm a mesma largura. Uma coluna que contém mais do que cabe mostra sua barra de rolagem, e o pé dela esmaece enquanto há mais conteúdo abaixo.
 
-Enquanto a página se reconecta ao app, um ícone de Wi-Fi riscado aparece ao lado do logo no alto da coluna, ou no alto da barra de ícones quando nenhuma coluna está visível (ela está oculta, ou a página não tem uma).
+Enquanto a página se reconecta, um ícone de Wi-Fi riscado aparece no alto da coluna. Se nenhuma coluna estiver visível, ele aparece no alto da barra de ícones.
 
 ### A barra lateral
 
@@ -108,7 +108,7 @@ A barra lateral é a coluna ao lado da barra de ícones. Ela guarda suas sessõe
 
 De cima para baixo, ela tem:
 
-- O logo **HYDΩR**, com o botão **Filtrar e agrupar sessões** e **Ocultar barra lateral** (Ctrl+B) no final.
+- **Sessões** para administradores ou o logotipo **HYDΩR** para as demais contas. Ao lado ficam **Filtrar e agrupar sessões** e **Ocultar barra lateral** (Ctrl+B).
   - Enquanto a barra lateral está oculta, o botão no canto superior esquerdo da página a mostra de novo, e a barra de ícones continua lá.
   - No celular, a gaveta tem aqui, em vez disso, o logo, a caixa de entrada, o botão de filtro e **Fechar menu**.
 - Um seletor de máquinas, só depois que você adicionar outras máquinas em [Configurações → Máquinas](/settings?s=machines).
@@ -515,7 +515,7 @@ Próximo: [Sessões](/guide/sessions) explica tudo o que você pode fazer em uma
 
 ## Pesquise tudo com Ctrl+K
 
-A caixa de pesquisa encontra qualquer coisa no app enquanto você digita, como o Spotlight no Mac. Abra-a com Ctrl+K (⌘K no Mac) em qualquer página, exceto enquanto você digita em um editor de código ou em um terminal. No computador, a lupa no canto superior direito (**Buscar no Hydor**) abre a mesma caixa de pesquisa. Se a sua conta não tiver essa barra, escolha **Pesquisa** na barra de ícones. No celular, toque em **Pesquisa** entre as ferramentas na parte de baixo da gaveta. Use o mesmo atalho ou pressione Esc para fechar a caixa de pesquisa.
+A caixa de pesquisa encontra qualquer coisa no app enquanto você digita, como o Spotlight no Mac. Abra-a com Ctrl+K (⌘K no Mac) em qualquer página, exceto enquanto você digita em um editor de código ou em um terminal. No computador, administradores também podem clicar em **Buscar no Hydor** à direita da barra de ferramentas da página. Com outra conta, escolha **Pesquisa** na barra de ícones. No celular, toque em **Pesquisa** entre as ferramentas na parte de baixo da gaveta. Use o mesmo atalho ou pressione Esc para fechar a caixa de pesquisa.
 
 ![A caixa de pesquisa com “bonde” digitado: grupos de resultados à esquerda e uma prévia da imagem escolhida à direita](images/start-search.webp)
 
@@ -640,24 +640,24 @@ Em um Mac, use ⌘ onde a tabela diz Ctrl, exceto em Ctrl+` e Ctrl+Space, que co
 
 ## Obter ajuda
 
-**Ajuda** na barra de ícones (no menu lateral no celular) abre este guia. A primeira página mostra uma caixa onde você digita uma pergunta ou algumas palavras, algumas perguntas que as pessoas costumam fazer e **O que o Hydor pode fazer** (abaixo).
+Abra **Ajuda** na barra de ícones ou no menu lateral do celular. A primeira página mostra os **Atalhos de teclado**. Escolha uma linha para ler a seção que explica o atalho. Abaixo você encontra guias relacionados, perguntas frequentes e **O que o Hydor pode fazer**.
 
-![Primeira página da Ajuda: a coluna de tópicos, a caixa para perguntar ou buscar, algumas perguntas para fazer e os cartões de O que o Hydor pode fazer](images/start-help.webp)
+![Ajuda com os tópicos à esquerda, a pesquisa no guia na barra de ferramentas e os atalhos de teclado ao lado dos tópicos](images/start-help.webp)
 
 Como o guia está organizado:
 
-- **Em uma janela larga** ele tem uma coluna do mesmo tipo da barra lateral: o logotipo e **Ocultar barra lateral** na mesma linha, depois **Início da Ajuda** e todos os tópicos, agrupados como a primeira página os agrupa, cada um com seu ícone e o que está aberto marcado. Com a coluna oculta, os cartões também aparecem na primeira página.
-- **Em uma janela mais estreita ou no celular** os cartões da primeira página abrem os tópicos, e **Todos os tópicos** no alto de um tópico volta.
+- **Em uma janela larga**, escolha um tópico na coluna esquerda. Ele fica destacado na lista e se abre ao lado dela. Escolha **Atalhos de teclado** para voltar à primeira página.
+- **No celular ou com a coluna oculta**, abra **Assuntos** ao lado do campo de pesquisa do guia para ver a mesma lista. A seta de voltar leva à primeira página.
 
-Digite uma pergunta ou algumas palavras na caixa da primeira página:
+Digite uma pergunta ou algumas palavras no campo de pesquisa no alto de qualquer página do guia. Você também pode escolher uma pergunta frequente na primeira página para preencher o campo.
 
-- **As seções correspondentes** aparecem enquanto você digita; clique em uma para abri-la. A caixa de busca (Ctrl+K) também as encontra. Enquanto você digita, as perguntas e **O que o Hydor pode fazer** saem do caminho.
-- **Pressione Enter** ou clique em **Perguntar**, e um agente responde em um painel ao lado do guia, com links para o lugar certo. Ele também pode mudar uma configuração ou configurar algo para você, depois que você confirmar a mudança em um cartão.
+- **As seções correspondentes** aparecem enquanto você digita. Clique em uma delas ou selecione com ↓ e ↑ e pressione Enter. Esc limpa o campo. Ctrl+K também encontra as seções.
+- Para enviar a pergunta, escolha **Perguntar a um agente** ou pressione Enter com essa linha selecionada. O agente responde em um painel com links para as seções relevantes. Ele também pode alterar uma configuração ou preparar algo para você depois que você confirmar a mudança em um cartão.
   - A resposta é uma sessão comum, com o agente e o modelo que você escolheu por último na página inicial: faça mais perguntas no painel ou abra a sessão em sua própria página com a seta no alto do painel.
 
 ### O que o Hydor pode fazer
 
-Abaixo da caixa, a primeira página tem **O que o Hydor pode fazer**, um cartão para cada coisa que as pessoas costumam deixar passar: **Trazer do ChatGPT ou do Claude**, **Apps**, **Crie seu próprio app**, **Cartões de resposta**, **Sugestões de palavras**, **Documentos, slides e planilhas**, **Pesquisa aprofundada**, **Trabalho que roda sozinho**, **Objetivos**, **Experimentos**, **No seu celular** e, nos apps para computador, **Um navegador próprio**.
+Abaixo das perguntas frequentes, a primeira página mostra **O que o Hydor pode fazer**, um cartão para cada coisa que as pessoas costumam deixar passar: **Trazer do ChatGPT ou do Claude**, **Apps**, **Crie seu próprio app**, **Cartões de resposta**, **Sugestões de palavras**, **Documentos, slides e planilhas**, **Pesquisa aprofundada**, **Trabalho que roda sozinho**, **Objetivos**, **Experimentos**, **No seu celular** e, nos apps para computador, **Um navegador próprio**.
 
 Cada cartão tem uma linha sobre o que faz e o que fazer primeiro:
 
@@ -669,9 +669,9 @@ A seção tem um endereço próprio, [Ajuda → O que o Hydor pode fazer](/guide
 
 ### Perguntar a partir de um tópico
 
-Em uma janela estreita ou no celular, **Perguntar a um agente** no canto superior direito abre o mesmo painel; o mesmo vale para "Perguntar a um agente sobre o app" na caixa de busca. Os tópicos ficam agrupados abaixo da caixa como cartões, ou na coluna em uma janela larga.
+Com o campo de pesquisa vazio, **Perguntar a um agente** no alto do guia abre o painel de perguntas. Você também pode abri-lo com “Perguntar a um agente sobre o app” na pesquisa do Hydor.
 
-Em um tópico, a caixa no canto superior direito encontra seções e também pergunta a um agente. Cada tópico abre suas seções uma de cada vez (**Abrir tudo** mostra todas) e termina com coisas para perguntar a um agente: clique em uma para colocá-la na caixa do painel, altere-a se quiser e envie.
+Abra uma seção ou escolha **Abrir tudo**. Cada tópico termina com perguntas para um agente. Escolha uma para colocá-la no painel, edite se quiser e envie.
 
 ### O tour de boas-vindas
 
@@ -718,6 +718,7 @@ Depois do tour, dicas mostram o resto do app, uma parte de cada vez, na primeira
 - "Marque tudo em Enquanto você estava fora como visto."
 - "Quanto minhas sessões de hoje custaram pelos preços da API?"
 - “Onde encontro a pesquisa no celular?”
+- “Quais atalhos de teclado da Ajuda posso usar para encontrar um arquivo ou pesquisar em uma sessão?”
 - "Faça minha caixa de busca procurar só nas minhas sessões e páginas."
 - "A caixa de busca consegue encontrar a página sobre hotéis em Lisboa que visitei no mês passado?" (no app para computador: seu histórico, favoritos e downloads, pelas palavras ou pelo assunto; os agentes não podem vê-los, apenas os chats de IA que você guarda)
 - "Coloque Configurações em primeiro lugar entre as ferramentas na parte de baixo da minha barra de ícones."

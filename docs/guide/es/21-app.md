@@ -13,6 +13,8 @@ Cómo se ve y se comporta la app para ti, y cómo se mantiene actualizada. Este 
 
 ## Elegir el modo oscuro, el claro o el de tu dispositivo
 
+En **Configuración**, busca una sección u opción por su nombre. Debajo del buscador, **Apariencia**, **Idioma**, **Movimiento** y **Tamaño del texto** muestran los valores actuales en este dispositivo. Elige uno para ir directamente a sus controles.
+
 Abre [Configuración → App → General](/settings?s=general&find=Appearance). El grupo **Apariencia** tiene un interruptor junto a su título:
 
 - **Oscuro**: siempre un tema oscuro.
@@ -23,7 +25,7 @@ El modo se guarda en este navegador, así que tu teléfono y tu computadora pued
 
 ## Elegir un tema
 
-Bajo el título, en el recuadro del grupo, los temas aparecen como imágenes pequeñas de la app con sus colores, en dos filas: **Oscuro** y **Claro**. Cada imagen tiene un menú (⋯, que aparece al pasar el puntero por encima en una computadora).
+Las vistas previas **Oscuro** y **Claro** muestran el tema elegido para cada modo. Selecciona una vista previa para cambiar de modo. Debajo de cada vista previa, una marca indica el tema seleccionado. Cada tema tiene su propio menú (⋯).
 
 ![Las imágenes de los temas, con el menú de uno abierto: Hacer una copia para editar y Copiar para compartir](images/app-theme-menu.webp)
 
@@ -37,10 +39,10 @@ La app incluye cuatro temas:
 Haz clic en un tema para usarlo. Pasa a ser el tema de su modo, y el modo cambia a él (salvo que el modo sea **Sistema**: entonces se muestra siempre que tu dispositivo esté en ese modo).
 
 - Cada modo conserva su propia elección, así que puedes tener Medianoche por la noche y Salvia de día.
-- Con **Sistema** activado, las filas indican cuál se está “mostrando ahora”.
-- Escribir el nombre de un tema en el cuadro de búsqueda también lo encuentra, y al elegirlo se cambia a él.
+- Con **Sistema** activado, la vista previa activa indica qué tema se muestra ahora.
+- Para cambiar de tema por nombre, pulsa Ctrl+K (⌘K en Mac), escribe el nombre y elige el tema.
 
-El menú de cada imagen (⋯) tiene:
+Abre ⋯ junto a un tema para ver estas opciones.
 
 - **Hacer una copia para editar**: abre el editor de temas con una copia del tema.
 - **Copiar para compartir**: copia el tema como texto, para importarlo en otro sitio.
@@ -91,7 +93,7 @@ El tema se añade a los tuyos y se usa al instante. Si el texto no es un tema, l
 
 ## Cambiar el idioma
 
-[Configuración → App → General → Apariencia → Idioma](/settings?s=general&find=Language) es un menú con los idiomas en que se muestra la app.
+[Configuración → App → General → Preferencias → Idioma](/settings?s=general&find=Language) es un menú con los idiomas en que se muestra la app.
 
 ![El menú Idioma abierto, con los ocho idiomas en que se muestra la app](images/app-language.webp)
 
@@ -120,9 +122,9 @@ Los agentes te escriben en el idioma que elijas: se les pide que lo hagan, salvo
 
 ## Elegir cuánto se mueve
 
-[Configuración → App → General → Apariencia → Movimiento](/settings?s=general&find=Motion) decide cuánto se mueve la app en este dispositivo.
+[Configuración → App → General → Preferencias → Movimiento](/settings?s=general&find=Motion) decide cuánto se mueve la app en este dispositivo.
 
-![Las filas Idioma, Movimiento y Tamaño del texto del grupo Apariencia](images/app-motion.webp)
+![Las filas Idioma, Movimiento y Tamaño del texto del grupo Preferencias](images/app-motion.webp)
 
 Algunos ejemplos de lo que se mueve:
 
@@ -166,7 +168,7 @@ Un panel lateral (los detalles de una sesión en una pantalla estrecha, el panel
 
 ## Hacer el texto más grande
 
-Si el texto es pequeño para leer, por ejemplo en un teléfono, [Configuración → App → General → Apariencia → Tamaño del texto](/settings?s=general&find=Text%20size) lo agranda en este dispositivo:
+Si el texto es pequeño para leer, por ejemplo en un teléfono, [Configuración → App → General → Preferencias → Tamaño del texto](/settings?s=general&find=Text%20size) lo agranda en este dispositivo:
 
 | Opción | Tamaño |
 | --- | --- |
@@ -659,7 +661,7 @@ Quien no es administrador encuentra una app más reducida: los proyectos, págin
 - su nombre, nombre de usuario y rol, y lo que puede hacer (**Lo que puedes hacer**);
 - lo que ha gastado este mes de su presupuesto;
 - **Cambiar contraseña** (la suya, con la actual) y **Cerrar sesión**;
-- **Apariencia** (tema e idioma para su navegador).
+- **Apariencia** y **Preferencias** (tema e idioma para su navegador).
 
 Una cuenta de administrador ve todo lo que ves tú.
 
@@ -730,3 +732,4 @@ El resto lo guarda la app y es igual en todos los dispositivos: los temas que cr
 - «¿Cómo inicia sesión alguien con una cuenta y qué pueden hacer sus agentes?»
 - «Mantén el movimiento de las filas cuando ordene una tabla, pero abre los resultados de las herramientas al instante». o «Desactiva las animaciones en este dispositivo».
 - «Haz el texto más grande en este dispositivo». o «Pon Tamaño del texto en Más grande».
+- «¿Cómo voy directamente a Tamaño del texto desde la lista de Configuración del teléfono?»

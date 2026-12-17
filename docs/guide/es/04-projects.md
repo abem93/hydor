@@ -34,7 +34,7 @@ Un proyecto también puede reunir otros proyectos. Eso es un **grupo**: consulta
 
 ## Abrir los detalles de un proyecto
 
-Dónde se muestran los detalles de un proyecto depende de dónde estés. En la sección **Proyectos** (la página Proyectos o la página de un proyecto) son la página propia del proyecto, en el lugar de la lista. Desde cualquier otro sitio (una sesión, Configuración…) se abren en una ventana sobre la página en la que estás, que queda detrás, atenuada. Hay varias formas de llegar:
+Dónde se muestran los detalles de un proyecto depende de dónde estés. En la sección **Proyectos** (la página Proyectos o la página de un proyecto) son la página propia del proyecto. Desde cualquier otro sitio (una sesión, Configuración…) se abren en una ventana sobre la página en la que estás, que queda detrás, atenuada. Hay varias formas de llegar:
 
 - **Desde la página Proyectos**: haz clic en la tarjeta de un proyecto (consulta [Encontrar todos tus proyectos](#find-all-your-projects)). Se abre la página del proyecto.
 - **Desde la barra lateral**: en la lista de sesiones, haz clic en el nombre del proyecto en su encabezado. Su menú ⋯ también tiene **Detalles del proyecto**, como primer elemento.
@@ -61,7 +61,7 @@ Una carpeta que abres en la pestaña **Archivos** también aparece en la direcci
 
 ## Encontrar todos tus proyectos
 
-Abre **Proyectos** desde la barra de iconos o ve a [/projects](/projects). En el teléfono, encontrarás el icono en la cuadrícula de herramientas del panel lateral. La página muestra una tarjeta por proyecto y ocupa todo el ancho, sin una columna junto a la barra de iconos. El título indica cuántos proyectos hay.
+Abre **Proyectos** desde la barra de iconos o ve a [/projects](/projects). En el teléfono, busca el icono entre las herramientas del panel lateral. En una pantalla ancha la lista sigue visible junto al proyecto abierto. Selecciona su nombre para ver el **Resumen** o **Todos los proyectos** para ver las tarjetas y las **Sesiones recientes**. El número junto a cada nombre indica cuántas sesiones tiene.
 
 ![La página Proyectos: una tarjeta por proyecto, con sus sesiones, archivos, trabajo reciente y lo que costaron sus últimas semanas](images/projects-list.webp)
 
@@ -71,13 +71,13 @@ Abre **Proyectos** desde la barra de iconos o ve a [/projects](/projects). En el
 
 Cada tarjeta muestra:
 
-- una banda del color del proyecto con su marca, y etiquetas: **Grupo** para un grupo, y **De Claude Code** o **De Codex** para un proyecto que Hydor encontró (consulta [Proyectos encontrados en Claude Code y Codex](#projects-found-in-claude-code-and-codex));
+- **Grupo** para un grupo, y **De Claude Code** o **De Codex** para un proyecto que Hydor encontró (consulta [Proyectos encontrados en Claude Code y Codex](#projects-found-in-claude-code-and-codex));
 - su nombre, de qué trata (un grupo dice «Reúne» y los nombres de sus proyectos) y su carpeta;
-- lo que contiene: sus sesiones, documentos, habilidades y archivos conservados, y «Compartido con 2 personas» una vez que lo compartes;
+- **Sesiones**, **Archivos guardados** y **Documentos** con sus cantidades. Selecciona un número para abrir la lista de sesiones, **Archivos** o **Memoria** filtrada por documentos. La tarjeta también muestra las habilidades propias del proyecto y con cuántas personas lo compartes.
 - «2 en curso» mientras sus sesiones están trabajando, y un punto cuando una sesión terminó desde la última vez que miraste;
 - cuándo trabajó por última vez, barras pequeñas con los mensajes de sus últimas cuatro semanas y lo que costarían los tokens de esas semanas a precios de la API, como «$12,40» (apunta con el cursor para ver cuántos tokens son; consulta [Cómo se estiman los costos](/guide/usage#how-costs-are-estimated)).
 
-Apunta con el cursor a una tarjeta (en una pantalla táctil siempre están visibles) y **Nueva sesión** empieza una sesión en el proyecto, y **Más** (⋯) tiene el menú del proyecto:
+El lápiz inicia una sesión en el proyecto. **Más** (⋯) abre el menú del proyecto.
 
 - **Abrir su carpeta en Archivos** y, en la app de escritorio, **Mostrar en Finder**, **Mostrar en el Explorador de archivos** o **Mostrar en la carpeta**.
 - **Solo sus sesiones en la barra lateral**.
@@ -209,7 +209,7 @@ Un mensaje indica adónde fue, con **Deshacer**. Para mover muchas sesiones a la
 
 ## Los detalles de un proyecto
 
-Ábrelos como se describe en [Abrir los detalles de un proyecto](#open-a-projects-details). Sus pestañas son **Resumen**, **Archivos**, **Juego** (en proyectos individuales), **Memoria**, **Investigación** (solo en un proyecto que tiene investigación: consulta más abajo), **Habilidades**, **Agentes**, **Reglas** y **Configuración**.
+Ábrelos como se describe en [Abrir los detalles de un proyecto](#open-a-projects-details). Sus pestañas son **Resumen**, **Archivos**, **Juego** (en proyectos individuales), **Memoria**, **Investigación** (solo en un proyecto que tiene investigación: consulta más abajo), **Habilidades**, **Agentes**, **Reglas** y **Configuración**. En la página del proyecto, **Sesiones** muestra primero las conversaciones más recientes. **Archivos** cuenta una sola vez cada elemento guardado y cada archivo en el primer nivel de la carpeta del proyecto.
 
 **Memoria** y **Habilidades** muestran un recuento, salvo en un teléfono, donde las pestañas omiten sus recuentos. En un teléfono (o en una ventana estrecha), las pestañas que no caben están bajo **Más** al final de la fila: tócala para ver un menú con ellas. Mientras una de ellas está abierta, su nombre aparece ahí en lugar de **Más**. Cada pestaña se muestra al instante.
 
@@ -1092,7 +1092,7 @@ Las herramientas de conocimiento nunca muestran los documentos de otro proyecto,
 - “¿Cuáles de mis proyectos vienen de Claude Code o Codex?”
 - “Mueve mi sesión sobre los formularios de impuestos al proyecto Impuestos 2026.”
 - “Saca estas tres sesiones de su proyecto.”
-- “Abre la página Proyectos y ordena mis proyectos por mayor número de sesiones.”
+- “Abre Proyectos y muéstrame las sesiones más recientes de mi proyecto Tesis.”
 - “¿Cuál de mis proyectos lleva un mes sin ninguna sesión?”
 - “Comparte mi proyecto Tesis con cualquiera que tenga el enlace, solo para ver, durante una semana.”
 - “Dale a la cuenta de María acceso de edición a mi proyecto Tesis.”

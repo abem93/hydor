@@ -34,7 +34,7 @@ Um projeto também pode reunir outros projetos. Isso é um **grupo**: veja [Reun
 
 ## Abrir os detalhes de um projeto
 
-Onde os detalhes de um projeto aparecem depende de onde você está. Na seção **Projetos** (a página Projetos ou a página de um projeto), eles são a página própria do projeto, no lugar da lista. De qualquer outro lugar (uma sessão, Configurações…), eles se abrem em uma janela sobre a página em que você está, que fica atrás, escurecida. Há várias maneiras de chegar a eles:
+Onde os detalhes de um projeto aparecem depende de onde você está. Na seção **Projetos** (a página Projetos ou a página de um projeto), eles são a página própria do projeto. De qualquer outro lugar (uma sessão, Configurações…), eles se abrem em uma janela sobre a página em que você está, que fica atrás, escurecida. Há várias maneiras de chegar a eles:
 
 - **Pela página Projetos**: clique no cartão de um projeto (veja [Encontrar todos os seus projetos](#find-all-your-projects)). A página do projeto se abre.
 - **Pela barra lateral**: na lista de sessões, clique no nome do projeto no cabeçalho dele. O menu ⋯ dele também tem **Detalhes do projeto**, como primeiro item.
@@ -61,7 +61,7 @@ Uma pasta que você abre na aba **Arquivos** também fica no endereço, e Voltar
 
 ## Encontrar todos os seus projetos
 
-Abra **Projetos** na barra de ícones ou acesse [/projects](/projects). No celular, o ícone fica na grade de ferramentas da gaveta da barra lateral. A página mostra cada projeto em um cartão e ocupa toda a largura, sem uma coluna ao lado da barra de ícones. O título mostra quantos projetos há.
+Abra **Projetos** na barra de ícones ou acesse [/projects](/projects). No celular, procure o ícone nas ferramentas da barra lateral. Em uma tela larga, a lista continua ao lado do projeto aberto. Selecione o nome para abrir a **Visão geral** ou **Todos os projetos** para ver os cartões e as **Sessões recentes**. O número ao lado de cada nome indica quantas sessões o projeto tem.
 
 ![A página Projetos: um cartão para cada projeto, com suas sessões, arquivos, trabalho recente e o que custaram suas últimas semanas](images/projects-list.webp)
 
@@ -71,13 +71,13 @@ Abra **Projetos** na barra de ícones ou acesse [/projects](/projects). No celul
 
 Cada cartão mostra:
 
-- uma faixa na cor do projeto com sua marca e etiquetas: **Grupo** para um grupo, e **Do Claude Code** ou **Do Codex** para um projeto que o Hydor encontrou (veja [Projetos encontrados no Claude Code e no Codex](#projects-found-in-claude-code-and-codex));
+- **Grupo** para um grupo, e **Do Claude Code** ou **Do Codex** para um projeto que o Hydor encontrou (veja [Projetos encontrados no Claude Code e no Codex](#projects-found-in-claude-code-and-codex));
 - seu nome, do que ele trata (um grupo diz “Reúne” e os nomes de seus projetos) e sua pasta;
-- o que ele contém: suas sessões, documentos, habilidades e arquivos mantidos, e “Compartilhado com 2 pessoas” depois que você o compartilha;
+- **Sessões**, **Arquivos mantidos** e **Documentos** com suas quantidades. Selecione um número para abrir a lista de sessões, **Arquivos** ou **Memória** com o filtro de documentos. O cartão também mostra as habilidades do projeto e com quantas pessoas você o compartilha.
 - “2 em andamento” enquanto suas sessões estão trabalhando, e um ponto quando uma sessão terminou desde a última vez que você olhou;
 - quando ele esteve em atividade pela última vez, pequenas barras com as mensagens das últimas quatro semanas e quanto os tokens dessas semanas custariam a preços de API, como “$12,40” (aponte para ver quantos tokens são; veja [Como os custos são estimados](/guide/usage#how-costs-are-estimated)).
 
-Aponte para um cartão (em uma tela de toque eles ficam sempre visíveis) e **Nova sessão** começa uma sessão no projeto, e **Mais** (⋯) tem o menu do projeto:
+O lápis inicia uma sessão no projeto. **Mais** (⋯) abre o menu do projeto.
 
 - **Abrir a pasta em Arquivos** e, no app para computador, **Mostrar no Finder**, **Mostrar no Explorador de Arquivos** ou **Mostrar na pasta**.
 - **Só as sessões dele na barra lateral**.
@@ -209,7 +209,7 @@ Uma mensagem diz para onde ela foi, com **Desfazer**. Para mover várias sessõe
 
 ## Detalhes de um projeto
 
-Abra-os como descrito em [Abrir os detalhes de um projeto](#open-a-projects-details). As abas são **Visão geral**, **Arquivos**, **Jogo** (em projetos individuais), **Memória**, **Pesquisa** (só em um projeto que tenha pesquisa: veja abaixo), **Habilidades**, **Agentes**, **Regras** e **Configurações**.
+Abra-os como descrito em [Abrir os detalhes de um projeto](#open-a-projects-details). As abas são **Visão geral**, **Arquivos**, **Jogo** (em projetos individuais), **Memória**, **Pesquisa** (só em um projeto que tenha pesquisa: veja abaixo), **Habilidades**, **Agentes**, **Regras** e **Configurações**. Na página do projeto, **Sessões** mostra as conversas mais recentes primeiro. **Arquivos** conta uma única vez cada item mantido e cada arquivo no primeiro nível da pasta do projeto.
 
 **Memória** e **Habilidades** têm uma contagem, exceto em um celular, onde as abas deixam as contagens de fora. Em um celular (ou em uma janela estreita), as abas que não cabem ficam em **Mais**, no fim da linha: toque nele para ver um menu com elas. Enquanto uma delas está aberta, o nome dela aparece ali no lugar de **Mais**. Cada aba aparece de imediato.
 
@@ -1092,7 +1092,7 @@ As ferramentas de conhecimento nunca trazem os documentos de outro projeto, nem 
 - “Quais dos meus projetos vieram do Claude Code ou do Codex?”
 - “Mova minha sessão sobre os formulários de imposto para o projeto Impostos 2026.”
 - “Tire estas três sessões do projeto delas.”
-- “Abra a página Projetos e ordene meus projetos pelo maior número de sessões.”
+- “Abra Projetos e me mostre as sessões mais recentes do meu projeto Tese.”
 - “Qual dos meus projetos está há um mês sem nenhuma sessão?”
 - “Compartilhe meu projeto Tese com qualquer pessoa que tenha o link, só para visualização, por uma semana.”
 - “Dê à conta da Maria acesso de edição ao meu projeto Tese.”

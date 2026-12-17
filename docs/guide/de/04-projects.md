@@ -34,7 +34,7 @@ Ein Projekt kann auch andere Projekte zusammenführen. Das ist eine **Gruppe**: 
 
 ## Die Details eines Projekts öffnen
 
-Wo die Details eines Projekts erscheinen, hängt davon ab, wo du gerade bist. Im Bereich **Projekte** (auf der Seite „Projekte“ oder der Seite eines Projekts) sind sie die eigene Seite des Projekts, an der Stelle der Liste. Von überall sonst (einer Sitzung, den Einstellungen …) öffnen sie sich in einem Fenster über der Seite, auf der du bist; sie bleibt abgedunkelt dahinter. Es gibt mehrere Wege dorthin:
+Wo die Details eines Projekts erscheinen, hängt davon ab, wo du gerade bist. Im Bereich **Projekte** (auf der Seite „Projekte“ oder der Seite eines Projekts) sind sie die eigene Seite des Projekts. Von überall sonst (einer Sitzung, den Einstellungen …) öffnen sie sich in einem Fenster über der Seite, auf der du bist; sie bleibt abgedunkelt dahinter. Es gibt mehrere Wege dorthin:
 
 - **Von der Seite „Projekte“**: Klicke auf die Karte eines Projekts (siehe [Alle deine Projekte finden](#find-all-your-projects)). Die Seite des Projekts öffnet sich.
 - **Von der Seitenleiste**: Klicke in der Sitzungsliste in der Überschrift auf den Namen des Projekts. Sein ⋯-Menü hat als ersten Eintrag ebenfalls **Projektdetails**.
@@ -61,7 +61,7 @@ Ein Ordner, den du im Tab **Dateien** öffnest, steht ebenfalls in der Adresse, 
 
 ## Alle deine Projekte finden
 
-Öffne **Projekte** in der Leiste oder gehe zu [/projects](/projects). Auf dem Handy findest du das Symbol im Werkzeugraster in der Schublade der Seitenleiste. Die Seite zeigt jedes Projekt als Karte und nutzt die ganze Breite, ohne Spalte neben der Leiste. Im Titel steht die Anzahl der Projekte.
+Öffne **Projekte** in der Leiste oder gehe zu [/projects](/projects). Auf dem Handy findest du das Symbol im Werkzeugraster der Seitenleiste. Auf einem breiten Bildschirm bleibt die Liste neben dem geöffneten Projekt stehen. Klicke auf einen Namen für die **Übersicht** oder auf **Alle Projekte** für die Karten und **Letzte Sitzungen**. Neben jedem Namen steht die Zahl der Sitzungen.
 
 ![Die Seite „Projekte“: eine Karte für jedes Projekt, mit seinen Sitzungen, Dateien, der letzten Arbeit und dem, was seine letzten Wochen gekostet haben](images/projects-list.webp)
 
@@ -71,13 +71,13 @@ Ein Ordner, den du im Tab **Dateien** öffnest, steht ebenfalls in der Adresse, 
 
 Jede Karte zeigt:
 
-- ein Band in der Farbe des Projekts mit seinem Zeichen und Chips: **Gruppe** für eine Gruppe sowie **Von Claude Code** oder **Von Codex** für ein Projekt, das Hydor gefunden hat (siehe [In Claude Code und Codex gefundene Projekte](#projects-found-in-claude-code-and-codex));
+- **Gruppe** für eine Gruppe sowie **Von Claude Code** oder **Von Codex** für ein Projekt, das Hydor gefunden hat (siehe [In Claude Code und Codex gefundene Projekte](#projects-found-in-claude-code-and-codex));
 - seinen Namen, worum es geht (eine Gruppe sagt „Führt zusammen“ und nennt die Namen ihrer Projekte) und seinen Ordner;
-- was es enthält: seine Sitzungen, Dokumente, Skills und behaltenen Dateien, und „Mit 2 Personen geteilt“, sobald du es teilst;
+- **Sitzungen**, **Behaltene Dateien** und **Dokumente** mit ihrer Anzahl. Klicke auf eine Zahl, um die Sitzungsliste, **Dateien** oder die nach Dokumenten gefilterte Ansicht von **Memory** zu öffnen. Die Karte zeigt auch die eigenen Skills des Projekts und mit wie vielen Personen du es teilst.
 - „2 in Arbeit“, solange seine Sitzungen arbeiten, und einen Punkt, wenn eine Sitzung fertig wurde, seit du zuletzt nachgesehen hast;
 - wann es zuletzt in Arbeit war, kleine Balken für die Nachrichten der letzten vier Wochen und was die Tokens dieser Wochen zu API-Preisen kosten würden, etwa „12,40 $“ (zeige darauf, um zu sehen, wie viele Tokens das sind; siehe [Wie Kosten geschätzt werden](/guide/usage#how-costs-are-estimated)).
 
-Zeige auf eine Karte (auf einem Touchscreen sind sie immer da), dann startet **Neue Sitzung** eine Sitzung im Projekt, und **Mehr** (⋯) enthält das Menü des Projekts:
+Mit dem Stift startest du eine neue Sitzung im Projekt. **Mehr** (⋯) öffnet das Projektmenü.
 
 - **Ordner unter „Dateien“ öffnen** und in der Desktop-App **Im Finder anzeigen**, **Im Datei-Explorer anzeigen** oder **Im Ordner anzeigen**.
 - **Nur Projektsitzungen in der Seitenleiste**.
@@ -209,7 +209,7 @@ Eine Meldung sagt, wohin sie gekommen ist, mit **Rückgängig machen**. Um viele
 
 ## Die Details eines Projekts
 
-Öffne sie wie unter [Die Details eines Projekts öffnen](#open-a-projects-details) beschrieben. Ihre Tabs sind **Übersicht**, **Dateien**, **Spiel** (bei einzelnen Projekten), **Memory**, **Forschung** (nur in einem Projekt, in dem es Forschung gibt: siehe unten), **Skills**, **Agenten**, **Regeln** und **Einstellungen**.
+Öffne sie wie unter [Die Details eines Projekts öffnen](#open-a-projects-details) beschrieben. Ihre Tabs sind **Übersicht**, **Dateien**, **Spiel** (bei einzelnen Projekten), **Memory**, **Forschung** (nur in einem Projekt, in dem es Forschung gibt: siehe unten), **Skills**, **Agenten**, **Regeln** und **Einstellungen**. Auf der Projektseite zeigt **Sitzungen** die neuesten Sitzungen zuerst. Bei **Dateien** zählen die behaltenen Dateien und die Dateien direkt im Projektordner jeweils nur einmal.
 
 **Memory** und **Skills** zeigen eine Zahl, außer auf dem Smartphone, wo die Tabs ihre Zahlen weglassen. Auf dem Smartphone (oder in einem schmalen Fenster) stehen die Tabs, die nicht passen, unter **Mehr** am Ende der Zeile: Tippe darauf, um ein Menü mit ihnen zu öffnen. Solange einer davon geöffnet ist, steht sein Name dort anstelle von **Mehr**. Jeder Tab wird sofort angezeigt.
 
@@ -1092,7 +1092,7 @@ Die Wissenswerkzeuge zeigen nie Dokumente eines anderen Projekts, selbst dann ni
 - „Welche meiner Projekte stammen von Claude Code oder Codex?“
 - „Verschiebe meine Sitzung zu den Steuerformularen in das Projekt Steuern 2026.“
 - „Nimm diese drei Sitzungen aus ihrem Projekt heraus.“
-- „Öffne die Seite Projekte und sortiere meine Projekte nach den meisten Sitzungen.“
+- „Öffne Projekte und zeig mir die letzten Sitzungen in meinem Projekt Abschlussarbeit.“
 - „Welches meiner Projekte hatte einen Monat lang keine Sitzung?“
 - „Teile mein Projekt Abschlussarbeit eine Woche lang mit allen, die den Link haben, nur zum Ansehen.“
 - „Gib Marias Konto Bearbeitungszugriff auf mein Projekt Abschlussarbeit.“

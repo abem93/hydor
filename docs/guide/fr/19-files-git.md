@@ -703,12 +703,12 @@ Ctrl+S (⌘S sur Mac) enregistre. Comme pour les autres fichiers, si le notebook
 
 ## Voir vos dépôts sur la page Git
 
-Cliquez sur **Git** dans la barre d’icônes, ou allez sur [Git](/git). À gauche, la page liste vos dépôts git, les plus récemment utilisés en premier :
+Ouvrez **Git** dans la barre d’icônes ou allez sur [Git](/git). Cliquez sur le nom du dépôt dans la barre latérale pour voir vos dépôts, les plus récemment utilisés en premier.
 
 - ceux dans lesquels vos sessions ont travaillé (le dossier d’une session, ou un fichier modifié par une session ; les emplacements temporaires comme `/tmp` sont exclus) ;
 - ceux que vous avez ajoutés vous-même.
 
-Au-delà de six, un champ en haut permet d’en trouver un par son nom.
+Saisissez un nom ou un dossier dans le champ de recherche pour filtrer la liste.
 
 ![La liste des dépôts, chacun avec sa branche et des repères pour les modifications et les commits à pousser, ainsi que le nom du dépôt ouvert, sa branche et ses onglets](images/files-git-repos.webp)
 
@@ -716,7 +716,7 @@ La première fois que vous ouvrez la page Git, une courte visite pensée pour le
 
 Une carte en termes simples explique ce qu’est Git (des points de sauvegarde pour un dossier : les commits, dans un dépôt), puis chaque partie de la page s’illumine tour à tour avec sa propre carte : vos dépôts, **Modifications**, **Commit**, la conservation d’une copie en ligne (**Pousser** et **Tirer**), **Historique**, **Branches**, et le fait que vous pouvez simplement demander à un agent.
 
-Avancez avec **Suivant** et **Retour** ; **Terminé** y met fin, et **Passer** ou Échap la ferme plus tôt. **Faire la visite** (le bouton en forme de boussole en haut à droite de la page) la relance à tout moment.
+Avancez avec **Suivant** et **Retour** ; **Terminé** y met fin, et **Passer** ou Échap la ferme plus tôt. **Faire la visite** (le bouton en forme de boussole à côté du bouton d’actualisation) la relance à tout moment.
 
 Chaque dépôt affiche son nom et sa branche, ainsi que de petits repères quand il y a quelque chose à faire :
 
@@ -727,11 +727,11 @@ Chaque dépôt affiche son nom et sa branche, ainsi que de petits repères quand
 
 En haut de la page, **Récupérer les dépôts distants de tous les dépôts** (le nuage) demande à chaque dépôt distant ce qui est nouveau, et **Actualiser** relit la liste.
 
-Cliquez sur un dépôt pour l’ouvrir à côté de la liste. En haut : son nom et son dossier, la branche sur laquelle vous êtes, une ligne indiquant où il en est par rapport au dépôt distant, **Synchroniser** et un menu ⋯. En dessous, quatre onglets : **Modifications**, **Historique**, **Branches** et **Remises**.
+Choisissez un dépôt. Le bouton sous son nom permet de changer de branche. La barre latérale indique où en est votre branche par rapport au dépôt distant et regroupe **Synchroniser**, le menu ⋯, les fichiers modifiés et le message de commit. Ces éléments restent en place quand vous passez de **Modifications** à **Historique**, **Branches** ou **Remises**.
 
 - Sur un ordinateur, le dépôt que vous avez utilisé en dernier s’ouvre quand vous arrivez sur la page.
-- Dans une petite fenêtre, la liste se replie dans le titre de la page (cliquez sur le nom du dépôt pour en choisir un autre).
-- Sur un téléphone, la liste est une page à part, et un dépôt s’ouvre par-dessus avec une flèche de retour.
+- Dans une petite fenêtre ou sur téléphone, touchez la barre qui indique le dépôt et la branche pour ouvrir la barre latérale. Choisissez un fichier pour voir ses modifications ou fermez la barre latérale pour revenir.
+- Sur téléphone, choisissez d’abord un dépôt dans la liste. La flèche de retour dans la barre latérale vous ramène à cette liste.
 
 ### Ajouter un dépôt
 
@@ -789,16 +789,16 @@ Le git de l’app ne demande jamais de mot de passe : pousser et tirer utilisent
 
 ![L’onglet Modifications : chaque fichier modifié avec sa lettre et les lignes ajoutées et supprimées, la case qui l’inclut dans le commit, et en dessous le résumé, la description, Rédiger le message, Commit et Commiter et pousser](images/files-git-commit.webp)
 
-Cliquez sur un fichier pour voir ses modifications à côté de la liste (sur un téléphone, sur une page à part). Quand la place le permet, **Unifié** et **Côte à côte** affichent les anciennes et les nouvelles lignes l’une sous l’autre ou l’une à côté de l’autre.
+Les flèches sous les différences permettent de passer d’un fichier à l’autre. Cliquez sur un fichier pour voir ses modifications à côté de la liste (sur un téléphone, sur une page à part). Quand la place le permet, **Unifié** et **Côte à côte** affichent les anciennes et les nouvelles lignes l’une sous l’autre ou l’une à côté de l’autre.
 
-Il n’y a pas d’étape distincte de préparation (staging) : chaque fichier a une case qui l’inclut dans le prochain commit (tous au départ), et la case en haut les coche ou les décoche tous (« 3 sur 4 dans le commit »).
+Tous les fichiers modifiés sont sélectionnés au départ. Les deux groupes indiquent les fichiers à inclure dans le prochain commit et ceux à laisser de côté. Cochez ou décochez un fichier, utilisez le bouton au-dessus des différences ou changez la sélection pour tout un groupe. Cette sélection laisse l’index Git intact jusqu’au commit.
 
 - **Annuler cette partie**, en haut de chaque partie des modifications d’un fichier, remet uniquement ces lignes comme elles étaient dans le dernier commit (après une question).
 - Le menu ⋯ d’un fichier :
   - **Ouvrir le fichier**, **Afficher dans Fichiers**, **Afficher dans le Finder**, **Afficher dans l’Explorateur de fichiers** ou **Afficher dans le dossier** (dans l’app de bureau).
   - **Annuler les modifications** (pour un nouveau fichier, **Supprimer le nouveau fichier** ; les deux demandent confirmation et sont irréversibles).
   - **L’ignorer** (un nouveau fichier) ou **Ne plus suivre et ignorer** (un fichier que git suit : le prochain commit le retire du dépôt, et il reste sur cet ordinateur). Les deux l’ajoutent à `.gitignore`.
-- L’icône de boîte en haut de la liste met toutes les modifications de côté dans une remise (voir [Mettre des modifications de côté avec une remise](/guide/files-git#put-changes-aside-with-a-stash)).
+- L’icône de boîte à côté du message de commit met toutes les modifications de côté dans une remise (voir [Mettre des modifications de côté avec une remise](/guide/files-git#put-changes-aside-with-a-stash)).
 
 Pour commiter, en bas de la liste :
 
@@ -813,7 +813,7 @@ Quand tout est commité, Modifications affiche **Rien à commiter** et montre le
 
 ## Quand une fusion s’arrête sur des conflits
 
-Quand les deux côtés ont modifié les mêmes lignes (une synchronisation qui apporte des commits, la fusion d’une branche, l’inversion d’un commit), git s’arrête en cours de route, et le dépôt l’indique au-dessus de ses onglets : « La fusion de origin/main dans main s’est arrêtée : 1 fichier est en conflit ». Les fichiers en conflit y sont listés et marqués **C** dans Modifications ; cliquez sur l’un d’eux pour le voir.
+Quand les deux côtés ont modifié les mêmes lignes (une synchronisation qui apporte des commits, la fusion d’une branche, l’inversion d’un commit), git s’arrête en cours de route, et le dépôt l’indique sous ses onglets : « La fusion de origin/main dans main s’est arrêtée : 1 fichier est en conflit ». Les fichiers en conflit y sont listés et marqués **C** dans Modifications ; cliquez sur l’un d’eux pour le voir.
 
 Dans chacun de ces fichiers, git a placé les deux versions entre des marqueurs : `<<<<<<<` et la vôtre, `=======`, puis l’autre jusqu’à `>>>>>>>`. Ouvrez le fichier, gardez ce qui doit rester et supprimez les marqueurs. Un fichier apparaît comme réglé, avec une coche, dès qu’il ne reste plus de marqueurs. Ensuite :
 
@@ -1112,7 +1112,7 @@ Tant que la page est ouverte, les graphiques se mettent à jour toutes les 2 sec
 - « Les vérifications de la pull request de cette session sont-elles déjà passées ? »
 - « Rédige un guide de lecture pour ce que change cette branche. »
 - « Résous les conflits de fusion dans ~/code/shop-api : garde l’intention de chaque côté, puis dis-moi ce que tu as choisi. »
-- « Qu’est-ce qui a changé dans ~/code/shop-api cette semaine ? Résume les commits en termes simples. »
+- « Comment examiner chaque modification dans ~/code/shop-api et laisser les fichiers de test en dehors du prochain commit ? »
 - « La recherche est devenue lente après la v2.3 dans ~/code/shop-api : trouve le commit qui l’a ralentie. »
 - « Quels serveurs de développement tournent actuellement sur cet ordinateur ? »
 - « Agrandis le bouton de la page de paiement, et montre-moi l’avant et l’après sur un téléphone, avec le thème sombre. »

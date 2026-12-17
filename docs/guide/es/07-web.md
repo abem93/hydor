@@ -404,10 +404,10 @@ Cómo se comporta:
 
 ### La barra y el cuadro
 
-Una barra recorre la parte superior de la página. A su izquierda, sobre la columna de pestañas, están el logotipo de la app, **Nueva pestaña** (+) y **Ocultar pestañas** (igual que Ctrl+B), que pliega la columna de pestañas hasta que **Mostrar pestañas** la vuelve a traer. El resto de la barra es para la página en la que estás:
+**Nueva pestaña** está en la parte superior de la columna de pestañas. **Ocultar pestañas** (Ctrl+B) pliega la columna y **Mostrar pestañas** la vuelve a abrir. **Buscar en Hydor** está en el extremo derecho de la barra. En una ventana estrecha, pulsa **Más acciones** en la barra de direcciones para ver las herramientas de la página.
 
 - **Atrás**, **Adelante**, **Volver a cargar** e **Inicio** están a la izquierda del cuadro. Mientras una página se carga, Volver a cargar pasa a ser **Detener**. **Inicio** abre tu página de inicio en la pestaña actual, como **Nueva pestaña** lo hace en una nueva.
-- **El cuadro** del centro es la barra de direcciones.
+- En la barra de direcciones, **Adelante** abre una dirección o busca palabras. Con **Búsqueda** puedes buscar incluso una dirección. En un sitio web, elige **Preguntar** para hacer una pregunta sobre la página o **Delegar** para que un agente trabaje en su propia pestaña. Escribe tu petición y pulsa Intro. El selector vuelve a **Adelante**.
   - En reposo muestra la dirección de la página como su sitio, con el resto de la dirección en un color más pálido, y el recordatorio **Ctrl+L**. Haz clic en él, o pulsa Ctrl+L, y muestra la dirección completa para cambiarla. Lo que escribes ahí se conserva mientras estás en otra app; un clic en la página vuelve a poner la dirección.
   - Escribe una dirección, con o sin https:// (`example.com`, `localhost:3000`, `192.168.1.5`, una dirección `file://`), y pulsa Intro para abrirla.
   - Cualquier otra cosa que escribas se busca con tu buscador (Google al principio; consulta [Configuración del navegador](/guide/web#browser-settings)). Un atajo como `yt` y un espacio antes de tus palabras busca en ese sitio (consulta [Sugerencias](/guide/web#suggestions)).
@@ -487,7 +487,7 @@ La columna a la izquierda de la página enumera, desde arriba (**Ocultar pestañ
   - Ctrl+clic (⌘+clic en una Mac) o Shift+clic elige filas para [preguntar sobre varias pestañas](/guide/web#ask-about-several-tabs). Haz clic derecho en una fila, o pulsa su **⋯**, para ver el menú de la pestaña (consulta [Grupos de pestañas y el menú de pestaña](/guide/web#tab-groups-and-the-tab-menu)).
   - Las pestañas que pones en un grupo quedan bajo el encabezado del grupo, y el botón de destellos al final de la etiqueta **Pestañas** agrupa tus pestañas con IA.
   - Una pestaña que reproduce sonido muestra un altavoz: haz clic en él para silenciar la pestaña, y otra vez para volver a oírla. Una pestaña silenciada conserva su altavoz.
-  - **Nueva pestaña** al final abre tu página de inicio. Al cerrar la última pestaña queda una en blanco.
+  - **Nueva pestaña** abre tu página de inicio. Pulsa **+** junto al nombre de un grupo para abrir una pestaña en él. Al cerrar la última pestaña queda una en blanco.
 - **Leer más tarde**, bajo las pestañas: las páginas que dejaste aparte (consulta [Leer más tarde](/guide/web#read-later)), las más recientes primero, cada una con su icono y título, y el número de las que esperan.
   - Está plegada mientras no espera nada; su flecha la abre. Haz clic en una fila para abrir esa página en una pestaña nueva.
   - Apunta a una fila para ver **Marcar como leída** (sale de la lista) y **Quitar**.
@@ -2013,7 +2013,7 @@ Detenerlo termina lo que el agente está haciendo y retira el permiso de todas l
 - “¿Cómo compruebo si mis contraseñas guardadas aparecieron en una filtración de datos?” (**Buscar filtraciones** en el panel **Contraseñas**; los agentes nunca ven tus contraseñas, así que pulsarlo te corresponde a ti)
 - “Deja de preguntarme antes de que los agentes pulsen Enviar o Eliminar en sitios donde han iniciado sesión.” (es Configuración → Navegador → Preguntar antes de enviar en sitios con sesión iniciada; vuelve a activarlo del mismo modo)
 - “¿El navegador de mis agentes es el propio de la app de escritorio o un Chromium?”
-- “¿Cómo le doy a un agente la página que estoy viendo en la página Navegador?” (**Preguntar sobre esta página** le da una copia; **Hacer** en Preguntar le da una pestaña propia en esa página)
+- “¿Cómo puedo preguntar por la página sin dejar que un agente la use?” (Elige **Preguntar** en la barra de direcciones y escribe tu pregunta. El agente recibe una copia de la página. Con **Delegar** recibe una pestaña propia.)
 - “Haz que un agente rellene por mí el formulario de esta página.” (**Preguntar** en la barra y luego **Hacer**; recibe una pestaña propia, con tu sesión iniciada en ese sitio, y pregunta antes de enviar)
 - “¿Cómo busco en YouTube o en Wikipedia directamente desde la barra de direcciones?” (un atajo de búsqueda: escribe `yt` o `wiki`, un espacio y tus palabras; en **Configuración del navegador** → **Atajos de búsqueda** añades los tuyos)
 - “Haz que las páginas web se vean más grandes por defecto y desactiva el corrector ortográfico.” (**Configuración del navegador** → **Páginas** → **Zoom de página** y **Revisar ortografía**)

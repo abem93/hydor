@@ -34,7 +34,7 @@ Un projet peut aussi réunir d’autres projets. C’est un **groupe** : voir [R
 
 ## Ouvrir les détails d’un projet
 
-L’endroit où s’affichent les détails d’un projet dépend de l’endroit où vous vous trouvez. Dans la section **Projets** (la page Projets ou la page d’un projet), ils forment la page propre du projet, à la place de la liste. Depuis n’importe où ailleurs (une session, les Paramètres…), ils s’ouvrent dans une fenêtre au-dessus de la page où vous êtes, qui reste derrière, assombrie. Il y a plusieurs moyens d’y accéder :
+L’endroit où s’affichent les détails d’un projet dépend de l’endroit où vous vous trouvez. Dans la section **Projets** (la page Projets ou la page d’un projet), ils forment la page propre du projet. Depuis n’importe où ailleurs (une session, les Paramètres…), ils s’ouvrent dans une fenêtre au-dessus de la page où vous êtes, qui reste derrière, assombrie. Il y a plusieurs moyens d’y accéder :
 
 - **Depuis la page Projets** : cliquez sur la carte d’un projet (voir [Retrouver tous vos projets](#find-all-your-projects)). La page du projet s’ouvre.
 - **Depuis la barre latérale** : dans la liste des sessions, cliquez sur le nom du projet dans son en-tête. Son menu ⋯ propose aussi **Détails du projet**, en premier élément.
@@ -61,7 +61,7 @@ Un dossier que vous ouvrez dans l’onglet **Fichiers** figure aussi dans l’ad
 
 ## Retrouver tous vos projets
 
-Ouvrez **Projets** dans la barre d’icônes ou accédez à [/projects](/projects). Sur téléphone, l’icône se trouve dans la grille d’outils du tiroir de la barre latérale. La page affiche chaque projet sous forme de carte sur toute la largeur, sans colonne à côté de la barre d’icônes. Le titre indique le nombre de projets.
+Ouvrez **Projets** dans la barre d’icônes ou accédez à [/projects](/projects). Sur téléphone, l’icône figure parmi les outils de la barre latérale. Sur un écran large, la liste reste visible à côté du projet ouvert. Sélectionnez son nom pour afficher la **Vue d’ensemble** ou **Tous les projets** pour retrouver les cartes et les **Sessions récentes**. Le nombre à côté de chaque nom indique le nombre de sessions.
 
 ![La page Projets : une carte par projet, avec ses sessions, ses fichiers, son travail récent et ce que ses dernières semaines ont coûté](images/projects-list.webp)
 
@@ -71,13 +71,13 @@ Ouvrez **Projets** dans la barre d’icônes ou accédez à [/projects](/project
 
 Chaque carte affiche :
 
-- un bandeau à la couleur du projet avec sa marque, et des pastilles : **Groupe** pour un groupe, et **Depuis Claude Code** ou **Depuis Codex** pour un projet que Hydor a trouvé (voir [Projets trouvés dans Claude Code et Codex](#projects-found-in-claude-code-and-codex)) ;
+- **Groupe** pour un groupe, et **Depuis Claude Code** ou **Depuis Codex** pour un projet que Hydor a trouvé (voir [Projets trouvés dans Claude Code et Codex](#projects-found-in-claude-code-and-codex)) ;
 - son nom, ce dont il s’agit (un groupe indique « Réunit » et les noms de ses projets), et son dossier ;
-- ce qu’il contient : ses sessions, ses documents, ses compétences et ses fichiers conservés, et « Partagé avec 2 personnes » une fois que vous le partagez ;
+- **Sessions**, **Fichiers conservés** et **Documents** avec leur nombre. Sélectionnez un nombre pour ouvrir la liste des sessions, **Fichiers** ou **Mémoire** filtrée sur les documents. La carte indique aussi les compétences propres au projet et le nombre de personnes avec qui vous le partagez.
 - « 2 en cours » pendant que ses sessions travaillent, et un point quand une session s’est terminée depuis votre dernier passage ;
 - le moment de sa dernière activité, de petites barres pour les messages de ses quatre dernières semaines, et ce que les tokens de ces semaines coûteraient aux tarifs de l’API, par exemple « 12,40 $ » (pointez dessus pour voir combien de tokens cela représente ; voir [Comment les coûts sont estimés](/guide/usage#how-costs-are-estimated)).
 
-Pointez une carte (sur un écran tactile, ils sont toujours visibles) : **Nouvelle session** démarre une session dans le projet, et **Plus** (⋯) ouvre le menu du projet :
+Le crayon démarre une session dans le projet. **Plus** (⋯) ouvre le menu du projet.
 
 - **Ouvrir son dossier dans Fichiers**, et, dans l’app de bureau, **Afficher dans le Finder**, **Afficher dans l’Explorateur de fichiers** ou **Afficher dans le dossier**.
 - **Seulement ses sessions dans la barre latérale**.
@@ -209,7 +209,7 @@ Un message indique où elle est allée, avec **Annuler**. Pour déplacer beaucou
 
 ## Les détails d’un projet
 
-Ouvrez-les comme décrit dans [Ouvrir les détails d’un projet](#open-a-projects-details). Leurs onglets sont **Vue d’ensemble**, **Fichiers**, **Jeu** (pour les projets individuels), **Mémoire**, **Recherche** (uniquement dans un projet qui contient des recherches : voir plus bas), **Compétences**, **Agents**, **Règles** et **Paramètres**.
+Ouvrez-les comme décrit dans [Ouvrir les détails d’un projet](#open-a-projects-details). Leurs onglets sont **Vue d’ensemble**, **Fichiers**, **Jeu** (pour les projets individuels), **Mémoire**, **Recherche** (uniquement dans un projet qui contient des recherches : voir plus bas), **Compétences**, **Agents**, **Règles** et **Paramètres**. Sur la page du projet, **Sessions** affiche les conversations les plus récentes en premier. **Fichiers** compte une seule fois chaque élément conservé et chaque fichier situé à la racine du dossier du projet.
 
 **Mémoire** et **Compétences** affichent un compteur, sauf sur un téléphone, où les onglets omettent leurs compteurs. Sur un téléphone (ou dans une fenêtre étroite), les onglets qui ne tiennent pas sont sous **Plus**, au bout de la rangée : touchez-le pour afficher un menu qui les regroupe. Quand l’un d’eux est ouvert, son nom s’affiche à la place de **Plus**. Chaque onglet s’affiche immédiatement.
 
@@ -1092,7 +1092,7 @@ Les outils de connaissances ne font jamais remonter les documents d’un autre p
 - « Lesquels de mes projets viennent de Claude Code ou de Codex ? »
 - « Déplace ma session sur les formulaires d’impôts dans le projet Impôts 2026. »
 - « Sors ces trois sessions de leur projet. »
-- « Ouvre la page Projets et trie mes projets par nombre de sessions décroissant. »
+- « Ouvre Projets et montre-moi les sessions les plus récentes de mon projet Thèse. »
 - « Lequel de mes projets n’a eu aucune session depuis un mois ? »
 - « Partage mon projet Thèse avec toute personne disposant du lien, en lecture seule, pendant une semaine. »
 - « Donne au compte de Maria un accès en modification à mon projet Thèse. »

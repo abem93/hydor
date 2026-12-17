@@ -144,7 +144,7 @@ function Card({ h }: { h: Highlight }) {
       <div className="flex min-w-0 flex-1 flex-col self-stretch">
         <span className="block text-[14px] leading-snug font-medium text-fg">{h.name}</span>
         <span className="mt-0.5 block text-[12.5px] leading-snug text-fg-3">{h.line}</span>
-        <span className="mt-auto flex items-end justify-between gap-3 pt-2.5">
+        <span className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-1 pt-2.5">
           {/* The request as it shows, in the app's language, goes in the message box (as the tour's chips do). */}
           {h.ask && (
             <button
@@ -161,13 +161,13 @@ function Card({ h }: { h: Highlight }) {
             <button
               type="button"
               onClick={() => go(h.open!.path)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-line bg-bg-1 px-2.5 py-1 text-[12.5px] text-fg-2 transition-colors hover:border-line-2 hover:bg-bg-2 hover:text-fg"
+              className="inline-flex max-w-full items-center gap-1 rounded-xl border border-line bg-bg-1 px-2.5 py-1 text-[12.5px] text-fg-2 transition-colors hover:border-line-2 hover:bg-bg-2 hover:text-fg"
             >
               {h.open.label}
               <ArrowRight size={12} className="text-fg-3" />
             </button>
           )}
-          <button type="button" onClick={() => goApp(h.guide)} className="ml-auto shrink-0 rounded py-1 text-[12.5px] text-fg-3 transition-colors hover:text-fg">
+          <button type="button" onClick={() => goApp(h.guide)} className="ml-auto rounded py-1 text-[12.5px] text-fg-3 transition-colors hover:text-fg">
             How it works
           </button>
         </span>
@@ -191,7 +191,7 @@ export function Highlights({ className }: { className?: string }) {
   }, []);
   return (
     <section ref={section} id={HIGHLIGHTS_ID} className={cx('scroll-mt-4', className)}>
-      <h3 className="mb-3 px-1 text-[14px] font-semibold text-fg-2">What Hydor can do</h3>
+      <h3 className="mb-3 text-[15px] font-semibold tracking-tight">What Hydor can do</h3>
       <div className="grid gap-2.5 @lg:grid-cols-2 @3xl:grid-cols-3">
         {HIGHLIGHTS.filter((h) => !h.desktop || DESKTOP_APP).map((h) => (
           <Card key={h.id} h={h} />

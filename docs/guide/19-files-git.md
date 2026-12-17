@@ -703,12 +703,12 @@ Ctrl+S (⌘S on a Mac) saves. As with other files, if the notebook changes on di
 
 ## See your repositories on the Git page
 
-Click **Git** on the rail, or go to [Git](/git). On the left it lists your git repositories, the most recently used first:
+Open **Git** on the rail or go to [Git](/git). Click the repository name in the sidebar to see your repositories, most recently used first.
 
 - those your sessions worked in (a session's folder, or a file a session edited; throwaway places such as `/tmp` are left out);
 - those you added yourself.
 
-Once there are more than six, a field at the top finds one by name.
+Type a name or folder in the search field to narrow the list.
 
 ![The list of repositories, each with its branch and marks for changes and commits to push, and the open repository's name, branch and tabs](images/files-git-repos.webp)
 
@@ -716,7 +716,7 @@ The first time you open the Git page, a short tour written for people new to Git
 
 A card in plain words says what Git is (save points for a folder: commits, in a repository), then each part of the page lights up in turn with a card of its own: your repositories, **Changes**, **Commit**, keeping a copy online (**Push** and **Pull**), **History**, **Branches**, and that you can just ask an agent.
 
-Move with **Next** and **Back**; **Done** ends it, and **Skip** or Esc closes it sooner. **Show me around** (the compass button at the top right of the page) starts it again any time.
+Move with **Next** and **Back**; **Done** ends it, and **Skip** or Esc closes it sooner. **Show me around** (the compass button beside Refresh) starts it again any time.
 
 Each repository shows its name and branch, and small marks when there is something to do:
 
@@ -727,11 +727,11 @@ Each repository shows its name and branch, and small marks when there is somethi
 
 At the top of the page, **Fetch every repository’s remote** (the cloud) asks every remote what is new, and **Refresh** reads the list again.
 
-Click a repository to open it beside the list. At its top: its name and folder, the branch you are on, a line on where it stands against the remote, **Sync** and a ⋯ menu. Under them, four tabs: **Changes**, **History**, **Branches** and **Stashes**.
+Pick a repository and use the button below its name to switch branches. The sidebar shows how your branch compares with the remote, **Sync**, the ⋯ menu, changed files and the commit message. These stay together as you switch between **Changes**, **History**, **Branches** and **Stashes**.
 
 - On a computer the repository you used last opens when you come to the page.
-- In a small window the list folds into the page's title (click the repository's name to pick another).
-- On a phone the list is a page of its own, and a repository opens over it with a back arrow.
+- In a small window or on a phone, tap the bar with the repository and branch names to open the sidebar. Pick a file to see its changes, or close the sidebar to return.
+- On a phone, pick a repository from the list first. The back arrow in the sidebar returns to that list.
 
 ### Add a repository
 
@@ -789,16 +789,16 @@ The app's git never asks for a password: pushing and pulling use this computer's
 
 ![The Changes tab: each changed file with its letter and the lines added and removed, the box that puts it in the commit, and the summary, description, Write message, Commit and Commit & push below](images/files-git-commit.webp)
 
-Click a file to see its changes beside the list (on a phone, on a page of their own). Where there is room, **Unified** and **Side by side** show the old and new lines one under the other or next to each other.
+The arrows below the diff move between files. Click a file to see its changes beside the list (on a phone, on a page of their own). Where there is room, **Unified** and **Side by side** show the old and new lines one under the other or next to each other.
 
-There is no separate staging step: each file has a box that puts it in the next commit (all of them at first), and the box at the top ticks or unticks them all ("3 of 4 in the commit").
+Hydor selects all changed files at first. The two groups show which files will go into the next commit and which will stay out. Tick or untick a file, use the button above its diff or change the whole group at once. This selection leaves Git’s staging area alone until you commit.
 
 - **Discard this part**, at the top of each part of a file's changes, puts just those lines back as they were in the last commit (after a question).
 - A file's ⋯ menu:
   - **Open the file**, **Show in Files**, **Show in Finder**, **Show in File Explorer** or **Show in folder** (in the desktop app).
   - **Discard the changes** (for a new file, **Delete the new file**; both ask first and can't be undone).
   - **Ignore it** (a new file) or **Stop tracking and ignore** (a file git keeps: the next commit takes it out of the repository, and it stays on this computer). Both add it to `.gitignore`.
-- The box icon at the top of the list puts every change aside in a stash (see [Put changes aside with a stash](/guide/files-git#put-changes-aside-with-a-stash)).
+- The box icon beside the commit message puts every change aside in a stash (see [Put changes aside with a stash](/guide/files-git#put-changes-aside-with-a-stash)).
 
 To commit, at the bottom of the list:
 
@@ -813,7 +813,7 @@ When everything is committed, Changes says **Nothing to commit** and shows the l
 
 ## When a merge stops on conflicts
 
-When both sides changed the same lines (a Sync that brings commits in, merging a branch, reverting a commit), git stops part way, and the repository says so above its tabs: "Merging origin/main into main stopped: 1 file clashes". The files that clash are listed there and marked **C** in Changes; click one to see it.
+When both sides changed the same lines (a Sync that brings commits in, merging a branch, reverting a commit), git stops part way, and the repository says so below its tabs: "Merging origin/main into main stopped: 1 file clashes". The files that clash are listed there and marked **C** in Changes; click one to see it.
 
 In each such file, git has put both versions between markers: `<<<<<<<` and yours, `=======`, then theirs up to `>>>>>>>`. Open the file, keep what should stay and delete the markers. A file shows as settled, with a tick, once no markers are left. Then:
 
@@ -1112,7 +1112,7 @@ The charts update every 2 seconds while the page is open and show up to 10 minut
 - "Have the checks on this session's pull request passed yet?"
 - "Write a reading guide for what this branch changes."
 - "Resolve the merge conflicts in ~/code/shop-api: keep what each side meant, then tell me what you chose."
-- "What changed in ~/code/shop-api this week? Sum up the commits in plain words."
+- "How do I review each change in ~/code/shop-api and leave the test files out of my next commit?"
 - "Search went slow after v2.3 in ~/code/shop-api: find the commit that made it slow."
 - "Which dev servers are running on this computer right now?"
 - "Make the checkout page's button bigger, and show me before and after on a phone, in the dark theme."

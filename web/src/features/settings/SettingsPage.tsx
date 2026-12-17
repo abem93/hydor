@@ -2,26 +2,27 @@
 // instruction files, MCP servers, skills and plugins). On a computer the sections are the rows of the column
 // beside the rail (the same kind of column as the sessions' and the Apps page's), grouped, the open one on the
 // right under its title; on phones a list, each section on its own page.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useSearch } from 'wouter';
-import { Bell, Blocks, Bot, Cable, CalendarClock, ChevronRight, Cpu, GitPullRequest, KeyRound, ListChecks, LogOut, MessagesSquare, Plug, ScrollText, Server, Signature, SlidersHorizontal, Smartphone, Sparkles, type LucideIcon, UserRound, Users } from 'lucide-react';
+import { Bell, Blocks, Bot, Cable, CalendarClock, ChevronDown, ChevronRight, CircleHelp, Cpu, GitPullRequest, KeyRound, Languages, ListChecks, LogOut, MessagesSquare, Palette, Plug, ScrollText, Search, Server, Signature, SlidersHorizontal, Smartphone, Sparkles, Type, UserRound, Users, Waves, X, type LucideIcon } from 'lucide-react';
 import { featureSections } from '../registry';
-import { SECTION_TOPIC } from '@shared/find-catalog';
+import { OPTIONS, SECTION_TOPIC } from '@shared/find-catalog';
+import { matchItem, queryWords } from '@shared/find';
 import type { Agent } from '@shared/types';
 import { go } from '../../lib/nav';
 import { isAdminUser, toast, toastError, useApp, useIsAdmin, useUI } from '../../lib/store';
 import { api, post } from '../../lib/api';
 import { usd } from '../../lib/format';
-import { tr } from '../../i18n/runtime';
+import { tr, trIn } from '../../i18n/runtime';
 import { UsersSettings } from './UsersSettings';
 import { Group, HeaderSlot, Row, Select, Stack } from './kit';
 import { ThemeMode, ThemePicker } from './Themes';
 import { isLang, LANGS } from '@shared/i18n';
 import { currentLang, setLang } from '../../i18n';
 import { FolderChip } from '../../components/FolderPicker';
-import { Badge, Button, cx, inputCls, useIsMobile } from '../../components/ui';
+import { Badge, Button, cx, IconButton, inputCls, useIsMobile } from '../../components/ui';
 import { ColumnScroll } from '../layout/ColumnScroll';
-import { NavButton, PageHeader } from '../layout/PageHeader';
+import { PageHeader } from '../layout/PageHeader';
 import { SideColumn } from '../layout/SideColumn';
 import { programUsable } from '@shared/programs';
 import { InstructionsSettings, McpSettings } from './AgentSettings';
@@ -169,14 +170,14 @@ function SectionBody({ id, cwd, agent, onAgent, onCwd }: { id: SettingsSection; 
 /** Which folder's servers and instruction files are shown. */
 function FolderScope({ cwd, onChange }: { cwd: string; onChange: (c: string) => void }) {
   return (
-    <div className="flex shrink-0 items-center gap-1.5 text-[12.5px] text-fg-3">
+    <div className="flex min-w-0 max-w-full items-center gap-1.5 text-[12.5px] text-fg-3">
       <span>Folder</span>
       <FolderChip value={cwd} onChange={onChange} />
     </div>
   );
 }
 
-/** Where the guide explains a section, after the line under its title. */
+/** Where the guide explains the open section. */
 function LearnMore({ id }: { id: SettingsSection }) {
   const topic = SECTION_TOPIC[id];
   if (!topic) return null;
@@ -184,74 +185,205 @@ function LearnMore({ id }: { id: SettingsSection }) {
   return (
     <a
       href={href}
+      aria-label="Learn more"
+      title="Learn more"
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
         go(href);
       }}
-      className="whitespace-nowrap text-fg-2 underline decoration-fg-3/40 underline-offset-2 transition-colors hover:text-fg hover:decoration-fg/60"
+      className="inline-flex h-8.5 min-w-8.5 items-center justify-center gap-1.5 rounded-lg px-2 text-[13px] text-fg-2 transition-colors hover:bg-bg-2 hover:text-fg"
     >
-      Learn more
+      <CircleHelp size={16} aria-hidden />
+      <span className="hidden lg:inline">Learn more</span>
     </a>
   );
 }
 
-/** Phones: every section as a row; each opens on its own page. */
-function SectionList({ onOpen }: { onOpen: (id: SettingsSection) => void }) {
+type OpenSetting = (id: SettingsSection, find?: string) => void;
+
+/** These are links to the real preferences. Values follow this device, including changes made by an agent. */
+function PreferenceLinks({ onOpen }: { onOpen: OpenSetting }) {
+  const theme = useUI((s) => s.theme);
+  const motion = useUI((s) => s.motion);
+  const size = useUI((s) => s.textSize);
+  const links = [
+    { label: 'Appearance', icon: Palette, value: { dark: 'Dark', light: 'Light', system: 'System' }[theme] },
+    { label: 'Language', icon: Languages, value: LANGS.find((l) => l.id === currentLang())?.name, literal: true },
+    { label: 'Motion', icon: Waves, value: { full: 'Full', calm: 'Calm', off: 'Off' }[motion], part: 'motion' },
+    { label: 'Text size', icon: Type, value: { default: 'Default', large: 'Large', larger: 'Larger' }[size], part: 'textsize' },
+  ];
   return (
-    <div className="space-y-5 px-4 pt-4 pb-8">
-      {groups().map((g) => (
-        <div key={g.label}>
-          <div className="px-1 pb-1.5 text-[12px] font-medium text-fg-3">{g.label}</div>
-          <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-panel">
-            {g.items.map((d) => (
-              <button key={d.id} onClick={() => onOpen(d.id)} className="flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors active:bg-bg-2">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-bg-2 text-fg-2">
-                  <d.icon size={16} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span data-i18n={d.part} className="block text-[14.5px] text-fg">{d.label}</span>
-                  <span className="block truncate text-[12.5px] text-fg-3">{d.sub}</span>
-                </span>
-                <ChevronRight size={16} className="shrink-0 text-fg-3" />
-              </button>
-            ))}
-          </div>
-        </div>
+    <div className="grid grid-cols-2 gap-2 md:grid-cols-1 md:gap-0.5">
+      {links.map(({ label, icon: Icon, value, literal, part }) => (
+        <button
+          key={label}
+          type="button"
+          onClick={() => onOpen('general', label)}
+          className="flex min-h-9 min-w-0 flex-col items-start gap-1 rounded-xl border border-line bg-sidebar p-3 text-left text-[13.5px] text-fg-2 transition-colors hover:bg-bg-2 hover:text-fg md:flex-row md:items-center md:gap-2 md:rounded-lg md:border-0 md:bg-transparent md:px-2.5 md:py-1.5"
+        >
+          <span className="flex min-w-0 items-center gap-2 font-medium wrap-anywhere md:gap-2.5">
+            <Icon size={16} className="shrink-0 text-accent" aria-hidden />
+            {label}
+          </span>
+          <span data-i18n={part} translate={literal ? 'no' : undefined} className="max-w-full truncate pl-6 text-[12.5px] text-fg-3 md:ml-auto md:pl-0">{value}</span>
+        </button>
       ))}
     </div>
   );
 }
 
-/** A computer: every section as a row of the column, under its group's name; the rows look as the Apps page's places do. */
-function SectionRows({ current, onOpen }: { current: SettingsSection | null; onOpen: (id: SettingsSection) => void }) {
+/** One directory on phones and in the desktop column. Keep the catalog's order, including feature sections. */
+function DirectoryGroup({ group, current, onOpen }: { group: { label: string; items: SectionDef[] }; current: SettingsSection | null; onOpen: OpenSetting }) {
+  const [expanded, setExpanded] = useState(true);
+  const active = group.items.some((d) => d.id === current);
+  useEffect(() => {
+    if (active) setExpanded(true);
+  }, [current, active]);
   return (
-    <ColumnScroll className="px-3 pt-1 pb-4">
-      <nav aria-label="Settings sections" className="space-y-0.5">
-        {groups().map((g, i) => (
-          <div key={g.label} className="space-y-0.5">
-            <div className={cx('px-2.5 pb-1 text-[11.5px] font-medium tracking-wide text-fg-3 uppercase', i ? 'pt-4' : 'pt-1')}>{g.label}</div>
-            {g.items.map((d) => {
-              const on = d.id === current;
-              return (
+    <div className="pt-3 md:border-t md:border-line md:pt-2">
+      <h2>
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+          className="flex min-h-11 w-full items-center gap-2 rounded-lg px-1 text-left text-[15px] font-semibold tracking-tight hover:bg-bg-2 md:min-h-9 md:px-2.5 md:text-[14px]"
+        >
+          <span className="min-w-0 wrap-anywhere">{group.label}</span>
+          <span className="ml-auto text-[12px] font-normal text-fg-3 tabular-nums">{group.items.length}</span>
+          <ChevronDown size={15} className={cx('shrink-0 text-fg-3', !expanded && '-rotate-90')} aria-hidden />
+        </button>
+      </h2>
+      {expanded && (
+        <div className="divide-y divide-line rounded-xl border border-line bg-sidebar md:mt-1 md:space-y-0.5 md:divide-none md:border-0 md:bg-transparent">
+          {group.items.map((d) => {
+            const selected = current === d.id;
+            return (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => onOpen(d.id)}
+                aria-current={selected ? 'page' : undefined}
+                className={cx(
+                  'flex min-h-9.5 w-full items-center gap-3 px-3 py-3 text-left text-[14px] transition-colors first:rounded-t-[11px] last:rounded-b-[11px] md:gap-2.5 md:rounded-[9px] md:px-2.5 md:py-1.5 md:text-[13.5px]',
+                  selected ? 'bg-accent-soft font-medium text-fg ring-1 ring-accent/20 ring-inset' : 'text-fg md:text-fg-2 hover:bg-bg-2 hover:text-fg',
+                )}
+              >
+                <d.icon size={16} className={cx('shrink-0 text-accent', !selected && 'md:text-fg-3')} aria-hidden />
+                <span className="min-w-0 flex-1 wrap-anywhere">
+                  <span data-i18n={d.part} className="block">{d.label}</span>
+                  <span className="mt-0.5 line-clamp-2 text-[12.5px] text-fg-3 md:hidden">{d.sub}</span>
+                </span>
+                <ChevronRight size={15} className="shrink-0 text-fg-3 md:hidden" aria-hidden />
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Match translated labels as well as English synonyms, restricted to the sections this machine shows. */
+function searchIndex() {
+  const entries: { section: SectionDef; find?: string; title: string; keywords: string; text: string }[] = [];
+  const byId = new Map(sections().map((section) => [section.id, section]));
+  for (const section of byId.values()) {
+    const title = section.part ? trIn(section.part, section.label) : tr(section.label);
+    entries.push({ section, title, keywords: section.label, text: tr(section.sub) });
+  }
+  for (const [id, find, keywords, text, alias] of OPTIONS) {
+    const section = byId.get(id);
+    if (section) entries.push({ section, find, title: tr(find), keywords: [find, alias, keywords].join(' '), text });
+  }
+  return entries;
+}
+
+function SettingsDirectory({ current, onOpen }: { current: SettingsSection | null; onOpen: OpenSetting }) {
+  const [query, setQuery] = useState('');
+  const field = useRef<HTMLInputElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  const entries = useMemo(searchIndex, []);
+  const q = query.trim();
+  const words = queryWords(q);
+  const results = q
+    ? entries
+        .map((entry) => ({ entry, score: matchItem(entry, words, q).score }))
+        .filter((hit) => hit.score > 0)
+        .sort((a, b) => b.score - a.score)
+    : [];
+  const choose = ({ section, find }: (typeof entries)[number]) => {
+    setQuery('');
+    field.current?.blur();
+    onOpen(section.id, find);
+  };
+  useLayoutEffect(() => {
+    if (q) nav.current?.scrollIntoView({ block: 'start' });
+    else if (current && !nav.current?.closest('[inert]')) nav.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  }, [current, q]);
+  return (
+    <>
+      <div className="mx-3 mt-3 mb-3 flex h-11 shrink-0 items-center gap-2 rounded-[10px] border border-line-2 bg-panel pr-1 pl-3 text-fg-3 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15 md:mt-1 md:h-9">
+        <Search size={15} className="shrink-0" aria-hidden />
+        <input
+          ref={field}
+          value={query}
+          type="search"
+          autoComplete="off"
+          aria-label="Search settings"
+          placeholder="Search settings"
+          className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-fg outline-none placeholder:text-fg-3 md:text-[13px] [&::-webkit-search-cancel-button]:hidden"
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing) return;
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              setQuery('');
+            } else if (e.key === 'Enter' && results.length) choose(results[0].entry);
+          }}
+        />
+        {query && (
+          <IconButton
+            size="sm"
+            label="Clear search"
+            onClick={() => {
+              setQuery('');
+              field.current?.focus();
+            }}
+          >
+            <X size={15} />
+          </IconButton>
+        )}
+      </div>
+      <ColumnScroll className="px-3 pb-8">
+        <nav aria-label="Settings sections" ref={nav}>
+          {q ? (
+            <div>
+              {results.length === 0 && <p role="status" className="px-2 py-5 text-center text-[13px] text-fg-3">No matches</p>}
+              {results.map(({ entry }, i) => (
                 <button
-                  key={d.id}
+                  key={entry.section.id + ':' + (entry.find ?? '')}
                   type="button"
-                  onClick={() => onOpen(d.id)}
-                  aria-current={on ? 'page' : undefined}
-                  className={cx('flex h-9 w-full min-w-0 items-center gap-2.5 rounded-lg px-2.5 text-left text-[13.5px] transition-colors', on ? 'bg-bg-2 font-medium text-fg' : 'text-fg-2 hover:bg-bg-1 hover:text-fg')}
+                  className={cx('flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left hover:bg-bg-2', i === 0 && 'bg-accent-soft')}
+                  onClick={() => choose(entry)}
                 >
-                  <span className="flex w-5 shrink-0 justify-center">
-                    <d.icon size={15} className="text-fg-3" />
+                  <entry.section.icon size={16} className="shrink-0 text-accent" aria-hidden />
+                  <span className="min-w-0 flex-1 text-[13.5px] wrap-anywhere">
+                    <span translate="no" className="block">{entry.title}</span>
+                    {entry.find && <span data-i18n={entry.section.part} className="block text-[12px] text-fg-3">{entry.section.label}</span>}
                   </span>
-                  <span data-i18n={d.part} className="min-w-0 flex-1 truncate">{d.label}</span>
                 </button>
-              );
-            })}
-          </div>
-        ))}
-      </nav>
-    </ColumnScroll>
+              ))}
+            </div>
+          ) : (
+            <div className="md:space-y-3">
+              <PreferenceLinks onOpen={onOpen} />
+              {groups().map((group) => <DirectoryGroup key={group.label} group={group} current={current} onOpen={onOpen} />)}
+            </div>
+          )}
+        </nav>
+      </ColumnScroll>
+    </>
   );
 }
 
@@ -264,22 +396,26 @@ function HostSettings({ section, cwd: cwdParam, agent: agentParam }: { section: 
   const agent = agentParam ?? (programUsable(boot?.programs, 'claude') ? 'claude' : 'codex');
   // Wide screens always show a section; phones start at the list.
   const current = section ?? (mobile ? null : 'general');
-  const def = sections().find((d) => d.id === current);
-  // Phones: a section opens over the list at once, and Back (or the browser's) shows the list again.
-  const page = def;
-  const url = (p: { s?: SettingsSection | null; cwd?: string | null; agent?: Agent | null }) => {
+  const group = groups().find((g) => g.items.some((d) => d.id === current));
+  const page = group?.items.find((d) => d.id === current);
+  const url = (p: { s?: SettingsSection | null; find?: string; cwd?: string | null; agent?: Agent | null }) => {
     const q = new URLSearchParams();
     const s = p.s === undefined ? section : p.s;
     const c = p.cwd === undefined ? cwdParam : p.cwd;
     const a = p.agent === undefined ? agentParam : p.agent;
     if (s) q.set('s', s);
+    if (p.find) q.set('find', p.find);
     if (c) q.set('cwd', c);
     if (a) q.set('agent', a);
     const qs = q.toString();
     return `/settings${qs ? `?${qs}` : ''}`;
   };
   // On a phone, opening a section is a step the back button undoes; elsewhere it replaces.
-  const open = (id: SettingsSection) => go(url({ s: id }), !mobile);
+  const scroller = useRef<HTMLDivElement>(null);
+  const open: OpenSetting = (id, find) => {
+    if (id === current && !find && scroller.current) scroller.current.scrollTop = 0;
+    go(url({ s: id, find }), !mobile);
+  };
   // The section's own switch or button beside its title (kit.tsx, SectionActions), as soon as the title is there.
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const body = page && (
@@ -291,7 +427,6 @@ function HostSettings({ section, cwd: cwdParam, agent: agentParam }: { section: 
   );
   const folder = page?.folder ? <FolderScope cwd={cwd} onChange={(c) => go(url({ cwd: c }), true)} /> : null;
   // Each section opens at its top.
-  const scroller = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (scroller.current) scroller.current.scrollTop = 0;
   }, [current]);
@@ -300,67 +435,55 @@ function HostSettings({ section, cwd: cwdParam, agent: agentParam }: { section: 
   useEffect(() => {
     if (!findWords || !current) return;
     let live = true;
-    void pointAt(() => document.querySelector('[data-settings-section]'), findWords).then(() => live && go(url({}), true));
+    // Names of tasks, skills and other user content must stay literal.
+    const label = OPTIONS.some(([id, find]) => id === current && find === findWords) ? tr(findWords) : findWords;
+    void pointAt(() => document.querySelector('[data-settings-section]'), label).then(() => live && go(url({}), true));
     return () => {
       live = false;
     };
   }, [findWords, current]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (mobile) {
-    return (
-      <div className="flex h-full min-h-0 flex-col">
-        <PageHeader title={def ? <span data-i18n={def.part}>{def.label}</span> : 'Settings'} back={def ? { label: 'All settings', onClick: () => go(url({ s: null })) } : undefined} />
-        {/* The list stays built under an open section, so it keeps its place; each section opens at its top. */}
-        <div className="relative min-h-0 flex-1 overflow-hidden">
-          <div inert={!!def} className="absolute inset-0 overflow-y-auto">
-            <SectionList onOpen={open} />
-          </div>
+  const directory = <SettingsDirectory current={current} onOpen={open} />;
+  const title = page ? (
+    <span className="inline-flex max-w-full items-center gap-2 align-middle">
+      {!mobile && (
+        <>
+          <span className="shrink-0 text-[13.5px] font-medium text-fg-3">{group?.label}</span>
+          <ChevronRight size={14} className="shrink-0 text-fg-3" aria-hidden />
+        </>
+      )}
+      <span data-i18n={page.part} className="truncate">{page.label}</span>
+    </span>
+  ) : 'Settings';
+  return (
+    <div className="flex h-full min-h-0">
+      {!mobile && <SideColumn label="Settings">{directory}</SideColumn>}
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <PageHeader
+          title={title}
+          tip={page && SECTION_TIPS[page.id]}
+          back={mobile && page ? { label: 'All settings', onClick: () => go(url({ s: null })) } : undefined}
+          actions={page && <LearnMore id={page.id} />}
+          className="[&>div]:min-h-[46px]"
+        />
+        <div className="relative min-h-0 flex-1">
+          {/* Keep the phone list mounted so Back returns to its scroll position. */}
+          {mobile && <div inert={!!page} className="absolute inset-0 flex flex-col">{directory}</div>}
           {page && (
-            <div key={page.id} className="absolute inset-0 overflow-y-auto bg-bg">
-              <div data-settings-section className="space-y-5 px-4 pt-4 pb-10">
-                <div className="flex items-start gap-3">
-                  <p data-tip={SECTION_TIPS[page.id]} className="min-w-0 flex-1 text-[13.5px] leading-snug text-fg-3">
-                    {page.sub} <LearnMore id={page.id} />
-                  </p>
-                  <div ref={setSlot} className="flex shrink-0 items-center gap-2 empty:hidden" />
-                </div>
-                {folder}
+            <div ref={scroller} key={page.id} className="absolute inset-0 overflow-y-auto bg-bg">
+              <div data-settings-section className="mx-auto w-full max-w-[940px] space-y-5 px-3 pt-4 pb-14 wrap-anywhere sm:px-5 md:pt-5 lg:px-8">
+                {page.id !== 'general' && (
+                  <div className="flex flex-wrap items-center gap-3">
+                    <p className="min-w-[min(100%,15rem)] flex-1 text-[13.5px] leading-relaxed text-fg-3">{page.sub}</p>
+                    {folder}
+                    <div ref={setSlot} className="flex max-w-full flex-wrap items-center gap-2 empty:hidden" />
+                  </div>
+                )}
                 {body}
               </div>
             </div>
           )}
         </div>
-      </div>
-    );
-  }
-
-  // The sections are the column's rows, and the open one fills the rest under its title, with one scroll for the page.
-  return (
-    <div className="flex h-full min-h-0">
-      <SideColumn label="Settings">
-        <SectionRows current={current} onOpen={open} />
-      </SideColumn>
-      <div ref={scroller} className="min-h-0 min-w-0 flex-1 overflow-y-auto">
-        {def && (
-          <div key={def.id} data-settings-section className="mx-auto max-w-[808px] min-w-0 px-6 pt-7 pb-14">
-            <header className="mb-7 flex flex-wrap items-start gap-x-3 gap-y-3">
-              <span className="-ml-2 mt-px empty:hidden">
-                <NavButton />
-              </span>
-              <div className="min-w-0 flex-1">
-                <h1 className="text-[22px] leading-tight font-semibold tracking-tight">
-                  <span data-tip={SECTION_TIPS[def.id]} data-i18n={def.part}>{def.label}</span>
-                </h1>
-                <p className="mt-1 text-[13.5px] leading-snug text-fg-3">
-                  {def.sub} <LearnMore id={def.id} />
-                </p>
-              </div>
-              {folder}
-              <div ref={setSlot} className="flex shrink-0 items-center gap-2 pt-0.5 empty:hidden" />
-            </header>
-            {body}
-          </div>
-        )}
       </div>
     </div>
   );
@@ -457,8 +580,10 @@ function MyAccount() {
           }
         />
       </Group>
-      <Group title="Appearance" actions={<ThemeMode />}>
+      <Group title="Appearance" actions={<ThemeMode />} bare>
         <ThemePicker />
+      </Group>
+      <Group title="Preferences">
         <Row
           label="Language"
           hint="Shown in the app"
@@ -471,25 +596,14 @@ function MyAccount() {
 
 export function SettingsPage(props: { section: SettingsSection | null; cwd: string | null; agent: Agent | null }) {
   const admin = useIsAdmin();
-  const mobile = useIsMobile();
   if (admin) return <HostSettings {...props} />;
-  if (mobile) {
-    return (
-      <div className="flex h-full min-h-0 flex-col">
-        <PageHeader title="Settings" />
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-[808px] min-w-0 px-4 pt-4 pb-10">
-            <MyAccount />
-          </div>
-        </div>
-      </div>
-    );
-  }
   return (
-    <div className="h-full min-h-0 overflow-y-auto">
-      <div className="mx-auto max-w-[808px] min-w-0 px-4 pt-7 pb-14 sm:px-6">
-        <h1 className="mb-6 text-[22px] leading-tight font-semibold tracking-tight">Settings</h1>
-        <MyAccount />
+    <div className="flex h-full min-h-0 flex-col">
+      <PageHeader title="Settings" className="[&>div]:min-h-[46px]" />
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div data-settings-body className="mx-auto max-w-[940px] min-w-0 px-3 pt-4 pb-10 sm:px-5 lg:px-8">
+          <MyAccount />
+        </div>
       </div>
     </div>
   );

@@ -404,10 +404,10 @@ Como ele se comporta:
 
 ### A barra e a caixa
 
-Uma barra corre pelo alto da página. À esquerda, sobre a coluna de abas, ficam o logotipo do app, **Nova aba** (+) e **Ocultar abas** (o mesmo que Ctrl+B), que recolhe a coluna de abas até que **Mostrar abas** a traga de volta. O restante da barra é para a página em que você está:
+**Nova aba** fica no topo da coluna de abas. **Ocultar abas** (Ctrl+B) recolhe a coluna e **Mostrar abas** a exibe de novo. **Buscar no Hydor** fica na ponta direita da barra. Em uma janela estreita, clique em **Mais ações** na barra de endereço para ver as ferramentas da página.
 
 - **Voltar**, **Avançar**, **Recarregar** e **Início** ficam à esquerda da caixa. Enquanto uma página carrega, Recarregar vira **Parar**. **Início** abre a sua página inicial na aba em que você está, como **Nova aba** faz em uma nova.
-- **A caixa** no meio é a barra de endereço.
+- Na barra de endereço, **Ir** abre um endereço ou pesquisa palavras. Com **Pesquisa**, você pode pesquisar até mesmo um endereço. Em um site, escolha **Perguntar** para tirar uma dúvida sobre a página ou **Delegar** para que um agente trabalhe em uma aba própria. Digite o pedido e pressione Enter. O seletor volta para **Ir**.
   - Em repouso, ela mostra o endereço da página como o site dela, com o resto do endereço em uma cor mais clara, e o lembrete **Ctrl+L**. Clique nela, ou pressione Ctrl+L, e ela mostra o endereço inteiro para você alterar. O que você digita ali permanece enquanto você está em outro app; um clique na página recoloca o endereço.
   - Digite um endereço, com ou sem https:// (`example.com`, `localhost:3000`, `192.168.1.5`, um endereço `file://`), e pressione Enter para abri-lo.
   - Qualquer outra coisa que você digitar é pesquisada com o seu mecanismo de busca (Google no início; veja [Configurações do navegador](/guide/web#browser-settings)). Um atalho como `yt` e um espaço antes das suas palavras pesquisa esse site em vez disso (veja [Sugestões](/guide/web#suggestions)).
@@ -487,7 +487,7 @@ A coluna à esquerda da página lista, de cima para baixo (**Ocultar abas**, ou 
   - Ctrl+clique (⌘+clique no Mac) ou Shift+clique escolhe linhas para [perguntar sobre várias abas](/guide/web#ask-about-several-tabs). Clique com o botão direito em uma linha, ou pressione o **⋯** dela, para abrir o menu da aba (veja [Grupos de abas e o menu da aba](/guide/web#tab-groups-and-the-tab-menu)).
   - As abas que você coloca em um grupo ficam sob o cabeçalho do grupo, e o botão de brilhos no fim do rótulo **Abas** agrupa suas abas com IA.
   - Uma aba que toca som mostra um alto-falante: clique nele para silenciar a aba e de novo para ouvir. Uma aba silenciada mantém o alto-falante.
-  - **Nova aba**, no fim, abre a sua página inicial. Fechar a última aba deixa uma em branco.
+  - **Nova aba** abre sua página inicial. Clique em **+** ao lado do nome de um grupo para abrir uma aba nele. Ao fechar a última aba, fica uma em branco.
 - **Ler depois**, abaixo das abas: as páginas que você deixou de lado (veja [Ler depois](/guide/web#read-later)), das mais novas às mais antigas, cada uma com o ícone e o título, e o número das que esperam.
   - Fica recolhida enquanto nada espera; a seta a abre. Clique em uma linha para abrir essa página em uma nova aba.
   - Aponte para uma linha para ver **Marcar como lida** (ela sai da lista) e **Remover**.
@@ -2013,7 +2013,7 @@ Parar encerra o que o agente está fazendo e retira a permissão de todas as ses
 - "Como verifico se minhas senhas salvas apareceram em algum vazamento de dados?" (**Verificar vazamentos** no painel **Senhas**; os agentes nunca veem suas senhas, então apertar o botão é com você)
 - "Pare de me perguntar antes de os agentes pressionarem Enviar ou Excluir em sites onde eles estão conectados." (é em Configurações → Navegador → Perguntar antes de enviar em sites com login; ative de novo do mesmo jeito)
 - "O navegador dos meus agentes é o do próprio app desktop ou um Chromium?"
-- "Como dou a um agente a página que estou vendo na página Navegador?" (**Perguntar sobre esta página** dá a ele uma cópia; **Fazer** em Perguntar dá a ele uma aba própria nessa página)
+- "Como faço uma pergunta sobre a página sem deixar um agente usá-la?" (Escolha **Perguntar** na barra de endereço e digite sua pergunta. O agente recebe uma cópia da página. Com **Delegar**, ele recebe uma aba própria.)
 - "Peça a um agente para preencher o formulário desta página para mim." (**Perguntar** na barra e depois **Fazer**; ele recebe uma aba própria, conectado como você nesse site, e pergunta antes de enviar)
 - "Como pesquiso no YouTube ou na Wikipédia direto da barra de endereço?" (um atalho de pesquisa: digite `yt` ou `wiki`, um espaço e suas palavras; em **Configurações do navegador** → **Atalhos de pesquisa** você adiciona os seus)
 - "Deixe as páginas da web maiores por padrão e desative o corretor ortográfico." (**Configurações do navegador** → **Páginas** → **Zoom da página** e **Verificar ortografia**)

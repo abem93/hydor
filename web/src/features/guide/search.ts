@@ -11,6 +11,9 @@ export interface Found {
   score: number;
 }
 
+// Section bodies are static. Reuse the plain text and the matcher's word index while typing.
+const indexed = new WeakMap<GuideTopic['sections'][number], { title: string; keywords: string; text: string }>();
+
 /** Sections that hold the words, best first. */
 export function searchGuide(topics: GuideTopic[], q: string, limit = 30): Found[] {
   const words = queryWords(q);
@@ -20,8 +23,13 @@ export function searchGuide(topics: GuideTopic[], q: string, limit = 30): Found[
   for (const t of topics)
     for (const s of t.sections) {
       if (s.id === ASK_SECTION) continue;
-      const text = plainText(s.text);
-      let { score } = words.length ? matchItem({ title: s.title, keywords: t.title, text }, words, q) : { score: 0 };
+      let item = indexed.get(s);
+      if (!item) {
+        item = { title: s.title, keywords: t.title, text: plainText(s.text) };
+        indexed.set(s, item);
+      }
+      const { text } = item;
+      let { score } = words.length ? matchItem(item, words, q) : { score: 0 };
       if (!score && whole.length > 1) score = s.title.toLowerCase().includes(whole) ? 3 : text.toLowerCase().includes(whole) ? 1 : 0;
       if (score > 0) out.push({ topic: t, id: s.id, title: s.title, snippet: snippetOf(text, words.length ? words : [whole]), score });
     }

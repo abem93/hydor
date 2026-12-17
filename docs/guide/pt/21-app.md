@@ -13,6 +13,8 @@ Como o app se apresenta e se comporta para você, e como ele se mantém atualiza
 
 ## Escolher o modo escuro, claro ou o do dispositivo
 
+Em **Configurações**, busque uma seção ou opção pelo nome. Abaixo do campo de busca, **Aparência**, **Idioma**, **Movimento** e **Tamanho do texto** mostram os valores atuais neste dispositivo. Escolha um deles para ir direto ao ajuste.
+
 Abra [Configurações → App → Geral](/settings?s=general&find=Appearance). O grupo **Aparência** tem um seletor ao lado do título:
 
 - **Escuro**: sempre um tema escuro.
@@ -23,7 +25,7 @@ O modo fica salvo neste navegador, então seu celular e seu computador podem ser
 
 ## Escolher um tema
 
-Abaixo do título, na caixa do grupo, os temas aparecem como pequenas imagens do app com as cores deles, em duas linhas: **Escuro** e **Claro**. Cada imagem tem um menu (⋯, exibido quando você passa o ponteiro sobre ela no computador).
+As prévias **Escuro** e **Claro** mostram o tema escolhido para cada modo. Selecione uma prévia para mudar de modo. Abaixo de cada prévia, uma marca indica o tema selecionado. Cada tema tem seu próprio menu (⋯).
 
 ![As imagens dos temas, com o menu de uma delas aberto: Fazer uma cópia para editar e Copiar para compartilhar](images/app-theme-menu.webp)
 
@@ -37,10 +39,10 @@ Quatro temas já vêm com o app:
 Clique em um tema para usá-lo. Ele passa a ser o tema do seu modo, e o modo muda para ele (a menos que o modo seja **Sistema**: nesse caso ele aparece sempre que o dispositivo estiver nesse modo).
 
 - Cada modo guarda a própria escolha, então você pode ter o Meia-noite à noite e o Sálvia de dia.
-- Com **Sistema** ativado, as linhas indicam qual tema está “aparecendo agora”.
-- Digitar o nome de um tema na caixa de busca também o encontra, e escolhê-lo muda para ele.
+- Com **Sistema** ativado, a prévia ativa indica o tema em uso.
+- Para trocar de tema pelo nome, pressione Ctrl+K (⌘K no Mac), digite o nome e escolha o tema.
 
-O menu de cada imagem (⋯) tem:
+Abra ⋯ ao lado de um tema para ver estas opções.
 
 - **Fazer uma cópia para editar**: abre o editor de temas com uma cópia dele.
 - **Copiar para compartilhar**: copia o tema como texto, para importar em outro lugar.
@@ -91,7 +93,7 @@ O tema é adicionado aos seus e usado na hora. Se o texto não for um tema, o ap
 
 ## Mudar o idioma
 
-[Configurações → App → Geral → Aparência → Idioma](/settings?s=general&find=Language) é um menu com os idiomas em que o app pode ser exibido.
+[Configurações → App → Geral → Preferências → Idioma](/settings?s=general&find=Language) é um menu com os idiomas em que o app pode ser exibido.
 
 ![O menu Idioma aberto, com os oito idiomas em que o app é exibido](images/app-language.webp)
 
@@ -120,9 +122,9 @@ Os agentes escrevem para você no idioma que você escolher: eles são instruíd
 
 ## Escolher quanto se move
 
-[Configurações → App → Geral → Aparência → Movimento](/settings?s=general&find=Motion) define quanto do app se move neste dispositivo.
+[Configurações → App → Geral → Preferências → Movimento](/settings?s=general&find=Motion) define quanto do app se move neste dispositivo.
 
-![As linhas Idioma, Movimento e Tamanho do texto do grupo Aparência](images/app-motion.webp)
+![As linhas Idioma, Movimento e Tamanho do texto do grupo Preferências](images/app-motion.webp)
 
 Alguns exemplos do que se move:
 
@@ -166,7 +168,7 @@ Um painel lateral (os detalhes de uma sessão em uma tela estreita, o painel de 
 
 ## Aumentar o texto
 
-Se o texto está pequeno para ler, por exemplo no celular, [Configurações → App → Geral → Aparência → Tamanho do texto](/settings?s=general&find=Text%20size) o aumenta neste dispositivo:
+Se o texto está pequeno para ler, por exemplo no celular, [Configurações → App → Geral → Preferências → Tamanho do texto](/settings?s=general&find=Text%20size) o aumenta neste dispositivo:
 
 | Escolha | Tamanho |
 | --- | --- |
@@ -659,7 +661,7 @@ Quem não é administrador encontra um app menor: os projetos, as páginas, os a
 - o nome, o nome de usuário e a função, e o que ela pode fazer (**O que você pode fazer**);
 - quanto ela gastou neste mês do orçamento;
 - **Alterar senha** (a dela, com a senha atual) e **Sair**;
-- **Aparência** (tema e idioma do navegador dela).
+- **Aparência** e **Preferências** (tema e idioma do navegador da pessoa).
 
 Uma conta de administrador vê tudo o que você vê.
 
@@ -730,3 +732,4 @@ O resto é guardado pelo app e é igual em todos os dispositivos: os temas que v
 - “Como uma pessoa com conta entra, e o que os agentes dela podem fazer?”
 - “Mantenha as linhas se movendo quando eu ordenar uma tabela, mas abra os resultados das ferramentas na hora.” ou “Desative as animações neste dispositivo.”
 - “Deixe o texto maior neste dispositivo.” ou “Defina Tamanho do texto como Maior.”
+- “Como acesso o Tamanho do texto direto da lista de Configurações no celular?”

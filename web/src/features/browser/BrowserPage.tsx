@@ -7,7 +7,6 @@
 // pages are the pages themselves (PageView draws them natively). Elsewhere the page says it is part of the desktop app
 // and starts nothing; the agents' browsers keep their live picture in sessions.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Wordmark } from '../../components/Logo';
 import { useSearch } from 'wouter';
 import type { BrowserTab, BrowserView } from '@shared/browser';
 import {
@@ -34,6 +33,7 @@ import {
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
+  PanelRight,
   Plus,
   Printer,
   Puzzle,
@@ -42,7 +42,6 @@ import {
   Scan,
   Settings,
   ShieldQuestion,
-  Sparkles,
   Star,
   VenetianMask,
   WifiOff,
@@ -60,16 +59,17 @@ import { basename, MOD } from '../../lib/format';
 import { go } from '../../lib/nav';
 import { canReveal, revealLabel } from '../../lib/reveal';
 import { toastError, useApp, useToasts, useUI } from '../../lib/store';
-import { Button, cx, Empty, IconButton, Kbd, MenuBack, MenuItem, MenuSep, Popover, Sheet, Throbber, useIsMobile } from '../../components/ui';
+import { Button, cx, Empty, IconButton, Kbd, MenuBack, MenuItem, MenuSep, Popover, Sheet, Throbber, useIsMobile, useMediaQuery } from '../../components/ui';
 import { live as socket } from '../../lib/ws';
 import { useAskRun } from '../guide/ask';
 import { NavButton } from '../layout/PageHeader';
+import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { useNavWidth } from '../layout/SideColumn';
 import { AgentBody, AgentDialog, useAgentsRefresh } from './AgentTabs';
 import { AgentBar, AgentBox, AgentConversation } from './AgentView';
 import { TabsAskPanel } from './TabsAsk';
 import { clearPick, useTabPick } from './tabPick';
-import { askAboutTab, BrowserAskPanel, canDoOn, doOnTab, forgetAsk, pickForAsk, useAskMode } from './BrowserAsk';
+import { askAboutTab, BrowserAskPanel, doOnTab, forgetAsk, pickForAsk, type AskMode } from './BrowserAsk';
 import { AiChatsPanel, listenAiChats, showChat } from './AiChats';
 import { GivePanel, loadAiSites, openGive, useAiSites, useGiveUI } from './AiSites';
 import { PaperModePanel, usePaperUI } from './Paper';
@@ -118,6 +118,7 @@ import {
   switchTab,
   usePageHighlights,
   useBookmarks,
+  useExtensions,
   useLater,
   desktopBrowser,
   goTo,
@@ -265,8 +266,10 @@ function DownloadsPanel({ tab, onClose, onGrab }: { tab: BrowserTab | undefined;
  */
 function SidebarCorner() {
   return (
-    <div className="absolute left-2 top-[calc(var(--safe-top)+8px)]">
+    <div className="absolute inset-x-2 top-[var(--safe-top)] flex h-[46px] items-center">
       <NavButton />
+      <span className="flex-1" />
+      <WorkspaceSearch />
     </div>
   );
 }
@@ -310,37 +313,23 @@ export function BrowserPage() {
   return ownBrowserHere() ? <OwnBrowser /> : <Elsewhere />;
 }
 
-/**
- * The tab column's top, in the bar: placed as every column's top is (SideColumn): the app's logo, Reconnecting… while
- * the app is offline, New tab and Hide tabs (Ctrl+B), in a row 56 px tall level with the rail's first tile, and no line
- * under it, so the column reads as one from the top (the bar's line runs under the toolbar only). With the column
- * hidden, New tab and Show tabs start the bar, the line under them too.
- */
-function BarLead({ open }: { open: boolean }) {
-  // Over the tab column, as wide as it (every column's width).
+/** The heading follows the tab column as it resizes. When folded, keep New tab within reach. */
+function BarLead({ open, onNew }: { open: boolean; onNew: () => void }) {
   const { width } = useNavWidth();
   const connected = useApp((s) => s.connected);
   return (
-    // As tall as the toolbar beside it, whose 56 px have their line under them: the row keeps 56 px above that pixel.
-    <div className={cx('flex shrink-0 items-center gap-1 border-r border-line pr-2', open ? 'pb-px pl-4' : 'border-b pl-2')} style={open ? { width } : undefined}>
-      {open && (
-        <>
-          {/* The rail names the section: the column shows the app's logo, as every column does. */}
-          <h1 className="sr-only">Browser</h1>
-          <span className="flex min-w-0 flex-1 items-center text-fg">
-            <Wordmark height={16} tide />
-          </span>
-          {/* Offline: said here, as at the top of every column (the rail leaves it to the column). */}
-          {!connected && (
-            <span title="Reconnecting…" className="px-1 text-warn">
-              <WifiOff size={15} />
-            </span>
-          )}
-        </>
+    <div className={cx('flex h-[46px] shrink-0 items-center gap-1 border-r border-line pr-2', open ? 'pl-4' : 'border-b pl-2')} style={open ? { width } : undefined}>
+      <h1 className={open ? 'min-w-0 flex-1 truncate text-[15px] font-semibold tracking-tight' : 'sr-only'}>Browser</h1>
+      {open && !connected && (
+        <span title="Reconnecting…" className="px-1 text-warn">
+          <WifiOff size={15} />
+        </span>
       )}
-      <IconButton label={`New tab (${MOD}T)`} onClick={() => void newTab()}>
-        <Plus size={17} />
-      </IconButton>
+      {!open && (
+        <IconButton label={`New tab (${MOD}T)`} onClick={onNew}>
+          <Plus size={17} />
+        </IconButton>
+      )}
       <IconButton label={open ? `Hide tabs (${MOD}B)` : `Show tabs (${MOD}B)`} onClick={() => useUI.getState().set({ sideOpen: !open })}>
         {open ? <PanelLeftClose size={17} /> : <PanelLeftOpen size={17} />}
       </IconButton>
@@ -457,7 +446,15 @@ function OwnBrowser() {
   // While split view is on and two pages and the column don't fit side by side, the column opens over the pages.
   const splitSpace = useSplit((s) => s.room);
   const talk = useSplit((s) => s.talk);
+  // Use the actual room beside the resizable tabs, including in a narrow desktop window.
+  const narrow = useMediaQuery('(max-width: 419px)');
+  const pinned = useExtensions((s) => s.state?.extensions.filter((e) => e.enabled && e.action && e.pinned).length ?? 0);
+  const store = tab ? storePage(tab.url) : null;
+  const compact = mobile || splitSpace < 880 + pinned * 36 || !!store;
+  const short = mobile || splitSpace < 660;
+  const sheet = !mobile && splitSpace > 0 && splitSpace < COLUMN_MIN + 320;
   const overSplit = !mobile && !watching && !!split && columnPlace(splitSpace, COLUMN_MIN) === 'sheet';
+  const [agentTalk, setAgentTalk] = useState(false);
   // The tab's zoom as the desktop app reports it (100 % until it says otherwise), for the menu's Zoom row.
   const zoom = useTabState((s) => (tab ? s.byTab[tab.id]?.zoom : undefined));
   // Zooms the tab in, out or back to 100 %, and keeps the factor the app answers with.
@@ -472,9 +469,6 @@ function OwnBrowser() {
   const marked = useMemo(() => (tab?.url ? nodes.filter((n) => n.url === tab.url) : []), [nodes, tab?.url]);
   const canHand = !!tab && /^https?:/i.test(tab.url);
   const canAsk = !!tab && isWebPage(tab.url);
-  // Ask answers from a copy of the page, Do has an agent work in it: the address bar's row for the page follows the one picked in Ask.
-  const askMode = useAskMode((s) => s.mode);
-  const canAskPage = askMode === 'do' ? !!tab && canDoOn(tab.url) : canAsk;
   const prefsNow = usePrefs((s) => s.prefs);
   const priv = !!tab?.private;
   // Another tab, or none: what was marked is not there.
@@ -731,9 +725,13 @@ function OwnBrowser() {
     pickForAsk(t.id, { text: '', url: t.url, paper: { title } });
     openAsk();
   };
-  const leave = () => setWatching(null);
+  const leave = () => {
+    setAgentTalk(false);
+    setWatching(null);
+  };
   const watch = (key: string) => {
     setWatching(key);
+    setAgentTalk(false);
     setFind(false);
   };
   // An agent has the tab now: its browser shows in the page's place.
@@ -742,10 +740,10 @@ function OwnBrowser() {
     for (const ms of [600, 2000, 5000]) window.setTimeout(() => void loadAgentBrowsers(), ms);
   };
   // Ask about the page (or, with Do picked in Ask, have it done there): its column opens with the request already on its way.
-  const askAbout = (q: string) => {
+  const askAbout = (q: string, mode: AskMode) => {
     if (!tab || tab.private) return;
     openAsk();
-    if (useAskMode.getState().mode === 'do') void doOnTab(tab, q).then((key) => key && started(key));
+    if (mode === 'do') void doOnTab(tab, q).then((key) => key && started(key));
     else void askAboutTab(tab, q, run);
   };
   const star = () => tab && void toggleBookmark(tab.url, tab.title, marked);
@@ -861,10 +859,11 @@ function OwnBrowser() {
       // F5 and ⌘[ ⌘] stay the app's own page's here: they are shortcuts only when a native page passed them on.
       if (run({ key: e.key, mod: (e.ctrlKey || e.metaKey) && !e.altKey, alt: e.altKey, shift: e.shiftKey, ctrl: e.ctrlKey, meta: e.metaKey }, typing, false)) e.preventDefault();
     };
-    window.addEventListener('keydown', onKey);
+    // Run before the sheet's document listener removes its dialog, so Escape closes only that layer.
+    document.addEventListener('keydown', onKey);
     const off = desktopBrowser()?.onKey((k) => void run({ key: k.key, mod: (k.ctrl || k.meta) && !k.alt, alt: k.alt, shift: k.shift, ctrl: k.ctrl, meta: k.meta }, false, true));
     return () => {
-      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('keydown', onKey);
       off?.();
     };
   }, []);
@@ -968,7 +967,6 @@ function OwnBrowser() {
     [],
   );
 
-  const store = tab ? storePage(tab.url) : null;
   const [adding, setAdding] = useState(false);
   const closeFind = () => {
     setFind(false);
@@ -1003,13 +1001,21 @@ function OwnBrowser() {
 
   const menuItems = (
     <>
-      {mobile && (
+      {short && (
         <>
+          {narrow && (
+            <MenuItem icon={<ArrowLeft size={14} />} disabled={tab?.canGoBack === false} onClick={() => (setMenu(false), void navigate('back'))}>
+              Back
+            </MenuItem>
+          )}
           <MenuItem icon={<ArrowRight size={14} />} disabled={tab?.canGoForward === false} onClick={() => (setMenu(false), void navigate('forward'))}>
             Forward
           </MenuItem>
-          <MenuItem icon={<RotateCw size={14} />} onClick={() => (setMenu(false), void navigate('reload'))}>
-            Reload
+          <MenuItem icon={tab?.loading ? <X size={14} /> : <RotateCw size={14} />} onClick={() => (setMenu(false), void navigate(tab?.loading ? 'stop' : 'reload'))}>
+            {tab?.loading ? 'Stop' : 'Reload'}
+          </MenuItem>
+          <MenuItem icon={<Home size={14} />} disabled={!home} onClick={() => (setMenu(false), home && void goTo(home, { tab: tab?.id }))}>
+            Home
           </MenuItem>
           <MenuItem icon={<Star size={14} />} disabled={!tab || !isWebPage(tab.url)} onClick={() => (setMenu(false), star())}>
             {marked.length ? 'Remove the bookmark' : 'Bookmark this page'}
@@ -1017,7 +1023,7 @@ function OwnBrowser() {
           <MenuItem icon={<BookmarkPlus size={14} />} disabled={!canAsk} onClick={() => (setMenu(false), void save())}>
             Save
           </MenuItem>
-          <MenuItem icon={<Sparkles size={14} />} disabled={!canAsk || priv} onClick={() => (setMenu(false), openAsk())}>
+          <MenuItem icon={<MessageSquare size={14} />} disabled={!canAsk || priv} onClick={() => (setMenu(false), openAsk())}>
             Ask
           </MenuItem>
           {store && (
@@ -1149,14 +1155,15 @@ function OwnBrowser() {
       <span className="relative flex">
         <Ellipsis size={18} />
         {/* A page with highlights of yours: a small yellow mark; the menu's Highlights says how many. */}
-        {!!pageMarks?.length && <span aria-hidden className="absolute -top-0.5 -right-0.5 h-1.5 w-1.5 rounded-full bg-[#ffd60a]" />}
+        {!!pageMarks?.length && <span aria-hidden className="absolute -top-0.5 -right-0.5 h-1.5 w-1.5 rounded-full bg-warn" />}
       </span>
     </IconButton>
   );
 
   // The right column: an agent's conversation, a panel, or Ask about this page.
   let right: ReactNode = null;
-  if (watching && !mobile) right = <AgentConversation k={watching} onBack={leave} />;
+  if (watching && ((!mobile && !sheet) || agentTalk))
+    right = <AgentConversation k={watching} inSheet={mobile || sheet} onBack={mobile || sheet ? () => setAgentTalk(false) : leave} />;
   else if (!watching && !panel && imageJob && !priv) {
     right = <ImageToolsPanel key={imageJob.n} job={imageJob} onClose={() => (discardJob(imageJob), setImageJob(null))} />;
   } else if (!watching && panel) {
@@ -1212,107 +1219,116 @@ function OwnBrowser() {
   } else if (!watching && tabsAsk) right = <TabsAskPanel view={view} />;
   else if (!watching && !askOpen && besideAgent && !mobile && (!overSplit || talk))
     // Beside the pages the conversation comes with split view, and its Back leaves it; over them it is opened from the bar.
-    right = <AgentConversation k={besideAgent} onBack={overSplit ? () => useSplit.setState({ talk: false }) : closeSplit} />;
+    right = <AgentConversation k={besideAgent} inSheet={overSplit} onBack={overSplit ? () => useSplit.setState({ talk: false }) : closeSplit} />;
   else if (!watching && askOpen && tab && !priv) right = <BrowserAskPanel tab={tab} onClose={() => setAskOpen(false)} onStarted={started} onWatch={watch} />;
   // On a phone every one of them is a sheet over the page (the panels bring their own).
   const rightIsPanel = !watching && (!!panel || (!!imageJob && !priv));
   const closeRight = () => {
-    if (panel) openPanel(null);
+    if (watching) setAgentTalk(false);
+    else if (panel) openPanel(null);
     else if (imageJob && !priv) setImageJob((prev) => (discardJob(prev), null));
     else if (tabsAsk) clearPick();
     else if (askOpen) setAskOpen(false);
     else useSplit.setState({ talk: false });
   };
 
+  const showingAsk = askOpen && !panel && !priv;
+  const saveButton = <SaveButton where={where} disabled={!canAsk} saving={saving} onSave={() => void save()} />;
+  const pageTools = (
+    <>
+      {native && canMarkUp() && (
+        <IconButton label="Mark up" active={marking} disabled={!canAsk || priv || !!tab?.asleep || !!split} onClick={() => setMarking((m) => !m)}>
+          <PenLine size={16} />
+        </IconButton>
+      )}
+      <ExtensionButtons onManage={() => (setClearAt(false), setTranslationAt(0), openPanel('extensions'))} />
+      {store && !short && (
+        <Button
+          size="sm"
+          variant="primary"
+          icon={<Puzzle size={14} />}
+          disabled={adding}
+          onClick={async () => {
+            setAdding(true);
+            await addFromStore(store);
+            setAdding(false);
+          }}
+        >
+          Add to Hydor
+        </Button>
+      )}
+    </>
+  );
+  const agent = watching ?? besideAgent;
   return (
-    <div data-i18n="browser" className="flex h-full min-h-0 flex-col bg-bg">
-      {/* On a computer the toolbar is 56 px as every page's header is, with its line under it; the tab column's top beside it has none. */}
-      <div className={cx('flex shrink-0 bg-sidebar', mobile && 'h-12 items-center border-b border-line')}>
-        {!mobile && <BarLead open={sideOpen} />}
-        <div className={cx('flex min-w-0 flex-1 items-center gap-1', mobile ? 'px-2' : 'box-content h-14 border-b border-line pr-3 pl-2.5')}>
+    <div data-i18n="browser" className="flex h-full min-h-0 min-w-0 flex-col bg-bg">
+      <div className="flex shrink-0 bg-sidebar">
+        {!mobile && <BarLead open={sideOpen} onNew={() => (leave(), void newTab())} />}
+        <div className={cx('relative flex min-h-[46px] min-w-0 flex-1 flex-wrap items-center border-b border-line py-1', short ? 'gap-0.5 px-1' : 'gap-1 px-2')}>
           {mobile && <NavButton />}
-          {mobile && !watching && <TabMenu view={view} />}
-          {!watching && (
+          {watching ? (
+            <AgentBox k={watching} onBack={leave} />
+          ) : (
             <>
-              <IconButton label="Back" disabled={tab?.canGoBack === false} onClick={() => void navigate('back')}>
-                <ArrowLeft size={17} />
-              </IconButton>
-              {!mobile && (
-                <IconButton label="Forward" disabled={tab?.canGoForward === false} onClick={() => void navigate('forward')}>
-                  <ArrowRight size={17} />
+              {mobile && <TabMenu view={view} onWatch={watch} />}
+              {!narrow && (
+                <IconButton label="Back" disabled={tab?.canGoBack === false} onClick={() => void navigate('back')}>
+                  <ArrowLeft size={17} />
                 </IconButton>
               )}
-              {!mobile && (
-                <IconButton label={tab?.loading ? 'Stop' : 'Reload'} onClick={() => void navigate(tab?.loading ? 'stop' : 'reload')}>
-                  {tab?.loading ? <X size={17} /> : <RotateCw size={16} />}
-                </IconButton>
+              {!short && (
+                <>
+                  <IconButton label="Forward" disabled={tab?.canGoForward === false} onClick={() => void navigate('forward')}>
+                    <ArrowRight size={17} />
+                  </IconButton>
+                  <IconButton label={tab?.loading ? 'Stop' : 'Reload'} onClick={() => void navigate(tab?.loading ? 'stop' : 'reload')}>
+                    {tab?.loading ? <X size={17} /> : <RotateCw size={16} />}
+                  </IconButton>
+                  <IconButton label="Home" disabled={!home} onClick={() => home && void goTo(home, { tab: tab?.id })}>
+                    <Home size={16} />
+                  </IconButton>
+                </>
               )}
-              {!mobile && (
-                <IconButton label="Home" disabled={!home} onClick={() => home && void goTo(home, { tab: tab?.id })}>
-                  <Home size={16} />
-                </IconButton>
-              )}
+              <Omnibox
+                inputRef={address}
+                tab={tab}
+                starred={marked.length > 0}
+                canStar={canAsk}
+                onStar={star}
+                compact={compact}
+                extraTools={compact && <>{short && saveButton}{pageTools}</>}
+                onAskPage={askAbout}
+              />
+              {!short && saveButton}
+              <Button
+                size="sm"
+                variant={compact ? 'ghost' : 'secondary'}
+                icon={<PanelRight size={16} />}
+                aria-label="Ask"
+                aria-pressed={showingAsk}
+                disabled={!tab || priv}
+                title={priv ? 'Agents don’t get private tabs' : 'Ask'}
+                onClick={() => showingAsk ? setAskOpen(false) : openAsk()}
+                className={cx(compact && 'w-8.5 !px-0', showingAsk && '!bg-accent-soft !text-accent')}
+              >
+                {!compact && 'Ask'}
+              </Button>
+              {!compact && pageTools}
+              {menuButton}
             </>
           )}
-          <div data-tip={watching ? undefined : 'own-browser'} className={cx('flex min-w-0 flex-1 items-center', !mobile && 'mx-1')}>
-            {watching ? (
-              <AgentBox k={watching} onBack={leave} />
-            ) : (
-              <Omnibox inputRef={address} tab={tab} starred={marked.length > 0} canStar={!!tab && isWebPage(tab.url)} onStar={star} compact={mobile} onAskPage={canAskPage && !priv ? askAbout : undefined} />
-            )}
-          </div>
-          <div className="flex shrink-0 items-center gap-1.5">
-            {watching ? (
-              !mobile && <AgentBar k={watching} />
-            ) : (
-              <>
-                {!mobile && besideAgent && <AgentBar k={besideAgent} />}
-                {besideAgent && overSplit && (
-                  <IconButton label="Show the agent’s conversation" active={talk} onClick={() => (openPanel(null), useSplit.setState({ talk: true }))}>
-                    <MessageSquare size={16} />
-                  </IconButton>
-                )}
-                {!mobile && (
-                  <SaveButton where={where} disabled={!canAsk} saving={saving} onSave={() => void save()} />
-                )}
-                {!mobile && (
-                  <Button size="sm" icon={<Sparkles size={14} />} aria-pressed={askOpen && !panel} disabled={!tab || priv} title={priv ? 'Agents don’t get private tabs' : undefined} onClick={() => (askOpen && !panel ? setAskOpen(false) : openAsk())} className={cx(askOpen && !panel && '!bg-accent-soft !text-accent')}>
-                    Ask
-                  </Button>
-                )}
-                {!mobile && native && canMarkUp() && (
-                  <IconButton label="Mark up" active={marking} disabled={!canAsk || priv || !!tab?.asleep || !!split} onClick={() => setMarking((m) => !m)}>
-                    <PenLine size={16} />
-                  </IconButton>
-                )}
-                {!mobile && <ExtensionButtons onManage={() => (setClearAt(false), setTranslationAt(0), openPanel('extensions'))} />}
-                {!mobile && store && (
-                  <Button
-                    size="sm"
-                    variant="primary"
-                    icon={<Puzzle size={14} />}
-                    disabled={adding}
-                    onClick={async () => {
-                      setAdding(true);
-                      await addFromStore(store);
-                      setAdding(false);
-                    }}
-                  >
-                    Add to Hydor
-                  </Button>
-                )}
-                {menuButton}
-              </>
-            )}
-          </div>
+          {watching && !compact && <AgentBar k={watching} />}
+          <WorkspaceSearch />
         </div>
       </div>
-      {mobile && watching && (
-        <div className="flex shrink-0 items-center gap-1.5 border-b border-line bg-bg px-2 py-1.5">
-          <AgentBar k={watching} />
-          <IconButton label="Back to your tabs" onClick={leave} className="ml-auto">
-            <X size={16} />
-          </IconButton>
+      {agent && (compact || !watching) && (
+        <div className="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-line bg-sidebar px-2 py-1.5">
+          <AgentBar k={agent} />
+          {(watching ? mobile || sheet : overSplit) && (
+            <IconButton label="Show the agent’s conversation" active={watching ? agentTalk : talk} onClick={() => watching ? setAgentTalk(true) : (openPanel(null), useSplit.setState({ talk: true }))}>
+              <MessageSquare size={16} />
+            </IconButton>
+          )}
         </div>
       )}
 
@@ -1383,7 +1399,7 @@ function OwnBrowser() {
             (rightIsPanel ? (
               right
             ) : (
-              <Sheet open onClose={() => (tabsAsk ? clearPick() : setAskOpen(false))} label="Ask" width={400}>
+              <Sheet open onClose={closeRight} label={watching ? 'Agent' : 'Ask'} width={400}>
                 {right}
               </Sheet>
             ))
@@ -1391,9 +1407,9 @@ function OwnBrowser() {
             // Slides open and shut (Motion: Full), as wide as you drag it; the page beside it follows. Where two pages and the
             // column do not fit side by side, it opens over them instead.
             <>
-              <RightColumn pageMin={split && !watching ? SPLIT_MIN : undefined}>{overSplit ? null : right}</RightColumn>
-              {overSplit && right && (
-                <Sheet open onClose={closeRight} label="Ask" width={400}>
+              <RightColumn pageMin={split && !watching ? SPLIT_MIN : undefined}>{overSplit || sheet ? null : right}</RightColumn>
+              {(overSplit || sheet) && right && (
+                <Sheet open onClose={closeRight} label={watching ? 'Agent' : 'Ask'} width={400}>
                   {right}
                 </Sheet>
               )}

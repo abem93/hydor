@@ -17,7 +17,7 @@ Am Computer erkennst du die Kachel **Posteingang** am Ablagefach-Symbol. Sie ble
 - **Auf dem Handy** öffnest du zuerst die Seitenleiste mit **Menü** (≡): Die Schaltfläche ist oben in der Leiste.
 - **Über das Suchfeld**: Tippe „Posteingang“ ein (Ctrl+K, auf dem Mac ⌘K).
 
-Die Kopfzeile sagt, wie viele Dinge auf dich warten („3 warten auf dich“). Die neuesten stehen oben. Die Liste aktualisiert sich von selbst, wenn Sitzungen anfangen oder aufhören zu warten, und prüft alle paar Sekunden erneut, solange du sie ansiehst. Wenn nichts wartet, steht dort „Nichts wartet auf dich“.
+Unter **Braucht dich** siehst du, wie viele Anfragen offen sind. Die Liste wird alle paar Sekunden aktualisiert. Wähle unter **Projekte** ein Projekt und dann einen Typ wie **Fragen**. Klicke auf eine Anfrage, um sie neben der Liste zu lesen. Wenn die Karte Antworten anbietet, kannst du dort direkt antworten. Auf dem Handy wählst du das Projekt über **Filter** aus. Mit **Zurück** kommst du wieder zur Liste. Unter **Verlauf** siehst du nur Aufrufe, die du im **Postausgang** gesendet oder verworfen hast.
 
 Auf der Startseite zeigt **Während du weg warst** in der Kopfzeile von **Letzte Sitzungen**, was auf dich wartet, was fertig wurde und was seit deinem letzten Besuch von selbst lief (siehe [Während du weg warst](/guide/start#while-you-were-away)).
 
@@ -369,7 +369,7 @@ Genehmigungen von deinen anderen Computern lassen sich auf dieselbe Weise beantw
 
 Agents können lesen, was auf dich wartet, und eine Testbenachrichtigung senden. Sie können die Genehmigungen anderer Sitzungen nicht für dich beantworten. Ein paar Dinge zum Ausprobieren:
 
-- „Was wartet gerade auf mich? Das Dringendste zuerst.“
+- „Welche Fragen und Freigaben stehen in meinem Projekt Abschlussarbeit noch aus?“
 - „Welche Sitzungen fragen mich nach einem Key, und wofür?“
 - „Was wartet in meinem Postausgang? Lies mir die E-Mails vor, bevor ich sie sende.“
 - „Fasse in je einer Zeile zusammen, was jede wartende Sitzung von mir braucht.“

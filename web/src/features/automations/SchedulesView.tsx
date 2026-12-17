@@ -15,6 +15,7 @@ import { toast, toastError, useApp, useUI } from '../../lib/store';
 import { loadActivity, scheduleDraft } from '../assistants/agentsState';
 import { useAssistantsState } from '../assistants/state';
 import { BackButton, NavButton } from '../layout/PageHeader';
+import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { ContextMenu, type ContextMenuAt, type MenuEntry } from '../pages/common/menus';
 import { draftOf, TaskEditor } from '../settings/TasksSettings';
 import { useSpaces } from '../spaces/state';
@@ -336,6 +337,7 @@ export function SchedulesView() {
         </label>
         <IconButton className="scCompactSearch" label="Find a schedule" aria-expanded={searching} onClick={() => setSearching(!searching)}><Search size={16} /></IconButton>
         <Button variant="primary" className="scNew" icon={<Plus size={16} />} onClick={() => create()}>New schedule</Button>
+        <WorkspaceSearch />
       </header>
       <div className="scWork">
         {(sidebar || nav) && (

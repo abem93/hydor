@@ -68,7 +68,7 @@ function programName(d: Draft, acp: { id: string; name: string }[]): string {
 }
 
 /** The agent it suggests: any (the start page's), Claude Code, Codex, or one of Settings → More agents. */
-function AgentChoice({ d, set }: { d: Draft; set: (p: Draft) => void }) {
+export function AgentChoice({ d, set }: { d: Draft; set: (p: Draft) => void }) {
   const acp = useApp((s) => s.boot?.acpAgents) ?? [];
   const label = !d.agent ? 'Any agent' : programName(d, acp);
   const programs = useApp((s) => s.boot?.programs);
@@ -81,13 +81,13 @@ function AgentChoice({ d, set }: { d: Draft; set: (p: Draft) => void }) {
       disabled={!programUsable(programs, agent)}
       selected={d.agent === agent && (agent !== 'acp' || d.acpAgent === acpAgent)}
       onClick={() => {
-        set({ agent, acpAgent, model: undefined });
+        if (d.agent !== agent || d.acpAgent !== acpAgent) set({ agent, acpAgent, model: undefined });
         close();
       }}
     />
   );
   return (
-    <Picker icon={d.agent ? <AgentIcon agent={d.agent} name={label} size={13} /> : undefined} value={label} title="The agent it suggests" width={280}>
+    <Picker icon={d.agent ? <AgentIcon agent={d.agent} name={label} size={13} /> : undefined} value={label} translate={d.agent === 'acp' ? 'no' : undefined} title="The agent it suggests" width={280}>
       {(close) => [
         opt(undefined, undefined, 'Any agent', 'Keeps the one picked on the start page', close),
         opt('claude', undefined, 'Claude Code', 'Anthropic', close),

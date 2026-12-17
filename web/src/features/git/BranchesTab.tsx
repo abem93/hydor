@@ -58,7 +58,7 @@ export function BranchesTab({ ctx }: { ctx: RepoCtx }) {
   const many = data.branches.length + data.remotes.length > 8;
   return (
     <div className="h-full overflow-y-auto">
-      <div className={cx('mx-auto max-w-[880px] pb-8', phone ? 'px-3 pt-3' : 'px-6 pt-4')}>
+      <div className={cx('mx-auto max-w-[1100px] pb-8', phone ? 'px-3 pt-3' : 'px-5 pt-4')}>
         <div className="mb-3 flex items-center gap-2">
           {many ? (
             <div className="relative min-w-0 flex-1">
@@ -70,11 +70,14 @@ export function BranchesTab({ ctx }: { ctx: RepoCtx }) {
                 aria-label="Find a branch"
                 spellCheck={false}
                 autoCapitalize="none"
-                className="h-8.5 w-full rounded-lg bg-bg-2 pr-2.5 pl-8 text-[13px] outline-none placeholder:text-fg-3 max-md:h-10 max-md:text-[15px]"
+                className="h-8.5 w-full rounded-lg bg-bg-2 pr-2.5 pl-8 text-[13px] placeholder:text-fg-3 max-md:h-10 max-md:text-[16px]"
               />
             </div>
           ) : (
-            <span className="flex-1" />
+            <h2 className="flex min-w-0 flex-1 items-center gap-2 text-[14px] font-semibold">
+              <span className="truncate">Branches</span>
+              <span className="tnum rounded-md bg-bg-2 px-1.5 text-[12px] font-medium text-fg-2">{data.branches.length}</span>
+            </h2>
           )}
           <Button size="sm" variant="secondary" icon={<GitBranchPlus size={14} />} onClick={() => setNaming({ kind: 'new' })} disabled={!!repo.op}>
             New branch
@@ -82,7 +85,7 @@ export function BranchesTab({ ctx }: { ctx: RepoCtx }) {
         </div>
 
         {current && !text && (
-          <div className="mb-4 rounded-2xl border border-line bg-panel px-4 py-3">
+          <div className="mb-3 rounded-xl border border-line bg-bg-1 px-4 py-3">
             <div className="text-[11.5px] font-medium text-fg-3">You are on</div>
             <div className="mt-0.5 flex min-w-0 items-center gap-2">
               <GitBranch size={15} className="shrink-0 text-accent" />

@@ -1,32 +1,30 @@
-// The Projects page (/projects): every project in one place, as cards: its mark and colour, its name, what it is about,
-// its folder, what it holds, when it was last at work and how its sessions are doing now (working, finished since you
-// looked), with a few weeks of its work as small bars. A card opens the project's own page in its place
-// (/projects/<id>, SpacePage.tsx, with an arrow back here); New session and its menu show beside it on hover. Files
-// dropped on a card go into its folder.
-// Below the cards, the folders you work in that no project has yet, each a tap from one. Find a project, and a sort
-// (kept on this device), are above them.
-import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
-import { ArrowUpDown, Boxes, ChevronDown, Folder, Layers, Plus, Search, SquarePen, X } from 'lucide-react';
+// The Projects index and its switcher. On a wide screen the same list stays beside the selected
+// project's own page. On a phone the back arrow returns to the searchable summaries.
+import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
+import { useShallow } from 'zustand/react/shallow';
+import { ArrowUpDown, ArrowUpRight, Boxes, ChevronDown, FileText, FlaskConical, Folder, Layers, Plus, Search, SquarePen, X } from 'lucide-react';
 import type { SpaceActivity, SpacesActivity, SpaceView, FoundIn } from '@shared/spaces';
 import { isGroup, spaceColor } from '@shared/spaces';
 import { AgentIcon } from '../../components/AgentIcon';
-import { Button, cx, MenuItem, Popover, Throbber } from '../../components/ui';
+import { Button, cx, IconButton, MenuItem, Popover, Throbber, useMediaQuery } from '../../components/ui';
 import { api } from '../../lib/api';
 import { activityOf, isWorking } from '../../lib/activity';
-import { basename, compact, tildify, timeAgo, usd } from '../../lib/format';
-import { openProject } from '../../lib/nav';
+import { basename, compact, inside, tildify, timeAgo, usd } from '../../lib/format';
+import { go, openProject, openSession, useFilePeek } from '../../lib/nav';
 import { useApp, useCanUseAgents, useIsAdmin, useSessions } from '../../lib/store';
 import { LOCALE } from '../../i18n/locale';
-import { tr } from '../../i18n/runtime';
+import { tr, trIn } from '../../i18n/runtime';
 import { dropInto } from '../files/actions';
+import { useFilesPrefs } from '../files/prefs';
 import { PageHeader } from '../layout/PageHeader';
 import { dragsFiles, dropMoves } from '../pages/uploads';
 import { DropHint } from '../pages/UploadTray';
 import { sessionSpaceId } from '../sessions/groups';
 import { unreadOf } from '../sessions/SessionList';
-import { memberNames, NewSpaceDialog, SpaceMark, startInSpace, useSpaceSuggestions } from './parts';
+import { memberNames, NewSpaceDialog, startInSpace, useSpaceSuggestions } from './parts';
 import { SpaceMenu } from './ProjectMenu';
 import { SyncBadge } from './SyncMark';
+import { SessionRows, sessionsHref } from './ProjectSessions';
 import { useSpaces } from './state';
 
 // ---- what the page keeps ----------------------------------------------------------------------------------------
@@ -62,9 +60,7 @@ function SortMenu({ value, onChange }: { value: Sort; onChange: (s: Sort) => voi
   const btn = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <Button ref={btn} size="sm" variant="ghost" icon={<ArrowUpDown size={13} />} title="Sort the projects" aria-label="Sort the projects" onClick={() => setOpen((o) => !o)}>
-        <span className="max-sm:hidden">{SORTS.find((s) => s.value === value)!.label}</span>
-      </Button>
+      <Button ref={btn} size="sm" variant="ghost" icon={<ArrowUpDown size={15} />} className="w-8.5 px-0!" title="Sort the projects" aria-label="Sort the projects" aria-expanded={open} onClick={() => setOpen((o) => !o)} />
       <Popover anchor={btn} open={open} onClose={() => setOpen(false)} align="end" width={190}>
         {SORTS.map((s) => (
           <MenuItem key={s.value} checked={s.value === value} onClick={() => (setOpen(false), onChange(s.value))}>
@@ -143,7 +139,7 @@ function Weeks({ days, color }: { days?: number[]; color: string }) {
   const h = 16;
   const label = total === 1 ? tr(`1 message in the last 4 weeks`) : tr(`${total} messages in the last 4 weeks`);
   return (
-    <svg width={days.length * (w + gap) - gap} height={h} viewBox={`0 0 ${days.length * (w + gap) - gap} ${h}`} role="img" aria-label={label} className="shrink-0">
+    <svg width={days.length * (w + gap) - gap} height={h} viewBox={`0 0 ${days.length * (w + gap) - gap} ${h}`} role="img" aria-label={label} className="shrink-0 max-[380px]:w-17">
       <title>{label}</title>
       {days.map((d, i) => {
         const bar = d ? Math.max(2, Math.round((d / top) * h)) : 1;
@@ -155,25 +151,9 @@ function Weeks({ days, color }: { days?: number[]; color: string }) {
 
 // ---- the cards --------------------------------------------------------------------------------------------------
 
-/** A project's card is faded into its colour at the top: the band over it. */
-const wash = (c: string, a = 22, b = 5) => `linear-gradient(120deg, color-mix(in oklab, ${c} ${a}%, transparent), color-mix(in oklab, ${c} ${b}%, transparent))`;
-
 const sessionsText = (n: number) => (n === 1 ? tr(`${n} session`) : tr(`${n} sessions`));
-const documentsText = (n: number) => (n === 1 ? tr(`${n} document`) : tr(`${n} documents`));
 const skillsText = (n: number) => (n === 1 ? tr(`${n} skill`) : tr(`${n} skills`));
-const keptText = (n: number) => (n === 1 ? tr(`${n} kept file`) : tr(`${n} kept files`));
 const peopleText = (n: number) => (n === 1 ? tr(`Shared with ${n} person`) : tr(`Shared with ${n} people`));
-
-/** What a project holds, in a line: "12 sessions · 4 documents · 3 skills · 6 kept files · Shared with 2 people". */
-function holds(s: SpaceView): string {
-  const parts: string[] = [];
-  if (s.sessions) parts.push(sessionsText(s.sessions));
-  if (s.docs) parts.push(documentsText(s.docs));
-  if (s.skills) parts.push(skillsText(s.skills));
-  if (s.library) parts.push(keptText(s.library));
-  if (s.people) parts.push(peopleText(s.people));
-  return parts.join(' · ');
-}
 
 /** The chip on a project Hydor found for a folder you work in: the programs it found it for (Claude Code first), its text and title. */
 function foundChip(found: FoundIn[]) {
@@ -183,19 +163,24 @@ function foundChip(found: FoundIn[]) {
   return { agents, text: 'From Codex', title: 'Hydor made this project for a folder you work in with Codex' };
 }
 
-/**
- * A project's card: a band of its colour with its mark, its name and what it is about, its folder, what it holds, when it
- * was last at work and how its sessions are doing. A click (or Enter) opens its details; on hover or focus (always, on a
- * touch screen) New session and its menu show over the band. Files dropped on it go into its folder.
- */
+// Only the selected project loads its folder and wiki. The index uses the counts returned for all
+// projects together, and links to the corresponding collection (documents are one part of Memory).
+function Stat({ value, label, onClick }: { value: number; label: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="relative flex min-w-0 flex-col items-start gap-0.5 rounded-lg px-1.5 py-1 text-left text-[12px] text-fg-3 hover:bg-accent-soft hover:text-accent">
+      <strong className="tnum text-[21px] leading-tight font-semibold tracking-tight text-fg">{value.toLocaleString(LOCALE)}</strong>
+      <span className="max-w-full [overflow-wrap:anywhere]">{label}</span>
+    </button>
+  );
+}
+
 function ProjectCard({ s, spaces, doing, weeks }: { s: SpaceView; spaces: SpaceView[]; doing?: Doing; weeks?: SpaceActivity }) {
   const canAgents = useCanUseAgents();
   const home = useApp((x) => x.boot?.home);
   const c = spaceColor(s);
   const group = isGroup(s);
   const found = s.found?.length ? foundChip(s.found) : undefined;
-  const held = holds(s);
-  const [menu, setMenu] = useState(false);
+  const last = s.lastAt ? (timeAgo(s.lastAt) === 'just now' ? 'Last at work just now' : tr(`Last at work ${timeAgo(s.lastAt)} ago`)) : 'No sessions yet';
   const [over, setOver] = useState(false);
   // Files of yours dropped on a project go into its folder (a group has no folder of its own to fill).
   const takes = !group;
@@ -214,106 +199,75 @@ function ProjectCard({ s, spaces, doing, weeks }: { s: SpaceView; spaces: SpaceV
     if (takes) void dropInto(e, s.folder);
   };
   return (
-    <div
-      role="link"
-      tabIndex={0}
-      aria-label={s.name}
-      onClick={() => openProject(s.id)}
-      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget && (e.preventDefault(), openProject(s.id))}
+    <article
       onDragOver={onDragOver}
       onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setOver(false)}
       onDrop={onDrop}
       className={cx(
-        'group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border bg-panel text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+        'relative flex min-w-0 flex-col rounded-[14px] border bg-panel px-4 pt-3 pb-3.5 transition-colors sm:px-5',
         over ? 'border-accent ring-2 ring-accent/40' : 'border-line hover:border-line-2',
       )}
     >
       {over && (
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-accent/10 p-3">
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-[14px] bg-accent/10 p-3">
           <DropHint name={s.name} className="px-3.5 py-1.5 text-[13px]" />
         </div>
       )}
-      <div className="relative h-16 w-full shrink-0" style={{ background: wash(c) }}>
-        {/* New session and its menu: a click in them is not a click on the card. */}
-        <div
-          className={cx(
-            'absolute top-1.5 right-1.5 flex items-center gap-1 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100',
-            menu ? 'opacity-100' : 'opacity-0',
-          )}
-          onClick={(e) => e.stopPropagation()}
-          onKeyDown={(e) => e.stopPropagation()}
-        >
-          {canAgents && <Button size="sm" variant="secondary" icon={<SquarePen size={13} />} onClick={() => startInSpace(s)}>
-            New session
-          </Button>}
-          <SpaceMenu s={s} onOpen={setMenu} />
-        </div>
-        <div className="absolute right-2 bottom-1.5 flex items-center gap-1.5">
-          {group && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-panel/70 px-2 py-0.5 text-[11.5px] font-medium text-fg-2">
-              <Layers size={11} /> Group
-            </span>
-          )}
-          {found && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-panel/70 px-2 py-0.5 text-[11.5px] font-medium text-fg-2" title={found.title}>
-              {found.agents.map((a) => (
-                <AgentIcon key={a} agent={a} size={11} />
-              ))}
-              {found.text}
-            </span>
-          )}
-        </div>
-        <span className="absolute -bottom-5 left-4 rounded-[13px] bg-panel p-[3px]">
-          <SpaceMark s={s} size={40} className="rounded-[10px]" />
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col px-4 pt-8 pb-3.5">
-        <div className="flex items-center gap-2">
-          <div translate="no" className="min-w-0 truncate text-[15.5px] font-semibold tracking-tight">
-            {s.name}
-          </div>
-          {doing?.unread && !doing.working && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" title="Finished since you last looked" />}
-          {!!doing?.working && (
-            <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-bg-2 px-2 py-0.5 text-[11.5px] font-medium text-fg-2">
-              <span className="breathe h-1.5 w-1.5 rounded-full bg-busy" />
-              {tr(`${doing.working} working`)}
-            </span>
-          )}
-        </div>
-        {group ? (
-          <div className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-fg-3">{tr(`Brings together ${memberNames(s, spaces)}`)}</div>
-        ) : (
-          s.description && (
-            <div translate="no" className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-fg-3">
-              {s.description}
-            </div>
-          )
-        )}
-        {!group && (
-          <div className="mt-2 flex min-w-0 items-center gap-1.5 text-[12px] text-fg-3" title={s.folder}>
-            <Folder size={12} className="shrink-0" />
-            <span translate="no" className="min-w-0 truncate">
-              {tildify(s.folder, home)}
-            </span>
-          </div>
-        )}
-        {held && <div className="mt-2.5 text-[12.5px] leading-snug text-fg-2">{held}</div>}
-        {s.sync && <SyncBadge s={s} className="mt-2 max-w-full" />}
-        <div className="min-h-3 flex-1" />
-        <div className="flex items-center gap-2 border-t border-line pt-3">
-          <span className="min-w-0 flex-1 truncate text-[12px] text-fg-3">{s.lastAt ? (timeAgo(s.lastAt) === 'just now' ? 'Last at work just now' : tr(`Last at work ${timeAgo(s.lastAt)} ago`)) : 'No sessions yet'}</span>
-          {!!weeks && weeks.cost >= 0.01 && (
-            <span
-              className="tnum shrink-0 text-[12px] text-fg-3"
-              title={tr(`API cost (est.) of the last 4 weeks: what its ${compact(weeks.tokensIn + weeks.tokensCached + weeks.tokensOut)} tokens would cost at API prices`)}
-            >
-              {usd(weeks.cost)}
-            </span>
-          )}
-          <Weeks days={weeks?.byDay} color={c} />
+      <div className="flex items-center gap-1">
+        <h2 className="min-w-0 flex-1">
+          <button type="button" onClick={() => openProject(s.id)} translate="no" title={s.name} className="flex min-h-9 max-w-full items-center gap-2 rounded-md text-left text-[17px] font-semibold tracking-tight after:absolute after:inset-0 after:rounded-[14px] hover:text-accent">
+            <span translate="no" className="truncate">{s.name}</span>
+            <ArrowUpRight size={16} className="shrink-0 text-fg-3" />
+          </button>
+        </h2>
+        {doing?.unread && !doing.working && <span className="size-2 shrink-0 rounded-full bg-accent" title="Finished since you last looked" />}
+        <div className="relative flex items-center">
+          {canAgents && <IconButton label={tr(`New session in ${s.name}`)} onClick={() => startInSpace(s)}><SquarePen size={15} /></IconButton>}
+          <SpaceMenu s={s} />
         </div>
       </div>
-    </div>
+      <div className="truncate text-[13px] text-fg-3">
+        {group ? tr(`Brings together ${memberNames(s, spaces)}`) : <span translate="no" title={s.description || s.folder}>{s.description || tildify(s.folder, home)}</span>}
+      </div>
+      <div className="-mx-1.5 my-2 grid grid-cols-3">
+        <Stat value={s.sessions} label="Sessions" onClick={() => go(sessionsHref(s.id))} />
+        <Stat value={s.library} label="Kept files" onClick={() => openProject(s.id, 'files')} />
+        <Stat value={s.docs} label="Documents" onClick={() => openProject(s.id, 'memory', { part: 'documents' })} />
+      </div>
+      <div className="relative mb-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-fg-3 empty:hidden">
+        {!group && s.description && (
+          <button type="button" translate="no" className="flex min-h-6 min-w-0 items-center gap-1.5 rounded hover:text-accent" title={s.folder} onClick={() => openProject(s.id, 'files')}>
+            <Folder size={13} className="shrink-0" />
+            <span translate="no" className="truncate">{tildify(s.folder, home)}</span>
+          </button>
+        )}
+        {group && <span className="inline-flex items-center gap-1"><Layers size={13} /> Group</span>}
+        {found && (
+          <span className="inline-flex items-center gap-1" title={found.title}>
+            {found.agents.map((a) => <AgentIcon key={a} agent={a} size={12} />)}
+            {found.text}
+          </span>
+        )}
+        {!!s.skills && <button type="button" className="min-h-6 rounded hover:text-accent" onClick={() => openProject(s.id, 'skills')}>{skillsText(s.skills)}</button>}
+        {!!s.people && <button type="button" className="min-h-6 rounded hover:text-accent" onClick={() => openProject(s.id, 'overview', { share: true })}>{peopleText(s.people)}</button>}
+        {s.sync && <SyncBadge s={s} className="max-w-full" />}
+      </div>
+      <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-2.5 text-[12px] text-fg-3">
+        {!!doing?.working && (
+          <span className="inline-flex items-center gap-1.5 font-medium text-busy">
+            <span className="breathe size-1.5 rounded-full bg-busy" />
+            {tr(`${doing.working} working`)}
+          </span>
+        )}
+        <span className="min-w-0 flex-1 basis-24 [overflow-wrap:anywhere]" title={last}>{last}</span>
+        {!!weeks && weeks.cost >= 0.01 && (
+          <span className="tnum relative shrink-0" title={tr(`API cost (est.) of the last 4 weeks: what its ${compact(weeks.tokensIn + weeks.tokensCached + weeks.tokensOut)} tokens would cost at API prices`)}>
+            {usd(weeks.cost)}
+          </span>
+        )}
+        <Weeks days={weeks?.byDay} color={c} />
+      </div>
+    </article>
   );
 }
 
@@ -328,13 +282,13 @@ function Suggestions({ onMake }: { onMake: (folder: string) => void }) {
     <section>
       <h2 className="text-[15px] font-semibold tracking-tight">Folders you work in</h2>
       <div className="mb-3 text-[13px] text-fg-3">Where your sessions ran or changed files lately, not in a project yet: each could be one</div>
-      <div className="grid gap-2 md:grid-cols-2">
+      <div className="grid gap-2 @min-[840px]:grid-cols-2">
         {list.map((x) => (
-          <div key={x.path} className="flex min-w-0 items-center gap-3 rounded-xl border border-line bg-panel px-3 py-2.5">
+          <div key={x.path} className="flex min-w-0 flex-wrap items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2.5">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-bg-2 text-fg-3">
               <Folder size={16} />
             </span>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 basis-30">
               <div translate="no" className="truncate text-[13.5px] font-medium" title={x.path}>
                 {basename(x.path)}
               </div>
@@ -368,8 +322,8 @@ function NewMenu({ onProject, onGroup, canGroup }: { onProject: () => void; onGr
   return (
     <>
       <div className="flex">
-        <Button size="sm" variant="primary" icon={<Plus size={14} />} className="rounded-r-none" onClick={onProject}>
-          New project
+        <Button size="sm" variant="primary" icon={<Plus size={14} />} className="rounded-r-none max-[380px]:w-10" aria-label="New project" onClick={onProject}>
+          <span className="max-[380px]:hidden">New project</span>
         </Button>
         <Button ref={btn} size="sm" variant="primary" aria-label="More ways to make a project" aria-expanded={open} className="rounded-l-none border-l border-accent-fg/25 px-2" onClick={() => setOpen((o) => !o)}>
           <ChevronDown size={14} />
@@ -403,11 +357,83 @@ function Intro({ onMake }: { onMake: () => void }) {
   );
 }
 
-export function ProjectsPage() {
+/** Pinned sessions and files opened on this machine, scoped to the selected project when there is one. */
+function Shortcuts({ spaces }: { spaces: SpaceView[] }) {
+  const ids = useMemo(() => new Set(spaces.map((s) => s.id)), [spaces]);
+  const pinned = useSessions(useShallow((st) => st.order.map((k) => st.byKey[k])
+    .filter((x) => x.pinned && !x.archived && !x.subagentOf && ids.has(sessionSpaceId(x) ?? ''))));
+  const recent = useFilesPrefs((s) => s.recent);
+  const roots = useMemo(() => spaces.flatMap((s) => [s.folder, ...(s.folders ?? [])]), [spaces]);
+  const files = recent.filter((p) => roots.some((dir) => inside(p, dir))).slice(0, 4);
+  return (
+    <>
+      {!!pinned.length && (
+        <NavGroup label="Pinned">
+          {pinned.map((x) => (
+            <NavItem key={x.key} name={x.title} icon={<AgentIcon agent={x.agent} name={x.acpName} size={15} />} onClick={() => openSession(x.key)} />
+          ))}
+        </NavGroup>
+      )}
+      {!!files.length && (
+        <NavGroup label="Recent files">
+          {files.map((path) => (
+            <NavItem key={path} name={basename(path)} title={path} icon={<FileText size={15} />} onClick={() => useFilePeek.setState({ file: { path } })} />
+          ))}
+        </NavGroup>
+      )}
+    </>
+  );
+}
+
+function NavGroup({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <section className="mt-4 space-y-0.5 border-t border-line pt-4">
+      <h2 className="px-2 pb-1 text-[13.5px] font-semibold tracking-tight text-fg-2">{label}</h2>
+      {children}
+    </section>
+  );
+}
+
+function NavItem({ name, title, icon, count, active, onClick }: { name: string; title?: string; icon: ReactNode; count?: number; active?: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      translate="no"
+      title={title ?? name}
+      aria-current={active ? 'page' : undefined}
+      onClick={onClick}
+      className={cx('flex min-h-10 w-full items-center gap-2.5 rounded-[9px] px-2 text-left text-[13.5px] transition-colors',
+        active ? 'bg-accent-soft font-semibold text-accent' : 'text-fg-2 hover:bg-bg-2 hover:text-fg')}
+    >
+      <span className="shrink-0">{icon}</span>
+      <span className="flex-1 truncate">{name}</span>
+      {count != null && <span className={cx('tnum text-[12px]', !active && 'text-fg-3')}>{count.toLocaleString(LOCALE)}</span>}
+    </button>
+  );
+}
+
+function RecentSessions({ spaces }: { spaces: SpaceView[] }) {
+  const names = useMemo(() => new Map(spaces.map((s) => [s.id, s.name])), [spaces]);
+  const sessions = useSessions(useShallow((st) => Object.values(st.byKey)
+    .filter((x) => !x.archived && !x.subagentOf && names.has(sessionSpaceId(x) ?? ''))
+    .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0)).slice(0, 5)));
+  if (!sessions.length) return null;
+  return (
+    <section>
+      <h2 className="mb-3 text-[16px] font-semibold tracking-tight">Recent sessions</h2>
+      <div className="overflow-hidden rounded-[14px] border border-line bg-panel">
+        <SessionRows sessions={sessions} names={names} />
+      </div>
+    </section>
+  );
+}
+
+export function ProjectsPage({ selected, children }: { selected?: string; children?: ReactNode }) {
   const spaces = useSpaces();
   const home = useApp((s) => s.boot?.home);
   const doing = useDoing();
-  const weeks = useWeeks(spaces);
+  const weeks = useWeeks(selected ? null : spaces);
+  const wide = useMediaQuery('(min-width: 1024px)');
   const [made, setMade] = useState<false | 'space' | 'group'>(false);
   // A suggested folder the new project starts with.
   const [from, setFrom] = useState<string | undefined>();
@@ -443,76 +469,95 @@ export function ProjectsPage() {
     e.preventDefault();
     if (e.type === 'dragover') e.dataTransfer.dropEffect = 'none';
   };
-  return (
-    <div className="flex h-full min-h-0 flex-col" onDragOver={refuse} onDrop={refuse}>
-      <PageHeader
-        title={
-          <>
-            Projects
-            {!!spaces?.length && <span className="tnum ml-2 text-[13px] font-normal text-fg-3">{spaces.length}</span>}
-          </>
-        }
-        tip="spaces"
-        sub={<span className="max-sm:hidden">Each project’s sessions, files, documents and memory, together</span>}
-        actions={<NewMenu onProject={make} onGroup={() => setMade('group')} canGroup={plain >= 2} />}
-      />
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-[1120px] px-3 py-5 sm:px-6 sm:py-6">
-          <div className="space-y-10">
-            {!spaces ? (
-              <div className="flex justify-center py-10 text-fg-3">
-                <Throbber size={28} />
-              </div>
-            ) : !spaces.length ? (
-              <Intro onMake={make} />
-            ) : (
-              <section className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <label className="flex h-8.5 min-w-0 flex-1 items-center gap-2 rounded-xl border border-line bg-bg-1 px-2.5 focus-within:border-accent/60 sm:max-w-[320px]">
-                    <Search size={14} className="shrink-0 text-fg-3" />
-                    <input
-                      value={find}
-                      onChange={(e) => setFind(e.target.value)}
-                      onKeyDown={(e) => e.key === 'Escape' && find && (e.preventDefault(), setFind(''))}
-                      placeholder="Find a project"
-                      aria-label="Find a project"
-                      enterKeyHint="search"
-                      className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-fg-3"
-                    />
-                    {find && (
-                      <button type="button" onClick={() => setFind('')} className="text-fg-3 hover:text-fg" aria-label="Clear">
-                        <X size={13} />
-                      </button>
-                    )}
-                  </label>
-                  <span className="flex-1 max-sm:hidden" />
-                  <SortMenu value={sort} onChange={setSort} />
-                </div>
-                {shown.length ? (
-                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-                    {shown.map((s) => (
-                      <ProjectCard key={s.id} s={s} spaces={spaces} doing={doing.get(s.id)} weeks={weeks?.get(s.id)} />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="py-6 text-center text-[13.5px] text-fg-3">
-                    {tr(`No project matches “${find.trim()}”`)}
-                  </div>
-                )}
-              </section>
-            )}
-            {spaces && !words.length && (
-              <Suggestions
-                onMake={(f) => {
-                  setFrom(f);
-                  setMade('space');
-                }}
-              />
-            )}
-          </div>
-        </div>
+  const research = shown.filter((s) => s.research);
+  const filter = (
+    <div className="flex items-center gap-1">
+      <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-[10px] border border-line bg-bg px-2.5 focus-within:border-accent lg:h-8.5">
+        <Search size={14} className="shrink-0 text-fg-3" />
+        <input
+          value={find}
+          onChange={(e) => setFind(e.target.value)}
+          onKeyDown={(e) => e.key === 'Escape' && find && (e.preventDefault(), setFind(''))}
+          placeholder="Find a project"
+          aria-label="Find a project"
+          enterKeyHint="search"
+          className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-fg-3 sm:text-[13px]"
+        />
+        {find && <IconButton size="sm" className="-mr-2" onClick={() => setFind('')} label="Clear"><X size={13} /></IconButton>}
       </div>
-      <NewSpaceDialog open={!!made} group={made === 'group'} folder={made === 'space' ? from : undefined} onClose={() => setMade(false)} onMade={(s) => openProject(s.id)} />
+      <SortMenu value={sort} onChange={setSort} />
+    </div>
+  );
+  const empty = <div role="status" className="px-2 py-6 text-center text-[13px] text-fg-3 [overflow-wrap:anywhere]">{tr(`No project matches “${find.trim()}”`)}</div>;
+  const showNav = wide && !!spaces?.length;
+  const nav = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (showNav) nav.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
+  }, [showNav, selected, sort]);
+  return (
+    <div className="flex h-full min-h-0" onDragOver={selected ? undefined : refuse} onDrop={selected ? undefined : refuse}>
+      {showNav && (
+        <nav aria-label="Projects" className="flex w-[clamp(224px,18vw,268px)] shrink-0 flex-col border-r border-line bg-sidebar">
+          <div className="px-3 pt-4 pb-2">
+            <h2 className="px-2 pb-3 text-[14px] font-semibold tracking-tight">Projects</h2>
+            {filter}
+          </div>
+          <div ref={nav} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-5">
+            <div className="space-y-0.5">
+              <NavItem name={tr('All projects')} active={!selected} icon={<Boxes size={16} />} count={spaces.length} onClick={() => { setFind(''); if (selected) go('/projects'); }} />
+              {shown.map((s) => (
+                <NavItem key={s.id} name={s.name} active={selected === s.id} icon={isGroup(s) ? <Layers size={16} /> : <Folder size={16} />} count={s.sessions} onClick={() => openProject(s.id)} />
+              ))}
+              {!shown.length && selected && empty}
+            </div>
+            {!!research.length && (
+              <NavGroup label={trIn('research', 'Research')}>
+                {research.map((s) => <NavItem key={s.id} name={s.name} icon={<FlaskConical size={15} />} onClick={() => openProject(s.id, 'research')} />)}
+              </NavGroup>
+            )}
+            {!words.length && <Shortcuts spaces={selected ? spaces.filter((s) => s.id === selected) : spaces} />}
+          </div>
+        </nav>
+      )}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {selected ? children : (
+          <>
+            <PageHeader
+              title={
+                <>
+                  {showNav ? 'All projects' : 'Projects'}
+                  {!!spaces?.length && <span className="tnum ml-2 text-[13px] font-normal text-fg-3">{spaces.length}</span>}
+                </>
+              }
+              tip="spaces"
+              actions={<NewMenu onProject={make} onGroup={() => setMade('group')} canGroup={plain >= 2} />}
+            />
+            <div className="@container min-h-0 flex-1 overflow-y-auto">
+              <div className="mx-auto max-w-[1260px] space-y-6 px-3 pt-3 pb-[calc(24px+var(--safe-bottom))] sm:px-5 sm:pt-5 xl:px-7 xl:pt-6">
+                {!spaces ? (
+                  <div className="flex justify-center py-10 text-fg-3"><Throbber size={28} /></div>
+                ) : !spaces.length ? (
+                  <Intro onMake={make} />
+                ) : (
+                  <section className="space-y-3">
+                    {!showNav && filter}
+                    {shown.length ? (
+                      <div className="grid grid-cols-1 gap-3 @min-[700px]:grid-cols-2 @min-[840px]:gap-4">
+                        {shown.map((s) => (
+                          <ProjectCard key={s.id} s={s} spaces={spaces} doing={doing.get(s.id)} weeks={weeks?.get(s.id)} />
+                        ))}
+                      </div>
+                    ) : empty}
+                  </section>
+                )}
+                {!!shown.length && <RecentSessions spaces={shown} />}
+                {spaces && !words.length && <Suggestions onMake={(f) => { setFrom(f); setMade('space'); }} />}
+              </div>
+            </div>
+            <NewSpaceDialog open={!!made} group={made === 'group'} folder={made === 'space' ? from : undefined} onClose={() => setMade(false)} onMade={(s) => openProject(s.id)} />
+          </>
+        )}
+      </div>
     </div>
   );
 }

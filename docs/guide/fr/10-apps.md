@@ -36,7 +36,7 @@ Ouvrez la page Apps depuis la vignette **Apps** de la barre d’icônes, ou alle
 
 ## Se repérer dans la page Apps
 
-Sur un ordinateur, la page a une colonne à côté de la barre d’icônes, comme les Paramètres. En haut se trouvent le logo Hydor, **Nouvelle app** et **Masquer la barre latérale** (Ctrl+B ; **Afficher la barre latérale** la fait revenir). En dessous figurent les rubriques de la page, chacune avec le nombre d’apps qu’elle contient et la rubrique ouverte marquée.
+Sur ordinateur, la colonne **Bibliothèque** à côté de la barre d’icônes indique la rubrique ouverte et le nombre d’apps. En haut, **Nouvelle app** ouvre le menu de création. **Masquer la barre latérale** et **Afficher la barre latérale** (Ctrl+B) permettent de masquer ou de rétablir la colonne.
 
 ![La page Apps : la colonne des rubriques à gauche, la zone de recherche et vos propres apps à droite](images/apps-places.webp)
 
@@ -50,10 +50,8 @@ Sur un ordinateur, la page a une colonne à côté de la barre d’icônes, comm
 Les rubriques de la colonne :
 
 - **Toutes les apps** : la page entière, telle que décrite plus bas.
-- **Épinglées**, **Utilisées récemment** et **Vos propres apps** : chacune montre cette partie seule.
-  - **Épinglées** et **Utilisées récemment** apparaissent dès qu’elles ont du contenu.
-  - **Vos propres apps** est toujours là, avec **Créer une app**.
-- **Types** : un intitulé au-dessus d’une ligne pour chaque type d’app avec son nombre (**Recherche**, **Planification**, **Achats**, **Travail**, **Écriture**, **Apprentissage**, **Réalisation**, **Météo**, **Sports**, **Restauration**, **Amusant**, **Labo**, etc., dès qu’il y en a deux ou plus). Un type montre les apps de ce type, les vôtres et les apps prêtes à l’emploi.
+- **Favoris** regroupe les apps épinglées, **Récentes** celles que vous avez exécutées récemment et **Vos propres apps** celles que vous avez créées ou ajoutées. Les trois rubriques restent visibles même quand elles sont vides.
+- Sous **Catégories**, le nombre d’apps figure à côté de chaque catégorie. Choisissez **Recherche**, **Planification** ou une autre catégorie pour voir vos apps et celles qui sont prêtes à l’emploi.
 - **Apps web** : les apps web que vous avez créées ou ajoutées ([Une app web en termes simples](#a-web-app-in-plain-words)).
 - **Apps connectées**, après un trait : les services que tous les agents peuvent utiliser, connectés une seule fois, avec les clés qu’ils utilisent ([Ouvrir Apps connectées](/guide/connections#open-connected-apps)). Sa ligne les compte.
 
@@ -64,42 +62,35 @@ La rubrique figure dans l’adresse, donc un lien l’ouvre :
 - `/apps?place=web`
 - `/apps/connected`
 
-En haut de la page, une ligne indique la rubrique à gauche (**Toutes les apps**, **Épinglées**, **Recherche**, **Apps connectées**) et contient la zone de recherche à droite. À côté se trouve ce que propose cette rubrique : le tri de **Vos propres apps**, ou **Dernières exécutions** pour **Utilisées récemment**. Choisir une autre rubrique vide la zone de recherche.
-
-Dans une fenêtre étroite et sur un téléphone, il n’y a pas de colonne. La page a pour titre **Apps**, avec deux onglets, **Apps d’agents** et **Apps connectées**, chacun indiquant ce qu’il contient. **Nouvelle app** est en haut de **Apps d’agents**, et les types sont des pastilles sous la ligne du titre.
+Sur téléphone ou dans une fenêtre étroite, le menu sous **Apps** donne accès aux mêmes rubriques, dont **Apps web** et **Apps connectées**. **Nouvelle app** reste en haut.
 
 **Toutes les apps**, de haut en bas (les autres rubriques montrent leur partie seule, sous la même ligne) :
 
-- **Trouver une app : météo, recettes, un voyage…** : une zone qui trouve n’importe quelle app pendant que vous tapez, par son nom, son type ou ce qu’elle fait.
+- **Rechercher des apps** recherche un nom, une catégorie ou une description dans la rubrique ouverte. Changer de rubrique efface la recherche. Dans **Toutes les apps**, la recherche porte sur toute la bibliothèque.
   - Chaque mot tapé doit correspondre quelque part, et un pluriel trouve son singulier : « recettes » trouve une app de recettes.
   - Elle cherche parmi les vôtres, les apps prêtes à l’emploi, celles que vous avez désinstallées et les blocs de construction, la meilleure correspondance en premier.
   - Entrée ouvre la première ; Échap vide la zone.
-  - Elle se trouve à droite de la ligne avec le titre de la page (**Toutes les apps**, ou la rubrique choisie), et reste en haut quand la page défile.
-  - Dans la rubrique d’un type, elle cherche parmi les apps de ce type ; dans les autres, parmi toutes.
-  - Sans la colonne, sous la zone, une pastille pour chaque type d’app indique combien elle en a (**Tout** d’abord, puis les types des apps prêtes à l’emploi), pour n’afficher qu’un seul type.
-- **Épinglées** : les apps que vous utilisez le plus, en grandes vignettes dans l’ordre où vous les avez placées, à un seul geste de l’ouverture.
+- **Favoris** apparaît en premier. **Utiliser** ouvre le formulaire ou la page d’une app. Sélectionnez l’épingle en haut à droite de sa fiche pour l’ajouter aux favoris ou l’en retirer.
   - **Épingler en haut**, dans le menu **Plus** (⋯) de la fiche d’une app ou dans le menu **Plus** de sa propre page, la place ici, et **Désépingler** au même endroit la retire.
   - Faites glisser une vignette pour la déplacer (sur un téléphone, appuyez d’abord longuement dessus), ou utilisez le menu **Plus** (⋯) de la vignette : **Désépingler**, **Déplacer vers la gauche** et **Déplacer vers la droite**.
   - Jusqu’à 12 apps ; l’app les garde, donc chaque appareil montre les mêmes.
-- **Utilisées récemment** : les apps que vous avez exécutées dernièrement, chacune une seule fois, la plus récente en premier (jusqu’à 8).
+- **Récentes** : les apps que vous avez exécutées dernièrement, chacune une seule fois, la plus récente en premier (jusqu’à 8).
   - Elle compte les exécutions lancées depuis leur formulaire, depuis leur propre page ou écran, ou exécutées pour vous par un agent dans une discussion.
   - Chaque fiche indique ce qui lui a été demandé en dernier, où en est cette exécution et quand.
   - Ses boutons : **Ouvrir le résultat** (une app avec sa propre vue s’ouvre sur sa page), **Y répondre** tant qu’elle attend votre intervention, **La suivre** pendant qu’elle travaille, ou **Ouvrir l’exécution** si elle a échoué ou s’est arrêtée ; et **Exécuter de nouveau**, qui ouvre son formulaire rempli avec les mêmes réponses.
   - **Dernières exécutions**, à côté du titre, déroule vos dernières exécutions (jusqu’à six) sous forme de liste. Avant d’avoir utilisé une app, elles forment la partie, sous ce nom.
   - Les exécutions lancées depuis des lignes d’un CSV et depuis des pages publiques restent hors de cette liste, sous leur propre app. Il en va de même de celles d’une app qui s’ouvre sur sa propre page (Explore), qui y montre ses dernières exécutions.
-  - Tant que vous n’en avez épinglé aucune, une ligne vous invite à épingler celles que vous utilisez le plus depuis leur menu ⋯.
-- **Commencer avec** : avant d’avoir exécuté une app, quatre apps prêtes à l’emploi que la plupart des gens utilisent (**Perspectives météo**, **Planificateur de voyage**, **Cuisiner avec ce que vous avez** et **Comparer des produits**), chacune à un clic de son formulaire, avec une ligne sur ce que sont les apps et **En savoir plus** ([Ce qu’est une app](#what-an-app-is)).
+- **Commencer avec** propose jusqu’à quatre apps installées avant la première exécution, dont **Perspectives météo** et **Planificateur de voyage**. Les apps épinglées restent dans **Favoris**. **En savoir plus** ouvre [Ce qu’est une app](#what-an-app-is).
 - **Vos propres apps** : celles que vous avez créées ou installées depuis un fichier, avec leur nombre, et la vignette **Créer une app**, qui ouvre [Que voulez-vous créer ?](#choose-what-to-make). À partir de quatre apps à vous, le bouton à côté du titre les trie par **Les plus utilisées**, **A à Z** ou **Plus récent** ; cet appareil mémorise votre choix.
 - **Apps prêtes à l’emploi** : celles qui sont fournies avec Hydor, installées, classées par types (**Recherche**, **Planification**, **Achats**, **Météo**, **Sports**, **Restauration**, **Amusant** et les autres) : exécutez-en une, ou faites-en la vôtre pour la modifier.
 
 Chaque fiche, les vôtres aussi, a la même taille. Elle montre :
 
 - son icône, son nom et ce qu’elle fait ;
-- ce qu’elle demande (les questions de son formulaire, ou **Prête à être exécutée**) ;
 - de petites marques (pointez-en une pour lire son texte) : sa réponse s’ouvre dans une vue à part, avec des cartes, des graphiques et des tableaux ; elle fonctionne dans les discussions, donc vous pouvez demander ce qu’elle fait dans n’importe quelle session et l’agent l’exécute là ; elle a besoin d’une clé que l’app n’a pas encore ; **Publique** quand sa page publique est ouverte ;
 - **Non installée** ou **Bloc de construction** le cas échéant, et la date de sa dernière exécution.
 
-Son menu **Plus** (⋯, en haut à droite ; sur un ordinateur, il apparaît quand vous pointez la fiche) propose **Ouvrir**, **Épingler en haut** (ou **Désépingler**) et **Télécharger comme fichier**. Quand rien ne correspond à ce que vous avez tapé, la page affiche « Aucune app ne fait cela pour l’instant », avec **La décrire à un agent**, qui lance le Créateur d’apps avec vos mots.
+Dans **Plus** (⋯), en bas à droite, vous trouverez les questions du formulaire et les commandes **Ouvrir**, **Épingler en haut** ou **Désépingler** et **Télécharger comme fichier**. Si vous ne trouvez rien dans **Toutes les apps**, **La décrire à un agent** ouvre le Créateur d’apps avec vos mots.
 
 En dessous :
 
@@ -1622,6 +1613,7 @@ Le fichier d’une app prête à l’emploi indique de quelle app il s’agit : 
 
 Les agents d’Hydor peuvent créer et exécuter des apps pour vous via son API, avec votre accord sur une carte. Par exemple :
 
+- "Ajoutez le Planificateur de voyage à mes favoris en gardant mes autres apps épinglées dans le même ordre."
 - "Avec Podcast Studio, rédigez un script à partir de mon dossier podcast/ et montrez-moi les fichiers ignorés."
 - « Crée une app appelée Rapport hebdomadaire qui demande un projet et une période, et répond avec un résumé et un tableau de ce qui a changé. »
 - « Crée-moi une app qui m’indique les meilleurs jours de plage cette semaine près d’une ville que je nomme. » (le Créateur d’apps montre d’abord une esquisse, et la construit quand vous le dites)

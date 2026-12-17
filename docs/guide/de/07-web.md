@@ -404,10 +404,10 @@ Wie er sich verhält:
 
 ### Die Leiste und das Feld
 
-Eine Leiste verläuft am oberen Rand der Seite. Links, über der Tab-Spalte, befinden sich das Logo der App, **Neuer Tab** (+) und **Tabs ausblenden** (dasselbe wie Ctrl+B), was die Tab-Spalte einklappt, bis **Tabs anzeigen** sie zurückbringt. Der Rest der Leiste gehört der Seite, auf der du dich befindest:
+**Neuer Tab** steht oben in der Tab-Spalte. **Tabs ausblenden** (Ctrl+B) klappt die Spalte ein, **Tabs anzeigen** holt sie zurück. Ganz rechts in der Leiste findest du **Hydor durchsuchen**. In einem schmalen Fenster zeigt **Weitere Aktionen** in der Adressleiste die Werkzeuge für die Seite.
 
 - **Zurück**, **Vorwärts**, **Neu laden** und **Startseite** befinden sich links vom Feld. Während eine Seite lädt, wird aus „Neu laden“ **Stoppen**. **Startseite** öffnet deine Startseite im aktuellen Tab, so wie **Neuer Tab** sie in einem neuen öffnet.
-- **Das Feld** in der Mitte ist die Adressleiste.
+- In der Adressleiste öffnet **Los** eine Adresse oder sucht nach Wörtern. Mit **Suchen** kannst du auch nach einer Adresse suchen. Wähle auf einer Website **Fragen** für eine Frage zur Seite oder **Delegieren**, damit ein Agent in einem eigenen Tab arbeitet. Gib deinen Auftrag ein und drücke die Eingabetaste. Danach steht die Auswahl wieder auf **Los**.
   - Im Ruhezustand zeigt es die Adresse der Seite als ihre Website, mit dem Rest der Adresse in einer helleren Farbe, und den Hinweis **Ctrl+L**. Klicke darauf oder drücke Ctrl+L, dann zeigt es die ganze Adresse zum Ändern. Was du dort eingibst, bleibt erhalten, während du in einer anderen App bist; ein Klick auf die Seite setzt die Adresse zurück.
   - Gib eine Adresse mit oder ohne https:// ein (`example.com`, `localhost:3000`, `192.168.1.5`, eine `file://`-Adresse) und drücke die Eingabetaste, um sie zu öffnen.
   - Alles andere, was du eingibst, wird mit deiner Suchmaschine gesucht (anfangs Google; siehe [Browser-Einstellungen](/guide/web#browser-settings)). Ein Kürzel wie `yt` und ein Leerzeichen vor deinen Wörtern durchsucht stattdessen diese Website (siehe [Vorschläge](/guide/web#suggestions)).
@@ -487,7 +487,7 @@ Die Spalte links neben der Seite listet von oben nach unten auf (**Tabs ausblend
   - Mit Strg+Klick (⌘+Klick auf einem Mac) oder Umschalt+Klick wählst du Zeilen aus, um [zu mehreren Tabs zu fragen](/guide/web#ask-about-several-tabs). Mit einem Rechtsklick auf eine Zeile oder mit ihrem **⋯** öffnest du das Menü des Tabs (siehe [Tab-Gruppen und das Tab-Menü](/guide/web#tab-groups-and-the-tab-menu)).
   - Tabs, die du in eine Gruppe legst, stehen unter der Kopfzeile der Gruppe, und die Funkeln-Schaltfläche am Ende der Beschriftung **Tabs** gruppiert deine Tabs mit KI.
   - Ein Tab, der Ton wiedergibt, zeigt einen Lautsprecher: Klicke darauf, um den Tab stummzuschalten, und noch einmal, um ihn wieder zu hören. Ein stummgeschalteter Tab behält seinen Lautsprecher.
-  - **Neuer Tab** am Ende öffnet deine Startseite. Schließt du den letzten Tab, bleibt ein leerer übrig.
+  - **Neuer Tab** öffnet deine Startseite. Mit **+** neben dem Namen einer Gruppe öffnest du einen Tab in dieser Gruppe. Schließt du den letzten Tab, bleibt ein leerer übrig.
 - **Später lesen**, unter den Tabs: die Seiten, die du zur Seite gelegt hast (siehe [Später lesen](/guide/web#read-later)), die neuesten zuerst, jede mit Symbol und Titel, dazu die Anzahl der wartenden.
   - Sie ist eingeklappt, solange nichts wartet; ihr Pfeil öffnet sie. Klicke auf eine Zeile, um diese Seite in einem neuen Tab zu öffnen.
   - Zeige auf eine Zeile für **Als gelesen markieren** (sie verlässt die Liste) und **Entfernen**.
@@ -2013,7 +2013,7 @@ Das Stoppen beendet, was der Agent gerade tut, und nimmt die Erlaubnis jeder Sit
 - „Wie prüfe ich, ob meine gespeicherten Passwörter von einem Datenleck betroffen waren?“ (**Auf Datenlecks prüfen** im Bereich **Passwörter**; Agenten sehen deine Passwörter nie, deshalb drückst du das selbst.)
 - „Frag mich nicht mehr, bevor Agenten auf Websites, auf denen sie angemeldet sind, „Senden“ oder „Löschen“ drücken.“ (Das ist Einstellungen → Browser → Vor dem Senden auf angemeldeten Websites fragen; auf demselben Weg schaltest du es wieder ein.)
 - „Ist der Browser meiner Agenten der eigene der Desktop-App oder ein Chromium?“
-- „Wie gebe ich einem Agenten die Seite, die ich gerade auf der Browser-Seite ansehe?“ (**Zu dieser Seite fragen** gibt ihm eine Kopie; **Erledigen** unter Fragen gibt ihm einen eigenen Tab auf der Seite.)
+- „Wie frage ich nach dem Inhalt der Seite, ohne dass ein Agent sie bedienen kann?“ (Wähle **Fragen** in der Adressleiste und gib deine Frage ein. Der Agent bekommt eine Kopie der Seite. Mit **Delegieren** bekommt er einen eigenen Tab.)
 - „Lass einen Agenten das Formular auf dieser Seite für mich ausfüllen.“ (**Fragen** in der Leiste, dann **Erledigen**; er bekommt einen eigenen Tab, auf dieser Website als du angemeldet, und fragt, bevor er etwas sendet.)
 - „Wie suche ich direkt aus der Adressleiste auf YouTube oder Wikipedia?“ (Ein Suchkürzel: Tippe `yt` oder `wiki`, ein Leerzeichen und deine Wörter; unter **Browser-Einstellungen** → **Suchkürzel** fügst du eigene hinzu.)
 - „Zeige Webseiten standardmäßig größer an und schalte die Rechtschreibprüfung aus.“ (**Browser-Einstellungen** → **Seiten** → **Seitenzoom** und **Rechtschreibung prüfen**)

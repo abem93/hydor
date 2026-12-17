@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight, SquarePen, Sparkles, X } from 'lucide-react';
 import type { SessionSummary } from '@shared/types';
+import { tr } from '../../i18n/runtime';
 import { api, enc } from '../../lib/api';
 import { openSession } from '../../lib/nav';
 import { toastError, useLive, useSessions, useTimeline } from '../../lib/store';
@@ -79,7 +80,8 @@ function AskStart({ draft, topic, suggestions }: { draft: string; topic?: string
             {suggestions.map((s) => (
               <button
                 key={s}
-                onClick={() => (setText(s), ta.current?.focus())}
+                translate={suggestions === POPULAR ? undefined : 'no'}
+                onClick={() => (setText(suggestions === POPULAR ? tr(s) : s), ta.current?.focus())}
                 className="block w-full rounded-xl border border-line px-3 py-2 text-left text-[13px] leading-snug text-fg-2 transition-colors hover:border-line-2 hover:bg-bg-1 hover:text-fg"
               >
                 {s}
@@ -154,7 +156,7 @@ export function AskPanel({ examples, className }: { examples: string[]; classNam
   const { key, pending, draft, topic } = useAsk();
   return (
     <div className={cx('flex h-full min-h-0 flex-col bg-bg', className)}>
-      <div className="flex h-14 shrink-0 items-center gap-1.5 border-b border-line pr-2 pl-4">
+      <div className="flex h-14 shrink-0 items-center gap-1.5 border-b border-line pr-2 pl-4 md:h-[47px]">
         <Sparkles size={16} className="shrink-0 text-accent" />
         <h2 className="min-w-0 flex-1 truncate text-[15px] font-semibold">Ask an agent</h2>
         {key && (

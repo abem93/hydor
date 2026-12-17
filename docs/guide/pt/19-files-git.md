@@ -703,12 +703,12 @@ Ctrl+S (⌘S no Mac) salva. Como em outros arquivos, se o notebook mudar no disc
 
 ## Ver seus repositórios na página Git
 
-Clique em **Git** na barra de ícones, ou vá para [Git](/git). À esquerda ficam listados seus repositórios git, os usados mais recentemente primeiro:
+Abra **Git** na barra de ícones ou acesse [Git](/git). Clique no nome do repositório na barra lateral para ver seus repositórios, começando pelos que você usou mais recentemente.
 
 - aqueles em que suas sessões trabalharam (a pasta de uma sessão, ou um arquivo que uma sessão editou; lugares temporários como `/tmp` ficam de fora);
 - aqueles que você mesmo adicionou.
 
-Quando há mais de seis, um campo no topo encontra um pelo nome.
+Digite um nome ou uma pasta no campo de busca para filtrar a lista.
 
 ![A lista de repositórios, cada um com seu branch e marcas de alterações e commits para enviar, e o nome, o branch e as abas do repositório aberto](images/files-git-repos.webp)
 
@@ -716,7 +716,7 @@ Na primeira vez que você abre a página Git, um tour curto, escrito para quem �
 
 Um cartão em palavras simples explica o que é o Git (pontos de salvamento para uma pasta: commits, em um repositório); depois cada parte da página se destaca por vez, com um cartão próprio: seus repositórios, **Alterações**, **Commit**, manter uma cópia online (**Push** e **Pull**), **Histórico**, **Branches**, e o fato de que você pode simplesmente pedir a um agente.
 
-Avance com **Próxima** e **Voltar**; **Concluído** termina o tour, e **Pular** ou Esc o fecha antes. **Me mostre como funciona** (o botão de bússola no canto superior direito da página) o inicia de novo a qualquer momento.
+Avance com **Próxima** e **Voltar**; **Concluído** termina o tour, e **Pular** ou Esc o fecha antes. **Me mostre como funciona** (o botão de bússola ao lado do botão de atualizar) o inicia de novo a qualquer momento.
 
 Cada repositório mostra seu nome e branch, e pequenas marcas quando há algo a fazer:
 
@@ -727,11 +727,11 @@ Cada repositório mostra seu nome e branch, e pequenas marcas quando há algo a 
 
 No topo da página, **Buscar o remoto de cada repositório** (a nuvem) pergunta a cada remoto o que há de novo, e **Atualizar** lê a lista de novo.
 
-Clique em um repositório para abri-lo ao lado da lista. No topo dele: seu nome e pasta, o branch em que você está, uma linha sobre como ele está em relação ao remoto, **Sincronizar** e um menu ⋯. Abaixo, quatro abas: **Alterações**, **Histórico**, **Branches** e **Stashes**.
+Escolha um repositório. O botão abaixo do nome permite mudar de branch. A barra lateral mostra a situação do seu branch em relação ao remoto e reúne **Sincronizar**, o menu ⋯, os arquivos alterados e a mensagem do commit. Tudo continua ali quando você alterna entre **Alterações**, **Histórico**, **Branches** e **Stashes**.
 
 - No computador, o repositório que você usou por último abre quando você chega à página.
-- Em uma janela pequena, a lista se recolhe no título da página (clique no nome do repositório para escolher outro).
-- No celular, a lista é uma página própria, e um repositório abre por cima dela com uma seta de voltar.
+- Em uma janela pequena ou no celular, toque na barra com os nomes do repositório e do branch para abrir a barra lateral. Escolha um arquivo para ver as alterações ou feche a barra lateral para voltar.
+- No celular, primeiro escolha um repositório na lista. A seta de voltar na barra lateral leva você de volta à lista.
 
 ### Adicionar um repositório
 
@@ -789,16 +789,16 @@ O git do app nunca pede senha: enviar e receber usam as chaves SSH deste computa
 
 ![A aba Alterações: cada arquivo alterado com sua letra e as linhas adicionadas e removidas, a caixa que o inclui no commit e, abaixo, o resumo, a descrição, Escrever mensagem, Commit e Commit e push](images/files-git-commit.webp)
 
-Clique em um arquivo para ver as alterações dele ao lado da lista (no celular, em uma página própria). Onde há espaço, **Unificado** e **Lado a lado** mostram as linhas antigas e novas uma embaixo da outra ou uma ao lado da outra.
+Use as setas abaixo das diferenças para passar de um arquivo a outro. Clique em um arquivo para ver as alterações dele ao lado da lista (no celular, em uma página própria). Onde há espaço, **Unificado** e **Lado a lado** mostram as linhas antigas e novas uma embaixo da outra ou uma ao lado da outra.
 
-Não existe uma etapa separada de staging: cada arquivo tem uma caixa que o inclui no próximo commit (todos no início), e a caixa no topo marca ou desmarca todos ("3 de 4 no commit").
+No início, todos os arquivos alterados estão marcados. Os dois grupos mostram quais arquivos entram no próximo commit e quais ficam de fora. Marque ou desmarque um arquivo, use o botão acima das diferenças ou mude a seleção do grupo inteiro. A seleção deixa o índice do Git intacto até você fazer o commit.
 
 - **Descartar esta parte**, no topo de cada trecho das alterações de um arquivo, devolve só essas linhas ao estado em que estavam no último commit (após uma pergunta).
 - O menu ⋯ de um arquivo:
   - **Abrir o arquivo**, **Mostrar em Arquivos**, **Mostrar no Finder**, **Mostrar no Explorador de Arquivos** ou **Mostrar na pasta** (no app para computador).
   - **Descartar as alterações** (para um arquivo novo, **Excluir o arquivo novo**; ambos perguntam antes e não podem ser desfeitos).
   - **Ignorar** (um arquivo novo) ou **Parar de rastrear e ignorar** (um arquivo que o git mantém: o próximo commit o tira do repositório, e ele continua neste computador). Ambos o adicionam ao `.gitignore`.
-- O ícone de caixa no topo da lista põe todas as alterações de lado em um stash (veja [Deixar alterações de lado com um stash](/guide/files-git#put-changes-aside-with-a-stash)).
+- O ícone de caixa ao lado da mensagem do commit põe todas as alterações de lado em um stash (veja [Deixar alterações de lado com um stash](/guide/files-git#put-changes-aside-with-a-stash)).
 
 Para fazer o commit, na parte de baixo da lista:
 
@@ -813,7 +813,7 @@ Quando tudo já tem commit, Alterações mostra **Nada para fazer commit** e o �
 
 ## Quando um merge para por conflitos
 
-Quando os dois lados alteraram as mesmas linhas (uma sincronização que traz commits, o merge de um branch, a reversão de um commit), o git para no meio do caminho, e o repositório avisa acima das abas: "Merging origin/main into main stopped: 1 file clashes". Os arquivos em conflito aparecem listados ali e marcados com **C** em Alterações; clique em um para vê-lo.
+Quando os dois lados alteraram as mesmas linhas (uma sincronização que traz commits, o merge de um branch, a reversão de um commit), o git para no meio do caminho, e o repositório avisa abaixo das abas: "Merging origin/main into main stopped: 1 file clashes". Os arquivos em conflito aparecem listados ali e marcados com **C** em Alterações; clique em um para vê-lo.
 
 Em cada um desses arquivos, o git colocou as duas versões entre marcadores: `<<<<<<<` e a sua, `=======`, depois a deles até `>>>>>>>`. Abra o arquivo, mantenha o que deve ficar e apague os marcadores. Um arquivo aparece como resolvido, com um visto, quando não restam marcadores. Então:
 
@@ -1112,7 +1112,7 @@ Enquanto a página está aberta, os gráficos são atualizados a cada 2 segundos
 - "As verificações do pull request desta sessão já passaram?"
 - "Escreva um guia de leitura para o que este branch muda."
 - "Resolva os conflitos de merge em ~/code/shop-api: mantenha o que cada lado pretendia e depois me diga o que você escolheu."
-- "O que mudou em ~/code/shop-api esta semana? Resuma os commits em palavras simples."
+- "Como reviso cada alteração em ~/code/shop-api e deixo os arquivos de teste de fora do próximo commit?"
 - "A busca ficou lenta depois da v2.3 em ~/code/shop-api: encontre o commit que a deixou lenta."
 - "Quais servidores de desenvolvimento estão em execução neste computador agora?"
 - "Aumente o botão da página de checkout e me mostre o antes e o depois em um celular, no tema escuro."

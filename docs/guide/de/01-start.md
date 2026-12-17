@@ -18,12 +18,12 @@ Jede Unterhaltung mit einem Agenten ist eine **Sitzung**. Sitzungen laufen weite
 
 ## Orientierung
 
-Am Computer sind **Sitzungen** und [**Dateien**](/files) die ersten beiden Symbole links.
+Am Computer findest du **Sitzungen** und [**Dateien**](/files) oben in der Leiste links.
 
-Mit einem Administratorkonto siehst du oben außerdem eine Leiste mit zwei Schaltflächen.
+Mit einem Administratorkonto hast du zwei weitere Möglichkeiten.
 
-- Klicke links auf das Hydor-Logo, um eine neue Sitzung zu starten.
-- Mit der Lupe oben rechts (**Hydor durchsuchen**) öffnest du dasselbe Suchfenster wie mit Strg+K (⌘K auf dem Mac).
+- Klicke auf das Hydor-Logo über **Sitzungen**, um eine neue Sitzung zu starten.
+- Die Lupe am rechten Ende der Werkzeugleiste jeder Seite (**Hydor durchsuchen**) öffnet dasselbe Suchfenster wie Strg+K (⌘K auf dem Mac).
 
 Unter **Agenten** → [**Zeitpläne**](/agents/schedules) siehst du, was als Nächstes läuft. Um das Design zu wechseln, wähle im Suchfeld **Zwischen Hell und Dunkel wechseln**.
 
@@ -43,7 +43,7 @@ Die Leiste ist eine Spalte mit Symbolen. Zeige auf eines oder gehe mit der Tab-T
 
 ![Die Leiste am linken Rand mit dem Tooltip der Kachel Jobs und den Zahlen bei Jobs und Posteingang](images/start-rail.webp)
 
-Die beiden obersten Symbole haben feste Plätze.
+**Sitzungen** und **Dateien** bleiben oben in der Leiste, bei einem Administratorkonto direkt unter dem Hydor-Logo.
 
 - **Sitzungen**: zeigt deine Sitzungen in der Seitenleiste.
   - Auf der Startseite oder in einer Sitzung blendet es die Seitenleiste aus oder ein (wie Ctrl+B).
@@ -92,13 +92,13 @@ In einem Fenster, das für alle Kacheln zu niedrig ist, lässt sich die Leiste s
 ### Welche Seiten eine Spalte haben
 
 - Die Seitenleiste mit deinen Sitzungen erscheint nur auf der Startseite, in einer Sitzung und in deren Review.
-- **Apps**, **Agenten**, **Hilfe** und **Einstellungen** haben eine Spalte derselben Art, mit dem Logo, ihrer eigenen Liste (die Bereiche der Apps-Seite und der Agenten-Seite, die Themen der Anleitung, die Abschnitte der Einstellungen) und **Seitenleiste ausblenden**.
+- **Apps**, **Agenten**, **Hilfe** und **Einstellungen** haben jeweils eine Spalte mit ihrer eigenen Liste und **Seitenleiste ausblenden**. Mit einem Administratorkonto siehst du oben in der Spalte den Seitennamen.
 - Die Seite **Browser** zeigt ihre Tabs in einer eigenen Spalte.
-- Die anderen Seiten (Projekte, Posteingang, Nutzung, System …) nutzen die ganze Breite.
+- Auf breiten Bildschirmen haben **Projekte** und **Posteingang** eine eigene Navigation, die bei Strg+B sichtbar bleibt. Seiten wie **Nutzung** und **System** nutzen die ganze Breite.
 
 **Ctrl+B** blendet die Spalte der Seite, auf der du bist, aus oder ein, und alle Spalten haben dieselbe Breite. Eine Spalte, die mehr enthält, als hineinpasst, zeigt ihre Scrollleiste, und ihr Fuß blendet aus, solange weiter unten mehr steht.
 
-Während die Seite sich wieder mit der App verbindet, erscheint ein durchgestrichenes WLAN-Symbol neben dem Logo oben in der Spalte, oder oben in der Leiste, wenn keine Spalte zu sehen ist (sie ist ausgeblendet oder die Seite hat keine).
+Während sich die Seite wieder verbindet, erscheint oben in der Spalte ein durchgestrichenes WLAN-Symbol. Ist keine Spalte zu sehen, erscheint es oben in der Leiste links.
 
 ### Die Seitenleiste
 
@@ -108,7 +108,7 @@ Die **Seitenleiste** ist die Spalte neben der Leiste. Sie enthält deine Sitzung
 
 Von oben nach unten enthält sie:
 
-- Das Logo **HYDΩR**, mit der Schaltfläche **Sitzungen filtern und gruppieren** und **Seitenleiste ausblenden** (Ctrl+B) am Ende.
+- Bei einem Administratorkonto **Sitzungen**, bei anderen Konten das **HYDΩR**-Logo. Daneben stehen **Sitzungen filtern und gruppieren** und **Seitenleiste ausblenden** (Strg+B).
   - Solange die Seitenleiste ausgeblendet ist, zeigt die Schaltfläche oben links auf der Seite sie wieder an, und die Leiste bleibt.
   - Auf dem Handy hat die Schublade hier stattdessen das Logo, den Posteingang, die Filter-Schaltfläche und **Menü schließen**.
 - Einen Computer-Umschalter, erst wenn du in [Einstellungen → Computer](/settings?s=machines) weitere Computer hinzugefügt hast.
@@ -515,7 +515,7 @@ Weiter: [Sitzungen](/guide/sessions) erklärt alles, was du in einer Sitzung tun
 
 ## Alles mit Strg+K durchsuchen
 
-Das Suchfeld findet beim Tippen alles in der App, ähnlich wie Spotlight auf dem Mac. Öffne es auf jeder Seite mit Strg+K (⌘K auf dem Mac), außer während du in einem Code-Editor oder einem Terminal tippst. Am Computer öffnest du dasselbe Suchfeld mit der Lupe oben rechts (**Hydor durchsuchen**). Wenn dein Konto keine obere Menüleiste hat, wähle **Suchen** in der Leiste links. Auf dem Smartphone tippst du unten in der Schublade bei den Werkzeugen auf **Suchen**. Mit derselben Tastenkombination oder mit Esc schließt du das Suchfeld wieder.
+Das Suchfeld findet beim Tippen alles in der App, ähnlich wie Spotlight auf dem Mac. Öffne es auf jeder Seite mit Strg+K (⌘K auf dem Mac), außer während du in einem Code-Editor oder einem Terminal tippst. Am Computer kannst du mit einem Administratorkonto auch rechts in der Werkzeugleiste der Seite auf **Hydor durchsuchen** klicken. Bei anderen Konten wählst du **Suchen** in der Leiste links. Auf dem Smartphone tippst du unten in der Schublade bei den Werkzeugen auf **Suchen**. Mit derselben Tastenkombination oder mit Esc schließt du das Suchfeld wieder.
 
 ![Das Suchfeld mit der Eingabe „tram“: links Gruppen von Ergebnissen, rechts eine Vorschau des ausgewählten Bildes](images/start-search.webp)
 
@@ -640,24 +640,24 @@ Auf einem Mac verwendest du ⌘ überall dort, wo in dieser Tabelle Ctrl steht, 
 
 ## Hilfe erhalten
 
-**Hilfe** in der Leiste (auf dem Smartphone in der Schublade) öffnet diese Anleitung. Ihre erste Seite zeigt ein Feld, in das du eine Frage oder ein paar Wörter tippst, ein paar häufig gestellte Fragen und **Was Hydor alles kann** (siehe unten).
+Öffne **Hilfe** in der Leiste links oder auf dem Smartphone in der Schublade. Auf der ersten Seite siehst du **Tastenkombinationen**. Wähle eine Zeile, um die Erklärung zu lesen. Darunter findest du verwandte Abschnitte, häufige Fragen und **Was Hydor alles kann**.
 
-![Die erste Seite der Hilfe: die Spalte mit den Themen, das Feld zum Fragen oder Suchen, ein paar Fragen zum Stellen und die Karten von „Was Hydor alles kann“](images/start-help.webp)
+![Die Hilfe mit der Themenspalte links, der Suche in der Werkzeugleiste und den Tastenkombinationen rechts daneben](images/start-help.webp)
 
 So ist die Anleitung aufgebaut:
 
-- **In einem breiten Fenster** hat sie eine Spalte von der Art der Seitenleiste: das Logo und **Seitenleiste ausblenden** in einer Zeile, darunter **Hilfe-Startseite** und jedes Thema, gruppiert wie auf der ersten Seite, jeweils mit seinem Symbol und dem geöffneten Thema markiert. Ist die Spalte ausgeblendet, sind die Karten auch auf der ersten Seite.
-- **In einem schmaleren Fenster oder auf dem Smartphone** öffnen die Karten der ersten Seite die Themen, und **Alle Themen** oben in einem Thema führt zurück.
+- **In einem breiten Fenster** wählst du links ein Thema. Es wird in der Spalte markiert und öffnet sich daneben. Mit **Tastenkombinationen** kommst du zurück zur ersten Seite.
+- **Auf dem Smartphone oder bei ausgeblendeter Spalte** öffnest du dieselbe Liste über **Themen** neben dem Suchfeld der Hilfe. Der Zurück-Pfeil führt zur ersten Seite.
 
-Tippe in das Feld auf der ersten Seite eine Frage oder ein paar Wörter:
+Gib oben auf einer beliebigen Seite der Hilfe eine Frage oder ein paar Wörter ins Suchfeld ein. Du kannst auch eine Frage auf der ersten Seite auswählen und so das Feld ausfüllen.
 
-- **Passende Abschnitte** erscheinen beim Tippen; klicke einen an, um ihn zu öffnen. Das Suchfeld (Ctrl+K) findet sie ebenfalls. Während du tippst, treten die Fragen und **Was Hydor alles kann** zur Seite.
-- **Drücke Enter** oder klicke auf **Fragen**, und ein Agent antwortet in einem Panel neben der Anleitung, mit Links zur passenden Stelle. Er kann auch eine Einstellung ändern oder etwas für dich einrichten, sobald du die Änderung auf einer Karte bestätigst.
+- **Passende Abschnitte** erscheinen beim Tippen. Klicke auf einen davon oder wähle ihn mit ↓ und ↑ aus und drücke die Eingabetaste. Esc leert das Feld. Auch mit Strg+K findest du die Abschnitte.
+- Wähle **Agenten fragen** oder drücke die Eingabetaste, wenn diese Zeile ausgewählt ist. Ein Agent antwortet in einem Panel mit Links zu den passenden Stellen. Wenn du die Änderung auf einer Karte bestätigst, kann er auch Einstellungen ändern oder etwas für dich einrichten.
   - Die Antwort ist eine gewöhnliche Sitzung, mit dem Agenten und dem Modell, die du zuletzt auf der Startseite gewählt hast: Frage im Panel weiter, oder öffne sie mit dem Pfeil oben im Panel auf einer eigenen Seite.
 
 ### Was Hydor alles kann
 
-Unter dem Feld hat die erste Seite **Was Hydor alles kann**, eine Karte für jede Sache, die Leute leicht übersehen: **Aus ChatGPT oder Claude übernehmen**, **Apps**, **Eigene App erstellen**, **Antwortkarten**, **Wortvorschläge**, **Dokumente, Folien und Tabellen**, **Tiefgehende Recherche**, **Arbeit, die von selbst läuft**, **Ziele**, **Experimente**, **Auf deinem Smartphone** und, in den Desktop-Apps, **Ein eigener Browser**.
+Unter den häufigen Fragen findest du auf der ersten Seite **Was Hydor alles kann**, eine Karte für jede Sache, die Leute leicht übersehen: **Aus ChatGPT oder Claude übernehmen**, **Apps**, **Eigene App erstellen**, **Antwortkarten**, **Wortvorschläge**, **Dokumente, Folien und Tabellen**, **Tiefgehende Recherche**, **Arbeit, die von selbst läuft**, **Ziele**, **Experimente**, **Auf deinem Smartphone** und, in den Desktop-Apps, **Ein eigener Browser**.
 
 Jede Karte hat eine Zeile dazu, was es tut und was du zuerst tun kannst:
 
@@ -669,9 +669,9 @@ Der Abschnitt hat eine eigene Adresse, [Hilfe → Was Hydor alles kann](/guide#w
 
 ### Aus einem Thema fragen
 
-In einem schmalen Fenster oder auf dem Smartphone öffnet **Agenten fragen** oben rechts dasselbe Panel; ebenso „Einen Agenten zur App fragen“ im Suchfeld. Die Themen sind unter dem Feld als Karten gruppiert, in einem breiten Fenster in der Spalte.
+Bei leerem Suchfeld öffnet **Agenten fragen** oben in der Hilfe das Panel. Auch „Einen Agenten zur App fragen“ in der Hydor-Suche öffnet es.
 
-In einem Thema findet das Feld oben rechts Abschnitte und fragt ebenfalls einen Agenten. Jedes Thema öffnet seine Abschnitte einzeln (**Alle öffnen** zeigt alle) und endet mit Dingen, die du einen Agenten fragen kannst: Klicke eines an, um es in das Feld des Panels zu setzen, ändere es nach Wunsch und sende es ab.
+Öffne einzelne Abschnitte oder wähle **Alle öffnen**. Am Ende jedes Themas findest du Fragen an einen Agenten. Wähle eine aus, ändere sie bei Bedarf im Panel und schicke sie ab.
 
 ### Die Willkommenstour
 
@@ -718,6 +718,7 @@ Nach der Tour weisen Tipps auf den Rest der App hin, jeweils einen Teil nach dem
 - „Markiere alles unter „Während du weg warst“ als gesehen.“
 - „Was haben meine Sitzungen heute zu API-Preisen gekostet?“
 - „Wo finde ich die Suche auf dem Smartphone?“
+- „Mit welchen Tastenkombinationen aus der Hilfe finde ich eine Datei oder durchsuche eine Sitzung?“
 - „Stelle mein Suchfeld so ein, dass es nur in meinen Sitzungen und Seiten sucht.“
 - „Kann das Suchfeld die Seite über Hotels in Lissabon finden, die ich letzten Monat besucht habe?“ (in der Desktop-App: dein Verlauf, deine Lesezeichen und Downloads, nach ihren Wörtern oder danach, worum es geht; Agenten können sie nicht ansehen, nur die KI-Chats, die du behältst)
 - „Setze Einstellungen an die erste Stelle der Werkzeuge unten in meiner Leiste.“

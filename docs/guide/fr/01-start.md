@@ -18,12 +18,12 @@ Chaque conversation avec un agent est une **session**. Les sessions continuent d
 
 ## Se repérer
 
-Sur ordinateur, les deux premières icônes à gauche sont **Sessions** et [**Fichiers**](/files).
+Sur ordinateur, **Sessions** et [**Fichiers**](/files) se trouvent en haut de la barre d’icônes à gauche.
 
-Avec un compte administrateur, vous voyez aussi une barre en haut de l’écran avec deux boutons.
+Avec un compte administrateur, vous disposez de deux raccourcis.
 
-- Cliquez sur le logo Hydor à gauche pour démarrer une nouvelle session.
-- Cliquez sur la loupe en haut à droite (**Rechercher dans Hydor**) pour ouvrir la même fenêtre de recherche qu’avec Ctrl+K (⌘K sur un Mac).
+- Cliquez sur le logo Hydor au-dessus de **Sessions** pour démarrer une nouvelle session.
+- La loupe à droite de la barre d’outils de chaque page (**Rechercher dans Hydor**) ouvre la même fenêtre de recherche que Ctrl+K (⌘K sur Mac).
 
 Pour voir les prochaines exécutions, ouvrez **Agents** → [**Planifications**](/agents/schedules). Pour changer de thème, choisissez **Basculer entre clair et sombre** dans la zone de recherche.
 
@@ -43,7 +43,7 @@ La barre d’icônes est une colonne d’icônes ; pointez-en une, ou rejoignez-
 
 ![La barre d’icônes au bord gauche, avec l’infobulle de la tuile Jobs et les nombres sur Jobs et Boîte de réception](images/start-rail.webp)
 
-Les deux icônes du haut gardent toujours leur place.
+**Sessions** et **Fichiers** restent en haut de la barre d’icônes, juste sous le logo Hydor pour les administrateurs.
 
 - **Sessions** : affiche vos sessions dans la barre latérale.
   - Quand vous êtes sur la page de démarrage ou dans une session, elle masque ou affiche la barre latérale (comme Ctrl+B).
@@ -92,13 +92,13 @@ Dans une fenêtre trop basse pour afficher toutes les tuiles, la barre d’icôn
 ### Les pages qui ont une colonne
 
 - La barre latérale avec vos sessions ne s’affiche que sur la page de démarrage, dans une session et dans sa relecture.
-- Les pages **Apps**, **Agents**, **Aide** et **Paramètres** ont une colonne du même genre, avec le logo, leur propre liste (les rubriques de la page Apps et de la page Agents, les sujets du guide, les sections des Paramètres) et **Masquer la barre latérale**.
+- **Apps**, **Agents**, **Aide** et **Paramètres** ont chacun une colonne avec leur propre liste et le bouton **Masquer la barre latérale**. Les administrateurs voient le nom de la page en haut de la colonne.
 - La page **Navigateur** affiche ses onglets dans une colonne à elle.
-- Les autres pages (Projets, Boîte de réception, Utilisation, Système…) occupent toute la largeur.
+- Sur grand écran, **Projets** et **Boîte de réception** ont leur propre navigation, qui reste visible quand vous appuyez sur Ctrl+B. Les pages comme **Utilisation** et **Système** occupent toute la largeur.
 
 **Ctrl+B** masque ou affiche la colonne de la page où vous vous trouvez, et toutes les colonnes ont la même largeur. Une colonne qui contient plus que ce qui tient affiche sa barre de défilement, et son pied s’estompe tant qu’il reste du contenu en dessous.
 
-Pendant que la page se reconnecte à l’app, une icône Wi-Fi barrée s’affiche à côté du logo en haut de la colonne, ou en haut de la barre d’icônes quand aucune colonne n’est affichée (elle est masquée, ou la page n’en a pas).
+Pendant la reconnexion, une icône Wi-Fi barrée apparaît en haut de la colonne. Si aucune colonne n’est visible, elle apparaît en haut de la barre d’icônes.
 
 ### La barre latérale
 
@@ -108,7 +108,7 @@ La barre latérale est la colonne à côté de la barre d’icônes. Elle contie
 
 De haut en bas, elle comprend :
 
-- Le logo **HYDΩR**, avec le bouton **Filtrer et regrouper les sessions** et **Masquer la barre latérale** (Ctrl+B) à la fin.
+- Le titre **Sessions** pour les administrateurs ou le logo **HYDΩR** pour les autres comptes. À côté se trouvent **Filtrer et regrouper les sessions** et **Masquer la barre latérale** (Ctrl+B).
   - Tant que la barre latérale est masquée, le bouton en haut à gauche de la page l’affiche de nouveau, et la barre d’icônes reste.
   - Sur un téléphone, le tiroir a ici le logo, la boîte de réception, le bouton de filtre et **Fermer le menu** à la place.
 - Un sélecteur de machine, uniquement une fois que vous avez ajouté d’autres machines dans [Paramètres → Machines](/settings?s=machines).
@@ -515,7 +515,7 @@ Suite : [Sessions](/guide/sessions) explique tout ce que vous pouvez faire dans 
 
 ## Tout rechercher avec Ctrl+K
 
-La zone de recherche trouve tout ce qui se trouve dans l’app pendant que vous saisissez, comme Spotlight sur un Mac. Ouvrez-la avec Ctrl+K (⌘K sur un Mac) depuis n’importe quelle page, sauf pendant que vous écrivez dans un éditeur de code ou un terminal. Sur ordinateur, la loupe en haut à droite (**Rechercher dans Hydor**) ouvre la même zone de recherche. Si votre compte n’affiche pas cette barre, choisissez **Recherche** dans la barre d’icônes. Sur téléphone, touchez **Recherche** parmi les outils au bas du tiroir. Utilisez le même raccourci ou appuyez sur Échap pour la fermer.
+La zone de recherche trouve tout ce qui se trouve dans l’app pendant que vous saisissez, comme Spotlight sur un Mac. Ouvrez-la avec Ctrl+K (⌘K sur un Mac) depuis n’importe quelle page, sauf pendant que vous écrivez dans un éditeur de code ou un terminal. Sur ordinateur, les administrateurs peuvent aussi cliquer sur **Rechercher dans Hydor** à droite de la barre d’outils de la page. Avec un autre compte, choisissez **Recherche** dans la barre d’icônes. Sur téléphone, touchez **Recherche** parmi les outils au bas du tiroir. Utilisez le même raccourci ou appuyez sur Échap pour la fermer.
 
 ![La zone de recherche avec « tram » saisi : les groupes de résultats à gauche, et un aperçu de l’image choisie à droite](images/start-search.webp)
 
@@ -640,24 +640,24 @@ Sur Mac, utilisez ⌘ là où ce tableau indique Ctrl, sauf pour Ctrl+` et Ctrl+
 
 ## Obtenir de l’aide
 
-**Aide** dans la barre d’icônes (dans le tiroir sur téléphone) ouvre ce guide. Sa première page affiche une zone où saisir une question ou quelques mots, quelques questions fréquentes et **Ce que Hydor sait faire** (ci-dessous).
+Ouvrez **Aide** dans la barre d’icônes ou dans le tiroir sur téléphone. La première page affiche les **Raccourcis clavier**. Sélectionnez une ligne pour lire la section qui explique le raccourci. Plus bas, vous trouverez des guides associés, des questions fréquentes et **Ce que Hydor sait faire**.
 
-![Première page de l’Aide : la colonne des sujets, la zone pour demander ou chercher, quelques questions à poser et les cartes de Ce que Hydor sait faire](images/start-help.webp)
+![L’aide avec les sujets à gauche, la recherche dans le guide dans la barre d’outils et les raccourcis clavier à côté des sujets](images/start-help.webp)
 
 Organisation du guide :
 
-- **Dans une fenêtre large**, il y a une colonne du même genre que celle de la barre latérale : le logo et **Masquer la barre latérale** sur une ligne, puis **Accueil de l’aide** et tous les sujets, regroupés comme le fait la première page, chacun avec son icône et le sujet ouvert marqué. Quand la colonne est masquée, les cartes figurent aussi sur la première page.
-- **Dans une fenêtre plus étroite ou sur téléphone**, les cartes de la première page ouvrent les sujets, et **Tous les sujets** en haut d’un sujet permet de revenir en arrière.
+- **Dans une fenêtre large**, choisissez un sujet dans la colonne de gauche. Le sujet est mis en évidence et s’ouvre à côté de la colonne. Sélectionnez **Raccourcis clavier** pour revenir à la première page.
+- **Sur téléphone ou lorsque la colonne est masquée**, choisissez **Sujets** à côté de la zone de recherche du guide pour retrouver la même liste. La flèche de retour vous ramène à la première page.
 
-Saisissez une question ou quelques mots dans la zone de la première page :
+Saisissez une question ou quelques mots dans la zone de recherche en haut de n’importe quelle page du guide. Vous pouvez aussi sélectionner une question fréquente sur la première page pour remplir le champ.
 
-- **Les sections correspondantes** s’affichent au fil de la saisie ; cliquez sur l’une d’elles pour l’ouvrir. La zone de recherche (Ctrl+K) les trouve aussi. Pendant que vous saisissez, les questions et **Ce que Hydor sait faire** s’effacent.
-- **Appuyez sur Entrée**, ou cliquez sur **Demander**, et un agent répond dans un panneau à côté du guide, avec des liens vers le bon endroit. Il peut aussi modifier un paramètre ou configurer quelque chose pour vous, une fois que vous avez confirmé la modification sur une carte.
+- **Les sections correspondantes** s’affichent au fil de la saisie. Cliquez sur une section ou sélectionnez-la avec ↓ et ↑ puis appuyez sur Entrée. Échap vide le champ. Ctrl+K trouve aussi les sections du guide.
+- Pour envoyer votre question, choisissez **Demander à un agent** ou appuyez sur Entrée lorsque cette ligne est sélectionnée. L’agent répond dans un panneau avec des liens vers les sections utiles. Il peut aussi modifier un réglage ou configurer quelque chose pour vous après votre confirmation sur une carte.
   - La réponse est une session ordinaire, avec l’agent et le modèle que vous avez choisis en dernier sur la page de démarrage : posez d’autres questions dans le panneau, ou ouvrez-la sur sa propre page avec la flèche en haut du panneau.
 
 ### Ce que Hydor sait faire
 
-Sous la zone, la première page affiche **Ce que Hydor sait faire**, une carte pour chaque fonction qu’on a tendance à manquer : **Importer depuis ChatGPT ou Claude**, **Apps**, **Créer votre propre app**, **Cartes de réponse**, **Suggestions de mots**, **Documents, diapositives et feuilles de calcul**, **Recherche approfondie**, **Un travail qui s’exécute tout seul**, **Objectifs**, **Expériences**, **Sur votre téléphone** et, dans les apps de bureau, **Un navigateur à part entière**.
+Sous les questions fréquentes, la première page affiche **Ce que Hydor sait faire**, une carte pour chaque fonction qu’on a tendance à manquer : **Importer depuis ChatGPT ou Claude**, **Apps**, **Créer votre propre app**, **Cartes de réponse**, **Suggestions de mots**, **Documents, diapositives et feuilles de calcul**, **Recherche approfondie**, **Un travail qui s’exécute tout seul**, **Objectifs**, **Expériences**, **Sur votre téléphone** et, dans les apps de bureau, **Un navigateur à part entière**.
 
 Chaque carte indique en une ligne ce que la fonction permet et par où commencer :
 
@@ -669,9 +669,9 @@ La section a sa propre adresse, [Aide → Ce que Hydor sait faire](/guide#what-h
 
 ### Demander depuis un sujet
 
-Dans une fenêtre étroite ou sur téléphone, **Demander à un agent** en haut à droite ouvre le même panneau ; « Demander à un agent à propos de l’app » dans la zone de recherche aussi. Les sujets sont regroupés sous la zone sous forme de cartes, ou dans la colonne dans une fenêtre large.
+Lorsque la zone de recherche est vide, **Demander à un agent** en haut du guide ouvre le panneau de questions. Vous pouvez aussi l’ouvrir avec « Demander à un agent à propos de l’app » dans la recherche de Hydor.
 
-Dans un sujet, la zone en haut à droite trouve des sections et interroge aussi un agent. Chaque sujet ouvre ses sections une à une (**Tout ouvrir** les affiche toutes) et se termine par des idées à demander à un agent : cliquez sur l’une d’elles pour la placer dans la zone du panneau, modifiez-la si vous le souhaitez, puis envoyez-la.
+Ouvrez une section ou choisissez **Tout ouvrir**. Chaque sujet se termine par des questions à poser à un agent. Sélectionnez-en une pour la placer dans le panneau, modifiez-la si vous le souhaitez, puis envoyez-la.
 
 ### La visite de bienvenue
 
@@ -718,6 +718,7 @@ Après la visite, des astuces signalent le reste de l’app, une partie à la fo
 - « Marque tout ce qui figure dans Pendant votre absence comme vu. »
 - « Combien mes sessions d’aujourd’hui ont-elles coûté aux tarifs de l’API ? »
 - « Où se trouve la recherche sur mon téléphone ? »
+- « Quels raccourcis clavier de l’aide permettent de trouver un fichier ou de rechercher du texte dans une session ? »
 - « Fais en sorte que ma zone de recherche ne cherche que dans mes sessions et mes pages. »
 - « La zone de recherche peut-elle retrouver la page sur les hôtels de Lisbonne que j’ai consultée le mois dernier ? » (dans l’app de bureau : votre historique, vos favoris et vos téléchargements, par leurs mots ou par leur sujet ; les agents ne peuvent pas les consulter, seulement les conversations avec l’IA que vous gardez)
 - « Mets Paramètres en premier parmi les outils en bas de ma barre d’icônes. »

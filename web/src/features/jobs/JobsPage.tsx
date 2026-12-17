@@ -9,6 +9,7 @@ import { toastError } from '../../lib/store';
 import { Button, Empty, Throbber, useMediaQuery } from '../../components/ui';
 import { LOCALE } from '../../i18n/locale';
 import { NavButton, PageHeader } from '../layout/PageHeader';
+import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { SpaceMark } from '../spaces/parts';
 import { useSpaces } from '../spaces/state';
 import { useJobActions } from './actions';
@@ -316,11 +317,13 @@ export function JobsPage() {
               <h1 data-tip="jobs" className="text-[16px] font-semibold tracking-tight">Jobs</h1>
             </div>
             {viewsBar}
+            <WorkspaceSearch />
           </header>
         )}
         <div className="jobs-tools">
           {wide && viewsBar}
           <Toolbar tags={tags} projects={byProject} tag={tag} untagged={untagged} project={project} query={query} onQuery={setQuery} showProjects={!wide} />
+          {wide && <WorkspaceSearch />}
           {!wide && scopesNav}
         </div>
         <div ref={scroller} className="jobs-scroll">

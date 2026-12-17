@@ -6,7 +6,7 @@ Dieses Thema behandelt die Seite „Agenten“ und die Agenten, die mit der App 
 
 Außerdem geht es darum, wo ein Agent arbeitet, um seine Zeitpläne, seine Leistungsstufen, die Agenten, an die er Arbeit weitergibt, sein monatliches Budget und was er zurückgibt; um das Starten und Wechseln von Sitzungen als Agent; um das Teilen eines Agenten als Datei und das Importieren der Agentendateien von Claude Code; um Aufgabenordner und das Aufräumen nach einer Aufgabe; und um die vier Befehle, die jeder Agent in seiner Shell findet.
 
-![Die Seite „Agenten“: deine Agenten, jeweils in einer Karte mit ihrem aktuellen Stand, und darunter die eingebauten](images/agents.webp)
+![Die Seite „Agenten“ mit Programmfiltern, Zeitplänen und dem Status jedes Agenten](images/agents.webp)
 
 ## Was ein Agent ist
 
@@ -36,31 +36,28 @@ Ein Agent ist eine Rolle, die eine Sitzung annimmt. Text, den jeder Agent in jed
 
 Öffne **Agenten** in der Leiste oder gehe zu [/agents](/agents). Auf dem Handy ist die Seitenleiste eine Schublade: Öffne sie zuerst. [Einstellungen → Funktionen → Deine Agenten](/settings?s=assistants&find=Your%20agents) hat eine Zeile **Deine Agenten**, die ebenfalls diese Seite öffnet (sie sagt, wie viele Agenten deine eigenen sind); der Rest dieses Abschnitts handelt von Aufgabenordnern und dem Aufräumen, weiter unten.
 
-- **Auf einem Computer** hat die Seite neben der Leiste eine Spalte, wie Apps und Einstellungen. Oben stehen das Logo, **Neu** und **Seitenleiste ausblenden** (Ctrl+B, ⌘B auf dem Mac); darunter die Orte.
+- **Auf einem Computer** hat die Seite neben der Leiste eine Spalte, wie Apps und Einstellungen. Oben stehen **Neu** und **Seitenleiste ausblenden** (Ctrl+B, ⌘B auf dem Mac); darunter die Orte.
   - **Neu** öffnet ein Menü:
     - **Neuer Agent** erstellt einen (siehe [Einen Agenten erstellen](#make-an-agent)).
     - **Agent aus Datei installieren** installiert einen aus einer Datei, die dir jemand gegeben hat (siehe [Einen Agenten als Datei teilen](#share-an-agent-as-a-file)).
     - **Claude Code-Agentendateien importieren** holt die Agentendateien von Claude Code herein (siehe [Die Agentendateien von Claude Code importieren](#import-claude-codes-agent-files)).
 - **Die Orte** in der Spalte zeigen jeweils, wie viele Agenten sie enthalten:
-  - **Alle Agenten**: jeder Agent als Karte: deine, dann die mit der App mitgelieferten unter **Eingebaut**.
+  - **Alle Agenten** zeigt zuerst deine Agenten und dann die eingebauten.
   - **Deine Agenten**: nur deine.
   - **Eingebaut**: nur die mit der App mitgelieferten; ein Klick auf einen öffnet seine eigene Seite.
-  - **Braucht dich** und **Nach einem Zeitplan**: jeweils sichtbar, solange es welche von deinen betrifft.
+  - **Nach einem Zeitplan** zeigt Agenten mit einem aktiven Zeitplan. Bei **Pausiert** sind alle Zeitpläne pausiert. Unter **Auf Anfrage** findest du Agenten ohne Zeitplan. **Braucht dich** erscheint, wenn eine Sitzung auf deine Antwort wartet.
   - **Überall** und jedes Projekt mit eigenen Agenten unter **Wo sie arbeiten**.
   - **Zeitpläne** öffnet eine eigene Seite. Dort siehst du
     - die Zeitpläne deiner Agenten zusammen mit deinen anderen geplanten Aufgaben, die Zeitpläne deiner Apps, Watcher und Webhooks, jede Ausführung eingefärbt danach, wie sie verlaufen ist;
     - was als Nächstes läuft, den Verlauf der bisherigen Ausführungen und die Schalter, mit denen du einzelne Zeitpläne pausierst (siehe [Die Woche ansehen: was lief und was als Nächstes läuft](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
   - Der geöffnete Ort ist markiert, und die Adresse behält ihn (`/agents?place=mine`, `/agents/schedules`), sodass ein Link ihn öffnet.
-- Oben auf der Seite steht links der Name des Orts und rechts das Suchfeld: **Agent suchen** grenzt die Karten und die eingebauten Agenten auf die ein, in deren Name oder Zeile steht, was du eingibst.
-- Deine Agenten erscheinen als Karten. Jede Karte zeigt den Namen des Agenten, seine Zeile, seinen Stand (**Arbeitet**, **Braucht dich**, wenn eine seiner Sitzungen auf deine Antwort wartet, **Budget aufgebraucht** oder **Inaktiv**), die Projekte, in denen er arbeitet (oder **Überall**), seine Leistungsstufe, wann er als Nächstes läuft, wie viele Nachrichten in seinem Posteingang warten und was er diesen Monat ausgegeben hat.
-- **Auf dem Handy und in einem schmalen Fenster** gibt es keine Spalte:
-  - Die Seite behält ihren Titel, mit **Neuer Agent**, **Importieren** und **Installieren** rechts und zwei Tabs darunter (**Deine Agenten** und **Zeitpläne**).
-  - Chips über den Karten zeigen **Alle**, **Überall**, jedes Projekt mit eigenen Agenten, **Nach einem Zeitplan** und **Braucht dich**.
-  - Die mit der App mitgelieferten Agenten stehen unter **Eingebaut**.
+- Wähle unter **Programme** ein Programm aus, um die Liste einzugrenzen. Die Zahlen berücksichtigen die anderen Filter und den Namen oder die Beschreibung, die du unter **Agent suchen** eingibst. Mit **Filter zurücksetzen** siehst du wieder alle Agenten.
+- Jede Zeile zeigt Agent, Projekt, Leistungsstufe oder Modell, Zeitplan, Status und Anzahl der Sitzungen. Unter **Ausführungsumgebung** siehst du das vorgeschlagene Programm. Ohne Vorschlag steht dort das Programm der letzten Sitzung. Gab es noch keine Sitzung, ist jedes Programm möglich. Klicke auf den Zeitplan, um die Zeitpläne des Agenten zu öffnen.
+- Auf dem Handy oder in einem schmalen Fenster findest du **Filtern** und das Kalendersymbol für **Zeitpläne** neben **Agent suchen**. Oben kannst du Agenten erstellen, importieren oder installieren.
 
 ### Die eigene Seite eines Agenten
 
-Klicke auf eine Karte, um die eigene Seite des Agenten zu öffnen. Sie behält die Spalte daneben, in der dieser Agent markiert ist (**Deine Agenten** bei einem deiner eigenen):
+Öffne eine Zeile, um die **Anweisungen** zu lesen, die Sitzungen anzusehen oder eine neue zu starten. Bei eigenen Agenten kannst du unter **Ausführungsumgebung** das vorgeschlagene Programm ändern. Der Zurück-Pfeil führt zur gefilterten Liste.
 
 ![Die eigene Seite eines Agenten: seine Einstellungen als Satz, was er zurückgegeben hat, seine Beispiele, seine Zeitpläne und was er diesen Monat ausgegeben hat](images/agents-agent.webp)
 
@@ -78,7 +75,7 @@ Klicke auf eine Karte, um die eigene Seite des Agenten zu öffnen. Sie behält d
 
 Acht Agenten sind in der App enthalten. Keiner von ihnen schlägt ein Programm, Modell, eine Leistungsstufe oder einen Berechtigungsmodus vor, daher behalten sie, was du auf der Startseite gewählt hast, und keiner schränkt ein, was er nutzen darf, oder gibt Geld aus. Alle außer Programmierer starten eine Sitzung ohne Ordner in einem neuen Aufgabenordner (siehe [Aufgabenordner](#task-folders-where-a-task-without-a-folder-works)). Du kannst sie nicht ändern oder löschen, aber du kannst einen duplizieren und die Kopie ändern (siehe [Einen Agenten duplizieren oder löschen](#duplicate-or-delete-an-agent)).
 
-![Der Bereich „Integriert“ der Seite „Agenten“: die acht Agenten, die in der App enthalten sind, jeweils in einer Karte](images/agents-builtin.webp)
+![Die acht eingebauten Agenten in der Liste](images/agents-builtin.webp)
 
 Jeder stützt sich auf die [Antwort-UIs](/guide/sessions#answer-uis-cards-charts-and-maps-in-replies), die zu seiner Arbeit passen (ein Faktencheck, Übungsaufgaben, die du an Ort und Stelle beantwortest, eine Reiseroute mit Karte, Kennzahlen und Diagramme). So kommt, was besser zu sehen als zu lesen ist, als etwas zum Anschauen, Vergleichen, Abhaken oder Ausprobieren.
 
@@ -236,7 +233,7 @@ Auf dieselbe Weise kann ein Agent einen deiner Agenten ändern (nur was du verla
 Auf einem Computer listet eine Spalte links acht Abschnitte auf, jeweils mit dem aktuellen Stand unter dem Namen, sodass du den ganzen Agenten auf einen Blick siehst; klicke auf einen, um seine Einstellungen daneben zu sehen. Ist ein Abschnitt länger als das Fenster, zeigt ein Button **Weiter unten mehr**, dass es weiter unten noch mehr gibt. Auf dem Handy listet **Einrichten** die Abschnitte mit ihrem jeweiligen Stand auf; tippe auf einen, um ihn zu öffnen, und **‹ Alle Einstellungen** führt zurück.
 
 - **Über**:
-  - **Eine Zeile dazu**: bis zu 160 Zeichen, angezeigt auf seiner Karte und im Menü der Startseite, zum Beispiel „Hält die Haushaltsabrechnung in Ordnung“.
+  - **Eine Zeile dazu**: bis zu 160 Zeichen, angezeigt auf seiner Seite und im Menü der Startseite, zum Beispiel „Hält die Haushaltsabrechnung in Ordnung“.
   - **Anweisungen**: wer er ist und wie er arbeitet, bis zu 20.000 Zeichen. Er liest sie zu Beginn jeder Sitzung. Schreibe sie so, wie es die eingebauten tun: „Du bist für diese Sitzung der Buchhalter des Nutzers“, dann ein paar Zeilen dazu, wie er arbeitet („Frag nach den Kontoauszügen, die du brauchst“, „Führe Summen in einer Tabelle im Arbeitsordner“).
 - **Wo und wann**:
   - **Arbeitsbereich**: **Überall** oder **Nur in einigen Projekten** mit einem Schalter für jedes Projekt (siehe [Wo ein Agent arbeitet](#where-an-agent-works)).
@@ -389,7 +386,7 @@ Ein Agent arbeitet, wenn du eine Sitzung als er startest, wenn ein anderer Agent
 - Ein Agent kann in jeder Sitzung die Zeitpläne eines Agenten für dich hinzufügen, ändern oder entfernen (siehe [Einen Agenten bitten, einen zu erstellen](#ask-an-agent-to-make-one)).
 - Ein Zeitplan, der nicht mehr gebraucht wird, verschwindet von selbst: ein einmaliger Zeitplan nach einer erfolgreichen Ausführung und ein Zeitplan, dessen Ausführung feststellt, dass seine Aufgabe erledigt ist (worauf er gewartet oder was er beobachtet hat, ist eingetreten, wie es seine Nachricht für diesen Fall vorgab), was die Benachrichtigung der Ausführung mitteilt. Die Zeitpläne eines Agenten werden mit ihm gelöscht.
 
-Jeder Zeitplan steht auch unter [Einstellungen → Agenten → Geplante Aufgaben](/settings?s=tasks), zusammen mit allen anderen; die Option **Agent** einer Aufgabe ist der Agent, als der ihre Ausführungen arbeiten. Der Bereich [**Zeitpläne**](/agents/schedules) in der Spalte der Agenten-Seite (auf einem Smartphone ein Tab oben) zeigt sie zusammen mit jeder anderen Aufgabe in einer Woche: was lief, wie es verlief und was als Nächstes läuft, mit **Agent ·** und dem Namen des Agenten bei jeder in der Liste; sein Stift öffnet die Seite des Agenten.
+Jeder Zeitplan steht auch unter [Einstellungen → Agenten → Geplante Aufgaben](/settings?s=tasks), zusammen mit allen anderen; die Option **Agent** einer Aufgabe ist der Agent, als der ihre Ausführungen arbeiten. Der Bereich [**Zeitpläne**](/agents/schedules) in der Spalte der Agenten-Seite (auf einem Smartphone das Kalendersymbol) zeigt sie zusammen mit jeder anderen Aufgabe in einer Woche: was lief, wie es verlief und was als Nächstes läuft, mit **Agent ·** und dem Namen des Agenten bei jeder in der Liste; sein Stift öffnet die Seite des Agenten.
 
 ## Womit ein Agent denkt: Leistungsstufen
 
@@ -472,7 +469,7 @@ Das Monatslimit eines Agenten (**Budget** unter **Alle Einstellungen** oder sein
 
 - Jede als er gestartete Sitzung bekommt ein Ausgabenlimit in Höhe dessen, was vom Budget übrig ist (das niedrigere, wenn die Sitzung ein eigenes Limit hat).
 - Was seine einfachen Subagenten ausgeben, wird darauf angerechnet; die Arbeit eines genannten Agenten zählt zum eigenen Budget dieses Agenten.
-- Ist das Budget aufgebraucht, startet bis zum nächsten Monat keine Sitzung mehr als er: Eine geplante Ausführung sagt, warum sie nicht starten konnte, und seine Karte zeigt **Budget aufgebraucht**.
+- Ist das Budget aufgebraucht, startet bis zum nächsten Monat keine Sitzung mehr als er: Eine geplante Ausführung sagt, warum sie nicht starten konnte, und seine Zeile zeigt **Budget aufgebraucht**.
 
 Was jede Sitzung ausgibt, wird berechnet wie unter [Nutzung und Kosten](/guide/usage). Lass es auf **Keine Begrenzung** stehen, wenn du keines willst.
 
@@ -769,7 +766,7 @@ Um das auszuschalten, starte die App mit der Umgebungsvariable `HYDOR_SHELL_TOOL
 - „Lass Schnell für Claude Code Haiku bedeuten und für Custom mein lokales Qwen-Modell.“
 - „Schalte Max für schwierige Probleme aus, damit Sitzungen auf Automatisch bei Am besten bleiben.“
 - „Importiere meine Claude-Code-Agentendatei ~/.claude/agents/code-reviewer.md als Agenten.“
-- „Welche Agenten habe ich, womit denkt jeder von ihnen, und was haben sie diesen Monat ausgegeben?“
+- „Welche meiner Agenten schlagen Codex vor und welche davon haben einen aktiven Zeitplan?“
 - „Lass meinen Paper-Scout eine Liste von Papers zurückgeben, jeweils mit Titel, Link und der Begründung, warum es wichtig ist, als behaltene Seite und als Benachrichtigung.“
 - „Lass meinen Buchhalter jeden Freitag in meiner Tabelle Haushaltsbudget eine Zeile mit den Ausgaben dieser Woche und den größten Posten hinzufügen.“
 - „Lass meinen Agenten Wochenbericht seinen Bericht jeden Montag per E-Mail an maria@example.com schicken, mit dem Betreff Wochenbericht {date}.“
