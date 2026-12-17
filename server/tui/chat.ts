@@ -301,7 +301,10 @@ export class Chat {
     await this.loadGit();
     const width = this.screen!.columns;
     const c = this.current();
-    const lines = [onBranch(tildify(this.cwd(), this.boot.home), this.git.branch, p, false)];
+    const where = tildify(this.cwd(), this.boot.home);
+    const fit = (text: string, room: number) => truncate(this.ascii ? asciify(text) : text, room, this.ascii ? '...' : '…');
+    const measured = (text: string) => strWidth(this.ascii ? asciify(text) : text);
+    const lines: string[] = [];
     if (title) lines.push(p.bold(title));
     const who = [this.plan.assistant && this.plan.assistant.id !== 'general' && !this.view ? this.plan.assistant.name : '', programName(this.prog.agent, this.prog.acpAgent, this.boot.acpAgents), c.model].filter(Boolean);
     lines.push([...who, c.mode ? paintMode(c.mode, c.risk, p) : ''].filter(Boolean).join(p.dim(' · ')));
@@ -309,14 +312,17 @@ export class Chat {
     // The keys: each one's key in the accent colour, its words dim; the ones that do not fit are dropped whole, from the end.
     const hints: [string, string][] = [['/', ' commands'], ['@', ' files'], ['!', ' shell'], ['↑', ' history'], ['Ctrl+R', ' search'], ['/help', '']];
     const hintLine = (n: number) => hints.slice(0, n).map(([k, w]) => `${p.accent(k)}${p.dim(w)}`).join('  ');
-    const boxW = Math.min(width - 1, Math.max(64, Math.max(...lines.map((l) => strWidth(l)), strWidth(hintLine(hints.length))) + 4));
+    const boxW = Math.min(width - 1, Math.max(64, Math.max(...lines.map(measured), measured(hintLine(hints.length))) + 4));
+    const branch = fit(this.git.branch, Math.max(0, boxW - 9));
+    const folderRoom = Math.max(1, boxW - 4 - (branch ? 4 + measured(branch) : 0));
+    lines.unshift(onBranch(fit(where, folderRoom), branch, p, false));
     let n = hints.length;
-    while (n > 1 && strWidth(hintLine(n)) > boxW - 4) n--;
+    while (n > 1 && measured(hintLine(n)) > boxW - 4) n--;
     lines.push(hintLine(n));
     const edge = (s: string) => p.dim(p.accent(s));
     const head = `${logo(p)} ${p.dim(this.conn.version)}`;
-    const out = [`${edge('╭─ ')}${truncate(head, Math.max(1, boxW - 6))}${edge(` ${'─'.repeat(Math.max(0, boxW - 5 - strWidth(head)))}╮`)}`];
-    for (const l of lines) out.push(`${edge('│')} ${pad(truncate(l, boxW - 4), boxW - 4)} ${edge('│')}`);
+    const out = [`${edge('╭─ ')}${fit(head, Math.max(1, boxW - 6))}${edge(` ${'─'.repeat(Math.max(0, boxW - 5 - measured(head)))}╮`)}`];
+    for (const l of lines) out.push(`${edge('│')} ${pad(fit(l, boxW - 4), boxW - 4)} ${edge('│')}`);
     out.push(edge(`╰${'─'.repeat(boxW - 2)}╯`));
     return out;
   }
@@ -542,10 +548,15 @@ export class Chat {
     const c = this.current();
     const cost = money(this.view?.summary?.stats.costUsd);
     const where = tildify(this.cwd(), this.boot.home);
-    const left = `${INDENT}${onBranch(where, this.git.branch, p, true)}${c.model ? `${p.dim(' · ')}${c.model}` : ''}${c.mode ? `${p.dim(' · ')}${paintMode(c.mode, c.risk, p)}` : ''}`;
-    const right = p.dim(`${cost ? `${cost} · ` : ''}/help`);
-    // The right part goes when there is no room for it.
-    if (strWidth(left) + strWidth(right) + 3 > width - 1) return [truncate(left, width - 1)];
+    const normalize = (text: string) => this.ascii ? asciify(text) : text;
+    const suffix = normalize(`${this.git.branch ? ` ${p.dim('on')} ${p.accent(this.git.branch)}` : ''}${c.model ? `${p.dim(' · ')}${c.model}` : ''}${c.mode ? `${p.dim(' · ')}${paintMode(c.mode, c.risk, p)}` : ''}`);
+    const folder = normalize(where);
+    const folderRoom = Math.max(1, width - 1 - strWidth(INDENT) - strWidth(suffix));
+    const ellipsis = this.ascii ? '...' : '…';
+    const left = `${INDENT}${p.dim(truncate(folder, folderRoom, ellipsis))}${suffix}`;
+    const right = normalize(p.dim(`${cost ? `${cost} · ` : ''}/help`));
+    // The right part goes when there is no room for it before shortening the folder.
+    if (strWidth(INDENT + folder + suffix) + strWidth(right) + 3 > width - 1) return [truncate(left, width - 1, ellipsis)];
     return [`${left}${' '.repeat(width - 1 - strWidth(left) - strWidth(right) - 1)}${right}`];
   }
 

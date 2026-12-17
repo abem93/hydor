@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "upstreamRepository": "algoprog/hydor",
+  "forkRepository": "abem93/hydor",
+  "upstreamBase": "b069fdf14a75d6989e84cceca81bc53006180ed4",
+  "channel": "manual-review",
+  "allowUpstreamDesktopArtifacts": false,
+  "requiredAcceptance": [
+    "owned-backend-and-private-sign-in",
+    "existing-vault-and-connections",
+    "scheduled-shortcut-history-and-filter",
+    "parent-grouping-internal-hiding-pinned-order",
+    "per-session-worktree-terminal-and-browser",
+    "native-permissions-and-isolation",
+    "upstream-regression-and-license-review",
+    "idle-handoff-and-rollback"
+  ],
+  "forkVersion": "0.1.0-preview"
+}

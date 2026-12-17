@@ -17,11 +17,14 @@ if (!process.env.DATA_DIR?.startsWith('/tmp/') || !process.env.HOME?.startsWith(
 }
 fs.mkdirSync(process.env.HOME, { recursive: true });
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-grok-plan-test-'));
+const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-grok-plan-test-')));
 // Every folder a step makes is made here: when the steps are over it must be empty.
 const tmp = path.join(dir, 'tmp');
 fs.mkdirSync(tmp);
 process.env.TMPDIR = tmp;
+// Claude's shared temporary files must not be mistaken for a leaked Grok step.
+process.env.CLAUDE_CODE_TMPDIR = path.join(dir, 'claude-tmp');
+fs.mkdirSync(process.env.CLAUDE_CODE_TMPDIR);
 // The main account's sign-in folder, as the app finds it (a real one would be ~/.grok).
 const mainHome = path.join(dir, 'main-grok');
 const workHome = path.join(dir, 'work-grok');

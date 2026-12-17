@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, CircleAlert, LockKeyhole } from 'lucide-react';
 import { api, ApiError, enc, post } from '../../lib/api';
 import { toast } from '../../lib/store';
+import { signInBrowser } from '../../lib/sign-in-browser';
 import { CopyButton } from '../../components/Markdown';
 import { Button, cx, Dialog, inputCls, Throbber, useIsMobile } from '../../components/ui';
-import { FLOW_KEY, SecretInput } from '../connections/ConnectDialog';
+import { SecretInput } from '../connections/ConnectDialog';
 
 export interface SignInServer {
   name: string;
@@ -71,26 +72,22 @@ export function McpSignInDialog({ server, cwd, onClose, onDone }: { server: Sign
     setBusy(true);
     setError('');
     // A window opened now, inside the click, is not stopped as a pop-up.
-    const w = mobile ? null : window.open('about:blank', 'naget-sign-in', 'popup,width=520,height=720');
+    const browser = signInBrowser(mobile);
     try {
-      const r = await post<{ url?: string; flow?: string; open?: boolean }>('/api/setup/mcp/signin', { name: server.name, cwd, ...(own && clientId.trim() ? { clientId: clientId.trim(), clientSecret: clientSecret.trim() } : {}) });
+      const r = await post<{ url?: string; flow?: string; open?: boolean }>('/api/setup/mcp/signin', { name: server.name, cwd, ...(browser.returnToApp ? { returnToApp: true } : {}), ...(own && clientId.trim() ? { clientId: clientId.trim(), clientSecret: clientSecret.trim() } : {}) });
       if (r.open) {
-        w?.close();
+        browser.close();
         toast(`${server.name} needs no sign-in`, 'ok');
         onDone();
         onClose();
       } else if (r.url && r.flow) {
-        if (w) {
-          popup.current = w;
-          w.location.href = r.url;
+        if (await browser.open(r.url, r.flow)) {
+          popup.current = browser.popup;
           setWaiting(r.flow);
-        } else {
-          sessionStorage.setItem(FLOW_KEY, r.flow);
-          location.href = r.url;
         }
       }
     } catch (e) {
-      w?.close();
+      browser.close();
       // The sign-in server does not let apps register by themselves: a client ID it is.
       if (e instanceof ApiError && e.status === 409) setOwn(true);
       setError((e as Error).message);

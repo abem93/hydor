@@ -252,6 +252,8 @@ Say what you want in plain words, and the agent does the rest:
 - **What kind of work it is**: "tag the crawl as data-collection". Agents can also list the tags in use and the broad ones not used yet, and change any job's tags afterwards.
 - **Work already running**: "show the training you started earlier in Jobs". The agent adds it without restarting it (`job adopt`); this is not available on Windows. When it ends, it says **Ended**, as nobody can tell how it went.
 
+On macOS and Linux, adopting a Claude Code background task shows one job instead of a separate duplicate task. Its output still supplies progress, and the job remains available after the task ends.
+
 ### Work an agent leaves running on its own
 
 Work an agent leaves running on its own needs nothing from you or the agent, because Hydor finds it. Agents are told this, so they know such work shows here by itself.
@@ -319,3 +321,4 @@ Some jobs are sent out of Hydor's sight, for example by a script that prints no 
 - "Why did the last build fail? Check its job's output."
 - "Which of my sessions left something running?"
 - "Why does this session still say Working after the agent replied?"
+- "Show this running Claude Code task once as a job and follow its output."

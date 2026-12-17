@@ -53,7 +53,7 @@ export function QuickAskSetting() {
   if (!canQuickAsk()) return null;
   const off = setting === QUICK_OFF;
   const shown = state?.shown || state?.defaultShown || '';
-  const problem = state && !state.on && !off ? state.why : undefined;
+  const problem = state && !off ? state.why : undefined;
   return (
     <Row
       icon={<Keyboard size={16} />}

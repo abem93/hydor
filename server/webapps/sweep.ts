@@ -62,11 +62,13 @@ export function writePid(root: string, id: string, pid: number, dir: string) {
     const me = processInfo(process.pid);
     const it = processInfo(pid);
     if (!it) return;
+    let canonicalDir = dir;
+    try { canonicalDir = fs.realpathSync(dir); } catch {}
     const body: PidFile = {
       pid,
       start: it.start,
       server: { pid: process.pid, start: me?.start ?? "" },
-      dir,
+      dir: canonicalDir,
       at: Date.now(),
     };
     fs.mkdirSync(path.join(root, id), { recursive: true, mode: 0o700 });
@@ -110,9 +112,25 @@ export interface Swept {
   why?: string;
 }
 
-/** The process was started with this app's mark in its environment (Linux), or, where that cannot be read, there is nothing more to ask. */
+/** ps appends the environment after the command; arguments alone are never an ownership mark. */
+export function appMarkInPs(command: string, withEnvironment: string, id: string): boolean {
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(id)) return false;
+  const plain = command.trim(), full = withEnvironment.trim();
+  if (!plain || !full.startsWith(plain + " ")) return false;
+  return full.slice(plain.length + 1).split(" ").includes(`HYDOR_APP_PROCESS=${id}`);
+}
+
+/** Refuse an unreadable mark rather than treating every process on a platform as an app. */
 function marked(pid: number, id: string): boolean {
-  if (!fs.existsSync("/proc/self/environ")) return true;
+  if (!fs.existsSync("/proc/self/environ")) {
+    if (process.platform !== "darwin") return false;
+    try {
+      const options = { encoding: "utf8" as const, timeout: 3000, maxBuffer: 8 << 20, env: { PATH: "/usr/bin:/bin", LC_ALL: "C" }, stdio: ["ignore", "pipe", "ignore"] as ["ignore", "pipe", "ignore"] };
+      const command = execFileSync("/bin/ps", ["-ww", "-p", String(pid), "-o", "command="], options);
+      const withEnvironment = execFileSync("/bin/ps", ["-ww", "-E", "-p", String(pid), "-o", "command="], options);
+      return appMarkInPs(command, withEnvironment, id);
+    } catch { return false; }
+  }
   try {
     return fs.readFileSync(`/proc/${pid}/environ`, "utf8").split("\0").includes(`HYDOR_APP_PROCESS=${id}`);
   } catch {

@@ -37,7 +37,7 @@ const { linkCommand, MARKER, SH_LINE, FISH_LINE, PRE_SH_LINE, SHIM_MARK, parseRe
   cmdShimText: (launcher: string, open: string, localAppData: string) => string;
 };
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-cli-link-'));
+const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-cli-link-')));
 const stage = fs.readFileSync(path.resolve(import.meta.dirname, '../../desktop/scripts/stage.sh'), 'utf8');
 let n = 0;
 const ok = (what: string) => console.log(`ok ${++n} ${what}`);
@@ -46,8 +46,8 @@ const root0 = process.getuid?.() === 0;
 const lc = (o: Parameters<typeof linkCommand>[0]) => linkCommand({ candidates: [path.join(o.home!, '.local/bin'), path.join(o.home!, 'bin')], ...o });
 
 /** A fake app (under a path with spaces) with the launcher stage.sh writes. */
-function fakeApp(where: string) {
-  const res = path.join(root, where, 'My Apps/Hydor.app/Contents/Resources');
+function fakeApp(where: string, nested = false) {
+  const res = path.join(root, where, 'My Apps/Hydor.app/Contents/Resources', ...(nested ? ['runtime'] : []));
   fs.mkdirSync(path.join(res, 'bin'), { recursive: true });
   fs.mkdirSync(path.join(res, 'node/bin'), { recursive: true });
   fs.mkdirSync(path.join(res, 'server/dist/server'), { recursive: true });
@@ -77,6 +77,9 @@ function fakeApp(where: string) {
   assert.deepEqual(run(app.launcher, 'a', 'b c'), [['a', 'b c'], bundle]);
   for (const d of ['a', 'b', 'c']) assert.deepEqual(run(path.join(l, d, 'hydor'), 'help', 'x y'), [['help', 'x y'], bundle], d);
   ok('the launcher runs the app’s Node.js on its cli.js, through links of every kind, with HYDOR_APP_BUNDLE and spaces in the path');
+  const standalone = fakeApp('standalone', true);
+  assert.deepEqual(run(standalone.launcher, 'status'), [['status'], path.join(root, 'standalone/My Apps/Hydor.app')]);
+  ok('the standalone Tauri runtime launcher opens its own app instead of starting a second server');
   // Not inside a .app: no bundle.
   const bare = path.join(root, 'launcher/bare');
   fs.cpSync(path.join(root, 'launcher/My Apps/Hydor.app/Contents/Resources'), bare, { recursive: true, verbatimSymlinks: true });

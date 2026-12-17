@@ -42,14 +42,27 @@ test('fields: the schema’s order, labels from titles or names, the right contr
 });
 
 test('content: typed as the schema says, choices mapped back to their values, empty ones left out', () => {
-  const { content, errors } = formContent(schema, { email: 'ada@example.com', day: '2026-11-03', size: 'Small', extras: 'Milk\nIce', count: '3', note: '', when: '2026-11-03 19:30' });
-  assert.deepEqual(errors, {});
-  assert.equal(content.email, 'ada@example.com');
-  assert.equal(content.size, 's');
-  assert.deepEqual(content.extras, ['milk', 'ice']);
-  assert.equal(content.count, 3);
-  assert.equal('note' in content, false);
-  assert.match(String(content.when), /^2026-11-03T\d\d:30:00\.000Z$/);
+  const before = process.env.TZ;
+  try {
+    for (const [zone, expected] of [
+      ['UTC', '2026-11-03T19:30:00.000Z'],
+      ['America/Chicago', '2026-11-04T01:30:00.000Z'],
+      ['Asia/Tokyo', '2026-11-03T10:30:00.000Z'],
+    ]) {
+      process.env.TZ = zone;
+      const { content, errors } = formContent(schema, { email: 'ada@example.com', day: '2026-11-03', size: 'Small', extras: 'Milk\nIce', count: '3', note: '', when: '2026-11-03 19:30' });
+      assert.deepEqual(errors, {});
+      assert.equal(content.email, 'ada@example.com');
+      assert.equal(content.size, 's');
+      assert.deepEqual(content.extras, ['milk', 'ice']);
+      assert.equal(content.count, 3);
+      assert.equal('note' in content, false);
+      assert.equal(content.when, expected, zone);
+    }
+  } finally {
+    if (before === undefined) delete process.env.TZ;
+    else process.env.TZ = before;
+  }
 });
 
 test('content: what to fix, by field', () => {

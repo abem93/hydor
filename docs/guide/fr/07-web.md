@@ -6,6 +6,10 @@ Elle présente aussi la page Navigateur, un navigateur bien à vous dans l’app
 
 ![Un agent qui a cherché sur le web, lu des pages et comparé ce qu’il a trouvé dans un tableau](images/web.webp)
 
+Dans la version candidate de Tauri pour macOS, télécharger un fichier depuis l’app ouvre **Save download**. Choisissez un nouveau nom et un emplacement ; annuler ne sauvegarde rien, et aucun fichier existant n’est supprimé pour faire de la place. Les fichiers authentifiés et les exports blob sont pris en charge. Les onglets du navigateur gardent leur fonctionnement actuel via le backend. Les tests isolés ne sauvegardent que des fichiers générés dans un dossier temporaire, sans dialogue système ; le vrai dialogue reste à vérifier sur l’appareil avant installation.
+
+La version candidate Tauri pour macOS attend que ses raccourcis natifs d’arrêt et son indicateur d’activité visible soient prêts avant de lancer une action sur l’ordinateur. Si cette disponibilité ou le masquage de l’indicateur pour une capture ne peuvent pas être confirmés, l’action s’arrête. Une action longue garde sa session active. Les vérifications automatiques simulent les commandes ; les autorisations, écrans et touches réels doivent encore être vérifiés avant l’installation.
+
 ## Comment les agents cherchent sur le web
 
 Chaque agent que vous exécutez ici (Claude Code, Codex, Custom et les agents qui parlent ACP) reçoit trois outils de l’app : une recherche web, un moyen de lire une page et un moyen de trouver des images et des vidéos de choses précises. Ils fonctionnent de la même façon quel que soit le modèle : un petit modèle sur votre propre ordinateur cherche aussi bien qu’un grand.
@@ -1994,6 +1998,12 @@ Tant qu’un agent utilise l’ordinateur, la lueur et sa note s’affichent, l�
 
 Arrêter met fin à ce que fait l’agent et retire l’autorisation de chaque session : un agent qui veut de nouveau l’ordinateur le redemande sur la carte (« Vous avez arrêté l’agent qui utilisait votre Mac. Le laisser continuer ? »). Désactiver **Utilisation de l’ordinateur** produit le même effet.
 
+Dans la version candidate de Tauri, **Computer → Stop** utilise un canal privé vers le backend de l’app et attend la confirmation du retrait des autorisations des sessions. L’arrêt du backend les retire aussi. Le contrôle de l’ordinateur reste bloqué tant que la surcouche native, les vérifications des permissions et les essais des touches d’arrêt sur l’appareil ne sont pas terminés. Stop retire aussi les demandes d’accord en attente et annule les vérifications ou actions qui attendent leur tour ; une réponse tardive ne rétablit pas l’accès. Les terminaux de vos sessions continuent de fonctionner. Tauri exige aussi une confirmation native avant de libérer Échap ou de masquer sa surcouche ; sans confirmation, l’action sur l’ordinateur est refusée.
+
+La version candidate de Tauri lit les autorisations macOS d’Accessibilité et d’Enregistrement de l’écran par le canal privé du backend. Consulter leur état ne demande jamais d’autorisation. Les boutons existants peuvent demander uniquement ces deux autorisations ; les serveurs sans fenêtre n’y ont pas accès. Si l’accès à l’écran ne peut pas être établi, il est indiqué comme inconnu, jamais comme accordé. Les invites système et le contrôle réel restent à vérifier sur l’appareil ; les tests isolés simulent les autorisations sans ouvrir d’invite.
+
+Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’outils. Une autre session ne peut pas prendre le contrôle de la saisie avant la fin du nettoyage. S’il échoue, Stop signale l’échec et les touches d’arrêt natives restent actives pour vous permettre de réessayer. Le nettoyage d’une ancienne action ne peut pas relâcher les entrées d’une session plus récente. La fin d’un tour, la suppression d’une session ou la désactivation du contrôle de l’ordinateur déclenche aussi le nettoyage.
+
 ## Demander à un agent
 
 - “Gardez Naget Search en premier et utilisez DuckDuckGo uniquement si Naget Search échoue.”
@@ -2089,3 +2099,8 @@ Arrêter met fin à ce que fait l’agent et retire l’autorisation de chaque s
 - « Remplis pour moi le formulaire de carte de bibliothèque sur riverside.example.org ; je regarde. » (son pointeur s’affiche dans la vue en direct à l’endroit où il clique et saisit)
 - « Ouvre Notes sur mon Mac et commence une note avec la liste de courses du jour. »
 - « Ouvre le Bloc-notes et note la liste de courses du jour. » (sous Windows ; la lueur autour de l’écran s’affiche pendant qu’il travaille, son anneau montre où il pointe, et Échap l’arrête)
+- "Expliquez-moi comment arrêter le contrôle de l’ordinateur dans Tauri et pourquoi une session arrêtée doit demander à nouveau mon accord."
+
+- "Vérifiez les autorisations de Tauri sans les demander et expliquez les vérifications sur l’appareil encore nécessaires."
+
+- "Expliquez où Tauri sauvegarde un export de l’app et la différence avec un téléchargement dans le navigateur d’une session."

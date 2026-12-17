@@ -138,6 +138,7 @@ import { localNow, setUserTimezone, userTimezone } from './userPrefs.ts';
 import { codexFolderNames } from './codex-projects.ts';
 import { claimSessions, syncFoundProjects } from './spaces/found.ts';
 import { sidebarPlaces, sidebarTools } from './sidebar/index.ts';
+import { ClaudeDesktopParents } from './sidebar/claude-desktop.ts';
 import { folderOrigins } from './sidebar/origins.ts';
 import { goalDefaults, setGoalDefaults } from './goals/settings.ts';
 import { parseGoalAction } from './goals/validate.ts';
@@ -153,7 +154,11 @@ import { alsoSentText } from '../shared/mentions.ts';
 import { useMachines } from './experiments/remote.ts';
 import { BROWSING_KEY } from '../shared/browser.ts';
 import { desktopSealer, startVaultKey, vaultKeyAnswers } from './connections/vault-key.ts';
+import { nativeVaultHost } from './desktop.ts';
+import { checkHeadlessPort, requireNativeBackendHost } from './native-host.ts';
 
+await checkHeadlessPort(config.host, config.port);
+requireNativeBackendHost();
 ensureDirs();
 ensureProbeDir();
 const db = openDb();
@@ -168,6 +173,17 @@ const claude = new ClaudeControl(() => accountEnv(db, 'claude', undefined));
 const codex = new CodexControl(() => accountEnv(db, 'codex', undefined));
 setup.initSetupEnv((agent) => accountEnv(db, agent, undefined));
 const sessions = new SessionManager(db, indexer, claude, codex);
+const claudeDesktopParents = process.platform === 'darwin'
+  ? new ClaudeDesktopParents(path.join(config.home, 'Library', 'Application Support'), updateClaudeDesktopParents)
+  : undefined;
+let claudeDesktopParentsReady: Promise<void> | undefined;
+
+function sidebarSession(s: SessionSummary): SessionSummary {
+  const parent = s.agent === 'claude' && s.source === 'claude-desktop' && !s.subagentOf
+    ? claudeDesktopParents?.parentOf(s.key)
+    : undefined;
+  return parent ? { ...s, claudeDesktopParent: parent } : s;
+}
 const scheduler = new Scheduler(db, sessions);
 sessions.onLimited = (key, at, opts) => scheduler.resumeAt(key, at, undefined, opts);
 /** In the desktop apps: keeps the computer from sleeping while agents work and before scheduled runs (server/awake.ts). */
@@ -562,8 +578,26 @@ app.post('/api/tour', async (req) => {
 app.get('/api/sessions', async (req) => {
   const q = req.query as Record<string, string>;
   const user = getRequestUser(req);
+  if (isAdmin(user) && (!q.agent || q.agent === 'claude')) {
+    await (claudeDesktopParentsReady ??= claudeDesktopParents?.refresh());
+  }
   const res = sessions.list({ agent: q.agent, archived: q.archived === '1', limit: Number(q.limit) || 300, offset: Number(q.offset) || 0, cwd: q.cwd });
-  if (isAdmin(user)) return res;
+  if (isAdmin(user)) {
+    const listed = res.sessions.map(sidebarSession);
+    if (q.sidebar === '1' && !q.archived && !q.agent && !q.cwd && !Number(q.offset)) {
+      const seen = new Set(listed.map((s) => s.key));
+      const indexed = db.prepare("select 1 from sessions where key = ? and source = 'claude-desktop' and hidden = 0");
+      for (const child of listed) {
+        const key = child.claudeDesktopParent;
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        if (!indexed.get(key)) continue;
+        const parent = sessions.summary(key);
+        if (parent?.source === 'claude-desktop' && !parent.archived && !parent.subagentOf) listed.push(sidebarSession(parent));
+      }
+    }
+    return { ...res, sessions: listed };
+  }
   const filtered = res.sessions.filter((s) => sessionPermission(db, user, s.key) !== null);
   return { ...res, sessions: filtered, total: filtered.length };
 });
@@ -748,7 +782,7 @@ app.get('/api/sessions/:key', async (req) => {
   const key = K(req);
   const summary = sessions.summary(key);
   if (!summary && !sessions.lives.has(key)) throw new HttpError(404, 'Session not found');
-  return { summary, ...sessions.liveSnapshot(key) };
+  return { summary: summary && isAdmin(getRequestUser(req)) ? sidebarSession(summary) : summary, ...sessions.liveSnapshot(key) };
 });
 
 /** The subagents the session's own program ran (Claude Code's, Codex's): each is a session of its own, read-only, oldest first. */
@@ -2304,12 +2338,24 @@ function toDevice(id: string, e: ServerEvent): boolean {
 function send(c: Client, e: ServerEvent) {
   if (c.ws.readyState === c.ws.OPEN) c.ws.send(JSON.stringify(e));
 }
+function updateClaudeDesktopParents(keys: string[]) {
+  if (!clients.size) return;
+  const upsert = keys.flatMap((key) => {
+    const summary = sessions.summary(key);
+    return summary?.source === 'claude-desktop' && !summary.archived ? [sidebarSession(summary)] : [];
+  });
+  if (!upsert.length) return;
+  for (const c of clients) if (isAdmin(c.user)) send(c, { t: 'sessions', upsert, remove: [] });
+}
 function broadcast(e: ServerEvent) {
   const s = JSON.stringify(e);
+  const adminMessage = e.t === 'sessions' && claudeDesktopParents
+    ? JSON.stringify({ ...e, upsert: e.upsert.map(sidebarSession) })
+    : s;
   for (const c of clients) {
     if (c.ws.readyState !== c.ws.OPEN) continue;
     if (isAdmin(c.user)) {
-      c.ws.send(s);
+      c.ws.send(adminMessage);
       continue;
     }
     // Non-admins only receive scoped session summaries and safe feature refresh ticks (never owner-private notices/usage/accounts/machines).
@@ -2998,6 +3044,11 @@ sweep();
 setInterval(sweep, 6 * 3600_000).unref();
 
 await app.listen({ host: config.host, port: config.port });
+if (claudeDesktopParents) {
+  setInterval(() => {
+    if (claudeDesktopParentsReady) void claudeDesktopParents.refresh().catch(() => {});
+  }, 30_000).unref();
+}
 startFeatures();
 console.log(`[hydor] listening on http://${config.host}:${config.port}`);
 // How the accounts stand, for the first session that starts: read once where a program has several to pick from.
@@ -3033,3 +3084,5 @@ process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
 // The Windows app asks over its channel (Windows has no SIGTERM a program can catch).
 onDesktop('quit', () => void shutdown());
+// An orphaned Tauri backend must release its listener; detached runners remain recoverable.
+if ((desktop && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri') || nativeVaultHost) process.once('disconnect', () => void shutdown());

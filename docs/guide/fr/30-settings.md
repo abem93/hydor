@@ -22,6 +22,7 @@ Inutile de savoir où se trouve une option : tapez ce que vous voulez dans le c
 - [**Taille du texte**](/settings?s=general&find=Text%20size) : Taille des messages, des pages d’Aide et de la zone de saisie sur cet appareil : par défaut, grande ou plus grande.
 - [**Envoi pendant qu’un agent travaille**](/settings?s=general&find=Sending%20while%20an%20agent%20works) : Entrée rejoint le tour en cours, ou attend qu’il se termine.
 - [**Suggestions du terminal**](/settings?s=general&find=Terminal%20suggestions) : Suggestions grisées après le curseur dans les terminaux.
+- [**Masquer les exécutions planifiées dans Actives**](/settings?s=general&find=Hide%20scheduled%20runs%20in%20Active) : Masquer les exécutions planifiées uniquement dans Actives ; conserver leur groupe de projet ou de date.
 - [**Détails techniques**](/settings?s=general&find=Technical%20details) : Les apps web en mots simples, ou avec aussi les fichiers, les commandes et les journaux.
 - [**Reprendre après les limites d’utilisation**](/settings?s=general&find=Resume%20after%20usage%20limits) : Reprend une session une minute après la réinitialisation de la limite d’un forfait.
 - [**Règles de titre**](/settings?s=general&find=Title%20rules) : Règles en toutes lettres pour nommer les nouvelles sessions : une date devant, un numéro de ticket, une langue.
@@ -30,7 +31,7 @@ Inutile de savoir où se trouve une option : tapez ce que vous voulez dans le c
 - [**Démarrer au démarrage de cet ordinateur**](/settings?s=general&find=Start%20when%20this%20computer%20starts) : Lance l’app au démarrage de l’ordinateur.
 - [**Garder l’ordinateur éveillé**](/settings?s=general&find=Keep%20the%20computer%20awake) : Dans les apps de bureau, l’ordinateur ne se met pas en veille tout seul pendant que les agents travaillent et avant les tâches planifiées.
 - [**Raccourci de la demande rapide**](/settings?s=general&find=Quick%20ask%20shortcut) : Dans les apps de bureau, un raccourci qui ouvre une petite fenêtre pour interroger un agent depuis n’importe quelle app, avec le presse-papiers, une capture d’écran ou le fichier sélectionné.
-- [**Mettre à jour automatiquement**](/settings?s=general&find=Update%20automatically) : Installe les nouvelles versions tout seul : les apps de bureau dès leur sortie, après une minute de préavis ; une copie depuis git quand vous ne l’avez pas utilisée depuis un moment.
+- [**Mettre à jour automatiquement**](/settings?s=general&find=Update%20automatically) : Installe les nouvelles versions tout seul : les apps de bureau dès leur sortie, après une minute de préavis ; une copie depuis git quand vous ne l’avez pas utilisée depuis un moment ; Tauri utilise des compilations relues du fork.
 - [**Lean (vérificateur de preuves)**](/settings?s=general&find=Lean%20%28proof%20checker%29) : Permet aux agents de vérifier des preuves mathématiques : une preuve acceptée par Lean est correcte.
 - [**Ajouter Mathlib**](/settings?s=general&find=Add%20Mathlib) : Ajouter à Lean la bibliothèque dont la plupart des mathématiques ont besoin.
 - [**Faire la visite**](/settings?s=general&find=Take%20the%20tour) : Découvrir ce que fait chaque partie de l’app.

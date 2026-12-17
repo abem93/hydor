@@ -2,7 +2,9 @@
 // folder of its own (CLAUDE_CONFIG_DIR, CODEX_HOME, another HOME) gives its agents that folder; one with yours, nothing.
 //   OUTDIR=dist/dev node scripts/build-server.mjs server/env-test.ts && DATA_DIR=/tmp/hydor-test-env node dist/dev/env-test.js
 import assert from 'node:assert/strict';
-import { ownFolders } from './env.ts';
+import childProcess from 'node:child_process';
+import { syncBuiltinESMExports } from 'node:module';
+import { agentBaseEnv, ownFolders } from './env.ts';
 
 const agentsGet = (login: Record<string, string>, own: Parameters<typeof ownFolders>[1]) => {
   const env = { ...login };
@@ -32,3 +34,23 @@ assert.deepEqual(agentsGet(login, { home: '/home/u', loginHome: '/home/u', claud
 assert.deepEqual(agentsGet({ ...login, CODEX_HOME: '/home/u/.codex-old' }, { home: '/home/u', loginHome: '/home/u', codexHome: '/srv/codex' }), { ...login, CODEX_HOME: '/srv/codex' });
 
 console.log('agents’ folders: ok');
+
+// Isolated hosts must not run the person's login shell to obtain environment variables.
+const originalSpawn = childProcess.spawnSync;
+const previousIsolation = process.env.HYDOR_ISOLATED;
+const previousSentinel = process.env.HYDOR_ISOLATED_SENTINEL;
+try {
+  process.env.HYDOR_ISOLATED = '1';
+  process.env.HYDOR_ISOLATED_SENTINEL = 'supplied-test-environment';
+  childProcess.spawnSync = (() => { throw new Error('Isolated host attempted to read a login shell'); }) as typeof childProcess.spawnSync;
+  syncBuiltinESMExports();
+  const isolated = agentBaseEnv();
+  assert.equal(isolated.HYDOR_ISOLATED_SENTINEL, 'supplied-test-environment');
+  assert.equal(isolated.HOME, process.env.HOME);
+} finally {
+  childProcess.spawnSync = originalSpawn;
+  syncBuiltinESMExports();
+  if (previousIsolation === undefined) delete process.env.HYDOR_ISOLATED; else process.env.HYDOR_ISOLATED = previousIsolation;
+  if (previousSentinel === undefined) delete process.env.HYDOR_ISOLATED_SENTINEL; else process.env.HYDOR_ISOLATED_SENTINEL = previousSentinel;
+}
+console.log('isolated host does not read a login shell: ok');

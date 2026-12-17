@@ -151,9 +151,9 @@ Voir [Retrouver les sessions d’un agent](/guide/agents#find-an-agents-sessions
 
 Sous **Nouvelle session** se trouve chaque session, en groupes :
 
-- **Actives** : toutes les sessions avec une activité au cours des cinq dernières minutes, ici ou dans VS Code ou un terminal, y compris celles qui sont terminées. Voir [Ce qui reste dans Actives](#what-stays-in-active).
 - **Épinglées** : les sessions que vous avez épinglées, dans l’ordre où vous les faites glisser.
   - Faites glisser une session des groupes du dessous sur ce groupe pour l’épingler. Les lignes de **Épinglées** peuvent aussi être glissées sur un dossier de leur projet ou sur le titre d’un autre projet, et restent épinglées.
+- **Actives** : toutes les sessions avec une activité au cours des cinq dernières minutes, ici ou dans VS Code ou un terminal, y compris celles qui sont terminées. Voir [Ce qui reste dans Actives](#what-stays-in-active).
   - Cliquez sur le titre pour replier le groupe ; tant qu’il est replié, faire glisser une session affiche sous le titre une zone **Déposer ici pour épingler** où la déposer.
 - **Dossiers** : les dossiers que vous avez créés vous-même pour des sessions qui ne sont dans aucun projet, si vous en avez créé (voir [Ranger les sessions dans des dossiers](#sort-sessions-into-folders)). Ce groupe se trouve au-dessus de **Projets**.
 - **Projets** : un groupe pour chacun de vos projets qui a des sessions, et pour chacun de vos dossiers dans lequel travaillent au moins deux sessions, sous son nom.

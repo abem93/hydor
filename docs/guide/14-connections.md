@@ -108,6 +108,8 @@ The key goes into the vault, encrypted. From then on you only see its last chara
 3. Sign in and allow access. While you do, the dialog says "Waiting for you to finish signing in…".
 4. When you are done, a notice says the account is connected. On a phone you come back to Apps → Connected apps.
 
+In Hydor Tauri, the sign-in opens in your default browser and the app keeps waiting for the result. When the browser says to return, switch back to Hydor; no Hydor password is needed in that browser tab. This also applies when signing in to an HTTP MCP server.
+
 The tokens stay encrypted on this computer and renew by themselves; agents never see them. A sign-in has to be finished within 15 minutes; after that, start again. If you refuse access, you're told "You did not allow access".
 
 Some services only let you sign in through a sign-in client (an OAuth app) of your own: Asana, Box, HubSpot, Slack and Google's apps, for example. Their dialog opens **Your own client ID (this service needs one)**, with what to do. Other browser sign-ins offer the same as **Use your own client ID (optional)**, which also opens by itself when a service turns out not to let apps register on their own.
@@ -370,6 +372,10 @@ A saved password whose **Agents may use it** is on in the browser's **Passwords*
 
 ### Where the vault's key is kept
 
+Closing the Tauri window keeps its backend running. The separate protected, windowless native host passed isolated tests for normal web sign-in, saved-account decryption, paused tasks and crash recovery. Its vault requests stay on a private channel; generic production vault helpers are disabled. Failed starts or missing keys keep it locked without making a replacement file key. Complete original-key transfer and the live handoff remain unverified: keep the original app and seals until the idle handoff is verified.
+
+New recovery files keep the current key first and include all retained older keys. For the Tauri handoff, choose the complete file in **Vault → Import recovery key for Tauri…**. Import checks every key against the original vault and leaves the original seal unchanged. A previously saved file containing only the current key is refused when older keys are required. Save a fresh complete file yourself from the original app after its updated backend is running; never share the file or its contents with an agent. This does not authorize a handoff while reviews are running.
+
 Everything in the vault (keys, connected accounts' sign-ins, saved passwords, signatures) is encrypted with the vault's key. In the desktop app, that key is kept in the system's key store: the macOS Keychain, Windows' own protection for your account, or a GNOME or KDE keyring on Linux.
 
 The app hands it to its server on this computer over a private channel, never in a file, so a copy of the data folder (a backup, a stolen disk) opens nothing without your account on this computer.
@@ -610,3 +616,6 @@ Agents can do these for you, with your OK on a card. They never type a key's val
 - "Ask me for the keys my shop needs, all on one card, and tell me how to get each."
 - "My vault says it is locked. What can I do?" (it reads you the line and the ways out; pressing them is yours to do, in **Settings → Browser → Passwords**)
 - "Use my saved sign-in for the library site to renew my books." (only once you turn on **Agents may use it** for it in the **Passwords** panel)
+- "Help me finish a connection sign-in in Tauri; I will approve access in my browser."
+
+- "Can the backend keep my connected accounts unlocked without a Tauri window?" (check the native helper and complete key preparation; never read or export recovery keys)

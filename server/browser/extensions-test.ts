@@ -338,7 +338,7 @@ test('a folder: loaded in place with its key’s id, else the id of its path; re
 });
 
 // A fake Chrome with two profiles: Default (one on, one off, a built-in and an unpacked app) and Profile 1 (one).
-const chrome = path.join(home, '.config/google-chrome');
+const chrome = process.platform === 'darwin' ? path.join(home, 'Library/Application Support/Google/Chrome') : process.platform === 'win32' ? path.join(home, 'AppData/Local/Google/Chrome/User Data') : path.join(home, '.config/google-chrome');
 const eOn = 'a'.repeat(32);
 const eOff = 'b'.repeat(32);
 const eNew = 'c'.repeat(32);
@@ -538,7 +538,7 @@ test('pinning: an entry stored before it existed reads as pinned', async () => {
 });
 
 test('pinning: an import keeps the pins Chrome had (Preferences, Secure Preferences); a profile without a list brings them in pinned', async () => {
-  const chromium = path.join(home, '.config/chromium');
+  const chromium = process.platform === 'darwin' ? path.join(home, 'Library/Application Support/Chromium') : process.platform === 'win32' ? path.join(home, 'AppData/Local/Chromium/User Data') : path.join(home, '.config/chromium');
   const pA = 'f'.repeat(32);
   const pB = 'g'.repeat(32);
   const pC = 'h'.repeat(32);

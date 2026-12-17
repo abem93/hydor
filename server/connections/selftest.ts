@@ -319,6 +319,16 @@ try {
   const done = await finishOAuth(db, q);
   check('the code is exchanged (verifier checked by the server)', done.ok && done.flow === started.flow, done);
   check('the state works once only', !(await finishOAuth(db, q)).ok);
+  const external = await startOAuth(db, entry, { origin, returnToApp: true });
+  const externalBack = new URL((await fetch(external.url!, { redirect: 'manual' })).headers.get('location')!);
+  const externalReply = await app.inject({ method: 'GET', url: externalBack.pathname + externalBack.search });
+  check('external browser callback stays public and does not redirect to app login', externalReply.statusCode === 200 && !externalReply.headers.location && !externalReply.headers['set-cookie'] && externalReply.body.includes('Return to Hydor'));
+  check('external browser result contains no flow/code/token and cannot run scripts', !externalReply.body.includes(external.flow!) && !externalReply.body.includes(externalBack.searchParams.get('code')!) && !externalReply.body.includes('at_') && String(externalReply.headers['content-security-policy']).includes("default-src 'none'"));
+  const externalResult = (await app.inject({ method: 'GET', url: '/api/connections/flows/' + external.flow })).json();
+  check('the original authenticated app can poll the finished external sign-in', externalResult.result?.ok === true);
+  const replay = await app.inject({ method: 'GET', url: externalBack.pathname + externalBack.search });
+  check('external completion cannot replay the one-use state', replay.statusCode === 400);
+
   let refusedWhy = '';
   await startOAuth(db, { ...entry, id: 'evilapp', server: { transport: 'http', url: `${asBase}/evil` } }, { origin }).catch((e) => (refusedWhy = (e as Error).message));
   check('a server naming another service’s resource is refused', /another service/.test(refusedWhy), refusedWhy);

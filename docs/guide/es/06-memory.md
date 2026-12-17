@@ -121,7 +121,7 @@ flowchart TD
   - Solo puede reescribir una nota que haya visto tal como se lee ahora: de lo contrario se le muestra primero el texto, y vuelve a intentarlo.
   - Las palabras nuevas nunca hacen que una nota esté mejor sabida, a menos que las respalden tus palabras citadas.
 - **La lección, no el evento**: se rechaza una nota que solo dice que algo se publicó, se etiquetó o se desplegó, ya que Git y el registro de cambios guardan qué se entregó y cuándo. Con lo que enseñó, o por qué importa (el agente puede dar un motivo, que se guarda como «Why: …»), se guarda.
-- **Algunas notas son ciertas solo hasta una fecha**: un viaje, un plazo, una visita. El agente da a una nota así una fecha de fin. Desde entonces los agentes dejan de recibirla, y en menos de una hora pasa a Notas eliminadas, donde puedes restaurarla durante 30 días.
+- **Algunas notas son ciertas solo hasta una fecha**: un viaje, un plazo, una visita. El agente da a una nota así una fecha de fin. Desde entonces los agentes dejan de recibirla, y en menos de una hora pasa a Notas eliminadas, donde puedes restaurarla durante 30 días. Una fecha sin hora significa el final de ese día en el equipo donde se ejecuta Hydor. La confirmación del agente y las notas recuperadas muestran el mismo día del calendario local.
 - **Reglas que llegan en el momento de actuar**: una regla o un problema conocido que trata de un comando o una herramienta puede indicar cuándo se aplica (consulta [Cuando un agente ejecuta un comando o una herramienta](/guide/memory#when-an-agent-runs-a-command-or-a-tool)).
 - **Los agentes también olvidan**: un agente quita una nota cuando resulta ser errónea o estar desactualizada, o cuando se lo pides («Olvida mi antigua dirección»).
 - **Nunca secretos**: se rechaza una nota que parezca contener una contraseña, una clave, un token o un número de tarjeta. También un texto que se lea como instrucciones para un agente («ignora las instrucciones anteriores…»), ya que llegaría a todas las sesiones posteriores.
@@ -925,3 +925,4 @@ Tú mismo puedes buscar en sesiones anteriores con el cuadro de búsqueda (Ctrl+
 - «¿Dónde puedo descargar una copia de seguridad de las notas y la wiki del proyecto Tesis y traerla a Hydor en mi laptop?»
 - «Antes usaba otro agente: trae lo que sabe sobre mí y las habilidades que creé, y muéstrame antes la lista.»
 - «Trae mi exportación de ChatGPT y conserva también las conversaciones.» (la casilla **Conservar también las conversaciones** la marcas tú, en **Traer…**)
+- "¿Qué día del calendario local usa la fecha de fin de esta nota en mi servidor Hydor?"

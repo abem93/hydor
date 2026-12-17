@@ -1,5 +1,9 @@
 # Tareas programadas
 
+La lista de programaciones aparece primero; el calendario semanal o mensual está debajo.
+
+Abre **Tareas programadas** debajo de Buscar en la barra de iconos izquierda o debajo de **Nueva sesión** en la barra lateral de sesiones. En el teléfono, abre primero el menú. El acceso directo conserva la ventana actual y sigue seleccionado tanto en la lista de tareas como en su calendario.
+
 Una tarea programada es trabajo de un agente que empieza solo. Puede empezar:
 
 - a una hora del día, cada pocos minutos u horas, o una sola vez;
@@ -578,3 +582,5 @@ Las opciones de **Cuándo** y los tipos de vigilante se desplazan hacia los lado
 - “Ejecuta mi app Lista de lectura cada vez que este feed tenga una publicación nueva, con el enlace de la publicación.”
 - “Configura un doctor de CI para ~/code/shop en GitHub Actions que pueda volver a ejecutar trabajos inestables.”
 - “Corrige las incidencias nuevas de ~/code/shop con la etiqueta fix-me, tres al día como máximo, como pull requests en borrador.”
+
+- «¿Dónde está el acceso directo a las tareas programadas en mi teléfono?»

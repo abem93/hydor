@@ -108,6 +108,8 @@ Der Key kommt verschlüsselt in den Tresor. Von da an siehst du nur noch seine l
 3. Melde dich an und erlaube den Zugriff. Währenddessen zeigt der Dialog „Waiting for you to finish signing in…“.
 4. Wenn du fertig bist, meldet ein Hinweis, dass das Konto verbunden ist. Auf dem Smartphone kehrst du zu Apps → Verbundene Apps zurück.
 
+In Hydor Tauri öffnet sich die Anmeldung in deinem Standardbrowser, während die App auf das Ergebnis wartet. Wenn der Browser dich zurückschickt, wechsle zu Hydor; in diesem Browser-Tab brauchst du kein Hydor-Passwort. Das gilt auch für die Anmeldung bei einem HTTP-MCP-Server.
+
 Die Tokens bleiben verschlüsselt auf diesem Computer und erneuern sich von selbst; Agenten sehen sie nie. Eine Anmeldung muss innerhalb von 15 Minuten abgeschlossen werden; danach beginne von vorn. Wenn du den Zugriff verweigerst, erscheint „You did not allow access“.
 
 Manche Dienste lassen die Anmeldung nur über einen eigenen Anmelde-Client (eine OAuth-App) zu: Asana, Box, HubSpot, Slack und die Apps von Google zum Beispiel. Ihr Dialog öffnet **Deine eigene Client-ID (dieser Dienst benötigt eine)** mit dem, was zu tun ist. Andere Browser-Anmeldungen bieten dasselbe als **Eigene Client-ID verwenden (optional)** an, was sich auch von selbst öffnet, wenn sich zeigt, dass ein Dienst Apps nicht selbstständig registrieren lässt.
@@ -370,6 +372,10 @@ Ein gespeichertes Passwort, bei dem **Agenten dürfen es verwenden** im Bereich 
 
 ### Wo der Key des Tresors aufbewahrt wird
 
+Wenn du das Tauri-Fenster schließt, läuft das Backend weiter. Der eigene geschützte Host ohne Fenster hat isolierte Tests für normale Web-Anmeldung, Entschlüsselung gespeicherter Konten, pausierte Aufgaben und Wiederherstellung nach Abstürzen bestanden. Tresoranfragen bleiben im privaten Kanal; allgemeine Produktionshelfer sind deaktiviert. Fehlgeschlagene Starts oder fehlende Schlüssel lassen ihn gesperrt, ohne einen Ersatzschlüssel in einer Datei anzulegen. Die Übertragung aller ursprünglichen Schlüssel und die echte Übergabe sind noch ungeprüft: Behalte die ursprüngliche App und die versiegelten Dateien, bis die Übergabe ohne laufende Aufgaben geprüft ist.
+
+Neue Wiederherstellungsdateien enthalten zuerst den aktuellen Schlüssel und danach alle aufbewahrten älteren Schlüssel. Wähle für die Tauri-Übergabe die vollständige Datei unter **Vault → Import recovery key for Tauri…**. Der Import prüft jeden Schlüssel am ursprünglichen Tresor und lässt dessen versiegelte Datei unverändert. Eine ältere Datei mit nur dem aktuellen Schlüssel wird abgelehnt, wenn ältere Schlüssel nötig sind. Speichere selbst eine neue vollständige Datei aus der ursprünglichen App, sobald deren aktualisiertes Backend läuft; teile sie oder ihren Inhalt nie mit einem Agenten. Das erlaubt keine Übergabe bei laufenden Reviews.
+
 Alles im Tresor (Keys, Anmeldedaten verbundener Konten, gespeicherte Passwörter, Signaturen) wird mit dem Key des Tresors verschlüsselt. In der Desktop-App wird dieser Key im Key-Speicher des Systems aufbewahrt: dem Schlüsselbund von macOS, dem eigenen Schutz von Windows für dein Konto oder einem GNOME- oder KDE-Schlüsselbund unter Linux.
 
 Die App übergibt ihn über einen privaten Kanal an ihren Server auf diesem Computer, nie in einer Datei. Eine Kopie des Datenordners (ein Backup, eine gestohlene Festplatte) öffnet daher nichts ohne dein Konto auf diesem Computer.
@@ -610,3 +616,6 @@ Agenten können das für dich erledigen, mit deinem OK auf einer Karte. Sie tipp
 - „Frag mich nach den Keys, die mein Shop braucht, alle auf einer Karte, und sag mir, wie ich jeden bekomme.“
 - „Mein Tresor sagt, er ist gesperrt. Was kann ich tun?“ (es liest dir die Zeile und die Auswege vor; sie zu drücken ist deine Sache, unter **Einstellungen → Browser → Passwörter**)
 - „Nutze meine gespeicherte Anmeldung für die Bibliotheksseite, um meine Bücher zu verlängern.“ (erst, wenn du dafür im Bereich **Passwörter** **Agenten dürfen es verwenden** einschaltest)
+- "Hilf mir, die Anmeldung einer Verbindung in Tauri abzuschließen; ich erlaube den Zugriff in meinem Browser."
+
+- "Kann das Backend meine verbundenen Konten ohne Tauri-Fenster entsperrt halten?" (nativen Helfer und vollständige Schlüsselvorbereitung prüfen; Wiederherstellungsschlüssel niemals lesen oder exportieren)

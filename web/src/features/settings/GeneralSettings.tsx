@@ -33,6 +33,7 @@ import { QuickAskSetting } from './QuickAskSetting';
 
 export function GeneralSettings() {
   const termSuggest = useUI((s) => s.termSuggest);
+  const hideScheduled = useUI((s) => s.hideScheduledRunsInActive);
   const technical = useUI((s) => s.technicalDetails);
   const [follow, setFollow] = useState<FollowUp>(followUpPref);
   return (
@@ -64,6 +65,11 @@ export function GeneralSettings() {
               ]}
             />
           }
+        />
+        <Row
+          label="Hide scheduled runs in Active"
+          hint="Scheduled runs stay in their project or date group. Each browser remembers this choice."
+          control={<Switch on={hideScheduled} label="Hide scheduled runs in Active" onChange={(on) => useUI.getState().set({ hideScheduledRunsInActive: on })} />}
         />
         <AutoResumeSetting />
         <TitleRulesSetting />
@@ -253,7 +259,11 @@ function VersionRow() {
   let detail: string | undefined;
   let progress: ReactNode;
   const d = downloadOf(update);
-  if (!update) {
+  if (update?.channel === 'fork-review') {
+    hint = 'Updates come from reviewed fork builds';
+    detail = 'Upstream changes are reviewed and tested in the fork before a Tauri build is installed.';
+    control = notes;
+  } else if (!update) {
     hint = 'Updates are checked daily for copies installed from git';
     control = (
       <>
@@ -410,8 +420,9 @@ function TipsSetting() {
 function AutoUpdateSetting() {
   const update = useApp((s) => s.boot?.update);
   if (!update) return null;
-  const hint = update.canRestart ? (update.kind === 'app' ? 'Downloads new versions as soon as they are out' : 'After 5 hours without a message from you, at most once a day') : update.kind === 'app' ? 'Not possible where it is now' : 'This server cannot restart itself';
-  const info = update.canRestart
+  const forkReview = update.channel === 'fork-review';
+  const hint = forkReview ? 'Managed by the fork release process' : update.canRestart ? (update.kind === 'app' ? 'Downloads new versions as soon as they are out' : 'After 5 hours without a message from you, at most once a day') : update.kind === 'app' ? 'Not possible where it is now' : 'This server cannot restart itself';
+  const info = forkReview ? 'Upstream changes are reviewed and tested in the fork before a Tauri build is installed.' : update.canRestart
     ? update.kind === 'app'
       ? update.format === 'deb'
         ? 'Downloads a new version as soon as it is out; Restart to Update installs it, once you give your password. Running agents carry on.'

@@ -67,7 +67,7 @@ export const config = {
     .filter(Boolean),
   /** Stop an idle live session after this long without activity (0 = never). */
   idleStopMs: Number(process.env.IDLE_STOP_HOURS ?? 3) * 3600_000,
-  webDist: path.join(APP_ROOT, 'dist/web'),
+  webDist: process.env.HYDOR_WEB_DIST ? path.resolve(process.env.HYDOR_WEB_DIST) : path.join(APP_ROOT, 'dist/web'),
   /** From package.json, the one place it is kept. */
   version: packageVersion(),
 };

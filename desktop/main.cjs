@@ -372,6 +372,8 @@ function serverEnv(extra) {
   return {
     ...env,
     ...extra,
+    ...(!PACKAGED && process.env.HYDOR_FORK_DATA_DIR ? { DATA_DIR: process.env.HYDOR_FORK_DATA_DIR } : {}),
+    ...(!PACKAGED && process.env.HYDOR_FORK_WEB_DIST ? { HYDOR_WEB_DIST: process.env.HYDOR_FORK_WEB_DIST } : {}),
     PATH: [nodeDir(), binDir(), current].filter(Boolean).join(path.delimiter),
     NODE_ENV: 'production',
     HYDOR_ROOT: serverDir(),

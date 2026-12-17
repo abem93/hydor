@@ -151,9 +151,9 @@ See [Find an agent's sessions](/guide/agents#find-an-agents-sessions) and [Proje
 
 Under **New session** is every session, in groups:
 
-- **Active**: all sessions with activity in the last five minutes, here or in VS Code or a terminal, including ones that have finished. See [What stays in Active](#what-stays-in-active).
 - **Pinned**: the sessions you pinned, in the order you drag them into.
   - Drag a session from the groups below onto it to pin it. Rows in **Pinned** can be dragged onto a folder of their project or another project's heading too, and stay pinned.
+- **Active**: all sessions with activity in the last five minutes, here or in VS Code or a terminal, including ones that have finished. See [What stays in Active](#what-stays-in-active).
   - Click the heading to fold it; while it is folded, dragging a session shows a **Drop here to pin** box under the heading to drop it on.
 - **Folders**: the folders you made yourself for sessions that are in no project, if you made any (see [Sort sessions into folders](#sort-sessions-into-folders)). It is above **Projects**.
 - **Projects**: a group for each of your projects that has sessions, and for each folder of yours that two or more sessions work in, under its name.

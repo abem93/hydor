@@ -22,6 +22,10 @@ const open = () => live.state.openCommands;
 
 // A turn starts a command; the turn is interrupted; the command runs on until its item completes, after the turn.
 line('turn/started', { threadId: 'thread-1', turn: { id: 't1' } });
+line('thread/status/changed', { threadId: 'thread-1', status: { type: 'idle' } });
+assert.equal(live.state.status, 'working', 'an idle snapshot cannot close a turn');
+line('turn/completed', { threadId: 'thread-1', turn: { id: 'previous', status: 'completed' } });
+assert.equal(live.state.status, 'working', 'a late completion cannot close a newer turn');
 line('item/started', { threadId: 'thread-1', turnId: 't1', item: command('c1', 'inProgress') });
 assert.equal(open(), 1);
 line('item/started', { threadId: 'thread-1', turnId: 't1', item: command('c2', 'inProgress') });
@@ -46,9 +50,19 @@ assert.equal(open(), undefined);
 line('item/started', { threadId: 'thread-1', item: command('r2', 'inProgress') }, true);
 assert.equal(open(), 1);
 
+// An immediate turn can finish before the response to turn/start reaches the adapter.
+const id = live.rpc.nextId();
+const sent = live.sendMessage('Continue', []);
+line('turn/started', { threadId: 'thread-1', turn: { id: 'fast' } });
+line('turn/completed', { threadId: 'thread-1', turn: { id: 'fast', status: 'completed' } });
+runner.emit('line', JSON.stringify({ jsonrpc: '2.0', id, result: { turn: { id: 'fast' } } }), false);
+await sent;
+assert.equal(live.turnId, undefined, 'a delayed start response cannot reopen a completed turn');
+assert.equal(live.state.status, 'idle');
+
 // Codex's process exits: its commands with it.
 runner.emit('exit', { code: 0 });
 assert.equal(open(), undefined);
-console.log('codex commands: 6 checks passed');
+console.log('codex commands: checks passed');
 // The adapter's sweep of a finished turn's items waits 20 s: nothing left to see here.
 process.exit(0);

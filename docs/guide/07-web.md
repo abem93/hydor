@@ -6,6 +6,10 @@ It also covers the Browser page, a browser of your own in the desktop app (tabs,
 
 ![An agent that searched the web, read pages and compared what it found in a table](images/web.webp)
 
+In the macOS Tauri candidate, downloading a file from the app itself opens **Save download**. Choose a new file name and location; cancelling saves nothing, and existing files are never deleted to make room. Authenticated files and blob exports are supported. Browser tabs keep their existing backend download workflow. Isolated tests save only generated files in temporary storage and never open a system dialog; the real Save dialog still needs physical acceptance before installation.
+
+The macOS Tauri candidate waits for its native Stop shortcuts and visible activity overlay before a computer action can start. If readiness or hiding the overlay for a screenshot cannot be confirmed, the action stops. A long-running action keeps its session marked active. Automated checks use simulated controls; real permission, display and keyboard checks are still required before installation.
+
 ## How agents search the web
 
 Every agent you run here (Claude Code, Codex, Custom and agents that speak ACP) gets three tools from the app: a web search, a way to read a page, and a way to find pictures and videos of things. They work the same whatever the model, so a small model on your own computer searches as well as a large one.
@@ -1995,6 +1999,12 @@ While an agent uses the computer, the glow and its note show, the app's icon say
 
 Stopping ends what the agent is doing and takes back every session's allowance: an agent that wants the computer again asks again on the card ("You stopped the agent using your Mac. Let it go on?"). Turning **Computer use** off does the same.
 
+In the Tauri candidate, **Computer → Stop** uses a private channel to the app’s own backend and waits for confirmation that session allowances were revoked. A backend shutdown revokes them too. OS computer control remains gated while the native overlay, permission checks and physical stop-key acceptance are being completed. Stop also withdraws pending approval cards and cancels checks or actions already waiting to run; a late answer cannot restore access. Your session terminals keep running. Tauri also requires native confirmation before lending Escape or hiding its overlay; if confirmation fails, the computer action is refused.
+
+The Tauri candidate now reads macOS Accessibility and Screen Recording permission status through its private backend channel. Checking status never asks for permission. The existing permission buttons can request only those two permissions; headless servers have no such access. A screen check that cannot establish permission reports unknown, not a grant. System prompts and actual computer control still need physical acceptance; isolated tests simulate permissions and never open prompts.
+
+Stop also waits for a button held between tool calls to be released. Another session cannot take over the input until cleanup finishes. If cleanup fails, Stop reports failure and the native stop keys stay armed so you can retry. Cleanup from an older action cannot release a newer session’s input. Ending a turn, removing a session or disabling computer use also schedules cleanup.
+
 ## Ask an agent
 
 - “Keep Naget Search first and use DuckDuckGo only if it fails.”
@@ -2090,3 +2100,8 @@ Stopping ends what the agent is doing and takes back every session's allowance: 
 - "Fill in the library card form at riverside.example.org for me; I'll watch." (its pointer shows in the live view where it clicks and types)
 - "Open Notes on my Mac and start a note with today's shopping list."
 - "Open Notepad and write down today's shopping list." (on Windows; the glow around the screen shows while it works, its ring shows where it points, and Esc stops it)
+- "Explain how to stop computer use in Tauri and why a stopped session needs my approval again."
+
+- "Check Tauri’s computer permissions without requesting them, and explain which physical checks are still required."
+
+- "Explain where Tauri saves an app export and how that differs from a session browser download."

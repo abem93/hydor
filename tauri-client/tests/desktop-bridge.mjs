@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const source=fs.readFileSync(new URL('../src-tauri/src/desktop-bridge.js',import.meta.url),'utf8').replace('__OWNED_ORIGIN__','http://127.0.0.1:41415').replace('__OWNED_PAGES__',fs.readFileSync(new URL('../native/owned-pages.json',import.meta.url),'utf8'));
+function context(address,subframe=false){
+ const calls=[];const window={addEventListener:()=>{},__TAURI_INTERNALS__:{invoke:(name,args)=>{calls.push({name,args});return Promise.resolve(name==='choose_folder'?'/tmp/generated-fixture':name==='stop_computer'?0:true);}}};window.top=subframe?{}:window;
+ const c=vm.createContext({window,location:new URL(address),Set,Promise,Error,Object,String});vm.runInContext(source,c);return {c,window,calls};
+}
+const own=context('http://127.0.0.1:41415/settings?s=wiki');assert(Object.isFrozen(own.window.hydorDesktop));
+assert.equal(await own.window.hydorDesktop.chooseFolder('/tmp/start'),'/tmp/generated-fixture');
+assert.equal(await own.window.hydorDesktop.reveal('/tmp/generated-fixture'),true);
+assert.equal(await own.window.hydorDesktop.signIn(),true);
+assert.equal(await own.window.hydorDesktop.stopComputer(),0);
+assert.equal(await own.window.hydorDesktop.openExternal('https://example.invalid/authorize'),true);
+assert.equal(await own.window.hydorDesktop.notices(),true);assert.equal(await own.window.hydorDesktop.testNotice('Generated','Body'),true);assert.equal(await own.window.hydorDesktop.noticeSettings(),true);
+assert.deepEqual(own.calls.map(x=>x.name),['choose_folder','reveal_file','refresh_sign_in','stop_computer','open_external','notices_state','test_notice','notice_settings']);
+assert.equal(own.calls[0].args.current,'/tmp/start');assert.equal(own.calls[1].args.target,'/tmp/generated-fixture');
+for(const url of ['http://127.0.0.1:41415/m/other/settings','http://127.0.0.1:41415/p/share','http://127.0.0.1:41415/api/files/raw','http://127.0.0.1:41416/settings','https://example.invalid/settings','tauri://localhost/settings']){
+ const denied=context(url);assert.equal(denied.window.hydorDesktop,undefined,url);assert.equal(denied.calls.length,0);
+}
+const browser=context('http://127.0.0.1:41415/browser');assert(browser.window.hydorDesktop);assert.equal(await browser.window.hydorDesktop.notices(),true);assert.equal(await browser.window.hydorDesktop.chooseFolder(''),'/tmp/generated-fixture','trusted Browser UI retains the native folder chooser');
+assert.equal(context('http://127.0.0.1:41415/settings',true).window.hydorDesktop,undefined,'child frames never get the bridge');
+own.c.location=new URL('http://127.0.0.1:41415/m/other/settings');
+await assert.rejects(own.window.hydorDesktop.reveal('/tmp/generated-fixture'),/another machine/);
+await assert.rejects(own.window.hydorDesktop.chooseFolder('/tmp/start'),/another machine/);
+await assert.rejects(own.window.hydorDesktop.signIn(),/another machine/);
+await assert.rejects(own.window.hydorDesktop.openExternal('https://example.invalid'),/another machine/);
+await assert.rejects(own.window.hydorDesktop.stopComputer(),/another machine/);
+await assert.rejects(own.window.hydorDesktop.notices(),/another machine/);await assert.rejects(own.window.hydorDesktop.testNotice('Generated','Body'),/another machine/);await assert.rejects(own.window.hydorDesktop.noticeSettings(),/another machine/);
+assert.equal(own.calls.length,8,'SPA navigation cannot keep using a formerly allowed native bridge');
+console.log('PASS native bridge script: compatible picker/reveal/sign-in/external dispatch, no credentials, foreign/frame/shared/API contexts denied.');

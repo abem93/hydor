@@ -31,6 +31,7 @@ export interface DeviceSettings {
   sidebar: boolean;
   /** The sidebar's groups for projects and folders (false: sessions by day only). */
   groupSessions: boolean;
+  hideScheduledRunsInActive: boolean;
   /** The language you speak, for dictation: a BCP 47 tag such as "de-DE"; '' follows the browser's. */
   voiceLanguage: string;
   /** Dictation by the browser's own recognition, or by the app's (when Settings → Voice has it on). */
@@ -84,6 +85,7 @@ const SETTING: { [K in keyof DeviceSettings]: (v: unknown) => DeviceSettings[K] 
   technicalDetails: yesNo,
   sidebar: yesNo,
   groupSessions: yesNo,
+  hideScheduledRunsInActive: yesNo,
   voiceLanguage: speechTag,
   dictation: oneOf('browser', 'server'),
   readingVoice: name(120),
@@ -94,7 +96,7 @@ const SETTING: { [K in keyof DeviceSettings]: (v: unknown) => DeviceSettings[K] 
 export const DEVICE_KEYS = [...Object.keys(SETTING).filter((k) => k !== 'darkTheme' && k !== 'lightTheme'), 'themeName'];
 
 /** The values each takes, in words: for the agent told it got one wrong, and for the guide. */
-export const DEVICE_VALUES = `theme (dark, light, system), themeName (a theme's name: it shows in dark or light mode, as the theme's base is), motion (full, calm, off), textSize (default, large, larger), zoom (the conversation's zoom in percent, 67 to 200; 100 is normal), language (${LANGS.map((l) => l.id).join(', ')}), sound, terminalSuggestions, wordSuggestions, technicalDetails, sidebar, groupSessions (true or false), enter (join, queue), voiceLanguage (the language spoken, for dictation: a tag such as "de-DE", or "" for the browser's), dictation (browser, server), readingVoice (a voice's name from GET /device, or "" for the browser's pick), readingSpeed (0.5 to 2), quickShortcut (the desktop app's Quick ask shortcut: an accelerator such as "CommandOrControl+Shift+Space" or "Alt+Space", or "off")`;
+export const DEVICE_VALUES = `theme (dark, light, system), themeName (a theme's name: it shows in dark or light mode, as the theme's base is), motion (full, calm, off), textSize (default, large, larger), zoom (the conversation's zoom in percent, 67 to 200; 100 is normal), language (${LANGS.map((l) => l.id).join(', ')}), sound, terminalSuggestions, wordSuggestions, technicalDetails, sidebar, groupSessions, hideScheduledRunsInActive (true or false), enter (join, queue), voiceLanguage (the language spoken, for dictation: a tag such as "de-DE", or "" for the browser's), dictation (browser, server), readingVoice (a voice's name from GET /device, or "" for the browser's pick), readingSpeed (0.5 to 2), quickShortcut (the desktop app's Quick ask shortcut: an accelerator such as "CommandOrControl+Shift+Space" or "Alt+Space", or "off")`;
 
 /** An agent's change, checked: the settings to send, and the names it got wrong. */
 export function deviceChange(body: Record<string, unknown>): { set: Record<string, unknown>; bad: string[] } {

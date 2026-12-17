@@ -241,6 +241,7 @@ function args(o: LaunchOpts, sandbox: boolean): string[] {
     const i = a.findIndex((x) => x.startsWith('--disable-features='));
     a[i] += ',DisableLoadExtensionCommandLineSwitch';
   }
+  if (process.env.HYDOR_ISOLATED === '1') a.push('--disable-gpu', '--disable-software-rasterizer');
   if (o.headless || o.shell) a.push('--headless');
   if (o.exactText) a.push('--font-render-hinting=none');
   if (!sandbox) a.push('--no-sandbox');

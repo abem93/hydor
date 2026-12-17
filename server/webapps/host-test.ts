@@ -742,7 +742,8 @@ try {
         "PATH",
         "PORT",
         "PWD",
-      ]);
+        ...(process.platform === "darwin" ? ["SHLVL", "__CF_USER_TEXT_ENCODING"] : []),
+      ].sort());
       assert.ok(process.env.HYDOR_CANARY_KEY, "the canary is set here");
     },
   );

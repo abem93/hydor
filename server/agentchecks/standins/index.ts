@@ -44,7 +44,11 @@ export function makeStandins(dir: string, scenarios: Scenarios | Scenario = {}, 
   fs.mkdirSync(path.join(dir, 'state'), { recursive: true });
   const named = Object.keys(scenarios).some((k) => CHECK_PROGRAMS.some((p) => p.id === k));
   const scenarioOf = (id: CheckProgram): Scenario | 'missing' => (named ? ((scenarios as Scenarios)[id] ?? {}) : (scenarios as Scenario));
-  const env: Record<string, string> = { STANDIN_STATE: path.join(dir, 'state'), CLAUDE_CONFIG_DIR: path.join(dir, 'claude-config'), CODEX_HOME: path.join(dir, 'codex-home') };
+  const env: Record<string, string> = {
+    STANDIN_STATE: path.join(dir, 'state'), CLAUDE_CONFIG_DIR: path.join(dir, 'claude-config'), CODEX_HOME: path.join(dir, 'codex-home'),
+    // A partial fixture must not let account probes fall through to an installed real provider.
+    CLAUDE_BIN: path.join(dir, 'bin', 'claude-not-installed'), CODEX_BIN: path.join(dir, 'bin', 'codex-not-installed'),
+  };
   const commands: Standins['commands'] = {};
   for (const p of CHECK_PROGRAMS) {
     if (only && !only.includes(p.id)) continue;

@@ -29,6 +29,7 @@ const access = await import('./access.ts');
 const { computerTools, machine, overlay } = await import('./tools.ts');
 const { readMarks, stepFile } = await import('./steps.ts');
 const { computer } = await import('./index.ts');
+const { askAsDesktop } = await import('../desktop.ts');
 const { openDb } = await import('../db.ts');
 
 let passed = 0;
@@ -361,7 +362,7 @@ const db = openDb(path.join(process.env.DATA_DIR!, 'test.db'));
 const cards: { title: string; detail?: string }[] = [];
 let answer: 'accept' | 'deny' = 'accept';
 const adapter = {
-  ask: async (card: { title: string; detail?: string }) => {
+  ask: async (card: { title: string; detail?: string }, _options?: { signal?: AbortSignal }) => {
     cards.push(card);
     return { decision: answer };
   },
@@ -370,7 +371,7 @@ const events: unknown[] = [];
 const deps = {
   db,
   broadcast: (e: unknown) => events.push(e),
-  sessions: { adapterByRun: () => adapter, summary: (key: string) => ({ title: `Session ${key}` }) },
+  sessions: { adapterByRun: () => adapter, summary: (key: string) => ({ title: `Session ${key}` }), on: () => {} },
 } as never;
 const ctxOf = (key: string) => ({ runId: `run-${key}`, key, agent: 'claude' as const, cwd: '/tmp', deps });
 const drives: unknown[][] = [];
@@ -384,6 +385,7 @@ overlay.show = (steps) => void shows.push(steps);
 machine.screenshot = async () => ({ jpeg: Buffer.from('JPEG'), geo: GEO, app: 'Finder', pos: { x: 720, y: 450 }, displays: 1 });
 machine.openApp = async () => {};
 access.setComputerDeps(deps);
+await computer.start!(deps);
 let perms = { accessibility: true, screen: 'granted' as const };
 access.hooks.permissions = async () => perms;
 const tool = (key: string, name: string) => computerTools(ctxOf(key) as never).find((t) => t.name === name)!;
@@ -488,6 +490,200 @@ test('one session at a time; Stop ends it, and the session asks again before it 
   assert.deepEqual(drives.at(-1), [{ op: 'release' }]);
   access.setComputerSettings(db, { enabled: false });
   assert.equal((await call('a', 'computer_screenshot')).text, access.OFF, 'turned off: refused');
+});
+
+test('native Stop releases a button held by a completed tool call before acknowledging', async () => {
+  access.resetAccess(); access.setComputerSettings(db, { enabled: true }); answer = 'accept';
+  const original = machine.drive; let held = false;
+  machine.drive = async (ops) => {
+    for (const op of ops) { if (op.op === 'down') held = true; if (op.op === 'up' || op.op === 'release') held = false; }
+    return { done: ops.length, positions: [] };
+  };
+  try {
+    await call('held-between-calls', 'computer_screenshot');
+    const result = await call('held-between-calls', 'computer_act', { action: 'left_mouse_down', coordinate: [1, 1], screenshot: false });
+    assert.equal(result.isError, undefined); assert(held);
+    assert.deepEqual(await askAsDesktop('computer-stop'), { stopped: 1 });
+    assert.equal(held, false, 'Stop must release input even when no tool call is currently running');
+  } finally { machine.drive = original; access.resetAccess(); }
+});
+
+test('input cleanup blocks Stop acknowledgment and new ownership; stale cleanup cannot release the new owner', async () => {
+  access.resetAccess();
+  let release!: () => void, entered!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  const ready = new Promise<void>(resolve => { entered = resolve; });
+  let nextStarted = false, acknowledged = false, nextReleases = 0;
+  const old = await access.exclusive(() => access.beginInput('old-held', async () => { entered(); await gate; }));
+  access.finishInput(old, [{ op: 'down' }]);
+  const stopped = askAsDesktop('computer-stop').then(value => { acknowledged = true; return value; });
+  const next = access.exclusive(async () => {
+    const lease = await access.beginInput('new-held', async () => { nextReleases++; });
+    access.finishInput(lease, [{ op: 'down' }]); nextStarted = true; return lease;
+  });
+  try {
+    await ready;
+    assert.equal(acknowledged, false); assert.equal(nextStarted, false);
+    release(); assert.deepEqual(await stopped, { stopped: 1 });
+    const current = await next;
+    await access.exclusive(() => access.releaseInput(old));
+    assert.equal(nextReleases, 0, 'old cleanup cannot release new input');
+    await access.exclusive(() => access.releaseInput(current)); assert.equal(nextReleases, 1);
+  } finally { release(); await Promise.allSettled([stopped, next]); access.resetAccess(); }
+});
+
+test('failed held-input cleanup cannot acknowledge Stop or admit another owner until retry succeeds', async () => {
+  access.resetAccess(); access.setComputerSettings(db, { enabled: true }); answer = 'accept';
+  const original = machine.drive; let held = false, refuseRelease = true;
+  machine.drive = async (ops) => {
+    for (const op of ops) {
+      if (op.op === 'down') held = true;
+      if (op.op === 'release') { if (refuseRelease) throw Error('Fixture release refused'); held = false; }
+    }
+    return { done: ops.length, positions: [] };
+  };
+  try {
+    await call('release-failure', 'computer_screenshot');
+    assert.equal((await call('release-failure', 'computer_act', { action: 'left_mouse_down', coordinate: [1, 1], screenshot: false })).isError, undefined);
+    await assert.rejects(askAsDesktop('computer-stop'), /Fixture release refused/); assert(held);
+    await assert.rejects(access.exclusive(() => access.beginInput('another-owner', async () => {})), /Fixture release refused/);
+    assert(held); refuseRelease = false;
+    await askAsDesktop('computer-stop'); assert.equal(held, false);
+    const next = await access.exclusive(() => access.beginInput('another-owner', async () => {}));
+    access.finishInput(next, []);
+  } finally { machine.drive = original; access.resetAccess(); }
+});
+
+test('a native stop RPC confirms revocation and requires a new approval before resuming', async () => {
+  access.resetAccess();
+  access.setComputerSettings(db, { enabled: true });
+  answer = 'accept';
+  await call('native-stop-fixture', 'computer_screenshot');
+  assert.equal(access.allowedCount(), 1);
+  assert.equal(access.activeView()?.key, 'native-stop-fixture');
+  assert.deepEqual(await askAsDesktop('computer-stop'), { stopped: 1 });
+  assert.equal(access.allowedCount(), 0);
+  assert.equal(access.activeView(), null);
+  assert.equal(access.wasStopped('native-stop-fixture'), true);
+  const before = cards.length;
+  await call('native-stop-fixture', 'computer_screenshot');
+  assert.equal(cards.length, before + 1, 'stop does not retain a session approval');
+  assert.match(cards.at(-1)?.title ?? '', /You stopped/);
+  assert.deepEqual(await askAsDesktop('computer-stop'), { stopped: 1 });
+  assert.deepEqual(await askAsDesktop('computer-stop'), { stopped: 0 }, 'repeat stop is safe');
+  await call('native-stop-fixture', 'computer_screenshot');
+  assert.equal(access.allowedCount(), 1);
+  await computer.stop!(deps);
+  assert.equal(access.allowedCount(), 0, 'feature shutdown also revokes computer access');
+  assert.equal(access.activeView(), null);
+  access.setComputerSettings(db, { enabled: false });
+});
+
+test('Stop withdraws a pending card and a late acceptance cannot restore access', async () => {
+  access.resetAccess();
+  access.setComputerSettings(db, { enabled: true });
+  const original = adapter.ask;
+  let presented!: () => void;
+  const ready = new Promise<void>((resolve) => { presented = resolve; });
+  let accept!: (value: { decision: 'accept' }) => void;
+  let signal: AbortSignal | undefined;
+  adapter.ask = async (card, options) => {
+    cards.push(card);
+    signal = options?.signal;
+    presented();
+    // Deliberately ignores cancellation to exercise an acceptance already in flight.
+    return new Promise<{ decision: 'accept' }>((resolve) => { accept = resolve; });
+  };
+  try {
+    const pending = call('pending-stop-fixture', 'computer_screenshot');
+    await ready;
+    const stopped = await askAsDesktop('computer-stop');
+    accept({ decision: 'accept' });
+    const result = await pending;
+    assert.deepEqual(stopped, { stopped: 1 }, 'pending approvals are part of the stop confirmation');
+    assert.equal(signal?.aborted, true, 'the old card is withdrawn');
+    assert.equal(result.isError, true, 'the accepted old card cannot start an action');
+    assert.equal(access.allowedCount(), 0);
+    assert.equal(access.activeView(), null);
+  } finally {
+    adapter.ask = original;
+    access.stopAll();
+    access.resetAccess();
+    access.setComputerSettings(db, { enabled: false });
+  }
+});
+
+test('an action signal cannot use an approval revoked before its action begins', async () => {
+  access.resetAccess(); access.setComputerSettings(db, { enabled: true }); answer = 'accept';
+  assert.equal(await access.mayUse(ctxOf('stale-stop-fixture') as never, { see: true, act: false }), null);
+  access.stopAll();
+  const run = access.actionSignal('stale-stop-fixture');
+  try { assert.equal(run.signal.aborted, true, 'a stale successful approval cannot create a live action'); }
+  finally { run.done(); access.resetAccess(); access.setComputerSettings(db, { enabled: false }); }
+});
+
+test('an old completed action cannot untrack a newly approved action from Stop', async () => {
+  access.resetAccess(); access.setComputerSettings(db, { enabled: true }); answer = 'accept';
+  await call('action-generation', 'computer_screenshot');
+  const old = access.actionSignal('action-generation');
+  access.stopAll();
+  await call('action-generation', 'computer_screenshot');
+  const current = access.actionSignal('action-generation');
+  try {
+    assert.equal(current.signal.aborted, false);
+    old.done();
+    access.stopAll();
+    assert.equal(current.signal.aborted, true, 'late old cleanup cannot remove the current action controller');
+  } finally { old.done(); current.done(); access.resetAccess(); }
+});
+
+test('a screenshot stopped while queued never reaches even an uncooperative driver', async () => {
+  access.resetAccess(); access.setComputerSettings(db, { enabled: true }); answer = 'accept';
+  const original = machine.screenshot;
+  let shots = 0;
+  machine.screenshot = async () => { shots++; return original(); };
+  let entered!: () => void, release!: () => void;
+  const ready = new Promise<void>((r) => { entered = r; });
+  const gate = new Promise<void>((r) => { release = r; });
+  const held = access.exclusive(async () => { entered(); await gate; });
+  await ready;
+  try {
+    const pending = call('queued-stop-fixture', 'computer_screenshot');
+    for (let i = 0; i < 50 && access.activeView()?.key !== 'queued-stop-fixture'; i++) await new Promise((r) => setTimeout(r, 0));
+    assert.equal(access.activeView()?.key, 'queued-stop-fixture');
+    access.stopAll(); release(); await held;
+    const result = await pending;
+    assert.equal(result.isError, true, 'queued action returns a stop result');
+    assert.equal(shots, 0, 'cancellation is checked before calling the driver');
+  } finally {
+    release(); await held; machine.screenshot = original;
+    access.resetAccess(); access.setComputerSettings(db, { enabled: false });
+  }
+});
+
+test('Stop or disabling computer use during preflight cannot create a new approval', async () => {
+  const original = access.hooks.problem;
+  try {
+    for (const disable of [false, true]) {
+      access.resetAccess(); access.setComputerSettings(db, { enabled: true }); answer = 'accept';
+      let entered!: () => void, release!: () => void;
+      const ready = new Promise<void>((resolve) => { entered = resolve; });
+      const gate = new Promise<void>((resolve) => { release = resolve; });
+      access.hooks.problem = async () => { entered(); await gate; return null; };
+      const before = cards.length;
+      const pending = call('preflight-stop-fixture', 'computer_screenshot');
+      await ready;
+      if (disable) access.setComputerSettings(db, { enabled: false }); else access.stopAll();
+      release();
+      const result = await pending;
+      assert.equal(result.isError, true, 'interrupted preflight must refuse the original call');
+      assert.equal(cards.length, before, 'no fresh card may appear from a call started before Stop');
+      assert.equal(access.allowedCount(), 0);
+      assert.equal(access.activeView(), null);
+    }
+  } finally {
+    access.hooks.problem = original; access.resetAccess(); access.setComputerSettings(db, { enabled: false });
+  }
 });
 
 test('Esc is let go while the agent presses it: its Escape goes alone, between the other steps', async () => {

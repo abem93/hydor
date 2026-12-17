@@ -62,6 +62,51 @@ const step = tl.item('toolu_1');
 assert.equal(step?.kind === 'tool' && step.tool.status, 'ok', 'the command ran and ended');
 tl.dispose();
 
+// A fast turn can end before the CLI's transcript appears in its actual project folder.
+{
+  const sid = crypto.randomUUID();
+  const expectedLate = path.join(config.claudeProjectsDir, '-expected-late', `${sid}.jsonl`);
+  const writtenLate = path.join(account, '-actual-late', `${sid}.jsonl`);
+  const late = new Timeline(`claude:${sid}`, 'claude', expectedLate);
+  try {
+    await late.load(true);
+    late.endTurn();
+    fs.mkdirSync(path.dirname(writtenLate), { recursive: true });
+    fs.writeFileSync(writtenLate, transcript(sid));
+    await wait(1100);
+    await late.readMore();
+    assert.equal(late.filePath, writtenLate);
+    assert.equal(late.parser.items.filter(x => x.kind === 'turn').length, 1, 'A completed turn remains closed when its transcript arrives late');
+    await late.readMore();
+    assert.equal(late.parser.items.filter(x => x.kind === 'turn').length, 1, 'Repeated reads do not duplicate the completed turn');
+    late.reopen();
+    fs.appendFileSync(writtenLate, [
+      { type: 'user', uuid: 'late-next-user', timestamp: '2026-11-02T19:01:00.000Z', message: { role: 'user', content: 'Next generated turn' } },
+      { type: 'assistant', uuid: 'late-next-answer', timestamp: '2026-11-02T19:01:01.000Z', message: { id: 'late-next-message', role: 'assistant', content: [{ type: 'text', text: 'Still running' }] } },
+    ].map(x => JSON.stringify(x) + '\n').join(''));
+    await late.readMore();
+    assert.equal(late.parser.items.filter(x => x.kind === 'turn').length, 1, 'New activity clears the old completion before reading another turn');
+    late.endTurn();
+    assert.equal(late.parser.items.filter(x => x.kind === 'turn').length, 2, 'The next turn closes only on its own completion');
+  } finally { late.dispose(); }
+}
+
+// A closed session can also be opened before its final transcript has arrived.
+{
+  const sid = crypto.randomUUID();
+  const expectedClosed = path.join(config.claudeProjectsDir, '-expected-closed', `${sid}.jsonl`);
+  const writtenClosed = path.join(account, '-actual-closed', `${sid}.jsonl`);
+  const closed = new Timeline(`claude:${sid}`, 'claude', expectedClosed);
+  try {
+    await closed.load(false);
+    fs.mkdirSync(path.dirname(writtenClosed), { recursive: true });
+    fs.writeFileSync(writtenClosed, transcript(sid));
+    await wait(1100);
+    await closed.readMore();
+    assert.equal(closed.parser.items.filter(x => x.kind === 'turn').length, 1, 'An already closed session finalizes its late transcript');
+  } finally { closed.dispose(); }
+}
+
 // A transcript not written yet under its own name is waited for: another session's file is not taken for it.
 const next = crypto.randomUUID();
 const waiting = path.join(config.claudeProjectsDir, '-home-u-proj', `${next}.jsonl`);

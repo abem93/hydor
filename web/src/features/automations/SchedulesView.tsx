@@ -825,6 +825,21 @@ export function SchedulesView() {
           ))}
       </div>
 
+
+
+      <section>
+        <div className="mb-2 flex items-baseline gap-2">
+          <h2 className="text-[14px] font-semibold">Everything that runs by itself</h2>
+          <span className="text-[12.5px] text-fg-3">{list.length}</span>
+        </div>
+        <div className="divide-y divide-line rounded-2xl border border-line bg-panel">
+          {list.map((it) => (
+            <ItemRow key={it.id} it={it} onChanged={load} onDelete={() => void actions.remove(it)} onMenu={(at) => setMenu({ at, id: it.id })} />
+          ))}
+          {!list.length && <div className="px-4 py-6 text-center text-[13px] text-fg-3">None here.</div>}
+        </div>
+      </section>
+
       <section className="overflow-hidden rounded-2xl border border-line bg-panel">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-3 py-2.5 sm:px-4">
           <div className="flex items-center gap-1">
@@ -893,19 +908,6 @@ export function SchedulesView() {
           <WeekGrid data={data} items={items} shown={shown} tally={tally} onPick={onPick} onMenu={(at, id) => setMenu({ at, id })} onSwipe={shownMode === 'day' ? shift : undefined} />
         )}
         {data.capped && <div className="border-t border-line px-4 py-1.5 text-[12px] text-fg-3">Some runs to come are left out here: there are too many to draw.</div>}
-      </section>
-
-      <section>
-        <div className="mb-2 flex items-baseline gap-2">
-          <h2 className="text-[14px] font-semibold">Everything that runs by itself</h2>
-          <span className="text-[12.5px] text-fg-3">{list.length}</span>
-        </div>
-        <div className="divide-y divide-line rounded-2xl border border-line bg-panel">
-          {list.map((it) => (
-            <ItemRow key={it.id} it={it} onChanged={load} onDelete={() => void actions.remove(it)} onMenu={(at) => setMenu({ at, id: it.id })} />
-          ))}
-          {!list.length && <div className="px-4 py-6 text-center text-[13px] text-fg-3">None here.</div>}
-        </div>
       </section>
 
       <Popover anchor={anchor} open={!!pick} onClose={() => setPick(null)} width={pick?.kind === 'crowd' ? 280 : 320} sheet>

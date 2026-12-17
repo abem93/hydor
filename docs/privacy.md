@@ -22,6 +22,9 @@ This page lists what Hydor itself does. What the agents do on a task (run comman
 connected) is theirs to decide, and no list could cover it. What the model companies do with your conversations
 is in their own terms.
 
+On macOS, Hydor reads Claude Desktop's local session metadata to show side sessions beneath their parent in the sidebar.
+The link is sent only to signed-in Hydor administrators viewing the session list or conversation.
+
 ### Where your data goes
 
 | Data | Where it goes |

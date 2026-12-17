@@ -41,7 +41,7 @@ async function test(name: string, fn: () => unknown) {
   }
 }
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-plugins-'));
+const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-plugins-')));
 const BUILTIN = path.join(root, 'builtin');
 const write = (file: string, text: string) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });

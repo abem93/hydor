@@ -181,7 +181,7 @@ function MenuBody({ s, anchor, close, show, confirm, onRename, onFork, onPullReq
                 {revealLabel()}
               </MenuItem>
             )}
-            <MenuItem icon={<SquareTerminal size={15} />} onClick={() => (close(), openTerminalAt(s.cwd!))}>
+            <MenuItem icon={<SquareTerminal size={15} />} onClick={() => (close(), openTerminalAt(s.worktree?.path || s.cwd!))}>
               Open a terminal here
             </MenuItem>
           </>

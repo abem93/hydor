@@ -21,10 +21,11 @@ const MARK = '# hydor completion';
 
 const BASH = `# Tab completion for hydor (bash): it asks the command itself. Set up with: hydor completion install
 _hydor() {
-  local IFS=$'\\n' prog=\${COMP_WORDS[0]} out line
+  local prog=\${COMP_WORDS[0]} out line
   local -a w
   w=("\${COMP_WORDS[@]:1:COMP_CWORD}")
   [[ \${w[\${#w[@]}-1]} == = ]] && w[\${#w[@]}-1]=''
+  local IFS=$'\\n'
   out=$("$prog" __complete -- "\${w[@]}" 2>/dev/null)
   COMPREPLY=()
   if [[ $out == :dirs ]]; then

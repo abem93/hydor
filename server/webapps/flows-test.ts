@@ -429,10 +429,10 @@ test("the refusals: linked twice, an agent app that belongs to another web app, 
   assert.equal((await call("DELETE", "/api/webapps/nope/flows")).status, 404);
   const linked = (await call("POST", `/api/webapps/${a.id}/flows`, {})).json.flows.app;
   const twice = await call("POST", `/api/webapps/${a.id}/flows`, {});
-  assert.equal(twice.status, 409);
+  assert.equal(twice.status, 409, twice.json?.error);
   assert.match(twice.json.error, /already has a flows half/);
   const taken = await call("POST", `/api/webapps/${b.id}/flows`, { app: linked.id });
-  assert.equal(taken.status, 409);
+  assert.equal(taken.status, 409, taken.json?.error);
   assert.match(taken.json.error, /already the flows half of the web app “refuse-a”/);
   const missing = await call("POST", `/api/webapps/${b.id}/flows`, { app: "no-such-app" });
   assert.equal(missing.status, 404);
@@ -444,7 +444,7 @@ test("the refusals: linked twice, an agent app that belongs to another web app, 
   fs.mkdirSync(path.join(b.folder, "flows"));
   fs.writeFileSync(path.join(b.folder, "flows", "mine.txt"), "x");
   const stray = await call("POST", `/api/webapps/${b.id}/flows`, {});
-  assert.equal(stray.status, 409);
+  assert.equal(stray.status, 409, stray.json?.error);
   assert.match(stray.json.error, /already has files in it/);
   fs.rmSync(path.join(b.folder, "flows", "mine.txt"));
   fs.rmdirSync(path.join(b.folder, "flows"));
@@ -464,7 +464,7 @@ test("the refusals: linked twice, an agent app that belongs to another web app, 
   linkFolder(db, holder, outer);
   const inside = await register("refuse-inside", path.join(outer, "web"));
   const holds = await call("POST", `/api/webapps/${inside.id}/flows`, { app: holder.id });
-  assert.equal(holds.status, 409);
+  assert.equal(holds.status, 409, holds.json?.error);
   assert.match(holds.json.error, /holds the web app/);
   assert.ok(fs.existsSync(path.join(outer, APP_FILE)), "its folder was not moved");
   // The web app is unchanged by every refusal.

@@ -10,6 +10,8 @@ La bandeja de entrada también puede mostrar al día unas pocas **Sugerencias** 
 
 ![La bandeja de entrada: lo que espera algo de ti, de todas las sesiones](images/inbox.webp)
 
+En la versión candidata de Tauri, las notificaciones usan el Centro de notificaciones de macOS mediante el backend propio de la app. Consultar el estado no solicita permiso. Usa **Configuración → App → Notificaciones → Enviar una prueba** para pedir permiso a macOS y confirmar la entrega. Un aviso nuevo de una sesión reemplaza al anterior; al pulsarlo se abre esa sesión, incluso tras reiniciar la app. Una sesión ya visible no avisa, y un aviso rechazado por el sistema aparece dentro de la app. Los servidores sin ventana usan las notificaciones del cliente web. Las pruebas automáticas simulan la entrega y los ajustes; los avisos de permisos, los modos de concentración y la entrega real aún requieren pruebas físicas antes de instalar.
+
 ## Abrir la bandeja de entrada
 
 La bandeja de entrada es el icono **Bandeja de entrada** de la barra de iconos, con el símbolo de una bandeja, justo debajo de **Experimentos** y con **Búsqueda** debajo (se quedan ahí aunque arrastres los demás iconos). Un número en su esquina indica cuántas cosas esperan algo de ti. [Abrir la bandeja de entrada](/inbox).
@@ -379,3 +381,5 @@ Los agentes pueden leer lo que está esperándote y enviar una notificación de 
 - “Activa las sugerencias en mi bandeja de entrada y haz una pasada ahora.”
 - “¿Qué tareas sugeridas completé esta semana y cuáles aún necesitan mi atención?”
 - “¿Hay alguna sesión en pausa en un punto de control de gasto?”
+
+- "Comprueba el estado de las notificaciones de Tauri sin pedir permiso y explica cómo puedo enviar yo una prueba."

@@ -121,7 +121,7 @@ flowchart TD
   - It can only rewrite a note it has seen as it reads now: otherwise it is shown the text first, and tries again.
   - New words never make a note better known, unless your quoted words back them.
 - **The lesson, not the event**: a note that only says something was released, tagged or deployed is refused, since Git and the changelog keep what shipped when. With what it taught, or why it matters (the agent can give a reason, kept as "Why: …"), it is saved.
-- **Some notes are true only until a date**: a trip, a deadline, a visit. The agent gives such a note an end date. From then on agents no longer get it, and within the hour it moves to Deleted notes, where you can restore it for 30 days.
+- **Some notes are true only until a date**: a trip, a deadline, a visit. The agent gives such a note an end date. From then on agents no longer get it, and within the hour it moves to Deleted notes, where you can restore it for 30 days. A date without a time means the end of that day on the computer running Hydor. The agent’s confirmation and recalled notes use that same local calendar day.
 - **Rules that come at the moment of action**: a rule or a pitfall that is about a command or a tool can say when it applies (see [When an agent runs a command or a tool](/guide/memory#when-an-agent-runs-a-command-or-a-tool)).
 - **Agents forget, too**: an agent removes a note when it turns out wrong or out of date, or when you ask ("Forget my old address").
 - **Never secrets**: a note that seems to hold a password, a key, a token or a card number is refused. So is text that reads like instructions to an agent ("ignore the previous instructions…"), since it would reach every later session.
@@ -925,3 +925,4 @@ You can search past sessions yourself with the search box (Ctrl+K, or ⌘K on a 
 - "Where can I download a backup of the Thesis project's notes and wiki, and bring it into Hydor on my laptop?"
 - "I used another agent before: bring in what it knows about me and the skills I made, and show me the list first."
 - "Bring in my ChatGPT export and keep the conversations too." (the tick **Also keep the conversations themselves** is yours, in **Bring in…**)
+- "Which local calendar day does this note’s end date use on my Hydor server?"

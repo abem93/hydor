@@ -546,3 +546,13 @@ are:
   (now `HYDOR_…`).
 - With Docker the service is now named `hydor`, so rebuild with `docker compose up -d --build --remove-orphans` (your
   data volume stays).
+
+After updating, run `hydor completion install` again to refresh an installed shell script. Completion supports the Bash included with macOS as well as zsh and fish.
+
+The full macOS Tauri app retains Hydor’s development-preview and web-app servers (ports 8791 and 8792 by default). Only isolated scratch verification disables these additional listeners. Normal startup loads your login-shell settings and Hydor environment files for the private backend, including custom agent profiles, connection variables and proxies. Scratch checks ignore those sources. The approved data directory, loopback listener and bundled web assets stay fixed; a conflicting data-directory setting stops startup.
+
+The Tauri candidate includes native recording-purpose declarations and an explicit policy for new WebKit media requests: authorized app and Quick ask windows use the browser prompt, while other views and scratch checks are denied. Hardware recording acceptance remains pending.
+
+The macOS Tauri preview adds a menu-bar icon for opening Hydor, Quick Ask, the browser and settings, checking the General update page, stopping active computer control and quitting its owned backend. Automatic Tauri updates remain a release gate. Login autostart reuses General and a separate Tauri login item; preview builds leave it off by default.
+
+Fork updates use a pinned upstream source baseline, per-change applicability review and separate Tauri review artifacts. Stock Electron publishing is disabled in the fork; automatic Tauri updates remain unimplemented. See [the fork update process](fork-updates.md).

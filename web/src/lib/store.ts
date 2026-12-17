@@ -57,6 +57,7 @@ export interface Toast {
 }
 
 export interface ToastNotice {
+  system?: true;
   key: string;
   agent: Agent;
   kind: NotifyEvent['kind'];
@@ -224,7 +225,7 @@ export const useSessions = create<{
   total: 0,
   load: async () => {
     const started = Date.now();
-    const r = await api<{ sessions: SessionSummary[]; total: number }>('/api/sessions?limit=600');
+    const r = await api<{ sessions: SessionSummary[]; total: number }>('/api/sessions?limit=600&sidebar=1');
     const prev = get().byKey;
     const byKey: Record<string, SessionSummary> = {};
     // Updates that arrived while the list was in flight are newer than the list: a session deleted or removed
@@ -575,10 +576,11 @@ interface UIState {
   spaceFilter: string | null;
   /** The sidebar groups sessions by the space or the folder they work in (sessions/groups.ts), else only by day. */
   groupByFolder: boolean;
+  hideScheduledRunsInActive: boolean;
   /** The sidebar's space and folder groups you folded (true) or opened (false), by their ids; the others follow sessions/groups.ts. */
   groupFolds: Record<string, boolean>;
   /** Collapsed top-level session sections on this machine. */
-  sidebarSectionFolds: { active?: boolean; pinned?: boolean; folders?: boolean; projects?: boolean };
+  sidebarSectionFolds: { active?: boolean; pinned?: boolean; folders?: boolean; projects?: boolean; tasks?: boolean };
   /** The start page's While you were away opened (it starts folded). */
   awayOpen: boolean;
   set: (p: Partial<Omit<UIState, 'set' | 'openTab' | 'closeTab'>>) => void;
@@ -634,6 +636,7 @@ export const useUI = create<UIState>((set, get) => ({
   assistantFilter: null,
   spaceFilter: null,
   groupByFolder: true,
+  hideScheduledRunsInActive: true,
   groupFolds: {},
   sidebarSectionFolds: {},
   awayOpen: false,

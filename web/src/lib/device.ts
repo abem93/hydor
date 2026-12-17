@@ -61,6 +61,7 @@ async function report(): Promise<DeviceReport> {
     ...(inDesktopApp ? { quickShortcut: ui.quickShortcut } : {}),
     sidebar: ui.sideOpen,
     groupSessions: ui.groupByFolder,
+    hideScheduledRunsInActive: ui.hideScheduledRunsInActive,
     voiceLanguage: v.lang,
     dictation: v.use,
     readingVoice: v.voice ? (all.find((x) => x.voiceURI === v.voice)?.name ?? v.voice) : '',
@@ -83,7 +84,7 @@ export function deviceChanged() {
   }, 400);
 }
 
-const WATCHED = ['theme', 'darkTheme', 'lightTheme', 'motion', 'textSize', 'convZoom', 'termSuggest', 'wordSuggestions', 'technicalDetails', 'quickShortcut', 'sideOpen', 'groupByFolder'] as const;
+const WATCHED = ['theme', 'darkTheme', 'lightTheme', 'motion', 'textSize', 'convZoom', 'termSuggest', 'wordSuggestions', 'technicalDetails', 'quickShortcut', 'sideOpen', 'groupByFolder', 'hideScheduledRunsInActive'] as const;
 
 /** Starts telling: now, and whenever one of these settings changes. */
 export function startDeviceReports() {

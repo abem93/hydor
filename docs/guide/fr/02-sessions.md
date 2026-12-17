@@ -1,5 +1,9 @@
 # Sessions
 
+Codex conserve le tour actif en cours lorsqu’un ancien état inactif ou une ancienne fin de tour arrive. Une réponse de démarrage reçue après une fin rapide ne rouvre pas le tour terminé. Cela évite d’indiquer une inactivité prématurée pendant que le tour actuel continue.
+
+Si le journal d’un tour terminé arrive en retard, sa réponse et son état terminé apparaissent quand même ensemble. Le démarrage d’un autre tour réinitialise cet état pour le nouveau travail.
+
 Une session est une conversation avec un agent, dans un dossier : vous dites ce que vous voulez, l’agent travaille, et vous suivez le déroulement, approuvez ce qu’il veut faire et le guidez. Cette rubrique couvre tout ce qui concerne les sessions : la page de démarrage et ses options, ce que vous voyez pendant que l’agent travaille, comment lui écrire en cours de tour, et tout ce que contient le menu d’une session, du fork aux objectifs, des worktrees au partage.
 
 ![Une session au travail : les étapes et les réponses de l’agent, et une carte demandant d’exécuter une commande](images/sessions.webp)
@@ -1110,19 +1114,19 @@ Un agent peut confier des parties d’un travail à des sous-agents et en récup
 ### Les deux sortes
 
 - Un **sous-agent Hydor** est une session à part entière que Hydor démarre, sur le même programme que son parent (un autre seulement si vous le demandez par son nom).
-  - Il a une ligne dans la carte des sous-agents de la conversation du parent, apparaît sous son parent dans la barre latérale, et vous pouvez l’ouvrir et lui parler.
+  - Vous pouvez l’ouvrir depuis la conversation ou le panneau du parent et lui parler.
   - Il a son propre coût et sa propre part du plafond de dépenses du parent, et sa réponse revient au parent sous forme de message.
 - Un **sous-agent Claude Code** (avec Codex, un « sous-agent Codex » : le nom du programme de la session) est un sous-agent que ce programme exécute dans la session pour une courte partie de son travail.
   - Hydor les désactive dans les sessions qu’il exécute ; vous ne les voyez donc que dans les sessions exécutées dans VS Code ou dans un terminal, et dans les sessions plus anciennes.
-  - Il s’affiche et s’ouvre comme un sous-agent Hydor : une ligne dans une carte de la conversation, une ligne dans la barre latérale et dans le panneau, et une page à part avec toute sa conversation.
+  - Il s’ouvre depuis la conversation ou le panneau du parent, avec sa conversation complète sur sa propre page, sans ligne distincte dans la barre latérale.
   - Mais vous ne pouvez pas lui parler (son responsable, si), ce qu’il dépense compte comme la dépense du responsable, et il n’a aucune part d’un plafond de dépenses.
 
 ### Dans la barre latérale et dans la conversation
 
-Dans la barre latérale, les sous-agents Hydor sont repliés sous leur session principale. Les sous-agents du programme qui travaillent ou qui ont besoin de vous figurent sur la même ligne.
+Seules les tâches que vous demandez de suivre séparément apparaissent sous leur parent (`sidebar_role: task`). Le travail interne, dont les revues contradictoires et les sous-agents du programme, reste dans la conversation et le panneau du parent. Les nouveaux enfants sont internes par défaut ; les anciens sans classification conservent leur regroupement.
 
-- Cliquez sur la ligne pour voir une ligne par sous-agent.
-- Les sous-agents Hydor restent dans la liste quand ils ont terminé. Un sous-agent du programme qui a terminé reste visible tant que vous le consultez. La ligne reste ouverte tant que vous consultez l’un d’eux.
+- Cliquez sur le groupe de tâches pour voir ses tâches enfants.
+- Les tâches enfants restent regroupées une fois terminées ; le groupe reste ouvert pendant que vous en consultez une.
 - Les membres d’un essaim apparaissent comme « membres de l’essaim », ceux d’une campagne comme « membres de la campagne ».
 
 Dans la conversation du parent, les sous-agents démarrés par un tour apparaissent ensemble dans une seule carte sous ce tour : les sous-agents Hydor dans une carte, ceux du programme (Claude Code ou Codex) dans une autre.
@@ -1313,7 +1317,7 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 - **Worktree : agent/…** : la boîte de dialogue du worktree (sessions dans un worktree).
 - **Parcourir le dossier** : ouvre Fichiers sur le dossier de la session.
 - **Afficher dans le Finder**, **Afficher dans l’Explorateur de fichiers** ou **Afficher dans le dossier** : dans l’app de bureau, le dossier de la session sélectionné dans le gestionnaire de fichiers du système (voir [Travailler avec des fichiers et des dossiers](/guide/files-git#work-with-files-and-folders)).
-- **Ouvrir un terminal ici** : un nouveau terminal dans le dossier (dans le panneau du bas sur un ordinateur, sur la page Terminal sur un téléphone).
+- **Ouvrir un terminal ici** : Un nouveau terminal démarre dans le worktree de la session si elle en possède un, sinon dans son dossier de travail. Il s’ouvre dans le panneau du bas sur ordinateur ou sur la page Terminal sur téléphone.
 
 **Paramètres de la session** (un sous-menu) :
 
@@ -1333,6 +1337,12 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 - **Compacter la conversation** (Claude Code et Codex).
 - **Copier la commande de reprise du CLI** : la commande pour poursuivre cette session dans un terminal.
 - **Arrêter le processus de l’agent** (tant que l’agent tourne et qu’aucun tour n’est en cours).
+
+## Utiliser l’espace de travail de la session
+
+Ouvrez le **Terminal** ou le **Navigateur** de cette session pour travailler à côté de sa conversation. Réglez la **Largeur de l’espace de travail** dans une fenêtre large ou la **Hauteur de l’espace de travail** dans une fenêtre étroite ; l’outil et les deux tailles sont mémorisés pour cette session sur cet appareil. Le terminal démarre dans le worktree s’il existe, sinon dans le dossier de travail, et se reconnecte après rechargement. Les onglets du navigateur restent liés à leur session.
+
+![QA](images/session-workspace-compact.webp)
 
 ## Demander à un agent
 
@@ -1396,3 +1406,11 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 - « Crée une règle pour toutes les sessions : ne jamais pousser sur main dans algoprog/hydor. »
 - « Parmi mes règles, lesquelles empêcheraient `git push --force origin main` dans cette session ? »
 - « Pourquoi ma règle sur l’envoi d’e-mails indique-t-elle Non appliquée ici pour Grok Build ? »
+
+- "Expliquez quel dossier ouvre le terminal du menu de session lorsque cette session utilise un worktree."
+
+- « Pourquoi une réponse terminée apparaît-elle encore en cours ? »
+
+- "Pourquoi Codex continue-t-il après un ancien événement d’inactivité ?"
+
+- "Comment redimensionner le terminal ou le navigateur de la session sur un écran étroit ?"

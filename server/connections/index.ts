@@ -7,6 +7,7 @@
 //                            each with how to get it, on one card (cards.ts)
 //   /connections/callback    where a browser sign-in comes back to, at the app's own address (a phone too)
 import path from 'node:path';
+import { appWords } from '../language/index.ts';
 import { cleanDomains, CONNECTION_CATEGORIES, SECRET_NAME, secretName, type CatalogApp } from '../../shared/connections.ts';
 import { CONSOLE_ID } from '../agents/acp.ts';
 import { HttpError } from '../auth.ts';
@@ -141,8 +142,8 @@ function routes(d: Deps) {
   });
   app.post('/api/connections/:id/oauth', async (req) => {
     const entry = entryOr404((req.params as { id: string }).id);
-    const b = (req.body ?? {}) as { fields?: Record<string, unknown>; clientId?: string; clientSecret?: string };
-    const r = await startOAuth(db, entry, { origin: originOf(d, req.headers), fields: b.fields, clientId: b.clientId, clientSecret: b.clientSecret });
+    const b = (req.body ?? {}) as { fields?: Record<string, unknown>; clientId?: string; clientSecret?: string; returnToApp?: boolean };
+    const r = await startOAuth(db, entry, { origin: originOf(d, req.headers), fields: b.fields, clientId: b.clientId, clientSecret: b.clientSecret, returnToApp: b.returnToApp === true });
     if (r.connected) {
       changed('apps', entry.id);
       testLater(entry.id);
@@ -193,6 +194,12 @@ function routes(d: Deps) {
       if (back === '/apps/connected') {
         changed('apps', r.app);
         if (r.ok && r.app) testLater(r.app);
+      }
+      if (r.returnToApp) {
+        const text = appWords(db)('Return to Hydor to see the sign-in result. You can close this browser tab.').replace(/[<>&"']/g, (c) => ({'<':'&lt;', '>':'&gt;', '&':'&amp;', '"':'&quot;', "'":'&#39;'}[c]!));
+        return reply.header('content-security-policy', "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'")
+          .header('referrer-policy', 'no-referrer').type('text/html; charset=utf-8')
+          .send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hydor</title><body style="font:15px/1.5 system-ui,sans-serif;max-width:420px;margin:15vh auto;padding:0 20px"><h1>Hydor</h1><p>${text}</p></body>`);
       }
       return reply.redirect(`${back}${back.includes('?') ? '&' : '?'}flow=${encodeURIComponent(r.flow)}`);
     }

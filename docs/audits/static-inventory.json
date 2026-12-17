@@ -1,0 +1,3276 @@
+{
+  "tracked": 6907,
+  "classification": {
+    "text": 6070,
+    "binary": 837
+  },
+  "method": "Every tracked file read and hashed; selected lexical indicators only. Not a semantic audit or malware clearance. Values are never recorded.",
+  "indicators": [
+    {
+      "path": "desktop/cli-link.cjs",
+      "category": "shell-execution",
+      "lines": [
+        435,
+        446,
+        455
+      ]
+    },
+    {
+      "path": "desktop/main.cjs",
+      "category": "shell-execution",
+      "lines": [
+        203,
+        248,
+        327,
+        424,
+        427,
+        449,
+        959,
+        1043,
+        1057,
+        1074,
+        1089
+      ]
+    },
+    {
+      "path": "desktop/quick-window.cjs",
+      "category": "shell-execution",
+      "lines": [
+        239
+      ]
+    },
+    {
+      "path": "desktop/scripts/browser-selftest.mjs",
+      "category": "shell-execution",
+      "lines": [
+        57,
+        86
+      ]
+    },
+    {
+      "path": "desktop/scripts/cli-smoke.mjs",
+      "category": "shell-execution",
+      "lines": [
+        45,
+        46
+      ]
+    },
+    {
+      "path": "desktop/scripts/extensions-check.cjs",
+      "category": "shell-execution",
+      "lines": [
+        512
+      ]
+    },
+    {
+      "path": "desktop/scripts/fuse-check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        99
+      ]
+    },
+    {
+      "path": "desktop/scripts/glow-test.cjs",
+      "category": "shell-execution",
+      "lines": [
+        46,
+        65,
+        87,
+        138
+      ]
+    },
+    {
+      "path": "desktop/scripts/grab-check.cjs",
+      "category": "shell-execution",
+      "lines": [
+        141
+      ]
+    },
+    {
+      "path": "desktop/scripts/launch-test.mjs",
+      "category": "shell-execution",
+      "lines": [
+        47,
+        111,
+        132
+      ]
+    },
+    {
+      "path": "desktop/scripts/links-check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        64
+      ]
+    },
+    {
+      "path": "desktop/scripts/links-server.cjs",
+      "category": "dynamic-code",
+      "lines": [
+        14
+      ]
+    },
+    {
+      "path": "desktop/scripts/registration-check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        136
+      ]
+    },
+    {
+      "path": "desktop/scripts/sign.cjs",
+      "category": "shell-execution",
+      "lines": [
+        46,
+        87,
+        91,
+        93
+      ]
+    },
+    {
+      "path": "desktop/scripts/smoke.mjs",
+      "category": "shell-execution",
+      "lines": [
+        22,
+        40,
+        49,
+        72,
+        75,
+        82,
+        89,
+        94,
+        97,
+        99,
+        112,
+        171
+      ]
+    },
+    {
+      "path": "desktop/scripts/vault-store-check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        67,
+        92,
+        132,
+        149,
+        151,
+        248,
+        282,
+        291,
+        333,
+        338,
+        387
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/bin/edits",
+      "category": "shell-execution",
+      "lines": [
+        776,
+        804
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/bin/job",
+      "category": "shell-execution",
+      "lines": [
+        256,
+        313,
+        504
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/bin/waitfor",
+      "category": "shell-execution",
+      "lines": [
+        396,
+        420,
+        970
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/fixtures/lean/standin.mjs",
+      "category": "shell-execution",
+      "lines": [
+        160
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/lib/lean/core.mjs",
+      "category": "shell-execution",
+      "lines": [
+        122,
+        141
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/lib/sym/dev/fuzz-names.mjs",
+      "category": "shell-execution",
+      "lines": [
+        16
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/lib/sym/dev/scan-outline.mjs",
+      "category": "shell-execution",
+      "lines": [
+        13
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/lib/sym/dev/verify-real.mjs",
+      "category": "shell-execution",
+      "lines": [
+        18
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/lib/sym/search.mjs",
+      "category": "shell-execution",
+      "lines": [
+        42
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/lib/sym/vendor/web-tree-sitter/tree-sitter.js",
+      "category": "dynamic-code",
+      "lines": [
+        2978,
+        3001
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/test/edits.test.mjs",
+      "category": "shell-execution",
+      "lines": [
+        18,
+        28,
+        163,
+        835,
+        1039
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/test/job.test.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        510
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/test/job.test.mjs",
+      "category": "shell-execution",
+      "lines": [
+        83,
+        354,
+        355,
+        543
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/test/leancheck.test.mjs",
+      "category": "shell-execution",
+      "lines": [
+        29
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/test/sym.test.mjs",
+      "category": "shell-execution",
+      "lines": [
+        684,
+        733,
+        837,
+        876,
+        986
+      ]
+    },
+    {
+      "path": "scripts/agent-tools/test/waitfor.test.mjs",
+      "category": "shell-execution",
+      "lines": [
+        20,
+        33,
+        41,
+        42,
+        51,
+        61,
+        726,
+        749,
+        759,
+        881,
+        944,
+        953,
+        958,
+        1071,
+        1239
+      ]
+    },
+    {
+      "path": "scripts/answer-ui-phone/check.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        62,
+        76
+      ]
+    },
+    {
+      "path": "scripts/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        496,
+        518,
+        562,
+        656
+      ]
+    },
+    {
+      "path": "scripts/claims-check/check.ts",
+      "category": "shell-execution",
+      "lines": [
+        68
+      ]
+    },
+    {
+      "path": "scripts/claims-check/news.ts",
+      "category": "shell-execution",
+      "lines": [
+        38
+      ]
+    },
+    {
+      "path": "scripts/forms-check/check.ts",
+      "category": "shell-execution",
+      "lines": [
+        50
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/cdp.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        203,
+        207,
+        214,
+        224,
+        234
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/cdp.mjs",
+      "category": "shell-execution",
+      "lines": [
+        57
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/demo.mjs",
+      "category": "shell-execution",
+      "lines": [
+        56
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/readme-shots.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        122,
+        211,
+        228
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/run.mjs",
+      "category": "shell-execution",
+      "lines": [
+        106
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/shots.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        375,
+        377,
+        573,
+        580
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/agents-models.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        22
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/agents.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        165,
+        178
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/app.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        35,
+        98,
+        123,
+        128
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/apps.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        26,
+        177,
+        178
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/devices.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        27,
+        63,
+        104,
+        134
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/documents-voice.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        92,
+        190
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/engineering.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        12,
+        16,
+        29,
+        44,
+        53,
+        64
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/engineering.mjs",
+      "category": "shell-execution",
+      "lines": [
+        80
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/experiments.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        32,
+        88,
+        133
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/files-git.mjs",
+      "category": "shell-execution",
+      "lines": [
+        14
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/goals.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        80,
+        82
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/jobs.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        11,
+        94
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/researchers.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        168
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/tasks.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        91,
+        178,
+        181
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/usage.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        156
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/web.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        154,
+        158,
+        262,
+        283,
+        290
+      ]
+    },
+    {
+      "path": "scripts/guide-shots/topics/wiki-memory.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        41
+      ]
+    },
+    {
+      "path": "scripts/i18n-translate.mjs",
+      "category": "shell-execution",
+      "lines": [
+        133
+      ]
+    },
+    {
+      "path": "scripts/memory-embeddings/embed.py",
+      "category": "dynamic-code",
+      "lines": [
+        20
+      ]
+    },
+    {
+      "path": "scripts/memory-embeddings/onnx_export.py",
+      "category": "dynamic-code",
+      "lines": [
+        14
+      ]
+    },
+    {
+      "path": "scripts/memory-eval2/README.md",
+      "category": "shell-execution",
+      "lines": [
+        66
+      ]
+    },
+    {
+      "path": "scripts/memory-eval2/common.ts",
+      "category": "shell-execution",
+      "lines": [
+        108
+      ]
+    },
+    {
+      "path": "scripts/memory-eval2/end-replay.ts",
+      "category": "shell-execution",
+      "lines": [
+        55
+      ]
+    },
+    {
+      "path": "scripts/memory-eval2/replay.ts",
+      "category": "shell-execution",
+      "lines": [
+        5,
+        116
+      ]
+    },
+    {
+      "path": "scripts/ocr-eval.mjs",
+      "category": "shell-execution",
+      "lines": [
+        80
+      ]
+    },
+    {
+      "path": "scripts/office-check/pptx-check.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        252
+      ]
+    },
+    {
+      "path": "scripts/office-check/pptx-check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        129,
+        195,
+        227,
+        360
+      ]
+    },
+    {
+      "path": "scripts/office-check/word-excel-tools.ts",
+      "category": "shell-execution",
+      "lines": [
+        39,
+        342,
+        429
+      ]
+    },
+    {
+      "path": "scripts/quiz-check/check.ts",
+      "category": "shell-execution",
+      "lines": [
+        73
+      ]
+    },
+    {
+      "path": "scripts/simplify-check/check.ts",
+      "category": "shell-execution",
+      "lines": [
+        70
+      ]
+    },
+    {
+      "path": "scripts/test.mjs",
+      "category": "shell-execution",
+      "lines": [
+        64
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/capped.mjs",
+      "category": "shell-execution",
+      "lines": [
+        12
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/lcb/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        29
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/results/2026-11-10/hard.json",
+      "category": "dynamic-code",
+      "lines": [
+        13
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/run.mjs",
+      "category": "shell-execution",
+      "lines": [
+        219,
+        237
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/serve.mjs",
+      "category": "shell-execution",
+      "lines": [
+        106,
+        108
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/contest-collapse/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        55
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/contest-common-root/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        64
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/contest-doubling/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        62
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/contest-euclid/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        59
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/contest-gap-swaps/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        59
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/contest-majority/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        58
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/contest-minmax/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        41
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/contest-skyline/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        59
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/contest-special-subtrees/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        44
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/contest-two-ones/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        61
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/expr/check.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        51
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/format-detective/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        108
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/invoice-rules/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        342
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/job-picker/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        188
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/logger-move/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        146,
+        151
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/manhattan-mst/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        59
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/py-port/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        96
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/regex-linear/check.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        297,
+        301
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/regex-linear/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        332
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/regex-linear/seed/SPEC.md",
+      "category": "dynamic-code",
+      "lines": [
+        27
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/security-review/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        76,
+        1130
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/slow-report/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        50
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/stale-cache/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        814
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/timesheet/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        94,
+        688
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/timesheet/seed/test/support.mjs",
+      "category": "shell-execution",
+      "lines": [
+        20
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/todo-due/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        22,
+        212
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/todo-due/reference/test/cli.test.mjs",
+      "category": "shell-execution",
+      "lines": [
+        13,
+        92
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/todo-due/seed/test/cli.test.mjs",
+      "category": "shell-execution",
+      "lines": [
+        13
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/ust-exact/check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        341
+      ]
+    },
+    {
+      "path": "scripts/tier-bench/tasks/verify.mjs",
+      "category": "shell-execution",
+      "lines": [
+        33
+      ]
+    },
+    {
+      "path": "scripts/tweaks-eval.mjs",
+      "category": "shell-execution",
+      "lines": [
+        11
+      ]
+    },
+    {
+      "path": "scripts/tweaks-eval/run.ts",
+      "category": "shell-execution",
+      "lines": [
+        81
+      ]
+    },
+    {
+      "path": "scripts/verify-env",
+      "category": "shell-execution",
+      "lines": [
+        62,
+        79,
+        238,
+        269,
+        290
+      ]
+    },
+    {
+      "path": "scripts/verify/README.md",
+      "category": "dynamic-code",
+      "lines": [
+        110,
+        116
+      ]
+    },
+    {
+      "path": "scripts/webapp-bench/appproc.ts",
+      "category": "shell-execution",
+      "lines": [
+        20,
+        91
+      ]
+    },
+    {
+      "path": "scripts/webapp-bench/hydor.ts",
+      "category": "shell-execution",
+      "lines": [
+        75
+      ]
+    },
+    {
+      "path": "scripts/webapp-bench/lib.ts",
+      "category": "shell-execution",
+      "lines": [
+        116
+      ]
+    },
+    {
+      "path": "scripts/webapp-bench/prepare.ts",
+      "category": "shell-execution",
+      "lines": [
+        63
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/scripts/bench_full_vocab.py",
+      "category": "dynamic-code",
+      "lines": [
+        59
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/scripts/bench_mlm.py",
+      "category": "dynamic-code",
+      "lines": [
+        80
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/scripts/bench_slm.py",
+      "category": "dynamic-code",
+      "lines": [
+        123,
+        147
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/scripts/export_release.py",
+      "category": "dynamic-code",
+      "lines": [
+        66,
+        73
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/scripts/pretrain_slm.py",
+      "category": "dynamic-code",
+      "lines": [
+        259
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/tests/test_slm.py",
+      "category": "dynamic-code",
+      "lines": [
+        140,
+        166,
+        180,
+        221,
+        288
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/ws/gpu.py",
+      "category": "dynamic-code",
+      "lines": [
+        36
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/ws/mlm.py",
+      "category": "dynamic-code",
+      "lines": [
+        91
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/ws/nights.py",
+      "category": "dynamic-code",
+      "lines": [
+        303
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/ws/online.py",
+      "category": "dynamic-code",
+      "lines": [
+        111
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/ws/scorers.py",
+      "category": "dynamic-code",
+      "lines": [
+        63
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/ws/slm.py",
+      "category": "dynamic-code",
+      "lines": [
+        423
+      ]
+    },
+    {
+      "path": "scripts/word-suggest/ws/train.py",
+      "category": "dynamic-code",
+      "lines": [
+        269
+      ]
+    },
+    {
+      "path": "server/agent-tools-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        20
+      ]
+    },
+    {
+      "path": "server/agent/effort-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        17,
+        61
+      ]
+    },
+    {
+      "path": "server/agent/lowbox.ts",
+      "category": "shell-execution",
+      "lines": [
+        305,
+        322,
+        362
+      ]
+    },
+    {
+      "path": "server/agent/media.ts",
+      "category": "shell-execution",
+      "lines": [
+        86,
+        87
+      ]
+    },
+    {
+      "path": "server/agent/plan-client-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        157
+      ]
+    },
+    {
+      "path": "server/agent/procs.ts",
+      "category": "shell-execution",
+      "lines": [
+        47
+      ]
+    },
+    {
+      "path": "server/agent/prompt.ts",
+      "category": "shell-execution",
+      "lines": [
+        225
+      ]
+    },
+    {
+      "path": "server/agent/sandbox-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        131
+      ]
+    },
+    {
+      "path": "server/agent/sandbox.ts",
+      "category": "shell-execution",
+      "lines": [
+        45,
+        51,
+        65,
+        66,
+        110
+      ]
+    },
+    {
+      "path": "server/agent/tools.ts",
+      "category": "shell-execution",
+      "lines": [
+        137,
+        266,
+        602
+      ]
+    },
+    {
+      "path": "server/agentchecks/bench-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        26,
+        44
+      ]
+    },
+    {
+      "path": "server/agentchecks/run.ts",
+      "category": "shell-execution",
+      "lines": [
+        100
+      ]
+    },
+    {
+      "path": "server/agentchecks/scratch.ts",
+      "category": "shell-execution",
+      "lines": [
+        133,
+        140,
+        179
+      ]
+    },
+    {
+      "path": "server/agentchecks/standins/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        85
+      ]
+    },
+    {
+      "path": "server/agents/antigravity.ts",
+      "category": "shell-execution",
+      "lines": [
+        273,
+        666
+      ]
+    },
+    {
+      "path": "server/agents/claudeResets.ts",
+      "category": "shell-execution",
+      "lines": [
+        88
+      ]
+    },
+    {
+      "path": "server/agents/codex.ts",
+      "category": "shell-execution",
+      "lines": [
+        161
+      ]
+    },
+    {
+      "path": "server/agents/control.ts",
+      "category": "shell-execution",
+      "lines": [
+        733
+      ]
+    },
+    {
+      "path": "server/agents/grok.ts",
+      "category": "shell-execution",
+      "lines": [
+        200,
+        392
+      ]
+    },
+    {
+      "path": "server/apps/apps-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        233,
+        267
+      ]
+    },
+    {
+      "path": "server/apps/code.ts",
+      "category": "shell-execution",
+      "lines": [
+        225
+      ]
+    },
+    {
+      "path": "server/apps/env.ts",
+      "category": "shell-execution",
+      "lines": [
+        55
+      ]
+    },
+    {
+      "path": "server/apps/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        1362
+      ]
+    },
+    {
+      "path": "server/apps/lab-test.ts",
+      "category": "dynamic-code",
+      "lines": [
+        286
+      ]
+    },
+    {
+      "path": "server/apps/lab-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        83
+      ]
+    },
+    {
+      "path": "server/apps/media-test.ts",
+      "category": "dynamic-code",
+      "lines": [
+        356
+      ]
+    },
+    {
+      "path": "server/apps/podcast-sources-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        20,
+        39
+      ]
+    },
+    {
+      "path": "server/apps/ready-made-test.ts",
+      "category": "dynamic-code",
+      "lines": [
+        518
+      ]
+    },
+    {
+      "path": "server/apps/runs.ts",
+      "category": "shell-execution",
+      "lines": [
+        417
+      ]
+    },
+    {
+      "path": "server/apps/ui-test.ts",
+      "category": "dynamic-code",
+      "lines": [
+        250,
+        252
+      ]
+    },
+    {
+      "path": "server/assistants/assistants-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        906
+      ]
+    },
+    {
+      "path": "server/assistants/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        385
+      ]
+    },
+    {
+      "path": "server/automations/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        77
+      ]
+    },
+    {
+      "path": "server/automations/move-e2e.mjs",
+      "category": "shell-execution",
+      "lines": [
+        102,
+        111,
+        139
+      ]
+    },
+    {
+      "path": "server/automations/watch.ts",
+      "category": "shell-execution",
+      "lines": [
+        61
+      ]
+    },
+    {
+      "path": "server/aware/aware-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        59
+      ]
+    },
+    {
+      "path": "server/aware/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        631
+      ]
+    },
+    {
+      "path": "server/browser/bookmarks.ts",
+      "category": "shell-execution",
+      "lines": [
+        423
+      ]
+    },
+    {
+      "path": "server/browser/chrome.ts",
+      "category": "shell-execution",
+      "lines": [
+        56,
+        253
+      ]
+    },
+    {
+      "path": "server/browser/handoff.ts",
+      "category": "shell-execution",
+      "lines": [
+        120
+      ]
+    },
+    {
+      "path": "server/browser/serp-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        222
+      ]
+    },
+    {
+      "path": "server/check-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        9
+      ]
+    },
+    {
+      "path": "server/children/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        1104
+      ]
+    },
+    {
+      "path": "server/cli.ts",
+      "category": "shell-execution",
+      "lines": [
+        64,
+        71,
+        139,
+        156,
+        180,
+        182,
+        192,
+        197
+      ]
+    },
+    {
+      "path": "server/cloud/cloud-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        123,
+        132
+      ]
+    },
+    {
+      "path": "server/cloud/providers-test.ts",
+      "category": "private-key",
+      "lines": [
+        175,
+        262
+      ]
+    },
+    {
+      "path": "server/cloud/providers/fake.ts",
+      "category": "shell-execution",
+      "lines": [
+        187,
+        199,
+        256
+      ]
+    },
+    {
+      "path": "server/cloud/sshkeys.ts",
+      "category": "shell-execution",
+      "lines": [
+        19
+      ]
+    },
+    {
+      "path": "server/cloud/work.ts",
+      "category": "shell-execution",
+      "lines": [
+        41,
+        143
+      ]
+    },
+    {
+      "path": "server/commits/commits-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        26,
+        42
+      ]
+    },
+    {
+      "path": "server/computer/helper.ts",
+      "category": "shell-execution",
+      "lines": [
+        44
+      ]
+    },
+    {
+      "path": "server/computer/linux.ts",
+      "category": "shell-execution",
+      "lines": [
+        203
+      ]
+    },
+    {
+      "path": "server/computer/mac.ts",
+      "category": "shell-execution",
+      "lines": [
+        18
+      ]
+    },
+    {
+      "path": "server/computer/windows-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        23,
+        46,
+        62
+      ]
+    },
+    {
+      "path": "server/computer/x11-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        35,
+        40,
+        80
+      ]
+    },
+    {
+      "path": "server/confidential/confidential-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        552,
+        559,
+        561
+      ]
+    },
+    {
+      "path": "server/confidential/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        307
+      ]
+    },
+    {
+      "path": "server/connections/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        402
+      ]
+    },
+    {
+      "path": "server/connections/run.ts",
+      "category": "shell-execution",
+      "lines": [
+        162
+      ]
+    },
+    {
+      "path": "server/connections/selftest.ts",
+      "category": "github-token",
+      "lines": [
+        591
+      ]
+    },
+    {
+      "path": "server/connections/selftest.ts",
+      "category": "shell-execution",
+      "lines": [
+        473,
+        524
+      ]
+    },
+    {
+      "path": "server/connections/vault-key-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        436
+      ]
+    },
+    {
+      "path": "server/desktop-cli-link-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        56,
+        67,
+        297,
+        305,
+        445
+      ]
+    },
+    {
+      "path": "server/desktop-quick-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        285
+      ]
+    },
+    {
+      "path": "server/documents/pdf/fontset.ts",
+      "category": "shell-execution",
+      "lines": [
+        82
+      ]
+    },
+    {
+      "path": "server/documents/pdf/pdf-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        44,
+        51,
+        199,
+        222
+      ]
+    },
+    {
+      "path": "server/documents/tools.ts",
+      "category": "shell-execution",
+      "lines": [
+        46
+      ]
+    },
+    {
+      "path": "server/env.ts",
+      "category": "shell-execution",
+      "lines": [
+        65,
+        134
+      ]
+    },
+    {
+      "path": "server/experiments/budget-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        183
+      ]
+    },
+    {
+      "path": "server/experiments/capture.ts",
+      "category": "shell-execution",
+      "lines": [
+        27
+      ]
+    },
+    {
+      "path": "server/experiments/clusters.ts",
+      "category": "shell-execution",
+      "lines": [
+        141
+      ]
+    },
+    {
+      "path": "server/experiments/code-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        90
+      ]
+    },
+    {
+      "path": "server/experiments/code.ts",
+      "category": "shell-execution",
+      "lines": [
+        54,
+        914
+      ]
+    },
+    {
+      "path": "server/experiments/evaluations-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        110
+      ]
+    },
+    {
+      "path": "server/experiments/evolve-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        129
+      ]
+    },
+    {
+      "path": "server/experiments/experiments-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        157,
+        1467,
+        1518,
+        3113,
+        3182,
+        3412
+      ]
+    },
+    {
+      "path": "server/experiments/gpus.ts",
+      "category": "shell-execution",
+      "lines": [
+        33
+      ]
+    },
+    {
+      "path": "server/experiments/hf-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        303,
+        350,
+        684,
+        690,
+        704
+      ]
+    },
+    {
+      "path": "server/experiments/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        371
+      ]
+    },
+    {
+      "path": "server/experiments/local.ts",
+      "category": "shell-execution",
+      "lines": [
+        28,
+        100
+      ]
+    },
+    {
+      "path": "server/file-thumbs-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        194,
+        198
+      ]
+    },
+    {
+      "path": "server/file-thumbs.ts",
+      "category": "shell-execution",
+      "lines": [
+        130
+      ]
+    },
+    {
+      "path": "server/files-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        151,
+        153
+      ]
+    },
+    {
+      "path": "server/files.ts",
+      "category": "shell-execution",
+      "lines": [
+        42,
+        519
+      ]
+    },
+    {
+      "path": "server/git-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        30,
+        504,
+        570,
+        582
+      ]
+    },
+    {
+      "path": "server/git.ts",
+      "category": "shell-execution",
+      "lines": [
+        60,
+        682
+      ]
+    },
+    {
+      "path": "server/goals/checks-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        274,
+        362,
+        400,
+        428
+      ]
+    },
+    {
+      "path": "server/goals/checks.ts",
+      "category": "shell-execution",
+      "lines": [
+        115
+      ]
+    },
+    {
+      "path": "server/goals/driver-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        113,
+        1514,
+        1520,
+        2188,
+        2577,
+        3444
+      ]
+    },
+    {
+      "path": "server/goals/i18n-test.ts",
+      "category": "dynamic-code",
+      "lines": [
+        45
+      ]
+    },
+    {
+      "path": "server/goals/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        16
+      ]
+    },
+    {
+      "path": "server/goals/score-check-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        70
+      ]
+    },
+    {
+      "path": "server/guidelines/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        92
+      ]
+    },
+    {
+      "path": "server/handoff-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        306
+      ]
+    },
+    {
+      "path": "server/helper-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        215
+      ]
+    },
+    {
+      "path": "server/history/subagents-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        283,
+        288,
+        292,
+        293,
+        317,
+        361,
+        364,
+        394,
+        416,
+        417,
+        418,
+        429,
+        439
+      ]
+    },
+    {
+      "path": "server/images/audio-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        74,
+        504
+      ]
+    },
+    {
+      "path": "server/images/dialogue-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        35,
+        44
+      ]
+    },
+    {
+      "path": "server/images/dialogue.ts",
+      "category": "shell-execution",
+      "lines": [
+        72
+      ]
+    },
+    {
+      "path": "server/images/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        1021
+      ]
+    },
+    {
+      "path": "server/images/local-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        309
+      ]
+    },
+    {
+      "path": "server/images/local.ts",
+      "category": "shell-execution",
+      "lines": [
+        250,
+        289,
+        520,
+        1062,
+        1116
+      ]
+    },
+    {
+      "path": "server/images/ocr-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        362
+      ]
+    },
+    {
+      "path": "server/images/plots-test.ts",
+      "category": "dynamic-code",
+      "lines": [
+        222,
+        225,
+        232,
+        237
+      ]
+    },
+    {
+      "path": "server/images/plots-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        70,
+        496
+      ]
+    },
+    {
+      "path": "server/items/items-e2e.mjs",
+      "category": "shell-execution",
+      "lines": [
+        98,
+        107,
+        155
+      ]
+    },
+    {
+      "path": "server/jobs/adopt.ts",
+      "category": "shell-execution",
+      "lines": [
+        14,
+        36
+      ]
+    },
+    {
+      "path": "server/jobs/detached.ts",
+      "category": "shell-execution",
+      "lines": [
+        244
+      ]
+    },
+    {
+      "path": "server/jobs/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        872
+      ]
+    },
+    {
+      "path": "server/jobs/jobs-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        72,
+        772,
+        797,
+        1215
+      ]
+    },
+    {
+      "path": "server/jobs/slurm-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        152
+      ]
+    },
+    {
+      "path": "server/jobs/slurm.ts",
+      "category": "shell-execution",
+      "lines": [
+        78
+      ]
+    },
+    {
+      "path": "server/language/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        51
+      ]
+    },
+    {
+      "path": "server/lean/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        34
+      ]
+    },
+    {
+      "path": "server/lean/lean-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        394,
+        759,
+        822,
+        932,
+        991,
+        1075
+      ]
+    },
+    {
+      "path": "server/lean/setup.ts",
+      "category": "shell-execution",
+      "lines": [
+        81
+      ]
+    },
+    {
+      "path": "server/link-chips-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        133
+      ]
+    },
+    {
+      "path": "server/machines.ts",
+      "category": "shell-execution",
+      "lines": [
+        191
+      ]
+    },
+    {
+      "path": "server/media/frames.ts",
+      "category": "shell-execution",
+      "lines": [
+        16,
+        26,
+        36
+      ]
+    },
+    {
+      "path": "server/media/media-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        44
+      ]
+    },
+    {
+      "path": "server/mediaedit/audio-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        280,
+        281,
+        284,
+        377
+      ]
+    },
+    {
+      "path": "server/mediaedit/audio-tool.ts",
+      "category": "shell-execution",
+      "lines": [
+        53
+      ]
+    },
+    {
+      "path": "server/mediaedit/audio.ts",
+      "category": "shell-execution",
+      "lines": [
+        131,
+        214,
+        260,
+        392
+      ]
+    },
+    {
+      "path": "server/mediaedit/image.ts",
+      "category": "shell-execution",
+      "lines": [
+        61,
+        276,
+        293
+      ]
+    },
+    {
+      "path": "server/mediaedit/mediaedit-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        607,
+        613
+      ]
+    },
+    {
+      "path": "server/mediaedit/video-fonts.ts",
+      "category": "shell-execution",
+      "lines": [
+        59
+      ]
+    },
+    {
+      "path": "server/mediaedit/video-gpu.ts",
+      "category": "shell-execution",
+      "lines": [
+        96
+      ]
+    },
+    {
+      "path": "server/mediaedit/video-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        491,
+        493,
+        495,
+        499,
+        514,
+        691
+      ]
+    },
+    {
+      "path": "server/mediaedit/video.ts",
+      "category": "shell-execution",
+      "lines": [
+        223,
+        402,
+        861,
+        931
+      ]
+    },
+    {
+      "path": "server/memory/anchors.ts",
+      "category": "shell-execution",
+      "lines": [
+        25
+      ]
+    },
+    {
+      "path": "server/memory/bringin/bringin-test.ts",
+      "category": "github-token",
+      "lines": [
+        100,
+        120,
+        204
+      ]
+    },
+    {
+      "path": "server/memory/embed.ts",
+      "category": "shell-execution",
+      "lines": [
+        174,
+        545
+      ]
+    },
+    {
+      "path": "server/memory/end-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        67,
+        864
+      ]
+    },
+    {
+      "path": "server/memory/end.ts",
+      "category": "shell-execution",
+      "lines": [
+        185
+      ]
+    },
+    {
+      "path": "server/memory/findings-test.ts",
+      "category": "github-token",
+      "lines": [
+        178,
+        425
+      ]
+    },
+    {
+      "path": "server/memory/findings-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        50,
+        439,
+        441,
+        442,
+        443,
+        445
+      ]
+    },
+    {
+      "path": "server/memory/findings.ts",
+      "category": "shell-execution",
+      "lines": [
+        263
+      ]
+    },
+    {
+      "path": "server/memory/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        185
+      ]
+    },
+    {
+      "path": "server/memory/memory-test.ts",
+      "category": "private-key",
+      "lines": [
+        1064
+      ]
+    },
+    {
+      "path": "server/memory/memory-test.ts",
+      "category": "github-token",
+      "lines": [
+        1059
+      ]
+    },
+    {
+      "path": "server/memory/memory-test.ts",
+      "category": "aws-key",
+      "lines": [
+        1060
+      ]
+    },
+    {
+      "path": "server/memory/memory-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        443,
+        444,
+        445,
+        1626,
+        1736,
+        1739,
+        1741
+      ]
+    },
+    {
+      "path": "server/memory/profile.ts",
+      "category": "shell-execution",
+      "lines": [
+        324
+      ]
+    },
+    {
+      "path": "server/memory/triggers-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        439
+      ]
+    },
+    {
+      "path": "server/memory/upkeep-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        48
+      ]
+    },
+    {
+      "path": "server/models/machine.ts",
+      "category": "shell-execution",
+      "lines": [
+        15,
+        46,
+        76
+      ]
+    },
+    {
+      "path": "server/models/subscription-proxy-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        26
+      ]
+    },
+    {
+      "path": "server/models/vllm.ts",
+      "category": "shell-execution",
+      "lines": [
+        199,
+        236
+      ]
+    },
+    {
+      "path": "server/net/app-proxy-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        23
+      ]
+    },
+    {
+      "path": "server/notebook/envs.ts",
+      "category": "shell-execution",
+      "lines": [
+        71
+      ]
+    },
+    {
+      "path": "server/notebook/kernels.ts",
+      "category": "shell-execution",
+      "lines": [
+        189
+      ]
+    },
+    {
+      "path": "server/outbox/outbox-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        351
+      ]
+    },
+    {
+      "path": "server/pages/content-types-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        261,
+        263
+      ]
+    },
+    {
+      "path": "server/pages/latex-check-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        403
+      ]
+    },
+    {
+      "path": "server/pages/latex.ts",
+      "category": "shell-execution",
+      "lines": [
+        494,
+        630,
+        631,
+        2069
+      ]
+    },
+    {
+      "path": "server/pages/my-themes.ts",
+      "category": "shell-execution",
+      "lines": [
+        144
+      ]
+    },
+    {
+      "path": "server/pages/page-editor-test.ts",
+      "category": "dynamic-code",
+      "lines": [
+        52
+      ]
+    },
+    {
+      "path": "server/pages/sounds.ts",
+      "category": "shell-execution",
+      "lines": [
+        84
+      ]
+    },
+    {
+      "path": "server/pages/uploads-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        122,
+        123
+      ]
+    },
+    {
+      "path": "server/papers/resolve.ts",
+      "category": "shell-execution",
+      "lines": [
+        478
+      ]
+    },
+    {
+      "path": "server/pdfnotes/pdfnotes-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        428
+      ]
+    },
+    {
+      "path": "server/phone/tailscale.ts",
+      "category": "shell-execution",
+      "lines": [
+        82
+      ]
+    },
+    {
+      "path": "server/plan/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        187
+      ]
+    },
+    {
+      "path": "server/platform-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        115,
+        130,
+        265
+      ]
+    },
+    {
+      "path": "server/platform.ts",
+      "category": "shell-execution",
+      "lines": [
+        77,
+        94,
+        176,
+        187
+      ]
+    },
+    {
+      "path": "server/plugins/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        142,
+        827
+      ]
+    },
+    {
+      "path": "server/plugins/launch.ts",
+      "category": "shell-execution",
+      "lines": [
+        31
+      ]
+    },
+    {
+      "path": "server/plugins/plugins-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        283,
+        486,
+        572,
+        582
+      ]
+    },
+    {
+      "path": "server/plugins/setup.ts",
+      "category": "shell-execution",
+      "lines": [
+        150
+      ]
+    },
+    {
+      "path": "server/preview.ts",
+      "category": "shell-execution",
+      "lines": [
+        308
+      ]
+    },
+    {
+      "path": "server/pullrequests.ts",
+      "category": "shell-execution",
+      "lines": [
+        61,
+        150
+      ]
+    },
+    {
+      "path": "server/receipt/receipt-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        23,
+        72
+      ]
+    },
+    {
+      "path": "server/releases/releases-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        48
+      ]
+    },
+    {
+      "path": "server/research/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        92
+      ]
+    },
+    {
+      "path": "server/resources-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        83,
+        85,
+        107,
+        113,
+        124
+      ]
+    },
+    {
+      "path": "server/resources.ts",
+      "category": "shell-execution",
+      "lines": [
+        56,
+        160
+      ]
+    },
+    {
+      "path": "server/rules/hook.ts",
+      "category": "dynamic-code",
+      "lines": [
+        53
+      ]
+    },
+    {
+      "path": "server/rules/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        366
+      ]
+    },
+    {
+      "path": "server/rules/rules-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        435
+      ]
+    },
+    {
+      "path": "server/runner/client.ts",
+      "category": "shell-execution",
+      "lines": [
+        91
+      ]
+    },
+    {
+      "path": "server/runner/orphan-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        36
+      ]
+    },
+    {
+      "path": "server/runner/runner.ts",
+      "category": "shell-execution",
+      "lines": [
+        52
+      ]
+    },
+    {
+      "path": "server/runner/wiki-hook-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        18
+      ]
+    },
+    {
+      "path": "server/sessions-memory-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        413
+      ]
+    },
+    {
+      "path": "server/sessions.ts",
+      "category": "shell-execution",
+      "lines": [
+        2123,
+        2444,
+        2965,
+        3078,
+        3093,
+        3097,
+        4120,
+        4121,
+        6030
+      ]
+    },
+    {
+      "path": "server/shelltools/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        140,
+        234
+      ]
+    },
+    {
+      "path": "server/shelltools/shelltools-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        49,
+        52,
+        274,
+        323
+      ]
+    },
+    {
+      "path": "server/skillpack/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        496
+      ]
+    },
+    {
+      "path": "server/skillpack/tests.ts",
+      "category": "private-key",
+      "lines": [
+        710
+      ]
+    },
+    {
+      "path": "server/skillpack/tests.ts",
+      "category": "github-token",
+      "lines": [
+        709
+      ]
+    },
+    {
+      "path": "server/skillpack/tests.ts",
+      "category": "aws-key",
+      "lines": [
+        708
+      ]
+    },
+    {
+      "path": "server/skillpack/tests.ts",
+      "category": "shell-execution",
+      "lines": [
+        369,
+        409,
+        412,
+        419,
+        428,
+        432,
+        437,
+        439,
+        449,
+        473
+      ]
+    },
+    {
+      "path": "server/slides-show/slides-show-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        80
+      ]
+    },
+    {
+      "path": "server/spaces/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        535
+      ]
+    },
+    {
+      "path": "server/spaces/share-things-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        153
+      ]
+    },
+    {
+      "path": "server/spaces/share.ts",
+      "category": "shell-execution",
+      "lines": [
+        990
+      ]
+    },
+    {
+      "path": "server/spaces/transfer/carry-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        110,
+        287,
+        288
+      ]
+    },
+    {
+      "path": "server/spaces/transfer/hub-e2e.mjs",
+      "category": "shell-execution",
+      "lines": [
+        111,
+        126,
+        281,
+        369,
+        617,
+        944
+      ]
+    },
+    {
+      "path": "server/spaces/transfer/walk-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        62,
+        162,
+        219
+      ]
+    },
+    {
+      "path": "server/spaces/transfer/walk.ts",
+      "category": "shell-execution",
+      "lines": [
+        63
+      ]
+    },
+    {
+      "path": "server/startup.ts",
+      "category": "shell-execution",
+      "lines": [
+        19
+      ]
+    },
+    {
+      "path": "server/stream-run.ts",
+      "category": "shell-execution",
+      "lines": [
+        24
+      ]
+    },
+    {
+      "path": "server/suggest/adopt.ts",
+      "category": "shell-execution",
+      "lines": [
+        41
+      ]
+    },
+    {
+      "path": "server/suggest/suggest-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        991,
+        992
+      ]
+    },
+    {
+      "path": "server/swarm/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        563
+      ]
+    },
+    {
+      "path": "server/system.ts",
+      "category": "shell-execution",
+      "lines": [
+        28
+      ]
+    },
+    {
+      "path": "server/terminals.ts",
+      "category": "shell-execution",
+      "lines": [
+        43,
+        137,
+        188
+      ]
+    },
+    {
+      "path": "server/tui/areas/terminal.ts",
+      "category": "shell-execution",
+      "lines": [
+        16,
+        44,
+        97
+      ]
+    },
+    {
+      "path": "server/tui/chat.ts",
+      "category": "shell-execution",
+      "lines": [
+        1537,
+        1725
+      ]
+    },
+    {
+      "path": "server/tui/client.ts",
+      "category": "shell-execution",
+      "lines": [
+        117,
+        157
+      ]
+    },
+    {
+      "path": "server/tui/commands.ts",
+      "category": "shell-execution",
+      "lines": [
+        434,
+        475,
+        483
+      ]
+    },
+    {
+      "path": "server/tui/completion-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        175,
+        209
+      ]
+    },
+    {
+      "path": "server/tui/tui-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        910,
+        917,
+        1146,
+        1716
+      ]
+    },
+    {
+      "path": "server/update-progress-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        280
+      ]
+    },
+    {
+      "path": "server/updates.ts",
+      "category": "shell-execution",
+      "lines": [
+        167,
+        687
+      ]
+    },
+    {
+      "path": "server/upstream-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        45,
+        48,
+        256
+      ]
+    },
+    {
+      "path": "server/upstream.ts",
+      "category": "shell-execution",
+      "lines": [
+        17
+      ]
+    },
+    {
+      "path": "server/verify-env-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        46,
+        73,
+        157,
+        180
+      ]
+    },
+    {
+      "path": "server/voice/fetch.ts",
+      "category": "shell-execution",
+      "lines": [
+        94,
+        141
+      ]
+    },
+    {
+      "path": "server/webapps/backups.ts",
+      "category": "shell-execution",
+      "lines": [
+        84
+      ]
+    },
+    {
+      "path": "server/webapps/build-box-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        119
+      ]
+    },
+    {
+      "path": "server/webapps/build-box.ts",
+      "category": "shell-execution",
+      "lines": [
+        184
+      ]
+    },
+    {
+      "path": "server/webapps/build.ts",
+      "category": "shell-execution",
+      "lines": [
+        240
+      ]
+    },
+    {
+      "path": "server/webapps/contract-check-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        112,
+        285,
+        289
+      ]
+    },
+    {
+      "path": "server/webapps/contract-check.ts",
+      "category": "shell-execution",
+      "lines": [
+        539,
+        571,
+        678
+      ]
+    },
+    {
+      "path": "server/webapps/contract-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        610
+      ]
+    },
+    {
+      "path": "server/webapps/fixtures/apps/crews/test/app.test.js",
+      "category": "shell-execution",
+      "lines": [
+        16
+      ]
+    },
+    {
+      "path": "server/webapps/fixtures/apps/food-bank/test/app.test.js",
+      "category": "shell-execution",
+      "lines": [
+        17
+      ]
+    },
+    {
+      "path": "server/webapps/host-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        353
+      ]
+    },
+    {
+      "path": "server/webapps/host.ts",
+      "category": "shell-execution",
+      "lines": [
+        385
+      ]
+    },
+    {
+      "path": "server/webapps/pagechecks/browser.ts",
+      "category": "shell-execution",
+      "lines": [
+        135
+      ]
+    },
+    {
+      "path": "server/webapps/pagechecks/pagechecks-proof-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        96,
+        101
+      ]
+    },
+    {
+      "path": "server/webapps/pagechecks/pagechecks-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        379,
+        389
+      ]
+    },
+    {
+      "path": "server/webapps/proc.ts",
+      "category": "shell-execution",
+      "lines": [
+        23
+      ]
+    },
+    {
+      "path": "server/webapps/remote/backup-program.ts",
+      "category": "shell-execution",
+      "lines": [
+        29,
+        89,
+        189,
+        255,
+        298
+      ]
+    },
+    {
+      "path": "server/webapps/remote/firstboot-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        27,
+        100,
+        104
+      ]
+    },
+    {
+      "path": "server/webapps/remote/hosts.ts",
+      "category": "shell-execution",
+      "lines": [
+        121
+      ]
+    },
+    {
+      "path": "server/webapps/remote/launch-proof-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        64,
+        169,
+        239,
+        446,
+        447,
+        463
+      ]
+    },
+    {
+      "path": "server/webapps/remote/remote-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        77,
+        79,
+        156,
+        260,
+        338,
+        379,
+        393,
+        425,
+        647,
+        668,
+        671,
+        757
+      ]
+    },
+    {
+      "path": "server/webapps/remote/ssh.ts",
+      "category": "shell-execution",
+      "lines": [
+        143,
+        186,
+        211
+      ]
+    },
+    {
+      "path": "server/webapps/server-proof-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        56,
+        57,
+        147
+      ]
+    },
+    {
+      "path": "server/webapps/simple-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        166
+      ]
+    },
+    {
+      "path": "server/webapps/steps.ts",
+      "category": "shell-execution",
+      "lines": [
+        47,
+        70
+      ]
+    },
+    {
+      "path": "server/webapps/sweep-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        58,
+        63,
+        70,
+        95,
+        116
+      ]
+    },
+    {
+      "path": "server/webapps/sweep.ts",
+      "category": "shell-execution",
+      "lines": [
+        45
+      ]
+    },
+    {
+      "path": "server/webapps/walk-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        195,
+        196
+      ]
+    },
+    {
+      "path": "server/wiki/areas/build-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        62
+      ]
+    },
+    {
+      "path": "server/wiki/core-test.ts",
+      "category": "github-token",
+      "lines": [
+        84
+      ]
+    },
+    {
+      "path": "server/wiki/core-test.ts",
+      "category": "aws-key",
+      "lines": [
+        31
+      ]
+    },
+    {
+      "path": "server/wiki/deliver-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        187,
+        190,
+        191
+      ]
+    },
+    {
+      "path": "server/wiki/digest/commits.ts",
+      "category": "shell-execution",
+      "lines": [
+        36
+      ]
+    },
+    {
+      "path": "server/wiki/digest/digest-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        94,
+        187
+      ]
+    },
+    {
+      "path": "server/wiki/digest/drift.ts",
+      "category": "shell-execution",
+      "lines": [
+        32
+      ]
+    },
+    {
+      "path": "server/wiki/digest/inputs-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        337
+      ]
+    },
+    {
+      "path": "server/wiki/digest/pick-drift-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        141,
+        142
+      ]
+    },
+    {
+      "path": "server/wiki/digest/revise-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        41,
+        43
+      ]
+    },
+    {
+      "path": "server/wiki/digest/split-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        212,
+        213
+      ]
+    },
+    {
+      "path": "server/wiki/document-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        25
+      ]
+    },
+    {
+      "path": "server/wiki/integration-test.ts",
+      "category": "aws-key",
+      "lines": [
+        50
+      ]
+    },
+    {
+      "path": "server/wiki/plans/revision.ts",
+      "category": "shell-execution",
+      "lines": [
+        221
+      ]
+    },
+    {
+      "path": "server/wiki/roots-test.ts",
+      "category": "private-key",
+      "lines": [
+        21
+      ]
+    },
+    {
+      "path": "server/wiki/session/codex-hook.ts",
+      "category": "dynamic-code",
+      "lines": [
+        11
+      ]
+    },
+    {
+      "path": "server/wiki/session/codex-live-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        39,
+        119
+      ]
+    },
+    {
+      "path": "server/wiki/session/compaction-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        15,
+        60,
+        64
+      ]
+    },
+    {
+      "path": "server/wiki/session/index.ts",
+      "category": "shell-execution",
+      "lines": [
+        75
+      ]
+    },
+    {
+      "path": "server/wiki/settings/settings-test.ts",
+      "category": "shell-execution",
+      "lines": [
+        51,
+        53
+      ]
+    },
+    {
+      "path": "shared/page-db.ts",
+      "category": "dynamic-code",
+      "lines": [
+        3977
+      ]
+    },
+    {
+      "path": "shared/snap-test.ts",
+      "category": "dynamic-code",
+      "lines": [
+        121
+      ]
+    },
+    {
+      "path": "skills/web-app-builder/references/hydor-check.mjs",
+      "category": "shell-execution",
+      "lines": [
+        1030,
+        1060,
+        1154
+      ]
+    },
+    {
+      "path": "web/src/features/webapps/simple/screens.test.ts",
+      "category": "private-key",
+      "lines": [
+        187
+      ]
+    },
+    {
+      "path": "website/blog/shots/dynamic-uis-clips.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        180,
+        187,
+        201,
+        264,
+        347,
+        379,
+        399,
+        433
+      ]
+    },
+    {
+      "path": "website/blog/shots/dynamic-uis-clips.mjs",
+      "category": "shell-execution",
+      "lines": [
+        156,
+        160,
+        161
+      ]
+    },
+    {
+      "path": "website/blog/shots/dynamic-uis.mjs",
+      "category": "dynamic-code",
+      "lines": [
+        70,
+        73,
+        92,
+        184,
+        187,
+        226,
+        251,
+        254
+      ]
+    },
+    {
+      "path": "website/build.mjs",
+      "category": "shell-execution",
+      "lines": [
+        354
+      ]
+    },
+    {
+      "path": "website/film.mjs",
+      "category": "shell-execution",
+      "lines": [
+        40,
+        45,
+        64
+      ]
+    },
+    {
+      "path": "website/i18n-test.mjs",
+      "category": "shell-execution",
+      "lines": [
+        116
+      ]
+    }
+  ]
+}

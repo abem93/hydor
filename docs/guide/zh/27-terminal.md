@@ -74,7 +74,7 @@ hydor completion install
 - 之后请打开一个新的终端。重复运行不会重复修改。
 - `hydor completion bash`（或 `zsh`、`fish`）会改为打印脚本，你可以把它放在任何位置：`source <(hydor completion bash)`。
 
-之后，按 Tab 就能补全你输入的内容：命令、它们的动词和选项，以及它们所接受的对象。
+之后，按 Tab 就能补全你输入的内容：命令、它们的动词和选项，以及它们所接受的对象。 Tab 补全也支持 macOS 自带的 Bash。升级后再次运行 `hydor completion install`，即可更新已安装的脚本。
 
 - 在 `hydor show ` 或 `hydor send ` 之后，它会列出你的会话的键，每个都带有标题。
 - 在 `--model` 之后它会列出模型，在 `--as` 之后列出你的智能体，在 `--cwd` 之后列出文件夹。
@@ -613,6 +613,8 @@ hydor --server https://hydor.example.com --token acm_… sessions
 - 在较窄的终端中，列表会整列省略（先是描述，再是地址或时长等其他列），而不是把名称和标题截短。
 
 在无法显示符号的环境中（Linux 控制台、非 UTF-8 的区域设置以及旧版 Windows 控制台），命令会改用普通字符绘制：方框用 `+-|`，提示符用 `>`，标记用 `*`、`+` 和 `x`，标志用 HYDOR。
+
+欢迎框会缩短过长的文件夹路径，同时保留 Git 分支；使用纯 ASCII 符号时也能适应终端宽度。
 
 - `HYDOR_ASCII=1` 会在任何地方开启这一模式，`HYDOR_ASCII=0` 则会将其关闭。
 - 写入文件或交给其他程序的输出会保留其中的符号，除非设置了 `HYDOR_ASCII=1`。

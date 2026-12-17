@@ -239,7 +239,7 @@ test('modes: the parent’s, never freer (plan < ask < edits < auto < full)', ()
 });
 
 test('start_child_session: Custom with a named model, the parent’s folder, a mode no freer, a card in the parent’s turn', async () => {
-  const out = await call('claude:p', 'start_child_session', { brief: 'Count the words in every chapter and report a table.', agent: 'custom', model: 'qwen3-coder', title: 'Count words' });
+  const out = await call('claude:p', 'start_child_session', { brief: 'Count the words in every chapter and report a table.', agent: 'custom', model: 'qwen3-coder', title: 'Count words', sidebar_role: 'task' });
   const o = sessions.created.at(-1)!;
   assert.equal(o.agent, 'acp');
   assert.equal(o.acpAgent, 'console');
@@ -251,7 +251,7 @@ test('start_child_session: Custom with a named model, the parent’s folder, a m
   assert.equal(o.person, undefined);
   assert.equal(o.remember, false);
   assert.equal(o.prompt, 'Count the words in every chapter and report a table.');
-  assert.deepEqual(o.extra, { parent: 'claude:p' });
+  assert.deepEqual(o.extra, { parent: 'claude:p', sidebarRole: 'task' });
   const key = /Started Hydor subagent (\S+):/.exec(out)?.[1];
   assert.equal(key, 'acp:child1');
   assert.equal(parentOf(db, key!), 'claude:p');
@@ -341,7 +341,7 @@ test('a child gets a share of the parent’s cap; none when the cap is spent', a
   await call('codex:q', 'start_child_session', { brief: 'Find trains.', agent: 'custom', model: 'llama3' });
   const o = sessions.created.at(-1)!;
   // Spent $1 of $5: (5 - 1) / (4 + 1).
-  assert.deepEqual(o.extra, { parent: 'codex:q', capUsd: 0.8 });
+  assert.deepEqual(o.extra, { parent: 'codex:q', sidebarRole: 'internal', capUsd: 0.8 });
   assert.equal(o.mode, 'full');
   db.prepare("update sessions set tokens_in = 600000 where key = 'codex:q'").run();
   await assert.rejects(call('codex:q', 'start_child_session', { brief: 'more', agent: 'custom', model: 'llama3' }), /spending cap is reached \(\$6\.00 of \$5\.00\)/);
@@ -752,7 +752,7 @@ test('an agent’s highest tier for helpers: asked for above it, or none asked, 
   const t = tool(k, 'start_child_session');
   assert.match(t.description, /A Hydor subagent never thinks with a tier above standard\./);
   assert.match(t.description, /^Hand a self-contained part of the job to a Hydor subagent: a new session of its own that works on it in parallel\./);
-  assert.match(t.description, /The user sees each one as a Hydor subagent \(a card in this conversation, a row in the tray above the message box, under this session in the sidebar\), and can open it\. Subagents here are Hydor’s alone/);
+  assert.match(t.description, /Internal support work \(including adversarial reviews\) stays out of the sidebar/);
   assert.deepEqual((t.inputSchema as any).properties.tier.enum, ['quick', 'standard']);
 });
 
@@ -947,7 +947,7 @@ test('as: one of the user’s agents works the part, with its own settings and t
   assert.equal(o.model, 'haiku');
   // Its own mode, stricter than the parent's.
   assert.equal(o.mode, 'default');
-  assert.deepEqual({ ...o.extra, stepUp: undefined }, { parent: k, assistant: translator.id, connections: { deepl: true }, stepUp: undefined });
+  assert.deepEqual({ ...o.extra, stepUp: undefined }, { parent: k, sidebarRole: 'internal', assistant: translator.id, connections: { deepl: true }, stepUp: undefined });
   assert.equal((o.extra?.stepUp as { tier: string }).tier, 'quick');
   assert.match(out, /Translator · Claude Code · haiku · Quick/);
   const d = notesOf(db, k, 'child').at(-1)!.data as ChildNote;

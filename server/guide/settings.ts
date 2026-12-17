@@ -176,6 +176,7 @@ const DEVICE_SET: Record<string, string> = {
   enter: 'PUT /device { enter: "join"|"queue" }',
   suggestions: 'PUT /device { terminalSuggestions: true|false }',
   'word-suggestions': 'PUT /device { wordSuggestions: true|false }',
+  'hide-scheduled-runs-in-active': 'PUT /device { hideScheduledRunsInActive: true|false }',
   'technical-details': 'PUT /device { technicalDetails: true|false }',
   'quick-ask-shortcut': 'PUT /device { quickShortcut: "CommandOrControl+Shift+Space" (an accelerator: modifiers and a key), or "off" } (the desktop app’s; a shortcut another app holds is reported by the app in Settings)',
   dictation: 'PUT /device { dictation: "browser"|"server" }',
@@ -209,6 +210,8 @@ function deviceValue(r: Row, d?: DeviceReport): unknown {
       return s.terminalSuggestions;
     case 'word-suggestions':
       return s.wordSuggestions;
+    case 'hide-scheduled-runs-in-active':
+      return s.hideScheduledRunsInActive;
     case 'technical-details':
       return s.technicalDetails;
     case 'quick-ask-shortcut':
@@ -243,6 +246,8 @@ export function deviceBody(r: Row, v: unknown): Record<string, unknown> | null {
       return { terminalSuggestions: yes(v) };
     case 'word-suggestions':
       return { wordSuggestions: yes(v) };
+    case 'hide-scheduled-runs-in-active':
+      return { hideScheduledRunsInActive: yes(v) };
     case 'technical-details':
       return { technicalDetails: yes(v) };
     case 'quick-ask-shortcut':

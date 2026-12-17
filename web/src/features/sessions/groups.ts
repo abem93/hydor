@@ -1,4 +1,4 @@
-// The sidebar's groups of sessions: Active, Pinned, the folders you made, a group for each space and for each folder you
+// The sidebar's groups of sessions: Pinned, Active, the folders you made, a group for each space and for each folder you
 // work in, then the rest by day (Today, Yesterday, This week, months, years), and Snoozed at the bottom. Spaces' and
 // folders' groups come by their newest session, or in the order you dragged them into (any you never moved first). A
 // space's sessions are in its group from the first; a folder needs two sessions for one, and a session in a worktree
@@ -18,7 +18,7 @@
 // pinned one; else its folder you made, else its project's group, else its folder on disk's (counting towards its two,
 // as before). Never in a day's group: there Active is its only place. A snoozed session is in Snoozed alone, and a
 // pinned one that is not active in Pinned alone.
-import { isChatgptProjectFolder, type FolderOrigin, type SessionFolder } from '@shared/sidebar';
+import { importedHelper, scheduledRun, isChatgptProjectFolder, type FolderOrigin, type SessionFolder } from '@shared/sidebar';
 import type { SpaceView } from '@shared/spaces';
 import type { SessionSummary } from '@shared/types';
 import { basename, dayGroup, dirname, inside, isWinPath, joinPath, pathParts, sepOf } from '../../lib/format';
@@ -109,7 +109,7 @@ export function workFolder(s: SessionSummary): string | undefined {
   return dir ? trim(dir) : undefined;
 }
 
-const RANK: Record<GroupKind, number> = { active: 0, pinned: 1, box: 2, space: 3, folder: 3, day: 4, snoozed: 5 };
+const RANK: Record<GroupKind, number> = { active: 1, pinned: 0, box: 2, space: 3, folder: 3, day: 4, snoozed: 5 };
 
 /** The folder you put a session in, by its id. */
 export const sessionFolderId = (s: SessionSummary): string | undefined => (typeof s.extra?.folder === 'string' ? s.extra.folder : undefined);
@@ -130,7 +130,7 @@ export const isPlaceKind = (kind: GroupKind) => kind === 'space' || kind === 'fo
 /**
  * The groups, in order, for sessions listed newest first. Spaces and folders come by their newest session, unless
  * `places` (their ids, as dragged: "space:<id>", "dir:<folder>") gives them a place: those come after the ones it
- * does not name, in its order. Each keeps its sessions newest first, as days do. Active, Pinned and Snoozed are left
+ * does not name, in its order. Each keeps its sessions newest first, as days do. Pinned, Active and Snoozed are left
  * in that order for the list to sort.
  */
 export function groupSessions(
@@ -138,6 +138,7 @@ export function groupSessions(
   o: {
     now: Date;
     byFolder: boolean;
+    hideScheduledRunsInActive?: boolean;
     spaces: SpaceView[] | null;
     unpicked: (dir: string) => boolean;
     places?: readonly string[];
@@ -219,7 +220,10 @@ export function groupSessions(
       else return false;
       return true;
     };
-    const active = s.resumeAt != null || hasBackgroundWork(s) || lastActivityAt(s) > t - ACTIVE_MS;
+    const scheduled = scheduledRun(s);
+    const hiddenScheduled = o.hideScheduledRunsInActive !== false && scheduled;
+    const helper = !scheduled && importedHelper(s);
+    const active = !hiddenScheduled && !helper && (s.resumeAt != null || hasBackgroundWork(s) || lastActivityAt(s) > t - ACTIVE_MS);
     // Snoozed ones wait at the bottom until their time (or until they need you).
     if (s.snoozedUntil && s.snoozedUntil > t) put(s, 'snoozed', 'snoozed', 'Snoozed');
     else if (active) {

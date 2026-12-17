@@ -8,9 +8,9 @@
 import fs from 'node:fs';
 import type { FastifyRequest } from 'fastify';
 import { HttpError } from '../auth.ts';
-import { askDesktop, onDesktop } from '../desktop.ts';
+import { answerDesktop, askDesktop, onDesktop } from '../desktop.ts';
 import type { Deps, Feature } from '../features/types.ts';
-import { clearActive, computerSettings, computerState, forgetSession, hooks, setComputerDeps, setComputerSettings, stopAll, wordsHere } from './access.ts';
+import { clearActive, computerSettings, computerState, forgetSession, hooks, setComputerDeps, setComputerSettings, stopAll, waitForInputRelease, wordsHere } from './access.ts';
 import { dropSteps, pruneSteps, readMarks, stepFile } from './steps.ts';
 import { computerInstructions, computerTools, forgetGeometry } from './tools.ts';
 import type { DB } from '../db.ts';
@@ -23,6 +23,7 @@ function routes(d: Deps) {
   app.get('/api/computer', async () => computerState(db));
   app.put('/api/computer/settings', async (req) => {
     setComputerSettings(db, (req.body ?? {}) as { enabled?: unknown });
+    await waitForInputRelease();
     return computerState(db);
   });
   /** Asks macOS for a permission: its own prompt the first time, then its System Settings at the right place. */
@@ -39,6 +40,7 @@ function routes(d: Deps) {
   });
   app.post('/api/computer/stop', async () => {
     stopAll();
+    await waitForInputRelease();
     return computerState(db);
   });
   /** A step's picture of the screen, for its row in the conversation; N.json says where its actions were on it ({ marks }). */
@@ -63,14 +65,20 @@ export const computer: Feature = {
   tools: (ctx) => (usable(ctx.deps.db) ? computerTools(ctx) : []),
   spawn: (s, d) => (usable(d.db) ? { guides: [{ tools: ['computer_screenshot', 'computer_act'], text: computerInstructions(undefined, s?.agent) }] } : undefined),
   // A turn's end: the agent is no longer at the computer.
-  turnEnd: (t) => clearActive(t.key),
+  turnEnd: async (t) => { clearActive(t.key); await waitForInputRelease(); },
+  async stop() { stopAll(); await waitForInputRelease(); },
   start(d) {
     setComputerDeps(d);
     pruneSteps();
     // Esc, Stop in the desktop app's menu bar or tray, or ⌘⇧Esc on a Mac.
-    onDesktop('computer-stop', () => {
-      if (stopAll()) d.broadcast({ t: 'toast', level: 'info', text: wordsHere().stopped });
-    });
+    const stop = async () => {
+      const stopped = stopAll();
+      await waitForInputRelease();
+      if (stopped) d.broadcast({ t: 'toast', level: 'info', text: wordsHere().stopped });
+      return { stopped };
+    };
+    onDesktop('computer-stop', stop);
+    answerDesktop('computer-stop', stop);
     d.sessions.on('live', (key: string, live: unknown) => {
       if (!live) {
         forgetSession(key);

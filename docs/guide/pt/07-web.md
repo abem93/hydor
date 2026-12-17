@@ -6,6 +6,10 @@ Também trata da página Navegador, um navegador seu no app para computador (aba
 
 ![Um agente que pesquisou na web, leu páginas e comparou o que encontrou em uma tabela](images/web.webp)
 
+Na versão candidata do Tauri para macOS, baixar um arquivo pelo próprio app abre **Save download**. Escolha um novo nome e local; cancelar não salva nada e arquivos existentes nunca são apagados para abrir espaço. Arquivos autenticados e exportações blob são aceitos. As abas do navegador mantêm seu fluxo de download pelo backend. Os testes isolados salvam apenas arquivos gerados em armazenamento temporário e nunca abrem uma janela do sistema; a janela real ainda precisa de teste físico antes da instalação.
+
+A versão candidata do Tauri para macOS aguarda os atalhos nativos de parada e o indicador visível de atividade antes de iniciar uma ação no computador. Se não puder confirmar que estão prontos ou que o indicador está oculto para uma captura, a ação é interrompida. Uma ação demorada mantém a sessão ativa. As verificações automáticas simulam os controles; as permissões, telas e teclas reais ainda precisam ser verificadas antes da instalação.
+
 ## Como os agentes pesquisam na web
 
 Todo agente que você executa aqui (Claude Code, Codex, Custom e agentes que falam ACP) recebe três ferramentas do app: uma pesquisa na web, uma forma de ler uma página e uma forma de encontrar imagens e vídeos de coisas. Elas funcionam do mesmo jeito seja qual for o modelo, então um modelo pequeno no seu próprio computador pesquisa tão bem quanto um grande.
@@ -1994,6 +1998,12 @@ Enquanto um agente usa o computador, o brilho e a nota dele aparecem, o ícone d
 
 Parar encerra o que o agente está fazendo e retira a permissão de todas as sessões: um agente que quiser o computador de novo pergunta de novo no cartão (“Você impediu o agente de usar o seu Mac. Deixar que continue?”). Desligar o **Uso do computador** faz o mesmo.
 
+Na versão candidata do Tauri, **Computer → Stop** usa um canal privado com o backend do próprio app e espera a confirmação de que as permissões das sessões foram revogadas. Encerrar o backend também as revoga. O controle do computador continua bloqueado até concluir a camada visual nativa, as verificações de permissões e os testes físicos das teclas de parada. Stop também retira os cartões de aprovação pendentes e cancela verificações ou ações que ainda aguardam execução; uma resposta atrasada não restaura o acesso. Os terminais das suas sessões continuam funcionando. O Tauri também exige confirmação nativa antes de liberar Escape ou ocultar sua camada visual; se a confirmação falhar, a ação no computador é recusada.
+
+A versão candidata do Tauri lê os estados de Acessibilidade e Gravação de Tela do macOS pelo canal privado do backend. Consultar o estado nunca pede permissão. Os botões existentes só podem solicitar essas duas permissões; servidores sem janela não têm esse acesso. Quando a permissão de tela não pode ser confirmada, o resultado é desconhecido, não concedido. Os avisos do sistema e o controle real ainda precisam de testes no dispositivo; testes isolados simulam permissões sem abrir avisos.
+
+Stop também espera que um botão mantido pressionado entre chamadas de ferramentas seja solto. Outra sessão só pode assumir a entrada depois da limpeza. Se ela falhar, Stop informa a falha e as teclas nativas de parada continuam ativas para você tentar de novo. A limpeza de uma ação antiga não pode soltar a entrada de uma sessão mais recente. Encerrar um turno, remover uma sessão ou desativar o uso do computador também agenda a limpeza.
+
 ## Pedir a um agente
 
 - “Mantenha o Naget Search em primeiro lugar e só use o DuckDuckGo se o Naget Search falhar.”
@@ -2089,3 +2099,8 @@ Parar encerra o que o agente está fazendo e retira a permissão de todas as ses
 - "Preencha para mim o formulário de cartão da biblioteca em riverside.example.org; vou acompanhar." (o ponteiro dele aparece na visualização ao vivo onde ele clica e digita)
 - "Abra o Notas no meu Mac e comece uma nota com a lista de compras de hoje."
 - "Abra o Bloco de Notas e anote a lista de compras de hoje." (no Windows; o brilho ao redor da tela aparece enquanto ele trabalha, o anel dele mostra onde ele aponta, e Esc o interrompe)
+- "Explique como parar o controle do computador no Tauri e por que uma sessão interrompida precisa da minha aprovação de novo."
+
+- "Confira as permissões do computador no Tauri sem solicitá-las e explique quais testes físicos ainda faltam."
+
+- "Explique onde o Tauri salva uma exportação do app e como isso difere de um download no navegador de uma sessão."

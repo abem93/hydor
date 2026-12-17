@@ -219,7 +219,7 @@ for(const s of page.sponsored)if(document.querySelector(s))out.sponsored++;
 document.documentElement.setAttribute('data-out',JSON.stringify(out));</script>`;
           const file = path.join(tmp, `${name}.html`);
           fs.writeFileSync(file, fs.readFileSync(path.join(fixtureDir, `${name}.html`), 'utf8').replace('</body>', () => `${script}</body>`));
-          const r = spawnSync(chrome.path, ['--headless', '--no-sandbox', '--disable-gpu', `--user-data-dir=${path.join(tmp, 'profile')}`, '--dump-dom', `file://${file}`], { encoding: 'utf8', timeout: 40_000 });
+          const r = spawnSync(chrome.path, ['--headless', '--no-sandbox', '--disable-gpu', '--disable-software-rasterizer', '--password-store=basic', '--use-mock-keychain', '--no-first-run', '--no-default-browser-check', `--user-data-dir=${path.join(tmp, 'profile')}`, '--dump-dom', `file://${file}`], { encoding: 'utf8', timeout: 40_000 });
           const m = /data-out='([^']*)'|data-out="([^"]*)"/.exec(r.stdout ?? '');
           assert.ok(m, `${name}: the page ran (${(r.stderr ?? '').slice(0, 200)})`);
           const out = JSON.parse((m[1] ?? m[2]).replace(/&quot;/g, '"').replace(/&amp;/g, '&')) as { sites: (string | null)[]; ai: number; sponsored: number };

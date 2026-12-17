@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
 import { keysSchema } from './keys.ts';
+import { checkRamNow, searchBudget } from './ram.ts';
 import { findNotes, memoryTuning } from './search.ts';
 import * as store from './store.ts';
 import { fake, NOW, scratch, T0, useFakeEmbedder, useRealEmbedder } from './synthetic.ts';
@@ -26,6 +27,9 @@ const word = () => Array.from({ length: 4 + Math.floor(rnd() * 7) }, () => 'abcd
 const VOCAB = Array.from({ length: 1500 }, word);
 const some = (n: number) => Array.from({ length: n }, () => VOCAB[Math.floor(rnd() * VOCAB.length)]).join(' ');
 
+// Let the asynchronous macOS reading settle before the promise-only timing loop.
+await checkRamNow();
+console.log(`search cache budget: ${searchBudget()} bytes`);
 useFakeEmbedder();
 const s = scratch();
 const { db } = s;

@@ -233,7 +233,7 @@ function show(n: NotifyEvent, on: string | null) {
   if (visible && document.hasFocus() && location.pathname === path) return;
   if (notifyPrefs().sound) chime(n.kind);
   if (visible) {
-    useToasts.getState().notice({ key: `${on ?? ''}/${n.key}`, agent: n.agent, kind: n.kind, title: n.title, body: n.body, machine: where, ...(n.watch ? { watch: true } : {}), open: () => goFull(path) });
+    useToasts.getState().notice({ key: `${on ?? ''}/${n.key}`, agent: n.agent, kind: n.kind, title: n.title, body: n.body, machine: where, ...(n.watch ? { watch: true } : {}), ...(n.system ? { system: true } : {}), open: () => goFull(path) });
   } else if (!pushOn && 'Notification' in window && Notification.permission === 'granted') {
     // The service worker shows pushed ones; without a subscription the page does it.
     const t = noticeText(n, tr);

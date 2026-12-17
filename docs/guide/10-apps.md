@@ -14,6 +14,8 @@ The services agents connect to are beside the apps: see [Connected apps, keys an
 
 ![Apps: your own and the ready-made ones, which come installed](images/apps.webp)
 
+The full macOS Tauri app also runs your web apps and development previews on this Mac.
+
 ## What an app is
 
 An app is a small tool for one job that helps you see and find information: you answer a few questions, its steps look things up and work them out, and the answer shows in a view made for it (maps, charts, tables, cards). Apps are small on purpose: each answers one kind of question well, rather than being a big program.
@@ -1618,6 +1620,8 @@ Some things change on the way in, and the card says which:
 
 A ready-made app's file says which app it is: where you uninstalled that app, installing the file brings it back (**Installed again**); where you have it, the file installs as a copy of your own, to change as you like.
 
+Downloading a web app’s code on macOS and Linux preserves filenames with spaces or line breaks. Linking its flows refuses moving an agent app’s folder inside itself, including when different paths point to the same folder.
+
 ## Ask an agent
 
 Agents in Hydor can make and run apps for you through its API, with your OK on a card. For example:
@@ -1678,3 +1682,6 @@ Agents in Hydor can make and run apps for you through its API, with your OK on a
 - "Which keys does my bike shop app still need before it can launch? Ask me for them."
 - "Add the app in my notes folder to Hydor, check its hydor.json and fix what fails."
 - "Which mail service should my bike shop app use? Let me pick." (the agent puts the choice on a card, then asks for its keys)
+
+- "Open my web app and its development preview on this Mac."
+- "Download this web app’s code and check that its source filenames are preserved."

@@ -1,0 +1,83 @@
+name: Tauri review candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      HYDOR_ISOLATED: '1'
+      HYDOR_EMBED: 'off'
+      HYDOR_SUGGEST: 'off'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+          cache: npm
+      - name: Private fixture profiles and unavailable default providers
+        run: |
+          echo "RUSTUP_HOME=${RUSTUP_HOME:-$HOME/.rustup}" >> "$GITHUB_ENV"
+          echo "CARGO_HOME=${CARGO_HOME:-$HOME/.cargo}" >> "$GITHUB_ENV"
+          hydor_ci_fixture=$(mktemp -d /tmp/hydor-tauri-ci.XXXXXX)
+          mkdir -p "$hydor_ci_fixture/home" "$hydor_ci_fixture/data" "$hydor_ci_fixture/claude" "$hydor_ci_fixture/codex"
+          echo "HYDOR_CI_FIXTURE=$hydor_ci_fixture" >> "$GITHUB_ENV"
+          echo "HOME=$hydor_ci_fixture/home" >> "$GITHUB_ENV"
+          echo "DATA_DIR=$hydor_ci_fixture/data" >> "$GITHUB_ENV"
+          echo "CLAUDE_CONFIG_DIR=$hydor_ci_fixture/claude" >> "$GITHUB_ENV"
+          echo "CODEX_HOME=$hydor_ci_fixture/codex" >> "$GITHUB_ENV"
+          echo "CLAUDE_BIN=$hydor_ci_fixture/unavailable-claude" >> "$GITHUB_ENV"
+          echo "CODEX_BIN=$hydor_ci_fixture/unavailable-codex" >> "$GITHUB_ENV"
+          echo "TMPDIR=/tmp" >> "$GITHUB_ENV"
+      - name: Dependencies, policy and shared checks
+        run: |
+          npm ci --no-audit --no-fund
+          node tauri-client/scripts/verify-fork-policy.mjs
+          npm run typecheck
+          npm run check -- server/tauri-environment-test.ts server/upstream-assessment-test.ts server/fork-release-policy-test.ts server/tauri-updates-test.ts server/agents/codex-commands-test.ts server/agents/codex-turn-order-test.ts server/agentchecks/standins/standins-test.ts server/guide/guide-test.ts server/find/find-test.ts --jobs=1
+          npm run build
+      - name: Locked native tests
+        run: cargo test --locked --manifest-path tauri-client/src-tauri/Cargo.toml
+      - name: Self-contained review bundle
+        run: |
+          desktop/scripts/stage.sh
+          node tauri-client/scripts/build-macos.mjs
+      - name: Packaged native acceptance with generated data only
+        env:
+          HYDOR_TEST_NO_KEYCHAIN: '1'
+        run: |
+          export HYDOR_TAURI_EXE="$GITHUB_WORKSPACE/tauri-client/src-tauri/target/release/bundle/macos/Hydor Tauri.app/Contents/MacOS/hydor-tauri"
+          export HYDOR_TEST_RUNTIME="$GITHUB_WORKSPACE/tauri-client/src-tauri/target/release/bundle/macos/Hydor Tauri.app/Contents/Resources/runtime"
+          test -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          node tauri-client/tests/native-workspace.mjs
+          HYDOR_RESPONSIVE_ONLY=1 HYDOR_RESPONSIVE_WIDTH=390 node tauri-client/tests/native-workspace.mjs
+          HYDOR_RESPONSIVE_ONLY=1 HYDOR_RESPONSIVE_WIDTH=390 HYDOR_RESPONSIVE_HEIGHT=480 node tauri-client/tests/native-workspace.mjs
+          HYDOR_RESPONSIVE_ONLY=1 HYDOR_RESPONSIVE_WIDTH=768 node tauri-client/tests/native-workspace.mjs
+          node tauri-client/tests/native-agent.mjs claude
+          node tauri-client/tests/native-agent.mjs codex
+          node tauri-client/tests/native-reopen.mjs
+      - name: Required native license texts before distributing artifacts
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const index = JSON.parse(fs.readFileSync('tauri-client/runtime/THIRD_PARTY_NOTICES/native/INDEX.json', 'utf8'));
+          if (!Array.isArray(index.records) || !Array.isArray(index.missingLicenseTexts)) throw Error('Missing native notice inventory');
+          if (index.missingLicenseTexts.length) throw Error(`${index.missingLicenseTexts.length} native packages still need license texts; no artifact upload`);
+          NODE
+      - name: Archive the verified review candidate
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent "tauri-client/src-tauri/target/release/bundle/macos/Hydor Tauri.app" "$RUNNER_TEMP/Hydor-Tauri-review.zip"
+          shasum -a 256 "$RUNNER_TEMP/Hydor-Tauri-review.zip" > "$RUNNER_TEMP/Hydor-Tauri-review.zip.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hydor-Tauri-review
+          path: |
+            ${{ runner.temp }}/Hydor-Tauri-review.zip
+            ${{ runner.temp }}/Hydor-Tauri-review.zip.sha256
+          if-no-files-found: error
+# Review artifact only: no release publication, update feed, installation or PR merge.

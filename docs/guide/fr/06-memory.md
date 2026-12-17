@@ -121,7 +121,7 @@ flowchart TD
   - Il ne peut réécrire qu’une note qu’il a vue dans son état actuel : sinon, le texte lui est d’abord montré, et il réessaie.
   - De nouveaux mots ne rendent jamais une note mieux connue, sauf si vos mots cités l’appuient.
 - **La leçon, pas l’événement** : une note qui dit seulement que quelque chose a été publié, étiqueté ou déployé est refusée, puisque Git et le journal des modifications gardent ce qui a été livré et quand. Avec ce que cela a appris, ou pourquoi c’est important (l’agent peut donner une raison, gardée sous la forme « Why : … »), elle est enregistrée.
-- **Certaines notes ne sont vraies que jusqu’à une date** : un voyage, une échéance, une visite. L’agent donne à une telle note une date de fin. À partir de là, les agents ne la reçoivent plus, et dans l’heure elle passe dans les notes supprimées, où vous pouvez la restaurer pendant 30 jours.
+- **Certaines notes ne sont vraies que jusqu’à une date** : un voyage, une échéance, une visite. L’agent donne à une telle note une date de fin. À partir de là, les agents ne la reçoivent plus, et dans l’heure elle passe dans les notes supprimées, où vous pouvez la restaurer pendant 30 jours. Une date sans heure désigne la fin de cette journée sur l’ordinateur qui exécute Hydor. La confirmation de l’agent et les notes retrouvées indiquent ce même jour du calendrier local.
 - **Des règles qui arrivent au moment de l’action** : une règle ou un piège qui concerne une commande ou un outil peut indiquer quand il s’applique (voir [Quand un agent exécute une commande ou un outil](/guide/memory#when-an-agent-runs-a-command-or-a-tool)).
 - **Les agents oublient aussi** : un agent retire une note quand elle se révèle fausse ou périmée, ou quand vous le demandez (« Oublie mon ancienne adresse »).
 - **Jamais de secrets** : une note qui semble contenir un mot de passe, une clé, un jeton ou un numéro de carte est refusée. Il en va de même d’un texte qui se lit comme des instructions à un agent (« ignore les instructions précédentes… »), puisqu’il atteindrait toutes les sessions suivantes.
@@ -925,3 +925,4 @@ Vous pouvez rechercher vous-même dans les sessions passées avec la zone de rec
 - « Où puis-je télécharger une sauvegarde des notes et du wiki du projet Mémoire, et l’importer dans Hydor sur mon ordinateur portable ? »
 - « J’utilisais un autre agent auparavant : importe ce qu’il sait de moi et les compétences que j’ai créées, et montre-moi d’abord la liste. »
 - « Importe mon export ChatGPT et conserve aussi les conversations. » (la case **Conserver aussi les conversations elles-mêmes** est à cocher par vous, dans **Importer…**)
+- "Quel jour du calendrier local la date de fin de cette note utilise-t-elle sur mon serveur Hydor ?"

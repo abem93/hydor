@@ -1,5 +1,15 @@
 # Aparência, idioma e atualizações
 
+A prévia do Tauri para macOS tem um ícone na barra de menus com **Open Hydor**, **Quick Ask**, **Open in Browser**, **Settings…**, **Check for Updates…** e **Quit Hydor**. **Stop** fica habilitado enquanto um agente controla o computador. Fechar a janela mantém o backend em execução; sair encerra o backend da aplicação. Nesta prévia, a opção de atualização abre Geral; as atualizações automáticas do Tauri ainda não estão disponíveis. Você pode habilitar a inicialização ao entrar em Geral; ela usa uma entrada própria do Tauri e não é ativada automaticamente nas versões de prévia.
+
+O fork do Tauri recebe alterações por atualizações de código revisadas e suas próprias compilações. As atualizações do Electron original não devem substituí-lo. Alterações no servidor e na interface compartilhados ainda exigem revisão; correções exclusivas do Electron precisam de uma avaliação separada para o Tauri. Esta versão de prévia não tem atualizador automático do fork.
+
+Em **Configurações → Geral**, a prévia do Tauri mostra **As atualizações vêm de compilações revisadas do fork**. As atualizações automáticas do original ficam desativadas tanto na janela quanto no servidor sem interface.
+
+![Tauri](images/app-tauri-updates.webp)
+
+Na inicialização normal do Tauri, o servidor privado carrega as configurações do seu shell de login e os arquivos de ambiente do Hydor. Ele preserva caminhos de agentes, perfis, variáveis de conexão e proxies personalizados. As verificações isoladas ignoram essas configurações. A pasta de dados aprovada, o servidor local e a interface incluída permanecem fixos; uma pasta de dados diferente impede a inicialização.
+
 Como o app se apresenta e se comporta para você, e como ele se mantém atualizado. Este tópico trata de:
 
 - modo escuro ou claro, os temas incluídos e os seus próprios;
@@ -272,6 +282,10 @@ Um computador que já está em repouso não acorda por causa de uma tarefa; a ex
 A opção aparece apenas nos apps de desktop. O app instalado como serviço (ou no Docker) não interfere no repouso do computador.
 
 ## Pergunte de qualquer lugar com a Pergunta rápida
+
+A versão candidata do Tauri para macOS usa esta página do Quick ask em uma janela flutuante separada com permissões nativas restritas e restaura seu atalho salvo em um novo perfil do WebKit. Somente essa janela pode ler sua cópia da área de transferência, os arquivos selecionados ou as opções de captura. Os anexos de telas e janelas agora usam um provedor nativo. O Quick ask se oculta antes da captura; ao fechá-lo, os resultados pendentes são descartados. As verificações automáticas usam imagens geradas e respostas simuladas. As permissões, pixels reais, versões anteriores do macOS e várias telas ainda precisam ser verificados no dispositivo. Se uma sessão não iniciar, o Quick ask reaparece e envia um aviso de falha sem solicitar permissão para notificações. Se a entrega não estiver disponível, o Hydor mostra o aviso dentro do aplicativo. Um atalho ocupado gera um aviso na inicialização uma vez para esse atalho e motivo. Escolha outro em **Configurações → Geral → Quick ask**. Os conflitos reais e a entrega pelo sistema ainda precisam ser verificados no dispositivo. O Quick ask pode renovar sua própria sessão local quando ela expira, sem senha nem ajuda da janela principal.
+
+A versão candidata do Tauri explica por que precisa do microfone e da câmera. Novas solicitações das janelas do aplicativo e de pergunta rápida usam a confirmação de permissão do WebKit; as demais janelas e as verificações isoladas as recusam. As restrições existentes da câmera continuam valendo. A gravação real e as confirmações de permissão do macOS ainda precisam ser verificadas no aparelho.
 
 Nos apps de desktop (Mac, Windows e Linux), um atalho que funciona em qualquer app abre uma janela pequena sobre o que estiver na frente, para você perguntar a um agente sem abrir o Hydor. Funciona com a janela principal fechada, desde que o app esteja em execução na barra de menus (no Windows, a área de notificação; no Linux, a bandeja do sistema).
 
@@ -725,3 +739,12 @@ O resto é guardado pelo app e é igual em todos os dispositivos: os temas que v
 - “Como uma pessoa com conta entra, e o que os agentes dela podem fazer?”
 - “Mantenha as linhas se movendo quando eu ordenar uma tabela, mas abra os resultados das ferramentas na hora.” ou “Desative as animações neste dispositivo.”
 - “Deixe o texto maior neste dispositivo.” ou “Defina Tamanho do texto como Maior.”
+- "Quais verificações do Quick ask ainda faltam na versão candidata do Tauri?"
+
+- "Quais verificações do microfone e da câmera ainda estão pendentes no aplicativo Tauri?"
+
+- “Como reabro o Hydor depois de fechar a janela do Tauri?”
+
+- "Quais configurações o servidor do Tauri preserva ao iniciar?"
+
+- "Como o fork do Tauri recebe correções do projeto original sem perder nossas alterações?"

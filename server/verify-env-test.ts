@@ -13,7 +13,7 @@ import path from 'node:path';
 import { APP_ROOT } from './config.ts';
 
 const script = path.join(APP_ROOT, 'scripts', 'verify-env');
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-verify-env-test-'));
+const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-verify-env-test-')));
 const base = path.join(tmp, 'base');
 const tree = path.join(tmp, 'tree');
 fs.mkdirSync(base);

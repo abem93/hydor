@@ -151,9 +151,9 @@ Veja [Encontre as sessões de um agente](/guide/agents#find-an-agents-sessions) 
 
 Abaixo de **Nova sessão** está cada sessão, em grupos:
 
-- **Ativas**: todas as sessões com atividade nos últimos cinco minutos, aqui ou no VS Code ou em um terminal, inclusive as que já terminaram. Veja [O que permanece em Ativas](#what-stays-in-active).
 - **Fixados**: as sessões que você fixou, na ordem em que você as arrasta.
   - Arraste uma sessão dos grupos abaixo para cá para fixá-la. As linhas em **Fixados** também podem ser arrastadas para uma pasta do projeto delas ou para o título de outro projeto, e continuam fixadas.
+- **Ativas**: todas as sessões com atividade nos últimos cinco minutos, aqui ou no VS Code ou em um terminal, inclusive as que já terminaram. Veja [O que permanece em Ativas](#what-stays-in-active).
   - Clique no título para recolhê-lo; enquanto ele está recolhido, ao arrastar uma sessão aparece uma caixa **Solte aqui para fixar** abaixo do título para soltá-la.
 - **Pastas**: as pastas que você mesmo criou para sessões que não estão em nenhum projeto, se você criou alguma (veja [Organize sessões em pastas](#sort-sessions-into-folders)). Fica acima de **Projetos**.
 - **Projetos**: um grupo para cada um dos seus projetos que tem sessões, e para cada pasta sua em que duas ou mais sessões trabalham, sob o nome dela.

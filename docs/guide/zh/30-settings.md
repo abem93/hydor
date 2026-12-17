@@ -22,6 +22,7 @@
 - [**文字大小**](/settings?s=general&find=Text%20size)：此设备上消息、帮助页面和输入框的文字大小：默认、较大或更大。
 - [**智能体工作时发送**](/settings?s=general&find=Sending%20while%20an%20agent%20works)：Enter 加入正在进行的这一轮，或等它结束。
 - [**终端建议**](/settings?s=general&find=Terminal%20suggestions)：终端中光标后的灰色补全建议。
+- [**在活跃中隐藏计划运行**](/settings?s=general&find=Hide%20scheduled%20runs%20in%20Active)：仅在“活跃”中隐藏计划运行，保留其项目或日期分组。
 - [**技术细节**](/settings?s=general&find=Technical%20details)：用大白话呈现网页应用，或同时显示文件、命令和日志。
 - [**用量限制解除后继续**](/settings?s=general&find=Resume%20after%20usage%20limits)：在套餐额度重置一分钟后继续会话。
 - [**标题规则**](/settings?s=general&find=Title%20rules)：用文字规则设定新会话的命名方式：日期前缀、工单编号、语言。
@@ -30,7 +31,7 @@
 - [**开机时启动**](/settings?s=general&find=Start%20when%20this%20computer%20starts)：电脑启动时自动启动本应用。
 - [**让电脑保持唤醒**](/settings?s=general&find=Keep%20the%20computer%20awake)：在桌面应用中，智能体工作时和定时任务运行前，电脑不会自行进入睡眠。
 - [**快速提问快捷键**](/settings?s=general&find=Quick%20ask%20shortcut)：在桌面应用中，一个能在任何应用里打开小窗口向智能体提问的快捷键，可附带剪贴板、截图或所选文件。
-- [**自动更新**](/settings?s=general&find=Update%20automatically)：自动安装新版本：桌面应用在新版本一发布时安装，并提前一分钟告诉你；从 git 安装的副本则在你一段时间没有使用时安装。
+- [**自动更新**](/settings?s=general&find=Update%20automatically)：自动安装新版本：桌面应用在新版本一发布时安装，并提前一分钟告诉你；从 git 安装的副本则在你一段时间没有使用时安装；Tauri 改用经过审核的分支构建。
 - [**Lean（证明检查器）**](/settings?s=general&find=Lean%20%28proof%20checker%29)：让智能体可以检查数学证明：Lean 接受的证明就是正确的。
 - [**添加 Mathlib**](/settings?s=general&find=Add%20Mathlib)：为 Lean 添加大多数数学内容所需的库。
 - [**开始导览**](/settings?s=general&find=Take%20the%20tour)：了解应用各部分的作用。

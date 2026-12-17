@@ -56,7 +56,7 @@ export class Browser {
     // WebGL in software (SwiftShader), which maps draw with: this browser only opens the app's own demo copy.
     const proc = spawn(
       chromePath(),
-      ['--no-sandbox', '--headless', `--user-data-dir=${dir}`, '--remote-debugging-port=0', '--hide-scrollbars', '--force-color-profile=srgb', '--disable-gpu', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--mute-audio', '--no-first-run', 'about:blank'],
+      ['--no-sandbox', '--headless', `--user-data-dir=${dir}`, '--remote-debugging-port=0', '--hide-scrollbars', '--force-color-profile=srgb', '--disable-gpu', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--mute-audio', '--no-first-run', '--password-store=basic', '--use-mock-keychain', 'about:blank'],
       { stdio: ['ignore', 'ignore', 'pipe'] },
     );
     // The browser goes with this script, however it ends: a crash before close(), or `timeout` / Ctrl+C stopping it.
@@ -65,7 +65,7 @@ export class Browser {
       try {
         proc.kill('SIGKILL');
       } catch {}
-      fs.rmSync(dir, { recursive: true, force: true });
+      try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}
     };
     process.once('exit', reap);
     for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
@@ -110,11 +110,15 @@ export class Browser {
     try {
       await this.conn.send('Browser.close');
     } catch {}
-    await sleep(300);
-    try {
-      this.proc.kill('SIGKILL');
-    } catch {}
-    fs.rmSync(this.dir, { recursive: true, force: true });
+    if (this.proc.exitCode === null && this.proc.signalCode === null) {
+      const gone = new Promise(resolve => this.proc.once('exit', resolve));
+      await Promise.race([gone, sleep(1500)]);
+      if (this.proc.exitCode === null && this.proc.signalCode === null) {
+        this.proc.kill('SIGKILL');
+        await Promise.race([gone, sleep(5000)]);
+      }
+    }
+    fs.rmSync(this.dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
 }
 

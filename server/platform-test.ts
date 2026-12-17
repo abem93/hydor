@@ -18,7 +18,7 @@ import { bashCommand, bashPath, isAbsPath, launch, linkPath, killTree, pathDirs,
 import { Runner } from './runner/client.ts';
 import { encodeFrame, FRAME_CONTROL, readAddress } from './runner/frames.ts';
 import { attachTerminal, createTerminal, killTerminal, listTerminals, paneContext, terminalHistory } from './terminals.ts';
-import { lowboxProblem, netCutAvailable, netRefused, sandboxAvailable, sandboxShell, wallsHit } from './agent/sandbox.ts';
+import { lowboxProblem, netCutAvailable, netRefused, sandboxAvailable, sandboxShell, wallsHit, writable } from './agent/sandbox.ts';
 
 if (!path.resolve(config.dataDir).startsWith(path.resolve(os.tmpdir())) && !config.dataDir.includes('hydor-test')) {
   console.error('Run with DATA_DIR in a scratch folder (…/hydor-test-platform), so the test touches no real data.');
@@ -229,8 +229,9 @@ if (!sb) {
   fs.writeFileSync(path.join(box, 'before.txt'), 'old\n');
   fs.mkdirSync(path.join(box, 'sub'));
   fs.writeFileSync(path.join(box, 'sub', 'deep.txt'), 'old\n');
-  // Outside: the home folder, which no sandbox lets a command change (the temporary folder is open to them all).
-  const away = fs.mkdtempSync(path.join(os.homedir(), '.hydor-sandbox-test-'));
+  // The isolated HOME is under /tmp, which commands may write. Use a generated checkout folder instead.
+  const away = fs.realpathSync(fs.mkdtempSync(path.join(process.cwd(), '.hydor-sandbox-test-')));
+  if (sb.kind === 'seatbelt') assert.ok(!writable(box).some((dir) => within(away, dir)), 'the denial fixture must be outside every writable sandbox root');
   fs.writeFileSync(path.join(away, 'existing.txt'), 'old\n');
   try {
     const shellOf = await sandboxShell(box, 'auto');

@@ -227,7 +227,7 @@ test('export fetches the format’s route and writes the bytes where asked', asy
     await run(f.conn, ['library', 'export', 'sunset']);
     assert.equal(fs.readFileSync(path.join(out, 'Sunset.png'), 'utf8'), 'PNGDATA');
     const j = await run(f.conn, ['library', 'export', 'q3', '--to', 'pdf', '-o', 'again.pdf', '--json']);
-    assert.deepEqual(j.json, [{ id: 'd0c1111111', file: path.join(out, 'again.pdf'), bytes: 9, format: 'pdf' }]);
+    assert.deepEqual(j.json, [{ id: 'd0c1111111', file: path.join(fs.realpathSync(out), 'again.pdf'), bytes: 9, format: 'pdf' }]);
   } finally {
     process.chdir(cwd);
   }

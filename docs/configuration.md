@@ -55,6 +55,7 @@ About `ALLOWED_ORIGINS`:
 
 | Variable | Default | What it does |
 | --- | --- | --- |
+| `HYDOR_WEB_DIST` | `dist/web` under the app root | External compiled web assets, resolved to an absolute path at backend startup. Keep the build matched to the backend release and in a trusted, user-owned folder. Changing this requires restarting a backend that supports this option; stock 0.156.0 does not read it. |
 | `DATA_DIR` | `~/.hydor` (`~/.web-agent` where an older install made it) | The app's own data (see below) |
 | `DEFAULT_CWD` | your home folder (`/workspace` in Docker) | Folder new sessions and terminals start in |
 | `IDLE_STOP_HOURS` | `3` | Stop an agent process after this long without activity (`0`: never). History is kept, and it resumes on the next message |
@@ -248,3 +249,26 @@ That password is the owner's. To let others use the same Hydor, the owner adds a
 - Accounts are kept in `DATA_DIR`'s database, and each account's agents work in a folder of their own there.
 
 See [Give other people accounts of their own](guide/21-app.md#give-other-people-accounts-of-their-own).
+
+`HYDOR_VAULT_PROVIDER=tauri` selects the separate native Keychain reference file, `vault.key.tauri.sealed`. Protected backends require the native host’s private fork/IPC channel; an environment variable or a generic CLI helper does not authorize vault access. Public production `--vault-helper` and `--backend-lease` entry points are disabled. `HYDOR_VAULT_HELPER` is not a supported production launch configuration.
+
+The windowless native host verifies its signed app bundle and runtime, owns the canonical data directory’s kernel lease, and launches the matching Node server itself. Its server uses normal web authentication and receives only the private vault channel, not desktop/OS-control privileges. Generated-data authentication, account decryption, task persistence and immediate crash recovery passed. Until complete original-key transfer and live handoff are verified, keep using the gated Tauri managed-app workflow and do not start a protected backend directly.
+
+Occupied headless server addresses are refused before opening SQLite. Missing provider, refused sealing/unsealing, failed readback, incomplete original-key coverage and invalid native metadata keep the vault locked without an implicit plaintext fallback. Existing Electron seals stay unchanged. These internal flags do not import keys or authorize a live switch: complete the reviews-idle, backup and verified-handoff requirements first.
+
+`HYDOR_DESKTOP_FLAVOR=tauri` keeps Tauri's login item separate from Electron's: `com.abraham.hydor-tauri.plist` on macOS, `hydor-tauri.desktop` on Linux, and **Hydor Tauri** in Windows' Run key. It does not select the vault provider or authorize a server handoff. The fork's bundled CLI opens its own app rather than starting another backend.
+
+
+The Tauri candidate’s native recovery import preserves every original vault key. Human-saved recovery files now include retained older keys after the current key; older single-key files are refused when incomplete. Generated-key tests passed complete import, original-seal preservation, readback and refusal to replace an existing native seal. Real recovery files remain human-only; no live key transfer or handoff has occurred.
+
+
+The candidate’s private native permission bridge inspects macOS Accessibility and Screen Recording access without prompting. Only the existing typed permission requests can open those system prompts/settings. Requests are bounded, expire, and belong to the current backend generation; no new frontend native command is exposed. Headless hosts cannot request permissions. Newer per-application Accessibility APIs are checked for all-application trust when available, with runtime symbol lookup for older macOS compatibility. Screen preflight failure reports unknown. Isolated native tests simulate permission inspection and requests; physical OS permission/overlay/control acceptance remains required before enabling computer control.
+
+
+The Tauri candidate now reuses Hydor’s desktop notice policy with macOS UserNotifications: explicit authorization/test, status, session replacement/removal, delivered-history clicks, foreground suppression and in-app fallback. Device notification commands have their own trusted-app route scope; file/control commands retain their explicit capability list, and shared/forwarded/API pages and auxiliary windows receive neither. Headless hosts use web notifications. Automated acceptance uses a simulated native center; real permissions, Focus/Dock behavior and actual system delivery remain physical release gates.
+
+The macOS Tauri candidate now handles downloads from the app UI with a native Save dialog, including authenticated files and blob exports. It never auto-opens a saved file or silently removes an existing destination. The session browser keeps its existing backend download workflow. Automated acceptance saves generated files only under temporary scratch data; physical Save-dialog acceptance is still required before installation.
+
+The managed Tauri backend loads your login-shell environment and then `~/.config/naget-agent.env` and `~/.config/hydor.env`, in that order, matching the desktop configuration. Custom agent executables, profiles, connection variables and proxies stay private to the backend. The app pins its approved data directory, loopback host, port and bundled web assets; a conflicting `DATA_DIR` refuses startup. Node startup hooks and native loader overrides are removed before starting the private supervisor and backend. Scratch runs never source login profiles or either configuration file.
+
+The Tauri GUI and headless backend now report `channel: fork-review`, skip stock feed checks and timers, refuse update/install/later through the stock routes, and keep automatic updates off without rewriting the saved Electron rollback preference. General displays fork build review status rather than a stock update offer. The guide's update image uses generated local metadata; native-workspace verifies the actual packaged backend/UI separately.

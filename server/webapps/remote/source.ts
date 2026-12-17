@@ -95,10 +95,10 @@ export function holdingValues(dir: string, files: string[], values: string[]): {
 export async function makeSourceTar(dir: string, files: string[], extras: Map<string, string>): Promise<{ file: string; folder: string; bytes: number }> {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "hydor-source-"));
   const list = path.join(folder, "files");
-  fs.writeFileSync(list, files.map((f) => `${f}\0`).join(""));
+  fs.writeFileSync(list, files.map((f) => `./${f}\0`).join(""));
   const tar = path.join(folder, "source.tar");
-  // --null with -T: names are taken as they are, never as options.
-  await run("tar", ["-cf", tar, "-C", dir, "--null", "--verbatim-files-from", "-T", list], { maxBuffer: 1 << 26 });
+  // NUL separators and ./ prefixes keep names literal; macOS tar lacks the GNU-only verbatim flag.
+  await run("tar", ["-cf", tar, "-C", dir, "--null", ...(process.platform === "darwin" ? [] : ["--verbatim-files-from"]), "-T", list], { maxBuffer: 1 << 26 });
   if (extras.size) {
     const extra = path.join(folder, "extra");
     for (const [rel, text] of extras) {

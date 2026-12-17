@@ -1,0 +1,209 @@
+# Workstation fork: safety gate and implementation plan
+
+Audit date: 16 December 2026. Status: **audit incomplete; standalone Tauri candidate under verification; live handoff not performed**.
+
+## Dependency checkpoint · 17 December 2026
+
+The refreshed root npm audit reports zero advisories (`npm-root-2026-12-17.json`). Legacy desktop build tooling decreased from eleven to eight moderate audit entries after scoped, pinned ASAR/universal/minimatch/glob updates (`npm-desktop-after-2026-12-17.json`). Clean installation and generated packaging compatibility tests passed; no Electron app or fixture executable was launched. This does not complete the repository safety audit.
+
+The eight remaining entries propagate one glob advisory through the Windows installer's temp/rimraf dependency. The reviewed cleanup callers pass retry options and glob defaults without an ignore option, so the advisory's ignore-pattern precondition is absent in that reviewed path. The old library remains in the retained tooling graph; do not report zero desktop advisories or waive unreviewed callers. Native license, supply-chain/static review and the other release gates remain open. See the current checkpoint for exact logs, lock hashes and acceptance scope.
+
+## Fork policy
+
+Keep `origin` (`abem93/hydor`) and `upstream` (`algoprog/hydor`). Preserve upstream history,
+AGPL-3.0-only licensing, copyright notices and bundled third-party licenses. Retain the existing
+Electron distribution until the replacement passes its parity matrix. Keep host service changes,
+Tauri shell changes and frontend improvements separate so upstream updates remain reviewable.
+Never merge a PR automatically. Test upstream updates on an integration branch before a human merge.
+Source distribution and network-use license obligations must be addressed before distribution.
+
+## Initial audit evidence and limits
+
+The clean starting checkout contains 6,907 tracked files. Inventory covered tracked paths and both
+lockfiles; this is not a completed manual security review of every file. No tracked symlinks or
+files named `.env`, `auth.json`, `id_rsa`, `id_ed25519`, or ending in `.pem`, `.key`, `.p12`
+were found. This filename check does not prove absence of embedded secrets.
+
+The root lockfile contains 714 package entries and desktop contains 284. All recorded resolved
+package URLs use the npm registry. Root lifecycle-script packages include better-sqlite3,
+cbor-extract, esbuild, fsevents, node-pty, protobufjs and zeromq; desktop marks electron-winstaller.
+Their downloaded artifacts and lifecycle scripts have not been reviewed or executed.
+
+The root npm advisory query reports 10 affected dependencies: one critical, five high, three
+moderate and one low. See `npm-root-2026-12-16.json` for exact paths, ranges and advisory URLs.
+The critical finding concerns network-exposed Vite development servers. Reachability and
+deployment-specific impact remain unverified. Do not expose a development server while resolving it.
+Do not run `npm audit fix --force`; evaluate compatible updates and verify changed dependency paths.
+
+Static inspection confirms loopback binding by default (`server/config.ts`), scrypt password hashing
+and timing-safe comparison (`server/auth.ts`), HTTP-only strict cookies, API authentication and
+write/WebSocket origin checks (`server/index.ts`). This establishes existing controls, not their
+completeness. Public routes, bearer/internal bypasses, proxy trust, file access, process execution,
+agent approvals, plugins and desktop IPC still require targeted review and tests.
+
+No application code, agent, dependency lifecycle script or installation has been run during this
+initial inspection. Rust/Cargo and tmux were not found on PATH; Node is v24.17.0. Xcodebuild exists,
+but SDK availability is unverified. No existing user database or agent configuration was opened.
+
+## Reuse map
+
+| Requirement | Existing foundation | Remaining work |
+| --- | --- | --- |
+| Independent backend | `npm start`, Fastify, SQLite, `server/service.ts`, CLI | Prove lifecycle independence and Mac service operation |
+| Shared frontend | React/Vite web client | WebKit compatibility and explicit native capability boundaries |
+| Remote iPad | `server/phone`, push, responsive web, Tailscale origins | Real iPad PWA, reconnect, notification and Stage Manager validation |
+| Engineering | git, worktrees, pullrequests, terminals, preview modules | Inventory UI gaps before adding replacements |
+| Session hierarchy | subagents, children, sidebar, projects | Verify collapse, ordering and status semantics across devices |
+| Integrations | catalog entries for GitHub, Linear, Slack and Postgres | Validate least-privilege configuration; evaluate existing MySQL tools |
+
+Module presence is verified; end-to-end behavior and feature completeness are not yet verified.
+Electron supplies a large browser/native bridge including Chromium automation, passwords,
+notifications, file paths and automatic sign-in. WKWebView is not a drop-in replacement for it.
+
+## Milestones and gates
+
+Each milestone requires a recorded passing check before the next starts. Estimates are engineering
+budgets, not elapsed-time promises; findings may change scope.
+
+| Phase | Changes and dependencies | Acceptance and proof | Main risks / budget |
+| --- | --- | --- | --- |
+| 0. Safety | Finish tracked-file classification, secret and static review, both dependency audits; remediate verified risks in an isolated branch | Reviewed findings ledger; no unexplained critical/high reachable findings; lifecycle scripts reviewed; baseline checks pass | Supply chain and powerful local tools; 2–5 days |
+| 1. Headless host | Reuse Node entry point; verify configuration, shutdown and reconnect; add explicit Mac service lifecycle only if missing | Scratch server serves web/API without Electron; authenticated requests pass and unauthenticated writes fail; UI disconnect leaves backend alive; Linux checks pass | Accidental autostart/data reuse; 1–3 days |
+| 2. Tauri 2 Mac | Package the shared frontend with an owned Node backend and runtime; private desktop sign-in; validate scratch lifecycle before the live handoff | Self-contained Apple Silicon app builds and launches without Electron resources; automatic sign-in, streaming and reconnect work; closing hides the app while its backend continues; explicit quit stops only owned processes; remote content receives no privileged IPC | WKWebView origins/cookies/CSP, packaging, signing and updates; 3–7 days |
+| 3. Agent parity | Test existing adapters and approvals; implement required native bridges with narrow capabilities | Start, stream, stop, resume, approve/deny, attachment, terminal and preview matrix passes in web and shell; approval boundaries preserved | Chromium-only browser features need explicit adapter/fallback decisions; 3–7 days |
+| 4. iPad | Responsive panels, touch/pointer/keyboard and reconnect refinements | Real iPad Safari/PWA and external monitor tests at narrow and desktop widths; keyboard navigation, session persistence, Tailscale HTTPS and opt-in notifications pass | iPad background suspension and notification constraints; 3–6 days |
+| 5–6. Organization and Git | Improve hierarchy/status and existing Git UI; validate existing integrations first | Parent/subagent collapse and running/completed/blocked states persist; branch/worktree/diff/PR workflows pass in scratch repositories | Status races, destructive Git actions and integration permissions; 4–8 days |
+
+Keep Node and SQLite in the host, never WKWebView. Tauri is the complete managed app, not a client attached to Electron. Reuse the reviewed private desktop authentication channel; never put its token or vault key in web JavaScript. Keep a separately launchable headless Node entry point for Linux and service use.
+Do not replace remote desktop protocols. Jump Desktop and ThinLinc remain external fallbacks.
+
+## Validation and rollout
+
+Build only in an isolated worktree under the configured Codex worktree root and attach it to the chat.
+Use `scripts/verify-env` with separate HOME, DATA_DIR, CLAUDE_CONFIG_DIR and CODEX_HOME, its environment
+allowlist, development mode and `CUDA_VISIBLE_DEVICES` empty. Never copy production sessions or account
+credentials. Stop scratch processes after each check. Production `v2.bulkloads.com` remains read-only.
+
+Run `npm run check` after changes and prescribed broader milestone checks. Add meaningful regression
+tests for behavior, with before/after evidence. Update guide translations, feature documentation,
+catalog/vectors and screenshots when the relevant user-visible features change. Use Dia for interactive
+browser validation; physical iPad and external-display evidence is required before calling phase 4 done.
+Keep Electron as a rollback option until parity and packaging are proven; never migrate the user's
+database as part of a shell smoke test.
+
+## Priority patch: Hide scheduled runs in Active
+
+Requested on 16 December 2026; implemented and verified in the separate Tauri scratch package. Final live handoff is pending. Include in the session-organization
+milestone, with a separately reviewable patch for the installed Mac release.
+
+1. Identify the installed Hydor version, actual backend root and web assets served to the desktop
+   app. Match its source release; do not deploy this migration branch over a different release.
+2. Add **Hide scheduled runs in Active** to the sidebar filter menu, enabled by default, with a
+   persisted browser/device preference. A scheduled run has a nonempty `extra.automations.task`.
+   Apply the exclusion only to Active. Preserve project/date grouping, including PR reviews under
+   **BulkLoads QA**, and keep manual sessions eligible for Active.
+3. Update the matching release's required documentation, translations, device settings and search
+   metadata as applicable. Verify filtering and persistence with isolated fixtures before deployment.
+4. Back up the actual served web assets with a checksum manifest and explicit restore instructions.
+   Install only the verified matching web build outside the signed macOS bundle, without restarting
+   agents, the backend or ongoing reviews. If the app serves only signed-bundle assets, stop and
+   design a supported external asset path before installation.
+5. Verify in the live client: switch appears; a scheduled review is absent from Active and present
+   under BulkLoads QA; a manual session remains in Active; the choice survives reload. Do not create
+   test sessions or mutate review state in the live installation. Record rollback commands and explain
+   that an upstream update may replace external patched assets; retain a small source patch to reapply.
+
+Acceptance requires all five live checks plus a verified backup and restore path. Live validation must
+not alter production BulkLoads data or interrupt existing reviews. The earlier broad safety audit and
+Tauri milestones remain outstanding; this request does not mark those gates complete.
+
+### Dedicated Scheduled section
+
+Extend the priority patch with a permanent **Scheduled** sidebar entry, using the attached screenshots
+as visual references only. Reuse Hydor's existing scheduled-task management, forms and run history
+currently reached through Settings → Scheduled tasks, rather than building another scheduler.
+
+- Show all tasks, grouped by active, paused and completed state, with task name, schedule and next run.
+- Open task details to view and edit its name, instructions, schedule and existing supported options.
+- Show run history with status and links into the corresponding sessions; preserve existing session
+  permissions and allow returning to the task from its history.
+- Keep this section accessible regardless of the **Hide scheduled runs in Active** preference. Keep
+  scheduled sessions in their normal project/date groups, including **BulkLoads QA**.
+- Verify list completeness, saved edits and task-to-session navigation in scratch data, then verify
+  existing tasks read-only in the live installation. Do not run, pause, delete or edit real schedules
+  merely to validate the interface. Match the installed release and preserve the web backup/rollback gate.
+
+The Scheduled tasks shortcut, editing and run-history navigation are implemented and verified in the separate Tauri scratch package. Final live handoff remains pending. Keep the existing Settings entry and upstream links intact.
+
+## Historical client direction: reuse the installed server (superseded)
+
+This earlier client-only direction is superseded by the standalone managed-backend checkpoint below. Preserve the current server until an idle, verified handoff. The earlier direction was:
+
+Keep the existing Hydor backend at http://127.0.0.1:8790 running. The separate client must use its
+existing sessions, tasks, accounts and connection state. Do not start a second backend against the
+same data directory, copy the database or vault, request a recovery key, or quit the signed app as
+part of the client rollout. Reusing the backend is now preferred over the previously proposed
+idle-time backend handoff.
+
+A Tauri window that opens port 8790 directly receives the stock frontend, so that alone does not
+activate the Scheduled tasks shortcut. A patched external frontend requires a narrowly scoped local
+frontend gateway or backend-supported asset override. Any gateway must preserve authentication,
+validate incoming origins before forwarding writes/WebSockets, bind only to loopback, and expose no
+privileged desktop IPC. Use normal browser sign-in; never transfer privileged desktop cookies.
+
+Validate the separate client with scratch services first, then use existing live tasks read-only to
+verify navigation. Keep the signed Electron app running while its backend owns the live state and
+any Keychain-dependent services. Quitting a separate thin client must not stop that server. Rollback
+is closing the separate client/gateway and returning to the original app; no database restore.
+
+The reported seven paused task records, two Claude agents, memory preview and Keychain behavior are
+user-supplied context, not independently verified by this chat. Do not change task states, import
+memory notes or unlock a vault merely to validate the shortcut. Tauri code and toolchain availability
+must be checked before claiming a working Tauri application.
+
+## Parent tasks versus internal helpers
+
+- Separately tracked tasks the user asks a parent to create appear nested under that parent.
+- Internal support work, including Codex adversarial reviews, stays accessible in the parent conversation and Subagents tray without a separate sidebar task row.
+- Use recorded sidebar_role intent when starting new child work. Do not infer intent from titles or agent names. Keep legacy unclassified children grouped and never promote a child to a root row when its parent is filtered out.
+- Preserve existing child messaging, approval boundaries, spending caps, and native subagent read-only restrictions.
+- Verify explicit task, internal review, native helper, missing parent and filtered parent cases in tests and native Tauri before marking parity complete.
+
+## Standalone candidate checkpoint · 16 December 2026
+
+The actual macOS bundle contains its own verified Node 22, tmux, server, web assets, production dependencies and corresponding modified source. Native scratch proof `/private/tmp/hydor-native-workspace-9GfBhZ/proof.json` passed terminal input in an actual Git worktree whose repository cwd differs, second-session isolation, reattachment after reload, per-session browser controls, scheduled filtering/persistence, schedule editing/history, parent/internal visibility and Pinned above Active. This does not verify the live vault or all Electron features.
+
+Normal owned-backend startup is implemented behind a private release-matched completed-handoff marker; no marker was created on this Mac. Native vault preflight refuses missing/older keys, and port/host-lock refusal leaves the current owner untouched. Separate Tauri startup ownership and own-app CLI routing passed scratch tests. Native hide/reopen and keep-awake handling are implemented; the inhibitor lifecycle uses disposable-process tests. Remaining native bridge, agent, release and live-handoff gates are listed in `tauri-client/PARITY.md`.
+
+Pinned sessions always precede Active, and their child task trees stay with the pinned parent. User-requested separately tracked children remain nested; internal review helpers never become standalone sidebar tasks. The Signed Electron app is retained as rollback, and removal is a human action after final Tauri acceptance.
+
+## Fork update durability · 17 December 2026
+
+Installed asset patches were overwritten by an Electron update. Keep customizations in reviewed fork source and release artifacts, never as the release mechanism. Added a pinned source/update policy, read-only candidate assessment, guarded upstream Electron workflow and manual Tauri review-artifact workflow. Public 0.159.0 comparison:32 commits/675 files, all dispositions pending; no candidate changes applied. Applicability/reproduction/dependencies, regression proof, license review, source provenance and idle rollback handoff are mandatory. Automatic fork updates remain pending; see docs/fork-updates.md.
+
+
+## Canonical session-awareness fixtures and update durability status
+
+Session-awareness before `/tmp/hydor-node22-7utmdxqn/run.log` used lexical /tmp roots while Git wrote canonical /private/tmp worktree metadata. Generated fixture roots now use real paths; existing runtime memory scope keys and policy are unchanged. Existing tests/types pass `/tmp/hydor-node22-9pfuw0m5/run.log`. Original release ledger640/673 passed,33unresolved. Paper-route rerun `/tmp/hydor-node22-rqqpyo7z/run.log` passed; prior cause remains unverified and its original failure is not waived.
+
+Fork update safeguards are implemented locally: dedicated app identity, manual reviewed-source channel, stock updater refusal for GUI and headless backend, separate guarded CI candidate build and pinned source provenance. Only the independently reproduced Codex turn-event slice has been backported from the0.159candidate; no wholesale source-baseline advance. Full license texts are recorded for244native packages; broader obligations, full audit, unresolved tests, platform/device acceptance and protected-vault idle handoff remain open. Source changes are still local and need atomic reviewed fork commits before any distribution. No remote workflow, artifact publication, installation or real data handoff occurred.
+
+
+## Portable cloud bundle and macOS adopted-task parity
+
+Cloud before `/tmp/hydor-node22-olywl9sl/run.log`: no return payload. Generated standalone Git/base64 probe confirmed macOS accepts standard input but rejects the positional bundle filename. The remote bundle encoder now reads standard input, preserving the Linux command’s content. The fixture root uses canonical paths and its assertion exposes the existing failure reason. All19cloud cases pass `/tmp/hydor-node22-wnjlir1_/run.log`; fake provider only, no cloud resources or real credentials. Plugin fixture canonicalization also passed all16cases in that log. Local machine-back tunnel passed `/tmp/hydor-node22-7_v388hd/run.log`, but the prior failure cause remains unverified; not waived.
+
+Jobs before `/tmp/hydor-node22-wh5wwlep/run.log`:37/38 passed; adopted Claude task appears twice on Mac because stdout discovery only used Linux /proc. Added bounded, stdout-only /usr/sbin/lsof lookup on macOS with NUL fields, one regular file, task-path validation and canonical path; invalid PIDs return no result. Linux discovery retained; ownership, log boundaries and approvals unchanged. All38cases/types, including non-task stdout refusal, pass `/tmp/hydor-node22-htiw51s5/run.log`. All8Jobs guides, examples, README/features/development and CPU vectors updated (`/tmp/hydor-node22-y_rpx8xy/run.log`). Guide/search/Jobs/cloud/license checks pass `/tmp/hydor-node22-rr3swkjy/run.log`. No UI layout changed, so existing screenshots remain accurate.
+
+Original release ledger643/673 passed,30unresolved, including unexplained paper-route/tunnel reruns. The last shared build `/tmp/hydor-node22-uiraaxjc/run.log` includes the cloud fix but predates the later Jobs runtime change and guides. Refresh shared build and candidate before packaged acceptance. Full audit/parity, stable release signing, actual hardware/iPad, vault recovery and idle handoff remain open. Installed app, data, connections and reviews untouched.
+
+
+## Web-app compatibility fixes and paused checker investigation
+
+Accepted fixes: macOS source export omits the unsupported GNU-only tar flag while keeping NUL separators and literal ./ prefixes. New generated source regression before `/tmp/hydor-node22-xslxtlo_/run.log` failed unsupported flag (its optional-data type error was corrected too); after `/tmp/hydor-node22-39tya7nv/run.log` passes literal option-like, spaced, newline filenames and extras through actual system tar. Simple download route also passes in that log. Flows resolve physical folder paths before ancestry checks; prior alias move produced500/EINVAL (`/tmp/hydor-node22-u2m5dupg/run.log`), after passes409refusal and no-half-state assertions in the same passing log. All8app guides/examples, README/features/development and CPU vectors synchronized.
+
+Host/contract fixtures account only for SHLVL and __CF_USER_TEXT_ENCODING added by macOS at exec, retaining exact other environment names, cookie/key isolation and credential canaries. Both suites pass `/tmp/hydor-node22-x_w1c4ov/run.log`. The key suite originally enumerated /proc on Mac; its Mac branch now lists only PID/parent metadata globally and reads command lines for its own fixture app tree alone, using the existing portable processInfo. Key hashing, per-place/test/live-key restrictions and log masking remain tested. Passed `/tmp/hydor-node22-irfcdyao/run.log`; no real keys or system services used.
+
+Contract-check alternate HOST/socket inspection remains open. An IPv6 probe experiment passed the new HOST/BIND scenario but subsequent complete verification still failed its everywhere-bind check. Per the three-attempt rule, paused: the doubtful assumption is that the existing socket-inspection code handles macOS/IPv6 correctly. Removed the unaccepted runtime probe, two test regex changes, generated checker change and related guide claims. No system network aliases were configured. The original checker remains unchanged and failed; not waived.
+
+Original release ledger648/673 passed,25unresolved. Latest installed app read-only version remains0.156.0; deep/strict codesign passed. Last review package `/tmp/hydor-node22-11k6i377/run.log`, sourceSHA712b0dccc3cba41fbe197a1010c5fe18eeddeeb8548c007b01209111752541ff, passed seven critical hashes and244native records with0missingtexts, plus native workspace `/tmp/hydor-node22-8qtd_oiz/run.log`. That package predates the later web-app fixes; refresh shared build and package before accepting them in a candidate. All current work remains local; no install, publication, real vault access/data copy, app stop or review handoff.

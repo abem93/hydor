@@ -84,6 +84,7 @@ export function FilterMenu({ onClose, onNewProject }: { onClose: () => void; onN
   const program = useUI((s) => s.agentFilter);
   const space = useUI((s) => s.spaceFilter);
   const byFolder = useUI((s) => s.groupByFolder);
+  const hideScheduled = useUI((s) => s.hideScheduledRunsInActive);
   const set = useUI.getState().set;
   const filtered = program !== 'all' || !!agent || !!space;
 
@@ -155,6 +156,10 @@ export function FilterMenu({ onClose, onNewProject }: { onClose: () => void; onN
         </span>
         <span className="min-w-0 flex-1 truncate">Group by folder or project</span>
         <Switch on={byFolder} onChange={() => {}} label="Group by folder or project" />
+      </div>
+      <div className="flex min-h-9 w-full items-center gap-2.5 rounded-lg px-2.5 py-1 text-[13px]">
+        <span className="min-w-0 flex-1">Hide scheduled runs in Active</span>
+        <Switch on={hideScheduled} onChange={(on) => set({ hideScheduledRunsInActive: on })} label="Hide scheduled runs in Active" />
       </div>
       <MenuItem icon={<Plus size={14} />} onClick={() => (onClose(), onNewProject())}>
         New project…

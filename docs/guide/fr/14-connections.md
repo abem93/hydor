@@ -108,6 +108,8 @@ La clé est placée dans le coffre, chiffrée. Ensuite, vous n’en voyez plus q
 3. Connectez-vous et autorisez l’accès. Pendant ce temps, la boîte de dialogue affiche « En attente de la fin de votre connexion… ».
 4. Une fois terminé, une notification indique que le compte est connecté. Sur un téléphone, vous revenez à Apps → Apps connectées.
 
+Dans Hydor Tauri, la connexion s’ouvre dans votre navigateur par défaut et l’app attend le résultat. Lorsque le navigateur vous invite à revenir, retournez dans Hydor ; aucun mot de passe Hydor n’est nécessaire dans cet onglet. Cela s’applique aussi à la connexion à un serveur MCP HTTP.
+
 Les jetons restent chiffrés sur cet ordinateur et se renouvellent tout seuls ; les agents ne les voient jamais. Une connexion doit être terminée en moins de 15 minutes ; passé ce délai, recommencez. Si vous refusez l’accès, le message « Vous n’avez pas autorisé l’accès » s’affiche.
 
 Certains services ne permettent de se connecter qu’avec un client de connexion (une app OAuth) qui vous est propre : Asana, Box, HubSpot, Slack et les apps de Google, par exemple. Leur boîte de dialogue ouvre **Votre propre ID client (ce service en exige un)**, avec la marche à suivre. D’autres connexions par le navigateur proposent la même chose sous le nom **Utiliser votre propre ID client (facultatif)**, qui s’ouvre aussi tout seul quand un service se révèle ne pas permettre aux apps de s’enregistrer d’elles-mêmes.
@@ -370,6 +372,10 @@ Un mot de passe enregistré dont l’option **Les agents peuvent l’utiliser** 
 
 ### Où est conservée la clé du coffre
 
+Fermer la fenêtre Tauri laisse le backend fonctionner. L’hôte protégé sans fenêtre a réussi les tests isolés de connexion web normale, de déchiffrement des comptes enregistrés, de tâches en pause et de reprise après un plantage. Les demandes du coffre restent sur un canal privé ; les auxiliaires génériques de production sont désactivés. Un démarrage échoué ou des clés manquantes le laissent verrouillé, sans créer de clé de remplacement dans un fichier. Le transfert de toutes les clés d’origine et le transfert réel restent à vérifier : conservez l’app d’origine et les fichiers scellés jusqu’à la vérification du transfert sans tâche en cours.
+
+Les nouveaux fichiers de récupération contiennent la clé actuelle en premier, puis toutes les anciennes clés conservées. Pour passer à Tauri, choisissez le fichier complet dans **Vault → Import recovery key for Tauri…**. L’importation vérifie chaque clé avec le coffre d’origine et laisse son fichier scellé intact. Un ancien fichier contenant seulement la clé actuelle est refusé si des anciennes clés sont nécessaires. Enregistrez vous-même un nouveau fichier complet depuis l’app d’origine une fois son backend mis à jour ; ne partagez jamais le fichier ni son contenu avec un agent. Cela n’autorise pas le transfert pendant des revues en cours.
+
 Tout ce que contient le coffre (clés, connexions des comptes connectés, mots de passe enregistrés, signatures) est chiffré avec la clé du coffre. Dans l’app de bureau, cette clé est conservée dans le magasin de clés du système : le Trousseau de macOS, la protection propre à Windows pour votre compte, ou un trousseau GNOME ou KDE sous Linux.
 
 L’app la transmet à son serveur sur cet ordinateur par un canal privé, jamais dans un fichier : une copie du dossier de données (une sauvegarde, un disque volé) n’ouvre donc rien sans votre compte sur cet ordinateur.
@@ -610,3 +616,6 @@ Les agents peuvent faire tout cela pour vous, avec votre accord sur une carte. I
 - « Demande-moi les clés dont ma boutique a besoin, toutes sur une seule carte, et explique-moi comment obtenir chacune. »
 - « Mon coffre indique qu’il est verrouillé. Que puis-je faire ? » (il vous lit la ligne et les solutions ; les appliquer vous revient, dans **Paramètres → Navigateur → Mots de passe**)
 - « Utilise ma connexion enregistrée pour le site de la bibliothèque afin de renouveler mes livres. » (seulement une fois **Les agents peuvent l’utiliser** activé pour elle dans le panneau **Mots de passe**)
+- "Aidez-moi à terminer la connexion d’un compte dans Tauri ; j’autoriserai l’accès dans mon navigateur."
+
+- "Le backend peut-il garder mes comptes connectés déverrouillés sans fenêtre Tauri ?" (vérifiez l’auxiliaire natif et la préparation de toutes les clés ; ne lisez ni n’exportez jamais les clés de récupération)

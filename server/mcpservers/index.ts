@@ -190,7 +190,7 @@ function httpServer(cwd: string, name: string): McpDef {
 
 const LOCAL = new Set(['127.0.0.1', 'localhost', '[::1]']);
 
-export async function startSignIn(db: DB, o: { name: string; cwd: string; clientId?: string; clientSecret?: string; origin: string; changed: () => void }) {
+export async function startSignIn(db: DB, o: { name: string; cwd: string; clientId?: string; clientSecret?: string; origin: string; returnToApp?: boolean; changed: () => void }) {
   const d = httpServer(o.cwd, o.name);
   const url = d.url!;
   const u = new URL(url);
@@ -205,6 +205,7 @@ export async function startSignIn(db: DB, o: { name: string; cwd: string; client
       clientId: o.clientId,
       clientSecret: o.clientSecret,
       back: '/settings?s=mcp',
+      returnToApp: o.returnToApp,
       save: (oauth) => {
         saveSignIn(db, url, d.name, oauth);
         syncSignedIn(db);
@@ -293,7 +294,7 @@ export const mcpServersFeature: Feature = {
     } catch (e) {
       console.warn(`[mcp] ${(e as Error).message}`);
     }
-    const body = (v: unknown) => (v ?? {}) as { name?: unknown; cwd?: unknown; clientId?: unknown; clientSecret?: unknown };
+    const body = (v: unknown) => (v ?? {}) as { name?: unknown; cwd?: unknown; clientId?: unknown; clientSecret?: unknown; returnToApp?: unknown };
     const folderOf = (v: unknown) => (typeof v === 'string' && v ? v : config.home);
     app.post('/api/setup/mcp/signin', async (req) => {
       const b = body(req.body);
@@ -303,6 +304,7 @@ export const mcpServersFeature: Feature = {
         clientId: b.clientId ? String(b.clientId) : undefined,
         clientSecret: b.clientSecret ? String(b.clientSecret) : undefined,
         origin: originOf(d, req.headers),
+        returnToApp: b.returnToApp === true,
         changed: () => changed(d),
       });
     });

@@ -83,7 +83,10 @@ function age(ts: number, now = Date.now()): string {
   return `${Math.round(h / 24)} days ago`;
 }
 
-const day = (t: number) => new Date(t).toISOString().slice(0, 10);
+const day = (t: number) => {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 const BASIS: Record<MemoryBasis, string> = { user: 'the user said so', checked: 'checked', inferred: 'not checked yet' };
 
@@ -257,7 +260,7 @@ const REMEMBER: RunTool = {
     'Memory is for what a later session could not find out by itself. scope "global": a fact about the user that matters in some tasks (what every agent should always know about them goes in their profile instead, with update_user_profile);',
     '"repo": what this project’s files and history do not say: decisions and why, pitfalls, conventions, commands and ways of working that proved right (not where code is or what it does: the files say that, and it changes); "session": where this task stands.',
     'One fact per note, in a short sentence that stands on its own: say what it is about and name things by their names (the project, tool, person or place), so that a later search in other words finds it. A rule may say how you know it holds.',
-    'Use it when the user asks you to remember something, or you learn something that will matter later. Say how you know it with "basis". Give "until" (YYYY-MM-DD) for what is true only until a date (a trip, a deadline).',
+    'Use it when the user asks you to remember something, or you learn something that will matter later. Say how you know it with "basis". Give "until" (YYYY-MM-DD) for what is true only until a date (a trip, a deadline). A date without a time ends that local calendar day on the computer running Hydor; confirmations and recall use that same local day.',
     'Give a "type" for every new note: preference or rule (how the user wants things done), decision (what was chosen, and why), pitfall (what goes wrong, and how to avoid it), fact (how things are), or event (what happened once: a release, a merge, a fix landed; git and the changelog hold it already). An event note is kept 14 days unless it has an "until", then archived; if the event taught something that holds later, save that lesson as a rule or pitfall.',
     'The note is saved at once. If memory already keeps notes here that say nearly the same, the answer lists up to three: if yours repeats or corrects one, call again with "replaces" and the merged text, then forget the new one.',
     'To correct or update a note, give its number as "replaces" rather than saving another: only a note you were given or read in full (recall) as it is now. New words never make a note better known (but by "quote"); to confirm an unchecked note you saw hold, give its text unchanged with basis "checked". A note known better than your write (checked, or the user’s own) is not rewritten or forgotten by it: a user’s note takes basis "user" and "quote". If you disagree with one, save your note with "disputes": its number, and both are given together. Never save passwords, keys or other secrets.',

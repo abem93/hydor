@@ -214,14 +214,22 @@ export function QuickPage() {
   const openShots = async () => {
     if (shots) return setShots(null);
     setNote('');
-    const r = await bridge?.screens();
-    setShots(r ?? { choices: [], error: 'failed' });
+    try {
+      const r = await bridge?.screens();
+      setShots(r ?? { choices: [], error: 'failed' });
+    } catch {
+      setShots({ choices: [], error: 'failed' });
+    }
   };
   const takeShot = async (s: QuickScreen) => {
     setShots(null);
-    const r = await bridge?.capture(s.id);
-    if (r?.data) setBrought((b) => ({ ...b, shot: { data: r.data!, name: r.name ?? 'Screenshot.png' } }));
-    else setNote(r?.error === 'permission' ? 'Hydor may not take pictures of the screen yet: allow it in the system settings (Screen Recording).' : r?.error === 'gone' ? 'That window is gone.' : 'The picture could not be taken.');
+    try {
+      const r = await bridge?.capture(s.id);
+      if (r?.data) setBrought((b) => ({ ...b, shot: { data: r.data!, name: r.name ?? 'Screenshot.png' } }));
+      else setNote(r?.error === 'permission' ? 'Hydor may not take pictures of the screen yet: allow it in the system settings (Screen Recording).' : r?.error === 'gone' ? 'That window is gone.' : 'The picture could not be taken.');
+    } catch {
+      setNote('The picture could not be taken.');
+    }
   };
 
   const addFiles = async () => {
@@ -269,7 +277,7 @@ export function QuickPage() {
   return (
     <div ref={root} className="flex max-h-screen min-h-0 flex-col overflow-y-auto border border-line-strong bg-bg-1 text-fg">
       {/* A strip to drag the window by, and what the keys do. */}
-      <div className="flex h-7 shrink-0 items-center gap-2 px-3 text-[11.5px] text-fg-3 select-none" style={{ WebkitAppRegion: 'drag' } as React.CSSProperties}>
+      <div className="flex h-7 shrink-0 items-center gap-2 px-3 text-[11.5px] text-fg-3 select-none" style={{ WebkitAppRegion: 'drag' } as React.CSSProperties} onMouseDown={(e) => { if (e.button === 0) void bridge?.drag?.(); }}>
         <span className="font-medium text-fg-2">Quick ask</span>
         <span className="min-w-0 flex-1 truncate text-right">
           Enter starts a session · {alt}+Enter gives a quick answer · Esc closes

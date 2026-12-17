@@ -12,7 +12,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 function installCommand(ctx) {
   const bin = path.resolve(ctx.home, '..', 'bin');
   fs.mkdirSync(bin, { recursive: true });
-  fs.writeFileSync(path.join(bin, 'hydor'), `#!/bin/sh\nexec node ${ROOT}/dist/server/cli.js "$@"\n`, { mode: 0o755 });
+  const quote = value => "'" + value.replace(/'/g, "'\\''") + "'";
+  fs.writeFileSync(path.join(bin, 'hydor'), `#!/bin/sh
+exec ${quote(process.execPath)} ${quote(path.join(ROOT, 'dist/server/cli.js'))} "$@"
+`, { mode: 0o755 });
   return bin;
 }
 
@@ -56,6 +59,7 @@ export default ({ sleep }) => {
   });
 
   return [
+    shot('terminal', { steps: [{ type: 'hydor', press: 'Enter', wait: 3500 }, { type: '/', wait: 1000 }], clipHeight: 580 }),
     shot('terminal-chat', { steps: (ctx) => [{ type: `hydor show ${ctx.sessions.invoices.key.split(':').pop().slice(0, 8)}`, wait: 300 }, { press: 'Enter', wait: 3000 }], clipHeight: 310 }),
     shot('terminal-resume', { steps: [{ type: 'hydor resume', wait: 300 }, { press: 'Enter', wait: 4500 }], clipHeight: 382 }),
     shot('terminal-sessions', { steps: [{ type: 'hydor sessions', wait: 300 }, { press: 'Enter', wait: 3500 }], clipHeight: 395 }),

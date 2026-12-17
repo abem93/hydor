@@ -394,10 +394,12 @@ async function pageScript() {
     });
   } finally {
     cdp.close();
-    try {
+    if (proc.exitCode === null && proc.signalCode === null) {
+      const gone = new Promise<boolean>(resolve => proc.once('exit', () => resolve(true)));
       proc.kill('SIGKILL');
-    } catch {}
-    fs.rmSync(userDataDir, { recursive: true, force: true });
+      assert(await Promise.race([gone, wait(5000).then(() => false)]), 'Scratch Chrome must exit before its profile is removed');
+    }
+    fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
 }
 

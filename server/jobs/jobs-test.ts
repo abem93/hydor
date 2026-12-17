@@ -30,7 +30,7 @@ import { createAccessToken } from '../machines.ts';
 import { SessionManager, type BackgroundWork } from '../sessions.ts';
 import { offeredShellTools, shelltools } from '../shelltools/index.ts';
 import { createSpace } from '../spaces/index.ts';
-import { startFromPs } from './adopt.ts';
+import { startFromPs, taskOutputOf } from './adopt.ts';
 import { jobsRunOf, jobsToken } from './auth.ts';
 import { detachedRoots, parsePs, workOf, type Proc } from './detached.ts';
 import { isJobTask, kindOf, runsJob } from './gather.ts';
@@ -680,8 +680,10 @@ test('a session’s environment has the command’s address and token', async ()
 const adoptIt = (pid: number, o: Record<string, unknown> = {}) => call('POST', '/agent/jobs', { name: 'crawl', command: 'python crawl.py', cwd: tmp, pid, adoptPid: pid, ...o });
 
 test('adopting a process that already runs: from its own start, with its log, until it is gone', async () => {
+  for (const pid of [0, 1, -1, 1.5, NaN]) assert.equal(taskOutputOf(pid), undefined);
   const spawned = Date.now();
   const p = proc();
+  assert.equal(taskOutputOf(p.pid!), undefined, 'a non-task stdout is never used as a task log');
   await sleep(1200);
   const log = path.join(tmp, 'crawl.log');
   fs.writeFileSync(log, 'page 30/120\n');

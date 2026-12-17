@@ -105,7 +105,7 @@ test('a run over stand-ins: what passes, what fails, what is not there, what han
     assert.deepEqual(by.qwen.checks, {});
     // The differences are those of the table, and a run finds them again from its results.
     const got = r.differences.map((d) => `${d.program}/${d.check}/${d.kind}`).sort();
-    assert.deepEqual(got, ['antigravity/start/broken', 'auggie/stop/broken', 'codex/usage/broken', 'goose/model/broken', 'kimi/start/broken', 'opencode/resume/broken', 'opencode/tool/broken']);
+    assert.deepEqual(got, ['antigravity/start/broken', 'auggie/stop/broken', 'codex/usage/broken', 'goose/model/broken', 'kimi/start/broken', 'opencode/resume/broken', 'opencode/tool/broken'], JSON.stringify(r.programs.map(p => ({ id: p.id, checks: p.checks }))));
     assert.deepEqual(differencesOf(r.programs), r.differences);
     assert.ok(seen.includes('claude/fork') && seen.includes('gemini/stop'), 'progress named the checks');
     assert.ok(r.endedAt && r.endedAt >= r.startedAt && !r.stopped);

@@ -64,6 +64,9 @@ export const WAITS = [3_000, 10_000, 30_000, 60_000];
 /** A download's progress goes to the pages this often at most (and its last byte at once). */
 const PROGRESS_EVERY = 500;
 
+const forkReview = process.env.HYDOR_DESKTOP_FLAVOR === 'tauri';
+const forkOnly = () => { throw new HttpError(409, 'Install a reviewed fork build; upstream desktop updates cannot replace Tauri'); };
+
 let check: { behind: number; latest?: string; checkedAt: number; error?: string } | null = null;
 let running: UpdateState['running'];
 let ctx: { db: DB; onChange: (u: UpdateState | null) => void } | null = null;
@@ -102,6 +105,7 @@ export const noteUserMessage = () => {
 };
 
 export function updateState(): UpdateState | null {
+  if (forkReview) return {channel:'fork-review',kind:'app',format:'dev',behind:0,checkedAt:0,auto:false,canRestart:false,...(desktop?{platform:desktop.platform}:{})};
   if (!check) return null;
   let last: UpdateResult | undefined;
   try {
@@ -127,6 +131,7 @@ const emit = () => {
 };
 
 export async function checkUpdates(): Promise<UpdateState | null> {
+  if (forkReview) return updateState();
   if (desktop) return checkRelease();
   if (!fs.existsSync(path.join(ROOT, '.git'))) return null;
   const up = await git(ROOT, ['rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}']);
@@ -210,6 +215,7 @@ const tail = (out: string) =>
  * from another machine, where asking for what is out first starts such a download.
  */
 export function startUpdate(auto: boolean): UpdateState | null {
+  if (forkReview) return forkOnly();
   if (!ctx) throw new HttpError(503, 'Starting up');
   if (running) {
     if (!auto && downloading && !downloading.install) {
@@ -336,6 +342,7 @@ async function update(db: DB, auto: boolean) {
 }
 
 export function setAutoUpdate(on: boolean): UpdateState | null {
+  if (forkReview) return updateState();
   if (ctx) {
     kvSet(ctx.db, 'update.auto', on ? '1' : '0');
     // A version waiting: it now installs after its notice, or waits for you.
@@ -384,6 +391,7 @@ export function checkTimes(kind: 'app' | 'git', checkedBefore: boolean): { first
 /** The Mac app: a look at the newest release every few hours; elsewhere a daily one, and installing when you are away. */
 export function watchUpdates(db: DB, onChange: (u: UpdateState | null) => void) {
   ctx = { db, onChange };
+  if (forkReview) return;
   try {
     if (desktop || fs.existsSync(path.join(ROOT, '.git'))) check = JSON.parse(kvGet(db, 'update.check') ?? 'null');
   } catch {}
@@ -856,6 +864,7 @@ function installReady(db: DB, auto: boolean) {
 
 /** Restart now: the waiting version installs at once. */
 export function installUpdateNow(): UpdateState | null {
+  if (forkReview) return forkOnly();
   if (!ctx) throw new HttpError(503, 'Starting up');
   if (running) throw new HttpError(409, 'An update is already running');
   if (!ready) throw new HttpError(409, 'No new version is waiting to be installed');
@@ -865,6 +874,7 @@ export function installUpdateNow(): UpdateState | null {
 
 /** Later: the waiting version asks again in 4 hours (and keeps waiting in the menu bar and Settings meanwhile). */
 export function laterUpdate(): UpdateState | null {
+  if (forkReview) return forkOnly();
   if (!ctx) throw new HttpError(503, 'Starting up');
   if (!ready) throw new HttpError(409, 'No new version is waiting to be installed');
   const until = Date.now() + LATER;

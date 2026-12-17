@@ -1,10 +1,10 @@
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { useLocation } from 'wouter';
+import { useLocation, useSearch } from 'wouter';
 import { closestCenter, DndContext, DragOverlay, MouseSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { arrayMove, rectSortingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Inbox, ListFilter, LogOut, RotateCcw, SquarePen, UserRound, WifiOff, X } from 'lucide-react';
+import { Clock3, Inbox, ListFilter, LogOut, RotateCcw, SquarePen, UserRound, WifiOff, X } from 'lucide-react';
 import { usualOrder, type SidebarTool } from '@shared/sidebar';
 import type { Assistant } from '@shared/assistants';
 import { post } from '../../lib/api';
@@ -32,6 +32,8 @@ import { openPalette } from '../palette/CommandPalette';
 import { MachineSwitcher } from '../machines/MachineSwitcher';
 import { ColumnScroll } from './ColumnScroll';
 import { SideColumn } from './SideColumn';
+import { ScheduledTasksSidebar } from './ScheduledTasksSidebar';
+import { SCHEDULED_TASKS_PATH, scheduledPage } from './scheduled';
 import { loadToolOrder, setToolOrder, useToolOrder } from './toolOrder';
 import { useInboxCount, useTools, type Tool } from './tools';
 
@@ -289,6 +291,8 @@ function InboxButton({ active, onGo }: { active: boolean; onGo: (path: string) =
  */
 export const Sidebar = memo(function Sidebar({ mobile }: { mobile?: boolean }) {
   const [loc] = useLocation();
+  const search = useSearch();
+  const scheduled = scheduledPage(loc, search);
   const filter = useUI((s) => s.agentFilter);
   const agentFilter = useUI((s) => s.assistantFilter);
   const spaceFilter = useUI((s) => s.spaceFilter);
@@ -366,6 +370,10 @@ export const Sidebar = memo(function Sidebar({ mobile }: { mobile?: boolean }) {
                   New session
                 </button>
               )}
+              {!scoped && <button type="button" data-tour="nav-scheduled" aria-current={scheduled ? 'page' : undefined} onClick={() => nav(SCHEDULED_TASKS_PATH)} className={cx("flex h-9 w-full items-center gap-2.5 rounded-[10px] px-3 text-left text-[13px] hover:bg-bg-2 hover:text-fg", scheduled ? "bg-bg-2 text-fg" : "text-fg-2")}>
+                <Clock3 size={16} className="shrink-0" />
+                Scheduled tasks
+              </button>}
               <FilterChips agent={agent} />
             </>
           )}
@@ -382,6 +390,7 @@ export const Sidebar = memo(function Sidebar({ mobile }: { mobile?: boolean }) {
           if (mobile && b && e.currentTarget.contains(b) && !b.matches('[aria-expanded], [aria-haspopup]')) close();
         }}
       >
+        {!scoped && <ScheduledTasksSidebar onGo={nav} />}
         <SessionList query="" />
       </ColumnScroll>
     </>

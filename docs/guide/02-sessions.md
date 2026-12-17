@@ -1,5 +1,9 @@
 # Sessions
 
+Codex keeps an active turn working when an older idle snapshot or completion arrives. A start reply that arrives after a quick completion does not reopen that finished turn. This prevents an early idle indicator while the current turn is still running.
+
+When a completed turn’s transcript arrives late, its answer and completed state still appear together. Starting another turn clears that completed state for the new work.
+
 A session is one conversation with an agent, in one folder: you say what you want, the agent works, and you follow along, approve what it wants to do and steer it. This topic covers everything about sessions: the start page and its options, what you see while an agent works, messaging it mid-turn, and everything in a session's menu, from forking and goals to worktrees and sharing.
 
 ![A session at work: the agent’s steps and replies, and a card asking to run a command](images/sessions.webp)
@@ -1110,19 +1114,19 @@ An agent can hand parts of a job to subagents and get their results back. There 
 ### The two kinds
 
 - A **Hydor subagent** is a session of its own that Hydor starts, on the same program as its parent (another only when you ask for it by name).
-  - It has a line in the subagents card in the parent's conversation, sits under its parent in the sidebar, and you can open it and talk to it.
+  - It opens from the parent conversation or tray; you can talk to it there.
   - It has its own cost and its own share of the parent's spending cap, and its reply comes back to the parent as a message.
 - A **Claude Code subagent** (with Codex, a "Codex subagent": the name of the session's own program) is one that program runs inside the session for a short part of its job.
   - Hydor switches these off in the sessions it runs, so you see them only in sessions that run in VS Code or a terminal, and in earlier ones.
-  - It shows and opens like a Hydor subagent: a line in a card in the conversation, a row in the sidebar and in the tray, and a page of its own with its whole conversation.
+  - It opens from the parent conversation or tray, with its full conversation on its own page, without a separate sidebar row.
   - But you cannot talk to it (its lead can), what it spends counts as the lead's own, and it has no share of a spending cap.
 
 ### In the sidebar and in the conversation
 
-In the sidebar, Hydor subagents sit folded under their lead. The program's own subagents that are at work or need you share the same line.
+Only separately tracked tasks you ask the parent to create appear nested under it in the sidebar (`sidebar_role: task`). Internal work, including adversarial reviews and program subagents, stays in the parent conversation and tray. New children default to internal; older unclassified children retain their grouping.
 
-- Click the line to see a row for each.
-- Hydor subagents stay listed after they finish. A program's own finished subagent stays while you have it open. The line stays open while you look at any of them.
+- Click the task group to see its child tasks.
+- Child tasks stay grouped when finished; the group stays open while you view one.
 - A swarm's members show as "swarm members", a campaign's as "campaign members".
 
 In the parent's conversation, the subagents one turn started show together as one card under that turn: the Hydor subagents in one card, the program's own (Claude Code's or Codex's) in another.
@@ -1313,7 +1317,7 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 - **Worktree: agent/…**: the worktree's dialog (sessions in a worktree).
 - **Browse the folder**: opens Files at the session's folder.
 - **Show in Finder**, **Show in File Explorer** or **Show in folder**: in the desktop app, the session's folder selected in the system's file manager (see [Work with files and folders](/guide/files-git#work-with-files-and-folders)).
-- **Open a terminal here**: a new terminal in the folder (in the panel at the bottom on a computer, on the Terminal page on a phone).
+- **Open a terminal here**: A new terminal starts in the session’s worktree when it has one, otherwise in its working folder. It opens in the bottom panel on a computer or on the Terminal page on a phone.
 
 **Session settings** (a submenu):
 
@@ -1333,6 +1337,12 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 - **Compact the conversation** (Claude Code and Codex).
 - **Copy the CLI resume command**: the command to continue this session in a terminal.
 - **Stop the agent process** (while the agent runs and no turn is under way).
+
+## Use the session QA workspace
+
+Open this session’s **Terminal** or **Browser** to work beside its conversation. Use **Workspace width** in wide windows or **Workspace height** in compact windows to resize the pane; the tool and both sizes are remembered for this session on this device. A terminal starts in the worktree when there is one, otherwise in the working folder, and reattaches after reload. Browser tabs stay with their session.
+
+![QA](images/session-workspace-compact.webp)
 
 ## Ask an agent
 
@@ -1396,3 +1406,11 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 - "Make a rule for every session: never push to main in algoprog/hydor."
 - "Which of my rules would stop `git push --force origin main` in this session?"
 - "Why does my rule about sending email say Not enforced here for Grok Build?"
+
+- "Explain which folder the session menu’s terminal opens when this session uses a worktree."
+
+- "Why is a finished answer still marked as running?"
+
+- "Why does Codex keep working after an older idle event?"
+
+- "How do I resize the session terminal or browser on a narrow screen?"

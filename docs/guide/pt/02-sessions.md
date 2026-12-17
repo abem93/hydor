@@ -1,5 +1,9 @@
 # Sessões
 
+O Codex mantém o turno atual em andamento quando chega um estado ocioso ou uma conclusão anterior. Uma resposta de início recebida depois de uma conclusão rápida não reabre o turno encerrado. Isso evita indicar ociosidade antes de o turno atual terminar.
+
+Se o registro de um turno concluído chegar atrasado, a resposta e o estado de conclusão ainda aparecem juntos. Ao iniciar outro turno, esse estado é redefinido para o novo trabalho.
+
 Uma sessão é uma conversa com um agente, em uma pasta: você diz o que quer, o agente trabalha, e você acompanha, aprova o que ele quer fazer e o orienta. Este tópico cobre tudo sobre sessões: a página inicial e suas opções, o que você vê enquanto um agente trabalha, como enviar mensagens a ele no meio de uma vez, e tudo o que há no menu de uma sessão, de bifurcar e objetivos a worktrees e compartilhamento.
 
 ![Uma sessão em andamento: os passos e as respostas do agente, e um cartão pedindo para executar um comando](images/sessions.webp)
@@ -1110,19 +1114,19 @@ Um agente pode passar partes de um trabalho para subagentes e receber os resulta
 ### Os dois tipos
 
 - Um **subagente do Hydor** é uma sessão própria que o Hydor inicia, no mesmo programa da sessão principal (outro só quando você pede por nome).
-  - Ele tem uma linha no cartão de subagentes na conversa da sessão principal, fica sob ela na barra lateral, e você pode abri-lo e conversar com ele.
+  - Você pode abri-lo pela conversa ou bandeja principal e conversar com ele.
   - Ele tem custo próprio e uma parte própria do limite de gastos da sessão principal, e a resposta dele volta para a sessão principal como uma mensagem.
 - Um **subagente do Claude Code** (no Codex, um “subagente do Codex”: o nome do programa da própria sessão) é aquele que esse programa executa dentro da sessão durante uma parte curta do trabalho.
   - O Hydor desativa esses subagentes nas sessões que ele executa, então você só os vê em sessões executadas no VS Code ou em um terminal, e em sessões antigas.
-  - Ele aparece e abre como um subagente do Hydor: uma linha em um cartão na conversa, uma linha na barra lateral e na bandeja, e uma página própria com toda a conversa dele.
+  - Ele abre pela conversa ou bandeja principal, com a conversa completa em uma página própria, sem uma linha separada na barra lateral.
   - Mas você não pode conversar com ele (o agente principal pode), o que ele gasta conta como gasto do agente principal, e ele não tem parte em nenhum limite de gastos.
 
 ### Na barra lateral e na conversa
 
-Na barra lateral, os subagentes do Hydor ficam recolhidos sob a sessão principal. Os do próprio programa que estão trabalhando ou precisam de você aparecem na mesma linha.
+Somente tarefas que você pede para acompanhar separadamente aparecem sob a sessão principal (`sidebar_role: task`). O trabalho interno, incluindo revisões adversariais e subagentes do programa, fica na conversa e bandeja principal. Novos filhos são internos por padrão; os antigos sem classificação mantêm o agrupamento.
 
-- Clique na linha para ver uma linha para cada um.
-- Os subagentes do Hydor continuam na lista depois de terminar. Um subagente do programa que já terminou fica visível enquanto você o consulta. A linha fica aberta enquanto você consulta qualquer um deles.
+- Clique no grupo de tarefas para ver suas tarefas filhas.
+- As tarefas filhas continuam agrupadas ao terminar; o grupo fica aberto enquanto você vê uma.
 - Os membros de um enxame aparecem como “membros do enxame”, e os de uma campanha como “membros da campanha”.
 
 Na conversa da sessão principal, os subagentes que um turno iniciou aparecem juntos em um cartão sob esse turno: os subagentes do Hydor em um cartão, os do próprio programa (do Claude Code ou do Codex) em outro.
@@ -1313,7 +1317,7 @@ O botão ⋯ no canto superior direito de uma sessão abre o menu dela. Alguns i
 - **Worktree: agent/…**: a caixa de diálogo do worktree (sessões em um worktree).
 - **Explorar a pasta**: abre Arquivos na pasta da sessão.
 - **Mostrar no Finder**, **Mostrar no Explorador de Arquivos** ou **Mostrar na pasta**: no app para computador, a pasta da sessão selecionada no gerenciador de arquivos do sistema (veja [Trabalhar com arquivos e pastas](/guide/files-git#work-with-files-and-folders)).
-- **Abrir um terminal aqui**: um novo terminal na pasta (no painel inferior em um computador, na página Terminal em um celular).
+- **Abrir um terminal aqui**: Um novo terminal começa no worktree da sessão, se houver um; caso contrário, na pasta de trabalho. Ele abre no painel inferior no computador ou na página Terminal no celular.
 
 **Configurações da sessão** (um submenu):
 
@@ -1333,6 +1337,12 @@ O botão ⋯ no canto superior direito de uma sessão abre o menu dela. Alguns i
 - **Compactar a conversa** (Claude Code e Codex).
 - **Copiar o comando de retomada da CLI**: o comando para continuar esta sessão em um terminal.
 - **Parar o processo do agente** (enquanto o agente executa e nenhum turno está em andamento).
+
+## Use o espaço de trabalho da sessão
+
+Abra o **Terminal** ou o **Navegador** desta sessão para trabalhar ao lado da conversa. Ajuste a **Largura da área de trabalho** em janelas largas ou a **Altura do espaço de trabalho** em janelas estreitas; a ferramenta e os dois tamanhos ficam salvos para esta sessão neste dispositivo. O terminal inicia no worktree, se houver, ou na pasta de trabalho, e se reconecta após recarregar. As abas do navegador permanecem na sua sessão.
+
+![QA](images/session-workspace-compact.webp)
 
 ## Pedir a um agente
 
@@ -1396,3 +1406,11 @@ O botão ⋯ no canto superior direito de uma sessão abre o menu dela. Alguns i
 - "Crie uma regra para todas as sessões: nunca fazer push para main em algoprog/hydor."
 - "Quais das minhas regras impediriam `git push --force origin main` nesta sessão?"
 - "Por que minha regra sobre enviar e-mail diz Não aplicada aqui para o Grok Build?"
+
+- "Explique em qual pasta o terminal do menu da sessão abre quando ela usa um worktree."
+
+- “Por que uma resposta concluída ainda aparece em andamento?”
+
+- "Por que o Codex continua trabalhando após um evento ocioso anterior?"
+
+- "Como redimensiono o terminal ou navegador da sessão em uma tela estreita?"

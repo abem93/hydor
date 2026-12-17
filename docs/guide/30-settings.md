@@ -22,6 +22,7 @@ You don’t have to know where an option lives: type what you want in the search
 - [**Text size**](/settings?s=general&find=Text%20size): How big messages, Help pages and the box you type in are on this device: default, large or larger.
 - [**Sending while an agent works**](/settings?s=general&find=Sending%20while%20an%20agent%20works): Enter joins the running turn, or waits for it to end.
 - [**Terminal suggestions**](/settings?s=general&find=Terminal%20suggestions): Grey completions after the cursor in terminals.
+- [**Hide scheduled runs in Active**](/settings?s=general&find=Hide%20scheduled%20runs%20in%20Active): Hide scheduled runs from Active only; keep their project or date group.
 - [**Technical details**](/settings?s=general&find=Technical%20details): Web apps in plain words, or with files, commands and logs too.
 - [**Resume after usage limits**](/settings?s=general&find=Resume%20after%20usage%20limits): Continues a session a minute after a plan’s limit resets.
 - [**Title rules**](/settings?s=general&find=Title%20rules): Rules in words for how new sessions are named: a date in front, a ticket number, a language.
@@ -30,7 +31,7 @@ You don’t have to know where an option lives: type what you want in the search
 - [**Start when this computer starts**](/settings?s=general&find=Start%20when%20this%20computer%20starts): Starts the app when the computer starts.
 - [**Keep the computer awake**](/settings?s=general&find=Keep%20the%20computer%20awake): In the desktop apps, the computer does not go to sleep by itself while agents work and before scheduled tasks.
 - [**Quick ask shortcut**](/settings?s=general&find=Quick%20ask%20shortcut): In the desktop apps, a shortcut that opens a small window to ask an agent from any app, with the clipboard, a screenshot or the selected file.
-- [**Update automatically**](/settings?s=general&find=Update%20automatically): Installs new versions by itself: the desktop apps as soon as they are out, after a minute’s notice; a copy from git when you have not used it for a while.
+- [**Update automatically**](/settings?s=general&find=Update%20automatically): Installs new versions by itself: the desktop apps as soon as they are out, after a minute’s notice; a copy from git when you have not used it for a while; Tauri uses reviewed fork builds instead.
 - [**Lean (proof checker)**](/settings?s=general&find=Lean%20%28proof%20checker%29): Lets agents check mathematical proofs: a proof Lean accepts is correct.
 - [**Add Mathlib**](/settings?s=general&find=Add%20Mathlib): Add the library most mathematics needs to Lean.
 - [**Take the tour**](/settings?s=general&find=Take%20the%20tour): See what each part of the app does.

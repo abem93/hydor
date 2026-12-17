@@ -14,6 +14,8 @@ Os serviços aos quais os agentes se conectam ficam ao lado dos apps: veja [Apps
 
 ![Apps: os seus e os prontos, que já vêm instalados](images/apps.webp)
 
+O aplicativo Tauri completo para macOS também executa seus aplicativos web e prévias de desenvolvimento neste Mac.
+
 ## O que é um app
 
 Um app é uma pequena ferramenta para uma tarefa específica que ajuda você a ver e encontrar informações: você responde a algumas perguntas, as etapas dele pesquisam e calculam, e a resposta aparece em uma visualização feita para ele (mapas, gráficos, tabelas, cartões). Os apps são pequenos de propósito: cada um responde bem a um tipo de pergunta, em vez de ser um programa grande.
@@ -1618,6 +1620,8 @@ Algumas coisas mudam na entrada, e o cartão diz quais:
 
 O arquivo de um app pronto diz de qual app se trata: onde você desinstalou esse app, instalar o arquivo o traz de volta (**Instalado de novo**); onde você o tem, o arquivo é instalado como uma cópia sua, para mudar como quiser.
 
+Ao baixar o código de um aplicativo web no macOS e no Linux, os nomes de arquivos com espaços ou quebras de linha são preservados. Ao vincular seus fluxos, a pasta de um aplicativo de agente não pode ser movida para dentro dela mesma, mesmo quando caminhos diferentes apontam para a mesma pasta.
+
 ## Peça a um agente
 
 Os agentes do Hydor podem criar e executar apps para você pela API dele, com o seu OK em um cartão. Por exemplo:
@@ -1678,3 +1682,6 @@ Os agentes do Hydor podem criar e executar apps para você pela API dele, com o 
 - "Quais chaves o app da minha oficina de bicicletas ainda precisa antes de poder ser lançado? Peça-as para mim."
 - "Adicione ao Hydor o app que está na minha pasta de notas, verifique o hydor.json dele e corrija o que falhar."
 - "Qual serviço de e-mail o app da minha oficina de bicicletas deve usar? Deixe-me escolher." (o agente coloca a escolha em um cartão e depois pede as chaves dele)
+
+- "Abra meu aplicativo web e sua prévia de desenvolvimento neste Mac."
+- "Baixe o código deste aplicativo web e confira se os nomes dos arquivos de origem foram preservados."

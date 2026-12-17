@@ -74,7 +74,7 @@ Sie wird für die Shell eingerichtet, die du nutzt (bash, zsh oder fish):
 - Öffne danach ein neues Terminal. Wiederholtes Ausführen ändert nichts doppelt.
 - `hydor completion bash` (oder `zsh`, `fish`) gibt stattdessen das Skript aus, damit du es ablegen kannst, wo du willst: `source <(hydor completion bash)`.
 
-Dann vervollständigt die Tab-Taste, was du tippst: die Befehle, ihre Verben und Optionen und das, was sie annehmen.
+Dann vervollständigt die Tab-Taste, was du tippst: die Befehle, ihre Verben und Optionen und das, was sie annehmen. Die Tab-Vervollständigung funktioniert auch mit dem Bash von macOS. Führe nach einem Update erneut `hydor completion install` aus, um ein installiertes Skript zu aktualisieren.
 
 - Nach `hydor show ` oder `hydor send ` listet sie die Keys deiner Sitzungen auf, jeweils mit ihrem Titel.
 - Nach `--model` listet sie die Modelle, nach `--as` deine Agenten, nach `--cwd` Ordner.
@@ -612,6 +612,8 @@ Farben sind in einem Terminal an (True Color, wo es verfügbar ist) und aus, wen
 - In einem schmalen Terminal lässt eine Liste ganze Spalten weg (zuerst eine Beschreibung, dann andere wie Adresse oder Alter), statt Namen und Titel zu kürzen.
 
 Wo Symbole nicht dargestellt werden können (die Linux-Konsole, eine Locale ohne UTF-8 und die alte Windows-Konsole), zeichnet der Befehl mit einfachen Zeichen: `+-|` für den Rahmen, `>` für die Eingabeaufforderung, `*`, `+` und `x` für Markierungen und HYDOR für das Logo.
+
+Lange Ordnerpfade werden im Begrüßungsfeld gekürzt, während der Git-Branch sichtbar bleibt; das Feld passt auch bei einfachen ASCII-Zeichen.
 
 - `HYDOR_ASCII=1` schaltet das überall ein, `HYDOR_ASCII=0` schaltet es aus.
 - Was in eine Datei oder ein anderes Programm geht, behält seine Symbole, sofern nicht `HYDOR_ASCII=1` gesetzt ist.

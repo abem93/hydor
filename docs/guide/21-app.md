@@ -1,5 +1,15 @@
 # Look, language and updates
 
+The macOS Tauri preview has a menu-bar icon with **Open Hydor**, **Quick Ask**, **Open in Browser**, **Settings…**, **Check for Updates…** and **Quit Hydor**. **Stop** is enabled while an agent controls the computer. Closing the window keeps its backend running; quitting stops the backend it owns. In this preview, the update item opens General; automatic Tauri updates remain unavailable. You can enable login autostart in General; it uses a separate Tauri login item and is not enabled automatically in preview builds.
+
+The Tauri fork receives changes through reviewed source updates and its own builds. Original Electron updates must not replace it. Changes to the shared server and interface still need review; Electron-only fixes need a separate Tauri applicability check. The current preview has no automatic fork updater.
+
+In **Settings → General**, the Tauri preview shows **Updates come from reviewed fork builds**. Automatic stock updates stay off for both its window and its headless backend.
+
+![Tauri](images/app-tauri-updates.webp)
+
+Normal Tauri startup loads your login-shell settings and Hydor environment files for its private backend, preserving custom agent locations, profiles, connection variables and proxies. Isolated checks ignore those settings. The approved data folder, local listener and bundled interface stay fixed; a conflicting data folder stops startup.
+
 How the app looks and behaves for you, and how it keeps itself up to date. This topic covers:
 
 - dark or light mode, the built-in themes and your own;
@@ -272,6 +282,10 @@ A computer that is already asleep doesn't wake up for a task; the run starts as 
 The option shows only in the desktop apps. The app installed as a service (or in Docker) leaves the computer's sleep alone.
 
 ## Ask from anywhere with Quick ask
+
+The macOS Tauri candidate uses this Quick ask page in a separate floating window with restricted native permissions and restores your saved shortcut into a new WebKit profile. Only that window may read its clipboard snapshot, selected files or screenshot choices. Screen and window attachments now use a native capture provider; Quick ask hides before capture, and closing it cancels pending results. Automated checks use generated images and simulated helper answers. Real recording permission, display pixels, older macOS versions and multiple displays still need physical acceptance. If a session cannot start, Quick ask returns and sends a failure notice without requesting notification permission; unavailable delivery falls back inside Hydor. A shortcut that is already taken produces a startup warning once for that shortcut and reason. Choose another in **Settings → General → Quick ask**. Real shortcut conflicts and system delivery still need physical acceptance. Quick ask can renew its own local sign-in after it expires, without a password or help from the main window.
+
+The Tauri candidate declares why it needs the microphone and camera. New media requests from its own app and Quick ask windows use WebKit’s permission prompt; other windows and isolated checks refuse them. Existing camera restrictions still apply. Actual recording and macOS permission prompts still need physical verification.
 
 In the desktop apps (Mac, Windows and Linux), a shortcut that works in any app opens a small window over whatever is in front, so you can ask an agent without opening Hydor. It works with the main window closed, as long as the app runs in the menu bar (on Windows the notification area, on Linux the system tray).
 
@@ -725,3 +739,12 @@ The rest is kept by the app and is the same on every device: themes you made, **
 - "How does someone with an account sign in, and what can their agents do?"
 - "Keep the rows moving when I sort a table, but open tool results instantly." or "Turn off the animations on this device."
 - "Make the text bigger on this device." or "Set Text size to Larger."
+- "Which Quick ask checks are still pending in the Tauri candidate?"
+
+- "Which microphone and camera checks are still pending for the Tauri app?"
+
+- "How do I reopen Hydor after closing its Tauri window?"
+
+- "Which settings does the Tauri backend preserve when it starts?"
+
+- "How does the Tauri fork receive upstream fixes without losing our changes?"

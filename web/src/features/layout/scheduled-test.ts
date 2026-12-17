@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { scheduledPage, immediateRailMarker, SCHEDULED_TASKS_PATH } from './scheduled.ts';
+assert.equal(SCHEDULED_TASKS_PATH, '/settings?s=tasks');
+for (const [path, query] of [['/settings', 's=tasks'], ['/settings', '?s=tasks&find=Morning'], ['/agents/schedules', '']]) assert(scheduledPage(path, query));
+for (const [path, query] of [['/settings', 's=general'], ['/settings', 'find=tasks'], ['/agents', ''], ['/m/other/settings', 's=tasks'], ['/file', 's=tasks']]) assert(!scheduledPage(path, query));
+assert(immediateRailMarker('Mozilla/5.0 AppleWebKit/605.1.15 HydorMac/0.156.0 HydorTauri/0.156.0'));
+assert(immediateRailMarker('HydorTauri/0.157.0-beta.1'));
+assert(!immediateRailMarker('Mozilla/5.0 AppleWebKit/605.1.15 HydorMac/0.156.0'));
+assert(!immediateRailMarker('NotHydorTauri/0.156.0'));
+console.log('PASS shared Scheduled navigation: settings/calendar locations, forwarded-page exclusion and native presentation marker.');

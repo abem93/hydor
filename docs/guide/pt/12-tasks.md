@@ -1,5 +1,9 @@
 # Tarefas agendadas
 
+A lista de agendamentos aparece primeiro; o calendário semanal ou mensal fica abaixo.
+
+Abra **Tarefas agendadas** abaixo da busca na barra de ícones à esquerda ou abaixo de **Nova sessão** na barra lateral das sessões. No celular, abra primeiro o menu. O atalho mantém a janela atual e continua selecionado na lista de tarefas e no calendário.
+
 Uma tarefa agendada é um trabalho de agente que começa sozinho. Ela pode começar:
 
 - em um horário do dia, a cada alguns minutos ou horas, ou uma única vez;
@@ -578,3 +582,5 @@ As opções de **Quando** e os tipos de observador rolam para o lado quando não
 - “Execute meu app Reading list sempre que este feed tiver uma nova publicação, com o link dela.”
 - “Configure um médico de CI para ~/code/shop no GitHub Actions que possa executar de novo jobs instáveis.”
 - “Corrija os novos problemas em ~/code/shop marcados com fix-me, no máximo três por dia, como pull requests em rascunho.”
+
+- “Onde fica o atalho de tarefas agendadas no meu celular?”

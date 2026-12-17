@@ -1,0 +1,51 @@
+# Standalone workstation fork (in development)
+
+The release target is a full Tauri application with its own Node backend, web frontend,
+SQLite access, agent integrations and runtime tools. Removing the old Electron app must
+not remove anything the Tauri application needs. It remains a rollback until parity and
+safe data handoff pass; do not remove it during development.
+
+Until a verified handoff marker is installed, the default development window is setup-only. It neither attaches to the existing server
+nor opens live data. Managed scratch mode owns an isolated backend, signs in over private
+IPC and uses an HttpOnly, SameSite Strict cookie. Only known pages of the owned macOS app receive the folder-picker, Finder-reveal and sign-in commands. Forwarded/shared pages, file/API responses and other origins get no native commands. Sign-in returns only a boolean; credentials stay on private IPC.
+
+Build the repository in its isolated worktree. The upstream desktop staging script creates
+production server resources, checksum-verified Node and statically linked tmux. Then run
+`node tauri-client/scripts/build-macos.mjs`. It refreshes the standalone runtime and modified-source archive before compiling Tauri. The staged runtime is ignored
+by Git; its manifest verifies critical files before native startup. The candidate also
+carries the corresponding modified source archive and upstream license/notice files.
+
+`--scratch-backend <config.json>` requires temporary home/data directories, a port other
+than 8790, and the staged runtime/server. No installed Electron runtime fallback is allowed.
+The scratch supervisor refuses duplicate data ownership and busy ports, restarts failed
+backends while retaining desktop sign-in and tmux sessions, and shuts down only its owned
+processes. Normal window close hides a managed window rather than ending its backend.
+
+Native vault storage uses a separate Tauri Keychain entry and reference file. It never
+reads Electron's Keychain entry. Recovery import is a human file selection in the Vault
+menu; never send recovery keys through chat. Live handoff remains blocked until that
+import, complete key coverage, review idleness, rollback and the remaining parity gates are verified. A private release-matched managed-backend marker then enables normal owned-server startup on port 8790; development never creates that marker automatically.
+
+The Scheduled tasks shortcut opens the existing editor/history. Separately tracked child
+tasks nest beneath their parent; internal reviews stay in the parent conversation/tray.
+Pinned precedes Active. See [PARITY.md](PARITY.md) for verified evidence and remaining work.
+
+The native file bridge uses generated application-command permissions and a runtime capability for the exact owned origin and known app paths. Its JavaScript guard is checked again on every call after SPA navigation; Rust also checks the window and current page. No filesystem, shell or window-management plugin permissions are granted. Native access is disabled when the owned backend is unavailable. Folder/reveal scratch fixtures exercise real native IPC without opening dialogs or Finder while reviews continue; real OS dialog acceptance remains a final handoff check.
+
+The native parent now holds a kernel lifetime lease for the canonical data directory. After a crash, verified stale metadata can be reclaimed; a live or ambiguous owner cannot be displaced. Inert lease files are kept, so do not delete one to force a second host. Normal shutdown retains managed terminals, and a recovered host reattaches them. Scratch fixtures add their own equivalent lifetime lease and clean only their generated processes.
+
+For native crash acceptance, run `node tauri-client/tests/native-reopen.mjs` with the built bundle. It generates temporary home/data and a paused schedule, kills only its own native process, immediately reopens the same scratch server, and verifies private sign-in and task retention. It does not enable a Keychain provider, invoke an agent or use port 8790. The retained `.tauri-lease` file is expected after exit; do not delete it to bypass ownership.
+
+A recovery import must cover every key listed in the original sealed metadata. If older keys are listed, a single-key file is refused before it creates any native seal or Keychain entry. Keep the original app and seals while complete key preservation is prepared.
+
+The macOS build also generates `runtime/THIRD_PARTY_NOTICES/native/` from the locked Cargo metadata and available package notice files. Its index includes exact crate source URLs and hashes for copied texts. Any package missing license text is listed explicitly for review before distribution; declared SPDX metadata is not a license clearance. The current RustSec report and remaining audit gates are in `docs/audits/`.
+
+Native web links and account/MCP sign-ins use the default browser. Only http/https URLs without embedded credentials are accepted; file, script, custom and command URLs are refused. The app stays authenticated and polls its existing OAuth flow. The external browser's callback never needs an app password and contains no token or sign-in cookie. Same-origin auxiliary windows share the WebKit data store but receive a fresh user-content controller and distinct IPC identity, without the main window's bridge or native command capability. Real OS browser launch remains a final idle acceptance check; scratch mode validates dispatch without opening other apps.
+
+Native Computer → Stop and the owned-page `stopComputer()` bridge use a bounded private RPC to the backend's existing stop-all logic, returning how many session allowances were revoked. Native and backend queues are bounded, replies are correlated to the current backend generation, and stale requests cannot select arbitrary server operations. The global-shortcut plugin is invoked only from Rust; no frontend shortcut-registration permissions are granted. Scratch mode initializes the plugin but never registers actual OS keys. Unit fixtures check key ownership, temporary Escape lending and fail-closed registration conflicts. A failed/unconfirmed stop keeps registered keys armed for retry; backend death releases them. OS computer control remains gated until native overlay/readiness, private Escape-release acknowledgment, permissions and physical acceptance are complete. Notifications remain a separate open parity gate.
+
+The protected windowless backend is being moved to a verified native supervisor which forks its own matching Node server and keeps vault requests on private IPC. It must own the data lease and validate signed resources before startup. Generic production vault/lease helpers are disabled; a path or environment flag cannot authorize access. The fixture-only Cargo build removes the production namespace and GUI/control modules; never package it as the user’s app. Full private-host acceptance and original-key migration are still pending.
+
+Fork updates use a pinned upstream source baseline, per-change applicability review and separate Tauri review artifacts. Stock Electron publishing is disabled in the fork; automatic Tauri updates remain unimplemented. See [the fork update process](../docs/fork-updates.md).
+
+Rebuilding the corresponding-source archive requires an isolated Git checkout with the recorded upstream-base commit available: the packaging policy verifies that commit's release, and staging records Git provenance. Clone the fork into a new build folder, check out the recorded source base, then overlay the checksum-verified `source.tar.gz` there. Never overlay it on the checkout used by a running installation. Run the documented Node22 dependency/build/stage steps and `node tauri-client/scripts/build-macos.mjs`. The candidate CI fetches history explicitly for the baseline check. Local detailed audit logs are not required to build and are not part of the source archive.

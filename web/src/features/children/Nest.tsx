@@ -1,6 +1,5 @@
-// Subagents in the sidebar: Hydor’s under their lead, including finished ones, with the program’s own while working
-// or waiting. The group folds by default and stays open while one of its sessions is on screen.
-import { useMemo, useState, type MouseEvent, type ReactNode } from 'react';
+// Child tasks in the sidebar; internal helpers remain in the parent conversation and tray.
+import { Fragment, useState, type MouseEvent, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { swarmMode } from '@shared/swarm';
 import type { SessionSummary } from '@shared/types';
@@ -8,7 +7,6 @@ import { cx } from '../../components/ui';
 import { activityOf, isWorking } from '../../lib/activity';
 import { openSession } from '../../lib/nav';
 import { useSessions } from '../../lib/store';
-import { useProgramSubagentsOf } from './program';
 import { childState, isLiveState } from '../../lib/work';
 import { tr } from '../../i18n/runtime';
 
@@ -32,7 +30,7 @@ export function liveThenRecent(a: SessionSummary, b: SessionSummary): number {
 function membersLine(n: number, team: string | null | undefined): string {
   if (team === 'campaign') return n === 1 ? tr('One campaign member') : tr(`${n} campaign members`);
   if (team) return n === 1 ? tr('One swarm member') : tr(`${n} swarm members`);
-  return n === 1 ? tr('One subagent') : tr(`${n} subagents`);
+  return n === 1 ? tr('One task') : tr(`${n} tasks`);
 }
 
 /** A subagent at work or waiting for you: the ones the sidebar shows. */
@@ -42,50 +40,20 @@ function live(s: SessionSummary | undefined): boolean {
   return isWorking(act) || act?.status === 'waiting';
 }
 
-export function nestChildren(byKey: Record<string, SessionSummary>, listed: (s: SessionSummary) => boolean): { under: Set<string>; byParent: Map<string, SessionSummary[]> } {
-  const under = new Set<string>();
-  const byParent = new Map<string, SessionSummary[]>();
-  for (const s of Object.values(byKey)) {
-    if (s.subagentOf) continue;
-    if (s.programSubagents && listed(s) && !byParent.has(s.key)) byParent.set(s.key, []);
-    const p = s.extra?.parent;
-    if (typeof p !== 'string' || !listed(s) || !byKey[p] || !listed(byKey[p])) continue;
-    under.add(s.key);
-    byParent.set(p, [...(byParent.get(p) ?? []), s]);
-  }
-  for (const list of byParent.values()) list.sort(liveThenRecent);
-  return { under, byParent };
-}
+export { nestChildren } from './hierarchy';
 
 /** Parents whose children are unfolded, kept while the list redraws. */
 const unfolded = new Set<string>();
 
-export function ChildNest({ parent, kids, activeKey, row }: { parent: string; kids: SessionSummary[]; activeKey: string | null; row: (s: SessionSummary, active: boolean) => ReactNode }) {
+export function ChildNest({ parent, kids, byParent, openPath, activeKey, row }: { parent: string; kids: SessionSummary[]; byParent: Map<string, SessionSummary[]>; openPath: Set<string>; activeKey: string | null; row: (s: SessionSummary, active: boolean) => ReactNode }) {
   const [, redraw] = useState(0);
   const team = useSessions((x) => swarmMode(x.byKey[parent]?.extra));
-  // The program's own subagents it ran, and how many are running now (a change in either fetches them again).
-  const programs = useSessions((x) => x.byKey[parent]?.programSubagents ?? 0);
-  const programsRunning = useSessions((x) => activityOf(x.byKey[parent])?.agents ?? 0);
-  // One of them is on screen: its summary says whose it is.
-  const active = useSessions((x) => (activeKey ? x.byKey[activeKey] : undefined));
-  const activeProgram = active?.subagentOf === parent ? active : undefined;
-  const holdsActive = !!activeProgram || kids.some((k) => k.key === activeKey);
+  const holdsActive = openPath.has(parent);
   const open = unfolded.has(parent) || holdsActive;
-  const fetched = useProgramSubagentsOf(parent, open, programs, programsRunning);
-  const byKey = useSessions((x) => x.byKey);
-  // Hydor's and the program's together, those at work or waiting first, then the latest; a program subagent as the store has it when that is as new.
-  const rows = useMemo(() => {
-    const list = [...kids];
-    for (const f of fetched ?? []) {
-      const known = byKey[f.key];
-      list.push(known && (known.updatedAt ?? 0) >= (f.updatedAt ?? 0) ? known : f);
-    }
-    if (activeProgram && !list.some((k) => k.key === activeProgram.key)) list.push(activeProgram);
-    return list.filter((k) => !k.subagentOf || live(k) || k.key === activeKey).sort(liveThenRecent);
-  }, [kids, fetched, byKey, activeProgram, activeKey]);
+  const rows = [...kids].sort(liveThenRecent);
   const waiting = kids.filter((k) => childState(k) === 'needs').length;
   const blocked = kids.filter((k) => childState(k) === 'blocked').length;
-  const total = kids.length + programsRunning + (activeProgram && !live(activeProgram) ? 1 : 0);
+  const total = kids.length;
   if (!total) return null;
   const toggle = (e: MouseEvent) => {
     // On a phone a tap on a button in the list closes the drawer (it opened a session); this one stays.
@@ -95,7 +63,7 @@ export function ChildNest({ parent, kids, activeKey, row }: { parent: string; ki
     redraw((n) => n + 1);
   };
   return (
-    <div className="mb-0.5 ml-[17px] border-l border-line pl-1.5">
+    <div data-parent-session={parent} className="mb-0.5 ml-[17px] border-l border-line pl-1.5">
       <button
         type="button"
         onClick={toggle}
@@ -111,8 +79,9 @@ export function ChildNest({ parent, kids, activeKey, row }: { parent: string; ki
       </button>
       {open &&
         rows.map((c) => (
+          <Fragment key={c.key}>
           <div
-            key={c.key}
+            data-child-session={c.key}
             role="button"
             tabIndex={0}
             onClick={() => openSession(c.key)}
@@ -121,6 +90,8 @@ export function ChildNest({ parent, kids, activeKey, row }: { parent: string; ki
           >
             {row(c, c.key === activeKey)}
           </div>
+          {byParent.has(c.key) && <ChildNest parent={c.key} kids={byParent.get(c.key)!} byParent={byParent} openPath={openPath} activeKey={activeKey} row={row} />}
+          </Fragment>
         ))}
     </div>
   );

@@ -6,6 +6,10 @@ Es behandelt auch die Seite Browser, einen eigenen Browser in der Desktop-App (T
 
 ![Ein Agent, der im Web gesucht, Seiten gelesen und das Gefundene in einer Tabelle verglichen hat](images/web.webp)
 
+In der Tauri-Kandidatin für macOS öffnet ein Download aus der App selbst **Save download**. Wähle einen neuen Dateinamen und Speicherort. Abbrechen speichert nichts; vorhandene Dateien werden nicht gelöscht, um Platz zu schaffen. Angemeldete Downloads und Blob-Exporte werden unterstützt. Browser-Tabs behalten ihren bisherigen Downloadablauf über das Backend. Isolierte Tests speichern nur erzeugte Dateien im temporären Ordner und öffnen keinen Systemdialog. Der echte Speicherdialog muss vor der Installation noch am Gerät geprüft werden.
+
+Der macOS-Tauri-Kandidat wartet vor einer Computeraktion auf seine nativen Stopp-Tastenkürzel und die sichtbare Aktivitätsanzeige. Kann die Bereitschaft oder das Ausblenden der Anzeige für einen Screenshot nicht bestätigt werden, stoppt die Aktion. Eine länger laufende Aktion hält die Sitzung aktiv. Automatische Prüfungen simulieren die Steuerung; echte Berechtigungen, Bildschirme und Tastatureingaben müssen vor der Installation noch geprüft werden.
+
 ## So suchen Agents im Web
 
 Jeder Agent, den du hier ausführst (Claude Code, Codex, Custom und Agents, die ACP sprechen), bekommt von der App drei Werkzeuge: eine Websuche, eine Möglichkeit, eine Seite zu lesen, und eine Möglichkeit, Bilder und Videos zu Dingen zu finden. Sie funktionieren unabhängig vom Modell, sodass ein kleines Modell auf deinem eigenen Computer genauso gut sucht wie ein großes.
@@ -1994,6 +1998,12 @@ Während ein Agent den Computer nutzt, sind das Leuchten und sein Hinweis zu seh
 
 Das Stoppen beendet, was der Agent gerade tut, und nimmt die Erlaubnis jeder Sitzung zurück: Ein Agent, der den Computer wieder will, fragt erneut auf der Karte („Du hast den Agenten daran gehindert, deinen Mac zu nutzen. Weitermachen lassen?“). Das Ausschalten von **Computer Use** bewirkt dasselbe.
 
+Im Tauri-Kandidaten nutzt **Computer → Stop** einen privaten Kanal zum eigenen Backend der App und wartet auf die Bestätigung, dass die Erlaubnis der Sitzungen widerrufen wurde. Auch beim Beenden des Backends wird sie widerrufen. Die Computersteuerung bleibt gesperrt, bis das native Overlay, die Berechtigungsprüfungen und die Prüfung der Stopptasten am Gerät fertig sind. Stop zieht auch offene Bestätigungskarten zurück und bricht Prüfungen oder Aktionen ab, die noch warten; eine späte Antwort stellt die Erlaubnis nicht wieder her. Die Terminals der Sitzungen laufen weiter. Tauri verlangt außerdem eine native Bestätigung, bevor Escape freigegeben oder das Overlay verborgen wird. Ohne Bestätigung wird die Computeraktion abgelehnt.
+
+Die Tauri-Kandidatin liest jetzt den Status von Bedienungshilfen und Bildschirmaufnahme über ihren privaten Backend-Kanal. Eine Statusabfrage fragt nie nach Erlaubnis. Die vorhandenen Berechtigungsschaltflächen können nur diese beiden Rechte anfordern; Server ohne Fenster haben diesen Zugriff nicht. Eine unklare Bildschirmberechtigung wird als unbekannt gemeldet, nicht als erteilt. Systemdialoge und echte Computersteuerung müssen noch am Gerät geprüft werden; isolierte Tests simulieren Berechtigungen ohne Dialoge.
+
+Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste losgelassen wird. Eine andere Sitzung kann die Eingabe erst nach der Bereinigung übernehmen. Schlägt sie fehl, meldet Stop einen Fehler und die nativen Stopptasten bleiben für einen erneuten Versuch aktiv. Die Bereinigung einer älteren Aktion kann die Eingabe einer neueren Sitzung nicht freigeben. Auch das Ende eines Turns, das Entfernen einer Sitzung oder das Abschalten der Computernutzung löst die Bereinigung aus.
+
 ## Einen Agenten fragen
 
 - “Lass Naget Search an erster Stelle und nutze DuckDuckGo nur, wenn Naget Search ausfällt.”
@@ -2089,3 +2099,8 @@ Das Stoppen beendet, was der Agent gerade tut, und nimmt die Erlaubnis jeder Sit
 - „Fülle das Bibliothekskarten-Formular auf riverside.example.org für mich aus; ich schaue zu.“ (Sein Zeiger zeigt in der Live-Ansicht, wo er klickt und tippt.)
 - „Öffne Notizen auf meinem Mac und beginne eine Notiz mit der heutigen Einkaufsliste.“
 - „Öffne Notepad und schreibe die heutige Einkaufsliste auf.“ (Unter Windows; das Leuchten um den Bildschirm zeigt sich, während er arbeitet, sein Ring zeigt, wohin er zeigt, und Esc stoppt ihn.)
+- "Erkläre mir, wie ich die Computersteuerung in Tauri stoppe und warum eine gestoppte Sitzung erneut meine Zustimmung braucht."
+
+- "Prüfe Tauris Computerberechtigungen, ohne sie anzufordern, und erkläre die noch nötigen Prüfungen am Gerät."
+
+- "Erkläre mir, wo Tauri einen App-Export speichert und wie sich das vom Download im Browser einer Sitzung unterscheidet."

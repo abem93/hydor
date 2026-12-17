@@ -55,13 +55,20 @@ export function isForeign(pid: number): boolean {
 const TASK_OUTPUT = /[\\/]claude-\d+[\\/].*[\\/]tasks[\\/][\w-]+\.output$/;
 
 /**
- * The background task a process is the work of, as its standard output tells (Linux): Claude Code points a task's
- * processes at the task's output file.
+ * The background task a process is the work of, from its standard output: /proc on Linux, lsof on macOS.
+ * Claude Code points a task's processes at the task's output file.
  */
 export function taskOutputOf(pid: number): string | undefined {
+  if (!Number.isSafeInteger(pid) || pid <= 1) return undefined;
   try {
-    const file = fs.readlinkSync(`/proc/${pid}/fd/1`);
-    return TASK_OUTPUT.test(file) && fs.statSync(file).isFile() ? file : undefined;
+    let file: string;
+    if (process.platform === 'darwin') {
+      const fields = execFileSync('/usr/sbin/lsof', ['-nP', '-a', '-p', String(pid), '-d', '1', '-F0nt'], { encoding: 'utf8', timeout: 5000, maxBuffer: 64 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }).split('\0').map((field) => field.replace(/^\n/, ''));
+      const names = fields.filter((field) => field.startsWith('n'));
+      if (!fields.includes('tREG') || names.length !== 1) return undefined;
+      file = names[0].slice(1);
+    } else file = fs.readlinkSync(`/proc/${pid}/fd/1`);
+    return TASK_OUTPUT.test(file) && fs.statSync(file).isFile() ? fs.realpathSync(file) : undefined;
   } catch {
     return undefined;
   }

@@ -74,7 +74,7 @@ Ele configura o shell que você usa (bash, zsh ou fish):
 - Depois, abra um novo terminal. Executá-lo de novo não muda nada em dobro.
 - `hydor completion bash` (ou `zsh`, `fish`) mostra o script no lugar, para você colocar onde quiser: `source <(hydor completion bash)`.
 
-Depois disso, a tecla Tab completa o que você digita: os comandos, os verbos e as opções deles, e as coisas que eles recebem.
+Depois disso, a tecla Tab completa o que você digita: os comandos, os verbos e as opções deles, e as coisas que eles recebem. A conclusão com Tab também funciona com o Bash incluído no macOS. Execute `hydor completion install` novamente após atualizar para renovar um script instalado.
 
 - Depois de `hydor show ` ou `hydor send `, ele lista as chaves das suas sessões, cada uma com o título.
 - Depois de `--model`, lista os modelos; depois de `--as`, seus agentes; depois de `--cwd`, as pastas.
@@ -612,6 +612,8 @@ As cores ficam ativadas no terminal (cores reais, quando ele as tem) e desativad
 - Em um terminal estreito, a lista omite colunas inteiras (primeiro a descrição, depois outras, como endereço ou idade) em vez de cortar nomes e títulos.
 
 Onde os símbolos não aparecem (o console do Linux, um locale que não é UTF-8 e o console antigo do Windows), o comando desenha com caracteres simples: `+-|` para a caixa, `>` para o prompt, `*`, `+` e `x` para as marcas, e HYDOR para o logotipo.
+
+Caminhos longos são encurtados no quadro de boas-vindas e a branch Git continua visível; o quadro também cabe ao usar símbolos ASCII simples.
 
 - `HYDOR_ASCII=1` ativa isso em qualquer lugar e `HYDOR_ASCII=0` desativa.
 - O que vai para um arquivo ou outro programa mantém os símbolos, a menos que `HYDOR_ASCII=1` esteja definido.

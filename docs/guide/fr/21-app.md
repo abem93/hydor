@@ -1,5 +1,15 @@
 # Apparence, langue et mises à jour
 
+L’aperçu Tauri pour macOS possède une icône dans la barre des menus avec **Open Hydor**, **Quick Ask**, **Open in Browser**, **Settings…**, **Check for Updates…** et **Quit Hydor**. **Stop** est activé lorsqu’un agent contrôle l’ordinateur. Fermer la fenêtre laisse le backend fonctionner ; quitter arrête le backend de l’application. Dans cet aperçu, l’option de mise à jour ouvre Général ; les mises à jour automatiques de Tauri ne sont pas encore disponibles. Vous pouvez activer le démarrage à la connexion dans Général ; il utilise une entrée propre à Tauri et n’est pas activé automatiquement dans les versions d’aperçu.
+
+Le fork Tauri reçoit les changements par des mises à jour du code relues et ses propres compilations. Les mises à jour Electron d’origine ne doivent pas le remplacer. Les changements du serveur et de l’interface partagés restent à examiner ; les corrections propres à Electron nécessitent une vérification distincte pour Tauri. Cette préversion ne dispose pas de mise à jour automatique du fork.
+
+Dans **Paramètres → Général**, la préversion Tauri affiche **Les mises à jour proviennent de compilations relues du fork**. Les mises à jour automatiques d’origine restent désactivées dans la fenêtre comme dans le serveur sans interface.
+
+![Tauri](images/app-tauri-updates.webp)
+
+Au démarrage normal de Tauri, son serveur privé charge les paramètres de votre shell de connexion et les fichiers d’environnement de Hydor. Il conserve les chemins des agents, les profils, les variables de connexion et les proxys personnalisés. Les vérifications isolées ignorent ces paramètres. Le dossier de données approuvé, le serveur local et l’interface fournie restent fixés ; un dossier de données différent empêche le démarrage.
+
 Comment l’app s’affiche et se comporte pour vous, et comment elle se met à jour toute seule. Cette rubrique couvre :
 
 - le mode sombre ou clair, les thèmes intégrés et les vôtres ;
@@ -272,6 +282,10 @@ Un ordinateur déjà en veille ne se réveille pas pour une tâche ; l’exécut
 L’option n’apparaît que dans les apps de bureau. L’app installée comme service (ou dans Docker) laisse la mise en veille de l’ordinateur telle quelle.
 
 ## Poser une question de n’importe où avec Demande rapide
+
+La version candidate Tauri pour macOS utilise cette page Quick ask dans une fenêtre flottante distincte aux autorisations natives limitées et restaure votre raccourci enregistré dans un nouveau profil WebKit. Seule cette fenêtre peut lire sa copie du presse-papiers, les fichiers sélectionnés ou les choix de capture. Les captures d’écrans et de fenêtres utilisent désormais un fournisseur natif. Quick ask se masque avant la capture ; sa fermeture annule les résultats en attente. Les vérifications automatiques utilisent des images générées et des réponses simulées. Les autorisations, pixels réels, anciennes versions de macOS et écrans multiples doivent encore être vérifiés sur appareil. Si une session ne démarre pas, Quick ask revient et envoie un avis d’échec sans demander l’autorisation de notification. Si la remise est impossible, Hydor affiche cet avis dans l’application. Un raccourci déjà utilisé déclenche un avertissement au démarrage une seule fois pour ce raccourci et ce motif. Choisissez-en un autre dans **Paramètres → Général → Quick ask**. Les conflits réels et la remise par le système restent à vérifier sur appareil. Quick ask peut renouveler sa connexion locale après expiration, sans mot de passe ni intervention de la fenêtre principale.
+
+La version candidate de Tauri explique pourquoi elle a besoin du microphone et de la caméra. Les nouvelles demandes de ses fenêtres principales et de question rapide passent par l’invite de permission de WebKit ; les autres fenêtres et les vérifications isolées les refusent. Les restrictions existantes sur la caméra restent applicables. L’enregistrement réel et les invites de permission macOS doivent encore être vérifiés sur l’appareil.
 
 Dans les apps de bureau (Mac, Windows et Linux), un raccourci qui fonctionne dans n’importe quelle app ouvre une petite fenêtre par-dessus ce qui est au premier plan, pour que vous puissiez interroger un agent sans ouvrir Hydor. Il fonctionne fenêtre principale fermée, tant que l’app tourne dans la barre des menus (sous Windows la zone de notification, sous Linux la zone de notification du système).
 
@@ -725,3 +739,12 @@ Le reste est conservé par l’app et est identique sur tous les appareils : les
 - « Comment une personne qui a un compte se connecte-t-elle, et que peuvent faire ses agents ? »
 - « Garde les lignes animées quand je trie un tableau, mais ouvre les résultats d’outils instantanément. » ou « Désactive les animations sur cet appareil. »
 - « Agrandis le texte sur cet appareil. » ou « Règle la Taille du texte sur Plus grand. »
+- "Quelles vérifications de Quick ask restent à faire pour la version candidate Tauri ?"
+
+- "Quelles vérifications du microphone et de la caméra restent à faire dans l’application Tauri ?"
+
+- « Comment rouvrir Hydor après avoir fermé sa fenêtre Tauri ? »
+
+- "Quels paramètres le serveur de Tauri conserve-t-il au démarrage ?"
+
+- "Comment le fork Tauri reçoit-il les corrections du projet d’origine sans perdre nos changements ?"

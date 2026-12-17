@@ -133,6 +133,8 @@ flowchart TD
 
 ### The sidebar and finding sessions
 
+The **Scheduled tasks** shortcut below Search in the left icon rail and below **New session** in the session sidebar opens the task list, where you can edit a task and open its run sessions. On a phone it is in the menu drawer. The task list and calendar share one selected shortcut, and navigation keeps the current document.
+
 The rail, the sidebar's groups, folders for sessions, and picking several rows at once.
 
 ![The filter menu: chips for Agent, Runs on and Project, each with how many sessions it would show, and the switch Group by folder or project](guide/images/start-filter.webp)
@@ -1724,6 +1726,7 @@ flowchart TD
     - A need with one service is not a question; a need an app can do without says so first. Choosing gives the agent the lines for `hydor.json` and puts up the keys card with that service's steps.
     - The choice stays with the app, with **Change**. The card that asks before a web app's function changes something (in a run and in a session) shows what it would be given as labels and values read from the function's input schema, long text folded, the input as it was sent on request.
   - **An agent app with pages of its own**: a web app can be linked to an agent app (Hydor's agents do the work), kept as files in the web app's own `flows` folder.
+    - A folder cannot be moved inside itself, including through path aliases. Code downloads preserve filenames with spaces or line breaks on macOS and Linux.
     - The web app is started with the address of Hydor, of that agent app and a key of its own (never in its folder), and its pages start the agent app's runs, follow them (steps as they go, or a stream of events), answer what a run asks a person and stop them, through the agent apps' API for programs with a key.
     - A run can act for the person at the web app's screen, which Hydor checks from the signed header it put on that request, so the web app cannot claim anyone else.
     - A run may carry a reference of the app's own (`ref`), and the app's flows, with their forms and answers, can be read by key (`GET /api/apps/<address>/flows`).
@@ -1773,6 +1776,8 @@ flowchart TD
 ### Connected apps and keys
 
 Services signed in once for every agent and app, with a vault for keys and a hold for anything that acts outside.
+
+In the standalone Tauri candidate, connected-account and HTTP MCP sign-ins open in the default browser while Hydor polls the existing flow. The callback shows a public return-to-Hydor message without a login prompt, cookie or token; ordinary web and Electron popup/mobile behavior remains available.
 
 ![Apps → Connected apps: the services you connected, the marketplace and your keys](guide/images/connections.webp)
 
@@ -3182,6 +3187,7 @@ A table, a chart, key figures, a ranking, a histogram with box plots or values o
   - Agents tag each job (`job run --tag`), reusing the tags in use (`job tags` lists them, then the broad ones not used yet; `job tag` changes the tags of any work): up to 3, in lower case with hyphens, with the first one used by the tag filter.
   - A run of Experiments is always tagged experiments; other work with no tag gets one the helper model picks for it (never for work of a confidential session).
 - **Starting jobs.** Agents run long work with `job run` (`--after` another job, `--queue`, `--eta`), as you ask in plain words, and `job adopt` shows work that is already running without restarting it (not on Windows).
+  - Adopted Claude Code background tasks are shown once as jobs on macOS and Linux, with progress and output retained.
 - **Work left running** (started with `setsid`, `nohup` or a trailing `&`, also through the keys tool) needs no command.
   - Hydor marks every process an agent starts and adopts the top-most one that outlives the agent's command and leaves its process tree, as a job of that session, named by its command with its folder and its output when it writes to an ordinary file.
   - It works on Linux and macOS; not for work on another computer over ssh, in a container or as a systemd service, not started before this, and not helper daemons such as gpg-agent, ssh-agent, git's own background upkeep or ssh's shared connections.
@@ -3543,6 +3549,7 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 ![Settings → Computer use: the switch, the two macOS permissions and the note about stopping an agent](guide/images/web-computer.webp)
 
 - **Computer use** in the desktop apps, on a Mac, on Windows, and on Linux with an X11 desktop (Settings → Computer use, off at first): agents see the computer's screen and use its mouse and keyboard in any app, beside the browser, which stays the way for websites.
+  - The Tauri candidate has a private, confirmed native Stop path and revokes computer-use approvals on backend shutdown. Native overlays, permission checks, Esc lending and physical shortcut acceptance remain release gates; computer control is not yet enabled in that candidate.
   - **What they can do:** screenshots of the main display at about 1280 pixels, clicks, drags, scrolls, typing in any language and on any keyboard layout, keys and shortcuts, opening apps by name (from the Start menu on Windows, by their desktop entries on Linux).
   - **Permissions.** On a Mac, Settings asks macOS for its Accessibility and Screen Recording permissions, which carry over when the app updates (every version is signed with the same certificate). On Linux it says what is in the way (a Wayland desktop, a library missing).
   - **Asking.** Each session asks on a card before its agent starts; one session at a time.
@@ -3715,3 +3722,63 @@ One password guards what a browser can reach: the owner's, and the one each acco
 - **In a browser**, **Change password** asks for the current one and signs out the other browsers, and **Sign out of this browser** is there (not in the desktop app).
 - **Copies from git, the installer's service and Docker** choose it on their first page with the setup link, and `hydor set-password` resets it from a terminal.
 - **Wrong passwords** are counted by the address they come from: after three in an hour the sign-in page also shows a picture of characters to type, drawn by the app itself (no outside service), and after ten that address can't sign in for an hour. Ten from anywhere bring the picture to everyone.
+
+Hosts can serve a matching compiled frontend from a trusted external directory with `HYDOR_WEB_DIST`; the directory is selected at backend startup.
+
+Schedules shows its task list before the week/month calendar.
+
+**Scheduled runs in Active:** the sidebar filter menu and Settings → General include a default-on switch. Only sessions with a nonempty `extra.automations.task` are excluded from Active; project, folder, date and task views retain them. Manual sessions remain eligible for Active.
+
+Parent sessions nest separately tracked child tasks. Internal reviews, command helpers and native program subagents stay in the parent conversation and tray, without standalone sidebar rows. Existing unclassified children retain their grouping.
+
+Pinned sessions appear above Active in the sidebar. Dragging an unpinned session to pin it uses the top Pinned position.
+
+The macOS Tauri fork supplies native folder selection, **Show in Finder**, and private automatic sign-in for its own local app pages. Forwarded-machine and shared pages use their existing web controls. Native file actions select or reveal a path; they do not read, write or execute its contents. The sign-in bridge returns a success flag and keeps the token outside page JavaScript.
+
+The macOS Tauri fork recovers verified stale ownership after crashes while refusing a live competing backend. A restarted supervisor reuses the same data and can reattach existing terminals. Normal window close keeps its backend running; explicit quit preserves managed terminals for the next start.
+
+The Tauri candidate’s confirmed Computer Stop withdraws pending approvals and cancels queued computer work without ending session terminals. A stopped request cannot regain access from a late approval. Tauri requires a confirmed native Escape/overlay handoff before the corresponding driver operation; unavailable safety controls refuse the operation. Native control messages and Stop requests are bound to the owned backend generation so delayed work cannot affect a restarted backend. OS input remains gated until overlay, Escape and permission parity are verified.
+
+Tauri windows retain WebKit’s engine identity and identify themselves to the shared interface as Hydor desktop windows. Auxiliary app windows retain this identity without gaining native commands. Scratch verification windows use nonpersistent WebKit storage.
+
+Protected native vaults require the verified host’s private channel. Arbitrary standalone Node processes cannot select a production vault helper through an environment variable or public CLI. Native provider/seal/readback failures and missing original keys keep the vault locked without implicit plaintext fallback. Occupied headless addresses are refused before SQLite. The windowless native host passed generated-data authentication, account decryption, task persistence and immediate crash recovery. Complete original-key transfer and live handoff remain release gates.
+
+
+The Tauri candidate’s native recovery import preserves every original vault key. Human-saved recovery files now include retained older keys after the current key; older single-key files are refused when incomplete. Generated-key tests passed complete import, original-seal preservation, readback and refusal to replace an existing native seal. Real recovery files remain human-only; no live key transfer or handoff has occurred.
+
+
+Native computer Stop waits for held-input cleanup between calls before confirming success. Ownership changes are serialized; failed cleanup keeps native stop controls armed, and stale cleanup cannot release a newer owner’s input. Native permissions, overlay readiness and physical acceptance remain required before enabling computer control.
+
+
+The candidate’s private native permission bridge inspects macOS Accessibility and Screen Recording access without prompting. Only the existing typed permission requests can open those system prompts/settings. Requests are bounded, expire, and belong to the current backend generation; no new frontend native command is exposed. Headless hosts cannot request permissions. Newer per-application Accessibility APIs are checked for all-application trust when available, with runtime symbol lookup for older macOS compatibility. Screen preflight failure reports unknown. Isolated native tests simulate permission inspection and requests; physical OS permission/overlay/control acceptance remains required before enabling computer control.
+
+
+The Tauri candidate now reuses Hydor’s desktop notice policy with macOS UserNotifications: explicit authorization/test, status, session replacement/removal, delivered-history clicks, foreground suppression and in-app fallback. Device notification commands have their own trusted-app route scope; file/control commands retain their explicit capability list, and shared/forwarded/API pages and auxiliary windows receive neither. Headless hosts use web notifications. Automated acceptance uses a simulated native center; real permissions, Focus/Dock behavior and actual system delivery remain physical release gates.
+
+The macOS Tauri candidate now handles downloads from the app UI with a native Save dialog, including authenticated files and blob exports. It never auto-opens a saved file or silently removes an existing destination. The session browser keeps its existing backend download workflow. Automated acceptance saves generated files only under temporary scratch data; physical Save-dialog acceptance is still required before installation.
+
+The session menu’s **Folder and code → Open a terminal here** starts in the session worktree when present, otherwise in its working folder, matching the per-session workspace terminal.
+
+The macOS Tauri candidate gates computer actions on native Stop controls and a visible activity overlay, and confirms overlay concealment before screenshots. Simulated checks cover refusal, cancellation and long-action ownership; physical display and keyboard acceptance remains pending.
+
+The macOS Tauri Quick ask candidate has a separate restricted floating window, persisted shortcut, private sign-in and clipboard/file-selection providers. Quick ask can renew its own local sign-in after it expires, without a password or help from the main window. Native screen/window attachments now have generated-image acceptance; failure notices now reuse the native policy without permission prompts, with in-app fallback. Startup shortcut conflicts are reported once, with a link to Settings. Physical capture, shortcuts and OS acceptance remain pending.
+
+Memory expiry confirmations and recalled notes now show the local calendar day on the computer running Hydor, matching a date-only expiry instead of shifting it to the next UTC date. Stored expiry times remain unchanged.
+
+Shell completion preserves separate arguments on macOS’s included Bash. The terminal welcome box shortens long folders while retaining the Git branch and fitting ASCII layouts.
+
+The full macOS Tauri app retains Hydor’s development-preview and web-app servers (ports 8791 and 8792 by default). Only isolated scratch verification disables these additional listeners. The managed backend environment does not inherit arbitrary caller overrides or secrets.
+
+The Tauri candidate includes native recording-purpose declarations and an explicit policy for new WebKit media requests: authorized app and Quick ask windows use the browser prompt, while other views and scratch checks are denied. Hardware recording acceptance remains pending.
+
+Completed turns retain their completion when a transcript arrives late; starting another turn reopens the new work.
+
+The macOS Tauri preview adds a menu-bar icon for opening Hydor, Quick Ask, the browser and settings, checking the General update page, stopping active computer control and quitting its owned backend. Automatic Tauri updates remain a release gate. Login autostart reuses General and a separate Tauri login item; preview builds leave it off by default.
+
+Normal Tauri startup preserves private backend configuration from the login shell and Hydor environment files, including custom agent profiles and connection variables. Scratch verification ignores these sources. Approved data, loopback ownership and bundled UI remain pinned; conflicting data settings refuse startup.
+
+Fork updates use a pinned upstream source baseline, per-change applicability review and separate Tauri review artifacts. Stock Electron publishing is disabled in the fork; automatic Tauri updates remain unimplemented. See [the fork update process](fork-updates.md).
+
+The shared Codex adapter ignores stale idle/completion events during an active turn and does not reopen a turn after a delayed start response. Generated-event before/after tests verify all three races without an agent executable or account. This is a scoped backport from upstream commit 3f0a9b0e6; the rest of that session-lifecycle change remains under review.
+
+Per-session QA panes have independent remembered width and compact-window height controls. Narrow layouts reserve conversation space and reconnect the same worktree terminal after reload. `HYDOR_RESPONSIVE_ONLY=1` with Keychain excluded exercises compact native WebKit resize, terminal input/reconnect and browser layout on generated local pages; this does not replace physical iPad/Stage Manager acceptance.

@@ -10,6 +10,8 @@ A caixa de entrada também pode mostrar algumas **Sugestões** por dia sobre o q
 
 ![A caixa de entrada: o que espera por você, de todas as sessões](images/inbox.webp)
 
+Na versão candidata do Tauri, as notificações usam a Central de Notificações do macOS pelo backend do próprio app. Consultar o estado não pede permissão. Use **Configurações → App → Notificações → Enviar um teste** para pedir autorização ao macOS e confirmar a entrega. Um novo aviso de uma sessão substitui o anterior; clicar nele abre a sessão, mesmo após reiniciar o app. Uma sessão já em primeiro plano não avisa, e um aviso recusado pelo sistema aparece dentro do app. Servidores sem janela usam as notificações do cliente web. Testes automáticos simulam entrega e ajustes; os pedidos de permissão, os modos Foco e a entrega real ainda precisam de testes físicos antes da instalação.
+
 ## Abrir a caixa de entrada
 
 A caixa de entrada é o bloco **Caixa de entrada** na barra de ícones, com o ícone de bandeja, logo abaixo de **Experimentos** e com **Pesquisa** abaixo dela (eles ficam ali mesmo quando você arrasta os outros blocos). Um número no canto indica quantas coisas esperam por você. [Abrir a caixa de entrada](/inbox).
@@ -379,3 +381,5 @@ Os agentes podem ler o que está esperando por você e enviar uma notificação 
 - “Ative as sugestões na minha Caixa de entrada e faça uma rodada agora.”
 - “Que tipos de cartões de sugestão eu realmente uso? Desligue os que eu nunca uso.”
 - “Alguma sessão está pausada em um ponto de controle de gastos?”
+
+- "Confira o estado das notificações do Tauri sem pedir permissão e explique como posso enviar um teste por conta própria."

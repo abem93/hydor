@@ -402,7 +402,9 @@ await step("keys: the app's own, by name, given at start; a made one Hydor makes
   assert.deepEqual([got.sms, got.hasLink], [28, true]);
   previewLink = got.link;
   assert.equal(got.url, `http://${desk.slug}.localhost:${APPS_PORT}`);
-  assert.deepEqual(got.vars.filter((v: string) => !["PWD"].includes(v)), ["APP_SECRET", "APP_URL", "DATA_DIR", "HOME", "HOST", "HYDOR_APP_KEY", "HYDOR_APP_PROCESS", "HYDOR_APP_SLUG", "HYDOR_URL", "LINK_KEY", "NODE_ENV", "NODE_OPTIONS", "PATH", "PORT", "SMS_KEY"]);
+  // macOS adds these runtime metadata names after the host supplies its explicit environment.
+  const platformNames = process.platform === "darwin" ? ["SHLVL", "__CF_USER_TEXT_ENCODING"] : [];
+  assert.deepEqual(got.vars.filter((v: string) => v !== "PWD"), ["APP_SECRET", "APP_URL", "DATA_DIR", "HOME", "HOST", "HYDOR_APP_KEY", "HYDOR_APP_PROCESS", "HYDOR_APP_SLUG", "HYDOR_URL", "LINK_KEY", "NODE_ENV", "NODE_OPTIONS", "PATH", "PORT", "SMS_KEY", ...platformNames].sort());
   assert.ok(!JSON.stringify(web.parts().host!.status(desk.id).log).includes("sms-standin-value"));
   const card = await call("POST", `/api/webapps/${desk.id}/keys/card`, { env: "hydor", names: ["SMS_KEY"], replace: true });
   assert.equal(card.json.card.items[0].title, "Texts Inc", card.text);

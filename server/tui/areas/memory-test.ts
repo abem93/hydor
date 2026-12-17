@@ -34,7 +34,7 @@ const note = (id: number, text: string, extra: object = {}) => ({
   ...extra,
 });
 const n1 = note(1, 'I prefer short answers', { basis: 'user', uses: 3, usedAt: now - 60_000 });
-const n2 = note(22, 'Uses pnpm, not npm', { scope: 'repo', scopeKey: '/home/u/thesis', scopeLabel: 'thesis', source: 'agent', expiresAt: Date.UTC(2027, 5, 30) });
+const n2 = note(22, 'Uses pnpm, not npm', { scope: 'repo', scopeKey: '/home/u/thesis', scopeLabel: 'thesis', source: 'agent', expiresAt: new Date(2027, 5, 30).getTime() });
 const n3 = note(23, 'Runs on a Mac', { scope: 'repo', scopeKey: '/home/u/other', scopeLabel: 'thesis' });
 const prof = note(5, 'Chris, a researcher.\n\nLikes dark themes.', { kind: 'profile' });
 const gone = note(9, 'Old fact', { status: 'deleted' });

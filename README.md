@@ -7,6 +7,8 @@
 
 <h3 align="center">The everything app for AI agents</h3>
 
+This workstation fork is developing a standalone Tauri replacement with the existing Node backend. In the Tauri candidate, account and HTTP MCP sign-ins open in your default browser while the app waits for completion. Its native stop control confirms that the owned backend revoked computer-use session approvals, including on shutdown, withdraws pending approval cards, and preserves engineering terminals. Stop waits for held-input cleanup between tool calls, serializes ownership changes and keeps native stop controls armed when cleanup fails; stale cleanup cannot release another session’s input. Computer actions refuse to proceed if native Escape or overlay confirmation fails. Native windows preserve WebKit’s user agent and add Hydor’s desktop identity for the shared interface. Protected headless startup uses a native supervisor with a private vault channel, exclusive data ownership and normal web authentication; generated-data restart and crash checks pass. Generic production vault helpers are disabled. The candidate is not yet installation-ready; see [replacement acceptance gates](tauri-client/PARITY.md). Upstream download links below refer to the original Hydor releases.
+
 <p align="center">
   <b>Give Claude Code, Codex or any model a goal, and come back to finished work.</b><br />
   Hydor gives them a shared memory, a browser, subagents on cheaper models, and a schedule to run on. They answer with
@@ -424,6 +426,7 @@ On a Mac, the app puts the command on your PATH by itself.
   what a queued job is waiting for, and why a job failed. Open any job for its command and output. Agents can run one job
   after another, and the SLURM jobs they submit to a cluster are followed there too. On Linux, Hydor also detects servers
   left behind by a command when they listen only on this computer ([jobs](docs/guide/31-jobs.md)).
+  Adopted Claude Code background tasks appear once as jobs on macOS and Linux, with progress from their output.
   In a conversation, **Subagents and tasks** shows whether the lead and its subagents are working, done, idle, or waiting.
   Follow a waiting reason to the session that needs an answer, the job, or the session whose reply is pending.
 - At session start in a Git project, the agent sees a short list of checked-out branches, keys and tasks for your other
@@ -479,3 +482,50 @@ network, you share your changes under the same license. For other terms, such as
 [algoprog.com](https://algoprog.com); any proceeds go fully into the development of Hydor. Contributions come in under
 the [contributor agreement](CLA.md). Hydor is independent, not affiliated with or endorsed by Anthropic or OpenAI
 ([disclaimer](docs/how-it-works.md#disclaimer)).
+
+The **Scheduled tasks** shortcut below Search in the left icon rail, or below **New session** in the session sidebar, opens your schedules, task editing and run history. On a phone, open the menu first.
+
+On Schedules, tasks appear first and the calendar follows below.
+
+The sidebar can hide scheduled runs from Active without removing them from their project or date group. The choice is on by default and remembered in each browser.
+
+Parent sessions group separately tracked child tasks; internal reviews stay in the parent conversation and tray.
+
+
+The Tauri candidate’s native recovery import preserves every original vault key. Human-saved recovery files now include retained older keys after the current key; older single-key files are refused when incomplete. Generated-key tests passed complete import, original-seal preservation, readback and refusal to replace an existing native seal. Real recovery files remain human-only; no live key transfer or handoff has occurred.
+
+
+The candidate’s private native permission bridge inspects macOS Accessibility and Screen Recording access without prompting. Only the existing typed permission requests can open those system prompts/settings. Requests are bounded, expire, and belong to the current backend generation; no new frontend native command is exposed. Headless hosts cannot request permissions. Newer per-application Accessibility APIs are checked for all-application trust when available, with runtime symbol lookup for older macOS compatibility. Screen preflight failure reports unknown. Isolated native tests simulate permission inspection and requests; physical OS permission/overlay/control acceptance remains required before enabling computer control.
+
+
+The Tauri candidate now reuses Hydor’s desktop notice policy with macOS UserNotifications: explicit authorization/test, status, session replacement/removal, delivered-history clicks, foreground suppression and in-app fallback. Device notification commands have their own trusted-app route scope; file/control commands retain their explicit capability list, and shared/forwarded/API pages and auxiliary windows receive neither. Headless hosts use web notifications. Automated acceptance uses a simulated native center; real permissions, Focus/Dock behavior and actual system delivery remain physical release gates.
+
+The macOS Tauri candidate now handles downloads from the app UI with a native Save dialog, including authenticated files and blob exports. It never auto-opens a saved file or silently removes an existing destination. The session browser keeps its existing backend download workflow. Automated acceptance saves generated files only under temporary scratch data; physical Save-dialog acceptance is still required before installation.
+
+The session menu’s **Folder and code → Open a terminal here** starts in the session worktree when present, otherwise in its working folder, matching the per-session workspace terminal.
+
+The macOS Tauri candidate gates computer actions on native Stop controls and a visible activity overlay, and confirms overlay concealment before screenshots. Simulated checks cover refusal, cancellation and long-action ownership; physical display and keyboard acceptance remains pending.
+
+The macOS Tauri Quick ask candidate has a separate restricted floating window, persisted shortcut, private sign-in and clipboard/file-selection providers. Quick ask can renew its own local sign-in after it expires, without a password or help from the main window. Native screen/window attachments now have generated-image acceptance; failure notices now reuse the native policy without permission prompts, with in-app fallback. Startup shortcut conflicts are reported once, with a link to Settings. Physical capture, shortcuts and OS acceptance remain pending.
+
+Memory expiry confirmations and recalled notes now show the local calendar day on the computer running Hydor, matching a date-only expiry instead of shifting it to the next UTC date. Stored expiry times remain unchanged.
+
+Shell completion preserves separate arguments on macOS’s included Bash. The terminal welcome box shortens long folders while retaining the Git branch and fitting ASCII layouts.
+
+The full macOS Tauri app retains Hydor’s development-preview and web-app servers (ports 8791 and 8792 by default). Only isolated scratch verification disables these additional listeners. The managed backend environment does not inherit arbitrary caller overrides or secrets.
+
+The Tauri candidate includes native recording-purpose declarations and an explicit policy for new WebKit media requests: authorized app and Quick ask windows use the browser prompt, while other views and scratch checks are denied. Hardware recording acceptance remains pending.
+
+Completed turns retain their completion when a transcript arrives late; starting another turn reopens the new work.
+
+The macOS Tauri preview adds a menu-bar icon for opening Hydor, Quick Ask, the browser and settings, checking the General update page, stopping active computer control and quitting its owned backend. Automatic Tauri updates remain a release gate. Login autostart reuses General and a separate Tauri login item; preview builds leave it off by default.
+
+Normal Tauri startup preserves private backend configuration from the login shell and Hydor environment files, including custom agent profiles and connection variables. Scratch verification ignores these sources. Approved data, loopback ownership and bundled UI remain pinned; conflicting data settings refuse startup.
+
+Fork updates use a pinned upstream source baseline, per-change applicability review and separate Tauri review artifacts. Stock Electron publishing is disabled in the fork; automatic Tauri updates remain unimplemented. See [the fork update process](docs/fork-updates.md).
+
+The shared Codex adapter ignores stale idle/completion events during an active turn and does not reopen a turn after a delayed start response. Generated-event before/after tests verify all three races without an agent executable or account. This is a scoped backport from upstream commit 3f0a9b0e6; the rest of that session-lifecycle change remains under review.
+
+Per-session QA panes have independent remembered width and compact-window height controls. Narrow layouts reserve conversation space and reconnect the same worktree terminal after reload. `HYDOR_RESPONSIVE_ONLY=1` with Keychain excluded exercises compact native WebKit resize, terminal input/reconnect and browser layout on generated local pages; this does not replace physical iPad/Stage Manager acceptance.
+
+Web-app code downloads preserve literal filenames on macOS and Linux. Linking flows checks the actual folder locations before moving them, including path aliases.

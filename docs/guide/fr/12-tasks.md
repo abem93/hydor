@@ -1,5 +1,9 @@
 # Tâches planifiées
 
+La liste des programmations apparaît en premier ; le calendrier hebdomadaire ou mensuel se trouve en dessous.
+
+Ouvrez **Tâches planifiées** sous la recherche dans la barre d’icônes de gauche, ou sous **Nouvelle conversation** dans la barre latérale des conversations. Sur téléphone, ouvrez d’abord le menu. Ce raccourci conserve la fenêtre actuelle et reste sélectionné pour la liste des tâches et son calendrier.
+
 Une tâche planifiée est un travail d’agent qui démarre tout seul. Elle peut démarrer :
 
 - à une heure donnée de la journée, toutes les quelques minutes ou heures, ou une seule fois ;
@@ -578,3 +582,5 @@ Les choix sous **Quand** et les types d’observateur défilent latéralement qu
 - « Exécute mon app Liste de lecture chaque fois que ce flux a un nouvel article, avec le lien de l’article. »
 - « Configure un médecin de CI pour ~/code/shop sur GitHub Actions, autorisé à relancer les jobs instables. »
 - « Corrige les nouveaux tickets de ~/code/shop étiquetés fix-me, trois par jour au maximum, sous forme de pull requests en brouillon. »
+
+- « Où se trouve le raccourci des tâches planifiées sur mon téléphone ? »

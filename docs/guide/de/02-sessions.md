@@ -1,5 +1,9 @@
 # Sitzungen
 
+Codex zeigt einen aktiven Zug weiter als laufend an, wenn ein älterer Leerlaufstatus oder Abschluss eintrifft. Eine Startantwort, die erst nach einem schnellen Abschluss eintrifft, öffnet den beendeten Zug nicht erneut. So erscheint der Leerlaufstatus nicht zu früh, während der aktuelle Zug noch läuft.
+
+Wenn das Protokoll eines abgeschlossenen Durchgangs verspätet eintrifft, erscheinen die Antwort und der abgeschlossene Zustand trotzdem zusammen. Ein neuer Durchgang hebt diesen Zustand für die neue Arbeit auf.
+
 Eine Sitzung ist eine Unterhaltung mit einem Agenten in einem Ordner: Du sagst, was du möchtest, der Agent arbeitet, und du verfolgst mit, genehmigst, was er tun will, und steuerst ihn. Dieses Thema behandelt alles rund um Sitzungen: die Startseite und ihre Optionen, was du siehst, während ein Agent arbeitet, Nachrichten mitten in einer Runde und alles im Menü einer Sitzung, vom Forken und von Zielen bis zu Worktrees und zum Teilen.
 
 ![Eine Sitzung bei der Arbeit: die Schritte und Antworten des Agenten und eine Karte, die darum bittet, einen Befehl auszuführen](images/sessions.webp)
@@ -1110,19 +1114,19 @@ Ein Agent kann Teile einer Aufgabe an Subagenten übergeben und bekommt deren Er
 ### Die zwei Arten
 
 - Ein **Hydor-Subagent** ist eine eigene Sitzung, die Hydor startet, und zwar mit demselben Programm wie die übergeordnete Sitzung (ein anderes nur, wenn du es ausdrücklich beim Namen nennst).
-  - Er hat eine Zeile in der Subagenten-Karte in der Unterhaltung der übergeordneten Sitzung, steht in der Seitenleiste unter seiner übergeordneten Sitzung, und du kannst ihn öffnen und mit ihm sprechen.
+  - Du kannst ihn aus der übergeordneten Unterhaltung oder Ablage öffnen und mit ihm sprechen.
   - Er hat eigene Kosten und einen eigenen Anteil am Ausgabenlimit der übergeordneten Sitzung, und seine Antwort kommt als Nachricht bei der übergeordneten Sitzung an.
 - Ein **Claude-Code-Subagent** (bei Codex ein „Codex-Subagent“: der Name des Programms der jeweiligen Sitzung) wird von diesem Programm innerhalb der Sitzung für einen kurzen Teil seiner Aufgabe ausgeführt.
   - Hydor schaltet diese in den Sitzungen, die es selbst ausführt, aus. Du siehst sie also nur in Sitzungen, die in VS Code oder einem Terminal laufen, und in früheren Sitzungen.
-  - Er wird wie ein Hydor-Subagent angezeigt und geöffnet: eine Zeile in einer Karte in der Unterhaltung, eine Zeile in der Seitenleiste und im Tray sowie eine eigene Seite mit seiner ganzen Unterhaltung.
+  - Du öffnest ihn aus der übergeordneten Unterhaltung oder Ablage. Seine ganze Unterhaltung hat eine eigene Seite, aber keine eigene Zeile in der Seitenleiste.
   - Du kannst aber nicht mit ihm sprechen (sein Leiter schon), seine Ausgaben zählen als Ausgaben des Leiters, und er hat keinen Anteil an einem Ausgabenlimit.
 
 ### In der Seitenleiste und in der Unterhaltung
 
-In der Seitenleiste stehen Hydor-Subagenten eingeklappt unter ihrer übergeordneten Sitzung. Die Subagenten des Programms, die arbeiten oder dich brauchen, stehen in derselben Zeile.
+Nur Aufgaben, die du ausdrücklich separat verfolgen lässt, erscheinen unter ihrer übergeordneten Sitzung (`sidebar_role: task`). Interne Arbeit wie adversariale Reviews und programmeigene Subagenten bleibt in der übergeordneten Unterhaltung und Ablage. Neue Kinder sind standardmäßig intern; ältere ohne Kennzeichnung behalten ihre Gruppierung.
 
-- Klicke auf die Zeile, um für jeden eine eigene Zeile zu sehen.
-- Hydor-Subagenten bleiben nach Abschluss in der Liste. Ein fertiger Subagent des Programms bleibt sichtbar, während du ihn ansiehst. Die Zeile bleibt geöffnet, solange du einen davon ansiehst.
+- Klicke auf die Aufgabengruppe, um ihre Unteraufgaben zu sehen.
+- Unteraufgaben bleiben nach Abschluss gruppiert; die Gruppe bleibt offen, solange du eine ansiehst.
 - Die Mitglieder eines Schwarms erscheinen als „Schwarm-Mitglieder“, die einer Kampagne als „Kampagnen-Mitglieder“.
 
 In der Unterhaltung der übergeordneten Sitzung erscheinen die Subagenten, die ein Durchgang gestartet hat, gemeinsam als eine Karte unter diesem Durchgang: die Hydor-Subagenten in einer Karte, die des Programms selbst (von Claude Code oder Codex) in einer anderen.
@@ -1313,7 +1317,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - **Worktree: agent/…**: der Dialog des Worktrees (Sitzungen in einem Worktree).
 - **Ordner durchsuchen**: öffnet Dateien im Ordner der Sitzung.
 - **Im Finder anzeigen**, **Im Datei-Explorer anzeigen** oder **Im Ordner anzeigen**: in der Desktop-App der Ordner der Sitzung, ausgewählt im Dateimanager des Systems (siehe [Mit Dateien und Ordnern arbeiten](/guide/files-git#work-with-files-and-folders)).
-- **Hier ein Terminal öffnen**: ein neues Terminal im Ordner (auf einem Computer im Bereich unten, auf einem Smartphone auf der Terminal-Seite).
+- **Hier ein Terminal öffnen**: Ein neues Terminal startet im Worktree der Sitzung, falls sie einen hat, sonst in ihrem Arbeitsordner. Auf einem Computer öffnet es sich unten im Panel, auf einem Handy auf der Terminal-Seite.
 
 **Sitzungseinstellungen** (ein Untermenü):
 
@@ -1333,6 +1337,12 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - **Unterhaltung verdichten** (Claude Code und Codex).
 - **CLI-Befehl zum Fortsetzen kopieren**: der Befehl, um diese Sitzung in einem Terminal fortzusetzen.
 - **Agentenprozess stoppen** (solange der Agent läuft und kein Durchgang im Gange ist).
+
+## Den Arbeitsbereich der Sitzung nutzen
+
+Öffne das **Terminal** oder den **Browser** dieser Sitzung, um neben der Unterhaltung zu arbeiten. Ändere die Größe in breiten Fenstern über **Breite des Arbeitsbereichs**, in schmalen Fenstern über **Höhe des Arbeitsbereichs**. Das Tool und beide Größen werden für diese Sitzung auf diesem Gerät gespeichert. Ein Terminal startet im Worktree, wenn es einen gibt, sonst im Arbeitsordner, und verbindet sich nach dem Neuladen wieder. Browser-Tabs bleiben bei ihrer Sitzung.
+
+![QA](images/session-workspace-compact.webp)
 
 ## Einen Agenten fragen
 
@@ -1396,3 +1406,11 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - „Erstelle eine Regel für jede Sitzung: nie auf main in algoprog/hydor pushen."
 - „Welche meiner Regeln würde `git push --force origin main` in dieser Sitzung stoppen?"
 - „Warum steht bei meiner Regel zum Senden von E-Mails für Grok Build „Hier nicht durchgesetzt“?"
+
+- "Erkläre mir, welchen Ordner das Terminal aus dem Sitzungsmenü bei einer Sitzung mit Worktree öffnet."
+
+- „Warum wird eine fertige Antwort noch als laufend angezeigt?“
+
+- "Warum arbeitet Codex nach einem älteren Leerlaufereignis weiter?"
+
+- "Wie ändere ich die Größe des Terminals oder Browsers einer Sitzung auf einem schmalen Bildschirm?"

@@ -1,3 +1,4 @@
+import { QAWorkspace } from './QAWorkspace';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, ChevronRight, FilePen, FilePlus2, FolderOpen, GitBranch, GitFork, MessagesSquare, MoreHorizontal, PanelRight, Play, Square, SquareTerminal, UserRound, X } from 'lucide-react';
@@ -736,8 +737,8 @@ export function SessionView({ sessionKey }: { sessionKey: string }) {
 
   const view = (
     <SessionCtx.Provider value={sessionCtx}>
-      <div className="flex h-full min-h-0">
-        <div ref={setColumn} className="flex min-w-0 flex-1 flex-col">
+      <div className="flex h-full min-h-0 flex-col lg:flex-row">
+        <div ref={setColumn} className="flex min-h-0 min-w-0 flex-1 flex-col">
           <Header
             s={summary}
             conversation={show === 'conversation'}
@@ -773,6 +774,7 @@ export function SessionView({ sessionKey }: { sessionKey: string }) {
           )}
           <ForkDialog s={summary} at={forking} onClose={() => setForking(null)} />
         </div>
+        <QAWorkspace key={sessionKey} s={summary} />
         {side ? (
           <side.Panel s={summary} />
         ) : (

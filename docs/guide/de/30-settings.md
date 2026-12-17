@@ -22,6 +22,7 @@ Du musst nicht wissen, wo eine Option liegt: Gib in der Suche (Strg+K, auf dem M
 - [**Textgröße**](/settings?s=general&find=Text%20size): Wie groß Nachrichten, Hilfeseiten und das Eingabefeld auf diesem Gerät dargestellt werden: Standard, groß oder größer.
 - [**Senden, während ein Agent arbeitet**](/settings?s=general&find=Sending%20while%20an%20agent%20works): Enter sendet in den laufenden Durchgang oder reiht die Nachricht bis zu dessen Ende ein.
 - [**Terminalvorschläge**](/settings?s=general&find=Terminal%20suggestions): Graue Vervollständigungen nach dem Cursor in Terminals.
+- [**Geplante Ausführungen unter Aktiv ausblenden**](/settings?s=general&find=Hide%20scheduled%20runs%20in%20Active): Geplante Ausführungen nur unter Aktiv ausblenden; Projekt- oder Datumsgruppe beibehalten.
 - [**Technische Details**](/settings?s=general&find=Technical%20details): Web-Apps in einfacher Sprache oder zusätzlich mit Dateien, Befehlen und Logs.
 - [**Nach dem Zurücksetzen von Nutzungslimits fortsetzen**](/settings?s=general&find=Resume%20after%20usage%20limits): Setzt eine Sitzung eine Minute nach dem Zurücksetzen des Limits eines Plans fort.
 - [**Titelregeln**](/settings?s=general&find=Title%20rules): Regeln in Worten dafür, wie neue Sitzungen benannt werden: ein Datum am Anfang, eine Ticketnummer, eine Sprache.
@@ -30,7 +31,7 @@ Du musst nicht wissen, wo eine Option liegt: Gib in der Suche (Strg+K, auf dem M
 - [**Beim Start dieses Computers starten**](/settings?s=general&find=Start%20when%20this%20computer%20starts): Startet die App, wenn der Computer startet.
 - [**Computer wach halten**](/settings?s=general&find=Keep%20the%20computer%20awake): In den Desktop-Apps geht der Computer nicht automatisch in den Ruhezustand, während Agenten arbeiten und vor geplanten Aufgaben.
 - [**Shortcut für die schnelle Frage**](/settings?s=general&find=Quick%20ask%20shortcut): In den Desktop-Apps ein Shortcut, der ein kleines Fenster öffnet, um aus jeder App einen Agenten zu fragen, mit der Zwischenablage, einem Screenshot oder der ausgewählten Datei.
-- [**Automatisch aktualisieren**](/settings?s=general&find=Update%20automatically): Installiert neue Versionen selbst: Desktop-Apps kurz nach ihrer Veröffentlichung mit einer Minute Vorankündigung; eine Git-Kopie, wenn du sie eine Weile nicht verwendet hast.
+- [**Automatisch aktualisieren**](/settings?s=general&find=Update%20automatically): Installiert neue Versionen selbst: Desktop-Apps kurz nach ihrer Veröffentlichung mit einer Minute Vorankündigung; eine Git-Kopie, wenn du sie eine Weile nicht verwendet hast; Tauri nutzt stattdessen geprüfte Fork-Builds.
 - [**Lean (Beweisprüfer)**](/settings?s=general&find=Lean%20%28proof%20checker%29): Lässt Agenten mathematische Beweise prüfen: Ein Beweis, den Lean akzeptiert, ist korrekt.
 - [**Mathlib hinzufügen**](/settings?s=general&find=Add%20Mathlib): Die Bibliothek zu Lean hinzufügen, die die meiste Mathematik braucht.
 - [**Take a tour**](/settings?s=general&find=Take%20the%20tour): Funktionen der App kennenlernen.

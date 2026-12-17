@@ -67,8 +67,10 @@ function stubs() {
 
 async function startServer() {
   const env = {
-    PATH: `${bin}:/usr/local/bin:/usr/bin:/bin`,
+    PATH: `${bin}:${path.dirname(process.execPath)}:/usr/local/bin:/usr/bin:/bin`,
     HOME: home,
+    HYDOR_ISOLATED: '1',
+    NODE_ENV: 'development',
     TMPDIR: os.tmpdir(),
     LANG: 'en_US.UTF-8',
     TZ: 'America/New_York',

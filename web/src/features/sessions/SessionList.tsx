@@ -52,6 +52,7 @@ import { rowClicked, selectRow, setRows, toggleRow, useSelection } from './selec
 import { PrBadge } from '../session/PullRequest';
 import { WaitReasons } from '../children/WaitReasons';
 import { ChildNest, nestChildren } from '../children/Nest';
+import { ancestorPath } from '../children/hierarchy';
 import { AreaTouchSensor, MOUSE_DRAG, TOUCH_DRAG, touchDragArea } from '../../lib/dragTouch';
 import { setPlaceOrder, useToolOrder } from '../layout/toolOrder';
 import { useAssistants, useAssistantsState } from '../assistants/state';
@@ -1331,7 +1332,7 @@ function SortablePlace({ id, className, children }: { id: string; className?: st
 }
 
 /**
- * Sessions grouped Active, Pinned, then by space and by folder (./groups.ts), the rest by day; a search
+ * Sessions grouped Pinned, Active, then by space and by folder (./groups.ts), the rest by day; a search
  * query shows matching sessions instead. Active and Pinned keep the order you drag them into; a session
  * from the other groups dropped on Pinned is pinned there. A space's or a folder's group shows its newest
  * few until asked for more, and folds away from its heading. Double-click a title (or F2, or right-click →
@@ -1377,6 +1378,7 @@ export function SessionList({ query }: { query: string }) {
   const sensors = useSensors(useSensor(MouseSensor, MOUSE_DRAG), useSensor(AreaTouchSensor, TOUCH_DRAG));
   // Spaces and the folders you picked have groups of their own; how you fold them is kept for this machine.
   const byFolder = useUI((s) => s.groupByFolder);
+  const hideScheduledRunsInActive = useUI((s) => s.hideScheduledRunsInActive);
   const folds = useUI((s) => s.groupFolds);
   const sectionFolds = useUI((s) => s.sidebarSectionFolds);
   const motion = useUI((s) => s.motion);
@@ -1398,6 +1400,7 @@ export function SessionList({ query }: { query: string }) {
   // are never listed on their own).
   const shown = (s: SessionSummary) => (filter === 'all' || programOf(s) === filter) && (!agentFilter || s.extra?.assistant === agentFilter) && (!spaceFilter || s.extra?.space === spaceFilter);
   const nest = useMemo(() => nestChildren(byKey, (s) => !s.archived && shown(s)), [byKey, filter, agentFilter, spaceFilter]);
+  const { root: activeRoot, openPath } = ancestorPath(activeKey, nest.parentByChild);
   // Top-level sections are independent of the project and folder folds inside them.
   const foldSection = (section: 'active' | 'pinned' | 'folders' | 'projects') => {
     const current = useUI.getState().sidebarSectionFolds;
@@ -1423,7 +1426,7 @@ export function SessionList({ query }: { query: string }) {
   const groups = useMemo(() => {
     const listed = [...standIns, ...order.map((k) => byKey[k])].filter((s): s is SessionSummary => !!s && !s.archived && !s.subagentOf && shown(s) && !nest.under.has(s.key));
     // The list showing one space: its sessions go by day.
-    const out = groupSessions(listed, { now: new Date(), byFolder: byFolder && !spaceFilter, spaces, unpicked, places, names: folderNames, origins, folders });
+    const out = groupSessions(listed, { now: new Date(), byFolder: byFolder && !spaceFilter, hideScheduledRunsInActive, spaces, unpicked, places, names: folderNames, origins, folders });
     const snz = out.find((g) => g.kind === 'snoozed');
     if (snz) snz.items.sort((a, b) => (a.snoozedUntil ?? 0) - (b.snoozedUntil ?? 0));
     const act = out.find((g) => g.kind === 'active');
@@ -1436,7 +1439,7 @@ export function SessionList({ query }: { query: string }) {
     // row of an active session has an id of its own (DUP).
     for (const g of out) g.keys = g.items.filter((s) => !isStartingKey(s.key)).map((s) => (g.kind === 'pinned' && inActive.has(s.key) ? DUP + s.key : s.key));
     return out;
-  }, [standIns, byKey, order, filter, agentFilter, spaceFilter, nest, byFolder, spaces, unpicked, places, groupTime, folderNames, origins, folders]);
+  }, [standIns, byKey, order, filter, agentFilter, spaceFilter, nest, byFolder, hideScheduledRunsInActive, spaces, unpicked, places, groupTime, folderNames, origins, folders]);
 
   // Move sessions out of Active even when no new session events arrive.
   useEffect(() => {
@@ -1650,16 +1653,16 @@ export function SessionList({ query }: { query: string }) {
   const draggingPlace = dragPlace ? groups.find((g) => g.id === dragPlace) : undefined;
   const datedDrag = !!dragKey && groupOf.get(dragKey) === 'dated';
   // Dragging a dated session shows where to drop it to pin it while there are no Pinned rows to drop it among: no
-  // Pinned group yet (under Active, or first), or Pinned folded (under its heading).
+  // Pinned group yet (first), or Pinned folded (under its heading).
   const pinAt = groups.findIndex((g) => g.kind === 'pinned');
-  const zoneAt = !datedDrag ? -1 : pinAt < 0 ? (groups[0]?.kind === 'active' ? 1 : 0) : sectionFolds?.pinned ? pinAt + 1 : -1;
+  const zoneAt = !datedDrag ? -1 : pinAt < 0 ? 0 : sectionFolds?.pinned ? pinAt + 1 : -1;
   // What each group shows: a space's or a folder's newest few (all once asked, none while folded), and the session open.
   // While one of those groups is dragged, they all show as their headings alone. Active or Pinned folded keeps only the
   // session open in sight.
   const shut = new Set(groups.filter((g) => isPlace(g) && (!!dragPlace || isFolded(g, folds))).map((g) => g.id));
   const shownRows = groups.map((g) => {
     if ((g.kind === 'active' || g.kind === 'pinned') && sectionFolds?.[g.kind]) {
-      const open = activeKey ? g.items.find((s) => s.key === activeKey) : undefined;
+      const open = activeRoot ? g.items.find((s) => s.key === activeRoot) : undefined;
       return open ? [open] : [];
     }
     // A folder outside any project draws its own rows (boxBlock).
@@ -1668,11 +1671,11 @@ export function SessionList({ query }: { query: string }) {
     if (dragPlace) return [];
     // Folded: only the session open, wherever in it (one of its folders too).
     if (shut.has(g.id)) {
-      const open = activeKey ? groupItems(g).find((s) => s.key === activeKey) : undefined;
+      const open = activeRoot ? groupItems(g).find((s) => s.key === activeRoot) : undefined;
       return open ? [open] : [];
     }
     const rows = shownWhole.has(g.id) ? g.items : g.items.slice(0, GROUP_ROWS);
-    const open = activeKey ? g.items.find((s) => s.key === activeKey) : undefined;
+    const open = activeRoot ? g.items.find((s) => s.key === activeRoot) : undefined;
     return open && !rows.includes(open) ? [...rows, open] : rows;
   });
   // Rows drawn so far: the first ones are drawn at once, the rest as they come near.
@@ -1700,8 +1703,8 @@ export function SessionList({ query }: { query: string }) {
         ...(o.inActive && dupKeys.has(s.key) ? { flip: `active:${s.key}` } : {}),
       };
       const row = isStartingKey(s.key) ? <StartingRow key={s.key} {...p} /> : o.sortable ? <SortableRow key={s.key} {...p} /> : <DraggableRow key={s.key} {...p} />;
-      // Its subagents show under one row: Active's, while it is in Active.
-      const kids = dup ? undefined : nest.byParent.get(s.key);
+      // Keep the task tree beneath its highest-priority row: Pinned, then Active, then its usual place.
+      const kids = s.pinned ? (o.inPinned ? nest.byParent.get(s.key) : undefined) : dup ? undefined : nest.byParent.get(s.key);
       if (!kids) return row;
       return (
         <Fragment key={s.key}>
@@ -1709,6 +1712,8 @@ export function SessionList({ query }: { query: string }) {
           <ChildNest
             parent={s.key}
             kids={kids}
+            byParent={nest.byParent}
+            openPath={openPath}
             activeKey={activeKey}
             // A program's own subagent has no menu: nothing in it applies.
             row={(c, active) => <RowBody s={c} active={active} home={home} onMore={c.subagentOf ? undefined : onMore} menuOpen={menu?.key === c.key} touch={coarse} place={o.place} />}
@@ -1739,7 +1744,7 @@ export function SessionList({ query }: { query: string }) {
   // the session open. An empty one says how sessions get in.
   const boxBlock = (b: SessionGroup) => {
     const shutB = isFolded(b, folds);
-    const open = activeKey ? b.items.find((s) => s.key === activeKey) : undefined;
+    const open = activeRoot ? b.items.find((s) => s.key === activeRoot) : undefined;
     const first = shutB ? [] : shownWhole.has(b.id) ? b.items : b.items.slice(0, GROUP_ROWS);
     const rows = open && !first.includes(open) ? [...first, open] : first;
     return (
@@ -1899,7 +1904,7 @@ export function SessionList({ query }: { query: string }) {
           ) : (
             <Fragment key={part.item.g.id}>
               {part.item.i === zoneAt && <PinZone hot={overGroup === 'pinned'} />}
-              <div className={part.item.frame}>{part.item.body()}</div>
+              <div data-session-group={part.item.g.id} className={part.item.frame}>{part.item.body()}</div>
             </Fragment>
           ),
         )}

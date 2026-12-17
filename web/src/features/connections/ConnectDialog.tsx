@@ -6,13 +6,14 @@ import { BadgeCheck, ChevronDown, CircleAlert, ExternalLink, Eye, EyeOff, LockKe
 import { CONNECTION_CATEGORIES, type CatalogApp, type CatalogField, type ConnectionView } from '@shared/connections';
 import { api, ApiError, enc, post } from '../../lib/api';
 import { toast } from '../../lib/store';
+import { signInBrowser } from '../../lib/sign-in-browser';
 import { CopyButton } from '../../components/Markdown';
 import { Badge, Button, cx, Dialog, inputCls, Throbber, useIsMobile } from '../../components/ui';
 import { MailConnectDialog } from './MailConnect';
 import { AppIcon, authLabel, serverLine, useConn } from './store';
 
 /** Where a sign-in started in this tab goes on, after the browser comes back (phones). */
-export const FLOW_KEY = 'naget-connections-flow';
+export { FLOW_KEY } from '../../lib/sign-in-browser';
 
 export function SecretInput({ value, onChange, placeholder, autoFocus, onEnter, label, describedBy, invalid }: { value: string; onChange: (v: string) => void; placeholder?: string; autoFocus?: boolean; onEnter?: () => void; label?: string; describedBy?: string; invalid?: boolean }) {
   const [show, setShow] = useState(false);
@@ -149,27 +150,23 @@ export function ConnectDialog({ app, open, onClose, onConnected }: { app: Catalo
     setBusy(true);
     setError('');
     // A window opened now, inside the click, is not stopped as a pop-up; a phone stays in this tab.
-    const w = mobile ? null : window.open('about:blank', 'naget-sign-in', 'popup,width=520,height=720');
+    const browser = signInBrowser(mobile);
     try {
-      const r = await post<{ url?: string; flow?: string; connection?: ConnectionView }>(`/api/connections/${enc(a.id)}/oauth`, { fields, ...(own && clientId.trim() ? { clientId: clientId.trim(), clientSecret: clientSecret.trim() } : {}) });
+      const r = await post<{ url?: string; flow?: string; connection?: ConnectionView }>(`/api/connections/${enc(a.id)}/oauth`, { fields, ...(browser.returnToApp ? { returnToApp: true } : {}), ...(own && clientId.trim() ? { clientId: clientId.trim(), clientSecret: clientSecret.trim() } : {}) });
       if (r.connection) {
-        w?.close();
+        browser.close();
         toast(`${a.name} is connected`, 'ok');
         await useConn.getState().load();
         onConnected?.(r.connection);
         onClose();
       } else if (r.url && r.flow) {
-        if (w) {
-          popup.current = w;
-          w.location.href = r.url;
+        if (await browser.open(r.url, r.flow)) {
+          popup.current = browser.popup;
           setWaiting(r.flow);
-        } else {
-          sessionStorage.setItem(FLOW_KEY, r.flow);
-          location.href = r.url;
         }
       }
     } catch (e) {
-      w?.close();
+      browser.close();
       // The sign-in server will not register apps by itself: a client ID it is.
       if (e instanceof ApiError && e.status === 409) setOwn(true);
       setError((e as Error).message);

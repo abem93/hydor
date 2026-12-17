@@ -518,7 +518,7 @@ test('hands-free voice: a confidential session is not talked about, and what is 
 
 // ---- commands without network ---------------------------------------------------------------------------------------
 
-test('the sandbox’s arguments: --unshare-net for a confidential session, in every mode', async () => {
+test('a confidential session cuts the network in every mode with the platform sandbox', async () => {
   const cut = sandboxArgs(tmp, { walls: false, cut: true });
   assert.ok(cut.includes('--unshare-net'));
   assert.deepEqual(cut.slice(0, 3), ['--bind', '/', '/'], 'the files as the mode has them');
@@ -529,17 +529,29 @@ test('the sandbox’s arguments: --unshare-net for a confidential session, in ev
   assert.equal(netRefused('curl: (6) Could not resolve host: example.com'), true);
   assert.equal(netRefused('npm ERR! code EAI_AGAIN'), true);
   assert.equal(netRefused('All 12 tests passed'), false);
-  if (!sandboxAvailable()) return console.log('  (bwrap does not run here: the sandbox itself is not tried)');
+  const sandbox = sandboxAvailable();
+  if (!sandbox) return console.log('  (no working sandbox here: the sandbox itself is not tried)');
   assert.equal(await sandboxShell(tmp, 'ask', false), undefined, 'Ask mode, not confidential: as it is');
   for (const mode of ['ask', 'edits', 'auto', 'full', 'plan']) {
     const sh = await sandboxShell(tmp, mode, true);
+    if (!netCutAvailable()) {
+      assert.equal(sh, undefined, `${mode}: commands require approval when network isolation is unavailable`);
+      continue;
+    }
     assert.ok(sh, mode);
-    assert.ok(sh!('true').args.includes('--unshare-net'), mode);
+    const command = sh!('true');
+    if (sandbox.kind === 'bwrap') assert.ok(command.args.includes('--unshare-net'), mode);
+    else {
+      assert.equal(sandbox.kind, 'seatbelt');
+      assert.equal(command.args[0], '-p');
+      assert.ok(command.args[1].includes('(deny network*)'), mode);
+    }
   }
 });
 
-test('a real command that tries the network fails in a confidential session’s sandbox (where bwrap runs)', async () => {
-  if (!sandboxAvailable() || !netCutAvailable()) return console.log('  (bwrap cannot cut the network here: commands would ask each time instead)');
+test('a real command cannot reach a local server in a confidential session’s network sandbox', async () => {
+  const sandbox = sandboxAvailable();
+  if (!sandbox || !netCutAvailable()) return console.log('  (no network isolation here: commands would ask each time instead)');
   // A server on this computer: reachable from an ordinary command, not from the sandbox's empty network.
   const server = net.createServer((c) => {
     c.on('error', () => {});
@@ -558,8 +570,11 @@ test('a real command that tries the network fails in a confidential session’s 
   const sh = (await sandboxShell(tmp, 'full', true))!(tryIt);
   const boxed = spawnSync(sh.cmd, sh.args, { cwd: tmp, encoding: 'utf8', env: { ...process.env, ...sh.env }, timeout: 20_000 });
   assert.match(boxed.stdout, /:refused/, `inside: ${boxed.stdout} ${boxed.stderr}`);
-  const dns = spawnSync(sh.cmd, [...sh.args.slice(0, -1), 'getent hosts example.com || echo no-name'], { cwd: tmp, encoding: 'utf8', timeout: 20_000 });
-  assert.match(dns.stdout, /no-name/, 'no names either');
+  // getent is the Linux DNS probe; a missing command on macOS would give a false pass.
+  if (sandbox.kind === 'bwrap') {
+    const dns = spawnSync(sh.cmd, [...sh.args.slice(0, -1), 'getent hosts example.com || echo no-name'], { cwd: tmp, encoding: 'utf8', timeout: 20_000 });
+    assert.match(dns.stdout, /no-name/, 'no names either');
+  }
   server.close();
 });
 

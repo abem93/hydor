@@ -1,5 +1,9 @@
 # Scheduled tasks
 
+The schedule list appears first; the week or month calendar is below it.
+
+Open **Scheduled tasks** below Search in the left icon rail, or below **New session** in the session sidebar. On a phone, open the menu first. The shortcut keeps the current window open and stays selected for the task list and its calendar.
+
 A scheduled task is agent work that starts by itself. It can start:
 
 - at a time of day, every few minutes or hours, or once;
@@ -578,3 +582,5 @@ The choices under **When** and a watcher's kinds scroll sideways when they do no
 - "For my pull request webhook, run different pull requests in parallel and keep only the latest waiting update for each."
 - "Set up a CI doctor for ~/code/shop on GitHub Actions that may re-run flaky jobs."
 - "Fix new issues in ~/code/shop labelled fix-me, three a day at most, as draft pull requests."
+
+- "Where is the Scheduled tasks shortcut on my phone?"

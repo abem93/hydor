@@ -121,7 +121,7 @@ flowchart TD
   - Ele só pode reescrever uma nota que viu como ela está agora: caso contrário, o texto é mostrado primeiro, e ele tenta de novo.
   - Palavras novas nunca tornam uma nota mais bem conhecida, a menos que as suas palavras citadas a respaldem.
 - **A lição, não o evento**: uma nota que apenas diz que algo foi lançado, marcado com tag ou implantado é recusada, já que o Git e o changelog guardam o que foi entregue e quando. Com o que isso ensinou, ou por que importa (o agente pode dar um motivo, mantido como “Why: …”), ela é salva.
-- **Algumas notas só valem até uma data**: uma viagem, um prazo, uma visita. O agente dá a essa nota uma data final. A partir dela, os agentes deixam de recebê-la, e dentro de uma hora ela vai para as notas excluídas, onde você pode restaurá-la por 30 dias.
+- **Algumas notas só valem até uma data**: uma viagem, um prazo, uma visita. O agente dá a essa nota uma data final. A partir dela, os agentes deixam de recebê-la, e dentro de uma hora ela vai para as notas excluídas, onde você pode restaurá-la por 30 dias. Uma data sem horário significa o fim desse dia no computador que executa o Hydor. A confirmação do agente e as notas consultadas mostram esse mesmo dia do calendário local.
 - **Regras que chegam na hora da ação**: uma regra ou uma armadilha sobre um comando ou uma ferramenta pode dizer quando se aplica (veja [Quando um agente executa um comando ou uma ferramenta](/guide/memory#when-an-agent-runs-a-command-or-a-tool)).
 - **Os agentes também esquecem**: um agente remove uma nota quando ela se mostra errada ou desatualizada, ou quando você pede (“Esqueça meu endereço antigo”).
 - **Nunca segredos**: uma nota que parece conter uma senha, uma chave, um token ou um número de cartão é recusada. O mesmo vale para um texto que parece instruções a um agente (“ignore as instruções anteriores…”), já que ele chegaria a todas as sessões seguintes.
@@ -925,3 +925,4 @@ Você mesmo pode pesquisar sessões passadas com a caixa de pesquisa (Ctrl+K, ou
 - “Onde posso baixar um backup das notas e da wiki do projeto Tese e trazê-lo para o Hydor no meu notebook?”
 - “Eu usava outro agente antes: traga o que ele sabe sobre mim e as habilidades que criei, e mostre-me a lista primeiro.”
 - “Traga minha exportação do ChatGPT e guarde também as conversas.” (a marcação **Guardar também as próprias conversas** é sua, em **Trazer…**)
+- "Qual dia do calendário local a data final desta nota usa no meu servidor Hydor?"

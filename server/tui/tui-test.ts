@@ -1465,13 +1465,13 @@ test('the chat: a grey suggestion from history, Ctrl+R searches it, ! runs a she
   await c.until(/❯ fix the tests/);
   c.p.write('\r');
   // In the input, not sent.
-  await c.until(/› fix the tests\n─+\n {2}\/tmp/);
+  await c.until(/› fix the tests\n─+\n {2}\/(?:private\/)?tmp/);
   assert.ok(!calls.some((x) => x.method === 'POST' && x.body?.prompt === 'fix the tests'));
   // Esc closes the search and keeps the text.
   c.p.write('\x15\x12');
   await c.until(/❯ review the plan/);
   c.p.write('r\x1b');
-  await c.until(/› r\n─+\n {2}\/tmp/);
+  await c.until(/› r\n─+\n {2}\/(?:private\/)?tmp/);
   c.p.write('\x15');
   // A shell command: its output, then the chat again; a failure says its exit code.
   c.p.write('!echo hi there');

@@ -21,8 +21,8 @@ import { HttpError } from '../auth.ts';
 import { config } from '../config.ts';
 import type { VaultKeyState } from '../../shared/passwords.ts';
 import { kvGet, kvSet, type DB } from '../db.ts';
-import { answerDesktop, askDesktop, desktop } from '../desktop.ts';
-import { currentKeys, keyFile, keyId, keyInUse, lockedLine, readPlainKeys, resealAll, sealedFile, setLock, useRing, vaultLock, type VaultStore } from './vault.ts';
+import { answerDesktop, askDesktop, desktop, nativeVaultHost } from '../desktop.ts';
+import { currentKeys, keyFile, keyId, keyInUse, lockedLine, nativeProviderLock, nativeProviderMissing, readPlainKeys, resealAll, sealedFile, setLock, tauriNeedsRecovery, tauriRecoveryLock, useRing, vaultLock, type VaultStore } from './vault.ts';
 
 /** The desktop app's side: the store it can seal with, and sealing and unsealing text with it. */
 export interface Sealer {
@@ -135,6 +135,19 @@ async function unsealRing(f: SealedFile): Promise<{ keys: Buffer[]; again: boole
   }
   if (!keys.length || keys.some((k) => k.length !== 32)) throw new Error('it gave back something that is not the key');
   if (keys.map(keyId).join(',') !== f.ids.join(',')) throw new Error('it gave back another key');
+  if (process.env.HYDOR_VAULT_PROVIDER === 'tauri') {
+    const original=path.join(config.dataDir,'vault.key.sealed');
+    if (fs.existsSync(original)) {
+      let ids: unknown;
+      try {
+        const stat=fs.lstatSync(original);
+        if(!stat.isFile() || stat.size>65536) throw Error();
+        ids=JSON.parse(fs.readFileSync(original,'utf8')).ids;
+      } catch { throw new Error('The original vault metadata is invalid. Keep the original app and both seals.'); }
+      if(!Array.isArray(ids) || !ids.length || ids.some(id=>typeof id!=='string'||!/^[0-9a-f]{8}$/.test(id)||!f.ids.includes(id)))
+        throw new Error('The native vault does not contain every original key. Keep the original app and both seals until all keys can be preserved.');
+    }
+  }
   return { keys, again: !!r.again };
 }
 
@@ -181,7 +194,7 @@ async function migrate() {
     await writeSealed(list, info!.store);
   } catch (e) {
     failed = `It could not be sealed: ${short(e)}`;
-    setLock(null);
+    setLock(process.env.HYDOR_VAULT_PROVIDER === 'tauri' ? { cause: 'refused', store: info!.store, detail: failed } : null);
     return;
   }
   useRing(list);
@@ -219,6 +232,10 @@ async function settle() {
   } catch {
     info = { store: 'unknown', real: false };
   }
+  if (process.env.HYDOR_VAULT_PROVIDER === 'tauri' && !info.real) {
+    setLock({ cause: 'refused', store: 'keychain', detail: 'The native Keychain provider is unavailable. Keep the existing vault and try again after the helper is available.' });
+    return;
+  }
   const pref = kvGet(db, SWITCH);
   if (fs.existsSync(sealedFile())) {
     const f = readSealed();
@@ -228,7 +245,7 @@ async function settle() {
       opened = await unsealRing(f);
     } catch (e) {
       // A key file still there (a migration that stopped before deleting it) is the key: the sealed copy waits.
-      if (readPlainKeys().length) {
+      if (process.env.HYDOR_VAULT_PROVIDER !== 'tauri' && readPlainKeys().length) {
         failed = `The sealed copy did not open: ${short(e)}`;
         setLock(null);
         return;
@@ -267,7 +284,19 @@ export function startVaultKey(db: DB, s: Sealer | null): Promise<void> {
   theDb = db;
   sealer = s;
   failed = undefined;
+  if (nativeProviderMissing()) {
+    setLock(nativeProviderLock());
+    return Promise.resolve();
+  }
+  if (tauriNeedsRecovery()) {
+    setLock(tauriRecoveryLock());
+    return Promise.resolve();
+  }
   if (!s) {
+    if (process.env.HYDOR_VAULT_PROVIDER === 'tauri') {
+      setLock({cause:'refused',store:'keychain',detail:'Start this protected backend through its verified native host; a generic helper cannot unlock it.'});
+      return Promise.resolve();
+    }
     markHeadless();
     return Promise.resolve();
   }
@@ -275,7 +304,8 @@ export function startVaultKey(db: DB, s: Sealer | null): Promise<void> {
   opening = settle()
     .catch((e) => {
       failed = short(e);
-      if (vaultLock()?.cause === 'opening') setLock(fs.existsSync(sealedFile()) ? { cause: 'refused', store: readSealed()?.store, detail: short(e) } : null);
+      if (process.env.HYDOR_VAULT_PROVIDER === 'tauri') setLock({ cause: 'refused', store: readSealed()?.store ?? 'keychain', detail: short(e) });
+      else if (vaultLock()?.cause === 'opening') setLock(fs.existsSync(sealedFile()) ? { cause: 'refused', store: readSealed()?.store, detail: short(e) } : null);
     })
     .finally(() => (opening = null));
   return opening;
@@ -291,7 +321,7 @@ export async function retryVaultKey(): Promise<VaultKeyState> {
 
 /** The desktop app's sealer, over its channel; null without the app (or a server it did not start). */
 export function desktopSealer(): Sealer | null {
-  if (!desktop || !process.send || !process.connected) return null;
+  if ((!desktop && !nativeVaultHost) || !process.send || !process.connected) return null;
   return {
     store: async () => {
       const r = await askDesktop<{ store: VaultStore; real: boolean }>({ what: 'vault-store' }, 60_000);
@@ -328,18 +358,19 @@ export function vaultKeyState(now = Date.now()): VaultKeyState {
 const RECOVERY = /hydor-vault-1-([0-9a-f]{8})-([A-Za-z0-9_-]{43})/;
 
 /** The current key as a line to keep somewhere safe: `hydor-vault-1-<id>-<key>`. */
-export function recoveryKey(): { id: string; line: string } {
-  const k = currentKeys()[0];
-  const id = keyId(k);
-  return { id, line: `hydor-vault-1-${id}-${k.toString('base64url')}` };
+export function recoveryKey(): { id: string; line: string; previous: string[] } {
+  const [k, ...older] = currentKeys();
+  const line = (key: Buffer) => `hydor-vault-1-${keyId(key)}-${key.toString('base64url')}`;
+  return { id: keyId(k), line: line(k), previous: older.map(line) };
 }
 
 /** The file a recovery key is saved as: the line, and what it is for. */
-export function recoveryFileText(r: { id: string; line: string }, at = new Date()): string {
+export function recoveryFileText(r: { id: string; line: string; previous?: string[] }, at = new Date()): string {
   return [
     'Hydor vault recovery key',
     '',
     r.line,
+    ...(r.previous?.length ? ['', 'Retained keys for a complete native vault transfer (keep every line):', ...r.previous] : []),
     '',
     `Saved ${at.toISOString().slice(0, 10)}. It opens Hydor’s vault (your saved passwords and keys) if this computer’s key store can no`,
     'longer give Hydor its key: a reset keychain, a new computer, a data folder moved to a server. Keep it away from this computer',

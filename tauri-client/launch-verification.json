@@ -1,0 +1,13 @@
+{
+  "backend_pids_before": "2817",
+  "tauri_build": "passed",
+  "signed_original_verify": "passed",
+  "app": "/Users/abrahammejia/Applications/Hydor Tauri.app",
+  "backend_pid_unchanged": true,
+  "tauri_process_running": true,
+  "health": {
+    "ok": true,
+    "version": "0.156.0"
+  },
+  "shortcut_visual_verification": "pending normal user sign-in"
+}

@@ -5,11 +5,11 @@
 // A phone has no rail: its drawer (Sidebar.tsx) holds the same.
 import { cloneElement, createContext, isValidElement, memo, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { useLocation } from 'wouter';
+import { useLocation, useSearch } from 'wouter';
 import { closestCenter, DndContext, DragOverlay, MouseSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Inbox, MessagesSquare, RotateCcw, WifiOff } from 'lucide-react';
+import { Clock3, Inbox, MessagesSquare, RotateCcw, WifiOff } from 'lucide-react';
 import { SECTION_TOOLS, usualOrder, type SidebarTool } from '@shared/sidebar';
 import type { TipId } from '@shared/tips';
 import { AreaTouchSensor, MOUSE_DRAG, TOUCH_DRAG, touchDragArea } from '../../lib/dragTouch';
@@ -24,6 +24,7 @@ import { elsewhere, useMachines } from '../../lib/machines';
 import { columnOf } from './column';
 import { loadToolOrder, setToolOrder, useToolOrder } from './toolOrder';
 import { useInboxCount, useTools, type Tool } from './tools';
+import { SCHEDULED_TASKS_PATH, scheduledPage, immediateRailMarker } from './scheduled';
 
 /** The rail's width in px. */
 export const RAIL_WIDTH = 56;
@@ -138,6 +139,7 @@ function Tile({
         drag?.lifted && 'opacity-40',
       )}
     >
+      {current && !floating && immediateRailMarker(navigator.userAgent) && <span aria-hidden data-rail-static-marker className="pointer-events-none absolute top-2 bottom-2 -left-2 w-[3px] rounded-r-[3px] bg-accent" />}
       {icon}
       {extra}
     </button>
@@ -222,6 +224,8 @@ function InboxTile({ current }: { current: boolean }) {
 
 export const Rail = memo(function Rail() {
   const [loc] = useLocation();
+  const searchQuery = useSearch();
+  const staticMarker = immediateRailMarker(navigator.userAgent);
   const connected = useApp((s) => s.connected);
   const order = useToolOrder((s) => s.tools);
   useEffect(() => loadToolOrder(), []);
@@ -261,12 +265,13 @@ export const Rail = memo(function Rail() {
   }, []);
   useLayoutEffect(placeBar);
   useEffect(() => {
+    if (staticMarker) return;
     // It glides from the second place on: where the page opened, it is simply there.
     const raf = requestAnimationFrame(() => setGlide(true));
     const watch = new ResizeObserver(placeBar);
     if (area.current) watch.observe(area.current);
     return () => (cancelAnimationFrame(raf), watch.disconnect());
-  }, [placeBar]);
+  }, [placeBar, staticMarker]);
 
   const tools = useTools(go, openPalette, true);
   const [tip, tipApi] = useRailTip();
@@ -336,11 +341,12 @@ export const Rail = memo(function Rail() {
       >
         {/* The tiles scroll in a short window (their bar hidden), so none is left out. Touches on them may pick one up (lib/dragTouch). */}
         <div ref={areaRef} onScroll={() => tipApi.hide(true)} className="relative flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-2 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <span ref={bar} aria-hidden className={cx('rail-bar', glide && 'glide')} style={{ opacity: 0 }} />
+          {!staticMarker && <span ref={bar} aria-hidden className={cx('rail-bar', glide && 'glide')} style={{ opacity: 0 }} />}
           <Tile label="Sessions" keys={inSessions ? `${MOD}B` : undefined} icon={<MessagesSquare size={19} />} current={inSessions} onClick={sessions} extra={<ElsewhereDot hidden={inSessions && sideOpen} />} />
           {group(sections)}
           <InboxTile current={loc === '/inbox'} />
           {search && <ToolTile t={search} />}
+          <Tile label="Scheduled tasks" icon={<Clock3 size={19} />} current={scheduledPage(loc, searchQuery)} onClick={() => go(SCHEDULED_TASKS_PATH)} tour="nav-scheduled" />
           <div className="min-h-2 flex-1" />
           {group(utilities)}
         </div>

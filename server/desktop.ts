@@ -65,6 +65,12 @@ function read(): Desktop | null {
 }
 
 export const desktop = read();
+/** Internal fork/IPC identity, never an HTTP credential or a desktop privilege. */
+export const nativeVaultHost = desktop === null && process.env.HYDOR_VAULT_PROVIDER === 'tauri'
+  && process.env.HYDOR_NATIVE_HOST === 'tauri' && !!process.send && !!process.connected;
+const vaultQuestion = (q: { what: string }) => ['vault-store', 'vault-seal', 'vault-unseal'].includes(q.what);
+/** Tauri must acknowledge native safety controls before the computer driver runs. */
+export const requiresComputerControls = desktop !== null && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri';
 
 /** The desktop app has a browser of its own that the server may drive (its Chromium's version), or null. */
 export const desktopChromium: string | null = desktop && process.env.HYDOR_DESKTOP_BROWSER ? process.env.HYDOR_DESKTOP_BROWSER : null;
@@ -111,6 +117,8 @@ export interface GrabNews {
 /** What the app is asked, and answers (askDesktop). */
 export type DesktopAsk =
   | { what: 'permissions' }
+  /** Confirm owned Stop keys and the visible native overlay before the driver is entered. */
+  | { what: 'computer-controls' }
   | { what: 'request'; which: 'accessibility' | 'screen' }
   /** Hide the glow around the screen, and answer once it is gone (a screenshot follows; { type: 'glow' } shows it again). */
   | { what: 'glow'; show: false }
@@ -238,7 +246,7 @@ export type FromDesktop =
   | { type: 'app-ask'; id: string; what: string; [k: string]: unknown };
 
 export function tellDesktop(m: ToDesktop): boolean {
-  if (!desktop || !process.send || !process.connected) return false;
+  if ((!desktop && !(nativeVaultHost && (m.type === 'ready' || (m.type === 'ask' && vaultQuestion(m))))) || !process.send || !process.connected) return false;
   try {
     process.send(m);
     return true;
@@ -252,7 +260,7 @@ const listeners = new Map<string, Set<(m: FromDesktop) => void>>();
 let listening = false;
 
 function listen() {
-  if (listening || !desktop) return;
+  if (listening || (!desktop && !nativeVaultHost)) return;
   listening = true;
   process.on('message', (raw: unknown) => {
     const m = raw as FromDesktop | null;
@@ -289,7 +297,7 @@ export function onDesktop(type: Exclude<FromDesktop['type'], 'reply'>, fn: (m: F
 
 /** Asks the desktop app, and waits for its answer (fails outside it, or when it does not answer in time). */
 export function askDesktop<T extends Record<string, unknown>>(q: DesktopAsk, timeoutMs = 8000): Promise<T> {
-  if (!desktop) return Promise.reject(new Error('Not in the desktop app'));
+  if (!desktop && !(nativeVaultHost && vaultQuestion(q))) return Promise.reject(new Error('Not in the desktop app'));
   listen();
   const id = crypto.randomBytes(6).toString('hex');
   return new Promise<T>((resolve, reject) => {

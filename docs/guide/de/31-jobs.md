@@ -252,6 +252,8 @@ Sag in einfachen Worten, was du willst, und der Agent erledigt den Rest:
 - **Um welche Art von Arbeit es sich handelt**: „Tagge den Crawl als data-collection.“ Agenten können auch die verwendeten Tags und die noch nicht verwendeten allgemeinen Tags auflisten und die Tags jedes Jobs nachträglich ändern.
 - **Bereits laufende Arbeit**: „Zeig das Training, das du vorhin gestartet hast, in Jobs.“ Der Agent fügt es hinzu, ohne es neu zu starten (`job adopt`); unter Windows ist das nicht verfügbar. Wenn es endet, steht dort **Beendet**, da niemand sagen kann, wie es gelaufen ist.
 
+Unter macOS und Linux erscheint eine übernommene Hintergrundaufgabe von Claude Code als ein Job statt zusätzlich als doppelte Aufgabe. Ihre Ausgabe liefert weiterhin den Fortschritt, und der Job bleibt nach dem Ende der Aufgabe verfügbar.
+
 ### Arbeit, die ein Agent von selbst laufen lässt
 
 Arbeit, die ein Agent von selbst laufen lässt, braucht nichts von dir oder vom Agenten, denn Hydor findet sie. Agenten wird das gesagt, damit sie wissen, dass solche Arbeit hier von selbst erscheint.
@@ -319,3 +321,4 @@ Manche Jobs werden außerhalb von Hydors Sicht abgeschickt, zum Beispiel von ein
 - „Warum ist der letzte Build fehlgeschlagen? Sieh dir die Ausgabe seines Jobs an.“
 - „Welche meiner Sitzungen haben etwas laufen lassen?“
 - „Warum steht bei dieser Sitzung noch ‚Arbeitet‘, obwohl der Agent geantwortet hat?“
+- "Zeig diese laufende Claude-Code-Aufgabe einmal als Job und verfolge ihre Ausgabe."

@@ -581,6 +581,8 @@ export interface SessionSummary {
    * while it runs.
    */
   subagentOf?: string;
+  /** Claude Desktop's parent conversation, used only to group rows in the sidebar. */
+  claudeDesktopParent?: string;
   /** Such a subagent's kind among its program's agents ("Explore", a Codex role or nickname). */
   subagentType?: string;
   /** How many subagents of its program's own the session ran (as indexed so far): they fold under it in the sidebar. */
@@ -699,6 +701,8 @@ export interface QueuedAttachment {
 
 /** A session finished, failed or needs you: shown on open pages and pushed to subscribed devices. */
 export interface NotifyEvent {
+  /** About this application rather than a session or agent. */
+  system?: true;
   key: string;
   /** `study`: cards are waiting (server/study/remind.ts): not a session's notice, it is sent to phones and the desktop app only. */
   kind: 'done' | 'waiting' | 'failed' | 'study';
@@ -1750,6 +1754,8 @@ export interface UpdateResult {
 
 /** A newer version, and updating to it, for a copy installed from git with an upstream, or for the Mac app. */
 export interface UpdateState {
+  /** A source-reviewed workstation fork never consumes stock app or Git update feeds. */
+  channel?: 'fork-review';
   /** How this copy updates: from git, commit by commit, or a desktop app, release by release. */
   kind?: 'git' | 'app';
   /** A desktop app's system, and how it was installed (server/desktop.ts): what Settings says about updating it. */

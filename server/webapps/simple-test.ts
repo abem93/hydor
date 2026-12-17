@@ -160,7 +160,7 @@ await step("hydor.json is written only when Hydor can read it, a step shows its 
   const [head] = (await ok<WebAppSteps>("GET", `${base}/steps?limit=1`)).steps;
   assert.match((await ok<{ diff: string }>("GET", `${base}/steps/${head.sha}/diff`)).diff, /hydor\.json/);
   const code = await inject("GET", `${base}/code`);
-  assert.equal(code.status, 200);
+  assert.equal(code.status, 200, code.json?.error);
   const file = path.join(scratch, "code.tar.gz");
   fs.writeFileSync(file, code.body);
   const listed = execFileSync("tar", ["-tzf", file], { encoding: "utf8" });

@@ -1,5 +1,9 @@
 # Sesiones
 
+Codex mantiene activo el turno actual cuando llega un estado inactivo o una finalización anterior. Una respuesta de inicio que llega después de una finalización rápida no reabre el turno terminado. Así se evita indicar inactividad antes de que termine el turno actual.
+
+Si el registro de un turno terminado llega tarde, la respuesta y su estado de finalización siguen apareciendo juntos. Al iniciar otro turno, ese estado se restablece para el nuevo trabajo.
+
 Una sesión es una conversación con un agente, en una carpeta: tú dices lo que quieres, el agente trabaja y tú lo sigues, apruebas lo que quiere hacer y lo guías. Este tema cubre todo lo relacionado con las sesiones: la página de inicio y sus opciones, lo que ves mientras un agente trabaja, cómo enviarle mensajes a mitad de un turno y todo lo que hay en el menú de una sesión, desde bifurcar y los objetivos hasta los worktrees y compartir.
 
 ![Una sesión en marcha: los pasos y respuestas del agente, y una tarjeta que pide ejecutar un comando](images/sessions.webp)
@@ -1110,19 +1114,19 @@ Un agente puede encargar partes de un trabajo a subagentes y recibir sus resulta
 ### Los dos tipos
 
 - Un **subagente de Hydor** es una sesión propia que Hydor inicia, con el mismo programa que su sesión principal (otro distinto solo cuando lo pides por su nombre).
-  - Tiene una línea en la tarjeta de subagentes de la conversación de la sesión principal, aparece bajo ella en la barra lateral, y puedes abrirlo y hablar con él.
+  - Puedes abrirlo desde la conversación o bandeja principal y hablar con él.
   - Tiene su propio costo y su propia parte del límite de gasto de la sesión principal, y su respuesta vuelve a la sesión principal como un mensaje.
 - Un **subagente de Claude Code** (con Codex, un “subagente de Codex”: el nombre del programa de la propia sesión) es uno que ese programa ejecuta dentro de la sesión durante una parte breve de su trabajo.
   - Hydor los desactiva en las sesiones que ejecuta, así que solo los ves en sesiones que se ejecutan en VS Code o en una terminal, y en sesiones anteriores.
-  - Se muestra y se abre como un subagente de Hydor: una línea en una tarjeta de la conversación, una fila en la barra lateral y en la bandeja, y una página propia con toda su conversación.
+  - Se abre desde la conversación o bandeja principal, con toda su conversación en una página propia, sin una fila separada en la barra lateral.
   - Pero no puedes hablar con él (su responsable sí), lo que gasta cuenta como gasto del propio responsable, y no tiene parte de ningún límite de gasto.
 
 ### En la barra lateral y en la conversación
 
-En la barra lateral, los subagentes de Hydor quedan plegados bajo su sesión principal. Los del propio programa que están trabajando o te necesitan aparecen en la misma línea.
+Solo las tareas que pides seguir por separado aparecen bajo su sesión principal (`sidebar_role: task`). El trabajo interno, incluidas las revisiones adversariales y los subagentes del programa, permanece en la conversación y bandeja principal. Los nuevos hijos son internos por defecto; los antiguos sin clasificar conservan su agrupación.
 
-- Haz clic en la línea para ver una fila por cada uno.
-- Los subagentes de Hydor siguen en la lista al terminar. Uno del programa que ya ha terminado sigue visible mientras lo consultas. La línea permanece abierta mientras consultas a cualquiera de ellos.
+- Haz clic en el grupo de tareas para ver sus tareas secundarias.
+- Las tareas secundarias siguen agrupadas al terminar; el grupo permanece abierto mientras ves una.
 - Los miembros de un enjambre se muestran como “miembros del enjambre”, y los de una campaña como “miembros de la campaña”.
 
 En la conversación de la sesión principal, los subagentes que inició un turno se muestran juntos en una tarjeta bajo ese turno: los subagentes de Hydor en una tarjeta, y los del propio programa (de Claude Code o de Codex) en otra.
@@ -1313,7 +1317,7 @@ El botón ⋯ en la esquina superior derecha de una sesión abre su menú. Algun
 - **Worktree: agent/…**: el diálogo del worktree (sesiones en un worktree).
 - **Explorar la carpeta**: abre Archivos en la carpeta de la sesión.
 - **Mostrar en Finder**, **Mostrar en el Explorador de archivos** o **Mostrar en la carpeta**: en la app de escritorio, la carpeta de la sesión seleccionada en el administrador de archivos del sistema (consulta [Trabajar con archivos y carpetas](/guide/files-git#work-with-files-and-folders)).
-- **Abrir una terminal aquí**: una nueva terminal en la carpeta (en el panel inferior en una computadora, en la página Terminal en un teléfono).
+- **Abrir una terminal aquí**: Un terminal nuevo empieza en el worktree de la sesión, si tiene uno; si no, en su carpeta de trabajo. Se abre en el panel inferior en una computadora o en la página Terminal en un teléfono.
 
 **Configuración de la sesión** (un submenú):
 
@@ -1333,6 +1337,12 @@ El botón ⋯ en la esquina superior derecha de una sesión abre su menú. Algun
 - **Compactar la conversación** (Claude Code y Codex).
 - **Copiar el comando para reanudar en la CLI**: el comando para continuar esta sesión en una terminal.
 - **Detener el proceso del agente** (mientras el agente se ejecuta y no hay un turno en curso).
+
+## Usa el espacio de trabajo de la sesión
+
+Abre el **Terminal** o el **Navegador** de esta sesión para trabajar junto a su conversación. Ajusta el **Ancho del espacio de trabajo** en ventanas amplias o la **Altura del espacio de trabajo** en ventanas estrechas; la herramienta y ambos tamaños se guardan para esta sesión en este dispositivo. El terminal se inicia en el worktree, si existe, o en la carpeta de trabajo, y se reconecta al recargar. Las pestañas del navegador permanecen en su sesión.
+
+![QA](images/session-workspace-compact.webp)
 
 ## Pregunta a un agente
 
@@ -1396,3 +1406,11 @@ El botón ⋯ en la esquina superior derecha de una sesión abre su menú. Algun
 - “Crea una regla para todas las sesiones: nunca hacer push a main en algoprog/hydor.”
 - “¿Cuáles de mis reglas detendrían `git push --force origin main` en esta sesión?”
 - “¿Por qué mi regla sobre enviar correos dice Not enforced here para Grok Build?”
+
+- "Explica en qué carpeta se abre el terminal del menú de la sesión cuando esta usa un worktree."
+
+- «¿Por qué una respuesta terminada sigue apareciendo como en curso?»
+
+- "¿Por qué Codex sigue trabajando después de un evento inactivo anterior?"
+
+- "¿Cómo cambio el tamaño del terminal o navegador de la sesión en una pantalla estrecha?"

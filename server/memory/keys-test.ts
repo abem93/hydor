@@ -30,6 +30,7 @@ async function inStore<T>(fn: (s: Synthetic) => Promise<T>): Promise<T> {
   useFakeEmbedder();
   const s = scratch();
   keysSchema(s.db);
+  kvSet(s.db, 'memory.meaning', '1');
   try {
     return await fn(s);
   } finally {

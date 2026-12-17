@@ -10,6 +10,8 @@ The inbox can also show a few optional **Suggestions** a day on what to do next,
 
 ![The inbox: what waits on you, from every session](images/inbox.webp)
 
+In the Tauri candidate, notifications use macOS Notification Center through the app’s own backend. Checking status does not request permission. Use **Settings → App → Notifications → Send a test** to ask macOS and confirm delivery. A session’s new notice replaces its older one; clicking a kept notice opens that session, including after an app restart. A session already in front is quiet, and a notice the system refuses appears inside the app instead. Headless servers use the web client’s notifications. Native delivery and settings are simulated in automated tests; permission prompts, Focus behavior and actual system delivery still need physical acceptance before installation.
+
 ## Open the inbox
 
 The inbox is the **Inbox** tile on the rail, with the tray icon, right under **Experiments** with **Search** below it (they stay there when you drag the other tiles). A number on its corner says how many things wait on you. [Open the inbox](/inbox).
@@ -379,3 +381,5 @@ Agents can read what waits on you and send a test notification. They can't answe
 - "Turn on suggestions in my inbox and run a pass now."
 - "Which suggested tasks did I finish this week, and what still needs me?"
 - "Is any session paused at a spending checkpoint?"
+
+- "Check Tauri’s notification status without requesting permission; explain how I can send a test myself."

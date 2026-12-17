@@ -102,7 +102,7 @@ const tests: [string, () => void][] = [
         const bind = at('--bind', work);
         assert.ok(bind > 0 && a[bind + 2] === work, 'the session folder is bound read-write');
         for (const c of covers) {
-          const i = at('--tmpfs', c);
+          const i = at('--tmpfs', c === '/tmp' ? c : fs.realpathSync(c));
           assert.ok(i >= 0, `${c} is covered by an empty folder`);
           assert.ok(i < bind, `${c} is covered before the session folder is bound`);
         }

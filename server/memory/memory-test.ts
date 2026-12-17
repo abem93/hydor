@@ -997,34 +997,41 @@ test('files a project note names that are no longer there', () => {
 });
 
 test('past conversations by meaning: each message the user wrote gets a vector (the same words once), and a question finds its session', async () => {
-  useFakeEmbedder();
-  const now = Date.now();
-  const ses = db.prepare("insert into sessions (key, agent, id, path, title, cwd, updated_at) values (?, 'claude', ?, '', ?, ?, ?)");
-  const chunk = db.prepare('insert into chunk_text (key, kind, ts, text) values (?, ?, ?, ?)');
-  ses.run('claude:move', 'move', 'Moving abroad', plain, now);
-  chunk.run('claude:move', 'user', now, 'We relocated to Paris last spring with the kids.');
-  chunk.run('claude:move', 'user', now, 'ok thanks');
-  for (let i = 0; i < 30; i++) {
-    ses.run(`claude:garden${i}`, `garden${i}`, `Garden ${i}`, plain, now);
-    chunk.run(`claude:garden${i}`, 'user', now, `How often should I water bed${i} of tomatoes and herbs${i}?`);
+  const previousMeaning = kvGet(db, 'memory.meaning');
+  kvSet(db, 'memory.meaning', '1');
+  try {
+    useFakeEmbedder();
+    const now = Date.now();
+    const ses = db.prepare("insert into sessions (key, agent, id, path, title, cwd, updated_at) values (?, 'claude', ?, '', ?, ?, ?)");
+    const chunk = db.prepare('insert into chunk_text (key, kind, ts, text) values (?, ?, ?, ?)');
+    ses.run('claude:move', 'move', 'Moving abroad', plain, now);
+    chunk.run('claude:move', 'user', now, 'We relocated to Paris last spring with the kids.');
+    chunk.run('claude:move', 'user', now, 'ok thanks');
+    for (let i = 0; i < 30; i++) {
+      ses.run(`claude:garden${i}`, `garden${i}`, `Garden ${i}`, plain, now);
+      chunk.run(`claude:garden${i}`, 'user', now, `How often should I water bed${i} of tomatoes and herbs${i}?`);
+    }
+    while ((await fillTranscripts(db, { limit: 8 })) > 0);
+    const counts = transcriptCounts(db);
+    assert.equal(counts.embedded, counts.total, 'every message has one (a short one an empty one)');
+    const before = fakeCalls.flat().filter((t) => t.includes('relocated to Paris')).length;
+    ses.run('claude:copy', 'copy', 'Copy', plain, now);
+    chunk.run('claude:copy', 'user', now, 'We relocated to Paris last spring with the kids.');
+    await fillTranscripts(db);
+    assert.equal(fakeCalls.flat().filter((t) => t.includes('relocated to Paris')).length, before, 'the same words take the vector kept');
+    const summary = (key: string) => ({ key, agent: 'claude', id: key, title: key, cwd: plain, updatedAt: now });
+    const ctx: RunCtx = { runId: 'r3', key: 'claude:asker', agent: 'claude', cwd: plain, deps: { db, broadcast() {}, sessions: { summary } } as unknown as RunCtx['deps'] };
+    const search = memoryTools(ctx).find((t) => t.name === 'search_sessions')!;
+    const out = String(await search.run({ query: 'living in another city' }, ctx));
+    assert.ok(out.includes('claude:move') && out.includes('asked: “We relocated to Paris'), 'found by meaning, with no word in common');
+    assert.ok(!out.includes('claude:garden'), 'only what stands out');
+    setSessionExtra(db, 'claude:move', { memory: false });
+    assert.ok(!String(await search.run({ query: 'living in another city' }, ctx)).includes('claude:move'), 'memory off: not found');
+    db.prepare("delete from chunk_text where key like 'claude:%'").run();
+  } finally {
+    if (previousMeaning == null) db.prepare("delete from kv where k = 'memory.meaning'").run();
+    else kvSet(db, 'memory.meaning', previousMeaning);
   }
-  while ((await fillTranscripts(db, { limit: 8 })) > 0);
-  const counts = transcriptCounts(db);
-  assert.equal(counts.embedded, counts.total, 'every message has one (a short one an empty one)');
-  const before = fakeCalls.flat().filter((t) => t.includes('relocated to Paris')).length;
-  ses.run('claude:copy', 'copy', 'Copy', plain, now);
-  chunk.run('claude:copy', 'user', now, 'We relocated to Paris last spring with the kids.');
-  await fillTranscripts(db);
-  assert.equal(fakeCalls.flat().filter((t) => t.includes('relocated to Paris')).length, before, 'the same words take the vector kept');
-  const summary = (key: string) => ({ key, agent: 'claude', id: key, title: key, cwd: plain, updatedAt: now });
-  const ctx: RunCtx = { runId: 'r3', key: 'claude:asker', agent: 'claude', cwd: plain, deps: { db, broadcast() {}, sessions: { summary } } as unknown as RunCtx['deps'] };
-  const search = memoryTools(ctx).find((t) => t.name === 'search_sessions')!;
-  const out = String(await search.run({ query: 'living in another city' }, ctx));
-  assert.ok(out.includes('claude:move') && out.includes('asked: “We relocated to Paris'), 'found by meaning, with no word in common');
-  assert.ok(!out.includes('claude:garden'), 'only what stands out');
-  setSessionExtra(db, 'claude:move', { memory: false });
-  assert.ok(!String(await search.run({ query: 'living in another city' }, ctx)).includes('claude:move'), 'memory off: not found');
-  db.prepare("delete from chunk_text where key like 'claude:%'").run();
 });
 
 // ---- search by meaning's switches ----------------------------------------------------------------

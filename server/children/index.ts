@@ -321,13 +321,14 @@ function startTool(d: Deps, max: number, local = false, named: Assistant[] = [],
             .map((a) => `${a.name} (${a.description || 'no description'}${a.tier ? `; ${tierLabel(a.tier)}` : ''})`)
             .join('; ')}${agents.length > 40 ? `; and ${agents.length - 40} more` : ''}.`
         : '',
-      'The user sees each one as a Hydor subagent (a card in this conversation, a row in the tray above the message box, under this session in the sidebar), and can open it. Subagents here are Hydor’s alone: this is the only way to start one.',
+      'The user can open every child from its card in this conversation or the tray above the message box. Internal support work (including adversarial reviews) stays out of the sidebar. Use sidebar_role: task only for a separately tracked task the user asked you to create; it appears under this parent. This display choice never changes permissions or approval rules. Subagents here are Hydor’s alone: this is the only way to start one.',
     ]
       .filter(Boolean)
       .join(' '),
     inputSchema: {
       type: 'object',
       properties: {
+        sidebar_role: { type: 'string', enum: ['task', 'internal'], description: 'Default internal: support work such as an adversarial review stays in the parent conversation and tray, not a separate sidebar task. Use task only for a separately tracked task the user explicitly asked you to create; it appears nested under this parent.' },
         brief: { type: 'string', description: 'Everything the Hydor subagent needs: the goal, context, files, limits, and what its reply should contain.' },
         agent: {
           type: 'string',
@@ -412,6 +413,7 @@ async function startChild(
   },
 ): Promise<string> {
   const { max, local, models } = o;
+  if (a.sidebar_role !== undefined && a.sidebar_role !== 'task' && a.sidebar_role !== 'internal') throw new Error('sidebar_role must be task or internal');
   const brief = String(a.brief ?? '').trim();
   if (!brief) throw new Error('The brief is empty. Write a self-contained brief: the Hydor subagent sees nothing of this conversation.');
   if (parentOf(d.db, ctx.key)) throw new Error(ONE_LEVEL);
@@ -531,7 +533,7 @@ async function startChild(
       subagent: true,
       // On Automatic, as a session of its own: the account with the most usage left. One picked for its lead is its own too.
       account: target.agent === ctx.agent && target.acpAgent === ctx.acpAgent ? d.sessions.pickedAccount(ctx.key) : undefined,
-      extra: { parent: ctx.key, ...(capUsd != null ? { capUsd } : {}), ...childExtra, ...(stepRec ? { stepUp: stepRec } : {}), ...(connectionDelegation !== undefined ? { connectionDelegation } : {}) },
+      extra: { parent: ctx.key, sidebarRole: a.sidebar_role === 'task' ? 'task' : 'internal', ...(capUsd != null ? { capUsd } : {}), ...childExtra, ...(stepRec ? { stepUp: stepRec } : {}), ...(connectionDelegation !== undefined ? { connectionDelegation } : {}) },
     });
   } finally {
     const n = (starting.get(ctx.key) ?? 1) - 1;
@@ -582,7 +584,7 @@ export function commandSubagent(d: Pick<Deps, 'db' | 'sessions'>, token: unknown
   const share = childShare(d.db, lead, maxFor(d.db, { key: lead }));
   const own = o.extra?.capUsd;
   const capUsd = share == null ? own : own == null ? share : Math.min(own, share);
-  o.extra = { ...o.extra, parent: lead, command: true, ...(capUsd != null ? { capUsd } : {}) };
+  o.extra = { ...o.extra, parent: lead, sidebarRole: o.extra?.sidebarRole === 'task' ? 'task' : 'internal', command: true, ...(capUsd != null ? { capUsd } : {}) };
   o.remember = false;
   o.subagent = true;
   return lead;
@@ -1023,7 +1025,7 @@ async function stepUpChild(d: Deps, parent: string, key: string, tier: Tier, why
   const started = await startChild(
     d,
     { key: parent, agent: p.agent, acpAgent: p.acpAgent, cwd: p.cwd ?? x.cwd },
-    { brief, agent: x.agent, as: x.as, cwd: x.cwd, worktree: x.worktree, title: x.title },
+    { brief, agent: x.agent, as: x.as, cwd: x.cwd, worktree: x.worktree, title: x.title, sidebar_role: extra.sidebarRole === 'task' ? 'task' : 'internal' },
     {
       max: maxFor(d.db, { key: parent }), local: false, models: customModels(), tierOverride: tier, baseBrief: x.brief,
       stepFrom: { key, tier: x.tier, why },

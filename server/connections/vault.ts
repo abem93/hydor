@@ -66,7 +66,15 @@ export const vaultError = (e: unknown): string => (e instanceof VaultLocked ? e.
 
 export const keyFile = () => path.join(config.dataDir, 'vault.key');
 /** The keys sealed by the system's key store (vault-key.ts). */
-export const sealedFile = () => path.join(config.dataDir, 'vault.key.sealed');
+export const sealedFile = () => path.join(config.dataDir, process.env.HYDOR_VAULT_PROVIDER === 'tauri' ? 'vault.key.tauri.sealed' : 'vault.key.sealed');
+/** A standalone server must explicitly select the provider before opening a native-only vault. */
+export const nativeProviderMissing = () => process.env.HYDOR_VAULT_PROVIDER !== 'tauri'
+  && fs.existsSync(path.join(config.dataDir, 'vault.key.tauri.sealed')) && !fs.existsSync(path.join(config.dataDir, 'vault.key.sealed'));
+export const nativeProviderLock = (): VaultLock => ({ cause: 'refused', store: 'keychain', detail: 'This vault uses the Tauri Keychain provider. Start it through its verified native backend host; an unverified independent process cannot unlock it.' });
+/** Tauri must import its own seal before opening data protected by Electron. */
+export const tauriNeedsRecovery = () => process.env.HYDOR_VAULT_PROVIDER === 'tauri'
+  && fs.existsSync(path.join(config.dataDir, 'vault.key.sealed')) && !fs.existsSync(sealedFile());
+export const tauriRecoveryLock = (): VaultLock => ({ cause: 'refused', store: 'keychain', detail: 'Import your saved recovery key in the Tauri app before switching servers' });
 export const keyId = (k: Buffer) => crypto.createHash('sha256').update(k).digest('hex').slice(0, 8);
 
 /** The key files there are (vault.key, then one an unfinished rotation brings in or retires), read and never made. */
@@ -94,10 +102,12 @@ function sealedStore(): VaultStore | undefined {
 /** The keys: the current one first, then one being brought in or retired (a rotation), or kept from before (sealed). */
 function keys(): Key[] {
   if (ring) return ring;
+  if (nativeProviderMissing()) throw new VaultLocked(nativeProviderLock());
+  if (tauriNeedsRecovery()) throw new VaultLocked(tauriRecoveryLock());
   const file = keyFile();
   const sealed = fs.existsSync(sealedFile());
   // A key file put back by hand (hydor vault recover moves the sealed one aside) opens a vault the app had sealed.
-  if (lock && lock.cause !== 'opening' && !sealed && fs.existsSync(file)) lock = null;
+  if (process.env.HYDOR_VAULT_PROVIDER !== 'tauri' && lock && lock.cause !== 'opening' && !sealed && fs.existsSync(file)) lock = null;
   // While the app opens the vault, a key file that is still there (it is sealed now, and deleted once that is checked) is
   // the key; with none, nothing may make one meanwhile.
   if (lock && (lock.cause !== 'opening' || sealed || !fs.existsSync(file))) throw new VaultLocked(lock);
@@ -136,6 +146,7 @@ export function setLock(l: VaultLock | null) {
 /** The lock now: as set, or the one a sealed file without the app makes. */
 export function vaultLock(): VaultLock | null {
   if (ring) return null;
+  if (tauriNeedsRecovery()) return tauriRecoveryLock();
   const sealed = fs.existsSync(sealedFile());
   const plain = fs.existsSync(keyFile());
   if (lock && lock.cause !== 'opening' && !sealed && plain) return null;

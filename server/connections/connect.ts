@@ -104,6 +104,8 @@ export interface SignInTarget {
   extra?: Record<string, string>;
   /** The app's page the browser comes back to. */
   back: string;
+  /** A native app polls the result while sign-in finishes in an external browser. */
+  returnToApp?: boolean;
   /** Keeps the tokens, sealed. */
   save(oauth: OAuthCred): void;
 }
@@ -181,7 +183,7 @@ export async function beginSignIn(db: DB, t: SignInTarget, origin: string): Prom
 }
 
 /** Starts signing in to a connected app: returns the address to send the person to. */
-export async function startOAuth(db: DB, entry: CatalogApp, o: { origin: string; fields?: Record<string, unknown>; clientId?: string; clientSecret?: string }): Promise<{ url?: string; flow?: string; connected?: Conn }> {
+export async function startOAuth(db: DB, entry: CatalogApp, o: { origin: string; fields?: Record<string, unknown>; clientId?: string; clientSecret?: string; returnToApp?: boolean }): Promise<{ url?: string; flow?: string; connected?: Conn }> {
   if (entry.auth.type !== 'oauth' || (entry.server.transport !== 'http' && entry.server.transport !== 'sse')) throw new HttpError(400, `${entry.name} does not sign in in the browser`);
   const old = oldOf(db, entry.id);
   const { fields } = readFields(entry, o.fields, old);
@@ -197,6 +199,7 @@ export async function startOAuth(db: DB, entry: CatalogApp, o: { origin: string;
       scopes: auth.scopes,
       extra: auth.params,
       back: '/apps/connected',
+      returnToApp: o.returnToApp,
       save: (oauth) => void saveConnection(db, entry, { fields, cred: { oauth }, hint: null }),
     },
     o.origin,
@@ -207,15 +210,15 @@ export async function startOAuth(db: DB, entry: CatalogApp, o: { origin: string;
 }
 
 /** The sign-in server sent the person back: checks the state (once only), takes the tokens, keeps them sealed. */
-export async function finishOAuth(db: DB, q: Record<string, string | undefined>): Promise<{ flow?: string; app?: string; back?: string; ok: boolean; error?: string }> {
+export async function finishOAuth(db: DB, q: Record<string, string | undefined>): Promise<{ flow?: string; app?: string; back?: string; returnToApp?: boolean; ok: boolean; error?: string }> {
   const state = String(q.state ?? '');
   const f = state ? flows.get(state) : undefined;
   if (f) flows.delete(state);
   if (!f || Date.now() - f.createdAt > FLOW_TTL) return { ok: false, error: `This sign-in has expired or was already used. ${START_AGAIN}` };
-  const { key, name, back } = f.target;
+  const { key, name, back, returnToApp } = f.target;
   const done = (ok: boolean, error?: string) => {
     results.set(f.id, { app: key, name, ok, ...(error ? { error } : {}), at: Date.now() });
-    return { flow: f.id, app: key, back, ok, ...(error ? { error } : {}) };
+    return { flow: f.id, app: key, back, ...(returnToApp ? { returnToApp: true } : {}), ok, ...(error ? { error } : {}) };
   };
   // A different sign-in server answering than the one asked (RFC 9207) is refused.
   if (q.iss && f.as.issuer && ![f.as.issuer, f.as.metadataIssuer].some((i) => i && i.replace(/\/+$/, '') === q.iss!.replace(/\/+$/, '')))

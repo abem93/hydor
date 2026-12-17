@@ -152,7 +152,7 @@ function applyMods(d: string, m: Mods): string {
   return s;
 }
 
-function TerminalView({ id, onReady }: { id: string; onReady?: (api: TermApi) => void }) {
+export function TerminalView({ id, onReady }: { id: string; onReady?: (api: TermApi) => void }) {
   const box = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const mods = useRef<Mods>({ ctrl: false, alt: false });

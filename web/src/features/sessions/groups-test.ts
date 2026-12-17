@@ -129,7 +129,7 @@ test('active, pinned and snoozed sessions keep their groups, and still count for
     ses(`${HOME}/code/blog`, 4 * H),
     ses(`${HOME}/code/blog`, 5 * H, { snoozedUntil: now.getTime() + H }),
   ]);
-  assert.deepEqual(shape(gs), ['Active: Session 1', 'Pinned: Session 3', 'shop: Session 1, Session 2', 'blog: Session 4', 'Snoozed: Session 5']);
+  assert.deepEqual(shape(gs), ['Pinned: Session 3', 'Active: Session 1', 'shop: Session 1, Session 2', 'blog: Session 4', 'Snoozed: Session 5']);
 });
 
 test('Active includes recent finished sessions but excludes stale agents, even working or waiting ones', () => {
@@ -194,11 +194,11 @@ test('recent starts, turns, completions and external activity count; seen sessio
 test('recent pinned sessions are in Active and Pinned, and in Pinned alone after five minutes; snoozed ones stay snoozed', () => {
   const pinned = ses(HOME, 1000, { pinned: true });
   const snoozed = ses(HOME, 1000, { snoozedUntil: now.getTime() + H });
-  assert.deepEqual(group([pinned, snoozed]).map((g) => g.kind), ['active', 'pinned', 'snoozed']);
+  assert.deepEqual(group([pinned, snoozed]).map((g) => g.kind), ['pinned', 'active', 'snoozed']);
   assert.deepEqual(groupSessions([pinned, snoozed], { now: new Date(now.getTime() + ACTIVE_MS), byFolder: false, spaces: [], unpicked }).map((g) => g.kind), ['pinned', 'snoozed']);
 });
 
-test('the order: active, pinned, spaces and folders by their newest session, the days, snoozed', () => {
+test('the order: pinned, active, spaces and folders by their newest session, the days, snoozed', () => {
   n = 0;
   const gs = group(
     [
@@ -421,7 +421,7 @@ test('a session pinned or snoozed stays in Pinned or Snoozed alone though it is 
     [inBox(undefined, 1000, 'sfa'), inBox(undefined, H, 'sfa', undefined, { pinned: true }), inBox(undefined, 2 * H, 'sfa', undefined, { snoozedUntil: now.getTime() + H }), inBox(undefined, 3 * H, 'sfb', 'shop', { pinned: true }), inBox(undefined, 4 * H, 'sfb', 'shop')],
     { spaces: [shop], folders },
   );
-  assert.deepEqual(shape(gs), ['Active: Session 1', 'Pinned: Session 2, Session 4', 'Top: Session 1', 'Shop: ', 'Snoozed: Session 3']);
+  assert.deepEqual(shape(gs), ['Pinned: Session 2, Session 4', 'Active: Session 1', 'Top: Session 1', 'Shop: ', 'Snoozed: Session 3']);
   assert.deepEqual(gs[3].boxes?.map((b) => b.items.map((s) => s.title)), [['Session 5']]);
 });
 
@@ -522,7 +522,7 @@ test('an active session that is pinned is in Active and Pinned (not its project 
     ],
     { spaces: [shop], folders: [box('sfa', 'Top')] },
   );
-  assert.deepEqual(shape(gs), ['Active: Session 1, Session 3, Session 4', 'Pinned: Session 1, Session 4, Session 5', 'Top: ', 'Snoozed: Session 2']);
+  assert.deepEqual(shape(gs), ['Pinned: Session 1, Session 4, Session 5', 'Active: Session 1, Session 3, Session 4', 'Top: ', 'Snoozed: Session 2']);
 });
 
 test('with grouping off, an active session is in Active alone', () => {
@@ -543,3 +543,30 @@ for (const [name, fn] of tests) {
 }
 console.log(`\n${passed}/${tests.length} passed`);
 if (passed !== tests.length) process.exit(1);
+
+
+test('scheduled runs leave Active only, stay in their project or date, and can be included again', () => {
+  const project = space('qa', 'BulkLoads QA');
+  const scheduled = ses(HOME, 1, { extra: { space: 'qa', automations: { task: 'review-loop' } } });
+  const manual = ses(HOME, 1);
+  const blank = ses(HOME, 1, { extra: { automations: { task: '' } } });
+  const dateRun = ses(HOME, 1, { extra: { automations: { task: 'daily' } } });
+  const options = { now, byFolder: true, spaces: [project], unpicked };
+  const groups = groupSessions([scheduled, manual, blank, dateRun], options);
+  assert.deepEqual(groups.find(g => g.kind === 'active')?.items.map(s => s.key), [manual.key, blank.key]);
+  assert.ok(groups.find(g => g.id === 'space:qa')?.items.some(s => s.key === scheduled.key));
+  assert.ok(groups.find(g => g.kind === 'day')?.items.some(s => s.key === dateRun.key));
+  const visible = groupSessions([scheduled, manual, dateRun], { ...options, hideScheduledRunsInActive: false });
+  assert.equal(visible.find(g => g.kind === 'active')?.items.length, 3);
+  assert.ok(visible.find(g => g.id === 'space:qa')?.items.some(s => s.key === scheduled.key));
+});
+
+
+test('imported companion and guardian work stays out of Active without hiding manual titles', () => {
+  const companion = ses(HOME, 1, { agent: 'codex', source: 'vscode', title: 'Codex Companion Task: review' });
+  const guardian = ses(HOME, 1, { agent: 'codex', source: 'subagent', model: 'codex-auto-review', title: 'Guardian review' });
+  const manual = ses(HOME, 1, { agent: 'codex', source: 'web', title: 'Guardian review' });
+  const gs = groupSessions([companion, guardian, manual], { now, byFolder: false, hideScheduledRunsInActive: false, spaces: [], unpicked });
+  assert.deepEqual(gs.find(g => g.kind === 'active')?.items.map(s => s.key), [manual.key]);
+  assert.deepEqual(gs.find(g => g.kind === 'day')?.items.map(s => s.key), [companion.key, guardian.key]);
+});

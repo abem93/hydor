@@ -10,6 +10,8 @@ La boîte de réception peut aussi afficher quelques **Suggestions** par jour su
 
 ![La boîte de réception : ce qui vous attend, depuis toutes les sessions](images/inbox.webp)
 
+Dans la version candidate de Tauri, les notifications utilisent le Centre de notifications de macOS par le backend de l’app. Consulter leur état ne demande pas d’autorisation. Utilisez **Paramètres → App → Notifications → Envoyer un test** pour demander l’accord de macOS et confirmer la réception. Le nouvel avis d’une session remplace l’ancien ; cliquer dessus ouvre cette session, même après un redémarrage. Une session déjà affichée reste silencieuse, et un avis refusé par le système apparaît dans l’app. Les serveurs sans fenêtre utilisent les notifications du client web. Les tests automatiques simulent la réception et les réglages ; les demandes d’autorisation, les modes Concentration et la réception réelle restent à vérifier sur l’appareil avant installation.
+
 ## Ouvrir la boîte de réception
 
 La boîte de réception est la vignette **Boîte de réception** de la barre d’icônes, avec l’icône de bac, juste sous **Expériences** et au-dessus de **Recherche** (elles restent là quand vous déplacez les autres vignettes). Un nombre sur son coin indique combien d’éléments vous attendent. [Ouvrir la boîte de réception](/inbox).
@@ -379,3 +381,5 @@ Les agents peuvent lire ce qui vous attend et envoyer une notification de test. 
 - « Active les suggestions dans ma Boîte de réception et lance une passe maintenant. »
 - « Quelles tâches suggérées ai-je terminées cette semaine, et lesquelles ont encore besoin de moi ? »
 - « Une session est-elle en pause à un point de contrôle des dépenses ? »
+
+- "Vérifiez l’état des notifications de Tauri sans demander d’autorisation et expliquez comment envoyer moi-même un test."

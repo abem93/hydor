@@ -162,6 +162,10 @@ export function flowsEnv(db: DB, ctx: Pick<FlowsContext, "root" | "hydorUrl">, i
 
 // ---- folders ----------------------------------------------------------------------------------------------------------
 
+const physicalFolder = (folder: string): string => {
+  try { return fs.realpathSync(folder); } catch { return path.resolve(folder); }
+};
+
 const hasFiles = (dir: string) => {
   try {
     return fs.readdirSync(dir).length > 0;
@@ -215,7 +219,7 @@ export function addFlows(db: DB, ctx: FlowsContext, web: WebAppRow, given: { app
   flowsTables(db);
   const have = linkOf(db, web.id);
   if (have) throw new HttpError(409, `This web app already has a flows half: ${getApp(db, have.app_id)?.name ?? "an app"}. Unlink it first (DELETE /api/webapps/${web.id}/flows) to link another.`);
-  const dest = path.join(web.folder, "flows");
+  const dest = path.join(physicalFolder(web.folder), "flows");
   let st: fs.Stats | null = null;
   try {
     st = fs.lstatSync(dest);
@@ -232,7 +236,8 @@ export function addFlows(db: DB, ctx: FlowsContext, web: WebAppRow, given: { app
   }
   // The folder is empty or not there, or it is already the agent app's own (it was kept there before).
   const folderHas = !!st && hasFiles(dest);
-  const sameFolder = !!existing?.folder && path.resolve(existing.folder) === dest;
+  const from = existing?.folder ? physicalFolder(existing.folder) : null;
+  const sameFolder = from === dest;
   // A folder that already holds a valid recipe becomes the agent app's definition.
   let held: AppRecipe | null = null;
   if (folderHas && !sameFolder) {
@@ -240,9 +245,8 @@ export function addFlows(db: DB, ctx: FlowsContext, web: WebAppRow, given: { app
     held = folderRecipe(db, dest);
     if (!held) throw new HttpError(409, `The folder flows in the web app’s folder already has files in it, and no ${APP_FILE} to say what the agent app is: move them away first, or add the recipe as ${APP_FILE} there (or link the agent app they belong to by its id).`);
   }
-  const from = existing?.folder ? path.resolve(existing.folder) : null;
   if (from && from !== dest) {
-    if (within(dest, from) || within(web.folder, from)) throw new HttpError(409, "That agent app’s folder holds the web app: it cannot be moved into it.");
+    if (within(dest, from) || within(physicalFolder(web.folder), from)) throw new HttpError(409, "That agent app’s folder holds the web app: it cannot be moved into it.");
     if (!fs.existsSync(path.join(from, APP_FILE))) throw new HttpError(409, "That agent app’s folder has no app.json any more: unlink it from its folder first (DELETE /api/apps/:id/folder).");
   }
 

@@ -3,7 +3,7 @@
 // Inbox count. The rail (Rail.tsx) shows
 // them in two groups down the left edge; a phone's drawer (Sidebar.tsx) in one grid.
 import { useEffect, type ReactNode } from 'react';
-import { useLocation } from 'wouter';
+import { useLocation, useSearch } from 'wouter';
 import { CircleHelp, Folder, Gauge, GitBranch, MonitorCog, Search, Settings } from 'lucide-react';
 import type { SidebarTool } from '@shared/sidebar';
 import type { AgentUsage } from '@shared/types';
@@ -11,7 +11,7 @@ import { activityOf } from '../../lib/activity';
 import { useMachines } from '../../lib/machines';
 import { pct } from '../../lib/format';
 import { machineId } from '../../lib/machine';
-import { useApp, useSessions, useUsage } from '../../lib/store';
+import { useApp, useCurrentUser, useSessions, useUsage } from '../../lib/store';
 import { cx } from '../../components/ui';
 import { severityColor } from '../../components/charts';
 import { features } from '../registry';
@@ -19,6 +19,7 @@ import { filesPlace } from '../files/place';
 import { useOutbox } from '../outbox/store';
 import { useBudgetAsks } from '../budget/state';
 import { systemTabOf } from '../system/SystemHeader';
+import { scheduledPage } from './scheduled';
 
 /** A subscription on a free plan (Codex "free", a Claude free account); any other plan counts as paid. */
 const freePlan = (u: AgentUsage) => /free/i.test(u.account?.plan ?? '');
@@ -90,9 +91,12 @@ export interface Tool {
  */
 export function useTools(nav: (path: string) => void, searching: () => void, compact = false): Tool[] {
   const [loc] = useLocation();
+  const search = useSearch();
+  const user = useCurrentUser();
+  const scheduled = (!user || user.role === 'admin') && scheduledPage(loc, search);
   const updates = useApp((s) => (s.boot?.update?.behind ?? 0) > 0);
   return [
-    ...features().flatMap((f) => (f.nav ?? []).map((n): Tool => ({ id: n.id, label: n.label, icon: n.icon, match: n.match ? n.match(loc) : loc === n.path, go: () => nav(n.path), tour: n.id === 'apps' ? 'nav-apps' : undefined, extra: n.Extra ? <n.Extra compact={compact} /> : undefined }))),
+    ...features().flatMap((f) => (f.nav ?? []).map((n): Tool => ({ id: n.id, label: n.label, icon: n.icon, match: !(scheduled && n.id === 'agents') && (n.match ? n.match(loc) : loc === n.path), go: () => nav(n.path), tour: n.id === 'apps' ? 'nav-apps' : undefined, extra: n.Extra ? <n.Extra compact={compact} /> : undefined }))),
     // The files on this computer, opened where you left them (a folder, a place, a file).
     { id: 'files', label: 'Files', icon: <Folder size={17} />, match: loc === '/files' || loc === '/file' || loc === '/search', go: () => nav(filesPlace()) },
     // The Git repositories your sessions work in.
@@ -105,7 +109,7 @@ export function useTools(nav: (path: string) => void, searching: () => void, com
       id: 'settings',
       label: 'Settings',
       icon: <Settings size={17} />,
-      match: loc === '/settings',
+      match: loc === '/settings' && !scheduled,
       go: () => nav('/settings'),
       tour: 'nav-settings',
       extra: updates ? <span className={cx('absolute h-1.5 w-1.5 rounded-full bg-accent', compact ? 'top-[7px] left-[calc(50%+5px)]' : 'top-2.5 left-[calc(50%+7px)]')} title="A newer version is out (Settings → General)" /> : undefined,

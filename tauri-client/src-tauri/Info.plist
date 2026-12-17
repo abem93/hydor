@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Hydor uses your camera when you choose to record a slide.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Hydor uses your microphone when you choose to record a message, narration, or audio.</string>
+</dict>
+</plist>

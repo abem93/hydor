@@ -9,7 +9,7 @@ import { spawn, type ChildProcess } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { createHost } from "./host.ts";
-import { processInfo, sweepOrphans, writePid, type PidFile } from "./sweep.ts";
+import { appMarkInPs, processInfo, sweepOrphans, writePid, type PidFile } from "./sweep.ts";
 import { writeTestApp } from "./test-apps.ts";
 
 if (!process.env.DATA_DIR?.startsWith("/tmp/")) {
@@ -85,6 +85,15 @@ const pidFileOf = (id: string) => path.join(root, id, "pid");
 const host = createHost({ dataDir: scratch, idleMs: 0, sandbox: false, ports: [4337, 4339], startTimeoutMs: 15_000 });
 
 try {
+  await step("a command argument cannot impersonate the appended environment mark", () => {
+    const command = "node report.js HYDOR_APP_PROCESS=demo";
+    assert.equal(appMarkInPs(command, command + " HOME=/tmp", "demo"), false);
+    assert.equal(appMarkInPs("node server.js", "node server.js HOME=/tmp HYDOR_APP_PROCESS=demo", "demo"), true);
+    assert.equal(appMarkInPs("node server.js", "node server.js HYDOR_APP_PROCESS=demo-other", "demo"), false);
+    assert.equal(appMarkInPs("node old.js", "node new.js HYDOR_APP_PROCESS=demo", "demo"), false);
+    assert.equal(appMarkInPs("node server.js", "node server.js", "demo"), false);
+    assert.equal(appMarkInPs("", " HYDOR_APP_PROCESS=demo", "demo"), false);
+  });
   await step("process facts: a start time and a command line for a live process, nothing for a dead or impossible one", async () => {
     const me = processInfo(process.pid)!;
     assert.ok(me.start && me.cmdline.includes("node"));

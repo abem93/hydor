@@ -91,7 +91,7 @@ export interface Row {
   /** A command that has this option's list or button (kind command). */
   command?: string;
   /** A device setting's key; `terminal` ones are the chat's own. */
-  device?: { key: 'theme' | 'language' | 'motion' | 'textSize' | 'sound' | 'push' | 'signout' | 'dictation' | 'speech-language' | 'read-aloud' | 'enter' | 'suggestions' | 'word-suggestions' | 'technical-details' | 'quick-ask-shortcut'; terminal?: boolean };
+  device?: { key: 'theme' | 'language' | 'motion' | 'textSize' | 'sound' | 'push' | 'signout' | 'dictation' | 'speech-language' | 'read-aloud' | 'enter' | 'suggestions' | 'word-suggestions' | 'technical-details' | 'quick-ask-shortcut' | 'hide-scheduled-runs-in-active'; terminal?: boolean };
   /** What an action's yes and no read as, when it has a state to show (a permission: allowed or not). */
   states?: [string, string];
   /** What the terminal cannot do here, or what to know. */
@@ -139,6 +139,7 @@ row('general', 'Terminal suggestions', 'device', {
   note: 'Here it is the terminal chat’s grey suggestions from your earlier messages; the app keeps its own for its terminals in each browser.',
 });
 row('general', 'Quick ask shortcut', 'device', { device: { key: 'quick-ask-shortcut' }, note: 'The desktop app’s: a system-wide shortcut opens a small window to ask an agent or the helper model from any app. Each computer keeps its own; the app says when another app already has the keys.' });
+row('general', 'Hide scheduled runs in Active', 'device', { device: { key: 'hide-scheduled-runs-in-active' }, note: 'On by default. Scheduled runs stay in their project or date group; each browser remembers this choice. Also in the sidebar filter menu.' });
 row('general', 'Technical details', 'device', { device: { key: 'technical-details' }, note: 'Each browser keeps its own: whether web apps show files, commands and logs beside the plain words.' });
 row('general', 'Resume after usage limits', 'switch', { read: rd('/api/app-settings', 'autoResume'), write: put('/api/app-settings', (v) => ({ autoResume: v })) });
 row('general', 'Title rules', 'text', {
@@ -196,7 +197,7 @@ row('general', 'Keep the computer awake', 'choice', {
 row('general', 'Update automatically', 'switch', {
   read: { endpoint: '/api/bootstrap', pick: (d) => (d.update ? !!(d.update.auto && d.update.canRestart) : undefined) },
   write: put('/api/update/auto', (v) => ({ on: v })),
-  note: 'Only where the app can restart itself.',
+  note: 'Only where the app can restart itself. Tauri uses reviewed fork builds; this switch cannot enable stock updates and does not change the Electron rollback preference.',
 });
 row('general', 'Lean (proof checker)', 'action', {
   states: ['set up', 'not set up'],

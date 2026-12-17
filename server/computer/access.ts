@@ -26,6 +26,7 @@ import { appWords } from '../language/index.ts';
 import { linuxMachine } from './linux.ts';
 import { macMachine } from './mac.ts';
 import type { Machine } from './machine.ts';
+import type { Op } from './plan.ts';
 import { windowsMachine } from './windows.ts';
 
 const KEY = 'computer.settings';
@@ -88,6 +89,8 @@ const allowed = new Set<string>();
 /** Sessions the user stopped: their card says so when they ask again. */
 const stopped = new Set<string>();
 const asking = new Map<string, Promise<string | null>>();
+const approvalControllers = new Map<string, AbortController>();
+let approvalEpoch = 0;
 let active: (ComputerActive & { at: number }) | null = null;
 let idleTimer: NodeJS.Timeout | null = null;
 /** Actions under way, by session: Stop aborts them. */
@@ -100,11 +103,8 @@ export const wordsHere = () => COMPUTER_WORDS[hooks.system() ?? 'mac'];
 
 function announce() {
   const tr = deps ? appWords(deps.db) : (s: string) => s;
-  tellDesktop(
-    active
-      ? { type: 'computer', active: true, title: active.title, using: tr(wordsHere().using), esc: tr(PRESS_ESC), agent: tr(AGENT_TAG), glow: hooks.machine().glow?.() ?? true }
-      : { type: 'computer', active: false },
-  );
+  if (active) tellDesktop({ type: 'computer', active: true, title: active.title, using: tr(wordsHere().using), esc: tr(PRESS_ESC), agent: tr(AGENT_TAG), glow: hooks.machine().glow?.() ?? true });
+  else if (!inputOwner) tellDesktop({ type: 'computer', active: false });
   deps?.broadcast({ t: 'feature', id: 'computer', data: { type: 'active', active: activeView() } satisfies ComputerEvent });
 }
 
@@ -114,13 +114,21 @@ export function markActive(key: string, title: string) {
   const changed = !active || active.key !== key;
   active = { key, title, since: changed ? now : active!.since, at: now };
   if (idleTimer) clearTimeout(idleTimer);
-  idleTimer = setTimeout(() => clearActive(), IDLE_MS);
-  idleTimer.unref?.();
+  armIdle();
   if (changed) announce();
+}
+
+function armIdle() {
+  idleTimer = setTimeout(() => {
+    if (active && running.get(active.key)?.size) armIdle();
+    else clearActive();
+  }, IDLE_MS);
+  idleTimer.unref?.();
 }
 
 export function clearActive(key?: string) {
   if (!active || (key && active.key !== key)) return;
+  queueInputRelease(active.key);
   active = null;
   if (idleTimer) clearTimeout(idleTimer);
   idleTimer = null;
@@ -129,12 +137,13 @@ export function clearActive(key?: string) {
 
 /** Another session acting right now, if one is. */
 function busyElsewhere(key: string) {
-  return active && active.key !== key && Date.now() - active.at < IDLE_MS ? active : null;
+  return active && active.key !== key && (running.get(active.key)?.size || Date.now() - active.at < IDLE_MS) ? active : null;
 }
 
 /** A signal for one action of a session: aborted by Stop, or when the agent gives up on the call. */
 export function actionSignal(key: string, outer?: AbortSignal): { signal: AbortSignal; done: () => void } {
   const c = new AbortController();
+  if (!allowed.has(key) || stopped.has(key)) c.abort();
   let set = running.get(key);
   if (!set) running.set(key, (set = new Set()));
   set.add(c);
@@ -143,19 +152,23 @@ export function actionSignal(key: string, outer?: AbortSignal): { signal: AbortS
     signal,
     done: () => {
       set.delete(c);
-      if (!set.size) running.delete(key);
+      if (!set.size && running.get(key) === set) running.delete(key);
     },
   };
 }
 
 /** Stop: what agents do on the computer ends, and no session may go on until the user allows it again. Returns how many were stopped. */
 export function stopAll(): number {
-  const keys = new Set([...allowed, ...running.keys(), ...(active ? [active.key] : [])]);
+  approvalEpoch++;
+  const keys = new Set([...allowed, ...asking.keys(), ...approvalControllers.keys(), ...running.keys(), ...(inputOwner ? [inputOwner.key] : []), ...(active ? [active.key] : [])]);
   for (const k of keys) stopped.add(k);
   allowed.clear();
+  for (const controller of approvalControllers.values()) controller.abort();
+  approvalControllers.clear();
   for (const set of running.values()) for (const c of set) c.abort();
   running.clear();
   clearActive();
+  queueInputRelease();
   return keys.size;
 }
 
@@ -164,7 +177,12 @@ export const wasStopped = (key: string) => stopped.has(key);
 
 /** A session that ended or went away. */
 export function forgetSession(key: string) {
+  approvalControllers.get(key)?.abort();
+  approvalControllers.delete(key);
   allowed.delete(key);
+  for (const controller of running.get(key) ?? []) controller.abort();
+  running.delete(key);
+  queueInputRelease(key);
   stopped.delete(key);
   clearActive(key);
 }
@@ -173,15 +191,23 @@ export const allowedCount = () => allowed.size;
 
 /** For tests: forget every session. */
 export function resetAccess() {
+  approvalEpoch++;
+  for (const controller of approvalControllers.values()) controller.abort();
+  approvalControllers.clear();
   allowed.clear();
   stopped.clear();
   asking.clear();
   running.clear();
+  inputOwner = null;
+  releasing = null;
+  inputRelease = Promise.resolve();
   active = null;
   perms = null;
 }
 
 // ---- may this session use it now? -------------------------------------------------------------------------------
+
+const STOPPED_REQUEST = 'Computer use was stopped during this request. Do not proceed; ask again only if the user requests it.';
 
 export const OFF = 'Computer use is off. The user turns it on in Settings → Capabilities → Computer use (in the Hydor desktop app).';
 
@@ -197,6 +223,7 @@ export async function mayUse(ctx: RunCtx, need: { see: boolean; act: boolean }):
   const system = hooks.system();
   if (!system) return 'Computer use works only in the Hydor desktop app (Mac, Windows or Linux).';
   if (!computerSettings(ctx.deps.db).enabled) return OFF;
+  const epoch = approvalEpoch;
   if (system === 'mac') {
     const p = await permissions();
     if (!p) return 'The Mac app did not say what macOS allows Hydor to do. Ask the user to check Settings → Capabilities → Computer use.';
@@ -205,13 +232,16 @@ export async function mayUse(ctx: RunCtx, need: { see: boolean; act: boolean }):
       return `macOS does not allow Hydor ${missing.join(' or ')} yet. Ask the user to allow it: Settings → Capabilities → Computer use has the buttons (then macOS's System Settings → Privacy & Security). If Hydor already shows as on there, that switch is from an earlier version of the app: the button clears it, and they turn Hydor on again. Then try again.`;
   }
   const problem = await hooks.problem();
+  if (epoch !== approvalEpoch) return STOPPED_REQUEST;
+  if (!computerSettings(ctx.deps.db).enabled) return OFF;
+  if (ctx.signal?.aborted) return 'The computer-use request was canceled.';
   if (problem) return `Computer use cannot work on ${thisHere()} now: ${problem} Tell the user.`;
   const other = busyElsewhere(ctx.key);
   if (other) return `Another session (“${other.title}”) is using ${thisHere()} right now. Do other work, or try again in a minute.`;
   if (allowed.has(ctx.key)) return null;
   let pending = asking.get(ctx.key);
   if (!pending) {
-    pending = askUser(ctx).finally(() => asking.delete(ctx.key));
+    pending = askUser(ctx).finally(() => { if (asking.get(ctx.key) === pending) asking.delete(ctx.key); });
     asking.set(ctx.key, pending);
   }
   return pending;
@@ -235,7 +265,27 @@ async function askUser(ctx: RunCtx): Promise<string | null> {
     createdAt: Date.now(),
   };
   const limit = AbortSignal.timeout(WAIT_MS);
-  const answer = await adapter.ask(card, { signal: ctx.signal ? AbortSignal.any([ctx.signal, limit]) : limit });
+  const controller = new AbortController();
+  const epoch = approvalEpoch;
+  approvalControllers.set(ctx.key, controller);
+  const signal = AbortSignal.any([limit, controller.signal, ...(ctx.signal ? [ctx.signal] : [])]);
+  let withdraw!: () => void;
+  let answer: Awaited<ReturnType<typeof adapter.ask>> | undefined;
+  try {
+    answer = await new Promise<Awaited<ReturnType<typeof adapter.ask>>>((resolve, reject) => {
+      withdraw = () => resolve(null);
+      signal.addEventListener('abort', withdraw, { once: true });
+      if (signal.aborted) return withdraw();
+      // A late answer is handled but cannot revive the withdrawn request.
+      Promise.resolve().then(() => signal.aborted ? null : adapter.ask(card, { signal })).then(resolve, reject);
+    });
+  } finally {
+    signal.removeEventListener('abort', withdraw);
+    if (approvalControllers.get(ctx.key) === controller) approvalControllers.delete(ctx.key);
+  }
+  if (epoch !== approvalEpoch || (controller.signal.aborted && stopped.has(ctx.key)))
+    return STOPPED_REQUEST;
+  if (signal.aborted) answer = null;
   if (!answer) return limit.aborted ? `The user did not answer the card in time; it was withdrawn. Ask them in your reply whether you may use ${thisHere()}.` : 'The card was withdrawn before the user answered.';
   if (answer.decision !== 'accept') return `The user said no${answer.message?.trim() ? `: “${answer.message.trim()}”` : '.'} Do not use the computer tools again in this session unless they ask you to.`;
   allowed.add(ctx.key);
@@ -264,3 +314,49 @@ export function exclusive<T>(fn: () => Promise<T>): Promise<T> {
   chain = r.catch(() => {});
   return r;
 }
+
+
+/** Input may stay held between calls, but never pass to another session or approval. */
+export interface InputLease { key: string; epoch: number; held: boolean; needsRelease: boolean; release: () => Promise<unknown> }
+let inputOwner: InputLease | null = null;
+let inputRelease: Promise<void> = Promise.resolve();
+let releasing: InputLease | null = null;
+
+/** Called only inside exclusive(), immediately before entering the input driver. */
+export async function beginInput(key: string, release: () => Promise<unknown>): Promise<InputLease> {
+  const before = inputOwner;
+  if (before && (before.key !== key || before.epoch !== approvalEpoch || before.needsRelease)) await releaseInput(before);
+  const lease = { key, epoch: approvalEpoch, held: inputOwner?.held ?? false, needsRelease: false, release };
+  inputOwner = lease;
+  return lease;
+}
+
+/** A successful driver batch cannot leave ordinary clicks/keys owned indefinitely. */
+export function finishInput(lease: InputLease, ops: Op[]) {
+  if (inputOwner !== lease) return;
+  for (const op of ops) {
+    if (op.op === 'down') lease.held = true;
+    if (op.op === 'up' || op.op === 'release') lease.held = false;
+  }
+  if (!lease.held) inputOwner = null;
+}
+
+/** Called under exclusive(); stale cleanup must never release a newer owner's input. */
+export async function releaseInput(lease: InputLease) {
+  if (inputOwner !== lease) return;
+  lease.needsRelease = true;
+  await lease.release();
+  if (inputOwner === lease) { inputOwner = null; inputRelease = Promise.resolve(); if (!active) announce(); }
+}
+
+function queueInputRelease(key?: string) {
+  const owner = inputOwner;
+  if (!owner || (key && owner.key !== key) || releasing === owner) return;
+  releasing = owner;
+  inputRelease = exclusive(() => releaseInput(owner)).finally(() => { if (releasing === owner) releasing = null; });
+  // Fire-and-forget paths still retain the rejection for the stop acknowledgment.
+  void inputRelease.catch(() => {});
+}
+
+/** Stop replies only after held input is released; failures cannot acknowledge success. */
+export const waitForInputRelease = () => inputRelease;

@@ -31,7 +31,7 @@ globalThis.fetch = (async () => {
   throw new Error('no network in the matcher');
 }) as typeof fetch;
 
-const home = fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-local-match-test-'));
+const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-local-match-test-')));
 const db: DB = openDb(path.join(home, 'test.db'));
 kvSet(db, 'memory.meaning', '1');
 const by = { source: 'user' } as const;

@@ -1,0 +1,28 @@
+{
+  "database": {
+    "advisory-count": 1654,
+    "last-commit": "34c4348eb368207fb6b5322181ae126a39881ce6",
+    "last-updated": "2026-12-16T16:19:53-07:00"
+  },
+  "lockfile": {
+    "dependency-count": 424,
+    "sha256": "0c23452a0f53777d88a15c1c4bc7efac6e4631430ffe3338c90738caa9c257c5"
+  },
+  "settings": {
+    "target_arch": [],
+    "target_os": [],
+    "severity": null,
+    "ignore": [],
+    "informational_warnings": [
+      "unmaintained",
+      "unsound",
+      "notice"
+    ]
+  },
+  "vulnerabilities": {
+    "found": false,
+    "count": 0,
+    "list": []
+  },
+  "warnings": {}
+}

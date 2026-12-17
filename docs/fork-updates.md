@@ -1,0 +1,49 @@
+# Updating the workstation fork
+
+The installed application is a build output. An upstream desktop update can replace patched assets, so installed-file patches are not a durable customization mechanism. Keep changes in the fork source, commit reviewed work before a release, and build the Node backend, React UI and Tauri host together. Never install an original Electron artifact over the Tauri fork.
+
+## Current source and channels
+
+`origin` is `abem93/hydor`; `upstream` is `algoprog/hydor`. The recorded reviewed baseline is in `tauri-client/upstream-policy.json`. The current source baseline is Hydor 0.156.0 at `b069fdf14a75d6989e84cceca81bc53006180ed4`; the fork release identity is separate. Normal Tauri startup disables the stock desktop updater. Automatic Tauri updates are not implemented yet: the current channel is manual review, not an automatic feed.
+
+On 17 December 2026, public upstream `main` resolved to `9fa3433522cc0033e7bc72408d9bbf10a583bbd7` (0.159.0). The fetched comparison contains 32 commits and 675 changed files. `docs/audits/upstream-0.159.0-assessment.json` records all commits with pending decisions. Fetching and reporting did not apply candidate code or run its scripts. This snapshot is not a claim about later upstream releases.
+
+## Review an upstream candidate
+
+1. Fetch public upstream source, resolve its immutable commit and generate the read-only report: `node tauri-client/scripts/assess-upstream.mjs --candidate <fetched-commit>`. The tool does not fetch, apply, build, install or publish. Its path categories are review hints, not proof that a fix applies.
+2. For each commit, inspect the actual diff and dependencies. Record **adopt**, **adapt**, **already covered**, **not applicable**, or **defer**, with a reason and test evidence. Prioritize shared security, agent lifecycle, authentication, data and connection fixes. Reproduce relevant defects safely before fixing them. A mixed commit must be reviewed by changed behavior, not accepted because its title sounds useful.
+3. Stage a source update on an isolated integration branch under `abraham/`, preserving upstream history. Prefer an audited source integration over a long series of unrelated cherry-picks; use an atomic backport for an urgent independent fix. Retain upstream attribution and record dependencies. Never modify the installed app or real data during this step. Only a human may merge a PR.
+4. Validate the exact candidate with typecheck, applicable shared tests, locked native tests, dependency/license review and a self-contained build. Run the native acceptance matrix below with private data. Compare candidate behavior with the pinned base; do not waive failing tests simply because Tauri uses another shell. Advance the recorded upstream baseline only when the source integration and remaining differences are accounted for.
+5. Commit and review the fork release, then build immutable fork artifacts with source provenance, checksums and notices. Verify reviews are idle, make consistent data/config/login-item backups, check vault recovery and prepare rollback before the real handoff. Publish only through a fork release process. Installation and physical OS acceptance remain separate from a successful CI build.
+
+## Applicability examples from this candidate
+
+| Upstream change | Required decision |
+|---|---|
+| Session command/subagent/queued-turn completion (`3f0a9b0e6`) | Inspect shared lifecycle code and reproduce against the fork; Tauri still uses this Node backend. |
+| Current Codex plan/account/model fixes (`2b89f34e1`, `44fafe55e`) | Inspect provider and account behavior; assess dependencies and tests before adopting. |
+| Dock close behavior (`c719043cd`) | Inspect Electron-specific changes separately; test the existing Tauri hide/reopen/owned-backend behavior instead of copying Electron window code. |
+| Schedules, terminal tabs and sidebar redesign (`227627c39`, `4c4278e3d`, `cba5538d2`) | Compare against our requested UI and reuse compatible upstream features while preserving our tests; these commits touch shared UI and may conflict. |
+| Optional paid API fallback (`2fef57075`) | Treat as a product/billing decision; do not enable paid fallback as a migration side effect. |
+
+These are review priorities, not completed commit dispositions or approval to run billable work.
+
+## Required fork acceptance
+
+The update must preserve Scheduled tasks shortcut/editor/history, default-on persistent scheduled-run filtering only in Active, manual sessions, BulkLoads QA history, parent grouping, internal-helper hiding and pinned-above-Active ordering. It must preserve per-session terminal worktree precedence/input/resize/reconnect and browser-tab isolation. The host must retain private automatic sign-in, exclusive backend/data ownership, vault completeness and existing connections, native capability isolation, crash recovery and rollback. Validate agent streaming/approvals/deny/stop/continue and WebKit layouts. Real OS and iPad/external-display checks remain release gates.
+
+`.github/workflows/desktop.yml` is restricted to the original upstream repository so fork tags cannot accidentally publish stock Electron builds. `.github/workflows/tauri-candidate.yml` is manual and read-only to repository contents: it builds an ad-hoc signed review artifact with isolated profiles, not a published release or automatic update. The packaging policy check rejects an unreviewed source-version change, mismatched server/Tauri/Cargo/supervisor versions, loss of the separate fork app identity, an automatic updater endpoint in a manual-review build, or removal of the stock-release guards. Advancing the source release requires updating all matching version pins and validating the resulting native app. CI workflow execution has not been claimed from local source tests.
+
+## Future automatic fork updates
+
+Use a dedicated fork-only endpoint and signing identity, separate from upstream Electron feeds. A real updater must verify authenticated signed release metadata and artifact identity, require the Tauri product/platform/architecture, and reject upstream Electron assets. Keep production signing secrets outside Git. Promote only a validated fork build; scheduling or fetching upstream must never auto-merge, publish or replace a running backend. Data migrations need an explicit compatibility and restore plan: rolling back only the application is insufficient when a new version changed the database.
+
+For the current preview, keep the previous verified Tauri build and signed Electron app. Do not start both hosts on the same data. No automatic update feed, live migration or handoff is enabled by these scripts.
+
+The Tauri GUI and headless backend now report `channel: fork-review`, skip stock feed checks and timers, refuse update/install/later through the stock routes, and keep automatic updates off without rewriting the saved Electron rollback preference. General displays fork build review status rather than a stock update offer. The guide's update image uses generated local metadata; native-workspace verifies the actual packaged backend/UI separately.
+
+The generated comparison remains a metadata snapshot. Later scoped decisions and evidence are recorded separately in `docs/audits/upstream-decisions.json`, so regenerating the report does not erase them. The Codex turn-event slice of `3f0a9b0e6` reproduced three races in the pinned fork and was selected as an independent backport; this does not accept the whole commit or advance the upstream baseline.
+
+At the real handoff, re-check the installed Electron/server release and the data format against the packaged fork. The old app may have updated while development continued. An older fork must not open newer data merely because the folder and port match. Rebuild against the newly reviewed source or prove data compatibility first; keep a consistent versioned backup and both application identities. A future fork update must also advance the private release-matched startup marker only after that acceptance and an idle handoff.
+
+The CI artifact upload also requires the native notice inventory to have no missing license texts. The local inventory now includes full texts for all244native packages, preserving exact crate provenance, later maintainer notice provenance where necessary, and the unmodified locked selectors source archive. This text-presence check does not replace review of the actual license obligations. Local private inspection builds remain available; no remote workflow or artifact publication has occurred.

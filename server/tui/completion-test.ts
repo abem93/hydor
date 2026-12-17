@@ -204,6 +204,7 @@ t hydor show ''
 t hydor nothing ''
 t hydor --cwd ${dir}/su
 t hydor --agent =
+t hydor --agent codex --effort ''
 `;
   fs.writeFileSync(path.join(dir, 'bash.sh'), completionScript('bash'));
   const out = execFileSync('bash', ['--norc', '-c', script], { encoding: 'utf8', env: { ...process.env, PATH: `${path.join(dir, 'bin')}:${process.env.PATH}` } }).split('\n');
@@ -216,6 +217,8 @@ t hydor --agent =
   assert.equal(asked[0], '__complete|--|se|', 'the words after hydor, the last being under the cursor');
   assert.equal(asked[1], '__complete|--||', 'an empty word under the cursor is passed as an empty word');
   assert.equal(asked[5], '__complete|--|--agent||', 'a typed = is left out, the word is empty');
+  assert.equal(asked[2], '__complete|--|show||', 'a subcommand and its empty current word remain separate');
+  assert.equal(asked[6], '__complete|--|--agent|codex|--effort||', 'separate arguments survive on the macOS system Bash');
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

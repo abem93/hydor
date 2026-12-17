@@ -65,6 +65,8 @@ export class Timeline extends EventEmitter {
   private reading: Promise<void> | null = null;
   private again = false;
   private finished = false;
+  /** Retain a completed live turn while its transcript is still catching up. */
+  private turnClosed = false;
   private disposed = false;
   /** When a missing transcript was last looked for elsewhere. */
   private lookedAt = 0;
@@ -137,6 +139,7 @@ export class Timeline extends EventEmitter {
   finish() {
     if (this.finished) return;
     this.finished = true;
+    this.turnClosed = true;
     this.parser.finish();
     this.flush();
   }
@@ -144,9 +147,11 @@ export class Timeline extends EventEmitter {
   /** New activity; the transcript may be about to change. */
   reopen() {
     this.finished = false;
+    this.turnClosed = false;
   }
 
   endTurn() {
+    this.turnClosed = true;
     if (this.parser instanceof ClaudeParser) {
       this.parser.endTurn();
       this.flush();
@@ -250,6 +255,7 @@ export class Timeline extends EventEmitter {
     } finally {
       await fh.close();
     }
+    if (this.turnClosed && this.parser instanceof ClaudeParser) this.parser.endTurn();
     this.flush();
   }
 

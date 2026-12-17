@@ -252,6 +252,8 @@ Dites ce que vous voulez avec vos mots, et l’agent s’occupe du reste :
 - **Type de travail** : « étiquette l’exploration web comme data-collection ». Les agents peuvent aussi lister les étiquettes utilisées et les étiquettes générales pas encore utilisées, et modifier ensuite les étiquettes de n’importe quelle tâche.
 - **Travail déjà en cours** : « montre dans Tâches l’entraînement que tu as lancé tout à l’heure ». L’agent l’ajoute sans le redémarrer (`job adopt`) ; ce n’est pas disponible sous Windows. Lorsqu’il se termine, il indique **Terminée**, car personne ne peut savoir comment il s’est déroulé.
 
+Sur macOS et Linux, une tâche Claude Code en arrière-plan ajoutée aux jobs apparaît une seule fois, sans tâche en double. Sa sortie indique toujours la progression et le job reste disponible une fois la tâche terminée.
+
 ### Le travail qu’un agent laisse tourner de lui-même
 
 Le travail qu’un agent laisse tourner de lui-même n’exige rien de vous ni de l’agent, car Hydor le repère. Les agents en sont informés : ils savent qu’un tel travail s’affiche ici tout seul.
@@ -319,3 +321,4 @@ Certaines tâches sont envoyées hors de la vue d’Hydor, par exemple par un sc
 - « Pourquoi la dernière construction a-t-elle échoué ? Regarde la sortie de sa tâche. »
 - « Laquelle de mes sessions a laissé quelque chose en cours d’exécution ? »
 - « Pourquoi cette session indique-t-elle encore Working après la réponse de l’agent ? »
+- "Affichez cette tâche Claude Code en cours une seule fois comme job et suivez sa sortie."

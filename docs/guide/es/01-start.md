@@ -151,9 +151,9 @@ Consulta [Encontrar las sesiones de un agente](/guide/agents#find-an-agents-sess
 
 Bajo **Nueva sesión** está cada sesión, en grupos:
 
-- **Activas**: todas las sesiones con actividad en los últimos cinco minutos, aquí o en VS Code o en una terminal, incluidas las que han terminado. Consulta [Qué se queda en Activas](#what-stays-in-active).
 - **Fijadas**: las sesiones que fijaste, en el orden en que las arrastras.
   - Arrastra una sesión desde los grupos de abajo hasta aquí para fijarla. Las filas de **Fijadas** también se pueden arrastrar a una carpeta de su proyecto o al encabezado de otro proyecto, y siguen fijadas.
+- **Activas**: todas las sesiones con actividad en los últimos cinco minutos, aquí o en VS Code o en una terminal, incluidas las que han terminado. Consulta [Qué se queda en Activas](#what-stays-in-active).
   - Haz clic en el encabezado para plegarlo; mientras está plegado, al arrastrar una sesión aparece una casilla **Suelta aquí para fijar** bajo el encabezado para soltarla en ella.
 - **Carpetas**: las carpetas que tú mismo creaste para sesiones que no están en ningún proyecto, si creaste alguna (consulta [Ordenar las sesiones en carpetas](#sort-sessions-into-folders)). Está encima de **Proyectos**.
 - **Proyectos**: un grupo por cada uno de tus proyectos que tiene sesiones, y por cada carpeta tuya en la que trabajan dos o más sesiones, bajo su nombre.

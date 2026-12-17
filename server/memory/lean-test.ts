@@ -379,6 +379,30 @@ test('tidy-up: types, then archives old events, dissolves, gives areas; every ch
   assert.equal(r2.error, undefined);
 });
 
+test('remember: an until date is reported and recalled on its local calendar day in several time zones', async () => {
+  const original = process.env.TZ;
+  try {
+    for (const zone of ['UTC', 'America/Chicago', 'Asia/Tokyo']) {
+      process.env.TZ = zone;
+      store.clearAll(db);
+      const date = new Date(Date.now() + 30 * DAY);
+      const until = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      const ctx = toolCtx('claude:local-calendar', repo);
+      const result = await remember(ctx, { text: 'The temporary office closes after the planned deadline.', scope: 'session', until });
+      assert.match(result, new RegExp(`until ${until}`), zone);
+      const entry = store.entries(db, { scope: 'session', scopeKey: ctx.key })[0];
+      const end = new Date(entry.expiresAt!);
+      assert.equal(end.getDate(), date.getDate(), zone);
+      assert.equal(end.getHours(), 23, zone);
+      assert.equal(end.getMinutes(), 59, zone);
+      const recall = memoryTools(ctx).find(t => t.name === 'recall')!;
+      assert.match(String(await recall.run({ scope: 'session' }, ctx)), new RegExp(`true until ${until}`), zone);
+    }
+  } finally {
+    if (original === undefined) delete process.env.TZ; else process.env.TZ = original;
+  }
+});
+
 // ---- run -------------------------------------------------------------------------------------------------
 
 for (const [name, fn] of tests) {

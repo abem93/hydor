@@ -12,6 +12,7 @@ import { HttpError } from './auth.ts';
 import { APP_ROOT, config } from './config.ts';
 import { kvGet, kvSet, type DB } from './db.ts';
 import { desktop } from './desktop.ts';
+import { desktopStartupIdentity } from './desktop-startup.ts';
 import { ENV_FILE, trialCopy, UNIT, UNIT_DIR, UNIT_PATH, unitText } from './service.ts';
 
 const user = os.userInfo().username;
@@ -35,13 +36,14 @@ const inDocker = () => fs.existsSync('/.dockerenv') || (process.env.HYDOR_RESTAR
 const lingers = () => /Linger=yes/.test(run('loginctl', ['show-user', user, '-p', 'Linger']).out);
 
 /** The Mac app's launch agent: opens the app, without its window, when you log in. */
-const PLIST = path.join(os.homedir(), 'Library/LaunchAgents/com.hydor.app.plist');
+const identity = desktopStartupIdentity(process.env.HYDOR_DESKTOP_FLAVOR);
+const PLIST = path.join(os.homedir(), 'Library/LaunchAgents', `${identity.label}.plist`);
 const xml = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const plistText = (app: string) => `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>com.hydor.app</string>
+  <key>Label</key><string>${identity.label}</string>
   <key>ProgramArguments</key>
   <array><string>/usr/bin/open</string><string>-g</string><string>-a</string><string>${xml(app)}</string><string>--args</string><string>--hidden</string></array>
   <key>RunAtLoad</key><true/>
@@ -52,10 +54,10 @@ const plistText = (app: string) => `<?xml version="1.0" encoding="UTF-8"?>
 const RUN_KEY = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run';
 const runValue = (app: string) => `"${app}" --hidden`;
 /** Linux: an autostart entry, which the desktop opens when you log in. */
-const AUTOSTART = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'autostart', 'hydor.desktop');
+const AUTOSTART = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'autostart', identity.entry);
 const desktopEntry = (app: string) => `[Desktop Entry]
 Type=Application
-Name=Hydor
+Name=${identity.name}
 Comment=Opens Hydor in the background when you log in
 Exec="${app.replace(/(["`$\\])/g, '\\$1')}" --hidden
 Icon=hydor
@@ -71,7 +73,7 @@ function loginItem(): string | null {
   } catch {
     return null;
   }
-  const r = run('reg', ['query', RUN_KEY, '/v', 'Hydor']);
+  const r = run('reg', ['query', RUN_KEY, '/v', identity.name]);
   return r.ok ? r.out : null;
 }
 
@@ -81,7 +83,7 @@ const loginItemHere = (item: string) => item.includes(desktop!.platform === 'mac
 function setLoginItem(on: boolean) {
   const app = desktop!.app;
   if (desktop!.platform === 'windows') {
-    const r = on ? run('reg', ['add', RUN_KEY, '/v', 'Hydor', '/t', 'REG_SZ', '/d', runValue(app), '/f']) : run('reg', ['delete', RUN_KEY, '/v', 'Hydor', '/f']);
+    const r = on ? run('reg', ['add', RUN_KEY, '/v', identity.name, '/t', 'REG_SZ', '/d', runValue(app), '/f']) : run('reg', ['delete', RUN_KEY, '/v', identity.name, '/f']);
     if (on && !r.ok) throw new HttpError(500, `Could not add Hydor to the programs Windows opens when you sign in: ${r.out.split('\n').pop()}`);
     return;
   }

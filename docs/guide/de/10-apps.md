@@ -14,6 +14,8 @@ Die Dienste, mit denen sich Agenten verbinden, stehen neben den Apps: siehe [Ver
 
 ![Apps: deine eigenen und die fertigen, die bereits installiert sind](images/apps.webp)
 
+Auch die vollständige Tauri-App für macOS führt deine Web-Apps und Entwicklungsvorschauen auf diesem Mac aus.
+
 ## Was eine App ist
 
 Eine App ist ein kleines Werkzeug für eine bestimmte Aufgabe, das dir hilft, Informationen zu sehen und zu finden: Du beantwortest ein paar Fragen, die Schritte der App recherchieren und rechnen, und die Antwort erscheint in einer eigens dafür gemachten Ansicht (Karten, Diagramme, Tabellen, Kärtchen). Apps sind absichtlich klein: Jede beantwortet eine Art von Frage gut, statt ein großes Programm zu sein.
@@ -1618,6 +1620,8 @@ Manches ändert sich beim Installieren, und die Karte sagt, was:
 
 Die Datei einer fertigen App legt fest, um welche App es sich handelt: Wenn du diese App deinstalliert hast, bringt das Installieren der Datei sie zurück (**Wieder installiert**); wenn du sie hast, wird die Datei als Kopie deiner eigenen App installiert, die du beliebig ändern kannst.
 
+Beim Herunterladen des Codes einer Web-App unter macOS und Linux bleiben Dateinamen mit Leerzeichen oder Zeilenumbrüchen erhalten. Beim Verknüpfen ihrer Flows wird verhindert, dass der Ordner einer Agent-App in sich selbst verschoben wird, auch wenn verschiedene Pfade denselben Ordner bezeichnen.
+
 ## Einen Agenten fragen
 
 Agenten in Hydor können über die API Apps für dich erstellen und ausführen, mit deinem OK auf einer Karte. Zum Beispiel:
@@ -1678,3 +1682,6 @@ Agenten in Hydor können über die API Apps für dich erstellen und ausführen, 
 - „Welche Keys braucht meine Fahrradladen-App noch, bevor sie starten kann? Frag mich danach.“
 - „Füge die App in meinem Ordner Notizen zu Hydor hinzu, prüfe ihre hydor.json und behebe, was fehlschlägt.“
 - „Welchen E-Mail-Dienst soll meine Fahrradladen-App verwenden? Lass mich auswählen.“ (der Agent legt die Auswahl auf eine Karte und fragt dann nach den Keys)
+
+- "Öffne meine Web-App und ihre Entwicklungsvorschau auf diesem Mac."
+- "Lade den Code dieser Web-App herunter und prüfe, dass die Namen der Quelldateien erhalten bleiben."

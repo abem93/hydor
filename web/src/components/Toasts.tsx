@@ -34,7 +34,7 @@ function NoticeCard({ t, n }: { t: Toast; n: ToastNotice }) {
         className="flex w-full items-start gap-3 rounded-xl py-2.5 pr-9 pl-3.5 text-left transition-colors hover:bg-bg-2"
       >
         <span className="relative mt-[3px] shrink-0">
-          {n.watch ? <BellRing size={15} className="text-fg-2" /> : <AgentIcon agent={n.agent} size={15} />}
+          {n.watch || n.system ? <BellRing size={15} className="text-fg-2" /> : <AgentIcon agent={n.agent} size={15} />}
           <span className={cx('absolute -right-0.5 -bottom-0.5 h-2 w-2 rounded-full ring-2 ring-elevated', tone.dot)} aria-hidden />
         </span>
         <span className="min-w-0 flex-1">

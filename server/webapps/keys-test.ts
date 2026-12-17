@@ -7,6 +7,7 @@
 //   HOME=<scratch folder> DATA_DIR=<scratch folder> HYDOR_APPS_DIR=<scratch folder> node dist/dev/keys-test.js
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { EventEmitter } from "node:events";
 import fs from "node:fs";
 import path from "node:path";
@@ -23,6 +24,7 @@ import { forgetAllowed } from "../guide/api.ts";
 import { createWebapps } from "./index.ts";
 import { asOffered, readCatalog, serviceView } from "./services.ts";
 import { writeTestApp } from "./test-apps.ts";
+import { processInfo } from "./sweep.ts";
 
 for (const v of ["DATA_DIR", "HOME"]) if (!process.env[v]?.startsWith("/tmp/")) (console.error("Run with HOME and DATA_DIR in scratch folders, so nothing touches real data."), process.exit(2));
 const scratch = fs.mkdtempSync(path.join(process.env.DATA_DIR!, "keys-"));
@@ -173,11 +175,21 @@ await step("Preview is started with the app's keys by name and a made one of its
   assert.equal(mine(shop, "LINK_KEY"), null, "the launched version's is made when it is launched");
   await sleep(200);
   assert.match((await seen(shop.id)).log, /paying with «hidden»/);
-  for (const pid of fs.readdirSync("/proc").filter((x) => /^\d+$/.test(x))) {
-    let line = "";
-    try {
-      line = fs.readFileSync(`/proc/${pid}/cmdline`, "utf8");
-    } catch {}
+  let pids: number[];
+  if (fs.existsSync("/proc/self/stat")) pids = fs.readdirSync("/proc").filter((x) => /^\d+$/.test(x)).map(Number);
+  else {
+    // Only process IDs are listed globally; command lines are read for this fixture app's tree alone.
+    const pairs = execFileSync("ps", ["-axo", "pid=,ppid="], { encoding: "utf8", timeout: 3000, maxBuffer: 1 << 20 }).trim().split("\n").map((line) => line.trim().split(/\s+/).map(Number));
+    const mine = new Set([s.pid]);
+    for (let size = -1; size !== mine.size;) {
+      size = mine.size;
+      for (const [pid, parent] of pairs) if (mine.has(parent) && Number.isSafeInteger(pid) && pid > 1) mine.add(pid);
+    }
+    pids = [...mine];
+  }
+  assert.ok(processInfo(s.pid), "the fixture app is still available for command-line inspection");
+  for (const pid of pids) {
+    const line = processInfo(pid)?.cmdline ?? "";
     for (const v of Object.values(VALUES)) assert.ok(!line.includes(v), `a value is on the command line of ${pid}`);
   }
 });

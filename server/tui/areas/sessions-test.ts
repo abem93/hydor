@@ -445,7 +445,7 @@ test('export: the Markdown written to its title’s file, to -o, printed with -o
     assert.match(t.out.trimEnd(), /^Saved “Fix the login bug” as .*Fix the login bug\.md\.$/);
     await refused(run(f.conn, ['sessions', 'export', 'aaaa']), /exists already: name the file with -o <file>/);
     const j = await run(f.conn, ['sessions', 'export', 'aaaa', '-o', 'notes/login.md', '--json']);
-    assert.deepEqual(j.json, [{ key: a.key, file: nodePath.join(dir, 'notes/login.md'), bytes: 39 }]);
+    assert.deepEqual(j.json, [{ key: a.key, file: nodePath.join(fs.realpathSync(dir), 'notes/login.md'), bytes: 39 }]);
     const printed = await run(f.conn, ['sessions', 'export', 'aaaa', '-o', '-']);
     assert.equal(printed.out.trimEnd(), '# Fix the login bug\n\n## You\n\nIt fails.');
   } finally {

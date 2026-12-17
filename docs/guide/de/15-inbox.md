@@ -10,6 +10,8 @@ Der Posteingang kann außerdem ein paar optionale **Vorschläge** pro Tag dazu z
 
 ![Der Posteingang: was auf dich wartet, aus jeder Sitzung](images/inbox.webp)
 
+In der Tauri-Kandidatin laufen Mitteilungen über die Mitteilungszentrale von macOS und das eigene Backend der App. Die Statusabfrage fordert keine Erlaubnis an. Unter **Einstellungen → App → Benachrichtigungen → Testbenachrichtigung senden** kannst du macOS um Erlaubnis bitten und die Zustellung prüfen. Eine neue Mitteilung einer Sitzung ersetzt die ältere; ein Klick öffnet die Sitzung auch nach einem Neustart. Eine bereits angezeigte Sitzung bleibt still, und eine vom System abgelehnte Mitteilung erscheint stattdessen in der App. Server ohne Fenster nutzen die Mitteilungen des Webclients. Automatisierte Tests simulieren Zustellung und Einstellungen; Berechtigungsdialoge, Fokusverhalten und echte Zustellung müssen vor der Installation noch am Gerät geprüft werden.
+
 ## Den Posteingang öffnen
 
 Der Posteingang ist die Kachel **Posteingang** in der Leiste, mit dem Ablagefach-Symbol, direkt unter **Experimente** und über **Suchen** (sie bleiben dort, wenn du die anderen Kacheln verschiebst). Eine Zahl an der Ecke zeigt, wie viele Dinge auf dich warten. [Posteingang öffnen](/inbox).
@@ -379,3 +381,5 @@ Agents können lesen, was auf dich wartet, und eine Testbenachrichtigung senden.
 - „Schalte die Vorschläge in meinem Posteingang ein und lass jetzt einen Durchlauf laufen.“
 - „Welche vorgeschlagenen Aufgaben habe ich diese Woche abgeschlossen, und was braucht noch meine Aufmerksamkeit?“
 - „Ist eine Sitzung an einem Ausgabe-Checkpoint angehalten?“
+
+- "Prüfe Tauris Mitteilungsstatus, ohne Erlaubnis anzufordern, und erkläre, wie ich selbst einen Test senden kann."

@@ -185,7 +185,7 @@ export async function bringBack(run: BoxRun, sent: Sent, o: { name: string; patc
       'echo "count:$n"',
       'if [ "$n" -gt 0 ]; then',
       sent.git
-        ? '  f=$(mktemp); git bundle create "$f" hydor-sent..HEAD >/dev/null 2>&1 && base64 -w0 "$f"; echo; rm -f "$f"; echo "files:$(git diff --name-only hydor-sent HEAD | wc -l)"'
+        ? '  f=$(mktemp); git bundle create "$f" hydor-sent..HEAD >/dev/null 2>&1 && base64 -w0 < "$f"; echo; rm -f "$f"; echo "files:$(git diff --name-only hydor-sent HEAD | wc -l)"'
         : '  git diff --binary hydor-sent HEAD | base64 -w0; echo; echo "files:$(git diff --name-only hydor-sent HEAD | wc -l)"',
       'fi',
     ].join('\n'),

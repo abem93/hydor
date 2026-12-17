@@ -11,6 +11,7 @@ import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { APP_ROOT } from '../config.ts';
+import { scratchIdentity, scratchProcesses } from './scratch-processes.ts';
 
 export interface Reply<T = any> {
   status: number;
@@ -168,55 +169,10 @@ export async function startScratch(o: ScratchOptions = {}): Promise<Scratch> {
       p.kill('SIGTERM');
     });
   };
-  /**
-   * What of this run is still alive, with when each started (a number can be used again by another program): the runners (a process
-   * whose command names the data folder), any process working in the run's folder, and everything those started, which the
-   * programs are: a runner ends first and the program it ran may go on a while after, still writing its history.
-   */
-  const alive = (): Map<number, string> => {
-    const found = new Map<number, string>();
-    try {
-      const table = execFileSync('ps', ['-axo', 'pid=,ppid=,args='], { encoding: 'utf8', timeout: 10_000, maxBuffer: 256 * 1024 * 1024 })
-        .split('\n')
-        .map((l) => /^\s*(\d+)\s+(\d+)\s+(.*)$/.exec(l))
-        .filter((m): m is RegExpExecArray => !!m)
-        .map((m) => ({ pid: Number(m[1]), ppid: Number(m[2]), args: m[3] }))
-        .filter((r) => r.pid > 1 && r.pid !== process.pid && r.pid !== process.ppid);
-      const mine = new Set(table.filter((r) => r.args.includes(dataDir + path.sep) || inside(cwdOf(r.pid))).map((r) => r.pid));
-      for (let grew = true; grew; ) {
-        grew = false;
-        for (const r of table) if (!mine.has(r.pid) && mine.has(r.ppid)) (mine.add(r.pid), (grew = true));
-      }
-      for (const pid of mine) found.set(pid, startOf(pid));
-    } catch {}
-    return found;
-  };
-  const inside = (cwd: string) => cwd === root || cwd.startsWith(root + path.sep);
-  const cwdOf = (pid: number) => {
-    try {
-      return fs.readlinkSync(`/proc/${pid}/cwd`);
-    } catch {
-      return '';
-    }
-  };
-  /** When a process started (the field after its name in /proc/<pid>/stat), and '' where there is no /proc. */
-  const statOf = (pid: number): string[] => {
-    try {
-      const s = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
-      return s.slice(s.lastIndexOf(')') + 2).split(' ');
-    } catch {
-      return [];
-    }
-  };
-  const startOf = (pid: number) => statOf(pid)[19] ?? '';
+  const alive = () => scratchProcesses(root);
   const isUp = (pid: number, start: string) => {
-    try {
-      process.kill(pid, 0);
-    } catch {
-      return false;
-    }
-    const st = statOf(pid);
-    return st[0] !== 'Z' && (!start || !st.length || st[19] === start);
+    const now = scratchIdentity(pid);
+    return !!start && !!now && !now.zombie && now.start === start;
   };
   /**
    * Ends the server and every process of the run, and waits until each has really gone: a program asked to end can take a while and

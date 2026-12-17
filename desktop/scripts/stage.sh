@@ -39,7 +39,10 @@ while [ -h "$self" ]; do
 done
 res="$(cd -P "$(dirname "$self")/.." && pwd -P)"
 # Inside the Mac app, `hydor` opens the app rather than starting a server of its own.
-case "$res" in *.app/Contents/Resources) HYDOR_APP_BUNDLE="${res%/Contents/Resources}"; export HYDOR_APP_BUNDLE ;; esac
+case "$res" in
+  *.app/Contents/Resources/runtime) HYDOR_APP_BUNDLE="${res%/Contents/Resources/runtime}"; export HYDOR_APP_BUNDLE ;;
+  *.app/Contents/Resources) HYDOR_APP_BUNDLE="${res%/Contents/Resources}"; export HYDOR_APP_BUNDLE ;;
+esac
 exec "$res/node/bin/node" "$res/server/dist/server/cli.js" "$@"
 LAUNCHER
   chmod 755 "$1"

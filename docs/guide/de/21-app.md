@@ -1,5 +1,15 @@
 # Aussehen, Sprache und Updates
 
+Die macOS-Tauri-Vorschau hat ein Symbol in der Menüleiste mit **Open Hydor**, **Quick Ask**, **Open in Browser**, **Settings…**, **Check for Updates…** und **Quit Hydor**. **Stop** ist aktiviert, während ein Agent den Computer steuert. Das Schließen des Fensters lässt das Backend weiterlaufen; beim Beenden wird das eigene Backend gestoppt. In dieser Vorschau öffnet der Update-Eintrag die allgemeinen Einstellungen; automatische Tauri-Updates sind noch nicht verfügbar. Den Start bei der Anmeldung kannst du in den allgemeinen Einstellungen aktivieren. Er nutzt einen eigenen Tauri-Anmeldeeintrag und wird in Vorschau-Builds nicht automatisch aktiviert.
+
+Der Tauri-Fork erhält Änderungen durch geprüfte Quellcode-Updates und eigene Builds. Updates der ursprünglichen Electron-App dürfen ihn nicht ersetzen. Änderungen am gemeinsamen Server und an der Oberfläche müssen weiterhin geprüft werden; reine Electron-Fixes brauchen eine gesonderte Prüfung für Tauri. Die aktuelle Vorschau hat keinen automatischen Fork-Updater.
+
+Unter **Einstellungen → Allgemein** zeigt die Tauri-Vorschau **Updates stammen aus geprüften Fork-Builds**. Automatische Upstream-Updates bleiben sowohl für das Fenster als auch für das Backend ohne Fenster deaktiviert.
+
+![Tauri](images/app-tauri-updates.webp)
+
+Beim normalen Tauri-Start lädt das private Backend die Einstellungen deiner Login-Shell und die Hydor-Umgebungsdateien. Eigene Agent-Pfade, Profile, Verbindungsvariablen und Proxys bleiben erhalten. Isolierte Prüfungen ignorieren diese Einstellungen. Der freigegebene Datenordner, der lokale Listener und die mitgelieferte Oberfläche bleiben festgelegt; ein abweichender Datenordner verhindert den Start.
+
 Wie die App für dich aussieht und sich verhält und wie sie sich selbst aktuell hält. Dieses Thema behandelt:
 
 - den dunklen oder hellen Modus, die eingebauten Designs und deine eigenen;
@@ -272,6 +282,10 @@ Ein Computer, der bereits schläft, wacht für eine Aufgabe nicht auf; der Lauf 
 Die Option erscheint nur in den Desktop-Apps. Die als Dienst installierte App (oder in Docker) lässt den Ruhezustand des Computers unangetastet.
 
 ## Von überall fragen mit „Schnelle Frage“
+
+Der macOS-Tauri-Kandidat verwendet diese Quick-ask-Seite in einem eigenen schwebenden Fenster mit eingeschränkten nativen Berechtigungen und übernimmt dein gespeichertes Tastenkürzel in ein neues WebKit-Profil. Nur dieses Fenster darf seinen Zwischenablage-Schnappschuss, ausgewählte Dateien oder die Screenshot-Auswahl lesen. Bildschirm- und Fensteranhänge verwenden jetzt einen nativen Aufnahmedienst. Quick ask blendet sich vor der Aufnahme aus; beim Schließen werden ausstehende Ergebnisse verworfen. Automatische Prüfungen verwenden erzeugte Bilder und simulierte Antworten. Aufnahmeberechtigung, echte Bildschirmpixel, ältere macOS-Versionen und mehrere Bildschirme müssen noch am Gerät geprüft werden. Wenn eine Unterhaltung nicht startet, erscheint Quick ask wieder und sendet eine Fehlerbenachrichtigung, ohne eine Benachrichtigungsberechtigung anzufordern. Ist die Zustellung nicht möglich, zeigt Hydor den Hinweis intern. Ein belegtes Tastenkürzel löst beim Start einmal pro Kürzel und Grund eine Warnung aus. Wähle unter **Einstellungen → Allgemein → Quick ask** ein anderes. Echte Tastenkürzelkonflikte und die Systemzustellung müssen noch am Gerät geprüft werden. Quick ask kann seine lokale Anmeldung nach deren Ablauf selbst erneuern, ohne Passwort oder Hilfe des Hauptfensters.
+
+Die Tauri-Testversion nennt den Grund für den Zugriff auf Mikrofon und Kamera. Neue Medienanfragen aus dem eigenen App-Fenster und Schnellfrage-Fenster verwenden die Berechtigungsabfrage von WebKit; andere Fenster und isolierte Prüfungen lehnen sie ab. Die bestehenden Kamerabeschränkungen gelten weiterhin. Echte Aufnahmen und die macOS-Berechtigungsabfragen müssen noch praktisch geprüft werden.
 
 In den Desktop-Apps (Mac, Windows und Linux) öffnet ein Tastenkürzel, das in jeder App funktioniert, ein kleines Fenster über allem, was gerade vorn ist, sodass du einen Agenten fragen kannst, ohne Hydor zu öffnen. Es funktioniert bei geschlossenem Hauptfenster, solange die App in der Menüleiste läuft (unter Windows im Infobereich, unter Linux im System-Tray).
 
@@ -725,3 +739,12 @@ Der Rest wird von der App gespeichert und ist auf jedem Gerät gleich: von dir e
 - „Wie meldet sich jemand mit einem Konto an, und was können seine Agenten?“
 - „Lass die Zeilen sich bewegen, wenn ich eine Tabelle sortiere, aber Tool-Ergebnisse sofort öffnen.“ oder „Schalte die Animationen auf diesem Gerät aus.“
 - „Mach den Text auf diesem Gerät größer.“ oder „Stelle die Textgröße auf Größer.“
+- "Welche Quick-ask-Prüfungen stehen beim Tauri-Kandidaten noch aus?"
+
+- "Welche Mikrofon- und Kameraprüfungen stehen bei der Tauri-App noch aus?"
+
+- „Wie öffne ich Hydor wieder, nachdem ich sein Tauri-Fenster geschlossen habe?“
+
+- "Welche Einstellungen behält das Tauri-Backend beim Start bei?"
+
+- "Wie erhält der Tauri-Fork Upstream-Fixes, ohne unsere Änderungen zu verlieren?"

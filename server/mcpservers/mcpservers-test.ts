@@ -171,8 +171,8 @@ const post = async (url: string, payload: unknown) => {
 };
 
 /** Presses Sign in and plays the browser: to the sign-in server, which sends it back to the app. */
-async function signIn(name: string) {
-  const r = await post('/api/setup/mcp/signin', { name, cwd: home });
+async function signIn(name: string, returnToApp = false) {
+  const r = await post('/api/setup/mcp/signin', { name, cwd: home, returnToApp });
   assert.equal(r.status, 200, JSON.stringify(r.body));
   const au = new URL(r.body.url);
   assert.equal(au.pathname, '/as/authorize');
@@ -181,8 +181,16 @@ async function signIn(name: string) {
   const back = await fetch(au, { redirect: 'manual' });
   const callback = new URL(back.headers.get('location')!);
   const done = await app.inject({ method: 'GET', url: callback.pathname + callback.search });
-  assert.equal(done.statusCode, 302);
-  assert.equal(done.headers.location, `/settings?s=mcp&flow=${r.body.flow}`);
+  if (returnToApp) {
+    assert.equal(done.statusCode, 200);
+    assert.equal(done.headers.location, undefined);
+    assert.equal(done.headers['set-cookie'], undefined);
+    assert.match(done.body, /Return to Hydor/);
+    assert(!done.body.includes(r.body.flow));
+  } else {
+    assert.equal(done.statusCode, 302);
+    assert.equal(done.headers.location, `/settings?s=mcp&flow=${r.body.flow}`);
+  }
   const flow = (await app.inject({ method: 'GET', url: `/api/connections/flows/${r.body.flow}` })).json();
   assert.equal(flow.result.ok, true, JSON.stringify(flow));
 }
@@ -323,7 +331,7 @@ test('a server that wants a sign-in: signed in with dynamic registration, called
   st = (await customStatus(db, home)).find((s) => s.name === 'shop')!;
   assert.deepEqual([st.state, st.again], ['auth', true]);
   fake.refuseRefresh = false;
-  await signIn('shop');
+  await signIn('shop', true);
   assert.equal(fake.registered, 1, 'the registered client is used again');
   await c.call('whoami', {}, signal());
   c.close();

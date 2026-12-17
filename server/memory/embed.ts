@@ -30,7 +30,7 @@ const venv = () => path.join(dir(), 'venv');
 /** The Python that runs the worker: one given (HYDOR_EMBED_PYTHON, with ONNX Runtime, tokenizers and NumPy), else the private one. */
 const python = () => process.env.HYDOR_EMBED_PYTHON || path.join(venv(), ...(process.platform === 'win32' ? ['Scripts', 'python.exe'] : ['bin', 'python']));
 /** What the environment holds: another list means setting it up again (an environment with PyTorch, from before, is replaced). */
-const PACKAGES = 'onnxruntime>=1.23 tokenizers>=0.20 numpy';
+const PACKAGES = 'onnxruntime>=1.23 tokenizers>=0.20,<1 numpy';
 const WORKER = path.join(APP_ROOT, 'server/memory/embed_worker.py');
 
 /**

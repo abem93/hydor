@@ -407,6 +407,7 @@ test('files in the session’s folder and its project’s: CSV, TSV, JSON, JSONL
 });
 
 test('nothing outside those folders: other folders, links out of them, files with no session, and only data files', async () => {
+  fs.writeFileSync(path.join(elsewhere, 'secret.txt'), 'Generated outside fixture\n');
   let m = await message(cardData(db, 'table', { from: { file: path.join(elsewhere, 'secret.csv') } }, { session: 'claude:s1' }));
   assert.equal(m.status, 403);
   assert.match(m.text, /secret\.csv is outside the folders this conversation works in/);
@@ -414,9 +415,9 @@ test('nothing outside those folders: other folders, links out of them, files wit
   assert.equal(m.status, 403, 'nor by ../');
   m = await message(cardData(db, 'table', { from: { file: 'link.csv' } }, { session: 'claude:s1' }));
   assert.equal(m.status, 403, 'nor by a link that leads out');
-  m = await message(cardData(db, 'table', { from: { file: '/etc/passwd.csv' } }, { session: 'claude:s1' }));
+  m = await message(cardData(db, 'table', { from: { file: path.join(elsewhere, 'missing.csv') } }, { session: 'claude:s1' }));
   assert.equal(m.status, 404);
-  m = await message(cardData(db, 'table', { from: { file: '/etc/hostname' } }, { session: 'claude:s1' }));
+  m = await message(cardData(db, 'table', { from: { file: path.join(elsewhere, 'secret.txt') } }, { session: 'claude:s1' }));
   assert.equal(m.status, 403, 'any file outside, whatever its kind');
   m = await message(cardData(db, 'table', { from: { file: 'data/sales.csv' } }, {}));
   assert.equal(m.status, 403);

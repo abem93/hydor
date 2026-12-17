@@ -23,6 +23,8 @@ import {
   newVaultKey,
   recoverToFile,
   recoveryKey,
+  recoveryFileText,
+  parseRecovery,
   recoverySaved,
   resetVaultKeyForTests,
   retryVaultKey,
@@ -33,7 +35,7 @@ import {
   type Sealer,
   vaultKeyAnswers,
 } from './vault-key.ts';
-import { keyFile, keyId, readSecret, saveSecret, sealedFile, vaultTables, VaultLocked } from './vault.ts';
+import { keyFile, keyId, readSecret, saveSecret, sealedFile, useRing, vaultTables, VaultLocked } from './vault.ts';
 
 if (!process.env.DATA_DIR?.startsWith('/tmp/')) {
   console.error('Run with DATA_DIR=/tmp/â€¦ so nothing touches real data.');
@@ -119,6 +121,35 @@ const onDisk = (k: Buffer) => {
   return walk(dir);
 };
 const sealedJson = () => JSON.parse(fs.readFileSync(sealedFile(), 'utf8')) as { store: string; ids: string[]; blob: string; recovery?: { id: string } };
+
+await check('Tauri without an imported seal refuses Electron data without making or replacing keys', async () => {
+  const db = fresh();
+  const original = path.join(dir, 'vault.key.sealed');
+  const bytes = JSON.stringify({ v: 1, store: 'keychain', ids: ['test-id'], blob: 'electron-only' });
+  fs.writeFileSync(original, bytes);
+  const provider = process.env.HYDOR_VAULT_PROVIDER;
+  process.env.HYDOR_VAULT_PROVIDER = 'tauri';
+  try {
+    const refusing: Sealer = {
+      store: async () => { throw new Error('The store must not be contacted before recovery import'); },
+      seal: async () => { throw new Error('Must not generate a replacement key'); },
+      unseal: async () => { throw new Error('Must not open the Electron seal'); },
+    };
+    await startVaultKey(db, refusing);
+    assert.equal(vaultKeyState().mode, 'locked');
+    assert.throws(() => saveSecret(db, { name: 'TEST_TOKEN', value: 'test-value' }), VaultLocked);
+    assert.equal(fs.readFileSync(original, 'utf8'), bytes);
+    assert.ok(!filesIn().some(f => f === 'vault.key' || f.startsWith('vault.key.tauri.')));
+    await startVaultKey(db, null);
+    assert.equal(vaultKeyState().mode, 'locked');
+    assert.equal(fs.existsSync(keyFile()), false);
+    assert.equal(fs.existsSync(sealedFile()), false);
+  } finally {
+    if (provider === undefined) delete process.env.HYDOR_VAULT_PROVIDER;
+    else process.env.HYDOR_VAULT_PROVIDER = provider;
+    restart();
+  }
+});
 
 await check('a server without the desktop app keeps vault.key as today, and says in the data folder that it used it', async () => {
   const db = fresh();
@@ -423,6 +454,64 @@ await check('a server without the app on a sealed folder: locked with the fix in
   assert.equal(readSecret(db, 'APP_ONLY')?.value, 'sealed-by-the-app');
 });
 
+// Native provider failures must not select an unrelated plaintext key.
+await check('an independent native provider must preserve every original key ID before unlocking', async () => {
+  const before = process.env.HYDOR_VAULT_PROVIDER; process.env.HYDOR_VAULT_PROVIDER = 'tauri';
+  try {
+    const db = fresh(),key=Buffer.alloc(32,34),older=Buffer.alloc(32,35);
+    const original=JSON.stringify({v:1,store:'keychain',ids:[keyId(key),keyId(older)],blob:'generated-original-seal'});
+    const native=JSON.stringify({v:1,store:'keychain',ids:[keyId(key)],blob:'generated-native-seal'});
+    fs.writeFileSync(path.join(dir,'vault.key.sealed'),original);fs.writeFileSync(sealedFile(),native);
+    await startVaultKey(db,{store:async()=>({store:'keychain',real:true}),seal:async()=>{throw Error('not called');},unseal:async()=>({text:JSON.stringify({keys:[key.toString('base64')]})})});
+    assert.throws(()=>saveSecret(db,{name:'MUST_STAY_LOCKED',value:'fixture'}),VaultLocked);
+    assert.equal(fs.readFileSync(sealedFile(),'utf8'),native);assert.equal(fs.readFileSync(path.join(dir,'vault.key.sealed'),'utf8'),original);assert(!fs.existsSync(keyFile()));
+  }finally{if(before===undefined)delete process.env.HYDOR_VAULT_PROVIDER;else process.env.HYDOR_VAULT_PROVIDER=before;}
+});
+
+await check('Tauri refuses an unavailable provider even when a plaintext migration key remains', async () => {
+  const before = process.env.HYDOR_VAULT_PROVIDER; process.env.HYDOR_VAULT_PROVIDER = 'tauri';
+  try {
+    const db = fresh(); const key = Buffer.alloc(32, 31); fs.writeFileSync(keyFile(), key);
+    await startVaultKey(db, { store: async () => ({ store: 'keychain', real: false }), seal: async () => { throw Error('not called'); }, unseal: async () => { throw Error('not called'); } });
+    assert.throws(() => saveSecret(db, { name: 'MUST_STAY_LOCKED', value: 'fixture-only' }), VaultLocked);
+    assert.deepEqual(fs.readFileSync(keyFile()), key);
+    assert(!fs.existsSync(sealedFile()));
+  } finally { if (before === undefined) delete process.env.HYDOR_VAULT_PROVIDER; else process.env.HYDOR_VAULT_PROVIDER = before; }
+});
+
+await check('Tauri refuses an unseal failure instead of falling back to a leftover plaintext key', async () => {
+  const before = process.env.HYDOR_VAULT_PROVIDER; process.env.HYDOR_VAULT_PROVIDER = 'tauri';
+  try {
+    const db = fresh(); const key = Buffer.alloc(32, 32); fs.writeFileSync(keyFile(), key);
+    const meta = JSON.stringify({ v: 1, ids: [keyId(key)], store: 'keychain', blob: 'generated-unavailable-reference' }); fs.writeFileSync(sealedFile(), meta);
+    await startVaultKey(db, { store: async () => ({ store: 'keychain', real: true }), seal: async () => { throw Error('not called'); }, unseal: async () => { throw Error('fixture store refused'); } });
+    assert.throws(() => saveSecret(db, { name: 'MUST_STAY_LOCKED', value: 'fixture-only' }), VaultLocked);
+    assert.equal(fs.readFileSync(sealedFile(), 'utf8'), meta); assert.deepEqual(fs.readFileSync(keyFile()), key);
+  } finally { if (before === undefined) delete process.env.HYDOR_VAULT_PROVIDER; else process.env.HYDOR_VAULT_PROVIDER = before; }
+});
+
+await check('Tauri never creates a plaintext replacement when sealing or verification fails', async () => {
+  const before = process.env.HYDOR_VAULT_PROVIDER; process.env.HYDOR_VAULT_PROVIDER = 'tauri';
+  try {
+    for (const verification of [false, true]) {
+      const db = fresh();
+      await startVaultKey(db, { store: async () => ({ store: 'keychain', real: true }), seal: async () => { if (!verification) throw Error('fixture seal refused'); return 'fixture-reference'; }, unseal: async () => { throw Error('fixture verification refused'); } });
+      assert.throws(() => saveSecret(db, { name: 'MUST_STAY_LOCKED', value: 'fixture-only' }), VaultLocked);
+      assert(!fs.existsSync(keyFile())); assert(!fs.existsSync(sealedFile()));
+    }
+  } finally { if (before === undefined) delete process.env.HYDOR_VAULT_PROVIDER; else process.env.HYDOR_VAULT_PROVIDER = before; }
+});
+
+await check('a native-only protected folder cannot create a new plaintext key when provider configuration is omitted', async () => {
+  const before = process.env.HYDOR_VAULT_PROVIDER; delete process.env.HYDOR_VAULT_PROVIDER;
+  try {
+    const db = fresh(); const file = path.join(dir, 'vault.key.tauri.sealed'); const meta = JSON.stringify({ v: 1, store: 'keychain', ids: ['fixture'], blob: 'generated-reference' });fs.writeFileSync(file,meta);
+    await startVaultKey(db, null);
+    assert.throws(() => saveSecret(db, { name: 'MUST_STAY_LOCKED', value: 'fixture-only' }), VaultLocked);
+    assert(!fs.existsSync(keyFile()));assert.equal(fs.readFileSync(file,'utf8'),meta);
+  } finally { if (before === undefined) delete process.env.HYDOR_VAULT_PROVIDER; else process.env.HYDOR_VAULT_PROVIDER = before; }
+});
+
 // ---- the real channel: this file forked as the desktop app's server ---------------------------------------------------
 
 /** Runs this file as a server the app started (with the channel, answered by `sealer`), or one without it. */
@@ -509,6 +598,18 @@ await check('the real channel, the other way: the app asks the server (its pageâ
   assert.match(String(key.answer!.text), new RegExp(`hydor-vault-1-${key.answer!.id}-`));
   assert.deepEqual([none.id, none.ok], ['q2', false]);
   assert.match(String(none.error), /nothing answers/);
+});
+
+await check('native recovery export preserves every retained key with the current key first', () => {
+  const db = fresh();
+  const current = crypto.randomBytes(32), older = crypto.randomBytes(32);
+  useRing([current, older]);
+  const text = recoveryFileText(recoveryKey());
+  const lines = text.split('\n').filter(line => line.startsWith('hydor-vault-1-'));
+  assert.equal(lines.length, 2, 'a native handoff must not lose the older retained key');
+  assert.deepEqual(lines.map(parseRecovery), [current, older]);
+  assert.deepEqual(parseRecovery(text), current, 'existing recovery consumers still select the current key');
+  db.close();
 });
 
 resetVaultKeyForTests();

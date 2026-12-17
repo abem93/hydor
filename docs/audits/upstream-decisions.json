@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "base": "b069fdf14a75d6989e84cceca81bc53006180ed4",
+  "candidate": "9fa3433522cc0033e7bc72408d9bbf10a583bbd7",
+  "decisions": [
+    {
+      "commit": "3f0a9b0e67dd20aec492599b9ab9d2da2b206483",
+      "disposition": "adapt",
+      "scope": [
+        "server/agents/codex.ts",
+        "server/agents/codex-commands-test.ts"
+      ],
+      "reason": "All three turn-order races reproduce in the current shared backend and therefore affect Tauri. Take only the small adapter fix; do not integrate the entire release.",
+      "before": [
+        "/tmp/hydor-node22-0wnpi51g/run.log",
+        "/tmp/hydor-node22-rknb6yth/run.log"
+      ],
+      "after": [
+        "/tmp/hydor-node22-3gldbkqz/run.log"
+      ],
+      "remaining": "All other changes in this commit and candidate remain pending independent review.",
+      "independentRegression": "server/agents/codex-turn-order-test.ts"
+    }
+  ]
+}

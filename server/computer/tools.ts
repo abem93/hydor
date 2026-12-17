@@ -10,8 +10,8 @@ import type { ComputerSystem } from '../../shared/computer.ts';
 import type { Agent } from '../../shared/types.ts';
 import { tellDesktop } from '../desktop.ts';
 import type { RunCtx, RunTool, ToolOutput } from '../features/types.ts';
-import { actionSignal, exclusive, hooks, markActive, mayUse, thisHere, wasStopped } from './access.ts';
-import { withoutEsc } from './glow.ts';
+import { actionSignal, beginInput, exclusive, finishInput, hooks, markActive, mayUse, releaseInput, thisHere, wasStopped, type InputLease } from './access.ts';
+import { readyControls, withoutEsc } from './glow.ts';
 import type { Machine, Shot } from './machine.ts';
 import { ACTION_NAMES, describe, KEYMAPS, marksFor, opsFor, parseInput, pressesEscape, showFor, toPicture, type Action, type Geometry, type Show } from './plan.ts';
 import { nextStep, saveStep } from './steps.ts';
@@ -72,10 +72,16 @@ const THEIR: Record<ComputerSystem, string> = { mac: 'their Mac', windows: 'thei
 async function look(ctx: RunCtx): Promise<ToolOutput> {
   const no = await mayUse(ctx, { see: true, act: false });
   if (no) return { text: no, isError: true };
-  markActive(ctx.key, titleOf(ctx));
   const run = actionSignal(ctx.key, ctx.signal);
   try {
-    const shot = await exclusive(() => machine.screenshot(run.signal));
+    if (run.signal.aborted) throw new Error('Stopped');
+    markActive(ctx.key, titleOf(ctx));
+    const shot = await exclusive(async () => {
+      await readyControls(run.signal);
+      if (run.signal.aborted) throw new Error('Stopped');
+      return machine.screenshot(run.signal);
+    });
+    if (run.signal.aborted) throw new Error('Stopped');
     geos.set(ctx.key, shot.geo);
     const n = nextStep(ctx.key);
     saveStep(ctx.key, n, shot.jpeg);
@@ -94,21 +100,29 @@ async function act(ctx: RunCtx, input: Record<string, unknown>): Promise<ToolOut
   const acts = parsed.actions.some((a) => a.do !== 'wait' && a.do !== 'cursor');
   const no = await mayUse(ctx, { see: parsed.screenshot, act: acts });
   if (no) return { text: no, isError: true };
-  markActive(ctx.key, titleOf(ctx));
   const run = actionSignal(ctx.key, ctx.signal);
   const lines: string[] = [];
   // The screenshot the actions' coordinates are pixels of, and what was done, for the marks on the picture after.
   const before = geos.get(ctx.key);
   const done: Action[] = [];
+  let inputLease: InputLease | undefined;
   try {
+    if (run.signal.aborted) throw new Error('Stopped');
+    markActive(ctx.key, titleOf(ctx));
     await exclusive(async () => {
+      await readyControls(run.signal);
       // The actions in runs of the driver's steps; apps opened, and the agent's own Escape, between them.
       let batch: Action[] = [];
       const flush = async () => {
+        if (run.signal.aborted) throw new Error('Stopped');
         if (!batch.length) return;
         const geo = geos.get(ctx.key);
         const shown = showFor(batch, geo);
-        const out = await machine.drive(opsFor(batch, geo), run.signal, () => overlay.show(shown));
+        inputLease = await beginInput(ctx.key, () => machine.drive([{ op: 'release' }]));
+        if (run.signal.aborted) throw new Error('Stopped');
+        const ops = opsFor(batch, geo);
+        const out = await machine.drive(ops, run.signal, () => overlay.show(shown));
+        finishInput(inputLease, ops);
         let k = 0;
         for (const a of batch) {
           const pos = a.do === 'cursor' ? out.positions?.[k++] : undefined;
@@ -121,6 +135,7 @@ async function act(ctx: RunCtx, input: Record<string, unknown>): Promise<ToolOut
         if (run.signal.aborted) throw new Error('Stopped');
         if (a.do === 'open') {
           await flush();
+          if (run.signal.aborted) throw new Error('Stopped');
           const opened = await machine.openApp(a.app, run.signal);
           lines.push(describe(typeof opened === 'string' && opened ? { ...a, app: opened } : a));
           await sleep(1200);
@@ -133,11 +148,16 @@ async function act(ctx: RunCtx, input: Record<string, unknown>): Promise<ToolOut
       }
       await flush();
     });
+    if (run.signal.aborted) throw new Error('Stopped');
     let shot: Shot | null = null;
     if (parsed.screenshot) {
       await sleep(SETTLE_MS);
       if (run.signal.aborted) throw new Error('Stopped');
-      shot = await exclusive(() => machine.screenshot(run.signal));
+      shot = await exclusive(() => {
+        if (run.signal.aborted) throw new Error('Stopped');
+        return machine.screenshot(run.signal);
+      });
+      if (run.signal.aborted) throw new Error('Stopped');
       geos.set(ctx.key, shot.geo);
     }
     const n = nextStep(ctx.key);
@@ -146,7 +166,7 @@ async function act(ctx: RunCtx, input: Record<string, unknown>): Promise<ToolOut
     return { text, ...(shot ? { images: [{ data: shot.jpeg.toString('base64'), mimeType: 'image/jpeg' }] } : {}) };
   } catch (e) {
     // A stop or a failure part way: no button or key left held down.
-    if (run.signal.aborted || (e as Error)?.message === 'Stopped') await machine.drive([{ op: 'release' }]).catch(() => {});
+    if (inputLease) await exclusive(() => releaseInput(inputLease!)).catch(() => {});
     return failure(ctx, e, lines);
   } finally {
     run.done();

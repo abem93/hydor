@@ -16,7 +16,7 @@ JEMALLOC_SHA256=200776fac271093e7c2f21edd6d62657ecd2be578d9328633f2a86bfa6ef4f1d
 UTF8PROC_VERSION=2.12.0
 UTF8PROC_SHA256=a393fbef160835fb315bc3e91ba8d86f7a73a7cec9e6198b6c60b848b498bfeb
 export MACOSX_DEPLOYMENT_TARGET=12.0
-jobs="$(sysctl -n hw.ncpu 2>/dev/null || nproc)"
+jobs="${HYDOR_BUILD_JOBS:-$(sysctl -n hw.ncpu 2>/dev/null || nproc)}"
 sum() { if command -v shasum >/dev/null; then shasum -a 256 -c -; else sha256sum -c -; fi; }
 
 work="$(mktemp -d)"

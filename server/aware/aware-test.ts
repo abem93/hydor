@@ -26,7 +26,7 @@ if (!process.env.DATA_DIR?.startsWith('/tmp/')) {
 
 const temps: string[] = [];
 const tmpDir = (name: string) => {
-  const d = fs.mkdtempSync(path.join(os.tmpdir(), `aware-test-${name}-`));
+  const d = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), `aware-test-${name}-`)));
   temps.push(d);
   return d;
 };

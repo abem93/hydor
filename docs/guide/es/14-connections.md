@@ -108,6 +108,8 @@ La clave va a la bóveda, cifrada. A partir de entonces solo ves sus últimos ca
 3. Inicia sesión y permite el acceso. Mientras lo haces, el cuadro dice «Esperando a que termines de iniciar sesión…».
 4. Cuando termines, un aviso dice que la cuenta está conectada. En un teléfono vuelves a Apps → Apps conectadas.
 
+En Hydor Tauri, el inicio de sesión se abre en tu navegador predeterminado y la app sigue esperando el resultado. Cuando el navegador te indique que vuelvas, regresa a Hydor; esa pestaña no necesita una contraseña de Hydor. Esto también se aplica al iniciar sesión en un servidor MCP HTTP.
+
 Los tokens se quedan cifrados en esta computadora y se renuevan solos; los agentes nunca los ven. Un inicio de sesión debe terminarse en 15 minutos; después, empieza de nuevo. Si rechazas el acceso, se te avisa con «No permitiste el acceso».
 
 Algunos servicios solo permiten iniciar sesión mediante un cliente de inicio de sesión (una app OAuth) propio: Asana, Box, HubSpot, Slack y las apps de Google, por ejemplo. Su cuadro abre **Tu propio ID de cliente (este servicio necesita uno)**, con lo que debes hacer. Otros inicios de sesión en el navegador ofrecen lo mismo como **Usa tu propio ID de cliente (opcional)**, que también se abre solo cuando resulta que un servicio no permite que las apps se registren por su cuenta.
@@ -370,6 +372,10 @@ Una contraseña guardada cuyo interruptor **Los agentes pueden usarla** está ac
 
 ### Dónde se guarda la clave de la bóveda
 
+Al cerrar la ventana de Tauri, el backend sigue funcionando. El host protegido sin ventana superó pruebas aisladas de inicio de sesión web normal, descifrado de cuentas guardadas, tareas pausadas y recuperación tras fallos. Las solicitudes de la bóveda permanecen en un canal privado; los ayudantes genéricos de producción están desactivados. Si el inicio falla o faltan claves, sigue bloqueada sin crear una clave de reemplazo en un archivo. La transferencia de todas las claves originales y el cambio real siguen sin verificar: conserva la app original y los archivos sellados hasta verificar el cambio sin tareas en curso.
+
+Los nuevos archivos de recuperación incluyen primero la clave actual y después todas las claves antiguas conservadas. Para el cambio a Tauri, elige el archivo completo en **Vault → Import recovery key for Tauri…**. La importación comprueba cada clave con la bóveda original y deja su archivo sellado intacto. Un archivo anterior con solo la clave actual se rechaza si hacen falta claves antiguas. Guarda tú mismo un archivo completo nuevo desde la app original cuando ejecute el backend actualizado; nunca compartas el archivo ni su contenido con un agente. Esto no autoriza el cambio mientras haya revisiones en curso.
+
 Todo lo que hay en la bóveda (claves, inicios de sesión de las cuentas conectadas, contraseñas guardadas, firmas) se cifra con la clave de la bóveda. En la app de escritorio, esa clave se guarda en el almacén de claves del sistema: el Llavero de macOS, la protección propia de Windows para tu cuenta, o un llavero de GNOME o KDE en Linux.
 
 La app se la entrega a su servidor en esta computadora por un canal privado, nunca en un archivo, así que una copia de la carpeta de datos (una copia de seguridad, un disco robado) no abre nada sin tu cuenta en esta computadora.
@@ -610,3 +616,6 @@ Los agentes pueden hacer esto por ti, con tu visto bueno en una tarjeta. Nunca e
 - “Pídeme las claves que necesita mi tienda, todas en una tarjeta, y dime cómo conseguir cada una.”
 - “Mi bóveda dice que está bloqueada. ¿Qué puedo hacer?” (te lee la línea y las salidas; pulsarlas te toca a ti, en **Configuración → Navegador → Contraseñas**)
 - “Usa mi inicio de sesión guardado del sitio de la biblioteca para renovar mis libros.” (solo cuando actives **Los agentes pueden usarla** para él en el panel **Contraseñas**)
+- "Ayúdame a terminar el inicio de sesión de una conexión en Tauri; yo permitiré el acceso en mi navegador."
+
+- "¿Puede el backend mantener mis cuentas conectadas desbloqueadas sin una ventana de Tauri?" (comprueba el ayudante nativo y la preparación de todas las claves; nunca leas ni exportes claves de recuperación)

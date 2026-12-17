@@ -90,6 +90,7 @@ onFeatureEvent('guide', (e) => {
   if (d.technicalDetails !== undefined) ui.set({ technicalDetails: d.technicalDetails });
   if (d.quickShortcut !== undefined) ui.set({ quickShortcut: d.quickShortcut });
   if (d.sidebar !== undefined) ui.set({ sideOpen: d.sidebar });
+  if (d.hideScheduledRunsInActive !== undefined) ui.set({ hideScheduledRunsInActive: d.hideScheduledRunsInActive });
   if (d.groupSessions !== undefined) ui.set({ groupByFolder: d.groupSessions });
   // Voice: the language spoken, how dictation listens, the voice and speed replies are read in.
   const voice = useVoicePrefs.getState();

@@ -151,9 +151,9 @@ Siehe [Die Sitzungen eines Agenten finden](/guide/agents#find-an-agents-sessions
 
 Unter **Neue Sitzung** steht jede Sitzung, in Gruppen:
 
-- **Aktiv**: alle Sitzungen mit Aktivität in den letzten fünf Minuten, hier oder in VS Code oder einem Terminal, auch beendete. Siehe [Was in Aktiv bleibt](#what-stays-in-active).
 - **Angepinnt**: die Sitzungen, die du angeheftet hast, in der Reihenfolge, in die du sie ziehst.
   - Ziehe eine Sitzung aus den Gruppen darunter darauf, um sie anzuheften. Zeilen in **Angepinnt** lassen sich auch auf einen Ordner ihres Projekts oder die Überschrift eines anderen Projekts ziehen und bleiben angeheftet.
+- **Aktiv**: alle Sitzungen mit Aktivität in den letzten fünf Minuten, hier oder in VS Code oder einem Terminal, auch beendete. Siehe [Was in Aktiv bleibt](#what-stays-in-active).
   - Klicke auf die Überschrift, um sie einzuklappen. Solange sie eingeklappt ist, zeigt das Ziehen einer Sitzung unter der Überschrift ein Feld **Zum Anheften hier ablegen**, auf das du sie ablegen kannst.
 - **Ordner**: die Ordner, die du selbst für Sitzungen angelegt hast, die in keinem Projekt sind, falls du welche angelegt hast (siehe [Sitzungen in Ordnern sortieren](#sort-sessions-into-folders)). Sie steht über **Projekte**.
 - **Projekte**: eine Gruppe für jedes deiner Projekte mit Sitzungen und für jeden deiner Ordner, in dem zwei oder mehr Sitzungen arbeiten, unter ihrem Namen.

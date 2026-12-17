@@ -54,6 +54,7 @@ const stamp = () =>
  */
 export function agentBaseEnv(): Record<string, string> {
   if (cached) return cached;
+  if (process.env.HYDOR_ISOLATED === '1') return (cached = finish(ownEnv()));
   if (WIN) return (cached = windowsEnv());
   const saved = savedEnv();
   if (saved) {
@@ -164,10 +165,10 @@ function finish(read: Record<string, string>): Record<string, string> {
   if (!env.GROK_HOME && process.env.GROK_HOME) env.GROK_HOME = process.env.GROK_HOME;
   ownFolders(env, { home: config.home, loginHome: user.homedir, claudeDir: process.env.CLAUDE_CONFIG_DIR, codexHome: process.env.CODEX_HOME });
   claudeTemp(env);
-  const local = path.join(user.homedir, '.local/bin');
+  const local = path.join(config.home, '.local/bin');
   if (!(env.PATH ?? '').split(':').includes(local)) env.PATH = `${local}:${env.PATH ?? '/usr/bin:/bin'}`;
   // Grok Build's own installer puts its program in ~/.grok/bin: after the user's entries, before the app's own folder.
-  const grok = path.join(user.homedir, '.grok/bin');
+  const grok = path.join(config.home, '.grok/bin');
   if (fs.existsSync(grok) && !(env.PATH ?? '').split(':').includes(grok)) env.PATH = `${env.PATH}:${grok}`;
   // Agents' programs the app installed itself (server/clients.ts), after the user's own.
   env.PATH = `${env.PATH}:${path.join(config.dataDir, 'clients/node_modules/.bin')}`;

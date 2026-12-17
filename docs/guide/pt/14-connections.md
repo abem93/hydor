@@ -108,6 +108,8 @@ A chave vai para o cofre, criptografada. A partir daí você só vê os últimos
 3. Entre e permita o acesso. Enquanto isso, a caixa de diálogo diz “Waiting for you to finish signing in…”.
 4. Quando terminar, um aviso diz que a conta está conectada. No celular, você volta para Apps → Apps conectados.
 
+No Hydor Tauri, a entrada na conta abre no seu navegador padrão e o app continua aguardando o resultado. Quando o navegador pedir para voltar, retorne ao Hydor; essa aba não precisa de uma senha do Hydor. Isso também vale para entrar em um servidor MCP HTTP.
+
 Os tokens ficam criptografados neste computador e se renovam sozinhos; os agentes nunca os veem. Um login precisa ser concluído em até 15 minutos; depois disso, comece de novo. Se você recusar o acesso, aparece “You did not allow access”.
 
 Alguns serviços só deixam você entrar por meio de um cliente de login (um app OAuth) seu: Asana, Box, HubSpot, Slack e os apps do Google, por exemplo. A caixa de diálogo deles abre **Seu próprio ID de cliente (este serviço exige um)**, com o que fazer. Outros logins pelo navegador oferecem o mesmo como **Use seu próprio ID de cliente (opcional)**, que também abre sozinho quando se descobre que um serviço não deixa apps se registrarem por conta própria.
@@ -370,6 +372,10 @@ Uma senha salva com **Os agentes podem usá-la** ativado no painel **Senhas** do
 
 ### Onde fica a chave do cofre
 
+Fechar a janela do Tauri mantém o backend em execução. O host protegido sem janela passou nos testes isolados de login web normal, descriptografia de contas salvas, tarefas pausadas e recuperação após falhas. As solicitações do cofre ficam no canal privado; auxiliares genéricos de produção estão desativados. Falhas ao iniciar ou chaves ausentes mantêm o cofre bloqueado, sem criar uma chave substituta em arquivo. A transferência de todas as chaves originais e a troca real ainda precisam ser verificadas: mantenha o app original e os arquivos selados até verificar a troca sem tarefas em andamento.
+
+Os novos arquivos de recuperação mantêm a chave atual primeiro e incluem todas as chaves antigas retidas. Para a troca para o Tauri, escolha o arquivo completo em **Vault → Import recovery key for Tauri…**. A importação confere cada chave com o cofre original e mantém seu arquivo selado intacto. Um arquivo anterior com apenas a chave atual é recusado quando as antigas são necessárias. Salve você mesmo um novo arquivo completo pelo app original quando seu backend atualizado estiver em execução; nunca compartilhe o arquivo nem seu conteúdo com um agente. Isso não autoriza a troca durante revisões em andamento.
+
 Tudo no cofre (chaves, logins de contas conectadas, senhas salvas, assinaturas) é criptografado com a chave do cofre. No app para desktop, essa chave fica guardada no repositório de chaves do sistema: o Keychain do macOS, a proteção própria do Windows para a sua conta, ou um chaveiro do GNOME ou do KDE no Linux.
 
 O app a entrega ao servidor dele neste computador por um canal privado, nunca em um arquivo, de modo que uma cópia da pasta de dados (um backup, um disco roubado) não abre nada sem a sua conta neste computador.
@@ -610,3 +616,6 @@ Os agentes podem fazer isto por você, com o seu OK em um cartão. Eles nunca di
 - “Peça-me as chaves de que a minha loja precisa, todas em um só cartão, e me diga como obter cada uma.”
 - “Meu cofre diz que está bloqueado. O que posso fazer?” (ele lê para você a linha e as saídas possíveis; apertá-las é com você, em **Configurações → Navegador → Senhas**)
 - “Use meu login salvo do site da biblioteca para renovar meus livros.” (só depois que você ativar **Os agentes podem usá-la** para ele no painel **Senhas**)
+- "Ajude-me a concluir a entrada de uma conexão no Tauri; eu autorizarei o acesso no meu navegador."
+
+- "O backend pode manter minhas contas conectadas desbloqueadas sem uma janela do Tauri?" (verifique o auxiliar nativo e a preparação de todas as chaves; nunca leia nem exporte chaves de recuperação)

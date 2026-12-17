@@ -252,6 +252,8 @@ Diga o que você quer em linguagem simples, e o agente faz o resto:
 - **Que tipo de trabalho é**: "etiquete a coleta como coleta-de-dados". Os agentes também podem listar as etiquetas em uso e as mais amplas ainda não usadas, e mudar as etiquetas de qualquer trabalho depois.
 - **Trabalho que já está em execução**: "mostre em Trabalhos o treinamento que você iniciou antes". O agente o adiciona sem reiniciá-lo (`job adopt`); isso não está disponível no Windows. Quando termina, aparece como **Terminou**, já que ninguém consegue saber como foi.
 
+No macOS e no Linux, uma tarefa do Claude Code em segundo plano adicionada aos trabalhos aparece uma só vez, sem uma tarefa duplicada. A saída continua mostrando o progresso, e o trabalho permanece disponível depois que a tarefa termina.
+
 ### Trabalho que um agente deixa em execução por conta própria
 
 Um trabalho que um agente deixa em execução por conta própria não exige nada de você nem do agente, porque o Hydor o encontra. Os agentes são avisados disso, então sabem que esse trabalho aparece aqui sozinho.
@@ -319,3 +321,4 @@ Alguns trabalhos são enviados fora da vista do Hydor, por exemplo por um script
 - "Por que a última construção falhou? Veja a saída do trabalho dela."
 - "Quais das minhas sessões deixaram algo em execução?"
 - "Por que esta sessão ainda diz Trabalhando depois que o agente respondeu?"
+- "Mostre esta tarefa do Claude Code em execução uma única vez como trabalho e acompanhe a saída."

@@ -34,7 +34,7 @@ if (!process.env.DATA_DIR?.startsWith('/tmp/')) {
 }
 if (process.env.CUDA_VISIBLE_DEVICES) process.env.CUDA_VISIBLE_DEVICES = '';
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-cloud-test-'));
+const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-cloud-test-')));
 const db = openDb(path.join(tmp, 'test.db'));
 vaultTables(db);
 useMaskDb(db);
@@ -258,7 +258,7 @@ test('a repository goes to the box on a branch of its own, and its commits come 
   const done = boxes.view(boxes.get(v.id)!);
   assert.equal(done.state, 'removed');
   assert.equal(done.end, 'idle');
-  assert.equal(done.back?.kind, 'branch');
+  assert.equal(done.back?.kind, 'branch', done.back?.kind === 'none' ? done.back.why : undefined);
   if (done.back?.kind !== 'branch') return;
   assert.equal(done.back.repo, r);
   assert.equal(done.back.commits, 2, 'its commit and what it left uncommitted');

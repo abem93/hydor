@@ -22,6 +22,7 @@
 - [**文字サイズ**](/settings?s=general&find=Text%20size)：この端末でのメッセージ、ヘルプページ、入力ボックスの文字の大きさ：標準、大、特大。
 - [**エージェントの作業中に送信**](/settings?s=general&find=Sending%20while%20an%20agent%20works)：Enterで実行中のターンに加わるか、終わるまで待ちます。
 - [**ターミナルのサジェスト**](/settings?s=general&find=Terminal%20suggestions)：ターミナルでカーソルの後ろに表示されるグレーの入力候補。
+- [**アクティブでスケジュール実行を非表示**](/settings?s=general&find=Hide%20scheduled%20runs%20in%20Active)：予定された実行は「アクティブ」でのみ非表示にし、プロジェクトまたは日付のグループには残します。
 - [**技術的な詳細**](/settings?s=general&find=Technical%20details)：Webアプリをわかりやすい言葉で表示するか、ファイル、コマンド、ログも表示するか。
 - [**使用量の上限後に再開**](/settings?s=general&find=Resume%20after%20usage%20limits)：プランの上限がリセットされた1分後にセッションを続行します。
 - [**タイトルルール**](/settings?s=general&find=Title%20rules)：新しいセッションの名前の付け方を言葉でルール化します：先頭に日付、チケット番号、言語など。
@@ -30,7 +31,7 @@
 - [**このコンピューターの起動時に開始**](/settings?s=general&find=Start%20when%20this%20computer%20starts)：コンピューターの起動時にアプリを起動します。
 - [**コンピューターをスリープさせない**](/settings?s=general&find=Keep%20the%20computer%20awake)：デスクトップアプリで、エージェントの作業中とスケジュールタスクの前に、コンピューターが自動でスリープしないようにします。
 - [**クイック質問のショートカット**](/settings?s=general&find=Quick%20ask%20shortcut)：デスクトップアプリで、どのアプリからでもエージェントに質問できる小さなウィンドウを開くショートカットです。クリップボード、スクリーンショット、選択中のファイルを一緒に送れます。
-- [**自動で更新**](/settings?s=general&find=Update%20automatically)：新しいバージョンを自動でインストールします：デスクトップアプリは公開後すぐに（1分前に通知）、gitのコピーはしばらく使っていないときに。
+- [**自動で更新**](/settings?s=general&find=Update%20automatically)：新しいバージョンを自動でインストールします：デスクトップアプリは公開後すぐに（1分前に通知）、gitのコピーはしばらく使っていないときに。Tauri はレビュー済みのフォークのビルドを使用します。
 - [**Lean（証明チェッカー）**](/settings?s=general&find=Lean%20%28proof%20checker%29)：エージェントが数学の証明をチェックできるようになります。Leanが受理した証明は正しい証明です。
 - [**Mathlibを追加**](/settings?s=general&find=Add%20Mathlib)：多くの数学で必要になるライブラリをLeanに追加。
 - [**ツアーを始める**](/settings?s=general&find=Take%20the%20tour)：アプリの各部分の機能を確認。

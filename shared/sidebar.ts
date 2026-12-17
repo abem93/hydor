@@ -4,7 +4,7 @@
 // first to last; any it leaves out (one a newer version brings) take their usual place: right before the next tool
 // that comes after them in the usual order, else last. The groups of projects and folders among the sessions
 // keep the order you drag them into too: groups it leaves out (a project made since) come first, newest first.
-import type { Agent } from './types.ts';
+import type { Agent, SessionSummary } from './types.ts';
 
 /**
  * Every tool, in its usual order: Browser, Projects, Files, Agents, Apps, Git, Experiments and Jobs (the sections, on the
@@ -130,4 +130,27 @@ export function sessionFolderList(v: unknown): SessionFolder[] {
     out.push({ id: f.id, name, ...(typeof f.space === 'string' && f.space ? { space: f.space } : {}), createdAt: typeof f.createdAt === 'number' && Number.isFinite(f.createdAt) ? f.createdAt : 0 });
   }
   return out;
+}
+
+
+/** Sidebar display rules only; these never grant session access or change agent permissions. */
+export function scheduledRun(s: Pick<SessionSummary, 'extra'>): boolean {
+  const mark = s.extra?.automations;
+  const task = mark && typeof mark === 'object' ? (mark as Record<string, unknown>).task : undefined;
+  return typeof task === 'string' && task.length > 0;
+}
+
+/** Known synthetic imports; a user's ordinary session with the same title is unaffected. */
+export function importedHelper(s: SessionSummary): boolean {
+  return s.agent === 'codex' && (
+    (s.source === 'vscode' && /^Codex Companion Task(?:: |$)/.test(s.title)) ||
+    (s.source === 'subagent' && (s.model === 'codex-auto-review' || s.title === 'Guardian review'))
+  );
+}
+
+export function internalSidebarSession(s: SessionSummary): boolean {
+  if (s.subagentOf) return true;
+  if (s.extra?.sidebarRole === 'task') return false;
+  if (s.extra?.sidebarRole === 'internal' || s.extra?.command === true) return true;
+  return !scheduledRun(s) && importedHelper(s);
 }

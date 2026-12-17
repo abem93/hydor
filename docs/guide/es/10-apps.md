@@ -14,6 +14,8 @@ Los servicios a los que se conectan los agentes están junto a las apps: consult
 
 ![Apps: las tuyas y las listas para usar, que vienen instaladas](images/apps.webp)
 
+La aplicación completa de Tauri para macOS también ejecuta tus aplicaciones web y vistas previas de desarrollo en este Mac.
+
 ## Qué es una app
 
 Una app es una pequeña herramienta para un trabajo concreto que te ayuda a ver y encontrar información: respondes unas pocas preguntas, sus pasos buscan datos y los elaboran, y la respuesta se muestra en una vista pensada para ello (mapas, gráficos, tablas, tarjetas). Las apps son pequeñas a propósito: cada una responde bien a un tipo de pregunta, en lugar de ser un programa grande.
@@ -1618,6 +1620,8 @@ Algunas cosas cambian al entrar, y la tarjeta indica cuáles:
 
 El archivo de una app ya preparada indica de qué app se trata: donde desinstalaste esa app, instalar el archivo la recupera (**Instalada de nuevo**); donde la tienes, el archivo se instala como una copia tuya, para cambiarla como quieras.
 
+Al descargar el código de una aplicación web en macOS y Linux, se conservan los nombres de archivo con espacios o saltos de línea. Al vincular sus flujos, se impide mover la carpeta de una aplicación de agente dentro de sí misma, incluso si distintas rutas apuntan a la misma carpeta.
+
 ## Pídeselo a un agente
 
 Los agentes de Hydor pueden crear y ejecutar apps por ti mediante su API, con tu visto bueno en una tarjeta. Por ejemplo:
@@ -1678,3 +1682,6 @@ Los agentes de Hydor pueden crear y ejecutar apps por ti mediante su API, con tu
 - "¿Qué claves necesita aún mi app del taller de bicicletas antes de poder lanzarse? Pídemelas."
 - "Añade a Hydor la app de mi carpeta de notas, revisa su hydor.json y corrige lo que falle."
 - "¿Qué servicio de correo debería usar mi app del taller de bicicletas? Déjame elegir." (el agente pone la opción en una tarjeta y luego pide sus claves)
+
+- "Abre mi aplicación web y su vista previa de desarrollo en este Mac."
+- "Descarga el código de esta aplicación web y comprueba que se conservan los nombres de los archivos fuente."

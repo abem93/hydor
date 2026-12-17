@@ -1,0 +1,7 @@
+{
+  "source": "tauri-client/src-tauri/native/quick_capture.m",
+  "sha256": "dcd89ddae52e363194500fed00ad09dea589d41c21f87b63a7eb6de32c18503a",
+  "tool": "Xcode SDK clang --analyze, ARC, blocks, arm64, minimum macOS 12.0",
+  "diagnostics": [],
+  "scope": "One native source file; does not establish full repository clearance or physical capture acceptance"
+}

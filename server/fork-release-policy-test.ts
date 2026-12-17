@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+const {verifyForkPolicy}=await import(pathToFileURL(path.resolve('tauri-client/scripts/verify-fork-policy.mjs')).href);
+assert.equal(verifyForkPolicy(process.cwd()).allowUpstreamDesktopArtifacts,false);
+const data=process.env.DATA_DIR;assert(data&&data.startsWith('/tmp/'));
+const fixtureRoot=fs.mkdtempSync(path.join(data,'fork-policy-'));
+assert(fs.realpathSync(fixtureRoot).startsWith(fs.realpathSync(data)+path.sep));
+assert.notEqual(fs.realpathSync(fixtureRoot),fs.realpathSync(process.cwd()));
+try {
+ const git=(...args:string[])=>execFileSync('git',['-c','core.hooksPath=/dev/null','-c','user.name=Fixture','-c','user.email=fixture@example.invalid',...args],{cwd:fixtureRoot,encoding:'utf8',env:{...process.env,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null'}}).trim();
+ git('init','-q');fs.writeFileSync(path.join(fixtureRoot,'package.json'),JSON.stringify({version:'0.156.0'}));git('add','.');git('commit','-qm','fixture base');
+ const policy={...JSON.parse(fs.readFileSync('tauri-client/upstream-policy.json','utf8')),upstreamBase:git('rev-parse','HEAD')};
+ fs.mkdirSync(path.join(fixtureRoot,'tauri-client'));fs.mkdirSync(path.join(fixtureRoot,'.github/workflows'),{recursive:true});
+ const policyFile=path.join(fixtureRoot,'tauri-client/upstream-policy.json'),workflow=path.join(fixtureRoot,'.github/workflows/desktop.yml');
+ const write=()=>fs.writeFileSync(policyFile,JSON.stringify(policy));write();
+ const nativeDir=path.join(fixtureRoot,'tauri-client/src-tauri');fs.mkdirSync(path.join(nativeDir,'src'),{recursive:true});
+ for(const name of ['Cargo.toml','tauri.conf.json','src/backend-host.cjs'])fs.copyFileSync(path.join('tauri-client/src-tauri',name),path.join(nativeDir,name));
+ const nativeFile=path.join(nativeDir,'tauri.conf.json'),native=JSON.parse(fs.readFileSync(nativeFile,'utf8'));
+ const nativeWrite=()=>fs.writeFileSync(nativeFile,JSON.stringify(native));
+ fs.copyFileSync('.github/workflows/desktop.yml',workflow);assert.equal(verifyForkPolicy(fixtureRoot).upstreamVersion,'0.156.0');
+ policy.allowUpstreamDesktopArtifacts=true;write();assert.throws(()=>verifyForkPolicy(fixtureRoot),/Invalid fork update policy/);
+ policy.allowUpstreamDesktopArtifacts=false;write();
+ fs.writeFileSync(workflow,`# if: github.repository == 'algoprog/hydor'\n# if: github.repository == 'algoprog/hydor' && startsWith(github.ref, 'refs/tags/v')\njobs:\n  build:\n    runs-on: fixture\n  release:\n    runs-on: fixture\n`);assert.throws(()=>verifyForkPolicy(fixtureRoot),/must not publish/);
+ fs.copyFileSync('.github/workflows/desktop.yml',workflow);
+ native.version='0.159.0';nativeWrite();assert.throws(()=>verifyForkPolicy(fixtureRoot),/release versions must match/);
+ native.version='0.156.0';native.identifier='upstream.fixture';nativeWrite();assert.throws(()=>verifyForkPolicy(fixtureRoot),/separate native/);
+ native.identifier='com.abraham.hydor-tauri';native.plugins={updater:{endpoints:['https://example.invalid/fixture']}};nativeWrite();assert.throws(()=>verifyForkPolicy(fixtureRoot),/automatic updater endpoint/);
+ delete native.plugins;nativeWrite();
+ fs.writeFileSync(path.join(fixtureRoot,'package.json'),JSON.stringify({version:'0.159.0'}));assert.throws(()=>verifyForkPolicy(fixtureRoot),/matching upstream base/);
+ console.log('PASS fork release policy: own source baseline, upstream artifacts disabled, stock publish guard and mismatched-source refusal.');
+}finally{fs.rmSync(fixtureRoot,{recursive:true,force:true});}

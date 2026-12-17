@@ -14,6 +14,8 @@ Les services auxquels les agents se connectent sont à part des apps : voir [App
 
 ![Apps : les vôtres et les apps prêtes à l’emploi, qui sont déjà installées](images/apps.webp)
 
+L’application Tauri complète pour macOS exécute aussi vos applications web et vos aperçus de développement sur ce Mac.
+
 ## Ce qu’est une app
 
 Une app est un petit outil pour une seule tâche, qui vous aide à voir et à trouver des informations : vous répondez à quelques questions, ses étapes cherchent et calculent, et la réponse s’affiche dans une vue conçue pour elle (cartes, graphiques, tableaux, fiches). Les apps sont petites volontairement : chacune répond bien à un seul type de question, plutôt que d’être un gros programme.
@@ -1618,6 +1620,8 @@ Certaines choses changent à l’installation, et la carte l’indique :
 
 Le fichier d’une app prête à l’emploi indique de quelle app il s’agit : là où vous avez désinstallé cette app, installer le fichier la rétablit (**Réinstallée**) ; là où vous l’avez, le fichier s’installe comme une copie de la vôtre, à modifier comme vous voulez.
 
+Le téléchargement du code d’une application web sur macOS et Linux préserve les noms de fichiers contenant des espaces ou des sauts de ligne. La liaison de ses flux refuse de déplacer le dossier d’une application d’agent à l’intérieur de lui-même, même lorsque plusieurs chemins désignent le même dossier.
+
 ## Demander à un agent
 
 Les agents d’Hydor peuvent créer et exécuter des apps pour vous via son API, avec votre accord sur une carte. Par exemple :
@@ -1678,3 +1682,6 @@ Les agents d’Hydor peuvent créer et exécuter des apps pour vous via son API,
 - « De quelles clés mon app de magasin de vélos a-t-elle encore besoin avant de pouvoir se lancer ? Demande-les-moi. »
 - « Ajoute à Hydor l’app qui est dans mon dossier notes, vérifie son hydor.json et corrige ce qui échoue. »
 - « Quel service de messagerie mon app de magasin de vélos devrait-elle utiliser ? Laisse-moi choisir. » (l’agent met le choix sur une carte, puis demande ses clés)
+
+- "Ouvrez mon application web et son aperçu de développement sur ce Mac."
+- "Téléchargez le code de cette application web et vérifiez que les noms des fichiers sources sont préservés."

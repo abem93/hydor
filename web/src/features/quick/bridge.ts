@@ -10,6 +10,8 @@ import { useUI } from '../../lib/store';
 export interface QuickShortcutState {
   /** What was asked for: an accelerator, or 'off'. */
   setting: string;
+  /** Native setting restored before this WebKit profile was created. */
+  restoreDeviceSetting?: boolean;
   /** What is registered, or was tried ('' when off). */
   accelerator: string;
   on: boolean;
@@ -53,6 +55,8 @@ export interface QuickBridge {
   chooseFile(): Promise<{ files: QuickFile[] } | null>;
   screens(): Promise<{ choices: QuickScreen[]; error?: 'permission' | 'failed'; message?: string } | null>;
   capture(id: string): Promise<{ data?: string; name?: string; width?: number; height?: number; error?: 'permission' | 'gone' | 'failed'; message?: string } | null>;
+  /** Native title-strip dragging; Electron uses its existing app-region handling. */
+  drag?(): Promise<boolean | null>;
   resize(height: number): Promise<boolean | null>;
   hide(): Promise<boolean | null>;
   again(): Promise<boolean | null>;
@@ -74,13 +78,28 @@ export function startQuickShortcut() {
   if (started || !b || !inDesktopApp) return;
   started = true;
   let sent: string | null = null;
+  const initialShortcut = useUI.getState().quickShortcut;
+  let revision = 0;
   const send = (value: string) => {
     if (value === sent) return;
     sent = value;
-    void b.set(value).then(() => window.dispatchEvent(new CustomEvent('hydor:quick-state')), () => {});
+    const ticket = ++revision;
+    void b.set(value).then((state) => {
+      if (ticket !== revision) return;
+      if (state && state.setting !== value && useUI.getState().quickShortcut === value) {
+        sent = state.setting;
+        useUI.getState().set({ quickShortcut: state.setting });
+      }
+      window.dispatchEvent(new CustomEvent('hydor:quick-state'));
+    }, () => {});
   };
   // At the start the app may already hold it (it kept the last one): nothing is registered again then.
   void b.state().then((s) => {
+    if (s?.restoreDeviceSetting && sent === null && useUI.getState().quickShortcut === initialShortcut) {
+      sent = s.setting;
+      useUI.getState().set({ quickShortcut: s.setting });
+      return;
+    }
     const want = useUI.getState().quickShortcut;
     if (s && s.setting === want) sent = want;
     else send(want);

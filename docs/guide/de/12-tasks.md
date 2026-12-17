@@ -1,5 +1,9 @@
 # Geplante Aufgaben
 
+Die Liste der Zeitpläne steht zuerst; der Wochen- oder Monatskalender folgt darunter.
+
+Öffne **Geplante Aufgaben** unter der Suche in der linken Symbolleiste oder unter **Neue Unterhaltung** in der Seitenleiste der Unterhaltungen. Öffne auf dem Handy zuerst das Menü. Der Kurzbefehl behält das aktuelle Fenster bei und bleibt für die Aufgabenliste und ihren Kalender ausgewählt.
+
 Eine geplante Aufgabe ist Arbeit eines Agents, die von selbst startet. Sie kann starten:
 
 - zu einer Tageszeit, alle paar Minuten oder Stunden, oder einmalig;
@@ -578,3 +582,5 @@ Die Auswahlmöglichkeiten unter **Wann** und die Arten eines Beobachters scrolle
 - „Führe meine Reading-list-App aus, sobald dieser Feed einen neuen Beitrag hat, mit dem Link des Beitrags.“
 - „Richte einen CI-Doktor für ~/code/shop auf GitHub Actions ein, der instabile Jobs erneut ausführen darf.“
 - „Behebe neue Issues in ~/code/shop mit dem Label fix-me, höchstens drei am Tag, als Draft-Pull-Requests.“
+
+- „Wo finde ich den Kurzbefehl für geplante Aufgaben auf meinem Handy?“
