@@ -1,0 +1,9 @@
+# Tauri candidate build order
+
+Verified defect: the previous local macOS builder staged existing shared `dist/` outputs without rebuilding source. A candidate could have a clean current source archive and a signed, self-consistent runtime manifest while still containing an earlier compiled server. The before-state proof is `/tmp/hydor-stale-build-before.json`: the new personal sandbox refusal existed in source and was absent from both the compiled server and packaged server. The unaccepted candidate build log is `/tmp/hydor-node22-r2586tzj/run.log`; its successful signature verification is not current-source acceptance.
+
+The candidate builder now calls a shared preparation routine: validate fork identity, build server and web from the current source, then stage runtime resources and native notices. A compile failure stops before staging. Existing runtime and notice resources are preserved on compile failure; the shared output folder can contain partial failed-build outputs and must never be packaged by bypassing the preparation routine.
+
+`/tmp/hydor-node22-pfayp9oz/run.log` passes the prescribed type and test checks, including the generated stale-output reproduction, successful fresh-source staging and failed-build resource preservation. Existing fork policy and owned browser launch tests also passed. The fixture executes real child Node processes inside a private data directory, never native packaging, installed apps, Keychain or user data.
+
+A new actual shared build, native bundle build, compiled-code presence check, resource hashes, signature verification and packaged workspace scenario are required before accepting the replacement candidate. Their final evidence belongs to that exact source commit and build manifest. No installation or live handoff is authorized by this internal packaging checkpoint.

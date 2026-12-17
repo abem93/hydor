@@ -4,15 +4,13 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { prepareRuntime } from './prepare-runtime.mjs';
 if(process.platform!=='darwin')throw Error('The macOS candidate must be built on macOS');
 const client=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),root=path.dirname(client);
 const node=path.join(root,'desktop/build/node/bin/node'),npm=path.join(root,'desktop/build/node/lib/node_modules/npm/bin/npm-cli.js');
 const env={...process.env,PATH:path.dirname(node)+path.delimiter+process.env.PATH,CUDA_VISIBLE_DEVICES:'',APPLE_SIGNING_IDENTITY:'-'};
 const run=(cmd,args)=>{const result=spawnSync(cmd,args,{cwd:client,env,stdio:'inherit'});if(result.status!==0)throw Error(`${path.basename(cmd)} exited ${result.status??result.signal}`);};
-run(node,[path.join(client,'scripts/verify-fork-policy.mjs')]);
-// Refresh resources and the corresponding modified-source archive before compilation.
-run(node,[path.join(client,'scripts/stage-runtime.mjs')]);
-run(node,[path.join(client,'scripts/license-native.mjs')]);
+prepareRuntime({root,client,node,npm,env});
 run(node,[npm,'exec','--yes','--package=@tauri-apps/cli@2.13.1','--','tauri','build','--bundles','app']);
 const config=JSON.parse(fs.readFileSync(path.join(client,'src-tauri/tauri.conf.json'),'utf8'));
 const bundles=fs.realpathSync(path.join(client,'src-tauri/target/release/bundle/macos'));
