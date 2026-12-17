@@ -40,11 +40,11 @@ function savedView(): View {
 
 const scopes = [
   ['active', 'Active', Activity],
-  ['running', 'Running', CirclePlay],
-  ['queued', 'Queued', Clock3],
-  ['servers', 'Servers', Server],
-  ['finished', 'Finished', CircleCheck],
-  ['failed', 'Failed', CircleAlert],
+  ['running', 'Running', CirclePlay, 'var(--busy)'],
+  ['queued', 'Queued', Clock3, 'var(--warn)'],
+  ['servers', 'Servers', Server, 'var(--viz-4)'],
+  ['finished', 'Finished', CircleCheck, 'var(--ok)'],
+  ['failed', 'Failed', CircleAlert, 'var(--err)'],
   ['all', 'All jobs', Layers],
 ] as const;
 
@@ -54,7 +54,8 @@ const views = [
   ['timeline', 'Timeline', ChartGantt],
 ] as const;
 
-function ScopeList({ scope, onChange, list, capped }: {
+function ScopeList({ scope, onChange, list, capped, wide }: {
+  wide: boolean;
   scope: Scope;
   onChange: (scope: Scope) => void;
   list: JobsList;
@@ -69,12 +70,12 @@ function ScopeList({ scope, onChange, list, capped }: {
     }
   }, [scope]);
   return (
-    <div ref={ref} className="jobs-scopes" role="group" aria-label="Job status">
-      {scopes.map(([key, label, Icon]) => (
-        <button key={key} type="button" data-job-scope={key} aria-pressed={scope === key} onClick={() => onChange(key)}>
-          <Icon size={16} aria-hidden />
-          <span>{label}</span>
-          <span className="jobs-count tnum" data-alert={key === 'failed' && counts.failed > 0}>
+    <div ref={ref} className={wide ? 'jobs-scopes grid grid-cols-1 gap-0.5' : 'jobs-scopes'} role="group" aria-label="Job status">
+      {scopes.map(([key, label, Icon, color]) => (
+        <button key={key} type="button" data-job-scope={key} data-nav-row={wide || undefined} aria-pressed={scope === key} onClick={() => onChange(key)} className="flex items-center text-left">
+          <Icon data-nav-icon={wide || undefined} size={16} style={{ color }} aria-hidden />
+          <span className={wide ? 'min-w-0 truncate' : undefined} title={wide ? label : undefined}>{label}</span>
+          <span data-nav-count={wide || undefined} className={wide ? 'ml-auto shrink-0' : 'jobs-count tnum'} data-alert={key === 'failed' && counts.failed > 0}>
             {counts[key]}{capped && (key === 'finished' || key === 'failed' || key === 'all') ? '+' : ''}
           </span>
         </button>
@@ -92,21 +93,21 @@ function ProjectLinks({ list, project }: { list: JobsList; project?: string }) {
     projects.push({ id: project, name: spaces?.find((s) => s.id === project)?.name ?? '…', atWork: 0, total: 0 });
   }
   return (
-    <div className="jobs-projects" role="group" aria-label="Projects">
-      <h2>Projects</h2>
-      <button type="button" aria-pressed={!project} onClick={() => go(jobsHref({}))}>
-        <Boxes size={15} aria-hidden /><span>All projects</span><span className="tnum">{all}</span>
+    <div className="jobs-projects mt-4 grid grid-cols-1 gap-0.5" role="group" aria-label="Projects">
+      <h2 data-nav-group className="mb-0.5 px-2.5">Projects</h2>
+      <button type="button" data-nav-row aria-pressed={!project} onClick={() => go(jobsHref({}))} className="flex items-center text-left">
+        <Boxes data-nav-icon size={16} aria-hidden /><span>All projects</span><span data-nav-count className="ml-auto shrink-0">{all}</span>
       </button>
       {projects.map((p) => (
-        <button key={p.id} type="button" data-job-project={p.id} aria-pressed={project === p.id} onClick={() => go(jobsHref({ project: p.id }))}>
+        <button key={p.id} type="button" data-nav-row data-job-project={p.id} aria-pressed={project === p.id} onClick={() => go(jobsHref({ project: p.id }))} className="flex items-center text-left">
           <SpaceMark s={spaces?.find((s) => s.id === p.id) ?? { name: p.name, color: '' }} size={16} />
           <span translate="no" title={p.name} className="truncate">{p.name}</span>
-          <span className="tnum">{p.total}</span>
+          <span data-nav-count className="ml-auto shrink-0">{p.total}</span>
         </button>
       ))}
       {(none.total > 0 || project === NO_PROJECT) && (
-        <button type="button" aria-pressed={project === NO_PROJECT} onClick={() => go(jobsHref({ project: NO_PROJECT }))}>
-          <Folder size={15} aria-hidden /><span>No project</span><span className="tnum">{none.total}</span>
+        <button type="button" data-nav-row aria-pressed={project === NO_PROJECT} onClick={() => go(jobsHref({ project: NO_PROJECT }))} className="flex items-center text-left">
+          <Folder data-nav-icon size={16} aria-hidden /><span>No project</span><span data-nav-count className="ml-auto shrink-0">{none.total}</span>
         </button>
       )}
     </div>
@@ -300,18 +301,22 @@ export function JobsPage() {
       </div>
     );
   }
-  const scopesNav = <ScopeList scope={scope} onChange={setScope} list={shown} capped={capped} />;
+  const scopesNav = <ScopeList scope={scope} onChange={setScope} list={shown} capped={capped} wide={wide} />;
   const clear = history && scope !== 'all' && (
     <Button size="sm" variant="ghost" icon={<Trash2 size={13} />} onClick={() => void clearHistory()} className="text-fg-3">Clear history</Button>
   );
   return (
     <div data-i18n="jobs" className="jobs-workspace" data-wide={wide}>
       {wide && (
-        <NavPane className="@container">
-          <aside className="jobs-sidebar h-full min-h-0 w-full">
-            <h1 data-tip="jobs">Jobs</h1>
-            {scopesNav}
-            <ProjectLinks list={projectList} project={project} />
+        <NavPane>
+          <aside className="jobs-sidebar flex h-full min-h-0 w-full flex-col border-r border-line">
+            <div data-nav-head>
+              <h1 data-tip="jobs" data-nav-title className="flex-1">Jobs</h1>
+            </div>
+            <div data-nav-list className="min-h-0 flex-1 overflow-y-auto [overflow-wrap:anywhere]">
+              {scopesNav}
+              <ProjectLinks list={projectList} project={project} />
+            </div>
           </aside>
         </NavPane>
       )}

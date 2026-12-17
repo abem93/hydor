@@ -296,9 +296,9 @@ function NewAgentMenu({ onImport, onInstall }: { onImport: () => void; onInstall
   const btn = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <Button ref={btn} data-tip="assistants" size="sm" variant="primary" icon={<Plus size={15} />} title="New agent" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        New
-        <ChevronDown size={14} className="-mr-1 opacity-70" />
+      <Button ref={btn} data-tip="assistants" size="sm" variant="primary" icon={<Plus size={15} />} title="New agent" className="@max-[235px]/nav-head:w-8 @max-[235px]/nav-head:px-0" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span className="@max-[235px]/nav-head:sr-only">New</span>
+        <ChevronDown size={14} className="-mr-1 opacity-70 @max-[235px]/nav-head:hidden" />
       </Button>
       <Popover anchor={btn} open={open} onClose={() => setOpen(false)} align="end" width={270}>
         <MenuItem icon={<Sparkles size={15} />} onClick={() => (setOpen(false), go('/agents?new=1'))}>
@@ -354,7 +354,7 @@ function AgentRoster({ path }: { path: string }) {
   const filtered = place.key !== 'all' || program !== 'all' || !!find.trim();
   const clear = () => go('/agents');
   const open = (key: string, schedules = false) => go(rosterAddress(place.key, program, find, `/agents/${enc(key)}`, schedules));
-  const filters = <AgentFilters roster={roster} close={() => setFiltersOpen(false)} />;
+  const closeFilters = () => setFiltersOpen(false);
   const actions = (
     <NewAgentMenu onImport={() => setImporting(true)} onInstall={() => setInstalling(true)} />
   );
@@ -393,7 +393,9 @@ function AgentRoster({ path }: { path: string }) {
     <div data-i18n="agents" className="flex h-full min-h-0">
       {wide && (
         <SideColumn label="Roster" actions={actions}>
-          <ColumnScroll className="px-3 pt-1 pb-4">{filters}</ColumnScroll>
+          <ColumnScroll data-nav-list>
+            <AgentFilters column roster={roster} close={closeFilters} />
+          </ColumnScroll>
         </SideColumn>
       )}
       <div className="@container flex min-h-0 min-w-0 flex-1 flex-col">
@@ -454,8 +456,8 @@ function AgentRoster({ path }: { path: string }) {
             )}
           </div>
         </div>
-        <Dialog open={filtersOpen && !sidebar} title="Filter" label="Filter" onClose={() => setFiltersOpen(false)} part="agents" width={380}>
-          {filters}
+        <Dialog open={filtersOpen && !sidebar} title="Filter" label="Filter" onClose={closeFilters} part="agents" width={380}>
+          <AgentFilters roster={roster} close={closeFilters} />
         </Dialog>
         <AgentDialog open={making} project={forProject} onClose={() => go(back, true)} onSaved={(a) => go(`/agents/${enc(a.id)}`)} />
         <AgentDialog open={!!edit} value={edit} onClose={() => setEdit(null)} onSaved={(a) => (loadActivity(), a.id !== id && go(`/agents/${enc(a.id)}`))} />

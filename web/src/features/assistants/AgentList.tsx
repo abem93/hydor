@@ -101,7 +101,7 @@ function ProgramIcon({ program, name }: { program: ProgramKey; name: string }) {
     <AgentIcon agent={program === 'claude' || program === 'codex' ? program : 'acp'} name={name} size={16} />;
 }
 
-export function AgentFilters({ roster, close }: { roster: Roster; close: () => void }) {
+export function AgentFilters({ roster, close, column }: { roster: Roster; close: () => void; column?: boolean }) {
   const { place, program, places, scope, choices } = roster;
   const pick = (url: string) => {
     close();
@@ -110,28 +110,29 @@ export function AgentFilters({ roster, close }: { roster: Roster; close: () => v
   const buttons = (options: Filter[], byProgram = false) => options.map(({ key, label, icon, count, authored }) => {
     const selected = key === (byProgram ? program : place.key);
     return (
-      <button key={key} type="button" aria-pressed={selected}
+      <button key={key} type="button" data-nav-row={column} aria-pressed={selected}
         onClick={() => pick(byProgram ? rosterAddress(place.key, key, roster.find) : rosterAddress(key, program, roster.find))}
-        className={cx('flex min-h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[13.5px] max-md:min-h-11',
+        className={column ? 'flex items-center text-left' : cx('flex min-h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[13.5px] max-md:min-h-11',
           selected ? 'bg-accent-soft font-semibold text-accent' : 'text-fg-2 hover:bg-bg-2 hover:text-fg')}>
-        <span aria-hidden className="flex w-5 shrink-0 justify-center">{icon}</span>
+        <span aria-hidden data-nav-icon={column} className={column ? 'flex items-center justify-center' : 'flex w-5 shrink-0 justify-center'}>{icon}</span>
         <span translate={authored ? 'no' : undefined} title={label} className="min-w-0 flex-1 truncate">{label}</span>
-        <span className={cx('tnum text-[12px]', !selected && 'text-fg-3')}>{count}</span>
+        <span data-nav-count={column} className={column ? undefined : cx('tnum text-[12px]', !selected && 'text-fg-3')}>{count}</span>
       </button>
     );
   });
+  const heading = column ? 'mt-4 mb-1 px-2.5 wrap-anywhere' : 'mx-2.5 mt-3.5 border-t border-line pt-3 pb-1 text-[13px] font-semibold text-fg-2';
   return (
-    <nav aria-label="Places in Agents" className="space-y-0.5">
+    <nav aria-label="Places in Agents" className={column ? '[&>button+button]:mt-0.5' : 'space-y-0.5'}>
       {buttons(places)}
-      <h2 className="mx-2.5 mt-3.5 border-t border-line pt-3 pb-1 text-[13px] font-semibold text-fg-2">Programs</h2>
+      <h2 data-nav-group={column} className={heading}>Programs</h2>
       {buttons(choices, true)}
       {scope.length > 0 && <>
-        <h2 className="mx-2.5 mt-3.5 border-t border-line pt-3 pb-1 text-[13px] font-semibold text-fg-2">Where they work</h2>
+        <h2 data-nav-group={column} className={heading}>Where they work</h2>
         {buttons(scope)}
       </>}
-      <div className="mx-2.5 my-3 border-t border-line" />
-      <button type="button" onClick={() => pick('/agents/schedules')} className="flex h-9 w-full items-center gap-3 rounded-lg px-3 text-[13.5px] text-fg-2 hover:bg-bg-2 hover:text-fg">
-        <CalendarDays size={16} />Schedules
+      <div className={column ? 'h-4' : 'mx-2.5 my-3 border-t border-line'} />
+      <button type="button" data-nav-row={column} onClick={() => pick('/agents/schedules')} className={column ? 'flex items-center text-left wrap-anywhere' : 'flex h-9 w-full items-center gap-3 rounded-lg px-3 text-[13.5px] text-fg-2 hover:bg-bg-2 hover:text-fg'}>
+        <CalendarDays data-nav-icon={column} size={16} />Schedules
       </button>
     </nav>
   );

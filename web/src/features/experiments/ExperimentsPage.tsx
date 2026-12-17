@@ -423,7 +423,7 @@ export function ExperimentsPage() {
   return (
     // data-i18n: the page's own words where they mean something else elsewhere ("Run" is a run here, not "to run").
     <div data-i18n="experiments" className="flex h-full min-h-0 flex-col">
-      {!detailOnPhone && <PageHeader title="Experiments" actions={actions} />}
+      {!detailOnPhone && <PageHeader navigation={wide} title="Experiments" actions={actions} />}
       <div className="flex min-h-0 flex-1">
         {wide && (
           <NavPane>

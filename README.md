@@ -309,7 +309,7 @@ On a Mac, the app puts the command on your PATH by itself.
   recent sessions and open when there are none.
 - While a new session starts, you can draft a follow-up and send it when ready.
 - The [message queue](docs/guide/02-sessions.md#manage-the-queue) previews the next message. Open it to read, edit or reorder waiting messages. If delivery is paused, resume the queue or send just one message.
-- Drag the right edge of a desktop sidebar to resize it. Hydor remembers that width as you switch sections and reopen the app.
+- Desktop sidebars share a layout and width. Drag the right edge to resize them or focus the edge and use the arrow keys. Hydor remembers your choice when you reopen the app.
 - [Sessions](docs/guide/02-sessions.md#follow-the-work-in-a-session) open directly in the conversation.
   Switch sessions in the sidebar or the phone drawer. The header names the program. **Details** includes
   **Output** and **Activity**. The [session plan](docs/guide/02-sessions.md#the-plan) shows active and upcoming
@@ -403,7 +403,8 @@ On a Mac, the app puts the command on your PATH by itself.
 - [Web search](docs/search-providers.md) follows your provider order across agents and subagents. Naget Search is first by default. Only a provider failure triggers a fallback.
 - Research with cited sources, deep research reports, and a browser you can watch and take over
   ([research](docs/guide/08-research.md)). In the desktop apps that browser runs inside the app, with nothing to install.
-- **A browser of your own** in the desktop app: tabs, an address bar that finds your tabs, bookmarks and history by
+- **A browser of your own** in the desktop app, with your home page preloaded when you start there,
+  an address bar that finds your tabs, bookmarks and history by
   what a page is about, an ad and tracker blocker that hides cookie banners, private tabs, pages translated into your
   language or said in simpler words, reader view with reading aids, a paper’s page saved to your project with its PDF
   and what cites it, two pages side by side, tabs that sleep to save memory, one question about several tabs,

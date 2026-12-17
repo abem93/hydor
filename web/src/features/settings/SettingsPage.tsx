@@ -201,9 +201,10 @@ function LearnMore({ id }: { id: SettingsSection }) {
 }
 
 type OpenSetting = (id: SettingsSection, find?: string) => void;
+type DirectoryProps = { current: SettingsSection | null; onOpen: OpenSetting; column?: boolean };
 
 /** These are links to the real preferences. Values follow this device, including changes made by an agent. */
-function PreferenceLinks({ onOpen }: { onOpen: OpenSetting }) {
+function PreferenceLinks({ onOpen, column }: Pick<DirectoryProps, 'onOpen' | 'column'>) {
   const theme = useUI((s) => s.theme);
   const motion = useUI((s) => s.motion);
   const size = useUI((s) => s.textSize);
@@ -214,19 +215,20 @@ function PreferenceLinks({ onOpen }: { onOpen: OpenSetting }) {
     { label: 'Text size', icon: Type, value: { default: 'Default', large: 'Large', larger: 'Larger' }[size], part: 'textsize' },
   ];
   return (
-    <div className="grid grid-cols-2 gap-2 md:grid-cols-1 md:gap-0.5">
+    <div className={column ? '@container/preferences space-y-0.5' : 'grid grid-cols-2 gap-2'}>
       {links.map(({ label, icon: Icon, value, literal, part }) => (
         <button
           key={label}
           type="button"
+          data-nav-row={column}
           onClick={() => onOpen('general', label)}
-          className="flex min-h-9 min-w-0 flex-col items-start gap-1 rounded-xl border border-line bg-sidebar p-3 text-left text-[13.5px] text-fg-2 transition-colors hover:bg-bg-2 hover:text-fg md:flex-row md:items-center md:gap-2 md:rounded-lg md:border-0 md:bg-transparent md:px-2.5 md:py-1.5"
+          className={column ? 'flex min-w-0 items-center text-left' : 'flex min-h-9 min-w-0 flex-col items-start gap-1 rounded-xl border border-line bg-sidebar p-3 text-left text-[13.5px] text-fg-2 transition-colors hover:bg-bg-2 hover:text-fg'}
         >
-          <span className="flex min-w-0 items-center gap-2 font-medium wrap-anywhere md:gap-2.5">
-            <Icon size={16} className="shrink-0 text-accent" aria-hidden />
+          <span className={cx('flex min-w-0 items-center wrap-anywhere', column ? 'gap-2.5' : 'gap-2 font-medium')}>
+            <Icon data-nav-icon={column} size={16} className={column ? undefined : 'shrink-0 text-accent'} aria-hidden />
             {label}
           </span>
-          <span data-i18n={part} translate={literal ? 'no' : undefined} className="max-w-full truncate pl-6 text-[12.5px] text-fg-3 md:ml-auto md:pl-0">{value}</span>
+          <span data-i18n={part} translate={literal ? 'no' : undefined} className={cx('max-w-full truncate text-fg-3', column ? 'ml-auto text-[12px] @max-[215px]/preferences:sr-only' : 'pl-6 text-[12.5px]')}>{value}</span>
         </button>
       ))}
     </div>
@@ -234,42 +236,44 @@ function PreferenceLinks({ onOpen }: { onOpen: OpenSetting }) {
 }
 
 /** One directory on phones and in the desktop column. Keep the catalog's order, including feature sections. */
-function DirectoryGroup({ group, current, onOpen }: { group: { label: string; items: SectionDef[] }; current: SettingsSection | null; onOpen: OpenSetting }) {
+function DirectoryGroup({ group, current, onOpen, column }: DirectoryProps & { group: { label: string; items: SectionDef[] } }) {
   const [expanded, setExpanded] = useState(true);
   const active = group.items.some((d) => d.id === current);
   useEffect(() => {
     if (active) setExpanded(true);
   }, [current, active]);
   return (
-    <div className="pt-3 md:border-t md:border-line md:pt-2">
+    <div className={column ? undefined : 'pt-3'}>
       <h2>
         <button
           type="button"
+          data-nav-group={column}
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
-          className="flex min-h-11 w-full items-center gap-2 rounded-lg px-1 text-left text-[15px] font-semibold tracking-tight hover:bg-bg-2 md:min-h-9 md:px-2.5 md:text-[14px]"
+          className={cx('flex w-full items-center gap-2 rounded-lg text-left hover:bg-bg-2', column ? 'min-h-6 px-2.5' : 'min-h-11 px-1 text-[15px] font-semibold tracking-tight')}
         >
           <span className="min-w-0 wrap-anywhere">{group.label}</span>
-          <span className="ml-auto text-[12px] font-normal text-fg-3 tabular-nums">{group.items.length}</span>
+          <span data-nav-count={column} className={column ? 'ml-auto' : 'ml-auto text-[12px] font-normal text-fg-3 tabular-nums'}>{group.items.length}</span>
           <ChevronDown size={15} className={cx('shrink-0 text-fg-3', !expanded && '-rotate-90')} aria-hidden />
         </button>
       </h2>
       {expanded && (
-        <div className="divide-y divide-line rounded-xl border border-line bg-sidebar md:mt-1 md:space-y-0.5 md:divide-none md:border-0 md:bg-transparent">
+        <div className={column ? 'mt-1 space-y-0.5' : 'divide-y divide-line rounded-xl border border-line bg-sidebar'}>
           {group.items.map((d) => {
             const selected = current === d.id;
             return (
               <button
                 key={d.id}
                 type="button"
+                data-nav-row={column}
                 onClick={() => onOpen(d.id)}
                 aria-current={selected ? 'page' : undefined}
-                className={cx(
-                  'flex min-h-9.5 w-full items-center gap-3 px-3 py-3 text-left text-[14px] transition-colors first:rounded-t-[11px] last:rounded-b-[11px] md:gap-2.5 md:rounded-[9px] md:px-2.5 md:py-1.5 md:text-[13.5px]',
-                  selected ? 'bg-accent-soft font-medium text-fg ring-1 ring-accent/20 ring-inset' : 'text-fg md:text-fg-2 hover:bg-bg-2 hover:text-fg',
+                className={column ? 'flex items-center text-left' : cx(
+                  'flex min-h-9.5 w-full items-center gap-3 px-3 py-3 text-left text-[14px] transition-colors first:rounded-t-[11px] last:rounded-b-[11px]',
+                  selected ? 'bg-accent-soft font-medium text-fg ring-1 ring-accent/20 ring-inset' : 'text-fg hover:bg-bg-2 hover:text-fg',
                 )}
               >
-                <d.icon size={16} className={cx('shrink-0 text-accent', !selected && 'md:text-fg-3')} aria-hidden />
+                <d.icon data-nav-icon={column} size={16} className={column ? undefined : 'shrink-0 text-accent'} aria-hidden />
                 <span className="min-w-0 flex-1 wrap-anywhere">
                   <span data-i18n={d.part} className="block">{d.label}</span>
                   <span className="mt-0.5 line-clamp-2 text-[12.5px] text-fg-3 md:hidden">{d.sub}</span>
@@ -299,7 +303,7 @@ function searchIndex() {
   return entries;
 }
 
-function SettingsDirectory({ current, onOpen }: { current: SettingsSection | null; onOpen: OpenSetting }) {
+function SettingsDirectory({ current, onOpen, column }: DirectoryProps) {
   const [query, setQuery] = useState('');
   const field = useRef<HTMLInputElement>(null);
   const nav = useRef<HTMLElement>(null);
@@ -323,7 +327,10 @@ function SettingsDirectory({ current, onOpen }: { current: SettingsSection | nul
   }, [current, q]);
   return (
     <>
-      <div className="mx-3 mt-3 mb-3 flex h-11 shrink-0 items-center gap-2 rounded-[10px] border border-line-2 bg-panel pr-1 pl-3 text-fg-3 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15 md:mt-1 md:h-9">
+      <div data-nav-search={column} className={cx(
+        'flex shrink-0 items-center gap-2 pr-1 text-fg-3 focus-within:ring-2 focus-within:ring-accent/15',
+        column ? 'mx-2.5 mt-2 pl-2.5' : 'm-3 h-11 rounded-[10px] border border-line-2 bg-panel pl-3 focus-within:border-accent',
+      )}>
         <Search size={15} className="shrink-0" aria-hidden />
         <input
           ref={field}
@@ -332,7 +339,7 @@ function SettingsDirectory({ current, onOpen }: { current: SettingsSection | nul
           autoComplete="off"
           aria-label="Search settings"
           placeholder="Search settings"
-          className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-fg outline-none placeholder:text-fg-3 md:text-[13px] [&::-webkit-search-cancel-button]:hidden"
+          className={cx('h-full min-w-0 flex-1 bg-transparent text-fg outline-none placeholder:text-fg-3 [&::-webkit-search-cancel-button]:hidden', !column && 'text-[16px]')}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {
             if (e.nativeEvent.isComposing) return;
@@ -355,20 +362,22 @@ function SettingsDirectory({ current, onOpen }: { current: SettingsSection | nul
           </IconButton>
         )}
       </div>
-      <ColumnScroll className="px-3 pb-8">
-        <nav aria-label="Settings sections" ref={nav}>
+      <ColumnScroll className={column ? undefined : 'px-3 pb-8'}>
+        <nav aria-label="Settings sections" ref={nav} data-nav-list={column}>
           {q ? (
-            <div>
+            <div className={column ? 'space-y-0.5' : undefined}>
               {results.length === 0 && <p role="status" className="px-2 py-5 text-center text-[13px] text-fg-3">No matches</p>}
               {results.map(({ entry }, i) => (
                 <button
                   key={entry.section.id + ':' + (entry.find ?? '')}
                   type="button"
-                  className={cx('flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left hover:bg-bg-2', i === 0 && 'bg-accent-soft')}
+                  data-nav-row={column}
+                  data-nav-active={i === 0 ? column : undefined}
+                  className={column ? 'flex items-center text-left' : cx('flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left hover:bg-bg-2', i === 0 && 'bg-accent-soft')}
                   onClick={() => choose(entry)}
                 >
-                  <entry.section.icon size={16} className="shrink-0 text-accent" aria-hidden />
-                  <span className="min-w-0 flex-1 text-[13.5px] wrap-anywhere">
+                  <entry.section.icon data-nav-icon={column} size={16} className={column ? undefined : 'shrink-0 text-accent'} aria-hidden />
+                  <span className={cx('min-w-0 flex-1 wrap-anywhere', !column && 'text-[13.5px]')}>
                     <span translate="no" className="block">{entry.title}</span>
                     {entry.find && <span data-i18n={entry.section.part} className="block text-[12px] text-fg-3">{entry.section.label}</span>}
                   </span>
@@ -376,9 +385,9 @@ function SettingsDirectory({ current, onOpen }: { current: SettingsSection | nul
               ))}
             </div>
           ) : (
-            <div className="md:space-y-3">
-              <PreferenceLinks onOpen={onOpen} />
-              {groups().map((group) => <DirectoryGroup key={group.label} group={group} current={current} onOpen={onOpen} />)}
+            <div className={column ? 'space-y-4' : undefined}>
+              <PreferenceLinks column={column} onOpen={onOpen} />
+              {groups().map((group) => <DirectoryGroup key={group.label} column={column} group={group} current={current} onOpen={onOpen} />)}
             </div>
           )}
         </nav>
@@ -443,7 +452,7 @@ function HostSettings({ section, cwd: cwdParam, agent: agentParam }: { section: 
     };
   }, [findWords, current]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const directory = <SettingsDirectory current={current} onOpen={open} />;
+  const directory = <SettingsDirectory column={!mobile || undefined} current={current} onOpen={open} />;
   const title = page ? (
     <span className="inline-flex max-w-full items-center gap-2 align-middle">
       {!mobile && (

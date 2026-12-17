@@ -40,8 +40,8 @@ export function ProjectNav({ projects, value, onChange, narrow }: {
   }
 
   return (
-    <div className="xpn-nav" role="group" aria-label="Projects">
-      <h2>Projects</h2>
+    <div className="min-w-0 shrink-0" role="group" aria-label="Projects">
+      <h2 data-nav-group className="mb-1 px-2.5">Projects</h2>
       <div className="xpn-list">
         {[all, ...projects].map((p) => {
           const active = p.id === value;
@@ -52,16 +52,19 @@ export function ProjectNav({ projects, value, onChange, narrow }: {
               key={p.id}
               ref={active ? selected : undefined}
               type="button"
+              data-nav-row
+              className="flex min-w-0 items-center text-start"
               data-run-project={p.id}
               aria-pressed={active}
               onClick={() => onChange(p.id)}
             >
-              <span className="xpn-mark" aria-hidden translate="no">
-                {p.id === '' ? <Boxes size={17} /> : p.id === '*' ? <Folder size={17} /> :
-                  <SpaceMark s={marks.get(p.id) ?? { name, color: '' }} size={17} />}
+              <span data-nav-icon className="flex text-fg-3" aria-hidden translate="no">
+                {p.id === '' ? <Boxes size={16} /> : p.id === '*' ? <Folder size={16} /> :
+                  <SpaceMark s={marks.get(p.id) ?? { name, color: '' }} size={16} />}
               </span>
-              <span className="xpn-name" translate={p.id && p.id !== '*' ? 'no' : undefined} title={name}>{name}</span>
-              <span className="xpn-count" data-running={p.running > 0} title={count}>
+              <span className="truncate" translate={p.id && p.id !== '*' ? 'no' : undefined} title={name}>{name}</span>
+              <span data-nav-count className="ms-auto flex shrink-0 items-center gap-1.5" title={count}>
+                {p.running > 0 && <span aria-hidden className="size-1.5 rounded-full bg-ok" />}
                 <span aria-hidden>{p.running || p.total}</span>
                 <span className="sr-only">{count}</span>
               </span>

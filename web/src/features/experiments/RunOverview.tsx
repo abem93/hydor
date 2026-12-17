@@ -46,8 +46,8 @@ export type Overview = ReturnType<typeof useRunOverview>;
 export function GroupSwitch({ view }: { view: Overview }) {
   return (
     <div className="xpo-switch" role="group" aria-label="Group by">
-      <button type="button" data-group="status" aria-pressed={!view.byProject} onClick={() => view.setByProject(false)}><List size={15} />By status</button>
-      <button type="button" data-group="project" aria-pressed={view.byProject} onClick={() => view.setByProject(true)}><Boxes size={15} />By project</button>
+      <button type="button" data-group="status" title="By status" aria-pressed={!view.byProject} onClick={() => view.setByProject(false)}><List size={15} /><span className="@max-[540px]/nav-actions:sr-only">By status</span></button>
+      <button type="button" data-group="project" title="By project" aria-pressed={view.byProject} onClick={() => view.setByProject(true)}><Boxes size={15} /><span className="@max-[540px]/nav-actions:sr-only">By project</span></button>
     </div>
   );
 }

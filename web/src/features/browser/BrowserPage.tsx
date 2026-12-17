@@ -318,8 +318,8 @@ function BarLead({ open, onNew }: { open: boolean; onNew: () => void }) {
   const { width } = useNavWidth();
   const connected = useApp((s) => s.connected);
   return (
-    <div className={cx('flex h-[46px] shrink-0 items-center gap-1 border-r border-line pr-2', open ? 'pl-4' : 'border-b pl-2')} style={open ? { width } : undefined}>
-      <h1 className={open ? 'min-w-0 flex-1 truncate text-[15px] font-semibold tracking-tight' : 'sr-only'}>Browser</h1>
+    <div data-nav-head={open || undefined} className={cx('border-r border-line', !open && 'flex h-[46px] shrink-0 items-center gap-1 border-b px-2')} style={open ? { width } : undefined}>
+      <h1 data-nav-title={open || undefined} className={open ? 'flex-1' : 'sr-only'}>Browser</h1>
       {open && !connected && (
         <span title="Reconnecting…" className="px-1 text-warn">
           <WifiOff size={15} />

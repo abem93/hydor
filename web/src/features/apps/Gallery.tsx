@@ -16,8 +16,8 @@ import { go } from '../../lib/nav';
 import { toastError, useUI } from '../../lib/store';
 import { Button, cx, Empty, IconButton, MenuItem, Popover, Throbber, useMediaQuery } from '../../components/ui';
 import { ColumnScroll } from '../layout/ColumnScroll';
-import { PageHeader } from '../layout/PageHeader';
 import { PlaceRow } from '../layout/PlaceRow';
+import { PageHeader } from '../layout/PageHeader';
 import { SideColumn } from '../layout/SideColumn';
 import { ConnectedApps, type ConnTab } from '../connections/ConnectedApps';
 import { useConn } from '../connections/store';
@@ -59,9 +59,9 @@ function NewAppMenu({ onAddWeb, onChoose, onInstall }: { onInstall: () => void; 
   const btn = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <Button ref={btn} size="sm" variant="primary" icon={<Plus size={15} />} title="New app" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+      <Button ref={btn} size="sm" variant="primary" icon={<Plus size={15} />} title="New app" className="@max-[235px]/nav-head:w-8 @max-[235px]/nav-head:px-0" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <span className="@max-[235px]/nav-head:sr-only">New app</span>
-        <ChevronDown size={14} className="-mr-1 opacity-70" />
+        <ChevronDown size={14} className="-mr-1 opacity-70 @max-[235px]/nav-head:hidden" />
       </Button>
       <LibraryMenu anchor={btn} open={open} onClose={() => setOpen(false)} align="end" width={290}>
         {onChoose && (
@@ -377,19 +377,22 @@ function Places({ place, onPlace, groups, wide }: { place: Place; onPlace: (p: P
     </label>
   );
   const section = ({ title, rows }: Group) => (
-    <section key={title} className="space-y-0.5 [&>button]:h-8">
-      {title !== 'Library' && <h2 className="mb-2 px-2.5 text-[13px] font-semibold tracking-tight text-fg-2">{title}</h2>}
-      {rows.map(({ place: p, label, icon: Icon, count, mine }) => (
-        <PlaceRow key={p} on={place === p} icon={<Icon size={16} className={place === p ? 'text-accent' : 'text-fg-3'} />} label={label} mine={mine} count={count} onClick={() => onPlace(p)} />
-      ))}
+    <section key={title}>
+      {title !== 'Library' && <h2 data-nav-group className="mb-1 px-2.5 wrap-anywhere">{title}</h2>}
+      <div className="space-y-0.5">
+        {rows.map(({ place: p, label, icon: Icon, count, mine }) => (
+          <PlaceRow key={p} active={place === p} icon={<Icon size={16} />} label={label}
+            literal={mine} count={count || undefined} onClick={() => onPlace(p)} />
+        ))}
+      </div>
     </section>
   );
   return (
     <nav aria-label="Places in Apps" className="flex min-h-0 flex-1 flex-col">
-      <ColumnScroll className="space-y-4 px-3 pt-2 pb-4 [&>section+section]:border-t [&>section+section]:border-line [&>section+section]:pt-4">
+      <ColumnScroll data-nav-list className="space-y-4">
         {groups.slice(0, -1).map(section)}
       </ColumnScroll>
-      <div className="mx-3 border-t border-line py-3">{section(groups[groups.length - 1])}</div>
+      <div className="mx-2.5 border-t border-line pt-4 pb-3">{section(groups[groups.length - 1])}</div>
     </nav>
   );
 }

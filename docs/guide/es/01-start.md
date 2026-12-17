@@ -37,7 +37,7 @@ En una computadora, la barra de iconos siempre está. En un teléfono no hay bar
 
 En la computadora, arrastra el borde derecho de cualquier columna de navegación de la izquierda para cambiar su ancho. Si usas el teclado, pulsa Tab hasta que el borde tenga el foco y luego pulsa ← o →.
 
-Todas las columnas de navegación de la izquierda usan el último ancho que elegiste en este navegador (de 180 a 560 píxeles). Si falta espacio, la columna se estrecha temporalmente. Al ampliar la ventana, la columna recupera el ancho que elegiste en cuanto hay espacio suficiente.
+En cada barra lateral del ordenador, una fila resaltada indica la selección actual. Todas las columnas de navegación de la izquierda usan el último ancho que elegiste en este navegador (de 180 a 560 píxeles). Si falta espacio, la columna se estrecha temporalmente. Al ampliar la ventana, la columna recupera el ancho que elegiste en cuanto hay espacio suficiente.
 
 ### La barra de iconos
 

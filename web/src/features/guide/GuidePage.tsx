@@ -199,7 +199,7 @@ export function GuidePage() {
   );
   const sideColumn = column && (
     <SideColumn label="Help">
-      <ColumnScroll className="px-3 pt-1 pb-4">
+      <ColumnScroll data-nav-list>
         <HelpPlaces {...places} />
       </ColumnScroll>
     </SideColumn>

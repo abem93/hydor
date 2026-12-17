@@ -29,6 +29,8 @@ export interface RepoCtx {
   reload: () => Promise<void>;
   /** Wide enough for a list and what is picked in it side by side. */
   wide: boolean;
+  /** Repository controls are beside the diff, outside the full-width drawer. */
+  docked: boolean;
   phone: boolean;
   sel: { file: string | null; c: string | null; stash: string | null };
   /** Opens a tab, or something in it; `push` adds a step to Back (a page of its own). */
@@ -184,29 +186,33 @@ export function RepoView({ path, onChanged, onBack, onRemoved, picker, actions }
       </>,
     );
 
-  const ctx: RepoCtx = { repo, apply, reload: load, wide, phone, sel, open, confirm };
+  const ctx: RepoCtx = { repo, apply, reload: load, wide, docked, phone, sel, open, confirm };
   const tabs = [
     { value: 'changes' as const, icon: <Files size={15} />, label: <span data-intro="git-changes">Changes</span>, title: 'Changes' },
     { value: 'history' as const, icon: <History size={15} />, label: <span data-intro="git-history">History</span>, title: 'History' },
     { value: 'branches' as const, icon: <GitBranch size={15} />, label: <span data-intro="git-branches">Branches</span>, title: 'Branches' },
     { value: 'stashes' as const, icon: <PackageOpen size={15} />, label: <span><span>Stashes</span>{repo.stashes.length > 0 && <span className="tnum ml-1 text-accent">{repo.stashes.length}</span>}</span>, title: 'Stashes' },
   ];
+  // Keep all four controls together, even when they need their own line below the title.
+  const stackActions = docked && navWidth < 268;
+  const title = <h2 data-nav-title={docked || undefined} className={docked ? 'flex-1' : 'min-w-0 flex-1 truncate px-1.5 text-[13px] font-semibold'}>Repository</h2>;
   const navigation = (
     <aside
       aria-label="Repository"
-      className={cx('min-h-0 shrink-0 flex-col overflow-y-auto bg-bg-1', docked ? 'git-nav flex h-full w-full border-r border-line' : sidebar ? 'flex w-full' : 'hidden')}
+      className={cx('min-h-0 shrink-0 flex-col overflow-y-auto', docked ? 'git-nav flex h-full w-full border-r border-line' : sidebar ? 'flex w-full bg-bg-1' : 'hidden')}
       onKeyDown={(e) => {
         if (sidebar && e.key === 'Escape' && e.currentTarget.contains(e.target as Node)) setShowFiles(false);
       }}
     >
-      <div className="git-nav-heading flex min-h-[46px] shrink-0 items-center gap-0.5 px-2">
+      <div data-nav-head={(docked && !stackActions) || undefined}
+        className={cx('shrink-0', !docked && 'flex min-h-[46px] items-center gap-0.5 px-2')}>
         {onBack && <IconButton label="All repositories" onClick={onBack}><ArrowLeft size={17} /></IconButton>}
-        <h2 className="min-w-0 flex-1 truncate px-1.5 text-[13px] font-semibold">Repository</h2>
-        {actions}
+        {stackActions ? <div data-nav-head>{title}</div> : title}
+        {docked ? <div className={cx('flex shrink-0 items-center gap-1', stackActions && 'justify-between px-2.5 pt-2')}>{actions}</div> : actions}
         {sidebar && <WorkspaceSearch />}
         {sidebar && <IconButton ref={closeButton} label="Close" onClick={() => setShowFiles(false)}><X size={17} /></IconButton>}
       </div>
-      <div className="shrink-0 space-y-2 px-3 pb-2">
+      <div className={cx('shrink-0 space-y-2 pb-2', docked ? 'px-2.5 pt-2' : 'px-3')}>
         {picker}
         <BranchSwitcher repo={repo} apply={apply} confirm={confirm} />
         <div data-intro="git-sync" className="flex flex-wrap items-center gap-1">

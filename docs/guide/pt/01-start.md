@@ -37,7 +37,7 @@ No computador, a barra de ícones está sempre presente. No celular não há bar
 
 No computador, arraste a borda direita de qualquer coluna de navegação à esquerda para ajustar a largura. Para usar o teclado, pressione Tab até que a borda receba o foco e depois pressione ← ou →.
 
-Todas as colunas de navegação à esquerda usam a última largura que você definiu neste navegador (de 180 a 560 pixels). Se faltar espaço, a coluna fica temporariamente mais estreita. Quando você amplia a janela, a coluna volta à largura escolhida assim que há espaço suficiente.
+No computador, uma linha destacada indica a seleção atual em cada barra lateral. Todas as colunas de navegação à esquerda usam a última largura que você definiu neste navegador (de 180 a 560 pixels). Se faltar espaço, a coluna fica temporariamente mais estreita. Quando você amplia a janela, a coluna volta à largura escolhida assim que há espaço suficiente.
 
 ### A barra de ícones
 

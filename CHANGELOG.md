@@ -15,7 +15,7 @@ Manage agents and files side by side, follow work across projects and build play
 - Group **Jobs** and **Experiments** by status or project to see progress and reasons for waiting. **System** shows which sessions are using your computer’s resources.
 - Compare plan limits and reset times across accounts in **Usage**. See estimated costs at API prices by program, model or project.
 - Open **Game** in a project to try a playable 2D or 3D starter, inspect scenes and assets, connect a game editor and record tests you can replay.
-- In the desktop app, dictate a request in **Quick ask**, or ask about a page and delegate work from the Browser address bar. Agents can perform groups of browser and computer actions faster. On Mac, closing the window keeps Hydor in the Dock.
+- In the desktop app, dictate a request in **Quick ask**, or ask about a page and delegate work from the Browser address bar. When Browser starts on your home page, Hydor loads it in the background after sign-in. Agents can perform groups of browser and computer actions faster. On Mac, closing the window keeps Hydor in the Dock.
 - **Podcast Studio** reads the full extracted text of supported files in your project’s `podcast/` folder, including PDFs and Office documents. It reports skipped files and stops before drafting if the instructions and sources exceed 28,000 characters. An empty source or delivery note no longer makes a finished script fail.
 
 ## 0.156.0 · 15 December 2026

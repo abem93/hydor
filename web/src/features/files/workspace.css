@@ -5,22 +5,6 @@
   --files-sub: color-mix(in srgb, var(--fg-3) 77%, var(--fg-2));
   --files-selection: linear-gradient(105deg, var(--files-tint), transparent), var(--accent-soft);
 }
-.files-side {
-  background: linear-gradient(165deg, var(--files-tint), transparent 32%), var(--sidebar);
-}
-.files-side .files-place { height: 33px; margin-block: 1px; font-size: 13px; }
-.files-side .files-place > button[aria-current] { font-weight: 590; }
-.files-side .files-place > button[aria-current],
-.files-side .files-place > button:first-child:hover { color: var(--fg); }
-.files-side .files-place:not(:has([aria-current])):hover { background: var(--files-tint); }
-.files-side .files-side-heading button { text-transform: inherit; letter-spacing: inherit; }
-.files-side .files-side-heading {
-  text-transform: uppercase;
-  font-size: 10.5px;
-  font-weight: 650;
-  letter-spacing: .09em;
-  color: var(--files-sub);
-}
 .files-tabs { background: color-mix(in srgb, var(--bg) 45%, var(--sidebar)); }
 .files-tab {
   display: flex;
@@ -56,7 +40,7 @@
 .files-tab:not(:has([aria-current])):hover { background: var(--files-tint); color: var(--fg); }
 .files-tab .files-close { width: 24px; height: 24px; }
 .files-workspace .files-lit { background: var(--accent-soft); color: var(--accent); }
-.files-side .files-place:has([aria-current]), .files-workspace .files-selected {
+.files-workspace .files-selected {
   background: var(--files-selection);
   box-shadow: inset 0 0 0 1px var(--files-edge);
   color: var(--fg);

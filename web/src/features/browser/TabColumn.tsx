@@ -35,10 +35,10 @@ function markdownLink(title: string, url: string): string {
 function Label({ children, open, onToggle, hint, actions, icon, tone }: { children: string; open: boolean; onToggle: () => void; hint?: string; actions?: ReactNode; icon?: ReactNode; tone?: string }) {
   return (
     <div className="group flex h-7 items-center pr-1.5">
-      <button onClick={onToggle} aria-expanded={open} className={cx('flex h-7 min-w-0 flex-1 items-center gap-2 pl-4 text-left text-[12px] font-medium', tone ?? 'text-fg-2 hover:text-fg')}>
+      <button data-nav-group={!tone || undefined} onClick={onToggle} aria-expanded={open} className={cx('flex h-7 min-w-0 flex-1 items-center gap-2 pl-5 text-left text-[12px] font-medium', tone ?? 'text-fg-2 hover:text-fg')}>
         {icon}
         <span className="truncate">{children}</span>
-        {hint && <span className="tnum text-fg-3">{hint}</span>}
+        {hint && <span data-nav-count>{hint}</span>}
         <span className="flex-1" />
       </button>
       {actions}
@@ -110,6 +110,8 @@ function TabRow({ t, on, watching, onLeave, onMenu, onPick, ghost }: { t: Tab; o
   return (
     <div
       role="tab"
+      data-nav-row={!t.private || undefined}
+      data-nav-active={on || undefined}
       aria-selected={on}
       aria-hidden={ghost || undefined}
       tabIndex={ghost ? -1 : 0}
@@ -138,10 +140,11 @@ function TabRow({ t, on, watching, onLeave, onMenu, onPick, ghost }: { t: Tab; o
       onMouseDown={(e) => e.button === 1 && e.preventDefault()}
       onAuxClick={(e) => e.button === 1 && (e.preventDefault(), void closeTab(t.id))}
       className={cx(
-        'group press flex h-9 cursor-default items-center gap-2 rounded-lg pr-1 pl-2 text-[13px] transition-colors select-none',
+        'group press flex h-9 cursor-default items-center transition-colors select-none',
         ghost && 'pointer-events-none',
         picked && 'ring-1 ring-accent/50 ring-inset',
-        on ? (t.private ? 'bg-codex/12 font-medium text-fg' : 'bg-bg-2 font-medium text-fg') : t.private ? 'bg-codex/5 text-fg-2 hover:bg-codex/10 hover:text-fg' : 'text-fg-2 hover:bg-bg-2/60 hover:text-fg',
+        t.private && 'gap-2.5 rounded-lg px-2.5 text-[13.5px]',
+        t.private && (on ? 'bg-codex/12 font-medium text-fg' : 'bg-codex/5 text-fg-2 hover:bg-codex/10 hover:text-fg'),
       )}
     >
       <span className={cx('flex shrink-0', t.asleep && 'opacity-50')}>
@@ -234,7 +237,7 @@ function GroupHeader({ g, count, over, renaming, onRename, onNew, onMenu }: { g:
           <span translate={g.name ? 'no' : undefined} title={g.name} className={cx('min-w-0 flex-1 truncate font-medium', !g.name && 'text-fg-3')}>
             {g.name || 'Unnamed group'}
           </span>
-          <span className="tnum shrink-0 text-[12px] text-fg-3">{count}</span>
+          <span data-nav-count className="shrink-0">{count}</span>
         </button>
       )}
       {!renaming && (
@@ -490,11 +493,11 @@ export function TabColumn({ view, watching, onWatch, onLeave }: { view: BrowserV
   };
 
   return (
-    <nav aria-label="Browser tabs" className="relative flex h-full shrink-0 flex-col border-r border-line bg-sidebar" style={{ width }}>
+    <nav data-nav-surface aria-label="Browser tabs" className="relative flex h-full shrink-0 flex-col border-r border-line bg-sidebar" style={{ width }}>
       <button
         title={`New tab (${MOD}T)`}
         onClick={() => (watching && onLeave(), setTabsOpen(true), void newTab())}
-        className="press mx-3 mb-1 flex h-9 shrink-0 items-center gap-2 rounded-[10px] border border-line bg-bg-2 px-3 text-left text-[13px] font-medium hover:bg-bg-3"
+        className="press mx-2.5 mt-2 mb-1 flex h-9 shrink-0 items-center gap-2.5 rounded-lg border border-line bg-bg-2 px-2.5 text-left text-[13.5px] font-medium hover:bg-bg-3"
       >
         <Plus size={16} />
         New tab
@@ -573,7 +576,7 @@ export function TabColumn({ view, watching, onWatch, onLeave }: { view: BrowserV
           {tabsOpen && (
             <div
               role="tablist"
-              className={cx('px-1.5', overLoose && 'rounded-lg bg-accent-soft/40')}
+              className={cx('space-y-0.5 px-2.5', overLoose && 'rounded-lg bg-accent-soft/40')}
               // Dropped between the tabs in no group (not on a group): out of its group.
               onDragOver={(e) => e.dataTransfer.types.includes(DRAG) && (e.preventDefault(), setOverLoose(true))}
               onDragLeave={(e) => e.currentTarget === e.target && setOverLoose(false)}

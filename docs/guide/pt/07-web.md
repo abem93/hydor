@@ -398,7 +398,8 @@ Como ele se comporta:
 - As abas dele são páginas reais na janela do app, com a velocidade e as teclas de qualquer navegador, e se conectam diretamente aos sites, como em qualquer navegador.
 - Um menu ou diálogo do app que se abre sobre a página a retira por um instante (uma imagem dela fica visível até que ele se feche).
 - Ele mantém seus logins entre as visitas, em um perfil próprio que nenhum agente pode escolher.
-- Ele abre de novo com as abas que você tinha (até 30; as em branco e as privadas ficam de fora). Com [Colocar abas não usadas para dormir](/guide/web#sleeping-tabs) ativado, só a que estava na frente carrega, e as outras voltam dormindo.
+- Ele abre de novo com as abas que você tinha (até 30; as em branco e as privadas ficam de fora). Com [Suspender abas sem uso](/guide/web#sleeping-tabs) ativado, só a aba que estava em primeiro plano é carregada, e as outras voltam suspensas.
+- Depois que você entra no Hydor neste computador, o app para desktop começa a carregar em segundo plano a página inicial que você escolheu, sem mudar de tela. Isso só acontece quando não há abas para restaurar ou quando a página inicial estava em primeiro plano e as demais abas salvas, se houver, voltam suspensas. Quando você abre o **Navegador**, o Hydor usa essa mesma página. Nos outros casos, o Hydor espera você abrir o **Navegador** para restaurar suas abas como de costume.
 - Suas abas também podem abrir endereços deste computador e da rede dele (um site que você está criando, por exemplo).
 - Se o navegador não consegue iniciar, a página diz por quê, com **Tentar de novo** e **Configurações do navegador**, que abre [Configurações → Navegador](/settings?s=browser).
 
@@ -2020,7 +2021,7 @@ Parar encerra o que o agente está fazendo e retira a permissão de todas as ses
 - "Deixe mais larga a coluna ao lado da página." (arraste a borda esquerda dela; um clique duplo devolve a largura original)
 - "A quais teclas meu navegador responde?" (**Menu** → **Atalhos de teclado**)
 - "Adicione example.org/reports à minha barra de favoritos, em uma pasta chamada Trabalho."
-- "Como mudo o mecanismo de busca ou a página inicial do meu navegador?" (é em **Menu** → **Configurações** na página Navegador: é com você, os agentes não podem mudar)
+- "Como mudo a página inicial que o Hydor às vezes carrega em segundo plano depois que entro no app?" (No **Navegador**, vá a **Menu** → **Configurações** para mudar sua página inicial ou seu mecanismo de busca. Os agentes não podem mudar nenhuma dessas configurações.)
 - "Como permito anúncios em um site no meu navegador?" (a chave **Bloquear anúncios neste site** do escudo, desligada)
 - "Como limpo meu histórico de navegação e os cookies?" (**Configurações do navegador** → **Limpar dados de navegação**; o período vale para o histórico, a lista de downloads guardada com ele e as conversas com IA, não para cookies e arquivos em cache)
 - "Por que a barra de endereço sugere uma página que visitei e que não tem nenhuma das palavras que digitei?" (com a busca por significado ativada, ela também oferece páginas sobre o que você digitou)

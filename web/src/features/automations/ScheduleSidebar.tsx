@@ -83,39 +83,41 @@ export function ScheduleSidebar({ desktop, day, today, tz, pool, items, projects
   onCalendar: () => void;
   onBack: () => void;
 }) {
+  const column = desktop || undefined;
+  const heading = desktop ? 'mb-0.5 px-2.5' : 'scSection';
   const filters = (
-    <aside className={cx('scSide', desktop && 'h-full min-h-0 w-full')} aria-label="Calendar and filters">
+    <aside data-nav-list={column} className={cx('scSide', desktop && 'h-full min-h-0 w-full')} aria-label="Calendar and filters">
       <button type="button" className="scBackRow scLink" onClick={onBack}><ArrowLeft size={16} />Back</button>
       <MiniCalendar key={day} day={day} today={today} onDay={onDay} pool={pool} revision={revision} />
       <div className="scGroup">
-        <h3 className="scSection">Manage</h3>
+        <h3 data-nav-group={column} className={heading}>Manage</h3>
         {(Object.keys(ranges) as Range[]).map((id) => {
           const Icon = icons[id];
           return (
-            <button type="button" className="scSideLink" key={id} onClick={() => onRange(id)} aria-pressed={view === 'agents' && range === id}>
-              <Icon size={16} className={id === 'attention' ? 'text-warn' : 'text-fg-3'} />
-              <span>{ranges[id]}</span><small>{pool.filter((it) => inRange(it, id)).length}</small>
+            <button type="button" data-nav-row={column} className="scSideLink" key={id} onClick={() => onRange(id)} aria-pressed={view === 'agents' && range === id}>
+              <Icon data-nav-icon={column} size={16} className={id === 'attention' ? 'text-warn' : 'text-fg-3'} />
+              <span>{ranges[id]}</span><small data-nav-count={column}>{pool.filter((it) => inRange(it, id)).length}</small>
             </button>
           );
         })}
-        <button type="button" className="scSideLink" aria-pressed={view === 'calendar'} onClick={onCalendar}>
-          <CalendarDays size={16} className="text-fg-3" />Calendar
+        <button type="button" data-nav-row={column} className="scSideLink" aria-pressed={view === 'calendar'} onClick={onCalendar}>
+          <CalendarDays data-nav-icon={column} size={16} className="text-fg-3" />Calendar
         </button>
         <select className="mt-1 w-full rounded-lg border border-line bg-bg p-2 text-[12.5px] text-fg-2" value={source} aria-label="Schedule type" onChange={(e) => onSource(e.target.value as Source)}>
           {(Object.keys(sources) as Source[]).filter((s) => s === 'all' || s === source || items.some((it) => matchesSource(it, s))).map((s) => <option key={s} value={s}>{sources[s]}</option>)}
         </select>
       </div>
       <div className="scGroup">
-        <h3 className="scSection">Projects</h3>
-        <button type="button" className="scSideLink" onClick={() => onProject()} aria-pressed={!project}>
-          <Boxes size={16} className="text-fg-3" />All projects<small>{items.length}</small>
+        <h3 data-nav-group={column} className={heading}>Projects</h3>
+        <button type="button" data-nav-row={column} className="scSideLink" onClick={() => onProject()} aria-pressed={!project}>
+          <Boxes data-nav-icon={column} size={16} className="text-fg-3" />All projects<small data-nav-count={column}>{items.length}</small>
         </button>
         {projects.map((s) => {
           const count = items.filter((it) => it.projects.includes(s)).length;
           if (!count && project !== s.id) return null;
           return (
-            <button key={s.id} type="button" className="scSideLink" aria-pressed={project === s.id} onClick={() => onProject(s.id)}>
-              <Folder size={16} style={{ color: spaceColor(s) }} /><span className="truncate" title={s.name} translate="no">{s.name}</span><small>{count}</small>
+            <button key={s.id} type="button" data-nav-row={column} className="scSideLink" aria-pressed={project === s.id} onClick={() => onProject(s.id)}>
+              <Folder data-nav-icon={column} size={16} style={{ color: spaceColor(s) }} /><span className="truncate" title={s.name} translate="no">{s.name}</span><small data-nav-count={column}>{count}</small>
             </button>
           );
         })}

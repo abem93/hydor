@@ -37,7 +37,7 @@ Die Leiste ist auf einem Computer immer da. Auf dem Handy gibt es keine Leiste: 
 
 Am Computer kannst du die Breite jeder linken Navigationsspalte ändern, indem du an ihrem rechten Rand ziehst. Mit der Tastatur drückst du die Tabulatortaste, bis der Rand den Fokus hat, und dann ← oder →.
 
-Für alle linken Navigationsspalten gilt die Breite, die du zuletzt in diesem Browser eingestellt hast (180 bis 560 Pixel). Bei wenig Platz wird die Spalte vorübergehend schmaler. Wenn du das Fenster wieder verbreiterst, nimmt die Spalte die gewählte Breite an, sobald genug Platz ist.
+Eine hinterlegte Zeile zeigt in jeder Desktop-Seitenleiste die aktuelle Auswahl. Für alle linken Navigationsspalten gilt die Breite, die du zuletzt in diesem Browser eingestellt hast (180 bis 560 Pixel). Bei wenig Platz wird die Spalte vorübergehend schmaler. Wenn du das Fenster wieder verbreiterst, nimmt die Spalte die gewählte Breite an, sobald genug Platz ist.
 
 ### Die Leiste
 

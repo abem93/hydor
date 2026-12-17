@@ -216,9 +216,9 @@ export function GpuMeters({ gpus, runs, onOpen, className }: { gpus: GpuNow[]; r
 }
 
 /** The box that finds an experiment. */
-export function FindBox({ value, onChange, className }: { value: string; onChange: (v: string) => void; className?: string }) {
+export function FindBox({ value, onChange, className, sidebar }: { value: string; onChange: (v: string) => void; className?: string; sidebar?: boolean }) {
   return (
-    <div className={cx('relative', className)}>
+    <div data-nav-search={sidebar} className={cx('relative', className)}>
       <Search size={14} className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-fg-3" />
       <input
         value={value}
@@ -227,7 +227,7 @@ export function FindBox({ value, onChange, className }: { value: string; onChang
         placeholder="Find an experiment"
         aria-label="Find an experiment"
         spellCheck={false}
-        className={cx(inputCls, 'h-8 pr-7 pl-8 text-[13px]')}
+        className={sidebar ? 'h-full w-full bg-transparent pr-7 pl-8 outline-none placeholder:text-fg-3' : cx(inputCls, 'h-8 pr-7 pl-8 text-[13px]')}
       />
       {value && (
         <button type="button" aria-label="Clear" onClick={() => onChange('')} className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-fg-3 hover:bg-bg-2 hover:text-fg-2">
@@ -261,8 +261,10 @@ export function RunCount({ e }: { e: Pick<Entry, 'total' | 'earlier'> }) {
 }
 
 /** The archived experiments, behind a quiet line: each opens, or is brought back. */
-export function ArchivedExperiments({ entries, onOpen, className }: { entries: Entry[]; onOpen: (group: string) => void; className?: string }) {
+export function ArchivedExperiments({ entries, onOpen, className, current }: { entries: Entry[]; onOpen: (group: string) => void; className?: string; current?: string | null }) {
   const [shown, setShown] = useState(false);
+  // Only the desktop sidebar has a current selection. The narrow overview keeps its compact controls.
+  const sidebar = current === undefined ? undefined : true;
   if (!entries.length) return null;
   const back = async (group: string) => {
     try {
@@ -274,15 +276,15 @@ export function ArchivedExperiments({ entries, onOpen, className }: { entries: E
   };
   return (
     <div className={className}>
-      <button type="button" onClick={() => setShown((o) => !o)} aria-expanded={shown} className="flex min-h-8 items-center gap-1 rounded-lg px-2.5 text-[12px] text-fg-3 hover:text-fg-2">
-        {shown ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+      <button type="button" data-nav-row={sidebar} onClick={() => setShown((o) => !o)} aria-expanded={shown} className={cx('flex items-center', !sidebar && 'min-h-8 gap-1 rounded-lg px-2.5 text-[12px] text-fg-3 hover:text-fg-2')}>
+        {shown ? <ChevronDown data-nav-icon={sidebar} size={13} /> : <ChevronRight data-nav-icon={sidebar} size={13} />}
         <span>{`Archived · ${entries.length}`}</span>
       </button>
       {shown &&
         entries.map((e) => (
-          <div key={e.group} className="min-w-0 pb-1">
-            <button type="button" onClick={() => onOpen(e.group)} className="block w-full min-w-0 rounded-lg px-2.5 py-1 text-left hover:bg-bg-1">
-              <span translate="no" className="line-clamp-2 text-[13px] leading-snug break-words text-fg-2">
+          <div key={e.group} className={sidebar ? 'mt-0.5 min-w-0' : 'min-w-0 pb-1'}>
+            <button type="button" data-nav-row={sidebar} aria-current={current === e.group ? 'page' : undefined} onClick={() => onOpen(e.group)} className={cx('block min-w-0 text-left', !sidebar && 'w-full rounded-lg px-2.5 py-1 hover:bg-bg-1')}>
+              <span translate="no" className={cx('line-clamp-2 break-words', !sidebar && 'text-[13px] leading-snug text-fg-2')}>
                 {e.title}
               </span>
             </button>
@@ -301,16 +303,17 @@ function Item({ e, selected, onOpen, depth = 0 }: { e: Found; selected: boolean;
   return (
     <button
       type="button"
+      data-nav-row
       onClick={onOpen}
       aria-current={selected ? 'page' : undefined}
       title={e.group && e.title !== e.group ? `${e.title}\n${e.group}` : e.title || undefined}
       style={depth ? { marginLeft: `${depth * 12}px`, width: `calc(100% - ${depth * 12}px)` } : undefined}
-      className={cx('block w-full min-w-0 rounded-lg px-2.5 py-1.5 text-left transition-colors', depth > 0 && 'border-l border-line', selected ? 'bg-bg-2' : 'hover:bg-bg-1')}
+      className={cx('block min-w-0 text-left transition-colors', depth > 0 && 'border-l border-line')}
     >
-      <div translate="no" className="truncate text-[13px] font-medium text-fg">
+      <div translate="no" className="truncate">
         {e.group ? e.title : <span translate="yes">Runs without an experiment</span>}
       </div>
-      <div className="flex min-w-0 items-center gap-1.5 text-[12px] text-fg-3">
+      <div className="flex min-w-0 items-center gap-1.5 text-[12px] leading-[18px] font-normal text-fg-3">
         {e.viaRuns ? (
           <span className="truncate">{`${e.viaRuns} ${e.viaRuns === 1 ? 'run matches' : 'runs match'}`}</span>
         ) : (
@@ -369,7 +372,9 @@ export function EvaluationLine({ ev, scoring, evolving }: { ev: EvaluationListed
   );
 }
 
-const HEADING = 'truncate px-2.5 pt-2 pb-1 text-[11px] font-medium tracking-wide text-fg-3 uppercase';
+// The list already puts 2px between siblings. Add 2px below a label and 14px before a new group.
+const HEADING = 'mb-0.5 truncate px-2.5';
+const GROUP = 'mt-3.5 first:mt-0';
 
 /**
  * The sidebar: the queue and the GPUs, a box to find an experiment, the Overview, the evaluations (when there are any)
@@ -386,44 +391,47 @@ export function Sidebar({ projects, runs, entries, queue, q, onQ, current, onOve
   const hasCategories = blocks.some((b) => b.label !== null);
   const onOverviewNow = current === null && !evaluation;
   return (
-    <aside className="flex h-full min-h-0 w-full flex-col overflow-y-auto border-r border-line">
-      <div className="shrink-0 space-y-3 px-3 pt-3.5 pb-2">
-        {projects}
-        <div data-intro="exp-queue" className="px-1 space-y-2.5">
-          {projects && <h2 className="border-t border-line pt-3 text-[13px] font-semibold text-fg-2">Compute</h2>}
+    <aside data-nav-list className="flex h-full min-h-0 w-full flex-col gap-4 overflow-y-auto border-r border-line">
+      {projects}
+      <div data-intro="exp-queue" className="shrink-0 px-2.5">
+        {projects && <h2 data-nav-group className="mb-1">Compute</h2>}
+        <div className="space-y-2.5">
           <QueueLine runs={runs ?? []} />
           {queue && <GpuMeters gpus={queue.gpus} runs={runs ?? []} onOpen={onOpenRun} />}
           <AgentHoursLine queue={queue} />
         </div>
-        <FindBox value={q} onChange={onQ} />
       </div>
-      <nav aria-label="Experiments" data-intro={found.length ? 'exp-list' : undefined} className="shrink-0 px-3 pt-1 pb-4">
-        {!projects && <button type="button" onClick={onOverview} aria-current={onOverviewNow ? 'page' : undefined} className={cx('mb-2 flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-left text-[13px] font-medium transition-colors', onOverviewNow ? 'bg-bg-2 text-fg' : 'text-fg-2 hover:bg-bg-1')}>
-          <HomeIcon size={14} className="shrink-0 text-fg-3" />
+      <FindBox sidebar value={q} onChange={onQ} className="shrink-0" />
+      <nav aria-label="Experiments" data-intro={found.length ? 'exp-list' : undefined} className="flex shrink-0 flex-col gap-0.5">
+        {!projects && <button type="button" data-nav-row onClick={onOverview} aria-current={onOverviewNow ? 'page' : undefined} className="flex items-center text-left transition-colors">
+          <HomeIcon data-nav-icon className="text-fg-3" />
           Overview
         </button>}
         {evaluations.length > 0 && (
-          <div data-intro="exp-evals" className="mb-2">
-            <div className={HEADING}>Evaluations</div>
+          <div data-intro="exp-evals" className={cx('flex flex-col gap-0.5', GROUP)}>
+            <div data-nav-group className={HEADING}>Evaluations</div>
             {evaluations.map((ev) => (
               <button
                 key={ev.id}
                 type="button"
+                data-nav-row
                 onClick={() => onOpenEvaluation(ev.id)}
                 aria-current={evaluation === ev.id ? 'page' : undefined}
                 title={ev.name}
-                className={cx('block w-full min-w-0 rounded-lg px-2.5 py-1.5 text-left transition-colors', evaluation === ev.id ? 'bg-bg-2' : 'hover:bg-bg-1')}
+                className="block min-w-0 text-left transition-colors"
               >
-                <div translate="no" className="truncate text-[13px] font-medium text-fg">
+                <div translate="no" className="truncate">
                   {ev.name}
                 </div>
-                <EvaluationLine ev={ev} scoring={scoring.has(ev.id)} evolving={evolving.get(ev.id)} />
+                <div className="leading-[18px] font-normal">
+                  <EvaluationLine ev={ev} scoring={scoring.has(ev.id)} evolving={evolving.get(ev.id)} />
+                </div>
               </button>
             ))}
           </div>
         )}
         {/* Under the evaluations, the experiments need a heading of their own when no category gives them one. */}
-        {evaluations.length > 0 && !hasCategories && (blocks.length > 0 || none) && <div className={HEADING}>Experiments</div>}
+        {evaluations.length > 0 && !hasCategories && (blocks.length > 0 || none) && <div data-nav-group className={cx(HEADING, GROUP)}>Experiments</div>}
         {runs === null ? (
           <div className="space-y-2 px-2.5 pt-1" aria-hidden>
             {[0, 1, 2, 3].map((i) => (
@@ -436,14 +444,14 @@ export function Sidebar({ projects, runs, entries, queue, q, onQ, current, onOve
         ) : (
           <>
             {blocks.map((b, i) => (
-              <div key={b.label ?? `other${i}`} className="mb-2">
+              <div key={b.label ?? `other${i}`} className={cx('flex flex-col gap-0.5', hasCategories && GROUP)}>
                 {hasCategories &&
                   (b.label !== null ? (
-                    <div translate="no" className="truncate px-2.5 pt-2 pb-1 text-[11px] font-medium tracking-wide text-fg-3 uppercase">
+                    <div data-nav-group translate="no" className={HEADING}>
                       {b.label}
                     </div>
                   ) : (
-                    <div className="truncate px-2.5 pt-2 pb-1 text-[11px] font-medium tracking-wide text-fg-3 uppercase">Other experiments</div>
+                    <div data-nav-group className={HEADING}>Other experiments</div>
                   ))}
                 {b.items.flatMap((top) =>
                   branch(top, tree.kids).map(({ e, depth }) => <Item key={e.group} e={e} depth={depth} selected={current === e.group} onOpen={() => onOpen(e.group)} />),
@@ -452,7 +460,7 @@ export function Sidebar({ projects, runs, entries, queue, q, onQ, current, onOve
             ))}
             {none && <Item e={none} selected={current === ''} onOpen={() => onOpen('')} />}
             {!found.length && q.trim() && <p className="px-2.5 py-3 text-[12.5px] text-fg-3">No experiment is like that.</p>}
-            <ArchivedExperiments entries={archived} onOpen={onOpen} className="mt-3" />
+            <ArchivedExperiments entries={archived} onOpen={onOpen} current={current} className={GROUP} />
           </>
         )}
       </nav>

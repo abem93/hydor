@@ -37,7 +37,7 @@ Sur un ordinateur, la barre d’icônes est toujours présente. Sur un télépho
 
 Sur ordinateur, faites glisser le bord droit d’une colonne de navigation située à gauche pour en régler la largeur. Au clavier, appuyez sur Tab jusqu’à ce que le bord soit en surbrillance, puis sur ← ou →.
 
-Toutes les colonnes de navigation à gauche reprennent la dernière largeur que vous avez choisie dans ce navigateur (de 180 à 560 pixels). Si la place manque, la colonne se rétrécit temporairement. Quand vous élargissez la fenêtre, la colonne retrouve la largeur choisie dès qu’il y a assez de place.
+Sur ordinateur, une ligne en surbrillance indique la sélection en cours dans chaque barre latérale. Toutes les colonnes de navigation à gauche reprennent la dernière largeur que vous avez choisie dans ce navigateur (de 180 à 560 pixels). Si la place manque, la colonne se rétrécit temporairement. Quand vous élargissez la fenêtre, la colonne retrouve la largeur choisie dès qu’il y a assez de place.
 
 ### La barre d’icônes
 

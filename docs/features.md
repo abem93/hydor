@@ -145,7 +145,7 @@ The rail, the sidebar's groups, folders for sessions, and picking several rows a
   - A session started as an agent other than the usual one names it at the start of its row's second line (its icon and name). The usual one is its project's own agent for a session in a project that has one, General otherwise. Sessions started outside Hydor and deleted agents are not named either, and under Projects such a row keeps a second line for it.
   - Apps, Agents, Help and Settings have the same kind of column. The Browser keeps tabs in its own column. Projects and Inbox show their own navigation on wide screens.
   - `Ctrl+B` toggles the sidebar in Sessions, Apps, Agents, Browser, Settings and Help. Other sections keep their own controls.
-  - Drag the right edge of any desktop navigation column or focus it and press the left or right arrow key. The same width (180 to 560 pixels) applies across sections, including Files, Projects, Inbox, Git, Experiments, Jobs and Schedules. Hydor saves it on this device and restores it when a narrow window widens again.
+  - Desktop navigation columns use the same headings, spacing and selection highlight. Drag the right edge or focus it and press the left or right arrow key. The same width (180 to 560 pixels) applies across sections, including Files, Projects, Inbox, Git, Experiments, Jobs and Schedules. Hydor saves it on this device and restores it when a narrow window widens again.
   - A column's list shows its scroll bar whenever it holds more than fits (macOS would hide it until you scroll), and its foot fades while more is below.
 - **The filter button's menu** (a sheet from the bottom on a phone) has sections of chips:
   - **Agent**: All, then the agents your sessions were started as, the most used first.
@@ -578,6 +578,7 @@ The **Browser** tool on the rail, in the desktop app only: the web app and a pho
 
 ![Your own browser in the desktop app: the bar, the tab column and the page](guide/images/web-browser.webp)
 
+- After sign-in, the desktop app preloads your home page in the background if there are no saved tabs, or if the home page was in front and the other tabs will reopen asleep. Opening **Browser** reuses that page. Other browsing sessions wait until you open **Browser**.
 - Its tabs are real pages in the app's window, connecting to sites directly like any browser, kept between visits (up to 30; private tabs are not kept).
 - It keeps your sign-ins in a profile of its own that agents can never pick, and it can open addresses on your own network.
 

@@ -56,8 +56,8 @@ export function ChangesList({ ctx, changes, active }: { ctx: RepoCtx; changes: C
   if (!files.length && active) return null;
   if (!files.length)
     return (
-      <div className="mx-3 flex items-center gap-2 border-t border-line py-4 text-[13px] text-fg-3">
-        <CheckCircle2 size={15} className="text-ok" />
+      <div className={cx('flex items-center text-fg-3', ctx.docked ? 'gap-2.5 px-5 py-2 text-[13.5px]' : 'mx-3 gap-2 border-t border-line py-4 text-[13px]')}>
+        <CheckCircle2 data-nav-icon={ctx.docked || undefined} size={15} className="text-ok" />
         Nothing to commit
       </div>
     );
@@ -76,7 +76,8 @@ export function ChangesList({ ctx, changes, active }: { ctx: RepoCtx; changes: C
     <>
       <div
         ref={list}
-        className="min-h-36 flex-1 overflow-y-auto px-2.5 pb-2"
+        data-nav-list={ctx.docked || undefined}
+        className={cx('min-h-36 flex-1 overflow-y-auto', ctx.docked ? 'space-y-4' : 'px-2.5 pb-2')}
         onKeyDown={(e) => {
           if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
           const links = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[data-git-file]')];
@@ -112,17 +113,19 @@ function FileGroup({ ctx, items, included, current, onFile, onToggle, onAll }: {
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const [all, setAll] = useState(false);
+  const docked = ctx.docked || undefined;
   const shown = all ? items : items.slice(0, 200);
   // A deep link or the diff arrows can land beyond the first page.
   const extra = !all && items.length > 200 ? items.slice(200).find((f) => f.path === current) : undefined;
   if (extra) shown.push(extra);
   return (
-    <section className="border-t border-line py-1.5">
-      <div className="flex flex-wrap items-center justify-between gap-x-1">
-        <button onClick={() => setCollapsed(!collapsed)} aria-expanded={!collapsed} className="flex min-h-8 items-center gap-1 rounded-md px-1 text-[12.5px] font-semibold hover:bg-bg-2 max-md:min-h-10">
+    <section className={docked ? 'space-y-0.5' : 'border-t border-line py-1.5'}>
+      <div className={cx('flex flex-wrap items-center justify-between gap-x-1', docked && !collapsed && 'pb-0.5')}>
+        <button data-nav-group={docked} onClick={() => setCollapsed(!collapsed)} aria-expanded={!collapsed}
+          className={cx('flex min-h-8 items-center gap-1 rounded-md hover:bg-bg-2 max-md:min-h-10', docked ? 'min-w-0 px-2.5 text-left wrap-anywhere' : 'px-1 text-[12.5px] font-semibold')}>
           <ChevronRight size={13} className={cx('text-fg-3', !collapsed && 'rotate-90')} />
           {ctx.repo.op ? 'Changes' : included ? 'In the commit' : 'Left out'}
-          <span className="tnum ml-0.5 rounded-md bg-bg-2 px-1.5 text-[11.5px] font-medium text-fg-2">{items.length}</span>
+          <span data-nav-count={docked} className={docked ? 'shrink-0' : 'tnum ml-0.5 rounded-md bg-bg-2 px-1.5 text-[11.5px] font-medium text-fg-2'}>{items.length}</span>
         </button>
         {!ctx.repo.op && items.length > 0 && (
           <button onClick={onAll} className="min-h-8 rounded-md px-1.5 text-[12px] font-medium text-accent hover:bg-bg-2 max-md:min-h-10">
@@ -136,10 +139,12 @@ function FileGroup({ ctx, items, included, current, onFile, onToggle, onAll }: {
           {shown.map((f) => (
             <div
               key={f.path}
-              className={cx('group flex items-center gap-1 rounded-lg pr-0.5 pl-1 text-[13px]', current === f.path ? 'bg-bg-3' : 'hover:bg-bg-2')}
+              data-nav-row={docked}
+              data-nav-active={(docked && current === f.path) || undefined}
+              className={cx('group flex items-center', !docked && ['gap-1 rounded-lg pr-0.5 pl-1 text-[13px]', current === f.path ? 'bg-bg-3' : 'hover:bg-bg-2'])}
             >
               {!ctx.repo.op && (
-                <label className="grid size-7 shrink-0 cursor-pointer place-items-center max-md:size-10">
+                <label className={cx('grid size-7 shrink-0 cursor-pointer place-items-center max-md:size-10', docked && '-mx-1.5')}>
                   <input
                     type="checkbox"
                     checked={included}
@@ -155,17 +160,17 @@ function FileGroup({ ctx, items, included, current, onFile, onToggle, onAll }: {
                 aria-current={current === f.path || undefined}
                 aria-keyshortcuts="ArrowUp ArrowDown"
                 onClick={() => onFile(f)}
-                className="flex min-h-10 min-w-0 flex-1 items-center gap-1.5 text-left max-md:min-h-11"
+                className={cx('flex min-h-10 min-w-0 flex-1 items-center gap-1.5 text-left max-md:min-h-11', docked && '-my-1.5 py-1')}
               >
                 <Letter s={statusOf(f)} />
-                <FileName path={f.path} from={f.from} className="flex-1" />
+                <FileName path={f.path} from={f.from} className="flex-1" nav={docked} />
                 {f.binary ? <span className="text-[11.5px] text-fg-3">binary</span> : <DiffStat added={f.added ?? 0} removed={f.removed ?? 0} compact />}
               </button>
               <FileMenu ctx={ctx} f={f} />
             </div>
           ))}
           {items.length > shown.length && (
-            <button onClick={() => setAll(true)} className="w-full rounded-lg px-3 py-2 text-left text-[12.5px] text-fg-3 hover:bg-bg-2 hover:text-fg-2">
+            <button data-nav-row={docked} onClick={() => setAll(true)} className={docked ? 'text-left' : 'w-full rounded-lg px-3 py-2 text-left text-[12.5px] text-fg-3 hover:bg-bg-2 hover:text-fg-2'}>
               {`Show all ${items.length.toLocaleString()} files`}
             </button>
           )}
@@ -288,7 +293,7 @@ function FileMenu({ ctx, f, always }: { ctx: RepoCtx; f: GitFileStatus; always?:
           e.stopPropagation();
           setOpen((o) => !o);
         }}
-        className={cx(!always && !open && 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 max-md:opacity-100')}
+        className={cx(ctx.docked && !always && '-mx-1.5', !always && !open && 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 max-md:opacity-100')}
       >
         <Ellipsis size={15} />
       </IconButton>
@@ -497,9 +502,9 @@ function CommitBox({ ctx, picked, onStash }: { ctx: RepoCtx; picked: GitFileStat
     }
   };
   return (
-    <div data-intro="git-commit" className="shrink-0 space-y-2 border-t border-line bg-bg-1 p-3 pb-[max(12px,var(--safe-bottom))]">
+    <div data-intro="git-commit" className={cx('shrink-0 space-y-2 border-t border-line pt-3 pb-[max(12px,var(--safe-bottom))]', ctx.docked ? 'px-2.5' : 'bg-bg-1 px-3')}>
       <div className="flex flex-wrap items-center justify-between gap-1">
-        <label htmlFor="git-summary" className="text-[12.5px] font-semibold">Commit message</label>
+        <label htmlFor="git-summary" data-nav-group={ctx.docked || undefined} className={ctx.docked ? 'pl-2.5' : 'text-[12.5px] font-semibold'}>Commit message</label>
         <div className="flex items-center gap-0.5">
           <button className="flex min-h-8 items-center gap-1 rounded-lg px-1 text-[12px] font-medium text-fg-2 hover:bg-bg-2 hover:text-fg disabled:opacity-45" disabled={!!busy || !picked.length} onClick={draft} title="Draft a message from the changes picked">
             {busy === 'message' ? <Throbber /> : <Sparkles size={13} />}

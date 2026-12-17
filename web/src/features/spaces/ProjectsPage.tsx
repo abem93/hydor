@@ -12,6 +12,7 @@ import { activityOf, isWorking } from '../../lib/activity';
 import { basename, compact, inside, tildify, timeAgo, usd } from '../../lib/format';
 import { go, openProject, openSession, useFilePeek } from '../../lib/nav';
 import { useApp, useCanUseAgents, useIsAdmin, useSessions } from '../../lib/store';
+import { PlaceRow } from '../layout/PlaceRow';
 import { LOCALE } from '../../i18n/locale';
 import { tr, trIn } from '../../i18n/runtime';
 import { dropInto } from '../files/actions';
@@ -371,14 +372,14 @@ function Shortcuts({ spaces }: { spaces: SpaceView[] }) {
       {!!pinned.length && (
         <NavGroup label="Pinned">
           {pinned.map((x) => (
-            <NavItem key={x.key} name={x.title} icon={<AgentIcon agent={x.agent} name={x.acpName} size={15} />} onClick={() => openSession(x.key)} />
+            <NavItem key={x.key} name={x.title} icon={<AgentIcon agent={x.agent} name={x.acpName} size={16} />} onClick={() => openSession(x.key)} />
           ))}
         </NavGroup>
       )}
       {!!files.length && (
         <NavGroup label="Recent files">
           {files.map((path) => (
-            <NavItem key={path} name={basename(path)} title={path} icon={<FileText size={15} />} onClick={() => useFilePeek.setState({ file: { path } })} />
+            <NavItem key={path} name={basename(path)} title={path} icon={<FileText size={16} />} onClick={() => useFilePeek.setState({ file: { path } })} />
           ))}
         </NavGroup>
       )}
@@ -388,29 +389,15 @@ function Shortcuts({ spaces }: { spaces: SpaceView[] }) {
 
 function NavGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <section className="mt-4 space-y-0.5 border-t border-line pt-4">
-      <h2 className="px-2 pb-1 text-[13.5px] font-semibold tracking-tight text-fg-2">{label}</h2>
-      {children}
+    <section className="mt-4">
+      <h2 data-nav-group className="px-2.5">{label}</h2>
+      <div className="mt-1 space-y-0.5">{children}</div>
     </section>
   );
 }
 
 function NavItem({ name, title, icon, count, active, onClick }: { name: string; title?: string; icon: ReactNode; count?: number; active?: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      translate="no"
-      title={title ?? name}
-      aria-current={active ? 'page' : undefined}
-      onClick={onClick}
-      className={cx('flex min-h-10 w-full items-center gap-2.5 rounded-[9px] px-2 text-left text-[13.5px] transition-colors',
-        active ? 'bg-accent-soft font-semibold text-accent' : 'text-fg-2 hover:bg-bg-2 hover:text-fg')}
-    >
-      <span className="shrink-0">{icon}</span>
-      <span className="min-w-0 flex-1 truncate">{name}</span>
-      {count != null && <span className={cx('tnum text-[12px]', !active && 'text-fg-3')}>{count.toLocaleString(LOCALE)}</span>}
-    </button>
-  );
+  return <PlaceRow label={name} title={title ?? name} literal active={active} icon={icon} count={count} onClick={onClick} />;
 }
 
 function RecentSessions({ spaces }: { spaces: SpaceView[] }) {
@@ -471,26 +458,27 @@ export function ProjectsPage({ selected, children }: { selected?: string; childr
     if (e.type === 'dragover') e.dataTransfer.dropEffect = 'none';
   };
   const research = shown.filter((s) => s.research);
-  const filter = (
-    <>
-      <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-[10px] border border-line bg-bg px-2.5 focus-within:border-accent lg:h-8.5 @max-[224px]/project-nav:order-last @max-[224px]/project-nav:col-span-2">
-        <Search size={14} className="shrink-0 text-fg-3" />
-        <input
-          value={find}
-          onChange={(e) => setFind(e.target.value)}
-          onKeyDown={(e) => e.key === 'Escape' && find && (e.preventDefault(), setFind(''))}
-          placeholder="Find a project"
-          aria-label="Find a project"
-          enterKeyHint="search"
-          className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-fg-3 sm:text-[13px]"
-        />
-        {find && <IconButton size="sm" className="-mr-2" onClick={() => setFind('')} label="Clear"><X size={13} /></IconButton>}
-      </div>
-      <SortMenu value={sort} onChange={setSort} />
-    </>
+  const showNav = wide && !!spaces?.length;
+  const sortMenu = <SortMenu value={sort} onChange={setSort} />;
+  const search = (
+    <div
+      data-nav-search={showNav || undefined}
+      className={cx('flex min-w-0 flex-1 items-center gap-2 px-2.5', !showNav && 'h-10 rounded-[10px] border border-line bg-bg focus-within:border-accent lg:h-8.5')}
+    >
+      <Search size={14} className="shrink-0 text-fg-3" />
+      <input
+        value={find}
+        onChange={(e) => setFind(e.target.value)}
+        onKeyDown={(e) => e.key === 'Escape' && find && (e.preventDefault(), setFind(''))}
+        placeholder="Find a project"
+        aria-label="Find a project"
+        enterKeyHint="search"
+        className={cx('min-w-0 flex-1 bg-transparent outline-none placeholder:text-fg-3', !showNav && 'text-[16px] sm:text-[13px]')}
+      />
+      {find && <IconButton size="sm" className="-mr-2" onClick={() => setFind('')} label="Clear"><X size={13} /></IconButton>}
+    </div>
   );
   const empty = <div role="status" className="px-2 py-6 text-center text-[13px] text-fg-3 [overflow-wrap:anywhere]">{tr(`No project matches “${find.trim()}”`)}</div>;
-  const showNav = wide && !!spaces?.length;
   const nav = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (showNav) nav.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
@@ -498,14 +486,14 @@ export function ProjectsPage({ selected, children }: { selected?: string; childr
   return (
     <div className="flex h-full min-h-0" onDragOver={selected ? undefined : refuse} onDrop={selected ? undefined : refuse}>
       {showNav && (
-        <NavPane className="@container/project-nav">
-          <nav aria-label="Projects" className="flex h-full min-h-0 w-full flex-col border-r border-line bg-sidebar">
-            {/* At the narrow end Sort sits by the heading, leaving the whole next row for search. */}
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-1 px-3 py-2 @min-[224px]/project-nav:pt-4">
-              <h2 className="px-2 text-[14px] font-semibold tracking-tight @min-[224px]/project-nav:col-span-2 @min-[224px]/project-nav:pb-2">Projects</h2>
-              {filter}
+        <NavPane>
+          <nav aria-label="Projects" className="flex h-full min-h-0 w-full flex-col border-r border-line">
+            <div data-nav-head>
+              <h2 data-nav-title className="flex-1">Projects</h2>
+              {sortMenu}
             </div>
-            <div ref={nav} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-5">
+            <div className="shrink-0 px-2.5 pt-2">{search}</div>
+            <div ref={nav} data-nav-list className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
               <div className="space-y-0.5">
                 <NavItem name={tr('All projects')} active={!selected} icon={<Boxes size={16} />} count={spaces.length} onClick={() => { setFind(''); if (selected) go('/projects'); }} />
                 {shown.map((s) => (
@@ -515,7 +503,7 @@ export function ProjectsPage({ selected, children }: { selected?: string; childr
               </div>
               {!!research.length && (
                 <NavGroup label={trIn('research', 'Research')}>
-                  {research.map((s) => <NavItem key={s.id} name={s.name} icon={<FlaskConical size={15} />} onClick={() => openProject(s.id, 'research')} />)}
+                  {research.map((s) => <NavItem key={s.id} name={s.name} icon={<FlaskConical size={16} />} onClick={() => openProject(s.id, 'research')} />)}
                 </NavGroup>
               )}
               {!words.length && <Shortcuts spaces={selected ? spaces.filter((s) => s.id === selected) : spaces} />}
@@ -544,7 +532,7 @@ export function ProjectsPage({ selected, children }: { selected?: string; childr
                   <Intro onMake={make} />
                 ) : (
                   <section className="space-y-3">
-                    {!showNav && <div className="flex items-center gap-1">{filter}</div>}
+                    {!showNav && <div className="flex items-center gap-1">{search}{sortMenu}</div>}
                     {shown.length ? (
                       <div className="grid grid-cols-1 gap-3 @min-[700px]:grid-cols-2 @min-[840px]:gap-4">
                         {shown.map((s) => (

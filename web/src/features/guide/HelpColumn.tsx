@@ -2,7 +2,6 @@
 import { useEffect, useRef } from 'react';
 import type { GuideTopic } from '@shared/guide';
 import { ChevronDown, Keyboard, ListFilter } from 'lucide-react';
-import { cx } from '../../components/ui';
 import { tr } from '../../i18n/runtime';
 import { GROUPS, lookOf, ordered } from './topics';
 
@@ -54,26 +53,26 @@ export function HelpPlaces({ topics, current, onHome, onOpen }: Places) {
     return (
       <button
         key={t?.id ?? 'home'}
+        data-nav-row
         title={t ? lookOf(t.id).blurb ?? t.summary : 'Help home'}
         aria-current={active ? 'page' : undefined}
         onClick={t ? () => onOpen(t.id) : onHome}
-        className={cx(
-          'flex min-h-9 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] leading-snug [overflow-wrap:anywhere] transition-colors',
-          active ? 'bg-accent-soft font-medium text-fg ring-1 ring-accent/15 ring-inset' : 'text-fg-2 hover:bg-bg-2 hover:text-fg',
-        )}
+        className="flex items-center text-left wrap-anywhere"
       >
-        <Icon size={16} className={cx('shrink-0', active ? 'text-accent' : 'text-fg-3')} />
+        <Icon data-nav-icon />
         {t ? <span translate="no" className="min-w-0">{t.title}</span> : 'Keyboard shortcuts'}
       </button>
     );
   };
   return (
-    <nav ref={nav} aria-label="Topics in Help" className="divide-y divide-line">
+    <nav ref={nav} aria-label="Topics in Help" className="space-y-4">
       {groupsOf(topics).map((g, index) => (
-        <section key={g.id} className="space-y-0.5 py-4 first:pt-2">
-          <h2 className="px-2.5 pb-1.5 text-[13px] font-semibold text-fg-2">{g.title}</h2>
-          {index === 0 && row()}
-          {g.topics.map(row)}
+        <section key={g.id}>
+          <h2 data-nav-group className="mb-1 px-2.5 wrap-anywhere">{g.title}</h2>
+          <div className="space-y-0.5">
+            {index === 0 && row()}
+            {g.topics.map(row)}
+          </div>
         </section>
       ))}
     </nav>

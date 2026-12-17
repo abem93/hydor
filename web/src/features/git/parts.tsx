@@ -127,15 +127,15 @@ export function Letter({ s }: { s: { letter: string; cls: string; label: string 
   );
 }
 
-/** A file's name, bold, with its folder after it, quieter; a rename's old path in the tooltip. */
-export function FileName({ path, from, className }: { path: string; from?: string; className?: string }) {
+/** A file's name with its folder after it and a rename's old path in the tooltip. Navigation rows set the name's weight. */
+export function FileName({ path, from, className, nav }: { path: string; from?: string; className?: string; nav?: boolean }) {
   const p = path.replace(/\/$/, '');
   const i = p.lastIndexOf('/');
   const name = (i >= 0 ? p.slice(i + 1) : p) + (path.endsWith('/') ? '/' : '');
   const dir = i >= 0 ? p.slice(0, i) : '';
   return (
     <span translate="no" title={from ? `${from} → ${path}` : path} className={cx('flex min-w-0 items-baseline gap-1.5', className)}>
-      <span className={cx('shrink-0 truncate font-medium text-fg', dir ? 'max-w-[75%]' : 'max-w-full')}>{name}</span>
+      <span className={cx('shrink-0 truncate', !nav && 'font-medium text-fg', dir ? 'max-w-[75%]' : 'max-w-full')}>{name}</span>
       {dir && <span className="min-w-0 truncate text-[12px] text-fg-3">{dir}</span>}
     </span>
   );

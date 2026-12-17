@@ -227,6 +227,7 @@ interface PlaceTree {
 }
 
 function PlaceRow({
+  docked,
   icon,
   label,
   title,
@@ -238,6 +239,7 @@ function PlaceRow({
   tree,
   appLabel,
 }: {
+  docked: boolean;
   icon: ReactNode;
   label: string;
   title?: string;
@@ -268,25 +270,36 @@ function PlaceRow({
   return (
     <>
       <div
-        className={cx('files-place group flex items-center rounded-lg transition-colors', active ? 'bg-bg-3 text-fg' : 'text-fg-2 hover:bg-bg-2 hover:text-fg', d.on && 'bg-accent/15 ring-1 ring-accent/50')}
+        data-nav-row={docked || undefined}
+        data-nav-active={(docked && active) || undefined}
+        className={cx(
+          'group flex items-center transition-colors',
+          !docked && ['rounded-lg', active ? 'bg-bg-3 text-fg' : 'text-fg-2 hover:bg-bg-2 hover:text-fg'],
+          d.on && 'bg-accent/15 ring-1 ring-accent/50',
+        )}
         {...d.props}
       >
         {tree && drop && tree.depth < 8 ? (
           <button type="button" aria-label={expanded ? `Collapse ${label}` : `Expand ${label}`} aria-expanded={expanded}
-            className="flex size-6 shrink-0 items-center justify-center rounded-md text-fg-3 hover:bg-bg-3 hover:text-fg"
+            className={cx('flex size-6 shrink-0 items-center justify-center rounded-md text-fg-3 hover:bg-bg-3 hover:text-fg', docked && '-mx-1')}
             onClick={() => setExpanded(!expanded)}>
             <ChevronRight size={12} className={cx('motion-safe:transition-transform', expanded && 'rotate-90')} />
           </button>
-        ) : tree && <span className="w-6 shrink-0" />}
+        ) : tree && (!docked || drop) && <span className={docked ? 'w-4 shrink-0' : 'w-6 shrink-0'} />}
         <button
           type="button"
           onClick={(e) => tree && drop && (e.metaKey || e.ctrlKey) ? tree.onNewTab(drop) : onClick()}
           onAuxClick={(e) => e.button === 1 && drop && tree?.onNewTab(drop)}
           title={title}
           aria-current={active ? 'page' : undefined}
-          className={cx('flex h-8 min-w-0 flex-1 items-center gap-2.5 text-left max-md:h-11 max-md:text-[15px]', tree ? 'pr-1 text-[13px] font-[465]' : 'px-2.5 text-[13.5px]')}
+          className={cx(
+            'flex min-w-0 flex-1 items-center gap-2.5 text-left',
+            docked
+              ? '-my-1.5 min-h-9 first:-ml-2.5 first:pl-2.5 last:-mr-2.5 last:pr-2.5'
+              : ['h-8 max-md:h-11 max-md:text-[15px]', tree ? 'pr-1 text-[13px] font-[465]' : 'px-2.5 text-[13.5px]'],
+          )}
         >
-          <span className={cx('flex w-4 shrink-0 items-center justify-center', onUnpin ? 'text-warn' : tree ? drop ? 'text-busy' : 'text-accent' : 'text-fg-3')}>{icon}</span>
+          <span data-nav-icon={docked || undefined} className={cx('flex items-center justify-center', !docked && 'w-4 shrink-0', onUnpin ? 'text-warn' : tree ? drop ? 'text-busy' : 'text-accent' : 'text-fg-3')}>{icon}</span>
           {/* App labels are translatable; user-provided folder names stay untouched. */}
           <span translate={appLabel ? undefined : "no"} className="min-w-0 truncate">
             {label}
@@ -298,16 +311,16 @@ function PlaceRow({
             onClick={onUnpin}
             aria-label={`Unpin ${label}`}
             title="Unpin from Places"
-            className="mr-1 flex size-6 shrink-0 items-center justify-center rounded-md text-fg-3 opacity-0 group-hover:opacity-100 hover:bg-bg-3 hover:text-fg focus-visible:opacity-100 max-md:hidden"
+            className={cx('flex size-6 shrink-0 items-center justify-center rounded-md text-fg-3 opacity-0 group-hover:opacity-100 hover:bg-bg-3 hover:text-fg focus-visible:opacity-100 max-md:hidden', docked ? '-mx-1' : 'mr-1')}
           >
             <X size={13} />
           </button>
         )}
       </div>
       {tree && expanded && (
-        <div className="ml-3 border-l border-line pl-px @max-[240px]/places:ml-1">
+        <div className={cx('ml-3 border-l border-line pl-px @max-[240px]/places:ml-1', docked && 'space-y-0.5')}>
           {children?.length ? children.slice(0, limit).map((p) => (
-            <PlaceRow key={p} icon={<Folder size={15} />} label={basename(p)} title={p} active={tree.dir === p}
+            <PlaceRow key={p} docked={docked} icon={<Folder size={15} />} label={basename(p)} title={p} active={tree.dir === p}
               tree={{ ...tree, depth: tree.depth + 1 }} drop={p} onClick={() => tree.onDir(p)} after={after} />
           )) : <div className="px-3 py-1 text-[12px] text-fg-3">{children ? 'Empty' : 'Loading…'}</div>}
           {children && children.length > limit && <button className="h-8 px-3 text-[12px] text-accent hover:underline" onClick={() => setLimit(limit + 100)}>Show more</button>}
@@ -317,13 +330,18 @@ function PlaceRow({
   );
 }
 
-const Label = ({ children }: { children: ReactNode }) => <div className="files-side-heading px-2.5 pt-3 pb-1 text-[11.5px] font-medium text-fg-3">{children}</div>;
+const Label = ({ children, docked }: { children: ReactNode; docked: boolean }) => (
+  <div data-nav-group={docked || undefined} className={cx('px-2.5', docked ? 'pt-3.5 pb-0.5 first:pt-0' : 'pt-3 pb-1 text-[11.5px] font-medium text-fg-3')}>
+    {children}
+  </div>
+);
 
 /**
  * The places, as a column beside the folder (or a sheet on a phone). `place` and `dir` say which is open.
  * `onFind`: Go to a folder, found by name or typed as a path (from the row, its anchor).
  */
 export function Places({
+  docked,
   place,
   dir,
   onDir,
@@ -332,6 +350,7 @@ export function Places({
   onFind,
   after,
 }: {
+  docked: boolean;
   place: Place;
   dir: string;
   onDir: (d: string) => void;
@@ -353,25 +372,26 @@ export function Places({
   const tree = onNewTab ? { onNewTab, onDir, dir: place === 'folder' ? dir : null, depth: 0 } : undefined;
   const lately = recent.filter((p) => !listed.has(p)).slice(0, 4);
   return (
-    <div className={cx('px-2 pb-2', tree ? 'flex min-h-0 flex-1 flex-col' : 'pt-2')}>
-      <div className={tree ? 'min-h-0 flex-1 overflow-y-auto' : undefined}>
-        {tree && <Label>Places</Label>}
+    <div data-nav-list={docked || undefined} className={cx(!docked && 'px-2 pb-2', tree ? 'flex min-h-0 flex-1 flex-col' : 'pt-2')}>
+      <div className={cx(tree && 'min-h-0 flex-1 overflow-y-auto', docked && 'space-y-0.5')}>
+        {tree && <Label docked={docked}>Places</Label>}
         {onFind && (
           <div ref={findRef}>
-            <PlaceRow icon={<Search size={15} />} label="Go to a folder" appLabel onClick={() => findRef.current && onFind(findRef.current)} />
+            <PlaceRow docked={docked} icon={<Search size={15} />} label="Go to a folder" appLabel onClick={() => findRef.current && onFind(findRef.current)} />
           </div>
         )}
-        <PlaceRow tree={tree} icon={<Clock size={15} />} label="Recent files" appLabel active={place === 'recent'} onClick={() => onPlace('recent')} />
-        <PlaceRow tree={tree} icon={<House size={15} />} label="Home folder" appLabel title={home} active={here(home)} onClick={() => onDir(home)} drop={home} after={after} />
+        <PlaceRow docked={docked} tree={tree} icon={<Clock size={15} />} label="Recent files" appLabel active={place === 'recent'} onClick={() => onPlace('recent')} />
+        <PlaceRow docked={docked} tree={tree} icon={<House size={15} />} label="Home folder" appLabel title={home} active={here(home)} onClick={() => onDir(home)} drop={home} after={after} />
         {others.map((p) => (
-          <PlaceRow tree={tree} key={p} icon={<FolderOpen size={15} />} label={basename(p)} title={tildify(p, home)} active={here(p)} onClick={() => onDir(p)} drop={p} after={after} />
+          <PlaceRow docked={docked} tree={tree} key={p} icon={<FolderOpen size={15} />} label={basename(p)} title={tildify(p, home)} active={here(p)} onClick={() => onDir(p)} drop={p} after={after} />
         ))}
         {pins.length > 0 && (
           <>
-            <Label>Pinned</Label>
+            <Label docked={docked}>Pinned</Label>
             {pins.map((p) => (
               <PlaceRow
                 key={p}
+                docked={docked}
                 tree={tree}
                 icon={<Pin size={14} />}
                 label={basename(p) || p}
@@ -387,7 +407,7 @@ export function Places({
         )}
         {!!spaces?.length && (
           <>
-            <Label>
+            <Label docked={docked}>
               {tree ? <button type="button" className="flex h-6 items-center gap-1 hover:text-fg" title="All projects" onClick={() => go('/projects')}>
                 Projects <ArrowUpRight size={12} />
               </button> : 'Projects'}
@@ -395,6 +415,7 @@ export function Places({
             {spaces.slice(0, 8).map((s) => (
               <PlaceRow
                 key={s.id}
+                docked={docked}
                 tree={tree}
                 icon={<SpaceMark s={s} size={15} />}
                 label={s.name}
@@ -405,20 +426,20 @@ export function Places({
                 after={after}
               />
             ))}
-            {spaces.length > 8 && <PlaceRow icon={<span className="text-[13px]">…</span>} label="All projects" appLabel onClick={() => go('/projects')} />}
+            {spaces.length > 8 && <PlaceRow docked={docked} icon={<span className="text-[13px]">…</span>} label="All projects" appLabel onClick={() => go('/projects')} />}
           </>
         )}
         {lately.length > 0 && (
           <>
-            <Label>Sessions worked in</Label>
+            <Label docked={docked}>Sessions worked in</Label>
             {lately.map((p) => (
-              <PlaceRow tree={tree} key={p} icon={<Folder size={14} />} label={basename(p) || p} title={tildify(p, home)} active={here(p)} onClick={() => onDir(p)} drop={p} after={after} />
+              <PlaceRow docked={docked} tree={tree} key={p} icon={<Folder size={14} />} label={basename(p) || p} title={tildify(p, home)} active={here(p)} onClick={() => onDir(p)} drop={p} after={after} />
             ))}
           </>
         )}
       </div>
       <div className={tree ? 'mt-1' : 'mt-3 border-t border-line pt-2'}>
-        <PlaceRow icon={<Trash2 size={15} />} label="Trash" appLabel active={place === 'trash'} onClick={() => onPlace('trash')} />
+        <PlaceRow docked={docked} icon={<Trash2 size={15} />} label="Trash" appLabel active={place === 'trash'} onClick={() => onPlace('trash')} />
       </div>
     </div>
   );

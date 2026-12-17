@@ -13,13 +13,13 @@ import { BROWSING_KEY, inTabOrder, PAGE_ZOOMS, READER_DEFAULTS, SEARCH_SHORTCUTS
 import { SERP_DEFAULTS } from '../../shared/serp.ts';
 import { CONSOLE_ID } from '../agents/acp.ts';
 import { HttpError } from '../auth.ts';
-import { openDb, type DB } from '../db.ts';
+import { kvGet, kvSet, openDb, type DB } from '../db.ts';
 import { formsOff, setFormsHere } from './site-memory.ts';
 import { HistoryRecorder } from './history.ts';
 import type { Deps } from '../features/types.ts';
 import type { CreateOpts } from '../sessions.ts';
 import { addHighlight } from './highlights.ts';
-import { addressOf, addressSent, barTarget, browsingPrefs, browsingRoutes, checkHandoffStart, DEFAULT_PREFS, desktopGate, groupWithAi, handoffLine, PermissionDesk, PermissionMemory, requireDesktop, restorable, savableTabs, savedTabs, searchUrl, setBrowsingPrefs, snapshotMarkdown, TabsKeeper } from './browsing.ts';
+import { addressOf, addressSent, barTarget, browsingPrefs, browsingRoutes, checkHandoffStart, DEFAULT_PREFS, desktopGate, groupWithAi, handoffLine, PermissionDesk, PermissionMemory, requireDesktop, restorable, savableTabs, savedTabs, searchUrl, setBrowsingPrefs, snapshotMarkdown, TABS_KEY, TabsKeeper } from './browsing.ts';
 import { adListsToUse } from '../../shared/browser.ts';
 import { DEFAULT_OFFER } from '../../shared/default-offer.ts';
 import { pickChrome } from './chrome.ts';
@@ -32,7 +32,7 @@ import { addVisit, listHistory } from './history.ts';
 import { find } from '../find/index.ts';
 import { internalHeaders } from '../internal.ts';
 import { shownUrl } from './outline.ts';
-import { browserOf, closeAll, ensureBrowser, setBrowserDeps, SessionBrowser, takeClosedTab, closedTabList } from './session.ts';
+import { browserOf, closeAll, emitView, ensureBrowser, setBrowserDeps, SessionBrowser, takeClosedTab, closedTabList } from './session.ts';
 import type { Tab } from './tab.ts';
 import { setBrowserSettings, sessionOptions } from './settings.ts';
 
@@ -883,6 +883,7 @@ async function realBrowser() {
     await check('real: outside the desktop app your own browser does not start: 409, and nothing was started', async () => {
       const no = (e: unknown) => (e as { status?: number }).status === 409 && /Your own browser is in the desktop app/.test((e as Error).message);
       await assert.rejects(call('POST', '/api/browser/browsing/open', {}), no);
+      await assert.rejects(call('POST', '/api/browser/browsing/open', { preload: true }), no);
       await assert.rejects(call('POST', '/api/browser/browsing/open', { url: `${base}/home` }), no);
       await assert.rejects(call('POST', '/api/browser/browsing/tabs', {}), no);
       await assert.rejects(call('POST', '/api/browser/browsing/go', { text: 'example.com' }), no);
@@ -1472,6 +1473,63 @@ async function realBrowser() {
       assert.ok(r.history > 0);
       assert.deepEqual(await history(''), []);
     });
+
+    // Start each preload with the browser closed. Roll back the tabs (flushed on close), prefs and history together.
+    await browserOf(BROWSING_KEY)?.close('test');
+    const home = `${base}/home`;
+    const other = `${base}/other`;
+    const open = (body: object = {}) => call('POST', '/api/browser/browsing/open', body);
+    const preload = () => open({ preload: true });
+    const preloadCheck = (name: string, run: () => Promise<void>) => check(`real: preload: ${name}`, async () => {
+      db.exec('savepoint preload');
+      try {
+        setBrowsingPrefs(db, { home, sleepTabs: false });
+        db.prepare('delete from kv where k = ?').run(TABS_KEY);
+        const before = listHistory(db);
+        await run();
+        emitView(BROWSING_KEY); // The history recorder normally sees the page on a timer.
+        assert.deepEqual(listHistory(db), before, 'no new visits');
+      } finally {
+        await browserOf(BROWSING_KEY)?.close('test');
+        db.exec('rollback to preload; release preload');
+      }
+    });
+    await preloadCheck('rejects an address and leaves other pages for the click', async () => {
+      await assert.rejects(open({ preload: true, url: other }), { status: 400 });
+      assert.equal(browserOf(BROWSING_KEY), undefined);
+      const tabs = [home, other];
+      // Either the other page is in front, or it would load in the background.
+      for (const [active, sleepTabs] of [[1, true], [0, false]] as const) {
+        setBrowsingPrefs(db, { sleepTabs });
+        const saved = JSON.stringify({ tabs, active });
+        kvSet(db, TABS_KEY, saved);
+        assert.deepEqual(await preload(), { key: BROWSING_KEY, view: null });
+        assert.equal(browserOf(BROWSING_KEY), undefined);
+        assert.equal(kvGet(db, TABS_KEY), saved);
+      }
+      await open();
+      const b = browserOf(BROWSING_KEY)!;
+      await until('both saved pages', () => b.tabs.length === 2 && b.tabs.every((t) => t.url.startsWith(base)));
+      const ids = b.tabs.map((t) => t.targetId);
+      await preload();
+      assert.deepEqual((await open()).view.tabs.map((t: { id: string }) => t.id), ids);
+      assert.deepEqual(b.tabs.map((t) => t.url), tabs);
+      assert.equal(b.active?.url, home);
+    });
+    for (const scenario of ['no saved tabs', 'saved home', 'concurrent click']) {
+      await preloadCheck(`one home tab shared with the click (${scenario})`, async () => {
+        if (scenario === 'saved home') kvSet(db, TABS_KEY, JSON.stringify({ tabs: [home], active: 0 }));
+        const [warm, click] = await Promise.all([preload(), scenario === 'concurrent click' ? open() : undefined]);
+        const b = browserOf(BROWSING_KEY)!;
+        await until('home', () => b.active?.url === home && b.active.title === 'Home');
+        const id = b.active!.targetId;
+        for (const r of [warm, click ?? await open()]) {
+          assert.equal(r.key, BROWSING_KEY);
+          assert.deepEqual(r.view.tabs.map((t: { id: string }) => t.id), [id]);
+        }
+        assert.equal(browserOf(BROWSING_KEY), b);
+      });
+    }
   } finally {
     await closeAll();
     site.close();

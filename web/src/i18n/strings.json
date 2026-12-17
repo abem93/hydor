@@ -34573,5 +34573,6 @@
 "Web apps running on this computer appear here.":"web/src/features/system/SystemOverview.tsx",
 "Filter by project":"web/src/features/experiments/ProjectNav.tsx",
 "No matching runs":"web/src/features/experiments/RunOverview.tsx",
-"experiments::Compute":"web/src/features/experiments/Home.tsx"
+"experiments::Compute":"web/src/features/experiments/Home.tsx",
+"Only the home page can be preloaded":"server/browser/browsing.ts"
 }

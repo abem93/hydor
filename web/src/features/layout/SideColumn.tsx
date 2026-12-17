@@ -7,6 +7,7 @@ import { useApp, useCurrentUser, useUI } from '../../lib/store';
 import { Wordmark } from '../../components/Logo';
 import { cx, IconButton } from '../../components/ui';
 import { RAIL_WIDTH } from './Rail';
+import './SideColumn.css';
 
 /** The column's width, one for every page that has one (the sessions', the Apps page's, Settings'): kept in the settings, bounded by the window. */
 export function useNavWidth() {
@@ -68,10 +69,10 @@ export function SideColumn({ label, actions, tour, tip, children }: { label: str
   if (!shown) return null;
   return (
     <div className={cx('relative shrink-0', moving && 'col-slide overflow-hidden')} style={{ width: wide ? width : 0 }}>
-      <aside aria-label={label} data-column data-tour={tour} className="flex h-full flex-col border-r border-line bg-sidebar pt-[var(--safe-top)]" style={{ width }}>
-        <div data-tour={tour ? `${tour}-top` : undefined} className="@container/nav-head flex h-[46px] shrink-0 items-center gap-1 pr-2 pl-4">
+      <aside aria-label={label} data-column data-nav-surface data-tour={tour} className="flex h-full flex-col border-r border-line bg-sidebar pt-[var(--safe-top)]" style={{ width }}>
+        <div data-tour={tour ? `${tour}-top` : undefined} data-nav-head className="@container/nav-head">
           <span data-tip={tip} className="flex min-w-0 flex-1 items-center text-fg">
-            {user && user.role !== 'admin' ? <Wordmark height={16} tide /> : <span className="truncate text-[15px] font-semibold tracking-tight">{label}</span>}
+            {user && user.role !== 'admin' ? <Wordmark height={16} tide /> : <span data-nav-title title={label}>{label}</span>}
           </span>
           {!connected && (
             <span title="Reconnecting…" className="px-1 text-warn">
@@ -94,7 +95,7 @@ export function SideColumn({ label, actions, tour, tip, children }: { label: str
 export function NavPane({ children, className }: { children: ReactNode; className?: string }) {
   const { width } = useNavWidth();
   return (
-    <div data-nav-pane className={cx('relative flex min-h-0 shrink-0 flex-col', className)} style={{ width }}>
+    <div data-nav-pane data-nav-surface className={cx('relative flex min-h-0 shrink-0 flex-col', className)} style={{ width }}>
       {children}
       <ColumnResizer />
     </div>

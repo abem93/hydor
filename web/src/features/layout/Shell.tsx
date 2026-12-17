@@ -5,6 +5,7 @@ import { isAdminUser, useApp, useCurrentUser, useSessions, useUI } from '../../l
 import { Boxes, CircleHelp, Folder, MessagesSquare, Search, Settings as SettingsIcon, ShieldAlert } from 'lucide-react';
 import type { AuthStateUser } from '@shared/users';
 import { cx, useIsMobile } from '../../components/ui';
+import { ownBrowserHere, preloadBrowserHome } from '../browser/browsing';
 import { FilesPage } from '../files/FilesPage';
 import { QuickOpen } from '../files/FileSearch';
 import { UploadTrays } from '../pages/UploadTray';
@@ -313,6 +314,13 @@ export function Shell() {
   const hasSessions = useSessions((s) => s.order.length > 0);
   const showSessions = !scoped || !!user.capabilities.canUseAgents || hasSessions;
   useTitleBadge();
+
+  // Quick ask runs outside this shell. Let the initial route and any incoming link take priority.
+  useEffect(() => {
+    if (scoped || !ownBrowserHere()) return;
+    const timer = window.setTimeout(preloadBrowserHome, 0);
+    return () => window.clearTimeout(timer);
+  }, [scoped]);
 
   // Moving to another page closes the drawer.
   useEffect(() => {

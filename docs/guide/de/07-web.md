@@ -398,7 +398,8 @@ Wie er sich verhält:
 - Seine Tabs sind echte Seiten im Fenster der App, mit der Geschwindigkeit und den Tasten jedes Browsers, und sie verbinden sich wie in jedem Browser direkt mit Websites.
 - Ein Menü oder Dialog der App, der sich über der Seite öffnet, verdeckt sie für einen Moment (bis er sich schließt, ist ein Bild von ihr zu sehen).
 - Er behält deine Anmeldungen zwischen den Besuchen, in einem eigenen Profil, das kein Agent wählen kann.
-- Er öffnet sich wieder mit den Tabs, die du hattest (bis zu 30; leere und private bleiben außen vor). Ist [Nicht genutzte Tabs in den Ruhezustand versetzen](/guide/web#sleeping-tabs) eingeschaltet, wird nur der Tab geladen, der vorn war, und die anderen kommen im Ruhezustand zurück.
+- Er öffnet sich wieder mit den Tabs, die du hattest (bis zu 30; leere und private bleiben außen vor). Ist [Ungenutzte Tabs schlafen legen](/guide/web#sleeping-tabs) eingeschaltet, wird nur der Tab geladen, der vorn war, und die anderen kommen im Ruhezustand zurück.
+- Nach deiner Anmeldung bei Hydor auf diesem Computer beginnt die Desktop-App, deine Startseite im Hintergrund zu laden. Das passiert nur, wenn es keine Tabs zum Wiederherstellen gibt oder wenn deine Startseite vorn war und alle weiteren gespeicherten Tabs im Ruhezustand zurückkehren. Du bleibst in der aktuellen Ansicht. Wenn du **Browser** öffnest, verwendet Hydor dieselbe Seite. In allen anderen Fällen stellt Hydor deine Tabs wie gewohnt erst wieder her, wenn du **Browser** öffnest.
 - Deine Tabs können auch Adressen auf diesem Computer und in seinem Netzwerk öffnen (zum Beispiel eine Website, die du gerade baust).
 - Kann der Browser nicht starten, nennt die Seite den Grund, mit **Erneut versuchen** und **Browser-Einstellungen**, was [Einstellungen → Browser](/settings?s=browser) öffnet.
 
@@ -2020,7 +2021,7 @@ Das Stoppen beendet, was der Agent gerade tut, und nimmt die Erlaubnis jeder Sit
 - „Mach die Spalte neben der Seite breiter.“ (Ziehe ihren linken Rand; ein Doppelklick stellt die Breite wieder her.)
 - „Auf welche Tasten reagiert mein Browser?“ (**Menü** → **Tastenkombinationen**)
 - „Füge example.org/reports in einem Ordner namens Arbeit zu meiner Lesezeichenleiste hinzu.“
-- „Wie ändere ich die Suchmaschine oder die Startseite meines Browsers?“ (Das geht unter **Menü** → **Einstellungen** auf der Browser-Seite: Das änderst du selbst, Agenten können das nicht.)
+- „Wie ändere ich die Startseite, die Hydor nach der Anmeldung manchmal im Hintergrund lädt?“ (Unter **Browser** → **Menü** → **Einstellungen** kannst du deine Startseite oder Suchmaschine ändern. Agenten können beides nicht ändern.)
 - „Wie erlaube ich in meinem Browser Werbung auf einer einzelnen Website?“ (Der Schalter **Werbung auf dieser Website blockieren** am Schild, ausgeschaltet.)
 - „Wie lösche ich meinen Verlauf und meine Cookies?“ (**Browser-Einstellungen** → **Browserdaten löschen**; der Zeitraum gilt für den Verlauf, die dazu gehaltene Liste der Downloads und die KI-Unterhaltungen, nicht für Cookies und zwischengespeicherte Dateien.)
 - „Warum schlägt die Adressleiste eine Seite vor, die ich besucht habe und die keines der eingetippten Wörter enthält?“ (Mit eingeschalteter Bedeutungssuche bietet sie auch Seiten zu dem an, was du eingetippt hast.)

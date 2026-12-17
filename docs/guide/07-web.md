@@ -399,6 +399,7 @@ How it behaves:
 - A menu or dialog of the app that opens over the page takes it away for a moment (a picture of it shows until it closes).
 - It keeps your sign-ins between visits, in a profile of its own that no agent can pick.
 - It opens again with the tabs you had (up to 30; blank ones and private ones are left out). With [Put unused tabs to sleep](/guide/web#sleeping-tabs) on, only the one that was in front loads, and the others come back asleep.
+- After you sign in to Hydor on this computer, the desktop app starts loading your chosen home page in the background without switching screens. It does this only if there are no tabs to restore, or if your home page was in front and any other saved tabs will come back asleep. When you open **Browser**, Hydor uses that same page. In all other cases, it waits until you open **Browser** to restore your tabs as usual.
 - Your tabs can open addresses on this computer and its network too (a website you are building, say).
 - If the browser can't start, the page says why, with **Try again** and **Browser settings**, which opens [Settings → Browser](/settings?s=browser).
 
@@ -2021,7 +2022,7 @@ Stopping ends what the agent is doing and takes back every session's allowance: 
 - "Make the column beside the page wider." (drag its left edge; a double-click puts back its width)
 - "Which keys does my browser answer?" (**Menu** → **Keyboard shortcuts**)
 - "Add example.org/reports to my bookmarks bar in a folder called Work."
-- "How do I change my browser's search engine or home page?" (it is **Menu** → **Settings** on the Browser page: yours to change, agents can't)
+- "How do I change the home page Hydor sometimes loads in the background after I sign in?" (In **Browser**, go to **Menu** → **Settings** to change your home page or search engine. Agents can't change either.)
 - "How do I allow ads on one site in my browser?" (the shield's **Block ads on this site** switch, off)
 - "How do I clear my browsing history and cookies?" (**Browser settings** → **Clear browsing data**; the time range counts for the history, the list of downloads kept with it and the AI chats, not for cookies and cached files)
 - "Why does the address bar suggest a page I visited that has none of the words I typed?" (with search by meaning on, it also offers pages about what you typed)

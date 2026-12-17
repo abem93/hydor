@@ -422,6 +422,7 @@ export function FilesPage({ path, line, search }: { path: string | null; line?: 
     );
   const placesList = (
     <Places
+      docked={!mobile && side}
       place={place}
       dir={dir}
       onDir={onDir}
@@ -489,9 +490,9 @@ export function FilesPage({ path, line, search }: { path: string | null; line?: 
       <UnsavedDialog />
       {side && (
         <NavPane>
-          <nav aria-label="Places" className="files-side @container/places flex h-full min-h-0 w-full flex-col border-r border-line">
-            <div className="flex h-[46px] shrink-0 items-center justify-between pt-1 pr-3 pl-5">
-              <h1 data-tip="files" className="text-[18px] font-semibold tracking-[-0.04em]">Files</h1>
+          <nav aria-label="Places" className="@container/places flex h-full min-h-0 w-full flex-col border-r border-line">
+            <div data-nav-head>
+              <h1 data-tip="files" data-nav-title className="flex-1">Files</h1>
               <IconButton label="Hide sidebar" size="sm" onClick={() => setCollapsed(true)}><PanelLeft size={16} /></IconButton>
             </div>
             {placesList}

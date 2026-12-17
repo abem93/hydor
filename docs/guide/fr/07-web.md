@@ -399,6 +399,7 @@ Son comportement :
 - Un menu ou une boîte de dialogue de l’app qui s’ouvre par-dessus la page la fait disparaître un instant (une image de la page reste affichée jusqu’à la fermeture).
 - Il conserve vos connexions d’une visite à l’autre, dans un profil qui lui est propre et qu’aucun agent ne peut choisir.
 - Il se rouvre avec les onglets que vous aviez (jusqu’à 30 ; les onglets vides et privés sont exclus). Avec [Mettre en veille les onglets inutilisés](/guide/web#sleeping-tabs) activé, seul celui qui était au premier plan se charge, et les autres reviennent en veille.
+- Après votre connexion à Hydor sur cet ordinateur, l’app de bureau commence à charger en arrière-plan la page d’accueil que vous avez choisie, sans changer d’écran. Elle ne le fait que si aucun onglet n’est à restaurer ou si votre page d’accueil était au premier plan et que les éventuels autres onglets enregistrés seront restaurés en veille. Quand vous ouvrez **Navigateur**, Hydor utilise cette même page. Dans les autres cas, Hydor attend que vous ouvriez **Navigateur** pour restaurer vos onglets comme d’habitude.
 - Vos onglets peuvent aussi ouvrir des adresses sur cet ordinateur et son réseau (un site web que vous créez, par exemple).
 - Si le navigateur ne peut pas démarrer, la page en donne la raison, avec **Réessayer** et **Paramètres du navigateur**, qui ouvre [Paramètres → Navigateur](/settings?s=browser).
 
@@ -2020,7 +2021,7 @@ Arrêter met fin à ce que fait l’agent et retire l’autorisation de chaque s
 - « Élargis la colonne à côté de la page. » (faites glisser son bord gauche ; un double-clic rétablit sa largeur)
 - « À quelles touches mon navigateur répond-il ? » (**Menu** → **Raccourcis clavier**)
 - « Ajoute example.org/reports à ma barre de favoris, dans un dossier appelé Travail. »
-- « Comment changer le moteur de recherche ou la page d’accueil de mon navigateur ? » (c’est **Menu** → **Paramètres** sur la page Navigateur : à vous de le changer, les agents ne le peuvent pas)
+- « Comment changer la page d’accueil que Hydor charge parfois en arrière-plan après ma connexion ? » (Dans **Navigateur**, ouvrez **Menu** → **Paramètres** pour changer votre page d’accueil ou votre moteur de recherche. Les agents ne peuvent modifier ni l’un ni l’autre.)
 - « Comment autoriser les publicités sur un seul site dans mon navigateur ? » (le commutateur **Bloquer les publicités sur ce site** du bouclier, désactivé)
 - « Comment effacer mon historique de navigation et mes cookies ? » (**Paramètres du navigateur** → **Effacer les données de navigation** ; la période compte pour l’historique, la liste des téléchargements conservée avec lui et les conversations IA, mais pas pour les cookies ni les fichiers en cache)
 - « Pourquoi la barre d’adresse me suggère-t-elle une page que j’ai visitée et qui ne contient aucun des mots que j’ai tapés ? » (avec la recherche par le sens activée, elle propose aussi des pages qui parlent de ce que vous avez tapé)

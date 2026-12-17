@@ -3,13 +3,6 @@
   container: git-nav / inline-size;
 }
 @container git-nav (width < 248px) {
-  .git-nav-heading {
-    flex-wrap: wrap;
-    padding-block: 4px;
-  }
-  .git-nav-heading h2 {
-    flex-basis: 100%;
-  }
   .git-sync-actions {
     min-width: 0;
   }

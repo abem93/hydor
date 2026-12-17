@@ -350,7 +350,7 @@ export const Sidebar = memo(function Sidebar({ mobile }: { mobile?: boolean }) {
   const list = (
     <>
       {(!scoped || selecting || canUseAgents || filtered) && (
-        <div data-tour="sidebar-search" className="space-y-2 px-3 pb-3">
+        <div data-tour="sidebar-search" className="space-y-2 px-3 pb-3 md:px-2.5 md:pt-2 md:pb-2">
           {!scoped && <MachineSwitcher onGo={mobile ? close : undefined} />}
           {/* While sessions are picked in the list, their actions take the place of New session and the filters. */}
           {selecting ? (
@@ -360,7 +360,7 @@ export const Sidebar = memo(function Sidebar({ mobile }: { mobile?: boolean }) {
               {canUseAgents && (
                 <button
                   onClick={() => nav('/')}
-                  className="flex h-9 w-full items-center gap-2.5 rounded-[10px] bg-bg-2 px-3 text-[13.5px] font-medium text-fg ring-1 ring-line-2 transition-colors ring-inset hover:bg-bg-3"
+                  className="flex h-9 w-full items-center gap-2.5 rounded-lg bg-bg-2 px-2.5 text-[13.5px] font-medium text-fg ring-1 ring-line-2 transition-colors ring-inset hover:bg-bg-3"
                 >
                   <SquarePen size={16} className="shrink-0" />
                   New session

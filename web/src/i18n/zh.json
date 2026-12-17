@@ -37171,5 +37171,6 @@
   "Find a file by name": "按名称查找文件",
   "Related guides": "相关指南",
   "All keyboard shortcuts": "所有键盘快捷键",
-  "Select a shortcut to open its guide.": "选择快捷键即可打开对应的指南。"
+  "Select a shortcut to open its guide.": "选择快捷键即可打开对应的指南。",
+  "Only the home page can be preloaded": "只能预加载主页"
 }

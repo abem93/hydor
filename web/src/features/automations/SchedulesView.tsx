@@ -316,10 +316,10 @@ export function SchedulesView() {
       }}
     >
       <header className="scHead">
-        <div className="scName">
+        <div data-nav-head={sidebar || undefined} className="scName">
           {mobile && <NavButton />}
           <BackButton label="All agents" onClick={() => go('/agents')} />
-          <h1>Schedules</h1>
+          <h1 data-nav-title={sidebar || undefined} className={sidebar ? 'flex-1' : undefined}>Schedules</h1>
           {!sidebar && <IconButton size="sm" label="Calendar and filters" aria-expanded={nav} onClick={(e) => {
             back.current = e.currentTarget;
             if (wide) useUI.getState().set({ sideOpen: true });

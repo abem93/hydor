@@ -35348,5 +35348,6 @@
   "Find a file by name": "Buscar um arquivo pelo nome",
   "Related guides": "Guias relacionados",
   "All keyboard shortcuts": "Todos os atalhos de teclado",
-  "Select a shortcut to open its guide.": "Selecione um atalho para abrir o guia correspondente."
+  "Select a shortcut to open its guide.": "Selecione um atalho para abrir o guia correspondente.",
+  "Only the home page can be preloaded": "Só é possível pré-carregar a página inicial"
 }

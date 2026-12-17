@@ -398,7 +398,8 @@ Cómo se comporta:
 - Sus pestañas son páginas reales dentro de la ventana de la app, con la velocidad y las teclas de cualquier navegador, y se conectan directamente a los sitios, como en cualquier navegador.
 - Un menú o diálogo de la app que se abre sobre la página la quita por un momento (se muestra una imagen de ella hasta que se cierra).
 - Conserva tus inicios de sesión entre visitas, en un perfil propio que ningún agente puede elegir.
-- Se abre de nuevo con las pestañas que tenías (hasta 30; las pestañas en blanco y las privadas se omiten). Con [Poner en reposo las pestañas sin usar](/guide/web#sleeping-tabs) activado, solo se carga la que estaba al frente, y las demás vuelven en reposo.
+- Se abre de nuevo con las pestañas que tenías (hasta 30; las pestañas en blanco y las privadas se omiten). Con [Suspender pestañas sin usar](/guide/web#sleeping-tabs) activado, solo se carga la que estaba al frente, y las demás vuelven suspendidas.
+- Cuando inicias sesión en Hydor en esta computadora, la app de escritorio empieza a cargar en segundo plano la página de inicio que elegiste, sin cambiar de pantalla. Solo lo hace si no hay pestañas que restaurar o si la página de inicio era la pestaña activa y las demás pestañas guardadas, si las hay, se restauran suspendidas. Cuando abres **Navegador**, Hydor usa esa misma página. En los demás casos, espera a que abras **Navegador** para restaurar tus pestañas como de costumbre.
 - Tus pestañas también pueden abrir direcciones de esta computadora y de su red (por ejemplo, un sitio web que estás creando).
 - Si el navegador no puede iniciarse, la página explica por qué, con **Reintentar** y **Configuración del navegador**, que abre [Configuración → Navegador](/settings?s=browser).
 
@@ -2020,7 +2021,7 @@ Detenerlo termina lo que el agente está haciendo y retira el permiso de todas l
 - “Haz más ancha la columna junto a la página.” (arrastra su borde izquierdo; un doble clic restablece su ancho)
 - “¿A qué teclas responde mi navegador?” (**Menú** → **Atajos de teclado**)
 - “Añade example.org/reports a mi barra de marcadores en una carpeta llamada Trabajo.”
-- “¿Cómo cambio el buscador o la página de inicio de mi navegador?” (está en **Menú** → **Configuración** de la página Navegador: lo cambias tú, los agentes no pueden)
+- “¿Cómo cambio la página de inicio que Hydor a veces carga en segundo plano cuando inicio sesión?” (En **Navegador**, ve a **Menú** → **Configuración** para cambiar tu página de inicio o tu buscador. Los agentes no pueden cambiar ninguno de los dos ajustes.)
 - “¿Cómo permito los anuncios en un solo sitio de mi navegador?” (el interruptor **Bloquear anuncios en este sitio** del escudo, desactivado)
 - “¿Cómo borro mi historial de navegación y mis cookies?” (**Configuración del navegador** → **Borrar datos de navegación**; el intervalo de tiempo cuenta para el historial, la lista de descargas que se guarda con él y los chats de IA, no para las cookies ni los archivos en caché)
 - “¿Por qué la barra de direcciones sugiere una página que visité y que no tiene ninguna de las palabras que escribí?” (con la búsqueda por significado activada, también ofrece páginas sobre lo que escribiste)

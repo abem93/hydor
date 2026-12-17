@@ -286,18 +286,20 @@ function RequestRow({ group, selected, choose }: { group: RequestGroup; selected
   );
 }
 
-function Filter({ active, icon: Icon, count, children, pick }: { active: boolean; icon: LucideIcon; count?: number; children: ReactNode; pick: () => void }) {
+function Filter({ wide, active, icon: Icon, count, children, pick }: { wide: boolean; active: boolean; icon: LucideIcon; count?: number; children: ReactNode; pick: () => void }) {
   return (
     <button
       type="button"
       aria-pressed={active}
       onClick={pick}
-      className={cx('flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium md:min-h-9',
-        active ? 'bg-accent-soft text-accent' : 'text-fg-2 hover:bg-bg-2 hover:text-fg')}
+      data-nav-row={wide || undefined}
+      className={cx('flex items-center text-left',
+        !wide && 'min-h-10 w-full gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium md:min-h-9',
+        !wide && (active ? 'bg-accent-soft text-accent' : 'text-fg-2 hover:bg-bg-2 hover:text-fg'))}
     >
-      <Icon size={16} className="shrink-0" aria-hidden />
+      <Icon data-nav-icon={wide || undefined} size={16} className="shrink-0" aria-hidden />
       <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{children}</span>
-      {count != null && <span className={cx('tnum text-xs font-normal', !active && 'text-fg-3')}>{count}</span>}
+      {count != null && <span data-nav-count={wide || undefined} className={wide ? 'shrink-0' : cx('tnum text-xs font-normal', !active && 'text-fg-3')}>{count}</span>}
     </button>
   );
 }
@@ -418,21 +420,21 @@ export function InboxPage() {
     if (focus && !mobile) list.current?.querySelector<HTMLElement>('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
   }, [focus?.id, mobile, stacked]);
   const filters = (
-    <nav ref={choices} aria-label="Filters" className="space-y-1 p-2.5">
-      <Filter icon={Inbox} active={!history && !suggestions} count={total} pick={() => switchBox('open')}>Needs you</Filter>
-      <Filter icon={History} active={history} pick={() => switchBox('history')}>History</Filter>
-      {hasSuggestions && <Filter icon={Lightbulb} active={suggestions} pick={() => switchBox('suggestions')}>Suggestions</Filter>}
+    <nav ref={choices} aria-label="Filters" data-nav-list={wide || undefined} className={wide ? '[&>button+button]:mt-0.5' : 'space-y-1 p-2.5'}>
+      <Filter wide={wide} icon={Inbox} active={!history && !suggestions} count={total} pick={() => switchBox('open')}>Needs you</Filter>
+      <Filter wide={wide} icon={History} active={history} pick={() => switchBox('history')}>History</Filter>
+      {hasSuggestions && <Filter wide={wide} icon={Lightbulb} active={suggestions} pick={() => switchBox('suggestions')}>Suggestions</Filter>}
       {!suggestions && (!!groups.length || scope) && (
-        <div className="mt-4 space-y-1 border-t border-line pt-4">
-          <h2 className="mb-2 px-2.5 text-[13px] font-semibold text-fg-2">Projects</h2>
-          <Filter icon={Boxes} active={!scope} count={groups.reduce((n, g) => n + g.items.length, 0)} pick={() => filter('')}>All projects</Filter>
+        <div className={wide ? 'mt-4 grid grid-cols-1 gap-0.5' : 'mt-4 space-y-1 border-t border-line pt-4'}>
+          <h2 data-nav-group={wide || undefined} className={wide ? 'mb-0.5 px-2.5' : 'mb-2 px-2.5 text-[13px] font-semibold text-fg-2'}>Projects</h2>
+          <Filter wide={wide} icon={Boxes} active={!scope} count={groups.reduce((n, g) => n + g.items.length, 0)} pick={() => filter('')}>All projects</Filter>
           {spaces?.filter((p) => projectCounts.has(p.id) || p.id === scope).map((p) => (
-            <Filter key={p.id} icon={Folder} active={scope === p.id} count={projectCounts.get(p.id) ?? 0} pick={() => filter(p.id)}>
+            <Filter key={p.id} wide={wide} icon={Folder} active={scope === p.id} count={projectCounts.get(p.id) ?? 0} pick={() => filter(p.id)}>
               <span translate="no" className="block truncate" title={p.name}>{p.name}</span>
             </Filter>
           ))}
           {(projectCounts.has('*') || scope === '*') && (
-            <Filter icon={Folder} active={scope === '*'} count={projectCounts.get('*') ?? 0} pick={() => filter('*')}>Other</Filter>
+            <Filter wide={wide} icon={Folder} active={scope === '*'} count={projectCounts.get('*') ?? 0} pick={() => filter('*')}>Other</Filter>
           )}
         </div>
       )}
@@ -446,13 +448,14 @@ export function InboxPage() {
   return (
     <div className="flex h-full min-h-0 min-w-0 flex-col">
       <PageHeader
+        navigation={wide}
         className="max-md:[&>div]:min-h-12"
         title={
           <span className="flex min-w-0 items-center gap-2.5">
             <span className="truncate" title={title}>{title}</span>
             {!history && !suggestions && total > 0 && !phoneDetail && (
               <span className="tnum shrink-0 text-[12px] font-normal tracking-normal text-fg-3">
-                {mobile ? total : `${total} waiting on you`}
+                {mobile || (wide && width < 240) ? total : `${total} waiting on you`}
               </span>
             )}
           </span>
@@ -478,7 +481,7 @@ export function InboxPage() {
       <div className="flex min-h-0 min-w-0 flex-1">
         {wide && (
           <NavPane>
-            <aside className="h-full min-h-0 w-full overflow-y-auto border-r border-line bg-bg-1 pt-1">{filters}</aside>
+            <aside className="h-full min-h-0 w-full overflow-y-auto border-r border-line">{filters}</aside>
           </NavPane>
         )}
         <div className={cx('min-h-0 min-w-0 flex-1 flex-col', suggestions ? 'hidden' : 'flex')}>

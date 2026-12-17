@@ -37,7 +37,7 @@ The rail is always there on a computer. On a phone there is no rail: the sidebar
 
 On a computer, drag the right edge of any left navigation column to resize it. To use the keyboard, press Tab until the edge has focus, then press ← or →.
 
-All left navigation columns use the last width you set in this browser (180 to 560 pixels). If space is tight, the column narrows to fit. When you widen the window, the column returns to your chosen width as soon as there’s room.
+A shaded row marks the current selection in each desktop sidebar. All left navigation columns use the last width you set in this browser (180 to 560 pixels). If space is tight, the column narrows to fit. When you widen the window, the column returns to your chosen width as soon as there’s room.
 
 ### The rail
 
