@@ -612,7 +612,7 @@ function askServer(what, fields = {}, timeoutMs = 15_000) {
       reject(new Error('Hydor’s server did not answer'));
     }, timeoutMs);
     serverAsks.set(id, { resolve, reject, timer });
-    toServer({ ...fields, type: 'app-ask', id, what });
+    toServer({ type: 'app-ask', id, what, fields });
   });
 }
 

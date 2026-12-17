@@ -279,7 +279,7 @@ flowchart TD
 - It reports password fields and a submitted form to the app's main process (`desktop/passwords.cjs`), which asks the
   server over the same channel whether to offer **Save password?**, and fills only frames of the saved site.
 - Passwords move only between the app and its server, and between the app and this computer's own page through the
-  window's bridge; no HTTP route carries one.
+  window's bridge; no HTTP route carries one. Private request correlation IDs are separate from the saved-login or recovery record IDs in their fields.
 
 ### One memory, three parts
 

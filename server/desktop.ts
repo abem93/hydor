@@ -243,7 +243,7 @@ export type FromDesktop =
    * bridge, which carries values no route gives (a saved password to fill, show or copy; the vault's recovery key), and
    * a sign-in for its own window (`sign-in`).
    */
-  | { type: 'app-ask'; id: string; what: string; [k: string]: unknown };
+  | { type: 'app-ask'; id: string; what: string; fields?: Record<string, unknown>; [k: string]: unknown };
 
 export function tellDesktop(m: ToDesktop): boolean {
   if ((!desktop && !(nativeVaultHost && (m.type === 'ready' || (m.type === 'ask' && vaultQuestion(m))))) || !process.send || !process.connected) return false;
@@ -330,11 +330,14 @@ export function answerDesktop(what: string, fn: (m: Record<string, unknown>) => 
   onDesktop('app-ask', (raw) => {
     const m = raw as Extract<FromDesktop, { type: 'app-ask' }>;
     const id = String(m.id ?? '');
+    if (m.fields !== undefined && (!m.fields || typeof m.fields !== 'object' || Array.isArray(m.fields)))
+      return void tellDesktop({ type: 'app-answer', id, ok: false, error: 'Invalid desktop request fields' });
+    const fields = m.fields === undefined ? m : { ...m, ...m.fields, type: m.type, what: m.what };
     const f = answerers.get(String(m.what));
     // The answer's own fields go in `answer`, so one named `id` (a sign-in's, a recovery key's) keeps its value.
     if (!f) return void tellDesktop({ type: 'app-answer', id, ok: false, error: `nothing answers ${String(m.what)}` });
     Promise.resolve()
-      .then(() => f(m))
+      .then(() => f(fields))
       .then(
         (r) => tellDesktop({ type: 'app-answer', id, ok: true, answer: r ?? {} }),
         (e) => tellDesktop({ type: 'app-answer', id, ok: false, error: (e as Error)?.message ?? String(e) }),

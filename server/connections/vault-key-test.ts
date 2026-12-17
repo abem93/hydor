@@ -598,6 +598,11 @@ await check('the real channel, the other way: the app asks the server (its pageâ
   assert.match(String(key.answer!.text), new RegExp(`hydor-vault-1-${key.answer!.id}-`));
   assert.deepEqual([none.id, none.ok], ['q2', false]);
   assert.match(String(none.error), /nothing answers/);
+  const saved = await child({ db, sealer: s.sealer, channel: true, appAsks: [{ what: 'vault-recovery-saved', fields: { id: key.answer!.id } }] });
+  assert.equal(saved.answers[0].id, 'q0', 'reply keeps its correlation id');
+  assert.equal(saved.answers[0].ok, true);
+  assert.equal(((saved.answers[0].answer as Record<string, unknown>).state as { recovery: string }).recovery, 'current', 'the actual recovery record id reaches the vault');
+  assert.equal(saved.out.value, 'v', 'confirming recovery does not replace the generated vault key or connection value');
 });
 
 await check('native recovery export preserves every retained key with the current key first', () => {
