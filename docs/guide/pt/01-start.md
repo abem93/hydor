@@ -436,7 +436,7 @@ Uma sessão em andamento continua aparecendo em **Ativas** além de sua pasta, e
 
 As opções ficam dentro da caixa de mensagem.
 
-- Em **Opções → Executa em**, escolha o programa (Claude Code, Codex, Custom ou outro agente que você adicionou) e onde ele roda, inclusive na nuvem.
+- Em **Opções → Executa em**, escolha o programa (Claude Code, Codex, Custom ou outro agente que você adicionou) e onde ele roda, inclusive na nuvem. No computador, um atalho para essa escolha fica logo antes de **Modelo**.
 - **Modelo**: o modelo desse agente.
 - Em **Pasta**, escolha um projeto, uma pasta existente ou uma nova pasta para a tarefa.
 - Em **Opções → Agente**, escolha quem assume a sessão (Geral, Pesquisador, Redator, Programador, Tutor, Planejador, Analista, Criador de apps ou um dos seus agentes, veja [Agentes](/guide/agents)).

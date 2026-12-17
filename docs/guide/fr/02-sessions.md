@@ -28,7 +28,7 @@ Un instant après son démarrage, la session reçoit son titre : quelques mots r
 
 Pendant le démarrage de la session, vous pouvez préparer votre prochain message et l’envoyer quand il est prêt.
 
-Dans la zone de message, choisissez le **Modèle** et le **Dossier** ou le **Projet**. Ouvrez les **Options** pour accéder à **Fonctionne avec**, **Agent**, **Effort**, **Autorisations** et aux autres réglages. Sur téléphone, ces menus s’ouvrent depuis le bas de l’écran.
+Dans la zone de message, choisissez le **Modèle** et le **Dossier** ou le **Projet**. Sur ordinateur, le sélecteur de programme **Fonctionne avec** se trouve juste avant **Modèle**. Le même choix se trouve aussi dans **Options → Fonctionne avec** sur tous les appareils. Sur téléphone, ces menus s’ouvrent depuis le bas de l’écran. Ouvrez les **Options** pour accéder à **Agent**, **Effort**, **Autorisations** et aux autres réglages.
 
 ### Choisir l’agent et son modèle
 

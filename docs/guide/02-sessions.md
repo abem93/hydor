@@ -28,7 +28,7 @@ A moment after it starts, the session gets its title: a few words for what you a
 
 You can draft a follow-up while the session starts and send it when ready.
 
-In the message box, pick **Model** and the **Folder** or **Project**. Open **Options** for **Runs on**, **Agent**, **Effort**, **Permissions** and the other settings. On a phone these menus open from the bottom of the screen.
+In the message box, pick **Model** and the **Folder** or **Project**. On a desktop, the **Runs on** program picker sits just before **Model**. You can also use **Options → Runs on** on every device. On a phone these menus open from the bottom of the screen. Open **Options** for **Agent**, **Effort**, **Permissions** and the other settings.
 
 ### Pick the agent and its model
 

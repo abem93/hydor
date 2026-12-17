@@ -64,7 +64,7 @@
     "@fastify/static": "10.1.5",
     "@fastify/websocket": "11.3.3",
     "@ghostery/adblocker-electron": "2.20.3",
-    "@openai/codex": "0.161.0",
+    "@openai/codex": "0.178.0",
     "apache-arrow": "21.2.0",
     "better-sqlite3": "13.0.3",
     "e2b": "2.55.0",

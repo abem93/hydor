@@ -436,7 +436,7 @@ A session that is working still shows under **Active** besides its folder, and a
 
 The message box also holds your choices.
 
-- **Options → Runs on** picks the program (Claude Code, Codex, Custom, or another agent you added) and where it runs, including in the cloud.
+- **Options → Runs on** picks the program (Claude Code, Codex, Custom, or another agent you added) and where it runs, including in the cloud. On desktop, a shortcut to this picker sits immediately before **Model**.
 - **Model**: that agent's model.
 - **Folder** picks where the agent works. Choose a project, an existing folder or a new folder for the task.
 - **Options → Agent** picks who the session works as (General, Researcher, Writer, Coder, Tutor, Planner, Analyst, App builder, or one of your own; see [Agents](/guide/agents)).

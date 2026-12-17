@@ -163,6 +163,12 @@ function ModelMenu({
   const tierMap = useTierMap();
   const byAgent = useCatalogs((s) => s.byAgent);
 
+  // The server drops Codex's catalog on sign-in and program updates. Recheck it when opening the menu.
+  const offersCodex = agent === 'codex' || (multi && programs.some((p) => p.agent === 'codex'));
+  useEffect(() => {
+    if (offersCodex && !useCatalogs.getState().loading.codex) loadCatalog('codex', true);
+  }, [offersCodex]);
+
   // Preload catalogs for all offered programs once when opened, so tab switches and cross-program search are instant.
   useEffect(() => {
     if (!multi) return;

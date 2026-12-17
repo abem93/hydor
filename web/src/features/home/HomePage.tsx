@@ -130,8 +130,8 @@ function MoreOptions({ changed, title, children }: { changed: string[]; title: s
  * what was picked there last time (kept on the server, so on any device): the program with its model, effort and
  * permissions, the agent, memory, a spending cap, Confidential and the worktree switch; a place where nothing was
  * picked yet opens with the defaults (lib/start.ts placePicks). Picking another place opens the box again there
- * (`onPlace`: it starts over, with what was written). The toolbar shows the model and folder. Options holds the
- * program, agent and other settings. What is written,
+ * (`onPlace`: it starts over, with what was written). The toolbar shows the folder, program (on desktop) and model.
+ * Options holds the program, agent and other settings. What is written,
  * attached and set for this task alone waits in the box while you are on other pages (lib/drafts.ts).
  */
 function StartComposer({
@@ -651,13 +651,16 @@ function StartComposer({
   // Confidential with no model on this computer can't start: its option says how to get one.
   const ready = !!cwd && !notSetUp && !noModel && !(confidential && local && !local.models.length);
   const assistant = useStartAssistant({ value: extra, onChange: onExtra });
+  const programPicker = (
+    <AgentPicker label="Runs on" agent={agent} acpId={acpId} acpList={acpList ?? []} onPick={(a, id) => (touch(), chooseAgent(a, id))} localOnly={confidential} badge={cloud.badge} more={cloud.more} />
+  );
   const options = (
     <SettingLayout.Provider value="bare">
       <SheetsOnPhone.Provider value>
         <span data-tour="pickers" className="ml-auto flex min-w-0 max-w-48 items-center [&>button]:shrink">
-          {cloud.badge}
+          {mobile && cloud.badge}
           <MoreOptions changed={changed} title={optionsTitle}>
-            <AgentPicker label="Runs on" agent={agent} acpId={acpId} acpList={acpList ?? []} onPick={(a, id) => (touch(), chooseAgent(a, id))} localOnly={confidential} badge={cloud.badge} more={cloud.more} />
+            {programPicker}
             <StartAssistantPicker {...assistant} />
             <EffortPicker label="Effort" agent={agent} acp={acpId ?? undefined} model={effortModel} value={effort} onChange={(v) => (touch(), setEffort(v), keepRun({ effort: v }))} />
             <ModePicker label="Permissions" agent={agent} acp={acpId ?? undefined} value={mode} onChange={(v) => (touch(), setMode(v), keepRun({ mode: v }))} />
@@ -825,6 +828,7 @@ function StartComposer({
                     </label>
                   )}
                 </WorkFolderChip>
+                {!mobile && programPicker}
                 <ModelPicker label="Model" agent={agent} acp={acpId ?? undefined} value={model} onChange={(v) => (touch(), setModel(v), keepRun({ model: v }))} localOnly={confidential} auto={autoHint} />
               </div>
               {options}

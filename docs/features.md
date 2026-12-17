@@ -15,7 +15,7 @@ How the start page and the folder menu work, what the app remembers for each pla
 - **Start in any folder.** Start a Claude Code or Codex session in any folder, optionally in a worktree of its own (a new branch in a separate folder, so several agents can change one repository at once).
   - The folder menu lists your projects and the folders you used last under their own headings, each with where it is (a project's own folder only as the project), with Browse for any other folder and a new task folder.
   - It opens on the side of its chip with more room and fits without scrolling.
-  - Pick the model and folder in the message box. **Options** holds **Runs on** (the program and where it runs, including the cloud), **Agent**, **Effort** and **Permissions**. Use **+** to attach files or screenshots where capture is supported. On phones without capture, the attachment button opens the file picker directly.
+  - Pick the model and folder in the message box. On desktop, **Runs on** sits just before **Model**. On any device, **Options** holds **Runs on** (the program and where it runs, including the cloud), **Agent**, **Effort** and **Permissions**. Use **+** to attach files or screenshots where capture is supported. On phones without capture, the attachment button opens the file picker directly.
 - **The start page remembers what you pick** for each project, each folder and the new task folder separately, on any device.
   - It keeps the program with its model, effort and permissions, the agent, memory, a spending cap (it asks you at 50% and 80% of it unless you change that), Confidential and the worktree switch.
   - A place you have not used opens with the defaults (the project's own agent, else General).

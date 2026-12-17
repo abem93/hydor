@@ -28,7 +28,7 @@ Kurz nach dem Start bekommt die Sitzung ihren Titel: ein paar Worte dazu, worum 
 
 Während die Sitzung startet, kannst du eine weitere Nachricht schreiben und sie senden, sobald du bereit bist.
 
-Im Nachrichtenfeld wählst du **Modell** und **Ordner** oder **Projekt**. Unter **Optionen** findest du **Ausführungsumgebung**, **Agent**, **Aufwand**, **Berechtigungen** und die weiteren Einstellungen. Auf dem Smartphone öffnen sich diese Menüs vom unteren Bildschirmrand.
+Im Nachrichtenfeld wählst du **Modell** und **Ordner** oder **Projekt**. Am Desktop steht die Programmauswahl **Ausführungsumgebung** direkt vor **Modell**. Dieselbe Auswahl findest du auf allen Geräten auch unter **Optionen → Ausführungsumgebung**. Auf dem Smartphone öffnen sich diese Menüs vom unteren Bildschirmrand. Unter **Optionen** findest du außerdem **Agent**, **Aufwand**, **Berechtigungen** und die weiteren Einstellungen.
 
 ### Den Agenten und sein Modell wählen
 

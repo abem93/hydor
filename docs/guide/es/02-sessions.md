@@ -28,7 +28,7 @@ Poco después de empezar, la sesión recibe su título: unas pocas palabras sobr
 
 Mientras arranca la sesión, puedes preparar el siguiente mensaje y enviarlo cuando lo tengas listo.
 
-En el cuadro de mensaje eliges **Modelo** y **Carpeta** o **Proyecto**. Abre **Opciones** para ver **Se ejecuta en**, **Agente**, **Esfuerzo**, **Permisos** y los demás ajustes. En el móvil estos menús se abren desde la parte inferior de la pantalla.
+En el cuadro de mensaje eliges **Modelo** y **Carpeta** o **Proyecto**. En el ordenador, el selector de programa **Se ejecuta en** está justo antes de **Modelo**. La misma opción también está en **Opciones → Se ejecuta en** en todos los dispositivos. En el móvil estos menús se abren desde la parte inferior de la pantalla. Abre **Opciones** para ver **Agente**, **Esfuerzo**, **Permisos** y los demás ajustes.
 
 ### Elegir el agente y su modelo
 

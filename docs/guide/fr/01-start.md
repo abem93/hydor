@@ -436,7 +436,7 @@ Une session en cours d’exécution apparaît toujours sous **Actives** en plus 
 
 Les réglages se trouvent dans la zone de message.
 
-- Dans **Options → Fonctionne avec**, choisissez le programme (Claude Code, Codex, Custom ou un autre agent que vous avez ajouté) et où il s’exécute, notamment dans le cloud.
+- Dans **Options → Fonctionne avec**, choisissez le programme (Claude Code, Codex, Custom ou un autre agent que vous avez ajouté) et où il s’exécute, notamment dans le cloud. Sur ordinateur, un raccourci vers ce choix se trouve juste avant **Modèle**.
 - **Modèle** : le modèle de cet agent.
 - Dans **Dossier**, choisissez un projet, un dossier existant ou un nouveau dossier pour la tâche.
 - Dans **Options → Agent**, choisissez le rôle de la session (Général, Chercheur, Rédacteur, Développeur, Tuteur, Planificateur, Analyste, Créateur d’apps ou un de vos agents, voir [Agents](/guide/agents)).

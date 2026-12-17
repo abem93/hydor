@@ -629,8 +629,19 @@ try {
   assert.equal(codex.lastUsage?.signedOut, true);
 
   // Signed in from Codex's own sign-in flow: what was read while signed out is dropped.
+  let offered = 'gpt-5.6-luna';
+  (codex as any).call = async (method: string) => {
+    assert.equal(method, 'model/list');
+    return { data: [{ model: offered }] };
+  };
+  assert.equal((await codex.models())[0].value, offered);
+  offered = 'gpt-6.2-sol';
   (codex as any).onNotification('account/login/completed', { success: true });
   assert.equal(codex.lastUsage, null);
+  assert.equal((await codex.models())[0].value, offered, 'sign-in replaces the signed-out catalog');
+  offered = 'gpt-6.3-astra';
+  (codex as any).onNotification('account/updated', {});
+  assert.equal((await codex.models())[0].value, offered, 'a changed account gets its own models');
   // A live rate-limit snapshot has nothing to merge into while signed out (null), as before any reading.
   const snap = { limitId: 'codex', primary: { usedPercent: 50, windowDurationMins: 300, resetsAt: 1_900_000_000 } };
   assert.equal(mergeCodexSnapshot({ agent: 'codex', ok: false, signedOut: true, error: 'Not signed in', fetchedAt: 1, windows: [] }, snap), null);

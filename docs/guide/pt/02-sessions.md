@@ -28,7 +28,7 @@ Pouco depois de começar, a sessão recebe seu título: algumas palavras sobre o
 
 Enquanto a sessão está começando, você pode preparar a próxima mensagem e enviá-la quando estiver pronta.
 
-Na caixa de mensagem, escolha **Modelo** e **Pasta** ou **Projeto**. Abra **Opções** para acessar **Executa em**, **Agente**, **Esforço**, **Permissões** e as outras configurações. No celular, esses menus abrem na parte de baixo da tela.
+Na caixa de mensagem, escolha **Modelo** e **Pasta** ou **Projeto**. No computador, o seletor de programa **Executa em** fica logo antes de **Modelo**. A mesma escolha também fica em **Opções → Executa em** em todos os dispositivos. No celular, esses menus abrem na parte de baixo da tela. Abra **Opções** para acessar **Agente**, **Esforço**, **Permissões** e as outras configurações.
 
 ### Escolher o agente e o modelo
 

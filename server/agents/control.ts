@@ -128,7 +128,7 @@ export class CodexControl extends EventEmitter {
   private proc: ChildProcess | null = null;
   private rpc: RpcPeer | null = null;
   private ready: Promise<void> | null = null;
-  private modelsCache: { at: number; models: ModelOption[] } | null = null;
+  private modelsCache: { at: number; models: Promise<ModelOption[]> } | null = null;
   flows = new Map<string, LoginFlow & { loginId?: string }>();
   lastUsage: AgentUsage | null = null;
 
@@ -195,11 +195,15 @@ export class CodexControl extends EventEmitter {
         }
       }
       // What was read while it was signed out no longer holds.
-      if (p.success && this.lastUsage?.signedOut) this.lastUsage = null;
+      if (p.success) {
+        this.modelsCache = null;
+        if (this.lastUsage?.signedOut) this.lastUsage = null;
+      }
       this.emit('account');
     } else if (method === 'account/rateLimits/updated') {
       this.emit('ratelimit', p.rateLimits);
     } else if (method === 'account/updated') {
+      this.modelsCache = null;
       this.emit('account');
     }
   }
@@ -215,10 +219,15 @@ export class CodexControl extends EventEmitter {
 
   async models(force = false): Promise<ModelOption[]> {
     if (!force && this.modelsCache && Date.now() - this.modelsCache.at < 10 * 60_000) return this.modelsCache.models;
-    const r = await this.call('model/list', { includeHidden: false });
-    const models = codexModels(r?.data);
+    // Cache the request itself so a reply from before an account change cannot refill the cache.
+    const models = this.call('model/list', { includeHidden: false }).then((r) => codexModels(r?.data));
     this.modelsCache = { at: Date.now(), models };
-    return models;
+    try {
+      return await models;
+    } catch (e) {
+      if (this.modelsCache?.models === models) this.modelsCache = null;
+      throw e;
+    }
   }
 
   async account(): Promise<AccountStatus> {
@@ -325,6 +334,7 @@ export class CodexControl extends EventEmitter {
 
   async logout() {
     await this.call('account/logout', {});
+    this.modelsCache = null;
     this.emit('signin', false);
     this.emit('account');
   }

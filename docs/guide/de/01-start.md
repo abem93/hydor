@@ -436,7 +436,7 @@ Eine Sitzung, die gerade arbeitet, erscheint neben ihrem Ordner weiterhin unter 
 
 Im Nachrichtenfeld findest du auch die Einstellungen.
 
-- Unter **Optionen → Ausführungsumgebung** wählst du das Programm (Claude Code, Codex, Custom oder einen anderen Agent, den du hinzugefügt hast) und wo es läuft, etwa in der Cloud.
+- Unter **Optionen → Ausführungsumgebung** wählst du das Programm (Claude Code, Codex, Custom oder einen anderen Agent, den du hinzugefügt hast) und wo es läuft, etwa in der Cloud. Auf dem Desktop steht eine Verknüpfung zu dieser Auswahl direkt vor **Modell**.
 - **Modell**: das Modell dieses Agents.
 - Unter **Ordner** wählst du ein Projekt, einen vorhandenen Ordner oder einen neuen Ordner für die Aufgabe.
 - Unter **Optionen → Agent** wählst du, als wer die Sitzung arbeitet (Allgemein, Forscher, Schriftsteller, Programmierer, Nachhilfelehrer, Planer, Analyst, App builder oder einer deiner eigenen; siehe [Agenten](/guide/agents)).

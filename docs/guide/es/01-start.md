@@ -436,7 +436,7 @@ Una sesión que está trabajando sigue apareciendo en **Activas** además de en 
 
 Los controles también están dentro del cuadro de mensaje.
 
-- En **Opciones → Se ejecuta en** eliges el programa (Claude Code, Codex, Custom u otro agente que hayas añadido) y dónde se ejecuta, incluida la nube.
+- En **Opciones → Se ejecuta en** eliges el programa (Claude Code, Codex, Custom u otro agente que hayas añadido) y dónde se ejecuta, incluida la nube. En ordenador, un acceso directo a esta selección está justo antes de **Modelo**.
 - **Modelo**: el modelo de ese agente.
 - En **Carpeta** eliges un proyecto, una carpeta existente o una nueva para la tarea.
 - En **Opciones → Agente** eliges quién lleva la sesión (General, Investigador, Redactor, Programador, Tutor, Planificador, Analista, Creador de apps o uno de los tuyos; consulta [Agentes](/guide/agents)).
