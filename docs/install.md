@@ -532,7 +532,7 @@ The agents' programs keep up to date as well, however the app runs: once a day C
 others are brought to their newest version, the app's own copies with npm and yours with their own updater
 (`claude update`, `codex update`…), and a new version that does not work the way the sessions use it is undone.
 
-- Settings → Accounts → Agent programs has **Update now** and a switch to turn this off.
+- Settings → Accounts → Agent programs has **Update now** and a switch to turn this off. If a Codex update failed, use **Update now** to retry. Hydor checks the version of the executable it runs and installs the package for your platform even if npm normally skips optional dependencies.
 - The Docker image's Claude Code is left to the image (it sets `DISABLE_AUTOUPDATER=1`, and it is installed for all
   users).
 

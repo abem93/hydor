@@ -238,7 +238,7 @@ So aktualisiert sich jedes Programm:
 Die App behält eine neue Version erst, wenn sie so funktioniert, wie die Sitzungen sie nutzen:
 
 - Claude Code muss beim Start einer Sitzung antworten und seine Modelle auflisten.
-- Codex muss seinen App-Server starten und seine Modelle auflisten.
+- Hydor prüft die Version der Codex-Datei, die tatsächlich ausgeführt wird, und verifiziert, dass sie ihren App-Server startet und ihre Modelle auflistet.
 - Die anderen müssen starten und ihre Version nennen.
 
 Nichts davon braucht eine Anmeldung oder verbraucht etwas von deinem Tarif. Jedes Programm bekommt eine Minute zum Antworten, und nur die Zeit, in der der Computer wach ist, zählt, sodass ein Mac, der mitten in der Prüfung in den Ruhezustand geht, die Minute nicht aufbraucht.

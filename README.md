@@ -243,7 +243,8 @@ Checked on 10 November 2026, from each project's own pages. What each "Partial" 
 Download the app for Mac, Windows or Linux with the buttons above, or from the
 [latest release](https://github.com/algoprog/hydor/releases/latest). It brings everything it needs and keeps itself
 up to date; on Windows, install [Git for Windows](https://git-scm.com/download/win) too.
-[Installation](docs/install.md) has the details.
+[Installation](docs/install.md) has the details. To update Codex and the other agents separately, use
+**Settings → Accounts → Agent programs → Update now**.
 
 On a Mac, closing the window leaves Hydor running. Click its Dock icon to reopen it, or right-click the icon and choose **Quit**.
 

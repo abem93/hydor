@@ -238,7 +238,7 @@ Voici comment chaque programme se met à jour :
 L’app ne garde une nouvelle version que lorsqu’elle fonctionne comme les sessions l’utilisent :
 
 - Claude Code doit répondre au démarrage d’une session et lister ses modèles.
-- Codex doit démarrer son serveur d’app et lister ses modèles.
+- Hydor vérifie la version de l’exécutable Codex qu’il va réellement lancer, puis vérifie qu’il démarre son serveur d’app et liste ses modèles.
 - Les autres doivent démarrer et indiquer leur version.
 
 Rien de tout cela ne demande de connexion ni n’utilise votre abonnement. Chacun dispose d’une minute pour répondre, et seul le temps où l’ordinateur est éveillé compte : un Mac qui se met en veille au milieu de la vérification ne consomme donc pas la minute.

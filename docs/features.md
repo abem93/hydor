@@ -3007,7 +3007,7 @@ Its other models come from Settings → Models:
 - **They install by themselves** when first needed (Claude Code, Gemini CLI, OpenCode, Grok Build…, with npm into the app's folder). Antigravity CLI is not among them: its sign-in installs it with Google's installer and it updates itself.
 - **Once a day each is brought to its newest version.** The app's copies are updated with npm and your own installs with their own updater (`claude update`, `codex update`, `opencode upgrade`, `grok update`, or npm for `npm install -g` ones), Claude Code on its own release line (stable or latest).
 - **A new version is kept only once it starts and answers** the way the sessions use it (no sign-in or usage needed), within a minute of the computer being awake or two more on a second start. One that does not is undone, and the sessions keep running the version before.
-- **Settings → Accounts → Agent programs** shows each program's version and what is out, with Check now, Update now and Update automatically.
+- **Settings → Accounts → Agent programs** shows each program's version and what is out, with Check now, Update now and Update automatically. Codex shows the version sessions run. **Update now** can retry a failed automatic update.
 
 ## Following along
 

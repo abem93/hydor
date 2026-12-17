@@ -238,7 +238,7 @@ How each program updates:
 The app keeps a new version only once it works the way the sessions use it:
 
 - Claude Code must answer as a session starts and list its models.
-- Codex must start its app server and list its models.
+- Hydor checks the version of the Codex executable it will actually run, then verifies that it starts its app server and lists its models.
 - The others must start and say their version.
 
 None of this needs a sign-in or uses any of your plan. Each gets a minute to answer, and only time the computer is awake counts, so a Mac that goes to sleep in the middle of the check doesn't use the minute up.
