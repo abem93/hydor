@@ -1370,6 +1370,12 @@ Désactivé au départ. Activez-le dans les [paramètres du navigateur](/browser
 - **Vos agents peuvent le rechercher**, chaque fois que c’est utile, sans demander, avec le même outil `reading_search` qui trouve vos [conversations IA](/guide/web#ai-chat-sites) (son type **pages**) : chaque résultat est un passage avec le titre de la page, son adresse et le jour où vous l’avez lue, issu de la même recherche que la barre d’adresse.
   - Il leur est décrit comme votre propre lecture. Ils ne reçoivent rien des onglets privés, des sites de la liste ni des sites que vous avez désactivés, et les routes derrière les paramètres et le panneau Historique refusent les agents.
 
+### Zoom et export de pages
+
+Dans Tauri, **Zoom** et ⌘+/⌘−/⌘0 modifient la mise en page sans changer la taille du volet. Les pages d’un même site partagent votre choix tant que le navigateur reste ouvert. Les onglets privés gardent des valeurs distinctes, oubliées à la fermeture du dernier. **Réinitialiser le zoom** utilise votre valeur par défaut enregistrée dans les paramètres du navigateur. Le redimensionnement conserve le zoom et la position du pointeur, sans réécrire les styles du site.
+
+Dans l’aperçu Tauri, **Menu → Capture d’écran ou PDF** enregistre dans Téléchargements un PNG de la zone visible, de la page entière ou un PDF. Les captures complètes sont limitées à 16 384 pixels CSS dans chaque direction et réduites à 32 millions de pixels au maximum ; chaque fichier est limité à 32 Mo. Ces exports ne sont pas copiés dans le presse-papiers. L’export s’arrête si l’onglet change de page ou est confié à un agent. Les exports explicites d’onglets privés créent des fichiers sans les ajouter à l’historique.
+
 ### Paramètres du navigateur
 
 **Menu** (⋯) → **Paramètres**, ou [Paramètres → Navigateur → Votre propre navigation → Paramètres du navigateur](/settings?s=browser&find=Browser%20settings), ou [Paramètres du navigateur](/browser?panel=settings), ouvre un panneau composé des parties suivantes, de haut en bas :
@@ -2015,9 +2021,9 @@ La version candidate de Tauri lit les autorisations macOS d’Accessibilité et 
 
 Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’outils. Une autre session ne peut pas prendre le contrôle de la saisie avant la fin du nettoyage. S’il échoue, Stop signale l’échec et les touches d’arrêt natives restent actives pour vous permettre de réessayer. Le nettoyage d’une ancienne action ne peut pas relâcher les entrées d’une session plus récente. La fin d’un tour, la suppression d’une session ou la désactivation du contrôle de l’ordinateur déclenche aussi le nettoyage.
 
-Dans l’aperçu Tauri, **Menu → Capture d’écran ou PDF** enregistre dans Téléchargements un PNG de la zone visible, de la page entière ou un PDF. Les captures complètes sont limitées à 16 384 pixels CSS dans chaque direction et réduites à 32 millions de pixels au maximum ; chaque fichier est limité à 32 Mo. Ces exports ne sont pas copiés dans le presse-papiers. L’export s’arrête si l’onglet change de page ou est confié à un agent. Les exports explicites d’onglets privés créent des fichiers sans les ajouter à l’historique.
-
 ## Demander à un agent
+
+- Comment modifier le zoom ou exporter un PNG ou un PDF dans Tauri ?
 
 - Comment enregistrer ou ignorer une connexion depuis la barre des mots de passe dans Tauri ?
 - Où ouvrir mon navigateur dans la version préliminaire Tauri, et quels outils restent à terminer ?

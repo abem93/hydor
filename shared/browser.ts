@@ -16,6 +16,8 @@ export interface BrowserTab {
   url: string;
   active: boolean;
   loading?: boolean;
+  /** Effective layout zoom in the supervised personal browser. */
+  zoom?: number;
   /** When its page last finished loading (ms): a reload too quick to be seen loading still shows as a new load. */
   loadedAt?: number;
   /** The page's icon (an address, or a data: URL), when it has one. */

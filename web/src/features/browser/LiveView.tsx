@@ -228,6 +228,8 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
     <div
       ref={box}
       data-browser-live
+      data-browser-key={k}
+      data-browser-tab={target}
       tabIndex={driving ? 0 : -1}
       onKeyDown={keyDown}
       onKeyUp={keyUp}

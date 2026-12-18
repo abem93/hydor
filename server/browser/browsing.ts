@@ -1261,6 +1261,7 @@ export function browsingRoutes(d: Deps) {
   app.patch('/api/browser/browsing/prefs', async (req) => {
     const prefs = setBrowsingPrefs(db, B(req));
     tellPrefs();
+    if(B(req).zoom!==undefined){const b=browserOf(BROWSING_KEY);if(b?.chromium.ownedZoom)await Promise.all(b.tabs.filter(t=>!t.closed&&!t.asleep).map(t=>t.refreshZoom()));}
     // Articles shown in reader view take the new size, colours or font at once.
     if (B(req).reader !== undefined) void readers.restyle();
     // A site taken off Paper mode's list, or put on it: the chips follow at once.
@@ -1434,6 +1435,25 @@ export function browsingRoutes(d: Deps) {
     return { history: removed, desktop: told, ...(chats === true ? { chats: cleared } : {}) };
   });
 
+  let zoomRequests=0;
+  app.post('/api/browser/browsing/tabs/:id/zoom',async(req)=>{
+    requireDesktop();
+    const b=browserOf(BROWSING_KEY);
+    if(!b?.chromium.ownedZoom)throw new HttpError(409,'Page zoom uses the owned Tauri browser');
+    const t=b.tabs.find(t=>t.targetId===P(req).id&&!t.closed&&!t.asleep);
+    if(!t)throw new HttpError(404,'The browser tab is not open');
+    if(b.closed||b.driver!=='user'||t.owner!==b)throw new HttpError(409,'Take over your own browser first');
+    const op=B(req).op;
+    if(!['in','out','reset'].includes(op))throw new HttpError(400,'Choose in, out or reset');
+    if(zoomRequests>=8)throw new HttpError(429,'Page zoom is busy');
+    zoomRequests++;
+    try{
+      b.chromium.pageZoom.change(t,op,browsingPrefs(db).zoom);
+      await Promise.all(b.tabs.filter(tab=>!tab.closed&&!tab.asleep).map(tab=>tab.refreshZoom()));
+      b.changed();return {zoom:t.pageZoom,view:b.view()};
+    }finally{zoomRequests--;}
+  });
+
   // Export only the supervised personal browser, never a session or a shared/headless host.
   let exporting=false;
   app.post('/api/browser/browsing/tabs/:id/export',async(req)=>{
@@ -1509,7 +1529,7 @@ export function browsingRoutes(d: Deps) {
     if (!(fit.w >= 200 && fit.w <= 4000 && fit.h >= 200 && fit.h <= 4000)) throw new HttpError(400, 'w and h should be sizes in pixels, 200 to 4000');
     await b.layOut(fit, target);
     if (target === undefined) for (const t of b.tabs) {
-      const v = t.viewport;
+      const v = t.paneViewport;
       if (t !== b.active && (v.w !== fit.w || v.h !== fit.h || v.mobile !== fit.mobile || v.scale !== fit.scale)) await t.setViewport(fit.w, fit.h, fit.mobile, fit.scale).catch(() => {});
     }
     return { view: b.view() };

@@ -1370,6 +1370,12 @@ Zunächst aus. Schalte es in den [Browser-Einstellungen](/browser?panel=settings
 - **Deine Agenten können ihn durchsuchen**, wann immer es hilft, ohne zu fragen, mit demselben Tool `reading_search`, das auch deine [KI-Unterhaltungen](/guide/web#ai-chat-sites) findet (seine Art **Seiten**): Jedes Ergebnis ist ein Abschnitt mit Titel und Adresse der Seite und dem Tag, an dem du sie gelesen hast, aus derselben Suche wie in der Adressleiste.
   - Er wird ihnen als dein eigenes Lesen beschrieben. Sie bekommen nichts aus privaten Tabs, von den Websites auf der Liste oder von Websites, die du ausgeschaltet hast, und die Routen hinter den Einstellungen und dem Verlaufsbereich weisen Agenten ab.
 
+### Zoom und Seitenexport
+
+In Tauri ändern **Zoom** und ⌘+/⌘−/⌘0 das Seitenlayout, während der Bereich gleich groß bleibt. Seiten derselben Website teilen deine Wahl, solange der Browser geöffnet ist. Private Tabs haben eigene Werte, die beim Schließen des letzten privaten Tabs vergessen werden. **Zoom zurücksetzen** verwendet deinen gespeicherten Standard aus den Browsereinstellungen. Eine Größenänderung behält Zoom und Zeigerpositionen bei; die Stile der Website werden nicht umgeschrieben.
+
+In der Tauri-Vorschau speichert **Menü → Screenshot oder PDF** einen PNG-Screenshot des sichtbaren Bereichs, der ganzen Seite oder eine PDF-Datei in Downloads. Ganze Seiten sind auf 16.384 CSS-Pixel je Richtung und insgesamt 32 Millionen Bildpunkte begrenzt; jede Datei darf höchstens 32 MB groß sein. Diese Exporte werden nicht in die Zwischenablage kopiert. Ein Export bricht ab, wenn der Tab navigiert oder einem Agenten übergeben wird. Aus privaten Tabs exportierte Dateien werden nicht im Browserverlauf erfasst.
+
 ### Browser-Einstellungen
 
 **Menü** (⋯) → **Einstellungen** oder [Einstellungen → Browser → Dein eigenes Surfen → Browser-Einstellungen](/settings?s=browser&find=Browser%20settings) oder [Browser-Einstellungen](/browser?panel=settings) öffnet ein Panel mit diesen Bereichen, von oben nach unten:
@@ -2015,9 +2021,9 @@ Die Tauri-Kandidatin liest jetzt den Status von Bedienungshilfen und Bildschirma
 
 Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste losgelassen wird. Eine andere Sitzung kann die Eingabe erst nach der Bereinigung übernehmen. Schlägt sie fehl, meldet Stop einen Fehler und die nativen Stopptasten bleiben für einen erneuten Versuch aktiv. Die Bereinigung einer älteren Aktion kann die Eingabe einer neueren Sitzung nicht freigeben. Auch das Ende eines Turns, das Entfernen einer Sitzung oder das Abschalten der Computernutzung löst die Bereinigung aus.
 
-In der Tauri-Vorschau speichert **Menü → Screenshot oder PDF** einen PNG-Screenshot des sichtbaren Bereichs, der ganzen Seite oder eine PDF-Datei in Downloads. Ganze Seiten sind auf 16.384 CSS-Pixel je Richtung und insgesamt 32 Millionen Bildpunkte begrenzt; jede Datei darf höchstens 32 MB groß sein. Diese Exporte werden nicht in die Zwischenablage kopiert. Ein Export bricht ab, wenn der Tab navigiert oder einem Agenten übergeben wird. Aus privaten Tabs exportierte Dateien werden nicht im Browserverlauf erfasst.
-
 ## Einen Agenten fragen
+
+- Wie ändere ich den Zoom oder exportiere eine Seite als PNG oder PDF in Tauri?
 
 - Wie speichere ich eine Anmeldung über die Passwortleiste in Tauri oder verwerfe sie?
 - Wo öffne ich meinen eigenen Browser in der Tauri-Vorschau, und welche Werkzeuge fehlen noch?

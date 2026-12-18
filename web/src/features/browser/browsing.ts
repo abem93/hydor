@@ -209,6 +209,11 @@ export const translateText = (text: string, to?: string) => post<{ text: string;
 export const setReader = (id: string, on: boolean) =>
   post<{ view: BrowserView }>(`/api/browser/browsing/tabs/${enc(id)}/reader`, { on, theme: activeBase() }).then((r) => (takeView(r.view), true), (e) => (toastError(e), false));
 
+/** A real layout zoom; the streamed pane keeps its physical size and uses the returned view. */
+export async function zoomOwnedTab(id:string,op:'in'|'out'|'reset') {
+  try{const r=await post<{zoom:number;view:BrowserView}>(`/api/browser/browsing/tabs/${enc(id)}/zoom`,{op});takeView(r.view);}catch(error){toastError(error);}
+}
+
 /** A picture of a tab's page (what shows, or all of it), saved to Downloads and copied when it could be. */
 export async function screenshotTab(id: string, whole: boolean) {
   try {

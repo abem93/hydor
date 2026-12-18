@@ -545,3 +545,5 @@ The preview now exposes the owned Personal Browser in Tauri through the shared p
 The Tauri preview now connects the existing password chip, Save bar and management UI to private native actions. Submitted sign-ins remain in a bounded memory queue until explicitly saved; no HTTP credential route was added. Physical passkeys and the remaining native-browser capabilities are still release gates.
 
 The supervised Tauri personal browser exports visible or whole-page PNGs and PDFs through **Menu → Screenshot or PDF**. Files go to Downloads with exclusive creation and mode 0600; screenshot output and PDF streams are bounded, and navigation or changed ownership cancels the export. Private exports stay out of browsing history. Clipboard copying and OS printing remain separate parity checks.
+
+Tauri personal browsing also supports layout zoom through the existing menu and ⌘+/⌘−/⌘0. Site choices are shared within normal browsing while the browser is open; private choices are separate and cleared with the last private tab. The saved default applies to new sites and reset. Pane resizing uses its unzoomed size; input and screenshots use the effective CSS viewport and DPR.

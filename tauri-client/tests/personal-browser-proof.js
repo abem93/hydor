@@ -29,10 +29,32 @@
   const globalView=await view();assert(globalView.tabs.find(t=>t.active).id===bravo.id,'find preserves active tab');
   await call('/api/browser/sessions/browsing/fit',{target:alpha.id,w:700,h:500,scale:1});
   const wrong=await fetch('/api/browser/sessions/browsing/fit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({target:'foreign',w:700,h:500})});assert(wrong.status===404,'foreign pane resize refused');
+  await call('/api/browser/browsing/tabs',{url:fixture.pageOrigin+'/a?private-zoom',private:true});
+  const privateTab=await wait(async()=> (await view()).tabs.find(t=>t.private&&t.title==='Generated Alpha'),'private zoom fixture');
+  const privateZoom=await call('/api/browser/browsing/tabs/'+encodeURIComponent(privateTab.id)+'/zoom',{op:'out'});assert(privateZoom.zoom===0.9,'private site zoom');assert(privateZoom.view.tabs.find(t=>t.id===alpha.id).zoom===1,'private choice cannot affect normal page');
+  await call('/api/browser/browsing/tabs/'+encodeURIComponent(privateTab.id),undefined,'DELETE');
+  await call('/api/browser/browsing/tabs',{url:fixture.pageOrigin+'/a?fresh-private-zoom',private:true});
+  const freshPrivate=await wait(async()=> (await view()).tabs.find(t=>t.private&&t.title==='Generated Alpha'),'fresh private zoom fixture');assert(freshPrivate.zoom===1,'last private tab closing clears private choices');
+  await call('/api/browser/browsing/tabs/'+encodeURIComponent(freshPrivate.id),undefined,'DELETE');
   await call('/api/browser/sessions/browsing/tab',{id:alpha.id});
   // A hidden native proof window cannot start a visibility-gated cast. Lease this exact fixture tab explicitly.
   await call('/api/browser/sessions/browsing/watch',{target:alpha.id,w:700,h:500,viewer:'personal-proof'});
   const image=await wait(()=>{const el=document.querySelector('img[alt="The browser’s page"]');return el?.complete&&el.naturalWidth>0&&el.getAttribute('src')?.startsWith('data:image/jpeg')&&el;},'real personal page pixels in WebKit');
+  const factor=async id=>(await view()).tabs.find(t=>t.id===id)?.zoom;
+  document.querySelector('button[aria-label="Menu"]').click();
+  const zoomIn=await wait(()=>document.querySelector('button[aria-label^="Zoom in ("]'),'enabled native zoom control');assert(!zoomIn.disabled,'zoom is available');zoomIn.click();
+  await wait(async()=>await factor(alpha.id)===1.1,'real zoom menu');assert(await factor(bravo.id)===1.1,'site zoom shared with same-site tab');
+  document.querySelector('button[aria-label="Menu"]').click();
+  image.dispatchEvent(new KeyboardEvent('keydown',{key:'+',code:'Equal',metaKey:true,shiftKey:true,bubbles:true,cancelable:true}));
+  await wait(async()=>await factor(alpha.id)===1.25,'Cmd+plus from live page');
+  await call('/api/browser/sessions/browsing/fit',{target:alpha.id,w:760,h:540,scale:2});
+  assert(await factor(alpha.id)===1.25,'pane resize preserves site zoom');
+  image.dispatchEvent(new KeyboardEvent('keydown',{key:'0',code:'Digit0',metaKey:true,bubbles:true,cancelable:true}));
+  await wait(async()=>await factor(alpha.id)===1,'Cmd+0 from live page');
+  await call('/api/browser/browsing/prefs',{zoom:1.25},'PATCH');await wait(async()=>await factor(alpha.id)===1.25,'default zoom preference');
+  await call('/api/browser/browsing/prefs',{zoom:1},'PATCH');await wait(async()=>await factor(alpha.id)===1,'restore default zoom');
+  await call('/api/browser/sessions/browsing/fit',{target:alpha.id,w:700,h:500,scale:1});
+  const wrongZoom=await fetch('/api/browser/browsing/tabs/foreign/zoom',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'in'})});assert(wrongZoom.status===404,'foreign zoom target refused');
   image.dispatchEvent(new KeyboardEvent('keydown',{key:'f',code:'KeyF',metaKey:true,bubbles:true,cancelable:true}));
   const findInput=await wait(()=>document.querySelector('input[aria-label="Find in page"]'),'Cmd+F from the live page opens the app find bar');
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(findInput,'AlphaWord');findInput.dispatchEvent(new Event('input',{bubbles:true}));
@@ -88,7 +110,7 @@
   await wait(async()=>!(await bridge.pending()).length,'signup dismissed without another saved login');
   await manual('Never for this site','generated-never-user','generated-never-password');
   const afterNever=await list();assert(afterNever.never.some(site=>site.host===new URL(fixture.pageOrigin).host)&&afterNever.logins.length===2,'Never records the site without saving another login');
-  const result={uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,pendingNever:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,pageExports:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
+  const result={uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,pendingNever:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,pageExports:true,layoutZoom:true,privateZoom:true,zoomMenu:true,zoomKeys:true,zoomDefault:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
   sessionStorage.setItem('personal-proof',JSON.stringify(result));location.reload();
  }catch(error){let browserState,snapshot,fields;try{browserState=await view();const target=browserState.tabs?.[0]?.id;if(target){snapshot=await call('/api/browser/browsing/tabs/'+target+'/snapshot',{});fields=await invoke('tab',{target});}}catch{}window.__hydorScratchProof={done:true,ok:false,error:String(error.message||error),browserState,snapshot,fields,path:location.pathname,body:document.body.innerText.slice(0,700),keychainUsed:false};}
 })();

@@ -126,6 +126,7 @@ import {
   usePrefs,
   useTabState,
   zoomPercent,
+  zoomOwnedTab,
 } from './browsing';
 import { AdBlockStatsPanel, useAdBlockUI } from './AdBlock';
 import { BrowserSettingsPanel } from './BrowserSettings';
@@ -460,13 +461,15 @@ function OwnBrowser() {
   const talk = useSplit((s) => s.talk);
   const overSplit = !mobile && !watching && !!split && columnPlace(splitSpace, COLUMN_MIN) === 'sheet';
   // The tab's zoom as the desktop app reports it (100 % until it says otherwise), for the menu's Zoom row.
-  const zoom = useTabState((s) => (tab ? s.byTab[tab.id]?.zoom : undefined));
+  const nativeZoom = useTabState((s) => (tab ? s.byTab[tab.id]?.zoom : undefined));
+  const zoom=streamedBrowserHere()?tab?.zoom:nativeZoom;
   // Zooms the tab in, out or back to 100 %, and keeps the factor the app answers with.
   const zoomTab = (op: 'in' | 'out' | 'reset') => {
     if (!tab) return;
+    if(streamedBrowserHere()){void zoomOwnedTab(tab.id,op);return;}
     void desktopBrowser()?.zoom(tab.id, op).then((z) => useTabState.setState((s) => ({ byTab: { ...s.byTab, [tab.id]: { ...s.byTab[tab.id], zoom: z } } })));
   };
-  const canZoom = !!tab && !!desktopBrowser()?.zoom;
+  const canZoom = !!tab && (!!desktopBrowser()?.zoom||streamedBrowserHere());
   // The home page (Browser settings), for the Home button.
   const home = usePrefs((s) => s.prefs?.home);
   const native = isNative(view);
@@ -786,7 +789,7 @@ function OwnBrowser() {
   st.current = { view, find, watching, star, leave, openPanel };
   useEffect(() => {
     // Returns whether the key was a shortcut of this page.
-    const run = (k: { key: string; mod: boolean; alt: boolean; shift: boolean; ctrl: boolean; meta: boolean }, typing: boolean, fromPage: boolean): boolean => {
+    const run = (k: { key: string; mod: boolean; alt: boolean; shift: boolean; ctrl: boolean; meta: boolean }, typing: boolean, fromPage: boolean, zoomTarget?:string): boolean => {
       const s = st.current;
       if (s.watching) {
         // Esc leaves an agent's browser (not while a dialog is open: it closes that).
@@ -818,6 +821,8 @@ function OwnBrowser() {
         address.current?.select();
       } else if ((k.mod && !k.alt && !k.shift && key === 'r') || (k.key === 'F5' && fromPage)) {
         void navigate('reload');
+      } else if(streamedBrowserHere()&&active&&k.mod&&!k.alt&&['=','+','-','_','0'].includes(key)){
+        void zoomOwnedTab(zoomTarget??active.id,key==='0'?'reset':key==='-'||key==='_'?'out':'in');
       } else if (k.mod && !k.alt && !k.shift && key === 'f') {
         own();
         setFind(true);
@@ -859,8 +864,12 @@ function OwnBrowser() {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+      const pane=t?.closest<HTMLElement>('[data-browser-live]');
+      if(pane&&pane.dataset.browserKey!==KEY)return;
+      const zoomTarget=pane?.dataset.browserTab;
+      if(zoomTarget&&!st.current.view?.tabs.some(tab=>tab.id===zoomTarget))return;
       // F5 and ⌘[ ⌘] stay the app's own page's here: they are shortcuts only when a native page passed them on.
-      if (run({ key: e.key, mod: (e.ctrlKey || e.metaKey) && !e.altKey, alt: e.altKey, shift: e.shiftKey, ctrl: e.ctrlKey, meta: e.metaKey }, typing, false)) { e.preventDefault(); e.stopPropagation(); }
+      if (run({ key: e.key, mod: (e.ctrlKey || e.metaKey) && !e.altKey, alt: e.altKey, shift: e.shiftKey, ctrl: e.ctrlKey, meta: e.metaKey }, typing, false, zoomTarget)) { e.preventDefault(); e.stopPropagation(); }
     };
     // A streamed page keeps ordinary editing keys; app shortcuts must run before its input relay stops bubbling.
     const fromLive = (e: KeyboardEvent) => { if (e.target instanceof Element && e.target.closest('[data-browser-live]')) onKey(e); };

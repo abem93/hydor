@@ -30,6 +30,8 @@ import { captureJpeg } from './jpeg.ts';
 import { personalPasswordPreload } from './password-preload.ts';
 import { TabStreams } from './tab-streams.ts';
 import { OwnedTabLifecycle } from './owned-tab-lifecycle.ts';
+import { OwnedPageZoom } from './owned-page-zoom.ts';
+import { browsingPrefs } from './browsing.ts';
 
 const DESKTOP = { w: 1280, h: 800 };
 /** Your own browsing's last closed tabs, newest first, to open again (kept while the server runs, across the browser's restarts). */
@@ -82,6 +84,8 @@ function extensionsOf(profile: string): { id: string; path: string }[] {
 }
 
 export class Chromium {
+  readonly pageZoom=new OwnedPageZoom();
+  get ownedZoom() {return !this.native&&this.profile===BROWSING_PROFILE&&process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&process.env.HYDOR_OWNED_BROWSER==='streamed'&&process.connected===true;}
   readonly cdp: Cdp;
   ua = '';
   closed = false;
@@ -415,6 +419,8 @@ export class Chromium {
     this.ownedTabs.forget(t);
     if (this.tabs.get(t.liveId) !== t) return;
     this.tabs.delete(t.liveId);
+    this.pageZoom.forget(t);
+    if(t.incognito&&![...this.tabs.values()].some(tab=>tab.incognito))this.pageZoom.clearPrivate();
     for (const [f, x] of this.frames) if (x === t) this.frames.delete(f);
     for (const [s, x] of this.sessions) if (x === t) this.sessions.delete(s);
     // A tab being put to sleep goes out of the browser but stays one of yours (its history is kept by the desktop app).
@@ -776,6 +782,10 @@ export class SessionBrowser implements TabOwner {
     readonly profile: string,
   ) {}
 
+  zoomFactor(tab:Tab) {
+    return this.key===BROWSING_KEY&&this.chromium.ownedZoom?this.chromium.pageZoom.factor(tab,browsingPrefs(d().db).zoom):1;
+  }
+
   get ownBrowser() {
     return outsideSessions(this.key);
   }
@@ -795,7 +805,7 @@ export class SessionBrowser implements TabOwner {
 
   viewportFor(): { w: number; h: number; mobile?: boolean; scale?: number } {
     if (this.fit) return this.fit;
-    return this.active ? { w: this.active.viewport.w, h: this.active.viewport.h } : DESKTOP;
+    return this.active ? (this.chromium.ownedZoom&&this.key===BROWSING_KEY?{...this.active.paneViewport}:{w:this.active.viewport.w,h:this.active.viewport.h}) : DESKTOP;
   }
 
   policy(): Policy {
@@ -931,6 +941,7 @@ export class SessionBrowser implements TabOwner {
         title: t.title,
         url: t.url,
         active: t === this.active,
+        ...(this.chromium.ownedZoom&&this.key===BROWSING_KEY?{zoom:t.pageZoom}:{}),
         loading: t.navigating || undefined,
         ...(t.asleep ? { asleep: true } : {}),
         ...(t.loadedAt ? { loadedAt: t.loadedAt } : {}),
@@ -1047,7 +1058,7 @@ export class SessionBrowser implements TabOwner {
     if (!t) throw new HttpError(404, 'That browser tab is not open');
     this.driver = 'user';
     if (target === undefined) this.fit = fit;
-    const v = t.viewport;
+    const v = t.paneViewport;
     if (v.w !== fit.w || v.h !== fit.h || v.mobile !== fit.mobile || v.scale !== fit.scale) {
       await t.setViewport(fit.w, fit.h, fit.mobile, fit.scale);
       if (this.watched) await this.streams.refresh(t);

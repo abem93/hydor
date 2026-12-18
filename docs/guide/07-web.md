@@ -1371,6 +1371,12 @@ Off at first. Turn it on in [Browser settings](/browser?panel=settings) → **Pa
 - **Your agents can search it**, whenever it helps, without asking, with the same `reading_search` tool that finds your [AI chats](/guide/web#ai-chat-sites) (its kind **pages**): each result is a passage with the page's title, address and the day you read it, from the same search as the address bar.
   - It is described to them as your own reading. They get nothing from private tabs, from the sites on the list or from sites you switched off, and the routes behind the settings and the History panel refuse agents.
 
+### Zoom and page exports
+
+Tauri’s **Zoom** controls and ⌘+/⌘−/⌘0 change the page layout while keeping the pane the same size. Pages on the same site share your choice while the browser is open. Private tabs keep separate choices, forgotten when the last private tab closes. **Reset zoom** uses your saved default from Browser settings. Resizing a pane preserves its zoom and pointer positions; the website’s styles are not rewritten.
+
+In the Tauri preview, **Menu → Screenshot or PDF** saves a PNG of the visible area, a PNG of the whole page, or a PDF in Downloads. Whole-page pictures stop at 16,384 CSS pixels in either direction and are scaled to at most 32 million pixels; each file is limited to 32 MB. These exports do not copy to the clipboard. An export stops if the tab navigates or is handed to an agent. Explicit exports from private tabs create files but are not added to browsing history.
+
 ### Browser settings
 
 **Menu** (⋯) → **Settings**, or [Settings → Browser → Your own browsing → Browser settings](/settings?s=browser&find=Browser%20settings), or [Browser settings](/browser?panel=settings), opens a panel with these parts, from the top:
@@ -2016,9 +2022,9 @@ The Tauri candidate now reads macOS Accessibility and Screen Recording permissio
 
 Stop also waits for a button held between tool calls to be released. Another session cannot take over the input until cleanup finishes. If cleanup fails, Stop reports failure and the native stop keys stay armed so you can retry. Cleanup from an older action cannot release a newer session’s input. Ending a turn, removing a session or disabling computer use also schedules cleanup.
 
-In the Tauri preview, **Menu → Screenshot or PDF** saves a PNG of the visible area, a PNG of the whole page, or a PDF in Downloads. Whole-page pictures stop at 16,384 CSS pixels in either direction and are scaled to at most 32 million pixels; each file is limited to 32 MB. These exports do not copy to the clipboard. An export stops if the tab navigates or is handed to an agent. Explicit exports from private tabs create files but are not added to browsing history.
-
 ## Ask an agent
+
+- How do I change page zoom or export a PNG or PDF in Tauri?
 
 - How do I save or dismiss a sign-in from the password bar in Tauri?
 - Where do I open my own Browser in the Tauri preview, and which tools are still being completed?

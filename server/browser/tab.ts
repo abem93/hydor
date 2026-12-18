@@ -13,6 +13,7 @@ import { readerScript } from './reader-script.ts';
 import { PasswordForms } from './password-forms.ts';
 import { passwordEvent } from './password-events.ts';
 import { capturePageExport, type PageExportKind } from './owned-page-export.ts';
+import { zoomViewport } from './owned-page-zoom.ts';
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -32,6 +33,8 @@ export interface TabOwner {
   newId(tab: Tab, session: string, backendNodeId: number): number;
   forget(tab: Tab, ids: Iterable<number>): void;
   changed(): void;
+  /** Only the supervised personal browser supplies site zoom. */
+  zoomFactor?(tab:Tab):number;
   dialog(tab: Tab, d: BrowserDialog | null): void;
   /** Tabs the page is opening that are not set up yet. */
   opening(): number;
@@ -135,6 +138,9 @@ export class Tab {
   blocked: { url: string; why: string }[] = [];
   fileChooser: { backendNodeId: number; multiple: boolean } | null = null;
   viewport = { w: 1280, h: 800, mobile: false, scale: 1 };
+  private pane = {...this.viewport};
+  pageZoom = 1;
+  get paneViewport() {return this.free?this.viewport:this.pane;}
   /**
    * Your own browsing on the desktop app's engine: the page has no fixed size (the app's window gives it one, as in any
    * browser), so `viewport` is read from the page's layout rather than set.
@@ -297,6 +303,7 @@ export class Tab {
       if (originOf(before) !== originOf(this.url)) this.favicon = undefined;
       this.owner.changed();
       this.refreshNav();
+      void this.refreshZoom().catch(()=>{});
     });
     on('Page.navigatedWithinDocument', (p) => {
       if (p.frameId !== this.liveId) return;
@@ -501,12 +508,26 @@ export class Tab {
     if (changed) this.owner.changed();
   }
 
+  private async applyViewport(base:{w:number;h:number;mobile:boolean;scale:number}) {
+    if(this.closed)throw new Error('The browser tab is closed');
+    const factor=this.owner.zoomFactor?.(this)??1,v=zoomViewport(base,factor);
+    await this.s.send('Emulation.setDeviceMetricsOverride',{width:v.w,height:v.h,deviceScaleFactor:v.scale,mobile:v.mobile,screenWidth:base.w,screenHeight:base.h});
+    this.pane=base;this.viewport=v;this.pageZoom=factor;
+    await this.s.send('Emulation.setTouchEmulationEnabled',{enabled:v.mobile,maxTouchPoints:v.mobile?5:0}).catch(()=>{});
+  }
+
   async setViewport(w: number, h: number, mobile: boolean, scale: number) {
-    this.viewport = { w, h, mobile, scale };
-    // After a picture being taken (inTurn): its end would put the size back as it was.
-    await this.inTurn(async () => {
-      await this.s.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: scale, mobile, screenWidth: w, screenHeight: h });
-      await this.s.send('Emulation.setTouchEmulationEnabled', { enabled: mobile, maxTouchPoints: mobile ? 5 : 0 }).catch(() => {});
+    await this.inTurn(()=>this.applyViewport({w,h,mobile,scale}));
+  }
+
+  /** Read the latest pane inside the metrics turn so a queued zoom cannot undo a newer resize. */
+  async refreshZoom() {
+    if(this.free||this.closed||this.asleep||(this.owner.zoomFactor?.(this)??1)===this.pageZoom)return;
+    await this.inTurn(async()=>{
+      if(this.free||this.closed||this.asleep)return;
+      if((this.owner.zoomFactor?.(this)??1)===this.pageZoom)return;
+      await this.applyViewport(this.pane);
+      if(!this.closed)this.owner.changed();
     });
   }
 

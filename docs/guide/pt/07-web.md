@@ -1370,6 +1370,12 @@ Desativado no início. Ative em [Configurações do navegador](/browser?panel=se
 - **Seus agentes podem pesquisá-lo**, sempre que ajudar, sem perguntar, com a mesma ferramenta `reading_search` que encontra suas [conversas de IA](/guide/web#ai-chat-sites) (o tipo dela é **pages**): cada resultado é um trecho com o título da página, o endereço e o dia em que você a leu, a partir da mesma busca da barra de endereço.
   - Ele é descrito a eles como a sua própria leitura. Eles não recebem nada de abas privadas, dos sites da lista nem de sites que você desativou, e as rotas por trás das configurações e do painel do Histórico recusam agentes.
 
+### Zoom e exportação de páginas
+
+No Tauri, **Zoom** e ⌘+/⌘−/⌘0 mudam o layout da página sem mudar o tamanho do painel. Páginas do mesmo site compartilham sua escolha enquanto o navegador está aberto. Abas privadas mantêm valores separados, esquecidos quando a última é fechada. **Redefinir zoom** usa seu padrão salvo nas configurações do navegador. Redimensionar o painel preserva o zoom e a posição do ponteiro, sem reescrever os estilos do site.
+
+Na prévia do Tauri, **Menu → Captura de tela ou PDF** salva em Downloads um PNG da área visível, da página inteira ou um PDF. As capturas completas são limitadas a 16.384 pixels CSS por direção e reduzidas a no máximo 32 milhões de pixels; cada arquivo tem limite de 32 MB. Esses arquivos não são copiados para a área de transferência. A exportação para se a aba navegar ou for entregue a um agente. Exportações explícitas de abas privadas criam arquivos sem adicioná-los ao histórico.
+
 ### Configurações do navegador
 
 **Menu** (⋯) → **Configurações**, ou [Configurações → Navegador → Sua própria navegação → Configurações do navegador](/settings?s=browser&find=Browser%20settings), ou [Configurações do navegador](/browser?panel=settings), abre um painel com estas partes, de cima para baixo:
@@ -2015,9 +2021,9 @@ A versão candidata do Tauri lê os estados de Acessibilidade e Gravação de Te
 
 Stop também espera que um botão mantido pressionado entre chamadas de ferramentas seja solto. Outra sessão só pode assumir a entrada depois da limpeza. Se ela falhar, Stop informa a falha e as teclas nativas de parada continuam ativas para você tentar de novo. A limpeza de uma ação antiga não pode soltar a entrada de uma sessão mais recente. Encerrar um turno, remover uma sessão ou desativar o uso do computador também agenda a limpeza.
 
-Na prévia do Tauri, **Menu → Captura de tela ou PDF** salva em Downloads um PNG da área visível, da página inteira ou um PDF. As capturas completas são limitadas a 16.384 pixels CSS por direção e reduzidas a no máximo 32 milhões de pixels; cada arquivo tem limite de 32 MB. Esses arquivos não são copiados para a área de transferência. A exportação para se a aba navegar ou for entregue a um agente. Exportações explícitas de abas privadas criam arquivos sem adicioná-los ao histórico.
-
 ## Pedir a um agente
+
+- Como mudo o zoom ou exporto um PNG ou PDF no Tauri?
 
 - Como salvo ou dispenso um login pela barra de senhas no Tauri?
 - Onde abro meu navegador na prévia do Tauri e quais ferramentas ainda estão sendo concluídas?
