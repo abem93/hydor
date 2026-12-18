@@ -548,16 +548,19 @@ export class Tab {
     for (const w of this.loadWaiters) w();
     this.owner.changed();
     this.refreshNav();
-    // The title as the page set it (the target's own may still be its address).
-    this.s
-      .send('Runtime.evaluate', { expression: 'document.title', returnByValue: true })
-      .then((r) => {
-        if (typeof r.result?.value === 'string' && r.result.value) {
-          this.title = r.result.value.slice(0, 300);
-          this.owner.changed();
-        }
-      })
-      .catch(() => {});
+    void this.refreshTitle();
+  }
+
+  /** Target metadata can lag the document (and briefly name its URL). Never apply a prior document's reply. */
+  async refreshTitle() {
+    if(this.closed||this.asleep)return;
+    const session=this.s,loader=this.loaderId,url=this.url;
+    try {
+      const r=await session.send('Runtime.evaluate',{expression:'document.title',returnByValue:true});
+      if(!this.closed&&!this.asleep&&this.s===session&&this.loaderId===loader&&this.url===url&&typeof r.result?.value==='string'&&r.result.value) {
+        this.title=r.result.value.slice(0,300);this.owner.changed();
+      }
+    } catch {}
   }
 
   private busyRequests(): number {

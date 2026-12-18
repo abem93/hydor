@@ -221,6 +221,7 @@ export class Chromium {
       if (!t) return;
       t.title = p.targetInfo.title ?? t.title;
       if (p.targetInfo.url) t.url = p.targetInfo.url;
+      void t.refreshTitle();
       t.owner.changed();
     });
     this.cdp.on('Target.targetDestroyed', (p) => {

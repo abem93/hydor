@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {Tab} from './tab.ts';
+import type {CdpSession} from './cdp.ts';
+const pending:((value:unknown)=>void)[]=[];
+const session={id:'generated-session',cdp:{dropSession:()=>{}},send:async()=>new Promise(resolve=>pending.push(resolve))} as unknown as CdpSession;
+const owner={changed:()=>{},forget:()=>{},newId:()=>1,dialog:()=>{},opening:()=>0};
+const tab=new Tab(owner,'generated-title',session,'Generated');tab.url='https://generated.example/a';tab.loaderId='doc-a';tab.title=tab.url;
+const current=tab.refreshTitle();pending.shift()!({result:{value:'Actual document title'}});await current;assert.equal(tab.title,'Actual document title');
+const old=tab.refreshTitle();tab.loaderId='doc-b';tab.url='https://generated.example/b';tab.title='Current document';pending.shift()!({result:{value:'Old document'}});await old;assert.equal(tab.title,'Current document');
+const sleeping=tab.refreshTitle();tab.asleep=true;pending.shift()!({result:{value:'Late sleeping title'}});await sleeping;assert.equal(tab.title,'Current document');
+tab.close();console.log('PASS document title refresh: fallback metadata repaired, navigation and sleeping replies fenced.');

@@ -40,5 +40,5 @@
   await wait(async()=>{const v=await view();return v.tabs.find(t=>t.id===alpha.id&&t.url.includes('/submitted'));},'filled form reaches generated server through real UI pointer input');
   const result={uiEntry:true,ownedChromium:true,realPixels:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
   sessionStorage.setItem('personal-proof',JSON.stringify(result));location.reload();
- }catch(error){window.__hydorScratchProof={done:true,ok:false,error:String(error.message||error),path:location.pathname,body:document.body.innerText.slice(0,700),keychainUsed:false};}
+ }catch(error){let browserState,snapshot,fields;try{browserState=await view();const target=browserState.tabs?.[0]?.id;if(target){snapshot=await call('/api/browser/browsing/tabs/'+target+'/snapshot',{});fields=await invoke('tab',{target});}}catch{}window.__hydorScratchProof={done:true,ok:false,error:String(error.message||error),browserState,snapshot,fields,path:location.pathname,body:document.body.innerText.slice(0,700),keychainUsed:false};}
 })();

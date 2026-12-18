@@ -17,8 +17,9 @@ const scratch=fs.realpathSync(fs.mkdtempSync('/tmp/hydor-native-personal-'));
 const home=path.join(scratch,'home'),data=path.join(scratch,'data'),folder=path.join(home,'generated-passwords');
 for(const p of [home,data,folder,path.join(home,'.claude'),path.join(home,'.codex')])fs.mkdirSync(p,{recursive:true,mode:0o700});
 const generated=crypto.randomBytes(32);fs.writeFileSync(path.join(data,'vault.key'),generated,{mode:0o600});
-const received=[];
+const received=[],requests=[];
 const pages=http.createServer((req,res)=>{
+ requests.push({method:req.method,path:req.url});
  if(req.method==='POST'){
   let body='';req.on('data',chunk=>{body+=chunk;});req.on('end',()=>{const form=new URLSearchParams(body);received.push({filled:form.get('user')==='generated-personal-user'&&form.get('pw')==='generated-personal-password',cookie:(req.headers.cookie||'').includes('generated_personal=retained')});res.setHeader('content-type','text/html');res.end('<title>Generated submitted</title><h1>Submitted</h1>');});return;
  }
@@ -49,7 +50,7 @@ fs.writeFileSync(script,fs.readFileSync(path.join(root,'tauri-client/tests/perso
 const native=spawn(executable,['--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env:{PATH:process.env.PATH,HOME:home,CUDA_VISIBLE_DEVICES:''},stdio:['ignore',log,log]});
 try{
  const exit=await Promise.race([new Promise(r=>native.once('exit',r)),new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Native personal-browser proof timed out')),120000);timer.unref();})]);
- const result=fs.existsSync(proof)?JSON.parse(fs.readFileSync(proof,'utf8')):null;assert.equal(exit,0,JSON.stringify(result));assert.equal(result?.ok,true,JSON.stringify(result));
+ const result=fs.existsSync(proof)?JSON.parse(fs.readFileSync(proof,'utf8')):null;if(result?.ok!==true)fs.writeFileSync(path.join(scratch,'requests.json'),JSON.stringify(requests));assert.equal(exit,0,JSON.stringify(result));assert.equal(result?.ok,true,JSON.stringify(result));assert.equal(result.cookieExposed,false,'Private sign-in cookie remains HttpOnly');
  const Database=createRequire(path.join(runtime,'server/package.json'))('better-sqlite3');const db=new Database(path.join(data,'hydor.db'),{readonly:true});
  const rows=db.prepare('select id,username,password,note from browser_logins').all();db.close();assert.equal(rows.length,1);assert.equal(rows[0].id,result.recordId);
  for(const key of ['username','password','note'])assert.match(rows[0][key],/^v1\.[0-9a-f]{8}\./,'Generated login '+key+' is encrypted');
