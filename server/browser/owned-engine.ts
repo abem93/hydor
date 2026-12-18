@@ -26,19 +26,17 @@ export function ownedBrowserProfile(profile: string): string {
 
 const activeProfiles = new Set<string>();
 
-export async function launchOwnedBrowser(chrome: ChromeInfo, options: { profile: string; headless: boolean; proxy?: number; extensions?: string[] }): Promise<Launched> {
+export async function launchOwnedBrowser(chrome: ChromeInfo, options: { profile: string; headless: boolean; proxy?: number; extensions?: string[]; extensionDebugging?:boolean }): Promise<Launched> {
   if (!path.isAbsolute(chrome.path)) throw new Error('Owned browsing requires a full executable path');
   const userDataDir = ownedBrowserProfile(options.profile);
   if (activeProfiles.has(userDataDir)) throw new Error('The browser profile is already owned');
   activeProfiles.add(userDataDir);
   let launched: Launched | undefined;
   try {
-    launched = await launchChrome(chrome, { userDataDir, headless: options.headless, proxy: options.proxy, extensions: options.extensions, purpose: 'personal' });
+    launched = await launchChrome(chrome, { userDataDir, headless: options.headless, proxy: options.proxy, extensions: options.extensions, purpose: 'personal', pipe:true, extensionDebugging:options.extensionDebugging });
     launched.proc.once('exit', () => activeProfiles.delete(userDataDir));
     if (launched.proc.exitCode !== null || launched.proc.signalCode !== null) throw new Error('The owned browser stopped during startup');
-    const endpoint = new URL(launched.wsUrl);
-    if (endpoint.protocol !== 'ws:' || !['127.0.0.1', '[::1]'].includes(endpoint.hostname) || (!endpoint.port || Number(endpoint.port) < 1024 || Number(endpoint.port) > 65535) || endpoint.username || endpoint.password || endpoint.search || endpoint.hash || !/^\/devtools\/browser\/[A-Za-z0-9_-]+$/.test(endpoint.pathname))
-      throw new Error('Owned browser returned an unexpected debugging endpoint');
+    if(!launched.cdp||launched.cdp.closed||launched.wsUrl!=='')throw new Error('The owned browser requires its private pipe');
     return launched;
   } catch (error) {
     if (launched && launched.proc.exitCode === null && launched.proc.signalCode === null) {

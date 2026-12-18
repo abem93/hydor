@@ -171,7 +171,7 @@ export class Chromium {
     rememberPid(proc.pid, true);
     let cdp: Cdp;
     try {
-      cdp = await Cdp.connect(wsUrl);
+      cdp = launched.cdp ?? await Cdp.connect(wsUrl);
     } catch (e) {
       proc.kill('SIGKILL');
       await stopped;

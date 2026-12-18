@@ -6,8 +6,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import { Readable } from 'node:stream';
+import { Readable, type Writable } from 'node:stream';
 import zlib from 'node:zlib';
+import {Cdp} from './cdp.ts';
+import {pipeTransport} from './cdp-pipe.ts';
 import { DESKTOP_CHROME, type ChromeDownload, type ChromeInfo } from '../../shared/browser.ts';
 import { config } from '../config.ts';
 import { desktopChromium } from '../desktop.ts';
@@ -187,6 +189,8 @@ export const sandboxOff = () => noSandbox.size > 0;
 export interface Launched {
   proc: ChildProcess;
   wsUrl: string;
+  /** Already connected inherited-pipe client; wsUrl is empty for this transport. */
+  cdp?: Cdp;
 }
 
 /** A user agent without "HeadlessChrome" in it, which many sites turn away. */
@@ -197,6 +201,10 @@ export function plainUserAgent(ua: string): string {
 interface LaunchOpts {
   /** Personal browsing keeps OS credential protection and requires the Chromium sandbox. */
   purpose?: 'automation' | 'personal';
+  /** Private inherited transport for the supervised personal browser only. */
+  pipe?: boolean;
+  /** Explicit extension-management capability on that private pipe only. */
+  extensionDebugging?: boolean;
   userDataDir: string;
   headless: boolean;
   shell?: boolean;
@@ -216,7 +224,8 @@ interface LaunchOpts {
 
 function args(o: LaunchOpts, sandbox: boolean): string[] {
   const a = [
-    '--remote-debugging-port=0',
+    o.pipe ? '--remote-debugging-pipe' : '--remote-debugging-port=0',
+    ...(o.extensionDebugging ? ['--enable-unsafe-extension-debugging'] : []),
     `--user-data-dir=${o.userDataDir}`,
     '--no-first-run',
     '--no-default-browser-check',
@@ -254,7 +263,8 @@ function start(bin: string, o: LaunchOpts, sandbox: boolean): Promise<Launched> 
     const env = o.purpose === 'personal'
       ? Object.fromEntries(['PATH', 'HOME', 'USER', 'LOGNAME', 'TMPDIR', 'LANG', 'LC_ALL', 'TZ', 'DISPLAY', 'XAUTHORITY', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP'].flatMap((key) => process.env[key] === undefined ? [] : [[key, process.env[key]!]]))
       : { ...process.env };
-    const proc = spawn(bin, args(o, sandbox), { stdio: ['ignore', 'ignore', 'pipe'], env });
+    const proc = spawn(bin, args(o, sandbox), { stdio: o.pipe ? ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] : ['ignore', 'ignore', 'pipe'], env });
+    let cdp:Cdp|undefined;
     let err = '';
     let done = false;
     const finish = (e: Error | null, url?: string) => {
@@ -262,6 +272,8 @@ function start(bin: string, o: LaunchOpts, sandbox: boolean): Promise<Launched> 
       done = true;
       clearTimeout(timer);
       if (e) {
+        if(err && !(e as {stderr?:string}).stderr)Object.assign(e,{stderr:err});
+        cdp?.close();
         const waitForExit = o.purpose === 'personal' && proc.pid !== undefined && proc.exitCode === null && proc.signalCode === null;
         if (waitForExit) proc.once('exit', () => reject(e));
         try {
@@ -271,21 +283,30 @@ function start(bin: string, o: LaunchOpts, sandbox: boolean): Promise<Launched> 
           return;
         }
         if (!waitForExit) reject(e);
-      } else resolve({ proc, wsUrl: url! });
+      } else resolve({ proc, wsUrl: url!, ...(cdp?{cdp}:{}) });
     };
     const timer = setTimeout(() => finish(new Error(`The browser did not start in time${err ? `: ${err.trim().split('\n').pop()}` : ''}`)), 30_000);
     proc.stderr!.on('data', (d) => {
       const s = String(d);
       if (err.length < 20_000) err += s;
       const m = /DevTools listening on (ws:\/\/\S+)/.exec(err);
-      if (m) finish(null, m[1]);
+      if (m && !o.pipe) finish(null, m[1]);
     });
+    if(o.pipe){
+      cdp=Cdp.over(pipeTransport(proc.stdio[3] as Writable,proc.stdio[4] as Readable));
+      cdp.onClose(()=>finish(new Error('The browser pipe closed during startup')));
+      void cdp.send('Browser.getVersion',{},undefined,30_000).then(version=>{
+        if(!/^\d+\.\d+$/.test(version.protocolVersion)||! /^(Headless)?Chrome\/\d+\./.test(version.product))return finish(new Error('The owned browser returned an invalid protocol handshake'));
+        finish(null,'');
+      },error=>finish(error));
+    }
     proc.on('error', (e) => finish(e));
     proc.on('exit', (code) => finish(Object.assign(new Error(`The browser stopped at once (${code ?? 'killed'})`), { stderr: err })));
   });
 }
 
 export async function launchChrome(c: ChromeInfo, o: Omit<LaunchOpts, 'shell'>): Promise<Launched> {
+  if((o.pipe&&o.purpose!=='personal')||(o.extensionDebugging&&(!o.pipe||o.purpose!=='personal')))throw new Error('Extension management requires a personal browser private pipe');
   if (c.source === 'desktop' || c.path === DESKTOP_CHROME) throw new Error('The desktop app’s own browser is started by the desktop app (launchDesktop), not run as a program');
   fs.mkdirSync(o.userDataDir, { recursive: true, mode: 0o700 });
   const opts = { ...o, shell: c.shell };

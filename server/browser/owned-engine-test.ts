@@ -11,7 +11,7 @@ fs.mkdirSync(config.dataDir, {recursive:true});
 const root = fs.realpathSync(fs.mkdtempSync(path.join(config.dataDir, 'owned-engine-')));
 const record = path.join(root, 'launches.jsonl');
 const worker = path.join(root, 'worker.cjs');
-fs.writeFileSync(worker, `const fs=require('node:fs');const mode=process.argv[2];fs.appendFileSync(${JSON.stringify(record)},JSON.stringify({mode,pid:process.pid,args:process.argv.slice(3),env:process.env})+'\\n');if(mode==='sandbox'){process.stderr.write('No usable sandbox\\n');process.exit(1)}if(mode==='hung'){setInterval(()=>{},1000);return;}process.stderr.write('DevTools listening on ws://'+(mode==='foreign'?'192.0.2.1':'127.0.0.1')+':12345/devtools/browser/generated\\n');setInterval(()=>{},1000);`);
+fs.writeFileSync(worker, `const fs=require('node:fs');const mode=process.argv[2];fs.appendFileSync(${JSON.stringify(record)},JSON.stringify({mode,pid:process.pid,args:process.argv.slice(3),env:process.env})+'\\n');if(mode==='sandbox'){process.stderr.write('No usable sandbox\\n');process.exit(1)}if(mode==='hung'){setInterval(()=>{},1000);return;}let pending='';fs.createReadStream('/dev/null',{fd:3,autoClose:false}).on('data',chunk=>{pending+=chunk;for(let at;(at=pending.indexOf('\\0'))>=0;){const raw=pending.slice(0,at);pending=pending.slice(at+1);if(!raw)continue;const request=JSON.parse(raw);fs.writeSync(4,JSON.stringify({id:request.id,result:{protocolVersion:mode==='foreign'?'invalid':'1.3',product:'Chrome/159.0.0.0'}})+'\\0');}});setInterval(()=>{},1000);`);
 const quote = (s:string) => "'"+s.replaceAll("'", "'\\''")+"'";
 const executable = (mode:string):ChromeInfo => {
   const file=path.join(root,mode+'.sh');fs.writeFileSync(file,`#!/bin/sh\nexec ${quote(process.execPath)} ${quote(worker)} ${quote(mode)} "$@"\n`,{mode:0o700});
@@ -25,7 +25,7 @@ try {
   const launched=await launchOwnedBrowser(executable('ok'),{profile:'personal',headless:true});proc=launched.proc;
   await assert.rejects(launchOwnedBrowser(executable('ok'),{profile:'personal',headless:true}),/already owned/);
   assert.equal(records().length,1,'a concurrent launch never starts another process');
-  const seen=records()[0];assert(seen.args.includes('--headless'));assert(!seen.args.includes('--no-sandbox'));assert(!seen.args.includes('--password-store=basic'));assert(!seen.args.includes('--use-mock-keychain'));assert(!seen.args.includes('--mute-audio'));
+  const seen=records()[0];assert(seen.args.includes('--headless'));assert(seen.args.includes('--remote-debugging-pipe'));assert(!seen.args.includes('--remote-debugging-port=0'));assert(!seen.args.includes('--enable-unsafe-extension-debugging'));assert(!seen.args.includes('--no-sandbox'));assert(!seen.args.includes('--password-store=basic'));assert(!seen.args.includes('--use-mock-keychain'));assert(!seen.args.includes('--mute-audio'));
   assert.equal(seen.env.HYDOR_BROWSER_CANARY,undefined);assert.equal(seen.env.ANTHROPIC_API_KEY,undefined);assert.equal(seen.env.DATA_DIR,undefined);
   assert(seen.args.includes('--user-data-dir='+ownedBrowserProfile('personal')));
   const marker=path.join(ownedBrowserProfile('personal'),'generated-profile-marker');fs.writeFileSync(marker,'retain profile data');
@@ -43,7 +43,7 @@ try {
   const other=path.join(root,'outside');fs.mkdirSync(other);fs.symlinkSync(other,path.join(path.dirname(locked),'linked'));
   assert.throws(()=>ownedBrowserProfile('linked'),/private real directories/);
   await assert.rejects(launchOwnedBrowser({...executable('ok'),shell:true},{profile:'shell',headless:true}),/full Chromium/);
-  await assert.rejects(launchOwnedBrowser(executable('foreign'),{profile:'foreign',headless:true}),/unexpected debugging endpoint/);
+  await assert.rejects(launchOwnedBrowser(executable('foreign'),{profile:'foreign',headless:true}),/invalid protocol handshake/);
   const timeout=globalThis.setTimeout;
   try {
     globalThis.setTimeout=((fn: (...args: any[])=>void, ms?: number, ...args: any[])=>timeout(fn,ms===30_000?1000:ms,...args)) as typeof setTimeout;
@@ -51,7 +51,7 @@ try {
   } finally { globalThis.setTimeout=timeout; }
   const timedOut=records().find(x=>x.mode==='hung');assert(timedOut,'timeout fixture started');
   assert.throws(()=>process.kill(timedOut.pid,0),(error:unknown)=>(error as NodeJS.ErrnoException).code==='ESRCH','startup rejection must wait until the owned process exits');
-  console.log('PASS owned browser launch: private profile confinement, no lock adoption, OS credential flags, stripped backend secrets, sandbox required and loopback-only CDP.');
+  console.log('PASS owned browser launch: private profile confinement, no lock adoption, OS credential flags, stripped backend secrets, sandbox required and inherited-pipe CDP.');
 } finally {
   if(proc&&proc.exitCode===null&&proc.signalCode===null){proc.kill('SIGTERM');await once(proc,'exit');}
   delete process.env.HYDOR_BROWSER_CANARY;delete process.env.ANTHROPIC_API_KEY;

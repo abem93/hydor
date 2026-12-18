@@ -1,0 +1,29 @@
+# Owned personal-browser private pipe
+
+This foundation advances extension parity; it is not a working extension toolbar or a full Electron-parity claim. Existing Electron, headless and agent automation transports keep their existing behavior. Only the owned personal browser changes to inherited Chromium debugging pipes. No installed application, actual profile, Keychain, connection, review or live backend is modified by the validation.
+
+## Design and boundaries
+
+The server spawns the owned browser with private inherited file descriptors, not a debugging TCP listener, and performs a bounded Browser.getVersion handshake before returning. There is no fallback to another browser process or a WebSocket endpoint. Existing profile privacy, ownership, sandbox requirement, environment stripping, failed-start process cleanup and profile retention remain in force. An explicit internal extension-debugging option requires personal mode plus that private pipe; normal startup does not enable it yet. No HTTP route accepts a CDP command, extension path or new transport option through this change.
+
+The transport accepts NUL-delimited UTF-8 frames, including fragmented multibyte text and multiple frames per read. Message bytes and queued outgoing bytes are bounded at the existing WebSocket transport’s 512 MiB ceiling; tiny-fragment bookkeeping is separately capped at 65,536 chunks. Invalid UTF-8 and stream failure close both directions once and reject pending CDP calls. Literal NULs cannot be sent in a command. Parsed protocol values that are not objects are ignored rather than dereferenced: a regression reproduced a null reply crashing the existing CDP decoder before the guard.
+
+The existing session engine consumes the already-connected pipe client; automation still connects over its previous WebSocket path. Generated process fixtures now exercise real inherited pipes, including connection failure, initialization failure, retained profile state, private/agent injection exclusions and disconnect cleanup. A synthetic disconnect must close its output pipe before exiting, so an asynchronous read in the fixture does not keep its process alive. A diagnostic run required terminating only that positively identified generated worker; that interrupted run does not count as acceptance.
+
+## Extension contract discovered by direct tests
+
+Current branded Chrome no longer accepts the legacy unpacked-extension loading flag. Chrome’s supported experimental extension-management protocol requires explicit capability and private-pipe launch. The generated acceptance extension uses only storage and an action, and is loaded into a fresh scratch profile with incognito access disabled. No real extension or browser profile is read.
+
+Root commands can load/list/uninstall; action dispatch requires an actual tab target rather than its page target. Extension storage inspection belongs to a renderer or worker authorized for that extension; the browser root correctly refuses it. Do not infer one context’s authority from another. The generated test exercises these actual boundaries without adding a generic evaluation or storage endpoint to Hydor.
+
+Primary references: [Chrome’s loading change](https://support.google.com/chrome/a/answer/10314655?hl=EN), [Chrome’s protocol definition](https://github.com/ChromeDevTools/devtools-protocol/blob/master/json/browser_protocol.json), and [Chromium’s extension handler](https://github.com/chromium/chromium/blob/main/chrome/browser/devtools/protocol/extensions_handler.cc). These mutable documents explain the API; actual acceptance is against the installed executable’s behavior, not a claim about every Chrome version.
+
+## Before and remaining acceptance
+
+The original candidate failed the new real-browser assertion `Owned browser must expose private pipe CDP` (`/tmp/hydor-node22-4vq7iic6/run.log`). Null protocol input failed separately (`/tmp/hydor-node22-0ddp6jdc/run.log`). The tests also exposed a TypeScript duplicate import and fixture assumptions about canonical macOS paths and command contexts. Those failed checks are not waived. Final checks and packaged proof must be collected on the source-matched candidate.
+
+Remaining work includes permission review/consent, registered-extension identity and path confinement, install/update/disable/remove synchronization, action/popups/options/badges, private/agent separation, compatibility errors and user-visible native verification. A raw protocol test does not prove these features. Keep the full extension release gate open until they work in the actual app. Physical browser/OS features, SDK/license review, real connection recovery and an idle backed-up handoff remain separate gates.
+
+The real installed Chrome 159.0.8154.108 passed generated extension load/list/action/scoped-storage/uninstall with the final readiness-aware fixture (`/tmp/hydor-node22-cty5w3tq/run.log`). Root storage refusal is asserted rather than bypassed. Early action dispatch before the generated worker registered its listener did not deliver the expected callback; waiting for that fixture’s explicit registration marker before the genuine action call proves the primitive, not a general readiness strategy for arbitrary extensions. The future user-visible controller still needs an engine-appropriate startup/readiness contract. No real extension or data was loaded.
+
+Focused final validation passed full types and five suites (`/tmp/hydor-node22-5ra2nnxs/run.log`): transport, generated process launch, owned-session lifecycle, real Chrome extension primitives, and guide consistency. The broader check previously passed its other 51 browser suites but failed the older extension fixture before its explicit readiness contract was added (`/tmp/hydor-node22-d6u56qm4/run.log`). That failed aggregate is not recorded as green; the final affected check must pass separately.

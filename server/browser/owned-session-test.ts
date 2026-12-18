@@ -1,8 +1,7 @@
-// Actual loopback CDP transport with generated executables; no real Chromium, Keychain or website.
+// Actual inherited-pipe CDP transport with generated executables; no real Chromium, Keychain or website.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
 import { BROWSING_KEY, BROWSING_PROFILE, DESKTOP_CHROME, type ChromeInfo } from '../../shared/browser.ts';
 import { config } from '../config.ts';
 import { Chromium, type SessionBrowser } from './session.ts';
@@ -12,21 +11,22 @@ fs.mkdirSync(config.dataDir, { recursive: true });
 const root = fs.realpathSync(fs.mkdtempSync(path.join(config.dataDir, 'owned-session-')));
 const record = path.join(root, 'protocol.jsonl');
 const worker = path.join(root, 'browser.cjs');
-const ws = createRequire(path.resolve('package.json')).resolve('ws');
 fs.writeFileSync(worker, `
-const fs=require('node:fs');const {WebSocketServer}=require(${JSON.stringify(ws)});
-const mode=process.argv[2];let sequence=0,failPasswords=false,closeOwnerOnResume=false;
+const fs=require('node:fs');
+const mode=process.argv[2];let sequence=0,versionReads=0,failPasswords=false,closeOwnerOnResume=false;
 const log=v=>fs.appendFileSync(${JSON.stringify(record)},JSON.stringify(v)+'\\n');
-const server=new WebSocketServer({host:'127.0.0.1',port:0,verifyClient:()=>mode!=='connect-fail'});
-server.on('listening',()=>{log({kind:'launch',mode,pid:process.pid,args:process.argv.slice(3)});process.stderr.write('DevTools listening on ws://127.0.0.1:'+server.address().port+'/devtools/browser/generated\\n')});
-server.on('connection',socket=>socket.on('message',raw=>{
+log({kind:'launch',mode,pid:process.pid,args:process.argv.slice(3)});
+if(mode==='connect-fail'){process.exit(3);}
+const socket={send:raw=>fs.writeSync(4,raw+'\\0'),close:()=>{fs.closeSync(4);setTimeout(()=>process.exit(0),5);}};
+let buffered='';const input=fs.createReadStream('/dev/null',{fd:3,autoClose:false});input.on('data',chunk=>{buffered+=chunk;for(let at;(at=buffered.indexOf('\\0'))>=0;){const raw=buffered.slice(0,at);buffered=buffered.slice(at+1);if(raw)handle(raw);}});
+function handle(raw){
  const msg=JSON.parse(raw);log({kind:'command',mode,method:msg.method,params:msg.params,sessionId:msg.sessionId});
- let result={};const failed=mode==='init-fail'&&msg.method==='Browser.getVersion'||failPasswords&&msg.method==='Page.addScriptToEvaluateOnNewDocument';
+ let result={};const failed=mode==='init-fail'&&msg.method==='Browser.getVersion'&&++versionReads>1||failPasswords&&msg.method==='Page.addScriptToEvaluateOnNewDocument';
  if(msg.method==='Generated.failPasswords')failPasswords=true;
  if(msg.method==='Generated.allowPasswords')failPasswords=false;
  if(msg.method==='Generated.closeOwnerOnResume')closeOwnerOnResume=true;
  if(msg.method==='Runtime.runIfWaitingForDebugger'&&closeOwnerOnResume){closeOwnerOnResume=false;socket.send(JSON.stringify({method:'Generated.ownerClosed',params:{}}));}
- if(msg.method==='Browser.getVersion')result={userAgent:'Generated Chromium/1.0'};
+ if(msg.method==='Browser.getVersion')result={protocolVersion:'1.3',product:'Chrome/159.0.0.0',userAgent:'Generated Chromium/1.0'};
  if(msg.method==='Page.addScriptToEvaluateOnNewDocument')result={identifier:'generated-script'};
  if(msg.method==='Target.createTarget'){
   const targetId='generated-target-'+(++sequence);result={targetId};
@@ -34,7 +34,7 @@ server.on('connection',socket=>socket.on('message',raw=>{
  }
  socket.send(JSON.stringify({id:msg.id,...(msg.sessionId?{sessionId:msg.sessionId}:{}),...(failed?{error:{message:'Generated CDP initialization failure'}}:{result})}));
  if(msg.method==='Generated.disconnect')socket.close();if(msg.method==='Browser.close')setTimeout(()=>process.exit(0),10);
-}));`);
+}`);
 const quote = (s: string) => "'" + s.replaceAll("'", "'\\''") + "'";
 const executable = (mode: string): ChromeInfo => {
   const file = path.join(root, mode + '.sh');
@@ -57,6 +57,7 @@ try {
   assert(!launch.args.includes('--password-store=basic'));
   assert(!launch.args.includes('--use-mock-keychain'));
   assert(!launch.args.includes('--no-sandbox'));
+  assert(launch.args.includes('--remote-debugging-pipe'));assert(!launch.args.some((arg:string)=>arg.startsWith('--remote-debugging-port')));
   assert(records().some(x => x.kind === 'command' && x.method === 'Target.setAutoAttach'));
   const removed=new Map<string,number>();
   const ownerFor=(key:string)=>{
@@ -106,7 +107,7 @@ try {
   await engine.close();gone(launch.pid);engine = undefined;
   assert.equal(fs.readFileSync(marker, 'utf8'), 'retain sign-in profile state');
   for (const mode of ['connect-fail', 'init-fail']) {
-    await assert.rejects(Chromium.start(BROWSING_PROFILE, executable(mode), true), mode === 'init-fail' ? /Generated CDP initialization failure/ : /401/);
+    await assert.rejects(Chromium.start(BROWSING_PROFILE, executable(mode), true), mode === 'init-fail' ? /Generated CDP initialization failure/ : /pipe|stopped/);
     gone(records().find(x => x.kind === 'launch' && x.mode === mode).pid);
     const pids = JSON.parse(fs.readFileSync(path.join(config.dataDir, 'browser/pids.json'), 'utf8'));
     assert.deepEqual(pids, [], 'Failed initialization leaves no tracked process');

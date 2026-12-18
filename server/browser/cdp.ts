@@ -1,6 +1,6 @@
 // A raw Chrome DevTools Protocol client over one connection: commands and their replies, and events, for the browser
-// itself and for every target attached with flatten (each with a session id). The connection is a WebSocket to a
-// Chromium the server started, or the desktop app's message channel to its own browser (desktopEngine.ts).
+// itself and for every target attached with flatten (each with a session id). The connection uses an owned personal
+// browser's inherited pipes, an automation Chromium's WebSocket, or the desktop app's channel (desktopEngine.ts).
 import WebSocket from 'ws';
 
 /** How CDP's messages travel: each one a JSON text, both ways. */
@@ -122,6 +122,7 @@ export class Cdp {
     } catch {
       return;
     }
+    if (!m || typeof m !== 'object' || Array.isArray(m)) return;
     if (m.id !== undefined) {
       const w = this.waiting.get(m.id);
       if (!w) return;
