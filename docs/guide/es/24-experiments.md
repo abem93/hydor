@@ -1168,7 +1168,11 @@ No hay columna: el Resumen empieza con la cola, las GPU y **Buscar un experiment
 - El log de una ejecución se ajusta al ancho de la pantalla, y **Seguir** funciona como en una computadora.
 - Nueva ejecución, Comparar y las tablas se abren desde la parte inferior de la pantalla.
 
+En macOS, un número de proceso guardado no basta para identificar una ejecución. Hydor comprueba el comando de ese proceso antes de considerarlo activo o enviar señales de parada; si no puede leer sus metadatos, no autoriza ninguna señal.
+
 ## Pregunta a un agente
+
+- "¿Cómo evita Hydor detener otro proceso cuando el PID guardado de un experimento ya no es válido?"
 
 - “Entrena esto en una GPU gratuita y avísame cuando termine.”
 - “Ejecuta este entrenamiento con reglas: detenlo si val_loss es mayor que 2,5 después del paso 2.000, o si se queda por detrás de la ejecución de referencia durante 3 lecturas, y avísame cuando no haya un nuevo mejor resultado en 2.000 pasos.”

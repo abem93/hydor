@@ -1168,7 +1168,11 @@ There is no column: the Overview starts with the queue, the GPUs and **Find an e
 - A run's log wraps to the screen's width, and **Follow** works as on a computer.
 - New run, Compare and the tables open from the bottom of the screen.
 
+On macOS, a saved process number alone does not identify a running experiment. Hydor checks that process’s command against the run before treating it as alive or sending stop signals; unavailable process metadata does not authorize a signal.
+
 ## Ask an agent
+
+- "How does Hydor avoid stopping an unrelated process when a saved experiment PID is stale?"
 
 - "Train this on a free GPU and tell me when it's done."
 - "Run this training with rules: stop it if val_loss is over 2.5 after step 2,000, or if it falls behind the baseline run for 3 readings, and tell me when it has no new best in 2,000 steps."

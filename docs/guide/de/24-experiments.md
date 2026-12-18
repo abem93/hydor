@@ -1168,7 +1168,11 @@ Es gibt keine Spalte: Die Übersicht beginnt mit der Warteschlange, den GPUs und
 - Das Protokoll eines Laufs bricht auf die Breite des Bildschirms um, und **Folgen** funktioniert wie auf einem Computer.
 - „Neuer Lauf“, „Vergleichen“ und die Tabellen öffnen sich vom unteren Bildschirmrand.
 
+Unter macOS identifiziert eine gespeicherte Prozessnummer allein keinen laufenden Versuch. Hydor prüft den Befehl dieses Prozesses gegen den Lauf, bevor es ihn als aktiv einstuft oder Stoppsignale sendet. Nicht verfügbare Prozessdaten erlauben kein Signal.
+
 ## Einen Agenten fragen
+
+- "Wie verhindert Hydor, dass eine veraltete Prozessnummer einen fremden Prozess stoppt?"
 
 - „Trainiere das auf einer kostenlosen GPU und sag mir Bescheid, wenn es fertig ist.“
 - „Starte dieses Training mit Regeln: Stoppe es, wenn val_loss nach Schritt 2.000 über 2,5 liegt oder wenn es bei 3 Messwerten hinter dem Baseline-Lauf zurückliegt, und sag mir Bescheid, wenn es in 2.000 Schritten kein neues Bestergebnis gibt.“

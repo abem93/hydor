@@ -1168,7 +1168,11 @@ Il n’y a pas de colonne&nbsp;: l’Aperçu commence par la file, les GPU et **
 - Le journal d’une exécution passe à la ligne à la largeur de l’écran, et **Suivre** fonctionne comme sur un ordinateur.
 - Nouvelle exécution, Comparer et les tableaux s’ouvrent depuis le bas de l’écran.
 
+Sur macOS, un numéro de processus enregistré ne suffit pas à identifier une exécution. Hydor vérifie la commande de ce processus avant de le considérer comme actif ou de lui envoyer des signaux d’arrêt. Des métadonnées indisponibles n’autorisent aucun signal.
+
 ## Demander à un agent
+
+- "Comment Hydor évite-t-il d’arrêter un autre processus quand le PID enregistré d’une expérience est périmé ?"
 
 - « Entraîne ce modèle sur un GPU gratuit et dis-moi quand c’est terminé. »
 - « Exécute cet entraînement avec des règles : arrête-le si val_loss dépasse 2,5 après l’étape 2 000, ou s’il reste derrière l’exécution de référence pendant 3 relevés, et dis-moi quand il n’y a pas de nouveau meilleur résultat en 2 000 étapes. »

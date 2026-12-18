@@ -12,6 +12,7 @@ import { agentBaseEnv } from '../env.ts';
 import { bashPath, killTree, WIN } from '../platform.ts';
 import { q } from './capture.ts';
 import { RUNS_ROOT } from './records.ts';
+import { processInfo } from '../webapps/sweep.ts';
 
 /** tmux's socket: under the app's data, or in the temporary folder when that path is too long for a socket. */
 function socketPath(): string {
@@ -126,12 +127,13 @@ function cmdline(pid: number): string | null {
   try {
     return fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8').replace(/\0/g, ' ');
   } catch {}
+  if (process.platform === 'darwin') return processInfo(pid)?.cmdline || null;
   try {
     process.kill(pid, 0);
   } catch {
     return null;
   }
-  // No /proc (macOS): alive is what can be known.
+  // Other platforms without /proc retain their existing fallback.
   return '';
 }
 
