@@ -91,7 +91,7 @@ export function embedSoon(db: DB, ms = 1500) {
 
 /** Makes vectors for records that lack one, 64 at a time, until none is left or search by meaning cannot answer. */
 export async function embedMissing(db: DB): Promise<number> {
-  if (embedding) return 0;
+  if (!db.open || embedding) return 0;
   embedding = true;
   let made = 0;
   try {
@@ -110,7 +110,7 @@ export async function embedMissing(db: DB): Promise<number> {
         rows.map((r) => recordText(JSON.parse(r.data))),
         'document',
       );
-      if (!vectors) break;
+      if (!db.open || !vectors) break;
       const put = db.prepare('insert or replace into app_data_vec (app_id, collection, rid, model, code) values (?, ?, ?, ?, ?)');
       db.transaction(() => rows.forEach((r, i) => put.run(r.app, r.collection, r.id, VECTOR_MODEL, Buffer.from(quantize(vectors[i])))))();
       made += rows.length;
