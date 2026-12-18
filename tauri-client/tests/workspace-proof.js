@@ -130,10 +130,12 @@
       const terminal = await wait(async () => (await call('/api/terminals')).terminals.find(t => t.cwd === fixture.dirs[i] && t.attached > 0), 'attached session terminal');
       const input = workspace().querySelector('.xterm-helper-textarea');
       const marker = 'NATIVE_QA_' + i;
-      const command = `printf '${marker}:%s\\n' "$PWD"`;
+      const command = `printf '${marker}:%s\\n' "$PWD" ; printf 'SERVER_%s:%s:%s:%s:%s\\n' 'ENV' "\${DATA_DIR-unset}" "\${HYDOR_APPS_DIR-unset}" "\${HOST-unset}" "\${PORT-unset}"`;
       input.focus(); input.value = command; input.dispatchEvent(new InputEvent('input', { bubbles: true, data: command, inputType: 'insertText' }));
       input.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'Enter', code: 'Enter', keyCode: 13, which: 13 }));
       await wait(() => observed.join('').includes(marker + ':' + fixture.dirs[i]), 'terminal keyboard output in correct directory');
+      await wait(() => observed.join('').includes('SERVER_ENV:unset:unset:unset:unset'), 'server variables excluded from the actual terminal');
+      results.terminalEnvironment = true;
       const screen = workspace().querySelector('.xterm-screen').getBoundingClientRect();
       assert(screen.width > 100 && screen.height > 50, 'terminal has usable dimensions');
       results['terminal' + i] = { id: terminal.id, cwd: terminal.cwd, input: true, rendered: true };

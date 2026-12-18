@@ -618,7 +618,11 @@ Lange Ordnerpfade werden im Begrüßungsfeld gekürzt, während der Git-Branch s
 - `HYDOR_ASCII=1` schaltet das überall ein, `HYDOR_ASCII=0` schaltet es aus.
 - Was in eine Datei oder ein anderes Programm geht, behält seine Symbole, sofern nicht `HYDOR_ASCII=1` gesetzt ist.
 
+Agenten- und Terminalbefehle übernehmen `DATA_DIR`, `HYDOR_APPS_DIR`, `HOST` und `PORT` des Servers nicht. So erhalten Projektbefehle nicht dessen Datenordner oder Listen-Adresse. Deine Agentenprofile bleiben verfügbar; `HYDOR_DATA_DIR` und `HYDOR_SERVER_PORT` verweisen den Befehl `hydor` weiter auf das Backend deiner Sitzung.
+
 ## Einen Agenten fragen
+
+- "Warum übernimmt mein Projektbefehl PORT oder DATA_DIR des Servers nicht?"
 
 - „Wie spreche ich in meinem Terminal mit einem Agenten?“
 - „Aktiviere die Tab-Vervollständigung für den Befehl hydor in meiner Shell.“

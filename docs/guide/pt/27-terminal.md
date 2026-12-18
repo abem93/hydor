@@ -618,7 +618,11 @@ Caminhos longos são encurtados no quadro de boas-vindas e a branch Git continua
 - `HYDOR_ASCII=1` ativa isso em qualquer lugar e `HYDOR_ASCII=0` desativa.
 - O que vai para um arquivo ou outro programa mantém os símbolos, a menos que `HYDOR_ASCII=1` esteja definido.
 
+Os comandos de agentes e do terminal não herdam `DATA_DIR`, `HYDOR_APPS_DIR`, `HOST` nem `PORT` do servidor. Assim, os comandos do projeto não recebem a pasta de dados nem o endereço de escuta dele. Os locais dos seus perfis continuam disponíveis; `HYDOR_DATA_DIR` e `HYDOR_SERVER_PORT` ainda direcionam `hydor` ao backend da sua sessão.
+
 ## Pergunte a um agente
+
+- "Por que meu comando do projeto não herda PORT ou DATA_DIR do servidor?"
 
 - “Como converso com um agente pelo terminal?”
 - “Ative o autocompletar com Tab do comando hydor no meu shell.”

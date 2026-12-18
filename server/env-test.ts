@@ -39,15 +39,20 @@ console.log('agents’ folders: ok');
 const originalSpawn = childProcess.spawnSync;
 const previousIsolation = process.env.HYDOR_ISOLATED;
 const previousSentinel = process.env.HYDOR_ISOLATED_SENTINEL;
+const serverKeys=['DATA_DIR','PORT','HOST','HYDOR_APPS_DIR'] as const;
+const previousServer=Object.fromEntries(serverKeys.map(key=>[key,process.env[key]]));
 try {
   process.env.HYDOR_ISOLATED = '1';
   process.env.HYDOR_ISOLATED_SENTINEL = 'supplied-test-environment';
+  Object.assign(process.env,{DATA_DIR:'/tmp/generated-server-data',PORT:'8790',HOST:'127.0.0.1',HYDOR_APPS_DIR:'/tmp/generated-server-apps'});
   childProcess.spawnSync = (() => { throw new Error('Isolated host attempted to read a login shell'); }) as typeof childProcess.spawnSync;
   syncBuiltinESMExports();
   const isolated = agentBaseEnv();
   assert.equal(isolated.HYDOR_ISOLATED_SENTINEL, 'supplied-test-environment');
   assert.equal(isolated.HOME, process.env.HOME);
+  for(const key of serverKeys)assert.equal(isolated[key],undefined,`Server-only ${key} must not reach an agent or check command`);
 } finally {
+  for(const [key,value] of Object.entries(previousServer)){if(value===undefined)delete process.env[key];else process.env[key]=value;}
   childProcess.spawnSync = originalSpawn;
   syncBuiltinESMExports();
   if (previousIsolation === undefined) delete process.env.HYDOR_ISOLATED; else process.env.HYDOR_ISOLATED = previousIsolation;

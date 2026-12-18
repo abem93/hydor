@@ -619,7 +619,11 @@ hydor --server https://hydor.example.com --token acm_… sessions
 - `HYDOR_ASCII=1` 会在任何地方开启这一模式，`HYDOR_ASCII=0` 则会将其关闭。
 - 写入文件或交给其他程序的输出会保留其中的符号，除非设置了 `HYDOR_ASCII=1`。
 
+代理和终端命令不会继承服务器的 `DATA_DIR`、`HYDOR_APPS_DIR`、`HOST` 和 `PORT`，避免项目命令误用服务器的数据文件夹或监听地址。代理配置目录仍然可用；`HYDOR_DATA_DIR` 和 `HYDOR_SERVER_PORT` 仍会让 `hydor` 命令连接到运行当前会话的后端。
+
 ## 向智能体提问
+
+- "为什么我的项目命令不会继承服务器的 PORT 或 DATA_DIR？"
 
 - “我怎样在终端里和智能体对话？”
 - “在我的 shell 里为 hydor 命令开启 Tab 补全。”

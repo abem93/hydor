@@ -618,7 +618,11 @@ Les longs chemins sont raccourcis dans le cadre d’accueil tandis que la branch
 - `HYDOR_ASCII=1` l’active partout et `HYDOR_ASCII=0` le désactive.
 - Ce qui va dans un fichier ou un autre programme conserve ses symboles, sauf si `HYDOR_ASCII=1` est défini.
 
+Les commandes des agents et du terminal n’héritent pas de `DATA_DIR`, `HYDOR_APPS_DIR`, `HOST` ni `PORT` du serveur. Les commandes du projet ne reçoivent donc ni son dossier de données ni son adresse d’écoute. Les emplacements de vos profils restent disponibles ; `HYDOR_DATA_DIR` et `HYDOR_SERVER_PORT` dirigent toujours `hydor` vers le backend de votre session.
+
 ## Demander à un agent
+
+- "Pourquoi ma commande de projet n’hérite-t-elle pas de PORT ou DATA_DIR du serveur ?"
 
 - « Comment parler à un agent depuis mon terminal ? »
 - « Active la complétion par Tab de la commande hydor dans mon shell. »

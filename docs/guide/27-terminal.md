@@ -618,7 +618,11 @@ Long folder paths are shortened in the welcome box while its Git branch stays vi
 - `HYDOR_ASCII=1` turns this on anywhere and `HYDOR_ASCII=0` turns it off.
 - What goes to a file or another program keeps its symbols unless `HYDOR_ASCII=1` is set.
 
+Agent and terminal commands leave out the server’s `DATA_DIR`, `HYDOR_APPS_DIR`, `HOST` and `PORT`. This prevents project commands from inheriting the server’s data folder or listening address. Your agent profile locations remain available; `HYDOR_DATA_DIR` and `HYDOR_SERVER_PORT` still direct the `hydor` command to the backend running your session.
+
 ## Ask an agent
+
+- "Why does my project command not inherit the server’s PORT or DATA_DIR?"
 
 - "How do I talk to an agent from my terminal?"
 - "Turn on Tab completion for the hydor command in my shell."

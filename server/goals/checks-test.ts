@@ -364,14 +364,19 @@ test('what a command leaves running when it ends is killed with it; what a resta
   await new Promise((res) => setTimeout(res, 200));
   assert.equal(killLeftover({ pgid: left.pid!, mark: 'another-mark' }), false, 'a group without its mark is someone else’s now');
   assert.equal(alive(left.pid!), true);
-  assert.equal(killLeftover({ pgid: left.pid!, mark: 'feedfacefeedface' }), true);
+  if(fs.existsSync('/proc/self/stat'))assert.equal(killLeftover({ pgid: left.pid!, mark: 'feedfacefeedface' }), true);
+  else {
+    assert.equal(killLeftover({ pgid: left.pid!, mark: 'feedfacefeedface' }), false, 'Without readable process marks, cleanup must refuse');
+    assert.equal(alive(left.pid!),true,'An unverified process group is left alone');
+    left.kill('SIGKILL');
+  }
   for (let i = 0; i < 30 && alive(left.pid!); i++) await new Promise((res) => setTimeout(res, 100));
   assert.equal(alive(left.pid!), false);
   assert.equal(killLeftover({ pgid: left.pid!, mark: 'feedfacefeedface' }), false, 'gone: nothing to kill');
 });
 
 test('a confidential session’s check runs in the sandbox without network; one that cannot run here is an error before anything runs', async () => {
-  const server = net.createServer((c) => c.end('hello\n'));
+  const server = net.createServer((c) => c.end());
   await new Promise<void>((res) => server.listen(0, '127.0.0.1', () => res()));
   const port = (server.address() as net.AddressInfo).port;
   const reach = `exec 3<>/dev/tcp/127.0.0.1/${port} && echo reached || echo cut`;

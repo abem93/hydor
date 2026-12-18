@@ -7,6 +7,10 @@ import { bashPath, pathDirs, withPath, WIN } from './platform.ts';
 
 // Variables that describe the parent process, not the user's login environment.
 const DROP = new Set([
+  'DATA_DIR',
+  'HYDOR_APPS_DIR',
+  'PORT',
+  'HOST',
   'PWD',
   'OLDPWD',
   'SHLVL',
