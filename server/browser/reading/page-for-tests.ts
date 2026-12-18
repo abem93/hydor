@@ -39,6 +39,7 @@ export interface PageTab {
   reader(): Promise<ReaderRaw | null>;
   /** A CDP command to the page (to move the pointer or press keys as a person does). */
   send(method: string, params?: Record<string, unknown>): Promise<any>;
+  on?(method: string, fn: (params: any) => void): () => void;
   /** Loads the page again, as new. */
   load(path?: string): Promise<void>;
 }
@@ -99,6 +100,7 @@ export async function withPage(name: string, pages: Record<string, TestPage>, ru
       },
       reader: () => evaluate<ReaderRaw | null>(readerScript()),
       send,
+      on: (method, fn) => cdp.on(method, fn, sessionId),
       load: async (p = first) => {
         const url = `${base}${p}`;
         await send('Page.navigate', { url: 'about:blank' });

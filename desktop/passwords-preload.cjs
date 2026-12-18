@@ -172,7 +172,7 @@
       // A strong password: in the new-password field and its "again" field.
       const fresh = newFields(scopeOf(all[0]));
       for (const el of fresh.length ? fresh : all.slice(0, 1)) put(el, String(m.password));
-      return;
+      return true;
     }
     const pw = all.find((el) => !isNew(el)) || all[0];
     if (typeof m.username === 'string' && m.username) {
@@ -187,6 +187,7 @@
       put(marked || before, m.username);
     }
     put(pw, String(m.password));
+    return true;
   });
 
   // ---- start ----------------------------------------------------------------------------------------------------------
