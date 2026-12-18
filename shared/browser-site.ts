@@ -16,3 +16,11 @@ export function siteOfHost(host: unknown): string {
   if ((parsed.isIcann || parsed.isPrivate) && parsed.publicSuffix === parsed.hostname) return '';
   return parsed.domain || parsed.hostname;
 }
+
+/** Ports identify an origin, not a registrable host. */
+export function siteOfAddress(address:string):string {
+  try {
+    const url=new URL(address);
+    return /^https?:$/.test(url.protocol)?siteOfHost(url.hostname):'';
+  } catch {return '';}
+}

@@ -142,6 +142,7 @@
   await call('/api/browser/sessions/browsing/tab',{id:normalSite.id});
   const wrongClear=await fetch('/api/browser/browsing/tabs/foreign/clear-site',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:normalSite.url})});assert(wrongClear.status===404,'foreign site deletion refused');
   const staleClear=await fetch('/api/browser/browsing/tabs/'+normalSite.id+'/clear-site',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:normalSite.url+'changed'})});assert(staleClear.status===409,'changed confirmation refused');
+  await wait(()=>document.querySelector('input[aria-label="Address"]')?.value.includes('/site-fixture?tag=normal'),'site info follows the selected normal fixture');
   const openDelete=async()=>{
    const siteButton=await wait(()=>document.querySelector('button[aria-label="Site information"]'),'real Site information button');siteButton.click();
    const row=await wait(()=>[...document.querySelectorAll('[role="dialog"] div')].find(el=>el.children.length===3&&el.textContent.includes('Cookies and site data')&&el.querySelector('button')),'real site-data row');

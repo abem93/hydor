@@ -1,10 +1,10 @@
 import {HttpError} from '../auth.ts';
 import type {CdpSession} from './cdp.ts';
-import {siteOfHost} from '../../shared/browser-site.ts';
+import {siteOfAddress} from '../../shared/browser-site.ts';
 
 /** Mutations use the selected page; cookie enumeration uses its actual browser context. */
 export async function clearOwnedSite(session:CdpSession,address:string,guard:()=>void):Promise<{cleared:true;site:string}> {
-  const url=new URL(address),site=siteOfHost(url.hostname);
+  const url=new URL(address),site=siteOfAddress(address);
   if(!/^https?:$/.test(url.protocol)||!site)throw new HttpError(409,'This page has no site data to delete');
   const deadline=performance.now()+45_000;
   const check=()=>{guard();if(performance.now()>deadline)throw new HttpError(504,'Deleting site data took too long');};

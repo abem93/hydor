@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { parse as parseSiteHost } from 'tldts';
-import { siteOfHost as sharedSite } from '../../shared/browser-site.ts';
+import { siteOfHost as sharedSite, siteOfAddress } from '../../shared/browser-site.ts';
 const source = fs.readFileSync('desktop/browser.cjs', 'utf8');
 const start = source.indexOf('function siteOfHost(');
 const end = source.indexOf('/** What a title', start);
@@ -46,3 +46,5 @@ for (const layout of ['server', 'runtime/server']) {
   } finally { fs.rmSync(resources, { recursive: true, force: true }); }
 }
 console.log('PASS standard parser resolution in direct and runtime server resources.');
+
+for(const [address,expected] of Object.entries({'http://localhost:64347/site-fixture':'localhost','http://127.0.0.1:64347/a':'127.0.0.1','http://[::1]:64347/a':'[::1]','https://alice.github.io:8443/path':'alice.github.io','https://github.io/':'','file:///generated':''}))assert.equal(siteOfAddress(address),expected,'Site info accepts an address and scopes only its hostname');

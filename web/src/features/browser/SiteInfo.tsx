@@ -4,7 +4,7 @@
 import { useEffect, useState, type RefObject } from 'react';
 import { Cookie, Lock, LockOpen, Moon, MoonStar, TextCursorInput, Wand2 } from 'lucide-react';
 import type { BrowserTab } from '@shared/browser';
-import { siteOfHost } from '@shared/browser-site';
+import { siteOfAddress } from '@shared/browser-site';
 import type { TweakInfo } from '@shared/tweaks';
 import { Badge, Button, MenuItem, Popover, Switch, useConfirm } from '../../components/ui';
 import { MoreMenu } from '../settings/kit';
@@ -27,6 +27,7 @@ export function SiteInfo({ anchor, open, onClose, tab, compact }: { anchor: RefO
     if (open) void loadSitePermissions();
   }, [open]);
   const host = hostOf(tab.url);
+  const dataSite = siteOfAddress(tab.url);
   // The site as tweaks name it: no port.
   const tweakSite = host.replace(/:\d+$/, '');
   const conn = connectionOf(tab.url);
@@ -78,7 +79,7 @@ export function SiteInfo({ anchor, open, onClose, tab, compact }: { anchor: RefO
   // You've seen this before: a switch for the site while it is on in Browser settings. Not in a private tab.
   const seen = useSeenSite(open && web && !tab.private ? tab : undefined);
   const deleteData = async () => {
-    const site = siteOfHost(host), address = tab.url;
+    const site = dataSite, address = tab.url;
     if (!site) return;
     const ok = await confirm({ title: 'Delete cookies and site data', body: streamedBrowserHere() ? `Delete cookies for ${site} and its subdomains, plus stored data for this page? You’ll be signed out.` : `Delete the cookies and site data of ${site}, its subdomains too? You’ll be signed out of it.`, confirm: 'Delete', danger: true });
     if (ok) await deleteSiteData(tab.id, address);
@@ -195,7 +196,7 @@ export function SiteInfo({ anchor, open, onClose, tab, compact }: { anchor: RefO
           <div className="flex items-center gap-2.5 border-t border-line pt-2.5 text-[13px] text-fg-2">
             <Cookie size={15} className="shrink-0 text-fg-3" />
             <span className="min-w-0 flex-1">Cookies and site data</span>
-            <Button size="sm" variant="secondary" disabled={!siteOfHost(host)} onClick={() => void deleteData()}>
+            <Button size="sm" variant="secondary" disabled={!dataSite} onClick={() => void deleteData()}>
               Delete
             </Button>
           </div>
