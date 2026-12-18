@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "installedBundleVersion": "0.159.1",
+  "forkSourceBaseline": "b069fdf14a75d6989e84cceca81bc53006180ed4",
+  "comparison": "cef380f296b69d36046526bbc630ba0813bdc172",
+  "unchangedSourceFiles": [
+    "server/db.ts",
+    "server/connections/vault.ts",
+    "server/connections/vault-key.ts",
+    "server/sessionExtra.ts"
+  ],
+  "sqliteAndVaultSourceEqualityOnly": true,
+  "liveDataRead": false,
+  "dataCompatibilityProven": false,
+  "liveHandoffAuthorized": false,
+  "additionalReview": [
+    "persisted optional fields and settings",
+    "agent CLI and transcript formats",
+    "migration and rollback against generated data",
+    "complete vault recovery and idle reviews"
+  ]
+}
