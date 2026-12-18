@@ -69,6 +69,8 @@ jobs:
           HYDOR_RESPONSIVE_ONLY=1 HYDOR_RESPONSIVE_WIDTH=768 node tauri-client/tests/native-workspace.mjs
           node tauri-client/tests/native-agent.mjs claude
           node tauri-client/tests/native-agent.mjs codex
+          HYDOR_AGENT_CONTROLS=1 node tauri-client/tests/native-agent.mjs claude
+          HYDOR_AGENT_CONTROLS=1 node tauri-client/tests/native-agent.mjs codex
           node tauri-client/tests/native-reopen.mjs
       - name: Required native license texts before distributing artifacts
         run: |

@@ -878,6 +878,8 @@ Drücke Strg+F (⌘F) in einer Sitzung. **In dieser Sitzung suchen** durchsucht 
 
 ## Die Anzeigen lesen: Kontext, Cache und Geschwindigkeit
 
+In schmalen Nachrichtenfeldern zeigt **Optionen** gegebenenfalls nur das Schieberegler-Symbol. Die Kontextanzeige bleibt separat.
+
 Ein kleiner Ring mit einer Prozentzahl neben dem Mikrofon füllt sich, je mehr die Unterhaltung vom Kontextfenster des Modells belegt; der Rest steht am Ende des Menüs des Chips „Optionen“:
 
 - **Kontext**: der Ring und die Zeile **Kontext** in den Optionen („42 % belegt“). Zeige auf den Ring, um die genaue Anzahl der Tokens zu sehen. Über 85 % wird er bernsteinfarben.
@@ -1414,3 +1416,5 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - "Warum arbeitet Codex nach einem älteren Leerlaufereignis weiter?"
 
 - "Wie ändere ich die Größe des Terminals oder Browsers einer Sitzung auf einem schmalen Bildschirm?"
+
+- "Warum wird Optionen in einem schmalen Sitzungsbereich zum Symbol?"

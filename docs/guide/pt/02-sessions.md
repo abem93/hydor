@@ -878,6 +878,8 @@ Pressione Ctrl+F (⌘F) em uma sessão. **Buscar nesta sessão** procura nas sua
 
 ## Entenda os indicadores: contexto, cache e velocidade
 
+Em caixas de mensagem estreitas, **Opções** pode mostrar apenas o ícone de controles deslizantes. O indicador de contexto permanece separado.
+
 Um pequeno anel com uma porcentagem, ao lado do microfone, vai se preenchendo conforme a conversa usa a janela de contexto do modelo; o restante fica no pé do menu do chip Opções:
 
 - **Contexto**: o anel e a linha **Contexto** em Opções (“42% em uso”). Aponte para o anel para ver o número exato de tokens. Ele fica âmbar acima de 85%.
@@ -1414,3 +1416,5 @@ Abra o **Terminal** ou o **Navegador** desta sessão para trabalhar ao lado da c
 - "Por que o Codex continua trabalhando após um evento ocioso anterior?"
 
 - "Como redimensiono o terminal ou navegador da sessão em uma tela estreita?"
+
+- "Por que Opções vira um ícone em um painel de sessão estreito?"

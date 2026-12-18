@@ -878,6 +878,8 @@ Appuyez sur Ctrl+F (⌘F) dans une session. **Rechercher dans cette session** pa
 
 ## Lire les indicateurs : contexte, cache et vitesse
 
+Dans les zones de message étroites, **Options** peut n’afficher que son icône de curseurs. L’indicateur de contexte reste séparé.
+
 Un petit anneau accompagné d’un pourcentage, près du micro, se remplit à mesure que la conversation utilise la fenêtre de contexte du modèle ; le reste se trouve au bas du menu de la pastille Options :
 
 - **Contexte** : l’anneau, et la ligne **Contexte** dans Options (« 42 % utilisés »). Pointez l’anneau pour voir le nombre exact de tokens. Il devient orange au-delà de 85 %.
@@ -1414,3 +1416,5 @@ Ouvrez le **Terminal** ou le **Navigateur** de cette session pour travailler à 
 - "Pourquoi Codex continue-t-il après un ancien événement d’inactivité ?"
 
 - "Comment redimensionner le terminal ou le navigateur de la session sur un écran étroit ?"
+
+- "Pourquoi Options devient-il une icône dans un volet de session étroit ?"

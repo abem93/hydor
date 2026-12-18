@@ -99,18 +99,20 @@ function OptionsChip({
         ref={ref}
         type="button"
         title={title}
+        aria-label={title}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         className={cx(
           'inline-flex h-8 min-w-0 items-center gap-1.5 rounded-full border border-line-2 px-3 text-[13px] text-fg-2 transition-colors hover:bg-bg-2 hover:text-fg',
+          '@max-[152px]/options:size-8 @max-[152px]/options:shrink-0 @max-[152px]/options:justify-center @max-[152px]/options:px-0',
           open && 'bg-bg-2 text-fg',
           accent && !warn && 'border-accent/40 text-fg',
           warn && 'border-warn/40 text-warn hover:text-warn',
         )}
       >
         {icon ?? <SlidersHorizontal size={13} className="shrink-0" />}
-        <span className="truncate">{summary}</span>
-        <ChevronDown size={12} className="shrink-0 opacity-60" />
+        <span className="truncate @max-[152px]/options:hidden">{summary}</span>
+        <ChevronDown size={12} className="shrink-0 opacity-60 @max-[152px]/options:hidden" />
       </button>
       <Popover anchor={ref} open={open} onClose={() => setOpen(false)} width={290} prefer="above" title="Options">
         <SettingLayout.Provider value="row">{children}</SettingLayout.Provider>
@@ -151,7 +153,7 @@ function AddButton({ onFiles, onScreen, disabled }: { onFiles: () => void; onScr
 function ContextRing({ pct, title, disabled, onClick }: { pct: number; title: string; disabled?: boolean; onClick?: () => void }) {
   const r = 7;
   const len = 2 * Math.PI * r;
-  const cls = cx('tnum inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2 text-[12px]', pct > 85 ? 'text-warn' : 'text-fg-3');
+  const cls = cx('tnum inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2 text-[12px] @max-[320px]:gap-1 @max-[320px]:px-1 @max-[280px]:px-0.5', pct > 85 ? 'text-warn' : 'text-fg-3');
   const inner = (
     <>
       <svg viewBox="0 0 18 18" width="15" height="15" className="-rotate-90" aria-hidden>
@@ -752,8 +754,8 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
             className="block max-h-[40vh] min-h-[48px] w-full resize-none bg-transparent px-5 pt-3.5 pb-1 composer-input leading-relaxed outline-none placeholder:text-fg-3 focus-visible:outline-none disabled:cursor-not-allowed"
           />
           {words.overlay}
-          <div className="flex items-center gap-1 px-2.5 pt-0.5 pb-2.5">
-            <div className="flex min-w-0 flex-1 items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1 px-2.5 pt-0.5 pb-2.5 @max-[320px]:gap-x-0 @max-[320px]:px-1.5 @max-[280px]:px-1">
+            <div className="@container/options flex min-w-[68px] flex-1 items-center gap-1 @min-[321px]:min-w-[70px] @min-[321px]:gap-1.5">
               <AddButton
                 onFiles={() => fileRef.current?.click()}
                 onScreen={
@@ -851,43 +853,45 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
                 title={ctxTitle}
               />
             )}
-            <FeatureComposerButtons s={s} insert={insertText} disabled={locked} />
-            <input
-              ref={fileRef}
-              type="file"
-              multiple
-              hidden
-              onChange={async (e) => {
-                if (e.target.files) await attach(e.target.files);
-                e.target.value = '';
-              }}
-            />
-            {(working || background) && !waitsMemory && (
-              <button
-                onClick={stopAll}
-                title={['Stop', stops.note].filter(Boolean).join('\n')}
-                aria-label={stops.label}
-                className="anim-pop-in relative ml-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent text-accent-fg transition duration-150 hover:opacity-90 active:scale-90"
-              >
-                {live?.status !== 'waiting' && <WorkRing />}
-                <Square size={12} fill="currentColor" strokeWidth={0} />
-              </button>
-            )}
-            {(!working || canSend || waitsMemory) && (
-              <button
-                onClick={() => !press.long() && send()}
-                {...press.handlers}
-                disabled={!canSend}
-                title={running ? 'Send (Enter)' : takeover ? `End it in ${ext!.client} and send here` : 'Resume and send'}
-                aria-label="Send"
-                className={cx('group ml-1 inline-flex h-9 w-9 items-center justify-center rounded-full transition duration-200 active:scale-90', canSend ? 'bg-accent text-accent-fg hover:opacity-90' : 'bg-bg-3 text-fg-3')}
-              >
-                <span className={cx('ico', canSend && 'ico-rise')}>
-                  <ArrowUp size={16} strokeWidth={2.4} />
-                </span>
-              </button>
-            )}
-            {(!working || canSend || waitsMemory) && later && <SendLater s={s} text={text} files={atts.length > 0} onScheduled={() => setText('')} />}
+            <div className="ml-auto flex items-center gap-1 @max-[320px]:gap-0">
+              <FeatureComposerButtons s={s} insert={insertText} disabled={locked} />
+              <input
+                ref={fileRef}
+                type="file"
+                multiple
+                hidden
+                onChange={async (e) => {
+                  if (e.target.files) await attach(e.target.files);
+                  e.target.value = '';
+                }}
+              />
+              {(working || background) && !waitsMemory && (
+                <button
+                  onClick={stopAll}
+                  title={['Stop', stops.note].filter(Boolean).join('\n')}
+                  aria-label={stops.label}
+                  className="anim-pop-in relative ml-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent text-accent-fg transition duration-150 hover:opacity-90 active:scale-90"
+                >
+                  {live?.status !== 'waiting' && <WorkRing />}
+                  <Square size={12} fill="currentColor" strokeWidth={0} />
+                </button>
+              )}
+              {(!working || canSend || waitsMemory) && (
+                <button
+                  onClick={() => !press.long() && send()}
+                  {...press.handlers}
+                  disabled={!canSend}
+                  title={running ? 'Send (Enter)' : takeover ? `End it in ${ext!.client} and send here` : 'Resume and send'}
+                  aria-label="Send"
+                  className={cx('group ml-1 inline-flex h-9 w-9 items-center justify-center rounded-full transition duration-200 active:scale-90', canSend ? 'bg-accent text-accent-fg hover:opacity-90' : 'bg-bg-3 text-fg-3')}
+                >
+                  <span className={cx('ico', canSend && 'ico-rise')}>
+                    <ArrowUp size={16} strokeWidth={2.4} />
+                  </span>
+                </button>
+              )}
+              {(!working || canSend || waitsMemory) && later && <SendLater s={s} text={text} files={atts.length > 0} onScheduled={() => setText('')} />}
+            </div>
           </div>
         </div>
       </div>

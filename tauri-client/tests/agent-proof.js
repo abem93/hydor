@@ -21,11 +21,27 @@
       await wait(()=>[...document.querySelectorAll('p')].some(p=>p.textContent.trim()==='LANTERN-3172'),'rendered remembered answer after reload');
       results.reload=true;results.ok=true;results.done=true;results.key=key;window.__hydorScratchProof=results;return;
     }
+    const controls=()=>{
+      if(!fixture.compactControls)return;
+      const scope=editor().parentElement,send=document.querySelector('button[aria-label="Send"]'),stop=document.querySelector('button[aria-label="Stop the current turn"]');
+      const options=[...scope.querySelectorAll('button[aria-expanded][title]')].find(b=>b.textContent.trim()||b.querySelector('.lucide-sliders-horizontal'));
+      assert(options,'Actual options control');const chosen=[options,send,stop].filter(Boolean);
+      // A hidden fixture window may pause the entrance animation; inspect its settled layout.
+      for(const button of chosen)for(const animation of button.getAnimations())if(animation.effect?.getTiming().iterations!==Infinity)try{animation.finish();}catch{}
+      results.composerBoxes=chosen.map(b=>({name:b.getAttribute('aria-label')||b.title,box:b.getBoundingClientRect().toJSON()}));
+      const boxes=chosen.map(b=>{
+        const box=b.getBoundingClientRect();assert(box.width>=28&&box.height>=28,'Usable composer control size');
+        assert(box.left>=0&&box.right<=innerWidth+1&&box.top>=0&&box.bottom<=innerHeight+1,'Composer control inside viewport');
+        const hit=document.elementFromPoint(box.left+box.width/2,box.top+box.height/2);assert(b===hit||b.contains(hit),'Composer control has unobstructed hit target');return box;
+      });
+      for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];assert(Math.min(a.right,b.right)-Math.max(a.left,b.left)<=0.5||Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)<=0.5,'Options, Send and Stop do not overlap');}
+      results.composerControlsSeparated=true;results.viewport={width:innerWidth,height:innerHeight};
+    };
     const send=async text=>{
       const input=editor();assert(input&&!input.disabled,'enabled session composer');
       Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(input,text);
       input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));
-      const button=await wait(()=>{const b=document.querySelector('button[aria-label="Send"]');return b&&!b.disabled&&b;},'enabled Send button');button.click();
+      const button=await wait(()=>{const b=document.querySelector('button[aria-label="Send"]');return b&&!b.disabled&&b;},'enabled Send button');controls();button.click();
     };
     const turn=async(text,action)=>{
       const before=(await timeline()).filter(i=>i.kind==='turn').length;
@@ -47,6 +63,10 @@
     await wait(async()=>{const s=await call(session);return s.live?.status==='working'&&s.overlay?.items?.some(i=>i.kind==='assistant'&&i.text?.length>2);},'live streamed text');
     await wait(()=>document.querySelector('button[aria-label="Stop the current turn"]'),'visible Stop button');
     assert(document.body.textContent.includes('1'),'streamed content rendered');
+    if(fixture.compactControls){
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(editor(),'Generated unsent draft');editor().dispatchEvent(new Event('input',{bubbles:true}));editor().dispatchEvent(new Event('change',{bubbles:true}));
+      await wait(()=>{const b=document.querySelector('button[aria-label="Send"]');return b&&!b.disabled;},'Send and Stop available together');controls();results.busyComposerControlsSeparated=true;
+    }
     document.querySelector('button[aria-label="Stop the current turn"]').click();await idle();results.streamAndInterruptUI=true;
     await turn('Hydor agent check (resume). What was the code word? Reply with only the code word.');
     await wait(()=>[...document.querySelectorAll('p')].some(p=>p.textContent.trim()==='LANTERN-3172'),'rendered remembered answer');results.continueAfterStop=true;

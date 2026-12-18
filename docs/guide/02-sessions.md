@@ -878,6 +878,8 @@ Press Ctrl+F (⌘F) in a session. **Find in this session** looks through your me
 
 ## Read the meters: context, cache and speed
 
+On narrow message boxes, **Options** may show only its sliders icon. The context meter stays separate.
+
 A small ring with a percentage by the microphone fills as the conversation uses up the model's context window; the rest is at the foot of the Options chip's menu:
 
 - **Context**: the ring, and the **Context** row in Options ("42% in use"). Point at the ring for the exact number of tokens. It turns amber above 85%.
@@ -1414,3 +1416,5 @@ Open this session’s **Terminal** or **Browser** to work beside its conversatio
 - "Why does Codex keep working after an older idle event?"
 
 - "How do I resize the session terminal or browser on a narrow screen?"
+
+- "Why does Options become an icon in a narrow session pane?"
