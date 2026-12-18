@@ -51,15 +51,21 @@ try{
  const actionTab:ExtensionActionTab={targetId:normal.id,closed:false,incognito:false,asleep:false};
  const actions=new OwnedExtensionActions(cdp,tab=>tab===actionTab,id=>id===loaded.id);
  await cdp.send('Page.navigate',{url:origin+'/normal'},normal.session);
- const marker=async(session:string)=>{const result=await cdp.send('Runtime.evaluate',{expression:'({ready:document.readyState,marker:document.documentElement.dataset.hydorGeneratedExtension||null,url:location.href})',returnByValue:true},session);return result.result.value;};
+ const marker=async(session:string)=>{
+  try{
+   const result=await cdp.send('Runtime.evaluate',{expression:'({ready:document.readyState,marker:document.documentElement?.dataset.hydorGeneratedExtension||null,url:location.href})',returnByValue:true},session);
+   if(result.exceptionDetails)throw new Error('Generated page marker failed: '+JSON.stringify(result.exceptionDetails));
+   return result.result?.value;
+  }catch(error){if(/Execution context was destroyed|Cannot find context with specified id|Cannot find default execution context|Inspected target navigated/.test((error as Error).message))return undefined;throw error;}
+ };
  let normalValue:any;const normalDeadline=Date.now()+5000;
- while(Date.now()<normalDeadline){normalValue=await marker(normal.session);if(normalValue.marker==='normal-only')break;await new Promise(r=>setTimeout(r,25));}
+ while(Date.now()<normalDeadline){normalValue=await marker(normal.session);if(normalValue?.marker==='normal-only')break;await new Promise(r=>setTimeout(r,25));}
  assert.equal(normalValue?.marker,'normal-only','The generated extension actually executes in its approved normal page');
  const context=await call('Target.createBrowserContext');privateContext=context.browserContextId;
  const privateTab=await call('Target.createTarget',{url:'about:blank',forTab:true,browserContextId:privateContext});const priv=await pageOf(privateTab.targetId);
  assert.notEqual(priv.id,normal.id);assert.notEqual(priv.tab,normal.tab);
  await cdp.send('Page.navigate',{url:origin+'/private'},priv.session);let privateValue:any;const privateDeadline=Date.now()+5000;
- while(Date.now()<privateDeadline){privateValue=await marker(priv.session);if(privateValue.ready==='complete'&&privateValue.url===origin+'/private')break;await new Promise(r=>setTimeout(r,25));}
+ while(Date.now()<privateDeadline){privateValue=await marker(priv.session);if(privateValue?.ready==='complete'&&privateValue.url===origin+'/private')break;await new Promise(r=>setTimeout(r,25));}
  assert.equal(privateValue?.url,origin+'/private');assert.equal(privateValue?.ready,'complete');assert.equal(privateValue?.marker,null,'The extension is not enabled in the private browser context');
  await assert.rejects(actions.trigger(loaded.id,{targetId:priv.id,closed:false,incognito:true,asleep:false}),/normal tab/,'The host must refuse private actions before sending an engine command');
  assert((await call('Browser.getVersion')).product,'The browser remains alive after the host refuses a private action');
@@ -67,7 +73,7 @@ try{
 
  const peerTab=await call('Target.createTarget',{url:'about:blank',forTab:true}),peer=await pageOf(peerTab.targetId);
  await cdp.send('Page.navigate',{url:origin+'/normal'},peer.session);const peerDeadline=Date.now()+5000;let peerValue:any;
- while(Date.now()<peerDeadline){peerValue=await marker(peer.session);if(peerValue.marker==='normal-only')break;await new Promise(r=>setTimeout(r,25));}
+ while(Date.now()<peerDeadline){peerValue=await marker(peer.session);if(peerValue?.marker==='normal-only')break;await new Promise(r=>setTimeout(r,25));}
  assert.equal(peerValue?.marker,'normal-only');assert.notEqual(peer.id,normal.id);
  await cdp.send('Runtime.evaluate',{expression:'document.documentElement.dataset.qaOwner="selected"'},normal.session);
  await cdp.send('Runtime.evaluate',{expression:'document.documentElement.dataset.qaOwner="peer"'},peer.session);
