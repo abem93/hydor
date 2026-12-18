@@ -1372,6 +1372,8 @@ Desactivado al principio. Actívalo en [Configuración del navegador](/browser?p
 
 ### Zoom y exportación de páginas
 
+Haz clic en cualquiera de las páginas de la vista dividida de Tauri para que la barra de direcciones, la búsqueda y los atajos sigan ese panel. Buscar en la página usa inmediatamente el panel que recibió el atajo, aunque la selección de pestaña siga actualizándose. Los cambios rápidos conservan el último panel enfocado; cerrar la vista dividida descarta los cambios de foco pendientes.
+
 En Tauri, **Zoom** y ⌘+/⌘−/⌘0 cambian el diseño de la página sin cambiar el tamaño del panel. Las páginas del mismo sitio comparten tu elección mientras el navegador esté abierto. Las pestañas privadas tienen valores separados que se olvidan al cerrar la última. **Restablecer zoom** usa tu valor predeterminado guardado en los ajustes del navegador. Al redimensionar el panel se conservan el zoom y la posición del puntero, sin reescribir los estilos del sitio.
 
 En la vista previa de Tauri, **Menú → Captura de pantalla o PDF** guarda en Descargas un PNG del área visible, de toda la página o un PDF. Las capturas completas se limitan a 16.384 píxeles CSS por dirección y se reducen a un máximo de 32 millones de píxeles; cada archivo tiene un límite de 32 MB. No se copian al portapapeles. La exportación se detiene si la pestaña navega o se entrega a un agente. Las exportaciones explícitas desde pestañas privadas crean archivos sin añadirlos al historial.
@@ -2022,6 +2024,8 @@ La versión candidata de Tauri consulta los permisos de Accesibilidad y Grabaci�
 Stop también espera a que se suelte un botón mantenido entre llamadas a herramientas. Otra sesión no puede controlar la entrada hasta que termine la limpieza. Si falla, Stop informa del fallo y las teclas nativas de parada siguen activas para que puedas reintentarlo. La limpieza de una acción anterior no puede soltar la entrada de una sesión más reciente. Terminar un turno, quitar una sesión o desactivar el uso de la computadora también programa la limpieza.
 
 ## Pregunta a un agente
+
+- ¿Por qué la barra de direcciones y la búsqueda siguen el panel que pulso en la vista dividida de Tauri?
 
 - ¿Cómo cambio el zoom o exporto un PNG o PDF en Tauri?
 

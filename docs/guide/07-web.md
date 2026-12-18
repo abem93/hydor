@@ -1373,6 +1373,8 @@ Off at first. Turn it on in [Browser settings](/browser?panel=settings) → **Pa
 
 ### Zoom and page exports
 
+Click into either page in Tauri’s split view to make the address bar, find controls and shortcuts follow that pane. Find-in-page uses the pane that received the shortcut immediately, including while the selected-tab update is in flight. Quick switches keep the most recent focused pane; closing split view discards pending focus changes.
+
 Tauri’s **Zoom** controls and ⌘+/⌘−/⌘0 change the page layout while keeping the pane the same size. Pages on the same site share your choice while the browser is open. Private tabs keep separate choices, forgotten when the last private tab closes. **Reset zoom** uses your saved default from Browser settings. Resizing a pane preserves its zoom and pointer positions; the website’s styles are not rewritten.
 
 In the Tauri preview, **Menu → Screenshot or PDF** saves a PNG of the visible area, a PNG of the whole page, or a PDF in Downloads. Whole-page pictures stop at 16,384 CSS pixels in either direction and are scaled to at most 32 million pixels; each file is limited to 32 MB. These exports do not copy to the clipboard. An export stops if the tab navigates or is handed to an agent. Explicit exports from private tabs create files but are not added to browsing history.
@@ -2023,6 +2025,8 @@ The Tauri candidate now reads macOS Accessibility and Screen Recording permissio
 Stop also waits for a button held between tool calls to be released. Another session cannot take over the input until cleanup finishes. If cleanup fails, Stop reports failure and the native stop keys stay armed so you can retry. Cleanup from an older action cannot release a newer session’s input. Ending a turn, removing a session or disabling computer use also schedules cleanup.
 
 ## Ask an agent
+
+- Why do the address bar and find-in-page follow the pane I click in Tauri split view?
 
 - How do I change page zoom or export a PNG or PDF in Tauri?
 

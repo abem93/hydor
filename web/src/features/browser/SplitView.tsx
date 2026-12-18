@@ -13,11 +13,13 @@ import { AgentIcon } from '../../components/AgentIcon';
 import { cx, useIsMobile } from '../../components/ui';
 import { AgentBody } from './AgentTabs';
 import { useAgent } from './AgentView';
-import { activeTab, desktopBrowser, KEY, switchTab, tabName, wakeTab } from './browsing';
+import { activeTab, desktopBrowser, KEY, streamedBrowserHere, switchTab, tabName, wakeTab } from './browsing';
 import { PageView } from './PageView';
 import { SleepingPage } from './SleepingPage';
 import { clampRatio, closeSplit, DIVIDER, dragRatio, keyRatio, MIN_PANE, openSplit, setRatio, setSplit, splitAfterActive, splitAfterTabs, splitRoom, useSplit, type Split } from './split';
 import { Favicon } from './TabStrip';
+import { SplitFocus } from './split-focus';
+import { toastError } from '../../lib/store';
 
 /** What a tab dragged from the tab column carries (TabColumn.tsx): the tab's id. */
 export const DRAG_TAB = 'application/x-hydor-tab';
@@ -182,6 +184,19 @@ function Divider({ split, width }: { split: Split; width: number }) {
 
 /** The two panes in the page area. */
 export function SplitPages({ view, split, area }: { view: BrowserView; split: Split; area: RefObject<HTMLElement | null> }) {
+  const latest=useRef({view,split});latest.current={view,split};
+  const focus=useRef<SplitFocus|null>(null);
+  useEffect(()=>()=>{focus.current?.dispose();focus.current=null;},[]);
+  const choose=(tab:BrowserTab)=>{
+    if(!streamedBrowserHere()){if(!tab.active)void switchTab(tab.id);return;}
+    if(!focus.current)focus.current=new SplitFocus(
+      ()=>activeTab(latest.current.view)?.id,
+      id=>{const {view,split}=latest.current;return (split.left===id||('tab' in split.right&&split.right.tab===id))&&view.tabs.some(t=>t.id===id);},
+      async id=>{const updated=await switchTab(id);if(updated&&typeof updated==='object')latest.current={...latest.current,view:updated};},
+      toastError,
+    );
+    focus.current.focus(tab.id);
+  };
   const areaWidth = useSplit((s) => s.areaWidth);
   const left = view.tabs.find((t) => t.id === split.left);
   const rightTab = 'tab' in split.right ? view.tabs.find((t) => t.id === ('tab' in split.right ? split.right.tab : '')) : undefined;
@@ -195,11 +210,11 @@ export function SplitPages({ view, split, area }: { view: BrowserView; split: Sp
     <div className="absolute inset-0 flex flex-col" data-split>
       <div className="relative flex shrink-0 border-b border-line bg-bg-1" style={{ height: HEADER }}>
         <div className="min-w-0" style={{ flex: `0 0 ${basis}`, minWidth: MIN_PANE }}>
-          <Header tab={left} on={split.side === 'left'} onPress={() => !left.active && void switchTab(left.id)} />
+          <Header tab={left} on={split.side === 'left'} onPress={() => choose(left)} />
         </div>
         <div className="shrink-0" style={{ width: DIVIDER }} />
         <div className="min-w-0 flex-1" style={{ minWidth: MIN_PANE }}>
-          <Header tab={rightTab} agent={agent} on={split.side === 'right'} onPress={() => rightTab && !rightTab.active && void switchTab(rightTab.id)} />
+          <Header tab={rightTab} agent={agent} on={split.side === 'right'} onPress={() => rightTab && choose(rightTab)} />
         </div>
         {/* Always shown, not on hover: at the top of the divider. */}
         <button
@@ -213,11 +228,11 @@ export function SplitPages({ view, split, area }: { view: BrowserView; split: Sp
         </button>
       </div>
       <div className="relative flex min-h-0 flex-1">
-        <div className="relative min-w-0" style={{ flex: `0 0 ${basis}`, minWidth: MIN_PANE }}>
+        <div className="relative min-w-0" style={{ flex: `0 0 ${basis}`, minWidth: MIN_PANE }} onFocusCapture={()=>choose(left)}>
           {pane(left)}
         </div>
         <Divider split={split} width={areaWidth || (area.current?.clientWidth ?? 0)} />
-        <div className="relative flex min-w-0 flex-1 flex-col" style={{ minWidth: MIN_PANE }}>
+        <div className="relative flex min-w-0 flex-1 flex-col" style={{ minWidth: MIN_PANE }} onFocusCapture={()=>rightTab&&choose(rightTab)}>
           {rightTab ? pane(rightTab) : agent ? <AgentBody k={agent} onBack={closeSplit} /> : null}
         </div>
       </div>

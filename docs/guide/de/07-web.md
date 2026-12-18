@@ -1372,6 +1372,8 @@ Zunächst aus. Schalte es in den [Browser-Einstellungen](/browser?panel=settings
 
 ### Zoom und Seitenexport
 
+Klicke in eine der Seiten in Tauris geteilter Ansicht: Adressleiste, Seitensuche und Tastenkürzel folgen diesem Bereich. Die Suche verwendet sofort den Bereich, der das Kürzel empfangen hat, auch während die Tab-Auswahl noch aktualisiert wird. Bei schnellen Wechseln gilt der zuletzt fokussierte Bereich; beim Schließen der geteilten Ansicht werden ausstehende Fokuswechsel verworfen.
+
 In Tauri ändern **Zoom** und ⌘+/⌘−/⌘0 das Seitenlayout, während der Bereich gleich groß bleibt. Seiten derselben Website teilen deine Wahl, solange der Browser geöffnet ist. Private Tabs haben eigene Werte, die beim Schließen des letzten privaten Tabs vergessen werden. **Zoom zurücksetzen** verwendet deinen gespeicherten Standard aus den Browsereinstellungen. Eine Größenänderung behält Zoom und Zeigerpositionen bei; die Stile der Website werden nicht umgeschrieben.
 
 In der Tauri-Vorschau speichert **Menü → Screenshot oder PDF** einen PNG-Screenshot des sichtbaren Bereichs, der ganzen Seite oder eine PDF-Datei in Downloads. Ganze Seiten sind auf 16.384 CSS-Pixel je Richtung und insgesamt 32 Millionen Bildpunkte begrenzt; jede Datei darf höchstens 32 MB groß sein. Diese Exporte werden nicht in die Zwischenablage kopiert. Ein Export bricht ab, wenn der Tab navigiert oder einem Agenten übergeben wird. Aus privaten Tabs exportierte Dateien werden nicht im Browserverlauf erfasst.
@@ -2022,6 +2024,8 @@ Die Tauri-Kandidatin liest jetzt den Status von Bedienungshilfen und Bildschirma
 Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste losgelassen wird. Eine andere Sitzung kann die Eingabe erst nach der Bereinigung übernehmen. Schlägt sie fehl, meldet Stop einen Fehler und die nativen Stopptasten bleiben für einen erneuten Versuch aktiv. Die Bereinigung einer älteren Aktion kann die Eingabe einer neueren Sitzung nicht freigeben. Auch das Ende eines Turns, das Entfernen einer Sitzung oder das Abschalten der Computernutzung löst die Bereinigung aus.
 
 ## Einen Agenten fragen
+
+- Warum folgen Adressleiste und Seitensuche dem Bereich, in den ich in Tauris geteilter Ansicht klicke?
 
 - Wie ändere ich den Zoom oder exportiere eine Seite als PNG oder PDF in Tauri?
 

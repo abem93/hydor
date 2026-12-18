@@ -1372,6 +1372,8 @@ Désactivé au départ. Activez-le dans les [paramètres du navigateur](/browser
 
 ### Zoom et export de pages
 
+Cliquez dans une page de la vue partagée Tauri pour que la barre d’adresse, la recherche et les raccourcis suivent ce volet. La recherche utilise immédiatement le volet ayant reçu le raccourci, même pendant la mise à jour de l’onglet sélectionné. Les changements rapides conservent le dernier volet actif ; fermer la vue partagée abandonne les changements de focus en attente.
+
 Dans Tauri, **Zoom** et ⌘+/⌘−/⌘0 modifient la mise en page sans changer la taille du volet. Les pages d’un même site partagent votre choix tant que le navigateur reste ouvert. Les onglets privés gardent des valeurs distinctes, oubliées à la fermeture du dernier. **Réinitialiser le zoom** utilise votre valeur par défaut enregistrée dans les paramètres du navigateur. Le redimensionnement conserve le zoom et la position du pointeur, sans réécrire les styles du site.
 
 Dans l’aperçu Tauri, **Menu → Capture d’écran ou PDF** enregistre dans Téléchargements un PNG de la zone visible, de la page entière ou un PDF. Les captures complètes sont limitées à 16 384 pixels CSS dans chaque direction et réduites à 32 millions de pixels au maximum ; chaque fichier est limité à 32 Mo. Ces exports ne sont pas copiés dans le presse-papiers. L’export s’arrête si l’onglet change de page ou est confié à un agent. Les exports explicites d’onglets privés créent des fichiers sans les ajouter à l’historique.
@@ -2022,6 +2024,8 @@ La version candidate de Tauri lit les autorisations macOS d’Accessibilité et 
 Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’outils. Une autre session ne peut pas prendre le contrôle de la saisie avant la fin du nettoyage. S’il échoue, Stop signale l’échec et les touches d’arrêt natives restent actives pour vous permettre de réessayer. Le nettoyage d’une ancienne action ne peut pas relâcher les entrées d’une session plus récente. La fin d’un tour, la suppression d’une session ou la désactivation du contrôle de l’ordinateur déclenche aussi le nettoyage.
 
 ## Demander à un agent
+
+- Pourquoi la barre d’adresse et la recherche suivent-elles le volet choisi dans la vue partagée Tauri ?
 
 - Comment modifier le zoom ou exporter un PNG ou un PDF dans Tauri ?
 

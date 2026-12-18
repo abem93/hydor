@@ -371,6 +371,7 @@ function OwnBrowser() {
   // An agent's browser shown in the page's place, with its conversation in the right column.
   const [watching, setWatching] = useState<string | null>(null);
   const [find, setFind] = useState(false);
+  const [findTarget,setFindTarget]=useState<string|undefined>();
   const [findTick, setFindTick] = useState(0);
   const [menu, setMenu] = useState(false);
   // A submenu of the menu, shown in its place (null: the main list): Screenshot or PDF.
@@ -452,6 +453,7 @@ function OwnBrowser() {
   }, [view?.open, error]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const tab = activeTab(view);
+  useEffect(()=>setFindTarget(undefined),[tab?.id]);
   // Split view: two pages in the page area, or your page beside an agent's (watched with its conversation in the column beside).
   const split = useSplit((s) => s.split);
   const besideAgent = split && 'agent' in split.right ? split.right.agent : null;
@@ -738,6 +740,7 @@ function OwnBrowser() {
   const leave = () => setWatching(null);
   const watch = (key: string) => {
     setWatching(key);
+    setFindTarget(undefined);
     setFind(false);
   };
   // An agent has the tab now: its browser shows in the page's place.
@@ -789,7 +792,7 @@ function OwnBrowser() {
   st.current = { view, find, watching, star, leave, openPanel };
   useEffect(() => {
     // Returns whether the key was a shortcut of this page.
-    const run = (k: { key: string; mod: boolean; alt: boolean; shift: boolean; ctrl: boolean; meta: boolean }, typing: boolean, fromPage: boolean, zoomTarget?:string): boolean => {
+    const run = (k: { key: string; mod: boolean; alt: boolean; shift: boolean; ctrl: boolean; meta: boolean }, typing: boolean, fromPage: boolean, paneTarget?:string): boolean => {
       const s = st.current;
       if (s.watching) {
         // Esc leaves an agent's browser (not while a dialog is open: it closes that).
@@ -822,9 +825,10 @@ function OwnBrowser() {
       } else if ((k.mod && !k.alt && !k.shift && key === 'r') || (k.key === 'F5' && fromPage)) {
         void navigate('reload');
       } else if(streamedBrowserHere()&&active&&k.mod&&!k.alt&&['=','+','-','_','0'].includes(key)){
-        void zoomOwnedTab(zoomTarget??active.id,key==='0'?'reset':key==='-'||key==='_'?'out':'in');
+        void zoomOwnedTab(paneTarget??active.id,key==='0'?'reset':key==='-'||key==='_'?'out':'in');
       } else if (k.mod && !k.alt && !k.shift && key === 'f') {
         own();
+        setFindTarget(paneTarget);
         setFind(true);
         setFindTick((n) => n + 1);
       } else if (k.ctrl && !k.alt && !k.meta && k.key === 'Tab' && s.view?.tabs.length) {
@@ -866,10 +870,10 @@ function OwnBrowser() {
       const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
       const pane=t?.closest<HTMLElement>('[data-browser-live]');
       if(pane&&pane.dataset.browserKey!==KEY)return;
-      const zoomTarget=pane?.dataset.browserTab;
-      if(zoomTarget&&!st.current.view?.tabs.some(tab=>tab.id===zoomTarget))return;
+      const paneTarget=pane?.dataset.browserTab;
+      if(paneTarget&&!st.current.view?.tabs.some(tab=>tab.id===paneTarget))return;
       // F5 and ⌘[ ⌘] stay the app's own page's here: they are shortcuts only when a native page passed them on.
-      if (run({ key: e.key, mod: (e.ctrlKey || e.metaKey) && !e.altKey, alt: e.altKey, shift: e.shiftKey, ctrl: e.ctrlKey, meta: e.metaKey }, typing, false, zoomTarget)) { e.preventDefault(); e.stopPropagation(); }
+      if (run({ key: e.key, mod: (e.ctrlKey || e.metaKey) && !e.altKey, alt: e.altKey, shift: e.shiftKey, ctrl: e.ctrlKey, meta: e.metaKey }, typing, false, paneTarget)) { e.preventDefault(); e.stopPropagation(); }
     };
     // A streamed page keeps ordinary editing keys; app shortcuts must run before its input relay stops bubbling.
     const fromLive = (e: KeyboardEvent) => { if (e.target instanceof Element && e.target.closest('[data-browser-live]')) onKey(e); };
@@ -1051,6 +1055,7 @@ function OwnBrowser() {
         hint={mobile ? undefined : <Kbd>{MOD}F</Kbd>}
         onClick={() => {
           setMenu(false);
+          setFindTarget(undefined);
           setFind(true);
           setFindTick((n) => n + 1);
         }}
@@ -1359,7 +1364,7 @@ function OwnBrowser() {
                 void noteDefaultOffer('shown').then(() => loadPrefs());
               }}
             />
-            {find && !watching && <FindBar onClose={closeFind} focusTick={findTick} tab={tab?.id} native={native} />}
+            {find && !watching && <FindBar onClose={closeFind} focusTick={findTick} tab={findTarget??tab?.id} native={native} />}
             {watching ? (
               <AgentBody k={watching} onBack={leave} />
             ) : (

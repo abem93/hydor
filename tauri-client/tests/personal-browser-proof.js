@@ -74,12 +74,33 @@
    }
   }finally{window.fetch=originalFetch;}
   const exportDenied=await fetch('/api/browser/browsing/tabs/foreign/export',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:'visible'})});assert(exportDenied.status===404,'foreign export target refused');
+  const bravoRow=await wait(()=>document.querySelector('[role="tab"][title="Generated Bravo"]'),'inactive tab row for split');
+  const rowRect=bravoRow.getBoundingClientRect();bravoRow.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,button:2,clientX:rowRect.left+20,clientY:rowRect.top+20}));
+  const splitItem=await wait(()=>[...document.querySelectorAll('[role="menuitem"],button')].find(el=>el.textContent.trim()==='Open in split view'&&!el.disabled),'split menu enabled');splitItem.click();
+  await wait(()=>document.querySelector('[data-split]'),'actual split rendered');
+  const rightPane=await wait(()=>[...document.querySelectorAll('[data-split] [data-browser-live]')].find(el=>el.dataset.browserTab===bravo.id),'right streamed pane');
+  rightPane.focus();assert(document.activeElement===rightPane,'real DOM focus reaches right pane');
+  rightPane.querySelector('img').dispatchEvent(new KeyboardEvent('keydown',{key:'f',code:'KeyF',metaKey:true,bubbles:true,cancelable:true}));
+  const rightFind=await wait(()=>document.querySelector('input[aria-label="Find in page"]'),'find opens immediately from right pane');
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(rightFind,'BravoWord');rightFind.dispatchEvent(new Event('input',{bubbles:true}));
+  await wait(()=>rightFind.parentElement.textContent.includes('1 match'),'find searches the newly focused right pane');
+  await wait(async()=> (await view()).tabs.find(t=>t.active)?.id===bravo.id,'streamed split focus selects right tab');
+  assert(document.querySelector('input[aria-label="Address"]').value.includes('/b'),'address bar follows the focused right tab');
+  document.querySelector('button[aria-label="Close"]').click();
+  const leftPane=[...document.querySelectorAll('[data-split] [data-browser-live]')].find(el=>el.dataset.browserTab===alpha.id);
+  leftPane.focus();rightPane.focus();leftPane.focus();
+  await wait(async()=> (await view()).tabs.find(t=>t.active)?.id===alpha.id,'latest rapid focus selects left tab');
+  document.querySelector('button[aria-label="Close split view"]').click();await wait(()=>!document.querySelector('[data-split]'),'split closes');
+  await call('/api/browser/sessions/browsing/fit',{target:alpha.id,w:700,h:500,scale:1});
+  await call('/api/browser/sessions/browsing/watch',{target:alpha.id,w:700,h:500,viewer:'personal-proof'});
+
   const saved=await invoke('save',{url:fixture.pageOrigin+'/a',username:'generated-personal-user',password:'generated-personal-password',note:'generated personal note'});const id=saved.login.id;assert(!JSON.stringify(saved).includes('generated-personal-password'),'private save returns metadata');
   const chip=await wait(()=>document.querySelector('button[aria-label="Passwords for this site"]'),'rendered saved-password chip');chip.click();
   const savedChoice=await wait(()=>[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='generated-personal-user'),'saved login in actual password popover');savedChoice.click();
   const metadata=await(await fetch('/api/browser/browsing/passwords')).text();assert(!metadata.includes('generated-personal-password'),'no password in HTTP metadata');
-  const rect=image.getBoundingClientRect(),x=rect.left+rect.width*40/700,y=rect.top+rect.height*138/500;
-  for(const [type,buttons] of [['pointerdown',1],['pointerup',0]])image.dispatchEvent(new PointerEvent(type,{bubbles:true,clientX:x,clientY:y,button:0,buttons,pointerId:1,pointerType:'mouse'}));
+  const activeImage=await wait(()=>{const el=document.querySelector('img[alt="The browser’s page"]');return el?.isConnected&&el.complete&&el.naturalWidth>0&&el;},'current page image after closing split');
+  const rect=activeImage.getBoundingClientRect(),x=rect.left+rect.width*40/700,y=rect.top+rect.height*138/500;
+  for(const [type,buttons] of [['pointerdown',1],['pointerup',0]])activeImage.dispatchEvent(new PointerEvent(type,{bubbles:true,clientX:x,clientY:y,button:0,buttons,pointerId:1,pointerType:'mouse'}));
   await wait(async()=>{const v=await view();return v.tabs.find(t=>t.id===alpha.id&&t.url.includes('/submitted'));},'filled form reaches generated server through real UI pointer input');
   const bridge=window.hydorDesktop.passwords;
   const caps=await bridge.passkeys();assert(caps.securityKeys===false&&caps.synced===false,'unimplemented physical passkeys are not advertised');
@@ -110,7 +131,7 @@
   await wait(async()=>!(await bridge.pending()).length,'signup dismissed without another saved login');
   await manual('Never for this site','generated-never-user','generated-never-password');
   const afterNever=await list();assert(afterNever.never.some(site=>site.host===new URL(fixture.pageOrigin).host)&&afterNever.logins.length===2,'Never records the site without saving another login');
-  const result={uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,pendingNever:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,pageExports:true,layoutZoom:true,privateZoom:true,zoomMenu:true,zoomKeys:true,zoomDefault:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
+  const result={uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,pendingNever:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,pageExports:true,splitFocus:true,splitAddress:true,splitFind:true,splitRapidFocus:true,layoutZoom:true,privateZoom:true,zoomMenu:true,zoomKeys:true,zoomDefault:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
   sessionStorage.setItem('personal-proof',JSON.stringify(result));location.reload();
  }catch(error){let browserState,snapshot,fields;try{browserState=await view();const target=browserState.tabs?.[0]?.id;if(target){snapshot=await call('/api/browser/browsing/tabs/'+target+'/snapshot',{});fields=await invoke('tab',{target});}}catch{}window.__hydorScratchProof={done:true,ok:false,error:String(error.message||error),browserState,snapshot,fields,path:location.pathname,body:document.body.innerText.slice(0,700),keychainUsed:false};}
 })();
