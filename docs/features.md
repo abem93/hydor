@@ -621,6 +621,7 @@ The **Browser** tool on the rail, in the desktop app only: the web app and a pho
 
 #### Split view, mark up and sleeping tabs
 
+- Streamed panes keep their pictures, requested picture sizes, input and agent pointers attached to their own tabs, with independent viewer cleanup.
 - **Split view**: two of your tabs side by side with a divider you drag (or move with ← →; a double-click centres it).
   - Opened from a tab's menu or by dragging a tab to the page's edge.
   - The side you click into is the one the address bar, find, zoom and the keys follow.

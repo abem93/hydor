@@ -172,7 +172,7 @@ export const PageView = forwardRef<LiveViewApi, PageViewProps>(function PageView
   const target = tab ?? p.view.tabs.find((t) => t.active)?.id ?? p.view.tabs[0]?.id;
   // A tab the desktop app does not show (the server's Chromium, another machine's): the picture, for as long as it is that tab.
   const [refused, setRefused] = useState<string | null>(null);
-  if (!nativePages(p.view) || !target || refused === `${p.k}:${target}`) return <LiveView ref={live} {...p} />;
+  if (!nativePages(p.view) || !target || refused === `${p.k}:${target}`) return <LiveView ref={live} {...p} tab={target} />;
   const onRefused = () => setRefused(`${p.k}:${target}`);
   if (fit === 'fill') return <NativePage {...p} target={target} fit="fill" onRefused={onRefused} />;
   return <CanvasPage ref={live} {...p} target={target} onRefused={onRefused} />;
@@ -839,7 +839,7 @@ const CanvasPage = forwardRef<LiveViewApi, PageViewProps & { target: string; onR
         onContextMenu={(e) => e.preventDefault()}
         className={cx('absolute inset-0 block h-full w-full touch-none select-none', !has && 'invisible')}
       />
-      {has && !driving && <AgentPointer k={k} rest={view.pointer} small={small} />}
+      {has && !driving && <AgentPointer key={JSON.stringify([k,target])} k={k} tab={target} rest={view.pointerTab === target || (!view.pointerTab && view.tabs.find(t => t.active)?.id === target) ? view.pointer : undefined} small={small} />}
       {!has && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-3 text-center text-fg-3">
           <Globe size={small ? 16 : 22} />

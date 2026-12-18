@@ -591,6 +591,8 @@ Funciona em páginas de sites (o Perguntar também em arquivos). A linha da pág
 
 ### Tela dividida
 
+Cada painel ao vivo mantém a imagem, as entradas e o ponteiro do agente na sua própria aba. Trocar ou fechar um painel não redireciona o que você digitar depois para outra aba.
+
 Duas das suas abas podem ser mostradas lado a lado. Clique com o botão direito em uma aba e escolha **Abrir em tela dividida**: a sua aba da frente vai para a esquerda e a aba escolhida vai para a direita (na aba da frente, o item lista as outras para você escolher). Ou arraste uma aba da coluna até a borda esquerda ou direita da página: aparecem dois lugares para soltá-la. Cada lado tem uma linha com o ícone e o título da aba.
 
 - Clique em um lado para usá-lo: a barra de endereços, a busca, o zoom e as teclas passam a seguir esse lado, e uma linha fina colorida aparece no topo dele.
@@ -2008,6 +2010,8 @@ A versão candidata do Tauri lê os estados de Acessibilidade e Gravação de Te
 Stop também espera que um botão mantido pressionado entre chamadas de ferramentas seja solto. Outra sessão só pode assumir a entrada depois da limpeza. Se ela falhar, Stop informa a falha e as teclas nativas de parada continuam ativas para você tentar de novo. A limpeza de uma ação antiga não pode soltar a entrada de uma sessão mais recente. Encerrar um turno, remover uma sessão ou desativar o uso do computador também agenda a limpeza.
 
 ## Pedir a um agente
+
+- "Como posso digitar em um painel ao vivo sem alterar outro?" (Quando você tem o controle, cada painel envia as entradas apenas para a própria aba.)
 
 - “Mantenha o Naget Search em primeiro lugar e só use o DuckDuckGo se o Naget Search falhar.”
 - "Ative o SearXNG em https://searx.example.org, coloque-o em primeiro entre os provedores de pesquisa e teste."

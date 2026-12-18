@@ -247,6 +247,8 @@ export interface BrowserView {
   groups?: BrowserGroup[];
   /** Where the agent's pointer rests, as fractions of the page: the live view shows it there until the agent acts again. */
   pointer?: { x: number; y: number };
+  /** The logical tab the resting pointer belongs to. */
+  pointerTab?: string;
   /** Which browser runs it (shown as the page itself in the desktop app's window when `desktop`). */
   engine?: BrowserEngine;
   /**
@@ -273,7 +275,7 @@ export interface BrowserPermissionAsk {
 /** News from the server ({ t: 'feature', id: 'browser', key, data }); `download` goes to every page. */
 export type BrowserEvent =
   | { type: 'state'; view: BrowserView }
-  | { type: 'frame'; tab: string; data: string; w: number; h: number }
+  | { type: 'frame' | 'tab-frame'; tab: string; data: string; w: number; h: number }
   /** The agent's pointer moves or acts (shared/pointer.ts), for the live view to draw. */
   | { type: 'pointer'; tab: string; pointer: AgentPointer }
   | { type: 'download'; download: ChromeDownload };

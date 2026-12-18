@@ -104,8 +104,10 @@ export function browserRoutes(d: Deps) {
   app.post('/api/browser/sessions/:key/watch', async (req) => {
     const b = browserOf(key(req));
     if (!b) return { view: viewOf(key(req)) };
-    const { w, h, viewer } = B(req);
-    await b.watch(Number(w) || 1280, Number(h) || 800, String(viewer ?? '').slice(0, 20));
+    const { w, h, viewer, target, off } = B(req);
+    if (target !== undefined && (typeof target !== 'string' || !target.length || target.length > 128)) throw new HttpError(400, 'Invalid browser tab');
+    if (off === true) await b.unwatch(String(viewer ?? '').slice(0, 20), target);
+    else await b.watch(Number(w) || 1280, Number(h) || 800, String(viewer ?? '').slice(0, 20), target);
     return { view: b.view() };
   });
   app.post('/api/browser/sessions/:key/takeover', async (req) => {
@@ -119,7 +121,9 @@ export function browserRoutes(d: Deps) {
     const events = B(req).events;
     if (!Array.isArray(events)) throw new HttpError(400, 'events must be a list');
     if (b.driver !== 'user') throw new HttpError(409, 'Take over the browser first');
-    await b.input(events as BrowserInput[]);
+    const target = B(req).target;
+    if (target !== undefined && (typeof target !== 'string' || !target.length || target.length > 128)) throw new HttpError(400, 'Invalid browser tab');
+    await b.input(events as BrowserInput[], target);
     return { ok: true };
   });
 

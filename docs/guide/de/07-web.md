@@ -591,6 +591,8 @@ Es funktioniert auf Seiten von Websites (Fragen auch bei Dateien). Die Zeile der
 
 ### Geteilte Ansicht
 
+Jeder Live-Bereich zeigt das Bild und den Agent-Zeiger seines eigenen Tabs und sendet Eingaben nur dorthin. Wenn du einen Bereich wechselst oder schließt, werden neue Eingaben nicht an einen anderen Tab umgeleitet.
+
 Zwei deiner Tabs können nebeneinander angezeigt werden. Klicke mit der rechten Maustaste auf einen Tab und wähle **In geteilter Ansicht öffnen**: Dein vorderer Tab kommt nach links und der gewählte Tab nach rechts (beim vorderen Tab listet der Eintrag die anderen zur Auswahl auf). Oder ziehe einen Tab aus der Spalte an den linken oder rechten Rand der Seite: Es erscheinen zwei Ablageorte. Jede Seite hat eine Zeile mit dem Symbol und dem Titel ihres Tabs.
 
 - Klicke in eine Seite, um sie zu verwenden: Adressleiste, Suchen, Zoom und die Tasten folgen ihr, und eine dünne farbige Linie verläuft an ihrem oberen Rand.
@@ -2008,6 +2010,8 @@ Die Tauri-Kandidatin liest jetzt den Status von Bedienungshilfen und Bildschirma
 Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste losgelassen wird. Eine andere Sitzung kann die Eingabe erst nach der Bereinigung übernehmen. Schlägt sie fehl, meldet Stop einen Fehler und die nativen Stopptasten bleiben für einen erneuten Versuch aktiv. Die Bereinigung einer älteren Aktion kann die Eingabe einer neueren Sitzung nicht freigeben. Auch das Ende eines Turns, das Entfernen einer Sitzung oder das Abschalten der Computernutzung löst die Bereinigung aus.
 
 ## Einen Agenten fragen
+
+- "Wie kann ich in einem Live-Bereich tippen, ohne einen anderen zu verändern?" (Wenn du die Steuerung hast, sendet jeder Bereich Eingaben nur an seinen eigenen Tab.)
 
 - “Lass Naget Search an erster Stelle und nutze DuckDuckGo nur, wenn Naget Search ausfällt.”
 - „Schalte SearXNG unter https://searx.example.org ein, setze es an die erste Stelle der Suchanbieter und teste es.“

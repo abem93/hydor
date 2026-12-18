@@ -17,7 +17,7 @@ const CHEVRON: Record<Way, string> = { down: 'M3 5 L9 11 L15 5', up: 'M3 11 L9 5
 const SHIFT: Record<Way, [number, number]> = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] };
 const ACCENT = (n: number) => `color-mix(in srgb, var(--accent) ${n}%, transparent)`;
 
-export function AgentPointer({ k, rest, small }: { k: string; rest?: Spot; small?: boolean }) {
+export function AgentPointer({ k, rest, small, tab }: { k: string; rest?: Spot; small?: boolean; tab?: string }) {
   const box0 = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const ptr = useRef<HTMLDivElement>(null);
@@ -139,8 +139,8 @@ export function AgentPointer({ k, rest, small }: { k: string; rest?: Spot; small
         else if (p.act === 'key' && p.keys) setKeys((s) => ({ text: p.keys!, n: (s?.n ?? 0) + 1 }));
         if (p.act === 'type' || p.act === 'select') later(() => setBox((b) => (b === p.box ? null : b)), 1800);
       }, ms + 16);
-    });
-  }, [k]);
+    }, tab);
+  }, [k, tab]);
 
   // A key's name shows a moment, then goes.
   useEffect(() => {

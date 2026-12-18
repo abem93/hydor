@@ -591,6 +591,8 @@ Funciona en páginas de sitios web (Preguntar también en archivos). La fila de 
 
 ### Vista dividida
 
+Cada panel en vivo mantiene la imagen, las entradas y el puntero del agente en su propia pestaña. Cambiar o cerrar un panel no dirige lo que escribas después a otra pestaña.
+
 Dos de tus pestañas se pueden mostrar una al lado de la otra. Haz clic derecho en una pestaña y elige **Abrir en vista dividida**: tu pestaña activa va a la izquierda y la que elegiste a la derecha (en la pestaña activa, el elemento muestra una lista de las demás para elegir). O arrastra una pestaña de la columna hacia el borde izquierdo o derecho de la página: aparecen dos lugares donde soltarla. Cada lado tiene una línea con el icono y el título de su pestaña.
 
 - Haz clic en un lado para usarlo: la barra de direcciones, la búsqueda, el zoom y las teclas lo siguen, y una línea fina de color recorre su parte superior.
@@ -2008,6 +2010,8 @@ La versión candidata de Tauri consulta los permisos de Accesibilidad y Grabaci�
 Stop también espera a que se suelte un botón mantenido entre llamadas a herramientas. Otra sesión no puede controlar la entrada hasta que termine la limpieza. Si falla, Stop informa del fallo y las teclas nativas de parada siguen activas para que puedas reintentarlo. La limpieza de una acción anterior no puede soltar la entrada de una sesión más reciente. Terminar un turno, quitar una sesión o desactivar el uso de la computadora también programa la limpieza.
 
 ## Pregunta a un agente
+
+- "¿Cómo puedo escribir en un panel en vivo sin cambiar otro?" (Cuando tienes el control, cada panel envía las entradas solo a su propia pestaña.)
 
 - “Mantén Naget Search en primer lugar y usa DuckDuckGo solo si falla Naget Search.”
 - “Activa SearXNG en https://searx.example.org, ponlo el primero entre los proveedores de búsqueda y pruébalo.”

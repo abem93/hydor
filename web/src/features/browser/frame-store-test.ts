@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {BrowserFrames} from './frame-store.ts';
+const frames=new BrowserFrames(),active:string[]=[],a:string[]=[],b:string[]=[];
+const stop=frames.on('browser',frame=>active.push(frame.tab));
+frames.on('browser',frame=>a.push(frame.data),'a');frames.on('browser',frame=>b.push(frame.data),'b');
+frames.put('browser',{tab:'a',data:'first',w:800,h:600});
+frames.put('browser',{tab:'b',data:'second',w:400,h:300},true);
+assert.deepEqual(active,['a']);assert.deepEqual(a,['first']);assert.deepEqual(b,['second']);
+assert.equal(frames.get('browser')?.tab,'a');assert.equal(frames.get('browser','b')?.data,'second');
+frames.put('other',{tab:'a',data:'foreign',w:800,h:600});assert.deepEqual(a,['first']);
+frames.retain('browser',['b']);assert.equal(frames.get('browser','a'),undefined);assert.equal(frames.get('browser'),undefined);
+const pointed:string[]=[];frames.onPointer('browser',()=>pointed.push('a'),'a');frames.onPointer('browser',()=>pointed.push('b'),'b');
+frames.point('browser','b',{x:0.5,y:0.5,act:'click'});assert.deepEqual(pointed,['b']);
+stop();frames.clear('browser');assert.equal(frames.get('browser','b'),undefined);
+console.log('PASS browser frame store: selected panes and browser identities stay isolated; legacy thumbnails ignore inactive scoped frames; closed tabs and browsers release pictures.');

@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {BrowserInputQueue} from './input-relay.ts';
+import type {BrowserInput} from '@shared/browser';
+const batches:BrowserInput[][]=[];let release!:()=>void;
+const gate=new Promise<void>(resolve=>{release=resolve;});
+const old=new BrowserInputQueue(async events=>{batches.push(events);await gate;});
+old.push({t:'text',text:'already-sent'});old.push({t:'text',text:'queued-old'});old.close();old.push({t:'text',text:'after-close'});
+const newer:BrowserInput[][]=[];const next=new BrowserInputQueue(async events=>{newer.push(events);});next.push({t:'text',text:'new-pane'});release();await new Promise(r=>setTimeout(r,0));
+assert.deepEqual(batches,[[{t:'text',text:'already-sent'}]]);assert.deepEqual(newer,[[{t:'text',text:'new-pane'}]]);
+old.open();old.push({t:'text',text:'strict-remount'});await new Promise(r=>setTimeout(r,0));assert.equal(batches.length,2,'Reactivating the same pane after effect cleanup works');
+old.close();next.close();
+const merged:BrowserInput[][]=[];let free!:()=>void;const busy=new Promise<void>(resolve=>{free=resolve;});
+const queue=new BrowserInputQueue(async events=>{merged.push(events);if(merged.length===1)await busy;});
+queue.push({t:'text',text:'start'});queue.push({t:'mouse',type:'move',x:0.1,y:0.1});queue.push({t:'mouse',type:'move',x:0.2,y:0.2});queue.push({t:'wheel',x:0.2,y:0.2,dx:1,dy:2});queue.push({t:'wheel',x:0.2,y:0.2,dx:3,dy:4});free();await new Promise(r=>setTimeout(r,0));
+assert.deepEqual(merged[1],[{t:'mouse',type:'move',x:0.2,y:0.2},{t:'wheel',x:0.2,y:0.2,dx:4,dy:6}]);queue.close();
+console.log('PASS input queue: pane disposal drops unsent text, independent panes do not inherit it, effect remount works, and ordered move/wheel coalescing remains intact.');

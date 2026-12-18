@@ -591,6 +591,8 @@ It works on pages of websites (Ask also on files). The address bar's row for the
 
 ### Split view
 
+Each live pane keeps its picture, input and agent pointer with its own tab. Switching or closing a pane does not redirect new typing into another tab.
+
 Two of your tabs can be shown side by side. Right-click a tab and pick **Open in split view**: your tab in front goes to the left and the tab you picked to the right (on the tab in front, the item lists the others to choose from). Or drag a tab from the column to the page's left or right edge: two places to drop it show up. Each side has a line with its tab's icon and title.
 
 - Click into a side to use it: the address bar, find, zoom and the keys follow it, and a thin coloured line runs along its top.
@@ -2009,6 +2011,8 @@ The Tauri candidate now reads macOS Accessibility and Screen Recording permissio
 Stop also waits for a button held between tool calls to be released. Another session cannot take over the input until cleanup finishes. If cleanup fails, Stop reports failure and the native stop keys stay armed so you can retry. Cleanup from an older action cannot release a newer session’s input. Ending a turn, removing a session or disabling computer use also schedules cleanup.
 
 ## Ask an agent
+
+- "How can I type in one live pane without changing another?" (When you have control, each pane sends input only to its own tab.)
 
 - “Keep Naget Search first and use DuckDuckGo only if it fails.”
 - "Turn on SearXNG at https://searx.example.org, put it first among the search providers, and test it."

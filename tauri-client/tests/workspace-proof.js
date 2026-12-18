@@ -170,7 +170,8 @@
       const keyboard=workspace().querySelector('input[aria-label="Type into the page"]');assert(keyboard,'QA browser keyboard relay');keyboard.value='  native-qa';keyboard.dispatchEvent(new Event('input',{bubbles:true}));
       tap(100,120);
       await wait(async()=>(await call('/api/browser/sessions/'+encodeURIComponent(fixture.keys[0]))).view.tabs.some(t=>t.url===fixture.page+'/submitted?value=native-qa'),'QA form submits the typed text through a pointer click');
-      results.browser = { open: true, userControl: true, url: fixture.page + '/submitted?value=native-qa', livePixels:true, keyboardInput:true, pointerClick:true, hiddenFixtureWatch:true };
+      const activeId=state.view.tabs.find(t=>t.active)?.id;assert(activeId&&inputTrace.length&&inputTrace.every(trace=>JSON.parse(trace.body).target===activeId),'Every UI input batch names the pictured logical tab');
+      results.browser = { open: true, userControl: true, url: fixture.page + '/submitted?value=native-qa', livePixels:true, keyboardInput:true, pointerClick:true, scopedInput:true, hiddenFixtureWatch:true };
       next('browser-reload', '/s/' + encodeURIComponent(fixture.keys[0])); return;
     }
     if (stage === 'browser-reload') {

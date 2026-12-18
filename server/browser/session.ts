@@ -28,6 +28,7 @@ import { shownUrl } from './outline.ts';
 import { sleep, Tab, type ElRef, type TabOwner } from './tab.ts';
 import { captureJpeg } from './jpeg.ts';
 import { personalPasswordPreload } from './password-preload.ts';
+import { TabStreams } from './tab-streams.ts';
 
 const DESKTOP = { w: 1280, h: 800 };
 /** Your own browsing's last closed tabs, newest first, to open again (kept while the server runs, across the browser's restarts). */
@@ -738,7 +739,8 @@ export class SessionBrowser implements TabOwner {
   watchUntil = 0;
   /** Where the agent's pointer rests, as fractions of the page (null until it first points). */
   pointer: { x: number; y: number } | null = null;
-  private cast: { w: number; h: number } | null = null;
+  private pointerTab: string | undefined;
+  private streams = new TabStreams(() => this.closed ? [] : this.tabs, () => this.closed ? null : this.active, (frame, scoped) => d().toSubscribers(this.key, { t: 'feature', id: 'browser', key: this.key, data: { type: scoped ? 'tab-frame' : 'frame', ...frame } }));
   /** The agent was turned away while the user drove: it hears when they hand back. */
   turnedAway = false;
   /** A dialog the agent's action opened: it hears how the user answered. */
@@ -842,6 +844,7 @@ export class SessionBrowser implements TabOwner {
     }
     this.tabs = this.tabs.filter((t) => t !== tab);
     this.groups.forget(tab.targetId);
+    void this.streams.refresh().catch(() => {});
     for (const [id, r] of this.refs) if (r.tab === tab) this.refs.delete(id);
     if (this.active === tab) this.setActive(this.tabs[this.tabs.length - 1] ?? null);
     // The last private tab closing ends private browsing: the desktop app forgets the context's cookies, site data and cache.
@@ -865,20 +868,22 @@ export class SessionBrowser implements TabOwner {
   setActive(tab: Tab | null) {
     const was = this.active;
     this.active = tab;
-    if (was && was !== tab && was.casting) void was.stopCast();
-    if (tab && this.cast && Date.now() < this.watchUntil) void this.startCast();
+    if (was && was !== tab) void this.streams.refresh().catch(() => {});
+    if (tab && this.watched) void this.startCast().catch(() => {});
     // A tab you go to that is asleep opens again.
     if (tab?.asleep && !tab.closed) this.wake(tab).catch((e) => console.error(`[browser] waking a tab: ${(e as Error).message}`));
   }
 
   /** Opens a sleeping tab's page again (the same tab, with its history). */
-  wake(t: Tab): Promise<void> {
-    return this.chromium.wakeTab(this, t);
+  async wake(t: Tab): Promise<void> {
+    await this.chromium.wakeTab(this, t);
+    await this.streams.refresh(t);
   }
 
   /** Puts one of your own tabs to sleep (sleep.ts decides which). */
-  sleep(t: Tab, saved?: { entries: { url: string; title: string }[]; index?: number }): Promise<void> {
-    return this.chromium.sleepTab(t, saved);
+  async sleep(t: Tab, saved?: { entries: { url: string; title: string }[]; index?: number }): Promise<void> {
+    await this.chromium.sleepTab(t, saved);
+    await this.streams.refresh();
   }
 
   downloadStarted(name: string) {
@@ -943,7 +948,7 @@ export class SessionBrowser implements TabOwner {
       dialog: this.active?.dialog ?? this.tabs.find((t) => t.dialog)?.dialog ?? undefined,
       viewport: { w: this.active?.viewport.w ?? DESKTOP.w, h: this.active?.viewport.h ?? DESKTOP.h, mobile: this.active?.viewport.mobile || undefined },
       downloads: this.downloads,
-      ...(this.pointer ? { pointer: this.pointer } : {}),
+      ...(this.pointer ? { pointer: this.pointer, pointerTab: this.pointerTab } : {}),
       engine: this.chromium.native ? 'desktop' : 'chrome',
       ...(this.handedFrom ? { handedFrom: this.handedFrom } : {}),
       ...(this.permission ? { permission: this.permission } : {}),
@@ -990,29 +995,14 @@ export class SessionBrowser implements TabOwner {
 
   // ---- the live view ----
 
-  private viewers = new Map<string, { w: number; h: number; until: number }>();
-
-  /** Someone watches: frames flow for a while (each page asks again to keep them coming), as large as the largest view. */
-  async watch(w: number, h: number, viewer = '') {
-    const now = Date.now();
-    this.watchUntil = now + 45_000;
-    this.viewers.set(viewer, { w: Math.max(160, Math.min(1600, Math.round(w))), h: Math.max(100, Math.min(1600, Math.round(h))), until: now + 45_000 });
-    for (const [id, v] of this.viewers) if (v.until < now) this.viewers.delete(id);
-    const vs = [...this.viewers.values()];
-    const size = { w: Math.max(...vs.map((v) => v.w)), h: Math.max(...vs.map((v) => v.h)) };
-    const same = this.cast && this.cast.w === size.w && this.cast.h === size.h;
-    this.cast = size;
-    if (!same || !this.active?.casting) await this.startCast();
-    // A still page sends no new frames: whoever just started watching gets the last one.
-    else if (this.lastFrame && this.lastFrame.tab === this.active?.targetId) d().toSubscribers(this.key, { t: 'feature', id: 'browser', key: this.key, data: { type: 'frame', ...this.lastFrame } });
+  /** Each visible pane leases a stream; omitted target keeps the legacy active-tab behavior. */
+  async watch(w: number, h: number, viewer = '', target?: string) {
+    this.watchUntil = Date.now() + 45_000;
+    await this.streams.watch(w, h, viewer, target);
   }
-  private lastFrame: { tab: string; data: string; w: number; h: number } | null = null;
+  async unwatch(viewer = '', target?: string) { await this.streams.unwatch(viewer, target); }
   private refresh: NodeJS.Timeout | null = null;
-
-  /** Someone watches the live view now (the small picture on the folded panel counts). */
-  get watched(): boolean {
-    return !!this.cast && Date.now() < this.watchUntil;
-  }
+  get watched(): boolean { return this.streams.watched; }
 
   /**
    * The agent's pointer, for the live view: it goes to a place on the page (CSS pixels; a key is pressed where it
@@ -1032,45 +1022,15 @@ export class SessionBrowser implements TabOwner {
     if (p.dir) shown.dir = p.dir;
     if (p.keys) shown.keys = p.keys.slice(0, 60);
     this.pointer = { x, y };
+    this.pointerTab = t.targetId;
     d().toSubscribers(this.key, { t: 'feature', id: 'browser', key: this.key, data: { type: 'pointer', tab: t.targetId, pointer: shown } });
     this.changed();
     if (shown.glide) await sleep(shown.glide);
     return shown;
   }
 
-  /** A full-resolution picture of the page as a frame: after a restart, or once a zoom or scroll settles. */
-  private freshFrame(t: Tab) {
-    if (!this.cast || this.active !== t || t.closed || Date.now() > this.watchUntil) return;
-    const { w, h } = t.viewport;
-    t.screenshot({ quality: 60, width: this.cast.w, height: this.cast.h })
-      .then((data) => {
-        this.lastFrame = { tab: t.targetId, data, w, h };
-        d().toSubscribers(this.key, { t: 'feature', id: 'browser', key: this.key, data: { type: 'frame', ...this.lastFrame } });
-      })
-      .catch(() => {});
-  }
-
-  private async startCast() {
-    const t = this.active;
-    if (!t || !this.cast) return;
-    for (const x of this.tabs) if (x !== t && x.casting) await x.stopCast();
-    const key = this.key;
-    // A still page sends nothing new when the stream starts again: a picture of it, at the new size, comes first.
-    setTimeout(() => this.freshFrame(t), 400);
-    await t
-      .startCast(
-        (f) => {
-          if (Date.now() > this.watchUntil) {
-            void t.stopCast();
-            return;
-          }
-          this.lastFrame = { tab: t.targetId, data: f.data, w: f.w, h: f.h };
-          d().toSubscribers(key, { t: 'feature', id: 'browser', key, data: { type: 'frame', ...this.lastFrame } });
-        },
-        { maxWidth: this.cast.w, maxHeight: this.cast.h },
-      )
-      .catch(() => {});
-  }
+  private freshFrame(t: Tab) { this.streams.fresh(t); }
+  private async startCast() { await this.streams.refresh(this.active ?? undefined); }
 
   /** Preview's page, laid out at the size it shows it (a computer's, a tablet's or a phone's), the user driving. */
   async layOut(fit: { w: number; h: number; mobile: boolean; scale: number }) {
@@ -1081,7 +1041,7 @@ export class SessionBrowser implements TabOwner {
     const v = t.viewport;
     if (v.w !== fit.w || v.h !== fit.h || v.mobile !== fit.mobile || v.scale !== fit.scale) {
       await t.setViewport(fit.w, fit.h, fit.mobile, fit.scale);
-      if (this.cast && Date.now() < this.watchUntil) await this.startCast();
+      if (this.watched) await this.startCast();
     }
     this.changed();
   }
@@ -1096,11 +1056,11 @@ export class SessionBrowser implements TabOwner {
         // The app's window sizes the page.
       } else if (fit && fit.w > 200 && fit.h > 200) await t.setViewport(Math.round(fit.w), Math.round(fit.h), true, Math.min(3, Math.max(1, fit.scale)));
       else if (t.viewport.mobile) await t.setViewport(DESKTOP.w, DESKTOP.h, false, 1);
-      if (this.cast && Date.now() < this.watchUntil) await this.startCast();
+      if (this.watched) await this.startCast();
     } else {
       this.driver = 'agent';
       for (const t of this.tabs) if (t.viewport.mobile) await t.setViewport(DESKTOP.w, DESKTOP.h, false, 1).catch(() => {});
-      if (this.cast && Date.now() < this.watchUntil) await this.startCast();
+      if (this.watched) await this.startCast();
       if (this.turnedAway && !this.asks.some((a) => a.kind !== 'local')) {
         this.turnedAway = false;
         await tellAgent(this.key, `I handed the browser back to you. ${await pageLine(this)}`);
@@ -1109,10 +1069,10 @@ export class SessionBrowser implements TabOwner {
     this.changed();
   }
 
-  async input(events: BrowserInput[]) {
+  async input(events: BrowserInput[], target?: string) {
     if (this.driver !== 'user') throw Object.assign(new Error('Take over the browser first'), { status: 409 });
-    const t = this.active;
-    if (!t) return;
+    const t = target === undefined ? this.active : this.tabs.find(tab => tab.targetId === target && !tab.closed && !tab.asleep);
+    if (!t) { if (target !== undefined) throw new HttpError(404, 'That browser tab is not open'); return; }
     this.lastUse = Date.now();
     // Input is in the page's CSS pixels, across the whole frame: its scrollbars too (measured without them, a click
     // landed up to their width to the left), and a zoomed-out page (a phone layout without a viewport tag) shows more.
@@ -1120,7 +1080,7 @@ export class SessionBrowser implements TabOwner {
     const k = w / Math.max(1, t.viewport.w);
     let typed = false;
     for (const e of events.slice(0, 200)) {
-      if (t.dialog) break;
+      if (t.dialog || this.closed || this.driver !== 'user' || t.closed || t.asleep || !this.tabs.includes(t)) break;
       try {
         if (e.t === 'mouse') {
           const type = e.type === 'down' ? 'mousePressed' : e.type === 'up' ? 'mouseReleased' : 'mouseMoved';
@@ -1138,7 +1098,7 @@ export class SessionBrowser implements TabOwner {
       } catch {}
     }
     // What the user types stays theirs: the field is noted so its value is never shown to the agent.
-    if (typed) void t.markTyped();
+    if (typed) await t.markTyped();
     // Chrome may leave a zoomed or scrolled page's last frame blurry: a sharp one follows once input pauses.
     if (this.refresh) clearTimeout(this.refresh);
     this.refresh = setTimeout(() => this.freshFrame(t), 900);
@@ -1208,6 +1168,8 @@ export class SessionBrowser implements TabOwner {
   async close(why = 'closed') {
     if (this.closed) return;
     this.closed = true;
+    await this.streams.close();
+    if (this.refresh) clearTimeout(this.refresh);
     browsers.delete(this.key);
     if (this.emitTimer) clearTimeout(this.emitTimer);
     for (const t of [...this.tabs]) {

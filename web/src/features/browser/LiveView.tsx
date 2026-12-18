@@ -1,12 +1,13 @@
 // The live view of a browser: its screencast with the agent's pointer over it, and while the user drives
 // (the agent's pointer gone), their mouse, touch, wheel and keys sent to the page. A phone's own keyboard
 // types through a hidden field.
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { BrowserView } from '@shared/browser';
 import { MOD } from '@shared/browser';
 import { cx, Throbber } from '../../components/ui';
+import { post } from '../../lib/api';
 import { AgentPointer } from './AgentPointer';
-import { browserCall, frames, InputRelay, onFrame } from './store';
+import { browserCall, frameFor, InputRelay, onFrame, bpath } from './store';
 
 export interface LiveViewApi {
   /** Opens the phone's keyboard (call it from a tap). */
@@ -23,41 +24,43 @@ export const mods = (e: { altKey: boolean; ctrlKey: boolean; metaKey: boolean; s
 const BASE = '  ';
 
 /** `maxH` caps its height (a CSS length): it keeps the page's shape within it. `plain`: no ring while the user drives (Preview, where they always do). */
-export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; driving: boolean; small?: boolean; plain?: boolean; className?: string; maxH?: string }>(function LiveView({ k, view, driving, small, plain, className, maxH }, ref) {
+export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; driving: boolean; small?: boolean; plain?: boolean; className?: string; maxH?: string; tab?: string }>(function LiveView({ k, view, tab, driving, small, plain, className, maxH }, ref) {
   const box = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
   const kb = useRef<HTMLInputElement>(null);
-  const relay = useRef<InputRelay | null>(null);
-  // Each view on the page asks for its own size (the server sends the largest asked for): with one id
-  // for all, a small thumbnail still on the page under full screen overwrote the big view's size, and
-  // full screen showed thumbnail-sized frames stretched.
-  const viewerId = useRef(Math.random().toString(36).slice(2, 10)).current;
-  const first = frames.get(k);
+  const target = tab ?? view.tabs.find(t => t.active)?.id ?? view.tabs[0]?.id;
+  const send = useMemo(() => new InputRelay(k, target), [k, target]);
+  useEffect(() => { send.open(); return () => send.close(); }, [send]);
+  const identity = JSON.stringify([k, target]);
+  const first = frameFor(k, target);
   const [size, setSize] = useState<{ w: number; h: number }>(() => (first ? { w: first.w, h: first.h } : { w: view.viewport.w, h: view.viewport.h }));
-  const [has, setHas] = useState(!!first);
-  if (!relay.current) relay.current = new InputRelay(k);
+  const [shown, setShown] = useState<string | null>(first ? identity : null);
+  const has = shown === identity;
 
   // Frames go straight to the image; only a change of shape re-renders.
   useEffect(() => {
     const show = (f: { data: string; w: number; h: number }) => {
       if (img.current) img.current.src = `data:image/jpeg;base64,${f.data}`;
-      setHas(true);
+      setShown(identity);
       setSize((s) => (Math.abs(s.w / s.h - f.w / f.h) > 0.01 ? { w: f.w, h: f.h } : s));
     };
-    const f = frames.get(k);
+    const f = frameFor(k, target);
+    setShown(f ? identity : null);
+    if (img.current && !f) img.current.removeAttribute('src');
     if (f) show(f);
-    return onFrame(k, show);
-  }, [k]);
+    return onFrame(k, show, target);
+  }, [k, target, identity]);
 
   // While on screen, ask for frames as large as they show (the server stops when nobody asks).
   useEffect(() => {
     let stop = false;
+    const viewerId = Math.random().toString(36).slice(2, 14);
     const ask = () => {
       if (stop || document.visibilityState !== 'visible' || !box.current) return;
       // Its laid-out size (an opening animation's transform does not count).
       const r = { width: box.current.offsetWidth, height: box.current.offsetHeight };
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      void browserCall(k, '/watch', { w: Math.max(160, r.width * dpr), h: Math.max(100, r.height * dpr), viewer: viewerId });
+      void browserCall(k, '/watch', { w: Math.max(160, r.width * dpr), h: Math.max(100, r.height * dpr), viewer: viewerId, ...(target ? { target } : {}) });
     };
     ask();
     const t = window.setInterval(ask, 20_000);
@@ -75,15 +78,16 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
       window.clearTimeout(rt);
       document.removeEventListener('visibilitychange', vis);
       ro.disconnect();
+      void post(bpath(k, '/watch'), { viewer: viewerId, off: true, ...(target ? { target } : {}) }).catch(() => {});
     };
-  }, [k, small, viewerId]);
+  }, [k, small, target]);
 
   const at = (e: { clientX: number; clientY: number }) => {
     const r = img.current!.getBoundingClientRect();
     return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
   };
-  const send = relay.current;
   const press = (key: string, m = 0) => {
+    if (!driving || !has) return;
     const text = key === 'Enter' ? '\r' : key.length === 1 ? key : undefined;
     send.push({ t: 'key', type: 'down', key, code: key.length === 1 ? '' : key, keyCode: KEYCODES[key] ?? (key.length === 1 ? key.toUpperCase().charCodeAt(0) : 0), text, mods: m });
     send.push({ t: 'key', type: 'up', key, code: key.length === 1 ? '' : key, keyCode: KEYCODES[key] ?? 0, mods: m });
@@ -97,14 +101,14 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
     },
     press: (key) => press(key),
     type: (text) => {
-      if (text) send.push({ t: 'text', text });
+      if (driving && has && text) send.push({ t: 'text', text });
     },
   }));
 
   // The wheel needs a listener that may stop the app's own page from scrolling.
   useEffect(() => {
     const el = img.current;
-    if (!el || !driving) return;
+    if (!el || !driving || !has) return;
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
       const p = at(e);
@@ -113,13 +117,13 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
     };
     el.addEventListener('wheel', wheel, { passive: false });
     return () => el.removeEventListener('wheel', wheel);
-  }, [driving, send]);
+  }, [driving, has, send]);
 
   // A finger: a tap clicks, a drag scrolls the page.
   const touch = useRef<{ id: number; x: number; y: number; px: number; py: number; drag: boolean } | null>(null);
   const lastMove = useRef(0);
   const down = (e: React.PointerEvent) => {
-    if (!driving) return;
+    if (!driving || !has) return;
     e.preventDefault();
     box.current?.focus({ preventScroll: true });
     const p = at(e);
@@ -131,7 +135,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
     send.push({ t: 'mouse', type: 'down', x: p.x, y: p.y, button: (['left', 'middle', 'right'] as const)[e.button] ?? 'left', clicks: Math.max(1, e.detail || 1), mods: mods(e) });
   };
   const move = (e: React.PointerEvent) => {
-    if (!driving) return;
+    if (!driving || !has) return;
     const t = touch.current;
     if (e.pointerType === 'touch' && t && t.id === e.pointerId) {
       const dx = e.clientX - t.x;
@@ -152,7 +156,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
     send.push({ t: 'mouse', type: 'move', x: p.x, y: p.y, button: e.buttons & 1 ? 'left' : undefined, mods: mods(e) });
   };
   const up = (e: React.PointerEvent) => {
-    if (!driving) return;
+    if (!driving || !has) return;
     const t = touch.current;
     if (e.pointerType === 'touch') {
       if (t && t.id === e.pointerId && !t.drag) {
@@ -169,7 +173,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
 
   // A computer's keyboard: keys go to the page as they are (the app's own shortcuts wait).
   const keyDown = (e: React.KeyboardEvent) => {
-    if (!driving || e.target === kb.current) return;
+    if (!driving || !has || e.target === kb.current) return;
     if ((e.metaKey || e.ctrlKey) && (e.key === 'v' || e.key === 'V')) return; // paste comes as text
     e.preventDefault();
     e.stopPropagation();
@@ -178,12 +182,12 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
     send.push({ t: 'key', type: 'down', key: e.key, code: e.code, keyCode: e.keyCode, text, mods: m });
   };
   const keyUp = (e: React.KeyboardEvent) => {
-    if (!driving || e.target === kb.current) return;
+    if (!driving || !has || e.target === kb.current) return;
     e.preventDefault();
     send.push({ t: 'key', type: 'up', key: e.key, code: e.code, keyCode: e.keyCode, mods: mods(e) });
   };
   const paste = (e: React.ClipboardEvent) => {
-    if (!driving) return;
+    if (!driving || !has) return;
     const text = e.clipboardData.getData('text');
     if (text) {
       e.preventDefault();
@@ -195,6 +199,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
   const composing = useRef(false);
   const kbInput = () => {
     const el = kb.current;
+    if (!driving || !has) { if (el) el.value = BASE; return; }
     if (!el || composing.current) return;
     const v = el.value;
     if (v.length < BASE.length) for (let i = v.length; i < BASE.length; i++) press('Backspace');
@@ -231,7 +236,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
         onContextMenu={(e) => driving && e.preventDefault()}
         className={cx('block h-full w-full select-none', driving ? 'cursor-default touch-none' : 'pointer-events-none', !has && 'invisible')}
       />
-      {has && !driving && <AgentPointer k={k} rest={view.pointer} small={small} />}
+      {has && !driving && <AgentPointer key={JSON.stringify([k,target])} k={k} tab={target} rest={view.pointerTab === target || (!view.pointerTab && view.tabs.find(t => t.active)?.id === target) ? view.pointer : undefined} small={small} />}
       {!has && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-[12.5px] text-fg-3">
           <Throbber size={small ? 18 : 30} />

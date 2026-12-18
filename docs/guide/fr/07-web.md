@@ -591,6 +591,8 @@ Cela fonctionne sur les pages de sites web (Demander aussi sur les fichiers). La
 
 ### Vue partagée
 
+Chaque volet en direct conserve l’image, les saisies et le pointeur de l’agent de son propre onglet. Changer de volet ou le fermer ne redirige pas les nouvelles saisies vers un autre onglet.
+
 Deux de vos onglets peuvent s’afficher côte à côte. Faites un clic droit sur un onglet et choisissez **Ouvrir en vue partagée** : votre onglet au premier plan passe à gauche et l’onglet choisi à droite (sur l’onglet au premier plan, l’élément liste les autres parmi lesquels choisir). Ou faites glisser un onglet de la colonne vers le bord gauche ou droit de la page : deux zones de dépôt apparaissent. Chaque côté a une ligne avec l’icône et le titre de son onglet.
 
 - Cliquez dans un côté pour l’utiliser : la barre d’adresse, la recherche, le zoom et les touches le suivent, et un fin trait coloré court le long de son bord supérieur.
@@ -2008,6 +2010,8 @@ La version candidate de Tauri lit les autorisations macOS d’Accessibilité et 
 Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’outils. Une autre session ne peut pas prendre le contrôle de la saisie avant la fin du nettoyage. S’il échoue, Stop signale l’échec et les touches d’arrêt natives restent actives pour vous permettre de réessayer. Le nettoyage d’une ancienne action ne peut pas relâcher les entrées d’une session plus récente. La fin d’un tour, la suppression d’une session ou la désactivation du contrôle de l’ordinateur déclenche aussi le nettoyage.
 
 ## Demander à un agent
+
+- "Comment saisir du texte dans un volet en direct sans modifier un autre volet ?" (Lorsque vous avez le contrôle, chaque volet envoie les saisies uniquement à son propre onglet.)
 
 - “Gardez Naget Search en premier et utilisez DuckDuckGo uniquement si Naget Search échoue.”
 - « Active SearXNG sur https://searx.example.org, place-le en premier parmi les moteurs de recherche, et teste-le. »
