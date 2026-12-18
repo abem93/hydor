@@ -1554,6 +1554,7 @@ Die auf der Seite blockierten Werbungen und Tracker findest du im Schild rechts 
 - **Cookies und Websitedaten**, mit **Löschen**. Es fragt zuerst („Die Cookies und Websitedaten von example.com löschen? Du wirst dort abgemeldet.“).
   - Ein Druck auf **Löschen** entfernt die Cookies und gespeicherten Websitedaten dieser Website, auch ihrer Subdomains (bei `mail.example.com` die von example.com), aus den eigenen Anmeldungen dieses Tabs (die eines privaten Tabs sind seine eigenen) und lädt die Seite neu. Ein Hinweis sagt, was gelöscht wurde.
   - Websites unter einer gemeinsamen Endung bleiben getrennt: Beim Löschen der Daten für `alice.github.io` bleiben die von `bob.github.io` erhalten. Für eine öffentliche Endung selbst, etwa `github.io` oder `co.uk`, ist das Löschen nicht verfügbar.
+  - Im Tauri-Kandidaten nutzt diese Aktion den verwalteten persönlichen Browser. Sie löscht die Cookies der Website einschließlich ihrer Subdomains sowie gespeicherte Daten für den Ursprung dieser Seite und die üblichen HTTP-/HTTPS-Ursprünge des Hosts und der Website; andere gespeicherte Subdomains werden nicht vollständig erfasst. Normales und privates Surfen bleiben getrennt. Eine geänderte Seite oder Agentensteuerung wird abgelehnt. Beim Abbrechen bleiben die Daten erhalten; gespeicherte Passwörter und verbundene Dienste werden nicht gelöscht.
   - Zwischengespeicherte Dateien bleiben: **Browserdaten löschen** in den Einstellungen des Browsers löscht sie, und alles von jeder Website.
 
 ### Downloads

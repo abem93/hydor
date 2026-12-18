@@ -34268,5 +34268,16 @@
 "zotero_sync works in an app’s steps only.":"server/papers/index.ts",
 "Zotero, {0}: {1}":"server/apps/views.ts",
 "Zr":"web/src/components/answer/uis/science-elements.ts",
-"Zubenelgenubi – male, casual":"server/apps/templates-audio.ts"
+"Zubenelgenubi – male, casual":"server/apps/templates-audio.ts",
+"Delete cookies for {0} and its subdomains, plus stored data for this page? You’ll be signed out.":"web/src/features/browser/SiteInfo.tsx",
+"Deleting site data took too long":"server/browser/owned-site-data.ts",
+"Site data deletion is already running":"server/browser/browsing.ts",
+"Site data deletion uses the owned Tauri browser":"server/browser/browsing.ts",
+"The browser cannot safely select a site cookie":"server/browser/owned-site-data.ts",
+"The browser page context is unavailable":"server/browser/owned-site-data.ts",
+"The browser returned an invalid cookie list":"server/browser/owned-site-data.ts",
+"The page changed after confirmation":"server/browser/browsing.ts",
+"The tab changed before deleting site data":"server/browser/owned-site-data.ts",
+"The tab changed while deleting site data":"server/browser/browsing.ts",
+"This page has no site data to delete":"server/browser/owned-site-data.ts"
 }

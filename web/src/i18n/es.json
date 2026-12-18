@@ -34928,5 +34928,16 @@
   "Guardian review": "Revisión de Guardian",
   "Loading scheduled tasks…": "Cargando tareas programadas…",
   "No scheduled tasks": "No hay tareas programadas",
-  "Workspace height": "Altura del espacio de trabajo"
+  "Workspace height": "Altura del espacio de trabajo",
+  "Delete cookies for {0} and its subdomains, plus stored data for this page? You’ll be signed out.": "¿Eliminar las cookies de {0} y sus subdominios, además de los datos guardados de esta página? Se cerrará tu sesión.",
+  "Deleting site data took too long": "Borrar los datos del sitio tardó demasiado",
+  "Site data deletion is already running": "Ya se están borrando los datos del sitio",
+  "Site data deletion uses the owned Tauri browser": "El borrado de datos usa el navegador propio de Tauri",
+  "The browser cannot safely select a site cookie": "El navegador no puede seleccionar una cookie del sitio de forma segura",
+  "The browser page context is unavailable": "El contexto de la página del navegador no está disponible",
+  "The browser returned an invalid cookie list": "El navegador devolvió una lista de cookies no válida",
+  "The page changed after confirmation": "La página cambió después de la confirmación",
+  "The tab changed before deleting site data": "La pestaña cambió antes de borrar los datos del sitio",
+  "The tab changed while deleting site data": "La pestaña cambió mientras se borraban los datos del sitio",
+  "This page has no site data to delete": "Esta página no tiene datos del sitio que borrar"
 }

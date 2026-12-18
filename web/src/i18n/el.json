@@ -36755,5 +36755,16 @@
   "Guardian review": "Έλεγχος Guardian",
   "Loading scheduled tasks…": "Φόρτωση προγραμματισμένων εργασιών…",
   "No scheduled tasks": "Δεν υπάρχουν προγραμματισμένες εργασίες",
-  "Workspace height": "Ύψος χώρου εργασίας"
+  "Workspace height": "Ύψος χώρου εργασίας",
+  "Delete cookies for {0} and its subdomains, plus stored data for this page? You’ll be signed out.": "Να διαγραφούν τα cookies του {0} και των υποτομέων του, καθώς και τα αποθηκευμένα δεδομένα αυτής της σελίδας; Θα αποσυνδεθείτε.",
+  "Deleting site data took too long": "Η διαγραφή δεδομένων ιστοτόπου διήρκεσε πολύ",
+  "Site data deletion is already running": "Η διαγραφή δεδομένων ιστοτόπου βρίσκεται ήδη σε εξέλιξη",
+  "Site data deletion uses the owned Tauri browser": "Η διαγραφή χρησιμοποιεί τον ιδιόκτητο browser του Tauri",
+  "The browser cannot safely select a site cookie": "Ο browser δεν μπορεί να επιλέξει με ασφάλεια ένα cookie του ιστοτόπου",
+  "The browser page context is unavailable": "Το περιβάλλον της σελίδας του browser δεν είναι διαθέσιμο",
+  "The browser returned an invalid cookie list": "Ο browser επέστρεψε μη έγκυρη λίστα cookies",
+  "The page changed after confirmation": "Η σελίδα άλλαξε μετά την επιβεβαίωση",
+  "The tab changed before deleting site data": "Το tab άλλαξε πριν από τη διαγραφή δεδομένων ιστοτόπου",
+  "The tab changed while deleting site data": "Το tab άλλαξε κατά τη διαγραφή δεδομένων ιστοτόπου",
+  "This page has no site data to delete": "Αυτή η σελίδα δεν έχει δεδομένα ιστοτόπου για διαγραφή"
 }

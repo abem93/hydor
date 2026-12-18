@@ -35653,5 +35653,16 @@
   "waiting on {0}{1}": "wartet auf {0}{1}",
   "working with subagents": "arbeitet mit Subagents",
   "writing its reply": "schreibt die Antwort",
-  "Workspace height": "Höhe des Arbeitsbereichs"
+  "Workspace height": "Höhe des Arbeitsbereichs",
+  "Delete cookies for {0} and its subdomains, plus stored data for this page? You’ll be signed out.": "Cookies für {0} und seine Subdomains sowie gespeicherte Daten dieser Seite löschen? Du wirst abgemeldet.",
+  "Deleting site data took too long": "Das Löschen der Websitedaten hat zu lange gedauert",
+  "Site data deletion is already running": "Websitedaten werden bereits gelöscht",
+  "Site data deletion uses the owned Tauri browser": "Websitedaten werden im eigenen Tauri-Browser gelöscht",
+  "The browser cannot safely select a site cookie": "Der Browser kann ein Website-Cookie nicht sicher auswählen",
+  "The browser page context is unavailable": "Der Kontext der Browserseite ist nicht verfügbar",
+  "The browser returned an invalid cookie list": "Der Browser hat eine ungültige Cookie-Liste zurückgegeben",
+  "The page changed after confirmation": "Die Seite hat sich nach der Bestätigung geändert",
+  "The tab changed before deleting site data": "Der Tab hat sich vor dem Löschen der Websitedaten geändert",
+  "The tab changed while deleting site data": "Der Tab hat sich beim Löschen der Websitedaten geändert",
+  "This page has no site data to delete": "Diese Seite hat keine Websitedaten zum Löschen"
 }

@@ -237,12 +237,12 @@ export async function savePageAsPdf(id: string) {
 }
 
 /** Deletes the cookies and site data of a tab's site (you are signed out of it). */
-export async function deleteSiteData(id: string) {
+export async function deleteSiteData(id: string, url: string) {
   try {
-    const r = await desktopBrowser()?.clearSite?.(id);
+    const r = streamedBrowserHere() ? await post<{cleared:boolean;site:string;private?:boolean}>(`/api/browser/browsing/tabs/${enc(id)}/clear-site`, { url }) : await desktopBrowser()?.clearSite?.(id);
     if (!r?.cleared) return;
     // What Hydor keeps about the site's switches goes with its data.
-    void post('/api/browser/browsing/site-memory/forget', { host: r.site }).catch(() => {});
+    if (!('private' in r && r.private)) void post('/api/browser/browsing/site-memory/forget', { host: r.site }).catch(() => {});
     toast(`Deleted the cookies and site data of ${r.site}`, 'ok');
   } catch (e) {
     toastError(e);

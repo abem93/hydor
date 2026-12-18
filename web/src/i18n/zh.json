@@ -36753,5 +36753,16 @@
   "Guardian review": "Guardian 审查",
   "Loading scheduled tasks…": "正在加载计划任务…",
   "No scheduled tasks": "没有计划任务",
-  "Workspace height": "工作区高度"
+  "Workspace height": "工作区高度",
+  "Delete cookies for {0} and its subdomains, plus stored data for this page? You’ll be signed out.": "要删除 {0} 及其子域名的 Cookie，以及此页面的存储数据吗？你将退出登录。",
+  "Deleting site data took too long": "删除网站数据耗时过长",
+  "Site data deletion is already running": "正在删除网站数据",
+  "Site data deletion uses the owned Tauri browser": "删除网站数据使用 Tauri 自有浏览器",
+  "The browser cannot safely select a site cookie": "浏览器无法安全地选择网站 Cookie",
+  "The browser page context is unavailable": "浏览器页面上下文不可用",
+  "The browser returned an invalid cookie list": "浏览器返回了无效的 Cookie 列表",
+  "The page changed after confirmation": "确认后页面已变化",
+  "The tab changed before deleting site data": "删除网站数据之前标签页已变化",
+  "The tab changed while deleting site data": "删除网站数据期间标签页已变化",
+  "This page has no site data to delete": "此页面没有可删除的网站数据"
 }

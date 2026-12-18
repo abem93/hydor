@@ -1555,6 +1555,7 @@ The ads and trackers blocked on the page are in the shield at the right of the a
 - **Cookies and site data**, with **Delete**. It asks first ("Delete the cookies and site data of example.com? You’ll be signed out of it.").
   - Pressing **Delete** removes the cookies and stored site data of that site, its subdomains too (for `mail.example.com`, those of example.com), from this tab's own sign-ins (a private tab's are its own), and loads the page again. A note says what was deleted.
   - Sites hosted under a shared suffix stay separate: deleting data for `alice.github.io` does not include `bob.github.io`. Deletion is unavailable for a public suffix itself, such as `github.io` or `co.uk`.
+  - In the Tauri candidate, this action uses the supervised personal browser. It deletes the site’s cookies, including its subdomains, and stored data for this page’s origin plus the host and site’s standard HTTP/HTTPS origins; it does not enumerate every other stored subdomain. Normal and private browsing stay separate. A changed page or agent control is refused. Cancelling keeps the data; saved passwords and connected services are not deleted.
   - Cached files stay: **Clear browsing data** in the browser's settings clears those, and everything of every site.
 
 ### Downloads

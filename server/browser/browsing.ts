@@ -1477,6 +1477,27 @@ export function browsingRoutes(d: Deps) {
     }finally{exporting=false;}
   });
 
+  let clearingSite=false;
+  app.post('/api/browser/browsing/tabs/:id/clear-site',async(req)=>{
+    requireDesktop();
+    if(process.env.HYDOR_DESKTOP_FLAVOR!=='tauri'||process.env.HYDOR_OWNED_BROWSER!=='streamed'||process.connected!==true)throw new HttpError(409,'Site data deletion uses the owned Tauri browser');
+    const b=browserOf(BROWSING_KEY),t=b?.tabs.find(t=>t.targetId===P(req).id&&!t.closed&&!t.asleep);
+    if(!b||!t)throw new HttpError(404,'The browser tab is not open');
+    const owns=()=>{if(b.closed||browserOf(BROWSING_KEY)!==b||b.profile!==BROWSING_PROFILE||b.chromium.native||b.driver!=='user'||!b.tabs.includes(t)||t.owner!==b)throw new HttpError(409,'Take over your own browser first');};
+    owns();
+    if(typeof B(req).url!=='string'||B(req).url.length>4000||B(req).url!==t.url)throw new HttpError(409,'The page changed after confirmation');
+    if(clearingSite)throw new HttpError(409,'Site data deletion is already running');
+    clearingSite=true;
+    try {
+      const session=t.s,loader=t.loaderId,url=t.url;
+      const result=await t.clearSiteData(owns);
+      owns();
+      if(t.closed||t.asleep||t.navigating||t.s!==session||t.loaderId!==loader||t.url!==url)throw new HttpError(409,'The tab changed while deleting site data');
+      await session.send('Page.reload');
+      return {...result,private:t.incognito};
+    }finally{clearingSite=false;}
+  });
+
   // ---- find in the page of any session's browser ----
 
   app.post('/api/browser/sessions/:key/find', async (req) => {

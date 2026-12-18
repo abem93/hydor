@@ -1554,6 +1554,7 @@ Les publicités et traceurs bloqués sur la page se trouvent dans le bouclier à
 - **Cookies et données de sites**, avec **Supprimer**. Une confirmation est demandée d’abord (« Supprimer les cookies et les données de site de example.com ? Vous en serez déconnecté. »).
   - Appuyer sur **Supprimer** retire les cookies et les données de site stockées de ce site, ainsi que de ses sous-domaines (pour `mail.example.com`, ceux de example.com), des connexions propres à cet onglet (celles d’un onglet privé lui sont propres), et recharge la page. Une note indique ce qui a été supprimé.
   - Les sites hébergés sous un suffixe commun restent séparés : supprimer les données de `alice.github.io` ne touche pas celles de `bob.github.io`. La suppression est indisponible pour un suffixe public lui-même, comme `github.io` ou `co.uk`.
+  - Dans la version candidate Tauri, cette action utilise le navigateur personnel supervisé. Elle supprime les cookies du site, sous-domaines compris, et les données enregistrées pour l’origine de cette page et les origines HTTP/HTTPS standard de l’hôte et du site ; elle ne recense pas tous les autres sous-domaines stockés. La navigation normale et privée reste séparée. Une page modifiée ou contrôlée par un agent est refusée. Annuler conserve les données ; les mots de passe enregistrés et les services connectés ne sont pas supprimés.
   - Les fichiers en cache restent : **Effacer les données de navigation** dans les paramètres du navigateur les efface, ainsi que tout ce qui concerne tous les sites.
 
 ### Téléchargements

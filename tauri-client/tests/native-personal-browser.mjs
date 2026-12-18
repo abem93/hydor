@@ -20,6 +20,22 @@ const generated=crypto.randomBytes(32);fs.writeFileSync(path.join(data,'vault.ke
 const received=[],requests=[];
 const pages=http.createServer((req,res)=>{
  requests.push({method:req.method,path:req.url});
+ const requestUrl=new URL(req.url,'http://fixture');
+ if(requestUrl.pathname==='/site-state'){
+  const value=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('generated_site_http='))?.split('=')[1]||'missing';
+  res.setHeader('content-type','application/json');res.end(JSON.stringify({value:['normal','private','peer'].includes(value)?value:'missing'}));return;
+ }
+ if(requestUrl.pathname==='/site-fixture'){
+  const tag=requestUrl.searchParams.get('tag');assert(['normal','private','peer'].includes(tag));
+  const seed=requestUrl.searchParams.has('seed');
+  res.setHeader('content-type','text/html');if(seed)res.setHeader('set-cookie',`generated_site_http=${tag}; HttpOnly; SameSite=Lax; Path=/`);
+  res.end(`<title>Generated site ${tag}</title><p id="state">Loading generated state</p><script>
+   ${seed?`document.cookie='generated_site_visible=${tag}; SameSite=Lax; Path=/';localStorage.setItem('generated_site','${tag}');`:''}
+   const url=new URL(location.href);url.searchParams.delete('seed');history.replaceState({},'',url);
+   fetch('/site-state').then(r=>r.json()).then(r=>{const cookie=document.cookie.split(';').map(x=>x.trim()).find(x=>x.startsWith('generated_site_visible='))?.split('=')[1]||'missing';document.querySelector('#state').textContent='State '+cookie+' '+(localStorage.getItem('generated_site')||'missing')+' '+r.value;});
+  </script>`);return;
+ }
+
  if(req.method==='POST'){
   let body='';req.on('data',chunk=>{body+=chunk;});req.on('end',()=>{const form=new URLSearchParams(body);received.push({never:form.get('user')==='generated-never-user'&&form.get('pw')==='generated-never-password',manual:form.get('user')==='generated-manual-user'&&form.get('pw')==='generated-manual-password',generated:form.get('user')==='generated-manual-user'&&/^[A-Za-z0-9]{20,24}$/.test(form.get('pw')||'')&&form.get('pw')===form.get('again'),filled:form.get('user')==='generated-personal-user'&&form.get('pw')==='generated-personal-password',cookie:(req.headers.cookie||'').includes('generated_personal=retained')});res.setHeader('content-type','text/html');res.end('<title>Generated submitted</title><h1>Submitted</h1>');});return;
  }
@@ -52,7 +68,7 @@ fs.writeFileSync(script,fs.readFileSync(path.join(root,'tauri-client/tests/perso
 const native=spawn(executable,['--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env:{PATH:process.env.PATH,HOME:home,CUDA_VISIBLE_DEVICES:''},stdio:['ignore',log,log]});
 try{
  const exit=await Promise.race([new Promise(r=>native.once('exit',r)),new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Native personal-browser proof timed out')),120000);timer.unref();})]);
- const result=fs.existsSync(proof)?JSON.parse(fs.readFileSync(proof,'utf8')):null;if(result?.ok!==true)fs.writeFileSync(path.join(scratch,'requests.json'),JSON.stringify(requests));assert.equal(exit,0,JSON.stringify(result));assert.equal(result?.ok,true,JSON.stringify(result));assert.equal(result.cookieExposed,false,'Private sign-in cookie remains HttpOnly');
+ const result=fs.existsSync(proof)?JSON.parse(fs.readFileSync(proof,'utf8')):null;if(result?.ok!==true)fs.writeFileSync(path.join(scratch,'requests.json'),JSON.stringify(requests));assert.equal(exit,0,JSON.stringify(result));assert.equal(result?.ok,true,JSON.stringify(result));assert.equal(result.siteDataIsolation,true);assert.equal(result.cookieExposed,false,'Private sign-in cookie remains HttpOnly');
  const Database=createRequire(path.join(runtime,'server/package.json'))('better-sqlite3');const db=new Database(path.join(data,'hydor.db'),{readonly:true});
  const rows=db.prepare('select id,username,password,note from browser_logins').all();db.close();assert.equal(rows.length,2);assert(rows.some(row=>row.id===result.recordId));
  for(const row of rows)for(const key of ['username','password','note']){if(key==='note'&&row[key]===null)continue;assert.match(row[key],/^v1\.[0-9a-f]{8}\./,'Generated login '+key+' is encrypted');}

@@ -34928,5 +34928,16 @@
   "Guardian review": "Revue Guardian",
   "Loading scheduled tasks…": "Chargement des tâches planifiées…",
   "No scheduled tasks": "Aucune tâche planifiée",
-  "Workspace height": "Hauteur de l’espace de travail"
+  "Workspace height": "Hauteur de l’espace de travail",
+  "Delete cookies for {0} and its subdomains, plus stored data for this page? You’ll be signed out.": "Supprimer les cookies de {0} et de ses sous-domaines, ainsi que les données enregistrées pour cette page ? Vous serez déconnecté.",
+  "Deleting site data took too long": "La suppression des données du site a pris trop de temps",
+  "Site data deletion is already running": "La suppression des données du site est déjà en cours",
+  "Site data deletion uses the owned Tauri browser": "La suppression utilise le navigateur propre à Tauri",
+  "The browser cannot safely select a site cookie": "Le navigateur ne peut pas sélectionner un cookie du site en toute sécurité",
+  "The browser page context is unavailable": "Le contexte de la page du navigateur est indisponible",
+  "The browser returned an invalid cookie list": "Le navigateur a renvoyé une liste de cookies invalide",
+  "The page changed after confirmation": "La page a changé après la confirmation",
+  "The tab changed before deleting site data": "L’onglet a changé avant la suppression des données du site",
+  "The tab changed while deleting site data": "L’onglet a changé pendant la suppression des données du site",
+  "This page has no site data to delete": "Cette page n’a pas de données de site à supprimer"
 }

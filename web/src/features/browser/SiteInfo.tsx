@@ -8,7 +8,7 @@ import { siteOfHost } from '@shared/browser-site';
 import type { TweakInfo } from '@shared/tweaks';
 import { Badge, Button, MenuItem, Popover, Switch, useConfirm } from '../../components/ui';
 import { MoreMenu } from '../settings/kit';
-import { deleteSiteData, desktopBrowser, forgetSitePermission, loadSitePermissions, permissionWords, savePrefs, useSitePermissions, usePrefs } from './browsing';
+import { deleteSiteData, desktopBrowser, forgetSitePermission, loadSitePermissions, permissionWords, savePrefs, streamedBrowserHere, useSitePermissions, usePrefs } from './browsing';
 import { AiSiteRows } from './AiSites';
 import { ReadsSiteRow } from './ReadsSettings';
 import { useFormSite } from './Forms';
@@ -78,10 +78,10 @@ export function SiteInfo({ anchor, open, onClose, tab, compact }: { anchor: RefO
   // You've seen this before: a switch for the site while it is on in Browser settings. Not in a private tab.
   const seen = useSeenSite(open && web && !tab.private ? tab : undefined);
   const deleteData = async () => {
-    const site = siteOfHost(host);
+    const site = siteOfHost(host), address = tab.url;
     if (!site) return;
-    const ok = await confirm({ title: 'Delete cookies and site data', body: `Delete the cookies and site data of ${site}, its subdomains too? You’ll be signed out of it.`, confirm: 'Delete', danger: true });
-    if (ok) await deleteSiteData(tab.id);
+    const ok = await confirm({ title: 'Delete cookies and site data', body: streamedBrowserHere() ? `Delete cookies for ${site} and its subdomains, plus stored data for this page? You’ll be signed out.` : `Delete the cookies and site data of ${site}, its subdomains too? You’ll be signed out of it.`, confirm: 'Delete', danger: true });
+    if (ok) await deleteSiteData(tab.id, address);
   };
   return (
     <Popover anchor={anchor} open={open} onClose={onClose} width={310} title={host}>
@@ -191,7 +191,7 @@ export function SiteInfo({ anchor, open, onClose, tab, compact }: { anchor: RefO
             <Switch on={seen.on} label="Show matches from my things on this site" onChange={seen.set} />
           </div>
         )}
-        {web && !!desktopBrowser()?.clearSite && (
+        {web && (!!desktopBrowser()?.clearSite || streamedBrowserHere()) && (
           <div className="flex items-center gap-2.5 border-t border-line pt-2.5 text-[13px] text-fg-2">
             <Cookie size={15} className="shrink-0 text-fg-3" />
             <span className="min-w-0 flex-1">Cookies and site data</span>

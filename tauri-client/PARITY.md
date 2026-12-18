@@ -503,3 +503,7 @@ The candidate at d1c5aab2 passed exact-source/signature and all572web-asset hash
 If you stop a run while it is still starting, Hydor waits up to five seconds for that attempt’s process identity. A later attempt is left alone. If the identity is still unavailable, it asks you to try stopping again. That timeout restores the Stop control rather than leaving it disabled. Stop escalation and private tmux cleanup are fenced by the start marker as well as the PID, so callbacks from an earlier attempt cannot affect a replacement. Existing runs without the new marker retain their known-PID path.
 
 A plain SSH host still needs Bash. If it has no tmux, Hydor uses setsid when that command is available; otherwise Bash job control and nohup keep the run in its own process group. Hosts without setsid can therefore start, stop and resume these runs too.
+
+## Owned site-data deletion candidate
+
+The Tauri personal-browser site-info action now requires explicit confirmation, fences the confirmed URL and document, and selects cookie enumeration by the actual attached target context. Writes remain page-scoped. Public/private suffix roots and opaque cookie partitions are refused before mutation. Real generated Chromium tests cover HTTP-only cookies, local storage and normal/private/other-host retention. Native packaged UI acceptance is pending for this source change. Other stored subdomain origins are not enumerated; saved passwords and connections are retained.

@@ -1,3 +1,5 @@
+import {HttpError} from '../auth.ts';
+import {clearOwnedSite} from './owned-site-data.ts';
 // One tab of a session's browser: its page target over CDP, what it is loading, its dialogs, and what
 // the agent does in it (one action at a time): read it as an outline, look at it, click, type, scroll.
 import type { BrowserDialog, TabTranslation } from '../../shared/browser.ts';
@@ -781,6 +783,16 @@ export class Tab {
       if(this.closed||this.asleep||this.navigating||this.s!==session||this.loaderId!==loader||this.url!==url||this.owner!==owner)throw new Error('The tab changed during the page export');
     };
     return this.inTurn(()=>capturePageExport(session,kind,this.viewport.scale,guard));
+  }
+
+  /** Serialize deletion with pane operations and refuse any change of authority or document. */
+  clearSiteData(owns:()=>void):Promise<{cleared:true;site:string}> {
+    const session=this.s,loader=this.loaderId,url=this.url,owner=this.owner;
+    const guard=()=>{
+      owns();
+      if(this.closed||this.asleep||this.navigating||this.s!==session||this.loaderId!==loader||this.url!==url||this.owner!==owner)throw new HttpError(409,'The tab changed while deleting site data');
+    };
+    return this.inTurn(()=>clearOwnedSite(session,url,guard));
   }
 
   /** In an isolated world, so the page's own scripts cannot see or change what this does. */

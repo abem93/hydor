@@ -131,7 +131,38 @@
   await wait(async()=>!(await bridge.pending()).length,'signup dismissed without another saved login');
   await manual('Never for this site','generated-never-user','generated-never-password');
   const afterNever=await list();assert(afterNever.never.some(site=>site.host===new URL(fixture.pageOrigin).host)&&afterNever.logins.length===2,'Never records the site without saving another login');
-  const result={uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,pendingNever:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,pageExports:true,splitFocus:true,splitAddress:true,splitFind:true,splitRapidFocus:true,layoutZoom:true,privateZoom:true,zoomMenu:true,zoomKeys:true,zoomDefault:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
+  const siteTabs=[];
+  for(const tag of ['normal','private','peer']){
+   const origin=tag==='peer'?fixture.pageOrigin.replace('127.0.0.1','localhost'):fixture.pageOrigin;
+   await call('/api/browser/browsing/tabs',{url:origin+'/site-fixture?tag='+tag+'&seed=1',private:tag==='private'});
+   const tab=await wait(async()=> (await view()).tabs.find(t=>t.title==='Generated site '+tag),'generated '+tag+' site fixture');siteTabs.push(tab);
+   await wait(async()=> (await call('/api/browser/sessions/browsing/find',{target:tab.id,text:'State '+tag+' '+tag+' '+tag})).count===1,'seeded '+tag+' site state');
+  }
+  const normalSite=siteTabs[0];
+  await call('/api/browser/sessions/browsing/tab',{id:normalSite.id});
+  const wrongClear=await fetch('/api/browser/browsing/tabs/foreign/clear-site',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:normalSite.url})});assert(wrongClear.status===404,'foreign site deletion refused');
+  const staleClear=await fetch('/api/browser/browsing/tabs/'+normalSite.id+'/clear-site',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:normalSite.url+'changed'})});assert(staleClear.status===409,'changed confirmation refused');
+  const openDelete=async()=>{
+   const siteButton=await wait(()=>document.querySelector('button[aria-label="Site information"]'),'real Site information button');siteButton.click();
+   const row=await wait(()=>[...document.querySelectorAll('[role="dialog"] div')].find(el=>el.children.length===3&&el.textContent.includes('Cookies and site data')&&el.querySelector('button')),'real site-data row');
+   const button=row.querySelector('button');assert(!button.disabled,'owned Tauri site deletion enabled');button.click();
+   return wait(()=>[...document.querySelectorAll('[role="dialog"]')].find(el=>el.textContent.includes('Delete cookies and site data')&&el.textContent.includes('You’ll be signed out')),'explicit site deletion confirmation');
+  };
+  let confirmation=await openDelete();[...confirmation.querySelectorAll('button')].find(el=>el.textContent.trim()==='Cancel').click();
+  await wait(async()=> (await call('/api/browser/sessions/browsing/find',{target:normalSite.id,text:'State normal normal normal'})).count===1,'Cancel preserves site data');
+  // The site-info popover remains open after cancelling its confirmation.
+  const existingInfo=[...document.querySelectorAll('[role="dialog"]')].find(el=>el.textContent.includes('Cookies and site data'));
+  if(existingInfo)document.querySelector('button[aria-label="Site information"]').click();
+  confirmation=await openDelete();[...confirmation.querySelectorAll('button')].find(el=>el.textContent.trim()==='Delete').click();
+  await wait(async()=> (await call('/api/browser/sessions/browsing/find',{target:normalSite.id,text:'State missing missing missing'})).count===1,'real UI clears cookie HTTP-only cookie and local storage after reload');
+  for(const [tab,tag] of [[siteTabs[1],'private'],[siteTabs[2],'peer']]){
+   await call('/api/browser/browsing/tabs/'+tab.id+'/reload',{});
+   await wait(async()=> (await call('/api/browser/sessions/browsing/find',{target:tab.id,text:'State '+tag+' '+tag+' '+tag})).count===1,'site deletion preserves '+tag+' context');
+  }
+  for(const tab of siteTabs)await call('/api/browser/browsing/tabs/'+tab.id,undefined,'DELETE');
+  await call('/api/browser/sessions/browsing/tab',{id:alpha.id});
+  assert((await list()).logins.length===2,'site deletion preserves encrypted saved logins');
+  const result={siteDataIsolation:true,siteDataConfirmation:true,siteDataChangedPageDenied:true,uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,pendingNever:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,pageExports:true,splitFocus:true,splitAddress:true,splitFind:true,splitRapidFocus:true,layoutZoom:true,privateZoom:true,zoomMenu:true,zoomKeys:true,zoomDefault:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
   sessionStorage.setItem('personal-proof',JSON.stringify(result));location.reload();
  }catch(error){let browserState,snapshot,fields;try{browserState=await view();const target=browserState.tabs?.[0]?.id;if(target){snapshot=await call('/api/browser/browsing/tabs/'+target+'/snapshot',{});fields=await invoke('tab',{target});}}catch{}window.__hydorScratchProof={done:true,ok:false,error:String(error.message||error),browserState,snapshot,fields,path:location.pathname,body:document.body.innerText.slice(0,700),keychainUsed:false};}
 })();

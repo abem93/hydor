@@ -1554,6 +1554,7 @@ Os anúncios e rastreadores bloqueados na página ficam no escudo, à direita da
 - **Cookies e dados do site**, com **Excluir**. Ele pergunta antes (“Excluir os cookies e os dados do site de example.com? Você sairá dele.”).
   - Pressionar **Excluir** remove os cookies e os dados armazenados desse site, e de seus subdomínios também (para `mail.example.com`, os de example.com), das sessões de login desta aba (as de uma aba privada são só dela), e carrega a página de novo. Um aviso diz o que foi excluído.
   - Os sites hospedados sob um sufixo compartilhado ficam separados: excluir os dados de `alice.github.io` não inclui `bob.github.io`. A exclusão não está disponível para um sufixo público em si, como `github.io` ou `co.uk`.
+  - Na versão candidata do Tauri, esta ação usa o navegador pessoal supervisionado. Ela exclui os cookies do site, incluindo subdomínios, e os dados salvos da origem desta página e das origens HTTP/HTTPS padrão do host e do site; não enumera todos os outros subdomínios com dados salvos. A navegação normal e privada fica separada. Uma página alterada ou controlada por um agente é recusada. Cancelar mantém os dados; senhas salvas e serviços conectados não são excluídos.
   - Os arquivos em cache continuam: **Limpar dados de navegação** nas configurações do navegador os limpa, e tudo de todos os sites.
 
 ### Downloads

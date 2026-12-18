@@ -1554,6 +1554,7 @@ Los anuncios y rastreadores bloqueados en la página están en el escudo a la de
 - **Cookies y datos del sitio**, con **Eliminar**. Primero pregunta (“¿Eliminar las cookies y los datos del sitio de example.com? Se cerrará tu sesión en él.”).
   - Al pulsar **Eliminar** se quitan las cookies y los datos almacenados de ese sitio, también de sus subdominios (para `mail.example.com`, los de example.com), de los inicios de sesión propios de esta pestaña (los de una pestaña privada son suyos), y se vuelve a cargar la página. Una nota dice qué se eliminó.
   - Los sitios alojados bajo un sufijo compartido se mantienen separados: borrar los datos de `alice.github.io` no incluye `bob.github.io`. No se pueden borrar los datos de un sufijo público en sí, como `github.io` o `co.uk`.
+  - En la versión candidata de Tauri, esta acción usa el navegador personal supervisado. Borra las cookies del sitio, incluidos sus subdominios, y los datos guardados del origen de esta página y de los orígenes HTTP/HTTPS estándar del host y del sitio; no enumera todos los demás subdominios con datos guardados. La navegación normal y privada permanece separada. Se rechaza una página que haya cambiado o esté bajo control de un agente. Cancelar conserva los datos; no se borran las contraseñas guardadas ni los servicios conectados.
   - Los archivos en caché se quedan: **Borrar datos de navegación** en la configuración del navegador los borra, junto con todo lo de todos los sitios.
 
 ### Descargas
