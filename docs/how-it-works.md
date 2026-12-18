@@ -383,3 +383,5 @@ The counts are kept in the database, so a restart lifts no pause; `set-password`
 Hydor is an independent project, not affiliated with or endorsed by Anthropic or OpenAI.
 Claude and Claude Code are trademarks of Anthropic; Codex and ChatGPT are trademarks of OpenAI. Using the
 agents through this app is subject to your agreements with those companies.
+
+Tauri’s recovery settings use fixed native commands on the authorized root app view. A bounded supervisor broker forwards only vault operations over private IPC and discards stale-generation replies. Recovery text never returns to the web page: Rust reads or creates the native-selected file and returns only status or its path. Complete recovery keeps every retained key in the protected ring; incomplete input and unavailable protected storage cannot replace it with a partial file. The recovery settings do not enable unfinished password or Personal Browser controls.

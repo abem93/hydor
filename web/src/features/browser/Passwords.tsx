@@ -27,6 +27,7 @@ import {
   loginsFor,
   openWithRecoveryKey,
   passwordsHere,
+  vaultHere,
   pendingShow,
   pickImport,
   removeNever,
@@ -429,7 +430,7 @@ function VaultFooter({ v }: { v: VaultKeyState }) {
         <div className="min-w-0 flex-1">
           {v.mode !== 'locked' && v.mode !== 'opening' && <div>{vaultWords(v)}</div>}
           {v.mode === 'file' && <div>Other programs running as you can read that file.</div>}
-          {v.mode === 'sealed' && v.recovery !== 'current' && passwordsHere() && (
+          {v.mode === 'sealed' && v.recovery !== 'current' && vaultHere() && (
             <button className="mt-1 text-accent hover:underline" onClick={() => void saveRecoveryKey()}>
               Save a recovery key…
             </button>
@@ -458,7 +459,7 @@ function VaultLockedBox({ v }: { v: VaultKeyState }) {
   );
 }
 function VaultLockedActions({ confirm }: { confirm: ReturnType<typeof useConfirm>[0] }) {
-  const here = passwordsHere();
+  const here = vaultHere();
   const startOver = async () => {
     const ok = await confirm({
       title: 'Start with a new key?',
@@ -554,7 +555,7 @@ export function RecoveryBar({ v }: { v: VaultKeyState }) {
 }
 
 /** Whether the recovery-key offer wants the bar. */
-export const offersRecovery = (v: VaultKeyState | null) => !!v && passwordsHere() && v.mode === 'sealed' && v.recovery !== 'current' && !v.offerDismissed;
+export const offersRecovery = (v: VaultKeyState | null) => !!v && vaultHere() && v.mode === 'sealed' && v.recovery !== 'current' && !v.offerDismissed;
 
 // ---- the key chip -------------------------------------------------------------------------------------------------------
 
@@ -616,7 +617,7 @@ function passkeyWords(p: { platformAuth: string } | null): string {
   return 'Security keys work. Passkeys kept on your phone or in another app are not reachable here.';
 }
 
-export function PasswordsSettings() {
+export function PasswordsSettings({ vaultOnly = false }: { vaultOnly?: boolean } = {}) {
   const prefs = usePrefs((s) => s.prefs);
   const v = usePasswords((s) => s.vault);
   const passkeys = usePasswords((s) => s.passkeys);
@@ -646,11 +647,13 @@ export function PasswordsSettings() {
     setBusy(false);
   };
   return (
-    <Group title="Passwords" hint="Saved sign-ins for your own browsing, kept in the vault">
-      <Row icon={<KeyRound size={16} />} label="Passwords" hint="Search, show, copy, edit, import and check them for breaches" onClick={() => go('/browser?panel=passwords')} />
-      <Row icon={<Save size={16} />} label="Offer to save passwords" hint="A bar above the page asks once you sign in on a site" control={<Switch on={prefs?.passwordsSave ?? true} disabled={!prefs} label="Offer to save passwords" onChange={(on) => void savePrefs({ passwordsSave: on })} />} />
-      <Row icon={<Sparkles size={16} />} label="Offer a strong password" hint="On a sign-up form, the Passwords chip in the address bar suggests one" control={<Switch on={prefs?.passwordsSuggest ?? true} disabled={!prefs} label="Offer a strong password" onChange={(on) => void savePrefs({ passwordsSuggest: on })} />} />
-      <Row icon={<Fingerprint size={16} />} label="Passkeys" hint={passkeyWords(passkeys)} />
+    <Group title={vaultOnly ? "Recovery key" : "Passwords"} hint={vaultOnly ? "Keep the vault’s key in the system’s key store" : "Saved sign-ins for your own browsing, kept in the vault"}>
+      {!vaultOnly && <>
+        <Row icon={<KeyRound size={16} />} label="Passwords" hint="Search, show, copy, edit, import and check them for breaches" onClick={() => go('/browser?panel=passwords')} />
+        <Row icon={<Save size={16} />} label="Offer to save passwords" hint="A bar above the page asks once you sign in on a site" control={<Switch on={prefs?.passwordsSave ?? true} disabled={!prefs} label="Offer to save passwords" onChange={(on) => void savePrefs({ passwordsSave: on })} />} />
+        <Row icon={<Sparkles size={16} />} label="Offer a strong password" hint="On a sign-up form, the Passwords chip in the address bar suggests one" control={<Switch on={prefs?.passwordsSuggest ?? true} disabled={!prefs} label="Offer a strong password" onChange={(on) => void savePrefs({ passwordsSuggest: on })} />} />
+        <Row icon={<Fingerprint size={16} />} label="Passkeys" hint={passkeyWords(passkeys)} />
+      </>}
       <Row
         icon={<Lock size={16} />}
         label="Keep the vault’s key in the system’s key store"

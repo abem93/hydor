@@ -376,6 +376,10 @@ Fermer la fenêtre Tauri laisse le backend fonctionner. L’hôte protégé sans
 
 Les nouveaux fichiers de récupération contiennent la clé actuelle en premier, puis toutes les anciennes clés conservées. Pour passer à Tauri, choisissez le fichier complet dans **Vault → Import recovery key for Tauri…**. L’importation vérifie chaque clé avec le coffre d’origine et laisse son fichier scellé intact. Un ancien fichier contenant seulement la clé actuelle est refusé si des anciennes clés sont nécessaires. Enregistrez vous-même un nouveau fichier complet depuis l’app d’origine une fois son backend mis à jour ; ne partagez jamais le fichier ni son contenu avec un agent. Cela n’autorise pas le transfert pendant des revues en cours.
 
+Dans la préversion Tauri, **Paramètres → Navigateur → Clé de récupération** propose le choix du stockage de la clé du coffre et les commandes de récupération, même si la page du navigateur personnel n’est pas encore disponible. **Enregistrer…** et **Utiliser une clé de récupération…** ouvrent des boîtes de dialogue natives : ces opérations transmettent le contenu par un canal natif privé, jamais par l’interface web ni par HTTP. Choisissez un nouveau nom de fichier ; un fichier de récupération existant n’est jamais remplacé. Modifier le stockage ou créer une nouvelle clé demande aussi une confirmation native. La récupération d’un coffre verrouillé conserve toutes les anciennes clés retenues ; un fichier incomplet est refusé avant toute modification. Ces commandes n’autorisent pas le transfert de l’installation en cours d’utilisation.
+
+![Récupération dans Tauri](images/connections-tauri-vault.webp)
+
 Tout ce que contient le coffre (clés, connexions des comptes connectés, mots de passe enregistrés, signatures) est chiffré avec la clé du coffre. Dans l’app de bureau, cette clé est conservée dans le magasin de clés du système : le Trousseau de macOS, la protection propre à Windows pour votre compte, ou un trousseau GNOME ou KDE sous Linux.
 
 L’app la transmet à son serveur sur cet ordinateur par un canal privé, jamais dans un fichier : une copie du dossier de données (une sauvegarde, un disque volé) n’ouvre donc rien sans votre compte sur cet ordinateur.
@@ -619,3 +623,4 @@ Les agents peuvent faire tout cela pour vous, avec votre accord sur une carte. I
 - "Aidez-moi à terminer la connexion d’un compte dans Tauri ; j’autoriserai l’accès dans mon navigateur."
 
 - "Le backend peut-il garder mes comptes connectés déverrouillés sans fenêtre Tauri ?" (vérifiez l’auxiliaire natif et la préparation de toutes les clés ; ne lisez ni n’exportez jamais les clés de récupération)
+- « Où sont les commandes de récupération de Tauri ? Expliquez les étapes que je dois effectuer moi-même, sans lire ni exporter ma clé de récupération. »

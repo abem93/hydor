@@ -37,7 +37,7 @@ pub fn capability(origin: &str) -> String {
     serde_json::json!({
         "identifier":"owned-desktop-files", "local":false, "webviews":["hydor"],
         "platforms":["macOS"], "remote":{"urls":page_paths().iter().map(|p|format!("{origin}{p}")).collect::<Vec<_>>()},
-        "permissions":["allow-choose-folder","allow-reveal-file","allow-refresh-sign-in","allow-open-external","allow-stop-computer"]
+        "permissions":["allow-choose-folder","allow-reveal-file","allow-refresh-sign-in","allow-open-external","allow-stop-computer","allow-vault-action"]
     }).to_string()
 }
 
@@ -88,6 +88,12 @@ pub fn owned_destination(window: &WebviewWindow, target: &tauri::Url) -> bool {
 }
 
 /// Route authorization is shared; each command group keeps an explicit capability list.
+pub fn owned_fixture(window:&WebviewWindow)->Result<(bool,Option<PathBuf>),String>{
+    let state=window.app_handle().try_state::<DesktopBridge>().ok_or("Native actions are unavailable")?;
+    state.authorize(window)?;
+    Ok((state.fixture,state.fixture_folder.clone()))
+}
+
 pub fn owned_window(window:&WebviewWindow)->bool{
     window.app_handle().try_state::<DesktopBridge>().is_some_and(|state|state.serving.load(Ordering::Acquire)&&window.label()=="hydor"&&window.url().is_ok_and(|url|url.origin().ascii_serialization()==state.origin&&url.username().is_empty()&&url.password().is_none()))
 }

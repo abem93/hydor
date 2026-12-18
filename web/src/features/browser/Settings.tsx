@@ -14,6 +14,7 @@ import { EmptyRow, Group, MoreMenu, Notice, Row, SectionActions, Stack } from '.
 import { LiveView, type LiveViewApi } from './LiveView';
 import { ownBrowserHere } from './browsing';
 import { PasswordsSettings } from './Passwords';
+import { vaultHere } from './passwordsState';
 import { makeDefaultBrowser, useDefaultBrowserState } from './defaultBrowser';
 import { browserCall, listenBrowser, loadBrowser, useBrowser } from './store';
 
@@ -200,7 +201,7 @@ export function BrowserSettingsBody() {
           <Row icon={<SlidersHorizontal size={16} />} label="Browser settings" hint="Home page, search engine, translation, dark pages, ad blocker, AI sites, history and clearing what it kept" onClick={() => go('/browser?panel=settings')} />
         </Group>
       )}
-      {ownBrowserHere() && <PasswordsSettings />}
+      {ownBrowserHere() ? <PasswordsSettings /> : vaultHere() ? <PasswordsSettings vaultOnly /> : null}
 
       <Profiles st={st} onChange={setSt} onLogin={setLogin} confirm={confirm} />
       {confirmNode}

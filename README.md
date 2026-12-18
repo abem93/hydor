@@ -531,3 +531,5 @@ Per-session QA panes have independent remembered width and compact-window height
 Web-app code downloads preserve literal filenames on macOS and Linux. Linking flows checks the actual folder locations before moving them, including path aliases.
 
 Video exports preserve the chosen frame rate through sequences of cuts and transitions, including later transitions after earlier joins.
+
+The Tauri preview now has native vault storage and recovery-file controls in **Settings → Browser → Recovery key**. Recovery text stays out of the web UI and HTTP, existing files are never overwritten, and recovery preserves retained keys. Generated-data checks pass; real Keychain, native dialog and live handoff acceptance remain required.

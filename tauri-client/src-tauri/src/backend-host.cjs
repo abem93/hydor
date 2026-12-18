@@ -142,6 +142,11 @@ const notices=c.nativeDesktop===true&&c.headless!==true ? require(path.join(c.se
   open:at=>process.stdout.write(JSON.stringify({type:'notification-open',generation,path:at})+'\n'),
   showApp:()=>process.stdout.write(JSON.stringify({type:'notification-open',generation,path:null})+'\n'),
 }) : null;
+const vaultUi=c.nativeDesktop===true&&c.headless!==true ? require(path.join(c.serverRoot,'desktop/tauri-vault-ui.cjs')).createVaultRequests({
+  current:()=>({generation,available:available&&!stopping,child}),
+  send:(proc,message,callback)=>proc.send(message,callback),
+  reply:message=>process.stdout.write(JSON.stringify(message)+'\n'),
+}) : null;
 let noticesRestored=false;
 
 function answerComputer(id,ok) {
@@ -182,6 +187,7 @@ function forgetPermissionRequests(){for(const pending of permissionRequests.valu
 function stopReply(id,ok,stopped=0) { process.stdout.write(JSON.stringify({type:'computer-stop-reply',id,ok,stopped})+'\n'); }
 function forgetStops() { for(const [id,pending] of computerStops){clearTimeout(pending.timer);stopReply(id,false);}computerStops.clear(); }
 function finish() {
+  vaultUi?.reset();
   notices?.close();
   clearTimeout(timer); clearTimeout(retry); clearTimeout(startupRetry);
   if(locked&&scratch)spawnSync(path.resolve(path.dirname(process.execPath),'../../bin/tmux'),['-S',path.join(c.dataDir,'tmux.sock'),'kill-server'],{stdio:'ignore',timeout:5000});
@@ -189,7 +195,7 @@ function finish() {
   process.exit(exitCode);
 }
 function stop(code=0) {
-  if(stopping)return; stopping=true;exitCode=code;clearTimeout(timer);clearTimeout(retry);clearTimeout(startupRetry);
+  if(stopping)return; stopping=true;vaultUi?.reset();exitCode=code;clearTimeout(timer);clearTimeout(retry);clearTimeout(startupRetry);
   if(!child || child.exitCode !== null || child.signalCode !== null)return finish();
   child.kill('SIGTERM'); const kill=setTimeout(()=>child?.kill('SIGKILL'),15000);kill.unref();
 }
@@ -198,6 +204,7 @@ readline.createInterface({input:process.stdin}).on('line',line=>{
   try {
     const message=JSON.parse(line);
     if(message.type==='shutdown')return stop();
+    if(message.type==='vault-client-request'){vaultUi?.request(message);return;}
     if(message.type==='notification-reply'||message.type==='notification-event'){notices?.receive(message);return;}
     if(message.type==='notification-in-view'&&message.generation===generation){notices?.inView();return;}
     if(message.type==='notification-client-request'&&notices&&available&&message.generation===generation&&typeof message.id==='string'&&/^[0-9a-f-]{36}$/.test(message.id)&&['state','test','quick-failed','quick-shortcut'].includes(message.op)){
@@ -257,6 +264,7 @@ function launch() {
   timer = setTimeout(()=>stop(1),30000);
   proc.on('error',()=>stop(1));
   proc.on('exit',()=>{
+    vaultUi?.reset();
     available=false;signingIn=false;forgetStops();forgetComputerRequests();forgetPermissionRequests();
     process.stdout.write(JSON.stringify({type:'backend-stopped',generation})+'\n');
     clearTimeout(timer);
@@ -270,6 +278,7 @@ function launch() {
   proc.on('message',async m=>{
     if(stopping || child!==proc)return;
     try {
+      if(vaultUi?.answer(proc,m))return;
       if(m.type==='notice'&&notices){void notices.notify(m).catch(()=>{});return;}
       if(m.type==='awake'&&!scratch) { process.stdout.write(JSON.stringify({type:'awake',on:m.on===true,pid:proc.pid})+'\n');return; }
       if(m.type==='ask'&&c.nativeVault===true&&['vault-store','vault-seal','vault-unseal'].includes(m.what)) { process.stdout.write(JSON.stringify({...m,type:'vault-request'})+'\n');return; }

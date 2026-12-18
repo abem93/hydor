@@ -57,6 +57,7 @@ fn main() {
             "choose_folder",
             "reveal_file",
             "refresh_sign_in",
+            "vault_action",
             "open_external",
             "stop_computer",
             "listen_notices",

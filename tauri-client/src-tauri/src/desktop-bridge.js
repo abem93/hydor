@@ -14,6 +14,13 @@
   };
   window.addEventListener('__hydorNativeNotice', event => receive(event.detail));
   Object.defineProperty(window, 'hydorDesktop', { value: Object.freeze({
+    vault: Object.freeze({
+      state: () => invoke('vault_action', {op:'state',on:null}),
+      setSwitch: on => typeof on === 'boolean' ? invoke('vault_action', {op:'switch',on}) : Promise.reject(new Error('A vault switch value must be boolean')),
+      newKey: () => invoke('vault_action', {op:'new',on:null}),
+      saveRecoveryKey: () => invoke('vault_action', {op:'save',on:null}),
+      useRecoveryKey: (...args) => args.length ? Promise.reject(new Error('Choose a recovery file in the native dialog')) : invoke('vault_action', {op:'recover',on:null}),
+    }),
     quick: Object.freeze({state:()=>invoke("quick_settings",{op:"state",value:null}),set:value=>invoke("quick_settings",{op:"set",value:String(value||"")}),open:()=>invoke("quick_settings",{op:"open",value:null})}),
     onNotices: (show, open) => {
       if (typeof show !== 'function' || typeof open !== 'function') return;

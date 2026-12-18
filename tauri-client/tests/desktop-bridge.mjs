@@ -29,3 +29,11 @@ await assert.rejects(own.window.hydorDesktop.stopComputer(),/another machine/);
 await assert.rejects(own.window.hydorDesktop.notices(),/another machine/);await assert.rejects(own.window.hydorDesktop.testNotice('Generated','Body'),/another machine/);await assert.rejects(own.window.hydorDesktop.noticeSettings(),/another machine/);
 assert.equal(own.calls.length,8,'SPA navigation cannot keep using a formerly allowed native bridge');
 console.log('PASS native bridge script: compatible picker/reveal/sign-in/external dispatch, no credentials, foreign/frame/shared/API contexts denied.');
+
+const vault=context('http://127.0.0.1:41415/settings?s=browser');
+assert(Object.isFrozen(vault.window.hydorDesktop.vault));
+await vault.window.hydorDesktop.vault.state();await vault.window.hydorDesktop.vault.setSwitch(false);await vault.window.hydorDesktop.vault.newKey();await vault.window.hydorDesktop.vault.saveRecoveryKey();await vault.window.hydorDesktop.vault.useRecoveryKey();
+assert.deepEqual(vault.calls.map(x=>[x.name,x.args.op,x.args.on]),[['vault_action','state',null],['vault_action','switch',false],['vault_action','new',null],['vault_action','save',null],['vault_action','recover',null]]);
+await assert.rejects(vault.window.hydorDesktop.vault.useRecoveryKey('generated text'),/native dialog/);await assert.rejects(vault.window.hydorDesktop.vault.setSwitch('false'),/boolean/);assert.equal(vault.calls.length,5);
+vault.c.location=new URL('http://127.0.0.1:41415/m/other/settings');await assert.rejects(vault.window.hydorDesktop.vault.state(),/another machine/);assert.equal(vault.calls.length,5);
+console.log('PASS vault bridge: fixed-purpose native commands, no recovery text argument, boolean switch and navigation reauthorization.');

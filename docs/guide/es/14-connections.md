@@ -376,6 +376,10 @@ Al cerrar la ventana de Tauri, el backend sigue funcionando. El host protegido s
 
 Los nuevos archivos de recuperación incluyen primero la clave actual y después todas las claves antiguas conservadas. Para el cambio a Tauri, elige el archivo completo en **Vault → Import recovery key for Tauri…**. La importación comprueba cada clave con la bóveda original y deja su archivo sellado intacto. Un archivo anterior con solo la clave actual se rechaza si hacen falta claves antiguas. Guarda tú mismo un archivo completo nuevo desde la app original cuando ejecute el backend actualizado; nunca compartas el archivo ni su contenido con un agente. Esto no autoriza el cambio mientras haya revisiones en curso.
 
+En la versión preliminar de Tauri, **Configuración → Navegador → Clave de recuperación** incluye el interruptor de almacenamiento de la clave de la bóveda y los controles de recuperación, aunque la página del navegador personal todavía no esté disponible. **Guardar…** y **Usar una clave de recuperación…** abren diálogos nativos: en estas operaciones, el contenido pasa por un canal nativo privado, nunca por la interfaz web ni por HTTP. Debes elegir un nombre nuevo; nunca se reemplaza un archivo de recuperación existente. Cambiar el almacenamiento o crear una clave nueva también requiere confirmación en un diálogo nativo. La recuperación de una bóveda bloqueada conserva todas las claves retenidas; un archivo incompleto se rechaza antes de cambiar nada. Estos controles no autorizan el traspaso de la instalación en uso.
+
+![Recuperación en Tauri](images/connections-tauri-vault.webp)
+
 Todo lo que hay en la bóveda (claves, inicios de sesión de las cuentas conectadas, contraseñas guardadas, firmas) se cifra con la clave de la bóveda. En la app de escritorio, esa clave se guarda en el almacén de claves del sistema: el Llavero de macOS, la protección propia de Windows para tu cuenta, o un llavero de GNOME o KDE en Linux.
 
 La app se la entrega a su servidor en esta computadora por un canal privado, nunca en un archivo, así que una copia de la carpeta de datos (una copia de seguridad, un disco robado) no abre nada sin tu cuenta en esta computadora.
@@ -619,3 +623,4 @@ Los agentes pueden hacer esto por ti, con tu visto bueno en una tarjeta. Nunca e
 - "Ayúdame a terminar el inicio de sesión de una conexión en Tauri; yo permitiré el acceso en mi navegador."
 
 - "¿Puede el backend mantener mis cuentas conectadas desbloqueadas sin una ventana de Tauri?" (comprueba el ayudante nativo y la preparación de todas las claves; nunca leas ni exportes claves de recuperación)
+- “¿Dónde están los controles de recuperación de Tauri? Explícame los pasos que debo hacer yo, sin leer ni exportar mi clave de recuperación.”

@@ -376,6 +376,10 @@ Closing the Tauri window keeps its backend running. The separate protected, wind
 
 New recovery files keep the current key first and include all retained older keys. For the Tauri handoff, choose the complete file in **Vault → Import recovery key for Tauri…**. Import checks every key against the original vault and leaves the original seal unchanged. A previously saved file containing only the current key is refused when older keys are required. Save a fresh complete file yourself from the original app after its updated backend is running; never share the file or its contents with an agent. This does not authorize a handoff while reviews are running.
 
+In the Tauri preview, **Settings → Browser → Recovery key** includes the vault key’s storage switch and recovery controls even while the personal Browser page is unavailable. **Save…** and **Use a recovery key…** use native file dialogs: recovery text travels through private native IPC, never through these controls’ web UI or HTTP. Saving requires a new filename and never replaces an existing recovery file. Changing key storage or starting with a new key also needs confirmation in a native dialog. Recovering a locked vault preserves every retained key; an incomplete file is refused before anything changes. These controls do not authorize a live handoff.
+
+![Tauri recovery settings](images/connections-tauri-vault.webp)
+
 Everything in the vault (keys, connected accounts' sign-ins, saved passwords, signatures) is encrypted with the vault's key. In the desktop app, that key is kept in the system's key store: the macOS Keychain, Windows' own protection for your account, or a GNOME or KDE keyring on Linux.
 
 The app hands it to its server on this computer over a private channel, never in a file, so a copy of the data folder (a backup, a stolen disk) opens nothing without your account on this computer.
@@ -619,3 +623,4 @@ Agents can do these for you, with your OK on a card. They never type a key's val
 - "Help me finish a connection sign-in in Tauri; I will approve access in my browser."
 
 - "Can the backend keep my connected accounts unlocked without a Tauri window?" (check the native helper and complete key preparation; never read or export recovery keys)
+- "Where are Tauri’s recovery controls? Explain the steps I take myself, without reading or exporting my recovery key."

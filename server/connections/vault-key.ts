@@ -391,17 +391,35 @@ export function parseRecovery(text: string): Buffer {
   return key;
 }
 
+/** Every key in a complete recovery file; malformed or duplicate entries never replace a vault. */
+function parseRecoveryKeys(text: string): Buffer[] {
+  const tokens = String(text ?? '').split(/\s+/).filter((token) => token.startsWith('hydor-vault-1-'));
+  if (!tokens.length) return [parseRecovery(text)];
+  if (tokens.length > 32) throw new HttpError(400, 'That recovery file contains too many keys');
+  const keys: Buffer[] = [];
+  for (const token of tokens) {
+    const key = parseRecovery(token);
+    if (!/^hydor-vault-1-[0-9a-f]{8}-[A-Za-z0-9_-]{43}$/.test(token)) throw new HttpError(400, 'That recovery key is damaged: check that it was copied whole');
+    if (keys.some((before) => keyId(before) === keyId(key))) throw new HttpError(400, 'That recovery file repeats a key');
+    keys.push(key);
+  }
+  return keys;
+}
+
 const stamp = (d = new Date()) => d.toISOString().replace(/[-:]/g, '').replace(/\..*$/, '').replace('T', '-');
 
-/** Puts this key in place of a sealed file the store no longer opens: sealed again where it can be, else in vault.key. The old file is moved aside. */
-async function putKey(key: Buffer, why: 'recovered' | 'lost') {
+/** Restores the full protected ring; a single-key file remains supported. The old seal is kept aside. */
+async function putKeys(keys: Buffer[], why: 'recovered' | 'lost') {
+  const protectedStore = !!sealer && !!info?.real && kvGet(theDb!, SWITCH) !== 'off';
+  if (keys.length > 1 && !protectedStore) throw new HttpError(409, 'Restoring retained vault keys needs the desktop app’s protected key store; nothing was changed');
+  const key = keys[0];
   const old = sealedFile();
   const aside = `${old}.${why}-${stamp()}`;
   if (fs.existsSync(old)) fs.renameSync(old, aside);
   try {
-    if (sealer && info?.real && kvGet(theDb!, SWITCH) !== 'off') {
-      await writeSealed([key], info.store);
-      useRing([key]);
+    if (protectedStore) {
+      await writeSealed(keys, info!.store);
+      useRing(keys);
     } else {
       if (fs.existsSync(keyFile()) && !fs.readFileSync(keyFile()).equals(key)) throw new HttpError(409, 'There is another key file already (vault.key): move it out of the data folder first');
       writeAtomic(keyFile(), key);
@@ -415,13 +433,18 @@ async function putKey(key: Buffer, why: 'recovered' | 'lost') {
   failed = undefined;
 }
 
-/** Opens the vault with a recovery key (only one this vault's values were sealed with). */
+/** Opens the vault with the complete matching recovery ring, preserving every retained key. */
 export async function useRecoveryKey(text: string): Promise<VaultKeyState> {
-  const key = parseRecovery(text);
-  const id = keyId(key);
-  if (!readSealed()?.ids.includes(id) && !(theDb && keyInUse(theDb, id))) throw new HttpError(400, 'That recovery key is not this vault’s: nothing here was sealed with it');
-  if (!vaultLock() && currentKeys().some((k) => k.equals(key))) return vaultKeyState();
-  await putKey(key, 'recovered');
+  let keys = parseRecoveryKeys(text);
+  const required = readSealed()?.ids;
+  if (keys.some((key) => required ? !required.includes(keyId(key)) : !(theDb && keyInUse(theDb, keyId(key))))) throw new HttpError(400, 'That recovery key is not this vault’s: nothing here was sealed with it');
+  if (required) {
+    if (required[0] !== keyId(keys[0])) throw new HttpError(400, 'Use a complete recovery file with the current key first');
+    if (required.some((id) => !keys.some((key) => keyId(key) === id))) throw new HttpError(400, 'Use a complete recovery file with every retained vault key; nothing was changed');
+    keys = required.map((id) => keys.find((key) => keyId(key) === id)!);
+  }
+  if (!vaultLock() && keys.every((key) => currentKeys().some((current) => current.equals(key)))) return vaultKeyState();
+  await putKeys(keys, 'recovered');
   return vaultKeyState();
 }
 
@@ -429,7 +452,7 @@ export async function useRecoveryKey(text: string): Promise<VaultKeyState> {
 export async function newVaultKey(): Promise<VaultKeyState> {
   const l = vaultLock();
   if (!l || l.cause === 'opening') throw new HttpError(409, 'The vault is not locked: it keeps its key');
-  await putKey(crypto.randomBytes(32), 'lost');
+  await putKeys([crypto.randomBytes(32)], 'lost');
   return vaultKeyState();
 }
 

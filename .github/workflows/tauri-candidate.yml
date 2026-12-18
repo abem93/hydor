@@ -39,7 +39,7 @@ jobs:
           npm ci --no-audit --no-fund
           node tauri-client/scripts/verify-fork-policy.mjs
           npm run typecheck
-          npm run check -- server/tauri-environment-test.ts server/desktop-requests-test.ts server/connections/vault-key-test.ts server/tauri-build-test.ts server/upstream-assessment-test.ts server/fork-release-policy-test.ts server/tauri-updates-test.ts server/browser/owned-engine-test.ts server/browser/owned-session-test.ts server/agents/codex-commands-test.ts server/agents/codex-turn-order-test.ts server/agentchecks/standins/standins-test.ts server/guide/guide-test.ts server/find/find-test.ts --jobs=1
+          npm run check -- server/tauri-environment-test.ts server/desktop-requests-test.ts server/tauri-vault-ui-test.ts server/connections/vault-key-test.ts server/tauri-build-test.ts server/upstream-assessment-test.ts server/fork-release-policy-test.ts server/tauri-updates-test.ts server/browser/owned-engine-test.ts server/browser/owned-session-test.ts server/agents/codex-commands-test.ts server/agents/codex-turn-order-test.ts server/agentchecks/standins/standins-test.ts server/guide/guide-test.ts server/find/find-test.ts --jobs=1
           npm run build
       - name: Locked native tests
         run: cargo test --locked --manifest-path tauri-client/src-tauri/Cargo.toml
@@ -55,6 +55,7 @@ jobs:
           export HYDOR_TEST_RUNTIME="$GITHUB_WORKSPACE/tauri-client/src-tauri/target/release/bundle/macos/Hydor Tauri.app/Contents/Resources/runtime"
           test -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
           node tauri-client/tests/native-workspace.mjs
+          node tauri-client/tests/native-vault-ui.mjs
           HYDOR_RESPONSIVE_ONLY=1 HYDOR_RESPONSIVE_WIDTH=390 node tauri-client/tests/native-workspace.mjs
           HYDOR_RESPONSIVE_ONLY=1 HYDOR_RESPONSIVE_WIDTH=390 HYDOR_RESPONSIVE_HEIGHT=480 node tauri-client/tests/native-workspace.mjs
           HYDOR_RESPONSIVE_ONLY=1 HYDOR_RESPONSIVE_WIDTH=768 node tauri-client/tests/native-workspace.mjs

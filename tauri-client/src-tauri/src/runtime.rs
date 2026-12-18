@@ -42,7 +42,7 @@ impl Runtime {
         let manifest: serde_json::Value = serde_json::from_slice(&std::fs::read(root.join("runtime.json"))?)?;
         if manifest["version"] != env!("CARGO_PKG_VERSION") { return Err("Bundled backend release does not match Tauri".into()); }
         let files = manifest["critical"].as_object().ok_or("Missing runtime checksums")?;
-        for required in ["node/bin/node", "bin/tmux", "server/package.json", "server/dist/server/index.js", "server/dist/web/index.html", "server/desktop/notices.cjs", "server/desktop/tauri-notices.cjs"] {
+        for required in ["node/bin/node", "bin/tmux", "server/package.json", "server/dist/server/index.js", "server/dist/web/index.html", "server/desktop/notices.cjs", "server/desktop/tauri-notices.cjs", "server/desktop/tauri-vault-ui.cjs"] {
             let expected = files.get(required).and_then(|v| v.as_str()).ok_or("Missing runtime checksum")?;
             let file = root.join(required).canonicalize()?;
             if !file.starts_with(&root) { return Err("Runtime resource escapes the bundle".into()); }
@@ -82,7 +82,7 @@ mod tests {
         let _cleanup = Cleanup(dir.clone());
         let root = dir.join("runtime");
         let mut critical = serde_json::Map::new();
-        for name in ["node/bin/node", "bin/tmux", "server/package.json", "server/dist/server/index.js", "server/dist/web/index.html", "server/desktop/notices.cjs", "server/desktop/tauri-notices.cjs"] {
+        for name in ["node/bin/node", "bin/tmux", "server/package.json", "server/dist/server/index.js", "server/dist/web/index.html", "server/desktop/notices.cjs", "server/desktop/tauri-notices.cjs", "server/desktop/tauri-vault-ui.cjs"] {
             let file = root.join(name);
             std::fs::create_dir_all(file.parent().unwrap()).unwrap();
             std::fs::write(&file, b"fixture").unwrap();

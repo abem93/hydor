@@ -267,7 +267,7 @@ await check('a recovery key: saved for the current key, refused when it is anoth
   await assert.rejects(useRecoveryKey(stranger), /not this vault’s/);
   await assert.rejects(useRecoveryKey('hydor-vault-1-zz'), /not a Hydor recovery key/);
   await assert.rejects(useRecoveryKey(r.line.slice(0, -2) + (r.line.endsWith('AA') ? 'AB' : 'AA')), /damaged|not this vault’s/);
-  const st = await useRecoveryKey(`Hydor vault recovery key\n\n${r.line}\n`);
+  const st = await useRecoveryKey(recoveryFileText(r));
   assert.equal(st.mode, 'sealed');
   assert.equal(readSecret(db, 'GITHUB_TOKEN')?.value, 'ghp_aaaaaaaaaaaaaaaaaaaaaaaa');
   assert.ok(
@@ -614,6 +614,48 @@ await check('native recovery export preserves every retained key with the curren
   assert.equal(lines.length, 2, 'a native handoff must not lose the older retained key');
   assert.deepEqual(lines.map(parseRecovery), [current, older]);
   assert.deepEqual(parseRecovery(text), current, 'existing recovery consumers still select the current key');
+  db.close();
+});
+
+await check('native recovery restores retained keys and older encrypted connection values', async () => {
+  const db = fresh();
+  saveSecret(db, { name: 'GENERATED_CURRENT_CONNECTION', value: 'generated-current-value' });
+  const initial = store('gnome_libsecret', 'retained-before');
+  await startVaultKey(db, initial.sealer);
+  const recovery = recoveryKey(), current = parseRecovery(recovery.line), older = parseRecovery(recovery.previous[0]);
+  useRing([older]);
+  saveSecret(db, { name: 'GENERATED_OLDER_CONNECTION', value: 'generated-older-value' });
+  useRing([current, older]);
+  const text = recoveryFileText(recovery);
+  restart();
+  const replacement = store('gnome_libsecret', 'retained-after');
+  await startVaultKey(db, replacement.sealer);
+  assert.equal(vaultKeyState().mode, 'locked');
+  const unchanged = fs.readFileSync(sealedFile());
+  for (const bad of [recovery.line, text + '\n' + recovery.previous[0], recovery.previous[0] + '\n' + recovery.line]) {
+    await assert.rejects(useRecoveryKey(bad), /complete|repeats|current key/);
+    assert(fs.readFileSync(sealedFile()).equals(unchanged), 'invalid recovery does not modify the original seal');
+    assert.equal(vaultKeyState().mode, 'locked');
+  }
+  const seal = replacement.sealer.seal;
+  replacement.sealer.seal = async () => { throw Error('Generated sealer failure'); };
+  await assert.rejects(useRecoveryKey(text), /Generated sealer failure/);
+  assert(fs.readFileSync(sealedFile()).equals(unchanged), 'failed sealing restores the original seal');
+  assert.equal(vaultKeyState().mode, 'locked');
+  replacement.sealer.seal = seal;
+  await useRecoveryKey(text);
+  assert.deepEqual(sealedJson().ids, [keyId(current), keyId(older)], 'recovery must not discard retained keys');
+  assert.equal(readSecret(db, 'GENERATED_CURRENT_CONNECTION')?.value, 'generated-current-value');
+  assert.equal(readSecret(db, 'GENERATED_OLDER_CONNECTION')?.value, 'generated-older-value');
+  restart();
+  await startVaultKey(db, replacement.sealer);
+  assert.equal(readSecret(db, 'GENERATED_OLDER_CONNECTION')?.value, 'generated-older-value', 'retained values survive reopening');
+  const protectedSeal = fs.readFileSync(sealedFile());
+  restart();
+  await startVaultKey(db, null);
+  await assert.rejects(useRecoveryKey(text), /protected key store/);
+  assert(fs.readFileSync(sealedFile()).equals(protectedSeal), 'an unavailable store never downgrades retained keys to a partial file');
+  assert(!fs.existsSync(keyFile()));
   db.close();
 });
 

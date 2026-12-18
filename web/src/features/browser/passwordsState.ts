@@ -41,6 +41,7 @@ const desk = () => (window as unknown as { hydorDesktop?: { passwords?: Bridge; 
 
 /** Passwords work here: the desktop app's window, on this computer's own pages (another machine's pages get nothing). */
 export const passwordsHere = (): boolean => !!desk()?.passwords && !machineId;
+export const vaultHere = (): boolean => !!desk()?.vault && !machineId;
 
 /** The app's words, without Electron's "Error invoking remote method …" in front. */
 export const bridgeError = (e: unknown): string => String(e instanceof Error ? e.message : e).replace(/^Error invoking remote method '[^']+': (?:\w*Error: )?/, '');

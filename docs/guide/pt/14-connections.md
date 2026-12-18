@@ -376,6 +376,10 @@ Fechar a janela do Tauri mantém o backend em execução. O host protegido sem j
 
 Os novos arquivos de recuperação mantêm a chave atual primeiro e incluem todas as chaves antigas retidas. Para a troca para o Tauri, escolha o arquivo completo em **Vault → Import recovery key for Tauri…**. A importação confere cada chave com o cofre original e mantém seu arquivo selado intacto. Um arquivo anterior com apenas a chave atual é recusado quando as antigas são necessárias. Salve você mesmo um novo arquivo completo pelo app original quando seu backend atualizado estiver em execução; nunca compartilhe o arquivo nem seu conteúdo com um agente. Isso não autoriza a troca durante revisões em andamento.
 
+Na prévia do Tauri, **Configurações → Navegador → Chave de recuperação** inclui o controle de armazenamento da chave do cofre e as opções de recuperação, mesmo enquanto a página do navegador pessoal não está disponível. **Salvar…** e **Usar uma chave de recuperação…** abrem diálogos nativos: nessas operações, o conteúdo passa por um canal nativo privado, nunca pela interface web ou por HTTP. Escolha um nome novo; um arquivo de recuperação existente nunca é substituído. Mudar o armazenamento ou criar uma chave nova também exige confirmação em um diálogo nativo. A recuperação de um cofre bloqueado preserva todas as chaves retidas; um arquivo incompleto é recusado antes de qualquer alteração. Esses controles não autorizam a transferência da instalação em uso.
+
+![Recuperação no Tauri](images/connections-tauri-vault.webp)
+
 Tudo no cofre (chaves, logins de contas conectadas, senhas salvas, assinaturas) é criptografado com a chave do cofre. No app para desktop, essa chave fica guardada no repositório de chaves do sistema: o Keychain do macOS, a proteção própria do Windows para a sua conta, ou um chaveiro do GNOME ou do KDE no Linux.
 
 O app a entrega ao servidor dele neste computador por um canal privado, nunca em um arquivo, de modo que uma cópia da pasta de dados (um backup, um disco roubado) não abre nada sem a sua conta neste computador.
@@ -619,3 +623,4 @@ Os agentes podem fazer isto por você, com o seu OK em um cartão. Eles nunca di
 - "Ajude-me a concluir a entrada de uma conexão no Tauri; eu autorizarei o acesso no meu navegador."
 
 - "O backend pode manter minhas contas conectadas desbloqueadas sem uma janela do Tauri?" (verifique o auxiliar nativo e a preparação de todas as chaves; nunca leia nem exporte chaves de recuperação)
+- “Onde estão os controles de recuperação do Tauri? Explique os passos que devo fazer, sem ler nem exportar minha chave de recuperação.”

@@ -376,6 +376,10 @@ Wenn du das Tauri-Fenster schließt, läuft das Backend weiter. Der eigene gesch
 
 Neue Wiederherstellungsdateien enthalten zuerst den aktuellen Schlüssel und danach alle aufbewahrten älteren Schlüssel. Wähle für die Tauri-Übergabe die vollständige Datei unter **Vault → Import recovery key for Tauri…**. Der Import prüft jeden Schlüssel am ursprünglichen Tresor und lässt dessen versiegelte Datei unverändert. Eine ältere Datei mit nur dem aktuellen Schlüssel wird abgelehnt, wenn ältere Schlüssel nötig sind. Speichere selbst eine neue vollständige Datei aus der ursprünglichen App, sobald deren aktualisiertes Backend läuft; teile sie oder ihren Inhalt nie mit einem Agenten. Das erlaubt keine Übergabe bei laufenden Reviews.
 
+In der Tauri-Vorschau findest du unter **Einstellungen → Browser → Wiederherstellungs-Key** den Schalter für den Speicherort des Tresor-Keys und die Wiederherstellung, auch wenn die eigene Browser-Seite noch nicht verfügbar ist. **Speichern…** und **Wiederherstellungs-Key verwenden…** öffnen native Dateidialoge: Der Inhalt bleibt im privaten nativen Kanal und läuft bei diesen Aktionen weder durch die Weboberfläche noch durch HTTP. Wähle einen neuen Dateinamen; vorhandene Wiederherstellungsdateien werden nie überschrieben. Ein anderer Speicherort oder ein neuer Key braucht zusätzlich eine Bestätigung im nativen Dialog. Die Wiederherstellung eines gesperrten Tresors bewahrt alle aufbewahrten Keys; eine unvollständige Datei wird abgelehnt, bevor sich etwas ändert. Diese Aktionen erlauben keine echte Übergabe.
+
+![Wiederherstellung in Tauri](images/connections-tauri-vault.webp)
+
 Alles im Tresor (Keys, Anmeldedaten verbundener Konten, gespeicherte Passwörter, Signaturen) wird mit dem Key des Tresors verschlüsselt. In der Desktop-App wird dieser Key im Key-Speicher des Systems aufbewahrt: dem Schlüsselbund von macOS, dem eigenen Schutz von Windows für dein Konto oder einem GNOME- oder KDE-Schlüsselbund unter Linux.
 
 Die App übergibt ihn über einen privaten Kanal an ihren Server auf diesem Computer, nie in einer Datei. Eine Kopie des Datenordners (ein Backup, eine gestohlene Festplatte) öffnet daher nichts ohne dein Konto auf diesem Computer.
@@ -619,3 +623,4 @@ Agenten können das für dich erledigen, mit deinem OK auf einer Karte. Sie tipp
 - "Hilf mir, die Anmeldung einer Verbindung in Tauri abzuschließen; ich erlaube den Zugriff in meinem Browser."
 
 - "Kann das Backend meine verbundenen Konten ohne Tauri-Fenster entsperrt halten?" (nativen Helfer und vollständige Schlüsselvorbereitung prüfen; Wiederherstellungsschlüssel niemals lesen oder exportieren)
+- „Wo finde ich die Wiederherstellung in Tauri? Erkläre mir die Schritte, ohne meinen Wiederherstellungs-Key zu lesen oder zu exportieren.“
