@@ -34293,5 +34293,8 @@
 "The extension signature reply was invalid":"server/browser/crx-auth.ts",
 "The extension signature verification took too long":"server/browser/crx-auth.ts",
 "The extension signature verifier could not stop":"server/browser/crx-auth.ts",
-"The extension signature verifier stopped":"server/browser/crx-auth.ts"
+"The extension signature verifier stopped":"server/browser/crx-auth.ts",
+"Review this extension before using it":"server/browser/owned-extension-actions.ts",
+"The extension tab could not be confirmed":"server/browser/owned-extension-actions.ts",
+"The extension action queue is full":"server/browser/owned-extension-actions.ts"
 }

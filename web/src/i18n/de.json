@@ -35678,5 +35678,8 @@
   "The extension signature reply was invalid": "Die Antwort der Signaturprüfung war ungültig",
   "The extension signature verification took too long": "Die Prüfung der Erweiterungssignatur hat zu lange gedauert",
   "The extension signature verifier could not stop": "Die Prüfung der Erweiterungssignatur konnte nicht beendet werden",
-  "The extension signature verifier stopped": "Die Prüfung der Erweiterungssignatur wurde beendet"
+  "The extension signature verifier stopped": "Die Prüfung der Erweiterungssignatur wurde beendet",
+  "Review this extension before using it": "Prüfe diese Erweiterung, bevor du sie verwendest",
+  "The extension tab could not be confirmed": "Der Tab für die Erweiterung konnte nicht bestätigt werden",
+  "The extension action queue is full": "Die Warteschlange für Erweiterungsaktionen ist voll"
 }

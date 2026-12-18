@@ -36780,5 +36780,8 @@
   "The extension signature reply was invalid": "Η απάντηση επαλήθευσης της υπογραφής δεν ήταν έγκυρη",
   "The extension signature verification took too long": "Η επαλήθευση της υπογραφής επέκτασης διήρκεσε υπερβολικά",
   "The extension signature verifier could not stop": "Δεν ήταν δυνατή η διακοπή του επαληθευτή υπογραφών επεκτάσεων",
-  "The extension signature verifier stopped": "Ο επαληθευτής υπογραφών επεκτάσεων σταμάτησε"
+  "The extension signature verifier stopped": "Ο επαληθευτής υπογραφών επεκτάσεων σταμάτησε",
+  "Review this extension before using it": "Ελέγξτε αυτή την επέκταση πριν τη χρησιμοποιήσετε",
+  "The extension tab could not be confirmed": "Δεν ήταν δυνατή η επιβεβαίωση της καρτέλας της επέκτασης",
+  "The extension action queue is full": "Η ουρά ενεργειών επεκτάσεων είναι γεμάτη"
 }

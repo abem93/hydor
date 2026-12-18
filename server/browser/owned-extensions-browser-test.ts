@@ -7,6 +7,7 @@ import http from 'node:http';
 import {config} from '../config.ts';
 import {pickRunnableChrome} from './chrome.ts';
 import {launchOwnedBrowser} from './owned-engine.ts';
+import {OwnedExtensionActions,type ExtensionActionTab} from './owned-extension-actions.ts';
 const chrome=pickRunnableChrome('');
 assert(chrome&&!chrome.shell,'A full Chromium is required for the owned extension acceptance test');
 assert(process.env.HYDOR_ISOLATED==='1'&&process.env.DATA_DIR?.startsWith('/tmp/'));
@@ -43,6 +44,8 @@ try{
   }finally{off();}
  };
  const normal=await pageOf(target.targetId);
+ const actionTab:ExtensionActionTab={targetId:normal.id,closed:false,incognito:false,asleep:false};
+ const actions=new OwnedExtensionActions(cdp,tab=>tab===actionTab,id=>id===loaded.id);
  await cdp.send('Page.navigate',{url:origin+'/normal'},normal.session);
  const marker=async(session:string)=>{const result=await cdp.send('Runtime.evaluate',{expression:'({ready:document.readyState,marker:document.documentElement.dataset.hydorGeneratedExtension||null,url:location.href})',returnByValue:true},session);return result.result.value;};
  let normalValue:any;const normalDeadline=Date.now()+5000;
@@ -54,7 +57,8 @@ try{
  await cdp.send('Page.navigate',{url:origin+'/private'},priv.session);let privateValue:any;const privateDeadline=Date.now()+5000;
  while(Date.now()<privateDeadline){privateValue=await marker(priv.session);if(privateValue.ready==='complete'&&privateValue.url===origin+'/private')break;await new Promise(r=>setTimeout(r,25));}
  assert.equal(privateValue?.url,origin+'/private');assert.equal(privateValue?.ready,'complete');assert.equal(privateValue?.marker,null,'The extension is not enabled in the private browser context');
- await assert.rejects(call('Extensions.triggerAction',{id:loaded.id,targetId:privateTab.targetId}),'An extension disabled in incognito must not receive a private-tab action');
+ await assert.rejects(actions.trigger(loaded.id,{targetId:priv.id,closed:false,incognito:true,asleep:false}),/normal tab/,'The host must refuse private actions before sending an engine command');
+ assert((await call('Browser.getVersion')).product,'The browser remains alive after the host refuses a private action');
  await call('Target.disposeBrowserContext',{browserContextId:privateContext});privateContext=undefined;
 
  const peerTab=await call('Target.createTarget',{url:'about:blank',forTab:true}),peer=await pageOf(peerTab.targetId);
@@ -72,7 +76,7 @@ try{
  const readyDeadline=Date.now()+5000;let ready=false;
  while(Date.now()<readyDeadline){const stored=await cdp.send('Extensions.getStorageItems',{id:loaded.id,storageArea:'local',keys:['ready']},attached.sessionId);if(stored.data.ready==='generated'){ready=true;break;}await new Promise(r=>setTimeout(r,25));}
  assert(ready,'Generated action listener is registered before the user action');
- await call('Extensions.triggerAction',{id:loaded.id,targetId:target.targetId});
+ await actions.trigger(loaded.id,actionTab);
  const end=Date.now()+5000;let clicked=false;
  while(Date.now()<end){const stored=await cdp.send('Extensions.getStorageItems',{id:loaded.id,storageArea:'local',keys:['clicked','clickedOwner','clickedTab']},attached.sessionId);if(stored.data.clicked==='generated'){assert.equal(stored.data.clickedOwner,'selected','An identical-URL peer must not receive the selected tab action');assert(Number.isInteger(stored.data.clickedTab));clicked=true;break;}await new Promise(r=>setTimeout(r,25));}
  assert(clicked,'Chrome dispatches the real extension action and retains generated storage');
@@ -80,7 +84,7 @@ try{
  await call('Target.closeTarget',{targetId:peerTab.targetId});
  await call('Target.closeTarget',{targetId:target.targetId});
  await call('Extensions.uninstall',{id:loaded.id});assert(!(await call('Extensions.getExtensions')).extensions.some((e:any)=>e.id===loaded.id));
- console.log('PASS real owned Chromium private pipe, extension load/list/action/storage/uninstall, authoritative tab/page association and normal/private content-script separation; generated localhost/profile only.');
+ console.log('PASS real owned Chromium private pipe, extension load/list/action/storage/uninstall, host-side private-action refusal, authoritative tab/page association and normal/private content-script separation; generated localhost/profile only.');
 
 }finally{
  if(privateContext&&launched?.cdp)await launched.cdp.send('Target.disposeBrowserContext',{browserContextId:privateContext}).catch(()=>{});

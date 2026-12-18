@@ -34954,5 +34954,8 @@
   "The extension signature reply was invalid": "署名検証の応答が無効でした",
   "The extension signature verification took too long": "拡張機能の署名検証に時間がかかりすぎました",
   "The extension signature verifier could not stop": "拡張機能の署名検証を停止できませんでした",
-  "The extension signature verifier stopped": "拡張機能の署名検証が停止しました"
+  "The extension signature verifier stopped": "拡張機能の署名検証が停止しました",
+  "Review this extension before using it": "この拡張機能を使用する前に確認してください",
+  "The extension tab could not be confirmed": "拡張機能の対象タブを確認できませんでした",
+  "The extension action queue is full": "拡張機能の操作待ち件数が上限に達しています"
 }
