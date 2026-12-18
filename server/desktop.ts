@@ -332,7 +332,7 @@ export function answerDesktop(what: string, fn: (m: Record<string, unknown>) => 
     const id = String(m.id ?? '');
     if (m.fields !== undefined && (!m.fields || typeof m.fields !== 'object' || Array.isArray(m.fields)))
       return void tellDesktop({ type: 'app-answer', id, ok: false, error: 'Invalid desktop request fields' });
-    const fields = m.fields === undefined ? m : { ...m, ...m.fields, type: m.type, what: m.what };
+    const fields = m.fields === undefined ? m : { ...m.fields, type: m.type, what: m.what };
     const f = answerers.get(String(m.what));
     // The answer's own fields go in `answer`, so one named `id` (a sign-in's, a recovery key's) keeps its value.
     if (!f) return void tellDesktop({ type: 'app-answer', id, ok: false, error: `nothing answers ${String(m.what)}` });

@@ -29,6 +29,8 @@ if(process.env.HYDOR_REQUEST_FIXTURE_CHILD==='1') {
     await ready;
     const nested=await call({type:'app-ask',id:'correlation-a',what:'generated-lookup',fields:{id:'generated-record',what:'other-operation',type:'other-message'}});
     assert.equal(nested.id,'correlation-a');assert.equal(nested.ok,true);assert.equal(nested.answer.businessId,'generated-record');assert.equal(nested.answer.what,'generated-lookup');assert.equal(nested.answer.type,'app-ask');
+    const create=await call({type:'app-ask',id:'creation-correlation',what:'generated-lookup',fields:{legacy:'nested-body'}});
+    assert.equal(create.ok,true);assert.equal(create.answer.businessId,undefined,'a new record must not inherit the correlation id');assert.equal(create.answer.legacy,'nested-body');
     const legacy=await call({type:'app-ask',id:'legacy-correlation',what:'generated-lookup',legacy:'retained'});
     assert.equal(legacy.ok,true);assert.equal(legacy.answer.businessId,'legacy-correlation');assert.equal(legacy.answer.legacy,'retained');
     for(const fields of [null,[],true,'generated']) {
