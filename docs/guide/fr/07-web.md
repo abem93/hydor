@@ -606,6 +606,8 @@ Deux de vos onglets peuvent s’afficher côte à côte. Faites un clic droit su
 
 Un onglet que vous n’avez pas consulté depuis un moment peut être mis en veille : sa page est fermée pour économiser de la mémoire, et se rouvre là où elle en était quand vous y retournez.
 
+La version préliminaire Tauri utilise un autre mécanisme : elle fige une page chargée en mémoire et reprend le même document, en conservant son historique et les valeurs des champs sans la recharger. Cela suspend le travail de la page, mais ne libère pas sa mémoire. Un onglet enregistré qui n’a pas encore été chargé ouvre son adresse enregistrée au réveil. La mise en veille automatique et l’interface complète du navigateur personnel dans Tauri doivent encore être vérifiées avant publication.
+
 1. Activez-le dans [**Paramètres du navigateur** → **Pages** → **Mettre en veille les onglets inutilisés**](/browser?panel=settings) (désactivé au départ).
 2. Choisissez **Mettre en veille après** : **30 minutes** (au départ), **1 heure**, **2 heures** ou **4 heures** depuis la dernière fois que l’onglet était à l’écran. Environ une fois par minute, l’app cherche les onglets restés hors de vue aussi longtemps.
 
@@ -2011,6 +2013,7 @@ Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’o
 
 ## Demander à un agent
 
+- Comment Tauri suspend-il un onglet sans recharger sa page ?
 - "Comment saisir du texte dans un volet en direct sans modifier un autre volet ?" (Lorsque vous avez le contrôle, chaque volet envoie les saisies uniquement à son propre onglet.)
 
 - “Gardez Naget Search en premier et utilisez DuckDuckGo uniquement si Naget Search échoue.”

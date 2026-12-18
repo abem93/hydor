@@ -606,6 +606,8 @@ Dos de tus pestañas se pueden mostrar una al lado de la otra. Haz clic derecho 
 
 Una pestaña que no has mirado durante un tiempo se puede suspender: su página se cierra para ahorrar memoria y se vuelve a abrir donde estaba cuando entras en ella.
 
+La versión preliminar de Tauri usa otro mecanismo: congela una página cargada en memoria y reanuda el mismo documento, conservando el historial y los valores de los campos sin volver a cargarla. Esto pausa el trabajo de la página, pero no libera su memoria. Una pestaña guardada que aún no se ha cargado abre su dirección guardada al despertar. La suspensión automática y la interfaz completa del navegador personal en Tauri aún necesitan verificación antes de publicarse.
+
 1. Actívalo en [**Configuración del navegador** → **Páginas** → **Suspender pestañas sin usar**](/browser?panel=settings) (desactivado al principio).
 2. Elige **Suspender después de**: **30 minutos** (al principio), **1 hora**, **2 horas** o **4 horas** desde la última vez que la pestaña estuvo en pantalla. Cada minuto, más o menos, la app busca pestañas que han estado fuera de la vista todo ese tiempo.
 
@@ -2011,6 +2013,7 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 
 ## Pregunta a un agente
 
+- ¿Cómo pausa Tauri una pestaña sin volver a cargar su página?
 - "¿Cómo puedo escribir en un panel en vivo sin cambiar otro?" (Cuando tienes el control, cada panel envía las entradas solo a su propia pestaña.)
 
 - “Mantén Naget Search en primer lugar y usa DuckDuckGo solo si falla Naget Search.”

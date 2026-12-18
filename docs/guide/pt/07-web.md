@@ -606,6 +606,8 @@ Duas das suas abas podem ser mostradas lado a lado. Clique com o botão direito 
 
 Uma aba que você não olha há algum tempo pode ser suspensa: a página dela é fechada para economizar memória e abre de novo onde estava quando você vai até ela.
 
+A versão de prévia do Tauri usa outro mecanismo: congela uma página carregada na memória e retoma o mesmo documento, mantendo o histórico e os valores dos campos sem recarregar. Isso pausa o trabalho da página, mas não libera sua memória. Uma aba salva que ainda não foi carregada abre o endereço salvo ao despertar. A suspensão automática e a interface completa do navegador pessoal no Tauri ainda precisam de verificação antes do lançamento.
+
 1. Ative em [**Configurações do navegador** → **Páginas** → **Suspender abas sem uso**](/browser?panel=settings) (desativado no início).
 2. Escolha **Suspender depois de**: **30 minutos** (no início), **1 hora**, **2 horas** ou **4 horas** desde a última vez que a aba esteve na tela. Cerca de uma vez por minuto, o app procura abas que ficaram fora de vista por esse tempo.
 
@@ -2011,6 +2013,7 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 
 ## Pedir a um agente
 
+- Como o Tauri pausa uma aba sem recarregar a página?
 - "Como posso digitar em um painel ao vivo sem alterar outro?" (Quando você tem o controle, cada painel envia as entradas apenas para a própria aba.)
 
 - “Mantenha o Naget Search em primeiro lugar e só use o DuckDuckGo se o Naget Search falhar.”

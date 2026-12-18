@@ -537,3 +537,5 @@ The Tauri preview now has native vault storage and recovery-file controls in **S
 Retained-key recovery: the native desktop restores the complete matching ring. The legacy `hydor vault recover` command supports a single key and refuses a retained ring before changing files, so it cannot silently discard older connection keys.
 
 Password imports register a private snapshot for up to 15 minutes, so editing the export cannot change a later preview or import. Snapshots are bounded to 20 MB each, eight pending and 40 MB total; only opaque tokens and counts go through HTTP. Tauri’s native import and export-cleanup commands are being verified separately from its unfinished password panel.
+
+The owned Tauri browser freezes live pages through standard Chromium lifecycle commands, retaining their document and history without request replay; this is a local-preview prerequisite, not completed Personal Browser or automatic-sleep parity.

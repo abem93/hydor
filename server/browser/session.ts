@@ -29,6 +29,7 @@ import { sleep, Tab, type ElRef, type TabOwner } from './tab.ts';
 import { captureJpeg } from './jpeg.ts';
 import { personalPasswordPreload } from './password-preload.ts';
 import { TabStreams } from './tab-streams.ts';
+import { OwnedTabLifecycle } from './owned-tab-lifecycle.ts';
 
 const DESKTOP = { w: 1280, h: 800 };
 /** Your own browsing's last closed tabs, newest first, to open again (kept while the server runs, across the browser's restarts). */
@@ -94,6 +95,8 @@ export class Chromium {
   /** Tabs being put to sleep (their page's target goes, the tab stays), and the tabs asleep, by their id. */
   private sleeping = new Set<Tab>();
   private asleepTabs = new Map<string, Tab>();
+  private ownedTabs = new OwnedTabLifecycle(t => !this.closed && this.tabs.get(t.liveId) === t && ownerOf(t).key === BROWSING_KEY && !ownerOf(t).closed);
+  private get ownedPersonal() { return !this.native && this.profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri'; }
   private lock: Promise<unknown> = Promise.resolve();
   private compositor: { ctx: string; s: CdpSession } | null = null;
   private compositorCtx: string | null = null;
@@ -408,6 +411,7 @@ export class Chromium {
   }
 
   private dropTab(t: Tab) {
+    this.ownedTabs.forget(t);
     if (this.tabs.get(t.liveId) !== t) return;
     this.tabs.delete(t.liveId);
     for (const [f, x] of this.frames) if (x === t) this.frames.delete(f);
@@ -426,7 +430,7 @@ export class Chromium {
   }
 
   async closeTab(t: Tab) {
-    if (t.asleep) {
+    if (t.asleep && !this.ownedPersonal) {
       // No page to close: the desktop app forgets the history it kept.
       this.asleepTabs.delete(t.targetId);
       await this.cdp.send('Hydor.forgetSleeper', { slot: t.targetId }).catch(() => {});
@@ -443,6 +447,7 @@ export class Chromium {
    * tab that was never loaded has instead (an address, a title and an icon from the saved tabs).
    */
   async sleepTab(t: Tab, saved?: { entries: { url: string; title: string }[]; index?: number }) {
+    if (this.ownedPersonal) return this.ownedTabs.sleep(t, saved);
     if (t.asleep || t.closed || this.tabs.get(t.liveId) !== t) return;
     this.sleeping.add(t);
     try {
@@ -457,6 +462,7 @@ export class Chromium {
 
   /** Opens a sleeping tab's page again (the same tab, its history back). Several asks wait for the one wake. */
   wakeTab(owner: SessionBrowser, t: Tab): Promise<void> {
+    if (this.ownedPersonal) return this.ownedTabs.wake(t);
     if (!t.asleep) return t.waking ?? Promise.resolve();
     if (t.waking) return t.waking;
     const p = this.serial(async () => {

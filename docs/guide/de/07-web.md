@@ -606,6 +606,8 @@ Zwei deiner Tabs können nebeneinander angezeigt werden. Klicke mit der rechten 
 
 Ein Tab, den du eine Weile nicht angesehen hast, kann schlafen gelegt werden: Seine Seite wird geschlossen, um Speicher zu sparen, und öffnet sich wieder dort, wo sie war, wenn du zu ihm gehst.
 
+Die Tauri-Vorschau verwendet einen anderen Mechanismus: Sie friert eine geladene Seite im Speicher ein und setzt dasselbe Dokument fort. Verlauf und Feldwerte bleiben erhalten, ohne die Seite erneut zu laden. Das hält die Arbeit der Seite an, gibt ihren Speicher aber nicht frei. Ein gespeicherter, noch nicht geladener Tab öffnet seine gespeicherte Adresse beim Aufwachen. Das automatische Einschlafen und die vollständige Oberfläche des persönlichen Browsers in Tauri müssen vor der Veröffentlichung noch geprüft werden.
+
 1. Schalte es unter [**Browser-Einstellungen** → **Seiten** → **Ungenutzte Tabs schlafen legen**](/browser?panel=settings) ein (zunächst aus).
 2. Wähle **Schlafen legen nach**: **30 Minuten** (zunächst), **1 Stunde**, **2 Stunden** oder **4 Stunden**, seit der Tab zuletzt auf dem Bildschirm war. Etwa einmal pro Minute sucht die App nach Tabs, die so lange nicht zu sehen waren.
 
@@ -2011,6 +2013,7 @@ Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste los
 
 ## Einen Agenten fragen
 
+- Wie hält Tauri einen Browser-Tab an, ohne seine Seite neu zu laden?
 - "Wie kann ich in einem Live-Bereich tippen, ohne einen anderen zu verändern?" (Wenn du die Steuerung hast, sendet jeder Bereich Eingaben nur an seinen eigenen Tab.)
 
 - “Lass Naget Search an erster Stelle und nutze DuckDuckGo nur, wenn Naget Search ausfällt.”

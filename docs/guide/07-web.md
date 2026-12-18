@@ -606,6 +606,8 @@ Two of your tabs can be shown side by side. Right-click a tab and pick **Open in
 
 A tab you have not looked at for a while can be put to sleep: its page is closed to save memory, and opens again where it was when you go to it.
 
+The Tauri preview uses a different mechanism: it freezes a live page in memory and resumes the same document, keeping its history and field values without loading it again. This pauses page work; it does not unload the page to reclaim its memory. A saved tab that has not loaded yet opens its saved address when it wakes. Automatic sleeping and the full Personal Browser interface in Tauri still need verification before release.
+
 1. Turn it on with [**Browser settings** → **Pages** → **Put unused tabs to sleep**](/browser?panel=settings) (off at first).
 2. Choose **Put to sleep after**: **30 minutes** (at first), **1 hour**, **2 hours** or **4 hours** since the tab was last on screen. About once a minute the app looks for tabs that have been out of sight that long.
 
@@ -2012,6 +2014,7 @@ Stop also waits for a button held between tool calls to be released. Another ses
 
 ## Ask an agent
 
+- How does Tauri pause a browser tab without reloading its page?
 - "How can I type in one live pane without changing another?" (When you have control, each pane sends input only to its own tab.)
 
 - “Keep Naget Search first and use DuckDuckGo only if it fails.”
