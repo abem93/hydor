@@ -102,8 +102,7 @@ try{
  const end=Date.now()+5000;let clicked=false;
  while(Date.now()<end){const stored=await cdp.send('Extensions.getStorageItems',{id:loaded.id,storageArea:'local',keys:['clicked','clickedOwner','clickedTab']},attached.sessionId);if(stored.data.clicked==='generated'){assert.equal(stored.data.clickedOwner,'selected','An identical-URL peer must not receive the selected tab action');assert(Number.isInteger(stored.data.clickedTab));clicked=true;break;}await new Promise(r=>setTimeout(r,25));}
  assert(clicked,'Chrome dispatches the real extension action and retains generated storage');
- const primarySessions=new Map<string,string>(),detachedSessions:string[]=[],observedTitles=new Map<string,string>();
- cdp.on('Target.targetInfoChanged',params=>observedTitles.set(params.targetInfo.targetId,params.targetInfo.title));
+ const primarySessions=new Map<string,string>(),detachedSessions:string[]=[];
  cdp.on('Target.attachedToTarget',(params,parent)=>{if(!parent){if(params.targetInfo.type==='page')primarySessions.set(params.targetInfo.targetId,params.sessionId);void cdp.send('Runtime.runIfWaitingForDebugger',{},params.sessionId).catch(()=>{});}});
  cdp.on('Target.detachedFromTarget',params=>detachedSessions.push(params.sessionId));
  await call('Target.setDiscoverTargets',{discover:true});await call('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:true,flatten:true});
@@ -113,8 +112,8 @@ try{
  const ordinaryDeadline=Date.now()+5000;let ordinaryValue:any;
  while(Date.now()<ordinaryDeadline){ordinaryValue=await marker(ordinarySession.sessionId);if(ordinaryValue?.marker==='normal-only')break;await new Promise(r=>setTimeout(r,25));}
  assert.equal(ordinaryValue?.marker,'normal-only');await cdp.send('Runtime.evaluate',{expression:'document.documentElement.dataset.qaOwner="ordinary"'},ordinarySession.sessionId);
- const targetInformation=await call('Target.getTargetInfo',{targetId:ordinary.targetId});fs.writeFileSync('/tmp/hydor-generated-target-parent-'+process.pid+'.json',JSON.stringify(targetInformation),{mode:0o600});
  const ordinaryTab:ExtensionActionTab={targetId:ordinary.targetId,closed:false,incognito:false,asleep:false};
+ let titleContext:number|undefined;const offTitleContext=cdp.on('Runtime.executionContextCreated',(params,parent)=>{if(parent===ordinarySession.sessionId&&params.context.name?.startsWith('hydor-title-'))titleContext=params.context.id;});
  let liveTitle='';const stopTitle=await watchDocumentTitle(new CdpSession(cdp,ordinarySession.sessionId),async()=>{const value=await cdp.send('Runtime.evaluate',{expression:'document.title',returnByValue:true},ordinarySession.sessionId);liveTitle=value.result.value;});
  let primaryFrames=0;const offFrames=cdp.on('Page.screencastFrame',(params,session)=>{if(session===ordinarySession.sessionId){primaryFrames++;void cdp.send('Page.screencastFrameAck',{sessionId:params.sessionId},session).catch(()=>{});}});
  await cdp.send('Page.enable',{},ordinarySession.sessionId);await cdp.send('Page.startScreencast',{format:'jpeg',maxWidth:400,maxHeight:300,everyNthFrame:1},ordinarySession.sessionId);
@@ -126,7 +125,10 @@ try{
  while(Date.now()<ordinaryActionDeadline){const stored=await cdp.send('Extensions.getStorageItems',{id:loaded.id,storageArea:'local',keys:['clickedOwner']},attached.sessionId);if(stored.data.clickedOwner==='ordinary'){ordinaryClicked=true;break;}await new Promise(r=>setTimeout(r,25));}
  const beforePaint=primaryFrames;await cdp.send('Runtime.evaluate',{expression:"document.body.style.background='red';document.title='Generated primary survives'"},ordinarySession.sessionId);
  const paintDeadline=Date.now()+5000;while(primaryFrames<=beforePaint&&Date.now()<paintDeadline)await new Promise(r=>setTimeout(r,20));assert(primaryFrames>beforePaint,'The original page stream continues after target discovery and action');
- const titleDeadline=Date.now()+5000;while(liveTitle!=='Generated primary survives'&&Date.now()<titleDeadline)await new Promise(r=>setTimeout(r,20));assert.equal(liveTitle,'Generated primary survives','The host observes the actual title even when browser metadata lags');stopTitle();
+ const titleDeadline=Date.now()+5000;while(liveTitle!=='Generated primary survives'&&Date.now()<titleDeadline)await new Promise(r=>setTimeout(r,20));assert.equal(liveTitle,'Generated primary survives','The host observes the actual title even when browser metadata lags');
+ const oldTitleContext=titleContext;await cdp.send('Page.navigate',{url:origin+'/normal?title-cleanup'},ordinarySession.sessionId);const navigationDeadline=Date.now()+5000;while(Date.now()<navigationDeadline){if(titleContext!==oldTitleContext&&(await marker(ordinarySession.sessionId))?.ready==='complete')break;await new Promise(r=>setTimeout(r,20));}assert.notEqual(titleContext,oldTitleContext,'Navigation creates a fresh private title world');
+ await cdp.send('Runtime.evaluate',{expression:"document.title='Generated after navigation'"},ordinarySession.sessionId);const newTitleDeadline=Date.now()+5000;while(String(liveTitle)!=='Generated after navigation'&&Date.now()<newTitleDeadline)await new Promise(r=>setTimeout(r,20));assert.equal(liveTitle,'Generated after navigation');stopTitle();offTitleContext();
+ assert(titleContext,'The actual title observer has an isolated context');await new Promise(r=>setTimeout(r,150));const releasedTitle=await cdp.send('Runtime.evaluate',{expression:'typeof globalThis.__hydorTitleObserver',contextId:titleContext,returnByValue:true},ordinarySession.sessionId);assert.equal(releasedTitle.result.value,'undefined','Stopping the observer releases its page-side hooks before sleep or reattachment');
  await cdp.send('Page.stopScreencast',{},ordinarySession.sessionId);offFrames();
  assert(ordinaryClicked,'The same guard resolves an ordinary app-created page to its real outer tab');await call('Target.closeTarget',{targetId:ordinary.targetId});
  await call('Target.detachFromTarget',{sessionId:attached.sessionId});
