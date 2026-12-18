@@ -14,8 +14,8 @@
    const own=location.pathname+location.search;
    const pending=invoke('reveal',{id});history.replaceState({},'','/m/foreign/settings');
    let inFlight=false;try{await pending;}catch{inFlight=true;}assert(inFlight,'navigation revokes pending password access');
-   for(const op of ['reveal','copy','fixture-clipboard']){
-    let denied=false;try{await invoke(op,op==='fixture-clipboard'?{expected:''}:op==='copy'?{id,what:'password'}:{id});}catch{denied=true;}assert(denied,'forwarded context loses '+op);
+   for(const op of ['reveal','copy','fixture-clipboard','tab','fill']){
+    let denied=false;try{await invoke(op,op==='fixture-clipboard'?{expected:''}:op==='copy'?{id,what:'password'}:op==='tab'?{target:'absent-target'}:op==='fill'?{target:'absent-target',id}:{id});}catch{denied=true;}assert(denied,'forwarded context loses '+op);
    }
    history.replaceState({},'',own);
    assert(!document.cookie.includes('wa_session='),'sign-in cookie remains HttpOnly');
@@ -28,7 +28,7 @@
   const edited=await invoke('save',{id,password:password+'-edited'});assert(edited.login.id===id,'edit retains the same login record');
   assert(await invoke('reveal',{id})===password+'-edited','private native edit stored the changed password');
   const listed=await(await fetch('/api/browser/browsing/passwords')).text();assert(!listed.includes(password),'HTTP contains no password values');
-  for(const [op,fields] of [['get',{id}],['reveal',{id:'../generated'}],['copy',{id,what:'token'}],['save',{id,password:'x'.repeat(4097)}],['save',{id,password:'generated',what:'pw-get'}]]){
+  for(const [op,fields] of [['tab',{target:'absent-target'}],['fill',{target:'absent-target',id}],['tab',{target:'../target'}],['fill',{target:'generated-target',id,password:'not-accepted'}],['get',{id}],['reveal',{id:'../generated'}],['copy',{id,what:'token'}],['save',{id,password:'x'.repeat(4097)}],['save',{id,password:'generated',what:'pw-get'}]]){
    let denied=false;try{await invoke(op,fields);}catch{denied=true;}assert(denied,'invalid native operation/payload refused');
   }
   assert(await invoke('copy',{id,what:'password'})===true,'password copy crosses native private IPC');
@@ -41,6 +41,6 @@
   await invoke('fixture-replace',{text:'later generated external clipboard'});
   await wait(async()=>!(await invoke('fixture-clipboard',{expected:'later generated external clipboard'})).active,'retired lease after later copy',36000);
   clip=await invoke('fixture-clipboard',{expected:'later generated external clipboard'});assert(clip.matches&&!clip.empty,'expiry preserves a newer clipboard value');
-  sessionStorage.setItem('native-password-id',id);sessionStorage.setItem('native-password-result',JSON.stringify({created:true,edited:true,privateReveal:true,metadataOnlyHTTP:true,invalidPayloadsDenied:true,clipboardFixture:true,clipboardExpiry:true,laterClipboardPreserved:true}));location.reload();
+  sessionStorage.setItem('native-password-id',id);sessionStorage.setItem('native-password-result',JSON.stringify({created:true,edited:true,privateReveal:true,metadataOnlyHTTP:true,invalidPayloadsDenied:true,personalTargetsDenied:true,clipboardFixture:true,clipboardExpiry:true,laterClipboardPreserved:true}));location.reload();
  }catch(error){window.__hydorScratchProof={done:true,ok:false,error:String(error.message||error),keychainUsed:false,systemClipboardUsed:false};}
 })();

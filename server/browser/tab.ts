@@ -226,8 +226,9 @@ export class Tab {
   }
   async fillPassword(login: { url: string; username: string; password: string }, signup = false) {
     if (this.closed || this.asleep || this.incognito || !this.passwordConfig?.allowed()) return 0;
+    const fills = [...this.passwordDrivers.values()].map(driver => driver.prepareFill(login, signup));
     let filled = 0;
-    for (const driver of this.passwordDrivers.values()) filled += await driver.fill(login, signup);
+    for (const fill of fills) filled += await fill();
     return filled;
   }
   private async attachPasswords(session: CdpSession, epoch: number) {

@@ -1,0 +1,52 @@
+// Generated encrypted logins, local forms and an isolated Chromium; no real accounts or Keychain.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {openDb} from '../db.ts';
+import {vaultTables,setLock} from '../connections/vault.ts';
+import {startVaultKey} from '../connections/vault-key.ts';
+import {BROWSING_KEY,BROWSING_PROFILE} from '../../shared/browser.ts';
+import {saveLogin,loginTables} from './logins.ts';
+import {personalTabFields,fillPersonalLogin,type PasswordBrowser} from './password-actions.ts';
+import {Tab} from './tab.ts';
+import {withPage} from './reading/page-for-tests.ts';
+assert(process.env.DATA_DIR?.startsWith('/tmp/'));
+fs.mkdirSync(process.env.DATA_DIR!,{recursive:true});
+const db=openDb(path.join(process.env.DATA_DIR!,'fill-actions.db'));vaultTables(db);loginTables(db);await startVaultKey(db,null);
+const oldFlavor=process.env.HYDOR_DESKTOP_FLAVOR;process.env.HYDOR_DESKTOP_FLAVOR='tauri';
+const result=await withPage('private-password-actions',{'/':'<form><input autocomplete="username" name="user"><input type="password" name="pw"></form>','/empty':'<p>No form</p>'},async page=>{
+ assert(page.session);
+ const owner:PasswordBrowser={key:BROWSING_KEY,driver:'user',closed:false,tabs:[],chromium:{native:false,profile:BROWSING_PROFILE},newId:()=>1,forget:()=>{},changed:()=>{},dialog:()=>{},opening:()=>0};
+ const target=(await page.send('Page.getFrameTree')).frameTree.frame.id;
+ const tab=new Tab(owner,target,page.session,'Generated private fill test');tab.url=page.url;owner.tabs.push(tab);
+ tab.configurePasswords(fs.readFileSync('desktop/passwords-preload.cjs','utf8'),()=>!owner.closed&&owner.driver==='user');
+ const saved=saveLogin(db,{url:page.url,username:'generated-user',password:'generated-secret'});
+ const wrong=saveLogin(db,{url:'https://other.example',username:'other-user',password:'other-secret'});
+ try {
+  await tab.init({w:1000,h:700});
+  for(let i=0;i<200&&!tab.passwordForm().password;i++)await new Promise(r=>setTimeout(r,10));
+  assert.deepEqual(personalTabFields(target,owner),{target,host:new URL(page.url).host,password:true,signup:false});
+  setLock({cause:'refused',store:'keychain',detail:'Generated locked fixture'});
+  await assert.rejects(fillPersonalLogin(db,target,wrong.id,owner),/does not belong/,'Wrong origin is rejected before decrypting any saved value');
+  const portUrl=new URL(page.url);portUrl.port=portUrl.port==='4444'?'4445':'4444';
+  setLock(null);const otherPort=saveLogin(db,{url:portUrl.href,username:'port-user',password:'port-secret'});
+  await assert.rejects(fillPersonalLogin(db,target,otherPort.id,owner),/does not belong/);
+  assert.deepEqual(await fillPersonalLogin(db,target,saved.id,owner),{filled:1});
+  assert.equal(await page.evaluate(`document.querySelector('[name=pw]').value`),'generated-secret');
+  assert((db.prepare('select used_at from browser_logins where id=?').get(saved.id) as {used_at:number}).used_at>0);
+  owner.driver='agent';assert.throws(()=>personalTabFields(target,owner),/eligible/);await assert.rejects(fillPersonalLogin(db,target,saved.id,owner),/eligible/);owner.driver='user';
+  tab.incognito=true;await assert.rejects(fillPersonalLogin(db,target,saved.id,owner),/eligible/);tab.incognito=false;
+  owner.chromium.native=true;assert.throws(()=>personalTabFields(target,owner),/eligible/);owner.chromium.native=false;
+  const unsafe=saveLogin(db,{url:'http://insecure.example/',username:'insecure-user',password:'insecure-secret'});
+  const oldUrl=tab.url;tab.url='http://insecure.example/';await assert.rejects(fillPersonalLogin(db,target,unsafe.id,owner),/does not belong/);tab.url=oldUrl;
+  await assert.rejects(fillPersonalLogin(db,'../target',saved.id,owner),/eligible/);
+  await page.load('/empty');
+  for(let i=0;i<200&&tab.passwordForm().password;i++)await new Promise(r=>setTimeout(r,10));
+  const unused=saveLogin(db,{url:page.url,username:'unused-user',password:'unused-secret'});
+  assert.deepEqual(await fillPersonalLogin(db,target,unused.id,owner),{filled:0});
+  assert.equal((db.prepare('select used_at from browser_logins where id=?').get(unused.id) as {used_at:null}).used_at,null);
+ }finally{setLock(null);tab.close();}
+});
+if(oldFlavor===undefined)delete process.env.HYDOR_DESKTOP_FLAVOR;else process.env.HYDOR_DESKTOP_FLAVOR=oldFlavor;
+db.close();assert.notEqual(result,null,'Real Chromium is required');
+console.log('PASS private saved-login filling: generated vault to real form, metadata-only result, exact origin before decrypt, HTTPS/loopback policy, private/agent/Electron refusal and used-at only after filling.');

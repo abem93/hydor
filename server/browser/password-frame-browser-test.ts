@@ -33,6 +33,11 @@ const result=await withPage('password-frame',{'/':form,'/signup':form.replace('c
     owned=true;
     assert.equal(await driver.fill({url:tab.url,username:'generated-user',password:'generated-secret'}),1,'Real CDP fills through the system-unique context');
     await tab.evaluate(`document.querySelector('[name=user]').value='';document.querySelector('[name=pw]').value='';for(const k of Object.keys(events))events[k]=0;`);
+    const oldDocumentFill=driver.prepareFill({url:tab.url,username:'stale-user',password:'stale-password'});
+    await tab.load('/signup');
+    assert.equal(await oldDocumentFill(),0,'A prepared fill cannot target a replacement document on the same origin');
+    assert.equal(await tab.evaluate(`document.querySelector('[name=pw]').value`),'');
+    await tab.load('/');
   } finally {await driver.dispose();}
   let isolated=await install();
   assert.equal(await tab.evaluate(`typeof globalThis[${JSON.stringify(delivery)}]`),'undefined','The page cannot call the isolated delivery');

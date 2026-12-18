@@ -38,6 +38,8 @@ if(process.env.HYDOR_PASSWORD_FIXTURE_CHILD==='1'){
  try{
   await ready;
   const saved=await ask('save',{url:'https://generated.example/login',username:'generated-user',password:'generated-native-password',note:'generated-note'});assert.equal(saved.ok,true,"saved action: "+JSON.stringify(saved));const id=saved.answer.login.id;
+  assert.equal((await ask('tab',{target:'generated-target'})).ok,false,'A private form request cannot pick an absent personal tab');
+  assert.equal((await ask('fill',{target:'generated-target',id})).ok,false,'A saved login alone does not authorize any target');
   const got=await ask('get',{id,use:true});assert.equal(got.ok,true,"got action: "+JSON.stringify(got));assert.equal(got.answer.id,id);assert.equal(got.answer.password,'generated-native-password');
   const edited=await ask('save',{id,password:'generated-native-password-edited'});assert.equal(edited.ok,true,"edited action: "+JSON.stringify(edited));assert.equal(edited.answer.login.id,id);
   const checked=await ask('check',{url:'https://generated.example/',username:'generated-user',password:'generated-native-password-edited'});assert.equal(checked.ok,true,"checked action: "+JSON.stringify(checked));assert.equal(checked.answer.kind,'same');

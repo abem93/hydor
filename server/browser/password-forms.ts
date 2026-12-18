@@ -49,22 +49,28 @@ export class PasswordForms {
     const origin=originOf(this.topUrl());const forms=[...this.contexts.values()].flatMap(c=>c.form&&c.form.origin===origin?[c.form]:[]);
     return {password:forms.some(f=>f.password),signup:forms.some(f=>f.signup)};
   }
-  async fill(login:{url:string;username:string;password:string},signup=false):Promise<number>{
-    const origin=originOf(login.url);
-    if(!this.eligible()||!origin||origin!==originOf(this.topUrl())||typeof login.password!=='string'||login.password.length>4096||
-      typeof login.username!=='string'||login.username.length>500)return 0;
-    let filled=0;
-    for(const [id,entry] of this.contexts){
-      const form=entry.form;
-      if(!form?.password||form.origin!==origin||!this.eligible()||originOf(this.topUrl())!==origin)continue;
-      const message={origin,doc:form.doc,username:login.username,password:login.password,signup};
-      try {
-        const result=await this.session.send('Runtime.evaluate',{uniqueContextId:entry.uniqueId,
-          expression:`globalThis[${JSON.stringify(this.delivery)}](${JSON.stringify(message)})`,returnByValue:true});
-        if(this.eligible()&&this.contexts.get(id)===entry&&entry.form===form&&originOf(this.topUrl())===origin&&!result.exceptionDetails&&result.result?.value===true)filled++;
-      }catch{} // A navigation destroys its unique execution context; never retry in a replacement document.
-    }
-    return filled;
+  prepareFill(login:{url:string;username:string;password:string},signup=false):()=>Promise<number>{
+    const origin=originOf(login.url), username=login.username, password=login.password;
+    const documents=[...this.contexts].map(([id,entry])=>({id,entry,form:entry.form}));
+    return async()=>{
+      if(!this.eligible()||!origin||origin!==originOf(this.topUrl())||typeof password!=='string'||password.length>4096||
+        typeof username!=='string'||username.length>500)return 0;
+      let filled=0;
+      for(const {id,entry,form} of documents){
+        if(!form?.password||form.origin!==origin||!this.eligible()||originOf(this.topUrl())!==origin||
+          this.contexts.get(id)!==entry||entry.form!==form)continue;
+        const message={origin,doc:form.doc,username,password,signup};
+        try {
+          const result=await this.session.send('Runtime.evaluate',{uniqueContextId:entry.uniqueId,
+            expression:`globalThis[${JSON.stringify(this.delivery)}](${JSON.stringify(message)})`,returnByValue:true});
+          if(this.eligible()&&this.contexts.get(id)===entry&&entry.form===form&&originOf(this.topUrl())===origin&&!result.exceptionDetails&&result.result?.value===true)filled++;
+        }catch{} // A navigation destroys its unique execution context; never retry in a replacement document.
+      }
+      return filled;
+    };
+  }
+  fill(login:{url:string;username:string;password:string},signup=false):Promise<number>{
+    return this.prepareFill(login,signup)();
   }
   async dispose(){
     if(this.closed)return;this.closed=true;

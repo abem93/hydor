@@ -131,6 +131,13 @@ export function listLogins(db: DB, host?: string): LoginView[] {
   });
 }
 
+/** Check a saved site's origin before opening its encrypted values for a fill. */
+export function loginOrigin(db: DB, id: string): string {
+  const row = rowOf(db, id);
+  if (!row) throw new HttpError(404, 'That sign-in is not saved');
+  return row.origin;
+}
+
 /** One sign-in with its password, for the server's own use: filling, Show and Copy over the app's channel, the breach check. */
 export function readLogin(db: DB, id: string): { view: LoginView; username: string; password: string } {
   const r = rowOf(db, id);
@@ -440,6 +447,8 @@ export function passwordRoutes(d: Deps, o: { breachBase?: string } = {}) {
   });
 
   // What only the desktop app asks, over its own channel (a password's value goes nowhere else).
+  answerDesktop('pw-form-tab', async (m) => ({ ...(await import('./password-actions.ts')).personalTabFields(m.target) }));
+  answerDesktop('pw-form-fill', async (m) => (await import('./password-actions.ts')).fillPersonalLogin(db, m.target, m.id));
   answerDesktop('pw-check', (m) => checkSignin(db, { url: String(m.url ?? ''), username: String(m.username ?? ''), password: String(m.password ?? '') }));
   answerDesktop('pw-save', (m) => {
     const v = saveLogin(db, {

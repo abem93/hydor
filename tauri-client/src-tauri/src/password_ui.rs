@@ -1,4 +1,4 @@
-//! Native saved-login data actions. No password HTTP route or browser-frame capability.
+//! Native saved-login and owned personal-tab actions. Values stay on private pipes.
 use serde_json::{json, Value};
 use std::{
     collections::HashMap,
@@ -215,6 +215,16 @@ fn ask(
         return Err("The owned app page changed".into());
     }
     result
+}
+fn target_id(value: &Value) -> bool {
+    value.as_str().is_some_and(|s| !s.is_empty() && s.len() <= 128 && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-'))
+}
+fn tab_fields(value: &Value) -> bool {
+    exact(value, &["target","host","password","signup"], &[]) && target_id(&value["target"]) &&
+        bounded(&value["host"],1024) && value["password"].is_boolean() && value["signup"].is_boolean()
+}
+fn fill_result(value: &Value) -> bool {
+    exact(value, &["filled"], &[]) && value["filled"].as_u64().is_some_and(|n| n <= 10000)
 }
 fn record_id(value: &Value) -> bool {
     value
@@ -478,6 +488,17 @@ pub async fn password_action(
         if !authorized(&window,generation) { return Err("The owned app page changed".into()); }
         let mut fields = fields;
         match op.as_str() {
+            "tab" if exact(&fields.0,&["target"],&[]) && target_id(&fields.0["target"]) => {
+                let target=fields.0["target"].clone();
+                let answer=ask(&window,generation,"tab",fields.0.take())?;
+                if !tab_fields(&answer.0) || answer.0["target"] != target { return Err(ERROR.into()); }
+                Ok(answer.0.clone())
+            }
+            "fill" if exact(&fields.0,&["target","id"],&[]) && target_id(&fields.0["target"]) && record_id(&fields.0["id"]) => {
+                let answer=ask(&window,generation,"fill",fields.0.take())?;
+                if !fill_result(&answer.0) { return Err(ERROR.into()); }
+                Ok(json!({"filled":answer.0["filled"]}))
+            }
             "save" if save_fields(&fields.0) => { let mut answer = ask(&window,generation,"save",fields.0.take())?; metadata(&mut answer) }
             "reveal" if exact(&fields.0,&["id"],&[]) && record_id(&fields.0["id"]) => {
                 let mut answer = ask(&window,generation,"get",json!({"id":fields.0["id"],"use":false}))?;
@@ -534,6 +555,16 @@ pub async fn password_action(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn personal_form_actions_are_bounded_metadata_only() {
+        assert!(target_id(&json!("generated-target")));
+        for v in [json!(""),json!("../target"),json!("x".repeat(129)),json!(42)] { assert!(!target_id(&v)); }
+        assert!(tab_fields(&json!({"target":"generated-target","host":"example.test","password":true,"signup":false})));
+        assert!(!tab_fields(&json!({"target":"generated-target","host":"example.test","password":"secret","signup":false})));
+        assert!(!tab_fields(&json!({"target":"generated-target","host":"example.test","password":true,"signup":false,"value":"secret"})));
+        assert!(fill_result(&json!({"filled":2})));
+        for v in [json!({"filled":-1}),json!({"filled":10001}),json!({"filled":1,"password":"secret"})] { assert!(!fill_result(&v)); }
+    }
     #[test]
     fn request_fields_keep_record_ids_explicit_and_apply_upstream_limits() {
         assert!(save_fields(

@@ -1,7 +1,9 @@
-// Saved-password data stays on the owned native/backend pipes; this module exposes no HTTP or browser-frame API.
+// Saved-password actions use owned private pipes and fixed personal-tab operations; no HTTP credential API.
 'use strict';
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const LOGIN=/^lg_[A-Za-z0-9_-]{12}$/;
+const TARGET=/^[A-Za-z0-9_-]{1,128}$/;
+const target=v=>typeof v==='string'&&TARGET.test(v);
 const TOKEN=/^[A-Za-z0-9_-]{16}$/;
 const PREFIX='tauri-password:';
 const ERROR='The saved-password action could not be completed.';
@@ -11,6 +13,8 @@ const text=(v,max)=>typeof v==='string'&&v.length<=max;
 const login=v=>typeof v==='string'&&LOGIN.test(v);
 const natural=v=>Number.isSafeInteger(v)&&v>=0;
 function operation(op,payload){
+ if(op==='tab'&&fields(payload,['target'])&&target(payload.target))return {what:'pw-form-tab',fields:{...payload}};
+ if(op==='fill'&&fields(payload,['target','id'])&&target(payload.target)&&login(payload.id))return {what:'pw-form-fill',fields:{...payload}};
  if(op==='get'&&fields(payload,['id','use'])&&login(payload.id)&&typeof payload.use==='boolean')return {what:'pw-get',fields:{...payload}};
  if(op==='save'&&fields(payload,[],['id','url','username','password','note'])&&Object.keys(payload).length&&(!Object.hasOwn(payload,'id')||login(payload.id))&&['url','username','password','note'].every(k=>!Object.hasOwn(payload,k)||text(payload[k],{url:8192,username:500,password:4096,note:2000}[k])))return {what:'pw-save',fields:{...payload}};
  if(op==='check'&&fields(payload,['url','username','password'])&&text(payload.url,8192)&&text(payload.username,500)&&text(payload.password,4096))return {what:'pw-check',fields:{...payload}};
@@ -26,6 +30,8 @@ function view(v){
  return true;
 }
 function safeAnswer(p,answer){
+ if(p.op==='tab')return fields(answer,['target','host','password','signup'])&&answer.target===p.fields.target&&target(answer.target)&&text(answer.host,1024)&&typeof answer.password==='boolean'&&typeof answer.signup==='boolean'?{...answer}:null;
+ if(p.op==='fill')return fields(answer,['filled'])&&natural(answer.filled)&&answer.filled<=10000?{filled:answer.filled}:null;
  if(p.op==='get')return fields(answer,['id','host','origin','username','password'])&&answer.id===p.fields.id&&login(answer.id)&&text(answer.host,1024)&&text(answer.origin,8192)&&text(answer.username,500)&&text(answer.password,4096)?{...answer}:null;
  if(p.op==='save')return fields(answer,['login'])&&view(answer.login)&&(!p.fields.id||answer.login.id===p.fields.id)?{login:{...answer.login}}:null;
  if(p.op==='check')return fields(answer,['kind'],['id','host'])&&['save','update','same','never','off'].includes(answer.kind)&&(!Object.hasOwn(answer,'id')||login(answer.id))&&(!Object.hasOwn(answer,'host')||text(answer.host,1024))?{...answer}:null;
