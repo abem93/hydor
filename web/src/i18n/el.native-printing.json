@@ -1,0 +1,15 @@
+{
+  "A page is already being prepared for printing": "Μια σελίδα προετοιμάζεται ήδη για εκτύπωση",
+  "Choose an open browser tab to print": "Επιλέξτε μια ανοιχτή καρτέλα προγράμματος περιήγησης για εκτύπωση",
+  "Printing requires the owned Tauri browser": "Η εκτύπωση απαιτεί το πρόγραμμα περιήγησης Tauri της εφαρμογής",
+  "The browser returned an invalid printable PDF": "Το πρόγραμμα περιήγησης επέστρεψε μη έγκυρο εκτυπώσιμο PDF",
+  "The page changed before printing": "Η σελίδα άλλαξε πριν από την εκτύπωση",
+  "The print request expired": "Το αίτημα εκτύπωσης έληξε",
+  "The print request is no longer available": "Το αίτημα εκτύπωσης δεν είναι πλέον διαθέσιμο",
+  "The private print folder is not available": "Ο ιδιωτικός φάκελος εκτύπωσης δεν είναι διαθέσιμος",
+  "The private print folder needs cleanup": "Ο ιδιωτικός φάκελος εκτύπωσης χρειάζεται καθαρισμό",
+  "Unknown print operation": "Άγνωστη λειτουργία εκτύπωσης",
+  "The page could not be prepared for printing.": "Δεν ήταν δυνατή η προετοιμασία της σελίδας για εκτύπωση.",
+  "The printable PDF could not be opened": "Δεν ήταν δυνατό το άνοιγμα του εκτυπώσιμου PDF",
+  "Native printing is unavailable on this platform": "Η εγγενής εκτύπωση δεν είναι διαθέσιμη σε αυτή την πλατφόρμα"
+}

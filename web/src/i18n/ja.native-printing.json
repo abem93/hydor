@@ -1,0 +1,15 @@
+{
+  "A page is already being prepared for printing": "別のページを印刷用に準備中です",
+  "Choose an open browser tab to print": "印刷するブラウザの開いているタブを選んでください",
+  "Printing requires the owned Tauri browser": "印刷にはアプリ自身のTauriブラウザが必要です",
+  "The browser returned an invalid printable PDF": "ブラウザから無効な印刷用PDFが返されました",
+  "The page changed before printing": "印刷前にページが変更されました",
+  "The print request expired": "印刷リクエストの期限が切れました",
+  "The print request is no longer available": "印刷リクエストは利用できなくなりました",
+  "The private print folder is not available": "非公開の印刷フォルダを利用できません",
+  "The private print folder needs cleanup": "非公開の印刷フォルダの整理が必要です",
+  "Unknown print operation": "不明な印刷操作です",
+  "The page could not be prepared for printing.": "ページを印刷用に準備できませんでした。",
+  "The printable PDF could not be opened": "印刷用PDFを開けませんでした",
+  "Native printing is unavailable on this platform": "このプラットフォームではネイティブ印刷を利用できません"
+}

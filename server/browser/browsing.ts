@@ -15,9 +15,9 @@ import { SEEN_LEVELS, type SeenLevel } from '../../shared/seen.ts';
 import { SERP_DEFAULTS, type SerpSettings } from '../../shared/serp.ts';
 import { CONSOLE_ID } from '../agents/acp.ts';
 import { HttpError } from '../auth.ts';
-import { paths } from '../config.ts';
+import { config, paths } from '../config.ts';
 import { kvGet, kvSet, type DB } from '../db.ts';
-import { desktopChromium, onDesktop, tellDesktop } from '../desktop.ts';
+import { answerDesktop, desktopChromium, onDesktop, tellDesktop } from '../desktop.ts';
 import { helperJson } from '../helper.ts';
 import type { Deps } from '../features/types.ts';
 import { userLang } from '../language/index.ts';
@@ -74,6 +74,7 @@ import { gatherPages, type AskSource } from './snapshots.ts';
 import { sleepPass, sleepRefusal, type SleepCandidate, type SleepFacts } from './sleep.ts';
 import type { Tab } from './tab.ts';
 import { savePageExport } from './owned-page-export.ts';
+import {OwnedPrintJobs} from './owned-print-jobs.ts';
 
 const P = (req: FastifyRequest) => req.params as Record<string, string>;
 const B = (req: FastifyRequest) => (req.body ?? {}) as Record<string, any>;
@@ -887,6 +888,25 @@ let recorder: HistoryRecorder | null = null;
 
 export function browsingRoutes(d: Deps) {
   const { app, db } = d;
+  const printJobs=new OwnedPrintJobs(path.join(config.dataDir,'print-jobs'),async target=>{
+    requireDesktop();
+    const b=browserOf(BROWSING_KEY),t=b?.tabs.find(tab=>tab.targetId===target);
+    if(!b||!t)throw new HttpError(409,'Choose an open browser tab to print');
+    const session=t.s,loader=t.loaderId,url=t.url;
+    const valid=()=>{
+      if(process.env.HYDOR_DESKTOP_FLAVOR!=='tauri'||process.connected!==true||!b.chromium.ownedZoom||b.closed||browserOf(BROWSING_KEY)!==b||b.profile!==BROWSING_PROFILE||b.driver!=='user'||!b.tabs.includes(t)||t.owner!==b||t.closed||t.asleep||t.navigating||t.s!==session||t.loaderId!==loader||t.url!==url)throw new HttpError(409,'The page changed before printing');
+    };
+    valid();const bytes=await t.exportPage('pdf',valid);valid();return {bytes,title:t.title,valid};
+  });
+  answerDesktop('browser-print',async message=>{
+    if(process.env.HYDOR_DESKTOP_FLAVOR!=='tauri'||process.connected!==true)throw new HttpError(409,'Printing requires the owned Tauri browser');
+    if(message.op==='prepare')return printJobs.prepare(message.job,message.target);
+    if(message.op==='claim')return printJobs.claim(message.job);
+    if(message.op==='cancel')return printJobs.cancel(message.job);
+    throw new HttpError(400,'Unknown print operation');
+  });
+  app.addHook('onClose',async()=>printJobs.close());
+
   const kv = { get: (k: string) => kvGet(db, k), set: (k: string, v: string) => kvSet(db, k, v) };
   const key = (req: FastifyRequest) => decodeURIComponent(P(req).key);
 

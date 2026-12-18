@@ -731,6 +731,8 @@ Na página Navegador, inclusive de dentro de uma página, com Ctrl no Windows e 
   - Um site cujo zoom você mesmo ajusta mantém esse zoom enquanto o app estiver em execução.
   - Um zoom diferente do zoom da página aparece como um indicador no fim da barra de endereço, como “125%”: clique nele para voltar (o título dele diz “Voltar para 100 %”, ou para o zoom da sua página).
 - **Imprimir**: **Ctrl+P**, ou **Imprimir…** no menu ou no menu de clique com o botão direito, abre a caixa de impressão do seu computador para a página, com os planos de fundo.
+
+Na prévia do Tauri no Mac, a impressão usa uma cópia PDF fixa da página selecionada. Escolha Imprimir ou pressione ⌘P e confirme ou cancele na caixa de diálogo do sistema. Nada é enviado automaticamente a uma impressora. A cópia temporária é privada e removida depois que o aplicativo nativo a lê, ao cancelar ou após 90 segundos. O limite é de 32 MB e 10.000 páginas. Páginas suspensas, alteradas ou controladas por um agente são recusadas. Imprimir não adiciona um download ao histórico.
 - **Tela cheia**: quando um vídeo ou uma página pede para ocupar a tela, a janela do app entra em tela cheia e a página a preenche. A saída da própria página (Esc) traz a janela de volta.
 
 ### Capturas de tela e PDFs
@@ -2148,3 +2150,5 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 - “Excluir os dados de alice.github.io encerra minha sessão em bob.github.io?” (Não: os sites hospedados ficam separados.)
 
 - O que acontece com minhas extensões salvas quando abro a prévia do Tauri?
+
+- "Como imprimo uma página no Tauri sem manter cópias temporárias?"

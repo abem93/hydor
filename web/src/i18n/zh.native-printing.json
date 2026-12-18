@@ -1,0 +1,15 @@
+{
+  "A page is already being prepared for printing": "已有页面正在准备打印",
+  "Choose an open browser tab to print": "请选择要打印的已打开浏览器标签页",
+  "Printing requires the owned Tauri browser": "打印需要应用自己的 Tauri 浏览器",
+  "The browser returned an invalid printable PDF": "浏览器返回了无效的可打印 PDF",
+  "The page changed before printing": "页面在打印前已更改",
+  "The print request expired": "打印请求已过期",
+  "The print request is no longer available": "打印请求已不可用",
+  "The private print folder is not available": "私有打印文件夹不可用",
+  "The private print folder needs cleanup": "私有打印文件夹需要清理",
+  "Unknown print operation": "未知的打印操作",
+  "The page could not be prepared for printing.": "无法准备此页面进行打印。",
+  "The printable PDF could not be opened": "无法打开可打印 PDF",
+  "Native printing is unavailable on this platform": "此平台不支持原生打印"
+}

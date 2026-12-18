@@ -731,6 +731,8 @@ Auf der Seite „Browser“, auch aus einer Seite heraus, mit **Strg** unter Win
   - Eine Website, die du selbst zoomst, behält ihren Zoom, solange die App läuft.
   - Ein Zoom, der vom Seitenzoom abweicht, erscheint als Chip am Ende der Adressleiste, etwa „125 %“: Klicke darauf, um zurückzugehen (sein Titel lautet „Zurück auf 100 %“ oder dein Seitenzoom).
 - **Drucken**: **Strg+P** oder **Drucken …** im Menü oder im Rechtsklickmenü öffnet den Druckdialog deines Computers für die Seite, mit ihren Hintergründen.
+
+In der Tauri-Vorschau auf dem Mac wird eine feste PDF-Kopie der ausgewählten Seite gedruckt. Wähle Drucken oder drücke ⌘P und bestätige oder brich im Druckdialog des Systems ab. Nichts wird automatisch an einen Drucker gesendet. Die temporäre Kopie ist privat und wird entfernt, nachdem die native App sie gelesen hat, beim Abbrechen oder nach 90 Sekunden. Das Limit liegt bei 32 MB und 10.000 Seiten. Ruhende, geänderte oder von einem Agenten gesteuerte Seiten werden abgelehnt. Drucken fügt dem Verlauf keinen Download hinzu.
 - **Vollbild**: Wenn ein Video oder eine Seite den ganzen Bildschirm füllen möchte, wechselt das Fenster der App in den Vollbildmodus und die Seite füllt es aus. Der eigene Ausweg der Seite (Esc) bringt das Fenster zurück.
 
 ### Screenshots und PDFs
@@ -2148,3 +2150,5 @@ Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste los
 - „Meldet mich das Löschen der Daten für alice.github.io auch bei bob.github.io ab?“ (Nein: gehostete Websites bleiben getrennt.)
 
 - Was passiert mit meinen gespeicherten Erweiterungen, wenn ich die Tauri-Vorschau öffne?
+
+- "Wie drucke ich eine Seite in Tauri, ohne temporäre Kopien zu behalten?"

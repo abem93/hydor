@@ -108,6 +108,8 @@ import {
   newTab,
   openBrowsing,
   savePageAsPdf,
+  canPrintTab,
+  printTab,
   savePrefs,
   screenshotTab,
   setReader,
@@ -852,8 +854,8 @@ function OwnBrowser() {
         useUI.getState().set({ sideOpen: !useUI.getState().sideOpen });
       } else if (k.mod && !k.alt && k.shift && key === 't') {
         void reopenClosed();
-      } else if (k.mod && !k.alt && !k.shift && key === 'p' && active && desktopBrowser()?.print) {
-        void desktopBrowser()?.print(active.id);
+      } else if (k.mod && !k.alt && !k.shift && key === 'p' && active && canPrintTab()) {
+        void printTab(paneTarget??active.id);
       } else if (k.mod && !k.alt && k.shift && (key === 'delete' || key === 'backspace')) {
         setClearAt(true);
         s.openPanel('settings');
@@ -1093,7 +1095,7 @@ function OwnBrowser() {
         </IconButton>
       </div>
       <MenuSep />
-      <MenuItem icon={<Printer size={14} />} disabled={!tab || !canHand || !desktopBrowser()?.print} hint={mobile ? undefined : <Kbd>{MOD}P</Kbd>} onClick={() => (setMenu(false), tab && void desktopBrowser()?.print(tab.id))}>
+      <MenuItem icon={<Printer size={14} />} disabled={!tab || !canHand || !canPrintTab()} hint={mobile ? undefined : <Kbd>{MOD}P</Kbd>} onClick={() => (setMenu(false), tab && void printTab(tab.id))}>
         Print…
       </MenuItem>
       <MenuItem icon={<Camera size={14} />} submenu disabled={!tab || !canAsk || (!capture && !savePdf)} onClick={() => setMenuSub('capture')}>

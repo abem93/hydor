@@ -731,6 +731,8 @@ On the Browser page, from inside a page too, with Ctrl on Windows and Linux and 
   - A site you zoom yourself keeps its zoom while the app runs.
   - A zoom that differs from the page zoom shows as a chip at the end of the address bar, such as "125%": click it to go back (its title reads "Back to 100 %", or your page zoom).
 - **Print**: **Ctrl+P**, or **Print…** in the menu or the right-click menu, opens your computer's print dialog for the page, with its backgrounds.
+
+In the Tauri preview on Mac, printing uses a fixed PDF snapshot of the selected page. Choose Print or press ⌘P, then confirm or cancel in the system print dialog. Nothing is sent to a printer automatically. The temporary copy is private and is removed after the native app reads it, on cancellation, or after 90 seconds. Printing is limited to 32 MB and 10,000 pages. A sleeping, changed or agent-controlled page is refused. Printing does not add a download to history.
 - **Full screen**: when a video or a page asks to fill the screen, the app's window goes full screen and the page fills it. The page's own way out (Esc) brings the window back.
 
 ### Screenshots and PDFs
@@ -2149,3 +2151,5 @@ Stop also waits for a button held between tool calls to be released. Another ses
 - “Does deleting data for alice.github.io sign me out of bob.github.io?” (No: hosted sites are kept separate.)
 
 - What happens to my saved extensions when I open the Tauri preview?
+
+- "How do I print a page in Tauri without keeping temporary copies?"

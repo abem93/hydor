@@ -1,0 +1,15 @@
+{
+  "A page is already being prepared for printing": "Une page est déjà en préparation pour l’impression",
+  "Choose an open browser tab to print": "Choisissez un onglet ouvert du navigateur à imprimer",
+  "Printing requires the owned Tauri browser": "L’impression nécessite le navigateur Tauri de l’application",
+  "The browser returned an invalid printable PDF": "Le navigateur a renvoyé un PDF imprimable non valide",
+  "The page changed before printing": "La page a changé avant l’impression",
+  "The print request expired": "La demande d’impression a expiré",
+  "The print request is no longer available": "La demande d’impression n’est plus disponible",
+  "The private print folder is not available": "Le dossier privé d’impression n’est pas disponible",
+  "The private print folder needs cleanup": "Le dossier privé d’impression doit être nettoyé",
+  "Unknown print operation": "Opération d’impression inconnue",
+  "The page could not be prepared for printing.": "Impossible de préparer la page pour l’impression.",
+  "The printable PDF could not be opened": "Impossible d’ouvrir le PDF imprimable",
+  "Native printing is unavailable on this platform": "L’impression native n’est pas disponible sur cette plateforme"
+}

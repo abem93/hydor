@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import crypto from 'node:crypto';
+import {OwnedPrintJobs} from './owned-print-jobs.ts';
+const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-print-jobs-test-'));
+const pdf=Buffer.from('%PDF-1.4\nGenerated fixture only.\n%%EOF\n');
+const id=()=>crypto.randomUUID();
+try{
+ let current=true,now=1000;
+ const root=path.join(scratch,'jobs'),capture=async()=>({bytes:pdf,title:'Generated printable page',valid:()=>{if(!current)throw Error('Generated document changed');}});
+ const jobs=new OwnedPrintJobs(root,capture,()=>now),first=id();
+ const receipt=await jobs.prepare(first,'generated-tab');assert.deepEqual(Object.keys(receipt).sort(),['bytes','job','sha256','title']);assert.equal(receipt.sha256,crypto.createHash('sha256').update(pdf).digest('hex'));
+ const file=path.join(root,first,'page.pdf');assert(fs.readFileSync(file).equals(pdf));assert.equal(fs.statSync(file).mode&0o777,0o600);assert.equal(fs.statSync(path.dirname(file)).mode&0o777,0o700);
+ await assert.rejects(jobs.prepare(id(),'another-tab'),/already being prepared/);assert.throws(()=>jobs.claim(id()),/no longer available/);assert(fs.existsSync(file));
+ assert.deepEqual(jobs.claim(first),{ready:true});assert(!fs.existsSync(file));assert.throws(()=>jobs.claim(first),/no longer available/);
+ const second=id();await jobs.prepare(second,'generated-tab');current=false;assert.throws(()=>jobs.claim(second),/Generated document changed/);assert(!fs.existsSync(path.join(root,second)));current=true;
+ const third=id();await jobs.prepare(third,'generated-tab');jobs.cancel(third);assert(!fs.existsSync(path.join(root,third)));assert.deepEqual(jobs.cancel(third),{removed:true});
+ await assert.rejects(jobs.prepare('../escape','generated-tab'),/Choose an open/);await assert.rejects(jobs.prepare(id(),'../escape'),/Choose an open/);
+ const expired=id();await jobs.prepare(expired,'generated-tab');now+=91_000;assert.throws(()=>jobs.claim(expired),/expired/);assert(!fs.existsSync(path.join(root,expired)));now=1000;
+ const corrupt=id(),corruptDir=path.join(root,corrupt);fs.mkdirSync(corruptDir,{mode:0o700});fs.writeFileSync(path.join(corruptDir,'job.json'),'null',{mode:0o600});
+ const old=id(),oldDir=path.join(root,old);fs.mkdirSync(oldDir,{mode:0o700});fs.writeFileSync(path.join(oldDir,'job.json'),JSON.stringify({schema:1,id:old,expires:900}),{mode:0o600});fs.writeFileSync(path.join(oldDir,'page.pdf'),pdf,{mode:0o600});
+ const unknown=path.join(root,'user-file.txt');fs.writeFileSync(unknown,'Generated unknown file');const fourth=id();await jobs.prepare(fourth,'generated-tab');assert(!fs.existsSync(oldDir));assert(fs.existsSync(unknown));jobs.close();assert(!fs.existsSync(path.join(root,fourth)));await assert.rejects(jobs.prepare(id(),'generated-tab'),/already being prepared/);
+ const missing=path.join(scratch,'stale');let release:((value:any)=>void)|undefined;const stale=new OwnedPrintJobs(missing,()=>new Promise(resolve=>{release=resolve;}));const pending=stale.prepare(id(),'generated-tab');stale.close();release!({bytes:pdf,title:'Generated',valid:()=>{}});await assert.rejects(pending,/no longer available/);assert.equal(fs.readdirSync(missing).length,0);
+ const cancelledRoot=path.join(scratch,'cancelled');let finish:((value:any)=>void)|undefined;const cancelled=new OwnedPrintJobs(cancelledRoot,()=>new Promise(resolve=>{finish=resolve;}));const cancelledId=id(),cancelling=cancelled.prepare(cancelledId,'generated-tab');cancelled.cancel(cancelledId);finish!({bytes:pdf,title:'Generated',valid:()=>{}});await assert.rejects(cancelling,/no longer available/);assert.deepEqual(fs.readdirSync(cancelledRoot),[]);
+ const bad=new OwnedPrintJobs(path.join(scratch,'bad'),async()=>({bytes:Buffer.from('not a PDF'),title:'Generated',valid:()=>{}}));await assert.rejects(bad.prepare(id(),'generated-tab'),/invalid printable PDF/);
+ const unsafe=path.join(scratch,'unsafe'),outside=path.join(scratch,'outside');fs.mkdirSync(outside);fs.symlinkSync(outside,unsafe);const escaped=new OwnedPrintJobs(unsafe,capture);await assert.rejects(escaped.prepare(id(),'generated-tab'),/private print folder/);assert.deepEqual(fs.readdirSync(outside),[]);
+ console.log('PASS private print jobs: fixed paths, private files, bounded admission, one-use claims, stale-document refusal, cancellation/shutdown, safe expired cleanup and no public file paths.');
+}finally{fs.rmSync(scratch,{recursive:true,force:true});}

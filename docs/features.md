@@ -3828,3 +3828,5 @@ The Tauri preview preserves extension records and choices but does not auto-load
 The Tauri development candidate supports explicit extension permission review and fixed-copy activation in the owned personal Browser, including pinning, scoped toolbar actions and revocation. Legacy preferences do not grant execution. Agent/private activation, popup compatibility and badges remain unfinished; this is not full Electron parity or an installed release.
 
 On narrow session panes, Options can show its sliders icon while the context meter stays separate. Action controls wrap so Send and Stop remain usable.
+
+The Tauri Mac preview prints the selected personal-browser page through a private PDF snapshot and the system print dialog. You confirm or cancel; temporary copies are removed and no download history is added.

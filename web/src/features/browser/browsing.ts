@@ -225,6 +225,14 @@ export async function screenshotTab(id: string, whole: boolean) {
   }
 }
 
+const nativePrint = () => (window as unknown as {hydorDesktop?:{printPage?:(target:string)=>Promise<unknown>}}).hydorDesktop?.printPage;
+export const canPrintTab=():boolean=>!machineId&&(!!desktopBrowser()?.print||typeof nativePrint()==='function');
+/** Native printing of a fixed page snapshot, with the system dialog kept in the owned app. */
+export async function printTab(id:string){
+  if(machineId)return;
+  try{const print=nativePrint();if(print)await print(id);else await desktopBrowser()?.print?.(id);}catch(error){toastError(error);}
+}
+
 /** A tab's page as a PDF file in Downloads. */
 export async function savePageAsPdf(id: string) {
   try {
