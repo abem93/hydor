@@ -12,11 +12,14 @@ import { sendToSession, startWithMarkup, WORDS } from '../markup/send';
 import type { MarkupSurface, MarkupTarget } from '../markup/surface';
 import { useBrowserAsk } from './BrowserAsk';
 import { desktopBrowser } from './PageView';
+import { streamedBrowserHere } from './browsing';
+import {post,enc} from '../../lib/api';
 
 /** Whether this window can mark up one of your own tabs (the desktop app that has the bridge for it). */
-export const canMarkUp = () => !!desktopBrowser()?.markupBegin;
+export const canMarkUp = () => !!desktopBrowser()?.markupBegin || streamedBrowserHere();
 
 interface Begun {
+  token?: string;
   picture: string;
   w: number;
   h: number;
@@ -30,11 +33,11 @@ function Layer({ tab, begun, area, onClose, onSent }: { tab: Pick<BrowserTab, 'i
   const at = useBrowserAsk((s) => s.byTab[tab.id]);
   const asked = at?.key ?? null;
   const surface = useMemo<MarkupSurface>(() => {
-    const bridge = desktopBrowser()!;
+    const bridge = desktopBrowser();
     return {
       size: { w: begun.w, h: begun.h },
       backdrop: begun.picture,
-      pick: async (x, y, level) => ((await bridge.markupPick?.(tab.id, x, y, level)) as import('@shared/markup').MarkPart | null) ?? null,
+      pick: async (x, y, level) => begun.token ? (await post<{part:import('@shared/markup').MarkPart|null}>(`/api/browser/browsing/tabs/${enc(tab.id)}/markup`,{op:'pick',token:begun.token,x,y,level})).part : ((await bridge?.markupPick?.(tab.id, x, y, level)) as import('@shared/markup').MarkPart | null) ?? null,
       picture: async () => begun.picture,
       page: async () => ({ url: begun.url, title: begun.title, scrollY: begun.scrollY }),
     };
@@ -83,7 +86,7 @@ export function BrowserMarkup({ tab, area, onClose, onSent }: { tab: Pick<Browse
     let alive = true;
     void (async () => {
       try {
-        const r = (await desktopBrowser()?.markupBegin?.(tab.id)) ?? null;
+        const r = streamedBrowserHere() ? await post<Begun>(`/api/browser/browsing/tabs/${enc(tab.id)}/markup`,{op:'begin'}) : (await desktopBrowser()?.markupBegin?.(tab.id)) ?? null;
         if (!alive) return;
         if (!r) {
           toast(tr('This page cannot be marked up here. Open a web page of your own tabs.'));

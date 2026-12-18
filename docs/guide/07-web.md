@@ -650,6 +650,8 @@ The limits:
 
 ### Mark up a page
 
+In the Tauri preview, Mark up also works on a normal tab in your own Browser. The picture stays in memory until you send it. If the page navigates, scrolls, changes zoom or resizes, start Mark up again before picking another part. Private tabs and tabs controlled by an agent cannot be marked up.
+
 **Mark up** shows an agent what you mean: you pick parts of a page, draw on it and write a note beside each mark, and the agent gets a picture of the page with your marks on it and what each picked part is. It works in the desktop app's Browser page, in a web app's pane (beside a conversation, or on the app's own page) and in Preview.
 
 1. Press **Mark up**: the pen button in the Browser page's bar (on one of your own tabs showing a web page: not a private tab, and not in [Split view](/guide/web#split-view)), **Mark up** in a web app's pane (with **Technical details** on), or the pen button above the page in [Preview](/guide/files-git#look-at-a-dev-server-with-preview).
@@ -2032,6 +2034,7 @@ Stop also waits for a button held between tool calls to be released. Another ses
 
 - How do I change page zoom or export a PNG or PDF in Tauri?
 
+- How do I mark up a page in Tauri, and when should I start again?
 - How do I save or dismiss a sign-in from the password bar in Tauri?
 - Where do I open my own Browser in the Tauri preview, and which tools are still being completed?
 - How does Tauri pause a browser tab without reloading its page?

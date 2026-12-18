@@ -650,6 +650,8 @@ Die Grenzen:
 
 ### Eine Seite markieren
 
+In der Tauri-Vorschau funktioniert Mark up auch in einem normalen Tab deines eigenen Browsers. Das Bild bleibt im Speicher, bis du es sendest. Wenn die Seite navigiert, scrollt, den Zoom ändert oder ihre Größe ändert, starte Mark up erneut, bevor du einen weiteren Teil auswählst. Private und von einem Agenten gesteuerte Tabs können nicht markiert werden.
+
 **Markieren** zeigt einem Agenten, was du meinst: Du wählst Teile einer Seite, zeichnest darauf und schreibst zu jeder Markierung eine Notiz, und der Agent bekommt ein Bild der Seite mit deinen Markierungen darauf und die Angabe, was jeder gewählte Teil ist. Es funktioniert auf der Browser-Seite der Desktop-App, im Bereich einer Web-App (neben einer Unterhaltung oder auf der eigenen Seite der App) und in der Vorschau.
 
 1. Drücke **Markieren**: die Stiftschaltfläche in der Leiste der Browser-Seite (bei einem deiner eigenen Tabs, der eine Webseite zeigt: nicht bei einem privaten Tab und nicht in der [Geteilten Ansicht](/guide/web#split-view)), **Markieren** im Bereich einer Web-App (mit eingeschalteten **Technischen Details**) oder die Stiftschaltfläche über der Seite in der [Vorschau](/guide/files-git#look-at-a-dev-server-with-preview).
@@ -2137,4 +2139,5 @@ Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste los
 
 - „Warum zeigt die Importvorschau noch den alten Dateiinhalt?“ (sie verwendet die Kopie vom Zeitpunkt der Dateiauswahl; wähle die Datei erneut aus, um den bearbeiteten Export zu verwenden, ohne seinen Inhalt an einen Agenten zu senden)
 
+- Wie markiere ich eine Seite in Tauri, und wann muss ich neu beginnen?
 - „Meldet mich das Löschen der Daten für alice.github.io auch bei bob.github.io ab?“ (Nein: gehostete Websites bleiben getrennt.)

@@ -650,6 +650,8 @@ Les limites :
 
 ### Annoter une page
 
+Dans la préversion Tauri, Mark up fonctionne aussi dans un onglet normal de votre propre navigateur. L’image reste en mémoire jusqu’à son envoi. Si la page change d’adresse, défile, change de zoom ou de taille, relancez Mark up avant de sélectionner une autre partie. Les onglets privés ou contrôlés par un agent ne peuvent pas être annotés.
+
 **Annoter** montre à un agent ce que vous voulez dire : vous choisissez des parties d’une page, dessinez dessus et écrivez une note à côté de chaque annotation, et l’agent reçoit une image de la page avec vos annotations et ce qu’est chaque partie choisie. Cela fonctionne dans la page Navigateur de l’app de bureau, dans le volet d’une app web (à côté d’une conversation, ou sur la page propre à l’app) et dans l’Aperçu.
 
 1. Appuyez sur **Annoter** : le bouton en forme de stylo dans la barre de la page Navigateur (sur l’un de vos propres onglets affichant une page web : pas un onglet privé, et pas dans la [Vue partagée](/guide/web#split-view)), **Annoter** dans le volet d’une app web (avec **Détails techniques** activé), ou le bouton en forme de stylo au-dessus de la page dans l’[Aperçu](/guide/files-git#look-at-a-dev-server-with-preview).
@@ -2137,4 +2139,5 @@ Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’o
 
 - « Pourquoi l’aperçu d’importation affiche-t-il encore l’ancien contenu ? » (il utilise la copie prise lors du choix du fichier ; choisissez-le de nouveau pour utiliser la version modifiée, sans envoyer son contenu à un agent)
 
+- Comment annoter une page dans Tauri et quand faut-il recommencer ?
 - « Supprimer les données de alice.github.io me déconnecte-t-il de bob.github.io ? » (Non : les sites hébergés restent séparés.)

@@ -1299,7 +1299,7 @@ function OwnBrowser() {
                     Ask
                   </Button>
                 )}
-                {!mobile && native && canMarkUp() && (
+                {!mobile && canMarkUp() && (
                   <IconButton label="Mark up" active={marking} disabled={!canAsk || priv || !!tab?.asleep || !!split} onClick={() => setMarking((m) => !m)}>
                     <PenLine size={16} />
                   </IconButton>

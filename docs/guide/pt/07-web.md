@@ -650,6 +650,8 @@ Os limites:
 
 ### Marcar uma página
 
+Na prévia do Tauri, Mark up também funciona em uma aba normal do seu próprio navegador. A imagem fica na memória até você enviá-la. Se a página navegar, rolar, mudar de zoom ou de tamanho, reinicie Mark up antes de selecionar outra parte. Abas privadas ou controladas por um agente não podem receber anotações.
+
 **Marcar** mostra a um agente o que você quer dizer: você escolhe partes de uma página, desenha sobre ela e escreve uma nota ao lado de cada marcação, e o agente recebe uma imagem da página com as suas marcações e o que é cada parte escolhida. Funciona na página Navegador do app para desktop, no painel de um app da web (ao lado de uma conversa, ou na própria página do app) e na Prévia.
 
 1. Clique em **Marcar**: o botão de caneta na barra da página Navegador (em uma das suas abas que mostra uma página da web: não uma aba privada, e não na [Tela dividida](/guide/web#split-view)), **Marcar** no painel de um app da web (com **Detalhes técnicos** ativado), ou o botão de caneta acima da página na [Prévia](/guide/files-git#look-at-a-dev-server-with-preview).
@@ -2137,4 +2139,5 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 
 - “Por que a prévia de importação ainda mostra o conteúdo antigo?” (ela usa a cópia feita quando você escolheu o arquivo; escolha-o novamente para usar a versão editada, sem enviar o conteúdo a um agente)
 
+- Como anoto uma página no Tauri e quando devo recomeçar?
 - “Excluir os dados de alice.github.io encerra minha sessão em bob.github.io?” (Não: os sites hospedados ficam separados.)

@@ -1,5 +1,6 @@
 import {HttpError} from '../auth.ts';
 import {clearOwnedSite} from './owned-site-data.ts';
+import {beginOwnedMarkup} from './owned-markup.ts';
 // One tab of a session's browser: its page target over CDP, what it is loading, its dialogs, and what
 // the agent does in it (one action at a time): read it as an outline, look at it, click, type, scroll.
 import type { BrowserDialog, TabTranslation } from '../../shared/browser.ts';
@@ -783,6 +784,16 @@ export class Tab {
       if(this.closed||this.asleep||this.navigating||this.s!==session||this.loaderId!==loader||this.url!==url||this.owner!==owner)throw new Error('The tab changed during the page export');
     };
     return this.inTurn(()=>capturePageExport(session,kind,this.viewport.scale,guard));
+  }
+
+  /** Annotation capture and point reads share the pane's capture/resize queue. */
+  markupSession(owns:()=>void) {
+    const session=this.s,loader=this.loaderId,url=this.url,owner=this.owner;
+    const guard=()=>{owns();if(this.closed||this.asleep||this.navigating||this.s!==session||this.loaderId!==loader||this.url!==url||this.owner!==owner)throw new HttpError(409,'The tab changed; start Mark up again');};
+    return this.inTurn(async()=>{
+      const markup=await beginOwnedMarkup(this,guard);
+      return {...markup,pick:(x:unknown,y:unknown,level:unknown)=>this.inTurn(()=>markup.pick(x,y,level))};
+    });
   }
 
   /** Serialize deletion with pane operations and refuse any change of authority or document. */

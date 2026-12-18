@@ -1477,6 +1477,34 @@ export function browsingRoutes(d: Deps) {
     }finally{exporting=false;}
   });
 
+  const markupSessions=new Map<string,{tab:Tab;expires:number;pick:(x:unknown,y:unknown,level:unknown)=>Promise<import('../../shared/markup.ts').MarkPart|null>}>();
+  let markupBusy=false;
+  app.post('/api/browser/browsing/tabs/:id/markup',async(req)=>{
+    requireDesktop();
+    if(process.env.HYDOR_DESKTOP_FLAVOR!=='tauri'||process.env.HYDOR_OWNED_BROWSER!=='streamed'||process.connected!==true)throw new HttpError(409,'Mark up uses the owned Tauri browser');
+    const b=browserOf(BROWSING_KEY),t=b?.tabs.find(tab=>tab.targetId===P(req).id&&!tab.closed&&!tab.asleep);
+    if(!b||!t)throw new HttpError(404,'The browser tab is not open');
+    const owns=()=>{if(b.closed||browserOf(BROWSING_KEY)!==b||b.profile!==BROWSING_PROFILE||b.chromium.native||b.driver!=='user'||!b.tabs.includes(t)||t.owner!==b||t.incognito)throw new HttpError(409,'Take over a normal tab of your own browser first');};
+    owns();
+    if(markupBusy)throw new HttpError(409,'Mark up is busy');
+    markupBusy=true;
+    try {
+      for(const [id,entry] of markupSessions)if(entry.expires<Date.now()||entry.tab.closed)markupSessions.delete(id);
+      const body=B(req);
+      if(body.op==='begin'){
+        for(const [id,entry] of markupSessions)if(entry.tab===t)markupSessions.delete(id);
+        if(markupSessions.size>=8)throw new HttpError(429,'Close an earlier Mark up page first');
+        const result=await t.markupSession(owns),token=crypto.randomBytes(24).toString('hex');
+        markupSessions.set(token,{tab:t,expires:Date.now()+5*60_000,pick:result.pick});
+        return {...result.begun,token};
+      }
+      if(body.op!=='pick'||typeof body.token!=='string')throw new HttpError(400,'Choose begin or pick');
+      const entry=markupSessions.get(body.token);
+      if(!entry||entry.tab!==t)throw new HttpError(409,'Start Mark up again');
+      return {part:await entry.pick(body.x,body.y,body.level)};
+    }finally{markupBusy=false;}
+  });
+
   let clearingSite=false;
   app.post('/api/browser/browsing/tabs/:id/clear-site',async(req)=>{
     requireDesktop();

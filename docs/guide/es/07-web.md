@@ -650,6 +650,8 @@ Los límites:
 
 ### Marcar una página
 
+En la vista previa de Tauri, Mark up también funciona en una pestaña normal de tu propio navegador. La imagen permanece en memoria hasta que la envíes. Si la página navega, se desplaza, cambia de zoom o de tamaño, inicia Mark up de nuevo antes de seleccionar otra parte. No se pueden anotar pestañas privadas ni controladas por un agente.
+
 **Marcar** muestra a un agente lo que quieres decir: eliges partes de una página, dibujas sobre ella y escribes una nota junto a cada marca, y el agente recibe una imagen de la página con tus marcas y qué es cada parte elegida. Funciona en la página Navegador de la app de escritorio, en el panel de una app web (junto a una conversación, o en la propia página de la app) y en Vista previa.
 
 1. Pulsa **Marcar**: el botón del lápiz en la barra de la página Navegador (en una de tus propias pestañas que muestre una página web: no una pestaña privada, ni en [Vista dividida](/guide/web#split-view)), **Marcar** en el panel de una app web (con **Detalles técnicos** activado), o el botón del lápiz sobre la página en [Vista previa](/guide/files-git#look-at-a-dev-server-with-preview).
@@ -2137,4 +2139,5 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 
 - “¿Por qué la vista previa de importación sigue mostrando el contenido anterior?” (usa la copia tomada al elegir el archivo; vuelve a elegirlo para usar la versión editada, sin enviar su contenido a un agente)
 
+- ¿Cómo anoto una página en Tauri y cuándo debo empezar de nuevo?
 - “¿Borrar los datos de alice.github.io cierra mi sesión en bob.github.io?” (No: los sitios alojados se mantienen separados.)

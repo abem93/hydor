@@ -1,0 +1,15 @@
+# Owned Tauri Browser markup
+
+This is an isolated preview milestone, not a full Electron-parity or installation claim. The installed application, actual data, connections, Keychain, OS clipboard and reviews are untouched.
+
+## Verified gap and adaptation
+
+The existing Browser markup component required Electron’s page bridge and the toolbar required a native Electron page. The exact 3365c1af candidate failed the generated native acceptance assertion `owned Tauri exposes the real Mark up button` (`/tmp/hydor-node22-7ds2pe0s/run.log`). It had already passed its other packaged core, vault and Personal Browser scenarios. This change reuses the existing annotation editor, canonical read-only page picker and bounded PNG capture. It does not fabricate an Electron bridge or use the computer/OS screenshot capability.
+
+The supervised IPC-backed Tauri host gate and normal owned browsing profile are required. A five-minute, opaque, tab-bound capture token selects the snapshot; there are at most eight live entries and one running markup operation. Captures and element reads share the tab’s resize/capture queue. Ownership, browser identity, user control, tab/session/document, URL, pending navigation, private state, scroll, dimensions, zoom and device-scale geometry are checked. Points and ancestor levels are bounded. Capture uses the existing PNG byte/pixel limits. Private and agent-controlled tabs are refused. No URL, JavaScript, filesystem output path, profile or CDP method is accepted from a request.
+
+The browser remains alive under a still image, as in Electron; dynamic DOM changes within the same stationary document are possible. This is annotation, not a deterministic DOM snapshot. Nothing goes to an agent until the user explicitly sends the existing editor’s output. Capture images stay in frontend memory; no screenshot file or clipboard write is introduced. A stale capture requires starting markup again. Full QA-note submission to a real provider, physical OS features, SDK/license review and live data handoff remain separate gates.
+
+## Validation
+
+The initial boundary regression caught a viewport-only change not covered by the pane snapshot; both actual viewport and pane geometry are now fenced. `/tmp/hydor-node22-6ib6x0o7/run.log` passes types and the markup, shared picker and guide suites after that correction. Final native and cross-platform proof is recorded after the candidate build; it is not inferred from unit tests.

@@ -35,6 +35,7 @@
   await call('/api/browser/browsing/tabs/'+encodeURIComponent(privateTab.id),undefined,'DELETE');
   await call('/api/browser/browsing/tabs',{url:fixture.pageOrigin+'/a?fresh-private-zoom',private:true});
   const freshPrivate=await wait(async()=> (await view()).tabs.find(t=>t.private&&t.title==='Generated Alpha'),'fresh private zoom fixture');assert(freshPrivate.zoom===1,'last private tab closing clears private choices');
+  const privateMarkup=await fetch('/api/browser/browsing/tabs/'+freshPrivate.id+'/markup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'begin'})});assert(privateMarkup.status===409,'private markup refused');
   await call('/api/browser/browsing/tabs/'+encodeURIComponent(freshPrivate.id),undefined,'DELETE');
   await call('/api/browser/sessions/browsing/tab',{id:alpha.id});
   // A hidden native proof window cannot start a visibility-gated cast. Lease this exact fixture tab explicitly.
@@ -62,6 +63,19 @@
   document.querySelector('button[aria-label="Match case"]').click();
   await wait(()=>findInput.parentElement.textContent.includes('2 matches'),'find bar match case reaches real Chromium');
   document.querySelector('button[aria-label="Close"]').click();
+  assert(document.querySelector('button[aria-label="Mark up"]'),'owned Tauri exposes the real Mark up button');
+  document.querySelector('button[aria-label="Mark up"]').click();
+  const markupClose=await wait(()=>document.querySelector('button[aria-label="Leave Mark up"]'),'real annotation editor opens');
+  assert(document.querySelector('input[aria-label="Say what to change (optional)"]'),'existing annotation notes editor');
+  markupClose.click();await wait(()=>!document.querySelector('button[aria-label="Leave Mark up"]'),'leaving sends nothing');
+  const markupPath='/api/browser/browsing/tabs/'+alpha.id+'/markup';
+  const markup=await call(markupPath,{op:'begin'});assert(markup.picture.startsWith('data:image/png;base64,')&&markup.w>0&&markup.h>0,'actual bounded markup capture');
+  const picked=await call(markupPath,{op:'pick',token:markup.token,x:20,y:20,level:0});assert(picked.part?.selector&&picked.part?.rect,'real canonical element picker');
+  const invalid=await fetch(markupPath,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'pick',token:markup.token,x:-1,y:20,level:0})});assert(invalid.status===400,'out-of-page point denied');
+  const other=await fetch('/api/browser/browsing/tabs/'+bravo.id+'/markup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'pick',token:markup.token,x:20,y:20,level:0})});assert(other.status===409,'markup capture bound to its exact tab');
+  await call('/api/browser/browsing/tabs/'+alpha.id+'/zoom',{op:'in'});
+  const staleMarkup=await fetch(markupPath,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'pick',token:markup.token,x:20,y:20,level:0})});assert(staleMarkup.status===409,'zoom invalidates old markup');
+  await call('/api/browser/browsing/tabs/'+alpha.id+'/zoom',{op:'reset'});
   const exportResults=[],originalFetch=window.fetch;
   window.fetch=async(...args)=>{const response=await originalFetch.apply(window,args);if(String(args[0]).includes('/export'))exportResults.push({status:response.status,result:await response.clone().json()});return response;};
   try{
@@ -167,7 +181,7 @@
   for(const tab of siteTabs)await call('/api/browser/browsing/tabs/'+tab.id,undefined,'DELETE');
   await call('/api/browser/sessions/browsing/tab',{id:alpha.id});
   assert((await list()).logins.length===2,'site deletion preserves encrypted saved logins');
-  const result={siteDataIsolation:true,siteDataConfirmation:true,siteDataChangedPageDenied:true,uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,pendingNever:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,pageExports:true,splitFocus:true,splitAddress:true,splitFind:true,splitRapidFocus:true,layoutZoom:true,privateZoom:true,zoomMenu:true,zoomKeys:true,zoomDefault:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
+  const result={markupPrivateDenied:true,markupEditor:true,markupCapture:true,markupPick:true,markupTabFence:true,markupZoomFence:true,siteDataIsolation:true,siteDataConfirmation:true,siteDataChangedPageDenied:true,uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,pendingNever:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,pageExports:true,splitFocus:true,splitAddress:true,splitFind:true,splitRapidFocus:true,layoutZoom:true,privateZoom:true,zoomMenu:true,zoomKeys:true,zoomDefault:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
   sessionStorage.setItem('personal-proof',JSON.stringify(result));location.reload();
  }catch(error){let browserState,snapshot,fields;try{browserState=await view();const target=browserState.tabs?.[0]?.id;if(target){snapshot=await call('/api/browser/browsing/tabs/'+target+'/snapshot',{});fields=await invoke('tab',{target});}}catch{}window.__hydorScratchProof={done:true,ok:false,error:String(error.message||error),browserState,snapshot,fields,path:location.pathname,body:document.body.innerText.slice(0,700),keychainUsed:false};}
 })();
