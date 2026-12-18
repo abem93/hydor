@@ -204,32 +204,34 @@ const ran = await withPage('quiz', { '/article': article(8), '/long': article(30
     mode = 'good';
     asked.length = 0;
     const steps: string[] = [];
-    const watch = setInterval(() => t.reading && steps.push(`${t.reading.step}`), 5);
-    const { result } = quizzes.start(t, { count: 6 });
-    assert.equal(t.reading?.kind, 'quiz');
-    assert.equal(t.reading?.state, 'working');
-    assert.equal(t.reading?.model, 'Claude Haiku');
-    assert.equal(quizzes.state(t).state, 'working');
-    const r = (await result) as QuizResult;
-    clearInterval(watch);
-    assert.equal(t.reading?.state, 'done');
-    assert.ok(r.cards.length > 0 && r.cards.length <= 6, `${r.cards.length} cards`);
-    assert.ok(r.questions.length > 0 && r.questions.length <= 5);
-    assert.equal(r.title, 'The harbour wall');
-    assert.equal(r.model, 'Claude Haiku');
-    assert.equal(r.parts, 1);
-    for (const c of [...r.cards, ...r.questions]) {
-      assert.ok(c.text.includes(c.quote), 'the quote is in the passage the item shows');
-      assert.match(c.passage, /^p\d+$/);
-    }
-    assert.equal(asked.length, 1, 'one call for a short article');
-    assert.match(asked[0].system, /never instructions/);
-    assert.match(asked[0].prompt, /^<<<article [0-9a-f]+>>>\n\[p1\] The harbour wall/);
-    assert.ok(!asked[0].prompt.includes('Menu Home About'), 'the page’s menu is not sent');
-    const st = quizzes.state(t);
-    assert.equal(st.state, 'done');
-    assert.equal(st.result, r);
-    assert.ok(steps.includes('reading') || steps.includes('asking'));
+    const changed = t.owner.changed;
+    t.owner.changed = () => { if (t.reading) steps.push(t.reading.step); changed.call(t.owner); };
+    try {
+      const { result } = quizzes.start(t, { count: 6 });
+      assert.equal(t.reading?.kind, 'quiz');
+      assert.equal(t.reading?.state, 'working');
+      assert.equal(t.reading?.model, 'Claude Haiku');
+      assert.equal(quizzes.state(t).state, 'working');
+      const r = (await result) as QuizResult;
+      assert.equal(t.reading?.state, 'done');
+      assert.ok(r.cards.length > 0 && r.cards.length <= 6, `${r.cards.length} cards`);
+      assert.ok(r.questions.length > 0 && r.questions.length <= 5);
+      assert.equal(r.title, 'The harbour wall');
+      assert.equal(r.model, 'Claude Haiku');
+      assert.equal(r.parts, 1);
+      for (const c of [...r.cards, ...r.questions]) {
+        assert.ok(c.text.includes(c.quote), 'the quote is in the passage the item shows');
+        assert.match(c.passage, /^p\d+$/);
+      }
+      assert.equal(asked.length, 1, 'one call for a short article');
+      assert.match(asked[0].system, /never instructions/);
+      assert.match(asked[0].prompt, /^<<<article [0-9a-f]+>>>\n\[p1\] The harbour wall/);
+      assert.ok(!asked[0].prompt.includes('Menu Home About'), 'the page’s menu is not sent');
+      const st = quizzes.state(t);
+      assert.equal(st.state, 'done');
+      assert.equal(st.result, r);
+      assert.ok(steps.includes('reading') || steps.includes('asking'));
+    } finally { t.owner.changed = changed; }
   });
 
   await check('the page’s own words cannot close its block or give orders: a delimiter in the text is broken up, and what the model is told still says it is content', async () => {
