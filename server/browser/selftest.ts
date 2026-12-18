@@ -675,7 +675,8 @@ async function main() {
     assert.deepEqual([marks[0].x, marks[0].y], [shown[0].x, shown[0].y]);
     assert.ok(marks[1].box, 'with the field');
     // Nobody watching: nothing glides, nothing waits.
-    b.watchUntil = 0;
+    for (const viewer of ['', 'folded', 'opened']) await b.unwatch(viewer);
+    assert.equal(b.watched, false, 'The viewer lease is closed before checking the unwatched pointer');
     events.length = 0;
     const t1 = Date.now();
     await act(ctx, [{ action: 'click', id: box }], false);
