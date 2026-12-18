@@ -276,6 +276,8 @@ test('rules: reading is free; changes ask; risky ones every time; some are never
   assert.equal(lv('PUT', '/api/budget/claude:x'), 'ask', 'a spending cap: a card every time');
   for (const [m, p] of [
     ['POST', '/api/auth/password'],
+    ['POST', '/api/browser/sessions/claude%3Agenerated/context'],
+    ['GET', '/api/browser/sessions/browsing/context'],
     ['GET', '/api/fs/read'],
     ['POST', '/api/terminals'],
     ['POST', '/api/git/push'],

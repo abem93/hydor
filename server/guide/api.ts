@@ -38,6 +38,7 @@ const APP_MAIL = 'This lets a web app send mail from your account, in your name,
 
 /** The first rule that matches decides. */
 const RULES: Rule[] = [
+  ['*', /^\/api\/browser\/sessions\/[^/]+\/context$/, 'refuse', 'The context menu is for the person driving the browser. Use your own browser tools with the session’s approvals.'],
   // Never an agent's.
   ['POST', /^\/api\/wiki\/migration\/apply$/, 'refuse', 'The user chooses wiki folder moves in Settings.'],
   // An evaluation is how the person keeps score: agents read it, ask for scores and put sealed files back.

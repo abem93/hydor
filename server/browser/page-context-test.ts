@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {PageContextMenus,contextScript} from './page-context.ts';
+let now=0,valid=true,calls=0;const owner={},tab={},other={};
+const context={url:'https://generated.example/',title:'Generated',link:'https://generated.example/link',image:'',selection:'Generated selection',back:false,forward:false};
+const capture={context,valid:async()=>{calls++;if(!valid)throw Error('ownership changed');}};
+const menus=new PageContextMenus(()=>now),first=menus.prepare(owner,tab,capture);
+await assert.rejects(menus.claim(other,tab,first.token,'open-link'),/again/);await assert.rejects(menus.claim(owner,other,first.token,'open-link'),/again/);assert.equal(calls,0);
+assert.equal((await menus.claim(owner,tab,first.token,'open-link')).context.link,context.link);await assert.rejects(menus.claim(owner,tab,first.token,'open-link'),/again/);
+const expired=menus.prepare(owner,tab,capture);now=30000;await assert.rejects(menus.claim(owner,tab,expired.token,'copy'),/again/);assert.equal(calls,1);
+const stale=menus.prepare(owner,tab,capture);valid=false;await assert.rejects(menus.claim(owner,tab,stale.token,'copy'),/ownership changed/);valid=true;
+const a=menus.prepare(owner,tab,capture),b=menus.prepare(owner,tab,capture);await assert.rejects(menus.claim(owner,tab,a.token,'copy'),/again/);await assert.rejects(menus.claim(owner,tab,b.token,'shell'),/action/);await menus.claim(owner,tab,b.token,'copy');
+const slow=menus.prepare(owner,tab,{context,valid:async()=>{now+=30001;}});await assert.rejects(menus.claim(owner,tab,slow.token,'copy'),/again/);
+for(const [x,y]of [[NaN,0],[0,Infinity],[-1,0],[0,1],['0',0],[0,null]])assert.throws(()=>contextScript(x,y),/point inside/);
+for(let i=0;i<32;i++)menus.prepare(owner,{},capture);assert.throws(()=>menus.prepare(owner,{},capture),/earlier browser menu/);menus.close();assert(menus.prepare(owner,{},capture).token);menus.close();
+console.log('PASS browser context leases: user/tab isolation, one-use, expiry, stale ownership, invalid actions/coordinates, replacement and bounded admission.');

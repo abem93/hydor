@@ -1,0 +1,12 @@
+{
+  "Choose a browser menu action": "请选择浏览器菜单操作",
+  "Choose a point inside the browser page": "请选择浏览器页面内的位置",
+  "Choose prepare or pick": "请选择准备或选取",
+  "Close an earlier browser menu first": "请先关闭先前的浏览器菜单",
+  "Open the browser menu again": "请重新打开浏览器菜单",
+  "The browser menu is busy": "浏览器菜单正忙",
+  "The browser page changed; open its menu again": "浏览器页面已更改，请重新打开菜单",
+  "The browser page moved; open its menu again": "浏览器页面已移动，请重新打开菜单",
+  "There is no web address here": "此处没有网址",
+  "There is nothing to copy here": "此处没有可复制的内容"
+}

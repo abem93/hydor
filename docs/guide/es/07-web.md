@@ -2152,3 +2152,7 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 - ¿Qué ocurre con mis extensiones guardadas cuando abro la vista previa de Tauri?
 
 - "¿Cómo imprimo una página en Tauri sin conservar copias temporales?"
+
+Cuando controlas una página transmitida del navegador en Tauri o en el cliente web, el clic derecho abre el menú de Hydor. Puedes abrir un enlace o una imagen en una pestaña nueva, copiar su dirección, copiar texto seleccionado o retroceder, avanzar y recargar. Una página privada abre otra pestaña privada. El menú caduca a los 30 segundos y rechaza cambios en el documento, el desplazamiento, el tamaño de la vista o quién tiene el control. Nunca se leen los valores de los campos; los campos editables no ofrecen copiar texto. Las acciones de contenido multimedia, edición e IA del menú contextual siguen pendientes en la versión preliminar de Tauri.
+
+- ¿Cómo abro un enlace desde el menú contextual del navegador transmitido?

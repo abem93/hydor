@@ -2152,3 +2152,7 @@ Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste los
 - Was passiert mit meinen gespeicherten Erweiterungen, wenn ich die Tauri-Vorschau öffne?
 
 - "Wie drucke ich eine Seite in Tauri, ohne temporäre Kopien zu behalten?"
+
+Wenn du eine übertragene Browserseite in Tauri oder im Webclient steuerst, öffnet ein Rechtsklick Hydors Menü. Du kannst Links oder Bilder in einem neuen Tab öffnen, ihre Adresse oder ausgewählten Seitentext kopieren sowie zurück, vorwärts und neu laden. Eine private Seite öffnet einen weiteren privaten Tab. Das Menü läuft nach 30 Sekunden ab und lehnt ein geändertes Dokument, eine andere Scrollposition oder Fenstergröße sowie einen Wechsel der Steuerung ab. Feldwerte werden nie gelesen; bearbeitbare Felder bieten kein Kopieren von Text an. Medien-, Bearbeitungs- und KI-Aktionen im Kontextmenü stehen in der Tauri-Vorschau noch aus.
+
+- Wie öffne ich einen Link über das Kontextmenü einer übertragenen Browserseite?

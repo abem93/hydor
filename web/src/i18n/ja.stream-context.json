@@ -1,0 +1,12 @@
+{
+  "Choose a browser menu action": "ブラウザーメニューの操作を選んでください",
+  "Choose a point inside the browser page": "ブラウザーページ内の位置を選んでください",
+  "Choose prepare or pick": "準備または選択を選んでください",
+  "Close an earlier browser menu first": "先に以前のブラウザーメニューを閉じてください",
+  "Open the browser menu again": "ブラウザーメニューをもう一度開いてください",
+  "The browser menu is busy": "ブラウザーメニューは処理中です",
+  "The browser page changed; open its menu again": "ブラウザーページが変わりました。メニューをもう一度開いてください",
+  "The browser page moved; open its menu again": "ブラウザーページが移動しました。メニューをもう一度開いてください",
+  "There is no web address here": "ここには Web アドレスがありません",
+  "There is nothing to copy here": "ここにはコピーできるものがありません"
+}

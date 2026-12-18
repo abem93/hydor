@@ -1,3 +1,5 @@
+import {StreamContextMenu,type StreamMenuPoint} from './StreamContextMenu';
+import {isMenuKey} from '../pages/common/menus';
 // The live view of a browser: its screencast with the agent's pointer over it, and while the user drives
 // (the agent's pointer gone), their mouse, touch, wheel and keys sent to the page. A phone's own keyboard
 // types through a hidden field.
@@ -22,9 +24,11 @@ export const KEYCODES: Record<string, number> = { Enter: 13, Tab: 9, Escape: 27,
 export const mods = (e: { altKey: boolean; ctrlKey: boolean; metaKey: boolean; shiftKey: boolean }) => (e.altKey ? MOD.alt : 0) | (e.ctrlKey ? MOD.ctrl : 0) | (e.metaKey ? MOD.meta : 0) | (e.shiftKey ? MOD.shift : 0);
 /** What the phone keyboard's field holds between keys, so a backspace on "nothing" still shows up. */
 const BASE = '  ';
+const contextPointer=(e:{button:number;ctrlKey:boolean})=>e.button===2||(e.button===0&&e.ctrlKey&&/Mac|iPhone|iPad/.test(navigator.platform));
 
 /** `maxH` caps its height (a CSS length): it keeps the page's shape within it. `plain`: no ring while the user drives (Preview, where they always do). */
 export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; driving: boolean; small?: boolean; plain?: boolean; className?: string; maxH?: string; tab?: string; fit?: 'scale' | 'fill' }>(function LiveView({ k, view, tab, fit, driving, small, plain, className, maxH }, ref) {
+  const [context,setContext]=useState<(StreamMenuPoint&{owner:string})|null>(null);
   const box = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
   const kb = useRef<HTMLInputElement>(null);
@@ -32,6 +36,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
   const send = useMemo(() => new InputRelay(k, target), [k, target]);
   useEffect(() => { send.open(); return () => send.close(); }, [send]);
   const identity = JSON.stringify([k, target]);
+  useEffect(()=>setContext(null),[identity,driving]);
   const first = frameFor(k, target);
   const [size, setSize] = useState<{ w: number; h: number }>(() => (first ? { w: first.w, h: first.h } : { w: view.viewport.w, h: view.viewport.h }));
   const [shown, setShown] = useState<string | null>(first ? identity : null);
@@ -133,6 +138,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
   const lastMove = useRef(0);
   const down = (e: React.PointerEvent) => {
     if (!driving || !has) return;
+    if(contextPointer(e)){e.preventDefault();return;}
     e.preventDefault();
     box.current?.focus({ preventScroll: true });
     const p = at(e);
@@ -166,6 +172,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
   };
   const up = (e: React.PointerEvent) => {
     if (!driving || !has) return;
+    if(contextPointer(e)){e.preventDefault();return;}
     const t = touch.current;
     if (e.pointerType === 'touch') {
       if (t && t.id === e.pointerId && !t.drag) {
@@ -183,6 +190,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
   // A computer's keyboard: keys go to the page as they are (the app's own shortcuts wait).
   const keyDown = (e: React.KeyboardEvent) => {
     if (e.defaultPrevented || !driving || !has || e.target === kb.current) return;
+    if(isMenuKey(e)){e.preventDefault();e.stopPropagation();const r=img.current!.getBoundingClientRect();setContext({owner:identity,x:r.left+r.width/2,y:r.top+r.height/2,px:0.5,py:0.5,keyed:true});return;}
     if ((e.metaKey || e.ctrlKey) && (e.key === 'v' || e.key === 'V')) return; // paste comes as text
     e.preventDefault();
     e.stopPropagation();
@@ -192,6 +200,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
   };
   const keyUp = (e: React.KeyboardEvent) => {
     if (e.defaultPrevented || !driving || !has || e.target === kb.current) return;
+    if(isMenuKey(e)){e.preventDefault();e.stopPropagation();return;}
     e.preventDefault();
     send.push({ t: 'key', type: 'up', key: e.key, code: e.code, keyCode: e.keyCode, mods: mods(e) });
   };
@@ -245,9 +254,10 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={() => (touch.current = null)}
-        onContextMenu={(e) => driving && e.preventDefault()}
+        onContextMenu={e=>{if(!driving||!has||!target)return;e.preventDefault();e.stopPropagation();const p=at(e);setContext({owner:identity,x:e.clientX,y:e.clientY,px:p.x,py:p.y});}}
         className={cx('block h-full w-full select-none', driving ? 'cursor-default touch-none' : 'pointer-events-none', !has && 'invisible')}
       />
+      {context&&context.owner===identity&&driving&&has&&target&&<StreamContextMenu key={identity+JSON.stringify(context)} k={k} target={target} point={context} onClose={()=>setContext(null)}/>}
       {has && !driving && <AgentPointer key={JSON.stringify([k,target])} k={k} tab={target} rest={view.pointerTab === target || (!view.pointerTab && view.tabs.find(t => t.active)?.id === target) ? view.pointer : undefined} small={small} />}
       {!has && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-[12.5px] text-fg-3">

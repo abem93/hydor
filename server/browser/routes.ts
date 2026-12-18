@@ -1,3 +1,4 @@
+import {PageContextMenus} from './page-context.ts';
 // The browser's API for the pages: Settings → Browser, and each session's browser (its live view, the
 // user taking over and handing back, answering what waits for them). All under /api/, signed in.
 import fs from 'node:fs';
@@ -116,6 +117,35 @@ export function browserRoutes(d: Deps) {
     await b.takeOver(!!on, fit && typeof fit === 'object' ? { w: Number(fit.w), h: Number(fit.h), scale: Number(fit.scale) || 2 } : undefined);
     return { view: b.view() };
   });
+  const contextMenus=new PageContextMenus();
+  let contextPreparing=0;
+  app.addHook('onClose',async()=>contextMenus.close());
+  app.post('/api/browser/sessions/:key/context',async(req)=>{
+    const b=own(req),body=B(req);
+    if(key(req)===BROWSING_KEY)requireDesktop();
+    const t=b.tabs.find(tab=>tab.targetId===body.target);
+    if(!t)throw new HttpError(404,'The browser tab is not open');
+    const owns=()=>{if(b.closed||browserOf(key(req))!==b||b.driver!=='user'||t.owner!==b||!b.tabs.includes(t)||b.chromium.native)throw new HttpError(409,'Take over the browser first');};
+    owns();
+    if(body.op==='prepare'){
+      if(contextPreparing>=8)throw new HttpError(429,'The browser menu is busy');
+      contextPreparing++;try{return contextMenus.prepare(b,t,await t.pageContext(body.x,body.y,owns,body.keyboard??false));}finally{contextPreparing--;}
+    }
+    if(body.op!=='pick')throw new HttpError(400,'Choose prepare or pick');
+    const capture=await contextMenus.claim(b,t,body.token,body.action);owns();
+    const {context}=capture,action=body.action;
+    if(action==='copy-link'||action==='copy-image-address'||action==='copy'){
+      const text=action==='copy-link'?context.link:action==='copy-image-address'?context.image:context.selection;
+      if(!text)throw new HttpError(409,'There is nothing to copy here');return {text};
+    }
+    if(action==='open-link'||action==='open-image'){
+      const url=action==='open-link'?context.link:context.image;if(!url)throw new HttpError(409,'There is no web address here');
+      const fresh=await b.newTab({private:t.incognito});
+      try{await capture.valid();owns();const error=await fresh.navigate(url);if(error)throw new HttpError(502,`Could not open it: ${error}`);}catch(error){await b.closeTab(fresh);throw error;}
+    }else if(action==='back')await t.back();else if(action==='forward')await t.forward();else if(action==='reload')await t.reload();
+    b.changed();return {view:b.view()};
+  });
+
   app.post('/api/browser/sessions/:key/input', { bodyLimit: 512 * 1024 }, async (req) => {
     const b = own(req);
     const events = B(req).events;

@@ -179,6 +179,10 @@
       tap(100,120);
       await wait(async()=>(await call('/api/browser/sessions/'+encodeURIComponent(fixture.keys[0]))).view.tabs.some(t=>t.url===fixture.page+'/submitted?value=native-qa'),'QA form submits the typed text through a pointer click');
       const activeId=state.view.tabs.find(t=>t.active)?.id;assert(activeId&&inputTrace.length&&inputTrace.every(trace=>JSON.parse(trace.body).target===activeId),'Every UI input batch names the pictured logical tab');
+      const contextPicture=await wait(()=>{const image=workspace().querySelector('img[alt="The browser’s page"]');return image?.isConnected&&image.naturalWidth>0&&image;},'Current session browser pane for context menu');
+      const contextRect=contextPicture.getBoundingClientRect();contextPicture.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:contextRect.left+contextRect.width/2,clientY:contextRect.top+contextRect.height/2}));
+      const contextMenu=await wait(()=>document.querySelector('[role="menu"]'),'Per-session streamed context menu');const reload=[...contextMenu.querySelectorAll('button')].find(el=>el.textContent.trim()==='Reload');assert(reload,'Session context menu has Reload');reload.click();
+      await wait(()=>!document.querySelector('[role="menu"]'),'Session context menu closes after action');await wait(async()=>(await call('/api/browser/sessions/'+encodeURIComponent(fixture.keys[0]))).view.tabs.some(t=>t.id===activeId&&t.url===fixture.page+'/submitted?value=native-qa'),'Context reload retains the selected session tab');results.sessionContextMenu=true;
       results.browser = { open: true, userControl: true, url: fixture.page + '/submitted?value=native-qa', livePixels:true, keyboardInput:true, pointerClick:true, scopedInput:true, hiddenFixtureWatch:true };
       next('browser-reload', '/s/' + encodeURIComponent(fixture.keys[0])); return;
     }

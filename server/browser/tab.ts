@@ -1,3 +1,4 @@
+import {contextScript,type ContextCapture} from './page-context.ts';
 import {watchDocumentTitle} from './title-watch.ts';
 import {HttpError} from '../auth.ts';
 import {clearOwnedSite} from './owned-site-data.ts';
@@ -806,6 +807,18 @@ export class Tab {
       if(this.closed||this.asleep||this.navigating||this.s!==session||this.loaderId!==loader||this.url!==url||this.owner!==owner)throw new HttpError(409,'The tab changed while deleting site data');
     };
     return this.inTurn(()=>clearOwnedSite(session,url,guard));
+  }
+
+  /** Capture a point in the pane, serial with resize/capture; never reuse it after navigation or scrolling. */
+  pageContext(x:unknown,y:unknown,owns:()=>void,keyboard:unknown=false):Promise<ContextCapture>{
+    const script=contextScript(x,y,keyboard),session=this.s,loader=this.loaderId,url=this.url,owner=this.owner,zoom=this.pageZoom;
+    const check=()=>{owns();if(this.closed||this.asleep||this.navigating||this.s!==session||this.loaderId!==loader||this.url!==url||this.owner!==owner||this.pageZoom!==zoom)throw new HttpError(409,'The browser page changed; open its menu again');};
+    return this.inTurn(async()=>{
+      check();const result=await this.evaluate<import('../../shared/browser-context.ts').BrowserPageContext&{position:number[]}>(script);check();
+      if(!result||result.url!==url||!Array.isArray(result.position)||result.position.length!==4||!result.position.every(Number.isFinite)||!['url','title','link','image','selection'].every(key=>typeof result[key as keyof typeof result]==='string'))throw new HttpError(409,'The browser page changed; open its menu again');
+      const {position,...fields}=result;const context={...fields,back:this.canGoBack,forward:this.canGoForward};
+      return {context,valid:()=>this.inTurn(async()=>{check();const current=await this.evaluate<number[]>('[scrollX,scrollY,innerWidth,innerHeight]');check();if(JSON.stringify(current)!==JSON.stringify(position))throw new HttpError(409,'The browser page moved; open its menu again');})};
+    });
   }
 
   /** In an isolated world, so the page's own scripts cannot see or change what this does. */
