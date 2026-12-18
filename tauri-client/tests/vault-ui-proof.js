@@ -7,7 +7,7 @@
   await wait(async()=>{try{return(await fetch('/api/sessions')).ok;}catch{return false;}},'private sign-in');
   history.pushState({},'','/settings?s=browser&find=Recovery%20key');dispatchEvent(new PopStateEvent('popstate'));
   await wait(()=>document.body.innerText.includes('Recovery key')&&document.querySelector('[aria-label="Keep the vault’s key in the system’s key store"]'),'rendered native recovery settings');
-  const vault=window.hydorDesktop?.vault;assert(vault&&Object.isFrozen(vault),'fixed native vault bridge');assert(!window.hydorDesktop.passwords,'unfinished password controls stay gated');
+  const vault=window.hydorDesktop?.vault;assert(vault&&Object.isFrozen(vault),'fixed native vault bridge');assert(Object.isFrozen(window.hydorDesktop.passwords)&&Object.keys(window.hydorDesktop.passwords).length===17,'saved-password actions use the complete scoped native interface');
   const before=await vault.state();assert(before.state.mode==='file','generated fixture uses a file, never Keychain');
   const saved=await vault.saveRecoveryKey();assert(saved&&typeof saved.path==='string'&&saved.path.endsWith('/generated-vault-recovery.txt'),'native generated file saved');
   let overwrite=false;try{await vault.saveRecoveryKey();}catch{overwrite=true;}assert(overwrite,'existing recovery file is never overwritten');

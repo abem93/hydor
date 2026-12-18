@@ -8,7 +8,7 @@
  const denied=async(op,fields)=>{let refused=false;try{await invoke(op,fields);}catch{refused=true;}assert(refused,op+' must be refused');};
  try{
   await wait(async()=>{try{return(await fetch('/api/sessions')).ok;}catch{return false;}},'private sign-in');
-  assert(!window.hydorDesktop.passwords,'unfinished full password bridge remains gated');
+  assert(Object.isFrozen(window.hydorDesktop.passwords)&&Object.keys(window.hydorDesktop.passwords).length===17,'saved-password actions use the complete scoped native interface');
   const previous=sessionStorage.getItem('native-import-token');
   if(previous){
    const result=JSON.parse(sessionStorage.getItem('native-import-proof'));

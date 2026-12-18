@@ -51,14 +51,14 @@
   const caps=await bridge.passkeys();assert(caps.securityKeys===false&&caps.synced===false,'unimplemented physical passkeys are not advertised');
   const list=()=>call('/api/browser/browsing/passwords');
   const clickPage=()=>{const img=document.querySelector('img[alt="The browser’s page"]'),r=img.getBoundingClientRect();for(const [type,buttons]of [['pointerdown',1],['pointerup',0]])img.dispatchEvent(new PointerEvent(type,{bubbles:true,clientX:r.left+r.width*40/700,clientY:r.top+r.height*138/500,button:0,buttons,pointerId:1,pointerType:'mouse'}));};
-  const manual=async(how)=>{
+  const manual=async(how,username='generated-manual-user',password='generated-manual-password')=>{
     await call('/api/browser/browsing/go',{text:fixture.pageOrigin+'/manual',tab:alpha.id});
     await wait(async()=> (await bridge.tab(alpha.id)).password,'manual login fields');
-    await call('/api/browser/sessions/browsing/input',{target:alpha.id,events:[{t:'mouse',type:'down',x:40/700,y:38/500,button:'left',clicks:1},{t:'mouse',type:'up',x:40/700,y:38/500,button:'left',clicks:1},{t:'text',text:'generated-manual-user'},{t:'mouse',type:'down',x:40/700,y:78/500,button:'left',clicks:1},{t:'mouse',type:'up',x:40/700,y:78/500,button:'left',clicks:1},{t:'text',text:'generated-manual-password'}]});
+    await call('/api/browser/sessions/browsing/input',{target:alpha.id,events:[{t:'mouse',type:'down',x:40/700,y:38/500,button:'left',clicks:1},{t:'mouse',type:'up',x:40/700,y:38/500,button:'left',clicks:1},{t:'text',text:username},{t:'mouse',type:'down',x:40/700,y:78/500,button:'left',clicks:1},{t:'mouse',type:'up',x:40/700,y:78/500,button:'left',clicks:1},{t:'text',text:password}]});
     await call('/api/browser/sessions/browsing/watch',{target:alpha.id,w:700,h:500,viewer:'personal-proof'});
-    clickPage();const bar=await wait(()=>[...document.querySelectorAll('[role=region][aria-label="Question about this page"]')].find(region=>region.textContent.includes('Save the password for generated-manual-user')),'actual Save password bar after success');
-    const pending=await bridge.pending();assert(pending.length===1&&!JSON.stringify(pending).includes('generated-manual-password'),'pending metadata has no password');
-    const show=[...bar.querySelectorAll('button')].find(b=>b.textContent.trim()==='Show');show.click();await wait(()=>document.body.textContent.includes('generated-manual-password'),'Show reads pending password privately');
+    clickPage();const bar=await wait(()=>[...document.querySelectorAll('[role=region][aria-label="Question about this page"]')].find(region=>region.textContent.includes('Save the password for '+username)),'actual Save password bar after success');
+    const pending=await bridge.pending();assert(pending.length===1&&!JSON.stringify(pending).includes(password),'pending metadata has no password');
+    const show=[...bar.querySelectorAll('button')].find(b=>b.textContent.trim()==='Show');show.click();await wait(()=>document.body.textContent.includes(password),'Show reads pending password privately');
     const action=[...bar.querySelectorAll('button')].find(b=>b.textContent.trim()===how);assert(action,'pending action exists');action.click();
     await wait(async()=>!(await bridge.pending()).length,'explicit pending answer removes question');
   };
@@ -74,7 +74,9 @@
   await wait(async()=> (await bridge.pending()).length===1,'generated signup yields an explicit pending question');
   const dismiss=await wait(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Not now'),'signup Not now');dismiss.click();
   await wait(async()=>!(await bridge.pending()).length,'signup dismissed without another saved login');
-  const result={uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
+  await manual('Never for this site','generated-never-user','generated-never-password');
+  const afterNever=await list();assert(afterNever.never.some(site=>site.host===new URL(fixture.pageOrigin).host)&&afterNever.logins.length===2,'Never records the site without saving another login');
+  const result={uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,pendingNever:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
   sessionStorage.setItem('personal-proof',JSON.stringify(result));location.reload();
  }catch(error){let browserState,snapshot,fields;try{browserState=await view();const target=browserState.tabs?.[0]?.id;if(target){snapshot=await call('/api/browser/browsing/tabs/'+target+'/snapshot',{});fields=await invoke('tab',{target});}}catch{}window.__hydorScratchProof={done:true,ok:false,error:String(error.message||error),browserState,snapshot,fields,path:location.pathname,body:document.body.innerText.slice(0,700),keychainUsed:false};}
 })();
