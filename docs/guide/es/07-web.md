@@ -2015,6 +2015,8 @@ La versión candidata de Tauri consulta los permisos de Accesibilidad y Grabaci�
 
 Stop también espera a que se suelte un botón mantenido entre llamadas a herramientas. Otra sesión no puede controlar la entrada hasta que termine la limpieza. Si falla, Stop informa del fallo y las teclas nativas de parada siguen activas para que puedas reintentarlo. La limpieza de una acción anterior no puede soltar la entrada de una sesión más reciente. Terminar un turno, quitar una sesión o desactivar el uso de la computadora también programa la limpieza.
 
+En la vista previa de Tauri, **Menú → Captura de pantalla o PDF** guarda en Descargas un PNG del área visible, de toda la página o un PDF. Las capturas completas se limitan a 16.384 píxeles CSS por dirección y se reducen a un máximo de 32 millones de píxeles; cada archivo tiene un límite de 32 MB. No se copian al portapapeles. La exportación se detiene si la pestaña navega o se entrega a un agente. Las exportaciones explícitas desde pestañas privadas crean archivos sin añadirlos al historial.
+
 ## Pregunta a un agente
 
 - ¿Cómo guardo o descarto un inicio de sesión desde la barra de contraseñas en Tauri?

@@ -497,8 +497,8 @@ function OwnBrowser() {
   }, [panel]);
   const rewritten = isRewritten(tab);
   const canReader = !!tab && canHand && !!(tab.readerable || tab.reader);
-  const capture = desktopBrowser()?.capture;
-  const savePdf = desktopBrowser()?.savePdf;
+  const capture = !!desktopBrowser()?.capture || streamedBrowserHere();
+  const savePdf = !!desktopBrowser()?.savePdf || streamedBrowserHere();
   // How many highlights this page has (the Highlights item of the menu says it).
   const pageMarks = usePageHighlights(tab?.url);
   // How many pages wait on your Read later list (its item in the menu says it; the tab column loads the list, or the menu when it opens).

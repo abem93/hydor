@@ -2015,6 +2015,8 @@ A versão candidata do Tauri lê os estados de Acessibilidade e Gravação de Te
 
 Stop também espera que um botão mantido pressionado entre chamadas de ferramentas seja solto. Outra sessão só pode assumir a entrada depois da limpeza. Se ela falhar, Stop informa a falha e as teclas nativas de parada continuam ativas para você tentar de novo. A limpeza de uma ação antiga não pode soltar a entrada de uma sessão mais recente. Encerrar um turno, remover uma sessão ou desativar o uso do computador também agenda a limpeza.
 
+Na prévia do Tauri, **Menu → Captura de tela ou PDF** salva em Downloads um PNG da área visível, da página inteira ou um PDF. As capturas completas são limitadas a 16.384 pixels CSS por direção e reduzidas a no máximo 32 milhões de pixels; cada arquivo tem limite de 32 MB. Esses arquivos não são copiados para a área de transferência. A exportação para se a aba navegar ou for entregue a um agente. Exportações explícitas de abas privadas criam arquivos sem adicioná-los ao histórico.
+
 ## Pedir a um agente
 
 - Como salvo ou dispenso um login pela barra de senhas no Tauri?

@@ -73,6 +73,7 @@ import { keptHistoryIds } from './reads/store.ts';
 import { gatherPages, type AskSource } from './snapshots.ts';
 import { sleepPass, sleepRefusal, type SleepCandidate, type SleepFacts } from './sleep.ts';
 import type { Tab } from './tab.ts';
+import { savePageExport } from './owned-page-export.ts';
 
 const P = (req: FastifyRequest) => req.params as Record<string, string>;
 const B = (req: FastifyRequest) => (req.body ?? {}) as Record<string, any>;
@@ -1431,6 +1432,29 @@ export function browsingRoutes(d: Deps) {
     }
     const told = cookies === true || cache === true || history === true ? tellDesktop({ type: 'browser-clear', profile: BROWSING_PROFILE, cookies: cookies === true, cache: cache === true, history: history === true, ...(since === undefined ? {} : { since }) }) : false;
     return { history: removed, desktop: told, ...(chats === true ? { chats: cleared } : {}) };
+  });
+
+  // Export only the supervised personal browser, never a session or a shared/headless host.
+  let exporting=false;
+  app.post('/api/browser/browsing/tabs/:id/export',async(req)=>{
+    requireDesktop();
+    if(process.env.HYDOR_DESKTOP_FLAVOR!=='tauri'||process.env.HYDOR_OWNED_BROWSER!=='streamed'||process.connected!==true)throw new HttpError(409,'Page exports use the owned Tauri browser');
+    const kind=B(req).kind;
+    if(!['visible','whole','pdf'].includes(kind))throw new HttpError(400,'Choose visible, whole or pdf');
+    const b=browserOf(BROWSING_KEY),t=b?.tabs.find(t=>t.targetId===P(req).id&&!t.closed&&!t.asleep);
+    if(!b||!t)throw new HttpError(404,'The browser tab is not open');
+    const owns=()=>{if(b.closed||browserOf(BROWSING_KEY)!==b||b.profile!==BROWSING_PROFILE||b.chromium.native||b.driver!=='user'||!b.tabs.includes(t)||t.owner!==b)throw new HttpError(409,'Take over your own browser first');};
+    owns();
+    if(exporting)throw new HttpError(409,'A page export is already running');
+    exporting=true;
+    try {
+      const title=t.title,session=t.s,loader=t.loaderId,url=t.url;
+      const bytes=await t.exportPage(kind,owns);
+      owns();
+      if(t.closed||t.asleep||t.navigating||t.s!==session||t.loaderId!==loader||t.url!==url)throw new HttpError(409,'The tab changed during the page export');
+      // As with Electron capture, explicit private exports are files, not browsing-history entries.
+      return savePageExport(downloadsFolder(),title,kind,bytes);
+    }finally{exporting=false;}
   });
 
   // ---- find in the page of any session's browser ----

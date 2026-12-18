@@ -212,7 +212,7 @@ export const setReader = (id: string, on: boolean) =>
 /** A picture of a tab's page (what shows, or all of it), saved to Downloads and copied when it could be. */
 export async function screenshotTab(id: string, whole: boolean) {
   try {
-    const r = await desktopBrowser()?.capture?.(id, whole);
+    const r = streamedBrowserHere() ? await post<{path:string;name:string;copied:boolean}>(`/api/browser/browsing/tabs/${enc(id)}/export`,{kind:whole?'whole':'visible'}) : await desktopBrowser()?.capture?.(id, whole);
     if (!r) return;
     useToasts.getState().push('ok', r.copied ? 'Screenshot saved to Downloads and copied' : 'Screenshot saved to Downloads', { label: 'Show in folder', run: () => showDownload(r.path) });
   } catch (e) {
@@ -223,7 +223,7 @@ export async function screenshotTab(id: string, whole: boolean) {
 /** A tab's page as a PDF file in Downloads. */
 export async function savePageAsPdf(id: string) {
   try {
-    const r = await desktopBrowser()?.savePdf?.(id);
+    const r = streamedBrowserHere() ? await post<{path:string;name:string}>(`/api/browser/browsing/tabs/${enc(id)}/export`,{kind:'pdf'}) : await desktopBrowser()?.savePdf?.(id);
     if (!r) return;
     useToasts.getState().push('ok', 'Saved as PDF in Downloads', { label: 'Show in folder', run: () => showDownload(r.path) });
   } catch (e) {

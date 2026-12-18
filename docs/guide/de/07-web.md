@@ -2015,6 +2015,8 @@ Die Tauri-Kandidatin liest jetzt den Status von Bedienungshilfen und Bildschirma
 
 Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste losgelassen wird. Eine andere Sitzung kann die Eingabe erst nach der Bereinigung übernehmen. Schlägt sie fehl, meldet Stop einen Fehler und die nativen Stopptasten bleiben für einen erneuten Versuch aktiv. Die Bereinigung einer älteren Aktion kann die Eingabe einer neueren Sitzung nicht freigeben. Auch das Ende eines Turns, das Entfernen einer Sitzung oder das Abschalten der Computernutzung löst die Bereinigung aus.
 
+In der Tauri-Vorschau speichert **Menü → Screenshot oder PDF** einen PNG-Screenshot des sichtbaren Bereichs, der ganzen Seite oder eine PDF-Datei in Downloads. Ganze Seiten sind auf 16.384 CSS-Pixel je Richtung und insgesamt 32 Millionen Bildpunkte begrenzt; jede Datei darf höchstens 32 MB groß sein. Diese Exporte werden nicht in die Zwischenablage kopiert. Ein Export bricht ab, wenn der Tab navigiert oder einem Agenten übergeben wird. Aus privaten Tabs exportierte Dateien werden nicht im Browserverlauf erfasst.
+
 ## Einen Agenten fragen
 
 - Wie speichere ich eine Anmeldung über die Passwortleiste in Tauri oder verwerfe sie?

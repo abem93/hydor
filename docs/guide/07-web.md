@@ -2016,6 +2016,8 @@ The Tauri candidate now reads macOS Accessibility and Screen Recording permissio
 
 Stop also waits for a button held between tool calls to be released. Another session cannot take over the input until cleanup finishes. If cleanup fails, Stop reports failure and the native stop keys stay armed so you can retry. Cleanup from an older action cannot release a newer session’s input. Ending a turn, removing a session or disabling computer use also schedules cleanup.
 
+In the Tauri preview, **Menu → Screenshot or PDF** saves a PNG of the visible area, a PNG of the whole page, or a PDF in Downloads. Whole-page pictures stop at 16,384 CSS pixels in either direction and are scaled to at most 32 million pixels; each file is limited to 32 MB. These exports do not copy to the clipboard. An export stops if the tab navigates or is handed to an agent. Explicit exports from private tabs create files but are not added to browsing history.
+
 ## Ask an agent
 
 - How do I save or dismiss a sign-in from the password bar in Tauri?

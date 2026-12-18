@@ -12,6 +12,7 @@ import type { ReaderRaw } from '../pages/reader.ts';
 import { readerScript } from './reader-script.ts';
 import { PasswordForms } from './password-forms.ts';
 import { passwordEvent } from './password-events.ts';
+import { capturePageExport, type PageExportKind } from './owned-page-export.ts';
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -749,6 +750,16 @@ export class Tab {
         if (shrunk) setTimeout(() => this.shrinking--, 300);
       }
     });
+  }
+
+  /** Serial with screenshots and pane resizing; refuses a replaced document before returning bytes. */
+  exportPage(kind:PageExportKind,owns:()=>void):Promise<Buffer> {
+    const session=this.s,loader=this.loaderId,url=this.url,owner=this.owner;
+    const guard=()=>{
+      owns();
+      if(this.closed||this.asleep||this.navigating||this.s!==session||this.loaderId!==loader||this.url!==url||this.owner!==owner)throw new Error('The tab changed during the page export');
+    };
+    return this.inTurn(()=>capturePageExport(session,kind,this.viewport.scale,guard));
   }
 
   /** In an isolated world, so the page's own scripts cannot see or change what this does. */

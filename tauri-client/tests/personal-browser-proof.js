@@ -40,6 +40,18 @@
   document.querySelector('button[aria-label="Match case"]').click();
   await wait(()=>findInput.parentElement.textContent.includes('2 matches'),'find bar match case reaches real Chromium');
   document.querySelector('button[aria-label="Close"]').click();
+  const exportResults=[],originalFetch=window.fetch;
+  window.fetch=async(...args)=>{const response=await originalFetch.apply(window,args);if(String(args[0]).includes('/export'))exportResults.push({status:response.status,result:await response.clone().json()});return response;};
+  try{
+   for(const label of ['Screenshot of what you see','Screenshot of the whole page','Save as PDF…']){
+    const before=exportResults.length;
+    document.querySelector('button[aria-label="Menu"]').click();
+    const submenu=await wait(()=>[...document.querySelectorAll('[role="menuitem"],button')].find(el=>el.textContent.trim()==='Screenshot or PDF'&&!el.disabled),'enabled export submenu');submenu.click();
+    const item=await wait(()=>[...document.querySelectorAll('[role="menuitem"],button')].find(el=>el.textContent.trim()===label&&!el.disabled),'enabled '+label);item.click();
+    await wait(()=>exportResults.length===before+1,'real export completes');assert(exportResults[before].status===200,'export API success');assert(exportResults[before].result.copied===false,'no fake clipboard claim');
+   }
+  }finally{window.fetch=originalFetch;}
+  const exportDenied=await fetch('/api/browser/browsing/tabs/foreign/export',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:'visible'})});assert(exportDenied.status===404,'foreign export target refused');
   const saved=await invoke('save',{url:fixture.pageOrigin+'/a',username:'generated-personal-user',password:'generated-personal-password',note:'generated personal note'});const id=saved.login.id;assert(!JSON.stringify(saved).includes('generated-personal-password'),'private save returns metadata');
   const chip=await wait(()=>document.querySelector('button[aria-label="Passwords for this site"]'),'rendered saved-password chip');chip.click();
   const savedChoice=await wait(()=>[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='generated-personal-user'),'saved login in actual password popover');savedChoice.click();
@@ -76,7 +88,7 @@
   await wait(async()=>!(await bridge.pending()).length,'signup dismissed without another saved login');
   await manual('Never for this site','generated-never-user','generated-never-password');
   const afterNever=await list();assert(afterNever.never.some(site=>site.host===new URL(fixture.pageOrigin).host)&&afterNever.logins.length===2,'Never records the site without saving another login');
-  const result={uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,pendingNever:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
+  const result={uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,pendingNever:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,pageExports:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
   sessionStorage.setItem('personal-proof',JSON.stringify(result));location.reload();
  }catch(error){let browserState,snapshot,fields;try{browserState=await view();const target=browserState.tabs?.[0]?.id;if(target){snapshot=await call('/api/browser/browsing/tabs/'+target+'/snapshot',{});fields=await invoke('tab',{target});}}catch{}window.__hydorScratchProof={done:true,ok:false,error:String(error.message||error),browserState,snapshot,fields,path:location.pathname,body:document.body.innerText.slice(0,700),keychainUsed:false};}
 })();

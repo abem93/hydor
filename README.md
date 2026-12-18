@@ -543,3 +543,5 @@ The owned Tauri browser freezes live pages through standard Chromium lifecycle c
 The preview now exposes the owned Personal Browser in Tauri through the shared page stream. Tab-specific layout and case-sensitive find use real server operations; the remaining physical-passkey, extension and native-browser features are still release gates.
 
 The Tauri preview now connects the existing password chip, Save bar and management UI to private native actions. Submitted sign-ins remain in a bounded memory queue until explicitly saved; no HTTP credential route was added. Physical passkeys and the remaining native-browser capabilities are still release gates.
+
+The supervised Tauri personal browser exports visible or whole-page PNGs and PDFs through **Menu → Screenshot or PDF**. Files go to Downloads with exclusive creation and mode 0600; screenshot output and PDF streams are bounded, and navigation or changed ownership cancels the export. Private exports stay out of browsing history. Clipboard copying and OS printing remain separate parity checks.

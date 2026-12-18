@@ -3795,3 +3795,5 @@ Password CSV import uses a bounded, immutable private snapshot rather than reope
 - Tauri preview Personal Browser: opens with the app-owned backend and private Chromium profile; page pictures, input, find and pane size select a real tab. Headless/shared contexts do not advertise this entry. Full saved-password suggestions, extensions and native-only browser tools remain release gates.
 
 - Tauri preview passwords: saved-login chip, private Show/Copy/Add/Edit/Import actions, strong-password signup and explicit Save/Not now/Never questions. Pending values stay in memory with expiry and ownership guards. Physical passkeys are reported unavailable. Browser shortcuts from streamed pages reach the app before ordinary page input.
+
+The supervised Tauri personal browser exports visible or whole-page PNGs and PDFs through **Menu → Screenshot or PDF**. Files go to Downloads with exclusive creation and mode 0600; screenshot output and PDF streams are bounded, and navigation or changed ownership cancels the export. Private exports stay out of browsing history. Clipboard copying and OS printing remain separate parity checks.
