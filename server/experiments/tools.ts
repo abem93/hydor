@@ -775,7 +775,7 @@ const GET: RunTool = {
 
 const STOP: RunTool = {
   name: 'experiment_stop',
-  description: 'Stop a run of Experiments: one in line goes at once; one running gets Ctrl-C (then TERM and KILL if it does not end, after 10 seconds, or after its grace when it asked for one) and ends as stopped. Its record and log stay.',
+  description: 'Stop a run of Experiments: one in line goes at once; one running gets Ctrl-C (then TERM and KILL if it does not end, after 10 seconds, or after its grace when it asked for one) and ends as stopped. A local run still starting may wait up to five seconds for its own process identity; if it reports that identity is unavailable, retry the stop. A replacement attempt is left alone. Its record and log stay.',
   inputSchema: { type: 'object', properties: { id: { type: 'string' }, why: { type: 'string', description: 'Why, in a few words, kept with the run.' } }, required: ['id'] },
   async run(a, ctx) {
     try {

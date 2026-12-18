@@ -1170,6 +1170,8 @@ No hay columna: el Resumen empieza con la cola, las GPU y **Buscar un experiment
 
 En macOS, un número de proceso guardado no basta para identificar una ejecución. Hydor comprueba el comando de ese proceso antes de considerarlo activo o enviar señales de parada; si no puede leer sus metadatos, no autoriza ninguna señal.
 
+Si detienes una ejecución en este ordenador mientras aún se está iniciando, Hydor espera hasta cinco segundos para conocer la identidad del proceso de ese intento. No interviene en un intento posterior. Si la identidad sigue sin estar disponible, te pide que vuelvas a intentar detenerla.
+
 ## Pregunta a un agente
 
 - "¿Cómo evita Hydor detener otro proceso cuando el PID guardado de un experimento ya no es válido?"

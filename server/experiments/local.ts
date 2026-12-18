@@ -5,6 +5,7 @@
 // The wrapper keeps its process id, so the server finds its runs again after a restart and stops them whole
 // (their process group: Ctrl-C first, then TERM, then KILL).
 import { execFile, spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -43,6 +44,7 @@ export const files = (folder: string) => ({
   log: path.join(folder, 'log.txt'),
   exit: path.join(folder, 'exit'),
   pid: path.join(folder, 'pid'),
+  start: path.join(folder, 'start-id'),
   command: path.join(folder, 'command.sh'),
   wrapper: path.join(folder, 'run.sh'),
   patch: path.join(folder, 'changes.patch'),
@@ -80,6 +82,7 @@ export async function startLocal(o: { id: string; folder: string; cwd: string; c
   const f = files(o.folder);
   fs.mkdirSync(o.folder, { recursive: true, mode: 0o700 });
   for (const x of [f.exit, f.pid]) fs.rmSync(x, { force: true });
+  fs.writeFileSync(f.start, randomUUID(), { mode: 0o600 });
   fs.writeFileSync(f.command, `${o.command}\n`, { mode: 0o600 });
   fs.writeFileSync(f.wrapper, wrapperScript(o), { mode: 0o700 });
   if (await tmuxThere()) {
@@ -122,6 +125,13 @@ export function pidOf(folder: string): number | null {
   }
 }
 
+function startOf(folder: string): string | null {
+  try {
+    const value = fs.readFileSync(files(folder).start, 'utf8').trim();
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value) ? value : null;
+  } catch { return null; }
+}
+
 /** The command line of a process (null when there is none). */
 function cmdline(pid: number): string | null {
   try {
@@ -151,9 +161,20 @@ export function aliveLocal(id: string, folder: string): boolean {
  * it at once.)
  */
 export async function stopLocal(id: string, folder: string, graceMs = 10_000): Promise<void> {
-  const pid = pidOf(folder);
-  // Only the start that was stopped: a run started again under the same id (the next night) is left alone.
-  const same = () => pidOf(folder) === pid;
+  const start = startOf(folder);
+  let pid = pidOf(folder);
+  if (!pid && start && exitOf(folder) === null) {
+    const deadline = Date.now() + 5000;
+    while (!pid && startOf(folder) === start && exitOf(folder) === null && Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 25));
+      pid = pidOf(folder);
+    }
+    if (startOf(folder) !== start) return;
+    if (!pid && exitOf(folder) === null) throw new Error('The run has not published its process identity yet; try Stop again shortly.');
+  }
+  if (!pid) return;
+  // A later attempt must not receive this attempt's delayed stop signals or tmux cleanup.
+  const same = () => startOf(folder) === start && pidOf(folder) === pid;
   const sig = (s: NodeJS.Signals) => {
     if (pid && same() && aliveLocal(id, folder)) killTree(pid, s);
   };
@@ -163,7 +184,7 @@ export async function stopLocal(id: string, folder: string, graceMs = 10_000): P
   later(graceMs + 10_000, () => {
     sig('SIGKILL');
     void tmuxThere().then((t) => {
-      if (t && (same() || pidOf(folder) === null)) void tmux(['kill-session', '-t', `=${session(id)}`]);
+      if (t && startOf(folder) === start && (same() || pidOf(folder) === null)) void tmux(['kill-session', '-t', `=${session(id)}`]);
     });
   });
 }

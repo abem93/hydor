@@ -1170,6 +1170,8 @@ Il n’y a pas de colonne&nbsp;: l’Aperçu commence par la file, les GPU et **
 
 Sur macOS, un numéro de processus enregistré ne suffit pas à identifier une exécution. Hydor vérifie la commande de ce processus avant de le considérer comme actif ou de lui envoyer des signaux d’arrêt. Des métadonnées indisponibles n’autorisent aucun signal.
 
+Si vous arrêtez une exécution sur cet ordinateur pendant son démarrage, Hydor attend jusqu’à cinq secondes l’identité du processus de cette tentative. Une tentative ultérieure reste intacte. Si cette identité reste indisponible, Hydor vous demande de réessayer l’arrêt.
+
 ## Demander à un agent
 
 - "Comment Hydor évite-t-il d’arrêter un autre processus quand le PID enregistré d’une expérience est périmé ?"

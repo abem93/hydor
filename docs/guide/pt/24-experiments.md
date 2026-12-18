@@ -1170,6 +1170,8 @@ Não há coluna: a Visão geral começa com a fila, as GPUs e **Buscar um experi
 
 No macOS, um número de processo salvo não basta para identificar uma execução. O Hydor verifica o comando desse processo antes de considerá-lo ativo ou enviar sinais de parada. Metadados indisponíveis não autorizam nenhum sinal.
 
+Se você parar uma execução neste computador enquanto ela ainda estiver iniciando, o Hydor espera até cinco segundos pela identidade do processo dessa tentativa. Uma tentativa posterior não é afetada. Se a identidade continuar indisponível, ele pede que você tente parar novamente.
+
 ## Pergunte a um agente
 
 - "Como o Hydor evita parar outro processo quando o PID salvo de um experimento está desatualizado?"

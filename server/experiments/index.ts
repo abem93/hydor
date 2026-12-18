@@ -371,7 +371,7 @@ export const experiments: Feature = {
   spawn(s) {
     // A public app's run has none of these tools.
     if ((s.extra as { app?: { public?: boolean } } | undefined)?.app?.public) return undefined;
-    return { instructions: [SPAWN_NOTE] };
+    return { instructions: [SPAWN_NOTE, 'Use experiment_stop for local runs; it waits briefly for the current start’s process identity and refuses to affect a replacement attempt. If it asks you to retry because that identity is unavailable, retry the stop rather than signaling a guessed PID.'] };
   },
   start(d) {
     resume(d);

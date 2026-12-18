@@ -415,7 +415,7 @@ export function markRun(db: DB, id: string, p: { note?: string; by?: 'user' | 'a
 // ---- what a run wrote into its own folder --------------------------------------------------------------------
 
 /** What the app itself writes into a run's folder (its log, command, patch, exit code, process id, the file it writes lines to, metrics, kept copies, copies of its code): part of its record. */
-const OWN_FILES = /^(log\.txt|log-before-\d+\.txt|command\.sh|run\.sh|changes\.patch|exit|exit\.tmp|pid|notify\.txt|metrics\.json|untracked|code-before-\d+|code-files|code\.json|code-laid\.json|code-left\.json|code-making|code-used|code-view-making|code-view-used)$/;
+const OWN_FILES = /^(log\.txt|log-before-\d+\.txt|command\.sh|run\.sh|changes\.patch|exit|exit\.tmp|pid|start-id|notify\.txt|metrics\.json|untracked|code-before-\d+|code-files|code\.json|code-laid\.json|code-left\.json|code-making|code-used|code-view-making|code-view-used)$/;
 
 /** Whether a name in a run's folder is the app's own: code/ and code-view/ only when the app made them (a run may write one itself). */
 const ownFile = (dir: string, name: string) => OWN_FILES.test(name) || ((name === 'code' || name === 'code-view') && [`${name}-used`, `${name}-making`].some((f) => fs.existsSync(path.join(dir, f))));

@@ -1170,6 +1170,8 @@ There is no column: the Overview starts with the queue, the GPUs and **Find an e
 
 On macOS, a saved process number alone does not identify a running experiment. Hydor checks that process’s command against the run before treating it as alive or sending stop signals; unavailable process metadata does not authorize a signal.
 
+If you stop a run on this computer while it is still starting, Hydor waits up to five seconds for that attempt’s process identity. A later attempt is left alone. If the identity is still unavailable, it asks you to try stopping again.
+
 ## Ask an agent
 
 - "How does Hydor avoid stopping an unrelated process when a saved experiment PID is stale?"

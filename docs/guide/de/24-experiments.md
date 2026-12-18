@@ -1170,6 +1170,8 @@ Es gibt keine Spalte: Die Übersicht beginnt mit der Warteschlange, den GPUs und
 
 Unter macOS identifiziert eine gespeicherte Prozessnummer allein keinen laufenden Versuch. Hydor prüft den Befehl dieses Prozesses gegen den Lauf, bevor es ihn als aktiv einstuft oder Stoppsignale sendet. Nicht verfügbare Prozessdaten erlauben kein Signal.
 
+Wenn du einen Lauf auf diesem Computer schon beim Starten stoppst, wartet Hydor bis zu fünf Sekunden auf die Prozesskennung dieses Versuchs. Ein späterer Versuch bleibt unberührt. Ist die Kennung dann noch nicht verfügbar, bittet Hydor dich, das Stoppen erneut zu versuchen.
+
 ## Einen Agenten fragen
 
 - "Wie verhindert Hydor, dass eine veraltete Prozessnummer einen fremden Prozess stoppt?"
