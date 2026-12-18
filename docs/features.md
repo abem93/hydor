@@ -824,7 +824,7 @@ Ctrl/⌘+Shift+N, **New private tab** in the ⋯ menu and the tab column, **Open
     - There you show one on the page, copy it, add a note, delete it, or ask an agent about them together.
     - The page's address and the highlights go to a new session, only when you ask.
   - Kept privately on this computer by the page's address (without its #fragment and tracking parameters); agents are refused them.
-- **A padlock and site info** (a secure connection, or Not secure), with what the site may use, each answer with **Forget**, and **Cookies and site data** → **Delete** (asks first, signs you out of the site and reloads the page).
+- **A padlock and site info** (a secure connection, or Not secure), with what the site may use, each answer with **Forget**, and **Cookies and site data** → **Delete** (asks first, signs you out of the site and reloads the page). Shared hosting tenants remain separate; public suffix roots cannot be deletion scopes.
 
 ![The right-click menu on a page, in the app's own look and language](guide/images/web-context-menu.webp)
 

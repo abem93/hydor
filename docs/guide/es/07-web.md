@@ -1553,6 +1553,7 @@ Los anuncios y rastreadores bloqueados en la página están en el escudo a la de
   - Un sitio de la lista de tipos que nunca se recuerdan (correo, banca…) lo tiene desactivado, con una línea que lo dice, hasta que lo actives; las direcciones locales y los sitios de chat con IA, que nunca se recuerdan, no lo tienen.
 - **Cookies y datos del sitio**, con **Eliminar**. Primero pregunta (“¿Eliminar las cookies y los datos del sitio de example.com? Se cerrará tu sesión en él.”).
   - Al pulsar **Eliminar** se quitan las cookies y los datos almacenados de ese sitio, también de sus subdominios (para `mail.example.com`, los de example.com), de los inicios de sesión propios de esta pestaña (los de una pestaña privada son suyos), y se vuelve a cargar la página. Una nota dice qué se eliminó.
+  - Los sitios alojados bajo un sufijo compartido se mantienen separados: borrar los datos de `alice.github.io` no incluye `bob.github.io`. No se pueden borrar los datos de un sufijo público en sí, como `github.io` o `co.uk`.
   - Los archivos en caché se quedan: **Borrar datos de navegación** en la configuración del navegador los borra, junto con todo lo de todos los sitios.
 
 ### Descargas
@@ -2134,3 +2135,5 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 - "Explica dónde guarda Tauri una exportación de la app y cómo se diferencia de una descarga del navegador de una sesión."
 
 - “¿Por qué la vista previa de importación sigue mostrando el contenido anterior?” (usa la copia tomada al elegir el archivo; vuelve a elegirlo para usar la versión editada, sin enviar su contenido a un agente)
+
+- “¿Borrar los datos de alice.github.io cierra mi sesión en bob.github.io?” (No: los sitios alojados se mantienen separados.)

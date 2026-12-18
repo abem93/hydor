@@ -36,6 +36,9 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { createRequire } = require('node:module');
+const serverPackage = typeof process.resourcesPath === 'string' ? [path.join(process.resourcesPath, 'server/package.json'), path.join(process.resourcesPath, 'runtime/server/package.json')].find(file => fs.existsSync(file)) : undefined;
+const { parse: parseSiteHost } = serverPackage ? createRequire(serverPackage)('tldts') : require('tldts');
 const { createGrabDownloads, createProber, preview: grabPicture } = require('./grab.cjs');
 const { scanSource } = require('./grab-page.cjs');
 
@@ -115,23 +118,21 @@ const inSites = (host, sites) => {
   return !!h && sites.some((s) => h === s || h.endsWith('.' + s));
 };
 
-/** The second-level names that sit under a country's two letters (co.uk, com.au, ac.jp, ne.jp…). */
-const COUNTRY_SECOND = new Set(['co', 'com', 'org', 'net', 'gov', 'edu', 'ac', 'ne', 'or', 'go', 'gob', 'mil', 'nom', 'sch', 'ltd', 'plc', 'ind', 'biz', 'info']);
-
-/**
- * The site a host belongs to, as well as can be told without a list of public suffixes: the last two names of its host, or
- * three when the last is a country's two letters and the one before it is a short second-level name (co.uk, com.au).
- * An address of numbers, and a host of one name (localhost), is its own site.
- */
+/** A website's registrable host; a public suffix itself is never a deletion scope. */
 function siteOfHost(host) {
   const h = String(host || '').toLowerCase().replace(/\.$/, '');
-  if (!h || h.includes(':') || /^\d+(\.\d+){3}$/.test(h)) return h;
-  const labels = h.split('.');
-  if (labels.length <= 2) return h;
-  const last = labels[labels.length - 1];
-  const before = labels[labels.length - 2];
-  const three = last.length === 2 && (COUNTRY_SECOND.has(before) || before.length <= 2);
-  return labels.slice(three ? -3 : -2).join('.');
+  if (!h) return '';
+  let hostname;
+  try {
+    const url = new URL(`http://${h}/`);
+    if (url.username || url.password || url.port || url.pathname !== '/' || url.search || url.hash) return '';
+    hostname = url.hostname.toLowerCase().replace(/\.$/, '');
+  } catch { return ''; }
+  const parsed = parseSiteHost(hostname, { allowPrivateDomains: true, extractHostname: false, validateHostname: true });
+  if (!parsed.hostname) return '';
+  if (parsed.isIp) return hostname;
+  if ((parsed.isIcann || parsed.isPrivate) && parsed.publicSuffix === parsed.hostname) return '';
+  return parsed.domain || parsed.hostname;
 }
 
 /** What a title is as the start of a file's name: no character a file system dislikes, no more than `max` letters. */
@@ -3199,6 +3200,7 @@ function createBrowser({ log, toServer, mainWindow, fromOwnPage, ext = null, adb
     if (!/^https?:$/.test(url.protocol)) return null;
     const host = url.hostname.toLowerCase().replace(/\.$/, '');
     const site = siteOfHost(host);
+    if (!site) return null;
     const { ses } = t.ctx;
     try {
       for (const c of await ses.cookies.get({ domain: site })) {

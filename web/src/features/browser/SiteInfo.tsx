@@ -4,6 +4,7 @@
 import { useEffect, useState, type RefObject } from 'react';
 import { Cookie, Lock, LockOpen, Moon, MoonStar, TextCursorInput, Wand2 } from 'lucide-react';
 import type { BrowserTab } from '@shared/browser';
+import { siteOfHost } from '@shared/browser-site';
 import type { TweakInfo } from '@shared/tweaks';
 import { Badge, Button, MenuItem, Popover, Switch, useConfirm } from '../../components/ui';
 import { MoreMenu } from '../settings/kit';
@@ -18,23 +19,6 @@ import { canChange, changeTweak, listTweaks, openTweaks, removeTweak, useTweakCh
 
 /** The state of a page's connection, for the padlock. */
 export const connectionOf = (url: string): 'secure' | 'insecure' | 'other' => (/^https:/i.test(url) ? 'secure' : /^http:/i.test(url) ? 'insecure' : 'other');
-
-/** The second-level names that sit under a country's two letters (co.uk, com.au, ac.jp…), as the desktop app has them. */
-const COUNTRY_SECOND = new Set(['co', 'com', 'org', 'net', 'gov', 'edu', 'ac', 'ne', 'or', 'go', 'gob', 'mil', 'nom', 'sch', 'ltd', 'plc', 'ind', 'biz', 'info']);
-
-/**
- * The site whose cookies and data Delete takes, told as the desktop app tells it (desktop/browser.cjs siteOfHost): the last
- * two names of the host, or three under a country's two letters (example.co.uk); an address of numbers is its own site.
- */
-function siteOfHost(host: string): string {
-  const h = host.toLowerCase().replace(/\.$/, '');
-  if (!h || h.includes(':') || /^\d+(\.\d+){3}$/.test(h)) return h;
-  const labels = h.split('.');
-  if (labels.length <= 2) return h;
-  const last = labels[labels.length - 1];
-  const before = labels[labels.length - 2];
-  return labels.slice(last.length === 2 && (COUNTRY_SECOND.has(before) || before.length <= 2) ? -3 : -2).join('.');
-}
 
 export function SiteInfo({ anchor, open, onClose, tab, compact }: { anchor: RefObject<HTMLElement | null>; open: boolean; onClose: () => void; tab: BrowserTab; compact?: boolean }) {
   const list = useSitePermissions((s) => s.list);
@@ -95,6 +79,7 @@ export function SiteInfo({ anchor, open, onClose, tab, compact }: { anchor: RefO
   const seen = useSeenSite(open && web && !tab.private ? tab : undefined);
   const deleteData = async () => {
     const site = siteOfHost(host);
+    if (!site) return;
     const ok = await confirm({ title: 'Delete cookies and site data', body: `Delete the cookies and site data of ${site}, its subdomains too? You’ll be signed out of it.`, confirm: 'Delete', danger: true });
     if (ok) await deleteSiteData(tab.id);
   };
@@ -210,7 +195,7 @@ export function SiteInfo({ anchor, open, onClose, tab, compact }: { anchor: RefO
           <div className="flex items-center gap-2.5 border-t border-line pt-2.5 text-[13px] text-fg-2">
             <Cookie size={15} className="shrink-0 text-fg-3" />
             <span className="min-w-0 flex-1">Cookies and site data</span>
-            <Button size="sm" variant="secondary" onClick={() => void deleteData()}>
+            <Button size="sm" variant="secondary" disabled={!siteOfHost(host)} onClick={() => void deleteData()}>
               Delete
             </Button>
           </div>

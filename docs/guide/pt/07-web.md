@@ -1553,6 +1553,7 @@ Os anúncios e rastreadores bloqueados na página ficam no escudo, à direita da
   - Um site que está na lista de tipos nunca lembrados (e-mail, bancos…) a tem desativada, com uma linha dizendo isso, até você ativá-la; endereços locais e sites de chat com IA, que nunca são lembrados, não a têm.
 - **Cookies e dados do site**, com **Excluir**. Ele pergunta antes (“Excluir os cookies e os dados do site de example.com? Você sairá dele.”).
   - Pressionar **Excluir** remove os cookies e os dados armazenados desse site, e de seus subdomínios também (para `mail.example.com`, os de example.com), das sessões de login desta aba (as de uma aba privada são só dela), e carrega a página de novo. Um aviso diz o que foi excluído.
+  - Os sites hospedados sob um sufixo compartilhado ficam separados: excluir os dados de `alice.github.io` não inclui `bob.github.io`. A exclusão não está disponível para um sufixo público em si, como `github.io` ou `co.uk`.
   - Os arquivos em cache continuam: **Limpar dados de navegação** nas configurações do navegador os limpa, e tudo de todos os sites.
 
 ### Downloads
@@ -2134,3 +2135,5 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 - "Explique onde o Tauri salva uma exportação do app e como isso difere de um download no navegador de uma sessão."
 
 - “Por que a prévia de importação ainda mostra o conteúdo antigo?” (ela usa a cópia feita quando você escolheu o arquivo; escolha-o novamente para usar a versão editada, sem enviar o conteúdo a um agente)
+
+- “Excluir os dados de alice.github.io encerra minha sessão em bob.github.io?” (Não: os sites hospedados ficam separados.)

@@ -1553,6 +1553,7 @@ Les publicités et traceurs bloqués sur la page se trouvent dans le bouclier à
   - Un site figurant dans la liste des types jamais mémorisés (messagerie, banque…) l’a désactivé, avec une ligne qui l’indique, jusqu’à ce que vous l’activiez ; les adresses locales et les sites de chat IA, qui ne sont jamais mémorisés, ne l’ont pas.
 - **Cookies et données de sites**, avec **Supprimer**. Une confirmation est demandée d’abord (« Supprimer les cookies et les données de site de example.com ? Vous en serez déconnecté. »).
   - Appuyer sur **Supprimer** retire les cookies et les données de site stockées de ce site, ainsi que de ses sous-domaines (pour `mail.example.com`, ceux de example.com), des connexions propres à cet onglet (celles d’un onglet privé lui sont propres), et recharge la page. Une note indique ce qui a été supprimé.
+  - Les sites hébergés sous un suffixe commun restent séparés : supprimer les données de `alice.github.io` ne touche pas celles de `bob.github.io`. La suppression est indisponible pour un suffixe public lui-même, comme `github.io` ou `co.uk`.
   - Les fichiers en cache restent : **Effacer les données de navigation** dans les paramètres du navigateur les efface, ainsi que tout ce qui concerne tous les sites.
 
 ### Téléchargements
@@ -2134,3 +2135,5 @@ Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’o
 - "Expliquez où Tauri sauvegarde un export de l’app et la différence avec un téléchargement dans le navigateur d’une session."
 
 - « Pourquoi l’aperçu d’importation affiche-t-il encore l’ancien contenu ? » (il utilise la copie prise lors du choix du fichier ; choisissez-le de nouveau pour utiliser la version modifiée, sans envoyer son contenu à un agent)
+
+- « Supprimer les données de alice.github.io me déconnecte-t-il de bob.github.io ? » (Non : les sites hébergés restent séparés.)

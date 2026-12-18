@@ -1554,6 +1554,7 @@ The ads and trackers blocked on the page are in the shield at the right of the a
   - A site on the list of kinds never remembered (mail, banking…) has it off, with a line saying so, until you turn it on; local addresses and AI chat sites, which are never remembered, do not have it.
 - **Cookies and site data**, with **Delete**. It asks first ("Delete the cookies and site data of example.com? You’ll be signed out of it.").
   - Pressing **Delete** removes the cookies and stored site data of that site, its subdomains too (for `mail.example.com`, those of example.com), from this tab's own sign-ins (a private tab's are its own), and loads the page again. A note says what was deleted.
+  - Sites hosted under a shared suffix stay separate: deleting data for `alice.github.io` does not include `bob.github.io`. Deletion is unavailable for a public suffix itself, such as `github.io` or `co.uk`.
   - Cached files stay: **Clear browsing data** in the browser's settings clears those, and everything of every site.
 
 ### Downloads
@@ -2135,3 +2136,5 @@ Stop also waits for a button held between tool calls to be released. Another ses
 - "Explain where Tauri saves an app export and how that differs from a session browser download."
 
 - "Why does the import preview still show the old file contents?" (it uses the snapshot taken when you chose the file; choose it again to use the edited export, without sending its contents to an agent)
+
+- “Does deleting data for alice.github.io sign me out of bob.github.io?” (No: hosted sites are kept separate.)
