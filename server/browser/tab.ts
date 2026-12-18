@@ -1,3 +1,4 @@
+import {watchDocumentTitle} from './title-watch.ts';
 import {HttpError} from '../auth.ts';
 import {clearOwnedSite} from './owned-site-data.ts';
 import {beginOwnedMarkup} from './owned-markup.ts';
@@ -358,6 +359,7 @@ export class Tab {
       free ? Promise.resolve() : this.setViewport(viewport.w, viewport.h, viewport.mobile ?? false, viewport.scale ?? 1),
     ]);
     await this.attachPasswords(this.s, passwordEpoch);
+    if(process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&!free)this.offs.push(await watchDocumentTitle(this.s,()=>this.refreshTitle()));
   }
 
   /**

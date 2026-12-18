@@ -28,6 +28,8 @@ function handle(raw){
  if(msg.method==='Runtime.runIfWaitingForDebugger'&&closeOwnerOnResume){closeOwnerOnResume=false;socket.send(JSON.stringify({method:'Generated.ownerClosed',params:{}}));}
  if(msg.method==='Browser.getVersion')result={protocolVersion:'1.3',product:'Chrome/159.0.0.0',userAgent:'Generated Chromium/1.0'};
  if(msg.method==='Page.addScriptToEvaluateOnNewDocument')result={identifier:'generated-script'};
+ if(msg.method==='Page.getFrameTree')result={frameTree:{frame:{id:'generated-root'}}};
+ if(msg.method==='Page.createIsolatedWorld')result={executionContextId:1};
  if(msg.method==='Target.createTarget'){
   const targetId='generated-target-'+(++sequence);result={targetId};
   socket.send(JSON.stringify({method:'Target.attachedToTarget',params:{sessionId:'generated-session-'+sequence,targetInfo:{type:'page',targetId,browserContextId:msg.params.browserContextId,hydorSlot:msg.params.hydorWake},waitingForDebugger:true}}));
@@ -73,7 +75,7 @@ try {
   const protocol=records().filter(x=>x.sessionId===ownTab.s.id);
   assert(protocol.findIndex(x=>x.method==='Page.addScriptToEvaluateOnNewDocument')<protocol.findIndex(x=>x.method==='Runtime.runIfWaitingForDebugger'),'Personal form setup completes before its page resumes');
   await engine.closeTab(ownTab);
-  const scripts=()=>records().filter(x=>x.method==='Page.addScriptToEvaluateOnNewDocument').length;
+  const scripts=()=>records().filter(x=>x.method==='Page.addScriptToEvaluateOnNewDocument'&&!x.params?.worldName?.startsWith('hydor-title-')).length;
   const before=scripts();personal.privateCtx='generated-private';
   const privateTab=await engine.newTab(personal,personal.privateCtx);await privateTab.ready;await settled(()=>personal.pendingTabs===0);
   assert.equal(privateTab.hasPasswordForms,false);assert.equal(scripts(),before);await engine.closeTab(privateTab);
