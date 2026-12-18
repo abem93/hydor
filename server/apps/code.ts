@@ -183,8 +183,8 @@ export async function runCode(o: { language: 'javascript' | 'typescript' | 'pyth
       }
       if (!fs.existsSync(py)) throw new Error('There is no Python here for code steps (python3)');
       fs.writeFileSync(path.join(work, 'main.py'), pyMain(o.code));
-      // At most 2 GB of memory (Node keeps to its own heap limit above).
-      cmd = ['/usr/bin/prlimit', `--as=${2 << 30}`, '--', py, '-I', 'main.py'];
+      // At most 2 GiB of memory (Node keeps to its own heap limit above).
+      cmd = ['/usr/bin/prlimit', `--as=${2 ** 31}`, '--', py, '-I', 'main.py'];
     }
     fs.writeFileSync(path.join(work, 'input.json'), JSON.stringify(o.input));
     fs.writeFileSync(path.join(work, 'locale.json'), JSON.stringify(o.locale ?? { lang: 'en', language: 'English', country: '', timeZone: 'UTC', currency: '', units: '' }));

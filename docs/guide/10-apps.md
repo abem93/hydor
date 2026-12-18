@@ -910,6 +910,8 @@ What the runs may use from Hydor's own tools: web search, the browser, pages, me
 
 ### Limits
 
+Code steps currently need a Linux backend with bubblewrap. If strict isolation is unavailable, the step stops. Python code steps have a 2 GiB address-space limit, enforced for both the soft and hard process limits.
+
 - **Runs a day (from anywhere)**: the most runs this app may do in a day, counting runs from the form, the API, other agents, rows of a CSV and the public page, and conversations on its screen, from midnight. Past it, a run is refused with "This app has run … times today, its limit". Empty: no limit.
 - **Most one run may spend (US$)**: each run's spending cap. The run stops when it reaches it. Empty: no cap. See [Usage, limits and costs](/guide/usage).
 
@@ -1623,6 +1625,8 @@ A ready-made app's file says which app it is: where you uninstalled that app, in
 Downloading a web app’s code on macOS and Linux preserves filenames with spaces or line breaks. Linking its flows refuses moving an agent app’s folder inside itself, including when different paths point to the same folder.
 
 ## Ask an agent
+
+- Which backend can run code steps, and what memory limit does Python have?
 
 Agents in Hydor can make and run apps for you through its API, with your OK on a card. For example:
 

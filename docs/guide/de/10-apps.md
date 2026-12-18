@@ -910,6 +910,8 @@ Was die Läufe von Hydors eigenen Tools verwenden dürfen: Websuche, den Browser
 
 ### Limits
 
+Code-Schritte benötigen derzeit ein Linux-Backend mit bubblewrap. Fehlt die strikte Isolation, stoppt der Schritt. Python-Code-Schritte haben ein Adressraumlimit von 2 GiB, das als weiches und hartes Prozesslimit gilt.
+
 - **Ausführungen pro Tag (insgesamt)**: die meisten Läufe, die diese App an einem Tag ausführen darf, gezählt werden Läufe aus dem Formular, der API, von anderen Agenten, Zeilen einer CSV und der öffentlichen Seite sowie Unterhaltungen auf ihrem Bildschirm, ab Mitternacht. Darüber hinaus wird ein Lauf mit „This app has run … times today, its limit“ abgelehnt. Leer: kein Limit.
 - **Maximale Kosten pro Lauf (US$)**: das Ausgabenlimit jedes Laufs. Der Lauf stoppt, wenn er es erreicht. Leer: kein Limit. Siehe [Nutzung, Limits und Kosten](/guide/usage).
 
@@ -1623,6 +1625,8 @@ Die Datei einer fertigen App legt fest, um welche App es sich handelt: Wenn du d
 Beim Herunterladen des Codes einer Web-App unter macOS und Linux bleiben Dateinamen mit Leerzeichen oder Zeilenumbrüchen erhalten. Beim Verknüpfen ihrer Flows wird verhindert, dass der Ordner einer Agent-App in sich selbst verschoben wird, auch wenn verschiedene Pfade denselben Ordner bezeichnen.
 
 ## Einen Agenten fragen
+
+- Welches Backend kann Code-Schritte ausführen und welches Speicherlimit hat Python?
 
 Agenten in Hydor können über die API Apps für dich erstellen und ausführen, mit deinem OK auf einer Karte. Zum Beispiel:
 

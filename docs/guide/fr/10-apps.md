@@ -910,6 +910,8 @@ Ce que les exécutions peuvent utiliser parmi les outils propres à Hydor : rech
 
 ### Limites
 
+Les étapes de code nécessitent actuellement un serveur Linux avec bubblewrap. Si l’isolation stricte est indisponible, l’étape s’arrête. Les étapes Python ont une limite d’espace d’adressage de 2 Gio, appliquée aux limites souple et stricte du processus.
+
 - **Exécutions par jour (de n’importe où)** : le nombre maximal d’exécutions que cette app peut effectuer en une journée, en comptant les exécutions depuis le formulaire, l’API, d’autres agents, les lignes d’un CSV et la page publique, ainsi que les conversations sur son écran, à partir de minuit. Au-delà, une exécution est refusée avec « Cette app a été exécutée … fois aujourd’hui, sa limite ». Vide : aucune limite.
 - **Dépense maximale d’une exécution (US$)** : le plafond de dépenses de chaque exécution. L’exécution s’arrête quand elle l’atteint. Vide : aucun plafond. Voir [Utilisation, limites et coûts](/guide/usage).
 
@@ -1623,6 +1625,8 @@ Le fichier d’une app prête à l’emploi indique de quelle app il s’agit : 
 Le téléchargement du code d’une application web sur macOS et Linux préserve les noms de fichiers contenant des espaces ou des sauts de ligne. La liaison de ses flux refuse de déplacer le dossier d’une application d’agent à l’intérieur de lui-même, même lorsque plusieurs chemins désignent le même dossier.
 
 ## Demander à un agent
+
+- Quel serveur peut exécuter les étapes de code et quelle est la limite mémoire de Python ?
 
 Les agents d’Hydor peuvent créer et exécuter des apps pour vous via son API, avec votre accord sur une carte. Par exemple :
 

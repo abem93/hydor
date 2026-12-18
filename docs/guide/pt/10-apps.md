@@ -910,6 +910,8 @@ O que as execuções podem usar das ferramentas do próprio Hydor: busca na web,
 
 ### Limites
 
+As etapas de código atualmente precisam de um backend Linux com bubblewrap. Se o isolamento estrito não estiver disponível, a etapa para. Etapas Python têm limite de espaço de endereçamento de 2 GiB, aplicado aos limites flexível e rígido do processo.
+
 - **Execuções por dia (de qualquer lugar)**: o máximo de execuções que este app pode fazer em um dia, contando execuções pelo formulário, pela API, por outros agentes, por linhas de um CSV e pela página pública, e conversas na tela dele, a partir da meia-noite. Acima disso, uma execução é recusada com "This app has run … times today, its limit". Vazio: sem limite.
 - **Gasto máximo de uma execução (US$)**: o limite de gastos de cada execução. A execução para quando o atinge. Vazio: sem limite. Veja [Uso, limites e custos](/guide/usage).
 
@@ -1623,6 +1625,8 @@ O arquivo de um app pronto diz de qual app se trata: onde você desinstalou esse
 Ao baixar o código de um aplicativo web no macOS e no Linux, os nomes de arquivos com espaços ou quebras de linha são preservados. Ao vincular seus fluxos, a pasta de um aplicativo de agente não pode ser movida para dentro dela mesma, mesmo quando caminhos diferentes apontam para a mesma pasta.
 
 ## Peça a um agente
+
+- Qual backend pode executar etapas de código e qual é o limite de memória do Python?
 
 Os agentes do Hydor podem criar e executar apps para você pela API dele, com o seu OK em um cartão. Por exemplo:
 
