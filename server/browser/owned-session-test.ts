@@ -3,16 +3,38 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { BROWSING_PROFILE, DESKTOP_CHROME, type ChromeInfo } from '../../shared/browser.ts';
+import { BROWSING_KEY, BROWSING_PROFILE, DESKTOP_CHROME, type ChromeInfo } from '../../shared/browser.ts';
 import { config } from '../config.ts';
-import { Chromium } from './session.ts';
+import { Chromium, type SessionBrowser } from './session.ts';
+import type {Tab} from './tab.ts';
 assert(process.env.DATA_DIR?.startsWith('/tmp/'));
 fs.mkdirSync(config.dataDir, { recursive: true });
 const root = fs.realpathSync(fs.mkdtempSync(path.join(config.dataDir, 'owned-session-')));
 const record = path.join(root, 'protocol.jsonl');
 const worker = path.join(root, 'browser.cjs');
 const ws = createRequire(path.resolve('package.json')).resolve('ws');
-fs.writeFileSync(worker, `const fs=require('node:fs');const {WebSocketServer}=require(${JSON.stringify(ws)});const mode=process.argv[2];const log=v=>fs.appendFileSync(${JSON.stringify(record)},JSON.stringify(v)+'\\n');const server=new WebSocketServer({host:'127.0.0.1',port:0,verifyClient:()=>mode!=='connect-fail'});server.on('listening',()=>{log({kind:'launch',mode,pid:process.pid,args:process.argv.slice(3)});process.stderr.write('DevTools listening on ws://127.0.0.1:'+server.address().port+'/devtools/browser/generated\\n')});server.on('connection',socket=>socket.on('message',raw=>{const msg=JSON.parse(raw);log({kind:'command',mode,method:msg.method,params:msg.params});const failed=mode==='init-fail'&&msg.method==='Browser.getVersion';socket.send(JSON.stringify({id:msg.id,...(failed?{error:{message:'Generated CDP initialization failure'}}:{result:msg.method==='Browser.getVersion'?{userAgent:'Generated Chromium/1.0'}:{}})}));if(msg.method==='Generated.disconnect')socket.close();if(msg.method==='Browser.close')setTimeout(()=>process.exit(0),10)}));`);
+fs.writeFileSync(worker, `
+const fs=require('node:fs');const {WebSocketServer}=require(${JSON.stringify(ws)});
+const mode=process.argv[2];let sequence=0,failPasswords=false,closeOwnerOnResume=false;
+const log=v=>fs.appendFileSync(${JSON.stringify(record)},JSON.stringify(v)+'\\n');
+const server=new WebSocketServer({host:'127.0.0.1',port:0,verifyClient:()=>mode!=='connect-fail'});
+server.on('listening',()=>{log({kind:'launch',mode,pid:process.pid,args:process.argv.slice(3)});process.stderr.write('DevTools listening on ws://127.0.0.1:'+server.address().port+'/devtools/browser/generated\\n')});
+server.on('connection',socket=>socket.on('message',raw=>{
+ const msg=JSON.parse(raw);log({kind:'command',mode,method:msg.method,params:msg.params,sessionId:msg.sessionId});
+ let result={};const failed=mode==='init-fail'&&msg.method==='Browser.getVersion'||failPasswords&&msg.method==='Page.addScriptToEvaluateOnNewDocument';
+ if(msg.method==='Generated.failPasswords')failPasswords=true;
+ if(msg.method==='Generated.allowPasswords')failPasswords=false;
+ if(msg.method==='Generated.closeOwnerOnResume')closeOwnerOnResume=true;
+ if(msg.method==='Runtime.runIfWaitingForDebugger'&&closeOwnerOnResume){closeOwnerOnResume=false;socket.send(JSON.stringify({method:'Generated.ownerClosed',params:{}}));}
+ if(msg.method==='Browser.getVersion')result={userAgent:'Generated Chromium/1.0'};
+ if(msg.method==='Page.addScriptToEvaluateOnNewDocument')result={identifier:'generated-script'};
+ if(msg.method==='Target.createTarget'){
+  const targetId='generated-target-'+(++sequence);result={targetId};
+  socket.send(JSON.stringify({method:'Target.attachedToTarget',params:{sessionId:'generated-session-'+sequence,targetInfo:{type:'page',targetId,browserContextId:msg.params.browserContextId,hydorSlot:msg.params.hydorWake},waitingForDebugger:true}}));
+ }
+ socket.send(JSON.stringify({id:msg.id,...(msg.sessionId?{sessionId:msg.sessionId}:{}),...(failed?{error:{message:'Generated CDP initialization failure'}}:{result})}));
+ if(msg.method==='Generated.disconnect')socket.close();if(msg.method==='Browser.close')setTimeout(()=>process.exit(0),10);
+}));`);
 const quote = (s: string) => "'" + s.replaceAll("'", "'\\''") + "'";
 const executable = (mode: string): ChromeInfo => {
   const file = path.join(root, mode + '.sh');
@@ -36,6 +58,48 @@ try {
   assert(!launch.args.includes('--use-mock-keychain'));
   assert(!launch.args.includes('--no-sandbox'));
   assert(records().some(x => x.kind === 'command' && x.method === 'Target.setAutoAttach'));
+  const removed=new Map<string,number>();
+  const ownerFor=(key:string)=>{
+    const owner={key,driver:'user',closed:false,pendingTabs:0,privateOpening:0,privateCtx:undefined as string|undefined,tabs:[] as Tab[],
+      viewportFor:()=>({w:1000,h:700}),changed:()=>{},dialog:()=>{},newId:()=>1,forget:()=>{},opening:()=>0,
+      adopt:(tab:Tab)=>owner.tabs.push(tab),tabGone:(tab:Tab)=>{removed.set(key,(removed.get(key)??0)+1);owner.tabs=owner.tabs.filter(t=>t!==tab);}};
+    return owner as unknown as SessionBrowser;
+  };
+  const settled=async(predicate:()=>boolean)=>{for(let i=0;i<200;i++){if(predicate())return;await new Promise(r=>setTimeout(r,10));}assert.fail('Generated personal session did not settle');};
+  const personal=ownerFor(BROWSING_KEY);
+  const ownTab=await engine.newTab(personal,undefined);await settled(()=>personal.pendingTabs===0);
+  assert.equal(ownTab.hasPasswordForms,true);
+  const protocol=records().filter(x=>x.sessionId===ownTab.s.id);
+  assert(protocol.findIndex(x=>x.method==='Page.addScriptToEvaluateOnNewDocument')<protocol.findIndex(x=>x.method==='Runtime.runIfWaitingForDebugger'),'Personal form setup completes before its page resumes');
+  await engine.closeTab(ownTab);
+  const scripts=()=>records().filter(x=>x.method==='Page.addScriptToEvaluateOnNewDocument').length;
+  const before=scripts();personal.privateCtx='generated-private';
+  const privateTab=await engine.newTab(personal,personal.privateCtx);await privateTab.ready;await settled(()=>personal.pendingTabs===0);
+  assert.equal(privateTab.hasPasswordForms,false);assert.equal(scripts(),before);await engine.closeTab(privateTab);
+  const agent=ownerFor('generated-agent');
+  const agentTab=await engine.newTab(agent,undefined);await agentTab.ready;await settled(()=>agent.pendingTabs===0);
+  assert.equal(agentTab.hasPasswordForms,false);assert.equal(scripts(),before);await engine.closeTab(agentTab);
+  const closing=ownerFor(BROWSING_KEY);
+  const stopClosing=engine.cdp.on('Generated.ownerClosed',()=>{closing.closed=true;},'');
+  await engine.cdp.send('Generated.closeOwnerOnResume');
+  const closingTab=await engine.newTab(closing,undefined);
+  await settled(()=>closing.pendingTabs===0&&closingTab.closed);stopClosing();
+  assert.equal(closing.tabs.length,0,'An owner that closes during resume cannot adopt or leak its new tab');
+  const beforeNotifications=removed.get(BROWSING_KEY);
+  await engine.cdp.send('Generated.failPasswords');
+  await assert.rejects(engine.newTab(personal,undefined),/Generated CDP initialization failure/);
+  await settled(()=>personal.pendingTabs===0&&engine!.tabs.size===0);
+  assert.equal(personal.tabs.length,0,'Failed setup leaves no adopted personal tab');
+  assert.equal(removed.get(BROWSING_KEY),beforeNotifications,'An unadopted failed tab must not trigger last-tab replacement');
+  await engine.cdp.send('Generated.allowPasswords');
+  const sleeper=await engine.newTab(personal,undefined);await settled(()=>personal.pendingTabs===0);
+  await engine.sleepTab(sleeper);assert.equal(sleeper.asleep,true);
+  const targetsBeforeWake=records().filter(x=>x.method==='Target.closeTarget').length;
+  await engine.cdp.send('Generated.failPasswords');
+  await assert.rejects(engine.wakeTab(personal,sleeper),/closed while opening/);
+  assert.equal(sleeper.closed,true);
+  assert.equal(engine.tabs.size,0);
+  assert.equal(records().filter(x=>x.method==='Target.closeTarget').length,targetsBeforeWake+1,'Failed wake closes the new physical target, not only the old sleeping slot');
   const marker = path.join(engine.dir, 'generated-profile-state');fs.writeFileSync(marker, 'retain sign-in profile state');
   await engine.close();gone(launch.pid);engine = undefined;
   assert.equal(fs.readFileSync(marker, 'utf8'), 'retain sign-in profile state');
@@ -53,7 +117,7 @@ try {
   await disconnected;
   await engine.close();gone(reopened.pid);engine = undefined;
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(config.dataDir, 'browser/pids.json'), 'utf8')), []);
-  console.log('PASS owned personal session: actual CDP transport, proxy, persistent profile, no Electron sentinel, awaited close and failed connection/init cleanup.');
+  console.log('PASS owned personal session: actual CDP transport, proxy, persistent profile, personal initialization before resume, no private/agent injection, failed tab cleanup, no Electron sentinel, awaited close and failed connection/init cleanup.');
 } finally {
   await engine?.close();
   if (originalFlavor === undefined) delete process.env.HYDOR_DESKTOP_FLAVOR;else process.env.HYDOR_DESKTOP_FLAVOR = originalFlavor;

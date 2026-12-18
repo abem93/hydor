@@ -27,6 +27,7 @@ import { browserSettings, cleanSites, profileDir, profiles, sessionOptions, setS
 import { shownUrl } from './outline.ts';
 import { sleep, Tab, type ElRef, type TabOwner } from './tab.ts';
 import { captureJpeg } from './jpeg.ts';
+import { personalPasswordPreload } from './password-preload.ts';
 
 const DESKTOP = { w: 1280, h: 800 };
 /** Your own browsing's last closed tabs, newest first, to open again (kept while the server runs, across the browser's restarts). */
@@ -288,6 +289,7 @@ export class Chromium {
         for (let i = 0; i < 100 && !this.tabs.has(targetId); i++) await sleep(50);
         const t = this.tabs.get(targetId);
         if (!t) throw new Error('The new tab did not open');
+        if (t.hasPasswordForms) await t.ready;
         return t;
       } finally {
         this.creating = null;
@@ -324,9 +326,20 @@ export class Chromium {
       this.frames.set(info.targetId, sleeper);
       this.sessions.set(p.sessionId, sleeper);
       const owner = ownerOf(sleeper);
-      const init = sleeper.wake(s, info.targetId, owner.viewportFor(), this.native && owner.key === BROWSING_KEY).catch((e) => console.error(`[browser] tab wake: ${(e as Error).message}`));
-      await s.send('Runtime.runIfWaitingForDebugger').catch(() => {});
-      await init;
+      const init = sleeper.wake(s, info.targetId, owner.viewportFor(), this.native && owner.key === BROWSING_KEY).catch(error => {
+        if (sleeper.hasPasswordForms) throw error;
+        console.error(`[browser] tab wake: ${(error as Error).message}`);
+      });
+      sleeper.ready = init;
+      try {
+        try { if (sleeper.hasPasswordForms) await init; }
+        finally { await s.send('Runtime.runIfWaitingForDebugger').catch(() => {}); }
+        await init;
+      } catch (error) {
+        await this.cdp.send('Target.closeTarget', { targetId: info.targetId }).catch(() => {});
+        this.dropTab(sleeper);
+        throw error;
+      }
       owner.changed();
       return;
     }
@@ -348,6 +361,14 @@ export class Chromium {
       tab.incognito = true;
       owner.privateOpening++;
     }
+    if (!this.native && this.profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri' && owner.key === BROWSING_KEY && !priv) {
+      try { tab.configurePasswords(personalPasswordPreload(), () => !owner.closed && owner.driver === 'user' && tab.owner === owner); }
+      catch {
+        owner.pendingTabs--;
+        await this.closeTab(tab).catch(() => {});
+        throw new Error('The personal browser password resource is unavailable');
+      }
+    }
     // Set up before its page runs: the commands go out first, then it resumes (a popup waits on both).
     // Your own browsing in the desktop app has no page size of its own: the app's window gives each page one.
     const free = this.native && owner.key === BROWSING_KEY;
@@ -355,11 +376,26 @@ export class Chromium {
     const guarded = this.profile === BROWSING_PROFILE && owner.key !== BROWSING_KEY;
     // The guard goes on before anything else, and before the page runs: its first request is held to the rules too.
     if (guarded) await this.guardTab(tab).catch((e) => console.error(`[browser] tab guard: ${(e as Error).message}`));
-    const init = tab.init(owner.viewportFor(), free).catch((e) => console.error(`[browser] tab setup: ${(e as Error).message}`));
-    await s.send('Runtime.runIfWaitingForDebugger').catch(() => {});
-    await init;
+    const init = tab.init(owner.viewportFor(), free).catch(error => {
+      if (tab.hasPasswordForms) throw error;
+      console.error(`[browser] tab setup: ${(error as Error).message}`);
+    });
+    tab.ready = init;
+    try {
+      try { if (tab.hasPasswordForms) await init; }
+      finally { await s.send('Runtime.runIfWaitingForDebugger').catch(() => {}); }
+      await init;
+    } catch (error) {
+      owner.pendingTabs--;
+      if (priv) owner.privateOpening--;
+      await this.closeTab(tab).catch(() => {});
+      throw error;
+    }
     owner.pendingTabs--;
-    owner.adopt(tab, opener);
+    if (!tab.closed) {
+      if (owner.closed) await this.closeTab(tab);
+      else owner.adopt(tab, opener);
+    }
     if (priv) owner.privateOpening--;
   }
 
@@ -383,7 +419,9 @@ export class Chromium {
       return;
     }
     t.close();
-    ownerOf(t).tabGone(t);
+    // A failed new tab never joined the sidebar: it must not start last-tab replacement.
+    const owner = ownerOf(t);
+    if (owner.tabs.includes(t)) owner.tabGone(t);
   }
 
   async closeTab(t: Tab) {
@@ -425,7 +463,8 @@ export class Chromium {
       try {
         await this.cdp.send('Target.createTarget', { url: 'about:blank', hydorWake: t.targetId });
         for (let i = 0; i < 150 && t.asleep && !t.closed; i++) await sleep(50);
-        if (t.asleep && !t.closed) throw new Error('The tab did not wake up');
+        if (t.closed) throw new Error('The tab closed while opening');
+        if (t.asleep) throw new Error('The tab did not wake up');
       } finally {
         this.creating = null;
       }

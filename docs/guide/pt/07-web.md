@@ -1642,6 +1642,8 @@ Nada sai do seu computador por causa disso, e nenhum modelo é chamado. Um link 
 
 ### Senhas e chaves de acesso
 
+Os campos de senha são verificados novamente depois que a página ou um quadro incorporado é exibido ou redimensionado.
+
 O Hydor salva no seu próprio navegador as senhas com que você entra nos sites, preenche essas senhas de novo e traz as que outro navegador ou gerenciador de senhas exportou. Tudo acontece no app para desktop, neste computador; uma aba privada não salva nem preenche nada.
 
 - **Salvando.** Quando você entra em um site e a página seguinte não tem campo de senha (o login deu certo), uma barra acima da página pergunta **Salvar a senha de name@mail.com em shop.example?**, com **Mostrar** (a senha, até você pressionar de novo), **Nunca para este site**, **Agora não** e **Salvar**.

@@ -1642,6 +1642,8 @@ Nada sale de tu computadora por nada de esto, y no se llama a ningún modelo. Un
 
 ### Contraseñas y llaves de acceso
 
+Los campos de contraseña se vuelven a comprobar después de que la página o un marco incrustado se muestre o cambie de tamaño.
+
 Hydor guarda en tu propio navegador las contraseñas con las que inicias sesión, las vuelve a rellenar y trae las que exportó otro navegador o administrador de contraseñas. Todo ocurre en la app de escritorio, en esta computadora; una pestaña privada no guarda ni rellena nada.
 
 - **Guardando.** Cuando inicias sesión en un sitio y la página siguiente no tiene un campo de contraseña (el inicio de sesión se completó), una barra sobre la página pregunta **¿Guardar la contraseña de name@mail.com en shop.example?**, con **Mostrar** (la contraseña, hasta que lo vuelvas a pulsar), **Nunca para este sitio**, **Ahora no** y **Guardar**.

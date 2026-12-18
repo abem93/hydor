@@ -1642,6 +1642,8 @@ Dafür verlässt nichts deinen Computer, und es wird kein Modell aufgerufen. Ein
 
 ### Passwörter und Passkeys
 
+Passwortfelder werden erneut geprüft, nachdem die Seite oder ein eingebetteter Frame dargestellt oder in der Größe geändert wurde.
+
 Hydor speichert die Passwörter, mit denen du dich anmeldest, in deinem eigenen Browser, füllt sie später wieder aus und übernimmt die Passwörter, die ein anderer Browser oder Passwortmanager exportiert hat. Das alles geschieht in der Desktop-App, auf diesem Computer; ein privater Tab speichert und füllt nichts aus.
 
 - **Wird gespeichert.** Wenn du dich auf einer Website anmeldest und die nächste Seite kein Passwortfeld mehr hat (die Anmeldung hat also geklappt), fragt eine Leiste über der Seite **Passwort für name@mail.com auf shop.example speichern?** mit **Anzeigen** (das Passwort, bis du die Taste erneut drückst), **Nie für diese Website**, **Nicht jetzt** und **Speichern**.

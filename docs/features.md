@@ -936,6 +936,7 @@ What your own browser keeps for you.
 - **Saved passwords and passkeys** in your own browser (desktop app): once a sign-in goes through (the next page has no password field; a two-page sign-in counts as one), a bar above the page asks **Save the password for … on …?**
   - It shows the site and username only (**Show** for the password, **Never for this site**, **Not now**), or **Update the password for …?** when it changed.
   - A failed sign-in asks nothing, and a private tab or an agent's tab never.
+- Password fields are scanned again after page and embedded-frame layout or resizing.
 - **Filling and suggesting**: a **Passwords** chip in the address bar (a chip of the kind of page, under the chips' arbiter), on a page with a password field.
   - It fills a saved sign-in of that exact site (https or this computer, where the port counts too, and frames of that site only; the page's own button sends it).
   - On a sign-up form it **Suggests a strong password** (20 characters, within the field's own rules).

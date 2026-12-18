@@ -1643,6 +1643,8 @@ Nothing leaves your computer for any of this, and no model is called. A link ano
 
 ### Passwords and passkeys
 
+Password fields are checked again after a page or embedded frame is laid out or resized.
+
 Hydor saves the passwords you sign in with in your own browser, fills them in again, and brings in the ones another browser or password manager exported. It all happens in the desktop app, on this computer; a private tab saves and fills nothing.
 
 - **Saving.** When you sign in on a site and the next page has no password field (the sign-in went through), a bar above the page asks **Save the password for name@mail.com on shop.example?**, with **Show** (the password, until you press it again), **Never for this site**, **Not now** and **Save**.

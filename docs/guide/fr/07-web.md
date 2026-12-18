@@ -1642,6 +1642,8 @@ Rien ne quitte votre ordinateur pour tout cela, et aucun modèle n’est appelé
 
 ### Mots de passe et clés d’accès
 
+Les champs de mot de passe sont vérifiés à nouveau après l’affichage ou le redimensionnement de la page ou d’un cadre intégré.
+
 Hydor enregistre dans votre propre navigateur les mots de passe avec lesquels vous vous connectez, les remplit à nouveau et importe ceux qu’un autre navigateur ou gestionnaire de mots de passe a exportés. Tout se passe dans l’app de bureau, sur cet ordinateur ; un onglet privé n’enregistre et ne remplit rien.
 
 - **Enregistrement.** Lorsque vous vous connectez à un site et que la page suivante n’a pas de champ de mot de passe (la connexion a abouti), une barre au-dessus de la page demande **Enregistrer le mot de passe pour name@mail.com sur shop.example ?**, avec **Afficher** (le mot de passe, jusqu’à ce que vous appuyiez de nouveau), **Jamais pour ce site**, **Pas maintenant** et **Enregistrer**.

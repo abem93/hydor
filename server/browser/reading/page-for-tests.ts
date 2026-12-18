@@ -8,7 +8,7 @@ import path from 'node:path';
 import type { TabPaper, TabReading, TabTerms } from '../../../shared/reading.ts';
 import type { TabTranslation } from '../../../shared/browser.ts';
 import type { ReaderRaw } from '../../pages/reader.ts';
-import { Cdp } from '../cdp.ts';
+import { Cdp, CdpSession } from '../cdp.ts';
 import { findChromes, launchChrome } from '../chrome.ts';
 import { readerScript } from '../reader-script.ts';
 import { Tab } from '../tab.ts';
@@ -18,6 +18,7 @@ export type TestPage = string | ((req: http.IncomingMessage) => { status?: numbe
 
 export interface PageTab {
   targetId: string;
+  session?: CdpSession;
   url: string;
   closed: boolean;
   navigating: boolean;
@@ -77,6 +78,7 @@ export async function withPage(name: string, pages: Record<string, TestPage>, ru
     const first = Object.keys(pages)[0];
     const tab: PageTab = {
       targetId: 'tab1',
+      session: new CdpSession(cdp, sessionId),
       url: `${base}${first}`,
       closed: false,
       navigating: false,

@@ -10,6 +10,7 @@ import { keyEvents, parseKey } from './keys.ts';
 import { buildOutline, SNAPSHOT_STYLES, type AxInfo, type El, type FrameSnap, type Outline } from './outline.ts';
 import type { ReaderRaw } from '../pages/reader.ts';
 import { readerScript } from './reader-script.ts';
+import { PasswordForms } from './password-forms.ts';
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -207,6 +208,67 @@ export class Tab {
     this.liveId = targetId;
   }
 
+  /** The owned personal browser supplies this before init; agent and private tabs never receive it. */
+  private passwordConfig: { preload: string; allowed: () => boolean } | undefined;
+  private passwordDrivers = new Map<string, PasswordForms>();
+  private passwordEpoch = 0;
+  ready: Promise<void> = Promise.resolve();
+
+  configurePasswords(preload: string, allowed: () => boolean) {
+    if (this.offs.length || this.closed || this.incognito) throw new Error('Password forms require a new personal tab');
+    this.passwordConfig = { preload, allowed };
+  }
+  get hasPasswordForms() { return !!this.passwordConfig; }
+  passwordForm() {
+    if (this.closed || this.asleep || this.incognito || !this.passwordConfig?.allowed()) return { password: false, signup: false };
+    const forms = [...this.passwordDrivers.values()].map(driver => driver.form());
+    return { password: forms.some(form => form.password), signup: forms.some(form => form.signup) };
+  }
+  async fillPassword(login: { url: string; username: string; password: string }, signup = false) {
+    if (this.closed || this.asleep || this.incognito || !this.passwordConfig?.allowed()) return 0;
+    let filled = 0;
+    for (const driver of this.passwordDrivers.values()) filled += await driver.fill(login, signup);
+    return filled;
+  }
+  private async attachPasswords(session: CdpSession, epoch: number) {
+    const config = this.passwordConfig;
+    if (!config || this.incognito) return;
+    const allowed = () => !this.closed && !this.incognito && epoch === this.passwordEpoch && config.allowed();
+    const driver = await PasswordForms.attach(session, config.preload, allowed, () => this.url, () => this.owner.changed());
+    if (!allowed()) { await driver.dispose(); return; }
+    this.passwordDrivers.set(session.id, driver);
+  }
+  private clearPasswords() {
+    this.passwordEpoch++;
+    for (const driver of this.passwordDrivers.values()) void driver.dispose();
+    this.passwordDrivers.clear();
+  }
+
+  private listenFrames(session: CdpSession, epoch: number) {
+    this.offs.push(session.on('Target.attachedToTarget', p => {
+      const child = new CdpSession(session.cdp, p.sessionId);
+      const setup = async () => {
+        if (this.closed || epoch !== this.passwordEpoch) return;
+        if (p.targetInfo.type === 'iframe') {
+          this.frames.set(p.targetInfo.targetId, child);
+          if (this.guarded) await child.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });
+          if (this.passwordConfig) {
+            this.listenFrames(child, epoch);
+            await child.send('Page.enable');
+            await this.attachPasswords(child, epoch);
+            await child.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: true, flatten: true });
+          }
+        }
+      };
+      void setup().catch(() => {}).finally(() => child.send('Runtime.runIfWaitingForDebugger').catch(() => {}));
+    }), session.on('Target.detachedFromTarget', p => {
+      for (const [id, child] of this.frames) if (child.id === p.sessionId) this.frames.delete(id);
+      const driver = this.passwordDrivers.get(p.sessionId);
+      if (driver) { this.passwordDrivers.delete(p.sessionId); void driver.dispose(); }
+      session.cdp.dropSession(p.sessionId);
+    }));
+  }
+
   /** Sets the tab up before its page runs (it waits for this, attached on start). */
   async init(viewport: { w: number; h: number; mobile?: boolean; scale?: number }, free = false) {
     this.free = free;
@@ -266,19 +328,8 @@ export class Tab {
       this.crashed = true;
       this.owner.changed();
     });
-    // Cross-site frames run in processes of their own: attach to read them too.
-    on('Target.attachedToTarget', (p) => {
-      const sid = p.sessionId as string;
-      const child = new CdpSession(this.s.cdp, sid);
-      if (p.targetInfo.type === 'iframe') this.frames.set(p.targetInfo.targetId, child);
-      // A frame in another process of a guarded tab is held to the same rules.
-      if (this.guarded) child.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] }).catch(() => {});
-      child.send('Runtime.runIfWaitingForDebugger').catch(() => {});
-    });
-    on('Target.detachedFromTarget', (p) => {
-      for (const [id, c] of this.frames) if (c.id === p.sessionId) this.frames.delete(id);
-      this.s.cdp.dropSession(p.sessionId);
-    });
+    const passwordEpoch = this.passwordEpoch;
+    this.listenFrames(this.s, passwordEpoch);
     await Promise.all([
       this.s.send('Page.enable'),
       // A page of your own in the desktop app (free) is yours alone: no network events for the server to follow (every
@@ -288,9 +339,10 @@ export class Tab {
       free ? Promise.resolve() : this.s.send('Page.setInterceptFileChooserDialog', { enabled: true }).catch(() => {}),
       this.s.send('Emulation.setUserAgentOverride', { userAgent: this.userAgent }),
       // A guarded tab's frames in other processes wait until their guard is on (the handler above resumes them).
-      free ? Promise.resolve() : this.s.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: this.guarded, flatten: true }),
+      free ? Promise.resolve() : this.s.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: this.guarded || !!this.passwordConfig, flatten: true }),
       free ? Promise.resolve() : this.setViewport(viewport.w, viewport.h, viewport.mobile ?? false, viewport.scale ?? 1),
     ]);
+    await this.attachPasswords(this.s, passwordEpoch);
   }
 
   /**
@@ -300,6 +352,7 @@ export class Tab {
   fallAsleep() {
     if (this.closed || this.asleep) return;
     this.asleep = true;
+    this.clearPasswords();
     this.sleepAt = Date.now();
     if (this.navTimer) clearTimeout(this.navTimer);
     this.navTimer = null;
@@ -462,6 +515,7 @@ export class Tab {
   close() {
     if (this.closed) return;
     this.closed = true;
+    this.clearPasswords();
     if (this.navTimer) clearTimeout(this.navTimer);
     for (const f of this.offs) f();
     this.offs = [];

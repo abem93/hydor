@@ -200,6 +200,8 @@
       const start = () => {
         report();
         new MutationObserver(scanSoon).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['type', 'style', 'class', 'hidden'] });
+        new ResizeObserver(scanSoon).observe(document.documentElement);
+        window.addEventListener('resize', scanSoon);
       };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
       else start();
