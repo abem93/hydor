@@ -497,8 +497,8 @@ export function barTarget(prefs: BrowsingPrefs, text: string, plain = false): st
 
 // ---- your own browser is in the desktop app -------------------------------------------------------------------
 
-/** Where your own browser may run: the desktop app only (it draws the pages itself; elsewhere they would stream as pictures). A test sets `inside`. */
-export const desktopGate = { inside: (): boolean => desktopChromium !== null };
+/** Electron native pages or the supervised Tauri owned-page stream. A headless/shared host never advertises the latter. */
+export const desktopGate = { inside: (): boolean => desktopChromium !== null || (process.env.HYDOR_DESKTOP_FLAVOR === 'tauri' && process.env.HYDOR_DESKTOP === 'mac' && process.env.HYDOR_OWNED_BROWSER === 'streamed' && process.connected === true) };
 
 /** Throws (409) outside the desktop app: for the routes that start your own browser. */
 export function requireDesktop() {
@@ -1437,29 +1437,33 @@ export function browsingRoutes(d: Deps) {
 
   app.post('/api/browser/sessions/:key/find', async (req) => {
     const b = browserOf(key(req));
-    const t = b?.active;
-    if (!b || !t) throw new HttpError(404, 'The browser is not open');
+    const target = B(req).target;
+    if (target !== undefined && (typeof target !== 'string' || !target.length || target.length > 128)) throw new HttpError(400, 'Invalid browser tab');
+    const t = target === undefined ? b?.active : b?.tabs.find(t => t.targetId === target && !t.closed && !t.asleep);
+    if (!b || !t || t.closed || t.asleep) throw new HttpError(404, 'The browser tab is not open');
+    if (B(req).matchCase !== undefined && typeof B(req).matchCase !== 'boolean') throw new HttpError(400, 'matchCase must be boolean');
+    const matchCase = B(req).matchCase === true;
     const text = String(B(req).text ?? '').slice(0, 500);
     const back = !!B(req).back;
     const word = JSON.stringify(text);
     const r = await t.evaluate<{ found: boolean; count: number }>(`(() => {
       const text = ${word};
       if (!text) { const s = getSelection(); if (s) s.removeAllRanges(); return { found: false, count: 0 }; }
-      const needle = text.toLowerCase();
+      const needle = ${matchCase} ? text : text.toLowerCase();
       let count = 0;
       const skip = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE']);
       const walk = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
       for (let n = walk.nextNode(); n && count < 1000; n = walk.nextNode()) {
         const el = n.parentElement;
         if (!el || skip.has(el.tagName) || (el.checkVisibility && !el.checkVisibility())) continue;
-        const hay = n.nodeValue.toLowerCase();
+        const hay = ${matchCase} ? n.nodeValue : n.nodeValue.toLowerCase();
         for (let i = hay.indexOf(needle); i >= 0 && count < 1000; i = hay.indexOf(needle, i + needle.length)) count++;
       }
-      const found = count > 0 && !!window.find(text, false, ${back}, true, false, false, false);
+      const found = count > 0 && !!window.find(text, ${matchCase}, ${back}, true, false, false, false);
       if (found) { const s = getSelection(); const r = s && s.rangeCount ? s.getRangeAt(0) : null; const el = r && r.startContainer.parentElement; if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', inline: 'nearest' }); }
       return { found, count };
     })()`);
-    return { found: !!r?.found, count: Number(r?.count) || 0 };
+    return { found: !!r?.found, count: Number(r?.count) || 0, ...(target !== undefined ? {tab: t.targetId} : {}) };
   });
 
   // ---- how big the server's own Chromium lays your tabs out ----
@@ -1470,12 +1474,17 @@ export function browsingRoutes(d: Deps) {
     if (!outsideSessions(k)) throw new HttpError(403, 'Only your own browsers have a size set from the page');
     const b = browserOf(k);
     if (!b) throw new HttpError(404, 'The browser is not open');
+    const { w, h, mobile, scale, target } = B(req);
+    if (target !== undefined && (typeof target !== 'string' || !target.length || target.length > 128)) throw new HttpError(400, 'Invalid browser tab');
+    if (target !== undefined) {
+      if (!b.tabs.some(t => t.targetId === target && !t.closed && !t.asleep)) throw new HttpError(404, 'That browser tab is not open');
+      if (b.driver !== 'user') throw new HttpError(409, 'Take over the browser first');
+    }
     if (b.chromium.native) return { view: b.view() };
-    const { w, h, mobile, scale } = B(req);
     const fit = { w: Math.round(Number(w)), h: Math.round(Number(h)), mobile: !!mobile, scale: Math.min(3, Math.max(1, Number(scale) || 1)) };
     if (!(fit.w >= 200 && fit.w <= 4000 && fit.h >= 200 && fit.h <= 4000)) throw new HttpError(400, 'w and h should be sizes in pixels, 200 to 4000');
-    await b.layOut(fit);
-    for (const t of b.tabs) {
+    await b.layOut(fit, target);
+    if (target === undefined) for (const t of b.tabs) {
       const v = t.viewport;
       if (t !== b.active && (v.w !== fit.w || v.h !== fit.h || v.mobile !== fit.mobile || v.scale !== fit.scale)) await t.setViewport(fit.w, fit.h, fit.mobile, fit.scale).catch(() => {});
     }

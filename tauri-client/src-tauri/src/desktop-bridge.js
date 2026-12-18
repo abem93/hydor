@@ -14,6 +14,7 @@
   };
   window.addEventListener('__hydorNativeNotice', event => receive(event.detail));
   Object.defineProperty(window, 'hydorDesktop', { value: Object.freeze({
+    get browserMode() { return own() ? 'streamed' : undefined; },
     vault: Object.freeze({
       state: () => invoke('vault_action', {op:'state',on:null}),
       setSwitch: on => typeof on === 'boolean' ? invoke('vault_action', {op:'switch',on}) : Promise.reject(new Error('A vault switch value must be boolean')),

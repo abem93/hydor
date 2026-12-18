@@ -374,6 +374,8 @@ Dans l’app de bureau, le navigateur d’un agent n’a pas besoin de la fenêt
 
 ## Votre propre navigateur
 
+La version préliminaire Tauri ouvre maintenant votre propre navigateur avec son serveur. La page affichée correspond à l’onglet choisi ; la recherche de mots et le redimensionnement d’un volet concernent cet onglet. Cela reste une version préliminaire : les suggestions de mots de passe enregistrés, les extensions et les outils du navigateur de bureau sont encore en cours de réalisation avant installation.
+
 La page **Navigateur** est un navigateur à vous dans l’app de bureau (Mac, Windows, Linux), à côté de celui qu’utilisent les agents : ouvrez **Navigateur** dans la barre d’icônes, ou allez à [Navigateur](/browser). Elle fait partie de l’app de bureau uniquement : l’app web dans un navigateur, et un téléphone, n’ont pas de bouton **Navigateur**, et l’adresse [Navigateur](/browser) l’indique à cet endroit. Les navigateurs des agents fonctionnent partout, et vous pouvez les observer dans leurs sessions.
 
 ![La page Navigateur : la barre et sa zone d’adresse, la colonne d’onglets avec un groupe d’onglets, et une page](images/web-browser.webp)
@@ -2013,6 +2015,7 @@ Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’o
 
 ## Demander à un agent
 
+- Où ouvrir mon navigateur dans la version préliminaire Tauri, et quels outils restent à terminer ?
 - Comment Tauri suspend-il un onglet sans recharger sa page ?
 - "Comment saisir du texte dans un volet en direct sans modifier un autre volet ?" (Lorsque vous avez le contrôle, chaque volet envoie les saisies uniquement à son propre onglet.)
 

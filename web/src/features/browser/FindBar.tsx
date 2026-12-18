@@ -7,7 +7,7 @@ import { toastError } from '../../lib/store';
 import { cx, IconButton, inputCls } from '../../components/ui';
 import { desktopBrowser, KEY } from './browsing';
 
-const serverFind = (text: string, back = false) => post<{ found: boolean; count: number }>(`/api/browser/sessions/${enc(KEY)}/find`, { text, back });
+const serverFind = (text: string, back = false, target?: string, matchCase = false) => post<{ found: boolean; count: number }>(`/api/browser/sessions/${enc(KEY)}/find`, { text, back, ...(target ? {target} : {}), matchCase });
 
 /** What a search found: how many matches, and which one is shown (0 when the page does not say). */
 type Result = { count: number; at: number };
@@ -17,6 +17,7 @@ export function FindBar({ onClose, focusTick, tab, native }: { onClose: () => vo
   const [matchCase, setMatchCase] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const generation = useRef(0);
   const last = useRef({ text: '', matchCase: false, tab: '' });
   // The tab searched is the one shown when it started; one that changed under the bar is searched anew.
   const bridge = native && tab ? desktopBrowser() : undefined;
@@ -29,16 +30,19 @@ export function FindBar({ onClose, focusTick, tab, native }: { onClose: () => vo
   const stop = (t: string) => {
     if (!t) return;
     if (bridge) void bridge.find(t, '').catch(() => {});
-    else void serverFind('').catch(() => {});
+    else void serverFind('', false, t).catch(() => {});
   };
   useEffect(
-    () => () => {
-      stop(last.current.tab || tab || '');
+    () => {
+      generation.current++;
+      setResult(null);
+      return () => { generation.current++; stop(tab || ''); };
     },
-    [], // eslint-disable-line react-hooks/exhaustive-deps
+    [tab, native], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const run = async (back = false, t = text, again = false) => {
+    const turn = ++generation.current;
     const prev = last.current;
     if (!t) {
       last.current = { text: '', matchCase, tab: tab ?? '' };
@@ -52,20 +56,24 @@ export function FindBar({ onClose, focusTick, tab, native }: { onClose: () => vo
         const next = again && prev.text === t && prev.matchCase === matchCase && prev.tab === tab;
         last.current = { text: t, matchCase, tab };
         const r = await bridge.find(tab, t, { forward: !back, findNext: next, matchCase });
+        if (turn !== generation.current) return;
         if (r) return setResult({ count: r.matches, at: r.active });
         // Not one of the app's own tabs: the server's find.
       }
       last.current = { text: t, matchCase, tab: tab ?? '' };
-      const r = await serverFind(t, back);
+      const r = await serverFind(t, back, tab, matchCase);
+      if (turn !== generation.current) return;
       setResult({ count: r.found ? r.count : 0, at: 0 });
     } catch (e) {
-      toastError(e);
+      if (turn === generation.current) toastError(e);
     }
   };
   // Searches as you type, after a short pause (and again when the tab or the case setting changes).
   useEffect(() => {
     const l = last.current;
     if (text === l.text && matchCase === l.matchCase && (tab ?? '') === l.tab) return;
+    generation.current++;
+    setResult(null);
     const t = window.setTimeout(() => void run(false, text), 250);
     return () => window.clearTimeout(t);
   }, [text, matchCase, tab]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -90,7 +98,7 @@ export function FindBar({ onClose, focusTick, tab, native }: { onClose: () => vo
       <span className={cx('tnum min-w-[76px] text-[12.5px]', result && !result.count ? 'text-warn' : 'text-fg-3')}>
         {result ? (result.count ? (result.at ? `${result.at} of ${result.count >= 1000 ? '1000+' : result.count}` : `${result.count >= 1000 ? '1000+' : result.count} match${result.count === 1 ? '' : 'es'}`) : 'No matches') : ''}
       </span>
-      {bridge && (
+      {tab && (
         <IconButton label="Match case" size="sm" active={matchCase} onClick={() => setMatchCase((m) => !m)}>
           <CaseSensitive size={16} />
         </IconButton>

@@ -374,6 +374,8 @@ No app para desktop, o navegador de um agente não precisa da janela do app: ele
 
 ## Seu próprio navegador
 
+A prévia do Tauri agora abre seu próprio navegador com o servidor do aplicativo. A página ao vivo acompanha a aba que você escolhe; buscar palavras e redimensionar um painel afeta essa aba. Ainda é uma prévia: sugestões de senhas salvas, extensões e ferramentas do navegador de desktop estão sendo concluídas antes da instalação.
+
 A página **Navegador** é um navegador só seu dentro do app para desktop (Mac, Windows, Linux), ao lado do que os agentes usam: abra **Navegador** na barra de ícones, ou acesse [Navegador](/browser). Ela existe apenas no app para desktop: o app web em um navegador e o celular não têm o botão **Navegador**, e o endereço [Navegador](/browser) neles avisa isso. Os navegadores dos agentes funcionam em qualquer lugar, e você pode acompanhá-los nas sessões.
 
 ![A página Navegador: a barra e sua caixa de endereço, a coluna de abas com um grupo de abas e uma página](images/web-browser.webp)
@@ -2013,6 +2015,7 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 
 ## Pedir a um agente
 
+- Onde abro meu navegador na prévia do Tauri e quais ferramentas ainda estão sendo concluídas?
 - Como o Tauri pausa uma aba sem recarregar a página?
 - "Como posso digitar em um painel ao vivo sem alterar outro?" (Quando você tem o controle, cada painel envia as entradas apenas para a própria aba.)
 

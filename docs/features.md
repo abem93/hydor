@@ -3791,3 +3791,5 @@ The Tauri preview exposes vault storage and recovery controls independently of i
 Password CSV import uses a bounded, immutable private snapshot rather than reopening the selected path. Tokens expire after 15 minutes or a server restart; at most eight snapshots and 40 MB total can wait, with 20 MB per file. The Tauri command requires a completed import before export cleanup and checks the original file’s identity and content before moving it reversibly. Ordinary Tauri password UI remains gated pending full browser parity.
 
 - Tauri preview: live personal tabs freeze in memory and resume without replaying requests; saved unloaded tabs load once when opened. Pages remain allocated. The complete personal browser and automatic-sleep acceptance are still pending.
+
+- Tauri preview Personal Browser: opens with the app-owned backend and private Chromium profile; page pictures, input, find and pane size select a real tab. Headless/shared contexts do not advertise this entry. Full saved-password suggestions, extensions and native-only browser tools remain release gates.

@@ -964,6 +964,21 @@ async function realBrowser() {
       assert.equal(await b.active!.evaluate<string>('String(getSelection())'), '');
       await assert.rejects(call('POST', '/api/browser/sessions/nobody/find', { text: 'x' }), /not open/);
     });
+    await check('real: find and fit select their pane without following the active tab', async () => {
+      const b=browserOf(BROWSING_KEY)!,mine=b.active!;
+      await call('POST','/api/browser/browsing/tabs',{url:`${base}/other`});
+      await until('inactive pane fixture',()=>b.active?.title==='Other');const other=b.active!;
+      const found=await call('POST','/api/browser/sessions/browsing/find',{target:mine.targetId,text:'HELLO'});
+      assert.deepEqual(found,{found:true,count:4,tab:mine.targetId});assert.equal(b.active,other);
+      assert.deepEqual(await call('POST','/api/browser/sessions/browsing/find',{target:mine.targetId,text:'HELLO',matchCase:true}),{found:false,count:0,tab:mine.targetId});
+      await assert.rejects(call('POST','/api/browser/sessions/browsing/find',{target:'foreign',text:'x'}),/not open/);
+      const before={...other.viewport};
+      await call('POST','/api/browser/sessions/browsing/fit',{target:mine.targetId,w:550,h:480,scale:1});
+      assert.equal(mine.viewport.w,550);assert.equal(mine.viewport.h,480);assert.deepEqual(other.viewport,before);assert.equal(b.active,other);
+      await assert.rejects(call('POST','/api/browser/sessions/browsing/fit',{target:'foreign',w:550,h:480}),/not open/);
+      b.driver='agent';try {await assert.rejects(call('POST','/api/browser/sessions/browsing/fit',{target:mine.targetId,w:550,h:480}),/Take over/);}finally{b.driver='user';}
+      await call('DELETE',`/api/browser/browsing/tabs/${other.targetId}`);b.setActive(mine);
+    });
     await check('real: a copy of the page for Ask about this page', async () => {
       const b = browserOf(BROWSING_KEY)!;
       await b.active!.evaluate('(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector("h1")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); })()');

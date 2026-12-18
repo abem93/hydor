@@ -15,9 +15,9 @@ fs.writeFileSync(path.join(serverRoot, 'dist/server/index.js'), '// vault.key.ta
 const source = fs.readFileSync(path.resolve('tauri-client/src-tauri/src/backend-host.cjs'), 'utf8');
 const boundary = source.indexOf('// On macOS the native parent');
 assert(boundary > 0, 'Environment construction must precede ownership and process startup');
-function environment(mode: string, headless = false, configured = false, loginFails = false) {
+function environment(mode: string, headless = false, configured = false, loginFails = false, nativeDesktop = false) {
   const config = { mode, home, dataDir: scratch, serverRoot, port: mode === 'managed' ? 8790 : 43210,
-    nativeVault: true, headless, appPath: path.join(scratch, 'Hydor Tauri.app') };
+    nativeVault: true, headless, nativeDesktop, appPath: path.join(scratch, 'Hydor Tauri.app') };
   return vm.runInNewContext(source.slice(0, boundary) + '\n;({env,scratch});', {
     process: { argv: [process.execPath, JSON.stringify(config)], execPath: process.execPath,
       env: { PATH: '/usr/bin:/bin', HOME: '/not-the-fixture', ...(mode === 'scratch' ? {PREVIEW_PORT:'0',APPS_PORT:'0',HYDOR_EMBED:'off'} : {}), ...(configured ? { HTTPS_PROXY: 'http://fixture.invalid:8080' } : {}) } },
@@ -28,7 +28,10 @@ function environment(mode: string, headless = false, configured = false, loginFa
   }).env as Record<string, string>;
 }
 try {
+  assert.equal(environment('managed',false,false,false,true).HYDOR_OWNED_BROWSER,'streamed');
+  assert.equal(environment('managed',true,false,false,true).HYDOR_OWNED_BROWSER,undefined);
   const normal = environment('managed');
+  assert.equal(normal.HYDOR_OWNED_BROWSER,undefined);
   assert.equal(normal.PREVIEW_PORT, undefined, 'Normal app must retain the upstream preview listener default');
   assert.equal(normal.APPS_PORT, undefined, 'Normal app must retain the upstream web-app listener default');
   assert.equal(normal.NODE_ENV, 'production');
@@ -41,7 +44,7 @@ try {
   fs.mkdirSync(path.join(home, '.config'));
   const configFile = path.join(home, '.config/hydor.env');
   fs.writeFileSync(path.join(home, '.config/naget-agent.env'), 'CLAUDE_BIN=/fixture/legacy\nAPPS_PORT=43212\n');
-  fs.writeFileSync(configFile, 'CLAUDE_BIN=/fixture/custom-claude\nPREVIEW_PORT=43211\nFIXTURE_API_TOKEN="fixture-only"\nCLAUDE_CONFIG_DIR=/fixture/config-profile\nCODEX_HOME=/fixture/config-codex\nHOST=0.0.0.0\nPORT=1\nHYDOR_ROOT=/wrong-runtime\nHYDOR_DESKTOP_BROWSER=wrong\nHYDOR_DESKTOP_UPDATABLE=1\nHYDOR_DESKTOP_CACHE=/wrong-cache\nDYLD_INSERT_LIBRARIES=blocked\nNODE_OPTIONS=blocked\nHYDOR_WEB_DIST=/wrong-build\n');
+  fs.writeFileSync(configFile, 'CLAUDE_BIN=/fixture/custom-claude\nPREVIEW_PORT=43211\nFIXTURE_API_TOKEN="fixture-only"\nCLAUDE_CONFIG_DIR=/fixture/config-profile\nCODEX_HOME=/fixture/config-codex\nHOST=0.0.0.0\nPORT=1\nHYDOR_ROOT=/wrong-runtime\nHYDOR_DESKTOP_BROWSER=wrong\nHYDOR_OWNED_BROWSER=streamed\nHYDOR_DESKTOP_UPDATABLE=1\nHYDOR_DESKTOP_CACHE=/wrong-cache\nDYLD_INSERT_LIBRARIES=blocked\nNODE_OPTIONS=blocked\nHYDOR_WEB_DIST=/wrong-build\n');
   const configured = environment('managed', false, true);
   assert.equal(configured.CLAUDE_BIN, '/fixture/custom-claude');
   assert.equal(configured.PREVIEW_PORT, '43211');
@@ -52,6 +55,7 @@ try {
   assert.equal(configured.HYDOR_ROOT, serverRoot);
   assert.equal(configured.HYDOR_DESKTOP_UPDATABLE, '0');
   assert.equal(configured.HYDOR_DESKTOP_BROWSER, undefined);
+  assert.equal(configured.HYDOR_OWNED_BROWSER, undefined);
   assert.equal(configured.HYDOR_DESKTOP_CACHE, path.join(home,'Library/Caches/HydorTauri'));
   assert.equal(configured.DYLD_INSERT_LIBRARIES, undefined);
   const fallback = environment('managed', false, true, true);

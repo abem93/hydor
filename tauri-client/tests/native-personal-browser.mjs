@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import net from 'node:net';
+import http from 'node:http';
+import crypto from 'node:crypto';
+import readline from 'node:readline';
+import {createRequire} from 'node:module';
+import {spawn,spawnSync} from 'node:child_process';
+import {spawnHost} from './host.mjs';
+assert.equal(process.env.HYDOR_TEST_NO_KEYCHAIN,'1','Native personal-browser fixture must never use Keychain');
+const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../..');
+const app=path.join(root,'tauri-client/src-tauri/target/release/bundle/macos/Hydor Tauri.app');
+const runtime=process.env.HYDOR_TEST_RUNTIME||path.join(app,'Contents/Resources/runtime');
+const executable=process.env.HYDOR_TAURI_EXE||path.join(app,'Contents/MacOS/hydor-tauri');
+const scratch=fs.realpathSync(fs.mkdtempSync('/tmp/hydor-native-personal-'));
+const home=path.join(scratch,'home'),data=path.join(scratch,'data'),folder=path.join(home,'generated-passwords');
+for(const p of [home,data,folder,path.join(home,'.claude'),path.join(home,'.codex')])fs.mkdirSync(p,{recursive:true,mode:0o700});
+const generated=crypto.randomBytes(32);fs.writeFileSync(path.join(data,'vault.key'),generated,{mode:0o600});
+const received=[];
+const pages=http.createServer((req,res)=>{
+ if(req.method==='POST'){
+  let body='';req.on('data',chunk=>{body+=chunk;});req.on('end',()=>{const form=new URLSearchParams(body);received.push({filled:form.get('user')==='generated-personal-user'&&form.get('pw')==='generated-personal-password',cookie:(req.headers.cookie||'').includes('generated_personal=retained')});res.setHeader('content-type','text/html');res.end('<title>Generated submitted</title><h1>Submitted</h1>');});return;
+ }
+ res.setHeader('content-type','text/html');res.setHeader('set-cookie','generated_personal=retained; SameSite=Lax; Path=/');
+ const alpha=req.url.startsWith('/a');res.end(`<title>Generated ${alpha?'Alpha':'Bravo'}</title><style>html{background:${alpha?'#123c56':'#503460'};color:white}input,button{position:fixed;left:20px;width:240px;height:36px}input[name=user]{top:20px}input[name=pw]{top:70px}button{top:120px}p{position:fixed;top:170px}</style><form method="POST" action="/submitted"><input name="user" autocomplete="username"><input name="pw" type="password" autocomplete="current-password"><button>Submit generated form</button></form><p>${alpha?'AlphaWord AlphaWord alphaword':'BravoWord'}</p>`);
+});
+await new Promise(resolve=>pages.listen(0,'127.0.0.1',resolve));const pageOrigin=`http://127.0.0.1:${pages.address().port}`;
+const listener=net.createServer();await new Promise(r=>listener.listen(0,'127.0.0.1',r));const port=listener.address().port;await new Promise(r=>listener.close(r));assert.notEqual(port,8790);
+const config=path.join(scratch,'config.json'),settings={mode:'scratch',home,dataDir:data,port,runtimeRoot:runtime,serverRoot:path.join(runtime,'server'),nativeVault:false,bridgeFixtureFolder:folder};fs.writeFileSync(config,JSON.stringify(settings));
+const livePid=()=>spawnSync('lsof',['-t','-iTCP:8790','-sTCP:LISTEN'],{encoding:'utf8'}).stdout.trim();const before=livePid();
+const bootstrap=spawnHost(fs.readFileSync(path.join(root,'tauri-client/src-tauri/src/backend-host.cjs'),'utf8'),settings,{stdio:['pipe','pipe','inherit']});
+const lines=readline.createInterface({input:bootstrap.stdout});
+try{
+ const ready=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Generated password bootstrap timeout')),35000);lines.once('line',line=>{clearTimeout(timer);resolve(JSON.parse(line));});bootstrap.once('exit',code=>{clearTimeout(timer);reject(Error('Generated password bootstrap stopped: '+code));});});
+ const headers={cookie:'wa_session='+ready.token,origin:`http://127.0.0.1:${port}`,'content-type':'application/json'};
+ const call=async(url,body,method=body===undefined?'GET':'POST')=>{const response=await fetch(`http://127.0.0.1:${port}`+url,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})});assert(response.ok,url+':'+response.status);return response.json();};
+ await call('/api/tour',{version:1000});
+ const browsers=await call('/api/browser/settings');const chrome=browsers.chromes.find(c=>c.source!=='desktop'&&!c.shell);assert(chrome,'Real Chromium required');
+ const wrapper=path.join(home,'Applications/Google Chrome.app/Contents/MacOS/Google Chrome');fs.mkdirSync(path.dirname(wrapper),{recursive:true});
+ const quote=s=>"'"+s.replaceAll("'","'\\''")+"'";
+ fs.writeFileSync(wrapper,`#!/bin/sh\nexec ${quote(chrome.path)} --use-mock-keychain --password-store=basic "$@"\n`,{mode:0o700});
+ await call('/api/browser/settings',{enabled:true,chrome:wrapper,headless:true},'PUT');
+ await call('/api/browser/browsing/prefs',{home:pageOrigin+'/a',suggest:false,importOffered:true},'PATCH');
+ const denied=await fetch(`http://127.0.0.1:${port}/api/browser/browsing/open`,{method:'POST',headers,body:'{}'});assert.equal(denied.status,409,'Non-native bootstrap cannot open the personal browser');
+}finally{const exit=new Promise(r=>bootstrap.once('exit',r));bootstrap.stdin.end();if(bootstrap.exitCode===null)await exit;lines.close();}
+const script=path.join(scratch,'proof-script.js'),proof=path.join(scratch,'proof.json'),log=fs.openSync(path.join(scratch,'native.log'),'w');
+fs.writeFileSync(script,fs.readFileSync(path.join(root,'tauri-client/tests/personal-browser-proof.js'),'utf8').replace('__FIXTURE__',JSON.stringify({pageOrigin})));
+const native=spawn(executable,['--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env:{PATH:process.env.PATH,HOME:home,CUDA_VISIBLE_DEVICES:''},stdio:['ignore',log,log]});
+try{
+ const exit=await Promise.race([new Promise(r=>native.once('exit',r)),new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Native personal-browser proof timed out')),120000);timer.unref();})]);
+ const result=fs.existsSync(proof)?JSON.parse(fs.readFileSync(proof,'utf8')):null;assert.equal(exit,0,JSON.stringify(result));assert.equal(result?.ok,true,JSON.stringify(result));
+ const Database=createRequire(path.join(runtime,'server/package.json'))('better-sqlite3');const db=new Database(path.join(data,'hydor.db'),{readonly:true});
+ const rows=db.prepare('select id,username,password,note from browser_logins').all();db.close();assert.equal(rows.length,1);assert.equal(rows[0].id,result.recordId);
+ for(const key of ['username','password','note'])assert.match(rows[0][key],/^v1\.[0-9a-f]{8}\./,'Generated login '+key+' is encrypted');
+ assert(fs.readFileSync(path.join(data,'vault.key')).equals(generated),'Generated vault key unchanged');assert.equal(fs.statSync(path.join(data,'vault.key')).mode&0o777,0o600);
+ assert.equal(received.length,1,'Exactly one generated form submitted');assert.equal(received[0].filled,true);assert.equal(received[0].cookie,true);
+ assert.equal(livePid(),before,'Live backend PID unchanged');assert(!fs.existsSync(path.join(data,'vault.key.tauri.sealed')),'No native key store used');
+ fs.writeFileSync(proof,JSON.stringify({...result,hostVerification:{encryptedLoginRows:true,keyFileUnchanged:true,liveBackendUnchanged:true,realFilledFormSubmitted:true,personalCookiesRetained:true}},null,2)+'\n');
+ console.log('PASS native owned Personal Browser: real UI entry/Chromium pixels, tab-scoped find/fit, positive private native login fill, generated form submission/cookies, reload and forwarded-capability refusal; full browser/password parity remains open.');console.log('Proof:',proof);
+}finally{if(native.exitCode===null&&native.signalCode===null){const exit=new Promise(r=>native.once('exit',r));native.kill('SIGTERM');await exit;}fs.closeSync(log);pages.closeAllConnections();await new Promise(resolve=>pages.close(resolve));}

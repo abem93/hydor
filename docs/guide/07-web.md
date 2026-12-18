@@ -374,6 +374,8 @@ In the desktop app, an agent's browser does not need the app's window: it keeps 
 
 ## Your own browser
 
+The Tauri preview now opens your own Browser with its owned server. Its live page stays with the tab you choose; finding words and resizing a pane affect that tab. This remains a preview: saved-password suggestions, extensions and tools that need the desktop browser are still being completed before installation.
+
 The **Browser** page is a browser of your own inside the desktop app (Mac, Windows, Linux), next to the one agents use: open **Browser** on the rail, or go to [Browser](/browser). It is part of the desktop app only: the web app in a browser, and a phone, have no **Browser** button, and the address [Browser](/browser) there says so. The agents' browsers work everywhere, and you can watch them in their sessions.
 
 ![The Browser page: the bar and its address box, the tab column with a group of tabs, and a page](images/web-browser.webp)
@@ -2014,6 +2016,7 @@ Stop also waits for a button held between tool calls to be released. Another ses
 
 ## Ask an agent
 
+- Where do I open my own Browser in the Tauri preview, and which tools are still being completed?
 - How does Tauri pause a browser tab without reloading its page?
 - "How can I type in one live pane without changing another?" (When you have control, each pane sends input only to its own tab.)
 

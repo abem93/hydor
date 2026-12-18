@@ -374,6 +374,8 @@ In der Desktop-App braucht der Browser eines Agenten das Fenster der App nicht: 
 
 ## Dein eigener Browser
 
+Die Tauri-Vorschau öffnet jetzt deinen eigenen Browser mit ihrem eigenen Server. Die angezeigte Seite gehört immer zum gewählten Tab; die Wortsuche und die Größenänderung eines Bereichs wirken nur auf diesen Tab. Es bleibt eine Vorschau: Vorschläge für gespeicherte Passwörter, Erweiterungen und Werkzeuge für den Desktop-Browser werden vor der Installation noch vervollständigt.
+
 Die Seite **Browser** ist ein eigener Browser in der Desktop-App (Mac, Windows, Linux), neben dem, den Agenten benutzen: Öffne **Browser** in der Leiste oder gehe zu [Browser](/browser). Er gehört nur zur Desktop-App: Die Web-App in einem Browser und ein Smartphone haben keine Schaltfläche **Browser**, und die Adresse [Browser](/browser) weist dort darauf hin. Die Browser der Agenten funktionieren überall, und du kannst ihnen in ihren Sitzungen zusehen.
 
 ![Die Browser-Seite: die Leiste mit ihrem Adressfeld, die Tab-Spalte mit einer Gruppe von Tabs und eine Seite](images/web-browser.webp)
@@ -2013,6 +2015,7 @@ Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste los
 
 ## Einen Agenten fragen
 
+- Wo öffne ich meinen eigenen Browser in der Tauri-Vorschau, und welche Werkzeuge fehlen noch?
 - Wie hält Tauri einen Browser-Tab an, ohne seine Seite neu zu laden?
 - "Wie kann ich in einem Live-Bereich tippen, ohne einen anderen zu verändern?" (Wenn du die Steuerung hast, sendet jeder Bereich Eingaben nur an seinen eigenen Tab.)
 

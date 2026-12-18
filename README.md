@@ -539,3 +539,5 @@ Retained-key recovery: the native desktop restores the complete matching ring. T
 Password imports register a private snapshot for up to 15 minutes, so editing the export cannot change a later preview or import. Snapshots are bounded to 20 MB each, eight pending and 40 MB total; only opaque tokens and counts go through HTTP. Tauri’s native import and export-cleanup commands are being verified separately from its unfinished password panel.
 
 The owned Tauri browser freezes live pages through standard Chromium lifecycle commands, retaining their document and history without request replay; this is a local-preview prerequisite, not completed Personal Browser or automatic-sleep parity.
+
+The preview now exposes the owned Personal Browser in Tauri through the shared page stream. Tab-specific layout and case-sensitive find use real server operations; this does not provide the unfinished full password, extension or native-browser feature set.

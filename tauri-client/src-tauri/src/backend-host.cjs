@@ -69,6 +69,7 @@ if (scratch) {
   env.CODEX_BIN = path.join(c.home,'.local/bin/codex');
 }
 if(c.headless===true){delete env.HYDOR_DESKTOP;delete env.HYDOR_DESKTOP_APP;env.HYDOR_NATIVE_HOST='tauri';}
+if(c.nativeDesktop===true&&c.headless!==true)env.HYDOR_OWNED_BROWSER='streamed';else delete env.HYDOR_OWNED_BROWSER;
 if (c.nativeVault === true) {
   if (!fs.readFileSync(path.join(c.serverRoot,'dist/server/index.js'),'utf8').includes('vault.key.tauri.sealed')) throw new Error('Backend does not support the separate Tauri vault');
   env.HYDOR_VAULT_PROVIDER = 'tauri';

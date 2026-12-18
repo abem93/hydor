@@ -24,7 +24,7 @@ export const mods = (e: { altKey: boolean; ctrlKey: boolean; metaKey: boolean; s
 const BASE = '  ';
 
 /** `maxH` caps its height (a CSS length): it keeps the page's shape within it. `plain`: no ring while the user drives (Preview, where they always do). */
-export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; driving: boolean; small?: boolean; plain?: boolean; className?: string; maxH?: string; tab?: string }>(function LiveView({ k, view, tab, driving, small, plain, className, maxH }, ref) {
+export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; driving: boolean; small?: boolean; plain?: boolean; className?: string; maxH?: string; tab?: string; fit?: 'scale' | 'fill' }>(function LiveView({ k, view, tab, fit, driving, small, plain, className, maxH }, ref) {
   const box = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
   const kb = useRef<HTMLInputElement>(null);
@@ -55,11 +55,20 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
   useEffect(() => {
     let stop = false;
     const viewerId = Math.random().toString(36).slice(2, 14);
+    let fitted = '';
     const ask = () => {
       if (stop || document.visibilityState !== 'visible' || !box.current) return;
       // Its laid-out size (an opening animation's transform does not count).
       const r = { width: box.current.offsetWidth, height: box.current.offsetHeight };
       const dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (fit === 'fill' && target && driving && r.width > 0 && r.height > 0) {
+        const w = Math.max(200, Math.min(4000, Math.round(r.width))), h = Math.max(200, Math.min(4000, Math.round(r.height)));
+        const id = `${w}x${h}@${dpr}`;
+        if (id !== fitted) {
+          fitted = id;
+          void post(bpath(k, '/fit'), {target, w, h, scale: dpr, mobile: false}).catch(() => { fitted = ''; });
+        }
+      }
       void browserCall(k, '/watch', { w: Math.max(160, r.width * dpr), h: Math.max(100, r.height * dpr), viewer: viewerId, ...(target ? { target } : {}) });
     };
     ask();
@@ -80,7 +89,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
       ro.disconnect();
       void post(bpath(k, '/watch'), { viewer: viewerId, off: true, ...(target ? { target } : {}) }).catch(() => {});
     };
-  }, [k, small, target]);
+  }, [k, small, target, fit, driving]);
 
   const at = (e: { clientX: number; clientY: number }) => {
     const r = img.current!.getBoundingClientRect();

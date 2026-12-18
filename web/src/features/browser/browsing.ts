@@ -51,7 +51,8 @@ export { desktopBrowser };
  * Your own browser is part of the desktop app: its window, on its own computer (not a web page, not another machine's
  * pages). The sidebar, the search box and Settings show it only there; /browser says so elsewhere.
  */
-export const ownBrowserHere = (): boolean => !!desktopBrowser() && !machineId;
+export const streamedBrowserHere = (): boolean => !machineId && (window as unknown as {hydorDesktop?: {browserMode?: string}}).hydorDesktop?.browserMode === 'streamed';
+export const ownBrowserHere = (): boolean => (!!desktopBrowser() || streamedBrowserHere()) && !machineId;
 
 /** A finished download: shown in its folder by the desktop app when it can (selected in the system's file manager), else opened as the app opens files. */
 export const showDownload = (path: string) => (canReveal() ? reveal(path) : openFile(path));

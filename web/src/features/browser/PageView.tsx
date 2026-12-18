@@ -172,7 +172,7 @@ export const PageView = forwardRef<LiveViewApi, PageViewProps>(function PageView
   const target = tab ?? p.view.tabs.find((t) => t.active)?.id ?? p.view.tabs[0]?.id;
   // A tab the desktop app does not show (the server's Chromium, another machine's): the picture, for as long as it is that tab.
   const [refused, setRefused] = useState<string | null>(null);
-  if (!nativePages(p.view) || !target || refused === `${p.k}:${target}`) return <LiveView ref={live} {...p} tab={target} />;
+  if (!nativePages(p.view) || !target || refused === `${p.k}:${target}`) return <LiveView ref={live} {...p} tab={target} fit={fit} />;
   const onRefused = () => setRefused(`${p.k}:${target}`);
   if (fit === 'fill') return <NativePage {...p} target={target} fit="fill" onRefused={onRefused} />;
   return <CanvasPage ref={live} {...p} target={target} onRefused={onRefused} />;

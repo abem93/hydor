@@ -56,6 +56,7 @@ jobs:
           test -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
           node tauri-client/tests/native-workspace.mjs
           node tauri-client/tests/native-vault-ui.mjs
+          node tauri-client/tests/native-personal-browser.mjs
           node tauri-client/tests/native-password-ui.mjs
           node tauri-client/tests/native-password-import.mjs
           HYDOR_RESPONSIVE_ONLY=1 HYDOR_RESPONSIVE_WIDTH=390 node tauri-client/tests/native-workspace.mjs

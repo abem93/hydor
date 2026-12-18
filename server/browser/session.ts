@@ -1039,15 +1039,17 @@ export class SessionBrowser implements TabOwner {
   private async startCast() { await this.streams.refresh(this.active ?? undefined); }
 
   /** Preview's page, laid out at the size it shows it (a computer's, a tablet's or a phone's), the user driving. */
-  async layOut(fit: { w: number; h: number; mobile: boolean; scale: number }) {
+  async layOut(fit: { w: number; h: number; mobile: boolean; scale: number }, target?: string) {
     this.lastUse = Date.now();
+    if (target !== undefined && this.driver !== 'user') throw new HttpError(409, 'Take over the browser first');
+    const t = target === undefined ? await this.tab() : this.tabs.find(t => t.targetId === target && !t.closed && !t.asleep);
+    if (!t) throw new HttpError(404, 'That browser tab is not open');
     this.driver = 'user';
-    this.fit = fit;
-    const t = await this.tab();
+    if (target === undefined) this.fit = fit;
     const v = t.viewport;
     if (v.w !== fit.w || v.h !== fit.h || v.mobile !== fit.mobile || v.scale !== fit.scale) {
       await t.setViewport(fit.w, fit.h, fit.mobile, fit.scale);
-      if (this.watched) await this.startCast();
+      if (this.watched) await this.streams.refresh(t);
     }
     this.changed();
   }

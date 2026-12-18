@@ -18,9 +18,11 @@ assert.equal(own.calls[0].args.current,'/tmp/start');assert.equal(own.calls[1].a
 for(const url of ['http://127.0.0.1:41415/m/other/settings','http://127.0.0.1:41415/p/share','http://127.0.0.1:41415/api/files/raw','http://127.0.0.1:41416/settings','https://example.invalid/settings','tauri://localhost/settings']){
  const denied=context(url);assert.equal(denied.window.hydorDesktop,undefined,url);assert.equal(denied.calls.length,0);
 }
+assert.equal(own.window.hydorDesktop.browserMode,'streamed');
 const browser=context('http://127.0.0.1:41415/browser');assert(browser.window.hydorDesktop);assert.equal(await browser.window.hydorDesktop.notices(),true);assert.equal(await browser.window.hydorDesktop.chooseFolder(''),'/tmp/generated-fixture','trusted Browser UI retains the native folder chooser');
 assert.equal(context('http://127.0.0.1:41415/settings',true).window.hydorDesktop,undefined,'child frames never get the bridge');
 own.c.location=new URL('http://127.0.0.1:41415/m/other/settings');
+assert.equal(own.window.hydorDesktop.browserMode,undefined);
 await assert.rejects(own.window.hydorDesktop.reveal('/tmp/generated-fixture'),/another machine/);
 await assert.rejects(own.window.hydorDesktop.chooseFolder('/tmp/start'),/another machine/);
 await assert.rejects(own.window.hydorDesktop.signIn(),/another machine/);
