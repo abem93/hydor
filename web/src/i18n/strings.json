@@ -34296,5 +34296,9 @@
 "The extension signature verifier stopped":"server/browser/crx-auth.ts",
 "Review this extension before using it":"server/browser/owned-extension-actions.ts",
 "The extension tab could not be confirmed":"server/browser/owned-extension-actions.ts",
-"The extension action queue is full":"server/browser/owned-extension-actions.ts"
+"The extension action queue is full":"server/browser/owned-extension-actions.ts",
+"The extension files changed or cannot be safely copied":"server/browser/owned-extension-snapshots.ts",
+"Extension review is busy":"server/browser/owned-extension-snapshots.ts",
+"This extension needs a supported Manifest V3 version":"server/browser/owned-extension-snapshots.ts",
+"The approved extension changed; review it again":"server/browser/owned-extension-snapshots.ts"
 }

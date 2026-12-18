@@ -36781,5 +36781,9 @@
   "The extension signature verifier stopped": "扩展签名验证程序已停止",
   "Review this extension before using it": "使用此扩展前请先审核",
   "The extension tab could not be confirmed": "无法确认扩展的目标标签页",
-  "The extension action queue is full": "扩展操作队列已满"
+  "The extension action queue is full": "扩展操作队列已满",
+  "The extension files changed or cannot be safely copied": "扩展文件已更改或无法安全复制",
+  "Extension review is busy": "扩展审核正忙",
+  "This extension needs a supported Manifest V3 version": "此扩展需要受支持的 Manifest V3 版本",
+  "The approved extension changed; review it again": "已批准的扩展发生了变化，请重新审核"
 }

@@ -34956,5 +34956,9 @@
   "The extension signature verifier stopped": "Le vérificateur de signatures d’extensions s’est arrêté",
   "Review this extension before using it": "Vérifiez cette extension avant de l’utiliser",
   "The extension tab could not be confirmed": "Impossible de confirmer l’onglet de l’extension",
-  "The extension action queue is full": "La file d’attente des actions d’extensions est pleine"
+  "The extension action queue is full": "La file d’attente des actions d’extensions est pleine",
+  "The extension files changed or cannot be safely copied": "Les fichiers de l’extension ont changé ou ne peuvent pas être copiés en toute sécurité",
+  "Extension review is busy": "La vérification de l’extension est occupée",
+  "This extension needs a supported Manifest V3 version": "Cette extension nécessite une version prise en charge de Manifest V3",
+  "The approved extension changed; review it again": "L’extension approuvée a changé ; vérifiez-la à nouveau"
 }

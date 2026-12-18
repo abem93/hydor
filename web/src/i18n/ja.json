@@ -34957,5 +34957,9 @@
   "The extension signature verifier stopped": "拡張機能の署名検証が停止しました",
   "Review this extension before using it": "この拡張機能を使用する前に確認してください",
   "The extension tab could not be confirmed": "拡張機能の対象タブを確認できませんでした",
-  "The extension action queue is full": "拡張機能の操作待ち件数が上限に達しています"
+  "The extension action queue is full": "拡張機能の操作待ち件数が上限に達しています",
+  "The extension files changed or cannot be safely copied": "拡張機能のファイルが変更されたか、安全にコピーできません",
+  "Extension review is busy": "拡張機能の確認処理は混み合っています",
+  "This extension needs a supported Manifest V3 version": "この拡張機能には対応する Manifest V3 バージョンが必要です",
+  "The approved extension changed; review it again": "承認した拡張機能が変更されました。もう一度確認してください"
 }

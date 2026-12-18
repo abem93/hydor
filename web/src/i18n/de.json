@@ -35681,5 +35681,9 @@
   "The extension signature verifier stopped": "Die Prüfung der Erweiterungssignatur wurde beendet",
   "Review this extension before using it": "Prüfe diese Erweiterung, bevor du sie verwendest",
   "The extension tab could not be confirmed": "Der Tab für die Erweiterung konnte nicht bestätigt werden",
-  "The extension action queue is full": "Die Warteschlange für Erweiterungsaktionen ist voll"
+  "The extension action queue is full": "Die Warteschlange für Erweiterungsaktionen ist voll",
+  "The extension files changed or cannot be safely copied": "Die Erweiterungsdateien wurden geändert oder lassen sich nicht sicher kopieren",
+  "Extension review is busy": "Die Prüfung der Erweiterung ist ausgelastet",
+  "This extension needs a supported Manifest V3 version": "Diese Erweiterung braucht eine unterstützte Manifest-V3-Version",
+  "The approved extension changed; review it again": "Die freigegebene Erweiterung wurde geändert; prüfe sie erneut"
 }

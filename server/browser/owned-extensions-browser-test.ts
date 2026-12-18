@@ -8,6 +8,7 @@ import {config} from '../config.ts';
 import {pickRunnableChrome} from './chrome.ts';
 import {launchOwnedBrowser} from './owned-engine.ts';
 import {OwnedExtensionActions,type ExtensionActionTab} from './owned-extension-actions.ts';
+import {OwnedExtensionSnapshots} from './owned-extension-snapshots.ts';
 const chrome=pickRunnableChrome('');
 assert(chrome&&!chrome.shell,'A full Chromium is required for the owned extension acceptance test');
 assert(process.env.HYDOR_ISOLATED==='1'&&process.env.DATA_DIR?.startsWith('/tmp/'));
@@ -30,8 +31,11 @@ try{
  fs.writeFileSync(path.join(extension,'manifest.json'),JSON.stringify({manifest_version:3,name:'Generated Tauri extension',version:'1.0',permissions:['storage'],background:{service_worker:'worker.js'},host_permissions:[origin+'/*'],content_scripts:[{matches:[origin+'/*'],js:['content.js'],run_at:'document_end'}],action:{default_title:'Generated action'}}));
  fs.writeFileSync(path.join(extension,'content.js'),"document.documentElement.dataset.hydorGeneratedExtension='normal-only';chrome.runtime.onMessage.addListener((message,_sender,reply)=>{if(message.qa==='owner')reply(document.documentElement.dataset.qaOwner);});");
  fs.writeFileSync(path.join(extension,'worker.js'),"chrome.action.onClicked.addListener(async(tab)=>{const owner=await chrome.tabs.sendMessage(tab.id,{qa:'owner'});await chrome.storage.local.set({clicked:'generated',clickedOwner:owner,clickedTab:tab.id});});chrome.storage.local.set({ready:'generated'});");
- const loaded=await call('Extensions.loadUnpacked',{path:extension,enableInIncognito:false});assert.match(loaded.id,/^[a-p]{32}$/);
- const all=await call('Extensions.getExtensions');assert(all.extensions.some((e:any)=>e.id===loaded.id&&e.enabled&&e.path===fs.realpathSync(extension)),JSON.stringify(all));
+ const snapshots=new OwnedExtensionSnapshots(path.join(work,'snapshots'));
+ const reviewed=await snapshots.prepare({id:'a'.repeat(32),dir:extension,source:'folder'});await snapshots.verify(reviewed);
+ fs.writeFileSync(path.join(extension,'content.js'),'/* Generated working edit awaiting review */');await snapshots.verify(reviewed);
+ const loaded=await call('Extensions.loadUnpacked',{path:reviewed.dir,enableInIncognito:false});assert.equal(loaded.id,reviewed.runtimeId);assert.match(loaded.id,/^[a-p]{32}$/);
+ const all=await call('Extensions.getExtensions');assert(all.extensions.some((e:any)=>e.id===loaded.id&&e.enabled&&e.path===fs.realpathSync(reviewed.dir)),JSON.stringify(all));
  const target=await call('Target.createTarget',{url:'about:blank',forTab:true});
  // Discover the page through its actual tab session, never by matching its URL to another tab.
  const pageOf=async(tabId:string)=>{
@@ -84,7 +88,7 @@ try{
  await call('Target.closeTarget',{targetId:peerTab.targetId});
  await call('Target.closeTarget',{targetId:target.targetId});
  await call('Extensions.uninstall',{id:loaded.id});assert(!(await call('Extensions.getExtensions')).extensions.some((e:any)=>e.id===loaded.id));
- console.log('PASS real owned Chromium private pipe, extension load/list/action/storage/uninstall, host-side private-action refusal, authoritative tab/page association and normal/private content-script separation; generated localhost/profile only.');
+ console.log('PASS real owned Chromium private pipe, extension load/list/action/storage/uninstall, verified snapshot identity/source-edit isolation, host-side private-action refusal, authoritative tab/page association and normal/private content-script separation; generated localhost/profile only.');
 
 }finally{
  if(privateContext&&launched?.cdp)await launched.cdp.send('Target.disposeBrowserContext',{browserContextId:privateContext}).catch(()=>{});
