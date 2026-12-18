@@ -14,6 +14,8 @@ mod desktop_bridge;
 mod vault_ui;
 #[cfg(not(feature = "vault-fixture"))]
 mod password_ui;
+#[cfg(not(feature = "vault-fixture"))]
+mod password_import;
 #[cfg_attr(feature = "vault-fixture", allow(dead_code))]
 mod ownership;
 #[cfg(feature = "vault-fixture")]

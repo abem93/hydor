@@ -535,3 +535,5 @@ Video exports preserve the chosen frame rate through sequences of cuts and trans
 The Tauri preview now has native vault storage and recovery-file controls in **Settings → Browser → Recovery key**. Recovery text stays out of the web UI and HTTP, existing files are never overwritten, and recovery preserves retained keys. Generated-data checks pass; real Keychain, native dialog and live handoff acceptance remain required.
 
 Retained-key recovery: the native desktop restores the complete matching ring. The legacy `hydor vault recover` command supports a single key and refuses a retained ring before changing files, so it cannot silently discard older connection keys.
+
+Password imports register a private snapshot for up to 15 minutes, so editing the export cannot change a later preview or import. Snapshots are bounded to 20 MB each, eight pending and 40 MB total; only opaque tokens and counts go through HTTP. Tauri’s native import and export-cleanup commands are being verified separately from its unfinished password panel.

@@ -1659,6 +1659,7 @@ O Hydor salva no seu próprio navegador as senhas com que você entra nos sites,
 - **Verificar vazamentos** consulta cada senha na lista de senhas vistas em vazamentos de dados do [Have I Been Pwned](https://haveibeenpwned.com/Passwords). Somente os cinco primeiros caracteres do hash de cada senha saem do seu computador, nunca a senha, e a resposta é preenchida com dados extras para que nem o tamanho revele nada; o resto é comparado aqui. Só é executada quando você pressiona.
 - **Importar…** abre um seletor de arquivos para o arquivo de senhas que você exportou do Chrome, Edge, Firefox, Safari, Bitwarden ou 1Password (um arquivo CSV).
   - Primeiro ele diz o que encontrou (novas, já salvas, ignoradas, e linhas com um código de uso único, que não são importadas) e depois mostra **Importar**. Uma exportação é texto simples que qualquer pessoa pode ler, por isso o Hydor oferece em seguida **Mover o arquivo para a Lixeira**.
+  - O Hydor mantém uma cópia privada na memória por até 15 minutos. A prévia e a importação usam essa mesma cópia, mesmo que você edite o arquivo exportado. Cada cópia pode ter até 20 MB; até oito podem ficar em espera, com um total de 40 MB. Escolha o arquivo novamente quando o prazo terminar ou após reiniciar o servidor.
 - **Os agentes podem usá-la** (desativado no início, para cada login) permite que os agentes entrem naquele site com ela: adiciona duas chaves ao [cofre](/guide/connections#keep-keys-in-the-vault), com nomes como `LOGIN_SHOP_EXAMPLE_USERNAME` e `LOGIN_SHOP_EXAMPLE_PASSWORD`, que os agentes só podem digitar naquele site, pelo nome, sem nunca vê-las. Desativar a opção as exclui, e uma senha nova as altera.
 
 Suas senhas ficam guardadas no banco de dados do cofre, criptografadas com a chave do cofre, cada valor ligado ao seu próprio login. Nenhuma rota do app envia uma senha: elas passam apenas entre o app para desktop e o servidor dele neste computador, e para a página quando você pressiona **Mostrar**, **Copiar**, um login na lista do chip **Senhas** ou **Salvar**.
@@ -2104,3 +2105,5 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 - "Confira as permissões do computador no Tauri sem solicitá-las e explique quais testes físicos ainda faltam."
 
 - "Explique onde o Tauri salva uma exportação do app e como isso difere de um download no navegador de uma sessão."
+
+- “Por que a prévia de importação ainda mostra o conteúdo antigo?” (ela usa a cópia feita quando você escolheu o arquivo; escolha-o novamente para usar a versão editada, sem enviar o conteúdo a um agente)

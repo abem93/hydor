@@ -2,6 +2,7 @@
 'use strict';
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const LOGIN=/^lg_[A-Za-z0-9_-]{12}$/;
+const TOKEN=/^[A-Za-z0-9_-]{16}$/;
 const PREFIX='tauri-password:';
 const ERROR='The saved-password action could not be completed.';
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -14,7 +15,8 @@ function operation(op,payload){
  if(op==='save'&&fields(payload,[],['id','url','username','password','note'])&&Object.keys(payload).length&&(!Object.hasOwn(payload,'id')||login(payload.id))&&['url','username','password','note'].every(k=>!Object.hasOwn(payload,k)||text(payload[k],{url:8192,username:500,password:4096,note:2000}[k])))return {what:'pw-save',fields:{...payload}};
  if(op==='check'&&fields(payload,['url','username','password'])&&text(payload.url,8192)&&text(payload.username,500)&&text(payload.password,4096))return {what:'pw-check',fields:{...payload}};
  if(op==='never'&&fields(payload,['host'])&&text(payload.host,1024)&&payload.host.length)return {what:'pw-never',fields:{...payload}};
- // Import needs a native file picker with regular-file checks before its path can enter this channel.
+ if(op==='import-text'&&fields(payload,['text','name'])&&typeof payload.text==='string'&&Buffer.byteLength(payload.text)<=20*1024*1024&&text(payload.name,255)&&payload.name.length&&!['.','..'].includes(payload.name)&&!/[\\/\x00-\x1f\x7f]/.test(payload.name))return {what:'pw-import-text',fields:{...payload}};
+ if(['import-state','import-forget'].includes(op)&&fields(payload,['token'])&&typeof payload.token==='string'&&TOKEN.test(payload.token))return {what:op==='import-state'?'pw-import-state':'pw-import-forget',fields:{...payload}};
  return null;
 }
 function view(v){
@@ -28,6 +30,9 @@ function safeAnswer(p,answer){
  if(p.op==='save')return fields(answer,['login'])&&view(answer.login)&&(!p.fields.id||answer.login.id===p.fields.id)?{login:{...answer.login}}:null;
  if(p.op==='check')return fields(answer,['kind'],['id','host'])&&['save','update','same','never','off'].includes(answer.kind)&&(!Object.hasOwn(answer,'id')||login(answer.id))&&(!Object.hasOwn(answer,'host')||text(answer.host,1024))?{...answer}:null;
  if(p.op==='never')return fields(answer,[])&&Object.keys(answer).length===0?{}:null;
+ if(p.op==='import-text')return fields(answer,['token','name'])&&typeof answer.token==='string'&&TOKEN.test(answer.token)&&answer.name===p.fields.name?{...answer}:null;
+ if(p.op==='import-state')return fields(answer,['available','applied'])&&typeof answer.available==='boolean'&&typeof answer.applied==='boolean'&&(!answer.applied||answer.available)?{...answer}:null;
+ if(p.op==='import-forget')return fields(answer,['ok'])&&answer.ok===true?{ok:true}:null;
  return null;
 }
 function createPasswordRequests({current,send,reply,now=Date.now,setTimer=setTimeout,clearTimer=clearTimeout}){

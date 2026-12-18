@@ -57,6 +57,7 @@ jobs:
           node tauri-client/tests/native-workspace.mjs
           node tauri-client/tests/native-vault-ui.mjs
           node tauri-client/tests/native-password-ui.mjs
+          node tauri-client/tests/native-password-import.mjs
           HYDOR_RESPONSIVE_ONLY=1 HYDOR_RESPONSIVE_WIDTH=390 node tauri-client/tests/native-workspace.mjs
           HYDOR_RESPONSIVE_ONLY=1 HYDOR_RESPONSIVE_WIDTH=390 HYDOR_RESPONSIVE_HEIGHT=480 node tauri-client/tests/native-workspace.mjs
           HYDOR_RESPONSIVE_ONLY=1 HYDOR_RESPONSIVE_WIDTH=768 node tauri-client/tests/native-workspace.mjs

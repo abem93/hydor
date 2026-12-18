@@ -296,8 +296,55 @@ export function checkSignin(db: DB, i: { url: string; username: string; password
 
 // ---- import -------------------------------------------------------------------------------------------------------------
 
-/** The files the desktop app picked, by the token it was given for each: a route names one only by its token. */
-const picked = new Map<string, { file: string; at: number }>();
+const IMPORT_BYTES = 20 * 1024 * 1024;
+const IMPORT_TOTAL = 40 * 1024 * 1024;
+const IMPORT_TTL = 15 * 60_000;
+type PickedImport = { text: string; at: number; bytes: number; applied: boolean; timer: ReturnType<typeof setTimeout> };
+/** Private snapshots: HTTP only accepts their tokens and returns counts, never paths or password text. */
+const picked = new Map<string, PickedImport>();
+function forgetImport(token: string) {
+  const p = picked.get(token);
+  if (p) clearTimeout(p.timer);
+  picked.delete(token);
+}
+function pickedImport(token: string): PickedImport | undefined {
+  const p = picked.get(token);
+  if (p && Date.now() - p.at > IMPORT_TTL) { forgetImport(token); return; }
+  return p;
+}
+function registerImport(text: unknown, name: unknown): { token: string; name: string } {
+  if (typeof text !== 'string' || Buffer.byteLength(text) > IMPORT_BYTES) throw new HttpError(400, 'That is not a passwords file (20 MB at most)');
+  if (typeof name !== 'string' || !name || name.length > 255 || name === '.' || name === '..' || /[\\/\x00-\x1f\x7f]/.test(name)) throw new HttpError(400, 'Choose a passwords file with a regular file name');
+  for (const token of picked.keys()) pickedImport(token);
+  const bytes = Buffer.byteLength(text);
+  if (picked.size >= 8 || [...picked.values()].reduce((n, p) => n + p.bytes, 0) + bytes > IMPORT_TOTAL) throw new HttpError(409, 'Too many password imports are waiting: finish one or choose the file again later');
+  const token = crypto.randomBytes(12).toString('base64url');
+  const timer = setTimeout(() => forgetImport(token), IMPORT_TTL); timer.unref();
+  picked.set(token, { text, at: Date.now(), bytes, applied: false, timer });
+  return { token, name };
+}
+function selectedCsv(file: string): string {
+  if (!path.isAbsolute(file)) throw new HttpError(400, 'Not a file on this computer');
+  let descriptor: number | undefined;
+  try {
+    descriptor = fs.openSync(file, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0) | (fs.constants.O_NONBLOCK ?? 0));
+    const before = fs.fstatSync(descriptor);
+    if (!before.isFile() || before.size > IMPORT_BYTES) throw new Error('Not a regular file');
+    const chunks: Buffer[] = []; let bytes = 0;
+    for (;;) {
+      const buffer = Buffer.alloc(Math.min(65536, IMPORT_BYTES + 1 - bytes));
+      const n = fs.readSync(descriptor, buffer, 0, buffer.length, null);
+      if (!n) break;
+      bytes += n;
+      if (bytes > IMPORT_BYTES) throw new Error('File is too large');
+      chunks.push(buffer.subarray(0, n));
+    }
+    const after = fs.fstatSync(descriptor);
+    if (before.size !== bytes || before.size !== after.size || before.mtimeMs !== after.mtimeMs || before.ino !== after.ino || before.dev !== after.dev) throw new Error('File changed');
+    return Buffer.concat(chunks).toString('utf8');
+  } catch { throw new HttpError(400, 'Choose a regular passwords file that is not changing (20 MB at most)'); }
+  finally { if (descriptor !== undefined) fs.closeSync(descriptor); }
+}
 
 export function importLogins(db: DB, text: string, dry: boolean): ImportCounts {
   const got = readLoginsCsv(text);
@@ -371,17 +418,11 @@ export function passwordRoutes(d: Deps, o: { breachBase?: string } = {}) {
   /** A CSV file the desktop app picked (by its token): what it holds (`dry`), or imported. */
   app.post('/api/browser/browsing/passwords/import', async (req) => {
     const token = String(B(req).token ?? '');
-    const p = picked.get(token);
-    if (!p || Date.now() - p.at > 15 * 60_000) throw new HttpError(404, 'Choose the file again (Import…)');
-    let text: string;
-    try {
-      text = fs.readFileSync(p.file, 'utf8');
-    } catch (e) {
-      throw new HttpError(400, `The file could not be read: ${(e as Error).message}`);
-    }
+    const p = pickedImport(token);
+    if (!p) throw new HttpError(404, 'Choose the file again (Import…)');
     const dry = B(req).dry === true;
-    const counts = importLogins(db, text, dry);
-    if (!dry) changed();
+    const counts = importLogins(db, p.text, dry);
+    if (!dry) { p.applied = true; changed(); }
     return counts;
   });
 
@@ -421,14 +462,12 @@ export function passwordRoutes(d: Deps, o: { breachBase?: string } = {}) {
     if (m.use === true) touchLogin(db, l.view.id);
     return { id: l.view.id, origin: l.view.origin, host: l.view.host, username: l.username, password: l.password };
   });
+  app.addHook('onClose', async () => { for (const token of picked.keys()) forgetImport(token); });
+  answerDesktop('pw-import-text', (m) => registerImport(m.text, m.name));
+  answerDesktop('pw-import-state', (m) => { const p = pickedImport(String(m.token ?? '')); return { available: !!p, applied: p?.applied === true }; });
+  answerDesktop('pw-import-forget', (m) => { forgetImport(String(m.token ?? '')); return { ok: true }; });
   answerDesktop('pw-import-file', (m) => {
     const file = String(m.path ?? '');
-    if (!path.isAbsolute(file)) throw new HttpError(400, 'Not a file on this computer');
-    const st = fs.statSync(file);
-    if (!st.isFile() || st.size > 20 * 1024 * 1024) throw new HttpError(400, 'That is not a passwords file (20 MB at most)');
-    const token = crypto.randomBytes(12).toString('base64url');
-    for (const [k, v] of picked) if (Date.now() - v.at > 15 * 60_000) picked.delete(k);
-    picked.set(token, { file, at: Date.now() });
-    return { token, name: path.basename(file) };
+    return registerImport(selectedCsv(file), path.basename(file));
   });
 }

@@ -1660,6 +1660,7 @@ Hydor saves the passwords you sign in with in your own browser, fills them in ag
 - **Check for breaches** looks each password up in [Have I Been Pwned](https://haveibeenpwned.com/Passwords)'s list of passwords seen in data breaches. Only the first five characters of each password's hash leave your computer, never the password, and the answer is padded so its size says nothing either; the rest is compared here. It runs only when you press it.
 - **Import…** opens a file chooser for the passwords file you exported from Chrome, Edge, Firefox, Safari, Bitwarden or 1Password (a CSV file).
   - It first says what it found (new, already saved, skipped, and rows with a one-time code, which are not imported), then **Import**. An export is plain text that anyone can read, so it then offers **Move the file to the trash**.
+  - Hydor keeps a private snapshot in memory for up to 15 minutes. Preview and import use that same snapshot even if you edit the export. Each snapshot is limited to 20 MB; at most eight can wait, with 40 MB in total. Choose the file again after expiry or a server restart.
 - **Agents may use it** (off at first, for each sign-in) lets agents sign in to that site with it: it adds two keys to [the vault](/guide/connections#keep-keys-in-the-vault), named like `LOGIN_SHOP_EXAMPLE_USERNAME` and `LOGIN_SHOP_EXAMPLE_PASSWORD`, which agents may type only on that site, by name, without ever seeing them. Turning it off deletes them, and a new password changes them.
 
 Your passwords are kept in the vault's database, encrypted with the vault's key, each value tied to its own sign-in. No route of the app ever sends a password: they go only between the desktop app and its server on this computer, and to the page when you press **Show**, **Copy**, a sign-in in the **Passwords** chip's list or **Save**.
@@ -2105,3 +2106,5 @@ Stop also waits for a button held between tool calls to be released. Another ses
 - "Check Tauri’s computer permissions without requesting them, and explain which physical checks are still required."
 
 - "Explain where Tauri saves an app export and how that differs from a session browser download."
+
+- "Why does the import preview still show the old file contents?" (it uses the snapshot taken when you chose the file; choose it again to use the edited export, without sending its contents to an agent)

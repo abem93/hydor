@@ -66,9 +66,15 @@ impl FixtureClipboard {
         true
     }
 }
+struct Imported {
+    source: crate::password_import::Source,
+    generation: u64,
+    expires: Instant,
+}
 #[derive(Default)]
 pub struct PasswordUi {
     actions: Mutex<()>,
+    imports: Mutex<HashMap<String, Imported>>,
     generation: AtomicU64,
     pending: Mutex<HashMap<String, Pending>>,
     expiry: Arc<Expiry>,
@@ -77,6 +83,9 @@ pub struct PasswordUi {
 impl PasswordUi {
     fn reset(&self, generation: u64) {
         self.generation.store(generation, Ordering::Release);
+        if let Ok(mut imports) = self.imports.lock() {
+            imports.clear();
+        }
         if let Ok(mut pending) = self.pending.lock() {
             for (_, p) in pending.drain() {
                 let _ = p.sender.send(Err(ERROR.into()));
@@ -461,7 +470,7 @@ pub async fn password_action(
     if !crate::desktop_bridge::authorized(&window) {
         return Err("Saved passwords are available only in this Mac's own app pages".into());
     }
-    let (fixture, _) = crate::desktop_bridge::owned_fixture(&window)?;
+    let (fixture, folder) = crate::desktop_bridge::owned_fixture(&window)?;
     let app = window.app_handle().clone();
     let generation = app.state::<PasswordUi>().generation.load(Ordering::Acquire);
     tauri::async_runtime::spawn_blocking(move || {
@@ -480,6 +489,35 @@ pub async fn password_action(
                 let mut answer = ask(&window,generation,"get",json!({"id":fields.0["id"],"use":false}))?;
                 let what = fields.0["what"].as_str().ok_or(ERROR)?; let value = secret(&mut answer,what,if what=="password" {4096} else {500})?;
                 Ok(Value::Bool(copy(&window,generation,fixture,value)?))
+            }
+            #[cfg(target_os="macos")]
+            "import-pick" if exact(&fields.0,&[],&[]) || (fixture&&exact(&fields.0,&["file"],&[])&&fields.0["file"].as_str().is_some_and(|file|matches!(file,"generated-passwords.csv"|"generated-clean.csv"))) => {
+                {let mut imports=state.imports.lock().map_err(|_|ERROR)?;imports.retain(|_,ticket|ticket.expires>Instant::now()&&ticket.generation==generation);if imports.len()>=8{return Err("Too many password imports are waiting".into());}}
+                let selected=if fixture{Some(folder.as_ref().ok_or("Missing private import fixture folder")?.join(fields.0["file"].as_str().unwrap_or("generated-passwords.csv")))}else{rfd::FileDialog::new().set_parent(&window).set_title("Import passwords").add_filter("Passwords (CSV)",&["csv"]).pick_file()};
+                let Some(file)=selected else{return Ok(Value::Null);};
+                if !authorized(&window,generation){return Err("The owned app page changed".into());}
+                let mut snapshot=crate::password_import::Snapshot::read(&file)?;
+                let reply=ask(&window,generation,"import-text",json!({"text":std::mem::take(&mut *snapshot.text),"name":snapshot.name}))?;
+                let token=reply.0["token"].as_str().filter(|token|token.len()==16&&token.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'_'||b==b'-')).ok_or(ERROR)?.to_string();
+                let name=reply.0["name"].as_str().ok_or(ERROR)?.to_string();
+                state.imports.lock().map_err(|_|ERROR)?.insert(token.clone(),Imported{source:snapshot.source,generation,expires:Instant::now()+Duration::from_secs(900)});
+                Ok(json!({"token":token,"name":name}))
+            }
+            "import-trash" if exact(&fields.0,&["token"],&[])&&fields.0["token"].as_str().is_some_and(|token|token.len()==16&&token.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'_'||b==b'-')) => {
+                let token=fields.0["token"].as_str().ok_or(ERROR)?;
+                let source={let imports=state.imports.lock().map_err(|_|ERROR)?;let ticket=imports.get(token).filter(|ticket|ticket.expires>Instant::now()&&ticket.generation==generation).ok_or("Choose the export again (Import…)")?;ticket.source.clone()};
+                let imported=ask(&window,generation,"import-state",json!({"token":token}))?;
+                if imported.0["available"]!=true||imported.0["applied"]!=true{return Err("Import the selected snapshot before moving its export to Trash".into());}
+                if !authorized(&window,generation){return Err("The owned app page changed".into());}
+                source.trash(if fixture{Some(folder.as_ref().ok_or("Missing private import fixture folder")?.as_path())}else{None})?;
+                state.imports.lock().map_err(|_|ERROR)?.remove(token);
+                let _=ask(&window,generation,"import-forget",json!({"token":token}));
+                Ok(Value::Bool(true))
+            }
+            "fixture-change-import" if fixture&&exact(&fields.0,&["token"],&[]) => {
+                let token=fields.0["token"].as_str().ok_or(ERROR)?;
+                let imports=state.imports.lock().map_err(|_|ERROR)?;
+                let source=&imports.get(token).ok_or(ERROR)?.source;source.replace_fixture(folder.as_ref().ok_or("Missing private import fixture folder")?)?;Ok(Value::Bool(true))
             }
             "fixture-clipboard" if fixture && exact(&fields.0,&["expected"],&[]) && bounded(&fields.0["expected"],4096) => {
                 let active = state.expiry.lease.lock().map_err(|_| ERROR)?.is_some();

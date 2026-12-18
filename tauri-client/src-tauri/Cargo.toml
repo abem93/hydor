@@ -25,7 +25,7 @@ libc = "=0.2.191"
 tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-global-shortcut = "=2.4.1"
 objc2 = "0.6"
-objc2-foundation = { version = "0.3.2", default-features = false, features = ["NSString", "NSArray", "NSDictionary", "NSError", "NSEnumerator"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["NSString", "NSArray", "NSDictionary", "NSError", "NSEnumerator", "NSFileManager", "NSURL"] }
 objc2-web-kit = { version = "0.3.2", default-features = false, features = ["WKUserContentController", "WKWebViewConfiguration", "WKWebsiteDataStore"] }
 security-framework = "3.7"
 core-foundation = "=0.10.1"

@@ -1659,6 +1659,7 @@ Hydor guarda en tu propio navegador las contraseñas con las que inicias sesión
 - **Buscar filtraciones** comprueba cada contraseña en la lista de contraseñas vistas en filtraciones de datos de [Have I Been Pwned](https://haveibeenpwned.com/Passwords). Solo los primeros cinco caracteres del hash de cada contraseña salen de tu computadora, nunca la contraseña, y la respuesta se rellena para que tampoco su tamaño revele nada; el resto se compara aquí. Se ejecuta solo cuando lo pulsas.
 - **Importar…** abre un selector de archivos para el archivo de contraseñas que exportaste desde Chrome, Edge, Firefox, Safari, Bitwarden o 1Password (un archivo CSV).
   - Primero te dice lo que encontró (nuevas, ya guardadas, omitidas y filas con un código de un solo uso, que no se importan), y luego **Importar**. Una exportación es texto plano que cualquiera puede leer, así que después te ofrece **Mover el archivo a la papelera**.
+  - Hydor guarda una copia privada en memoria durante un máximo de 15 minutos. La vista previa y la importación usan esa misma copia aunque edites el archivo exportado. Cada copia admite hasta 20 MB; puede haber hasta ocho en espera, con un total de 40 MB. Vuelve a elegir el archivo cuando caduque o después de reiniciar el servidor.
 - **Los agentes pueden usarla** (desactivado al principio, para cada inicio de sesión) permite que los agentes inicien sesión en ese sitio con ella: agrega dos claves a [la bóveda](/guide/connections#keep-keys-in-the-vault), con nombres como `LOGIN_SHOP_EXAMPLE_USERNAME` y `LOGIN_SHOP_EXAMPLE_PASSWORD`, que los agentes pueden escribir solo en ese sitio, por su nombre, sin verlas nunca. Al desactivarla se eliminan, y una contraseña nueva las cambia.
 
 Tus contraseñas se guardan en la base de datos de la bóveda, cifradas con la clave de la bóveda, cada valor vinculado a su propio inicio de sesión. Ninguna ruta de la app envía nunca una contraseña: solo van entre la app de escritorio y su servidor en esta computadora, y a la página cuando pulsas **Mostrar**, **Copiar**, un inicio de sesión de la lista del chip **Contraseñas** o **Guardar**.
@@ -2104,3 +2105,5 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 - "Comprueba los permisos de computadora de Tauri sin solicitarlos y explica qué pruebas físicas siguen pendientes."
 
 - "Explica dónde guarda Tauri una exportación de la app y cómo se diferencia de una descarga del navegador de una sesión."
+
+- “¿Por qué la vista previa de importación sigue mostrando el contenido anterior?” (usa la copia tomada al elegir el archivo; vuelve a elegirlo para usar la versión editada, sin enviar su contenido a un agente)

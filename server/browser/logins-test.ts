@@ -277,6 +277,57 @@ await check('the vault’s state and Try again over the routes; a locked vault l
   }
 });
 
+await check('a chosen CSV is a frozen private snapshot when its original file later changes', async () => {
+  const file = path.join(config.dataDir, 'generated-snapshot.csv');
+  fs.writeFileSync(file, 'url,username,password\nhttps://snapshot.generated.example,generated-user,generated-snapshot-password\n');
+  const { token } = await askAsDesktop('pw-import-file', { path: file }) as { token: string };
+  fs.writeFileSync(file, 'url,username,password\nhttps://changed.generated.example,other-user,other-generated-password\n');
+  const result = await call<ImportCounts>('POST', '/api/browser/browsing/passwords/import', { token, dry: false });
+  assert.equal(result.status, 200);
+  assert.equal(listLogins(db, 'snapshot.generated.example').length, 1, 'import uses the file selected originally');
+  assert.equal(listLogins(db, 'changed.generated.example').length, 0, 'changing the original cannot substitute credentials');
+});
+
+await check('native CSV snapshot tokens expose only counts and require apply before cleanup', async () => {
+  const text = 'url,username,password\nhttps://private-import.generated.example,generated,generated-private-import-password\n';
+  const { token, name } = await askAsDesktop('pw-import-text', { text, name: 'generated-private.csv' }) as { token: string; name: string };
+  assert.match(token, /^[A-Za-z0-9_-]{16}$/); assert.equal(name, 'generated-private.csv');
+  assert.deepEqual(await askAsDesktop('pw-import-state', { token }), { available: true, applied: false });
+  const preview = await call<ImportCounts>('POST', '/api/browser/browsing/passwords/import', { token, dry: true });
+  assert.equal(preview.body.added, 1); assert(!preview.raw.includes('generated-private-import-password'));
+  assert.deepEqual(await askAsDesktop('pw-import-state', { token }), { available: true, applied: false });
+  const applied = await call<ImportCounts>('POST', '/api/browser/browsing/passwords/import', { token, dry: false });
+  assert.equal(applied.body.added, 1); assert(!applied.raw.includes('generated-private-import-password'));
+  assert.deepEqual(await askAsDesktop('pw-import-state', { token }), { available: true, applied: true });
+  assert.equal(readLogin(db, listLogins(db, 'private-import.generated.example')[0].id).password, 'generated-private-import-password');
+  await askAsDesktop('pw-import-forget', { token });
+  assert.deepEqual(await askAsDesktop('pw-import-state', { token }), { available: false, applied: false });
+  assert.equal((await call('POST', '/api/browser/browsing/passwords/import', { token, dry: true })).status, 404);
+});
+await check('snapshot names, sizes, capacity and expiry are bounded without reading paths over HTTP', async () => {
+  for (const name of ['', '../generated.csv', 'generated/other.csv', 'generated\\other.csv', 'generated\n.csv'])
+    await assert.rejects(askAsDesktop('pw-import-text', { text: 'generated CSV', name }), /file name/);
+  await assert.rejects(askAsDesktop('pw-import-text', { text: 'x'.repeat(20 * 1024 * 1024 + 1), name: 'generated.csv' }), /20 MB/);
+  const tokens: string[] = [];
+  try {
+    for (let i = 0; i < 9; i++) {
+      try { const got = await askAsDesktop('pw-import-text', { text: 'generated CSV', name: 'generated.csv' }); tokens.push(String(got.token)); }
+      catch (error) { assert.equal((error as { status?: number }).status, 409); break; }
+    }
+    assert(tokens.length > 0 && tokens.length <= 8);
+    await assert.rejects(askAsDesktop('pw-import-text', { text: 'generated CSV', name: 'generated.csv' }), /Too many/);
+  } finally { for (const token of tokens) await askAsDesktop('pw-import-forget', { token }); }
+  const large: string[] = [];
+  try {
+    for (let i = 0; i < 2; i++) { const got = await askAsDesktop('pw-import-text', { text: 'x'.repeat(16 * 1024 * 1024), name: 'generated-large.csv' }); large.push(String(got.token)); }
+    await assert.rejects(askAsDesktop('pw-import-text', { text: 'y'.repeat(16 * 1024 * 1024), name: 'generated-large.csv' }), /Too many/);
+  } finally { for (const token of large) await askAsDesktop('pw-import-forget', { token }); }
+  const { token } = await askAsDesktop('pw-import-text', { text: 'generated CSV', name: 'generated.csv' });
+  const before = Date.now; const now = before();
+  try { Date.now = () => now + 15 * 60_000 + 1; assert.equal((await call('POST', '/api/browser/browsing/passwords/import', { token, dry: true })).status, 404); }
+  finally { Date.now = before; await askAsDesktop('pw-import-forget', { token }); }
+});
+
 await check('agents are refused every route of it', () => {
   for (const [m, p] of [
     ['GET', '/api/browser/browsing/passwords'],
