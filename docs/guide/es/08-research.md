@@ -21,6 +21,9 @@ También puedes pedir que el modelo de otra empresa revise el trabajo de un turn
 
 ![Investigación profunda en la página de inicio: investigadores a la vez, rondas, búsquedas en total y el informe](images/research.webp)
 
+
+Un subagente que está iniciándose cuenta una sola vez para el límite de su sesión principal, incluso mientras se envía su primer mensaje. Un modelo del plan del programa principal sigue usando ese programa cuando se indica su ID del plan o su nombre; el programa recibe su nombre de modelo nativo. Elegir otro programa o Custom sigue requiriendo que lo pidas en la conversación. Las tareas explícitas de la barra lateral siguen bajo su sesión principal; los ayudantes internos quedan en la conversación y la bandeja.
+
 ## Ejecutar una investigación profunda
 
 Una investigación profunda sirve para preguntas que necesitan muchas fuentes: comparar opciones, comprobar una afirmación, hacer un panorama de un tema, averiguar qué se sabe sobre algo. El agente que inicias la dirige. Planifica las búsquedas, envía investigadores a cada parte de la pregunta, profundiza en lo que dejan abierto, hace que las afirmaciones clave se comprueben con dos fuentes y entrega un informe con todas las fuentes citadas.
@@ -565,3 +568,5 @@ Cada nuevo subagente de Hydor recibe un límite propio: una parte igual de lo qu
 - “Pide una segunda opinión sobre el último turno de mi sesión ‘Billing refactor’ y dime qué encontró.”
 - “¿Qué modelos ganan en mi arena? En el último enfrentamiento, quédate con la respuesta de Claude Code.”
 - “Haz que se debatan las respuestas de mi último enfrentamiento de la arena durante dos rondas, y luego únelas con el modelo mejor valorado.”
+
+- “¿Un subagente cuenta dos veces mientras se envía su primer mensaje?” (No: ocupa una sola plaza.)

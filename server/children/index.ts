@@ -76,7 +76,8 @@ const BUSY = new Set(['starting', 'working', 'waiting']);
 const busy = (s?: SessionSummary | null) => !!s?.live && BUSY.has(s.live.status);
 
 /** Children being created right now, per parent: a burst of calls counts them before they show as running. */
-const starting = new Map<string, number>();
+type StartingChild = { key?: string };
+const starting = new Map<string, Set<StartingChild>>();
 /** Turns already reported, so one is never sent twice. */
 const reported = new Set<string>();
 /** A final reply can arrive while the same child's progress report is being summarized. Deliver them in order. */
@@ -142,37 +143,35 @@ export function findModel(models: AgentModel[], q: string): AgentModel | undefin
 
 const modelList = (models: AgentModel[]) => models.map((m) => `${m.id} (${m.label})`).join(', ');
 
-/**
- * The Custom model a child asked for by model alone (no agent named) is, when that makes it a Custom session: by its
- * exact id, or by a name no program of its parent's own serves. Custom's models of your plans carry Claude Code's,
- * Codex's and Grok Build's own plain names (opus, sonnet, a Codex model's, grok-4.7): a Claude Code, Codex or Grok Build parent's subagent asked for one, as
- * its tier asks (Standard is sonnet for Claude Code), stays with its parent's program, with that program's own tools. So does
- * one asked for a model its parent's program itself lists (`own`: Antigravity CLI's gemini-4-neon, which OpenRouter has too).
- */
-function customModelFor(models: AgentModel[], model: string, parent: Agent, parentAcp?: string, own: { value: string }[] = []): AgentModel | undefined {
-  const m = model ? findModel(models, model) : undefined;
-  if (!m || m.id.toLowerCase() === model.trim().toLowerCase()) return m;
-  if (parent === 'acp' && parentAcp !== CONSOLE_ID && own.some((x) => x.value.toLowerCase() === model.trim().toLowerCase())) return undefined;
-  // Grok Build is an ACP agent of its own: a model of the Grok plan named plainly stays with a Grok Build parent too.
-  const program = parent === 'acp' && parentAcp === 'grok' ? 'grok' : parent;
-  return isSubscription(m.provider) && m.provider === program ? undefined : m;
-}
-
-/** The agent and model a child runs with, from the tool's arguments; the same agent as the parent by default. */
+/** Resolve a child’s program and model together. A plan model may have both a native name
+ * (gpt-6.3-astra) and a Custom id (codex/gpt-6.3-astra) in the same tool description. */
 export function pickAgent(d: Deps, ctx: Pick<RunCtx, 'agent' | 'acpAgent' | 'key'>, agentArg: unknown, modelArg: unknown): Target {
   const models = customModels();
-  const model = String(modelArg ?? '').trim();
-  let want = String(agentArg ?? '').trim().toLowerCase();
-  if (!want) want = customModelFor(models, model, ctx.agent, ctx.acpAgent, ownModels(d, ctx)) ? 'custom' : ctx.agent === 'acp' ? (ctx.acpAgent === CONSOLE_ID ? 'custom' : (ctx.acpAgent ?? 'custom')) : ctx.agent;
-  if (want === 'custom' || want === CONSOLE_ID) {
+  let model = String(modelArg ?? '').trim();
+  const agent = String(agentArg ?? '').trim().toLowerCase();
+  const program = programOf(ctx, agent);
+  let want = program.agent === 'acp' ? program.acpAgent ?? CONSOLE_ID : program.agent;
+  const match = findModel(models, model);
+  if (match && want !== CONSOLE_ID) {
+    const exact = match.id.toLowerCase() === model.toLowerCase();
+    if (isSubscription(match.provider) && match.provider === want) {
+      // Keep an exact Custom selection when the person asked for Custom. Otherwise the same
+      // plan runs on the parent's program, which takes the bare model name even for a label.
+      if (!agent && exact && mayRunOn(d.db, ctx.key, ctx, { agent: 'acp', acpAgent: CONSOLE_ID })) want = CONSOLE_ID;
+      else model = match.model;
+    } else if (!agent && (exact || !ownModels(d, ctx).some((x) => x.value.toLowerCase() === model.toLowerCase()))) {
+      want = CONSOLE_ID;
+    }
+  }
+  if (want === CONSOLE_ID) {
     if (!models.length) throw new Error('Custom has no models yet: the user adds them in Settings → Models.');
     // A Custom parent's own model by default; from another agent, the model has to be named.
     const own = ctx.agent === 'acp' && ctx.acpAgent === CONSOLE_ID ? d.sessions.summary(ctx.key)?.live?.model : undefined;
-    const m = model ? findModel(models, model) : own ? findModel(models, own) : undefined;
+    const m = model ? match : own ? findModel(models, own) : undefined;
     if (!m) throw new Error(`${model ? `Custom has no model "${model}".` : 'Name the model for Custom.'} Its models: ${modelList(models)}.`);
     return { agent: 'acp', acpAgent: CONSOLE_ID, model: m.id, label: `Custom · ${m.label}` };
   }
-  if (want === 'claude' || want === 'claude code' || want === 'claude-code') return { agent: 'claude', model: model || undefined, label: `Claude Code${model ? ` · ${model}` : ''}` };
+  if (want === 'claude') return { agent: 'claude', model: model || undefined, label: `Claude Code${model ? ` · ${model}` : ''}` };
   if (want === 'codex') return { agent: 'codex', model: model || undefined, label: `Codex${model ? ` · ${model}` : ''}` };
   const others = acpAgents(d.db).filter((a) => a.id !== CONSOLE_ID);
   const a = others.find((x) => x.id.toLowerCase() === want || x.name.toLowerCase() === want);
@@ -186,10 +185,10 @@ const ownModels = (d: Deps, ctx: Pick<RunCtx, 'agent' | 'acpAgent'>) => {
   return (p && seenModels(d.db)[p]) || [];
 };
 
-/** The program a child will run (for its tier's model), as pickAgent would choose it from the same arguments. */
-function programOf(d: Deps, ctx: Pick<RunCtx, 'agent' | 'acpAgent'>, agentArg: string, modelArg: string, models: AgentModel[]): { agent: Agent; acpAgent?: string } {
-  let want = agentArg.trim().toLowerCase();
-  if (!want) want = customModelFor(models, modelArg, ctx.agent, ctx.acpAgent, ownModels(d, ctx)) ? 'custom' : ctx.agent === 'acp' ? (ctx.acpAgent === CONSOLE_ID ? 'custom' : (ctx.acpAgent ?? 'custom')) : ctx.agent;
+/** The program named by the lead, or its own program by default. */
+function programOf(ctx: RunsOn, agentArg: string): RunsOn {
+  const want = agentArg.trim().toLowerCase();
+  if (!want) return ctx.agent === 'acp' ? { agent: 'acp', acpAgent: ctx.acpAgent ?? CONSOLE_ID } : { agent: ctx.agent };
   if (want === 'custom' || want === CONSOLE_ID) return { agent: 'acp', acpAgent: CONSOLE_ID };
   if (want === 'claude' || want === 'claude code' || want === 'claude-code') return { agent: 'claude' };
   if (want === 'codex') return { agent: 'codex' };
@@ -288,7 +287,8 @@ function startTool(d: Deps, max: number, local = false, named: Assistant[] = [],
   const signedIn = programsNow();
   const programs: Program[] = PROGRAM_IDS.filter((p) => programUsable(signedIn, p));
   const out = PROGRAM_IDS.filter((p) => !programs.includes(p)).map((p) => PROGRAM_LABEL[p]);
-  const forModel = programs.length ? `For ${orList(programs)}, a model name (default: the agent’s own).` : 'For another agent, a model name (default: its own).';
+  const native = !local && programs.some((p) => p === lead.agent) ? models.filter((m) => m.provider === lead.agent).map((m) => m.model) : [];
+  const forModel = programs.length ? `For ${orList(programs)}, use the plain model name without the program prefix (default: the agent’s own).` : 'For another agent, a model name (default: its own).';
   const own = programName(d.db, lead);
   // Antigravity CLI's plan is not waited out by the app: a subagent its limit stopped has to be given its work again.
   const lifts = sameProgram(lead, { agent: 'acp', acpAgent: ANTIGRAVITY_ID }) ? 'a Hydor subagent the limit stopped gets its work again from you then, with message_child' : 'a Hydor subagent the limit stopped carries on then';
@@ -336,7 +336,11 @@ function startTool(d: Deps, max: number, local = false, named: Assistant[] = [],
         },
         model: {
           type: 'string',
-          description: models.length ? `For custom, one of: ${models.map((m) => m.id).join(', ')}. ${forModel}` : forModel,
+          description: [
+            forModel,
+            native.length ? `On ${own} use ${orList(native)}.` : '',
+            models.length ? `For agent "custom" use one of ${models.map((m) => m.id).join(', ')}.` : '',
+          ].filter(Boolean).join(' '),
         },
         cwd: { type: 'string', description: 'The folder to work in (default: yours).' },
         worktree: { type: 'boolean', description: 'Work on a branch of its own in a new worktree of the folder’s git repository, so its changes do not mix with others’ (a campaign’s members always do).' },
@@ -470,7 +474,7 @@ async function startChild(
   /** The program the tier's model was picked for, which the child then runs. */
   let tierAgent = '';
   if (tier && !modelArg) {
-    const prog = programOf(d, ctx, agentArg, modelArg, models);
+    const prog = programOf(ctx, agentArg);
     const pick = tierPick(d.db, tier, prog.agent, prog.acpAgent);
     // Custom's tier names one of its models; one that is gone is passed over.
     if (pick?.model && (prog.acpAgent !== CONSOLE_ID || findModel(models, pick.model))) {
@@ -498,7 +502,11 @@ async function startChild(
   const effort = tierEffort ?? (same ? lead?.prefs?.effort : undefined);
   if (named) target.label = `${named.name} · ${target.label}`;
   if (tier) target.label = `${target.label} · ${tierLabel(tier)}`;
-  const running = childKeys(d.db, ctx.key).filter((k) => busy(d.sessions.summary(k))).length + (starting.get(ctx.key) ?? 0);
+  // create() registers the child before it sends the first message. Keep its slot reserved
+  // throughout, but do not count it again if its session already shows as working.
+  const pending = starting.get(ctx.key) ?? new Set<StartingChild>();
+  const registered = new Set(Array.from(pending, (slot) => slot.key));
+  const running = pending.size + childKeys(d.db, ctx.key).filter((k) => !registered.has(k) && busy(d.sessions.summary(k))).length;
   if (running >= max) throw new Error(`${running} of your Hydor subagents are working already, the most at once. Wait for one to finish (its reply comes to you as a message), then start the next; or do this part yourself.`);
   const capUsd = childShare(d.db, ctx.key, max);
   const cwd = folder(a.cwd, ctx.cwd);
@@ -516,7 +524,9 @@ async function startChild(
   const childExtra = { ...(named ? assistantExtra(named) : {}), ...(o.inheritedDelegation ? { connections: o.inheritedDelegation.connections } : {}) };
   let connectionDelegation = o.inheritedDelegation?.id;
   if (!o.stepFrom && a.delegation !== undefined) connectionDelegation = createDelegation(d, ctx.key, a.delegation, { child: childExtra, dry: isDry(d.db, ctx.key) });
-  starting.set(ctx.key, (starting.get(ctx.key) ?? 0) + 1);
+  const slot: StartingChild = {};
+  pending.add(slot);
+  starting.set(ctx.key, pending);
   let key: string;
   try {
     key = await d.sessions.create({
@@ -531,14 +541,14 @@ async function startChild(
       title,
       remember: false,
       subagent: true,
+      onRegistered: (key) => { slot.key = key; },
       // On Automatic, as a session of its own: the account with the most usage left. One picked for its lead is its own too.
       account: target.agent === ctx.agent && target.acpAgent === ctx.acpAgent ? d.sessions.pickedAccount(ctx.key) : undefined,
       extra: { parent: ctx.key, sidebarRole: a.sidebar_role === 'task' ? 'task' : 'internal', ...(capUsd != null ? { capUsd } : {}), ...childExtra, ...(stepRec ? { stepUp: stepRec } : {}), ...(connectionDelegation !== undefined ? { connectionDelegation } : {}) },
     });
   } finally {
-    const n = (starting.get(ctx.key) ?? 1) - 1;
-    if (n > 0) starting.set(ctx.key, n);
-    else starting.delete(ctx.key);
+    pending.delete(slot);
+    if (!pending.size) starting.delete(ctx.key);
   }
   const s = d.sessions.summary(key);
   const note: ChildNote = {

@@ -21,6 +21,9 @@ Você também pode pedir que o modelo de outra empresa confira o trabalho de um 
 
 ![Pesquisa aprofundada na página inicial: pesquisadores por vez, rodadas, buscas no total e o relatório](images/research.webp)
 
+
+Um subagente em inicialização conta uma única vez no limite da sessão principal, mesmo enquanto sua primeira mensagem está sendo enviada. Um modelo do plano do programa principal continua nesse programa quando indicado pelo ID do plano ou nome; o programa recebe seu nome de modelo nativo. Escolher outro programa ou Custom ainda exige seu pedido na conversa. As tarefas explícitas da barra lateral ficam sob a sessão principal; os auxiliares internos ficam na conversa e na bandeja.
+
 ## Executar uma pesquisa aprofundada
 
 Uma pesquisa aprofundada serve para perguntas que precisam de muitas fontes: comparar opções, verificar uma afirmação, mapear um assunto, descobrir o que se sabe sobre algo. O agente que você inicia a lidera. Ele planeja as buscas, envia pesquisadores atrás de cada parte da pergunta, aprofunda o que eles deixam em aberto, confere as afirmações principais em duas fontes e entrega um relatório com todas as fontes citadas.
@@ -565,3 +568,5 @@ Cada novo subagente do Hydor recebe um limite próprio: uma parte igual do que r
 - "Peça uma segunda opinião sobre a última vez do agente na minha sessão “Billing refactor” e me diga o que foi encontrado."
 - "Quais modelos vencem na minha arena? Na última partida, mantenha a resposta do Claude Code."
 - "Faça um debate entre as respostas da minha última partida da arena por duas rodadas e depois una todas com o modelo mais bem avaliado."
+
+- “Um subagente conta duas vezes enquanto sua primeira mensagem é enviada?” (Não: ele ocupa uma única vaga.)

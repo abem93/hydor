@@ -20,6 +20,27 @@
       ],
       "remaining": "All other changes in this commit and candidate remain pending independent review.",
       "independentRegression": "server/agents/codex-turn-order-test.ts"
+    },
+    {
+      "commit": "8ca9b501779d9474fda3a4531def1b3e42be6faf",
+      "disposition": "adapt",
+      "scope": [
+        "server/children/index.ts",
+        "server/children/children-test.ts",
+        "server/sessions.ts",
+        "server/sessions-memory-test.ts"
+      ],
+      "reason": "Shared backend defects reproduce in the Tauri fork: double-counted registered/launching child, and plan ID misrouted to Custom despite native parent program. Preserve sidebarRole task/internal behavior and program approval checks.",
+      "before": [
+        "/tmp/hydor-node22-6atsy079/run.log",
+        "/tmp/hydor-node22-dzr298h8/run.log"
+      ],
+      "after": [
+        "/tmp/hydor-node22-8kmx0s7f/run.log",
+        "/tmp/hydor-node22-7so3x1nm/run.log",
+        "/tmp/hydor-node22-93the23z/run.log"
+      ],
+      "remaining": "Types and 15 affected suites passed, including role-preservation and guide checks. Refreshed candidate packaging/native acceptance and platform validation remain pending. The pinned baseline and unrelated release changes are unchanged."
     }
   ]
 }

@@ -617,6 +617,22 @@ test('create(): a Codex session with no model starts on the catalog’s default 
   assert.equal(h.spawned[0].model, undefined);
 });
 
+test('create(): a child reports its key after the parent link is visible and before its first send', async () => {
+  const parent = 'codex:lead';
+  const events: string[] = [];
+  const h = await created({
+    subagent: true,
+    extra: { parent, sidebarRole: 'task' },
+    onRegistered(key: string) {
+      assert.equal(sessionExtra(db, key).parent, parent);
+      assert.equal(sessionExtra(db, key).sidebarRole, 'task');
+      events.push(key);
+    },
+  }, { snapshot: async () => { events.push('before send'); } });
+  assert.deepEqual(events, [h.key, 'before send']);
+  assert.equal(h.sent.length, 1);
+});
+
 test('create(): it sends at once when it does not ask: started by something else, not a person’s prompt, a handoff, memory off, no job to read', async () => {
   buildApi.offer = async () => offer;
   const sentAtOnce = async (o: Record<string, unknown>, why: string) => {

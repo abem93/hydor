@@ -748,3 +748,5 @@ If you stop a run while it is still starting, Hydor waits up to five seconds for
 A plain SSH host still needs Bash. If it has no tmux, Hydor uses setsid when that command is available; otherwise Bash job control and nohup keep the run in its own process group. Hosts without setsid can therefore start, stop and resume these runs too.
 
 For focused investigation, the Experiments suite accepts ONLY as a substring of case names (for example, a plain SSH machine); an unmatched filter fails. Release acceptance runs the default full suite without ONLY.
+
+Shared child-session update regressions use fake sessions and a local fake model server: overlapping registered/launching children count once, parent/sidebar metadata precedes the first send, native plan IDs stay on the selected program, and explicit Custom still needs the existing user-request permission. No real provider, account or agent profile is used.

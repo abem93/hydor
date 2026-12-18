@@ -21,6 +21,9 @@ You can also have another company's model check a turn's work, send one prompt t
 
 ![Deep research on the start page: researchers at a time, rounds, searches in all, and the report](images/research.webp)
 
+
+A launching child counts once toward the parent’s limit, including while its first message is still being sent. A plan model belonging to the parent’s program stays on that program when named by its plan ID or label; the program receives its native model name. Choosing another program or Custom still requires your request in the conversation. Explicit sidebar tasks remain nested under their parent; internal helpers stay in the conversation and tray.
+
 ## Run a deep research
 
 A deep research is for questions that need many sources: comparing options, checking a claim, surveying a topic, finding what is known about something. The agent you start leads it. It plans the searches, sends researchers after each part of the question, digs into what they leave open, has the key claims checked against two sources, and delivers a report with every source cited.
@@ -565,3 +568,5 @@ Each new Hydor subagent gets a cap of its own: an equal share of what is left of
 - "Get a second opinion on the last turn of my 'Billing refactor' session, and tell me what it found."
 - "Which models win in my arena? In the latest match, keep the Claude Code answer."
 - "Debate the answers of my latest arena match for two rounds, then merge them with the model rated highest."
+
+- “Does a child count twice while its first message is being sent?” (No: it occupies one running slot.)

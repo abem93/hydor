@@ -1812,6 +1812,9 @@ flowchart TD
 
 ### Subagents, tiers and teams of agents
 
+Launching children count once until their first send finishes. Plan model IDs and labels stay on the parent’s own program; switching to another program or Custom still needs the person’s request. The fork retains explicit task/internal sidebar roles and parent links.
+
+
 How an agent hands parts of a job to others, which model each one thinks with, and the modes that send many agents at one question.
 
 ![Three Hydor subagents: one working, one waiting on a dependency and one finished](guide/images/sessions-subagents.webp)
@@ -1831,7 +1834,7 @@ flowchart TD
   - A Hydor subagent is a session of its own that Hydor starts, on the program of the session that started it:
     - Another, such as Codex in a Claude Code session or one of Custom's models, only when the person names it in that conversation: what they typed (a message, the start page, a goal they set, a chat app or voice), never the app's notes or an agent's words. "Codex subagents", "Custom subagents" and plurals count; the lead then sets that program on each subagent the person meant, a swarm's or campaign's members included.
     - It is never another program because a usage limit stopped the session's own program, whose subagents wait for the limit to lift.
-  - It shows under its parent in the sidebar and in the work tray above the prompt bar, with an explicit state and linked waiting reasons. Open it to see its reply or talk to it.
+  - Explicit user-tracked tasks show under their parent in the sidebar; internal helpers stay in the conversation and work tray above the prompt bar. The tray keeps an explicit state and linked waiting reasons. Open a child to see its reply or talk to it.
   - Use `session_dependencies` to read the Hydor team's state. An agent can declare that it is waiting for a Hydor family session, its own job or a reply to a peer message it sent. A new turn clears that turn's declaration.
   - It goes with its lead when you archive, unarchive, delete or move the lead to another project.
   - Its reply wakes its parent, or goes into the parent's running turn between two steps (Claude Code, Codex, Custom, Antigravity CLI, Grok Build and Hermes; until the parent has it, it waits above the prompt bar with “goes in at the next step”, and Stop loses none).

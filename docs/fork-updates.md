@@ -65,3 +65,7 @@ Retain the independently reproduced early-stop correction in the shared experime
 The inspected immutable 0.159.0 comparison still unconditionally invokes setsid for plain SSH hosts without tmux. Keep the independently verified optional-setsid fallback; retain the original setsid path on Linux hosts that provide it. Both generated SSH lifecycle fixtures pass on macOS after the correction (/tmp/hydor-node22-igbao2aw/run.log). No actual SSH account or service was contacted.
 
 Retain the specific startup-identity timeout rollback alongside the stop wait: an error asking for a retry must clear its matching pending stop state so the existing UI can offer Stop again. Its regression uses only a generated no-PID record and no process launch. Other errors must not be treated as this pre-signal timeout.
+
+## Reviewed shared child-session update
+
+The child-session slice from immutable upstream commit `8ca9b501779d9474fda3a4531def1b3e42be6faf` reproduces in this Tauri fork: a registered child can be double-counted while create is sending, and a Codex plan ID can be misrouted to Custom and rejected. The adapted fix retains the fork’s task/internal sidebar roles, parent links and existing program-permission tests. The ledger records before/after proof; packaging and native acceptance must follow. This does not advance the pinned baseline or adopt the entire upstream release.

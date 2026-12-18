@@ -21,6 +21,9 @@ Vous pouvez aussi faire vérifier le travail d’un tour par le modèle d’une 
 
 ![La recherche approfondie sur la page de démarrage : chercheurs à la fois, tours, total des recherches et rapport](images/research.webp)
 
+
+Un sous-agent en cours de démarrage ne compte qu’une fois dans la limite de sa session parente, même pendant l’envoi de son premier message. Un modèle du forfait du programme parent reste sur ce programme lorsqu’il est nommé par son identifiant de forfait ou son libellé ; le programme reçoit son nom de modèle natif. Choisir un autre programme ou Custom nécessite toujours votre demande dans la conversation. Les tâches explicites de la barre latérale restent sous leur parent ; les assistants internes restent dans la conversation et le volet de travail.
+
 ## Lancer une recherche approfondie
 
 Une recherche approfondie sert aux questions qui demandent de nombreuses sources : comparer des options, vérifier une affirmation, faire le tour d’un sujet, trouver ce que l’on sait de quelque chose. L’agent que vous démarrez la dirige. Il planifie les recherches, envoie des chercheurs sur chaque partie de la question, creuse ce qu’ils laissent en suspens, fait confirmer les affirmations clés par deux sources, et livre un rapport où chaque source est citée.
@@ -565,3 +568,5 @@ Chaque nouveau sous-agent Hydor reçoit son propre plafond : une part égale de 
 - « Demande un deuxième avis sur le dernier tour de ma session « Billing refactor » et dis-moi ce qu’il a trouvé. »
 - « Quels modèles gagnent dans mon arène ? Dans le dernier match, garde la réponse de Claude Code. »
 - « Fais débattre les réponses de mon dernier match d’arène pendant deux tours, puis fusionne-les avec le modèle le mieux noté. »
+
+- « Un sous-agent compte-t-il deux fois pendant l’envoi de son premier message ? » (Non : il occupe une seule place.)

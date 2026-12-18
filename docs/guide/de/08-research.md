@@ -21,6 +21,9 @@ Du kannst außerdem das Modell eines anderen Unternehmens die Arbeit eines Durch
 
 ![Tiefgehende Recherche auf der Startseite: gleichzeitig aktive Forscher, Runden, Suchanfragen insgesamt und der Bericht](images/research.webp)
 
+
+Ein startender Subagent zählt einmal zum Limit des Eltern-Tabs, auch während seine erste Nachricht noch gesendet wird. Ein Planmodell des Programms des Eltern-Tabs bleibt bei diesem Programm, auch wenn es über seine Plan-ID oder Bezeichnung gewählt wird; das Programm erhält seinen nativen Modellnamen. Für ein anderes Programm oder Custom musst du weiterhin in der Unterhaltung darum bitten. Ausdrückliche Aufgaben in der Seitenleiste bleiben unter ihrem Eltern-Tab; interne Helfer bleiben in Unterhaltung und Arbeitsleiste.
+
 ## Eine tiefgehende Recherche durchführen
 
 Eine tiefgehende Recherche ist für Fragen gedacht, die viele Quellen brauchen: Optionen vergleichen, eine Behauptung prüfen, ein Thema überblicken, herausfinden, was über etwas bekannt ist. Der Agent, den du startest, leitet sie. Er plant die Suchanfragen, schickt Forscher zu jedem Teil der Frage, geht dem nach, was sie offenlassen, lässt die wichtigsten Aussagen anhand von zwei Quellen prüfen und liefert einen Bericht, in dem jede Quelle angegeben ist.
@@ -565,3 +568,5 @@ Jeder neue Hydor-Subagent bekommt ein eigenes Limit: einen gleichen Anteil von d
 - „Hol eine zweite Meinung zum letzten Zug meiner Sitzung ‚Billing-Refactoring‘ ein und sag mir, was dabei herauskam.“
 - „Welche Modelle gewinnen in meiner Arena? Behalte im letzten Vergleich die Antwort von Claude Code.“
 - „Lass die Antworten meines letzten Arena-Vergleichs zwei Runden lang debattieren und führe sie dann mit dem am höchsten bewerteten Modell zusammen.“
+
+- „Zählt ein Subagent doppelt, während seine erste Nachricht gesendet wird?“ (Nein: Er belegt einen Platz.)

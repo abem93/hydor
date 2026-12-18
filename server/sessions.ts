@@ -286,6 +286,8 @@ export interface CreateOpts {
   person?: boolean;
   /** A Hydor subagent: another session's agent started it for part of its work (server/children). */
   subagent?: boolean;
+  /** The new session is now listed under its parent, even if sending its first message is still pending. */
+  onRegistered?: (key: string) => void;
   /** A non-admin account's session (server/users/agent-isolation.ts): Custom only, strict sandbox, none of the owner's context. */
   isolatedUser?: IsolatedSessionPolicy;
 }
@@ -2454,6 +2456,7 @@ export class SessionManager extends EventEmitter {
     if (account) this.db.prepare('update app_sessions set account = ? where key = ?').run(account, l.key);
     if (o.acpAgent) this.db.prepare('update app_sessions set acp_agent = ? where key = ?').run(o.acpAgent, l.key);
     if (o.extra && Object.keys(o.extra).length) setSessionExtra(this.db, l.key, o.extra);
+    o.onRegistered?.(l.key);
     // If the parent switched permissions while this subagent was starting, apply the new mode before its first turn.
     if (parentKey) {
       const latest = this.subagentModeFor(parentKey, o.agent, o.acpAgent, o.extra?.assistant);
