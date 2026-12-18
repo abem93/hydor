@@ -10,6 +10,8 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import {authenticateCrx} from './crx-auth.ts';
+import {OwnedExtensionReviews} from './owned-extension-reviews.ts';
+import {OwnedExtensionSnapshots} from './owned-extension-snapshots.ts';
 export {readCrx,type CrxInfo} from './crx-auth.ts';
 import type { BrowserExtension, ExtensionSource, ExtensionsState } from '../../shared/browser.ts';
 import { HttpError } from '../auth.ts';
@@ -40,6 +42,16 @@ function readAll(db: DB): Stored[] {
   }
 }
 const writeAll = (db: DB, list: Stored[]) => kvSet(db, KEY, JSON.stringify(list));
+interface OwnedExtensionHost {sync:()=>Promise<boolean>;runtimeId:(id:string)=>string|undefined;action:(id:string)=>Promise<void>;revoke:(id:string)=>Promise<void>;}
+let ownedHost:OwnedExtensionHost|undefined;
+export function setOwnedExtensionHost(host:OwnedExtensionHost){ownedHost=host;}
+const ownedReviews=new WeakMap<DB,OwnedExtensionReviews>();
+export function ownedExtensionReviews(db:DB):OwnedExtensionReviews{
+  let reviews=ownedReviews.get(db);
+  if(!reviews){reviews=new OwnedExtensionReviews(db,new OwnedExtensionSnapshots(path.join(BROWSER_DIR,'extension-snapshots')),()=>readAll(db));ownedReviews.set(db,reviews);}
+  return reviews;
+}
+
 
 const listeners = new Set<() => void>();
 /** Calls `fn` after any install, removal or change. Returns what stops it. */
@@ -595,7 +607,8 @@ export function extensionState(db: DB): ExtensionsState {
     } catch {}
   }
   if (dirty) writeAll(db, list);
-  return { extensions: list.map(strip), sources: sourcesOf(db), runs: desktop !== null };
+  const managed=process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&process.connected===true;
+  return { extensions: list.map(e=>({...strip(e),...(managed?{runtimeId:ownedHost?.runtimeId(e.id)}:{})})), sources: sourcesOf(db), runs: desktop !== null||managed&&!!list.some(e=>ownedHost?.runtimeId(e.id)),...(managed?{reviewRequired:true}:{}) };
 }
 
 export function extensionRoutes(d: Deps) {
@@ -608,6 +621,28 @@ export function extensionRoutes(d: Deps) {
   };
 
   app.get('/api/browser/extensions', async () => extensionState(db));
+  const managedReview=()=>{
+    if(process.env.HYDOR_DESKTOP_FLAVOR!=='tauri'||process.connected!==true)throw new HttpError(409,'Extension review requires the app-owned Tauri backend');
+    return ownedExtensionReviews(db);
+  };
+  app.post('/api/browser/extensions/reviews/prepare',async req=>{
+    const reviews=managedReview(),b=body(req);if(typeof b.id!=='string'||!ID_RE.test(b.id))throw new HttpError(400,'Choose an installed extension to review');
+    return reviews.prepare(b.id);
+  });
+  app.post('/api/browser/extensions/reviews/approve',async req=>{
+    const reviews=managedReview(),b=body(req);if(typeof b.token!=='string'||typeof b.agents!=='boolean')throw new HttpError(400,'Choose an extension review and its agent access');
+    const id=await reviews.approve(b.token,b.agents),synced=await ownedHost?.sync();return {approved:true,activation:synced&&ownedHost?.runtimeId(id)?'active':'pending'};
+  });
+  app.post('/api/browser/extensions/:id/action',async req=>{
+    managedReview();const id=(req.params as {id:string}).id;find(id);
+    if(!ownedHost)throw new HttpError(409,'Open your Browser before using an extension');
+    await ownedHost.action(id);return {done:true};
+  });
+  app.post('/api/browser/extensions/reviews/cancel',async req=>{
+    const reviews=managedReview(),b=body(req);if(typeof b.token!=='string')throw new HttpError(400,'Choose an extension review to cancel');
+    await reviews.cancel(b.token);return {cancelled:true};
+  });
+
 
   app.post('/api/browser/extensions/store', async (req) => {
     const b = body(req);
@@ -639,7 +674,7 @@ export function extensionRoutes(d: Deps) {
     if (b.pinned !== undefined) e.pinned = !!b.pinned;
     writeAll(db, list);
     // Pinning only decides which buttons the toolbar shows: the browser has no need to load its extensions again.
-    if (b.enabled !== undefined || b.agents !== undefined) changed();
+    if (b.enabled !== undefined || b.agents !== undefined) {changed();if(process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&process.connected===true){if(b.enabled===false){await ownedExtensionReviews(db).revoke(id);await ownedHost?.revoke(id);}else await ownedHost?.sync();}}
     return { extension: strip(e), ...extensionState(db) };
   });
 
@@ -651,6 +686,7 @@ export function extensionRoutes(d: Deps) {
       fs.rmdirSync(path.join(EXTENSIONS_DIR, e.id));
     } catch {}
     changed();
+    if(process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&process.connected===true){await ownedExtensionReviews(db).revoke(e.id);await ownedHost?.revoke(e.id);}
     return extensionState(db);
   });
 

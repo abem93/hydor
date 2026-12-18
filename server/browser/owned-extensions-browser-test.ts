@@ -4,7 +4,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {once} from 'node:events';
 import http from 'node:http';
+import {watchDocumentTitle} from './title-watch.ts';
+import {CdpSession} from './cdp.ts';
 import {config} from '../config.ts';
+import {openDb} from '../db.ts';
+import {OwnedExtensionReviews,type ReviewSource} from './owned-extension-reviews.ts';
+import {OwnedExtensionRuntime} from './owned-extension-runtime.ts';
 import {pickRunnableChrome} from './chrome.ts';
 import {launchOwnedBrowser} from './owned-engine.ts';
 import {OwnedExtensionActions,type ExtensionActionTab} from './owned-extension-actions.ts';
@@ -19,6 +24,7 @@ const wrapper=path.join(work,'chrome.sh');fs.writeFileSync(wrapper,`#!/bin/sh\ne
 const site=http.createServer((_req,res)=>{res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>Generated extension boundary</title><p>Generated page</p>');});
 await new Promise<void>(resolve=>site.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+(site.address() as {port:number}).port;
+const reviewDb=openDb(path.join(work,'review.db'));
 let privateContext:string|undefined;
 let launched:Awaited<ReturnType<typeof launchOwnedBrowser>>|undefined;
 try{
@@ -32,9 +38,15 @@ try{
  fs.writeFileSync(path.join(extension,'content.js'),"document.documentElement.dataset.hydorGeneratedExtension='normal-only';chrome.runtime.onMessage.addListener((message,_sender,reply)=>{if(message.qa==='owner')reply(document.documentElement.dataset.qaOwner);});");
  fs.writeFileSync(path.join(extension,'worker.js'),"chrome.action.onClicked.addListener(async(tab)=>{const owner=await chrome.tabs.sendMessage(tab.id,{qa:'owner'});await chrome.storage.local.set({clicked:'generated',clickedOwner:owner,clickedTab:tab.id});});chrome.storage.local.set({ready:'generated'});");
  const snapshots=new OwnedExtensionSnapshots(path.join(work,'snapshots'));
- const reviewed=await snapshots.prepare({id:'a'.repeat(32),dir:extension,source:'folder'});await snapshots.verify(reviewed);
- fs.writeFileSync(path.join(extension,'content.js'),'/* Generated working edit awaiting review */');await snapshots.verify(reviewed);
- const loaded=await call('Extensions.loadUnpacked',{path:reviewed.dir,enableInIncognito:false});assert.equal(loaded.id,reviewed.runtimeId);assert.match(loaded.id,/^[a-p]{32}$/);
+ let source:ReviewSource={id:'a'.repeat(32),dir:extension,source:'folder',name:'Generated Tauri extension',version:'1.0',enabled:true,agents:true};
+ const reviews=new OwnedExtensionReviews(reviewDb,snapshots,()=>[source]);
+ const runtime=new OwnedExtensionRuntime(cdp,reviews,async()=>{await cdp.send('Browser.close').catch(()=>{});});
+ await runtime.sync();assert.equal((await call('Extensions.getExtensions')).extensions.length,0,'Legacy flags alone never load an extension');
+ const proposal=await reviews.prepare(source.id);await runtime.sync();assert.equal((await call('Extensions.getExtensions')).extensions.length,0,'A prepared review alone never loads code');
+ fs.writeFileSync(path.join(extension,'content.js'),'/* Generated working edit awaiting review */');
+ await reviews.approve(proposal.token,false);assert.equal((await reviews.eligible('agents')).length,0);
+ await runtime.sync();const reviewed=(await reviews.eligible('browsing'))[0];
+ const loaded={id:runtime.runtimeId(source.id)!};assert.equal(loaded.id,proposal.runtimeId);assert.match(loaded.id,/^[a-p]{32}$/);
  const all=await call('Extensions.getExtensions');assert(all.extensions.some((e:any)=>e.id===loaded.id&&e.enabled&&e.path===fs.realpathSync(reviewed.dir)),JSON.stringify(all));
  const target=await call('Target.createTarget',{url:'about:blank',forTab:true});
  // Discover the page through its actual tab session, never by matching its URL to another tab.
@@ -49,7 +61,7 @@ try{
  };
  const normal=await pageOf(target.targetId);
  const actionTab:ExtensionActionTab={targetId:normal.id,closed:false,incognito:false,asleep:false};
- const actions=new OwnedExtensionActions(cdp,tab=>tab===actionTab,id=>id===loaded.id);
+ const actions=new OwnedExtensionActions(cdp,tab=>tab===actionTab,id=>runtime.approved(id));
  await cdp.send('Page.navigate',{url:origin+'/normal'},normal.session);
  const marker=async(session:string)=>{
   try{
@@ -90,15 +102,46 @@ try{
  const end=Date.now()+5000;let clicked=false;
  while(Date.now()<end){const stored=await cdp.send('Extensions.getStorageItems',{id:loaded.id,storageArea:'local',keys:['clicked','clickedOwner','clickedTab']},attached.sessionId);if(stored.data.clicked==='generated'){assert.equal(stored.data.clickedOwner,'selected','An identical-URL peer must not receive the selected tab action');assert(Number.isInteger(stored.data.clickedTab));clicked=true;break;}await new Promise(r=>setTimeout(r,25));}
  assert(clicked,'Chrome dispatches the real extension action and retains generated storage');
+ const primarySessions=new Map<string,string>(),detachedSessions:string[]=[],observedTitles=new Map<string,string>();
+ cdp.on('Target.targetInfoChanged',params=>observedTitles.set(params.targetInfo.targetId,params.targetInfo.title));
+ cdp.on('Target.attachedToTarget',(params,parent)=>{if(!parent){if(params.targetInfo.type==='page')primarySessions.set(params.targetInfo.targetId,params.sessionId);void cdp.send('Runtime.runIfWaitingForDebugger',{},params.sessionId).catch(()=>{});}});
+ cdp.on('Target.detachedFromTarget',params=>detachedSessions.push(params.sessionId));
+ await call('Target.setDiscoverTargets',{discover:true});await call('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:true,flatten:true});
+ const ordinary=await call('Target.createTarget',{url:origin+'/normal'});const primaryDeadline=Date.now()+5000;
+ while(!primarySessions.has(ordinary.targetId)&&Date.now()<primaryDeadline)await new Promise(r=>setTimeout(r,20));
+ const ordinarySession={sessionId:primarySessions.get(ordinary.targetId)!};assert(ordinarySession.sessionId,'An application-style primary page session is attached');
+ const ordinaryDeadline=Date.now()+5000;let ordinaryValue:any;
+ while(Date.now()<ordinaryDeadline){ordinaryValue=await marker(ordinarySession.sessionId);if(ordinaryValue?.marker==='normal-only')break;await new Promise(r=>setTimeout(r,25));}
+ assert.equal(ordinaryValue?.marker,'normal-only');await cdp.send('Runtime.evaluate',{expression:'document.documentElement.dataset.qaOwner="ordinary"'},ordinarySession.sessionId);
+ const targetInformation=await call('Target.getTargetInfo',{targetId:ordinary.targetId});fs.writeFileSync('/tmp/hydor-generated-target-parent-'+process.pid+'.json',JSON.stringify(targetInformation),{mode:0o600});
+ const ordinaryTab:ExtensionActionTab={targetId:ordinary.targetId,closed:false,incognito:false,asleep:false};
+ let liveTitle='';const stopTitle=await watchDocumentTitle(new CdpSession(cdp,ordinarySession.sessionId),async()=>{const value=await cdp.send('Runtime.evaluate',{expression:'document.title',returnByValue:true},ordinarySession.sessionId);liveTitle=value.result.value;});
+ let primaryFrames=0;const offFrames=cdp.on('Page.screencastFrame',(params,session)=>{if(session===ordinarySession.sessionId){primaryFrames++;void cdp.send('Page.screencastFrameAck',{sessionId:params.sessionId},session).catch(()=>{});}});
+ await cdp.send('Page.enable',{},ordinarySession.sessionId);await cdp.send('Page.startScreencast',{format:'jpeg',maxWidth:400,maxHeight:300,everyNthFrame:1},ordinarySession.sessionId);
+ const frameDeadline=Date.now()+5000;while(!primaryFrames&&Date.now()<frameDeadline)await new Promise(r=>setTimeout(r,20));assert(primaryFrames,'The primary page produces frames before the action');
+ await new OwnedExtensionActions(cdp,tab=>tab===ordinaryTab,id=>runtime.approved(id)).trigger(loaded.id,ordinaryTab);
+ assert(!detachedSessions.includes(ordinarySession.sessionId),'Action discovery must preserve the primary page attachment');
+ assert((await marker(ordinarySession.sessionId))?.url===origin+'/normal','The primary page remains usable after the action');
+ const ordinaryActionDeadline=Date.now()+5000;let ordinaryClicked=false;
+ while(Date.now()<ordinaryActionDeadline){const stored=await cdp.send('Extensions.getStorageItems',{id:loaded.id,storageArea:'local',keys:['clickedOwner']},attached.sessionId);if(stored.data.clickedOwner==='ordinary'){ordinaryClicked=true;break;}await new Promise(r=>setTimeout(r,25));}
+ const beforePaint=primaryFrames;await cdp.send('Runtime.evaluate',{expression:"document.body.style.background='red';document.title='Generated primary survives'"},ordinarySession.sessionId);
+ const paintDeadline=Date.now()+5000;while(primaryFrames<=beforePaint&&Date.now()<paintDeadline)await new Promise(r=>setTimeout(r,20));assert(primaryFrames>beforePaint,'The original page stream continues after target discovery and action');
+ const titleDeadline=Date.now()+5000;while(liveTitle!=='Generated primary survives'&&Date.now()<titleDeadline)await new Promise(r=>setTimeout(r,20));assert.equal(liveTitle,'Generated primary survives','The host observes the actual title even when browser metadata lags');stopTitle();
+ await cdp.send('Page.stopScreencast',{},ordinarySession.sessionId);offFrames();
+ assert(ordinaryClicked,'The same guard resolves an ordinary app-created page to its real outer tab');await call('Target.closeTarget',{targetId:ordinary.targetId});
  await call('Target.detachFromTarget',{sessionId:attached.sessionId});
  await call('Target.closeTarget',{targetId:peerTab.targetId});
  await call('Target.closeTarget',{targetId:target.targetId});
- await call('Extensions.uninstall',{id:loaded.id});assert(!(await call('Extensions.getExtensions')).extensions.some((e:any)=>e.id===loaded.id));
+ source={...source,version:'2.0'};const updatedManifest=JSON.parse(fs.readFileSync(path.join(extension,'manifest.json'),'utf8'));updatedManifest.version='2.0';fs.writeFileSync(path.join(extension,'manifest.json'),JSON.stringify(updatedManifest));
+ const update=await reviews.prepare(source.id);assert.equal(update.runtimeId,loaded.id,'An approved update keeps the generated local identity');await reviews.approve(update.token,false);await runtime.sync();
+ const updated=await call('Extensions.getExtensions');assert(updated.extensions.some((entry:any)=>entry.id===loaded.id&&entry.version==='2.0'));assert(runtime.approved(loaded.id));
+ source={...source,enabled:false};assert(!runtime.approved(loaded.id),'Disabling revokes actions immediately');await runtime.sync();assert(!(await call('Extensions.getExtensions')).extensions.some((e:any)=>e.id===loaded.id));
+ await reviews.revoke(source.id);assert.equal((await reviews.eligible('browsing')).length,0);
  console.log('PASS real owned Chromium private pipe, extension load/list/action/storage/uninstall, verified snapshot identity/source-edit isolation, host-side private-action refusal, authoritative tab/page association and normal/private content-script separation; generated localhost/profile only.');
 
 }finally{
  if(privateContext&&launched?.cdp)await launched.cdp.send('Target.disposeBrowserContext',{browserContextId:privateContext}).catch(()=>{});
  if(launched?.proc.exitCode===null&&launched.proc.signalCode===null){const stopped=once(launched.proc,'exit');launched.proc.kill('SIGKILL');await stopped;}
  site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));
- fs.rmSync(work,{recursive:true,force:true});
+ reviewDb.close();fs.rmSync(work,{recursive:true,force:true});
 }

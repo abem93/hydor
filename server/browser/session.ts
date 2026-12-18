@@ -19,7 +19,9 @@ import { BROWSER_DIR, launchChrome, pickChrome, plainUserAgent } from './chrome.
 import { launchOwnedBrowser, ownedBrowserProfile } from './owned-engine.ts';
 import { launchDesktop, onDesktopFront, onDesktopInput, sendExtensions } from './desktopEngine.ts';
 import { addDownload } from './downloads.ts';
-import { extensionsFor, onExtensionsChange } from './extensions.ts';
+import { extensionsFor, onExtensionsChange,ownedExtensionReviews,setOwnedExtensionHost } from './extensions.ts';
+import {OwnedExtensionRuntime} from './owned-extension-runtime.ts';
+import {OwnedExtensionActions} from './owned-extension-actions.ts';
 import { hostPort, isPrivate, refusal, type Policy } from './guard.ts';
 import { BrowserProxy, contextProxy } from './proxy.ts';
 import { allow, hostOf } from './confirm.ts';
@@ -84,6 +86,20 @@ function extensionsOf(profile: string): { id: string; path: string }[] {
 }
 
 export class Chromium {
+  private extensionRuntime?:OwnedExtensionRuntime;
+  private extensionActions?:OwnedExtensionActions;
+  async ownedExtensionAction(id:string):Promise<void>{
+    const b=browserOf(BROWSING_KEY),tab=b?.active,runtimeId=this.extensionRuntime?.runtimeId(id);
+    if(!this.extensionActions||!tab||!runtimeId)throw new HttpError(409,'Review this extension before using it');
+    await this.extensionActions.trigger(runtimeId,tab);
+  }
+  async syncOwnedExtensions():Promise<boolean>{
+    if(!this.extensionRuntime||this.closed)return false;
+    if([...browsers.values()].some(b=>b.chromium===this&&!b.closed&&(b.key!==BROWSING_KEY||b.driver!=='user')&&b.tabs.length))return false;
+    await this.extensionRuntime.sync();return true;
+  }
+  async revokeOwnedExtension(id:string){await this.extensionRuntime?.revoke(id);}
+  ownedExtensionId(id:string){return this.extensionRuntime?.runtimeId(id);}
   readonly pageZoom=new OwnedPageZoom();
   get ownedZoom() {return !this.native&&this.profile===BROWSING_PROFILE&&process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&process.env.HYDOR_OWNED_BROWSER==='streamed'&&process.connected===true;}
   readonly cdp: Cdp;
@@ -160,7 +176,7 @@ export class Chromium {
     try {
       const extensions = extensionsOf(profile).map((x) => x.path);
       launched = personal
-        ? await launchOwnedBrowser(chrome, { profile: 'personal', headless, proxy: proxy.port, extensions })
+        ? await launchOwnedBrowser(chrome, { profile: 'personal', headless, proxy: proxy.port, extensions,extensionDebugging:!!deps&&process.connected===true })
         : await launchChrome(chrome, { userDataDir: dir, headless, proxy: proxy.port, extensions });
     } catch (e) {
       proxy.close();
@@ -182,8 +198,17 @@ export class Chromium {
     const c = (self = new Chromium(profile, chrome, dir, proc, cdp, proxy, null, stopped));
     try {
       await c.init();
+      if(personal&&deps&&process.connected===true){
+        c.extensionRuntime=new OwnedExtensionRuntime(c.cdp,ownedExtensionReviews(deps.db),()=>c.close());
+        c.extensionActions=new OwnedExtensionActions(c.cdp,tab=>{
+          const actual=c.tabs.get(tab.targetId);if(actual!==tab)return false;
+          const owner=ownerOf(actual);return c.ownedZoom&&!c.closed&&!owner.closed&&owner.key===BROWSING_KEY&&owner.driver==='user'&&owner.active===actual&&owner.chromium===c;
+        },id=>c.extensionRuntime?.approved(id)===true);
+        await c.syncOwnedExtensions();
+      }
     } catch (e) {
       c.gone();
+      proc.kill('SIGKILL');
       await stopped;
       throw e;
     }
@@ -1498,4 +1523,11 @@ function siteOf(url: string | undefined): string {
 /** Extensions added, removed, turned on or off: the app's browsers that load them load the new set at once. */
 onExtensionsChange(() => {
   for (const c of processes.values()) if (c.native && c.profile && !c.closed) sendExtensions(c.profile, extensionsOf(c.profile));
+});
+
+setOwnedExtensionHost({
+  sync:async()=>{const b=browserOf(BROWSING_KEY);return b?b.chromium.syncOwnedExtensions():false;},
+  runtimeId:id=>browserOf(BROWSING_KEY)?.chromium.ownedExtensionId(id),
+  revoke:async id=>{await browserOf(BROWSING_KEY)?.chromium.revokeOwnedExtension(id);},
+  action:async id=>{const b=browserOf(BROWSING_KEY);if(!b)throw new HttpError(409,'Open your Browser before using an extension');await b.chromium.ownedExtensionAction(id);},
 });

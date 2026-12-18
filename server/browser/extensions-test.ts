@@ -506,6 +506,32 @@ test('Tauri does not automatically load legacy extension flags or rewrite them',
   }finally{if(flavor===undefined)delete process.env.HYDOR_DESKTOP_FLAVOR;else process.env.HYDOR_DESKTOP_FLAVOR=flavor;kvSet(db,'browser.extensions',previous);}
 });
 
+test('review routes refuse ordinary headless and Electron backends before preparing files',async()=>{
+ const flavor=process.env.HYDOR_DESKTOP_FLAVOR;
+ try{delete process.env.HYDOR_DESKTOP_FLAVOR;for(const action of ['prepare','approve','cancel'])assert.equal((await call('POST','/api/browser/extensions/reviews/'+action,{})).status,409);process.env.HYDOR_DESKTOP_FLAVOR='electron';assert.equal((await call('POST','/api/browser/extensions/reviews/prepare',{id:eOn})).status,409);}
+ finally{if(flavor===undefined)delete process.env.HYDOR_DESKTOP_FLAVOR;else process.env.HYDOR_DESKTOP_FLAVOR=flavor;}
+});
+
+test('managed review routes bind one-use consent to the installed fixed copy without activating it',async()=>{
+ const flavor=process.env.HYDOR_DESKTOP_FLAVOR,connected=Object.getOwnPropertyDescriptor(process,'connected');
+ const dir=path.join(tmp,'generated-reviewed-route');write(path.join(dir,'manifest.json'),manifest({name:'Generated route review',manifest_version:3}));
+ let id:string|undefined;
+ try{
+  process.env.HYDOR_DESKTOP_FLAVOR='tauri';Object.defineProperty(process,'connected',{configurable:true,value:true});
+  const installed=await call('POST','/api/browser/extensions/folder',{path:dir});assert.equal(installed.status,200);id=installed.json.extension.id;
+  const prepared=await call('POST','/api/browser/extensions/reviews/prepare',{id});assert.equal(prepared.status,200);assert.equal(prepared.json.id,id);assert.equal(prepared.json.dir,undefined);assert.equal(prepared.json.key,undefined);
+  assert.equal((await call('POST','/api/browser/extensions/reviews/approve',{token:prepared.json.token,agents:'false'})).status,400);
+  const approved=await call('POST','/api/browser/extensions/reviews/approve',{token:prepared.json.token,agents:false});assert.equal(approved.status,200);assert.equal(approved.json.activation,'pending');assert.equal((await call('POST','/api/browser/extensions/reviews/approve',{token:prepared.json.token,agents:false})).status,409);
+  assert.equal((await call('POST','/api/browser/extensions/'+id+'/action',{targetId:'foreign-generated-target',method:'Generated.forbidden'})).status,409,'A saved approval without an active owned browser cannot trigger a supplied target or method');
+  assert.equal((await ex.ownedExtensionReviews(db).eligible('browsing')).length,1);assert.equal((await ex.ownedExtensionReviews(db).eligible('agents')).length,0);assert.deepEqual(ex.extensionsFor(db,'browsing'),[],'Saving consent does not enable legacy loading');
+  const cancelled=await call('POST','/api/browser/extensions/reviews/prepare',{id});await call('POST','/api/browser/extensions/reviews/cancel',{token:cancelled.json.token});assert.equal((await call('POST','/api/browser/extensions/reviews/approve',{token:cancelled.json.token,agents:false})).status,409);
+ }finally{
+  if(id){await ex.ownedExtensionReviews(db).revoke(id);await call('DELETE','/api/browser/extensions/'+id);}
+  if(connected)Object.defineProperty(process,'connected',connected);else delete (process as any).connected;
+  if(flavor===undefined)delete process.env.HYDOR_DESKTOP_FLAVOR;else process.env.HYDOR_DESKTOP_FLAVOR=flavor;
+ }
+});
+
 test('the icon: the file with its content type; none for an extension without one', async () => {
   const r = await call('GET', `/api/browser/extensions/${eOn}/icon`);
   assert.equal(r.status, 404, 'its manifest names no icon');

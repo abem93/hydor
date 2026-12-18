@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import {OwnedExtensionSnapshots} from './owned-extension-snapshots.ts';
+import {OwnedExtensionSnapshots,snapshotRecord} from './owned-extension-snapshots.ts';
 const data=process.env.DATA_DIR;assert(data&&data.startsWith('/tmp/'),'Use generated private data only');
 fs.mkdirSync(data,{recursive:true});
 const work=fs.mkdtempSync(path.join(data,'extension-snapshots-')),source=path.join(work,'source'),root=path.join(work,'snapshots');fs.mkdirSync(source,{mode:0o700});fs.mkdirSync(path.join(source,'code'));
@@ -11,6 +11,8 @@ const manifest=path.join(source,'manifest.json'),script=path.join(source,'code/w
 const entry={id:'a'.repeat(32),dir:source,source:'folder' as const},store=new OwnedExtensionSnapshots(root);
 try{
  const original=fs.readFileSync(manifest),snapshot=await store.prepare(entry);assert.equal(snapshot.identityChanged,true);assert.match(snapshot.runtimeId,/^[a-p]{32}$/);assert.match(snapshot.hash,/^[a-f0-9]{64}$/);assert.equal(snapshot.files,2);
+ const saved=JSON.parse(JSON.stringify(snapshotRecord(snapshot)));assert.equal(saved.manifest,undefined,'Receipts do not duplicate a potentially large manifest');
+ const recovered=await new OwnedExtensionSnapshots(root).recover(saved);assert.deepEqual(recovered.manifest,snapshot.manifest);assert.equal(recovered.hash,snapshot.hash);await assert.rejects(store.recover({...saved,identityChanged:false}),/review it again/);
  assert(fs.readFileSync(manifest).equals(original),'Review never injects an identity into the original folder');assert.notEqual(snapshot.dir,source);assert.equal(fs.statSync(snapshot.dir).mode&0o777,0o700);assert.equal(fs.statSync(path.join(snapshot.dir,'code/worker.js')).mode&0o777,0o600);await store.verify(snapshot);
  for(const changed of [{...snapshot,runtimeId:'b'.repeat(32)},{...snapshot,key:'changed'},{...snapshot,manifest:{...snapshot.manifest,permissions:['tabs']}},{...snapshot,bytes:snapshot.bytes+1},{...snapshot,files:snapshot.files+1}])await assert.rejects(store.verify(changed),/review it again/);
  fs.writeFileSync(script,'/* Generated changed working file */');fs.writeFileSync(manifest,JSON.stringify({...base,permissions:['storage','tabs']}));await store.verify(snapshot);assert.equal(fs.readFileSync(path.join(snapshot.dir,'code/worker.js'),'utf8'),'/* Generated inert original */');assert.deepEqual(snapshot.manifest.permissions,['storage']);

@@ -10,6 +10,8 @@ export interface ExtensionSnapshot {
   id:string;runtimeId:string;dir:string;hash:string;key:string;identityChanged:boolean;
   manifest:Record<string,any>;bytes:number;files:number;
 }
+export type ExtensionSnapshotRecord=Omit<ExtensionSnapshot,'manifest'>;
+export function snapshotRecord({manifest:_manifest,...record}:ExtensionSnapshot):ExtensionSnapshotRecord{return record;}
 interface Source {id:string;dir:string;source:'store'|'folder'|'import';}
 const idFor=(key:Buffer)=>[...crypto.createHash('sha256').update(key).digest().subarray(0,16)].flatMap(byte=>[byte>>4,byte&15]).map(n=>String.fromCharCode(97+n)).join('');
 const failed=()=>new HttpError(400,'The extension files changed or cannot be safely copied');
@@ -90,16 +92,21 @@ export class OwnedExtensionSnapshots {
     }catch(error){if(dir)await fsp.rm(dir,{recursive:true,force:true});throw error;}
     finally{this.active--;}
   }
-  async verify(snapshot:ExtensionSnapshot):Promise<void>{
-    await this.ready();const dir=this.directory(snapshot.dir);await privateDirectory(dir);
+  async recover(record:ExtensionSnapshotRecord):Promise<ExtensionSnapshot>{
+    await this.ready();const dir=this.directory(record.dir);await privateDirectory(dir);
     const changed=()=>new HttpError(409,'The approved extension changed; review it again');
-    if(!/^[a-f0-9]{64}$/.test(snapshot.hash))throw changed();
-    const tree=await this.tree(dir);if(tree.hash!==snapshot.hash||tree.bytes!==snapshot.bytes||tree.files!==snapshot.files)throw changed();
+    if(!/^[a-f0-9]{64}$/.test(record.hash)||!/^[a-p]{32}$/.test(record.id)||!/^[a-p]{32}$/.test(record.runtimeId))throw changed();
+    const tree=await this.tree(dir);if(tree.hash!==record.hash||tree.bytes!==record.bytes||tree.files!==record.files)throw changed();
     const file=path.join(dir,'manifest.json');if((await fsp.stat(file)).size>1024*1024)throw changed();
     let manifest:any;try{manifest=JSON.parse(await fsp.readFile(file,'utf8'));}catch{throw changed();}
-    if(!manifest||typeof manifest.key!=='string')throw changed();
+    if(!manifest||typeof manifest.key!=='string'||manifest.manifest_version!==3)throw changed();
     const key=await identity(manifest.key);
-    if(key.toString('base64')!==snapshot.key||idFor(key)!==snapshot.runtimeId||JSON.stringify(manifest)!==JSON.stringify(snapshot.manifest))throw changed();
+    if(key.toString('base64')!==record.key||idFor(key)!==record.runtimeId||record.identityChanged!==(record.runtimeId!==record.id))throw changed();
+    return {...record,manifest};
+  }
+  async verify(snapshot:ExtensionSnapshot):Promise<void>{
+    const actual=await this.recover(snapshotRecord(snapshot));
+    if(JSON.stringify(actual.manifest)!==JSON.stringify(snapshot.manifest))throw new HttpError(409,'The approved extension changed; review it again');
   }
   async remove(snapshot:Pick<ExtensionSnapshot,'dir'>):Promise<void>{await this.ready();const dir=this.directory(snapshot.dir);await privateDirectory(dir);await fsp.rm(dir,{recursive:true,force:true});}
 }

@@ -98,7 +98,7 @@ export function ExtensionButtons({ onManage }: { onManage: () => void }) {
     void loadExtensions();
   }, []);
   if (!state?.runs) return null;
-  const on = state.extensions.filter((e) => e.enabled);
+  const on = state.extensions.filter((e) => e.enabled&&(!state.reviewRequired||e.runtimeId));
   if (!on.length) return null;
   const pinned = on.filter((e) => e.action && e.pinned);
   const sorted = [...on].sort((a, b) => a.name.localeCompare(b.name));
@@ -107,12 +107,13 @@ export function ExtensionButtons({ onManage }: { onManage: () => void }) {
   /** What a click on an extension's button does: its popup opens at `at`, in a tab where the app cannot show it. */
   const use = async (e: BrowserExtension, at: DOMRect) => {
     if (!e.action) return;
+    if(state?.reviewRequired&&!e.action.popup){try{await post('/api/browser/extensions/'+enc(e.id)+'/action');}catch(error){toastError(error);}return;}
     const shown = await desktopBrowser()?.popup(e.id, { x: at.left, y: at.top, w: at.width, h: at.height }).catch(() => false);
     if (shown) return;
-    if (e.action.popup) void newTab(extensionPage(e.id, e.action.popup));
+    if (e.action.popup) void newTab(extensionPage(e.runtimeId??e.id, e.action.popup));
     else toastError(new Error(`${e.name} isn’t running in this browser`));
   };
-  const options = (e: BrowserExtension) => void newTab(extensionPage(e.id, e.options!));
+  const options = (e: BrowserExtension) => void newTab(extensionPage(e.runtimeId??e.id, e.options!));
   const remove = async (e: BrowserExtension) => {
     const ok = await ask({ title: `Remove ${e.name}?`, body: 'Its files are deleted from Hydor. A folder you added yourself stays where it is.', confirm: 'Remove', danger: true });
     if (!ok) return;
@@ -335,7 +336,27 @@ export function ExtensionButtons({ onManage }: { onManage: () => void }) {
   );
 }
 
+interface ReviewProposal {token:string;name:string;version:string;identityChanged:boolean;permissions:Record<string,string[]>;}
+function ExtensionReview({e}:{e:BrowserExtension}){
+  const [review,setReview]=useState<ReviewProposal|null>(null),[busy,setBusy]=useState(false);
+  const prepare=async()=>{setBusy(true);try{setReview(await post('/api/browser/extensions/reviews/prepare',{id:e.id}));}catch(error){toastError(error);}finally{setBusy(false);}};
+  const cancel=async()=>{if(!review)return;setBusy(true);try{await post('/api/browser/extensions/reviews/cancel',{token:review.token});setReview(null);}catch(error){toastError(error);}finally{setBusy(false);}};
+  const approve=async()=>{if(!review)return;setBusy(true);try{const result=await post<{activation:string}>('/api/browser/extensions/reviews/approve',{token:review.token,agents:false});setReview(null);await loadExtensions();toast(result.activation==='active'?'Extension activated':'Approved; open your Browser to activate it');}catch(error){toastError(error);}finally{setBusy(false);}};
+  const labels:Record<string,string>={required:'Required permissions',optional:'Optional permissions',hosts:'Site access',optionalHosts:'Optional site access',contentScripts:'Content script sites',externalSites:'Sites that can contact this extension',externalExtensions:'Extensions that can contact this extension'};
+  return <section className="mt-3 rounded-lg border border-line p-3" aria-label="Extension access review">
+    {!review?<Button size="sm" disabled={busy} onClick={()=>void prepare()}>Review access</Button>:<>
+      <div translate="no" className="font-medium break-words">{review.name} · {review.version}</div>
+      <p className="mt-2 text-xs text-fg-2">Review the requested access before running this fixed copy. Later edits to its source folder are not activated automatically.</p>
+      {review.identityChanged&&<p className="mt-2 text-xs text-fg-2">This local copy uses a separate browser extension identity.</p>}
+      <div className="mt-2 max-h-64 overflow-y-auto">{Object.entries(review.permissions).filter(([,values])=>values.length).map(([key,values])=><div key={key} className="mt-2"><div className="text-xs font-medium">{labels[key]||key}</div><ul className="mt-1 list-inside list-disc text-xs text-fg-2">{values.map((value,index)=><li translate="no" className="break-all" key={index}>{value}</li>)}</ul></div>)}</div>
+      <p className="mt-2 text-xs text-fg-3">Private browsing stays disabled. Agent-browser activation is still being completed.</p>
+      <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" disabled={busy} onClick={()=>void approve()}>Approve copy</Button><Button size="sm" variant="ghost" disabled={busy} onClick={()=>void cancel()}>Cancel</Button></div>
+    </>}
+  </section>;
+}
+
 function ExtensionRow({ e, runs }: { e: BrowserExtension; runs: boolean }) {
+  const managed=useExtensions(state=>state.state?.reviewRequired===true);
   const set = (p: { enabled?: boolean; agents?: boolean; pinned?: boolean }) => patchExtension(e.id, p);
   const remove = async () => {
     try {
@@ -368,7 +389,7 @@ function ExtensionRow({ e, runs }: { e: BrowserExtension; runs: boolean }) {
       )}
       {!!e.unsupported?.length && <div className="mt-1.5 text-[12px] leading-snug text-fg-3">Some parts may not work here: {[...new Set(e.unsupported.map(partName))].join(', ')}</div>}
       <label className="mt-2.5 flex items-center gap-2.5 text-[12.5px] text-fg-2">
-        <Switch on={e.agents} onChange={(agents) => void set({ agents })} label="Also in agents’ browsers" className="scale-90" />
+        <Switch disabled={managed} on={managed?false:e.agents} onChange={(agents) => void set({ agents })} label="Also in agents’ browsers" className="scale-90" />
         Also in agents’ browsers
       </label>
       {e.enabled && e.action && (
@@ -377,9 +398,10 @@ function ExtensionRow({ e, runs }: { e: BrowserExtension; runs: boolean }) {
           Pin to toolbar
         </label>
       )}
+      {managed&&<><p className="mt-2 text-xs text-fg-3">Saved agent preferences are retained; agent-browser activation is not available yet.</p><ExtensionReview e={e}/></>}
       <div className="mt-2.5 flex gap-2">
         {e.options && runs && (
-          <Button size="sm" icon={<Settings2 size={14} />} onClick={() => void newTab(extensionPage(e.id, e.options!))}>
+          <Button size="sm" icon={<Settings2 size={14} />} onClick={() => void newTab(extensionPage(e.runtimeId??e.id, e.options!))}>
             Options
           </Button>
         )}
@@ -402,7 +424,7 @@ export function ExtensionsPanel({ onClose }: { onClose: () => void }) {
         </div>
       ) : (
         <>
-          {!state.runs && <Note>Extensions run in the desktop app’s own browser. They are kept here and run there.</Note>}
+          {state.reviewRequired?<Note>Review an extension before activating its fixed copy in your Browser.</Note>:!state.runs&&<Note>Extensions run in the desktop app’s own browser. They are kept here and run there.</Note>}
           {state.extensions.map((e) => (
             <ExtensionRow key={e.id} e={e} runs={state.runs} />
           ))}

@@ -567,3 +567,5 @@ The Tauri preview also reuses the Browser’s Mark up editor on normal owned tab
 Downloaded browser extension packages are authenticated before installation. Invalid signatures and changed archive copies preserve the previous extension. Verification runs in bounded backend workers; locally loaded folders remain source code requiring your trust. See `docs/audits/extension-package-authentication.md` for scope and evidence.
 
 The Tauri preview preserves extension records and choices but does not auto-load their folders from legacy enabled or agent flags. Explicit new-engine review and runtime controls remain a release gate.
+
+The Tauri development candidate supports explicit extension permission review and fixed-copy activation in the owned personal Browser, including pinning, scoped toolbar actions and revocation. Legacy preferences do not grant execution. Agent/private activation, popup compatibility and badges remain unfinished; this is not full Electron parity or an installed release.

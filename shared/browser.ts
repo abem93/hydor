@@ -525,6 +525,8 @@ export interface BrowserExtension {
   /** The chrome.* APIs it asks for that the desktop app's browser does not have: those parts of it may not work. */
   unsupported?: string[];
   installedAt: number;
+  /** Verified loaded copy in the owned Tauri browser. */
+  runtimeId?: string;
 }
 
 /** An extension installed in another browser on this computer, which can be brought in. */
@@ -548,6 +550,7 @@ export interface ExtensionsState {
   sources: ExtensionSource[];
   /** Extensions run only in the desktop app's own browser; false elsewhere (they are kept, and run there). */
   runs: boolean;
+  reviewRequired?: boolean;
 }
 
 // ---- your own browsing: what you set for it, its history and the address bar's suggestions ----------------------
