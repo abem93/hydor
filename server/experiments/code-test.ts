@@ -103,7 +103,10 @@ function repository(files: Record<string, string>) {
 const submitJob = async (command: string, cwd: string, o: Record<string, unknown> = {}) => submit(deps, await cleanJob(db, { command, cwd, gpus: 0, ...o }));
 
 /** What a run printed. */
-const log = (r: RunRecord) => read(runFolder(r.id), 'log.txt');
+const log = (r: RunRecord) => {
+  try { return read(runFolder(r.id), 'log.txt'); }
+  catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return ''; throw error; }
+};
 
 /** Puts a run in line that waits (for a night that never comes) until runNow: the folder can change meanwhile. */
 const queued = (command: string, cwd: string, o: Record<string, unknown> = {}) => submitJob(command, cwd, { ...o, when: 'night' });
@@ -236,7 +239,7 @@ test('bringing back never overwrites: what is there stays, and the run’s versi
       'echo mine > made.txt',
       'echo mine > clash.txt',
       'mkdir -p merged && echo mine > merged/new.txt && echo mine > merged/clash.txt',
-      'sed -i s/committed/rewritten/ table.yaml',
+      'sed s/committed/rewritten/ table.yaml > table.next && mv table.next table.yaml',
       `ln -s ${away} outlink`,
       'rm data && mkdir data && echo mine > data/train.csv',
       'echo mine > later-dir-is-a-link',
@@ -503,7 +506,7 @@ test('binary changes, which the patch leaves out, are kept and put back', async 
   fs.writeFileSync(path.join(p.dir, 'blob.bin'), Buffer.from([0, 9, 9]));
   const done = await runNow(r);
   assert.equal(done.status, 'done', `${done.why}`);
-  assert.equal(log(done).trim(), '00 07 07');
+  assert.equal(log(done).trim().split(/\s+/).join(' '), '00 07 07');
 });
 
 test('Run again with its own code after the folder moved on; as the folder is now otherwise', async () => {
@@ -580,7 +583,7 @@ test('a sweep reads its folder once, and every run has its own named files', asy
 
 test('a night run put back to wait keeps its queued code; what stayed in a copy it ran in is set aside', async () => {
   const p = project();
-  write(p.dir, 'work.sh', 'sed -i s/lr/rate/ settings.yaml\nsleep 30\n');
+  write(p.dir, 'work.sh', 'sed s/lr/rate/ settings.yaml > settings.next && mv settings.next settings.yaml\nsleep 30\n');
   p.git('add', 'work.sh');
   p.git('commit', '-q', '-m', 'work');
   const r = await queued('sh train.sh; sh work.sh', p.dir);
