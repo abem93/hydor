@@ -1784,6 +1784,8 @@ Para traer un archivo en su lugar, pulsa **Desde un archivo** y elige un archivo
 
 Hydor comprueba las firmas de los paquetes CRX2 y CRX3 descargados antes de instalarlos. Si la firma no es válida, la descarga cambia o el paquete está dañado, se conserva la extensión anterior. Una carpeta que cargas tú es código fuente local, no un paquete firmado de la tienda.
 
+En la vista previa de Tauri se conservan las extensiones guardadas, pero sus antiguos interruptores de activación y uso en navegadores de agentes no ejecutan sus carpetas automáticamente. La revisión de extensiones y los controles del navegador siguen en desarrollo; una entrada guardada no autoriza su ejecución en el nuevo motor.
+
 Tu propio navegador puede ejecutar extensiones de Chrome: un administrador de contraseñas, un modo oscuro, un traductor. Pulsa **Menú** (⋯) → **Extensiones**, o ve a [Extensiones](/browser?panel=extensions). Las extensiones se ejecutan en el navegador propio de la app de escritorio. En otros lugares, el panel las conserva y lo indica («Extensions run in the desktop app’s own browser. They are kept here and run there.»). Una extensión se ejecuta con tus inicios de sesión y puede leer los sitios que solicita, así que añade solo las que sean de confianza.
 
 ### Añadir una extensión
@@ -2144,3 +2146,5 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 - ¿Cómo anoto una página en Tauri y cuándo debo empezar de nuevo?
 - ¿Por qué se rechazó una extensión descargada y sigue ahí mi versión anterior?
 - “¿Borrar los datos de alice.github.io cierra mi sesión en bob.github.io?” (No: los sitios alojados se mantienen separados.)
+
+- ¿Qué ocurre con mis extensiones guardadas cuando abro la vista previa de Tauri?

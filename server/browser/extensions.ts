@@ -56,6 +56,8 @@ function changed() {
 
 /** The enabled ones to load: in your own browsing every enabled one, in agents' browsers those you also marked for them. */
 export function extensionsFor(db: DB, where: 'browsing' | 'agents'): { id: string; path: string }[] {
+  // The new engine needs explicit snapshot approval; old flags are not a new capability grant.
+  if (process.env.HYDOR_DESKTOP_FLAVOR === 'tauri') return [];
   return readAll(db)
     .filter((e) => e.enabled && (where === 'browsing' || e.agents) && fs.existsSync(path.join(e.dir, 'manifest.json')))
     .map((e) => ({ id: e.id, path: e.dir }));

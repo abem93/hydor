@@ -1784,6 +1784,8 @@ Pour importer un fichier à la place, appuyez sur **Depuis un fichier** et chois
 
 Hydor vérifie les signatures des paquets CRX2 et CRX3 téléchargés avant de les installer. Une signature invalide, un téléchargement modifié ou un paquet endommagé laisse l’extension précédente en place. Un dossier que vous chargez vous-même contient du code source local, pas un paquet signé de la boutique.
 
+Dans la version préliminaire de Tauri, les extensions enregistrées sont conservées, mais leurs anciens interrupteurs d’activation et d’utilisation dans les navigateurs des agents n’exécutent pas automatiquement leurs dossiers. La vérification des extensions et les commandes du navigateur sont encore en cours de réalisation ; une entrée enregistrée ne vaut pas autorisation pour le nouveau moteur.
+
 Votre propre navigateur peut exécuter des extensions Chrome : un gestionnaire de mots de passe, un mode sombre, un traducteur. Appuyez sur **Menu** (⋯) → **Extensions**, ou allez à [Extensions](/browser?panel=extensions). Les extensions s’exécutent dans le navigateur propre à l’app de bureau. Ailleurs, le panneau les conserve et l’indique (« Les extensions s’exécutent dans le navigateur propre à l’app de bureau. Elles sont conservées ici et s’exécutent là-bas. »). Une extension s’exécute avec vos connexions et peut lire les sites qu’elle demande ; n’ajoutez donc que celles auxquelles vous faites confiance.
 
 ### Ajouter une extension
@@ -2144,3 +2146,5 @@ Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’o
 - Comment annoter une page dans Tauri et quand faut-il recommencer ?
 - Pourquoi une extension téléchargée a-t-elle été refusée, et ma version précédente est-elle toujours présente ?
 - « Supprimer les données de alice.github.io me déconnecte-t-il de bob.github.io ? » (Non : les sites hébergés restent séparés.)
+
+- Que deviennent mes extensions enregistrées lorsque j’ouvre la version préliminaire de Tauri ?

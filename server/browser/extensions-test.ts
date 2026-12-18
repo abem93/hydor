@@ -494,6 +494,18 @@ test('switches, extensionsFor and the change listeners', async () => {
   assert.equal(r.json.runs, false);
 });
 
+test('Tauri does not automatically load legacy extension flags or rewrite them', () => {
+  const previous=kvGet(db,'browser.extensions')!,flavor=process.env.HYDOR_DESKTOP_FLAVOR;
+  const entries=JSON.parse(previous).map((e:any)=>({...e,enabled:true,agents:true}));assert(entries.length>0);
+  kvSet(db,'browser.extensions',JSON.stringify(entries));const saved=kvGet(db,'browser.extensions');
+  try{
+    delete process.env.HYDOR_DESKTOP_FLAVOR;assert.equal(ex.extensionsFor(db,'browsing').length,entries.length);assert.equal(ex.extensionsFor(db,'agents').length,entries.length);
+    process.env.HYDOR_DESKTOP_FLAVOR='electron';assert.equal(ex.extensionsFor(db,'browsing').length,entries.length);
+    process.env.HYDOR_DESKTOP_FLAVOR='tauri';assert.deepEqual(ex.extensionsFor(db,'browsing'),[]);assert.deepEqual(ex.extensionsFor(db,'agents'),[]);
+    assert.equal(kvGet(db,'browser.extensions'),saved,'Existing entries, enabled flags, agent choices and pins are preserved');
+  }finally{if(flavor===undefined)delete process.env.HYDOR_DESKTOP_FLAVOR;else process.env.HYDOR_DESKTOP_FLAVOR=flavor;kvSet(db,'browser.extensions',previous);}
+});
+
 test('the icon: the file with its content type; none for an extension without one', async () => {
   const r = await call('GET', `/api/browser/extensions/${eOn}/icon`);
   assert.equal(r.status, 404, 'its manifest names no icon');
