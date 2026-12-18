@@ -172,11 +172,29 @@ const KEYS: Record<string, [number, string, string?]> = {
 };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+// Exercise the copy event against RAM only; native clipboard acceptance stays separate.
+const fixtureClipboard=`(() => {
+  const exec=Document.prototype.execCommand;
+  Document.prototype.execCommand=function(command,...args){
+    const name=String(command).toLowerCase();
+    if(name==='copy'){
+      const event=new ClipboardEvent('copy',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true});
+      (this.activeElement||this.body||this).dispatchEvent(event);
+      return event.defaultPrevented;
+    }
+    if(name==='cut'||name==='paste')throw Error('Native clipboard is disabled in this fixture');
+    return Reflect.apply(exec,this,[command,...args]);
+  };
+  const refuse=()=>Promise.reject(Error('Native clipboard is disabled in this fixture'));
+  Object.defineProperty(navigator,'clipboard',{configurable:true,value:Object.freeze({read:refuse,write:refuse,readText:refuse,writeText:refuse})});
+  addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&['c','x','v'].includes(event.key.toLowerCase()))event.preventDefault();},true);
+})()`;
+
 /** ONLY=word runs the browser tests whose page has that word (to look at one). */
 const only = process.env.ONLY ?? '';
 async function drive(body: string, job: (d: Drive) => Promise<void>, cls = 'n-page') {
   if (only && !body.includes(only)) return;
-  await withTab({ html: pageOf(body, cls), width: 900, height: 900, settleMs: 200 }, async (tab) => {
+  await withTab({ html: pageOf(body, cls), width: 900, height: 900, settleMs: 200, firstScript: fixtureClipboard }, async (tab) => {
     const s = tab.s;
     const js = <T>(code: string) => tab.evaluate<T>(`(() => { ${code} })()`);
     for (let i = 0; i < 40 && !(await js<boolean>('return window.__msgs.some(function(m){return m.type==="wa-ed-ready"})')); i++) await sleep(50);
@@ -1053,7 +1071,15 @@ if (canCapture()) {
     }).replace(/"/g, '&quot;');
     const head = `<style id="n-kit">${KIT_CSS}</style><script>(${BRIDGE_SRC})(${JSON.stringify({ n: 't', theme: 'light', max: { key: 200, value: 600000 } })})</script><script>(${PAGE_DB_SRC})().run(null, null, { readOnly: false })</script>`;
     const html = injectHead(`<!doctype html><html><head></head><body class="n-page"><div class="n-db" data-db="plan" data-title="Plan" data-schema="${schema}"></div><div class="n-chart" data-chart='{"type":"bar","db":"plan","x":"Task","y":["Cost"]}'></div></body></html>`, head);
-    await withTab({ html, width: 1000, height: 800, settleMs: 300 }, async (tab) => {
+    const firstScript=`(() => {
+      const NativeDate=Date,now=NativeDate.UTC(2026,10,15,12);
+      globalThis.Date=class extends NativeDate {
+        constructor(...args){super(...(args.length?args:[now]));}
+        static now(){return now;}
+      };
+    })()`;
+    await withTab({ html, width: 1000, height: 800, settleMs: 300, firstScript }, async (tab) => {
+      same(await tab.evaluate<number>('new Date().getMonth()'),10,'the generated calendar fixture keeps its November clock');
       const js = <T>(code: string) => tab.evaluate<T>(`(async () => { const R = document.querySelector(".n-db").shadowRoot; ${code} })()`);
       const click = async (code: string) => {
         const r = await js<{ x: number; y: number } | null>(`const el = (${code}); if (!el) return null; const b = el.getBoundingClientRect(); return { x: b.left + Math.min(12, b.width / 2), y: b.top + b.height / 2 };`);
@@ -1115,6 +1141,8 @@ if (canCapture()) {
   }
   // ---- the Studio's placing: right-click, free moving with guides, arrows, sizing from every side, the clipboard, dropped files ----
   /** A drag with the mouse (Alt 1, Ctrl 2, ⌘ 4, Shift 8 as `mods`), in six steps, with the buttons down as a real one has them. */
+  const noSnapModifier=async(d:Drive)=>(await d.js<boolean>('return /Mac|iPhone|iPad|iPod/.test(navigator.platform)'))?4:1;
+  const copyModifier=async(d:Drive)=>(await d.js<boolean>('return /Mac|iPhone|iPad|iPod/.test(navigator.platform)'))?1:2;
   const dragTo = async (d: Drive, x0: number, y0: number, x1: number, y1: number, mods = 0) => {
     const s = d.tab.s;
     await s.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x0, y: y0, modifiers: mods });
@@ -1143,19 +1171,19 @@ if (canCapture()) {
       same(await d.js<string>('return document.querySelector("#b").style.left'), '100px', 'writing the offset its place uses (left, from its block)');
       await d.press('z', { ctrl: true });
       same(await d.js<string>('return document.querySelector("#b").style.left + "," + document.querySelector("#b").style.top'), '330px,170px', 'one Ctrl+Z puts it back (the whole drag is one step)');
-      // Alt: no snapping for this drag.
-      await dragTo(d, B.l + 40, B.t + 25, B.l + 40 + (A.l + 3 - B.l), B.t + 25 + 30, 1);
+      // The platform’s no-snap modifier.
+      await dragTo(d, B.l + 40, B.t + 25, B.l + 40 + (A.l + 3 - B.l), B.t + 25 + 30, await noSnapModifier(d));
       const free = await rectOfEl(d, '#b');
-      ok(Math.abs(free.l - (A.l + 3)) < 1.5, `Alt turns snapping off (${free.l} against ${A.l + 3})`);
+      ok(Math.abs(free.l - (A.l + 3)) < 1.5, `The no-snap modifier turns snapping off (${free.l} against ${A.l + 3})`);
       await d.press('z', { ctrl: true });
       // Shift: straight.
       await dragTo(d, B.l + 40, B.t + 25, B.l + 100, B.t + 45, 8);
       const straight = await rectOfEl(d, '#b');
       ok(Math.abs(straight.t - B.t) < 1.5 && straight.l > B.l + 40, 'Shift keeps the move straight');
       await d.press('z', { ctrl: true });
-      // Ctrl: a copy is dragged; the part stays.
-      await dragTo(d, B.l + 40, B.t + 25, B.l + 40, B.t - 80, 2);
-      same(await d.js<number>('return document.querySelectorAll("#wrap > div").length'), 3, 'Ctrl drags a copy');
+      // The platform’s copy modifier: the part stays.
+      await dragTo(d, B.l + 40, B.t + 25, B.l + 40, B.t - 80, await copyModifier(d));
+      same(await d.js<number>('return document.querySelectorAll("#wrap > div").length'), 3, 'The copy modifier drags a copy');
       same(await d.js<string>('return document.querySelector("#b").style.top'), '170px', 'and the part stays');
       ok(await d.js<boolean>('return !document.querySelector("#wrap > div:nth-child(3)").id'), 'the copy has no id of its own (ids are for one part)');
       await d.press('z', { ctrl: true });
@@ -1308,19 +1336,19 @@ if (canCapture()) {
       };
       // The first drag does not jump by the padding and the border of a content-box part.
       let h = await handle('#c', 'se');
-      await dragTo(d, h.x, h.y, h.x + 30, h.y + 10, 1);
+      await dragTo(d, h.x, h.y, h.x + 30, h.y + 10, await noSnapModifier(d));
       let r = await rectOfEl(d, '#c');
       ok(Math.abs(r.w - (h.r.w + 30)) < 1.5 && Math.abs(r.h - (h.r.h + 10)) < 1.5, `a part is sized by what is drawn (${r.w}×${r.h} from ${h.r.w}×${h.r.h}, asked for +30 and +10)`);
       await d.press('z', { ctrl: true });
       // From the left: the right edge stays where it is.
       h = await handle('#c', 'w');
-      await dragTo(d, h.x, h.y, h.x - 30, h.y, 1);
+      await dragTo(d, h.x, h.y, h.x - 30, h.y, await noSnapModifier(d));
       r = await rectOfEl(d, '#c');
       ok(Math.abs(r.r - h.r.r) < 1.5 && Math.abs(r.w - (h.r.w + 30)) < 1.5, `the left handle grows it to the left, its right edge staying (${r.l}…${r.r} from ${h.r.l}…${h.r.r})`);
       await d.press('z', { ctrl: true });
       // From the top.
       h = await handle('#c', 'n');
-      await dragTo(d, h.x, h.y, h.x, h.y - 20, 1);
+      await dragTo(d, h.x, h.y, h.x, h.y - 20, await noSnapModifier(d));
       r = await rectOfEl(d, '#c');
       ok(Math.abs(r.b - h.r.b) < 1.5 && Math.abs(r.h - (h.r.h + 20)) < 1.5, 'the top handle grows it upward, its bottom edge staying');
       await d.press('z', { ctrl: true });
@@ -1332,7 +1360,7 @@ if (canCapture()) {
       await d.press('z', { ctrl: true });
       // A cell of a flex row takes the size it is given (flex: 1 would have ignored a width).
       h = await handle('#fa', 'se');
-      await dragTo(d, h.x, h.y, h.x + 60, h.y, 1);
+      await dragTo(d, h.x, h.y, h.x + 60, h.y, await noSnapModifier(d));
       r = await rectOfEl(d, '#fa');
       ok(Math.abs(r.w - (h.r.w + 60)) < 1.5, `a flex cell keeps the size it is sized to (${r.w} from ${h.r.w}, +60)`);
       await d.press('z', { ctrl: true });
@@ -1367,12 +1395,12 @@ if (canCapture()) {
   await drive('<p id="p">Hello there</p><p id="q">Second one</p>', async (d) => {
     await d.js('window.__copy = null; addEventListener("copy", function(e){ window.__copy = [e.clipboardData.getData("text/html"), e.clipboardData.getData("text/plain")]; });');
     await pick(d, '#p');
-    // (a real key: a copy needs a person's gesture to reach the clipboard)
+    // The real key handler writes into the fixture's in-memory copy event.
     await d.press('c', { ctrl: true });
     const got = await d.js<string[] | null>('return window.__copy');
-    ok(!!got && got[0].includes('data-hydor-parts') && got[0].includes('<p id="p">Hello there</p>') && got[1] === 'Hello there', 'a part copied is on the clipboard as HTML (wrapped, so the editor knows it) and as words');
+    ok(!!got && got[0].includes('data-hydor-parts') && got[0].includes('<p id="p">Hello there</p>') && got[1] === 'Hello there', 'a part copied reaches the memory clipboard event as wrapped HTML and words');
     const copied = (await d.msgs('wa-ed-copied')).at(-1);
-    ok(copied && copied.text === 'Hello there' && copied.system === true, 'and the app is told its words, and that the frame wrote the clipboard itself');
+    ok(copied && copied.text === 'Hello there' && copied.system === true, 'the app reports that the fixture copy event was handled');
     // Pasted back with nothing being written: after the part picked, as it was copied.
     const paste = (html: string, text = '') =>
       d.js<boolean>(`const dt = new DataTransfer(); ${html ? `dt.setData('text/html', ${JSON.stringify(html)});` : ''} dt.setData('text/plain', ${JSON.stringify(text)}); const t = document.querySelector('[data-n-ce]') || document.body; const e = new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }); t.dispatchEvent(e); return e.defaultPrevented;`);

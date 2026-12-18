@@ -714,7 +714,7 @@ test('per-example scores a run writes are kept with it and pair its table; a met
   forgetNotices();
   const write = (group: string, base: number, seed: number) =>
     cleanJob(db, {
-      command: `for q in 1 2 3 4 5 6; do echo "{\\"id\\": \\"q$q\\", \\"ndcg\\": $(echo "${base} + $q / 100" | bc -l)}"; done > scores-${group}-{seed}.jsonl; echo "ndcg=${base}"`,
+      command: `for q in 1 2 3 4 5 6; do echo "{\\"id\\": \\"q$q\\", \\"ndcg\\": $(LC_ALL=C awk -v base=${base} -v q="$q" 'BEGIN { printf "%.2f", base + q / 100 }')}"; done > scores-${group}-{seed}.jsonl; echo "ndcg=${base}"`,
       cwd: tmp,
       gpus: 0,
       group,
