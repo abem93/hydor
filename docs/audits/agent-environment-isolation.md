@@ -18,7 +18,7 @@ The inspected immutable upstream comparison `9fa3433522cc0033e7bc72408d9bbf10a58
 
 - macOS types plus six selected suites passed: `/tmp/hydor-node22-qorgx3uv/run.log`.
 - Linux environment and goals/checks passed: `/tmp/hydor-linux-validation-3f2ylccu/three-after-full.log`.
-- Native workspace acceptance now requires real shell output showing the four names unset. The expected output is constructed by printf so echoed terminal input cannot satisfy it.
+- Native workspace acceptance requires real shell output showing the three data/port names unset and HOST different from the backend loopback value. macOS zsh assigns HOST itself even when launched with an empty environment; the cold module regression separately checks all four names are absent before shell startup. The expected output is constructed by printf so echoed terminal input cannot satisfy it.
 - Calendar and drag fixtures use their generated date and actual platform modifiers. Copy-event tests use an in-memory clipboard; this is not physical clipboard acceptance.
 
 These results authorize neither a live vault transfer nor an installation. Preserve the signed app and existing backend until recovery, compatibility, signing and idle handoff are verified.
