@@ -1172,7 +1172,11 @@ Sur macOS, un numéro de processus enregistré ne suffit pas à identifier une e
 
 Si vous arrêtez une exécution sur cet ordinateur pendant son démarrage, Hydor attend jusqu’à cinq secondes l’identité du processus de cette tentative. Une tentative ultérieure reste intacte. Si cette identité reste indisponible, Hydor vous demande de réessayer l’arrêt.
 
+Un hôte SSH simple a toujours besoin de Bash. Sans tmux, Hydor utilise setsid si cette commande est disponible ; sinon, le contrôle des tâches de Bash et nohup maintiennent l’exécution dans son propre groupe de processus. Les hôtes sans setsid peuvent donc aussi démarrer, arrêter et reprendre ces exécutions.
+
 ## Demander à un agent
+
+- "Cet hôte SSH peut-il exécuter des expériences sans tmux ni setsid ?"
 
 - "Comment Hydor évite-t-il d’arrêter un autre processus quand le PID enregistré d’une expérience est périmé ?"
 

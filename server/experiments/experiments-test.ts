@@ -3505,7 +3505,9 @@ test('lost and started again, or run again to carry on: the same code, an attemp
 // ---- run ------------------------------------------------------------------------------------------------------------------
 
 let failedTests = 0;
+if (process.env.ONLY && !tests.some(([name]) => name.includes(process.env.ONLY!))) throw new Error('No experiment tests match ONLY');
 for (const [name, fn] of tests) {
+  if (process.env.ONLY && !name.includes(process.env.ONLY)) continue;
   try {
     await fn();
     passed++;

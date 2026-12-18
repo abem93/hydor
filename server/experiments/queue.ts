@@ -1982,7 +1982,7 @@ async function submitCluster(d: Deps, r: RunRecord, c: NonNullable<ReturnType<ty
       // set -m: without it a program started in the background here would ignore Ctrl-C, the warning before a stop.
       const go = await runSsh(
         c.host,
-        `cat > ${q(`${dir}/run.sh`)} && rm -f ${q(`${dir}/exit`)} && if command -v tmux >/dev/null; then tmux new-session -d -s x${r.id} ${q(`bash ${q(`${dir}/run.sh`)}`)}; else set -m; nohup setsid bash ${q(`${dir}/run.sh`)} >/dev/null 2>&1 & fi`,
+        `cat > ${q(`${dir}/run.sh`)} && rm -f ${q(`${dir}/exit`)} && if command -v tmux >/dev/null; then tmux new-session -d -s x${r.id} ${q(`bash ${q(`${dir}/run.sh`)}`)}; else set -m; if command -v setsid >/dev/null; then nohup setsid bash ${q(`${dir}/run.sh`)} >/dev/null 2>&1 & else nohup bash ${q(`${dir}/run.sh`)} >/dev/null 2>&1 & fi; fi`,
         { input: wrapper, timeoutMs: 45_000 },
       );
       if (go.code !== 0) return fail(d, r, `It could not start on ${c.name}: ${sshWhy(go)}`);

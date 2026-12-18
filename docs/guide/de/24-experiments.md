@@ -1172,7 +1172,11 @@ Unter macOS identifiziert eine gespeicherte Prozessnummer allein keinen laufende
 
 Wenn du einen Lauf auf diesem Computer schon beim Starten stoppst, wartet Hydor bis zu fünf Sekunden auf die Prozesskennung dieses Versuchs. Ein späterer Versuch bleibt unberührt. Ist die Kennung dann noch nicht verfügbar, bittet Hydor dich, das Stoppen erneut zu versuchen.
 
+Ein einfacher SSH-Host braucht weiterhin Bash. Ohne tmux verwendet Hydor setsid, falls der Befehl verfügbar ist; sonst halten Bash-Jobsteuerung und nohup den Lauf in seiner eigenen Prozessgruppe. Auch Hosts ohne setsid können solche Läufe starten, stoppen und fortsetzen.
+
 ## Einen Agenten fragen
+
+- "Kann dieser SSH-Host Versuche ohne tmux oder setsid ausführen?"
 
 - "Wie verhindert Hydor, dass eine veraltete Prozessnummer einen fremden Prozess stoppt?"
 

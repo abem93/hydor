@@ -1172,7 +1172,11 @@ On macOS, a saved process number alone does not identify a running experiment. H
 
 If you stop a run on this computer while it is still starting, Hydor waits up to five seconds for that attempt’s process identity. A later attempt is left alone. If the identity is still unavailable, it asks you to try stopping again.
 
+A plain SSH host still needs Bash. If it has no tmux, Hydor uses setsid when that command is available; otherwise Bash job control and nohup keep the run in its own process group. Hosts without setsid can therefore start, stop and resume these runs too.
+
 ## Ask an agent
+
+- "Can this SSH host run experiments without tmux or setsid?"
 
 - "How does Hydor avoid stopping an unrelated process when a saved experiment PID is stale?"
 

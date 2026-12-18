@@ -1172,7 +1172,11 @@ En macOS, un número de proceso guardado no basta para identificar una ejecució
 
 Si detienes una ejecución en este ordenador mientras aún se está iniciando, Hydor espera hasta cinco segundos para conocer la identidad del proceso de ese intento. No interviene en un intento posterior. Si la identidad sigue sin estar disponible, te pide que vuelvas a intentar detenerla.
 
+Un equipo SSH sencillo sigue necesitando Bash. Si no tiene tmux, Hydor usa setsid cuando está disponible; en caso contrario, el control de trabajos de Bash y nohup mantienen la ejecución en su propio grupo de procesos. Los equipos sin setsid también pueden iniciar, detener y reanudar estas ejecuciones.
+
 ## Pregunta a un agente
+
+- "¿Puede este equipo SSH ejecutar experimentos sin tmux ni setsid?"
 
 - "¿Cómo evita Hydor detener otro proceso cuando el PID guardado de un experimento ya no es válido?"
 
