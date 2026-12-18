@@ -11,6 +11,7 @@ import { buildOutline, SNAPSHOT_STYLES, type AxInfo, type El, type FrameSnap, ty
 import type { ReaderRaw } from '../pages/reader.ts';
 import { readerScript } from './reader-script.ts';
 import { PasswordForms } from './password-forms.ts';
+import { passwordEvent } from './password-events.ts';
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -224,6 +225,8 @@ export class Tab {
     const forms = [...this.passwordDrivers.values()].map(driver => driver.form());
     return { password: forms.some(form => form.password), signup: forms.some(form => form.signup) };
   }
+  passwordDocument(){return JSON.stringify([this.loaderId,[...this.passwordDrivers].map(([id,driver])=>[id,driver.version])]);}
+  passwordRules(){return [...this.passwordDrivers.values()].map(driver=>driver.rules()).find(Boolean)??{};}
   async fillPassword(login: { url: string; username: string; password: string }, signup = false) {
     if (this.closed || this.asleep || this.incognito || !this.passwordConfig?.allowed()) return 0;
     const fills = [...this.passwordDrivers.values()].map(driver => driver.prepareFill(login, signup));
@@ -235,7 +238,7 @@ export class Tab {
     const config = this.passwordConfig;
     if (!config || this.incognito) return;
     const allowed = () => !this.closed && !this.incognito && epoch === this.passwordEpoch && config.allowed();
-    const driver = await PasswordForms.attach(session, config.preload, allowed, () => this.url, () => this.owner.changed());
+    const driver = await PasswordForms.attach(session, config.preload, allowed, () => this.url, () => this.owner.changed(), event => passwordEvent(this,{...event,main:session===this.s}));
     if (!allowed()) { await driver.dispose(); return; }
     this.passwordDrivers.set(session.id, driver);
   }
@@ -516,6 +519,7 @@ export class Tab {
   close() {
     if (this.closed) return;
     this.closed = true;
+    passwordEvent(this,{kind:'closed'});
     this.clearPasswords();
     if (this.navTimer) clearTimeout(this.navTimer);
     for (const f of this.offs) f();

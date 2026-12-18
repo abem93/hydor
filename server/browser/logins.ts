@@ -22,6 +22,10 @@ import type { Deps } from '../features/types.ts';
 import { browsingPrefs } from './browsing.ts';
 import { readLoginsCsv } from './logins-import.ts';
 import { breachCounts } from './pwned.ts';
+import {fillable} from './password-url.ts';
+export {fillable};
+import {PendingPasswords} from './password-pending.ts';
+import {onPasswordEvent} from './password-events.ts';
 
 const aad = (col: 'username' | 'password' | 'note') => (id: string) => `login:${id}:${col}`;
 // Known to the vault from the start, so a new key seals these again with the rest.
@@ -55,7 +59,6 @@ interface Row {
   used_at: number | null;
 }
 
-const LOCAL = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\]|::1)$/;
 
 /** Where a sign-in belongs: https://host[:port], or http on this computer, and its site (host and port); null for anything else (a file, an app's address). */
 export function originOf(raw: string): { origin: string; host: string } | null {
@@ -76,15 +79,6 @@ export function originOf(raw: string): { origin: string; host: string } | null {
   return { origin: `${u.protocol}//${u.host.toLowerCase()}`, host };
 }
 
-/** Whether a page there may be filled: https, or http on this computer (the rules typeSecret keeps for agents). */
-export function fillable(origin: string): boolean {
-  try {
-    const u = new URL(origin);
-    return u.protocol === 'https:' || (u.protocol === 'http:' && LOCAL.test(u.hostname));
-  } catch {
-    return false;
-  }
-}
 
 const open = (r: Row, col: 'username' | 'password' | 'note') => (r[col] == null ? '' : unseal(r[col] as string, aad(col)(r.id)));
 
@@ -386,6 +380,16 @@ export function passwordRoutes(d: Deps, o: { breachBase?: string } = {}) {
   const { app, db } = d;
   loginTables(db);
   const changed = () => d.broadcast({ t: 'feature', id: 'passwords', data: { type: 'changed' } });
+  const pending=new PendingPasswords({enabled:()=>browsingPrefs(db).passwordsSave,check:fields=>checkSignin(db,fields),save:fields=>{const login=saveLogin(db,fields);changed();return login;},never:host=>{addNever(db,host);changed();}});
+  const stopPending=onPasswordEvent((tab,event)=>pending.receive(tab,event));
+  const expirePending=setInterval(()=>pending.prune(),15000);expirePending.unref();
+  app.addHook('onClose',async()=>{clearInterval(expirePending);stopPending();pending.close();});
+  answerDesktop('pw-pending-state',()=>pending.state());
+  answerDesktop('pw-pending-show',m=>pending.show(m.id));
+  answerDesktop('pw-pending-save',m=>pending.save(m.id,m.username,m.password));
+  answerDesktop('pw-pending-never',m=>pending.never(m.id));
+  answerDesktop('pw-pending-dismiss',m=>pending.dismiss(m.id));
+
 
   const list = (host?: string): PasswordsList => ({ logins: listLogins(db, host), never: neverList(db), vault: vaultKeyState() });
 
@@ -448,6 +452,7 @@ export function passwordRoutes(d: Deps, o: { breachBase?: string } = {}) {
 
   // What only the desktop app asks, over its own channel (a password's value goes nowhere else).
   answerDesktop('pw-form-tab', async (m) => ({ ...(await import('./password-actions.ts')).personalTabFields(m.target) }));
+  answerDesktop('pw-form-suggest',async m=>(await import('./password-actions.ts')).suggestPersonalPassword(m.target));
   answerDesktop('pw-form-fill', async (m) => (await import('./password-actions.ts')).fillPersonalLogin(db, m.target, m.id));
   answerDesktop('pw-check', (m) => checkSignin(db, { url: String(m.url ?? ''), username: String(m.username ?? ''), password: String(m.password ?? '') }));
   answerDesktop('pw-save', (m) => {

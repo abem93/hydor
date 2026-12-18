@@ -226,6 +226,16 @@ fn tab_fields(value: &Value) -> bool {
 fn fill_result(value: &Value) -> bool {
     exact(value, &["filled"], &[]) && value["filled"].as_u64().is_some_and(|n| n <= 10000)
 }
+fn pending_id(value:&Value)->bool {
+ value.as_str().and_then(|id|id.strip_prefix("pq_")).is_some_and(|id|id.len()==22&&id.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'_'||b==b'-'))
+}
+fn pending_state(value:&Value)->bool {
+ if !exact(value,&["tabs","pending"],&[]){return false;}
+ let (Some(tabs),Some(questions))=(value["tabs"].as_array(),value["pending"].as_array())else{return false;};
+ if tabs.len()>64||questions.len()>64{return false;}
+ let mut targets=std::collections::HashSet::new();let mut ids=std::collections::HashSet::new();
+ tabs.iter().all(|tab|tab_fields(tab)&&targets.insert(tab["target"].as_str().unwrap_or("")))&&questions.iter().all(|q|exact(q,&["id","target","host","username","kind"],&[])&&pending_id(&q["id"])&&ids.insert(q["id"].as_str().unwrap_or(""))&&q["target"].as_str().is_some_and(|t|targets.contains(t))&&bounded(&q["host"],1024)&&bounded(&q["username"],500)&&(q["kind"]=="save"||q["kind"]=="update"))
+}
 fn record_id(value: &Value) -> bool {
     value
         .as_str()
@@ -488,11 +498,35 @@ pub async fn password_action(
         if !authorized(&window,generation) { return Err("The owned app page changed".into()); }
         let mut fields = fields;
         match op.as_str() {
+            "pending-state" if exact(&fields.0,&[],&[]) => {
+                let answer=ask(&window,generation,"pending-state",json!({}))?;
+                if !pending_state(&answer.0){return Err(ERROR.into());}Ok(answer.0.clone())
+            }
+            "pending-show" if exact(&fields.0,&["id"],&[])&&pending_id(&fields.0["id"]) => {
+                let mut answer=ask(&window,generation,"pending-show",fields.0.take())?;
+                let value=secret(&mut answer,"password",4096)?;
+                if !authorized(&window,generation){return Err("The owned app page changed".into());}Ok(Value::String(value.to_string()))
+            }
+            "pending-save" if exact(&fields.0,&["id"],&["username","password"])&&pending_id(&fields.0["id"])&&fields.0.get("username").is_none_or(|v|bounded(v,500))&&fields.0.get("password").is_none_or(|v|bounded(v,4096)) => {
+                let mut answer=ask(&window,generation,"pending-save",fields.0.take())?;metadata(&mut answer)
+            }
+            "pending-never"|"pending-dismiss" if exact(&fields.0,&["id"],&[])&&pending_id(&fields.0["id"]) => {
+                let answer=ask(&window,generation,&op,fields.0.take())?;
+                if !exact(&answer.0,&["ok"],&[])||answer.0["ok"]!=true{return Err(ERROR.into());}Ok(Value::Bool(true))
+            }
+
             "tab" if exact(&fields.0,&["target"],&[]) && target_id(&fields.0["target"]) => {
                 let target=fields.0["target"].clone();
                 let answer=ask(&window,generation,"tab",fields.0.take())?;
                 if !tab_fields(&answer.0) || answer.0["target"] != target { return Err(ERROR.into()); }
                 Ok(answer.0.clone())
+            }
+            "suggest" if exact(&fields.0,&["target"],&[]) && target_id(&fields.0["target"]) => {
+                let answer=ask(&window,generation,"suggest",fields.0.take())?;if !fill_result(&answer.0){return Err(ERROR.into());}Ok(json!({"filled":answer.0["filled"]}))
+            }
+            "passkeys" if exact(&fields.0,&[],&[]) => {
+                // The current streamed/headless browser has no physical authenticator integration.
+                Ok(json!({"platform":if cfg!(target_os="macos"){"mac"}else if cfg!(target_os="windows"){"windows"}else{"linux"},"securityKeys":false,"platformAuth":if cfg!(target_os="macos"){"touch-id-off"}else{"none"},"synced":false}))
             }
             "fill" if exact(&fields.0,&["target","id"],&[]) && target_id(&fields.0["target"]) && record_id(&fields.0["id"]) => {
                 let answer=ask(&window,generation,"fill",fields.0.take())?;
@@ -554,6 +588,17 @@ pub async fn password_action(
 }
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn pending_snapshots_never_carry_passwords_or_foreign_duplicate_targets() {
+        let id=format!("pq_{}","a".repeat(22));
+        let base=serde_json::json!({"tabs":[{"target":"tab","host":"example.test","password":false,"signup":false}],"pending":[{"id":id,"target":"tab","host":"example.test","username":"generated","kind":"save"}]});
+        assert!(super::pending_state(&base));
+        let mut secret=base.clone();secret["pending"][0]["password"]="never metadata".into();assert!(!super::pending_state(&secret));
+        let mut foreign=base.clone();foreign["pending"][0]["target"]="foreign".into();assert!(!super::pending_state(&foreign));
+        let mut duplicate=base.clone();duplicate["pending"].as_array_mut().unwrap().push(base["pending"][0].clone());assert!(!super::pending_state(&duplicate));
+        assert!(!super::pending_id(&serde_json::json!("pq_short")));
+    }
+
     use super::*;
     #[test]
     fn personal_form_actions_are_bounded_metadata_only() {

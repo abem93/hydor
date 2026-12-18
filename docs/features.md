@@ -3793,3 +3793,5 @@ Password CSV import uses a bounded, immutable private snapshot rather than reope
 - Tauri preview: live personal tabs freeze in memory and resume without replaying requests; saved unloaded tabs load once when opened. Pages remain allocated. The complete personal browser and automatic-sleep acceptance are still pending.
 
 - Tauri preview Personal Browser: opens with the app-owned backend and private Chromium profile; page pictures, input, find and pane size select a real tab. Headless/shared contexts do not advertise this entry. Full saved-password suggestions, extensions and native-only browser tools remain release gates.
+
+- Tauri preview passwords: saved-login chip, private Show/Copy/Add/Edit/Import actions, strong-password signup and explicit Save/Not now/Never questions. Pending values stay in memory with expiry and ownership guards. Physical passkeys are reported unavailable. Browser shortcuts from streamed pages reach the app before ordinary page input.

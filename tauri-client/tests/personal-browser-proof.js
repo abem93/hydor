@@ -5,11 +5,12 @@
  const assert=(ok,message)=>{if(!ok)throw Error(message);};
  const wait=async(fn,label)=>{const end=Date.now()+25000;while(Date.now()<end){window.__hydorScratchProof={done:false,waiting:label};const value=await fn();if(value)return value;await new Promise(r=>setTimeout(r,100));}throw Error('Timeout: '+label);};
  const call=async(path,body,method=body===undefined?'GET':'POST')=>{const response=await fetch(path,{method,headers:{'content-type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});assert(response.ok,path+':'+response.status);return response.json();};
- const invoke=(op,fields)=>window.__TAURI_INTERNALS__.invoke('password_action',{op,fields});
+ const rawInvoke=(op,fields)=>window.__TAURI_INTERNALS__.invoke('password_action',{op,fields});
+ const invoke=(op,fields)=>{const p=window.hydorDesktop.passwords;if(!p)return rawInvoke(op,fields);return op==='tab'?p.tab(fields.target):op==='fill'?p.fill(fields.target,fields.id):op==='save'?p.save(fields):op==='reveal'?p.reveal(fields.id):rawInvoke(op,fields);};
  const view=async()=> (await call('/api/browser/sessions/browsing')).view;
  try{
   await wait(async()=>{try{return(await fetch('/api/sessions')).ok;}catch{return false;}},'private sign-in');
-  assert(window.hydorDesktop?.browserMode==='streamed','real owned browser capability');assert(!window.hydorDesktop.browser,'no fabricated Electron view bridge');assert(!window.hydorDesktop.passwords,'full password bridge remains gated');
+  assert(window.hydorDesktop?.browserMode==='streamed','real owned browser capability');assert(!window.hydorDesktop.browser,'no fabricated Electron view bridge');assert(Object.keys(window.hydorDesktop.passwords).length===17,'all saved-password bridge actions are real native operations');
   const previous=sessionStorage.getItem('personal-proof');
   if(previous){
    const result=JSON.parse(previous);
@@ -32,13 +33,48 @@
   // A hidden native proof window cannot start a visibility-gated cast. Lease this exact fixture tab explicitly.
   await call('/api/browser/sessions/browsing/watch',{target:alpha.id,w:700,h:500,viewer:'personal-proof'});
   const image=await wait(()=>{const el=document.querySelector('img[alt="The browser’s page"]');return el?.complete&&el.naturalWidth>0&&el.getAttribute('src')?.startsWith('data:image/jpeg')&&el;},'real personal page pixels in WebKit');
+  image.dispatchEvent(new KeyboardEvent('keydown',{key:'f',code:'KeyF',metaKey:true,bubbles:true,cancelable:true}));
+  const findInput=await wait(()=>document.querySelector('input[aria-label="Find in page"]'),'Cmd+F from the live page opens the app find bar');
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(findInput,'AlphaWord');findInput.dispatchEvent(new Event('input',{bubbles:true}));
+  await wait(()=>findInput.parentElement.textContent.includes('3 matches'),'find bar searches the real page');
+  document.querySelector('button[aria-label="Match case"]').click();
+  await wait(()=>findInput.parentElement.textContent.includes('2 matches'),'find bar match case reaches real Chromium');
+  document.querySelector('button[aria-label="Close"]').click();
   const saved=await invoke('save',{url:fixture.pageOrigin+'/a',username:'generated-personal-user',password:'generated-personal-password',note:'generated personal note'});const id=saved.login.id;assert(!JSON.stringify(saved).includes('generated-personal-password'),'private save returns metadata');
-  const filled=await invoke('fill',{target:alpha.id,id});assert(filled.filled===1&&!JSON.stringify(filled).includes('generated-personal-password'),'native fill returns only count');
+  const chip=await wait(()=>document.querySelector('button[aria-label="Passwords for this site"]'),'rendered saved-password chip');chip.click();
+  const savedChoice=await wait(()=>[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='generated-personal-user'),'saved login in actual password popover');savedChoice.click();
   const metadata=await(await fetch('/api/browser/browsing/passwords')).text();assert(!metadata.includes('generated-personal-password'),'no password in HTTP metadata');
   const rect=image.getBoundingClientRect(),x=rect.left+rect.width*40/700,y=rect.top+rect.height*138/500;
   for(const [type,buttons] of [['pointerdown',1],['pointerup',0]])image.dispatchEvent(new PointerEvent(type,{bubbles:true,clientX:x,clientY:y,button:0,buttons,pointerId:1,pointerType:'mouse'}));
   await wait(async()=>{const v=await view();return v.tabs.find(t=>t.id===alpha.id&&t.url.includes('/submitted'));},'filled form reaches generated server through real UI pointer input');
-  const result={uiEntry:true,ownedChromium:true,realPixels:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
+  const bridge=window.hydorDesktop.passwords;
+  const caps=await bridge.passkeys();assert(caps.securityKeys===false&&caps.synced===false,'unimplemented physical passkeys are not advertised');
+  const list=()=>call('/api/browser/browsing/passwords');
+  const clickPage=()=>{const img=document.querySelector('img[alt="The browser’s page"]'),r=img.getBoundingClientRect();for(const [type,buttons]of [['pointerdown',1],['pointerup',0]])img.dispatchEvent(new PointerEvent(type,{bubbles:true,clientX:r.left+r.width*40/700,clientY:r.top+r.height*138/500,button:0,buttons,pointerId:1,pointerType:'mouse'}));};
+  const manual=async(how)=>{
+    await call('/api/browser/browsing/go',{text:fixture.pageOrigin+'/manual',tab:alpha.id});
+    await wait(async()=> (await bridge.tab(alpha.id)).password,'manual login fields');
+    await call('/api/browser/sessions/browsing/input',{target:alpha.id,events:[{t:'mouse',type:'down',x:40/700,y:38/500,button:'left',clicks:1},{t:'mouse',type:'up',x:40/700,y:38/500,button:'left',clicks:1},{t:'text',text:'generated-manual-user'},{t:'mouse',type:'down',x:40/700,y:78/500,button:'left',clicks:1},{t:'mouse',type:'up',x:40/700,y:78/500,button:'left',clicks:1},{t:'text',text:'generated-manual-password'}]});
+    await call('/api/browser/sessions/browsing/watch',{target:alpha.id,w:700,h:500,viewer:'personal-proof'});
+    clickPage();const bar=await wait(()=>[...document.querySelectorAll('[role=region][aria-label="Question about this page"]')].find(region=>region.textContent.includes('Save the password for generated-manual-user')),'actual Save password bar after success');
+    const pending=await bridge.pending();assert(pending.length===1&&!JSON.stringify(pending).includes('generated-manual-password'),'pending metadata has no password');
+    const show=[...bar.querySelectorAll('button')].find(b=>b.textContent.trim()==='Show');show.click();await wait(()=>document.body.textContent.includes('generated-manual-password'),'Show reads pending password privately');
+    const action=[...bar.querySelectorAll('button')].find(b=>b.textContent.trim()===how);assert(action,'pending action exists');action.click();
+    await wait(async()=>!(await bridge.pending()).length,'explicit pending answer removes question');
+  };
+  await manual('Not now');assert((await list()).logins.length===1,'Not now never writes a login');
+  await manual('Save');await wait(async()=> (await list()).logins.length===2,'Save explicitly persists the captured sign-in');
+  const http=JSON.stringify(await list());assert(!http.includes('generated-manual-password'),'captured password never reaches HTTP metadata');
+  await call('/api/browser/browsing/go',{text:fixture.pageOrigin+'/signup',tab:alpha.id});
+  await wait(async()=> (await bridge.tab(alpha.id)).signup,'signup fields');
+  await call('/api/browser/sessions/browsing/input',{target:alpha.id,events:[{t:'mouse',type:'down',x:40/700,y:38/500,button:'left',clicks:1},{t:'mouse',type:'up',x:40/700,y:38/500,button:'left',clicks:1},{t:'text',text:'generated-manual-user'}]});
+  const signupChip=await wait(()=>document.querySelector('button[aria-label="Passwords for this site"]'),'signup password chip');signupChip.click();
+  const generate=await wait(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Suggest a strong password'),'actual strong-password choice');generate.click();
+  await new Promise(r=>setTimeout(r,1200));clickPage();
+  await wait(async()=> (await bridge.pending()).length===1,'generated signup yields an explicit pending question');
+  const dismiss=await wait(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Not now'),'signup Not now');dismiss.click();
+  await wait(async()=>!(await bridge.pending()).length,'signup dismissed without another saved login');
+  const result={uiEntry:true,passwordChipFill:true,pendingShow:true,pendingDismiss:true,pendingSave:true,strongPasswordUI:true,passkeysTruthful:true,keyboardFind:true,realFindBar:true,ownedChromium:true,realPixels:true,hiddenFixtureWatch:true,tabScopedFind:true,caseSensitive:true,tabScopedFit:true,foreignFitDenied:true,privateNativeFill:true,metadataOnlyHTTP:true,recordId:id,target:alpha.id};
   sessionStorage.setItem('personal-proof',JSON.stringify(result));location.reload();
  }catch(error){let browserState,snapshot,fields;try{browserState=await view();const target=browserState.tabs?.[0]?.id;if(target){snapshot=await call('/api/browser/browsing/tabs/'+target+'/snapshot',{});fields=await invoke('tab',{target});}}catch{}window.__hydorScratchProof={done:true,ok:false,error:String(error.message||error),browserState,snapshot,fields,path:location.pathname,body:document.body.innerText.slice(0,700),keychainUsed:false};}
 })();

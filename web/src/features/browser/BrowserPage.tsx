@@ -860,11 +860,15 @@ function OwnBrowser() {
       const t = e.target as HTMLElement | null;
       const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
       // F5 and ⌘[ ⌘] stay the app's own page's here: they are shortcuts only when a native page passed them on.
-      if (run({ key: e.key, mod: (e.ctrlKey || e.metaKey) && !e.altKey, alt: e.altKey, shift: e.shiftKey, ctrl: e.ctrlKey, meta: e.metaKey }, typing, false)) e.preventDefault();
+      if (run({ key: e.key, mod: (e.ctrlKey || e.metaKey) && !e.altKey, alt: e.altKey, shift: e.shiftKey, ctrl: e.ctrlKey, meta: e.metaKey }, typing, false)) { e.preventDefault(); e.stopPropagation(); }
     };
+    // A streamed page keeps ordinary editing keys; app shortcuts must run before its input relay stops bubbling.
+    const fromLive = (e: KeyboardEvent) => { if (e.target instanceof Element && e.target.closest('[data-browser-live]')) onKey(e); };
+    window.addEventListener('keydown', fromLive, true);
     window.addEventListener('keydown', onKey);
     const off = desktopBrowser()?.onKey((k) => void run({ key: k.key, mod: (k.ctrl || k.meta) && !k.alt, alt: k.alt, shift: k.shift, ctrl: k.ctrl, meta: k.meta }, false, true));
     return () => {
+      window.removeEventListener('keydown', fromLive, true);
       window.removeEventListener('keydown', onKey);
       off?.();
     };

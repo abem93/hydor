@@ -39,3 +39,15 @@ assert.deepEqual(vault.calls.map(x=>[x.name,x.args.op,x.args.on]),[['vault_actio
 await assert.rejects(vault.window.hydorDesktop.vault.useRecoveryKey('generated text'),/native dialog/);await assert.rejects(vault.window.hydorDesktop.vault.setSwitch('false'),/boolean/);assert.equal(vault.calls.length,5);
 vault.c.location=new URL('http://127.0.0.1:41415/m/other/settings');await assert.rejects(vault.window.hydorDesktop.vault.state(),/another machine/);assert.equal(vault.calls.length,5);
 console.log('PASS vault bridge: fixed-purpose native commands, no recovery text argument, boolean switch and navigation reauthorization.');
+
+const actions=context('http://127.0.0.1:41415/browser');
+let timerCallback,cleared=0,state={tabs:[{target:'fixture',host:'example.test',password:true,signup:false}],pending:[]};
+actions.c.setInterval=fn=>{timerCallback=fn;return 1;};actions.c.clearInterval=()=>{cleared++;};
+actions.window.__TAURI_INTERNALS__.invoke=async(name,args)=>{actions.calls.push({name,args});return args.op==='pending-state'?JSON.parse(JSON.stringify(state)):true;};
+const savedBridge=actions.window.hydorDesktop.passwords;assert(Object.isFrozen(savedBridge));assert.equal(Object.keys(savedBridge).length,17);
+const changes=[],gone=[];const offs=[savedBridge.onTab(value=>changes.push(value)),savedBridge.onPending(value=>changes.push(value)),savedBridge.onPendingGone(value=>gone.push(value))];
+await savedBridge.pending();const question={id:'pq_'+'a'.repeat(22),target:'fixture',host:'example.test',username:'generated',kind:'save'};state={...state,pending:[question]};
+await savedBridge.pending();assert(changes.some(value=>value.id===question.id));state={...state,pending:[]};await savedBridge.pending();assert.equal(gone[0].id,question.id);
+const before=actions.calls.length;actions.c.location=new URL('http://127.0.0.1:41415/m/foreign/browser');assert.equal(actions.window.hydorDesktop.passwords,undefined);await assert.rejects(savedBridge.save({password:'generated'}),/own page/);timerCallback();assert.equal(actions.calls.length,before);
+offs.forEach(off=>off());assert.equal(cleared,1,'last listener releases its polling clock');
+console.log('PASS saved-password bridge: 17 real action mappings, metadata event reconciliation, timer cleanup and navigation reauthorization.');

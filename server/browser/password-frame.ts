@@ -1,6 +1,6 @@
 // Adapt the canonical Electron form detector to a private CDP execution world.
 // The owner installs this only for personal tabs; page scripts never receive this transport.
-export function passwordFrameScript(preload: string, binding: string, delivery: string): string {
+export function passwordFrameScript(preload: string, binding: string, delivery: string, capture = false): string {
   const marker = "const { ipcRenderer } = require('electron');";
   if (preload.split(marker).length !== 2) throw new Error('Password preload transport changed');
   for (const name of [binding, delivery])
@@ -24,7 +24,13 @@ export function passwordFrameScript(preload: string, binding: string, delivery: 
       },
       on: (channel, callback) => { if (channel === 'hydor:pw-fill') fill = callback; },
       send: (channel, m) => {
-        // Submission capture stays off until a private, document-fenced pending-save queue exists.
+        if (${capture} && m?.doc === documentId && typeof emit === 'function') {
+          if (channel === 'hydor:pw-submit' && typeof m.username === 'string' && m.username.length <= 500 && typeof m.password === 'string' && m.password.length > 0 && m.password.length <= 4096 && typeof m.url === 'string' && m.url.length <= 8192 && new URL(m.url).origin === origin) {
+            emit(JSON.stringify({kind:'submit',doc:documentId,origin,url:m.url,username:m.username,password:m.password}));return;
+          }
+          if (channel === 'hydor:pw-username' && typeof m.username === 'string' && m.username.length <= 500) { emit(JSON.stringify({kind:'username',doc:documentId,origin,username:m.username}));return; }
+          if (channel === 'hydor:pw-gone') { emit(JSON.stringify({kind:'gone',doc:documentId,origin}));return; }
+        }
         if (channel !== 'hydor:pw-fields' || m?.doc !== documentId || typeof emit !== 'function' ||
             typeof m.password !== 'boolean' || typeof m.signup !== 'boolean') return;
         const r = m.rules;

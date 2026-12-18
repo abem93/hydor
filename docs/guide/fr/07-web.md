@@ -374,7 +374,7 @@ Dans l’app de bureau, le navigateur d’un agent n’a pas besoin de la fenêt
 
 ## Votre propre navigateur
 
-La version préliminaire Tauri ouvre maintenant votre propre navigateur avec son serveur. La page affichée correspond à l’onglet choisi ; la recherche de mots et le redimensionnement d’un volet concernent cet onglet. Cela reste une version préliminaire : les suggestions de mots de passe enregistrés, les extensions et les outils du navigateur de bureau sont encore en cours de réalisation avant installation.
+La version préliminaire Tauri ouvre maintenant votre propre navigateur avec son serveur. La page affichée correspond à l’onglet choisi ; la recherche de mots et le redimensionnement d’un volet concernent cet onglet. Cela reste une version préliminaire : les clés d’accès physiques, les extensions et les outils du navigateur de bureau sont encore en cours de réalisation avant installation.
 
 La page **Navigateur** est un navigateur à vous dans l’app de bureau (Mac, Windows, Linux), à côté de celui qu’utilisent les agents : ouvrez **Navigateur** dans la barre d’icônes, ou allez à [Navigateur](/browser). Elle fait partie de l’app de bureau uniquement : l’app web dans un navigateur, et un téléphone, n’ont pas de bouton **Navigateur**, et l’adresse [Navigateur](/browser) l’indique à cet endroit. Les navigateurs des agents fonctionnent partout, et vous pouvez les observer dans leurs sessions.
 
@@ -1648,6 +1648,8 @@ Rien ne quitte votre ordinateur pour tout cela, et aucun modèle n’est appelé
 
 ### Mots de passe et clés d’accès
 
+Dans la version préliminaire Tauri, la pastille des mots de passe remplit une connexion enregistrée ou propose un mot de passe robuste pour une inscription. Après une connexion réussie, la barre propose **Afficher**, **Enregistrer**, **Pas maintenant** et **Jamais pour ce site**. Rien n’est enregistré automatiquement. Les questions sans réponse restent seulement en mémoire pendant 30 minutes au maximum et disparaissent à la fermeture de l’onglet ou lorsqu’un agent prend le contrôle. Les clés de sécurité physiques et les clés d’accès de la plateforme ne sont pas disponibles dans cette version préliminaire.
+
 Les champs de mot de passe sont vérifiés à nouveau après l’affichage ou le redimensionnement de la page ou d’un cadre intégré.
 
 Hydor enregistre dans votre propre navigateur les mots de passe avec lesquels vous vous connectez, les remplit à nouveau et importe ceux qu’un autre navigateur ou gestionnaire de mots de passe a exportés. Tout se passe dans l’app de bureau, sur cet ordinateur ; un onglet privé n’enregistre et ne remplit rien.
@@ -2015,6 +2017,7 @@ Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’o
 
 ## Demander à un agent
 
+- Comment enregistrer ou ignorer une connexion depuis la barre des mots de passe dans Tauri ?
 - Où ouvrir mon navigateur dans la version préliminaire Tauri, et quels outils restent à terminer ?
 - Comment Tauri suspend-il un onglet sans recharger sa page ?
 - "Comment saisir du texte dans un volet en direct sans modifier un autre volet ?" (Lorsque vous avez le contrôle, chaque volet envoie les saisies uniquement à son propre onglet.)

@@ -68,7 +68,7 @@
       results.forkUpdateStatus = true;
       const desktop = await wait(() => window.hydorDesktop, 'restricted native bridge');
       assert(Object.isFrozen(desktop), 'native bridge is immutable');
-      assert(Object.keys(desktop).sort().join(',') === 'browserMode,chooseFolder,noticeSettings,notices,onNotices,openExternal,quick,reveal,signIn,stopComputer,testNotice,vault', 'only the scoped file/control, notification, Quick settings and vault methods are exposed');
+      assert(Object.keys(desktop).sort().join(',') === 'browserMode,chooseFolder,noticeSettings,notices,onNotices,openExternal,passwords,quick,reveal,signIn,stopComputer,testNotice,vault', 'only the scoped file/control, notification, Quick settings and vault methods are exposed');
       assert(Object.isFrozen(desktop.quick) && Object.keys(desktop.quick).sort().join(',') === 'open,set,state', 'root Quick bridge exposes settings only');
       assert(Object.isFrozen(desktop.vault) && Object.keys(desktop.vault).sort().join(',') === 'newKey,saveRecoveryKey,setSwitch,state,useRecoveryKey', 'root vault bridge exposes only the five explicit native actions');
       let quickClipboardDenied=false;

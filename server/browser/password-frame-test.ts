@@ -31,6 +31,12 @@ location.origin='https://elsewhere.test';assert.equal(call(message),false,'A nav
 assert.throws(()=>passwordFrameScript('changed preload',binding,delivery),/transport changed/);
 assert.throws(()=>passwordFrameScript(peer,binding,binding),/must differ/);
 assert.throws(()=>passwordFrameScript(peer,'arbitrary',delivery),/Invalid/);
+const captured:string[]=[];
+const captureContext=vm.createContext({URL,location:{...location,origin:'https://example.test:8443'},[binding]:(value:string)=>captured.push(value)});
+const capturePeer=peer.replace("{doc:'fixture-document',password:'generated-secret'}","{doc:'fixture-document',url:'https://example.test:8443/login',username:'generated-user',password:'generated-secret'}");
+vm.runInContext(passwordFrameScript(capturePeer,binding,delivery,true),captureContext);await captureContext.ready;
+assert.equal(captured.length,4,'Only explicit private-queue opt-in captures submit/username/gone events');
+assert.equal(JSON.parse(captured[1]).kind,'submit');assert.equal(JSON.parse(captured[1]).password,'generated-secret');
 const canonical=fs.readFileSync('desktop/passwords-preload.cjs','utf8');
 new vm.Script(passwordFrameScript(canonical,binding,delivery));
 assert.equal((canonical.match(/return true;/g)||[]).length,2,'Both canonical fill branches acknowledge actual filling');

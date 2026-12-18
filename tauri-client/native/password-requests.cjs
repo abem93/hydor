@@ -1,6 +1,8 @@
 // Saved-password actions use owned private pipes and fixed personal-tab operations; no HTTP credential API.
 'use strict';
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const PENDING=/^pq_[A-Za-z0-9_-]{22}$/;
+const pending=v=>typeof v==='string'&&PENDING.test(v);
 const LOGIN=/^lg_[A-Za-z0-9_-]{12}$/;
 const TARGET=/^[A-Za-z0-9_-]{1,128}$/;
 const target=v=>typeof v==='string'&&TARGET.test(v);
@@ -13,6 +15,11 @@ const text=(v,max)=>typeof v==='string'&&v.length<=max;
 const login=v=>typeof v==='string'&&LOGIN.test(v);
 const natural=v=>Number.isSafeInteger(v)&&v>=0;
 function operation(op,payload){
+ if(op==='pending-state'&&fields(payload,[]))return {what:'pw-pending-state',fields:{}};
+ if(['pending-show','pending-never','pending-dismiss'].includes(op)&&fields(payload,['id'])&&pending(payload.id))return {what:'pw-'+op,fields:{...payload}};
+ if(op==='pending-save'&&fields(payload,['id'],['username','password'])&&pending(payload.id)&&(!Object.hasOwn(payload,'username')||text(payload.username,500))&&(!Object.hasOwn(payload,'password')||text(payload.password,4096)))return {what:'pw-pending-save',fields:{...payload}};
+
+ if(op==='suggest'&&fields(payload,['target'])&&target(payload.target))return {what:'pw-form-suggest',fields:{...payload}};
  if(op==='tab'&&fields(payload,['target'])&&target(payload.target))return {what:'pw-form-tab',fields:{...payload}};
  if(op==='fill'&&fields(payload,['target','id'])&&target(payload.target)&&login(payload.id))return {what:'pw-form-fill',fields:{...payload}};
  if(op==='get'&&fields(payload,['id','use'])&&login(payload.id)&&typeof payload.use==='boolean')return {what:'pw-get',fields:{...payload}};
@@ -30,8 +37,19 @@ function view(v){
  return true;
 }
 function safeAnswer(p,answer){
+ if(p.op==='pending-state'){
+  if(!fields(answer,['tabs','pending'])||!Array.isArray(answer.tabs)||answer.tabs.length>64||!Array.isArray(answer.pending)||answer.pending.length>64)return null;
+  const ids=new Set(),questions=new Set();
+  for(const t of answer.tabs){if(!fields(t,['target','host','password','signup'])||!target(t.target)||ids.has(t.target)||!text(t.host,1024)||typeof t.password!=='boolean'||typeof t.signup!=='boolean')return null;ids.add(t.target);}
+  for(const q of answer.pending){if(!fields(q,['id','target','host','username','kind'])||!pending(q.id)||questions.has(q.id)||!ids.has(q.target)||!text(q.host,1024)||!text(q.username,500)||!['save','update'].includes(q.kind))return null;questions.add(q.id);}
+  return {tabs:answer.tabs.map(t=>({...t})),pending:answer.pending.map(q=>({...q}))};
+ }
+ if(p.op==='pending-show')return fields(answer,['password'])&&text(answer.password,4096)&&answer.password.length?{password:answer.password}:null;
+ if(p.op==='pending-save')return fields(answer,['login'])&&view(answer.login)?{login:{...answer.login}}:null;
+ if(['pending-never','pending-dismiss'].includes(p.op))return fields(answer,['ok'])&&answer.ok===true?{ok:true}:null;
+
  if(p.op==='tab')return fields(answer,['target','host','password','signup'])&&answer.target===p.fields.target&&target(answer.target)&&text(answer.host,1024)&&typeof answer.password==='boolean'&&typeof answer.signup==='boolean'?{...answer}:null;
- if(p.op==='fill')return fields(answer,['filled'])&&natural(answer.filled)&&answer.filled<=10000?{filled:answer.filled}:null;
+ if(p.op==='fill'||p.op==='suggest')return fields(answer,['filled'])&&natural(answer.filled)&&answer.filled<=10000?{filled:answer.filled}:null;
  if(p.op==='get')return fields(answer,['id','host','origin','username','password'])&&answer.id===p.fields.id&&login(answer.id)&&text(answer.host,1024)&&text(answer.origin,8192)&&text(answer.username,500)&&text(answer.password,4096)?{...answer}:null;
  if(p.op==='save')return fields(answer,['login'])&&view(answer.login)&&(!p.fields.id||answer.login.id===p.fields.id)?{login:{...answer.login}}:null;
  if(p.op==='check')return fields(answer,['kind'],['id','host'])&&['save','update','same','never','off'].includes(answer.kind)&&(!Object.hasOwn(answer,'id')||login(answer.id))&&(!Object.hasOwn(answer,'host')||text(answer.host,1024))?{...answer}:null;

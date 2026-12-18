@@ -374,7 +374,7 @@ In der Desktop-App braucht der Browser eines Agenten das Fenster der App nicht: 
 
 ## Dein eigener Browser
 
-Die Tauri-Vorschau öffnet jetzt deinen eigenen Browser mit ihrem eigenen Server. Die angezeigte Seite gehört immer zum gewählten Tab; die Wortsuche und die Größenänderung eines Bereichs wirken nur auf diesen Tab. Es bleibt eine Vorschau: Vorschläge für gespeicherte Passwörter, Erweiterungen und Werkzeuge für den Desktop-Browser werden vor der Installation noch vervollständigt.
+Die Tauri-Vorschau öffnet jetzt deinen eigenen Browser mit ihrem eigenen Server. Die angezeigte Seite gehört immer zum gewählten Tab; die Wortsuche und die Größenänderung eines Bereichs wirken nur auf diesen Tab. Es bleibt eine Vorschau: Physische Passkeys, Erweiterungen und Werkzeuge für den Desktop-Browser werden vor der Installation noch vervollständigt.
 
 Die Seite **Browser** ist ein eigener Browser in der Desktop-App (Mac, Windows, Linux), neben dem, den Agenten benutzen: Öffne **Browser** in der Leiste oder gehe zu [Browser](/browser). Er gehört nur zur Desktop-App: Die Web-App in einem Browser und ein Smartphone haben keine Schaltfläche **Browser**, und die Adresse [Browser](/browser) weist dort darauf hin. Die Browser der Agenten funktionieren überall, und du kannst ihnen in ihren Sitzungen zusehen.
 
@@ -1648,6 +1648,8 @@ Dafür verlässt nichts deinen Computer, und es wird kein Modell aufgerufen. Ein
 
 ### Passwörter und Passkeys
 
+In der Tauri-Vorschau füllt der Passwort-Chip gespeicherte Zugangsdaten aus oder schlägt für eine Registrierung ein starkes Passwort vor. Nach einer erfolgreichen Anmeldung bietet die Leiste **Anzeigen**, **Speichern**, **Nicht jetzt** und **Nie für diese Website** an. Nichts wird automatisch gespeichert. Unbeantwortete Fragen bleiben höchstens 30 Minuten im Speicher und verschwinden, wenn der Tab geschlossen wird oder ein Agent die Steuerung übernimmt. Physische Sicherheitsschlüssel und Plattform-Passkeys sind in dieser Vorschau nicht verfügbar.
+
 Passwortfelder werden erneut geprüft, nachdem die Seite oder ein eingebetteter Frame dargestellt oder in der Größe geändert wurde.
 
 Hydor speichert die Passwörter, mit denen du dich anmeldest, in deinem eigenen Browser, füllt sie später wieder aus und übernimmt die Passwörter, die ein anderer Browser oder Passwortmanager exportiert hat. Das alles geschieht in der Desktop-App, auf diesem Computer; ein privater Tab speichert und füllt nichts aus.
@@ -2015,6 +2017,7 @@ Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste los
 
 ## Einen Agenten fragen
 
+- Wie speichere ich eine Anmeldung über die Passwortleiste in Tauri oder verwerfe sie?
 - Wo öffne ich meinen eigenen Browser in der Tauri-Vorschau, und welche Werkzeuge fehlen noch?
 - Wie hält Tauri einen Browser-Tab an, ohne seine Seite neu zu laden?
 - "Wie kann ich in einem Live-Bereich tippen, ohne einen anderen zu verändern?" (Wenn du die Steuerung hast, sendet jeder Bereich Eingaben nur an seinen eigenen Tab.)

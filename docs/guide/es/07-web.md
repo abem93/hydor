@@ -374,7 +374,7 @@ En la app de escritorio, el navegador de un agente no necesita la ventana de la 
 
 ## Tu propio navegador
 
-La versión preliminar de Tauri ya abre tu propio navegador con su servidor. La página en directo corresponde a la pestaña que eliges; buscar palabras y cambiar el tamaño de un panel solo afecta a esa pestaña. Sigue siendo una versión preliminar: las sugerencias de contraseñas guardadas, las extensiones y las herramientas del navegador de escritorio aún se están completando antes de instalarla.
+La versión preliminar de Tauri ya abre tu propio navegador con su servidor. La página en directo corresponde a la pestaña que eliges; buscar palabras y cambiar el tamaño de un panel solo afecta a esa pestaña. Sigue siendo una versión preliminar: las claves de acceso físicas, las extensiones y las herramientas del navegador de escritorio aún se están completando antes de instalarla.
 
 La página **Navegador** es un navegador propio dentro de la app de escritorio (Mac, Windows, Linux), junto al que usan los agentes: abre **Navegador** en la barra de iconos, o ve a [Navegador](/browser). Forma parte solo de la app de escritorio: la app web en un navegador y un teléfono no tienen el botón **Navegador**, y la dirección [Navegador](/browser) allí lo indica. Los navegadores de los agentes funcionan en todas partes, y puedes verlos en sus sesiones.
 
@@ -1648,6 +1648,8 @@ Nada sale de tu computadora por nada de esto, y no se llama a ningún modelo. Un
 
 ### Contraseñas y llaves de acceso
 
+En la versión preliminar de Tauri, el chip de contraseñas rellena un inicio de sesión guardado o sugiere una contraseña segura para registrarte. Tras iniciar sesión correctamente, la barra ofrece **Mostrar**, **Guardar**, **Ahora no** y **Nunca para este sitio**. No se guarda nada automáticamente. Las preguntas sin responder permanecen solo en memoria hasta 30 minutos y desaparecen al cerrar la pestaña o ceder el control a un agente. Las llaves de seguridad físicas y las claves de acceso de la plataforma no están disponibles en esta versión preliminar.
+
 Los campos de contraseña se vuelven a comprobar después de que la página o un marco incrustado se muestre o cambie de tamaño.
 
 Hydor guarda en tu propio navegador las contraseñas con las que inicias sesión, las vuelve a rellenar y trae las que exportó otro navegador o administrador de contraseñas. Todo ocurre en la app de escritorio, en esta computadora; una pestaña privada no guarda ni rellena nada.
@@ -2015,6 +2017,7 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 
 ## Pregunta a un agente
 
+- ¿Cómo guardo o descarto un inicio de sesión desde la barra de contraseñas en Tauri?
 - ¿Dónde abro mi navegador en la versión preliminar de Tauri y qué herramientas siguen pendientes?
 - ¿Cómo pausa Tauri una pestaña sin volver a cargar su página?
 - "¿Cómo puedo escribir en un panel en vivo sin cambiar otro?" (Cuando tienes el control, cada panel envía las entradas solo a su propia pestaña.)

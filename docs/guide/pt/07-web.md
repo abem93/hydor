@@ -374,7 +374,7 @@ No app para desktop, o navegador de um agente não precisa da janela do app: ele
 
 ## Seu próprio navegador
 
-A prévia do Tauri agora abre seu próprio navegador com o servidor do aplicativo. A página ao vivo acompanha a aba que você escolhe; buscar palavras e redimensionar um painel afeta essa aba. Ainda é uma prévia: sugestões de senhas salvas, extensões e ferramentas do navegador de desktop estão sendo concluídas antes da instalação.
+A prévia do Tauri agora abre seu próprio navegador com o servidor do aplicativo. A página ao vivo acompanha a aba que você escolhe; buscar palavras e redimensionar um painel afeta essa aba. Ainda é uma prévia: chaves de acesso físicas, extensões e ferramentas do navegador de desktop estão sendo concluídas antes da instalação.
 
 A página **Navegador** é um navegador só seu dentro do app para desktop (Mac, Windows, Linux), ao lado do que os agentes usam: abra **Navegador** na barra de ícones, ou acesse [Navegador](/browser). Ela existe apenas no app para desktop: o app web em um navegador e o celular não têm o botão **Navegador**, e o endereço [Navegador](/browser) neles avisa isso. Os navegadores dos agentes funcionam em qualquer lugar, e você pode acompanhá-los nas sessões.
 
@@ -1648,6 +1648,8 @@ Nada sai do seu computador por causa disso, e nenhum modelo é chamado. Um link 
 
 ### Senhas e chaves de acesso
 
+Na prévia do Tauri, o chip de senhas preenche um login salvo ou sugere uma senha forte para cadastro. Após um login bem-sucedido, a barra oferece **Mostrar**, **Salvar**, **Agora não** e **Nunca para este site**. Nada é salvo automaticamente. Perguntas sem resposta ficam apenas na memória por até 30 minutos e desaparecem quando a aba fecha ou um agente assume o controle. Chaves de segurança físicas e chaves de acesso da plataforma não estão disponíveis nesta prévia.
+
 Os campos de senha são verificados novamente depois que a página ou um quadro incorporado é exibido ou redimensionado.
 
 O Hydor salva no seu próprio navegador as senhas com que você entra nos sites, preenche essas senhas de novo e traz as que outro navegador ou gerenciador de senhas exportou. Tudo acontece no app para desktop, neste computador; uma aba privada não salva nem preenche nada.
@@ -2015,6 +2017,7 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 
 ## Pedir a um agente
 
+- Como salvo ou dispenso um login pela barra de senhas no Tauri?
 - Onde abro meu navegador na prévia do Tauri e quais ferramentas ainda estão sendo concluídas?
 - Como o Tauri pausa uma aba sem recarregar a página?
 - "Como posso digitar em um painel ao vivo sem alterar outro?" (Quando você tem o controle, cada painel envia as entradas apenas para a própria aba.)

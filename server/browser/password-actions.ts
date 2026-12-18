@@ -5,6 +5,7 @@ import {HttpError} from '../auth.ts';
 import type {DB} from '../db.ts';
 import {fillable,loginOrigin,readLogin,touchLogin} from './logins.ts';
 import {browserOf} from './session.ts';
+import {strongPersonalPassword} from './password-strength.ts';
 import type {Tab,TabOwner} from './tab.ts';
 export interface PasswordBrowser extends TabOwner {
   key:string; driver:'user'|'agent'; closed:boolean; tabs:Tab[];
@@ -35,4 +36,14 @@ export async function fillPersonalLogin(db:DB,target:unknown,id:unknown,browser:
   if(ownTab(target,browser)!==tab||origin(tab.url)!==origin(savedOrigin))throw new HttpError(409,'The personal browser tab changed');
   if(filled>0)touchLogin(db,id);
   return {filled};
+}
+
+export async function suggestPersonalPassword(target:unknown,browser:PasswordBrowser|undefined=browserOf(BROWSING_KEY)):Promise<{filled:number}>{
+ const tab=ownTab(target,browser),url=tab.url,document=tab.passwordDocument();
+ if(!fillable(url)||!tab.passwordForm().signup)throw new HttpError(409,'Open a new-password form first');
+ const password=await strongPersonalPassword(tab.passwordRules());
+ if(ownTab(target,browser)!==tab||tab.url!==url||tab.passwordDocument()!==document)throw new HttpError(409,'The personal browser document changed');
+ const filled=await tab.fillPassword({url,username:'',password},true);
+ if(ownTab(target,browser)!==tab||tab.url!==url)throw new HttpError(409,'The personal browser tab changed');
+ return {filled};
 }

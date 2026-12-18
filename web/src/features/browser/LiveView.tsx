@@ -182,7 +182,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
 
   // A computer's keyboard: keys go to the page as they are (the app's own shortcuts wait).
   const keyDown = (e: React.KeyboardEvent) => {
-    if (!driving || !has || e.target === kb.current) return;
+    if (e.defaultPrevented || !driving || !has || e.target === kb.current) return;
     if ((e.metaKey || e.ctrlKey) && (e.key === 'v' || e.key === 'V')) return; // paste comes as text
     e.preventDefault();
     e.stopPropagation();
@@ -191,7 +191,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
     send.push({ t: 'key', type: 'down', key: e.key, code: e.code, keyCode: e.keyCode, text, mods: m });
   };
   const keyUp = (e: React.KeyboardEvent) => {
-    if (!driving || !has || e.target === kb.current) return;
+    if (e.defaultPrevented || !driving || !has || e.target === kb.current) return;
     e.preventDefault();
     send.push({ t: 'key', type: 'up', key: e.key, code: e.code, keyCode: e.keyCode, mods: mods(e) });
   };
@@ -227,6 +227,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
   return (
     <div
       ref={box}
+      data-browser-live
       tabIndex={driving ? 0 : -1}
       onKeyDown={keyDown}
       onKeyUp={keyUp}

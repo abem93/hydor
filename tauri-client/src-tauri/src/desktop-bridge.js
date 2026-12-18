@@ -13,7 +13,66 @@
     if (event.kind === 'open' && typeof event.value === 'string') noticeHandlers.open(event.value);
   };
   window.addEventListener('__hydorNativeNotice', event => receive(event.detail));
+  let passwordTail = Promise.resolve(), passwordQueued = 0, snapshot;
+  const passwordCall = (op, fields = {}) => {
+    if (!own()) return Promise.reject(new Error('Saved passwords belong to this Mac’s own page'));
+    if (passwordQueued >= 8) return Promise.reject(new Error('Too many saved-password actions are waiting'));
+    passwordQueued++;
+    const result = passwordTail.then(() => invoke('password_action', {op, fields})).then(value => {
+      if (!own()) throw new Error('The owned app page changed');
+      return value;
+    }).finally(() => passwordQueued--);
+    passwordTail = result.catch(() => {});
+    return result;
+  };
+  const listeners = {tab:new Set(),pending:new Set(),gone:new Set()};
+  let passwordTimer, oldTabs = new Map(), oldPending = new Map();
+  const emitPassword = (kind, value) => { if (own()) for (const fn of listeners[kind]) { try { fn(value); } catch {} } };
+  const passwordSnapshot = () => {
+    if (snapshot) return snapshot;
+    snapshot = passwordCall('pending-state').then(state => {
+      if (!own()) throw new Error('The owned app page changed');
+      const tabs = new Map(state.tabs.map(tab => [tab.target,tab])), pending = new Map(state.pending.map(p => [p.id,p]));
+      for (const [id,tab] of tabs) if (JSON.stringify(tab) !== JSON.stringify(oldTabs.get(id))) emitPassword('tab',tab);
+      for (const [id,tab] of oldTabs) if (!tabs.has(id)) emitPassword('tab',{...tab,password:false,signup:false});
+      for (const [id,p] of pending) if (JSON.stringify(p) !== JSON.stringify(oldPending.get(id))) emitPassword('pending',p);
+      for (const id of oldPending.keys()) if (!pending.has(id)) emitPassword('gone',{id});
+      oldTabs = tabs; oldPending = pending; return state;
+    }).finally(() => { snapshot = undefined; });
+    return snapshot;
+  };
+  const listenPassword = (kind, fn) => {
+    if (!own() || typeof fn !== 'function') return () => {};
+    if (Object.values(listeners).reduce((n,set) => n + set.size,0) >= 128) throw new Error('Too many saved-password listeners');
+    listeners[kind].add(fn);
+    const poll = () => { if (own() && !passwordQueued) void passwordSnapshot().catch(() => {}); };
+    if (!passwordTimer) { passwordTimer = setInterval(poll,1000); poll(); }
+    return () => {
+      listeners[kind].delete(fn);
+      if (!Object.values(listeners).some(set => set.size)) { clearInterval(passwordTimer); passwordTimer = undefined; oldTabs.clear(); oldPending.clear(); }
+    };
+  };
+  const passwords = Object.freeze({
+    tab: target => passwordCall('tab',{target:String(target)}),
+    onTab: fn => listenPassword('tab',fn),
+    pending: () => passwordSnapshot().then(state => state.pending),
+    onPending: fn => listenPassword('pending',fn),
+    onPendingGone: fn => listenPassword('gone',fn),
+    pendingShow: id => passwordCall('pending-show',{id:String(id)}),
+    pendingSave: (id,username,password) => passwordCall('pending-save',{id:String(id),...(typeof username === 'string' ? {username} : {}),...(typeof password === 'string' ? {password} : {})}),
+    pendingNever: id => passwordCall('pending-never',{id:String(id)}),
+    pendingDismiss: id => passwordCall('pending-dismiss',{id:String(id)}),
+    fill: (target,id) => passwordCall('fill',{target:String(target),id:String(id)}),
+    suggest: target => passwordCall('suggest',{target:String(target)}),
+    reveal: id => passwordCall('reveal',{id:String(id)}),
+    copy: (id,what) => passwordCall('copy',{id:String(id),what:what === 'username' ? 'username' : 'password'}),
+    save: fields => passwordCall('save',fields && typeof fields === 'object' ? {...fields} : {}),
+    importPick: () => passwordCall('import-pick'),
+    importTrash: token => passwordCall('import-trash',{token:String(token)}),
+    passkeys: () => passwordCall('passkeys'),
+  });
   Object.defineProperty(window, 'hydorDesktop', { value: Object.freeze({
+    get passwords() { return own() ? passwords : undefined; },
     get browserMode() { return own() ? 'streamed' : undefined; },
     vault: Object.freeze({
       state: () => invoke('vault_action', {op:'state',on:null}),

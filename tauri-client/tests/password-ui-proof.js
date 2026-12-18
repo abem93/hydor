@@ -6,7 +6,7 @@
  const invoke=(op,fields)=>window.__TAURI_INTERNALS__.invoke('password_action',{op,fields});
  try{
   await wait(async()=>{try{return(await fetch('/api/sessions')).ok;}catch{return false;}},'automatic private sign-in');
-  assert(!window.hydorDesktop.passwords,'unfinished full password bridge remains gated');
+  assert(Object.isFrozen(window.hydorDesktop.passwords)&&Object.keys(window.hydorDesktop.passwords).length===17,'complete native saved-password action interface');
   if(sessionStorage.getItem('native-password-id')){
    const id=sessionStorage.getItem('native-password-id');
    assert(await invoke('reveal',{id})==='generated-native-password-edited','saved login survives UI reload');
