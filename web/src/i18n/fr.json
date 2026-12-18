@@ -34941,5 +34941,17 @@
   "The tab changed while deleting site data": "L’onglet a changé pendant la suppression des données du site",
   "This page has no site data to delete": "Cette page n’a pas de données de site à supprimer",
   "Saved source-control accounts could not be read": "Les comptes de gestion de versions enregistrés n’ont pas pu être lus",
-  "Source-control accounts changed in another app; stop it and restore a compatible backup": "Les comptes de gestion de versions ont changé dans une autre application ; arrêtez-la et restaurez une sauvegarde compatible"
+  "Source-control accounts changed in another app; stop it and restore a compatible backup": "Les comptes de gestion de versions ont changé dans une autre application ; arrêtez-la et restaurez une sauvegarde compatible",
+  "Extension signature verification is busy": "La vérification de la signature de l’extension est occupée",
+  "The extension file changed after signature verification": "Le fichier de l’extension a changé après la vérification de sa signature",
+  "The extension file changed during signature verification": "Le fichier de l’extension a changé pendant la vérification de sa signature",
+  "The extension file could not be verified": "Impossible de vérifier le fichier de l’extension",
+  "The extension file has an invalid signature header": "Le fichier de l’extension contient un en-tête de signature non valide",
+  "The extension file has no signed archive": "Le fichier de l’extension ne contient aucune archive signée",
+  "The extension file is damaged or too big": "Le fichier de l’extension est endommagé ou trop volumineux",
+  "The extension file’s signature is invalid": "La signature du fichier de l’extension n’est pas valide",
+  "The extension signature reply was invalid": "La réponse de vérification de la signature n’était pas valide",
+  "The extension signature verification took too long": "La vérification de la signature de l’extension a pris trop de temps",
+  "The extension signature verifier could not stop": "Impossible d’arrêter le vérificateur de signatures d’extensions",
+  "The extension signature verifier stopped": "Le vérificateur de signatures d’extensions s’est arrêté"
 }

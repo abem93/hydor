@@ -1782,6 +1782,8 @@ Para trazer um arquivo, pressione **De um arquivo** e escolha um arquivo de favo
 
 ## Extensões do Chrome
 
+O Hydor verifica as assinaturas dos pacotes CRX2 e CRX3 baixados antes de instalá-los. Uma assinatura inválida, um download alterado ou um pacote danificado mantém a extensão anterior. Uma pasta que você carrega é código-fonte local, não um pacote assinado da loja.
+
 Seu próprio navegador pode executar extensões do Chrome: um gerenciador de senhas, um modo escuro, um tradutor. Pressione **Menu** (⋯) → **Extensões**, ou vá para [Extensões](/browser?panel=extensions). As extensões são executadas no navegador do próprio app para desktop. Em outros lugares, o painel as mantém e avisa isso (“As extensões são executadas no navegador do próprio app para desktop. Elas ficam guardadas aqui e são executadas lá.”). Uma extensão funciona com os seus logins e pode ler os sites que ela pede, então adicione apenas extensões em que você confia.
 
 ### Adicionar uma extensão
@@ -2140,4 +2142,5 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 - “Por que a prévia de importação ainda mostra o conteúdo antigo?” (ela usa a cópia feita quando você escolheu o arquivo; escolha-o novamente para usar a versão editada, sem enviar o conteúdo a um agente)
 
 - Como anoto uma página no Tauri e quando devo recomeçar?
+- Por que uma extensão baixada foi recusada e minha versão anterior continua lá?
 - “Excluir os dados de alice.github.io encerra minha sessão em bob.github.io?” (Não: os sites hospedados ficam separados.)

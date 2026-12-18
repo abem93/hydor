@@ -36768,5 +36768,17 @@
   "The tab changed while deleting site data": "Το tab άλλαξε κατά τη διαγραφή δεδομένων ιστοτόπου",
   "This page has no site data to delete": "Αυτή η σελίδα δεν έχει δεδομένα ιστοτόπου για διαγραφή",
   "Saved source-control accounts could not be read": "Δεν ήταν δυνατή η ανάγνωση των αποθηκευμένων λογαριασμών ελέγχου εκδόσεων",
-  "Source-control accounts changed in another app; stop it and restore a compatible backup": "Οι λογαριασμοί ελέγχου εκδόσεων άλλαξαν σε άλλη εφαρμογή· κλείστε την και επαναφέρετε ένα συμβατό αντίγραφο ασφαλείας"
+  "Source-control accounts changed in another app; stop it and restore a compatible backup": "Οι λογαριασμοί ελέγχου εκδόσεων άλλαξαν σε άλλη εφαρμογή· κλείστε την και επαναφέρετε ένα συμβατό αντίγραφο ασφαλείας",
+  "Extension signature verification is busy": "Η επαλήθευση της υπογραφής επέκτασης είναι απασχολημένη",
+  "The extension file changed after signature verification": "Το αρχείο επέκτασης άλλαξε μετά την επαλήθευση της υπογραφής",
+  "The extension file changed during signature verification": "Το αρχείο επέκτασης άλλαξε κατά την επαλήθευση της υπογραφής",
+  "The extension file could not be verified": "Δεν ήταν δυνατή η επαλήθευση του αρχείου επέκτασης",
+  "The extension file has an invalid signature header": "Το αρχείο επέκτασης έχει μη έγκυρη κεφαλίδα υπογραφής",
+  "The extension file has no signed archive": "Το αρχείο επέκτασης δεν περιέχει υπογεγραμμένο συμπιεσμένο αρχείο",
+  "The extension file is damaged or too big": "Το αρχείο επέκτασης είναι κατεστραμμένο ή πολύ μεγάλο",
+  "The extension file’s signature is invalid": "Η υπογραφή του αρχείου επέκτασης δεν είναι έγκυρη",
+  "The extension signature reply was invalid": "Η απάντηση επαλήθευσης της υπογραφής δεν ήταν έγκυρη",
+  "The extension signature verification took too long": "Η επαλήθευση της υπογραφής επέκτασης διήρκεσε υπερβολικά",
+  "The extension signature verifier could not stop": "Δεν ήταν δυνατή η διακοπή του επαληθευτή υπογραφών επεκτάσεων",
+  "The extension signature verifier stopped": "Ο επαληθευτής υπογραφών επεκτάσεων σταμάτησε"
 }

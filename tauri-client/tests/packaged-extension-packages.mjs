@@ -1,0 +1,22 @@
+// Packaged Node and verifier only; public test archives are verified, never installed or executed.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import crypto from 'node:crypto';
+import {spawnSync,execFileSync} from 'node:child_process';
+import {pathToFileURL,fileURLToPath} from 'node:url';
+assert.equal(process.env.HYDOR_TEST_NO_KEYCHAIN,'1','Package verification fixture must exclude Keychain');
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),runtime=process.env.HYDOR_TEST_RUNTIME||path.join(root,'tauri-client/src-tauri/target/release/bundle/macos/Hydor Tauri.app/Contents/Resources/runtime');
+const manifest=JSON.parse(fs.readFileSync(path.join(runtime,'runtime.json'),'utf8')),name='server/server/browser/crx-format.cjs',module=path.join(runtime,name);
+const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');assert.equal(sha(fs.readFileSync(module)),manifest.critical[name]);assert.equal(fileURLToPath(new URL('../../server/browser/crx-format.cjs',pathToFileURL(path.join(runtime,'server/dist/server/index.js')))),module);
+const archive=path.join(runtime,manifest.source.archive);assert.equal(sha(fs.readFileSync(archive)),manifest.source.sha256);
+const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-packaged-crx-'));for(const name of ['home','data','claude','codex'])fs.mkdirSync(path.join(scratch,name),{mode:0o700});
+const vector=execFileSync('/usr/bin/tar',['-xOf',archive,'server/browser/fixtures/crx-authentication/valid_no_publisher.crx3'],{maxBuffer:1024*1024});assert.equal(sha(vector),'d033c510f9e4ee081ccb60ea2bf530dc2e5cb0e71085b55503c8b13b74515fe4');
+const good=path.join(scratch,'generated-valid.crx'),bad=path.join(scratch,'generated-modified.crx');fs.writeFileSync(good,vector,{mode:0o600});const changed=Buffer.from(vector);changed[changed.length-1]^=1;fs.writeFileSync(bad,changed,{mode:0o600});
+const code=String.raw`const assert=require('node:assert/strict');const {Worker}=require('node:worker_threads');
+const verify=file=>new Promise((resolve,reject)=>{const worker=new Worker("const {parentPort,workerData}=require('node:worker_threads');try{parentPort.postMessage({value:require(workerData.module).readCrx(workerData.file)});}catch(error){parentPort.postMessage({error:error.message});}",{eval:true,workerData:{module:process.argv[1],file},env:{},execArgv:[],resourceLimits:{maxOldGenerationSizeMb:32,maxYoungGenerationSizeMb:8,stackSizeMb:2}});const timer=setTimeout(()=>{void worker.terminate();reject(Error('Verifier fixture timeout'));},5000);worker.once('message',async value=>{clearTimeout(timer);await worker.terminate();resolve(value);});worker.once('error',error=>{clearTimeout(timer);reject(error);});});
+(async()=>{const valid=await verify(process.argv[2]);assert.equal(valid.value?.id,'ojjgnpkioondelmggbekfhllhdaimnho');const bad=await verify(process.argv[3]);assert.match(bad.error,/signature/i);console.log(JSON.stringify({ok:true,validIdentity:true,tamperedArchiveRefused:true,workerCompleted:true}));})().catch(error=>{console.error(error);process.exitCode=1;});`;
+const env={PATH:path.join(runtime,'node/bin')+':/usr/bin:/bin',HOME:path.join(scratch,'home'),DATA_DIR:path.join(scratch,'data'),CLAUDE_CONFIG_DIR:path.join(scratch,'claude'),CODEX_HOME:path.join(scratch,'codex'),TMPDIR:scratch,CUDA_VISIBLE_DEVICES:''};
+const result=spawnSync(path.join(runtime,'node/bin/node'),['-e',code,module,good,bad],{cwd:scratch,env,encoding:'utf8',timeout:15000});assert.equal(result.status,0,result.stderr);const data=JSON.parse(result.stdout);assert.equal(data.ok,true);
+const proof=path.join(scratch,'proof.json');fs.writeFileSync(proof,JSON.stringify({...data,sourceCommit:manifest.source.base,criticalModuleVerified:true,sourceArchiveVerified:true,sourceOnlyFixture:true,extensionInstalled:false,applicationLaunched:false,keychainUsed:false},null,2)+'\n');console.log('PASS packaged extension authentication: bundled Node/worker/module, authenticated identity, changed archive refusal, critical/source hashes; no install or browser execution.');console.log('Proof:',proof);

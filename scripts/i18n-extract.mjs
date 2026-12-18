@@ -391,6 +391,12 @@ for (const f of files(path.join(ROOT, 'server'), /\.ts$/)) {
   for (const m of src.matchAll(/new HttpError\(\s*\d+\s*,\s*((['"`])(?:(?!\2)[^\\]|\\.)*\2)/g)) for (const s of literals(m[1])) add(s, where);
   if (!/(^|\/)(tools|mcp|cli)\.ts$|^server\/pages\/actions\.ts$/.test(where.split(path.sep).join('/'))) for (const m of src.matchAll(/new Error\(\s*((['"`])(?:(?!\2)[^\\]|\\.)*\2)/g)) for (const s of literals(m[1])) add(s, where);
 }
+// The isolated CRX worker uses a canonical CommonJS verifier; only its public errors reach toasts.
+{
+  const where = 'server/browser/crx-format.cjs';
+  const src = fs.readFileSync(path.join(ROOT, where), 'utf8');
+  for (const m of src.matchAll(/new HttpError\(\s*\d+\s*,\s*((['"`])(?:(?!\2)[^\\]|\\.)*\2)/g)) for (const s of literals(m[1])) add(s, where);
+}
 // Structured failures also reach the UI without a direct HttpError literal. Restrict extraction to their
 // message statements and the phone-readiness helper, leaving the refresh agent's prompts out of the catalog.
 // The existing literal scanner keeps nested template values and their visible conditional fragments intact.

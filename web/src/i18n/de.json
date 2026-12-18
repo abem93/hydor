@@ -35666,5 +35666,17 @@
   "The tab changed while deleting site data": "Der Tab hat sich beim Löschen der Websitedaten geändert",
   "This page has no site data to delete": "Diese Seite hat keine Websitedaten zum Löschen",
   "Saved source-control accounts could not be read": "Gespeicherte Konten der Quellcodeverwaltung konnten nicht gelesen werden",
-  "Source-control accounts changed in another app; stop it and restore a compatible backup": "Konten der Quellcodeverwaltung wurden in einer anderen App geändert; beende sie und stelle eine kompatible Sicherung wieder her"
+  "Source-control accounts changed in another app; stop it and restore a compatible backup": "Konten der Quellcodeverwaltung wurden in einer anderen App geändert; beende sie und stelle eine kompatible Sicherung wieder her",
+  "Extension signature verification is busy": "Die Prüfung der Erweiterungssignatur ist ausgelastet",
+  "The extension file changed after signature verification": "Die Erweiterungsdatei wurde nach der Signaturprüfung geändert",
+  "The extension file changed during signature verification": "Die Erweiterungsdatei wurde während der Signaturprüfung geändert",
+  "The extension file could not be verified": "Die Erweiterungsdatei konnte nicht geprüft werden",
+  "The extension file has an invalid signature header": "Die Erweiterungsdatei hat einen ungültigen Signaturkopf",
+  "The extension file has no signed archive": "Die Erweiterungsdatei enthält kein signiertes Archiv",
+  "The extension file is damaged or too big": "Die Erweiterungsdatei ist beschädigt oder zu groß",
+  "The extension file’s signature is invalid": "Die Signatur der Erweiterungsdatei ist ungültig",
+  "The extension signature reply was invalid": "Die Antwort der Signaturprüfung war ungültig",
+  "The extension signature verification took too long": "Die Prüfung der Erweiterungssignatur hat zu lange gedauert",
+  "The extension signature verifier could not stop": "Die Prüfung der Erweiterungssignatur konnte nicht beendet werden",
+  "The extension signature verifier stopped": "Die Prüfung der Erweiterungssignatur wurde beendet"
 }

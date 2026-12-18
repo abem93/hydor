@@ -9,6 +9,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import {authenticateCrx} from './crx-auth.ts';
+export {readCrx,type CrxInfo} from './crx-auth.ts';
 import type { BrowserExtension, ExtensionSource, ExtensionsState } from '../../shared/browser.ts';
 import { HttpError } from '../auth.ts';
 import { kvGet, kvSet, type DB } from '../db.ts';
@@ -283,90 +285,6 @@ const partFolder = (id: string) => {
 
 // ---- the CRX file ----------------------------------------------------------------------------------------------
 
-/** A protobuf message's fields: only varints and length-delimited ones matter here; the rest are skipped. */
-function fields(buf: Buffer): { no: number; bytes?: Buffer; num?: number }[] {
-  const out: { no: number; bytes?: Buffer; num?: number }[] = [];
-  let p = 0;
-  const varint = () => {
-    let v = 0;
-    for (let shift = 0; ; shift += 7) {
-      if (p >= buf.length || shift > 49) throw new Error('Damaged header');
-      const b = buf[p++];
-      v += (b & 0x7f) * 2 ** shift;
-      if (!(b & 0x80)) return v;
-    }
-  };
-  while (p < buf.length) {
-    const tag = varint();
-    const no = Math.floor(tag / 8);
-    const wire = tag % 8;
-    if (wire === 0) out.push({ no, num: varint() });
-    else if (wire === 2) {
-      const n = varint();
-      if (p + n > buf.length) throw new Error('Damaged header');
-      out.push({ no, bytes: buf.subarray(p, p + n) });
-      p += n;
-    } else if (wire === 1) p += 8;
-    else if (wire === 5) p += 4;
-    else throw new Error('Damaged header');
-  }
-  return out;
-}
-
-export interface CrxInfo {
-  /** Where the zip starts in the file. */
-  zipStart: number;
-  /** The id the file says it is for, from the public key that signed it. */
-  id: string;
-  /** That key, DER. */
-  key: Buffer;
-}
-
-/** Reads a CRX file's header (version 2 or 3) and finds the key of its id. */
-export function readCrx(file: string): CrxInfo {
-  const fd = fs.openSync(file, 'r');
-  try {
-    const head = Buffer.alloc(16);
-    const got = fs.readSync(fd, head, 0, 16, 0);
-    if (got < 12 || head.toString('latin1', 0, 4) !== 'Cr24') throw new HttpError(400, 'That is not a Chrome extension file');
-    const version = head.readUInt32LE(4);
-    if (version === 2) {
-      const keyLen = head.readUInt32LE(8);
-      const sigLen = head.readUInt32LE(12);
-      if (keyLen > 10_000 || sigLen > 10_000) throw new HttpError(400, 'The extension file is damaged');
-      const key = Buffer.alloc(keyLen);
-      fs.readSync(fd, key, 0, keyLen, 16);
-      return { zipStart: 16 + keyLen + sigLen, id: idFromKey(key), key };
-    }
-    if (version !== 3) throw new HttpError(400, `This extension file’s format (${version}) is not supported`);
-    const len = head.readUInt32LE(8);
-    if (len > 1_000_000) throw new HttpError(400, 'The extension file is damaged');
-    const header = Buffer.alloc(len);
-    fs.readSync(fd, header, 0, len, 12);
-    let top;
-    let crxId: Buffer | undefined;
-    const keys: Buffer[] = [];
-    try {
-      top = fields(header);
-      for (const f of top) {
-        if ((f.no === 2 || f.no === 3) && f.bytes) {
-          const k = fields(f.bytes).find((x) => x.no === 1)?.bytes;
-          if (k) keys.push(k);
-        } else if (f.no === 10000 && f.bytes) crxId = fields(f.bytes).find((x) => x.no === 1)?.bytes;
-      }
-    } catch {
-      throw new HttpError(400, 'The extension file is damaged');
-    }
-    if (!crxId || crxId.length !== 16) throw new HttpError(400, 'The extension file says nothing of its id');
-    const want = letters(crxId);
-    const key = keys.find((k) => idFromKey(k) === want);
-    if (!key) throw new HttpError(400, 'The extension file’s id does not match its key');
-    return { zipStart: 12 + len, id: want, key };
-  } finally {
-    fs.closeSync(fd);
-  }
-}
-
 /**
  * Unpacks a CRX file as the extension with `id` (refusing a file made for another), writing its public key into the
  * manifest so the browser gives it that same id.
@@ -374,12 +292,22 @@ export function readCrx(file: string): CrxInfo {
 export function installCrxFile(db: DB, file: string, id: string): Promise<BrowserExtension> {
   return (async () => {
     if (!ID_RE.test(id)) throw new HttpError(400, 'That is not an extension id: it is 32 letters from a to p');
-    const crx = readCrx(file);
+    const crx = await authenticateCrx(file);
     if (crx.id !== id) throw new HttpError(400, 'That file is for a different extension than the one asked for');
     const part = partFolder(id);
     const zip = path.join(part, '.crx.zip');
     try {
-      await pipeline(fs.createReadStream(file, { start: crx.zipStart }), fs.createWriteStream(zip, { mode: 0o600 }));
+      const fd = fs.openSync(file, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK);
+      let input: fs.ReadStream;
+      try {
+        const stat = fs.fstatSync(fd);
+        if (!stat.isFile() || stat.size !== crx.zipStart + crx.zipBytes) throw new HttpError(400, 'The extension file changed after signature verification');
+        input = fs.createReadStream(file, { fd, start: crx.zipStart });
+      } catch (error) {fs.closeSync(fd);throw error;}
+      const copied = crypto.createHash('sha256');let bytes = 0;
+      input.on('data', chunk => {bytes += chunk.length;if (bytes > crx.zipBytes) input.destroy(new HttpError(400, 'The extension file changed after signature verification'));else copied.update(chunk);});
+      await pipeline(input, fs.createWriteStream(zip, { mode: 0o600, flags: 'wx' }));
+      if (bytes !== crx.zipBytes || copied.digest('hex') !== crx.zipSha256) throw new HttpError(400, 'The extension file changed after signature verification');
       const out = path.join(part, 'files');
       try {
         // An extension has no business with links, and 500 MB is more than any of them unpacks to.

@@ -76,6 +76,7 @@ tar -cf - \
   dist/server dist/web \
   server/find/shipped-vectors.json server/webapps/services.json server/memory/embed_worker.py server/images/picture_worker.py server/documents/pdf/fonts \
   server/computer/x11-helper.py server/computer/windows-helper.cs \
+  server/browser/crx-format.cjs \
   scripts/agent-tools/bin scripts/agent-tools/lib \
   web/src/i18n docs/guide catalog skills plugins |
   tar -xf - -C "$out/server"

@@ -14,6 +14,7 @@ import Fastify from 'fastify';
 import { HttpError } from '../auth.ts';
 import { openDb, kvGet, kvSet } from '../db.ts';
 import { unzip } from './chrome.ts';
+import {authenticateCrx} from './crx-auth.ts';
 import type { Deps } from '../features/types.ts';
 
 if (!process.env.DATA_DIR?.startsWith('/tmp/')) {
@@ -95,27 +96,23 @@ const varint = (n: number) => {
 /** A length-delimited protobuf field. */
 const field = (no: number, bytes: Buffer) => Buffer.concat([varint(no * 8 + 2), varint(bytes.length), bytes]);
 
-const newKey = () => crypto.generateKeyPairSync('rsa', { modulusLength: 2048 }).publicKey.export({ type: 'spki', format: 'der' }) as Buffer;
+const privateKeys = new Map<string, crypto.KeyObject>();
+const newKey = () => {const pair = crypto.generateKeyPairSync('rsa', {modulusLength:2048});const der = pair.publicKey.export({type:'spki', format:'der'}) as Buffer;privateKeys.set(der.toString('base64'), pair.privateKey);return der;};
 const idOf = (der: Buffer) => ex.idFromKey(der);
 
 function crx3(zip: Buffer, key: Buffer, decoy = newKey(), claimed = key): Buffer {
-  const proof = (k: Buffer) => Buffer.concat([field(1, k), field(2, crypto.randomBytes(64))]);
-  const crxId = crypto.createHash('sha256').update(claimed).digest().subarray(0, 16);
-  const header = Buffer.concat([field(2, proof(decoy)), field(2, proof(key)), field(3, proof(newKey())), field(10000, field(1, crxId))]);
-  const head = Buffer.alloc(12);
-  head.write('Cr24', 0, 'latin1');
-  head.writeUInt32LE(3, 4);
-  head.writeUInt32LE(header.length, 8);
+  const crxId = crypto.createHash('sha256').update(claimed).digest().subarray(0, 16), signed = field(1, crxId), length = Buffer.alloc(4);length.writeUInt32LE(signed.length);
+  const data = Buffer.concat([Buffer.from('CRX3 SignedData\0'), length, signed, zip]);
+  const proof = (key: Buffer) => Buffer.concat([field(1, key), field(2, crypto.sign('sha256', data, privateKeys.get(key.toString('base64'))!))]);
+  const ec = crypto.generateKeyPairSync('ec', {namedCurve:'prime256v1'}), ecKey = ec.publicKey.export({type:'spki',format:'der'}) as Buffer;
+  const header = Buffer.concat([field(2, proof(decoy)), field(2, proof(key)), field(3, Buffer.concat([field(1, ecKey), field(2, crypto.sign('sha256', data, ec.privateKey))])), field(10000, signed)]);
+  const head = Buffer.alloc(12);head.write('Cr24', 0, 'latin1');head.writeUInt32LE(3, 4);head.writeUInt32LE(header.length, 8);
   return Buffer.concat([head, header, zip]);
 }
 function crx2(zip: Buffer, key: Buffer): Buffer {
-  const sig = crypto.randomBytes(128);
-  const head = Buffer.alloc(16);
-  head.write('Cr24', 0, 'latin1');
-  head.writeUInt32LE(2, 4);
-  head.writeUInt32LE(key.length, 8);
-  head.writeUInt32LE(sig.length, 12);
-  return Buffer.concat([head, key, sig, zip]);
+  const signature = crypto.sign('sha1', zip, privateKeys.get(key.toString('base64'))!);
+  const head = Buffer.alloc(16);head.write('Cr24', 0, 'latin1');head.writeUInt32LE(2, 4);head.writeUInt32LE(key.length, 8);head.writeUInt32LE(signature.length, 12);
+  return Buffer.concat([head, key, signature, zip]);
 }
 
 const manifest = (over: Record<string, unknown> = {}) => ({ manifest_version: 3, name: 'Sample', version: '1.2.3', ...over });
@@ -215,6 +212,76 @@ test('unzip: links are refused without links, and the total size is capped', asy
   await assert.rejects(unzip(big, path.join(dir, 'c'), { maxBytes: 5000 }), /more than/);
   await unzip(big, path.join(dir, 'd'), { maxBytes: 6000 });
   assert.equal(fs.readFileSync(path.join(dir, 'd', 'b.txt'), 'utf8').length, 3000);
+});
+
+test('authenticates independently produced Chromium package vectors without installing them', () => {
+  const root = path.resolve('server/browser/fixtures/crx-authentication');
+  const origin = JSON.parse(fs.readFileSync(path.join(root, 'ORIGIN.json'), 'utf8'));
+  for (const vector of origin.vectors) {
+    const file = path.join(root, vector.file);
+    assert.equal(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'), vector.sha256);
+    if (vector.file === 'unsigned.crx3') {assert.throws(() => ex.readCrx(file), /key|signature|signed/i);continue;}
+    const info = ex.readCrx(file);assert.match(info.id, /^[a-p]{32}$/);assert.equal(info.zipSha256.length, 64);
+    if (vector.file === 'valid_no_publisher.crx3') assert.equal(info.id, 'ojjgnpkioondelmggbekfhllhdaimnho');
+    if (vector.file === 'valid_test_publisher.crx3') assert.equal(info.id, 'jlnmailbicnpnbggmhfebbomaddckncf');
+  }
+});
+
+test('invalid package signatures are refused before registry or filesystem changes', async () => {
+  const key = newKey(), id = idOf(key);
+  const signed = field(1, crypto.createHash('sha256').update(key).digest().subarray(0, 16));
+  const proof = Buffer.concat([field(1, key), field(2, Buffer.alloc(256))]);
+  const header = Buffer.concat([field(2, proof), field(10000, signed)]);
+  const head = Buffer.alloc(12);head.write('Cr24');head.writeUInt32LE(3, 4);head.writeUInt32LE(header.length, 8);
+  const file = path.join(tmp, 'generated-invalid-signature.crx');
+  fs.writeFileSync(file, Buffer.concat([head, header, makeZip({'manifest.json': JSON.stringify(manifest({name:'Generated signature fixture'}))})]));
+  const before = kvGet(db, 'browser.extensions');
+  await assert.rejects(ex.installCrxFile(db, file, id), /signature/i);
+  assert.equal(kvGet(db, 'browser.extensions'), before);
+  assert(!fs.existsSync(path.join(ex.EXTENSIONS_DIR, id)), 'Unverified packages are never staged');
+});
+
+test('archive tampering and changed copies preserve the previous extension', async () => {
+  const key = newKey(), id = idOf(key), file = path.join(tmp, 'generated-retention.crx');
+  fs.writeFileSync(file, crx3(makeZip({'manifest.json': JSON.stringify(manifest({version:'1.0'}))}), key));
+  await ex.installCrxFile(db, file, id);const before = kvGet(db, 'browser.extensions'), old = fs.readFileSync(path.join(ex.EXTENSIONS_DIR, id, '1.0', 'manifest.json'));
+  for (const pack of [crx2, crx3]) {
+    const bytes = pack(makeZip({'manifest.json': JSON.stringify(manifest({version:'2.0'}))}), key);bytes[bytes.length - 1] ^= 1;fs.writeFileSync(file, bytes);
+    await assert.rejects(ex.installCrxFile(db, file, id), /signature/i);
+    assert.equal(kvGet(db, 'browser.extensions'), before);assert(fs.readFileSync(path.join(ex.EXTENSIONS_DIR, id, '1.0', 'manifest.json')).equals(old));
+  }
+  fs.writeFileSync(file, crx3(makeZip({'manifest.json': JSON.stringify(manifest({version:'2.0'}))}), key));
+  const create = fs.createReadStream;
+  try {
+    fs.createReadStream = ((...args: Parameters<typeof fs.createReadStream>) => {if (args[0] === file) fs.appendFileSync(file, Buffer.from([0]));return create(...args);}) as typeof fs.createReadStream;
+    await assert.rejects(ex.installCrxFile(db, file, id), /changed after signature verification/);
+  } finally {fs.createReadStream = create;}
+  assert.equal(kvGet(db, 'browser.extensions'), before);assert(fs.readFileSync(path.join(ex.EXTENSIONS_DIR, id, '1.0', 'manifest.json')).equals(old));
+  await call('DELETE', `/api/browser/extensions/${id}`);
+});
+
+test('signature workers retain server responsiveness and bound concurrent requests', async () => {
+  const key = newKey(), file = path.join(tmp, 'generated-worker-signature.crx');fs.writeFileSync(file, crx3(makeZip({'manifest.json': JSON.stringify(manifest())}), key));
+  let ticked = false;const timer = setTimeout(() => {ticked = true;}, 0);
+  try {
+    const first = authenticateCrx(file), second = authenticateCrx(file);
+    await assert.rejects(authenticateCrx(file), error => error instanceof HttpError && error.status === 429);
+    const results = await Promise.all([first, second]);assert(results.every(info => info.id === idOf(key) && Buffer.isBuffer(info.key)));assert(ticked, 'Timers run while package authentication is pending');
+    assert.equal((await authenticateCrx(file)).id, idOf(key), 'Slots are reusable after worker termination');
+  } finally {clearTimeout(timer);}
+});
+
+test('signature inputs have file, length and proof bounds', () => {
+  const key = newKey(), file = path.join(tmp, 'generated-header-bounds.crx');
+  const valid = crx3(makeZip({'manifest.json': JSON.stringify(manifest())}), key);
+  for (const bytes of [valid.subarray(0, 10), valid.subarray(0, 20), (() => {const b = Buffer.from(valid);b.writeUInt32LE(1_000_001, 8);return b;})()]) {
+    fs.writeFileSync(file, bytes);assert.throws(() => ex.readCrx(file));
+  }
+  const signed = field(1, crypto.createHash('sha256').update(key).digest().subarray(0, 16));
+  const ambiguous = Buffer.concat([field(10000, signed), field(10000, signed)]), head = Buffer.alloc(12);head.write('Cr24');head.writeUInt32LE(3, 4);head.writeUInt32LE(ambiguous.length, 8);
+  fs.writeFileSync(file, Buffer.concat([head, ambiguous, Buffer.from('generated archive')]));assert.throws(() => ex.readCrx(file), /signature header/);
+  const fd = fs.openSync(file, 'w');fs.ftruncateSync(fd, 200 * 1024 * 1024 + 1);fs.closeSync(fd);assert.throws(() => ex.readCrx(file), /too big/);
+  fs.rmSync(file);
 });
 
 test('a CRX for another id, a damaged one and a non-CRX are refused', async () => {

@@ -3820,3 +3820,5 @@ If you stop a run while it is still starting, Hydor waits up to five seconds for
 A plain SSH host still needs Bash. If it has no tmux, Hydor uses setsid when that command is available; otherwise Bash job control and nohup keep the run in its own process group. Hosts without setsid can therefore start, stop and resume these runs too.
 
 The Tauri preview also reuses the Browser’s Mark up editor on normal owned tabs, with bounded in-memory captures and document, scroll, size and zoom checks before element selection. Private and agent-controlled tabs are refused; sending annotations still requires your explicit action.
+
+Downloaded browser extension packages are authenticated before installation. Invalid signatures and changed archive copies preserve the previous extension. Verification runs in bounded backend workers; locally loaded folders remain source code requiring your trust. See `docs/audits/extension-package-authentication.md` for scope and evidence.

@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/chromium/chromium",
+  "commit": "3b778076482b3f3890edda8f14f0dadb1edcc388",
+  "purpose": "Signature-verification interoperability only; these extension archives are never installed or executed by tests.",
+  "license": "LICENSE.chromium",
+  "vectors": [
+    {
+      "file": "valid.crx2",
+      "source": "https://raw.githubusercontent.com/chromium/chromium/3b778076482b3f3890edda8f14f0dadb1edcc388/components/test/data/crx_file/valid.crx2",
+      "sha256": "5ffe61b7fabe6c1b4f9373f3feadbe394869dcfa95c73a60f44d83b531ab1974",
+      "bytes": 12799
+    },
+    {
+      "file": "valid_no_publisher.crx3",
+      "source": "https://raw.githubusercontent.com/chromium/chromium/3b778076482b3f3890edda8f14f0dadb1edcc388/components/test/data/crx_file/valid_no_publisher.crx3",
+      "sha256": "d033c510f9e4ee081ccb60ea2bf530dc2e5cb0e71085b55503c8b13b74515fe4",
+      "bytes": 13396
+    },
+    {
+      "file": "valid_publisher.crx3",
+      "source": "https://raw.githubusercontent.com/chromium/chromium/3b778076482b3f3890edda8f14f0dadb1edcc388/components/test/data/crx_file/valid_publisher.crx3",
+      "sha256": "452552a774e76900570b93934382f51dbe6d2b3d00aed122686632500cb4dbef",
+      "bytes": 13566
+    },
+    {
+      "file": "valid_test_publisher.crx3",
+      "source": "https://raw.githubusercontent.com/chromium/chromium/3b778076482b3f3890edda8f14f0dadb1edcc388/components/test/data/crx_file/valid_test_publisher.crx3",
+      "sha256": "bfdeea7ee548f28914141763da91e3775696de5e230744e3de8b8b37b998c1a2",
+      "bytes": 14131
+    },
+    {
+      "file": "unsigned.crx3",
+      "source": "https://raw.githubusercontent.com/chromium/chromium/3b778076482b3f3890edda8f14f0dadb1edcc388/components/test/data/crx_file/unsigned.crx3",
+      "sha256": "50aebabff4008ff34168bdd58e11f3d00a854fc327ef481a7658ba0360af1e94",
+      "bytes": 12278
+    }
+  ]
+}

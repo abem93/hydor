@@ -34941,5 +34941,17 @@
   "The tab changed while deleting site data": "La pestaña cambió mientras se borraban los datos del sitio",
   "This page has no site data to delete": "Esta página no tiene datos del sitio que borrar",
   "Saved source-control accounts could not be read": "No se pudieron leer las cuentas guardadas de control de código fuente",
-  "Source-control accounts changed in another app; stop it and restore a compatible backup": "Las cuentas de control de código fuente cambiaron en otra aplicación; ciérrala y restaura una copia de seguridad compatible"
+  "Source-control accounts changed in another app; stop it and restore a compatible backup": "Las cuentas de control de código fuente cambiaron en otra aplicación; ciérrala y restaura una copia de seguridad compatible",
+  "Extension signature verification is busy": "La verificación de la firma de la extensión está ocupada",
+  "The extension file changed after signature verification": "El archivo de la extensión cambió después de verificar la firma",
+  "The extension file changed during signature verification": "El archivo de la extensión cambió durante la verificación de la firma",
+  "The extension file could not be verified": "No se pudo verificar el archivo de la extensión",
+  "The extension file has an invalid signature header": "El archivo de la extensión tiene una cabecera de firma no válida",
+  "The extension file has no signed archive": "El archivo de la extensión no contiene un archivo comprimido firmado",
+  "The extension file is damaged or too big": "El archivo de la extensión está dañado o es demasiado grande",
+  "The extension file’s signature is invalid": "La firma del archivo de la extensión no es válida",
+  "The extension signature reply was invalid": "La respuesta de verificación de la firma no era válida",
+  "The extension signature verification took too long": "La verificación de la firma de la extensión tardó demasiado",
+  "The extension signature verifier could not stop": "No se pudo detener el verificador de firmas de extensiones",
+  "The extension signature verifier stopped": "El verificador de firmas de extensiones se detuvo"
 }

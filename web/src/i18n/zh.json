@@ -36766,5 +36766,17 @@
   "The tab changed while deleting site data": "删除网站数据期间标签页已变化",
   "This page has no site data to delete": "此页面没有可删除的网站数据",
   "Saved source-control accounts could not be read": "无法读取已保存的源代码管理账户",
-  "Source-control accounts changed in another app; stop it and restore a compatible backup": "源代码管理账户已被其他应用更改；请停止该应用并恢复兼容的备份"
+  "Source-control accounts changed in another app; stop it and restore a compatible backup": "源代码管理账户已被其他应用更改；请停止该应用并恢复兼容的备份",
+  "Extension signature verification is busy": "扩展签名验证正忙",
+  "The extension file changed after signature verification": "扩展文件在签名验证后发生了变化",
+  "The extension file changed during signature verification": "扩展文件在签名验证期间发生了变化",
+  "The extension file could not be verified": "无法验证扩展文件",
+  "The extension file has an invalid signature header": "扩展文件的签名头无效",
+  "The extension file has no signed archive": "扩展文件不包含已签名的归档",
+  "The extension file is damaged or too big": "扩展文件已损坏或过大",
+  "The extension file’s signature is invalid": "扩展文件的签名无效",
+  "The extension signature reply was invalid": "签名验证响应无效",
+  "The extension signature verification took too long": "扩展签名验证耗时过长",
+  "The extension signature verifier could not stop": "无法停止扩展签名验证程序",
+  "The extension signature verifier stopped": "扩展签名验证程序已停止"
 }

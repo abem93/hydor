@@ -1782,6 +1782,8 @@ Um stattdessen eine Datei zu importieren, drücke **Aus einer Datei** und wähle
 
 ## Chrome-Erweiterungen
 
+Hydor prüft die Signaturen heruntergeladener CRX2- und CRX3-Pakete vor der Installation. Bei einer ungültigen Signatur, einem geänderten Download oder einem beschädigten Paket bleibt die bisherige Erweiterung erhalten. Ein selbst geladener Ordner ist lokaler Quellcode, kein signiertes Store-Paket.
+
 Dein eigener Browser kann Chrome-Erweiterungen ausführen: einen Passwortmanager, einen Dunkelmodus, einen Übersetzer. Drücke **Menü** (⋯) → **Erweiterungen** oder gehe zu [Erweiterungen](/browser?panel=extensions). Erweiterungen laufen im eigenen Browser der Desktop-App. Anderswo bewahrt das Panel sie auf und weist darauf hin („Erweiterungen laufen im eigenen Browser der Desktop-App. Sie werden hier gespeichert und dort ausgeführt.“). Eine Erweiterung läuft mit deinen Anmeldungen und kann die Seiten lesen, für die sie Zugriff anfordert. Füge deshalb nur Erweiterungen hinzu, denen du vertraust.
 
 ### Eine Erweiterung hinzufügen
@@ -2140,4 +2142,5 @@ Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste los
 - „Warum zeigt die Importvorschau noch den alten Dateiinhalt?“ (sie verwendet die Kopie vom Zeitpunkt der Dateiauswahl; wähle die Datei erneut aus, um den bearbeiteten Export zu verwenden, ohne seinen Inhalt an einen Agenten zu senden)
 
 - Wie markiere ich eine Seite in Tauri, und wann muss ich neu beginnen?
+- Warum wurde eine heruntergeladene Erweiterung abgelehnt, und ist meine bisherige Version noch vorhanden?
 - „Meldet mich das Löschen der Daten für alice.github.io auch bei bob.github.io ab?“ (Nein: gehostete Websites bleiben getrennt.)

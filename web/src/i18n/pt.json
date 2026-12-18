@@ -34942,5 +34942,17 @@
   "The tab changed while deleting site data": "A aba mudou durante a exclusão dos dados do site",
   "This page has no site data to delete": "Esta página não tem dados do site para excluir",
   "Saved source-control accounts could not be read": "Não foi possível ler as contas salvas de controle de versão",
-  "Source-control accounts changed in another app; stop it and restore a compatible backup": "As contas de controle de versão mudaram em outro aplicativo; feche-o e restaure um backup compatível"
+  "Source-control accounts changed in another app; stop it and restore a compatible backup": "As contas de controle de versão mudaram em outro aplicativo; feche-o e restaure um backup compatível",
+  "Extension signature verification is busy": "A verificação da assinatura da extensão está ocupada",
+  "The extension file changed after signature verification": "O arquivo da extensão mudou após a verificação da assinatura",
+  "The extension file changed during signature verification": "O arquivo da extensão mudou durante a verificação da assinatura",
+  "The extension file could not be verified": "Não foi possível verificar o arquivo da extensão",
+  "The extension file has an invalid signature header": "O arquivo da extensão tem um cabeçalho de assinatura inválido",
+  "The extension file has no signed archive": "O arquivo da extensão não contém um arquivo compactado assinado",
+  "The extension file is damaged or too big": "O arquivo da extensão está danificado ou é grande demais",
+  "The extension file’s signature is invalid": "A assinatura do arquivo da extensão é inválida",
+  "The extension signature reply was invalid": "A resposta da verificação da assinatura era inválida",
+  "The extension signature verification took too long": "A verificação da assinatura da extensão demorou demais",
+  "The extension signature verifier could not stop": "Não foi possível parar o verificador de assinaturas de extensões",
+  "The extension signature verifier stopped": "O verificador de assinaturas de extensões parou"
 }

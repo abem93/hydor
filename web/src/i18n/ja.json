@@ -34942,5 +34942,17 @@
   "The tab changed while deleting site data": "サイトデータの削除中にタブが変更されました",
   "This page has no site data to delete": "このページには削除するサイトデータがありません",
   "Saved source-control accounts could not be read": "保存済みのソース管理アカウントを読み取れませんでした",
-  "Source-control accounts changed in another app; stop it and restore a compatible backup": "別のアプリでソース管理アカウントが変更されました。そのアプリを終了し、互換性のあるバックアップを復元してください"
+  "Source-control accounts changed in another app; stop it and restore a compatible backup": "別のアプリでソース管理アカウントが変更されました。そのアプリを終了し、互換性のあるバックアップを復元してください",
+  "Extension signature verification is busy": "拡張機能の署名検証は混み合っています",
+  "The extension file changed after signature verification": "署名検証後に拡張機能ファイルが変更されました",
+  "The extension file changed during signature verification": "署名検証中に拡張機能ファイルが変更されました",
+  "The extension file could not be verified": "拡張機能ファイルを検証できませんでした",
+  "The extension file has an invalid signature header": "拡張機能ファイルの署名ヘッダーが無効です",
+  "The extension file has no signed archive": "拡張機能ファイルに署名付きアーカイブがありません",
+  "The extension file is damaged or too big": "拡張機能ファイルが破損しているか、大きすぎます",
+  "The extension file’s signature is invalid": "拡張機能ファイルの署名が無効です",
+  "The extension signature reply was invalid": "署名検証の応答が無効でした",
+  "The extension signature verification took too long": "拡張機能の署名検証に時間がかかりすぎました",
+  "The extension signature verifier could not stop": "拡張機能の署名検証を停止できませんでした",
+  "The extension signature verifier stopped": "拡張機能の署名検証が停止しました"
 }

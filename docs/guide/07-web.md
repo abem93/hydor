@@ -1783,6 +1783,8 @@ To bring in a file instead, press **From a file** and choose a bookmarks file ex
 
 ## Chrome extensions
 
+Hydor checks the signatures of downloaded CRX2 and CRX3 packages before installing them. An invalid signature, changed download or damaged package leaves the previous extension in place. A folder you load yourself is local source code, not a signed store package.
+
 Your own browser can run Chrome extensions: a password manager, a dark mode, a translator. Press **Menu** (⋯) → **Extensions**, or go to [Extensions](/browser?panel=extensions). Extensions run in the desktop app's own browser. Elsewhere the panel keeps them and says so ("Extensions run in the desktop app’s own browser. They are kept here and run there."). An extension runs with your sign-ins and can read the sites it asks for, so add only ones you trust.
 
 ### Add an extension
@@ -2141,4 +2143,5 @@ Stop also waits for a button held between tool calls to be released. Another ses
 
 - "Why does the import preview still show the old file contents?" (it uses the snapshot taken when you chose the file; choose it again to use the edited export, without sending its contents to an agent)
 
+- Why was a downloaded extension refused, and is my previous version still there?
 - “Does deleting data for alice.github.io sign me out of bob.github.io?” (No: hosted sites are kept separate.)
