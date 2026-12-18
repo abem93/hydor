@@ -1,7 +1,7 @@
 // Mark up in the desktop app's Browser page, on one of your own tabs: the page is taken away under a picture of it as it was when Mark up
 // was pressed (the page stays alive under it, and is asked what is at a point), and the layer lies over that picture in a floating layer of
 // the app's own, over the page's place. Send goes to the conversation in the Ask column beside the page, or a new one.
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { BrowserTab } from '@shared/browser';
 import { tr } from '../../i18n/runtime';
@@ -82,11 +82,17 @@ function Layer({ tab, begun, area, onClose, onSent }: { tab: Pick<BrowserTab, 'i
 /** Marks up the tab: shows nothing until the page has been photographed, and leaves by itself when the tab moves on. */
 export function BrowserMarkup({ tab, area, onClose, onSent }: { tab: Pick<BrowserTab, 'id' | 'title' | 'url'>; area: HTMLElement | null; onClose: () => void; onSent: (key: string) => void }) {
   const [begun, setBegun] = useState<Begun | null>(null);
+  const capture = useRef<{tab:string;request:Promise<Begun|null>}|null>(null);
   useEffect(() => {
     let alive = true;
     void (async () => {
       try {
-        const r = streamedBrowserHere() ? await post<Begun>(`/api/browser/browsing/tabs/${enc(tab.id)}/markup`,{op:'begin'}) : (await desktopBrowser()?.markupBegin?.(tab.id)) ?? null;
+        if (!capture.current || capture.current.tab !== tab.id) {
+          capture.current = {tab:tab.id,request:Promise.resolve().then(() => streamedBrowserHere()
+            ? post<Begun>(`/api/browser/browsing/tabs/${enc(tab.id)}/markup`,{op:'begin'})
+            : desktopBrowser()?.markupBegin?.(tab.id) ?? null)};
+        }
+        const r = await capture.current.request;
         if (!alive) return;
         if (!r) {
           toast(tr('This page cannot be marked up here. Open a web page of your own tabs.'));
