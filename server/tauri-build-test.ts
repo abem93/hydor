@@ -15,15 +15,16 @@ const npm = path.join(root, 'npm.cjs');
 const stage = path.join(client, 'scripts/stage-runtime.mjs');
 try {
   fs.writeFileSync(source, 'new fork feature');fs.writeFileSync(compiled, 'old upstream build');fs.writeFileSync(staged, 'previous candidate');
-  fs.writeFileSync(npm, `const fs=require('node:fs');if(process.argv.slice(2).join(' ')!=='run build')process.exit(90);const source=fs.readFileSync('source.txt','utf8');if(source==='invalid source')process.exit(17);fs.writeFileSync('compiled.txt',source);`);
+  fs.writeFileSync(npm, `const fs=require('node:fs');if(process.argv.slice(2).join(' ')!=='run build')process.exit(90);const source=fs.readFileSync('source.txt','utf8');if(source==='invalid source')process.exit(17);if(process.env.HYDOR_FRESH_WEB_BUILD!=='1')process.exit(91);fs.writeFileSync('compiled.txt',source);`);
   fs.writeFileSync(path.join(client, 'scripts/verify-fork-policy.mjs'), `// Generated policy fixture.\n`);
   fs.writeFileSync(stage, `import fs from 'node:fs';fs.copyFileSync('compiled.txt','runtime.txt');`);
   fs.writeFileSync(path.join(client, 'scripts/license-native.mjs'), `import fs from 'node:fs';fs.writeFileSync('notice.txt','generated notices');`);
   // Reproduce stale staging before the fix: packaging success alone cannot prove current source.
   assert.equal(spawnSync(process.execPath, [stage], { cwd: root }).status, 0);
   assert.notEqual(fs.readFileSync(staged, 'utf8'), fs.readFileSync(source, 'utf8'));
-  const options = { root, client, node: process.execPath, npm };
+  const options = { root, client, node: process.execPath, npm, env: { ...process.env, HYDOR_FRESH_WEB_BUILD: '0' } };
   prepareRuntime(options);
+  assert.equal(options.env.HYDOR_FRESH_WEB_BUILD, '0', 'candidate mode does not mutate the caller environment');
   assert.equal(fs.readFileSync(staged, 'utf8'), 'new fork feature', 'packaging must contain current compiled source');
   assert.equal(fs.readFileSync(notice, 'utf8'), 'generated notices');
   fs.writeFileSync(source, 'invalid source');fs.writeFileSync(notice, 'previous notices');

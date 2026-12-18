@@ -738,3 +738,5 @@ Tauri split-view focus now selects its page for the address bar and controls. Im
 Python app code steps now enforce the intended 2 GiB soft and hard address-space limits. A signed bit-shift overflow previously became a huge Linux limit. A sandboxed regression reads the actual child limits without allocating a large buffer; platforms without strict bubblewrap code isolation still refuse execution.
 
 Agent and terminal commands leave out the server’s `DATA_DIR`, `HYDOR_APPS_DIR`, `HOST` and `PORT`. This prevents project commands from inheriting the server’s data folder or listening address. Your agent profile locations remain available; `HYDOR_DATA_DIR` and `HYDOR_SERVER_PORT` still direct the `hydor` command to the backend running your session.
+
+Standalone Tauri candidate builds discard previous hashed web chunks before compiling the current UI. Ordinary upstream development builds still retain old chunks for open tabs. A failed source build preserves the previously staged candidate runtime and notices. The build flag is confined to the compiler child and does not change the caller or runtime environment.

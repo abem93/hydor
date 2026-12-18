@@ -87,8 +87,8 @@ export default defineConfig({
   resolve: { alias: { '@shared': fileURLToPath(new URL('./shared', import.meta.url)) } },
   build: {
     outDir: '../dist/web',
-    // Old hashed chunks stay valid for tabs that loaded an earlier build.
-    emptyOutDir: false,
+    // Keep old chunks for running development tabs; a standalone candidate gets only its current build.
+    emptyOutDir: process.env.HYDOR_FRESH_WEB_BUILD === '1',
     chunkSizeWarningLimit: 1500,
     target: 'es2022',
     rolldownOptions: {
