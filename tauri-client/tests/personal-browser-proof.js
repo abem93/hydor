@@ -154,10 +154,14 @@
   // The site-info popover remains open after cancelling its confirmation.
   const existingInfo=[...document.querySelectorAll('[role="dialog"]')].find(el=>el.textContent.includes('Cookies and site data'));
   if(existingInfo)document.querySelector('button[aria-label="Site information"]').click();
+  const beforeDelete=(await view()).tabs.find(t=>t.id===normalSite.id).loadedAt;
   confirmation=await openDelete();[...confirmation.querySelectorAll('button')].find(el=>el.textContent.trim()==='Delete').click();
+  await wait(async()=> (await view()).tabs.find(t=>t.id===normalSite.id)?.loadedAt>beforeDelete,'selected page reload completes after deletion');
   await wait(async()=> (await call('/api/browser/sessions/browsing/find',{target:normalSite.id,text:'State missing missing missing'})).count===1,'real UI clears cookie HTTP-only cookie and local storage after reload');
   for(const [tab,tag] of [[siteTabs[1],'private'],[siteTabs[2],'peer']]){
+   const beforeReload=(await view()).tabs.find(t=>t.id===tab.id).loadedAt;
    await call('/api/browser/browsing/tabs/'+tab.id+'/reload',{});
+   await wait(async()=> (await view()).tabs.find(t=>t.id===tab.id)?.loadedAt>beforeReload,'retained '+tag+' page reload completes');
    await wait(async()=> (await call('/api/browser/sessions/browsing/find',{target:tab.id,text:'State '+tag+' '+tag+' '+tag})).count===1,'site deletion preserves '+tag+' context');
   }
   for(const tab of siteTabs)await call('/api/browser/browsing/tabs/'+tab.id,undefined,'DELETE');
