@@ -2156,3 +2156,5 @@ Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’o
 Lorsque vous contrôlez une page du navigateur diffusée dans Tauri ou le client web, un clic droit ouvre le menu de Hydor. Vous pouvez ouvrir un lien ou une image dans un nouvel onglet, copier son adresse ou le texte sélectionné, revenir en arrière, avancer et recharger. Une page privée ouvre un autre onglet privé. Le menu expire après 30 secondes et refuse tout changement de document, de défilement, de taille de la vue ou de personne aux commandes. Les valeurs des champs ne sont jamais lues ; les champs modifiables ne proposent pas de copier du texte. Les actions multimédias, de modification et d’IA du menu contextuel restent à réaliser dans la préversion Tauri.
 
 - Comment ouvrir un lien depuis le menu contextuel du navigateur diffusé ?
+
+Relâcher un appui long après l’ouverture du menu ne clique pas sur la page en dessous.

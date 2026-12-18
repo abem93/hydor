@@ -174,6 +174,10 @@
       const inputTrace=[];const originalFetch=window.fetch.bind(window);window.fetch=async(...args)=>{const response=await originalFetch(...args);if(String(args[0]).endsWith('/input'))inputTrace.push({body:args[1]?.body,status:response.status});return response;};
       results.browserDiagnostics={viewport:state.view.viewport,image:{w:picture.naturalWidth,h:picture.naturalHeight,rect:picture.getBoundingClientRect().toJSON()},inputTrace};
       const tap=(x,y)=>{const rect=picture.getBoundingClientRect();const options={bubbles:true,pointerId:17,pointerType:'touch',clientX:rect.left+rect.width*x/state.view.viewport.w,clientY:rect.top+rect.height*y/state.view.viewport.h};picture.dispatchEvent(new PointerEvent('pointerdown',options));picture.dispatchEvent(new PointerEvent('pointerup',options));};
+      const holdRect=picture.getBoundingClientRect(),hold={bubbles:true,pointerId:19,pointerType:'touch',clientX:holdRect.left+holdRect.width*100/state.view.viewport.w,clientY:holdRect.top+holdRect.height*120/state.view.viewport.h};
+      picture.dispatchEvent(new PointerEvent('pointerdown',hold));picture.dispatchEvent(new MouseEvent('contextmenu',{...hold,cancelable:true}));await wait(()=>document.querySelector('[role="menu"]'),'Touch context menu');picture.dispatchEvent(new PointerEvent('pointerup',hold));
+      // Allow the generated page's input request to settle before checking a negative side effect.
+      await new Promise(resolve=>setTimeout(resolve,250));assert(inputTrace.length===0,'Releasing a context-menu long press must not click the page button');document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));await wait(()=>!document.querySelector('[role="menu"]'),'Touch menu dismissed');results.contextLongPressNoClick=true;
       tap(100,40);
       const keyboard=workspace().querySelector('input[aria-label="Type into the page"]');assert(keyboard,'QA browser keyboard relay');keyboard.value='  native-qa';keyboard.dispatchEvent(new Event('input',{bubbles:true}));
       tap(100,120);

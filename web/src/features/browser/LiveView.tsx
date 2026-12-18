@@ -254,7 +254,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={() => (touch.current = null)}
-        onContextMenu={e=>{if(!driving||!has||!target)return;e.preventDefault();e.stopPropagation();const p=at(e);setContext({owner:identity,x:e.clientX,y:e.clientY,px:p.x,py:p.y});}}
+        onContextMenu={e=>{if(!driving||!has||!target)return;e.preventDefault();e.stopPropagation();touch.current=null;const p=at(e);setContext({owner:identity,x:e.clientX,y:e.clientY,px:p.x,py:p.y});}}
         className={cx('block h-full w-full select-none', driving ? 'cursor-default touch-none' : 'pointer-events-none', !has && 'invisible')}
       />
       {context&&context.owner===identity&&driving&&has&&target&&<StreamContextMenu key={identity+JSON.stringify(context)} k={k} target={target} point={context} onClose={()=>setContext(null)}/>}

@@ -575,3 +575,5 @@ On narrow session panes, Options can show its sliders icon while the context met
 The Tauri Mac preview prints the selected personal-browser page through a private PDF snapshot and the system print dialog. You confirm or cancel; temporary copies are removed and no download history is added.
 
 The shared streamed-browser context menu supports link/image tabs, address and selected-page-text copying, and navigation while you have control. One-use actions expire and refuse changed documents or views; private links stay private. Editing, media and AI context actions remain open Tauri parity work.
+
+Opening the streamed-page context menu cancels a pending touch tap, so releasing a long press cannot click the page underneath.

@@ -2156,3 +2156,5 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 Quando você controla uma página transmitida do navegador no Tauri ou no cliente web, o clique direito abre o menu do Hydor. Você pode abrir um link ou imagem em uma nova aba, copiar seu endereço, copiar texto selecionado, voltar, avançar e recarregar. Uma página privada abre outra aba privada. O menu expira após 30 segundos e recusa mudanças no documento, na rolagem, no tamanho da área visível ou em quem está no controle. Os valores dos campos nunca são lidos; campos editáveis não oferecem copiar texto. As ações de mídia, edição e IA do menu de contexto ainda estão pendentes na prévia do Tauri.
 
 - Como abro um link pelo menu de contexto do navegador transmitido?
+
+Soltar um toque longo após abrir o menu não clica na página por baixo.
