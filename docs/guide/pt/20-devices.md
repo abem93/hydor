@@ -557,6 +557,8 @@ As sessões iniciadas neste app não precisam de nada disso. A seção aparece a
 
 Os pull requests são abertos com uma conta em [Configurações → App → Controle de versão](/settings?s=scm). Cada conta cobre os repositórios do servidor dela: o GitHub, um servidor GitHub Enterprise ou um servidor **Gitea**. O push em si usa a configuração de git do próprio computador (as chaves SSH ou as credenciais salvas); a conta serve para abrir o pull request e acompanhar as verificações dele.
 
+Neste fork, os tokens de acesso colados e os dados salvos das contas de controle de versão usam o cofre criptografado do Hydor. A CLI do GitHub mantém seu próprio login. Um armazenamento antigo de contas migra de forma atômica quando o cofre pode abri-lo; registros bloqueados, ilegíveis ou conflitantes são preservados. Se o carregamento falhar, desbloqueie o cofre conforme a mensagem e pressione **Tentar de novo**. Antes de trocar de versão, guarde um backup compatível e seu arquivo de recuperação completo. Um aplicativo antigo precisa de seu backup correspondente; ele não lê o armazenamento protegido do fork. A migração não apaga backups antigos nem o histórico do banco que possam conter o texto anterior sem criptografia.
+
 ![Configurações, Controle de versão: uma conta do GitHub adicionada pela CLI do GitHub e uma do Gitea](images/devices-scm.webp)
 
 1. Clique em [**Adicionar uma conta**](/settings?s=scm&find=Add%20an%20account), ao lado do título do grupo **Contas**. Uma caixa de diálogo se abre.
@@ -600,3 +602,5 @@ Como os pull requests são abertos e acompanhados: [Abrir um pull request a part
 - “Faça as novas sessões do meu chat do Discord usarem o Codex.”
 - “Faça as novas sessões do meu chat do Telegram começarem como meu agente Contador.”
 - “Desconecte o app do Slack.”
+
+- “Por que Controle de versão pede para desbloquear o cofre?” (As contas salvas usam o mesmo cofre; desbloqueie-o e pressione **Tentar de novo**.)

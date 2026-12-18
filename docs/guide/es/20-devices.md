@@ -557,6 +557,8 @@ Las sesiones que empiezan en esta app no necesitan nada de esto. La sección sol
 
 Los pull requests se abren con una cuenta en [Configuración → App → Control de código fuente](/settings?s=scm). Cada cuenta cubre los repositorios de su servidor: GitHub, un servidor de GitHub Enterprise o un servidor de Gitea. El push en sí usa la configuración de git de esta computadora (sus claves SSH o credenciales guardadas); la cuenta sirve para abrir el pull request y seguir sus comprobaciones.
 
+En este fork, los tokens de acceso pegados y los datos guardados de las cuentas de control de código fuente usan la bóveda cifrada de Hydor. La CLI de GitHub mantiene su propio inicio de sesión. El almacén anterior se migra de forma atómica cuando la bóveda puede abrirlo; los registros bloqueados, ilegibles o en conflicto se conservan. Si falla la carga, desbloquea la bóveda como indica el mensaje y pulsa **Reintentar**. Antes de cambiar de versión, guarda una copia compatible y tu archivo de recuperación completo. Una aplicación anterior necesita su copia correspondiente; no puede leer el almacén protegido del fork. La migración no borra copias antiguas ni el historial de la base de datos que puedan contener el texto sin cifrar anterior.
+
 ![Configuración, Control de código fuente: una cuenta de GitHub añadida mediante la CLI de GitHub y una de Gitea](images/devices-scm.webp)
 
 1. Haz clic en [**Añadir una cuenta**](/settings?s=scm&find=Add%20an%20account), junto al título del grupo **Cuentas**. Se abre un cuadro de diálogo.
@@ -600,3 +602,5 @@ Cómo se abren y se siguen los pull requests: [Abrir un pull request desde una s
 - “Haz que las sesiones nuevas desde mi chat de Discord usen Codex.”
 - “Haz que las sesiones nuevas desde mi chat de Telegram empiecen como mi agente Contador.”
 - “Desconecta la app de Slack.”
+
+- “¿Por qué Control de código fuente me pide desbloquear la bóveda?” (Las cuentas guardadas usan la misma bóveda; desbloquéala y pulsa **Reintentar**.)

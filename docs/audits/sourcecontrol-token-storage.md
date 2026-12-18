@@ -1,0 +1,13 @@
+# Source-control credential storage
+
+A generated loopback-only Gitea token reproduced plaintext persistence in the account setting (/tmp/hydor-node22-exyr_i27/run.log). Browser metadata already omitted the token; this is an at-rest protection gap, not evidence of remote disclosure or compromise. The inspected immutable upstream9fa3433522cc0033e7bc72408d9bbf10a583bbd7 has the same plaintext write. No real account/token was read.
+
+The fork seals the complete account list with the existing AES-256-GCM vault and fixed associated data. It writes the protected settings value and removes the legacy row in one transaction. A locked/unreadable store is never reset; legacy/new writer conflicts are preserved and reported. Source-control account API views omit tokens as before; GitHub CLI authentication stays in gh. A failed initial vault check prevents contacting the provider with a new token.
+
+Vault key-use detection and rotation register only scm_accounts.sealed in the key/value table, not every settings row. Token redaction handles both encrypted and legacy stores. Generated regressions verify new DB/WAL bytes, live local-provider authorization, metadata, encoded masking, key rotation, saved key/store restoration, locked/corrupt refusal, transactional interruption, writer conflict and removal. Passing initial/expanded checks: uk8pdnj5, _4vmc4vc, _80stgyv; existing vault/recovery and connection suites pass /tmp/hydor-node22-pcelfu5c/run.log. New native retained-key provider/retry acceptance remains pending.
+
+Logical migration is not forensic erasure: previous database pages/WAL and existing backups may retain old plaintext. No VACUUM, checkpoint/truncation, deletion of backups or token rotation is performed on user data. See [SQLite secure deletion](https://www.sqlite.org/pragma.html#pragma_secure_delete) and [WAL lifecycle](https://www.sqlite.org/wal.html). A version rollback requires its compatible cold backup and complete key material.
+
+SQLite source headers report3.53.4 in better-sqlite3 13.0.3, beyond the primary documented WAL-reset fix3.51.3; the in-memory native engine query also returns3.53.4 (/tmp/hydor-node22-ksd4lhts/run.log), without opening a user database. No dependency version changed in this milestone. Broad license/security, physical OS, live connections, signing and idle-handoff gates remain open.
+
+A generated failed-token provider response also reproduced token reflection in an error before the token was saved (/tmp/hydor-node22-4j2p1ng3/run.log). Provider/network errors now reuse the existing call-scoped secret masker, without persisting failed credentials or changing the stored account. This is a synthetic local-provider check, not a remote attack or evidence of real disclosure.

@@ -12,6 +12,7 @@ import { HttpError } from './auth.ts';
 import { kvGet, kvSet, type DB } from './db.ts';
 import { agentBaseEnv } from './env.ts';
 import { git } from './git.ts';
+import { invalidateMask, maskUsed, seal, unseal, SCM_ACCOUNTS_KEY } from './connections/vault.ts';
 import { helperJson } from './helper.ts';
 
 export type Provider = 'github' | 'gitea';
@@ -40,12 +41,42 @@ const NAME: Record<Provider, string> = { github: 'GitHub', gitea: 'Gitea' };
 
 // ---- accounts ----------------------------------------------------------------------------------
 
-function accounts(db: DB): Account[] {
+function parseAccounts(value: string): Account[] {
   try {
-    return JSON.parse(kvGet(db, 'scm_accounts') ?? '[]');
-  } catch {
-    return [];
+    const rows = JSON.parse(value);
+    if (Array.isArray(rows) && rows.every(row => row && typeof row === 'object' && !Array.isArray(row) && typeof row.id === 'string' && row.id.length > 0 && (row.provider === 'github' || row.provider === 'gitea') && typeof row.web === 'string' && (row.token === undefined || typeof row.token === 'string') && (row.useGh === undefined || typeof row.useGh === 'boolean'))) return rows;
+  } catch {}
+  throw new HttpError(400, 'Saved source-control accounts could not be read');
+}
+
+function writeAccounts(db: DB, rows: Account[], expectedLegacy?: string) {
+  const encrypted = rows.length ? seal(JSON.stringify(rows), `kv:${SCM_ACCOUNTS_KEY}`) : undefined;
+  db.transaction(() => {
+    const legacy = kvGet(db, 'scm_accounts');
+    const changed = expectedLegacy === undefined
+      ? legacy !== undefined
+      : legacy !== expectedLegacy || kvGet(db, SCM_ACCOUNTS_KEY) !== undefined;
+    if (changed) throw new HttpError(409, 'Source-control accounts changed in another app; stop it and restore a compatible backup');
+    if (encrypted === undefined) db.prepare('delete from kv where k = ?').run(SCM_ACCOUNTS_KEY);
+    else kvSet(db, SCM_ACCOUNTS_KEY, encrypted);
+    db.prepare('delete from kv where k = ?').run('scm_accounts');
+  })();
+  invalidateMask();
+}
+
+function accounts(db: DB): Account[] {
+  const encrypted = kvGet(db, SCM_ACCOUNTS_KEY);
+  // Never fall back to a legacy value when a protected store cannot be opened.
+  if (encrypted !== undefined) {
+    const rows = parseAccounts(unseal(encrypted, `kv:${SCM_ACCOUNTS_KEY}`));
+    if (kvGet(db, 'scm_accounts') !== undefined) throw new HttpError(409, 'Source-control accounts changed in another app; stop it and restore a compatible backup');
+    return rows;
   }
+  const legacy = kvGet(db, 'scm_accounts');
+  if (legacy === undefined) return [];
+  const rows = parseAccounts(legacy);
+  writeAccounts(db, rows, legacy);
+  return rows;
 }
 
 export function accountViews(db: DB): AccountView[] {
@@ -76,15 +107,18 @@ export async function saveAccount(db: DB, o: { provider: Provider; web?: string;
   const token = useGh ? undefined : o.token?.trim();
   if (!useGh && !token) throw new HttpError(400, 'Paste an access token');
   const acc: Account = { id: crypto.randomBytes(4).toString('hex'), provider: o.provider, web, token, useGh };
+  // Refuse a locked vault before sending a newly supplied credential anywhere.
+  accounts(db);
+  seal('[]', `kv:${SCM_ACCOUNTS_KEY}`);
   const me = await call(acc, 'GET', '/user');
   acc.login = String(me?.login ?? me?.username ?? '');
   const rest = accounts(db).filter((a) => !(a.provider === acc.provider && a.web === acc.web));
-  kvSet(db, 'scm_accounts', JSON.stringify([...rest, acc]));
+  writeAccounts(db, [...rest, acc]);
   return { id: acc.id, provider: acc.provider, web: acc.web, login: acc.login, useGh: acc.useGh };
 }
 
 export function removeAccount(db: DB, id: string) {
-  kvSet(db, 'scm_accounts', JSON.stringify(accounts(db).filter((a) => a.id !== id)));
+  writeAccounts(db, accounts(db).filter((a) => a.id !== id));
 }
 
 async function call(acc: Account, method: string, p: string, body?: unknown): Promise<any> {
@@ -102,7 +136,7 @@ async function call(acc: Account, method: string, p: string, body?: unknown): Pr
   try {
     r = await fetch(base + p, { method, headers, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(20_000) });
   } catch (e) {
-    throw new HttpError(502, `Could not reach ${NAME[acc.provider]} at ${acc.web}: ${(e as Error).message}`);
+    throw new HttpError(502, maskUsed(`Could not reach ${NAME[acc.provider]} at ${acc.web}: ${(e as Error).message}`, [{ name: 'source control token', value: token }]));
   }
   const text = await r.text();
   let data: any = null;
@@ -111,7 +145,7 @@ async function call(acc: Account, method: string, p: string, body?: unknown): Pr
   } catch {}
   if (!r.ok) {
     const why = data?.message ?? (data?.errors?.[0]?.message || r.statusText);
-    throw new HttpError(r.status === 401 || r.status === 403 || r.status === 422 || r.status === 404 ? 400 : 502, `${NAME[acc.provider]}: ${why} (${r.status})`);
+    throw new HttpError(r.status === 401 || r.status === 403 || r.status === 422 || r.status === 404 ? 400 : 502, maskUsed(`${NAME[acc.provider]}: ${why} (${r.status})`, [{ name: 'source control token', value: token }]));
   }
   return data;
 }

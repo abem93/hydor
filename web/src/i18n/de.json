@@ -35664,5 +35664,7 @@
   "The page changed after confirmation": "Die Seite hat sich nach der Bestätigung geändert",
   "The tab changed before deleting site data": "Der Tab hat sich vor dem Löschen der Websitedaten geändert",
   "The tab changed while deleting site data": "Der Tab hat sich beim Löschen der Websitedaten geändert",
-  "This page has no site data to delete": "Diese Seite hat keine Websitedaten zum Löschen"
+  "This page has no site data to delete": "Diese Seite hat keine Websitedaten zum Löschen",
+  "Saved source-control accounts could not be read": "Gespeicherte Konten der Quellcodeverwaltung konnten nicht gelesen werden",
+  "Source-control accounts changed in another app; stop it and restore a compatible backup": "Konten der Quellcodeverwaltung wurden in einer anderen App geändert; beende sie und stelle eine kompatible Sicherung wieder her"
 }

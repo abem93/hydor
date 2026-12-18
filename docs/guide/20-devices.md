@@ -557,6 +557,8 @@ Sessions started in this app need none of this. The section shows only on the ma
 
 Pull requests open with an account in [Settings → App → Source control](/settings?s=scm). Each account covers the repositories on its server: GitHub, a GitHub Enterprise server or a Gitea server. Pushing itself uses this computer's own git setup (its SSH keys or saved credentials); the account is for opening the pull request and following its checks.
 
+In this fork, pasted access tokens and saved source-control account details use Hydor’s encrypted vault. The GitHub CLI keeps its own sign-in. An older account store migrates atomically when the vault can open it; locked, unreadable or conflicting records are preserved. If loading fails, unlock the vault as its message explains, then press **Try again**. Keep a compatible backup and your complete recovery file before switching versions. An older app requires its matching backup; it cannot read the fork’s protected account store. Migration does not erase older backups or database history that may contain the previous plaintext.
+
 ![Settings, Source control: a GitHub account added through the GitHub CLI and a Gitea one](images/devices-scm.webp)
 
 1. Click [**Add an account**](/settings?s=scm&find=Add%20an%20account), beside the title of the **Accounts** group. A dialog opens.
@@ -600,3 +602,5 @@ How pull requests are opened and followed: [Open a pull request from a session](
 - "Make new sessions from my Discord chat use Codex."
 - "Make new sessions from my Telegram chat start as my Bookkeeper agent."
 - "Disconnect the Slack app."
+
+- “Why does Source control ask me to unlock the vault?” (Saved accounts are protected by the same vault; unlock it, then press **Try again**.)

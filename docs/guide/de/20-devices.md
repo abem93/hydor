@@ -557,6 +557,8 @@ In dieser App gestartete Sitzungen brauchen all das nicht. Der Bereich erscheint
 
 Pull-Requests werden mit einem Konto unter [Einstellungen → App → Quellcodeverwaltung](/settings?s=scm) geöffnet. Jedes Konto gilt für die Repositorys auf seinem Server: GitHub, ein GitHub-Enterprise-Server oder ein Gitea-Server. Das Pushen selbst nutzt die eigene Git-Einrichtung dieses Computers (seine SSH-Keys oder gespeicherten Zugangsdaten). Das Konto dient dazu, den Pull-Request zu öffnen und seine Prüfungen zu verfolgen.
 
+In diesem Fork nutzen eingefügte Zugriffstoken und gespeicherte Kontodetails der Quellcodeverwaltung Hydors verschlüsselten Tresor. Die GitHub CLI behält ihre eigene Anmeldung. Ein älterer Kontospeicher wird atomar migriert, sobald der Tresor ihn öffnen kann; gesperrte, unlesbare oder widersprüchliche Datensätze bleiben erhalten. Schlägt das Laden fehl, entsperre den Tresor wie in der Meldung beschrieben und drücke **Erneut versuchen**. Sichere vor einem Versionswechsel eine kompatible Sicherung und deine vollständige Wiederherstellungsdatei. Eine ältere App braucht ihre passende Sicherung; sie kann den geschützten Kontospeicher des Forks nicht lesen. Die Migration löscht keine älteren Sicherungen oder Datenbankhistorien, die noch Klartext enthalten können.
+
 ![Einstellungen, Quellcodeverwaltung: ein GitHub-Konto, das über die GitHub CLI hinzugefügt wurde, und ein Gitea-Konto](images/devices-scm.webp)
 
 1. Klicke auf [**Konto hinzufügen**](/settings?s=scm&find=Add%20an%20account), neben dem Titel der Gruppe **Konten**. Ein Dialog öffnet sich.
@@ -600,3 +602,5 @@ Wie Pull-Requests geöffnet und verfolgt werden: [Einen Pull-Request aus einer S
 - „Lass neue Sitzungen aus meinem Discord-Chat Codex verwenden.“
 - „Lass neue Sitzungen aus meinem Telegram-Chat als mein Agent Bookkeeper starten.“
 - „Trenne die Slack-App.“
+
+- „Warum soll ich für die Quellcodeverwaltung den Tresor entsperren?“ (Gespeicherte Konten sind durch denselben Tresor geschützt; entsperre ihn und drücke **Erneut versuchen**.)

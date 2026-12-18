@@ -34279,5 +34279,7 @@
 "The page changed after confirmation":"server/browser/browsing.ts",
 "The tab changed before deleting site data":"server/browser/owned-site-data.ts",
 "The tab changed while deleting site data":"server/browser/browsing.ts",
-"This page has no site data to delete":"server/browser/owned-site-data.ts"
+"This page has no site data to delete":"server/browser/owned-site-data.ts",
+"Saved source-control accounts could not be read":"server/pullrequests.ts",
+"Source-control accounts changed in another app; stop it and restore a compatible backup":"server/pullrequests.ts"
 }

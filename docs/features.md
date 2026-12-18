@@ -3274,6 +3274,8 @@ A table, a chart, key figures, a ranking, a histogram with box plots or values o
 
 Pull requests, review, sharing and exporting what a session did.
 
+Source-control account details and pasted tokens use the existing encrypted vault; the GitHub CLI keeps its own credential store. Legacy records migrate atomically after unlock, and locked, unreadable or conflicting records remain unchanged. Loading failures offer **Try again**. Rolling back to an older app requires its compatible backup and complete recovery keys; migration does not erase historical plaintext in old database pages or backups.
+
 - **Open a pull request** on GitHub or Gitea from a session's branch, with a description written for you by the helper model. Its state and checks show in the sidebar.
 - **Pull requests and issues as chips** in replies and in your messages: a link to one on GitHub or Gitea, or a `#123` in a session whose folder is that repository, shows its state's icon and colour (open, draft, merged, closed), title, number and checks, and opens its page. The host is asked by the server with your source-control accounts and the answer kept for a few minutes; without an account the plain link stays. A link to another session of the app shows as a chip with its title and a dot while it is at work.
 - **Review what a branch changes** file by file, mark files viewed, and let a guide put them in an order that is easy to read, with a note on each.

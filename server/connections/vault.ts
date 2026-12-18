@@ -180,25 +180,28 @@ export function unseal(sealed: string, aad: string): string {
   return Buffer.concat([d.update(Buffer.from(ct, 'base64url')), d.final()]).toString('utf8');
 }
 
+export const SCM_ACCOUNTS_KEY = 'scm_accounts.sealed';
+
 /** Every sealed column, with what its values are bound to. */
-const SEALED: { table: string; id: string; col: string; aad: (id: string) => string }[] = [
+const SEALED: { table: string; id: string; col: string; aad: (id: string) => string; onlyId?: string }[] = [
   { table: 'conn_secrets', id: 'name', col: 'value', aad: (n) => `secret:${n}` },
   { table: 'conn_apps', id: 'id', col: 'cred', aad: (n) => `app:${n}` },
   { table: 'conn_clients', id: 'k', col: 'client', aad: (n) => `client:${n}` },
   { table: 'conn_app_keys', id: 'k', col: 'value', aad: (n) => `appkey:${n}` },
   { table: 'conn_mcp', id: 'url', col: 'cred', aad: (n) => `mcp:${n}` },
+  { table: 'kv', id: 'k', col: 'v', aad: (n) => `kv:${n}`, onlyId: SCM_ACCOUNTS_KEY },
 ];
 
 /** A sealed column of another store's (the saved signatures', the Browser's passwords), sealed again with the rest when the key is replaced. */
 export function addSealed(s: (typeof SEALED)[number]) {
-  if (!SEALED.some((x) => x.table === s.table && x.col === s.col)) SEALED.push(s);
+  if (!SEALED.some((x) => x.table === s.table && x.col === s.col && x.onlyId === s.onlyId)) SEALED.push(s);
 }
 
 /** Whether any sealed value in this database was sealed with the key of this id (a recovery key is checked so). */
 export function keyInUse(db: DB, id: string): boolean {
   for (const s of SEALED) {
     if (!db.prepare("select 1 from sqlite_master where type = 'table' and name = ?").get(s.table)) continue;
-    if (db.prepare(`select 1 from ${s.table} where ${s.col} like ? limit 1`).get(`v1.${id}.%`)) return true;
+    if (db.prepare(`select 1 from ${s.table} where ${s.col} like ?${s.onlyId === undefined ? '' : ` and ${s.id} = ?`} limit 1`).get(`v1.${id}.%`, ...(s.onlyId === undefined ? [] : [s.onlyId]))) return true;
   }
   return false;
 }
@@ -211,7 +214,7 @@ export function resealAll(db: DB, fresh: Buffer): number {
     for (const s of SEALED) {
       // A store another database has (a test's) is not in this one.
       if (!db.prepare("select 1 from sqlite_master where type = 'table' and name = ?").get(s.table)) continue;
-      const rows = db.prepare(`select ${s.id} as id, ${s.col} as v from ${s.table} where ${s.col} is not null`).all() as { id: string; v: string }[];
+      const rows = db.prepare(`select ${s.id} as id, ${s.col} as v from ${s.table} where ${s.col} is not null${s.onlyId === undefined ? '' : ` and ${s.id} = ?`}`).all(...(s.onlyId === undefined ? [] : [s.onlyId])) as { id: string; v: string }[];
       for (const r of rows) {
         db.prepare(`update ${s.table} set ${s.col} = ? where ${s.id} = ?`).run(sealWith(next, unseal(r.v, s.aad(r.id)), s.aad(r.id)), r.id);
         n++;
@@ -648,6 +651,14 @@ function maskList(): { find: string; put: string }[] {
       const found: string[] = [];
       credStrings(JSON.parse(unseal(s.cred, `mcp:${s.url}`)), found);
       for (const v of found) add(v, `[${s.name} sign-in]`);
+    } catch {}
+  }
+  for (const key of ['scm_accounts', SCM_ACCOUNTS_KEY]) {
+    try {
+      const row = db.prepare('select v from kv where k = ?').get(key) as { v: string } | undefined;
+      if (!row) continue;
+      const accounts = JSON.parse(key === SCM_ACCOUNTS_KEY ? unseal(row.v, `kv:${key}`) : row.v);
+      if (Array.isArray(accounts)) for (const account of accounts) if (typeof account?.token === 'string') add(account.token, '[source control token]');
     } catch {}
   }
   // Longest first, so a value inside another is not half masked.

@@ -34940,5 +34940,7 @@
   "The page changed after confirmation": "A página mudou após a confirmação",
   "The tab changed before deleting site data": "A aba mudou antes da exclusão dos dados do site",
   "The tab changed while deleting site data": "A aba mudou durante a exclusão dos dados do site",
-  "This page has no site data to delete": "Esta página não tem dados do site para excluir"
+  "This page has no site data to delete": "Esta página não tem dados do site para excluir",
+  "Saved source-control accounts could not be read": "Não foi possível ler as contas salvas de controle de versão",
+  "Source-control accounts changed in another app; stop it and restore a compatible backup": "As contas de controle de versão mudaram em outro aplicativo; feche-o e restaure um backup compatível"
 }

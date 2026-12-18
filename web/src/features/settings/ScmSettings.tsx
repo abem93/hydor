@@ -18,12 +18,16 @@ interface AccountView {
 export function ScmSettings() {
   const [list, setList] = useState<AccountView[] | null>(null);
   const [gh, setGh] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [confirm, confirmNode] = useConfirm();
-  const load = () =>
-    api<{ accounts: AccountView[]; gh: boolean }>('/api/scm/accounts')
+  const load = () => {
+    setLoadError(null);
+    setList(null);
+    return api<{ accounts: AccountView[]; gh: boolean }>('/api/scm/accounts')
       .then((r) => (setList(r.accounts), setGh(r.gh)))
-      .catch(toastError);
+      .catch((e) => setLoadError(e.message || String(e)));
+  };
   useEffect(() => {
     load();
   }, []);
@@ -44,7 +48,12 @@ export function ScmSettings() {
           </Button>
         }
       >
-        {!list ? (
+        {loadError ? (
+          <div role="alert" className="space-y-2 px-4 py-3 text-[13px] text-fg-2">
+            <p>{loadError}</p>
+            <Button size="sm" variant="secondary" onClick={() => void load()}>Try again</Button>
+          </div>
+        ) : !list ? (
           <div className="px-4 py-5">
             <Throbber className="text-fg-3" />
           </div>

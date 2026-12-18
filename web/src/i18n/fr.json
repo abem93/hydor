@@ -34939,5 +34939,7 @@
   "The page changed after confirmation": "La page a changé après la confirmation",
   "The tab changed before deleting site data": "L’onglet a changé avant la suppression des données du site",
   "The tab changed while deleting site data": "L’onglet a changé pendant la suppression des données du site",
-  "This page has no site data to delete": "Cette page n’a pas de données de site à supprimer"
+  "This page has no site data to delete": "Cette page n’a pas de données de site à supprimer",
+  "Saved source-control accounts could not be read": "Les comptes de gestion de versions enregistrés n’ont pas pu être lus",
+  "Source-control accounts changed in another app; stop it and restore a compatible backup": "Les comptes de gestion de versions ont changé dans une autre application ; arrêtez-la et restaurez une sauvegarde compatible"
 }

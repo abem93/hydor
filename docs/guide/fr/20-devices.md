@@ -557,6 +557,8 @@ Les sessions démarrées dans cette app n’ont besoin de rien de tout cela. La 
 
 Les pull requests s’ouvrent avec un compte, dans [Paramètres → App → Gestion du code source](/settings?s=scm). Chaque compte couvre les dépôts de son serveur : GitHub, un serveur GitHub Enterprise ou un serveur Gitea. Le push lui-même utilise la configuration git de cet ordinateur (ses clés SSH ou ses identifiants enregistrés) ; le compte sert à ouvrir la pull request et à suivre ses vérifications.
 
+Dans ce fork, les jetons d’accès collés et les détails des comptes de gestion de versions sont conservés dans le coffre chiffré de Hydor. La CLI GitHub conserve sa propre connexion. Un ancien stockage de comptes migre de façon atomique lorsque le coffre peut l’ouvrir ; les données verrouillées, illisibles ou en conflit sont conservées. Si le chargement échoue, déverrouillez le coffre comme l’indique le message, puis appuyez sur **Réessayer**. Avant de changer de version, gardez une sauvegarde compatible et votre fichier de récupération complet. Une ancienne application nécessite sa sauvegarde correspondante ; elle ne peut pas lire le stockage protégé du fork. La migration n’efface pas les anciennes sauvegardes ni l’historique de la base qui peuvent contenir l’ancien texte en clair.
+
 ![Paramètres, Gestion du code source : un compte GitHub ajouté via la CLI GitHub et un compte Gitea](images/devices-scm.webp)
 
 1. Cliquez sur [**Ajouter un compte**](/settings?s=scm&find=Add%20an%20account), à côté du titre du groupe **Comptes**. Une boîte de dialogue s’ouvre.
@@ -600,3 +602,5 @@ Comment les pull requests sont ouvertes et suivies : [Ouvrir une pull request de
 - « Fais en sorte que les nouvelles sessions lancées depuis ma discussion Discord utilisent Codex. »
 - « Fais en sorte que les nouvelles sessions lancées depuis ma discussion Telegram démarrent avec mon agent Comptable. »
 - « Déconnecte l’app Slack. »
+
+- « Pourquoi la gestion de versions demande-t-elle de déverrouiller le coffre ? » (Les comptes enregistrés utilisent le même coffre ; déverrouillez-le, puis appuyez sur **Réessayer**.)
