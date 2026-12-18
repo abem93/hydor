@@ -1174,7 +1174,11 @@ Si detienes una ejecución en este ordenador mientras aún se está iniciando, H
 
 Un equipo SSH sencillo sigue necesitando Bash. Si no tiene tmux, Hydor usa setsid cuando está disponible; en caso contrario, el control de trabajos de Bash y nohup mantienen la ejecución en su propio grupo de procesos. Los equipos sin setsid también pueden iniciar, detener y reanudar estas ejecuciones.
 
+Tras ese tiempo de espera, el control para detener la ejecución vuelve a estar disponible.
+
 ## Pregunta a un agente
+
+- "¿Qué hago si una ejecución que se está iniciando me pide que vuelva a intentar detenerla?"
 
 - "¿Puede este equipo SSH ejecutar experimentos sin tmux ni setsid?"
 

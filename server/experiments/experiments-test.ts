@@ -18,6 +18,7 @@
 //   OUTDIR=dist/dev node scripts/build-server.mjs server/experiments/experiments-test.ts
 //   DATA_DIR=/tmp/hydor-test-experiments CUDA_VISIBLE_DEVICES= node dist/dev/experiments-test.js
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
@@ -3500,6 +3501,26 @@ test('lost and started again, or run again to carry on: the same code, an attemp
   assert.match(alone.text, /^carryOn goes with again/);
   repo.go();
   await until(() => [on, own, over].every((x) => ended(x.id)()), 30_000, 'them to end');
+});
+
+test('a startup identity error leaves Stop available for retry', async () => {
+  ordinary();
+  setNight({ nightFrom: '00:00', nightTo: '00:00' });
+  const r = await nightJob('echo must-not-launch');
+  const folder = runFolder(r.id);
+  fs.mkdirSync(folder, { recursive: true });
+  fs.writeFileSync(path.join(folder, 'start-id'), randomUUID(), { mode: 0o600 });
+  updateRun(db, r.id, { status: 'running', info: { folder } });
+  try {
+    const response = await stop(r);
+    assert.equal(response.statusCode, 500);
+    assert.match(response.json().error, /try Stop again/);
+    assert.equal(getRun(db, r.id)!.stopping, undefined, 'the retry error must not leave the Stop button disabled');
+    assert.equal(getRun(db, r.id)!.hardStopAt, undefined);
+    assert(!fs.existsSync(path.join(folder, 'pid')), 'no real process was launched');
+  } finally {
+    updateRun(db, r.id, { status: 'stopped', info: { stopping: undefined, hardStopAt: undefined } });
+  }
 });
 
 // ---- run ------------------------------------------------------------------------------------------------------------------

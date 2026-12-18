@@ -1174,7 +1174,11 @@ Wenn du einen Lauf auf diesem Computer schon beim Starten stoppst, wartet Hydor 
 
 Ein einfacher SSH-Host braucht weiterhin Bash. Ohne tmux verwendet Hydor setsid, falls der Befehl verfügbar ist; sonst halten Bash-Jobsteuerung und nohup den Lauf in seiner eigenen Prozessgruppe. Auch Hosts ohne setsid können solche Läufe starten, stoppen und fortsetzen.
 
+Nach dieser Zeitüberschreitung ist die Schaltfläche zum Stoppen wieder verfügbar.
+
 ## Einen Agenten fragen
+
+- "Was soll ich tun, wenn ein startender Lauf mich bittet, das Stoppen erneut zu versuchen?"
 
 - "Kann dieser SSH-Host Versuche ohne tmux oder setsid ausführen?"
 

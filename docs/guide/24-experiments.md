@@ -1174,7 +1174,11 @@ If you stop a run on this computer while it is still starting, Hydor waits up to
 
 A plain SSH host still needs Bash. If it has no tmux, Hydor uses setsid when that command is available; otherwise Bash job control and nohup keep the run in its own process group. Hosts without setsid can therefore start, stop and resume these runs too.
 
+That timeout restores the Stop control rather than leaving it disabled.
+
 ## Ask an agent
+
+- "What should I do if a starting run asks me to retry stopping it?"
 
 - "Can this SSH host run experiments without tmux or setsid?"
 

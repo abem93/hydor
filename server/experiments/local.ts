@@ -155,6 +155,10 @@ export function aliveLocal(id: string, folder: string): boolean {
   return c !== null && (c === '' || c.includes(folder) || c.includes(id));
 }
 
+export class LocalIdentityPending extends Error {
+  constructor() { super('The run has not published its process identity yet; try Stop again shortly.'); }
+}
+
 /**
  * Stops a run whole: Ctrl-C to its process group (the warning, which a program may take to save a checkpoint and
  * leave), TERM after `graceMs`, KILL 10 s after that, then its tmux session goes. (On Windows the first signal ends
@@ -170,7 +174,7 @@ export async function stopLocal(id: string, folder: string, graceMs = 10_000): P
       pid = pidOf(folder);
     }
     if (startOf(folder) !== start) return;
-    if (!pid && exitOf(folder) === null) throw new Error('The run has not published its process identity yet; try Stop again shortly.');
+    if (!pid && exitOf(folder) === null) throw new LocalIdentityPending();
   }
   if (!pid) return;
   // A later attempt must not receive this attempt's delayed stop signals or tmux cleanup.

@@ -31,7 +31,7 @@ import { askOf, chooseGpus, gpuList, gpusVia, othersOn, readGpus, roomOn, type G
 import { endsBy, estimateWords, forecast, freeBy, gpuCountWords, NEXT_AFTER_MS, TELL_AFTER_MS, waitedWords, whenWords, type Ending, type Forecast, type GpuState, type Holder, type Want } from './forecast.ts';
 import { projectFor } from './project.ts';
 import { endUsage, sampleRuns, startUsage } from './usage.ts';
-import { aliveLocal, exitOf, files, startLocal, stopLocal, wrapperScript } from './local.ts';
+import { aliveLocal, exitOf, files, LocalIdentityPending, startLocal, stopLocal, wrapperScript } from './local.ts';
 import { nanText, oomText, parseLine, readFrom, tailLines, Tracker } from './metrics.ts';
 import { clock, clockTime, endedAtNight, isNightAgain, morningDue, NIGHT_AGAIN, NIGHT_BEHIND, NIGHT_CARRY, NIGHT_CLUSTER, nightAt, nightWhy, nightZone, watchNight } from './night.ts';
 import { addEvent, eventsOf, eventsSince, getInfo, getRun, getSweep, insertRun, isScoringRun, listRuns, listSweeps, listTables, newId, offsetsOf, ranIn, resetRun, runFolder, saveSeries, seriesOf, specOf, updateRun, waitDone, waitStarted, type RunInfo } from './records.ts';
@@ -1906,7 +1906,18 @@ export async function stopRun(d: Deps, id: string, why = 'Stopped by you', o: { 
       const pid = `$(cat ${q(`${r.remoteDir}/pid`)} 2>/dev/null)`;
       await runSsh(c.host, `p=${pid}; [ -n "$p" ] && { kill -INT -- -$p 2>/dev/null; nohup sh -c "sleep ${grace ?? 10}; kill -TERM -- -$p 2>/dev/null; sleep 10; kill -KILL -- -$p 2>/dev/null" >/dev/null 2>&1 & }`, { timeoutMs: 30_000 });
     }
-  } else await stopLocal(r.id, r.folder ?? runFolder(r.id), grace === undefined ? undefined : grace * 1000);
+  } else {
+    try {
+      await stopLocal(r.id, r.folder ?? runFolder(r.id), grace === undefined ? undefined : grace * 1000);
+    } catch (error) {
+      const current = getRun(d.db, id);
+      if (error instanceof LocalIdentityPending && current?.stopping === why && current.hardStopAt === hardStopAt) {
+        updateRun(d.db, id, { info: { stopping: undefined, hardStopAt: undefined } });
+        tellRuns(d, [id]);
+      }
+      throw error;
+    }
+  }
   tellRuns(d, [id]);
   wake();
   return getRun(d.db, id)!;

@@ -1174,7 +1174,11 @@ Si vous arrêtez une exécution sur cet ordinateur pendant son démarrage, Hydor
 
 Un hôte SSH simple a toujours besoin de Bash. Sans tmux, Hydor utilise setsid si cette commande est disponible ; sinon, le contrôle des tâches de Bash et nohup maintiennent l’exécution dans son propre groupe de processus. Les hôtes sans setsid peuvent donc aussi démarrer, arrêter et reprendre ces exécutions.
 
+Après ce délai, la commande d’arrêt redevient disponible au lieu de rester désactivée.
+
 ## Demander à un agent
+
+- "Que faire si une exécution en cours de démarrage me demande de réessayer l’arrêt ?"
 
 - "Cet hôte SSH peut-il exécuter des expériences sans tmux ni setsid ?"
 

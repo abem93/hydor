@@ -1174,7 +1174,11 @@ Se você parar uma execução neste computador enquanto ela ainda estiver inicia
 
 Um host SSH simples ainda precisa do Bash. Sem tmux, o Hydor usa setsid quando esse comando está disponível; caso contrário, o controle de tarefas do Bash e nohup mantêm a execução em seu próprio grupo de processos. Hosts sem setsid também podem iniciar, parar e retomar essas execuções.
 
+Após esse tempo limite, o controle de parada volta a ficar disponível.
+
 ## Pergunte a um agente
+
+- "O que devo fazer se uma execução que está iniciando pedir que eu tente pará-la novamente?"
 
 - "Este host SSH pode executar experimentos sem tmux ou setsid?"
 
