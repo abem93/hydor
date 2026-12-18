@@ -37,7 +37,7 @@ pub fn capability(origin: &str) -> String {
     serde_json::json!({
         "identifier":"owned-desktop-files", "local":false, "webviews":["hydor"],
         "platforms":["macOS"], "remote":{"urls":page_paths().iter().map(|p|format!("{origin}{p}")).collect::<Vec<_>>()},
-        "permissions":["allow-choose-folder","allow-reveal-file","allow-refresh-sign-in","allow-open-external","allow-stop-computer","allow-vault-action"]
+        "permissions":["allow-choose-folder","allow-reveal-file","allow-refresh-sign-in","allow-open-external","allow-stop-computer","allow-vault-action","allow-password-action"]
     }).to_string()
 }
 

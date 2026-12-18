@@ -58,6 +58,7 @@ fn main() {
             "reveal_file",
             "refresh_sign_in",
             "vault_action",
+            "password_action",
             "open_external",
             "stop_computer",
             "listen_notices",

@@ -12,6 +12,8 @@ mod power;
 mod desktop_bridge;
 #[cfg(not(feature = "vault-fixture"))]
 mod vault_ui;
+#[cfg(not(feature = "vault-fixture"))]
+mod password_ui;
 #[cfg_attr(feature = "vault-fixture", allow(dead_code))]
 mod ownership;
 #[cfg(feature = "vault-fixture")]
@@ -148,9 +150,10 @@ fn main() {
     }
     tauri::Builder::default()
         .on_permission_request(media_permission::request)
-        .invoke_handler(tauri::generate_handler![desktop_bridge::choose_folder, desktop_bridge::reveal_file, desktop_bridge::refresh_sign_in, vault_ui::vault_action, desktop_bridge::open_external, desktop_bridge::stop_computer, notifications::listen_notices, notifications::notices_state, notifications::test_notice, notifications::notice_settings, quick::quick_settings, quick::quick_window])
+        .invoke_handler(tauri::generate_handler![desktop_bridge::choose_folder, desktop_bridge::reveal_file, desktop_bridge::refresh_sign_in, vault_ui::vault_action, password_ui::password_action, desktop_bridge::open_external, desktop_bridge::stop_computer, notifications::listen_notices, notifications::notices_state, notifications::test_notice, notifications::notice_settings, quick::quick_settings, quick::quick_window])
         .setup(|app| {
             app.manage(vault_ui::VaultUi::default());
+            app.manage(password_ui::PasswordUi::default());
             let args: Vec<String> = std::env::args().collect();
             let mut token = None;
             let mut target: Option<tauri::Url> = None;
@@ -210,9 +213,10 @@ fn main() {
                 let mut reader = BufReader::new(stdout);
                 let mut power = power::Power::new();
                 let ready = loop {
-                    let mut line = String::new();
+                    let mut line = zeroize::Zeroizing::new(String::new());
                     if reader.read_line(&mut line)? == 0 { return Err("Managed backend stopped before readiness".into()); }
-                    let message: serde_json::Value = serde_json::from_str(&line)?;
+                    let mut message: serde_json::Value = serde_json::from_str(&line)?;
+                    if password_ui::event(app.handle(), &mut message) { continue; }
                     vault_ui::event(app.handle(), &message);
                     if notifications::frame(app.handle(), &message) { continue; }
                     if message["type"] == "vault-request" { write_reply(&input, &vault::answer(&message, scratch))?; }
@@ -228,9 +232,10 @@ fn main() {
                 let native = app.handle().clone();
                 std::thread::spawn(move || {
                     loop {
-                        let mut line = String::new();
+                        let mut line = zeroize::Zeroizing::new(String::new());
                         if reader.read_line(&mut line).unwrap_or(0) == 0 { break; }
-                        if let Ok(message) = serde_json::from_str::<serde_json::Value>(&line) {
+                        if let Ok(mut message) = serde_json::from_str::<serde_json::Value>(&line) {
+                            if password_ui::event(&native, &mut message) { continue; }
                             vault_ui::event(&native, &message);
                             if notifications::frame(&native, &message) { continue; }
                             if message["type"] == "vault-request" { let _ = write_reply(&input, &vault::answer(&message, scratch)); }
@@ -254,6 +259,7 @@ fn main() {
                     available.store(false, std::sync::atomic::Ordering::Release);
                     computer_control::backend_gone(&native);
                     vault_ui::disconnected(&native);
+                    password_ui::disconnected(&native);
                     // Do not leave the owned server running blind if the private event channel is lost.
                     let _ = write_reply(&input, &serde_json::json!({"type":"shutdown"}));
                     desktop_bridge::signed_in(&native, false);
@@ -430,6 +436,7 @@ fn main() {
                 }
             }
             if let tauri::RunEvent::Exit = event {
+                password_ui::shutdown(app);
                 if let Some(host) = app.try_state::<Mutex<ManagedHost>>() {
                     if let Ok(mut host) = host.lock() { host.shutdown(); }
                 }
