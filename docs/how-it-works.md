@@ -385,3 +385,5 @@ Claude and Claude Code are trademarks of Anthropic; Codex and ChatGPT are tradem
 agents through this app is subject to your agreements with those companies.
 
 Tauri’s recovery settings use fixed native commands on the authorized root app view. A bounded supervisor broker forwards only vault operations over private IPC and discards stale-generation replies. Recovery text never returns to the web page: Rust reads or creates the native-selected file and returns only status or its path. Complete recovery keeps every retained key in the protected ring; incomplete input and unavailable protected storage cannot replace it with a partial file. The recovery settings do not enable unfinished password or Personal Browser controls.
+
+Retained-key recovery: the native desktop restores the complete matching ring. The legacy `hydor vault recover` command supports a single key and refuses a retained ring before changing files, so it cannot silently discard older connection keys.

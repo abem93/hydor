@@ -404,7 +404,7 @@ Entonces:
 - Desbloquea el llavero y pulsa **Reintentar** (en el panel **Contraseñas** o en la configuración).
 - Pulsa **Usar una clave de recuperación…** y elige el archivo que guardaste.
 - Abre la app de escritorio, o desactiva allí el interruptor, si es un servidor iniciado sin ella.
-- En una computadora sin la app, detén Hydor y ejecuta `hydor vault recover` en una terminal con la clave de recuperación (la pide, o lee el archivo: `hydor vault recover < "Hydor recovery key.txt"`), y luego inicia Hydor de nuevo.
+- En una computadora sin la app, detén Hydor y ejecuta `hydor vault recover` en una terminal con la clave de recuperación (la pide, o lee el archivo: `hydor vault recover < "Hydor recovery key.txt"`), y luego inicia Hydor de nuevo. Este comando solo admite una clave. Si la bóveda conserva claves anteriores, se niega a continuar sin cambiar archivos; restaura el archivo de recuperación completo en el almacén de claves protegido de la app de escritorio.
 - Como último recurso, **Empezar con una clave nueva**: la bóveda se abre de nuevo, pero lo que guardó con la clave anterior ya no se puede leer (claves de agentes, inicios de sesión, contraseñas guardadas, firmas; el archivo sellado se aparta, no se elimina).
 
 ## Cuando un agente pide una clave

@@ -404,7 +404,7 @@ Então:
 - Desbloqueie o chaveiro e pressione **Tentar de novo** (no painel **Senhas** ou nas configurações).
 - Pressione **Usar uma chave de recuperação…** e escolha o arquivo que você salvou.
 - Abra o app para desktop ou desative a opção lá, no caso de um servidor iniciado sem ele.
-- Em um computador sem o app, pare o Hydor e execute `hydor vault recover` em um terminal com a chave de recuperação (ele a pede ou lê o arquivo: `hydor vault recover < "Hydor recovery key.txt"`), e então inicie o Hydor de novo.
+- Em um computador sem o app, pare o Hydor e execute `hydor vault recover` em um terminal com a chave de recuperação (ele a pede ou lê o arquivo: `hydor vault recover < "Hydor recovery key.txt"`), e então inicie o Hydor de novo. Esse comando aceita apenas uma chave. Se o cofre mantiver chaves antigas, ele recusa a operação sem alterar arquivos; restaure o arquivo de recuperação completo no armazenamento de chaves protegido do app para desktop.
 - Como último recurso, **Começar com uma chave nova**: o cofre abre de novo, mas o que ele guardava com a chave antiga não pode mais ser lido (chaves de agentes, logins, senhas salvas, assinaturas; o arquivo selado é separado, não excluído).
 
 ## Quando um agente pede uma chave

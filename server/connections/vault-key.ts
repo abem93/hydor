@@ -486,9 +486,11 @@ export function dismissRecoveryOffer() {
 
 /** `hydor vault recover`, run on the host without a server: writes vault.key from the recovery key and moves the sealed file aside. */
 export function recoverToFile(text: string, db?: DB): string {
-  const key = parseRecovery(text);
-  const id = keyId(key);
+  const keys = parseRecoveryKeys(text);
   const f = readSealed();
+  if (keys.length !== 1 || (f?.ids.length ?? 0) > 1) throw new HttpError(409, 'CLI recovery cannot preserve retained vault keys: restore the complete recovery file in the desktop app’s protected key store; nothing was changed');
+  const key = keys[0];
+  const id = keyId(key);
   if (!f?.ids.includes(id) && !(db && keyInUse(db, id))) throw new HttpError(400, 'That recovery key is not this vault’s: nothing in this data folder was sealed with it');
   if (fs.existsSync(keyFile())) {
     if (fs.readFileSync(keyFile()).equals(key)) return 'That key is in vault.key already.';

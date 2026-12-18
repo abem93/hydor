@@ -659,6 +659,23 @@ await check('native recovery restores retained keys and older encrypted connecti
   db.close();
 });
 
+await check('CLI recovery refuses a retained ring before writing a partial key file', async () => {
+  const db = fresh();
+  saveSecret(db, { name: 'GENERATED_CLI_CONNECTION', value: 'generated-current-value' });
+  await startVaultKey(db, store('gnome_libsecret', 'cli-retained').sealer);
+  const recovery = recoveryKey(), text = recoveryFileText(recovery);
+  assert.equal(recovery.previous.length, 1);
+  const unchanged = fs.readFileSync(sealedFile());
+  restart();
+  await startVaultKey(db, null);
+  for (const input of [text, recovery.line, recovery.previous[0]]) {
+    assert.throws(() => recoverToFile(input, db), /retained vault keys/);
+    assert(fs.readFileSync(sealedFile()).equals(unchanged), 'CLI refusal preserves the complete original seal');
+    assert(!fs.existsSync(keyFile()), 'CLI never creates a partial plaintext key');
+  }
+  db.close();
+});
+
 resetVaultKeyForTests();
 fs.rmSync(scratch, { recursive: true, force: true });
 console.log(failed ? `${failed} failed` : 'all passed');

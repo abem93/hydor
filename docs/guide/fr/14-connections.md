@@ -404,7 +404,7 @@ Vous pouvez alors :
 - Déverrouiller le trousseau et appuyer sur **Réessayer** (dans le panneau **Mots de passe** ou dans les paramètres).
 - Appuyer sur **Utiliser une clé de récupération…** et choisir le fichier que vous avez enregistré.
 - Ouvrir l’app de bureau, ou y désactiver l’interrupteur, pour un serveur démarré sans elle.
-- Sur un ordinateur sans l’app, arrêter Hydor et exécuter `hydor vault recover` dans un terminal avec la clé de récupération (la commande la demande, ou lit le fichier : `hydor vault recover < "Hydor recovery key.txt"`), puis redémarrer Hydor.
+- Sur un ordinateur sans l’app, arrêter Hydor et exécuter `hydor vault recover` dans un terminal avec la clé de récupération (la commande la demande, ou lit le fichier : `hydor vault recover < "Hydor recovery key.txt"`), puis redémarrer Hydor. Cette commande ne prend en charge qu’une seule clé. Si le coffre conserve des clés plus anciennes, elle refuse sans modifier les fichiers ; restaurez alors le fichier de récupération complet dans le stockage de clés protégé de l’app de bureau.
 - En dernier recours, **Repartir avec une nouvelle clé** : le coffre s’ouvre de nouveau, mais ce qu’il conservait avec l’ancienne clé ne peut plus être lu (clés des agents, connexions, mots de passe enregistrés, signatures ; le fichier scellé est mis de côté, pas supprimé).
 
 ## Lorsqu’un agent demande une clé

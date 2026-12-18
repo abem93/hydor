@@ -404,7 +404,7 @@ Then:
 - Unlock the keyring and press **Try again** (in the **Passwords** panel or the settings).
 - Press **Use a recovery key…** and pick the file you saved.
 - Open the desktop app, or turn off the switch there, for a server started without it.
-- On a computer without the app, stop Hydor and run `hydor vault recover` in a terminal with the recovery key (it asks for it, or reads the file: `hydor vault recover < "Hydor recovery key.txt"`), then start Hydor again.
+- On a computer without the app, stop Hydor and run `hydor vault recover` in a terminal with the recovery key (it asks for it, or reads the file: `hydor vault recover < "Hydor recovery key.txt"`), then start Hydor again. This command supports a single key only. If the vault retains older keys, it refuses without changing files; restore the complete recovery file in the desktop app’s protected key store instead.
 - As a last resort, **Start with a new key**: the vault opens again, but what it kept with the old key can no longer be read (agents' keys, sign-ins, saved passwords, signatures; the sealed file is set aside, not deleted).
 
 ## When an agent asks for a key

@@ -404,7 +404,7 @@ Dann:
 - Entsperre den Schlüsselbund und drücke auf **Erneut versuchen** (im Bereich **Passwörter** oder in den Einstellungen).
 - Drücke auf **Wiederherstellungs-Key verwenden…** und wähle die Datei, die du gespeichert hast.
 - Öffne die Desktop-App oder schalte dort den Schalter aus, wenn ein Server ohne sie gestartet wurde.
-- Stoppe auf einem Computer ohne die App Hydor und führe in einem Terminal `hydor vault recover` mit dem Wiederherstellungs-Key aus (es fragt danach oder liest die Datei: `hydor vault recover < "Hydor recovery key.txt"`), und starte Hydor dann neu.
+- Stoppe auf einem Computer ohne die App Hydor und führe in einem Terminal `hydor vault recover` mit dem Wiederherstellungs-Key aus (es fragt danach oder liest die Datei: `hydor vault recover < "Hydor recovery key.txt"`), und starte Hydor dann neu. Dieser Befehl unterstützt nur einen einzelnen Key. Behält der Tresor ältere Keys, lehnt er die Wiederherstellung ab, ohne Dateien zu ändern. Stelle dann die vollständige Wiederherstellungsdatei im geschützten Key-Speicher der Desktop-App wieder her.
 - Als letzten Ausweg **Mit neuem Key beginnen**: Der Tresor öffnet sich wieder, aber was er mit dem alten Key aufbewahrt hat, kann nicht mehr gelesen werden (Keys der Agenten, Anmeldungen, gespeicherte Passwörter, Signaturen; die versiegelte Datei wird beiseitegelegt, nicht gelöscht).
 
 ## Wenn ein Agent nach einem Key fragt

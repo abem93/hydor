@@ -533,3 +533,5 @@ Web-app code downloads preserve literal filenames on macOS and Linux. Linking fl
 Video exports preserve the chosen frame rate through sequences of cuts and transitions, including later transitions after earlier joins.
 
 The Tauri preview now has native vault storage and recovery-file controls in **Settings → Browser → Recovery key**. Recovery text stays out of the web UI and HTTP, existing files are never overwritten, and recovery preserves retained keys. Generated-data checks pass; real Keychain, native dialog and live handoff acceptance remain required.
+
+Retained-key recovery: the native desktop restores the complete matching ring. The legacy `hydor vault recover` command supports a single key and refuses a retained ring before changing files, so it cannot silently discard older connection keys.
