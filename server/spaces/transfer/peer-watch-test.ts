@@ -58,7 +58,7 @@ const project = (by?: string, link = `link${folderNo + 1}`) => {
 };
 
 type Told = { ref: string; frame: any; at: number };
-/** A watcher with short times, over the projects in the database, and what it told. */
+/** A watcher over the fixture projects. Scenarios reset setup notifications before their explicit writes: macOS may report initial FSEvents. */
 const watcher = (o: { debounceMs?: number; quietMs?: number; minGapMs?: number; online?: boolean } = {}) => {
   const told: Told[] = [];
   let online = o.online ?? true;
@@ -127,6 +127,7 @@ test('nothing for a project this machine keeps itself, nor one with no mark', as
   const w = watcher();
   try {
     await sleep(300);
+    w.told.length = 0;
     fs.writeFileSync(path.join(mine.folder, 'x.txt'), 'x');
     fs.writeFileSync(path.join(plain.folder, 'x.txt'), 'x');
     await sleep(700);
@@ -142,6 +143,7 @@ test('a project whose folder is shared is not watched at all (no file of it is c
   const w = watcher();
   try {
     await sleep(300);
+    w.told.length = 0;
     fs.writeFileSync(path.join(p.folder, 'a.txt'), 'changed');
     await sleep(600);
     assert.equal(w.told.length, 0);
@@ -163,6 +165,7 @@ test('nothing for what the keeper\'s own watch leaves out', async () => {
   const w = watcher();
   try {
     await sleep(300);
+    w.told.length = 0;
     fs.writeFileSync(path.join(p.folder, '.git/index'), 'x');
     fs.writeFileSync(path.join(p.folder, 'node_modules/dep/i.js'), 'x');
     fs.writeFileSync(path.join(p.folder, '.hydor-sync-abc.tmp'), 'x');
@@ -241,6 +244,8 @@ test('the set of watched projects: made at start, rebuilt when a project goes (t
     assert.deepEqual(watched.watching().sort(), [a.id, b.id].sort());
     gone.add(b.id);
     await until('b dropped by the reconcile', () => watched.watching().join() === a.id);
+    // Only notifications after reconciliation test whether the removed watch is closed.
+    told.length = 0;
     fs.writeFileSync(path.join(b.folder, 'x.txt'), 'x');
     fs.writeFileSync(path.join(a.folder, 'x.txt'), 'x');
     await until('told for a', () => told.length === 1);
@@ -260,6 +265,7 @@ test('a change while a round writes here (syncPush, syncApply) or just after is 
   const w = watcher({ debounceMs: 150, quietMs: 800 });
   try {
     await sleep(300);
+    w.told.length = 0;
     // syncPush: the file the keeper pulled lands in the folder.
     await syncPush(d, p.id, bundle('pushed.txt', 'from the keeper'));
     assert.equal(fs.readFileSync(path.join(p.folder, 'pushed.txt'), 'utf8'), 'from the keeper');
@@ -296,6 +302,7 @@ test('one burst of changes during a long write gives one tell, after the round a
   const w = watcher({ debounceMs: 100, quietMs: 300 });
   try {
     await sleep(300);
+    w.told.length = 0;
     // A person's change just before the round starts: its word is due 100 ms later, in the middle of the round.
     fs.writeFileSync(path.join(p.folder, 'before.txt'), 'x');
     await sleep(20);
@@ -339,6 +346,7 @@ test('a project with another round on the way: the window ends when the last one
   const w = watcher({ debounceMs: 100, quietMs: 400 });
   try {
     await sleep(300);
+    w.told.length = 0;
     await Promise.all([syncPush(d, p.id, bundle('one.txt', '1')), syncPush(d, p.id, bundle('two.txt', '2'))]);
     const ended = Date.now();
     await sleep(250);
@@ -359,6 +367,7 @@ test('held changes are still subject to the gap between words', async () => {
   const w = watcher({ debounceMs: 50, quietMs: 200, minGapMs: 900 });
   try {
     await sleep(300);
+    w.told.length = 0;
     fs.writeFileSync(path.join(p.folder, 'first.txt'), '1');
     await until('first word', () => w.told.length === 1);
     await syncPush(d, p.id, bundle('echo.txt', 'e'));
@@ -378,6 +387,7 @@ test('the keeper is not connected: nothing is kept for later, and the next chang
   const w = watcher({ online: false });
   try {
     await sleep(300);
+    w.told.length = 0;
     fs.writeFileSync(path.join(p.folder, 'offline.txt'), 'x');
     await sleep(600);
     assert.equal(w.told.length, 0);
@@ -396,6 +406,7 @@ test('words to one project are at least a gap apart: a file written all the time
   const w = watcher({ debounceMs: 50, minGapMs: 700 });
   try {
     await sleep(300);
+    w.told.length = 0;
     fs.writeFileSync(path.join(p.folder, 'log.txt'), '1');
     await until('first', () => w.told.length === 1);
     // Changes at 200 ms steps (past the debounce): the second word comes only once the gap is over, and only one.
