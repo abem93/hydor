@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import net from 'node:net';
 import readline from 'node:readline';
+import {randomUUID} from 'node:crypto';
 import { spawn } from 'node:child_process';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../..');
 const runtimeRoot=path.join(root,'tauri-client/runtime');
@@ -21,9 +22,10 @@ assert.notEqual(await new Promise(r=>refused.once('exit',r)),0);
 assert.deepEqual(fs.readdirSync(data),[],'Busy-port refusal must not open the database or write a lock');
 await new Promise(r=>occupied.close(r));
 const host=start(),lines=readline.createInterface({input:host.stdout}),queue=[],waiting=[];
-const stops=new Map(), generations=[];
+const stops=new Map(), generations=[],passwords=new Map();
 let errors='';host.stderr.on('data',b=>errors+=b);
 lines.on('line',line=>{const value=JSON.parse(line);if(value.type==='computer-generation')generations.push(value.generation);if(value.type==='computer-event')assert.equal(value.generation,generations.at(-1),'Native events must name their live backend generation');if(value.type==='computer-stop-reply'){stops.get(value.id)?.(value);stops.delete(value.id);}
+if(value.type==='password-client-reply'){passwords.get(value.id)?.(value);passwords.delete(value.id);}
 if(value.type==='ready'){const resolve=waiting.shift();if(resolve)resolve(value);else queue.push(value);}});
 function ready(){
  if(queue.length)return Promise.resolve(queue.shift());
@@ -36,11 +38,23 @@ function stopComputer(id,extra={},expectedGeneration=generations.at(-1)) {
   host.stdin.write(JSON.stringify({...extra,type:'computer-stop',id,generation:expectedGeneration})+'\n');
  });
 }
+function password(op,payload,generation=generations.at(-1)){
+ return new Promise((resolve,reject)=>{
+  const id=randomUUID(),timer=setTimeout(()=>{passwords.delete(id);reject(Error('Generated private password action timed out'));},7000);
+  passwords.set(id,value=>{clearTimeout(timer);resolve(value);});
+  host.stdin.write(JSON.stringify({type:'password-client-request',id,generation,expiresAt:Date.now()+5000,op,payload})+'\n');
+ });
+}
 const base=`http://127.0.0.1:${port}`;
 let cookie;
 const call=async(p,body)=>{const r=await fetch(base+p,{method:body===undefined?'GET':'POST',headers:{cookie,origin:base,'content-type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});assert(r.ok,p+': '+r.status);return r.json();};
 try {
  const first=await ready();assert.equal(first.generation,1);assert.deepEqual(generations,[1]);cookie='wa_session='+first.token;
+ const saved=await password('save',{url:'https://generated-host.example',username:'generated-user',password:'generated-native-host-password'});
+ assert.equal(saved.ok,true,'Private host creates a generated encrypted login');const loginId=saved.answer.login.id;
+ const fetched=await password('get',{id:loginId,use:false});assert.equal(fetched.ok,true);assert.equal(fetched.answer.password,'generated-native-host-password');
+ assert(!JSON.stringify(await call('/api/browser/browsing/passwords')).includes('generated-native-host-password'),'HTTP contains metadata only');
+ assert.equal(fs.statSync(path.join(data,'vault.key')).mode&0o777,0o600,'Generated unprotected fixture key stays private');
  const terminal=await call('/api/terminals',{cwd:home});
  const duplicate=start();duplicate.stderr.resume();const duplicateExit=await new Promise(r=>duplicate.once('exit',r));assert.notEqual(duplicateExit,0,'A second host must not open the same data');
  assert.equal((await call('/api/health')).ok,true);
@@ -57,6 +71,10 @@ try {
  process.kill(first.pid,'SIGKILL');
  const second=await ready();assert.equal(second.generation,2);assert.deepEqual(generations,[1,2],'Restart announces a new native control generation before readiness');assert.notEqual(second.pid,first.pid);
  assert.equal(second.token,renewed.token,'Existing desktop authentication survives restart');
+ const stalePassword=await password('get',{id:loginId,use:false},1);assert.equal(stalePassword.ok,false,'Previous generation cannot read the restarted vault');assert(!JSON.stringify(stalePassword).includes('generated-native-host-password'));
+ const retainedPassword=await password('get',{id:loginId,use:false});assert.equal(retainedPassword.ok,true);assert.equal(retainedPassword.answer.password,'generated-native-host-password','Generated encrypted login survives a real backend crash');
+ console.log('PASS private host password channel: create/read, metadata-only HTTP, private generated key, crash persistence and stale-generation refusal.');
+
  assert.deepEqual(await stopComputer('stale-generation',{},1),{type:'computer-stop-reply',id:'stale-generation',ok:false,stopped:0},'An old native stop request cannot target the restarted backend');
  assert.deepEqual(await stopComputer('after-restart'),{type:'computer-stop-reply',id:'after-restart',ok:true,stopped:0},'Stop reaches the current backend generation');
  assert((await call('/api/terminals')).terminals.some(t=>t.id===terminal.id&&t.cwd===home),'tmux terminal survives backend crash');
