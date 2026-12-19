@@ -178,7 +178,7 @@ export function UsageOverview({ revision, children }: { revision: number; childr
   const total = series?.window.total;
   const models = data?.byModel.filter((m) => series?.models.has(m.model)) ?? [];
   const names = new Map<GroupId, string>();
-  if (group === 'agent') for (const a of data?.agents ?? []) names.set(a.id, a.name);
+  if (group === 'agent') for (const a of data?.agents ?? []) names.set(a.id, a.id === 'acp:?' ? tr('Other agents') : a.name);
   if (group === 'model') for (const m of models) names.set(m.model, m.model === '(unknown)' ? tr('Unknown model') : m.model);
   if (group === 'project') for (const p of data?.byProject ?? []) names.set(p.id, p.name ?? tr('No project'));
   const colors = new Map<GroupId, string>();

@@ -4,7 +4,7 @@
 // for the one that holds now (today, this week…), compared with the period before up to the same point.
 import { ACP_PRESETS, acpAgents, CONSOLE_ID } from './agents/acp.ts';
 import { rateFor } from './prices.ts';
-import { sessionFacts } from './sessionFacts.ts';
+import { ACTIVE_ACP, sessionFacts } from './sessionFacts.ts';
 import { allSpaces } from './spaces/index.ts';
 import type { Agent, ModelUsage, ProjectUsage, PullRequestInfo, PullRequestStats, StatsBucket, StatsGranularity, StatsResponse, StatsTotals, StatsUsageRow } from '../shared/types.ts';
 import type { DB } from './db.ts';
@@ -185,7 +185,7 @@ function agentName(db: DB, id: string): string {
   if (id === 'claude') return 'Claude Code';
   if (id === 'codex') return 'Codex';
   const acp = id.startsWith('acp:') ? id.slice(4) : '';
-  if (!acp) return 'Other agents';
+  if (!acp || acp === '?') return 'Other agents';
   if (acp === CONSOLE_ID) return 'Custom';
   return [...acpAgents(db), ...ACP_PRESETS].find((a) => a.id === acp)?.name ?? acp;
 }
@@ -227,7 +227,7 @@ export function computeStats(db: DB, q: { granularity: StatsGranularity; tz?: st
     fmt = dateFormat(tz);
   }
   // All agents, one kind (claude, codex, acp), or one ACP agent (acp:console is Custom).
-  const agent = q.agent === 'claude' || q.agent === 'codex' || q.agent === 'acp' || /^acp:[\w.-]{1,64}$/.test(q.agent ?? '') ? q.agent! : 'all';
+  const agent = q.agent === 'claude' || q.agent === 'codex' || q.agent === 'acp' || /^acp:(?:[\w.-]{1,64}|\?)$/.test(q.agent ?? '') ? q.agent! : 'all';
   const kind = agent.startsWith('acp') ? 'acp' : agent;
   const onlyModel = q.model?.trim() || undefined;
   // One project's sessions: its id, or "none" for the sessions in no project.
@@ -275,10 +275,13 @@ export function computeStats(db: DB, q: { granularity: StatsGranularity; tz?: st
     const id = spaceOf.get(r.key) ?? spaceOf.get(r.root) ?? null;
     return id && knownProjects.has(id) ? id : null;
   };
-  // Which ACP agent each ACP session ran (Custom, Gemini CLI…).
+  // Activity uses native transcript keys. Prefer the program that wrote each transcript, even after a switch.
   const acpOf = new Map<string, string>();
-  for (const r of db.prepare("select key, acp_agent from retired where acp_agent is not null union all select key, acp_agent from app_sessions where key like 'acp:%' and acp_agent is not null").all() as { key: string; acp_agent: string }[])
-    acpOf.set(r.key, r.acp_agent);
+  const programs = db.prepare(`
+    ${ACTIVE_ACP}
+    union all select key, acp_agent from retired where acp_agent is not null
+    union all select key, acp_agent from sessions where key glob 'acp:*' and acp_agent is not null`);
+  for (const r of programs.all() as { key: string; acp_agent: string }[]) acpOf.set(r.key, r.acp_agent);
   const agentOfRow = (r: Row) => (r.agent === 'acp' ? `acp:${acpOf.get(r.key) ?? acpOf.get(r.root) ?? '?'}` : r.agent);
 
   const rows = (

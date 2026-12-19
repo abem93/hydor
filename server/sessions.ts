@@ -27,6 +27,7 @@ import { dependencyWaiters, endDependencyWait, withDependencyStates } from './ch
 import type { Ending } from '../shared/ending.ts';
 import type { JobEntry } from '../shared/jobs.ts';
 import { kvGet, kvSet } from './db.ts';
+import { RETIRE_SESSION } from './sessionFacts.ts';
 import { answerHeld, heldCards } from './heldCards.ts';
 import { answersText, dropForm, recordStandingAnswer, standingForm, standingForms } from './openForms.ts';
 import { formContent } from '../shared/forms.ts';
@@ -5916,9 +5917,7 @@ export class SessionManager extends EventEmitter {
     this.db.prepare('delete from queued where key = ?').run(key);
     for (const native of nativeKeys) {
       this.db.prepare('delete from chunk_text where key = ?').run(native);
-      if (o.keepActivity)
-        this.db.prepare('insert or replace into retired (key, cwd, model, acp_agent) select s.key, s.cwd, s.model, a.acp_agent from sessions s left join app_sessions a on a.key = ? where s.key = ?')
-          .run(key, native);
+      if (o.keepActivity) this.db.prepare(RETIRE_SESSION).run(native);
       else {
         this.db.prepare('delete from activity where key = ? or root = ?').run(native, native);
         this.db.prepare('delete from retired where key = ?').run(native);

@@ -446,7 +446,8 @@ On a Mac, the app puts the command on your PATH by itself.
 - [Schedules](docs/guide/12-tasks.md) puts upcoming work, schedules by agent and run history on one page.
   Choose a schedule to change its timing, pause it or check the result of a run.
 - [Usage](docs/guide/18-usage.md) estimates the value of your tokens at API prices. Break down the estimate
-  by program, model or project. In **Plan limits**, search your accounts and compare their remaining usage and reset times.
+  by program, model or project. If you switch programs during a conversation, each program keeps its share.
+  In **Plan limits**, search your accounts and compare their remaining usage and reset times.
   After changing your Codex plan, choose **Refresh** to see the current plan and limits.
 - [System](docs/guide/19-files-git.md#the-overview) shows which sessions are using the computer. Find a terminal
   or local web app, and open a resource chart to see what’s keeping the machine busy.

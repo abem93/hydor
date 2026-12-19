@@ -16,7 +16,7 @@ La [página de Uso](/usage) se abre en **7 días**, incluido hoy. Si eliges **30
 
 - Elige un total encima del gráfico para ver cómo cambia con el tiempo. **Costo de API (est.)** indica cuánto costarían los tokens registrados a precios de la API, en dólares estadounidenses. Excluye las cuotas de suscripción. Tu factura puede ser distinta.
 - **Total de tokens** suma la entrada normal, la entrada en caché y la salida. **Tokens de salida** cuenta lo que escribieron los modelos. **Mensajes** incluye los mensajes de las apps y las tareas programadas, además de los tuyos.
-- En **Desglose**, elige **Programa**, **Modelo** o **Proyecto**. Los colores de las barras corresponden a las filas. Cada porcentaje indica qué parte del total elegido corresponde a esa fila. Las sesiones que no pertenecen a ningún proyecto aparecen en **Sin proyecto**. En el teléfono, la tabla muestra el costo y una cifra más. Toca un total para cambiar esa cifra.
+- En **Desglose**, elige **Programa**, **Modelo** o **Proyecto**. Los colores de las barras corresponden a las filas. Cada porcentaje indica qué parte del total elegido corresponde a esa fila. Las sesiones que no pertenecen a ningún proyecto aparecen en **Sin proyecto**. En el teléfono, la tabla muestra el costo y una cifra más. Toca un total para cambiar esa cifra. Cuando una conversación cambia de programa, el desglose por programa y Actividad atribuyen cada parte al programa que la ejecutó. Una transcripción de ACP sin información del programa aparece en **Otros agentes**.
 - Elige una barra para ver el desglose y el costo estimado de esa hora o ese día. Los totales de arriba siguen cubriendo todo el período. Para borrar la selección, vuelve a tocar la barra, pulsa la **×** junto a la fecha o cambia el período. Con el foco en el gráfico, usa las flechas izquierda y derecha para desplazarte, Intro para seleccionar y Esc para borrar la selección.
 
 Junto a **Uso**, abre **Actividad** (`/stats`) para ver las líneas modificadas, los tokens y las sesiones a lo largo del tiempo, o **Arena** (`/arena`) para comparar modelos en tus propias tareas. Desde cualquiera de las dos pestañas, elige **Límites** para volver al gráfico y a **Límites del plan**.
@@ -382,7 +382,7 @@ Al borrar la selección de una hora o un día, se conservan todos los datos. No 
 - "Activa que las sesiones se reanuden después de los límites de uso."
 - "Continúa mi sesión 'Refactor auth' cuando se restablezca el límite de Codex."
 - «¿Cubren mis créditos de ChatGPT una sesión de Codex que continúa con una clave de API de OpenAI?»
-- “¿Qué programa tuvo el mayor costo estimado de API en las últimas 24 horas?”
+- “Cambié de Codex a Antigravity CLI. ¿Cuánto consumió hoy cada programa?”
 - “¿Cuál de los últimos 7 días fue el más caro a precios de la API? Desglosa el costo por proyecto.”
 - “Muéstrame los tokens de entrada en caché por modelo de los últimos 30 días y señala los modelos sin precio conocido.”
 - "¿Cuánto habría costado el trabajo del mes pasado a precios de la API, por modelo?"

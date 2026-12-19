@@ -16,7 +16,7 @@ Die [Seite „Nutzung“](/usage) zeigt zuerst **7 Tage** einschließlich heute.
 
 - Wähle eine Summe über dem Diagramm, um sie im Zeitverlauf zu sehen. **API-Kosten (geschätzt)** zeigt, was die erfassten Token zu API-Preisen in US-Dollar kosten würden. Abogebühren sind ausgenommen. Deine Rechnung kann davon abweichen.
 - **Token insgesamt** umfasst normale Eingabe, Eingabe aus dem Cache und Ausgabe. **Ausgabetoken** zählt, was die Modelle geschrieben haben. **Prompts** schließt auch Nachrichten von Apps und geplanten Aufgaben ein.
-- Wähle unter **Aufschlüsselung** zwischen **Programm**, **Modell** und **Projekt**. Die Farben der Balken entsprechen den Zeilen. Der Prozentwert zeigt den Anteil der Zeile an der gewählten Summe. Sitzungen ohne Projekt stehen unter **Kein Projekt**. Auf dem Smartphone siehst du die Kosten und eine weitere Zahl. Tippe oben auf eine Summe, um diese Zahl zu wechseln.
+- Wähle unter **Aufschlüsselung** zwischen **Programm**, **Modell** und **Projekt**. Die Farben der Balken entsprechen den Zeilen. Der Prozentwert zeigt den Anteil der Zeile an der gewählten Summe. Sitzungen ohne Projekt stehen unter **Kein Projekt**. Auf dem Smartphone siehst du die Kosten und eine weitere Zahl. Tippe oben auf eine Summe, um diese Zahl zu wechseln. Wenn eine Unterhaltung das Programm wechselt, zählen die Aufschlüsselung nach Programm und die Aktivität jeden Teil für das Programm, das ihn ausgeführt hat. Ein ACP-Transkript ohne Programminformationen erscheint unter **Andere Agenten**.
 - Wähle einen Balken, um die Aufschlüsselung und die geschätzten Kosten für diese Stunde oder diesen Tag zu sehen. Die Summen oben gelten weiter für den gesamten Zeitraum. Wähle den Balken erneut, klicke auf das **×** neben dem Datum oder wechsle den Zeitraum, um die Auswahl aufzuheben. Hat das Diagramm den Fokus, wechselst du mit den Pfeiltasten nach links und rechts zwischen den Balken. Die Eingabetaste wählt einen aus, Esc hebt die Auswahl auf.
 
 Neben **Nutzung** öffnest du **Aktivität** (`/stats`) für geänderte Zeilen, Token und Sitzungen im Zeitverlauf oder **Arena** (`/arena`) für den Modellvergleich anhand deiner Aufgaben. Aus beiden Tabs kommst du über **Grenzen** zum Diagramm und zum Bereich **Tariflimits** zurück.
@@ -382,7 +382,7 @@ Wenn du die Zeitauswahl aufhebst, bleiben alle Daten erhalten. Es gibt keine Sch
 - „Schalte das Fortsetzen von Sitzungen nach Nutzungslimits ein.“
 - „Setze meine Sitzung ‚Refactor auth‘ fort, wenn das Codex-Limit zurückgesetzt wird.“
 - „Decken meine ChatGPT-Credits eine Codex-Sitzung ab, die mit einem OpenAI-API-Key weiterläuft?“
-- „Welches Programm hatte in den letzten 24 Stunden die höchsten geschätzten API-Kosten?“
+- „Ich bin von Codex zu Antigravity CLI gewechselt. Wie viel hat jedes Programm heute verbraucht?“
 - „Welcher der letzten 7 Tage war zu API-Preisen am teuersten? Schlüssle die Kosten nach Projekt auf.“
 - „Zeig mir für die letzten 30 Tage die Eingabetoken aus dem Cache je Modell und markiere Modelle ohne bekannten Preis.“
 - „Was hätte die Arbeit des letzten Monats zu API-Preisen gekostet, aufgeschlüsselt nach Modell?“

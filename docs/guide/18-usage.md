@@ -16,7 +16,7 @@ The [Usage page](/usage) opens on **7 days**, including today. **30 days** also 
 
 - Pick a total above the chart to plot it. **API cost (est.)** shows the estimated value of the recorded tokens in USD at API prices. It excludes subscription fees. Your bill may differ.
 - **Total tokens** includes regular input, cached input and output. **Output tokens** counts what the models wrote. **Prompts** includes messages from apps and scheduled tasks as well as your own.
-- Under **Breakdown**, choose **Program**, **Model** or **Project**. The colours in the bars match the rows. Each percentage is that row’s share of the selected total. Sessions outside a project appear under **No project**. On a phone, the table shows the cost and one other figure. Tap a total to change which figure you see.
+- Under **Breakdown**, choose **Program**, **Model** or **Project**. The colours in the bars match the rows. Each percentage is that row’s share of the selected total. Sessions outside a project appear under **No project**. On a phone, the table shows the cost and one other figure. Tap a total to change which figure you see. If you switch programs during a conversation, **Usage** and **Activity** count each part under the program that ran it. If Hydor can no longer identify an ACP program, its usage appears under **Other agents**.
 - Select a bar to see the breakdown and estimated cost for that hour or day. The totals above the chart still cover the whole range. Select the bar again, click the **×** beside the date or change the range to clear the selection. With the chart focused, use the left and right arrows to move, Enter to select and Esc to clear.
 
 Beside **Usage**, open **Activity** (`/stats`) for lines changed, tokens and sessions over time, or **Arena** (`/arena`) to compare models on your tasks. From either tab, choose **Limits** to return to the chart and **Plan limits**.
@@ -382,7 +382,7 @@ You can clear the time selection without deleting any data. There is no button t
 - "Turn on resuming sessions after usage limits."
 - "Continue my session 'Refactor auth' when the Codex limit resets."
 - "Will my ChatGPT credits cover a Codex session that continues on an OpenAI API key?"
-- "Which program had the highest estimated API cost in the last 24 hours?"
+- "I switched from Codex to Antigravity CLI. How much did each program use today?"
 - "Which day in the last 7 days cost the most at API prices? Break it down by project."
 - "For the last 30 days, show cached input by model and flag any models missing a price."
 - "What would last month's work have cost at API prices, by model?"

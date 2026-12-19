@@ -16,7 +16,7 @@ La [page Utilisation](/usage) s’ouvre sur **7 jours**, aujourd’hui compris. 
 
 - Choisissez un total au-dessus du graphique pour en voir l’évolution. **Coût API (est.)** indique ce que coûteraient les jetons comptabilisés aux tarifs de l’API, en dollars américains. Les frais d’abonnement sont exclus. Votre facture peut être différente.
 - **Total des jetons** regroupe les jetons d’entrée ordinaires, ceux en cache et les jetons de sortie. **Jetons de sortie** mesure ce que les modèles ont écrit. **Requêtes** inclut vos messages ainsi que ceux des apps et des tâches planifiées.
-- Dans **Répartition**, choisissez **Programme**, **Modèle** ou **Projet**. Les couleurs des barres correspondent aux lignes du tableau. Chaque pourcentage indique la part de la ligne dans le total choisi. Les sessions sans projet figurent à la ligne **Aucun projet**. Sur un téléphone, le tableau affiche le coût et une autre valeur. Touchez un total pour changer cette valeur.
+- Dans **Répartition**, choisissez **Programme**, **Modèle** ou **Projet**. Les couleurs des barres correspondent aux lignes du tableau. Chaque pourcentage indique la part de la ligne dans le total choisi. Les sessions sans projet figurent à la ligne **Aucun projet**. Sur un téléphone, le tableau affiche le coût et une autre valeur. Touchez un total pour changer cette valeur. Lorsqu’une conversation change de programme, la répartition par programme et Activité attribuent chaque partie au programme qui l’a exécutée. Une transcription ACP sans information sur le programme apparaît sous **Autres agents**.
 - Sélectionnez une barre pour voir la répartition et le coût estimé de cette heure ou de cette journée. Les totaux en haut couvrent toujours toute la période. Pour annuler la sélection, sélectionnez à nouveau la barre, cliquez sur la **×** à côté de la date ou changez de période. Lorsque le graphique a le focus, déplacez-vous avec les flèches gauche et droite, sélectionnez avec Entrée et annulez avec Échap.
 
 À côté de **Utilisation**, ouvrez **Activité** (`/stats`) pour suivre les lignes modifiées, les jetons et les sessions au fil du temps, ou **Arène** (`/arena`) pour comparer les modèles sur vos propres tâches. Depuis l’un ou l’autre onglet, choisissez **Limites** pour revenir au graphique et à la rubrique **Limites de l’offre**.
@@ -382,7 +382,7 @@ Les données restent intactes lorsque vous annulez la sélection d’une heure o
 - « Active la reprise des sessions après les limites d’utilisation. »
 - « Reprends ma session “Refactor auth” quand la limite de Codex se réinitialisera. »
 - « Mes crédits ChatGPT couvrent-ils une session Codex qui continue avec une clé d’API OpenAI ? »
-- « Quel programme a eu le coût d’API estimé le plus élevé ces dernières 24 heures ? »
+- « J’ai remplacé Codex par Antigravity CLI en cours de conversation. Combien chaque programme a-t-il consommé aujourd’hui ? »
 - « Sur les 7 derniers jours, quelle journée a coûté le plus cher aux tarifs de l’API ? Détaille le coût par projet. »
 - « Pour les 30 derniers jours, indique le nombre de jetons d’entrée en cache par modèle et signale les modèles dont le prix est inconnu. »
 - « Combien le travail du mois dernier aurait-il coûté aux tarifs de l’API, par modèle ? »

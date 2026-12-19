@@ -16,7 +16,7 @@ A [página Uso](/usage) abre com a opção **7 dias** selecionada, incluindo o d
 
 - Escolha um total acima do gráfico para acompanhar sua evolução. **Custo da API (est.)** mostra quanto os tokens registrados custariam pelos preços da API, em dólares americanos. A estimativa exclui o valor das assinaturas. Sua fatura pode ser diferente.
 - **Total de tokens** soma os tokens de entrada normal, de entrada em cache e de saída. **Tokens de saída** conta o que os modelos escreveram. **Prompts** inclui as suas mensagens e as enviadas por apps e tarefas agendadas.
-- Em **Detalhamento**, escolha **Programa**, **Modelo** ou **Projeto**. As cores das barras correspondem às linhas da tabela. Cada porcentagem indica a participação da linha no total escolhido. As sessões sem projeto aparecem em **Nenhum projeto**. No celular, a tabela mostra o custo e mais um valor. Toque em um total para trocar esse valor.
+- Em **Detalhamento**, escolha **Programa**, **Modelo** ou **Projeto**. As cores das barras correspondem às linhas da tabela. Cada porcentagem indica a participação da linha no total escolhido. As sessões sem projeto aparecem em **Nenhum projeto**. No celular, a tabela mostra o custo e mais um valor. Toque em um total para trocar esse valor. Quando uma conversa muda de programa, o detalhamento por programa e Atividade atribuem cada parte ao programa que a executou. Uma transcrição ACP sem informações do programa aparece em **Outros agentes**.
 - Selecione uma barra para ver o detalhamento e o custo estimado daquela hora ou daquele dia. Os totais acima do gráfico continuam cobrindo o período inteiro. Para limpar a seleção, selecione a barra de novo, clique no **×** ao lado da data ou mude o período. Com o foco no gráfico, use as setas para a esquerda e para a direita para navegar, Enter para selecionar e Esc para limpar a seleção.
 
 Ao lado de **Uso**, abra **Atividade** (`/stats`) para acompanhar linhas alteradas, tokens e sessões ao longo do tempo ou **Arena** (`/arena`) para comparar os modelos nas suas tarefas. Em qualquer uma das duas abas, escolha **Limites** para voltar ao gráfico e à seção **Limites do plano**.
@@ -382,7 +382,7 @@ Quando você limpa a seleção de uma hora ou de um dia, os dados são mantidos.
 - "Ative a retomada de sessões após os limites de uso."
 - "Continue minha sessão “Refatorar autenticação” quando o limite do Codex for zerado."
 - “Meus créditos do ChatGPT cobrem uma sessão do Codex que continua com uma chave de API da OpenAI?”
-- “Qual programa teve o maior custo estimado da API nas últimas 24 horas?”
+- “Troquei o Codex pelo Antigravity CLI. Quanto cada programa consumiu hoje?”
 - “Qual dos últimos 7 dias teve o maior custo pelos preços da API? Detalhe o custo por projeto.”
 - “Mostre os tokens de entrada em cache por modelo nos últimos 30 dias e indique quais modelos estão sem preço conhecido.”
 - "Quanto o trabalho do mês passado teria custado a preços de API, por modelo?"

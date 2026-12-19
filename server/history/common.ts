@@ -9,9 +9,9 @@ import { isInjectedMessage } from '../../shared/injected-message.ts';
 /**
  * Raising an agent's version re-reads all of its transcripts from the start (Claude 6: background tasks; 13, Codex 8,
  * ACP 2: the time each session worked; Claude 14 and Codex 9: one-off scripted runs left out of the list; Claude 15,
- * Codex 10 and ACP 3: agent time and the messages the person typed, per hour).
+ * Codex 10 and ACP 3: agent time and the messages the person typed, per hour; ACP 4: the program per transcript).
  */
-export const PARSE_VERSION = { claude: 15, codex: 10, acp: 3 } as const;
+export const PARSE_VERSION = { claude: 15, codex: 10, acp: 4 } as const;
 
 export function emptyCounters(): ActivityCounters {
   return {

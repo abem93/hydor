@@ -11,6 +11,7 @@ import { openDb } from './db.ts';
 import { toInfo, type Hosted } from './pullrequests.ts';
 import { setPriceOverrides } from './prices.ts';
 import { setSessionExtra } from './sessionExtra.ts';
+import { RETIRE_SESSION } from './sessionFacts.ts';
 import { allSpaces } from './spaces/index.ts';
 import { computeStats, periodKey } from './stats.ts';
 
@@ -382,6 +383,45 @@ test('a pull request keeps the dates its host gives: opened, merged, or closed w
   const open = toInfo(h, { ...raw, state: 'open', closed_at: null });
   assert.deepEqual([open.createdAt, open.mergedAt, open.closedAt], [Date.UTC(2026, 10, 16, 8), undefined, undefined]);
   assert.equal(toInfo(h, { ...raw, created_at: 'nonsense' }).createdAt, undefined, 'a date that does not parse is left out');
+});
+
+test('switched ACP transcripts retain their program in activity and Usage', () => {
+  db.exec('delete from activity; delete from session_agent_parts; delete from app_sessions; delete from sessions; delete from retired');
+  const session = db.prepare('insert into sessions (key, agent, id, path, model, acp_agent, updated_at) values (?, ?, ?, ?, ?, ?, ?)');
+  session.run('acp:native', 'acp', 'native', '/native', 'free', 'antigravity', NOW);
+  session.run('acp:missing', 'acp', 'missing', '/missing', 'free', null, NOW);
+  session.run('acp:latest', 'acp', 'latest', '/latest', 'free', null, NOW);
+  db.exec(`
+    insert into app_sessions (key, agent, acp_agent, created_at, updated_at) values ('codex:lead', 'acp', 'console', 1, 1);
+    insert into session_agent_parts (key, session_key, position) values
+      ('codex:lead', 'codex:lead', 0), ('acp:native', 'codex:lead', 1), ('acp:latest', 'codex:lead', 2);
+  `);
+  db.prepare("insert into retired (key, model, acp_agent) values ('acp:old', 'free', 'antigravity')").run();
+  const add = db.prepare('insert into activity (key, root, agent, hour, prompts, tokens_in, tokens_out) values (?, ?, ?, ?, ?, ?, ?)');
+  const hour = at(2026, 11, 18, 10);
+  add.run('acp:native', 'acp:native', 'acp', hour, 2, 20, 200);
+  add.run('acp:latest', 'acp:latest', 'acp', hour, 1, 10, 100);
+  add.run('acp:old', 'acp:old', 'acp', hour, 3, 30, 300);
+  add.run('acp:missing', 'acp:missing', 'acp', hour, 7, 70, 700);
+
+  const q = { granularity: 'day' as const, tz: 'UTC', count: 7, now: NOW };
+  const s = computeStats(db, q);
+  const names = (agents: { id: string; name: string }[]) => agents.map(({ id, name }) => [id, name]).sort((a, b) => a[0].localeCompare(b[0]));
+  const expected = [['acp:?', 'Other agents'], ['acp:antigravity', 'Antigravity CLI'], ['acp:console', 'Custom']];
+  assert.deepEqual(names(s.agents), expected);
+  assert.deepEqual(names(s.windowAgents!), expected);
+  const usage = s.usage!.rows.map(({ agent, prompts, tokensIn, tokensOut }) => [agent, prompts, tokensIn, tokensOut]).sort();
+  const amounts = [['acp:?', 7, 70, 700], ['acp:antigravity', 5, 50, 500], ['acp:console', 1, 10, 100]] as const;
+  assert.deepEqual(usage, amounts);
+  for (const [agent, prompts, tokensIn, tokensOut] of amounts) {
+    const filtered = computeStats(db, { ...q, agent });
+    assert.deepEqual([filtered.totals.prompts, filtered.totals.tokensIn, filtered.totals.tokensOut], [prompts, tokensIn, tokensOut]);
+    assert.deepEqual(filtered.usage!.rows.map((r) => r.agent), [agent]);
+  }
+  const retire = db.prepare(RETIRE_SESSION);
+  for (const key of ['acp:native', 'acp:latest', 'acp:missing']) retire.run(key);
+  db.exec('delete from sessions; delete from session_agent_parts; delete from app_sessions');
+  assert.deepEqual(computeStats(db, q).usage, s.usage, 'cleaning up the conversation preserves each program’s share');
 });
 
 for (const [name, fn] of tests) {
