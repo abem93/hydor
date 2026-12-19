@@ -1,6 +1,6 @@
 {
   "name": "hydor",
-  "version": "0.159.2",
+  "version": "0.159.3",
   "private": true,
   "description": "Self-hosted agent harness for Claude Code, Codex, other coding agents and any model, open-weight ones included: run them on your own machine, follow their work live, approve what they ask and pick up on your phone.",
   "keywords": [

@@ -3,6 +3,15 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.159.3 · 19 December 2026
+
+Antigravity CLI sessions now show image previews, command results and progress on the session plan.
+
+- Open a step where the agent read an image to see the current file. Click the preview to enlarge it. This also works with Claude Code and Codex.
+- Antigravity file links open the right file. Reads and edits show the path once, and numbered text reads show the line range separately so you can copy the code.
+- Commands show their description, duration and exit code when available. A nonzero exit marks the command as failed, even when Antigravity reports that it finished.
+- Antigravity’s step list now updates the session plan automatically. Failed steps are marked in the conversation.
+
 ## 0.159.2 · 19 December 2026
 
 You can answer questions while Codex keeps working.
