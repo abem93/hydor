@@ -3,6 +3,13 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.159.2 · 19 December 2026
+
+You can answer questions while Codex keeps working.
+
+- Codex questions now show the full prompt and choices. Pick an option or type your own answer. The card stays open until you send your reply from it.
+- In Hydor Dark, **New session** now has the same black background as the conversation.
+
 ## 0.159.1 · 17 December 2026
 
 The message box and welcome tour fit better on small screens.
