@@ -3,6 +3,13 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.159.4 · 19 December 2026
+
+Usage and Activity now credit each program for its part of a conversation when you switch programs.
+
+- Hydor rereads saved transcripts to recover missing program names, including Antigravity CLI. Your token counts and estimated costs stay the same.
+- When the record no longer identifies the program, the row shows **Other agents** in place of a question mark. Choose **Other agents** in Activity to see just those records.
+
 ## 0.159.3 · 19 December 2026
 
 Antigravity CLI sessions now show image previews, command results and progress on the session plan.
