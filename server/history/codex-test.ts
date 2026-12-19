@@ -79,6 +79,34 @@ test('codex: a namespace written with its trailing underscores, and Codex’s ow
 // A Hydor subagent's news that was steered into a turn (a second UserMessage item in it) is a line of that turn.
 const NEWS = '[Reply from the Hydor subagent "Count words" (claude:abc, Claude Code · sonnet)]\n42 words.';
 const said = (id: string, text: string) => rec('event_msg', { type: 'item_completed', turn_id: 't1', item: { type: 'UserMessage', id, content: [{ type: 'text', text }] } });
+
+test('codex: accepting an async question leaves a single answerable card until its reply', () => {
+  const questions = [{ title: 'Where?', options: ['Here', 'There'] }, { title: 'Why?', options: null }];
+  const id = 'question-1';
+  const delivery = rec('event_msg', {
+    type: 'item_completed', turn_id: 't1',
+    item: { type: 'AgentMessage', id, delivery: 'async', questions, content: [{ type: 'Text', text: 'Where? Why?' }] },
+  });
+  const lines = [
+    ...start,
+    call(id, 'request_user_input_async', { questions }, ''),
+    delivery,
+    rec('response_item', { type: 'function_call_output', call_id: id, output: '{"accepted":true}' }),
+  ];
+  for (const input of [lines, [...start, delivery]]) {
+    const p = parse([...input, said('other', 'Keep working')]);
+    assert.equal(tools(p).length, 1);
+    assert.ok(!p.items.some(i => i.kind === 'assistant' && i.id === id));
+    const t = tools(p)[0].tool;
+    assert.equal(t.status, 'waiting');
+    assert.equal(t.questions?.[0].question, 'Where?');
+    assert.deepEqual(t.questions?.[0].options.map(o => o.label), ['Here', 'There']);
+    const answered = tools(parse([...input, said('reply', 'Where?\n→ Here\n\nWhy?\n→ Shorter trip')]))[0].tool;
+    assert.equal(answered.status, 'ok');
+    assert.deepEqual(answered.answers, { 0: 'Here', 1: 'Shorter trip' });
+  }
+});
+
 const users = (p: { items: TimelineItem[] }) => p.items.filter((i) => i.kind === 'user') as { id: string; text: string; meta?: string; turn?: string }[];
 const ended = rec('event_msg', { type: 'task_complete', turn_id: 't1' });
 

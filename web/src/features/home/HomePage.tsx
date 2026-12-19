@@ -981,7 +981,7 @@ export function HomePage() {
   const [round, setRound] = useState<{ search: string; n: number } & Partial<Reopen>>({ search, n: 0 });
   const cur = round.search === search ? round : { search, n: 0 };
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div data-session-canvas className="flex h-full min-h-0 flex-col">
       <div data-tour="home-top" className="flex h-14 md:h-[46px] md:pr-3 shrink-0 items-center gap-1.5 px-3 pt-[var(--safe-top)] sm:px-6">
         <NavButton />
         <span className="flex-1" />

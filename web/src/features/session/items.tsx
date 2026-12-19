@@ -638,7 +638,7 @@ function TodoCard({ t, sessionKey }: { t: ToolInfo; sessionKey: string }) {
   );
 }
 
-function QuestionCard({ t, sessionKey, numbered = false }: { t: Pick<ToolInfo, 'questions' | 'answers' | 'status' | 'title'>; sessionKey: string; numbered?: boolean }) {
+function QuestionCard({ t, sessionKey, numbered = false }: { t: Pick<ToolInfo, 'questions' | 'answers' | 'status' | 'title'> & { name?: string }; sessionKey: string; numbered?: boolean }) {
   const qs = t.questions ?? [];
   const answers = t.answers ?? {};
   const answerFor = (q: Question) => answers[q.question] ?? answers[q.id];
@@ -683,7 +683,7 @@ function QuestionCard({ t, sessionKey, numbered = false }: { t: Pick<ToolInfo, '
     </div>
   );
 
-  if (open && here && pending > 0 && !numbered) {
+  if (open && here && pending > 0 && !numbered && t.name !== 'request_user_input_async') {
     return (
       <div className="tl-item my-2 rounded-2xl border border-line bg-bg-1 px-4 py-3">
         {head('Asked you')}

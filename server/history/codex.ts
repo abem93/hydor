@@ -76,7 +76,7 @@ function codexQuestions(list: unknown): Question[] {
   return list.map((q: Json, i: number) => ({
     id: String(q.id ?? i),
     header: q.header,
-    question: String(q.question ?? ''),
+    question: String(q.question ?? q.title ?? ''),
     options: Array.isArray(q.options) ? q.options.map((o: Json) => ({ label: String(o?.label ?? o), description: o?.description })) : [],
     allowOther: q.isOther !== false,
   }));
@@ -339,6 +339,30 @@ export class CodexParser {
     });
   }
 
+  private asyncQuestions = new Map<string, ToolItem>();
+
+  // The inline form sends a normal user message. Only a matching reply settles the card.
+  private answerAsyncQuestion(text: string) {
+    for (const [id, item] of this.asyncQuestions) {
+      const questions = item.tool.questions!;
+      let rest = text;
+      const answers: Record<string, string> = {};
+      for (const [i, q] of questions.entries()) {
+        const prefix = q.question + '\n→ ';
+        if (!rest.startsWith(prefix)) break;
+        rest = rest.slice(prefix.length);
+        const end = i + 1 === questions.length ? rest.length : rest.indexOf('\n\n' + questions[i + 1].question + '\n→ ');
+        if (end <= 0) break;
+        answers[q.id] = rest.slice(0, end);
+        rest = rest.slice(end + 2);
+      }
+      if (Object.keys(answers).length !== questions.length) continue;
+      this.upsert({ ...item, tool: { ...item.tool, status: 'ok', answers } });
+      this.asyncQuestions.delete(id);
+      break;
+    }
+  }
+
   private prompt(id: string, textIn: string, images: number, ts?: number, at = this.lineAt) {
     // Codex's own context (a goal set, a nudge to keep working on it) is not something the user typed.
     const internal = /^<codex_internal_context source="([^"]*)">([\s\S]*?)<\/codex_internal_context>\s*$/.exec(textIn.trim());
@@ -358,6 +382,7 @@ export class CodexParser {
     const text = ho ? ho.request : textIn;
     // A Hydor subagent's news that came in the middle of the turn (steered in) is part of it.
     const joined = !!this.turnId && this.turnAsked === this.turnId && isChildNews(text);
+    if (!joined) this.answerAsyncQuestion(text);
     if (!this.turnId) this.startTurn(`p:${id}`, ts);
     this.turnAsked = this.turnId;
     this.stats.userMessages++;
@@ -495,6 +520,18 @@ export class CodexParser {
         break;
       }
       case 'AgentMessage': {
+        // Codex also echoes the asynchronous question as a final answer with the same id.
+        if (it.delivery === 'async' && it.questions?.length) {
+          if (!this.calls.has(id) && !this.index.has(id)) {
+            const questions = codexQuestions(it.questions);
+            const item: ToolItem = { kind: 'tool', id, ts, seq: 0, tool: {
+              name: 'request_user_input_async', category: 'question', title: firstLine(questions[0].question, 160), questions, status: 'waiting',
+            } };
+            this.asyncQuestions.set(id, item);
+            this.upsert(item);
+          }
+          break;
+        }
         const text = (it.content ?? []).map((c: Json) => c?.text ?? '').join('');
         if (!text.trim()) break;
         this.stats.assistantMessages++;
@@ -723,7 +760,7 @@ export class CodexParser {
         };
       }
     } else if (name === 'request_user_input' || name === 'request_user_input_async') {
-      tool = { name, category: 'question', title: firstLine(String(args.questions?.[0]?.question ?? 'Question for the user'), 160), status: 'running', questions: codexQuestions(args.questions) };
+      tool = { name, category: 'question', title: firstLine(String(args.questions?.[0]?.question ?? args.questions?.[0]?.title ?? 'Question for the user'), 160), status: 'running', questions: codexQuestions(args.questions) };
     } else {
       tool = { name, category: name.includes('__') ? 'mcp' : 'other', title: name, status: 'running', input: input != null ? { input } : asCalled(name, args) };
     }
@@ -896,7 +933,18 @@ export class CodexParser {
     } else if (tool.category === 'question') {
       // {"answers": {"<question id>": {"answers": ["…"]}}}; empty when skipped or timed out.
       try {
-        const got = JSON.parse(out).answers ?? {};
+        const result = JSON.parse(out);
+        // accepted confirms delivery, not an answer. Codex continues working.
+        if (tool.name === 'request_user_input_async' && result.accepted === true && !result.answers && tool.questions?.length) {
+          tool.status = 'waiting';
+          tool.output = undefined;
+          const item = { ...prev, tool };
+          if (provisional) this.countCall(tool, ts);
+          this.asyncQuestions.set(callId, item);
+          this.upsert(item);
+          return;
+        }
+        const got = result.answers ?? {};
         tool.answers = Object.fromEntries(Object.entries(got).map(([k, v]: [string, any]) => [k, (v?.answers ?? []).join(', ')]).filter(([, v]) => v));
         tool.output = Object.keys(tool.answers!).length ? undefined : 'Not answered (skipped or timed out)';
       } catch {}
