@@ -553,7 +553,7 @@ Klicke auf einen beliebigen Schritt, um ihn zu öffnen. Was du siehst, hängt vo
 - **Ein Befehl**: der Befehl, der Ordner, in dem er lief, sein Exit-Code und wie lange er gedauert hat, eine Kopieren-Schaltfläche und seine Ausgabe (**Vollständige Ausgabe laden**, wenn sie gekürzt wurde).
   - Eine fehlgeschlagene Prüfung listet zuerst auf, was fehlgeschlagen ist, bis zu acht Einträge und dann „3 mehr“ (Tests nach Namen, Typ- und Lint-Fehler nach Datei und Zeile). Klicke einen an, um die Ausgabe zu seiner Zeile zu scrollen und sie kurz zu markieren.
 - **Eine Dateiänderung**: der Diff (**Vollständigen Diff laden**, wenn er gekürzt wurde).
-- **Eine gelesene Datei**: ein Link zur Datei und das, was gelesen wurde.
+- **Eine gelesene Datei**: ein Link zur Datei und das, was gelesen wurde. Öffnest du einen Leseschritt für ein Bild, siehst du die Datei in ihrem jetzigen Zustand. Klicke auf das Bild, um es zu vergrößern.
 - **Eine Webseite**: ihre Adresse und das, was von ihr gelesen wurde.
 - **Eine an einen Subagent erteilte Aufgabe**: **Aufgabe erteilt** und das, was zurückkam.
 - **Alles andere**: was der Agent gesendet hat und was zurückkam.
@@ -574,7 +574,7 @@ Eine Sitzung kann einen **Plan** haben: die Schritte der Arbeit, jeweils mit ein
 
 ![Der geöffnete Plan mit dem hervorgehobenen aktuellen Schritt, den nächsten Schritten und der Anzahl der abgeschlossenen Schritte](images/sessions-plan.webp)
 
-Der Agent muss dafür nichts Neues tun. Die To-do-Liste von Claude Code und die Plan-Updates von Codex werden in den Plan übernommen, während der Agent sie schreibt, und jeder Agent kann ihn außerdem mit seinen eigenen Werkzeugen lesen und schreiben (`plan_get`, `plan_set`, `plan_step` und `plan_note`).
+Der Agent muss dafür nichts Neues tun. Die To-do-Liste von Claude Code und die Plan-Updates von Codex und Antigravity CLI werden in den Plan übernommen, während der Agent sie schreibt, und jeder Agent kann ihn außerdem mit seinen eigenen Werkzeugen lesen und schreiben (`plan_get`, `plan_set`, `plan_step` und `plan_note`).
 
 Die App speichert den Plan in ihrer eigenen Datenbank, außerhalb der Unterhaltung. So übersteht er eine Komprimierung, einen Neustart und den Wechsel zu einem anderen Konto, und ein [Fork](#fork-a-session) erhält eine Kopie davon.
 
@@ -1351,6 +1351,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 ## Einen Agenten fragen
 
 - „Wie hänge ich einen Screenshot an eine neue Sitzung an?“
+- „Wie kann ich das Bild ansehen, das Antigravity CLI gelesen hat?“
 - „Was steht in diesem Plan noch aus und bei welchen Schritten ist meine Mithilfe gefragt?“
 - „Wie öffne ich von einer Anfrage im Posteingang aus die zugehörige Unterhaltung?“
 - „Starte eine Claude-Code-Sitzung in ~/code/blog in einem neuen Worktree, die einen RSS-Feed hinzufügt, mit einem Ausgabenlimit von 5 $."

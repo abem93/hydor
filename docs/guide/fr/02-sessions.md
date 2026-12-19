@@ -553,7 +553,7 @@ Cliquez sur une étape pour l’ouvrir. Ce que vous voyez dépend de l’étape 
 - **Une commande** : la commande, le dossier dans lequel elle s’est exécutée, son code de sortie et sa durée, un bouton de copie, et sa sortie (**Charger toute la sortie** quand elle a été tronquée).
   - Une vérification en échec liste d’abord ce qui a échoué, huit éléments au maximum, puis « 3 de plus » (les tests par nom, les erreurs de typage et de lint par fichier et ligne). Cliquez sur l’un d’eux pour faire défiler la sortie jusqu’à sa ligne et la mettre en évidence un instant.
 - **Une modification de fichier** : le diff (**Charger le diff complet** quand il a été tronqué).
-- **Une lecture de fichier** : un lien vers le fichier et ce qui a été lu.
+- **Une lecture de fichier** : un lien vers le fichier et ce qui a été lu. Ouvrir une étape de lecture d’une image affiche le fichier dans son état actuel. Cliquez sur l’image pour l’agrandir.
 - **Une page web** : son adresse et ce qui en a été lu.
 - **Une tâche confiée à un sous-agent** : **Tâche confiée**, et ce qui est revenu.
 - **Tout le reste** : ce que l’agent a envoyé et ce qui est revenu.
@@ -574,7 +574,7 @@ Ouvrez **Plan** pour voir le travail en cours, les étapes qui demandent votre a
 
 ![Le plan ouvert avec l’étape en cours en surbrillance, les prochaines étapes et le nombre d’étapes terminées](images/sessions-plan.webp)
 
-L’agent n’a rien de nouveau à faire pour qu’il soit là. La liste de tâches de Claude Code et les mises à jour de plan de Codex y sont copiées au fur et à mesure que l’agent les écrit, et tous les agents peuvent aussi le lire et l’écrire avec leurs propres outils (`plan_get`, `plan_set`, `plan_step` et `plan_note`).
+L’agent n’a rien de nouveau à faire pour qu’il soit là. La liste de tâches de Claude Code et les mises à jour de plan de Codex et d’Antigravity CLI y sont copiées au fur et à mesure que l’agent les écrit, et tous les agents peuvent aussi le lire et l’écrire avec leurs propres outils (`plan_get`, `plan_set`, `plan_step` et `plan_note`).
 
 L’app conserve le plan dans sa propre base de données, en dehors de la conversation, si bien qu’il survit à un compactage, à un redémarrage et à un changement de compte, et qu’un [fork](#fork-a-session) en reçoit une copie.
 
@@ -1351,6 +1351,7 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 ## Demander à un agent
 
 - « Comment joindre une capture d’écran à une nouvelle session ? »
+- « Comment voir l’image qu’Antigravity CLI a lue ? »
 - « Que reste-t-il à faire dans ce plan et quelles étapes nécessitent mon intervention ? »
 - « Comment ouvrir la conversation à partir d’une demande dans ma boîte de réception ? »
 - « Démarre une session Claude Code dans ~/code/blog dans un nouveau worktree qui ajoute un flux RSS, avec un plafond de dépenses de 5 $. »

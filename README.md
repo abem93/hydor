@@ -318,7 +318,7 @@ On a Mac, the app puts the command on your PATH by itself.
 - [Sessions](docs/guide/02-sessions.md#follow-the-work-in-a-session) open directly in the conversation.
   Switch sessions in the sidebar or the phone drawer. The header names the program. **Details** includes
   **Output** and **Activity**. The [session plan](docs/guide/02-sessions.md#the-plan) shows active and upcoming
-  steps first, with completed steps and plan notes folded away.
+  steps first, with completed steps and plan notes folded away. Open an image read step to see the file as it is now and click it to enlarge.
 - **Switch programs mid-conversation**: continue in another program with the model, effort and permissions shown in
   **Options**, keeping the conversation, workspace and URL in the same session. Your request appears there immediately.
   If the switch fails, your draft returns to the message box. [Continue in another agent](docs/guide/02-sessions.md#continue-in-another-agent).

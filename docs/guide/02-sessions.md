@@ -553,7 +553,7 @@ Click any step to open it. What you see depends on the step:
 - **A command**: the command, the folder it ran in, its exit code and how long it took, a copy button, and its output (**Load full output** when it was cut short).
   - A check that failed lists what failed first, up to eight and then "3 more" (tests by name, type and lint errors by file and line). Click one to scroll the output to its line and mark it for a moment.
 - **A file edit**: the diff (**Load the full diff** when it was cut short).
-- **A file read**: a link to the file and what was read.
+- **A file read**: a link to the file and what was read. Opening a read step for an image shows the file as it is now. Click it to enlarge.
 - **A web page**: its address and what was read from it.
 - **A task given to a subagent**: **Task given**, and what came back.
 - **Anything else**: what the agent sent and what came back.
@@ -574,7 +574,7 @@ Open **Plan** to see the work in progress, any steps that need attention and wha
 
 ![The open plan with the current step highlighted, upcoming steps and a count of completed steps](images/sessions-plan.webp)
 
-The agent does not have to do anything new for it to be there. Claude Code's to-do list and Codex's plan updates are copied into it as the agent writes them, and every agent can also read and write it with its own tools (`plan_get`, `plan_set`, `plan_step` and `plan_note`).
+The agent does not have to do anything new for it to be there. Claude Code's to-do list and plan updates from Codex and Antigravity CLI are copied into it as the agent writes them, and every agent can also read and write it with its own tools (`plan_get`, `plan_set`, `plan_step` and `plan_note`).
 
 The app keeps the plan in its own database, outside the conversation, so it survives a compaction, a restart and a move to another account, and a [fork](#fork-a-session) has a copy of it.
 
@@ -1351,6 +1351,7 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 ## Ask an agent
 
 - “How do I attach a screenshot to a new session?”
+- “How can I see the image Antigravity CLI read?”
 - "What’s left in this plan, and which steps need my input?"
 - "How do I open the conversation behind a request in my inbox?"
 - "Start a Claude Code session in ~/code/blog in a new worktree that adds an RSS feed, with a $5 spending cap."

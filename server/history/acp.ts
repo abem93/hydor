@@ -16,6 +16,7 @@
 // Custom adds a usage_update after each model call: its running totals for the ACP session (tokens in
 // `_meta.hydor`, or `_meta.naget` from before the rename, the cost when it knows it). Another ACP agent may send the cost alone.
 // Grok Build and Antigravity CLI say what a turn used as it ends (`used`, server/agents/acp.ts turnUse).
+import path from 'node:path';
 import { isChildNews } from '../../shared/children.ts';
 import type { FileChange, GoalInfo, Question, SessionStats, TimelineItem, TodoEntry, ToolCategory, ToolInfo, ToolItem } from '../../shared/types.ts';
 import { ActivityLog, clip, emptyStats, failedAnswer, firstLine, isTypedPrompt, snippetDiff, stripWrappers, wholeFileDiff, type Chunk } from './common.ts';
@@ -71,6 +72,55 @@ function agyQuestion(input: Json | undefined): Question | undefined {
 
 /** What a call has answered: a failed one's as people see it. */
 const answered = (name: string, status: ToolInfo['status'], text: string): { text: string; misfit?: true } => (status === 'error' && text ? failedAnswer(name, text) : { text });
+
+/** Antigravity's native tools use display titles ("File ../…") where the timeline needs the actual path
+ * or command. Apply the same rules to a complete call and to the merged result of a later update. */
+function agyTool(tool: ToolInfo, u: Json, cwd?: string, prev?: ToolInfo) {
+  if (tool.name.startsWith('mcp__') || (typeof u.name === 'string' && u.name.startsWith('mcp_'))) return;
+  const input = tool.input as Json | undefined;
+  if (tool.category === 'read' || tool.category === 'edit') {
+    const file = [u.locations?.[0]?.path, input?.Path, input?.AbsolutePath, input?.TargetFile, tool.files?.[0]?.path].find((p) => typeof p === 'string' && p);
+    const paths = cwd?.startsWith('/') ? path.posix : path.win32;
+    if (file) tool.title = cwd && !paths.isAbsolute(file) && !file.startsWith('~/') ? paths.resolve(cwd, file) : file;
+    else if (prev && (paths.isAbsolute(prev.title) || prev.title.startsWith('~/'))) tool.title = prev.title;
+    tool.subtitle = undefined;
+    if (tool.category !== 'read' || tool.status !== 'ok' || !tool.output) return;
+    if (prev?.status === 'ok' && prev.output === tool.output) {
+      tool.subtitle = prev.subtitle;
+      return;
+    }
+    // The notice is all the CLI records for an image. Keep it as a fallback if the file is gone.
+    if (/^Showing binary file of type image\/[\w.+-]+(?: \(MediaResolution=\w+\))?$/.test(tool.output.trim())) {
+      tool.subtitle = 'image';
+      return;
+    }
+    // Remove only a complete, consecutively numbered listing. Leave partial byte ranges and warnings intact.
+    const range = /^Showing lines (\d+)-(\d+) of (\d+)\n/.exec(tool.output);
+    if (!range || tool.truncated) return;
+    const [, start, end, total] = range;
+    const lines = tool.output.slice(range[0].length).split('\n');
+    if (lines.length !== Number(end) - Number(start) + 1 || !lines.every((line, i) => line.startsWith(`${Number(start) + i}: `))) return;
+    tool.subtitle = `lines ${start}–${end} of ${total}`;
+    tool.output = lines.map((line) => line.slice(line.indexOf(': ') + 2)).join('\n');
+  } else if (tool.category === 'command') {
+    if (typeof input?.CommandLine === 'string' && input.CommandLine) tool.title = input.CommandLine;
+    if (typeof input?.toolSummary === 'string') tool.label = input.toolSummary.trim().slice(0, 300);
+    if (typeof input?.Cwd === 'string' && input.Cwd) tool.cwd = input.Cwd;
+    const code = u.rawOutput?.exit_code;
+    if (Number.isInteger(code)) tool.exitCode = code;
+    // "completed" can mean the shell finished with a nonzero exit.
+    if (tool.status === 'ok' && tool.exitCode) tool.status = 'error';
+  } else if (u.name === 'update_steps' || tool.name === 'update_steps') {
+    // Remember the native name across an update carrying just the status. Only mirror an accepted list.
+    tool.name = 'update_steps';
+    const steps = input?.steps;
+    if (tool.status !== 'ok' || !Array.isArray(steps) || !steps.length) return;
+    if (steps.some((s) => typeof s?.title !== 'string' || !s.title.trim() || !['pending', 'in_progress', 'done', 'failed'].includes(s.status))) return;
+    tool.category = 'todo';
+    tool.title = 'Plan';
+    tool.todos = steps.map((s) => ({ text: s.title, status: s.status === 'done' ? 'completed' : s.status }));
+  }
+}
 
 /** How Custom titles a call of the app's own tools ("naget-agent: …" before the rename). */
 const CUSTOM_OWN = /^(?:hydor|naget-agent): (\w+)$/;
@@ -430,6 +480,14 @@ export class AcpParser {
     }
   }
 
+  /** Prefer the content meant for display. Fall back to Antigravity's raw result when it stands alone. */
+  private toolText(u: Json, category: ToolCategory): string {
+    const text = acpText(u.content);
+    if (text || this.summary.acpAgent !== 'antigravity') return text;
+    if (category === 'command' && typeof u.rawOutput?.output === 'string') return u.rawOutput.output;
+    return category === 'read' && typeof u.rawOutput === 'string' ? u.rawOutput : '';
+  }
+
   private onUpdate(u: Json, ts?: number) {
     const turn = this.turn?.id;
     if (this.opts.retain && this.summary.acpAgent === 'antigravity' && (u.sessionUpdate === 'tool_call' || u.sessionUpdate === 'tool_call_update')) {
@@ -491,7 +549,7 @@ export class AcpParser {
         const own = ownToolOf(u);
         const name = own ? `mcp__hydor__${own}` : String(u.kind ?? 'tool');
         const status = STATUS[u.status] ?? 'running';
-        const said = answered(name, status, acpText(u.content) || terminalOutput(u));
+        const said = answered(name, status, this.toolText(u, category) || terminalOutput(u));
         const out = clip(said.text, MAX_OUTPUT);
         const tool: ToolInfo = {
           name,
@@ -506,6 +564,7 @@ export class AcpParser {
           subtitle: Array.isArray(u.locations) && u.locations[0]?.path ? String(u.locations[0].path) : undefined,
           auto: typeof u._meta?.auto === 'string' ? u._meta.auto : undefined,
         };
+        if (this.summary.acpAgent === 'antigravity') agyTool(tool, u, this.summary.cwd);
         this.stats.toolCalls++;
         this.act?.bump(ts, 'toolCalls');
         if (category === 'command') {
@@ -530,7 +589,8 @@ export class AcpParser {
         const name = named ? `mcp__hydor__${named}` : prev.tool.name;
         const status = u.status ? (STATUS[u.status] ?? prev.tool.status) : prev.tool.status;
         // The answer may come before the word that it failed.
-        const said = answered(name, status, (u.content ? acpText(u.content) : '') || (piece ? (prev.tool.output ?? '') + piece : '') || (status === 'error' ? (prev.tool.output ?? '') : ''));
+        const category = u.kind ? (KIND[u.kind] ?? prev.tool.category) : prev.tool.category;
+        const said = answered(name, status, this.toolText(u, category) || (piece ? (prev.tool.output ?? '') + piece : '') || (status === 'error' ? (prev.tool.output ?? '') : ''));
         const out = said.text ? clip(said.text, MAX_OUTPUT) : null;
         const tool: ToolInfo = {
           ...prev.tool,
@@ -542,9 +602,13 @@ export class AcpParser {
           truncated: out ? out.truncated || undefined : prev.tool.truncated,
           files: files.length ? files : prev.tool.files,
           input: own && u.rawInput ? asCalled(name, ownInput(u)) : (u.rawInput ?? prev.tool.input),
-          category: u.kind ? (KIND[u.kind] ?? prev.tool.category) : prev.tool.category,
+          category,
           auto: typeof u._meta?.auto === 'string' ? u._meta.auto : prev.tool.auto,
         };
+        if (this.summary.acpAgent === 'antigravity') {
+          agyTool(tool, u, this.summary.cwd, prev.tool);
+          if (tool.durationMs == null && prev.ts && ts && ts >= prev.ts && (status === 'ok' || status === 'error')) tool.durationMs = ts - prev.ts;
+        }
         if (files.length && !prev.tool.files) this.countFiles(files, prev.ts);
         this.upsert({ ...prev, tool });
         return;

@@ -1,5 +1,5 @@
 // The session's plan, kept by the app (shared/plan.ts): steps with a state, notes and earlier versions. The agent's own
-// to-do list (Claude Code's TodoWrite, Codex's plan updates) is mirrored into it by itself; agents also have plan_get,
+// to-do list (Claude Code's TodoWrite, plan updates from Codex and Antigravity CLI) is mirrored into it by itself; agents also have plan_get,
 // plan_set, plan_step and plan_note (tools.ts). The person edits it above the conversation (routes below) and the agent
 // hears of that with their next message (beforeMessage). After a compaction, and when a session starts again, it is
 // given back to the agent in a short note; a fork copies it; a scheduled task's next run starts from the last run's plan
@@ -39,7 +39,7 @@ function push(d: Pick<Deps, 'toSubscribers'> & { sessions?: Pick<Deps['sessions'
   d.sessions?.queueSummary(key);
 }
 
-/** The latest to-do list in what changed: the tool items of a to-do kind (Claude Code's TodoWrite, Codex's plan). */
+/** The latest to-do list in what changed: the tool items of a to-do kind (Claude Code's TodoWrite, Codex's plan, Antigravity CLI's update_steps). */
 function lastTodos(items: readonly TimelineItem[]): { text: string; status: string }[] | null {
   for (let i = items.length - 1; i >= 0; i--) {
     const it = items[i];

@@ -553,7 +553,7 @@ Haz clic en cualquier paso para abrirlo. Lo que ves depende del paso:
 - **Un comando**: el comando, la carpeta donde se ejecutó, su código de salida y cuánto tardó, un botón de copiar y su salida (**Cargar toda la salida** cuando se cortó).
   - Una comprobación que falló lista primero lo que falló, hasta ocho y luego «3 más» (las pruebas por nombre, los errores de tipos y de lint por archivo y línea). Haz clic en uno para desplazar la salida hasta su línea y marcarla un momento.
 - **Una edición de archivo**: el diff (**Cargar el diff completo** cuando se cortó).
-- **Una lectura de archivo**: un enlace al archivo y lo que se leyó.
+- **Una lectura de archivo**: un enlace al archivo y lo que se leyó. Al abrir un paso de lectura de una imagen, ves el archivo tal como está ahora. Haz clic en la imagen para ampliarla.
 - **Una página web**: su dirección y lo que se leyó de ella.
 - **Una tarea dada a un subagente**: **Tarea asignada**, y lo que devolvió.
 - **Cualquier otra cosa**: lo que envió el agente y lo que devolvió.
@@ -574,7 +574,7 @@ Abre **Plan** para ver qué está en curso, qué pasos requieren tu atención y 
 
 ![El plan abierto con el paso actual resaltado, los próximos pasos y el número de pasos completados](images/sessions-plan.webp)
 
-El agente no tiene que hacer nada nuevo para que exista. La lista de tareas de Claude Code y las actualizaciones del plan de Codex se copian en él a medida que el agente las escribe, y todos los agentes también pueden leerlo y escribirlo con sus propias herramientas (`plan_get`, `plan_set`, `plan_step` y `plan_note`).
+El agente no tiene que hacer nada nuevo para que exista. La lista de tareas de Claude Code y las actualizaciones del plan de Codex y Antigravity CLI se copian en él a medida que el agente las escribe, y todos los agentes también pueden leerlo y escribirlo con sus propias herramientas (`plan_get`, `plan_set`, `plan_step` y `plan_note`).
 
 La app guarda el plan en su propia base de datos, fuera de la conversación, así que sobrevive a una compactación, a un reinicio y a un cambio a otra cuenta, y una [bifurcación](#fork-a-session) tiene una copia de él.
 
@@ -1351,6 +1351,7 @@ El botón ⋯ en la esquina superior derecha de una sesión abre su menú. Algun
 ## Pregunta a un agente
 
 - «¿Cómo adjunto una captura de pantalla a una sesión nueva?»
+- «¿Cómo puedo ver la imagen que leyó Antigravity CLI?»
 - “¿Qué queda por hacer en este plan y en qué pasos se necesita mi ayuda?”
 - “¿Cómo abro la conversación desde una solicitud en mi bandeja de entrada?”
 - “Empieza una sesión de Claude Code en ~/code/blog en un nuevo worktree que añada un feed RSS, con un límite de gasto de 5 $.”

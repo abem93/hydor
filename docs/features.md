@@ -87,7 +87,7 @@ A plan the app keeps outside the conversation, and goals that agree what done me
 - **The plan.** Every session can have a plan kept by the app in its own database, outside the conversation: steps, each To do, Working, Done, Needs you or Failed, with a note where one helps, notes on the plan itself, and its last 60 versions (what changed, who changed it, **Go back to it**).
   - The folded plan shows progress and the current step. Open it to see active work and the remaining steps. **Completed** restores the full order and **Notes** shows the latest notes first.
   - Change a step’s words or state directly. Its **More actions** menu lets you add or edit a note, move the step or remove it. The history button opens earlier versions.
-  - Claude Code's to-do list and Codex's plan updates are copied into it as they are written, and every agent has `plan_get`, `plan_set`, `plan_step` and `plan_note`. A write made from an older read than your last change keeps your change and shows the agent your version first.
+  - Claude Code's to-do list and plan updates from Codex and Antigravity CLI are copied into it as they are written, and every agent has `plan_get`, `plan_set`, `plan_step` and `plan_note`. A write made from an older read than your last change keeps your change and shows the agent your version first.
   - What you change reaches the agent with your next message as a short note. After a compaction, and when a stopped session starts again with a step left, the plan goes back to it in a note too.
   - A fork gets a copy; a scheduled task's next run gets the last run's plan and notes; a goal's rounds show among the steps (the goal keeps those); a confidential session's agent has no plan tools.
 - **Pinned messages.** **Pin** under any message (yours or the agent's reply) keeps a copy of its words (up to 4,000 characters, 20 per session) with the plan. A "Pinned · 2" line above the conversation, under the plan, opens to each pin's first lines with **Go to it** and **Unpin**.
@@ -3018,7 +3018,7 @@ What the conversation looks like while and after an agent works, the cards and p
 
 - **A readable timeline.** The agent's messages read like a chat, and its work shows as an outline.
   - Each note it writes between steps starts a part: one line in a few words with a check, how many steps it took and the lines it changed.
-  - Its steps are folded under it with plain-words names ("Run the tests", "Read index.ts"), each a click away from its full output.
+  - Its steps are folded under it with plain-words names ("Run the tests", "Read index.ts"), each a click away from its full output. Open an image read step to see the file as it is now and click it to enlarge.
   - The part under way shows the agent's note in full and the step being taken now, so a long turn takes a few lines rather than the screen. Its latest parts show, the rest a click away.
   - What the agent writes between steps that reads as a reply (its answer to a message sent while it worked, a report with a list or a table) shows as a reply in its place, with the work before and after it each folded under a line of its own.
   - A step of Hydor's own that waits for a command Claude Code runs on its own shows Waiting in place of its clock, and counts from when it really starts.

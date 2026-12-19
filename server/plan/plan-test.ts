@@ -20,6 +20,7 @@ import { openDb } from '../db.ts';
 import type { Deps, RunCtx } from '../features/types.ts';
 import { ClaudeParser } from '../history/claude.ts';
 import { CodexParser } from '../history/codex.ts';
+import { AcpParser } from '../history/acp.ts';
 import { Scheduler } from '../scheduler.ts';
 import { setSessionExtra } from '../sessionExtra.ts';
 import type { SessionManager } from '../sessions.ts';
@@ -192,6 +193,31 @@ test('Codex’s plan updates are mirrored as they happen, and from its rollout',
   const key2 = fresh('codex');
   items(key2, parser.takeDirty());
   assert.deepEqual(states(key2), ['done', 'done']);
+});
+
+test('Antigravity mirrors only accepted step lists, including an update that sends just the status', () => {
+  const key = fresh('acp');
+  const parser = new AcpParser({ retain: true, collectChunks: false });
+  parser.feed(JSON.stringify({ t: 'meta', agent: 'antigravity' }));
+  const send = (u: object) => {
+    parser.feed(JSON.stringify({ t: 'update', u }));
+    items(key, parser.takeDirty());
+  };
+  const call = { sessionUpdate: 'tool_call', name: 'update_steps', kind: 'other', title: 'Update steps' };
+  const steps = [
+    { title: 'Read', status: 'done' },
+    { title: 'Fix', status: 'in_progress' },
+    { title: 'Test', status: 'pending' },
+    { title: 'Build', status: 'failed' },
+  ];
+  send({ ...call, toolCallId: 'x', status: 'in_progress', rawInput: { steps } });
+  assert.ok(!hasPlan(db, key));
+  send({ sessionUpdate: 'tool_call_update', toolCallId: 'x', status: 'completed' });
+  assert.deepEqual(states(key), ['done', 'working', 'todo', 'failed']);
+  assert.deepEqual(texts(key), ['Read', 'Fix', 'Test', 'Build']);
+  send({ ...call, toolCallId: 'y', status: 'failed', rawInput: { steps: [steps[0]] } });
+  send({ ...call, toolCallId: 'z', status: 'completed', rawInput: { steps: [steps[0], null] } });
+  assert.deepEqual(texts(key), ['Read', 'Fix', 'Test', 'Build']);
 });
 
 test('a step that needs the person or failed stays so while the agent’s to-do list says to do or working', () => {
