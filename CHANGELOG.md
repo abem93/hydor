@@ -3,6 +3,14 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.160.0 · 21 December 2026
+
+Draw on a screenshot or image in a conversation to show your agent exactly what to change.
+
+- Choose **Mark up** to draw freehand, add arrows and boxes, or leave numbered comments. On a phone, pinch to zoom and drag with two fingers to move around.
+- **Add to message** puts a marked copy and your notes in your draft. You can review them before sending, and the original image stays unchanged.
+- **Is this new?** now starts collapsed with the verdict visible. Tap the heading to see the closest papers and how they compare.
+
 ## 0.159.4 · 19 December 2026
 
 Usage and Activity now credit each program for its part of a conversation when you switch programs.
