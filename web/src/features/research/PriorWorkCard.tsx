@@ -1,4 +1,4 @@
-// "Is this new?": what the prior_work tool found, in the conversation. The verdict stays visible. Expand for what exists and
+// "Is this new?": what the prior_work tool found, in the conversation. The idea and verdict stay visible. Expand for what exists and
 // what does not seem to, the closest papers (each a link to its source) with what is the same and what differs, and
 // the note that finding nothing is not proof. While it checks, or when it failed, a step like any other.
 import { useState } from 'react';
@@ -10,6 +10,19 @@ import { StepRow } from '../automations/StepRow';
 
 /** As many papers as the card shows before asking. */
 const FIRST = 3;
+
+// Earlier checks have the idea but no short title. Preserve sentence boundaries in any language.
+const sentences = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, { granularity: 'sentence' }) : null;
+
+function headingOf(tool: ToolInfo, work: PriorWork, open: boolean) {
+  const input = tool.input as { title?: unknown; idea?: unknown } | undefined;
+  const idea = typeof input?.idea === 'string' ? input.idea.trim() : '';
+  const title = typeof input?.title === 'string' ? input.title.trim() : '';
+  if (title) return { heading: title, detail: idea !== title ? idea : '' };
+  // Expand the preview in place. If only the result survived, show it once in the body.
+  const text = idea || work.summary.trim() || work.searched?.queries?.[0] || work.closest[0]?.title || '';
+  return { heading: open ? idea : sentences?.segment(text).containing(0)?.segment.trim() || text, detail: '' };
+}
 
 /** The check's answer, from the tool's output (which may have a note after it), or null. */
 function priorOf(t: ToolInfo): PriorWork | null {
@@ -75,18 +88,29 @@ export function PriorWorkCard({ item, sessionKey }: { item: ToolItem; sessionKey
   const [open, setOpen] = useState(false);
   const w = priorOf(item.tool);
   if (!w) return <StepRow item={item} sessionKey={sessionKey} />;
+  const { heading, detail } = headingOf(item.tool, w, open);
   const shown = all ? w.closest : w.closest.slice(0, FIRST);
   return (
     <div className="my-2 rounded-xl border border-line bg-panel px-3">
-      <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="flex min-h-11 w-full min-w-0 flex-wrap items-center gap-2 rounded py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
-        <SearchCheck size={15} className="shrink-0 text-fg-3" />
-        <span className="text-[13.5px] font-medium">Is this new?</span>
-        <Verdict verdict={w.verdict} />
-        <ChevronDown size={15} aria-hidden="true" className={`ml-auto shrink-0 text-fg-3 ${open ? 'rotate-180' : ''}`} />
+      <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="flex min-h-11 w-full items-start gap-2 rounded py-2.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+        <SearchCheck size={15} className="mt-0.5 shrink-0 text-fg-3" />
+        <span className="flex min-w-0 flex-1 flex-col gap-1">
+          {heading && (
+            <span translate="no" dir="auto" className={`text-[13.5px] font-medium leading-snug [overflow-wrap:anywhere] ${open ? '' : 'line-clamp-2'}`}>
+              {heading}
+            </span>
+          )}
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-[12px] text-fg-3">Is this new?</span>
+            <Verdict verdict={w.verdict} />
+          </span>
+        </span>
+        <ChevronDown size={15} aria-hidden="true" className={`mt-0.5 shrink-0 text-fg-3 ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <>
-          <p translate="no" className="text-[13px] leading-relaxed break-words text-fg-2">
+          {detail && <p translate="no" dir="auto" className="mb-2 text-[13px] leading-relaxed break-words">{detail}</p>}
+          <p translate="no" dir="auto" className="text-[13px] leading-relaxed break-words text-fg-2">
             {w.summary}
           </p>
           {shown.length > 0 && (

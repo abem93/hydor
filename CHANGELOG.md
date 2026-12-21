@@ -3,6 +3,12 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.160.1 · 21 December 2026
+
+Collapsed **Is this new?** cards now show which idea each verdict belongs to.
+
+- The heading shows a short title or the start of the idea, including in older conversations. Tap it to read the full idea, summary and closest papers.
+
 ## 0.160.0 · 21 December 2026
 
 Draw on a screenshot or image in a conversation to show your agent exactly what to change.

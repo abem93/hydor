@@ -192,7 +192,7 @@ L’état d’un modèle est l’un de **nouveau**, **en cours d’évaluation**
   - **Ce qu’il a croisé** liste vos articles et ceux du mois qu’il a utilisés.
 - **La même vérification dans n’importe quelle session** : les agents l’utilisent sur toute idée ou tout résultat avant de la poursuivre ou de la déclarer nouvelle.
   - Elle prend jusqu’à deux minutes et s’affiche sous forme de carte, **Est-ce nouveau ?**, qui indique **Semble nouveau**, **En partie connu**, **Déjà connu** ou **Non évalué**, avec les articles les plus proches (chacun un lien vers sa source) et ce qui est pareil et ce qui diffère.
-  - Les cartes **Est-ce nouveau ?** sont repliées au départ. Touchez l’en-tête du verdict pour voir le résumé et les articles.
+  - La carte repliée affiche l’idée évaluée avec son verdict. Ouvrez-la pour voir l’idée complète, le résumé et les articles.
   - Ne rien trouver n’est pas la preuve que c’est nouveau.
   - Les recherches vont vers ces trois services, donc les sessions confidentielles ne l’ont pas.
 
