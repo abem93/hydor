@@ -3,6 +3,14 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.160.2 · 21 December 2026
+
+**Podcast Studio** now handles folders with more than 28,000 characters of source text.
+
+- Before you run it, you can see how many files Hydor can read and how much text they contain.
+- If the full text won’t fit alongside the script instructions, the helper model reads long files in parts and makes notes on your topic. This takes extra model calls.
+- If a file can’t be read or condensed, Hydor lists it in **Sources used** and continues with the remaining files. The file report stays out of the audio.
+
 ## 0.160.1 · 21 December 2026
 
 Collapsed **Is this new?** cards now show which idea each verdict belongs to.
