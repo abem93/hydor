@@ -435,6 +435,7 @@ Agenten schreiben ihre Antworten für diese App, nicht für ein Terminal, daher 
   - Solange die Antwort noch geschrieben wird, baut es sich an Ort und Stelle auf („Schreibt …“, bis es etwas zu zeigen hat), und es wird lebendig, sobald es vollständig ist.
 - **Bilder**: Fotos aus dem Web (ein Ort, ein Produkt, eine Pflanze, ein Kunstwerk) und Bilder auf diesem Computer, passend in die Antwort eingefügt.
   - Klicke auf eines, um es groß zu sehen; dort öffnet **Bearbeiten** es im Bildeditor ([Bilder und Videos bearbeiten](/guide/library#edit-pictures-and-videos)).
+  - Wähle in einer Unterhaltung **Markieren**, um auf dem Bild zu zeichnen. **Zur Nachricht hinzufügen** legt eine markierte Kopie und Notizen in deinen Entwurf. Prüfe ihn vor dem Senden. Das Original bleibt unverändert.
   - Mehrere Bilder in einer Reihe werden als Raster angezeigt, jedes mit seiner Beschreibung darunter: zwei nebeneinander, vier zwei mal zwei, mehr drei pro Reihe (zwei auf einem Smartphone). Klicke auf eines der Bilder einer Antwort, und der Viewer enthält alle, mit Pfeilen, um von einem zum nächsten zu gehen.
   - Screenshots einer App oder einer Seite kommen stattdessen als eine einzige Karte, die du neben der Unterhaltung prüfst ([Änderungen eines Agenten an einer Web-App prüfen](/guide/files-git#review-an-agents-changes-to-a-web-app)).
   - Bilder aus dem Web laufen über den Server dieser App, sodass die Website, die sie hat, deinen Browser nie sieht. Ein Bild, das sich nicht laden lässt, wird als Link darauf angezeigt.
@@ -1415,3 +1416,4 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - „Erstelle eine Regel für jede Sitzung: nie auf main in algoprog/hydor pushen."
 - „Welche meiner Regeln würde `git push --force origin main` in dieser Sitzung stoppen?"
 - „Warum steht bei meiner Regel zum Senden von E-Mails für Grok Build „Hier nicht durchgesetzt“?"
+- “Wie zeichne ich auf diesem Screenshot und sende dir die Änderungen?”

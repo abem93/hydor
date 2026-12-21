@@ -445,8 +445,7 @@ function openReplyPicture(img: HTMLImageElement, md: MdInfo, one: LightboxImage)
   const nth = Math.max(0, same.indexOf(img));
   let at = -1;
   for (let i = 0, seen = 0; i < list.length; i++) if (list[i].src === one.src && seen++ === nth) at = i;
-  if (at < 0) openLightbox([one]);
-  else openLightbox(list, at);
+  openLightbox(at < 0 ? [one] : list, Math.max(0, at), { sessionKey: md.sessionKey });
 }
 
 /**

@@ -208,7 +208,7 @@ export function useSheets(): boolean {
 }
 
 /** Where the keyboard leaves room on a phone: how far a sheet's bottom sits above the screen's, and how tall it may be. */
-function useKeyboardRoom(active: boolean): { bottom: number; height: number } | null {
+export function useKeyboardRoom(active: boolean): { bottom: number; height: number } | null {
   const [room, setRoom] = useState<{ bottom: number; height: number } | null>(null);
   useEffect(() => {
     const vv = window.visualViewport;

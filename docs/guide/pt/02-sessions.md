@@ -435,6 +435,7 @@ Os agentes escrevem as respostas para este app, não para um terminal, então um
   - Enquanto a resposta ainda está sendo escrita, ela se monta no lugar (“Escrevendo…” até ter algo para mostrar) e ganha vida quando está completa.
 - **Imagens**: fotos da web (um lugar, um produto, uma planta, uma obra de arte) e imagens deste computador, ajustadas à resposta.
   - Clique em uma para vê-la grande, onde **Editar** a abre no editor de imagens ([Editar imagens e vídeos](/guide/library#edit-pictures-and-videos)).
+  - Em uma sessão, escolha **Marcar** para desenhar na imagem. **Adicionar à mensagem** coloca uma cópia marcada e as notas no rascunho. Revise antes de enviar. O original não muda.
   - Várias imagens em sequência aparecem em grade, cada uma com a descrição embaixo: duas lado a lado, quatro em duas por duas, mais de quatro em três por linha (duas no celular). Clique em qualquer imagem de uma resposta e o visualizador reúne todas, com setas para passar de uma à próxima.
   - Capturas de tela de um app ou de uma página vêm como um único cartão, que você revisa ao lado da conversa ([Revisar as alterações de um agente em um app web](/guide/files-git#review-an-agents-changes-to-a-web-app)).
   - As imagens da web chegam pelo servidor deste app, então o site que as hospeda nunca vê o seu navegador. Uma que não pode ser carregada aparece como um link para ela.
@@ -1415,3 +1416,4 @@ O botão ⋯ no canto superior direito de uma sessão abre o menu dela. Alguns i
 - "Crie uma regra para todas as sessões: nunca fazer push para main em algoprog/hydor."
 - "Quais das minhas regras impediriam `git push --force origin main` nesta sessão?"
 - "Por que minha regra sobre enviar e-mail diz Não aplicada aqui para o Grok Build?"
+- “Como desenho nesta captura e envio as alterações para você?”

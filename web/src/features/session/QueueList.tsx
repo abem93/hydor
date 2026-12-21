@@ -43,6 +43,7 @@ function showImages(key: string, m: QueuedMessage, a: QueuedAttachment, sent?: S
   openLightbox(
     imgs.map((x) => ({ src: attUrl(key, m, x, sent), name: x.name })),
     imgs.indexOf(a),
+    { sessionKey: key },
   );
 }
 
@@ -375,6 +376,7 @@ function QueueEditor({ s, m, sent, onDone }: { s: SessionSummary; m: QueuedMessa
             <Chip key={a.ref} sessionKey={s.key} m={m} a={a} sent={sent} big onRemove={() => setKeep((k) => k.filter((x) => x !== a.ref))} />
           ))}
           <AttachmentList
+            sessionKey={s.key}
             items={added}
             onRemove={(a) => {
               releaseAttachments([a]);

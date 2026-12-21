@@ -1047,6 +1047,9 @@ An agent that has screenshots as files (it took them with a script, in another b
 - Click a picture to review it: on a wide screen it opens beside the conversation, as pages do; in a narrower window or on a phone, over the app. The arrows at its top go to the reply's other screens. If the agent wrote a note about the screen, it shows at the top.
 - The computer and phone buttons switch between the sizes, and the moon and sun buttons between the dark and light themes, when the agent took both. **See them large** opens the pictures over the app.
 - When the agent gave a before picture for a screen, its before and after show one over the other: drag the slider (or press ← and →) to sweep between them, or pick **Side by side**.
+- Choose **Mark up** to draw on the **After** picture in the size and theme you selected, or on the single picture. To mark the **Before** picture, open it with **See them large** first.
+  - Draw freehand, add arrows or boxes, or undo a mark. On a phone, pinch to zoom and drag with two fingers to move around.
+  - Tap a number to edit its note or choose **Overall** to comment on the whole picture. **Add to message** puts a marked copy and the comments in your draft. Review it and send when ready. The original stays unchanged.
 - **Looks good** and **Change something** put a line about the screen in the message box, for you to finish and send.
 - On a wide screen, a screen's after opens beside the conversation by itself when it comes.
 - An after picture without a before one shows alone, with "No before picture to compare with"; the agent is told to take the before one first next time.
@@ -1118,3 +1121,4 @@ The charts update every 2 seconds while the page is open and show up to 10 minut
 - "Make the checkout page's button bigger, and show me before and after on a phone, in the dark theme."
 - "Run the Playwright tests that take screenshots of each page, then show me them under a heading for each part of the app, with the phone ones beside the computer ones."
 - "How can I tell which session is using the most memory? How do I find a process by PID in Monitor?"
+- “How can I draw on this screenshot and send you the changes?”

@@ -1,6 +1,7 @@
 // A capability's own news from the server ({ t: 'feature', id, key?, data }): a browser's frame, a
 // memory update, a search provider's state. Components listen by the capability's id.
 import { useEffect, useRef } from 'react';
+import type { Attachment } from './attachments';
 
 type Handler = (e: { key?: string; data: unknown }) => void;
 const handlers = new Map<string, Set<Handler>>();
@@ -47,8 +48,8 @@ export type Composed = 'sent' | 'added';
  * A box that cannot send now (a message still on its way, a session running elsewhere, a move to another agent
  * picked) adds it as usual. Returns what the box did with it; nothing when no message box took it.
  */
-export function composeInsert(text: string, key?: string, replace?: string, opts?: { send?: boolean | 'empty'; focus?: boolean }): Composed | undefined {
-  const detail: ComposeDetail = { text, key, replace, send: opts?.send, ...(opts?.focus ? { focus: true } : {}) };
+export function composeInsert(text: string, key?: string, replace?: string, opts?: { send?: boolean | 'empty'; focus?: boolean; files?: Attachment[] }): Composed | undefined {
+  const detail: ComposeDetail = { text, key, replace, send: opts?.send, ...(opts?.focus ? { focus: true } : {}), ...(opts?.files ? { files: opts.files } : {}) };
   window.dispatchEvent(new CustomEvent('hydor:compose', { detail }));
   return detail.result;
 }
@@ -59,7 +60,7 @@ export interface ComposeDetail {
   key?: string;
   replace?: string;
   send?: boolean | 'empty';
-  files?: unknown[];
+  files?: Attachment[];
   /** With no words: only the cursor goes to the box (a card's Change it). */
   focus?: boolean;
   result?: Composed;
@@ -67,6 +68,13 @@ export interface ComposeDetail {
 
 /** The same words sent again within this long (a double click) go once. */
 export const RESEND_MS = 3000;
+
+/** Attachment inserts are atomic and must fit alongside the attachments already in the box. */
+export function canInsertAttachments(incoming: Attachment[], existing: Attachment[], canAccept: boolean): boolean {
+  if (!canAccept) return false;
+  const uploaded = [...existing, ...incoming].filter((a) => !a.path);
+  return uploaded.reduce((n, a) => n + a.size, 0) <= 25 * 1024 * 1024 && uploaded.filter((a) => a.image).length <= 8;
+}
 
 /**
  * What a message box does with words given to it: sends them as a message of their own, adds them to the box, or

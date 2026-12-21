@@ -425,6 +425,8 @@ On a Mac, the app puts the command on your PATH by itself.
   document or highlight of yours (found on your computer, off until you turn it on), bookmarks and history brought in from your other browsers, Chrome extensions, the default browser of your
   computer if you want it (links from your mail open in a new tab), and a page you can hand to an agent, to ask about or
   to work on in your sign-in, with a stop before it sends or deletes anything ([the browser](docs/guide/07-web.md)).
+- Choose **Mark up** on a screenshot or an enlarged picture in a session. Draw, point with arrows and leave numbered notes.
+  Review the marked copy in your message before sending it to the agent.
 - Answer UIs open full screen and save as pictures, tables and charts can read a kept spreadsheet or a data file
   and stay current, and a conversation exports as Markdown or a document. File links in replies can open right
   at the line the agent cited. When you sort an answer table, its rows slide into place so you can follow an entry.

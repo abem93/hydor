@@ -3171,6 +3171,7 @@ A table, a chart, key figures, a ranking, a histogram with box plots or values o
 - **Before and after.** When an agent changes how a web app looks, it shows screenshots of each screen it changed from before and after, on a computer's or a phone's screen, in the light or dark theme.
   - A reply's screenshots are one card of small pictures, one per screen under headings the agent gives (a row of them, with Show all, when there are more; a phone sign and a sun-and-moon sign mark the versions a screen has).
   - Each opens a review (beside the conversation, or over the app on a phone) with a slider or side by side, computer and phone buttons, dark and light buttons, the agent's note, Looks good and Change something, and arrows to the reply's other screens.
+  - **Mark up** lets you draw on the displayed after or single image, add notes and put a copy in the draft. Open the before image large to mark it. The original stays unchanged.
 - **Screenshots an agent already has as files** (taken with a script, in another browser, or given to it) it shows in the same card with show_screenshots, instead of as pictures in its reply.
   - No Chromium is needed, and it is allowed in confidential sessions.
   - The pictures are copied into the app and kept with the session (they go when it is deleted, the oldest first past 500 MB in all), so they stay after the agent cleans up its own files.

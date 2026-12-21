@@ -7,7 +7,7 @@
 // size and the theme, and a way to the reply's other screens. "Looks good" and "Change something" put a line in the
 // message box.
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { ArrowLeftRight, ChevronDown, ChevronLeft, ChevronRight, Columns2, Image as ImageIcon, Maximize2, Monitor, Moon, Smartphone, Sun, SunMoon, X } from 'lucide-react';
+import { ArrowLeftRight, ChevronDown, ChevronLeft, ChevronRight, Columns2, Image as ImageIcon, Maximize2, Monitor, Moon, Pencil, Smartphone, Sun, SunMoon, X } from 'lucide-react';
 import { SHOT_TOOLS, shotIdsOf, type ShotPair, type UiShot } from '@shared/shots';
 import { joinedNews } from '@shared/children';
 import type { TimelineItem, ToolItem } from '@shared/types';
@@ -249,7 +249,15 @@ export function Compare({ screen, sessionKey, onSaid }: { screen: Screen; sessio
   };
   const after = p.shot.phase === 'after' ? p.shot : null;
   const before = after ? p.before : null;
-  const open = (i: number) => openLightbox((before && after ? [before, after] : [p.shot]).map((s, n) => ({ src: src(s), name: before && after ? (n === 0 ? 'Before' : 'After') : screen.label })), i);
+  const open = (i: number, markUp = false) => {
+    const pictures = (before && after ? [before, after] : [p.shot]).map((s) => {
+      const phase = s.phase === 'before' ? tr('Before') : s.phase === 'after' ? tr('After') : '';
+      const device = s.viewport === 'phone' ? tr('Phone') : tr('Computer');
+      const appearance = s.theme === 'dark' ? tr('Dark') : s.theme === 'light' ? tr('Light') : '';
+      return { src: src(s), name: [phase, screen.label, device, appearance].filter(Boolean).join(' · ') };
+    });
+    openLightbox(pictures, i, { sessionKey, markUp, onAdded: onSaid });
+  };
   const say = (text: string) => {
     composeInsert(text, sessionKey);
     onSaid?.();
@@ -294,6 +302,11 @@ export function Compare({ screen, sessionKey, onSaid }: { screen: Screen; sessio
         <span translate="no" className={cx('min-w-0 flex-1 text-right text-[11.5px] text-fg-3', screen.note ? 'line-clamp-2' : 'truncate')} title={screen.note ?? (file ? p.shot.url.slice(7) : p.shot.url)}>
           {screen.note ?? where}
         </span>
+        {sessionKey && (
+          <Button size="sm" variant="secondary" icon={<Pencil size={14} />} className="min-h-10 sm:min-h-8" onClick={() => open(before ? 1 : 0, true)}>
+            Mark up
+          </Button>
+        )}
         <IconButton label="See them large" size="sm" onClick={() => open(0)}>
           <Maximize2 size={14} />
         </IconButton>

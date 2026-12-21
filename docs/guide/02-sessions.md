@@ -435,6 +435,7 @@ Agents write their replies for this app, not for a terminal, so a reply can hold
   - While the reply is still being written, it builds up in place ("Writing…" until it has something to show), and it comes alive once it is complete.
 - **Pictures**: photos from the web (a place, a product, a plant, an artwork) and pictures on this computer, fitted to the reply.
   - Click one to see it large, where **Edit** opens it in the picture editor ([Edit pictures and videos](/guide/library#edit-pictures-and-videos)).
+  - In a session, choose **Mark up** to draw on the picture. **Add to message** puts a marked copy and notes in your draft for review before sending. The original stays unchanged.
   - Several pictures in a row show as a grid, each with its description under it: two side by side, four two by two, more three to a row (two on a phone). Click any of a reply's pictures and the viewer holds all of them, with arrows to go from one to the next.
   - Screenshots of an app or a page come as one card instead, which you review beside the conversation ([Review an agent's changes to a web app](/guide/files-git#review-an-agents-changes-to-a-web-app)).
   - Pictures from the web come through this app's server, so the site that has them never sees your browser. One that can't be loaded shows as a link to it.
@@ -1415,3 +1416,4 @@ The ⋯ button at the top right of a session opens its menu. Some items show onl
 - "Make a rule for every session: never push to main in algoprog/hydor."
 - "Which of my rules would stop `git push --force origin main` in this session?"
 - "Why does my rule about sending email say Not enforced here for Grok Build?"
+- “How can I draw on this screenshot and send you the changes?”

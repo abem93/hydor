@@ -4,9 +4,21 @@ import assert from 'node:assert/strict';
 import { cleanMarks, cleanPart, markupFileName, markupMessage, MARKS_MAX, type Mark, type MarkPart } from '../../../../shared/markup.ts';
 import { arrowHead, noteLines, notePlace, rectBetween, simplify, toPage } from './geometry.ts';
 import { marksReducer, newMark, type NewMark } from './state.ts';
+import { constrain, fitImage, imageMessage, imageUnits, zoomAt } from './image.ts';
 
 const part: MarkPart = { selector: 'main > form button.primary', tag: 'button', text: 'Save', html: '<button class="primary" type="submit">Save</button>', rect: { x: 420, y: 380, w: 96, h: 36 } };
 const page = { url: 'http://localhost:5173/customers?page=2#top', title: 'Customers', w: 1280, h: 800 };
+
+// A picture keeps its proportions when fitted and when assigned drawing units.
+assert.deepEqual(fitImage({ w: 1600, h: 900 }, { w: 816, h: 616 }), { w: 800, h: 450 });
+assert.deepEqual(fitImage({ w: 900, h: 1600 }, { w: 616, h: 816 }), { w: 450, h: 800 });
+assert.deepEqual(imageUnits(1600, 900), { w: 960, h: 540 });
+assert.deepEqual(imageUnits(900, 1600), { w: 450, h: 800 });
+// Zoom retains the point beneath the pointer, including when a pinch midpoint moves.
+assert.deepEqual(zoomAt({ x: 10, y: -20, zoom: 1 }, 2, { x: 5, y: 15 }), { x: 15, y: -55, zoom: 2 });
+assert.deepEqual(zoomAt({ x: 10, y: -20, zoom: 1 }, 2, { x: 5, y: 15 }, { x: 8, y: 12 }), { x: 18, y: -58, zoom: 2 });
+assert.deepEqual(constrain({ x: 500, y: -500, zoom: 2 }, { w: 400, h: 300 }, { w: 600, h: 500 }), { x: 100, y: -50, zoom: 2 });
+assert.deepEqual(constrain({ x: 500, y: -500, zoom: 2 }, { w: 200, h: 100 }, { w: 600, h: 500 }), { x: 0, y: 0, zoom: 2 });
 
 // The message: the page, each mark by its number, picked parts with all they have, the note of each.
 const marks: Mark[] = [
@@ -15,6 +27,8 @@ const marks: Mark[] = [
   { id: 'm3', kind: 'arrow', from: { x: 10, y: 20 }, to: { x: 300, y: 400 }, note: '' },
   { id: 'm4', kind: 'draw', points: [{ x: 50, y: 60 }, { x: 200, y: 120 }, { x: 120, y: 90 }], note: 'this whole row' },
 ];
+assert.equal(imageMessage('Markup', marks, '  Please fix it.  '), 'Markup\nPlease fix it.\n1. make this green\n2. too much space\n4. this whole row');
+assert.equal(imageMessage('Markup', marks.slice(2, 3), ''), 'Markup');
 const text = markupMessage({ page, marks, say: 'Please fix the form.' });
 assert.ok(text.startsWith('Please fix the form.\n\nI marked up a page.'));
 assert.ok(text.includes('Page: Customers · http://localhost:5173/customers?page=2'), 'the address, with no fragment');

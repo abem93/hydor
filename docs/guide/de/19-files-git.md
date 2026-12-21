@@ -1047,6 +1047,9 @@ Ein Agent, der Screenshots als Dateien hat (er hat sie mit einem Skript, in eine
 - Klicke auf ein Bild, um es zu prüfen: Auf einem breiten Bildschirm öffnet es sich neben der Unterhaltung, wie Seiten; in einem schmaleren Fenster oder auf einem Telefon über der App. Mit den Pfeilen oben gelangst du zu den anderen Ansichten der Antwort. Hat der Agent eine Notiz zur Ansicht geschrieben, steht sie oben.
 - Die Computer- und Telefon-Schaltflächen wechseln zwischen den Größen, die Mond- und Sonne-Schaltflächen zwischen dem dunklen und dem hellen Design, wenn der Agent beides aufgenommen hat. **Groß anzeigen** öffnet die Bilder über der App.
 - Hat der Agent für eine Ansicht ein Vorher-Bild geliefert, werden Vorher und Nachher übereinander angezeigt: Ziehe den Regler (oder drücke ← und →), um zwischen beiden zu wischen, oder wähle **Seite an Seite**.
+- Wähle **Markieren**, um auf dem **Nachher**-Bild in der gewählten Größe und im gewählten Design oder auf dem Einzelbild zu zeichnen. Das **Vorher**-Bild öffnest du dafür zuerst über **Groß anzeigen**.
+  - Zeichne frei oder füge Pfeile oder Rahmen hinzu. Du kannst eine Markierung rückgängig machen. Auf dem Handy zoomst du mit zwei Fingern und verschiebst damit das Bild.
+  - Tippe auf eine Nummer, um ihre Notiz zu bearbeiten, oder auf **Insgesamt**, um das ganze Bild zu kommentieren. **Zur Nachricht hinzufügen** legt die markierte Kopie und deine Kommentare in den Entwurf. Prüfe ihn vor dem Senden. Das Original bleibt unverändert.
 - **Sieht gut aus** und **Etwas ändern** setzen eine Zeile zur Ansicht in das Nachrichtenfeld, die du vollendest und abschickst.
 - Auf einem breiten Bildschirm öffnet sich das Nachher einer Ansicht von selbst neben der Unterhaltung, sobald es da ist.
 - Ein Nachher-Bild ohne Vorher-Bild wird allein angezeigt, mit „Kein Vorher-Bild zum Vergleichen“; der Agent erhält die Anweisung, beim nächsten Mal zuerst das Vorher-Bild aufzunehmen.
@@ -1118,3 +1121,4 @@ Die Diagramme werden bei geöffneter Seite alle 2 Sekunden aktualisiert und zeig
 - „Mach den Button auf der Checkout-Seite größer und zeig mir vorher und nachher auf einem Smartphone, im dunklen Design.“
 - „Führe die Playwright-Tests aus, die von jeder Seite Screenshots machen, und zeige sie mir dann unter einer Überschrift für jeden Teil der App, mit den Smartphone-Bildern neben denen vom Computer.“
 - „Wie sehe ich, welche Sitzung den meisten Arbeitsspeicher belegt? Wie finde ich unter ‚Überwachen‘ einen Prozess anhand seiner PID?“
+- “Wie zeichne ich auf diesem Screenshot und sende dir die Änderungen?”

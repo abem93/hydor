@@ -46,7 +46,9 @@ export function drawMarks(ctx: CanvasRenderingContext2D, marks: Mark[], page: { 
         ctx.fill();
       } else line(ctx, m.points, 3.5 + extra);
     }
-    const a = markAnchor(m);
+    const anchor = markAnchor(m);
+    const edge = BADGE_R + 1;
+    const a = { x: Math.max(edge, Math.min(page.w - edge, anchor.x)), y: Math.max(edge, Math.min(page.h - edge, anchor.y)) };
     ctx.beginPath();
     ctx.arc(a.x, a.y, BADGE_R, 0, Math.PI * 2);
     ctx.fillStyle = MARK_COLOR;
@@ -91,7 +93,13 @@ const load = (src: string) =>
 /** The picture of the page (a data URL) with the marks drawn on it: a PNG, base64. `page` is the size its marks are in. */
 export async function composeMarked(picture: string, page: { w: number; h: number }, marks: Mark[]): Promise<string> {
   const img = await load(picture);
-  const k = img.naturalWidth > WIDE ? WIDE / img.naturalWidth : 1;
+  return markedCanvas(img, page, marks).toDataURL('image/png').replace(/^data:[^,]*,/, '');
+}
+
+/** Render the decoded original, independent of the editor's zoom, device pixel ratio or visible crop.
+ * Bound the height and area too for long full-page captures on phones. */
+export function markedCanvas(img: HTMLImageElement, page: { w: number; h: number }, marks: Mark[]) {
+  const k = Math.min(1, WIDE / img.naturalWidth, 8192 / img.naturalHeight, Math.sqrt(12_000_000 / (img.naturalWidth * img.naturalHeight)));
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(1, Math.round(img.naturalWidth * k));
   canvas.height = Math.max(1, Math.round(img.naturalHeight * k));
@@ -102,5 +110,5 @@ export async function composeMarked(picture: string, page: { w: number; h: numbe
   ctx.scale(canvas.width / Math.max(1, page.w), canvas.height / Math.max(1, page.h));
   drawMarks(ctx, marks, page);
   ctx.restore();
-  return canvas.toDataURL('image/png').replace(/^data:[^,]*,/, '');
+  return canvas;
 }

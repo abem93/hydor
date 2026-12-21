@@ -1047,6 +1047,9 @@ Un agent qui dispose de captures d’écran sous forme de fichiers (il les a pri
 - Cliquez sur une image pour l’examiner : sur un grand écran, elle s’ouvre à côté de la conversation, comme les pages ; dans une fenêtre plus étroite ou sur un téléphone, par-dessus l’app. Les flèches en haut permettent d’accéder aux autres écrans de la réponse. Si l’agent a écrit une note sur l’écran, elle s’affiche en haut.
 - Les boutons ordinateur et téléphone permettent de passer d’une taille à l’autre, et les boutons lune et soleil d’un thème sombre à un thème clair, lorsque l’agent a pris les deux. **Les voir en grand** ouvre les images par-dessus l’app.
 - Lorsque l’agent a fourni une image avant pour un écran, son avant et son après s’affichent l’un sur l’autre : faites glisser le curseur (ou appuyez sur ← et →) pour passer de l’un à l’autre, ou choisissez **Côte à côte**.
+- Choisissez **Annoter** pour dessiner sur l’image **Après** dans la taille et le thème choisis, ou sur l’image seule. Pour annoter l’image **Avant**, ouvrez-la d’abord avec **Les voir en grand**.
+  - Dessinez à main levée, ajoutez des flèches ou des cadres, ou annulez une annotation. Sur téléphone, pincez pour zoomer et faites glisser deux doigts pour vous déplacer.
+  - Touchez un numéro pour modifier sa note ou **Global** pour commenter toute l’image. **Ajouter au message** place une copie annotée et vos commentaires dans le brouillon. Relisez-le avant de l’envoyer. L’original reste intact.
 - **Semble correct** et **Modifier quelque chose** placent une ligne à propos de l’écran dans la zone de message, que vous complétez et envoyez.
 - Sur un grand écran, l’après d’un écran s’ouvre de lui-même à côté de la conversation dès qu’il arrive.
 - Une image après sans image avant s’affiche seule, avec « Aucune image avant à comparer » ; l’agent reçoit la consigne de prendre d’abord l’image avant la prochaine fois.
@@ -1118,3 +1121,4 @@ Tant que la page est ouverte, les graphiques se mettent à jour toutes les 2 sec
 - « Agrandis le bouton de la page de paiement, et montre-moi l’avant et l’après sur un téléphone, avec le thème sombre. »
 - « Exécute les tests Playwright qui prennent des captures d’écran de chaque page, puis montre-les-moi sous un titre pour chaque partie de l’app, avec celles du téléphone à côté de celles de l’ordinateur. »
 - « Comment voir quelle session utilise le plus de mémoire ? Comment retrouver un processus par son PID dans le Moniteur ? »
+- “Comment dessiner sur cette capture et vous envoyer les changements ?”

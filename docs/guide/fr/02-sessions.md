@@ -435,6 +435,7 @@ Les agents rédigent leurs réponses pour cette app, pas pour un terminal : une 
   - Pendant que la réponse s’écrit, il se construit sur place (« Rédaction… » tant qu’il n’a rien à montrer), et il prend vie une fois complet.
 - **Images** : des photos du web (un lieu, un produit, une plante, une œuvre d’art) et des images présentes sur cet ordinateur, ajustées à la réponse.
   - Cliquez sur une image pour la voir en grand ; **Modifier** l’ouvre alors dans l’éditeur d’images ([Modifier des images et des vidéos](/guide/library#edit-pictures-and-videos)).
+  - Dans une session, choisissez **Annoter** pour dessiner sur l’image. **Ajouter au message** place une copie annotée et les notes dans le brouillon. Vérifiez-le avant de l’envoyer. L’original reste intact.
   - Plusieurs images à la suite s’affichent en grille, chacune avec sa description dessous : deux côte à côte, quatre en deux par deux, davantage à raison de trois par ligne (deux sur un téléphone). Cliquez sur n’importe quelle image d’une réponse et la visionneuse les contient toutes, avec des flèches pour passer de l’une à l’autre.
   - Les captures d’écran d’une app ou d’une page arrivent plutôt sous la forme d’une seule carte, que vous examinez à côté de la conversation ([Examiner les modifications d’un agent sur une app web](/guide/files-git#review-an-agents-changes-to-a-web-app)).
   - Les images du web passent par le serveur de cette app, de sorte que le site qui les héberge ne voit jamais votre navigateur. Une image qui ne peut pas être chargée s’affiche sous la forme d’un lien vers elle.
@@ -1415,3 +1416,4 @@ Le bouton ⋯ en haut à droite d’une session ouvre son menu. Certains éléme
 - « Crée une règle pour toutes les sessions : ne jamais pousser sur main dans algoprog/hydor. »
 - « Parmi mes règles, lesquelles empêcheraient `git push --force origin main` dans cette session ? »
 - « Pourquoi ma règle sur l’envoi d’e-mails indique-t-elle Non appliquée ici pour Grok Build ? »
+- “Comment dessiner sur cette capture et vous envoyer les changements ?”

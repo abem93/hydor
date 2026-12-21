@@ -42,7 +42,7 @@ function Remove({ name, onClick }: { name: string; onClick: () => void }) {
 }
 
 /** Thumbnails for images, name and size chips for other files, each removable. */
-export function AttachmentList({ items, onRemove, className }: { items: Attachment[]; onRemove: (a: Attachment) => void; className?: string }) {
+export function AttachmentList({ items, onRemove, className, sessionKey }: { items: Attachment[]; sessionKey?: string; onRemove: (a: Attachment) => void; className?: string }) {
   if (!items.length) return null;
   return (
     <div className={cx('flex flex-wrap gap-2', className)}>
@@ -56,6 +56,7 @@ export function AttachmentList({ items, onRemove, className }: { items: Attachme
                 openLightbox(
                   imgs.map((x) => ({ src: x.url!, name: x.name })),
                   imgs.indexOf(a),
+                  { sessionKey },
                 );
               }}
               className="block cursor-zoom-in"

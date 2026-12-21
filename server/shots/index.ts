@@ -236,7 +236,7 @@ const SHOT: RunTool = {
   description: [
     'Take a screenshot of a web page or app as the user would see it, for them to review: a dev server on this machine (http://localhost:5173/settings), any https site, or an HTML file.',
     'When you change how a web app looks or works: before your first edit, take phase "before" of each screen you will change (a short label per screen: "Settings page");',
-    'when you are done, take phase "after" of the same screens with the same labels. The user sees each pair side by side in the conversation. Start the dev server first if it is not running.',
+    'when you are done, take phase "after" of the same screens with the same labels. The user can compare each pair and mark up either picture with numbered comments. Start the dev server first if it is not running.',
     'phase "check" just looks (no pair). viewport: "desktop" (1280×800, the default), "phone" (390×844) or "both". full_page: the whole page instead of its first screen.',
     'theme: "dark" or "light", the colour scheme the page is told the device prefers (the browser’s light when not given).',
     'An HTML file made with the page kit (<body class="n-page">, a page for show_html or save_page) is shown as the app shows it, with the kit and in its dark theme unless theme is "light": look at a page you wrote before you show it.',
@@ -374,7 +374,7 @@ const SHOW: RunTool = {
   name: 'show_screenshots',
   always: true,
   description:
-    "Show the user screenshots you already have as files (taken with a script such as Playwright, another browser, a phone, or files you were given) as one card in the conversation, instead of pictures in your reply: a small picture per screen, under the headings you group them by, each opening a review beside the conversation with arrows to the others. The versions of one screen (the same label: its computer and phone sizes, its dark and light themes) show as one, with switches; give before (the path of the screen before your change) to show it beside the after one with a slider. Put all of a reply's screenshots in one call, in the order to show them. The pictures are copied and kept with the session, so they stay when you remove your copies. PNG, JPEG, WebP or GIF; up to 120 pictures.",
+    "Show the user screenshots you already have as files (taken with a script such as Playwright, another browser, a phone, or files you were given) as one card in the conversation, instead of pictures in your reply: a small picture per screen, under the headings you group them by, each opening a review beside the conversation with arrows to the others. The versions of one screen (the same label: its computer and phone sizes, its dark and light themes) show as one, with switches; give before (the path of the screen before your change) to show it beside the after one with a slider. The user can mark up a picture and add numbered comments to a message. Put all of a reply's screenshots in one call, in the order to show them. The pictures are copied and kept with the session, so they stay when you remove your copies. PNG, JPEG, WebP or GIF; up to 120 pictures.",
   annotations: { readOnlyHint: true },
   inputSchema: {
     type: 'object',
@@ -469,7 +469,7 @@ const SHOW: RunTool = {
 };
 
 const INSTRUCTIONS_SHOW =
-  "Screenshots you already have as files (taken with a script, another browser or tool, or given to you): show them with show_screenshots ({ shots: [{ file, label, group, before }] }), all of a reply's in one call, a label per screen, its sizes and themes as versions of the same label, and a group for each part, instead of pictures in your reply (![…](…)), which the user has to scroll through one by one.";
+  "Screenshots you already have as files (taken with a script, another browser or tool, or given to you): show them with show_screenshots ({ shots: [{ file, label, group, before }] }), all of a reply's in one call, a label per screen, its sizes and themes as versions of the same label, and a group for each part, instead of pictures in your reply (![…](…)), which the user has to scroll through one by one. A user can mark up a screenshot or a picture in a reply. Match their numbered notes to the marks in the attached copy when making changes.";
 
 const INSTRUCTIONS =
   'Web app changes: when you change how a web app looks or works in a browser (a frontend with a dev server, or HTML files; not Pages, which the user sees themselves), always show the user before and after screenshots with ui_screenshot: before your first edit, phase "before" of each screen you will change; when you are done, phase "after" of the same screens with the same labels. Start the app’s dev server first if it is not running.';

@@ -43,7 +43,7 @@ import { FeatureComposerButtons, FeatureSessionOptions } from '../registry';
 import { SessionAccount } from './SessionAccount';
 import { handoffOptions } from './handoff-options';
 import { SessionAssistantPicker, useSessionAssistant } from '../assistants/AssistantPicker';
-import { composeAction, putText, type ComposeDetail } from '../../lib/featureEvents';
+import { canInsertAttachments, composeAction, putText, type ComposeDetail } from '../../lib/featureEvents';
 
 const HANDOFF_EVENT = 'wa:handoff';
 /** The session menu's "Continue in Codex": session `key`'s message box sets its next message to go to `agent` (`acp`: Custom's "console"). */
@@ -248,10 +248,11 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
   const lastSent = useRef({ text: '', at: 0 });
   useEffect(() => {
     const on = (e: Event) => {
-      const d = (e as CustomEvent<Omit<ComposeDetail, 'files'> & { files?: Attachment[] }>).detail;
+      const d = (e as CustomEvent<ComposeDetail>).detail;
       // Taken already by another box of this session (it shows in two places): it goes once.
       if (!d || d.result || (d.key && d.key !== key) || (!d.text && !d.replace && !d.files?.length && !d.focus)) return;
       const n = now.current;
+      if (d.files?.length && !canInsertAttachments(d.files, n.atts, !n.busy && !n.locked)) return;
       // A card's Send button goes at once, as if its words were typed and sent, and what is being written stays in the
       // box; a follow-up's button (send: 'empty') goes at once into an empty box and otherwise joins what is written.
       const act = composeAction(d, { text: n.text, files: n.atts.length, canSend: !n.busy && !n.locked && !n.move }, lastSent.current);
@@ -268,7 +269,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
       d.result = 'added';
       // A choice changed in a page: the new one takes the old one's place, if that is still there.
       setText((cur) => putText(cur, d.text, d.replace));
-      // A picture of a part of a PDF asked about comes with its words (Files' reader).
+      // A marked picture or part of a PDF comes with its words.
       if (d.files?.length) setAtts((l) => [...l, ...d.files!.filter((f) => !l.some((x) => x.id === f.id))]);
       ta.current?.focus();
     };
@@ -612,6 +613,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
             </div>
           )}
           <AttachmentList
+            sessionKey={key}
             items={atts}
             onRemove={(a) => {
               releaseAttachments([a]);

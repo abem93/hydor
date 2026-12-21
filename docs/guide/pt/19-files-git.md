@@ -1047,6 +1047,9 @@ Um agente que tem capturas de tela como arquivos (ele as fez com um script, em o
 - Clique em uma imagem para revisá-la: em uma tela larga, ela abre ao lado da conversa, como as páginas; em uma janela mais estreita ou no celular, sobre o app. As setas no topo vão para as outras telas da resposta. Se o agente escreveu uma nota sobre a tela, ela aparece no topo.
 - Os botões de computador e telefone alternam entre os tamanhos, e os botões de lua e sol alternam entre os temas escuro e claro, quando o agente capturou os dois. **Ver em tamanho grande** abre as imagens sobre o app.
 - Quando o agente forneceu uma imagem de antes para uma tela, o antes e o depois aparecem um sobre o outro: arraste o controle deslizante (ou pressione ← e →) para passar de um ao outro, ou escolha **Lado a lado**.
+- Escolha **Marcar** para desenhar na imagem **Depois** com o tamanho e o tema selecionados ou na única imagem disponível. Para marcar a imagem **Antes**, abra-a primeiro com **Ver em tamanho grande**.
+  - Desenhe à mão livre, adicione setas ou retângulos ou desfaça uma marca. No celular, faça o gesto de pinça para ajustar o zoom e arraste com dois dedos para se mover pela imagem.
+  - Toque em um número para editar a nota ou em **Geral** para comentar a imagem inteira. **Adicionar à mensagem** coloca uma cópia marcada e os comentários no rascunho. Revise antes de enviar. O original permanece intacto.
 - **Parece bom** e **Mudar algo** colocam uma linha sobre a tela na caixa de mensagem, para você completar e enviar.
 - Em uma tela larga, o depois de uma tela abre ao lado da conversa automaticamente quando chega.
 - Uma imagem de depois sem uma de antes aparece sozinha, com “Sem imagem de antes para comparar”; o agente é orientado a capturar a de antes primeiro da próxima vez.
@@ -1118,3 +1121,4 @@ Enquanto a página está aberta, os gráficos são atualizados a cada 2 segundos
 - "Aumente o botão da página de checkout e me mostre o antes e o depois em um celular, no tema escuro."
 - "Execute os testes do Playwright que tiram capturas de tela de cada página e depois me mostre as capturas sob um título para cada parte do app, com as do celular ao lado das do computador."
 - "Como vejo qual sessão usa mais memória? Como encontro um processo pelo PID no Monitor?"
+- “Como desenho nesta captura e envio as alterações para você?”

@@ -333,7 +333,7 @@ export function WithPic({ src, as: Tag = 'div', keep, className, children, ...re
  * what is laid out around it must not depend on it being there (usePicOk, WithPic).
  */
 export function Pic({ src, alt, className, group, fit = 'cover', zoom = true }: { src: unknown; alt?: string; className?: string; group?: unknown[]; fit?: 'cover' | 'contain'; zoom?: boolean }) {
-  const { cwd, offline, webPictures } = useAui();
+  const { cwd, offline, webPictures, sessionKey } = useAui();
   const base = usePicUrl(src);
   // Each try has an address of its own, so the browser does not answer it with the failure it remembers.
   const [tries, setTries] = useState(0);
@@ -363,6 +363,7 @@ export function Pic({ src, alt, className, group, fit = 'cover', zoom = true }: 
     openLightbox(
       list.map((x) => ({ src: x.url, name: alt || undefined, href: /^https?:\/\//i.test(x.from) ? x.from : undefined })),
       at,
+      { sessionKey },
     );
   };
   return (

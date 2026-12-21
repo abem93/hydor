@@ -114,7 +114,7 @@ function MessageImages({ item, sent }: { item: Extract<TimelineItem, { kind: 'us
             Image no longer available
           </span>
         ) : (
-          <button key={n} type="button" onClick={() => openLightbox(srcs.map((s, i) => ({ src: s, name: `Image ${i + 1}` })), n)} className="cursor-zoom-in" aria-label={`Show image ${n + 1} large`}>
+          <button key={n} type="button" onClick={() => openLightbox(srcs.map((s, i) => ({ src: s, name: `Image ${i + 1}` })), n, { sessionKey })} className="cursor-zoom-in" aria-label={`Show image ${n + 1} large`}>
             <img
               src={src}
               // Sent from here: in memory already, and a lazy one would show a frame late.
@@ -367,7 +367,7 @@ function StatusIcon({ t }: { t: ToolInfo }) {
 
 /** A read records the file's path, not a snapshot. Fetch it only while the step is open. */
 function ReadDetail({ tool }: { tool: ToolInfo }) {
-  const { cwd } = useContext(SessionCtx);
+  const { cwd, sessionKey } = useContext(SessionCtx);
   const [missing, setMissing] = useState(false);
   const image = tool.status === 'ok' && tool.subtitle === 'image' && !!tool.title;
   const path = image && cwd && !tool.title.startsWith('~/') ? joinPath(cwd, tool.title) : tool.title;
@@ -384,7 +384,7 @@ function ReadDetail({ tool }: { tool: ToolInfo }) {
       {src && (missing ? (
         <div title={notice} className="text-[12px] text-fg-3">Image no longer available</div>
       ) : (
-        <button type="button" className="block max-w-full cursor-zoom-in" aria-label={trWith('Show image {0} large', name)} onClick={() => openLightbox([{ src, name }])}>
+        <button type="button" className="block max-w-full cursor-zoom-in" aria-label={trWith('Show image {0} large', name)} onClick={() => openLightbox([{ src, name }], 0, { sessionKey })}>
           <img src={src} alt={name} loading="lazy" onError={() => setMissing(true)} className="max-h-80 max-w-full rounded-lg border border-line object-contain hover:opacity-90" />
         </button>
       ))}

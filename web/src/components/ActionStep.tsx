@@ -47,7 +47,7 @@ export function ActionStep({ item, sessionKey, kind, icon: Icon, label, actions,
   const marks = useStepMarks(path && actions.length ? `${path}.json` : null, open || wanted);
   const enlarge = () => {
     setWanted(true);
-    if (pic) openLightbox([{ src: pic, name: label, marks }]);
+    if (pic) openLightbox([{ src: pic, name: label, marks }], 0, { sessionKey });
   };
   useEffect(() => {
     if (pic && wanted && marks.length) markLightbox(pic, marks);

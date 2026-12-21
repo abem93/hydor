@@ -1047,6 +1047,9 @@ Un agente que tiene capturas de pantalla como archivos (las tomó con un script,
 - Haz clic en una imagen para revisarla: en una pantalla ancha se abre junto a la conversación, como las páginas; en una ventana más estrecha o en un teléfono, sobre la app. Las flechas de su parte superior van a las otras pantallas de la respuesta. Si el agente escribió una nota sobre la pantalla, aparece arriba.
 - Los botones de computadora y teléfono cambian entre los tamaños, y los botones de luna y sol entre los temas oscuro y claro, cuando el agente tomó ambos. **Verlas en grande** abre las imágenes sobre la app.
 - Cuando el agente dio una imagen anterior de una pantalla, su antes y su después se muestran uno sobre otro: arrastra el control deslizante (o pulsa ← y →) para pasar de uno a otro, o elige **Lado a lado**.
+- Elige **Marcar** para dibujar sobre la imagen **Después** con el tamaño y el tema seleccionados, o sobre la única imagen disponible. Para marcar la imagen **Antes**, ábrela primero con **Verlas en grande**.
+  - Dibuja a mano alzada, añade flechas o recuadros o deshaz una marca. En el teléfono, pellizca para cambiar el zoom y arrastra con dos dedos para desplazarte.
+  - Toca un número para editar su nota o **General** para comentar toda la imagen. **Añadir al mensaje** coloca una copia marcada y tus comentarios en el borrador. Revísalo antes de enviarlo. El original no cambia.
 - **Todo bien** y **Cambiar algo** ponen una línea sobre la pantalla en el cuadro de mensaje, para que la termines y la envíes.
 - En una pantalla ancha, el después de una pantalla se abre por sí solo junto a la conversación cuando llega.
 - Una imagen posterior sin una anterior se muestra sola, con "No hay imagen anterior con la que comparar"; al agente se le indica que tome primero la anterior la próxima vez.
@@ -1118,3 +1121,4 @@ Mientras la página esté abierta, los gráficos se actualizan cada 2 segundos y
 - "Haz más grande el botón de la página de pago y muéstrame el antes y el después en un teléfono, con el tema oscuro."
 - "Ejecuta las pruebas de Playwright que toman capturas de pantalla de cada página y luego muéstramelas bajo un encabezado para cada parte de la app, con las del teléfono junto a las de la computadora."
 - "¿Cómo veo qué sesión usa más memoria? ¿Cómo busco un proceso por su PID en Monitor?"
+- “¿Cómo dibujo en esta captura y te envío los cambios?”

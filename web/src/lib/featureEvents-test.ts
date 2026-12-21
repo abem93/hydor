@@ -3,7 +3,8 @@
 // Build and run:
 //   OUTDIR=dist/dev node scripts/build-server.mjs web/src/lib/featureEvents-test.ts && node dist/dev/featureEvents-test.js
 import assert from 'node:assert/strict';
-import { composeAction, composeInsert, insideFolder, putText, RESEND_MS, type ComposeDetail } from './featureEvents';
+import { canInsertAttachments, composeAction, composeInsert, insideFolder, putText, RESEND_MS, type ComposeDetail } from './featureEvents';
+import type { Attachment } from './attachments';
 
 let passed = 0;
 let total = 0;
@@ -23,6 +24,16 @@ const empty = { text: '', files: 0, canSend: true };
 const writing = { text: 'half a thought', files: 0, canSend: true };
 const never = { text: '', at: 0 };
 const NOW = 1_000_000;
+const attachment = (size: number, image = false, path?: string): Attachment => ({ id: 1, name: 'x', mediaType: '', size, data: '', image, path });
+
+test('attachment inserts fit atomically within uploaded byte and image limits', () => {
+  assert.ok(canInsertAttachments([attachment(25 * 1024 * 1024)], [], true));
+  assert.ok(!canInsertAttachments([attachment(1)], [attachment(25 * 1024 * 1024)], true));
+  assert.ok(canInsertAttachments([attachment(1, true)], Array.from({ length: 7 }, () => attachment(1, true)), true));
+  assert.ok(!canInsertAttachments([attachment(1, true)], Array.from({ length: 8 }, () => attachment(1, true)), true));
+  assert.ok(canInsertAttachments([attachment(1, true)], Array.from({ length: 8 }, () => attachment(1, true, '/host/x')), true));
+  assert.ok(!canInsertAttachments([attachment(1)], [], false));
+});
 
 test('a Send button sends at once, into an empty box or beside what is being written', () => {
   assert.equal(composeAction(words('I’ll go with: B', { send: true }), empty, never, NOW), 'send');
@@ -44,7 +55,7 @@ test('a box that cannot send now (a message on its way, a session elsewhere) tak
 test('without send, with a choice to replace, with files or with no words, they go in the box', () => {
   assert.equal(composeAction(words('Ask about this'), empty, never, NOW), 'add');
   assert.equal(composeAction(words('Option B', { send: true, replace: 'Option A' }), empty, never, NOW), 'add');
-  assert.equal(composeAction(words('About this part', { send: true, files: [{ id: 'f1' }] }), empty, never, NOW), 'add');
+  assert.equal(composeAction(words('About this part', { send: true, files: [attachment(1, true)] }), empty, never, NOW), 'add');
   assert.equal(composeAction(words('   ', { send: true }), empty, never, NOW), 'add');
 });
 
@@ -61,6 +72,11 @@ test('composeInsert says what the box did, nothing when no box took it, and one 
   const w = new EventTarget();
   (globalThis as { window?: unknown }).window = w;
   assert.equal(composeInsert('hello', 's1', undefined, { send: true }), undefined);
+  const incoming = [attachment(3)];
+  let captured: Attachment[] | undefined;
+  w.addEventListener('hydor:compose', (e) => { captured = (e as CustomEvent<ComposeDetail>).detail.files; });
+  composeInsert('with file', 's1', undefined, { files: incoming });
+  assert.equal(captured, incoming);
   const seen: string[] = [];
   const box = (name: string, result: 'sent' | 'added') => (e: Event) => {
     const d = (e as CustomEvent<ComposeDetail>).detail;
