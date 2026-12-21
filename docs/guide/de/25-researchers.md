@@ -192,6 +192,7 @@ Der Stand eines Modells ist einer von **neu**, **evaluating**, **evaluated**, **
   - **Zum Abgleich verwendete Arbeiten** listet deine Papers und die des Monats auf, die genutzt wurden.
 - **Dieselbe Prüfung in jeder Sitzung**: Agenten nutzen sie bei jeder Idee oder jedem Ergebnis, bevor sie ihnen nachgehen oder sie neu nennen.
   - Sie dauert bis zu zwei Minuten und erscheint als Karte, **Ist das neu?**, die **Scheint neu**, **Teilweise bekannt**, **Bereits bekannt** oder **Nicht beurteilt** sagt, mit den nächstliegenden Papers (jedes ein Link zu seiner Quelle) und dem, was gleich ist und was sich unterscheidet.
+  - Die Karte **Ist das neu?** ist zunächst eingeklappt. Tippe auf das Ergebnis, um die Zusammenfassung und die Paper zu sehen.
   - Dass nichts gefunden wird, ist kein Beweis, dass es neu ist.
   - Die Suchen gehen an diese drei Dienste, daher haben vertrauliche Sitzungen sie nicht.
 
@@ -833,3 +834,4 @@ Das **Laborbuch** führt für jeden Tag, an dem du gearbeitet hast, einen datier
 - „Schalte meinen wöchentlichen Fortschrittsbericht ein: für meinen Betreuer, freitags um 15:00 Uhr, nur das Projekt Retriever."
 - „Was habe ich letzte Woche zu Hard Negatives entschieden? Sieh in meinem Laborbuch nach."
 - „Schreibe den Eintrag in meinem Laborbuch für letzten Dienstag."
+- “Wo sehe ich die Paper hinter diesem Urteil?”

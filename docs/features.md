@@ -2820,6 +2820,7 @@ Evaluations that score every run the same way, the evolution that searches again
   4. repairs nothing, and reports "It holds", "It holds in part" or "It does not hold" with what it tried.
   - The break-the-result skill is the method, for every agent.
 - **Is this new?** (ask any agent, or the prior_work tool): one check of an idea or a result for earlier work.
+  - Cards start collapsed. Open the verdict header to see the summary and papers.
   - It writes several searches that would find the idea under other names, searches arXiv, OpenAlex and Semantic Scholar, ranks what it finds against the idea with the local embedding model and has a model compare the nearest papers with it.
   - The verdict is already known, partly known, looks new, or not judged when nothing could be compared. It names the closest papers, what each shares with the idea and what differs, and reminds you that finding nothing is not proof.
   - Gap finder and the Research sprint use it for every idea and hypothesis.

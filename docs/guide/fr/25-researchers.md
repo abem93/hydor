@@ -192,6 +192,7 @@ L’état d’un modèle est l’un de **nouveau**, **en cours d’évaluation**
   - **Ce qu’il a croisé** liste vos articles et ceux du mois qu’il a utilisés.
 - **La même vérification dans n’importe quelle session** : les agents l’utilisent sur toute idée ou tout résultat avant de la poursuivre ou de la déclarer nouvelle.
   - Elle prend jusqu’à deux minutes et s’affiche sous forme de carte, **Est-ce nouveau ?**, qui indique **Semble nouveau**, **En partie connu**, **Déjà connu** ou **Non évalué**, avec les articles les plus proches (chacun un lien vers sa source) et ce qui est pareil et ce qui diffère.
+  - Les cartes **Est-ce nouveau ?** sont repliées au départ. Touchez l’en-tête du verdict pour voir le résumé et les articles.
   - Ne rien trouver n’est pas la preuve que c’est nouveau.
   - Les recherches vont vers ces trois services, donc les sessions confidentielles ne l’ont pas.
 
@@ -833,3 +834,4 @@ Il s’ouvre sur sa propre page avec le rapport de cette semaine (les sept jours
 - « Active mon rapport d’avancement hebdomadaire : pour mon directeur de thèse, le vendredi à 15 h 00, uniquement pour le projet Retriever. »
 - « Qu’ai-je décidé à propos des négatifs difficiles la semaine dernière ? Cherche dans mon cahier de laboratoire. »
 - « Rédige l’entrée de mon cahier de laboratoire pour mardi dernier. »
+- “Où voir les articles derrière ce verdict ?”

@@ -1,8 +1,8 @@
-// "Is this new?": what the prior_work tool found, in the conversation. The verdict as a quiet chip, what exists and
+// "Is this new?": what the prior_work tool found, in the conversation. The verdict stays visible. Expand for what exists and
 // what does not seem to, the closest papers (each a link to its source) with what is the same and what differs, and
 // the note that finding nothing is not proof. While it checks, or when it failed, a step like any other.
 import { useState } from 'react';
-import { SearchCheck } from 'lucide-react';
+import { ChevronDown, SearchCheck } from 'lucide-react';
 import type { PriorPaper, PriorVerdict, PriorWork } from '@shared/prior-work';
 import type { ToolInfo, ToolItem } from '@shared/types';
 import { Badge } from '../../components/ui';
@@ -72,34 +72,40 @@ function Paper({ p }: { p: PriorPaper }) {
 
 export function PriorWorkCard({ item, sessionKey }: { item: ToolItem; sessionKey: string }) {
   const [all, setAll] = useState(false);
+  const [open, setOpen] = useState(false);
   const w = priorOf(item.tool);
   if (!w) return <StepRow item={item} sessionKey={sessionKey} />;
   const shown = all ? w.closest : w.closest.slice(0, FIRST);
   return (
-    <div className="my-2 rounded-xl border border-line bg-panel px-3 py-2.5">
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="my-2 rounded-xl border border-line bg-panel px-3">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="flex min-h-11 w-full min-w-0 flex-wrap items-center gap-2 rounded py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
         <SearchCheck size={15} className="shrink-0 text-fg-3" />
         <span className="text-[13.5px] font-medium">Is this new?</span>
         <Verdict verdict={w.verdict} />
-      </div>
-      <p translate="no" className="mt-1 text-[13px] leading-relaxed break-words text-fg-2">
-        {w.summary}
-      </p>
-      {shown.length > 0 && (
-        <ul className="mt-1.5 divide-y divide-line border-t border-line">
-          {shown.map((p) => (
-            <Paper key={p.url + p.title} p={p} />
-          ))}
-        </ul>
+        <ChevronDown size={15} aria-hidden="true" className={`ml-auto shrink-0 text-fg-3 ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <>
+          <p translate="no" className="text-[13px] leading-relaxed break-words text-fg-2">
+            {w.summary}
+          </p>
+          {shown.length > 0 && (
+            <ul className="mt-1.5 divide-y divide-line border-t border-line">
+              {shown.map((p) => (
+                <Paper key={p.url + p.title} p={p} />
+              ))}
+            </ul>
+          )}
+          {w.closest.length > FIRST && (
+            <button type="button" onClick={() => setAll((a) => !a)} className="py-1 text-[12.5px] font-medium text-accent hover:underline">
+              {all ? 'Show fewer' : `Show ${w.closest.length - FIRST} more`}
+            </button>
+          )}
+          <p translate="no" className="mt-1 pb-2.5 text-[11.5px] leading-snug text-fg-3">
+            {w.note}
+          </p>
+        </>
       )}
-      {w.closest.length > FIRST && (
-        <button type="button" onClick={() => setAll((a) => !a)} className="py-1 text-[12.5px] font-medium text-accent hover:underline">
-          {all ? 'Show fewer' : `Show ${w.closest.length - FIRST} more`}
-        </button>
-      )}
-      <p translate="no" className="mt-1 text-[11.5px] leading-snug text-fg-3">
-        {w.note}
-      </p>
     </div>
   );
 }
