@@ -24,10 +24,19 @@ function htmlText(text: string): string {
   return chunks.join(' ').replace(/\s+/g, ' ').trim();
 }
 
+export interface FolderNotes {
+  budget: number;
+  parallel: number;
+  signal: AbortSignal;
+  condense: (name: string, text: string, room: number) => Promise<string | null>;
+}
+
 /** Read the usable documents in a source folder without following links. */
-export async function readSourceFolder(root: string, t: (s: string) => string = (s) => s): Promise<{ text: string; report: string; error?: string }> {
+export async function readSourceFolder(root: string, t: (s: string) => string = (s) => s, mode?: 'preview' | FolderNotes) {
+  const notes = mode === 'preview' ? undefined : mode;
   const lines: string[] = [];
-  const blocks: string[] = [];
+  const sources: { name: string; text: string; line: number; room: number }[] = [];
+  let files = 0;
   let count = 0;
   let totalBytes = 0;
   let totalText = 0;
@@ -44,13 +53,15 @@ export async function readSourceFolder(root: string, t: (s: string) => string = 
       blocked = true;
     } else lines.push(line);
   };
-  const skip = (name: string, why: string) => addLine(`${t('Skipped')} · ${safe(name)} (${safe(t(why))})`);
+  const skipped = (name: string, why: string) => `${t('Skipped')} · ${safe(name)} (${safe(t(why))})`;
+  const skip = (name: string, why: string) => addLine(skipped(name, why));
   async function walk(dir: string, prefix: string): Promise<void> {
     let entries: fs.Dirent[];
     try { entries = await fs.promises.readdir(dir, { withFileTypes: true }); }
     catch { skip(prefix || '.', 'cannot read folder'); blocked = true; return; }
     entries.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
     for (const entry of entries) {
+      notes?.signal.throwIfAborted();
       const name = prefix ? `${prefix}/${entry.name}` : entry.name;
       const file = path.join(dir, entry.name);
       if (entry.isSymbolicLink()) { skip(name, 'symbolic link'); continue; }
@@ -97,7 +108,8 @@ export async function readSourceFolder(root: string, t: (s: string) => string = 
           scratch ??= await fs.promises.mkdtemp(path.join(os.tmpdir(), 'hydor-source-'));
           const copy = path.join(scratch, `document-${count}${ext}`);
           await fs.promises.writeFile(copy, data);
-          const doc = await readDocument(copy);
+          // Keep the normal document preview limit out of a full folder read.
+          const doc = await readDocument(copy, mode ? { maxChars: MAX_FILE_BYTES } : {});
           if (!doc) throw new SourceError('unsupported format');
           // The PDF reader also flags short pages as possible scans. Keep the
           // extracted text when there is any, and flag blank pages in the report.
@@ -116,9 +128,10 @@ export async function readSourceFolder(root: string, t: (s: string) => string = 
           text = docText(doc);
         }
         if (!text.trim()) { skip(name, 'no extractable text (possibly scanned)'); continue; }
-        const block = `${safe(name)}\n${text}`;
-        totalText += block.length + (totalText ? 2 : 0);
-        if (totalText <= MAX_TEXT) blocks.push(block);
+        const label = safe(name);
+        totalText += label.length + 1 + text.length + (files ? 2 : 0);
+        files++;
+        if (notes || (!mode && totalText <= MAX_TEXT)) sources.push({ name: label, text, line: lines.length, room: text.length });
         addLine(`${t('Included')} · ${safe(name)} (${t(`${text.length} characters`)})${warning}`);
       } catch (e) {
         skip(name, e instanceof SourceError ? e.message : 'could not read file');
@@ -131,13 +144,43 @@ export async function readSourceFolder(root: string, t: (s: string) => string = 
     if (!stat.isDirectory()) throw new Error();
     const realRoot = await fs.promises.realpath(root);
     await walk(realRoot, '');
-  } catch { return { text: '', report: lines.join('\n'), error: t('The source folder is missing, unreadable or a symbolic link. Choose a regular folder in the project.') }; }
-  finally { if (scratch) await fs.promises.rm(scratch, { recursive: true, force: true }); }
-  const text = blocks.join('\n\n');
+  } catch {
+    notes?.signal.throwIfAborted();
+    return { files: 0, characters: 0, text: '', report: lines.join('\n'), error: t('The source folder is missing, unreadable or a symbolic link. Choose a regular folder in the project.') };
+  } finally { if (scratch) await fs.promises.rm(scratch, { recursive: true, force: true }); }
+  const counts = { files, characters: totalText };
+  if (mode === 'preview') return { ...counts, text: '', report: '', error: undefined };
+  if (notes && totalText > notes.budget) {
+    // Allocate space for every source name first. Small sources stay verbatim,
+    // leaving the rest of their share for longer ones. Preserve traversal order.
+    let free = notes.budget - (files - 1) * 2 - sources.reduce((n, s) => n + s.name.length + 1, 0);
+    const sorted = [...sources].sort((a, b) => a.text.length - b.text.length);
+    for (const [i, source] of sorted.entries()) {
+      source.room = Math.min(source.text.length, Math.floor(free / (sorted.length - i)));
+      free -= source.room;
+    }
+    let next = 0;
+    const worker = async () => {
+      while (next < sources.length) {
+        notes.signal.throwIfAborted();
+        const source = sources[next++];
+        if (source.text.length <= source.room) continue;
+        const result = source.room > 0 ? await notes.condense(source.name, source.text, source.room) : null;
+        if (source.line < lines.length) {
+          if (result) lines[source.line] += ' · ' + t('Condensed');
+          else lines[source.line] = skipped(source.name, 'could not make notes for this file');
+        }
+        source.text = result ?? '';
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(notes.parallel, files) }, worker));
+  }
+  const text = sources.filter((s) => s.text).map((s) => `${s.name}\n${s.text}`).join('\n\n');
   if (reportOverflow) lines.push(t('Report is too large to display in full. Reduce the number or length of file names and try again.'));
   const report = lines.join('\n');
-  if (blocked) return { text: '', report, error: t('Some sources could not be read completely or exceeded a limit. Review the report and try again.') };
-  if (totalText > MAX_TEXT) return { text: '', report, error: t(`The files contain ${totalText.toLocaleString('en-US')} characters including filenames. The instructions and sources must fit in 28,000 characters. Remove or shorten documents and try again.`) };
-  if (!text) return { text: '', report, error: t('No usable text found in the source folder. Add readable text documents and try again.') };
-  return { text, report };
+  if (blocked && !notes) return { ...counts, text: '', report, error: t('Some sources could not be read completely or exceeded a limit. Review the report and try again.') };
+  if (!notes && totalText > MAX_TEXT) return { ...counts, text: '', report, error: t(`The files contain ${totalText.toLocaleString('en-US')} characters including filenames. The instructions and sources must fit in 28,000 characters. Remove or shorten documents and try again.`) };
+  if (!text && notes && files) return { ...counts, text: '', report, error: t('The helper model could not make notes for any file. Check the helper model in Settings and try again.') };
+  if (!text) return { ...counts, text: '', report, error: t('No usable text found in the source folder. Add readable text documents and try again.') };
+  return { ...counts, text, report, error: undefined };
 }

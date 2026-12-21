@@ -36031,5 +36031,13 @@
   "{0}: every {1} account is at its usage limit, so it continues on API credit": "{0}: Alle {1}-Konten haben ihr Nutzungslimit erreicht; die Sitzung läuft mit API-Guthaben weiter.",
   "Codex could not isolate API credit from your sign-in. Update Codex and try again.": "Codex konnte das API-Guthaben nicht von deiner Anmeldung trennen. Aktualisiere Codex und versuche es erneut.",
   "Codex could not use the saved OpenAI API key.": "Codex konnte den gespeicherten OpenAI-API-Key nicht verwenden.",
-  "This Codex thread uses a different provider and cannot use OpenAI API credit.": "Dieser Codex-Thread verwendet einen anderen Anbieter und kann kein OpenAI-API-Guthaben nutzen."
+  "This Codex thread uses a different provider and cannot use OpenAI API credit.": "Dieser Codex-Thread verwendet einen anderen Anbieter und kann kein OpenAI-API-Guthaben nutzen.",
+  "The helper model could not make notes for any file. Check the helper model in Settings and try again.": "Das Hilfsmodell konnte für keine Datei Notizen erstellen. Prüfe das Hilfsmodell in den Einstellungen und versuche es erneut.",
+  "Checking podcast folder…": "Podcast-Ordner wird geprüft…",
+  "Podcast folder information is unavailable.": "Informationen zum Podcast-Ordner sind nicht verfügbar.",
+  "No readable files in the podcast folder.": "Keine lesbaren Dateien im Podcast-Ordner.",
+  "Readable files: {0} · Characters: {1}": "Lesbare Dateien: {0} · Zeichen: {1}",
+  "Long sources need extra calls to the helper model to make notes.": "Bei langen Quellen erstellt das Hilfsmodell Notizen. Das erfordert zusätzliche Modellaufrufe.",
+  "Condensed": "Zusammengefasst",
+  "could not make notes for this file": "Notizen zu dieser Datei konnten nicht erstellt werden"
 }

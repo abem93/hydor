@@ -37239,5 +37239,13 @@
   "{0}: every {1} account is at its usage limit, so it continues on API credit": "{0}: όλοι οι λογαριασμοί {1} έφτασαν στο όριο χρήσης, οπότε η συνεδρία συνεχίζει με πίστωση API",
   "Codex could not isolate API credit from your sign-in. Update Codex and try again.": "Το Codex δεν μπόρεσε να διαχωρίσει την πίστωση API από τη σύνδεσή σας. Ενημερώστε το Codex και δοκιμάστε ξανά.",
   "Codex could not use the saved OpenAI API key.": "Το Codex δεν μπόρεσε να χρησιμοποιήσει το αποθηκευμένο κλειδί API της OpenAI.",
-  "This Codex thread uses a different provider and cannot use OpenAI API credit.": "Αυτή η συνομιλία Codex χρησιμοποιεί διαφορετικό πάροχο και δεν μπορεί να χρησιμοποιήσει πίστωση API της OpenAI."
+  "This Codex thread uses a different provider and cannot use OpenAI API credit.": "Αυτή η συνομιλία Codex χρησιμοποιεί διαφορετικό πάροχο και δεν μπορεί να χρησιμοποιήσει πίστωση API της OpenAI.",
+  "The helper model could not make notes for any file. Check the helper model in Settings and try again.": "Το βοηθητικό μοντέλο δεν μπόρεσε να κρατήσει σημειώσεις για κανένα αρχείο. Ελέγξτε το βοηθητικό μοντέλο στις Ρυθμίσεις και δοκιμάστε ξανά.",
+  "Checking podcast folder…": "Έλεγχος φακέλου podcast…",
+  "Podcast folder information is unavailable.": "Δεν υπάρχουν διαθέσιμες πληροφορίες για τον φάκελο podcast.",
+  "No readable files in the podcast folder.": "Δεν βρέθηκαν αναγνώσιμα αρχεία στον φάκελο podcast.",
+  "Readable files: {0} · Characters: {1}": "Αναγνώσιμα αρχεία: {0} · Χαρακτήρες: {1}",
+  "Long sources need extra calls to the helper model to make notes.": "Για εκτενείς πηγές χρειάζονται επιπλέον κλήσεις στο βοηθητικό μοντέλο για να κρατήσει σημειώσεις.",
+  "Condensed": "Σύνοψη",
+  "could not make notes for this file": "δεν ήταν δυνατή η δημιουργία σημειώσεων για αυτό το αρχείο"
 }

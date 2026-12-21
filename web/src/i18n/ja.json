@@ -35415,5 +35415,13 @@
   "{0}: every {1} account is at its usage limit, so it continues on API credit": "{0}：すべての{1}アカウントが使用上限に達したため、APIクレジットで続行します",
   "Codex could not isolate API credit from your sign-in. Update Codex and try again.": "CodexはAPIクレジットをサインインから分離できませんでした。Codexを更新して、もう一度お試しください。",
   "Codex could not use the saved OpenAI API key.": "Codexは保存済みのOpenAI APIキーを使用できませんでした。",
-  "This Codex thread uses a different provider and cannot use OpenAI API credit.": "このCodexスレッドは別のプロバイダーを使用しているため、OpenAIのAPIクレジットを使用できません。"
+  "This Codex thread uses a different provider and cannot use OpenAI API credit.": "このCodexスレッドは別のプロバイダーを使用しているため、OpenAIのAPIクレジットを使用できません。",
+  "The helper model could not make notes for any file. Check the helper model in Settings and try again.": "補助モデルはどのファイルからもメモを作成できませんでした。設定で補助モデルを確認してから、もう一度お試しください。",
+  "Checking podcast folder…": "ポッドキャストのフォルダーを確認中…",
+  "Podcast folder information is unavailable.": "ポッドキャストのフォルダー情報を取得できません。",
+  "No readable files in the podcast folder.": "ポッドキャストのフォルダーに読み取れるファイルがありません。",
+  "Readable files: {0} · Characters: {1}": "読み取り可能なファイル数：{0} · 文字数：{1}",
+  "Long sources need extra calls to the helper model to make notes.": "長い資料からメモを作成するには、補助モデルを追加で呼び出します。",
+  "Condensed": "要約済み",
+  "could not make notes for this file": "このファイルのメモを作成できませんでした"
 }

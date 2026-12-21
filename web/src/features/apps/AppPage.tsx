@@ -156,6 +156,28 @@ function LatestRuns({ id, recipe, template }: { id: string; recipe: AppDef | App
   );
 }
 
+function PodcastSourceInfo({ project }: { project: string }) {
+  const [result, setResult] = useState<{ files: number; characters: number } | null>();
+  useEffect(() => {
+    let current = true;
+    api<{ files: number; characters: number }>(`/api/apps/podcast-sources?project=${enc(project)}`).then(
+      (r) => { if (current) setResult(r); },
+      () => { if (current) setResult(null); },
+    );
+    return () => { current = false; };
+  }, [project]);
+  return (
+    <div className="mt-1.5 text-[12.5px] leading-snug text-fg-2">
+      {result === undefined ? tr('Checking podcast folder…') : !result ? tr('Podcast folder information is unavailable.') : !result.files ? tr('No readable files in the podcast folder.') : (
+        <>
+          <div>{tr(`Readable files: ${result.files.toLocaleString(LOCALE)} · Characters: ${result.characters.toLocaleString(LOCALE)}`)}</div>
+          <div className="text-fg-3">{tr('Long sources need extra calls to the helper model to make notes.')}</div>
+        </>
+      )}
+    </div>
+  );
+}
+
 function RunTab({ id, recipe, template, again, given, agents, secrets, starts = {}, runsWith, plugins, onPlugins }: { id: string; recipe: AppDef | AppTemplate; template: boolean; again?: string | null; given?: Record<string, string>; agents?: ReactNode; secrets?: KeyState[]; starts?: Record<string, string>; runsWith?: RunsWithView; plugins?: PluginNeed[]; onPlugins?: () => void }) {
   // The keys it needs: those the vault lacks are asked for here, and saved there as it starts (not those only its other flows need).
   const [keyStates, setKeyStates] = useState<KeyState[]>(keysFor(secrets));
@@ -271,14 +293,16 @@ function RunTab({ id, recipe, template, again, given, agents, secrets, starts = 
                   return next;
                 })
               }
-              below={(f) =>
-                keepable(f) ? (
+              below={(f) => {
+                if (id === 'tpl:podcast-studio' && f.id === 'source' && values.source === 'Files in the podcast folder' && values.project)
+                  return <PodcastSourceInfo key={values.project} project={values.project} />;
+                return keepable(f) ? (
                   <label className="mt-1.5 inline-flex items-center gap-1.5 text-[12px] text-fg-3">
                     <input type="checkbox" className="accent-[var(--accent)]" checked={!keepOff.has(f.id)} disabled={busy} onChange={() => setKeepOff((s) => new Set(s.has(f.id) ? [...s].filter((x) => x !== f.id) : [...s, f.id]))} />
                     Remember for all apps
                   </label>
-                ) : null
-              }
+                ) : null;
+              }}
             />
             {/* What it took from About you, in a line: Change shows those questions, filled in. */}
             {folded.length > 0 && <FoldedLine fields={folded} values={values} onChange={() => setUnfolded(true)} className="mt-4" />}

@@ -46,10 +46,10 @@ try {
   mkdirSync(join(dir, 'podcast'));
   writeFileSync(join(dir, 'podcast', 'long.txt'), 'a'.repeat(15000) + 'END_MARKER');
   writeFileSync(join(dir, 'podcast', 'short.txt'), 'short source survives');
-  const fileScope = scope({ source: folderSource }, {}, { project_folder: dir });
+  const fileScope = scope({ source: folderSource, topic: 'normal topic' }, {}, { project_folder: dir });
   assert.equal(evalRule(files.if, fileScope), true);
   assert.equal(evalRule(notes.if, fileScope), false);
-  assert.deepEqual(args(files, fileScope), { path: 'podcast', folder: true });
+  assert.deepEqual(args(files, fileScope), { path: 'podcast', folder: true, condenseFor: 'script', topic: 'normal topic' });
   writeFileSync(join(dir, 'podcast', 'ignore.bin'), 'noise');
   const fileResult = await readSourceFolder(join(dir, 'podcast'));
   const fileValues = { text: fileResult.report, data: { text: fileResult.text, sourceReview: fileResult.report } };

@@ -25,13 +25,14 @@ import type { AskStep, CodeStep, DataStep, Flow, RepeatStep, Scope, Step, ValueS
 import { allSteps, asText, cleanFlow, evalRule, FN_STEP_TOOL, fillRefs, FLOW_LIMITS, lookup, momentOf, order, pluginStepTool, refAlone, refsIn, STEP_TOOLS, titleOf, usedFrom, valueOf } from '../../shared/app-manifest.ts';
 import { CONSOLE_ID } from '../agents/acp.ts';
 import { isTier } from '../../shared/tiers.ts';
-import { readSourceFolder } from '../documents/folder.ts';
+import { sourceNotes } from './source-notes.ts';
+import { readSourceFolder, type FolderNotes } from '../documents/folder.ts';
 import { extractText } from '../documents/extract.ts';
 import { runTools } from '../features/registry.ts';
 import { runFunctions } from './appfns.ts';
 import { AGENT_FILE } from '../models/config.ts';
 import type { RunCtx, RunTool } from '../features/types.ts';
-import { helper } from '../helper.ts';
+import { helper, helperParallel } from '../helper.ts';
 import { userTimezone } from '../userPrefs.ts';
 import { checkDaily } from './api.ts';
 import { runCode } from './code.ts';
@@ -313,7 +314,7 @@ async function body(x: Exec, s: Step, scope: Scope, prefix: string, at: string, 
       return modelStep(x, s, scope, cost, at);
     case 'tool':
       if (s.tool === 'voice_dialogue' && before?.status === 'running') throw new Error('Audio generation was interrupted and may have been billed. It was not repeated.');
-      return toolStep(x, s, scope, at);
+      return toolStep(x, s, scope, at, cost);
     case 'app':
       return appStep(x, s, scope, at, before);
     case 'data':
@@ -343,13 +344,15 @@ function capFor(x: Exec, own?: number): number | undefined {
   return Number.isFinite(cap) ? Math.round(cap * 100) / 100 : undefined;
 }
 
+const WRITER_LIMIT = 28_000;
+
 /** Instructions with their values; for an agent with files, long values go in files of the run's folder when the whole would be too long. */
 function agentPrompt(x: Exec, instructions: string, scope: Scope, at: string, noTools: boolean): string {
   // A tool-free writer cannot retrieve anything omitted by the usual 20,000-character preview.
-  const whole = fillRefs(instructions, scope, noTools ? { max: 28_001, preserveWhitespace: true } : {});
+  const whole = fillRefs(instructions, scope, noTools ? { max: WRITER_LIMIT + 1, preserveWhitespace: true } : {});
   if (noTools) {
     const prompt = withLanguage(x, whole);
-    if (prompt.length > 28_000) throw new Error('The instructions and sources exceed 28,000 characters. Shorten the input or remove files and try again. This step has not called the model.');
+    if (prompt.length > WRITER_LIMIT) throw new Error('The instructions and sources exceed 28,000 characters. Shorten the input or remove files and try again. This step has not called the model.');
     return prompt;
   }
   if (whole.length <= 28_000) return withLanguage(x, whole);
@@ -926,7 +929,45 @@ async function judge(x: Exec, question: string, cost: Cost): Promise<{ yes: bool
 
 // ---- tools ------------------------------------------------------------------------------------------------
 
-async function toolStep(x: Exec, s: Extract<Step, { do: 'tool' }>, scope: Scope, at: string): Promise<Record<string, unknown>> {
+// Only a folder step that explicitly names its tool-free writer may send sources
+// to the helper. Size the notes against the actual prompt, including the language.
+function folderNotes(x: Exec, args: Record<string, unknown>, scope: Scope, cost: Cost): FolderNotes {
+  const writer = allSteps(x.flow.steps).find((step) => step.id === args.condenseFor);
+  if (writer?.do !== 'agent' || (writer.tools ?? x.run.recipe.tools)?.length !== 0)
+    throw new Error('condenseFor must name a writer step without tools.');
+  const instructions = withLanguage(x, fillRefs(writer.instructions, scope, { max: WRITER_LIMIT + 1, preserveWhitespace: true }));
+  const budget = WRITER_LIMIT - instructions.length;
+  if (budget <= 0) throw new Error('The instructions leave no space for sources. Shorten the instructions or the topic.');
+  const topic = typeof args.topic === 'string' ? args.topic : '';
+  const signal = x.abort.signal;
+  const cap = x.run.recipe.limits.capUsd;
+  const prior = cap === undefined ? 0 : spentSoFar(x) - cost.usd;
+  const atLimit = () => cap !== undefined && prior + cost.usd >= cap;
+  const checkLimit = () => {
+    signal.throwIfAborted();
+    if (atLimit()) throw new Error('The run reached its spending limit while preparing sources.');
+  };
+  return {
+    budget,
+    signal,
+    parallel: cap === undefined ? helperParallel(db()) : 1,
+    async condense(name, text, room) {
+      try {
+        return await sourceNotes(name, text, topic, room, async (system, prompt) => {
+          checkLimit();
+          const answer = await ask(x, system, prompt, undefined, cost);
+          checkLimit();
+          return answer;
+        });
+      } catch (error) {
+        if (x.stopping || signal.aborted || atLimit()) throw error;
+        return null;
+      }
+    },
+  };
+}
+
+async function toolStep(x: Exec, s: Extract<Step, { do: 'tool' }>, scope: Scope, at: string, cost: Cost): Promise<Record<string, unknown>> {
   // One of the functions of the web app this app is the flows half of (fn:<name>): its own rules say if it is offered (appfns.ts); it goes through the same tools every call does.
   const fn = FN_STEP_TOOL.test(s.tool);
   // An MCP tool of a plugin the app needs (plugins.ts): what it needs says which, so the list of tools does not.
@@ -960,7 +1001,8 @@ async function toolStep(x: Exec, s: Extract<Step, { do: 'tool' }>, scope: Scope,
     const t = isLang(x.run.lang) ? wordsForLang(x.run.lang) : (s: string) => s;
     if (x.pub || !x.run.project || typeof name !== 'string' || !name || /[\\/:]/.test(name) || name === '.' || name === '..')
       throw new Error(t('Choose a project and the name of a folder directly inside it.'));
-    const { text, report, error } = await readSourceFolder(path.join(x.run.project.folder, name), t);
+    const notes = args.condenseFor ? folderNotes(x, args, scope, cost) : undefined;
+    const { text, report, error } = await readSourceFolder(path.join(x.run.project.folder, name), t, notes);
     // The approval question renders Markdown. Bracket escapes are math delimiters there.
     const review = report.replace(/[\\`*_{}\[\]<>~|$&!#+=]/g, (c) => `&#${c.charCodeAt(0)};`);
     if (error || review.length > 19_000) {

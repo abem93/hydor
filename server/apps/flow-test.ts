@@ -358,7 +358,7 @@ test('folder sources reach a tool-free writer whole or stop before a session sta
   fs.mkdirSync(folder);
   fs.writeFileSync(path.join(folder, 'ignored.bin'), 'not for the writer');
   const podcast = templateById('podcast-studio')!;
-  const files = podcast.flow!.steps.find((s) => s.id === 'files')!;
+  const files = { ...podcast.flow!.steps.find((s) => s.id === 'files')!, with: { path: 'podcast', folder: true } };
   const a = app({
     fields: podcast.fields.filter((f) => ['project', 'source'].includes(f.id)),
     flow: { steps: [files, { id: 'write', do: 'agent', instructions: 'Write from {{files.data.text}}', tools: [] }] },
@@ -382,6 +382,71 @@ test('folder sources reach a tool-free writer whole or stop before a session sta
     assert.match(report, /Included.*notes.md/);
     assert.match(report, /Skipped.*ignored.bin/);
     assert.equal(sessions.made.length, before);
+  }
+});
+
+test('Podcast Studio previews folder size, condenses whole files and skips failed sources outside the script', async () => {
+  const root = fs.mkdtempSync(path.join(tmp, 'podcast-large-'));
+  const folder = path.join(root, 'podcast');
+  fs.mkdirSync(folder);
+  const project = createSpace(db, { name: 'Large podcast', folder: root });
+  const template = templateById('podcast-studio')!;
+  const files = template.flow!.steps.find((s) => s.id === 'files')!;
+  const script = template.flow!.steps.find((s) => s.id === 'script')!;
+  const a = app({ fields: template.fields, flow: { steps: [files, { ...script, outputs: [] }] } });
+  const inputs = { project: project.id, source: 'Files in the podcast folder', topic: 'ocean currents' };
+  const start = () => startRun({ app: a.id, slug: a.slug, recipe: a, source: 'web', inputs });
+  const write = async () => {
+    const run = start();
+    const child = await agentAnswers(run.id, 'script', null);
+    const prompt = sessions.made.find((m) => m.key === child.key)!.o.prompt as string;
+    assert.ok(prompt.length <= 28_000);
+    assert.doesNotMatch(prompt, /ignored\.bin/);
+    assert.equal((await ended(run.id)).status, 'done');
+    return { prompt, report: flowSteps(run.id, { values: true })[0].sourceReport! };
+  };
+  const priorAnswer = model.answer;
+  try {
+    const first = 'A'.repeat(196_000) + ' END_SENTINEL';
+    const second = 'SECOND_SENTINEL ' + 'B'.repeat(35_000);
+    fs.writeFileSync(path.join(folder, 'first.txt'), first);
+    fs.writeFileSync(path.join(folder, 'second.txt'), second);
+    fs.writeFileSync(path.join(folder, 'ignored.bin'), 'ignored');
+    model.calls.length = 0;
+    const preview = await http.inject({ url: `/api/apps/podcast-sources?project=${project.id}` });
+    assert.deepEqual(preview.json(), { files: 2, characters: `first.txt\n${first}\n\nsecond.txt\n${second}`.length });
+    assert.equal(model.calls.length, 0);
+
+    model.answer = () => `NOTES_${model.calls.length}_COMPLETE`;
+    const large = await write();
+    for (const [name, text] of [['first.txt', first], ['second.txt', second]]) {
+      const parts = model.calls.filter((c) => c.user.includes(name));
+      assert.ok(parts.every((c) => c.user.includes('ocean currents')));
+      assert.equal(parts.map((c) => c.user.slice(c.user.indexOf('\n\n') + 2)).join(''), text);
+      assert.ok(large.prompt.includes(name));
+    }
+    for (let i = 1; i <= model.calls.length; i++) assert.ok(large.prompt.includes(`NOTES_${i}_COMPLETE`));
+    assert.match(large.report, /Skipped.*ignored\.bin/);
+
+    model.answer = (_system, user) => user.includes('SECOND_SENTINEL') ? '' : 'SURVIVING_NOTES';
+    const partial = await write();
+    assert.match(partial.prompt, /SURVIVING_NOTES/);
+    assert.doesNotMatch(partial.prompt, /second\.txt/);
+    assert.match(partial.report, /Skipped.*second\.txt/);
+
+    model.answer = () => '';
+    const failed = await ended(start().id);
+    assert.equal(failed.status, 'failed');
+    assert.match(flowSteps(failed.id, { values: true })[0].sourceReport!, /Skipped.*first\.txt/);
+
+    fs.writeFileSync(path.join(folder, 'first.txt'), 'small original source');
+    fs.unlinkSync(path.join(folder, 'second.txt'));
+    model.calls.length = 0;
+    assert.match((await write()).prompt, /small original source/);
+    assert.equal(model.calls.length, 0);
+  } finally {
+    model.answer = priorAnswer;
+    fs.rmSync(root, { recursive: true, force: true });
   }
 });
 

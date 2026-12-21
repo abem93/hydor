@@ -190,7 +190,7 @@ You keep your plan, and you don't start from nothing.
   spreadsheet to open.
 - **"Every Monday at 8, sum up last week's sales"**: an agent of your own does it on schedule and tells you.
 - **"Remember that I'm vegetarian"**: every agent knows it from then on, in every project.
-- **[Podcast Studio](docs/guide/10-apps.md)** reads supported text and document files in a project’s `podcast/` folder and drafts a two-speaker script from their extracted text. It reports included and skipped files; if the instructions and sources exceed 28,000 characters, it stops before drafting. Review the script before sending it for speech synthesis.
+- **[Podcast Studio](docs/guide/10-apps.md)** turns the documents in your project’s `podcast/` folder into a two-speaker script. It shows the folder’s text size before you run it, makes notes from long sources and lists any files it skipped. You can review the script before making audio.
 - **"Turn my paper into a talk, a poster and a thread"**: one of 46 ready-made apps.
 - **"Make me an app that sums up a job offer and what to ask before signing"**: an agent builds it, with a form and a
   view for its answer, and you run it whenever you like.

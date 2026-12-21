@@ -34562,5 +34562,13 @@
 "When Claude Code or Codex accounts are at their limits, sessions can continue using a saved API key, billed separately":"shared/find-catalog.ts",
 "api credit key anthropic openai billing usage limit claude codex account carry on pay":"shared/find-catalog.ts",
 "sk-…":"web/src/features/settings/AccountSettings.tsx",
-"{0}: every {1} account is at its usage limit, so it continues on API credit":"server/sessions.ts"
+"{0}: every {1} account is at its usage limit, so it continues on API credit":"server/sessions.ts",
+"The helper model could not make notes for any file. Check the helper model in Settings and try again.":"server/documents/folder.ts",
+"Checking podcast folder…":"web/src/features/apps/AppPage.tsx",
+"Podcast folder information is unavailable.":"web/src/features/apps/AppPage.tsx",
+"No readable files in the podcast folder.":"web/src/features/apps/AppPage.tsx",
+"Readable files: {0} · Characters: {1}":"web/src/features/apps/AppPage.tsx",
+"Long sources need extra calls to the helper model to make notes.":"web/src/features/apps/AppPage.tsx",
+"Condensed":"server/documents/folder.ts",
+"could not make notes for this file":"server/documents/folder.ts"
 }

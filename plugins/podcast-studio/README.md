@@ -1,6 +1,6 @@
 # Podcast Studio
 
-**Podcast Studio** reads the project's `podcast/` folder with Hydor’s document reader, including PDFs, Office and OpenDocument files. It shows which files it included and why it skipped others. The instructions and full extracted text have to fit in 28,000 characters before the writer starts. Indexed knowledge uses selected passages.
+**Podcast Studio** uses Hydor’s document reader for the project’s `podcast/` folder, including PDFs, Office and OpenDocument files. The form counts readable files and characters locally. The script writer gets the full text when it fits. Otherwise Hydor’s helper model reads long files in parts and makes notes on the topic for each file. These extra calls depend on the selected helper model. The app lists files it could not read or condense outside the audio and continues with the rest. File count and size limits still apply. Indexed knowledge uses selected passages.
 
 The Python plugin prepares the conversation and also works on its own with text files.
 

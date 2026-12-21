@@ -77,7 +77,7 @@ export const AUDIO: Draft[] = [
     prompt: '',
     flow: {
       steps: [
-        { id: 'files', title: 'Read the podcast folder', do: 'tool', if: `{{source}} = "${FILES}"`, tool: 'read_document', with: { path: 'podcast', folder: true } },
+        { id: 'files', title: 'Read the podcast folder', do: 'tool', if: `{{source}} = "${FILES}"`, tool: 'read_document', with: { path: 'podcast', folder: true, condenseFor: 'script', topic: '{{topic}}' } },
         { id: 'notes', title: 'Search the project’s knowledge', do: 'tool', if: `{{project}} and {{source}} = "${KNOWLEDGE}"`, tool: 'knowledge_search', with: { query: '{{topic}}', projectOnly: true, limit: 12 } },
         { id: 'sources', title: 'Prepare the sources', do: 'tool', if: `{{source}} = "${KNOWLEDGE}"`, tool: 'plugin:podcast-studio/prepare_sources', with: { passages: '{{notes.data.passages}}' } },
         {

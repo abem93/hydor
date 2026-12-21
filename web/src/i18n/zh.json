@@ -37237,5 +37237,13 @@
   "{0}: every {1} account is at its usage limit, so it continues on API credit": "{0}：所有 {1} 账户都已达到使用限额，因此改用 API 额度继续",
   "Codex could not isolate API credit from your sign-in. Update Codex and try again.": "Codex 无法将 API 额度与您的登录分离。请更新 Codex 后重试。",
   "Codex could not use the saved OpenAI API key.": "Codex 无法使用已保存的 OpenAI API 密钥。",
-  "This Codex thread uses a different provider and cannot use OpenAI API credit.": "此 Codex 会话使用其他提供商，无法使用 OpenAI API 额度。"
+  "This Codex thread uses a different provider and cannot use OpenAI API credit.": "此 Codex 会话使用其他提供商，无法使用 OpenAI API 额度。",
+  "The helper model could not make notes for any file. Check the helper model in Settings and try again.": "辅助模型无法为任何文件整理笔记。请在设置中检查辅助模型，然后重试。",
+  "Checking podcast folder…": "正在检查播客文件夹…",
+  "Podcast folder information is unavailable.": "无法获取播客文件夹的信息。",
+  "No readable files in the podcast folder.": "播客文件夹中没有可读取的文件。",
+  "Readable files: {0} · Characters: {1}": "可读文件：{0} · 字符数：{1}",
+  "Long sources need extra calls to the helper model to make notes.": "资料较长时，需要额外调用辅助模型来整理笔记。",
+  "Condensed": "已摘要",
+  "could not make notes for this file": "无法为此文件整理笔记"
 }
