@@ -2,6 +2,10 @@
 
 Audit date: 16 December 2026. Status: **audit incomplete; standalone Tauri candidate under verification; live handoff not performed**.
 
+## Dependency refresh ·22December2026
+
+Fresh read-only audits report seven high affected packages in each of the root and retained Electron tooling graphs. Earlier zero-root/eight-moderate results below are historical, not current clearance. The shared HTML/email parser dependency paths are verified and remediation/compatibility validation is in progress; see parser-dependency-refresh-2026-12-22.md. The clean e82815cc iframe milestone passed macOS workspace/Personal Browser/Quick Ask/compact tests, with source/signature proofs retained externally; it is not promoted or install-ready.
+
 ## Dependency checkpoint · 17 December 2026
 
 The refreshed root npm audit reports zero advisories (`npm-root-2026-12-17.json`). Legacy desktop build tooling decreased from eleven to eight moderate audit entries after scoped, pinned ASAR/universal/minimatch/glob updates (`npm-desktop-after-2026-12-17.json`). Clean installation and generated packaging compatibility tests passed; no Electron app or fixture executable was launched. This does not complete the repository safety audit.

@@ -1,0 +1,185 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@electron/osx-sign": {
+      "name": "@electron/osx-sign",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "plist"
+      ],
+      "effects": [
+        "app-builder-lib"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@electron/osx-sign"
+      ],
+      "fixAvailable": {
+        "name": "electron-builder",
+        "version": "26.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "@electron/universal": {
+      "name": "@electron/universal",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "plist"
+      ],
+      "effects": [
+        "app-builder-lib"
+      ],
+      "range": ">=1.1.0",
+      "nodes": [
+        "node_modules/@electron/universal"
+      ],
+      "fixAvailable": {
+        "name": "electron-builder",
+        "version": "26.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "app-builder-lib": {
+      "name": "app-builder-lib",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@electron/osx-sign",
+        "@electron/universal",
+        "dmg-builder",
+        "electron-builder-squirrel-windows",
+        "plist"
+      ],
+      "effects": [
+        "dmg-builder",
+        "electron-builder",
+        "electron-builder-squirrel-windows"
+      ],
+      "range": "<=21.0.3 || >=23.0.0-alpha.0",
+      "nodes": [
+        "node_modules/app-builder-lib"
+      ],
+      "fixAvailable": {
+        "name": "electron-builder",
+        "version": "26.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "dmg-builder": {
+      "name": "dmg-builder",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "app-builder-lib"
+      ],
+      "effects": [
+        "electron-builder"
+      ],
+      "range": "5.0.0 - 6.7.2 || >=26.0.10",
+      "nodes": [
+        "node_modules/dmg-builder"
+      ],
+      "fixAvailable": {
+        "name": "electron-builder",
+        "version": "26.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "electron-builder": {
+      "name": "electron-builder",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "app-builder-lib",
+        "dmg-builder"
+      ],
+      "effects": [],
+      "range": "19.25.0 || 20.24.0 - 21.0.3 || >=26.0.10",
+      "nodes": [
+        "node_modules/electron-builder"
+      ],
+      "fixAvailable": {
+        "name": "electron-builder",
+        "version": "26.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "electron-builder-squirrel-windows": {
+      "name": "electron-builder-squirrel-windows",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "app-builder-lib"
+      ],
+      "effects": [
+        "app-builder-lib"
+      ],
+      "range": "20.24.0 - 20.44.0 || >=26.0.10",
+      "nodes": [
+        "node_modules/electron-builder-squirrel-windows"
+      ],
+      "fixAvailable": {
+        "name": "electron-builder",
+        "version": "26.0.9",
+        "isSemVerMajor": true
+      }
+    },
+    "plist": {
+      "name": "plist",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1253785,
+          "name": "plist",
+          "dependency": "plist",
+          "title": "plist has uncontrolled recursion in its binary property-list parser",
+          "url": "https://github.com/advisories/GHSA-rwwr-mcmf-whxp",
+          "severity": "high",
+          "cwe": [
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<5.0.1"
+        }
+      ],
+      "effects": [
+        "@electron/osx-sign",
+        "@electron/universal",
+        "app-builder-lib"
+      ],
+      "range": "<5.0.1",
+      "nodes": [
+        "node_modules/plist"
+      ],
+      "fixAvailable": {
+        "name": "electron-builder",
+        "version": "26.0.9",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 7,
+      "critical": 0,
+      "total": 7
+    },
+    "dependencies": {
+      "prod": 1,
+      "dev": 267,
+      "optional": 23,
+      "peer": 21,
+      "peerOptional": 0,
+      "total": 267
+    }
+  }
+}
