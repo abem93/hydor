@@ -21,3 +21,9 @@ No schema migration, vault access, service connection change, production write o
 ## Coordinate mapping checkpoint
 
 `server/browser/frame-point.ts` maps a parent CSS point into the unit content square using the iframe content quadrilateral. Independent affine/projective tests cover rotation, skew, reflection, perspective and malformed/outside/degenerate rejection. An actual Chromium test verifies that mapped coordinates hit the generated child input through borders and CSS scale, rotation, skew and perspective. Prescribed checks pass types and both tests. This component is not yet wired into menus and does not establish iframe editing parity. Frame/session selection, geometry/document-instance fencing, private markers and full packaged acceptance above remain required.
+
+## Frame resolver checkpoint
+
+`server/browser/context-frame.ts` resolves focused pointer and keyboard targets through existing CDP sessions and isolated worlds. Captured routes include document-world identities, viewport/scroll state and frame-owner geometry. Actual generated Chromium tests pass same-origin and separate-process fields, movement, navigation/process swap, removal and ownership revocation. Unattached iframe pointer targets fail rather than reinterpret child coordinates in the parent. The resolver is not yet wired into the context endpoint.
+
+Next integration must connect Tab.pageContext and field leases to the resolved world/session, use matching outline privacy session keys, and update direct human typing. Recursive frame attachment must retain network guards before resume. Nested frames, srcdoc/base-relative links, transformed frame integration, clipboard/cut behavior and actual packaged tests remain required; these component tests do not establish full iframe parity.
