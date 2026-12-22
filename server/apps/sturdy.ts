@@ -6,7 +6,7 @@
 // - A failure that may pass (408, 425, 429, 500, 502, 503, 504, no answer in time, a dropped or refused connection, a
 //   search service limiting requests) is tried again, up to three tries in all, after what the service asked to wait
 //   (Retry-After, "can be asked again in N s"), else about 1 s and then 3 s; never more than 20 s of waiting for one call.
-//   A call that may not be safe to repeat (a POST) is tried again only when the service did not take it (429, 503…).
+//   Only known reads are retried. A transient error alone cannot tell us whether a write took effect.
 // - Calls to one host are spaced as its service asks (shared/app-services.ts: Semantic Scholar and Nominatim one a
 //   second, arXiv one every 3 s), for every step and run of this server; a 429 that names a wait holds that host for all.
 // - Look-ups (read_page, web_search, http_request GET) are kept in memory for a while: a view's run-again buttons
@@ -33,9 +33,6 @@ export interface Failure extends ToolFailure {
 }
 
 const PASSING = new Set([408, 425, 429, 500, 502, 503, 504]);
-/** Answers that say the service did not take the request at all: safe to send again even when it changes something. */
-const NOT_TAKEN = new Set([408, 425, 429, 503]);
-
 /** A failure from a tool's answer or what it threw: its own structured failure first, else read from its words. */
 export function readFailure(out: ToolOutput | string | undefined, error?: unknown): Failure {
   const text = error !== undefined ? String((error as Error)?.message ?? error) : typeof out === 'string' ? out : (out?.text ?? '');
@@ -68,8 +65,7 @@ export function retryWait(f: ToolFailure, o: { tries: number; waited: number; sa
   if (f.kind === 'botwall' || f.kind === 'key' || f.kind === 'refused') return null;
   const passing = f.status !== undefined ? PASSING.has(f.status) : f.kind === 'timeout' || f.kind === 'dropped' || f.kind === 'unreachable' || f.kind === 'limit' || f.kind === 'down';
   if (!passing) return null;
-  // A request that changes something is sent again only when the service did not take it the first time.
-  if (!o.safe && !(f.status !== undefined ? NOT_TAKEN.has(f.status) : f.kind === 'unreachable' || f.kind === 'limit')) return null;
+  if (!o.safe) return null;
   const jitter = 1 + ((o.random ?? Math.random)() - 0.5) * 0.4;
   const wait = f.waitMs && f.waitMs > 0 ? f.waitMs + 100 : Math.round((o.tries <= 1 ? 1000 : 3000) * jitter);
   return o.waited + wait > MOST_WAITING ? null : wait;
@@ -248,6 +244,11 @@ export const setBrowserRead = (f: BrowserRead | null) => (readInBrowser = f ?? b
 /** Tools that only read: their calls are safe to send again. */
 const READS = new Set(['web_search', 'read_page', 'find_media', 'read_document', 'knowledge_search', 'knowledge_read', 'recall', 'findings', 'read_paper', 'experiment_list', 'experiment_get', 'evaluation_get', 'reading_search']);
 
+/** Shared retry and restart policy. A provider hint alone cannot guarantee replay safety. */
+export function replayable(tool: string, args: Record<string, unknown>): boolean {
+  return READS.has(tool) || (tool === 'http_request' && /^(GET|HEAD|OPTIONS)$/i.test(String(args.method ?? 'GET')));
+}
+
 export type Called = { ok: true; text: string; from?: 'cache' | 'browser'; tries: number } | { ok: false; text: string; failure: Failure; tries: number };
 
 /**
@@ -263,7 +264,7 @@ export async function callTool(tool: RunTool, args: Record<string, unknown>, ctx
     if (hit !== null) return { ok: true, text: hit, from: 'cache', tries: 0 };
   }
   const seconds = typeof o.cache === 'number' ? o.cache : (host && serviceOf(host)?.cacheSeconds) || CACHE_SECONDS;
-  const safe = READS.has(tool.name) || !!tool.annotations?.readOnlyHint || (tool.name === 'http_request' && /^(GET|HEAD|OPTIONS)$/i.test(String(args.method ?? 'GET')));
+  const safe = replayable(tool.name, args);
   let waited = 0;
   let failure: Failure;
   for (let tries = 1; ; tries++) {
@@ -285,8 +286,7 @@ export async function callTool(tool: RunTool, args: Record<string, unknown>, ctx
     }
     failure = failed ? readFailure(out, thrown) : { text, kind: 'botwall' };
     if (host && failure.waitMs && (failure.status === 429 || failure.status === 503)) holdHost(host, failure.waitMs);
-    // A later batch can fail after earlier audio has already been billed.
-    const wait = tool.name === 'voice_dialogue' ? null : retryWait(failure, { tries, waited, safe, random: o.random });
+    const wait = retryWait(failure, { tries, waited, safe, random: o.random });
     if (wait === null) {
       // A page that keeps programs out: once in the browser.
       if (o.browser !== false && tool.name === 'read_page' && (failure.kind === 'botwall' || failure.status === 401 || failure.status === 403 || failure.status === 429)) {

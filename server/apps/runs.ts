@@ -8,6 +8,7 @@
 // kind of its own, with the flow's run as its parent. A flow's run has no session while it works; the first
 // change asked of it once it is done starts one (askRun), and from then on it takes follow-ups as above.
 import fs from 'node:fs';
+import { appIssues } from '../../shared/app-preflight.ts';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -103,8 +104,8 @@ interface Follow {
   /** When its session was last seen idle (0: busy, or not looked at yet). */
   idleSince: number;
   stopping?: boolean;
-  /** Followed again for a follow-up: whether that turn handed in a result, and whether it was reminded to. */
-  ask?: { submitted: boolean; nudged: boolean };
+  /** Followed again for a follow-up: whether this turn handed in a result. */
+  ask?: { submitted: boolean };
 }
 const followed = new Map<string, Follow>();
 /** Runs being looked at right now, so two looks never both remind the agent. */
@@ -244,7 +245,7 @@ export interface StartInput {
    * for a webhook that fills none). Unset: the task is the person's alone.
    */
   outside?: string[];
-  /** Link a scheduled run before its app run can start or report completion. */
+  /** Link a scheduled run or a flow step in the transaction that creates its app run. */
   onStart?: (id: string) => void;
 }
 
@@ -261,7 +262,12 @@ export function checkedInputs(recipe: AppRecipe, inputs: Record<string, unknown>
   const fields = formOf(recipe, flow);
   for (const f of fields) if (f.type === 'file' && files[f.id]) raw[f.id] = (files[f.id] as { name?: string }).name || 'file';
   const starts = app && !isPublic && fields.some((f) => f.from || f.remember) ? startsFor(d().db, fields, app) : undefined;
-  return checkInputs(fields, raw, { maxLong: isPublic ? 12_000 : 60_000, maxText: isPublic ? 600 : 2000, starts });
+  const checked = checkInputs(fields, raw, { maxLong: isPublic ? 12_000 : 60_000, maxText: isPublic ? 600 : 2000, starts });
+  if (!flow && !checked.errors.length) {
+    for (const { field, message } of appIssues(app, checked.values))
+      checked.errors.push(`${fields.find((f) => f.id === field)?.label ?? field}: ${message}`);
+  }
+  return checked;
 }
 
 /** Runs started by the person signed in to Hydor (the app's page, a session's use_app, a screen, another app, MCP) act for them when the app is the flows half of a web app; anything else acts for nobody. */
@@ -622,6 +628,8 @@ const isAsk = (i: TimelineItem): i is UserItem => i.kind === 'user' && (!i.meta 
 interface Turn {
   ask: UserItem;
   said: string[];
+  /** Last reply before the app asked for the fields. */
+  beforeReminder?: string;
   /** It handed in a result in this turn. */
   submitted: boolean;
 }
@@ -634,24 +642,29 @@ export function turnsOf(items: TimelineItem[]): Turn[] {
     const cur = turns.at(-1);
     if (!cur) continue;
     if (i.kind === 'assistant' && i.text.trim()) cur.said.push(i.text.trim());
+    else if (i.kind === 'user' && isReminder(i.text)) cur.beforeReminder = cur.said.at(-1);
     else if (i.kind === 'tool' && SUBMIT.test(i.tool.name) && i.tool.status === 'ok') cur.submitted = true;
   }
   return turns;
 }
 
 /** What the agent said back to one message: its last words, or a longer reply before a short "Done." after a reminder. */
-function replyIn(said: string[]): string | undefined {
-  if (!said.length) return undefined;
-  const last = said[said.length - 1];
-  const full = [...said].reverse().find((t) => t.length >= 300);
-  return (last.length < 300 && full ? full : last).slice(0, 60_000);
+function replyIn({ said, beforeReminder }: Pick<Turn, 'said' | 'beforeReminder'>): string | undefined {
+  const last = said.at(-1);
+  if (!last) return undefined;
+  const full = said.findLast((t) => t.length >= 300);
+  if (full) return full.slice(0, 60_000);
+  return beforeReminder && beforeReminder.length > last.length ? beforeReminder : last;
 }
 
 /** The run's reply: what the agent said back to the latest message (the task, or the latest follow-up). */
-function replyOf(items: TimelineItem[]): string | undefined {
+function replyOf(items: TimelineItem[], r: RunRecord): string | undefined {
   const turns = turnsOf(items);
-  if (turns.length) return replyIn(turns[turns.length - 1].said);
-  return replyIn(items.filter((i): i is Extract<TimelineItem, { kind: 'assistant' }> => i.kind === 'assistant' && !!i.text.trim()).map((i) => i.text.trim()));
+  const last = turns.at(-1);
+  // A new question can already be in the transcript while the preceding turn is ending.
+  if (last) return replyIn(reopenAfter.has(r.id) && !last.said.length ? turns.at(-2) ?? last : last);
+  const said = items.filter((i): i is Extract<TimelineItem, { kind: 'assistant' }> => i.kind === 'assistant' && !!i.text.trim()).map((i) => i.text.trim());
+  return replyIn({ said, beforeReminder: r.nudged ? said.at(-2) : undefined });
 }
 
 async function itemsOf(key: string): Promise<TimelineItem[]> {
@@ -668,11 +681,12 @@ async function itemsOf(key: string): Promise<TimelineItem[]> {
 export function reopen(id: string) {
   const { db } = d();
   const r = getRun(db, id);
-  if (!r?.key || r.source === 'public' || isActive(r.status)) return;
+  if (!r?.key || r.source === 'public') return;
   // Its end is still being written: follow it again once that is done.
   if (ending.has(id)) return void reopenAfter.add(id);
-  followed.set(id, { idleSince: 0, ask: { submitted: false, nudged: false } });
-  updateRun(db, id, { status: 'running', startedAt: Date.now(), endedAt: null, error: null });
+  if (isActive(r.status)) return;
+  followed.set(id, { idleSince: 0, ask: { submitted: false } });
+  updateRun(db, id, { status: 'running', startedAt: Date.now(), endedAt: null, error: null, nudged: false });
   cache.delete(id);
   changed(getRun(db, id));
 }
@@ -714,35 +728,33 @@ async function check(id: string) {
 /** A followed run's turn ended: a reminder when the result is missing (once), else the run ends. */
 async function turnEnded(id: string, t: Follow, r: RunRecord, st: string | undefined, liveError?: string) {
   const key = r.key!;
-  if (r.recipe.answer.length && !t.stopping && st === 'idle') {
-    if (!t.ask && !r.result && !r.nudged) {
-      // Finished without the answer fields: one reminder.
-      updateRun(d().db, id, { nudged: true });
-      return remind(id, t, key, nudgeText(r));
-    }
-    if (t.ask && !t.ask.submitted && !t.ask.nudged) {
-      // A follow-up answered with no new result: one reminder when there is no result at all, or when the
-      // reply reads like a changed result written out instead of handed in. Thanks and questions need none.
-      t.ask.nudged = true;
-      const turn = r.result ? turnsOf(await itemsOf(key)).at(-1) : undefined;
+  if (r.recipe.answer.length && !r.nudged && !t.stopping && st === 'idle') {
+    if (!r.result) return remind(id, t, key, nudgeText(r));
+    if (t.ask && !t.ask.submitted) {
+      // A follow-up that reads like a changed result written out instead of handed in. Thanks and questions need none.
+      const turn = turnsOf(await itemsOf(key)).at(-1);
       // Something moved on while the transcript was read: the next look decides.
       if (followed.get(id) !== t) return;
       if (d().sessions.summary(key)?.live?.status !== 'idle') return void (t.idleSince = 0);
-      if (!r.result) return remind(id, t, key, nudgeText(r));
-      if (turn && !turn.submitted && Math.max(0, ...turn.said.map((x) => x.length)) >= 300) return remind(id, t, key, renudgeText());
+      if (!t.stopping && !t.ask.submitted && turn && !turn.submitted && turn.said.some((x) => x.length >= 300)) return remind(id, t, key, renudgeText());
     }
   }
   const err = st === 'error' ? liveError || 'The agent stopped with an error' : undefined;
-  const failed = !!err && !r.result;
-  finish(id, t.stopping ? 'stopped' : failed ? 'failed' : 'done', failed ? err : err && t.ask ? `The follow-up stopped with an error: ${err}` : undefined);
+  // A failed change leaves the earlier result available. A first run that broke after submitting still reports the failure.
+  const failed = err && !(t.ask && r.result);
+  finish(id, t.stopping ? 'stopped' : failed ? 'failed' : 'done', err && t.ask ? `The follow-up stopped with an error: ${err}` : err);
 }
 
 async function remind(id: string, t: Follow, key: string, text: string) {
+  // Record it before delivery so a restart cannot send a second one for this turn.
+  updateRun(d().db, id, { nudged: true });
   t.idleSince = 0;
   try {
     await d().sessions.deliverOrQueue(key, text);
   } catch (e) {
-    finish(id, 'done', `The reminder to hand in the result could not be sent: ${(e as Error).message}`);
+    if (followed.get(id) !== t) return;
+    const status = t.stopping ? 'stopped' : getRun(d().db, id)?.result ? 'done' : 'failed';
+    finish(id, status, `The reminder to hand in the result could not be sent: ${e instanceof Error ? e.message : String(e)}`);
   }
 }
 
@@ -759,8 +771,8 @@ export async function followUpsOf(r: RunRecord): Promise<{ asks: RunAsk[]; first
   // A flow's run: each turn of its session is a change asked of it (the first after what the app wrote of the run), and its own reply is its steps'.
   const flow = isFlowRun(r);
   return {
-    first: flow ? flows?.reply(r) : turns[0] ? replyIn(turns[0].said) : undefined,
-    asks: (flow ? turns : turns.slice(1)).map((x, i) => ({ id: x.ask.id, text: (flow && i === 0 ? personsPart(x.ask.text) : x.ask.text).slice(0, 20_000), at: x.ask.ts, reply: replyIn(x.said)?.slice(0, 20_000), updated: x.submitted })),
+    first: flow ? flows?.reply(r) : turns[0] ? replyIn(turns[0]) : undefined,
+    asks: (flow ? turns : turns.slice(1)).map((x, i) => ({ id: x.ask.id, text: (flow && i === 0 ? personsPart(x.ask.text) : x.ask.text).slice(0, 20_000), at: x.ask.ts, reply: replyIn(x)?.slice(0, 20_000), updated: x.submitted })),
   };
 }
 
@@ -930,7 +942,9 @@ export function runCost(r: Pick<RunRecord, 'recipe' | 'source' | 'key'>, s: Sess
 
 /** Ends a run: its reply, what it spent, and the waiters told. A flow brings its own result, reply and cost. */
 export function finish(id: string, status: RunStatus, error?: string, got?: { result?: Record<string, unknown> | null; reply?: string; costUsd?: number }) {
+  if (ending.has(id)) return;
   const { db, sessions } = d();
+  const ask = followed.get(id)?.ask;
   followed.delete(id);
   const r = getRun(db, id);
   if (!r || !isActive(r.status)) return;
@@ -939,23 +953,32 @@ export function finish(id: string, status: RunStatus, error?: string, got?: { re
     let reply: string | undefined = got?.reply;
     let cost: number | undefined = got?.costUsd;
     if (!got && r.key) {
-      const tl = await sessions.timeline(r.key).catch(() => null);
-      await tl?.readMore().catch(() => {});
-      const items = tl?.parser.items ?? [];
-      reply = replyOf(items);
-      cost = runCost(r, sessions.summary(r.key), items);
-      // A flow's run: what its session spent on the changes asked of it, on top of what its steps (and earlier sessions for changes) spent.
-      if (cost !== undefined && isFlowRun(r)) cost += stepsSpent(r);
+      const items = await itemsOf(r.key);
+      reply = replyOf(items, r);
+      try {
+        cost = runCost(r, sessions.summary(r.key), items);
+        // A flow's run also counts the steps and any earlier sessions for changes.
+        if (cost !== undefined && isFlowRun(r)) cost += stepsSpent(r);
+      } catch (e) {
+        // Cost is an estimate. Its index can settle later, even if the session is already gone.
+        console.warn(`[apps] cost for ${id}: ${(e as Error).message}`);
+      }
     }
-    // An agent done with nothing to show is a failure, said plainly (a flow may end with nothing to say).
-    if (status === 'done' && !reply && !getRun(db, id)?.result && !got?.result && r.key) {
-      status = 'failed';
-      error ??= 'The agent ended without an answer';
+    // submit_result can land while the transcript is being read. A reply alone only answers an app without fields.
+    if (status === 'done' && r.key && !got?.result && !getRun(db, id)?.result) {
+      if (r.recipe.answer.length) {
+        status = 'failed';
+        error ??= `The agent did not hand in the result${r.nudged ? ' after one reminder' : ''}. It needed to call submit_result with ${r.recipe.answer.map((f) => f.id).join(', ')}.`;
+      } else if (!reply) {
+        status = 'failed';
+        error ??= 'The agent ended without an answer';
+      }
     }
+    // Keep a previous answer when a change failed. The follow-up itself is still in the conversation.
+    if (ask && r.reply && (status !== 'done' || error)) reply = r.reply;
     updateRun(db, id, { status, endedAt: Date.now(), partial: null, ...(got?.result ? { result: got.result } : {}), ...(reply ? { reply } : {}), ...(cost !== undefined ? { costUsd: Math.round(cost * 10000) / 10000 } : {}), ...(error ? { error } : {}) });
     // The files its answer shows stay while the run does (a flow's come from its steps' runs).
     if (got?.result) refMedia(db, `run:${id}`, got.result);
-    ending.delete(id);
     const next = getRun(db, id)!;
     cache.delete(id);
     if (next.source === 'public') fs.rm(path.join(PUBLIC_DIR, id), { recursive: true, force: true }, () => {});
@@ -975,6 +998,7 @@ export function finish(id: string, status: RunStatus, error?: string, got?: { re
       } catch {}
     }
     // A follow-up went in while it ended: follow that turn too.
+    ending.delete(id);
     if (reopenAfter.delete(id)) reopen(id);
   };
   void done().catch((e) => {
@@ -1006,14 +1030,8 @@ export function waitFor(id: string, ms: number): Promise<RunRecord | null> {
 export async function stopRun(id: string) {
   const { db, sessions } = d();
   const r = getRun(db, id);
-  if (!r || !isActive(r.status)) return;
-  if (r.status === 'queued') {
-    updateRun(db, id, { status: 'stopped', endedAt: Date.now() });
-    const next = getRun(db, id)!;
-    changed(next);
-    for (const h of finishedHooks) h(next);
-    return;
-  }
+  if (!r || !isActive(r.status) || ending.has(id)) return;
+  if (r.status === 'queued') return finish(id, 'stopped');
   if (stepsAtWork(r)) return flows ? flows.stop(id) : finish(id, 'stopped');
   const t = followed.get(id) ?? { idleSince: 0 };
   t.stopping = true;
@@ -1025,7 +1043,8 @@ export async function stopRun(id: string) {
 
 /** Saves what submit_result handed in; a run that had ended is followed again (the agent went on with it). */
 export function saveResult(id: string, value: Record<string, unknown>) {
-  reopen(id);
+  // A submission racing the end of its own turn belongs to that turn. New work reopens it via the live event.
+  if (!ending.has(id)) reopen(id);
   updateRun(d().db, id, { result: value });
   refMedia(d().db, `run:${id}`, value);
   const t = followed.get(id);
@@ -1083,7 +1102,8 @@ export function startRuns(dd: Deps) {
   for (const r of listRuns(db, { status: ACTIVE.filter((s) => s !== 'queued'), limit: 2000, steps: true })) {
     if (stepsAtWork(r)) flows?.resume(r);
     else if (!r.key) finish(r.id, 'failed', 'The server restarted before the run started');
-    else followed.set(r.id, { idleSince: 0 });
+    // A flow has a session only for changes. A saved reply on an active run also came from an earlier turn.
+    else followed.set(r.id, { idleSince: 0, ...(isFlowRun(r) || r.reply ? { ask: { submitted: false } } : {}) });
   }
   sessions.on('live', (key: string, live?: { status?: string } | null) => {
     let mine = false;

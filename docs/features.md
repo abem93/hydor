@@ -1966,11 +1966,11 @@ Small tools for one job that find things out and show them clearly: ready-made, 
     - Big tiles in your order, dragged or moved from a tile's menu, up to 12, the same on every device.
     - Pin to the top and Unpin in each card's menu and an app's own page's.
   - A find box that stays at the top and finds any app as you type:
-    - Its name, kind and what it does, plurals too, Enter opens the best fit, on a phone or in a narrow window, with no column, its kinds are chips with their counts under it.
+    - Search by name, category, task, question, answer field or result page. Press Enter to open the best fit. A menu replaces the library column in narrow windows.
   - The apps you ran lately (each once, up to 8: how its last run went and when, Open the result or Answer it, Run again with the same answers; the latest runs folded beside them).
   - Four ready-made apps to start with for someone new.
-  - Your own apps (Most used, A to Z or Newest), the ready-made ones under their kinds (cards of one size, with what each asks for and marks for its own view, working in chats and a key it needs) and the ready-made apps you uninstalled, to install again.
-  - On a phone, one column with the two tabs Agent apps and Connected apps, the pinned and recent apps scrolling sideways.
+  - Your own apps (Most used, A to Z or Newest), 46 ready-made apps grouped under nine tasks with previews of their result pages and the ready-made apps you uninstalled, to install again.
+  - New app opens either a description with editable examples or a manual builder. Switch between drafts and jump directly to the task, form, answer, design, examples or settings.
 
 ![The Apps page: the column of places on the left, the find box and your own apps on the right](guide/images/apps-places.webp)
 
@@ -1979,6 +1979,8 @@ Small tools for one job that find things out and show them clearly: ready-made, 
   - Review the complete script before making an MP3, or choose automatic approval. Gemini TTS receives the reviewed words, voices and delivery instructions through OpenRouter, which may charge for the audio. You can also keep just the script.
 
 - **Running an app and what it thinks with.** They run from the Apps page, the API, MCP, a public page, or once for each row of a CSV.
+  - Start with the main questions. Examples keep edits and saved preferences. More options summarizes additional choices. Built-in apps check source alternatives, date order and numeric limits before running.
+  - An app that promises structured results needs a valid submission to succeed. After a disconnect you can retry from the last visible result. Refine it in the same run with an editable suggestion or your own request.
   - An app thinks with a tier or a model by name:
     - Edit → Who does it, a step's What it thinks with, or Change beside a ready-made app's "runs with": the Model menu lists Quick, Standard, Best and Max first, each with the model it means now for that program, then the models by name.
     - A tier follows Settings → Models → Tiers and works whichever program runs the app, a model by name wins, an agent step's own pick replaces the app's.
@@ -2041,7 +2043,7 @@ Small tools for one job that find things out and show them clearly: ready-made, 
     - Swapped for the diet where one does not fit.
   - With one shopping list by aisle, its amounts scaled to the people (TheMealDB), gift ideas, what to watch tonight and where it streams (TVmaze), a game finder for games out now or coming soon (Nintendo Switch 2 too), each with its picture and trailer, and.
   - PC prices with their lowest ever, for the game asked for and no other (CheapShark), a quiz on any topic to play on its page, a book finder (Open Library), what's on in a city by day and on a map, a savings plan.
-  - Your own spreadsheet or numbers as charts, a topic as a timeline (Wikipedia) and a place explored on a map in walking order, the kinds of place you name (dog parks, cafés, playgrounds) first from OpenStreetMap, then its best-known sights (Wikidata, Wikipedia).
+  - Your own spreadsheet or numbers as charts, a topic as a timeline (Wikipedia) and a map of places ordered by straight-line distance, the kinds of place you name (dog parks, cafés, playgrounds) first from OpenStreetMap, then its best-known sights (Wikidata, Wikipedia).
   - They start their questions from About you (units, where you live, currency, diet, people at home, streaming services and country, the teams you follow) or from your last answer, and write in your language:
     - The sky in words, weekdays, months and money by Intl, Wikipedia in your language first and English when it has no page, a fridge list in any language read as English ingredient names with your own words shown back.
     - Numbers with a decimal comma and dates in your language read in your own data, and a game's US dollar price with its worth in your currency at the day's Frankfurter rate.

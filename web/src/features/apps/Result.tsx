@@ -173,7 +173,7 @@ function SmallButton({ icon, children, onClick }: { icon: ReactNode; children: R
         setDone(true);
         setTimeout(() => setDone(false), 1400);
       }}
-      className="inline-flex h-7 items-center gap-1.5 rounded-lg px-2 text-[12px] text-fg-3 transition-colors hover:bg-bg-2 hover:text-fg"
+      className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2 text-[12px] text-fg-2 transition-colors hover:bg-bg-2 hover:text-fg"
     >
       {done ? <Check size={13} /> : icon}
       {children}
@@ -270,9 +270,13 @@ function RowCards({ cols, rows, fold }: { cols: AnswerColumn[]; rows: Row[]; fol
   );
 }
 
+function columnsOf(f: AnswerField, rows: Row[]): AnswerColumn[] {
+  return f.columns?.length ? f.columns : Object.keys(rows[0] ?? {}).map((id) => ({ id, label: humanize(id), type: 'text' as const }));
+}
+
 export function ResultTable({ f, rows, fold }: { f: AnswerField; rows: Row[]; fold?: number }) {
   const [ref, width] = useWidth();
-  const cols: AnswerColumn[] = f.columns?.length ? f.columns : Object.keys(rows[0] ?? {}).map((id) => ({ id, label: humanize(id), type: 'text' as const }));
+  const cols = columnsOf(f, rows);
   if (!rows.length) return <div className="text-[13px] text-fg-3">Nothing here.</div>;
   // A phone (or a narrow pane) gets a card a row when the columns would not fit; a wider screen keeps the table.
   const cards = width > 0 && width < 640 && cols.reduce((sum, c) => sum + colWidth(c, rows), 0) > width;
@@ -343,13 +347,13 @@ export function ResultView({
   const short = fields.filter((f) => SHORT.has(f.type) && !(typeof result[f.id] === 'string' && (result[f.id] as string).length > 160));
   const long = fields.filter((f) => !short.includes(f));
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 space-y-3 [overflow-wrap:anywhere]">
       {short.length > 0 && (
         <div className="rounded-2xl border border-line bg-panel px-4 py-1">
           {short.map((f) => (
             <div key={f.id} className="flex flex-col gap-0.5 border-b border-line py-2.5 last:border-0 sm:flex-row sm:gap-4">
               <div className="shrink-0 text-[12.5px] text-fg-3 sm:w-44 sm:pt-px">{f.label}</div>
-              <div className="min-w-0 flex-1 text-[14px]">
+              <div className="min-w-0 flex-1 text-[14px]" translate="no">
                 <Value v={result[f.id]} type={f.type} />
               </div>
             </div>
@@ -369,16 +373,20 @@ export function ResultView({
           );
         }
         const rows = Array.isArray(v) ? (v as Record<string, unknown>[]) : [];
+        const csv = () => {
+          const cols = columnsOf(f, rows);
+          return toCsv([cols.map((c) => c.label), ...rows.map((r) => cols.map((c) => r[c.id]))]);
+        };
         return (
           <section key={f.id} className="rounded-2xl border border-line bg-panel px-4 pt-3 pb-3.5">
-            <div className="mb-2 flex items-center gap-2">
+            <div className="mb-2 flex flex-wrap items-center gap-2">
               <h3 className="min-w-0 flex-1 text-[13.5px] font-semibold">{f.label}</h3>
               {f.type === 'table' && rows.length > 0 && (
                 <>
-                  <SmallButton icon={<Copy size={13} />} onClick={() => copyText(toCsv([(f.columns ?? []).map((c) => c.label), ...rows.map((r) => (f.columns ?? []).map((c) => r[c.id]))]).replace(/\r\n/g, '\n'))}>
+                  <SmallButton icon={<Copy size={13} />} onClick={() => copyText(csv().replace(/\r\n/g, '\n'))}>
                     Copy
                   </SmallButton>
-                  <SmallButton icon={<Download size={13} />} onClick={() => download(`${(name ?? 'result').replace(/[^\w-]+/g, '-')}-${f.id}.csv`, `﻿${toCsv([(f.columns ?? []).map((c) => c.label), ...rows.map((r) => (f.columns ?? []).map((c) => r[c.id]))])}`)}>
+                  <SmallButton icon={<Download size={13} />} onClick={() => download(`${(name ?? 'result').replace(/[^\w-]+/g, '-')}-${f.id}.csv`, `﻿${csv()}`)}>
                     CSV
                   </SmallButton>
                 </>
@@ -395,7 +403,7 @@ export function ResultView({
               <MediaList items={Array.isArray(v) ? (v as MediaItem[]).map((x) => (typeof x === 'string' ? { src: x } : x)) : typeof v === 'string' && v ? [{ src: v }] : []} assets={assets} />
             ) : f.type === 'list' ? (
               Array.isArray(v) && v.length ? (
-                <ul className="list-disc space-y-1 pl-5 text-[14px] leading-relaxed marker:text-fg-3">
+                <ul className="list-disc space-y-1 pl-5 text-[14px] leading-relaxed marker:text-fg-3" translate="no">
                   {(v as unknown[]).map((x, i) => (
                     <li key={i}>{cellText(x)}</li>
                   ))}
@@ -421,12 +429,15 @@ function Elapsed({ from }: { from: number }) {
     const t = setInterval(() => tick((n) => n + 1), 1000);
     return () => clearInterval(t);
   }, []);
-  return <span className="tnum">{duration(Date.now() - from)}</span>;
+  return <span aria-hidden="true" className="tnum">{duration(Date.now() - from)}</span>;
 }
 
 /** Where a run stands, in a line, with its latest steps while it works; after a follow-up, how that one went. */
 export function RunStatusCard({ run, progress, publicView, children, followUp }: { run: AppRun; progress?: RunProgress; publicView?: boolean; children?: ReactNode; followUp?: { updated: boolean } }) {
   const active = isActive(run.status);
+  const [expanded, setExpanded] = useState(false);
+  const steps = progress?.steps ?? [];
+  const recent = expanded ? steps : steps.filter((s, i) => i >= steps.length - 3 || s.status === 'running');
   const took = run.endedAt && (run.startedAt ?? run.createdAt) ? duration(run.endedAt - (run.startedAt ?? run.createdAt)) : '';
   const head = (() => {
     switch (run.status) {
@@ -439,7 +450,7 @@ export function RunStatusCard({ run, progress, publicView, children, followUp }:
           icon: <Throbber className="text-[17px] text-fg-2" />,
           text: (
             <>
-              Working · <Elapsed from={run.startedAt ?? run.createdAt} />
+              {followUp ? 'Updating' : 'Working'} · <Elapsed from={run.startedAt ?? run.createdAt} />
             </>
           ),
           tone: '',
@@ -447,7 +458,7 @@ export function RunStatusCard({ run, progress, publicView, children, followUp }:
       case 'waiting':
         return { icon: <Hand size={16} className="text-warn" />, text: progress?.waiting ?? 'Waiting for you', tone: 'text-warn' };
       case 'done':
-        return { icon: <Check size={16} className="text-ok" strokeWidth={2.6} />, text: `${followUp ? (followUp.updated ? 'Updated' : 'Answered') : 'Done'}${took ? ` in ${took}` : ''}`, tone: '' };
+        return { icon: <Check size={16} className="text-ok" strokeWidth={2.6} />, text: followUp ? (followUp.updated ? 'Updated' : 'Answered') : 'Done', tone: 'text-fg-2' };
       case 'stopped':
         return { icon: <Square size={13} className="text-fg-3" />, text: 'Stopped', tone: 'text-fg-2' };
       default:
@@ -455,26 +466,43 @@ export function RunStatusCard({ run, progress, publicView, children, followUp }:
     }
   })();
   return (
-    <div className="rounded-2xl border border-line bg-panel px-4 py-3">
-      <div className="flex min-h-7 flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="flex h-5 w-5 items-center justify-center">{head.icon}</span>
-        <span className={cx('min-w-0 flex-1 text-[14px] font-medium', head.tone)}>{head.text}</span>
-        {!publicView && run.costUsd != null && !active && <span className="tnum text-[12.5px] text-fg-3">{money(run.costUsd)}</span>}
+    <div className={cx(
+      'min-w-0 text-[13px] [overflow-wrap:anywhere]',
+      active && 'rounded-2xl border border-line bg-panel px-3 py-2 sm:px-4',
+      run.status === 'failed' && 'rounded-2xl border border-err/30 bg-err/5 px-3 py-2 sm:px-4',
+      run.status === 'stopped' && 'rounded-2xl border border-line bg-bg-1 px-3 py-2 sm:px-4',
+    )}>
+      <div className="flex min-h-7 min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+          <span role="status" className={cx('inline-flex min-w-0 items-center gap-1.5 font-medium', head.tone)}>
+            <span className="inline-flex shrink-0">{head.icon}</span>
+            {head.text}
+          </span>
+          {run.status === 'done' && took && <span className="tnum text-fg-3">{took}</span>}
+          {!publicView && run.costUsd != null && <span className="tnum text-fg-3">· {money(run.costUsd)}</span>}
+        </div>
         {children}
       </div>
-      {run.error && (run.status === 'failed' || run.status === 'stopped' || run.status === 'done') && <div className={cx('mt-1.5 pl-8 text-[13px] leading-snug', run.status === 'done' ? 'text-fg-3' : 'text-err')}>{run.error}</div>}
+      {run.error && !active && (
+        <div className={cx('mt-1.5 leading-relaxed whitespace-pre-wrap', run.status === 'done' ? 'text-fg-2' : 'text-err')}>{run.error}</div>
+      )}
       {!publicView && !!run.misses?.length && <Misses misses={run.misses} />}
-      {active && progress && (progress.steps.length > 0 || progress.said) && (
-        <div className="mt-2.5 space-y-1 border-t border-line pt-2.5 pl-8">
-          {progress.steps.map((s, i) => (
-            <div key={i} className="flex items-center gap-2 text-[12.5px]">
-              <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', s.status === 'running' ? 'bg-busy' : s.status === 'error' ? 'bg-err' : 'bg-fg-3/50')} />
-              <span className={cx('min-w-0 truncate', s.status === 'running' ? 'shine text-fg' : 'text-fg-2')} translate={progress.own ? 'no' : undefined}>
-                {s.title}
+      {active && progress && (steps.length > 0 || progress.said) && (
+        <div className="mt-2 space-y-1.5 border-t border-line pt-2 pb-1">
+          {recent.map((s, i) => (
+            <div key={i} className="flex items-start gap-2 leading-snug">
+              <span className="mt-0.5 inline-flex w-4 shrink-0 justify-center">
+                {s.status === 'running' ? <Throbber size={14} /> : s.status === 'error' ? <CircleAlert size={14} className="text-err" /> : <Check size={14} className="text-ok" />}
               </span>
+              <span className={s.status === 'running' ? 'font-medium' : 'text-fg-2'} translate={progress.own ? 'no' : undefined}>{s.title}</span>
             </div>
           ))}
-          {progress.said && <div className="line-clamp-2 pt-1 text-[12.5px] leading-snug text-fg-3 italic">“{progress.said}”</div>}
+          {progress.said && <div className="line-clamp-2 pl-6 text-fg-2" translate="no">{progress.said}</div>}
+          {steps.length > 3 && (expanded || recent.length < steps.length) && (
+            <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className="ml-6 min-h-7 text-[12.5px] text-accent hover:underline">
+              {expanded ? 'Show less' : 'Show more'}
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -486,10 +514,10 @@ function Misses({ misses }: { misses: RunMiss[] }) {
   const [open, setOpen] = useState(false);
   const n = misses.reduce((a, m) => a + (m.times ?? 1), 0);
   return (
-    <div className="mt-1.5 pl-8">
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex items-center gap-1 text-left text-[12.5px] text-fg-3 hover:text-fg-2">
+    <div className="mt-1">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex min-h-7 items-center gap-1 text-left text-[12.5px] text-warn hover:underline">
         <ChevronRight size={13} className={cx('shrink-0 transition-transform', open && 'rotate-90')} />
-        {n === 1 ? '1 thing could not be had' : `${n} things could not be had`}
+        Some information was unavailable ({n})
       </button>
       {open && (
         <ul className="mt-1 space-y-0.5 pl-[17px] text-[12.5px] leading-snug text-fg-3">
@@ -513,18 +541,20 @@ export function ReplyBlock({ text, folded }: { text: string; folded: boolean }) 
   const [open, setOpen] = useState(!folded);
   return (
     <section className="rounded-2xl border border-line bg-panel px-4 pt-3 pb-3.5">
-      <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 text-left">
-        <ChevronRight size={15} className={cx('shrink-0 text-fg-3 transition-transform', open && 'rotate-90')} />
-        <h3 className="min-w-0 flex-1 text-[13.5px] font-semibold">{folded ? 'The agent’s reply' : 'Answer'}</h3>
+      <div className="flex items-center gap-2">
+        <h3 className="min-w-0 flex-1 text-[13.5px] font-semibold">
+          <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex min-h-7 w-full items-center gap-2 text-left">
+            <ChevronRight size={15} className={cx('shrink-0 text-fg-3 transition-transform', open && 'rotate-90')} />
+            {folded ? 'The agent’s reply' : 'Answer'}
+          </button>
+        </h3>
         {open && (
-          <span onClick={(e) => e.stopPropagation()}>
-            <SmallButton icon={<Copy size={13} />} onClick={() => copyText(text)}>
-              Copy
-            </SmallButton>
-          </span>
+          <SmallButton icon={<Copy size={13} />} onClick={() => copyText(text)}>
+            Copy
+          </SmallButton>
         )}
-      </button>
-      {open && <Markdown text={text} className="mt-2 text-[14px]" />}
+      </div>
+      {open && <div translate="no"><Markdown text={text} className="mt-2 text-[15px] leading-relaxed md-fit" /></div>}
     </section>
   );
 }
@@ -541,6 +571,7 @@ export function RunBody({
   publicView,
   name,
   statusExtra,
+  attention,
   reply,
   followUp,
   view,
@@ -553,6 +584,8 @@ export function RunBody({
   publicView?: boolean;
   name?: string;
   statusExtra?: ReactNode;
+  /** A question, approval or way to recover goes above even a long partial answer. */
+  attention?: ReactNode;
   reply?: string;
   followUp?: { updated: boolean };
   /** The app's view of its answer (View.tsx), shown in place of the plain card; Plain answer shows that instead. */
@@ -567,21 +600,24 @@ export function RunBody({
   const result = run.result ?? partial;
   const hasResult = !!result && Object.keys(result).length > 0;
   const text = reply ?? run.reply;
-  const [plain, setPlain] = useState(false);
+  const [plainRun, setPlainRun] = useState<string>();
+  const plain = plainRun === run.id;
   // A card pinned to a board from here says it came from this run.
   const cardFrom = useMemo<CardSource>(() => ({ run: run.id, title: run.appName, ...(run.key ? { session: run.key } : {}) }), [run.id, run.appName, run.key]);
   const inView = !!view && hasResult && !plain;
   return (
-    <div className="space-y-3">
-      <RunStatusCard run={run} progress={progress} publicView={publicView} followUp={followUp}>
+    <div className="w-full min-w-0 space-y-2 [overflow-wrap:anywhere]">
+      <RunStatusCard key={run.id} run={run} progress={progress} publicView={publicView} followUp={followUp}>
         {statusExtra}
         {!!view && hasResult && (
-          <button type="button" onClick={() => setPlain((p) => !p)} className="inline-flex h-7 items-center gap-1.5 rounded-lg px-2 text-[12.5px] text-fg-3 transition-colors hover:bg-bg-2 hover:text-fg">
+          <button type="button" onClick={() => setPlainRun(plain ? undefined : run.id)} className="ml-auto inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-medium text-fg-2 transition-colors hover:bg-bg-2 hover:text-fg">
             {plain ? <PanelsTopLeft size={13} /> : <Table2 size={13} />}
-            {plain ? 'Its view' : 'Plain answer'}
+            {plain ? 'App view' : 'Plain answer'}
           </button>
         )}
       </RunStatusCard>
+      {attention}
+      {partial && <div className="text-[12.5px] font-medium text-fg-2">Answer so far</div>}
       {hasResult && (inView ? view : <ResultView answer={partial ? answer.filter((f) => f.id in partial) : answer} result={result!} name={name} assets={assets} cardFrom={cardFrom} publicView={publicView} />)}
       {text && !(noReply && hasResult) && (reply !== undefined || !isActive(run.status) || !hasResult) && <ReplyBlock key={`${run.id}-${hasResult}`} text={text} folded={hasResult} />}
     </div>

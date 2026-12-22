@@ -10,6 +10,7 @@
 // find the others with find_apps (search.ts: the best twenty for a few words on what the user wants, by words and by
 // meaning; pins.ts: the pinned ones first, then those used lately). A change the user then asks of what an app gave
 // (another order, shorter, one thing for another) goes to that run (use_app with run and change), whose card updates.
+import { appIssues } from '../../shared/app-preflight.ts';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -99,7 +100,7 @@ export function useNote(db: DB): string | null {
   const list = usableApps(db);
   if (!list.length) return null;
   const head =
-    "The user's apps (the Apps page) do jobs for them: small tools that look things up, work them out and show the answer in a view of their own (a forecast, a trip plan, a comparison, a quiz…). When the user asks for something an app does, run it with use_app instead of doing that work yourself: the app's own card asks them first (unless they chose to always run it) and for what is missing, then shows its answer in the conversation as the app shows it. Prefer their own apps to the ready-made ones that do the same. When they then ask to change what an app gave (another order, shorter, one thing for another, a column more), ask the app for it with use_app's run and change, so its card updates, rather than answering beside it; a new question (another place, other dates) is a new run.";
+    "The user's apps (the Apps page) do jobs for them: small tools that look things up, work them out and show the answer in a view of their own (a forecast, a trip plan, a comparison, a quiz…). When the user asks for something an app does, run it with use_app instead of doing that work yourself: the app's own card asks them first (unless they chose to always run it) and for missing answers or corrections, then shows its answer in the conversation as the app shows it. Prefer their own apps to the ready-made ones that do the same. When they then ask to change what an app gave (another order, shorter, one thing for another, a column more), ask the app for it with use_app's run and change, so its card updates, rather than answering beside it; a new question (another place, other dates) is a new run.";
   if (list.length <= NAMED) return [head, ...list.map((u) => appLine(u, false))].join('\n');
   const used = byUse(db, list);
   // Those they pinned to the top of their Apps page come first, and say so.
@@ -277,10 +278,12 @@ async function askUser(ctx: RunCtx, u: Usable, got: ReturnType<typeof intake>, r
   const adapter = ctx.deps.sessions.adapterByRun(ctx.runId);
   if (!adapter) return { why: 'nobody' };
   const fields = u.recipe.fields;
-  const asked = fields.filter((f) => !(f.id in got.values || f.id in got.files) || !fine(f, got.values, got.files));
+  const issues = appIssues(u.app, checkInputs(fields, got.values, { starts }).values);
+  const revise = new Set(issues.flatMap((i) => [i.field, ...(i.related ?? [])]));
+  const asked = fields.filter((f) => revise.has(f.id) || !(f.id in got.values || f.id in got.files) || !fine(f, got.values, got.files));
   // Answered with what they start from (About you, the last answer): enough to run without asking.
   const started = { ...starts, ...got.values };
-  if (!approve && !keysLack(ctx, u) && fields.every((f) => fine(f, started, got.files))) return { values: started, files: got.files };
+  if (!approve && !issues.length && !keysLack(ctx, u) && fields.every((f) => fine(f, started, got.files))) return { values: started, files: got.files };
   // Keys it needs that the vault does not have: the card asks for them too (they go straight to the vault).
   const keys = missingSecrets(ctx.deps.db, u.recipe);
   const given = fields.filter((f) => !asked.includes(f));
@@ -305,7 +308,7 @@ async function askUser(ctx: RunCtx, u: Usable, got: ReturnType<typeof intake>, r
         // (A project's name that was not found stays in `raw` alone.)
         const keep = said && f.type !== 'file' && (f.type !== 'project' || got.values[f.id] !== undefined) && fine(f, { [f.id]: said }, {});
         // What the request said that the form does not take ("in May" for a date) shows under the question.
-        const note = said && !keep && f.type !== 'file' ? `From your message: “${clipLine(said, 80)}”` : got.unread.includes(f.id) ? `“${clipLine(String(raw[f.id] ?? ''), 80)}” is not a file here: pick it` : '';
+        const note = issues.find((i) => i.field === f.id)?.message || (said && !keep && f.type !== 'file' ? `From your message: “${clipLine(said, 80)}”` : got.unread.includes(f.id) ? `“${clipLine(String(raw[f.id] ?? ''), 80)}” is not a file here: pick it` : '');
         // Nothing said for it: filled in with what it starts from (About you, the last answer), to change.
         const start = !said && starts[f.id] !== undefined ? starts[f.id] : undefined;
         // The pages list the projects themselves; a terminal picks among these names.
@@ -352,7 +355,7 @@ async function askUser(ctx: RunCtx, u: Usable, got: ReturnType<typeof intake>, r
     if (still.length) return `${still[0].label}: needed`;
     const m = merged(a);
     const wrong = fields.find((f) => !fine(f, m.values, m.files));
-    if (!wrong) return null;
+    if (!wrong) return appIssues(u.app, checkInputs(fields, m.values, { starts }).values)[0]?.message ?? null;
     if (wrong.type === 'file') return `${wrong.label}: pick the file`;
     return checkInputs([wrong], { [wrong.id]: m.values[wrong.id] ?? '' }).errors[0] ?? `${wrong.label}: needed`;
   };
@@ -586,7 +589,7 @@ export function useAppTool(ctx: RunCtx): RunTool | null {
     name: 'use_app',
     description: [
       "Runs one of the user's apps for them, here in the conversation: use it when they ask for what one of their apps does, instead of doing that work yourself.",
-      'Give app and inputs, the answers to its form: only what the user said or clearly meant (dates as YYYY-MM-DD, numbers, true or false for yes/no, a choice word for word, a file by its path). Leave out what they did not say: the user fills in what the app needs on its card here, and may leave its optional questions empty. Questions about them that they keep in About you (their units, currency, country, diet…) are filled in from it when you leave them out. ask: true shows the card even when nothing it needs is missing, to let them add the optional details.',
+      'Give app and inputs, the answers to its form: only what the user said or clearly meant (dates as YYYY-MM-DD, numbers, true or false for yes/no, a choice word for word, a file by its path). Leave out what they did not say: the user fills in what the app needs on its card here, and may leave its optional questions empty. Where the app accepts alternative sources, such as a paper reference or an uploaded PDF, supply whichever the user gave. Questions about them that they keep in About you (their units, currency, country, diet…) are filled in from it when you leave them out. ask: true shows the card even when nothing it needs is missing, to let them add the optional details.',
       'Give language: the language the user writes to you in, as a tag (el, de, ja…), so the app answers in it.',
       'Unless the user chose to always run that app, its card first asks them whether to run it, showing what it does. If they say no, do the job another way (or ask them in words); do not call it again for the same request.',
       'It runs once they have, and its answer shows in the conversation as the app shows it. The call waits for that answer (wait, in seconds: 300 unless set); a longer run comes back still running, and its answer comes to you as a message when it ends. Then reply in a sentence or two: the user sees the answer itself in its card, which shows under your reply (below it, not above).',
@@ -649,7 +652,7 @@ export function useAppTool(ctx: RunCtx): RunTool | null {
       // What it needs and lacks (or the user may add to, when asked): the app's card.
       // Asked first unless the user chose to always run it, or a scheduled task runs in this session (the user set it up and nobody is there to answer).
       const approve = !allowedApps(db).includes(u.app) && !inTaskRun(db, c.key);
-      if (approve || projects.unknown || u.recipe.fields.some((f) => !fine(f, withStarts, got.files)) || args.ask === true || missingSecrets(db, u.recipe).length) {
+      if (approve || projects.unknown || appIssues(u.app, checkInputs(u.recipe.fields, withStarts).values).length || u.recipe.fields.some((f) => !fine(f, withStarts, got.files)) || args.ask === true || missingSecrets(db, u.recipe).length) {
         const a = await askUser(c, u, got, raw, CALL_MS - 60_000, approve, starts);
         if ('why' in a) {
           if (a.why === 'declined' && approve) return `The user chose not to run ${u.recipe.name}. Don't run it again for this request: do what they asked another way, or ask them in words.`;

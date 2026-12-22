@@ -3,10 +3,10 @@
 // may run it. A template runs as it is, with the choice kept for it (else Settings → Apps' program) or the agent and
 // model picked here for one run, or becomes an app of your own; one you uninstalled shows what it is, to install it
 // again.
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AppWindow, ChevronRight, Copy, Download, MoreHorizontal, Pencil, Play, Plus, RefreshCw, SlidersHorizontal, Trash2, TriangleAlert } from 'lucide-react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AppWindow, ChevronRight, Copy, Download, MoreHorizontal, PanelsTopLeft, Pencil, Play, Plus, RefreshCw, SlidersHorizontal, Trash2, TriangleAlert } from 'lucide-react';
 import type { AcpAgentDef, Agent } from '@shared/types';
-import type { AppDef, AppField, AppRun, AppTemplate } from '@shared/apps';
+import type { AppDef, AppRun, AppTemplate } from '@shared/apps';
 import { pagesFor } from '@shared/app-ui';
 import { inputsLine, isActive, madeForSessions, prefillOf } from '@shared/apps';
 import { appSummary } from '@shared/app-summary';
@@ -17,7 +17,7 @@ import { go } from '../../lib/nav';
 import { toast, toastError, useApp } from '../../lib/store';
 import { AgentIcon, agentName } from '../../components/AgentIcon';
 import { EffortPicker, ModelPicker, ModePicker, modelLabel, tierMeans, useCatalog, useTierPick } from '../../components/AgentPickers';
-import { Badge, Button, cx, Empty, IconButton, inputCls, MenuItem, Popover, Section, SheetsOnPhone, Switch, Tabs, Throbber, useConfirm } from '../../components/ui';
+import { Badge, Button, cx, Empty, IconButton, inputCls, MenuItem, Popover, SheetsOnPhone, Switch, Tabs, Throbber, useConfirm } from '../../components/ui';
 import { AgentPicker } from '../home/AgentPicker';
 import { PageHeader } from '../layout/PageHeader';
 import { AgentsCard, AppAbout } from './About';
@@ -25,7 +25,7 @@ import { AppKeys, AppKeysCard, emptyKeys, keysBody, keysFor, keysMissing, type K
 import { appPath, money, runPath, SOURCE_LABEL, useRunDetail, useRunEvents, type AppDetail, type HomeSettings, type RunDetail } from './api';
 import { AppIcon } from './AppIcon';
 import { BatchTab } from './Batch';
-import { AppForm, FoldedLine, formErrors, initialValues, type FormFiles, type FormValues } from './Form';
+import { AppForm, formErrors, initialValues, type FormValues } from './Form';
 import { statusBadge } from './Gallery';
 import { FlowList } from './FlowStrip';
 import { PinMenuItem } from './Pinned';
@@ -44,7 +44,9 @@ import { Schedules } from './Schedules';
 import { ShareTab } from './Share';
 import { tr } from '../../i18n/runtime';
 import { currentLang, LOCALE } from '../../i18n/locale';
-import { fromField } from '@shared/app-me';
+import { appDesign } from '@shared/app-design';
+import { earlierInputs } from './launch';
+import { useLaunchForm } from './LaunchForm';
 import { EXPLORE_ID, sawExplore } from '../home/ExploreButton';
 
 type Tab = 'run' | 'runs' | 'rows' | 'share';
@@ -69,50 +71,35 @@ export function RunsWith({ agent, acpAgent, model, effort, mode, tier }: { agent
   );
 }
 
-/** The app, big: its icon, name and what it does, and what kind of app it is. */
-function AppIntro({ recipe, template }: { recipe: AppDef | AppTemplate; template: boolean }) {
-  const view = pagesFor(recipe.ui, 'run').length > 0;
+/** The task and a short preview of the result, in the same order as its tabs. */
+function AppIntro({ id, recipe, template }: { id: string; recipe: AppDef | AppTemplate; template: boolean }) {
+  const summary = (template ? appDesign(id)?.summary : undefined) ?? recipe.description;
+  const pages = pagesFor(recipe.ui, 'run').filter((p) => p.tab !== false);
+  const outputs = pages.length ? pages.map((p) => p.title) : recipe.answer.map((f) => f.label);
+  const [all, setAll] = useState(false);
   return (
-    <div className="flex items-start gap-4">
-      <AppIcon icon={recipe.icon} color={recipe.color} size={58} />
-      <div className="min-w-0 flex-1 pt-0.5">
-        <h1 className="text-[23px] leading-tight font-semibold tracking-tight" translate={template ? undefined : 'no'}>
-          {recipe.name}
-        </h1>
-        {recipe.description && (
-          <p className="mt-1 text-[14.5px] leading-relaxed text-fg-2" translate={template ? undefined : 'no'}>
-            {recipe.description}
-          </p>
-        )}
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-bg-2 px-2.5 py-0.5 text-[12px] text-fg-2">{template ? 'Ready-made' : 'Your app'}</span>
-          {recipe.category && <span className="rounded-full bg-bg-2 px-2.5 py-0.5 text-[12px] text-fg-2">{recipe.category}</span>}
-          {view && <span className="rounded-full bg-accent/12 px-2.5 py-0.5 text-[12px] text-accent">Opens in a view of its own</span>}
+    <div className="space-y-3 wrap-anywhere">
+      <div className="flex items-start gap-3">
+        <AppIcon icon={recipe.icon} color={recipe.color} size={44} />
+        <div className="min-w-0 flex-1" translate={template ? undefined : 'no'}>
+          <h2 className="text-[21px] leading-tight font-semibold tracking-tight sm:text-[23px]">{recipe.name}</h2>
+          {summary && <p className="mt-1 text-[14px] leading-snug text-fg-2">{summary}</p>}
         </div>
       </div>
+      {outputs.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-fg-3">
+          <span className="inline-flex items-center gap-1.5 font-medium text-fg-2"><PanelsTopLeft size={14} />What you get</span>
+          {(all ? outputs : outputs.slice(0, 5)).map((title, i) => (
+            <span key={i} translate={template ? undefined : 'no'}>{i > 0 && <span className="mr-2" aria-hidden>·</span>}{title}</span>
+          ))}
+          {outputs.length > 5 && (
+            <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="font-medium text-accent hover:underline">
+              {all ? 'Show less' : `+${outputs.length - 5} more`}
+            </button>
+          )}
+        </div>
+      )}
     </div>
-  );
-}
-
-/** What a run gives: the pages of its view, or the fields of its answer. */
-function WhatYouGet({ recipe, template }: { recipe: AppDef | AppTemplate; template: boolean }) {
-  const pages = pagesFor(recipe.ui, 'run').filter((p) => p.tab !== false);
-  if (!pages.length && !recipe.answer.length) return null;
-  return (
-    <section className="rounded-2xl border border-line bg-panel px-4 py-3.5">
-      <h3 className="text-[13px] font-semibold">What you get</h3>
-      <p className="mt-0.5 text-[12.5px] leading-snug text-fg-3">{pages.length ? 'Its answer opens in a view of its own, page by page:' : 'Its answer, as a card you can copy or download:'}</p>
-      <ol className="mt-3 space-y-2">
-        {(pages.length ? pages.map((p) => ({ id: p.id, title: p.title })) : recipe.answer.map((f) => ({ id: f.id, title: f.label }))).map((x, i) => (
-          <li key={x.id} className="flex items-center gap-2.5 text-[13.5px]">
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-accent/12 text-[12px] font-semibold text-accent">{i + 1}</span>
-            <span className="min-w-0 truncate" translate={template ? undefined : 'no'}>
-              {x.title}
-            </span>
-          </li>
-        ))}
-      </ol>
-    </section>
   );
 }
 
@@ -126,7 +113,7 @@ function LatestRuns({ id, recipe, template }: { id: string; recipe: AppDef | App
     void load();
   }, [id]);
   useRunEvents((r) => r.app === id && !r.parent && void load());
-  if (!runs) return null;
+  if (!runs?.length) return null;
   return (
     <section className="overflow-hidden rounded-2xl border border-line bg-panel">
       <div className="flex items-center gap-2 px-4 pt-3.5 pb-1.5">
@@ -137,21 +124,17 @@ function LatestRuns({ id, recipe, template }: { id: string; recipe: AppDef | App
           </button>
         )}
       </div>
-      {runs.length ? (
-        <div className="pb-1.5">
-          {runs.map((r) => (
-            <button key={r.id} type="button" onClick={() => go(runPath(r.id))} className="flex w-full items-center gap-2.5 px-4 py-2 text-left hover:bg-bg-1">
-              <span className={cx('h-2 w-2 shrink-0 rounded-full', DOT[r.status])} title={r.status} />
-              <span className="min-w-0 flex-1 truncate text-[13px]" translate="no">
-                {inputsLine(recipe.fields, r.inputs, 60, r.project) || '—'}
-              </span>
-              <span className="shrink-0 text-[11.5px] text-fg-3">{isActive(r.status) ? 'now' : timeAgo(r.endedAt ?? r.createdAt)}</span>
-            </button>
-          ))}
-        </div>
-      ) : (
-        <p className="px-4 pb-3.5 text-[12.5px] leading-snug text-fg-3">Its runs show here once it has run: each opens to its answer.</p>
-      )}
+      <div className="pb-1.5">
+        {runs.map((r) => (
+          <button key={r.id} type="button" onClick={() => go(runPath(r.id))} className="flex w-full items-center gap-2.5 px-4 py-2 text-left hover:bg-bg-1">
+            <span className={cx('h-2 w-2 shrink-0 rounded-full', DOT[r.status])} title={r.status} />
+            <span className="min-w-0 flex-1 truncate text-[13px]" translate="no">
+              {inputsLine(recipe.fields, r.inputs, 60, r.project) || '—'}
+            </span>
+            <span className="shrink-0 text-[12px] text-fg-3">{isActive(r.status) || r.status === 'failed' || r.status === 'stopped' ? statusBadge(r) : timeAgo(r.endedAt ?? r.createdAt)}</span>
+          </button>
+        ))}
+      </div>
     </section>
   );
 }
@@ -178,31 +161,63 @@ function PodcastSourceInfo({ project }: { project: string }) {
   );
 }
 
-function RunTab({ id, recipe, template, again, given, agents, secrets, starts = {}, runsWith, plugins, onPlugins }: { id: string; recipe: AppDef | AppTemplate; template: boolean; again?: string | null; given?: Record<string, string>; agents?: ReactNode; secrets?: KeyState[]; starts?: Record<string, string>; runsWith?: RunsWithView; plugins?: PluginNeed[]; onPlugins?: () => void }) {
+interface RunTabProps {
+  id: string;
+  recipe: AppDef | AppTemplate;
+  template: boolean;
+  again?: string | null;
+  given?: FormValues;
+  agents?: ReactNode;
+  secrets?: KeyState[];
+  starts?: FormValues;
+  runsWith?: RunsWithView;
+  plugins?: PluginNeed[];
+  onPlugins?: () => void;
+  edition?: { home: HomeSettings; onHome: (h: HomeSettings) => void; own: OwnPage };
+}
+
+function RunTab({ id, recipe, template, again, given, agents, secrets, starts, runsWith, plugins, onPlugins, edition }: RunTabProps) {
   // The keys it needs: those the vault lacks are asked for here, and saved there as it starts (not those only its other flows need).
   const [keyStates, setKeyStates] = useState<KeyState[]>(keysFor(secrets));
   useEffect(() => setKeyStates(keysFor(secrets)), [secrets]);
   const [keys, setKeys] = useState<KeyInput>(emptyKeys);
   const [keyErrors, setKeyErrors] = useState<Record<string, string>>({});
-  // Its form as it starts: what its questions start from (About you, the last answers), then the answers its address gave (?in.<question>=…).
-  const [values, setValues] = useState<FormValues>(() => ({ ...initialValues(recipe.fields), ...starts, ...given }));
-  // Questions filled in from About you that are not needed fold into one line under the form, until Change.
-  const [unfolded, setUnfolded] = useState(false);
-  const folded = unfolded || again ? [] : recipe.fields.filter((f) => f.from && !f.required && starts[f.id] !== undefined && !given?.[f.id]);
-  // Questions from About you that it has nothing for: their answers can go there for every app (ticked unless unticked).
-  const [keepOff, setKeepOff] = useState<Set<string>>(new Set());
-  const keepable = (f: AppField) => !!fromField(f.from) && starts[f.id] === undefined && !!(values[f.id] ?? '').trim();
-  // "Run again": the answers of an earlier run (files are chosen afresh).
+  // A different "again" remounts this form. Never leave a runnable form with defaults while a
+  // previous run is loading or after a failure, or accept a response for another app or flow.
+  const [earlier, setEarlier] = useState<FormValues | null>();
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!again) return;
-    api<RunDetail>(`/api/apps/runs/${enc(again)}`).then(
-      (d) => setValues((v) => ({ ...v, ...Object.fromEntries(recipe.fields.filter((f) => f.type !== 'file' && d.run.inputs[f.id] !== undefined).map((f) => [f.id, d.run.inputs[f.id]])) })),
-      () => {},
-    );
-  }, [again]);
-  const [files, setFiles] = useState<FormFiles>({});
-  const [errors, setErrors] = useState<Record<string, string>>({});
+    let current = true;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20_000);
+    setEarlier(undefined);
+    api<RunDetail>(`/api/apps/runs/${enc(again)}`, { signal: controller.signal })
+      .then((d) => { if (current) setEarlier(earlierInputs(id, again, recipe.fields, d?.run, d?.recipe?.fields)); })
+      .catch(() => { if (current) setEarlier(null); })
+      .finally(() => window.clearTimeout(timeout));
+    return () => {
+      current = false;
+      controller.abort();
+      window.clearTimeout(timeout);
+    };
+  }, [id, again, attempt]);
+  const formId = useId();
+  const submitting = useRef(false);
   const [busy, setBusy] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const { form, values, files, validate, blocked, about } = useLaunchForm({
+    recipe,
+    templateId: template ? id : undefined,
+    starts,
+    given,
+    earlier: earlier ?? undefined,
+    home: edition?.home,
+    disabled: busy || saving,
+    below: (f, v) => id === 'tpl:podcast-studio' && f.id === 'source' && v.source === 'Files in the podcast folder' && v.project
+      ? <PodcastSourceInfo key={v.project} project={v.project} />
+      : null,
+  });
   // A ready-made app starts on what a run of it takes by itself: the choice kept for it on the server, else Settings →
   // Apps' program. What is picked here is for this run, until it is kept for the app.
   const [picking, setPicking] = useState(false);
@@ -230,6 +245,8 @@ function RunTab({ id, recipe, template, again, given, agents, secrets, starts = 
   };
   // Keeps the pick for this app (null: back to the default), for every device and for runs that do not come from here.
   const keep = async (pick: typeof sent | null) => {
+    if (busy || saving) return;
+    setSaving(true);
     try {
       const path = `/api/apps/${enc(id)}/run-with`;
       const r = pick ? await put<{ runsWith: RunsWithView }>(path, pick) : await del<{ runsWith: RunsWithView }>(path);
@@ -237,6 +254,8 @@ function RunTab({ id, recipe, template, again, given, agents, secrets, starts = 
       take(r.runsWith.pick);
     } catch (e) {
       toastError(e);
+    } finally {
+      setSaving(false);
     }
   };
   // A program the run needs that is not signed in here: said before Run (the server refuses it too).
@@ -244,18 +263,44 @@ function RunTab({ id, recipe, template, again, given, agents, secrets, starts = 
   const out = programsOf({ agent, acpAgent: now.acpAgent, flow: recipe.flow, flows: recipe.flows })
     .map((p) => p.agent)
     .find((a) => !programUsable(programs, a));
+  const saveHome = async (body: object) => {
+    const r = await put<{ home: HomeSettings }>(`/api/apps/${enc(id)}/home`, body);
+    edition?.onHome(r.home);
+  };
+  const schedule = async (on: boolean) => {
+    if (busy || saving || (on && !validate())) return;
+    setSaving(true);
+    try {
+      await saveHome({ daily: { on }, ...(on ? { inputs: values } : {}) });
+    } catch (e) {
+      toastError(e);
+    } finally {
+      setSaving(false);
+    }
+  };
   const run = async () => {
-    const errs = formErrors(recipe.fields, values, files);
-    setErrors(errs);
+    if (submitting.current || saving || blocked || edition?.own.unavailable || (again && !earlier)) return;
+    const valid = validate();
     const lacking = keysMissing(keyStates, keys);
     setKeyErrors(Object.fromEntries(lacking.map((k) => [k.name, tr('Needed to run it')])));
-    if (Object.keys(errs).length || lacking.length) return toast(lacking.length && !Object.keys(errs).length ? 'Add the key it needs first' : 'Fill in the questions marked first', 'error');
+    if (!valid || lacking.length) return toast(valid ? 'Add the key it needs first' : 'Fill in the questions marked first', 'error');
+    submitting.current = true;
     setBusy(true);
     try {
-      // Only what differs from the app's own way of running is sent: else the server settles it.
-      const r = await post<{ run: AppRun }>(`/api/apps/${enc(id)}/runs`, { inputs: values, files: Object.fromEntries(Object.entries(files).map(([k, f]) => [k, { name: f.name, data: f.data }])), ...(changed ? sent : {}), ...keysBody(keys), lang: currentLang() });
-      // Answers to keep in About you, for every app: once the run has started.
-      const about = Object.fromEntries(recipe.fields.filter((f) => keepable(f) && !keepOff.has(f.id)).map((f) => [fromField(f.from)!, values[f.id]]));
+      // Each later update uses these answers too. Let the server keep About you references live.
+      if (edition && recipe.fields.some((f) => f.type !== 'file' && values[f.id] !== edition.home.inputs[f.id])) await saveHome({ inputs: values });
+      const r = await post<{ run: AppRun }>(`/api/apps/${enc(id)}/runs`, {
+        inputs: values,
+        files: Object.fromEntries(Object.entries(files).map(([k, f]) => [k, { name: f.name, data: f.data }])),
+        ...(edition ? { source: 'screen' } : {}),
+        ...(changed ? sent : {}),
+        ...keysBody(keys),
+        lang: currentLang(),
+      });
+      if (edition) {
+        edition.own.started(r.run);
+        return;
+      }
       if (Object.keys(about).length) await put('/api/apps/me', about).catch(() => {});
       go(runPath(r.run.id));
     } catch (e) {
@@ -266,146 +311,156 @@ function RunTab({ id, recipe, template, again, given, agents, secrets, starts = 
         setKeyErrors(Object.fromEntries(need.map((k) => [k.name, tr('Needed to run it')])));
       }
       toastError(e);
+      submitting.current = false;
       setBusy(false);
     }
   };
+  if (again && !earlier) return earlier === null ? (
+    <Empty title="Could not load the earlier answers">
+      <div className="mt-3 flex flex-wrap justify-center gap-2">
+        <Button onClick={() => setAttempt((a) => a + 1)}>Try again</Button>
+        <Button onClick={() => go(appPath(id))}>Open app</Button>
+      </div>
+    </Empty>
+  ) : (
+    <div role="status" className="flex items-center justify-center gap-2 py-20 text-[14px] text-fg-3"><Throbber />Loading earlier answers…</div>
+  );
   return (
-    <div className="mx-auto grid max-w-[1120px] items-start gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8 lg:py-8">
-      <div className="min-w-0 space-y-5">
-        <AppIntro recipe={recipe} template={template} />
-        {/* The plugins it needs that are not on, for the program picked here: added or turned on from here. */}
-        {plugins && <PluginNotice needs={plugins} programs={appPrograms({ ...recipe, agent, acpAgent: acpAgent ?? undefined })} onChanged={() => onPlugins?.()} />}
-        <section className="overflow-hidden rounded-2xl border border-line bg-panel">
-          <div className="px-5 pt-4 pb-5 sm:px-6">
-            <h2 className="mb-4 text-[15px] font-semibold">{recipe.fields.length ? 'Your answers' : 'Ready to run'}</h2>
-            <AppForm
-              fields={folded.length ? recipe.fields.filter((f) => !folded.includes(f)) : recipe.fields}
-              values={values}
-              files={files}
-              errors={errors}
-              disabled={busy}
-              onChange={(k, v) => (setValues((x) => ({ ...x, [k]: v })), errors[k] && setErrors((e) => ({ ...e, [k]: '' })))}
-              onFile={(k, v) =>
-                setFiles((x) => {
-                  const next = { ...x };
-                  if (v) next[k] = v;
-                  else delete next[k];
-                  return next;
-                })
-              }
-              below={(f) => {
-                if (id === 'tpl:podcast-studio' && f.id === 'source' && values.source === 'Files in the podcast folder' && values.project)
-                  return <PodcastSourceInfo key={values.project} project={values.project} />;
-                return keepable(f) ? (
-                  <label className="mt-1.5 inline-flex items-center gap-1.5 text-[12px] text-fg-3">
-                    <input type="checkbox" className="accent-[var(--accent)]" checked={!keepOff.has(f.id)} disabled={busy} onChange={() => setKeepOff((s) => new Set(s.has(f.id) ? [...s].filter((x) => x !== f.id) : [...s, f.id]))} />
-                    Remember for all apps
-                  </label>
-                ) : null;
+    <div className={cx('mx-auto max-w-[808px] space-y-4', !edition && 'px-4 py-5 sm:px-6 sm:py-7')}>
+      <AppIntro id={id} recipe={recipe} template={template} />
+      {plugins && <PluginNotice needs={plugins} programs={appPrograms({ ...recipe, agent, acpAgent: acpAgent ?? undefined })} onChanged={() => onPlugins?.()} />}
+      <section aria-busy={busy} className="min-w-0 overflow-hidden rounded-2xl border border-line-2 bg-panel">
+        <form id={formId} aria-label={recipe.name} onSubmit={(e) => { e.preventDefault(); void run(); }} noValidate className="px-4 py-4 sm:px-6 sm:py-5">
+          {again && (
+            <p role="status" className="mb-3 text-[13px] text-fg-2">
+              Review the earlier answers before you run again.{' '}
+              {recipe.fields.some((f) => f.type === 'file') && 'Choose any files again.'}
+            </p>
+          )}
+          {form}
+        </form>
+        {edition && (
+          <div className="flex items-center gap-3 border-t border-line px-4 py-3 sm:px-6">
+            <span className="min-w-0 flex-1">
+              <span className="block text-[13.5px] font-medium">Update automatically</span>
+              <span className="block text-[12.5px] text-fg-3">{edition.home.daily.on ? whenLine(edition.home.daily) : 'Your answers are saved for future updates.'}</span>
+            </span>
+            <Switch label="Update automatically" on={edition.home.daily.on} disabled={busy || saving || blocked} onChange={(on) => void schedule(on)} />
+          </div>
+        )}
+        {keyStates.length > 0 && (
+          <AppKeys
+            keys={keyStates}
+            input={keys}
+            onChange={(next) => (setKeys(next), setKeyErrors((x) => Object.fromEntries(Object.entries(x).filter(([n]) => !next.values[n]?.trim()))))}
+            errors={keyErrors}
+            disabled={busy || saving}
+            own={!template}
+            className="border-t border-line px-5 pt-3.5 pb-2 sm:px-6"
+          />
+        )}
+        {template && picking && (
+          <fieldset disabled={busy || saving} className="flex min-w-0 flex-wrap items-center gap-1.5 border-t border-line bg-bg-1 px-4 py-3 sm:px-6 [&>button]:max-w-full">
+            <AgentPicker
+              agent={agent}
+              acpId={acpAgent}
+              acpList={acpList}
+              onPick={(a, aid) => {
+                setAgent(a);
+                setAcpAgent(aid);
+                setModel(null);
+                // A model named was the other program's: the app's tier takes its place.
+                setTier(tierProgram(a, aid ?? undefined) ? (tier ?? recipe.tier ?? null) : null);
+                setEffort(null);
+                setMode(null);
               }}
             />
-            {/* What it took from About you, in a line: Change shows those questions, filled in. */}
-            {folded.length > 0 && <FoldedLine fields={folded} values={values} onChange={() => setUnfolded(true)} className="mt-4" />}
-          </div>
-          {keyStates.length > 0 && (
-            <AppKeys
-              keys={keyStates}
-              input={keys}
-              onChange={(next) => (setKeys(next), setKeyErrors((x) => Object.fromEntries(Object.entries(x).filter(([n]) => !next.values[n]?.trim()))))}
-              errors={keyErrors}
-              disabled={busy}
-              own={!template}
-              className="border-t border-line px-5 pt-3.5 pb-2 sm:px-6"
+            <ModelPicker
+              agent={agent}
+              acp={acpAgent ?? undefined}
+              value={model}
+              onChange={(v) => (setModel(v), setTier(null))}
+              tier={tier}
+              onTier={(t) => (setTier(t), setModel(null), setEffort(null))}
             />
-          )}
-          {template && picking && (
-            <div className="flex flex-wrap items-center gap-1 border-t border-line bg-bg-1 px-4 py-2.5">
-              <AgentPicker
-                agent={agent}
-                acpId={acpAgent}
-                acpList={acpList}
-                onPick={(a, aid) => {
-                  setAgent(a);
-                  setAcpAgent(aid);
-                  setModel(null);
-                  // A model named was the other program's: the app's tier takes its place.
-                  setTier(tierProgram(a, aid ?? undefined) ? (tier ?? recipe.tier ?? null) : null);
-                  setEffort(null);
-                  setMode(null);
-                }}
-              />
-              <ModelPicker
-                agent={agent}
-                acp={acpAgent ?? undefined}
-                value={model}
-                onChange={(v) => (setModel(v), setTier(null))}
-                tier={tier}
-                onTier={(t) => (setTier(t), setModel(null), setEffort(null))}
-              />
-              <EffortPicker agent={agent} acp={acpAgent ?? undefined} model={model} tier={tier} value={effort} onChange={setEffort} />
-              <ModePicker agent={agent} acp={acpAgent ?? undefined} value={mode ?? (agent === 'acp' && acpAgent !== 'console' ? null : 'auto')} onChange={setMode} />
-            </div>
-          )}
-          {saved && (picking || changed || saved.from === 'kept') && (
-            <div role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-5 py-2 text-[12.5px] text-fg-3 sm:px-6">
-              {changed ? (
-                <>
-                  <span>For this run only</span>
-                  <button type="button" onClick={() => void keep(sent)} className="font-medium text-accent hover:underline">
-                    Keep for this app
-                  </button>
-                  <button type="button" onClick={() => take(saved.pick)} className="font-medium text-accent hover:underline">
-                    Undo
-                  </button>
-                </>
-              ) : saved.from === 'kept' ? (
-                <>
-                  <span>Kept for this app</span>
-                  <button type="button" onClick={() => void keep(null)} className="font-medium text-accent hover:underline">
-                    Back to default
-                  </button>
-                </>
-              ) : (
-                <>
-                  <span>The default for ready-made apps</span>
-                  <button type="button" onClick={() => go(`/settings?s=apps&find=${enc('Ready-made apps run with')}`)} className="font-medium text-accent hover:underline">
-                    Change it in Settings
-                  </button>
-                </>
-              )}
-            </div>
-          )}
-          {isProgram(out) && (
-            <div role="status" className="border-t border-line px-5 py-2.5 text-[12.5px] leading-snug text-warn sm:px-6">
-              {template ? `${PROGRAM_LABEL[out]} is not signed in here: pick another program under Change, or sign in to it.` : `${PROGRAM_LABEL[out]} is not signed in here: pick another program in Edit, or sign in to it.`}{' '}
-              <button type="button" onClick={() => go('/settings?s=accounts')} className="font-medium text-accent hover:underline">
-                Set up
-              </button>
-            </div>
-          )}
-          <div className="flex flex-wrap items-center gap-3 border-t border-line px-5 py-3.5 sm:px-6">
-            <div className="flex min-w-0 flex-1 items-center gap-2">
-              <RunsWith agent={agent} acpAgent={acpAgent ?? undefined} model={model ?? undefined} tier={tier} effort={effort ?? undefined} mode={mode ?? 'auto'} />
-              {template && (
-                <button type="button" onClick={() => setPicking((p) => !p)} className="shrink-0 text-[12.5px] font-medium text-accent hover:underline">
-                  {picking ? 'Done' : 'Change'}
+            <EffortPicker agent={agent} acp={acpAgent ?? undefined} model={model} tier={tier} value={effort} onChange={setEffort} />
+            <ModePicker agent={agent} acp={acpAgent ?? undefined} value={mode ?? (agent === 'acp' && acpAgent !== 'console' ? null : 'auto')} onChange={setMode} />
+          </fieldset>
+        )}
+        {saved && (picking || changed || saved.from === 'kept') && (
+          <fieldset disabled={busy || saving} className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-4 py-2 text-[12.5px] text-fg-3 sm:px-6">
+            {changed ? (
+              <>
+                <span>For this run only</span>
+                <button type="button" onClick={() => void keep(sent)} className="font-medium text-accent hover:underline">
+                  Keep for this app
                 </button>
-              )}
-            </div>
-            <Button variant="primary" icon={busy ? <Throbber /> : <Play size={14} fill="currentColor" />} onClick={run} disabled={busy} className="h-10 px-5 max-sm:w-full">
-              {busy ? 'Starting…' : 'Run'}
-            </Button>
+                <button type="button" onClick={() => take(saved.pick)} className="font-medium text-accent hover:underline">
+                  Undo
+                </button>
+              </>
+            ) : saved.from === 'kept' ? (
+              <>
+                <span>Kept for this app</span>
+                <button type="button" onClick={() => void keep(null)} className="font-medium text-accent hover:underline">
+                  Back to default
+                </button>
+              </>
+            ) : (
+              <>
+                <span>The default for ready-made apps</span>
+                <button type="button" onClick={() => go(`/settings?s=apps&find=${enc('Ready-made apps run with')}`)} className="font-medium text-accent hover:underline">
+                  Change it in Settings
+                </button>
+              </>
+            )}
+          </fieldset>
+        )}
+        {isProgram(out) && (
+          <div role="status" className="border-t border-line px-5 py-2.5 text-[12.5px] leading-snug text-warn sm:px-6">
+            {template ? `${PROGRAM_LABEL[out]} is not signed in here: pick another program under Change, or sign in to it.` : `${PROGRAM_LABEL[out]} is not signed in here: pick another program in Edit, or sign in to it.`}{' '}
+            <button type="button" onClick={() => go('/settings?s=accounts')} className="font-medium text-accent hover:underline">
+              Set up
+            </button>
           </div>
-        </section>
-        <p className="px-1 text-[12.5px] leading-relaxed text-fg-3">Nobody needs to watch a run: it makes sensible assumptions instead of asking, and you can leave this page while it works.</p>
-      </div>
-      <aside className="space-y-4">
-        <WhatYouGet recipe={recipe} template={template} />
-        {agents}
-        <LatestRuns id={id} recipe={recipe} template={template} />
-        {recipe.flow && <FlowList flow={recipe.flow} own={!template} onGraph={() => go(template ? `/apps/new?template=${enc(id.slice(4))}` : `/apps/${enc(id)}/edit`)} />}
+        )}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-bg-1/60 px-4 py-3 sm:px-6">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <RunsWith agent={agent} acpAgent={acpAgent ?? undefined} model={model ?? undefined} tier={tier} effort={effort ?? undefined} mode={mode ?? 'auto'} />
+            {template && (
+              <button type="button" aria-expanded={picking} disabled={busy || saving} onClick={() => setPicking((p) => !p)} className="min-h-8 shrink-0 text-[13px] font-medium text-accent hover:underline">
+                {picking ? 'Done' : 'Change'}
+              </button>
+            )}
+          </div>
+          <Button variant="primary" type="submit" form={formId} icon={busy ? <Throbber /> : <Play size={14} fill="currentColor" />} disabled={busy || saving || blocked || edition?.own.unavailable} className="min-h-11 min-w-28 px-6 max-sm:w-full">
+            {busy ? 'Starting…' : 'Run'}
+          </Button>
+        </div>
+      </section>
+      <p className="px-1 text-[12.5px] leading-snug text-fg-3">You can leave this page. Some runs pause for your input or approval.</p>
+      {!edition && <LatestRuns id={id} recipe={recipe} template={template} />}
+      <aside className="divide-y divide-line border-y border-line">
+        {agents && <LaunchDetail label="In your sessions">{agents}</LaunchDetail>}
+        {recipe.flow && (
+          <LaunchDetail label="How it works">
+            <FlowList flow={recipe.flow} own={!template} onGraph={() => go(template ? `/apps/new?template=${enc(id.slice(4))}` : `/apps/${enc(id)}/edit`)} />
+          </LaunchDetail>
+        )}
       </aside>
     </div>
+  );
+}
+
+function LaunchDetail({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <details className="group [&>section]:rounded-none [&>section]:border-0 [&>section]:bg-transparent [&>section]:px-1 [&>section]:pt-0 [&_h3]:sr-only">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-1 text-[13px] font-medium text-fg-2 hover:text-fg [&::-webkit-details-marker]:hidden">
+        <ChevronRight size={14} className="text-fg-3 group-open:rotate-90" />
+        {label}
+      </summary>
+      {children}
+    </details>
   );
 }
 
@@ -497,29 +552,41 @@ interface OwnPage {
   failed: AppRun | null;
   earlier: AppRun[];
   reload: () => Promise<void>;
+  started: (run: AppRun) => void;
+  unavailable: boolean;
 }
 
 function useOwnPage(id: string, on: boolean): OwnPage {
   const [runs, setRuns] = useState<AppRun[] | null>(null);
-  const load = () =>
-    api<{ runs: AppRun[] }>(`/api/apps/${enc(id)}/runs`).then(
-      (r) => setRuns(r.runs.filter((x) => !x.flow && !x.parent && x.source !== 'chat')),
-      () => setRuns([]),
-    );
+  const [unavailable, setUnavailable] = useState(false);
+  const seq = useRef(0);
+  const load = async () => {
+    const n = ++seq.current;
+    try {
+      const r = await api<{ runs: AppRun[] }>(`/api/apps/${enc(id)}/runs`);
+      if (n !== seq.current) return;
+      setRuns(r.runs.filter((x) => !x.flow && !x.parent && x.source !== 'chat'));
+      setUnavailable(false);
+    } catch {
+      if (n === seq.current) setUnavailable(true);
+    }
+  };
   useEffect(() => {
     if (on) void load();
+    return () => { seq.current++; };
   }, [id, on]);
   useRunEvents((r) => on && r.app === id && !r.flow && !r.parent && void load());
-  return useMemo(() => {
-    if (!runs) return { last: undefined, active: null, failed: null, earlier: [], reload: load };
-    const done = runs.filter((r) => r.status === 'done');
-    const last = done[0] ?? null;
-    const active = runs.find((r) => isActive(r.status)) ?? null;
-    const ended = runs.find((r) => !isActive(r.status)) ?? null;
-    const failed = ended && ended.status !== 'done' && (!last || ended.createdAt > last.createdAt) ? ended : null;
-    return { last, active, failed, earlier: done.slice(1, 6), reload: load };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [runs]);
+  // Keep Update disabled from the POST until the first event or history refresh catches up.
+  const started = (run: AppRun) => {
+    setRuns((current) => [run, ...(current ?? []).filter((r) => r.id !== run.id)]);
+    void load();
+  };
+  const done = runs?.filter((r) => r.status === 'done') ?? [];
+  const last = runs ? done[0] ?? null : undefined;
+  const active = runs?.find((r) => isActive(r.status)) ?? null;
+  const ended = runs?.find((r) => !isActive(r.status));
+  const failed = ended && ended.status !== 'done' && (!last || ended.createdAt > last.createdAt) ? ended : null;
+  return { last, active, failed, earlier: done.slice(1, 6), reload: load, started, unavailable };
 }
 
 /** What a run is doing now, in a line: its step running, else how it stands. */
@@ -542,10 +609,10 @@ function NowLine({ id, template }: { id: string; template: boolean }) {
 }
 
 /** A run of an app's main flow from its own page, with the answers kept as its settings. */
-async function runFromPage(id: string, home: HomeSettings | undefined, after: () => void) {
+async function runFromPage(id: string, home: HomeSettings | undefined, after: (run: AppRun) => void) {
   try {
-    await post<{ run: AppRun }>(`/api/apps/${enc(id)}/runs`, { inputs: home?.inputs ?? {}, source: 'screen', lang: currentLang() });
-    after();
+    const r = await post<{ run: AppRun }>(`/api/apps/${enc(id)}/runs`, { inputs: home?.inputs ?? {}, source: 'screen', lang: currentLang() });
+    after(r.run);
   } catch (e) {
     toastError(e);
   }
@@ -562,9 +629,9 @@ function UpdateButton({ id, own, home }: { id: string; own: OwnPage; home?: Home
       size="sm"
       variant="secondary"
       icon={working ? <Throbber /> : <RefreshCw size={14} />}
-      disabled={working}
+      disabled={working || own.unavailable}
       title={own.last ? `Last updated ${timeAgo(own.last.endedAt ?? own.last.createdAt)} ago` : undefined}
-      onClick={() => (setBusy(true), void runFromPage(id, home, own.reload).finally(() => setBusy(false)))}
+      onClick={() => (setBusy(true), void runFromPage(id, home, own.started).finally(() => setBusy(false)))}
     >
       <span className="max-sm:hidden">{working ? 'Updating…' : 'Update'}</span>
     </Button>
@@ -670,6 +737,8 @@ function HomeSettingsPanel({ id, recipe, template, home, onSaved, keys, onKeys }
         <div className="mt-1 border-t border-line px-2 pt-3 pb-1">
           <AppForm
             fields={fields}
+            idPrefix="settings-fld"
+            own={!template}
             values={values}
             files={{}}
             errors={errors}
@@ -685,7 +754,7 @@ function HomeSettingsPanel({ id, recipe, template, home, onSaved, keys, onKeys }
               variant="primary"
               disabled={(!changed && !typed) || saving}
               onClick={async () => {
-                const errs = formErrors(fields, values, {});
+                const errs = formErrors(fields, values, {}, template ? id : undefined);
                 setErrors(errs);
                 if (Object.keys(errs).length) return;
                 if (changed && !(await save({ inputs: Object.fromEntries(fields.map((f) => [f.id, String(values[f.id] ?? '')])) }))) return;
@@ -746,50 +815,22 @@ function firstLine(recipe: AppDef | AppTemplate, r: AppRun): string {
  * its main flow (`last`), and its events, with everything an owner's page may do. Above it, the run working now; with
  * no run yet, what it is and a button that makes the first; under it, the earlier ones.
  */
-function HomeView({ id, recipe, template, view, home, own, onHome }: { id: string; recipe: AppDef | AppTemplate; template: boolean; view?: Record<string, unknown>; home?: HomeSettings; own: OwnPage; onHome: (h: HomeSettings) => void }) {
+function HomeView({ id, recipe, template, view, own, launch }: { id: string; recipe: AppDef | AppTemplate; template: boolean; view?: Record<string, unknown>; own: OwnPage; launch: ReactNode }) {
   const info = useAppInfo(id, recipe);
-  const [starting, setStarting] = useState(false);
-  // Before the first one, its questions as an ordinary app's form has them: those it cannot do without that its settings
-  // leave empty (your venues, your name), and those filled in from About you or your last answer that are needed, to see
-  // (a needed one stays in the form, filled in); the others filled in from About you fold into one line until Change.
-  const started = new Set(home?.started ?? []);
-  const filled = (f: AppField) => !!String(home?.inputs[f.id] ?? '').trim();
-  const needs = recipe.fields.filter((f) => f.required && f.type !== 'file' && (!filled(f) || started.has(f.id)));
-  const fromAbout = recipe.fields.filter((f) => f.from && !f.required && f.type !== 'file' && started.has(f.id) && filled(f));
-  const [unfolded, setUnfolded] = useState(false);
-  const asked = recipe.fields.filter((f) => needs.includes(f) || (unfolded && fromAbout.includes(f)));
-  const [values, setValues] = useState<FormValues>(() => ({ ...initialValues(recipe.fields), ...home?.inputs }));
-  // Its settings may come after the page: what they hold fills in what was not typed yet.
-  const typed = useRef<Set<string>>(new Set());
-  useEffect(() => {
-    if (home) setValues((v) => ({ ...v, ...Object.fromEntries(Object.entries(home.inputs).filter(([k]) => !typed.current.has(k))) }));
-  }, [home]);
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const first = async () => {
-    let settings = home;
-    if (asked.length) {
-      const errs = formErrors(asked, values, {});
-      setErrors(errs);
-      if (Object.keys(errs).length) return;
-      try {
-        // Kept as its settings; an answer that is what it started from keeps following About you (the server leaves it out).
-        settings = (await put<{ home: HomeSettings }>(`/api/apps/${enc(id)}/home`, { inputs: Object.fromEntries(asked.map((f) => [f.id, String(values[f.id] ?? '')])) })).home;
-        onHome(settings);
-      } catch (e) {
-        return toastError(e);
-      }
-    }
-    setStarting(true);
-    await runFromPage(id, settings, own.reload).finally(() => setStarting(false));
-  };
   // The keys one of its flows needs, asked for here when it ran without them (Sync with Zotero, say).
   const [keys, setKeys] = useState<KeyState[] | null>(null);
   // An app whose page is a place to work with what it keeps (the Reading list) shows it at once, with no edition to update.
   const editions = updatable(recipe);
   const keeps = !!recipe.data && Object.keys(recipe.data).length > 0;
   const atOnce = keeps && !editions;
+  const retry = own.unavailable && (
+    <div role="alert" className="mb-4 flex flex-wrap items-center justify-center gap-3 text-[13px] text-fg-2">
+      Could not load this app’s runs.
+      <Button size="sm" onClick={() => void own.reload()}>Try again</Button>
+    </div>
+  );
   if (own.last === undefined)
-    return (
+    return retry || (
       <div className="flex justify-center py-20 text-fg-3">
         <Throbber size={28} />
       </div>
@@ -819,6 +860,7 @@ function HomeView({ id, recipe, template, view, home, own, onHome }: { id: strin
   );
   return (
     <div className="mx-auto max-w-[1040px] px-4 py-6 sm:px-6">
+      {retry}
       {working}
       {failed}
       {keys && (
@@ -829,35 +871,7 @@ function HomeView({ id, recipe, template, view, home, own, onHome }: { id: strin
       {own.last || atOnce ? (
         <AppView ui={recipe.ui!} name={recipe.name} description={recipe.description} appId={id} on="app" last={own.last} answer={recipe.answer} view={view} info={info} can={['keep', 'run', 'start', 'data', 'experiments']} assets={recipe.assets} translate={template} keeps={keeps} onKeys={setKeys} />
       ) : (
-        !own.active && (
-          <div className="mx-auto flex max-w-[560px] flex-col items-center py-10 text-center sm:py-16">
-            <AppIcon icon={recipe.icon} color={recipe.color} size={64} />
-            <h2 className="mt-4 text-[22px] font-semibold tracking-tight" translate={template ? undefined : 'no'}>
-              {recipe.name}
-            </h2>
-            <p className="mt-1.5 text-[14.5px] leading-relaxed text-fg-2" translate={template ? undefined : 'no'}>
-              {recipe.description}
-            </p>
-            {(asked.length > 0 || fromAbout.length > 0) && (
-              <div className="mt-6 w-full rounded-2xl border border-line bg-panel px-5 py-4 text-left">
-                {asked.length > 0 && <AppForm fields={asked} values={values} files={{}} errors={errors} disabled={starting} onChange={(k, v) => (typed.current.add(k), setValues((x) => ({ ...x, [k]: v })), errors[k] && setErrors((e) => ({ ...e, [k]: '' })))} onFile={() => {}} />}
-                {!unfolded && <FoldedLine fields={fromAbout} values={values} onChange={() => setUnfolded(true)} className={asked.length ? 'mt-4' : undefined} />}
-              </div>
-            )}
-            <Button variant="primary" icon={starting ? <Throbber /> : <Play size={14} fill="currentColor" />} disabled={starting} className="mt-6 h-10 px-5" onClick={() => void first()}>
-              Make the first one
-            </Button>
-            {home && (
-              <label className="mt-5 flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-2.5 text-left">
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[13.5px] font-medium">Update automatically</span>
-                  <span className="block text-[12px] text-fg-3">{whenLine(home.daily)}</span>
-                </span>
-                <Switch label="Update automatically" on={home.daily.on} onChange={(on) => void put<{ home: HomeSettings }>(`/api/apps/${enc(id)}/home`, { daily: { on } }).then((r) => onHome(r.home), toastError)} />
-              </label>
-            )}
-          </div>
-        )
+        !own.active && launch
       )}
       {editions && own.earlier.length > 0 && (
         <section className="mt-8 border-t border-line pt-4">
@@ -942,9 +956,24 @@ export function AppPage({ id, tab, again, prefill }: { id: string; tab: Tab; aga
   const [saving, setSaving] = useState(false);
   const more = useRef<HTMLButtonElement>(null);
   const [ask, confirmNode] = useConfirm();
-  const load = () => api<AppDetail>(`/api/apps/${enc(id)}`).then(setD, (e) => setErr((e as Error).message));
+  const request = useRef(0);
+  const load = async () => {
+    const n = ++request.current;
+    try {
+      const detail = await api<AppDetail>(`/api/apps/${enc(id)}`);
+      if (n === request.current) {
+        setD(detail);
+        setErr('');
+      }
+    } catch (e) {
+      if (n !== request.current) return;
+      if (d) toastError(e);
+      else setErr((e as Error).message);
+    }
+  };
   useEffect(() => {
-    load();
+    void load();
+    return () => { request.current++; };
   }, [id]);
   // While its packages install, the line about them follows along.
   useEffect(() => {
@@ -1002,8 +1031,8 @@ export function AppPage({ id, tab, again, prefill }: { id: string; tab: Tab; aga
   useEffect(() => {
     if (id === EXPLORE_ID && own.last) sawExplore();
   }, [id, own.last]);
-  const [home, setHome] = useState<HomeSettings | undefined>(undefined);
-  useEffect(() => setHome(d?.home), [d]);
+  const home = d?.home;
+  const setHome = (home: HomeSettings) => setD((detail) => detail ? { ...detail, home } : detail);
   // Whether agents in your sessions may run it: the switch beside its form.
   const agentsOn = template ? d?.agents !== false : d?.app?.agents !== false;
   const agentsCard = recipe && installed && (
@@ -1016,14 +1045,38 @@ export function AppPage({ id, tab, again, prefill }: { id: string; tab: Tab; aga
       onChange={(on) => setD((x) => (x ? (template ? { ...x, agents: on } : x.app ? { ...x, app: { ...x.app, agents: on } } : x) : x))}
     />
   );
-  if (err) return <Empty title="This app could not be opened">{err}</Empty>;
+  const firstEdition = !!(ownPage && recipe && (updatable(recipe) || !Object.keys(recipe.data ?? {}).length) && own.last === null && !own.active);
+  const showForm = installed && tab === 'run' && (ownPage ? firstEdition : !d?.app?.screens?.main || !!again || filled);
+  const launch = recipe && showForm && (
+    <RunTab
+      key={JSON.stringify([id, again, given])}
+      id={id}
+      recipe={recipe}
+      template={template}
+      again={again}
+      given={given}
+      agents={agentsCard}
+      secrets={d?.secrets}
+      starts={d?.starts}
+      runsWith={d?.runsWith}
+      plugins={d?.plugins}
+      onPlugins={load}
+      edition={firstEdition && home ? { home, onHome: setHome, own } : undefined}
+    />
+  );
+  if (err) return (
+    <Empty title="This app could not be opened">
+      <div className="mb-3">{err}</div>
+      <Button onClick={() => void load()}>Try again</Button>
+    </Empty>
+  );
   return (
     <div className="flex h-full min-h-0 flex-col">
       <PageHeader
         back={recipe ? { label: 'All apps', onClick: () => go('/apps') } : undefined}
         title={
-          recipe ? (
-            <span className="flex min-w-0 items-center gap-2.5">
+          showForm && recipe ? (template ? 'Ready-made apps' : 'Your apps') : recipe ? (
+            <span className="flex min-w-0 items-center gap-2.5" translate={template ? undefined : 'no'}>
               <AppIcon icon={recipe.icon} color={recipe.color} size={26} />
               <span className="truncate">{recipe.name}</span>
             </span>
@@ -1166,7 +1219,7 @@ export function AppPage({ id, tab, again, prefill }: { id: string; tab: Tab; aga
         ) : (
           <>
             {/* An app that opens on its own screen or view: the keys it still needs, given here (its form asks for them otherwise). */}
-            {d?.app && tab === 'run' && !again && (pagesFor(d.app.ui, 'app').length > 0 || !!d.app.screens?.main) && keysFor(d.secrets).some((k) => !k.have && !k.optional) && (
+            {d?.app && !showForm && tab === 'run' && !again && (pagesFor(d.app.ui, 'app').length > 0 || !!d.app.screens?.main) && keysFor(d.secrets).some((k) => !k.have && !k.optional) && (
               <div className="mx-auto max-w-[920px] px-4 pt-5 sm:px-6">
                 <AppKeysCard appId={d.app.id} keys={keysFor(d.secrets)} own onSaved={(secrets) => setD((x) => (x ? { ...x, secrets } : x))} />
               </div>
@@ -1191,7 +1244,7 @@ export function AppPage({ id, tab, again, prefill }: { id: string; tab: Tab; aga
               </div>
             )}
             {/* Where its own page, its screen or its rows stand in place of the form, the plugins it needs are said above them (the form says them itself). */}
-            {d?.plugins && installed && (ownPage || tab === 'rows' || (tab === 'run' && !!d.app?.screens?.main && !again && !filled)) && (
+            {d?.plugins && !showForm && installed && (ownPage || tab === 'rows' || (tab === 'run' && !!d.app?.screens?.main && !again && !filled)) && (
               <div className="mx-auto max-w-[920px] px-4 pt-5 sm:px-6">
                 <PluginNotice needs={d.plugins} programs={appPrograms(d.runsWith ? withPick(recipe, d.runsWith.pick) : recipe)} onChanged={load} />
               </div>
@@ -1200,13 +1253,13 @@ export function AppPage({ id, tab, again, prefill }: { id: string; tab: Tab; aga
             {template && !installed && d?.template ? (
               <NotInstalled id={id} t={d.template} onInstalled={load} />
             ) : ownPage ? (
-              <HomeView id={id} recipe={recipe} template={template} view={d?.view} home={home} own={own} onHome={setHome} />
+              <HomeView id={id} recipe={recipe} template={template} view={d?.view} own={own} launch={launch} />
             ) : tab === 'run' && d?.app?.screens?.main && !again && !filled ? (
               <div className="h-full min-h-[420px]">
                 <AppScreen app={d.app} />
               </div>
             ) : (
-              (tab === 'run' || template) && <RunTab key={`${id}:${JSON.stringify(given)}:${d ? 1 : 0}`} id={id} recipe={recipe} template={template} again={again} given={given} agents={agentsCard} secrets={d?.secrets} starts={d?.starts} runsWith={d?.runsWith} plugins={d?.plugins} onPlugins={load} />
+              launch
             )}
             {tab === 'runs' && !template && <RunsTab id={id} app={recipe} def={d?.app} />}
             {tab === 'rows' && d?.app && <BatchTab app={d.app} />}

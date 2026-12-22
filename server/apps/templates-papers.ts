@@ -205,7 +205,6 @@ return { papers: [paper], found: !!r.found, note };`,
           { id: 'found', label: 'Found online', type: 'yesno' },
           { id: 'note', label: 'Note', type: 'text' },
         ],
-        failed: 'agent',
       },
       { id: 'keep', title: 'Keep it in your list', do: 'tool', tool: 'reading_list', with: { op: 'keep', papers: '{{record.papers}}', project: '{{project}}', tags: '{{tags}}', status: '{{status}}' } },
       {
@@ -218,13 +217,14 @@ return { papers: [paper], found: !!r.found, note };`,
           LIST +
           String.raw`// The paper as the list has it now, whether it was new to it, and how many papers the list has.
 const k = obj(input.kept);
-const p = rows(k.papers)[0] || {};
+const p = rows(k.papers)[0];
+if (!p || !p.title) throw new Error('The reading list did not return a saved paper.');
 return {
   title: String(p.title || ''),
   authors: String(p.authors || ''),
   year: Number(p.year) || null,
   venue: String(p.venue || ''),
-  link: /^https?:\/\//.test(String(p.url || '')) ? p.url : null,
+  link: [p.url, p.pdf].find((u) => /^https?:\/\//i.test(String(u || ''))) || null,
   bibtex: String(p.bibtex || ''),
   status: String(p.status || 'To read'),
   tags: list(p.tags),
@@ -247,7 +247,6 @@ return {
           { id: 'count', label: 'Papers in the list', type: 'number' },
           { id: 'note', label: 'Note', type: 'text' },
         ],
-        failed: 'agent',
       },
     ],
     outputs: {
@@ -571,12 +570,12 @@ const p = obj(input.p);
 const g = obj(input.got);
 const cols = list(input.columns).map(String);
 const got = rows(input.cells);
-const low = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+const low = (s) => String(s || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const cells = cols.map((c, i) => {
-  const x = got.find((y) => low(y.column) === low(c)) || (got.length === cols.length ? got[i] : null) || {};
-  return { n: p.n, column: c, answer: String(x.answer || 'Not stated').trim(), where: String(x.where || '').trim() };
+  const x = got.find((y) => y.column === c) || got.find((y) => low(c) && low(y.column) === low(c)) || (got.length === cols.length && !got[i].column ? got[i] : null) || {};
+  return { n: p.n, column: c, answer: String(x.answer ?? '').trim() || 'Not stated', where: String(x.where || '').trim() };
 });
-const read = list(g.parts).length > 0 && got.length > 0;
+const read = list(g.parts).length > 0 && got.some((x) => String(x.answer ?? '').trim());
 const link = /^https?:\/\//.test(String(g.url || '')) ? g.url : /^https?:\/\//.test(String(g.pdf || '')) ? g.pdf : null;
 const why = list(g.notes).join(' ') || (g.found ? 'Its text could not be read.' : 'It was not found.');
 return {
@@ -736,7 +735,7 @@ const REPRODUCE: Draft = {
   tier: 'best',
   description: 'Clones its code, builds the environment, fetches the checkpoints, runs its evaluation and compares the numbers with its table, and reports what it took.',
   fields: [
-    { id: 'paper', label: 'The paper', type: 'text', required: true, placeholder: 'e.g. 2104.08663, a DOI, a link or a title', help: 'A link, an arXiv id, a DOI, a title, or a PDF on this computer' },
+    { id: 'paper', label: 'The paper', type: 'text', placeholder: 'e.g. 2104.08663, a DOI, a link or a title', help: 'A link, an arXiv id, a DOI, a title, or a PDF on this computer' },
     { id: 'upload', label: 'Or upload it', type: 'file', help: 'Its PDF' },
     { id: 'code', label: 'Its code', type: 'text', placeholder: 'e.g. https://github.com/beir-cellar/beir', help: 'A link or a folder on this computer; looked for when you leave it empty' },
     { id: 'target', label: 'What to reproduce', type: 'long', required: true, placeholder: 'e.g. Table 2, the BM25 + monoT5 row on MS MARCO dev' },
@@ -877,7 +876,7 @@ The numbers to match:
 
 The real run: when it needs no GPU and ends within about half an hour, run it here and hand in its numbers. Otherwise, when you have experiment_run (Experiments), start it there and do not wait for it: experiment_run with command, cwd (the work folder), name, gpus (within the limits), hours (the most it may take) and tags (["reproduce", the paper's arXiv id or a short name]); it answers at once with the run's id. Hand in those ids as runs, with wait_hours (how long to wait for them at most, within the limits) and read (where their numbers will be: a file, or the lines of the log that have them). The app then waits for them to end, and an agent finishes from there with your notes. Without experiment_run, run it yourself in the background (nohup, its output to a log in the work folder), look at it every few minutes (sleep between) until it ends, and hand in its numbers.
 
-Before you hand in, write REPRODUCTION.md in the work folder: what you ran, the numbers side by side with the paper's, every change and fix, the time it took, and what is still different and why (with runs still going: what you have so far, the runs' ids, and what is left to do). Hand in the numbers you got for each one above, in the same order (none while its runs go on), the steps you took with their minutes, the fixes, the hours so far, the report's text, the folder and the repository.`,
+Before you hand in, write REPRODUCTION.md in the work folder: what you ran, the numbers side by side with the paper's, every change and fix, the time it took, and what is still different and why (with runs still going: what you have so far, the runs' ids, and what is left to do). Copy each metric and setting exactly from the targets above. Leave missing measurements null, including failed runs. Hand in the numbers you got for each one above, in the same order (none while its runs go on), the steps you took with their minutes, the fixes, the hours so far, the report's text, the folder and the repository.`,
         outputs: [
           { id: 'verdict', label: 'Verdict', type: 'text', description: 'Reproduced, Close, Not reproduced, or Could not run, with the reason in a sentence; empty while its runs go on in Experiments' },
           { id: 'results', label: 'Numbers', type: 'table', columns: [{ id: 'metric', label: 'Metric', type: 'text' }, { id: 'setting', label: 'Row and column', type: 'text' }, { id: 'paper', label: 'The paper’s', type: 'number' }, { id: 'ours', label: 'Ours', type: 'number' }, { id: 'note', label: 'Note', type: 'text' }] },
@@ -920,7 +919,7 @@ The numbers to match:
 The notes so far (REPRODUCTION.md):
 {{work.report}}
 
-Hand in the numbers you got for each one above, in the same order, the verdict, the steps you took after the runs (with their minutes), the fixes you made, and the whole report as it now stands in REPRODUCTION.md.`,
+Copy each metric and setting exactly from the targets above. Leave missing measurements null, including failed runs. Hand in the numbers you got for each one above, in the same order, the verdict, the steps you took after the runs (with their minutes), the fixes you made, and the whole report as it now stands in REPRODUCTION.md.`,
             outputs: [
               { id: 'verdict', label: 'Verdict', type: 'text', required: true, description: 'Reproduced, Close, Not reproduced, or Could not run, with the reason in a sentence' },
               { id: 'results', label: 'Numbers', type: 'table', required: true, columns: [{ id: 'metric', label: 'Metric', type: 'text' }, { id: 'setting', label: 'Row and column', type: 'text' }, { id: 'paper', label: 'The paper’s', type: 'number' }, { id: 'ours', label: 'Ours', type: 'number' }, { id: 'note', label: 'Note', type: 'text' }] },
@@ -938,6 +937,7 @@ Hand in the numbers you got for each one above, in the same order, the verdict, 
         do: 'code',
         language: 'javascript',
         with: {
+          expected: '{{plan.expected}}',
           results: '{{work.results}}',
           after: '{{finish.results}}',
           verdict: '{{work.verdict}}',
@@ -957,28 +957,44 @@ Hand in the numbers you got for each one above, in the same order, the verdict, 
           String.raw`// Each number beside the paper's, the difference, and whether it is close enough: within half a point on a 0-100 scale
 // (0.005 on a 0-1 scale), within 2% for larger numbers (times, counts); reproduced when all are. With runs that went on in
 // Experiments, the numbers and the report are those of the agent that finished it, and the runs' time counts in the hours.
-const later = rows(input.after).length > 0;
-const results = rows(later ? input.after : input.results).map((x) => {
-  const paper = typeof x.paper === 'number' ? x.paper : Number(x.paper);
-  const ours = typeof x.ours === 'number' ? x.ours : Number(x.ours);
-  const both = isFinite(paper) && isFinite(ours) && x.paper !== null && x.ours !== null;
-  const diff = both ? Math.round((ours - paper) * 10000) / 10000 : null;
-  const tol = Math.abs(paper) <= 1 && Math.abs(ours) <= 1 ? 0.005 : Math.abs(paper) <= 100 ? 0.5 : Math.abs(paper) * 0.02;
-  return { metric: String(x.metric || ''), setting: String(x.setting || ''), paper: both || isFinite(paper) ? paper : null, ours: isFinite(ours) && x.ours !== null ? ours : null, difference: diff, close: both ? Math.abs(diff) <= tol : false, note: String(x.note || '') };
+const ids = list(input.runs).map(String).filter(Boolean);
+const observed = rows(ids.length || rows(input.after).length ? input.after : input.results);
+const number = (v) => {
+  if (typeof v === 'string' && /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(v.trim())) v = Number(v);
+  return Number.isFinite(v) ? v : null;
+};
+// Match by the paper's row and column, never by position. Preserve direct comparisons for older recipes.
+const key = (x) => JSON.stringify([x.metric, x.setting].map((v) => String(v || '').trim().replace(/\s+/g, ' ').toLowerCase()));
+const planned = 'expected' in input;
+const targets = planned ? rows(input.expected) : observed;
+const results = targets.map((target) => {
+  const matches = planned ? observed.filter((x) => key(x) === key(target)) : [target];
+  const x = matches.length === 1 ? matches[0] : {};
+  const paper = number(planned ? target.value : target.paper);
+  const ours = number(x.ours);
+  const both = paper !== null && ours !== null;
+  const delta = both ? ours - paper : null;
+  const diff = both ? Number(delta.toPrecision(12)) : null;
+  const tol = Math.abs(paper) <= 1 ? 0.005 : Math.abs(paper) <= 100 ? 0.5 : Math.abs(paper) * 0.02;
+  const close = both && Math.abs(delta) <= tol + Number.EPSILON * Math.max(1, Math.abs(paper));
+  const note = [target.where, matches.length > 1 ? 'Multiple measurements for this cell.' : x.note].filter(Boolean).join(' · ');
+  return { metric: String(target.metric || ''), setting: String(target.setting || ''), paper, ours, difference: diff, close, note };
 });
 const close = results.filter((x) => x.close).length;
-const matched = results.length > 0 && close === results.length;
-// The runs in Experiments: from the first start to the last end.
+const assessment = String(input.final || input.verdict || '').trim();
+const negative = /^(not reproduced|could not run|close\b|failed\b)/i.test(assessment);
 const ran = rows(obj(input.waited).runs);
+const complete = ids.every((id) => ran.some((r) => r.id === id && r.status === 'done'));
+const matched = results.length > 0 && close === results.length && !negative && complete && (!planned || new Set(targets.map(key)).size === targets.length);
+// The runs in Experiments: from the first start to the last end.
 const starts = ran.map((r) => Number(r.startedAt)).filter((t) => t > 0);
 const ends = ran.map((r) => Number(r.endedAt)).filter((t) => t > 0);
 const runMinutes = starts.length && ends.length ? Math.max(0, Math.round((Math.max.apply(null, ends) - Math.min.apply(null, starts)) / 60000)) : null;
-const ids = list(input.runs).map(String).filter(Boolean);
-const all = rows(input.steps).concat(ids.length ? [{ step: 'Ran in Experiments (' + ids.length + (ids.length === 1 ? ' run' : ' runs') + ')', minutes: runMinutes, ok: ran.length ? ran.every((r) => r.status === 'done') : true, note: ran.map((r) => (r.name || r.id) + ': ' + r.status).join(', ') }] : []).concat(rows(input.later));
+const all = rows(input.steps).concat(ids.length ? [{ step: 'Ran in Experiments (' + ids.length + (ids.length === 1 ? ' run' : ' runs') + ')', minutes: runMinutes, ok: complete, note: ran.map((r) => (r.name || r.id) + ': ' + r.status).join(', ') }] : []).concat(rows(input.later));
 const steps = all.map((s, i) => ({ n: i + 1, step: String(s.step || ''), minutes: Number(s.minutes) || null, ok: s.ok !== false, note: String(s.note || '') }));
 const hours = Math.round(((Number(input.hours) || 0) + (runMinutes || 0) / 60 + rows(input.later).reduce((t, s) => t + (Number(s.minutes) || 0), 0) / 60) * 10) / 10;
 const fixes = list(input.fixes).concat(list(input.more)).map(String).filter((f, i, a) => f && a.indexOf(f) === i);
-const verdict = String(input.final || input.verdict || (matched ? 'Reproduced' : results.length ? 'Not reproduced' : 'Could not run'));
+const verdict = matched ? assessment || 'Reproduced' : negative ? assessment : results.some((x) => x.difference !== null) ? 'Not reproduced' : 'Could not run';
 const summary = results.length ? close + ' of ' + results.length + ' numbers within reach of the paper’s' + (matched ? ': reproduced.' : '.') : 'No numbers came out to compare.';
 return { results, matched, summary, steps, verdict, fixes, hours: hours || null, report: String(input.finished || input.report || ''), runs: ids };`,
         outputs: [
@@ -992,7 +1008,6 @@ return { results, matched, summary, steps, verdict, fixes, hours: hours || null,
           { id: 'report', label: 'Report', type: 'markdown' },
           { id: 'runs', label: 'Its runs in Experiments', type: 'list' },
         ],
-        failed: 'agent',
       },
     ],
     outputs: {
@@ -1088,7 +1103,7 @@ const REVIEWER_SIMULATOR: Draft = {
   category: 'Writing',
   description: 'Reviews your draft on the venue’s own form and scores, and lists the baselines and ablations reviewers will ask for, the most dangerous first.',
   fields: [
-    { id: 'paper', label: 'Your paper', type: 'text', required: true, placeholder: 'e.g. ~/papers/draft/main.pdf, or the LaTeX project’s folder', help: 'A PDF, a .tex file or a LaTeX project’s folder on this computer, or a link' },
+    { id: 'paper', label: 'Your paper', type: 'text', placeholder: 'e.g. ~/papers/draft/main.pdf, or the LaTeX project’s folder', help: 'A PDF, a .tex file or a LaTeX project’s folder on this computer, or a link' },
     { id: 'upload', label: 'Or upload it', type: 'file', help: 'Its PDF' },
     { id: 'venue', label: 'The venue', type: 'choice', remember: true, options: VENUE_NAMES, default: 'ACL Rolling Review', help: 'Each on its own review form (as of 2025: forms change a little each year)' },
     { id: 'reviewers', label: 'How many reviewers', type: 'number', default: '3', help: '1 to 5' },
@@ -1194,7 +1209,8 @@ who.forEach((w, i) => {
   const pick = (id) => sc.find((s) => String(s.id).toLowerCase() === id);
   for (const s of scales) {
     const x = pick(s.id);
-    const v = x ? Math.max(s.min, Math.min(s.max, Number(x.score))) : null;
+    const score = x && (typeof x.score === 'number' || (typeof x.score === 'string' && x.score.trim())) ? Number(x.score) : NaN;
+  const v = Number.isFinite(score) ? Math.max(s.min, Math.min(s.max, score)) : null;
     if (v !== null && isFinite(v)) scores.push({ n: w.n, label: s.label, score: v, min: s.min, max: s.max });
   }
   const ov = scales.find((s) => s.id === input.overall);
@@ -1268,11 +1284,11 @@ return { cards, scores, text: parts.join('\n\n'), average };`,
           String.raw`// The weaknesses by how likely each sinks the paper (High, then Medium, then Low, as ranked within each), the asks as
 // ranked, numbered; and every review with the meta-review as one text, for answering them.
 const rank = { high: 0, medium: 1, low: 2 };
-const risks = rows(input.risks)
+const risks = rows(input.risks).filter((x) => String(x.weakness || '').trim())
   .map((x, i) => ({ x, i, r: rank[String(x.likelihood || '').trim().toLowerCase()] ?? 1 }))
   .sort((a, b) => a.r - b.r || a.i - b.i)
-  .map((y, i) => ({ n: i + 1, weakness: String(y.x.weakness || ''), why: String(y.x.why || ''), likelihood: String(y.x.likelihood || 'Medium'), fix: String(y.x.fix || '') }));
-const asks = rows(input.asks).map((x, i) => ({ n: i + 1, kind: String(x.kind || ''), what: String(x.what || ''), why: String(x.why || ''), effort: String(x.effort || '') }));
+  .map((y, i) => ({ n: i + 1, weakness: String(y.x.weakness || ''), why: String(y.x.why || ''), likelihood: ['High', 'Medium', 'Low'][y.r], fix: String(y.x.fix || '') }));
+const asks = rows(input.asks).filter((x) => String(x.what || '').trim()).map((x, i) => ({ n: i + 1, kind: String(x.kind || ''), what: String(x.what || ''), why: String(x.why || ''), effort: String(x.effort || '') }));
 const reviews = '# Reviews (' + input.venue + ', simulated)\n\n' + String(input.text || '') + '\n\n## Meta-review\n\n' + String(input.verdict || '') + '\n\n' + String(input.meta || '');
 return { risks, asks, reviews };`,
         outputs: [
@@ -1637,10 +1653,10 @@ From the paper:
 const items = rows(input.items);
 const drafts = list(input.drafts);
 const words = input.unit === 'words';
-const size = (t) => (words ? (String(t).match(/\S+/g) || []).length : String(t).length);
+const size = (t) => (words ? (String(t).match(/\S+/g) || []).length : Array.from(String(t)).length);
 const points = items.map((it, i) => {
   const d = obj(drafts[i]);
-  const reply = String(d.reply || '');
+  const reply = String(d.reply || '').trim();
   return { n: it.n, point: it.point, kind: String(d.kind || it.kind), reviewers: it.reviewers, ids: it.ids, quotes: it.quotes, reply, length: size(reply), budget: Number(it.budget) || 0, cites: list(d.cites).join(', '), experiment: String(d.experiment || '').trim(), change: String(d.change || '').trim() };
 });
 const none = /^(none|n\/a|no|nothing|-)?\.?$/i;
@@ -1658,7 +1674,7 @@ const rebuttal = input.per === 'all' || per.length < 2 ? points.map((p) => '**' 
 const total = size(rebuttal);
 const reviewers = per.map((r) => ({ reviewer: r.reviewer, points: r.points, length: r.length, limit: input.per === 'reviewer' ? n : null, over: input.per === 'reviewer' && n > 0 && r.length > n }));
 const by = (k) => points.filter((p) => p.kind === k).length;
-const summary = points.length + ' points from ' + per.length + ' reviewer' + (per.length === 1 ? '' : 's') + ': ' + [[by('Misread'), 'misread'], [by('Needs an experiment'), 'need an experiment'], [by('Needs words'), 'need words'], [by('Minor'), 'minor']].filter((x) => x[0]).map((x) => x[0] + ' ' + x[1]).join(', ') + '.';
+const summary = points.length + (points.length === 1 ? ' point from ' : ' points from ') + per.length + ' reviewer' + (per.length === 1 ? '' : 's') + ': ' + [[by('Misread'), 'misread'], [by('Needs an experiment'), 'need an experiment'], [by('Needs words'), 'need words'], [by('Minor'), 'minor']].filter((x) => x[0]).map((x) => x[0] + ' ' + x[1]).join(', ') + '.' + (input.per === 'all' && n > 0 && total > n ? ' Over the limit by ' + (total - n) + ' ' + input.unit + '.' : '');
 return { points: points.map(({ ids, experiment, change, ...p }) => p), experiments, changes, rebuttal, reviewers, summary, total, over: input.per === 'all' && n > 0 && total > n };`,
         outputs: [
           { id: 'points', label: 'Points raised', type: 'table', columns: POINT_COLS },
@@ -1769,7 +1785,7 @@ const PAPER_TO_TALK: Draft = {
   tier: 'standard',
   description: 'Slides from your paper with its real figures and equations, timed, with notes; an A0 poster; a thread for X, Bluesky and LinkedIn; and a project page.',
   fields: [
-    { id: 'paper', label: 'Your paper', type: 'text', required: true, placeholder: 'e.g. ~/papers/colbert (its LaTeX project), a PDF or a link', help: 'Its LaTeX project’s folder is best, for its figures; or a .tex file, a PDF, an arXiv id or a link' },
+    { id: 'paper', label: 'Your paper', type: 'text', placeholder: 'e.g. ~/papers/colbert (its LaTeX project), a PDF or a link', help: 'Its LaTeX project’s folder is best, for its figures; or a .tex file, a PDF, an arXiv id or a link' },
     { id: 'upload', label: 'Or upload it', type: 'file' },
     { id: 'minutes', label: 'The talk’s length, in minutes', type: 'number', default: '15' },
     { id: 'audience', label: 'Audience', type: 'choice', options: ['Researchers in the field', 'Researchers in other fields', 'A general audience'], default: 'Researchers in the field' },
@@ -1957,7 +1973,8 @@ ${paperParts('paper_read', 2)}`,
 const made = [];
 const add = (what, v) => {
   const x = obj(v);
-  if (x.page) made.push({ what, title: String(x.title || what), page: String(x.page).replace(/^.*\/pages\//, ''), note: String(x.note || '') });
+  const page = String(x.page || '').trim().replace(/^.*\/pages\//, '').split(/[?#]/)[0];
+  if (/^[\w-]+$/.test(page)) made.push({ what, title: String(x.title || what), page, note: String(x.note || '') });
 };
 add('Slides', input.slides);
 add('Poster', input.poster);
@@ -2126,7 +2143,7 @@ return { width, height, font, size, style, palette, said };`,
 5. Save each as a vector PDF (no PNG for plots; rasterize only a huge scatter, with rasterized=True), then check its fonts with pdffonts: all embedded, none of Type 3. Fix what is not.
 6. Run them (with the environment they need; say so if their data is not here), and render each new PDF to a PNG for "after".
 
-Hand in each figure: its name, its before and after pictures (the PNGs' paths), its new PDF's path and what changed; the changes in all; what pdffonts said; the path of paper.mplstyle; and a short summary.`,
+Report a PDF or preview only if the file was created and opened successfully. Give the font check for each PDF and flag any unchecked or failed file in the summary. Leave missing paths empty. Hand in each figure: its name, its before and after pictures (the PNGs' paths), its new PDF's path and what changed; the changes in all; what pdffonts said; the path of paper.mplstyle; and a short summary.`,
         outputs: [
           { id: 'figures', label: 'Figures', type: 'table', required: true, columns: FIGURE_COLS },
           { id: 'changes', label: 'What changed', type: 'list', required: true },

@@ -97,7 +97,7 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-answers.webp" alt="The Trip planner app's answer: four days in Lisbon on a map, day by day" />
       <p><b><a href="docs/guide/10-apps.md">Answers you can use</a></b><br />
-      232 dynamic UIs (charts, maps, tables, quizzes, code you can run) and 46 ready-made apps that open their answer in a view of their own.</p>
+      232 dynamic UIs and 46 ready-made apps grouped by task. Search by question or result, try an example, then refine the answer in place.</p>
     </td>
   </tr>
   <tr>

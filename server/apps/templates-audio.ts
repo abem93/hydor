@@ -205,20 +205,50 @@ Sources (each with its file or path):
   },
 ];
 
+// Keep the script readable when the person chooses to skip paid audio. Older runs have only the text.
+const transcript = String.raw`<div class="transcript">
+  {{#result.script}}<article>
+    <header><b>{{speaker}}</b>{{#manner}}<span>{{manner}}</span>{{/manner}}</header>
+    <p>{{text}}</p>
+    {{#source}}<small>{{source}}</small>{{/source}}
+  </article>{{/result.script}}
+  {{^result.script}}<p>{{result.dialogue}}</p>{{/result.script}}
+</div>`;
+
+const transcriptCss = String.raw`
+.transcript { display: grid; gap: 10px; }
+article { padding: 14px 16px; border-radius: var(--n-radius); background: var(--n-card); border: 1px solid var(--n-line); }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14px; }
+b { color: var(--n-accent); }
+header span, small { color: var(--n-muted); font-size: 12.5px; }
+p { margin: 6px 0 0; white-space: pre-wrap; line-height: 1.55; }
+small { display: block; margin-top: 10px; border-top: 1px solid var(--n-line); padding-top: 8px; }
+`;
+
 export const AUDIO_VIEWS: Record<string, AppUi> = {
   'podcast-studio': {
     pages: [
-      { id: 'listen', title: 'Listen', blocks: [{ element: 'head' }, { title: 'The audio', element: 'audio', data: 'result.audio', if: 'result.audio' }, { element: 'nosound', if: '!result.audio' }] },
-      { id: 'script', title: 'Conversation script', blocks: [{ element: 'script-table' }, { element: 'copy' }] },
-      { id: 'sources', title: 'Sources used', blocks: [{ element: 'report', if: 'result.report' }, { element: 'used' }] },
+      {
+        id: 'listen',
+        title: 'Listen',
+        blocks: [
+          { element: 'head' },
+          { title: 'The audio', element: 'audio', data: 'result.audio', if: 'result.audio' },
+          { element: 'nosound', if: '!result.audio' },
+          { element: 'copy', if: 'result.dialogue' },
+          { element: 'script-table', if: '!result.audio' },
+        ],
+      },
+      { id: 'script', title: 'Conversation script', blocks: [{ element: 'copy', if: 'result.dialogue' }, { element: 'script-table' }] },
+      { id: 'sources', title: 'Sources used', blocks: [{ element: 'used', if: 'result.sources' }, { element: 'report', if: 'result.report' }] },
     ],
     elements: {
       head: { html: '<h2>{{result.title}}</h2>' },
-      nosound: { html: '<p>No audio was made: it is made only after you have read the script and said yes. Run the app again with <b>Make the audio too</b> on to get it.</p>' },
-      'script-table': { html: '<h3>Script</h3><p>{{result.dialogue}}</p>' },
-      copy: { html: '<button data-event="copy">Copy the script</button>' },
+      nosound: { html: '<p class="n-muted">No audio was made: it is made only after you have read the script and said yes. Run the app again with <b>Make the audio too</b> on to get it.</p>' },
+      'script-table': { html: transcript, css: transcriptCss },
+      copy: { html: '<button class="n-btn" data-event="copy">Copy the script</button>' },
       report: { html: '<h3>Files in the podcast folder</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">{{result.report}}</p>' },
-      used: { html: '<h3>Sources used</h3><p>{{result.sources|join}}</p>' },
+      used: { html: '<h3>Sources used</h3><ul>{{#result.sources}}<li>{{.}}</li>{{/result.sources}}</ul>' },
     },
     events: { copy: [{ do: 'copy', text: '{{result.dialogue}}' }] },
   },

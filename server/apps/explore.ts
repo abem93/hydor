@@ -594,7 +594,7 @@ const STYLE = String.raw`
 .story h3 a { color: inherit; text-decoration: none; }
 .story h3 a:hover { text-decoration: underline; text-decoration-color: var(--tc, var(--n-accent)); text-underline-offset: 3px; }
 .sum { margin: 0 0 8px; font-size: 14.5px; line-height: 1.55; }
-.why { margin: 0 0 10px; padding-left: 10px; border-left: 2px solid var(--tc, var(--n-accent)); font-size: 13.5px; line-height: 1.45; font-style: italic; color: var(--n-muted); }
+.why { margin: 0 0 10px; padding-left: 10px; border-left: 2px solid var(--tc, var(--n-accent)); font-size: 13.5px; line-height: 1.45; font-weight: 500; color: var(--n-muted); }
 .acts { display: flex; align-items: center; gap: 10px; margin: auto 0 0; font-size: 12.5px; }
 .more { padding: 3px 10px; border: 1px solid var(--n-line); border-radius: 999px; background: none; color: var(--n-muted); font: inherit; font-size: 12.5px; cursor: pointer; }
 .more:hover { color: var(--n-fg); border-color: var(--n-accent); }
@@ -629,7 +629,7 @@ h1 { margin: 16px 0 8px; font-family: var(--serif); font-size: clamp(26px, 4.6vw
 @media (max-width: 640px) {
   h1 { margin-top: 12px; }
   /* The topics in one line that scrolls sideways. */
-  .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; }
 }

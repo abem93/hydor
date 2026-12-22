@@ -14,6 +14,9 @@ const CARD = String.raw`
 .c { display: flex; flex-direction: column; gap: 6px; width: 100%; height: 100%; min-width: 0; box-sizing: border-box; padding: 13px 15px; border: 1px solid var(--n-line); border-radius: var(--n-radius); background: var(--n-card); color: inherit; font: inherit; text-align: left; }
 button.c:hover, a.c:hover { border-color: var(--n-accent); }
 .c h3 { margin: 0; font-size: 15.5px; line-height: 1.35; }
+.c p:empty, .c .tag:empty, .c .tags:empty { display: none; }
+.c .meta > span + span::before { content: " · "; }
+.c .pic { max-height: 180px; }
 .c p { margin: 0; font-size: 14px; line-height: 1.5; }
 .muted { color: var(--n-muted); font-size: 13px; }
 .tag { align-self: flex-start; padding: 1px 9px; border-radius: 999px; background: var(--n-accent-soft); color: var(--n-accent); font-size: 12px; font-weight: 600; }
@@ -59,8 +62,8 @@ const WEATHER: AppUi = {
         { element: 'wx-now' },
         { title: 'Best days', element: 'wx-best', data: 'result.best', each: true, layout: 'row', if: 'result.best' },
         { title: 'Day by day', element: 'wx-day', data: 'result.days', each: true, layout: 'row', empty: 'No forecast' },
-        { title: 'Highs and lows', element: 'plot', data: 'result.days', width: 'half', with: { kind: 'line', x: 'date', y: ['high', 'low'], height: 260 } },
-        { title: 'Chance of rain, %', element: 'plot', data: 'result.days', width: 'half', with: { kind: 'bar', x: 'date', y: 'chance', height: 260 } },
+        { title: 'Highs and lows', element: 'plot', data: 'result.days', if: 'result.days|unique:high', width: 'half', with: { kind: 'line', x: 'date', y: ['high', 'low'], height: 260 } },
+        { title: 'Chance of rain, %', element: 'plot', data: 'result.days', if: 'result.days|unique:chance', width: 'half', with: { kind: 'bar', x: 'date', y: 'chance', height: 260 } },
       ],
     },
     {
@@ -87,14 +90,14 @@ const WEATHER: AppUi = {
     'wx-now': {
       description: 'The place, the weather now and the days in a few numbers',
       html: String.raw`<header class="hero">
-  <p class="kicker">Weather · next {{result.days|count}} days</p>
+  <p class="kicker">Weather{{#result.days|count}} · next {{result.days|count}} days{{/result.days}}</p>
   <h1>{{result.place}}</h1>
-  <div class="now">{{#result.now_icon}}<span class="ic">{{result.now_icon}}</span>{{/result.now_icon}}{{#result.now_temp}}<b>{{result.now_temp|number}}{{result.unit}}</b>{{/result.now_temp}}<span class="sky">{{result.now_sky}}{{#result.feels}} · feels like {{result.feels|number}}{{result.unit}}{{/result.feels}}</span></div>
+  <div class="now">{{#result.now_icon}}<span class="ic">{{result.now_icon}}</span>{{/result.now_icon}}{{#result.now_temp|not:}}<b>{{result.now_temp|number}}{{result.unit}}</b>{{/result.now_temp}}<span class="sky">{{result.now_sky}}{{#result.feels|not:}} · feels like {{result.feels|number}}{{result.unit}}{{/result.feels}}</span></div>
   <div class="sum">{{result.summary|markdown}}</div>
   <div class="stats">
-    <div class="stat"><b>{{result.dry}}</b><span>dry days</span></div>
-    {{#result.days|sort:-high|first}}<div class="stat"><b>{{high|number}}{{result.unit}}</b><span>warmest, {{date|weekday}}</span></div>{{/result.days}}
-    {{#result.days|sort:-rain|first}}<div class="stat"><b>{{rain|number}} {{result.rain_unit}}</b><span>wettest, {{date|weekday}}</span></div>{{/result.days}}
+    {{#result.dry|not:}}<div class="stat"><b>{{result.dry}}</b><span>dry days</span></div>{{/result.dry}}
+    {{#result.days|sort:-high|first}}{{#high|not:}}<div class="stat"><b>{{high|number}}{{result.unit}}</b><span>warmest, {{date|weekday}}</span></div>{{/high}}{{/result.days}}
+    {{#result.days|sort:-rain|first}}{{#rain|not:}}<div class="stat"><b>{{rain|number}} {{result.rain_unit}}</b><span>wettest, {{date|weekday}}</span></div>{{/rain}}{{/result.days}}
   </div>
   <div class="acts">
     {{^inputs.days|is:14 days}}<button type="button" class="n-btn" data-event="further">Look 14 days ahead</button>{{/inputs.days}}
@@ -123,7 +126,7 @@ const WEATHER: AppUi = {
     },
     'wx-day': {
       description: 'A day in a tile: its sky, high and low, and the chance of rain; opens the day',
-      html: String.raw`<button type="button" class="d" data-event="open_day"><span class="wd">{{date|weekday:short}}</span><span class="dn">{{date|shortdate}}</span><span class="ic" title="{{sky}}">{{icon}}</span><b>{{high|number}}°</b><span class="lo">{{low|number}}°</span><span class="rain">{{#chance}}💧 {{chance}}%{{/chance}}</span></button>`,
+      html: String.raw`<button type="button" class="d" data-event="open_day"><span class="wd">{{date|weekday:short}}</span><span class="dn">{{date|shortdate}}</span><span class="ic" title="{{sky}}">{{icon}}</span><b>{{#high|not:}}{{high|number}}°{{/high}}</b><span class="lo">{{#low|not:}}{{low|number}}°{{/low}}</span><span class="rain">{{#chance|not:}}💧 {{chance}}%{{/chance}}</span></button>`,
       css: String.raw`
 .d { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 74px; padding: 9px 4px; border: 1px solid var(--n-line); border-radius: var(--n-radius); background: var(--n-card); color: inherit; font: inherit; }
 .d:hover { border-color: var(--n-accent); }
@@ -134,7 +137,7 @@ const WEATHER: AppUi = {
     },
     'wx-hour': {
       description: 'An hour: its sky, temperature and chance of rain',
-      html: String.raw`<div class="h"><span class="t">{{hour}}</span><span class="ic">{{icon}}</span><b>{{temp|number}}°</b><span class="p">{{#chance}}{{chance}}%{{/chance}}</span></div>`,
+      html: String.raw`<div class="h"><span class="t">{{hour}}</span><span class="ic">{{icon}}</span><b>{{temp|number}}°</b><span class="p">{{#chance|not:}}{{chance}}%{{/chance}}</span></div>`,
       css: String.raw`
 .h { display: flex; flex-direction: column; align-items: center; width: 52px; padding: 6px 2px; border-radius: 10px; background: var(--n-soft); }
 .t { color: var(--n-muted); font-size: 11.5px; } .ic { font-size: 19px; } .h b { font-size: 14px; } .p { min-height: 14px; color: var(--n-info); font-size: 11px; }
@@ -147,7 +150,7 @@ const WEATHER: AppUi = {
   <h2>{{icon}} {{date|weekday}}: {{sky}}</h2>
   <div class="grid">
     <div><span>High and low</span><b>{{high|number}}° / {{low|number}}°</b></div>
-    <div><span>Rain</span><b>{{rain|number}} {{result.rain_unit}}{{#chance}} · {{chance}}%{{/chance}}</b></div>
+    <div><span>Rain</span><b>{{rain|number}} {{result.rain_unit}}{{#chance|not:}} · {{chance}}%{{/chance}}</b></div>
     <div><span>Wind</span><b>{{wind}} {{result.wind_unit}}</b></div>
     <div><span>UV index</span><b>{{uv|number}}</b></div>
     <div><span>Sunrise and sunset</span><b>{{sunrise}} · {{sunset}}</b></div>
@@ -184,7 +187,7 @@ li { position: relative; padding-left: 22px; font-size: 14.5px; line-height: 1.4
     open_best: [{ do: 'page', page: 'day', item: '{{result.days|where:date=$date|first}}' }],
     further: [{ do: 'again', confirm: 'Look 14 days ahead? It is a new run.', inputs: { days: '14 days' } }],
     units: [{ do: 'again', inputs: { units: '{{event.v}}' } }],
-    copy: [{ do: 'copy', text: '{{result.place}}\n{{result.summary}}\n{{#result.days}}{{date}}: {{sky}}, {{high}}° / {{low}}°{{#chance}}, rain {{chance}}%{{/chance}}\n{{/result.days}}' }],
+    copy: [{ do: 'copy', text: '{{result.place}}\n{{result.summary}}\n{{#result.days}}{{date}}: {{sky}}, {{high}}° / {{low}}°{{#chance|not:}}, rain {{chance}}%{{/chance}}\n{{/result.days}}' }],
     best_time: [{ do: 'start', confirm: 'Find the best months to go to {{result.place}}? It is a run of its own.', app: 'tpl:best-time-to-visit', inputs: { place: '{{inputs.place}}', units: '{{inputs.units}}' } }],
   },
 };
@@ -198,10 +201,10 @@ const BEST_TIME: AppUi = {
       title: 'Month by month',
       blocks: [
         { element: 'bt-hero' },
-        { title: 'How each month suits it (out of 100)', element: 'bt-strip', data: 'result.months' },
-        { title: 'Highs and lows', element: 'plot', data: 'result.months', with: { kind: 'line', x: 'month', y: ['high', 'low'], height: 260 } },
-        { title: 'Rainy days in the month', element: 'plot', data: 'result.months', width: 'half', with: { kind: 'bar', x: 'month', y: 'wet_days', height: 220 } },
-        { title: 'Hours of sun a day', element: 'plot', data: 'result.months', width: 'half', with: { kind: 'bar', x: 'month', y: 'sun', height: 220 } },
+        { title: 'How each month suits it (out of 100)', element: 'bt-strip', data: 'result.months', empty: 'No weather data' },
+        { title: 'Highs and lows', element: 'plot', data: 'result.months', if: 'result.months|unique:high', with: { kind: 'line', x: 'month', y: ['high', 'low'], height: 260 } },
+        { title: 'Rainy days in the month', element: 'plot', data: 'result.months', if: 'result.months|unique:wet_days', width: 'half', with: { kind: 'bar', x: 'month', y: 'wet_days', height: 220 } },
+        { title: 'Hours of sun a day', element: 'plot', data: 'result.months', if: 'result.months|unique:sun', width: 'half', with: { kind: 'bar', x: 'month', y: 'sun', height: 220 } },
       ],
     },
     {
@@ -213,14 +216,14 @@ const BEST_TIME: AppUi = {
         { element: 'bt-tips' },
       ],
     },
-    { id: 'numbers', title: 'The numbers', blocks: [{ element: 'table', data: 'result.months', with: { columns: ['month', 'high', 'low', 'rain', 'wet_days', 'sun', 'snow_days', 'score'] } }] },
+    { id: 'numbers', title: 'The numbers', if: 'result.months', blocks: [{ element: 'table', data: 'result.months', with: { columns: ['month', 'high', 'low', 'rain', 'wet_days', 'sun', 'snow_days', 'score'] } }] },
   ],
   elements: {
     'bt-hero': {
       description: 'The place with its picture across the top, what it is for, the best months and the summary; another kind of trip in a list',
       html: String.raw`<header class="hero">
   {{#result.picture|first}}<img class="ph" src="{{src}}" alt="{{result.place}}">{{/result.picture}}
-  <p class="kicker">Best time to go · weather of {{result.years}}</p>
+  <p class="kicker">Best time to go{{#result.years}} · weather of {{result.years}}{{/result.years}}</p>
   <h1>{{result.place}}</h1>
   <label class="for">Best for
     <select data-event="for_what">
@@ -239,7 +242,7 @@ const BEST_TIME: AppUi = {
         HERO_CSS +
         String.raw`
 .hero { overflow: hidden; }
-.ph { display: block; width: calc(100% + 44px); max-width: none; height: clamp(150px, 26vw, 260px); margin: -20px -22px 16px; object-fit: cover; background: var(--n-soft); }
+.ph { display: block; width: calc(100% + 44px); max-width: none; height: clamp(92px, 16vw, 160px); margin: -20px -22px 16px; object-fit: cover; background: var(--n-soft); }
 .for { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 10px; color: var(--n-muted); font-size: 13.5px; }
 select { padding: 5px 8px; border: 1px solid var(--n-line); border-radius: 9px; background: var(--n-card); color: var(--n-fg); font: inherit; font-size: 14px; }
 .best { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -287,7 +290,7 @@ const TEAM: AppUi = {
       blocks: [
         { element: 'tm-hero' },
         { element: 'tm-next', if: 'result.next_opponent' },
-        { title: 'How it is doing', text: '{{result.summary}}', width: 'two-thirds' },
+        { title: 'How it is doing', if: 'result.summary', text: '{{result.summary}}', width: 'two-thirds' },
         { title: 'Latest results', element: 'tm-result', data: 'result.results', each: true, limit: 5, width: 'third', empty: 'No results found' },
       ],
     },
@@ -309,11 +312,11 @@ const TEAM: AppUi = {
       html: String.raw`<header class="hero">
   <div class="top">{{#result.badge}}<img class="badge" src="{{result.badge}}" alt="">{{/result.badge}}<div><p class="kicker">{{result.sport}}{{#result.league}} · {{result.league}}{{/result.league}}</p><h1>{{result.team}}</h1>{{#result.position}}<p class="sub">{{result.position}}</p>{{/result.position}}</div></div>
   {{#result.form}}<div class="row"><span class="lab">Form</span><span class="form">{{#result.form|split: }}<span class="f f-{{.|lower}}">{{.}}</span>{{/result.form}}</span></div>{{/result.form}}
-  <div class="stats">
-    <div class="stat"><b>{{result.wins}}</b><span>won</span></div>
-    <div class="stat"><b>{{result.draws}}</b><span>drawn</span></div>
-    <div class="stat"><b>{{result.losses}}</b><span>lost</span></div>
-  </div>
+  {{#result.results|count}}<div class="stats">
+    <div class="stat"><b>{{result.wins|or:—}}</b><span>won</span></div>
+    <div class="stat"><b>{{result.draws|or:—}}</b><span>drawn</span></div>
+    <div class="stat"><b>{{result.losses|or:—}}</b><span>lost</span></div>
+  </div>{{/result.results}}
   <button type="button" class="n-btn again" data-event="refresh">Look again</button>
 </header>`,
       css:
@@ -330,13 +333,14 @@ const TEAM: AppUi = {
     },
     'tm-next': {
       description: 'The next match: who, when and where, with a preview one click away',
-      html: String.raw`<div class="nx">
-  <div class="cd"><b>{{#result.next_days|is:0}}Today{{/result.next_days}}{{^result.next_days|is:0}}{{result.next_days}}{{/result.next_days}}</b><span>{{^result.next_days|is:0}}days to go{{/result.next_days}}</span></div>
-  <div class="what"><p class="kicker">Next · {{result.next_competition}}</p><h3>{{#result.next_venue|is:Home}}vs {{/result.next_venue}}{{^result.next_venue|is:Home}}at {{/result.next_venue}}{{result.next_opponent}}</h3><p class="muted">{{result.next_date|date}}{{#result.next_time}} · {{result.next_time}}{{/result.next_time}}</p></div>
+      html: String.raw`<div class="nx{{#result.next_days|is:}} no-count{{/result.next_days}}">
+  {{#result.next_days|not:}}<div class="cd"><b>{{#result.next_days|is:0}}Today{{/result.next_days}}{{^result.next_days|is:0}}{{result.next_days}}{{/result.next_days}}</b><span>{{^result.next_days|is:0}}days to go{{/result.next_days}}</span></div>{{/result.next_days}}
+  <div class="what"><p class="kicker">Next{{#result.next_competition}} · {{result.next_competition}}{{/result.next_competition}}</p><h3>{{#result.next_venue|is:Home}}vs {{/result.next_venue}}{{^result.next_venue|is:Home}}at {{/result.next_venue}}{{result.next_opponent}}</h3><p class="muted">{{result.next_date|date}}{{#result.next_time}} · {{result.next_time}}{{/result.next_time}}</p></div>
   <button type="button" class="n-btn n-primary" data-event="preview_next">Preview it</button>
 </div>`,
       css: String.raw`
 .nx { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--n-accent) 40%, var(--n-line)); border-radius: var(--n-radius); background: var(--n-accent-soft); }
+.nx.no-count { grid-template-columns: 1fr auto; }
 .cd { display: flex; flex-direction: column; align-items: center; min-width: 64px; } .cd b { font-size: 26px; line-height: 1.1; } .cd span { color: var(--n-muted); font-size: 12px; }
 .kicker { margin: 0; color: var(--n-accent); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 h3 { margin: 2px 0; font-size: 17px; } .muted { margin: 0; color: var(--n-muted); font-size: 13.5px; }
@@ -375,8 +379,8 @@ const MATCH: AppUi = {
       title: 'Preview',
       blocks: [
         { element: 'mp-hero' },
-        { element: 'mp-odds', if: 'result.chances' },
-        { title: 'What to expect', text: '{{result.summary}}', width: 'two-thirds' },
+        { element: 'mp-odds', if: 'result.chances|sum:pct' },
+        { title: 'What to expect', if: 'result.summary', text: '{{result.summary}}', width: 'two-thirds' },
         { title: 'What to watch', element: 'list', data: 'result.keys', width: 'third', if: 'result.keys' },
       ],
     },
@@ -397,17 +401,19 @@ const MATCH: AppUi = {
       html: String.raw`<header class="hero">
   <p class="kicker">{{result.competition|or:Match preview}}{{#result.when}} · {{result.when}}{{/result.when}}</p>
   <div class="vs">
-    <div class="t">{{#result.team_badge}}<img src="{{result.team_badge}}" alt="">{{/result.team_badge}}<b>{{result.team}}</b></div>
+    <div class="t">{{#result.team_badge}}<img src="{{result.team_badge}}" alt="">{{/result.team_badge}}<b>{{result.team}}</b>{{#result.team_form}}<span class="form">{{#result.team_form|split: }}<span class="f f-{{.|lower}}">{{.}}</span>{{/result.team_form}}</span>{{/result.team_form}}</div>
     <span class="x">vs</span>
-    <div class="t">{{#result.opponent_badge}}<img src="{{result.opponent_badge}}" alt="">{{/result.opponent_badge}}<b>{{result.opponent}}</b></div>
+    <div class="t">{{#result.opponent_badge}}<img src="{{result.opponent_badge}}" alt="">{{/result.opponent_badge}}<b>{{result.opponent}}</b>{{#result.opponent_form}}<span class="form">{{#result.opponent_form|split: }}<span class="f f-{{.|lower}}">{{.}}</span>{{/result.opponent_form}}</span>{{/result.opponent_form}}</div>
   </div>
   {{#result.venue}}<p class="sub">{{result.venue}}</p>{{/result.venue}}
   {{#result.prediction}}<p class="pred">Prediction: <b>{{result.prediction}}</b></p>{{/result.prediction}}
 </header>`,
       css:
         HERO_CSS +
+        FORM +
         String.raw`
-.vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 12px 0 8px; text-align: center; }
+.form { flex-wrap: wrap; justify-content: center; }
+.vs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; margin: 12px 0 8px; text-align: center; }
 .t { display: flex; flex-direction: column; align-items: center; gap: 6px; } .t img { width: 64px; height: 64px; object-fit: contain; } .t b { font-size: 18px; }
 .x { color: var(--n-muted); font-size: 14px; font-weight: 600; text-transform: uppercase; }
 .sub { text-align: center; } .pred { margin: 10px 0 0; text-align: center; font-size: 15px; }
@@ -492,9 +498,8 @@ const FRIDGE: AppUi = {
     'fr-hero': {
       description: 'What you have, and what came of it',
       html: String.raw`<header class="hero">
-  <p class="kicker">Cook with what you have{{^inputs.diet|is:Anything}} · {{inputs.diet}}{{/inputs.diet}}{{^inputs.time|is:Any}} · {{inputs.time}}{{/inputs.time}}</p>
+  <p class="kicker">Cook with what you have{{#inputs.diet}}{{^inputs.diet|is:Anything}} · {{inputs.diet}}{{/inputs.diet}}{{/inputs.diet}}{{#inputs.time}}{{^inputs.time|is:Any}} · {{inputs.time}}{{/inputs.time}}{{/inputs.time}}</p>
   <h1>{{result.summary}}</h1>
-  <p class="sub">{{inputs.have|short:160}}</p>
   {{#result.tip}}<p class="tip">💡 {{result.tip}}</p>{{/result.tip}}
   {{^inputs.time|is:Under 30 minutes}}<button type="button" class="n-btn" data-event="quicker">Something quicker</button>{{/inputs.time}}
 </header>`,
@@ -505,11 +510,11 @@ const FRIDGE: AppUi = {
       html: String.raw`<button type="button" class="c" data-event="open">
   {{#picture}}<img class="pic" src="{{picture}}" alt="" loading="lazy">{{/picture}}
   <h3>{{name}}</h3>
-  <p class="muted">{{area}}{{#minutes}} · {{minutes}} min{{/minutes}}{{#difficulty}} · {{difficulty}}{{/difficulty}}{{^fits}} · longer than you have{{/fits}}</p>
-  <p><b class="ok">Uses {{uses}} of yours</b>{{#missing}} · <span class="miss">needs {{missing}} more</span>{{/missing}}</p>
+  <p class="muted meta">{{#area}}<span>{{area}}</span>{{/area}}{{#minutes}}<span>{{minutes}} min</span>{{#fits|is:no}}<span class="miss">longer than you have</span>{{/fits}}{{/minutes}}{{^minutes}}<span>Time unknown</span>{{/minutes}}{{#difficulty}}<span>{{difficulty}}</span>{{/difficulty}}</p>
+  <p class="meta">{{#uses|not:}}<span class="ok">Uses {{uses}} of yours</span>{{/uses}}{{#missing}}<span class="miss">needs {{missing}} more</span>{{/missing}}</p>
   {{#missing_list}}<p class="muted">{{missing_list|short:90}}</p>{{/missing_list}}
 </button>`,
-      css: CARD + PIC + String.raw`.ok { color: var(--n-ok); } .miss { color: var(--n-warn); }`,
+      css: CARD + PIC + String.raw`.ok { color: var(--n-ok); font-weight: 600; } .miss { color: var(--n-warn); }`,
     },
     'fr-detail': {
       description: 'A recipe on a page of its own: its photo, what it uses and needs, a link to it, a copy of its steps',
@@ -597,20 +602,20 @@ const MEALS: AppUi = {
     'ml-hero': {
       description: 'The week in numbers',
       html: String.raw`<header class="hero">
-  <p class="kicker">Meal plan · for {{inputs.people}}{{^inputs.diet|is:Anything}} · {{inputs.diet}}{{/inputs.diet}}</p>
+  <p class="kicker">Meal plan{{#inputs.people}} · for {{inputs.people}}{{/inputs.people}}{{#inputs.diet}}{{^inputs.diet|is:Anything}} · {{inputs.diet}}{{/inputs.diet}}{{/inputs.diet}}</p>
   <h1>{{result.overview}}</h1>
-  <div class="stats">
+  {{#result.days|count}}<div class="stats">
     <div class="stat"><b>{{result.days|count}}</b><span>dinners</span></div>
-    <div class="stat"><b>{{result.shopping|where:staple!=true|count}}</b><span>things to buy</span></div>
-    <div class="stat"><b>{{result.days|unique:area|count}}</b><span>cuisines</span></div>
-  </div>
+    {{#result.shopping|count}}<div class="stat"><b>{{result.shopping|where:staple!=true|count}}</b><span>things to buy</span></div>{{/result.shopping}}
+    {{#result.days|unique:area|count}}<div class="stat"><b>{{result.days|unique:area|count}}</b><span>cuisines</span></div>{{/result.days}}
+  </div>{{/result.days}}
   <button type="button" class="n-btn again" data-event="again">Plan another week</button>
 </header>`,
       css: HERO_CSS + STATS_CSS + String.raw`.hero h1 { font-size: 20px !important; } .again { margin-top: 14px; }`,
     },
     'ml-day': {
       description: 'A dinner on its day, with its photo',
-      html: String.raw`<button type="button" class="c" data-event="open">{{#picture}}<img class="pic" src="{{picture}}" alt="" loading="lazy">{{/picture}}<span class="tag">{{date|weekday}}</span><h3>{{meal}}</h3><p class="muted">{{area}}{{#category}} · {{category}}{{/category}}</p>{{#why}}<p>{{why}}</p>{{/why}}</button>`,
+      html: String.raw`<button type="button" class="c" data-event="open">{{#picture}}<img class="pic" src="{{picture}}" alt="" loading="lazy">{{/picture}}<span class="tag">{{date|weekday}}{{#date}} · {{date|shortdate}}{{/date}}</span><h3>{{meal}}</h3><p class="muted meta">{{#area}}<span>{{area}}</span>{{/area}}{{#category}}<span>{{category}}</span>{{/category}}</p>{{#why}}<p>{{why}}</p>{{/why}}</button>`,
       css: CARD + PIC,
     },
     'ml-detail': {
@@ -668,7 +673,7 @@ const GIFTS: AppUi = {
       title: 'Ideas',
       blocks: [
         { element: 'gf-hero' },
-        { element: 'gf-kinds' },
+        { element: 'gf-kinds', if: 'result.ideas|unique:kind|count|over:1' },
         { element: 'gf-card', data: 'result.ideas', each: true, layout: 'grid', where: { kind: '{{state.kind}}' }, empty: 'No ideas' },
       ],
     },
@@ -677,7 +682,7 @@ const GIFTS: AppUi = {
       title: 'By price',
       if: 'result.ideas',
       blocks: [
-        { title: 'Price ranges', element: 'plot', data: 'result.ideas', with: { kind: 'hbar', x: 'idea', y: ['low', 'high'], height: 320 } },
+        { title: 'Price ranges', element: 'plot', data: 'result.ideas', if: 'result.ideas|unique:low', with: { kind: 'hbar', x: 'idea', y: ['low', 'high'], height: 320 } },
         { element: 'table', data: 'result.ideas', with: { columns: ['idea', 'kind', 'low', 'high', 'example', 'price', 'shop'] } },
       ],
     },
@@ -695,11 +700,11 @@ const GIFTS: AppUi = {
     },
     'gf-card': {
       description: 'An idea: its picture, why it suits them, its price, one to buy, a star to keep it',
-      html: String.raw`<div class="c{{^fits}} over{{/fits}}">
+      html: String.raw`<div class="c{{#fits|is:no}} over{{/fits}}">
   {{#picture}}<img class="pic" src="{{picture}}" alt="" loading="lazy">{{/picture}}
   <span class="tag">{{kind}}</span><h3>{{idea}}</h3><p>{{why}}</p>
-  <p class="muted">{{#low}}{{result.currency}}{{low|number}}–{{high|number}}{{/low}}{{^fits}} · over the budget{{/fits}}</p>
-  {{#example}}<p class="ex">{{example}}{{#price}} · <b>{{result.currency}}{{price|number}}</b>{{/price}}{{#shop}} · {{shop}}{{/shop}}</p>{{/example}}
+  <p class="muted meta">{{#low|not:}}<span>{{result.currency}}{{low|number}}{{#high|not:}}–{{high|number}}{{/high}}</span>{{/low}}{{#fits|is:no}}<span>over the budget</span>{{/fits}}</p>
+  {{#example}}<p class="ex">{{example}}{{#price|not:}} · <b>{{result.currency}}{{price|number}}</b>{{/price}}{{#shop}} · {{shop}}{{/shop}}</p>{{/example}}
   <div class="foot">{{#link}}<a class="b" href="{{link}}" target="_blank" rel="noopener noreferrer">See it ↗</a>{{/link}}<button type="button" class="b{{#state.star.@key}} on{{/state.star.@key}}" data-event="star">{{#state.star.@key}}★ Kept{{/state.star.@key}}{{^state.star.@key}}☆ Keep{{/state.star.@key}}</button><button type="button" class="b" data-event="more">More like this</button></div>
 </div>`,
       css: CARD + PIC + String.raw`.over { opacity: .75; } .ex { padding: 8px 10px; border-radius: 9px; background: var(--n-soft); font-size: 13.5px !important; }`,
@@ -723,7 +728,7 @@ const WATCH: AppUi = {
       title: 'Side by side',
       if: 'result.picks',
       blocks: [
-        { title: 'How long each is, in minutes', element: 'plot', data: 'result.picks', with: { kind: 'hbar', x: 'title', y: 'minutes', height: 260 } },
+        { title: 'How long each is, in minutes', element: 'plot', data: 'result.picks', if: 'result.picks|sum:minutes', with: { kind: 'hbar', x: 'title', y: 'minutes', height: 260 } },
         { element: 'table', data: 'result.picks', with: { columns: ['title', 'year', 'kind', 'genre', 'minutes', 'rating', 'where'] } },
       ],
     },
@@ -731,7 +736,7 @@ const WATCH: AppUi = {
   elements: {
     'wt-hero': {
       description: 'Tonight’s pick, and why',
-      html: String.raw`<header class="hero"><p class="kicker">Tonight{{#inputs.services}} · {{inputs.services}}{{/inputs.services}}</p><h1>{{result.tonight}}</h1><p class="sub">In the mood for {{inputs.mood|short:120}}</p></header>`,
+      html: String.raw`<header class="hero"><p class="kicker">Tonight{{#inputs.services}} · {{inputs.services}}{{/inputs.services}}</p><h1>{{result.tonight}}</h1>{{#inputs.mood}}<p class="sub">In the mood for {{inputs.mood|short:120}}</p>{{/inputs.mood}}</header>`,
       css: HERO_CSS + String.raw`.hero h1 { font-size: 21px !important; }`,
     },
     'wt-card': {
@@ -739,9 +744,9 @@ const WATCH: AppUi = {
       html: String.raw`<button type="button" class="c" data-event="open">
   {{#picture}}<span class="shot"><img class="pic" src="{{picture}}" alt="" loading="lazy">{{#video}}<i class="play" aria-label="Trailer">▶</i>{{/video}}</span>{{/picture}}
   <span class="tag">{{kind}}{{#year}} · {{year}}{{/year}}</span><h3>{{title}}</h3>
-  <p class="muted">{{genre}}{{#minutes}} · {{minutes}} min{{/minutes}}{{#rating}} · ★ {{rating}}{{/rating}}</p>
+  <p class="muted meta">{{#genre}}<span>{{genre}}</span>{{/genre}}{{#minutes}}<span>{{minutes}} min</span>{{/minutes}}{{#rating}}<span>★ {{rating}}</span>{{/rating}}</p>
   <p>{{why}}</p>
-  {{#where}}<p class="where{{#on_yours}} yours{{/on_yours}}">▶ {{where}}</p>{{/where}}
+  {{#where}}<p class="where{{#on_yours}} yours{{/on_yours}}">▶ {{where}}</p>{{/where}}{{^where}}<p class="muted">Availability unknown</p>{{/where}}
 </button>`,
       css: CARD + PIC + PLAY + String.raw`.where { font-size: 13px !important; color: var(--n-muted); } .yours { color: var(--n-ok) !important; font-weight: 600; }`,
     },
@@ -749,7 +754,7 @@ const WATCH: AppUi = {
       description: 'One pick on a page of its own, with a link to more and a way to rule it out (its trailer plays below)',
       html: String.raw`<div class="dt">{{#picture}}<img class="pic tall" src="{{picture}}" alt="">{{/picture}}<div>
   <p class="kicker">{{kind}}{{#year}} · {{year}}{{/year}} · {{genre}}</p><h2>{{title}}</h2>
-  <p>{{why}}</p>{{#where}}<p><b>Where to watch:</b> {{where}}</p>{{/where}}
+  <p>{{why}}</p>{{#where}}<p><b>Where to watch:</b> {{where}}</p>{{/where}}{{^where}}<p class="muted">Availability unknown</p>{{/where}}
   <div class="n-row">{{#link}}<a class="n-btn" href="{{link}}" target="_blank" rel="noopener noreferrer">More about it ↗</a>{{/link}}<button type="button" class="n-btn" data-event="other">Seen it: pick again</button></div>
 </div></div>`,
       css:
@@ -777,7 +782,7 @@ const GAMES: AppUi = {
     {
       id: 'prices',
       title: 'Prices',
-      if: 'result.games|sum:price',
+      if: 'result.games|unique:price',
       blocks: [
         { title: 'Best price now, and lowest ever (US$)', element: 'plot', data: 'result.games', with: { kind: 'bar', x: 'title', y: ['price', 'lowest'], height: 260 } },
         { text: '{{result.rate}}', if: 'result.rate' },
@@ -789,7 +794,7 @@ const GAMES: AppUi = {
   elements: {
     'gm-hero': {
       description: 'What you like, and the picks in a line',
-      html: String.raw`<header class="hero"><p class="kicker">Game finder · {{inputs.platform}}{{^inputs.when|is:Out now}} · {{inputs.when}}{{/inputs.when}}{{^inputs.budget|is:Any price}} · {{inputs.budget}}{{/inputs.budget}}</p><p class="lead">{{result.summary}}</p>{{#inputs.likes}}<p class="sub">{{inputs.likes|short:140}}</p>{{/inputs.likes}}</header>`,
+      html: String.raw`<header class="hero"><p class="kicker">Game finder{{#inputs.platform}} · {{inputs.platform}}{{/inputs.platform}}{{#inputs.when}}{{^inputs.when|is:Out now}} · {{inputs.when}}{{/inputs.when}}{{/inputs.when}}{{#inputs.budget}}{{^inputs.budget|is:Any price}} · {{inputs.budget}}{{/inputs.budget}}{{/inputs.budget}}</p><p class="lead">{{result.summary}}</p>{{#inputs.likes}}<p class="sub">{{inputs.likes|short:140}}</p>{{/inputs.likes}}</header>`,
       // The summary names every pick: a lead to read, not a headline.
       css: HERO_CSS + String.raw`.lead { margin: 8px 0 4px; font-size: 16.5px; font-weight: 500; line-height: 1.5; }`,
     },
@@ -797,10 +802,10 @@ const GAMES: AppUi = {
       description: 'A game: its picture (with a mark when it has a trailer), when it comes out or why it fits, how long it takes and its price',
       html: String.raw`<button type="button" class="c" data-event="open">
   {{#picture}}<span class="shot"><img class="pic" src="{{picture}}" alt="" loading="lazy">{{#video}}<i class="play" aria-label="Trailer">▶</i>{{/video}}</span>{{/picture}}
-  <span class="tags"><span class="tag">{{genre}}</span>{{#coming}}<span class="tag soon">{{#out}}Coming {{out}}{{/out}}{{^out}}Coming soon{{/out}}</span>{{/coming}}</span><h3>{{title}}{{#year}} <small>{{year}}</small>{{/year}}</h3>
+  <span class="tags">{{#genre}}<span class="tag">{{genre}}</span>{{/genre}}{{#coming}}<span class="tag soon">{{#out}}Coming {{out}}{{/out}}{{^out}}Coming soon{{/out}}</span>{{/coming}}</span><h3>{{title}}{{#year}} <small>{{year}}</small>{{/year}}</h3>
   <p>{{why}}</p>
-  <p class="muted">{{platforms}}{{#hours}} · about {{hours}} h{{/hours}}</p>
-  <p class="price">{{#free}}<b>Free to play</b>{{/free}}{{^free}}{{#price}}<b>{{price_now}}</b> · {{store}}{{#lowest}} · lowest ever US&#36;{{lowest|number}}{{/lowest}}{{/price}}{{/free}}</p>
+  <p class="muted meta">{{#platforms}}<span>{{platforms}}</span>{{/platforms}}{{#hours}}<span>about {{hours}} h</span>{{/hours}}</p>
+  <p class="price">{{#free}}<b>Free to play</b>{{/free}}{{^free}}{{#price_now}}<b>{{price_now}}</b>{{#store}} · {{store}}{{/store}}{{#lowest|not:}} · lowest ever US&#36;{{lowest|number}}{{/lowest}}{{/price_now}}{{/free}}</p>
 </button>`,
       css:
         CARD +
@@ -840,18 +845,18 @@ const QUIZ: AppUi = {
       blocks: [
         { element: 'qz-score' },
         { element: 'qz-question', data: 'result.questions', each: true, empty: 'No questions' },
-        { element: 'qz-end' },
+        { element: 'qz-end', if: 'result.questions' },
       ],
     },
-    { id: 'answers', title: 'Answers', blocks: [{ element: 'qz-answer', data: 'result.questions', each: true }] },
+    { id: 'answers', title: 'Answers', if: 'result.questions', blocks: [{ element: 'qz-answer', data: 'result.questions', each: true }] },
     { id: 'about', title: 'About the topic', blocks: [{ element: 'qz-about' }] },
   ],
   elements: {
     'qz-score': {
       description: 'The topic, and the score so far',
       html: String.raw`<header class="hero">
-  <p class="kicker">Quiz · {{inputs.level}}</p><h1>{{inputs.topic}}</h1>
-  <div class="score"><b>{{state.right|count}}</b><span>right of {{result.questions|count}}</span><span class="track"><span style="width: calc({{state.pick|count}} / {{result.questions|count}} * 100%)"></span></span><span class="muted">{{state.pick|count}} answered</span></div>
+  <p class="kicker">Quiz{{#inputs.level}} · {{inputs.level}}{{/inputs.level}}</p><h1>{{inputs.topic}}</h1>
+  {{#result.questions|count}}<div class="score"><b>{{state.right|count}}</b><span>right of {{result.questions|count}}</span><span class="track"><span style="width: calc({{state.pick|count}} / {{result.questions|count}} * 100%)"></span></span><span class="muted">{{state.pick|count}} answered</span></div>{{/result.questions}}
 </header>`,
       css:
         HERO_CSS +
@@ -882,7 +887,7 @@ button.o:hover { border-color: var(--n-accent); background: var(--n-accent-soft)
     },
     'qz-end': {
       description: 'Start over, or play a harder or longer quiz',
-      html: String.raw`<div class="end"><p>You got <b>{{state.right|count}}</b> of {{result.questions|count}} right.</p><div class="n-row"><button type="button" class="n-btn" data-event="reset">Start over</button>{{^inputs.level|is:Hard}}<button type="button" class="n-btn" data-event="harder">A harder one</button>{{/inputs.level}}<button type="button" class="n-btn" data-event="another">New questions</button></div></div>`,
+      html: String.raw`<div class="end">{{#state.pick|count}}<p>You got <b>{{state.right|count}}</b> of {{result.questions|count}} right.</p>{{/state.pick}}<div class="n-row">{{#state.pick|count}}<button type="button" class="n-btn" data-event="reset">Start over</button>{{/state.pick}}{{^inputs.level|is:Hard}}<button type="button" class="n-btn" data-event="harder">A harder one</button>{{/inputs.level}}<button type="button" class="n-btn" data-event="another">New questions</button></div></div>`,
       css: String.raw`.end { padding: 14px 16px; border: 1px dashed var(--n-line); border-radius: var(--n-radius); text-align: center; } .end p { margin: 0 0 10px; font-size: 15px; } .n-row { justify-content: center; }`,
     },
     'qz-answer': {
@@ -921,18 +926,18 @@ const BOOKS: AppUi = {
   pages: [
     { id: 'shelf', title: 'Your shelf', blocks: [{ element: 'bk-hero' }, { element: 'bk-card', data: 'result.books', each: true, layout: 'grid', empty: 'No books found' }] },
     { id: 'book', title: 'Book', tab: false, blocks: [{ element: 'bk-detail', data: 'page.item' }] },
-    { id: 'list', title: 'Reading list', blocks: [{ element: 'bk-row', data: 'result.books', each: true }] },
+    { id: 'list', title: 'Reading list', if: 'result.books', blocks: [{ element: 'bk-row', data: 'result.books', each: true }] },
   ],
   elements: {
     'bk-hero': {
       description: 'What you asked for, and the thread through the books',
-      html: String.raw`<header class="hero"><p class="kicker">Book finder{{^inputs.kind|is:Either}} · {{inputs.kind}}{{/inputs.kind}}</p><h1>{{result.summary}}</h1><p class="sub">From: {{inputs.likes|short:140}}</p></header>`,
+      html: String.raw`<header class="hero"><p class="kicker">Book finder{{#inputs.kind}}{{^inputs.kind|is:Either}} · {{inputs.kind}}{{/inputs.kind}}{{/inputs.kind}}</p><h1>{{result.summary}}</h1>{{#inputs.likes}}<p class="sub">From: {{inputs.likes|short:140}}</p>{{/inputs.likes}}</header>`,
       css: HERO_CSS + String.raw`.hero h1 { font-size: 21px !important; }`,
     },
     'bk-card': {
       description: 'A book: its cover, author, year and why you may like it',
-      html: String.raw`<button type="button" class="c" data-event="open">{{#cover}}<img class="pic tall" src="{{cover}}" alt="" loading="lazy">{{/cover}}{{^cover}}<div class="nocover"><b>{{title|short:60}}</b></div>{{/cover}}<h3>{{title}}</h3><p class="muted">{{author}}{{#year}} · {{year}}{{/year}}{{#pages}} · {{pages}} pages{{/pages}}</p>{{#rating}}<p class="stars">★ {{rating}}</p>{{/rating}}</button>`,
-      css: CARD + PIC + String.raw`.nocover { display: grid; place-items: center; aspect-ratio: 2 / 3; padding: 12px; border-radius: 8px; background: linear-gradient(160deg, var(--n-accent-soft), var(--n-soft)); text-align: center; font-size: 14px; } .stars { color: var(--n-warn); font-size: 13px !important; }`,
+      html: String.raw`<button type="button" class="c" data-event="open">{{#cover}}<img class="pic tall" src="{{cover}}" alt="" loading="lazy">{{/cover}}<h3>{{title}}</h3><p class="muted meta">{{#author}}<span>{{author}}</span>{{/author}}{{#year}}<span>{{year}}</span>{{/year}}{{#pages}}<span>{{pages}} pages</span>{{/pages}}</p>{{#why}}<p>{{why|short:160}}</p>{{/why}}{{#rating}}<p class="stars">★ {{rating}}</p>{{/rating}}</button>`,
+      css: CARD + PIC + String.raw`.c .pic.tall { width: auto; max-width: 100%; height: 150px; align-self: center; object-fit: contain; } .stars { color: var(--n-warn); font-size: 13px !important; }`,
     },
     'bk-detail': {
       description: 'A book on a page of its own: why, what it is about, a link to it',
@@ -968,11 +973,11 @@ p { margin: 0 0 10px; font-size: 15px; line-height: 1.5; } .muted { color: var(-
 
 const WHATS_ON: AppUi = {
   pages: [
-    { id: 'days', title: 'By day', blocks: [{ element: 'wo-hero' }, { element: 'wo-day', data: 'result.days', each: true, empty: 'Nothing found on those days' }] },
+    { id: 'days', title: 'By day', blocks: [{ element: 'wo-hero' }, { element: 'wo-day', data: 'result.days', each: true, if: 'result.events' }, { if: '!result.events', text: 'Nothing found on those days' }, { element: 'wo-row', data: 'result.events', each: true, if: '!result.days' }] },
     {
       id: 'map',
       title: 'Map',
-      if: 'result.events',
+      if: 'result.events|unique:lat',
       blocks: [
         { element: 'map', data: 'result.events', with: { label: 'name', popup: 'venue', numbered: true, height: 420, empty: 'No venue was found on the map' } },
         { element: 'wo-row', data: 'result.events', each: true },
@@ -983,16 +988,16 @@ const WHATS_ON: AppUi = {
   elements: {
     'wo-hero': {
       description: 'The city and the days, in numbers',
-      html: String.raw`<header class="hero"><p class="kicker">What’s on · {{result.when}}</p><h1>{{result.city}}</h1><p class="sub">{{result.summary}}</p>
-  <div class="stats"><div class="stat"><b>{{result.events|count}}</b><span>things to do</span></div><div class="stat"><b>{{result.events|unique:kind|count}}</b><span>kinds</span></div></div>
-  <button type="button" class="n-btn copy" data-event="copy">Copy the list</button></header>`,
+      html: String.raw`<header class="hero"><p class="kicker">What’s on{{#result.when}} · {{result.when}}{{/result.when}}</p><h1>{{result.city}}</h1><p class="sub">{{result.summary}}</p>
+  {{#result.events|count}}<div class="stats"><div class="stat"><b>{{result.events|count}}</b><span>things to do</span></div><div class="stat"><b>{{result.events|unique:kind|count}}</b><span>kinds</span></div></div>
+  <button type="button" class="n-btn copy" data-event="copy">Copy the list</button>{{/result.events}}</header>`,
       css: HERO_CSS + STATS_CSS + String.raw`.copy { margin-top: 14px; }`,
     },
     'wo-day': {
       description: 'A day: its weather, and what is on, each with its picture',
       html: String.raw`<section class="day">
-  <header><b>{{date|weekday}}</b><span class="muted">{{date|longdate}}</span>{{#high}}<span class="wx">{{icon}} {{high}}° / {{low}}°{{#chance}} · 💧 {{chance}}%{{/chance}}</span>{{/high}}</header>
-  {{#result.events|where:date=$date}}<div class="ev"><span class="t">{{time|or:All day}}</span><p><b>{{name}}</b><small>{{venue}}{{#price}} · {{price}}{{/price}}</small>{{#why}}<small>{{why}}</small>{{/why}}</p><span class="end">{{#picture}}<img class="th" src="{{picture}}" alt="" loading="lazy">{{/picture}}{{#url}}<a class="go" href="{{url}}" target="_blank" rel="noopener noreferrer">↗</a>{{/url}}</span></div>{{/result.events}}
+  <header><b>{{date|weekday}}</b><span class="muted">{{date|longdate}}</span>{{#high|not:}}<span class="wx">{{icon}} {{high}}°{{#low|not:}} / {{low}}°{{/low}}{{#chance|not:}} · 💧 {{chance}}%{{/chance}}</span>{{/high}}</header>
+  {{#result.events|where:date=$date}}<div class="ev"><span class="t">{{time|or:—}}</span><p><b>{{name}}</b><small>{{venue}}{{#price}}{{#venue}} · {{/venue}}{{price}}{{/price}}</small>{{#why}}<small>{{why}}</small>{{/why}}</p><span class="end">{{#picture}}<img class="th" src="{{picture}}" alt="" loading="lazy">{{/picture}}{{#url}}<a class="go" href="{{url}}" target="_blank" rel="noopener noreferrer">↗</a>{{/url}}</span></div>{{/result.events}}
   {{^result.events|where:date=$date}}<p class="muted none">Nothing found for this day</p>{{/result.events}}
 </section>`,
       css: String.raw`
@@ -1009,7 +1014,7 @@ header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; m
     },
     'wo-row': {
       description: 'A thing to do in a line, with its picture, to mark as going',
-      html: String.raw`<div class="r"><div class="when"><b>{{date|day}}</b>{{date|month}}</div><p>{{#picture}}<img class="th" src="{{picture}}" alt="" loading="lazy">{{/picture}}{{name}}<small>{{kind}} · {{time|or:All day}} · {{venue}}{{#price}} · {{price}}{{/price}}</small></p><button type="button" class="b{{#state.going.@key}} on{{/state.going.@key}}" data-event="going">{{#state.going.@key}}✓ Going{{/state.going.@key}}{{^state.going.@key}}Going?{{/state.going.@key}}</button></div>`,
+      html: String.raw`<div class="r"><div class="when"><b>{{date|day}}</b>{{date|month}}</div><p>{{#picture}}<img class="th" src="{{picture}}" alt="" loading="lazy">{{/picture}}{{name}}<small>{{kind}}{{#time}} · {{time}}{{/time}}{{#venue}} · {{venue}}{{/venue}}{{#price}} · {{price}}{{/price}}</small></p><button type="button" class="b{{#state.going.@key}} on{{/state.going.@key}}" data-event="going">{{#state.going.@key}}✓ Going{{/state.going.@key}}{{^state.going.@key}}Going?{{/state.going.@key}}</button></div>`,
       css: ROW + String.raw`.on { border-color: var(--n-ok); color: var(--n-ok); }
 .th { float: right; width: 64px; height: 44px; margin: 0 0 0 10px; object-fit: cover; border-radius: 7px; background: var(--n-soft); }`,
     },
@@ -1047,14 +1052,15 @@ const SAVINGS: AppUi = {
       description: 'The goal, and what it takes each month',
       html: String.raw`<header class="hero">
   <p class="kicker">Savings plan{{#inputs.goal}} · {{inputs.goal}}{{/inputs.goal}}</p>
-  <h1>{{result.target_text}} by {{inputs.by|longdate}}</h1>
+  <h1>{{result.target_text|or:$inputs.target}}{{#inputs.by}} by {{inputs.by|longdate}}{{/inputs.by}}</h1>
   <div class="stats">
-    <div class="stat"><b>{{result.needed_text}}</b><span>it takes a month</span></div>
-    <div class="stat"><b>{{result.months}}</b><span>months to go</span></div>
+    <div class="stat"><b>{{result.needed_text|or:$result.needed}}</b><span>it takes a month</span></div>
+    {{#result.months|not:}}<div class="stat"><b>{{result.months}}</b><span>months to go</span></div>{{/result.months}}
+    {{#inputs.monthly}}{{#result.plan_text}}<div class="stat"><b>{{result.plan_text}}</b><span>Put aside a month</span></div>{{/result.plan_text}}{{/inputs.monthly}}
     <div class="stat"><b>{{result.reach|or:—}}</b><span>goal reached</span></div>
   </div>
   <div class="sum">{{result.summary|markdown}}</div>
-  {{#inputs.monthly}}<div class="n-row"><button type="button" class="n-btn" data-event="more">Save 50 more a month</button><button type="button" class="n-btn" data-event="less">Save 50 less</button></div>{{/inputs.monthly}}
+  {{#inputs.monthly}}<div class="n-row"><button type="button" class="n-btn" data-event="more">Save 50 more a month</button>{{#inputs.monthly|over:50}}<button type="button" class="n-btn" data-event="less">Save 50 less</button>{{/inputs.monthly}}</div>{{/inputs.monthly}}
 </header>`,
       css: HERO_CSS + STATS_CSS + String.raw`.sum { margin: 14px 0 0; font-size: 15px; line-height: 1.55; } .sum p { margin: 0 0 8px; } .n-row { margin-top: 10px; }`,
     },
@@ -1080,18 +1086,18 @@ const SAVINGS: AppUi = {
 const CHARTS: AppUi = {
   pages: [
     { id: 'charts', title: 'Charts', blocks: [{ element: 'ch-hero' }, { element: 'ch-chart', data: 'result.charts', each: true, empty: 'No chart could be drawn' }] },
-    { id: 'shows', title: 'What the data shows', blocks: [{ text: '{{result.summary}}' }, { element: 'ch-find', data: 'result.findings', each: true }] },
-    { id: 'data', title: 'The data', blocks: [{ title: 'Its columns', element: 'table', data: 'result.columns' }, { element: 'ch-ask' }] },
+    { id: 'shows', title: 'What the data shows', if: 'result.summary', blocks: [{ text: '{{result.summary}}' }, { element: 'ch-find', data: 'result.findings', each: true }] },
+    { id: 'data', title: 'The data', if: 'result.columns', blocks: [{ title: 'Its columns', element: 'table', data: 'result.columns' }, { element: 'ch-ask' }] },
   ],
   elements: {
     'ch-hero': {
       description: 'The data in a line',
-      html: String.raw`<header class="hero"><p class="kicker">Chart my data · {{result.rows}} rows · {{result.columns|count}} columns</p><h1>{{inputs.question|or:Your data in charts}}</h1><div class="sum">{{result.summary|markdown}}</div></header>`,
-      css: HERO_CSS + String.raw`.hero h1 { font-size: 21px !important; } .sum { margin-top: 8px; font-size: 15px; line-height: 1.55; } .sum p { margin: 0; }`,
+      html: String.raw`<header class="hero"><p class="kicker">Chart my data{{#result.rows}} · {{result.rows|number}} rows{{/result.rows}}{{#result.columns|count}} · {{result.columns|count}} columns{{/result.columns}}</p>{{#result.truncated}}<p class="partial">Only the first {{result.rows|number}} data rows were analysed.</p>{{/result.truncated}}<h1>{{inputs.question|or:Your data in charts}}</h1><div class="sum">{{result.summary|markdown}}</div></header>`,
+      css: HERO_CSS + String.raw`.partial { margin: 8px 0; color: var(--n-warn); font-weight: 600; } .hero h1 { font-size: 21px !important; } .sum { margin-top: 8px; font-size: 15px; line-height: 1.55; } .sum p { margin: 0; }`,
     },
     'ch-chart': {
       description: 'A chart of the data, of the kind that suits it',
-      html: String.raw`<figure class="ch"><figcaption>{{title}}</figcaption><n-plot value="{{result.points|where:chart=$n|json}}" kind="{{kind}}" x="x" y="y" series="series" height="320"></n-plot><p class="axes">{{x_label}} · {{y_label}}</p></figure>`,
+      html: String.raw`<figure class="ch"><figcaption>{{title}}</figcaption>{{#result.points|where:chart=$n|count}}<n-plot value="{{result.points|where:chart=$n|json}}" kind="{{kind}}" x="x" y="y" series="series" height="320"></n-plot><p class="axes">{{x_label}} · {{y_label}}</p>{{#truncated}}<p class="axes">Showing the first 300 points.</p>{{/truncated}}{{/result.points}}{{^result.points|where:chart=$n}}<p class="axes">No chart could be drawn</p>{{/result.points}}</figure>`,
       css: String.raw`.ch { margin: 0; padding: 12px 14px; border: 1px solid var(--n-line); border-radius: var(--n-radius); background: var(--n-card); } figcaption { font-weight: 600; font-size: 15px; } .axes { margin: 4px 0 0; color: var(--n-muted); font-size: 12.5px; }`,
     },
     'ch-find': {
@@ -1120,7 +1126,7 @@ const TIMELINE: AppUi = {
       title: 'The timeline',
       blocks: [
         { element: 'tl-hero' },
-        { element: 'tl-kinds' },
+        { element: 'tl-kinds', if: 'result.events|unique:kind|count|over:1' },
         { element: 'tl-event', data: 'result.events', each: true, where: { kind: '{{state.kind}}' }, empty: 'No moments' },
       ],
     },
@@ -1129,7 +1135,7 @@ const TIMELINE: AppUi = {
   elements: {
     'tl-hero': {
       description: 'The topic, its span and the story in short',
-      html: String.raw`<header class="hero"><p class="kicker">Timeline · {{result.span}} · {{result.events|count}} moments</p><h1>{{inputs.topic}}</h1><div class="sum">{{result.summary|markdown}}</div>
+      html: String.raw`<header class="hero"><p class="kicker">Timeline{{#result.span}} · {{result.span}}{{/result.span}}{{#result.events|count}} · {{result.events|count}} moments{{/result.events}}</p><h1>{{inputs.topic}}</h1><div class="sum">{{result.summary|markdown}}</div>
   <div class="n-row">{{#result.source}}<a class="n-btn" href="{{result.source}}" target="_blank" rel="noopener noreferrer">{{result.title|or:Read more}} ↗</a>{{/result.source}}<button type="button" class="n-btn" data-event="quiz">Quiz me on it</button></div></header>`,
       css: HERO_CSS + String.raw`.sum { margin: 8px 0 12px; font-size: 15px; line-height: 1.6; } .sum p { margin: 0 0 8px; }`,
     },
@@ -1140,7 +1146,7 @@ const TIMELINE: AppUi = {
     },
     'tl-event': {
       description: 'A moment on the line: when, what, why it mattered; turning points stand out',
-      html: String.raw`<div class="ev i{{importance}}{{#@last}} last{{/@last}}"><div class="rail"><span class="dot"></span></div><div class="body"><p class="when">{{date}}{{#era}} · {{era}}{{/era}}</p><h3>{{title}}</h3><p>{{what}}</p><span class="kind">{{kind}}</span></div></div>`,
+      html: String.raw`<div class="ev i{{importance}}{{#@last}} last{{/@last}}"><div class="rail"><span class="dot"></span></div><div class="body"><p class="when">{{date}}{{#era}} · {{era}}{{/era}}</p><h3>{{title}}</h3><p>{{what}}</p>{{#kind}}<span class="kind">{{kind}}</span>{{/kind}}</div></div>`,
       css: String.raw`
 .ev { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
 .rail { position: relative; display: flex; justify-content: center; }
@@ -1174,10 +1180,10 @@ const PLACES: AppUi = {
   pages: [
     {
       id: 'walk',
-      title: 'The walk',
+      title: 'Stops',
       blocks: [
         { element: 'pl-hero' },
-        { element: 'map', data: 'result.places', where: { pick: 'true' }, with: { label: 'name', popup: 'about', numbered: true, line: true, height: 420 } },
+        { element: 'map', data: 'result.places', where: { pick: 'true' }, if: 'result.places|where:pick=true|unique:lat', with: { label: 'name', popup: 'about', numbered: true, line: true, height: 300 } },
         { element: 'pl-stop', data: 'result.places', each: true, where: { pick: 'true' }, empty: 'No stops picked' },
       ],
     },
@@ -1194,15 +1200,15 @@ const PLACES: AppUi = {
   ],
   elements: {
     'pl-hero': {
-      description: 'The place, what it is like, and the walk in numbers',
-      html: String.raw`<header class="hero"><p class="kicker">Explore · {{inputs.radius}}</p><h1>{{result.place}}</h1><div class="sum">{{result.summary|markdown}}</div>
-  <div class="stats"><div class="stat"><b>{{result.stops}}</b><span>stops</span></div><div class="stat"><b>{{result.walk|number}} km</b><span>to walk them</span></div><div class="stat"><b>{{result.places|count}}</b><span>places around</span></div></div>
-  <div class="n-row"><button type="button" class="n-btn" data-event="copy">Copy the walk</button><button type="button" class="n-btn" data-event="weather">The weather there</button></div></header>`,
+      description: 'The place, what it is like, and the distances between stops',
+      html: String.raw`<header class="hero"><p class="kicker">Explore{{#inputs.radius}} · {{inputs.radius}}{{/inputs.radius}}</p><h1>{{result.place}}</h1><div class="sum">{{result.summary|markdown}}</div>
+  {{#result.places|count}}<div class="stats">{{#result.stops}}<div class="stat"><b>{{result.stops}}</b><span>stops</span></div>{{#result.walk|not:}}<div class="stat"><b>{{result.walk|number}} km</b><span>straight-line distance</span></div>{{/result.walk}}{{/result.stops}}<div class="stat"><b>{{result.places|count}}</b><span>places around</span></div></div>{{/result.places}}
+  <div class="n-row">{{#result.places|where:pick=true|count}}<button type="button" class="n-btn" data-event="copy">Copy stops</button>{{/result.places}}<button type="button" class="n-btn" data-event="weather">The weather there</button></div></header>`,
       css: HERO_CSS + STATS_CSS + String.raw`.sum { margin: 8px 0 12px; font-size: 15px; line-height: 1.55; } .sum p { margin: 0; } .n-row { margin-top: 12px; }`,
     },
     'pl-stop': {
-      description: 'A stop of the walk: its picture, why go, how far; ticked off when seen',
-      html: String.raw`<div class="s{{#state.seen.@key}} seen{{/state.seen.@key}}"><span class="n">{{n}}</span>{{#picture}}<img src="{{picture}}" alt="" loading="lazy">{{/picture}}<div class="body"><h3>{{name}}</h3><p class="muted">{{kind}}{{#about}} · {{about}}{{/about}} · {{km}} km</p><p>{{why}}</p><div class="foot">{{#link}}<a class="b" href="{{link}}" target="_blank" rel="noopener noreferrer">About it ↗</a>{{/link}}<button type="button" class="b" data-event="seen">{{#state.seen.@key}}✓ Seen{{/state.seen.@key}}{{^state.seen.@key}}Mark seen{{/state.seen.@key}}</button></div></div></div>`,
+      description: 'A stop: its picture, why go, how far; ticked off when seen',
+      html: String.raw`<div class="s{{#state.seen.@key}} seen{{/state.seen.@key}}"><span class="n">{{n}}</span>{{#picture}}<img src="{{picture}}" alt="" loading="lazy">{{/picture}}<div class="body"><h3>{{name}}</h3><p class="muted">{{kind}}{{#about}} · {{about}}{{/about}}{{#km|not:}} · {{km|number}} km from the centre{{/km}}</p><p>{{why}}</p><div class="foot">{{#link}}<a class="b" href="{{link}}" target="_blank" rel="noopener noreferrer">About it ↗</a>{{/link}}<button type="button" class="b" data-event="seen">{{#state.seen.@key}}✓ Seen{{/state.seen.@key}}{{^state.seen.@key}}Mark seen{{/state.seen.@key}}</button></div></div></div>`,
       css: String.raw`
 .s { display: grid; grid-template-columns: auto 96px 1fr; gap: 12px; align-items: start; padding: 12px; border: 1px solid var(--n-line); border-radius: var(--n-radius); background: var(--n-card); } .s > .body:nth-child(2) { grid-column: 2 / -1; }
 .seen { opacity: .65; } .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--n-accent); color: var(--n-accent-fg); font-weight: 700; font-size: 13px; }
@@ -1220,14 +1226,14 @@ h3 { margin: 0 0 2px; font-size: 15.5px; } p { margin: 0 0 6px; font-size: 14px;
     },
     'pl-card': {
       description: 'A place around: its picture, what it is, how far',
-      html: String.raw`<a class="c" href="{{link}}" target="_blank" rel="noopener noreferrer">{{#picture}}<img class="pic" src="{{picture}}" alt="" loading="lazy">{{/picture}}<span class="tag">{{kind}}</span><h3>{{name}}</h3><p class="muted">{{about}}{{#km}} · {{km}} km{{/km}}</p></a>`,
+      html: String.raw`<a class="c" href="{{link}}" target="_blank" rel="noopener noreferrer">{{#picture}}<img class="pic" src="{{picture}}" alt="" loading="lazy">{{/picture}}<span class="tag">{{kind}}</span><h3>{{name}}</h3><p class="muted">{{about}}{{#km|not:}} · {{km|number}} km from the centre{{/km}}</p></a>`,
       css: CARD + PIC + String.raw`a.c { text-decoration: none; }`,
     },
   },
   events: {
     kind: [{ do: 'set', name: 'kind', value: '{{event.name}}' }],
     seen: [{ do: 'toggle', name: 'seen.@key', keep: true }],
-    copy: [{ do: 'copy', text: '{{result.place}}: a walk of {{result.walk}} km\n{{#result.places|where:pick=true}}{{n}}. {{name}}: {{why}}\n{{/result.places}}' }],
+    copy: [{ do: 'copy', text: '{{result.place}}{{#result.walk|not:}} · {{result.walk|number}} km straight-line distance from the centre via each stop{{/result.walk}}\n{{#result.places|where:pick=true}}{{n}}. {{name}}: {{why}}\n{{/result.places}}' }],
     weather: [{ do: 'start', app: 'tpl:weather-outlook', inputs: { place: '{{inputs.place}}' } }],
   },
 };

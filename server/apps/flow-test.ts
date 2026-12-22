@@ -634,7 +634,7 @@ test('If it fails, an agent tries: it gets what the step was given and why it fa
   sessions.end(c2.key!, 'Still nothing.');
   const d2 = await ended(r2.id);
   assert.equal(d2.status, 'failed');
-  assert.match(d2.error!, /That page could not be read \(and the agent in its place: it did not hand in text\)/);
+  assert.match(d2.error!, /That page could not be read \(and the agent in its place: The agent did not hand in the result after one reminder.*submit_result with text\.\)/);
 });
 
 /** A tool call as a transcript shows it. */
@@ -2568,9 +2568,34 @@ const filling = (p: Record<string, unknown> = {}) =>
 
 let filledRun = '';
 
+test('flow results reject a missing local file or unresolved output and keep a real zero', async () => {
+  const steps = [{ id: 'n', do: 'value', op: 'count', of: '{{topic}}' }];
+  const a = app({
+    name: 'Output checks', fields: [{ id: 'topic', label: 'Topic', type: 'text' }],
+    answer: [{ id: 'files', type: 'media', label: 'Files' }],
+    flow: { steps, outputs: { files: path.join(tmp, 'missing.png') } },
+    flows: {
+      missing: { steps, inputs: [{ id: 'topic', label: 'Topic', type: 'text' }], outputs: { n: '{{n.value[1]}}' } },
+      count: { steps, inputs: [{ id: 'topic', label: 'Topic', type: 'text' }], outputs: { n: '{{n.value}}' } },
+    },
+  });
+  const run = (flow?: string) => ended(startRun({ app: a.id, slug: a.slug, recipe: a, source: 'web', inputs: { topic: '' }, flow }).id);
+  const file = await run();
+  assert.equal(file.status, 'failed');
+  assert.match(file.error!, /Could not save the result.*missing.png/);
+  const missing = await run('missing');
+  assert.equal(missing.status, 'failed');
+  assert.match(missing.error!, /Missing flow outputs: n/);
+  const count = await run('count');
+  assert.equal(count.status, 'done', count.error);
+  assert.deepEqual(count.result, { n: 0 });
+});
+
 test('the answer so far: as steps end, the fields they fill show while the last step works; a value that does not fit, or a file here, waits; gone at the end', async () => {
   model.answer = (_system, user) => (/weather/i.test(user) ? JSON.stringify({ weather: 'Sunny, 24°' }) : '{}');
-  searchAs = (a) => JSON.stringify({ results: [{ title: `About ${a.query}`, url: 'https://example.com/1', file: '/tmp/nowhere-apps-e.png' }] });
+  const file = path.join(tmp, 'plan.txt');
+  fs.writeFileSync(file, 'Trip notes');
+  searchAs = (a) => JSON.stringify({ results: [{ title: `About ${a.query}`, url: 'https://example.com/1', file }] });
   try {
     const a = filling();
     const run = startRun({ app: a.id, slug: a.slug, recipe: a, source: 'web', inputs: { topic: 'Lisbon' } });

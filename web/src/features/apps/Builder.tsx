@@ -4,14 +4,15 @@
 // what is on screen before saving. "Save as an app" in a session's menu, and Do this again… under a reply, open it
 // with a draft from that session (from that reply's turn), What changes each time? on top.
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowUp, Bot, ChevronDown, ClipboardList, Database, Ellipsis, Eye, FileOutput, FlaskConical, FolderOpen, Gauge, History, Images, KeyRound, Languages, Palette, Plus, Puzzle, Settings2, Shapes, Sparkles, Trash2, Workflow, Wrench, X } from 'lucide-react';
+import { useSearch } from 'wouter';
+import { ArrowDown, ArrowUp, Bot, ChevronDown, Database, Ellipsis, Eye, FlaskConical, FolderOpen, Gauge, History, Images, KeyRound, Languages, Pencil, Plus, Puzzle, Shapes, Sparkles, Trash2, Wrench, X } from 'lucide-react';
 import { FROM_FIELDS, fromField, languageName, meVars, type AboutMe } from '@shared/app-me';
 import { tr } from '../../i18n/runtime';
 import { currentLang } from '../../i18n/locale';
 import type { Agent } from '@shared/types';
 import type { AnswerField, AppDef, AppField, AppRecipe, AppRun, AppTemplate, RunProgress } from '@shared/apps';
 import type { Flow } from '@shared/app-manifest';
-import { allSteps, BUILTIN_VALUES, momentOf, titleOf } from '@shared/app-manifest';
+import { BUILTIN_VALUES, momentOf, titleOf } from '@shared/app-manifest';
 import { tierLabel, tierProgram } from '@shared/tiers';
 import { ANSWER_TYPES, APP_COLORS, APP_ICONS, COLUMN_TYPES, fieldId, FIELD_TYPES, fillTemplate, isActive, placeholders, TASK_VALUES } from '@shared/apps';
 import { api, enc, post, put } from '../../lib/api';
@@ -46,6 +47,7 @@ import { StepsEditor } from './StepsEditor';
 import { FilesEditor, SecretsEditor } from './Needs';
 import { useStartBuilder } from './startBuilder';
 import { EstimateLine } from './Estimate';
+import { BuilderParts, type Part } from './BuilderParts';
 
 // The cards to pick from load with the catalog and its views, the first time A card… is picked.
 const CardPicker = lazy(() => import('./CardPicker'));
@@ -56,8 +58,6 @@ const oneTask = (flow: Flow): string | null => {
   return !rest.length && s?.do === 'agent' && !s.if && !s.failed && !flow.outputs ? s.instructions : null;
 };
 
-/** The builder's parts, one on screen at a time: what it does first. */
-type Part = 'does' | 'form' | 'answer' | 'design' | 'examples' | 'settings';
 /** How its steps show on a computer, as last picked: the graph unless the list was. */
 const VIEW_KEY = 'naget.apps.view';
 const viewWas = (): 'list' | 'graph' => {
@@ -67,45 +67,6 @@ const viewWas = (): 'list' | 'graph' => {
     return 'graph';
   }
 };
-
-/** The builder's parts as tabs, each with its icon. */
-const PARTS: { value: Part; label: string; icon: typeof Workflow }[] = [
-  { value: 'does', label: 'What it does', icon: Workflow },
-  { value: 'form', label: 'Form', icon: ClipboardList },
-  { value: 'answer', label: 'Answer', icon: FileOutput },
-  { value: 'design', label: 'Design', icon: Palette },
-  { value: 'examples', label: 'Examples', icon: FlaskConical },
-  { value: 'settings', label: 'Settings', icon: Settings2 },
-];
-
-/** The parts' tabs: one row where the page is wide, two rows of three where it is narrow (a phone, beside a conversation), so none is out of sight. */
-function PartTabs({ value, onChange, counts }: { value: Part; onChange: (p: Part) => void; counts: Partial<Record<Part, number>> }) {
-  return (
-    <div role="tablist" aria-label="Parts of the app" className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-panel p-1 @2xl:grid-cols-6">
-      {PARTS.map(({ value: v, label, icon: I }) => {
-        const on = v === value;
-        const n = counts[v];
-        return (
-          <button
-            key={v}
-            type="button"
-            role="tab"
-            aria-selected={on}
-            onClick={() => onChange(v)}
-            className={cx(
-              'relative flex h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-2 font-medium transition-colors @2xl:h-10 @2xl:flex-row @2xl:gap-2',
-              on ? 'bg-bg-2 text-fg ring-1 ring-line-2' : 'text-fg-3 hover:bg-bg-1 hover:text-fg',
-            )}
-          >
-            <I size={16} className={cx('shrink-0', on && 'text-accent')} />
-            <span className="max-w-full truncate text-[12px] @2xl:text-[13.5px]">{label}</span>
-            {!!n && <span className={cx('tnum absolute top-1.5 right-2 rounded-md px-1.5 text-[10.5px] leading-[16px] font-normal @2xl:static @2xl:text-[11.5px]', on ? 'bg-bg-3 text-fg-2' : 'bg-bg-2 text-fg-3')}>{n}</span>}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
 
 /** A list of Settings' parts in one box, each a row. */
 const LIST = 'divide-y divide-line overflow-hidden rounded-2xl border border-line bg-panel';
@@ -266,7 +227,7 @@ function IconPick({ icon, color, onChange }: { icon: string; color: string; onCh
   return (
     <>
       <button ref={ref} type="button" onClick={() => setOpen((o) => !o)} className="group relative shrink-0 rounded-[16px] transition active:scale-95" aria-label="Change the icon" title="Change the icon">
-        <AppIcon icon={icon} color={color} size={60} />
+        <AppIcon icon={icon} color={color} size={48} />
         <span className="absolute -right-1 -bottom-1 flex h-5.5 w-5.5 items-center justify-center rounded-full border border-line bg-elevated text-fg-3 transition-colors group-hover:text-fg">
           <ChevronDown size={12} />
         </span>
@@ -382,8 +343,8 @@ function FieldRow({ f, n, auto, onChange, ...nav }: { f: AppField; n: number; au
   return (
     <Row n={n} {...nav}>
       <div className="flex flex-wrap items-center gap-2">
-        <input className={cx(smallFit, 'min-w-[200px] flex-[3] font-medium')} placeholder="The question, e.g. Where to?" value={f.label} onChange={(e) => onChange({ ...f, label: e.target.value })} />
-        <select className={cx(smallFit, 'min-w-[130px] flex-1')} aria-label="Its kind" value={f.type} onChange={(e) => onChange({ ...f, type: e.target.value as AppField['type'], options: e.target.value === 'choice' ? (f.options ?? []) : undefined, multi: e.target.value === 'choice' ? f.multi : undefined, ...(e.target.value === 'project' ? { default: undefined, from: undefined } : {}) })}>
+        <input className={cx(smallFit, 'min-w-[min(100%,200px)] flex-[3] font-medium')} aria-label="Question" placeholder="The question, e.g. Where to?" value={f.label} onChange={(e) => onChange({ ...f, label: e.target.value })} />
+        <select className={cx(smallFit, 'min-w-[min(100%,130px)] flex-1')} aria-label="Its kind" value={f.type} onChange={(e) => onChange({ ...f, type: e.target.value as AppField['type'], options: e.target.value === 'choice' ? (f.options ?? []) : undefined, multi: e.target.value === 'choice' ? f.multi : undefined, ...(e.target.value === 'project' ? { default: undefined, from: undefined } : {}) })}>
           {FIELD_TYPES.map((t) => (
             <option key={t.value} value={t.value}>
               {t.label}
@@ -408,7 +369,7 @@ function FieldRow({ f, n, auto, onChange, ...nav }: { f: AppField; n: number; au
         </>
       )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-fg-3">
-        <code className="rounded-md bg-bg-3 px-1.5 py-px font-mono text-[11.5px] text-fg-2" translate="no" title={auto ? 'Follows the question until the task uses it' : 'How the task names its answer'}>{`{{${f.id}}}`}</code>
+        <code className="max-w-full truncate rounded-md bg-bg-3 px-1.5 py-px font-mono text-[11.5px] text-fg-2" translate="no" title={auto ? 'Follows the question until the task uses it' : 'How the task names its answer'}>{`{{${f.id}}}`}</code>
         <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more} className="inline-flex items-center gap-1 text-left hover:text-fg">
           {more ? 'Fewer details' : 'Help text, example, default…'}
           <ChevronDown size={12} className={cx('transition-transform', more && 'rotate-180')} />
@@ -416,7 +377,7 @@ function FieldRow({ f, n, auto, onChange, ...nav }: { f: AppField; n: number; au
         {!more && (from || f.remember) && <span>{from ? tr(`From About you: ${tr(FROM_FIELDS.find((x) => x.id === from)!.label)}`) : 'Remembers the last answer'}</span>}
       </div>
       {more && (
-        <div className="grid gap-2 @xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2 @xl:grid-cols-3">
           <Labeled label="Help under the question">
             <input className={small} placeholder="Optional" value={f.help ?? ''} onChange={(e) => onChange({ ...f, help: e.target.value || undefined })} />
           </Labeled>
@@ -469,9 +430,9 @@ function AnswerRow({ f, n, onChange, ...nav }: { f: AnswerField; n: number; onCh
   return (
     <Row n={n} {...nav}>
       <div className="flex flex-wrap items-center gap-2">
-        <input className={cx(smallFit, 'min-w-[200px] flex-[3] font-medium')} placeholder="A heading, e.g. Recommendation" value={f.label} onChange={(e) => onChange({ ...f, label: e.target.value })} />
+        <input className={cx(smallFit, 'min-w-[min(100%,200px)] flex-[3] font-medium')} aria-label="Answer heading" placeholder="A heading, e.g. Recommendation" value={f.label} onChange={(e) => onChange({ ...f, label: e.target.value })} />
         <select
-          className={cx(smallFit, 'min-w-[130px] flex-1')}
+          className={cx(smallFit, 'min-w-[min(100%,130px)] flex-1')}
           aria-label="Its kind"
           value={f.type}
           onChange={(e) => {
@@ -544,47 +505,76 @@ function AnswerRow({ f, n, onChange, ...nav }: { f: AnswerField; n: number; onCh
   );
 }
 
-/** A new app in words: the App builder makes it, in a session of its own that starts at once. Or one from a file. */
-function Describe() {
-  const [ask, setAsk] = useState('');
-  const start = useStartBuilder();
-  const make = () => ask.trim() && start(`${tr('Make me an app: ')}${ask.trim()}`);
+type Creation = 'describe' | 'manual';
+
+function CreationMode({ value, onChange }: { value: Creation; onChange: (mode: Creation) => void }) {
   return (
-    // On a phone the way to install a file goes under the box, so the title keeps its line.
-    <section className="flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-2xl border border-accent/25 bg-accent-soft px-4 py-3.5 sm:px-5 sm:py-4">
-      <span className="order-1 flex min-w-0 flex-1 items-center gap-2 text-[14px] font-semibold">
-        <Sparkles size={15} className="shrink-0 text-accent" />
-        Describe an app, and an agent makes it
-      </span>
-      <span className="order-4 sm:order-2">
-        <InstallFromFile />
-      </span>
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <Segmented<Creation>
+        label="How to make the app"
+        value={value}
+        onChange={onChange}
+        options={[
+          { value: 'describe', label: 'Describe it', icon: <Sparkles size={15} aria-hidden /> },
+          { value: 'manual', label: 'Build by hand', icon: <Pencil size={15} aria-hidden /> },
+        ]}
+      />
+      <InstallFromFile />
+    </div>
+  );
+}
+
+/** The request and the manual recipe are independent drafts. Only submitting here starts a session. */
+function Describe({ ask, onChange }: { ask: string; onChange: (s: string) => void }) {
+  const start = useStartBuilder();
+  const form = useRef<HTMLFormElement>(null);
+  const make = () => ask.trim() && start(`${tr('Make me an app: ')}${ask.trim()}`);
+  const examples = [
+    { label: 'Track invoices', text: 'Read an invoice, save the amount and due date, and list unpaid invoices in date order.' },
+    { label: 'Plan a study week', text: 'Ask for my exam date, topics and available hours. Make a weekly study plan with daily practice questions.' },
+    { label: 'Save articles', text: 'Keep the links I send, summarize each article and show a reading list I can check off.' },
+  ];
+  return (
+    <section className="pt-5 @xl:pt-12">
+      <h2 className="text-[22px] font-semibold tracking-tight @xl:text-[26px]">What should your app do?</h2>
+      <p className="mt-1.5 text-[14px] leading-relaxed text-fg-2">Describe what you’ll give it and what you want back. An agent will sketch the app in a new session before building it.</p>
       <form
-        className="order-3 flex w-full items-end gap-2"
+        ref={form}
+        className="mt-5 rounded-2xl border border-line-2 bg-panel p-3 focus-within:border-accent/60 focus-within:ring-2 focus-within:ring-accent/15"
         onSubmit={(e) => {
           e.preventDefault();
           make();
         }}
       >
-        {/* Two lines at first, growing with what is written; Enter makes it, Shift+Enter starts a new line. */}
         <Grow
           value={ask}
           aria-label="Describe an app"
-          onChange={(e) => setAsk(e.target.value)}
+          onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault();
               make();
             }
           }}
-          placeholder="Keeps the links I send, sums each up, and lists the unread ones"
-          base={inputCls.replace('bg-bg-1', 'bg-panel')}
-          className="max-h-[132px] min-h-[62px] min-w-0 flex-1 leading-snug"
+          placeholder="Ask for a job listing and my CV, then draft a cover letter using my most relevant work."
+          base="w-full bg-transparent px-1.5 outline-none placeholder:text-fg-3"
+          className="max-h-[240px] min-h-32 text-[16px] leading-relaxed @xl:text-[15px]"
         />
-        <Button type="submit" variant="primary" disabled={!ask.trim()}>
-          Make it
-        </Button>
+        <div className="mt-2 flex flex-wrap items-center justify-end gap-2">
+          <Button type="submit" variant="primary" icon={<Sparkles size={15} aria-hidden />} disabled={!ask.trim()}>Start a session</Button>
+        </div>
       </form>
+      {!ask && (
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-[13px]">
+          <span className="mr-1 text-fg-3">Try an example</span>
+          {examples.map(({ label, text }) => (
+            <button key={label} type="button" className="min-h-9 rounded-lg border border-line px-3 text-fg-2 hover:bg-bg-2 hover:text-fg" onClick={() => {
+              onChange(tr(text));
+              form.current?.querySelector('textarea')?.focus();
+            }}>{label}</button>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -707,6 +697,14 @@ function TestRun({ recipe, appId, open, onClose, onKeep }: { recipe: AppRecipe; 
 
 /** `embedded`: beside a session's conversation (`session`), where an agent builds it: no way back, a save stays here, and a step can be asked about there. */
 export function BuilderPage({ id, template, from, turn, embedded, session }: { id?: string; template?: string; from?: string; turn?: string; embedded?: boolean; session?: string }) {
+  // Start from scratch links open the manual editor. Copies, drafts and embedded editors always stay there.
+  const fresh = !id && !template && !from && !embedded;
+  const search = useSearch();
+  const [creation, setCreation] = useState<Creation>(() => fresh && new URLSearchParams(search).get('mode') === 'describe' ? 'describe' : 'manual');
+  const [ask, setAsk] = useState('');
+  const describing = fresh && creation === 'describe';
+  const scroll = useRef<HTMLDivElement>(null);
+  const name = useRef<HTMLInputElement>(null);
   const [recipe, setRecipe] = useState<AppRecipe | null>(() => (id || template || from ? null : blank()));
   const [saved, setSaved] = useState<AppDef | null>(null);
   // The version on screen as it was loaded or saved here: what differs from it is not saved yet.
@@ -735,6 +733,9 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
   const acpList = useApp((s) => s.boot?.acpAgents) ?? [];
   const [preview, setPreview] = useState(false);
   const [part, setPart] = useState<Part>('does');
+  useLayoutEffect(() => {
+    scroll.current?.scrollTo(0, 0);
+  }, [part, creation]);
   // The graph wants room: phones keep the list.
   const wide = useMediaQuery('(min-width: 1000px)');
   const [view, setViewNow] = useState<'list' | 'graph'>(viewWas);
@@ -746,6 +747,7 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
   };
 
   useEffect(() => {
+    if (describing) return;
     if (id)
       api<{ app: AppDef }>(`/api/apps/${enc(id)}`).then((r) => load(r.app), (e) => (toastError(e), embedded || go('/apps')));
     else if (template) readyCopy(template).then((t) => setRecipe(recipeOf(t)), (e) => (toastError(e), setRecipe(blank())));
@@ -766,7 +768,7 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
       (r) => setAssistants((Array.isArray(r) ? r : (r.assistants ?? [])).filter((a) => a && typeof a.id === 'string')),
       () => {},
     );
-  }, [id, template, from, turn]);
+  }, [id, template, from, turn, describing]);
 
   const set = (p: Partial<AppRecipe>) => setRecipe((r) => (r ? { ...r, ...p } : r));
   // Another save (an agent's, or this template open elsewhere): taken at once, or offered while there are changes here.
@@ -786,8 +788,8 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
   // What the person keeps in About you, for the task's Preview.
   const [me, setMe] = useState<AboutMe>({});
   useEffect(() => {
-    api<{ values: AboutMe }>('/api/apps/me').then((r) => setMe(r.values), () => {});
-  }, []);
+    if (!describing) api<{ values: AboutMe }>('/api/apps/me').then((r) => setMe(r.values), () => {});
+  }, [describing]);
 
   if (!recipe)
     return (
@@ -796,6 +798,21 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
         {from && <div className="text-[13px]">Drafting an app from the session…</div>}
       </div>
     );
+
+  const creationMode = fresh && <CreationMode value={creation} onChange={setCreation} />;
+  if (describing) {
+    return (
+      <div className="flex h-full min-h-0 flex-col">
+        <PageHeader title="New app" back={{ label: 'Back', onClick: () => go('/apps') }} />
+        <div ref={scroll} className="min-h-0 flex-1 overflow-y-auto">
+          <div className="@container mx-auto max-w-[760px] space-y-4 px-3.5 pt-4 pb-20 sm:px-6 sm:pt-5">
+            {creationMode}
+            <Describe ask={ask} onChange={setAsk} />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const ids = recipe.fields.map((f) => f.id);
   // The built-in values (today, now, weekday, the language, About you…) are no questions: they fill themselves in.
@@ -844,9 +861,20 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
     });
   };
 
+  const hasTask = () => {
+    if (recipe.prompt.trim() || recipe.flow) return true;
+    setPart('does');
+    setPreview(false);
+    requestAnimationFrame(() => prompt.current?.focus());
+    toast('Write the task first', 'error');
+    return false;
+  };
   const save = async () => {
-    if (!recipe.name.trim()) return toast('Give the app a name', 'error');
-    if (!recipe.prompt.trim() && !recipe.flow) return toast('Write the task: it is what the agent is asked to do', 'error');
+    if (!recipe.name.trim()) {
+      name.current?.focus();
+      return toast('Give the app a name', 'error');
+    }
+    if (!hasTask()) return;
     setBusy(true);
     try {
       const body = { recipe: { ...recipe, answer: cleanAnswer(), fields: recipe.fields.map((f) => ({ ...f, options: f.options?.map((o) => o.trim()).filter(Boolean) })) }, ...(template && !saved ? { template } : {}), ...(why.current ? { why: why.current } : {}) };
@@ -894,6 +922,7 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
     <Segmented
       size="sm"
       value={mode}
+      label="How the task runs"
       onChange={pickMode}
       options={[
         ...(!recipe.flow || oneTask(recipe.flow) !== null ? [{ value: 'task' as const, label: 'One task' }] : []),
@@ -912,28 +941,27 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
 
   // Changed since it was loaded or saved here.
   const changed = !!saved && JSON.stringify(recipe) !== loaded.current;
-  const counts: Partial<Record<Part, number>> = { does: recipe.flow ? allSteps(recipe.flow.steps).length : undefined, form: recipe.fields.length, answer: recipe.answer.length, examples: recipe.examples?.length };
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="@container/editor flex h-full min-h-0 min-w-0 flex-col">
       <PageHeader
-        title={saved ? `Edit ${saved.name}` : 'New app'}
+        title={saved ? <>Edit <span translate="no">{saved.name}</span></> : 'New app'}
         back={embedded ? undefined : { label: 'Back', onClick: () => go(back) }}
         actions={
           <>
-            {changed && <span className="mr-1 text-[12.5px] text-fg-3 max-sm:hidden">Not saved yet</span>}
-            <Button size="sm" variant="ghost" icon={<FlaskConical size={14} />} onClick={() => (recipe.prompt.trim() || recipe.flow ? setTesting(true) : toast('Write the task first', 'error'))}>
-              <span className="max-sm:hidden">Test run</span>
+            {changed && <span role="status" title="Not saved yet" className="mr-1 flex items-center gap-1.5 text-[12.5px] text-fg-3"><span aria-hidden className="size-1.5 rounded-full bg-warn" /><span className="@max-[600px]/editor:sr-only">Not saved yet</span></span>}
+            <Button size="sm" variant="ghost" title="Test run" icon={<FlaskConical size={15} aria-hidden />} onClick={() => hasTask() && setTesting(true)} className="@max-[600px]/editor:px-2">
+              <span className="@max-[600px]/editor:sr-only">Test run</span>
             </Button>
-            <Button size="sm" variant="primary" onClick={save} disabled={busy}>
+            <Button size="sm" variant="primary" onClick={save} disabled={busy} icon={busy && <Throbber size={14} />}>
               {saved ? 'Save' : 'Create'}
             </Button>
           </>
         }
       />
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        {/* One width for every part, so nothing moves from one tab to the next. */}
-        <div className="@container mx-auto max-w-[1120px] space-y-4 px-4 py-5 pb-24 sm:px-6 sm:py-6">
+      <div ref={scroll} className="min-h-0 flex-1 overflow-y-auto">
+        <div className="@container mx-auto max-w-[1360px] space-y-4 px-3.5 pt-4 pb-20 @2xl/editor:px-6 @2xl/editor:pt-5">
+          {creationMode}
           {note && (
             <div ref={noteBox} className="scroll-mt-16 rounded-xl border border-warn/40 bg-warn/10 px-4 py-3 text-[13px] leading-snug">
               {note}
@@ -950,7 +978,6 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
               </Button>
             </div>
           )}
-          {!saved && !template && !from && <Describe />}
           {parts && !saved && (
             <Changes
               parts={parts}
@@ -961,21 +988,18 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
               }}
             />
           )}
-          <section className="flex items-start gap-3 rounded-2xl border border-line bg-panel p-4 sm:gap-4 sm:p-5">
+          <section className="flex items-start gap-2 rounded-2xl border border-line bg-panel p-3 @xl:gap-3 @xl:p-4">
             <IconPick icon={recipe.icon} color={recipe.color} onChange={set} />
             <div className="-mt-1 min-w-0 flex-1 space-y-0.5">
-              <input className={cx(inline, 'h-10 !text-[19px] font-semibold tracking-tight')} aria-label="Name" placeholder="Name, e.g. Trip planner" value={recipe.name} onChange={(e) => set({ name: e.target.value })} />
+              <input ref={name} className={cx(inline, 'h-9 !text-[18px] font-semibold tracking-tight')} aria-label="Name" placeholder="Name, e.g. Trip planner" value={recipe.name} onChange={(e) => set({ name: e.target.value })} />
               <Grow base={inline} className="text-[14px] leading-snug text-fg-2" aria-label="Description" placeholder="What it does, in a sentence" value={recipe.description} onChange={(e) => set({ description: e.target.value })} />
             </div>
           </section>
 
-          {/* The tabs stay in reach while a long part scrolls (not on a phone, where they take two rows). */}
-          <div className="z-20 -mx-2 bg-bg/90 px-2 py-1 backdrop-blur @2xl:sticky @2xl:top-0">
-            <PartTabs value={part} onChange={setPart} counts={counts} />
-          </div>
+          <BuilderParts recipe={recipe} value={part} agent={agentName} onChange={setPart}>
 
           {part === 'form' && (
-            <div className="grid items-start gap-4 @4xl:grid-cols-[minmax(0,1fr)_340px]">
+            <div className="grid grid-cols-1 items-start gap-4 @4xl:grid-cols-[minmax(0,1fr)_340px]">
               <Section title="The form" sub="The questions someone answers before each run.">
                 <div className="space-y-2.5">
                   {recipe.fields.map((f, i) => (
@@ -993,7 +1017,7 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
                   <AddRow onClick={addField}>Add a question</AddRow>
                 </div>
               </Section>
-              <div className="@max-4xl:hidden @4xl:sticky @4xl:top-[68px]">
+              <div className="@4xl:sticky @4xl:top-[84px]">
                 <FormPreview fields={recipe.fields} />
               </div>
             </div>
@@ -1027,8 +1051,9 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
                         type="button"
                         disabled={preview}
                         onClick={() => insert(`{{${f.id}}}`)}
-                        title={used.has(f.id) ? `{{${f.id}}}` : 'Not in the task yet'}
-                        className={cx('h-6.5 rounded-md px-2 text-[12px] ring-1 ring-inset transition-colors disabled:opacity-50', used.has(f.id) ? 'bg-bg-2 text-fg-2 ring-line hover:text-fg' : 'bg-accent-soft text-accent ring-accent/30')}
+                        title={used.has(f.id) ? `{{${f.id}}}` : tr('Not in the task yet')}
+                        translate="no"
+                        className={cx('h-6.5 max-w-full truncate rounded-md px-2 text-[12px] ring-1 ring-inset transition-colors disabled:opacity-50', used.has(f.id) ? 'bg-bg-2 text-fg-2 ring-line hover:text-fg' : 'bg-accent-soft text-accent ring-accent/30')}
                       >
                         {f.label || f.id}
                       </button>
@@ -1060,12 +1085,12 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
                     </button>
                   </div>
                   {preview ? (
-                    <div className="max-h-[480px] min-h-[240px] overflow-y-auto px-3.5 py-3 text-[14px] leading-relaxed whitespace-pre-wrap">{fillTemplate(recipe.prompt, sample, { known: ids, moment: momentOf(Intl.DateTimeFormat().resolvedOptions().timeZone), vars: previewVars }) || <span className="text-fg-3">Nothing yet.</span>}</div>
+                    <div translate="no" className="max-h-[480px] min-h-[200px] overflow-y-auto px-3.5 py-3 text-[14px] leading-relaxed whitespace-pre-wrap">{fillTemplate(recipe.prompt, sample, { known: ids, moment: momentOf(Intl.DateTimeFormat().resolvedOptions().timeZone), vars: previewVars }) || <span className="text-fg-3">{tr('Nothing yet.')}</span>}</div>
                   ) : (
                     <textarea
                       ref={prompt}
-                      className="block min-h-[240px] w-full resize-y bg-transparent px-3.5 py-3 text-[14px] leading-relaxed outline-none placeholder:text-fg-3"
-                      rows={12}
+                      className="block min-h-[200px] w-full resize-y bg-transparent px-3.5 py-3 text-[16px] @xl:text-[14px] leading-relaxed outline-none placeholder:text-fg-3"
+                      rows={8}
                       aria-label="The task"
                       placeholder={'e.g. Plan a {{days}}-day trip to {{destination}}. Check opening hours for those dates, keep travel short, and give a budget.'}
                       value={recipe.prompt}
@@ -1085,7 +1110,7 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
             ))}
 
           {part === 'answer' && (
-            <div className="grid items-start gap-4 @4xl:grid-cols-[minmax(0,1fr)_340px]">
+            <div className="grid grid-cols-1 items-start gap-4 @4xl:grid-cols-[minmax(0,1fr)_340px]">
               <Section title="The answer" sub={recipe.flow ? 'What a run gives back: it shows as a card or a table, and comes back as JSON to programs. What it does says where each comes from.' : 'Fields the agent fills in when it is done (with submit_result): they show as a card or a table, and come back as JSON to programs. None: the reply is the answer.'}>
                 <div className="space-y-2.5">
                   {recipe.answer.map((a, i) => (
@@ -1102,7 +1127,7 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
                   <AddRow onClick={addAnswer}>Add an answer field</AddRow>
                 </div>
               </Section>
-              <div className="@max-4xl:hidden @4xl:sticky @4xl:top-[68px] @4xl:max-h-[calc(100dvh-140px)] @4xl:overflow-y-auto @4xl:rounded-2xl">
+              <div className="@4xl:sticky @4xl:top-[84px] @4xl:max-h-[calc(100dvh-140px)] @4xl:overflow-y-auto @4xl:rounded-2xl">
                 <AnswerPreview recipe={recipe} />
               </div>
             </div>
@@ -1292,6 +1317,7 @@ export function BuilderPage({ id, template, from, turn, embedded, session }: { i
           )}
           </div>
           )}
+          </BuilderParts>
         </div>
       </div>
       <TestRun

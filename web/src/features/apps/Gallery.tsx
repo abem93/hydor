@@ -7,14 +7,14 @@ import { AppWindow, ArrowRight, ArrowUpDown, ArrowUpRight, ChevronDown, ChevronR
 import type { AppDef, AppRun } from '@shared/apps';
 import type { WebApp } from '@shared/webapps';
 import { APP_COLORS, inputsLine, isActive, madeForSessions, RECENT_APPS, USED_SOURCES } from '@shared/apps';
-import { pagesFor } from '@shared/app-ui';
+import { appDesign } from '@shared/app-design';
 import { tr } from '../../i18n/runtime';
 import { LOCALE } from '../../i18n/locale';
 import { api } from '../../lib/api';
 import { timeAgo } from '../../lib/format';
 import { go } from '../../lib/nav';
 import { toastError, useUI } from '../../lib/store';
-import { Button, cx, Empty, IconButton, MenuItem, Popover, Throbber, useMediaQuery } from '../../components/ui';
+import { Button, cx, Empty, IconButton, Kbd, MenuItem, Popover, Throbber, useMediaQuery } from '../../components/ui';
 import { ColumnScroll } from '../layout/ColumnScroll';
 import { PlaceRow } from '../layout/PlaceRow';
 import { PageHeader } from '../layout/PageHeader';
@@ -24,6 +24,7 @@ import { useConn } from '../connections/store';
 import { InstallReadyDialog } from './About';
 import { appPath, runPath, useRunEvents, type Gallery, type ReadyApp } from './api';
 import { AppIcon } from './AppIcon';
+import { byTask, outputPages, searchText } from './discovery';
 import { findWords, fitOf } from './find';
 import { kindIcon } from './kinds';
 import { DownloadDialog, InstallFromFile, type InstallHandle } from './Install';
@@ -59,7 +60,7 @@ function NewAppMenu({ onAddWeb, onChoose, onInstall }: { onInstall: () => void; 
   const btn = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <Button ref={btn} size="sm" variant="primary" icon={<Plus size={15} />} title="New app" className="@max-[235px]/nav-head:w-8 @max-[235px]/nav-head:px-0" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+      <Button ref={btn} size="sm" variant="primary" icon={<Plus size={15} />} title="New app" data-tip="make-app" className="@max-[235px]/nav-head:w-8 @max-[235px]/nav-head:px-0" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <span className="@max-[235px]/nav-head:sr-only">New app</span>
         <ChevronDown size={14} className="-mr-1 opacity-70 @max-[235px]/nav-head:hidden" />
       </Button>
@@ -69,7 +70,7 @@ function NewAppMenu({ onAddWeb, onChoose, onInstall }: { onInstall: () => void; 
             Choose what to make
           </MenuItem>
         )}
-        <MenuItem icon={<Sparkles size={15} />} onClick={() => (setOpen(false), go('/?assistant=app-builder'))}>
+        <MenuItem icon={<Sparkles size={15} />} onClick={() => (setOpen(false), go('/apps/new?mode=describe'))}>
           Describe it to an agent
         </MenuItem>
         <MenuItem icon={<FilePlus2 size={15} />} onClick={() => (setOpen(false), go('/apps/new'))}>
@@ -93,21 +94,30 @@ function CardMenu({ a, movable, nameId }: { a: CardApp; movable?: boolean; nameI
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
-  const fields = a.fields.map((f) => f.label).join(' · ');
+  const words = (s: string) => 'installed' in a ? tr(s) : s;
+  const fields = open ? a.fields.map((f) => words(f.label)).join(' · ') : '';
+  const outputs = open ? outputPages(a).map(words).join(' · ') : '';
   // A ready-made app downloads by its id ("tpl:<id>"), as a file named after it.
   const asFile = ('installed' in a ? { ...a, id: `tpl:${a.id}`, slug: a.id } : a) as AppDef;
   return (
     <>
-      <IconButton ref={btn} label="More" aria-describedby={nameId} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="absolute right-1.5 bottom-2">
+      <IconButton ref={btn} label="More" aria-describedby={nameId} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="absolute right-1.5 bottom-1.5">
         <MoreHorizontal size={16} />
       </IconButton>
       <LibraryMenu anchor={btn} open={open} onClose={() => setOpen(false)} align="end" width={248}>
-        <div className="mb-1 border-b border-line px-2.5 py-2 text-[12.5px] text-fg-2">
+        <div className="mb-1 max-h-36 overflow-y-auto border-b border-line px-2.5 py-2 text-[12.5px] text-fg-2">
           <div className="mb-1 flex items-center gap-1.5 font-medium text-fg-3">
             <TextCursorInput size={14} aria-hidden />
             What it asks for
           </div>
-          <span translate={fields && !('installed' in a) ? 'no' : undefined} className="[overflow-wrap:anywhere]">{fields || 'Ready to run'}</span>
+          <span translate="no" className="wrap-anywhere">{fields || tr('Ready to run')}</span>
+          {outputs && <>
+            <div className="mt-2 mb-1 flex items-center gap-1.5 font-medium text-fg-3">
+              <LayoutDashboard size={14} aria-hidden />
+              What you get
+            </div>
+            <span translate="no" className="wrap-anywhere">{outputs}</span>
+          </>}
         </div>
         <MenuItem icon={<ArrowRight size={15} />} onClick={() => (setOpen(false), go(appPath(asFile.id)))}>
           Open
@@ -146,135 +156,88 @@ function NeedsPlugin({ titles }: { titles: string[] }) {
   );
 }
 
-/** The main button opens the app. Pin and More are independent targets, also on touch screens. */
-function AppCard({ a, first, movable }: { a: CardApp; first?: boolean; movable?: boolean }) {
+/** The whole tile opens the app. Pin and More are siblings, so tapping either never launches it. */
+function AppCard({ a, first, movable, install }: { a: CardApp; first?: boolean; movable?: boolean; install?: () => void }) {
   const nameId = useId();
   const actionId = useId();
   const descriptionId = useId();
+  const marksId = useId();
   const t = 'installed' in a ? a : null;
   const id = t ? `tpl:${t.id}` : a.id;
   const installed = !t || t.installed;
-  const view = pagesFor(a.ui, 'run').length > 0 || pagesFor(a.ui, 'app').length > 0;
   const chats = installed && madeForSessions(a) && a.agents !== false;
-  const mine = t ? undefined : 'no';
+  const summary = t ? tr(appDesign(t.id)?.summary || t.description) : a.description;
+  const pages = outputPages(a).map((title) => t ? tr(title) : title);
+  const color = APP_COLORS[a.color] ?? APP_COLORS.blue;
   return (
     <article
       aria-labelledby={nameId}
       className={cx(
-        '@container/tile relative h-full min-w-0 rounded-[13px] border bg-sidebar transition-colors hover:border-line-2 hover:bg-panel',
+        '@container/tile group relative h-full min-w-0 rounded-2xl border bg-panel transition-colors hover:border-line-2 hover:bg-bg-1',
         first ? 'border-accent/60 ring-1 ring-accent/30' : 'border-line',
       )}
+      style={{ backgroundImage: `linear-gradient(120deg, color-mix(in oklab, ${color} 10%, transparent), transparent 72%)` }}
     >
       <button
         type="button"
         aria-labelledby={`${actionId} ${nameId}`}
-        aria-describedby={descriptionId}
-        onClick={() => go(appPath(id))}
-        className="flex h-full min-h-[148px] w-full flex-col items-start gap-2.5 rounded-[inherit] px-3.5 pt-3.5 pb-2.5 text-left focus-visible:outline-2 focus-visible:outline-accent sm:px-4 sm:pt-4 @max-[235px]/tile:px-3"
+        aria-describedby={`${descriptionId} ${marksId}`}
+        onClick={install ?? (() => go(appPath(id)))}
+        className="flex h-full min-h-[140px] w-full flex-col items-start gap-2 rounded-[inherit] px-4 pt-3.5 pb-2 text-left focus-visible:outline-2 focus-visible:outline-accent @max-[245px]/tile:px-3"
       >
-        <span className={cx('flex w-full min-w-0 items-center gap-2.5 @max-[235px]/tile:gap-2', installed && 'pr-8 @max-[235px]/tile:pr-7')}>
-          <AppIcon icon={a.icon} color={a.color} size={36} />
-          <span id={nameId} translate={mine} title={a.name} className="line-clamp-2 min-w-0 text-[15px] leading-[1.3] text-balance font-semibold tracking-tight [overflow-wrap:anywhere] @max-[235px]/tile:text-[14px]">
+        <span className={cx('flex w-full min-w-0 items-center gap-2.5', installed && 'pr-8')}>
+          <AppIcon icon={a.icon} color={a.color} size={38} />
+          <span id={nameId} translate={t ? undefined : 'no'} title={a.name} className="line-clamp-2 min-w-0 text-[15px] leading-tight font-semibold tracking-tight wrap-anywhere @max-[245px]/tile:text-[14px]">
             {a.name}
           </span>
         </span>
-        <span id={descriptionId} translate={a.description ? mine : undefined} title={a.description} className="line-clamp-2 w-full text-[13px] leading-[1.45] text-fg-2 [overflow-wrap:anywhere]">
-          {a.description || 'No description'}
+        <span id={descriptionId} className="flex w-full min-w-0 flex-1 flex-col gap-2">
+          {summary && (
+            <span translate="no" title={t ? tr(t.description) : a.description} className="line-clamp-3 text-[13px] leading-[1.45] text-fg-2 wrap-anywhere">{summary}</span>
+          )}
+          {a.needsPlugin && <NeedsPlugin titles={a.needsPlugin} />}
+          {pages.length > 0 && (
+            <span className="mt-auto flex min-w-0 items-center gap-1.5 text-[12px] text-fg-2">
+              <LayoutDashboard size={14} className="shrink-0" aria-hidden />
+              <span className="sr-only">What you get</span>
+              <span translate="no" title={pages.join(' · ')} className="truncate">{pages.slice(0, 2).join(' · ')}</span>
+              {pages.length > 2 && <span className="tnum shrink-0 text-fg-3">+{pages.length - 2}</span>}
+            </span>
+          )}
         </span>
-        {a.needsPlugin && <NeedsPlugin titles={a.needsPlugin} />}
-        <span className="mt-auto flex min-h-7 w-full min-w-0 items-center gap-0.5 pr-7 text-[12px] text-fg-3">
-          <span className="mr-1.5 min-w-0 truncate">
-            {!installed ? 'Not installed' : a.block ? 'Building block' : a.lastRunAt ? tr(`Ran ${timeAgo(a.lastRunAt)} ago`) : <span translate={a.category ? mine : undefined}>{a.category || 'Other'}</span>}
+        <span className="flex min-h-7 w-full min-w-0 items-center gap-1 pr-7 text-[12px] text-fg-3">
+          <span id={marksId} className="flex min-w-0 items-center gap-1">
+            {chats && <Mark icon={<MessagesSquare size={14} />} title="Ask for what it does in any session, and the agent runs it there" />}
+            {a.needsKey && <Mark icon={<KeyRound size={14} className="text-warn" />} title="Needs a key" />}
+            {'public' in a && a.public.on && <Mark icon={<Globe size={14} />} title="Public" />}
+            <span className="min-w-0 truncate">
+              {!installed ? 'Not installed' : a.block ? 'Building block' : a.lastRunAt ? tr(`Ran ${timeAgo(a.lastRunAt)} ago`) : null}
+            </span>
           </span>
-          {view && <Mark icon={<LayoutDashboard size={14} />} title="Its answer opens in a view of its own: maps, charts, tables" />}
-          {chats && <Mark icon={<MessagesSquare size={14} />} title="Ask for what it does in any session, and the agent runs it there" />}
-          {a.needsKey && <Mark icon={<KeyRound size={14} />} title="Needs a key" />}
-          {'public' in a && a.public.on && <Mark icon={<Globe size={14} />} title="Public" />}
-          <span id={actionId} className="ml-auto inline-flex shrink-0 items-center gap-1 pl-1.5 text-[13px] font-medium text-accent">
-            {installed ? 'Use' : 'Open'}
-            <ArrowUpRight size={15} aria-hidden />
+          <span id={actionId} className="ml-auto inline-flex shrink-0 items-center gap-1 pl-1 text-[13px] font-medium text-accent group-hover:underline">
+            {install ? <><Plus size={15} aria-hidden /> Install</> : <>{installed ? 'Use' : 'Open'}<ArrowUpRight size={15} aria-hidden /></>}
           </span>
         </span>
       </button>
-      {installed && <div className="absolute top-3.5 right-2.5 sm:top-4.5"><PinButton id={id} nameId={nameId} /></div>}
+      {installed && <div className="absolute top-3.5 right-2.5"><PinButton id={id} nameId={nameId} /></div>}
       <CardMenu a={a} movable={movable} nameId={nameId} />
     </article>
   );
 }
 
-const GRID = 'grid grid-cols-1 gap-2.5 sm:gap-3.5 @xl:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4';
-
-/** Your own app, made here: it opens the builder (which also takes a description or a file). After your apps, a card
- *  with an app card's face (a plus on an accent tile, the name, a line); with none yet, one row across the page. */
-function NewTile({ row, to = '/apps/new' }: { row?: boolean; to?: string }) {
-  return (
-    <button
-      type="button"
-      onClick={() => go(to)}
-      data-tip="make-app"
-      className={cx(
-        'group flex w-full gap-3 rounded-[13px] border border-line text-left transition-colors hover:border-line-2 hover:bg-bg-1',
-        row ? 'items-center px-4 py-3 sm:gap-4 sm:px-5 sm:py-4' : 'items-center p-4 sm:items-start',
-      )}
-    >
-      <span aria-hidden className="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[12px] bg-accent/15 text-accent ring-1 ring-accent/20 ring-inset">
-        <Plus size={21} strokeWidth={1.9} />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-semibold tracking-tight">Make an app</span>
-        <span className="mt-0.5 block text-[13px] leading-snug text-pretty text-fg-3">{to === '/apps/make' ? tr('Pick a kind of web app, or make a small tool') : 'Describe it to an agent, start from scratch, or install a file'}</span>
-      </span>
-      {row && <ChevronRight size={16} className="shrink-0 text-fg-3 transition-colors group-hover:text-accent" />}
-    </button>
-  );
-}
+const GRID = 'grid grid-cols-1 gap-3 @xl:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4';
 
 /** A part of the page: its title, a quiet line beside it, and what it holds. */
 function Part({ title, sub, children, action }: { title: ReactNode; sub?: ReactNode; children: ReactNode; action?: ReactNode }) {
   return (
     <section className="scroll-mt-16">
-      <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-        <h2 className="text-[15px] font-semibold tracking-tight">{title}</h2>
-        {sub && <span className="text-[13px] text-fg-3">{sub}</span>}
+      <div className="mb-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        <h2 className="text-[16px] font-semibold tracking-tight">{title}</h2>
+        {sub && <span className="tnum text-[12.5px] text-fg-3">{sub}</span>}
         {action && <span className="ml-auto">{action}</span>}
       </div>
       {children}
     </section>
-  );
-}
-
-/** A ready-made app you uninstalled: a band of its colour, what it does, what you get (the pages of its view), and Install. */
-function ReadyMade({ t, onInstall }: { t: ReadyApp; onInstall: () => void }) {
-  const c = APP_COLORS[t.color] ?? APP_COLORS.blue;
-  const pages = pagesFor(t.ui, 'run').filter((p) => p.tab !== false);
-  return (
-    <button type="button" onClick={onInstall} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel text-left transition-colors hover:border-line-2">
-      <div className="relative h-[72px] w-full" style={{ background: `linear-gradient(120deg, color-mix(in oklab, ${c} 24%, transparent), color-mix(in oklab, ${c} 6%, transparent))` }}>
-        <span className="absolute top-3 right-4 text-[11.5px] font-medium tracking-wide uppercase" style={{ color: c }}>
-          {t.category}
-        </span>
-        <span className="absolute -bottom-6 left-5 rounded-[15px] bg-panel p-[3px]">
-          <AppIcon icon={t.icon} color={t.color} size={46} />
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col px-5 pt-8 pb-4">
-        <div className="text-[16px] font-semibold tracking-tight">{t.name}</div>
-        <p className="mt-1 line-clamp-2 text-[13.5px] leading-snug text-fg-2">{t.description}</p>
-        {t.needsPlugin && <NeedsPlugin titles={t.needsPlugin} />}
-        {pages.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {pages.map((p) => (
-              <span key={p.id} className="rounded-full bg-bg-2 px-2.5 py-0.5 text-[12px] text-fg-2">
-                {p.title}
-              </span>
-            ))}
-          </div>
-        )}
-        <span className="mt-auto flex items-center gap-1 pt-4 text-[13px] font-medium text-fg-3 transition-colors group-hover:text-accent">
-          <Plus size={14} /> Install
-        </span>
-      </div>
-    </button>
   );
 }
 
@@ -460,6 +423,20 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
   const [failed, setFailed] = useState(false);
   const scroll = useRef<HTMLDivElement>(null);
   const [find, setFind] = useState('');
+  const findBox = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (tab !== 'agent') return;
+    const focusSearch = (e: globalThis.KeyboardEvent) => {
+      if (e.defaultPrevented || e.isComposing || e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (document.querySelector('[role="dialog"], dialog[open]')) return;
+      e.preventDefault();
+      findBox.current?.focus();
+      findBox.current?.select();
+    };
+    window.addEventListener('keydown', focusSearch);
+    return () => window.removeEventListener('keydown', focusSearch);
+  }, [tab]);
   const startBuilder = useStartBuilder();
   // Narrow windows use a picker for the same places as the column.
   const wide = useMediaQuery('(min-width: 1024px)');
@@ -554,7 +531,7 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
   const own = useMemo(() => (g?.apps ?? []).filter((a) => !a.block), [g]);
   const ownBlocks = useMemo(() => (g?.apps ?? []).filter((a) => a.block), [g]);
   // Web apps sit with your own apps (a small mark tells them apart) and have a place of their own.
-  const webApps = web.list?.apps ?? [];
+  const webApps = useMemo(() => web.list?.apps ?? [], [web.list]);
   const webInOwn = cat === null ? webApps : [];
   const faces = useMemo(() => Object.fromEntries([...(g?.apps ?? []).map((a) => [a.id, a] as const), ...(g?.templates ?? []).map((t) => [`tpl:${t.id}`, t] as const)]), [g]);
   const used = g?.used ?? [];
@@ -588,45 +565,54 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
   const ofKind = (a: { category?: string }) => cat === null || (a.category ?? 'Other') === cat;
   const words = useMemo(() => findWords(find), [find]);
   const finding = words.length > 0;
-  // Scope a search to the current place. All apps still finds uninstalled apps and building blocks.
-  const found = useMemo(() => {
+  // Keep full descriptions searchable alongside summaries, form labels and output pages.
+  const index = useMemo(() => {
     if (!finding) return [];
-    const all: { key: string; a: CardApp; weight: number; web?: WebApp }[] = [
-      ...own.map((a) => ({ key: a.id, a, weight: 1.15 })),
-      ...webApps.map((w) => ({ key: `web:${w.id}`, a: { name: w.name, category: 'Web apps', description: ownWords(w) } as CardApp, weight: 1.15, web: w })),
-      ...ready.map((t) => ({ key: `tpl:${t.id}`, a: t, weight: 1 })),
-      ...ownBlocks.map((a) => ({ key: a.id, a, weight: 0.8 })),
-      ...blocks.map((t) => ({ key: `tpl:${t.id}`, a: t, weight: 0.8 })),
-      ...removed.map((t) => ({ key: `tpl:${t.id}`, a: t, weight: 0.7 })),
+    const entry = (a: CardApp, weight: number) => ({
+      key: 'installed' in a ? `tpl:${a.id}` : a.id,
+      a, weight, text: searchText(a, tr),
+    });
+    return [
+      ...own.map((a) => entry(a, 1.15)),
+      ...webApps.map((web) => ({
+        key: `web:${web.id}`, web, weight: 1.15,
+        text: { name: [web.name], kind: ['Web apps', tr('Web apps')], about: [ownWords(web)] },
+      })),
+      ...ready.map((a) => entry(a, 1)),
+      ...ownBlocks.map((a) => entry(a, 0.8)),
+      ...blocks.map((a) => entry(a, 0.8)),
+      ...removed.map((a) => entry(a, 0.7)),
     ];
-    return all
-      .filter(({ key, a, web }) => {
-        if (place === 'pinned') return pins?.includes(key);
-        if (place === 'recent') return used.some((u) => u.app === key) || (!used.length && runs.some((r) => r.app === key));
-        if (place === 'web') return !!web;
-        if (place === 'own') return !('installed' in a) && !a.block;
-        return place === 'all' || (!web && !a.block && (!('installed' in a) || a.installed) && ofKind(a));
+  }, [finding, own, webApps, ready, ownBlocks, blocks, removed]);
+  const found = useMemo(() => {
+    return index
+      .filter((x) => {
+        if (place === 'all') return true;
+        if (place === 'pinned') return pins?.includes(x.key);
+        if (place === 'recent') return used.some((u) => u.app === x.key) || (!used.length && runs.some((r) => r.app === x.key));
+        if (place === 'web') return 'web' in x;
+        if (place === 'own') return 'web' in x || (!('installed' in x.a) && !x.a.block);
+        return 'a' in x && !x.a.block && (!('installed' in x.a) || x.a.installed) && ofKind(x.a);
       })
-      .map((x) => ({ ...x, fit: fitOf(words, { name: [x.a.name, tr(x.a.name)], kind: [x.a.category ?? '', tr(x.a.category ?? '')], about: [x.a.description ?? '', tr(x.a.description ?? '')] }) * x.weight }))
+      .map((x) => ({ ...x, fit: fitOf(words, x.text) * x.weight }))
       .filter((x) => x.fit > 0)
-      .sort((a, b) => b.fit - a.fit || a.a.name.localeCompare(b.a.name));
-  }, [finding, words, own, webApps, ready, ownBlocks, blocks, removed, place, pins, used, runs]);
+      .sort((a, b) => b.fit - a.fit || a.text.name[0].localeCompare(b.text.name[0], LOCALE));
+  }, [words, index, place, pins, used, runs]);
   // A favorite has its full card at the top already. Keep it in its category and in search.
   const whole = place === 'all';
   const ownShown = sorted(own.filter((a) => ofKind(a) && !(whole && pinned.includes(a.id))), sort);
   const available = ready.filter((t) => ofKind(t) && !(whole && pinned.includes(`tpl:${t.id}`)));
   const start = whole && isNew(used, runs) ? starters(available) : [];
   const readyShown = available.filter((t) => !start.includes(t));
-  const byKind = new Map<string, ReadyApp[]>();
-  for (const t of readyShown) {
-    const key = t.category ?? 'Other';
-    byKind.set(key, [...(byKind.get(key) ?? []), t]);
-  }
   // Enter opens the best fit; Escape empties the box.
   const keys = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.nativeEvent.isComposing) return;
-    if (e.key === 'Enter' && found[0]) go(found[0].web ? webAppPath(found[0].web.id) : appPath(found[0].key));
-    if (e.key === 'Escape' && find) (e.preventDefault(), setFind(''));
+    if (e.key === 'Enter' && found[0]) go('web' in found[0] ? webAppPath(found[0].web.id) : appPath(found[0].key));
+    if (e.key === 'Escape' && find) {
+      e.preventDefault();
+      e.stopPropagation();
+      setFind('');
+    }
   };
 
   // Keep the file input and its preview mounted after the menu closes.
@@ -637,20 +623,23 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
   );
   const places = <Places place={place} onPlace={toPlace} groups={groups} wide={wide} />;
   const searchBox = (
-    <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-[10px] border border-line-2 bg-sidebar px-2.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15 lg:h-8.5 lg:w-[clamp(168px,35cqw,300px)]">
-      <Search size={15} aria-hidden className="shrink-0 text-fg-3" />
+    <div className="flex h-10 min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-line-2 bg-panel px-3 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15 sm:h-11">
+      <Search size={17} aria-hidden className="shrink-0 text-fg-3" />
       <input
+        ref={findBox}
+        aria-keyshortcuts="/"
         type="search"
         aria-label="Search apps"
-        placeholder="Search apps"
+        placeholder={wide ? 'Search by task, app, question or result' : 'Search apps'}
         value={find}
         onChange={(e) => setFind(e.target.value)}
         onKeyDown={keys}
         enterKeyHint="go"
-        className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-fg-3 sm:text-[13px] [&::-webkit-search-cancel-button]:hidden"
+        className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-fg-3 sm:text-[14px] [&::-webkit-search-cancel-button]:hidden"
       />
+      {!find && wide && <Kbd>/</Kbd>}
       {find && (
-        <button type="button" onClick={() => setFind('')} className="grid size-7 shrink-0 place-items-center rounded-md text-fg-3 hover:bg-bg-2 hover:text-fg" aria-label="Clear search">
+        <button type="button" onClick={() => (setFind(''), findBox.current?.focus())} className="grid size-7 shrink-0 place-items-center rounded-md text-fg-3 hover:bg-bg-2 hover:text-fg" aria-label="Clear search">
           <X size={15} />
         </button>
       )}
@@ -664,12 +653,14 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
         <PageHeader
           title={wide && cat ? <span translate={kinds.get(cat)?.mine ? 'no' : undefined}>{cat}</span> : wide && tab === 'connected' ? 'Connected apps' : 'Apps'}
           tip={wide && sideOpen ? undefined : tip}
-          actions={wide ? <>{tab === 'agent' && searchBox}{!sideOpen && newApp}</> : newApp}
+          actions={(!wide || !sideOpen) && newApp}
         />
-        {!wide && <div className="flex items-center gap-2 px-3 pt-3 sm:px-5">
-          {places}
-          {tab === 'agent' && searchBox}
-        </div>}
+        {(tab === 'agent' || !wide) && (
+          <div className="mx-auto flex w-full max-w-[1280px] items-center gap-2 px-3.5 pt-3 sm:px-6 sm:pt-4">
+            {!wide && places}
+            {tab === 'agent' && searchBox}
+          </div>
+        )}
         {main}
       </div>
       {adding && <InstallReadyDialog t={adding} open onClose={() => setAdding(null)} />}
@@ -684,7 +675,9 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
       </div>,
     );
 
-  const nothing = !!g && (finding ? !found.length : whole ? !allCount : cat !== null && !ownShown.length && !readyShown.length);
+  const nothing = !!g && (finding ? !found.length : whole ? !allCount && !removed.length && !ownBlocks.length && !blocks.length : cat !== null && !ownShown.length && !readyShown.length);
+  const recentCount = used.length || runs.length;
+  const limit = whole ? 3 : recentCount;
   const latest = used.length > 0 && runs.length > 0 && (
     <button type="button" onClick={() => setRunsOpen((o) => !o)} aria-expanded={runsOpen} className="inline-flex min-h-7 items-center gap-1 text-[12.5px] font-medium text-fg-3 hover:text-fg">
       Latest runs
@@ -693,10 +686,10 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
   );
   const recentBody = (
     <>
-      {used.length > 0 && <RecentlyUsed used={used} faces={faces} />}
+      {used.length > 0 && <RecentlyUsed used={used.slice(0, limit)} faces={faces} />}
       {(runsOpen || !used.length) && (
         <div className={cx('overflow-hidden rounded-2xl border border-line bg-panel', used.length > 0 && 'mt-3')}>
-          {runs.map((r) => (
+          {(used.length ? runs : runs.slice(0, limit)).map((r) => (
             <RecentRun key={r.id} r={r} a={faces[r.app]} />
           ))}
         </div>
@@ -704,7 +697,18 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
     </>
   );
   const countOwn = ownShown.length + webInOwn.length;
+  const recentActions = (
+    <span className="flex flex-wrap items-center gap-x-4">
+      {latest}
+      {recentCount > limit && (
+        <button type="button" onClick={() => toPlace('recent')} className="inline-flex min-h-8 items-center gap-1 text-[13px] font-medium text-accent hover:underline">
+          Show all <ChevronRight size={14} aria-hidden />
+        </button>
+      )}
+    </span>
+  );
   const showAll = <Button size="sm" onClick={() => toPlace('all')}>Show all</Button>;
+  const searchAll = <Button size="sm" onClick={() => (go(addressOf('all'), true), findBox.current?.focus())}>Search all apps</Button>;
   return frame(
     <div ref={scroll} className="relative min-h-0 flex-1 overflow-y-auto" {...drop}>
       {dropping && (
@@ -723,9 +727,9 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
       ) : (
         <div className="@container mx-auto max-w-[1280px] space-y-6 px-3.5 pt-4 pb-10 sm:px-6 sm:pt-5">
           {finding ? (
-            <Part title="Search results" sub={<span role="status">{found.length}</span>}>
+            <Part title="Search results" sub={<span role="status">{found.length}</span>} action={!whole && found.length > 0 && searchAll}>
               <div className={GRID}>
-                {found.map((x, i) => (x.web ? <WebAppCard key={x.key} a={x.web} first={i === 0} /> : <AppCard key={x.key} a={x.a} first={i === 0} />))}
+                {found.map((x, i) => ('web' in x ? <WebAppCard key={x.key} a={x.web} first={i === 0} /> : <AppCard key={x.key} a={x.a} first={i === 0} />))}
               </div>
             </Part>
           ) : (
@@ -749,7 +753,7 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
                 </Part>
               )}
               {(place === 'recent' || (whole && (used.length > 0 || runs.length > 0))) && (
-                <Part title={used.length || !runs.length ? 'Recent' : 'Latest runs'} sub={String(used.length || runs.length)} action={latest}>
+                <Part title={used.length || !runs.length ? 'Recent' : 'Latest runs'} sub={String(recentCount)} action={recentActions}>
                   {used.length || runs.length ? recentBody : <Empty icon={<History size={20} />} title="Apps you run show up here">{showAll}</Empty>}
                 </Part>
               )}
@@ -764,39 +768,43 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
                   </div>
                 </Part>
               )}
-              {(whole || place === 'own' || (cat && countOwn > 0)) && (
-                <Part title="Your own apps" sub={countOwn ? String(countOwn) : undefined} action={own.length >= SORT_FROM ? <SortMenu value={sort} onChange={setSort} /> : undefined}>
-                  <div className={countOwn ? GRID : undefined}>
+              {(whole || place === 'own' || cat) && countOwn > 0 && (
+                <Part title="Your own apps" sub={String(countOwn)} action={own.length >= SORT_FROM ? <SortMenu value={sort} onChange={setSort} /> : undefined}>
+                  <div className={GRID}>
                     {ownShown.map((a) => <AppCard key={a.id} a={a} />)}
                     {webInOwn.map((w) => <WebAppCard key={`web:${w.id}`} a={w} />)}
-                    {!cat && <NewTile row={!countOwn} to={web.off ? undefined : '/apps/make'} />}
                   </div>
                 </Part>
               )}
-              {(whole || cat) && readyShown.length > 0 && (
+              {place === 'own' && !countOwn && (
+                <Empty icon={<User size={20} />} title="No apps of your own yet">
+                  <Button size="sm" icon={<Plus size={14} />} onClick={() => go(web.off ? '/apps/new' : '/apps/make')}>Make an app</Button>
+                </Empty>
+              )}
+              {whole && byTask(readyShown).map(({ label, apps }) => (
+                <Part key={label} title={label}>
+                  <div className={GRID}>
+                    {apps.map((t) => <AppCard key={t.id} a={t} />)}
+                  </div>
+                </Part>
+              ))}
+              {cat && readyShown.length > 0 && (
                 <Part title="Ready-made apps" sub={String(readyShown.length)}>
-                  <div className="space-y-5">
-                    {[...byKind].map(([kind, list]) => (
-                      <div key={kind}>
-                        {whole && <h3 className="mb-2.5 text-[13px] font-medium text-fg-3">{kind}</h3>}
-                        <div className={GRID}>
-                          {list.map((t) => <AppCard key={t.id} a={t} />)}
-                        </div>
-                      </div>
-                    ))}
+                  <div className={GRID}>
+                    {readyShown.map((t) => <AppCard key={t.id} a={t} />)}
                   </div>
                 </Part>
               )}
             </>
           )}
 
-          {nothing && !whole && <Empty icon={<Search size={20} />} title="No results">{showAll}</Empty>}
+          {nothing && !whole && <Empty icon={<Search size={20} />} title="No results">{finding ? searchAll : showAll}</Empty>}
           {nothing && whole && (
             <div className="rounded-2xl border border-dashed border-line-2 px-5 py-2">
               <Empty icon={<LayoutGrid size={20} />} title={own.length + ready.length ? 'No app does that yet' : 'Your apps will be here'}>
                 <span className="block">{own.length + ready.length ? 'Describe it, and an agent makes a small app for it: a form, the steps, and a view of the answer.' : 'Describe one, or use More → Save as an app in a session’s menu.'}</span>
                 <span className="mt-3 inline-flex">
-                  <Button size="sm" variant="secondary" icon={<Sparkles size={14} />} onClick={() => (finding ? startBuilder(`${tr('Make me an app: ')}${find.trim()}`) : go('/?assistant=app-builder'))}>
+                  <Button size="sm" variant="secondary" icon={<Sparkles size={14} />} onClick={() => (finding ? startBuilder(`${tr('Make me an app: ')}${find.trim()}`) : go('/apps/new?mode=describe'))}>
                     Describe it to an agent
                   </Button>
                 </span>
@@ -808,7 +816,7 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
             <Part title="Ready-made apps to install" sub="The ones you uninstalled: install one again to have it back">
               <div className={GRID}>
                 {removed.map((t) => (
-                  <ReadyMade key={t.id} t={t} onInstall={() => setAdding(t)} />
+                  <AppCard key={t.id} a={t} install={() => setAdding(t)} />
                 ))}
               </div>
             </Part>
@@ -827,7 +835,7 @@ export function GalleryPage({ tab = 'agent' }: { tab?: 'agent' | 'connected' }) 
               </button>
               {blocksOpen && (
                 <div className="grid gap-2 border-t border-line p-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {[...ownBlocks.map((a) => ({ key: a.id, path: appPath(a.id), icon: a.icon, color: a.color, name: a.name, description: a.description, own: true })), ...blocks.map((t) => ({ key: t.id, path: appPath(`tpl:${t.id}`), icon: t.icon, color: t.color, name: t.name, description: t.description, own: false }))].map((b) => (
+                  {[...ownBlocks.map((a) => ({ key: a.id, path: appPath(a.id), icon: a.icon, color: a.color, name: a.name, description: a.description, own: true })), ...blocks.map((t) => ({ key: t.id, path: appPath(`tpl:${t.id}`), icon: t.icon, color: t.color, name: t.name, description: tr(appDesign(t.id)?.summary || t.description), own: false }))].map((b) => (
                     <button key={b.key} type="button" onClick={() => go(b.path)} className="flex items-start gap-3 rounded-xl p-2.5 text-left hover:bg-bg-1">
                       <AppIcon icon={b.icon} color={b.color} size={32} />
                       <span className="min-w-0">

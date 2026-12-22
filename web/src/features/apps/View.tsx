@@ -20,7 +20,7 @@ import { tr } from '../../i18n/runtime';
 import { currentLang, LOCALE } from '../../i18n/locale';
 import { cx } from '../../components/ui';
 import { appCall, memoryStore, PageFrame, type UiBridge } from '../pages/frame';
-import { runPath } from './api';
+import { askForChange, runPath } from './api';
 import type { KeyState } from './AppKeys';
 
 /** What a view may ask of its app. */
@@ -30,7 +30,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 /** The page the view's kit draws in: the app's colours and font, no margin of its own (the page around it has one). */
 const shell = (title: string, lang: string) =>
-  `<!doctype html><html lang="${esc(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><style>body.n-page{padding:0 0 4px}</style></head><body class="n-page" data-n-fit><div id="n-ui" class="n-ui"></div></body></html>`;
+  `<!doctype html><html lang="${esc(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><style>html,body.n-page,#n-ui{box-sizing:border-box;width:100%;min-width:0;margin:0}body.n-page{padding:0 0 4px;overflow-wrap:anywhere}</style></head><body class="n-page" data-n-fit><div id="n-ui" class="n-ui"></div></body></html>`;
 
 /** A run as its view knows it: how it stands, not its session. */
 const runOf = (r: AppRun) => ({ id: r.id, status: r.status, source: r.source, createdAt: r.createdAt, endedAt: r.endedAt ?? null, costUsd: r.costUsd ?? null, error: r.error ?? '', misses: r.misses ?? [], missed: (r.misses ?? []).reduce((n, m) => n + (m.times ?? 1), 0) });
@@ -147,7 +147,7 @@ export function AppView({
         case 'ask': {
           need('ask');
           if (!run) throw new Error(tr('There is no run to ask about.'));
-          await post(`/api/apps/runs/${enc(run.id)}/ask`, { text: text(a.text) });
+          await askForChange(run.id, text(a.text));
           toast(tr('Sent to its agent: the answer changes when it replies'), 'ok');
           onAsked?.();
           return null;
@@ -251,8 +251,8 @@ export function AppView({
   };
   const bridge: UiBridge = { def, ctx, can: [...allowed], appId: appId.startsWith('tpl:') ? appId.slice(4) : appId, start, lang, onOp, ...(libs ? { libs } : {}) };
   return (
-    <div style={{ height: Math.max(height, 40) }} className={cx('relative', className)}>
-      <PageFrame html={html} title={name} store={store} onHeight={setHeight} ui={bridge} app={info ? { info } : undefined} className="!bg-transparent" />
+    <div style={{ height: Math.max(height, 40) }} className={cx('relative w-full min-w-0', className)}>
+      <PageFrame key={run?.id ?? appId} html={html} title={name} store={store} onHeight={setHeight} ui={bridge} app={info ? { info } : undefined} className="absolute inset-0 min-w-0 !bg-transparent" />
     </div>
   );
 }

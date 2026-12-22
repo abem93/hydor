@@ -8,7 +8,7 @@
 // apps change. By meaning, when search by meaning is on (Settings → Memory): the same vectors the search box has for
 // apps (shipped for the ready-made ones, made here for yours the moment they are made), against the query's. Then a
 // little more for the user's own apps (agents prefer them to ready-made ones that do the same) and for those run lately.
-import type { AppRecipe } from '../../shared/apps.ts';
+import { appDesign } from '../../shared/app-design.ts';
 import type { DB } from '../db.ts';
 import { appItemText } from '../find/sources.ts';
 import { terms } from '../find/bm25.ts';
@@ -37,7 +37,7 @@ const FRESH_DAYS = 30;
 export { stem } from '../find/bm25.ts';
 
 /** What an app is found by, each part as many times as it counts: its name thrice, its kind twice, the rest once. */
-function fieldsOf(r: AppRecipe): string[] {
+function fieldsOf({ recipe: r, own, app }: Usable): string[] {
   const name = r.name;
   return [
     name,
@@ -46,6 +46,8 @@ function fieldsOf(r: AppRecipe): string[] {
     r.category ?? '',
     r.category ?? '',
     r.description,
+    ...(own ? [] : [appDesign(app)?.summary ?? '']),
+    ...(r.ui?.pages.filter((p) => p.tab !== false).map((p) => p.title) ?? []),
     ...r.fields.map((f) => `${f.label} ${f.help ?? ''}`),
     ...r.answer.map((a) => a.label),
   ];
@@ -82,7 +84,7 @@ function indexOf(list: Usable[]): Index {
   for (const u of list) {
     const tf = new Map<string, number>();
     let len = 0;
-    for (const part of fieldsOf(u.recipe))
+    for (const part of fieldsOf(u))
       for (const t of terms(part)) {
         tf.set(t, (tf.get(t) ?? 0) + 1);
         len++;
@@ -142,7 +144,7 @@ async function byMeaning(db: DB, list: Usable[], query: string): Promise<{ u: Us
   const t = queryTable(v);
   const out: { u: Usable; score: number }[] = [];
   for (const u of list) {
-    const code = vectorOfText(db, appItemText(u.recipe.name, u.own, u.recipe.description));
+    const code = vectorOfText(db, appItemText(u.recipe.name, u.own, u.recipe.description, u.app));
     if (!code) continue;
     const s = scoreAt(t, code, 0) * scale(code, 0);
     if (s >= MIN_SIMILARITY) out.push({ u, score: s });

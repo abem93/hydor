@@ -42,8 +42,8 @@ import { closePluginServers, pluginServersWait, pluginTool } from './plugins.ts'
 import { aboutMe } from './me.ts';
 import { takeInAnswer } from './media.ts';
 import { listNumbers, ungroundedNumbers } from './grounded.ts';
-import { callKey, callTool, firstLine, whatOf, whyOf } from './sturdy.ts';
-import { getApp, getRun, getStep, listSteps, removeSteps, saveStep, updateRun, type RunRecord, type StepRecord } from './store.ts';
+import { callKey, callTool, firstLine, replayable, whatOf, whyOf } from './sturdy.ts';
+import { childrenByStep, getApp, getRun, getStep, listSteps, removeSteps, saveStep, updateRun, type RunRecord, type StepRecord } from './store.ts';
 
 /** Public runs' throwaway folders (as for one-step public runs). */
 const PUBLIC_DIR = path.join(os.tmpdir(), 'hydor-public-runs');
@@ -56,10 +56,14 @@ interface Exec {
   /** A public page's run: Custom with this model, the web only when `web`, spending at most `capUsd`. */
   pub?: { model: string; web: boolean; capUsd: number };
   stopping: boolean;
+  /** A write without a recorded outcome must not be tried again, even by a failure handler. */
+  uncertain?: string;
   abort: AbortController;
   /** Runs of its steps going now (agent steps, apps it called), and those of them that wait for the person. */
   children: Set<string>;
   waiting: Set<string>;
+  /** Children already launched when the server stopped, including any whose link from the step was lost. */
+  previousChildren?: ReturnType<typeof childrenByStep>;
   /** Steps as they ended, with their values: the result by name, and the reply. */
   ended: { id: string; kind: Step['do']; values: Record<string, unknown> }[];
   /** A test run tried in the graph: the steps it pauses before, whether it pauses before the next one too, and where it waits now (each with what lets it go on). */
@@ -170,6 +174,7 @@ export function resumeFlow(r: RunRecord) {
     pub = { model: a.public.model, web: a.public.web, capUsd: r.recipe.limits.capUsd ?? a.public.spendPerDay };
   }
   const x = execOf(r, { slug, public: pub });
+  x.previousChildren = childrenByStep(db(), r.id);
   execs.set(r.id, x);
   void (async () => {
     fs.mkdirSync(x.folder, { recursive: true, mode: 0o700 });
@@ -220,6 +225,7 @@ async function go(x: Exec, inputs: Record<string, unknown>) {
   const scope: Scope = { inputs, steps: Object.fromEntries(allSteps(x.flow.steps).map((s) => [s.id, null])), vars };
   try {
     await runList(x, x.flow.steps, scope, '');
+    if (x.uncertain) throw new Error(x.uncertain);
     await end(x, scope, 'done');
   } catch (e) {
     await end(x, scope, x.stopping || e instanceof Stopped ? 'stopped' : 'failed', (e as Error).message);
@@ -244,6 +250,7 @@ function record(x: Exec, at: string, s: Step, p: Partial<StepRecord>) {
 
 async function runOne(x: Exec, s: Step, scope: Scope, prefix: string) {
   if (x.stopping) throw new Stopped();
+  if (x.uncertain) throw new Error(x.uncertain);
   const at = `${prefix}${s.id}`;
   const before = getStep(db(), x.run.id, at);
   if (before?.status === 'skipped') return void (scope.steps[s.id] = {});
@@ -255,6 +262,18 @@ async function runOne(x: Exec, s: Step, scope: Scope, prefix: string) {
   if (before?.status === 'failed') return failed(x, s, scope, prefix, before.error ?? 'It failed');
   // It failed, and an agent was doing its work: that goes on.
   if (before?.rescued) return rescue(x, s, scope, prefix, before.error ?? 'It failed');
+  // The step path and its running state were saved before dispatch. Preserve that state until the
+  // run ends so a second restart cannot accidentally fall through to its automatic fallback.
+  if (before?.status === 'running' && (
+    (s.do === 'tool' && !replayable(s.tool, valueOf(s.with ?? {}, scope) as Record<string, unknown>)) ||
+    (s.do === 'data' && ['add', 'update', 'remove'].includes(s.op))
+  )) {
+    const why = s.do === 'tool' && s.tool === 'voice_dialogue'
+      ? 'Audio generation was interrupted and may have been billed. It was not repeated.'
+      : 'The server restarted before the outcome was saved. Check whether this action took effect before running it again.';
+    x.uncertain = `${titleOf(s)}: ${why}`;
+    throw new Error(x.uncertain);
+  }
   if (x.pause && !before && (x.pause.before.has(s.id) || x.pause.next)) await pauseAt(x, at);
   if (s.if && !before) {
     let holds: boolean;
@@ -277,7 +296,9 @@ async function runOne(x: Exec, s: Step, scope: Scope, prefix: string) {
   let values: Record<string, unknown>;
   try {
     values = await body(x, s, scope, prefix, at, before, cost);
+    if (x.uncertain) throw new Error(x.uncertain);
   } catch (e) {
+    if (x.uncertain) throw new Error(x.uncertain);
     if (e instanceof Stopped || x.stopping) {
       record(x, at, s, { status: 'stopped', endedAt: Date.now(), ...spent() });
       throw new Stopped();
@@ -313,7 +334,6 @@ async function body(x: Exec, s: Step, scope: Scope, prefix: string, at: string, 
     case 'model':
       return modelStep(x, s, scope, cost, at);
     case 'tool':
-      if (s.tool === 'voice_dialogue' && before?.status === 'running') throw new Error('Audio generation was interrupted and may have been billed. It was not repeated.');
       return toolStep(x, s, scope, at, cost);
     case 'app':
       return appStep(x, s, scope, at, before);
@@ -527,19 +547,21 @@ async function ctxCall(x: Exec, scope: Scope, at: string, n: number, kind: strin
   if (x.stopping) throw new Stopped();
   const step = ctxStep(kind, a, `c${n}`);
   const before = getStep(db(), x.run.id, `${at}/c${n}`);
-  if (before && (before.kind !== step.do || before.title !== titleOf(step))) forgetFrom(x.run.id, at, n);
+  if (before && (before.kind !== step.do || before.title !== titleOf(step))) forgetFrom(x, at, n);
   const own: Scope = { inputs: (a.with && typeof a.with === 'object' ? a.with : {}) as Record<string, unknown>, steps: {}, vars: scope.vars };
   await runOne(x, step, own, `${at}/`);
   return own.steps[step.id] ?? {};
 }
 
 /** What a code step's calls from the n-th on left behind, and the steps inside them. */
-function forgetFrom(run: string, at: string, n: number) {
+function forgetFrom(x: Exec, at: string, n: number) {
   const mine = new RegExp(`^${at.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/c(\\d+)(?:[/#]|$)`);
-  removeSteps(db(), run, (path) => {
+  const forget = (path: string) => {
     const m = mine.exec(path);
     return !!m && Number(m[1]) >= n;
-  });
+  };
+  removeSteps(db(), x.run.id, forget);
+  if (x.previousChildren) for (const path of x.previousChildren.keys()) if (forget(path)) x.previousChildren.delete(path);
 }
 
 // ---- Ask a person ------------------------------------------------------------------------------------------
@@ -650,9 +672,30 @@ export function answerAsk(runId: string, path: string, values: Record<string, un
   return true;
 }
 
+/** Follow an existing child or link a new one in the transaction that creates it, before its first action. */
+function runChild(x: Exec, at: string, before: StepRecord | null, make: () => Pick<StartInput, 'app' | 'slug' | 'recipe' | 'inputs' | 'public' | 'person'>, rescueError?: string) {
+  const step = getStep(db(), x.run.id, at)!;
+  const source = step.kind === 'app' && rescueError === undefined ? 'app' : 'step';
+  const linked = before?.childRun && getRun(db(), before.childRun);
+  if (linked && (linked.parent === x.run.id || before?.reused) && linked.step === at && linked.source === source) return follow(x, linked.id);
+
+  const rescue: Partial<StepRecord> = rescueError === undefined ? {} : { status: 'running', rescued: true, error: rescueError, endedAt: undefined };
+  const link = (childRun: string) => saveStep(db(), { ...step, ...rescue, childRun });
+  // Older servers wrote the link after launching the child. Only recover a child from this attempt.
+  const previous = x.previousChildren?.get(at)?.[source];
+  let id: string;
+  if (previous && previous.createdAt >= (before?.startedAt ?? 0)) {
+    id = previous.id;
+    link(id);
+  } else {
+    id = startRun({ ...make(), source, parent: x.run.id, step: at, lang: x.run.lang, onStart: link }).id;
+  }
+  noteChanged(x.run.id);
+  return follow(x, id);
+}
+
 async function agentStep(x: Exec, s: Extract<Step, { do: 'agent' }>, scope: Scope, at: string, before: StepRecord | null): Promise<Record<string, unknown>> {
-  let childId = before?.childRun && getRun(db(), before.childRun) ? before.childRun : undefined;
-  if (!childId) {
+  const done = await runChild(x, at, before, () => {
     const recipe = x.run.recipe;
     const other = !!s.agent && s.agent !== recipe.agent;
     const child = cleanRecipe({
@@ -676,10 +719,8 @@ async function agentStep(x: Exec, s: Extract<Step, { do: 'agent' }>, scope: Scop
       limits: { capUsd: capFor(x, s.capUsd) },
     });
     const pub = x.pub ? { ...x.pub, capUsd: capFor(x, s.capUsd) ?? x.pub.capUsd } : undefined;
-    childId = startRun({ app: x.run.app, slug: x.slug, recipe: child, source: 'step', inputs: {}, parent: x.run.id, step: at, public: pub, lang: x.run.lang, ...(x.run.person !== undefined ? { person: x.run.person } : {}) }).id;
-    record(x, at, s, { childRun: childId });
-  }
-  const done = await follow(x, childId);
+    return { app: x.run.app, slug: x.slug, recipe: child, inputs: {}, public: pub, person: x.run.person };
+  });
   if (done.status !== 'done') throw new Error(done.error || (done.status === 'stopped' ? 'Its agent was stopped' : 'Its agent did not finish'));
   if (s.outputs?.length && !done.result) throw new Error(`Its agent did not hand in ${s.outputs.map((f) => f.id).join(', ')}`);
   return { ...(done.result ?? {}), reply: done.reply ?? '' };
@@ -723,8 +764,7 @@ async function rescue(x: Exec, s: Step, scope: Scope, prefix: string, msg: strin
   const at = `${prefix}${s.id}`;
   const before = getStep(db(), x.run.id, at);
   const owed = owedBy(x.run.recipe, s);
-  let childId = before?.rescued && before.childRun && getRun(db(), before.childRun) ? before.childRun : undefined;
-  if (!childId) {
+  const done = await runChild(x, at, before, () => {
     const recipe = x.run.recipe;
     const prompt = [
       `A step of the app “${recipe.name}” failed. Do its work in its place, so that the run can go on.`,
@@ -757,10 +797,8 @@ async function rescue(x: Exec, s: Step, scope: Scope, prefix: string, msg: strin
       limits: { capUsd: capFor(x) },
     });
     const pub = x.pub ? { ...x.pub, capUsd: capFor(x) ?? x.pub.capUsd } : undefined;
-    childId = startRun({ app: x.run.app, slug: x.slug, recipe: child, source: 'step', inputs: {}, parent: x.run.id, step: at, public: pub, lang: x.run.lang, ...(x.run.person !== undefined ? { person: x.run.person } : {}) }).id;
-    record(x, at, s, { status: 'running', rescued: true, childRun: childId, error: msg, endedAt: undefined });
-  }
-  const done = await follow(x, childId);
+    return { app: x.run.app, slug: x.slug, recipe: child, inputs: {}, public: pub, person: x.run.person };
+  }, msg);
   if (x.stopping) {
     record(x, at, s, { status: 'stopped', endedAt: Date.now() });
     throw new Stopped();
@@ -799,8 +837,7 @@ function depthOf(r: RunRecord): number {
 
 async function appStep(x: Exec, s: Extract<Step, { do: 'app' }>, scope: Scope, at: string, before: StepRecord | null): Promise<Record<string, unknown>> {
   if (x.pub) throw new Error('A run from a public page cannot call other apps');
-  let childId = before?.childRun && getRun(db(), before.childRun) ? before.childRun : undefined;
-  if (!childId) {
+  const done = await runChild(x, at, before, () => {
     const target = getApp(db(), s.app);
     if (!target) throw new Error(`There is no app “${s.app}”`);
     if (depthOf(x.run) >= 3) throw new Error('Apps call each other too deep here (three levels at most)');
@@ -808,10 +845,8 @@ async function appStep(x: Exec, s: Extract<Step, { do: 'app' }>, scope: Scope, a
     const given = valueOf(s.with ?? {}, scope) as Record<string, unknown>;
     // The other app's form takes text, numbers and yes or no: lists and tables go in as text.
     const inputs = Object.fromEntries(Object.entries(given).map(([k, v]) => [k, v !== null && typeof v === 'object' ? asText(v) : v]));
-    childId = startRun({ app: target.id, slug: target.slug, recipe: target, source: 'app', inputs, parent: x.run.id, step: at, lang: x.run.lang }).id;
-    record(x, at, s, { childRun: childId });
-  }
-  const done = await follow(x, childId);
+    return { app: target.id, slug: target.slug, recipe: target, inputs };
+  });
   if (done.status !== 'done') throw new Error(done.error || (done.status === 'stopped' ? 'Its run was stopped' : 'Its run did not finish'));
   return { ...(done.result ?? {}), reply: done.reply ?? '' };
 }
@@ -1314,11 +1349,9 @@ function replyOf(ended: Exec['ended']): string | undefined {
  * nothing here); what cannot be kept stays as it was.
  */
 async function kept(x: Exec, recipe: AppRecipe, value: Record<string, unknown>): Promise<Record<string, unknown>> {
-  try {
-    return (await takeInAnswer(db(), recipe.answer, value, { cwd: x.folder, local: !x.pub })).value;
-  } catch {
-    return value;
-  }
+  const answer = await takeInAnswer(db(), recipe.answer, value, { cwd: x.folder, local: !x.pub });
+  if (answer.errors.length) throw new Error(`Could not save the result: ${answer.errors.join('; ')}`);
+  return answer.value;
 }
 
 async function end(x: Exec, scope: Scope | null, status: 'done' | 'failed' | 'stopped', error?: string) {
@@ -1328,7 +1361,18 @@ async function end(x: Exec, scope: Scope | null, status: 'done' | 'failed' | 'st
   let result: Record<string, unknown> | null = null;
   if (status === 'done' && x.run.flow && scope) {
     // A flow beside the main one gives back its outputs, by their own names (or nothing).
-    if (x.flow.outputs) result = Object.fromEntries(Object.entries(x.flow.outputs).map(([k, v]) => [k, valueOf(v, scope)]));
+    if (x.flow.outputs) {
+      const entries = Object.entries(x.flow.outputs);
+      // Named flows have no field schema. A direct reference must resolve, even when its value is false or zero.
+      const missing = entries.filter(([, v]) => {
+        const ref = refAlone(v);
+        return ref && lookup(ref, scope).value === undefined;
+      });
+      if (missing.length) {
+        status = 'failed';
+        error = `Missing flow outputs: ${missing.map(([k]) => k).join(', ')}`;
+      } else result = Object.fromEntries(entries.map(([k, v]) => [k, valueOf(v, scope)]));
+    }
   } else if (status === 'done' && recipe.answer.length && scope) {
     // Its outputs say where answer fields come from; the rest come by name, from the last step that gave one.
     const raw = { ...byName(recipe.answer, x.ended), ...Object.fromEntries(Object.entries(x.flow.outputs ?? {}).map(([k, v]) => [k, valueOf(v, scope)])) };
