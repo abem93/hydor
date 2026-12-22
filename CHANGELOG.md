@@ -3,6 +3,17 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.161.0 · 22 December 2026
+
+Find all 46 ready-made apps by task, try an example and refine the result in the same run.
+
+- Search by a question or the result you want. Each app shows what you’ll get, puts the main questions first and summarizes the rest under **More options**. Try an example without losing your edits.
+- In **New app**, switch between **Describe it** and **Build by hand** without losing either draft. Open any of six sections to change the task, form, answer, design, examples or settings.
+- Results use the full width on phones. Edit a suggested follow-up before sending it. If a refresh fails, the last answer stays visible while you retry.
+- **Chart my data** handles quoted CSV and flags row and chart limits. **Explore a place** shows straight-line distances. **Compare products** shows how many criteria have scores.
+- **Reproduce a paper** flags missing measurements. **Sweep planner** checks that a trial fits the budget, validates changes to the plan and applies a time limit to each run.
+- Runs that need a structured answer now report when it’s missing. After a restart, Hydor reconnects to child runs and stops if it can’t tell whether an interrupted action took effect. Check the outcome before running it again.
+
 ## 0.160.2 · 21 December 2026
 
 **Podcast Studio** now handles folders with more than 28,000 characters of source text.
