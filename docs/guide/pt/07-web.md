@@ -2168,6 +2168,6 @@ Editores de texto rico oferecem as mesmas ações, inclusive com formatação an
 
 A mesma regra de privacidade vale para editores do documento inteiro, tanto ao digitar diretamente quanto ao usar o menu.
 
-Campos focados em quadros da mesma origem ou de processos separados oferecem o menu de edição. Movimento, navegação, substituição ou perda de controle do quadro invalidam o menu. Digitação e ações do menu usam marcadores de privacidade por quadro. Quadros aninhados e testes do aplicativo empacotado continuam pendentes.
+Campos focados em quadros da mesma origem ou de processos separados oferecem o menu de edição. Movimento, navegação, substituição ou perda de controle do quadro invalidam o menu. Digitação e ações do menu usam marcadores de privacidade por quadro. Quadros aninhados usam os mesmos controles de edição e privacidade. Os testes do aplicativo empacotado continuam pendentes.
 
 - Por que preciso reabrir o menu quando um quadro incorporado muda?

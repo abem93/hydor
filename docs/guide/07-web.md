@@ -2169,6 +2169,6 @@ Rich-text editors support the same editing actions, including nested formatting 
 
 Document-wide editors use the same privacy rule for direct typing and menu actions.
 
-Focused text fields in same-origin and separate-process frames support the editing menu. Frame movement, navigation, replacement or lost control invalidates its menu. Direct typing and menu edits use frame-specific privacy markers. Nested frames and packaged iframe acceptance remain open.
+Focused text fields in same-origin and separate-process frames support the editing menu. Frame movement, navigation, replacement or lost control invalidates its menu. Direct typing and menu edits use frame-specific privacy markers. Nested frames use the same editing and privacy controls. Packaged iframe acceptance remains open.
 
 - Why must I reopen the menu after an embedded frame changes?

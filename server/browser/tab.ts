@@ -268,19 +268,27 @@ export class Tab {
     this.offs.push(session.on('Target.attachedToTarget', p => {
       const child = new CdpSession(session.cdp, p.sessionId);
       const setup = async () => {
-        if (this.closed || epoch !== this.passwordEpoch) return;
+        if (this.closed || epoch !== this.passwordEpoch) return false;
         if (p.targetInfo.type === 'iframe') {
           this.frames.set(p.targetInfo.targetId, child);
           if (this.guarded) await child.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });
-          if (this.passwordConfig) {
-            this.listenFrames(child, epoch);
-            await child.send('Page.enable');
-            await this.attachPasswords(child, epoch);
-            await child.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: true, flatten: true });
-          }
+          this.listenFrames(child, epoch);
+          await child.send('Page.enable');
+          if (this.passwordConfig) await this.attachPasswords(child, epoch);
+          await child.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: this.guarded || !!this.passwordConfig, flatten: true });
         }
+        return !this.closed && epoch === this.passwordEpoch;
       };
-      void setup().catch(() => {}).finally(() => child.send('Runtime.runIfWaitingForDebugger').catch(() => {}));
+      void setup().then(async ready => {
+        if (!ready) throw new Error('The browser frame changed; open its menu again');
+        await child.send('Runtime.runIfWaitingForDebugger');
+      }).catch(async () => {
+        if (this.frames.get(p.targetInfo.targetId) === child) this.frames.delete(p.targetInfo.targetId);
+        const driver = this.passwordDrivers.get(p.sessionId);
+        if (driver) { this.passwordDrivers.delete(p.sessionId); await driver.dispose().catch(() => {}); }
+        await session.cdp.send('Target.closeTarget', { targetId: p.targetInfo.targetId }).catch(() => {});
+        session.cdp.dropSession(p.sessionId);
+      });
     }), session.on('Target.detachedFromTarget', p => {
       for (const [id, child] of this.frames) if (child.id === p.sessionId) this.frames.delete(id);
       const driver = this.passwordDrivers.get(p.sessionId);

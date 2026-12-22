@@ -1,6 +1,6 @@
 # Streamed browser iframe context parity
 
-Status: menu integration remains pending; coordinate mapping is implemented and tested. Runtime baseline: a3be120701c68eb87f33e4e2b33c5d43e4db82e1. The accepted review archive remains a3be1207; this plan does not establish iframe parity or authorize a live handoff.
+Status: menu integration and nested-frame source tests pass; packaged iframe acceptance remains pending. Runtime baseline: a3be120701c68eb87f33e4e2b33c5d43e4db82e1. The accepted review archive remains a3be1207; this plan does not establish iframe parity or authorize a live handoff.
 
 A generated loopback-page probe clicked and verified focus on an INPUT inside both a same-origin iframe and an iframe in a separate Chromium process. Both pointer and keyboard context captures omitted editing metadata. No application source or live data was changed by the probe. The proof and harness are retained with the review archive.
 
@@ -32,4 +32,10 @@ Next integration must connect Tab.pageContext and field leases to the resolved w
 
 Tab context capture and field leases now use the resolved frame world/session. Direct typing resolves the same frame and records canonical outline session keys. Actual generated tests pass focused same-origin and separate-process paste/select/copy, cut cancellation/completion/undo, password-copy refusal and private outlines. Existing main-page context and rich-editor regressions pass. This source has not been packaged or installed; nested attachment, srcdoc/base URLs, transform integration and full native acceptance remain open.
 
-Integration verification: types and 11 change-selected suites pass, including actual child-process editing/privacy and guide/find checks. Existing main-page context, field, rich-editor and edit-command regressions also pass explicitly. UI extraction adds one error string, translated into all seven non-English dictionaries. Vector regeneration was attempted but the temporary Python/ONNX runtime had been removed; it remains an open validation step. No packaged build or installation has been performed for this integration.
+Integration verification: types and 11 change-selected suites pass, including actual child-process editing/privacy and guide/find checks. Existing main-page context, field, rich-editor and edit-command regressions also pass explicitly. UI extraction adds one error string, translated into all seven non-English dictionaries. Vector regeneration was initially blocked by removal of the temporary Python/ONNX runtime; the restored-tooling checkpoint below resolves that step. No packaged build or installation has been performed for this integration.
+
+## Nested attachment checkpoint
+
+The actual two-level cross-process regression first failed with only one attached frame. Recursive attachment now runs without password configuration, with existing Fetch guards installed before paused children resume. Guard or setup failure removes the child, disposes any password driver and attempts to close its target without resuming it. Real nested pointer/keyboard editing and outline privacy pass; transport fixtures verify guard ordering and failure closure. Packaged, transformed/srcdoc and Linux integration acceptance remain open. Vector tooling has been restored privately using a checksum-verified official uv artifact, managed Python and pinned ONNX/tokenizer/NumPy packages. The prescribed vector command succeeds with all1343 existing vectors and zero new texts. No installed app, live data or profiles changed.
+
+The final compatibility run passes types and nine explicitly selected suites, including password-frame browser/lifecycle, owned sessions, browsing, guide and find checks. The installed application and accepted a3be1207 ZIP remain unchanged.

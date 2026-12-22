@@ -2168,6 +2168,6 @@ Rich-Text-Editoren unterstützen dieselben Bearbeitungsaktionen, auch bei versch
 
 Für dokumentweite Editoren gilt dieselbe Datenschutzregel beim direkten Tippen und bei Menüaktionen.
 
-Fokussierte Textfelder in gleichursprünglichen Frames und Frames in getrennten Prozessen unterstützen das Bearbeitungsmenü. Bewegung, Navigation, Austausch oder verlorene Steuerung machen das Menü ungültig. Direktes Tippen und Menüaktionen verwenden framebezogene Datenschutzmarkierungen. Verschachtelte Frames und die Prüfung der gepackten App stehen noch aus.
+Fokussierte Textfelder in gleichursprünglichen Frames und Frames in getrennten Prozessen unterstützen das Bearbeitungsmenü. Bewegung, Navigation, Austausch oder verlorene Steuerung machen das Menü ungültig. Direktes Tippen und Menüaktionen verwenden framebezogene Datenschutzmarkierungen. Verschachtelte Frames verwenden dieselben Bearbeitungs- und Datenschutzregeln. Die Prüfung der gepackten App steht noch aus.
 
 - Warum muss ich das Menü nach einer Änderung am eingebetteten Frame erneut öffnen?

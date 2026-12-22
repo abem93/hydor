@@ -2168,6 +2168,6 @@ Los editores de texto enriquecido admiten las mismas acciones, incluso con forma
 
 La misma regla de privacidad se aplica a los editores de todo el documento, tanto al escribir directamente como al usar el menú.
 
-Los campos enfocados de marcos del mismo origen o de procesos separados admiten el menú de edición. Si el marco se mueve, navega, se sustituye o pierde el control, abre el menú otra vez. La escritura y las acciones del menú usan marcas de privacidad por marco. Los marcos anidados y las pruebas de la aplicación empaquetada siguen pendientes.
+Los campos enfocados de marcos del mismo origen o de procesos separados admiten el menú de edición. Si el marco se mueve, navega, se sustituye o pierde el control, abre el menú otra vez. La escritura y las acciones del menú usan marcas de privacidad por marco. Los marcos anidados usan los mismos controles de edición y privacidad. Las pruebas de la aplicación empaquetada siguen pendientes.
 
 - ¿Por qué debo abrir el menú otra vez cuando cambia un marco incrustado?

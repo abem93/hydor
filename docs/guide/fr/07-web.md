@@ -2168,6 +2168,6 @@ Les éditeurs de texte enrichi proposent les mêmes actions, y compris avec une 
 
 La même règle de confidentialité s’applique aux éditeurs du document entier, pour la saisie directe comme pour les actions du menu.
 
-Les champs actifs des cadres de même origine ou de processus distincts proposent le menu de modification. Le déplacement, la navigation, le remplacement ou la perte de contrôle du cadre invalide son menu. La saisie et les actions du menu utilisent des marqueurs de confidentialité propres au cadre. Les cadres imbriqués et les tests de l’application empaquetée restent à vérifier.
+Les champs actifs des cadres de même origine ou de processus distincts proposent le menu de modification. Le déplacement, la navigation, le remplacement ou la perte de contrôle du cadre invalide son menu. La saisie et les actions du menu utilisent des marqueurs de confidentialité propres au cadre. Les cadres imbriqués utilisent les mêmes règles de modification et de confidentialité. Les tests de l’application empaquetée restent à effectuer.
 
 - Pourquoi faut-il rouvrir le menu lorsqu’un cadre intégré change ?
