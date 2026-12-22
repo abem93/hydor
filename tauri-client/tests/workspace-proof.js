@@ -211,6 +211,28 @@
       const contextRect=contextPicture.getBoundingClientRect();contextPicture.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:contextRect.left+contextRect.width/2,clientY:contextRect.top+contextRect.height/2}));
       const contextMenu=await wait(()=>document.querySelector('[role="menu"]'),'Per-session streamed context menu');const reload=[...contextMenu.querySelectorAll('button')].find(el=>el.textContent.trim()==='Reload');assert(reload,'Session context menu has Reload');reload.click();
       await wait(()=>!document.querySelector('[role="menu"]'),'Session context menu closes after action');await wait(async()=>(await call('/api/browser/sessions/'+encodeURIComponent(fixture.keys[0]))).view.tabs.some(t=>t.id===activeId&&t.url===fixture.page+'/submitted?value=native-qa'),'Context reload retains the selected session tab');results.sessionContextMenu=true;
+      const richKey='/api/browser/sessions/'+encodeURIComponent(fixture.keys[0]);
+      const richState=await wait(async()=>{const v=(await call(richKey)).view;return v.tabs.some(t=>t.id===activeId&&!t.loading)&&v;},'Reloaded session page is ready for rich editing');
+      const richPicture=await wait(()=>{const el=workspace().querySelector('img[alt="The browser’s page"]');return el?.isConnected&&el.naturalWidth>0&&el;},'Current session image for rich editing');
+      const richRect=richPicture.getBoundingClientRect(),richPoint={bubbles:true,pointerId:27,pointerType:'touch',button:0,clientX:richRect.left+richRect.width*100/richState.viewport.w,clientY:richRect.top+richRect.height*250/richState.viewport.h};
+      const richInputBefore=inputTrace.length;
+      richPicture.dispatchEvent(new PointerEvent('pointerdown',{...richPoint,buttons:1}));richPicture.dispatchEvent(new PointerEvent('pointerup',{...richPoint,buttons:0}));
+      await wait(()=>inputTrace.length>richInputBefore&&inputTrace.slice(richInputBefore).some(row=>row.status===200&&JSON.parse(row.body).events.some(e=>e.t==='mouse'&&e.type==='down')),'Rich editor pointer input delivered before opening its menu');
+      const clipboardDescriptor=Object.getOwnPropertyDescriptor(navigator,'clipboard'),priorFetch=window.fetch;
+      let generatedClipboard='Generated session rich text',clipboardWrites=0;const richActions=[];
+      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{readText:async()=>generatedClipboard,write:async items=>{generatedClipboard=await(await items[0].getType('text/plain')).text();clipboardWrites++;},writeText:async text=>{generatedClipboard=text;clipboardWrites++;}}});
+      window.fetch=async(...args)=>{const response=await priorFetch(...args);if(String(args[0])===richKey+'/context'&&typeof args[1]?.body==='string'&&JSON.parse(args[1].body).op==='pick')richActions.push(response.status);return response;};
+      const richMenu=async label=>{
+        const before=richActions.length;richPicture.dispatchEvent(new MouseEvent('contextmenu',{...richPoint,cancelable:true,button:2}));
+        const menu=await wait(()=>document.querySelector('[role="menu"]'),'Session rich-editor menu');
+        const item=await wait(()=>[...menu.querySelectorAll('button')].find(el=>el.textContent.trim()===label&&!el.disabled),'Session rich-editor '+label);item.click();
+        await wait(()=>richActions.length===before+1,'Session rich action response');assert(richActions[before]===200,'Session rich action succeeded: '+label);await wait(()=>!document.querySelector('[role="menu"]'),'Session rich menu closes');
+      };
+      try{
+        await richMenu('Paste');await richMenu('Select all');await richMenu('Copy');await wait(()=>clipboardWrites===1,'Session rich selection reaches scratch clipboard');assert(generatedClipboard==='Generated session rich text','Per-session rich paste and copy retain exact generated text');
+        const richMetadata=await call(richKey+'/context',{op:'prepare',target:activeId,x:100/richState.viewport.w,y:250/richState.viewport.h});assert(!JSON.stringify(richMetadata).includes('Generated session rich text'),'Session rich menu preparation reads no field text');
+        await richMenu('Undo');await richMenu('Redo');await richMenu('Select all');await richMenu('Copy');await wait(()=>clipboardWrites===2,'Session rich redo retains selectable text');assert(generatedClipboard==='Generated session rich text','Per-session rich redo retains generated text');results.sessionRichEditing=true;
+      }finally{window.fetch=priorFetch;if(clipboardDescriptor)Object.defineProperty(navigator,'clipboard',clipboardDescriptor);else delete navigator.clipboard;}
       results.browser = { open: true, userControl: true, url: fixture.page + '/submitted?value=native-qa', livePixels:true, keyboardInput:true, pointerClick:true, scopedInput:true, hiddenFixtureWatch:true };
       next('browser-reload', '/s/' + encodeURIComponent(fixture.keys[0])); return;
     }
