@@ -185,6 +185,7 @@
       button('Browser').click();
       const address = await wait(() => workspace().querySelector('input[aria-label="Address"]'), 'browser address');
       setValue(address, fixture.page + '/session-a');
+      await call('/api/browser/sessions/'+encodeURIComponent(fixture.keys[0])+'/options',{local:[new URL(fixture.page).host,'localhost:'+new URL(fixture.page).port]},'PATCH');
       button('Open a browser').click();
       await wait(() => button('Take over'), 'browser opened'); button('Take over').click();
       await wait(() => button('Hand back'), 'user browser control');
@@ -219,9 +220,9 @@
       richPicture.dispatchEvent(new PointerEvent('pointerdown',{...richPoint,buttons:1}));richPicture.dispatchEvent(new PointerEvent('pointerup',{...richPoint,buttons:0}));
       await wait(()=>inputTrace.length>richInputBefore&&inputTrace.slice(richInputBefore).some(row=>row.status===200&&JSON.parse(row.body).events.some(e=>e.t==='mouse'&&e.type==='down')),'Rich editor pointer input delivered before opening its menu');
       const clipboardDescriptor=Object.getOwnPropertyDescriptor(navigator,'clipboard'),priorFetch=window.fetch;
-      let generatedClipboard='Generated session rich text',clipboardWrites=0;const richActions=[];
+      let generatedClipboard='Generated session rich text',clipboardWrites=0;const richActions=[],framePreparations=[];results.framePreparations=framePreparations;
       Object.defineProperty(navigator,'clipboard',{configurable:true,value:{readText:async()=>generatedClipboard,write:async items=>{generatedClipboard=await(await items[0].getType('text/plain')).text();clipboardWrites++;},writeText:async text=>{generatedClipboard=text;clipboardWrites++;}}});
-      window.fetch=async(...args)=>{const response=await priorFetch(...args);if(String(args[0])===richKey+'/context'&&typeof args[1]?.body==='string'&&JSON.parse(args[1].body).op==='pick')richActions.push(response.status);return response;};
+      window.fetch=async(...args)=>{const response=await priorFetch(...args);if(String(args[0])===richKey+'/context'&&typeof args[1]?.body==='string'){const body=JSON.parse(args[1].body);if(body.op==='pick')richActions.push(response.status);if(body.op==='prepare'){const reply=await response.clone().json();framePreparations.push({status:response.status,context:reply.context,error:reply.error});}}return response;};
       const richMenu=async (label,point=richPoint)=>{
         const before=richActions.length;richPicture.dispatchEvent(new MouseEvent('contextmenu',{...point,cancelable:true,button:2}));
         const menu=await wait(()=>document.querySelector('[role="menu"]'),'Session rich-editor menu');
