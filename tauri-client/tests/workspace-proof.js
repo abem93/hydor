@@ -222,8 +222,8 @@
       let generatedClipboard='Generated session rich text',clipboardWrites=0;const richActions=[];
       Object.defineProperty(navigator,'clipboard',{configurable:true,value:{readText:async()=>generatedClipboard,write:async items=>{generatedClipboard=await(await items[0].getType('text/plain')).text();clipboardWrites++;},writeText:async text=>{generatedClipboard=text;clipboardWrites++;}}});
       window.fetch=async(...args)=>{const response=await priorFetch(...args);if(String(args[0])===richKey+'/context'&&typeof args[1]?.body==='string'&&JSON.parse(args[1].body).op==='pick')richActions.push(response.status);return response;};
-      const richMenu=async label=>{
-        const before=richActions.length;richPicture.dispatchEvent(new MouseEvent('contextmenu',{...richPoint,cancelable:true,button:2}));
+      const richMenu=async (label,point=richPoint)=>{
+        const before=richActions.length;richPicture.dispatchEvent(new MouseEvent('contextmenu',{...point,cancelable:true,button:2}));
         const menu=await wait(()=>document.querySelector('[role="menu"]'),'Session rich-editor menu');
         const item=await wait(()=>[...menu.querySelectorAll('button')].find(el=>el.textContent.trim()===label&&!el.disabled),'Session rich-editor '+label);item.click();
         await wait(()=>richActions.length===before+1,'Session rich action response');assert(richActions[before]===200,'Session rich action succeeded: '+label);await wait(()=>!document.querySelector('[role="menu"]'),'Session rich menu closes');
@@ -232,6 +232,12 @@
         await richMenu('Paste');await richMenu('Select all');await richMenu('Copy');await wait(()=>clipboardWrites===1,'Session rich selection reaches scratch clipboard');assert(generatedClipboard==='Generated session rich text','Per-session rich paste and copy retain exact generated text');
         const richMetadata=await call(richKey+'/context',{op:'prepare',target:activeId,x:100/richState.viewport.w,y:250/richState.viewport.h});assert(!JSON.stringify(richMetadata).includes('Generated session rich text'),'Session rich menu preparation reads no field text');
         await richMenu('Undo');await richMenu('Redo');await richMenu('Select all');await richMenu('Copy');await wait(()=>clipboardWrites===2,'Session rich redo retains selectable text');assert(generatedClipboard==='Generated session rich text','Per-session rich redo retains generated text');results.sessionRichEditing=true;
+        generatedClipboard='Generated session iframe';const iframePoint={...richPoint,clientY:richRect.top+richRect.height*340/richState.viewport.h};const beforeInput=inputTrace.length;
+        richPicture.dispatchEvent(new PointerEvent('pointerdown',{...iframePoint,buttons:1}));richPicture.dispatchEvent(new PointerEvent('pointerup',{...iframePoint,buttons:0}));await wait(()=>inputTrace.length>beforeInput&&inputTrace.slice(beforeInput).some(row=>row.status===200),'Iframe focus input delivered');
+        await richMenu('Paste',iframePoint);await richMenu('Select all',iframePoint);await richMenu('Copy',iframePoint);await wait(()=>clipboardWrites===3,'Session iframe copy reaches scratch clipboard');assert(generatedClipboard==='Generated session iframe','Per-session iframe exact text');
+        const iframeMeta=await call(richKey+'/context',{op:'prepare',target:activeId,x:100/richState.viewport.w,y:340/richState.viewport.h});assert(!JSON.stringify(iframeMeta).includes('Generated session iframe'),'Iframe menu metadata excludes user text');
+        await richMenu('Undo',iframePoint);await richMenu('Redo',iframePoint);await richMenu('Select all',iframePoint);await richMenu('Copy',iframePoint);await wait(()=>clipboardWrites===4,'Session iframe redo restores text');assert(generatedClipboard==='Generated session iframe','Session iframe undo/redo retains text');results.sessionIframeEditing=true;
+
       }finally{window.fetch=priorFetch;if(clipboardDescriptor)Object.defineProperty(navigator,'clipboard',clipboardDescriptor);else delete navigator.clipboard;}
       results.browser = { open: true, userControl: true, url: fixture.page + '/submitted?value=native-qa', livePixels:true, keyboardInput:true, pointerClick:true, scopedInput:true, hiddenFixtureWatch:true };
       next('browser-reload', '/s/' + encodeURIComponent(fixture.keys[0])); return;
