@@ -604,3 +604,7 @@ Wie Pull-Requests geöffnet und verfolgt werden: [Einen Pull-Request aus einer S
 - „Trenne die Slack-App.“
 
 - „Warum soll ich für die Quellcodeverwaltung den Tresor entsperren?“ (Gespeicherte Konten sind durch denselben Tresor geschützt; entsperre ihn und drücke **Erneut versuchen**.)
+
+Wenn die App nach 30 Sekunden ohne Ereignisse in den Vordergrund zurückkehrt oder der Browser die Rückkehr des Netzwerks meldet, erneuert sie die Ereignisverbindung und stellt Session-Abonnements und Geräteeinstellungen wieder her. Ein Verbindungsaufbau wird nach 15 Sekunden ersetzt. Dadurch werden keine Agent-Aufgaben gestartet oder wiederholt; Terminal- und Browserstreams haben eigene Verbindungen.
+
+- Was passiert mit meinen Sessions, wenn mein iPad aufwacht oder das Netzwerk wechselt?

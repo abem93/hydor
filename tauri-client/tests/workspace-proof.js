@@ -90,6 +90,9 @@
       assert(await desktop.signIn() === true, 'native sign-in restores a revoked session');
       assert(window.__nativeBridgeNoReload === true, 'explicit sign-in resolves without reloading the caller');
       await wait(() => fetch('/api/sessions').then(response => response.status === 200, () => false), 'authenticated after native sign-in');
+      const OriginalSocket=window.WebSocket,eventTransports=[];
+      window.WebSocket=class extends OriginalSocket{constructor(...args){super(...args);if(String(args[0]).endsWith('/ws')){const record={open:false,sent:[]};eventTransports.push(record);this.addEventListener('open',()=>{record.open=true;});const originalSend=this.send.bind(this);this.send=data=>{try{record.sent.push(JSON.parse(data).t);}catch{}originalSend(data);};}}};
+      try{window.dispatchEvent(new Event('online'));await wait(()=>eventTransports.length===1&&eventTransports[0].open&&eventTransports[0].sent.some(t=>t==='sub'),'Actual event reconnect after network restoration');assert(eventTransports[0].sent.every(t=>['sub','device'].includes(t)),'Reconnect sends subscriptions/device settings without task commands');await wait(()=>fetch('/api/sessions').then(r=>r.ok,()=>false),'Signed in after event reconnect');results.eventReconnect=true;}finally{window.WebSocket=OriginalSocket;}
       const invoke = window.__TAURI_INTERNALS__.invoke;
       let blocked = false;
       try { await invoke('plugin:window|set_title', {title:'unexpected'}); } catch (error) { blocked = /not allowed|denied/i.test(String(error)); }

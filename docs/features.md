@@ -3838,3 +3838,5 @@ Opening the streamed-page context menu cancels a pending touch tap, so releasing
 Streamed browser text inputs and textareas now offer guarded Copy, Cut, Paste, Select all, Undo and Redo. Clipboard refusal preserves text, Cut waits for client write-success acknowledgement, password copying is refused, and selected-field actions expire. Contenteditable and iframe editing remain unfinished; physical clipboard acceptance is separate from scratch tests.
 
 Notification settings recognize desktop-mode iPads when showing Home Screen installation guidance, and recognize installed mode through either standard standalone display mode or Safari’s indicator. Physical iPad push delivery still needs acceptance testing.
+
+Event connections recover after a quiet foreground return or network restoration, replacing stalled openings and restoring read subscriptions/device settings. Replaced sockets cannot deliver stale callbacks. Agent tasks are not replayed; terminal/browser transport recovery is separate.

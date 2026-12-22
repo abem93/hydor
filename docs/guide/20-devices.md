@@ -604,3 +604,7 @@ How pull requests are opened and followed: [Open a pull request from a session](
 - "Disconnect the Slack app."
 
 - “Why does Source control ask me to unlock the vault?” (Saved accounts are protected by the same vault; unlock it, then press **Try again**.)
+
+When the app returns to the foreground after its event connection has been quiet for 30 seconds, or the browser reports the network is back, it refreshes that connection and restores session subscriptions and device settings. A connection still opening after 15 seconds is replaced. This recovery does not start or repeat agent tasks; terminal and browser streams have their own connections.
+
+- What happens to my sessions when my iPad wakes or changes networks?

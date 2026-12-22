@@ -604,3 +604,7 @@ Cómo se abren y se siguen los pull requests: [Abrir un pull request desde una s
 - “Desconecta la app de Slack.”
 
 - “¿Por qué Control de código fuente me pide desbloquear la bóveda?” (Las cuentas guardadas usan la misma bóveda; desbloquéala y pulsa **Reintentar**.)
+
+Cuando la app vuelve al primer plano tras 30 segundos sin eventos, o el navegador informa que vuelve la red, renueva la conexión de eventos y recupera las suscripciones de sesiones y los ajustes del dispositivo. Un intento de conexión se sustituye después de 15 segundos. Esto no inicia ni repite tareas de agentes; los flujos del terminal y del navegador tienen conexiones propias.
+
+- ¿Qué ocurre con mis sesiones cuando el iPad despierta o cambia de red?

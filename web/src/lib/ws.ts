@@ -16,44 +16,79 @@ class LiveSocket {
   private stopped = true;
   /** The settings this page's browser keeps (lib/device.ts), told again each time the socket opens. */
   private report: unknown = null;
+  private detach: (() => void) | null = null;
+  private lastActivity = 0;
+  private visible = () => {
+    const quiet = Date.now() - this.lastActivity;
+    if (document.visibilityState === 'visible' && !this.stopped && (!this.up || quiet >= 30_000 || quiet < 0)) this.reconnectNow();
+  };
+  private online = () => { if (!this.stopped) this.reconnectNow(); };
   up = false;
 
   start() {
     if (!this.stopped) return;
     this.stopped = false;
     this.connect();
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && !this.up && !this.stopped) this.reconnectNow();
-    });
-    window.addEventListener('online', () => !this.up && !this.stopped && this.reconnectNow());
+    document.addEventListener('visibilitychange', this.visible);
+    window.addEventListener('online', this.online);
   }
 
   stop() {
     this.stopped = true;
-    this.ws?.close();
+    document.removeEventListener('visibilitychange', this.visible);
+    window.removeEventListener('online', this.online);
+    if (this.timer !== null) window.clearTimeout(this.timer);
+    this.timer = null;
+    this.replace();
+  }
+
+  private replace() {
+    const previous = this.ws;
+    this.ws = null;
+    this.detach?.();
+    this.detach = null;
+    this.setUp(false);
+    previous?.close();
   }
 
   private reconnectNow() {
-    if (this.timer) window.clearTimeout(this.timer);
+    if (this.timer !== null) window.clearTimeout(this.timer);
     this.timer = null;
     this.backoff = 500;
+    this.replace();
     this.connect();
   }
 
   private connect() {
     if (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) return;
+    if (this.stopped) return;
     const url = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${this.path}`;
     const ws = new WebSocket(url);
     this.ws = ws;
     let pinger: number | null = null;
+    const current = () => this.ws === ws && !this.stopped;
+    let deadline: number | null = window.setTimeout(() => { if (current()) this.reconnectNow(); }, 15_000);
+    const cleanup = () => {
+      if (pinger !== null) window.clearInterval(pinger);
+      if (deadline !== null) window.clearTimeout(deadline);
+      pinger = deadline = null;
+    };
+    this.detach = cleanup;
     ws.onopen = () => {
+      if (!current()) return;
+      if (deadline !== null) window.clearTimeout(deadline);
+      deadline = null;
+      this.lastActivity = Date.now();
       this.backoff = 500;
       this.setUp(true);
+      if (!current()) return;
       for (const key of this.subs.keys()) ws.send(JSON.stringify({ t: 'sub', key }));
       if (this.report) ws.send(JSON.stringify({ t: 'device', device: this.report }));
       pinger = window.setInterval(() => ws.readyState === WebSocket.OPEN && ws.send('{"t":"ping"}'), 25_000);
     };
     ws.onmessage = (m) => {
+      if (!current()) return;
+      this.lastActivity = Date.now();
       let e: ServerEvent;
       try {
         e = JSON.parse(m.data);
@@ -63,7 +98,10 @@ class LiveSocket {
       for (const h of this.handlers) h(e);
     };
     ws.onclose = () => {
-      if (pinger) window.clearInterval(pinger);
+      cleanup();
+      if (!current()) return;
+      this.ws = null;
+      this.detach = null;
       this.setUp(false);
       if (this.stopped) return;
       this.timer = window.setTimeout(() => this.connect(), this.backoff);

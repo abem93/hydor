@@ -604,3 +604,7 @@ Comment les pull requests sont ouvertes et suivies : [Ouvrir une pull request de
 - « Déconnecte l’app Slack. »
 
 - « Pourquoi la gestion de versions demande-t-elle de déverrouiller le coffre ? » (Les comptes enregistrés utilisent le même coffre ; déverrouillez-le, puis appuyez sur **Réessayer**.)
+
+Quand l’app revient au premier plan après 30 secondes sans événement, ou que le navigateur signale le retour du réseau, elle renouvelle la connexion d’événements et restaure les abonnements aux sessions et les réglages de l’appareil. Une connexion encore en cours après 15 secondes est remplacée. Cela ne lance ni ne répète de tâches d’agents ; les flux du terminal et du navigateur ont leurs propres connexions.
+
+- Que deviennent mes sessions quand mon iPad se réveille ou change de réseau ?

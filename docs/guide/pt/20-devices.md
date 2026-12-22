@@ -604,3 +604,7 @@ Como os pull requests são abertos e acompanhados: [Abrir um pull request a part
 - “Desconecte o app do Slack.”
 
 - “Por que Controle de versão pede para desbloquear o cofre?” (As contas salvas usam o mesmo cofre; desbloqueie-o e pressione **Tentar de novo**.)
+
+Quando o app volta ao primeiro plano após 30 segundos sem eventos, ou o navegador informa que a rede voltou, ele renova a conexão de eventos e restaura as assinaturas das sessões e os ajustes do dispositivo. Uma conexão ainda abrindo após 15 segundos é substituída. Isso não inicia nem repete tarefas de agentes; os fluxos do terminal e do navegador têm conexões próprias.
+
+- O que acontece com minhas sessões quando o iPad desperta ou troca de rede?
