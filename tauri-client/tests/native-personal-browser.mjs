@@ -83,8 +83,8 @@ try{
  const rows=db.prepare('select id,username,password,note from browser_logins').all();assert.equal(db.prepare('select v from kv where k=?').get('browser.extensions').v,legacyPreferences,'Legacy extension preferences retained without rewrite');db.close();assert.equal(rows.length,2);assert(rows.some(row=>row.id===result.recordId));
  for(const row of rows)for(const key of ['username','password','note']){if(key==='note'&&row[key]===null)continue;assert.match(row[key],/^v1\.[0-9a-f]{8}\./,'Generated login '+key+' is encrypted');}
  assert(result.editableContextUI&&result.editableCutUI&&result.scratchClipboardOnly,'Actual editable menu with isolated clipboard adapter');
- assert(result.richEditableContextUI,'Actual rich-text context editing and private outline');
- assert(result.iframeEditableContextUI,'Actual cross-process iframe editing and private outline');
+ assert(result.richEditableContextUI,'Actual rich-text context editing');
+ assert(result.iframeEditableContextUI,'Actual cross-process iframe editing');
  assert(result.streamedContextLink&&result.streamedContextPrivate&&result.streamedContextKeyboard&&result.streamedContextFences,'Streamed menu actual link/private/keyboard/ownership acceptance');
  assert(result.printMenuUI&&result.printKeyboardUI&&result.printTargetDenied&&result.printForwardedDenied&&result.printNoNativePrinter,'Actual scoped printing controls');assert.deepEqual(result.nativePrint,{fixture:true,validated:2,nativePrintRequests:0},'Native PDFKit parsed both snapshots without print operations');assert.deepEqual(fs.readdirSync(path.join(data,'print-jobs')),[],'Temporary print jobs removed before showing the dialog');
  assert(fs.readFileSync(path.join(data,'vault.key')).equals(generated),'Generated vault key unchanged');assert.equal(fs.statSync(path.join(data,'vault.key')).mode&0o777,0o600);

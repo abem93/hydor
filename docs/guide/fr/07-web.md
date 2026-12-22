@@ -2173,3 +2173,5 @@ Les champs actifs des cadres de même origine ou de processus distincts proposen
 - Pourquoi faut-il rouvrir le menu lorsqu’un cadre intégré change ?
 
 Les liens intégrés utilisent leur adresse de base, y compris dans les cadres autonomes.
+
+Dans les vues en direct, interagir avec un volet active son propre onglet de navigateur pour que les champs intégrés reçoivent vos clics et votre saisie.

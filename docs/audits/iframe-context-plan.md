@@ -43,3 +43,11 @@ The final compatibility run passes types and nine explicitly selected suites, in
 ## Integrated layout and srcdoc checkpoint
 
 Real integrated tests cover bordered, scaled, rotated/skewed and perspective iframe editing. Native fixture clicks now await compositor paint; initial collapsed-selection and unpainted-transform fixture failures required no application changes. The srcdoc regression reproduced empty relative links. URL resolution now uses document.baseURI with protocol/credential restrictions retained. A nested fixture focus race also now waits for paint. Packaged acceptance remains pending; the accepted app is unchanged.
+
+## Background iframe input regression
+
+The packaged Personal Browser test exposed a separate input problem: a streamed tab behind another Chromium tab received clicks on the outer iframe without focusing its embedded textarea. A generated two-tab probe reproduced BODY/hidden/no-focus before activation and TEXTAREA/visible/focus after Page.bringToFront. The real SessionBrowser.input regression failed before the correction (/tmp/hydor-check-0he0tp4k/run.log) and passed afterward with multi-tab and zoom input tests (/tmp/hydor-check-s3lik7n4/run.log). Non-native controlled input now activates its own target before dispatch; ownership checks still stop unsent events. Activation failure aborts input.
+
+Native privacy assertions previously inspected readable-page export metadata rather than an agent outline. Those assertions are removed instead of counted as privacy proof. Actual Tab.snapshot source regressions remain the outline-privacy evidence. Packaged iframe editing acceptance and the rebuilt exact-source candidate remain pending; no installed app or live backend changed.
+
+Verification checkpoint: prescribed change-selected check passes types and all72 selected suites (/tmp/hydor-check-755cwdwm/run.log); the network/browser selftest is explicitly not run. Eight focused frame/input/guide/search suites also pass (/tmp/hydor-check-67kmkzua/run.log), as do CPU vectors (1343, zero new) and UI extraction (zero new text; inherited non-German translation debt remains187). A mistakenly broad pages selection found unrelated home-folder and design-drag failures (/tmp/hydor-check-s8g61ly_/run.log); those remain release findings, not waived by the browser check.

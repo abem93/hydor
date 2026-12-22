@@ -2173,3 +2173,5 @@ Fokussierte Textfelder in gleichursprünglichen Frames und Frames in getrennten 
 - Warum muss ich das Menü nach einer Änderung am eingebetteten Frame erneut öffnen?
 
 Eingebettete Links verwenden die Basisadresse ihres Dokuments, auch in eigenständigen Frames.
+
+In Live-Ansichten aktiviert die Bedienung eines Bereichs dessen eigenen Browser-Tab, damit eingebettete Felder deine Klicks und Eingaben erhalten.

@@ -2173,3 +2173,5 @@ Los campos enfocados de marcos del mismo origen o de procesos separados admiten 
 - ¿Por qué debo abrir el menú otra vez cuando cambia un marco incrustado?
 
 Los enlaces incrustados usan la dirección base de su documento, incluso en marcos autocontenidos.
+
+En las vistas en directo, al interactuar con un panel se activa su propia pestaña del navegador para que los campos incrustados reciban tus clics y lo que escribes.

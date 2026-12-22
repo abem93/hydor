@@ -3844,3 +3844,5 @@ Event connections recover after a quiet foreground return or network restoration
 Rich-editor privacy covers direct typing and menu actions and follows the actual editing host, including document-wide editors and nested focus, and omits its subtree from the agent outline after a human edit.
 
 Frame context links honor their document base address, including srcdoc; unsafe and credential-bearing destinations remain refused. Integrated source tests cover borders, scale, rotation, skew and perspective. Packaged acceptance remains pending.
+
+In streamed views, interacting with a pane activates its own browser tab so embedded fields receive your clicks and typing.

@@ -1119,6 +1119,8 @@ export class SessionBrowser implements TabOwner {
     const t = target === undefined ? this.active : this.tabs.find(tab => tab.targetId === target && !tab.closed && !tab.asleep);
     if (!t) { if (target !== undefined) throw new HttpError(404, 'That browser tab is not open'); return; }
     this.lastUse = Date.now();
+    // Background Chromium frames do not receive pointer input until their tab is active.
+    if (!this.chromium.native) await t.s.send('Page.bringToFront', {}, 5000);
     // Input is in the page's CSS pixels, across the whole frame: its scrollbars too (measured without them, a click
     // landed up to their width to the left), and a zoomed-out page (a phone layout without a viewport tag) shows more.
     const { w, h } = await t.frameSize();

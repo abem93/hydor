@@ -2173,3 +2173,5 @@ Campos focados em quadros da mesma origem ou de processos separados oferecem o m
 - Por que preciso reabrir o menu quando um quadro incorporado muda?
 
 Links incorporados usam o endereço base do documento, inclusive em quadros autocontidos.
+
+Nas visualizações ao vivo, interagir com um painel ativa a própria aba do navegador para que os campos incorporados recebam seus cliques e sua digitação.

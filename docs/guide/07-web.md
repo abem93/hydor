@@ -2174,3 +2174,5 @@ Focused text fields in same-origin and separate-process frames support the editi
 - Why must I reopen the menu after an embedded frame changes?
 
 Embedded links use their document base address, including self-contained frames.
+
+In streamed views, interacting with a pane activates its own browser tab so embedded fields receive your clicks and typing.
