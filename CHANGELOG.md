@@ -3,6 +3,15 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.162.0 · 22 December 2026
+
+Follow live runs, compare results and read what each experiment showed in the redesigned **Experiments** page.
+
+- Select a status count to see which runs are waiting, running or finished. The list shows progress, time remaining and reasons for waits or failures when available. Expand notes and earlier attempts in place.
+- Switch to **Table** to compare metrics and hyperparameters side by side. On a phone, each run’s details stack under its name.
+- Open **Findings** to read the full conclusions, see what changed from the parent experiment and follow the evidence. Search now reveals matches in collapsed categories, and long chains of experiments stay visible.
+- A run’s page puts problems and **Latest results** up front. Expand **Reproducibility** for the code, command and environment.
+
 ## 0.161.0 · 22 December 2026
 
 Find all 46 ready-made apps by task, try an example and refine the result in the same run.
