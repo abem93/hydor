@@ -2166,4 +2166,4 @@ Los editores de texto enriquecido admiten las mismas acciones, incluso con forma
 
 - ¿Cómo edito texto enriquecido en el navegador transmitido sin compartir el texto pegado con el agente?
 
-La misma regla de privacidad se aplica a los editores de todo el documento.
+La misma regla de privacidad se aplica a los editores de todo el documento, tanto al escribir directamente como al usar el menú.

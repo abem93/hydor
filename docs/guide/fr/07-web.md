@@ -2166,4 +2166,4 @@ Les éditeurs de texte enrichi proposent les mêmes actions, y compris avec une 
 
 - Comment modifier du texte enrichi dans le navigateur diffusé sans partager le texte collé avec l’agent ?
 
-La même règle de confidentialité s’applique aux éditeurs du document entier.
+La même règle de confidentialité s’applique aux éditeurs du document entier, pour la saisie directe comme pour les actions du menu.

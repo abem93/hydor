@@ -2166,4 +2166,4 @@ Rich-Text-Editoren unterstützen dieselben Bearbeitungsaktionen, auch bei versch
 
 - Wie bearbeite ich Rich-Text im übertragenen Browser, ohne meinen eingefügten Text mit dem Agenten zu teilen?
 
-Für dokumentweite Editoren gilt dieselbe Datenschutzregel.
+Für dokumentweite Editoren gilt dieselbe Datenschutzregel beim direkten Tippen und bei Menüaktionen.

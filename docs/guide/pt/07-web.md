@@ -2166,4 +2166,4 @@ Editores de texto rico oferecem as mesmas ações, inclusive com formatação an
 
 - Como edito texto rico no navegador transmitido sem compartilhar o texto colado com o agente?
 
-A mesma regra de privacidade vale para editores do documento inteiro.
+A mesma regra de privacidade vale para editores do documento inteiro, tanto ao digitar diretamente quanto ao usar o menu.

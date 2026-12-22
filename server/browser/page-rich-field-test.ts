@@ -34,8 +34,10 @@ const result=await withPage('rich-field-lease',{'/':`<style>[contenteditable]{mi
  await page.evaluate(`document.body.innerHTML='<div contenteditable="true"><span tabindex="0">Generated nested editor</span></div>';const nested=document.querySelector('span');nested.focus();getSelection().selectAllChildren(nested);`);
  await(await lease()).run('paste','Generated nested private');assert(!(await tab.snapshot(8000)).outline.body.includes('Generated nested private'),'Nested focus marks the whole rich editor private');
  await page.evaluate(`document.body.innerHTML='<p>Generated document editor</p>';document.designMode='on';document.body.focus();getSelection().selectAllChildren(document.body);`);
+ await session.send('Input.insertText',{text:'Generated direct document private'});await tab.markTyped();assert(!(await tab.snapshot(8000)).outline.body.includes('Generated direct document private'),'Direct human typing marks the document editor private');
+ tab.userTyped.clear();tab.userRichTyped.clear();await page.evaluate(`document.body.textContent='Generated document editor';document.body.focus();getSelection().selectAllChildren(document.body);`);
  await(await lease()).run('paste','Generated document private');assert(!(await tab.snapshot(8000)).outline.body.includes('Generated document private'),'Document editing marks the actual editing host private');
- await page.evaluate(`document.designMode='off'`);
+ await page.evaluate(`document.designMode='off'`);tab.userRichTyped.clear();await tab.markTyped();assert.equal(tab.userRichTyped.size,0,'A non-editable page does not become a private rich editor');
 
 });
 assert.notEqual(result,null,'Actual generated Chromium page is required');

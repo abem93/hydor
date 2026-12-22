@@ -1,3 +1,4 @@
+import {randomUUID} from 'node:crypto';
 import {captureFieldLease} from './page-field-lease.ts';
 import {contextScript,type ContextCapture} from './page-context.ts';
 import {watchDocumentTitle} from './title-watch.ts';
@@ -1206,19 +1207,26 @@ export class Tab {
 
   /** What the user is typing into now, so its value never reaches the agent. */
   async markTyped() {
+    const session=this.s,loader=this.loaderId,group='hydor-user-field-'+randomUUID();
     try {
-      const r = await this.s.send('Runtime.evaluate', { expression: 'document.activeElement', returnByValue: false });
-      if (!r.result?.objectId) return;
-      let o = r.result.objectId;
-      // Into shadow roots and same-site frames, to the field itself.
-      for (let i = 0; i < 4; i++) {
-        const d = await this.s.send('Runtime.callFunctionOn', { objectId: o, functionDeclaration: 'function () { return (this.shadowRoot && this.shadowRoot.activeElement) || (this.contentDocument && this.contentDocument.activeElement) || null; }', returnByValue: false });
-        if (!d.result?.objectId) break;
-        o = d.result.objectId;
-      }
-      const n = await this.s.send('DOM.describeNode', { objectId: o });
-      if (n.node?.backendNodeId) this.userTyped.add(`:${n.node.backendNodeId}`);
-    } catch {}
+      const world=await session.send('Page.createIsolatedWorld',{frameId:this.liveId,worldName:'hydor-user-field',grantUniveralAccess:false},5000);
+      const result=await session.send('Runtime.evaluate',{contextId:world.executionContextId,objectGroup:group,returnByValue:false,expression:`(()=>{
+        let e=document.activeElement;
+        for(let i=0;e&&i<32;i++){const next=e.shadowRoot?.activeElement||e.contentDocument?.activeElement;if(!next||next===e)break;e=next;}
+        if(e?.isContentEditable)while(e.parentElement?.isContentEditable)e=e.parentElement;
+        return e;
+      })()`},5000);
+      const object=result.result?.objectId;if(result.exceptionDetails||!object)return;
+      const [node,rich]=await Promise.all([
+        session.send('DOM.describeNode',{objectId:object},5000),
+        session.send('Runtime.callFunctionOn',{objectId:object,functionDeclaration:'function(){return this.isContentEditable===true;}',returnByValue:true},5000),
+      ]);
+      if(this.closed||this.s!==session||this.loaderId!==loader||!Number.isInteger(node.node?.backendNodeId))return;
+      const id=`:${node.node.backendNodeId}`;this.userTyped.add(id);
+      if(rich.result?.value===true)this.userRichTyped.add(id);
+    } catch {} finally {
+      await session.send('Runtime.releaseObjectGroup',{objectGroup:group},2000).catch(()=>{});
+    }
   }
 
   // ---- the live view -------------------------------------------------------------------------------

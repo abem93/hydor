@@ -2167,4 +2167,4 @@ Rich-text editors support the same editing actions, including nested formatting 
 
 - How do I edit rich text in the streamed browser without sharing my pasted text with the agent?
 
-Document-wide editors use the same privacy rule.
+Document-wide editors use the same privacy rule for direct typing and menu actions.

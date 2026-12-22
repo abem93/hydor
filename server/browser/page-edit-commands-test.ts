@@ -5,6 +5,7 @@ import {pageEditCommand} from './page-edit-commands.ts';
 import {Tab} from './tab.ts';
 const result=await withPage('page-edit-commands',{'/':`<title>Generated editing</title><form><textarea id="editor"></textarea><input id="password" type="password"><button>Submit</button></form><script>window.submitted=0;window.events=[];document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();submitted++});document.addEventListener('input',e=>events.push(e.target.id));</script>`},async page=>{
  const session=page.session!;const tab=new Tab({newId:()=>1,forget:()=>{},changed:()=>{},dialog:()=>{},opening:()=>0},'generated-edit',session,'');
+ Object.assign(tab,{liveId:(await session.send('Page.getFrameTree')).frameTree.frame.id});
  let owns=true;const guard=()=>{if(!owns)throw Error('Generated ownership lost');};
  const edit=(action:unknown,text?:unknown)=>pageEditCommand(session,action,text,guard,()=>tab.markTyped());
  const value=()=>page.evaluate<string>(`document.querySelector('#editor').value`);
