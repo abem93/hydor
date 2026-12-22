@@ -45,7 +45,8 @@
   await call('/api/browser/browsing/tabs/'+encodeURIComponent(privateTab.id),undefined,'DELETE');
   await call('/api/browser/browsing/tabs',{url:fixture.pageOrigin+'/a?fresh-private-zoom',private:true});
   const freshPrivate=await wait(async()=> (await view()).tabs.find(t=>t.private&&t.title==='Generated Alpha'),'fresh private zoom fixture');assert(freshPrivate.zoom===1,'last private tab closing clears private choices');
-  const privateContext=await call('/api/browser/sessions/browsing/context',{op:'prepare',target:freshPrivate.id,x:0.05,y:0.29});assert(privateContext.context.link.endsWith('/context-destination'),'Private context captured generated link');await call('/api/browser/sessions/browsing/context',{op:'pick',target:freshPrivate.id,token:privateContext.token,action:'open-link'});
+  const privateViewport=(await view()).viewport;
+  const privateContext=await call('/api/browser/sessions/browsing/context',{op:'prepare',target:freshPrivate.id,x:70/privateViewport.w,y:235/privateViewport.h});assert(privateContext.context.link.endsWith('/context-destination'),'Private context captured generated link');await call('/api/browser/sessions/browsing/context',{op:'pick',target:freshPrivate.id,token:privateContext.token,action:'open-link'});
   const privateContextTab=await wait(async()=> (await view()).tabs.find(t=>t.private&&t.url.includes('/context-destination')),'Context link retains private browser context');await call('/api/browser/browsing/tabs/'+privateContextTab.id,undefined,'DELETE');
   const privateMarkup=await fetch('/api/browser/browsing/tabs/'+freshPrivate.id+'/markup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'begin'})});assert(privateMarkup.status===409,'private markup refused');
   await call('/api/browser/browsing/tabs/'+encodeURIComponent(freshPrivate.id),undefined,'DELETE');
