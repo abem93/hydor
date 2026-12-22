@@ -2154,7 +2154,7 @@ Stop also waits for a button held between tool calls to be released. Another ses
 
 - "How do I print a page in Tauri without keeping temporary copies?"
 
-When you drive a streamed browser page, right-click opens Hydor’s menu. Links and images open in new tabs; private links stay private. In a focused text input or textarea, use Copy, Cut, Paste, Select all, Undo and Redo. Preparation reads no field values. Copy and Cut read only the selected text on your press and refuse passwords, payment/OTP and masked fields. Paste asks your client for clipboard text and accepts at most 16,000 characters; empty or refused clipboard reads change nothing. Cut deletes only after the client reports clipboard-write success; cancellation preserves text and a completed cut can be undone. The server cannot attest the client’s OS clipboard. One-use menu and cut tickets expire within 30 seconds and refuse changed fields, selections, documents, scroll positions, viewports or control owners. Media, AI and iframe editing remain pending in the Tauri preview.
+When you drive a streamed browser page, right-click opens Hydor’s menu. Links and images open in new tabs; private links stay private. In a focused text input or textarea, use Copy, Cut, Paste, Select all, Undo and Redo. Preparation reads no field values. Copy and Cut read only the selected text on your press and refuse passwords, payment/OTP and masked fields. Paste asks your client for clipboard text and accepts at most 16,000 characters; empty or refused clipboard reads change nothing. Cut deletes only after the client reports clipboard-write success; cancellation preserves text and a completed cut can be undone. The server cannot attest the client’s OS clipboard. One-use menu and cut tickets expire within 30 seconds and refuse changed fields, selections, documents, scroll positions, viewports or control owners. Media and AI remain pending in the Tauri preview.
 
 - How do I open a link from the streamed browser’s right-click menu?
 
@@ -2168,3 +2168,7 @@ Rich-text editors support the same editing actions, including nested formatting 
 - How do I edit rich text in the streamed browser without sharing my pasted text with the agent?
 
 Document-wide editors use the same privacy rule for direct typing and menu actions.
+
+Focused text fields in same-origin and separate-process frames support the editing menu. Frame movement, navigation, replacement or lost control invalidates its menu. Direct typing and menu edits use frame-specific privacy markers. Nested frames and packaged iframe acceptance remain open.
+
+- Why must I reopen the menu after an embedded frame changes?

@@ -8,5 +8,6 @@
   "The browser page changed; open its menu again": "ブラウザーページが変わりました。メニューをもう一度開いてください",
   "The browser page moved; open its menu again": "ブラウザーページが移動しました。メニューをもう一度開いてください",
   "There is no web address here": "ここには Web アドレスがありません",
-  "There is nothing to copy here": "ここにはコピーできるものがありません"
+  "There is nothing to copy here": "ここにはコピーできるものがありません",
+  "The browser frame changed; open its menu again": "ブラウザーのフレームが変わりました。メニューを開き直してください"
 }

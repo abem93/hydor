@@ -2153,7 +2153,7 @@ Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’o
 
 - "Comment imprimer une page dans Tauri sans conserver de copies temporaires ?"
 
-Lorsque vous contrôlez une page diffusée, le clic droit ouvre le menu de Hydor. Les liens et images ouvrent de nouveaux onglets ; les liens privés restent privés. Dans un champ de texte actif, vous pouvez copier, couper, coller, tout sélectionner, annuler et rétablir. La préparation ne lit aucune valeur de champ. Copier et couper lisent uniquement le texte sélectionné à votre demande et refusent mots de passe, paiements, codes à usage unique et champs masqués. Coller demande au client au maximum 16 000 caractères ; un accès vide ou refusé ne change rien. Couper supprime seulement après confirmation de l’écriture dans le presse-papiers par le client ; l’annulation conserve le texte et le découpage peut être annulé. Le serveur ne peut pas vérifier le presse-papiers système du client. Les autorisations à usage unique expirent sous 30 secondes et refusent les changements de champ, sélection, document, défilement, vue ou contrôle. Les fonctions multimédias, d’IA et de modification dans les iframes restent en attente dans Tauri.
+Lorsque vous contrôlez une page diffusée, le clic droit ouvre le menu de Hydor. Les liens et images ouvrent de nouveaux onglets ; les liens privés restent privés. Dans un champ de texte actif, vous pouvez copier, couper, coller, tout sélectionner, annuler et rétablir. La préparation ne lit aucune valeur de champ. Copier et couper lisent uniquement le texte sélectionné à votre demande et refusent mots de passe, paiements, codes à usage unique et champs masqués. Coller demande au client au maximum 16 000 caractères ; un accès vide ou refusé ne change rien. Couper supprime seulement après confirmation de l’écriture dans le presse-papiers par le client ; l’annulation conserve le texte et le découpage peut être annulé. Le serveur ne peut pas vérifier le presse-papiers système du client. Les autorisations à usage unique expirent sous 30 secondes et refusent les changements de champ, sélection, document, défilement, vue ou contrôle. Les fonctions multimédias et d’IA restent en attente dans Tauri.
 
 - Comment ouvrir un lien depuis le menu contextuel du navigateur diffusé ?
 
@@ -2167,3 +2167,7 @@ Les éditeurs de texte enrichi proposent les mêmes actions, y compris avec une 
 - Comment modifier du texte enrichi dans le navigateur diffusé sans partager le texte collé avec l’agent ?
 
 La même règle de confidentialité s’applique aux éditeurs du document entier, pour la saisie directe comme pour les actions du menu.
+
+Les champs actifs des cadres de même origine ou de processus distincts proposent le menu de modification. Le déplacement, la navigation, le remplacement ou la perte de contrôle du cadre invalide son menu. La saisie et les actions du menu utilisent des marqueurs de confidentialité propres au cadre. Les cadres imbriqués et les tests de l’application empaquetée restent à vérifier.
+
+- Pourquoi faut-il rouvrir le menu lorsqu’un cadre intégré change ?

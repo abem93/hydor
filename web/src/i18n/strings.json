@@ -27562,6 +27562,7 @@
 "The browser did not start: {0}":"server/webapps/pagechecks/browser.ts",
 "The browser extension state could not be confirmed":"server/browser/owned-extension-runtime.ts",
 "The browser extension was disabled or removed outside Hydor":"server/browser/owned-extension-runtime.ts",
+"The browser frame changed; open its menu again":"server/browser/context-frame.ts",
 "The browser is not open":"server/browser/browsing.ts",
 "The browser is turned off in Settings → Browser":"server/browser/browsing.ts",
 "The browser menu is busy":"server/browser/routes.ts",

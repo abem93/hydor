@@ -2153,7 +2153,7 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 
 - "¿Cómo imprimo una página en Tauri sin conservar copias temporales?"
 
-Al controlar una página transmitida, el clic derecho abre el menú de Hydor. Los enlaces y las imágenes abren pestañas nuevas; los enlaces privados siguen siendo privados. En un campo de texto enfocado puedes copiar, cortar, pegar, seleccionar todo, deshacer y rehacer. La preparación no lee valores. Copiar y cortar solo leen el texto seleccionado al pulsar y rechazan contraseñas, pagos, códigos de un solo uso y campos enmascarados. Pegar pide al cliente hasta 16.000 caracteres del portapapeles; un acceso vacío o rechazado no cambia nada. Cortar elimina solo cuando el cliente confirma la copia al portapapeles; cancelar conserva el texto y puedes deshacer el corte. El servidor no puede comprobar el portapapeles del sistema del cliente. Los permisos de un solo uso caducan en 30 segundos y rechazan cambios de campo, selección, documento, desplazamiento, vista o control. Las acciones multimedia, de IA y de edición en iframes siguen pendientes en Tauri.
+Al controlar una página transmitida, el clic derecho abre el menú de Hydor. Los enlaces y las imágenes abren pestañas nuevas; los enlaces privados siguen siendo privados. En un campo de texto enfocado puedes copiar, cortar, pegar, seleccionar todo, deshacer y rehacer. La preparación no lee valores. Copiar y cortar solo leen el texto seleccionado al pulsar y rechazan contraseñas, pagos, códigos de un solo uso y campos enmascarados. Pegar pide al cliente hasta 16.000 caracteres del portapapeles; un acceso vacío o rechazado no cambia nada. Cortar elimina solo cuando el cliente confirma la copia al portapapeles; cancelar conserva el texto y puedes deshacer el corte. El servidor no puede comprobar el portapapeles del sistema del cliente. Los permisos de un solo uso caducan en 30 segundos y rechazan cambios de campo, selección, documento, desplazamiento, vista o control. Las acciones multimedia y de IA siguen pendientes en Tauri.
 
 - ¿Cómo abro un enlace desde el menú contextual del navegador transmitido?
 
@@ -2167,3 +2167,7 @@ Los editores de texto enriquecido admiten las mismas acciones, incluso con forma
 - ¿Cómo edito texto enriquecido en el navegador transmitido sin compartir el texto pegado con el agente?
 
 La misma regla de privacidad se aplica a los editores de todo el documento, tanto al escribir directamente como al usar el menú.
+
+Los campos enfocados de marcos del mismo origen o de procesos separados admiten el menú de edición. Si el marco se mueve, navega, se sustituye o pierde el control, abre el menú otra vez. La escritura y las acciones del menú usan marcas de privacidad por marco. Los marcos anidados y las pruebas de la aplicación empaquetada siguen pendientes.
+
+- ¿Por qué debo abrir el menú otra vez cuando cambia un marco incrustado?

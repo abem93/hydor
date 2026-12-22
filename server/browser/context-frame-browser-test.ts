@@ -19,6 +19,17 @@ const result=await withPage('frame-context-probe',{'/':req=>({body:`<style>ifram
    const reply=await route.session.send('Runtime.evaluate',{contextId:route.world,returnByValue:true,expression:contextScript(route.x,route.y,keyboard)});
    assert.equal(reply.result.value.field,true,'Resolved iframe menu reaches the focused input');assert.equal(reply.result.value.selection,'');await route.valid();
   }
+  const captured=await tab.pageContext(x/1000,140/700,()=>{});assert(captured.field&&captured.context.editing?.writable,'Actual menu exposes iframe edits');await captured.valid();await captured.field.run('paste','Generated private iframe');await captured.dispose?.();
+  const selected=await tab.pageContext(.5,.5,()=>{},true);assert(selected.field);await selected.field.run('select-all');await selected.dispose?.();
+  const copied=await tab.pageContext(.5,.5,()=>{},true);assert(copied.field);assert.equal((await copied.field.run('copy')).text,'Generated private iframe');await copied.dispose?.();
+  assert(!(await tab.snapshot(8000)).outline.body.includes('Generated private iframe'),'Frame-specific private markers hide human values');
+  const cancelled=await tab.pageContext(.5,.5,()=>{},true);assert(cancelled.field);const pendingCut=await cancelled.field.prepareCut();assert.equal(pendingCut.text,'Generated private iframe');await pendingCut.cancel();await assert.rejects(pendingCut.commit(),/field changed/);
+  const cutting=await tab.pageContext(.5,.5,()=>{},true);assert(cutting.field);const cut=await cutting.field.prepareCut();await cut.commit();
+  const undo=await tab.pageContext(.5,.5,()=>{},true);assert(undo.field);await undo.field.run('undo');await undo.dispose?.();
+  await session.send('Runtime.evaluate',{contextId:world.executionContextId,expression:"document.querySelector('input').type='password';document.querySelector('input').select()"});
+  const secret=await tab.pageContext(.5,.5,()=>{},true);assert(secret.field);assert.equal(secret.context.editing?.copy,false);await assert.rejects(secret.field.run('copy'),/field changed/);await secret.dispose?.();
+  await session.send('Runtime.evaluate',{contextId:world.executionContextId,expression:"document.querySelector('input').type='text';document.querySelector('input').select()"});
+  tab.userTyped.clear();await session.send('Input.insertText',{text:'Generated direct iframe'});await tab.markTyped();assert(!(await tab.snapshot(8000)).outline.body.includes('Generated direct iframe'),'Direct iframe typing has the correct private session key');
   let owns=true;const owned=await captureContextFrame(s,root,tab.frames,x/1000,140/700,false,()=>{if(!owns)throw Error('ownership revoked');});owns=false;await assert.rejects(owned.valid(),/ownership revoked/);
   const moved=await captureContextFrame(s,root,tab.frames,x/1000,140/700,false,()=>{});
   await page.evaluate(`document.querySelectorAll('iframe')[0].style.top='110px'`);await assert.rejects(moved.valid(),/frame changed/);

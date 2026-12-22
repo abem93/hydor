@@ -3835,7 +3835,7 @@ The shared streamed-browser context menu supports link/image tabs, address and s
 
 Opening the streamed-page context menu cancels a pending touch tap, so releasing a long press cannot click the page underneath.
 
-Streamed browser text inputs, textareas and rich-text editors now offer guarded Copy, Cut, Paste, Select all, Undo and Redo. Clipboard refusal preserves text, Cut waits for client write-success acknowledgement, password copying is refused, and selected-field actions expire. Rich-editor text/structure changes invalidate the menu; human-entered editor text and content-derived names stay out of the agent outline. Iframe editing remains unfinished; physical clipboard acceptance is separate from scratch tests.
+Streamed browser text inputs, textareas and rich-text editors now offer guarded Copy, Cut, Paste, Select all, Undo and Redo. Clipboard refusal preserves text, Cut waits for client write-success acknowledgement, password copying is refused, and selected-field actions expire. Rich-editor text/structure changes invalidate the menu; human-entered editor text and content-derived names stay out of the agent outline. Focused same-origin and separate-process iframe fields support guarded editing with frame-specific privacy markers. Nested frames and packaged iframe acceptance remain unfinished; physical clipboard acceptance is separate from scratch tests.
 
 Notification settings recognize desktop-mode iPads when showing Home Screen installation guidance, and recognize installed mode through either standard standalone display mode or Safari’s indicator. Physical iPad push delivery still needs acceptance testing.
 

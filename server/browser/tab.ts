@@ -1,3 +1,4 @@
+import {captureContextFrame,resolveContextFrame} from './context-frame.ts';
 import {randomUUID} from 'node:crypto';
 import {captureFieldLease} from './page-field-lease.ts';
 import {contextScript,type ContextCapture} from './page-context.ts';
@@ -817,15 +818,20 @@ export class Tab {
 
   /** Capture a point in the pane, serial with resize/capture; never reuse it after navigation or scrolling. */
   pageContext(x:unknown,y:unknown,owns:()=>void,keyboard:unknown=false):Promise<ContextCapture>{
-    const script=contextScript(x,y,keyboard),session=this.s,loader=this.loaderId,url=this.url,owner=this.owner,zoom=this.pageZoom;
+    contextScript(x,y,keyboard);const session=this.s,loader=this.loaderId,url=this.url,owner=this.owner,zoom=this.pageZoom;
     const check=()=>{owns();if(this.closed||this.asleep||this.navigating||this.s!==session||this.loaderId!==loader||this.url!==url||this.owner!==owner||this.pageZoom!==zoom)throw new HttpError(409,'The browser page changed; open its menu again');};
     return this.inTurn(async()=>{
-      check();const result=await this.evaluate<import('../../shared/browser-context.ts').BrowserPageContext&{position:number[];field:boolean}>(script);check();
-      if(!result||result.url!==url||!Array.isArray(result.position)||result.position.length!==4||!result.position.every(Number.isFinite)||!['url','title','link','image','selection'].every(key=>typeof result[key as keyof typeof result]==='string'))throw new HttpError(409,'The browser page changed; open its menu again');
+      check();const rootPosition=await this.evaluate<number[]>('[scrollX,scrollY,innerWidth,innerHeight]');
+      const frame=await captureContextFrame(session,this.liveId,this.frames,x as number,y as number,keyboard as boolean,check);
+      const frameGuard=()=>{check();if(frame.session!==session&&![...this.frames.values()].includes(frame.session))throw new HttpError(409,'The browser frame changed; open its menu again');};
+      const reply=await frame.session.send('Runtime.evaluate',{contextId:frame.world,returnByValue:true,expression:contextScript(frame.x,frame.y,keyboard)},5000);frameGuard();
+      if(reply.exceptionDetails)throw new HttpError(409,'The browser frame changed; open its menu again');
+      const result=reply.result?.value as import('../../shared/browser-context.ts').BrowserPageContext&{position:number[];field:boolean};
+      if(!result||result.url!==frame.url||!Array.isArray(result.position)||result.position.length!==4||!result.position.every(Number.isFinite)||!['url','title','link','image','selection'].every(key=>typeof result[key as keyof typeof result]==='string'))throw new HttpError(409,'The browser page changed; open its menu again');
       const {position,field:editable,...fields}=result;let field:Awaited<ReturnType<typeof captureFieldLease>>|undefined;
-      try{if(editable)field=await captureFieldLease(session,this.liveId,check,(id,rich)=>{this.userTyped.add(`:${id}`);if(rich)this.userRichTyped.add(`:${id}`);});check();}catch(error){await field?.dispose();throw error;}
+      try{if(editable)field=await captureFieldLease(frame.session,frame.frame,frameGuard,(id,rich)=>{const key=`${frame.session===session?'':frame.session.id}:${id}`;this.userTyped.add(key);if(rich)this.userRichTyped.add(key);});check();}catch(error){await field?.dispose();throw error;}
       const context={...fields,back:this.canGoBack,forward:this.canGoForward,...(field?{editing:{copy:field.metadata.copy===true,writable:field.metadata.writable===true}}:{})};
-      return {context,field,dispose:field?()=>field.dispose():undefined,valid:()=>this.inTurn(async()=>{check();const current=await this.evaluate<number[]>('[scrollX,scrollY,innerWidth,innerHeight]');check();if(JSON.stringify(current)!==JSON.stringify(position))throw new HttpError(409,'The browser page moved; open its menu again');})};
+      return {context,field,dispose:field?()=>field.dispose():undefined,valid:()=>this.inTurn(async()=>{check();const current=await this.evaluate<number[]>('[scrollX,scrollY,innerWidth,innerHeight]');check();if(JSON.stringify(current)!==JSON.stringify(rootPosition))throw new HttpError(409,'The browser page moved; open its menu again');await frame.valid();frameGuard();})};
     });
   }
 
@@ -1207,9 +1213,9 @@ export class Tab {
 
   /** What the user is typing into now, so its value never reaches the agent. */
   async markTyped() {
-    const session=this.s,loader=this.loaderId,group='hydor-user-field-'+randomUUID();
+    const root=this.s,loader=this.loaderId,group='hydor-user-field-'+randomUUID();let session=root;
     try {
-      const world=await session.send('Page.createIsolatedWorld',{frameId:this.liveId,worldName:'hydor-user-field',grantUniveralAccess:false},5000);
+      const route=await resolveContextFrame(root,this.liveId,this.frames,.5,.5,true,()=>{if(this.closed||this.s!==root||this.loaderId!==loader)throw new HttpError(409,'The browser page changed; open its menu again');});session=route.session;const world={executionContextId:route.world};
       const result=await session.send('Runtime.evaluate',{contextId:world.executionContextId,objectGroup:group,returnByValue:false,expression:`(()=>{
         let e=document.activeElement;
         for(let i=0;e&&i<32;i++){const next=e.shadowRoot?.activeElement||e.contentDocument?.activeElement;if(!next||next===e)break;e=next;}
@@ -1221,8 +1227,8 @@ export class Tab {
         session.send('DOM.describeNode',{objectId:object},5000),
         session.send('Runtime.callFunctionOn',{objectId:object,functionDeclaration:'function(){return this.isContentEditable===true;}',returnByValue:true},5000),
       ]);
-      if(this.closed||this.s!==session||this.loaderId!==loader||!Number.isInteger(node.node?.backendNodeId))return;
-      const id=`:${node.node.backendNodeId}`;this.userTyped.add(id);
+      if(this.closed||this.s!==root||this.loaderId!==loader||(session!==root&&![...this.frames.values()].includes(session))||!Number.isInteger(node.node?.backendNodeId))return;
+      const id=`${session===root?'':session.id}:${node.node.backendNodeId}`;this.userTyped.add(id);
       if(rich.result?.value===true)this.userRichTyped.add(id);
     } catch {} finally {
       await session.send('Runtime.releaseObjectGroup',{objectGroup:group},2000).catch(()=>{});

@@ -2153,7 +2153,7 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 
 - "Como imprimo uma página no Tauri sem manter cópias temporárias?"
 
-Ao controlar uma página transmitida, o clique direito abre o menu do Hydor. Links e imagens abrem novas abas; links privados continuam privados. Em um campo de texto focado, você pode copiar, recortar, colar, selecionar tudo, desfazer e refazer. A preparação não lê valores dos campos. Copiar e recortar leem apenas a seleção quando você clica e recusam senhas, pagamentos, códigos de uso único e campos mascarados. Colar pede ao cliente até 16.000 caracteres da área de transferência; conteúdo vazio ou acesso recusado não altera nada. Recortar só apaga após o cliente confirmar a gravação na área de transferência; cancelar preserva o texto e desfazer restaura o recorte. O servidor não pode verificar a área de transferência do sistema do cliente. Autorizações de uso único expiram em até 30 segundos e recusam mudanças de campo, seleção, documento, rolagem, vista ou controle. Mídia, IA e edição em iframes ainda estão pendentes no Tauri.
+Ao controlar uma página transmitida, o clique direito abre o menu do Hydor. Links e imagens abrem novas abas; links privados continuam privados. Em um campo de texto focado, você pode copiar, recortar, colar, selecionar tudo, desfazer e refazer. A preparação não lê valores dos campos. Copiar e recortar leem apenas a seleção quando você clica e recusam senhas, pagamentos, códigos de uso único e campos mascarados. Colar pede ao cliente até 16.000 caracteres da área de transferência; conteúdo vazio ou acesso recusado não altera nada. Recortar só apaga após o cliente confirmar a gravação na área de transferência; cancelar preserva o texto e desfazer restaura o recorte. O servidor não pode verificar a área de transferência do sistema do cliente. Autorizações de uso único expiram em até 30 segundos e recusam mudanças de campo, seleção, documento, rolagem, vista ou controle. Mídia e IA ainda estão pendentes no Tauri.
 
 - Como abro um link pelo menu de contexto do navegador transmitido?
 
@@ -2167,3 +2167,7 @@ Editores de texto rico oferecem as mesmas ações, inclusive com formatação an
 - Como edito texto rico no navegador transmitido sem compartilhar o texto colado com o agente?
 
 A mesma regra de privacidade vale para editores do documento inteiro, tanto ao digitar diretamente quanto ao usar o menu.
+
+Campos focados em quadros da mesma origem ou de processos separados oferecem o menu de edição. Movimento, navegação, substituição ou perda de controle do quadro invalidam o menu. Digitação e ações do menu usam marcadores de privacidade por quadro. Quadros aninhados e testes do aplicativo empacotado continuam pendentes.
+
+- Por que preciso reabrir o menu quando um quadro incorporado muda?
