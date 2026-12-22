@@ -760,3 +760,7 @@ The owned Tauri Personal Browser now connects over inherited Chromium debugging 
 Downloaded browser extension packages are authenticated before installation. Invalid signatures and changed archive copies preserve the previous extension. Verification runs in bounded backend workers; locally loaded folders remain source code requiring your trust. See `docs/audits/extension-package-authentication.md` for scope and evidence.
 
 Tauri never receives legacy extension source paths through `extensionsFor`: old enabled/agent flags do not grant the fuller Chromium API surface. Keep entries unchanged and use a separately validated snapshot/receipt loader when that controller is completed. Electron and ordinary headless behavior retain the upstream selection contract.
+
+### Streamed browser editing foundation
+
+`server/browser/page-edit-commands.ts` accepts only fixed selection, undo, redo, deletion and bounded text-insertion operations. The caller must fence the same field, document, user control and original nonempty selection for deletion. Mutations mark the focused field private to the user before sending input, check ownership again after marking, and never retry on a changed document. The generated Chromium regression verifies actual undo history, input events, no form submission, bounds, privacy marking and ownership loss. It uses no OS clipboard or real account. This internal helper is not yet connected to the context menu; field-scoped selection guards, password-copy refusal and clipboard-confirmed cut completion remain required before exposure.
