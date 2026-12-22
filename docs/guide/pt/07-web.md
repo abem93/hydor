@@ -2165,3 +2165,5 @@ Soltar um toque longo após abrir o menu não clica na página por baixo.
 Editores de texto rico oferecem as mesmas ações, inclusive com formatação aninhada e dentro de componentes da página. Se o texto ou a estrutura do editor mudar, abra o menu novamente. O texto que você digita fica oculto na visão do agente, inclusive no nome do editor derivado do conteúdo.
 
 - Como edito texto rico no navegador transmitido sem compartilhar o texto colado com o agente?
+
+A mesma regra de privacidade vale para editores do documento inteiro.

@@ -2165,3 +2165,5 @@ Wenn du nach dem Öffnen des Menüs einen langen Fingerdruck loslässt, wird die
 Rich-Text-Editoren unterstützen dieselben Bearbeitungsaktionen, auch bei verschachtelter Formatierung und fokussierten Editoren in Seitenkomponenten. Änderungen am Text oder Aufbau des Editors machen sein Menü ungültig. Dein eingegebener Text bleibt in der Übersicht für den Agenten verborgen, auch im aus dem Inhalt abgeleiteten Namen des Editors.
 
 - Wie bearbeite ich Rich-Text im übertragenen Browser, ohne meinen eingefügten Text mit dem Agenten zu teilen?
+
+Für dokumentweite Editoren gilt dieselbe Datenschutzregel.

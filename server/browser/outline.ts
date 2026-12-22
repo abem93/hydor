@@ -61,6 +61,8 @@ export interface OutlineIn {
   prev: Set<number> | null;
   /** Elements the user typed into while driving: their values stay with the user. */
   userTyped: Set<string>;
+  /** Editing hosts marked by an explicit human rich-text action, including document editing. */
+  userRichTyped?: Set<string>;
   /** Fields filled with a key from the vault: the key's name, never the value. */
   vaultTyped?: Map<string, string>;
   /** Most characters for the outline's body. */
@@ -403,7 +405,8 @@ export function buildOutline(o: OutlineIn): Outline {
       if ((tag === 'input' || tag === 'textarea') && myForm && CARD.test(`${a.autocomplete ?? ''} ${a.name ?? ''} ${a.id ?? ''}`)) cardForms.add(myForm);
       if (tag === 'iframe' && PAY_FRAME.test(`${a.src ?? ''} ${a.name ?? ''} ${a.title ?? ''}`)) payFrame = true;
 
-      const isEditable = a.contenteditable !== undefined && a.contenteditable !== 'false';
+      const privateEditor = o.userRichTyped?.has(`${f.session}:${N.backendNodeId[i]}`) === true;
+      const isEditable = privateEditor || (a.contenteditable !== undefined && a.contenteditable !== 'false');
       const big = !!box && box.w * box.h > o.vw * o.vh * 0.5;
       const fileInput = tag === 'input' && itype === 'file';
       const semantic = (tag === 'a' && a.href !== undefined) || tag === 'button' || tag === 'select' || tag === 'textarea' || tag === 'summary' || tag === 'input' || ROLES.has(role) || (isEditable && !editable);
@@ -450,7 +453,7 @@ export function buildOutline(o: OutlineIn): Outline {
         const stype = labelFor !== null ? (sa.type ?? '').toLowerCase() : itype;
         const tagName = labelFor !== null ? 'input' : tag;
         const sax = labelFor !== null ? f.ax.get(N.backendNodeId[labelFor]) : ax;
-        const r = (sax?.role && !/^(generic|none|presentation|StaticText|LabelText)$/i.test(sax.role) ? sax.role : '') || role || implicitRole(tagName, stype, sa);
+        const r = (privateEditor ? 'textbox' : '') || (sax?.role && !/^(generic|none|presentation|StaticText|LabelText)$/i.test(sax.role) ? sax.role : '') || role || implicitRole(tagName, stype, sa);
         let name = squash(sax?.name || ax?.name || a['aria-label'] || a.title || a.placeholder || a.alt || '');
         if (!name) name = textIn(i, 120);
         if (!name && (tagName === 'input' || tagName === 'button') && sa.value && !/password/.test(stype) && !o.vaultTyped?.has(`${f.session}:${N.backendNodeId[labelFor ?? i]}`)) name = sa.value;
@@ -516,6 +519,8 @@ export function buildOutline(o: OutlineIn): Outline {
         const submitLike = tagName === 'button' ? (a.type ?? 'submit').toLowerCase() === 'submit' : tagName === 'input' ? /^(submit|image)$/.test(stype) : /^(button|link)$/i.test(r);
         pending.push({ el, form: myForm, submitLike });
       }
+
+      if (privateEditor) { flush(); return; }
 
       // Frames: the same process's documents, and those of other processes that were snapshotted.
       if (tag === 'iframe' || tag === 'frame') {

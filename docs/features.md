@@ -3840,3 +3840,5 @@ Streamed browser text inputs, textareas and rich-text editors now offer guarded 
 Notification settings recognize desktop-mode iPads when showing Home Screen installation guidance, and recognize installed mode through either standard standalone display mode or Safari’s indicator. Physical iPad push delivery still needs acceptance testing.
 
 Event connections recover after a quiet foreground return or network restoration, replacing stalled openings and restoring read subscriptions/device settings. Replaced sockets cannot deliver stale callbacks. Agent tasks are not replayed; terminal/browser transport recovery is separate.
+
+Rich-editor privacy follows the actual editing host, including document-wide editors and nested focus, and omits its subtree from the agent outline after a human edit.

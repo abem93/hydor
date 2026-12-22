@@ -138,6 +138,7 @@ export class Tab {
   prev: Set<number> | null = null;
   /** Elements the user typed into while driving: their values never reach the agent. */
   userTyped = new Set<string>();
+  userRichTyped = new Set<string>();
   /** Fields the agent filled with a key from the vault, by `${session}:${backendNodeId}`: the key's name. */
   vaultTyped = new Map<string, string>();
   /** Requests refused since the agent last looked. */
@@ -393,6 +394,7 @@ export class Tab {
     this.ids.clear();
     this.prev = null;
     this.userTyped.clear();
+    this.userRichTyped.clear();
     this.vaultTyped.clear();
     this.fileChooser = null;
     this.translation = undefined;
@@ -564,6 +566,7 @@ export class Tab {
     this.ids.clear();
     this.prev = null;
     this.userTyped.clear();
+    this.userRichTyped.clear();
     this.vaultTyped.clear();
     this.fileChooser = null;
     this.lang = undefined;
@@ -715,6 +718,7 @@ export class Tab {
       },
       prev: this.prev,
       userTyped: this.userTyped,
+      userRichTyped: this.userRichTyped,
       vaultTyped: this.vaultTyped,
       budget,
       url: this.url,
@@ -818,7 +822,7 @@ export class Tab {
       check();const result=await this.evaluate<import('../../shared/browser-context.ts').BrowserPageContext&{position:number[];field:boolean}>(script);check();
       if(!result||result.url!==url||!Array.isArray(result.position)||result.position.length!==4||!result.position.every(Number.isFinite)||!['url','title','link','image','selection'].every(key=>typeof result[key as keyof typeof result]==='string'))throw new HttpError(409,'The browser page changed; open its menu again');
       const {position,field:editable,...fields}=result;let field:Awaited<ReturnType<typeof captureFieldLease>>|undefined;
-      try{if(editable)field=await captureFieldLease(session,this.liveId,check,id=>this.userTyped.add(`:${id}`));check();}catch(error){await field?.dispose();throw error;}
+      try{if(editable)field=await captureFieldLease(session,this.liveId,check,(id,rich)=>{this.userTyped.add(`:${id}`);if(rich)this.userRichTyped.add(`:${id}`);});check();}catch(error){await field?.dispose();throw error;}
       const context={...fields,back:this.canGoBack,forward:this.canGoForward,...(field?{editing:{copy:field.metadata.copy===true,writable:field.metadata.writable===true}}:{})};
       return {context,field,dispose:field?()=>field.dispose():undefined,valid:()=>this.inTurn(async()=>{check();const current=await this.evaluate<number[]>('[scrollX,scrollY,innerWidth,innerHeight]');check();if(JSON.stringify(current)!==JSON.stringify(position))throw new HttpError(409,'The browser page moved; open its menu again');})};
     });

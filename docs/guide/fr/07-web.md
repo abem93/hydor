@@ -2165,3 +2165,5 @@ Relâcher un appui long après l’ouverture du menu ne clique pas sur la page e
 Les éditeurs de texte enrichi proposent les mêmes actions, y compris avec une mise en forme imbriquée et dans les composants de la page. Si leur texte ou leur structure change, vous devez rouvrir le menu. Le texte que vous saisissez reste masqué dans la vue de l’agent, y compris dans le nom de l’éditeur tiré de son contenu.
 
 - Comment modifier du texte enrichi dans le navigateur diffusé sans partager le texte collé avec l’agent ?
+
+La même règle de confidentialité s’applique aux éditeurs du document entier.

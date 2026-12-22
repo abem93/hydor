@@ -8,7 +8,7 @@ const result=await withPage('rich-field-lease',{'/':`<style>[contenteditable]{mi
  const session=page.session!,frame=(await session.send('Page.getFrameTree')).frameTree.frame.id;
  const marked=new Set<number>();let owns=true,nextId=0;
  const tab=new Tab({newId:()=>++nextId,forget:()=>{},changed:()=>{},dialog:()=>{},opening:()=>0},'generated-rich',session,'');tab.url=page.url;Object.assign(tab,{liveId:frame});
- const lease=()=>captureFieldLease(session,frame,()=>{assert(owns,'ownership lost');},id=>{marked.add(id);tab.userTyped.add(`:${id}`);});
+ const lease=()=>captureFieldLease(session,frame,()=>{assert(owns,'ownership lost');},(id,rich)=>{marked.add(id);tab.userTyped.add(`:${id}`);if(rich)tab.userRichTyped.add(`:${id}`);});
  const select=(id='a')=>page.evaluate(`(()=>{const e=document.getElementById(${JSON.stringify(id)});e.focus();getSelection().selectAllChildren(e);})()`);
  const text=()=>page.evaluate<string>(`document.getElementById('a').textContent`);
  await select();
@@ -31,6 +31,12 @@ const result=await withPage('rich-field-lease',{'/':`<style>[contenteditable]{mi
  await page.evaluate(`(()=>{const host=document.createElement('div');document.body.append(host);const root=host.attachShadow({mode:'open'});root.innerHTML='<div contenteditable="true">Generated shadow editor</div>';const editor=root.firstChild;editor.focus();const range=document.createRange();range.selectNodeContents(editor);getSelection().removeAllRanges();getSelection().addRange(range);})()`);
  const shadowContext=await page.evaluate<{field:boolean;selection:string}>(contextScript(0.95,0.95,true));assert.equal(shadowContext.field,true,'Keyboard menu follows actual shadow-editor focus');assert.equal(shadowContext.selection,'');assert.equal((await(await lease()).run('copy')).text,'Generated shadow editor');
  await select();const closed=await lease();await closed.dispose();await assert.rejects(closed.run('copy'),/field changed/);
+ await page.evaluate(`document.body.innerHTML='<div contenteditable="true"><span tabindex="0">Generated nested editor</span></div>';const nested=document.querySelector('span');nested.focus();getSelection().selectAllChildren(nested);`);
+ await(await lease()).run('paste','Generated nested private');assert(!(await tab.snapshot(8000)).outline.body.includes('Generated nested private'),'Nested focus marks the whole rich editor private');
+ await page.evaluate(`document.body.innerHTML='<p>Generated document editor</p>';document.designMode='on';document.body.focus();getSelection().selectAllChildren(document.body);`);
+ await(await lease()).run('paste','Generated document private');assert(!(await tab.snapshot(8000)).outline.body.includes('Generated document private'),'Document editing marks the actual editing host private');
+ await page.evaluate(`document.designMode='off'`);
+
 });
 assert.notEqual(result,null,'Actual generated Chromium page is required');
 console.log('PASS rich field editing: private preparation, copy/paste/select/cut/undo/redo, masked-text refusal and focus/DOM/readonly/owner/disposal fences.');

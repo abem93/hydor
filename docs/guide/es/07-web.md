@@ -2165,3 +2165,5 @@ Al soltar una pulsación larga tras abrir el menú, no se hace clic en la págin
 Los editores de texto enriquecido admiten las mismas acciones, incluso con formato anidado y dentro de componentes de la página. Si cambian el texto o la estructura del editor, debes abrir su menú otra vez. El texto que introduces queda oculto en la vista del agente, incluido el nombre del editor derivado de su contenido.
 
 - ¿Cómo edito texto enriquecido en el navegador transmitido sin compartir el texto pegado con el agente?
+
+La misma regla de privacidad se aplica a los editores de todo el documento.

@@ -2166,3 +2166,5 @@ Releasing a touch long press after opening the menu does not click the page unde
 Rich-text editors support the same editing actions, including nested formatting and focused editors inside page components. Changes to the editor’s text or structure invalidate its menu. Text you enter is hidden from the agent’s outline, including the editor’s content-derived name.
 
 - How do I edit rich text in the streamed browser without sharing my pasted text with the agent?
+
+Document-wide editors use the same privacy rule.

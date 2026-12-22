@@ -4,7 +4,7 @@ import {HttpError} from '../auth.ts';
 import type {CdpSession} from './cdp.ts';
 const ERROR='The selected field changed; open its menu again';
 const COMMANDS={'select-all':'selectAll',undo:'undo',redo:'redo',paste:'insertText'} as const;
-export async function captureFieldLease(session:CdpSession,frame:string,guard:()=>void,markPrivate:(id:number)=>void){
+export async function captureFieldLease(session:CdpSession,frame:string,guard:()=>void,markPrivate:(id:number,rich?:boolean)=>void){
  guard();const group='hydor-field-'+crypto.randomBytes(12).toString('hex');let disposed=false,used=false,cutText='',object:string|undefined;
  const close=async()=>{if(disposed)return;disposed=true;cutText='';if(object)await session.send('Runtime.callFunctionOn',{objectId:object,functionDeclaration:'function(){this.observer?.disconnect();}'},2000).catch(()=>{});await session.send('Runtime.releaseObjectGroup',{objectGroup:group},2000).catch(()=>{});};
  const timer=setTimeout(()=>void close(),30000);timer.unref();
@@ -12,10 +12,11 @@ export async function captureFieldLease(session:CdpSession,frame:string,guard:()
  try{
   const world=await session.send('Page.createIsolatedWorld',{frameId:frame,worldName:'hydor-field-edit',grantUniveralAccess:false},5000);guard();
   const result=await session.send('Runtime.evaluate',{contextId:world.executionContextId,objectGroup:group,returnByValue:false,expression:`(()=>{
-   let e=document.activeElement;for(let i=0;e?.shadowRoot?.activeElement&&i<32;i++)e=e.shadowRoot.activeElement;
+   let e=document.activeElement;for(let i=0;e?.shadowRoot?.activeElement&&i<32;i++)e=e.shadowRoot.activeElement;const active=e;
    const control=e&&['INPUT','TEXTAREA'].includes(e.tagName)&&typeof e.selectionStart==='number';
    const rich=!control&&e?.isContentEditable;if(!control&&!rich)return null;
-   const state={element:e,rich,type:e.type,autocomplete:e.getAttribute('autocomplete'),readonly:e.readOnly,disabled:e.disabled,editable:e.getAttribute('contenteditable'),ariaReadonly:e.getAttribute('aria-readonly'),ariaDisabled:e.getAttribute('aria-disabled'),position:[scrollX,scrollY,innerWidth,innerHeight]};
+   if(rich)while(e.parentElement?.isContentEditable)e=e.parentElement;
+   const state={element:e,active,rich,type:e.type,autocomplete:e.getAttribute('autocomplete'),readonly:e.readOnly,disabled:e.disabled,editable:e.getAttribute('contenteditable'),ariaReadonly:e.getAttribute('aria-readonly'),ariaDisabled:e.getAttribute('aria-disabled'),position:[scrollX,scrollY,innerWidth,innerHeight]};
    if(!rich)return Object.assign(state,{start:e.selectionStart,end:e.selectionEnd});
    const selection=e.getRootNode().getSelection?.()||getSelection();
    if(!selection||selection.rangeCount!==1||!e.contains(selection.anchorNode)||!e.contains(selection.focusNode))return null;
@@ -27,7 +28,7 @@ export async function captureFieldLease(session:CdpSession,frame:string,guard:()
    guard();if(disposed)throw new HttpError(409,ERROR);
    const reply=await session.send('Runtime.callFunctionOn',{objectId:object,returnByValue:true,arguments:[{value:op},{value:text??''}],functionDeclaration:`function(op,text){
      const e=this.element;let active=document.activeElement;for(let i=0;active?.shadowRoot?.activeElement&&i<32;i++)active=active.shadowRoot.activeElement;
-     if(JSON.stringify(this.position)!==JSON.stringify([scrollX,scrollY,innerWidth,innerHeight])||!e.isConnected||active!==e||e.type!==this.type||e.getAttribute('autocomplete')!==this.autocomplete||e.readOnly!==this.readonly||e.disabled!==this.disabled||e.getAttribute('contenteditable')!==this.editable||e.getAttribute('aria-readonly')!==this.ariaReadonly||e.getAttribute('aria-disabled')!==this.ariaDisabled)return {ok:false};
+     if(JSON.stringify(this.position)!==JSON.stringify([scrollX,scrollY,innerWidth,innerHeight])||!e.isConnected||active!==this.active||e.type!==this.type||e.getAttribute('autocomplete')!==this.autocomplete||e.readOnly!==this.readonly||e.disabled!==this.disabled||e.getAttribute('contenteditable')!==this.editable||e.getAttribute('aria-readonly')!==this.ariaReadonly||e.getAttribute('aria-disabled')!==this.ariaDisabled)return {ok:false};
      let selection;
      if(this.rich){
        selection=e.getRootNode().getSelection?.()||getSelection();
@@ -41,7 +42,7 @@ export async function captureFieldLease(session:CdpSession,frame:string,guard:()
      }
      const writable=!e.readOnly&&!e.disabled&&this.ariaReadonly!=='true'&&this.ariaDisabled!=='true';
      const selected=()=>this.rich?selection.toString():e.value.slice(this.start,this.end);
-     if(op==='inspect')return {ok:true,copy:!protectedField&&(this.rich?!selection.isCollapsed:this.end>this.start),writable};
+     if(op==='inspect')return {ok:true,rich:this.rich,copy:!protectedField&&(this.rich?!selection.isCollapsed:this.end>this.start),writable};
      if(op==='cut-commit'){if(protectedField||!writable||!text||selected()!==text)return {ok:false};return {ok:document.execCommand('delete',false)};}
      if(op==='copy'){if(protectedField)return {ok:false};const text=selected();if(!text||text.length>16000)return {ok:false};return {ok:true,text};}
      if(!writable&&op!=='select-all'||e.disabled)return {ok:false};
@@ -51,12 +52,12 @@ export async function captureFieldLease(session:CdpSession,frame:string,guard:()
      const commands={'select-all':'selectAll',undo:'undo',redo:'redo',paste:'insertText'};
      if(!Object.hasOwn(commands,op))return {ok:false};return {ok:document.execCommand(commands[op],false,op==='paste'?text:undefined)};
    }`},5000);
-   guard();if(reply.exceptionDetails||reply.result?.value?.ok!==true)throw new HttpError(409,ERROR);return reply.result.value as {ok:true;copy?:boolean;writable?:boolean;text?:string};
+   guard();if(reply.exceptionDetails||reply.result?.value?.ok!==true)throw new HttpError(409,ERROR);return reply.result.value as {ok:true;copy?:boolean;writable?:boolean;rich?:boolean;text?:string};
   };
   const mark=async()=>{
      guard();const element=await session.send('Runtime.callFunctionOn',{objectId:object,objectGroup:group,functionDeclaration:'function(){return this.element;}'},5000);guard();
      if(!element.result?.objectId)throw new HttpError(409,ERROR);const node=await session.send('DOM.describeNode',{objectId:element.result.objectId},5000);guard();
-     if(!Number.isInteger(node.node?.backendNodeId))throw new HttpError(409,ERROR);markPrivate(node.node.backendNodeId);
+     if(!Number.isInteger(node.node?.backendNodeId))throw new HttpError(409,ERROR);markPrivate(node.node.backendNodeId,metadata.rich===true);
   };
   const metadata=await call('inspect');
   return {metadata,dispose,async prepareCut(){
