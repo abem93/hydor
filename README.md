@@ -585,3 +585,5 @@ Notification settings recognize desktop-mode iPads when showing Home Screen inst
 Event connections recover after a quiet foreground return or network restoration, replacing stalled openings and restoring read subscriptions/device settings. Replaced sockets cannot deliver stale callbacks. Agent tasks are not replayed; terminal/browser transport recovery is separate.
 
 Rich-editor privacy covers direct typing and menu actions and follows the actual editing host, including document-wide editors and nested focus, and omits its subtree from the agent outline after a human edit.
+
+Frame context links honor their document base address, including srcdoc; unsafe and credential-bearing destinations remain refused. Integrated source tests cover borders, scale, rotation, skew and perspective. Packaged acceptance remains pending.

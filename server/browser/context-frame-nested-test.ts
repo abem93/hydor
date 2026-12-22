@@ -10,6 +10,7 @@ const result=await withPage('nested-context',{
  const s=page.session!,frame=(await s.send('Page.getFrameTree')).frameTree.frame.id;
  const tab=new Tab({newId:()=>1,forget:()=>{},changed:()=>{},dialog:()=>{},opening:()=>0},frame,s,await page.evaluate<string>('navigator.userAgent'));tab.url=page.url;await tab.init({w:1000,h:700});
  const end=Date.now()+5000;while(tab.frames.size<2&&Date.now()<end)await new Promise(r=>setTimeout(r,50));assert.equal(tab.frames.size,2,'Both nested cross-process frames must attach without password configuration');
+ await page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
  await s.send('Input.dispatchMouseEvent',{type:'mousePressed',x:80,y:170,button:'left',clickCount:1});await s.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:80,y:170,button:'left',clickCount:1});
  const menu=await tab.pageContext(.08,170/700,()=>{});assert(menu.field&&menu.context.editing?.writable);await menu.valid();await menu.field.run('paste','Generated nested private');await menu.dispose?.();
  const selected=await tab.pageContext(.5,.5,()=>{},true);assert(selected.field);await selected.field.run('select-all');await selected.dispose?.();const copied=await tab.pageContext(.5,.5,()=>{},true);assert(copied.field);assert.equal((await copied.field.run('copy')).text,'Generated nested private');await copied.dispose?.();

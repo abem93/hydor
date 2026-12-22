@@ -2171,3 +2171,5 @@ Für dokumentweite Editoren gilt dieselbe Datenschutzregel beim direkten Tippen 
 Fokussierte Textfelder in gleichursprünglichen Frames und Frames in getrennten Prozessen unterstützen das Bearbeitungsmenü. Bewegung, Navigation, Austausch oder verlorene Steuerung machen das Menü ungültig. Direktes Tippen und Menüaktionen verwenden framebezogene Datenschutzmarkierungen. Verschachtelte Frames verwenden dieselben Bearbeitungs- und Datenschutzregeln. Die Prüfung der gepackten App steht noch aus.
 
 - Warum muss ich das Menü nach einer Änderung am eingebetteten Frame erneut öffnen?
+
+Eingebettete Links verwenden die Basisadresse ihres Dokuments, auch in eigenständigen Frames.
