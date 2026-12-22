@@ -1,3 +1,4 @@
+import {PageContextMenus,releaseContextCapture} from './page-context.ts';
 // Actual generated Chromium form; no OS clipboard or saved credentials.
 import assert from 'node:assert/strict';
 import {withPage} from './reading/page-for-tests.ts';
@@ -24,4 +25,7 @@ const result=await withPage('field-lease',{'/':`<form><textarea id="a">Generated
  await page.evaluate(`document.querySelector('#a').value='Generated pasted'`);await select();const cut=await(await lease()).prepareCut();assert.equal(await value(),'Generated pasted');await cut.commit();assert.equal(await value(),'','Only explicit clipboard-success completion deletes the selection');await assert.rejects(cut.commit(),/field changed/);await(await lease()).run('undo');assert.equal(await value(),'Generated pasted','Committed cut retains browser undo history');
  await page.evaluate(`document.querySelector('#p').focus();document.querySelector('#p').select()`);await assert.rejects((await lease()).prepareCut(),/field changed/);assert.equal(await page.evaluate(`document.querySelector('#p').value`),'generated-user-paste');
  await select();const oversized=await lease();await assert.rejects(oversized.run('paste','x'.repeat(16001)),/16000/);assert.equal(await value(),'Generated pasted');assert.equal(await page.evaluate('submits'),0);
+ await select();const retained=await lease(),menuOwner={},menuTab={},menus=new PageContextMenus();const menuContext={url:page.url,title:'Generated',link:'',image:'',selection:'',back:false,forward:false};
+ menus.prepare(menuOwner,menuTab,{context:menuContext,valid:async()=>{},dispose:retained.dispose});await menus.close();await assert.rejects(retained.run('copy'),/field changed/);
+ await select();const transferable=await lease();const ticket=menus.prepare(menuOwner,menuTab,{context:menuContext,valid:async()=>{},dispose:transferable.dispose});const action=await menus.claim(menuOwner,menuTab,ticket.token,'copy');assert.equal((await transferable.run('copy')).text,'Generated pasted');await releaseContextCapture(action);await menus.close();
 });assert.notEqual(result,null,'Real Chromium required');console.log('PASS actual field leases: deferred copy, atomic edit/history, password-copy refusal, focus/selection/owner fences, private marking, one-use/disposal and no submission/OS clipboard.');

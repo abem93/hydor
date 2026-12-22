@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {PageContextMenus,contextScript} from './page-context.ts';
+import {PageContextMenus,contextScript,releaseContextCapture} from './page-context.ts';
 let now=0,valid=true,calls=0;const owner={},tab={},other={};
 const context={url:'https://generated.example/',title:'Generated',link:'https://generated.example/link',image:'',selection:'Generated selection',back:false,forward:false};
 const capture={context,valid:async()=>{calls++;if(!valid)throw Error('ownership changed');}};
@@ -13,3 +13,11 @@ const slow=menus.prepare(owner,tab,{context,valid:async()=>{now+=30001;}});await
 for(const [x,y]of [[NaN,0],[0,Infinity],[-1,0],[0,1],['0',0],[0,null]])assert.throws(()=>contextScript(x,y),/point inside/);
 for(let i=0;i<32;i++)menus.prepare(owner,{},capture);assert.throws(()=>menus.prepare(owner,{},capture),/earlier browser menu/);menus.close();assert(menus.prepare(owner,{},capture).token);menus.close();
 console.log('PASS browser context leases: user/tab isolation, one-use, expiry, stale ownership, invalid actions/coordinates, replacement and bounded admission.');
+
+let disposed=0;const managed=()=>({context,valid:async()=>{},dispose:async()=>{disposed++;}});const lifecycle=new PageContextMenus(()=>now);
+const replaced=lifecycle.prepare(owner,tab,managed());lifecycle.prepare(owner,tab,managed());await Promise.resolve();assert.equal(disposed,1,'Replacement releases old fields');await assert.rejects(lifecycle.claim(owner,tab,replaced.token,'copy'),/again/);
+const transferred=lifecycle.prepare(owner,tab,managed());await Promise.resolve();assert.equal(disposed,2);const claimed=await lifecycle.claim(owner,tab,transferred.token,'copy');assert.equal(disposed,2,'Claim transfers the field to its action');await releaseContextCapture(claimed);assert.equal(disposed,3);
+const timeout=lifecycle.prepare(owner,tab,managed());now+=30001;await assert.rejects(lifecycle.claim(owner,tab,timeout.token,'copy'),/again/);assert.equal(disposed,4,'Expired claim releases fields');
+const failing=lifecycle.prepare(owner,tab,{...managed(),valid:async()=>{throw Error('stale field');}});await assert.rejects(lifecycle.claim(owner,tab,failing.token,'copy'),/stale field/);assert.equal(disposed,5);
+lifecycle.prepare(owner,tab,managed());await lifecycle.close();assert.equal(disposed,6,'Shutdown waits for release');
+await releaseContextCapture({context,valid:async()=>{},dispose:async()=>{throw Error('generated cleanup failure');}});

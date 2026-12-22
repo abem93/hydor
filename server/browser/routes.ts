@@ -1,4 +1,4 @@
-import {PageContextMenus} from './page-context.ts';
+import {PageContextMenus,releaseContextCapture} from './page-context.ts';
 // The browser's API for the pages: Settings → Browser, and each session's browser (its live view, the
 // user taking over and handing back, answering what waits for them). All under /api/, signed in.
 import fs from 'node:fs';
@@ -132,7 +132,8 @@ export function browserRoutes(d: Deps) {
       contextPreparing++;try{return contextMenus.prepare(b,t,await t.pageContext(body.x,body.y,owns,body.keyboard??false));}finally{contextPreparing--;}
     }
     if(body.op!=='pick')throw new HttpError(400,'Choose prepare or pick');
-    const capture=await contextMenus.claim(b,t,body.token,body.action);owns();
+    const capture=await contextMenus.claim(b,t,body.token,body.action);
+    try{owns();
     const {context}=capture,action=body.action;
     if(action==='copy-link'||action==='copy-image-address'||action==='copy'){
       const text=action==='copy-link'?context.link:action==='copy-image-address'?context.image:context.selection;
@@ -144,6 +145,7 @@ export function browserRoutes(d: Deps) {
       try{await capture.valid();owns();const error=await fresh.navigate(url);if(error)throw new HttpError(502,`Could not open it: ${error}`);}catch(error){await b.closeTab(fresh);throw error;}
     }else if(action==='back')await t.back();else if(action==='forward')await t.forward();else if(action==='reload')await t.reload();
     b.changed();return {view:b.view()};
+    }finally{await releaseContextCapture(capture);}
   });
 
   app.post('/api/browser/sessions/:key/input', { bodyLimit: 512 * 1024 }, async (req) => {
