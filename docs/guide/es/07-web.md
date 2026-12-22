@@ -2153,7 +2153,7 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 
 - "¿Cómo imprimo una página en Tauri sin conservar copias temporales?"
 
-Al controlar una página transmitida, el clic derecho abre el menú de Hydor. Los enlaces y las imágenes abren pestañas nuevas; los enlaces privados siguen siendo privados. En un campo de texto enfocado puedes copiar, cortar, pegar, seleccionar todo, deshacer y rehacer. La preparación no lee valores. Copiar y cortar solo leen el texto seleccionado al pulsar y rechazan contraseñas, pagos, códigos de un solo uso y campos enmascarados. Pegar pide al cliente hasta 16.000 caracteres del portapapeles; un acceso vacío o rechazado no cambia nada. Cortar elimina solo cuando el cliente confirma la copia al portapapeles; cancelar conserva el texto y puedes deshacer el corte. El servidor no puede comprobar el portapapeles del sistema del cliente. Los permisos de un solo uso caducan en 30 segundos y rechazan cambios de campo, selección, documento, desplazamiento, vista o control. Las acciones multimedia, de IA y de edición en contenteditable e iframes siguen pendientes en Tauri.
+Al controlar una página transmitida, el clic derecho abre el menú de Hydor. Los enlaces y las imágenes abren pestañas nuevas; los enlaces privados siguen siendo privados. En un campo de texto enfocado puedes copiar, cortar, pegar, seleccionar todo, deshacer y rehacer. La preparación no lee valores. Copiar y cortar solo leen el texto seleccionado al pulsar y rechazan contraseñas, pagos, códigos de un solo uso y campos enmascarados. Pegar pide al cliente hasta 16.000 caracteres del portapapeles; un acceso vacío o rechazado no cambia nada. Cortar elimina solo cuando el cliente confirma la copia al portapapeles; cancelar conserva el texto y puedes deshacer el corte. El servidor no puede comprobar el portapapeles del sistema del cliente. Los permisos de un solo uso caducan en 30 segundos y rechazan cambios de campo, selección, documento, desplazamiento, vista o control. Las acciones multimedia, de IA y de edición en iframes siguen pendientes en Tauri.
 
 - ¿Cómo abro un enlace desde el menú contextual del navegador transmitido?
 
@@ -2161,3 +2161,7 @@ Al soltar una pulsación larga tras abrir el menú, no se hace clic en la págin
 
 
 - ¿Qué ocurre si se rechaza el acceso al portapapeles al cortar texto?
+
+Los editores de texto enriquecido admiten las mismas acciones, incluso con formato anidado y dentro de componentes de la página. Si cambian el texto o la estructura del editor, debes abrir su menú otra vez. El texto que introduces queda oculto en la vista del agente, incluido el nombre del editor derivado de su contenido.
+
+- ¿Cómo edito texto enriquecido en el navegador transmitido sin compartir el texto pegado con el agente?

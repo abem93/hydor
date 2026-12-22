@@ -2153,7 +2153,7 @@ Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste los
 
 - "Wie drucke ich eine Seite in Tauri, ohne temporäre Kopien zu behalten?"
 
-Wenn du eine übertragene Browserseite steuerst, öffnet ein Rechtsklick Hydors Menü. Links und Bilder öffnen neue Tabs; private Links bleiben privat. In einem fokussierten Textfeld oder mehrzeiligen Eingabefeld kannst du kopieren, ausschneiden, einfügen, alles auswählen und Änderungen rückgängig machen oder wiederholen. Die Vorbereitung liest keine Feldwerte. Kopieren und Ausschneiden lesen erst auf deinen Druck den ausgewählten Text und verweigern Passwörter, Zahlungsdaten, Einmalcodes und maskierte Felder. Einfügen fragt deinen Client nach höchstens 16.000 Zeichen; leere oder verweigerte Zwischenablagezugriffe ändern nichts. Ausschneiden löscht erst nach der gemeldeten erfolgreichen Übernahme in die Zwischenablage; Abbrechen erhält den Text, Rückgängig stellt ihn wieder her. Der Server kann die Zwischenablage deines Clients nicht bestätigen. Einmalige Menü- und Ausschneidefreigaben laufen nach spätestens 30 Sekunden ab und verweigern geänderte Felder, Auswahl, Dokumente, Scrollpositionen, Ansichten oder Steuerung. Medien-, KI-, Contenteditable- und Iframe-Bearbeitung stehen in der Tauri-Vorschau noch aus.
+Wenn du eine übertragene Browserseite steuerst, öffnet ein Rechtsklick Hydors Menü. Links und Bilder öffnen neue Tabs; private Links bleiben privat. In einem fokussierten Textfeld oder mehrzeiligen Eingabefeld kannst du kopieren, ausschneiden, einfügen, alles auswählen und Änderungen rückgängig machen oder wiederholen. Die Vorbereitung liest keine Feldwerte. Kopieren und Ausschneiden lesen erst auf deinen Druck den ausgewählten Text und verweigern Passwörter, Zahlungsdaten, Einmalcodes und maskierte Felder. Einfügen fragt deinen Client nach höchstens 16.000 Zeichen; leere oder verweigerte Zwischenablagezugriffe ändern nichts. Ausschneiden löscht erst nach der gemeldeten erfolgreichen Übernahme in die Zwischenablage; Abbrechen erhält den Text, Rückgängig stellt ihn wieder her. Der Server kann die Zwischenablage deines Clients nicht bestätigen. Einmalige Menü- und Ausschneidefreigaben laufen nach spätestens 30 Sekunden ab und verweigern geänderte Felder, Auswahl, Dokumente, Scrollpositionen, Ansichten oder Steuerung. Medien-, KI- und Iframe-Bearbeitung stehen in der Tauri-Vorschau noch aus.
 
 - Wie öffne ich einen Link über das Kontextmenü einer übertragenen Browserseite?
 
@@ -2161,3 +2161,7 @@ Wenn du nach dem Öffnen des Menüs einen langen Fingerdruck loslässt, wird die
 
 
 - Was passiert, wenn beim Ausschneiden der Zugriff auf die Zwischenablage verweigert wird?
+
+Rich-Text-Editoren unterstützen dieselben Bearbeitungsaktionen, auch bei verschachtelter Formatierung und fokussierten Editoren in Seitenkomponenten. Änderungen am Text oder Aufbau des Editors machen sein Menü ungültig. Dein eingegebener Text bleibt in der Übersicht für den Agenten verborgen, auch im aus dem Inhalt abgeleiteten Namen des Editors.
+
+- Wie bearbeite ich Rich-Text im übertragenen Browser, ohne meinen eingefügten Text mit dem Agenten zu teilen?

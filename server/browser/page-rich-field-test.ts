@@ -1,0 +1,36 @@
+// Generated rich-text page only; no saved credentials, OS clipboard or external service.
+import assert from 'node:assert/strict';
+import {withPage} from './reading/page-for-tests.ts';
+import {captureFieldLease} from './page-field-lease.ts';
+import {contextScript} from './page-context.ts';
+import {Tab} from './tab.ts';
+const result=await withPage('rich-field-lease',{'/':`<style>[contenteditable]{min-height:50px}.masked{-webkit-text-security:disc}</style><div id="a" contenteditable="true"><b>Generated rich</b> text</div><div id="b" contenteditable="true">Other editor</div><div id="masked" contenteditable="true">Visible <span class="masked">generated masked text</span></div>`},async page=>{
+ const session=page.session!,frame=(await session.send('Page.getFrameTree')).frameTree.frame.id;
+ const marked=new Set<number>();let owns=true,nextId=0;
+ const tab=new Tab({newId:()=>++nextId,forget:()=>{},changed:()=>{},dialog:()=>{},opening:()=>0},'generated-rich',session,'');tab.url=page.url;Object.assign(tab,{liveId:frame});
+ const lease=()=>captureFieldLease(session,frame,()=>{assert(owns,'ownership lost');},id=>{marked.add(id);tab.userTyped.add(`:${id}`);});
+ const select=(id='a')=>page.evaluate(`(()=>{const e=document.getElementById(${JSON.stringify(id)});e.focus();getSelection().selectAllChildren(e);})()`);
+ const text=()=>page.evaluate<string>(`document.getElementById('a').textContent`);
+ await select();
+ const context=await page.evaluate<{field:boolean;selection:string}>(contextScript(0.1,0.1,true));
+ assert.equal(context.field,true,'Rich-text editing is offered in the streamed menu');assert.equal(context.selection,'','Preparation must not return editor text');
+ const outside=await page.evaluate<{selection:string}>(contextScript(0.95,0.95));assert.equal(outside.selection,'','A menu outside the editor must not read its active selection');
+ await page.evaluate(`document.activeElement.blur()`);const blurred=await page.evaluate<{selection:string}>(contextScript(0.95,0.95));assert.equal(blurred.selection,'','A blurred editor selection must not leak into page metadata');await select();
+ const copied=await lease();assert.equal(copied.metadata.copy,true);assert(!JSON.stringify(copied.metadata).includes('Generated rich'));assert.equal((await copied.run('copy')).text,'Generated rich text');
+ await select();await(await lease()).run('paste','Generated replacement');assert.equal(await text(),'Generated replacement');assert(marked.size>0);
+ const outline=(await tab.snapshot(8000)).outline;assert(!outline.body.includes('Generated replacement'),'User-entered rich text is absent from the agent outline, including accessible names');assert.match(outline.body,/filled by the user, value hidden/);
+ await(await lease()).run('undo');assert.equal(await text(),'Generated rich text');await(await lease()).run('redo');assert.equal(await text(),'Generated replacement');
+ await(await lease()).run('select-all');assert.equal((await(await lease()).run('copy')).text,'Generated replacement');
+ await select();const cancelled=await(await lease()).prepareCut();await cancelled.cancel();assert.equal(await text(),'Generated replacement');await assert.rejects(cancelled.commit(),/field changed/);
+ await select();const cut=await(await lease()).prepareCut();assert.equal(await text(),'Generated replacement');await cut.commit();assert.equal(await text(),'');await(await lease()).run('undo');assert.equal(await text(),'Generated replacement');
+ await select();const switched=await lease();await select('b');await assert.rejects(switched.run('paste','Wrong editor'),/field changed/);assert.equal(await page.evaluate(`document.getElementById('b').textContent`),'Other editor');
+ await select();const changed=await lease();await page.evaluate(`document.getElementById('a').firstChild.textContent='Changed by page'`);await assert.rejects(changed.run('paste','Stale edit'),/field changed/);assert.equal(await text(),'Changed by page');
+ await select();const readonly=await lease();await page.evaluate(`document.getElementById('a').contentEditable='false'`);await assert.rejects(readonly.run('paste','Readonly edit'),/field changed/);await page.evaluate(`document.getElementById('a').contentEditable='true'`);
+ await select('masked');const masked=await lease();assert.equal(masked.metadata.copy,false,'Masked rich-text descendants cannot be copied');await assert.rejects(masked.run('copy'),/field changed/);
+ await select();const lost=await lease();owns=false;await assert.rejects(lost.run('paste','Wrong owner'),/ownership lost/);owns=true;
+ await page.evaluate(`(()=>{const host=document.createElement('div');document.body.append(host);const root=host.attachShadow({mode:'open'});root.innerHTML='<div contenteditable="true">Generated shadow editor</div>';const editor=root.firstChild;editor.focus();const range=document.createRange();range.selectNodeContents(editor);getSelection().removeAllRanges();getSelection().addRange(range);})()`);
+ const shadowContext=await page.evaluate<{field:boolean;selection:string}>(contextScript(0.95,0.95,true));assert.equal(shadowContext.field,true,'Keyboard menu follows actual shadow-editor focus');assert.equal(shadowContext.selection,'');assert.equal((await(await lease()).run('copy')).text,'Generated shadow editor');
+ await select();const closed=await lease();await closed.dispose();await assert.rejects(closed.run('copy'),/field changed/);
+});
+assert.notEqual(result,null,'Actual generated Chromium page is required');
+console.log('PASS rich field editing: private preparation, copy/paste/select/cut/undo/redo, masked-text refusal and focus/DOM/readonly/owner/disposal fences.');

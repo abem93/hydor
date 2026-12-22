@@ -455,6 +455,7 @@ export function buildOutline(o: OutlineIn): Outline {
         if (!name) name = textIn(i, 120);
         if (!name && (tagName === 'input' || tagName === 'button') && sa.value && !/password/.test(stype) && !o.vaultTyped?.has(`${f.session}:${N.backendNodeId[labelFor ?? i]}`)) name = sa.value;
         if (!name && a.name) name = a.name;
+        if (isEditable && (o.userTyped.has(`${f.session}:${N.backendNodeId[src]}`) || o.vaultTyped?.has(`${f.session}:${N.backendNodeId[src]}`))) name = '';
         const sensitive = stype === 'password' || SENSITIVE_AC.test(sa.autocomplete ?? '') || (tagName === 'input' && SENSITIVE_NAME.test(`${sa.name ?? ''} ${sa.id ?? ''} ${sa['aria-label'] ?? ''} ${sa.placeholder ?? ''}`));
         const id = o.idFor(f.session, N.backendNodeId[labelFor ?? i]);
         const vbox = box ?? { x: 0, y: 0, w: 0, h: 0 };
