@@ -1,0 +1,19 @@
+# Streamed browser iframe context parity
+
+Status: verified missing, implementation pending. Runtime baseline: a3be120701c68eb87f33e4e2b33c5d43e4db82e1. The accepted review archive remains a3be1207; this plan does not establish iframe parity or authorize a live handoff.
+
+A generated loopback-page probe clicked and verified focus on an INPUT inside both a same-origin iframe and an iframe in a separate Chromium process. Both pointer and keyboard context captures omitted editing metadata. No application source or live data was changed by the probe. The proof and harness are retained with the review archive.
+
+## Implementation sequence and acceptance
+
+1. Reuse Tab's existing frame sessions and isolated CDP worlds. Resolve pointer hits through DOM.getNodeForLocation and keyboard focus through the active frame chain. The observed same-process hit identifies the inner node and child frame; a separate-process hit identifies the outer iframe, whose child session must resolve the inner hit. Accept main-page, same-origin, cross-origin and nested frames, including shadow-root focus. Add no caller-selected frame, arbitrary script endpoint or new remote desktop protocol.
+2. Preserve coordinate correctness across frame content boxes, borders, scrolling, scaling and transforms. Capture and validate the relevant frame-owner chain and document instances. Refuse stale, detached, replaced, navigated or degenerate targets. A ticket must never fall back to another frame or the top page after its frame changes.
+3. Reuse existing field leases and clipboard-success cut receipts in the resolved frame. Keep password/payment/OTP/masked copying refusal, bounded text, one-use expiry, DOM/selection/focus fences and cleanup. Private markers must use the same session key as outline snapshots; direct human typing must resolve the same editing host. Test that both field values and content-derived names remain hidden from agent outlines.
+4. Audit recursive frame attachment before changing it. Existing nested attachment is conditional on password configuration. Any extension must install existing network guards before resuming paused frame targets and preserve agent approvals, private-browser restrictions and lifecycle cleanup. Test frame removal, process swaps, nested frames and refused ownership without broadening capabilities.
+5. Validate with generated local pages first: reproduce the missing signal, implement and run prescribed affected checks, then actual packaged Tauri tests in Personal Browser and per-session QA views. Cover copy/paste/select/undo/redo, cut refusal/cancellation/completion, reload and isolation between sessions. Run relevant Linux backend regressions. Physical clipboard and iPad acceptance remain separate gates.
+
+## Dependencies and risks
+
+This depends on the existing CDP frame map, owner lookup, context tickets, field leases and outline privacy markers. Separate-process coordinates cannot be treated as top-page coordinates. Frame URLs alone do not identify a document instance. Remote DOM references and isolated-world observers need bounded cleanup on every failure and replacement path. Unknown or unsupported geometry must be reported honestly while complete transform support is developed; it must not be counted as full parity.
+
+No schema migration, vault access, service connection change, production write or installed-app modification is required for this work. Reviews and the signed rollback application remain untouched.
