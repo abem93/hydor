@@ -1,6 +1,6 @@
 # Streamed browser iframe context parity
 
-Status: verified missing, implementation pending. Runtime baseline: a3be120701c68eb87f33e4e2b33c5d43e4db82e1. The accepted review archive remains a3be1207; this plan does not establish iframe parity or authorize a live handoff.
+Status: menu integration remains pending; coordinate mapping is implemented and tested. Runtime baseline: a3be120701c68eb87f33e4e2b33c5d43e4db82e1. The accepted review archive remains a3be1207; this plan does not establish iframe parity or authorize a live handoff.
 
 A generated loopback-page probe clicked and verified focus on an INPUT inside both a same-origin iframe and an iframe in a separate Chromium process. Both pointer and keyboard context captures omitted editing metadata. No application source or live data was changed by the probe. The proof and harness are retained with the review archive.
 
@@ -17,3 +17,7 @@ A generated loopback-page probe clicked and verified focus on an INPUT inside bo
 This depends on the existing CDP frame map, owner lookup, context tickets, field leases and outline privacy markers. Separate-process coordinates cannot be treated as top-page coordinates. Frame URLs alone do not identify a document instance. Remote DOM references and isolated-world observers need bounded cleanup on every failure and replacement path. Unknown or unsupported geometry must be reported honestly while complete transform support is developed; it must not be counted as full parity.
 
 No schema migration, vault access, service connection change, production write or installed-app modification is required for this work. Reviews and the signed rollback application remain untouched.
+
+## Coordinate mapping checkpoint
+
+`server/browser/frame-point.ts` maps a parent CSS point into the unit content square using the iframe content quadrilateral. Independent affine/projective tests cover rotation, skew, reflection, perspective and malformed/outside/degenerate rejection. An actual Chromium test verifies that mapped coordinates hit the generated child input through borders and CSS scale, rotation, skew and perspective. Prescribed checks pass types and both tests. This component is not yet wired into menus and does not establish iframe editing parity. Frame/session selection, geometry/document-instance fencing, private markers and full packaged acceptance above remain required.
