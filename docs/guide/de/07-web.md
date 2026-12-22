@@ -2153,8 +2153,11 @@ Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste los
 
 - "Wie drucke ich eine Seite in Tauri, ohne temporäre Kopien zu behalten?"
 
-Wenn du eine übertragene Browserseite in Tauri oder im Webclient steuerst, öffnet ein Rechtsklick Hydors Menü. Du kannst Links oder Bilder in einem neuen Tab öffnen, ihre Adresse oder ausgewählten Seitentext kopieren sowie zurück, vorwärts und neu laden. Eine private Seite öffnet einen weiteren privaten Tab. Das Menü läuft nach 30 Sekunden ab und lehnt ein geändertes Dokument, eine andere Scrollposition oder Fenstergröße sowie einen Wechsel der Steuerung ab. Feldwerte werden nie gelesen; bearbeitbare Felder bieten kein Kopieren von Text an. Medien-, Bearbeitungs- und KI-Aktionen im Kontextmenü stehen in der Tauri-Vorschau noch aus.
+Wenn du eine übertragene Browserseite steuerst, öffnet ein Rechtsklick Hydors Menü. Links und Bilder öffnen neue Tabs; private Links bleiben privat. In einem fokussierten Textfeld oder mehrzeiligen Eingabefeld kannst du kopieren, ausschneiden, einfügen, alles auswählen und Änderungen rückgängig machen oder wiederholen. Die Vorbereitung liest keine Feldwerte. Kopieren und Ausschneiden lesen erst auf deinen Druck den ausgewählten Text und verweigern Passwörter, Zahlungsdaten, Einmalcodes und maskierte Felder. Einfügen fragt deinen Client nach höchstens 16.000 Zeichen; leere oder verweigerte Zwischenablagezugriffe ändern nichts. Ausschneiden löscht erst nach der gemeldeten erfolgreichen Übernahme in die Zwischenablage; Abbrechen erhält den Text, Rückgängig stellt ihn wieder her. Der Server kann die Zwischenablage deines Clients nicht bestätigen. Einmalige Menü- und Ausschneidefreigaben laufen nach spätestens 30 Sekunden ab und verweigern geänderte Felder, Auswahl, Dokumente, Scrollpositionen, Ansichten oder Steuerung. Medien-, KI-, Contenteditable- und Iframe-Bearbeitung stehen in der Tauri-Vorschau noch aus.
 
 - Wie öffne ich einen Link über das Kontextmenü einer übertragenen Browserseite?
 
 Wenn du nach dem Öffnen des Menüs einen langen Fingerdruck loslässt, wird die Seite darunter nicht angeklickt.
+
+
+- Was passiert, wenn beim Ausschneiden der Zugriff auf die Zwischenablage verweigert wird?

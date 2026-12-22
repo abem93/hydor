@@ -10,6 +10,8 @@ const result=await withPage('field-lease',{'/':`<form><textarea id="a">Generated
  const value=()=>page.evaluate<string>(`document.querySelector('#a').value`);
  await select();const copy=await lease();assert.equal(copy.metadata.copy,true);assert(!JSON.stringify(copy.metadata).includes('Generated selection'));assert.equal((await copy.run('copy')).text,'Generated selection');await assert.rejects(copy.run('copy'),/field changed/);
  await select();await(await lease()).run('paste','Generated pasted');assert.equal(await value(),'Generated pasted');assert(privateFields.size>0);
+ await page.evaluate(`const marker=document.createElement('p');marker.textContent='Generated pasted';document.body.append(marker);window.find('Generated pasted');`);
+ await(await lease()).run('select-all');const nativeSelected=await lease();assert.equal(nativeSelected.metadata.copy,true,'Field Select all creates a copyable selection');assert.equal((await nativeSelected.run('copy')).text,'Generated pasted');
  await(await lease()).run('undo');assert.equal(await value(),'Generated selection');await(await lease()).run('redo');assert.equal(await value(),'Generated pasted');
  await select();const switched=await lease();await page.evaluate(`document.querySelector('#b').focus()`);await assert.rejects(switched.run('paste','Wrong destination'),/field changed/);assert.equal(await page.evaluate(`document.querySelector('#b').value`),'Other field');
  await select();const changed=await lease();await page.evaluate(`document.querySelector('#a').setSelectionRange(0,0)`);await assert.rejects(changed.run('paste','Wrong selection'),/field changed/);assert.equal(await value(),'Generated pasted');

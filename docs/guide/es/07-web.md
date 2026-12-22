@@ -2153,8 +2153,11 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 
 - "¿Cómo imprimo una página en Tauri sin conservar copias temporales?"
 
-Cuando controlas una página transmitida del navegador en Tauri o en el cliente web, el clic derecho abre el menú de Hydor. Puedes abrir un enlace o una imagen en una pestaña nueva, copiar su dirección, copiar texto seleccionado o retroceder, avanzar y recargar. Una página privada abre otra pestaña privada. El menú caduca a los 30 segundos y rechaza cambios en el documento, el desplazamiento, el tamaño de la vista o quién tiene el control. Nunca se leen los valores de los campos; los campos editables no ofrecen copiar texto. Las acciones de contenido multimedia, edición e IA del menú contextual siguen pendientes en la versión preliminar de Tauri.
+Al controlar una página transmitida, el clic derecho abre el menú de Hydor. Los enlaces y las imágenes abren pestañas nuevas; los enlaces privados siguen siendo privados. En un campo de texto enfocado puedes copiar, cortar, pegar, seleccionar todo, deshacer y rehacer. La preparación no lee valores. Copiar y cortar solo leen el texto seleccionado al pulsar y rechazan contraseñas, pagos, códigos de un solo uso y campos enmascarados. Pegar pide al cliente hasta 16.000 caracteres del portapapeles; un acceso vacío o rechazado no cambia nada. Cortar elimina solo cuando el cliente confirma la copia al portapapeles; cancelar conserva el texto y puedes deshacer el corte. El servidor no puede comprobar el portapapeles del sistema del cliente. Los permisos de un solo uso caducan en 30 segundos y rechazan cambios de campo, selección, documento, desplazamiento, vista o control. Las acciones multimedia, de IA y de edición en contenteditable e iframes siguen pendientes en Tauri.
 
 - ¿Cómo abro un enlace desde el menú contextual del navegador transmitido?
 
 Al soltar una pulsación larga tras abrir el menú, no se hace clic en la página de debajo.
+
+
+- ¿Qué ocurre si se rechaza el acceso al portapapeles al cortar texto?

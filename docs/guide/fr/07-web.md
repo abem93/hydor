@@ -2153,8 +2153,11 @@ Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’o
 
 - "Comment imprimer une page dans Tauri sans conserver de copies temporaires ?"
 
-Lorsque vous contrôlez une page du navigateur diffusée dans Tauri ou le client web, un clic droit ouvre le menu de Hydor. Vous pouvez ouvrir un lien ou une image dans un nouvel onglet, copier son adresse ou le texte sélectionné, revenir en arrière, avancer et recharger. Une page privée ouvre un autre onglet privé. Le menu expire après 30 secondes et refuse tout changement de document, de défilement, de taille de la vue ou de personne aux commandes. Les valeurs des champs ne sont jamais lues ; les champs modifiables ne proposent pas de copier du texte. Les actions multimédias, de modification et d’IA du menu contextuel restent à réaliser dans la préversion Tauri.
+Lorsque vous contrôlez une page diffusée, le clic droit ouvre le menu de Hydor. Les liens et images ouvrent de nouveaux onglets ; les liens privés restent privés. Dans un champ de texte actif, vous pouvez copier, couper, coller, tout sélectionner, annuler et rétablir. La préparation ne lit aucune valeur de champ. Copier et couper lisent uniquement le texte sélectionné à votre demande et refusent mots de passe, paiements, codes à usage unique et champs masqués. Coller demande au client au maximum 16 000 caractères ; un accès vide ou refusé ne change rien. Couper supprime seulement après confirmation de l’écriture dans le presse-papiers par le client ; l’annulation conserve le texte et le découpage peut être annulé. Le serveur ne peut pas vérifier le presse-papiers système du client. Les autorisations à usage unique expirent sous 30 secondes et refusent les changements de champ, sélection, document, défilement, vue ou contrôle. Les fonctions multimédias, d’IA et de modification contenteditable/iframe restent en attente dans Tauri.
 
 - Comment ouvrir un lien depuis le menu contextuel du navigateur diffusé ?
 
 Relâcher un appui long après l’ouverture du menu ne clique pas sur la page en dessous.
+
+
+- Que se passe-t-il si l’accès au presse-papiers est refusé lorsque je coupe du texte ?

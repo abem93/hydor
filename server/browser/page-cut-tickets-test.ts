@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {PageCutTickets} from './page-cut-tickets.ts';
+let now=0,commits=0,cancels=0,valid=true;const owner={},tab={},other={};const tickets=new PageCutTickets(()=>now);
+const cut=()=>({text:'Generated selection',commit:async()=>{commits++;},cancel:async()=>{cancels++;}});const check=async()=>{if(!valid)throw Error('stale document');};
+const a=await tickets.prepare(owner,tab,cut(),check);assert.equal(commits,0);await assert.rejects(tickets.finish(other,tab,a.cutToken,true),/again/);await assert.rejects(tickets.finish(owner,other,a.cutToken,true),/again/);assert.equal(cancels,0);
+assert.deepEqual(await tickets.finish(owner,tab,a.cutToken,false),{cancelled:true});assert.equal(commits,0);assert.equal(cancels,1);await assert.rejects(tickets.finish(owner,tab,a.cutToken,true),/again/);
+const b=await tickets.prepare(owner,tab,cut(),check);await tickets.finish(owner,tab,b.cutToken,true);assert.equal(commits,1);assert.equal(cancels,2);await assert.rejects(tickets.finish(owner,tab,b.cutToken,true),/again/);
+const c=await tickets.prepare(owner,tab,cut(),check);now=30001;await assert.rejects(tickets.finish(owner,tab,c.cutToken,true),/again/);assert.equal(commits,1);assert.equal(cancels,3);
+const d=await tickets.prepare(owner,tab,cut(),check);valid=false;await assert.rejects(tickets.finish(owner,tab,d.cutToken,true),/stale document/);valid=true;assert.equal(commits,1);assert.equal(cancels,4);
+const slow=await tickets.prepare(owner,tab,cut(),async()=>{now+=30001;});await assert.rejects(tickets.finish(owner,tab,slow.cutToken,true),/again/);assert.equal(commits,1);
+for(let i=0;i<8;i++)await tickets.prepare(owner,{},cut(),check);await assert.rejects(tickets.prepare(owner,{},cut(),check),/earlier browser cut/);await tickets.close();assert.equal(cancels,14);
+console.log('PASS cut tickets: no deletion before completion, cancellation, owner/tab isolation, one-use, expiry before/after validation, stale document, capacity and shutdown cleanup.');

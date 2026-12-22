@@ -2154,8 +2154,11 @@ Stop also waits for a button held between tool calls to be released. Another ses
 
 - "How do I print a page in Tauri without keeping temporary copies?"
 
-When you drive a streamed browser page in Tauri or the web client, right-click opens Hydor’s menu. You can open a link or image in a new tab, copy its address, copy selected page text, or go back, forward and reload. A private page opens another private tab. The menu expires after 30 seconds and refuses a changed document, scroll position, viewport or control owner. Field values are never read; editable fields have no text-copy action. Media, editing and AI context actions are still pending in the Tauri preview.
+When you drive a streamed browser page, right-click opens Hydor’s menu. Links and images open in new tabs; private links stay private. In a focused text input or textarea, use Copy, Cut, Paste, Select all, Undo and Redo. Preparation reads no field values. Copy and Cut read only the selected text on your press and refuse passwords, payment/OTP and masked fields. Paste asks your client for clipboard text and accepts at most 16,000 characters; empty or refused clipboard reads change nothing. Cut deletes only after the client reports clipboard-write success; cancellation preserves text and a completed cut can be undone. The server cannot attest the client’s OS clipboard. One-use menu and cut tickets expire within 30 seconds and refuse changed fields, selections, documents, scroll positions, viewports or control owners. Media, AI, contenteditable and iframe editing remain pending in the Tauri preview.
 
 - How do I open a link from the streamed browser’s right-click menu?
 
 Releasing a touch long press after opening the menu does not click the page underneath.
+
+
+- What happens if clipboard access is refused when I cut text?

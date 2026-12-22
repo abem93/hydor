@@ -2153,8 +2153,11 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 
 - "Como imprimo uma página no Tauri sem manter cópias temporárias?"
 
-Quando você controla uma página transmitida do navegador no Tauri ou no cliente web, o clique direito abre o menu do Hydor. Você pode abrir um link ou imagem em uma nova aba, copiar seu endereço, copiar texto selecionado, voltar, avançar e recarregar. Uma página privada abre outra aba privada. O menu expira após 30 segundos e recusa mudanças no documento, na rolagem, no tamanho da área visível ou em quem está no controle. Os valores dos campos nunca são lidos; campos editáveis não oferecem copiar texto. As ações de mídia, edição e IA do menu de contexto ainda estão pendentes na prévia do Tauri.
+Ao controlar uma página transmitida, o clique direito abre o menu do Hydor. Links e imagens abrem novas abas; links privados continuam privados. Em um campo de texto focado, você pode copiar, recortar, colar, selecionar tudo, desfazer e refazer. A preparação não lê valores dos campos. Copiar e recortar leem apenas a seleção quando você clica e recusam senhas, pagamentos, códigos de uso único e campos mascarados. Colar pede ao cliente até 16.000 caracteres da área de transferência; conteúdo vazio ou acesso recusado não altera nada. Recortar só apaga após o cliente confirmar a gravação na área de transferência; cancelar preserva o texto e desfazer restaura o recorte. O servidor não pode verificar a área de transferência do sistema do cliente. Autorizações de uso único expiram em até 30 segundos e recusam mudanças de campo, seleção, documento, rolagem, vista ou controle. Mídia, IA e edição contenteditable/iframe ainda estão pendentes no Tauri.
 
 - Como abro um link pelo menu de contexto do navegador transmitido?
 
 Soltar um toque longo após abrir o menu não clica na página por baixo.
+
+
+- O que acontece se o acesso à área de transferência for recusado ao recortar texto?

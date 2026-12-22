@@ -11,6 +11,18 @@ export function StreamContextMenu({k,target,point,onClose}:{k:string;target:stri
  useEffect(()=>{let alive=true;void post<{token:string;context:BrowserPageContext}>(bpath(k,'/context'),{op:'prepare',target,x:point.px,y:point.py,keyboard:point.keyed===true}).then(value=>{if(alive)setMenu(value);},error=>{if(alive){toastError(error);onClose();}});return()=>{alive=false;};},[k,target,point]);
  const pick=(action:BrowserContextAction)=>{
   if(!menu)return;
+  if(action==='paste'){
+   try{void navigator.clipboard.readText().then(text=>{if(!text)throw Error('There is nothing to paste');return post(bpath(k,'/context'),{op:'pick',target,token:menu.token,action,text});}).then(()=>loadBrowser(k)).catch(toastError);}catch(error){toastError(error);}return;
+  }
+  if(action==='cut'){
+   const ticket=post<{text:string;cutToken:string}>(bpath(k,'/context'),{op:'pick',target,token:menu.token,action});
+   const text=ticket.then(value=>new Blob([value.text],{type:'text/plain'}));void text.catch(()=>{});
+   const cancel=(error:unknown)=>{toastError(error);void ticket.then(value=>post(bpath(k,'/context'),{op:'cut-cancel',target,token:value.cutToken})).catch(()=>{});};
+   try{
+    const written=typeof ClipboardItem!=='undefined'&&navigator.clipboard?.write?navigator.clipboard.write([new ClipboardItem({'text/plain':text})]):ticket.then(value=>navigator.clipboard.writeText(value.text));
+    void written.then(()=>ticket).then(value=>post(bpath(k,'/context'),{op:'cut-commit',target,token:value.cutToken})).then(()=>loadBrowser(k)).catch(cancel);
+   }catch(error){cancel(error);}return;
+  }
   const result=post<{text?:string}>(bpath(k,'/context'),{op:'pick',target,token:menu.token,action});
   // WebKit requires clipboard permission to begin during this actual menu press, before the network reply.
   if(action.startsWith('copy')){
@@ -27,7 +39,11 @@ export function StreamContextMenu({k,target,point,onClose}:{k:string;target:stri
  const items:MenuEntry[]=menu?[
   ...(menu.context.link?[item('Open link in new tab','open-link'),item('Copy link address','copy-link'),'-' as const]:[]),
   ...(menu.context.image?[item('Open image in new tab','open-image'),item('Copy image address','copy-image-address'),'-' as const]:[]),
-  ...(menu.context.selection?[item('Copy','copy'),'-' as const]:[]),
+  ...(menu.context.editing?[
+   item('Undo','undo',!menu.context.editing.writable),item('Redo','redo',!menu.context.editing.writable),
+   item('Cut','cut',!menu.context.editing.copy||!menu.context.editing.writable),item('Copy','copy',!menu.context.editing.copy),item('Paste','paste',!menu.context.editing.writable),item('Select all','select-all'),'-' as const,
+  ]:[]),
+  ...(!menu.context.editing&&menu.context.selection?[item('Copy','copy'),'-' as const]:[]),
   item('Back','back',!menu.context.back),item('Forward','forward',!menu.context.forward),item('Reload','reload'),
  ]:[];
  return <div onKeyDown={e=>e.stopPropagation()} onKeyUp={e=>e.stopPropagation()} onPaste={e=>e.stopPropagation()}><ContextMenu at={menu?point:null} items={items} onClose={onClose}/></div>;

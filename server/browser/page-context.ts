@@ -1,14 +1,15 @@
 // One-use, document-fenced context menus; no caller-supplied script or destination.
+import type {captureFieldLease} from './page-field-lease.ts';
 import crypto from 'node:crypto';
 import {HttpError} from '../auth.ts';
 import type {BrowserPageContext,BrowserContextAction} from '../../shared/browser-context.ts';
-export const CONTEXT_ACTIONS:readonly BrowserContextAction[]=['open-link','copy-link','open-image','copy-image-address','copy','back','forward','reload'];
+export const CONTEXT_ACTIONS:readonly BrowserContextAction[]=['open-link','copy-link','open-image','copy-image-address','copy','back','forward','reload','paste','select-all','undo','redo','cut'];
 /** Called only in an isolated world. It reads visible context, never input values or HTML. */
 export function contextScript(x:unknown,y:unknown,keyboard:unknown=false):string {
  if(typeof keyboard!=='boolean'||typeof x!=='number'||typeof y!=='number'||![x,y].every(Number.isFinite)||x<0||y<0||x>=1||y>=1)throw new HttpError(400,'Choose a point inside the browser page');
- return `(()=>{const x=${x}*innerWidth,y=${y}*innerHeight;let e=${keyboard?'document.activeElement':'document.elementFromPoint(x,y)'};for(let i=0;e?.shadowRoot&&i<32;i++){const next=e.shadowRoot.elementFromPoint(x,y);if(!next||next===e)break;e=next;}const editable=!!e?.closest('input,textarea,[contenteditable]')||!!document.activeElement?.matches('input,textarea,[contenteditable]');const link=e?.closest('a[href]');const url=u=>{if(!u)return '';try{const v=new URL(u,location.href);return /^https?:$/.test(v.protocol)&&!v.username&&!v.password&&v.href.length<=4000?v.href:'';}catch{return '';}};return {url:location.href.slice(0,4000),title:document.title.slice(0,500),link:url(link?.getAttribute('href')||''),image:e?.tagName==='IMG'?url(e.currentSrc||e.src):'',selection:editable?'':String(getSelection()||'').slice(0,16000),position:[scrollX,scrollY,innerWidth,innerHeight]};})()`;
+ return `(()=>{const x=${x}*innerWidth,y=${y}*innerHeight;let e=${keyboard?'document.activeElement':'document.elementFromPoint(x,y)'};for(let i=0;e?.shadowRoot&&i<32;i++){const next=e.shadowRoot.elementFromPoint(x,y);if(!next||next===e)break;e=next;}const editable=!!e?.closest('input,textarea,[contenteditable]')||!!document.activeElement?.matches('input,textarea,[contenteditable]');const link=e?.closest('a[href]');const url=u=>{if(!u)return '';try{const v=new URL(u,location.href);return /^https?:$/.test(v.protocol)&&!v.username&&!v.password&&v.href.length<=4000?v.href:'';}catch{return '';}};return {url:location.href.slice(0,4000),title:document.title.slice(0,500),link:url(link?.getAttribute('href')||''),image:e?.tagName==='IMG'?url(e.currentSrc||e.src):'',field:e===document.activeElement&&['INPUT','TEXTAREA'].includes(e?.tagName)&&typeof e.selectionStart==='number',selection:editable?'':String(getSelection()||'').slice(0,16000),position:[scrollX,scrollY,innerWidth,innerHeight]};})()`;
 }
-export interface ContextCapture {context:BrowserPageContext;valid:()=>Promise<void>;dispose?:()=>Promise<void>;}
+export interface ContextCapture {context:BrowserPageContext;valid:()=>Promise<void>;dispose?:()=>Promise<void>;field?:Awaited<ReturnType<typeof captureFieldLease>>;}
 export async function releaseContextCapture(capture:ContextCapture){try{await capture.dispose?.();}catch{}}
 interface Ticket {owner:object;tab:object;capture:ContextCapture;expires:number;timer:NodeJS.Timeout;}
 export class PageContextMenus {
