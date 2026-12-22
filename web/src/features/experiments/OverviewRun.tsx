@@ -24,7 +24,7 @@ interface Props {
   onExperiment: () => void;
 }
 
-function deviceOf(run: RunRecord) {
+export function deviceOf(run: RunRecord) {
   if (run.gpuIds?.length) return gpuWords(run.gpuIds);
   const flavor = run.hf?.flavor ?? run.flavor;
   if (flavor) return flavor;
@@ -32,7 +32,7 @@ function deviceOf(run: RunRecord) {
   if (!run.where?.startsWith('hf:')) return 'CPU';
 }
 
-function rowWords(run: RunRecord, now: number) {
+export function rowWords(run: RunRecord, now: number) {
   const state = endedWords(run, now);
   const why = run.why?.trim();
   if (run.status === 'waiting' || run.status === 'queued') {

@@ -28,21 +28,21 @@ La première fois que vous ouvrez la page, une courte visite écrite pour les pe
 Sur ordinateur, la colonne de gauche reste visible quand vous ouvrez une expérience, une évaluation ou une exécution.
 
 - Sous **Projets**, choisissez un projet pour ne voir que ses exécutions dans la **Vue d’ensemble**. Choisissez **Tous les projets** pour retirer ce filtre. Quand vous changez de projet, la recherche d’exécutions s’efface et le filtre par statut revient à **Toutes les exécutions**.
-- **Calcul** indique combien d’exécutions sont en cours et combien sont dans la file d’attente. Un indicateur montre la mémoire utilisée par chaque GPU de cet ordinateur.
+- **Calcul** reste visible en bas de la barre latérale et indique le nombre d’exécutions actives et en attente. Cliquez sur **Calcul** pour replier ou déplier les indicateurs de mémoire des GPU.
   - Un indicateur prend la couleur d’accentuation quand l’une de vos exécutions l’occupe.
   - Pointez-en un pour voir son niveau d’occupation et l’exécution qui l’occupe ; cliquez dessus pour ouvrir cette exécution.
   - Lorsque vous [limitez les heures de GPU des agents](#what-agents-may-use-gpu-hours) et que plus des quatre cinquièmes de la limite sont utilisés, une ligne sous les GPU l’indique : « Agents : 92 heures de GPU sur 100 en sept jours ».
-- **Rechercher une expérience** filtre la liste selon ce que vous saisissez : le titre d’une expérience, sa description, sa catégorie, ce qu’elle modifie et ce qu’elle a appris, son nom, ainsi que les noms et les commandes de ses exécutions. Une expérience qui ne correspond que par ses exécutions indique leur nombre (« 3 exécutions correspondent »).
+- En haut de la barre latérale, **Rechercher une expérience** parcourt le nom, le titre, la description, la catégorie, les modifications et les enseignements de chaque expérience, ainsi que le nom et la commande de ses exécutions. Si seules les exécutions correspondent, leur nombre s’affiche (« 3 exécutions correspondent »).
 - Quand vous ouvrez une expérience, une exécution ou une évaluation, le lien **Vue d’ensemble** apparaît dans la colonne de gauche. Cliquez dessus pour revenir à la liste des exécutions.
-- **Évaluations**, si vous en avez, avec leurs derniers scores ([Évaluations](#evaluations-keeping-score-the-same-way)).
+- Cliquez sur **Évaluations** pour replier ou déplier la liste de vos évaluations et de leurs derniers scores (voir [Évaluations](#evaluations-keeping-score-the-same-way)).
 - Cliquez sur une expérience dans la liste regroupée par catégorie pour l’ouvrir. Vous pouvez aussi y consulter les expériences archivées.
 
 Les expériences de la colonne fonctionnent ainsi :
 
-- Chaque catégorie a un petit titre, la catégorie qui a l’exécution la plus récente venant en premier. Les expériences sans catégorie se trouvent sous **Autres expériences**, et il n’y a aucun titre tant qu’aucune n’a de catégorie.
+- Cliquez sur le nom d’une catégorie pour replier ou déplier ses expériences. La catégorie où a eu lieu l’exécution la plus récente apparaît en premier. Les expériences sans catégorie sont regroupées sous **Autres expériences** ou, si aucune n’a de catégorie, sous **Expériences**.
 - Chaque expérience affiche son titre et, en dessous, le nombre de ses exécutions et combien sont en cours (« 6 exécutions · 1 en cours »), ou la date de sa dernière exécution (« 23 exécutions · il y a 2 h »).
 - Dans une catégorie, l’expérience dont l’exécution est la plus récente vient en premier.
-- Une expérience construite à partir d’une autre se place sous elle, en retrait, dans l’ordre de la liste (voir [Expériences construites à partir d’autres](#experiments-built-on-others)).
+- Les expériences qui s’appuient sur une autre apparaissent sous celle-ci (voir [Expériences construites à partir d’autres](#experiments-built-on-others)). Toutes figurent dans l’arborescence, avec deux niveaux de retrait au maximum.
 - **Exécutions sans expérience** est la dernière entrée, quand il existe de telles exécutions.
 
 ### La Vue d’ensemble
@@ -70,16 +70,16 @@ Quand un agent lance plusieurs exécutions distinctes dans une même réponse, l
 
 ## Page d’une expérience
 
-Ouvrez une expérience dans la liste par catégorie à gauche ou depuis une carte de la section **Expériences** de la **Vue d’ensemble**. Vous trouverez les informations suivantes en haut de la page.
+Ouvrez une expérience dans la liste par catégorie à gauche ou depuis une carte de la section **Expériences** de la **Vue d’ensemble**.
 
-- **Ses noms** : sa catégorie et son nom (le nom que portent ses exécutions, tel que vous l’avez saisi dans **Expérience**), puis son titre en grands caractères, et sa description. Une description de plus de trois lignes affiche **Plus**.
-- **Ce sur quoi elle repose**, quand l’expérience est construite à partir d’une autre (voir [Expériences construites à partir d’autres](#experiments-built-on-others)) : **Basé sur** et le titre du parent, **Modifications :** et **Enseignements :** avec ce qui a été écrit, et **Construit à partir de ceci :** avec les expériences construites à partir d’elle. Les titres sont des liens ; chaque ligne n’apparaît que s’il y a quelque chose à dire.
-- **Ce qui a été trouvé** : les conclusions enregistrées par vos agents dont la preuve est l’une des exécutions de l’expérience, ou un tableau de résultats qui les regroupe.
-  - Chacune tient sur une ligne avec **Confirmé**, **Réfuté**, **Pas clair** ou **Ouvrir**, tel que la [Mémoire](/guide/memory) du projet les présente, ce qu’elle énonce et ce qui a été appris.
-  - Les trois plus récentes s’affichent ; **N de plus** affiche les autres, et une conclusion remplacée par une conclusion plus récente ne s’affiche pas. Un clic l’ouvre dans la Mémoire de son projet.
-  - Quand des exécutions sont terminées et qu’aucune conclusion ne les nomme, une ligne discrète indique « Aucune conclusion ne dit encore ce que cette expérience a montré », avec **Demander à un agent de l’écrire** : la page de démarrage s’ouvre avec la demande rédigée mais non envoyée, dans le dossier de la dernière exécution.
-- **Une ligne de comptes** : « 9 exécutions + 6 tentatives précédentes · 1 en cours · 2 en attente · 5 terminées · 1 échouée · dernière exécution il y a 2 h » (seulement ce qui est supérieur à zéro). Les exécutions affichées sont comptées ; les [tentatives précédentes](#the-runs-table) et les exécutions archivées ne le sont pas.
-- **À droite, un menu ⋯**, **Cette expérience**, avec les choix ci-dessous.
+- L’en-tête affiche la catégorie, le nom que vous avez saisi sous **Expérience**, le titre et la description. Sur ordinateur, il indique aussi quand a eu lieu la dernière exécution. Si la description dépasse deux lignes, cliquez sur **Plus** pour la lire en entier.
+- Pour les expériences qui portent un nom, l’onglet **Résultats** présente leurs liens avec les autres expériences (voir [Expériences construites à partir d’autres](#experiments-built-on-others)). **Basé sur** ouvre l’expérience parente. **Modifications :** et **Enseignements :** reprennent les informations consignées. **Construit à partir de ceci :** donne accès aux expériences qui en découlent. Chaque élément s’affiche s’il y a quelque chose à montrer.
+- Le même onglet rassemble les constats étayés par une exécution de l’expérience ou par un tableau de résultats établi à partir de ses exécutions.
+  - Chaque constat affiche le texte intégral de l’énoncé et des enseignements, ainsi que son verdict (**Confirmé**, **Réfuté**, **Pas clair** ou **Ouvert**), comme dans la [Mémoire](/guide/memory) du projet.
+  - Les trois constats les plus récents s’affichent en premier. Cliquez sur **N de plus** pour voir les autres. La liste écarte les constats qui ont été remplacés. Cliquez sur un constat pour l’ouvrir dans la Mémoire.
+  - En l’absence de constat, le message « Aucun constat n’indique encore ce que cette expérience a montré » s’affiche. Si la Mémoire est activée et qu’au moins une exécution s’est terminée avec succès sans être archivée, **Demander à un agent de l’écrire** ouvre un brouillon que vous pouvez envoyer.
+- Dans **Exécutions**, si un bouton affiche par exemple **+ 6 tentatives précédentes** au-dessus du tableau, cliquez dessus pour afficher les [tentatives précédentes](#the-runs-table) sur des lignes distinctes. Cliquez à nouveau pour les replier.
+- Le bouton ⋯ à droite ouvre le menu **Cette expérience**.
 
 Le menu ⋯ propose :
 
@@ -91,44 +91,44 @@ Le menu ⋯ propose :
 
 Archiver une expérience la masque dans la liste et dans la **Vue d’ensemble** sans rien supprimer. Ouvrez **Archivées · N** dans la colonne (sur téléphone, sous **Expériences**) et choisissez **Rétablir** pour la retrouver. Démarrer une exécution dans cette expérience la rétablit aussi. Sur téléphone, la flèche à côté du titre permet de revenir en arrière.
 
-Dessous se trouvent trois onglets : **Exécutions** (avec leur nombre), **Graphiques** et **Hyperparamètres** (dès que l’expérience compte au moins deux exécutions qui diffèrent par un hyperparamètre). Le dernier onglet choisi s’ouvre en premier la fois suivante, sur cet appareil.
+Sous l’en-tête figurent **Exécutions** (avec leur nombre), **Résultats** (pour les expériences qui portent un nom), **Graphiques** et **Hyperparamètres** (dès qu’au moins deux exécutions diffèrent par un hyperparamètre). Sur cet appareil, le dernier onglet sélectionné s’ouvre à la prochaine visite.
 
 ### Le tableau des exécutions
 
-L’onglet **Exécutions** liste les exécutions de l’expérience sous forme de tableau, une ligne chacune.
+Dans **Exécutions**, cliquez sur un nombre pour filtrer par statut. **En cours d’exécution** comprend celles qui démarrent et **En attente** celles qui sont en file d’attente. Les autres compteurs sont **Échouées ou perdues**, **Terminé** et **Arrêtées**. Cliquez sur **Toutes les exécutions** pour retirer le filtre par statut.
 
 ![L’onglet Exécutions : une ligne par exécution avec son statut, les colonnes de métriques, les hyperparamètres, le temps d’exécution et le début, et une exécution en favori placée en premier](images/experiments-runs.webp)
 
-Une ligne comporte :
+Choisissez **Liste** pour une vue compacte des métriques clés ou **Tableau** pour afficher les colonnes de métriques et d’hyperparamètres.
 
-- une étoile, son nom et son statut (« En cours 54 % », « Terminé », « Échec », « En attente d’un GPU » ; pointez un statut d’attente pour voir pourquoi) ;
-- une colonne pour chaque métrique (sa dernière valeur ; la meilleure de chaque colonne en gras) et pour chaque hyperparamètre ;
-- **Temps d’exécution** et **Démarrée** ;
-- quand les exécutions de l’expérience se trouvent à plusieurs endroits, une colonne **Où** qui l’indique.
+- Le statut s’affiche à côté de l’étoile et du nom de l’exécution. Lorsqu’ils sont connus, il indique aussi l’avancement, le temps restant estimé et le motif de l’attente ou de l’échec.
+- Dans le **Tableau**, chaque colonne de métrique affiche la dernière valeur et met la meilleure en gras. Chaque hyperparamètre a aussi sa colonne.
+- **Temps d’exécution** et **Démarrée** indiquent la durée de l’exécution et l’heure à laquelle elle a commencé.
+- La colonne **Où** apparaît quand les exécutions de l’expérience se déroulent à plusieurs endroits.
 
-L’ordre est le suivant : d’abord les exécutions en cours, puis celles en attente, dans l’ordre où elles démarreront, puis celles qui sont terminées, la plus récente en premier. Cliquez sur le nom d’une colonne pour trier selon elle. Pour une métrique, le premier clic place la meilleure en premier ; cliquez de nouveau pour inverser l’ordre, et une troisième fois pour revenir à cet ordre. Le tableau défile horizontalement, et la case à cocher et le nom de chaque exécution restent visibles.
+Les exécutions marquées d’une étoile viennent en premier. Dans chaque groupe, les exécutions en cours précèdent celles en attente, puis viennent celles qui sont terminées, de la plus récente à la plus ancienne. Cliquez sur le nom d’une colonne pour trier les lignes. Pour une métrique, le premier clic place la meilleure valeur en premier. Le deuxième inverse l’ordre et le troisième rétablit le tri par défaut. Sur un écran large, le tableau défile horizontalement en gardant les noms et les cases à cocher visibles.
 
 - **Tentatives.** Une exécution qui a échoué, a été perdue ou a été arrêtée, puis a été relancée, partage une seule ligne avec l’exécution suivante : la plus récente, avec une pastille telle que **4e tentative**.
   - Elle compte comme relancée quand vous avez utilisé **Exécuter de nouveau**, quand un agent a indiqué quelle exécution elle remplace, ou quand exactement la même commande, le même dossier, la même graine et les mêmes réglages ont été mis en file d’attente après sa fin. L’endroit où les exécutions écrivent et le point de contrôle à partir duquel elles reprennent ne comptent pas.
   - Touchez la pastille pour déplier les tentatives précédentes dessous, chacune avec son statut et la raison de sa fin en quelques mots ; touchez-la de nouveau pour les replier.
   - Exécuter de nouveau une exécution terminée est une répétition, pas une tentative : les deux gardent leur ligne.
 - **Étoiles.** Touchez l’étoile à gauche d’une exécution pour marquer celles qui comptent. Les exécutions étoilées passent en premier, et sont les premières sur les graphiques. La page d’une exécution a la même étoile.
-- **Notes.** Une note que vous ou un agent avez écrite sur une exécution (« le bug du tokenizer était encore dans celle-ci ») s’affiche sur une deuxième ligne sous son nom ; celle d’un agent commence par **Agent :**. Écrivez-la ou modifiez-la sur [la page de l’exécution](#a-runs-page).
+- **Notes.** Dépliez la note sous le nom d’une exécution pour lire le texte en entier. La mention **Agent :** indique qu’un agent en est l’auteur. Vous pouvez écrire ou modifier la note sur [la page de l’exécution](#a-runs-page).
 
-Au-dessus du tableau :
+Les compteurs tiennent compte de la recherche et des filtres **Où**, **Favoris**, **Les tentatives précédentes aussi** et **Archivées**. Chaque compteur indique le nombre de lignes principales qui correspondent à son statut. Les tentatives précédentes sont comptées séparément lorsqu’elles ont leur propre ligne.
 
 - **Rechercher une exécution** cherche dans les noms, les notes, les commandes et les tags des exécutions (une correspondance dans une tentative précédente déplie sa ligne).
-- **Filtrer** : par **Statut** (**Toutes les exécutions**, **En cours et en attente**, **Terminé**, **Échouées ou perdues**, **Arrêtées**), par **Où** quand les exécutions sont à plusieurs endroits, et sous **Afficher** :
+- Dans **Filtrer**, choisissez un **Statut**, par exemple **Toutes les exécutions** ou **En cours et en attente**. Utilisez **Où** pour filtrer par lieu lorsque les exécutions se déroulent à plusieurs endroits. Les autres filtres se trouvent sous **Afficher**.
   - **Favoris** ;
   - **Les tentatives précédentes aussi** (chaque exécution sur sa propre ligne, aussi dans les graphiques et les hyperparamètres) ;
-  - **Archivée** (les exécutions mises de côté, chacune avec **Rétablir**).
+  - **Archivées** (les exécutions mises de côté, chacune avec **Rétablir**).
 
   Tant qu’une recherche ou un filtre est actif, **× N affichées** l’efface.
-- **Colonnes** : cochez les métriques et les hyperparamètres à afficher (une zone de saisie permet d’en trouver un ; un hyperparamètre qui diffère entre les exécutions indique **Différences**). **Réinitialiser** revient à ceux choisis par la page : les métriques qui en disent le plus sur les exécutions et les hyperparamètres qui diffèrent. Chaque expérience garde ses propres colonnes sur cet appareil.
+- Dans **Tableau**, utilisez **Colonnes** pour choisir les métriques et les hyperparamètres à afficher. Utilisez le champ de recherche pour trouver une colonne. La mention **Différences** signale un hyperparamètre dont la valeur varie d’une exécution à l’autre. **Réinitialiser** rétablit les colonnes par défaut. Chaque expérience conserve son choix sur cet appareil.
 
 Cliquez sur une ligne pour ouvrir l’exécution. Cochez les cases pour comparer des exécutions ou agir sur plusieurs à la fois (voir [Comparer des exécutions](#compare-runs)). Le tableau affiche 50 lignes ; **Afficher N de plus** affiche le reste.
 
-Archiver une exécution la retire du tableau, des graphiques, des comptes et des chiffres de la colonne, sans rien supprimer. Archivez-la depuis le menu ⋯ de l’exécution ou depuis la barre du bas.
+Archiver une exécution la retire du tableau habituel, de ses compteurs, des graphiques et des statistiques des colonnes. Pour consulter les exécutions archivées, ouvrez **Filtrer** → **Archivées**. Pour archiver une exécution, utilisez son menu ⋯ ou la barre du bas.
 
 - Une ligne archivée emporte ses tentatives précédentes avec elle.
 - Une exécution qui n’est pas terminée ne peut pas être archivée : arrêtez-la d’abord.
@@ -593,13 +593,13 @@ Dessous se trouvent trois onglets : **Vue d’ensemble**, **Graphiques** (avec l
 
 ### Vue d’ensemble
 
-La **Vue d’ensemble** contient :
+Dans la **Vue d’ensemble**, dépliez **Reproductibilité** pour consulter le code, la commande et l’environnement. Cette section est repliée à l’ouverture de la page.
 
 - **Là où le problème est apparu en premier**, en tête, pour une exécution qui a échoué ou disparu, quand son journal le montre : la première trace d’appels Python (avec sa dernière ligne) ou la première ligne d’erreur, quelques lignes autour, et **Ouvrir le journal à la ligne N**, qui affiche le journal à partir de là.
   - Le manque de mémoire n’est donné comme raison que si le journal ou l’ordinateur le dit : « Elle a manqué de mémoire sur le GPU 2 : elle avait atteint 21,8 Go sur 24, et un autre programme y occupait 9,1 Go au démarrage ».
   - Une exécution tuée sans ce signe indique « Elle a été tuée (code de sortie 137) ».
 - **Comment elle s’est terminée** : les dernières lignes de son journal, et **Ouvrir le journal** (omis lorsque ce sont les mêmes lignes).
-- **Métriques clés** : une tuile pour chacune des six métriques au plus qui indiquent ses performances (jamais des données de suivi comme le taux d’apprentissage ou le nombre de jetons), avec la dernière valeur, la meilleure quand elle diffère, et une petite courbe. Cliquez sur une tuile pour ouvrir l’onglet **Graphiques** sur cette métrique.
+- **Derniers résultats** présente jusqu’à six métriques de performance. Chaque tuile indique la dernière valeur, la meilleure si elle diffère et, si elle est disponible, une courbe. Cliquez sur une tuile avec une courbe pour ouvrir cette métrique dans l’onglet **Graphiques**.
   - Une exécution terminée d’une expérience construite sur une autre indique aussi, sous chaque nombre que la meilleure exécution du parent a également, l’écart au-dessus ou au-dessous de celui-ci (**+0,012 au-dessus de son parent**, ou **0,5 au-dessous de son parent** : en vert quand c’est mieux, en rouge quand c’est moins bien).
   - Un clic dessus ouvre cette exécution.
 - **Hyperparamètres** : ceux qui lui ont été donnés ou qui ont été lus dans sa commande (une zone de recherche permet d’en trouver un quand ils sont nombreux).
@@ -727,7 +727,7 @@ Un travail se lit comme un arbre d’expériences, chacune construite sur une au
 - l’unique chose qu’elle **modifie** par rapport à elle (200 caractères au plus) ;
 - ce qu’elle a **enseigné** (400 au plus, écrit une fois que ses exécutions ont répondu à sa question, chiffres à l’appui).
 
-Une expérience construite sur une autre se place sous elle dans la colonne, et sa page indique **Basé sur** le parent, avec **Modifications :**, **Enseignements :** et **Construit à partir de ceci :**.
+Une expérience qui s’appuie sur une autre apparaît sous celle-ci dans la barre latérale. Retrouvez **Basé sur**, **Modifications :**, **Enseignements :** et **Construit à partir de ceci :** dans l’onglet **Résultats**.
 
 Le parent doit être une expérience existante, et la chaîne des parents ne doit pas revenir à l’expérience elle-même : on vous le signale si c’est le cas. Qui les définit :
 
@@ -738,7 +738,7 @@ Le gain par rapport au parent est calculé par l’app, pas par un modèle.
 
 - La référence du parent est sa meilleure exécution terminée sur la métrique (une exécution que vous avez archivée ne compte pas).
 - Le sens du mieux est décidé comme partout dans Expériences : d’après l’indication de l’exécution elle-même, sinon d’après le nom de la métrique (une perte plus basse est meilleure).
-- La page d’une exécution affiche le gain sous ses métriques clés, et le message qu’une session reçoit à la fin de son exécution le indique sur le premier nombre.
+- Sur la page de l’exécution, l’écart figure sous **Derniers résultats**. Le message que reçoit la session à la fin de l’exécution l’indique à côté de la première valeur.
 - Les réponses destinées aux agents (experiment_get et experiment_list) comportent le parent, ce qu’elle modifie et ce qu’elle a enseigné, les expériences construites dessus, et le gain avec l’exécution de référence.
 - Les expériences qui n’ont jamais eu de parent fonctionnent comme avant.
 
@@ -1169,14 +1169,14 @@ Les balayages fonctionnent&nbsp;: chaque exécution est un job. Les exécutions 
 
 Sur un écran étroit, le sélecteur de projet de la **Vue d’ensemble** remplace la colonne de gauche. Dépliez **Calcul** pour consulter la file d’attente et les GPU. En bas de la page, dépliez **Expériences** pour accéder à **Rechercher une expérience** et à **Archivées · N**. Depuis une expérience, une évaluation ou une exécution, touchez la flèche de retour pour revenir à l’écran précédent.
 
-- Un tableau d’exécutions défile latéralement, la case à cocher et le nom de chaque exécution restant visibles.
+- Sur téléphone, les détails de chaque exécution s’affichent les uns sous les autres dans sa ligne.
 - Les exécutions sur les graphiques forment une rangée de pastilles au-dessus, et **Lissage** se trouve dans le menu **Options du graphique**.
 - Le journal d’une exécution passe à la ligne à la largeur de l’écran, et **Suivre** fonctionne comme sur un ordinateur.
 - Nouvelle exécution, Comparer et les tableaux s’ouvrent depuis le bas de l’écran.
 
 ## Demander à un agent
 
-- « Dans Expériences, comment passer de “Par statut” à “Par projet” pour voir quelles exécutions demandent mon intervention ? »
+- « Montre-moi les constats de cette expérience et dis-moi pourquoi ses exécutions sont en attente. »
 - « Entraîne ce modèle sur un GPU gratuit et dis-moi quand c’est terminé. »
 - « Exécute cet entraînement avec des règles : arrête-le si val_loss dépasse 2,5 après l’étape 2 000, ou s’il reste derrière l’exécution de référence pendant 3 relevés, et dis-moi quand il n’y a pas de nouveau meilleur résultat en 2 000 étapes. »
 - « Exécute l’évaluation, et fais-lui écrire une ligne dans son fichier de notification chaque fois qu’un checkpoint est noté, pour que tu puisses me le dire pendant l’exécution. »

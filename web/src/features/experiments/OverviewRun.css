@@ -1,9 +1,9 @@
 .xpr-row {
   container: xpr-run / inline-size;
   min-width: 0;
-  color: var(--fg-3);
-  font-size: 12px;
-  line-height: 1.45;
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -123,12 +123,15 @@
   .xpr-info { grid-area: 1 / 1 / 2 / 3; }
   .xpr-info:has(+ .xpr-metric) { grid-column-end: 2; }
   .xpr-metric { grid-area: 1 / 2; justify-content: end; }
+  /* Give the metric its natural width before growing the sparkline. */
+  .xpr-curve { flex: 1 1 32px; }
+  .xpr-curve + span { flex: 0 1 auto; }
   .xpr-metric span { display: block; }
   .xpr-metric strong { display: block; }
 }
 @container xpr-run (min-width: 700px) {
   .xpr-grid {
-    grid-template-columns: 32px minmax(0, 1.9fr) minmax(0, 2.65fr) 32px 16px;
+    grid-template-columns: 32px minmax(0, 2.2fr) minmax(0, 2.35fr) 32px 16px;
     column-gap: 8px;
     min-height: 68px;
     padding: 10px 12px 10px 8px;

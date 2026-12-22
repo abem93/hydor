@@ -1,10 +1,9 @@
-// One experiment (the group its runs share): its category, title and description at the top, what was found, counts
-// and a menu to change them, and under it three tabs: its runs as a table (find, filter, choose columns), their charts
-// (pick which runs are on them, each keeping its colour while shown) and how its hyperparameters go with a metric.
+// A compact research question over the runs, findings, shared charts and hyperparameters.
+// Findings and lineage have their own space so any number can be read without pushing runs off screen.
 // Attempts that failed and were started again fold under the run that took their place, and archived runs are left out,
 // until the Filter menu asks for them.
 import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Archive, ArchiveRestore, ArrowLeft, CheckSquare, ListFilter, MoreHorizontal, Pencil, Plus, Search, SlidersHorizontal, Sparkles, Table2, Waypoints, X } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowLeft, CheckSquare, List, ListFilter, MoreHorizontal, Pencil, Plus, Search, SlidersHorizontal, Sparkles, Table2, Waypoints, X } from 'lucide-react';
 import type { ExperimentGroup, RunRecord } from '@shared/experiments';
 import { betterOf, LINEAGE_MAX } from '@shared/experiments';
 import { tr } from '../../i18n/runtime';
@@ -13,10 +12,10 @@ import { ago } from '../../lib/format';
 import { toast, toastError } from '../../lib/store';
 import { Button, cx, Dialog, IconButton, inputCls, MenuItem, MenuLabel, MenuSep, Popover, Tabs, Throbber } from '../../components/ui';
 import { isActive, useSeries, type ExperimentTab } from './api';
-import { ExperimentFindings } from './Findings';
+import { ExperimentFindings, useFindings } from './Findings';
 import { markMany, markRun } from './marksApi';
 import { useExperimentMarks } from './marksStore';
-import { bringBack, chartedRuns, countWords, standingsOf, starredFirst, tableRows } from './runList';
+import { bringBack, chartedRuns, earlierWords, runBucket, runStatusCounts, standingsOf, starredFirst, tableRows } from './runList';
 import { differingParams, keyMetricOf, MAX_SHOWN, queueOrder, RUN_COLORS, runKey, valueOf } from './analysis';
 import { ChartsPanel, type PanelRun } from './ChartsPanel';
 import { Params } from './Params';
@@ -24,7 +23,6 @@ import { ColumnsMenu, defaultColumns, RunsTable, type RunsColumns, type RunsSort
 
 // ---- kept on this device -------------------------------------------------------------------------------------------
 
-const TAB_KEY = 'hydor.experiments.tab';
 const colsKey = (g: string) => `hydor.experiments.cols.${g}`;
 const shownKey = (g: string) => `hydor.experiments.shown.${g}`;
 
@@ -129,13 +127,13 @@ function useShown(group: string, runs: RunRecord[]) {
 // ---- built on other experiments --------------------------------------------------------------------------------------
 
 /** What an experiment is built on, what it changes, what it showed, and what is built on it: each only when there is one. */
-function LineageLines({ group, info, groups, onOpen, className }: { group: string; info?: ExperimentGroup; groups: Map<string, ExperimentGroup>; onOpen: (group: string) => void; className?: string }) {
+function LineageLines({ group, info, groups, onOpen }: { group: string; info?: ExperimentGroup; groups: Map<string, ExperimentGroup>; onOpen: (group: string) => void }) {
   const kids = useMemo(() => [...groups.values()].filter((g) => g.parent === group && !g.archivedAt), [groups, group]);
   const parent = info?.parent ? groups.get(info.parent) : undefined;
   if (!info?.parent && !info?.changes && !info?.learned && !kids.length) return null;
   const link = 'inline max-w-full text-left text-accent hover:underline';
   return (
-    <div className={cx('mt-2 max-w-[820px] space-y-0.5 text-[12.5px] leading-snug text-fg-2', className)}>
+    <div className="min-w-0 space-y-4 text-[13.5px] leading-relaxed text-fg-2 [overflow-wrap:anywhere] [&_p>span:first-child]:mb-0.5 [&_p>span:first-child]:block [&_p>span:first-child]:text-[12px] [&_p>span:first-child]:font-medium">
       {info?.parent && (
         <p>
           <span className="text-fg-3">Built on</span>{' '}
@@ -280,16 +278,18 @@ function EditInfo({ group, info, groups, categories, open, onClose }: { group: s
 
 // ---- the Runs tab --------------------------------------------------------------------------------------------------
 
-type Status = 'all' | 'going' | 'done' | 'failed' | 'stopped';
-const STATUS: { id: Status; label: string; test: (r: RunRecord) => boolean }[] = [
-  { id: 'all', label: 'Every run', test: () => true },
-  { id: 'going', label: 'Running and waiting', test: isActive },
-  { id: 'done', label: 'Done', test: (r) => r.status === 'done' },
-  { id: 'failed', label: 'Failed or lost', test: (r) => r.status === 'failed' || r.status === 'lost' },
-  { id: 'stopped', label: 'Stopped', test: (r) => r.status === 'stopped' },
-];
+const statuses = [
+  { id: 'all', label: 'All runs', tone: 'text-fg' },
+  { id: 'running', label: 'Running', tone: 'text-accent' },
+  { id: 'waiting', label: 'Waiting', tone: 'text-warn' },
+  { id: 'failed', label: 'Failed or lost', tone: 'text-err' },
+  { id: 'done', label: 'Done', tone: 'text-ok' },
+  { id: 'stopped', label: 'Stopped', tone: 'text-fg-2' },
+] as const;
+type Status = (typeof statuses)[number]['id'] | 'going';
 
-function RunsTab({ group, runs, earlierToo, onEarlierToo, placeOf, picked, onPick, onPickMany, onOpenRun, colorOf }: {
+function RunsTab({ group, runs, earlierToo, onEarlierToo, placeOf, picked, onPick, onPickMany, onOpenRun, colorOf, onTable }: {
+  onTable?: () => void;
   group: string;
   /** All of its runs, archived and earlier attempts too. */
   runs: RunRecord[];
@@ -311,6 +311,7 @@ function RunsTab({ group, runs, earlierToo, onEarlierToo, placeOf, picked, onPic
   const [menu, setMenu] = useState(false);
   const [sort, setSort] = useState<RunsSort>(() => SORTS.get(group) ?? null);
   const [custom, setCustom] = useState<RunsColumns | null>(() => readJson(colsKey(group), isColumns));
+  const [list, setList] = useState(() => readJson('hydor.experiments.list', (v): v is boolean => typeof v === 'boolean') ?? true);
   const filterRef = useRef<HTMLButtonElement>(null);
 
   const ordered = useMemo(() => starredFirst(queueOrder(runs)), [runs]);
@@ -325,11 +326,14 @@ function RunsTab({ group, runs, earlierToo, onEarlierToo, placeOf, picked, onPic
   }, [runs, placeOf]);
   const columns = useMemo(() => custom ?? defaultColumns(stand.rows.length ? stand.rows : runs), [custom, stand, runs]);
   const filtered = !!find.trim() || status !== 'all' || where !== 'all' || starred || earlierToo || archived;
+  // Filter once before choosing a status. Counts always describe the rows a click would reveal,
+  // including a search match in a folded attempt and the different archive/earlier-attempt pools.
   const table = useMemo(() => {
     const words = find.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const st = STATUS.find((s) => s.id === status)!;
-    return tableRows(ordered, stand, { starred, earlierToo, archived }, (r) => st.test(r) && (where === 'all' || placeOf(r).id === where), words);
-  }, [ordered, stand, find, status, where, starred, earlierToo, archived, placeOf]);
+    return tableRows(ordered, stand, { starred, earlierToo, archived }, (r) => where === 'all' || placeOf(r).id === where, words);
+  }, [ordered, stand, find, where, starred, earlierToo, archived, placeOf]);
+  const counts = runStatusCounts(table.rows);
+  const visible = status === 'all' ? table.rows : table.rows.filter((r) => status === 'going' ? isActive(r) : runBucket(r) === status);
 
   const changeColumns = (c: RunsColumns | null) => {
     setCustom(c);
@@ -342,20 +346,48 @@ function RunsTab({ group, runs, earlierToo, onEarlierToo, placeOf, picked, onPic
   const none = !stand.rows.length && stand.archived.length && !archived ? 'Every run is archived: Filter → Archived shows them.' : archived && !stand.archived.length ? 'No run is archived.' : undefined;
 
   return (
-    <div className="px-5 py-3">
-      <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-2">
-        <div className="relative w-full sm:w-60">
+    <div className="px-3 py-4 sm:px-5">
+      <div role="group" aria-label="Run status" className="mb-3 flex flex-wrap gap-1.5">
+        {statuses.map(({ id, label, tone }) => {
+          if (id !== 'all' && !counts[id] && id !== status) return null;
+          const active = status === id;
+          return (
+            <button key={id} type="button" aria-pressed={active} onClick={() => setStatus(active ? 'all' : id)}
+              className={cx('flex min-h-10 flex-auto items-center justify-between gap-2 rounded-lg border px-2 sm:px-3 text-[13px] font-medium transition-colors',
+                active ? 'border-accent bg-accent-soft text-fg' : 'border-line bg-panel text-fg-2 hover:bg-bg-2')}>
+              <span>{label}</span>
+              <span className={cx('tnum text-[16px] font-semibold', tone)}>{counts[id]}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div role="group" aria-label="View" className="flex shrink-0 rounded-lg bg-bg-1 p-1 text-[13px]">
+          {[{ label: 'List', Icon: List, value: true }, { label: 'Table', Icon: Table2, value: false }].map(({ label, Icon, value }) => (
+            <button type="button" key={label} aria-pressed={list === value} className={cx('flex min-h-8 items-center gap-1.5 rounded-md px-2.5',
+              list === value ? 'bg-bg-2 font-medium text-fg' : 'text-fg-3 hover:text-fg')}
+              onClick={() => {
+                setList(value);
+                writeJson('hydor.experiments.list', value);
+                if (sort && (sort.by.startsWith('p:') || sort.by.startsWith('m:'))) changeSort(null);
+              }}>
+              <Icon size={14} />{label}
+            </button>
+          ))}
+        </div>
+        <div className="relative min-w-32 flex-1 sm:max-w-60">
           <Search size={14} className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-fg-3" />
-          <input value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find a run" className={cx(inputCls, 'h-8 pl-8 text-[13px]')} />
+          <input value={find} onChange={(e) => setFind(e.target.value)} type="search" aria-label="Find a run" placeholder="Find a run" className={cx(inputCls, 'pl-8 text-[16px] sm:text-[13px]')} />
         </div>
         <Button ref={filterRef} size="sm" variant="ghost" icon={<ListFilter size={14} />} onClick={() => setMenu((o) => !o)}>
           Filter
         </Button>
         <Popover anchor={filterRef} open={menu} onClose={() => setMenu(false)} width={240} title="Filter" sheet>
           <MenuLabel>Status</MenuLabel>
-          {STATUS.map((s) => (
+          <MenuItem checked={status === 'going'} onClick={() => setStatus('going')}>Running and waiting</MenuItem>
+          {statuses.map((s) => (
             <MenuItem key={s.id} checked={status === s.id} onClick={() => setStatus(s.id)}>
-              {s.label}
+              {s.id === 'all' ? 'Every run' : s.label}
             </MenuItem>
           ))}
           {places.length > 1 && (
@@ -388,8 +420,26 @@ function RunsTab({ group, runs, earlierToo, onEarlierToo, placeOf, picked, onPic
             </MenuItem>
           )}
         </Popover>
-        <ColumnsMenu runs={runs} columns={columns} onChange={changeColumns} onReset={() => changeColumns(null)} />
-        {filtered && (
+        {!list && <ColumnsMenu runs={runs} columns={columns} onChange={changeColumns} onReset={() => changeColumns(null)} />}
+        {stand.folded.length > 0 && !archived && (
+          <button type="button" aria-pressed={earlierToo} onClick={() => onEarlierToo(!earlierToo)}
+            className={cx('min-h-8 rounded-lg px-2 text-[12px] hover:bg-bg-1', earlierToo ? 'bg-accent-soft text-accent' : 'text-fg-3')}>
+            {earlierWords(stand.folded.length)}
+          </button>
+        )}
+        {onTable && (
+          <Button size="sm" variant="secondary" className="ml-auto max-sm:hidden" icon={<Table2 size={14} />} onClick={onTable}>
+            Make a table
+          </Button>
+        )}
+      </div>
+      {filtered && (
+        <div className="mb-2 flex flex-wrap items-center gap-2 text-[12px] text-fg-2">
+          {status === 'going' && <span>Running and waiting</span>}
+          {where !== 'all' && <span translate={where === 'local' ? undefined : 'no'}>{places.find(([id]) => id === where)?.[1] ?? where}</span>}
+          {starred && <span>Starred</span>}
+          {earlierToo && <span>Earlier attempts too</span>}
+          {archived && <span>Archived</span>}
           <button
             type="button"
             onClick={() => {
@@ -400,14 +450,15 @@ function RunsTab({ group, runs, earlierToo, onEarlierToo, placeOf, picked, onPic
               setArchived(false);
               onEarlierToo(false);
             }}
-            className="flex h-8 items-center gap-1 rounded-lg px-2 text-[12.5px] text-accent hover:bg-accent-soft"
+            aria-label="Clear filters" className="flex min-h-7 items-center gap-1 rounded-lg bg-accent-soft px-2 text-[12.5px] text-accent"
           >
-            <X size={13} /> {`${table.rows.length} shown`}
+            <X size={13} /> {`${visible.length} shown`}
           </button>
-        )}
-      </div>
+        </div>
+      )}
       <RunsTable
-        runs={table.rows}
+        list={list}
+        runs={visible}
         earlier={table.earlier}
         unfolded={table.open}
         columns={columns}
@@ -597,21 +648,13 @@ function Experiment(props: Parameters<typeof ExperimentView>[0]) {
   const hasParams = base.length >= 2 && differingParams(base).length > 0;
   const at: ExperimentTab = tab === 'params' && !hasParams ? 'runs' : tab;
 
-  const pickTab = (t: ExperimentTab) => {
-    try {
-      localStorage.setItem(TAB_KEY, t);
-    } catch {}
-    onTab(t);
-  };
-
-  const counts = countWords(stand);
+  const findings = useFindings(group);
   const lastAt = runs.reduce((t, r) => Math.max(t, r.createdAt, r.startedAt ?? 0, r.endedAt ?? 0), 0);
-  if (lastAt) counts.push(`last run ${ago(lastAt)}`);
 
   const title = group === '' ? 'Runs without an experiment' : info?.title || group;
   const description = info?.description ?? '';
 
-  // "More" for a description longer than three lines.
+  // "More" for a description longer than two lines.
   const descRef = useRef<HTMLParagraphElement>(null);
   const [long, setLong] = useState(false);
   const [open, setOpen] = useState(false);
@@ -645,8 +688,8 @@ function Experiment(props: Parameters<typeof ExperimentView>[0]) {
   const canTable = !!group && base.some((r) => r.status === 'done' && !r.machine);
 
   return (
-    <div className="min-w-0">
-      <div className="px-5 pt-4">
+    <div className="mx-auto min-w-0 max-w-[1440px] pb-6">
+      <div className="px-3 pt-4 sm:px-5 sm:pt-5">
         <div className="flex items-start gap-2">
           {onBack && (
             <IconButton label="Back" onClick={onBack} className="-ml-2 shrink-0">
@@ -654,22 +697,12 @@ function Experiment(props: Parameters<typeof ExperimentView>[0]) {
             </IconButton>
           )}
           <div className="min-w-0 flex-1">
-            {group !== '' && (
-              <div className="flex min-w-0 items-center gap-1.5 text-[11.5px] text-fg-3">
-                {info?.category && (
-                  <>
-                    <span translate="no" className="truncate tracking-wide uppercase">
-                      {info.category}
-                    </span>
-                    <span>·</span>
-                  </>
-                )}
-                <span translate="no" className="truncate font-mono">
-                  {group}
-                </span>
-              </div>
-            )}
-            <h2 translate={group === '' ? undefined : 'no'} className="text-[18px] leading-snug font-semibold">
+            <div className="mb-1 flex min-w-0 items-center gap-2 text-[12px] text-fg-3">
+              {info?.category && <span translate="no" className="truncate font-medium text-accent">{info.category}</span>}
+              {group && group !== title && <span translate="no" title={group} className="truncate font-mono">{group}</span>}
+              {!!lastAt && !loading && <span className="ml-auto shrink-0 max-sm:hidden">{`last run ${ago(lastAt)}`}</span>}
+            </div>
+            <h2 translate={group === '' ? undefined : 'no'} className="text-[19px] leading-snug font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-[22px]">
               {title}
             </h2>
           </div>
@@ -721,8 +754,8 @@ function Experiment(props: Parameters<typeof ExperimentView>[0]) {
           </Popover>
         </div>
         {description && (
-          <div className={cx('mt-1', onBack && 'pl-8')}>
-            <p ref={descRef} translate="no" className={cx('max-w-[820px] text-[13px] leading-snug whitespace-pre-line text-fg-2', !open && 'line-clamp-3')}>
+          <div className="mt-1.5">
+            <p ref={descRef} translate="no" className={cx('max-w-[90ch] text-[13.5px] leading-relaxed whitespace-pre-line text-fg-2 [overflow-wrap:anywhere]', !open && 'line-clamp-2')}>
               {description}
             </p>
             {(long || open) && (
@@ -732,7 +765,6 @@ function Experiment(props: Parameters<typeof ExperimentView>[0]) {
             )}
           </div>
         )}
-        {group !== '' && <LineageLines group={group} info={info} groups={groups} onOpen={onOpenExperiment} className={onBack ? 'pl-8' : undefined} />}
         {archivedAt && (
           <p className={cx('mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-fg-2', onBack && 'pl-8')}>
             <span>This experiment is archived: it is out of the list.</span>
@@ -741,25 +773,17 @@ function Experiment(props: Parameters<typeof ExperimentView>[0]) {
             </Button>
           </p>
         )}
-        {!loading && <ExperimentFindings group={group} runs={runs} className={onBack ? 'pl-8' : undefined} />}
-        <p className={cx('mt-1.5 min-h-[18px] text-[12px] text-fg-3', onBack && 'pl-8')}>
-          {!loading &&
-            counts.filter(Boolean).map((c, i) => (
-              <Fragment key={i}>
-                {i > 0 && (i === 1 && stand.folded.length ? ' ' : ' · ')}
-                <span>{c}</span>
-              </Fragment>
-            ))}
-        </p>
       </div>
 
-      <div className="mt-2 border-b border-line px-5">
+      <div className="mt-3 border-b border-line px-2 sm:px-4">
         <Tabs
           dense
+          fold
           value={at}
-          onChange={pickTab}
+          onChange={onTab}
           options={[
             { value: 'runs', label: 'Runs', count: stand.rows.length },
+            ...(group ? [{ value: 'findings' as const, label: 'Findings', count: findings.data?.findings.length }] : []),
             { value: 'charts', label: 'Charts' },
             ...(hasParams ? [{ value: 'params' as const, label: 'Hyperparameters' }] : []),
           ]}
@@ -771,7 +795,13 @@ function Experiment(props: Parameters<typeof ExperimentView>[0]) {
           <Throbber />
         </div>
       )}
-      {!loading && at === 'runs' && <RunsTab group={group} runs={runs} earlierToo={earlierToo} onEarlierToo={setEarlierToo} placeOf={placeOf} picked={picked} onPick={onPick} onPickMany={onPickMany} onOpenRun={onOpenRun} colorOf={shown.colorOf} />}
+      {!loading && at === 'findings' && (
+        <div className="grid items-start gap-6 px-4 py-5 sm:px-5 xl:grid-cols-[minmax(0,1fr)_minmax(260px,32%)]">
+          <ExperimentFindings group={group} runs={runs} result={findings} />
+          <LineageLines group={group} info={info} groups={groups} onOpen={onOpenExperiment} />
+        </div>
+      )}
+      {!loading && at === 'runs' && <RunsTab onTable={canTable ? onTable : undefined} group={group} runs={runs} earlierToo={earlierToo} onEarlierToo={setEarlierToo} placeOf={placeOf} picked={picked} onPick={onPick} onPickMany={onPickMany} onOpenRun={onOpenRun} colorOf={shown.colorOf} />}
       {!loading && at === 'charts' && <ChartsTab runs={base} ordered={ordered} picked={picked} shown={shown} wide={wide} />}
       {!loading && at === 'params' && <Params runs={base} onOpenRun={onOpenRun} onTable={onTable} canTable={canTable} onCompare={onCompare} />}
 

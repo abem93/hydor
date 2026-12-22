@@ -28,21 +28,21 @@ Wenn du die Seite zum ersten Mal öffnest, zeigt dir ein kurzer Rundgang für Ne
 Auf dem Computer bleibt die linke Spalte sichtbar, wenn du Experimente, Evaluationen und Läufe öffnest.
 
 - Wähle unter **Projekte** ein Projekt aus, um in der **Übersicht** nur dessen Läufe zu sehen. Mit **Alle Projekte** hebst du den Projektfilter auf. Wenn du das Projekt wechselst, wird das Suchfeld für Läufe geleert und der Statusfilter auf **Alle Läufe** zurückgesetzt.
-- Unter **Rechenleistung** siehst du, wie viele Läufe aktiv sind und wie viele in der Warteschlange stehen. Eine Anzeige pro GPU dieses Computers zeigt die Speicherbelegung.
+- **Rechenleistung** bleibt unten in der Seitenleiste sichtbar und zeigt dir, wie viele Läufe aktiv sind und wie viele warten. Klicke auf **Rechenleistung**, um die Anzeigen für den GPU-Speicher ein- oder auszuklappen.
   - Eine Anzeige hat die Akzentfarbe, wenn einer deiner Läufe die GPU belegt.
   - Zeige auf eine, um zu sehen, wie ausgelastet sie ist und welcher Lauf sie belegt; klicke darauf, um diesen Lauf zu öffnen.
   - Wenn du die [GPU-Stunden der Agenten begrenzt](#what-agents-may-use-gpu-hours) und mehr als vier Fünftel des Limits verbraucht sind, weist eine Zeile unter den GPUs darauf hin: „Agenten: 92 von 100 GPU-Stunden in sieben Tagen“.
-- **Experiment finden** filtert die Liste nach deiner Eingabe: Titel, Beschreibung und Kategorie eines Experiments, was es verändert und was es gelernt hat, sein Name sowie die Namen und Befehle seiner Läufe. Ein Experiment, das nur über seine Läufe passt, nennt die Anzahl („3 Läufe passen“).
+- Oben in der Seitenleiste durchsucht **Experiment finden** den Namen, den Titel, die Beschreibung und die Kategorie eines Experiments sowie seine Änderungen und Erkenntnisse. Die Suche berücksichtigt auch die Namen und Befehle der Läufe. Passen nur die Läufe zur Suche, siehst du die Zahl der Treffer („3 Läufe passen“).
 - Wenn du ein Experiment, einen Lauf oder eine Evaluation öffnest, erscheint in der linken Spalte der Link **Übersicht**. Darüber kommst du zur Liste der Läufe zurück.
-- **Evaluationen**, wenn du welche hast, mit ihren neuesten Ergebnissen ([Evaluationen](#evaluations-keeping-score-the-same-way)).
+- Klicke auf **Evaluationen**, um deine Evaluationen und ihre neuesten Ergebnisse ein- oder auszuklappen (siehe [Evaluationen](#evaluations-keeping-score-the-same-way)).
 - Klicke in der nach Kategorien gruppierten Liste auf ein Experiment, um es zu öffnen. Hier findest du auch die archivierten Experimente.
 
 Die Experimente in der Spalte funktionieren so:
 
-- Jede Kategorie hat eine kleine Überschrift, wobei die Kategorie mit dem neuesten Lauf zuerst steht. Experimente ohne Kategorie stehen unter **Weitere Experimente**, und solange keines eine Kategorie hat, gibt es gar keine Überschriften.
+- Klicke auf eine Kategorie, um ihre Experimente ein- oder auszuklappen. Die Kategorie mit dem neuesten Lauf steht oben. Experimente ohne Kategorie stehen unter **Weitere Experimente**. Hat keines eine Kategorie, stehen sie unter **Experimente**.
 - Jedes Experiment zeigt seinen Titel und darunter, wie viele Läufe es hat und wie viele davon laufen („6 Läufe · 1 läuft“) oder wann sein letzter Lauf war („23 Läufe · vor 2 Std.“).
 - In einer Kategorie steht das Experiment mit dem neuesten Lauf zuerst.
-- Ein Experiment, das auf einem anderen aufbaut, steht darunter, eine Stufe eingerückt, in der Reihenfolge der Liste (siehe [Auf anderen aufbauende Experimente](#experiments-built-on-others)).
+- Experimente, die auf einem anderen aufbauen, stehen unter diesem Experiment (siehe [Auf anderen aufbauende Experimente](#experiments-built-on-others)). Der Baum enthält alle Experimente. Die Liste rückt sie höchstens zwei Stufen ein.
 - **Läufe ohne Experiment** ist der letzte Eintrag, wenn es solche Läufe gibt.
 
 ### Die Übersicht
@@ -70,16 +70,16 @@ Startet ein Agent in einer Antwort mehrere einzelne Läufe, siehst du unter **Ex
 
 ## Die Seite eines Experiments
 
-Öffne ein Experiment in der nach Kategorien geordneten Liste links oder über eine Karte unter **Experimente** in der **Übersicht**. Oben auf der Seite findest du folgende Angaben.
+Öffne ein Experiment in der nach Kategorien geordneten Liste links oder über eine Karte unter **Experimente** in der **Übersicht**.
 
-- **Seine Namen**: seine Kategorie und sein Name (der Name, den seine Läufe tragen, so wie du ihn bei **Experiment** eingegeben hast), dann sein Titel in großen Buchstaben und seine Beschreibung. Bei einer Beschreibung, die länger als drei Zeilen ist, gibt es **Mehr**.
-- **Worauf es aufbaut**, wenn das Experiment auf einem anderen aufbaut (siehe [Experimente, die auf anderen aufbauen](#experiments-built-on-others)): **Baut auf** und der Titel des übergeordneten Experiments, **Änderungen:** und **Gelernt:** mit dem, was geschrieben wurde, und **Darauf aufgebaut:** mit den Experimenten, die darauf aufbauen. Die Titel sind Links; jede Zeile erscheint nur, wenn es etwas zu sagen gibt.
-- **Was wurde gefunden**: die Erkenntnisse, die deine Agenten festgehalten haben und deren Beleg einer der Läufe des Experiments ist, oder eine Ergebnistabelle dazu.
-  - Jede steht in einer Zeile mit **Bestätigt**, **Widerlegt**, **Unklar** oder **Öffnen**, so wie das [Memory](/guide/memory) des Projekts sie zeigt, dazu was sie besagt und was gelernt wurde.
-  - Die neuesten drei werden angezeigt; mit **N mehr** siehst du die übrigen, und eine Erkenntnis, die durch eine spätere ersetzt wurde, wird nicht angezeigt. Ein Tippen öffnet sie im Memory ihres Projekts.
-  - Wenn Läufe fertig sind und keine Erkenntnis sie nennt, steht dort eine unauffällige Zeile „Noch keine Erkenntnis sagt, was dieses Experiment gezeigt hat“ mit **Agenten bitten, den Text zu schreiben**: Die Startseite öffnet sich mit der geschriebenen, aber nicht gesendeten Anfrage, im Ordner des letzten Laufs.
-- **Eine Zeile mit Zahlen**: „9 Läufe + 6 frühere Versuche · 1 läuft · 2 warten · 5 fertig · 1 fehlgeschlagen · letzter Lauf vor 2 Std.“ (nur das, was größer als null ist). Angezeigte Läufe werden mitgezählt; [frühere Versuche](#the-runs-table) und archivierte Läufe nicht.
-- **Rechts ein ⋯-Menü**, **Dieses Experiment**, mit den folgenden Optionen.
+- Oben siehst du die Kategorie, den Namen, den du unter **Experiment** eingegeben hast, den Titel und die Beschreibung. Auf dem Computer steht dort auch, wann der letzte Lauf war. Mit **Mehr** liest du eine längere Beschreibung über die ersten zwei Zeilen hinaus.
+- Bei Experimenten mit Namen zeigt der Tab **Erkenntnisse** die Verbindung zu anderen Experimenten (siehe [Experimente, die auf anderen aufbauen](#experiments-built-on-others)). **Baut auf** führt zum übergeordneten Experiment. Unter **Änderungen:** und **Gelernt:** steht, was festgehalten wurde. Unter **Darauf aufgebaut:** findest du Links zu den Experimenten, die darauf aufbauen. Jeder Eintrag erscheint, wenn es dazu etwas gibt.
+- Im selben Tab findest du Erkenntnisse, die sich auf einen Lauf des Experiments oder eine Ergebnistabelle aus seinen Läufen stützen.
+  - Du siehst die vollständige Aussage, was daraus gelernt wurde und die Bewertung (**Bestätigt**, **Widerlegt**, **Unklar** oder **Offen**), wie im [Memory](/guide/memory) des Projekts.
+  - Zuerst siehst du die drei neuesten Erkenntnisse. Mit **N mehr** blendest du die übrigen ein. Ersetzte Erkenntnisse erscheinen nicht mehr in der Liste. Klicke auf eine Erkenntnis, um sie im Memory zu öffnen.
+  - Gibt es noch keine Erkenntnisse, steht dort „Noch keine Erkenntnis sagt, was dieses Experiment gezeigt hat“. Wenn Memory aktiv ist und mindestens ein erfolgreicher, nicht archivierter Lauf vorliegt, öffnet **Agenten bitten, sie zu schreiben** einen Entwurf, den du abschicken kannst.
+- Klicke im Tab **Läufe** auf die Zahl über der Tabelle, etwa **+ 6 frühere Versuche**. So erscheinen [frühere Versuche](#the-runs-table) in eigenen Zeilen. Ein weiterer Klick klappt sie wieder ein.
+- Über die Schaltfläche ⋯ rechts öffnest du **Dieses Experiment**.
 
 Das ⋯-Menü bietet:
 
@@ -91,44 +91,44 @@ Das ⋯-Menü bietet:
 
 Wenn du ein Experiment archivierst, verschwindet es aus der Liste und der **Übersicht**. Dabei wird nichts gelöscht. Öffne **Archiviert · N** in der Spalte (auf dem Smartphone unter **Experimente**) und wähle **Wiederherstellen**. Auch wenn du darin einen Lauf startest, erscheint das Experiment wieder. Auf dem Smartphone führt der Pfeil neben dem Titel zurück.
 
-Darunter liegen drei Tabs: **Ausführungen** (mit der Anzahl), **Diagramme** und **Hyperparameter** (sobald das Experiment zwei oder mehr Läufe hat, die sich in einem Hyperparameter unterscheiden). Der Tab, den du zuletzt gewählt hast, öffnet sich beim nächsten Mal zuerst, auf diesem Gerät.
+Unter dem Kopfbereich findest du **Läufe** (mit der Anzahl der Läufe), **Erkenntnisse** (bei Experimenten mit Namen), **Diagramme** und **Hyperparameter** (sobald sich mindestens zwei Läufe in einem Hyperparameter unterscheiden). Auf diesem Gerät öffnet sich beim nächsten Mal der zuletzt gewählte Tab.
 
 ### Die Lauftabelle
 
-Der Tab **Ausführungen** listet die Läufe des Experiments als Tabelle auf, jeweils eine Zeile pro Lauf.
+Klicke im Tab **Läufe** auf eine Zahl, um nach dem zugehörigen Status zu filtern. **Läuft** zählt auch gerade startende Läufe, **Warten** auch Läufe in der Warteschlange. Weitere Optionen sind **Fehlgeschlagen oder verloren**, **Fertig** und **Angehalten**. Mit **Alle Läufe** hebst du den Statusfilter auf.
 
 ![Der Tab „Ausführungen“: eine Zeile pro Lauf mit Status, Metrikspalten, Hyperparametern, Laufzeit und Start, ein Lauf mit Stern steht zuerst](images/experiments-runs.webp)
 
-Eine Zeile enthält:
+Wähle **Liste** für eine kompakte Ansicht der wichtigsten Metriken oder **Tabelle** für Spalten mit Metriken und Hyperparametern.
 
-- einen Stern, den Namen und den Status („Läuft 54 %“, „Fertig“, „Fehlgeschlagen“, „Wartet auf eine GPU“; zeige auf einen wartenden Status, um den Grund zu sehen);
-- eine Spalte für jede Metrik (ihr letzter Wert; der beste jeder Spalte fett) und für jeden Hyperparameter;
-- **Laufzeit** und **Begonnen**;
-- wenn die Läufe des Experiments an mehr als einem Ort liegen, eine Spalte **Wo**, die den Ort nennt.
+- Neben dem Stern und dem Namen eines Laufs steht sein Status. Soweit bekannt, siehst du hier auch den Fortschritt, die geschätzte Restzeit und den Grund für eine Wartezeit oder einen Fehler.
+- In der **Tabelle** steht in jeder Metrikspalte der letzte Wert. Der beste Wert der Spalte ist fett markiert. Jeder Hyperparameter hat ebenfalls eine Spalte.
+- **Laufzeit** und **Begonnen** zeigen, wie lange der Lauf gedauert hat und wann er gestartet ist.
+- Die Spalte **Wo** erscheint, wenn die Läufe des Experiments an mehreren Orten ausgeführt werden.
 
-Die Reihenfolge ist: zuerst die Läufe, die gerade laufen, dann die wartenden in der Reihenfolge, in der sie starten, dann die beendeten, die neuesten zuerst. Klicke auf den Namen einer Spalte, um danach zu sortieren. Bei einer Metrik steht beim ersten Klick der beste Wert oben; klicke erneut, um die Reihenfolge umzukehren, und ein drittes Mal, um zu dieser Reihenfolge zurückzukehren. Die Tabelle lässt sich seitlich scrollen, und das Kontrollkästchen und der Name jedes Laufs bleiben sichtbar.
+Läufe mit Stern stehen oben. Innerhalb der markierten und unmarkierten Läufe kommen die aktiven zuerst, dann die wartenden in der Reihenfolge der Warteschlange und danach die beendeten, die neuesten zuerst. Klicke auf eine Spaltenüberschrift, um danach zu sortieren. Bei einer Metrik steht beim ersten Klick der beste Wert oben. Ein zweiter Klick kehrt die Reihenfolge um, ein dritter stellt die Standardsortierung wieder her. Auf breiten Bildschirmen kannst du die Tabelle seitlich scrollen. Namen und Kontrollkästchen bleiben dabei sichtbar.
 
 - **Versuche.** Ein Lauf, der fehlgeschlagen ist, verloren ging oder angehalten und erneut gestartet wurde, teilt sich eine Zeile mit dem späteren Lauf: dem neuesten, mit einem Chip wie **4. Versuch**.
   - Er gilt als erneut gestartet, wenn du **Erneut ausführen** verwendet hast, wenn ein Agent angegeben hat, welchen Lauf er ersetzt, oder wenn nach dem Ende genau derselbe Befehl, derselbe Ordner, derselbe Seed und dieselben Einstellungen eingereiht wurden. Wohin die Läufe schreiben und von welchem Checkpoint sie weitermachen, zählt nicht.
   - Tippe auf den Chip, um die früheren Versuche darunter aufzuklappen, jeweils mit ihrem Status und in wenigen Worten dem Grund, warum sie endeten; tippe erneut, um sie zuzuklappen.
   - Ein abgeschlossener Lauf, der erneut ausgeführt wird, ist eine Wiederholung, kein Versuch: Beide behalten ihre Zeilen.
 - **Sterne.** Tippe auf den Stern links von einem Lauf, um die Läufe zu markieren, die zählen. Läufe mit Stern stehen zuerst und kommen in den Diagrammen als Erste. Die Seite eines Laufs hat denselben Stern.
-- **Notizen.** Eine Notiz, die du oder ein Agent zu einem Lauf geschrieben hat („der Tokenizer-Fehler war in diesem noch drin“), erscheint als zweite Zeile unter seinem Namen; bei einem Agenten steht zuerst **Agent:**. Schreibe oder ändere sie auf [der Seite des Laufs](#a-runs-page).
+- **Notizen.** Klappe die Notiz unter dem Namen eines Laufs auf, um den ganzen Text zu lesen. Stammt sie von einem Agenten, beginnt sie mit **Agent:**. Schreiben oder bearbeiten kannst du sie auf [der Seite des Laufs](#a-runs-page).
 
-Über der Tabelle:
+Die Zahlen berücksichtigen deine Suche und die Filter **Wo**, **Mit Stern**, **Auch frühere Versuche** und **Archiviert**. Jede Zahl gibt an, wie viele Hauptzeilen zum jeweiligen Status passen. Frühere Versuche zählen einzeln, wenn sie in eigenen Zeilen stehen.
 
 - **Lauf finden** durchsucht die Namen, Notizen, Befehle und Tags der Läufe (ein Treffer in einem früheren Versuch klappt seine Zeile auf).
-- **Filtern**: nach **Status** (**Alle Läufe**, **Aktive und wartende Läufe**, **Fertig**, **Fehlgeschlagen oder verloren**, **Angehalten**), bei Läufen an mehr als einem Ort nach **Wo**, und unter **Anzeigen**:
+- Wähle unter **Filtern** einen **Status**, etwa **Alle Läufe** oder **Aktive und wartende Läufe**. Bei Läufen an mehreren Orten kannst du nach **Wo** filtern. Weitere Optionen findest du unter **Anzeigen**.
   - **Mit Stern**;
   - **Auch frühere Versuche** (jeder Lauf in einer eigenen Zeile, auch in den Diagrammen und bei Hyperparameter);
   - **Archiviert** (die beiseitegelegten Läufe, jeweils mit **Wiederherstellen**).
 
   Solange eine Suche oder ein Filter aktiv ist, hebt **× N angezeigt** ihn auf.
-- **Spalten**: Hake die Metriken und Hyperparameter an, die angezeigt werden sollen (ein Feld findet sie; ein Hyperparameter, der sich zwischen den Läufen unterscheidet, trägt **Unterscheidet sich**). **Zurücksetzen** kehrt zu den Spalten zurück, die die Seite gewählt hat: die Metriken, die am meisten über die Läufe aussagen, und die Hyperparameter, die sich unterscheiden. Jedes Experiment behält seine eigenen Spalten auf diesem Gerät.
+- Lege in der **Tabelle** unter **Spalten** fest, welche Metriken und Hyperparameter du sehen willst. Über das Suchfeld findest du eine Spalte. **Unterscheidet sich** kennzeichnet Hyperparameter, deren Werte zwischen den Läufen variieren. **Zurücksetzen** stellt die Standardspalten wieder her. Jedes Experiment behält seine Auswahl auf diesem Gerät.
 
 Klicke auf eine Zeile, um den Lauf zu öffnen. Setze Häkchen, um Läufe zu vergleichen oder auf mehrere gleichzeitig etwas anzuwenden (siehe [Läufe vergleichen](#compare-runs)). Die Tabelle zeigt 50 Zeilen; **N weitere anzeigen** zeigt den Rest.
 
-Wenn du einen Lauf archivierst, verschwindet er aus der Tabelle, den Diagrammen, den Zählungen und den Zahlen der Spalte, ohne dass etwas gelöscht wird. Archiviere ihn über das ⋯-Menü des Laufs oder über die Leiste unten.
+Archivierst du einen Lauf, verschwindet er aus der normalen Tabelle und ihren Statuszahlen sowie aus den Diagrammen und Spaltenstatistiken. Über **Filtern** → **Archiviert** siehst du archivierte Läufe. Archiviere einen Lauf über sein ⋯-Menü oder die Leiste unten.
 
 - Eine archivierte Zeile nimmt ihre früheren Versuche mit.
 - Ein Lauf, der noch nicht beendet ist, wird nicht archiviert: Halte ihn zuerst an.
@@ -593,13 +593,13 @@ Darunter befinden sich drei Tabs: **Übersicht**, **Diagramme** (mit der Anzahl 
 
 ### Übersicht
 
-Die **Übersicht** enthält:
+Klappe in der **Übersicht** den Bereich **Reproduzierbarkeit** auf, um Code, Befehl und Umgebung zu sehen. Er ist beim Öffnen der Seite eingeklappt.
 
 - **Wo es zuerst schiefging**, an erster Stelle, bei einem Lauf, der fehlgeschlagen ist oder verschwunden ist, wenn sein Protokoll es zeigt: den ersten Python-Traceback (mit seiner letzten Zeile) oder die erste Zeile mit einem Fehler, einige Zeilen drumherum und **Protokoll öffnen bei Zeile N**, was das Protokoll ab dort zeigt.
   - „Nicht genügend Speicher“ wird nur dann als Grund genannt, wenn das Protokoll oder der Computer es sagt: „Auf GPU 2 war nicht genügend Speicher vorhanden: Er hatte 21,8 von 24 GB erreicht, und ein anderes Programm belegte dort beim Start 9,1 GB“.
   - Ein Lauf, der ohne dieses Anzeichen beendet wurde, meldet „Er wurde beendet (Exit-Code 137)“.
 - **Wie er endete**: die letzten Zeilen seines Protokolls und **Protokoll öffnen** (entfällt, wenn es dieselben Zeilen sind).
-- **Wichtige Metriken**: eine Kachel für jede von bis zu sechs Metriken, die zeigen, wie gut er abschneidet (nie Verwaltungswerte wie die Lernrate oder Token-Zahlen), mit dem letzten Wert, dem besten, wenn er abweicht, und einer kleinen Kurve. Klicke auf eine Kachel, um den Tab **Diagramme** bei dieser Metrik zu öffnen.
+- Unter **Neueste Ergebnisse** siehst du bis zu sechs Metriken, an denen du erkennst, wie gut der Lauf abschneidet. Jede Kachel zeigt den letzten Wert, bei Abweichung auch den besten Wert und, falls vorhanden, eine Kurve. Klicke auf eine Kachel mit Kurve, um die Metrik im Tab **Diagramme** zu öffnen.
   - Ein beendeter Lauf eines Experiments, das auf einem anderen aufbaut, gibt außerdem unter jeder Zahl, die auch der beste Lauf des übergeordneten Experiments hat, an, wie weit er darüber oder darunter liegt (**+0,012 über dem Vorgänger** oder **0,5 unter dem Vorgänger**: grün, wenn es besser ist, und rot, wenn es schlechter ist).
   - Ein Klick darauf öffnet diesen Lauf.
 - **Hyperparameter**: die, die er erhalten hat oder die aus seinem Befehl gelesen wurden (ein Feld hilft, einen zu finden, wenn es viele sind).
@@ -727,7 +727,7 @@ Eine Arbeitslinie liest sich als Baum von Experimenten, die jeweils auf einem an
 - die eine Sache, die es dagegen **ändert** (höchstens 200 Zeichen);
 - was es **gelernt** hat (höchstens 400, geschrieben, sobald seine Läufe seine Frage beantwortet haben, mit ihren Zahlen).
 
-Ein Experiment, das auf einem anderen aufbaut, steht in der Spalte darunter, und auf seiner Seite steht **Baut auf** dem Elternteil, mit **Änderungen:**, **Gelernt:** und **Darauf aufgebaut:**.
+Ein Experiment, das auf einem anderen aufbaut, steht in der Seitenleiste darunter. **Baut auf**, **Änderungen:**, **Gelernt:** und **Darauf aufgebaut:** findest du im Tab **Erkenntnisse**.
 
 Das Elternteil muss ein vorhandenes Experiment sein, und die Elternteile dürfen nicht zum Experiment selbst zurückführen: Du wirst benachrichtigt, wenn sie es täten. Wer sie festlegt:
 
@@ -738,7 +738,7 @@ Der Gewinn gegenüber dem Elternteil wird von der App berechnet, nicht von einem
 
 - Die Referenz des Elternteils ist sein bester abgeschlossener Lauf bei der Metrik (ein Lauf, den du archiviert hast, zählt nicht).
 - Was besser ist, wird wie überall in Experimenten entschieden: nach der Angabe des Laufs selbst, sonst nach dem Namen der Metrik (ein niedrigerer Loss ist besser).
-- Die Seite eines Laufs zeigt den Gewinn unter seinen wichtigsten Metriken, und die Nachricht, die eine Sitzung erhält, wenn ihr Lauf endet, enthält ihn bei der ersten Zahl.
+- Auf der Seite des Laufs steht der Unterschied unter **Neueste Ergebnisse**. In der Nachricht, die die Sitzung nach dem Ende des Laufs erhält, steht er bei der ersten Zahl.
 - Die Antworten an die Agenten (experiment_get und experiment_list) enthalten das Elternteil, was es ändert und gelernt hat, die darauf aufgebauten Experimente und den Gewinn mit dem Referenzlauf.
 - Experimente, denen nie ein Elternteil gegeben wurde, funktionieren wie zuvor.
 
@@ -1169,14 +1169,14 @@ Sweeps funktionieren: Jeder Lauf ist ein Job. Läufe dort zählen nicht zu den G
 
 Auf schmalen Bildschirmen ersetzt die Projektauswahl in der **Übersicht** die linke Spalte. Klappe **Rechenleistung** auf, um die Warteschlange und die GPUs zu sehen. Klappe unten auf der Seite **Experimente** auf. Dort findest du **Experiment finden** und **Archiviert · N**. Der Zurück-Pfeil führt dich aus einem Experiment, einer Evaluation oder einem Lauf zurück.
 
-- Die Tabelle der Läufe scrollt seitwärts, wobei das Kontrollkästchen und der Name jedes Laufs sichtbar bleiben.
+- Auf dem Smartphone stehen die Angaben zu jedem Lauf in seiner Zeile untereinander.
 - Die Läufe in den Diagrammen sind eine Reihe von Chips darüber, und die **Glättung** befindet sich im Menü **Diagrammoptionen**.
 - Das Protokoll eines Laufs bricht auf die Breite des Bildschirms um, und **Folgen** funktioniert wie auf einem Computer.
 - „Neuer Lauf“, „Vergleichen“ und die Tabellen öffnen sich vom unteren Bildschirmrand.
 
 ## Einen Agenten fragen
 
-- „Wie wechsle ich in den Experimenten von ‚Nach Status‘ zu ‚Nach Projekt‘ und sehe, welche Läufe mich brauchen?“
+- „Zeig mir die Erkenntnisse zu diesem Experiment und sag mir, warum seine Läufe noch warten.“
 - „Trainiere das auf einer kostenlosen GPU und sag mir Bescheid, wenn es fertig ist.“
 - „Starte dieses Training mit Regeln: Stoppe es, wenn val_loss nach Schritt 2.000 über 2,5 liegt oder wenn es bei 3 Messwerten hinter dem Baseline-Lauf zurückliegt, und sag mir Bescheid, wenn es in 2.000 Schritten kein neues Bestergebnis gibt.“
 - „Führe die Auswertung aus und lass sie eine Zeile in ihre Notify-Datei schreiben, sobald ein Checkpoint bewertet ist, damit du mir schon währenddessen Bescheid geben kannst.“

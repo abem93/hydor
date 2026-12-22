@@ -2709,12 +2709,12 @@ flowchart TD
 
 - **Records.** Each run keeps the commit and its changes, hyperparameters, seed, environment, log and metrics. What it prints again and again is drawn as curves, the most telling first; what it prints once is kept as values. It also shows how far the run has got with about how long is left.
 - The **Overview** opens **By status**. **Running now** shows live progress, estimated time left and metrics when available. **Needs you** collects failures, lost runs and runs waiting for approval. **Queued** shows what runs are waiting for. **Finished** includes stopped runs.
-- Choose **By project** to see each project's runs grouped by experiment. Select a project or search for runs in either view. Expand **Latest runs** for the sortable table or **Experiments** for the cards. The left column keeps the project filters, queue, GPUs, evaluations and experiments by category. On a phone, the project picker and **Compute** sit above the list.
+- Choose **By project** to see each project's runs grouped by experiment. Select a project or search for runs in either view. Expand **Latest runs** for the sortable table or **Experiments** for the cards. Search the left column for an experiment or expand a category or **Evaluations**. **Compute** keeps the queue and GPU meters at the bottom. On a phone, the project picker and **Compute** sit above the list.
 - **Titles and descriptions.** Every experiment has a **title, a short description and a category**.
   - They are written by the helper model soon after its first run (and again when it has twice the runs), by an agent that starts runs (experiment_describe) or by you (**Edit the title and description**).
   - They are found by the search box and **Find an experiment**.
 - **Built on another.** An experiment can be **built on another** (a parent, set by an agent with experiment_describe or by you in **Edit the title and description**), with the one thing it **changes** and what it **learned**.
-  - It stands under its parent in the column, and its page says **Built on**, **Changes:**, **Learned:** and **Built on this:**.
+  - The sidebar lists every generation below its parent, indenting up to two levels. Open **Findings** to follow links to the parent and subsequent experiments, see what changed and read what the runs showed.
   - A finished run's key metrics show how far they are over or under the parent's best finished run, worked out by the app: on the run's page, in the message a session gets when its run ends, and in experiment_get and experiment_list.
 - **Attempts.** A run that failed or was stopped and was started again shares one row with the later run ("4th attempt"; a tap unfolds the earlier ones). A run's page says which attempt it is and links either way.
 - **Star, note, archive.** Runs can be **starred** (the ones that count, first in the table and on the charts), given a **note** (yours or an agent's, experiment_note), and **archived**, one or many at once or a whole experiment. Archiving takes them out of the table, charts and counts and deletes nothing. The ticked runs can be starred, archived, stopped or deleted together.
@@ -2724,11 +2724,12 @@ flowchart TD
 
 ![The Runs tab: a row for each run with its status, metric columns, hyperparameters, runtime and start, and a starred run first](guide/images/experiments-runs.webp)
 
-- **An experiment's page has three tabs:**
-  - **Runs**: a table with a column per metric and per hyperparameter you choose (sortable, with the best of each column in bold, **Find a run**, **Filter**, **Columns**).
+- Each experiment has the following tabs.
+  - In **Runs**, select a status count to narrow the list. The counts follow your search and filters. Expand notes or earlier attempts in place. **List** shows progress, estimated time left, reasons for waits or failures, and the first metric with its curve when available. Choose **Table** and **Columns** for all the metrics and hyperparameters you want to compare. Sort by a heading, or use **Sort by** on a phone.
+  - **Findings** shows the full statements, verdicts and lessons for a named experiment. Select a finding to open its evidence in Memory.
   - **Charts**: a chart per metric over steps in sections (dev, train, Metrics, Other), up to 8 runs at once each keeping its colour, with **Smoothing**, a choice of X axis, a log scale, **Ignore outliers**, a drag to zoom and a bigger view with the numbers.
   - **Hyperparameters**: the best run, parallel coordinates, **Which hyperparameters matter** (ρ and η, a correlation, not proof) and each hyperparameter against a metric.
-- **A run's page** has **Overview** (key metrics with their curves, hyperparameters, values, details, code, command, environment and what happened), **Charts** and **Log**.
+- **A run's page** has **Overview** (progress, **Latest results**, hyperparameters, details and events, with code, command and environment under **Reproducibility**), **Charts** and **Log**.
   - Runs on this computer record what they used over time (GPU memory and use, processor and memory, under **System** on Charts) and the most of it.
 - **Try it first** (in New run, or experiment_try for agents) runs a command for 90 seconds and says whether it runs, what memory it used and how long the whole run should take. The memory is remembered for the same command.
 - **Experiment runs in a reply.** A single run opens directly. Multiple runs started together share one expandable summary with live counts. Open it to see the run names, timings, reported metrics and reasons for waits or failures. A shared wait explanation appears once. Select a row to open that run.

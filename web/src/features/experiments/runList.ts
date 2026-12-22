@@ -61,13 +61,19 @@ export function tableRows<T extends RunRecord>(runs: T[], stand: Standings<T>, f
   return { rows, earlier: stand.earlier, open };
 }
 
-/** The counts an experiment's header gives, each its own words (those of nothing left out). */
+/** The same buckets drive the counts and the rows opened by each status button. */
+export function runBucket({ status }: RunRecord) {
+  return status === 'starting' ? 'running' : status === 'queued' ? 'waiting' : status === 'lost' ? 'failed' : status;
+}
+
+export function runStatusCounts(rows: RunRecord[]) {
+  const counts = { all: rows.length, running: 0, waiting: 0, failed: 0, stopped: 0, done: 0 };
+  for (const r of rows) counts[runBucket(r)]++;
+  return counts;
+}
+
 export function countWords(stand: Standings<RunRecord>): string[] {
-  const n = (f: (r: RunRecord) => boolean) => stand.rows.filter(f).length;
-  const going = n((r) => r.status === 'running' || r.status === 'starting');
-  const waiting = n((r) => r.status === 'queued' || r.status === 'waiting');
-  const done = n((r) => r.status === 'done');
-  const failed = n((r) => r.status === 'failed' || r.status === 'lost');
+  const { running: going, waiting, done, failed } = runStatusCounts(stand.rows);
   return [
     stand.rows.length === 1 ? '1 run' : `${stand.rows.length} runs`,
     stand.folded.length ? earlierWords(stand.folded.length) : '',

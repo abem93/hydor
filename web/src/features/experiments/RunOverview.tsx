@@ -63,9 +63,6 @@ export function RunFilters({ view }: { view: Overview }) {
           </button>
         ))}
       </div>
-      <select className="xpo-select" aria-label="Run status" value={scope} onChange={(e) => setScope(e.target.value as Scope)}>
-        {scopes.map((key) => <option key={key} value={key}>{labels[key]} · {counts[key]}</option>)}
-      </select>
       <label className="xpo-search">
         <Search size={15} />
         <input type="search" aria-label="Find a run" placeholder="Find a run" value={query} onChange={(e) => setQuery(e.target.value)} spellCheck={false} />

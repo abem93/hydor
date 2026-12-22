@@ -1,7 +1,7 @@
 // Experiments, a section of its own on the rail: jobs that wait for a free GPU on any of your machines (or a cluster's
 // queue), run on their own, and are kept so you can compare them. The address says what shows: /experiments is the
 // Overview (runs by status or project), ?e=<experiment> one experiment (its runs,
-// charts and hyperparameters; ?e= alone is the runs without one), ?evaluation=<id> one evaluation (&score=<id> one of
+// charts, findings and hyperparameters; ?e= alone is the runs without one), ?evaluation=<id> one evaluation (&score=<id> one of
 // its scores), ?evolution=<id> one evolution (&try=<id> one of its tries), /experiments/<id> one run. A wide screen has
 // a sidebar with the queue, the GPUs, the evaluations and the experiments by category; a narrow one stacks the views.
 // Ticked runs (by their key) stay ticked from view to view, in a bar at the bottom to compare them, make a table, or
@@ -47,7 +47,7 @@ import { TableDialog, TablesList, type TableStart } from './TableDialog';
 import { EXPERIMENTS_TOUR } from './tour';
 
 const TAB_KEY = 'hydor.experiments.tab';
-const EXPERIMENT_TABS: ExperimentTab[] = ['runs', 'charts', 'params'];
+const EXPERIMENT_TABS: ExperimentTab[] = ['runs', 'charts', 'params', 'findings'];
 const RUN_TABS: RunTab[] = ['overview', 'charts', 'log'];
 /** Runs compared at once, at most (as many as the charts draw). */
 const MOST_COMPARED = 8;
@@ -247,6 +247,7 @@ export function ExperimentsPage() {
   let expTab: ExperimentTab = fromAddress ?? savedTab();
   // The Hyperparameters tab is there for 2 runs or more whose settings differ.
   const expRows = useMemo(() => standingsOf(expRuns).rows, [expRuns]);
+  if (!experiment && expTab === 'findings') expTab = 'runs';
   if (!fromAddress && expTab === 'params' && !(expRows.length >= 2 && differingParams(expRows).length)) expTab = 'runs';
   const onExpTab = (t: ExperimentTab) => {
     try {

@@ -28,21 +28,21 @@ The first time you open the page, a short tour written for people new to experim
 On a computer, the left column stays in view as you open experiments, evaluations and runs.
 
 - Under **Projects**, choose a project to see just its runs in the **Overview**. Choose **All projects** to clear the project filter. Switching projects clears the run search and resets the status filter to **All runs**.
-- **Compute** shows how many runs are active and how many are waiting in the queue. A meter shows memory use for each GPU on this computer.
+- **Compute** stays at the bottom of the sidebar. It shows how many runs are active and how many are waiting. Click **Compute** to collapse or expand the GPU memory meters.
   - A meter is in the accent colour when one of your runs holds it.
   - Point at one to see how busy it is and which run holds it; click it to open that run.
   - When you [limit agents' GPU hours](#what-agents-may-use-gpu-hours) and more than four fifths of the limit is used, a line under the GPUs says so: "Agents: 92 of 100 GPU hours in seven days".
-- **Find an experiment** filters the list by what you type: an experiment's title, description, category, what it changes and what it learned, its name, and the names and commands of its runs. One that matches only by its runs says how many ("3 runs match").
+- Near the top of the sidebar, **Find an experiment** searches experiment names, titles, descriptions, categories, what changed and what was learned, and the names and commands of their runs. When only the runs match, you see how many ("3 runs match").
 - When you open an experiment, run or evaluation, the **Overview** link appears in the left column. Click it to return to the list of runs.
-- **Evaluations**, when you have some, with their latest scores ([Evaluations](#evaluations-keeping-score-the-same-way)).
+- Click **Evaluations** to collapse or expand the list of your evaluations and their latest scores (see [Evaluations](#evaluations-keeping-score-the-same-way)).
 - Click an experiment in the list grouped by category to open it. You can open the archive here too.
 
 The experiments in the column work like this:
 
-- Each category has a small heading, with the category that has the newest run first. Experiments without a category come under **Other experiments**, and there are no headings at all while none has a category.
+- Click a category heading to collapse or expand its experiments. The category with the newest run comes first. Uncategorized experiments appear under **Other experiments**, or under **Experiments** if none has a category.
 - Each experiment shows its title and, under it, how many runs it has and how many are going ("6 runs · 1 running"), or when its last run was ("23 runs · 2 h ago").
 - In a category, the experiment with the newest run is first.
-- An experiment built on another stands under it, a step in, in the order the list has (see [Experiments built on others](#experiments-built-on-others)).
+- Experiments built on others appear below the experiment they build on (see [Experiments built on others](#experiments-built-on-others)). The list keeps every experiment in the tree, with at most two levels of indentation.
 - **Runs without an experiment** is the last entry, when there are such runs.
 
 ### The Overview
@@ -70,16 +70,16 @@ When an agent starts several individual runs in one reply, one compact **Experim
 
 ## An experiment's page
 
-Open an experiment from the list by category in the left column or from a card under **Experiments** in the **Overview**. The top of the page shows the following details.
+Open an experiment from the list by category in the left column or from a card under **Experiments** in the **Overview**.
 
-- **Its names**: its category and its name (the name its runs carry, as you typed it in **Experiment**), then its title in large letters, and its description. A description longer than three lines has **More**.
-- **What it builds on**, when the experiment is built on another (see [Experiments built on others](#experiments-built-on-others)): **Built on** and the parent's title, **Changes:** and **Learned:** with what was written, and **Built on this:** with the experiments built on it. The titles are links; each line shows only when there is something to say.
-- **What was found**: the findings your agents recorded whose evidence is one of the experiment's runs, or a results table of them.
-  - Each is on a line with **Supported**, **Refuted**, **Unclear** or **Open** as the project's [Memory](/guide/memory) shows them, what it states and what was learned.
-  - The newest three show; **N more** shows the rest, and one that a later finding replaced does not show. A tap opens it in its project's Memory.
-  - When runs are done and no finding names them, one quiet line says "No finding says what this experiment showed yet", with **Ask an agent to write it**: the start page opens with the request written and not sent, in the folder of the latest run.
-- **A line of counts**: "9 runs + 6 earlier attempts · 1 running · 2 waiting · 5 done · 1 failed · last run 2 h ago" (only what is more than zero). Runs that show are counted; [earlier attempts](#the-runs-table) and archived runs are not.
-- **At the right, a ⋯ menu**, **This experiment**, with the choices below.
+- The header shows the category, the experiment name you entered under **Experiment**, the title and the description. On a computer it also shows when the last run was. Click **More** to read past the first two lines of a longer description.
+- For named experiments, the **Findings** tab shows how they relate to others (see [Experiments built on others](#experiments-built-on-others)). **Built on** links to the parent experiment, **Changes:** and **Learned:** show what was recorded, and **Built on this:** links to the experiments that build on this one. Each appears when there is something to show.
+- The same tab shows findings backed by one of the experiment’s runs or by a results table made from them.
+  - Each shows the statement and what was learned in full, alongside the verdict (**Supported**, **Refuted**, **Unclear** or **Open**), as in the project’s [Memory](/guide/memory).
+  - The three most recent findings appear first. Use **N more** to see the rest. The list skips findings that have been superseded. Click a finding to open it in Memory.
+  - If there are no findings, you see "No finding says what this experiment showed yet". With Memory on and at least one successful, unarchived run, **Ask an agent to write it** opens a draft request for you to send.
+- In **Runs**, click a count such as **+ 6 earlier attempts** above the table to show the [earlier attempts](#the-runs-table) as separate rows. Click it again to fold them back.
+- The ⋯ button on the right opens **This experiment**.
 
 The ⋯ menu offers:
 
@@ -91,44 +91,44 @@ The ⋯ menu offers:
 
 Archiving an experiment hides it from the list and the **Overview** without deleting anything. Open **Archived · N** in the column (on a phone, under **Experiments**) and choose **Bring back** to restore one. Starting a run in it also brings it back. On a phone, the arrow beside the title takes you back.
 
-Under it are three tabs: **Runs** (with how many), **Charts** and **Hyperparameters** (once the experiment has two runs or more that differ in a hyperparameter). The tab you picked last opens first the next time, on this device.
+Below the header are **Runs** (with the run count), **Findings** (for named experiments), **Charts** and **Hyperparameters** (when two or more runs differ in a hyperparameter). The last tab you chose opens the next time on this device.
 
 ### The runs table
 
-The **Runs** tab lists the experiment's runs as a table, a row each.
+In **Runs**, click a count to filter by status. **Running** includes runs that are starting, and **Waiting** includes queued runs. The other counts are **Failed or lost**, **Done** and **Stopped**. Click **All runs** to clear the status filter.
 
 ![The Runs tab: a row for each run with its status, metric columns, hyperparameters, runtime and start, and a starred run first](images/experiments-runs.webp)
 
-A row has:
+Use **List** for a compact view of the key metrics, or **Table** to show metric and hyperparameter columns.
 
-- a star, its name, and its status ("Running 54%", "Done", "Failed", "Waiting for a GPU"; point at a status that waits to see why);
-- a column for each metric (its last value; the best in each column in bold) and for each hyperparameter;
-- **Runtime** and **Started**;
-- when the experiment's runs are in more than one place, a **Where** column that says where.
+- The run’s star and name appear alongside its status. When available, the status shows progress, estimated time left and the reason a run is waiting or failed.
+- In **Table**, each metric column shows the last value, with the best in bold. Each hyperparameter has a column too.
+- **Runtime** and **Started** show how long the run took and when it started.
+- The **Where** column appears when the experiment’s runs are in more than one place.
 
-The order is: the runs going now first, then those waiting, in the order they will start, then those that ended, the latest first. Click a column's name to sort by it. A metric's first click puts the best first; click again to reverse it, and a third time to go back to that order. The table scrolls sideways, and each run's checkbox and name stay in view.
+Starred runs come first. Within the starred and unstarred groups, active runs come before queued runs, followed by ended runs, newest first. Click a column’s heading to sort by it. For a metric, the first click puts the best first. Click again to reverse the sort and a third time to restore the default order. On a wide screen, the table scrolls sideways and the run names and checkboxes stay in view.
 
 - **Attempts.** A run that failed, went missing or was stopped and was started again shares one row with the later run: the latest, with a chip such as **4th attempt**.
   - It counts as started again when you used **Run again**, when an agent said which run it replaces, or when the very same command, folder, seed and settings were queued after it ended. Where the runs write and which checkpoint they go on from do not count.
   - Tap the chip to unfold the earlier attempts under it, each with its status and why it ended in a few words; tap it again to fold them.
   - Running a finished run again is a repeat, not an attempt: both keep their rows.
 - **Stars.** Tap the star at the left of a run to mark the ones that count. Starred runs come first, and are the first on the charts. A run's page has the same star.
-- **Notes.** A note you or an agent wrote about a run ("the tokenizer bug was still in this one") shows as a second line under its name; an agent's says **Agent:** first. Write or change it on [the run's page](#a-runs-page).
+- **Notes.** Expand the note under a run’s name to read it in full. If an agent wrote it, it starts with **Agent:**. Write or edit the note on [the run's page](#a-runs-page).
 
-Above the table:
+The counts follow the search and the **Where**, **Starred**, **Earlier attempts too** and **Archived** filters. Each count shows how many main rows match that status. Earlier attempts count separately when they have rows of their own.
 
 - **Find a run** looks in the runs' names, notes, commands and tags (a match in an earlier attempt unfolds its row).
-- **Filter**: by **Status** (**Every run**, **Running and waiting**, **Done**, **Failed or lost**, **Stopped**), when runs are in more than one place **Where**, and under **Show**:
+- In **Filter**, choose a **Status**, including **Every run** or **Running and waiting**. Use **Where** when runs are in more than one place, or use the options under **Show**.
   - **Starred**;
   - **Earlier attempts too** (every run on a row of its own, in the charts and Hyperparameters too);
   - **Archived** (the runs put aside, each with **Bring back**).
 
   While a search or a filter is on, **× N shown** clears it.
-- **Columns**: tick the metrics and hyperparameters to show (a box finds one; a hyperparameter that differs between the runs says **Differs**). **Reset** goes back to the ones the page chose: the metrics that say most about the runs and the hyperparameters that differ. Each experiment keeps its own columns on this device.
+- In **Table**, use **Columns** to choose which metrics and hyperparameters to show. Search to find one or look for **Differs** to see which hyperparameters vary between runs. **Reset** restores the default columns. Each experiment keeps its own choice on this device.
 
 Click a row to open the run. Tick the boxes to compare runs or to act on several at once (see [Compare runs](#compare-runs)). The table shows 50 rows; **Show N more** shows the rest.
 
-Archiving a run takes it out of the table, the charts, the counts and the column's numbers, and deletes nothing. Archive it from the run's ⋯ menu or from the bar at the bottom.
+Archiving a run takes it out of the usual table and counts, as well as the charts and column statistics. Use **Filter** → **Archived** to see archived runs. Archive a run from its ⋯ menu or the bar at the bottom.
 
 - A row archived takes its earlier attempts with it.
 - A run that has not ended is not archived: stop it first.
@@ -593,13 +593,13 @@ Under it are three tabs: **Overview**, **Charts** (with how many curves it has) 
 
 ### Overview
 
-**Overview** holds:
+In the **Overview**, expand **Reproducibility** to see the code, command and environment. The section starts collapsed.
 
 - **Where it first went wrong**, first, for a run that failed or went missing, when its log shows it: the first Python traceback (with its last line) or line with an error, a few lines around it, and **Open the log at line N**, which shows the log from there.
   - Out of memory is only given as the reason when the log or the computer says so: "It ran out of memory on GPU 2: it had reached 21.8 of 24 GB, and another program held 9.1 GB there when it started".
   - A run killed without that sign says "It was killed (exit code 137)".
 - **How it ended**: the last lines of its log, and **Open the log** (left out when it is the same lines).
-- **Key metrics**: a tile for each of up to six metrics that say how well it does (never bookkeeping such as the learning rate or token counts), with the last value, the best when it differs, and a small curve. Click a tile to open the **Charts** tab at that metric.
+- **Latest results** shows up to six metrics that measure how well the run is doing, with their last values, best values when they differ and curves when available. Click a tile with a curve to open the **Charts** tab at that metric.
   - A finished run of an experiment built on another also says, under each number the parent's best run has too, how far it is over or under it (**+0.012 over its parent**, or **0.5 under its parent**: green when it is better and red when worse).
   - A click on it opens that run.
 - **Hyperparameters**: the ones it was given or that were read from its command (a box finds one when there are many).
@@ -727,7 +727,7 @@ A line of work reads as a tree of experiments, each built on another and changin
 - the one thing it **changes** from it (at most 200 characters);
 - what it **learned** (at most 400, written once its runs have answered its question, with their numbers).
 
-An experiment built on another stands under it in the column, and its page says **Built on** the parent, with **Changes:**, **Learned:** and **Built on this:**.
+An experiment built on another appears below it in the sidebar. Open **Findings** for **Built on**, **Changes:**, **Learned:** and **Built on this:**.
 
 The parent must be an experiment that exists, and the parents may not lead back to the experiment itself: you are told when they would. Who sets them:
 
@@ -738,7 +738,7 @@ The gain over the parent is worked out by the app, not by a model.
 
 - The parent's reference is its best finished run on the metric (a run you archived does not count).
 - Which way is better is decided as everywhere in Experiments: by the run's own say, else by the metric's name (a lower loss is better).
-- A run's page shows the gain under its key metrics, and the message a session gets when its run ends carries it on the first number.
+- A run’s page shows the gain under **Latest results**, and the message a session gets when its run ends includes it with the first number.
 - The agents' answers (experiment_get and experiment_list) carry the parent, what it changes and learned, the experiments built on it, and the gain with the reference run.
 - Experiments that were never given a parent work as before.
 
@@ -1169,14 +1169,14 @@ Sweeps work: each run is one job. Runs there are not counted in the GPU hours ag
 
 On a narrow screen, use the project picker in the **Overview** in place of the left column. Expand **Compute** to check the queue and GPUs. At the bottom, expand **Experiments** to reach **Find an experiment** and **Archived · N**. Tap the back arrow to return from an experiment, evaluation or run.
 
-- A runs table scrolls sideways, each run's checkbox and name staying in view.
+- On a phone, the details of each run stack vertically in its row.
 - The runs on the charts are a row of chips above them, and **Smoothing** is in the **Chart options** menu.
 - A run's log wraps to the screen's width, and **Follow** works as on a computer.
 - New run, Compare and the tables open from the bottom of the screen.
 
 ## Ask an agent
 
-- "How do I switch from ‘By status’ to ‘By project’ in Experiments and see which runs need my attention?"
+- "Show me the findings for this experiment and tell me why its runs are waiting."
 - "Train this on a free GPU and tell me when it's done."
 - "Run this training with rules: stop it if val_loss is over 2.5 after step 2,000, or if it falls behind the baseline run for 3 readings, and tell me when it has no new best in 2,000 steps."
 - "Run the evaluation, and have it write a line to its notify file when each checkpoint is scored, so you can tell me while it runs."

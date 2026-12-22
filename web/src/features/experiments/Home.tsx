@@ -250,6 +250,7 @@ export function Home({
       {runs === null ? (!error && <div role="status" aria-label="Loading…" className="h-40 rounded-xl border border-line bg-bg-1 motion-safe:animate-pulse" />) : (
         <>
           <div className="xpo-controls">
+            <h1 className="xpo-title" translate={nav.value && nav.value !== '*' ? 'no' : undefined}>{nav.value ? (nav.projects.find((p) => p.id === nav.value)?.name ?? nav.value) : 'Overview'}</h1>
             {narrow && (
               <>
                 <GroupSwitch view={view} />

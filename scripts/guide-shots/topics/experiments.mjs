@@ -108,6 +108,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWi
       height: 860,
       async take(p, ctx) {
         await open(p, ctx, '/experiments?e=dense-retriever-hardneg&tab=runs');
+        await p.click(button('Table'), { wait: 400 });
         return p.shot(ctx.file, { clip: await main(p, await tableBottom(p)) });
       },
     },
@@ -147,6 +148,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWi
       async take(p, ctx) {
         const run = await runOf(ctx, 'dense-retriever-hardneg', 1);
         await open(p, ctx, `/experiments/${run.id}`);
+        await p.eval(`[...document.querySelectorAll('main details')].find((e) => e.querySelector('summary')?.textContent.trim() === 'Reproducibility').open = true`);
         await p.eval(`([...document.querySelectorAll('main h2, main h3, main div')].find((e) => e.children.length === 0 && e.textContent.trim() === 'Details'))?.scrollIntoView({ block: 'start' })`);
         await sleep(800);
         const details = await p.box(`js:([...document.querySelectorAll('main h2, main h3, main div')].find((e) => e.children.length === 0 && e.textContent.trim() === 'Details'))`);
@@ -189,8 +191,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWi
       height: 1300,
       async take(p, ctx) {
         await open(p, ctx, '/experiments?e=dense-retriever-lr-sweep&tab=runs');
-        await p.click(tag('[aria-label="This experiment"]'), { wait: 500 });
-        await p.click(anyButton('Make a table'), { wait: 1500 });
+        await p.click(button('Make a table'), { wait: 1500 });
         for (const c of ['params', 'train_examples', 'train_loss', 'dev_ndcg@10', 'test_ndcg@10']) await p.click(`js:[...document.querySelectorAll('[role="dialog"] button')].find((b) => b.textContent.trim().startsWith(${JSON.stringify(c)}))`, { wait: 250 });
         await p.eval(`(() => { const sel = [...document.querySelectorAll('[role="dialog"] select')].find((x) => [...x.options].some((o) => o.text === 'A row per value of lr')); if (!sel) return; const o = [...sel.options].find((o) => o.text === 'A row per value of lr'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(sel, o.value); sel.dispatchEvent(new Event('change', { bubbles: true })); })()`);
         await sleep(800);

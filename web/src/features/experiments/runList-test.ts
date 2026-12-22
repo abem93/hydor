@@ -39,6 +39,21 @@ test('one row for a chain, its earlier attempts folded under it, the one before 
   assert.deepEqual(W.countWords(stand), ['3 runs', '+ 2 earlier attempts', '2 done', '1 failed']);
 });
 
+test('status counts reflect the visible rows after filters, archive selection, and folding', () => {
+  const statusRows = [
+    run('starting', 'starting'), run('running', 'running'), run('queued', 'queued'), run('held', 'waiting', { why: 'Waits for you: budget' }),
+    run('failed', 'failed'), run('lost', 'lost'), run('stopped', 'stopped'), run('done', 'done'),
+  ];
+  assert.deepEqual(W.runStatusCounts([]), { all: 0, running: 0, waiting: 0, failed: 0, stopped: 0, done: 0 });
+  assert.deepEqual(W.runStatusCounts(statusRows), { all: 8, running: 2, waiting: 2, failed: 2, stopped: 1, done: 1 });
+  const stand = W.standingsOf(runs);
+  const visible = W.tableRows(runs, stand, {}, all, []).rows;
+  const archived = runs.map((r) => r.id === 'c' ? { ...r, archivedAt: 1 } : r);
+  const away = W.tableRows(archived, W.standingsOf(archived), { archived: true }, all, []).rows;
+  assert.deepEqual(W.runStatusCounts(away), { all: 3, running: 0, waiting: 0, failed: 1, stopped: 1, done: 1 });
+  assert.deepEqual(W.runStatusCounts(visible), { all: 3, running: 0, waiting: 0, failed: 1, stopped: 0, done: 2 });
+});
+
 test('Earlier attempts too, Starred and Archived are flat lists; the status is the row’s', () => {
   const stand = W.standingsOf(runs);
   assert.deepEqual(ids(W.tableRows(runs, stand, { earlierToo: true }, all, []).rows), ['a', 'b', 'c', 'd', 'e']);
