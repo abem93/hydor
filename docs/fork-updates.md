@@ -22,11 +22,11 @@ On 17 December 2026, public upstream `main` resolved to `9fa3433522cc0033e7bc724
 |---|---|
 | Session command/subagent/queued-turn completion (`3f0a9b0e6`) | Inspect shared lifecycle code and reproduce against the fork; Tauri still uses this Node backend. |
 | Current Codex plan/account/model fixes (`2b89f34e1`, `44fafe55e`) | Inspect provider and account behavior; assess dependencies and tests before adopting. |
-| Dock close behavior (`c719043cd`) | Inspect Electron-specific changes separately; test the existing Tauri hide/reopen/owned-backend behavior instead of copying Electron window code. |
+| Dock close behavior (`c719043cd`) | Reviewed runtime hunk: Electron-only removal of `app.dock.hide()`, so do not import it into Tauri. Tauri already prevents close, hides its owned window and handles macOS Reopen separately. Physical Dock acceptance and upstream documentation reconciliation remain open. |
 | Schedules, terminal tabs and sidebar redesign (`227627c39`, `4c4278e3d`, `cba5538d2`) | Compare against our requested UI and reuse compatible upstream features while preserving our tests; these commits touch shared UI and may conflict. |
 | Optional paid API fallback (`2fef57075`) | Treat as a product/billing decision; do not enable paid fallback as a migration side effect. |
 
-These are review priorities, not completed commit dispositions or approval to run billable work.
+Except for the explicitly scoped Dock runtime decision, these are review priorities, not completed commit dispositions or approval to run billable work. The ledger distinguishes a runtime-hunk decision from acceptance of the whole commit.
 
 ## Required fork acceptance
 

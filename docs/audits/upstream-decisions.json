@@ -70,6 +70,20 @@
         "/tmp/hydor-native-agent-XHFQhc/proof.json"
       ],
       "remaining": "Source checks and actual dirty-build WebKit Claude/Codex compact UI pass, including busy Send/Stop, approvals, denial, continuation and reload. Clean-source packaging remains separate. Tour/CSS and unrelated release changes remain pending; baseline not advanced."
+    },
+    {
+      "commit": "c719043cd2d718dcbaebd9b89a67776a7e112952",
+      "disposition": "not applicable",
+      "scope": [
+        "desktop/main.cjs"
+      ],
+      "reason": "The complete runtime diff removes Electron app.dock.hide() from its window close handler. Tauri does not use this Electron window path; its owned main window prevents close, hides without hiding the Dock, and handles macOS Reopen separately. Do not import the Electron runtime patch into Tauri.",
+      "evidence": [
+        "tauri-client/src-tauri/src/main.rs:432",
+        "tauri-client/src-tauri/src/main.rs:443",
+        "git show c719043cd2d718dcbaebd9b89a67776a7e112952 -- desktop/main.cjs"
+      ],
+      "remaining": "This disposition covers the Electron runtime hunk only. Physical macOS close/Dock/reopen behavior and the upstream documentation/vector hunks require their own acceptance or reconciliation. The native-reopen regression proves scratch backend crash recovery and sign-in, not a physical Dock click; the baseline is unchanged."
     }
   ]
 }
