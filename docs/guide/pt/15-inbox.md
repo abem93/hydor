@@ -383,3 +383,7 @@ Os agentes podem ler o que está esperando por você e enviar uma notificação 
 - “Alguma sessão está pausada em um ponto de controle de gastos?”
 
 - "Confira o estado das notificações do Tauri sem pedir permissão e explique como posso enviar um teste por conta própria."
+
+Um iPad no modo de site para computador recebe as mesmas instruções para instalar na Tela de Início. O app instalado é reconhecido pelo modo de exibição independente ou pelo indicador da Tela de Início do Safari.
+
+- Por que meu iPad precisa do app da Tela de Início para receber notificações?

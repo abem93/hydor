@@ -383,3 +383,7 @@ Les agents peuvent lire ce qui vous attend et envoyer une notification de test. 
 - « Une session est-elle en pause à un point de contrôle des dépenses ? »
 
 - "Vérifiez l’état des notifications de Tauri sans demander d’autorisation et expliquez comment envoyer moi-même un test."
+
+Un iPad utilisant le mode site web pour ordinateur reçoit les mêmes instructions d’installation sur l’écran d’accueil. L’app installée est reconnue par le mode d’affichage autonome ou l’indicateur d’écran d’accueil de Safari.
+
+- Pourquoi mon iPad a-t-il besoin de l’app de l’écran d’accueil pour les notifications ?

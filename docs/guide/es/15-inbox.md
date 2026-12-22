@@ -383,3 +383,7 @@ Los agentes pueden leer lo que está esperándote y enviar una notificación de 
 - “¿Hay alguna sesión en pausa en un punto de control de gasto?”
 
 - "Comprueba el estado de las notificaciones de Tauri sin pedir permiso y explica cómo puedo enviar yo una prueba."
+
+Un iPad en modo de sitio web de escritorio recibe las mismas instrucciones para añadir la app a la pantalla de inicio. La app instalada se reconoce por el modo de visualización independiente o por el indicador de pantalla de inicio de Safari.
+
+- ¿Por qué mi iPad necesita la app de la pantalla de inicio para recibir notificaciones?

@@ -383,3 +383,7 @@ Agents can read what waits on you and send a test notification. They can't answe
 - "Is any session paused at a spending checkpoint?"
 
 - "Check Tauri’s notification status without requesting permission; explain how I can send a test myself."
+
+An iPad using desktop website mode receives the same Home Screen installation guidance. An installed app is recognized from either standalone display mode or Safari’s Home Screen indicator.
+
+- Why does my iPad need the Home Screen app for notifications?

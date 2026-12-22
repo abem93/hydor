@@ -383,3 +383,7 @@ Agents können lesen, was auf dich wartet, und eine Testbenachrichtigung senden.
 - „Ist eine Sitzung an einem Ausgabe-Checkpoint angehalten?“
 
 - "Prüfe Tauris Mitteilungsstatus, ohne Erlaubnis anzufordern, und erkläre, wie ich selbst einen Test senden kann."
+
+Ein iPad im Desktop-Websitemodus erhält denselben Hinweis zur Installation auf dem Home-Bildschirm. Eine installierte App wird am Standalone-Anzeigemodus oder an Safaris Home-Bildschirm-Kennzeichen erkannt.
+
+- Warum braucht mein iPad für Mitteilungen die App auf dem Home-Bildschirm?

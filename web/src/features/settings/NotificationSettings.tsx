@@ -1,3 +1,4 @@
+import {needsAppleInstall} from '../../lib/install';
 // Settings → Notifications: notices on this device when a session finishes, fails or needs you, and their sound.
 import { useEffect, useState } from 'react';
 import { post } from '../../lib/api';
@@ -60,7 +61,7 @@ export function NotificationSettings() {
   }, [allowing]);
   /** The system does not show the desktop app's notifications (it refused one). */
   const systemOff = state === 'app' && system?.shows === false;
-  const appleNotInstalled = /iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator as Navigator & { standalone?: boolean }).standalone;
+  const appleNotInstalled = needsAppleInstall();
   const toggle = async (on: boolean) => {
     setBusy(true);
     try {

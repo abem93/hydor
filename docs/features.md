@@ -3836,3 +3836,5 @@ The shared streamed-browser context menu supports link/image tabs, address and s
 Opening the streamed-page context menu cancels a pending touch tap, so releasing a long press cannot click the page underneath.
 
 Streamed browser text inputs and textareas now offer guarded Copy, Cut, Paste, Select all, Undo and Redo. Clipboard refusal preserves text, Cut waits for client write-success acknowledgement, password copying is refused, and selected-field actions expire. Contenteditable and iframe editing remain unfinished; physical clipboard acceptance is separate from scratch tests.
+
+Notification settings recognize desktop-mode iPads when showing Home Screen installation guidance, and recognize installed mode through either standard standalone display mode or Safari’s indicator. Physical iPad push delivery still needs acceptance testing.

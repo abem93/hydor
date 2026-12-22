@@ -57,3 +57,6 @@ export function phoneKind(): 'ios' | 'android' | null {
   if (/Android/.test(ua)) return 'android';
   return null;
 }
+
+/** Apple browser needs the existing Home Screen installation guidance, including iPadOS desktop mode. */
+export const needsAppleInstall = () => phoneKind() === 'ios' && !runningInstalled();
