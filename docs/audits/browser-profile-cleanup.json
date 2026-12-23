@@ -30,9 +30,20 @@
     "log": "/tmp/hydor-check-tpx8km4w/run.log",
     "fixtureFollowup": "An explicit scratch-DATA_DIR precondition was added after the full103 run; production source is unchanged. Final types and guarded cleanup fixture pass in /tmp/hydor-check-fwrb5p6v/run.log."
   },
-  "linuxAfter": "pending clean committed source acceptance",
+  "linuxAfter": {
+    "sourceCommit": "dbff2da4a8ff7a5fea36e8bebafb0952b209c897",
+    "build": true,
+    "types": true,
+    "browserSuitesPassed": 103,
+    "explicitLocalSelftestIncluded": true,
+    "proof": "/tmp/hydor-qa-disk/hydor-resource-cleanup-njvpfy4m/proof.json",
+    "log": "/tmp/hydor-qa-disk/hydor-resource-cleanup-njvpfy4m/run.log",
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/resource-stream-dbff2da4",
+    "checksummedArtifacts": 25
+  },
   "installedApplicationChanged": false,
   "realProfilesTouched": false,
   "realDataCopied": false,
-  "liveHandoff": false
+  "liveHandoff": false,
+  "nativePackagedAcceptance": false
 }

@@ -13,5 +13,6 @@
     "https://developer.apple.com/documentation/foundation/urlresourcevalues/quarantineproperties",
     "https://chromium.googlesource.com/chromium/src/+/HEAD/components/services/quarantine/quarantine_mac.mm"
   ],
-  "complete": false
+  "complete": false,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/resource-stream-dbff2da4"
 }

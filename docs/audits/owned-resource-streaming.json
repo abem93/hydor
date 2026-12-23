@@ -50,13 +50,17 @@
   ],
   "nativePackagedAcceptance": false,
   "linuxAcceptance": {
-    "sourceCommit": "39bb6a5ae1c28fd47a2b788e3ef9f02bc9e791e3",
+    "sourceCommit": "dbff2da4a8ff7a5fea36e8bebafb0952b209c897",
     "build": true,
     "types": true,
-    "passed": 101,
-    "total": 102,
-    "failure": "Existing Chromium.gone temporary-profile cleanup race; see browser-profile-cleanup.json.",
-    "complete": false
+    "browserSuitesPassed": 103,
+    "explicitLocalSelftestIncluded": true,
+    "proof": "/tmp/hydor-qa-disk/hydor-resource-cleanup-njvpfy4m/proof.json",
+    "log": "/tmp/hydor-qa-disk/hydor-resource-cleanup-njvpfy4m/run.log",
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/resource-stream-dbff2da4",
+    "checksummedArtifacts": 25,
+    "completeTransportAndCleanupSourceChecks": true,
+    "completeDownloadFeature": false
   },
   "productionRoutesConnected": false,
   "completeDownloadFeature": false,
@@ -75,5 +79,15 @@
     "types": true,
     "passed": 103,
     "log": "/tmp/hydor-check-tpx8km4w/run.log"
-  }
+  },
+  "linuxInitial": {
+    "sourceCommit": "39bb6a5ae1c28fd47a2b788e3ef9f02bc9e791e3",
+    "build": true,
+    "types": true,
+    "passed": 101,
+    "total": 102,
+    "failure": "Existing Chromium.gone temporary-profile cleanup race; see browser-profile-cleanup.json.",
+    "complete": false
+  },
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/resource-stream-dbff2da4"
 }
