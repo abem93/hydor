@@ -1,0 +1,22 @@
+{
+  "status": "scratch-diagnostic-normalization-source-and-unit-verified",
+  "sourceBase": "cdc271a7962b449901fb9b9b8336f6b77c4a7780",
+  "nativeSourceSha256": "7a2009329c7c328ae0ca6e3ed884aa45883d97359d58ab757656808d5050540f",
+  "before": "An absent Help resize grip led to a NaN error diagnostic. Returning it as a JavaScript object caused Foundation NSJSONSerialization to abort the scratch process. Help intentionally hides its column below1024px; the fixture expectation was wrong.",
+  "change": "Normalize scratch proof results with JSON.stringify/parse before WebKit returns them to the native callback. Non-finite diagnostic numbers become null. Missing grip diagnostics are finite-or-null; Help hiding/restoration and Settings at768px are checked according to their actual source breakpoints.",
+  "scope": "Existing temporary scratch proof polling only; no normal IPC capability, dependency, user setting or installed resource changes",
+  "checks": {
+    "nativeUnitProof": "/tmp/hydor-native-proof-dimensions-duwm8xmu/proof.json",
+    "nativeUnitTests": 2,
+    "currentCheck": "/tmp/hydor-check-nbgcjm4d/run.log",
+    "currentSuites": 3,
+    "fixtureSyntax": true,
+    "beforeExceptionVerified": true,
+    "normalModeDoesNotEnterProofCallback": true
+  },
+  "nativeNormalizationProbe": "pending clean-source rebuild and end-to-end NaN/Infinity sentinel result",
+  "nativeWidthAcceptance": "pending third run; no product width fix claimed",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/proof-json-normalization-cdc271a7",
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}

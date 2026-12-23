@@ -401,7 +401,7 @@ fn main() {
                                 let output = path.clone();
                                 let handle = window.app_handle().clone();
                                 let print = print_ui::fixture_proof(&handle).unwrap_or(serde_json::Value::Null);
-                                let expression = format!("window.__hydorScratchNativePrint = {}; window.__hydorScratchProof || {{done:false,stage:sessionStorage.getItem('qa-stage'),path:location.pathname}}", print);
+                                let expression = format!("window.__hydorScratchNativePrint = {}; JSON.parse(JSON.stringify(window.__hydorScratchProof || {{done:false,stage:sessionStorage.getItem('qa-stage'),path:location.pathname}}))", print);
                                 let resize_window = window.clone();
                                 let _ = window.eval_with_callback(&expression, move |result| {
                                     if let Ok(mut value) = serde_json::from_str::<serde_json::Value>(&result) {
