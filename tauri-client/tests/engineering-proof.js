@@ -43,7 +43,7 @@
   if(stage==='commit'){
    const box=await wait(()=>document.querySelector('[data-intro="git-commit"]'),'Commit form');
    const exclude=document.querySelector('input[aria-label="Put untracked.txt in the commit"]');assert(exclude&&exclude.checked,'Untracked file initially included');exclude.click();await wait(()=>!exclude.checked,'Selected-file exclusion');
-   input(box.querySelector('input'),'Native engineering selected change');const commit=await wait(()=>{const value=button('Commit');return value&&!value.disabled?value:null;},'Enabled commit');commit.click();
+   input(box.querySelector('input'),'Native engineering selected change');const commit=await wait(()=>{const value=box.querySelector('button[aria-keyshortcuts="Control+Enter Meta+Enter"]');return value&&value.textContent.trim().startsWith('Commit')&&!value.disabled?value:null;},'Enabled commit');commit.click();
    await wait(async()=>{const current=await repo();return current.head!==fixture.gitHashes.worktree&&current.files.length===1&&current.files[0].path==='untracked.txt';},'Real selected-file commit');result.selectedCommit=true;next('stash','stashes');return;
   }
   if(stage==='stash'){
