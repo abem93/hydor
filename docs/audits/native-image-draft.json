@@ -1,0 +1,38 @@
+{
+  "status": "native-generated-image-feedback-draft-verified",
+  "packageSource": "2d10375aa12b84fdbfb77946e30b1259d75215d2",
+  "requestedWindowSizes": [
+    [
+      334,
+      480
+    ],
+    [
+      768,
+      480
+    ]
+  ],
+  "evidence": [
+    "/private/tmp/hydor-native-agent-Z5wOFz/proof.json",
+    "/private/tmp/hydor-native-agent-Na0aW3/proof.json"
+  ],
+  "checks": [
+    "Real attachment input and viewer open generated PNG",
+    "Markup overall note and zoom control produce full-size64x48 PNG in editable draft",
+    "Original decoded pixels and generated input bytes unchanged",
+    "No turn sent; live8790 listener unchanged; independent scratch backends/profiles; Keychain disabled"
+  ],
+  "notEstablished": [
+    "Physical pointer drawing, pinch or OS file picker",
+    "Physical iPad/external display",
+    "Complete screenshot/visual matrix"
+  ],
+  "fixtureDiagnostic": "Initial checks failed fetching a blob URL after the real draft operation succeeded. The permanent check compares decoded canvas pixels; no application policy was changed.",
+  "sourceFiles": {
+    "tauri-client/tests/native-image-draft.mjs": "f5ffbe2796bfa464d327ac4d71c5fd3ef6e15a46360cf5216281feb38f99022c",
+    "tauri-client/tests/image-draft-proof.js": "2e530e903e85224820e006ee1e77be27299c1186263e33a25f1fc3c5822bbcfc"
+  },
+  "affectedCheck": "/tmp/hydor-check-_tp4j588/run.log",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/native-image-draft-2d10375a",
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}

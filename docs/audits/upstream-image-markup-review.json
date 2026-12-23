@@ -46,9 +46,10 @@
     "suites": 5
   },
   "remaining": [
-    "Actual packaged WebKit draw/zoom/canvas-to-PNG-to-draft workflow",
-    "Touch/keyboard/screenshot visual matrix and physical iPad acceptance",
+    "Physical drawing/pinch/keyboard interaction and screenshot visual matrix",
+    "Physical iPad acceptance",
     "Remaining source/distribution/platform/provider/handoff gates"
   ],
-  "installedAppOrDataChanged": false
+  "installedAppOrDataChanged": false,
+  "nativeAcceptance": "docs/audits/native-image-draft.json"
 }

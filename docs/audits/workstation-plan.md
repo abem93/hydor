@@ -347,3 +347,5 @@ Long-source preparation22b339bc53 has a complete retain disposition with existin
 Clean2d10375aa package/source/plugin verification and native core workspace pass;78 plugin files match and15 tests run from the actual bundle. Compact controls/tour source review29231f8c is complete, with short-height/landscape and physical-device acceptance still open.20 original upstream reviews remain.
 
 Image-copy markupfbe0a78a has a complete shared-source disposition and five passing affected suites. Captured-session draft routing and existing attachment limits remain; actual native canvas-to-draft/touch/visual acceptance is still required.19 original upstream reviews remain.
+
+Verified generated image-feedback draft flow in exact package2d10375aa at two window sizes, using separate scratch backends: zoom retains full PNG dimensions, original rendered pixels stay unchanged, feedback text remains editable, no turn is sent, and live8790 is unchanged. Added repeatable native fixture; no physical pointer/OS-file-picker acceptance claimed.
