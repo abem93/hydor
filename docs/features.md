@@ -3856,3 +3856,5 @@ When you enter another address after a page has loaded, the loaded page stays in
 Linux confidential and restricted-account commands block local Unix-socket brokers in addition to IP networking. Private child-process pipes remain available. File access still follows the selected permissions mode; separate programs may react to writable files.
 
 Running sessions remain reachable when their data-folder paths exceed native Unix socket limits. Their history stays in the configured data folder; macOS and Linux use a private temporary connection for those runs and refuse startup if it cannot be prepared.
+
+Confidential command results explain that network access is unavailable when Linux refuses socket creation as well as when a connection is refused. Other file-permission errors keep their existing messages.

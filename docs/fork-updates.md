@@ -101,3 +101,5 @@ The current624516d8 candidate separately passes a clean Linux build/types/50 sel
 Retain the independent work-log directory-link regression when integrating upstream. Linked project folders must include the repository’s real worktrees in reports and project/run filters; caches must not outlive a request. The compared source is recorded in docs/audits/worklog-linked-projects.md.
 
 Retain the independent waitfor total-output-budget regressions during upstream integration. Header and filename costs must not exceed --max-chars, including tiny limits and Unicode boundaries. Keep long absolute-path coverage separate from the stricter relative-path budget-sharing fixture; the runtime fix is independent of Electron/Tauri.
+
+Retain the long-path runner regressions during shared backend updates: native Unix socket limits are measured in bytes, including UTF-8 paths. Keep legacy short sockets and named pipes compatible, and keep long-path connection records private with reconnect and cleanup checks. The original full stand-in benchmark now passes on the clean f57c1c886 candidate without shortening its scratch paths.

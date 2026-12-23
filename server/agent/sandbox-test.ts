@@ -73,12 +73,17 @@ const tests: [string, () => void][] = [
     },
   ],
   [
-    'no network, as a Mac words it',
+    'no network, as macOS and Linux word it',
     () => {
       assert.equal(netRefused('curl: (6) Could not resolve host: example.com'), true);
       assert.equal(netRefused('getaddrinfo ENOTFOUND example.com'), true);
       assert.equal(netRefused('nodename nor servname provided, or not known'), true);
       assert.equal(netRefused('bash: connect: Operation not permitted'), true);
+      assert.equal(netRefused('/bin/bash: socket: Operation not permitted'), true);
+      assert.equal(netRefused('socket EPERM'), true);
+      assert.equal(netRefused('open EPERM: operation not permitted, open /tmp/file'), false);
+      assert.equal(netRefused('touch: Operation not permitted'), false);
+      assert.equal(netRefused('socket connected'), false);
       assert.equal(netRefused('all good'), false);
     },
   ],

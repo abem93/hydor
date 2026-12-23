@@ -342,7 +342,7 @@ export const SANDBOX_NOTE =
 
 /** Output of a command that tried the network and found none. */
 export const netRefused = (out: string) =>
-  /Could not resolve host|Temporary failure in name resolution|Name or service not known|nodename nor servname provided|getaddrinfo|ENOTFOUND|EAI_AGAIN|Network is unreachable|ENETUNREACH|Connection refused|ECONNREFUSED|No route to host|Failed to establish a new connection|unable to access '|Couldn't connect to server|connect EPERM|connect: Operation not permitted/i.test(out);
+  /Could not resolve host|Temporary failure in name resolution|Name or service not known|nodename nor servname provided|getaddrinfo|ENOTFOUND|EAI_AGAIN|Network is unreachable|ENETUNREACH|Connection refused|ECONNREFUSED|No route to host|Failed to establish a new connection|unable to access '|Couldn't connect to server|(?:connect|socket) EPERM|(?:connect|socket): Operation not permitted/i.test(out);
 
 /** What the model is told when a command of a confidential session tried the network. */
 export const NET_NOTE = '\n(This is a confidential session: commands run without network, so nothing can be downloaded, sent or reached from here. Work with what is on this computer, or tell the user what would need the internet.)';

@@ -433,3 +433,5 @@ Linux network-cut execution combines bubblewrap network/PID namespaces with a na
 Work-log project comparisons resolve existing directory links with a per-request cache, including project/group and run filters. Recorded display paths are retained. Missing folders use the previous absolute-path matching, and changing a link is observed on the next request.
 
 The waitfor report budget counts every status/header line and newline, then divides the remaining space between log tails. Each tail is charged for its actual displayed heading; clipped text retains valid Unicode. A tiny limit can shorten or omit metadata while preserving the exit status.
+
+Confidential command results explain that network access is unavailable when Linux refuses socket creation as well as when a connection is refused. Other file-permission errors keep their existing messages.

@@ -219,6 +219,7 @@ Uma sessão confidencial tem um cadeado ao lado do título, no cabeçalho e na b
   - passar a conversa para outro agente e salvar qualquer coisa na memória;
   - exportar uma página como arquivo (exporte você mesmo a partir da página).
 - **Comandos sem rede**: os comandos do agente rodam isolados da rede, em todos os modos de permissão, então nada pode ser baixado, instalado pela internet, enviado por push ou transmitido.
+  - Quando o sistema recusa a criação de uma conexão de rede, o resultado do comando também lembra ao agente que esta sessão não tem acesso à rede.
   - Onde isso não é possível (Windows, alguns contêineres), cada comando pergunta a você antes, seja qual for o modo, e a nota do cadeado informa isso.
   - No Linux, comandos isolados da rede também não podem se conectar a sockets Unix locais que poderiam encaminhar solicitações por outro programa. Os canais privados entre o comando e seus processos filhos continuam funcionando. As permissões de arquivos do modo escolhido continuam valendo: cortar a rede não impede outro programa de reagir aos arquivos que o comando pode gravar.
 - **Continua ativado**:
@@ -1427,3 +1428,5 @@ Uma sessão continua trabalhando enquanto seu programa tiver comandos inacabados
 - Por que minha sessão continua trabalhando depois que o agente respondeu?
 
 - "Por que esta sessão não conseguiu criar uma conexão privada?"
+
+- "Por que o comando desta sessão confidencial informou que não tem acesso à rede?"

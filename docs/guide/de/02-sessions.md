@@ -219,6 +219,7 @@ Eine vertrauliche Sitzung hat ein Schloss neben ihrem Titel, in ihrer Kopfzeile 
   - die Übergabe der Unterhaltung an einen anderen Agenten und das Speichern von allem im Memory;
   - das Exportieren einer Seite als Datei (exportiere sie selbst aus der Seite).
 - **Befehle ohne Netzwerk**: Die Befehle des Agenten laufen in jedem Berechtigungsmodus vom Netzwerk abgeschnitten, sodass nichts heruntergeladen, aus dem Internet installiert, gepusht oder gesendet werden kann.
+  - Wenn das System das Anlegen einer Netzwerkverbindung verweigert, erinnert das Befehlsergebnis den Agenten auch daran, dass diese Sitzung keinen Netzwerkzugriff hat.
   - Wo das nicht möglich ist (Windows, einige Container), fragt jeder Befehl vorher bei dir nach, egal welcher Modus, und der Hinweis am Schloss sagt das.
   - Unter Linux können netzwerkisolierte Befehle auch keine lokalen Unix-Sockets verbinden, die Anfragen über ein anderes Programm weiterleiten könnten. Private Pipes zwischen dem Befehl und seinen Kindprozessen funktionieren weiterhin. Die Dateirechte des gewählten Modus gelten weiterhin: Eine Netzwerksperre verhindert nicht, dass ein anderes Programm auf Dateien reagiert, die der Befehl schreiben kann.
 - **Weiterhin ein**:
@@ -1427,3 +1428,5 @@ Eine Sitzung arbeitet weiter, solange ihr Programm noch nicht abgeschlossene Bef
 - Warum arbeitet meine Sitzung noch, nachdem der Agent geantwortet hat?
 
 - "Warum konnte diese Sitzung keine private Verbindung anlegen?"
+
+- "Warum meldet der Befehl dieser vertraulichen Sitzung keinen Netzwerkzugriff?"

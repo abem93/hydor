@@ -219,6 +219,7 @@ Une session confidentielle a un cadenas à côté de son titre, dans son en-têt
   - le passage de la conversation à un autre agent, et l’enregistrement de quoi que ce soit dans la mémoire ;
   - l’export d’une page sous forme de fichier (exportez-la vous-même depuis la page).
 - **Commandes sans réseau** : les commandes de l’agent s’exécutent coupées du réseau, dans tous les modes d’autorisation, de sorte que rien ne peut être téléchargé, installé depuis Internet, poussé ou envoyé.
+  - Lorsque le système refuse de créer une connexion réseau, le résultat de la commande rappelle aussi à l’agent que cette session n’a pas accès au réseau.
   - Là où c’est impossible (Windows, certains conteneurs), chaque commande vous demande d’abord, quel que soit le mode, et la note du cadenas le précise.
   - Sous Linux, les commandes isolées du réseau ne peuvent pas non plus se connecter à des sockets Unix locaux susceptibles de transmettre des requêtes par un autre programme. Les canaux privés entre la commande et ses processus enfants restent disponibles. Les droits sur les fichiers du mode choisi restent applicables : couper le réseau n’empêche pas un autre programme de réagir aux fichiers que la commande peut écrire.
 - **Toujours activé** :
@@ -1427,3 +1428,5 @@ Une session continue de travailler tant que son programme a des commandes inache
 - Pourquoi ma session travaille-t-elle encore après la réponse de l’agent ?
 
 - "Pourquoi cette session n’a-t-elle pas pu créer une connexion privée ?"
+
+- "Pourquoi la commande de cette session confidentielle a-t-elle indiqué une absence d’accès au réseau ?"

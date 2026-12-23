@@ -219,6 +219,7 @@ A confidential session has a lock beside its title, in its header and in the sid
   - handing the conversation to another agent, and saving anything to memory;
   - exporting a page as a file (export it yourself from the page).
 - **Commands without network**: the agent's commands run cut off from the network, in every permissions mode, so nothing can be downloaded, installed from the internet, pushed or sent.
+  - When the system refuses to create a network connection, the command result also reminds the agent that this session has no network access.
   - Where that can't be done (Windows, some containers), each command asks you first, whatever the mode, and the lock's note says so.
   - On Linux, network-isolated commands also cannot connect to local Unix sockets that could forward requests through another program. Private pipes between the command and its children still work. The file permissions of the chosen mode still apply: a network cut does not stop a different program from reacting to files the command can write.
 - **Still on**:
@@ -1427,3 +1428,5 @@ A session remains working while its program has unfinished command items, even b
 - Why is my session still working after the agent replied?
 
 - "Why could this session not create a private connection?"
+
+- "Why did this confidential session’s command report no network access?"

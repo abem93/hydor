@@ -219,6 +219,7 @@ Una sesión confidencial tiene un candado junto a su título, en su encabezado y
   - pasar la conversación a otro agente y guardar cualquier cosa en la memoria;
   - exportar una página como archivo (expórtala tú mismo desde la página).
 - **Comandos sin red**: los comandos del agente se ejecutan aislados de la red, en todos los modos de permisos, de modo que no se puede descargar, instalar desde internet, enviar ni subir nada.
+  - Cuando el sistema rechaza la creación de una conexión de red, el resultado del comando también recuerda al agente que esta sesión no tiene acceso a la red.
   - Donde eso no se puede hacer (Windows, algunos contenedores), cada comando te pregunta antes, sea cual sea el modo, y la nota del candado lo indica.
   - En Linux, los comandos aislados de la red tampoco pueden conectarse a sockets Unix locales que podrían reenviar solicitudes mediante otro programa. Las tuberías privadas entre el comando y sus procesos secundarios siguen funcionando. Los permisos de archivos del modo elegido siguen vigentes: cortar la red no impide que otro programa reaccione a archivos que el comando puede escribir.
 - **Sigue activado**:
@@ -1427,3 +1428,5 @@ Una sesión sigue trabajando mientras su programa tenga comandos sin terminar, i
 - ¿Por qué mi sesión sigue trabajando después de que el agente haya respondido?
 
 - "¿Por qué esta sesión no pudo crear una conexión privada?"
+
+- "¿Por qué el comando de esta sesión confidencial indicó que no tiene acceso a la red?"
