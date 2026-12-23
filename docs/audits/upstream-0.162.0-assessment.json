@@ -2297,9 +2297,11 @@
         "docs/guide/zh/25-researchers.md",
         "web/src/features/research/PriorWorkCard.tsx"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-ui-schema",
+      "evidence": [
+        "docs/audits/upstream-prior-card-review.json"
+      ],
+      "reason": "Complete original runtime/test and documentation hunks reviewed, including all translations and exact long-line changes. Retain shared collapsed-card/title behavior and optional tool title; idea stays required. No Electron API or new capability. Runtime files match the pinned candidate; three schema/guide/search suites pass."
     },
     {
       "commit": "fbe0a78a8c1f1a3ec247c5c24f03a447e9de34fc",
@@ -2412,9 +2414,11 @@
         "server/research/prior-work.ts",
         "web/src/features/research/PriorWorkCard.tsx"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-ui-schema",
+      "evidence": [
+        "docs/audits/upstream-prior-card-review.json"
+      ],
+      "reason": "Complete original runtime/test and documentation hunks reviewed, including all translations and exact long-line changes. Retain shared collapsed-card/title behavior and optional tool title; idea stays required. No Electron API or new capability. Runtime files match the pinned candidate; three schema/guide/search suites pass."
     },
     {
       "commit": "22b339bc53cfa6f4c234e61a824544f37969c888",
@@ -2702,5 +2706,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 29
+  "runtimeCommitReviewsRemaining": 27
 }

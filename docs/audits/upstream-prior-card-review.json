@@ -1,0 +1,44 @@
+{
+  "status": "reviewed-retain-shared-ui-and-schema",
+  "sourceBase": "cf04aea035d783e5617217d58678e9dbc3cf0ead",
+  "upstreamCommits": [
+    "fbbcd604f8e5166007f74c2151454040aec12ae0",
+    "f4c87ad935a2e7471861b95ae320967aae9a4ef8"
+  ],
+  "sourceFiles": {
+    "web/src/features/research/PriorWorkCard.tsx": "e731fa49796452d60fecfe176b25877723642dd45efb41b3dea11ee89c8c8c2b",
+    "server/research/prior-work.ts": "3c23f7286292cfa4fc0eaf48f2acb81f76651fe0947e644684680415c42f68a1",
+    "server/research/prior-work-test.ts": "17bae76b37c7ce4126cd91be3c358b20854fa0c044da16be1bf7497fd4a60335"
+  },
+  "readScope": [
+    "complete original production and test diffs",
+    "all original prose changes and seven translations",
+    "exact changed spans of long API/README lines",
+    "parsed package manifests equal after removing only version fields"
+  ],
+  "changedImages": false,
+  "decision": "Retain both changes in shared React/backend code; no Electron-specific port is needed.",
+  "reasons": [
+    "collapsed state and expansion stay local to the card",
+    "optional title is display data; idea remains the only required input",
+    "title/idea render as React text with translate=no and bidirectional direction",
+    "sentence segmentation has a feature-tested fallback",
+    "no new network, native IPC, filesystem, authentication or persistence capability",
+    "existing confidential-session research gate remains unchanged"
+  ],
+  "acceptance": {
+    "types": true,
+    "tests": [
+      "server/research/prior-work-test.ts",
+      "server/guide/guide-test.ts",
+      "server/find/find-test.ts"
+    ],
+    "log": "/tmp/hydor-check-vxzyaiu4/run.log",
+    "passed": 3,
+    "currentImplementationUnchangedFromCandidate": true
+  },
+  "remaining": [
+    "physical and remaining whole-app release gates are independent of this review",
+    "no claim of provider or research-result quality acceptance"
+  ]
+}

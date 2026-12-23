@@ -1,5 +1,5 @@
 {
-  "status": "mac-component-verified-linux-and-native-pending",
+  "status": "mac-linux-native-component-verified",
   "parentCommit": "fb07be450ca20571e6337c36b0a477ada2aa862c",
   "sourceFiles": {
     "server/browser/owned-grab-legacy.ts": "a7b01bb8f657ee353c819956acce5e96e4370d99fc94ff484893d64aa55033da",
@@ -25,8 +25,6 @@
     "new transfers refuse collisions"
   ],
   "remaining": [
-    "clean-source Linux acceptance",
-    "fresh native probe/preview and cold legacy acceptance",
     "shared writable folders and cancelled-part holding recovery",
     "remaining browser/source/upstream/physical and human handoff gates"
   ],
@@ -35,5 +33,34 @@
     "types": true,
     "passed": 116,
     "log": "/tmp/hydor-check-iygua7zf/run.log"
+  },
+  "sourceCommit": "cf04aea035d783e5617217d58678e9dbc3cf0ead",
+  "linux": {
+    "build": true,
+    "types": true,
+    "passed": 116,
+    "sourceClean": true,
+    "proof": "/tmp/hydor-qa-disk/hydor-owned-grab-legacy-kmnay0ke/proof.json",
+    "details": "/tmp/hydor-qa-disk/hydor-owned-grab-legacy-kmnay0ke/tmp/hydor-check/20261223-171954-730654.log"
+  },
+  "native": {
+    "proof": "/private/tmp/hydor-native-downloads-8XAsIt/proof.json",
+    "isolatedDriver": "/tmp/hydor-owned-grabs-native-run-bwhxeqhm/proof.json",
+    "sourceProof": "/tmp/hydor-source-proof-cf04aea0.json",
+    "explicitProbePreview": true,
+    "coldLegacyResume": true
+  },
+  "compact": {
+    "proof": "/private/tmp/hydor-native-workspace-ru8pHY/proof.json",
+    "requestedSize": [
+      768,
+      1024
+    ],
+    "physicalIpadOrDisplayAcceptance": false
+  },
+  "archive": {
+    "path": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/legacy-native-cf04aea0",
+    "checksummedArtifacts": 28,
+    "installer": false
   }
 }

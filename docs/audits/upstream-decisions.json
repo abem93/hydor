@@ -102,6 +102,57 @@
       ],
       "independentRegression": "server/sessions-open-commands-test.ts; web/src/lib/activity-test.ts",
       "remaining": "Types and eight focused suites pass. Full changed checks, current package and native proof are still required. All other hunks and the pinned upstream baseline remain unchanged."
+    },
+    {
+      "commit": "fbbcd604f8e5166007f74c2151454040aec12ae0",
+      "disposition": "retain",
+      "scope": [
+        "docs/features.md",
+        "docs/guide/25-researchers.md",
+        "docs/guide/de/25-researchers.md",
+        "docs/guide/el/25-researchers.md",
+        "docs/guide/es/25-researchers.md",
+        "docs/guide/fr/25-researchers.md",
+        "docs/guide/ja/25-researchers.md",
+        "docs/guide/pt/25-researchers.md",
+        "docs/guide/zh/25-researchers.md",
+        "web/src/features/research/PriorWorkCard.tsx"
+      ],
+      "reason": "Complete original runtime/test and documentation hunks reviewed, including all translations and exact long-line changes. Retain shared collapsed-card/title behavior and optional tool title; idea stays required. No Electron API or new capability. Runtime files match the pinned candidate; three schema/guide/search suites pass.",
+      "evidence": [
+        "docs/audits/upstream-prior-card-review.json",
+        "/tmp/hydor-check-vxzyaiu4/run.log"
+      ],
+      "remaining": "No physical whole-app or provider acceptance is implied."
+    },
+    {
+      "commit": "f4c87ad935a2e7471861b95ae320967aae9a4ef8",
+      "disposition": "retain",
+      "scope": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/features.md",
+        "docs/guide/25-researchers.md",
+        "docs/guide/90-api.md",
+        "docs/guide/de/25-researchers.md",
+        "docs/guide/el/25-researchers.md",
+        "docs/guide/es/25-researchers.md",
+        "docs/guide/fr/25-researchers.md",
+        "docs/guide/ja/25-researchers.md",
+        "docs/guide/pt/25-researchers.md",
+        "docs/guide/zh/25-researchers.md",
+        "package-lock.json",
+        "package.json",
+        "server/research/prior-work-test.ts",
+        "server/research/prior-work.ts",
+        "web/src/features/research/PriorWorkCard.tsx"
+      ],
+      "reason": "Complete original runtime/test and documentation hunks reviewed, including all translations and exact long-line changes. Retain shared collapsed-card/title behavior and optional tool title; idea stays required. No Electron API or new capability. Runtime files match the pinned candidate; three schema/guide/search suites pass.",
+      "evidence": [
+        "docs/audits/upstream-prior-card-review.json",
+        "/tmp/hydor-check-vxzyaiu4/run.log"
+      ],
+      "remaining": "No physical whole-app or provider acceptance is implied."
     }
   ]
 }
