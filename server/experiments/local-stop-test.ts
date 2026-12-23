@@ -16,12 +16,12 @@ fs.mkdirSync(bin);
 const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
 fs.writeFileSync(path.join(bin, 'tmux'), [
   '#!/bin/bash', 'args=("$@")',
-  `if [ -f ${quote(delay)} ]; then`,
-  '  for arg in "${args[@]}"; do',
-  '    if [ "$arg" = new-session ]; then',
-  '      last=$((${#args[@]} - 1))',
-  '      args[$last]="sleep 2; exec ${args[$last]}"',
-  '      break', '    fi', '  done', 'fi',
+  'for arg in "${args[@]}"; do',
+  '  if [ "$arg" = new-session ]; then',
+  '    last=$((${#args[@]} - 1))',
+  '    args[$last]="${args[$last]}; :"',
+  `    if [ -f ${quote(delay)} ]; then args[$last]="sleep 2; \${args[$last]}"; fi`,
+  '    break', '  fi', 'done',
   `exec ${quote(realTmux)} "\${args[@]}"`, '',
 ].join('\n'), { mode: 0o700 });
 process.env.PATH = bin + path.delimiter + process.env.PATH;
@@ -48,6 +48,8 @@ try {
   while (!pidOf(folder) && Date.now() - started < 5000) await pause();
   assert(pidOf(folder), 'owned wrapper wrote its PID');
   assert(aliveLocal(id, folder), 'owned wrapper is alive before stop');
+  const group = Number(execFileSync('ps', ['-p', String(pidOf(folder)), '-o', 'pgid='], { encoding: 'utf8' }).trim());
+  assert.equal(group, pidOf(folder), 'the generated wrapper must lead its own process group even through a non-optimizing shell');
   await stopLocal(id, folder);
   const stopped = Date.now();
   while (exitOf(folder) === null && Date.now() - stopped < 25_000) await pause();
