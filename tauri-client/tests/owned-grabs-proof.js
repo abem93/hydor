@@ -7,7 +7,7 @@
   const call = async (url, body, method = body === undefined ? 'GET' : 'POST') => {const res = await fetch(url, {method, headers: {'content-type': 'application/json'}, ...(body === undefined ? {} : {body: JSON.stringify(body)})}); assert(res.ok, url + ': ' + res.status + ' ' + (!res.ok ? await res.text() : '')); return res.json();};
   const view = async () => (await call('/api/browser/sessions/browsing')).view;
   const jobs = async () => (await call('/api/browser/browsing/grabs')).jobs;
-  const button = label => [...document.querySelectorAll('button,[role="menuitem"]')].find(el => !el.disabled && el.textContent.trim() === label);
+  const button = label => [...document.querySelectorAll('button,[role="menuitem"]')].find(el => !el.disabled && (el.textContent.trim() === label || el.querySelector(':scope > span.flex-1')?.textContent.trim() === label));
   let jobIds = [];
   try {
     await wait(async () => (await fetch('/api/sessions')).ok, 'private sign-in');
