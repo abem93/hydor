@@ -1208,10 +1208,9 @@ async function pageScript() {
     });
   } finally {
     cdp.close();
-    try {
-      proc.kill('SIGKILL');
-    } catch {}
-    fs.rmSync(userDataDir, { recursive: true, force: true });
+    proc.kill('SIGKILL');
+    await new Promise<void>(resolve => {if (proc.exitCode !== null || proc.signalCode) resolve(); else proc.once('exit', () => resolve());});
+    await fs.promises.rm(userDataDir, {recursive: true, force: true, maxRetries: 10, retryDelay: 100});
   }
 }
 
