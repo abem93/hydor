@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "reviewedCommit": "4d5900ac8d5587526f36ab75db7598d943dda79b",
+  "paths": [
+    "web/src/features/session/SessionView.tsx",
+    "docs/guide/images/sessions-header.webp",
+    "docs/guide/images/sessions-header-light.webp"
+  ],
+  "completeOriginalCodeDiffRead": true,
+  "bothImagesVisuallyInspected": true,
+  "candidateHeaderPreserved": true,
+  "forkWorkspacePreserved": true,
+  "evidenceBaseline": "e76b4712ba4d88f6129bb25b0794f4f0a9a2198d build/types777 suites plus later packaged workspace acceptance",
+  "physicalIPadAcceptance": false,
+  "remainingUpstreamDispositions": 32,
+  "partialReview": {
+    "commit": "e2079acc398426deff752a8d3c863e1437b447ce",
+    "productionAndTestDiffsRead": true,
+    "currentCodeUnchangedFromCandidateAndFullSuiteBaseline": true,
+    "threeImagesVisuallyInspected": true,
+    "dispositionRemainsPending": true,
+    "remaining": "Reconcile the upstream full-sidebar start illustration: it still shows Pinned below Active and lacks the fork Scheduled tasks shortcut. Refresh with generated data; do not use the live installation."
+  }
+}

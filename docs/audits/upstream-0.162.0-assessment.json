@@ -1732,9 +1732,11 @@
         "docs/guide/images/sessions-header.webp",
         "web/src/features/session/SessionView.tsx"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-ui",
+      "evidence": [
+        "docs/audits/upstream-header-review.json"
+      ],
+      "reason": "Read the complete session-header layout diff and inspected both dark/light screenshots. The shared header is unchanged from the candidate; only the surrounding fork QA workspace differs. No new IPC, network route, permission or persistence path."
     },
     {
       "commit": "1e76f13f8d9002326213acc467889b3c64f0c0d9",
@@ -2692,5 +2694,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 33
+  "runtimeCommitReviewsRemaining": 32
 }
