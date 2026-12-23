@@ -757,7 +757,7 @@ test("what comes back: the app's plain sentence on a refusal, the answer cut to 
   assert.deepEqual(steps.map((x) => x.status), ["failed", "failed", "failed", "done", "done", "failed"]);
   assert.equal(steps[0].error, "The app refused it (403): That belongs to someone else: you may not look at it.");
   assert.equal(steps[0].values!.ended, "the app answered 403");
-  // Hydor's own failure classification (a flow tries a call again while its failure may pass; a refusal it does not repeat): through the same call a tool step makes.
+  // A provider hint does not establish replay safety; preserve failure details without repeating an unknown function.
   const tool = s.tool("appfn_search_findings")!;
   const c403 = await callTool(tool, { query: "forbidden" }, s.ctx);
   assert.equal(c403.ok, false);
@@ -765,7 +765,8 @@ test("what comes back: the app's plain sentence on a refusal, the answer cut to 
   assert.equal((c403 as any).failure.status, 403);
   const c500 = await callTool(tool, { query: "boom" }, s.ctx, { random: () => 0.5 });
   assert.equal(c500.ok, false);
-  assert.equal(c500.tries, 3, "a read that failed on the app's side is tried again, as every read is");
+  assert.equal(tool.annotations?.readOnlyHint, true, "the generated function still advertises that it only reads");
+  assert.equal(c500.tries, 1, "a function hint alone cannot authorize automatic replay");
   s.finish();
   await waitFor(run.id, 10_000);
   // A call that changes things is not tried again after a failure that may have been taken (500), as the tools of Hydor that change things are not.
