@@ -1064,8 +1064,8 @@ if (canCapture()) {
 
   // ---- a database's newer views in Use: a formula and a sum, a calendar, a row's own page, a gallery and a timeline ----------
   {
-    // The calendar opens to the current month, even when the rows are from an earlier month.
-    const now = new Date();
+    // The generated rows and the browser use the same fixed calendar clock.
+    const now = new Date(Date.UTC(2026, 10, 15, 12));
     const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     const schema = JSON.stringify({
       cols: [{ name: 'Task' }, { name: 'Cost', kind: 'number' }, { name: 'Qty', kind: 'number' }, { name: 'Total', kind: 'formula', formula: 'prop("Cost") * prop("Qty")' }, { name: 'Start', kind: 'date' }, { name: 'End', kind: 'date' }],
@@ -1075,7 +1075,7 @@ if (canCapture()) {
     const head = `<style id="n-kit">${KIT_CSS}</style><script>(${BRIDGE_SRC})(${JSON.stringify({ n: 't', theme: 'light', max: { key: 200, value: 600000 } })})</script><script>(${PAGE_DB_SRC})().run(null, null, { readOnly: false })</script>`;
     const html = injectHead(`<!doctype html><html><head></head><body class="n-page"><div class="n-db" data-db="plan" data-title="Plan" data-schema="${schema}"></div><div class="n-chart" data-chart='{"type":"bar","db":"plan","x":"Task","y":["Cost"]}'></div></body></html>`, head);
     const firstScript=`(() => {
-      const NativeDate=Date,now=NativeDate.UTC(2026,10,15,12);
+      const NativeDate=Date,now=${now.getTime()};
       globalThis.Date=class extends NativeDate {
         constructor(...args){super(...(args.length?args:[now]));}
         static now(){return now;}
