@@ -1,0 +1,848 @@
+{
+  "status": "shared-runtime-source-reviewed",
+  "upstreamCommit": "9e2aad6c2da6a0bf0b48dbbdaedb89b32f77d5d3",
+  "sourceBase": "975e6e283b760306c433e87b6b27886033a46553",
+  "originalFiles": 80,
+  "codeFiles": 18,
+  "disposition": "retain",
+  "reason": "Retain shared System resource/activity views, grouped experiment-launch summaries and the navigation changes in the current integrated state. They reuse existing read APIs and actions, preserve kernel shutdown confirmation, and add no backend route or native permission. Keep the fork Scheduled tasks shortcut, parent grouping, pinned order and per-session workspace.",
+  "sourceFiles": {
+    "README.md": {
+      "beforeSha256": "2dec8518e061a6ca7e43a952e8be7bf5a6c79e80ddec901c3cb14517de0562b6",
+      "upstreamSha256": "dfa6a151cc939d9881da37d9e05e0848290b731624381a62dbf0e0a88569961f",
+      "currentSha256": "cad5250c16d086bd6bba42c35ca2a1278b95544c45c5062697a272992a20fca4"
+    },
+    "docs/features.md": {
+      "beforeSha256": "3d2d0ddeaecaead689416d2dfd6995a4db55e1806709d07f77d7ff840d0ba761",
+      "upstreamSha256": "7a571078f5ac0214bd69068d1377b0176510cb45fcb051c01b965980ca9fba7a",
+      "currentSha256": "e95b4d84a5294ef0d418d269bd7eaf78f60fcbd92b2db55d76bcb011aeb289e5"
+    },
+    "docs/guide/01-start.md": {
+      "beforeSha256": "0232316f6121c541b396b696d7c757e5dd5cd2cbb9c2a3e66f4f9c9821d155e8",
+      "upstreamSha256": "ec19e9c3cd959ba61feec4c287159169cdaa914d97a47b82b32ef647db1cb892",
+      "currentSha256": "48abeb7286adacb1450b70cb2f8eaebb075102a516b964218df58ba4db3505b4"
+    },
+    "docs/guide/05-agents.md": {
+      "beforeSha256": "53e0cb1cd055654f416768bbd595ae9c5a540bfdadf8400c6dd84a2cc6eb59eb",
+      "upstreamSha256": "8b113a060dd2ad529291ba782868699d30963c8114d3ab7ede1d212538969e7a",
+      "currentSha256": "90689df617eea30fbb436152a06de857b09c467eac7b7a71088bbbaf359418e0"
+    },
+    "docs/guide/19-files-git.md": {
+      "beforeSha256": "f94971f996ac73fd0d5d1e45d4085a8d9bcb067bc693a30a1f0606a3fe2ca145",
+      "upstreamSha256": "84140a1ef021f162faefa7a7382f29e3bfa8a168a97c0000770fd905b85d7e5d",
+      "currentSha256": "4c4100acdb366179e62d84011f254cc5d1959d981e7050378e3f688e5413062e"
+    },
+    "docs/guide/24-experiments.md": {
+      "beforeSha256": "191bca7a9b47c2da4007f99085f30af2758852058caa6b31d80a90aed52edf4a",
+      "upstreamSha256": "21cdce460f174fe0951bd6d70b20106fd9d4ed43c32b66bc27bf2792bb40eaba",
+      "currentSha256": "02cf7feb42382f3571ed66961a9d174e8a92ea3dcb1ccdcaed8ac63d2ea3c409"
+    },
+    "docs/guide/90-api.md": {
+      "beforeSha256": "1ed823d3a170e41618481ee19d0c7a774912777cf6d9b727fefeb585dc208ad8",
+      "upstreamSha256": "08bbeeba19e81c673648c216e9b2b98d0c31ce01652a0405dfe42142f0950698",
+      "currentSha256": "a986f45f71f2a4c62dc77f62b4bf4e0065733d02e0217f5caf6b3761dc2983ea"
+    },
+    "docs/guide/de/01-start.md": {
+      "beforeSha256": "193d9b11e3ba7285cc2eee92b0b7ceb24beb8b9821e501b76b29a490f4ea388f",
+      "upstreamSha256": "e788d91b363b52b1f6716d8c0d4bab600e217b0e8190f3dbecb68b5066af9429",
+      "currentSha256": "26f9eda9a5bd8018a946a73a55a316de931f383798db8b91d33e906f185a820e"
+    },
+    "docs/guide/de/05-agents.md": {
+      "beforeSha256": "9f20981b4835f86ed0350a71530274edaa1be351fbaf5824afc487cc6646a3ff",
+      "upstreamSha256": "c98930b74c1a67d74b50ab17d897ea4609b0af305c50affd97942823ce5c7f39",
+      "currentSha256": "c0edecfc4139925652fd74e43b2cb8cfd96dca54a15d3ba829bbf4b783b32722"
+    },
+    "docs/guide/de/19-files-git.md": {
+      "beforeSha256": "6655410072c1c830565063062110899f3a26b415c9d46901b70cfdfac4efc356",
+      "upstreamSha256": "4f0248b4121f4451eccfc25eb4a89adedf95fded35d88bc86f3588af16c0ef84",
+      "currentSha256": "fa13733491c047a79668abc6376a7f637d6748cb84eb7d8e6d407e1d2126fa44"
+    },
+    "docs/guide/de/24-experiments.md": {
+      "beforeSha256": "26ddf0da11202aae6d155d28d771040eff341508a9f65b53fbb49b153c9dd7d9",
+      "upstreamSha256": "a39a4b9d25b6b40d9398112418c399a01c75e5f682173633470d6d0b02768c19",
+      "currentSha256": "469943b89e5aa2a27231f60fe4e28a8475040b57f2fe92a595f0e36ca94aacd5"
+    },
+    "docs/guide/el/01-start.md": {
+      "beforeSha256": "6c02bb9464c0e9998bbeb2ea02e4d113339acb020e9dbf1e95ad2b01a9a246ff",
+      "upstreamSha256": "dacd8de6e414c6b6accebc47c26fa150ae1bebc71cb3515bb953a74e7a7e00fb",
+      "currentSha256": "bdd88c34b97e8cc748012554871c295f8eca9b928256fcbb629697d924159abc"
+    },
+    "docs/guide/el/05-agents.md": {
+      "beforeSha256": "396d387142de748fe8ac024b929c82e0c4a26d4cf9cb235d9d676728271743b5",
+      "upstreamSha256": "3499237f8ab4f9f2f9f2aa39b3060beb4d1ad8ccf735b86b6e98fccb78d27cd2",
+      "currentSha256": "8a316be8a6aa68dab4e81ccaee303f8f3db6ba4a793cade92041b5fe0ca7096c"
+    },
+    "docs/guide/el/19-files-git.md": {
+      "beforeSha256": "69686f2b1923a7b666d4f232286c81d114e5ead2b5b4f2d70a5c6666c98eba3b",
+      "upstreamSha256": "15aac4822d16fdb33d037922d7deac3dabf65934ec5d877aaf10be498437d7cf",
+      "currentSha256": "e52b654337509b9cf479f22bc505abd5c700a826227ac27abdbf3b7f86993be1"
+    },
+    "docs/guide/el/24-experiments.md": {
+      "beforeSha256": "5aebe0583f936cdddb39435c7f323cdff5b4a6a49c1d218d6f1c08795efe1871",
+      "upstreamSha256": "962af106242fe648831d7ebf3da27fec1d01e66fb6d80a1074655b68a46f22ff",
+      "currentSha256": "0a4ddf8147dc700fdef7ae3b0a0bd899325f813f36d8e5f7f7827c350217be44"
+    },
+    "docs/guide/es/01-start.md": {
+      "beforeSha256": "a0abe34d151e83cf936a2981f683cebfb0bd683cafb84a7b6c7bc9d21be87b6e",
+      "upstreamSha256": "e767d9879590427aaf089b00ee716f11c76ad8f36d0ee58f8cbb5a7f54c96182",
+      "currentSha256": "faa932cefbc430c140a981d2dce5ac2a1d90e8bf0cf0caec294b6d5fab2b1452"
+    },
+    "docs/guide/es/05-agents.md": {
+      "beforeSha256": "4c8368bce16cf5bed60c20f45263759e7ccf46b64278fdae539ce6b27bfeab8b",
+      "upstreamSha256": "5c9e8e760a6c0b028b6b4215d8633707f6e5375c19871cc9b39d802c26074a5e",
+      "currentSha256": "1c619b05e13ea044d3a70dc0378206d326d50c086c40041fa237fccc59b9814f"
+    },
+    "docs/guide/es/19-files-git.md": {
+      "beforeSha256": "9952e5662ee5fe8a8e31533a676be19b16004c0efb79ca9b2d0ec4fc9c4cffbb",
+      "upstreamSha256": "805ed0377ed86adc5b3e27f15621d7a8ff0ef0e13d740c7a928e84c487fbc0b7",
+      "currentSha256": "1750d06d59ab8fd99caefdc39f62cee9f641bbdd16a0542df53dd4d9af7daf75"
+    },
+    "docs/guide/es/24-experiments.md": {
+      "beforeSha256": "bb03dc392a12c8dfda2d2c644733b9dcc27e87c6519c9357592509da24453826",
+      "upstreamSha256": "d84aa5779fbbf948cef830894e773cec2ab0c295f100545e6836082bd0cb91bf",
+      "currentSha256": "7dda8ab7cc23130b9a40648e7a1d6d14ebdd4b99fedc9e4ee9e102b20295425d"
+    },
+    "docs/guide/fr/01-start.md": {
+      "beforeSha256": "1e26cbfcce171bb338629d5810aa00afc14bdbfa23e3ffdd0c87b75f05e52552",
+      "upstreamSha256": "23f852578460d8f7a664ee53bd9976c1b736ee724251ab5b53fd54e3d94222d0",
+      "currentSha256": "e2bdbbe9760103f42ace81ea88cef33c4f6eefe864f740e3d7d92617f0955a20"
+    },
+    "docs/guide/fr/05-agents.md": {
+      "beforeSha256": "5d9e4b227fc90dc363ea45a35f1fd29aded3df6c6fc0fe5bdccbeb0b3bc189c5",
+      "upstreamSha256": "363ca566b3f5c6c7341202e1e6d703c64c2bdc4dc3e279ac6ed2c0376aa658f2",
+      "currentSha256": "a869fa934a068f15e8cdd22f2cc0783f1265515bf5fe348b2643755df5b5dd79"
+    },
+    "docs/guide/fr/19-files-git.md": {
+      "beforeSha256": "b60921de38df3d206feb0ed6c64d025d8934a6adb0b65e8571bac8cc0580eb92",
+      "upstreamSha256": "348ef160f59d919b194094ae458e4f3bf9b114a0f374fe3ae33df7ae58ecc43f",
+      "currentSha256": "9227f9d404a8c59645057e71168624ede08f6fc3734b9c8c5ff64611dcc7bca3"
+    },
+    "docs/guide/fr/24-experiments.md": {
+      "beforeSha256": "56b102e40899dd57d1bba36cdde28736531f33acdf170bde6d3a4b459b7652a7",
+      "upstreamSha256": "13d537bb25ca1f29474a3899d4ad9ce811b2794a3c6ed2c09f9cf2597923c423",
+      "currentSha256": "73ba441d2ba3388ac146c0216927b125cd84eb19f0de5d4bc235539989041c25"
+    },
+    "docs/guide/images/experiments-session-light.webp": {
+      "beforeSha256": null,
+      "upstreamSha256": "d984b6d0b08c9649da9485d12b8a34d2377baef9355244cc044bc3c94ef2fb6e",
+      "currentSha256": "d984b6d0b08c9649da9485d12b8a34d2377baef9355244cc044bc3c94ef2fb6e"
+    },
+    "docs/guide/images/experiments-session.webp": {
+      "beforeSha256": null,
+      "upstreamSha256": "092cbad48712d0c278cb40d27beb4cf89319a445f639e6fffafa2a4fe7285605",
+      "currentSha256": "092cbad48712d0c278cb40d27beb4cf89319a445f639e6fffafa2a4fe7285605"
+    },
+    "docs/guide/images/files-git-light.webp": {
+      "beforeSha256": "ff5bb25c0f3fc52adf7aa9b1acdcd5fdd8163464fddf517202ca5d4ac387dfcc",
+      "upstreamSha256": "fec4a37d9f904e6d7bfe9eb0fd9d6d68d451410434018cd7d855b71cefdbc1ab",
+      "currentSha256": "c306ea5815656d6ed4a2a9a5ad05b1f9668ce484b1d59bb1d34a610a70bdab01"
+    },
+    "docs/guide/images/files-git-monitor-light.webp": {
+      "beforeSha256": "e405ae9577d8fccecca7e17d6a8c1461efc7d017c7d045219050bab6c9b1053a",
+      "upstreamSha256": "a0cc37fad46d9bf7cec57dc06160ed10b4f1498460a50ced59cc0e407ff3076e",
+      "currentSha256": "a0cc37fad46d9bf7cec57dc06160ed10b4f1498460a50ced59cc0e407ff3076e"
+    },
+    "docs/guide/images/files-git-monitor.webp": {
+      "beforeSha256": "ff71338c3d0b8defea603739a175e541ab307da3841b5ed1b4078635a6994286",
+      "upstreamSha256": "872fd8a48e6f147524696902a2ffe66bf59dd164078c0b30ab668b93d332209e",
+      "currentSha256": "872fd8a48e6f147524696902a2ffe66bf59dd164078c0b30ab668b93d332209e"
+    },
+    "docs/guide/images/files-git-overview-light.webp": {
+      "beforeSha256": "14c6c573f7550503a3d5aef0d8f7a283831cd9050075558658d79b5242210a73",
+      "upstreamSha256": "991861c93d200bcc226b1a195f05f98a57cf9440b69f573be74d859ce52b4aca",
+      "currentSha256": "991861c93d200bcc226b1a195f05f98a57cf9440b69f573be74d859ce52b4aca"
+    },
+    "docs/guide/images/files-git-overview.webp": {
+      "beforeSha256": "9a8aa943f14ad661ead43fbec00c7975ffbfd8942b8a2d60b7845a1a5e71e2d7",
+      "upstreamSha256": "41accf9583a333b9c825fdc027415ae7fe73496eafd6b770b00c1e79c7dbd0c5",
+      "currentSha256": "41accf9583a333b9c825fdc027415ae7fe73496eafd6b770b00c1e79c7dbd0c5"
+    },
+    "docs/guide/images/files-git.webp": {
+      "beforeSha256": "d2aa7a185db4a45b7962595e499b2d18890b850363036eed787a3e722bbda296",
+      "upstreamSha256": "78dfe9fdd3b12b321e27d29e9c633502e00d131f548fb6e6340ca10d234ed668",
+      "currentSha256": "7229a81d0a164c1c0c0c133dd49339b77502435ef35e0f79993756cbfab74ade"
+    },
+    "docs/guide/images/sessions-light.webp": {
+      "beforeSha256": "0ff25ae5a1d9adcb2c37c7b949f351c73d812e3350abfbb05017e5a74138bd86",
+      "upstreamSha256": "e1062145e6ba77830feae1537193425c78877b3bf4ca7900167028a5b1946fdd",
+      "currentSha256": "82802fb4aa58432d234e48e32e0e615dcd4a4527ea3254cd1c05aebdfef77620"
+    },
+    "docs/guide/images/sessions.webp": {
+      "beforeSha256": "fc3411cfdf28bcd2234b07978126c0bc52137d3e13de59d0e3ccad5aeed4d1cd",
+      "upstreamSha256": "d6a248f292864a9a77107fccb8cb3020cf5b179fbb5178658b003a7e6a7611c3",
+      "currentSha256": "580bfc5a26f270b28097a59bb87424da8bc3c17250b7b070baff3822b3ea0bdd"
+    },
+    "docs/guide/images/start-light.webp": {
+      "beforeSha256": "3645c0614bf628a13406f9829acb28e056f0e934250bdfcd8fa231c199ac9514",
+      "upstreamSha256": "f9656b6b60d8b605b3ef8395de7d19ff3946cf404b145456bb929b1ec9537461",
+      "currentSha256": "ba3e011b573341ef3a6f2b6563d4d53062261b64c46bf42ec50d727410671507"
+    },
+    "docs/guide/images/start-rail-light.webp": {
+      "beforeSha256": "949a095d0624bc05d26f5a66d750aceaf6335ac8ed94069660e54c3c814b054d",
+      "upstreamSha256": "99ba133f2a62990164b222f6c4543ac1160ca60cee29d3d459a397027af1359a",
+      "currentSha256": "75ca9b27c8913f3da54041258d7a92427585a93dc9fd327ea01b26f762e38530"
+    },
+    "docs/guide/images/start-rail.webp": {
+      "beforeSha256": "90444c995e364cdaf89041afa34d20dbcb3d6d44ef08770311577c3f34631a37",
+      "upstreamSha256": "2405df7464372f5066c2ea0c83bfb80ae8f129faa6e2d6f4d47a09fc8168dd3f",
+      "currentSha256": "528ca68ec6a9c796c96c3173f50228d83860fde692c09f17eb82a0d2c47649a8"
+    },
+    "docs/guide/images/start-sidebar-light.webp": {
+      "beforeSha256": "fddee3bd043e0baa2ce8674822e7bfaee2bfce1f59d72d139308a20e2178008c",
+      "upstreamSha256": "54e0bb46d71913dbf2c3b2ac4fa81d5a4bd889b0eeb31f78492cecee97dbbbc0",
+      "currentSha256": "fb643035157ac9683d17fde8c723bb741a5b9a412edd799a8b5b01a2eda4cdcd"
+    },
+    "docs/guide/images/start-sidebar.webp": {
+      "beforeSha256": "00808a14845f44c48d02b3f512c1e2c179c132d7cb369285a83bcba0b783eaeb",
+      "upstreamSha256": "641d0764e9d1c9e52f9d40f66c1261cdca3a1f95c33e73ab1b10822fd8de4214",
+      "currentSha256": "c22f14e4f4e3774b2e8e84efc24959bfa1f6d0349566bdac1d1c5881d7918eb2"
+    },
+    "docs/guide/images/start.webp": {
+      "beforeSha256": "ba55565c3472e5c3be7de6cf990a6d7317969aa9a95ea88ed21cb71c2f8ee881",
+      "upstreamSha256": "2fa779cbc6a4d86edd988dc9de80b374eb33dbfd2d7efab56be0572670aea537",
+      "currentSha256": "390a7101f4a96d52709ecb99b5c10b7c5c696a3bd7fb60aa88de227f5a8f6028"
+    },
+    "docs/guide/images/usage-light.webp": {
+      "beforeSha256": "c0c0a7ec1e3ea2aae71ba2057057cb3c1649e3076dffd99871635f4cfe63a905",
+      "upstreamSha256": "cdde96f5b9208694d757ec815ea5c0ada93f345679a0e4ebd1c1c803930e0e45",
+      "currentSha256": "cdde96f5b9208694d757ec815ea5c0ada93f345679a0e4ebd1c1c803930e0e45"
+    },
+    "docs/guide/images/usage.webp": {
+      "beforeSha256": "338d1f3bc586d06fe8c5f5219abbbd14711c9b336a6215fe532686b1d6c9ba6a",
+      "upstreamSha256": "d9f1a5b73dddce78f6fb1c238061586c54a18cd712dbb6fd92c7ea89e2eea7e3",
+      "currentSha256": "d9f1a5b73dddce78f6fb1c238061586c54a18cd712dbb6fd92c7ea89e2eea7e3"
+    },
+    "docs/guide/ja/01-start.md": {
+      "beforeSha256": "309c32fbdeee0af4eedba131fc2cfc615113f19b42c9e8414b0d2a06ef84706d",
+      "upstreamSha256": "06fa8ac2ac0a960ff8c6f468d3255d8ad52970e59339f78bccbda4f159e8554c",
+      "currentSha256": "f6ccfb01d6fde91218e608b5f13759efbd566ab08de8b05aac42f29a3349da72"
+    },
+    "docs/guide/ja/05-agents.md": {
+      "beforeSha256": "e26791300fbb26d31482318886e4b9453c8883daf25eb3dd9d3ba3456666898a",
+      "upstreamSha256": "c2638c106e6a13ba133175892979a76ea0a4490b06d488c4033f3de4d9ce03ee",
+      "currentSha256": "da050d358edc6635a17d915ce4d10f9e8c753be0968faceb4ec45c0689a6591b"
+    },
+    "docs/guide/ja/19-files-git.md": {
+      "beforeSha256": "e63360d4a6ff7380f4a60cdd360f3379ea75bc38c442ca172ed0a90bebbd6ca4",
+      "upstreamSha256": "8724ce28625c3350359b1a3c3052064a6790f42641a8d5cfeee8de04e0195095",
+      "currentSha256": "e6dd6c7396c8d8c4a6d6b33a6b10bb392b04a4d5b08083c3bab98cf8df3e1470"
+    },
+    "docs/guide/ja/24-experiments.md": {
+      "beforeSha256": "ef0d00dede39f599dfaa134bb25ba2029f1ebece93e4e641035f69128814001a",
+      "upstreamSha256": "51bb747f577a643797a543f6904f60151ef335a38f155806a7eae89747e86700",
+      "currentSha256": "eb3b211355cf72ec191914c8979d2a0bcba5306c9864692ca9f9865d46bbdaf6"
+    },
+    "docs/guide/pt/01-start.md": {
+      "beforeSha256": "6617a3962a30cbebe7c96f942752337f1a8b280444cc80cd3cf7847ff4e7c8b5",
+      "upstreamSha256": "4f3d2ce3a181e0e2669199e66df15b67e75ffcb75723404d76157dc8475ab859",
+      "currentSha256": "134c5d0926f6a272b0535208b7afbb9124cd6a32d3f49c9e8626f5f09714e4a2"
+    },
+    "docs/guide/pt/05-agents.md": {
+      "beforeSha256": "3aefe3c14712b43558f1c1e2a66997bfa844373c3814861b345a5bb797bd134a",
+      "upstreamSha256": "87dc8abd7f7d493a1b7a39b5d9ab5732e409e0b57878f6ca79277b09269b26b2",
+      "currentSha256": "888a0b2fca91a7341483f39b80b66a54b421abb6030443ad7e5359f49607a23c"
+    },
+    "docs/guide/pt/19-files-git.md": {
+      "beforeSha256": "f6c63c5fa0c2f15f0a1235209c7ccbd104bea3238ef1069e48c720cfd62ddbc6",
+      "upstreamSha256": "5cf69760045678128f7a2b427ae04891f2a77a1b5f47b12eef7ab15c7116ef93",
+      "currentSha256": "09697437159624cd4734ed32e90f6d3134845882cb940f28d5dd1e156e49bb25"
+    },
+    "docs/guide/pt/24-experiments.md": {
+      "beforeSha256": "423532224d79a071518e058c17c5b1e466372f3107a747df708acd37e4bfe57f",
+      "upstreamSha256": "59b297a14a8ae96b516b4b870b794547cd57e8210b7a2f161123b4bcaad0115f",
+      "currentSha256": "fa3c9ef8b6437925c87b4cfc67956c55de1da67e2eaabea4c0570a1e189b5bfb"
+    },
+    "docs/guide/zh/01-start.md": {
+      "beforeSha256": "eee85bf6edf47f663a8532dcda08e8d0ce10fa30aeaa9f5c1455c63ea3d54594",
+      "upstreamSha256": "aeb72c21e15d677c93564002dce7764fc3cabce5b95580913541e8450c9ebe99",
+      "currentSha256": "f4f95899f480c7d7a064fc00283025d9275656f081f71a776f7fe9ae3b9168c5"
+    },
+    "docs/guide/zh/05-agents.md": {
+      "beforeSha256": "ab189aa6351de2671653ef3dc4e4810625dcff588cfcdcac0e93f34b76f2fb1a",
+      "upstreamSha256": "f3eb594742c07a56b271b443dc31815725eaac1aa3766a8ffb29c52232bd85d0",
+      "currentSha256": "a6d028db2168106d50c52c9e615958d617fcf4eed7d995bbf6a629e1ae603e76"
+    },
+    "docs/guide/zh/19-files-git.md": {
+      "beforeSha256": "2d6f9a5013a80c1090c5592b239ebbe796e400da830dbb56ee51077a7d45d215",
+      "upstreamSha256": "18850a156651b3d0147c446a8ca1ae0be162e5761e2e14ab129d0eae40e9bb59",
+      "currentSha256": "a217a6186f326b77114c50d0c2773a0cced9dd346fe11c8ca1b1b0da335e80fb"
+    },
+    "docs/guide/zh/24-experiments.md": {
+      "beforeSha256": "879a12f2daba82b86c8912820f243c518647e05d1a6272570f1e7837c8b2f930",
+      "upstreamSha256": "4056b4fb815550ae711cd3039165a2c60fb6c48e86dc5e2c42cb91e039b6d6e1",
+      "currentSha256": "5c1dad7a963174fe8819b8a7aa35b84244d630d5b6bb7978f070794df6d94c52"
+    },
+    "scripts/guide-shots/topics/experiments.mjs": {
+      "beforeSha256": "26c279fb4329cdb167a7b624c4f09a75d8d5c62603b92cd308346e8397fe4794",
+      "upstreamSha256": "269d9cc23876b493d953ab996775ddf25a0d90bda172484fbeb6cc4f27eb54ea",
+      "currentSha256": "f3e9b206b908a8bc11afd4b8ed06e22c99bd9c83af881a628f8f9b1dfec7f993"
+    },
+    "scripts/guide-shots/topics/files-git.mjs": {
+      "beforeSha256": "b465296df77ad981e7f01af31396bd01a98972ee7ea105b190406ce38e8c5076",
+      "upstreamSha256": "669fc89db10d71c9acb36f56bbba3c2382266ed9a2a1f5a4865fb6952f2ab832",
+      "currentSha256": "236faeed4e41b1e0e2ef3adc6e008520486f9de2a331af5bc832eff1c5d56232"
+    },
+    "server/find/shipped-vectors.json": {
+      "beforeSha256": "8f31f46337fc31ac53b57e3fca480c49a06ffe2e071cd98365b99b4860d013c5",
+      "upstreamSha256": "aed85ac9f8439d074d65c53e5597ac6a720c910c5255de2492edd202d641b225",
+      "currentSha256": "bcb7eb7d52c11b30287e7c4973ef54c922dad17f60e1212e96df61b81da177cf"
+    },
+    "shared/sidebar.ts": {
+      "beforeSha256": "159562af37c477fa8af3e7e7cffa97f4b45df0b339da8cc9e2278f3e6b15d2b3",
+      "upstreamSha256": "83cc7add8fcc1e74d7cb00393a79f9b81d8e73032245c6a93fbc2e35573e6ab0",
+      "currentSha256": "b6ee17af97815aa2933aaf4a4910e971e2ee81282fda68e0e95d29da5d04463f"
+    },
+    "web/src/features/experiments/TurnRuns.css": {
+      "beforeSha256": null,
+      "upstreamSha256": "bbb693f22894b74682afb443c544f5b8f3484befe85b8b5e3d5a6a6aac63d593",
+      "currentSha256": "bbb693f22894b74682afb443c544f5b8f3484befe85b8b5e3d5a6a6aac63d593"
+    },
+    "web/src/features/experiments/TurnRuns.tsx": {
+      "beforeSha256": null,
+      "upstreamSha256": "5d36d22127ee37ee947f2e96f8a689f1590357aa1c390431506b42fc2baeb6bd",
+      "currentSha256": "5d36d22127ee37ee947f2e96f8a689f1590357aa1c390431506b42fc2baeb6bd"
+    },
+    "web/src/features/experiments/feature.tsx": {
+      "beforeSha256": "3ee01771f60e39ecf2f34242a9ed4d555110b6750b5b31002f1ce6ad624101e8",
+      "upstreamSha256": "9ac49d01af9710808adcc501e48b81dfeec2c94b2ebdba63688c58bac82993cb",
+      "currentSha256": "9ac49d01af9710808adcc501e48b81dfeec2c94b2ebdba63688c58bac82993cb"
+    },
+    "web/src/features/experiments/useTurnRuns.ts": {
+      "beforeSha256": null,
+      "upstreamSha256": "056a60d33dc4f80787ed0ef48f80c61907c68395c5f2f49510699474ecb2a77d",
+      "currentSha256": "056a60d33dc4f80787ed0ef48f80c61907c68395c5f2f49510699474ecb2a77d"
+    },
+    "web/src/features/files/place.ts": {
+      "beforeSha256": "2fa417984bb539975bd946fdc0fd0f4bcc2a3d839f4e3a3ca33273a9c81b5552",
+      "upstreamSha256": "cb6545f95a2563985b4943e5dce3b53a7b9a979231773edf8c4a5de49d91dfe2",
+      "currentSha256": "cb6545f95a2563985b4943e5dce3b53a7b9a979231773edf8c4a5de49d91dfe2"
+    },
+    "web/src/features/layout/Rail.tsx": {
+      "beforeSha256": "ad8688c956594e0f7cff8234fd7d8e000032e016f114c40f90377225d02fe9cb",
+      "upstreamSha256": "1d62ba47968526a520a45dc00aac41d7a642d3f58558e778926eb29a76496f04",
+      "currentSha256": "67ae9d1eba71a7296740295bfa93300f3a33d9cfe8d66f0af5a9df94744c150d"
+    },
+    "web/src/features/layout/WorkspaceBar.css": {
+      "beforeSha256": "971a82c4004a56a907add6c3de86e1c11b9fbdf7cfd7c7db31f898f91fb1a853",
+      "upstreamSha256": "2b36dd3a7cd5d61a9c58dd590ddea47070d583656357dd37a0bc2746db2b028e",
+      "currentSha256": null
+    },
+    "web/src/features/layout/WorkspaceBar.tsx": {
+      "beforeSha256": "9656af1a6bec85b6e3a51460c1ee6c3b6a90550433a4a6ef894cb04c4cb7e0d3",
+      "upstreamSha256": "89bb3bd9a72a536b50ac974580750e64caf6d9a19136dcf4074edef921551445",
+      "currentSha256": "cc80c8aca6e95ae9ce7eea3208a64f153e8c12d14a590f0ecd7181005b4f952f"
+    },
+    "web/src/features/system/Monitor.css": {
+      "beforeSha256": null,
+      "upstreamSha256": "b6295178233445cb1bf8ea3d922883c0c516bf29775ab1f7dab90093a47940a6",
+      "currentSha256": "b6295178233445cb1bf8ea3d922883c0c516bf29775ab1f7dab90093a47940a6"
+    },
+    "web/src/features/system/SystemOverview.css": {
+      "beforeSha256": null,
+      "upstreamSha256": "408f2bc17a4b2ab083cbfdbb1b231fb40256abe34c747b83327d6980fe23c1a7",
+      "currentSha256": "408f2bc17a4b2ab083cbfdbb1b231fb40256abe34c747b83327d6980fe23c1a7"
+    },
+    "web/src/features/system/SystemOverview.tsx": {
+      "beforeSha256": "9984b2c2509ddb13c88b6243d9460798ee380e60a3ce19838ea02556766ca663",
+      "upstreamSha256": "38fe0913bd00accf87881b95a50641c2e42000a24f3453630030007b57d95c28",
+      "currentSha256": "38fe0913bd00accf87881b95a50641c2e42000a24f3453630030007b57d95c28"
+    },
+    "web/src/features/system/SystemPage.tsx": {
+      "beforeSha256": "9a75533487f30c16da09a1496cb0355a3e3f031f8d99142293e19d75ccf258b5",
+      "upstreamSha256": "7bfa6d6b62baddc36d2b7b93c2273bd60ba0d90856cd02136205e6b90e29ba43",
+      "currentSha256": "7bfa6d6b62baddc36d2b7b93c2273bd60ba0d90856cd02136205e6b90e29ba43"
+    },
+    "web/src/features/system/SystemResources.css": {
+      "beforeSha256": null,
+      "upstreamSha256": "92d7ca5eb755ce646f2446aa4374c45abb000c62fb5c0ef249dbc0375b48ef8b",
+      "currentSha256": "92d7ca5eb755ce646f2446aa4374c45abb000c62fb5c0ef249dbc0375b48ef8b"
+    },
+    "web/src/features/system/SystemResources.tsx": {
+      "beforeSha256": null,
+      "upstreamSha256": "cfc212020473e48d2983e50d0832a33bdf3fdb888d04c256cb8bdd1d49619b60",
+      "currentSha256": "cfc212020473e48d2983e50d0832a33bdf3fdb888d04c256cb8bdd1d49619b60"
+    },
+    "web/src/features/system/readings.ts": {
+      "beforeSha256": null,
+      "upstreamSha256": "66147b92fe97dd152637fc3ab9384192f01e5fae43e10d90dfd7d146fa77c4bc",
+      "currentSha256": "66147b92fe97dd152637fc3ab9384192f01e5fae43e10d90dfd7d146fa77c4bc"
+    },
+    "web/src/i18n/de.json": {
+      "beforeSha256": "33b89bcdfbe86a10730a758dd40881d2b1c9d2c0cbfa1fbdcea167a7f3ee90f8",
+      "upstreamSha256": "577bd2d04c7ebe34c9136d80ae72ccfb2aeeb6cdcf7bfc2d344632af61ae0402",
+      "currentSha256": "b37fe389ef8f500bb2e14ca5361d5dc719d470a61a2e6f451d81653fee921696"
+    },
+    "web/src/i18n/el.json": {
+      "beforeSha256": "5ab97b97572317c247d9cae05ac51b176122466728b30b0f3f7fac3daafbb8b3",
+      "upstreamSha256": "c1a0fa3338eb1a51c55939986781431061a3bbb875defc5ce9cae78d12391254",
+      "currentSha256": "e810deaffff36b7aaebc20ae5310ab344a5758b10ac026c9de55e5a96ec13501"
+    },
+    "web/src/i18n/es.json": {
+      "beforeSha256": "2c52e3d1dc30306a144c114790eb10c07b6179905506bebb2e6533509550aa0f",
+      "upstreamSha256": "b71cde2ceffe03968307e1a56540d7177d5e108e28c16c4c8a793ced23a283e6",
+      "currentSha256": "167715fd10d0030e0e4c8896215d19f691d5ebf949b9b763e26aa27a28b756e4"
+    },
+    "web/src/i18n/fr.json": {
+      "beforeSha256": "99926b91669cd97d40b89b0eba617c52d1d57c0f21bc52dd8193f54e9610d078",
+      "upstreamSha256": "321ed0025618c1f36eda5db3132badbf749d5513695013bece0ff886d69719d9",
+      "currentSha256": "e1b789cf05609492110ca36ce8ad8a07b0c31dee97e1251c242cf8ef5f0a47e0"
+    },
+    "web/src/i18n/ja.json": {
+      "beforeSha256": "352561a12169af23741342f56a8de27d8dd9e151a6c9c2fedef2ab6cd718bb14",
+      "upstreamSha256": "be7c36b2da79c75b68efc996ea9e71278be32bd10ed4923dbb2acaff57571c2c",
+      "currentSha256": "9a5199f35c4076cd441b671629025e37c79958d8060ac0ae8e07c01913189b46"
+    },
+    "web/src/i18n/pt.json": {
+      "beforeSha256": "3385508d6849d06bfe2ca66d19a3f5e8ba147d379b63fb25255e728cfcf6256a",
+      "upstreamSha256": "b67399fe198483f4f4af158effffe0da2aec2887ff8dc75f156d8f49d158ba8e",
+      "currentSha256": "5e8324357b9b1f10d2802fbb940a38bbe792721eb037733c094f65787862789a"
+    },
+    "web/src/i18n/strings.json": {
+      "beforeSha256": "22cff3d71c459dc5740955a8df27a83dc8f453ab4bc1ad60796c650c88c9bb3b",
+      "upstreamSha256": "4646c84c46a7d57d898911a8f413977a4287cbb9b60c610187b9fec145bead5f",
+      "currentSha256": "169d903a7467d39c94f03fd9310428f6497f2c28a8c82a1a7f65e6ba9dedc1e5"
+    },
+    "web/src/i18n/zh.json": {
+      "beforeSha256": "7e3e69dfd22bcd508aa6b4f481f4203446b3dbab3cb6d96ddf20a8a9634e0334",
+      "upstreamSha256": "6bd5ccb1ff4003f22691c4952eb3a0855b04e5bc6e20636d736b8d86ffd34e06",
+      "currentSha256": "e70cecc06987af80ed453b8c35ff09e1ffaf359c3049e2fae55f4cc79b501c3f"
+    }
+  },
+  "reviewScope": [
+    "Complete2870-line original code/style/tooling patch across18files, including removed layout and monitor code",
+    "Complete327-line English README/features/start/agents/files/experiments/API guide patch",
+    "Seven UI dictionaries and28 translated guide heading/link structures; vector delta;18 actual PNG decodes and three visual inspections"
+  ],
+  "findings": [
+    "Experiment response IDs are validated before grouping. A Map coalesces repeated run IDs; incomplete or non-run responses remain individual steps",
+    "Run status reads are limited to5 concurrent requests, superseded reads are withheld, removed IDs abort and unmount clears wanted reads; shared waiting reasons are grouped while per-run failures retain their own reason",
+    "Grouped runs are display/navigation only and reuse existing run APIs; no execution or approval handler is changed",
+    "Monitor snapshots serialize requests, time out after20seconds, abort on cleanup and retain the last good data during an outage; Retry and unavailable states are explicit",
+    "System snapshots intentionally skip document.hidden and resume on visibilitychange. A hidden native window cannot prove that the visible System UI loads; no visibility override was used",
+    "Resource charts remain bounded, missing measurements remain unknown, process search merges/deduplicates the existing top lists, and commands/host labels render as plain React text",
+    "Notebook shutdown retains its existing confirmation and endpoint; New terminal and preview/session navigation retain existing handlers",
+    "Files is fixed below Sessions on desktop while saved drawer ordering remains; later upstream toolbar changes and fork shortcuts remain in the current source",
+    "No verified in-scope product security issue found"
+  ],
+  "validation": {
+    "currentCheck": "/tmp/hydor-check-h785905d/run.log",
+    "currentSuites": 13,
+    "checkedSurvivingOriginalCodePaths": 17,
+    "testLimits": "No directly mapped suite for several System/sidebar paths; no new native System or grouped-run acceptance is claimed from these checks. The current source hash matches historical regression coverage.",
+    "historicalSource": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
+    "historicalDefaultLinuxSuites": 792,
+    "historicalFullLinuxProof": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/full-regression-c7de6b5d/linux-proof.json",
+    "all18CodeFileStatesUnchangedSinceFullRun": true,
+    "priorNativeNavigation": "docs/audits/native-navigation-width.json",
+    "priorNativeSearch": "docs/audits/native-search-navigation.json",
+    "priorNativeWorkspace": "docs/audits/native-workspace-51816142.json",
+    "nativeSystemAcceptance": "pending legitimate visible-document verification; hidden-document polling is intentionally deferred",
+    "nativeGroupedRunAcceptance": "pending; guide screenshots mock the timeline/run statuses and are not runtime acceptance"
+  },
+  "assets": {
+    "uiAdded": 21,
+    "uiRemoved": 8,
+    "languages": {
+      "de": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "el": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "es": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "fr": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "ja": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "pt": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "zh": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      }
+    },
+    "guide": {
+      "de/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/24-experiments.md": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/24-experiments.md": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/24-experiments.md": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/24-experiments.md": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/24-experiments.md": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/24-experiments.md": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/24-experiments.md": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      }
+    },
+    "images": {
+      "docs/guide/images/experiments-session-light.webp": {
+        "bytes": 23482,
+        "sha256": "d984b6d0b08c9649da9485d12b8a34d2377baef9355244cc044bc3c94ef2fb6e",
+        "size": [
+          1600,
+          608
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/experiments-session.webp": {
+        "bytes": 21700,
+        "sha256": "092cbad48712d0c278cb40d27beb4cf89319a445f639e6fffafa2a4fe7285605",
+        "size": [
+          1600,
+          608
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-light.webp": {
+        "bytes": 58092,
+        "sha256": "fec4a37d9f904e6d7bfe9eb0fd9d6d68d451410434018cd7d855b71cefdbc1ab",
+        "size": [
+          1600,
+          986
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-monitor-light.webp": {
+        "bytes": 72654,
+        "sha256": "a0cc37fad46d9bf7cec57dc06160ed10b4f1498460a50ced59cc0e407ff3076e",
+        "size": [
+          1600,
+          1205
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-monitor.webp": {
+        "bytes": 65946,
+        "sha256": "872fd8a48e6f147524696902a2ffe66bf59dd164078c0b30ab668b93d332209e",
+        "size": [
+          1600,
+          1205
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-overview-light.webp": {
+        "bytes": 48538,
+        "sha256": "991861c93d200bcc226b1a195f05f98a57cf9440b69f573be74d859ce52b4aca",
+        "size": [
+          1600,
+          1033
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-overview.webp": {
+        "bytes": 46248,
+        "sha256": "41accf9583a333b9c825fdc027415ae7fe73496eafd6b770b00c1e79c7dbd0c5",
+        "size": [
+          1600,
+          1033
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git.webp": {
+        "bytes": 54986,
+        "sha256": "78dfe9fdd3b12b321e27d29e9c633502e00d131f548fb6e6340ca10d234ed668",
+        "size": [
+          1600,
+          986
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-light.webp": {
+        "bytes": 58084,
+        "sha256": "e1062145e6ba77830feae1537193425c78877b3bf4ca7900167028a5b1946fdd",
+        "size": [
+          1600,
+          1549
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions.webp": {
+        "bytes": 57836,
+        "sha256": "d6a248f292864a9a77107fccb8cb3020cf5b179fbb5178658b003a7e6a7611c3",
+        "size": [
+          1600,
+          1549
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-light.webp": {
+        "bytes": 52460,
+        "sha256": "f9656b6b60d8b605b3ef8395de7d19ff3946cf404b145456bb929b1ec9537461",
+        "size": [
+          1600,
+          1000
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-rail-light.webp": {
+        "bytes": 38490,
+        "sha256": "99ba133f2a62990164b222f6c4543ac1160ca60cee29d3d459a397027af1359a",
+        "size": [
+          452,
+          1508
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-rail.webp": {
+        "bytes": 37664,
+        "sha256": "2405df7464372f5066c2ea0c83bfb80ae8f129faa6e2d6f4d47a09fc8168dd3f",
+        "size": [
+          452,
+          1508
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-sidebar-light.webp": {
+        "bytes": 41910,
+        "sha256": "54e0bb46d71913dbf2c3b2ac4fa81d5a4bd889b0eeb31f78492cecee97dbbbc0",
+        "size": [
+          672,
+          1508
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-sidebar.webp": {
+        "bytes": 41424,
+        "sha256": "641d0764e9d1c9e52f9d40f66c1261cdca3a1f95c33e73ab1b10822fd8de4214",
+        "size": [
+          672,
+          1508
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start.webp": {
+        "bytes": 50966,
+        "sha256": "2fa779cbc6a4d86edd988dc9de80b374eb33dbfd2d7efab56be0572670aea537",
+        "size": [
+          1600,
+          1000
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/usage-light.webp": {
+        "bytes": 49928,
+        "sha256": "cdde96f5b9208694d757ec815ea5c0ada93f345679a0e4ebd1c1c803930e0e45",
+        "size": [
+          1600,
+          1286
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/usage.webp": {
+        "bytes": 48102,
+        "sha256": "d9f1a5b73dddce78f6fb1c238061586c54a18cd712dbb6fd92c7ea89e2eea7e3",
+        "size": [
+          1600,
+          1286
+        ],
+        "decodedToPNG": true
+      }
+    },
+    "vectors": {
+      "modelUnchanged": true,
+      "added": 6,
+      "removed": 6,
+      "replacedExisting": 0
+    },
+    "visuallyInspected": [
+      "files-git-overview.webp",
+      "files-git-monitor-light.webp",
+      "experiments-session.webp"
+    ]
+  },
+  "translationReview": "Structural checks only:21 added UI keys have nonempty seven-language values and matching numeric placeholders; existing values are unchanged.28 guide heading/link structures match English. Full semantic translation acceptance is not established.",
+  "remaining": [
+    "Actual visible-document System loading, retry, live readings, section focus/navigation and responsive tables",
+    "Grouped-run rendering, live status changes, bounded concurrency, failures and run navigation in an actual client",
+    "Physical input, hardware/remote-host/GPU readings, provider and complete kernel/terminal/preview lifecycle acceptance",
+    "Other original reviews, release/platform and protected recovery/backup/idle-review handoff gates"
+  ],
+  "runtimeCommitReviewsRemaining": 7,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/system-source-975e6e28",
+  "archiveChecksums": {
+    "files-git-monitor-light.png": "40764bf91cc8ffa36f29123c62c1817b9dfb6d6c9bdd98d0619a34d3067aa7e4",
+    "original-English-guide.patch": "398d0796f519201a5f013daf09686ef33586cd99d2e0b2c049fc23fa003518cf",
+    "original-code.patch": "f3c0686151787d00b75d4d808f86a810857eea041a7c133f0b17920511d483a8",
+    "check.log": "187972453ce957177b2df6c04140a5a6cf66539b6cdc264e4b0dcdf914325739",
+    "files-git-overview.png": "d061ee4850505e615dc7f3457b9abaeae14aad6035ece82e5bb6db08e9f00d71",
+    "assets-proof.json": "31e64ec48390095849b4d53ba285f3f932d69f80e65f33652d71e015c632144b",
+    "experiments-session.png": "84c5c3481de9b7a88cb54f072536c588161a7b7716015ff5cd4492ca8078e9ae"
+  },
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}

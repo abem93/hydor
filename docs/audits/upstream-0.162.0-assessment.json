@@ -856,9 +856,11 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain",
+      "evidence": [
+        "docs/audits/upstream-system-navigation-review.json"
+      ],
+      "reason": "Retain shared System resource/activity views, grouped experiment-launch summaries and the navigation changes in the current integrated state. They reuse existing read APIs and actions, preserve kernel shutdown confirmation, and add no backend route or native permission. Keep the fork Scheduled tasks shortcut, parent grouping, pinned order and per-session workspace."
     },
     {
       "commit": "a58e4c272f389a3964716b2e1dd21404dc9799b7",
@@ -2753,5 +2755,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 8
+  "runtimeCommitReviewsRemaining": 7
 }

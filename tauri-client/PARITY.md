@@ -2,7 +2,7 @@
 
 Status: standalone macOS candidate built with its own Node, tmux, server and production dependencies. Not install-ready: normal managed startup is gated and live data handoff is unverified.
 
-Integration candidate: upstream0.162.0 on the personal fork. Historical clean c7de6b5d4 passed Linux build and792/792 default suites;12 NEEDS suites remain excluded. Packaged source51816142 passed source/signature/assets/license checks,15 bundled-plugin tests, native core workspace and scoped navigation-width acceptance. Eight original runtime reviews, remaining browser/source/distribution/physical/provider/iPad gates, complete human recovery import, consistent backup and idle-review handoff remain open. The installed app, data and reviews remain untouched.
+Integration candidate: upstream0.162.0 on the personal fork. Historical clean c7de6b5d4 passed Linux build and792/792 default suites;12 NEEDS suites remain excluded. Packaged source51816142 passed source/signature/assets/license checks,15 bundled-plugin tests, native core workspace and scoped navigation-width acceptance. Seven original runtime reviews, remaining browser/source/distribution/physical/provider/iPad gates, complete human recovery import, consistent backup and idle-review handoff remain open. The installed app, data and reviews remain untouched.
 
 | Area | Required evidence | Status |
 |---|---|---|
@@ -675,3 +675,9 @@ The initial Cut test lacked a selected-row wait; the corrected fixture passed bo
 The original37 code/style/tooling paths, supplemental HTML/ignore rules and English documentation are reviewed; six retired workspace files use the prior Usage review plus an exact comparison. All36 changed guide images decoded, four were visually inspected, translation structures and vector changes passed. The default text-role palette measurements have a minimum contrast5.156; full accessibility acceptance is not established. The change is retained in its current integrated state;8 original runtime reviews remain.
 
 Actual packaged WebKit on source51816142 also passed search at1280×768 and334×448: real generated project results, Meta+K, accessible keyboard selection, desktop preview, Escape and Enter navigation. No sessions were started. See `docs/audits/upstream-files-workspace-review.json`, `docs/audits/native-search-navigation.json` and reusable `tests/native-search.mjs`. Physical input, full provider/scopes/media/non-admin behavior, native Files remaining cases and release/handoff gates remain open. The installed app, real data and reviews are unchanged.
+
+## System and grouped experiment source review
+
+The original18 code/style/tooling paths and English documentation are reviewed; all18 current file states match the historical c7de6b5d4 regression source. Types and13 selected suites passed.18 guide images decoded, three were inspected, seven UI and28 guide translation structures plus vector metadata passed. The change is retained with fork shortcuts and session organization preserved;7 original runtime reviews remain. See `docs/audits/upstream-system-navigation-review.json`.
+
+System snapshot requests deliberately pause while the document is hidden. No hidden-native or guide-screenshot result is counted as live System acceptance, and visibility was not faked. Actual visible-document loading/retry/navigation and grouped-run client interaction remain open, along with physical/platform/provider/distribution and protected-data handoff gates. No installed application, real data, Keychain or reviews were changed.

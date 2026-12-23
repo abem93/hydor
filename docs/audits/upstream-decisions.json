@@ -1083,6 +1083,16 @@
         "docs/audits/native-search-navigation.json"
       ],
       "remaining": "Scoped native generated-data acceptance; physical input, full search/files/provider and distribution/live-data gates remain.8 original runtime reviews remain; no installation authorization."
+    },
+    {
+      "commit": "9e2aad6c2da6a0bf0b48dbbdaedb89b32f77d5d3",
+      "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+      "disposition": "retain",
+      "reason": "Retain shared System resource/activity views, grouped experiment-launch summaries and the navigation changes in the current integrated state. They reuse existing read APIs and actions, preserve kernel shutdown confirmation, and add no backend route or native permission. Keep the fork Scheduled tasks shortcut, parent grouping, pinned order and per-session workspace.",
+      "evidence": [
+        "docs/audits/upstream-system-navigation-review.json"
+      ],
+      "remaining": "Source-reviewed only: visible System polling and grouped-run client interaction remain open.7 original runtime reviews remain; no installation authorization."
     }
   ]
 }
