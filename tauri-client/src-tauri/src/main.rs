@@ -125,8 +125,32 @@ fn scratch_dimensions(value:&serde_json::Value)->Result<Option<(f64,f64)>,String
  let height=size["height"].as_u64().filter(|height|(480..=2160).contains(height)).ok_or("Invalid scratch proof height")?;
  Ok(Some((width as f64,height as f64)))
 }
+#[cfg(not(feature = "vault-fixture"))]
+fn scratch_resize_dimensions(value: &serde_json::Value, enabled: bool) -> Option<(f64, f64)> {
+    if !enabled || value["done"] != false { return None; }
+    let size = value.get("resizeWindow")?;
+    scratch_dimensions(&serde_json::json!({"proofWindowSize": size})).ok().flatten()
+}
+
 #[cfg(all(test,not(feature = "vault-fixture")))]
 mod proof_dimensions_tests{
+ #[test]fn resize_requires_opt_in_and_an_unfinished_proof(){
+  use serde_json::json;
+  let pending=json!({"done":false,"resizeWindow":{"width":768,"height":800}});
+  assert_eq!(super::scratch_resize_dimensions(&pending,false),None);
+  assert_eq!(super::scratch_resize_dimensions(&pending,true),Some((768.0,800.0)));
+  assert_eq!(super::scratch_resize_dimensions(&json!({"done":true,"resizeWindow":{"width":768,"height":800}}),true),None);
+  for done in [serde_json::Value::Null,json!("false"),json!(true),json!(0)] {
+   assert_eq!(super::scratch_resize_dimensions(&json!({"done":done,"resizeWindow":{"width":768,"height":800}}),true),None);
+  }
+  assert_eq!(super::scratch_resize_dimensions(&json!({"resizeWindow":{"width":768,"height":800}}),true),None);
+  for size in [json!(null),json!({}),json!({"width":299,"height":800}),json!({"width":4097,"height":800}),json!({"width":768,"height":479}),json!({"width":768,"height":2161}),json!({"width":768.5,"height":800}),json!({"width":"768","height":800}),json!({"width":-1,"height":800})] {
+   assert_eq!(super::scratch_resize_dimensions(&json!({"done":false,"resizeWindow":size}),true),None);
+  }
+  for (width,height) in [(300,480),(4096,2160)] {
+   assert_eq!(super::scratch_resize_dimensions(&json!({"done":false,"resizeWindow":{"width":width,"height":height}}),true),Some((width as f64,height as f64)));
+  }
+ }
  #[test]fn proof_sizes_are_bounded_integer_layouts(){
   use serde_json::json;
   assert_eq!(super::scratch_dimensions(&json!({})).unwrap(),None);
@@ -305,6 +329,7 @@ fn main() {
                     Some(std::fs::read_to_string(file)?)
                 } else { None }
             } else { None };
+            let proof_resize = scratch && script.is_some() && args.iter().any(|arg| arg == "--scratch-resize");
             #[cfg(target_os = "macos")]
             if !scratch { vault_menu(app)?; computer_control::menu(app)?; }
             let mut initialization = String::new();
@@ -377,8 +402,14 @@ fn main() {
                                 let handle = window.app_handle().clone();
                                 let print = print_ui::fixture_proof(&handle).unwrap_or(serde_json::Value::Null);
                                 let expression = format!("window.__hydorScratchNativePrint = {}; window.__hydorScratchProof || {{done:false,stage:sessionStorage.getItem('qa-stage'),path:location.pathname}}", print);
+                                let resize_window = window.clone();
                                 let _ = window.eval_with_callback(&expression, move |result| {
                                     if let Ok(mut value) = serde_json::from_str::<serde_json::Value>(&result) {
+                                        if let Some((width, height)) = scratch_resize_dimensions(&value, proof_resize) {
+                                            if let Err(error) = resize_window.set_size(tauri::LogicalSize::new(width, height)) {
+                                                value["nativeResizeError"] = serde_json::Value::String(error.to_string());
+                                            }
+                                        }
                                         if let (Some(media), Some(object)) = (media_permission::fixture_proof(&handle), value.as_object_mut()) { object.insert("nativeMediaPolicy".into(), media); }
                                         #[cfg(target_os = "macos")]
                                         if let (Some(tray), Some(object)) = (tray::fixture_proof(&handle), value.as_object_mut()) { object.insert("nativeTray".into(), tray); }

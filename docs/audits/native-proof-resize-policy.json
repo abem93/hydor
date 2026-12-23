@@ -1,0 +1,26 @@
+{
+  "status": "scratch-resize-policy-unit-verified",
+  "sourceBase": "215f0eac7cde51b1611ca0db152ce5e13a6366fc",
+  "nativeSourceSha256": "fcf1c9916b844792846cb73ebe3bcb8c5a2d0e3d83a7e983bd26d4b878bf1af8",
+  "runtimeScope": "Only the existing temporary proof callback can resize its own scratch window, gated by scratch mode, a validated temporary script/output and explicit --scratch-resize. No IPC/plugin permission is added.",
+  "validation": {
+    "nativeUnitProof": "/tmp/hydor-native-proof-dimensions-l6d_a52i/proof.json",
+    "nativeUnitTests": 2,
+    "currentCheck": "/tmp/hydor-check-8ushl8d4/run.log",
+    "currentSuites": 3,
+    "syntaxChecked": [
+      "tauri-client/tests/native-navigation-width.mjs",
+      "tauri-client/tests/navigation-width-proof.js"
+    ]
+  },
+  "cases": [
+    "Without opt-in valid requests are ignored",
+    "Only done:false permits resizing; absent/null/string/true/numeric completion states are ignored",
+    "Dimensions must be integer logical sizes300..4096 by480..2160; invalid shape, missing size, negatives, fractions, strings and out-of-range values are rejected",
+    "Both dimension boundaries are accepted; normal mode never enables the callback by source gating"
+  ],
+  "nativeWindowResizeAcceptance": "pending clean-source build and actual native fixture",
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/scratch-resize-policy-215f0eac"
+}
