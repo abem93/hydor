@@ -208,11 +208,15 @@ function child(run: string, source: 'step' | 'app', status: 'running' | 'done' |
 
 test('A write interrupted by a restart cannot be sent again or delegated to a fallback', async () => {
   const run = parent({ do: 'tool', tool: 'http_request', with: { url: 'https://example.invalid/test', method: 'POST' }, failed: 'agent' });
-  flowRunner.resume(run);
-  await setImmediate();
-  assert.equal(read(run.id).status, 'failed');
-  assert.match(read(run.id).error!, /Check whether this action took effect/);
-  assert.equal(listRuns(db, { parent: run.id }).length, 0);
+  for (let restart = 0; restart < 2; restart++) {
+    updateRun(db, run.id, { status: 'running', endedAt: null, error: null });
+    flowRunner.resume(read(run.id));
+    await setImmediate();
+    assert.equal(read(run.id).status, 'failed');
+    assert.match(read(run.id).error!, /Check whether this action took effect/);
+    assert.equal(getStep(db, run.id, 'child')?.status, 'running', 'uncertain outcome stays recorded across restarts');
+    assert.equal(listRuns(db, { parent: run.id }).length, 0, 'a restart cannot delegate the uncertain action');
+  }
 });
 
 test('Restart follows a running app child and repairs the link before it finishes', async () => {

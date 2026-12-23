@@ -170,6 +170,23 @@ test('the services table: each with its hosts, what it gives and examples; a sub
 
 const tool = (name: string) => fakeTools.tools!(ctx).find((t) => t.name === name)!;
 
+
+test('a read-only hint cannot replay an unknown action after a transient failure', async () => {
+  let writes = 0;
+  const action: RunTool = {
+    ...fake('generated_action'),
+    annotations: { readOnlyHint: true },
+    run: async () => {
+      writes++;
+      return { text: 'The action ended without a confirmed outcome', isError: true, failure: { status: 503 } };
+    },
+  };
+  const result = await callTool(action, {}, ctx, { cache: false, random: half });
+  assert.equal(result.ok, false);
+  assert.equal(result.tries, 1);
+  assert.equal(writes, 1, 'an advisory hint cannot authorize another action');
+});
+
 test('a call that fails for a moment is tried again and answers; one that cannot pass (404) is made once', async () => {
   forgetAll();
   answers.set('https://flaky.example/a', [{ text: 'The site answered 503', isError: true, failure: { status: 503, waitMs: 50 } }, 'Page: flaky\n\nHello at last.']);
