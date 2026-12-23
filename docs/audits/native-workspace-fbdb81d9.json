@@ -1,0 +1,57 @@
+{
+  "status": "passed-scoped-native-generated-data",
+  "applicationSource": "fbdb81d9b91ff532b27b22eb2b702adc8502bf91",
+  "packageSource": {
+    "base": "fbdb81d9b91ff532b27b22eb2b702adc8502bf91",
+    "modified": false,
+    "archive": "source.tar.gz",
+    "sha256": "2373fb78b2959b8ee968ddcf8a08486c2f82b1d850dcd48fbc9e18ee3c000b19"
+  },
+  "test": "tauri-client/tests/native-workspace.mjs",
+  "proof": "/private/tmp/hydor-native-workspace-kFJVKZ/proof.json",
+  "isolatedWrapperProof": "/tmp/hydor-workspace-native-run-q28fxaoy/proof.json",
+  "verified": [
+    "Private managed Node backend automatic sign-in and in-place recovery after revocation",
+    "Actual Git worktree and working-files terminal cwd, input, environment and reload",
+    "Per-session browser live pixels, generated input/control/navigation and reload",
+    "Generated rich text and cross-process iframe editing; context menu and long press without an unintended click",
+    "Pinned above Active; parent/manual-child grouping; internal helper hidden; manual remains Active; scheduled run remains in its usual project",
+    "Scheduled SPA shortcut, direct rail marker geometry, task edit/history/session link and persistent Active filter",
+    "Calendar follows task list; stop preserves terminals; live server PID unchanged"
+  ],
+  "limits": [
+    "Generated local data and QA pages only; hidden native window and generated input",
+    "No physical performance, iPad/external-display, real provider, live vault recovery or user-data handoff acceptance"
+  ],
+  "packageVerification": {
+    "agentToolFilesMatched": 36,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "sourceCommit": "fbdb81d9b91ff532b27b22eb2b702adc8502bf91",
+    "sourceArchiveSha256": "2373fb78b2959b8ee968ddcf8a08486c2f82b1d850dcd48fbc9e18ee3c000b19",
+    "criticalHashes": 16,
+    "sourceFilesMatched": 7460,
+    "macMetadataFiles": 7460,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "installReady": false,
+    "installedApplicationChanged": false,
+    "liveHandoff": false
+  },
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/home-parent-fbdb81d9",
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}

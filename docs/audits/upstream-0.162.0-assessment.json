@@ -1066,9 +1066,12 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "adapt",
+      "evidence": [
+        "docs/audits/upstream-composer-review.json",
+        "docs/audits/native-home-conversations.json"
+      ],
+      "reason": "Retain the shared composer controls and attachment component. Adapt Recent sessions to the fork parent/helper hierarchy so internal reviews and command helpers do not reappear as standalone tasks, while tracked children remain accessible under their parent."
     },
     {
       "commit": "c719043cd2d718dcbaebd9b89a67776a7e112952",
@@ -2757,5 +2760,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 6
+  "runtimeCommitReviewsRemaining": 5
 }

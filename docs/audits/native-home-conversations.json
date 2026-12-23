@@ -1,0 +1,53 @@
+{
+  "status": "passed-scoped-native-generated-data",
+  "applicationSource": "fbdb81d9b91ff532b27b22eb2b702adc8502bf91",
+  "packageSource": {
+    "base": "fbdb81d9b91ff532b27b22eb2b702adc8502bf91",
+    "modified": false,
+    "archive": "source.tar.gz",
+    "sha256": "2373fb78b2959b8ee968ddcf8a08486c2f82b1d850dcd48fbc9e18ee3c000b19"
+  },
+  "test": "tauri-client/tests/native-home.mjs",
+  "proofScript": "tauri-client/tests/home-proof.js",
+  "before": {
+    "source": "51816142e3ec7836df1c9e26082f5687acf1ff5a",
+    "proof": "/private/tmp/hydor-native-home-before-V5G3lP/proof.json",
+    "internalReviewShown": true,
+    "commandHelperShown": true,
+    "manualChildStandalone": true
+  },
+  "after": [
+    {
+      "proof": "/private/tmp/hydor-native-home-Av6eR0/proof.json",
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "sourceGuardCount": 12
+    },
+    {
+      "proof": "/private/tmp/hydor-native-home-dx4FDf/proof.json",
+      "viewport": {
+        "height": 448,
+        "width": 334
+      },
+      "sourceGuardCount": 12
+    }
+  ],
+  "verified": [
+    "Only parent and manual root occupy Recent sessions",
+    "Tracked manual child opens under its parent; internal review remains absent from sidebar",
+    "Options retains program, assistant, permissions and memory controls",
+    "Generated private text attachment appears without sending",
+    "Reload preserves root selection and draft text; file attachments correctly require reattachment",
+    "No additional sessions and no live program state at completion; live backend PID unchanged"
+  ],
+  "limits": [
+    "Actual hidden Tauri WebKit with generated DOM input, not physical interaction or screenshots",
+    "No real provider, cloud, account, vault recovery or existing session data",
+    "Not installation or live-handoff acceptance"
+  ],
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/home-parent-fbdb81d9",
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}

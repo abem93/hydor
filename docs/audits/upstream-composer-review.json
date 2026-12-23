@@ -1,0 +1,878 @@
+{
+  "status": "adapted-source-and-scoped-native-reviewed",
+  "upstreamCommit": "804659124fa964cb7fd267817e602cb4c77ea42f",
+  "reviewBaseline": "e8b4f7cb9cf07e17c3e13075c4c8e07cdc2b1273",
+  "currentApplicationSource": "fbdb81d9b91ff532b27b22eb2b702adc8502bf91",
+  "originalFiles": 140,
+  "codeFiles": 12,
+  "disposition": "adapt",
+  "reason": "Retain the shared composer controls and attachment component. Adapt Recent sessions to the fork parent/helper hierarchy so internal reviews and command helpers do not reappear as standalone tasks, while tracked children remain accessible under their parent.",
+  "reviewScope": [
+    "Complete844-line original code/tooling patch across12files",
+    "Complete518-line English README/features/start/sessions/projects/agents/research/documents/tasks/inbox/models/custom/usage/files/devices/API patch",
+    "Seven UI dictionaries,91 translated guide heading/link structures, vector delta and12 actual PNG decodes; three images visually inspected"
+  ],
+  "sourceFiles": {
+    "scripts/guide-shots/run.mjs": {
+      "upstreamSha256": "0885af2eb9f8ba0b80153af041efdf2db2c35b29c1d1c433443fc4935250f42d",
+      "baselineSha256": "9e3b578176756d8a2d161cbdcc04ea33e116badfa6c97bd65a563f9cab0ff885",
+      "currentSha256": "9e3b578176756d8a2d161cbdcc04ea33e116badfa6c97bd65a563f9cab0ff885"
+    },
+    "scripts/guide-shots/shots.mjs": {
+      "upstreamSha256": "4a9b2a5c07433ddb86ae55cf1bec678021e0acbdf4d79ab4fa5eaa1883597cf4",
+      "baselineSha256": "9f1be0443a9b9a97ded3a62a96fc9587bf148cc9d850eae6763c5b95e0e1c1ad",
+      "currentSha256": "9f1be0443a9b9a97ded3a62a96fc9587bf148cc9d850eae6763c5b95e0e1c1ad"
+    },
+    "scripts/guide-shots/topics/agents-models.mjs": {
+      "upstreamSha256": "a508495682a81f6ae091c9edcb27324255caaf853b2df6712fa39b8218988872",
+      "baselineSha256": "a508495682a81f6ae091c9edcb27324255caaf853b2df6712fa39b8218988872",
+      "currentSha256": "a508495682a81f6ae091c9edcb27324255caaf853b2df6712fa39b8218988872"
+    },
+    "scripts/guide-shots/topics/custom.mjs": {
+      "upstreamSha256": "392e9584a5783a17945ae0a9aae3f40d7f80e9fe34c794ed2efe0bf678a6fd89",
+      "baselineSha256": "392e9584a5783a17945ae0a9aae3f40d7f80e9fe34c794ed2efe0bf678a6fd89",
+      "currentSha256": "392e9584a5783a17945ae0a9aae3f40d7f80e9fe34c794ed2efe0bf678a6fd89"
+    },
+    "scripts/guide-shots/topics/start.mjs": {
+      "upstreamSha256": "b7c063df6047c14c2d24d4040997fb8833afb42788e8ac9f00509836c11505e1",
+      "baselineSha256": "b7c063df6047c14c2d24d4040997fb8833afb42788e8ac9f00509836c11505e1",
+      "currentSha256": "b7c063df6047c14c2d24d4040997fb8833afb42788e8ac9f00509836c11505e1"
+    },
+    "web/src/components/Attachments.tsx": {
+      "upstreamSha256": "0f2f5b7a491ba2260d681b0d53a73ae4d6e5c7782cdce92828ee10d1e132646a",
+      "baselineSha256": "ccd5afb97f87ca1fad5faf9fd21e92ec50456a93051b807e98713f1ee8bab055",
+      "currentSha256": "ccd5afb97f87ca1fad5faf9fd21e92ec50456a93051b807e98713f1ee8bab055"
+    },
+    "web/src/features/assistants/AssistantPicker.tsx": {
+      "upstreamSha256": "e936f9ae0329eecfe2b1e40770b28772d48750d26dab45a8d8d8187c51eab418",
+      "baselineSha256": "e936f9ae0329eecfe2b1e40770b28772d48750d26dab45a8d8d8187c51eab418",
+      "currentSha256": "e936f9ae0329eecfe2b1e40770b28772d48750d26dab45a8d8d8187c51eab418"
+    },
+    "web/src/features/home/Away.tsx": {
+      "upstreamSha256": "4fdedc230cb3701e29fc8125f0df58b0f5904bca129a37f83fec3234d0e02892",
+      "baselineSha256": "4fdedc230cb3701e29fc8125f0df58b0f5904bca129a37f83fec3234d0e02892",
+      "currentSha256": "4fdedc230cb3701e29fc8125f0df58b0f5904bca129a37f83fec3234d0e02892"
+    },
+    "web/src/features/home/HomePage.tsx": {
+      "upstreamSha256": "10e8929b9ff3cfa1936db73dfb668f0d1d0bb8f903d85af5ce2f1125fa24750d",
+      "baselineSha256": "642fb6ffc4cdf3b57c82688fda37560c17a2cfebf0c4c2fa6bb180a88012698b",
+      "currentSha256": "4aa56dbb931abf46e007b766e4d574a74ddf67a99428d94a5cb47014ce593a8f"
+    },
+    "web/src/features/registry.tsx": {
+      "upstreamSha256": "8905348a91292362415ef96938d1513b50a6ac82230c0814ca217f183c146fa2",
+      "baselineSha256": "8905348a91292362415ef96938d1513b50a6ac82230c0814ca217f183c146fa2",
+      "currentSha256": "8905348a91292362415ef96938d1513b50a6ac82230c0814ca217f183c146fa2"
+    },
+    "web/src/features/session/Composer.tsx": {
+      "upstreamSha256": "549ca8423a46deb3065ce63d1c74d20d6ddc951ddfdcca0f83afbad587e23ed3",
+      "baselineSha256": "4058b8f13f42fa0fec362291e15e3bc5df6ab9ff03cabe125c26dd29e31afadb",
+      "currentSha256": "4058b8f13f42fa0fec362291e15e3bc5df6ab9ff03cabe125c26dd29e31afadb"
+    },
+    "web/src/features/tour/Tour.tsx": {
+      "upstreamSha256": "1dcf2fac48470e44fa63798cbb9ce4a855c5d84ca57321f91337a401f06c17be",
+      "baselineSha256": "e5b5a43fefc64fefb0c1ca14bd7278589d1860d81dc0cd0e97eafdebd9ea826d",
+      "currentSha256": "e5b5a43fefc64fefb0c1ca14bd7278589d1860d81dc0cd0e97eafdebd9ea826d"
+    }
+  },
+  "findings": [
+    "AddButton moves unchanged session attachment behavior to a shared component; Home retains explicit file/screenshot actions and existing capture capability checks",
+    "The assistant-selection hook stays mounted while Options is closed, preserving scoped defaults and connection application; program/model/permission/worktree/send handlers remain existing controls",
+    "Away keyboard handlers act only on their own wrapper target, preserving nested controls",
+    "Native baseline51816142 displayed a command helper, internal review and manual child as the three Recent sessions rows. The new Recent selector reuses the existing sidebar hierarchy before ranking roots",
+    "Native sourcefbdb81d9 now shows only the parent and manual root, opens the parent and its manual child, and retains program/assistant/permission/memory Options, generated attachment display and draft reload",
+    "No backend API, dependency, native capability or approval permission is added; no verified in-scope product security issue found"
+  ],
+  "fix": {
+    "source": "web/src/features/home/recent.ts",
+    "regressionTest": "web/src/features/home/recent-test.ts",
+    "component": "web/src/features/home/HomePage.tsx",
+    "beforeNative": "docs/audits/native-home-conversations.json",
+    "eightGuideLanguagesUpdated": true
+  },
+  "assets": {
+    "uiAdded": 1,
+    "uiRemoved": 6,
+    "languages": {
+      "de": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "el": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "es": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "fr": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "ja": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "pt": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "zh": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      }
+    },
+    "guide": {
+      "de/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/04-projects.md": {
+        "headingCount": 66,
+        "englishHeadingCount": 66,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/08-research.md": {
+        "headingCount": 40,
+        "englishHeadingCount": 40,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/09-documents-voice.md": {
+        "headingCount": 52,
+        "englishHeadingCount": 52,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/12-tasks.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/16-agents-models.md": {
+        "headingCount": 60,
+        "englishHeadingCount": 60,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/17-custom.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/18-usage.md": {
+        "headingCount": 30,
+        "englishHeadingCount": 30,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/20-devices.md": {
+        "headingCount": 35,
+        "englishHeadingCount": 35,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/04-projects.md": {
+        "headingCount": 66,
+        "englishHeadingCount": 66,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/08-research.md": {
+        "headingCount": 40,
+        "englishHeadingCount": 40,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/09-documents-voice.md": {
+        "headingCount": 52,
+        "englishHeadingCount": 52,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/12-tasks.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/16-agents-models.md": {
+        "headingCount": 60,
+        "englishHeadingCount": 60,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/17-custom.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/18-usage.md": {
+        "headingCount": 30,
+        "englishHeadingCount": 30,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/20-devices.md": {
+        "headingCount": 35,
+        "englishHeadingCount": 35,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/04-projects.md": {
+        "headingCount": 66,
+        "englishHeadingCount": 66,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/08-research.md": {
+        "headingCount": 40,
+        "englishHeadingCount": 40,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/09-documents-voice.md": {
+        "headingCount": 52,
+        "englishHeadingCount": 52,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/12-tasks.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/16-agents-models.md": {
+        "headingCount": 60,
+        "englishHeadingCount": 60,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/17-custom.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/18-usage.md": {
+        "headingCount": 30,
+        "englishHeadingCount": 30,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/20-devices.md": {
+        "headingCount": 35,
+        "englishHeadingCount": 35,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/04-projects.md": {
+        "headingCount": 66,
+        "englishHeadingCount": 66,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/08-research.md": {
+        "headingCount": 40,
+        "englishHeadingCount": 40,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/09-documents-voice.md": {
+        "headingCount": 52,
+        "englishHeadingCount": 52,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/12-tasks.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/16-agents-models.md": {
+        "headingCount": 60,
+        "englishHeadingCount": 60,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/17-custom.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/18-usage.md": {
+        "headingCount": 30,
+        "englishHeadingCount": 30,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/20-devices.md": {
+        "headingCount": 35,
+        "englishHeadingCount": 35,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/04-projects.md": {
+        "headingCount": 66,
+        "englishHeadingCount": 66,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/08-research.md": {
+        "headingCount": 40,
+        "englishHeadingCount": 40,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/09-documents-voice.md": {
+        "headingCount": 52,
+        "englishHeadingCount": 52,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/12-tasks.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/16-agents-models.md": {
+        "headingCount": 60,
+        "englishHeadingCount": 60,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/17-custom.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/18-usage.md": {
+        "headingCount": 30,
+        "englishHeadingCount": 30,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/20-devices.md": {
+        "headingCount": 35,
+        "englishHeadingCount": 35,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/04-projects.md": {
+        "headingCount": 66,
+        "englishHeadingCount": 66,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/08-research.md": {
+        "headingCount": 40,
+        "englishHeadingCount": 40,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/09-documents-voice.md": {
+        "headingCount": 52,
+        "englishHeadingCount": 52,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/12-tasks.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/16-agents-models.md": {
+        "headingCount": 60,
+        "englishHeadingCount": 60,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/17-custom.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/18-usage.md": {
+        "headingCount": 30,
+        "englishHeadingCount": 30,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/20-devices.md": {
+        "headingCount": 35,
+        "englishHeadingCount": 35,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/04-projects.md": {
+        "headingCount": 66,
+        "englishHeadingCount": 66,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/05-agents.md": {
+        "headingCount": 46,
+        "englishHeadingCount": 46,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/08-research.md": {
+        "headingCount": 40,
+        "englishHeadingCount": 40,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/09-documents-voice.md": {
+        "headingCount": 52,
+        "englishHeadingCount": 52,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/12-tasks.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/16-agents-models.md": {
+        "headingCount": 60,
+        "englishHeadingCount": 60,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/17-custom.md": {
+        "headingCount": 28,
+        "englishHeadingCount": 28,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/18-usage.md": {
+        "headingCount": 30,
+        "englishHeadingCount": 30,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/20-devices.md": {
+        "headingCount": 35,
+        "englishHeadingCount": 35,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      }
+    },
+    "images": {
+      "docs/guide/images/agents-models-light.webp": {
+        "bytes": 63192,
+        "sha256": "3b986b75f94210905401cd21d6bc4ab405f11682b0966d1f6a38b3f9123832a0",
+        "size": [
+          1600,
+          1151
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/agents-models.webp": {
+        "bytes": 59506,
+        "sha256": "2a1faa8e8de21d28c8c4d87e168beea3ee0c7f46dc9a0e008c35a7d72e936ac0",
+        "size": [
+          1600,
+          1151
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-options-light.webp": {
+        "bytes": 24812,
+        "sha256": "340bc1d883a321ad3d2d181fb331d19fc571c048f806856684150a8f95e47bf5",
+        "size": [
+          580,
+          866
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-options.webp": {
+        "bytes": 23086,
+        "sha256": "fa22d4695d200ea3b8e4f6df8c5639e13a1f3777631a3a16a1b8ca8f1fcac26b",
+        "size": [
+          580,
+          866
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-start-light.webp": {
+        "bytes": 17970,
+        "sha256": "80f2c10646e3e593bca4bd610e6c4f0c317cc582db8af90df8e368dafbdf5790",
+        "size": [
+          1600,
+          381
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-start.webp": {
+        "bytes": 17360,
+        "sha256": "22fb12fb5c94752b6559ff3a2ab52cd596925b586f5d0fa2e1cb18e5af49e137",
+        "size": [
+          1600,
+          381
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-away-light.webp": {
+        "bytes": 36052,
+        "sha256": "416fa30db8f6e4e1752d36f073e12505ad009156c786a9335a79f7385c724130",
+        "size": [
+          1600,
+          1066
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-away.webp": {
+        "bytes": 33224,
+        "sha256": "b903e015745fa60e764a132c0f54d9e7258ee2358307d3dbb55a06bf56f81946",
+        "size": [
+          1600,
+          1066
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-light.webp": {
+        "bytes": 51934,
+        "sha256": "24c0f13152ac30222bf06684bdacdb7275f37a2ae845c4b685c552c8a3f2f753",
+        "size": [
+          1600,
+          1000
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-page-light.webp": {
+        "bytes": 37656,
+        "sha256": "953da3c12557f1ec851441d53140aebc642da856244398f23c8fd2c63f1dde98",
+        "size": [
+          1600,
+          1080
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-page.webp": {
+        "bytes": 37204,
+        "sha256": "b1b3e1eb1d23cedb06d09e588a4df41c060ae68d061dc28641e4b2983437306c",
+        "size": [
+          1600,
+          1080
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start.webp": {
+        "bytes": 51860,
+        "sha256": "1efb349226686970cbd1a671f4025a5e02201b6f8c5f199a3387b5a247e0d5bd",
+        "size": [
+          1600,
+          1000
+        ],
+        "decodedToPNG": true
+      }
+    },
+    "vectors": {
+      "modelUnchanged": true,
+      "added": 9,
+      "removed": 9,
+      "replacedExisting": 0
+    },
+    "visuallyInspected": [
+      "sessions-options.webp",
+      "start-page-light.webp",
+      "start-away.webp"
+    ]
+  },
+  "translationReview": "Original structural checks only, not full semantic translation acceptance. The fork fix adds a reviewed explanation in all eight start guides without adding UI labels. Guide screenshots are documentation fixtures, not runtime acceptance.",
+  "validation": {
+    "currentCheck": "/tmp/hydor-check-614vtm3e/run.log",
+    "currentSuites": 17,
+    "typesPassed": true,
+    "testLimits": "No directly mapped suite for AssistantPicker, registry or Tour. Native Options checks cover presence, not every provider/account or selection persistence workflow.",
+    "historicalSource": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
+    "historicalDefaultLinuxSuites": 792,
+    "all12BaselineCodeFileStatesMatchHistorical": true,
+    "currentOriginalCodeStatesUnchangedSinceHistorical": 11,
+    "newHomeRegressionCovered": true,
+    "vectorsRun": "/tmp/hydor-check-be8x07z4/run.log",
+    "shippedTexts": 1353,
+    "newVectorsNeeded": 0,
+    "nativeHome": "docs/audits/native-home-conversations.json",
+    "nativeWorkspace": "docs/audits/native-workspace-fbdb81d9.json",
+    "packageProof": {
+      "agentToolFilesMatched": 36,
+      "fixedParsers": {
+        "parse5": {
+          "version": "8.1.1",
+          "copies": 1
+        },
+        "domutils": {
+          "version": "4.1.0",
+          "copies": 1
+        }
+      },
+      "sourceCommit": "fbdb81d9b91ff532b27b22eb2b702adc8502bf91",
+      "sourceArchiveSha256": "2373fb78b2959b8ee968ddcf8a08486c2f82b1d850dcd48fbc9e18ee3c000b19",
+      "criticalHashes": 16,
+      "sourceFilesMatched": 7460,
+      "macMetadataFiles": 7460,
+      "compiledServerMatched": true,
+      "webAssetsMatched": 620,
+      "productionReact": true,
+      "strictSignature": true,
+      "architecture": "arm64",
+      "nativeLicenseEntries": 244,
+      "missingLicenseTexts": 0,
+      "installReady": false,
+      "installedApplicationChanged": false,
+      "liveHandoff": false
+    }
+  },
+  "remaining": [
+    "Physical keyboard/pointer/trackpad, iPad/external-display and visual/performance acceptance",
+    "Real provider/account, cloud and full assistant-connection/permission-selection workflows",
+    "Visible-document System polling, grouped-run interaction and remaining original source reviews",
+    "Distribution and protected recovery/consistent-backup/idle-review handoff gates"
+  ],
+  "runtimeCommitReviewsRemaining": 5,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/home-parent-fbdb81d9",
+  "archiveChecksums": {
+    "start-page-light.png": "73da191def53674973ffa87780f83592e9ec1431abcd748200d42a230e9ae9a6",
+    "workspace.json": "3b9b9723c2415e8d3c99631cb524f4aff354729424c23aae6e20a60f7d840d87",
+    "vectors.log": "32b840550254a9dad51b08faffe9a51f17ad4840bb6376a8e757cfca3d9ec759",
+    "package-proof.json": "ea2e56332c86a087fb2f58c4fc588672e5542ba178254490b3c6d6fcc1944208",
+    "start-away.png": "6d1ec18b73c57e16ae899d166c592ba879d19f00807ce36d0c31d3cfb870a318",
+    "original-English-guide.patch": "594d96b918f30e3a93df2e0e52f64b048661906576976dffefc5d7cc4384bd06",
+    "original-code.patch": "6321c9d79a05ea8afd6e5ef46518ff719aab2170625c352585bfec900402cc83",
+    "sessions-options.png": "5fe3ebb24d223aae8f5220a8cac58a46e65a47ed874ce635b1519833080e1636",
+    "workspace-wrapper.json": "22aab2a779c339c0ad1d214753ec75498497f7bfa1c9541f7fc32f28444e86c5",
+    "build-proof.json": "bf4fdee332cb89a914b0739267ae9cdd4bf721296cc3de2d681076b666cf81a8",
+    "check.log": "652a3ca352539794b3765d57b4c86b7a6da5c49f67783d654225feb48b41cd8b",
+    "assets-proof.json": "326cd90740ef403e4d07eb02433e32f714d46880633bc2a73b4fcc3362f5d8d2",
+    "home-wide.json": "95410977d1e6d0b3f6622ee3f698e7385e4272774b2fa602404dffdf2154383f",
+    "home-before.json": "b38ea687be685f98ca491e8ad6b12ec32cc92a2360c8ebec27ffd80803548e33",
+    "home-narrow.json": "b192be44f9e39bef4829b25e4f50e76c8df686d309d85530cca50a9da925d1c1",
+    "build.log": "fb677930a1fd1c71b65888f6a5796477800fc6eb2ccf068aac53981e02a59ec1",
+    "Hydor Tauri.app/Contents/MacOS/hydor-tauri": "8b7d7ea34614271182fc4913b4c148a7f8c51932dd89c28b56f5cbe09af3c74f",
+    "Hydor Tauri.app/Contents/Resources/runtime/runtime.json": "ad7578b585e6694f459fd4d7ca82acb15708e81bdf4f3b5edaaa3f0a7e80a437",
+    "Hydor Tauri.app/Contents/Resources/runtime/source.tar.gz": "2373fb78b2959b8ee968ddcf8a08486c2f82b1d850dcd48fbc9e18ee3c000b19"
+  },
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}

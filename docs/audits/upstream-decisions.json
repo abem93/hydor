@@ -1101,6 +1101,18 @@
         "docs/audits/upstream-system-navigation-review.json"
       ],
       "remaining": "Source-reviewed only: visible System polling and grouped-run client interaction remain open.7 original runtime reviews remain; no installation authorization."
+    },
+    {
+      "commit": "804659124fa964cb7fd267817e602cb4c77ea42f",
+      "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+      "disposition": "adapt",
+      "reason": "Retain the shared composer controls and attachment component. Adapt Recent sessions to the fork parent/helper hierarchy so internal reviews and command helpers do not reappear as standalone tasks, while tracked children remain accessible under their parent.",
+      "evidence": [
+        "docs/audits/upstream-composer-review.json",
+        "docs/audits/native-home-conversations.json",
+        "docs/audits/native-workspace-fbdb81d9.json"
+      ],
+      "remaining": "Scoped generated-data native acceptance only; physical/provider and release/handoff gates remain.5 original runtime reviews remain; no installation authorization."
     }
   ]
 }
