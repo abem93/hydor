@@ -2613,8 +2613,10 @@
         "web/src/i18n/zh.json"
       ],
       "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "evidence": [
+        "docs/audits/upstream-app-run-recovery-review.json"
+      ],
+      "reason": "Retain reviewed run-recovery core: transactional child links and lost-link recovery, one reminder per turn, single completion notification, preserved earlier result on failed follow-up, refusal to repeat uncertain writes or retry unknown tools solely on readOnlyHint. This is a partial original-commit disposition; discovery/forms/templates/views and other changed files remain pending."
     },
     {
       "commit": "7281fdf7ee0be7d8f68dde8cb172cb1425a42ba7",

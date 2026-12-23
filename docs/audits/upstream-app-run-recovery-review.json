@@ -1,0 +1,58 @@
+{
+  "status": "partial-run-recovery-core-verified",
+  "upstreamCommit": "079c908862465e33967890dec32108b80c58d6a3",
+  "sourceBase": "f22625f38dd83990e5b7150b73f31b6c36bced28",
+  "scope": [
+    "server/apps/flow.ts",
+    "server/apps/runs.ts",
+    "server/apps/sturdy.ts",
+    "server/apps/store.ts",
+    "server/apps/run-lifecycle-test.ts",
+    "server/apps/sturdy-test.ts",
+    "tauri-client/tests/backend-app-recovery.mjs"
+  ],
+  "sourceFiles": {
+    "server/apps/flow.ts": "d8ad9202b41d0169fec3e88c1f8a986977d58ad588c06753864141a3e43586dd",
+    "server/apps/runs.ts": "9bae3b2041ff9006c226a960be138d9af8d0bc7eb130e8d3fde7d37176510e91",
+    "server/apps/sturdy.ts": "61cbdf9e8a9dfde8b9b02388f947b940b85eb16a7c0c34e803c44878ee40ed93",
+    "server/apps/store.ts": "1b8486aa26c855fcc9f21073c6c0a2bf181d69ab02f4205b1311472a20db99de",
+    "server/apps/run-lifecycle-test.ts": "7d17b7a008ce7ab7a93fec27eb9d9c738a1be59e63002037ac8863f01251b85b",
+    "server/apps/sturdy-test.ts": "4280b7936630e0a6193bfc6b8e4e377987d57ddaa82d9d6b8cbb06efcda3d40a",
+    "tauri-client/tests/backend-app-recovery.mjs": "8410fd66857f6260cb30f314586440a38896b18c166732c378a6756ab2dfe168"
+  },
+  "reviewed": "Complete original flow/runs/sturdy/store changes and lifecycle tests; read-only findings and knowledge lookup definitions sampled. Other original changes are not accepted by this partial review.",
+  "decision": "Retain reviewed run-recovery core: transactional child links and lost-link recovery, one reminder per turn, single completion notification, preserved earlier result on failed follow-up, refusal to repeat uncertain writes or retry unknown tools solely on readOnlyHint. This is a partial original-commit disposition; discovery/forms/templates/views and other changed files remain pending.",
+  "addedRegressionCoverage": [
+    "Uncertain interrupted action stays marked running and cannot launch fallback across two simulated restarts",
+    "An unknown generated action with readOnlyHint and a503 result is called once"
+  ],
+  "evidence": {
+    "linux": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/app-run-recovery-f22625f3/linux-proof.json",
+    "linuxSuites": 7,
+    "macSupportedCheck": "/tmp/hydor-check-tdf_4sbb/run.log",
+    "macUnsupportedCases": "/tmp/hydor-check-eh6qyynl/run.log",
+    "packagedBackend": "/private/tmp/hydor-app-crash-F2SgJf/proof.json",
+    "packageSource": {
+      "base": "2d10375aa12b84fdbfb77946e30b1259d75215d2",
+      "modified": false,
+      "archive": "source.tar.gz",
+      "sha256": "c339485e81065ca4dc7c9dbbf7ea4d00fc3987895747fc705307ce8ba3f27c9a"
+    },
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/app-run-recovery-f22625f3"
+  },
+  "packagedScope": [
+    "Actual packaged managed server and bundled Node; no native UI window",
+    "Only private-pipe PID owning the generated non8790 listener is killed",
+    "Original run, sign-in and waiting confirmation retained",
+    "Previously completed saved record remains one record, with same ID",
+    "Result completes after explicit confirmation; live8790 listener unchanged"
+  ],
+  "remaining": [
+    "Complete original079c908862 UI/templates/forms/views/source disposition",
+    "App-run native UI, real-provider and physical-device acceptance",
+    "Remaining upstream/distribution/platform/handoff gates"
+  ],
+  "runtimeCommitReviewsRemaining": 16,
+  "installedAppOrDataChanged": false,
+  "platformLimit": "The same bubblewrap-only code-step requirement is present in pinned original-upstream cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8 server/apps/code.ts; the Mac sandbox cases are not a Tauri-only regression."
+}
