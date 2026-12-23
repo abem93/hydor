@@ -1,0 +1,60 @@
+{
+  "status": "scoped-native-acceptance-passed",
+  "sourceBase": "c9dabc101db5b3e67fdeb923ec7920afdfc62957",
+  "packageSource": "51816142e3ec7836df1c9e26082f5687acf1ff5a",
+  "sourceGuardFiles": 13,
+  "allGuardFilesMatchPackagedSource": true,
+  "test": "tauri-client/tests/native-files.mjs",
+  "proofs": [
+    "/private/tmp/hydor-native-files-B2XrsH/proof.json",
+    "/private/tmp/hydor-native-files-hVUk6k/proof.json"
+  ],
+  "contentSizes": [
+    [
+      1280,
+      768
+    ],
+    [
+      768,
+      448
+    ]
+  ],
+  "verified": [
+    "Single click selects without opening an editor; Space Quick Look reads actual generated text",
+    "Filtering and selection restore on per-tab Back; a new folder tab has an independent selection",
+    "Copy creates the real destination and retains the source; Cut moves the real file across tabs",
+    "Existing-name collision reports the conflict, retains both paths and keeps the cut available; successful cut clears it",
+    "Transferred contents are checked by the rendered app and independently by Node on disk",
+    "Exactly one copy and two rename requests observed per run; every transfer field stays within the generated work folder",
+    "File grid stays within both tested viewports; live8790 listener remains unchanged"
+  ],
+  "isolation": {
+    "generatedDataOnly": true,
+    "nativeVault": false,
+    "keychainUsed": false,
+    "realProfilesUsed": false,
+    "liveDataChanged": false,
+    "installedApplicationChanged": false
+  },
+  "limitations": [
+    "Hidden windows and generated DOM keyboard/click events; not physical keyboard, trackpad, touch or visible animation acceptance",
+    "No dirty-editor cut, multi-item partial failures, folder/symlink transfer, OS clipboard, drag/drop or Save-dialog acceptance",
+    "No complete file-editor save/conflict/reload, upload/download or full iPad/external-display acceptance",
+    "The wider original upstream commit remains pending source review"
+  ],
+  "initialFailure": "The first fixture reached Cut without waiting for the selected beta row to render. An explicit selected-row wait and transfer-request observation passed both widths; no product change was made. Failure proof is archived.",
+  "currentCheck": "/tmp/hydor-check-mrie2_v7/run.log",
+  "currentSuites": 6,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/files-workspace-c9dabc10",
+  "archiveChecksums": {
+    "executed-proof.js": "14d1c838b7cc885c7bdec20124413b843896d829acee331d9b61d64e720a3f9f",
+    "original-code.patch": "60c8137a256dfb52cc619a0e25e936f9b5b9d6586b209f9241059b3fd6214e7e",
+    "original-files-guide.patch": "9a38ee5c4c79c0b5a46d2331a279d2d86e030a4206083fa0cee1e60fe7bb9667",
+    "native-run.log": "db9844f51f5011ba8019d97dc49e7a28dc187afc8533d9568ec8608d14bdac9e",
+    "initial-cut-selection-wait-failure.json": "e62ac2daaaae37360ad7d358e31ad6bfeda0a44e5829197344d804296b08d79c",
+    "executed-runner.mjs": "74d1cd667b65069596076de7f84e517e80e8f56941aba0ee1a60df3f31660467",
+    "native-wide-proof.json": "3745abafc10f3560096a9dcf9b4575b34f8900ce2540508a03873dd8f90788d4",
+    "check.log": "956e129eeaf6010801416403fecc6acc7f41fb9b3b8a4a0120bd8c29cb0ece42",
+    "native-tablet-width-proof.json": "58578157707eaa8a6018ed29a0edd3e1fea2552503e82ee568f5353655ce4fbf"
+  }
+}

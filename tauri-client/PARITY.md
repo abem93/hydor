@@ -2,7 +2,7 @@
 
 Status: standalone macOS candidate built with its own Node, tmux, server and production dependencies. Not install-ready: normal managed startup is gated and live data handoff is unverified.
 
-Integration candidate: original-upstream0.162.0 on the personal fork. Clean c7de6b5d4 passes Linux build and792/792 default suites;12 NEEDS suites remain excluded. Later folder/plugin file-identity defenses pass scoped Mac/Linux checks, and clean fd91e8b67 passes exact-package source/signature/assets/licenses and native core-workspace acceptance. Clean2d10375aa matches78 plugin files and passes15 actual bundled-plugin tests plus native core workspace acceptance.16 original upstream reviews, remaining browser/source/distribution/physical/provider/iPad gates, complete human recovery import, consistent backup and idle-review handoff remain open. The installed app, data and reviews remain untouched.
+Integration candidate: upstream0.162.0 on the personal fork. Historical clean c7de6b5d4 passed Linux build and792/792 default suites;12 NEEDS suites remain excluded. Packaged source51816142 passed source/signature/assets/license checks,15 bundled-plugin tests, native core workspace and scoped navigation-width acceptance. Nine original runtime reviews, remaining browser/source/distribution/physical/provider/iPad gates, complete human recovery import, consistent backup and idle-review handoff remain open. The installed app, data and reviews remain untouched.
 
 | Area | Required evidence | Status |
 |---|---|---|
@@ -663,3 +663,9 @@ Narrow hidden-window sheet geometry failed both immediate and settled-position a
 The original account comparison and Team/Plans retirement change is source-reviewed and retained;9 original runtime reviews remain. Team/Plans did not exist in the original fork base. Session plans and Inbox approvals/questions remain, along with fork parent grouping, work-state indicators, pinned order and Scheduled tasks shortcuts.
 
 Actual packaged WebKit on source51816142 passed generated display-only Usage checks at1280×768 and334×448 content sizes: legacy redirects, Plan limits focus, report/error/signed-out states, zero balances/spending, Details, account search/counts and responsive bounds. `tests/native-usage.mjs` is reusable. See `docs/audits/upstream-usage-accounts-review.json` for the two corrected fixture assertions and evidence. No real provider, added-account lifecycle, paid reset/switch, verification flow, physical input or visible animation acceptance is claimed. No installed application or live data changed.
+
+## Native Files workspace acceptance
+
+Actual packaged WebKit on source51816142 passed generated-file checks at1280×768 and768×448 content sizes: single-click selection, real text Quick Look, per-tab filter/selection history, independent folder tabs, actual copy/cut transfers, collision retention and clipboard lifecycle. Node independently checked source/destination contents; observed transfer requests stayed within the disposable work folder. See `docs/audits/native-files-workspace.json` and reusable `tests/native-files.mjs`.
+
+The initial Cut test lacked a selected-row wait; the corrected fixture passed both widths without a product change. Physical input, dirty-editor moves, multi-item failures, OS clipboard, complete editor/upload/download and iPad/external-display acceptance remain open. The larger original Files/Home/search/theme commit remains pending;9 original reviews remain. No installation or live-data handoff occurred.
