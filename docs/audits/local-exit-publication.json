@@ -29,7 +29,14 @@
     "nativeWorkspace": "/private/tmp/hydor-native-workspace-Fe0ELq/proof.json",
     "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/local-exit-c7de6b5d"
   },
-  "fullRegressionAccepted": false,
+  "fullRegressionAccepted": {
+    "sourceCommit": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
+    "passed": 792,
+    "total": 792,
+    "excludedNeedsSuites": 12,
+    "proof": "/tmp/hydor-qa-disk/hydor-full-local-exit-fxol9cbd/proof.json",
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/full-regression-c7de6b5d"
+  },
   "liveAppDataOrReviewsChanged": false,
   "sourceCommit": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d"
 }
