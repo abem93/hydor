@@ -122,12 +122,19 @@ try {
     const bare = path.join(scratch, "apps", "bare");
     fs.mkdirSync(bare, { recursive: true });
     refuses(() => addWebApp(db, { folder: bare }, dataDir), 400, /no hydor\.json/);
-    const first = listWebApps(db)[0];
-    refuses(() => addWebApp(db, { folder: first.folder }, dataDir), 409, /already registered, as “Club Notes”/);
-    // The same folder through a link is the same folder.
-    const link = path.join(scratch, "link-to-notes");
-    fs.symlinkSync(first.folder, link);
-    refuses(() => addWebApp(db, { folder: link }, dataDir), 409, /already registered/);
+    const earlier = webAppBySlug(db, "my-own-name")!;
+    db.prepare("update web_apps set created_at = -1 where id = ?").run(earlier.id);
+    try {
+      assert.equal(listWebApps(db)[0].id, earlier.id, "the named notes fixture need not be first");
+      const first = webAppBySlug(db, "club-notes")!;
+      refuses(() => addWebApp(db, { folder: first.folder }, dataDir), 409, /already registered, as “Club Notes”/);
+      // The same folder through a link is the same folder.
+      const link = path.join(scratch, "link-to-notes");
+      fs.symlinkSync(first.folder, link);
+      refuses(() => addWebApp(db, { folder: link }, dataDir), 409, /already registered/);
+    } finally {
+      db.prepare("update web_apps set created_at = ? where id = ?").run(earlier.createdAt, earlier.id);
+    }
     // Inside Hydor's data folder, and a folder that holds it.
     const inside = path.join(dataDir, "webapps", "x");
     fs.mkdirSync(inside, { recursive: true });

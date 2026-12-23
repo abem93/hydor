@@ -113,3 +113,5 @@ Keep terminal sockets reachable for long data-folder paths without changing the 
 Keep local experiment tmux servers separate across data folders, including long paths and a shared temporary base. Preserve the two-live-job/stop-one control and review any legacy fallback adoption separately. See [experiment socket isolation](audits/experiment-socket-isolation.md).
 
 Temporary-file cleanup fixtures must inspect the exact files used by their own request and preserve concurrent request files. Keep the generated unrelated-file control; see [request file fixture evidence](audits/request-temporary-file-fixture.md).
+
+Store fixtures that expect a particular app's name must select its recorded identity rather than incidental creation order. Retain the valid different-first-row control and exact duplicate-folder assertions; see [store fixture identity](audits/store-fixture-identity.md).
