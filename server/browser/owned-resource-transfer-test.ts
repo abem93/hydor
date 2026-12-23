@@ -24,6 +24,17 @@ try {
     assert.equal(await read(o), 'abcdef'); assert.equal(result.received, 6); assert.equal(result.total, 6);
     assert.deepEqual(marks, [url]); assert.equal(news.at(-1)?.received, 6);
   });
+  await fixture('', async o => {
+    o.request = async () => new Response('generated', {headers: {'content-disposition': "attachment; filename*=UTF-8''unexpected%20program.exe"}});
+    const result = await transferResource(o); assert.equal((result as TransferProgress & {name?: string}).name, 'unexpected program.exe', 'Final server filename must reach the scheduler program-file guard');
+  });
+  await fixture('', async o => {
+    o.had = true; const result = await transferResource(o); assert.equal(result.restarted, true, 'A missing saved part is reported as a restart');
+  });
+  await fixture('', async o => {
+    o.request = async () => {const response = new Response('generated'); Object.defineProperty(response, 'url', {value: 'https://generated.example/final%20name.exe'}); return response;};
+    const result = await transferResource(o); assert.equal(result.name, 'final name.exe', 'Redirect filename is used without a disposition');
+  });
   await fixture('abc', async (o, news) => {
     o.resume = resume;
     o.request = async (asked, options) => {assert.equal(asked, url); assert.deepEqual(options.headers, {Range: 'bytes=3-', 'If-Range': '"one"'}); return new Response('def', {status: 206, headers: {'content-range': 'bytes 3-5/6', 'content-length': '3', etag: resume.etag, 'last-modified': resume.lastModified}});};

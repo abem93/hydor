@@ -101,7 +101,7 @@ export class OwnedGrabEngine implements GrabEngine {
         part = await grant.open(attempt.stop.signal);
         if (this.closed) throw new Error('The download engine has closed');
         if (attempt.stop.signal.aborted) throw new DOMException('The download was stopped', 'AbortError');
-        result = await transferResource({url: m.url!, file: part.file, request: this.options.request, signal: attempt.stop.signal, resume: m.op === 'resume' ? m.resume : undefined, mark: part.mark,
+        result = await transferResource({url: m.url!, file: part.file, request: this.options.request, signal: attempt.stop.signal, resume: m.op === 'resume' ? m.resume : undefined, had: m.had, mark: part.mark,
           progress: value => {latest = value; this.emit({key, state: 'progress', ...value});},
         });
       } catch (caught) {error = caught; if (caught instanceof UncertainGrabRelease) this.failClosed(caught);}

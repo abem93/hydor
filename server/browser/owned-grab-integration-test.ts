@@ -13,7 +13,7 @@ const db = openDb(path.join(root, 'generated.sqlite'));
 const directory = path.join(root, 'files'); fs.mkdirSync(directory, {mode: 0o700});
 let release!: () => void; const gate = new Promise<void>(r => {release = r;});
 let grant: PreparedGrabPart | undefined, file = '', received = 0, fatal = 0;
-const engine = Object.assign(new OwnedGrabEngine({
+const options: import('./owned-grab-engine.ts').OwnedGrabOptions = {
   request: async (_url, o) => new Response(new ReadableStream({start(controller) {controller.enqueue(Buffer.from('generated')); o.signal!.addEventListener('abort', () => controller.error(new DOMException('Stopped', 'AbortError')), {once: true});}})),
   prepare: order => {
     const row = db.prepare('select key, part, state from browser_grab_items where key = ?').get(order.key) as {key: string; part: string; state: string} | undefined;
@@ -22,7 +22,8 @@ const engine = Object.assign(new OwnedGrabEngine({
     const prepared = grant;
     return {open: async signal => {const part = await prepared.open(signal); return {...part, close: async () => {await gate; await part.close();}};}, discard: () => prepared.discard()};
   }, ask: async () => ({status: 200}), fatal: () => {fatal++;},
-}), {discardsParts: true});
+};
+const engine = new OwnedGrabEngine(options);
 engine.listen(value => {received = value.received ?? received;});
 const jobs = new Grabber(db, engine, {free: () => 1024 ** 3});
 try {
@@ -34,5 +35,11 @@ try {
   assert.equal(jobs.get(job.id).state, 'stopped');
   jobs.remove(job.id); assert.throws(() => jobs.get(job.id), /No such/);
   release(); await engine.settled(); assert(!fs.existsSync(file)); assert.equal(fatal, 0);
+  options.request = async () => new Response('generated program', {headers: {'content-disposition': 'attachment; filename="unexpected.exe"'}});
+  const program = jobs.create({page: {url: 'https://generated.example/page', title: 'Generated', host: 'generated.example'}, space: null, dir: directory, files: [{url: 'https://generated.example/program', name: 'report.txt', program: false}]});
+  await engine.settled(); await jobs.idle();
+  assert.equal(jobs.get(program.id).failed, 1); assert.match(jobs.get(program.id).error ?? '', /sent a program/);
+  assert(!fs.existsSync(path.join(directory, 'report.txt'))); assert(!fs.existsSync(path.join(directory, 'unexpected.exe')));
+
 } finally {release(); engine.order({op: 'reset'}); await engine.settled(); jobs.close(); db.close(); fs.rmSync(root, {recursive: true, force: true});}
 console.log('PASS owned scheduler integration: stopped jobs retain the part until its live writer closes, then the authorized engine removes it.');

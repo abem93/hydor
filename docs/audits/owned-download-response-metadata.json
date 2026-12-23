@@ -1,0 +1,34 @@
+{
+  "status": "mac-component-verified",
+  "parentCommit": "a5141bf6a",
+  "sourceFiles": {
+    "server/browser/owned-grab-helpers.ts": "4d36d055b145d83dc02233ce0b1682ba74ff5ceef1d8858df09f6d16d4327f33",
+    "server/browser/owned-resource-transfer.ts": "d1fbdd56300bd7d84ad1a80b846ff74cef496e1217500faa37c9fbf842cdc586",
+    "server/browser/owned-resource-transfer-test.ts": "f0c7ea6d6db75df5eff244d4482f9796ad12b30c4507981e68548a9fa3c75bbc",
+    "server/browser/owned-grab-engine.ts": "11bed0905ef797e6f023c9417dc8f523396b303da123487e93786afc32d4a26b",
+    "server/browser/owned-grab-integration-test.ts": "43fa714136d5dc29e6bae89556d5d8e003562e9aaa89bc6074ae85dbd03d7c5c",
+    "tauri-client/scripts/stage-runtime.mjs": "fdcfccd4859b5ea1ed6b4e01c880f9dfec755db4393807547f35e7224c7e3be2",
+    "tauri-client/src-tauri/src/runtime.rs": "7d9f322ecde07940c87b576af331b99767c547a458aaa434ecb06eb536c48d2d"
+  },
+  "before": "/tmp/hydor-check-3mhiyihk/run.log",
+  "after": {
+    "log": "/tmp/hydor-check-p9dgd_pv/run.log",
+    "types": true,
+    "passed": 6,
+    "nativeRuntimeProof": "/tmp/hydor-native-runtime-unit-yxku3i1y/proof.json",
+    "nativeRuntimeTests": 3
+  },
+  "verified": [
+    "existing Content-Disposition parser reused through a lazy shared helper",
+    "final redirect filename fallback and missing-part restart reporting",
+    "real generated scheduler refuses an unexpected executable filename and saves neither candidate name",
+    "native runtime refuses missing download-helper checksums"
+  ],
+  "remaining": [
+    "clean-source Linux acceptance",
+    "production route/scanner/prober integration",
+    "legacy/shared-directory and crash recovery parity",
+    "fresh native packaging and full release gates"
+  ],
+  "installedOrLiveDataChanged": false
+}

@@ -1,9 +1,11 @@
 // Writes an owned-browser response into a caller-held part file. The job adapter owns path validation and the fd.
 import type {FileHandle} from 'node:fs/promises';
 import type {GrabResume} from '../desktop.ts';
+import {ownedGrabHelpers} from './owned-grab-helpers.ts';
 import type {ResourceOptions} from './owned-resource-request.ts';
 
 export interface TransferProgress {
+  name: string;
   received: number;
   total?: number;
   etag: string;
@@ -17,6 +19,7 @@ export interface TransferOptions {
   request(url: string, options: ResourceOptions): Promise<Response>;
   signal: AbortSignal;
   resume?: GrabResume;
+  had?: boolean;
   /** Applies the platform download protection to this same open file. Failure prevents completion. */
   mark(file: FileHandle, url: string, signal: AbortSignal): Promise<void>;
   progress(value: TransferProgress): void;
@@ -83,8 +86,11 @@ export async function transferResource(o: TransferOptions): Promise<TransferProg
     const {etag, lastModified, final} = description;
     // A complete response replaces the old entity only after its headers have been accepted.
     if (!received) await o.file.truncate(0);
-    const restarted = stat.size > 0 && received === 0;
-    const state = (): TransferProgress => ({received, total, etag, lastModified, urlChain: final === url ? [url] : [url, final], restarted});
+    let fallback: string;
+    try {fallback = decodeURIComponent(new URL(final).pathname.split('/').at(-1) ?? '');} catch {fallback = new URL(final).pathname.split('/').at(-1) ?? '';}
+    const name = (ownedGrabHelpers().dispositionName(response.headers.get('content-disposition') ?? '') || fallback).slice(0, 300);
+    const restarted = (stat.size > 0 || o.had === true) && received === 0;
+    const state = (): TransferProgress => ({name, received, total, etag, lastModified, urlChain: final === url ? [url] : [url, final], restarted});
     const progress = state;
     o.progress(progress());
     check(o.signal);
