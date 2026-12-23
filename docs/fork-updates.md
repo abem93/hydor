@@ -1,5 +1,7 @@
 # Updating the workstation fork
 
+This is Abraham Mejia’s personal workstation fork, [abem93/hydor](https://github.com/abem93/hydor), based on [algoprog/hydor](https://github.com/algoprog/hydor). It is maintained independently of BulkLoads. Original licensing and attribution remain intact.
+
 The installed application is a build output. An upstream desktop update can replace patched assets, so installed-file patches are not a durable customization mechanism. Keep changes in the fork source, commit reviewed work before a release, and build the Node backend, React UI and Tauri host together. Never install an original Electron artifact over the Tauri fork.
 
 ## Current source and channels
@@ -125,3 +127,5 @@ Local process identity must be published only after the wrapper's signal handler
 Check normalized known-project evidence references for secrets while retaining filename, label and outside-project refusals. Do not relax detector patterns or thresholds; keep the token-shaped generated-checkout regression. See [finding evidence normalization](audits/finding-evidence-normalization.md).
 
 The webapp manifest cache failure is reproduced with unchanged runtime by restoring valid content while preserving its modification time. Cache keys and parsing now use the same content snapshot; original manifest validation and refusal checks remain. Mac lifecycle checks pass. See audits/webapp-manifest-cache.md; clean Linux and full-repeat acceptance remain required.
+
+Frozen source `439f96003465b49f694047162b535d9a66a32899` passes clean Linux build/types and all 754 default suites, plus all seven packaged generated-data scenarios. Twelve repository NEEDS suites remain excluded. The exact review package, source and 38 checksummed evidence artifacts are retained locally under `tauri-review-builds/final-fixes/439f9600`. Dependency audits report zero root npm vulnerabilities and zero Rust advisories/warnings across 424 dependencies. This is a tested checkpoint, not installation or complete safety clearance: reviewed current-upstream/data integration, physical OS/iPad and real-provider acceptance, native recovery and an idle handoff remain required. No original app or live data was modified.

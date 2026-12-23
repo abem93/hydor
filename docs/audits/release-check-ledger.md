@@ -1,5 +1,7 @@
 # Linux release-check discovery ledger
 
+Current complete checkpoint:439f96003465b49f694047162b535d9a66a32899 passes build/types and754/754 default suites;12 NEEDS suites remain excluded. Earlier counts and targeted statuses below are historical. This does not close the full safety, current-upstream/data, physical/provider or handoff gates.
+
 The ordinary-checkout run on d3a5c395 reports726/744 passing,18 failures;12 repository NEEDS suites were not run. These original counts are retained, not rewritten as a current full-suite pass. Historical no-default-route evidence does not prove Unix-broker isolation; see linux-network-brokers.md.
 
 Sixteen initial failures have targeted correction/control evidence, including the PDF title-size correction and wiki fixture chronology checks; clean candidate acceptance for those latest changes remains separate. Two previously failing suites pass repeated selected reruns but their earlier failures remain unexplained. The later default-suite attempt is incomplete because its private disk filled, so it supplies no final full-suite count. This is triage of that run, not a complete security audit or parity acceptance. Source-specific native, full release, provider/OS/iPad, upstream/data compatibility and recovery/idle handoff gates still apply.
@@ -60,3 +62,5 @@ Clean Linux d779a9584 passes build/types and all 12 selected experiment, termina
 A token-shaped generated checkout directory independently reproduces the findings evidence refusal. Normalize a known-project file reference before applying the unchanged detector to its retained path and label; token-bearing filenames/labels and outside-project paths remain refused. Mac findings/memory/guide/tool-contract checks pass. See finding-evidence-normalization.md; clean Linux and full-repeat acceptance remain required.
 
 The webapp manifest cache failure is reproduced with unchanged runtime by restoring valid content while preserving its modification time. Cache keys and parsing now use the same content snapshot; original manifest validation and refusal checks remain. Mac lifecycle checks pass. See webapp-manifest-cache.md; clean Linux and full-repeat acceptance remain required.
+
+The clean439f96003 full repeat completes754/754 with build/types passing: `/tmp/hydor-qa-disk/hydor-full-final-fixes-kn9srai2/proof.json`. It includes the permanent local-stop pause, token-shaped worktree evidence refusals and same-timestamp manifest restoration, and passes every formerly failing suite. All7 packaged scenarios and exact source/signature/runtime/license checks pass. The retained `final-fixes/439f9600` archive has38 checksummed artifacts. No live app, data, connections, vault or reviews changed;12 NEEDS suites and the remaining release gates still apply.
