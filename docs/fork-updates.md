@@ -6,7 +6,7 @@ The installed application is a build output. An upstream desktop update can repl
 
 ## Current source and channels
 
-`origin` is `abem93/hydor`; `upstream` is `algoprog/hydor`. The recorded reviewed baseline is in `tauri-client/upstream-policy.json`. This feature branch stages the Hydor0.162.0 source candidate at `cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8` for review-build verification; the last published tested runtime checkpoint remains0.156.0 at439f96003. This is not release promotion; the fork release identity is separate. Normal Tauri startup disables the stock desktop updater. Automatic Tauri updates are not implemented yet: the current channel is manual review, not an automatic feed.
+`origin` is `abem93/hydor`; `upstream` is `algoprog/hydor`. The recorded reviewed baseline is in `tauri-client/upstream-policy.json`. This feature branch stages the Hydor0.162.0 source candidate at `cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8` for review-build verification; the latest verified integration review build is e76b4712b (777/777 Linux suites and9 packaged checks), with its exact archive retained. It is not promoted to a release; the fork release identity is separate. Normal Tauri startup disables the stock desktop updater. Automatic Tauri updates are not implemented yet: the current channel is manual review, not an automatic feed.
 
 On 17 December 2026, public upstream `main` resolved to `9fa3433522cc0033e7bc72408d9bbf10a583bbd7` (0.159.0). The fetched comparison contains 32 commits and 675 changed files. `docs/audits/upstream-0.159.0-assessment.json` records all commits with pending decisions. Fetching and reporting did not apply candidate code or run its scripts. This snapshot is not a claim about later upstream releases.
 

@@ -4,7 +4,7 @@ Audit date: 16 December 2026. Status: **audit incomplete; standalone Tauri candi
 
 ## Current checkpoint
 
-The current0.162 integration is not promoted: clean553c4e783 passes nine generated packaged checks and exact source/signature/license verification, while the completed Linux result is771/777 with six failures retained. Corrective commits and refreshed guide images require clean Linux and native repeats. Its exact review package is archived separately; the earlier published754/754 checkpoint below remains historical evidence. This remains Abraham Mejia’s personal fork of the original Hydor work.
+The current0.162 integration is not promoted: clean e76b4712b passes Linux build/types and777/777 default suites,11 corrected-batch checks,9 generated packaged checks and exact source/signature/license verification. The18 phone-card pictures and six guide pictures were inspected. Its exact review package and65 checksummed artifacts are archived separately; the earlier771/777 result and all six failures remain historical evidence. Wider source-security, physical/provider/iPad and complete human recovery/idle handoff gates remain open. This is Abraham Mejia’s personal fork of the original Hydor work.
 
 This is Abraham Mejia’s personal `abem93/hydor` fork of `algoprog/hydor`, maintained independently of BulkLoads. The BulkLoads production-read-only restriction remains a safety boundary for any external QA; its issue and reviewer workflow does not define this fork’s release process.
 

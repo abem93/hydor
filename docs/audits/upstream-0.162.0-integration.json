@@ -6,7 +6,7 @@
   "purpose": "align exact review-build pins; not release promotion",
   "sourceIntegrationComplete": false,
   "reviewIncomplete": true,
-  "fullIntegrationSuitePassed": false,
+  "fullIntegrationSuitePassed": true,
   "installedApplicationChanged": false,
   "realDataCopied": false,
   "liveHandoff": false,
@@ -21,7 +21,6 @@
   ],
   "pending": [
     "upstream commit disposition and complete source-security review",
-    "clean corrected-batch Linux and packaged acceptance",
     "physical/provider/iPad acceptance and human recovery/idle handoff",
     "complete real-data and connection compatibility"
   ],
@@ -83,7 +82,7 @@
     "GUI guard check independent of staged runtime",
     "retain upstream trusted replay policy"
   ],
-  "currentBatchRequiresCleanLinuxAndPackagedRepeat": true,
+  "currentBatchRequiresCleanLinuxAndPackagedRepeat": false,
   "screenshots": {
     "count": 6,
     "visuallyReviewed": true,
@@ -96,5 +95,7 @@
     "rustAdvisories": 0,
     "rustWarnings": 0,
     "rustProof": "/tmp/hydor-rust-audit-_is7oru5/proof.json"
-  }
+  },
+  "correctedVerification": "docs/audits/upstream-0.162.0-corrected-results.json",
+  "latestVerifiedSourceCommit": "e76b4712ba4d88f6129bb25b0794f4f0a9a2198d"
 }

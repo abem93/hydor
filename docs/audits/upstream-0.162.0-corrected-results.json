@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "testedSourceCommit": "e76b4712ba4d88f6129bb25b0794f4f0a9a2198d",
+  "upstreamSource": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+  "repository": "abem93/hydor",
+  "upstreamRepository": "algoprog/hydor",
+  "channel": "manual-review",
+  "fullLinux": {
+    "build": true,
+    "types": true,
+    "passed": 777,
+    "total": 777,
+    "excludedNeeds": 12,
+    "proof": "/tmp/hydor-qa-disk/hydor-full-upstream-corrected-o_vhfcwu/proof.json"
+  },
+  "selectedLinux": {
+    "passed": 11,
+    "includesAllSixPriorFailures": true,
+    "proof": "/tmp/hydor-qa-disk/hydor-upstream-corrections-l3qdfkt_/proof.json"
+  },
+  "packagedNative": {
+    "passed": 9,
+    "coreResults": "/tmp/hydor-upstream-native-acceptance-fnh7th9c/results.json",
+    "extraResults": "/tmp/hydor-upstream-extra-native-tgu147p6/results.json",
+    "generatedDataOnly": true,
+    "engineeringSupplement": {
+      "packagedSourceCommit": "e76b4712ba4d88f6129bb25b0794f4f0a9a2198d",
+      "fixtureSourceCommit": "4782abdbb6d2234b9f8cb8fcc5d9c283ac9c4068",
+      "onlyDifferenceFromPackage": "tauri-client/tests/engineering-proof.js",
+      "passed": true,
+      "generatedDataOnly": true,
+      "externalGitRemote": false,
+      "installedApplicationChanged": false,
+      "baseArchiveUnmodified": true,
+      "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/e76b4712-engineering-supplement",
+      "checksummedArtifacts": 5
+    }
+  },
+  "staticPackage": {
+    "agentToolFilesMatched": 36,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "sourceCommit": "e76b4712ba4d88f6129bb25b0794f4f0a9a2198d",
+    "sourceArchiveSha256": "970e7f038fc9b587d6e28cb01474000ed9d8069b539e584a033b35775062b0a7",
+    "criticalHashes": 14,
+    "sourceFilesMatched": 7398,
+    "macMetadataFiles": 7398,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "installReady": false,
+    "installedApplicationChanged": false,
+    "liveHandoff": false
+  },
+  "phoneCards": {
+    "widths": [
+      364,
+      334
+    ],
+    "cardsEach": 9,
+    "severity2OrHigher": 0,
+    "screenshotsVisuallyReviewed": 18,
+    "proof": "/tmp/hydor-qa-disk/hydor-upstream-phone-r93zekgw/proof.json"
+  },
+  "guideImages": {
+    "count": 6,
+    "visuallyReviewed": true,
+    "proof": "docs/audits/guide-refresh-0.162.json"
+  },
+  "dependencyAudits": {
+    "rootNpmAdvisories": 0,
+    "rustDependencies": 424,
+    "rustAdvisories": 0,
+    "rustWarnings": 0,
+    "lockGraphsUnchangedSinceAudits": true
+  },
+  "redactedSecretScan": {
+    "currentFindings": 19,
+    "historyFindings": 20,
+    "sameRulePathCountsAsBaseline": true,
+    "currentFlaggedBlocksUnchangedInBaseline": 19,
+    "semanticSecretClearance": false
+  },
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/e76b4712",
+  "checksummedArtifacts": 65,
+  "installedApplicationChanged": false,
+  "realDataCopied": false,
+  "liveHandoff": false,
+  "installReady": false,
+  "remaining": [
+    "complete upstream commit disposition and wider source-security review",
+    "physical native and real provider acceptance",
+    "physical iPad/external-display/PWA acceptance",
+    "human complete recovery import, consistent backup, idle-review handoff and retained rollback"
+  ]
+}
