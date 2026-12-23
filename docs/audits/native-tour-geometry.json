@@ -1,0 +1,69 @@
+{
+  "status": "three-size-native-geometry-verified",
+  "packageSource": "2d10375aa12b84fdbfb77946e30b1259d75215d2",
+  "matrix": [
+    {
+      "proof": "/private/tmp/hydor-native-agent-d840BK/proof.json",
+      "viewport": {
+        "height": 448,
+        "width": 334
+      },
+      "steps": [
+        "welcome",
+        "choose",
+        "accounts",
+        "bring-in",
+        "Your first task",
+        "Choose who does it, and where"
+      ]
+    },
+    {
+      "proof": "/private/tmp/hydor-native-agent-RY3rgn/proof.json",
+      "viewport": {
+        "height": 448,
+        "width": 390
+      },
+      "steps": [
+        "welcome",
+        "choose",
+        "accounts",
+        "bring-in",
+        "Your first task",
+        "Choose who does it, and where"
+      ]
+    },
+    {
+      "proof": "/private/tmp/hydor-native-agent-rpdlUX/proof.json",
+      "viewport": {
+        "height": 448,
+        "width": 768
+      },
+      "steps": [
+        "welcome",
+        "choose",
+        "accounts",
+        "bring-in",
+        "Your first task",
+        "Choose who does it, and where"
+      ]
+    }
+  ],
+  "sourceFiles": {
+    "tauri-client/tests/native-tour.mjs": "9c57e2e8573dbb8b00e9095a22845b672314dc45389fe796caa391c200f023df",
+    "tauri-client/tests/tour-proof.js": "17d095432102c7c77580f410eac59f958d17833a9350f9eff016fcd73933c0a6"
+  },
+  "checks": "Six initial states per size; heading and Next control within actual viewport; independent private data and generated provider responses; live8790 unchanged.",
+  "notEstablished": [
+    "Screenshots or complete visual appearance",
+    "Every tour step and OS permission/install action",
+    "Physical iPad/external display",
+    "PWA viewport heights below native fixture minimum"
+  ],
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/native-tour-geometry-2d10375a",
+  "fixtureCorrections": [
+    "Open Help home explicitly, not an article or assumed automatic tour",
+    "Wait for an actual new title, not the transient absence of a title",
+    "Require exactly six measured states; earlier four-state results are not accepted"
+  ],
+  "installedAppChanged": false
+}

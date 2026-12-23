@@ -20,7 +20,9 @@
     "affectedCheck": "/tmp/hydor-check-dyxyai_w/run.log",
     "types": true,
     "affectedSuites": 9,
-    "unmappedTour": "Repository check reports no test maps to Tour.tsx; source review does not establish visual acceptance."
+    "unmappedTour": "Repository check reports no test maps to Tour.tsx; source review does not establish visual acceptance.",
+    "nativeInitialTourGeometry": "docs/audits/native-tour-geometry.json",
+    "nativeInitialTourScope": "18 measured states: six initial steps at334x448,390x448,768x448; heading/Next bounds only, not complete visual acceptance."
   },
   "remaining": [
     "Fresh short-height/landscape tour visual matrix",
