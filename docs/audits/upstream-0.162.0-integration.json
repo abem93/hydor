@@ -20,12 +20,10 @@
     "browser page edit/keyboard ownership and graceful fixture shutdown"
   ],
   "pending": [
-    "upstream commit disposition review",
-    "generated current-release transcript/usage/retirement/rollback compatibility",
-    "new native package and complete source/license verification",
-    "complete Linux and packaged regression acceptance",
-    "updated UI screenshots",
-    "physical/provider/iPad acceptance and human recovery/idle handoff"
+    "upstream commit disposition and complete source-security review",
+    "clean corrected-batch Linux and packaged acceptance",
+    "physical/provider/iPad acceptance and human recovery/idle handoff",
+    "complete real-data and connection compatibility"
   ],
   "conflictPathsResolved": 67,
   "focusedChecks": {
@@ -45,5 +43,58 @@
   },
   "generatedPriorSchemaMigrationPassed": true,
   "closedGeneratedBackupRestorePassed": true,
-  "dataCompatibilityProven": false
+  "dataCompatibilityProven": false,
+  "firstCompleteIntegrationCheck": {
+    "sourceCommit": "553c4e7834f451215ef7f0408fd77a5ffa1da35a",
+    "buildPassed": true,
+    "typesPassed": true,
+    "passed": 771,
+    "total": 777,
+    "excludedNeeds": 12,
+    "fullSuitePassed": false,
+    "proof": "/tmp/hydor-qa-disk/hydor-full-upstream-p720ozax/proof.json",
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/553c4e78",
+    "checksummedArtifacts": 31,
+    "failures": [
+      "server/browser/context-frame-nested-test.ts",
+      "server/clients-test.ts",
+      "server/experiments/local-stop-test.ts",
+      "server/pages/page-editor-test.ts",
+      "server/tauri-gui-isolation-test.ts",
+      "server/webapps/flows-functions-test.ts"
+    ]
+  },
+  "packagedAcceptance": {
+    "sourceCommit": "553c4e7834f451215ef7f0408fd77a5ffa1da35a",
+    "coreScenariosPassed": 7,
+    "additionalGeneratedChecks": [
+      "local OAuth UI and private callbacks",
+      "owned SIGKILL and immediate reopen"
+    ],
+    "sourceSignatureNoticesVerified": true,
+    "realDataCopied": false,
+    "installedApplicationChanged": false
+  },
+  "postCheckCorrections": [
+    "explicit tmux wrapper exec and process-group regression",
+    "generated selection for update retry",
+    "nested input pointer focus readiness",
+    "one fixed generated calendar clock",
+    "GUI guard check independent of staged runtime",
+    "retain upstream trusted replay policy"
+  ],
+  "currentBatchRequiresCleanLinuxAndPackagedRepeat": true,
+  "screenshots": {
+    "count": 6,
+    "visuallyReviewed": true,
+    "proof": "docs/audits/guide-refresh-0.162.json"
+  },
+  "freshAudits": {
+    "rootNpmAdvisories": 0,
+    "rootLog": "/tmp/hydor-check-3aa6cmhq/run.log",
+    "rustDependencies": 424,
+    "rustAdvisories": 0,
+    "rustWarnings": 0,
+    "rustProof": "/tmp/hydor-rust-audit-_is7oru5/proof.json"
+  }
 }
