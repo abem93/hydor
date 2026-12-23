@@ -2112,9 +2112,11 @@
         "web/src/features/tour/Tour.tsx",
         "web/src/styles.css"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-responsive-layout",
+      "evidence": [
+        "docs/audits/upstream-compact-controls-review.json"
+      ],
+      "reason": "Retain shared narrow composer control groups, accessible icon-only Options, independent context meter, viewport resize measurement and short-height tour placement/spacing. Existing Send/Stop/file handlers are moved as-is; no backend, native bridge or permission change."
     },
     {
       "commit": "cef380f296b69d36046526bbc630ba0813bdc172",
@@ -2718,5 +2720,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 21
+  "runtimeCommitReviewsRemaining": 20
 }

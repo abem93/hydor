@@ -416,6 +416,42 @@
         "Actual helper-provider billing and synthesis are not established by generated tests",
         "Remaining source/native/browser/platform/distribution/handoff gates"
       ]
+    },
+    {
+      "commit": "29231f8c8426c34a84f9dc4c0188a10962ba4b79",
+      "disposition": "retain",
+      "scope": [
+        "README.md",
+        "docs/features.md",
+        "docs/guide/02-sessions.md",
+        "docs/guide/21-app.md",
+        "docs/guide/de/02-sessions.md",
+        "docs/guide/de/21-app.md",
+        "docs/guide/el/02-sessions.md",
+        "docs/guide/el/21-app.md",
+        "docs/guide/es/02-sessions.md",
+        "docs/guide/es/21-app.md",
+        "docs/guide/fr/02-sessions.md",
+        "docs/guide/fr/21-app.md",
+        "docs/guide/ja/02-sessions.md",
+        "docs/guide/ja/21-app.md",
+        "docs/guide/pt/02-sessions.md",
+        "docs/guide/pt/21-app.md",
+        "docs/guide/zh/02-sessions.md",
+        "docs/guide/zh/21-app.md",
+        "server/find/shipped-vectors.json",
+        "web/src/features/session/Composer.tsx",
+        "web/src/features/tour/Tour.tsx",
+        "web/src/styles.css"
+      ],
+      "reason": "Retain shared narrow composer control groups, accessible icon-only Options, independent context meter, viewport resize measurement and short-height tour placement/spacing. Existing Send/Stop/file handlers are moved as-is; no backend, native bridge or permission change.",
+      "evidence": [
+        "docs/audits/upstream-compact-controls-review.json"
+      ],
+      "remaining": [
+        "Fresh short-height/landscape tour visual matrix",
+        "Physical iPad/external-display and remaining platform/provider/handoff acceptance"
+      ]
     }
   ]
 }

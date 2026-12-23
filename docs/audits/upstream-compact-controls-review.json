@@ -1,0 +1,30 @@
+{
+  "status": "source-reviewed-retain-shared-responsive-layout",
+  "sourceBase": "2d10375aa12b84fdbfb77946e30b1259d75215d2",
+  "upstreamCommit": "29231f8c8426c34a84f9dc4c0188a10962ba4b79",
+  "sourceFiles": {
+    "web/src/features/session/Composer.tsx": "4058b8f13f42fa0fec362291e15e3bc5df6ab9ff03cabe125c26dd29e31afadb",
+    "web/src/features/tour/Tour.tsx": "e5b5a43fefc64fefb0c1ca14bd7278589d1860d81dc0cd0e97eafdebd9ea826d",
+    "web/src/styles.css": "30927c288735049e8c4f0b656c331727f1adcae0b14c9795db8181cde171ab43"
+  },
+  "readScope": [
+    "Complete original Composer/Tour/CSS diff",
+    "README/features and both English guide topics plus all seven translations",
+    "Shipped vectors: model unchanged; generated text-vector update only"
+  ],
+  "decision": "Retain shared narrow composer control groups, accessible icon-only Options, independent context meter, viewport resize measurement and short-height tour placement/spacing. Existing Send/Stop/file handlers are moved as-is; no backend, native bridge or permission change.",
+  "evidence": {
+    "nativeWorkspace": "/private/tmp/hydor-native-workspace-Lc7oDy/proof.json",
+    "package": "/tmp/hydor-source-proof-2d10375a.json",
+    "scope": "Native core workspace passes; this does not establish every tour breakpoint or physical iPad layout.",
+    "affectedCheck": "/tmp/hydor-check-dyxyai_w/run.log",
+    "types": true,
+    "affectedSuites": 9,
+    "unmappedTour": "Repository check reports no test maps to Tour.tsx; source review does not establish visual acceptance."
+  },
+  "remaining": [
+    "Fresh short-height/landscape tour visual matrix",
+    "Physical iPad/external-display and remaining platform/provider/handoff acceptance"
+  ],
+  "installedAppChanged": false
+}

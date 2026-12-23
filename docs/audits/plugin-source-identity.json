@@ -20,5 +20,13 @@
     "types": true,
     "sharedSuites": 4
   },
-  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/plugin-identity-8d107a1a"
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/plugin-identity-8d107a1a",
+  "packagedAcceptance": {
+    "sourceCommit": "2d10375aa12b84fdbfb77946e30b1259d75215d2",
+    "pluginFilesMatched": 78,
+    "actualPluginTests": 15,
+    "proof": "/tmp/hydor-packaged-plugin-429fd4q8/proof.json",
+    "coreWorkspace": "/private/tmp/hydor-native-workspace-Lc7oDy/proof.json",
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/package-plugin-2d10375a"
+  }
 }
