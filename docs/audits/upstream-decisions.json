@@ -226,7 +226,15 @@
         "/private/tmp/hydor-native-startup-browser-gAgC5X/proof.json",
         "/tmp/hydor-check-0of61bow/run.log"
       ],
-      "remaining": "All other runtime, image and documentation hunks in this upstream commit remain pending. Fresh clean-source native acceptance of on-demand startup is required."
+      "remaining": "Full original source, English documentation, image and translation structures reviewed. Prior scoped native workspace/navigation evidence retained; physical input, visible System and full browser acceptance remain open.6 original runtime reviews remain; no installation authorization.",
+      "sourceReview": {
+        "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+        "disposition": "retain remaining shared layout with existing preload adaptation",
+        "reason": "Retain shared sidebar row/header styling, responsive desktop controls and browser preload safeguards. Preserve the fork Scheduled tasks shortcut, parent grouping, pinned ordering, per-session tools and on-demand Tauri browser engine.",
+        "evidence": [
+          "docs/audits/upstream-sidebar-alignment-review.json"
+        ]
+      }
     },
     {
       "commit": "3f0a9b0e67dd20aec492599b9ab9d2da2b206483",

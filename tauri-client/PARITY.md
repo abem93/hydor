@@ -2,7 +2,7 @@
 
 Status: standalone macOS candidate built with its own Node, tmux, server and production dependencies. Not install-ready: normal managed startup is gated and live data handoff is unverified.
 
-Integration candidate: upstream0.162.0 on the personal fork. Historical clean c7de6b5d4 passed Linux build and792/792 default suites;12 NEEDS suites remain excluded. Packaged source51816142 passed source/signature/assets/license checks,15 bundled-plugin tests, native core workspace and scoped navigation-width acceptance. Seven original runtime reviews, remaining browser/source/distribution/physical/provider/iPad gates, complete human recovery import, consistent backup and idle-review handoff remain open. The installed app, data and reviews remain untouched.
+Integration candidate: upstream0.162.0 on the personal fork. Historical clean c7de6b5d4 passed Linux build and792/792 default suites;12 NEEDS suites remain excluded. Packaged source51816142 passed source/signature/assets/license checks,15 bundled-plugin tests, native core workspace and scoped navigation-width acceptance. Six original runtime reviews, remaining browser/source/distribution/physical/provider/iPad gates, complete human recovery import, consistent backup and idle-review handoff remain open. The installed app, data and reviews remain untouched.
 
 | Area | Required evidence | Status |
 |---|---|---|
@@ -681,3 +681,9 @@ Actual packaged WebKit on source51816142 also passed search at1280×768 and334×
 The original18 code/style/tooling paths and English documentation are reviewed; all18 current file states match the historical c7de6b5d4 regression source. Types and13 selected suites passed.18 guide images decoded, three were inspected, seven UI and28 guide translation structures plus vector metadata passed. The change is retained with fork shortcuts and session organization preserved;7 original runtime reviews remain. See `docs/audits/upstream-system-navigation-review.json`.
 
 System snapshot requests deliberately pause while the document is hidden. No hidden-native or guide-screenshot result is counted as live System acceptance, and visibility was not faked. Actual visible-document loading/retry/navigation and grouped-run client interaction remain open, along with physical/platform/provider/distribution and protected-data handoff gates. No installed application, real data, Keychain or reviews were changed.
+
+## Shared sidebar source review
+
+Reviewed the complete original sidebar alignment patch across37 code/style/test files and its English documentation. All37 current code files match the historical c7de6b5d4 full-regression source. Shared desktop styling retains existing actions and accessibility state. The fork Scheduled shortcut, parent grouping, pinned order and per-session workspace remain; Tauri keeps its separate browser engine on demand. See `docs/audits/upstream-sidebar-alignment-review.json`. Types and38 selected suites passed; browser coverage was narrowed to1 of87 suites and9 UI files have no direct map.60 guide images decoded, three were visually inspected, and14 translated guide structures plus seven UI dictionaries passed structural checks. Six original runtime reviews remain.
+
+The independent headless WebKit tooling probe did not establish visible-document System acceptance: the available library and engine revisions differ, launches stalled, and the sandboxed launch aborted. No visibility override was used. System polling, grouped-run interaction, physical input and remaining release/handoff gates stay open. No live backend or installed application was changed.

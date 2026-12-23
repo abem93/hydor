@@ -1,0 +1,924 @@
+{
+  "status": "shared-runtime-source-reviewed",
+  "upstreamCommit": "cba5538d2ff7de392b5517ee48d9fe5d610c0ecf",
+  "sourceBase": "7c208fa324c065bf25b2fe35fc8c51fa0ff0dd15",
+  "disposition": "adapt",
+  "reason": "Retain shared sidebar row/header styling, responsive desktop controls and browser preload safeguards. Preserve the fork Scheduled tasks shortcut, parent grouping, pinned ordering, per-session tools and on-demand Tauri browser engine.",
+  "originalFiles": 125,
+  "codeFiles": 37,
+  "reviewScope": [
+    "Complete2435-line original code/style/test patch across37files",
+    "Complete103-line English README/features/start/web/API/release-note patch",
+    "Seven UI dictionaries,14 translated-guide heading/link structures, unchanged vector metadata and60 actual PNG decodes; three guide images visually inspected"
+  ],
+  "sourceFiles": {
+    "server/browser/browsing-test.ts": {
+      "upstreamSha256": "01fe7ebddb39a0ffbbd796ea83d95e1225ef516df5605fe055e1d147b2484bda",
+      "currentSha256": "dcf88d870cda0a096c636cce129851e20988af7548b343911bb3fe84ffa32f32",
+      "historicalRegressionSha256": "dcf88d870cda0a096c636cce129851e20988af7548b343911bb3fe84ffa32f32"
+    },
+    "server/browser/browsing.ts": {
+      "upstreamSha256": "6b5adcf10d4327f3f7f3b5bd50f8ebb82ae9ac50d27df6353a956a7620779fd6",
+      "currentSha256": "aae8039371884aaa1a3d5cf93ba9ea1983c57fee3e3a4c728b23dde09d5118ad",
+      "historicalRegressionSha256": "aae8039371884aaa1a3d5cf93ba9ea1983c57fee3e3a4c728b23dde09d5118ad"
+    },
+    "web/src/features/apps/Gallery.tsx": {
+      "upstreamSha256": "8465042c093dc64e1c82f1ca85bb0b70e3816a0d870bb03facd9c23b5732ad02",
+      "currentSha256": "40af521dcc96cf1ec2aed491b72d24671195a1a4c6ccd6be28d16845c236973b",
+      "historicalRegressionSha256": "40af521dcc96cf1ec2aed491b72d24671195a1a4c6ccd6be28d16845c236973b"
+    },
+    "web/src/features/assistants/AgentList.tsx": {
+      "upstreamSha256": "c2137194d6cb8b131a88b71cecc4319f1d9e899b68cfed9797415b4b384fc745",
+      "currentSha256": "c2137194d6cb8b131a88b71cecc4319f1d9e899b68cfed9797415b4b384fc745",
+      "historicalRegressionSha256": "c2137194d6cb8b131a88b71cecc4319f1d9e899b68cfed9797415b4b384fc745"
+    },
+    "web/src/features/assistants/AgentsPage.tsx": {
+      "upstreamSha256": "a95a554ec222ff6a8368d81f23f8fda3cca612a1bd6cd881fbe29df8d2cd7a69",
+      "currentSha256": "a95a554ec222ff6a8368d81f23f8fda3cca612a1bd6cd881fbe29df8d2cd7a69",
+      "historicalRegressionSha256": "a95a554ec222ff6a8368d81f23f8fda3cca612a1bd6cd881fbe29df8d2cd7a69"
+    },
+    "web/src/features/automations/ScheduleSidebar.tsx": {
+      "upstreamSha256": "d331398a109b173eaf7787241607094b58f24d3bc152424d5b0fd1eab3d48029",
+      "currentSha256": "d331398a109b173eaf7787241607094b58f24d3bc152424d5b0fd1eab3d48029",
+      "historicalRegressionSha256": "d331398a109b173eaf7787241607094b58f24d3bc152424d5b0fd1eab3d48029"
+    },
+    "web/src/features/automations/SchedulesView.tsx": {
+      "upstreamSha256": "0355a68a3610f181308d29fb2a6173c8add8c6b3d70d3b02bc54c6ff0e05a874",
+      "currentSha256": "6491378fceb704c5fbdbce40dc2753f587bb0cab2ebc21a9b97189fd7c5f948c",
+      "historicalRegressionSha256": "6491378fceb704c5fbdbce40dc2753f587bb0cab2ebc21a9b97189fd7c5f948c"
+    },
+    "web/src/features/automations/schedules.css": {
+      "upstreamSha256": "e0503f9e4015772ba831b1668179e30f8f965a0759b2c7d2660de039fe626285",
+      "currentSha256": "e0503f9e4015772ba831b1668179e30f8f965a0759b2c7d2660de039fe626285",
+      "historicalRegressionSha256": "e0503f9e4015772ba831b1668179e30f8f965a0759b2c7d2660de039fe626285"
+    },
+    "web/src/features/browser/BrowserPage.tsx": {
+      "upstreamSha256": "cee09d4339443d000a6e4381ca5d47e25b0099bca0e0e5bdfb8824b09ac3a4cf",
+      "currentSha256": "26d53cec8df7a95778ee67275802f331accbd88acb990fdb637c4b8d28de5b54",
+      "historicalRegressionSha256": "26d53cec8df7a95778ee67275802f331accbd88acb990fdb637c4b8d28de5b54"
+    },
+    "web/src/features/browser/TabColumn.tsx": {
+      "upstreamSha256": "4514c9c21beb66bd51ff0964d97cc908837dbe6bd3d5d924d681a045ff14f38d",
+      "currentSha256": "4514c9c21beb66bd51ff0964d97cc908837dbe6bd3d5d924d681a045ff14f38d",
+      "historicalRegressionSha256": "4514c9c21beb66bd51ff0964d97cc908837dbe6bd3d5d924d681a045ff14f38d"
+    },
+    "web/src/features/browser/browsing.ts": {
+      "upstreamSha256": "97642bd6f7b47b9a00addb15f2e2cfb47f4eb59c7c47abead0cad94645b98b2a",
+      "currentSha256": "1697fe828e7ff4639b47e690f51f01aac304b96ca846a19b3a886a8dae426457",
+      "historicalRegressionSha256": "1697fe828e7ff4639b47e690f51f01aac304b96ca846a19b3a886a8dae426457"
+    },
+    "web/src/features/experiments/ExperimentsPage.tsx": {
+      "upstreamSha256": "aa53b4057ab0308d5fe832d58da17239187b13ca79935e90522696a578a8c0ed",
+      "currentSha256": "4d32d55a7c772926a7c9c4e2f31d93776f2fbed5f73053bb3c0e8ec68fcc2761",
+      "historicalRegressionSha256": "4d32d55a7c772926a7c9c4e2f31d93776f2fbed5f73053bb3c0e8ec68fcc2761"
+    },
+    "web/src/features/experiments/ProjectNav.css": {
+      "upstreamSha256": "e4e2d11fedb8ef2a328dcae147141192d8cdd625ca0779513197bf5a1e5edf56",
+      "currentSha256": "e4e2d11fedb8ef2a328dcae147141192d8cdd625ca0779513197bf5a1e5edf56",
+      "historicalRegressionSha256": "e4e2d11fedb8ef2a328dcae147141192d8cdd625ca0779513197bf5a1e5edf56"
+    },
+    "web/src/features/experiments/ProjectNav.tsx": {
+      "upstreamSha256": "3285e7d03f891ec88d1cbdfae9d1dbf7c8aea94e2fd7541aeca3a636c0081f4f",
+      "currentSha256": "3285e7d03f891ec88d1cbdfae9d1dbf7c8aea94e2fd7541aeca3a636c0081f4f",
+      "historicalRegressionSha256": "3285e7d03f891ec88d1cbdfae9d1dbf7c8aea94e2fd7541aeca3a636c0081f4f"
+    },
+    "web/src/features/experiments/RunOverview.tsx": {
+      "upstreamSha256": "e589f6f4c93e454f0af49d4da8b44bf332cfbc2ed30fc2a57b15214734907055",
+      "currentSha256": "bf8c4b721c78b1b24825ee40988ca7ff24215dbb5375c9fe674656f8c7c29ca8",
+      "historicalRegressionSha256": "bf8c4b721c78b1b24825ee40988ca7ff24215dbb5375c9fe674656f8c7c29ca8"
+    },
+    "web/src/features/experiments/Sidebar.tsx": {
+      "upstreamSha256": "6bab03b024fd43fbac7763b392caee88447b229e0b5cd869e2fb3dbc917c96b3",
+      "currentSha256": "b9c85ad6b4d28f4b16ce2f6c00b17695fa6cdf94eac7e31ccac056db6d6c16b3",
+      "historicalRegressionSha256": "b9c85ad6b4d28f4b16ce2f6c00b17695fa6cdf94eac7e31ccac056db6d6c16b3"
+    },
+    "web/src/features/files/FilesPage.tsx": {
+      "upstreamSha256": "919748c565bd124889afc34007431cb1f1c28002be0ad0f20cc5eea2fb5668fb",
+      "currentSha256": "919748c565bd124889afc34007431cb1f1c28002be0ad0f20cc5eea2fb5668fb",
+      "historicalRegressionSha256": "919748c565bd124889afc34007431cb1f1c28002be0ad0f20cc5eea2fb5668fb"
+    },
+    "web/src/features/files/Places.tsx": {
+      "upstreamSha256": "d407c2c919a291ca049b8b07075a2f070a9d84c10c41dc2d2328b25a143cac07",
+      "currentSha256": "d407c2c919a291ca049b8b07075a2f070a9d84c10c41dc2d2328b25a143cac07",
+      "historicalRegressionSha256": "d407c2c919a291ca049b8b07075a2f070a9d84c10c41dc2d2328b25a143cac07"
+    },
+    "web/src/features/files/workspace.css": {
+      "upstreamSha256": "6d1461b7fad29f9ea38d92608bc1998e511150cfe76af7fe208bc6b8a8088784",
+      "currentSha256": "6d1461b7fad29f9ea38d92608bc1998e511150cfe76af7fe208bc6b8a8088784",
+      "historicalRegressionSha256": "6d1461b7fad29f9ea38d92608bc1998e511150cfe76af7fe208bc6b8a8088784"
+    },
+    "web/src/features/git/ChangesTab.tsx": {
+      "upstreamSha256": "b519be05e589525866fb4631d21ae280c40a98a16df07a86f06d46d1bccdf742",
+      "currentSha256": "b519be05e589525866fb4631d21ae280c40a98a16df07a86f06d46d1bccdf742",
+      "historicalRegressionSha256": "b519be05e589525866fb4631d21ae280c40a98a16df07a86f06d46d1bccdf742"
+    },
+    "web/src/features/git/RepoView.tsx": {
+      "upstreamSha256": "72476c5f3aa525526133910fe95c45f02f5e77afe60eeccee2c10cd5118a65c2",
+      "currentSha256": "72476c5f3aa525526133910fe95c45f02f5e77afe60eeccee2c10cd5118a65c2",
+      "historicalRegressionSha256": "72476c5f3aa525526133910fe95c45f02f5e77afe60eeccee2c10cd5118a65c2"
+    },
+    "web/src/features/git/git.css": {
+      "upstreamSha256": "9160ec997d1b45dfa5a16cbeb6021cbc222956361514f4821f80c71c13044674",
+      "currentSha256": "9160ec997d1b45dfa5a16cbeb6021cbc222956361514f4821f80c71c13044674",
+      "historicalRegressionSha256": "9160ec997d1b45dfa5a16cbeb6021cbc222956361514f4821f80c71c13044674"
+    },
+    "web/src/features/git/parts.tsx": {
+      "upstreamSha256": "2ac9d4720af7a90a09158bef5de5672c7b75a18db81927129e10dfe5e5cb4bd1",
+      "currentSha256": "2ac9d4720af7a90a09158bef5de5672c7b75a18db81927129e10dfe5e5cb4bd1",
+      "historicalRegressionSha256": "2ac9d4720af7a90a09158bef5de5672c7b75a18db81927129e10dfe5e5cb4bd1"
+    },
+    "web/src/features/guide/GuidePage.tsx": {
+      "upstreamSha256": "120fba7b51c8e888551d9fb7e7f998de6a7330eee801d23ef15ba6d0c8af3e83",
+      "currentSha256": "120fba7b51c8e888551d9fb7e7f998de6a7330eee801d23ef15ba6d0c8af3e83",
+      "historicalRegressionSha256": "120fba7b51c8e888551d9fb7e7f998de6a7330eee801d23ef15ba6d0c8af3e83"
+    },
+    "web/src/features/guide/HelpColumn.tsx": {
+      "upstreamSha256": "f64876dd5468ecd1b73d84d6f07eec4c1c1786469fac36838dcfb170f65193a4",
+      "currentSha256": "f64876dd5468ecd1b73d84d6f07eec4c1c1786469fac36838dcfb170f65193a4",
+      "historicalRegressionSha256": "f64876dd5468ecd1b73d84d6f07eec4c1c1786469fac36838dcfb170f65193a4"
+    },
+    "web/src/features/inbox/InboxPage.tsx": {
+      "upstreamSha256": "a1478f86fd1ca03fa839ef62595e538df43357702071e7c9a87b0b3aa7c3623c",
+      "currentSha256": "a1478f86fd1ca03fa839ef62595e538df43357702071e7c9a87b0b3aa7c3623c",
+      "historicalRegressionSha256": "a1478f86fd1ca03fa839ef62595e538df43357702071e7c9a87b0b3aa7c3623c"
+    },
+    "web/src/features/jobs/JobsPage.css": {
+      "upstreamSha256": "29857118ebc26e639197395d9a42f3c858ffa3274e306797de5303db35c853b1",
+      "currentSha256": "29857118ebc26e639197395d9a42f3c858ffa3274e306797de5303db35c853b1",
+      "historicalRegressionSha256": "29857118ebc26e639197395d9a42f3c858ffa3274e306797de5303db35c853b1"
+    },
+    "web/src/features/jobs/JobsPage.tsx": {
+      "upstreamSha256": "48cab9e045a117ed1021e22ae502e72a7a6377b34e6cdc8c82c199611d9aab14",
+      "currentSha256": "48cab9e045a117ed1021e22ae502e72a7a6377b34e6cdc8c82c199611d9aab14",
+      "historicalRegressionSha256": "48cab9e045a117ed1021e22ae502e72a7a6377b34e6cdc8c82c199611d9aab14"
+    },
+    "web/src/features/layout/PageHeader.tsx": {
+      "upstreamSha256": "7aa893a74e97e9daa2f018e8894c7cde83bc22a28c9637d45486233565722359",
+      "currentSha256": "7aa893a74e97e9daa2f018e8894c7cde83bc22a28c9637d45486233565722359",
+      "historicalRegressionSha256": "7aa893a74e97e9daa2f018e8894c7cde83bc22a28c9637d45486233565722359"
+    },
+    "web/src/features/layout/PlaceRow.tsx": {
+      "upstreamSha256": "590cee6fcfed1d279f897f10581f0ded019147ed8380079182fe4a95e4810c58",
+      "currentSha256": "590cee6fcfed1d279f897f10581f0ded019147ed8380079182fe4a95e4810c58",
+      "historicalRegressionSha256": "590cee6fcfed1d279f897f10581f0ded019147ed8380079182fe4a95e4810c58"
+    },
+    "web/src/features/layout/Shell.tsx": {
+      "upstreamSha256": "0ac76df9a07e8a0d9ed2a51ea0522e8d5163d69fc705a6e2218b2f01346baecd",
+      "currentSha256": "0ac76df9a07e8a0d9ed2a51ea0522e8d5163d69fc705a6e2218b2f01346baecd",
+      "historicalRegressionSha256": "0ac76df9a07e8a0d9ed2a51ea0522e8d5163d69fc705a6e2218b2f01346baecd"
+    },
+    "web/src/features/layout/SideColumn.css": {
+      "upstreamSha256": "a4a8f09bf40a544dd00083e2a70e902af75b675bdce5e184a8f81deacb9def58",
+      "currentSha256": "a4a8f09bf40a544dd00083e2a70e902af75b675bdce5e184a8f81deacb9def58",
+      "historicalRegressionSha256": "a4a8f09bf40a544dd00083e2a70e902af75b675bdce5e184a8f81deacb9def58"
+    },
+    "web/src/features/layout/SideColumn.tsx": {
+      "upstreamSha256": "fc6820331d33cf6300642be03919566f716713ed4f569aa04f3571e0b9c4dce8",
+      "currentSha256": "fc6820331d33cf6300642be03919566f716713ed4f569aa04f3571e0b9c4dce8",
+      "historicalRegressionSha256": "fc6820331d33cf6300642be03919566f716713ed4f569aa04f3571e0b9c4dce8"
+    },
+    "web/src/features/layout/Sidebar.tsx": {
+      "upstreamSha256": "b6ea4db408a48f77af778a759449e26d44908062d7410a8468669812f1a24e58",
+      "currentSha256": "a6a6f2d22d077cf5485ba6ecc43aa018200d4e54c6ca722a751bed378a4eb82d",
+      "historicalRegressionSha256": "a6a6f2d22d077cf5485ba6ecc43aa018200d4e54c6ca722a751bed378a4eb82d"
+    },
+    "web/src/features/sessions/SessionList.tsx": {
+      "upstreamSha256": "07ad038ce26931f3cff95f4762a25de9892ed42a260c83b6f87b59b958df6d6f",
+      "currentSha256": "829cbeba64627916f5132b57db2cf1a76a589d241b5ecc7075681e12398c0c4f",
+      "historicalRegressionSha256": "829cbeba64627916f5132b57db2cf1a76a589d241b5ecc7075681e12398c0c4f"
+    },
+    "web/src/features/settings/SettingsPage.tsx": {
+      "upstreamSha256": "40900be0f74a2c8de092f8ae1da004873b61c05de119bec68462e6a501bc7d61",
+      "currentSha256": "40900be0f74a2c8de092f8ae1da004873b61c05de119bec68462e6a501bc7d61",
+      "historicalRegressionSha256": "40900be0f74a2c8de092f8ae1da004873b61c05de119bec68462e6a501bc7d61"
+    },
+    "web/src/features/spaces/ProjectsPage.tsx": {
+      "upstreamSha256": "11369834cad52eb9b7cb91e3ead5468edd295ab96deec15b4a8712f5cfdff5bd",
+      "currentSha256": "11369834cad52eb9b7cb91e3ead5468edd295ab96deec15b4a8712f5cfdff5bd",
+      "historicalRegressionSha256": "11369834cad52eb9b7cb91e3ead5468edd295ab96deec15b4a8712f5cfdff5bd"
+    }
+  },
+  "findings": [
+    "Shared CSS scopes row/list/group/count styles to desktop navigation surfaces; selected states preserve aria-current, aria-pressed or explicit data-nav-active",
+    "Phone/drawer/popover layouts retain independent styling. Responsive actions hide visible text while preserving text accessible to assistive tools",
+    "User-supplied titles stay React text with translate=no; counts use the existing locale formatter",
+    "Session patch changes presentation, not hierarchy or group generation; fork shortcuts and filtering remain in current source and prior native workspace evidence",
+    "Preload shares the explicit-open queue, refuses a URL with preload, skips an existing browser and skips saved non-home pages or unsleeping unrelated tabs",
+    "Current Tauri preload requires the Electron browser bridge, preserving the separate owned engine on demand. Streamed browser availability alone cannot trigger preload",
+    "No backend dependency, execution permission or native capability added; existing own-browser authorization and desktop gate remain",
+    "No verified in-scope product security issue found"
+  ],
+  "assets": {
+    "uiAdded": 1,
+    "uiRemoved": 0,
+    "languages": {
+      "de": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "el": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "es": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "fr": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "ja": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "pt": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "zh": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      }
+    },
+    "guide": {
+      "de/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      }
+    },
+    "images": {
+      "docs/guide/images/agents-agent-light.webp": {
+        "bytes": 82536,
+        "sha256": "da038decf002f6fe25c5c81177f320acdcb853efa130cbe03a3898b0e905d06a",
+        "size": [
+          1600,
+          1176
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/agents-agent.webp": {
+        "bytes": 78800,
+        "sha256": "2a2621c499f296bb86cf2460d2f15cdc318127010ca1ae2321147b5ec56e2a34",
+        "size": [
+          1600,
+          1176
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/agents-light.webp": {
+        "bytes": 79472,
+        "sha256": "ccba8bb85a55561df2c8e57b86b938ecd9476f4d2ff68a728f27dfc8b9ccbd1f",
+        "size": [
+          1600,
+          1046
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/agents.webp": {
+        "bytes": 76308,
+        "sha256": "2afc9485209246197756ba14d448c146f28e62f77b9d5eaf0bff1956c5f6404a",
+        "size": [
+          1600,
+          1046
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/app-help-light.webp": {
+        "bytes": 21268,
+        "sha256": "d66f0e01c81df4dffa48e00af01f822dd8170a55249743cc05ea4d91dc37866c",
+        "size": [
+          1600,
+          444
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/app-help.webp": {
+        "bytes": 20934,
+        "sha256": "45a9952e474fe214a3cd9d3bc403c89c671b94b587ab87fd5197b8f6e08e1dbc",
+        "size": [
+          1600,
+          444
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/app-light.webp": {
+        "bytes": 56056,
+        "sha256": "0545afb6f11923ce92181ca6c109b5413aef3c33b3f0da4889a0b3052c24d53d",
+        "size": [
+          1600,
+          1111
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/app.webp": {
+        "bytes": 55808,
+        "sha256": "4f1976ac73be467850e4906ff62dc65600df284058a751633eaf8cc13af66d4d",
+        "size": [
+          1600,
+          1111
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/apps-light.webp": {
+        "bytes": 124304,
+        "sha256": "72044f9982a3bcbec6eae6d2716806d4a7ee2e5cfbf98c378c34c779b3e1022b",
+        "size": [
+          1600,
+          1621
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/apps-places-light.webp": {
+        "bytes": 89154,
+        "sha256": "c40a91a7921014052e2d33b66e6f8e692c92f71e9f10667982a3f44870be0685",
+        "size": [
+          1600,
+          1307
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/apps-places.webp": {
+        "bytes": 87350,
+        "sha256": "fa33338cddbdfc3318628213f8d1af4979e670acfbf750a9f5164148079e4f62",
+        "size": [
+          1600,
+          1307
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/apps.webp": {
+        "bytes": 138964,
+        "sha256": "c9fc5f5ec9e14ef1836f0e8155777f16b4c663974cf0afd2f77fe7a0824f4fb9",
+        "size": [
+          1600,
+          1621
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/experiments-light.webp": {
+        "bytes": 84388,
+        "sha256": "0f7e4ec3b9830a7bc2ad6ad0198a72ef0daec15ef9290bf0accba025479a88fb",
+        "size": [
+          1600,
+          1124
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/experiments-overview-light.webp": {
+        "bytes": 77006,
+        "sha256": "99ba1cfad5e84a85c193dba8bf9d454218fb1647a92604ba11ef1a0ab98fc955",
+        "size": [
+          1600,
+          993
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/experiments-overview.webp": {
+        "bytes": 73432,
+        "sha256": "f078afa580aa2dafdccfe6255fa42f46a50a0ca956b1f2b536ffff28ca8e626d",
+        "size": [
+          1600,
+          993
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/experiments.webp": {
+        "bytes": 82744,
+        "sha256": "9b3f723867d4abfc5f33f30f2d0f86ce355d296aab7d7c04b95272a275058200",
+        "size": [
+          1600,
+          1124
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-commit-light.webp": {
+        "bytes": 34324,
+        "sha256": "0675b5dbad69d4fa1a60c48f146cf5f1f045cee7c91f68343360a2b4c3fb2071",
+        "size": [
+          560,
+          1280
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-commit.webp": {
+        "bytes": 33380,
+        "sha256": "6aab54ede416ecdd8c84a61e3fa4f0893610162bb65026b41c7ea18f60852957",
+        "size": [
+          560,
+          1280
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-files-light.webp": {
+        "bytes": 34136,
+        "sha256": "5a3b5194f47d17a835d175fb27f52c38ff2428658c769065f0a599105977f7b3",
+        "size": [
+          1600,
+          745
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-files.webp": {
+        "bytes": 33426,
+        "sha256": "70edfe543ef967109faa4399aab16240939b7bd9995481d80cb6bd2f52258ba6",
+        "size": [
+          1600,
+          745
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-folder-light.webp": {
+        "bytes": 33848,
+        "sha256": "c99ca553f18ae3a28505d78487a7aa533b1e266e263d09dac13e652310f0c720",
+        "size": [
+          1600,
+          678
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-folder.webp": {
+        "bytes": 32700,
+        "sha256": "7ae41aa8da1d07cb866098eeb81aebb074a92ef5ebfa2736773c1d8685419e3a",
+        "size": [
+          1600,
+          678
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-repos-light.webp": {
+        "bytes": 34138,
+        "sha256": "165897f4533bd9f9f122e22b405ee3cb1b363ac496c673b8a940f0be442d3577",
+        "size": [
+          1600,
+          379
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-repos.webp": {
+        "bytes": 33636,
+        "sha256": "c9699156a35d115566bdfceaf2fb56632d5a7402a1e019c322071a611fd30a81",
+        "size": [
+          1600,
+          379
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/inbox-answer-light.webp": {
+        "bytes": 35676,
+        "sha256": "ea22b520746d600e4817a5bcfb7a2276edb15a8821d80fd08dbc9d8580af288c",
+        "size": [
+          1600,
+          600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/inbox-answer.webp": {
+        "bytes": 34916,
+        "sha256": "4ca60f0831893f3810713eea34a0aada727d89d3e665820ae4cf60f10ed24aff",
+        "size": [
+          1600,
+          600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/inbox-light.webp": {
+        "bytes": 41230,
+        "sha256": "0d7b65f541e7c8aed6a979c07fabfc626ce5a178b6113840dae89dd12b0fbbc4",
+        "size": [
+          1600,
+          716
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/inbox.webp": {
+        "bytes": 40944,
+        "sha256": "f81c510d7d06d3107bae0d7d4e403995a8a118b920b597c1b6faa84adcf10249",
+        "size": [
+          1600,
+          716
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-light.webp": {
+        "bytes": 82040,
+        "sha256": "3c0df8a949fa842542f756194c43863b74bcb3685e90b72a91c617e45452aa5e",
+        "size": [
+          1600,
+          1427
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs.webp": {
+        "bytes": 76946,
+        "sha256": "7dbcb3cab6d84f6cf6d40d47001f7212cb9047b7391249a6af011ed78630b27f",
+        "size": [
+          1600,
+          1427
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-files-light.webp": {
+        "bytes": 93028,
+        "sha256": "a7bd0ba5ca4be18a331a2002fd467810bdf55b0a894588ff3b83e9a2ca456962",
+        "size": [
+          1600,
+          993
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-files.webp": {
+        "bytes": 91464,
+        "sha256": "fcf11861d42ce6d78d8d41d7c2a22dbd85fbbf8387dbcf6f5f4a838bddc98895",
+        "size": [
+          1600,
+          993
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-light.webp": {
+        "bytes": 83734,
+        "sha256": "0ccf250d0077b932539fb1aa875942dc65aad7d152275cdc8f71389b64ebd17a",
+        "size": [
+          1600,
+          1075
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-list-light.webp": {
+        "bytes": 75880,
+        "sha256": "a50bbe9a3ffc8e50cc15f4be9d3e1b4dd5c6e6fd0f2ef82a9947c0af5a2b5295",
+        "size": [
+          1600,
+          1176
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-list.webp": {
+        "bytes": 69816,
+        "sha256": "a73dd085755b49e986949630730f03c67f5081c6ec58dce40bf545845e31e613",
+        "size": [
+          1600,
+          1176
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-memory-light.webp": {
+        "bytes": 91338,
+        "sha256": "ea23e8c4ec2f1821dba34db4859cd45c0b4888dfe62e5847dd7f98e46c855b84",
+        "size": [
+          1600,
+          1020
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-memory.webp": {
+        "bytes": 87980,
+        "sha256": "7c84be9312f9c1d5e543781fa8ee2a4892a7f323f96ecfb6d769077382294517",
+        "size": [
+          1600,
+          1020
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects.webp": {
+        "bytes": 79954,
+        "sha256": "b2903654831a06f7eb0103e3c1d18056eda623c98ff515afa0abd0df0ad0181a",
+        "size": [
+          1600,
+          1075
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-filter-light.webp": {
+        "bytes": 49818,
+        "sha256": "50cdf21bc969e97337e1f3b320802bb860c31d00e866c9d3943aa6313f42d2ae",
+        "size": [
+          672,
+          1600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-filter.webp": {
+        "bytes": 46688,
+        "sha256": "b83ddb79a6e53575e127230a8259707cd1fa97c4f43cf9304eb19be79dbab668",
+        "size": [
+          672,
+          1600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-help-light.webp": {
+        "bytes": 66918,
+        "sha256": "4755f8acb981b4c8465f1f7ad2e1b62cdcdf21f843ed63fc6030b84f4b19b620",
+        "size": [
+          1600,
+          1125
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-help.webp": {
+        "bytes": 65714,
+        "sha256": "32205184ee803456e0a305e43004765fe791367d9a0c64bb45ad5c59566bdb89",
+        "size": [
+          1600,
+          1125
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-light.webp": {
+        "bytes": 53826,
+        "sha256": "ad337a69743e670ea50fa6da8007e882844417587694544429f2ed9cbbf6a213",
+        "size": [
+          1600,
+          1000
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-list-light.webp": {
+        "bytes": 41228,
+        "sha256": "99a2bdbc55ef445e6d28c70aee1d6a89e6c183be7b2db3247f5e190490428c29",
+        "size": [
+          560,
+          1600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-list.webp": {
+        "bytes": 40552,
+        "sha256": "099c1fba6bef8566848c619ec0c8b12e706511bec0e47e5f608d27e499fc7f28",
+        "size": [
+          560,
+          1600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-rail-light.webp": {
+        "bytes": 40854,
+        "sha256": "75ca9b27c8913f3da54041258d7a92427585a93dc9fd327ea01b26f762e38530",
+        "size": [
+          452,
+          1600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-rail.webp": {
+        "bytes": 40214,
+        "sha256": "528ca68ec6a9c796c96c3173f50228d83860fde692c09f17eb82a0d2c47649a8",
+        "size": [
+          452,
+          1600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-select-light.webp": {
+        "bytes": 39402,
+        "sha256": "df777924bb62bd38b8d1398b3ef7d13dd51284772ea5887c14fd0f30f35a95dd",
+        "size": [
+          560,
+          1600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-select.webp": {
+        "bytes": 38760,
+        "sha256": "7c9aa8e3641af7818f8508c58af7d84a6f76af984c63e84070419a650fc3fe6b",
+        "size": [
+          560,
+          1600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-sidebar-light.webp": {
+        "bytes": 46302,
+        "sha256": "88d85d521140ee7ed24ccc893c2ba10bf971da428675720e3f0ca642d8dc04a2",
+        "size": [
+          672,
+          1600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-sidebar.webp": {
+        "bytes": 45906,
+        "sha256": "14f9f545ee9a4d83d136d9e8fe8cd6c51bdeb12cdb3377cdbe51fefc0a3413a1",
+        "size": [
+          672,
+          1600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start.webp": {
+        "bytes": 53176,
+        "sha256": "42a59e4a148d30ca09359819e7ec23fd7a021db2e51868d6ac87f5e5c50229db",
+        "size": [
+          1600,
+          1000
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/tasks-light.webp": {
+        "bytes": 74418,
+        "sha256": "0cf0d2ec13fa00733285d22f8b6fd9e51880922d8452b103cea721472050d0fe",
+        "size": [
+          1600,
+          1046
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/tasks-week-light.webp": {
+        "bytes": 84968,
+        "sha256": "971855b37526cfa946ee7674113ff79de5395874cf63750b42be7cec364fc1d3",
+        "size": [
+          1600,
+          1124
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/tasks-week.webp": {
+        "bytes": 82612,
+        "sha256": "cb7c2ba2f09f34031e42e4b27ab751ae6af83abde038248445ca7284881a4ed6",
+        "size": [
+          1600,
+          1124
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/tasks.webp": {
+        "bytes": 60098,
+        "sha256": "6a5b63c58fd7630e0640300f5bb7a2e66e2ffd3a4dabacd0681c4f2a98f1a593",
+        "size": [
+          1600,
+          875
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/web-browser-light.webp": {
+        "bytes": 76390,
+        "sha256": "c4927aec58a32365dd4eaea8f7ef194c828baaa3cdacf27fe4012f85b675649b",
+        "size": [
+          1600,
+          1046
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/web-browser.webp": {
+        "bytes": 76818,
+        "sha256": "8d5fc6e3598f71b73a5d6c224c102e88b540367c1f66725b80269795f6451c22",
+        "size": [
+          1600,
+          1046
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/web-tabs-light.webp": {
+        "bytes": 34844,
+        "sha256": "1f6afc882b27c18b31f5a48ed3188dc0e7e62b6555c1e351b3af0754de701fa9",
+        "size": [
+          800,
+          1280
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/web-tabs.webp": {
+        "bytes": 34804,
+        "sha256": "cc77621aa5804f9a81befda8f4e8985bb23c6ed9368338b22c40a04c6d7f38ed",
+        "size": [
+          800,
+          1280
+        ],
+        "decodedToPNG": true
+      }
+    },
+    "vectors": {
+      "modelUnchanged": true,
+      "added": 0,
+      "removed": 0,
+      "replacedExisting": 0
+    },
+    "visuallyInspected": [
+      "start-sidebar.webp",
+      "projects-list-light.webp",
+      "web-tabs.webp"
+    ]
+  },
+  "translationReview": "Structural checks only; semantic translation acceptance is not established. Guide screenshots are documentation fixtures, not live acceptance. The upstream sidebar illustration retains Active before Pinned; fork runtime ordering is separately tested and is authoritative.",
+  "validation": {
+    "all37CodeFileStatesUnchangedSinceFullRun": true,
+    "historicalSource": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
+    "historicalDefaultLinuxSuites": 792,
+    "currentCheck": "/tmp/hydor-check-_kozykwd/run.log",
+    "priorNativeNavigation": "docs/audits/native-navigation-width.json",
+    "priorNativeWorkspace": "docs/audits/native-workspace-51816142.json",
+    "priorNativeFiles": "docs/audits/native-files-workspace.json",
+    "priorNativeSearch": "docs/audits/native-search-navigation.json",
+    "currentSuites": 38,
+    "typecheckPassed": true,
+    "testLimits": "Browser checks narrowed to1 of87 suites;9 UI files lack a directly mapped suite. This is not a full latest-HEAD regression or real-engine/physical acceptance."
+  },
+  "remaining": [
+    "Actual physical pointer/keyboard/trackpad and animation/stutter acceptance",
+    "Browser preload real-engine scenarios and remaining advanced browser/source gates",
+    "System visible-document polling and grouped-run acceptance; headless WebKit tooling probe did not establish acceptance",
+    "Other release/platform/provider/iPad/distribution and protected recovery/backup/idle-review handoff gates"
+  ],
+  "runtimeCommitReviewsRemaining": 6,
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/sidebar-source-7c208fa3",
+  "archiveChecksums": {
+    "projects-list-light.png": "475e498b01939925b409741eea61b062d97f63c98a24c7b015b6dc4582b352ff",
+    "original-English-guide.patch": "fa746d117f33a915cb6179a4c67f2dbd0e1692e385294afb4b9cd168df4365de",
+    "start-sidebar.png": "a4ee994b1ac2a41d901fbdf397a5db425fb47c5c703c40d0215bba551eb3ecd7",
+    "original-code.patch": "75a66fef3275a500db74ae6b5ccbb16d4aa3a1ebdc5ff55f62b51273e280d8d8",
+    "check.log": "34c1910f3a3a984afad57c7e69eeacb544f17661976d809c888cb97920d04b10",
+    "web-tabs.png": "27041b01efe2bc65d59f32df3f3eab2569d899d757df280cb4a1414a731060cc",
+    "assets-proof.json": "60e519266a6219022ee7b377d469b13a57d51a309e7c06cb1c861b7105eacf0b"
+  }
+}

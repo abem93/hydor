@@ -1719,9 +1719,11 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "adapt",
+      "evidence": [
+        "docs/audits/upstream-sidebar-alignment-review.json"
+      ],
+      "reason": "Retain shared sidebar row/header styling, responsive desktop controls and browser preload safeguards. Preserve the fork Scheduled tasks shortcut, parent grouping, pinned ordering, per-session tools and on-demand Tauri browser engine."
     },
     {
       "commit": "a5658cb62a9e719e20b691f9b046fa046a020d30",
@@ -2755,5 +2757,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 7
+  "runtimeCommitReviewsRemaining": 6
 }
