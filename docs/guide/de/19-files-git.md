@@ -1124,3 +1124,7 @@ Die Diagramme werden bei geöffneter Seite alle 2 Sekunden aktualisiert und zeig
 - „Führe die Playwright-Tests aus, die von jeder Seite Screenshots machen, und zeige sie mir dann unter einer Überschrift für jeden Teil der App, mit den Smartphone-Bildern neben denen vom Computer.“
 - „Wie sehe ich, welche Sitzung den meisten Arbeitsspeicher belegt? Wie finde ich unter ‚Überwachen‘ einen Prozess anhand seiner PID?“
 - “Wie zeichne ich auf diesem Screenshot und sende dir die Änderungen?”
+
+Die Spalten in Browser und Dateien öffnen sich ohne Einschieben, während die App verborgen ist, damit sie beim Zurückkehren bereit sind. Deine Bewegungseinstellung gilt weiterhin, wenn die App im Vordergrund ist.
+
+- Warum öffnet sich die Fragen-Spalte ohne Animation, wenn ich zur App zurückkehre?

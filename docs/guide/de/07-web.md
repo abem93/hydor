@@ -2196,3 +2196,7 @@ Wenn du nach dem Laden einer Seite eine weitere Adresse eingibst, bleibt die gel
 Im persönlichen Browser bietet das Menü der übertragenen Seite auch **Lesezeichen für diese Seite setzen** und **Diese Seite später lesen** mit deinen vorhandenen Listen. Bei ausgewähltem Seitentext öffnet **Fragen** die Unterhaltung mit bis zu 4.000 ausgewählten Zeichen; erst wenn du deine Frage absendest, wird etwas gesendet. Übersetzen startet mit deinem Menüklick und nutzt bis zu 5.000 ausgewählte Zeichen. In privaten Tabs fehlt Fragen; Lesezeichen, Später lesen und das ausdrückliche Übersetzen ausgewählter Wörter bleiben möglich. Die Aktion gehört zum erfassten Tab und endet bei Neuladen, geänderter Steuerung oder geschlossener Browser-Seite.
 
 - Wie zitiere ich ausgewählte Wörter in Fragen, ohne die Frage schon abzusenden?
+
+Die Spalten in Browser und Dateien öffnen sich ohne Einschieben, während die App verborgen ist, damit sie beim Zurückkehren bereit sind. Deine Bewegungseinstellung gilt weiterhin, wenn die App im Vordergrund ist.
+
+- Warum öffnet sich die Fragen-Spalte ohne Animation, wenn ich zur App zurückkehre?

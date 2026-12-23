@@ -1124,3 +1124,7 @@ The charts update every 2 seconds while the page is open and show up to 10 minut
 - "Run the Playwright tests that take screenshots of each page, then show me them under a heading for each part of the app, with the phone ones beside the computer ones."
 - "How can I tell which session is using the most memory? How do I find a process by PID in Monitor?"
 - “How can I draw on this screenshot and send you the changes?”
+
+Panels in Browser and Files open without a slide while the app is hidden, so they are ready when you return. Your foreground Motion choice still applies.
+
+- Why does an Ask panel open without animation when I return to the app?

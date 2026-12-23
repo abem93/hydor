@@ -2196,3 +2196,7 @@ Si vous saisissez une autre adresse après le chargement d’une page, la page c
 Dans votre navigateur personnel, le menu de la page diffusée propose aussi **Ajouter cette page aux favoris** et **Lire cette page plus tard**, avec vos listes existantes. Avec du texte ordinaire sélectionné, **Demander** ouvre le panneau avec jusqu’à 4 000 caractères sélectionnés ; rien n’est envoyé avant l’envoi de votre question. La traduction démarre au clic dans le menu et utilise jusqu’à 5 000 caractères sélectionnés. Les onglets privés n’affichent pas Demander ; vous pouvez toujours ajouter explicitement un favori, garder la page pour plus tard ou traduire les mots sélectionnés. L’action reste liée à l’onglet capturé et s’arrête si la page se recharge, si le contrôle change ou si vous fermez la page Navigateur.
 
 - Comment citer les mots sélectionnés dans Demander sans encore envoyer de question ?
+
+Les panneaux de Navigateur et Fichiers s’ouvrent sans glissement lorsque l’app est masquée, afin d’être prêts à votre retour. Votre choix d’animation reste appliqué au premier plan.
+
+- Pourquoi le panneau Demander s’ouvre-t-il sans animation quand je reviens dans l’app ?

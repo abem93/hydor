@@ -2195,3 +2195,7 @@ When you enter another address after a page has loaded, the loaded page stays in
 In your personal browser, the streamed page menu also offers **Bookmark this page** and **Read this page later**, using your existing lists. With ordinary page text selected, **Ask** opens the question panel with up to 4,000 selected characters; nothing is sent until you submit your question. Translation starts on your menu press and uses up to 5,000 selected characters. Private tabs omit Ask; you can still explicitly bookmark, save for later or translate selected words. Actions stay with the captured tab and stop if its page reloads, control changes or the Browser page closes.
 
 - How do I quote selected words in Ask without sending a question yet?
+
+Panels in Browser and Files open without a slide while the app is hidden, so they are ready when you return. Your foreground Motion choice still applies.
+
+- Why does an Ask panel open without animation when I return to the app?

@@ -1124,3 +1124,7 @@ Tant que la page est ouverte, les graphiques se mettent à jour toutes les 2 sec
 - « Exécute les tests Playwright qui prennent des captures d’écran de chaque page, puis montre-les-moi sous un titre pour chaque partie de l’app, avec celles du téléphone à côté de celles de l’ordinateur. »
 - « Comment voir quelle session utilise le plus de mémoire ? Comment retrouver un processus par son PID dans le Moniteur ? »
 - “Comment dessiner sur cette capture et vous envoyer les changements ?”
+
+Les panneaux de Navigateur et Fichiers s’ouvrent sans glissement lorsque l’app est masquée, afin d’être prêts à votre retour. Votre choix d’animation reste appliqué au premier plan.
+
+- Pourquoi le panneau Demander s’ouvre-t-il sans animation quand je reviens dans l’app ?

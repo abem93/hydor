@@ -2196,3 +2196,7 @@ Se você digitar outro endereço depois que uma página carregar, a página carr
 No navegador pessoal, o menu da página transmitida também oferece **Favoritar esta página** e **Ler esta página depois**, usando suas listas existentes. Ao selecionar texto comum da página, **Perguntar** abre o painel com até 4.000 caracteres selecionados; nada é enviado até você enviar sua pergunta. A tradução começa ao clicar no menu e usa até 5.000 caracteres selecionados. Abas privadas não mostram Perguntar; você ainda pode favoritar, guardar para depois ou traduzir palavras selecionadas explicitamente. A ação fica vinculada à aba capturada e para se a página recarregar, o controle mudar ou a página Navegador for fechada.
 
 - Como citar palavras selecionadas em Perguntar sem enviar uma pergunta ainda?
+
+Os painéis de Navegador e Arquivos abrem sem deslizar enquanto o app está oculto, para estarem prontos quando você voltar. Sua escolha de movimento continua valendo em primeiro plano.
+
+- Por que o painel Perguntar abre sem animação quando volto ao app?

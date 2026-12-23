@@ -19,7 +19,7 @@ export function SlideColumn({ open, width, children }: { open: boolean; width: n
   if (open && children) kept.current = children;
   useLayoutEffect(() => {
     window.clearTimeout(timer.current);
-    const full = motionFull();
+    const full = motionFull() && document.visibilityState === 'visible';
     setMoving(full);
     if (open) {
       setMounted(true);

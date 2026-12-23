@@ -1124,3 +1124,7 @@ Mientras la página esté abierta, los gráficos se actualizan cada 2 segundos y
 - "Ejecuta las pruebas de Playwright que toman capturas de pantalla de cada página y luego muéstramelas bajo un encabezado para cada parte de la app, con las del teléfono junto a las de la computadora."
 - "¿Cómo veo qué sesión usa más memoria? ¿Cómo busco un proceso por su PID en Monitor?"
 - “¿Cómo dibujo en esta captura y te envío los cambios?”
+
+Los paneles de Navegador y Archivos se abren sin deslizarse cuando la app está oculta, para estar listos cuando vuelvas. Tu opción de movimiento sigue aplicándose en primer plano.
+
+- ¿Por qué el panel Preguntar aparece sin animación cuando vuelvo a la app?

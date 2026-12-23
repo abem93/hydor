@@ -1124,3 +1124,7 @@ Enquanto a página está aberta, os gráficos são atualizados a cada 2 segundos
 - "Execute os testes do Playwright que tiram capturas de tela de cada página e depois me mostre as capturas sob um título para cada parte do app, com as do celular ao lado das do computador."
 - "Como vejo qual sessão usa mais memória? Como encontro um processo pelo PID no Monitor?"
 - “Como desenho nesta captura e envio as alterações para você?”
+
+Os painéis de Navegador e Arquivos abrem sem deslizar enquanto o app está oculto, para estarem prontos quando você voltar. Sua escolha de movimento continua valendo em primeiro plano.
+
+- Por que o painel Perguntar abre sem animação quando volto ao app?

@@ -674,3 +674,5 @@ Changes to a web app’s **hydor.json** take effect when you next open its page 
 The schedules workspace opens with all definitions, including paused tasks, with its calendar after the list. Its agenda, history and in-place editor remain available.
 
 The personal streamed-page menu reuses existing Bookmarks, Read later, selected-text Ask and translation. Ask opens a quoted question without submitting; private tabs omit it. Explicit private bookmarking, Read later and selected-text translation retain their existing workflows. Commands select their captured pane and refuse changed load identity, control or page lifetime; no native command or file capability is added.
+
+Browser and Files side panels open immediately while the app is hidden, keeping them ready when you return; foreground motion preferences remain in effect.

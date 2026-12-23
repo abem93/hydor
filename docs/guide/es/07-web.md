@@ -2196,3 +2196,7 @@ Si introduces otra dirección después de que una página se haya cargado, la p�
 En tu navegador personal, el menú de la página transmitida también ofrece **Añadir esta página a marcadores** y **Leer esta página más tarde**, con tus listas existentes. Al seleccionar texto normal de la página, **Preguntar** abre el panel con hasta 4.000 caracteres seleccionados; no se envía nada hasta que envíes tu pregunta. La traducción empieza al pulsar el menú y usa hasta 5.000 caracteres seleccionados. Las pestañas privadas omiten Preguntar; puedes añadir un marcador, guardar para después o traducir palabras seleccionadas de forma explícita. La acción queda vinculada a la pestaña y se cancela si la página se recarga, cambia el control o cierras la página Navegador.
 
 - ¿Cómo cito palabras seleccionadas en Preguntar sin enviar todavía una pregunta?
+
+Los paneles de Navegador y Archivos se abren sin deslizarse cuando la app está oculta, para estar listos cuando vuelvas. Tu opción de movimiento sigue aplicándose en primer plano.
+
+- ¿Por qué el panel Preguntar aparece sin animación cuando vuelvo a la app?

@@ -86,6 +86,7 @@ try{
  assert(result.editableContextUI&&result.editableCutUI&&result.scratchClipboardOnly,'Actual editable menu with isolated clipboard adapter');
  assert(result.richEditableContextUI,'Actual rich-text context editing');
  assert(result.iframeEditableContextUI,'Actual cross-process iframe editing');
+ assert(result.readingQuestionVisible&&result.readingQuestionBounds.width>0&&result.readingQuestionBounds.left>=0&&result.readingQuestionBounds.right<=result.readingWindowWidth,'The quoted question is inside the actual native viewport');
  assert(result.readingMenuActions&&result.readingAskNoSend&&result.readingTranslationUI&&result.readingPrivateAskDenied,'Existing reading workflows are reachable from streamed menus without automatic submission');
  assert(result.streamedContextLink&&result.streamedContextPrivate&&result.streamedContextKeyboard&&result.streamedContextFences,'Streamed menu actual link/private/keyboard/ownership acceptance');
  assert(result.printMenuUI&&result.printKeyboardUI&&result.printTargetDenied&&result.printForwardedDenied&&result.printNoNativePrinter,'Actual scoped printing controls');assert.deepEqual(result.nativePrint,{fixture:true,validated:2,nativePrintRequests:0},'Native PDFKit parsed both snapshots without print operations');assert.deepEqual(fs.readdirSync(path.join(data,'print-jobs')),[],'Temporary print jobs removed before showing the dialog');
