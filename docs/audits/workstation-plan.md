@@ -2,6 +2,12 @@
 
 Audit date: 16 December 2026. Status: **audit incomplete; standalone Tauri candidate under verification; live handoff not performed**.
 
+## Current checkpoint
+
+The624516d8 review candidate passes clean Linux build/types/50 selected suites and six bundled native generated-data scenarios. It includes the reproduced Unix-broker isolation correction; historical no-default-route assertions alone are insufficient (linux-network-brokers.md). Root parser pins are fixed and verified in the package. Wider Mac checking is40/48, distinguishing Linux-only app code from a reproduced worktree-alias project association bug. Two Linux fake installer failures pass unchanged on disk-backed scratch. These checks do not close the full repository safety audit.
+
+Installed Electron now reports0.162.0, beyond the pinned fork0.156.0. The new source assessment records50 commits/802 files and an added sessions.acp_agent column; current-release data compatibility and run recovery remain open. Do not perform live handoff or remove Electron. Preserve review archive network-cut/624516d8, source/evidence checksums, all older archives and complete native recovery/idle-review gates.
+
 ## Dependency refresh ·22December2026
 
 Fresh read-only audits report seven high affected packages in each of the root and retained Electron tooling graphs. Earlier zero-root/eight-moderate results below are historical, not current clearance. The shared HTML/email parser dependency paths are verified and remediation/compatibility validation is in progress; see parser-dependency-refresh-2026-12-22.md. The clean e82815cc iframe milestone passed macOS workspace/Personal Browser/Quick Ask/compact tests, with source/signature proofs retained externally; it is not promoted or install-ready.

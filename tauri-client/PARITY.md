@@ -2,6 +2,8 @@
 
 Status: standalone macOS candidate built with its own Node, tmux, server and production dependencies. Not install-ready: normal managed startup is gated and live data handoff is unverified.
 
+Current installed comparison: Electron0.162.0; immutable upstream source assessment has50 commits/802 changed files from the pinned0.156.0 base. Data compatibility remains unproven, including the new sessions.acp_agent column and run recovery behavior. No upstream candidate code was applied. The624516d8 review archive passes clean Linux build/types/50 selected suites and six native generated-data scenarios; full parity and live handoff remain open.
+
 | Area | Required evidence | Status |
 |---|---|---|
 | Native app | Self-contained Apple Silicon bundle; no installed Electron resources | Built, ad-hoc signed, strict signature verification and bundled native scratch checks passed |

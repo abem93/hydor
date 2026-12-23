@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "installedBundleVersion": "0.162.0",
+  "forkSourceBaseline": "b069fdf14a75d6989e84cceca81bc53006180ed4",
+  "comparison": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+  "sourceFiles": [
+    {
+      "file": "server/db.ts",
+      "equal": false,
+      "baseSha256": "7ad83aa3e82b59ffd8ae2c226548640ca954f8d0d3d7f74dc2edc63eb5805ffe",
+      "candidateSha256": "349d35e2d3899bd74f1a71122bb5eff5e1bc4de875dd9d7251b05790b5f07d91"
+    },
+    {
+      "file": "server/connections/vault.ts",
+      "equal": true,
+      "baseSha256": "ef3602e2a26df67809933c040d8a40a6a8cca44aa9f59ebaed6c8447e70f8f01",
+      "candidateSha256": "ef3602e2a26df67809933c040d8a40a6a8cca44aa9f59ebaed6c8447e70f8f01"
+    },
+    {
+      "file": "server/connections/vault-key.ts",
+      "equal": true,
+      "baseSha256": "192c9fc8f9f6f215402ba5e0cbd26cd54f99b31fa1e86bc93c0668cbb680e057",
+      "candidateSha256": "192c9fc8f9f6f215402ba5e0cbd26cd54f99b31fa1e86bc93c0668cbb680e057"
+    },
+    {
+      "file": "server/sessionExtra.ts",
+      "equal": true,
+      "baseSha256": "b0b2fb42c7d5a96011de58f6ae3317ac879a04975a047b230f95920b5d3ae413",
+      "candidateSha256": "b0b2fb42c7d5a96011de58f6ae3317ac879a04975a047b230f95920b5d3ae413"
+    }
+  ],
+  "databaseDifference": "sessions.acp_agent added and migrated; usage/indexing/retirement attribution also changes",
+  "liveDataRead": false,
+  "dataCompatibilityProven": false,
+  "liveHandoffAuthorized": false,
+  "remaining": [
+    "review persisted app run recovery and optional fields",
+    "generated current-release database/transcript and rollback compatibility",
+    "complete human native recovery import and idle handoff"
+  ]
+}
