@@ -1,10 +1,10 @@
 {
-  "status": "partial-source-review",
+  "status": "shared-runtime-source-reviewed",
   "upstreamCommit": "1b0d2fc55b2ade2746c16fcefbb863f09d473182",
-  "sourceBase": "c9dabc101db5b3e67fdeb923ec7920afdfc62957",
+  "sourceBase": "1f3663d88da5593f07fe0f5ea57d6e2d71b949f2",
   "originalFiles": 102,
   "codeFiles": 37,
-  "disposition": "pending",
+  "disposition": "retain",
   "sourceFiles": {
     ".gitignore": {
       "beforeSha256": "7a728df97ff58a6d1ba1300ebda60e48bc5190991e8355901a6a27df8d0c456e",
@@ -518,10 +518,6 @@
     }
   },
   "completed": {
-    "originalCodePatchLinesRead": [
-      1,
-      2690
-    ],
     "originalCodePatchTotalLines": 5032,
     "originalCodeFilesRead": [
       "scripts/guide-shots/shots.mjs",
@@ -541,7 +537,20 @@
       "web/src/features/files/fileClipboard.ts",
       "web/src/features/files/folderNavigation-test.ts",
       "web/src/features/files/folderNavigation.ts",
-      "web/src/features/files/workspace.css"
+      "web/src/features/files/workspace.css",
+      "web/src/features/home/ExploreButton.tsx",
+      "web/src/features/home/HomePage.tsx",
+      "web/src/features/home/Starters.tsx",
+      "web/src/features/layout/Rail.tsx",
+      "web/src/features/layout/Shell.tsx",
+      "web/src/features/layout/SideColumn.tsx",
+      "web/src/features/layout/Sidebar.tsx",
+      "web/src/features/layout/WorkspaceBar.css",
+      "web/src/features/layout/WorkspaceBar.tsx",
+      "web/src/features/palette/CommandPalette.tsx",
+      "web/src/features/palette/catalog.tsx",
+      "web/src/features/palette/visuals.tsx",
+      "web/src/styles.css"
     ],
     "englishFilesGuideDiffRead": true,
     "retiredCodeReference": {
@@ -561,18 +570,18 @@
       "Folder histories cap at80, retain per-visit view state while the window stays open, and preserve editor-tab close guards",
       "Clipboard is in-app memory, coalesces selected descendants, serializes paste, refuses dirty-path cuts and retains unsuccessful moves",
       "Typed paths use existing path helpers then stat the destination; expanded Places requests abort when closed and tree depth is capped8",
-      "No new backend route, native permission or dependency in the reviewed Files change; existing copy/move handlers remain in use"
-    ]
-  },
-  "historicalValidation": {
-    "source": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
-    "defaultLinuxSuites": 792,
-    "all37CodeFileStatesUnchangedSinceRun": true,
-    "notCurrentHeadFullSuiteAcceptance": true
-  },
-  "nativeEvidence": "docs/audits/native-files-workspace.json",
-  "remaining": {
-    "originalCodePatchLineRanges": [
+      "No new backend route, native permission or dependency in the reviewed Files change; existing copy/move handlers remain in use",
+      "Home changes rearrange existing choosers and preserve their permission/account handlers; authored names stay untranslated",
+      "Original Team/Plans routes and entries are admin-only; their later removal and redirects are covered by the retained Usage review",
+      "Search results and previews render authored text through React, keep roles/active option identity, and reuse existing actions; downloads with no path or URL have no preview action",
+      "Theme constants, stylesheet palette and boot background change together; no script, CSP or native permission is added by the HTML edits",
+      "No verified in-scope product security issue found"
+    ],
+    "originalCodePatchLineRangesRead": [
+      [
+        1,
+        2690
+      ],
       [
         2691,
         3904
@@ -582,33 +591,640 @@
         5032
       ]
     ],
-    "codeFiles": [
-      "web/src/features/home/ExploreButton.tsx",
-      "web/src/features/home/HomePage.tsx",
-      "web/src/features/home/Starters.tsx",
-      "web/src/features/layout/Rail.tsx",
-      "web/src/features/layout/Shell.tsx",
-      "web/src/features/layout/SideColumn.tsx",
-      "web/src/features/layout/Sidebar.tsx",
-      "web/src/features/layout/WorkspaceBar.css",
-      "web/src/features/layout/WorkspaceBar.tsx",
-      "web/src/features/palette/CommandPalette.tsx",
-      "web/src/features/palette/catalog.tsx",
-      "web/src/features/palette/visuals.tsx",
-      "web/src/styles.css"
-    ],
-    "otherOriginalFiles": [
+    "supplementalFilesRead": [
       ".gitignore",
       "web/index.html",
       "README.md",
       "docs/features.md",
       "docs/guide/01-start.md",
-      "guide translations, UI dictionaries, vectors and36 changed guide images"
-    ],
-    "runtimeAcceptance": "Native Files proof is scoped; whole-commit disposition stays pending."
+      "docs/guide/19-files-git.md"
+    ]
   },
-  "runtimeCommitReviewsRemaining": 9,
-  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/files-workspace-c9dabc10",
+  "historicalValidation": {
+    "source": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
+    "defaultLinuxSuites": 792,
+    "all37CodeFileStatesUnchangedSinceRun": true,
+    "notCurrentHeadFullSuiteAcceptance": true
+  },
+  "nativeEvidence": [
+    "docs/audits/native-files-workspace.json",
+    "docs/audits/native-search-navigation.json"
+  ],
+  "remaining": [
+    "Native Files dirty-editor moves, multi-item failures, folder/symlink transfers, OS clipboard, drag/drop, full editor/upload/download acceptance",
+    "Full search scopes/providers/media/browsing/non-admin lifecycle and physical input/visible animation acceptance",
+    "Other original runtime reviews, distribution/platform and human recovery/backup/idle-review handoff gates"
+  ],
+  "runtimeCommitReviewsRemaining": 8,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/files-source-search-1f3663d8",
   "installedApplicationChanged": false,
-  "liveDataChanged": false
+  "liveDataChanged": false,
+  "reason": "Retain the shared Files workspace, Home layout, theme and search presentation changes in the current integrated state. Existing action handlers and authorization remain. Team/Plans and the original top bar are subsequently retired or adapted upstream; preserve the fork parent grouping, pinned order, scheduled filtering and Scheduled tasks shortcut.",
+  "assets": {
+    "uiAdded": 54,
+    "uiRemoved": 5,
+    "languages": {
+      "de": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "el": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "es": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "fr": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "ja": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "pt": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "zh": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      }
+    },
+    "guide": {
+      "de/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/19-files-git.md": {
+        "headingCount": 62,
+        "englishHeadingCount": 62,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      }
+    },
+    "images": {
+      "docs/guide/images/agents-light.webp": {
+        "bytes": 89476,
+        "sha256": "e90f5a735e524f4b72752c3abbc8c6e33631702cc0fb88aa4719754c36e4cdd9",
+        "size": [
+          1600,
+          1046
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/agents.webp": {
+        "bytes": 85060,
+        "sha256": "b9dccb8ed2c9f5c164b9b1789413d83675b6f74e2616e8eeef5625aaa666cb1b",
+        "size": [
+          1600,
+          1046
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-editor-light.webp": {
+        "bytes": 39200,
+        "sha256": "b0f3c03d66f77aaf9d2cadab680f1171b35c0c5f62f35991c789e748ae371e17",
+        "size": [
+          1600,
+          580
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-editor.webp": {
+        "bytes": 34672,
+        "sha256": "d51390e2745178361f9aaa6ef32af8277c0953337f9ebc324e0d3b936ae65d34",
+        "size": [
+          1600,
+          580
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-files-light.webp": {
+        "bytes": 33070,
+        "sha256": "37b582799dd041372f42f79600e481240be255774bbd0fab40cd4ab37084e251",
+        "size": [
+          1600,
+          685
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-files.webp": {
+        "bytes": 32790,
+        "sha256": "dcc608e008d7bab4978c9236f051855144c790be1ebb658278ccc9884be56c56",
+        "size": [
+          1600,
+          685
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-folder-light.webp": {
+        "bytes": 29710,
+        "sha256": "bc0c9226cad29048b63a2566316a9d3c0fad6ba446653f0a3c4e84132ce24aa2",
+        "size": [
+          1600,
+          638
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-folder.webp": {
+        "bytes": 29400,
+        "sha256": "f71d41dad399e1165cf751a61ef6781b5ef4510664a153978f27847ca583fa70",
+        "size": [
+          1600,
+          638
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-notebook-light.webp": {
+        "bytes": 39870,
+        "sha256": "3a6d406d9ae3cfe2496a04be69fb162ad7addd12a81e239a7e180cf716fddbd3",
+        "size": [
+          1600,
+          797
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-notebook.webp": {
+        "bytes": 39362,
+        "sha256": "a7141219db49e6b9e563a65f37890c89839158c6b47c77e73c429f4421e040c5",
+        "size": [
+          1600,
+          797
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-search-light.webp": {
+        "bytes": 31690,
+        "sha256": "93c5f129bf4d35f5a7bff7ecf1888a8a628c2f56734c8a7134ccb0e87cdd7637",
+        "size": [
+          1600,
+          654
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-search.webp": {
+        "bytes": 30960,
+        "sha256": "4f7e5e67e1f4a6c5cae9f455712cc37ad1a35a22cde2ae5939a2439b2e9bacca",
+        "size": [
+          1600,
+          654
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-table-light.webp": {
+        "bytes": 77590,
+        "sha256": "fbd8bf4a40cb71e6ef1630bbeb845fea2b5c19d26896e620ff8f63eb24d81cff",
+        "size": [
+          1600,
+          1186
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-table.webp": {
+        "bytes": 78540,
+        "sha256": "6bb428c094cc242257950353f1db91760f9843327c3328bc907c10ebfb7cd376",
+        "size": [
+          1600,
+          1186
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-light.webp": {
+        "bytes": 63250,
+        "sha256": "753c5540a03619aced7b93b55709011336b758cce3928e3d9bd13d9eaabc42bf",
+        "size": [
+          1600,
+          1627
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions.webp": {
+        "bytes": 60604,
+        "sha256": "d426514410d00c967a5a0324cfc9e3440692810343ae95a4395407db8870c201",
+        "size": [
+          1600,
+          1627
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-filter-light.webp": {
+        "bytes": 49434,
+        "sha256": "d2c0a4e23c74b9dc6928f6c347fad141686add0ad89580179284e4f6dc8f39a0",
+        "size": [
+          672,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-filter.webp": {
+        "bytes": 46350,
+        "sha256": "cc0033d090fa332a014ddbbbd55055d5a1461b35c0353118cd39e00a1573d4c1",
+        "size": [
+          672,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-folder-light.webp": {
+        "bytes": 25916,
+        "sha256": "8fc52f9103833861107cbe55239b0ec125f4ffe46307c264e4fcee527192ed8e",
+        "size": [
+          760,
+          738
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-folder.webp": {
+        "bytes": 23052,
+        "sha256": "1e8728f7578fc786e2ee83c29c8853153e643a9202e62d4891c4586b2cf8a7de",
+        "size": [
+          760,
+          738
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-light.webp": {
+        "bytes": 58612,
+        "sha256": "18dc8a357dbacaa62d20fd23e433a0573f38635a8011433b02c2c2c1997808b3",
+        "size": [
+          1600,
+          1000
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-list-light.webp": {
+        "bytes": 38846,
+        "sha256": "585bbb59ffd6527cbaeaff6699a39233cb8668fdc9e520a7c909735dbf414518",
+        "size": [
+          560,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-list.webp": {
+        "bytes": 38486,
+        "sha256": "f8850c1c26471abebd4c9468cd6a4e6b06215a8bf98fe045097761beefefbe80",
+        "size": [
+          560,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-page-light.webp": {
+        "bytes": 69628,
+        "sha256": "dd9779e2ec0a6696a59ec9cbd01617df6443083e0674c12f2a6724f2bbc0b851",
+        "size": [
+          1600,
+          1310
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-page.webp": {
+        "bytes": 65454,
+        "sha256": "dee19c61f55b9bb4551d7e840f75b05719d465b466447e07e61cae9790d240d7",
+        "size": [
+          1600,
+          1310
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-phone-light.webp": {
+        "bytes": 43524,
+        "sha256": "c36b531d3a844a27bb24113805a9c31fc829a3505f076fb2be3699e55643b815",
+        "size": [
+          780,
+          1688
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-phone.webp": {
+        "bytes": 42638,
+        "sha256": "33750c59aa63ec9afcd8d3d9b9503cb7007f1a3fda9f84ce8e535bbbbb4cc7f6",
+        "size": [
+          780,
+          1688
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-rail-light.webp": {
+        "bytes": 40238,
+        "sha256": "8b59ab1b21c976615d2ee0bd5522f23b037cb0e034ed550c5fe2f514127b1ca8",
+        "size": [
+          452,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-rail.webp": {
+        "bytes": 39620,
+        "sha256": "e596e2810452219529d075e6c5468bd00b87e4d905e64e64dfbae27e1a98ed19",
+        "size": [
+          452,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-search-in-light.webp": {
+        "bytes": 23828,
+        "sha256": "2c0c1df08525e04a051385b8534402cd816dd249e422e55000f37d337e4bd6e3",
+        "size": [
+          820,
+          744
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-search-in.webp": {
+        "bytes": 21158,
+        "sha256": "b726ad652ae218705f5b29c00bf6f25431d77bca23e029c166b979ccd9120721",
+        "size": [
+          820,
+          744
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-search-light.webp": {
+        "bytes": 108396,
+        "sha256": "7d26c2399514e365d30d9cd45ff215b2c3a47fead1ff93a380e06e9819bbaef8",
+        "size": [
+          1600,
+          1086
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-search.webp": {
+        "bytes": 106088,
+        "sha256": "4243c97c70cba62fdff79a11d0ebd380ca9b1c009d55def0fd9153f734ad4fc5",
+        "size": [
+          1600,
+          1086
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-sidebar-light.webp": {
+        "bytes": 45184,
+        "sha256": "73e9eca7ede3d340af8517ca99644426d41155296bcb5603efb99cffb97bdea9",
+        "size": [
+          672,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-sidebar.webp": {
+        "bytes": 45016,
+        "sha256": "7002519919c43665f2755e5b76341b952841ce4bfb10c5d56e0522fd4399e718",
+        "size": [
+          672,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start.webp": {
+        "bytes": 57170,
+        "sha256": "5ffcd55e66eb2fa3117c38a5d42a47af916e9c8bf7420259546f28b09b8d82ee",
+        "size": [
+          1600,
+          1000
+        ],
+        "decodedToPNG": true
+      }
+    },
+    "vectors": {
+      "modelUnchanged": true,
+      "added": 12,
+      "removed": 10,
+      "replacedExisting": 0
+    },
+    "visuallyInspected": [
+      "files-git-files.webp",
+      "files-git-editor-light.webp",
+      "start-phone.webp",
+      "start-search-light.webp"
+    ]
+  },
+  "translationReview": "Structural validation only:54 added UI keys have nonempty translations and matching numeric placeholders in seven languages; existing translated values are unchanged;14 guide heading/link structures match English. Full independent semantic translation acceptance is not established.",
+  "themeContrast": {
+    "proof": {
+      "1b0d2fc55b2ade2746c16fcefbb863f09d473182": {
+        "dark": {
+          "minimumRatio": 5.156,
+          "measurements": {
+            "fg/bg": 17.0304,
+            "fg/sidebar": 15.9505,
+            "fg/panel": 14.7202,
+            "fg/elevated": 14.1912,
+            "fg/bg-1": 15.4465,
+            "fg/bg-2": 13.1198,
+            "fg/bg-3": 11.1291,
+            "fg-2/bg": 12.7853,
+            "fg-2/sidebar": 11.9746,
+            "fg-2/panel": 11.051,
+            "fg-2/elevated": 10.6538,
+            "fg-2/bg-1": 11.5963,
+            "fg-2/bg-2": 9.8495,
+            "fg-2/bg-3": 8.355,
+            "fg-3/bg": 7.89,
+            "fg-3/sidebar": 7.3897,
+            "fg-3/panel": 6.8197,
+            "fg-3/elevated": 6.5746,
+            "fg-3/bg-1": 7.1562,
+            "fg-3/bg-2": 6.0782,
+            "fg-3/bg-3": 5.156
+          }
+        },
+        "light": {
+          "minimumRatio": 5.1863,
+          "measurements": {
+            "fg/bg": 15.6993,
+            "fg/sidebar": 14.9921,
+            "fg/panel": 16.5173,
+            "fg/elevated": 16.5173,
+            "fg/bg-1": 14.7663,
+            "fg/bg-2": 14.0959,
+            "fg/bg-3": 13.3262,
+            "fg-2/bg": 10.0628,
+            "fg-2/sidebar": 9.6096,
+            "fg-2/panel": 10.5872,
+            "fg-2/elevated": 10.5872,
+            "fg-2/bg-1": 9.4649,
+            "fg-2/bg-2": 9.0352,
+            "fg-2/bg-3": 8.5418,
+            "fg-3/bg": 6.1098,
+            "fg-3/sidebar": 5.8346,
+            "fg-3/panel": 6.4282,
+            "fg-3/elevated": 6.4282,
+            "fg-3/bg-1": 5.7467,
+            "fg-3/bg-2": 5.4858,
+            "fg-3/bg-3": 5.1863
+          }
+        }
+      },
+      "HEAD": {
+        "dark": {
+          "minimumRatio": 5.156,
+          "measurements": {
+            "fg/bg": 17.0304,
+            "fg/sidebar": 15.9505,
+            "fg/panel": 14.7202,
+            "fg/elevated": 14.1912,
+            "fg/bg-1": 15.4465,
+            "fg/bg-2": 13.1198,
+            "fg/bg-3": 11.1291,
+            "fg-2/bg": 12.7853,
+            "fg-2/sidebar": 11.9746,
+            "fg-2/panel": 11.051,
+            "fg-2/elevated": 10.6538,
+            "fg-2/bg-1": 11.5963,
+            "fg-2/bg-2": 9.8495,
+            "fg-2/bg-3": 8.355,
+            "fg-3/bg": 7.89,
+            "fg-3/sidebar": 7.3897,
+            "fg-3/panel": 6.8197,
+            "fg-3/elevated": 6.5746,
+            "fg-3/bg-1": 7.1562,
+            "fg-3/bg-2": 6.0782,
+            "fg-3/bg-3": 5.156
+          }
+        },
+        "light": {
+          "minimumRatio": 5.1863,
+          "measurements": {
+            "fg/bg": 15.6993,
+            "fg/sidebar": 14.9921,
+            "fg/panel": 16.5173,
+            "fg/elevated": 16.5173,
+            "fg/bg-1": 14.7663,
+            "fg/bg-2": 14.0959,
+            "fg/bg-3": 13.3262,
+            "fg-2/bg": 10.0628,
+            "fg-2/sidebar": 9.6096,
+            "fg-2/panel": 10.5872,
+            "fg-2/elevated": 10.5872,
+            "fg-2/bg-1": 9.4649,
+            "fg-2/bg-2": 9.0352,
+            "fg-2/bg-3": 8.5418,
+            "fg-3/bg": 6.1098,
+            "fg-3/sidebar": 5.8346,
+            "fg-3/panel": 6.4282,
+            "fg-3/elevated": 6.4282,
+            "fg-3/bg-1": 5.7467,
+            "fg-3/bg-2": 5.4858,
+            "fg-3/bg-3": 5.1863
+          }
+        }
+      }
+    },
+    "scope": "Declared fg/fg-2/fg-3 against seven default backgrounds in both themes, in the original and current source. Minimum5.156. Not all status/custom colors, opacity/gradients or full accessibility acceptance."
+  },
+  "validation": {
+    "currentCheck": "/tmp/hydor-check-1sw3dx5y/run.log",
+    "currentSuites": 7,
+    "checkedSurvivingOriginalCodePaths": 30,
+    "limits": "Types and7 selected suites; shared tests narrowed1of22, with no mapped suite for several Home/theme/style paths. Historical792-suite run is retained as historical evidence, not a new current-head full run.",
+    "nativeFiles": "docs/audits/native-files-workspace.json",
+    "nativeSearch": "docs/audits/native-search-navigation.json",
+    "nativeCoreWorkspace": "docs/audits/native-workspace-51816142.json",
+    "nativeWidth": "docs/audits/native-navigation-width.json",
+    "packageSource": "51816142e3ec7836df1c9e26082f5687acf1ff5a"
+  },
+  "initialFilesArchive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/files-workspace-c9dabc10",
+  "archiveChecksums": {
+    "files-git-files.png": "57c728cc394586b2413270ca0e75513c7a0fb115fa3d506f7014d50a59f5b66c",
+    "executed-proof.js": "eeeeee9b75d28e5b8b5c10d7ac955d38695059843ccfd64c33d9c22997db2897",
+    "original-code.patch": "60c8137a256dfb52cc619a0e25e936f9b5b9d6586b209f9241059b3fd6214e7e",
+    "native-search-phone-width-proof.json": "9f093897778967fbf94bc109eef58484b5c9017efe97a56ef3cd0baca17959ca",
+    "start-search-light.png": "5eecfdaa29ff850afe01143be125874053981a4dd65a72c90cb0ddcd850e7afe",
+    "start-phone.png": "829757e15051452df4f3e9f148eecc284feb80f362df922baa20ec93297a3f54",
+    "files-git-editor-light.png": "624b189b8ba04232c03910d52b7bf6a58e2dc602faccccf614cc46f45ef46145",
+    "theme-contrast.json": "4659ef1498d39c8ac8be0647ccfe47a789e8bf7797cd83fc98e4dec92e854924",
+    "executed-runner.mjs": "febd0732b5bece8908042ff1842e4494aab7f0cfebb55a9bd509d7847cb968c6",
+    "check.log": "8a86bfd747d4872953715394bb1802787b547427551bb5e85f4f9269e448278b",
+    "assets-proof.json": "4b9e4f86ed7f513bb3bf8278a85ae26fb77742f597207fd9121fa797fa8acfd7",
+    "native-search.log": "f760e222f0cf41abfd5242a870b77130caed217cf0b3b41fbf37d953b348b317",
+    "native-search-wide-proof.json": "d6153c7a80b83370e6441316d2c0cef6117d58123945ee15ac9e1a57bbe9e4db",
+    "retired-workspace-comparison.patch": "9cf7f50b0814d77c0a9fca1d49f9902f31eb138bacecaa8195dbb5fd3703c4af"
+  }
 }

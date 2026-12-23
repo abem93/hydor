@@ -1,0 +1,56 @@
+{
+  "status": "scoped-native-acceptance-passed",
+  "sourceBase": "1f3663d88da5593f07fe0f5ea57d6e2d71b949f2",
+  "packageSource": "51816142e3ec7836df1c9e26082f5687acf1ff5a",
+  "sourceGuardFiles": 11,
+  "allGuardFilesMatchPackagedSource": true,
+  "test": "tauri-client/tests/native-search.mjs",
+  "proofs": [
+    "/private/tmp/hydor-native-search-7BOhnh/proof.json",
+    "/private/tmp/hydor-native-search-yKgPoG/proof.json"
+  ],
+  "contentSizes": [
+    [
+      1280,
+      768
+    ],
+    [
+      334,
+      448
+    ]
+  ],
+  "verified": [
+    "Application Meta+K opens the real search dialog",
+    "Initial suggestions have a valid active option; ArrowDown/ArrowUp update its accessible identity",
+    "Live entries find the actual generated project; authored title carries translate=no",
+    "Desktop preview shows the selected project title and its actual generated folder",
+    "Escape clears a query then closes the dialog; reopening and Enter open the chosen project",
+    "Dialog fits both tested viewport widths; no sessions or extra projects are started",
+    "Native wrapper confirms live8790 listener is unchanged"
+  ],
+  "limitations": [
+    "Hidden windows, generated DOM keyboard events and geometry; no physical keyboard, touch, frame-rate or perceptual animation proof",
+    "No external search provider, real account, browsing-history, media preview, cross-machine or non-admin acceptance",
+    "No installation, distribution or protected-data handoff acceptance"
+  ],
+  "generatedDataOnly": true,
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/files-source-search-1f3663d8",
+  "archiveChecksums": {
+    "files-git-files.png": "57c728cc394586b2413270ca0e75513c7a0fb115fa3d506f7014d50a59f5b66c",
+    "executed-proof.js": "eeeeee9b75d28e5b8b5c10d7ac955d38695059843ccfd64c33d9c22997db2897",
+    "original-code.patch": "60c8137a256dfb52cc619a0e25e936f9b5b9d6586b209f9241059b3fd6214e7e",
+    "native-search-phone-width-proof.json": "9f093897778967fbf94bc109eef58484b5c9017efe97a56ef3cd0baca17959ca",
+    "start-search-light.png": "5eecfdaa29ff850afe01143be125874053981a4dd65a72c90cb0ddcd850e7afe",
+    "start-phone.png": "829757e15051452df4f3e9f148eecc284feb80f362df922baa20ec93297a3f54",
+    "files-git-editor-light.png": "624b189b8ba04232c03910d52b7bf6a58e2dc602faccccf614cc46f45ef46145",
+    "theme-contrast.json": "4659ef1498d39c8ac8be0647ccfe47a789e8bf7797cd83fc98e4dec92e854924",
+    "executed-runner.mjs": "febd0732b5bece8908042ff1842e4494aab7f0cfebb55a9bd509d7847cb968c6",
+    "check.log": "8a86bfd747d4872953715394bb1802787b547427551bb5e85f4f9269e448278b",
+    "assets-proof.json": "4b9e4f86ed7f513bb3bf8278a85ae26fb77742f597207fd9121fa797fa8acfd7",
+    "native-search.log": "f760e222f0cf41abfd5242a870b77130caed217cf0b3b41fbf37d953b348b317",
+    "native-search-wide-proof.json": "d6153c7a80b83370e6441316d2c0cef6117d58123945ee15ac9e1a57bbe9e4db",
+    "retired-workspace-comparison.patch": "9cf7f50b0814d77c0a9fca1d49f9902f31eb138bacecaa8195dbb5fd3703c4af"
+  }
+}

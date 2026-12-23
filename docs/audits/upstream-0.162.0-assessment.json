@@ -129,12 +129,13 @@
         "web/src/i18n/zh.json",
         "web/src/styles.css"
       ],
-      "disposition": "pending",
+      "disposition": "retain",
       "evidence": [
         "docs/audits/upstream-files-workspace-review.json",
-        "docs/audits/native-files-workspace.json"
+        "docs/audits/native-files-workspace.json",
+        "docs/audits/native-search-navigation.json"
       ],
-      "reason": "Files-specific source review and actual native file-workspace acceptance recorded. Home, search, layout, theme and asset review remain; the whole original commit is still pending."
+      "reason": "Retain the shared Files workspace, Home layout, theme and search presentation changes in the current integrated state. Existing action handlers and authorization remain. Team/Plans and the original top bar are subsequently retired or adapted upstream; preserve the fork parent grouping, pinned order, scheduled filtering and Scheduled tasks shortcut."
     },
     {
       "commit": "fa7417de866f33cd55f222cb9d813b6e684e9391",
@@ -2752,5 +2753,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 9
+  "runtimeCommitReviewsRemaining": 8
 }

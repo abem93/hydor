@@ -1071,6 +1071,18 @@
         "docs/audits/upstream-usage-accounts-review.json"
       ],
       "remaining": "Generated native display evidence at1280/334 only; real provider/account, physical input and remaining release gates stay open.9 original runtime reviews remain; no installation authorization."
+    },
+    {
+      "commit": "1b0d2fc55b2ade2746c16fcefbb863f09d473182",
+      "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+      "disposition": "retain",
+      "reason": "Retain the shared Files workspace, Home layout, theme and search presentation changes in the current integrated state. Existing action handlers and authorization remain. Team/Plans and the original top bar are subsequently retired or adapted upstream; preserve the fork parent grouping, pinned order, scheduled filtering and Scheduled tasks shortcut.",
+      "evidence": [
+        "docs/audits/upstream-files-workspace-review.json",
+        "docs/audits/native-files-workspace.json",
+        "docs/audits/native-search-navigation.json"
+      ],
+      "remaining": "Scoped native generated-data acceptance; physical input, full search/files/provider and distribution/live-data gates remain.8 original runtime reviews remain; no installation authorization."
     }
   ]
 }
