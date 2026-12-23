@@ -328,6 +328,8 @@ Wenn eine Seite eines anderen Computers nicht dargestellt werden kann, siehst du
 
 Skills, die du geschrieben hast, Plugins, verbundene Konten und MCP-Server gehören jeweils einem Computer. Damit du dieselben auf zwei Computern hast, ohne sie doppelt hinzuzufügen, kannst du sie abgleichen: Du wählst aus, welche, und Hydor macht sie gleich.
 
+Änderungen an einem Skill oder Plugin werden erneut geprüft, auch wenn ein Werkzeug die Dateigröße und Änderungszeit beibehält. Ersetzte Dateien werden ebenfalls erneut auf Keys oder Passwörter geprüft, bevor sie übertragen werden können.
+
 1. Öffne [Einstellungen → Computer](/settings?s=machines), klicke auf das **⋯** des Computers und wähle **Skills, Plugins und Verbindungen …**. Im Menü des Computers, dessen Seiten geöffnet sind, fehlt der Eintrag. **Skills, Plugins und Verbindungen mit *GPU box*** öffnet sich.
 2. Der Dialog listet in Gruppen auf, was einer der beiden Computer hat: **Skills**, **Plugins**, **Verbindungen** und **MCP-Server** (ab 12 Einträgen erscheint ein Suchfeld). Neben jedem steht, wo es ist: **Auf beiden** (gleich), **Auf beiden, unterschiedlich**, **Nur hier** (oder **Nur auf** und der Name eines Computers) und ein Schalter, **… abgleichen**. Schalte ihn für alles ein, was gleich sein soll.
 3. Hydor gleicht es sofort ab. Die Zeile sagt „Wird abgeglichen …“ und dann „Abgeglichen, vor 2 Min.“. **Jetzt synchronisieren** unten im Dialog (erscheint, sobald etwas ausgewählt ist) startet erneut eine Runde.
@@ -608,3 +610,5 @@ Wie Pull-Requests geöffnet und verfolgt werden: [Einen Pull-Request aus einer S
 Wenn die App nach 30 Sekunden ohne Ereignisse in den Vordergrund zurückkehrt oder der Browser die Rückkehr des Netzwerks meldet, erneuert sie die Ereignisverbindung und stellt Session-Abonnements und Geräteeinstellungen wieder her. Ein Verbindungsaufbau wird nach 15 Sekunden ersetzt. Dadurch werden keine Agent-Aufgaben gestartet oder wiederholt; Terminal- und Browserstreams haben eigene Verbindungen.
 
 - Was passiert mit meinen Sessions, wenn mein iPad aufwacht oder das Netzwerk wechselt?
+
+- "Warum meldet ein bearbeiteter Skill einen Key, obwohl sein Dateidatum gleich geblieben ist?"

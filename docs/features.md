@@ -3858,3 +3858,5 @@ Linux confidential and restricted-account commands block local Unix-socket broke
 Running sessions remain reachable when their data-folder paths exceed native Unix socket limits. Their history stays in the configured data folder; macOS and Linux use a private temporary connection for those runs and refuse startup if it cannot be prepared.
 
 Confidential command results explain that network access is unavailable when Linux refuses socket creation as well as when a connection is refused. Other file-permission errors keep their existing messages.
+
+Skill and plugin synchronization refreshes file-content and secret checks after edits with preserved file sizes and modification times, and after atomic file replacement. Existing hash formats and transfer approval rules stay the same.

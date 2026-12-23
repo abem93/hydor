@@ -328,6 +328,8 @@ If a page of another machine fails to draw, you see "This page stopped working" 
 
 Skills you wrote, plugins, connected accounts and MCP servers are each a machine's own. To have the same ones on two machines without adding them twice, keep them in step: you pick which, and Hydor makes them the same.
 
+Edits to a skill or plugin are checked again even when a tool preserves its file size and modification time. Replaced files also get a fresh check for keys or passwords before they can be shared.
+
 1. Open [Settings → Machines](/settings?s=machines), click the **⋯** of the machine and pick **Skills, plugins and connections…**. It isn't in the menu of the machine whose pages are open. **Skills, plugins and connections with *GPU box*** opens.
 2. The dialog lists what either machine has, in groups: **Skills**, **Plugins**, **Connections** and **MCP servers** (a search field shows above 12 items). Beside each is where it is: **On both** (the same), **On both, different**, **Only here** (or **Only on** a machine's name), and a switch, **Keep … in step**. Turn it on for what you want the same.
 3. Hydor brings it in step at once. The row says "Getting it in step…" and then "In step, 2m ago". **Sync now** at the bottom of the dialog (shown once something is picked) does a round again.
@@ -608,3 +610,5 @@ How pull requests are opened and followed: [Open a pull request from a session](
 When the app returns to the foreground after its event connection has been quiet for 30 seconds, or the browser reports the network is back, it refreshes that connection and restores session subscriptions and device settings. A connection still opening after 15 seconds is replaced. This recovery does not start or repeat agent tasks; terminal and browser streams have their own connections.
 
 - What happens to my sessions when my iPad wakes or changes networks?
+
+- "Why does an edited skill say it contains a key even though its file date stayed the same?"

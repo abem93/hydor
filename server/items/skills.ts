@@ -97,7 +97,7 @@ function describe(name: string): MachineItem {
   for (const f of w.files) {
     let facts;
     try {
-      facts = fileFacts(f.abs, fs.statSync(f.abs));
+      facts = fileFacts(f.abs);
     } catch {
       continue;
     }

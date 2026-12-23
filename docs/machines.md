@@ -164,3 +164,5 @@ machine with an older Hydor can lack what some of its pages need.
 - Opening one offers to update it from there (as its own Settings → General Update now does, with agents there carrying on), or to open it anyway.
 - The page shows how far a copy from git has got (a percentage, a bar, the step and about how long is left); an older Hydor there can't say, so the page estimates it from the step it is on.
 - A copy from git or Docker older than 0.78.0 can't update itself past Hydor's rewritten history ("Not possible to fast-forward, aborting."): the page then gives the command to run on that machine once ([install.md](install.md) has the other ways).
+
+Skill and plugin synchronization refreshes file-content and secret checks after edits with preserved file sizes and modification times, and after atomic file replacement. Existing hash formats and transfer approval rules stay the same.

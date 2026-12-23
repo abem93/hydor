@@ -328,6 +328,8 @@ Si une page d’une autre machine ne s’affiche pas, vous voyez « Cette page a
 
 Les compétences que vous avez écrites, les plugins, les comptes connectés et les serveurs MCP appartiennent chacun à une machine. Pour avoir les mêmes sur deux machines sans les ajouter deux fois, gardez-les synchronisés : vous choisissez lesquels, et Hydor les rend identiques.
 
+Les modifications d’une compétence ou d’un plugin sont vérifiées à nouveau même si un outil conserve la taille et la date de modification du fichier. Les fichiers remplacés sont aussi vérifiés à nouveau pour détecter des clés ou mots de passe avant leur partage.
+
 1. Ouvrez [Paramètres → Machines](/settings?s=machines), cliquez sur **⋯** de la machine et choisissez **Compétences, plugins et connexions…**. Cette entrée n’est pas dans le menu de la machine dont les pages sont ouvertes. **Compétences, plugins et connexions avec *GPU box*** s’ouvre.
 2. La boîte de dialogue liste ce que l’une ou l’autre machine possède, par groupes : **Compétences**, **Plugins**, **Connexions** et **Serveurs MCP** (un champ de recherche s’affiche au-delà de 12 éléments). À côté de chacun figure où il se trouve : **Sur les deux** (identique), **Sur les deux, différent**, **Seulement ici** (ou **Seulement sur** suivi du nom d’une machine), et un interrupteur, **Garder … synchronisé**. Activez-le pour ce que vous voulez identique.
 3. Hydor le synchronise aussitôt. La ligne indique « Synchronisation en cours… » puis « Synchronisé, il y a 2 min ». **Synchroniser maintenant**, en bas de la boîte de dialogue (affiché dès que quelque chose est choisi), relance un tour.
@@ -608,3 +610,5 @@ Comment les pull requests sont ouvertes et suivies : [Ouvrir une pull request de
 Quand l’app revient au premier plan après 30 secondes sans événement, ou que le navigateur signale le retour du réseau, elle renouvelle la connexion d’événements et restaure les abonnements aux sessions et les réglages de l’appareil. Une connexion encore en cours après 15 secondes est remplacée. Cela ne lance ni ne répète de tâches d’agents ; les flux du terminal et du navigateur ont leurs propres connexions.
 
 - Que deviennent mes sessions quand mon iPad se réveille ou change de réseau ?
+
+- "Pourquoi une compétence modifiée indique-t-elle contenir une clé alors que la date du fichier est restée identique ?"

@@ -328,6 +328,8 @@ Se uma página de outra máquina falhar ao ser desenhada, você vê “Esta pág
 
 As habilidades que você escreveu, os plugins, as contas conectadas e os servidores MCP são, cada um, de uma máquina. Para ter os mesmos em duas máquinas sem adicioná-los duas vezes, mantenha-os sincronizados: você escolhe quais, e o Hydor os deixa iguais.
 
+As alterações em uma habilidade ou plugin são verificadas novamente mesmo quando uma ferramenta preserva o tamanho e a data de modificação do arquivo. Arquivos substituídos também passam por uma nova verificação de chaves ou senhas antes de serem compartilhados.
+
 1. Abra [Configurações → Máquinas](/settings?s=machines), clique no **⋯** da máquina e escolha **Habilidades, plugins e conexões…**. Essa opção não está no menu da máquina cujas páginas estão abertas. Abre-se **Habilidades, plugins e conexões com *GPU box***.
 2. A janela lista o que qualquer uma das máquinas tem, em grupos: **Habilidades**, **Plugins**, **Conexões** e **Servidores MCP** (um campo de busca aparece acima de 12 itens). Ao lado de cada um está onde ele se encontra: **Nas duas** (igual), **Nas duas, diferentes**, **Só aqui** (ou **Só em** o nome de uma máquina) e um interruptor, **Manter … sincronizado**. Ative-o para o que você quer igual.
 3. O Hydor sincroniza na hora. A linha diz “Sincronizando…” e depois “Sincronizado, há 2 min”. **Sincronizar agora**, no fim da janela (aparece quando algo é escolhido), faz uma nova rodada.
@@ -608,3 +610,5 @@ Como os pull requests são abertos e acompanhados: [Abrir um pull request a part
 Quando o app volta ao primeiro plano após 30 segundos sem eventos, ou o navegador informa que a rede voltou, ele renova a conexão de eventos e restaura as assinaturas das sessões e os ajustes do dispositivo. Uma conexão ainda abrindo após 15 segundos é substituída. Isso não inicia nem repete tarefas de agentes; os fluxos do terminal e do navegador têm conexões próprias.
 
 - O que acontece com minhas sessões quando o iPad desperta ou troca de rede?
+
+- "Por que uma habilidade editada indica que contém uma chave mesmo sem mudar a data do arquivo?"

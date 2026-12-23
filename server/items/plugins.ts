@@ -25,7 +25,7 @@ function filesOf(root: string): { sig: string; at: number; bytes: number; secret
   for (const f of packPaths(root)) {
     try {
       const st = fs.statSync(f.abs);
-      const facts = fileFacts(f.abs, st);
+      const facts = fileFacts(f.abs);
       secret ||= facts.secret;
       bytes += st.size;
       at = Math.max(at, st.mtimeMs);

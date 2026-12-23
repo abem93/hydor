@@ -328,6 +328,8 @@ Si una página de otra máquina no se dibuja, ves “This page stopped working�
 
 Las habilidades que escribiste, los plugins, las cuentas conectadas y los servidores MCP son propios de cada máquina. Para tener los mismos en dos máquinas sin añadirlos dos veces, mantenlos sincronizados: tú eliges cuáles, y Hydor los iguala.
 
+Los cambios en una habilidad o un plugin se revisan de nuevo aunque una herramienta conserve el tamaño y la fecha de modificación del archivo. Los archivos reemplazados también se revisan de nuevo para detectar claves o contraseñas antes de compartirlos.
+
 1. Abre [Configuración → Máquinas](/settings?s=machines), haz clic en el **⋯** de la máquina y elige **Habilidades, plugins y conexiones…**. No aparece en el menú de la máquina cuyas páginas están abiertas. Se abre **Habilidades, plugins y conexiones con *GPU box***.
 2. El diálogo muestra lo que tiene cualquiera de las dos máquinas, en grupos: **Habilidades**, **Plugins**, **Conexiones** y **Servidores MCP** (por encima de 12 elementos aparece un campo de búsqueda). Junto a cada uno se indica dónde está: **En ambas** (igual), **En ambas, distinto**, **Solo aquí** (o **Solo en** el nombre de una máquina), y un interruptor, **Mantener … sincronizado**. Actívalo para lo que quieras tener igual.
 3. Hydor lo sincroniza de inmediato. La fila dice “Getting it in step…” y luego “In step, 2m ago”. **Sincronizar ahora**, al final del diálogo (aparece cuando hay algo elegido), hace otra ronda.
@@ -608,3 +610,5 @@ Cómo se abren y se siguen los pull requests: [Abrir un pull request desde una s
 Cuando la app vuelve al primer plano tras 30 segundos sin eventos, o el navegador informa que vuelve la red, renueva la conexión de eventos y recupera las suscripciones de sesiones y los ajustes del dispositivo. Un intento de conexión se sustituye después de 15 segundos. Esto no inicia ni repite tareas de agentes; los flujos del terminal y del navegador tienen conexiones propias.
 
 - ¿Qué ocurre con mis sesiones cuando el iPad despierta o cambia de red?
+
+- "¿Por qué una habilidad editada indica que contiene una clave aunque la fecha del archivo no cambió?"

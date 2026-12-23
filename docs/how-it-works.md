@@ -435,3 +435,5 @@ Work-log project comparisons resolve existing directory links with a per-request
 The waitfor report budget counts every status/header line and newline, then divides the remaining space between log tails. Each tail is charged for its actual displayed heading; clipped text retains valid Unicode. A tiny limit can shorten or omit metadata while preserving the exit status.
 
 Confidential command results explain that network access is unavailable when Linux refuses socket creation as well as when a connection is refused. Other file-permission errors keep their existing messages.
+
+Skill and plugin synchronization refreshes file-content and secret checks after edits with preserved file sizes and modification times, and after atomic file replacement. Existing hash formats and transfer approval rules stay the same.

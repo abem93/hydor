@@ -72,15 +72,15 @@ export const SECRET_STAYS = 'It holds what looks like a key or a password, so it
 
 // ---- files ------------------------------------------------------------------------------------------------
 
-/** Hashes of files by where they are, kept while their size and time stay the same (a list is asked for often). */
-const hashes = new Map<string, { size: number; mtime: number; sha: string; secret: boolean }>();
+/** Content is read on every check: file times can stay equal across edits. Cache only the text scan. */
+interface FileFacts { sha: string; secret: boolean }
+const hashes = new Map<string, FileFacts>();
 
-/** A file's content hash, and whether it holds a secret (as read now). */
-export function fileFacts(abs: string, st: fs.Stats): { sha: string; secret: boolean } {
-  const hit = hashes.get(abs);
-  if (hit && hit.size === st.size && hit.mtime === st.mtimeMs) return hit;
-  const data = fs.readFileSync(abs);
-  const facts = { size: st.size, mtime: st.mtimeMs, sha: sha(data), secret: holdsSecret(data) };
+/** The current bytes determine both synchronization identity and the secret decision. */
+export function fileFacts(abs: string): FileFacts {
+  const data = fs.readFileSync(abs), digest = sha(data), hit = hashes.get(abs);
+  if (hit?.sha === digest) return hit;
+  const facts = { sha: digest, secret: holdsSecret(data) };
   hashes.set(abs, facts);
   if (hashes.size > 20_000) hashes.delete(hashes.keys().next().value!);
   return facts;
