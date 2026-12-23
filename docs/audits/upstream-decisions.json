@@ -561,6 +561,56 @@
         "Physical iPad/touch and screenshot matrix",
         "Other upstream/runtime/distribution/provider/handoff gates"
       ]
+    },
+    {
+      "commit": "a58e4c272f389a3964716b2e1dd21404dc9799b7",
+      "disposition": "retain",
+      "scope": [
+        "README.md",
+        "docs/features.md",
+        "docs/guide/24-experiments.md",
+        "docs/guide/de/24-experiments.md",
+        "docs/guide/el/24-experiments.md",
+        "docs/guide/es/24-experiments.md",
+        "docs/guide/fr/24-experiments.md",
+        "docs/guide/images/experiments-overview-light.webp",
+        "docs/guide/images/experiments-overview.webp",
+        "docs/guide/ja/24-experiments.md",
+        "docs/guide/pt/24-experiments.md",
+        "docs/guide/zh/24-experiments.md",
+        "scripts/guide-shots/topics/experiments.mjs",
+        "server/find/shipped-vectors.json",
+        "shared/find-catalog.ts",
+        "web/src/features/experiments/ExperimentsPage.tsx",
+        "web/src/features/experiments/Home.tsx",
+        "web/src/features/experiments/OverviewRun.css",
+        "web/src/features/experiments/OverviewRun.tsx",
+        "web/src/features/experiments/ProjectNav.css",
+        "web/src/features/experiments/ProjectNav.tsx",
+        "web/src/features/experiments/RunOverview.css",
+        "web/src/features/experiments/RunOverview.tsx",
+        "web/src/features/experiments/Sidebar.tsx",
+        "web/src/features/experiments/overviewRuns-test.ts",
+        "web/src/features/experiments/overviewRuns.ts",
+        "web/src/i18n/de.json",
+        "web/src/i18n/el.json",
+        "web/src/i18n/es.json",
+        "web/src/i18n/fr.json",
+        "web/src/i18n/ja.json",
+        "web/src/i18n/pt.json",
+        "web/src/i18n/strings.json",
+        "web/src/i18n/zh.json"
+      ],
+      "reason": "Retain shared experiment-run overview grouped by status or project, with project-scoped search/counts, live progress and queue reasons. This changes presentation and existing user-selected navigation/star actions, not job execution, provider authorization, native permissions or backend routes. Archived experiments and earlier attempts continue through existing filtering; sortable history, comparison selection and experiment cards remain available.",
+      "evidence": [
+        "docs/audits/upstream-experiment-overview-review.json"
+      ],
+      "remaining": [
+        "Actual packaged overview project/status/search/selection UI acceptance",
+        "Physical iPad/external display and full screenshot matrix",
+        "Later workspace-navigation and experiment-redesign reviews",
+        "Other source/distribution/provider/handoff gates"
+      ]
     }
   ]
 }

@@ -898,9 +898,11 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-experiment-overview",
+      "evidence": [
+        "docs/audits/upstream-experiment-overview-review.json"
+      ],
+      "reason": "Retain shared experiment-run overview grouped by status or project, with project-scoped search/counts, live progress and queue reasons. This changes presentation and existing user-selected navigation/star actions, not job execution, provider authorization, native permissions or backend routes. Archived experiments and earlier attempts continue through existing filtering; sortable history, comparison selection and experiment cards remain available."
     },
     {
       "commit": "804659124fa964cb7fd267817e602cb4c77ea42f",
@@ -2724,5 +2726,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 18
+  "runtimeCommitReviewsRemaining": 17
 }

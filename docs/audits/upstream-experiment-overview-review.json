@@ -1,0 +1,47 @@
+{
+  "status": "source-reviewed-retain-shared-experiment-overview",
+  "sourceBase": "0fda6e1b76cb73db6b3ccc22a8b5bbc665e2afb8",
+  "upstreamCommit": "a58e4c272f389a3964716b2e1dd21404dc9799b7",
+  "sourceFiles": {
+    "web/src/features/experiments/ExperimentsPage.tsx": "4d32d55a7c772926a7c9c4e2f31d93776f2fbed5f73053bb3c0e8ec68fcc2761",
+    "web/src/features/experiments/Home.tsx": "8d9f8b210d00cf6e024bf1ab8e8b702a8fa8307c034d70a97dcb271e394c39db",
+    "web/src/features/experiments/OverviewRun.css": "76edbdad581a4a96214d324f5c3482cae36c9d8e2b3c01da089abbf19e8e7ae2",
+    "web/src/features/experiments/OverviewRun.tsx": "2ff904e1d07440288953cfd04c71989e67229f058ac634c91106476f8693363a",
+    "web/src/features/experiments/ProjectNav.css": "e4e2d11fedb8ef2a328dcae147141192d8cdd625ca0779513197bf5a1e5edf56",
+    "web/src/features/experiments/ProjectNav.tsx": "3285e7d03f891ec88d1cbdfae9d1dbf7c8aea94e2fd7541aeca3a636c0081f4f",
+    "web/src/features/experiments/RunOverview.css": "d6281fcbf6cde600b2ee3b3fa93f55388a31ea4e50db3bae4fa999d277eb6e23",
+    "web/src/features/experiments/RunOverview.tsx": "bf8c4b721c78b1b24825ee40988ca7ff24215dbb5375c9fe674656f8c7c29ca8",
+    "web/src/features/experiments/Sidebar.tsx": "b9c85ad6b4d28f4b16ce2f6c00b17695fa6cdf94eac7e31ccac056db6d6c16b3",
+    "web/src/features/experiments/overviewRuns-test.ts": "2a469fe04de55ee39a469401ca475756681fbd21efd6aea2c399442faab67b09",
+    "web/src/features/experiments/overviewRuns.ts": "6f5d9f7768eac01a9378f145d7c46315f122fb833f58b6dfe67ac551d8f567f5"
+  },
+  "readScope": [
+    "Original runtime and tests: status classification, project/search totals, overview rendering, row progress/failure/wait labels, navigation and Home/Sidebar wiring",
+    "All three original CSS additions including narrow and short viewport layouts",
+    "README/features, English guide and changed guide text in seven translations",
+    "Two original dark/light guide images inspected; generated screenshot fixture reviewed",
+    "Three new dictionary keys per language; nonempty strings/placeholders verified; no existing values changed",
+    "Eight vectors replaced; embedding model unchanged; no dependencies or native binaries changed"
+  ],
+  "decision": "Retain shared experiment-run overview grouped by status or project, with project-scoped search/counts, live progress and queue reasons. This changes presentation and existing user-selected navigation/star actions, not job execution, provider authorization, native permissions or backend routes. Archived experiments and earlier attempts continue through existing filtering; sortable history, comparison selection and experiment cards remain available.",
+  "boundaries": [
+    "Only waits explicitly marked Waits for you join failures/lost under Needs you",
+    "Status order preserves order within each section and leaves input records unchanged",
+    "Project totals cover all visible runs; status counts follow search/project; selected status only filters rows",
+    "Existing standings/archive folding retained; per-section limits and bounded curve requests retained",
+    "Names and error text render as React text; no executable HTML, new API route or automatic job launch"
+  ],
+  "candidateDifferences": "overviewRuns.ts and its tests match this original commit. Later upstream workspace navigation/layout and experiment redesign adjustments remain separate pending dispositions. This experiment feature tree currently matches the pinned upstream candidate, with no extra fork changes.",
+  "evidence": {
+    "affectedCheck": "/tmp/hydor-check-_va57xu0/run.log",
+    "types": true,
+    "suites": 10
+  },
+  "remaining": [
+    "Actual packaged overview project/status/search/selection UI acceptance",
+    "Physical iPad/external display and full screenshot matrix",
+    "Later workspace-navigation and experiment-redesign reviews",
+    "Other source/distribution/provider/handoff gates"
+  ],
+  "installedAppOrDataChanged": false
+}
