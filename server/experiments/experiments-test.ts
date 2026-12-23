@@ -3103,14 +3103,15 @@ test('Run again carries on from the checkpoint when asked, else starts over; it 
 });
 
 // A stand-in for ssh that runs each script here, in a home of its own, with a tmux server of its own (or none).
-function localSsh(home: string, o: { tmux: boolean }): { ssh: Ssh; scripts: string[] } {
-  fs.mkdirSync(path.join(home, 'tmux'), { recursive: true, mode: 0o700 });
+function localSsh(home: string, o: { tmux: boolean }): { ssh: Ssh; scripts: string[]; tmuxDir: string } {
+  const tmuxDir = o.tmux ? fs.realpathSync(fs.mkdtempSync('/tmp/hydor-ssh-tmux-')) : path.join(home, 'tmux');
+  fs.mkdirSync(tmuxDir, { recursive: true, mode: 0o700 });
   const scripts: string[] = [];
   const ssh: Ssh = (_host, script, x) =>
     new Promise((resolve) => {
       scripts.push(script);
       const run = o.tmux ? script : script.replace('if command -v tmux >/dev/null', 'if false');
-      const env = { PATH: process.env.PATH!, HOME: home, TMUX_TMPDIR: path.join(home, 'tmux'), CUDA_VISIBLE_DEVICES: '' };
+      const env = { PATH: process.env.PATH!, HOME: home, TMUX_TMPDIR: tmuxDir, CUDA_VISIBLE_DEVICES: '' };
       const p = spawn('bash', ['-c', run], { cwd: home, env, stdio: [x?.input !== undefined ? 'pipe' : 'ignore', 'pipe', 'pipe'] });
       let out = '';
       let err = '';
@@ -3119,7 +3120,7 @@ function localSsh(home: string, o: { tmux: boolean }): { ssh: Ssh; scripts: stri
       if (x?.input !== undefined) p.stdin!.end(x.input);
       p.on('close', (code) => resolve({ code: code ?? 255, out, err }));
     });
-  return { ssh, scripts };
+  return { ssh, scripts, tmuxDir };
 }
 
 for (const tmux of [true, false]) {
@@ -3178,10 +3179,12 @@ for (const tmux of [true, false]) {
       assert.match(logOf(nxt), /carried-there/);
       assert.equal(getRun(db, nxt.id)!.ranResume, true);
     } finally {
-      if (tmux)
+      if (tmux) {
         try {
-          execFileSync('tmux', ['kill-server'], { env: { PATH: process.env.PATH!, HOME: home, TMUX_TMPDIR: path.join(home, 'tmux') }, stdio: 'ignore' });
+          execFileSync('tmux', ['kill-server'], { env: { PATH: process.env.PATH!, HOME: home, TMUX_TMPDIR: there.tmuxDir }, stdio: 'ignore', timeout: 5000 });
         } catch {}
+        fs.rmSync(there.tmuxDir, { recursive: true, force: true });
+      }
     }
   });
 }

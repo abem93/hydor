@@ -1,0 +1,9 @@
+# Short private sockets for SSH stand-ins
+
+A clean six-suite recheck on published df2ce8c85 with adequate storage and a read-only cgroup view passes five suites but still fails the plain-SSH-with-tmux experiment’s first metrics wait: /tmp/hydor-qa-disk/hydor-known-failures-recheck-2vme158j/proof.json (96/97 experiment cases pass). No real SSH connection is used: the stand-in executes scripts in its generated home and explicitly sets TMUX_TMPDIR below that long home.
+
+An independent same-command/same-home control reproduces the native socket-path refusal at 179 bytes, with no work marker. Changing only the private tmux base to a freshly owned short directory produces a 44-byte socket, starts the work marker and stops that own server cleanly: /tmp/hydor-qa-disk/hydor-tmux-path-proof-qvrpc41n/proof.json. Error text is File name too long. Neither user profiles nor a default tmux server are used. The compared 0.156.0 and fetched 0.162.0 localSsh helper slices are identical (SHA-256: 6d682290eae3cb20582de8fcf5006e66560c99983ea477c260583bc99557fad1).
+
+Give only the tmux-enabled stand-in a fresh private short /tmp base. Keep its generated home, project, scripts, metrics, timers and commands unchanged. Cleanup addresses the same owned base before removing its generated directory. The no-tmux fixture keeps its original behavior. Do not remove TMUX_TMPDIR, connect to the user’s default server, shorten the main scratch home or weaken/increase any timing/metrics/stop assertions. No production SSH code changes and no app behavior change.
+
+Complete modified-source Mac and Linux experiment suites now pass with all 97 cases retained: /tmp/hydor-check-ys0qmf0p/run.log and /tmp/hydor-qa-disk/hydor-ssh-fixture-after-ky54aiwd/proof.json. Clean-source acceptance remains required. CUDA stays disabled; GPU and cluster data are stand-ins. No real connection, account, signed bundle, Keychain, data, review or production system is used.
