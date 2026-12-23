@@ -21,6 +21,8 @@ if (!process.env.DATA_DIR?.startsWith('/tmp/')) {
 // A fake Claude Code: reads the turn's message, and answers by FAKE_CLAUDE (the account's environment says how).
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-plans-test-'));
 const fake = path.join(dir, 'claude');
+const otherPlan = path.join(os.tmpdir(), `hydor-plan-unrelated-${path.basename(dir)}`);
+fs.writeFileSync(otherPlan, 'another generated request', { mode: 0o600, flag: 'wx' });
 fs.writeFileSync(
   fake,
   `#!/usr/bin/env node
@@ -29,6 +31,7 @@ process.stdin.on('data', (x) => (b += x));
 process.stdin.on('end', () => {
   const args = process.argv.slice(2);
   const sys = require('fs').readFileSync(args[args.indexOf('--system-prompt-file') + 1], 'utf8');
+  require('fs').appendFileSync(require('path').join(__dirname, 'instruction-files.jsonl'), JSON.stringify(args[args.indexOf('--system-prompt-file') + 1]) + '\\n');
   const msg = JSON.parse(b.trim().split('\\n')[0]);
   const out = (o) => process.stdout.write(JSON.stringify(o) + '\\n');
   const mode = process.env.FAKE_CLAUDE;
@@ -118,6 +121,15 @@ let passed = 0;
 const tests: [string, () => void | Promise<void>][] = [];
 const test = (name: string, fn: () => void | Promise<void>) => tests.push([name, fn]);
 const quiet = { onText: () => {}, onReasoning: () => {} };
+function checkInstructionFiles() {
+  const promptFiles = fs.readFileSync(path.join(dir, 'instruction-files.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line) as string);
+  assert(promptFiles.length > 0, 'the stand-in recorded its actual instruction file');
+  for (const file of promptFiles) {
+    assert.equal(path.dirname(file), os.tmpdir());
+    assert.ok(!fs.existsSync(file), 'the instructions’ file is removed');
+  }
+  assert.equal(fs.readFileSync(otherPlan, 'utf8'), 'another generated request', 'another request’s file stays untouched');
+}
 
 test('the models each program lends: Claude Code’s newest of each kind, Codex’s list', async () => {
   const { models, state } = await planModels();
@@ -204,7 +216,7 @@ test('Claude answers through Claude Code: no tools of its own, the instructions 
   assert.equal(thought, 'hmm');
   assert.deepEqual(r.usage, { prompt: 115, completion: 7, cached: 100 });
   assert.equal(r.calls.length, 0);
-  assert.ok(!fs.readdirSync(os.tmpdir()).some((f) => f.startsWith('hydor-plan-')), 'the instructions’ file is removed');
+  checkInstructionFiles();
 });
 
 test('a reply that writes a call and then a result of its own is ended at the call, and Claude Code is stopped at once', async () => {
@@ -387,6 +399,8 @@ for (const [name, fn] of tests) {
   }
 }
 api.close();
+checkInstructionFiles();
+fs.unlinkSync(otherPlan);
 fs.rmSync(dir, { recursive: true, force: true });
 console.log(`${passed}/${tests.length} passed`);
 process.exit(process.exitCode ?? 0);
