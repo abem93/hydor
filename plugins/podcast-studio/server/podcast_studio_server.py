@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+import stat
 from html.parser import HTMLParser
 
 EXTENSIONS = ('.txt', '.md', '.html', '.htm')
@@ -96,6 +97,18 @@ def read_sources(project_folder):
         raise ValueError('podcast must not be a symbolic link')
     if not os.path.isdir(root):
         raise ValueError('the project folder has no podcast folder')
+    root_identity = os.lstat(root)
+    if not stat.S_ISDIR(root_identity.st_mode):
+        raise ValueError('podcast must be a regular folder')
+
+    def check_source(path, opened):
+        current, selected = os.lstat(path), os.lstat(root)
+        if (os.path.realpath(path) != path or not stat.S_ISREG(current.st_mode)
+                or (current.st_dev, current.st_ino) != (opened.st_dev, opened.st_ino)
+                or not stat.S_ISDIR(selected.st_mode)
+                or (selected.st_dev, selected.st_ino) != (root_identity.st_dev, root_identity.st_ino)):
+            raise ValueError('source changed while reading')
+
     found, skipped, total, count = [], [], 0, 0
     for folder, dirs, names in os.walk(root):
         dirs.sort()
@@ -116,16 +129,28 @@ def read_sources(project_folder):
             count += 1
             if count > MAX_FILES:
                 raise ValueError('more than %d source files' % MAX_FILES)
-            size = os.path.getsize(path)
-            total += size
-            if size > MAX_FILE or total > MAX_TOTAL:
-                raise ValueError('the sources are too large: ' + os.path.relpath(path, root))
-            with open(path, 'rb') as f:
+            descriptor = os.open(path, os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0))
+            try:
+                opened = os.fstat(descriptor)
+                if not stat.S_ISREG(opened.st_mode):
+                    raise ValueError('source must be a regular file')
+                check_source(path, opened)
+                size = opened.st_size
+                total += size
+                if size > MAX_FILE or total > MAX_TOTAL:
+                    raise ValueError('the sources are too large: ' + relative)
+                with os.fdopen(descriptor, 'rb', closefd=False) as f:
+                    data = f.read(size + 1)
+                if len(data) != size:
+                    raise ValueError('source changed while reading')
+                check_source(path, opened)
                 try:
-                    text = f.read().decode('utf-8')
+                    text = data.decode('utf-8')
                 except UnicodeDecodeError:
                     skipped.append({'file': relative, 'reason': 'Invalid UTF-8 text.'})
                     continue
+            finally:
+                os.close(descriptor)
             if name.lower().endswith(('.html', '.htm')):
                 text = html_text(text)
             if not text.strip():

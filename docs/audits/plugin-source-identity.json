@@ -1,0 +1,16 @@
+{
+  "status": "mac-component-verified-linux-pending",
+  "sourceBase": "07079bb08e2e28d99f57b62d713fb169b9111754",
+  "sourceFiles": {
+    "plugins/podcast-studio/server/podcast_studio_server.py": "2c90ef4a5d08b7a22aa5e103ef5abd84a991846861228ba9ea09660af0003c2e",
+    "plugins/podcast-studio/server/test_podcast_studio_server.py": "599fd884d13f1af6c42f23d08e9d0e18fb4522027d9c4b7596de93a28db0bf8e"
+  },
+  "before": "/tmp/hydor-plugin-check-dtggvoxw/run.log",
+  "after": "/tmp/hydor-plugin-check-n8h_smai/run.log",
+  "pythonTests": 15,
+  "sharedChecks": "/tmp/hydor-check-q50i4oq_/run.log",
+  "correction": "Open without following final links where supported, require regular descriptor, bound reads to verified size plus one, and match canonical source/root identities before and after reading. Reject changes before decoding and returning contents.",
+  "scope": "Standalone plugin folder reader; original upstream podcast commits remain pending complete review.",
+  "realDataOrProfilesUsed": false,
+  "installedAppChanged": false
+}

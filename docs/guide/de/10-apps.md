@@ -1686,3 +1686,5 @@ Agenten in Hydor können über die API Apps für dich erstellen und ausführen, 
 - "Lade den Code dieser Web-App herunter und prüfe, dass die Namen der Quelldateien erhalten bleiben."
 
 Ordnerquellen werden vor und nach dem Lesen mit der geöffneten Datei und dem gewählten Ordner abgeglichen. Ein geänderter Pfad wird übersprungen, bevor sein Inhalt den Autor erreicht.
+
+Das eigenständige Podcast-Studio-Plugin prüft Ordnerquellen auf dieselbe Weise.

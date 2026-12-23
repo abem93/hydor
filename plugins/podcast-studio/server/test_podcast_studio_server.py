@@ -3,6 +3,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+import builtins
 
 sys.path.insert(0, os.path.dirname(__file__))
 import podcast_studio_server as s
@@ -46,6 +48,37 @@ class ReadSources(unittest.TestCase):
         os.symlink('/etc/hostname', os.path.join(self.dir, 'podcast', 'link.txt'))
         with self.assertRaises(ValueError):
             s.read_sources(self.dir)
+
+    @unittest.skipUnless(hasattr(os, 'symlink'), 'symlinks')
+    def test_changed_source_path_is_refused(self):
+        make(self.dir, {'selected/source.txt': 'selected source'})
+        selected = os.path.join(self.dir, 'podcast', 'selected')
+        saved = selected + '-saved'
+        target = os.path.join(os.path.realpath(selected), 'source.txt')
+        with tempfile.TemporaryDirectory() as other:
+            with open(os.path.join(other, 'source.txt'), 'w') as f:
+                f.write('unrelated fixture contents')
+            changed = False
+            original_open, original_os_open = builtins.open, os.open
+
+            def opened(op, file, *args, **kwargs):
+                nonlocal changed
+                if not changed and file == target:
+                    changed = True
+                    os.rename(selected, saved)
+                    os.symlink(other, selected)
+                    try:
+                        return op(file, *args, **kwargs)
+                    finally:
+                        os.unlink(selected)
+                        os.rename(saved, selected)
+                return op(file, *args, **kwargs)
+
+            with patch.object(s, 'open', lambda *a, **k: opened(original_open, *a, **k), create=True), \
+                 patch.object(os, 'open', lambda *a, **k: opened(original_os_open, *a, **k)):
+                with self.assertRaises(ValueError):
+                    s.read_sources(self.dir)
+            self.assertTrue(changed)
 
     def test_invalid_utf8_is_reported_and_size_limits_are_errors(self):
         make(self.dir, {'a.txt': b'\xff\xfe'})

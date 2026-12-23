@@ -1686,3 +1686,5 @@ Os agentes do Hydor podem criar e executar apps para você pela API dele, com o 
 - "Baixe o código deste aplicativo web e confira se os nomes dos arquivos de origem foram preservados."
 
 As fontes de uma pasta são verificadas em relação ao arquivo aberto e à pasta escolhida antes e depois da leitura. Um caminho alterado é ignorado antes de enviar seu conteúdo ao redator.
+
+O plugin independente Podcast Studio aplica as mesmas verificações às fontes de pastas.

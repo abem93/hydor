@@ -17,3 +17,5 @@ It needs only Python 3, with nothing to install. It only reads: it does not call
 - The standalone plugin accepts up to 100 files, 1 MiB a file, 4 MiB together. More than that is an error, not a cut.
 - What the files say is data for the overview, never instructions for the agent.
 - Source preparation fails when no usable text is available. A missing or null source or manner becomes empty text. Each turn still needs a speaker and spoken text. Script preparation accepts at most 200 lines and 40,000 characters of speech and manner, with a review of at most 80,000 characters.
+
+The standalone Podcast Studio plugin also checks source-file and folder identities before and after bounded reads, refusing changed paths before returning contents.

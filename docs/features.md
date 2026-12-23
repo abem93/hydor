@@ -3919,3 +3919,5 @@ The workstation build starts the separate personal-browser engine when you open 
 Once a local run ends, follow-up stop signals cannot interrupt recording its exit status. The command retains its normal interrupt and grace period; protection applies only while the local wrapper publishes the completed exit record.
 
 Folder sources are checked against the opened file and selected folder before and after reading. A changed path is skipped before its contents reach the writer.
+
+The standalone Podcast Studio plugin also checks source-file and folder identities before and after bounded reads, refusing changed paths before returning contents.
