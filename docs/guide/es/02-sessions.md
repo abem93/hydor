@@ -218,6 +218,7 @@ Una sesión confidencial tiene un candado junto a su título, en su encabezado y
   - exportar una página como archivo (expórtala tú mismo desde la página).
 - **Comandos sin red**: los comandos del agente se ejecutan aislados de la red, en todos los modos de permisos, de modo que no se puede descargar, instalar desde internet, enviar ni subir nada.
   - Donde eso no se puede hacer (Windows, algunos contenedores), cada comando te pregunta antes, sea cual sea el modo, y la nota del candado lo indica.
+  - En Linux, los comandos aislados de la red tampoco pueden conectarse a sockets Unix locales que podrían reenviar solicitudes mediante otro programa. Las tuberías privadas entre el comando y sus procesos secundarios siguen funcionando. Los permisos de archivos del modo elegido siguen vigentes: cortar la red no impide que otro programa reaccione a archivos que el comando puede escribir.
 - **Sigue activado**:
   - los archivos de la carpeta y los documentos (se leen en esta computadora);
   - las páginas, imágenes y archivos que guardaste, y la búsqueda en los [chats de IA que conservas](/guide/web#ai-chat-sites);

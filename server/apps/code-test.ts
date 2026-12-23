@@ -29,6 +29,28 @@ const run = (code: string, o: { signal?: AbortSignal; seconds?: number } = {}) =
 const plain = await outcome(run("console.log('adding');\nreturn { sum: input.a + input.b };"), 20_000);
 assert.deepEqual(plain, { sum: 5, printed: 'adding\n' });
 
+// A code step still uses its bounded RPC channel; no real tool, model or account is called.
+for (const language of ['javascript','python'] as const) {
+  const calls:string[]=[];
+  const code=language==='javascript'
+    ? "const answer=await ctx.tool('fixture-add',{a:input.a,b:input.b});let denied=false;try{await ctx.tool('fixture-deny')}catch(e){denied=e.message==='fixture refused'}return {sum:answer.sum,denied};"
+    : `answer=ctx.tool('fixture-add', {'a':input['a'],'b':input['b']})
+denied=False
+try:
+    ctx.tool('fixture-deny')
+except Exception as e:
+    denied=str(e)=='fixture refused'
+return {'sum':answer['sum'],'denied':denied}`;
+  const bridge=await outcome(runCode({language,code,input:{a:2,b:3},slug:'code-rpc-fixture',seconds:5,onCall:async(kind,args)=>{
+    assert.equal(kind,'tool');calls.push(String(args.tool));
+    if(args.tool==='fixture-deny')throw new Error('fixture refused');
+    assert.equal(args.tool,'fixture-add');assert.deepEqual(args.with,{a:2,b:3});return {sum:5};
+  }}),10000);
+  assert.deepEqual(bridge,{sum:5,denied:true,printed:''},language+' request/reply and error propagation');
+  assert.deepEqual(calls,['fixture-add','fixture-deny']);
+}
+
+
 // Stopped as it starts, at each of the first moments (before bubblewrap runs, while it sets the sandbox up, as the
 // program starts): the step ends as stopped every time, within moments.
 const hung: number[] = [];

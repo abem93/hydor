@@ -231,6 +231,8 @@ In a [confidential session](/guide/sessions#keep-a-session-confidential) every c
 - Windows can't cut the network this way. There, and wherever the sandbox can't run, each command asks you first, in every mode, with no **Always allow**.
 - Custom is told, and a command that tries the network hears why it failed.
 
+On Linux, network-isolated commands also cannot connect to local Unix sockets that could forward requests through another program. Private pipes between the command and its children still work. The file permissions of the chosen mode still apply: a network cut does not stop a different program from reacting to files the command can write.
+
 ## Give Custom a goal
 
 Custom has the same goals as every other agent: the app's own loop drives it, round after round, until checks you agree hold. Open the session's menu (⋯) → **Set a goal**, or turn on **Options** → **Goal** on the start page, and the agent proposes the checks for you to agree.

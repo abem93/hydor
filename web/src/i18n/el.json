@@ -36787,5 +36787,6 @@
   "The extension files changed or cannot be safely copied": "Τα αρχεία της επέκτασης άλλαξαν ή δεν μπορούν να αντιγραφούν με ασφάλεια",
   "Extension review is busy": "Ο έλεγχος της επέκτασης είναι απασχολημένος",
   "This extension needs a supported Manifest V3 version": "Αυτή η επέκταση χρειάζεται υποστηριζόμενη έκδοση Manifest V3",
-  "The approved extension changed; review it again": "Η εγκεκριμένη επέκταση άλλαξε· ελέγξτε την ξανά"
+  "The approved extension changed; review it again": "Η εγκεκριμένη επέκταση άλλαξε· ελέγξτε την ξανά",
+  "Secure network isolation is not available on this architecture": "Η ασφαλής απομόνωση δικτύου δεν είναι διαθέσιμη σε αυτή την αρχιτεκτονική"
 }

@@ -231,6 +231,8 @@ Em uma [sessão confidencial](/guide/sessions#keep-a-session-confidential), todo
 - O Windows não consegue cortar a rede dessa forma. Lá, e onde quer que o sandbox não possa rodar, cada comando pergunta antes a você, em todos os modos, sem **Sempre permitir**.
 - O Custom é avisado, e um comando que tenta usar a rede fica sabendo por que falhou.
 
+No Linux, comandos isolados da rede também não podem se conectar a sockets Unix locais que poderiam encaminhar solicitações por outro programa. Os canais privados entre o comando e seus processos filhos continuam funcionando. As permissões de arquivos do modo escolhido continuam valendo: cortar a rede não impede outro programa de reagir aos arquivos que o comando pode gravar.
+
 ## Dar um objetivo ao Custom
 
 O Custom tem os mesmos objetivos que todos os outros agentes: o loop do próprio app o conduz, rodada após rodada, até que as verificações com as quais você concordou se cumpram. Abra o menu da sessão (⋯) → **Definir um objetivo**, ou ative **Opções** → **Gol** na página inicial, e o agente propõe as verificações para você aprovar.

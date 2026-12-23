@@ -24262,6 +24262,7 @@
 "sections":"web/src/features/guide/TopicPage.tsx",
 "Sections":"web/src/features/experiments/EvaluationEditor.tsx",
 "secure auth":"shared/diagram-palette.ts",
+"Secure network isolation is not available on this architecture":"server/agent/network-cut.ts",
 "Security":"web/src/components/answer/uis/code-changelog.tsx",
 "Security keys work on sites that offer passkeys.":"web/src/features/browser/Passwords.tsx",
 "Security keys work. Passkeys kept on your phone or in another app are not reachable here.":"web/src/features/browser/Passwords.tsx",

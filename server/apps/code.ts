@@ -1,3 +1,4 @@
+import {networkCutCommand} from '../agent/network-cut.ts';
 // Code steps: a program in JavaScript or TypeScript (Node, which strips the types) or Python that a template's
 // flow runs as one of its steps, in a sandbox of its own (bubblewrap): no network, the system read-only, nothing
 // of the home folder or the app's data in sight, and a fresh folder of its own to write in, gone afterwards. The
@@ -222,7 +223,8 @@ export async function runCode(o: { language: 'javascript' | 'typescript' | 'pyth
     ];
     const { code, printed } = await new Promise<{ code: number | null; printed: string }>((resolve, reject) => {
       // A process group of its own, so a kill reaches what bwrap started as well (below).
-      const p = spawn(bwrap, args, { stdio: ['pipe', 'pipe', 'pipe', 'pipe'], detached: true });
+      const isolated = networkCutCommand(bwrap, args);
+      const p = spawn(isolated.cmd, isolated.args, { stdio: ['pipe', 'pipe', 'pipe', 'pipe'], detached: true });
       let out = '';
       const take = (b: Buffer) => {
         if (out.length < PRINTED * 2) out += b.toString('utf8');

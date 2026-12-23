@@ -1,3 +1,4 @@
+import {networkCutCommand} from '../agent/network-cut.ts';
 // LaTeX documents in Pages: a page of the kind "tex" keeps its project (shared/latex.ts) as text that reads as the
 // source itself, its pictures apart (assets.ts). This typesets it with the TeX this computer has, and makes what the
 // app shows and hands out of it: its pages as pictures (the editor's preview, its own page in a frame, its picture
@@ -516,9 +517,9 @@ function makeBox(bwrap: string, dirs: string[]): Box {
       else if (st.isDirectory()) tops.push('--ro-bind', top, top);
     } catch {}
   }
+  const cut = (args: string[]) => { const command = networkCutCommand(bwrap, args); return [command.cmd, ...command.args]; };
   return {
-    args: (work, writable, read = []) => [
-      bwrap,
+    args: (work, writable, read = []) => cut([
       '--unshare-all',
       '--die-with-parent',
       '--new-session',
@@ -545,7 +546,7 @@ function makeBox(bwrap: string, dirs: string[]): Box {
       '--chdir',
       work,
       '--',
-    ],
+    ]),
   };
 }
 

@@ -231,6 +231,8 @@ Dans une [session confidentielle](/guide/sessions#keep-a-session-confidential), 
 - Windows ne peut pas couper le réseau de cette façon. Sous Windows, et partout où le bac à sable ne peut pas fonctionner, chaque commande vous demande d’abord, dans tous les modes, sans **Toujours autoriser**.
 - Custom en est informé, et une commande qui tente d’accéder au réseau apprend pourquoi elle a échoué.
 
+Sous Linux, les commandes isolées du réseau ne peuvent pas non plus se connecter à des sockets Unix locaux susceptibles de transmettre des requêtes par un autre programme. Les canaux privés entre la commande et ses processus enfants restent disponibles. Les droits sur les fichiers du mode choisi restent applicables : couper le réseau n’empêche pas un autre programme de réagir aux fichiers que la commande peut écrire.
+
 ## Donner un objectif à Custom
 
 Custom a les mêmes objectifs que tous les autres agents : la boucle propre à l’app le pilote, tour après tour, jusqu’à ce que les vérifications que vous avez approuvées soient respectées. Ouvrez le menu de la session (⋯) → **Définir un objectif**, ou activez **Options** → **But** sur la page de démarrage, et l’agent propose les vérifications que vous devez approuver.

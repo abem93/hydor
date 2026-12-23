@@ -218,6 +218,7 @@ A confidential session has a lock beside its title, in its header and in the sid
   - exporting a page as a file (export it yourself from the page).
 - **Commands without network**: the agent's commands run cut off from the network, in every permissions mode, so nothing can be downloaded, installed from the internet, pushed or sent.
   - Where that can't be done (Windows, some containers), each command asks you first, whatever the mode, and the lock's note says so.
+  - On Linux, network-isolated commands also cannot connect to local Unix sockets that could forward requests through another program. Private pipes between the command and its children still work. The file permissions of the chosen mode still apply: a network cut does not stop a different program from reacting to files the command can write.
 - **Still on**:
   - the files in the folder, and documents (read on this computer);
   - the pages, pictures and files you kept, and searching the [AI chats you keep](/guide/web#ai-chat-sites);

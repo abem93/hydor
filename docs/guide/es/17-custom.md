@@ -231,6 +231,8 @@ En una [sesión confidencial](/guide/sessions#keep-a-session-confidential) todos
 - Windows no puede cortar la red de esta manera. Allí, y donde el entorno aislado no pueda ejecutarse, cada comando te pregunta antes, en todos los modos, sin **Permitir siempre**.
 - A Custom se le avisa, y un comando que intenta usar la red se entera de por qué falló.
 
+En Linux, los comandos aislados de la red tampoco pueden conectarse a sockets Unix locales que podrían reenviar solicitudes mediante otro programa. Las tuberías privadas entre el comando y sus procesos secundarios siguen funcionando. Los permisos de archivos del modo elegido siguen vigentes: cortar la red no impide que otro programa reaccione a archivos que el comando puede escribir.
+
 ## Darle un objetivo a Custom
 
 Custom tiene los mismos objetivos que cualquier otro agente: el propio bucle de la app lo dirige, ronda tras ronda, hasta que se cumplen las comprobaciones que has aceptado. Abre el menú de la sesión (⋯) → **Establecer un objetivo**, o activa **Opciones** → **Objetivo** en la página de inicio, y el agente propone las comprobaciones para que las apruebes.

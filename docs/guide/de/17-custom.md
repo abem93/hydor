@@ -231,6 +231,8 @@ In einer [vertraulichen Sitzung](/guide/sessions#keep-a-session-confidential) l�
 - Windows kann das Netzwerk auf diese Weise nicht kappen. Dort und überall, wo die Sandbox nicht laufen kann, fragt jeder Befehl vorher bei dir nach, in jedem Modus und ohne **Immer erlauben**.
 - Custom wird informiert, und ein Befehl, der das Netzwerk zu nutzen versucht, erfährt, warum er fehlgeschlagen ist.
 
+Unter Linux können netzwerkisolierte Befehle auch keine lokalen Unix-Sockets verbinden, die Anfragen über ein anderes Programm weiterleiten könnten. Private Pipes zwischen dem Befehl und seinen Kindprozessen funktionieren weiterhin. Die Dateirechte des gewählten Modus gelten weiterhin: Eine Netzwerksperre verhindert nicht, dass ein anderes Programm auf Dateien reagiert, die der Befehl schreiben kann.
+
 ## Custom ein Ziel geben
 
 Custom hat dieselben Ziele wie jeder andere Agent: Die eigene Schleife der App treibt es Runde für Runde an, bis Prüfungen, denen du zugestimmt hast, erfüllt sind. Öffne das Menü der Sitzung (⋯) → **Ziel setzen** oder schalte auf der Startseite **Optionen** → **Ziel** ein, dann schlägt der Agent die Prüfungen vor, denen du zustimmen kannst.

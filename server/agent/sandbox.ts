@@ -1,3 +1,4 @@
+import {networkCutCommand} from './network-cut.ts';
 // The sandbox for Custom's commands in Auto mode: a command can read everything but change files only in the session
 // folder, the temporary folder and the repository's own folder (the network stays open), so it cannot change files
 // elsewhere. Each system has its own:
@@ -62,7 +63,12 @@ let cutter: boolean | undefined;
 export function netCutAvailable(): boolean {
   if (cutter !== undefined) return cutter;
   const sb = sandboxAvailable();
-  if (sb?.kind === 'bwrap') cutter = spawnSync(sb.bin, ['--bind', '/', '/', '--dev-bind', '/dev', '/dev', '--proc', '/proc', '--unshare-net', '--die-with-parent', '/bin/true'], { timeout: 5000, stdio: 'ignore' }).status === 0;
+  if (sb?.kind === 'bwrap') {
+    try {
+      const run = networkCutCommand(sb.bin, ['--bind', '/', '/', '--dev-bind', '/dev', '/dev', '--proc', '/proc', '--unshare-net', '--die-with-parent', '/bin/true']);
+      cutter = spawnSync(run.cmd, run.args, { timeout: 5000, stdio: 'ignore' }).status === 0;
+    } catch { cutter = false; }
+  }
   else if (sb?.kind === 'seatbelt') cutter = spawnSync(sb.bin, ['-p', seatbeltProfile(0, { walls: false, cut: true }), '/usr/bin/true'], { timeout: 5000, stdio: 'ignore' }).status === 0;
   else cutter = false;
   return cutter;
@@ -130,9 +136,9 @@ export async function sandboxShell(cwd: string, mode: string, confidential = fal
   if (process.env.HYDOR_USER_NO_SHELL === '1') return refusingShell('Running commands is turned off for your account. Ask the owner of this Hydor to allow it.');
   if (process.env.HYDOR_USER_ISOLATED === '1') {
     const box = sandboxAvailable();
-    if (box?.kind !== 'bwrap') return refusingShell('Commands cannot run for your account here: the strict sandbox (bubblewrap) is not available on this computer.');
+    if (box?.kind !== 'bwrap' || !netCutAvailable()) return refusingShell('Commands cannot run for your account here: the strict sandbox (bubblewrap) is not available on this computer.');
     const args = strictUserBwrapArgs(cwd);
-    return (command) => ({ cmd: box.bin, args: [...args, '/bin/bash', '-c', command] });
+    return (command) => networkCutCommand(box.bin, [...args, '/bin/bash', '-c', command]);
   }
   // Full access uses the host shell, not the sandbox (which also prevents sudo).
   // Confidential network isolation is independent of the permission mode.
@@ -146,7 +152,7 @@ export async function sandboxShell(cwd: string, mode: string, confidential = fal
   if (sb.kind === 'bwrap') {
     const args = sandboxArgs(cwd, { walls, cut });
     const env = walls ? cacheEnv(path.join(real(os.tmpdir()), `hydor-sandbox-${os.userInfo().uid}`)) : undefined;
-    return (command) => ({ cmd: sb.bin, args: [...args, '/bin/bash', '-c', command], ...(env ? { env } : {}) });
+    return (command) => ({ ...(cut ? networkCutCommand(sb.bin, [...args, '/bin/bash', '-c', command]) : { cmd: sb.bin, args: [...args, '/bin/bash', '-c', command] }), ...(env ? { env } : {}) });
   }
   if (sb.kind === 'seatbelt') {
     const dirs = walls ? writable(cwd) : [];

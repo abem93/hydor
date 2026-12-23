@@ -35685,5 +35685,6 @@
   "The extension files changed or cannot be safely copied": "Die Erweiterungsdateien wurden geändert oder lassen sich nicht sicher kopieren",
   "Extension review is busy": "Die Prüfung der Erweiterung ist ausgelastet",
   "This extension needs a supported Manifest V3 version": "Diese Erweiterung braucht eine unterstützte Manifest-V3-Version",
-  "The approved extension changed; review it again": "Die freigegebene Erweiterung wurde geändert; prüfe sie erneut"
+  "The approved extension changed; review it again": "Die freigegebene Erweiterung wurde geändert; prüfe sie erneut",
+  "Secure network isolation is not available on this architecture": "Sichere Netzwerkisolierung ist auf dieser Architektur nicht verfügbar"
 }

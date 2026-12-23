@@ -218,6 +218,7 @@ Une session confidentielle a un cadenas à côté de son titre, dans son en-têt
   - l’export d’une page sous forme de fichier (exportez-la vous-même depuis la page).
 - **Commandes sans réseau** : les commandes de l’agent s’exécutent coupées du réseau, dans tous les modes d’autorisation, de sorte que rien ne peut être téléchargé, installé depuis Internet, poussé ou envoyé.
   - Là où c’est impossible (Windows, certains conteneurs), chaque commande vous demande d’abord, quel que soit le mode, et la note du cadenas le précise.
+  - Sous Linux, les commandes isolées du réseau ne peuvent pas non plus se connecter à des sockets Unix locaux susceptibles de transmettre des requêtes par un autre programme. Les canaux privés entre la commande et ses processus enfants restent disponibles. Les droits sur les fichiers du mode choisi restent applicables : couper le réseau n’empêche pas un autre programme de réagir aux fichiers que la commande peut écrire.
 - **Toujours activé** :
   - les fichiers du dossier, et les documents (lus sur cet ordinateur) ;
   - les pages, images et fichiers que vous avez gardés, et la recherche dans les [conversations d’IA que vous conservez](/guide/web#ai-chat-sites) ;

@@ -218,6 +218,7 @@ Uma sessão confidencial tem um cadeado ao lado do título, no cabeçalho e na b
   - exportar uma página como arquivo (exporte você mesmo a partir da página).
 - **Comandos sem rede**: os comandos do agente rodam isolados da rede, em todos os modos de permissão, então nada pode ser baixado, instalado pela internet, enviado por push ou transmitido.
   - Onde isso não é possível (Windows, alguns contêineres), cada comando pergunta a você antes, seja qual for o modo, e a nota do cadeado informa isso.
+  - No Linux, comandos isolados da rede também não podem se conectar a sockets Unix locais que poderiam encaminhar solicitações por outro programa. Os canais privados entre o comando e seus processos filhos continuam funcionando. As permissões de arquivos do modo escolhido continuam valendo: cortar a rede não impede outro programa de reagir aos arquivos que o comando pode gravar.
 - **Continua ativado**:
   - os arquivos da pasta e os documentos (lidos neste computador);
   - as páginas, imagens e arquivos que você guardou, e a busca nos [chats de IA que você guarda](/guide/web#ai-chat-sites);

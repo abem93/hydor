@@ -34960,5 +34960,6 @@
   "The extension files changed or cannot be safely copied": "Los archivos de la extensión cambiaron o no se pueden copiar de forma segura",
   "Extension review is busy": "La revisión de extensiones está ocupada",
   "This extension needs a supported Manifest V3 version": "Esta extensión necesita una versión compatible de Manifest V3",
-  "The approved extension changed; review it again": "La extensión aprobada cambió; revísala de nuevo"
+  "The approved extension changed; review it again": "La extensión aprobada cambió; revísala de nuevo",
+  "Secure network isolation is not available on this architecture": "El aislamiento seguro de red no está disponible en esta arquitectura"
 }

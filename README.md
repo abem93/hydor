@@ -347,6 +347,7 @@ On a Mac, the app puts the command on your PATH by itself.
 
 - **Confidential** sessions use only models on your own computer, agents use keys from a vault without seeing them
   (in the desktop app its key is kept in the system's key store), and there is no telemetry: there are no analytics libraries in the code ([privacy](docs/privacy.md)).
+  - Linux network-isolated commands also refuse local socket brokers while retaining private child-process pipes; file access still follows the selected permissions mode.
 - Approvals for risky steps, Auto mode that checks them, a command sandbox, or Full access. A connected account's
   tools that send, post, delete or pay can be set to **Ask first**: each call waits in your Outbox, as a draft you can
   change, until you send it.

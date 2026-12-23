@@ -218,6 +218,7 @@ Eine vertrauliche Sitzung hat ein Schloss neben ihrem Titel, in ihrer Kopfzeile 
   - das Exportieren einer Seite als Datei (exportiere sie selbst aus der Seite).
 - **Befehle ohne Netzwerk**: Die Befehle des Agenten laufen in jedem Berechtigungsmodus vom Netzwerk abgeschnitten, sodass nichts heruntergeladen, aus dem Internet installiert, gepusht oder gesendet werden kann.
   - Wo das nicht möglich ist (Windows, einige Container), fragt jeder Befehl vorher bei dir nach, egal welcher Modus, und der Hinweis am Schloss sagt das.
+  - Unter Linux können netzwerkisolierte Befehle auch keine lokalen Unix-Sockets verbinden, die Anfragen über ein anderes Programm weiterleiten könnten. Private Pipes zwischen dem Befehl und seinen Kindprozessen funktionieren weiterhin. Die Dateirechte des gewählten Modus gelten weiterhin: Eine Netzwerksperre verhindert nicht, dass ein anderes Programm auf Dateien reagiert, die der Befehl schreiben kann.
 - **Weiterhin ein**:
   - die Dateien im Ordner und Dokumente (auf diesem Computer gelesen);
   - die Seiten, Bilder und Dateien, die du behalten hast, und die Suche in den [KI-Chats, die du aufbewahrst](/guide/web#ai-chat-sites);
