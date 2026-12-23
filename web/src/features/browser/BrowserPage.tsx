@@ -1256,7 +1256,7 @@ function OwnBrowser() {
   const saveButton = <SaveButton where={where} disabled={!canAsk} saving={saving} onSave={() => void save()} />;
   const pageTools = (
     <>
-      {native && canMarkUp() && (
+      {canMarkUp() && (
         <IconButton label="Mark up" active={marking} disabled={!canAsk || priv || !!tab?.asleep || !!split} onClick={() => setMarking((m) => !m)}>
           <PenLine size={16} />
         </IconButton>
