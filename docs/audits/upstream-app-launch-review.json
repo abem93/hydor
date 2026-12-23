@@ -68,5 +68,6 @@
     "Real-provider, OS/distribution and physical-device acceptance"
   ],
   "fullCommitDisposition": "pending",
-  "runtimeCommitReviewsRemaining": 16
+  "runtimeCommitReviewsRemaining": 16,
+  "supersededBy": "docs/audits/upstream-shared-apps-review.json"
 }

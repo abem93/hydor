@@ -55,5 +55,6 @@
   "runtimeCommitReviewsRemaining": 16,
   "installedAppOrDataChanged": false,
   "platformLimit": "The same bubblewrap-only code-step requirement is present in pinned original-upstream cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8 server/apps/code.ts; the Mac sandbox cases are not a Tauri-only regression.",
-  "additionalUiEvidence": "docs/audits/native-app-launch.json"
+  "additionalUiEvidence": "docs/audits/native-app-launch.json",
+  "supersededBy": "docs/audits/upstream-shared-apps-review.json"
 }

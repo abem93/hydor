@@ -2612,13 +2612,14 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
+      "disposition": "retain",
       "evidence": [
         "docs/audits/upstream-app-run-recovery-review.json",
         "docs/audits/upstream-app-launch-review.json",
-        "docs/audits/native-app-launch.json"
+        "docs/audits/native-app-launch.json",
+        "docs/audits/upstream-shared-apps-review.json"
       ],
-      "reason": "Retain reviewed run-recovery core: transactional child links and lost-link recovery, one reminder per turn, single completion notification, preserved earlier result on failed follow-up, refusal to repeat uncertain writes or retry unknown tools solely on readOnlyHint. This is a partial original-commit disposition; discovery/forms/templates/views and other changed files remain pending."
+      "reason": "Retain the shared Apps discovery, launch, builder, result/view and recovery changes. These React and Node changes apply to Tauri and web clients; no Electron-specific replacement or new native capability is required. Preserve the fork regression additions and inherited sandbox refusal; do not repeat uncertain writes or silently substitute fabricated results."
     },
     {
       "commit": "7281fdf7ee0be7d8f68dde8cb172cb1425a42ba7",
@@ -2732,5 +2733,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 16
+  "runtimeCommitReviewsRemaining": 15
 }
