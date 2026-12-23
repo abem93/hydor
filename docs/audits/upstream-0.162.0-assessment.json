@@ -410,9 +410,11 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-with-source-identity-adaptations",
+      "evidence": [
+        "docs/audits/upstream-folder-source-review.json"
+      ],
+      "reason": "Retain local project-scoped full folder extraction, separate included/skipped source reports, no second source-template expansion, final tool-free writer budget and nullable optional script fields. Keep human pre-audio review and public/shared-project restrictions. Apply the verified file/root identity defenses in both TypeScript and standalone plugin readers."
     },
     {
       "commit": "227627c396635021deecd503cade2de173dbe1d4",
@@ -2714,5 +2716,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 23
+  "runtimeCommitReviewsRemaining": 22
 }

@@ -1,0 +1,47 @@
+{
+  "status": "reviewed-retain-with-source-identity-adaptations",
+  "sourceBase": "05e2012c58f37c5ab6152d9f38800294463bbfcd",
+  "upstreamCommit": "e5d5153a68b34f1dedfe112a5676196c43eb9ff4",
+  "sourceFiles": {
+    "plugins/podcast-studio/README.md": "b1886cfc7b3108660a4ab363b00d34f7058def0036f9e3ae09735bdd30ea6fcc",
+    "plugins/podcast-studio/plugin.json": "5a45751caf68897776e14b1a7cf625382e0071020a857c79fc1ff23050962080",
+    "plugins/podcast-studio/server/podcast_studio_server.py": "2c90ef4a5d08b7a22aa5e103ef5abd84a991846861228ba9ea09660af0003c2e",
+    "plugins/podcast-studio/server/test_podcast_studio_server.py": "599fd884d13f1af6c42f23d08e9d0e18fb4522027d9c4b7596de93a28db0bf8e",
+    "server/apps/flow-test.ts": "ae9fe4f104bd60bc88da454cb92cd48fcae15c083dd58db4475ee64dad5e2b9a",
+    "server/apps/flow.ts": "d8ad9202b41d0169fec3e88c1f8a986977d58ad588c06753864141a3e43586dd",
+    "server/apps/podcast-sources-test.ts": "5fc61b182f5f201ce86ade4ab07bdc394303cd895fda35d47349c0951fbd9f0b",
+    "server/apps/runs.ts": "9bae3b2041ff9006c226a960be138d9af8d0bc7eb130e8d3fde7d37176510e91",
+    "server/apps/schema.ts": "b5f987e75d5362b62e4f88b8fcdc90d33d9f1d224877390662a11da826af70a0",
+    "server/apps/templates-audio.ts": "14f520210d8ef763c51598243aa12993f1a176e222e77d4aacb4f6cff457897c",
+    "server/documents/extract.ts": "a429eacc78830a0a2ffb8dce746b9fe1035ff5f0b1fdb5a1cd2db5352d8e305b",
+    "server/documents/folder-test.ts": "b2a81342d58abf42163c16f6ca3c1157d592e76e5cdc456c3d77131c6718355d",
+    "server/documents/folder.ts": "4dabd5ca1c8d863a4f2e167c07981ff01e214078550947768a63b771def9d8a8",
+    "shared/app-manifest.ts": "2ac9b5ca964cb3d64460164c0747d68068e5c51072552c9f6d28a383c45a6d6a",
+    "shared/apps.ts": "abccd620a7e291ed2bd088eac88a150cc6d5d2953e6652b3fc4c5421d3784b52",
+    "web/src/features/apps/Steps.tsx": "5bc33b3370bd22a0f329715e28da327983b0549cc223f7aa54aac88c341aba51"
+  },
+  "readScope": [
+    "Complete original runtime and test changes, including original143-line folder reader",
+    "README/features/plugin docs, English and seven translated guide changes",
+    "Exact changed spans of long API lines",
+    "24 new UI keys per language validated for nonempty strings and matching placeholders; no existing translations changed",
+    "Shipped vector shape: one text removed and one added; no model change; current CPU regeneration and guide/search tests pass"
+  ],
+  "decision": "Retain local project-scoped full folder extraction, separate included/skipped source reports, no second source-template expansion, final tool-free writer budget and nullable optional script fields. Keep human pre-audio review and public/shared-project restrictions. Apply the verified file/root identity defenses in both TypeScript and standalone plugin readers.",
+  "adaptations": [
+    "docs/audits/folder-source-identity.json",
+    "docs/audits/plugin-source-identity.json"
+  ],
+  "evidence": {
+    "macShared": "/tmp/hydor-check-z7imcozn/run.log",
+    "linuxFolderFlow": "/tmp/hydor-qa-disk/hydor-folder-identity-psxdcz17/proof.json",
+    "linuxPlugin": "/tmp/hydor-qa-disk/hydor-plugin-identity-0pud2wq7/proof.json",
+    "pythonMac": "/tmp/hydor-plugin-check-n8h_smai/run.log"
+  },
+  "scopeLimits": [
+    "Later long-source condensation22b339bc53 remains independently pending and changes the original oversized-source behavior",
+    "Generated tests do not establish real-provider synthesis or physical/platform acceptance",
+    "Not whole-source, distribution or installation clearance"
+  ],
+  "liveDataChanged": false
+}

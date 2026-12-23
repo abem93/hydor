@@ -317,6 +317,59 @@
         "Final guide pictures must reflect the fork layout",
         "Remaining source/distribution/platform/handoff gates"
       ]
+    },
+    {
+      "commit": "e5d5153a68b34f1dedfe112a5676196c43eb9ff4",
+      "disposition": "retain-with-adaptations",
+      "scope": [
+        "README.md",
+        "docs/features.md",
+        "docs/guide/10-apps.md",
+        "docs/guide/90-api.md",
+        "docs/guide/de/10-apps.md",
+        "docs/guide/el/10-apps.md",
+        "docs/guide/es/10-apps.md",
+        "docs/guide/fr/10-apps.md",
+        "docs/guide/ja/10-apps.md",
+        "docs/guide/pt/10-apps.md",
+        "docs/guide/zh/10-apps.md",
+        "plugins/podcast-studio/README.md",
+        "plugins/podcast-studio/plugin.json",
+        "plugins/podcast-studio/server/podcast_studio_server.py",
+        "plugins/podcast-studio/server/test_podcast_studio_server.py",
+        "server/apps/flow-test.ts",
+        "server/apps/flow.ts",
+        "server/apps/podcast-sources-test.ts",
+        "server/apps/runs.ts",
+        "server/apps/schema.ts",
+        "server/apps/templates-audio.ts",
+        "server/documents/extract.ts",
+        "server/documents/folder-test.ts",
+        "server/documents/folder.ts",
+        "server/find/shipped-vectors.json",
+        "shared/app-manifest.ts",
+        "shared/apps.ts",
+        "web/src/features/apps/Steps.tsx",
+        "web/src/i18n/de.json",
+        "web/src/i18n/el.json",
+        "web/src/i18n/es.json",
+        "web/src/i18n/fr.json",
+        "web/src/i18n/ja.json",
+        "web/src/i18n/pt.json",
+        "web/src/i18n/strings.json",
+        "web/src/i18n/zh.json"
+      ],
+      "reason": "Retain local project-scoped full folder extraction, separate included/skipped source reports, no second source-template expansion, final tool-free writer budget and nullable optional script fields. Keep human pre-audio review and public/shared-project restrictions. Apply the verified file/root identity defenses in both TypeScript and standalone plugin readers.",
+      "evidence": [
+        "docs/audits/upstream-folder-source-review.json",
+        "docs/audits/folder-source-identity.json",
+        "docs/audits/plugin-source-identity.json"
+      ],
+      "remaining": [
+        "Later long-source condensation22b339bc53 remains independently pending and changes the original oversized-source behavior",
+        "Generated tests do not establish real-provider synthesis or physical/platform acceptance",
+        "Not whole-source, distribution or installation clearance"
+      ]
     }
   ]
 }
