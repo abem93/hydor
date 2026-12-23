@@ -1,0 +1,698 @@
+{
+  "status": "shared-runtime-source-reviewed",
+  "upstreamCommit": "4c4278e3d621250f89ba4e007c569228b3341803",
+  "sourceBase": "7cb460e4c69aaf41b4af0db870045030ac515d3a",
+  "originalFiles": 65,
+  "codeFiles": 21,
+  "disposition": "retain",
+  "reason": "Retain the shared navigation-width changes: all desktop navigation panes reuse the existing bounded saved width and keyboard-accessible resize handle; pointer capture preserves the grab offset; content switches to compact, stacked or sheet layouts when panels leave too little space. This is source and regression acceptance. Native cross-section resizing/persistence and physical pointer/keyboard acceptance remain separate open gates.",
+  "sourceFiles": {
+    "CHANGELOG.md": {
+      "upstreamSha256": "bd57d7749f2c0e22127d72c9fb9c57b6d07f400c59c79c9dda6a6ec6bea7e95b",
+      "currentSha256": "f1a3de608d4f800fcddb835f9ff018703b34bd7579ec18617c1bf7abde927d08"
+    },
+    "README.md": {
+      "upstreamSha256": "baea0e50bd85c095ff154535f7730f3efaec742baedbdcce9665c10a41792c91",
+      "currentSha256": "cad5250c16d086bd6bba42c35ca2a1278b95544c45c5062697a272992a20fca4"
+    },
+    "docs/features.md": {
+      "upstreamSha256": "0352fecbe85f77ff1b8c3e63504d6bab28cae1767719edbf16472294eb6e6e2a",
+      "currentSha256": "e95b4d84a5294ef0d418d269bd7eaf78f60fcbd92b2db55d76bcb011aeb289e5"
+    },
+    "docs/guide/01-start.md": {
+      "upstreamSha256": "78a603b1986236372da2c32c8586f7c83e326a7ee08267e58f52509e61777fb7",
+      "currentSha256": "48abeb7286adacb1450b70cb2f8eaebb075102a516b964218df58ba4db3505b4"
+    },
+    "docs/guide/de/01-start.md": {
+      "upstreamSha256": "2e15bf47293bd76dab02d080488b8ba94ddd2ab4ba268f890df6a0130f9eaeb3",
+      "currentSha256": "26f9eda9a5bd8018a946a73a55a316de931f383798db8b91d33e906f185a820e"
+    },
+    "docs/guide/el/01-start.md": {
+      "upstreamSha256": "3eaa55e66fe2c68e1f1770b60dc733314e8b94fb0dfa41a8d7698f98df12c81f",
+      "currentSha256": "bdd88c34b97e8cc748012554871c295f8eca9b928256fcbb629697d924159abc"
+    },
+    "docs/guide/es/01-start.md": {
+      "upstreamSha256": "285a7292de02bf202a3acc514126d78462297f8785518e4fef7d0361e7fbac02",
+      "currentSha256": "faa932cefbc430c140a981d2dce5ac2a1d90e8bf0cf0caec294b6d5fab2b1452"
+    },
+    "docs/guide/fr/01-start.md": {
+      "upstreamSha256": "e3a25b2a78b673eb70e9a524d742d17a0f3689216b63e22ddee29f886fb61525",
+      "currentSha256": "e2bdbbe9760103f42ace81ea88cef33c4f6eefe864f740e3d7d92617f0955a20"
+    },
+    "docs/guide/images/experiments-light.webp": {
+      "upstreamSha256": "334da2fb044704e3eee46dc92af2302a0bd6dbdeffa637615c72151c744e094c",
+      "currentSha256": "36881d18982f82b7cd36f4463c7092078e9d1dc86fd9d21f6d3cc425ed700a28"
+    },
+    "docs/guide/images/experiments-overview-light.webp": {
+      "upstreamSha256": "5c49465cf36da6dc6d631662c718df2a61d27bc59daef867c7331fb662723f8d",
+      "currentSha256": "a0e99c203523a99432d7b9a2b37f43d2c51fbef0c188f4ccf061093053050dea"
+    },
+    "docs/guide/images/experiments-overview.webp": {
+      "upstreamSha256": "80268a0bfcdfd7a68eeca78eaabcde5a57c37c69d25a9b107e2e1f9e8e1a33f5",
+      "currentSha256": "a2797a85e3888fb67896cadd991ae769a4c00fd85fb26384cf861382a7800834"
+    },
+    "docs/guide/images/experiments.webp": {
+      "upstreamSha256": "8b32a2a11ef4893bd7d264a1cedad05702f015f46aa1c58c9da23c7390461e1b",
+      "currentSha256": "d4e0e19ac64c8f46afe26bdedb4536706738907f005e04fd8db403b0219a8943"
+    },
+    "docs/guide/images/files-git-commit-light.webp": {
+      "upstreamSha256": "bf2e064879ef771ddee4b07c3de731e083eda90bffee6133d83355d644249631",
+      "currentSha256": "0675b5dbad69d4fa1a60c48f146cf5f1f045cee7c91f68343360a2b4c3fb2071"
+    },
+    "docs/guide/images/files-git-commit.webp": {
+      "upstreamSha256": "2021e766a8dc2c375ac7101712f7ad4a2d0dfe9992d73df38fa1d450d8da8e93",
+      "currentSha256": "6aab54ede416ecdd8c84a61e3fa4f0893610162bb65026b41c7ea18f60852957"
+    },
+    "docs/guide/images/files-git-files-light.webp": {
+      "upstreamSha256": "3130b6120c9f98c40334dcbac47208f01c0efbe2322e1b74dbca1e788daee71e",
+      "currentSha256": "5a3b5194f47d17a835d175fb27f52c38ff2428658c769065f0a599105977f7b3"
+    },
+    "docs/guide/images/files-git-files.webp": {
+      "upstreamSha256": "fb03f10cda331a74dac15bc62b251075b643d585c7e9ac9fbaa0bcad380577cb",
+      "currentSha256": "70edfe543ef967109faa4399aab16240939b7bd9995481d80cb6bd2f52258ba6"
+    },
+    "docs/guide/images/files-git-folder-light.webp": {
+      "upstreamSha256": "a891832f90dee08ece10fc423a4ed71b8e65884aba75990f2288e549600a1100",
+      "currentSha256": "c99ca553f18ae3a28505d78487a7aa533b1e266e263d09dac13e652310f0c720"
+    },
+    "docs/guide/images/files-git-folder.webp": {
+      "upstreamSha256": "f3f9798f034d16d07ce1a94dbef3b113ea5a63cc5ff8a995af42e7bfeeced0f1",
+      "currentSha256": "7ae41aa8da1d07cb866098eeb81aebb074a92ef5ebfa2736773c1d8685419e3a"
+    },
+    "docs/guide/images/files-git-repos-light.webp": {
+      "upstreamSha256": "5d9812b2d6739294d0b65b8c1279b79a69531dd40b88ff21943196c18b8e7372",
+      "currentSha256": "165897f4533bd9f9f122e22b405ee3cb1b363ac496c673b8a940f0be442d3577"
+    },
+    "docs/guide/images/files-git-repos.webp": {
+      "upstreamSha256": "effb1f876b57aa7091af7e873533910c0b2dbb5abdbbeeab7f56de0f0892bf70",
+      "currentSha256": "c9699156a35d115566bdfceaf2fb56632d5a7402a1e019c322071a611fd30a81"
+    },
+    "docs/guide/images/inbox-answer-light.webp": {
+      "upstreamSha256": "4e1f6f3bed46b846e28d67a7b6a87c43625fff6e28f4f6c58d2ecd4fbfc8011c",
+      "currentSha256": "ea22b520746d600e4817a5bcfb7a2276edb15a8821d80fd08dbc9d8580af288c"
+    },
+    "docs/guide/images/inbox-answer.webp": {
+      "upstreamSha256": "c5ca9fdc2b8c9295b8450c2e07a50a70b64004b443b5133beaf65ff0b619424a",
+      "currentSha256": "4ca60f0831893f3810713eea34a0aada727d89d3e665820ae4cf60f10ed24aff"
+    },
+    "docs/guide/images/inbox-light.webp": {
+      "upstreamSha256": "d62631a73da07a4a5a72f1f711aeedf9a6d216882275e9e4a77a71be8c7a20eb",
+      "currentSha256": "0d7b65f541e7c8aed6a979c07fabfc626ce5a178b6113840dae89dd12b0fbbc4"
+    },
+    "docs/guide/images/inbox.webp": {
+      "upstreamSha256": "459972fa5d8637cc792aa0fc81039b91df3905c02e2df686f8e600d819fbc67e",
+      "currentSha256": "f81c510d7d06d3107bae0d7d4e403995a8a118b920b597c1b6faa84adcf10249"
+    },
+    "docs/guide/images/jobs-light.webp": {
+      "upstreamSha256": "9433e63ef00de08bbe4837ac9d913a90e5476478fd7523db0e89e961a1b7a111",
+      "currentSha256": "3c0df8a949fa842542f756194c43863b74bcb3685e90b72a91c617e45452aa5e"
+    },
+    "docs/guide/images/jobs-running-light.webp": {
+      "upstreamSha256": "e0fc8db927bda83488343ce35ba502d1c97ba2e7b3fa33b1fcd0dbbf9b1f0ff8",
+      "currentSha256": "e0fc8db927bda83488343ce35ba502d1c97ba2e7b3fa33b1fcd0dbbf9b1f0ff8"
+    },
+    "docs/guide/images/jobs-running.webp": {
+      "upstreamSha256": "2863c476d566dcb8df2706bbc2d5ad20036bbb8c5476978d636e7c260f9baef2",
+      "currentSha256": "2863c476d566dcb8df2706bbc2d5ad20036bbb8c5476978d636e7c260f9baef2"
+    },
+    "docs/guide/images/jobs.webp": {
+      "upstreamSha256": "22aa94d2c98e353f48d8be49296c9bceb4afdc55fa620ed4f04210077f67e0ab",
+      "currentSha256": "7dbcb3cab6d84f6cf6d40d47001f7212cb9047b7391249a6af011ed78630b27f"
+    },
+    "docs/guide/images/projects-files-light.webp": {
+      "upstreamSha256": "e5a93106c0ee8439ea6bec42113ea39a0090754926c6c1d88976ee2b9739d3d5",
+      "currentSha256": "a7bd0ba5ca4be18a331a2002fd467810bdf55b0a894588ff3b83e9a2ca456962"
+    },
+    "docs/guide/images/projects-files.webp": {
+      "upstreamSha256": "282e9b6655b03288b3b927aedc34a8f377a7e11d241d36b91fcc9f20bf2d838e",
+      "currentSha256": "fcf11861d42ce6d78d8d41d7c2a22dbd85fbbf8387dbcf6f5f4a838bddc98895"
+    },
+    "docs/guide/images/projects-light.webp": {
+      "upstreamSha256": "a4a34566e4aba52888f0ae91fe1c8c74ccbfd38413bb06f27ac14f68e16c0a3f",
+      "currentSha256": "0ccf250d0077b932539fb1aa875942dc65aad7d152275cdc8f71389b64ebd17a"
+    },
+    "docs/guide/images/projects-list-light.webp": {
+      "upstreamSha256": "712970b83a66dcefdaa2d2783828f325c19eb8e3b8498d8caf8128efc9fd1efe",
+      "currentSha256": "a50bbe9a3ffc8e50cc15f4be9d3e1b4dd5c6e6fd0f2ef82a9947c0af5a2b5295"
+    },
+    "docs/guide/images/projects-list.webp": {
+      "upstreamSha256": "9c4c528ca15969913a1b8790f5c6ac0c419908bb97bfd391d4b6579cd4b74a8f",
+      "currentSha256": "a73dd085755b49e986949630730f03c67f5081c6ec58dce40bf545845e31e613"
+    },
+    "docs/guide/images/projects-memory-light.webp": {
+      "upstreamSha256": "8cf78664b37c107a9498fe022bd1fc0db585dd55301defed83ced927b8d0cfac",
+      "currentSha256": "ea23e8c4ec2f1821dba34db4859cd45c0b4888dfe62e5847dd7f98e46c855b84"
+    },
+    "docs/guide/images/projects-memory.webp": {
+      "upstreamSha256": "a03dbd26ba2066e39f6f7fc8b17923425b3a8c9250bf4faf04eb318d25c59fb1",
+      "currentSha256": "7c84be9312f9c1d5e543781fa8ee2a4892a7f323f96ecfb6d769077382294517"
+    },
+    "docs/guide/images/projects.webp": {
+      "upstreamSha256": "1c2d8fa989e6464bd912d05fbbe1c78df7c7224d6a1969d0814272c8dcf4f65c",
+      "currentSha256": "b2903654831a06f7eb0103e3c1d18056eda623c98ff515afa0abd0df0ad0181a"
+    },
+    "docs/guide/images/tasks-light.webp": {
+      "upstreamSha256": "947c6a28682104faccb3c6650b0ff4edaf9c28bb5de57c3a458bc2a341c395e3",
+      "currentSha256": "4f8877980380e43b2c5fa6d9b819a485ac4aa8c84ff0cd5dd3a9faa310ce539d"
+    },
+    "docs/guide/images/tasks-week-light.webp": {
+      "upstreamSha256": "f3ac6f5038fd8cd2c8ffc632e44f796f4960a1bf2023d555101f41a3339c611a",
+      "currentSha256": "14864ea970e4bc38079bf270dd8dd3183c7d4d7e68cde7dc9225bd9b254f1b76"
+    },
+    "docs/guide/images/tasks-week.webp": {
+      "upstreamSha256": "c81854b75b7070585d9f92db08d324c0acac9b00c6be70261be06ec445d33856",
+      "currentSha256": "9541751dde15b1dced9a8ad12d3c2d486306bef62cecee658fa02a9d0fecc4a6"
+    },
+    "docs/guide/images/tasks.webp": {
+      "upstreamSha256": "1ecbe8860ee3cfdce7ff705267c539d43aa34ffc5d0e4123503ee9d142d4d6c8",
+      "currentSha256": "1f67311a95a3759f3eeaefacada630f71a79d5f3136c92abb1950d45804dd5f2"
+    },
+    "docs/guide/ja/01-start.md": {
+      "upstreamSha256": "f344486aa049682ff5e2cd409d834e9f4c0884791e0ced5d72b58e1fa247f68c",
+      "currentSha256": "f6ccfb01d6fde91218e608b5f13759efbd566ab08de8b05aac42f29a3349da72"
+    },
+    "docs/guide/pt/01-start.md": {
+      "upstreamSha256": "b9f6e268212cd7ae76dfc90565bb8fd140f38c54b1fbf0f5be8e19ac9b80e40a",
+      "currentSha256": "134c5d0926f6a272b0535208b7afbb9124cd6a32d3f49c9e8626f5f09714e4a2"
+    },
+    "docs/guide/zh/01-start.md": {
+      "upstreamSha256": "18473c66849d07806f8787289e92d58b8e4f8dd6b6fe1487055b5d97ce4b3255",
+      "currentSha256": "f4f95899f480c7d7a064fc00283025d9275656f081f71a776f7fe9ae3b9168c5"
+    },
+    "server/find/shipped-vectors.json": {
+      "upstreamSha256": "4414dd17955770e227effb423c9a07e945d065b533351465785f11cbd64590f0",
+      "currentSha256": "bcb7eb7d52c11b30287e7c4973ef54c922dad17f60e1212e96df61b81da177cf"
+    },
+    "web/src/features/apps/Gallery.tsx": {
+      "upstreamSha256": "eb9cdbb86a07342f9e6b0ba0ea99dfb1cd350ff536b6cb5f59511c8f89ca4bfc",
+      "currentSha256": "40af521dcc96cf1ec2aed491b72d24671195a1a4c6ccd6be28d16845c236973b"
+    },
+    "web/src/features/automations/ScheduleSidebar.tsx": {
+      "upstreamSha256": "eeac8ea6c3d3a8677c0ea6ab72253ad414eb06ad2c36c0636c7e00362211eba9",
+      "currentSha256": "d331398a109b173eaf7787241607094b58f24d3bc152424d5b0fd1eab3d48029"
+    },
+    "web/src/features/automations/SchedulesView.tsx": {
+      "upstreamSha256": "d84c2bcd241314c25987b87458ebfde079fd2e13b3e680029080f661592ff511",
+      "currentSha256": "6491378fceb704c5fbdbce40dc2753f587bb0cab2ebc21a9b97189fd7c5f948c"
+    },
+    "web/src/features/automations/schedules.css": {
+      "upstreamSha256": "324d3979eeb8427a78f16c2dcc5789a0bf3b18ca93466f547c43cec840bd87cc",
+      "currentSha256": "e0503f9e4015772ba831b1668179e30f8f965a0759b2c7d2660de039fe626285"
+    },
+    "web/src/features/experiments/ExperimentsPage.tsx": {
+      "upstreamSha256": "2ad7851a3c9c505c18978990e738715970eec6dc07d48cdc8a5b74d01d309e43",
+      "currentSha256": "4d32d55a7c772926a7c9c4e2f31d93776f2fbed5f73053bb3c0e8ec68fcc2761"
+    },
+    "web/src/features/experiments/Sidebar.tsx": {
+      "upstreamSha256": "34380d16225075a30b540c0c1aa4dcdf419f6d9d30433c26c33bafcb6efce5b1",
+      "currentSha256": "b9c85ad6b4d28f4b16ce2f6c00b17695fa6cdf94eac7e31ccac056db6d6c16b3"
+    },
+    "web/src/features/files/FileEditor.tsx": {
+      "upstreamSha256": "5dcb407fcf398fcce35794cdf3f4997f4308ccf15662ccb1a5dbed25096b4515",
+      "currentSha256": "5dcb407fcf398fcce35794cdf3f4997f4308ccf15662ccb1a5dbed25096b4515"
+    },
+    "web/src/features/files/FilesPage.tsx": {
+      "upstreamSha256": "d2ffbbadfc10fc05d9bb9cca5c20e05ee87665b487dd684bc8df0ca64fd280e7",
+      "currentSha256": "919748c565bd124889afc34007431cb1f1c28002be0ad0f20cc5eea2fb5668fb"
+    },
+    "web/src/features/files/Places.tsx": {
+      "upstreamSha256": "3d77ab1783eb9de711491c413b3fe0e1ee0b3514e1a04bcf754a48f094147f61",
+      "currentSha256": "d407c2c919a291ca049b8b07075a2f070a9d84c10c41dc2d2328b25a143cac07"
+    },
+    "web/src/features/files/table/TableView.tsx": {
+      "upstreamSha256": "438e18ca5a1aaacdd9c933d01d4b6776869a112d0e29b8bd3c1b59d1115bd602",
+      "currentSha256": "438e18ca5a1aaacdd9c933d01d4b6776869a112d0e29b8bd3c1b59d1115bd602"
+    },
+    "web/src/features/files/workspace.css": {
+      "upstreamSha256": "52f6c04b1e13de8545fc2b1f4109b7cd5ed51cab7c43589baa92ab52c8c8212e",
+      "currentSha256": "6d1461b7fad29f9ea38d92608bc1998e511150cfe76af7fe208bc6b8a8088784"
+    },
+    "web/src/features/git/ChangesTab.tsx": {
+      "upstreamSha256": "85d1a18313e401a088759887dc2866799ac9c8ccfa45b3f6ac6115eef4ea772e",
+      "currentSha256": "b519be05e589525866fb4631d21ae280c40a98a16df07a86f06d46d1bccdf742"
+    },
+    "web/src/features/git/RepoView.tsx": {
+      "upstreamSha256": "398f70c54f4b2ebb79fc6e7597e5c1df35e948e5d3cd74bdcfb81a9e9b5e514b",
+      "currentSha256": "72476c5f3aa525526133910fe95c45f02f5e77afe60eeccee2c10cd5118a65c2"
+    },
+    "web/src/features/git/git.css": {
+      "upstreamSha256": "9ac863e68eb9c31ab7a4997d0951793804270bd8d271c3d753a425985294c7cc",
+      "currentSha256": "9160ec997d1b45dfa5a16cbeb6021cbc222956361514f4821f80c71c13044674"
+    },
+    "web/src/features/inbox/InboxPage.tsx": {
+      "upstreamSha256": "d20d9adb769d37418750617f23a904ad15d0b0e480166444c215064ca2170bed",
+      "currentSha256": "a1478f86fd1ca03fa839ef62595e538df43357702071e7c9a87b0b3aa7c3623c"
+    },
+    "web/src/features/jobs/JobsPage.css": {
+      "upstreamSha256": "d62d5fe99a39db60c4829c8689a685370f59d170bd6f686cca9c456556d12829",
+      "currentSha256": "29857118ebc26e639197395d9a42f3c858ffa3274e306797de5303db35c853b1"
+    },
+    "web/src/features/jobs/JobsPage.tsx": {
+      "upstreamSha256": "8b3a956fedfc692c17bcc120a40227eb5eec6bc001db3cebfad5ed14fff72fd5",
+      "currentSha256": "48cab9e045a117ed1021e22ae502e72a7a6377b34e6cdc8c82c199611d9aab14"
+    },
+    "web/src/features/layout/SideColumn.tsx": {
+      "upstreamSha256": "fc97a68192086afc32c800a5704f2f299ead068f4699fcf3089c7588d74a971b",
+      "currentSha256": "fc6820331d33cf6300642be03919566f716713ed4f569aa04f3571e0b9c4dce8"
+    },
+    "web/src/features/spaces/ProjectsPage.tsx": {
+      "upstreamSha256": "979391dadc23df7cafb5c616caf2f9eb28be7079c537000655b6e11db433f1cb",
+      "currentSha256": "11369834cad52eb9b7cb91e3ead5468edd295ab96deec15b4a8712f5cfdff5bd"
+    },
+    "web/src/features/spaces/SpacePage.tsx": {
+      "upstreamSha256": "62d258a1d9fe600528bc7400cf2007f4f82e3680999d777fbc61a7a8d7a70345",
+      "currentSha256": "62d258a1d9fe600528bc7400cf2007f4f82e3680999d777fbc61a7a8d7a70345"
+    },
+    "web/src/features/spaces/memory/ProjectMemory.tsx": {
+      "upstreamSha256": "d4538d77cec1c61735d7e0cd602f09f1d4c27f0b94ffd056bce6b0fddbfc30c9",
+      "currentSha256": "d4538d77cec1c61735d7e0cd602f09f1d4c27f0b94ffd056bce6b0fddbfc30c9"
+    }
+  },
+  "reviewScope": [
+    "Complete original21 React/CSS changes across Apps, Schedules, Experiments, Files, Git, Inbox, Jobs, layout and Projects",
+    "English README, feature, start guide and release-note changes; seven guide structures and vector metadata",
+    "All32 image containers, dimensions and full PNG decoding; four representative visual inspections"
+  ],
+  "findings": [
+    "The existing saved navigationWidth remains bounded180..560 and by window/rail/content space; width writes round to integer pixels while temporary window clamps do not overwrite the chosen stored width",
+    "A shared NavPane keeps the resize handle outside scrolling content; the labelled separator remains keyboard-focusable with current/min/max values and10px arrow-key changes",
+    "Primary-button pointer capture preserves the initial grab offset rather than assuming every pane starts beside the rail; release checks captured identity",
+    "Schedules switch list/detail based on available width; Files retain editor space and switch Ask/inspector overlays; Git adapts action/file rows at narrow pane widths",
+    "Inbox can stack list above reader, Jobs switch to a details sheet, and project memory can stack its reader while retaining scroll space",
+    "Changes add no backend route, dependency, native permission, execution approval bypass or credential operation; substantive operations keep their existing handlers"
+  ],
+  "validation": {
+    "currentCheck": "/tmp/hydor-check-6vqhsay2/run.log",
+    "currentSuites": 24,
+    "historicalFullLinuxProof": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/full-regression-c7de6b5d/linux-proof.json",
+    "historicalFullLinuxSuites": 792,
+    "historicalSource": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
+    "all21OriginalCodeFilesUnchangedSinceFullRun": true,
+    "packageSource": {
+      "base": "2d10375aa12b84fdbfb77946e30b1259d75215d2",
+      "modified": false,
+      "archive": "source.tar.gz",
+      "sha256": "c339485e81065ca4dc7c9dbbf7ea4d00fc3987895747fc705307ce8ba3f27c9a"
+    },
+    "all21CodeFilesMatchPackagedSource": true,
+    "nativeWidthAcceptance": "pending"
+  },
+  "assets": {
+    "uiAdded": 0,
+    "uiRemoved": 0,
+    "languages": {
+      "de": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "el": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "es": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "fr": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "ja": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "pt": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "zh": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      }
+    },
+    "guide": {
+      "de": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      }
+    },
+    "images": {
+      "docs/guide/images/experiments-light.webp": {
+        "bytes": 84692,
+        "sha256": "334da2fb044704e3eee46dc92af2302a0bd6dbdeffa637615c72151c744e094c",
+        "size": [
+          1600,
+          1124
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/experiments-overview-light.webp": {
+        "bytes": 78626,
+        "sha256": "5c49465cf36da6dc6d631662c718df2a61d27bc59daef867c7331fb662723f8d",
+        "size": [
+          1600,
+          993
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/experiments-overview.webp": {
+        "bytes": 75740,
+        "sha256": "80268a0bfcdfd7a68eeca78eaabcde5a57c37c69d25a9b107e2e1f9e8e1a33f5",
+        "size": [
+          1600,
+          993
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/experiments.webp": {
+        "bytes": 83572,
+        "sha256": "8b32a2a11ef4893bd7d264a1cedad05702f015f46aa1c58c9da23c7390461e1b",
+        "size": [
+          1600,
+          1124
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-commit-light.webp": {
+        "bytes": 38136,
+        "sha256": "bf2e064879ef771ddee4b07c3de731e083eda90bffee6133d83355d644249631",
+        "size": [
+          560,
+          1280
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-commit.webp": {
+        "bytes": 37722,
+        "sha256": "2021e766a8dc2c375ac7101712f7ad4a2d0dfe9992d73df38fa1d450d8da8e93",
+        "size": [
+          560,
+          1280
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-files-light.webp": {
+        "bytes": 34250,
+        "sha256": "3130b6120c9f98c40334dcbac47208f01c0efbe2322e1b74dbca1e788daee71e",
+        "size": [
+          1600,
+          745
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-files.webp": {
+        "bytes": 33922,
+        "sha256": "fb03f10cda331a74dac15bc62b251075b643d585c7e9ac9fbaa0bcad380577cb",
+        "size": [
+          1600,
+          745
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-folder-light.webp": {
+        "bytes": 33606,
+        "sha256": "a891832f90dee08ece10fc423a4ed71b8e65884aba75990f2288e549600a1100",
+        "size": [
+          1600,
+          678
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-folder.webp": {
+        "bytes": 32506,
+        "sha256": "f3f9798f034d16d07ce1a94dbef3b113ea5a63cc5ff8a995af42e7bfeeced0f1",
+        "size": [
+          1600,
+          678
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-repos-light.webp": {
+        "bytes": 35040,
+        "sha256": "5d9812b2d6739294d0b65b8c1279b79a69531dd40b88ff21943196c18b8e7372",
+        "size": [
+          1600,
+          379
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/files-git-repos.webp": {
+        "bytes": 34622,
+        "sha256": "effb1f876b57aa7091af7e873533910c0b2dbb5abdbbeeab7f56de0f0892bf70",
+        "size": [
+          1600,
+          379
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/inbox-answer-light.webp": {
+        "bytes": 35242,
+        "sha256": "4e1f6f3bed46b846e28d67a7b6a87c43625fff6e28f4f6c58d2ecd4fbfc8011c",
+        "size": [
+          1600,
+          600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/inbox-answer.webp": {
+        "bytes": 34448,
+        "sha256": "c5ca9fdc2b8c9295b8450c2e07a50a70b64004b443b5133beaf65ff0b619424a",
+        "size": [
+          1600,
+          600
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/inbox-light.webp": {
+        "bytes": 41378,
+        "sha256": "d62631a73da07a4a5a72f1f711aeedf9a6d216882275e9e4a77a71be8c7a20eb",
+        "size": [
+          1600,
+          718
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/inbox.webp": {
+        "bytes": 41228,
+        "sha256": "459972fa5d8637cc792aa0fc81039b91df3905c02e2df686f8e600d819fbc67e",
+        "size": [
+          1600,
+          718
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-light.webp": {
+        "bytes": 81952,
+        "sha256": "9433e63ef00de08bbe4837ac9d913a90e5476478fd7523db0e89e961a1b7a111",
+        "size": [
+          1600,
+          1427
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-running-light.webp": {
+        "bytes": 24518,
+        "sha256": "e0fc8db927bda83488343ce35ba502d1c97ba2e7b3fa33b1fcd0dbbf9b1f0ff8",
+        "size": [
+          1600,
+          372
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-running.webp": {
+        "bytes": 22112,
+        "sha256": "2863c476d566dcb8df2706bbc2d5ad20036bbb8c5476978d636e7c260f9baef2",
+        "size": [
+          1600,
+          372
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs.webp": {
+        "bytes": 76320,
+        "sha256": "22aa94d2c98e353f48d8be49296c9bceb4afdc55fa620ed4f04210077f67e0ab",
+        "size": [
+          1600,
+          1427
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-files-light.webp": {
+        "bytes": 91732,
+        "sha256": "e5a93106c0ee8439ea6bec42113ea39a0090754926c6c1d88976ee2b9739d3d5",
+        "size": [
+          1600,
+          993
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-files.webp": {
+        "bytes": 89818,
+        "sha256": "282e9b6655b03288b3b927aedc34a8f377a7e11d241d36b91fcc9f20bf2d838e",
+        "size": [
+          1600,
+          993
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-light.webp": {
+        "bytes": 82098,
+        "sha256": "a4a34566e4aba52888f0ae91fe1c8c74ccbfd38413bb06f27ac14f68e16c0a3f",
+        "size": [
+          1600,
+          1075
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-list-light.webp": {
+        "bytes": 68104,
+        "sha256": "712970b83a66dcefdaa2d2783828f325c19eb8e3b8498d8caf8128efc9fd1efe",
+        "size": [
+          1600,
+          1176
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-list.webp": {
+        "bytes": 62668,
+        "sha256": "9c4c528ca15969913a1b8790f5c6ac0c419908bb97bfd391d4b6579cd4b74a8f",
+        "size": [
+          1600,
+          1176
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-memory-light.webp": {
+        "bytes": 90264,
+        "sha256": "8cf78664b37c107a9498fe022bd1fc0db585dd55301defed83ced927b8d0cfac",
+        "size": [
+          1600,
+          1020
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-memory.webp": {
+        "bytes": 86350,
+        "sha256": "a03dbd26ba2066e39f6f7fc8b17923425b3a8c9250bf4faf04eb318d25c59fb1",
+        "size": [
+          1600,
+          1020
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects.webp": {
+        "bytes": 79874,
+        "sha256": "1c2d8fa989e6464bd912d05fbbe1c78df7c7224d6a1969d0814272c8dcf4f65c",
+        "size": [
+          1600,
+          1075
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/tasks-light.webp": {
+        "bytes": 72956,
+        "sha256": "947c6a28682104faccb3c6650b0ff4edaf9c28bb5de57c3a458bc2a341c395e3",
+        "size": [
+          1600,
+          1046
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/tasks-week-light.webp": {
+        "bytes": 84806,
+        "sha256": "f3ac6f5038fd8cd2c8ffc632e44f796f4960a1bf2023d555101f41a3339c611a",
+        "size": [
+          1600,
+          1124
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/tasks-week.webp": {
+        "bytes": 82018,
+        "sha256": "c81854b75b7070585d9f92db08d324c0acac9b00c6be70261be06ec445d33856",
+        "size": [
+          1600,
+          1124
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/tasks.webp": {
+        "bytes": 58698,
+        "sha256": "1ecbe8860ee3cfdce7ff705267c539d43aa34ffc5d0e4123503ee9d142d4d6c8",
+        "size": [
+          1600,
+          875
+        ],
+        "decodedToPNG": true
+      }
+    },
+    "vectors": {
+      "modelUnchanged": true,
+      "added": 1,
+      "removed": 1,
+      "replacedExisting": 0
+    },
+    "visuallyInspected": [
+      "docs/guide/images/tasks.webp",
+      "docs/guide/images/files-git-files-light.webp",
+      "docs/guide/images/projects-memory.webp",
+      "docs/guide/images/inbox-answer-light.webp"
+    ],
+    "visualScope": "Four representative images inspected, all32 decoded and metadata-validated; not every screenshot visually reviewed or native layout acceptance."
+  },
+  "translationReview": "Structural only: the start guide keeps41 headings and identical link addresses in seven languages, with no script tags. No UI dictionary entries or existing translated values changed. Independent semantic review of every translated paragraph is not established. One vector is replaced with model unchanged.",
+  "remaining": [
+    "Native cross-section keyboard resize, width persistence/reload and clamp/restore behavior are not established by this source review",
+    "Physical pointer capture, external-display resizing, iPad keyboard/trackpad and visual stutter/performance checks remain open",
+    "Other upstream dispositions, final distribution and protected-data idle handoff gates remain pending"
+  ],
+  "runtimeCommitReviewsRemaining": 11,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/navigation-width-7cb460e4",
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}

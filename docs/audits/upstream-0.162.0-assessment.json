@@ -1566,9 +1566,11 @@
         "web/src/features/spaces/SpacePage.tsx",
         "web/src/features/spaces/memory/ProjectMemory.tsx"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain",
+      "evidence": [
+        "docs/audits/upstream-navigation-width-review.json"
+      ],
+      "reason": "Retain the shared navigation-width changes: all desktop navigation panes reuse the existing bounded saved width and keyboard-accessible resize handle; pointer capture preserves the grab offset; content switches to compact, stacked or sheet layouts when panels leave too little space. This is source and regression acceptance. Native cross-section resizing/persistence and physical pointer/keyboard acceptance remain separate open gates."
     },
     {
       "commit": "cba5538d2ff7de392b5517ee48d9fe5d610c0ecf",
@@ -2742,5 +2744,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 12
+  "runtimeCommitReviewsRemaining": 11
 }
