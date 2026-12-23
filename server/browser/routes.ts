@@ -138,6 +138,7 @@ export function browserRoutes(d: Deps) {
     const capture=await contextMenus.claim(b,t,body.token,body.action);
     try{owns();
     const {context}=capture,action=body.action;
+    if(action.startsWith('media-')){if(!capture.media)throw new HttpError(409,'The media changed; open its menu again');await capture.media.run(action);b.changed();return {view:b.view()};}
     if(action==='copy-link'||action==='copy-image-address'||action==='copy'){
       if(action==='copy'&&capture.field)return await capture.field.run('copy');
       const text=action==='copy-link'?context.link:action==='copy-image-address'?context.image:context.selection;

@@ -1,5 +1,6 @@
 import {captureContextFrame,resolveContextFrame} from './context-frame.ts';
 import {randomUUID} from 'node:crypto';
+import {captureMediaLease} from './page-media-lease.ts';
 import {captureFieldLease} from './page-field-lease.ts';
 import {contextScript,type ContextCapture} from './page-context.ts';
 import {watchDocumentTitle} from './title-watch.ts';
@@ -842,12 +843,13 @@ export class Tab {
       const frameGuard=()=>{check();if(frame.session!==session&&![...this.frames.values()].includes(frame.session))throw new HttpError(409,'The browser frame changed; open its menu again');};
       const reply=await frame.session.send('Runtime.evaluate',{contextId:frame.world,returnByValue:true,expression:contextScript(frame.x,frame.y,keyboard)},5000);frameGuard();
       if(reply.exceptionDetails)throw new HttpError(409,'The browser frame changed; open its menu again');
-      const result=reply.result?.value as import('../../shared/browser-context.ts').BrowserPageContext&{position:number[];field:boolean};
+      const result=reply.result?.value as Omit<import('../../shared/browser-context.ts').BrowserPageContext,'media'>&{position:number[];field:boolean;media:boolean};
       if(!result||result.url!==frame.url||!Array.isArray(result.position)||result.position.length!==4||!result.position.every(Number.isFinite)||!['url','title','link','image','selection'].every(key=>typeof result[key as keyof typeof result]==='string'))throw new HttpError(409,'The browser page changed; open its menu again');
-      const {position,field:editable,...fields}=result;let field:Awaited<ReturnType<typeof captureFieldLease>>|undefined;
-      try{if(editable)field=await captureFieldLease(frame.session,frame.frame,frameGuard,(id,rich)=>{const key=`${frame.session===session?'':frame.session.id}:${id}`;this.userTyped.add(key);if(rich)this.userRichTyped.add(key);});check();}catch(error){await field?.dispose();throw error;}
-      const context={...fields,back:this.canGoBack,forward:this.canGoForward,...(field?{editing:{copy:field.metadata.copy===true,writable:field.metadata.writable===true}}:{})};
-      return {context,field,dispose:field?()=>field.dispose():undefined,valid:()=>this.inTurn(async()=>{check();const current=await this.evaluate<number[]>('[scrollX,scrollY,innerWidth,innerHeight]');check();if(JSON.stringify(current)!==JSON.stringify(rootPosition))throw new HttpError(409,'The browser page moved; open its menu again');await frame.valid();frameGuard();})};
+      const {position,field:editable,media:hasMedia,...fields}=result;let field:Awaited<ReturnType<typeof captureFieldLease>>|undefined,media:Awaited<ReturnType<typeof captureMediaLease>>|undefined;
+      try{if(editable)field=await captureFieldLease(frame.session,frame.frame,frameGuard,(id,rich)=>{const key=`${frame.session===session?'':frame.session.id}:${id}`;this.userTyped.add(key);if(rich)this.userRichTyped.add(key);});if(hasMedia)media=await captureMediaLease(frame.session,frame.world,frame.x,frame.y,keyboard as boolean,frameGuard);check();}catch(error){await field?.dispose();await media?.dispose();throw error;}
+      const context={...fields,...(media?{media:media.metadata}:{}),back:this.canGoBack,forward:this.canGoForward,...(field?{editing:{copy:field.metadata.copy===true,writable:field.metadata.writable===true}}:{})};
+      const mediaLease=media;
+      return {context,field,media:mediaLease?{...mediaLease,run:(action:unknown)=>this.inTurn(async()=>{check();await frame.valid();frameGuard();return mediaLease.run(action);})}:undefined,dispose:async()=>{await field?.dispose();await media?.dispose();},valid:()=>this.inTurn(async()=>{check();const current=await this.evaluate<number[]>('[scrollX,scrollY,innerWidth,innerHeight]');check();if(JSON.stringify(current)!==JSON.stringify(rootPosition))throw new HttpError(409,'The browser page moved; open its menu again');await frame.valid();frameGuard();})};
     });
   }
 

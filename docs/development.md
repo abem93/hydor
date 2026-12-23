@@ -788,3 +788,5 @@ For the full default suite, allow space for compiled test outputs retained until
 Scratch terminal cleanup resolves the same private socket address as the server, including long generated data paths. It does not allocate a new terminal address during shutdown. Normal managed Tauri shutdown preserves terminals for reconnect.
 
 GUI workspace fixtures require `HYDOR_TEST_NO_KEYCHAIN=1` before any fixture setup and always disable native vault access. Missing or invalid flags fail before creating a scratch folder or launching the host. Protected-vault checks use the separate native-headless fixture with the production Keychain namespace compiled out.
+
+Streamed media-menu acceptance uses `server/browser/page-media-context-test.ts` with generated silent WAV data and muted, disposable Chromium. It checks real playback and fixed player controls, keyboard/iframe targets and stale source/document/state/control refusal. `tauri-client/tests/native-media.mjs` exercises the rendered per-session menu against a generated local page; `HYDOR_TEST_NO_KEYCHAIN=1` is mandatory. No site, real audio output, user profile or live backend is needed.

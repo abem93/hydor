@@ -2158,7 +2158,7 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 
 - "¿Cómo imprimo una página en Tauri sin conservar copias temporales?"
 
-Al controlar una página transmitida, el clic derecho abre el menú de Hydor. Los enlaces y las imágenes abren pestañas nuevas; los enlaces privados siguen siendo privados. En un campo de texto enfocado puedes copiar, cortar, pegar, seleccionar todo, deshacer y rehacer. La preparación no lee valores. Copiar y cortar solo leen el texto seleccionado al pulsar y rechazan contraseñas, pagos, códigos de un solo uso y campos enmascarados. Pegar pide al cliente hasta 16.000 caracteres del portapapeles; un acceso vacío o rechazado no cambia nada. Cortar elimina solo cuando el cliente confirma la copia al portapapeles; cancelar conserva el texto y puedes deshacer el corte. El servidor no puede comprobar el portapapeles del sistema del cliente. Los permisos de un solo uso caducan en 30 segundos y rechazan cambios de campo, selección, documento, desplazamiento, vista o control. Las acciones multimedia y de IA siguen pendientes en Tauri.
+Al controlar una página transmitida, el clic derecho abre el menú de Hydor. Los enlaces y las imágenes abren pestañas nuevas; los enlaces privados siguen siendo privados. En un campo de texto enfocado puedes copiar, cortar, pegar, seleccionar todo, deshacer y rehacer. La preparación no lee valores. Copiar y cortar solo leen el texto seleccionado al pulsar y rechazan contraseñas, pagos, códigos de un solo uso y campos enmascarados. Pegar pide al cliente hasta 16.000 caracteres del portapapeles; un acceso vacío o rechazado no cambia nada. Cortar elimina solo cuando el cliente confirma la copia al portapapeles; cancelar conserva el texto y puedes deshacer el corte. El servidor no puede comprobar el portapapeles del sistema del cliente. Los permisos de un solo uso caducan en 30 segundos y rechazan cambios de campo, selección, documento, desplazamiento, vista o control. En un video o audio, usa **Reproducir**/**Pausar**, **Silenciar**/**Dejar de silenciar**, **Repetir** y **Mostrar controles** en la pestaña Navegador de una sesión o en el navegador personal de Tauri mientras tengas el control. Si cambia el reproductor, la fuente o el estado de reproducción, abre de nuevo el menú. Imagen en imagen, las acciones sobre archivos multimedia y las acciones de IA siguen pendientes en la vista previa de Tauri.
 
 - ¿Cómo abro un enlace desde el menú contextual del navegador transmitido?
 
@@ -2190,3 +2190,5 @@ Si introduces otra dirección después de que una página se haya cargado, la p�
 - ¿Se pierde la página anterior del historial si introduzco otra dirección rápidamente?
 
 - «Rellena el formulario de la biblioteca en un paso agrupado; estaré mirando».
+
+- ¿Cómo pauso o silencio un video en la pestaña Navegador de mi sesión?

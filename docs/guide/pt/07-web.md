@@ -2158,7 +2158,7 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 
 - "Como imprimo uma página no Tauri sem manter cópias temporárias?"
 
-Ao controlar uma página transmitida, o clique direito abre o menu do Hydor. Links e imagens abrem novas abas; links privados continuam privados. Em um campo de texto focado, você pode copiar, recortar, colar, selecionar tudo, desfazer e refazer. A preparação não lê valores dos campos. Copiar e recortar leem apenas a seleção quando você clica e recusam senhas, pagamentos, códigos de uso único e campos mascarados. Colar pede ao cliente até 16.000 caracteres da área de transferência; conteúdo vazio ou acesso recusado não altera nada. Recortar só apaga após o cliente confirmar a gravação na área de transferência; cancelar preserva o texto e desfazer restaura o recorte. O servidor não pode verificar a área de transferência do sistema do cliente. Autorizações de uso único expiram em até 30 segundos e recusam mudanças de campo, seleção, documento, rolagem, vista ou controle. Mídia e IA ainda estão pendentes no Tauri.
+Ao controlar uma página transmitida, o clique direito abre o menu do Hydor. Links e imagens abrem novas abas; links privados continuam privados. Em um campo de texto focado, você pode copiar, recortar, colar, selecionar tudo, desfazer e refazer. A preparação não lê valores dos campos. Copiar e recortar leem apenas a seleção quando você clica e recusam senhas, pagamentos, códigos de uso único e campos mascarados. Colar pede ao cliente até 16.000 caracteres da área de transferência; conteúdo vazio ou acesso recusado não altera nada. Recortar só apaga após o cliente confirmar a gravação na área de transferência; cancelar preserva o texto e desfazer restaura o recorte. O servidor não pode verificar a área de transferência do sistema do cliente. Autorizações de uso único expiram em até 30 segundos e recusam mudanças de campo, seleção, documento, rolagem, vista ou controle. Em um vídeo ou áudio, use **Reproduzir**/**Pausar**, **Silenciar**/**Reativar som**, **Repetir** e **Mostrar controles** na aba Navegador de uma sessão ou no navegador pessoal do Tauri, enquanto você tiver o controle. Se o player, a origem ou o estado da reprodução mudar, abra o menu novamente. Picture-in-picture, ações de arquivos de mídia e ações de IA ainda estão pendentes na prévia do Tauri.
 
 - Como abro um link pelo menu de contexto do navegador transmitido?
 
@@ -2190,3 +2190,5 @@ Se você digitar outro endereço depois que uma página carregar, a página carr
 - A página anterior desaparece do histórico se eu digitar outro endereço rapidamente?
 
 - “Preencha o formulário da biblioteca em um passo agrupado; vou acompanhar.”
+
+- Como pausar ou silenciar um vídeo na aba Navegador da minha sessão?

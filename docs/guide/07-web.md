@@ -2159,7 +2159,7 @@ Stop also waits for a button held between tool calls to be released. Another ses
 
 - "How do I print a page in Tauri without keeping temporary copies?"
 
-When you drive a streamed browser page, right-click opens Hydor’s menu. Links and images open in new tabs; private links stay private. In a focused text input or textarea, use Copy, Cut, Paste, Select all, Undo and Redo. Preparation reads no field values. Copy and Cut read only the selected text on your press and refuse passwords, payment/OTP and masked fields. Paste asks your client for clipboard text and accepts at most 16,000 characters; empty or refused clipboard reads change nothing. Cut deletes only after the client reports clipboard-write success; cancellation preserves text and a completed cut can be undone. The server cannot attest the client’s OS clipboard. One-use menu and cut tickets expire within 30 seconds and refuse changed fields, selections, documents, scroll positions, viewports or control owners. Media and AI remain pending in the Tauri preview.
+When you drive a streamed browser page, right-click opens Hydor’s menu. Links and images open in new tabs; private links stay private. In a focused text input or textarea, use Copy, Cut, Paste, Select all, Undo and Redo. Preparation reads no field values. Copy and Cut read only the selected text on your press and refuse passwords, payment/OTP and masked fields. Paste asks your client for clipboard text and accepts at most 16,000 characters; empty or refused clipboard reads change nothing. Cut deletes only after the client reports clipboard-write success; cancellation preserves text and a completed cut can be undone. The server cannot attest the client’s OS clipboard. One-use menu and cut tickets expire within 30 seconds and refuse changed fields, selections, documents, scroll positions, viewports or control owners. On video or audio, use **Play**/**Pause**, **Mute**/**Unmute**, **Loop** and **Show controls** in a session’s Browser tab or the Tauri personal browser while you have control. A changed player, source or playback state requires a fresh menu. Picture in picture, media file actions and AI context actions remain pending in the Tauri preview.
 
 - How do I open a link from the streamed browser’s right-click menu?
 
@@ -2189,3 +2189,5 @@ When you switch to a streamed browser pane, Hydor waits briefly for it to displa
 When you enter another address after a page has loaded, the loaded page stays in your history even if its display update was still pending. Private tabs still keep no history.
 
 - Does entering another address quickly lose the previous page from history?
+
+- How do I pause or mute a video in my session’s Browser tab?

@@ -3,7 +3,7 @@ import {useEffect,useState} from 'react';
 import type {BrowserContextAction,BrowserPageContext} from '@shared/browser-context';
 import {post} from '../../lib/api';
 import {toastError} from '../../lib/store';
-import {ContextMenu,type ContextMenuAt,type MenuEntry} from '../pages/common/menus';
+import {ContextMenu,type ContextMenuAt,type MenuEntry,type MenuAction} from '../pages/common/menus';
 import {bpath,loadBrowser} from './store';
 export interface StreamMenuPoint extends ContextMenuAt {px:number;py:number;}
 export function StreamContextMenu({k,target,point,onClose}:{k:string;target:string;point:StreamMenuPoint;onClose:()=>void}){
@@ -35,10 +35,15 @@ export function StreamContextMenu({k,target,point,onClose}:{k:string;target:stri
    }catch(error){toastError(error);}
   }else void result.then(()=>loadBrowser(k)).catch(toastError);
  };
- const item=(label:string,action:BrowserContextAction,disabled=false):MenuEntry=>({label,disabled,run:()=>pick(action)});
+ const item=(label:string,action:BrowserContextAction,disabled=false):MenuAction=>({label,disabled,run:()=>pick(action)});
  const items:MenuEntry[]=menu?[
   ...(menu.context.link?[item('Open link in new tab','open-link'),item('Copy link address','copy-link'),'-' as const]:[]),
   ...(menu.context.image?[item('Open image in new tab','open-image'),item('Copy image address','copy-image-address'),'-' as const]:[]),
+  ...(menu.context.media?[
+   item(menu.context.media.paused?'Play':'Pause',menu.context.media.paused?'media-play':'media-pause',menu.context.media.error),
+   item(menu.context.media.muted?'Unmute':'Mute',menu.context.media.muted?'media-unmute':'media-mute'),
+   {...item('Loop','media-loop'),checked:menu.context.media.loop},{...item('Show controls','media-controls'),checked:menu.context.media.controls},'-' as const,
+  ]:[]),
   ...(menu.context.editing?[
    item('Undo','undo',!menu.context.editing.writable),item('Redo','redo',!menu.context.editing.writable),
    item('Cut','cut',!menu.context.editing.copy||!menu.context.editing.writable),item('Copy','copy',!menu.context.editing.copy),item('Paste','paste',!menu.context.editing.writable),item('Select all','select-all'),'-' as const,

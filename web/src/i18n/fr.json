@@ -1,4 +1,6 @@
 {
+  "Choose a supported media control": "Choisissez une commande multimédia prise en charge",
+  "The media changed; open its menu again": "Le média a changé ; rouvrez son menu",
   "\"{0}\" is in the plan twice: each part needs a name of its own.": "« {0} » apparaît deux fois dans le plan : chaque partie doit avoir son propre nom.",
   "\"{0}\" is not a web address": "« {0} » n’est pas une adresse web",
   "${(0,0) circle (1pt)};": "${(0,0) circle (1pt)} ;",

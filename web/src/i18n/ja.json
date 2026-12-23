@@ -1,4 +1,6 @@
 {
+  "Choose a supported media control": "対応するメディア操作を選んでください",
+  "The media changed; open its menu again": "メディアが変わりました。メニューを開き直してください",
   "\"{0}\" is in the plan twice: each part needs a name of its own.": "「{0}」がプランに2回あります。各パートにはそれぞれ別の名前が必要です。",
   "\"{0}\" is not a web address": "「{0}」はWebアドレスではありません",
   "${(0,0) circle (1pt)};": "${(0,0) circle (1pt)};",
