@@ -61,6 +61,12 @@ const doc = ingestWikiSource(root, 'Crawl handbook: the scheduler picks 4,000 ho
 const session = ingestWikiSource(root, 'User: the crawler ran out of memory.\nAgent: it now pauses at 85 percent.', 'session:Fix the crawler memory · 2026-11-10').path;
 const commits = ingestWikiSource(root, 'a1b2c3 Set BM25 k1 to 1.2', 'commits:Engine · a1b2c3–d4e5f6').path;
 const notes = ingestWikiSource(root, '- Words and meaning are fused with RRF, k 60.', 'memory notes · Engine · 2026-11-10').path;
+// The assertions use chronological order; rapid writes can share one filesystem timestamp.
+for (const [index, rel] of [doc, session, commits, notes].entries()) {
+  const at = new Date(Date.UTC(2026, 10, 10) + index * 1000);
+  fs.utimesSync(path.join(root, rel), at, at);
+}
+
 put('wiki/crawl-scheduler.md', article('Crawl scheduler', 'How hosts are scheduled by the crawl scheduler', 'The scheduler picks 4,000 hosts an hour.', `areas: [crawling]\nsources:\n  - ${doc}\n`));
 put('wiki/memory-guard-crawl-31.md', article('Memory guard thresholds for crawl 31', 'When the crawler pauses for memory', 'It pauses at 85 percent.', `areas: [crawling]\nsources:\n  - ${session}\n`));
 put('wiki/bm25.md', article('BM25 settings', 'The BM25 setting used for ranking', 'k1 is 1.2.', `areas: [ranking-and-fusion]\nsources:\n  - ${commits}\n`));
