@@ -308,6 +308,8 @@ La raison d’attente d’une tâche se termine par une heure de votre propre ho
 
 Les exécutions continuent dans tmux (ou en arrière-plan, là où il n’y a pas tmux) quand l’app redémarre ou se met à jour. Quand l’app revient, elle les retrouve, lit ce qu’elles ont affiché entre-temps et voit lesquelles se sont terminées. Une exécution dont le processus a disparu est marquée **Disparu** (et, quand elle indique comment reprendre, elle est redémarrée : voir [Arrêt et reprise](#stopping-and-carrying-on)).
 
+Si vous arrêtez une exécution locale pendant son démarrage, Hydor attend brièvement que son propre shell soit prêt. Si le démarrage est toujours en attente, vous pouvez réessayer de l’arrêter.
+
 Les exécutions locales dans des dossiers de données Hydor distincts restent indépendantes, même avec de longs chemins, et restent suivies après un redémarrage du serveur.
 
 ## Exécutions qui attendent la nuit
@@ -1217,3 +1219,5 @@ Après ce délai, la commande d’arrêt redevient disponible au lieu de rester 
 - « Fais évoluer la fonction de notation dans rank.py par rapport à mon évaluation, 100 essais. »
 - « Où en est l’évolution ? »
 - « Quels essais de l’évolution le relecteur n’a-t-il pas comptés, et pourquoi ? »
+
+- "Arrêtez l’exécution locale que je viens de lancer."

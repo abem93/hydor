@@ -308,6 +308,8 @@ El motivo de un trabajo en espera termina con una hora de tu propio reloj: “Ha
 
 Las ejecuciones siguen en tmux (o en segundo plano, donde no hay tmux) cuando la app se reinicia o se actualiza. Cuando la app vuelve, las encuentra de nuevo, lee lo que imprimieron entretanto y ve cuáles terminaron. Una cuyo proceso desapareció se marca como **Desapareció** (y, cuando indica cómo continuar, se empieza de nuevo: consulta [Detener y continuar](#stopping-and-carrying-on)).
 
+Si detienes una ejecución local mientras arranca, Hydor espera brevemente a que su propia shell esté lista. Si el arranque sigue pendiente, puedes volver a intentar detenerla.
+
 Las ejecuciones locales en carpetas de datos de Hydor separadas permanecen independientes, incluso con rutas largas, y siguen registrándose tras reiniciar el servidor.
 
 ## Ejecuciones que esperan la noche
@@ -1217,3 +1219,5 @@ Tras ese tiempo de espera, el control para detener la ejecución vuelve a estar 
 - “Evoluciona la función de puntuación de rank.py con mi evaluación, 100 intentos.”
 - “¿Cómo va la evolución?”
 - “¿Qué intentos de la evolución no contó el revisor y por qué?”
+
+- "Detén la ejecución local que acabo de iniciar."

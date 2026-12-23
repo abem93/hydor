@@ -308,6 +308,8 @@ A waiting job's reason ends with a time on your own clock, "About 14:20, when â€
 
 Runs go on in tmux (or in the background, where there is no tmux) when the app restarts or updates. When the app is back, it finds them again, reads what they printed meanwhile and sees which ended. One whose process went missing is marked **Went missing** (and, when it says how to carry on, is started again: see [Stopping and carrying on](#stopping-and-carrying-on)).
 
+Stopping a local run during startup waits briefly for its own shell to become ready. If startup is still pending, you can try stopping it again.
+
 Local runs in separate Hydor data folders stay independent, even when the folder paths are long, and remain tracked after restarting the backend.
 
 ## Runs that wait for the night
@@ -1217,3 +1219,5 @@ That timeout restores the Stop control rather than leaving it disabled.
 - "Evolve the scoring function in rank.py against my evaluation, 100 tries."
 - "How is the evolution doing?"
 - "Which tries of the evolution did the reviewer not count, and why?"
+
+- "Stop the local run I just started."

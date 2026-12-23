@@ -308,6 +308,8 @@ Der Grund eines wartenden Jobs endet mit einer Uhrzeit nach deiner eigenen Uhr: 
 
 Läufe laufen in tmux weiter (oder im Hintergrund, wo es kein tmux gibt), wenn die App neu startet oder aktualisiert wird. Sobald die App zurück ist, findet sie sie wieder, liest, was sie inzwischen ausgegeben haben, und sieht, welche beendet sind. Ein Lauf, dessen Prozess weg ist, wird als **Nicht mehr vorhanden** markiert (und, wenn er angibt, wie er weitermacht, wieder gestartet: siehe [Stoppen und Weitermachen](#stopping-and-carrying-on)).
 
+Wenn du einen lokalen Lauf während des Starts stoppst, wartet Hydor kurz, bis dessen eigene Shell bereit ist. Läuft der Start noch, kannst du den Stopp erneut versuchen.
+
 Lokale Läufe in getrennten Hydor-Datenordnern bleiben unabhängig, auch bei langen Ordnerpfaden, und werden nach einem Backend-Neustart weiter erfasst.
 
 ## Läufe, die auf die Nacht warten
@@ -1217,3 +1219,5 @@ Nach dieser Zeitüberschreitung ist die Schaltfläche zum Stoppen wieder verfüg
 - „Entwickle die Bewertungsfunktion in rank.py anhand meiner Auswertung weiter, 100 Versuche.“
 - „Wie läuft die Evolution?“
 - „Welche Versuche der Evolution hat der Prüfer nicht gezählt, und warum?“
+
+- "Stoppe den lokalen Lauf, den ich gerade gestartet habe."

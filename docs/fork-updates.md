@@ -119,3 +119,5 @@ Store fixtures that expect a particular app's name must select its recorded iden
 A fixture asserting one notification batch must supply one batch; retain separate streaming/rate-limit checks and the original line/event caps. See [notice batch fixture](audits/notice-batch-fixture.md).
 
 Scratch browser teardown requests graceful closure on its own profile connection and confirms the process close event before deleting that profile. Keep the bounded forced-exit fallback and original scan/download assertions; see [browser teardown evidence](audits/browser-profile-teardown.md).
+
+Local process identity must be published only after the wrapper's signal handlers and foreground shell are ready. Preserve the shared SSH wrapper default and the delayed-publication/replacement-start regression; see [local stop readiness](audits/local-stop-readiness.md).

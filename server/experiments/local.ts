@@ -57,7 +57,7 @@ export const files = (folder: string) => ({
  * are ignored, so the run goes on if its tmux goes. The command runs in the foreground: in the background a
  * non-interactive shell would have it ignore Ctrl-C.
  */
-export function wrapperScript(o: { id: string; folder: string; cwd: string; env: Record<string, string> }): string {
+export function wrapperScript(o: { id: string; folder: string; cwd: string; env: Record<string, string>; commandPublishesPid?: boolean }): string {
   const f = files(o.folder);
   const exports = Object.entries(o.env)
     .filter(([k]) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(k))
@@ -65,7 +65,7 @@ export function wrapperScript(o: { id: string; folder: string; cwd: string; env:
   return [
     '#!/bin/bash',
     `# Hydor runs this for the run ${o.id}: the command in its folder, its output into log.txt, its exit code into exit.`,
-    `echo $$ > ${q(f.pid)}`,
+    ...(o.commandPublishesPid ? [] : [`echo $$ > ${q(f.pid)}`]),
     "trap '' HUP",
     "trap ':' INT TERM",
     `cd -- ${q(o.cwd)} || { echo "Hydor: the folder ${o.cwd.replace(/["$`\\']/g, '')} is not there" >> ${q(f.log)}; echo 1 > ${q(f.exit)}; exit 1; }`,
@@ -83,8 +83,9 @@ export async function startLocal(o: { id: string; folder: string; cwd: string; c
   fs.mkdirSync(o.folder, { recursive: true, mode: 0o700 });
   for (const x of [f.exit, f.pid]) fs.rmSync(x, { force: true });
   fs.writeFileSync(f.start, randomUUID(), { mode: 0o600 });
-  fs.writeFileSync(f.command, `${o.command}\n`, { mode: 0o600 });
-  fs.writeFileSync(f.wrapper, wrapperScript(o), { mode: 0o700 });
+  // Publish the wrapper PID only after its signal handlers are installed and its foreground shell exists.
+  fs.writeFileSync(f.command, `echo "$PPID" > ${q(f.pid)} || exit 1\n${o.command}\n`, { mode: 0o600 });
+  fs.writeFileSync(f.wrapper, wrapperScript({ ...o, commandPublishesPid: true }), { mode: 0o700 });
   if (await tmuxThere()) {
     fs.mkdirSync(path.dirname(socketPath()), { recursive: true, mode: 0o700 });
     // tmux's server leaves when its last session ends: a run that starts just then meets a server on its way out

@@ -308,6 +308,8 @@ O motivo de uma tarefa em espera termina com uma hora no seu próprio relógio, 
 
 As execuções continuam no tmux (ou em segundo plano, onde não há tmux) quando o app reinicia ou é atualizado. Quando o app volta, ele as encontra de novo, lê o que imprimiram nesse meio-tempo e vê quais terminaram. Uma cujo processo sumiu é marcada como **Sumiu** (e, quando diz como continuar, é iniciada de novo: veja [Interromper e continuar](#stopping-and-carrying-on)).
 
+Se você parar uma execução local enquanto ela inicia, o Hydor espera brevemente até que o próprio shell esteja pronto. Se a inicialização ainda estiver pendente, você pode tentar pará-la novamente.
+
 Execuções locais em pastas de dados separadas do Hydor continuam independentes, mesmo com caminhos longos, e seguem sendo acompanhadas após reiniciar o servidor.
 
 ## Execuções que esperam a noite
@@ -1217,3 +1219,5 @@ Após esse tempo limite, o controle de parada volta a ficar disponível.
 - "Evolua a função de pontuação em rank.py com a minha avaliação, 100 tentativas."
 - "Como está a evolução?"
 - "Quais tentativas da evolução o revisor não contou, e por quê?"
+
+- "Pare a execução local que acabei de iniciar."

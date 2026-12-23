@@ -1,0 +1,11 @@
+# Publish local process identity after signal readiness
+
+The frozen d51c8897f full run finishes 751/754. The local-stop failure is its early-stop assertion: the wrapper never records an exit after publishing its PID. A source-unchanged Mac control pauses just after that publication and reproduces the exact failure (/tmp/hydor-check-76v6m8va/run.log). The ordinary stop still passes.
+
+The local wrapper used to publish its PID before installing its signal handlers. Publish that same wrapper PID from the already created foreground shell instead, after the parent has installed its handlers. Keep the foreground command, existing interrupt/TERM/grace handling, pending-identity retry, process-identity checks and replacement-start fences. A permanent generated-file pause covers the vulnerable boundary without increasing deadlines. No untrusted or real process is signaled.
+
+The wrapper function is shared with SSH. Preserve its legacy PID behavior by default and opt only local starts into command-side publication. An intermediate uncommitted variant removed the shared publication and failed both SSH stand-ins (95/97): /tmp/hydor-check-i2ke3u2d/run.log. It is not acceptance. Its two leftover generated process groups were owner/path/identity/ancestry checked and stopped; /private/tmp/hydor-check-i2ke3u2d/owned-cleanup.json records no matching process remaining and no other process signaled. The corrected scoped version passes all 97 experiment cases and the rule suite: /tmp/hydor-check-02c220vo/run.log.
+
+The first scratch-only prototype injector mis-handled a literal dollar sequence and failed before exercising the intended change (/tmp/hydor-check-07j46ld8/run.log); exclude it from reproduction evidence. The corrected scratch prototype passes ordinary, early and replacement-safe stop (/tmp/hydor-check-bk3rg6hm/run.log). Actual source plus permanent regression, ownership, data isolation and guide checks pass /tmp/hydor-check-y0c83ri7/run.log.
+
+All jobs, profiles and file roots are generated. GPU use stays disabled; no real SSH, account, connection, Keychain, vault, review or installed app is touched. Windows runtime acceptance, clean Linux/current-package acceptance and the next full default run remain required. The d51 review archive retains the original full traces and seven passing packaged scenarios, not installation clearance.

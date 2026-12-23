@@ -612,3 +612,5 @@ Two-column PDF imports retain a large title beside smaller body text when the PD
 Long data-folder paths also keep a private terminal address, so shells still reconnect after a backend restart. A copied data folder gets its own terminal server.
 
 Local runs in separate Hydor data folders stay independent, even when the folder paths are long, and remain tracked after restarting the backend.
+
+Stopping a local run during startup waits briefly for its own shell to become ready. If startup is still pending, you can try stopping it again.

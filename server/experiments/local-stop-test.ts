@@ -25,6 +25,21 @@ fs.writeFileSync(path.join(bin, 'tmux'), [
   `exec ${quote(realTmux)} "\${args[@]}"`, '',
 ].join('\n'), { mode: 0o700 });
 process.env.PATH = bin + path.delimiter + process.env.PATH;
+const originalWrite = fs.writeFileSync;
+const earlyFiles = files(path.join(temp, 'early-run'));
+let paused = 0;
+fs.writeFileSync = ((...args: Parameters<typeof fs.writeFileSync>) => {
+  const [file, data, options] = args;
+  let body = data;
+  if (typeof file === 'string' && typeof body === 'string' && [earlyFiles.command, earlyFiles.wrapper].includes(file)) {
+    const publication = /(echo (?:\$\$|"\$PPID") >[^\n]*\n)/g;
+    const found = [...body.matchAll(publication)].length;
+    assert(found <= 1);
+    if (found) { paused++; body = body.replace(publication, '$1sleep 2\n'); }
+  }
+  return originalWrite(file, body, options);
+}) as typeof fs.writeFileSync;
+
 const id = randomUUID().replaceAll('-', '');
 const pause = () => new Promise(resolve => setTimeout(resolve, 50));
 try {
@@ -47,6 +62,7 @@ try {
   fs.writeFileSync(delay, 'fixture delay');
   const early = path.join(temp, 'early-run'), earlyId = randomUUID().replaceAll('-', '');
   await startLocal({ id: earlyId, folder: early, cwd: temp, command: 'echo delayed-fixture-ready; sleep 30', env: {} });
+  assert.equal(paused, 1, 'the fixture pauses after the actual PID publication');
   assert.equal(pidOf(early), null, 'the fixture deliberately pauses before publishing its wrapper PID');
   try {
     await stopLocal(earlyId, early, 0);
@@ -80,6 +96,7 @@ try {
     while (exitOf(early) === null && Date.now() < cleanup) await pause();
   }
 } finally {
+  fs.writeFileSync = originalWrite;
   await stopTmuxServer();
   fs.rmSync(temp, { recursive: true, force: true });
 }
