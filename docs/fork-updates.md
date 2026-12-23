@@ -117,3 +117,5 @@ Temporary-file cleanup fixtures must inspect the exact files used by their own r
 Store fixtures that expect a particular app's name must select its recorded identity rather than incidental creation order. Retain the valid different-first-row control and exact duplicate-folder assertions; see [store fixture identity](audits/store-fixture-identity.md).
 
 A fixture asserting one notification batch must supply one batch; retain separate streaming/rate-limit checks and the original line/event caps. See [notice batch fixture](audits/notice-batch-fixture.md).
+
+Scratch browser teardown requests graceful closure on its own profile connection and confirms the process close event before deleting that profile. Keep the bounded forced-exit fallback and original scan/download assertions; see [browser teardown evidence](audits/browser-profile-teardown.md).

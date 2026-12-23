@@ -102,14 +102,18 @@ const filesIn = (d: string) => fs.readdirSync(d).sort();
 async function scratchChrome(chrome: ReturnType<typeof findChromes>[number]) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-grab-chrome-'));
   const { proc, wsUrl } = await launchChrome(chrome, { userDataDir: profile, headless: true });
+  const gone = new Promise<boolean>((resolve) => proc.once('close', () => resolve(true)));
   const cdp = await Cdp.connect(wsUrl);
   return {
     cdp,
     end: async () => {
-      cdp.close();
-      const gone = new Promise((r) => proc.once('exit', r));
-      proc.kill('SIGKILL');
-      await Promise.race([gone, wait(5000)]);
+      try {
+        void cdp.send('Browser.close', {}, undefined, 5000).catch(() => {});
+        if (!(await Promise.race([gone, wait(5000).then(() => false)]))) {
+          proc.kill('SIGKILL');
+          assert(await Promise.race([gone, wait(5000).then(() => false)]), 'the generated browser must close before removing its profile');
+        }
+      } finally { cdp.close(); }
       fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
     },
   };
