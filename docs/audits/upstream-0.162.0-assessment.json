@@ -354,9 +354,12 @@
         "server/sessions-memory-test.ts",
         "server/sessions.ts"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-backend",
+      "evidence": [
+        "docs/audits/upstream-reading-dispositions.json",
+        "docs/audits/upstream-decisions.json"
+      ],
+      "reason": "Shared model selection and pending-child accounting fixes remain applicable. All original hunks reviewed; parent role additions and program approval gates preserved. Existing reproductions and regressions retained."
     },
     {
       "commit": "e5d5153a68b34f1dedfe112a5676196c43eb9ff4",
@@ -1073,9 +1076,12 @@
         "docs/install.md",
         "server/find/shipped-vectors.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-electron-path",
+      "evidence": [
+        "docs/audits/upstream-reading-dispositions.json",
+        "docs/audits/upstream-decisions.json"
+      ],
+      "reason": "Electron Dock-hide removal stays in retained source. Tauri already hides only its window and handles Reopen. Matching guide/install wording is retained; physical Dock acceptance remains open."
     },
     {
       "commit": "39034eb506f234210fde16cf2c085f94794a6da8",
@@ -1095,9 +1101,12 @@
         "website/i18n/zh.json",
         "website/src/index.html"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-site-copy",
+      "evidence": [
+        "docs/audits/upstream-reading-dispositions.json",
+        "docs/audits/upstream-decisions.json"
+      ],
+      "reason": "Marketing/metadata text only; executable scripts, resource/link attributes and JSON-LD other than description are unchanged."
     },
     {
       "commit": "9aae8fec4769099f70c033abd838956015b76ce8",
@@ -1466,9 +1475,12 @@
         "server/pages/page-editor-test.ts",
         "server/starts-test.ts"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-test-fixtures",
+      "evidence": [
+        "docs/audits/upstream-reading-dispositions.json",
+        "docs/audits/upstream-decisions.json"
+      ],
+      "reason": "Two test fixtures only; frozen calendar adapted in87505730f. Both suites pass in the retained full-suite baseline."
     },
     {
       "commit": "4c4278e3d621250f89ba4e007c569228b3341803",
@@ -1700,9 +1712,12 @@
       "files": [
         "README.md"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-readme-copy",
+      "evidence": [
+        "docs/audits/upstream-reading-dispositions.json",
+        "docs/audits/upstream-decisions.json"
+      ],
+      "reason": "README prose only; resource links are unchanged."
     },
     {
       "commit": "4d5900ac8d5587526f36ab75db7598d943dda79b",
@@ -2677,5 +2692,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 38
+  "runtimeCommitReviewsRemaining": 33
 }

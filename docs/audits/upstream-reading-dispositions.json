@@ -1,0 +1,19 @@
+{
+  "websiteCopyCommit": "39034eb506f234210fde16cf2c085f94794a6da8",
+  "scriptResourceAndLinkAttributesUnchanged": true,
+  "executableScriptsUnchanged": true,
+  "jsonLdEquivalentExceptDescription": true,
+  "readmeCopyCommit": "a5658cb62a9e719e20b691f9b046fa046a020d30",
+  "testOnlyCommit": "ec05e71fdb95860cf24d6f00a9c8fa6f66ab3536",
+  "electronCloseCommit": "c719043cd2d718dcbaebd9b89a67776a7e112952",
+  "physicalDockAcceptance": false,
+  "readmeLinksAndResourcesUnchanged": true,
+  "testOnlyPaths": [
+    "server/pages/page-editor-test.ts",
+    "server/starts-test.ts"
+  ],
+  "testOnlyAcceptance": "Both suites pass in retained e76b4712 full777-suite Linux run; calendar clock was adapted to the existing frozen browser clock in87505730f.",
+  "parentRuntimeCommit": "8ca9b501779d9474fda3a4531def1b3e42be6faf",
+  "parentRuntimeReview": "Read all four original diffs and compared current production code with the upstream candidate. Existing approval gates and task/internal sidebar additions are retained. The two regression suites are unchanged from the retained e76b4712 full-suite baseline; historical before/after reproductions are in upstream-decisions.json.",
+  "remainingUpstreamDispositions": 33
+}

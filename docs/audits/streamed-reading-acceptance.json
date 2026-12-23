@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "packagedSourceCommit": "35a459d74e10711f643a21d50da2ee73db032a0c",
+  "sourceChecks": {
+    "sourceCommit": "8f4ee71f7540fbe31e23728d598b8729aff54449",
+    "macTypes": true,
+    "macAffectedSuites": 93,
+    "linuxBuild": true,
+    "linuxTypes": true,
+    "linuxAffectedSuites": 93,
+    "onlySubsequentDelta": "The translation close fixture checks its captured dialog is detached rather than requiring every dialog on the page to close.",
+    "networkBrowserSelftestExcluded": true
+  },
+  "nativeScenariosPassed": [
+    "core workspace and scheduling",
+    "personal browser and reading workflows",
+    "streamed media menu",
+    "local Git and worktree terminals"
+  ],
+  "personalNative": {
+    "initial": "Reading menu timed out before any action request.",
+    "unchangedPackageDiagnosticPassed": true,
+    "cleanSourceRerunPassed": true,
+    "causeVerified": false,
+    "intermittentMenuReadinessResolved": false
+  },
+  "quotePanelCorrection": {
+    "before": "Hidden WebKit computed width zero for an open400px column and placed the question outside the viewport.",
+    "control": "Disabling motion in the generated diagnostic moved the same quoted question within the viewport.",
+    "fix": "Start column transitions only while the document is visible, matching the existing page-transition helper.",
+    "acceptance": "The unchanged quote assertion plus actual viewport-bounds assertion pass in the packaged native scenario."
+  },
+  "staticPackage": {
+    "agentToolFilesMatched": 36,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "sourceCommit": "35a459d74e10711f643a21d50da2ee73db032a0c",
+    "sourceArchiveSha256": "9e8db78d183ee9b474cbea78bc0ab88bdbbd2ac48aeca8fc13e903045525f46d",
+    "criticalHashes": 14,
+    "sourceFilesMatched": 7406,
+    "macMetadataFiles": 7406,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "installReady": false,
+    "installedApplicationChanged": false,
+    "liveHandoff": false
+  },
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/35a459d7",
+  "checksummedArtifacts": 27,
+  "fullDefaultSuiteBaseline": {
+    "sourceCommit": "e76b4712ba4d88f6129bb25b0794f4f0a9a2198d",
+    "passed": 777,
+    "excludedNeeds": 12,
+    "repeatedForThisBuild": false
+  },
+  "realDataCopied": false,
+  "installedApplicationChanged": false,
+  "liveHandoff": false,
+  "installReady": false,
+  "remaining": [
+    "intermittent reading-menu native fixture readiness",
+    "remaining browser image/file/AI/download and physical operations",
+    "wider source-security and upstream review",
+    "real providers and physical iPad/external-display/PWA",
+    "complete human recovery import and idle-review backup/handoff"
+  ]
+}
