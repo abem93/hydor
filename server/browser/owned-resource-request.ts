@@ -4,6 +4,7 @@ export interface ResourceTarget {
   send(method: string, params?: object, timeoutMs?: number): Promise<any>;
   on(method: string, fn: (params: any) => void): () => void;
   close(): Promise<void>;
+  onClose(fn: () => void): () => void;
 }
 export interface ResourceOptions {
   method?: string;
@@ -42,7 +43,9 @@ export function resourceRequester(open: () => Promise<ResourceTarget>, authorize
     let closed = false, stream: string | undefined, request: string | undefined, returned = false;
     let body: ReadableStreamDefaultController<Uint8Array> | undefined;
     const off: (() => void)[] = [];
-    let rejectResponse: (error: Error) => void = () => {};
+    let resolveResponse!: (response: Response) => void, rejectResponse!: (error: Error) => void;
+    const response = new Promise<Response>((resolve, reject) => {resolveResponse = resolve; rejectResponse = reject;});
+    void response.catch(() => {});
     const close = async () => {
       if (closed) return;
       closed = true;
@@ -63,14 +66,12 @@ export function resourceRequester(open: () => Promise<ResourceTarget>, authorize
     try {
       if (options.signal?.aborted) throw aborted();
       options.signal?.addEventListener('abort', stop, {once: true});
+      off.push(target.onClose(() => fail(new Error('The download browser has closed'))));
+      if (closed) return await response;
       await target.send('Page.enable');
       await target.send('Network.enable');
       await target.send('Emulation.setScriptExecutionDisabled', {value: true});
       if (Object.keys(extra).length) await target.send('Network.setExtraHTTPHeaders', {headers: extra});
-      let resolveResponse: (response: Response) => void = () => {};
-      const response = new Promise<Response>((resolve, reject) => {resolveResponse = resolve; rejectResponse = reject;});
-      // Setup and navigation may fail before this promise is returned.
-      void response.catch(() => {});
       let redirects = 0, responseStarted = false, latest = url;
       off.push(target.on('Fetch.authRequired', p => {
         void target.send('Fetch.continueWithAuth', {requestId: p.requestId, authChallengeResponse: {response: 'CancelAuth'}}).catch(fail);

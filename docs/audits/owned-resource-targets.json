@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "baseCommit": "42d92ca9996d74d32375a19e9c880a6f1cc7d313",
+  "sourceFiles": {
+    "server/browser/owned-resource-targets.ts": "ac1a89e6d4b7a573281611488acd608f12e79cf73467bd9fa5f7dd649a565b1c",
+    "server/browser/owned-resource-targets-test.ts": "04e9b52502d58ff44e8eb62452d70e715f708c952c054dc40d3dea50194b6880",
+    "server/browser/owned-resource-targets-chromium-test.ts": "9a9a43bdfb3b0fdcdc69469d02db409019827a824f9b640c48b5933310520c26",
+    "server/browser/owned-resource-host-test.ts": "cf2e276476429137420e2333fd0d292ad75e6a65e17d96e76997d406fbe07828",
+    "server/browser/owned-resource-request.ts": "02663c42629f049e540e92af7a7ba65acf0a1ee94edfb97cac2594310183fa01",
+    "server/browser/owned-resource-request-test.ts": "73f0f84d42ad75468f373b46b99c9ebeb6b40ef4f8e4e422688bb99b0c1a8e86",
+    "server/browser/owned-resource-chromium-test.ts": "d1f237ef23f54f6b9399d55653eb9693461d2e6c697873292a2587e9ef6df8ec",
+    "server/browser/session.ts": "c5a073d2b9d148310ed7129e4e146b12cc30ddbf64986f373aef66ccbb0e4bc6",
+    "server/browser/translate-test.ts": "490b2b68e39e0f68dadad718ee620d55c05c008bbd344055f1b081e0d4d719c5"
+  },
+  "macCheck": {
+    "types": true,
+    "browserSuitesPassed": 106,
+    "explicitLocalSelftestIncluded": true,
+    "log": "/tmp/hydor-check-mqnbx58f/run.log"
+  },
+  "beforeSignals": [
+    {
+      "log": "/tmp/hydor-check-4ji1e763/run.log",
+      "details": "/tmp/hydor-check-4ji1e763/tmp/hydor-check/20261223-135432-4356.log",
+      "failure": "Hidden Chromium targets arrived as type other and were discarded before the exact ownership check.",
+      "correction": "Check exact managed identities before the usual target-type filter."
+    },
+    {
+      "log": "/tmp/hydor-check-tjh8xr93/run.log",
+      "failure": "A close command rejected after target destruction was already confirmed.",
+      "correction": "Accept confirmed destruction while retaining browser shutdown for uncertain closure."
+    },
+    {
+      "log": "/tmp/hydor-check-p2_5g3i5/run.log",
+      "failure": "The existing translation fixture removed its temporary profile before Chromium stopped.",
+      "correction": "Await its own process exit and bounded asynchronous removal; all translation assertions retained.",
+      "commit": "9ef9717df"
+    }
+  ],
+  "verified": [
+    "At most12 reserved transfer targets, including creation in progress",
+    "Exact create-reply identity before classifying interleaved normal targets",
+    "Scripts disabled before hidden target resume; no adoption into tabs or frames",
+    "Fixed owned-mode/private-host availability and user authorization before allocation and after awaits",
+    "Only registered transfer sessions use the response handler; ordinary network guards retain their path",
+    "Detach identity, bounded late-event fencing, cancellation and shutdown before/after headers",
+    "Confirmed-destroyed closure remains local; unknown creation/closure stops the owned browser"
+  ],
+  "actualChromium": "Automatic hidden-target attachment, concurrent normal page separation, generated HttpOnly cookie continuity, capacity and cancellation cleanup; user document unchanged.",
+  "privateHostFixture": "Exercises actual Chromium host wiring without a process, real profile, native permission or Keychain.",
+  "linuxCheck": "pending clean committed source",
+  "nativePackagedAcceptance": false,
+  "apiRoutesAdded": false,
+  "nativePermissionsAdded": false,
+  "completeDownloadFeature": false,
+  "installedApplicationChanged": false,
+  "realDataCopied": false,
+  "liveHandoff": false,
+  "remaining": [
+    "Job-engine pause/resume/cancel/restart using the existing scheduler",
+    "Native macOS download quarantine/origin marking before completion",
+    "Existing scanner/prober/route and rendered UI integration",
+    "Exact-package acceptance and wider safety/upstream review",
+    "Physical/provider/iPad and complete human recovery/idle handoff"
+  ]
+}

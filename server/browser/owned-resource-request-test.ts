@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import {resourceRequester, type ResourceTarget, type ResourceOptions} from './owned-resource-request.ts';
 function fixture(o: {headCloseFails?: boolean; chunks?: object[]; redirect?: string; redirectRepeat?: boolean; hold?: boolean} = {}) {
   const events = new Map<string, (p: any) => void>();
+  const closedListeners = new Set<() => void>();
   const commands: {method: string; params: any}[] = [];
   let opened = 0, closed = 0, reads = 0, next = 0, destination = 'https://files.example/a.pdf';
   let rejectNavigation: (error: Error) => void = () => {};
   const emit = (p: object) => queueMicrotask(() => events.get('Fetch.requestPaused')?.({resourceType: 'Document', requestId: 'request', request: {url: destination}, ...p}));
   const target: ResourceTarget = {
+    onClose(fn) {closedListeners.add(fn); return () => {closedListeners.delete(fn);};},
     on(method, fn) {events.set(method, fn); return () => {events.delete(method);};},
     async send(method, params: any = {}) {
       commands.push({method, params});
@@ -23,7 +25,7 @@ function fixture(o: {headCloseFails?: boolean; chunks?: object[]; redirect?: str
     },
     async close() {closed++; rejectNavigation(new Error('Target closed')); if (o.headCloseFails) throw new Error('Generated lease release failure');},
   };
-  return {request: resourceRequester(async () => {opened++; return target;}, () => {}), target, commands, emit, opened: () => opened, closed: () => closed, reads: () => reads, navigationFailure: () => rejectNavigation(new Error('Navigation command expired'))};
+  return {request: resourceRequester(async () => {opened++; return target;}, () => {}), target, commands, emit, opened: () => opened, closed: () => closed, reads: () => reads, lost: () => {for (const fn of closedListeners) fn();}, navigationFailure: () => rejectNavigation(new Error('Navigation command expired'))};
 }
 const deadline = <T>(p: Promise<T>): Promise<T> => {
   let timer: ReturnType<typeof setTimeout>;
@@ -79,5 +81,17 @@ for (const options of invalidOptions) {
 }
 {
   const f = fixture({redirect: 'https://files.example/again', redirectRepeat: true}); await assert.rejects(deadline(f.request('https://files.example/a.pdf')), /redirected too many/); assert.equal(f.closed(), 1);
+}
+{
+  const f = fixture({hold: true}), request = f.request('https://files.example/a.pdf');
+  while (!f.commands.some(x => x.method === 'Page.navigate')) await new Promise(r => setTimeout(r, 0));
+  f.lost(); await assert.rejects(deadline(request), /browser has closed/); assert.equal(f.closed(), 1);
+}
+{
+  const f = fixture(), response = await f.request('https://files.example/a.pdf'); f.lost(); await assert.rejects(response.arrayBuffer(), /browser has closed/);
+}
+{
+  const f = fixture(); f.target.onClose = fn => {fn(); return () => {};};
+  await assert.rejects(deadline(f.request('https://files.example/a.pdf')), /browser has closed/); assert.equal(f.commands.length, 0); assert.equal(f.closed(), 1);
 }
 console.log('PASS owned resource transport: read-only commands, cookie/header isolation, authorization, redirects, no prefetch, abort/cancel, bounded empty/oversize chunks and lease cleanup.');

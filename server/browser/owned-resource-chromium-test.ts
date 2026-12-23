@@ -38,7 +38,7 @@ try {
     const request = resourceRequester(async (): Promise<ResourceTarget> => {
       const {targetId} = await cdp.send('Target.createTarget', {url: 'about:blank', background: true, hidden: true}); targets.add(targetId); opened++;
       const {sessionId} = await cdp.send('Target.attachToTarget', {targetId, flatten: true});
-      return {send: (m, p, ms) => cdp.send(m, p, sessionId, ms), on: (m, fn) => cdp.on(m, fn, sessionId), close: async () => {await cdp.send('Target.closeTarget', {targetId}); targets.delete(targetId); closed++;}};
+      return {onClose: fn => cdp.on('Target.detachedFromTarget', p => {if (p.sessionId === sessionId) fn();}), send: (m, p, ms) => cdp.send(m, p, sessionId, ms), on: (m, fn) => cdp.on(m, fn, sessionId), close: async () => {await cdp.send('Target.closeTarget', {targetId}); targets.delete(targetId); closed++;}};
     }, url => {if (new URL(url).origin !== origin) throw new Error('Generated destination refused');});
     let at = Date.now(); const response = await request(origin + '/slow');
     assert(Date.now() - at < 3000, 'Headers are returned before the seven-second generated file finishes');

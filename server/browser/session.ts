@@ -1,3 +1,5 @@
+import {OwnedResourceTargets} from './owned-resource-targets.ts';
+import {resourceRequester, type ResourceOptions} from './owned-resource-request.ts';
 import {prepareStreamInput} from './stream-input-ready.ts';
 // The browsers: one Chromium per profile (a fresh one shared by sessions, each in a browser context of
 // its own, or a named profile that keeps logins), and each session's browser in it: its tabs, who
@@ -93,6 +95,7 @@ function extensionsOf(profile: string): { id: string; path: string }[] {
 }
 
 export class Chromium {
+  private resourceTargets?: OwnedResourceTargets;
   private profileRemoved: Promise<void> = Promise.resolve();
   private extensionRuntime?:OwnedExtensionRuntime;
   private extensionActions?:OwnedExtensionActions;
@@ -108,6 +111,11 @@ export class Chromium {
   }
   async revokeOwnedExtension(id:string){await this.extensionRuntime?.revoke(id);}
   ownedExtensionId(id:string){return this.extensionRuntime?.runtimeId(id);}
+  async requestResource(url: string, authorize: (url: string) => void | Promise<void>, options: ResourceOptions = {}): Promise<Response> {
+    const check = () => {if (!this.resourceTargets || !this.ownedZoom || this.closed) throw new HttpError(409, 'Downloads need the owned browser');};
+    check();
+    return resourceRequester(() => this.resourceTargets!.open(), async destination => {check(); await authorize(destination); check();})(url, options);
+  }
   readonly pageZoom=new OwnedPageZoom();
   get ownedZoom() {return !this.native&&this.profile===BROWSING_PROFILE&&process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&process.env.HYDOR_OWNED_BROWSER==='streamed'&&process.connected===true;}
   readonly cdp: Cdp;
@@ -143,6 +151,7 @@ export class Chromium {
     private readonly stopped: Promise<void> = Promise.resolve(),
   ) {
     this.cdp = cdp;
+    if (this.ownedZoom) this.resourceTargets = new OwnedResourceTargets(cdp, () => this.gone());
     cdp.onClose(() => this.gone());
     proc.on('exit', () => this.gone());
   }
@@ -261,6 +270,7 @@ export class Chromium {
       t.owner.changed();
     });
     this.cdp.on('Target.targetDestroyed', (p) => {
+      this.resourceTargets?.destroyed(p.targetId);
       const t = this.tabs.get(p.targetId);
       if (t) this.dropTab(t);
     });
@@ -350,6 +360,7 @@ export class Chromium {
     }
     const info = p.targetInfo;
     const s = new CdpSession(this.cdp, p.sessionId);
+    if (this.resourceTargets && (await this.resourceTargets.attached(info.targetId, s) || this.closed)) return;
     if (info.type !== 'page') {
       await s.send('Runtime.runIfWaitingForDebugger').catch(() => {});
       return;
@@ -441,6 +452,7 @@ export class Chromium {
   }
 
   private detached(sessionId: string, targetId?: string) {
+    this.resourceTargets?.detached(sessionId, targetId);
     this.cdp.dropSession(sessionId);
     const t = this.sessions.get(sessionId);
     this.sessions.delete(sessionId);
@@ -524,6 +536,7 @@ export class Chromium {
 
   /** The guard: each request goes on, or fails before it leaves (answered where it was paused: the browser, or a tab). */
   private async paused(p: any, sid?: string) {
+    if (this.resourceTargets?.ownsSession(sid)) return;
     const tab = (p.frameId ? this.frames.get(p.frameId) : undefined) ?? (sid ? this.sessions.get(sid) : undefined);
     const policy = tab ? ownerOf(tab).policy() : globalPolicy();
     let why: string | null = null;
@@ -650,6 +663,7 @@ export class Chromium {
   gone() {
     if (this.closed) return;
     this.closed = true;
+    this.resourceTargets?.shutdown();
     this.cdp.close();
     try {
       this.proc.kill('SIGKILL');
