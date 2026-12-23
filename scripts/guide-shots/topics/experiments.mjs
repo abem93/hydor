@@ -2,7 +2,7 @@
 // hyperparameters, New run and New sweep, a run's page, Compare, an evaluation, an evolution, a results table and Where runs go.
 // The demo's three experiments of a dense retriever, its evaluation and its finished evolution (demo.mjs) are what they show;
 // every run is a few lines of Python or awk on the CPU, and the GPUs are made up (run.mjs).
-export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWith }) => {
+export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWith, session }) => {
   /** Waits for the demo's own runs to end: they take a few seconds. */
   const quiet = async (ctx) => {
     for (let i = 0; i < 90; i++) {
@@ -34,10 +34,72 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWi
 
   return [
     {
+      // Show the launches in one reply, without submitting work to the real queue.
+      id: 'experiments-session',
+      height: 1020,
+      async take(p, ctx) {
+        const now = Date.now();
+        const runs = ['Short queries', 'Long queries', 'Passages', 'Articles', 'Baseline'].map((label, i) => ({
+          id: 'a0010' + i, name: 'Retriever | ' + label, status: ['running', 'running', 'waiting', 'waiting', 'done'][i],
+          startedAt: now - (6 - i) * 60_000,
+          why: i === 2 || i === 3 ? 'Waiting for one of your runs without a GPU to end.' : undefined,
+        }));
+        const items = [
+          { kind: 'user', text: 'Compare the retrievers and tell me which runs are still waiting.' },
+          ...runs.map((r) => ({ kind: 'tool', tool: { name: 'mcp__hydor__experiment_run', category: 'other', status: 'ok', title: r.name, output: JSON.stringify({ id: r.id, name: r.name }) } })),
+          { kind: 'assistant', text: 'The baseline finished. Two runs are still waiting.' },
+          { kind: 'turn', status: 'completed', durationMs: 5000 },
+        ].map((item, seq) => ({ ...item, seq, id: 'comparison' + seq, ts: now - 10_000 + seq * 1000 }));
+        // Ignore the demo transcript's live edits. Its turn end would replace the second
+        // launch in the mocked timeline, splitting the group in the first capture.
+        await p.initScript(`(() => {
+          const on = Object.getOwnPropertyDescriptor(WebSocket.prototype, 'onmessage');
+          Object.defineProperty(WebSocket.prototype, 'onmessage', { ...on, set(fn) {
+            on.set.call(this, fn && function (ev) {
+              const update = JSON.parse(ev.data);
+              if (update.t !== 'items' || update.key !== ${JSON.stringify(ctx.sessions.pretrain.key)}) fn.call(this, ev);
+            });
+          }});
+        })();`);
+        p.routes.unshift(
+          { test: /\/api\/sessions\/[^/]+\/timeline\b/, handler: async () => ({ json: { items, total: items.length, start: 0 } }) },
+          { test: /\/api\/experiments\/runs\/a0010\d/, handler: async (req) => ({ json: { run: runs.find((r) => new URL(req.url).pathname.endsWith('/' + r.id)) } }) },
+        );
+        await ctx.go(session(ctx, 'pretrain'), { settle: 1900 });
+        await p.waitFor("document.querySelector('.turn-runs .tr-counts')?.textContent.includes('2 running')");
+        await p.eval("document.querySelector('.turn-runs details').open = true");
+        await p.waitFor("document.querySelectorAll('.turn-runs details[open] .tr-row').length === 5");
+        await sleep(450);
+        await p.park();
+        return p.shot(ctx.file, { clip: await around(p, ['.turn-runs:has(details[open])'], 12) });
+      },
+    },
+    {
       id: 'experiments-overview',
       height: 760,
       async take(p, ctx) {
+        // The demo's short CPU jobs have already finished. Illustrate the queue with those
+        // records so the overview shows more than a single Finished section.
+        await quiet(ctx);
+        const { runs } = await ctx.api('GET', '/api/experiments/runs?limit=500');
+        const { spaces } = await ctx.api('GET', '/api/projects');
+        const thesis = spaces.find((s) => s.name === 'Thesis');
+        const sample = runs.map((r, i) => {
+          if (i >= 5) return r;
+          const now = Date.now();
+          const status = ['running', 'running', 'waiting', 'failed', 'queued'][i];
+          const running = status === 'running';
+          return {
+            ...r, status, project: i === 1 || i === 4 ? thesis?.id : r.project,
+            startedAt: running ? now - 720000 : undefined, endedAt: undefined,
+            why: i === 2 ? 'Waiting for a GPU with 16 GB free.' : i === 3 ? 'Not enough GPU memory.' : undefined,
+            gpus: 1, gpuIds: running ? [i] : [],
+            metrics: running ? { ...r.metrics, progress: { done: i ? 32 : 68, total: 100, at: now } } : undefined,
+          };
+        });
+        p.routes.unshift({ test: /\/api\/experiments\/runs\?/, handler: async () => ({ json: { runs: sample } }) });
         await open(p, ctx, '/experiments');
+        await p.waitFor("document.querySelectorAll('.xpo-block[data-scope=running] .xpr-progress').length === 2");
         return p.shot(ctx.file, await full(p));
       },
     },
@@ -46,6 +108,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWi
       height: 860,
       async take(p, ctx) {
         await open(p, ctx, '/experiments?e=dense-retriever-hardneg&tab=runs');
+        await p.click(button('Table'), { wait: 400 });
         return p.shot(ctx.file, { clip: await main(p, await tableBottom(p)) });
       },
     },
@@ -85,6 +148,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWi
       async take(p, ctx) {
         const run = await runOf(ctx, 'dense-retriever-hardneg', 1);
         await open(p, ctx, `/experiments/${run.id}`);
+        await p.eval(`[...document.querySelectorAll('main details')].find((e) => e.querySelector('summary')?.textContent.trim() === 'Reproducibility').open = true`);
         await p.eval(`([...document.querySelectorAll('main h2, main h3, main div')].find((e) => e.children.length === 0 && e.textContent.trim() === 'Details'))?.scrollIntoView({ block: 'start' })`);
         await sleep(800);
         const details = await p.box(`js:([...document.querySelectorAll('main h2, main h3, main div')].find((e) => e.children.length === 0 && e.textContent.trim() === 'Details'))`);
@@ -127,8 +191,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWi
       height: 1300,
       async take(p, ctx) {
         await open(p, ctx, '/experiments?e=dense-retriever-lr-sweep&tab=runs');
-        await p.click(tag('[aria-label="This experiment"]'), { wait: 500 });
-        await p.click(anyButton('Make a table'), { wait: 1500 });
+        await p.click(button('Make a table'), { wait: 1500 });
         for (const c of ['params', 'train_examples', 'train_loss', 'dev_ndcg@10', 'test_ndcg@10']) await p.click(`js:[...document.querySelectorAll('[role="dialog"] button')].find((b) => b.textContent.trim().startsWith(${JSON.stringify(c)}))`, { wait: 250 });
         await p.eval(`(() => { const sel = [...document.querySelectorAll('[role="dialog"] select')].find((x) => [...x.options].some((o) => o.text === 'A row per value of lr')); if (!sel) return; const o = [...sel.options].find((o) => o.text === 'A row per value of lr'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(sel, o.value); sel.dispatchEvent(new Event('change', { bubbles: true })); })()`);
         await sleep(800);

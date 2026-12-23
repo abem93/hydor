@@ -1,0 +1,39 @@
+/* Keep the shared tabs' automatic overflow menu and measurement at narrow widths. */
+.inbox-types[role=tablist] > button {
+  height: 32px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--fg-2);
+}
+.inbox-types[role=tablist] > button:hover { background: var(--bg-2); }
+.inbox-types[role=tablist] > button[aria-selected=true] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.inbox-types[role=tablist] > button[aria-selected=true] > .absolute { display: none; }
+
+/* In a focused reader the card's warning icon is enough. Keep all the controls on the session card. */
+.inbox-inspector > .anim-pop {
+  box-shadow: none;
+  border-color: var(--line-2);
+}
+.inbox-inspector > .anim-pop > :first-child {
+  padding-block: 12px;
+  background: var(--bg-1);
+}
+.inbox-inspector > .anim-pop > :first-child > .truncate {
+  white-space: normal;
+  font-weight: 600;
+  font-size: 15px;
+}
+.inbox-inspector .press {
+  height: auto;
+  min-height: 32px;
+  max-width: 100%;
+  white-space: normal;
+  padding-block: 6px;
+}
+@media (max-width: 767px) {
+  .inbox-inspector .press { min-height: 42px; }
+  .inbox-inspector :is(textarea, input:not([type=radio], [type=checkbox])) { font-size: 16px; }
+}

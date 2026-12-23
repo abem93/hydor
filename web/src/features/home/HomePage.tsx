@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSearch } from 'wouter';
-import { ArrowUp, ChevronRight, CircleHelp, Folder, GitBranch, MonitorUp, Paperclip, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, ChevronDown, ChevronRight, CircleHelp, Folder, GitBranch, Lightbulb, SlidersHorizontal, X } from 'lucide-react';
 import { startTour } from '../tour/Tour';
 import { clearSuggestionDraft, suggestionDraft } from '../suggestions/draft';
 import type { CompletionRule } from '@shared/suggestions';
@@ -25,9 +25,10 @@ import { agentKey, lastAgent, parseAgentKey, picksAt, placePicks, placeRecord, s
 import { isAdminNow, toast, toastError, useApp, useAppSettings, useIsAdmin, useSessions, useUI } from '../../lib/store';
 import { AgentIcon } from '../../components/AgentIcon';
 import { EffortPicker, findModel, ModelPicker, ModePicker, nextMode, useCatalog } from '../../components/AgentPickers';
-import { AttachmentList } from '../../components/Attachments';
+import { AddButton, AttachmentList } from '../../components/Attachments';
 import { cx, IconButton, Popover, SettingChip, SettingLayout, SheetsOnPhone, Switch, useIsMobile } from '../../components/ui';
 import { NavButton } from '../layout/PageHeader';
+import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { ActivityText, folderName, sortActive } from '../sessions/SessionList';
 import { TodayStrip } from '../stats/StatsPage';
 import { LimitBanner } from '../usage/LimitReset';
@@ -41,6 +42,7 @@ import { Away } from './Away';
 import { machineId } from '../../lib/machine';
 import { FeatureComposerButtons, FeatureStartOptions } from '../registry';
 import { taskFolderFor, useAssistantDefaults, useTaskFolder, WorkFolderChip } from '../assistants/start';
+import { StartAssistantPicker, useStartAssistant } from '../assistants/AssistantPicker';
 import { useAutoModel } from '../assistants/autoModel';
 import { assistantIn, useAssistants } from '../assistants/state';
 import { NewSpaceDialog } from '../spaces/parts';
@@ -108,6 +110,7 @@ function MoreOptions({ changed, title, children }: { changed: string[]; title: s
       <SettingChip
         ref={ref}
         label="Options"
+        className="max-md:min-h-11 max-md:gap-1 max-md:px-1.5 max-md:[&>svg]:hidden"
         icon={<SlidersHorizontal size={14} />}
         value={changed.length ? changed.join(' · ') : 'Options'}
         title={title}
@@ -127,8 +130,8 @@ function MoreOptions({ changed, title, children }: { changed: string[]; title: s
  * what was picked there last time (kept on the server, so on any device): the program with its model, effort and
  * permissions, the agent, memory, a spending cap, Confidential and the worktree switch; a place where nothing was
  * picked yet opens with the defaults (lib/start.ts placePicks). Picking another place opens the box again there
- * (`onPlace`: it starts over, with what was written). One row under the box shows who does the work, where and as
- * which agent; the rest wait under Options, whose chip names any of them set away from the usual. What is written,
+ * (`onPlace`: it starts over, with what was written). The toolbar shows the folder, program (on desktop) and model.
+ * Options holds the program, agent and other settings. What is written,
  * attached and set for this task alone waits in the box while you are on other pages (lib/drafts.ts).
  */
 function StartComposer({
@@ -400,7 +403,7 @@ function StartComposer({
     const el = ta.current;
     if (!el) return;
     el.style.height = '0px';
-    el.style.height = `${Math.min(Math.max(el.scrollHeight, 84), Math.round(window.innerHeight * 0.4))}px`;
+    el.style.height = `${Math.min(Math.max(el.scrollHeight, 104), Math.round(window.innerHeight * 0.4))}px`;
   }, [text]);
   // What waited in the box (or a link's prompt) goes on from its end.
   useLayoutEffect(() => {
@@ -647,7 +650,27 @@ function StartComposer({
   };
   // Confidential with no model on this computer can't start: its option says how to get one.
   const ready = !!cwd && !notSetUp && !noModel && !(confidential && local && !local.models.length);
-  const iconBtn = 'shrink-0 rounded-lg p-2 text-fg-3 transition-colors hover:bg-bg-2 hover:text-fg';
+  const assistant = useStartAssistant({ value: extra, onChange: onExtra });
+  const programPicker = (
+    <AgentPicker label="Runs on" agent={agent} acpId={acpId} acpList={acpList ?? []} onPick={(a, id) => (touch(), chooseAgent(a, id))} localOnly={confidential} badge={cloud.badge} more={cloud.more} />
+  );
+  const options = (
+    <SettingLayout.Provider value="bare">
+      <SheetsOnPhone.Provider value>
+        <span data-tour="pickers" className="ml-auto flex min-w-0 max-w-48 items-center [&>button]:shrink">
+          {mobile && cloud.badge}
+          <MoreOptions changed={changed} title={optionsTitle}>
+            {programPicker}
+            <StartAssistantPicker {...assistant} />
+            <EffortPicker label="Effort" agent={agent} acp={acpId ?? undefined} model={effortModel} value={effort} onChange={(v) => (touch(), setEffort(v), keepRun({ effort: v }))} />
+            <ModePicker label="Permissions" agent={agent} acp={acpId ?? undefined} value={mode} onChange={(v) => (touch(), setMode(v), keepRun({ mode: v }))} />
+            {accounts.length > 1 && <AccountPicker accounts={accounts} value={acct} automatic={autoSwitch !== false} onChange={(id) => (setAccount(id), keepRun({ account: id }))} />}
+            <FeatureStartOptions part="rest" value={extra} cwd={cwd} onChange={onExtra} />
+          </MoreOptions>
+        </span>
+      </SheetsOnPhone.Provider>
+    </SettingLayout.Provider>
+  );
   return (
     <div>
       <NewSpaceDialog open={newSpace} onClose={() => setNewSpace(false)} onMade={pickSpace} />
@@ -679,9 +702,10 @@ function StartComposer({
       <div
         data-tour="composer"
         className={cx(
-          'relative rounded-[22px] border bg-panel shadow-[0_8px_30px_rgba(0,0,0,0.10)] transition-colors',
+          '@container relative rounded-[20px] border bg-panel shadow-[0_6px_24px_rgb(0_0_0/0.08)] focus-within:ring-3',
+          '[html:not([data-motion=off])_&]:transition-[border-color,box-shadow] [html:not([data-motion=off])_&]:duration-200',
           // Confidential: a calm tint, as in its session.
-          confidential ? 'border-ok/45 focus-within:border-ok/70' : 'border-line-2 focus-within:border-accent/50',
+          confidential ? 'border-ok/50 focus-within:border-ok focus-within:ring-ok/10' : 'border-line-2 focus-within:border-accent/70 focus-within:ring-accent/8',
         )}
         onDragOver={(e) => e.dataTransfer.types.includes('Files') && e.preventDefault()}
         onDrop={(e) => {
@@ -733,112 +757,96 @@ function StartComposer({
             attach(files);
           }}
           placeholder="Describe a task or ask a question"
-          className="block w-full resize-none bg-transparent px-5 pt-4 pb-2 text-[15.5px] leading-relaxed outline-none placeholder:text-fg-3 focus-visible:outline-none"
+          aria-label="Describe a task or ask a question"
+          className="block w-full resize-none bg-transparent px-4 pt-5 pb-2 text-base leading-relaxed caret-accent outline-none placeholder:text-fg-3 focus-visible:outline-none md:px-5"
         />
         {words.overlay}
-        <div className="flex items-center gap-0.5 px-2.5 pb-2.5">
-          <button className={iconBtn} onClick={() => fileRef.current?.click()} title="Attach files" aria-label="Attach files">
-            <Paperclip size={17} />
-          </button>
-          {canCaptureScreen() && (
-            <button
-              className={iconBtn}
-              onClick={async () => {
-                const f = await captureScreen();
-                if (f) attach([f]);
-              }}
-              title="Attach a screenshot of a screen, window or tab"
-              aria-label="Attach a screenshot"
-            >
-              <MonitorUp size={17} />
-            </button>
-          )}
-          <FeatureComposerButtons insert={insertText} confidential={confidential} />
-          <input
-            ref={fileRef}
-            type="file"
-            multiple
-            hidden
-            onChange={async (e) => {
-              if (e.target.files) await attach(e.target.files);
-              e.target.value = '';
-            }}
-          />
-          <span className="flex-1" />
-          <button
-            onClick={start}
-            disabled={!ready}
-            title="Start (Enter)"
-            aria-label="Start"
-            className={cx(
-              // A round arrow on phones.
-              'group inline-flex h-9 shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full pr-3 pl-3.5 text-[13.5px] font-medium transition duration-150 active:scale-95 max-md:w-9 max-md:px-0',
-              ready ? 'bg-accent text-accent-fg' : 'bg-bg-3 text-fg-3',
-              ready && 'hover:opacity-90',
-            )}
-          >
-            <span className="max-md:hidden">Start</span>
-            <span className={cx('ico', ready && 'ico-rise')}>
-              <ArrowUp size={16} strokeWidth={2.4} />
+        {folderFits && (
+          <div className="px-3 pb-2">
+            <span title="The session starts in this folder of the sidebar" className="inline-flex h-8 max-w-[min(100%,18rem)] min-w-0 shrink-0 items-center gap-1.5 rounded-lg bg-bg-2 pr-1 pl-2 text-[13px] text-fg-2">
+              <Folder size={14} className="shrink-0 text-fg-3" />
+              <span className="truncate" translate="no">
+                {tr(`In folder ${inFolder!.name}`)}
+              </span>
+              <button type="button" aria-label="Don’t start in the folder" title="Don’t start in the folder" onClick={() => setBoxFolder(undefined)} className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-fg-3 hover:bg-fg/10 hover:text-fg">
+                <X size={13} />
+              </button>
             </span>
-          </button>
-        </div>
-        {/* Who does the work, where and as which assistant; the rest under Options. Each opens from the bottom on a phone. */}
+          </div>
+        )}
         <SettingLayout.Provider value="bare">
           <SheetsOnPhone.Provider value>
-            <div data-tour="start-bar" className="flex flex-wrap items-center gap-0.5 rounded-b-[21px] border-t border-line bg-bg-1/70 px-2 py-1.5">
-              <AgentPicker label="Runs on" agent={agent} acpId={acpId} acpList={acpList ?? []} onPick={(a, id) => (touch(), chooseAgent(a, id))} localOnly={confidential} badge={cloud.badge} more={cloud.more} />
-              <ModelPicker label="Model" agent={agent} acp={acpId ?? undefined} value={model} onChange={(v) => (touch(), setModel(v), keepRun({ model: v }))} localOnly={confidential} auto={autoHint} />
-              <WorkFolderChip
-                value={cwd}
-                task={task}
-                note={!task && repo && worktree ? 'new worktree' : undefined}
-                onFolder={(p) => enterPlace({ cwd: p, task: false, space: null })}
-                onTask={() => enterPlace({ task: true, space: null })}
-                space={space}
-                spaces={spaces}
-                onSpace={pickSpace}
-                onNewSpace={() => setNewSpace(true)}
-              >
-                {!task && repo && (
-                  <label
-                    title={`A branch and folder of its own, from ${repo.branch}`}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 hover:bg-bg-2 max-sm:py-2.5"
-                  >
-                    <GitBranch size={15} className="shrink-0 text-fg-3" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13.5px] text-fg">
-                        New worktree{' '}
-                        <span className="text-[12px] text-fg-3">
-                          from <span translate="no">{repo.branch}</span>
+            <div data-tour="start-bar" className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 px-2.5 pb-2.5 @min-[620px]:flex @min-[620px]:px-3 @min-[620px]:pb-3">
+              <div className="flex shrink-0 items-center gap-1 [&>button:first-child]:bg-bg-2 [&>button:first-child:hover]:bg-bg-3 max-md:[&>button]:size-11">
+                <AddButton
+                  onFiles={() => fileRef.current?.click()}
+                  onScreen={canCaptureScreen() ? async () => {
+                    const file = await captureScreen();
+                    if (file) attach([file]);
+                  } : undefined}
+                />
+                <FeatureComposerButtons insert={insertText} confidential={confidential} />
+                <input
+                  ref={fileRef}
+                  type="file"
+                  multiple
+                  hidden
+                  onChange={async (e) => {
+                    if (e.target.files) await attach(e.target.files);
+                    e.target.value = '';
+                  }}
+                />
+              </div>
+              <div className="order-first col-span-full flex w-full min-w-0 items-center gap-1 @min-[620px]:order-none @min-[620px]:mx-1 @min-[620px]:w-auto @min-[620px]:border-l @min-[620px]:border-line-2 @min-[620px]:pl-1 [&>button]:shrink max-md:[&>button]:min-h-11">
+                <WorkFolderChip
+                  value={cwd}
+                  task={task}
+                  note={!task && repo && worktree ? 'new worktree' : undefined}
+                  onFolder={(p) => enterPlace({ cwd: p, task: false, space: null })}
+                  onTask={() => enterPlace({ task: true, space: null })}
+                  space={space}
+                  spaces={spaces}
+                  onSpace={pickSpace}
+                  onNewSpace={() => setNewSpace(true)}
+                >
+                  {!task && repo && (
+                    <label
+                      title={`A branch and folder of its own, from ${repo.branch}`}
+                      className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 hover:bg-bg-2 max-sm:py-2.5"
+                    >
+                      <GitBranch size={15} className="shrink-0 text-fg-3" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[13.5px] text-fg">
+                          New worktree{' '}
+                          <span className="text-[12px] text-fg-3">
+                            from <span translate="no">{repo.branch}</span>
+                          </span>
                         </span>
+                        <span className="block truncate text-[11.5px] text-fg-3">{`A new branch, in a copy of ${folderName(repo.repo, home)}`}</span>
                       </span>
-                      <span className="block truncate text-[11.5px] text-fg-3">{`A new branch, in a copy of ${folderName(repo.repo, home)}`}</span>
-                    </span>
-                    <Switch on={worktree} label="Work in a new worktree" onChange={(v) => (touch(), setWorktree(v), saveStart({ worktree: v }))} />
-                  </label>
+                      <Switch on={worktree} label="Work in a new worktree" onChange={(v) => (touch(), setWorktree(v), saveStart({ worktree: v }))} />
+                    </label>
+                  )}
+                </WorkFolderChip>
+                {!mobile && programPicker}
+                <ModelPicker label="Model" agent={agent} acp={acpId ?? undefined} value={model} onChange={(v) => (touch(), setModel(v), keepRun({ model: v }))} localOnly={confidential} auto={autoHint} />
+              </div>
+              {options}
+              <button
+                onClick={start}
+                disabled={!ready}
+                title="Start (Enter)"
+                aria-label="Start"
+                className={cx(
+                  'group press inline-flex h-9 shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-[10px] px-3.5 text-[13.5px] font-semibold max-md:ml-1 max-md:size-11 max-md:px-0',
+                  ready ? 'bg-accent bg-linear-to-br from-white/10 to-transparent text-accent-fg shadow-sm hover:brightness-105' : 'bg-bg-3 text-fg-3',
                 )}
-              </WorkFolderChip>
-              {folderFits && (
-                <span title="The session starts in this folder of the sidebar" className="inline-flex h-8 max-w-[min(100%,18rem)] min-w-0 shrink-0 items-center gap-1.5 rounded-lg bg-bg-2 pr-1 pl-2 text-[13px] text-fg-2">
-                  <Folder size={14} className="shrink-0 text-fg-3" />
-                  <span className="truncate" translate="no">
-                    {tr(`In folder ${inFolder!.name}`)}
-                  </span>
-                  <button type="button" aria-label="Don’t start in the folder" title="Don’t start in the folder" onClick={() => setBoxFolder(undefined)} className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-fg-3 hover:bg-fg/10 hover:text-fg">
-                    <X size={13} />
-                  </button>
+              >
+                <span className="max-md:hidden">Start</span>
+                <span className={cx('ico', ready && 'ico-rise')}>
+                  <ArrowUp size={16} strokeWidth={2.4} />
                 </span>
-              )}
-              <FeatureStartOptions part="lead" value={extra} cwd={cwd} onChange={onExtra} />
-              <span data-tour="pickers" className="ml-auto flex min-w-0">
-                <MoreOptions changed={changed} title={optionsTitle}>
-                  <EffortPicker label="Effort" agent={agent} acp={acpId ?? undefined} model={effortModel} value={effort} onChange={(v) => (touch(), setEffort(v), keepRun({ effort: v }))} />
-                  <ModePicker label="Permissions" agent={agent} acp={acpId ?? undefined} value={mode} onChange={(v) => (touch(), setMode(v), keepRun({ mode: v }))} />
-                  {accounts.length > 1 && <AccountPicker accounts={accounts} value={acct} automatic={autoSwitch !== false} onChange={(id) => (setAccount(id), keepRun({ account: id }))} />}
-                  <FeatureStartOptions part="rest" value={extra} cwd={cwd} onChange={onExtra} />
-                </MoreOptions>
-              </span>
+              </button>
             </div>
           </SheetsOnPhone.Provider>
         </SettingLayout.Provider>
@@ -863,52 +871,59 @@ function StartComposer({
           </button>
         </div>
       )}
-      {!mobile && (
-        <div data-tour="home-hint" className="mt-2.5 text-center text-[12px] text-fg-3">
-          Enter to start · Shift+Enter for a new line
-        </div>
-      )}
-      {/* What happened since your last visit: folded to a line, open when something waits on you; gone when there is nothing. */}
-      <Away />
-      {/* Examples, your apps and an automation while the box is empty (until hidden), leaning towards code in a code folder. */}
-      {startersOn && !text.trim() && !atts.length && <Starters place={!task && repo ? 'code' : space ? 'project' : 'any'} onFill={fill} />}
+      <RecentSessions>
+        {startersOn && !text.trim() && !atts.length && <Starters place={!task && repo ? 'code' : space ? 'project' : 'any'} onFill={fill} />}
+      </RecentSessions>
     </div>
   );
 }
 
-/** Phones have no sidebar on screen: the latest sessions sit under the composer. */
-function RecentSessions() {
+/** Keep the three latest conversations within reach, with active sessions first. */
+function RecentSessions({ children: starters }: { children: ReactNode }) {
   const mobile = useIsMobile();
   const { byKey, order } = useSessions();
-  const home = useApp((s) => s.boot?.home);
-  const all = order.map((k) => byKey[k]).filter((s) => s && !s.archived && !s.subagentOf);
-  const list = [...sortActive(all.filter((s) => activityOf(s))), ...all.filter((s) => !activityOf(s))].slice(0, 6);
-  if (!list.length) return null;
+  const list = useMemo(() => {
+    // The sidebar pins some sessions first. Here the last activity decides.
+    const visible = order.map((k) => byKey[k]).filter((s) => s && !s.archived && !s.subagentOf);
+    const active = sortActive(visible.filter((s) => activityOf(s)));
+    const recent = visible.filter((s) => !activityOf(s)).sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
+    return [...active, ...recent].slice(0, 3);
+  }, [byKey, order]);
   return (
-    <div data-tour="recent" className="mt-10">
-      <div className="mb-2 flex items-center justify-between px-1">
-        <h2 className="text-[13px] font-medium text-fg-3">Recent</h2>
-        <button className="flex items-center gap-0.5 text-[13px] text-fg-3 hover:text-fg" onClick={() => useUI.getState().set(mobile ? { drawerOpen: true } : { sideOpen: true })}>
-          All sessions <ChevronRight size={14} />
-        </button>
-      </div>
-      <div className="overflow-hidden rounded-2xl border border-line bg-panel">
+    <>
+      <div data-tour="recent" className="mt-6 empty:hidden">
+        <Away
+          heading={list.length > 0 && (
+            <h2 className="shrink-0 text-[14px] font-semibold">
+              <button className="press flex min-h-10 items-center gap-1 hover:text-accent" title="All sessions" onClick={() => useUI.getState().set(mobile ? { drawerOpen: true } : { sideOpen: true })}>
+                Recent sessions <ChevronRight size={14} className="text-fg-3" />
+              </button>
+            </h2>
+          )}
+        />
         {list.map((s) => (
-          <button key={s.key} onClick={() => openSession(s.key)} className="flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left last:border-0 active:bg-bg-2">
-            <AgentIcon agent={s.agent} name={s.acpName} size={16} />
-            <span className="min-w-0 flex-1">
-              <span translate="no" className="block truncate text-[14.5px]">
-                {s.title}
-              </span>
-              <span className="mt-0.5 flex text-[12.5px] text-fg-3">
-                {activityOf(s) ? <ActivityText s={s} /> : <span className="truncate">{folderName(s.cwd, home)} · {timeAgo(s.updatedAt)}</span>}
-              </span>
+          <button key={s.key} onClick={() => openSession(s.key)} className="group flex min-h-12 w-full items-center gap-3 border-t border-line px-1 text-left text-fg-2 hover:bg-bg-1 hover:text-fg">
+            <AgentIcon agent={s.agent} name={s.acpName} size={16} className="shrink-0" />
+            <span translate="no" className="min-w-0 flex-1 truncate text-[14px]">{s.title}</span>
+            <span className="max-w-[38%] truncate text-xs text-fg-3">
+              {activityOf(s) ? <ActivityText s={s} row /> : timeAgo(s.updatedAt)}
             </span>
-            <ChevronRight size={16} className="shrink-0 text-fg-3" />
+            <ArrowUpRight size={15} className="shrink-0 text-fg-3 group-hover:text-accent max-sm:hidden" />
           </button>
         ))}
       </div>
-    </div>
+      <div data-tour="today" className="mt-3 flex justify-center empty:hidden">
+        <TodayStrip />
+      </div>
+      {starters && (list.length ? (
+        <details className="group/ideas mt-2">
+          <summary className="mx-auto flex min-h-10 w-fit cursor-pointer list-none items-center gap-1.5 text-[13px] text-fg-3 hover:text-fg">
+            <Lightbulb size={15} /> Starter ideas <ChevronDown size={14} className="group-open/ideas:rotate-180" />
+          </summary>
+          {starters}
+        </details>
+      ) : starters)}
+    </>
   );
 }
 
@@ -966,12 +981,13 @@ export function HomePage() {
   const [round, setRound] = useState<{ search: string; n: number } & Partial<Reopen>>({ search, n: 0 });
   const cur = round.search === search ? round : { search, n: 0 };
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div data-tour="home-top" className="flex h-14 shrink-0 items-center gap-1.5 px-3 pt-[var(--safe-top)] sm:px-6">
+    <div data-session-canvas className="flex h-full min-h-0 flex-col">
+      <div data-tour="home-top" className="flex h-14 md:h-[46px] md:pr-3 shrink-0 items-center gap-1.5 px-3 pt-[var(--safe-top)] sm:px-6">
         <NavButton />
         <span className="flex-1" />
         {/* Explore: the magazine made for you, one click away. */}
         <ExploreButton />
+        <WorkspaceSearch />
         {/* Desktop has the ? in the bottom-right corner. */}
         {mobile && isAdminNow() && (
           <IconButton label="Take the tour" onClick={() => startTour()}>
@@ -980,17 +996,10 @@ export function HomePage() {
         )}
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto w-full max-w-[760px] px-4 pb-12 sm:px-6">
-          {/* The tour's parts (data-tour) sit inside these, which have an entrance of their own. */}
-          <div className={cx('text-center', mobile ? 'pt-3' : 'pt-[11vh]')}>
-            <div data-tour="home-title">
-              <h1 className="text-[23px] font-semibold tracking-tight sm:text-[30px]">What should we work on?</h1>
-              <p className="mt-1.5 text-[13.5px] text-fg-3 sm:mt-2 sm:text-[14.5px]">
-                {machineId ? `Ask for anything, on ${host ?? 'this machine'}: research, documents, plans, code.` : 'Ask for anything: research, documents, plans, code.'}
-              </p>
-            </div>
-          </div>
-          <div className="mt-6 sm:mt-8">
+        <div className="mx-auto w-full max-w-[848px] px-4 pb-[max(32px,var(--safe-bottom))] sm:px-6">
+          <h1 className="sr-only">New session</h1>
+          <div className="pt-4 md:pt-[clamp(24px,calc(24dvh-80px),180px)]">
+            {machineId && host && <div className="mb-2 truncate text-[13px] text-fg-3" translate="no">{host}</div>}
             {/* It opens with the last picks, which come with the bootstrap. */}
             {booted ? (
               <StartComposer
@@ -1007,12 +1016,6 @@ export function HomePage() {
               <div className="h-[200px]" />
             )}
           </div>
-          <div className="mt-5 flex justify-center sm:mt-8">
-            <div data-tour="today">
-              <TodayStrip />
-            </div>
-          </div>
-          {mobile && <RecentSessions />}
         </div>
       </div>
       {making && (

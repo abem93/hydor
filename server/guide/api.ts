@@ -103,7 +103,7 @@ const RULES: Rule[] = [
   ['*', /^\/api\/accounts\/[^/]+\/(login|logout)/, 'refuse', 'Signing in and out of an agent’s account is the user’s to do, in Settings → Agents → Accounts.'],
   // Google asks apps not to read its plans' usage by themselves: a person's look at the Usage page does.
   ['POST', /^\/api\/usage\/antigravity\/read$/, 'refuse', 'Antigravity CLI’s plan usage is read when the user looks at it (the Usage page, its Refresh). GET /api/usage has the last reading and its time.'],
-  ['*', /^\/api\/accounts\/claude\/api-keys\//, 'refuse', 'An API key is the user’s to add, in Settings → Agents → Accounts (an account’s ⋯ menu → Add API key…).'],
+  ['*', /^\/api\/accounts\/(?:claude|codex)\/api-keys\//, 'refuse', 'An API key is the user’s to add, in Settings → Agents → Accounts (an account’s ⋯ menu → Add API key…).'],
   ['W', /^\/api\/budget\//, 'ask', CAP],
   // The person's rules bind the agents that would change them: a card each time, Full access too. Drafting, examples and tests change nothing.
   ['POST', /^\/api\/rules\/(draft|examples|test)$/, 'free'],

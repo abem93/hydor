@@ -18,7 +18,7 @@ export interface PointerBox {
 
 /**
  * One thing the agent's pointer does in its browser, for the live view ({ type: 'pointer' }): it glides from where it
- * was to (x, y) over `glide` ms (the server waits that long before it acts, while someone watches), then a click spreads
+ * was to (x, y) over `glide` ms while someone watches, then a click spreads
  * a ring (two for a double click), typing outlines the field (`box`), a scroll shows its way, keys show their names.
  */
 export interface AgentPointer {

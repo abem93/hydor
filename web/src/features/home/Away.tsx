@@ -1,7 +1,6 @@
 // While you were away: under the start page's message box, what happened since your last visit (GET /api/away,
-// server/away). Folded to one line, what matters first ("1 needs you · 1 failed · 3 done · next: Morning brief at 07:30
-// · Since yesterday 18:40"), each part of which opens it to those rows (on a phone the whole line opens it, and the time
-// is in the opened header alone); open, it shows up to six rows,
+// server/away). Next to Recent sessions, show counts first. On a phone the whole line opens the panel.
+// On a computer each count can open just its group. Open, it shows up to six rows,
 // most important first: what waits on you (an approval or a held call answered right here, with the Inbox's own cards),
 // sessions that finished (with a line of their last reply and the files they made), what ran by itself (with how it went
 // and its cost), and what runs next today. It stays folded until you open it, and as you left it on this device. Mark
@@ -178,7 +177,7 @@ function Row({ r, onDone }: { r: AwayRow; onDone: () => void }) {
         role="button"
         tabIndex={0}
         onClick={() => go(r.path)}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), go(r.path))}
+        onKeyDown={(e) => e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), go(r.path))}
         className="flex cursor-pointer items-start gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-bg-2/60 max-sm:py-3"
       >
         <span className="mt-0.5 flex shrink-0">
@@ -232,7 +231,7 @@ function Part({ children, onClick, tone, title, plain }: { children: ReactNode; 
   );
 }
 
-export function Away() {
+export function Away({ heading }: { heading: ReactNode }) {
   const mobile = useIsMobile();
   const { sum, reload } = useAway();
   // Folded until you open it; open or folded, it stays as you left it on this device.
@@ -241,7 +240,7 @@ export function Away() {
   const [only, setOnly] = useState<Only>(null);
   const [all, setAll] = useState(false);
   const [clearing, setClearing] = useState(false);
-  if (!sum || !awayHasNews(sum)) return null;
+  if (!sum || !awayHasNews(sum)) return heading;
   const c = sum.counts;
   const show = (o: Only) => (setOnly(o), setAll(false), setOpen(true));
   const rows = sum.rows.filter((r) => fits(r, only));
@@ -262,7 +261,7 @@ export function Away() {
   };
 
   // What matters first, so a phone never cuts it: what needs you, what failed, what is done, what runs next; since when
-  // last (on a phone only in the opened header).
+  // last. With recent sessions, the time is in the open panel. On phones leave room for the counts.
   const parts: ReactNode[] = [];
   if (c.needs)
     parts.push(
@@ -282,13 +281,13 @@ export function Away() {
         {`${c.done} done`}
       </Part>,
     );
-  if (nextLine)
+  if (nextLine && (!mobile || !parts.length))
     parts.push(
       <Part key="next" plain={mobile} onClick={() => go(next.path)} title="Open the task">
         {nextLine}
       </Part>,
     );
-  if (!mobile)
+  if (!mobile && !heading)
     parts.push(
       <Part key="since" plain={mobile} onClick={() => show(null)} title="Show everything since your last visit" tone="text-fg-3">
         {sinceText(sum.since)}
@@ -311,18 +310,18 @@ export function Away() {
     </span>
   );
 
-  return (
-    <section aria-label="While you were away" className="anim-in mt-4 overflow-hidden rounded-xl border border-line bg-panel/60">
+  const summary = (
+    <section aria-label="While you were away" className={cx('anim-in min-w-0 max-w-full', open && 'mb-3 w-full overflow-hidden rounded-xl border border-line bg-panel/60')}>
       <div
         role="button"
         tabIndex={0}
         aria-expanded={open}
         title={open ? 'Fold' : 'While you were away: open'}
         onClick={() => setOpen(!open)}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen(!open))}
-        className={cx('flex cursor-pointer items-center gap-2 px-3 text-left', mobile ? 'min-h-11 py-2' : 'py-2', open && 'border-b border-line')}
+        onKeyDown={(e) => e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen(!open))}
+        className={cx('flex min-h-10 cursor-pointer items-center gap-2 py-2 text-left', open && 'border-b border-line px-3')}
       >
-        <History size={14} className="shrink-0 text-fg-3" />
+        {!open && c.done && !c.needs && !c.failed ? <CircleCheck size={15} className="shrink-0 text-ok" /> : <History size={14} className="shrink-0 text-fg-3" />}
         {open ? (
           // On a phone the time goes under the title, clear of Mark all as seen.
           <span className={cx('flex min-w-0 flex-1 text-[12.5px]', mobile ? 'flex-col' : 'items-center gap-1.5')}>
@@ -388,5 +387,11 @@ export function Away() {
         </div>
       )}
     </section>
+  );
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-3">
+      {heading}
+      {summary}
+    </div>
   );
 }

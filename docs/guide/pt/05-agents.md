@@ -6,7 +6,7 @@ Este tópico aborda a página Agentes e os agentes que vêm com o app, como cria
 
 Também aborda onde um agente trabalha, seus agendamentos, seus níveis, os agentes a quem ele passa trabalho, seu orçamento mensal e o que ele devolve; como começar e trocar sessões com um agente; como compartilhar um agente como arquivo e importar os arquivos de agentes do Claude Code; as pastas de tarefa e a limpeza depois de uma tarefa; e os quatro comandos que todo agente encontra no seu shell.
 
-![A página Agentes: seus agentes, cada um em um cartão com o andamento dele, e os integrados logo abaixo](images/agents.webp)
+![A página Agentes com filtros por programa, agendamentos e o status de cada agente](images/agents.webp)
 
 ## O que é um agente
 
@@ -36,31 +36,28 @@ Um agente é um papel que uma sessão assume. O texto que todos os agentes devem
 
 Abra **Agentes** na barra de ícones ou acesse [/agents](/agents). No celular, a barra lateral é uma gaveta: abra-a primeiro. Em [Configurações → Recursos → Seus agentes](/settings?s=assistants&find=Your%20agents) há uma linha **Seus agentes** que também abre esta página (ela informa quantos agentes são seus); o restante dessa seção trata das pastas de tarefa e da limpeza, mais adiante.
 
-- **No computador**, a página tem uma coluna ao lado da barra de ícones, como Apps e Configurações. No topo ficam o logotipo, **Nova** e **Ocultar barra lateral** (Ctrl+B, ⌘B no Mac); os lugares ficam abaixo deles.
+- **No computador**, a página tem uma coluna ao lado da barra de ícones, como Apps e Configurações. No topo ficam **Nova** e **Ocultar barra lateral** (Ctrl+B, ⌘B no Mac); os lugares ficam abaixo deles.
   - **Nova** abre um menu:
     - **Novo agente** cria um (veja [Criar um agente](#make-an-agent)).
     - **Instalar um agente a partir de um arquivo** instala um agente de um arquivo que alguém lhe deu (veja [Compartilhar um agente como arquivo](#share-an-agent-as-a-file)).
     - **Importar arquivos de agentes do Claude Code** traz os arquivos de agentes do Claude Code (veja [Importar os arquivos de agentes do Claude Code](#import-claude-codes-agent-files)).
 - **Os lugares** na coluna mostram cada um quantos agentes têm:
-  - **Todos os agentes**: todos os agentes como cartões: os seus, depois os que vêm com o app em **Integrado**.
+  - **Todos os agentes** mostra primeiro os seus agentes e depois os integrados.
   - **Seus agentes**: apenas os seus.
   - **Integrado**: apenas os que vêm com o app; um clique em um deles abre a página própria dele.
-  - **Precisa de você** e **Em um agendamento**: cada um aparece enquanto alguns dos seus agentes se encaixam.
+  - **Em um agendamento** mostra os agentes com pelo menos um agendamento ativo. **Pausado** mostra aqueles com todos os agendamentos pausados. **Quando pedido** mostra os que não têm agendamentos. **Precisa de você** aparece quando uma sessão aguarda sua resposta.
   - **Em todos os lugares** e cada projeto que tem agentes próprios, em **Onde trabalham**.
-  - **Agendamentos**, depois de uma linha, mostra tudo o que roda sozinho em uma semana:
+  - **Agendamentos** abre uma página separada. Nela, você encontra
     - os agendamentos dos seus agentes com suas outras tarefas agendadas, os agendamentos dos seus apps, observadores e webhooks, cada execução colorida conforme o resultado;
-    - o que vai rodar em seguida e uma lista de todos eles com um interruptor para pausar cada um (veja [Ver a semana: o que rodou e o que vai rodar](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
+    - as próximas execuções, o histórico das execuções anteriores e os controles para pausar cada agendamento separadamente (veja [Veja a semana: o que rodou e o que roda em seguida](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
   - O lugar aberto fica marcado e o endereço o guarda (`/agents?place=mine`, `/agents/schedules`), então um link o abre.
-- No topo da página, o nome do lugar fica à esquerda e a caixa de busca à direita: **Encontrar um agente** reduz os cartões, e os agentes integrados, aos que têm no nome ou na descrição o que você digitar.
-- Seus agentes aparecem como cartões. Cada cartão mostra o nome do agente, sua descrição, o andamento dele (**Em andamento**, **Precisa de você** quando uma das sessões dele espera sua resposta, **Orçamento esgotado** ou **Ocioso**), os projetos em que ele trabalha (ou **Em todos os lugares**), seu nível, quando ele roda em seguida, quantas mensagens esperam na caixa de entrada dele e quanto ele gastou neste mês.
-- **No celular e em uma janela estreita** não há coluna:
-  - A página mantém o título, com **Novo agente**, **Importar** e **Instalar** à direita, e duas abas abaixo dele (**Seus agentes** e **Agendamentos**).
-  - Chips acima dos cartões mostram **Todos**, **Em todos os lugares**, cada projeto que tem agentes próprios, **Em um agendamento** e **Precisa de você**.
-  - Os agentes que vêm com o app ficam em **Integrado**.
+- Em **Programas**, escolha um programa para filtrar a lista. Os números levam em conta os outros filtros e o nome ou a descrição que você digitar em **Encontrar um agente**. **Limpar filtros** volta a mostrar todos os agentes.
+- Cada linha mostra o agente, o projeto, o nível ou modelo, o agendamento, o status e o número de sessões. **Executa em** mostra o programa que o agente sugere. Sem sugestão, você vê o programa da última sessão ou, se ainda não houver sessões, a indicação de que ele pode usar qualquer programa. Clique no agendamento para abrir os agendamentos do agente.
+- No celular ou em uma janela estreita, você encontra **Filtrar** e o botão de calendário de **Agendamentos** ao lado de **Encontrar um agente**. Os botões no topo permitem criar, importar ou instalar um agente.
 
 ### A página própria de um agente
 
-Clique em um cartão para abrir a página própria do agente, que mantém a coluna ao lado com esse agente marcado (**Seus agentes** para um dos seus):
+Abra uma linha para ler as **Instruções**, ver as sessões e iniciar outra. Para os seus próprios agentes, você pode mudar o programa sugerido em **Executa em**. A seta de voltar leva à lista filtrada.
 
 ![A página própria de um agente: as configurações dele em frases, o que ele devolveu, seus exemplos, seus agendamentos e o que ele gastou neste mês](images/agents-agent.webp)
 
@@ -78,7 +75,7 @@ Clique em um cartão para abrir a página própria do agente, que mantém a colu
 
 Oito agentes vêm com o app. Nenhum deles sugere um programa, modelo, nível ou modo de permissão, então todos mantêm o que você escolheu na página inicial, e nenhum deles limita o que pode usar nem gasta por conta própria. Todos, exceto o Programador, começam uma sessão sem pasta em uma nova pasta de tarefa (veja [Pastas de tarefa](#task-folders-where-a-task-without-a-folder-works)). Você não pode alterá-los nem excluí-los, mas pode duplicar um e alterar a cópia (veja [Duplicar ou excluir um agente](#duplicate-or-delete-an-agent)).
 
-![O local Integrados da página Agentes: os oito agentes que vêm com o app, cada um em um cartão](images/agents-builtin.webp)
+![Os oito agentes integrados na lista](images/agents-builtin.webp)
 
 Cada um se apoia nas [UIs de resposta](/guide/sessions#answer-uis-cards-charts-and-maps-in-replies) que combinam com o seu trabalho (uma checagem de fatos, exercícios que você responde ali mesmo, um roteiro com mapa, números-chave e gráficos), de modo que o que é melhor ver do que ler chega como algo para olhar, comparar, marcar ou experimentar.
 
@@ -236,7 +233,7 @@ Do mesmo modo, um agente pode alterar um dos seus agentes (só muda o que você 
 No computador, uma coluna à esquerda lista oito seções, cada uma com o que está definido agora sob o nome, para que o agente inteiro apareça de relance; clique em uma para ver as configurações dela ao lado. Quando uma seção é mais longa que a janela, um botão **Mais abaixo** mostra que há mais. No celular, **Configurar** lista as seções com o que cada uma tem definido; toque em uma para abri-la, e **‹ Todas as configurações** volta.
 
 - **Sobre**:
-  - **Uma linha sobre ele**: até 160 caracteres, mostrada no cartão dele e no menu da página inicial, como "Mantém as contas da casa em ordem".
+  - **Uma linha sobre ele**: até 160 caracteres, mostrada na página dele e no menu da página inicial, como "Mantém as contas da casa em ordem".
   - **Instruções**: quem ele é e como trabalha, até 20.000 caracteres. Ele lê isso no início de cada sessão. Escreva como os agentes internos: "Você é o contador do usuário nesta sessão", e depois algumas linhas sobre como ele trabalha ("Peça os extratos de que precisar", "Mantenha os totais em uma planilha na pasta de trabalho").
 - **Onde e quando**:
   - **Onde ele trabalha**: **Em todos os lugares**, ou **Somente em alguns projetos** com uma chave para cada projeto (veja [Onde um agente trabalha](#where-an-agent-works)).
@@ -389,7 +386,7 @@ Um agente trabalha quando você começa uma sessão como ele, quando outro agent
 - Um agente, em qualquer sessão, pode adicionar, alterar ou remover agendamentos de um agente para você (veja [Peça a um agente para criar um](#ask-an-agent-to-make-one)).
 - Um agendamento que não é mais necessário some sozinho: um agendamento único, depois de uma execução bem-sucedida, e um agendamento cuja execução constata que o trabalho dele está concluído (o que ele esperava ou vigiava aconteceu, como a mensagem dele mandava parar nesse caso), o que a notificação da execução informa. Os agendamentos de um agente são excluídos junto com ele.
 
-Todo agendamento também está em [Configurações → Agentes → Tarefas agendadas](/settings?s=tasks), junto com todos os outros; a opção **Agente** de uma tarefa é o agente como o qual as execuções dela trabalham. O lugar [**Agendamentos**](/agents/schedules) na coluna da página Agentes (uma aba no topo no celular) mostra-os em uma semana com todas as outras tarefas: o que foi executado, como foi e o que será executado a seguir, com **Agente ·** e o nome do agente em cada uma na lista; o lápis dela abre a página do agente.
+Todo agendamento também está em [Configurações → Agentes → Tarefas agendadas](/settings?s=tasks), junto com todos os outros; a opção **Agente** de uma tarefa é o agente como o qual as execuções dela trabalham. O lugar [**Agendamentos**](/agents/schedules) na coluna da página Agentes (o botão de calendário no celular) mostra-os em uma semana com todas as outras tarefas: o que foi executado, como foi e o que será executado a seguir, com **Agente ·** e o nome do agente em cada uma na lista; o lápis dela abre a página do agente.
 
 ## Com o que um agente pensa: níveis
 
@@ -472,7 +469,7 @@ O limite mensal de um agente (**Orçamento** em **Todas as configurações**, ou
 
 - Cada sessão iniciada como ele recebe um limite de gastos igual ao que resta do orçamento (o menor, quando a sessão tem um limite próprio).
 - O que os subagentes simples dele gastam conta para ele; o trabalho de um agente indicado conta para o orçamento do próprio agente.
-- Quando o orçamento se esgota, nenhuma sessão começa como ele até o mês seguinte: uma execução agendada diz por que não pôde começar, e o cartão dele mostra **Orçamento esgotado**.
+- Quando o orçamento se esgota, nenhuma sessão começa como ele até o mês seguinte: uma execução agendada diz por que não pôde começar, e a linha dele mostra **Orçamento esgotado**.
 
 O que cada sessão gasta é calculado como em [Uso e custos](/guide/usage). Deixe em **Sem limite** para não ter nenhum.
 
@@ -537,8 +534,8 @@ Na página dele, a **Caixa de entrada** lista as mensagens, cada uma com sua sit
 
 ## Começar uma sessão como um agente
 
-1. Abra a [página inicial](/). Sob a caixa de mensagem, uma linha mostra quem faz o trabalho: o programa, o modelo, a pasta e o chip **Agente**, que indica o agente escolhido no momento.
-2. Clique em **Agente**. Em **Começar como**, os agentes integrados vêm primeiro, depois os seus em **Seus**: os que funcionam em qualquer lugar e no projeto escolhido.
+1. Abra a [página inicial](/). O modelo e a pasta ficam na caixa de mensagem. Em **Opções → Executa em**, escolha o programa.
+2. Abra **Opções → Agente**. Em **Começar como**, os agentes integrados aparecem primeiro. Em **Seus**, vêm os seus: os que podem trabalhar em qualquer lugar e os do projeto selecionado.
    - No computador, os nomes ficam em uma grade, dois por linha. Aponte para um para ver a linha dele sob a grade: a descrição e, quando ele sugere um programa, “Usa” seguido desse programa e do modelo dele.
    - No celular, o menu abre como uma folha na parte de baixo da tela e lista cada agente com a sua linha.
 3. Escolha um. Depois digite sua tarefa e pressione Enter, ou **Início**.
@@ -770,7 +767,7 @@ Para desativar isso, inicie o app com a variável de ambiente `HYDOR_SHELL_TOOLS
 - “Faça Rápido significar Haiku para o Claude Code e meu modelo local Qwen para o Custom.”
 - “Desative o Máximo para problemas difíceis, para que as sessões em Automático fiquem no Melhor.”
 - “Importe como agente o arquivo de agente do meu Claude Code ~/.claude/agents/code-reviewer.md.”
-- “Quais agentes eu tenho, com o que cada um pensa e quanto gastaram neste mês?”
+- “Quais dos meus agentes sugerem o Codex e quais deles têm algum agendamento ativo?”
 - “Faça meu Paper scout devolver uma lista de artigos, cada um com título, link e por que importa, como uma página mantida e uma notificação.”
 - “Faça meu Bookkeeper adicionar toda sexta-feira à minha planilha Household budget uma linha com os gastos da semana e seus maiores itens.”
 - “Faça meu agente Weekly report enviar o relatório por e-mail para maria@example.com toda segunda-feira, com o assunto Weekly report {date}.”

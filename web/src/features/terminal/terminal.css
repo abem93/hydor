@@ -1,0 +1,75 @@
+/* The bottom panel can be narrower than the viewport. Only its list of tabs scrolls. */
+.term-panel { container-type: inline-size; }
+.term-bar, .term-tabs, .term-tab, .term-bar button {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.term-bar {
+  flex: none;
+  gap: 4px;
+  padding: 6px 8px;
+  color: var(--fg-3);
+  background: color-mix(in srgb, var(--sidebar) 72%, var(--panel));
+  border-bottom: 1px solid var(--line);
+}
+.term-tabs {
+  gap: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.term-tabs::-webkit-scrollbar { display: none; }
+.term-tab {
+  flex: none;
+  gap: 2px;
+  max-width: min(200px, 100%);
+  padding-right: 4px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 520;
+}
+.term-tab:hover { background: var(--bg-2); color: var(--fg-2); }
+.term-tab:has([aria-selected=true]) {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 26%, var(--line));
+  color: var(--fg);
+  font-weight: 600;
+}
+.term-bar button { justify-content: center; border-radius: 7px; flex: none; }
+.term-bar button[hidden] { display: none; }
+.term-bar [role=tab] {
+  flex: auto;
+  height: 34px;
+  padding: 0 6px 0 10px;
+  gap: 8px;
+}
+.term-bar [role=tab] svg { flex: none; }
+.term-bar [aria-selected=true] svg { color: var(--accent); }
+.term-bar .term-new { width: 36px; height: 36px; color: var(--fg-2); }
+.term-close { width: 26px; height: 26px; color: var(--fg-3); }
+.term-bar :is(.term-close, .term-new):hover { color: var(--fg); background: var(--bg-2); }
+.term-host { flex: none; max-width: 22%; padding-inline: 12px 8px; font: 12px var(--font-mono); }
+.term-name {
+  min-width: 0;
+  width: 140px;
+  height: 34px;
+  margin-left: 3px;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--fg);
+  font: inherit;
+  padding: 0 8px;
+}
+.term-tab button:focus-visible, .term-name:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+@container (width < 620px) {
+  .term-host, .term-bar [role=tab] svg { display: none; }
+  .term-bar { padding: 4px; gap: 2px; }
+  .term-tabs { gap: 2px; }
+  .term-tab { padding-right: 2px; max-width: min(180px, 100%); }
+  .term-bar [role=tab] { height: 38px; min-width: 36px; padding: 0 4px 0 8px; }
+  .term-bar .term-new { width: 44px; height: 44px; }
+  .term-close { width: 32px; height: 36px; }
+  .term-name { font-size: 16px; height: 38px; }
+}

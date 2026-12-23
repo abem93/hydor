@@ -34,10 +34,10 @@ test('the runs without an experiment are never a child', () => {
   assert.deepEqual(names(tops), ['', 'a']);
 });
 
-test('a branch is cut deep down', () => {
-  const list = [e('a'), e('b', 'a'), e('c', 'b'), e('d', 'c'), e('e', 'd'), e('f', 'e'), e('g', 'f')];
+test('indentation stops growing but every descendant and sibling stays reachable', () => {
+  const list = [e('a'), e('b', 'a'), e('c', 'b'), e('d', 'c'), e('e', 'd'), e('f', 'a'), e('g', 'f')];
   const { tops, kids } = nest(list);
-  assert.deepEqual(branch(tops[0], kids, 4).map((x) => x.e.group), ['a', 'b', 'c', 'd', 'e']);
+  assert.deepEqual(branch(tops[0], kids, 2).map((x) => [x.e.group, x.depth]), [['a', 0], ['b', 1], ['c', 2], ['d', 2], ['e', 2], ['f', 1], ['g', 2]]);
 });
 
 test('a difference is signed', () => {

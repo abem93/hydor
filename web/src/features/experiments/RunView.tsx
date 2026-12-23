@@ -654,8 +654,8 @@ export function RunView({ id, machine, tab, onTab, onBack, backLabel, onAgain, o
           {scored ? scoredName : backLabel}
         </span>
       </button>
-      <div className="flex items-start gap-2">
-        <h1 translate="no" className="min-w-0 flex-1 py-0.5 text-[17px] leading-snug font-semibold break-words">
+      <div className="flex flex-wrap items-start gap-2">
+        <h1 translate="no" className="min-w-0 flex-[1_1_200px] py-0.5 text-[20px] leading-snug font-semibold [overflow-wrap:anywhere]">
           {r ? r.name || r.id : <span className="inline-block h-5 w-56 max-w-full animate-pulse rounded bg-bg-2 align-middle" />}
         </h1>
         {r && !scored && (
@@ -765,9 +765,7 @@ export function RunView({ id, machine, tab, onTab, onBack, backLabel, onAgain, o
         )}
       </div>
       {r && (
-        <div className="mt-1 space-y-1.5">
-          {v?.chain && <ChainLine chain={v.chain} machine={machine} />}
-          <NoteLine key={id} note={r.note} by={r.noteBy} onSave={(note) => mark({ note })} />
+        <div className="mt-3 space-y-2.5 rounded-xl border border-line bg-panel p-4">
           {r.archivedAt && (
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-fg-2">
               <span>Archived: out of the table, the charts and the counts.</span>
@@ -775,6 +773,10 @@ export function RunView({ id, machine, tab, onTab, onBack, backLabel, onAgain, o
                 Bring back
               </Button>
             </p>
+          )}
+          {r.held && r.status === 'waiting' && <HeldRun r={r} machine={machine} base={base} onChanged={() => load(0)} />}
+          {r.why && !(r.held && r.status === 'waiting') && !saidByStatus(r.why) && (r.status === 'queued' || r.status === 'waiting' || r.status === 'failed' || r.status === 'lost' || r.status === 'stopped') && (
+            <p className={cx('rounded-lg border px-3 py-2 text-[13px] leading-relaxed text-fg-2', r.status === 'failed' || r.status === 'lost' ? 'border-err/40 bg-err/5' : 'border-line bg-bg-1')}>{r.why}</p>
           )}
           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[13px]">
             <span className={cx('h-2 w-2 shrink-0 rounded-full', statusTone(r.status))} />
@@ -799,6 +801,8 @@ export function RunView({ id, machine, tab, onTab, onBack, backLabel, onAgain, o
                 </span>
               ))}
           </div>
+          {v?.chain && <ChainLine chain={v.chain} machine={machine} />}
+          <NoteLine key={id} note={r.note} by={r.noteBy} onSave={(note) => mark({ note })} />
           {r.hf && <HostedLine r={r} />}
           {progress && (
             <div className="space-y-1">
@@ -828,10 +832,6 @@ export function RunView({ id, machine, tab, onTab, onBack, backLabel, onAgain, o
             </button>
           )}
           {isTrialRun(r) && <p className="text-[12.5px] text-fg-3">{fill(tr('A trial of the command: it runs for {0} seconds at most and is left out of experiments.'), trySecondsOf(r))}</p>}
-          {r.held && r.status === 'waiting' && <HeldRun r={r} machine={machine} base={base} onChanged={() => load(0)} />}
-          {r.why && !(r.held && r.status === 'waiting') && !saidByStatus(r.why) && (r.status === 'queued' || r.status === 'waiting' || r.status === 'failed' || r.status === 'lost' || r.status === 'stopped') && (
-            <p className={cx('rounded-lg border px-3 py-2 text-[13px] leading-relaxed text-fg-2', r.status === 'failed' || r.status === 'lost' ? 'border-err/40 bg-err/5' : 'border-line bg-bg-1')}>{r.why}</p>
-          )}
         </div>
       )}
       <Tabs<RunTab>
@@ -913,42 +913,44 @@ export function RunView({ id, machine, tab, onTab, onBack, backLabel, onAgain, o
           </Block>
         )}
         {tiles.length > 0 && (
-          <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(160px,1fr))]">
-            {tiles.map((k) => {
-              const curve = v.series[k] && v.series[k].length >= 2 ? v.series[k] : null;
-              const best = r.metrics?.best?.[k];
-              const inner = (
-                <>
-                  <div translate="no" title={k} className="truncate text-[12px] text-fg-3">
-                    {k}
+          <Block title="Latest results">
+            <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))]">
+              {tiles.map((k) => {
+                const curve = v.series[k] && v.series[k].length >= 2 ? v.series[k] : null;
+                const best = r.metrics?.best?.[k];
+                const inner = (
+                  <>
+                    <div translate="no" title={k} className="truncate text-[12px] text-fg-3">
+                      {k}
+                    </div>
+                    <div className="tnum text-[20px] leading-tight font-semibold text-fg">{num(last[k])}</div>
+                    <div className="tnum min-h-[16px] text-[11.5px] text-fg-3">{best !== undefined && best !== last[k] ? `best ${num(best)}` : ''}</div>
+                    {curve && <Sparkline points={curve} color="var(--viz-1)" height={28} className="mt-1" />}
+                  </>
+                );
+                const cls = 'min-w-0 rounded-xl border border-line bg-panel px-3 py-2 text-left';
+                return (
+                  <div key={k} className={cx(cls, curve && 'transition-colors hover:border-line-2 hover:bg-bg-1')}>
+                    {curve ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFocus(k);
+                          onTab('charts');
+                        }}
+                        className="block w-full min-w-0 text-left"
+                      >
+                        {inner}
+                      </button>
+                    ) : (
+                      inner
+                    )}
+                    {gain && <GainLine gain={gain} metric={k} />}
                   </div>
-                  <div className="tnum text-[20px] leading-tight font-semibold text-fg">{num(last[k])}</div>
-                  <div className="tnum min-h-[16px] text-[11.5px] text-fg-3">{best !== undefined && best !== last[k] ? `best ${num(best)}` : ''}</div>
-                  {curve && <Sparkline points={curve} color="var(--viz-1)" height={28} className="mt-1" />}
-                </>
-              );
-              const cls = 'min-w-0 rounded-xl border border-line bg-panel px-3 py-2 text-left';
-              return (
-                <div key={k} className={cx(cls, curve && 'transition-colors hover:border-line-2 hover:bg-bg-1')}>
-                  {curve ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFocus(k);
-                        onTab('charts');
-                      }}
-                      className="block w-full min-w-0 text-left"
-                    >
-                      {inner}
-                    </button>
-                  ) : (
-                    inner
-                  )}
-                  {gain && <GainLine gain={gain} metric={k} />}
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          </Block>
         )}
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="min-w-0 space-y-5">
@@ -1038,117 +1040,122 @@ export function RunView({ id, machine, tab, onTab, onBack, backLabel, onAgain, o
                 {!!r.sealed?.length && <Sealed entries={r.sealed} onOpen={(e) => onOpenEvaluation(e)} />}
               </div>
             </Block>
-            {!!(r.commit || r.kept?.length || r.notKept?.length) && (
-              <Block title="Code">
-                <div className={CARD}>
-                  {r.commit && (
-                    <>
-                      <Row label="Commit">
-                        <span className="flex items-center gap-1">
-                          <span translate="no" className="font-mono text-[12px]">
-                            {r.commit.slice(0, 10)}
-                          </span>
-                          <IconButton label="Copy the commit" size="sm" onClick={() => copyText(r.commit!, 'Copied the commit')}>
-                            <Copy size={13} />
-                          </IconButton>
-                        </span>
-                      </Row>
-                      {r.branch && (
-                        <Row label="Branch">
-                          <span translate="no" className="font-mono text-[12px]">
-                            {r.branch}
-                          </span>
-                        </Row>
+            <details className="group rounded-xl border border-line bg-panel p-3">
+              <summary className="cursor-pointer text-[13px] font-semibold text-fg">Reproducibility</summary>
+              <div className="mt-3 space-y-5">
+                {!!(r.commit || r.kept?.length || r.notKept?.length) && (
+                  <Block title="Code">
+                    <div className={CARD}>
+                      {r.commit && (
+                        <>
+                          <Row label="Commit">
+                            <span className="flex items-center gap-1">
+                              <span translate="no" className="font-mono text-[12px]">
+                                {r.commit.slice(0, 10)}
+                              </span>
+                              <IconButton label="Copy the commit" size="sm" onClick={() => copyText(r.commit!, 'Copied the commit')}>
+                                <Copy size={13} />
+                              </IconButton>
+                            </span>
+                          </Row>
+                          {r.branch && (
+                            <Row label="Branch">
+                              <span translate="no" className="font-mono text-[12px]">
+                                {r.branch}
+                              </span>
+                            </Row>
+                          )}
+                          <Row label="Changes">
+                            {r.dirty ? (
+                              r.patchPath ? (
+                                <button type="button" onClick={showPatch} className={linkCls}>
+                                  See the changes
+                                </button>
+                              ) : (
+                                <span className="text-fg-3">Not committed</span>
+                              )
+                            ) : (
+                              // "Since" the commit: not to be read as the folder's, which the line below may say had changed.
+                              <span className="text-fg-3">{r.codeChanged?.length ? 'All committed' : 'Nothing changed since'}</span>
+                            )}
+                          </Row>
+                          {r.untracked ? <p className="border-t border-line pt-1.5 text-[12px] text-fg-3">{r.untracked === 1 ? '1 file git does not track' : `${r.untracked} files git does not track`}</p> : null}
+                        </>
                       )}
-                      <Row label="Changes">
-                        {r.dirty ? (
-                          r.patchPath ? (
-                            <button type="button" onClick={showPatch} className={linkCls}>
-                              See the changes
-                            </button>
-                          ) : (
-                            <span className="text-fg-3">Not committed</span>
-                          )
-                        ) : (
-                          // "Since" the commit: not to be read as the folder's, which the line below may say had changed.
-                          <span className="text-fg-3">{r.codeChanged?.length ? 'All committed' : 'Nothing changed since'}</span>
-                        )}
-                      </Row>
-                      {r.untracked ? <p className="border-t border-line pt-1.5 text-[12px] text-fg-3">{r.untracked === 1 ? '1 file git does not track' : `${r.untracked} files git does not track`}</p> : null}
-                    </>
-                  )}
-                  {!!r.kept?.length && <NotInGit words="Not in git, kept with the run:" files={r.kept} />}
-                  {!!r.notKept?.length && <NotInGit words="Not in git and too large to keep:" files={r.notKept} />}
-                  {/* Once it has started; its code is opened where it ran: a run of this computer in a git repository. */}
-                  {r.startedAt && r.status !== 'starting' && <OwnCode r={r} going={going} open={local && r.commit && !r.where?.startsWith('c:') ? openCode : undefined} />}
-                </div>
-              </Block>
-            )}
-            <Block
-              title="Command"
-              right={
-                <IconButton label="Copy the command" size="sm" onClick={() => copyText(r.command, 'Copied the command')}>
-                  <Copy size={13} />
-                </IconButton>
-              }
-            >
-              <div className={CARD}>
-                {r.ranResume && r.resume && (
-                  <div className="mb-2 space-y-1">
-                    <p className="text-[12.5px] leading-relaxed text-fg-2">{r.startedAt ? 'It carried on from a checkpoint:' : 'It is to carry on from a checkpoint:'}</p>
-                    <code translate="no" className={CODE}>
-                      {r.resume}
-                    </code>
-                    <p className="pt-1 text-[12.5px] text-fg-3">Its command from the beginning:</p>
-                  </div>
-                )}
-                <code translate="no" className={CODE}>
-                  {r.command}
-                </code>
-                {!r.ranResume && r.resume && (
-                  <div className="mt-2 space-y-1">
-                    <p className="text-[12.5px] text-fg-3">To carry on after a stop:</p>
-                    <code translate="no" className={CODE}>
-                      {r.resume}
-                    </code>
-                  </div>
-                )}
-                {r.grace !== undefined && <p className="mt-2 text-[12.5px] leading-relaxed text-fg-3">{fill(tr('It is warned {0} seconds before a stop.'), r.grace)}</p>}
-                {r.ranAs && (
-                  <div className="mt-2">
-                    <div className="mb-1 text-[12px] text-fg-3">Run as:</div>
-                    <code translate="no" className="block rounded-lg bg-bg-1 px-2.5 py-2 font-mono text-[11.5px] leading-relaxed break-all whitespace-pre-wrap text-fg-2">
-                      {r.ranAs}
-                    </code>
-                  </div>
-                )}
-                {r.cwd && (
-                  <div className="mt-2 space-y-1">
-                    <div translate="no" className="font-mono text-[12px] break-all text-fg-2">
-                      {r.cwd}
+                      {!!r.kept?.length && <NotInGit words="Not in git, kept with the run:" files={r.kept} />}
+                      {!!r.notKept?.length && <NotInGit words="Not in git and too large to keep:" files={r.notKept} />}
+                      {/* Once it has started; its code is opened where it ran: a run of this computer in a git repository. */}
+                      {r.startedAt && r.status !== 'starting' && <OwnCode r={r} going={going} open={local && r.commit && !r.where?.startsWith('c:') ? openCode : undefined} />}
                     </div>
-                    {r.folder && local && (
-                      <button type="button" onClick={() => showInFiles(r.folder!)} className={cx(linkCls, 'inline-flex items-center gap-1 text-[12px]')}>
-                        <FolderOpen size={12} /> Its folder in Files
-                      </button>
+                  </Block>
+                )}
+                <Block
+                  title="Command"
+                  right={
+                    <IconButton label="Copy the command" size="sm" onClick={() => copyText(r.command, 'Copied the command')}>
+                      <Copy size={13} />
+                    </IconButton>
+                  }
+                >
+                  <div className={CARD}>
+                    {r.ranResume && r.resume && (
+                      <div className="mb-2 space-y-1">
+                        <p className="text-[12.5px] leading-relaxed text-fg-2">{r.startedAt ? 'It carried on from a checkpoint:' : 'It is to carry on from a checkpoint:'}</p>
+                        <code translate="no" className={CODE}>
+                          {r.resume}
+                        </code>
+                        <p className="pt-1 text-[12.5px] text-fg-3">Its command from the beginning:</p>
+                      </div>
+                    )}
+                    <code translate="no" className={CODE}>
+                      {r.command}
+                    </code>
+                    {!r.ranResume && r.resume && (
+                      <div className="mt-2 space-y-1">
+                        <p className="text-[12.5px] text-fg-3">To carry on after a stop:</p>
+                        <code translate="no" className={CODE}>
+                          {r.resume}
+                        </code>
+                      </div>
+                    )}
+                    {r.grace !== undefined && <p className="mt-2 text-[12.5px] leading-relaxed text-fg-3">{fill(tr('It is warned {0} seconds before a stop.'), r.grace)}</p>}
+                    {r.ranAs && (
+                      <div className="mt-2">
+                        <div className="mb-1 text-[12px] text-fg-3">Run as:</div>
+                        <code translate="no" className="block rounded-lg bg-bg-1 px-2.5 py-2 font-mono text-[11.5px] leading-relaxed break-all whitespace-pre-wrap text-fg-2">
+                          {r.ranAs}
+                        </code>
+                      </div>
+                    )}
+                    {r.cwd && (
+                      <div className="mt-2 space-y-1">
+                        <div translate="no" className="font-mono text-[12px] break-all text-fg-2">
+                          {r.cwd}
+                        </div>
+                        {r.folder && local && (
+                          <button type="button" onClick={() => showInFiles(r.folder!)} className={cx(linkCls, 'inline-flex items-center gap-1 text-[12px]')}>
+                            <FolderOpen size={12} /> Its folder in Files
+                          </button>
+                        )}
+                      </div>
                     )}
                   </div>
+                </Block>
+                {env.length > 0 && (
+                  <Block title="Environment">
+                    <div className={CARD}>
+                      {env.map(([k, x]) => (
+                        <Row key={k} label={k}>
+                          <span translate="no" className="text-[12px]">
+                            {x}
+                          </span>
+                        </Row>
+                      ))}
+                    </div>
+                  </Block>
                 )}
               </div>
-            </Block>
-            {env.length > 0 && (
-              <Block title="Environment">
-                <div className={CARD}>
-                  {env.map(([k, x]) => (
-                    <Row key={k} label={k}>
-                      <span translate="no" className="text-[12px]">
-                        {x}
-                      </span>
-                    </Row>
-                  ))}
-                </div>
-              </Block>
-            )}
+            </details>
           </div>
         </div>
         {r.events && r.events.length > 0 && (

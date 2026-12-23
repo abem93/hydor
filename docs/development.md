@@ -244,6 +244,16 @@ A run uses a scratch Hydor of its own (its own data folder, port and token, rest
 - **Cost.** A real run uses the plans and the models of the programs, shows its estimate first and asks before it goes on (`--yes` answers it), so nothing runs it by itself except the weekly run a person turns on.
 - **Tests.** `agentchecks-test.ts` and `bench-test.ts` check it all on the stand-ins; change the table in `shared/agent-checks.ts` when a program's support really changes.
 
+### Game projects
+
+On the first start with the shipped game-dev plugin, Hydor enables it alongside existing plugins and records that the default has been applied. Explicit choices survive restarts. Its skills use the ordinary skill library and project switches. At agent startup, game development prompts and project markers select its server and instructions. A resumed conversation can also match its first or last request. Browser-only and confidential sessions get no game server. Enabling the plugin installs no engine and connects no external services.
+
+The project Game tab scans on demand. The inventory uses bounded directory traversal and manifest reads in `server/games/project.ts`. The starters in `server/games/starters.ts` are standalone HTML examples of the optional preview protocol. Use the installed editor and [plugin tools](../plugins/game-dev/README.md) for native games.
+
+An instrumented HTML game listens for messages from its parent with `type: 'hydor-game'` and an `op` of snapshot, pause, resume, step, restart, tune (key and numeric value), checkpoint, restore, capture, record, stop or replay (recording). It responds with `{type: 'hydor-game-state', state}` after commands and periodically during play. See `GameState` in `shared/games.ts`. The parent accepts messages from the active frame only. Send a small JPEG, PNG or WebP data URL in capture. Keep files, tokens and commands out of messages.
+
+Record the initial simulation state and one input per fixed tick. Stop returns a recording with a nonempty inputs array. Replay restores the initial state and pauses at the final frame. Hydor saves the relative build name, recording, expected objects, frame number, FPS, note and optional capture in a `*.playtest.json` file. Replaying compares the final objects, including their order. The images are for visual review. A checkpoint is temporary and restores the simulation only. The starter tuning editor recognizes one numeric defaults marker and uses the source file’s modification time to check for simultaneous edits.
+
 ### Skills and plugins
 
 - **Built-in skills** are folders in `skills/` (a SKILL.md each, with `category:` for its group on the Skills page); `server/skillpack/tests.ts` checks them.

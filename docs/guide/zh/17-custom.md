@@ -32,15 +32,15 @@ Custom 会读取项目的 `AGENTS.md` 或 `CLAUDE.md` 文件，并像其他智�
 
 ## 开始 Custom 会话
 
-在起始页的 **智能体** 菜单中选择 Custom，然后在 **模型** 下选择一个模型。
+在起始页的 **选项 → 运行于** 菜单中选择 Custom，然后在 **模型** 下选择一个模型。
 
 ![起始页的智能体菜单：Claude Code、Codex 和 Custom（“任意模型：OpenRouter、Ollama、vLLM”）、它运行的位置，以及 Custom 的模型](images/custom-agent.webp)
 
-1. 在起始页上，点击 **智能体**，选择 **Custom**（“任意模型：OpenRouter、Ollama、vLLM”）。
+1. 在起始页上，点击 **选项 → 运行于**，选择 **Custom**（“任意模型：OpenRouter、Ollama、vLLM”）。
 2. 点击 **模型**，选择你的某个模型；菜单提供时也可以选择 **自动**。
    - Custom 的档位会根据它拥有的模型自动填充：先是你的 Claude 订阅中的模型，然后是 ChatGPT 订阅的，再是 Grok 订阅的，最后是你添加的、不在这台电脑上的模型。
    - 一旦它的“最佳”档位指定了模型，选择自动的会话就会用它启动，并由它带领子智能体（参阅 [档位：为每类工作选择模型](/guide/agents-models#tiers-a-model-for-each-kind-of-job)）。
-   - 如果列表为空，请先添加模型：**智能体** → **Custom 的模型**。
+   - 如果列表为空，请先添加模型：**选项 → 运行于** → **Custom 的模型**。
 3. 在 **选项** 下选择 **权限**（参阅 [选择 Custom 无需询问就能做的事](#choose-what-custom-may-do-without-asking)）。具备推理能力的模型会提供 **思考强度**；其他模型在 Custom 中没有思考强度设置。具体提供什么取决于模型：
    - 你的 Claude、ChatGPT 或 Grok 订阅中的模型：该程序为它列出的强度（选择 **默认** 时，使用程序自己的设置）；
    - [OpenRouter 模型](/guide/agents-models#effort-for-openrouter-models)：OpenRouter 为它列出的强度（选择 **默认** 时为中等）；

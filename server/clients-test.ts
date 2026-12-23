@@ -9,9 +9,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { acpEnvFor, awakeTimeout, clients, clientUpdates, clientUpdatesRunning, CLIENTS_BIN, limits, lookup, newer, PACKAGES, pickTag, setClientAutoUpdate, startClientUpdates, updateOwn, versionOf, watchClients, works } from './clients.ts';
+import { acpEnvFor, appVersion, awakeTimeout, clients, clientUpdates, clientUpdatesRunning, CLIENTS_BIN, limits, lookup, newer, PACKAGES, pickTag, setClientAutoUpdate, startClientUpdates, updateOwn, versionOf, watchClients, works } from './clients.ts';
 import { config } from './config.ts';
-import { kvGet, openDb } from './db.ts';
+import { kvGet, kvSet, openDb } from './db.ts';
 
 if (!config.dataDir.startsWith('/tmp/')) {
   console.error('Run with DATA_DIR=/tmp/… so nothing touches real data.');
@@ -194,6 +194,15 @@ const main = async () => {
   fs.mkdirSync(managedGemini, { recursive: true });
   fs.writeFileSync(path.join(managedGemini, 'package.json'), JSON.stringify({ version: '0.66.0' }));
 
+  // An npm wrapper without its native package cannot replace the Codex that sessions actually run.
+  const initialCodex = await appVersion('codex');
+  assert.ok(initialCodex, 'the bundled Codex has an effective version');
+  const managedCodex = path.join(config.dataDir, 'clients', 'node_modules', PACKAGES.codex.pkg);
+  fs.mkdirSync(managedCodex, { recursive: true });
+  fs.writeFileSync(path.join(managedCodex, 'package.json'), JSON.stringify({ version: '999.0.0' }));
+  assert.equal(await appVersion('codex'), initialCodex, 'wrapper metadata alone does not change the effective version');
+  assert.ok(newer('999.0.0', (await appVersion('codex'))!), 'the effective copy remains older than the update');
+
   // Check now (and a run by itself with Update automatically off) only looks: nothing is installed.
   const asked: string[] = [];
   lookup.newest = async (cmd) => (asked.push(cmd), cmd === 'codex' ? '999.0.0' : null);
@@ -209,6 +218,22 @@ const main = async () => {
   assert.equal(u.running, undefined);
   assert.equal(u.last, undefined, 'nothing was updated');
   assert.deepEqual(JSON.parse(kvGet(db, 'clients.latest')!).latest.codex, '999.0.0');
+  // A failed automatic update still offers that same version for a manual retry.
+  const savedBad = kvGet(db, 'clients.bad');
+  const savedLatest = kvGet(db, 'clients.latest');
+  try {
+    kvSet(db, 'clients.bad', JSON.stringify({ codex: '999.0.0', 'codex:yours': '999.0.0' }));
+    kvSet(db, 'clients.latest', JSON.stringify({ latest: { codex: '999.0.0' } }));
+    const row = (await clients()).find((c) => c.id === 'codex');
+    assert.equal(row?.latest, '999.0.0', 'the failed update remains available to retry');
+    assert.equal(row?.failed, '999.0.0', 'the failed version is also reported');
+  } finally {
+    for (const [key, value] of [['clients.bad', savedBad], ['clients.latest', savedLatest]] as const) {
+      if (value === undefined) db.prepare('delete from kv where k = ?').run(key);
+      else kvSet(db, key, value);
+    }
+    fs.rmSync(managedCodex, { recursive: true, force: true });
+  }
   assert.equal(u.auto, true, 'on by default');
   u = setClientAutoUpdate(false);
   assert.equal(u.auto, false);

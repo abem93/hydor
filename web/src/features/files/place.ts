@@ -1,4 +1,4 @@
-// Where the Files page was left (a folder, a place, a file): its tool in the sidebar opens it there again.
+// Where the Files page was left (a folder, a place, a file): the rail or phone drawer reopens it there.
 let at = '/files';
 
 export const rememberFilesPlace = (p: string) => {

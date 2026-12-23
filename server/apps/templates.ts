@@ -181,6 +181,7 @@ const TRIP_DAYS: AnswerField['columns'] = [
 const COMPARE_COLUMNS: AnswerField['columns'] = [
   { id: 'product', label: 'Product', type: 'text' },
   { id: 'score', label: 'Score', type: 'number', description: 'Out of 100, by what matters to you' },
+  { id: 'coverage', label: 'Criteria scored', type: 'text' },
   { id: 'price', label: 'Price', type: 'text' },
   { id: 'shop', label: 'Shop', type: 'text', description: 'Where the price is from, and when' },
   { id: 'strengths', label: 'Strengths', type: 'text' },
@@ -1680,6 +1681,7 @@ const lines = (v) => list(v).map((x) => String(x).trim()).filter(Boolean);
 const comparison = ranked.map((r) => ({
   product: r.product,
   score: r.total,
+  coverage: criteria.length ? r.cells.filter((c) => c.v !== null).length + '/' + criteria.length : '',
   price: shortPrice(r.price),
   shop: String(r.f.shop || '').trim(),
   strengths: lines(r.f.strengths).join('\n'),
@@ -3265,7 +3267,11 @@ return { stories };`,
             SAY +
             String.raw`// The contract's text (from the file, or as pasted) in parts of whole clauses that a model reads at once (about
 // 10,000 characters each, ten at most), and its opening, which says who the parties are.
-const fromFile = String(input.file || '')
+// Capture the reader's limits before stripping its line numbers and footer.
+const file = String(input.file || '');
+const range = / · lines (\d+)–(\d+) of (\d+)$/m.exec(file);
+const incomplete = range && (Number(range[1]) > 1 || Number(range[2]) < Number(range[3]));
+const fromFile = file
   .split('\n')
   .filter((l) => !/ · lines \d+\D\d+ of \d+$/.test(l) && !/^… \(\d+ more lines/.test(l))
   .map((l) => (/^\s*\d+\t/.test(l) ? l.replace(/^\s*\d+\t/, '') : l))
@@ -3307,8 +3313,19 @@ const NOTE = {
   ja: 'この契約書は長すぎるため、{m} 部分のうち最初の {n} 部分だけを読みました。',
   zh: '这份合同太长，无法全部阅读：{m} 部分中只读了前 {n} 部分。',
 };
-const cut = parts.length > kept.length;
-return { items: kept.map((t, i) => ({ part: i + 1, of: kept.length, text: t })), opening: text.slice(0, 6000), whole: text, count: kept.length, cut, cut_note: cut ? fill(say(NOTE), { n: kept.length, m: parts.length }) : '' };`,
+const partial = incomplete || /^… \(\d+ more lines/m.test(file) || /^Note: .*(?:cut at|first [\d,]+ characters|more text than|only the first part)/im.test(file);
+const cut = !!partial || parts.length > kept.length;
+const PARTIAL = {
+  en: 'Only part of the file was available. Check the original for missing clauses.',
+  de: 'Nur ein Teil der Datei war verfügbar. Prüfe das Original auf fehlende Klauseln.',
+  es: 'Solo se pudo leer parte del archivo. Comprueba las cláusulas que faltan en el original.',
+  fr: 'Seule une partie du fichier était disponible. Vérifiez les clauses manquantes dans l’original.',
+  pt: 'Só parte do arquivo estava disponível. Confira as cláusulas que faltam no original.',
+  el: 'Ήταν διαθέσιμο μόνο μέρος του αρχείου. Ελέγξτε το πρωτότυπο για όρους που λείπουν.',
+  ja: 'ファイルの一部しか読み取れませんでした。抜けている条項がないか原本をご確認ください。',
+  zh: '只读取了部分文件。请核对原文，查看是否遗漏了条款。',
+};
+return { items: kept.map((t, i) => ({ part: i + 1, of: kept.length, text: t })), opening: text.slice(0, 6000), whole: text, count: kept.length, cut, cut_note: partial ? say(PARTIAL) : cut ? fill(say(NOTE), { n: kept.length, m: parts.length }) : '' };`,
           outputs: [
             { id: 'items', label: 'Parts', type: 'table', columns: [{ id: 'part', label: 'Part', type: 'number' }, { id: 'of', label: 'Of', type: 'number' }, { id: 'text', label: 'Text', type: 'text' }] },
             { id: 'opening', label: 'Its opening', type: 'markdown' },

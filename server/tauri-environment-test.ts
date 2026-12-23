@@ -10,7 +10,7 @@ assert(data && data.startsWith('/tmp/'), 'Scratch DATA_DIR only');
 const scratch = fs.mkdtempSync(path.join(data, 'tauri-env-'));
 const home = path.join(scratch, 'home'), serverRoot = path.join(scratch, 'server');
 fs.mkdirSync(home); fs.mkdirSync(path.join(serverRoot, 'dist/server'), { recursive: true });
-fs.writeFileSync(path.join(serverRoot, 'package.json'), JSON.stringify({ version: '0.156.0' }));
+fs.writeFileSync(path.join(serverRoot, 'package.json'), JSON.stringify({ version: JSON.parse(fs.readFileSync('package.json', 'utf8')).version }));
 fs.writeFileSync(path.join(serverRoot, 'dist/server/index.js'), '// vault.key.tauri.sealed');
 const source = fs.readFileSync(path.resolve('tauri-client/src-tauri/src/backend-host.cjs'), 'utf8');
 const boundary = source.indexOf('// On macOS the native parent');

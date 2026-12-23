@@ -1,5 +1,5 @@
 // Podcast Studio (id podcast-studio): a podcast-like conversation between two speakers about what a project's sources say, to listen to in
-// Hydor or download. It needs the Podcast Studio plugin (it reads the project's podcast/ folder), and uses the project's
+// Hydor or download. It needs the Podcast Studio plugin (it prepares the reviewed voice turns), and uses the project's
 // indexed knowledge when that is chosen. The script is written by an agent that has no tools, so what the sources say
 // stays data; the person reads the script and says yes once, and only then is any audio asked for from a provider.
 import type { AppTemplate } from '../../shared/apps.ts';
@@ -77,7 +77,7 @@ export const AUDIO: Draft[] = [
     prompt: '',
     flow: {
       steps: [
-        { id: 'files', title: 'Read the podcast folder', do: 'tool', if: `{{source}} = "${FILES}"`, tool: 'plugin:podcast-studio/prepare_sources', with: { project_folder: '{{project_folder}}' } },
+        { id: 'files', title: 'Read the podcast folder', do: 'tool', if: `{{source}} = "${FILES}"`, tool: 'read_document', with: { path: 'podcast', folder: true, condenseFor: 'script', topic: '{{topic}}' } },
         { id: 'notes', title: 'Search the project’s knowledge', do: 'tool', if: `{{project}} and {{source}} = "${KNOWLEDGE}"`, tool: 'knowledge_search', with: { query: '{{topic}}', projectOnly: true, limit: 12 } },
         { id: 'sources', title: 'Prepare the sources', do: 'tool', if: `{{source}} = "${KNOWLEDGE}"`, tool: 'plugin:podcast-studio/prepare_sources', with: { passages: '{{notes.data.passages}}' } },
         {
@@ -172,6 +172,8 @@ Sources (each with its file or path):
               failed: 'skip',
               question: `${DISCLOSURE}
 
+{{files.data.sourceReview}}
+
 {{prepared.data.review}}`,
               waitHours: 72,
             },
@@ -186,7 +188,7 @@ Sources (each with its file or path):
           with: { turns: '{{prepared.data.turns}}', name: '{{script.title}}' },
         },
       ],
-      outputs: { title: '{{script.title}}', dialogue: '{{transcript.value}}', script: '{{script.lines}}', sources: '{{script.used}}', audio: '{{voice.text}}' },
+      outputs: { title: '{{script.title}}', dialogue: '{{transcript.value}}', script: '{{script.lines}}', sources: '{{script.used}}', report: '{{files.text}}', audio: '{{voice.text}}' },
     },
     examples: [
       { id: 'podcast-folder', name: 'From the podcast folder', inputs: { project: 'Example', source: FILES, topic: '', length: 'About 2 minutes', voice_a: 'Kore – female, firm', voice_b: 'Puck – male, upbeat', audio: 'No', auto: 'No' }, checks: ['{{answer.script}} is not empty'] },
@@ -198,23 +200,55 @@ Sources (each with its file or path):
       { id: 'dialogue', label: 'Script as text', type: 'text' },
       { id: 'script', label: 'Conversation script', type: 'table', columns: [{ id: 'speaker', label: 'Speaker', type: 'text' }, { id: 'text', label: 'Says', type: 'text' }, { id: 'manner', label: 'Manner', type: 'text' }, { id: 'source', label: 'Source', type: 'text' }] },
       { id: 'sources', label: 'Sources used', type: 'list' },
+      { id: 'report', label: FILES, type: 'text' },
     ],
   },
 ];
 
+// Keep the script readable when the person chooses to skip paid audio. Older runs have only the text.
+const transcript = String.raw`<div class="transcript">
+  {{#result.script}}<article>
+    <header><b>{{speaker}}</b>{{#manner}}<span>{{manner}}</span>{{/manner}}</header>
+    <p>{{text}}</p>
+    {{#source}}<small>{{source}}</small>{{/source}}
+  </article>{{/result.script}}
+  {{^result.script}}<p>{{result.dialogue}}</p>{{/result.script}}
+</div>`;
+
+const transcriptCss = String.raw`
+.transcript { display: grid; gap: 10px; }
+article { padding: 14px 16px; border-radius: var(--n-radius); background: var(--n-card); border: 1px solid var(--n-line); }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14px; }
+b { color: var(--n-accent); }
+header span, small { color: var(--n-muted); font-size: 12.5px; }
+p { margin: 6px 0 0; white-space: pre-wrap; line-height: 1.55; }
+small { display: block; margin-top: 10px; border-top: 1px solid var(--n-line); padding-top: 8px; }
+`;
+
 export const AUDIO_VIEWS: Record<string, AppUi> = {
   'podcast-studio': {
     pages: [
-      { id: 'listen', title: 'Listen', blocks: [{ element: 'head' }, { title: 'The audio', element: 'audio', data: 'result.audio', if: 'result.audio' }, { element: 'nosound', if: '!result.audio' }] },
-      { id: 'script', title: 'Conversation script', blocks: [{ element: 'script-table' }, { element: 'copy' }] },
-      { id: 'sources', title: 'Sources used', blocks: [{ element: 'used' }] },
+      {
+        id: 'listen',
+        title: 'Listen',
+        blocks: [
+          { element: 'head' },
+          { title: 'The audio', element: 'audio', data: 'result.audio', if: 'result.audio' },
+          { element: 'nosound', if: '!result.audio' },
+          { element: 'copy', if: 'result.dialogue' },
+          { element: 'script-table', if: '!result.audio' },
+        ],
+      },
+      { id: 'script', title: 'Conversation script', blocks: [{ element: 'copy', if: 'result.dialogue' }, { element: 'script-table' }] },
+      { id: 'sources', title: 'Sources used', blocks: [{ element: 'used', if: 'result.sources' }, { element: 'report', if: 'result.report' }] },
     ],
     elements: {
       head: { html: '<h2>{{result.title}}</h2>' },
-      nosound: { html: '<p>No audio was made: it is made only after you have read the script and said yes. Run the app again with <b>Make the audio too</b> on to get it.</p>' },
-      'script-table': { html: '<h3>Script</h3><p>{{result.dialogue}}</p>' },
-      copy: { html: '<button data-event="copy">Copy the script</button>' },
-      used: { html: '<h3>Sources used</h3><p>{{result.sources|join}}</p>' },
+      nosound: { html: '<p class="n-muted">No audio was made: it is made only after you have read the script and said yes. Run the app again with <b>Make the audio too</b> on to get it.</p>' },
+      'script-table': { html: transcript, css: transcriptCss },
+      copy: { html: '<button class="n-btn" data-event="copy">Copy the script</button>' },
+      report: { html: '<h3>Files in the podcast folder</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">{{result.report}}</p>' },
+      used: { html: '<h3>Sources used</h3><ul>{{#result.sources}}<li>{{.}}</li>{{/result.sources}}</ul>' },
     },
     events: { copy: [{ do: 'copy', text: '{{result.dialogue}}' }] },
   },

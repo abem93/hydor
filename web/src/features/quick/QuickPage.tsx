@@ -5,7 +5,7 @@
 // done, and opens the session when clicked); Alt+Enter asks the helper model for a quick answer in the window, which can
 // then be opened as a session; Esc closes it. The logic is in logic.ts.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowUp, Camera, ChevronDown, ClipboardPaste, Copy, FileText, Folder, Sparkles, X } from 'lucide-react';
+import { ArrowUp, Camera, ChevronDown, ClipboardPaste, Copy, FileText, Folder, Mic, Sparkles, X } from 'lucide-react';
 import { agentToOpen, parseAgentKey, programUsable } from '@shared/programs';
 import type { Agent } from '@shared/types';
 import { AgentIcon, agentName } from '../../components/AgentIcon';
@@ -17,6 +17,9 @@ import { agentKey, startSettings } from '../../lib/start';
 import { useApp } from '../../lib/store';
 import { rememberedAccount } from '../accounts/accounts';
 import { useSpaces } from '../spaces/state';
+import { useDictation } from '../voice/dictation';
+import { LivePanel, PROBLEMS } from '../voice/MicButton';
+import { dictationMode, useServerVoice, useVoicePrefs } from '../voice/prefs';
 import { quickBridge, type QuickOpened, type QuickScreen } from './bridge';
 import { askBody, firstLine, hasBrought, keyAction, noBrought, notReady, READ_MAX, sessionFromAnswer, startBody, startId, unreadable, type Brought, type StartPick } from './logic';
 
@@ -77,6 +80,14 @@ export function QuickPage() {
   const box = useRef<HTMLTextAreaElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const answered = useRef({ text: '', answer: '' });
+  const mode = dictationMode(useServerVoice(), useVoicePrefs((p) => p.use));
+  const dictation = useDictation((words) => {
+    setText((s) => s && !/\s$/.test(s) ? `${s} ${words}` : s + words);
+    setError('');
+    requestAnimationFrame(() => box.current?.focus());
+  });
+  const dictating = dictation.phase !== 'idle';
+  const cancelDictation = dictation.cancel;
 
   const cat = useCatalog(agent, acp ?? undefined);
   const programs = boot?.programs;
@@ -98,6 +109,7 @@ export function QuickPage() {
 
   /** The window opens (or opens again): empty, the box in focus, what the clipboard holds said. */
   const reset = useCallback((o: QuickOpened | null) => {
+    cancelDictation();
     setOpened(o);
     setText('');
     setBrought(noBrought());
@@ -108,12 +120,13 @@ export function QuickPage() {
     setBusy(false);
     answered.current = { text: '', answer: '' };
     requestAnimationFrame(() => box.current?.focus());
-  }, []);
+  }, [cancelDictation]);
   useEffect(() => {
     if (!bridge) return;
     void bridge.ready().then((o) => o && reset(o));
     return bridge.onShow(reset);
   }, [bridge, reset]);
+  useEffect(() => bridge?.onHide?.(cancelDictation), [bridge, cancelDictation]);
 
   // The window is as tall as what it shows.
   useLayoutEffect(() => {
@@ -138,9 +151,13 @@ export function QuickPage() {
     } catch {}
   };
 
-  const close = () => void bridge?.hide();
+  const close = () => {
+    cancelDictation();
+    void bridge?.hide();
+  };
 
   const begin = async () => {
+    if (dictating) return;
     const why = notReady(text, setUp, agentName(agent, acpName));
     if (why) return setError(why);
     if (busy) return;
@@ -164,6 +181,7 @@ export function QuickPage() {
   };
 
   const ask = async () => {
+    if (dictating) return;
     if (!text.trim()) return setError('Write something first');
     if (answer?.state === 'loading') return;
     const bad = unreadable(brought.files);
@@ -187,7 +205,7 @@ export function QuickPage() {
 
   /** The quick answer carried on in a session, opened in front. */
   const openAsSession = async () => {
-    if (answer?.state !== 'done' || busy) return;
+    if (answer?.state !== 'done' || busy || dictating) return;
     setBusy(true);
     try {
       remember();
@@ -311,7 +329,7 @@ export function QuickPage() {
                 <Markdown text={answer.text} />
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <Button size="sm" variant="primary" disabled={busy} icon={<ArrowUp size={13} />} onClick={() => void openAsSession()}>
+                <Button size="sm" variant="primary" disabled={busy || dictating} icon={<ArrowUp size={13} />} onClick={() => void openAsSession()}>
                   Open as a session
                 </Button>
                 <Button size="sm" variant="ghost" icon={<Copy size={13} />} onClick={() => void navigator.clipboard.writeText(answer.text)}>
@@ -326,8 +344,16 @@ export function QuickPage() {
         </div>
       )}
 
+      {dictating && <LivePanel d={dictation} inline />}
+      {dictation.problem && <div role="alert" className="mx-3 mb-2 text-[13px] text-err">{PROBLEMS[dictation.problem].title}</div>}
       {/* What comes along. */}
       <div className="flex flex-wrap items-center gap-1.5 px-3 pb-2">
+        {bridge.onHide && (mode || dictating) && (
+          <Chip on={dictating} disabled={busy || thinking || dictation.phase === 'transcribing'} icon={<Mic size={13} />}
+            onClick={() => dictating ? dictation.stop() : mode && dictation.start(mode)}>
+            {dictating ? 'Stop dictating' : 'Dictate'}
+          </Chip>
+        )}
         {clip && (clip.text.trim() || clip.image) && (
           <Chip on={clipOn} icon={<ClipboardPaste size={13} />} onClick={() => void toggleClipboard()} title={clip.text.trim() ? clip.text.slice(0, 200) : undefined}>
             Clipboard
@@ -337,10 +363,10 @@ export function QuickPage() {
             </span>
           </Chip>
         )}
-        <Chip on={!!shots} icon={<Camera size={13} />} onClick={() => void openShots()}>
+        <Chip on={!!shots} disabled={dictating} icon={<Camera size={13} />} onClick={() => void openShots()}>
           Screenshot
         </Chip>
-        <Chip on={false} icon={<FileText size={13} />} onClick={() => void addFiles()}>
+        <Chip on={false} disabled={dictating} icon={<FileText size={13} />} onClick={() => void addFiles()}>
           Selected file
         </Chip>
         {brought.shot && <Held label={brought.shot.name} icon={<Camera size={12} />} onRemove={() => setBrought((b) => ({ ...b, shot: null }))} />}
@@ -360,7 +386,7 @@ export function QuickPage() {
               <div className="mb-1.5 px-1 text-[12px] text-fg-3">Which screen or window?</div>
               <div className="grid max-h-[210px] grid-cols-3 gap-2 overflow-y-auto">
                 {shots.choices.map((s) => (
-                  <button key={s.id} type="button" onClick={() => void takeShot(s)} className="group min-w-0 rounded-lg p-1 text-left transition-colors hover:bg-bg-2 focus-visible:bg-bg-2 focus-visible:outline-none">
+                  <button key={s.id} type="button" disabled={dictating} onClick={() => void takeShot(s)} className="group min-w-0 rounded-lg p-1 text-left transition-colors hover:bg-bg-2 focus-visible:bg-bg-2 focus-visible:outline-none disabled:opacity-50">
                     <img src={s.thumb} alt="" className="aspect-video w-full rounded-md border border-line bg-bg-2 object-cover object-top" />
                     <div className="mt-1 truncate text-[11.5px] text-fg-2" translate="no">
                       {s.name}
@@ -408,10 +434,10 @@ export function QuickPage() {
         <span className="min-w-0 flex-1 truncate text-right text-[11.5px] text-fg-3" translate="no">
           {modelLabel(cat, run.model)}
         </span>
-        <Button size="sm" variant="secondary" disabled={thinking || !text.trim()} icon={<Sparkles size={13} />} onClick={() => void ask()} title={`${alt}+Enter`}>
+        <Button size="sm" variant="secondary" disabled={thinking || dictating || !text.trim()} icon={<Sparkles size={13} />} onClick={() => void ask()} title={`${alt}+Enter`}>
           Ask
         </Button>
-        <Button size="sm" variant="primary" disabled={busy || !text.trim()} onClick={() => void begin()} title="Enter">
+        <Button size="sm" variant="primary" disabled={busy || dictating || !text.trim()} onClick={() => void begin()} title="Enter">
           Start
         </Button>
       </div>
@@ -421,15 +447,16 @@ export function QuickPage() {
 }
 
 /** A chip for what can come along: pressed when it is on. */
-function Chip({ on, icon, onClick, children, title }: { on: boolean; icon: ReactNode; onClick: () => void; children: ReactNode; title?: string }) {
+function Chip({ on, icon, onClick, children, title, disabled }: { on: boolean; icon: ReactNode; onClick: () => void; children: ReactNode; title?: string; disabled?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
       title={title}
       aria-pressed={on}
+      disabled={disabled}
       className={cx(
-        'inline-flex h-7 max-w-full items-center gap-1.5 rounded-full px-2.5 text-[12.5px] ring-1 transition-colors focus-visible:outline-none focus-visible:ring-accent',
+        'inline-flex h-7 max-w-full items-center gap-1.5 rounded-full px-2.5 text-[12.5px] ring-1 transition-colors focus-visible:outline-none focus-visible:ring-accent disabled:opacity-50',
         on ? 'bg-accent/15 text-fg ring-accent' : 'bg-bg-2 text-fg-2 ring-line hover:bg-bg-3 hover:text-fg',
       )}
     >

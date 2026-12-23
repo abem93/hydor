@@ -50,6 +50,7 @@ export interface QuickBridge {
   open(): Promise<boolean | null>;
   ready(): Promise<QuickOpened | null>;
   onShow(fn: (o: QuickOpened) => void): () => void;
+  onHide?(fn: () => void): () => void;
   clipboard(): Promise<{ text: string; image: string | null } | null>;
   files(): Promise<{ files: QuickFile[]; how: 'finder' | 'explorer' | 'copied'; more?: number; error?: 'permission' | 'failed' } | null>;
   chooseFile(): Promise<{ files: QuickFile[] } | null>;

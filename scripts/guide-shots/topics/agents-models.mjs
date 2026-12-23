@@ -81,7 +81,8 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWi
       async take(p, ctx) {
         await fakeAccounts(p, ctx);
         await ctx.go('/', { settle: 1800 });
-        await p.click(chip('[data-tour="composer"]', 'Runs on'), { wait: 800 });
+        await p.click(chip('[data-tour="composer"]', 'Options'), { wait: 700 });
+        await p.click(chip('[role="dialog"]', 'Runs on'), { wait: 800 });
         await p.park();
         await sleep(400);
         return p.shot(ctx.file, { clip: await around(p, [last('[role="dialog"]')], 0) });

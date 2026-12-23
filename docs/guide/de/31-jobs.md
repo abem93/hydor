@@ -4,11 +4,11 @@ Unter „Jobs“ siehst du die langen Arbeiten, die deine Sitzungen im Hintergru
 
 Du kannst die Ausgabe eines Jobs lesen und ihn von dort aus stoppen. Außerdem kannst du einen Agenten bitten, eine Sache nach der anderen auszuführen.
 
-![Die Seite „Jobs“ mit Suche, Statusfiltern und aufklappbaren Projektgruppen](images/jobs.webp)
+![Die Seite „Jobs“ mit der Anzahl der Jobs pro Statusfilter und getrennten Gruppen für laufende Jobs, wartende Jobs und Server](images/jobs.webp)
 
 ## Was Jobs anzeigt
 
-Klicke in der Leiste auf **Jobs** oder gehe zu [Jobs](/jobs). Auf dem Smartphone findest du sie unten im Drawer bei den Werkzeugen. Eine Zahl auf dem Symbol zeigt an, wie viele Jobs laufen.
+Klicke in der Leiste auf **Jobs** oder gehe zu [Jobs](/jobs). Auf dem Smartphone findest du sie unten im Drawer bei den Werkzeugen. Die Zahl auf dem Symbol zeigt, wie viele Jobs laufen, ohne die Server mitzuzählen.
 
 Ein Job ist eines der folgenden:
 
@@ -22,18 +22,20 @@ Gib in **Jobs suchen** etwas ein, um Arbeit nach Name, Sitzung, Projekt, Tag, Be
 
 Jedes Wort kann aus einem anderen Teil des Jobs stammen. Zum Beispiel findet `unity evaluation` eine Auswertung anhand des Clusters, auf dem sie läuft.
 
-Das Statusmenü legt fest, welche Jobs die Seite auflistet:
+Die Statusfilter und die Anzahl der Jobs pro Filter bleiben links sichtbar. Auf kleineren Bildschirmen kannst du über der Liste seitlich durch die Filter scrollen.
 
-- **Aktiv** ist die Startansicht. Sie zeigt laufende Jobs, Jobs in der Warteschlange und Server.
+- **Aktiv** ist der voreingestellte Filter. Er zeigt laufende Jobs, Jobs in der Warteschlange und Server.
 - Wähle **Läuft**, **In der Warteschlange** oder **Server**, um nur eine dieser Gruppen zu sehen.
-- Wähle **Abgeschlossen** oder **Fehlgeschlagen** für vergangene Jobs oder **Alle**.
-- Wenn du eine Suche beginnst, bevor du einen Status wählst, durchsucht sie **Alle**.
+- Wähle **Abgeschlossen** für den Verlauf, **Fehlgeschlagen** für fehlgeschlagene Jobs oder **Alle Jobs** für aktive und vergangene Jobs.
+- Wenn du eine Suche beginnst, bevor du einen Status wählst, durchsucht sie **Alle Jobs**.
 
 Mit **Alle Projekte** und **Alle Tags** schränkst du jede Ansicht ein. Die Seite aktualisiert sich von selbst.
 
 ## An der Arbeit
 
-Jobs sind nach Projekt gruppiert. Jede Projektüberschrift zeigt, wie viel Arbeit dort läuft oder in der Warteschlange ist. Klicke auf die Überschrift, um das Projekt ein- oder auszuklappen. Jobs ohne Projekt erscheinen unter **Kein Projekt**. Die Zahl in der Leiste zählt laufende Jobs außer Servern.
+**Nach Status** ist die Standardansicht. Sie zeigt **Läuft**, **In der Warteschlange** und **Server** in getrennten Gruppen und ordnet abgeschlossene Jobs nach Tagen.
+
+Wähle **Nach Projekt**, um dieselben Jobs nach Projekt zu gruppieren. Jede Überschrift zeigt, wie viele Jobs laufen oder warten. Klicke darauf, um die Gruppe ein- oder auszuklappen. Jobs ohne Projekt erscheinen unter **Kein Projekt**.
 
 Eine Job-Zeile zeigt den Namen und den Zustand und, wenn vorhanden, die Sitzung. Bei einem Job ohne Sitzungstitel kann dir eine Befehlsvorschau zeigen, was er ausführt. Klicke auf die Zeile, um [das Fenster des Jobs](#a-jobs-panel-and-stop) zu öffnen, in dem du den vollständigen Sitzungstitel, den Befehl und die Ausgabe lesen kannst.
 
@@ -49,7 +51,7 @@ Das Menü **⋯** in einer Zeile enthält:
 
 Ein laufender Job zeigt, wie lange er schon läuft („läuft seit 12 min 05 s“). Wenn der Job angibt, wie weit er ist, gibt es einen Fortschrittsbalken mit Prozentangabe. Zeige mit der Maus auf den Balken, um die eigene Zählung des Jobs zu sehen, etwa „Schritt 120/500“. Wenn keine verbleibende Zeit angezeigt werden kann, steht diese Zählung unter dem Balken.
 
-![Laufende Jobs: Jede Zeile zeigt ihren Zustand, wie lange sie läuft, einen Fortschrittsbalken mit Prozentangabe und die verbleibende Zeit](images/jobs-running.webp)
+![Laufende Jobs mit bisheriger Laufzeit, Fortschrittsbalken, Prozentangaben und geschätzter Restzeit](images/jobs-running.webp)
 
 ### Verbleibende Zeit
 
@@ -70,7 +72,7 @@ Zeige mit der Maus auf die Zeit, um zu sehen, welcher Wert es ist; das Fenster d
 
 Ein Job in der Warteschlange hat noch nicht begonnen. Seine Zeile nennt den Grund:
 
-![Jobs in der Warteschlange: Einer wartet darauf, dass ein anderer Job fertig wird, zwei kommen abwechselnd in der Warteschlange gpu an die Reihe, jeweils mit dem Zeitpunkt, an dem sie starten sollten](images/jobs-queued.webp)
+![Wartende Jobs mit ihren Abhängigkeiten, ihrem Platz in der Warteschlange und dem voraussichtlichen Startzeitpunkt](images/jobs-queued.webp)
 
 - **Wartet auf** und die Namen anderer Jobs: Er startet, sobald alle erfolgreich beendet sind. Klicke auf einen Namen, um diesen Job zu öffnen. Das Fenster eines Jobs, auf den andere warten, zeigt **Dann** und wer als Nächstes kommt.
 - **Als Nächstes in der Warteschlange** und der Name der Warteschlange oder die Position, etwa „3. in der Warteschlange gpu“: Eine Warteschlange führt immer nur einen Job auf einmal aus, in der Reihenfolge ihres Eintreffens, über alle deine Sitzungen hinweg. Der Erste in der Reihe wartet eventuell noch auf einen anderen Job, und die dahinter warten ebenfalls.
@@ -101,9 +103,9 @@ flowchart TD
 
 Manche Befehle enden nie von selbst: ein Entwicklungsserver, ein Web- oder API-Server, ein Notebook oder ein Modellserver, den eine Sitzung im Hintergrund weiterlaufen ließ. Jobs erkennt sie an ihrem Befehl und zeigt sie mit ihrem Projekt an.
 
-- Wähle **Server** im Statusmenü, um nur Server zu sehen.
+- Wähle **Server**, um nur Server zu sehen.
 - Sie laufen, bis du sie stoppst, mit **Stoppen** wie bei jedem anderen Befehl.
-- Sie zählen nicht zu den Jobs, die laufen, und die Ansicht **Zeitleiste** lässt sie aus.
+- Server zählen nicht zu den laufenden Jobs und erscheinen nicht im Diagramm der **Zeitleiste**.
 - Sobald einer endet, wandert er zu **Abgeschlossen**.
 
 Arbeit, die ein Agent [von selbst weiterlaufen ließ](#how-agents-put-work-here), landet ebenfalls hier, wenn ihr Befehl wie ein Server oder ein Worker aussieht: ein Entwicklungsserver, `http.server`, ein Befehl mit `--port` oder einer mit dem Wort serve, server, worker oder daemon. Ein solcher Job hält seine Sitzung nicht am Arbeiten: Die Sitzung kann enden, während der Server weiterläuft.
@@ -121,9 +123,9 @@ Es wird vorher nicht nachgefragt, da du es mit einem Klick rückgängig machen k
 
 ## Abgeschlossen
 
-**Abgeschlossen** zeigt bis zu 500 Jobs, die in den letzten 7 Tagen geendet haben, nach Projekt gruppiert und innerhalb jedes Projekts vom neuesten zum ältesten sortiert, unter **Heute**, **Gestern** oder dem Datum. **Mehr Jobs anzeigen** zeigt mehr vom Verlauf dieses Projekts. Jeder Job nennt, wie und wann er geendet hat. Öffne den Job, um zu sehen, wie lange er gedauert hat.
+**Abgeschlossen** zeigt bis zu 500 Jobs, die in den letzten 7 Tagen geendet haben. Die neuesten stehen oben, unter **Heute**, **Gestern** oder dem jeweiligen Datum. In der Ansicht **Nach Projekt** hat jedes Projekt seinen eigenen Verlauf. Mit **Mehr Jobs anzeigen** siehst du ältere Einträge. Jede Zeile zeigt, wann und wie der Job geendet hat. Öffne ihn, um zu sehen, wie lange er gedauert hat.
 
-![Abgeschlossene Jobs nach Projekt und Tag: Fertig, Beendet, Fehlgeschlagen mit Exit-Code und Grund sowie Nie gestartet, weil der Job, auf den er wartete, fehlgeschlagen ist](images/jobs-finished.webp)
+![Nach Tagen gruppierte abgeschlossene Jobs mit Exit-Code und Fehlergrund sowie dem Grund, warum ein Job nie gestartet ist](images/jobs-finished.webp)
 
 | Bezeichnung | Was passiert ist |
 | --- | --- |
@@ -189,7 +191,7 @@ Der gewählte Tag ist Teil der Adresse der Seite, sodass du sie als Lesezeichen 
 
 ## Die Jobs eines Projekts ansehen
 
-Öffne **Alle Projekte**, um die Projekte mit Jobs zu sehen und wie viele ihrer Jobs laufen oder warten. Wähle ein Projekt oder wähle **Kein Projekt**, um Jobs außerhalb jedes Projekts zu sehen. Wenn du ein Projekt wählst, wird der Tag-Filter zurückgesetzt. Du kannst dann einen Tag wählen, den dieses Projekt verwendet. Klappe ein Projekt durch Klicken auf seine Überschrift auf oder zu.
+Wähle auf breiten Bildschirmen links unter **Projekte** ein Projekt aus. Öffne auf kleineren Bildschirmen dazu **Alle Projekte**. Wähle **Kein Projekt**, um Jobs ohne Projekt zu sehen. Wenn du ein Projekt wählst, wird der Tag-Filter zurückgesetzt. Du kannst dann einen Tag wählen, den dieses Projekt verwendet.
 
 Das gewählte Projekt ist ebenfalls Teil der Adresse der Seite (`?project=` und seine ID oder `?project=none`), sodass du sie als Lesezeichen speichern kannst. Die Jobs einer [Gruppe](/guide/projects#bring-projects-together-in-a-group) umfassen die der Projekte, die sie zusammenführt. Solange ein Projekt laufende oder wartende Jobs oder weiterlaufende Server hat, zeigt seine eigene Seite sie unter [Übersicht](/guide/projects#overview).
 
@@ -201,22 +203,24 @@ Ein Job gehört zum Projekt seiner Sitzung. Gibt es keines, gehört er zu dem Pr
 
 ## Die Zeitleisten-Ansicht
 
-Oben rechts wechselst du zwischen **Liste** und **Zeitleiste**; die App merkt sich deine Wahl in diesem Browser. Die Zeitleiste zeichnet für jeden Job, der läuft oder wartet, einen Balken entlang der Uhrzeit, mit einem Punkt in der Farbe seines Tags vor dem Namen. **Alle Tags**, **Alle Projekte** und **Jobs suchen** grenzen sie so ein wie die Liste.
+Wähle **Zeitleiste**, um zu sehen, wann Jobs laufen und wann wartende Jobs voraussichtlich starten. Für jeden Job gibt es einen Balken und neben seinem Namen einen Punkt in der Farbe seines Tags. **Jobs suchen**, **Alle Projekte** und **Alle Tags** funktionieren wie in der Liste. Mit **Nach Status** oder **Nach Projekt** kehrst du zur Liste zurück. Dieser Browser merkt sich deine Ansicht.
 
-![Die Zeitleisten-Ansicht: ein Balken für jeden Job entlang der Uhrzeit, durchgezogen für das, was gelaufen ist, gestreift für die Schätzung, gestrichelt für wartende Jobs, mit der Linie für „Jetzt“](images/jobs-timeline.webp)
+![Zeitleiste mit durchgezogenen Balken für die bisherige Laufzeit, Streifen für die Schätzungen, gestrichelten Umrissen für wartende Jobs und einer Linie für die aktuelle Uhrzeit](images/jobs-timeline.webp)
 
 - **Bisher gelaufen** ist durchgezogen, und **Geschätzt** ist der gestreifte Teil dahinter.
 - Jobs **In der Warteschlange** sind gestrichelt, dort, wo sie starten sollen.
 - Ein Balken mit **Keine Schätzung** blendet am Ende aus.
 - Die Linie mit der Beschriftung **Jetzt** ist die Gegenwart, und dünne Linien verbinden einen Job mit denen, die auf ihn warten.
 
-Ein Job, der seine Schätzung überschreitet, wird gelb-orange. Zeige auf einen Balken, um seinen Status und seine Zeiten zu lesen, und klicke darauf, um das Panel des Jobs zu öffnen. Auf einem schmalen Bildschirm scrollt das Diagramm seitlich, und die Namen bleiben stehen. Die abgeschlossenen Jobs sind darunter aufgelistet.
+Ein Job, der seine Schätzung überschreitet, wird gelb-orange. Zeige auf einen Balken, um seinen Status und seine Zeiten zu lesen, und klicke darauf, um das Panel des Jobs zu öffnen. Auf einem schmalen Bildschirm scrollt das Diagramm seitlich, und die Namen bleiben stehen. Server und abgeschlossene Jobs, die deinen Filtern entsprechen, stehen unter dem Diagramm.
 
 ## Das Panel eines Jobs und Stoppen
 
-Das Panel öffnet sich über der rechten Seite der Seite (auf einem Smartphone über dem ganzen Bildschirm). Oben stehen der Name des Jobs, sein Status, seine Tags, **Sitzung öffnen** (oder **Lauf öffnen**) und **Stoppen**.
+Klicke auf einen Job oder folge einem Link zu ihm, um seine Details zu sehen. Auf breiten Bildschirmen öffnet sich das Panel neben der Liste, auf schmaleren legt es sich über die Liste. Wähle **Schließen** oder drücke **Esc**, um es zu schließen.
 
-![Das Panel eines Jobs: sein Status, Fortschritt und die verbleibende Zeit mit Begründung, seine Tags, „Sitzung öffnen“ und „Stoppen“, dann seine Sitzung, sein Projekt, sein Ordner, sein Befehl und das Ende seiner Ausgabe](images/jobs-panel.webp)
+Das Panel zeigt den Namen, den Status und die Tags des Jobs sowie den Fortschritt, falls der Job ihn meldet. Mit **Sitzung öffnen** oder **Lauf öffnen** gelangst du zur Sitzung oder zum Experimentlauf. Klicke auf den Projektnamen, um das Projekt zu öffnen. **Stoppen** erscheint, wenn du den Job stoppen kannst.
+
+![Jobdetails mit Fortschritt, geschätzter Restzeit, Links zu Sitzung und Projekt, Bedienelementen, Befehl und den letzten Ausgabezeilen](images/jobs-panel.webp)
 
 Darunter steht, was über den Job bekannt ist, zum Beispiel seine Sitzung, sein Projekt und sein Ordner, wann er gestartet ist, wie viel Zeit ihm bleibt und warum diese Schätzung gilt, worauf er wartet und wie er geendet hat. Unter **Befehl** kannst du den Befehl kopieren, den er ausführt.
 
@@ -311,7 +315,7 @@ Manche Jobs werden außerhalb von Hydors Sicht abgeschickt, zum Beispiel von ein
 - „Führe die Auswertung als Job aus, nachdem der Index-Build fertig ist.“
 - „Tagge den Crawl als data-collection.“
 - „Zeig mir nur die Experimente, die gerade laufen.“
-- „Was läuft gerade in meinem Projekt Thesis?“
+- „Gruppiere meine aktiven Jobs nach Projekt und sag mir, welche noch warten.“
 - „Finde die Auswertung auf unity und sag mir, worauf sie wartet.“
 - „Schick das Training an den Cluster und sag mir, wenn es fertig ist.“
 - „Füge die Cluster-Jobs 4815162 und 4815163 auf hpc zu Jobs hinzu.“

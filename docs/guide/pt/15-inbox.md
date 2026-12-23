@@ -14,14 +14,14 @@ Na versão candidata do Tauri, as notificações usam a Central de Notificaçõe
 
 ## Abrir a caixa de entrada
 
-A caixa de entrada é o bloco **Caixa de entrada** na barra de ícones, com o ícone de bandeja, logo abaixo de **Experimentos** e com **Pesquisa** abaixo dela (eles ficam ali mesmo quando você arrasta os outros blocos). Um número no canto indica quantas coisas esperam por você. [Abrir a caixa de entrada](/inbox).
+No computador, procure **Caixa de entrada** na barra de ícones. O ícone de bandeja fica logo abaixo das seções, mesmo quando você muda a ordem delas. Um número no canto indica quantas coisas esperam por você. [Abrir a caixa de entrada](/inbox).
 
 - **No celular**, abra primeiro a barra lateral com **Menu** (≡): o botão fica no topo da gaveta.
 - **Pela caixa de pesquisa**: digite "caixa de entrada" (Ctrl+K, ⌘K no Mac).
 
-O cabeçalho diz quantas coisas esperam por você ("3 esperando por você"). As mais recentes ficam no topo. A lista é atualizada sozinha quando as sessões começam e deixam de esperar, e verifica de novo a cada poucos segundos enquanto você a olha. Quando nada espera, aparece "Nada está esperando por você".
+Em **Precisa de você**, você vê quantas solicitações estão pendentes. A lista é atualizada a cada poucos segundos. Escolha um projeto em **Projetos** e depois um tipo, como **Perguntas**. Selecione uma solicitação para ler o conteúdo ao lado da lista e responder ali mesmo se o cartão oferecer essa opção. No celular, escolha o projeto em **Filtros** e toque em **Voltar** para voltar à lista. O **Histórico** mostra apenas as chamadas que você enviou ou descartou na **Caixa de saída**.
 
-A página inicial também mostra o que espera por você, primeiro em **Enquanto você estava fora**, abaixo da caixa de mensagem, com o que terminou e o que rodou sozinho desde a sua última visita (veja [Enquanto você estava fora](/guide/start#while-you-were-away)).
+Na página inicial, **Enquanto você estava fora**, no cabeçalho de **Sessões recentes**, mostra o que espera por você, o que terminou e o que rodou sozinho desde a sua última visita (veja [Enquanto você estava fora](/guide/start#while-you-were-away)).
 
 ## O que aparece na Caixa de entrada
 
@@ -371,7 +371,7 @@ As aprovações das suas outras máquinas podem ser respondidas do mesmo jeito: 
 
 Os agentes podem ler o que está esperando por você e enviar uma notificação de teste. Eles não podem responder por você às aprovações de outras sessões. Algumas coisas para experimentar:
 
-- “O que está esperando por mim agora? Do mais urgente para o menos urgente.”
+- “Quais perguntas e pedidos de aprovação estão pendentes no meu projeto Tese?”
 - “Quais sessões estão me pedindo uma chave, e para quê?”
 - “O que está esperando na minha Caixa de saída? Leia os e-mails para mim antes de eu enviar.”
 - “Resuma o que cada sessão em espera precisa de mim, em uma linha cada.”

@@ -197,6 +197,8 @@ Algunos sitios necesitan clics, formularios, inicios de sesión o scripts, que u
   - Sus páginas se dibujan rápido en la ventana de la app, haces clic en una para usarla, y sigue funcionando con la ventana cerrada.
 - **En cualquier otro lugar** (la app en Docker o en un servidor, y un teléfono o cualquier página web que la esté viendo) es un Chromium real que la app inicia en la computadora donde se ejecuta, y que ves como una imagen en vivo.
 
+Se pueden agrupar acciones del navegador en un paso y obtener un esquema de la página al final. Las protecciones para sitios con sesión iniciada se aplican a cada acción.
+
 Con el navegador activado, cada agente puede:
 
 - abrir una página, en la pestaña en la que está o en una nueva, con los scripts de la página en ejecución;
@@ -246,14 +248,14 @@ En la app de escritorio, la vista en vivo es la propia página, dibujada por la 
 
 El navegador se ejecuta fuera de la vista, así que la vista en vivo dibuja el puntero del agente por ti: una flecha grande del color de la app, con un halo suave y una etiqueta **Agente** a su lado.
 
-- Antes de que el agente haga clic, escriba o se desplace, su puntero se desliza desde donde estaba hasta ese lugar, en cerca de un tercio de segundo, para que tu vista pueda seguirlo. Mientras miras, el agente lo espera; cuando nadie mira el navegador, no espera.
+- El puntero se desliza hacia la acción sin retrasarla.
 - Donde hace clic, se extiende un anillo (dos en un doble clic).
 - El campo en el que escribe, o la lista de la que elige, recibe un contorno por un momento.
 - Un desplazamiento muestra su dirección con flechas junto al puntero, y las teclas que pulsa (Enter, Tab, Ctrl+A) aparecen junto a la etiqueta.
 - El puntero se queda donde el agente actuó por última vez. En la pequeña imagen del panel plegado, aparece como una flecha pequeña.
 - Mientras tú manejas, el puntero del agente desaparece de la vista en vivo: el tuyo es el único. Vuelve cuando devuelves el navegador.
 
-Cada paso que el agente da en el navegador también aparece en la conversación, entre sus otros pasos, como una línea (“Abrió github.com”, “Hizo clic en [12] botón "Iniciar sesión"”, “Te preguntó: Inicia sesión en GitHub”) con una pequeña imagen de la página a continuación. Haz clic en la línea para ver la imagen más grande y la respuesta completa del agente.
+Cada paso que el agente da en el navegador también aparece en la conversación, entre sus otros pasos, como una línea (“Abrió github.com”, “Hizo clic en [12] botón "Iniciar sesión"”, “Te preguntó: Inicia sesión en GitHub”) con una pequeña imagen de la página a continuación. Haz clic en la línea para ver la imagen más grande y la respuesta completa del agente. Las filas también se abren con el teclado; si hay varias acciones, muestran su número.
 
 - En la imagen más grande, un anillo marca dónde hizo clic el paso y un contorno discontinuo el campo en el que escribió, numerado cuando el paso hizo varias cosas.
 - La app conserva las imágenes de los últimos 400 pasos de cada sesión; las de las sesiones sin actividad durante un mes se eliminan.
@@ -402,16 +404,17 @@ Cómo se comporta:
 - Sus pestañas son páginas reales dentro de la ventana de la app, con la velocidad y las teclas de cualquier navegador, y se conectan directamente a los sitios, como en cualquier navegador.
 - Un menú o diálogo de la app que se abre sobre la página la quita por un momento (se muestra una imagen de ella hasta que se cierra).
 - Conserva tus inicios de sesión entre visitas, en un perfil propio que ningún agente puede elegir.
-- Se abre de nuevo con las pestañas que tenías (hasta 30; las pestañas en blanco y las privadas se omiten). Con [Poner en reposo las pestañas sin usar](/guide/web#sleeping-tabs) activado, solo se carga la que estaba al frente, y las demás vuelven en reposo.
+- Se abre de nuevo con las pestañas que tenías (hasta 30; las pestañas en blanco y las privadas se omiten). Con [Suspender pestañas sin usar](/guide/web#sleeping-tabs) activado, solo se carga la que estaba al frente, y las demás vuelven suspendidas.
+- Cuando inicias sesión en Hydor en esta computadora, la app de escritorio empieza a cargar en segundo plano la página de inicio que elegiste, sin cambiar de pantalla. Solo lo hace si no hay pestañas que restaurar o si la página de inicio era la pestaña activa y las demás pestañas guardadas, si las hay, se restauran suspendidas. Cuando abres **Navegador**, Hydor usa esa misma página. En los demás casos, espera a que abras **Navegador** para restaurar tus pestañas como de costumbre.
 - Tus pestañas también pueden abrir direcciones de esta computadora y de su red (por ejemplo, un sitio web que estás creando).
 - Si el navegador no puede iniciarse, la página explica por qué, con **Reintentar** y **Configuración del navegador**, que abre [Configuración → Navegador](/settings?s=browser).
 
 ### La barra y el cuadro
 
-Una barra recorre la parte superior de la página. A su izquierda, sobre la columna de pestañas, están el logotipo de la app, **Nueva pestaña** (+) y **Ocultar pestañas** (igual que Ctrl+B), que pliega la columna de pestañas hasta que **Mostrar pestañas** la vuelve a traer. El resto de la barra es para la página en la que estás:
+**Nueva pestaña** está en la parte superior de la columna de pestañas. **Ocultar pestañas** (Ctrl+B) pliega la columna y **Mostrar pestañas** la vuelve a abrir. **Buscar en Hydor** está en el extremo derecho de la barra. En una ventana estrecha, pulsa **Más acciones** en la barra de direcciones para ver las herramientas de la página.
 
 - **Atrás**, **Adelante**, **Volver a cargar** e **Inicio** están a la izquierda del cuadro. Mientras una página se carga, Volver a cargar pasa a ser **Detener**. **Inicio** abre tu página de inicio en la pestaña actual, como **Nueva pestaña** lo hace en una nueva.
-- **El cuadro** del centro es la barra de direcciones.
+- En la barra de direcciones, **Adelante** abre una dirección o busca palabras. Con **Búsqueda** puedes buscar incluso una dirección. En un sitio web, elige **Preguntar** para hacer una pregunta sobre la página o **Delegar** para que un agente trabaje en su propia pestaña. Escribe tu petición y pulsa Intro. El selector vuelve a **Adelante**.
   - En reposo muestra la dirección de la página como su sitio, con el resto de la dirección en un color más pálido, y el recordatorio **Ctrl+L**. Haz clic en él, o pulsa Ctrl+L, y muestra la dirección completa para cambiarla. Lo que escribes ahí se conserva mientras estás en otra app; un clic en la página vuelve a poner la dirección.
   - Escribe una dirección, con o sin https:// (`example.com`, `localhost:3000`, `192.168.1.5`, una dirección `file://`), y pulsa Intro para abrirla.
   - Cualquier otra cosa que escribas se busca con tu buscador (Google al principio; consulta [Configuración del navegador](/guide/web#browser-settings)). Un atajo como `yt` y un espacio antes de tus palabras busca en ese sitio (consulta [Sugerencias](/guide/web#suggestions)).
@@ -491,7 +494,7 @@ La columna a la izquierda de la página enumera, desde arriba (**Ocultar pestañ
   - Ctrl+clic (⌘+clic en una Mac) o Shift+clic elige filas para [preguntar sobre varias pestañas](/guide/web#ask-about-several-tabs). Haz clic derecho en una fila, o pulsa su **⋯**, para ver el menú de la pestaña (consulta [Grupos de pestañas y el menú de pestaña](/guide/web#tab-groups-and-the-tab-menu)).
   - Las pestañas que pones en un grupo quedan bajo el encabezado del grupo, y el botón de destellos al final de la etiqueta **Pestañas** agrupa tus pestañas con IA.
   - Una pestaña que reproduce sonido muestra un altavoz: haz clic en él para silenciar la pestaña, y otra vez para volver a oírla. Una pestaña silenciada conserva su altavoz.
-  - **Nueva pestaña** al final abre tu página de inicio. Al cerrar la última pestaña queda una en blanco.
+  - **Nueva pestaña** abre tu página de inicio. Pulsa **+** junto al nombre de un grupo para abrir una pestaña en él. Al cerrar la última pestaña queda una en blanco.
 - **Leer más tarde**, bajo las pestañas: las páginas que dejaste aparte (consulta [Leer más tarde](/guide/web#read-later)), las más recientes primero, cada una con su icono y título, y el número de las que esperan.
   - Está plegada mientras no espera nada; su flecha la abre. Haz clic en una fila para abrir esa página en una pestaña nueva.
   - Apunta a una fila para ver **Marcar como leída** (sale de la lista) y **Quitar**.
@@ -2004,13 +2007,15 @@ Mientras un agente trabaja, un resplandor bordea los extremos de tu pantalla, en
 
 El agente mueve tu propio puntero del mouse, que es pequeño y fácil de perder. Por eso, mientras trabaja, un anillo grande con un halo suave, en los colores del resplandor, rodea el puntero, con una etiqueta **Agente** a su lado:
 
-- el puntero se desliza a cada lugar en un cuarto de segundo en lugar de saltar, y el anillo lo acompaña, para que tu vista pueda seguirlo;
+- El puntero se desliza brevemente hasta el destino, acompañado por el anillo.
 - donde hace clic, se expande una onda (discontinua para un clic derecho, dos para un doble clic), y mientras mantiene pulsado el botón (un arrastre), el anillo se estrecha y sigue el arrastre;
 - las palabras que escribe y las teclas que pulsa (Ctrl+S, Enter) aparecen un momento junto a la etiqueta, y un desplazamiento muestra su dirección con flechas.
 
 El anillo forma parte del resplandor: los clics lo atraviesan, nunca toma el teclado, las capturas de pantalla del agente nunca lo muestran y, en Linux, necesita un escritorio que componga sus ventanas.
 
-Cada paso aparece en la conversación como una línea con una pequeña imagen de la pantalla después de él: haz clic en la imagen para verla grande, y en la línea para ver la respuesta completa del agente.
+Si las acciones son previsibles, como hacer clic en un campo y escribir en él, basta una captura al final. Si Hydor no puede confirmar qué aplicación se abrió, se detiene antes de la siguiente acción.
+
+Cada paso aparece en la conversación como una línea con una pequeña imagen de la pantalla después de él: haz clic en la imagen para verla grande, y en la línea para ver la respuesta completa del agente. Las filas también se abren con el teclado; si hay varias acciones, muestran su número.
 
 - Al abrirla, la imagen marca dónde actuó el paso: un anillo donde hizo clic (dos para un doble clic, discontinuo para un clic derecho), una línea a lo largo de un arrastre, una flecha donde se desplazó, numerados cuando el paso hizo varias cosas.
 - La app conserva las imágenes de los últimos 200 pasos de cada sesión; las de las sesiones sin actividad durante un mes se eliminan.
@@ -2057,14 +2062,14 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 - “¿Cómo compruebo si mis contraseñas guardadas aparecieron en una filtración de datos?” (**Buscar filtraciones** en el panel **Contraseñas**; los agentes nunca ven tus contraseñas, así que pulsarlo te corresponde a ti)
 - “Deja de preguntarme antes de que los agentes pulsen Enviar o Eliminar en sitios donde han iniciado sesión.” (es Configuración → Navegador → Preguntar antes de enviar en sitios con sesión iniciada; vuelve a activarlo del mismo modo)
 - “¿El navegador de mis agentes es el propio de la app de escritorio o un Chromium?”
-- “¿Cómo le doy a un agente la página que estoy viendo en la página Navegador?” (**Preguntar sobre esta página** le da una copia; **Hacer** en Preguntar le da una pestaña propia en esa página)
+- “¿Cómo puedo preguntar por la página sin dejar que un agente la use?” (Elige **Preguntar** en la barra de direcciones y escribe tu pregunta. El agente recibe una copia de la página. Con **Delegar** recibe una pestaña propia.)
 - “Haz que un agente rellene por mí el formulario de esta página.” (**Preguntar** en la barra y luego **Hacer**; recibe una pestaña propia, con tu sesión iniciada en ese sitio, y pregunta antes de enviar)
 - “¿Cómo busco en YouTube o en Wikipedia directamente desde la barra de direcciones?” (un atajo de búsqueda: escribe `yt` o `wiki`, un espacio y tus palabras; en **Configuración del navegador** → **Atajos de búsqueda** añades los tuyos)
 - “Haz que las páginas web se vean más grandes por defecto y desactiva el corrector ortográfico.” (**Configuración del navegador** → **Páginas** → **Zoom de página** y **Revisar ortografía**)
 - “Haz más ancha la columna junto a la página.” (arrastra su borde izquierdo; un doble clic restablece su ancho)
 - “¿A qué teclas responde mi navegador?” (**Menú** → **Atajos de teclado**)
 - “Añade example.org/reports a mi barra de marcadores en una carpeta llamada Trabajo.”
-- “¿Cómo cambio el buscador o la página de inicio de mi navegador?” (está en **Menú** → **Configuración** de la página Navegador: lo cambias tú, los agentes no pueden)
+- “¿Cómo cambio la página de inicio que Hydor a veces carga en segundo plano cuando inicio sesión?” (En **Navegador**, ve a **Menú** → **Configuración** para cambiar tu página de inicio o tu buscador. Los agentes no pueden cambiar ninguno de los dos ajustes.)
 - “¿Cómo permito los anuncios en un solo sitio de mi navegador?” (el interruptor **Bloquear anuncios en este sitio** del escudo, desactivado)
 - “¿Cómo borro mi historial de navegación y mis cookies?” (**Configuración del navegador** → **Borrar datos de navegación**; el intervalo de tiempo cuenta para el historial, la lista de descargas que se guarda con él y los chats de IA, no para las cookies ni los archivos en caché)
 - “¿Por qué la barra de direcciones sugiere una página que visité y que no tiene ninguna de las palabras que escribí?” (con la búsqueda por significado activada, también ofrece páginas sobre lo que escribiste)
@@ -2183,3 +2188,5 @@ Al cambiar a un panel del navegador transmitido, Hydor espera brevemente a que s
 Si introduces otra dirección después de que una página se haya cargado, la página cargada se conserva en tu historial aunque su actualización visual siga pendiente. Las pestañas privadas siguen sin guardar historial.
 
 - ¿Se pierde la página anterior del historial si introduzco otra dirección rápidamente?
+
+- «Rellena el formulario de la biblioteca en un paso agrupado; estaré mirando».

@@ -5,7 +5,7 @@ import { machineBase, machineId, splitMachinePath } from './machine';
 import { useUI } from './store';
 
 /** The tabs of a project's details (its page or its window), and the parts of its Memory tab. */
-export type ProjectTab = 'overview' | 'files' | 'memory' | 'research' | 'skills' | 'agents' | 'rules' | 'settings';
+export type ProjectTab = 'overview' | 'files' | 'game' | 'memory' | 'research' | 'skills' | 'agents' | 'rules' | 'settings';
 export type ProjectPart = 'all' | 'notes' | 'wiki' | 'documents' | 'findings';
 
 /**
@@ -67,7 +67,7 @@ export function closeProject() {
   else if (projectAddress(here())?.id) go('/projects');
 }
 
-const PROJECT_TABS = ['overview', 'files', 'memory', 'research', 'skills', 'agents', 'rules', 'settings'];
+const PROJECT_TABS = ['overview', 'files', 'game', 'memory', 'research', 'skills', 'agents', 'rules', 'settings'];
 
 /**
  * What an address of a project's page (`/projects/<id>[/<tab>][?part=…&share=1&dir=…]`) means: the project and the tab

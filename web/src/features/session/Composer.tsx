@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowRightLeft, ArrowUp, ChevronDown, MonitorUp, Paperclip, Plus, SlidersHorizontal, Square, X } from 'lucide-react';
+import { ArrowRightLeft, ArrowUp, ChevronDown, SlidersHorizontal, Square, X } from 'lucide-react';
 import type { Agent, SessionSummary } from '@shared/types';
 import { childReplyOf } from '@shared/children';
 import { peerItem } from '@shared/peer-message';
@@ -18,13 +18,13 @@ import { LOCALE } from '../../i18n/locale';
 import { stopOverridden, toast, toastError, useApp, useLive, useTimeline } from '../../lib/store';
 import { AgentIcon, agentName } from '../../components/AgentIcon';
 import { EffortPicker, modelLabel, ModelPicker, ModePicker, nextMode, sameProgram, sessionPrograms, useCatalog, type ProgramTarget } from '../../components/AgentPickers';
-import { cx, MenuItem, Popover, SettingLayout, SheetsOnPhone, useConfirm } from '../../components/ui';
+import { cx, Popover, SettingLayout, SheetsOnPhone, useConfirm, useIsMobile } from '../../components/ui';
 import { activityOf, confirmResume, inBackground, takeoverDialog } from '../../lib/activity';
 import { attachmentPayload, canCaptureScreen, captureScreen, readAttachments, releaseAttachments, releaseSentPictures, sendingPictures, type Attachment } from '../../lib/attachments';
 import { draftFiles, draftText, keepDraftFiles, keepDraftText, keepSending, sendDone } from '../../lib/drafts';
 import { sendingMessage } from '../../lib/outgoing';
 import { QUOTE_EVENT, quoteBlock } from './QuoteSelection';
-import { AttachmentList } from '../../components/Attachments';
+import { AddButton, AttachmentList } from '../../components/Attachments';
 import { BlockedApproval } from './BlockedApproval';
 import { ContextBreakdown, contextLines, contextRows, SessionMeters } from './SessionMeters';
 import { stopWords, taskKindOf } from '../../lib/work';
@@ -33,6 +33,7 @@ import { WorkTray } from './WorkTray';
 import { useQuietWork } from '../webapps/simple/quiet';
 import { useComposerMenu } from '../../components/ComposerMenu';
 import { QueueList } from './QueueList';
+import './SessionActivity.css';
 import { ScheduledList, SendLater, useSendLaterPress } from './SendLater';
 import { GoalDock } from '../goal/GoalDock';
 import { LimitBanner } from '../usage/LimitReset';
@@ -42,7 +43,7 @@ import { FeatureComposerButtons, FeatureSessionOptions } from '../registry';
 import { SessionAccount } from './SessionAccount';
 import { handoffOptions } from './handoff-options';
 import { SessionAssistantPicker, useSessionAssistant } from '../assistants/AssistantPicker';
-import { composeAction, putText, type ComposeDetail } from '../../lib/featureEvents';
+import { canInsertAttachments, composeAction, putText, type ComposeDetail } from '../../lib/featureEvents';
 
 const HANDOFF_EVENT = 'wa:handoff';
 /** The session menu's "Continue in Codex": session `key`'s message box sets its next message to go to `agent` (`acp`: Custom's "console"). */
@@ -62,11 +63,10 @@ export function followUpPref(): FollowUp {
   }
 }
 
-/** What the box says while the agent works (also on a session's page while it starts: StartingSession.tsx). */
-export function workingPlaceholder(touch: boolean): string {
-  return followUpPref() === 'queue'
-    ? `Queue a message for when this turn ends${touch ? '' : ' · Ctrl+Enter sends it now'}`
-    : `Send a follow-up into the running turn${touch ? '' : ' · Ctrl+Enter queues it'}`;
+/** A short prompt on phones, with the alternate action's shortcut on larger keyboards. */
+export function workingPlaceholder(compact: boolean): string {
+  if (followUpPref() === 'queue') return compact ? 'Queue a message' : 'Queue a message · Ctrl+Enter sends it now';
+  return compact ? 'Send a message now' : 'Send a message now · Ctrl+Enter queues it';
 }
 
 /** A finger rather than a mouse: Enter makes a new line, and no keyboard shortcuts are offered. */
@@ -118,34 +118,6 @@ function OptionsChip({
         <SettingLayout.Provider value="row">{children}</SettingLayout.Provider>
       </Popover>
     </SheetsOnPhone.Provider>
-  );
-}
-
-/** Attach files, or a screenshot where the browser can take one: one + button, its menu only when there are two. */
-function AddButton({ onFiles, onScreen, disabled }: { onFiles: () => void; onScreen?: () => void; disabled?: boolean }) {
-  const ref = useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = useState(false);
-  const cls = 'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-fg-2 transition-colors hover:bg-bg-2 hover:text-fg disabled:opacity-50';
-  if (!onScreen)
-    return (
-      <button type="button" className={cls} onClick={onFiles} disabled={disabled} title="Attach files" aria-label="Attach files">
-        <Paperclip size={16} />
-      </button>
-    );
-  return (
-    <>
-      <button ref={ref} type="button" className={cx(cls, open && 'bg-bg-2 text-fg')} onClick={() => setOpen((o) => !o)} disabled={disabled} title="Attach files or a screenshot" aria-label="Attach" aria-expanded={open}>
-        <Plus size={18} className={cx('transition-transform duration-150', open && 'rotate-45')} />
-      </button>
-      <Popover anchor={ref} open={open} onClose={() => setOpen(false)} width={220} prefer="above" sheet>
-        <MenuItem icon={<Paperclip size={15} />} onClick={() => (setOpen(false), onFiles())}>
-          Attach files
-        </MenuItem>
-        <MenuItem icon={<MonitorUp size={15} />} onClick={() => (setOpen(false), onScreen())}>
-          Attach a screenshot
-        </MenuItem>
-      </Popover>
-    </>
   );
 }
 
@@ -276,10 +248,11 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
   const lastSent = useRef({ text: '', at: 0 });
   useEffect(() => {
     const on = (e: Event) => {
-      const d = (e as CustomEvent<Omit<ComposeDetail, 'files'> & { files?: Attachment[] }>).detail;
+      const d = (e as CustomEvent<ComposeDetail>).detail;
       // Taken already by another box of this session (it shows in two places): it goes once.
       if (!d || d.result || (d.key && d.key !== key) || (!d.text && !d.replace && !d.files?.length && !d.focus)) return;
       const n = now.current;
+      if (d.files?.length && !canInsertAttachments(d.files, n.atts, !n.busy && !n.locked)) return;
       // A card's Send button goes at once, as if its words were typed and sent, and what is being written stays in the
       // box; a follow-up's button (send: 'empty') goes at once into an empty box and otherwise joins what is written.
       const act = composeAction(d, { text: n.text, files: n.atts.length, canSend: !n.busy && !n.locked && !n.move }, lastSent.current);
@@ -296,7 +269,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
       d.result = 'added';
       // A choice changed in a page: the new one takes the old one's place, if that is still there.
       setText((cur) => putText(cur, d.text, d.replace));
-      // A picture of a part of a PDF asked about comes with its words (Files' reader).
+      // A marked picture or part of a PDF comes with its words.
       if (d.files?.length) setAtts((l) => [...l, ...d.files!.filter((f) => !l.some((x) => x.id === f.id))]);
       ta.current?.focus();
     };
@@ -557,6 +530,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
   const tokensMax = live?.contextWindow?.toLocaleString(LOCALE);
   const ctxTitle = [canCompact ? `${ctx}% of the context in use (${tokensNow} of ${tokensMax} tokens) · click to compact` : `${ctx}% of the context in use (${tokensNow} of ${tokensMax} tokens)`, ...contextLines(live)].join('\n');
   const touch = isTouch();
+  const mobile = useIsMobile();
   const canSend = (!!(text.trim() || atts.length) || !!move) && !busy && !locked;
   // Send later (the arrow beside Send, or a long press on it on a phone): not while the next message continues in another agent, nor in a session another program holds.
   const later = !move && !locked && !takeover;
@@ -593,12 +567,9 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
         <BlockedApproval sessionKey={key} agent={s.agent} running={running} mode={mode} />
         {signInNeed && <SignInBanner need={signInNeed} className="mb-2" />}
         {limitAgent && <LimitBanner agent={limitAgent} account={s.account ?? OWN_ACCOUNT} className="mb-2" session={{ key, resumeAt: s.resumeAt, busy: working, kept: s.limitKept }} />}
-        {/* Its key is its own: the tray below is keyed by the session too, and two siblings with one key leave a stale copy of the
-            first behind at every render (React finds only one of them again), which stacked goal bars above the message box. */}
+        {/* Give each session-owned panel a distinct key, so changing sessions clears the previous controls. */}
         <GoalDock key={`goal:${s.key}`} s={s} className="mb-2" />
-        {/* A web app's conversation with Technical details off keeps its commands and helpers out of sight. */}
-        {!quiet && <WorkTray key={key} s={s} />}
-        <QueueList s={s} />
+        <SessionActivity key={key} s={s} quiet={quiet} />
         <ScheduledList s={s} />
         {move && !busy && (
           <div className="anim-pop mb-2 flex items-center gap-2 rounded-xl border border-accent/30 bg-accent-soft px-3 py-2 text-[12.5px]">
@@ -642,6 +613,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
             </div>
           )}
           <AttachmentList
+            sessionKey={key}
             items={atts}
             onRemove={(a) => {
               releaseAttachments([a]);
@@ -744,7 +716,7 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
                   : waitsMemory
                     ? 'Add to your message…'
                     : working
-                      ? workingPlaceholder(touch)
+                      ? workingPlaceholder(touch || mobile)
                       : hint
                         ? hint
                         : running
@@ -896,6 +868,22 @@ export function Composer({ s, hint }: { s: SessionSummary; hint?: string }) {
         </div>
       </div>
       {confirmNode}
+    </div>
+  );
+}
+
+/** A single disclosure at a time leaves space for the transcript and the message being written. */
+function SessionActivity({ s, quiet }: { s: SessionSummary; quiet: boolean }) {
+  const [open, setOpen] = useState<'work' | 'queue' | null>(null);
+  const toggle = (section: 'work' | 'queue') => setOpen((prev) => prev === section ? null : section);
+  const waiting = s.queue?.some((m) => !m.joins);
+  useEffect(() => {
+    if (!waiting && open === 'queue') setOpen(null);
+  }, [open, waiting]);
+  return (
+    <div className="session-activity">
+      {!quiet && <WorkTray s={s} open={open === 'work'} onToggle={() => toggle('work')} />}
+      <QueueList s={s} open={open === 'queue'} onToggle={() => toggle('queue')} />
     </div>
   );
 }

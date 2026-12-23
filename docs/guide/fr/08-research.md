@@ -30,7 +30,7 @@ Une recherche approfondie sert aux questions qui demandent de nombreuses sources
 
 ### L’activer
 
-1. Sur la page de démarrage, ouvrez **Options** (la pastille à droite de la rangée sous la zone de message) et choisissez **Recherche**.
+1. Sur la page d’accueil, ouvrez **Options** dans la zone de message et choisissez **Recherche**.
 2. Choisissez **Recherche approfondie** (« Cherche largement, vérifie les sources, les cite »). Ses réglages apparaissent en dessous.
 3. Réglez les nombres et le type de rapport souhaité (voir plus bas).
 4. Saisissez votre question dans la zone de message et appuyez sur **Début**.
@@ -425,7 +425,7 @@ flowchart TD
 
 ### Démarrer un match
 
-1. Sur la page de démarrage, choisissez l’agent et le modèle comme d’habitude : ce sera le premier modèle du match.
+1. Sur la page d’accueil, choisissez le programme sous **Options → Fonctionne avec** puis son **Modèle** dans la zone de message. C’est le premier modèle du match.
 2. Ouvrez **Options** → **Arène** et choisissez **Comparer des modèles** (« La même consigne à plusieurs modèles, côte à côte ») ou **Débattre** (« Ils lisent les réponses des autres et les révisent, puis l’un d’eux les fusionne »).
 3. Sous « En plus du modèle choisi, demander aussi à (jusqu’à 2) », cochez un ou deux modèles de plus. La liste propose quelques modèles de chacun de Claude Code, de Codex et de Custom, ainsi que des autres agents que vous avez ajoutés ; quand elle est longue, un champ **Trouver un modèle** la restreint.
 4. Saisissez la consigne et appuyez sur **Début**.

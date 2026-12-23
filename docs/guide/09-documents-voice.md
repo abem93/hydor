@@ -15,7 +15,7 @@ And you can speak instead of typing, have replies read aloud, or talk to the app
 
 Every agent the app runs can read documents: Claude Code, Codex, Custom, and the agents that speak ACP and take MCP servers. You don't need to convert anything first. Give it the document in one of these ways:
 
-1. **Attach it to your message**: the paperclip (**Attach files**) in the message box, or drag the file onto the box, or paste it.
+1. **Attach it to your message**. Choose **Attach files** in the **+** menu, or use the attachment button directly if screen capture is unavailable. You can also drop the file onto the message box or paste it there.
    - Pictures go to the model as pictures.
    - Any other file is saved on the computer that runs Hydor, and its path is added to your message so the agent can open it.
    - One message carries up to 25 MB of files.

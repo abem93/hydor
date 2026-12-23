@@ -64,7 +64,7 @@ export function startMotion() {
   if (typeof matchMedia !== 'undefined') matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', applyMotion);
 }
 
-type ViewTransitionDoc = Document & { startViewTransition?: (change: () => void) => { finished: Promise<unknown> } };
+type ViewTransitionDoc = Document & { startViewTransition?: (change: () => void) => { ready: Promise<unknown>; finished: Promise<unknown> } };
 
 /**
  * Runs a change to the page inside a cross-fade of the two states (the View Transitions API), where the browser has it
@@ -81,6 +81,9 @@ export function crossFade(kind: 'page' | 'theme', change: () => void) {
     const done = () => {
       if (root.dataset.vt === kind) delete root.dataset.vt;
     };
+    // A resize during navigation can cancel the animation. The page still changes
+    // and finished resolves, but ready rejects if the browser skipped the frames.
+    void t.ready.catch(() => {});
     t.finished.then(done, done);
   } catch {
     delete root.dataset.vt;

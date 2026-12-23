@@ -6,6 +6,7 @@
 // data it takes (`shape`: a TypeScript-like type that agents read) and an example (the gallery at /answers draws each
 // with it). There are many, so agents are never handed them all: find_ui (server/answers) gives the few that fit a few
 // words on what the answer shows, by words and by meaning. Shared: the server describes them, the pages draw them.
+import { GAMES } from './games.ts';
 import { CODE } from './code.ts';
 import { COMPARE } from './compare.ts';
 import { DATA } from './data.ts';
@@ -45,7 +46,7 @@ export const ANSWER_UI_GROUPS: { id: AnswerUiGroup; label: string }[] = [
 ];
 
 /** Every answer UI, by group. */
-export const ANSWER_UIS: AnswerUiSpec[] = [...SUMMARY, ...COMPARE, ...SHOPPING, ...TRAVEL, ...FOOD, ...PLANS, ...WORK, ...DATA, ...MONEY, ...LEARN, ...SCIENCE, ...MEDIA, ...PEOPLE, ...WRITING, ...CODE];
+export const ANSWER_UIS: AnswerUiSpec[] = [...SUMMARY, ...COMPARE, ...SHOPPING, ...TRAVEL, ...FOOD, ...PLANS, ...WORK, ...DATA, ...MONEY, ...LEARN, ...SCIENCE, ...MEDIA, ...PEOPLE, ...WRITING, ...CODE, ...GAMES];
 
 const BY_ID = new Map(ANSWER_UIS.map((s) => [s.id, s]));
 

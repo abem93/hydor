@@ -15,7 +15,7 @@ E você pode falar em vez de digitar, ouvir as respostas em voz alta ou conversa
 
 Todo agente que o app executa pode ler documentos: Claude Code, Codex, Custom e os agentes que falam ACP e aceitam servidores MCP. Você não precisa converter nada antes. Entregue o documento de uma destas formas:
 
-1. **Anexe à sua mensagem**: o clipe de papel (**Anexar arquivos**) na caixa de mensagem, ou arraste o arquivo para a caixa, ou cole-o.
+1. **Anexe ao seu pedido**. Escolha **Anexar arquivos** no menu **+** ou use diretamente o botão de anexar se não houver captura de tela. Você também pode arrastar ou colar o arquivo na caixa de mensagem.
    - As imagens vão para o modelo como imagens.
    - Qualquer outro arquivo é salvo no computador que executa o Hydor, e o caminho dele é adicionado à sua mensagem para que o agente possa abri-lo.
    - Uma mensagem leva até 25 MB de arquivos.

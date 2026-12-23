@@ -296,6 +296,8 @@ export interface Ctx {
   agent(instructions: string, o?: Said & { outputs?: Outputs; assistant?: string; agent?: 'claude' | 'codex' | 'acp'; model?: string; tier?: 'quick' | 'standard' | 'best' | 'max'; tools?: string[]; capUsd?: number }): Promise<Record<string, any>>;
   /**
    * One of the app's own tools (web_search, read_page, http_request, read_document, generate_image, knowledge_search, knowledge_read, recall, notify_user): { text, data? }.
+   * read_document with {path: 'podcast', folder: true} reads a direct project subfolder. text reports included and skipped files, data.text is the full extracted text, data.sourceReview is safe for an approval question.
+   * With condenseFor: 'script' (a tool-free agent step id) and optional topic, the helper model makes per-file notes when the full text would exceed the writer's prompt. Files it cannot read or condense are reported and skipped.
    * A failure that may pass (a service limiting requests, one down for a moment) is tried again by the app first; a look-up's
    * answer is kept a while for the same call: cache false never keeps it, a number of seconds keeps it that long.
    */

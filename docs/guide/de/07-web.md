@@ -197,6 +197,8 @@ Manche Seiten brauchen Klicks, Formulare, Anmeldungen oder Skripte, die ein einf
   - Seine Seiten werden im Fenster der App schnell dargestellt, du klickst hinein, um ihn zu benutzen, und er arbeitet auch bei geschlossenem Fenster weiter.
 - **Überall sonst** (die App in Docker oder auf einem Server sowie ein Handy oder jede Webseite, die darauf zugreift) ist es ein echtes Chromium, das die App auf dem Computer startet, auf dem sie läuft, und das du als Live-Bild siehst.
 
+Browseraktionen lassen sich in einem Schritt bündeln; am Ende gibt es eine Seitenübersicht. Die Schutzregeln für angemeldete Seiten gelten für jede Aktion.
+
 Bei eingeschaltetem Browser kann jeder Agent:
 
 - eine Seite öffnen, im aktuellen Tab oder in einem neuen, wobei die Skripte der Seite laufen;
@@ -246,14 +248,14 @@ In der Desktop-App ist die Live-Ansicht die Seite selbst, von der App gezeichnet
 
 Der Browser läuft außer Sicht, daher zeichnet die Live-Ansicht den Mauszeiger des Agenten für dich: ein großer Pfeil in der Farbe der App, mit sanftem Lichthof und einem **Agent**-Etikett daneben.
 
-- Bevor der Agent klickt, tippt oder scrollt, gleitet sein Zeiger in etwa einer Drittelsekunde von seiner bisherigen Position an die neue Stelle, damit dein Auge ihm folgen kann. Während du zusiehst, wartet der Agent darauf; wenn niemand den Browser ansieht, wartet er nicht.
+- Der Zeiger gleitet zur Aktion, ohne sie aufzuhalten.
 - Dort, wo er klickt, breitet sich ein Ring aus (zwei bei einem Doppelklick).
 - Das Feld, in das er tippt, oder die Liste, aus der er wählt, bekommt kurz eine Umrandung.
 - Ein Scrollvorgang zeigt seine Richtung mit Pfeilen neben dem Zeiger, und die Tasten, die er drückt (Enter, Tab, Ctrl+A), erscheinen neben dem Etikett.
 - Der Zeiger bleibt dort, wo der Agent zuletzt gehandelt hat. Im kleinen Bild des eingeklappten Bereichs erscheint er als kleiner Pfeil.
 - Solange du steuerst, verschwindet der Zeiger des Agenten aus der Live-Ansicht: Nur deiner ist zu sehen. Er kommt zurück, wenn du den Browser zurückgibst.
 
-Jeder Schritt, den der Agent im Browser macht, erscheint außerdem in der Unterhaltung zwischen seinen anderen Schritten als Zeile („github.com geöffnet“, „Auf [12] Schaltfläche „Anmelden“ geklickt“, „Dich gefragt: Bei GitHub anmelden“) mit einem kleinen Bild der Seite danach. Klicke auf die Zeile, um das Bild größer und die vollständige Antwort des Agenten zu sehen.
+Jeder Schritt, den der Agent im Browser macht, erscheint außerdem in der Unterhaltung zwischen seinen anderen Schritten als Zeile („github.com geöffnet“, „Auf [12] Schaltfläche „Anmelden“ geklickt“, „Dich gefragt: Bei GitHub anmelden“) mit einem kleinen Bild der Seite danach. Klicke auf die Zeile, um das Bild größer und die vollständige Antwort des Agenten zu sehen. Zeilen lassen sich auch per Tastatur öffnen; bei mehreren Aktionen steht ihre Anzahl dabei.
 
 - Auf dem größeren Bild markiert ein Ring, wo der Schritt geklickt hat, und eine gestrichelte Umrandung das Feld, in das er getippt hat, nummeriert, wenn der Schritt mehrere Dinge getan hat.
 - Die App behält die Bilder der letzten 400 Schritte jeder Sitzung; die von Sitzungen, die einen Monat unberührt blieben, werden entfernt.
@@ -402,16 +404,17 @@ Wie er sich verhält:
 - Seine Tabs sind echte Seiten im Fenster der App, mit der Geschwindigkeit und den Tasten jedes Browsers, und sie verbinden sich wie in jedem Browser direkt mit Websites.
 - Ein Menü oder Dialog der App, der sich über der Seite öffnet, verdeckt sie für einen Moment (bis er sich schließt, ist ein Bild von ihr zu sehen).
 - Er behält deine Anmeldungen zwischen den Besuchen, in einem eigenen Profil, das kein Agent wählen kann.
-- Er öffnet sich wieder mit den Tabs, die du hattest (bis zu 30; leere und private bleiben außen vor). Ist [Nicht genutzte Tabs in den Ruhezustand versetzen](/guide/web#sleeping-tabs) eingeschaltet, wird nur der Tab geladen, der vorn war, und die anderen kommen im Ruhezustand zurück.
+- Er öffnet sich wieder mit den Tabs, die du hattest (bis zu 30; leere und private bleiben außen vor). Ist [Ungenutzte Tabs schlafen legen](/guide/web#sleeping-tabs) eingeschaltet, wird nur der Tab geladen, der vorn war, und die anderen kommen im Ruhezustand zurück.
+- Nach deiner Anmeldung bei Hydor auf diesem Computer beginnt die Desktop-App, deine Startseite im Hintergrund zu laden. Das passiert nur, wenn es keine Tabs zum Wiederherstellen gibt oder wenn deine Startseite vorn war und alle weiteren gespeicherten Tabs im Ruhezustand zurückkehren. Du bleibst in der aktuellen Ansicht. Wenn du **Browser** öffnest, verwendet Hydor dieselbe Seite. In allen anderen Fällen stellt Hydor deine Tabs wie gewohnt erst wieder her, wenn du **Browser** öffnest.
 - Deine Tabs können auch Adressen auf diesem Computer und in seinem Netzwerk öffnen (zum Beispiel eine Website, die du gerade baust).
 - Kann der Browser nicht starten, nennt die Seite den Grund, mit **Erneut versuchen** und **Browser-Einstellungen**, was [Einstellungen → Browser](/settings?s=browser) öffnet.
 
 ### Die Leiste und das Feld
 
-Eine Leiste verläuft am oberen Rand der Seite. Links, über der Tab-Spalte, befinden sich das Logo der App, **Neuer Tab** (+) und **Tabs ausblenden** (dasselbe wie Ctrl+B), was die Tab-Spalte einklappt, bis **Tabs anzeigen** sie zurückbringt. Der Rest der Leiste gehört der Seite, auf der du dich befindest:
+**Neuer Tab** steht oben in der Tab-Spalte. **Tabs ausblenden** (Ctrl+B) klappt die Spalte ein, **Tabs anzeigen** holt sie zurück. Ganz rechts in der Leiste findest du **Hydor durchsuchen**. In einem schmalen Fenster zeigt **Weitere Aktionen** in der Adressleiste die Werkzeuge für die Seite.
 
 - **Zurück**, **Vorwärts**, **Neu laden** und **Startseite** befinden sich links vom Feld. Während eine Seite lädt, wird aus „Neu laden“ **Stoppen**. **Startseite** öffnet deine Startseite im aktuellen Tab, so wie **Neuer Tab** sie in einem neuen öffnet.
-- **Das Feld** in der Mitte ist die Adressleiste.
+- In der Adressleiste öffnet **Los** eine Adresse oder sucht nach Wörtern. Mit **Suchen** kannst du auch nach einer Adresse suchen. Wähle auf einer Website **Fragen** für eine Frage zur Seite oder **Delegieren**, damit ein Agent in einem eigenen Tab arbeitet. Gib deinen Auftrag ein und drücke die Eingabetaste. Danach steht die Auswahl wieder auf **Los**.
   - Im Ruhezustand zeigt es die Adresse der Seite als ihre Website, mit dem Rest der Adresse in einer helleren Farbe, und den Hinweis **Ctrl+L**. Klicke darauf oder drücke Ctrl+L, dann zeigt es die ganze Adresse zum Ändern. Was du dort eingibst, bleibt erhalten, während du in einer anderen App bist; ein Klick auf die Seite setzt die Adresse zurück.
   - Gib eine Adresse mit oder ohne https:// ein (`example.com`, `localhost:3000`, `192.168.1.5`, eine `file://`-Adresse) und drücke die Eingabetaste, um sie zu öffnen.
   - Alles andere, was du eingibst, wird mit deiner Suchmaschine gesucht (anfangs Google; siehe [Browser-Einstellungen](/guide/web#browser-settings)). Ein Kürzel wie `yt` und ein Leerzeichen vor deinen Wörtern durchsucht stattdessen diese Website (siehe [Vorschläge](/guide/web#suggestions)).
@@ -491,7 +494,7 @@ Die Spalte links neben der Seite listet von oben nach unten auf (**Tabs ausblend
   - Mit Strg+Klick (⌘+Klick auf einem Mac) oder Umschalt+Klick wählst du Zeilen aus, um [zu mehreren Tabs zu fragen](/guide/web#ask-about-several-tabs). Mit einem Rechtsklick auf eine Zeile oder mit ihrem **⋯** öffnest du das Menü des Tabs (siehe [Tab-Gruppen und das Tab-Menü](/guide/web#tab-groups-and-the-tab-menu)).
   - Tabs, die du in eine Gruppe legst, stehen unter der Kopfzeile der Gruppe, und die Funkeln-Schaltfläche am Ende der Beschriftung **Tabs** gruppiert deine Tabs mit KI.
   - Ein Tab, der Ton wiedergibt, zeigt einen Lautsprecher: Klicke darauf, um den Tab stummzuschalten, und noch einmal, um ihn wieder zu hören. Ein stummgeschalteter Tab behält seinen Lautsprecher.
-  - **Neuer Tab** am Ende öffnet deine Startseite. Schließt du den letzten Tab, bleibt ein leerer übrig.
+  - **Neuer Tab** öffnet deine Startseite. Mit **+** neben dem Namen einer Gruppe öffnest du einen Tab in dieser Gruppe. Schließt du den letzten Tab, bleibt ein leerer übrig.
 - **Später lesen**, unter den Tabs: die Seiten, die du zur Seite gelegt hast (siehe [Später lesen](/guide/web#read-later)), die neuesten zuerst, jede mit Symbol und Titel, dazu die Anzahl der wartenden.
   - Sie ist eingeklappt, solange nichts wartet; ihr Pfeil öffnet sie. Klicke auf eine Zeile, um diese Seite in einem neuen Tab zu öffnen.
   - Zeige auf eine Zeile für **Als gelesen markieren** (sie verlässt die Liste) und **Entfernen**.
@@ -2004,13 +2007,15 @@ Während ein Agent arbeitet, säumt ein Leuchten die Ränder deines Bildschirms,
 
 Der Agent bewegt deinen eigenen Mauszeiger, der klein und leicht zu verlieren ist. Deshalb umkreist, solange er arbeitet, ein großer Ring mit weichem Schein in den Farben des Leuchtens den Zeiger, mit einem **Agent**-Etikett daneben:
 
-- der Zeiger gleitet in einer Viertelsekunde zu jedem Ort, statt dorthin zu springen, und der Ring begleitet ihn, sodass dein Auge folgen kann;
+- Der Zeiger gleitet kurz zum Ziel, begleitet vom Ring.
 - wo er klickt, breitet sich eine Welle aus (eine gestrichelte bei einem Rechtsklick, zwei bei einem Doppelklick), und solange er die Maustaste gedrückt hält (beim Ziehen), zieht sich der Ring zusammen und folgt dem Ziehen;
 - die Wörter, die er tippt, und die Tasten, die er drückt (Ctrl+S, Enter), erscheinen kurz neben dem Etikett, und ein Scrollen zeigt seine Richtung mit Pfeilen.
 
 Der Ring ist Teil des Leuchtens: Klicks gehen hindurch, er nimmt nie die Tastatur, die Screenshots des Agenten zeigen ihn nie, und unter Linux braucht er einen Desktop, der seine Fenster composited.
 
-Jeder Schritt erscheint in der Unterhaltung als Zeile mit einem kleinen Bild des Bildschirms danach: Klicke auf das Bild, um es groß zu sehen, und auf die Zeile, um die vollständige Antwort des Agenten zu sehen.
+Wenn die nächsten Aktionen feststehen, etwa in ein Feld zu klicken und Text einzugeben, reicht ein Bildschirmfoto am Ende. Kann Hydor die geöffnete App nicht bestätigen, hält es vor der nächsten Aktion an.
+
+Jeder Schritt erscheint in der Unterhaltung als Zeile mit einem kleinen Bild des Bildschirms danach: Klicke auf das Bild, um es groß zu sehen, und auf die Zeile, um die vollständige Antwort des Agenten zu sehen. Zeilen lassen sich auch per Tastatur öffnen; bei mehreren Aktionen steht ihre Anzahl dabei.
 
 - Geöffnet markiert das Bild, wo der Schritt gehandelt hat: ein Ring, wo geklickt wurde (zwei bei einem Doppelklick, gestrichelt bei einem Rechtsklick), eine Linie entlang eines Ziehens, ein Pfeil, wo gescrollt wurde, nummeriert, wenn der Schritt mehrere Dinge getan hat.
 - Die App behält die Bilder der letzten 200 Schritte jeder Sitzung; die von Sitzungen, die einen Monat unberührt blieben, verschwinden.
@@ -2057,14 +2062,14 @@ Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste los
 - „Wie prüfe ich, ob meine gespeicherten Passwörter von einem Datenleck betroffen waren?“ (**Auf Datenlecks prüfen** im Bereich **Passwörter**; Agenten sehen deine Passwörter nie, deshalb drückst du das selbst.)
 - „Frag mich nicht mehr, bevor Agenten auf Websites, auf denen sie angemeldet sind, „Senden“ oder „Löschen“ drücken.“ (Das ist Einstellungen → Browser → Vor dem Senden auf angemeldeten Websites fragen; auf demselben Weg schaltest du es wieder ein.)
 - „Ist der Browser meiner Agenten der eigene der Desktop-App oder ein Chromium?“
-- „Wie gebe ich einem Agenten die Seite, die ich gerade auf der Browser-Seite ansehe?“ (**Zu dieser Seite fragen** gibt ihm eine Kopie; **Erledigen** unter Fragen gibt ihm einen eigenen Tab auf der Seite.)
+- „Wie frage ich nach dem Inhalt der Seite, ohne dass ein Agent sie bedienen kann?“ (Wähle **Fragen** in der Adressleiste und gib deine Frage ein. Der Agent bekommt eine Kopie der Seite. Mit **Delegieren** bekommt er einen eigenen Tab.)
 - „Lass einen Agenten das Formular auf dieser Seite für mich ausfüllen.“ (**Fragen** in der Leiste, dann **Erledigen**; er bekommt einen eigenen Tab, auf dieser Website als du angemeldet, und fragt, bevor er etwas sendet.)
 - „Wie suche ich direkt aus der Adressleiste auf YouTube oder Wikipedia?“ (Ein Suchkürzel: Tippe `yt` oder `wiki`, ein Leerzeichen und deine Wörter; unter **Browser-Einstellungen** → **Suchkürzel** fügst du eigene hinzu.)
 - „Zeige Webseiten standardmäßig größer an und schalte die Rechtschreibprüfung aus.“ (**Browser-Einstellungen** → **Seiten** → **Seitenzoom** und **Rechtschreibung prüfen**)
 - „Mach die Spalte neben der Seite breiter.“ (Ziehe ihren linken Rand; ein Doppelklick stellt die Breite wieder her.)
 - „Auf welche Tasten reagiert mein Browser?“ (**Menü** → **Tastenkombinationen**)
 - „Füge example.org/reports in einem Ordner namens Arbeit zu meiner Lesezeichenleiste hinzu.“
-- „Wie ändere ich die Suchmaschine oder die Startseite meines Browsers?“ (Das geht unter **Menü** → **Einstellungen** auf der Browser-Seite: Das änderst du selbst, Agenten können das nicht.)
+- „Wie ändere ich die Startseite, die Hydor nach der Anmeldung manchmal im Hintergrund lädt?“ (Unter **Browser** → **Menü** → **Einstellungen** kannst du deine Startseite oder Suchmaschine ändern. Agenten können beides nicht ändern.)
 - „Wie erlaube ich in meinem Browser Werbung auf einer einzelnen Website?“ (Der Schalter **Werbung auf dieser Website blockieren** am Schild, ausgeschaltet.)
 - „Wie lösche ich meinen Verlauf und meine Cookies?“ (**Browser-Einstellungen** → **Browserdaten löschen**; der Zeitraum gilt für den Verlauf, die dazu gehaltene Liste der Downloads und die KI-Unterhaltungen, nicht für Cookies und zwischengespeicherte Dateien.)
 - „Warum schlägt die Adressleiste eine Seite vor, die ich besucht habe und die keines der eingetippten Wörter enthält?“ (Mit eingeschalteter Bedeutungssuche bietet sie auch Seiten zu dem an, was du eingetippt hast.)
@@ -2183,3 +2188,5 @@ Wenn du zu einem gestreamten Browserbereich wechselst, wartet Hydor kurz, bis er
 Wenn du nach dem Laden einer Seite eine weitere Adresse eingibst, bleibt die geladene Seite im Verlauf, auch wenn ihre Anzeige noch nicht aktualisiert wurde. Private Tabs speichern weiterhin keinen Verlauf.
 
 - Geht die vorherige Seite im Verlauf verloren, wenn ich schnell eine weitere Adresse eingebe?
+
+- „Fülle das Bibliotheksformular in einem gebündelten Schritt aus; ich sehe zu.“

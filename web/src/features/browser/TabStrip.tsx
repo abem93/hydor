@@ -1,10 +1,11 @@
 // What the tabs of your own browser share: their site icons, the speaker of one that plays sound, and the dropdown that
 // lists them on a phone (on a computer the tab column does, TabColumn).
 import { useRef, useState } from 'react';
-import { ChevronDown, Globe, Plus, VenetianMask, Volume2, VolumeX, X } from 'lucide-react';
+import { Bot, Globe, Plus, VenetianMask, Volume2, VolumeX, X } from 'lucide-react';
 import type { BrowserTab, BrowserView } from '@shared/browser';
 import { cx, IconButton, Popover, Throbber } from '../../components/ui';
-import { closePrivateTabs, closeTab, desktopBrowser, newTab, switchTab, tabName, useTabState } from './browsing';
+import { statusOf, titleOf } from './AgentTabs';
+import { useAgentBrowsers, closePrivateTabs, closeTab, desktopBrowser, newTab, switchTab, tabName, useTabState } from './browsing';
 
 /** The site a tab is on (as the app's site icon route takes it), or '' for a page with no host to ask about. */
 export function hostOfTab(url: string): string {
@@ -65,7 +66,8 @@ export function Speaker({ tab }: { tab: BrowserTab }) {
 }
 
 /** On a phone: the open tab's name, and a list of the tabs under it. */
-export function TabMenu({ view }: { view: BrowserView }) {
+export function TabMenu({ view, onWatch }: { view: BrowserView; onWatch: (key: string) => void }) {
+  const browsers = useAgentBrowsers((s) => s.browsers);
   const ref = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   return (
@@ -74,14 +76,30 @@ export function TabMenu({ view }: { view: BrowserView }) {
         ref={ref}
         aria-label="Tabs"
         title="Tabs"
+        aria-expanded={open}
+        aria-haspopup="menu"
         onClick={() => setOpen((o) => !o)}
-        className={cx('flex h-8.5 shrink-0 items-center gap-1 rounded-lg px-2 text-[12.5px] text-fg-2 hover:bg-bg-2', open && 'bg-bg-2')}
+        className={cx('relative flex size-8.5 shrink-0 items-center justify-center rounded-lg text-[12.5px] text-fg-2 hover:bg-bg-2', open && 'bg-bg-2')}
       >
         <span className="tnum flex h-5 min-w-5 items-center justify-center rounded-md border border-fg-3 px-1 text-[11px] font-medium">{view.tabs.length}</span>
-        <ChevronDown size={13} />
+        {browsers.length > 0 && <span aria-label="Agents at work" className="absolute top-1 right-1 size-2 rounded-full bg-busy ring-2 ring-sidebar" />}
       </button>
       <Popover anchor={ref} open={open} onClose={() => setOpen(false)} width={300} title="Tabs">
         <div className="max-h-[60vh] overflow-y-auto">
+          {browsers.length > 0 && (
+            <div className="mb-1 border-b border-line pb-1">
+              <div className="px-2.5 py-1 text-[12px] font-medium text-fg-2">Agents at work</div>
+              {browsers.map((b) => (
+                <button key={b.key} onClick={() => (setOpen(false), onWatch(b.key))} className="flex h-12 w-full items-center gap-2.5 rounded-lg px-2.5 text-left hover:bg-bg-2">
+                  <Bot size={16} className="shrink-0 text-accent" />
+                  <span className="min-w-0">
+                    <span translate="no" className="block truncate text-[13px] font-medium">{titleOf(b)}</span>
+                    <span translate={b.driver === 'agent' && !b.asks && typeof b.busy === 'string' ? 'no' : undefined} className="block truncate text-[12px] text-fg-2">{statusOf(b).text}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
           {view.tabs.map((t) => (
             <div key={t.id} className={cx('flex items-center gap-1 rounded-lg pr-1 pl-2.5', t.private && !t.active && 'bg-codex/5', t.active && (t.private ? 'bg-codex/10' : 'bg-bg-2'))}>
               <button

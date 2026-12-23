@@ -57,7 +57,7 @@ async function entries(ctx: Ctx): Promise<Entry[]> {
     own: true,
     name: PROGRAM[a],
     status: r[a],
-    apiKey: !!r.apiKeys?.own && a === 'claude',
+    apiKey: a === 'claude' ? !!r.apiKeys?.own : a === 'codex' ? !!r.apiKeys?.['codex:own'] : false,
     // Antigravity CLI has this account only.
     used: kept(a) === OWN_ACCOUNT || a === 'antigravity',
     picked: picked(a),
@@ -261,9 +261,9 @@ export const accounts: Area = {
             ['Signed in with', e.status.method],
             ['About', e.status.detail],
             ['New sessions', newSessions],
-            ['API key', e.agent === 'claude' ? (e.apiKey ? 'saved (API credit for when every account is at its limit)' : 'none') : `not used by ${PROGRAM[e.agent]}`],
+            ['API key', (e.agent === 'claude' || e.agent === 'codex') ? (e.apiKey ? 'saved (API credit for when every account is at its limit)' : 'none') : `not used by ${PROGRAM[e.agent]}`],
             ['At a limit', e.agent === 'antigravity' ? on(app?.autoResume, 'stays on its own sign-in and continues by itself after the reset', 'stays on its own sign-in and waits for your message') : on(app?.autoSwitch, 'carries on with another account that has usage left', 'stays with this account')],
-            ['API credit', e.agent === 'claude' ? on(app?.apiCredit, e.apiKey ? 'on: carries on billed to its API key when every account is at its limit' : 'on, but this account has no API key', 'off') : undefined],
+            ['API credit', (e.agent === 'claude' || e.agent === 'codex') ? on(app?.apiCredit, e.apiKey ? 'on: carries on billed to its API key when every account is at its limit' : 'on, but this account has no API key', 'off') : undefined],
           ]),
         ]);
         if (plan) ctx.out(['', p.bold('Usage'), ...(await import('../commands.ts')).planLines(plan, ctx.look), ...(plan.ok && plan.note ? [p.dim(`  ${plan.note}`)] : [])]);

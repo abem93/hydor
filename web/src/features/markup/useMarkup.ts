@@ -21,8 +21,10 @@ const keptTool = (): Tool => {
   }
 };
 
-export interface Markup {
-  surface: MarkupSurface;
+type Surface = Pick<MarkupSurface, 'size' | 'backdrop'> & Partial<Pick<MarkupSurface, 'pick'>>;
+
+export interface Marks {
+  surface: Surface;
   marks: Mark[];
   tool: Tool;
   setTool(t: Tool): void;
@@ -47,14 +49,19 @@ export interface Markup {
   clear(): void;
   /** Widens (+1) or narrows (-1) the part under the pointer. */
   widen(by: 1 | -1): void;
+  cancel(): void;
+  submit(prepare: (list: Mark[], say: string) => Promise<void>): Promise<boolean>;
+}
+
+export interface Markup extends Marks {
   /** Makes the picture and the message from the marks, and hands them to `deliver`. */
   send(deliver: (m: MarkupSend) => Promise<void>): Promise<boolean>;
 }
 
 /** The part of the page picked is asked of the page one at a time, and the last point asked wins. */
-export function useMarkup(surface: MarkupSurface): Markup {
+export function useMarks(surface: Surface): Marks {
   const [marks, dispatch] = useReducer(marksReducer, [] as Mark[]);
-  const [tool, setToolNow] = useState<Tool>(keptTool);
+  const [tool, setToolNow] = useState<Tool>(() => surface.pick ? keptTool() : 'draw');
   const [selected, select] = useState<string | null>(null);
   const [hover, setHover] = useState<MarkPart | null>(null);
   const [drawing, setDrawing] = useState<Drawing | null>(null);
@@ -72,14 +79,17 @@ export function useMarkup(surface: MarkupSurface): Markup {
   // The part last found, and the question it answered: only an answer to the pointer's present place may be picked by a click.
   const found = useRef<{ for: typeof at.current; part: MarkPart | null }>({ for: null, part: null });
   const gone = useRef(false);
-  useEffect(() => () => void (gone.current = true), []);
+  useEffect(() => {
+    gone.current = false;
+    return () => { gone.current = true; };
+  }, []);
 
   const setTool = useCallback((t: Tool) => {
     setToolNow(t);
     setHover(null);
     setDrawing(null);
     try {
-      localStorage.setItem(TOOL_KEY, t);
+      if (s.current.pick) localStorage.setItem(TOOL_KEY, t);
     } catch {}
   }, []);
 
@@ -91,10 +101,10 @@ export function useMarkup(surface: MarkupSurface): Markup {
       let asked: typeof at.current = null;
       while (at.current && at.current !== asked && !gone.current) {
         asked = at.current;
-        const part = await s.current.pick(asked.p.x, asked.p.y, asked.level).catch(() => null);
+        const part = await s.current.pick?.(asked.p.x, asked.p.y, asked.level).catch(() => null);
         if (at.current === asked && !gone.current) {
-          found.current = { for: asked, part };
-          setHover(part);
+          found.current = { for: asked, part: part ?? null };
+          setHover(part ?? null);
         }
       }
     } finally {
@@ -163,7 +173,7 @@ export function useMarkup(surface: MarkupSurface): Markup {
         void (async () => {
           const level = at.current?.level ?? 0;
           const cur = at.current;
-          const part = cur && found.current.for === cur && found.current.part && Math.hypot(cur.p.x - p.x, cur.p.y - p.y) < 2 ? found.current.part : await s.current.pick(p.x, p.y, level).catch(() => null);
+          const part = cur && found.current.for === cur && found.current.part && Math.hypot(cur.p.x - p.x, cur.p.y - p.y) < 2 ? found.current.part : await s.current.pick?.(p.x, p.y, level).catch(() => null);
           if (part && !gone.current) add({ kind: 'pick', part, note: '' });
         })();
         return;
@@ -199,27 +209,16 @@ export function useMarkup(surface: MarkupSurface): Markup {
       at.current = { p: at.current.p, level: Math.max(0, Math.min(12, at.current.level + (by === 1 ? 1 : -1))) };
       void look();
     },
-    async send(deliver) {
+    cancel() {
+      pressed.current = false;
+      setDrawing(null);
+    },
+    async submit(prepare) {
       if (sending) return false;
       setSending(true);
       setError(null);
       try {
-        let list = readyMarks(marksNow.current);
-        // Where the picked parts come from in the app's files, when the page can tell (a web app being built).
-        const withFrames = list.filter((m) => m.kind === 'pick' && m.part.frames?.length);
-        if (withFrames.length && s.current.sources) {
-          const found = await Promise.race([s.current.sources(withFrames.map((m) => (m as Extract<Mark, { kind: 'pick' }>).part)).catch(() => []), new Promise<never[]>((r) => setTimeout(() => r([]), 6000))]);
-          list = list.map((m) => {
-            const i = withFrames.indexOf(m);
-            const src = i >= 0 ? found[i] : null;
-            return m.kind === 'pick' && src ? { ...m, part: { ...m.part, source: src } } : m;
-          });
-        }
-        const [pg, picture] = await Promise.all([s.current.page(), s.current.picture()]);
-        const size = s.current.size;
-        const png = await composeMarked(picture, size, list);
-        const text = markupMessage({ page: { ...pg, w: size.w, h: size.h }, marks: list, say });
-        await deliver({ text, png, fileName: markupFileName({ ...pg, w: size.w, h: size.h }) });
+        await prepare(readyMarks(marksNow.current), say);
         return true;
       } catch (e) {
         if (!gone.current) setError(e instanceof Error && e.message ? e.message : tr('It could not be sent.'));
@@ -227,6 +226,33 @@ export function useMarkup(surface: MarkupSurface): Markup {
       } finally {
         if (!gone.current) setSending(false);
       }
+    },
+  };
+}
+
+/** A live page also knows which elements were picked and where they came from. */
+export function useMarkup(surface: MarkupSurface): Markup {
+  const md = useMarks(surface);
+  return {
+    ...md,
+    send(deliver) {
+      return md.submit(async (list, say) => {
+        // Where the picked parts come from in the app's files, when the page can tell (a web app being built).
+        const withFrames = list.filter((m) => m.kind === 'pick' && m.part.frames?.length);
+        if (withFrames.length && surface.sources) {
+          const found = await Promise.race([surface.sources(withFrames.map((m) => (m as Extract<Mark, { kind: 'pick' }>).part)).catch(() => []), new Promise<never[]>((r) => setTimeout(() => r([]), 6000))]);
+          list = list.map((m) => {
+            const i = withFrames.indexOf(m);
+            const src = i >= 0 ? found[i] : null;
+            return m.kind === 'pick' && src ? { ...m, part: { ...m.part, source: src } } : m;
+          });
+        }
+        const [pg, picture] = await Promise.all([surface.page(), surface.picture()]);
+        const size = surface.size;
+        const png = await composeMarked(picture, size, list);
+        const text = markupMessage({ page: { ...pg, w: size.w, h: size.h }, marks: list, say });
+        await deliver({ text, png, fileName: markupFileName({ ...pg, w: size.w, h: size.h }) });
+      });
     },
   };
 }

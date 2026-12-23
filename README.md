@@ -5,17 +5,20 @@
   </picture>
 </h1>
 
-<h3 align="center">The everything app for AI agents</h3>
+<h3 align="center">The open-source AI workspace</h3>
 
 This is Abraham Mejia’s personal workstation fork, [abem93/hydor](https://github.com/abem93/hydor), based on [algoprog/hydor](https://github.com/algoprog/hydor). It is maintained independently of BulkLoads. Original licensing and attribution remain intact.
 
 This workstation fork is developing a standalone Tauri replacement with the existing Node backend. In the Tauri candidate, account and HTTP MCP sign-ins open in your default browser while the app waits for completion. Its native stop control confirms that the owned backend revoked computer-use session approvals, including on shutdown, withdraws pending approval cards, and preserves engineering terminals. Stop waits for held-input cleanup between tool calls, serializes ownership changes and keeps native stop controls armed when cleanup fails; stale cleanup cannot release another session’s input. Computer actions refuse to proceed if native Escape or overlay confirmation fails. Native windows preserve WebKit’s user agent and add Hydor’s desktop identity for the shared interface. Launching subagents count once, and native plan model IDs stay on their parent’s program while preserving program approvals and sidebar roles. Pasted source-control tokens and saved account details now use the existing encrypted vault, including rotation and recovery. Site-data deletion keeps shared hosting tenants separate and refuses public suffix roots. The Tauri candidate now offers confirmed per-site deletion in the owned personal browser with normal/private isolation and changed-page refusal. Protected headless startup uses a native supervisor with a private vault channel, exclusive data ownership and normal web authentication; generated-data restart and crash checks pass. Generic production vault helpers are disabled. Owned personal-browser form detection now follows navigation and nested frame layout, with exact-origin filling and sleep/wake cleanup; the password UI uses scoped private native actions, while physical passkeys remain unavailable. Shared live views keep pictures, typing and agent pointers attached to the selected tab and release each pane independently. The candidate is not yet installation-ready; see [replacement acceptance gates](tauri-client/PARITY.md). Upstream download links below refer to the original Hydor releases.
 
 <p align="center">
-  <b>Give Claude Code, Codex or any model a goal, and come back to finished work.</b><br />
-  Hydor gives them a shared memory, a browser, subagents on cheaper models, and a schedule to run on. They answer with
-  charts, maps and apps, write documents, slides and spreadsheets you can edit in the app, and carry on with your other
-  account when one hits its limit. Your OK is a tap away on your phone.
+  <b>One workspace for you and all your AI agents with unified memory</b>
+</p>
+
+<p align="center">
+  Ask one agent to research a question and another to check the sources. Edit the report in Hydor, then turn it into
+  slides. Your agents share the project’s files and remember your decisions, so you can switch models without
+  explaining the project again.
 </p>
 
 <p align="center">
@@ -98,7 +101,7 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-answers.webp" alt="The Trip planner app's answer: four days in Lisbon on a map, day by day" />
       <p><b><a href="docs/guide/10-apps.md">Answers you can use</a></b><br />
-      232 dynamic UIs (charts, maps, tables, quizzes, code you can run) and 46 ready-made apps that open their answer in a view of their own.</p>
+      232 dynamic UIs and 46 ready-made apps grouped by task. Search by question or result, try an example, then refine the answer in place.</p>
     </td>
   </tr>
   <tr>
@@ -122,7 +125,7 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-library.webp" alt="Slides an agent made, open in the app's editor" />
       <p><b><a href="docs/guide/11-library.md">Documents they write in</a></b><br />
-      Documents, slides, spreadsheets, LaTeX and diagrams you edit like Word, PowerPoint, Excel and Overleaf, kept in the files of their project. When a LaTeX package is missing, Hydor tries to install it and retries the preview; it reports missing project files and installs that cannot finish. Comment on text or a spot in a LaTeX PDF preview and have an agent resolve the comments.</p>
+      Documents, slides, spreadsheets, LaTeX and diagrams you edit like Word, PowerPoint, Excel and Overleaf, kept in the files of their project.</p>
     </td>
   </tr>
 </table>
@@ -148,12 +151,12 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-experiments.webp" alt="Experiments: a sweep's runs on shared charts, with the queue and the GPUs at the left" />
       <p><b><a href="docs/guide/24-experiments.md">Experiments</a></b><br />
-      Training and evaluation runs that wait for a free GPU here or on your clusters, or go to Hugging Face Jobs, with live charts, sweeps and results tables for your paper. Agents start and watch them.</p>
+      Follow training and evaluation runs by status or project. Select a status to see progress, wait times and failures. Switch from the live list to a table of metrics and settings, compare curves, and read the findings alongside what changed from the parent experiment.</p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/media/readme-browser.webp" alt="The desktop app's own browser: tabs grouped in a column, and a review article open" />
       <p><b><a href="docs/guide/07-web.md#your-own-browser">A browser of its own</a></b><br />
-      In the desktop apps: tabs, split view, saved passwords, an ad blocker, clean search results (hide the sites you never want to see, trusted ones first), any site changed in your own words (hide parts, bigger text), translation and reader view, a picture's text copied or its background removed on your computer, any page marked up for an agent (pick parts, draw, write a note beside each, and send a picture with your marks and each part's selector and source line), and agents that work in it while you watch.</p>
+      In the desktop apps: tabs, split view, saved passwords, an ad blocker, clean search results (hide the sites you never want to see, trusted ones first), any site changed in your own words (hide parts, bigger text), translation and reader view, a picture's text copied or its background removed on your computer, any page marked up for an agent (pick parts, draw, write a note beside each, and send a picture with your marks and each part's selector and source line), and agents that work in it while you watch, filling several fields in one step.</p>
     </td>
   </tr>
 </table>
@@ -191,7 +194,7 @@ You keep your plan, and you don't start from nothing.
   spreadsheet to open.
 - **"Every Monday at 8, sum up last week's sales"**: an agent of your own does it on schedule and tells you.
 - **"Remember that I'm vegetarian"**: every agent knows it from then on, in every project.
-- **[Podcast Studio](docs/guide/10-apps.md)** turns notes in a project’s `podcast/` folder or its indexed documents into a two-speaker script. Review the script before sending it for speech synthesis.
+- **[Podcast Studio](docs/guide/10-apps.md)** turns the documents in your project’s `podcast/` folder into a two-speaker script. It shows the folder’s text size before you run it, makes notes from long sources and lists any files it skipped. You can review the script before making audio.
 - **"Turn my paper into a talk, a poster and a thread"**: one of 46 ready-made apps.
 - **"Make me an app that sums up a job offer and what to ask before signing"**: an agent builds it, with a form and a
   view for its answer, and you run it whenever you like.
@@ -244,7 +247,10 @@ Checked on 10 November 2026, from each project's own pages. What each "Partial" 
 Download the app for Mac, Windows or Linux with the buttons above, or from the
 [latest release](https://github.com/algoprog/hydor/releases/latest). It brings everything it needs and keeps itself
 up to date; on Windows, install [Git for Windows](https://git-scm.com/download/win) too.
-[Installation](docs/install.md) has the details.
+[Installation](docs/install.md) has the details. To update Codex and the other agents separately, use
+**Settings → Accounts → Agent programs → Update now**.
+
+On a Mac, closing the window leaves Hydor running. Click its Dock icon to reopen it, or right-click the icon and choose **Quit**.
 
 With Docker, on Linux, macOS or Windows (Intel/AMD and ARM):
 
@@ -269,11 +275,11 @@ git clone https://github.com/algoprog/hydor && cd hydor
 ./install.sh
 ```
 
-Open the setup link, choose a password, and a short tour sets up the plans or models you want to use (the desktop apps
-ask for no password: their window opens straight on the tour, and a password is chosen later only to open Hydor from a
-browser or phone). To reach it from your
-phone, Settings → App → Use on your phone serves it privately to your own devices with Tailscale and shows a QR
-code to scan; a tunnel or a proxy of your own works too: see [remote access](docs/remote-access.md).
+Open the setup link and choose a password to start the welcome tour. Tap the glass Ω to pause or play the water. If agent details fail to load, **Retry** keeps your choices. On small screens, tighter spacing keeps choices and navigation visible.
+Choose **Get started** to pick your agents and set up their plans or models.
+The desktop apps open straight to the tour. You can choose a password later to open Hydor from a browser or phone.
+To reach it from your phone, Settings → App → Use on your phone serves it privately to your own devices with Tailscale
+and shows a QR code to scan; a tunnel or a proxy of your own works too: see [remote access](docs/remote-access.md).
 
 The installer also links the `hydor` command, to use Hydor from a terminal:
 
@@ -302,7 +308,21 @@ On a Mac, the app puts the command on your PATH by itself.
   Standard or Enterprise licence); it has one sign-in and runs in sessions you start, which lead subagents on it as
   Claude Code's and Codex's do, and never from a schedule, within Google's terms ([Antigravity CLI](docs/guide/16-agents-models.md#antigravity-cli)).
   When Antigravity CLI asks a single question with numbered choices, you can pick one from a card in the conversation.
+- **[Start a session](docs/guide/01-start.md#the-start-page)** directly from the message box. Choose the model and
+  project or folder there. On desktop, switch programs with **Runs on** just before **Model**.
+  **Options** holds **Runs on** for the program and cloud, **Agent** for who does the work,
+  plus effort and permissions. In a narrow session, look for the sliders icon to open **Options**. Use **+** for files or a screenshot where supported. On phones without screen capture,
+  the attachment button opens the file picker directly.
+- On desktop and phone, **Recent sessions** lists up to three sessions below the message box, with
+  **While you were away** in the same header and **Today** below. **Starter ideas** starts folded when there are
+  recent sessions and open when there are none.
 - While a new session starts, you can draft a follow-up and send it when ready.
+- The [message queue](docs/guide/02-sessions.md#manage-the-queue) previews the next message. Open it to read, edit or reorder waiting messages. If delivery is paused, resume the queue or send just one message.
+- Desktop sidebars share a layout and width. Drag the right edge to resize them or focus the edge and use the arrow keys. Hydor remembers your choice when you reopen the app.
+- [Sessions](docs/guide/02-sessions.md#follow-the-work-in-a-session) open directly in the conversation.
+  Switch sessions in the sidebar or the phone drawer. The header names the program. **Details** includes
+  **Output** and **Activity**. The [session plan](docs/guide/02-sessions.md#the-plan) shows active and upcoming
+  steps first, with completed steps and plan notes folded away. Open an image read step to see the file as it is now and click it to enlarge.
 - **Switch programs mid-conversation**: continue in another program with the model, effort and permissions shown in
   **Options**, keeping the conversation, workspace and URL in the same session. Your request appears there immediately.
   If the switch fails, your draft returns to the message box. [Continue in another agent](docs/guide/02-sessions.md#continue-in-another-agent).
@@ -310,8 +330,8 @@ On a Mac, the app puts the command on your PATH by itself.
   one account of each, a work and a personal one say, each with environment variables of its own (a proxy for Codex behind one, say)
   ([accounts](docs/guide/16-agents-models.md#sign-claude-code-codex-and-grok-build-in)). Each session starts on
   the one with the most usage left (**Automatic**), or on the one you pick. When one hits its limit, the session moves to
-  another that has usage left, with its history. When every account is used up, a session can continue by itself once a
-  limit resets, or, for Claude Code, on an API key of yours if you turn that on
+  another that has usage left, with its history. With **Use API credit at a limit** on, Claude Code and Codex can also
+  continue on a saved Anthropic or OpenAI API key, billed separately. A session waiting for a reset can resume automatically
   ([switch at a limit](docs/guide/16-agents-models.md#use-all-your-accounts-switch-at-a-limit)).
 - When Claude Code stops with a **subscription billing error**, account switching can continue your last request
   on another signed-in Claude subscription with usage left ([switch at a limit](docs/guide/16-agents-models.md#use-all-your-accounts-switch-at-a-limit)).
@@ -366,6 +386,15 @@ On a Mac, the app puts the command on your PATH by itself.
 
 **Agents and work that runs by itself**
 
+- On a computer, use the Hydor logo above **Sessions** and **Files** to start a session.
+  [Search Hydor](docs/guide/01-start.md#search-everything-with-ctrlk) shares the page toolbar at the top right.
+  Non-admin accounts have **Search** on the rail. Press Ctrl+K (⌘K on a Mac) or tap **Search** in the phone drawer.
+- [Projects](docs/guide/04-projects.md) brings each project's sessions, files and memory together.
+  Compare agents by program, schedule and status in [Agents](docs/guide/05-agents.md), find favorite and recent
+  [apps](docs/guide/10-apps.md) and answer requests by project in the [Inbox](docs/guide/15-inbox.md).
+- Review changes and choose files beside the diff in [Git](docs/guide/19-files-git.md). The desktop
+  [Browser](docs/guide/07-web.md) lets you search, ask or delegate from the address bar. Search for an option
+  in [Settings](docs/guide/21-app.md) or find its instructions in [Help](docs/guide/01-start.md).
 - **Agents of your own**: describe one and it is drafted for you, with schedules, a model tier, a monthly budget and
   the agents it may hand work to. Every change is a version, examples check it still does its job, and it travels as
   a file to install on another Hydor ([agents](docs/guide/05-agents.md)).
@@ -384,7 +413,8 @@ On a Mac, the app puts the command on your PATH by itself.
 - [Web search](docs/search-providers.md) follows your provider order across agents and subagents. Naget Search is first by default. Only a provider failure triggers a fallback.
 - Research with cited sources, deep research reports, and a browser you can watch and take over
   ([research](docs/guide/08-research.md)). In the desktop apps that browser runs inside the app, with nothing to install.
-- **A browser of your own** in the desktop app: tabs, an address bar that finds your tabs, bookmarks and history by
+- **A browser of your own** in the desktop app, with your home page preloaded when you start there,
+  an address bar that finds your tabs, bookmarks and history by
   what a page is about, an ad and tracker blocker that hides cookie banners, private tabs, pages translated into your
   language or said in simpler words, reader view with reading aids, a paper’s page saved to your project with its PDF
   and what cites it, two pages side by side, tabs that sleep to save memory, one question about several tabs,
@@ -400,6 +430,8 @@ On a Mac, the app puts the command on your PATH by itself.
   document or highlight of yours (found on your computer, off until you turn it on), bookmarks and history brought in from your other browsers, Chrome extensions, the default browser of your
   computer if you want it (links from your mail open in a new tab), and a page you can hand to an agent, to ask about or
   to work on in your sign-in, with a stop before it sends or deletes anything ([the browser](docs/guide/07-web.md)).
+- Choose **Mark up** on a screenshot or an enlarged picture in a session. Draw, point with arrows and leave numbered notes.
+  Review the marked copy in your message before sending it to the agent.
 - Answer UIs open full screen and save as pictures, tables and charts can read a kept spreadsheet or a data file
   and stay current, and a conversation exports as Markdown or a document. File links in replies can open right
   at the line the agent cited. When you sort an answer table, its rows slide into place so you can follow an entry.
@@ -418,6 +450,18 @@ On a Mac, the app puts the command on your PATH by itself.
   [Grayling](https://github.com/algoprog/grayling) on your computer (on from the start: about 1.2 GB downloaded the first time
   you type). Nothing you type leaves it
   ([word suggestions](docs/guide/09-documents-voice.md#word-suggestions-as-you-type)).
+- [Schedules](docs/guide/12-tasks.md) puts upcoming work, schedules by agent and run history on one page.
+  Choose a schedule to change its timing, pause it or check the result of a run.
+- [Usage](docs/guide/18-usage.md) estimates the value of your tokens at API prices. Break down the estimate
+  by program, model or project. If you switch programs during a conversation, each program keeps its share.
+  In **Plan limits**, search your accounts and compare their remaining usage and reset times.
+  After changing your Codex plan, choose **Refresh** to see the current plan and limits.
+- [System](docs/guide/19-files-git.md#the-overview) shows which sessions are using the computer. Find a terminal
+  or local web app, and open a resource chart to see what’s keeping the machine busy.
+- [Terminal](docs/guide/19-files-git.md#use-the-terminal) keeps independent shell tabs on the full page and
+  in the bottom panel. Rename tabs with F2 and switch between them with the arrow keys.
+- Open [Files](docs/guide/19-files-git.md#browse-a-folder) below Sessions on the rail to keep folders open in tabs, press Space to preview
+  a file and choose **New session** to give an agent the files and folders you picked.
 - **Everything you keep is in the files of its project**: a project's details (from the sidebar) have a **Files** tab
   with tiles that show each file's picture and an **Upload** button. The pages, documents, slides, spreadsheets,
   pictures, videos and sounds made for it are real files in its folder (Word, Excel, PowerPoint and the like), kept in
@@ -425,13 +469,17 @@ On a Mac, the app puts the command on your PATH by itself.
 
 **For researchers and engineers**
 
-- **Jobs** lets you browse your background work by project and search or filter by status and kind of work. See progress and time left,
-  what a queued job is waiting for, and why a job failed. Open any job for its command and output. Agents can run one job
+- Open [Game](docs/guide/04-projects.md#game) in a project to play a 2D or 3D starter, tune movement, inspect assets and record a test you can replay after a change.
+  The [Game development plugin](plugins/game-dev/README.md) is on by default. Ask an agent to make a game or work in a game project to use its tools for testing, Godot, Unity, Unreal Engine, Blender, Aseprite and Tiled.
+
+- **Jobs** shows what's running, what's waiting and what failed, with progress and time left. Browse by status or project,
+  or follow dependencies on a timeline. Open a job to see its command and live output beside the list on wide screens. Agents can run one job
   after another, and the SLURM jobs they submit to a cluster are followed there too. On Linux, Hydor also detects servers
   left behind by a command when they listen only on this computer ([jobs](docs/guide/31-jobs.md)).
   Adopted Claude Code background tasks appear once as jobs on macOS and Linux, with progress from their output.
-  In a conversation, **Subagents and tasks** shows whether the lead and its subagents are working, done, idle, or waiting.
+  In a conversation, **Background work** groups subagents, tasks and jobs by status, with failures and requests for your input first.
   Follow a waiting reason to the session that needs an answer, the job, or the session whose reply is pending.
+  A session stays active while commands or jobs run, subagent replies arrive or the agent handles queued messages.
 - At session start in a Git project, the agent sees a short list of checked-out branches, keys and tasks for your other
   eligible sessions in the same repository, including worktrees. It covers active or recent sessions (3 hours by default)
   separately from the ranked list of up to five, even if their tasks are unrelated. The agent can coordinate with
@@ -442,7 +490,8 @@ On a Mac, the app puts the command on your PATH by itself.
   issues triaged, and large changes made by a team of agents ([researchers](docs/guide/25-researchers.md),
   [engineering](docs/guide/26-engineering.md)).
 - Research you can trust when agents do it: an evaluation that scores every run and every agent the same way, a check
-  that tries to break a result before it counts, a check for earlier work, and findings kept with their evidence
+  that tries to break a result before it counts, checks for earlier work that show each idea with its verdict,
+  and findings kept with their evidence
   ([experiments](docs/guide/24-experiments.md), [memory](docs/guide/06-memory.md)).
 
 **Everywhere**
@@ -450,7 +499,8 @@ On a Mac, the app puts the command on your PATH by itself.
 - Desktop apps for Mac, Windows and Linux, your phone's home screen with notifications, the share sheet on Android
   and computers, and several machines from one place (a laptop can let a server open it too, asked from either one; a session can run on a cloud box of its own at Hetzner Cloud, Modal or E2B, removed when it is done), with a project copied, moved, kept in sync across the machines you choose or linked by a shared folder, a scheduled task moved, and skills, plugins and connections kept the same
   ([devices](docs/guide/20-devices.md), [several machines](docs/machines.md)).
-- **Your computer too**: in the desktop apps, agents can use your screen, mouse and keyboard once you allow it.
+- In [Quick ask](docs/guide/21-app.md#ask-from-anywhere-with-quick-ask), dictate a request from any app, review it and optionally attach a screenshot.
+- **Your computer too**: in the desktop apps, agents can use your screen, mouse and keyboard once you allow it, with one screenshot after a group of actions.
 - **In your terminal**: the `hydor` command talks to an agent, runs one request from a script, and does everything
   the app does, with Tab completion for bash, zsh and fish ([terminal](docs/guide/27-terminal.md)).
 - In English, German, Spanish, French, Brazilian Portuguese, Greek, Japanese and Chinese.
@@ -620,3 +670,5 @@ Stopping a local run during startup waits briefly for its own shell to become re
 File evidence in a project or its worktrees is stored with a project-relative path. Checkout folder names are left out; the retained path and label still cannot contain secrets.
 
 Changes to a web app’s **hydor.json** take effect when you next open its page or request its state, even if the file’s timestamp stays the same. Fixing an invalid file clears its error after it is read again.
+
+The schedules workspace opens with all definitions, including paused tasks, with its calendar after the list. Its agenda, history and in-place editor remain available.

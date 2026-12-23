@@ -23,6 +23,8 @@ Wie die App für dich aussieht und sich verhält und wie sie sich selbst aktuell
 
 ## Dunkel, Hell oder den Modus deines Geräts wählen
 
+In den **Einstellungen** kannst du nach dem Namen eines Bereichs oder einer Option suchen. Unter dem Suchfeld siehst du die aktuellen Werte für **Darstellung**, **Sprache**, **Bewegung** und **Textgröße** auf diesem Gerät. Wähle einen davon aus, um direkt zur Einstellung zu springen.
+
 Öffne [Einstellungen → App → Allgemein](/settings?s=general&find=Appearance). Die Gruppe **Darstellung** hat neben ihrem Titel einen Schalter:
 
 - **Dunkel**: immer ein dunkles Design.
@@ -33,7 +35,7 @@ Der Modus wird in diesem Browser gespeichert, daher können sich dein Handy und 
 
 ## Ein Design auswählen
 
-Unter dem Titel, im Kasten der Gruppe, erscheinen die Designs als kleine Bilder der App in ihren Farben, in zwei Reihen: **Dunkel** und **Hell**. Jedes Bild hat ein Menü (⋯, auf dem Computer sichtbar, wenn du mit dem Zeiger darüberfährst).
+Die Vorschauen **Dunkel** und **Hell** zeigen das gewählte Design für jeden Modus. Wähle eine Vorschau, um den Modus zu wechseln. Darunter markiert ein Häkchen das gewählte Design. Jedes Design hat ein eigenes Menü (⋯).
 
 ![Die Design-Bilder, mit geöffnetem Menü eines Designs: Kopie zum Bearbeiten erstellen und Zum Teilen kopieren](images/app-theme-menu.webp)
 
@@ -47,10 +49,10 @@ Vier Designs gehören zur App:
 Klicke auf ein Design, um es zu verwenden. Es wird zum Design für seinen Modus, und der Modus wechselt dorthin (außer der Modus ist **System**: Dann wird es angezeigt, sobald dein Gerät in diesem Modus ist).
 
 - Jeder Modus merkt sich seine eigene Wahl, du kannst also nachts Mitternacht und tagsüber Salbei haben.
-- Ist **System** aktiv, steht in den Reihen, welches Design „gerade angezeigt“ wird.
-- Auch wenn du den Namen eines Designs ins Suchfeld tippst, wird es gefunden, und beim Auswählen wechselst du dorthin.
+- Bei **System** steht an der aktiven Vorschau, dass dieses Design gerade angezeigt wird.
+- Drücke Strg+K (auf dem Mac ⌘K), gib den Namen eines Designs ein und wähle es aus, um es zu verwenden.
 
-Das Menü an jedem Bild (⋯) enthält:
+Öffne ⋯ neben einem Design, um diese Optionen zu sehen.
 
 - **Kopie zum Bearbeiten erstellen**: öffnet den Design-Editor mit einer Kopie des Designs.
 - **Zum Teilen kopieren**: kopiert das Design als Text, um es woanders zu importieren.
@@ -101,7 +103,7 @@ Das Design wird zu deinen eigenen hinzugefügt und sofort verwendet. Ist der Tex
 
 ## Die Sprache ändern
 
-[Einstellungen → App → Allgemein → Darstellung → Sprache](/settings?s=general&find=Language) ist ein Menü mit den Sprachen, in denen die App angezeigt wird.
+[Einstellungen → App → Allgemein → Einstellungen → Sprache](/settings?s=general&find=Language) ist ein Menü mit den Sprachen, in denen die App angezeigt wird.
 
 ![Das geöffnete Sprachmenü mit den acht Sprachen, in denen die App angezeigt wird](images/app-language.webp)
 
@@ -130,9 +132,9 @@ Agenten schreiben dir in der Sprache, die du wählst: Sie werden darum gebeten, 
 
 ## Festlegen, wie viel sich bewegt
 
-[Einstellungen → App → Allgemein → Darstellung → Bewegung](/settings?s=general&find=Motion) legt fest, wie viel sich in der App auf diesem Gerät bewegt.
+[Einstellungen → App → Allgemein → Einstellungen → Bewegung](/settings?s=general&find=Motion) legt fest, wie viel sich in der App auf diesem Gerät bewegt.
 
-![Die Zeilen Sprache, Bewegung und Textgröße der Gruppe Darstellung](images/app-motion.webp)
+![Die Zeilen Sprache, Bewegung und Textgröße der Gruppe Einstellungen](images/app-motion.webp)
 
 Einige Beispiele dafür, was sich bewegt:
 
@@ -176,7 +178,7 @@ Ein Bereich an der Seite (die Details einer Sitzung auf einem schmalen Bildschir
 
 ## Den Text größer machen
 
-Wenn der Text klein zu lesen ist, zum Beispiel auf dem Handy, macht ihn [Einstellungen → App → Allgemein → Darstellung → Textgröße](/settings?s=general&find=Text%20size) auf diesem Gerät größer:
+Wenn der Text klein zu lesen ist, zum Beispiel auf dem Handy, macht ihn [Einstellungen → App → Allgemein → Einstellungen → Textgröße](/settings?s=general&find=Text%20size) auf diesem Gerät größer:
 
 | Wahl | Größe |
 | --- | --- |
@@ -254,6 +256,8 @@ Was der Schalter tun kann, hängt davon ab, wie die App läuft. Die Zeile darunt
 | **In einer Desktop-App** | Sie öffnet sich beim Anmelden im Hintergrund, mit ihrem Symbol in der Menüleiste (unter Windows im Infobereich der Taskleiste, unter Linux im System-Tray) und mit geschlossenem Fenster. Sie ist ab dem ersten Öffnen eingeschaltet (die Mac-App aus dem Ordner „Programme“) |
 | **Anders gestartet** | Beim Einschalten wird sie als Dienst deines Benutzers eingerichtet. Wo das nicht möglich ist (kein systemd für deinen Benutzer), sagt die Zeile das |
 
+Auf dem Mac läuft Hydor nach dem Schließen des Fensters weiter und bleibt im Dock und in der Menüleiste sichtbar. Klicke auf das Dock-Symbol, um das Fenster wieder zu öffnen. Um Hydor zu beenden, klicke mit der rechten Maustaste auf das Symbol und wähle **Beenden**. Wenn Hydor bei der Anmeldung im Hintergrund startet, bleibt das Fenster ausgeblendet.
+
 Während die App lädt, im Browser oder beim Start einer Desktop-App, erscheint ihr Logo mit einem Strom hellen Wassers, der durch das Ω fließt. Sobald die App bereit ist, liegt sie unter dem Logo, das verblasst, während das Ω ganz aufleuchtet und der Bildschirm darum klar wird. Du kannst sofort klicken und tippen. Wenn dein Gerät reduzierte Bewegung verlangt, verschwindet das Logo einfach.
 
 ## Computer wach halten
@@ -292,6 +296,8 @@ In den Desktop-Apps (Mac, Windows und Linux) öffnet ein Tastenkürzel, das in j
 - Das Tastenkürzel ist **⇧⌘Space** auf dem Mac und **Ctrl+Shift+Space** sonst.
 - Unter [Einstellungen → App → Allgemein → Schnelle Frage](/settings?s=general&find=Quick%20ask%20shortcut) kannst du es ändern.
 - Das Menü des Hydor-Symbols hat ebenfalls **Schnelle Frage**.
+
+Wenn Diktieren verfügbar ist, drücke auf das Mikrofon, sprich, drücke erneut darauf und überprüfe den Text, bevor du ihn sendest.
 
 Das Fenster hat ein Nachrichtenfeld, den Agenten und das Projekt, die verwendet werden (die zuletzt genutzten; im Fenster änderbar), und Chips für das, was mitgehen kann. Nichts geht mit, wenn du den Chip nicht einschaltest:
 
@@ -462,32 +468,31 @@ Einmal nach dem Update der App sagt ein Hinweis in der Ecke „Auf Hydor … akt
 
 ## Rundgang starten
 
-Die Willkommenstour ist für Menschen gemacht, die neu bei KI sind. Sie beginnt mit einem kurzen Film, in dem eine Anfrage erledigt wird (du fragst in deinen eigenen Worten, der Agent arbeitet Schritt für Schritt, das Ergebnis liegt vor) und fragt dann, was die Arbeit erledigen soll. Beim ersten Mal öffnet sich die Tour von selbst, sobald du die App benutzt.
+Bei jeder neuen Installation öffnet sich **Willkommen bei Hydor**, im Web direkt nach dem Festlegen des Passworts. Ein gläsernes Ω ist mit Wasser gefüllt, das sich bewegt. Tippe auf das Ω, um die Bewegung anzuhalten oder fortzusetzen. Wenn **Bewegung reduzieren** auf deinem Gerät aktiv ist oder **Bewegung** in Hydor auf **Aus** steht, ist das Wasser anfangs still. Du kannst die Tour auch über die Hilfe starten. Konto-, Modell- und andere Agentendaten laden im Hintergrund; bei einem Fehler versucht **Erneut versuchen** es erneut und behält deine Agentenauswahl.
 
-![Die erste Seite der Willkommenstour: Willkommen bei Hydor, mit einer Anfrage, die erledigt wird, und „Los, richten wir es ein“](images/app-tour.webp)
+![Willkommen bei Hydor mit einem wassergefüllten Ω aus Glas](images/app-tour.webp)
 
-Auf der Seite, die fragt, was die Arbeit erledigen soll, wählst du eines oder mehrere der folgenden aus:
+Auf kleinen Bildschirmen nutzt die Tour engere Abstände, damit Auswahlmöglichkeiten und Navigation sichtbar bleiben.
 
-- **Claude**, **ChatGPT**, **Grok** oder **Google AI (Gemini)**: mit dem Tarif, den du bereits bezahlst.
-- **Nach Verbrauch bezahlen**: Modelle aller Anbieter über OpenRouter.
-- **Kostenlos, auf diesem Computer**: Modelle, die hier laufen.
-- **Andere Agenten**.
+Mit **Loslegen** öffnest du **Wähle deine Agenten** mit **Claude**, **ChatGPT**, **Google AI (Gemini)** und **Grok** in einer Liste. Unter **Weitere Optionen** findest du **Nach Verbrauch bezahlen**, **Kostenlos, auf diesem Computer** und **Andere Agenten**. Bereits ausgewählte Optionen aus diesem Bereich bleiben sichtbar.
 
 ### Das Gewählte einrichten
 
-Die Tour richtet jede Auswahl auf Seiten ein, die den ganzen Bildschirm füllen, jeweils mit ihrem Bild und ihren Worten an derselben Stelle:
+Die Tour richtet jede ausgewählte Option auf Seiten ein, die den ganzen Bildschirm füllen:
 
 - Anmelden;
 - deinen OpenRouter-Key hinzufügen und die Modelle für deinen Agenten wählen, dann die Modelle, die Bilder, Musik, Stimmen und Videos erzeugen;
 - eines der für diesen Computer vorgeschlagenen Modelle mit einem Klick installieren.
 
-Das Bild neben jeder Seite zeigt deine Auswahl als Ströme, die in ein Becken rund um das Ω fließen, das sich füllt, je mehr du auswählst. Kleine Punkte unten zeigen, wo du gerade bist, über einem Meer, dessen Wellen sanft dahintreiben.
+Die Punkte unten zeigen dir, wo du gerade bist, und passen sich an deine Schritte an.
 
 ### Mitbringen, was du schon hast
 
-Eine weitere Seite ist für alle da: **Du kommst von ChatGPT oder Claude?** Sie sagt, dass du übernehmen kannst, was diese Assistenten über dich wissen, aus dem Export, den sie dir per E-Mail schicken (eine .zip-Datei: in ChatGPT unter Settings → Data controls → Export data; in Claude unter Settings → Privacy → Export data), und öffnet [Importieren](/guide/memory#bring-in-from-other-assistants) über der Tour, um ihn in Notizen einzulesen, aus denen du auswählst.
+Unter **Du kommst von ChatGPT oder Claude?** kannst du einen Export aus ChatGPT oder Claude importieren. **Ihr Wissen übernehmen** öffnet [Importieren](/guide/memory#bring-in-from-other-assistants) über der Tour. Dort kannst du die Notizen durchsehen und entscheiden, was du behältst.
 
-Wenn der Ordner eines anderen Agenten auf diesem Computer liegt (Claude Code, Codex oder ein anderer), heißt die Seite **Nutzt du bereits einen anderen Agenten?**: Sie nennt, was sie gefunden hat, erwähnt auch den Export, und dieselbe Schaltfläche übernimmt, was dieser Agent weiß, und die Skills, die du erstellt hast. Mit **Weiter** geht es ohne sie weiter.
+Fordere die .zip-Datei per E-Mail an. Gehe dazu in ChatGPT zu Settings → Data controls → Export data oder in Claude zu Settings → Privacy → Export data.
+
+Wenn Hydor auf diesem Computer einen anderen Agenten wie Claude Code oder Codex findet, heißt die Seite **Nutzt du bereits einen anderen Agenten?**. Sie listet die gefundenen Agenten auf und bietet auch an, ihr Gedächtnis und ihre Skills zu übernehmen. Mit **Weiter** fährst du ohne Import fort.
 
 ### Lesezeichen und Verlauf importieren
 
@@ -511,8 +516,8 @@ Solange ein anderer Browser der Standard deines Computers ist, fragt die folgend
 
 Dann zeigt dir die Tour die App Teil für Teil, jeweils mit etwas zum Ausprobieren: eine erste Aufgabe, die du mit einem Klick in das Nachrichtenfeld setzen kannst.
 
-- **Das Nachrichtenfeld**: Sein Schritt erklärt auch, dass die grauen Wörter, die beim Tippen erscheinen, eine Vermutung sind, wie du weiterschreibst, und dass die Tab-Taste sie übernimmt.
-- **Die Werkzeuge**: Sein Schritt sagt, wofür jedes gedacht ist, darunter **Dateien**, **Agenten**, **Git**, **Experimente** und **Jobs**, in der Desktop-App auch **Browser**.
+- **Das Nachrichtenfeld**: Gib eine Anfrage ein oder wähle ein Beispiel. Ziehe Dateien oder Bilder hinein, übernimm einen Vorschlag mit Tab und sende die Anfrage mit Enter.
+- **Finde dich zurecht** stellt **Projekte**, **Dateien**, **Posteingang** und **Suchen** in einem Schritt vor, in der Desktop-App auch **Browser**.
 - **Apps**: Der Schritt danach hebt **Apps** in der Seitenleiste hervor und hat drei Anfragen zum Ausprobieren, etwa „Plane 4 Tage in Lissabon im Mai“.
   - Er erklärt, was eine App ist: eine Arbeit, die du immer wieder machst, die ein paar Fragen stellt und in einer eigenen Ansicht antwortet, die Agenten in jedem Chat für dich ausführen und die du erstellen kannst, indem du sie beschreibst.
 - **Benachrichtigung bei Abschluss**: schaltet Benachrichtigungen für dieses Gerät ein. In einer Desktop-App zeigt **Benachrichtigungen aktivieren** eine Testbenachrichtigung oder, wenn dein System die Benachrichtigungen von Hydor noch nicht anzeigt, öffnet die Einstellungen, in denen du sie erlaubst (auf einem Mac die Systemeinstellungen bei den Mitteilungen von Hydor), und prüft erneut, wenn du zurückkommst.
@@ -540,7 +545,7 @@ Sie weisen auch auf Funktionen hin, die sich erst im Gebrauch zeigen:
 Auf den Seiten Git und Experimente erscheint stattdessen beim ersten Mal eine kurze Tour, die **Rundgang zeigen** oben rechts auf der Seite neu startet (siehe [Deine Repositories auf der Git-Seite ansehen](/guide/files-git#see-your-repositories-on-the-git-page) und [Experimente öffnen](/guide/experiments#open-experiments)).
 
 - **Verstanden** oder die Nutzung des Teils, auf den der Tipp zeigt, legt einen Tipp für immer beiseite, auf jedem Gerät.
-- **Überspringen** beendet alle Tipps, auf jedem Gerät. **Tour überspringen** auf der ersten Seite der Tour tut das auch; schließt du die Tour mit ✕, bleiben sie an.
+- **Überspringen** beendet alle Tipps, auf jedem Gerät. **Tour überspringen** auf den ersten Seiten fragt nach einer Bestätigung und schaltet die Tipps ebenfalls aus. Wenn du die Tour mit ✕ oder Esc schließt, bleibt deine Einstellung für Tipps erhalten.
 - Unabhängig davon erklärt ein Dialog, wenn du zum ersten Mal einen Modus wählst, der ein Mehrfaches dessen kostet, was ein Agent kostet (**Schwarm**, **Kampagne**, **Tiefgehende Recherche** oder **Arena**), wofür er gut ist und was er kostet, bevor er eingeschaltet wird.
   - Er erscheint einmal pro Modus, auf jedem Gerät, egal ob Tipps an sind oder nicht.
   - Bitte einen Agenten, die Tipps wieder zu zeigen, dann kommt er ebenfalls zurück.
@@ -669,7 +674,7 @@ Wer kein Admin ist, findet eine kleinere App vor: die Projekte, Seiten, Dateien,
 - ihr Name, Benutzername und ihre Rolle sowie was sie tun dürfen (**Was du tun kannst**);
 - was sie in diesem Monat von ihrem Budget ausgegeben haben;
 - **Passwort ändern** (das eigene, mit Eingabe des aktuellen) und **Abmelden**;
-- **Darstellung** (Design und Sprache für ihren Browser).
+- **Darstellung** und **Einstellungen** (Design und Sprache für ihren Browser).
 
 Ein Admin-Konto sieht alles, was du auch siehst.
 
@@ -719,12 +724,15 @@ Der Rest wird von der App gespeichert und ist auf jedem Gerät gleich: von dir e
 
 ## Einen Agenten fragen
 
+- “Was kann ich tun, wenn Agentendaten in der Willkommenstour nicht laden?”
+- „Was passiert mit meinen Tipps, wenn ich **Tour überspringen** wähle oder die Willkommenstour mit Esc schließe?“
 - „Erstelle mir ein dunkles Design mit tiefgrünem Hintergrund und orangefarbenem Akzent.“
 - „Lösche mein Design namens Test.“
 - „Gibt es eine neuere Version von Hydor? Was hat sich darin geändert?“
 - „Installiere jetzt die neue Version von Hydor, die bereitsteht.“
 - „Schalte automatische Updates aus.“
 - „Sorge dafür, dass die App startet, wenn dieser Computer startet.“
+- „Wie beende ich Hydor auf meinem Mac, wenn ich das Fenster schon geschlossen habe?“
 - „Halte meinen Computer nur wach, solange Agenten arbeiten, nicht schon vor Geplanten Aufgaben.“
 - „Ändere den Schnellfrage-Kurzbefehl auf Alt+Space.“ oder „Schalte den Schnellfrage-Kurzbefehl aus.“
 - „Warum öffnet sich die Schnellfrage nicht, wenn ich ihren Kurzbefehl drücke?“
@@ -748,3 +756,5 @@ Der Rest wird von der App gespeichert und ist auf jedem Gerät gleich: von dir e
 - "Welche Einstellungen behält das Tauri-Backend beim Start bei?"
 
 - "Wie erhält der Tauri-Fork Upstream-Fixes, ohne unsere Änderungen zu verlieren?"
+
+- „Wie komme ich in den Einstellungen auf dem Handy direkt zur Textgröße?“

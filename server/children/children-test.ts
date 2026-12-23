@@ -105,6 +105,10 @@ interface Fake {
 }
 
 class Sessions extends EventEmitter {
+  relisted = new Set<string>();
+  queueSummary(key: string) {
+    this.relisted.add(key);
+  }
   all = new Map<string, Fake>();
   created: CreateOpts[] = [];
   delivered: { key: string; text: string; lead?: boolean; news?: boolean }[] = [];
@@ -1108,6 +1112,7 @@ test('a Codex plan id or label starts on Codex and an explicit Custom request st
     sessions.add(k, { agent: 'codex', live: 'working', items: [user('Use Astra agents.')] });
     noteAsked(db, k, 'Use Astra agents.');
     const schema = tool(k, 'start_child_session').inputSchema as any;
+    assert.match(schema.properties.model.description, /On Codex use gpt-6\.3-astra/);
     for (const args of [
       { brief: 'Use Astra agents.', model: 'codex/gpt-6.3-astra' },
       { brief: 'Use Astra agents.', agent: 'codex', model: 'codex/gpt-6.3-astra' },
@@ -1118,7 +1123,6 @@ test('a Codex plan id or label starts on Codex and an explicit Custom request st
       assert.equal(o.agent, 'codex');
       assert.equal(o.model, 'gpt-6.3-astra');
     }
-    assert.match(schema.properties.model.description, /On Codex use gpt-6\.3-astra/);
     await assert.rejects(call(k, 'start_child_session', { brief: 'Use Astra agents.', agent: 'custom', model: 'codex/gpt-6.3-astra' }), /Custom .*works only when the user asks/);
     noteAsked(db, k, 'Use the Custom model GPT-6.3 Astra through Custom for this part.');
     await call(k, 'start_child_session', { brief: 'Use Astra agents.', agent: 'custom', model: 'codex/gpt-6.3-astra' });
@@ -1483,6 +1487,15 @@ test('running helpers: a child between turns whose background tasks still run is
   assert.deepEqual(running(statuses), { 'claude:bw': ['claude:bw-c1', 'claude:bw-c4'] });
 });
 
+test('an open command keeps an idle child working until completion or exit', () => {
+  const live: LiveState = { status: 'idle', startedAt: 1, pendingApprovals: 0, openCommands: 1 };
+  assert.equal(workStatus(live), 'working');
+  assert.equal(stillRunning({ live }), '1 background task it started is still running');
+  live.status = 'exited';
+  assert.equal(workStatus(live), 'exited');
+  assert.equal(stillRunning({ live }), '');
+});
+
 test('what a session still has at work, in words for its parent agent', () => {
   const task = (kind: string, status = 'running') => ({ id: Math.random().toString(36), description: 'x', kind, status });
   const s = (status: LiveState['status'], tasks: ReturnType<typeof task>[], helpers?: number) => ({ live: { status, startedAt: 0, pendingApprovals: 0, backgroundTasks: tasks }, helpers });
@@ -1720,6 +1733,7 @@ test('a final reply that arrives while a progress report is being summarized goe
   } finally {
     onSummary = undefined;
   }
+  assert.ok(sessions.relisted.has(parent), 'the lead is refreshed after delivery');
   assert.equal(sessions.delivered.length, before + 2);
   assert.match(sessions.delivered.at(-1)!.text, /Benchmark complete\.$/);
 });

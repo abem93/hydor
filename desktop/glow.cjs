@@ -4,7 +4,7 @@
 // gliding as the driver glides the real one, a ripple on each click, the keys pressed or the words typed beside it, from
 // the server's timeline of what the driver does. The windows are see-through, let every click through, never take the
 // focus, and stay above everything (full-screen apps too). They are for the person at the computer, never for the
-// agent: they are hidden for the moment a screenshot takes (veil, then unveil), and on Linux the app takes the
+// agent: they are hidden for the moment a screenshot takes (veil, then unveil), including when the app takes the
 // screenshot itself (capture). They also ask the system to leave them out of captures (other apps' screen recordings and
 // sharing), which neither macOS 15.4 and later nor Windows' copy of the screen can be trusted to do, so hiding them is
 // what keeps them out of the agent's. On Linux they show only with a compositor (the server says, from X11), since a
@@ -391,7 +391,7 @@ function pointer(m) {
   }
 }
 
-/** The main display as a JPEG at most `max` pixels on its longer side, without the glow (Linux, where the app looks). */
+/** The main display as a JPEG at most `max` pixels on its longer side, without the glow. */
 async function capture(max, quality) {
   const d = screen.getPrimaryDisplay();
   const sf = d.scaleFactor || 1;
@@ -405,12 +405,26 @@ async function capture(max, quality) {
   } finally {
     unveil();
   }
-  const src = sources.find((x) => String(x.display_id) === String(d.id)) || sources[0];
+  const src = sources.find((x) => String(x.display_id) === String(d.id)) || (MAC ? undefined : sources[0]);
   if (!src || src.thumbnail.isEmpty()) throw new Error('the screen could not be captured');
+  let thumbnail = src.thumbnail;
+  const { x, y, width: w, height: h } = d.bounds;
+  if (MAC) {
+    const now = screen.getPrimaryDisplay();
+    if (d.id !== now.id || d.scaleFactor !== now.scaleFactor ||
+        x !== now.bounds.x || y !== now.bounds.y || w !== now.bounds.width || h !== now.bounds.height) {
+      throw new Error('the main display changed during capture');
+    }
+    const { width, height } = thumbnail.getSize(1);
+    if (Math.max(width, height) > max) {
+      thumbnail = thumbnail.resize(width >= height ? { width: max } : { height: max });
+    }
+  }
   return {
-    jpeg: src.thumbnail.toJPEG(Math.max(1, Math.min(100, Number(quality) || 70))).toString('base64'),
-    // The display the picture shows, in the screen's pixels (where X11 puts the pointer).
-    display: { x: Math.round(d.bounds.x * sf), y: Math.round(d.bounds.y * sf), w: px.width, h: px.height },
+    jpeg: thumbnail.toJPEG(Math.max(1, Math.min(100, Number(quality) || 70))).toString('base64'),
+    ...(MAC && { displayId: String(src.display_id) }),
+    // The pointer uses points on macOS and pixels on X11.
+    display: MAC ? { x, y, w, h } : { x: Math.round(x * sf), y: Math.round(y * sf), w: px.width, h: px.height },
     displays: screen.getAllDisplays().length,
   };
 }

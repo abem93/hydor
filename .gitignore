@@ -3,4 +3,5 @@ dist/
 *.log
 .env
 workspace/
+!web/src/features/workspace/
 __pycache__/

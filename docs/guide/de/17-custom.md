@@ -32,15 +32,15 @@ Custom liest die Dateien `AGENTS.md` oder `CLAUDE.md` des Projekts und befolgt d
 
 ## Eine Custom-Sitzung starten
 
-Du wählst Custom im Menü **Agent** auf der Startseite und dann unter **Modell** ein Modell.
+Du wählst Custom im Menü **Optionen → Ausführungsumgebung** auf der Startseite und dann unter **Modell** ein Modell.
 
 ![Das Menü „Agent“ der Startseite: Claude Code, Codex und Custom („Jedes Modell: OpenRouter, Ollama, vLLM“), wo es läuft, und Modelle für Custom](images/custom-agent.webp)
 
-1. Klicke auf der Startseite auf **Agent** und wähle **Custom** („Jedes Modell: OpenRouter, Ollama, vLLM“).
+1. Klicke auf der Startseite auf **Optionen → Ausführungsumgebung** und wähle **Custom** („Jedes Modell: OpenRouter, Ollama, vLLM“).
 2. Klicke auf **Modell** und wähle eines deiner Modelle, oder **Automatisch**, wenn das Menü es anbietet.
    - Die Leistungsstufen von Custom füllen sich selbst aus den Modellen, die es hat: zuerst die deines Claude-Plans, dann die deines ChatGPT-Plans, dann die deines Grok-Plans, dann die von dir hinzugefügten, die nicht auf diesem Computer liegen.
    - Sobald die Stufe „Am besten“ ein Modell nennt, startet eine Sitzung mit Automatisch darauf und leitet Subagents an (siehe [Leistungsstufen: ein Modell für jede Art von Aufgabe](/guide/agents-models#tiers-a-model-for-each-kind-of-job)).
-   - Wenn die Liste leer ist, füge zuerst ein Modell hinzu: **Agent** → **Modelle für Custom**.
+   - Wenn die Liste leer ist, füge zuerst ein Modell hinzu: **Optionen → Ausführungsumgebung** → **Modelle für Custom**.
 3. Wähle unter **Optionen** die **Berechtigungen** (siehe [Festlegen, was Custom ohne Nachfrage tun darf](#choose-what-custom-may-do-without-asking)). **Aufwand** wird für ein Modell angeboten, das nachdenkt; für die anderen Modelle hat Custom keine Aufwand-Einstellung. Was angeboten wird, hängt vom Modell ab:
    - ein Modell deines Claude-, ChatGPT- oder Grok-Plans: die Aufwandsstufen, die das Programm dafür auflistet (solange **Standard** gewählt ist, die des Programms selbst);
    - ein [OpenRouter-Modell](/guide/agents-models#effort-for-openrouter-models): die Aufwandsstufen, die OpenRouter dafür auflistet (mittel, solange **Standard** gewählt ist);

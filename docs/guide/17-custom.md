@@ -32,15 +32,15 @@ Custom reads the project's `AGENTS.md` or `CLAUDE.md` files and follows your [Ag
 
 ## Start a Custom session
 
-You pick Custom in the **Agent** menu on the start page, then a model under **Model**.
+You pick Custom in the **Options → Runs on** menu on the start page, then a model under **Model**.
 
-![The start page's Agent menu: Claude Code, Codex and Custom ("Any model: OpenRouter, Ollama, vLLM"), where it runs, and Models for Custom](images/custom-agent.webp)
+![The start page's Runs on menu: Claude Code, Codex and Custom ("Any model: OpenRouter, Ollama, vLLM"), where it runs, and Models for Custom](images/custom-agent.webp)
 
-1. On the start page, click **Agent** and pick **Custom** ("Any model: OpenRouter, Ollama, vLLM").
+1. On the start page, click **Options → Runs on** and pick **Custom** ("Any model: OpenRouter, Ollama, vLLM").
 2. Click **Model** and pick one of your models, or **Automatic** when the menu offers it.
    - Custom's tiers fill themselves in from the models it has: your Claude plan's, then your ChatGPT plan's, then your Grok plan's, then those you added that are not on this computer.
    - Once its Best tier names a model, a session on Automatic starts on it and leads subagents (see [Tiers: a model for each kind of job](/guide/agents-models#tiers-a-model-for-each-kind-of-job)).
-   - If the list is empty, add a model first: **Agent** → **Models for Custom**.
+   - If the list is empty, add a model first: **Options → Runs on** → **Models for Custom**.
 3. Under **Options**, pick **Permissions** (see [Choose what Custom may do without asking](#choose-what-custom-may-do-without-asking)). **Effort** is offered for a model that reasons; for the other models Custom has no Effort setting. What it offers depends on the model:
    - a model of your Claude, ChatGPT or Grok plan: the efforts its program lists for it (while **Default** is picked, the program's own);
    - an [OpenRouter model](/guide/agents-models#effort-for-openrouter-models): the efforts OpenRouter lists for it (medium while **Default** is picked);

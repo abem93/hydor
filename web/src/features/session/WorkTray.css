@@ -1,0 +1,116 @@
+.session-work {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.session-work .work-toggle,
+.session-work .work-heading button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 12px;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: start;
+}
+
+.session-work .work-toggle {
+  flex: 1;
+  min-height: 44px;
+  padding-block: 8px;
+}
+
+.session-work .work-toggle:not(:last-child) {
+  padding-right: 8px;
+}
+
+.session-work .work-toggle:hover,
+.session-work .work-heading button:hover {
+  background: var(--bg-2);
+}
+
+.session-work button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Let the counts move together to a second line before wrapping individual metrics. */
+.session-work .work-summary,
+.session-work .work-counts {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+}
+
+.session-work .work-summary {
+  flex: 1;
+}
+
+.session-work .work-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.session-work .work-counts {
+  column-gap: 8px;
+  font-weight: 500;
+}
+
+.session-work .work-chevron {
+  flex: none;
+  color: var(--fg-3);
+}
+
+.session-work button[aria-expanded='true'] > .work-chevron {
+  transform: rotate(90deg);
+}
+
+.session-work .work-groups {
+  max-height: var(--tray-content-height, min(290px, 34dvh));
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-padding-top: 36px;
+  isolation: isolate;
+}
+
+/* Keep the current group's toggle in reach even deep in a long list. */
+.session-work .work-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-top: 1px solid var(--line);
+  background: var(--bg-1);
+}
+
+.session-work .work-heading button {
+  width: 100%;
+  min-height: 35px;
+  font-weight: 600;
+}
+
+@container session-activity (max-width: 460px) {
+  .session-work .work-toggle { padding: 8px 10px; }
+  .session-work .work-title { gap: 6px; }
+  .session-work .work-counts { padding-left: 22px; font-size: 12px; }
+}
+
+@container session-activity (max-width: 460px) {
+  .session-work .work-toggle { padding-inline: 10px; gap: 6px; }
+  .session-work .work-title { gap: 6px; }
+
+  /* A narrow conversation can still have a desktop viewport. Stack job progress below the name. */
+  .session-work [data-job] > .flex-1 { display: block; }
+  .session-work [data-job] > .flex-1 > div + div {
+    width: 100%;
+    margin-top: 4px;
+    flex-wrap: wrap;
+    text-align: start;
+  }
+  .session-work [data-job] > .flex-1 > div + div > * { max-width: 100%; }
+}

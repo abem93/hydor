@@ -25,6 +25,8 @@ import { ASSET_NAME, MEDIA_LIMITS, type AppAsset } from '../../shared/app-media.
 import { secretsLine } from '../../shared/app-secrets.ts';
 import { builderTools } from './builder.ts';
 import { initAppEdits, noteUserEdit, takeAppEdits } from './edits.ts';
+import { spaceById } from '../spaces/index.ts';
+import { readSourceFolder } from '../documents/folder.ts';
 import { isInternal } from '../internal.ts';
 import { checkRun, tryExamples } from './examples.ts';
 import type { AgentModel } from '../../shared/types.ts';
@@ -344,6 +346,15 @@ function routes(d: Deps) {
     const templates = builtinsOf(db).map((t) => ({ ...t, ...(last.get(`tpl:${t.id}`) ? { lastRunAt: last.get(`tpl:${t.id}`) } : {}), ...keyed(t) }));
     // At the top of the page: the apps pinned there, and the ones you ran lately (each once, with its latest run).
     return { apps, templates, recent, pins: pinsOf(db), used: recentApps(db) };
+  });
+
+  // The form needs only totals. Resolve the project here, never a path from the browser.
+  app.get('/api/apps/podcast-sources', async (req) => {
+    const { project } = req.query as { project?: string };
+    const space = typeof project === 'string' && spaceById(db, project);
+    if (!space || !space.folder || space.members) throw new HttpError(404, 'Choose a project with a folder.');
+    const { files, characters } = await readSourceFolder(path.join(space.folder, 'podcast'), undefined, 'preview');
+    return { files, characters };
   });
 
   /** The apps the start page suggests under its empty message box: those you run most, else ready-made ones that suit anyone. */

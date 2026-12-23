@@ -6,7 +6,7 @@ Cette rubrique présente la page Agents et les agents fournis avec l’app, la c
 
 Elle traite aussi de l’endroit où un agent travaille, de ses planifications, de ses niveaux, des agents auxquels il confie du travail, de son budget mensuel et de ce qu’il rend ; du démarrage et du changement de session sous l’identité d’un agent ; du partage d’un agent sous forme de fichier et de l’importation des fichiers d’agent de Claude Code ; des dossiers de tâche et du nettoyage après une tâche ; et des quatre commandes que chaque agent trouve dans son shell.
 
-![La page Agents : vos agents, chacun dans une carte indiquant où il en est, et les agents intégrés en dessous](images/agents.webp)
+![La page Agents avec les filtres par programme, les planifications et l’état de chaque agent](images/agents.webp)
 
 ## Ce qu’est un agent
 
@@ -36,31 +36,28 @@ Un agent est un rôle que prend une session. Le texte que tous les agents doiven
 
 Ouvrez **Agents** dans la barre d’icônes, ou allez à [/agents](/agents). Sur un téléphone, la barre latérale est un tiroir : ouvrez-le d’abord. [Paramètres → Capacités → Vos agents](/settings?s=assistants&find=Your%20agents) comporte une ligne **Vos agents** qui ouvre aussi cette page (elle indique combien d’agents sont les vôtres) ; le reste de cette section concerne les dossiers de tâche et le nettoyage, plus bas.
 
-- **Sur un ordinateur**, la page comporte une colonne à côté de la barre d’icônes, comme Apps et Paramètres. En haut se trouvent le logo, **Nouveau** et **Masquer la barre latérale** (Ctrl+B, ⌘B sur Mac) ; les emplacements sont en dessous.
+- **Sur un ordinateur**, la page comporte une colonne à côté de la barre d’icônes, comme Apps et Paramètres. En haut se trouvent **Nouveau** et **Masquer la barre latérale** (Ctrl+B, ⌘B sur Mac) ; les emplacements sont en dessous.
   - **Nouveau** ouvre un menu :
     - **Nouvel agent** en crée un (voir [Créer un agent](#make-an-agent)).
     - **Installer un agent depuis un fichier** en installe un à partir d’un fichier que quelqu’un vous a donné (voir [Partager un agent sous forme de fichier](#share-an-agent-as-a-file)).
     - **Importer des fichiers d’agent Claude Code** importe les fichiers d’agent de Claude Code (voir [Importer les fichiers d’agent de Claude Code](#import-claude-codes-agent-files)).
 - **Les emplacements** de la colonne indiquent chacun combien d’agents ils contiennent :
-  - **Tous les agents** : chaque agent sous forme de carte : les vôtres, puis ceux fournis avec l’app sous **Intégré**.
+  - **Tous les agents** affiche d’abord vos agents, puis les agents intégrés.
   - **Vos agents** : uniquement les vôtres.
   - **Intégré** : uniquement ceux fournis avec l’app ; un clic sur l’un d’eux ouvre sa propre page.
-  - **Votre intervention est requise** et **Sur planification** : chacun s’affiche tant que certains de vos agents sont concernés.
+  - **Sur planification** affiche les agents ayant au moins une planification active. **En pause** affiche ceux dont toutes les planifications sont en pause. **Sur demande** affiche ceux qui n’ont aucune planification. **Votre intervention est requise** apparaît quand une session attend votre réponse.
   - **Partout** et chaque projet qui a ses propres agents, sous **Où ils travaillent**.
-  - **Planifications**, après une ligne de séparation, montre tout ce qui s’exécute automatiquement sur une semaine :
+  - **Planifications** ouvre une page distincte. Vous y trouverez
     - les planifications de vos agents avec vos autres tâches planifiées, les planifications de vos apps, les surveillances et les webhooks, chaque exécution étant colorée selon son déroulement ;
-    - ce qui s’exécute ensuite, et la liste de tout cela avec un interrupteur pour mettre chacun en pause (voir [Voir la semaine : ce qui s’est exécuté et ce qui s’exécute ensuite](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
+    - les prochaines exécutions, l’historique des exécutions passées et les commandes pour mettre en pause chaque planification séparément (voir [Voir la semaine : ce qui s’est exécuté et ce qui s’exécute ensuite](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
   - L’emplacement ouvert est repéré, et l’adresse le conserve (`/agents?place=mine`, `/agents/schedules`), de sorte qu’un lien l’ouvre.
-- En haut de la page, le nom de l’emplacement est à gauche et la zone de recherche à droite : **Trouver un agent** restreint les cartes, et les agents intégrés, à ceux dont le nom ou la ligne de description contient ce que vous saisissez.
-- Vos agents s’affichent sous forme de cartes. Chaque carte indique le nom de l’agent, sa ligne de description, où il en est (**En cours**, **Votre intervention est requise** quand l’une de ses sessions attend votre réponse, **Budget épuisé**, ou **Inactif**), les projets dans lesquels il travaille (ou **Partout**), son niveau, son prochain moment d’exécution, le nombre de messages qui attendent dans sa boîte de réception, et ce qu’il a dépensé ce mois-ci.
-- **Sur un téléphone et dans une fenêtre étroite**, il n’y a pas de colonne :
-  - La page garde son titre, avec **Nouvel agent**, **Importer** et **Installer** à droite, et deux onglets en dessous (**Vos agents** et **Planifications**).
-  - Des pastilles au-dessus des cartes affichent **Tout**, **Partout**, chaque projet qui a ses propres agents, **Sur planification** et **Votre intervention est requise**.
-  - Les agents fournis avec l’app se trouvent sous **Intégré**.
+- Dans **Programmes**, choisissez un programme pour restreindre la liste. Les nombres tiennent compte des autres filtres et du nom ou de la description saisis dans **Trouver un agent**. **Effacer les filtres** réaffiche tous les agents.
+- Chaque ligne indique l’agent, le projet, le niveau ou le modèle, la planification, l’état et le nombre de sessions. **Fonctionne avec** indique le programme que l’agent propose. Sans suggestion, vous voyez le programme de sa dernière session ou, s’il n’a pas encore de session, la mention qu’il peut utiliser tout programme. Cliquez sur la planification pour ouvrir les planifications de l’agent.
+- Sur un téléphone ou dans une fenêtre étroite, **Filtrer** et le bouton calendrier des **Planifications** se trouvent à côté de **Trouver un agent**. Les boutons du haut permettent de créer, d’importer ou d’installer un agent.
 
 ### La page propre à un agent
 
-Cliquez sur une carte pour ouvrir la page de l’agent, qui garde la colonne à côté avec cet agent repéré (**Vos agents** pour l’un des vôtres) :
+Ouvrez une ligne pour lire les **Instructions**, consulter les sessions et en démarrer une autre. Pour vos propres agents, vous pouvez modifier le programme proposé dans **Fonctionne avec**. La flèche de retour vous ramène à la liste filtrée.
 
 ![La page propre à un agent : ses paramètres sous forme de phrase, ce qu’il a rendu, ses exemples, ses planifications et ce qu’il a dépensé ce mois-ci](images/agents-agent.webp)
 
@@ -78,7 +75,7 @@ Cliquez sur une carte pour ouvrir la page de l’agent, qui garde la colonne à 
 
 Huit agents sont fournis avec l’app. Aucun ne suggère de programme, de modèle, de niveau ni de mode d’autorisation : ils gardent donc ce que vous avez choisi sur la page de démarrage, et aucun ne limite ce qu’il peut utiliser ni ne dépense. Tous, sauf Développeur, démarrent une session sans dossier dans un nouveau dossier de tâche (voir [Dossiers de tâche](#task-folders-where-a-task-without-a-folder-works)). Vous ne pouvez ni les modifier ni les supprimer, mais vous pouvez dupliquer un agent et modifier la copie (voir [Dupliquer ou supprimer un agent](#duplicate-or-delete-an-agent)).
 
-![L’emplacement Intégrés de la page Agents : les huit agents fournis avec l’app, chacun dans une carte](images/agents-builtin.webp)
+![Les huit agents intégrés dans la liste](images/agents-builtin.webp)
 
 Chacun s’appuie sur les [UI de réponse](/guide/sessions#answer-uis-cards-charts-and-maps-in-replies) adaptées à son travail (une vérification de faits, des exercices auxquels vous répondez sur place, un itinéraire avec une carte, des chiffres clés et des graphiques). Ce qui se comprend mieux en le voyant qu’en le lisant prend donc la forme de quelque chose que vous pouvez regarder, comparer, cocher ou essayer.
 
@@ -236,7 +233,7 @@ De la même façon, un agent peut modifier l’un de vos agents (seul ce que vou
 Sur un ordinateur, une colonne à gauche liste huit sections, chacune avec son réglage actuel sous son nom, ce qui permet de voir tout l’agent d’un coup d’œil ; cliquez sur l’une d’elles pour afficher ses paramètres à côté. Quand une section est plus longue que la fenêtre, un bouton **Suite plus bas** signale qu’il y a davantage à voir. Sur un téléphone, **Configuration** liste les sections avec le réglage de chacune ; touchez-en une pour l’ouvrir, et **‹ Tous les paramètres** revient en arrière.
 
 - **À propos** :
-  - **Une ligne à son sujet** : 160 caractères au maximum, affichée sur sa carte et dans le menu de la page de démarrage, par exemple « Tient les comptes du foyer en ordre ».
+  - **Une ligne à son sujet** : 160 caractères au maximum, affichée sur sa page et dans le menu de la page de démarrage, par exemple « Tient les comptes du foyer en ordre ».
   - **Instructions** : qui il est et comment il travaille, 20 000 caractères au maximum. Il les lit au début de chaque session. Écrivez-les comme le font les agents intégrés : « Vous êtes le comptable de l’utilisateur pour cette session », puis quelques lignes sur sa façon de travailler (« Demande les relevés dont tu as besoin », « Garde les totaux dans une feuille de calcul dans le dossier de travail »).
 - **Où et quand** :
   - **Où il travaille** : **Partout**, ou **Seulement dans certains projets** avec un interrupteur pour chaque projet (voir [Où travaille un agent](#where-an-agent-works)).
@@ -389,7 +386,7 @@ Un agent travaille quand vous démarrez une session avec lui, quand un autre age
 - Un agent, dans n’importe quelle session, peut ajouter, modifier ou retirer pour vous les planifications d’un agent (voir [Demander à un agent d’en créer un](#ask-an-agent-to-make-one)).
 - Une planification qui n’est plus nécessaire disparaît d’elle-même : une planification ponctuelle après une exécution réussie, et une planification dont l’exécution constate que le travail est fait (ce qu’elle attendait ou surveillait s’est produit, comme son message disait de s’arrêter alors), ce que la notification de l’exécution indique. Les planifications d’un agent sont supprimées avec lui.
 
-Chaque planification se trouve aussi dans [Paramètres → Agents → Tâches planifiées](/settings?s=tasks), avec toutes les autres ; l’option **Agent** d’une tâche est l’agent en tant que lequel ses exécutions travaillent. L’espace [**Planifications**](/agents/schedules) de la colonne de la page Agents (un onglet en haut sur téléphone) les montre sur une semaine avec toutes les autres tâches : ce qui s’est exécuté, comment cela s’est passé et ce qui s’exécutera ensuite, avec **Agent ·** et le nom de l’agent sur chacune dans sa liste ; son crayon ouvre la page de l’agent.
+Chaque planification se trouve aussi dans [Paramètres → Agents → Tâches planifiées](/settings?s=tasks), avec toutes les autres ; l’option **Agent** d’une tâche est l’agent en tant que lequel ses exécutions travaillent. L’espace [**Planifications**](/agents/schedules) de la colonne de la page Agents (le bouton calendrier sur téléphone) les montre sur une semaine avec toutes les autres tâches : ce qui s’est exécuté, comment cela s’est passé et ce qui s’exécutera ensuite, avec **Agent ·** et le nom de l’agent sur chacune dans sa liste ; son crayon ouvre la page de l’agent.
 
 ## Avec quoi un agent réfléchit : les niveaux
 
@@ -472,7 +469,7 @@ La limite mensuelle d’un agent (**Budget** dans **Tous les paramètres**, ou s
 
 - Chaque session démarrée en tant que cet agent reçoit un plafond de dépenses égal à ce qui reste du budget (le plus bas des deux, quand la session a son propre plafond).
 - Ce que dépensent ses sous-agents simples est imputé à son budget ; le travail d’un agent nommé est imputé au budget propre de cet agent.
-- Une fois le budget épuisé, plus aucune session ne démarre en tant que cet agent avant le mois suivant : une exécution planifiée indique pourquoi elle n’a pas pu démarrer, et sa carte affiche **Budget épuisé**.
+- Une fois le budget épuisé, plus aucune session ne démarre en tant que cet agent avant le mois suivant : une exécution planifiée indique pourquoi elle n’a pas pu démarrer, et sa ligne affiche **Budget épuisé**.
 
 Ce que dépense chaque session est calculé comme dans [Utilisation et coûts](/guide/usage). Laissez **Aucune limite** pour ne pas en fixer.
 
@@ -537,8 +534,8 @@ Sur sa page, **Boîte de réception** liste les messages, chacun avec son état 
 
 ## Démarrer une session en tant qu’agent
 
-1. Ouvrez la [page de démarrage](/). Sous la zone de message, une ligne indique qui fait le travail : le programme, le modèle, le dossier et la pastille **Agent**, qui nomme l’agent choisi actuellement.
-2. Cliquez sur **Agent**. Sous **Démarrer en tant que**, les agents intégrés viennent en premier, puis les vôtres sous **Les vôtres** : ceux qui fonctionnent partout et dans le projet choisi.
+1. Ouvrez la [page de démarrage](/). Le modèle et le dossier figurent dans la zone de message. **Options → Fonctionne avec** permet de choisir le programme.
+2. Ouvrez **Options → Agent**. Sous **Démarrer en tant que**, les agents intégrés apparaissent d’abord, puis les vôtres sous **Les vôtres** : ceux qui travaillent partout et ceux du projet sélectionné.
    - Sur ordinateur, les noms sont disposés en grille, deux par ligne. Pointez-en un pour voir sa ligne sous la grille : sa description et, quand il suggère un programme, « Utilise » suivi de ce programme et de son modèle.
    - Sur téléphone, le menu s’ouvre en feuille depuis le bas de l’écran et liste chaque agent avec sa ligne.
 3. Choisissez-en un. Saisissez ensuite votre tâche et appuyez sur Entrée, ou sur **Début**.
@@ -770,7 +767,7 @@ Pour désactiver cela, démarrez l’app avec la variable d’environnement `HYD
 - « Fais en sorte que Rapide signifie Haiku pour Claude Code et mon modèle Qwen local pour Custom. »
 - « Désactive Max pour les problèmes difficiles, afin que les sessions en Automatique restent sur Meilleur. »
 - « Importe comme agent mon fichier d’agent Claude Code ~/.claude/agents/code-reviewer.md. »
-- « Quels agents ai-je, avec quoi réfléchit chacun, et combien ont-ils dépensé ce mois-ci ? »
+- « Quels agents proposent Codex et lesquels ont une planification active ? »
 - « Fais en sorte que mon Paper scout rende une liste d’articles, chacun avec un titre, un lien et la raison de son intérêt, sous forme de page conservée et de notification. »
 - « Fais en sorte que mon Bookkeeper ajoute chaque vendredi à ma feuille de calcul Budget du foyer une ligne avec les dépenses de la semaine et leurs principaux postes. »
 - « Fais en sorte que mon agent Weekly report envoie son rapport par e-mail à maria@example.com chaque lundi, avec pour objet Rapport hebdomadaire {date}. »

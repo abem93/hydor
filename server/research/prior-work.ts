@@ -821,6 +821,7 @@ export function priorWorkTool(step: boolean): RunTool {
     inputSchema: {
       type: 'object',
       properties: {
+        title: { type: 'string', description: 'Short, specific title for the idea, shown on the collapsed card in the conversation. Name what distinguishes it from other ideas being checked.' },
         idea: { type: 'string', description: 'The idea or the result, in two to six sentences, with what makes it different.' },
         field: { type: 'string', description: 'Its field, such as information retrieval.' },
         since: { type: 'number', description: 'Only work from this year on.' },

@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema.json",
+  "id": "blender",
+  "name": "Blender",
+  "description": "Inspect and modify Blender scenes through the community MCP for Blender add-on.",
+  "category": "design",
+  "icon": "blender",
+  "color": "#E87D0D",
+  "homepage": "https://github.com/ahujasid/mcp-for-blender",
+  "docs": "https://github.com/ahujasid/mcp-for-blender",
+  "server": {
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "mcp-for-blender==2.6.7"
+    ]
+  },
+  "auth": {
+    "type": "none"
+  },
+  "defaultTools": [
+    "get_scene_info",
+    "get_object_info",
+    "get_viewport_screenshot"
+  ],
+  "notes": "Start the add-on in Blender and install uv first. Running Python in Blender can change files. Enable only the tools you trust.",
+  "keywords": [
+    "game development",
+    "games",
+    "editor",
+    "blender"
+  ],
+  "verified": null
+}

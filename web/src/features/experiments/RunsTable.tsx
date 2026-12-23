@@ -4,16 +4,21 @@
 // A star at the left of a name marks the runs that count, a note shows under it, and a run that stands for several
 // attempts has a chip that unfolds the earlier ones under it. The Columns menu chooses which metrics and
 // hyperparameters show.
-import { Fragment, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, ArchiveRestore, ChevronDown, ChevronRight, Columns3, Search, Star } from 'lucide-react';
+import './RunsTable.css';
+import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { AlertTriangle, ArchiveRestore, CheckCircle2, CircleDashed, Clock3, XCircle, ChevronDown, ChevronRight, Columns3, Search, Star } from 'lucide-react';
 import type { RunRecord } from '@shared/experiments';
 import { betterOf } from '@shared/experiments';
 import { LOCALE } from '../../i18n/locale';
 import { timeAgo } from '../../lib/format';
 import { Button, cx, inputCls, MenuItem, MenuLabel, MenuSep, Popover } from '../../components/ui';
-import { metricsLine, metricsOf, num, progressOf, rankMetrics, statusTone, statusWords, took } from './api';
+import { Meter } from '../../components/charts';
+import { trIn } from '../../i18n/runtime';
+import { Sparkline } from './Charts';
+import { deviceOf, rowWords } from './OverviewRun';
+import { leftWords, useSeries, metricsLine, metricsOf, num, progressOf, rankMetrics, statusWords, took } from './api';
 import { allParams, differingParams, paramsOf, paramText, runKey, runtimeOf, tableMetricsOf, tableParamsOf } from './analysis';
-import { attemptChip, endedFew } from './runList';
+import { attemptChip, endedFew, runBucket } from './runList';
 
 /** The columns a runs table shows besides its fixed ones: metrics (each run's last value) and hyperparameters. */
 export interface RunsColumns {
@@ -70,6 +75,8 @@ const TH = 'border-b border-line px-3 py-1.5 text-left font-medium text-fg-3';
 
 export function RunsTable(props: {
   runs: RunRecord[];
+  /** A single metric with its curve, for monitoring an experiment. */
+  list?: boolean;
   columns: RunsColumns;
   /** The Experiment column, with this text for each run (the Overview's table, across experiments). */
   experiment?: (r: RunRecord) => string | null;
@@ -123,8 +130,9 @@ export function RunsTable(props: {
   };
   const limit = props.limit ?? 50;
 
-  const metrics = summary ? [] : columns.metrics;
-  const params = summary ? [] : columns.params;
+  const list = !!props.list;
+  const metrics = summary ? [] : list ? columns.metrics.slice(0, 1) : columns.metrics;
+  const params = summary || list ? [] : columns.params;
 
   const rows = useMemo(() => {
     if (!sort) return runs;
@@ -170,7 +178,12 @@ export function RunsTable(props: {
   const more = rows.length - shown.length;
   const nPicked = rows.filter((r) => picked.has(runKey(r))).length;
   const headRef = useRef<HTMLInputElement>(null);
-  if (headRef.current) headRef.current.indeterminate = nPicked > 0 && nPicked < rows.length;
+  useLayoutEffect(() => {
+    if (headRef.current) headRef.current.indeterminate = nPicked > 0 && nPicked < rows.length;
+  }, [nPicked, rows.length]);
+  // Limit curve reads, particularly for runs on another computer.
+  const primary = list ? metrics[0] : undefined;
+  const series = useSeries(useMemo(() => primary ? rows.slice(0, 24).filter((r) => r.metrics?.repeated?.includes(primary)) : [], [rows, primary]));
 
   const click = (by: string) => {
     const first = firstDir(by, runs);
@@ -188,6 +201,16 @@ export function RunsTable(props: {
     </button>
   );
 
+  const sortRef = useRef<HTMLButtonElement>(null);
+  const [choosing, setChoosing] = useState(false);
+  const sortOptions = [
+    ['name', 'Name'], ['status', 'Status'],
+    ...(experiment ? [['experiment', 'Experiment']] : []),
+    ...metrics.map((m) => ['m:' + m, m]), ...params.map((p) => ['p:' + p, p]),
+    ['runtime', 'Runtime'], ['started', 'Started'],
+  ];
+  const current = sortOptions.find(([by]) => by === sort?.by);
+
   const nRun = 2 + (experiment ? 1 : 0) + (where ? 1 : 0);
   const cellBg = (p: boolean) => (p ? 'bg-accent-soft' : 'bg-panel group-hover:bg-bg-1');
   const colSpan = nRun + (summary ? 1 : metrics.length) + params.length + 2 + 1;
@@ -195,24 +218,32 @@ export function RunsTable(props: {
   const line = (r: RunRecord, o: { child?: boolean; before?: number; open?: boolean }) => {
     const k = runKey(r);
     const p = picked.has(k);
-    const prog = progressOf(r);
-    const color = colorOf?.(r);
+    const prog = r.stopping ? null : progressOf(r);
+    const progress = r.metrics?.progress;
+    const bucket = runBucket(r);
+    const { reason, error, explainsWait } = rowWords(r, Date.now());
+    const detail = bucket === 'done' || o.child ? null : error || reason;
+    const Icon = bucket === 'running' ? CircleDashed : bucket === 'failed' ? XCircle : bucket === 'done' ? CheckCircle2 : Clock3;
+    const device = list && (r.gpus || r.gpuIds?.length || r.flavor || r.hf?.flavor) ? deviceOf(r) : undefined;
+    const prefix = r.group && r.group + ' · ';
+    const name = list && prefix && r.name?.startsWith(prefix) ? r.name.slice(prefix.length) : r.name;
+    const color = list ? undefined : colorOf?.(r);
     const exp = experiment?.(r);
     const cell = cx('border-b border-line px-3 py-2 align-top', cellBg(p));
     const started = r.startedAt;
     // Under the name: the chip of the attempts it stands for, why an earlier one ended, its note.
     const chip = !o.child && (r.attempt ?? 1) > 1 ? attemptChip(r.attempt!) : null;
     const why = o.child ? endedFew(r) : null;
-    const under = !!(chip || why || r.note || onBringBack);
+    const under = !!(chip || why || r.note || onBringBack || device);
     const chipClass = 'inline-flex shrink-0 items-center gap-0.5 rounded-full bg-bg-2 px-2 text-[11px] leading-[20px] text-fg-2';
     return (
-      <tr onClick={() => onOpen(r)} className="group cursor-pointer">
+      <tr onClick={() => onOpen(r)} className="group cursor-pointer runs-row" data-selected={p}>
         <td className={cx('border-b border-line align-top sm:sticky sm:left-0 sm:z-[1]', cellBg(p))} onClick={(e) => e.stopPropagation()}>
           <label className="flex h-9 w-9 cursor-pointer items-center justify-center">
             <input type="checkbox" checked={p} onChange={() => onPick(r)} aria-label="Pick this run" className="accent-[var(--accent)]" />
           </label>
         </td>
-        <td className={cx(cell, 'sticky left-0 z-[1] sm:left-9', onStar && '!pl-1.5')}>
+        <td className={cx(cell, 'runs-name sticky left-0 z-[1] sm:left-9', onStar && '!pl-1.5')}>
           <div className={cx('flex items-start gap-1.5', o.child && 'pl-4')}>
             {onStar && (
               <button
@@ -228,12 +259,12 @@ export function RunsTable(props: {
                 <Star size={14} fill={r.starredAt ? 'currentColor' : 'none'} />
               </button>
             )}
-            <div className="w-max max-w-[180px] min-w-0 sm:max-w-[300px]">
+            <div className="min-w-0 flex-1">
               <span className="flex min-w-0 items-center gap-2">
                 {color && <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: color }} />}
                 {/* Whole pixels high: with a fraction, a phone drew no line under the pinned names of a two-line row. */}
-                <button type="button" translate="no" title={r.name ?? r.id} className={cx('min-w-0 truncate text-left leading-[20px]', o.child ? 'text-fg-2' : 'font-medium text-fg')}>
-                  {r.name ?? r.id}
+                <button type="button" translate="no" title={r.name ?? r.id} className={cx('runs-title min-w-0 text-left leading-[20px]', o.child ? 'text-fg-2' : 'font-medium text-fg')}>
+                  {name || r.name || r.id}
                 </button>
                 {/* Files an evaluation protects differed when it started: which ones is on the run's page. */}
                 {r.sealed?.some((s) => !s.ok) && (
@@ -243,8 +274,8 @@ export function RunsTable(props: {
                 )}
               </span>
               {under && (
-                // w-0 with min-w-full: this line never makes the column wider than the names do.
-                <span className="mt-0.5 flex w-0 min-w-full items-start gap-1.5 text-[12px] leading-[20px] text-fg-3">
+                <div className="mt-0.5 flex flex-wrap items-start gap-1.5 text-[12px] leading-[20px] text-fg-3">
+                  {device && <span translate={r.flavor || r.hf?.flavor ? 'no' : undefined}>{device}</span>}
                   {chip &&
                     (o.before ? (
                       <button
@@ -286,30 +317,41 @@ export function RunsTable(props: {
                     </span>
                   )}
                   {r.note && (
-                    // Two lines, the ellipsis at the end of the second (the table itself keeps its cells on one).
-                    <span className="line-clamp-2 min-w-0 flex-1 break-words whitespace-normal text-fg-2" title={r.note}>
-                      {r.noteBy === 'agent' && (
-                        <>
-                          <span className="text-fg-3">Agent:</span>{' '}
-                        </>
-                      )}
-                      <span translate="no">{r.note}</span>
-                    </span>
+                    <details className="runs-note min-w-0 flex-1 whitespace-normal text-fg-2" onClick={(e) => e.stopPropagation()}>
+                      <summary title={r.note}>
+                        <ChevronRight size={13} />
+                        <span className="truncate">
+                          {r.noteBy === 'agent' && <span className="text-fg-3">Agent: </span>}
+                          <span translate="no">{r.note}</span>
+                        </span>
+                      </summary>
+                    </details>
                   )}
-                </span>
+                </div>
               )}
             </div>
           </div>
         </td>
-        <td className={cell} title={r.why}>
-          <span className="inline-flex items-center gap-1.5 text-fg-2">
-            <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', statusTone(r.status))} />
-            <span>{statusLabel(r)}</span>
-            {prog && <span className="tnum">{prog.pct}%</span>}
-          </span>
+        <td className={cx(cell, 'runs-status')} data-state={bucket}>
+          <div className="flex items-center gap-1.5 font-medium">
+            <Icon size={14} className="shrink-0" />
+            <span>{explainsWait ? 'Waiting' : statusLabel(r)}</span>
+            {prog && progress && (
+              <span className="tnum ml-auto">
+                {prog.pct === 0 || prog.pct === 100 ? `${progress.done.toLocaleString(LOCALE)} of ${progress.total.toLocaleString(LOCALE)}` : `${prog.pct}%`}
+              </span>
+            )}
+          </div>
+          {prog && progress && (
+            <div className="mt-1.5 min-w-28">
+              <Meter height={4} percent={100 * progress.done / progress.total} color="var(--accent)" />
+              {prog.left != null && <span className="runs-detail">{leftWords(prog.left)}</span>}
+            </div>
+          )}
+          {detail && <span className="runs-detail" title={detail} translate={error ? 'no' : undefined}>{detail}</span>}
         </td>
         {experiment && (
-          <td className={cell}>
+          <td className={cell} data-label={trIn('experiments', 'Experiment')}>
             {exp ? (
               <span translate="no" title={exp} className="block max-w-[220px] truncate text-fg-2">
                 {exp}
@@ -320,12 +362,12 @@ export function RunsTable(props: {
           </td>
         )}
         {where && (
-          <td className={cell}>
+          <td className={cell} data-label={trIn('experiments', 'Where')}>
             <span className="text-fg-2">{where(r) ?? '–'}</span>
           </td>
         )}
         {summary && (
-          <td className={cell}>
+          <td className={cell} data-label={trIn('experiments', 'Key metrics')}>
             <span translate="no" className="tnum block max-w-[300px] truncate text-fg-2">
               {metricsLine(r) || '–'}
             </span>
@@ -334,24 +376,28 @@ export function RunsTable(props: {
         {metrics.map((m) => {
           const v = r.metrics?.last?.[m];
           const isBest = finite(v) && bests[m] === v;
+          const points = list ? series[k]?.[m] : undefined;
           return (
-            <td key={m} className={cx(cell, 'tnum text-right', isBest ? 'font-semibold text-fg' : 'text-fg-2')} title={isBest ? 'The best of these runs' : undefined}>
-              {finite(v) ? num(v) : '–'}
+            <td key={m} data-label={m} translate="no" className={cx(cell, 'tnum text-right', isBest ? 'font-semibold text-fg' : 'text-fg-2')} title={isBest ? 'The best of these runs' : undefined}>
+              <div className="flex items-center justify-end gap-2">
+                {points && points.length > 1 && <Sparkline className="runs-curve" height={22} color="var(--accent)" points={points} />}
+                <span>{finite(v) ? num(v) : '–'}</span>
+              </div>
             </td>
           );
         })}
         {params.map((pk) => {
           const t = paramText(paramsOf(r)[pk]);
           return (
-            <td key={pk} className={cell}>
+            <td key={pk} className={cell} data-label={pk}>
               <span translate="no" title={t} className="block max-w-[180px] truncate font-mono text-[12px] text-fg-2">
                 {t}
               </span>
             </td>
           );
         })}
-        <td className={cx(cell, 'tnum text-right text-fg-2')}>{runtimeWords(r)}</td>
-        <td className={cx(cell, 'tnum text-right text-fg-2')} title={started ? new Date(started).toLocaleString(LOCALE, FULL_DATE) : undefined}>
+        <td data-label={trIn('experiments', 'Runtime')} className={cx(cell, 'tnum text-right text-fg-2')}>{runtimeWords(r)}</td>
+        <td data-label={trIn('experiments', 'Started')} className={cx(cell, 'tnum text-right text-fg-2')} title={started ? new Date(started).toLocaleString(LOCALE, FULL_DATE) : undefined}>
           {started ? timeAgo(started) : '–'}
         </td>
       </tr>
@@ -359,26 +405,9 @@ export function RunsTable(props: {
   };
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-line bg-panel">
-      <table className="w-max min-w-full border-separate border-spacing-0 text-[12.5px] whitespace-nowrap">
+    <div className="runs-table overflow-x-auto rounded-xl border border-line bg-panel" data-list={list}>
+      <table className="w-full min-w-full border-separate border-spacing-0 text-[13px] whitespace-nowrap">
         <thead>
-          <tr className="text-[11px] text-fg-3">
-            <th className="sticky left-0 z-[3] w-9 min-w-9 bg-panel" />
-            <th colSpan={nRun} className="bg-panel px-3 pt-2 text-left font-normal">
-              Run
-            </th>
-            {(summary || metrics.length > 0) && (
-              <th colSpan={summary ? 1 : metrics.length} className="border-l border-line bg-panel px-3 pt-2 text-left font-normal">
-                Metrics · last value
-              </th>
-            )}
-            {params.length > 0 && (
-              <th colSpan={params.length} className="border-l border-line bg-panel px-3 pt-2 text-left font-normal">
-                Hyperparameters
-              </th>
-            )}
-            <th colSpan={2} className="border-l border-line bg-panel" />
-          </tr>
           <tr>
             <th className={cx(TH, 'sticky left-0 z-[3] w-9 min-w-9 bg-panel !px-0 text-center')}>
               {onPickAll && (
@@ -388,9 +417,25 @@ export function RunsTable(props: {
               )}
             </th>
             <th className={cx(TH, 'sticky left-0 z-[3] bg-panel sm:left-9')}>
+              <div className="runs-mobile-sort">
+                <Button ref={sortRef} size="sm" variant="ghost" onClick={() => setChoosing(true)} aria-expanded={choosing}>
+                  <span>Sort by</span>
+                  {current && <span translate={current[0].includes(':') ? 'no' : undefined} className="max-w-24 truncate">{current[1]}</span>}
+                  <ChevronDown size={14} />
+                </Button>
+                {sort && <button type="button" className="h-9 w-9" aria-label="Reverse" onClick={() => onSort({ ...sort, dir: sort.dir === 1 ? -1 : 1 })}>{sort.dir === 1 ? '↑' : '↓'}</button>}
+                <Popover anchor={sortRef} open={choosing} onClose={() => setChoosing(false)} title="Sort by" width={240} sheet>
+                  <MenuItem onClick={() => { onSort(null); setChoosing(false); }}>Reset</MenuItem>
+                  {sortOptions.map(([by, label]) => (
+                    <MenuItem key={by} checked={by === sort?.by} onClick={() => { click(by); setChoosing(false); }}>
+                      <span className="truncate" translate={by.includes(':') ? 'no' : undefined}>{label}</span>
+                    </MenuItem>
+                  ))}
+                </Popover>
+              </div>
               {sortBtn('name', 'Name')}
             </th>
-            <th className={TH}>
+            <th className={cx(TH, 'runs-state-header')}>
               {sortBtn('status', 'Status')}
             </th>
             {experiment && (
@@ -398,15 +443,15 @@ export function RunsTable(props: {
                 {sortBtn('experiment', 'Experiment')}
               </th>
             )}
-            {where && <th className={TH}>Where</th>}
+            {where && <th className={cx(TH, 'runs-place-header')}>Where</th>}
             {summary && <th className={cx(TH, 'border-l border-line')}>Key metrics</th>}
             {metrics.map((m, i) => (
-              <th key={m} className={cx(TH, 'text-right', i === 0 && 'border-l border-line')}>
+              <th key={m} className={cx(TH, 'runs-metric-header text-right', i === 0 && 'border-l border-line')} title="Metrics · last value">
                 {sortBtn(`m:${m}`, m, true, true)}
               </th>
             ))}
             {params.map((p, i) => (
-              <th key={p} className={cx(TH, i === 0 && 'border-l border-line')}>
+              <th key={p} className={cx(TH, i === 0 && 'border-l border-line')} title="Hyperparameters">
                 {sortBtn(`p:${p}`, p, false, true)}
               </th>
             ))}

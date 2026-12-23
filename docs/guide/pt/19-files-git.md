@@ -1,6 +1,6 @@
 # Arquivos, Git, Terminal e Prévia
 
-**Arquivos**, **Git** e **Sistema** na barra de ícones são a sua porta de entrada para este computador: navegue, encontre, abra e edite os arquivos dele, adicione-os a projetos e a novas sessões, pesquise dentro deles, execute notebooks Jupyter, faça commit e push com o Git, abra pull requests e revise o que um branch altera.
+Com **Arquivos**, **Git** e **Sistema** na barra de ícones, você pode explorar, encontrar, abrir e editar os arquivos deste computador, adicioná-los a projetos e a novas sessões e pesquisar no conteúdo deles. Também pode executar notebooks Jupyter, fazer commit e push com o Git, abrir pull requests e revisar as alterações de um branch.
 
 Terminais, prévias dos apps web que estão rodando aqui, capturas de tela de antes e depois das alterações de um agente em um deles e uma visão ao vivo de como o computador está (Monitor) também ficam aqui, para que você possa conferir e concluir o trabalho de um agente sem sair do app.
 
@@ -10,36 +10,39 @@ Terminais, prévias dos apps web que estão rodando aqui, capturas de tela de an
 
 Clique em **Sistema** na barra de ícones ou vá para [Sistema](/system). Uma fileira de abas sob o título leva você a cada parte, e cada uma tem o seu próprio endereço:
 
-- **Visão geral** ([abrir](/system)): o computador em resumo e o que as ferramentas dele contêm agora (veja [A visão geral](#the-overview)).
+- A **Visão geral** ([abrir](/system)) mostra o uso de recursos, as sessões ativas, os terminais e as prévias. Veja [A visão geral](#the-overview).
 - **Terminal** ([abrir](/terminal)): shells neste computador (veja [Usar o terminal](#use-the-terminal)).
 - **Prévia** ([abrir](/preview)): os apps web que estão rodando aqui (veja [Ver um servidor de desenvolvimento na Prévia](#look-at-a-dev-server-with-preview)). Ela aparece apenas nas páginas da própria máquina, não enquanto você olha outra máquina.
-- **Monitor** ([abrir](/system/monitor)): o quanto o computador está ocupado (veja [Acompanhar este computador no Monitor](#watch-this-computer-in-monitor)).
+- O **Monitor** ([abrir](/system/monitor)) mostra gráficos detalhados e indica quais sessões e processos usam os recursos do computador. Veja [Acompanhar este computador no Monitor](#watch-this-computer-in-monitor).
 
 No celular, o título mostra a parte em que você está (**Sistema / Monitor**): toque nele para ver todas as partes do Sistema, quatro por linha, e toque em uma para ir até ela. Os botões de cada aba (como o de atualizar da Prévia) ficam à direita do título.
 
-**Arquivos** e **Git** não ficam em Sistema: cada um tem um ícone próprio na barra de ícones (no celular, entre as ferramentas da gaveta). Clique nele ou vá para [Arquivos](/files) (veja [Abrir a página Arquivos](#open-the-files-page)) ou [Git](/git) (veja [Ver seus repositórios na página Git](#see-your-repositories-on-the-git-page)). Experimentos também tem um ícone próprio (veja [Experimentos](/guide/experiments)).
+Abra **Arquivos** ou **Git** pela barra de ícones. No celular, ambos ficam na gaveta. Você também pode acessar [Arquivos](/files) (veja [Abrir a página Arquivos](#open-the-files-page)) ou [Git](/git) (veja [Ver seus repositórios na página Git](#see-your-repositories-on-the-git-page)). Experimentos também tem um ícone próprio (veja [Experimentos](/guide/experiments)).
 
 ## A visão geral
 
-A **Visão geral** mostra, no alto, o nome do computador, o sistema e há quanto tempo ele está ligado, com quatro medidores: **Processador**, **Memória**, **Disco** (o disco principal, com o espaço livre) e **Gráficos** (quando ele tem placas gráficas NVIDIA). Um medidor fica vermelho quando chega perto de encher. Clique neles para abrir o **Monitor**.
+A **Visão geral** mostra o nome do computador, o sistema operacional e há quanto tempo ele está ligado.
 
-![Sistema, Visão geral: o nome do computador e seus medidores de processador, memória e disco, e um cartão para o Terminal e outro para a Prévia](images/files-git-overview.webp)
+Confira o uso do **Processador** (CPU) e da **Memória**, o tráfego de entrada e saída da **Rede** e, quando disponível, o uso da placa de vídeo em **Gráficos**. Pequenos gráficos mostram as mudanças recentes. O indicador de **Disco** mostra o espaço ocupado e livre no disco principal. Clique em um valor para abrir a seção correspondente no **Monitor**.
 
-Abaixo, um cartão para cada ferramenta; o título dele, ou **Abrir**, abre a aba correspondente:
+![Visão geral do sistema com as tendências recentes de uso de recursos, o consumo de CPU e memória por sessão, os terminais abertos e as prévias dos apps web](images/files-git-overview.webp)
 
-- **Terminal**: os shells em execução, e **Nova** para abrir outro.
-- **Prévia**: os apps web que estão rodando aqui, cada um com a sua porta. Clique em um para vê-lo.
+Você pode filtrar as listas de sessões, terminais e prévias por nome, pasta ou porta. Clique no título de uma lista para abrir a visualização completa.
+
+- Quando há dados disponíveis, **Sessões** mostra em tempo real o uso de CPU e memória de cada sessão ativa. Clique em uma sessão para abri-la.
+- Clique em um terminal para voltar ao shell ou escolha **Novo terminal** para abrir outro.
+- A **Prévia** lista os apps web que estão rodando aqui e suas portas. Clique em um app para vê-lo. Quando você muda para um computador remoto, a **Prévia** fica oculta.
 
 ## Abrir a página Arquivos
 
-Clique em **Arquivos** na barra de ícones ou vá para [Arquivos](/files). Em um computador, a página tem duas partes:
+No computador, abra [Arquivos](/files) na barra de ícones à esquerda, logo abaixo de **Sessões**. No celular, abra a página pela gaveta. A página abre onde você parou. No computador, você pode manter várias pastas e arquivos abertos ao mesmo tempo.
 
-- À esquerda, os **lugares**: os arquivos que você abriu recentemente, sua pasta pessoal, as pastas que você fixou, as pastas dos seus projetos, as pastas em que sessões trabalharam e a lixeira (veja [Lugares](/guide/files-git#places)).
-- À direita, a pasta em que você está, com o que há nela (veja [Navegar por uma pasta](/guide/files-git#browse-a-folder)). Os arquivos que você abre também aparecem aí, cada um em uma aba: a primeira aba volta para a pasta.
+- À esquerda, **Locais** reúne os arquivos recentes, as pastas e a lixeira (veja [Locais](/guide/files-git#places)).
+- A pasta atual e seu conteúdo (veja [Navegar por uma pasta](/guide/files-git#browse-a-folder)). Clique em **+** para abrir outra aba no mesmo lugar. Enquanto o app estiver aberto, cada aba de pasta mantém o histórico, o filtro, a seleção e a posição de rolagem.
 
-![A página Arquivos: os lugares à esquerda e a pasta em que você está à direita, como blocos com a imagem de cada arquivo](images/files-git-files.webp)
+![A página Arquivos com os locais ao lado da pasta aberta](images/files-git-files.webp)
 
-Em uma janela pequena, os lugares se recolhem em um botão à direita do título: ele mostra o nome da pasta em que você está, e um clique nele lista os lugares.
+Os botões nas pontas da barra de abas mostram ou ocultam **Locais** à esquerda e o painel de detalhes à direita. Em uma janela estreita, eles se abrem sobre a pasta.
 
 No celular, a pasta ocupa a tela toda. O nome dela, no alto à direita, abre os lugares, a partir da parte de baixo da tela; **‹** com o nome da pasta acima, sob o título, sobe uma pasta, e o botão Voltar do celular volta para a pasta em que você estava antes. Um arquivo abre em uma página própria, com **Voltar**.
 
@@ -64,26 +67,26 @@ Outras formas de chegar lá:
 - **Sessões trabalhadas em**: as pastas em que sessões trabalharam recentemente.
 - **Lixeira**: o que você excluiu (veja [Excluir e restaurar](/guide/files-git#delete-and-put-back)).
 
-Em um computador, solte arquivos ou linhas sobre uma pasta entre os lugares para colocá-los lá.
+Em **Locais**, clique na seta de uma pasta para expandi-la. Use Ctrl+clique (⌘+clique no Mac) ou o botão do meio do mouse para abrir a pasta em outra aba. Solte arquivos sobre uma pasta da lista ou sobre a aba dela.
 
 ## Navegar por uma pasta
 
-A barra acima da pasta contém, a partir da esquerda:
+Use **Voltar** e **Avançar** para percorrer o histórico da aba atual. A barra da pasta também tem os controles a seguir.
 
 - **A pasta acima** (a seta para cima).
 - O caminho da pasta, em etapas: uma casa para a sua pasta pessoal, depois **code › shop**; uma pasta fora da sua pasta pessoal começa em **Computador** (`/`).
   - Clique em uma etapa para ir até ela, ou solte linhas sobre ela para movê-las para lá.
   - Um caminho longo recolhe o meio em **…**, que lista as pastas intermediárias.
-  - A última etapa, ou a pequena seta ao lado dela, abre **Ir para uma pasta**.
-- **Buscar em** *a pasta*: reduz a lista aos nomes que contêm o que você digita, enquanto você digita. Enter, ou a linha **Pesquisar tudo em … por “…”, inclusive dentro dos arquivos** no alto da lista, pesquisa todas as pastas abaixo desta, nos nomes de arquivo e no que há dentro deles (veja [Pesquisar arquivos](/guide/files-git#search-files)).
-- **Enviar**: envia arquivos para a pasta em que você está (veja [Enviar arquivos e pastas](#upload-files-and-folders)). A seta dele (**Mais formas de enviar**) tem **Enviar arquivos** e **Enviar uma pasta**.
+  - Clique na última pasta ou no lápis, digite um caminho como `~/code` ou `../notes` e pressione Enter. A seta pequena abre **Ir para uma pasta**.
+- O campo **Filtrar** restringe a lista pelo nome enquanto você digita. Pressione Enter para pesquisar nomes e conteúdo também nas subpastas (veja [Pesquisar arquivos](/guide/files-git#search-files)).
+- **Enviar arquivos** adiciona arquivos a esta pasta (veja [Enviar arquivos e pastas](#upload-files-and-folders)). A seta ao lado de **Nova pasta** abre **Nova**.
 - **Nova**: **Nova pasta**, **Novo arquivo**, **Novo notebook**, **Enviar arquivos** e **Enviar uma pasta**. Na aba **Arquivos** de um projeto, ela também cria o que o app cria, dentro do projeto (veja [Arquivos](/guide/projects#files)).
-- **Como lista** ou **Como blocos, com imagens**: a alternância entre as duas formas de mostrar uma pasta. As pastas aparecem como blocos no início, até você escolher a lista; o navegador guarda a sua escolha.
+- Alterne entre **Como lista** e **Como blocos, com imagens**. No computador, a página **Arquivos** começa com uma lista. O navegador lembra sua escolha.
 - **Mais** (⋯): **Ordenar por** (**Nome**, **Data de alteração**, **Tamanho** ou **Tipo**, e **Ordem inversa**), **Mostrar arquivos ocultos**, **Fixar em Locais**, **Nova sessão nesta pasta**, **Abrir um terminal aqui**, **Copiar caminho**, **Mostrar no Finder**, **Mostrar no Explorador de Arquivos** ou **Mostrar na pasta** (no app para desktop; veja [Trabalhar com arquivos e pastas](/guide/files-git#work-with-files-and-folders)), **Baixar como .zip** e **Atualizar**.
 
 ![Uma pasta como lista, com a barra acima dela, duas pastas abertas no próprio lugar e as letras que o git coloca ao lado dos arquivos: U para um arquivo novo, M para um alterado](images/files-git-folder.webp)
 
-Os **blocos** são a forma como as pastas aparecem no início. Cada bloco tem no alto uma imagem do arquivo (4:3), um pequeno selo com o tipo dele para documentos e similares (PDF, Word, Sheet, CSV, Slides, Notebook, LaTeX, HTML, Markdown, JSON, E-book, Archive, SVG, GIF, Video, Audio), o nome e quando ele foi alterado (“Changed 2 h ago”), e um ⋯ que aparece quando você aponta para ele. Uma pasta é um bloco de pasta. A imagem é:
+Os **blocos** mostram o nome, uma imagem e, para alguns arquivos, uma etiqueta como PDF ou CSV. Passe o ponteiro sobre um bloco para ver o menu ⋯. A imagem depende do tipo de arquivo.
 
 - para imagens, a própria imagem; para vídeos, um quadro;
 - para PDFs, a primeira página; para arquivos Word, PowerPoint, Excel e OpenDocument, a primeira página, o primeiro slide ou as primeiras células (ou a imagem que o arquivo traz);
@@ -97,11 +100,11 @@ Um arquivo que ele não consegue desenhar (um tipo que ele não conhece, sem fer
 
 **A lista** coloca as pastas primeiro. Nela, as imagens mostram uma pequena miniatura no lugar do ícone. Para cada item, ela mostra o nome, quando foi alterado (“agora há pouco”, “há 5 min”, a hora, se for hoje, “Ontem”, ou a data) e o tamanho. Clique no título de uma coluna para ordenar por ela e, de novo, para inverter a ordem.
 
-Em uma janela estreita, a barra mantém o campo atrás de um botão de busca, e **Como lista** e **Como blocos, com imagens** vão para **Mais**; as colunas de data e tamanho dão lugar aos nomes.
+Na página **Arquivos**, clique uma vez para selecionar um arquivo ou uma pasta. O painel de detalhes mostra uma prévia. Se for uma página salva, o painel inclui um link para a sessão que a criou, quando disponível.
 
-- Clique em uma pasta para entrar nela, ou na seta dela para abri-la no próprio lugar, como em uma árvore; a pasta se lembra de quais das suas pastas estavam abertas.
-- Clique em um arquivo para abri-lo.
-- A linha na parte de baixo conta as pastas e os arquivos e soma o tamanho deles.
+- Clique duas vezes ou pressione Enter para abrir o item. Em uma tela sensível ao toque, basta tocar uma vez. Na aba **Arquivos** de um projeto, um clique também basta. A seta de uma pasta a expande no lugar.
+- Pressione Espaço para abrir a **Visualização rápida** em modo somente leitura. Use as setas para navegar, Enter para abrir o item e Esc para fechar a prévia. Ela mostra até 400 itens de uma pasta e arquivos de texto ou código com menos de 1 MB. Também reproduz áudio e vídeo. Outros arquivos podem aparecer apenas como miniatura ou ícone.
+- A barra inferior mostra o número de itens e o tamanho dos arquivos selecionados.
 - A lista é atualizada a cada 5 segundos enquanto você a olha, então os arquivos que os agentes criam aparecem sozinhos.
 
 No celular, cada linha mostra o tamanho e a data sob o nome; o botão de busca abre o campo, **Mais** contém **Como lista**, **Como blocos, com imagens** e também **Selecionar vários**, e o botão **+** no canto inferior direito adiciona uma pasta, um arquivo ou envia arquivos.
@@ -124,7 +127,7 @@ Dentro de um repositório git (uma pasta cujo histórico o git guarda), os arqui
 
 Toda linha tem um menu. Aponte para a linha e clique em **Mais** (⋯) no fim dela, ou clique nela com o botão direito; no celular, toque no ⋯. Ele contém:
 
-- **Abrir**.
+- **Abrir**. No computador, para uma pasta, você também pode escolher **Abrir em nova aba**.
 - **Editar a imagem** ou **Editar o vídeo** (uma imagem ou um vídeo): abre no editor de imagens ou de vídeos, onde **Salvar** grava por cima do arquivo (a versão antiga vai para a Lixeira) e **Salvar uma cópia** coloca “nome (edited)” ao lado dele (veja [Editar imagens e vídeos](/guide/library#edit-pictures-and-videos)).
 - **Começar uma sessão com ele** (um arquivo; veja [Começar uma sessão com arquivos](/guide/files-git#start-a-session-with-files)), ou **Nova sessão nesta pasta** (uma pasta: a página inicial, com essa pasta escolhida).
 - **Adicionar a um projeto** (veja [Adicionar arquivos a um projeto](/guide/files-git#add-files-to-a-project)).
@@ -143,25 +146,30 @@ Para agir em várias coisas de uma vez, selecione-as:
 - No computador, clique na caixa no início de uma linha (ela aparece quando você aponta para a linha), use Ctrl+clique (⌘+clique no Mac) para adicionar uma, Shift+clique para selecionar tudo a partir da última selecionada, ou pressione Ctrl+A para selecionar tudo.
 - No celular, mantenha uma linha pressionada e depois toque nas outras; ou **Mais** → **Selecionar vários**.
 
-A barra então mostra quantas estão selecionadas, com **Começar uma sessão**, **Adicionar a um projeto**, **Mover para**, **Excluir** e **Mais** (⋯) para o resto do menu: **Copiar para**, **Copiar caminhos**, **Baixar como .zip** e assim por diante. ✕ (ou Esc) desfaz toda a seleção.
+A barra mostra quantos itens você selecionou. Use ⋯ para mover, copiar ou excluir todos juntos. No celular, as ações ficam acima da lista. ✕ limpa a seleção.
 
 ### Usar o teclado
 
-Com a lista em uso (clique nela primeiro), no computador:
+Primeiro, clique dentro de uma pasta na página **Arquivos**. No Mac, use ⌘ no lugar de Ctrl e Option no lugar de Alt.
 
 | Teclas | O que fazem |
 | --- | --- |
 | ↑ ↓ | Ir para a linha acima ou abaixo (com Shift, seleciona ao passar) |
 | → ← | Abrir ou fechar uma pasta no lugar; em blocos, o bloco ao lado |
 | Enter | Abrir |
-| Espaço | Selecionar ou desmarcar |
-| Backspace | A pasta acima |
+| Espaço | **Visualização rápida** |
+| Alt+← / Alt+→ | **Voltar** / **Avançar** |
+| Ctrl+F / Ctrl+L | **Filtrar** / Editar o caminho da pasta |
+| Ctrl+Shift+N | **Nova pasta** |
+| Ctrl+X / Ctrl+C / Ctrl+V | **Recortar** / **Copiar** / **Colar** |
+| Shift+F10 | Abrir o menu do item |
+| Backspace / Alt+↑ | Subir uma pasta |
 | Delete | Excluir |
 | F2 | Renomear |
 | Ctrl+A | Selecionar tudo |
-| Esc | Desfazer a seleção e, depois, esvaziar o campo |
+| Esc | Limpar a área de transferência de arquivos, depois a seleção e por fim o filtro |
 
-Digitar uma letra inicia **Find in** com ela.
+Digite uma letra para começar a filtrar. Se o navegador usar Ctrl+L, clique no lápis ao lado do caminho.
 
 ### Criar um arquivo ou uma pasta
 
@@ -182,6 +190,8 @@ Uma pasta não pode ir para dentro de si mesma, e mover não substitui nada: se 
 
 - **Duplicar** cria uma cópia ao lado, com “copy” depois do nome (`report copy.pdf`, depois `report copy 2.pdf`).
 - **Copiar para** copia para outra pasta, escolhida como em **Mover para**. Se o nome já existir lá, a cópia recebe um nome da mesma forma. **Mostrar** na mensagem abre essa pasta.
+
+Na página **Arquivos**, escolha **Recortar** ou **Copiar**, abra a pasta de destino e escolha **Colar**. Isso funciona entre abas da mesma janela do Hydor e preserva a área de transferência do sistema. Salve as alterações antes de mover o arquivo. Ao recortar, o arquivo só é movido quando você o cola.
 
 ### Excluir e restaurar
 
@@ -237,9 +247,9 @@ Os itens que você manteve em um projeto antes de o Hydor fazer isso ganham os a
 
 **Abrir um item.** Em **Arquivos** e na aba **Arquivos** de um projeto, o arquivo tem uma etiqueta que diz o que ele é (**Documento**, **Slides**, **Imagem**…).
 
-- Um clique o abre no editor do Hydor, ou na página própria da imagem, do vídeo ou do som, com as versões, os comentários e o compartilhamento dele.
+- Abra o arquivo no editor do Hydor ou na página da imagem, do vídeo ou do áudio para ver versões, comentários e opções de compartilhamento.
 - O menu ⋯ dele é o menu de um arquivo (veja [Trabalhar com arquivos e pastas](/guide/files-git#work-with-files-and-folders)); o que pertence ao próprio item, como compartilhá-lo, exportá-lo ou movê-lo para **Nenhum projeto**, fica na página que se abre.
-- Um documento LaTeX que é uma pasta tem a etiqueta **LaTeX**: um clique abre a pasta, e o main.tex dela abre o documento no editor do Hydor.
+- Se a pasta tiver a etiqueta **LaTeX**, abra a pasta e depois main.tex para editar o documento.
 
 **Alterações feitas fora do Hydor.** Quando você, outro programa (como o Word) ou um script de um agente altera o arquivo, a alteração volta como uma nova versão, que as versões do item mostram como **alterado no arquivo**. Uma imagem, um vídeo ou um som guarda a que era entre suas **Versões anteriores**.
 
@@ -262,19 +272,19 @@ Os itens que você manteve em um projeto antes de o Hydor fazer isso ganham os a
 
 Para fazer uma nova sessão começar com alguns arquivos:
 
-1. Abra o menu de um arquivo (ou selecione vários) e clique em **Começar uma sessão com ele** (ou em **Começar uma sessão**, na barra do que foi selecionado).
-2. A página inicial abre com eles na caixa de mensagem, cada um marcado como “on this computer”. Remova um com o ✕ dele, adicione arquivos do seu dispositivo com o clipe de papel e escolha o agente e a pasta como de costume.
+1. No computador, selecione até 20 arquivos ou pastas e escolha **Nova sessão** no painel de detalhes ou na barra inferior. O menu de um arquivo também oferece **Começar uma sessão com ele**. No celular, selecione os arquivos e toque em **Começar uma sessão**.
+2. A página inicial abre com os arquivos na caixa de mensagem, marcados como “neste computador”. Remova um arquivo com o ✕ ou use **Anexar arquivos** para adicionar um do seu dispositivo. Escolha a pasta na caixa de mensagem e o agente em **Opções → Agente**.
 3. Digite o que fazer com eles e pressione **Início**.
 
-Nada é enviado: a mensagem cita cada arquivo pelo caminho dele, então o agente o abre onde ele está, e as imagens (PNG, JPEG, GIF e WebP de até 5 MB) também vão para o modelo olhar. Até 20 arquivos vão com uma mensagem.
+A mensagem informa ao agente os caminhos neste computador. Não é preciso fazer upload. As imagens (PNG, JPEG, GIF e WebP de até 5 MB) também são enviadas ao modelo.
 
-Para uma pasta, **Nova sessão nesta pasta** abre a página inicial com a sessão configurada para trabalhar nela.
+Para trabalhar na pasta atual, limpe a seleção e escolha **Usar pasta**. Você também pode escolher **Nova sessão nesta pasta** no menu de uma pasta.
 
 **Começar uma sessão com ele** também fica no **Mais** (⋯) de um arquivo no editor, na janela em que um arquivo abre sobre uma sessão, nos cartões de arquivos que um agente entregou a você e nas imagens que um agente criou.
 
 ## Enviar arquivos e pastas
 
-- **Enviar** na barra envia arquivos para a pasta em que você está; a seta dele (**Mais formas de enviar**) e **Nova** têm **Enviar arquivos** e **Enviar uma pasta**. No celular, o botão **+** → **Enviar arquivos** escolhe arquivos ou fotos do celular.
+- Escolha **Enviar arquivos** ou **Nova** → **Enviar uma pasta**. No celular, toque em **+** → **Enviar arquivos** para escolher arquivos ou fotos.
 - No computador, arraste arquivos ou pastas inteiras da sua área de trabalho para a pasta, para uma pasta dentro dela ou para um local (“Drop files here to upload them”). Pastas vazias também vão junto.
 
 Os envios aparecem no painel **Envios**, no canto inferior direito: quanto já foi, arquivo por arquivo. **Cancelar** interrompe um, e ✕ tira do painel um envio concluído. Arquivos grandes são enviados em partes de 32 MB.
@@ -287,7 +297,7 @@ Antes de qualquer coisa ser enviada, o app verifica se há arquivos com os mesmo
 
 ## Abrir e editar um arquivo
 
-Clique em um arquivo na pasta. Ele abre no editor, em uma aba própria. A primeira aba volta para a pasta (ou a busca, os arquivos recentes ou a lixeira) de onde você o abriu. Os últimos 12 arquivos que você abriu ficam como abas: clique em uma para voltar a ele e feche-a com o ✕ ou com um clique do meio. **Arquivos recentes**, entre os locais, lista os que você abriu há pouco.
+No computador, cada arquivo abre em sua própria aba. Escolha uma aba de pasta para voltar a navegar. Os últimos 12 arquivos ficam abertos em abas. Feche uma aba com ✕ ou com o botão do meio do mouse. **Arquivos recentes** lista os arquivos que você abriu há pouco.
 
 ![Um arquivo aberto no editor: o caminho e as ferramentas acima do texto, e o cursor, a linguagem, a indentação e as quebras de linha abaixo](images/files-git-editor.webp)
 
@@ -598,7 +608,7 @@ A caixa de pesquisa (Ctrl+K, ⌘K no Mac) também encontra arquivos pelo nome, n
 
 ## Pesquisar em arquivos
 
-Uma só pesquisa encontra arquivos pelo nome e pelo texto dentro deles, em qualquer lugar sob uma pasta. Digite no campo **Find in** de uma pasta e pressione Enter, ou vá para [Pesquisar em arquivos](/search).
+Para pesquisar nomes e conteúdo em toda a pasta, digite no campo **Filtrar** e pressione Enter ou vá para [Pesquisar em arquivos](/search).
 
 ![Uma pesquisa por “discount” em uma pasta: primeiro o arquivo com esse nome, depois as linhas correspondentes em cada arquivo, com a palavra marcada](images/files-git-search.webp)
 
@@ -693,12 +703,12 @@ Ctrl+S (⌘S no Mac) salva. Como em outros arquivos, se o notebook mudar no disc
 
 ## Ver seus repositórios na página Git
 
-Clique em **Git** na barra de ícones, ou vá para [Git](/git). À esquerda ficam listados seus repositórios git, os usados mais recentemente primeiro:
+Abra **Git** na barra de ícones ou acesse [Git](/git). Clique no nome do repositório na barra lateral para ver seus repositórios, começando pelos que você usou mais recentemente.
 
 - aqueles em que suas sessões trabalharam (a pasta de uma sessão, ou um arquivo que uma sessão editou; lugares temporários como `/tmp` ficam de fora);
 - aqueles que você mesmo adicionou.
 
-Quando há mais de seis, um campo no topo encontra um pelo nome.
+Digite um nome ou uma pasta no campo de busca para filtrar a lista.
 
 ![A lista de repositórios, cada um com seu branch e marcas de alterações e commits para enviar, e o nome, o branch e as abas do repositório aberto](images/files-git-repos.webp)
 
@@ -706,7 +716,7 @@ Na primeira vez que você abre a página Git, um tour curto, escrito para quem �
 
 Um cartão em palavras simples explica o que é o Git (pontos de salvamento para uma pasta: commits, em um repositório); depois cada parte da página se destaca por vez, com um cartão próprio: seus repositórios, **Alterações**, **Commit**, manter uma cópia online (**Push** e **Pull**), **Histórico**, **Branches**, e o fato de que você pode simplesmente pedir a um agente.
 
-Avance com **Próxima** e **Voltar**; **Concluído** termina o tour, e **Pular** ou Esc o fecha antes. **Me mostre como funciona** (o botão de bússola no canto superior direito da página) o inicia de novo a qualquer momento.
+Avance com **Próxima** e **Voltar**; **Concluído** termina o tour, e **Pular** ou Esc o fecha antes. **Me mostre como funciona** (o botão de bússola ao lado do botão de atualizar) o inicia de novo a qualquer momento.
 
 Cada repositório mostra seu nome e branch, e pequenas marcas quando há algo a fazer:
 
@@ -717,11 +727,11 @@ Cada repositório mostra seu nome e branch, e pequenas marcas quando há algo a 
 
 No topo da página, **Buscar o remoto de cada repositório** (a nuvem) pergunta a cada remoto o que há de novo, e **Atualizar** lê a lista de novo.
 
-Clique em um repositório para abri-lo ao lado da lista. No topo dele: seu nome e pasta, o branch em que você está, uma linha sobre como ele está em relação ao remoto, **Sincronizar** e um menu ⋯. Abaixo, quatro abas: **Alterações**, **Histórico**, **Branches** e **Stashes**.
+Escolha um repositório. O botão abaixo do nome permite mudar de branch. A barra lateral mostra a situação do seu branch em relação ao remoto e reúne **Sincronizar**, o menu ⋯, os arquivos alterados e a mensagem do commit. Tudo continua ali quando você alterna entre **Alterações**, **Histórico**, **Branches** e **Stashes**.
 
 - No computador, o repositório que você usou por último abre quando você chega à página.
-- Em uma janela pequena, a lista se recolhe no título da página (clique no nome do repositório para escolher outro).
-- No celular, a lista é uma página própria, e um repositório abre por cima dela com uma seta de voltar.
+- Em uma janela pequena ou no celular, toque na barra com os nomes do repositório e do branch para abrir a barra lateral. Escolha um arquivo para ver as alterações ou feche a barra lateral para voltar.
+- No celular, primeiro escolha um repositório na lista. A seta de voltar na barra lateral leva você de volta à lista.
 
 ### Adicionar um repositório
 
@@ -779,16 +789,16 @@ O git do app nunca pede senha: enviar e receber usam as chaves SSH deste computa
 
 ![A aba Alterações: cada arquivo alterado com sua letra e as linhas adicionadas e removidas, a caixa que o inclui no commit e, abaixo, o resumo, a descrição, Escrever mensagem, Commit e Commit e push](images/files-git-commit.webp)
 
-Clique em um arquivo para ver as alterações dele ao lado da lista (no celular, em uma página própria). Onde há espaço, **Unificado** e **Lado a lado** mostram as linhas antigas e novas uma embaixo da outra ou uma ao lado da outra.
+Use as setas abaixo das diferenças para passar de um arquivo a outro. Clique em um arquivo para ver as alterações dele ao lado da lista (no celular, em uma página própria). Onde há espaço, **Unificado** e **Lado a lado** mostram as linhas antigas e novas uma embaixo da outra ou uma ao lado da outra.
 
-Não existe uma etapa separada de staging: cada arquivo tem uma caixa que o inclui no próximo commit (todos no início), e a caixa no topo marca ou desmarca todos ("3 de 4 no commit").
+No início, todos os arquivos alterados estão marcados. Os dois grupos mostram quais arquivos entram no próximo commit e quais ficam de fora. Marque ou desmarque um arquivo, use o botão acima das diferenças ou mude a seleção do grupo inteiro. A seleção deixa o índice do Git intacto até você fazer o commit.
 
 - **Descartar esta parte**, no topo de cada trecho das alterações de um arquivo, devolve só essas linhas ao estado em que estavam no último commit (após uma pergunta).
 - O menu ⋯ de um arquivo:
   - **Abrir o arquivo**, **Mostrar em Arquivos**, **Mostrar no Finder**, **Mostrar no Explorador de Arquivos** ou **Mostrar na pasta** (no app para computador).
   - **Descartar as alterações** (para um arquivo novo, **Excluir o arquivo novo**; ambos perguntam antes e não podem ser desfeitos).
   - **Ignorar** (um arquivo novo) ou **Parar de rastrear e ignorar** (um arquivo que o git mantém: o próximo commit o tira do repositório, e ele continua neste computador). Ambos o adicionam ao `.gitignore`.
-- O ícone de caixa no topo da lista põe todas as alterações de lado em um stash (veja [Deixar alterações de lado com um stash](/guide/files-git#put-changes-aside-with-a-stash)).
+- O ícone de caixa ao lado da mensagem do commit põe todas as alterações de lado em um stash (veja [Deixar alterações de lado com um stash](/guide/files-git#put-changes-aside-with-a-stash)).
 
 Para fazer o commit, na parte de baixo da lista:
 
@@ -803,7 +813,7 @@ Quando tudo já tem commit, Alterações mostra **Nada para fazer commit** e o �
 
 ## Quando um merge para por conflitos
 
-Quando os dois lados alteraram as mesmas linhas (uma sincronização que traz commits, o merge de um branch, a reversão de um commit), o git para no meio do caminho, e o repositório avisa acima das abas: "Merging origin/main into main stopped: 1 file clashes". Os arquivos em conflito aparecem listados ali e marcados com **C** em Alterações; clique em um para vê-lo.
+Quando os dois lados alteraram as mesmas linhas (uma sincronização que traz commits, o merge de um branch, a reversão de um commit), o git para no meio do caminho, e o repositório avisa abaixo das abas: "Merging origin/main into main stopped: 1 file clashes". Os arquivos em conflito aparecem listados ali e marcados com **C** em Alterações; clique em um para vê-lo.
 
 Em cada um desses arquivos, o git colocou as duas versões entre marcadores: `<<<<<<<` e a sua, `=======`, depois a deles até `>>>>>>>`. Abra o arquivo, mantenha o que deve ficar e apague os marcadores. Um arquivo aparece como resolvido, com um visto, quando não restam marcadores. Então:
 
@@ -930,10 +940,12 @@ Os arquivos novos que o git ainda não rastreia aparecem quando são arquivos de
 
 Clique em **Sistema** e depois em **Terminal**, ou vá para [Terminal](/terminal): shells reais neste computador. Se nenhum estiver aberto, um é iniciado na sua pasta pessoal.
 
-![A página Terminal: um shell, com a aba nomeada segundo a pasta, e a saída de comandos git](images/files-git-terminal.webp)
+![A página Terminal com duas abas de shell e a saída de comandos do Git na aba selecionada](images/files-git-terminal.webp)
 
 - Cada terminal é uma aba, nomeada segundo a pasta e o programa que está rodando nela. **Novo terminal** (+) abre outro, também na sua pasta pessoal.
-- Clique duas vezes em uma aba para renomeá-la.
+- Ao voltar para uma aba, você encontra a pasta de trabalho do shell, o histórico de comandos, a saída e o comando que deixou pela metade. Se houver muitas abas abertas, role a barra de abas. **Novo terminal** fica sempre à vista.
+- Para renomear uma aba, clique duas vezes nela ou coloque o foco na aba e pressione F2. Pressione Enter para salvar o nome ou Escape para cancelar.
+- Com o foco em uma aba, use as setas para a esquerda e para a direita para trocar de aba. Pressione Home para ir à primeira aba, End para ir à última ou Delete para fechar a aba atual.
 - ✕ fecha um terminal. Se algum programa ainda estiver rodando nele, o app pergunta antes, porque fechar encerra o shell e tudo o que ele executa.
 - Os links na saída abrem em uma nova aba. Um link longo que um programa quebrou em várias linhas, como um link de login, abre inteiro a partir de qualquer uma das linhas e é copiado inteiro quando você seleciona tudo.
 
@@ -1037,6 +1049,9 @@ Um agente que tem capturas de tela como arquivos (ele as fez com um script, em o
 - Clique em uma imagem para revisá-la: em uma tela larga, ela abre ao lado da conversa, como as páginas; em uma janela mais estreita ou no celular, sobre o app. As setas no topo vão para as outras telas da resposta. Se o agente escreveu uma nota sobre a tela, ela aparece no topo.
 - Os botões de computador e telefone alternam entre os tamanhos, e os botões de lua e sol alternam entre os temas escuro e claro, quando o agente capturou os dois. **Ver em tamanho grande** abre as imagens sobre o app.
 - Quando o agente forneceu uma imagem de antes para uma tela, o antes e o depois aparecem um sobre o outro: arraste o controle deslizante (ou pressione ← e →) para passar de um ao outro, ou escolha **Lado a lado**.
+- Escolha **Marcar** para desenhar na imagem **Depois** com o tamanho e o tema selecionados ou na única imagem disponível. Para marcar a imagem **Antes**, abra-a primeiro com **Ver em tamanho grande**.
+  - Desenhe à mão livre, adicione setas ou retângulos ou desfaça uma marca. No celular, faça o gesto de pinça para ajustar o zoom e arraste com dois dedos para se mover pela imagem.
+  - Toque em um número para editar a nota ou em **Geral** para comentar a imagem inteira. **Adicionar à mensagem** coloca uma cópia marcada e os comentários no rascunho. Revise antes de enviar. O original permanece intacto.
 - **Parece bom** e **Mudar algo** colocam uma linha sobre a tela na caixa de mensagem, para você completar e enviar.
 - Em uma tela larga, o depois de uma tela abre ao lado da conversa automaticamente quando chega.
 - Uma imagem de depois sem uma de antes aparece sozinha, com “Sem imagem de antes para comparar”; o agente é orientado a capturar a de antes primeiro da próxima vez.
@@ -1049,36 +1064,37 @@ As imagens que o app captura de um app web são feitas neste computador por um C
 
 ## Acompanhar este computador no Monitor
 
-Clique em **Sistema** e depois em **Monitor**, ou vá para o [Monitor](/system/monitor). No topo: o nome do computador, o processador, quantas threads ele tem, há quanto tempo está ligado e o sistema operacional.
+Clique em **Sistema** e depois em **Monitor**, ou vá para o [Monitor](/system/monitor). No topo, você vê o nome do computador e há quanto tempo ele está ligado. Em janelas mais largas, também aparece o sistema operacional.
 
-![Monitor: blocos de CPU, memória, rede e disco, cada um com um gráfico pequeno, e abaixo deles gráficos maiores do processador e de seus núcleos, da memória, da rede e do armazenamento](images/files-git-monitor.webp)
+![Monitor com leituras em tempo real, seis seções e gráficos de CPU, memória, rede e armazenamento](images/files-git-monitor.webp)
 
-Os blocos no topo mostram, com um gráfico pequeno dos últimos dois minutos:
+Os gráficos pequenos mostram os últimos dois minutos. Clique em um indicador para ver os detalhes.
 
-- **CPU**: o quanto o processador está ocupado e as médias de carga.
-- **Memória**: quanto está em uso, de quanto no total.
-- **GPU × n** (quando há GPUs NVIDIA): uso médio e memória gráfica usada.
-- **Rede**: dados recebidos e enviados por segundo.
-- **E/S de disco**: dados lidos e gravados por segundo.
+- **CPU** mostra o uso do processador e as médias de carga. **Memória** indica quanto do total de RAM está em uso.
+- **GPU × n** mostra o uso médio e a memória gráfica em uso quando há GPUs NVIDIA.
+- **Rede** mostra quantos dados são recebidos e enviados por segundo. **Armazenamento** mostra quantos dados são lidos e gravados por segundo.
 
-Abaixo, com mais detalhes:
+Use a barra abaixo dos indicadores para alternar entre as seis seções. Ela continua visível quando você rola a página.
 
-- **CPU**: um gráfico, a carga de cada núcleo e a temperatura, quando conhecida.
-- **Memória**: um gráfico, a RAM usada com cache e buffers, a swap e quanto está disponível.
-- Um cartão por **GPU**: uso, memória gráfica, consumo de energia em relação ao limite, temperatura, ventoinha, estado de desempenho e velocidade do clock (no celular, sem o gráfico).
-- **Rede**: download e upload, e cada conexão de rede.
-- **Armazenamento**: leituras e gravações, e cada disco com seu espaço livre, sistema de arquivos e o quanto está cheio.
-- **Sensores**: temperaturas, em vermelho a partir de 85 °C.
-- **Kernels de notebook** (enquanto algum estiver em execução): cada um com seu ambiente, estado, memória, **Mostrar no Finder**, **Mostrar no Explorador de Arquivos** ou **Mostrar na pasta** (no app para desktop) para o notebook dele, e **Encerrar**.
-- **Sessões** (enquanto alguma estiver em execução, no Linux e no Mac): os programas de cada sessão ativa (os do agente, os comandos que ele executa, os servidores que iniciou), com os que usam mais memória primeiro, com quantos são, o uso de CPU e de memória.
-  - À direita, os limites sob os quais as sessões são executadas: clique neles para alterá-los ([Limitar cada sessão](/guide/app#limit-each-session)).
-  - Clique em uma sessão para abri-la.
-- **Processos**: os 12 programas mais ocupados por **CPU** ou **Memória** (ou **GPU**, para os que usam uma), com ID do processo, usuário, CPU e memória. Passe o ponteiro sobre uma linha para ver o comando completo.
+- **Gráficos** é a primeira seção a abrir. Ela mostra a atividade da CPU, da memória, da rede e do armazenamento. Confira a carga de cada núcleo, a temperatura da CPU quando disponível, a RAM usada e disponível, o cache, os buffers e a memória de troca (swap). Escolha **Detalhes** no gráfico de rede ou de armazenamento para saber mais.
+- **Sessões** mostra, no Linux e no Mac, quantos programas cada sessão ativa executa e quanto de CPU e memória eles usam. As sessões que mais usam memória aparecem primeiro. Clique no nome de uma sessão para abri-la.
+  - Clique nos limites no topo para alterá-los, mesmo quando não há sessões ativas ([Limitar cada sessão](/guide/app#limit-each-session)).
+- **Processos** mostra até 12 dos programas que mais usam **CPU** ou **Memória**. Escolha **GPU**, quando disponível, para ordenar pelo uso da memória gráfica (VRAM).
+  - Pesquise por nome do processo, comando, usuário ou ID do processo (PID). A busca abrange todas essas listas e ordena os resultados pelo recurso escolhido.
+  - Clique no nome de um processo para ver o comando, o PID e o usuário. Clique de novo para ocultar os detalhes. Você também pode passar o ponteiro sobre uma linha para ver o comando.
+- **Rede** mostra como as velocidades de download e upload variam ao longo do tempo e as taxas atuais de cada interface de rede.
+- **Armazenamento** mostra como variam as velocidades de leitura e gravação e, para cada disco, o sistema de arquivos, a capacidade e o espaço usado e livre.
+- **Hardware** mostra o modelo do processador, o número de threads, o sistema operacional, o kernel e a memória gráfica quando disponível.
+  - **Sensores** mostra as temperaturas, inclusive as das GPUs. Valores a partir de 85 °C aparecem em vermelho.
+  - Cada **GPU** tem um gráfico de uso. Você também vê o uso de memória e o consumo de energia com seus limites, a temperatura, a velocidade da ventoinha, o estado de desempenho e a frequência de clock.
 
-Ele faz uma leitura a cada 2 segundos enquanto a página está aberta e guarda os últimos 10 minutos.
+Em **Gráficos** e **Sessões**, você também vê os **Kernels de notebook** em execução, com o ambiente, o estado e o uso de memória de cada um. Clique no nome de um notebook para abri-lo. No app para desktop, use **Mostrar no Finder**, **Mostrar no Explorador de Arquivos** ou **Mostrar na pasta** para localizá-lo. Escolha **Encerrar** para parar um kernel.
+
+Enquanto a página está aberta, os gráficos são atualizados a cada 2 segundos e mostram até 10 minutos de histórico.
 
 ## Peça a um agente
 
+- “Compare os dois arquivos que anexei e liste as diferenças sem alterar nenhum deles.”
 - "No arquivo que tenho aberto, adicione um comentário acima de cada função dizendo o que ela faz."
 - "Compartilhe minha pasta ~/Documents/Thesis com quem tiver o link, somente para visualização, por uma semana."
 - "Quem tem acesso ao arquivo notes.md que tenho aberto?"
@@ -1101,9 +1117,10 @@ Ele faz uma leitura a cada 2 segundos enquanto a página está aberta e guarda o
 - "As verificações do pull request desta sessão já passaram?"
 - "Escreva um guia de leitura para o que este branch muda."
 - "Resolva os conflitos de merge em ~/code/shop-api: mantenha o que cada lado pretendia e depois me diga o que você escolheu."
-- "O que mudou em ~/code/shop-api esta semana? Resuma os commits em palavras simples."
+- "Como reviso cada alteração em ~/code/shop-api e deixo os arquivos de teste de fora do próximo commit?"
 - "A busca ficou lenta depois da v2.3 em ~/code/shop-api: encontre o commit que a deixou lenta."
 - "Quais servidores de desenvolvimento estão em execução neste computador agora?"
 - "Aumente o botão da página de checkout e me mostre o antes e o depois em um celular, no tema escuro."
 - "Execute os testes do Playwright que tiram capturas de tela de cada página e depois me mostre as capturas sob um título para cada parte do app, com as do celular ao lado das do computador."
-- "O que está usando mais memória neste computador?"
+- "Como vejo qual sessão usa mais memória? Como encontro um processo pelo PID no Monitor?"
+- “Como desenho nesta captura e envio as alterações para você?”

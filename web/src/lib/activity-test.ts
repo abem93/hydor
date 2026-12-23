@@ -44,6 +44,30 @@ test('a lead whose process has stopped between turns is still working while its 
   assert.equal(activityOf(ses({ live: null, helpers: 0 })), null);
 });
 
+test('automatic follow-ups bridge idle gaps, held messages and paused goals do not', () => {
+  const queue = [{ id: 'm', text: 'Continue', at: 1 }];
+  for (const extra of [{ queue }, { delivering: true }, { goal: { objective: 'Test', status: 'active' as const } }]) {
+    assert.equal(statusLine(ses({ live: live('idle'), ...extra }))?.id, 'working');
+  }
+  assert.equal(statusLine(ses({ live: live('idle'), queue, queueHeld: true }))?.id, 'ready');
+  assert.equal(statusLine(ses({ live: live('idle'), goal: { objective: 'Test', status: 'paused' } }))?.id, 'ready');
+  assert.equal(isWorking(activityOf(ses({ live: null, delivering: true }))), true);
+});
+
+test('an idle live event waits for the session summary to confirm that work ended', () => {
+  const s = ses({ live: live('idle'), workState: { kind: 'working' } });
+  assert.equal(statusLine(s)?.id, 'working');
+  assert.equal(statusLine({ ...s, workState: { kind: 'idle' } })?.id, 'ready');
+});
+
+test('an open command outliving its turn counts as background work', () => {
+  const a = activityOf(ses({ live: live('idle', { openCommands: 1 }) }))!;
+  assert.equal(isWorking(a), true);
+  assert.equal(inBackground(a), true);
+  assert.equal(activityLabel(a), 'Working · 1 background task running');
+  assert.equal(isWorking(activityOf(ses({ live: live('exited', { openCommands: 1 }) }))!), false);
+});
+
 test('background tasks and child sessions together, and neither: an idle lead is ready', () => {
   const both = activityOf(ses({ live: live('idle', { backgroundTasks: [{}, {}] }), helpers: 1 }))!;
   assert.equal(activityLabel(both), 'Working · 1 subagent and 2 background tasks running');
@@ -237,6 +261,21 @@ test('unfinished command items keep an idle session working until they settle', 
   assert.equal(isWorking(activityOf(ses({live:live('idle',{openCommands:0})}))),false);
   assert.equal(isWorking(activityOf(ses({live:live('exited',{openCommands:2})}))),false);
   assert.equal(isWorking(activityOf(ses({live:live('error',{openCommands:2})}))),false);
+});
+
+test('ready continuation stays active without turning held or future work into a running turn', () => {
+  const queue=[{id:'generated-next',text:'Continue',at:1}];
+  for (const more of [{delivering:true},{queue},{goal:{objective:'Generated objective',status:'active' as const}},{workState:{kind:'working' as const}}]) {
+    const a=activityOf(ses({live:live('idle'),...more}));
+    assert.equal(a?.status,'working');
+    assert.equal(isWorking(a),true);
+  }
+  for (const more of [{queue,queueHeld:true},{queue,resumeAt:Date.now()+60_000},{goal:{objective:'Generated objective',status:'paused' as const}}]) {
+    assert.equal(isWorking(activityOf(ses({live:live('idle'),...more}))),false);
+  }
+  const pending=activityOf(ses({live:live('idle',{openCommands:2}),delivering:true}));
+  assert.equal(pending?.status,'working');
+  assert.equal(pending?.background,2);
 });
 
 console.log(`${passed}/${total} passed`);

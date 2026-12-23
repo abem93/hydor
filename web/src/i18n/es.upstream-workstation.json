@@ -1,0 +1,23 @@
+{
+  "app apps agent apps gallery templates ready-made tasks tools forms install uninstall download file view chart map weather recipes quiz find kinds research planning shopping all apps library search by task questions results examples more options describe build by hand": "app aplicaciones agentes galería plantillas tareas preparadas herramientas formularios instalar desinstalar descargar archivo vista gráfico mapa clima recetas cuestionario tipos investigación planificación compras todas las aplicaciones biblioteca buscar por tarea preguntas resultados ejemplos más opciones describir crear manualmente",
+  "ArrowDown ArrowUp": "ArrowDown ArrowUp",
+  "ArrowUp ArrowDown": "ArrowUp ArrowDown",
+  "condenseFor must name a writer step without tools.": "condenseFor debe indicar un paso de redacción sin herramientas.",
+  "connect-src blob: data:": "connect-src blob: data:",
+  "const defaults = /* hydor-tuning */": "const defaults = /* hydor-tuning */",
+  "could not decode helper input": "No se pudo interpretar la entrada del programa auxiliar",
+  "expected a list of operations": "Se esperaba una lista de operaciones",
+  "F2 Delete": "F2 Delete",
+  "Follow runs by status or project, see what is waiting or failed, and compare runs, metrics and hyperparameters with charts and results tables": "Sigue ejecuciones por estado o proyecto, consulta cuáles esperan o fallaron y compara ejecuciones, métricas e hiperparámetros con gráficos y tablas de resultados",
+  "img-src blob: data:": "img-src blob: data:",
+  "program-{0} status-{1}": "program-{0} status-{1}",
+  "projects spaces project workspace group groups game development games 2D 3D playtest assets scenes game engine Godot Unreal Unity Blender Phaser Three.js all projects find a project search sort recent activity name most sessions new project new group of projects cards folders you work in make a project sessions working finished project details name files project files kept documents knowledge memory notes wiki memory tab guidelines instructions skills folder overview settings tab most documents to read into its wiki limit": "proyectos espacios proyecto entorno de trabajo grupo grupos desarrollo de videojuegos juegos 2D 3D pruebas recursos escenas motor de juegos Godot Unreal Unity Blender Phaser Three.js todos los proyectos buscar proyecto ordenar actividad reciente nombre más sesiones nuevo proyecto nuevo grupo de proyectos tarjetas carpetas de trabajo crear proyecto sesiones en curso finalizadas detalles del proyecto nombre archivos documentos guardados conocimiento notas de memoria wiki pestaña de memoria directrices instrucciones habilidades carpeta resumen ajustes límite de documentos para la wiki",
+  "scBackRow scLink": "scBackRow scLink",
+  "scChip scSearchChip": "scChip scSearchChip",
+  "scLink mb-3": "scLink mb-3",
+  "scLink mt-2": "scLink mt-2",
+  "The instructions leave no space for sources. Shorten the instructions or the topic.": "Las instrucciones no dejan espacio para las fuentes. Acorta las instrucciones o el tema.",
+  "The run reached its spending limit while preparing sources.": "La ejecución alcanzó su límite de gasto al preparar las fuentes.",
+  "Transform": "Transformación",
+  "w-8.5 px-0!": "w-8.5 px-0!"
+}

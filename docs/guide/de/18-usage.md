@@ -1,8 +1,8 @@
 # Nutzung, Grenzen und Kosten
 
-Claude Code, Codex, Grok Build und Antigravity CLI (mit deinem Google-AI-Tarif) laufen mit Tarifen, die Nutzungslimits haben, und jeder Modellaufruf hat einen Preis. Dieses Thema zeigt dir, wo du siehst, wie viel du von jedem Tarif verbraucht hast und wann er zurückgesetzt wird, was bei einem Limit passiert (und wie Sitzungen von selbst weiterlaufen), was die Agenten im Lauf der Zeit getan haben und wie die App Kosten schätzt, auch mit Preisen, die du selbst festlegst.
+Unter **Nutzung** siehst du, was deine Sitzungen zu API-Preisen kosten würden und wie viel dir in jedem Tarif noch bleibt. Du kannst nachsehen, wann ein Limit zurückgesetzt wird, Sitzungen automatisch fortsetzen lassen und eigene Modellpreise festlegen.
 
-![Nutzung: wie viel du von jedem Tarif verbraucht hast und wann er zurückgesetzt wird](images/usage.webp)
+![Nutzung mit Sprung zu den Tariflimits, geschätzten API-Kosten für sieben Tage und Aufschlüsselung nach Programm](images/usage.webp)
 
 ## Die Seite „Nutzung“ öffnen
 
@@ -12,34 +12,41 @@ Claude Code, Codex, Grok Build und Antigravity CLI (mit deinem Google-AI-Tarif) 
 - Er wird rot, wenn nichts mehr übrig ist.
 - Fahre mit der Maus darüber, um zu sehen, was jedes Abo noch übrig hat. Antigravity CLI zählt mit dem Stand der letzten Abfrage.
 
-Die [Seite „Nutzung“](/usage) hat drei Tabs:
+Die [Seite „Nutzung“](/usage) zeigt zuerst **7 Tage** einschließlich heute. Auch bei **30 Tage** steht jeder Balken für einen Tag in deiner Zeitzone. Bei **24 Stunden** siehst du einen Balken pro Stunde einschließlich der laufenden Stunde. Fehlt diese Auswahl auf einem Computer mit einer älteren Hydor-Version, aktualisiere Hydor dort.
 
-- **Grenzen** (`/usage`): wie viel von jedem Tarif übrig ist und wann er zurückgesetzt wird.
-- **Aktivität** (`/stats`): geänderte Zeilen, Token und Sitzungen im Zeitverlauf.
-- **Arena** (`/arena`): welche Modelle bei deinen eigenen Aufgaben gewinnen.
+- Wähle eine Summe über dem Diagramm, um sie im Zeitverlauf zu sehen. **API-Kosten (geschätzt)** zeigt, was die erfassten Token zu API-Preisen in US-Dollar kosten würden. Abogebühren sind ausgenommen. Deine Rechnung kann davon abweichen.
+- **Token insgesamt** umfasst normale Eingabe, Eingabe aus dem Cache und Ausgabe. **Ausgabetoken** zählt, was die Modelle geschrieben haben. **Prompts** schließt auch Nachrichten von Apps und geplanten Aufgaben ein.
+- Wähle unter **Aufschlüsselung** zwischen **Programm**, **Modell** und **Projekt**. Die Farben der Balken entsprechen den Zeilen. Der Prozentwert zeigt den Anteil der Zeile an der gewählten Summe. Sitzungen ohne Projekt stehen unter **Kein Projekt**. Auf dem Smartphone siehst du die Kosten und eine weitere Zahl. Tippe oben auf eine Summe, um diese Zahl zu wechseln. Wenn eine Unterhaltung das Programm wechselt, zählen die Aufschlüsselung nach Programm und die Aktivität jeden Teil für das Programm, das ihn ausgeführt hat. Ein ACP-Transkript ohne Programminformationen erscheint unter **Andere Agenten**.
+- Wähle einen Balken, um die Aufschlüsselung und die geschätzten Kosten für diese Stunde oder diesen Tag zu sehen. Die Summen oben gelten weiter für den gesamten Zeitraum. Wähle den Balken erneut, klicke auf das **×** neben dem Datum oder wechsle den Zeitraum, um die Auswahl aufzuheben. Hat das Diagramm den Fokus, wechselst du mit den Pfeiltasten nach links und rechts zwischen den Balken. Die Eingabetaste wählt einen aus, Esc hebt die Auswahl auf.
+
+Neben **Nutzung** öffnest du **Aktivität** (`/stats`) für geänderte Zeilen, Token und Sitzungen im Zeitverlauf oder **Arena** (`/arena`) für den Modellvergleich anhand deiner Aufgaben. Aus beiden Tabs kommst du über **Grenzen** zum Diagramm und zum Bereich **Tariflimits** zurück.
 
 ### Wie oft die Zahlen gelesen werden
 
-Die App liest deine Nutzung, wenn du die Seite öffnest, und alle fünf Minuten, solange die App geöffnet ist. Im Tab **Grenzen** liest **Aktualisieren** sie sofort erneut. Zwischendurch zeigt jede Karte auch, was die Sitzungen dieses Kontos zuletzt vom Anbieter gehört haben, sodass ein Limit, das eine Sitzung gerade erreicht hat, sofort auf ihrer Karte erscheint.
+Hydor liest die Tarifnutzung beim Öffnen der Seite und danach alle fünf Minuten, solange die App geöffnet ist. Mit **Aktualisieren** neben **Tariflimits** aktualisierst du die Limits und das Diagramm. Jede Karte zeigt auch die letzte Meldung des Anbieters aus den Sitzungen dieses Kontos. So siehst du sofort, wenn eine Sitzung ein Limit erreicht.
 
 - **Grok Build**: Die Nutzung wird im Abstand weniger Minuten von seinem Agenten gelesen, und **Aktualisieren** liest sie ebenfalls sofort.
-- **Antigravity CLI**: Wird gelesen, wenn du den Tab **Grenzen** öffnest (nach zwei Minuten erneut), mit **Aktualisieren** und direkt nach dem Anmelden, nie nach der Uhr: Google bittet Apps, seine Tarife nicht von selbst abzufragen. Die Karte sagt, wie lange das her ist, und ein Limit, dessen Reset inzwischen vorbei ist, wird als unbenutzt angezeigt.
+- **Antigravity CLI** ist eine Ausnahme. Google bittet Apps, auf automatische Abfragen zu verzichten. Hydor liest den Tarif beim Öffnen von **Nutzung** (ein weniger als zwei Minuten alter Stand gilt noch), mit **Aktualisieren** und direkt nach der Anmeldung. Die Karte zeigt das Alter der Abfrage. Nach dem Rücksetzzeitpunkt zeigt sie für das Limit wieder den vollen Rest an.
 - **Zwei oder mehr Konten eines Agenten**: Die App liest sie auch beim Start und wenn eine Sitzung startet oder eine Nachricht erhält und die Zahlen alt sind.
 
 ## Die Limits eines Tarifs lesen
 
-Der Tab **Grenzen** hat eine Karte für Claude Code, eine für Codex, eine für Grok Build und eine für Antigravity CLI (sobald sie eingerichtet sind: unter „Konten“ angemeldet oder in [Einstellungen → Agenten → Weitere Agenten](/settings?s=agents) hinzugefügt) sowie eine für jedes Konto, das du in [Einstellungen → Agenten → Konten](/settings?s=accounts) hinzugefügt hast.
+Wähle am Computer oder auf dem Smartphone oben auf der Seite neben **Nutzung** die Option **Tariflimits**. So springst du direkt zu deinen Konten. Du kannst auch bis unter den Abschnitt **Aufschlüsselung** scrollen. Die Tariflimits nehmen die ganze Seitenbreite ein.
 
-![Der Tab „Grenzen“: die Karten von Claude Code und Codex, jeweils mit ihren Limits, Balken und Reset-Zeiten sowie der zusätzlichen Nutzung, den Limit-Resets, Nutzungsbereichen und täglichen Token](images/usage-limits.webp)
+Mit **Konten suchen** filterst du nach Programm, Kontoname, E-Mail-Adresse oder Tarif. Wenn **Keine passenden Konten** erscheint, lösche den Suchtext, um wieder alle Konten zu sehen.
 
-Das eigene Konto eines Programms hat keine Karte, solange es abgemeldet ist und das Programm ein hinzugefügtes Konto hat: Sitzungen verwenden dann dieses. Auf einem breiten Bildschirm stehen die Karten zu zweit in einer Reihe, auf dem Smartphone untereinander.
+In der Liste findest du Claude Code und Codex. Grok Build und Antigravity CLI erscheinen, sobald du dich unter **Konten** anmeldest oder sie in [Einstellungen → Agenten → Weitere Agenten](/settings?s=agents) hinzufügst. Jedes Konto, das du in [Einstellungen → Agenten → Konten](/settings?s=accounts) hinzufügst, hat eine eigene Zeile. Ist das eigene Konto des Programms abgemeldet und hast du ein anderes hinzugefügt, verwenden die Sitzungen das hinzugefügte Konto. Nur dieses erscheint.
 
-Jede Karte zeigt die E-Mail-Adresse und den Tarif des Kontos, wie lange das Lesen der Zahlen her ist, und eine Zeile pro Limit (ein Zeitfenster mit einer Obergrenze für die Nutzung). Jede Zeile gibt den verbrauchten Prozentsatz, einen Balken, den verbleibenden Prozentsatz und den Zeitpunkt des Resets an („Reset in 2 h 15 min“; fahre mit der Maus darüber für die genaue Zeit). Ab 90 % erscheint ein Warnzeichen.
+![Tariflimits mit einer Zeile pro Konto, Nutzungsbalken und Rücksetzzeiten für Claude Code und Codex](images/usage-limits.webp)
 
-Die Zeilen unterscheiden sich je nach Agent:
+Die Karte jedes Kontos füllt eine kompakte Zeile. Sie zeigt die E-Mail-Adresse, den Tarif und die Zeit seit der letzten Aktualisierung. Bei ausreichend Platz stehen die Limits zusammen neben den Kontodaten.
+
+Jedes Limit begrenzt die Nutzung in einem bestimmten Zeitraum. Ein Balken zeigt den Verbrauch. Dazu siehst du den verbrauchten und den verbleibenden Anteil in Prozent sowie die Zeit bis zum Reset („Reset in 2 h 15 min“). Fahre mit der Maus über die Zeitangabe, um die genaue Uhrzeit zu sehen. Ab 90 % erscheint ein Warnzeichen.
+
+Die Limits unterscheiden sich je nach Agent.
 
 - **Claude Code**: **Aktuelle Sitzung (5 h)**, **Wöchentlich · alle Modelle** und wöchentliche Limits für ein einzelnes Modell, etwa **Wöchentlich · nur Sonnet**.
-- **Codex**: **5-Stunden-Fenster**, **Wöchentlich** oder Fenster anderer Länge. Hat Codex mehrere Limits, beginnt jede Zeile mit dem Namen des Limits.
+- **Codex**: **5-Stunden-Fenster**, **Wöchentlich** oder Fenster anderer Länge. Wenn Codex mehrere Limits meldet, trägt jeder Balken den Namen des jeweiligen Limits. Nach einem Tarifwechsel wähle **Aktualisieren**, um den Tarifnamen zu sehen, den Codex zusammen mit deinen Limits meldet.
 - **Grok Build**: wie viel von der Nutzung des Tarifs der Zeitraum verbraucht hat, in der Regel **Wöchentlich** (oder **Monatlich** oder **Täglich**, je nach Zeitraum deines Tarifs), mit dem Zeitpunkt des Resets.
   - Die Zahlen stammen von Grok selbst. Die Karte nennt auch den Tarif (zum Beispiel SuperGrok Heavy).
   - Das eigene Konto von Grok Build hat seine Karte, und jedes Grok-Konto, das du hinzugefügt hast, hat eine.
@@ -57,6 +64,9 @@ Je nach Tarif zeigt die Karte außerdem:
   - Bei Grok Build ist es sein Prepaid-Guthaben in Dollar; bei Antigravity CLI die verbleibenden Google-AI-Credits.
 - **Nach Verbrauch bezahlen** (Grok Build): wenn der Tarif es aktiviert hat, was du diesen Monat dafür ausgegeben hast im Vergleich zum Limit („12,00 $ von 50,00 $ in diesem Monat“).
 - **Limit-Resets**: Resets, die du jetzt verwenden kannst (siehe [Einen Limit-Reset verwenden](#use-a-limit-reset)).
+
+Wenn es für das Konto Diagramme gibt, klappe in seiner Zeile **Details** auf, um sie zu sehen.
+
 - **Diese Woche nach Nutzungsbereich** (Claude): wie sich die Nutzung dieser Woche auf die Orte verteilt, an denen du Claude verwendest.
 - **Token pro Tag** (Codex): ein Diagramm der letzten 30 Tage mit deiner Gesamtsumme. Ein Token ist ein Wortstück; Modelle zählen ihr Lesen und Schreiben in Token.
 
@@ -114,9 +124,9 @@ Welcher dieser Schritte passiert, hängt von den Einstellungen im nächsten Absc
 ```mermaid
 flowchart TD
   A[Ein Tarif hat keine Nutzung mehr] --> B[Der Durchlauf stoppt und ein Hinweis erscheint]
-  B --> C{Hat ein anderes Konto des Agenten noch Nutzung übrig?}
-  C -- ja, und Bei erreichtem Limit das Konto wechseln ist an --> D[Die Sitzung läuft mit diesem Konto weiter]
-  C -- nein --> E{Claude Code mit eingeschaltetem Bei erreichtem Limit API-Guthaben verwenden?}
+  B --> C{Kontowechsel an und noch Nutzung in einem passenden Tarif?}
+  C -- ja --> D[Die Sitzung läuft mit diesem Konto weiter]
+  C -- nein --> E{API-Guthaben an und ein Key für diese Sitzung mit Claude Code oder Codex gespeichert?}
   E -- ja --> F[Die Sitzung läuft weiter, abgerechnet über deinen API-Key]
   E -- nein --> G{Nach dem Zurücksetzen von Nutzungslimits fortsetzen an, oder Beim Zurücksetzen fortsetzen gedrückt?}
   G -- ja --> H[Die Sitzung läuft eine Minute nach dem Zurücksetzen weiter]
@@ -148,9 +158,9 @@ Das gilt mit dem Schalter oder mit **Beim Zurücksetzen fortsetzen**.
 
 ### Stattdessen mit einem anderen Konto weitermachen
 
-Mit mehr als einem Konto für den Agenten (Claude Code, Codex oder Grok Build) führt [**Bei erreichtem Limit das Konto wechseln**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) die Sitzung stattdessen sofort mit einem anderen Konto weiter und wartet nur, wenn jedes Konto sein Limit erreicht hat (siehe [Agenten, Konten und Modelle](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
+Claude Code, Codex und Grok Build versuchen mit [**Bei erreichtem Limit das Konto wechseln**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) zuerst ein anderes geeignetes Konto mit übriger Nutzung (siehe [Agenten, Konten und Modelle](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
 
-Bei Claude Code kann [**Bei erreichtem Limit API-Guthaben verwenden**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit) sie dann stattdessen weiterführen, abgerechnet über einen von dir gespeicherten Anthropic-API-Key, statt zu warten (siehe [API-Guthaben verwenden, wenn jedes Konto sein Limit erreicht hat](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)).
+Ist kein geeignetes Konto verfügbar oder der Kontowechsel ausgeschaltet, können Claude Code und Codex mit [**Bei erreichtem Limit API-Guthaben verwenden**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit) auf einen gespeicherten Key für dasselbe Programm zurückgreifen (siehe [API-Guthaben verwenden, wenn jedes Konto sein Limit erreicht hat](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)). Die OpenAI-API wird getrennt von deinem ChatGPT-Abo und deinen ChatGPT-Credits abgerechnet.
 
 ## Einen Limit-Reset verwenden
 
@@ -228,19 +238,19 @@ Darunter, in beiden Ansichten, noch einmal der bisherige Zeitraum, so wie ihn di
 - **Nach Modell**: die Sitzungen, Prompts, Eingabe, Eingabe aus dem Cache, Ausgabe und API-Kosten jedes Modells.
   - Es listet die Modelle von Custom (OpenRouter, Ollama, vLLM …) genauso auf wie die von Claude und Codex sowie die von Grok Build und Antigravity CLI, die beim Ende jedes Durchgangs angeben, was er verwendet hat.
   - Klicke auf ein Modell, um die ganze Seite nur für dieses Modell zu sehen.
-  - Ein Modell ohne bekannten Preis zeigt stattdessen **einen Preis festlegen**. Fahre mit der Maus über ein Modell, um seinen Preis pro Million Token und seine Herkunft zu sehen („dein Preis“ oder „öffentliche Preistabelle“).
+  - Außer bei OpenRouter steht neben Modellen ohne bekannten Preis **einen Preis festlegen**. Fahre mit der Maus über ein Modell, um seinen Preis pro Million Token und seine Herkunft zu sehen („dein Preis“ oder „öffentliche Preistabelle“).
 
 Auf einem Smartphone sitzen die Kacheln zu zweit in einer Reihe, und einige Spalten der Tabelle entfallen.
 
 ### Heute auf der Startseite
 
-Die Startseite fasst den heutigen Tag in einer Zeile unter dem Nachrichtenfeld zusammen, sobald die Agenten heute etwas getan haben: „Heute · 7 Sitzungen · 12 Dateiänderungen · 0,84 $“, wobei ein Teil, der null ist, entfällt. Das Geld sind die **API-Kosten (geschätzt)** des Tages: Mit einem Tarif (Claude Code, Codex) zahlst du stattdessen die Gebühr deines Tarifs, wie es in der Hover-Info steht.
+Die Startseite fasst den heutigen Tag in einer Zeile unter den letzten Sitzungen zusammen, sobald die Agenten heute etwas getan haben: „Heute · 7 Sitzungen · 12 Dateiänderungen · 0,84 $“, wobei ein Teil, der null ist, entfällt. Das Geld sind die **API-Kosten (geschätzt)** des Tages: Mit einem Tarif (Claude Code, Codex) zahlst du stattdessen die Gebühr deines Tarifs, wie es in der Hover-Info steht.
 
 Fahre mit der Maus über die Zeile, um die hinzugefügten und entfernten Zeilen, die Eingabe- und Ausgabetoken und die Prompts zu sehen; klicke darauf, um die Aktivität zu öffnen.
 
 ## So werden Kosten geschätzt
 
-Claude- und ChatGPT-Tarife sind Pauschaltarife, deshalb zeigt die App, was dieselbe Arbeit zu API-Preisen (Preise nach Verbrauch) kosten würde. So siehst du, wie viel du aus einem Tarif herausholst und was ein Modell über die API kosten würde.
+Für Claude und ChatGPT zahlst du eine feste Abogebühr. Um zu sehen, was dieselbe Arbeit über die API kosten würde, klappe unter dem Diagramm **Modelltarife** auf. Dort siehst du für jedes Modell die Preise in US-Dollar pro Million Token für **Eingabe**, **Aus dem Cache** und **Ausgabe** sowie die Anzahl der Token jeder Art im gesamten Zeitraum.
 
 Dieselbe Schätzung erscheint an mehreren Stellen:
 
@@ -254,7 +264,7 @@ So werden die Preise berechnet:
 - Preise, die du selbst festlegst, haben Vorrang vor der Tabelle.
 - Die Token jeder Sitzung werden zum Preis ihres Modells berechnet; eine Sitzung, die das Modell gewechselt hat, wird zum Preis des zuletzt verwendeten berechnet.
 - Eingabe aus dem Cache (Text, den das Modell schon früher gelesen hat und der aus seinem Cache kommt) wird zum Cache-Preis berechnet oder zum Eingabepreis, wenn es keinen gibt.
-- Modelle ohne bekannten Preis (ein bloßer Familienname wie „opus“ oder ein Modell, das die Tabelle nicht aufführt) zählen in den Summen als null und zeigen in „Nach Modell“ **einen Preis festlegen**.
+- Auch bei unbekanntem Preis zählen die Token mit. Ein Strich in der Kostenspalte bedeutet, dass keine Schätzung vorliegt. Ein Stern kennzeichnet eine Teilsumme. Unter dem Diagramm steht, wie viele Token bei den Kosten fehlen. Ein bekannter Preis von null bedeutet kostenlos.
 
 Bei OpenRouter-Modellen werden die Preise automatisch von OpenRouter abgerufen, einschließlich der Preise für Eingabe aus dem Cache. Du musst sie nicht eingeben. Wenn OpenRouter keinen Preis hat, zeigt **Nach Modell** einen Strich, statt dich zu bitten, einen festzulegen.
 
@@ -262,9 +272,9 @@ Ausgabenlimits verwenden dieselben Preise, übernehmen aber die eigene Angabe ei
 
 ## Einen eigenen Preis für ein Modell festlegen
 
-1. Klicke im Tab **Aktivität** oben in **Nach Modell** auf **Modellpreise** oder neben einem Modell auf **einen Preis festlegen**.
-2. Der Dialog **Modellpreise** listet die Modelle in der Ansicht auf und alle, für die du schon einen Preis festgelegt hast. Jedes hat **Eingabe**, **Aus dem Cache** und **Ausgabe**, in Dollar pro Million Token. Leere Felder verwenden den Preis der öffentlichen Tabelle, der grau angezeigt wird.
-3. Gib deine Preise ein. Eingabe und Ausgabe werden beide gebraucht; der Preis aus dem Cache ist optional (er kostet dann den Eingabepreis).
+1. Klappe auf der Seite **Nutzung** unter dem Diagramm **Modelltarife** auf und wähle über der Tabelle **Modellpreise**. Du kannst auch unter **Aktivität** über der Liste **Nach Modell** auf **Modellpreise** klicken oder neben einem Modell auf **einen Preis festlegen**.
+2. Das Fenster **Modellpreise** zeigt unter **Nutzung** die Modelle der letzten 30 Tage, unter **Aktivität** die Modelle der aktuellen Ansicht. Hinzu kommen alle Modelle, für die du schon Preise festgelegt hast. Die Preise gelten in US-Dollar pro Million Token. Lass eine ganze Zeile leer, um den öffentlichen Preis zu verwenden, falls er bekannt ist.
+3. Gib die Preise für **Eingabe** und **Ausgabe** ein. Bleibt **Aus dem Cache** leer, gilt auch dafür der Eingabepreis.
 4. Um ein Modell zu bepreisen, das nicht aufgeführt ist, gib seine ID unter **Eine andere Modell-ID** ein und klicke auf **Hinzufügen**.
 5. Klicke auf **Preise speichern**.
 
@@ -361,15 +371,20 @@ Der Tab ordnet die Modelle nach einer Wertung (einer Elo-Wertung, die bei 1000 b
 
 ## Kann ich die Zahlen zurücksetzen?
 
-Es gibt keine Schaltfläche, um die Aktivität zu leeren. Wenn du eine Sitzung selbst löschst (ihr Menü → **Sitzung löschen**), verschwinden auch ihre Zahlen aus der Aktivität; Sitzungen, die wegen Inaktivität gelöscht wurden, behalten ihre. Die Limits auf dem Tab „Limits“ gehören zu deinen Tarifen: Sie werden nach dem Zeitplan des Anbieters zurückgesetzt oder mit einem [Limit-Reset](#use-a-limit-reset).
+Wenn du die Zeitauswahl aufhebst, bleiben alle Daten erhalten. Es gibt keine Schaltfläche, um die gesamte Aktivität zu löschen. Löschst du eine Sitzung selbst (ihr Menü → **Sitzung löschen**), verschwinden ihre Zahlen aus **Nutzung** und **Aktivität**. Bei Sitzungen, die wegen Inaktivität gelöscht wurden, bleiben die Zahlen erhalten. Dein Anbieter setzt die Tariflimits nach seinem Zeitplan zurück. Du kannst auch einen [Limit-Reset](#use-a-limit-reset) verwenden.
 
 ## Einen Agenten fragen
 
-- „Wie viel von meinem Claude-Tarif ist diese Woche noch übrig, und wann wird er zurückgesetzt?“
+- „Wie finde ich mein berufliches Codex-Konto und sehe, wie viele Token ich pro Tag verbraucht habe?“
+- „Ich habe meinen Codex-Tarif gewechselt. Wie aktualisiere ich ihn in Hydor?“
 - „Wie viel von meinem Grok-Tarif ist diese Woche noch übrig?“
 - „Wie viel von meinem Antigravity-CLI-Tarif ist noch übrig, und wann wird er zurückgesetzt?“
 - „Schalte das Fortsetzen von Sitzungen nach Nutzungslimits ein.“
 - „Setze meine Sitzung ‚Refactor auth‘ fort, wenn das Codex-Limit zurückgesetzt wird.“
+- „Decken meine ChatGPT-Credits eine Codex-Sitzung ab, die mit einem OpenAI-API-Key weiterläuft?“
+- „Ich bin von Codex zu Antigravity CLI gewechselt. Wie viel hat jedes Programm heute verbraucht?“
+- „Welcher der letzten 7 Tage war zu API-Preisen am teuersten? Schlüssle die Kosten nach Projekt auf.“
+- „Zeig mir für die letzten 30 Tage die Eingabetoken aus dem Cache je Modell und markiere Modelle ohne bekannten Preis.“
 - „Was hätte die Arbeit des letzten Monats zu API-Preisen gekostet, aufgeschlüsselt nach Modell?“
 - „Was hat jedes meiner Projekte diesen Monat zu API-Preisen gekostet, und mit welchen Modellen?“
 - „Wie schneidet diese Woche bisher im Vergleich zur letzten Woche ab?“

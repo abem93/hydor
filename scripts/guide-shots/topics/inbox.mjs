@@ -74,9 +74,9 @@ export default ({ sleep, around, main, last, button, anyButton, sessionMenuButto
   const cardOf = (text) =>
     `js:(() => { let e = [...document.querySelectorAll('main *')].find((x) => !x.children.length && x.textContent.trim() === ${JSON.stringify(text)}); while (e && e.getBoundingClientRect().height < 150) e = e.parentElement; return e; })()`;
 
-  /** The first of the inbox page's cards that holds `text`. */
-  const rows = `js:[...document.querySelectorAll('main section > *')]`;
-  const itemWith = (text) => `js:[...document.querySelectorAll('main section > *')].find((e) => e.textContent.includes(${JSON.stringify(text)}))`;
+  // Only the selected request is open in the inspector.
+  const request = (text) => `js:[...document.querySelectorAll('main section > button[aria-pressed]')].find((e) => e.textContent.includes(${JSON.stringify(text)}))`;
+  const inspector = "js:[...document.querySelectorAll('main .inbox-inspector')].find((el) => el.getBoundingClientRect().height > 0)";
 
   return [
     {
@@ -87,7 +87,7 @@ export default ({ sleep, around, main, last, button, anyButton, sessionMenuButto
         await ctx.go('/inbox', { settle: 1800 });
         await p.park();
         await sleep(400);
-        return p.shot(ctx.file, { clip: await around(p, [itemWith('npm test'), itemWith('Where would you like to stay?')], 14) });
+        return p.shot(ctx.file, { clip: await around(p, [request('Run a command'), request('Where would you like to stay?'), inspector], 14) });
       },
     },
     {
@@ -99,19 +99,21 @@ export default ({ sleep, around, main, last, button, anyButton, sessionMenuButto
         await ctx.go('/inbox', { settle: 1800 });
         await p.park();
         await sleep(400);
-        const outbox = `js:[...document.querySelectorAll('main h3')].find((h) => h.textContent.startsWith('Outbox'))?.parentElement`;
-        return p.shot(ctx.file, { clip: await around(p, [outbox], 12) });
+        await p.click(request('Gmail'), { wait: 450 });
+        await p.park();
+        return p.shot(ctx.file, { clip: await around(p, [inspector], 12) });
       },
     },
     {
       // What is answered where it waits: a browser that needs you, a skill to review.
       id: 'inbox-rest',
-      height: 1500,
+      height: 800,
       async take(p, ctx) {
         await ctx.go('/inbox', { settle: 1800 });
+        await p.click(request('Sign in to velora.bike'), { wait: 450 });
         await p.park();
         await sleep(400);
-        return p.shot(ctx.file, { clip: await around(p, [itemWith('Sign in to velora.bike'), itemWith('A new skill to review')], 6) });
+        return p.shot(ctx.file, { clip: await around(p, [request('Sign in to velora.bike'), request('A new skill to review'), inspector], 6) });
       },
     },
     {
@@ -121,11 +123,11 @@ export default ({ sleep, around, main, last, button, anyButton, sessionMenuButto
       async take(p, ctx) {
         await withSuggestions(p, ctx);
         await ctx.go('/inbox', { settle: 2000 });
+        await p.click(anyButton('Suggestions'), { wait: 350 });
         await p.click('[data-tip="suggestions"] button[aria-pressed]', { wait: 300 });
         await p.park();
         await sleep(400);
-        const sec = `js:[...document.querySelectorAll('main h3')].find((h) => h.textContent.startsWith('Suggestions'))?.parentElement`;
-        return p.shot(ctx.file, { clip: await around(p, [sec], 12) });
+        return p.shot(ctx.file, { clip: await around(p, ['[data-tip="suggestions"]'], 12) });
       },
     },
     // A session's menu: Notifications and its three choices.

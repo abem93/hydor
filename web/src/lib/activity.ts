@@ -1,5 +1,6 @@
 import type { DoingKind, Need } from '@shared/doing';
 import type { SessionSummary } from '@shared/types';
+import { continuing } from '@shared/session-dependencies';
 import { tr, trIn } from '../i18n/runtime';
 
 export interface Activity {
@@ -39,9 +40,16 @@ export function activityOf(s: SessionSummary | undefined | null): Activity | nul
   const helpers = s.helpers ?? 0;
   // Jobs it started that wait or run (the `job` command, runs of Experiments): background tasks too, also once its process is gone.
   const jobs = s.jobs ?? 0;
-  if (l && l.status !== 'exited' && l.status !== 'error') return { kind: 'app', status: l.status, background: (l.backgroundTasks?.length ?? 0) + jobs + (l.status === 'idle' ? l.openCommands ?? 0 : 0), agents: agentsIn(l.backgroundTasks), helpers, ...(l.memory === 'building' ? { memory: true as const } : {}) };
+  if (l && l.status !== 'exited' && l.status !== 'error') {
+    const background = (l.backgroundTasks?.length ?? 0) + jobs + (l.status === 'idle' ? l.openCommands ?? 0 : 0);
+    // A live update can precede the matching summary. Keep the last known work until both agree it ended.
+    const busy = continuing(s) || (s.workState?.kind === 'working' && !background && !helpers);
+    const status = l.status === 'idle' && busy ? 'working' : l.status;
+    return { kind: 'app', status, background, agents: agentsIn(l.backgroundTasks), helpers, ...(l.memory === 'building' ? { memory: true as const } : {}) };
+  }
   const e = s.external;
   if (e) return { kind: 'external', status: e.status, client: e.client, detail: e.detail, background: (e.backgroundTasks?.length ?? 0) + jobs, agents: agentsIn(e.backgroundTasks), helpers };
+  if (continuing(s)) return { kind: 'app', status: 'working', background: jobs, agents: 0, helpers };
   // Its own process has stopped between turns, but its Hydor subagents or its jobs still run: it is not done.
   if (helpers > 0 || jobs > 0) return { kind: 'app', status: 'idle', background: jobs, agents: 0, helpers };
   return null;

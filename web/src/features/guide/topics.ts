@@ -12,7 +12,8 @@ import {
   Cpu,
   FileText,
   Folder,
-  FolderTree,
+  Hourglass,
+  NotebookText,
   Gauge,
   Globe,
   Inbox,
@@ -43,7 +44,7 @@ export interface TopicLook {
   icon: LucideIcon;
   group: GroupId;
   /** What the topic is for, in a line. */
-  blurb: string;
+  blurb?: string;
 }
 
 export const GROUPS: { id: GroupId; title: string; tint: string }[] = [
@@ -62,9 +63,10 @@ const LOOKS: Record<string, TopicLook> = {
   devices: { icon: Smartphone, group: 'basics', blurb: 'Your phone, other computers, and sharing a session' },
   app: { icon: Palette, group: 'basics', blurb: 'A theme you like, your language, and new versions' },
   guidelines: { icon: ScrollText, group: 'yours', blurb: 'What every agent should know about you and your work' },
-  assistants: { icon: WandSparkles, group: 'yours', blurb: 'Researcher, Writer and others for each kind of work' },
+  agents: { icon: WandSparkles, group: 'yours' },
   projects: { icon: Boxes, group: 'yours', blurb: 'A project’s sessions, files and documents together' },
   memory: { icon: Brain, group: 'yours', blurb: 'What agents remember about you and your projects' },
+  'wiki-memory': { icon: NotebookText, group: 'yours' },
   skills: { icon: Sparkles, group: 'yours', blurb: 'Methods agents load when a task calls for one, and yours' },
   plugins: { icon: Blocks, group: 'yours', blurb: 'Skills, tools and files bundled for every agent' },
   connections: { icon: PlugZap, group: 'yours', blurb: 'Your apps and accounts, and keys kept safe' },
@@ -75,6 +77,7 @@ const LOOKS: Record<string, TopicLook> = {
   library: { icon: FileStack, group: 'abilities', blurb: 'Pages, documents and pictures agents make, and the ones you keep in a project’s files' },
   apps: { icon: LayoutGrid, group: 'abilities', blurb: 'Fill in a short form, and an agent does the job' },
   tasks: { icon: CalendarClock, group: 'abilities', blurb: 'Work that starts by itself, when you say' },
+  jobs: { icon: Hourglass, group: 'abilities' },
   researchers: { icon: GraduationCap, group: 'abilities', blurb: 'Papers to keep up with, read, check and present, and your lab’s work' },
   experiments: { icon: FlaskConical, group: 'abilities', blurb: 'Jobs that wait for a GPU, run, and are kept and compared' },
   engineering: { icon: Wrench, group: 'abilities', blurb: 'Failed CI, new issues, dependencies and incidents, handled' },
@@ -103,7 +106,7 @@ export const ordered = <T extends { id: string }>(topics: T[]): T[] => {
 
 export const tintOf = (id: string) => GROUPS.find((g) => g.id === lookOf(id).group)!.tint;
 
-/** Questions people often have, offered under Help's question box. */
+/** Questions people often have, on Help's first page and in the Ask panel. */
 export const POPULAR = [
   'How do I use the app on my phone?',
   'Can an agent send me a news brief every morning?',

@@ -26,6 +26,7 @@ import {
   Send,
   SquareTerminal,
   Wrench,
+  X,
   XCircle,
 } from 'lucide-react';
 import { RUN_WHY, splitRunMessage, type RunMessage } from '@shared/automations';
@@ -39,7 +40,7 @@ import type { FileChange, HandoffInfo, Question, TimelineItem, ToolInfo, ToolIte
 import { api, enc, post } from '../../lib/api';
 import { confirmResume, takeoverDialog } from '../../lib/activity';
 import { sentPicturesShown, splitAttachedFiles, type SentPictures } from '../../lib/attachments';
-import { basename, clockTime, compact, duration, stripAnsi, tildify } from '../../lib/format';
+import { basename, clockTime, compact, duration, isWinPath, joinPath, stripAnsi, tildify } from '../../lib/format';
 import { langFromPath } from '../../lib/highlight';
 import { openFile, openSession } from '../../lib/nav';
 import { toastError, useApp, useLive, useSessions } from '../../lib/store';
@@ -113,7 +114,7 @@ function MessageImages({ item, sent }: { item: Extract<TimelineItem, { kind: 'us
             Image no longer available
           </span>
         ) : (
-          <button key={n} type="button" onClick={() => openLightbox(srcs.map((s, i) => ({ src: s, name: `Image ${i + 1}` })), n)} className="cursor-zoom-in" aria-label={`Show image ${n + 1} large`}>
+          <button key={n} type="button" onClick={() => openLightbox(srcs.map((s, i) => ({ src: s, name: `Image ${i + 1}` })), n, { sessionKey })} className="cursor-zoom-in" aria-label={`Show image ${n + 1} large`}>
             <img
               src={src}
               // Sent from here: in memory already, and a lazy one would show a frame late.
@@ -185,6 +186,7 @@ function PathLink({ path, className }: { path: string; className?: string }) {
       }}
       className={cx('min-w-0 truncate text-left font-mono text-[12px] text-accent hover:underline', className)}
       title={path}
+      translate="no"
     >
       {tildify(path, home)}
     </button>
@@ -363,6 +365,34 @@ function StatusIcon({ t }: { t: ToolInfo }) {
   return null;
 }
 
+/** A read records the file's path, not a snapshot. Fetch it only while the step is open. */
+function ReadDetail({ tool }: { tool: ToolInfo }) {
+  const { cwd, sessionKey } = useContext(SessionCtx);
+  const [missing, setMissing] = useState(false);
+  const image = tool.status === 'ok' && tool.subtitle === 'image' && !!tool.title;
+  const path = image && cwd && !tool.title.startsWith('~/') ? joinPath(cwd, tool.title) : tool.title;
+  const src = image && (path.startsWith('/') || path.startsWith('~/') || isWinPath(path)) ? mu(`/api/fs/raw?path=${enc(path)}`) : undefined;
+  const name = basename(path);
+  // For Antigravity's image reads the output is a media notice, not source code.
+  const notice = src && tool.name === 'read' ? tool.output : undefined;
+  return (
+    <>
+      <div className="flex items-center gap-2 text-[12px] text-fg-3">
+        <PathLink path={path} />
+        {tool.subtitle && !image && <span>· {tool.subtitle}</span>}
+      </div>
+      {src && (missing ? (
+        <div title={notice} className="text-[12px] text-fg-3">Image no longer available</div>
+      ) : (
+        <button type="button" className="block max-w-full cursor-zoom-in" aria-label={trWith('Show image {0} large', name)} onClick={() => openLightbox([{ src, name }], 0, { sessionKey })}>
+          <img src={src} alt={name} loading="lazy" onError={() => setMissing(true)} className="max-h-80 max-w-full rounded-lg border border-line object-contain hover:opacity-90" />
+        </button>
+      ))}
+      {tool.output && !notice && <CodeBlock code={tool.output.replace(/^\s*\d+\t/gm, '')} lang={langFromPath(path)} maxHeight={320} />}
+    </>
+  );
+}
+
 export function ToolDetail({ t, item, sessionKey }: { t: ToolInfo; item: ToolItem; sessionKey: string }) {
   const [full, setFull] = useState<ToolInfo | null>(null);
   const tool = full ?? t;
@@ -402,15 +432,7 @@ export function ToolDetail({ t, item, sessionKey }: { t: ToolInfo; item: ToolIte
       )}
       {tool.category === 'edit' && (tool.files?.length ? <FileChanges files={tool.files} truncated={tool.truncated && !full} onFull={loadFull} /> : <OutputBlock text={tool.output} />)}
       {tool.category === 'edit' && tool.error && <div className="text-[12px] text-err">{tool.error}</div>}
-      {tool.category === 'read' && (
-        <>
-          <div className="flex items-center gap-2 text-[12px] text-fg-3">
-            <PathLink path={tool.title} />
-            {tool.subtitle && <span>· {tool.subtitle}</span>}
-          </div>
-          {tool.output && <CodeBlock code={tool.output.replace(/^\s*\d+\t/gm, '')} lang={langFromPath(tool.title)} maxHeight={320} />}
-        </>
-      )}
+      {tool.category === 'read' && <ReadDetail key={tool.title} tool={tool} />}
       {tool.category === 'message' && tool.output && <Markdown text={tool.output} className="!text-[13.5px] !text-fg-2" />}
       {(tool.category === 'search' || tool.category === 'mcp' || tool.category === 'other') && (
         <>
@@ -488,7 +510,7 @@ export function ToolLine({ item }: { item: ToolItem }) {
           ) : (
             <>
               {v && <span className={cx('shrink-0', busy ? 'text-fg' : 'text-fg-3')}>{v}</span>}
-              <span translate={cmd ? 'no' : undefined} className={cx('min-w-0 truncate', (cmd || t.category === 'search') && 'font-mono text-[12px]', busy ? 'shine' : 'text-fg-2')}>
+              <span translate={cmd || t.category === 'read' || t.category === 'edit' ? 'no' : undefined} className={cx('min-w-0 truncate', (cmd || t.category === 'search') && 'font-mono text-[12px]', busy ? 'shine' : 'text-fg-2')}>
                 {(cmd ? line : toolTitle(t, home, cwd)) || t.name}
               </span>
               {t.subtitle && !cmd && <span className="hidden min-w-0 shrink truncate text-[12px] text-fg-3 sm:inline">{t.subtitle}</span>}
@@ -623,11 +645,12 @@ function TodoCard({ t, sessionKey }: { t: ToolInfo; sessionKey: string }) {
             <span
               className={cx(
                 'mt-[3px] flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border transition-colors duration-300',
-                x.status === 'completed' ? 'border-ok bg-ok text-bg' : x.status === 'in_progress' ? 'border-busy' : 'border-line-2',
+                x.status === 'completed' ? 'border-ok bg-ok text-bg' : x.status === 'failed' ? 'border-err text-err' : x.status === 'in_progress' ? 'border-busy' : 'border-line-2',
                 anim[i] && 'anim-pop-in',
               )}
             >
               {x.status === 'completed' && <Check size={9} strokeWidth={3.5} className={anim[i] ? 'anim-draw' : undefined} />}
+              {x.status === 'failed' && <X size={10} strokeWidth={3} aria-label="Failed" />}
               {x.status === 'in_progress' && <span className="anim-pop-in h-1.5 w-1.5 rounded-full bg-busy" />}
             </span>
             <span translate="no" className={cx(x.status === 'completed' && (anim[i] ? 'strike-in text-fg-3' : 'text-fg-3 line-through'), x.status === 'in_progress' && 'font-medium')}>{x.text}</span>
@@ -638,7 +661,7 @@ function TodoCard({ t, sessionKey }: { t: ToolInfo; sessionKey: string }) {
   );
 }
 
-function QuestionCard({ t, sessionKey, numbered = false }: { t: Pick<ToolInfo, 'questions' | 'answers' | 'status' | 'title'>; sessionKey: string; numbered?: boolean }) {
+function QuestionCard({ t, sessionKey, numbered = false }: { t: Pick<ToolInfo, 'questions' | 'answers' | 'status' | 'title'> & { name?: string }; sessionKey: string; numbered?: boolean }) {
   const qs = t.questions ?? [];
   const answers = t.answers ?? {};
   const answerFor = (q: Question) => answers[q.question] ?? answers[q.id];
@@ -683,7 +706,7 @@ function QuestionCard({ t, sessionKey, numbered = false }: { t: Pick<ToolInfo, '
     </div>
   );
 
-  if (open && here && pending > 0 && !numbered) {
+  if (open && here && pending > 0 && !numbered && t.name !== 'request_user_input_async') {
     return (
       <div className="tl-item my-2 rounded-2xl border border-line bg-bg-1 px-4 py-3">
         {head('Asked you')}

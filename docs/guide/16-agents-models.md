@@ -16,7 +16,7 @@ This topic explains:
 An agent is the program that does the work in a session: it reads your message, uses tools (files, commands, the web) and answers. The model is the AI behind it. Every agent here gets the same help from the app (web search, the browser, memory, skills, your connections), but they differ in where their models come from.
 
 - **Claude Code** (Anthropic). Runs on your Claude plan, or bills an Anthropic API account. Its models are Anthropic's (Opus, Sonnet, Haiku). It has its own usage limits, which the [Usage page](/usage) shows.
-- **Codex** (OpenAI). Runs on your ChatGPT plan. Its models are OpenAI's. It has usage limits too, shown on the Usage page. Codex comes with the app.
+- **Codex** (OpenAI). Runs on your ChatGPT plan and can use a saved OpenAI API key at a usage limit if you enable API credit. Its models are OpenAI's. It has usage limits too, shown on the Usage page. Codex comes with the app.
 - **Custom**, the app's own agent. It runs the models of your Claude, ChatGPT and Grok plans (through the sign-ins of Claude Code, Codex and Grok Build), and any model you add in [Settings → Agents → Models](/settings?s=models):
   - models through OpenRouter;
   - models on this computer (with Ollama or vLLM);
@@ -48,9 +48,9 @@ Two more points:
 
 ## Pick the agent and model for a new session
 
-On the start page (`/`), the row under the message box says who does the work.
+On the start page (`/`), you choose the program under **Options** and the model directly in the message box.
 
-1. Click **Runs on**. The list shows:
+1. Open **Options → Runs on**. The list shows:
    - **Claude Code** ("Anthropic · Claude plan or API key");
    - **Codex** ("OpenAI · ChatGPT plan or API key");
    - **Custom** ("Any model: OpenRouter, Ollama, vLLM");
@@ -106,7 +106,7 @@ Grok's models take a reasoning effort, the same choice Claude Code and Codex giv
 - Grok 4.6 (and newer models that offer the same): **xhigh**, **high**, **medium** or **low**. **High** is the default.
 - Grok 4.5: **high**, **medium** or **low**.
 
-On the start page, pick **Grok Build** under **Runs on**, then **Options** → **Effort**: it lists the efforts of the model you picked, with **Default**. They show as soon as Grok Build is added, even before its first session.
+On the start page, pick **Grok Build** under **Options → Runs on**, then **Options** → **Effort**: it lists the efforts of the model you picked, with **Default**. They show as soon as Grok Build is added, even before its first session.
 
 A running Grok Build session changes its effort in its own **Effort** picker (the chip under the message box), and an [app](/guide/apps) run takes one too. When you switch a session to a model that does not take the effort you had (xhigh on Grok 4.5), the picker shows that model's default, and that is what the model runs with.
 
@@ -238,7 +238,7 @@ How each program updates:
 The app keeps a new version only once it works the way the sessions use it:
 
 - Claude Code must answer as a session starts and list its models.
-- Codex must start its app server and list its models.
+- Hydor checks the version of the Codex executable it will actually run, then verifies that it starts its app server and lists its models.
 - The others must start and say their version.
 
 None of this needs a sign-in or uses any of your plan. Each gets a minute to answer, and only time the computer is awake counts, so a Mac that goes to sleep in the middle of the check doesn't use the minute up.
@@ -334,7 +334,7 @@ When the agent you picked has two or more accounts to pick from, the start page'
   - Sessions at work count a little, so sessions you start together are spread over your accounts.
   - Accounts on a plan come first, then free plans, then accounts with no plan limits (billed by use).
   - An account that is signed out is never used, nor one whose plan turned the model away.
-  - When every account is at its limit, the session starts on the one that resets first (a Claude Code session can go on with API credit instead, see below).
+  - When every account is at its limit, the session starts on the one that resets first (a Claude Code or Codex session can go on with API credit instead, see below).
 - Each account has a line under its name: how much of its usage is used ("49% used"), "At its limit · resets in 2 days", "No plan limits", or "Not signed in" (you can't pick that one).
   - A program's own account is named by its email, or "Claude Code's own account" while its email is not known.
   - The others have the names you gave them.
@@ -365,7 +365,7 @@ What to know:
 - **They come after your login shell's environment**, so a variable here wins over the same one there. The account's own folder variables (`CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `GROK_HOME`) are never changed.
 - **Limits.** At most 50 variables per account, names of letters, digits and `_` (not starting with a digit), values up to 4,096 characters without a line break. Names Hydor sets itself are refused: `PATH`, `HOME`, `USER`, `SHELL`, `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, `GROK_HOME`, `ANTHROPIC_API_KEY` (Hydor uses it for API credit) and anything starting with `HYDOR_`.
 - **A proxy keeps this computer out of it.** When `http_proxy`, `https_proxy` or `all_proxy` (in lower or upper case) ends up set for an account, Hydor adds `localhost`, `127.0.0.1` and `::1` to `no_proxy` and `NO_PROXY` (after what you wrote, none twice), so the agent still reaches Hydor's own tools.
-- **Hydor's own requests for the account use the proxy too**: Custom's requests to your ChatGPT plan's models, checking an Anthropic API key, reading Claude Code's limit resets. They go through an `http://` or `https://` proxy (with a user and password if the address has them), and skip hosts that `no_proxy` names. A `socks5://` proxy works for the agent program itself, which gets the variable as you wrote it, but not for these requests, which then go direct.
+- **Hydor's own requests for the account use the proxy too**: Custom's requests to your ChatGPT plan's models, checking Anthropic and OpenAI API keys, reading Claude Code's limit resets. They go through an `http://` or `https://` proxy (with a user and password if the address has them), and skip hosts that `no_proxy` names. A `socks5://` proxy works for the agent program itself, which gets the variable as you wrote it, but not for these requests, which then go direct.
 - **A proxy for everything Hydor itself requests** (model lists, OpenRouter, web search, reading pages…) goes in `~/.config/hydor.env` (`%USERPROFILE%\.config\hydor.env` on Windows), the file the service and the desktop apps read: `https_proxy=http://localhost:7890`, `http_proxy=…` and, for hosts that should go direct, `no_proxy=…`, one per line. Restart Hydor afterwards (quit and reopen the desktop app). Starting Hydor from a shell that exports them works too. `localhost`, `127.0.0.1` and `::1` always stay direct, an account's or endpoint's own proxy comes first for its requests, and a `socks5://` proxy isn't used for these requests. Agent programs don't get these variables: they use the account's variables above.
 - **Your login shell is read with bash.** What you `export` in `.zshrc` or in fish's configuration isn't seen, so put it here, or in `~/.bashrc` or `~/.profile`.
 - **Values show in the box** to anyone who can open Settings, so a proxy's password does too.
@@ -388,13 +388,13 @@ This is what happens when a session's account hits a limit:
 ```mermaid
 flowchart TD
   A[A turn stops because the session's account hit its usage limit] --> B{Is Switch accounts at a limit on?}
-  B -- No --> Z[The session stays on its account]
+  B -- No --> E
   B -- Yes --> C{Does another signed-in account of that agent have usage left for the model?}
   C -- Yes --> D[The session moves to the least used one, with all its history, and carries on]
-  C -- No --> E{Claude Code, with Use API credit at a limit on?}
+  C -- No --> E{API credit on and a key saved for this Claude Code or Codex session?}
   E -- Yes --> F[The session carries on billed to an API key]
   E -- No --> G{Is Resume after usage limits on?}
-  G -- Yes --> H[It continues on the account that resets first]
+  G -- Yes --> H[It continues when plan usage returns]
   G -- No --> I[It waits until you resume it]
 ```
 
@@ -434,7 +434,7 @@ If Claude Code stops your request because of a subscription billing problem (it 
 
 ### When every account is at its limit
 
-Nothing moves (unless **Use API credit at a limit** is on, below, for Claude Code). With **Resume after usage limits** on, the session continues when the first account resets, on that account. The limit notice on the start page then names that account and when it resets ("Work resets first, in 3 h 36 min"). This holds for Grok Build sessions too. More in [Usage, limits and costs](/guide/usage#continue-sessions-automatically-after-a-limit).
+Claude Code and Codex can carry on with a saved API key if **Use API credit at a limit** is on. If the session is waiting for a reset, **Resume after usage limits** continues it automatically when plan usage returns. With account switching on, the limit notice on the start page names the first account to reset and when ("Work resets first, in 3 h 36 min"). This holds for Grok Build sessions too. More in [Usage, limits and costs](/guide/usage#continue-sessions-automatically-after-a-limit).
 
 ### When several sessions wait
 
@@ -519,22 +519,18 @@ Google can ask for this before Antigravity CLI works again. Its sessions still o
 
 ## Use API credit when every account is at its limit
 
-If you have an Anthropic API key (from [console.anthropic.com](https://console.anthropic.com) → API keys), your Claude Code sessions can carry on with it when every Claude Code account is at its usage limit, instead of stopping. It costs money: the session is billed by Anthropic at API prices for as long as it runs this way, not covered by your subscription.
+Claude Code and Codex can carry on at a plan limit using a saved API key for that program. Anthropic API use (with a key from [console.anthropic.com](https://console.anthropic.com) → API keys) is billed separately from your Claude subscription. OpenAI API billing is separate from your ChatGPT subscription and credits.
 
-1. Open [Settings → Agents → Accounts](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit). On the row of a Claude Code account in **Accounts** (the program's own account, or one you added), click **⋯** and then **Add API key…**.
-2. Paste the key in **Anthropic API key** and click **Save key**. The app checks it with Anthropic and keeps it encrypted on this computer. The row then shows an **API credit** tag. **Change API key…** replaces it and **Remove API key** deletes it.
-3. Turn on **Use API credit at a limit**, in the **At a usage limit** group. It shows once Claude Code is signed in or you have added a Claude Code account.
-   - Its (i) says that when every Claude Code account is at its usage limit, sessions carry on billed to an account's Anthropic API key instead of stopping.
-   - It also says that the setting is off until you turn it on.
+1. Open [Settings → Agents → Accounts](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit). On a Claude Code or Codex account row in **Accounts**, click **⋯** then **Add API key…**. Add an Anthropic key for Claude Code or an OpenAI key for Codex.
+2. Click **Save key**. The app checks the key with its provider and keeps it encrypted on this computer. The account row shows an **API credit** tag. **Change API key…** replaces the key and **Remove API key** deletes it.
+3. Turn on **Use API credit at a limit** in **At a usage limit**. This shared switch is off by default.
 
-What happens then:
+What happens then
 
-- When a Claude Code session's account hits its usage limit, the app first tries what **Switch accounts at a limit** does: another account with usage left. Only when none has any left, and the setting is on, the session carries on billed to the API key.
-- The session stays on its own account, so its history does not move. If that account has no key, the key of another Claude Code account is used.
-- The session shows an **API credit** tag next to its account at the top. Hover over it to see why.
-- When a plan has usage again, the session goes back to it after its next turn ends: to its own account, or to another with usage left. You don't have to do anything.
+- When the account hits its usage limit, if **Switch accounts at a limit** is on, the app first tries another eligible account of the same program with usage left. Otherwise, or if none is eligible, it can continue using a saved API key for that program.
+- The session uses its own account's key first, then another account's key for the same program if its own account has none. It keeps its history and shows an **API credit** tag in the session header.
+- When plan usage is available again, the session returns after its current turn to its own plan or, with account switching on, another eligible plan.
 - If the app can't read an account's usage, it never moves your work to API billing.
-- Codex is not affected: it has no API credit.
 
 ## Add Gemini CLI, OpenCode and other ACP agents
 
@@ -558,7 +554,7 @@ To add one:
 
 Gemini CLI is for a Gemini API key or a Gemini Code Assist Standard or Enterprise licence; its preset here starts it with `--acp`. Since 18 June 2026 it no longer serves Google AI Pro and Ultra (or Gemini Code Assist for individuals): use Antigravity CLI for those plans.
 
-The agent now shows in the start page's **Runs on** list.
+The agent now shows in the start page's **Options → Runs on** list.
 
 To change an added agent, click **Edit**. To take it out, open its **⋯** menu, choose **Remove** and confirm: its sessions stay listed, but continuing them needs the agent set up again. Custom is built in: its row says "Built in: models from OpenRouter, Ollama and vLLM, in Settings → Models" and has a **Models** button instead of Edit and Remove.
 
@@ -1070,7 +1066,7 @@ A [Hugging Face token](/settings?s=models&find=Hugging%20Face%20token) lets the 
 - "Which of my plans lend their models to Custom? Make my Grok plan's newest model the helper."
 - "Stop the vLLM model that's running, to free the graphics card."
 - "Use all my Claude accounts: when one hits its limit, carry on with another."
-- "When all my Claude accounts run out, carry on with my API credit."
+- "How do I let Codex carry on with my OpenAI API key when my ChatGPT plan reaches its limit?"
 - "Which model does each tier use for Claude Code and Codex? Make Max mean Opus for Claude Code."
 - "Which models do Custom's tiers use, and why is Best empty?"
 - "Why does Hydor ask me to sign in to Claude Code again?"

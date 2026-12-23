@@ -18,15 +18,26 @@ Cada conversación con un agente es una **sesión**. Las sesiones siguen ejecut�
 
 ## Orientarte en la pantalla
 
-La pantalla tiene tres partes:
+En la computadora, **Sesiones** y [**Archivos**](/files) están en la parte superior de la barra de iconos de la izquierda.
+
+Si tienes una cuenta de administrador, dispones de dos accesos directos.
+
+- Haz clic en el logotipo de Hydor encima de **Sesiones** para empezar una sesión nueva.
+- La lupa del extremo derecho de la barra de herramientas de cada página (**Buscar en Hydor**) abre el mismo cuadro de búsqueda que Ctrl+K (⌘K en un Mac).
+
+Para ver qué se ejecutará a continuación, abre **Agentes** → [**Programaciones**](/agents/schedules). Para cambiar el tema, elige **Cambiar entre claro y oscuro** en el cuadro de búsqueda.
+
+El resto de la pantalla se divide en tres partes.
 
 - La **barra de iconos**, una franja estrecha de herramientas en el extremo izquierdo.
-- Una **columna** a su lado en algunas páginas: la **barra lateral** con tus sesiones en la página de inicio y dentro de una sesión, o la lista propia de Apps, Agentes, Ayuda o Configuración.
+- En algunas páginas, una **columna de navegación** a su lado, como la **barra lateral** con tus sesiones o la columna **Lugares** de **Archivos**.
 - La página en la que estás (la página de inicio, una sesión, Configuración…).
 
 En una computadora, la barra de iconos siempre está. En un teléfono no hay barra de iconos: la barra lateral es un cajón que se desliza y también contiene las herramientas (consulta [Usar la app en un teléfono](#use-the-app-on-a-phone)).
 
-En una computadora puedes hacer la columna más ancha o más estrecha, de 180 a 560 píxeles: arrastra su borde derecho, o haz clic en el borde y pulsa las teclas de flecha izquierda y derecha. El ancho es el mismo para todas las columnas y se conserva en este navegador.
+En la computadora, arrastra el borde derecho de cualquier columna de navegación de la izquierda para cambiar su ancho. Si usas el teclado, pulsa Tab hasta que el borde tenga el foco y luego pulsa ← o →.
+
+En cada barra lateral del ordenador, una fila resaltada indica la selección actual. Todas las columnas de navegación de la izquierda usan el último ancho que elegiste en este navegador (de 180 a 560 píxeles). Si falta espacio, la columna se estrecha temporalmente. Al ampliar la ventana, la columna recupera el ancho que elegiste en cuanto hay espacio suficiente.
 
 ### La barra de iconos
 
@@ -34,18 +45,19 @@ La barra de iconos es una columna de iconos; apunta a uno, o llega a él con Tab
 
 ![La barra de iconos en el borde izquierdo, con el globo de ayuda del icono de Jobs y los números en Jobs y Bandeja de entrada](images/start-rail.webp)
 
-De arriba abajo:
+**Sesiones** y **Archivos** se mantienen arriba en la barra de iconos, justo debajo del logotipo de Hydor para los administradores.
 
 - **Sesiones**: muestra tus sesiones en la barra lateral.
   - Mientras estás en la página de inicio o dentro de una sesión, oculta o muestra la barra lateral (igual que Ctrl+B).
   - Desde cualquier otra página, muestra la barra lateral y te lleva de vuelta a la última sesión que tuviste abierta en esta ventana, o a la página de inicio si no había ninguna.
   - Mientras la barra lateral está oculta, un puntito en este icono indica que pasó algo en otra máquina (consulta [Cambiar entre máquinas](/guide/devices#switch-between-machines)).
+- **Archivos** está justo debajo de **Sesiones**. La página se abre donde la dejaste.
 
-Después, las secciones de la app (la app de escritorio tiene ocho; la app web y un teléfono tienen siete, sin **Navegador**):
+Puedes cambiar el orden de las secciones que hay debajo de estos dos iconos. **Navegador** solo aparece en la app de escritorio.
 
 - **Navegador**: un navegador propio, solo en la app de escritorio, con pestañas, pestañas privadas, una barra de direcciones inteligente, traducción de páginas, vista de lectura, marcadores, historial, un bloqueador de anuncios y extensiones de Chrome, desde el cual puedes pasarle una página a un agente. Consulta [Tu propio navegador](/guide/web#your-own-browser).
 - **Proyectos**: cada proyecto como una tarjeta, con lo que contiene y cuándo trabajó por última vez; un clic en una tarjeta abre los detalles del proyecto. Consulta [Encontrar todos tus proyectos](/guide/projects#find-all-your-projects).
-- **Archivos**: los archivos de esta computadora, para explorar, abrir y editar. Consulta [Abrir la página Archivos](/guide/files-git#open-the-files-page).
+  - En el teléfono, **Archivos** aparece por defecto después de **Proyectos** en el panel lateral. Consulta [Abrir la página Archivos](/guide/files-git#open-the-files-page).
 - **Agentes**: tus agentes, cada uno con lo que hace, dónde y cuándo trabaja, con qué piensa y a quién le pregunta, y los que vienen con la app. Consulta [Agentes](/guide/agents).
 - **Apps**: tareas que ejecutas una y otra vez: rellenas un formulario y un agente hace el trabajo. Consulta [Apps](/guide/apps).
 - **Git**: tus repositorios, sus cambios, ramas e historial, con un breve recorrido la primera vez que la abres. Consulta [Ver tus repositorios en la página Git](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -55,15 +67,14 @@ Después, las secciones de la app (la app de escritorio tiene ocho; la app web y
 Justo debajo, siempre en este lugar:
 
 - **Bandeja de entrada**: todo lo que espera tu respuesta, como aprobaciones, preguntas y formularios, de todas las sesiones, tareas programadas y máquinas. Un número en su esquina indica cuántas cosas esperan tu respuesta ahora mismo. Consulta [Bandeja de entrada y notificaciones](/guide/inbox).
-- **Búsqueda**: abre el cuadro de búsqueda (igual que Ctrl+K).
 
 Luego, tras un espacio, las herramientas:
 
-- **Uso**: cuánto has gastado de los límites de cada plan y cuándo se restablecen, con las pestañas **Actividad** y **Arena**. Consulta [Uso, límites y costos](/guide/usage).
+- **Uso** muestra los costos estimados según las tarifas de la API, cuánto has consumido de cada plan y cuándo se restablecen sus límites. También incluye las pestañas **Actividad** y **Arena**. Consulta [Uso, límites y costos](/guide/usage).
   - Una barra fina bajo su icono muestra cuánto te queda en tus suscripciones de pago, o en las gratuitas si no tienes ninguna de pago; se pone roja cuando no queda nada.
 - **Sistema**: esta computadora, con una pestaña para cada una de sus herramientas. Consulta [Archivos, Git, Terminal y Vista previa](/guide/files-git).
   - **Resumen**: cómo está funcionando y qué contienen ahora sus herramientas.
-  - **Terminal**: shells que siguen ejecutándose cuando sales de la página.
+  - **Terminal** tiene una pestaña para cada shell. Los shells siguen ejecutándose cuando sales de la página.
   - **Vista previa**: el servidor de desarrollo de una app web que se ejecuta aquí; solo en las páginas propias de esta máquina.
   - **Monitor**: procesadores, tarjetas gráficas, memoria, discos y los programas más activos, en vivo.
 - **Configuración**: todo lo que se puede ajustar en la app. Un puntito indica que hay una versión más reciente. Consulta [Todos los ajustes](/guide/settings).
@@ -71,25 +82,31 @@ Luego, tras un espacio, las herramientas:
 
 ### Cambiar el orden de la barra de iconos
 
-Las secciones van en el orden Navegador, Proyectos, Archivos, Agentes, Apps, Git, Experimentos, Jobs, luego Bandeja de entrada y Búsqueda, y las herramientas debajo en el orden Uso, Sistema, Configuración, Ayuda: ese es su orden habitual. Para cambiarlo:
+El orden habitual de las secciones es Navegador, Proyectos, Agentes, Apps, Git, Experimentos, Jobs y luego Bandeja de entrada. Debajo aparecen las herramientas Uso, Sistema, Configuración y Ayuda, en ese orden. Puedes cambiar el orden.
 
-- Arrastra un icono a otro lugar dentro de su propio grupo (las secciones, o las herramientas de abajo). Bandeja de entrada y Búsqueda se quedan justo debajo de las secciones.
+- Arrastra un icono a otro lugar dentro de su propio grupo (las secciones, o las herramientas de abajo). La bandeja de entrada se queda justo debajo de las secciones.
 - Una vez que los hayas movido, haz clic con el botón derecho en un icono y elige **Volver al orden habitual** para dejarlos todos como estaban.
-- Un icono que trae una versión más reciente ocupa su lugar habitual en el orden que estableciste (Archivos justo antes de Agentes, por ejemplo), no el final de la lista.
-- Los iconos conservan el orden que estableciste en todos los dispositivos, sea cual sea la máquina que mires.
+- Cuando una versión nueva añade un icono, este ocupa su lugar habitual en el orden que elegiste, en vez de ir al final de la lista. Por ejemplo, Jobs aparece justo después de Experimentos.
+- El orden que elijas se aplica en todos los dispositivos, sea cual sea la máquina que mires. En el teléfono también puedes mover **Archivos** y **Búsqueda** en el panel lateral.
 
 En una ventana demasiado baja para todos los iconos, la barra de iconos se desplaza.
 
 ### Qué páginas tienen una columna
 
+En la computadora, **Ctrl+B** (⌘B en un Mac) muestra u oculta las siguientes columnas. La barra de iconos sigue visible.
+
 - La barra lateral con tus sesiones solo aparece en la página de inicio, dentro de una sesión y en su revisión.
-- **Apps**, **Agentes**, **Ayuda** y **Configuración** tienen una columna del mismo tipo, con el logotipo, su propia lista (los lugares de la página Apps y de la página Agentes, los temas de la guía, las secciones de Configuración) y **Ocultar barra lateral**.
+- **Apps**, **Agentes**, **Ayuda** y **Configuración** tienen una columna con su propia lista y el botón **Ocultar barra lateral**. Los administradores ven el nombre de la página en la parte superior de la columna.
 - La página **Navegador** muestra sus pestañas en una columna propia.
-- Las demás páginas (Proyectos, Bandeja de entrada, Uso, Sistema…) usan todo el ancho.
+- En una ventana ancha, **Agentes** → **Programaciones** tiene una columna con el calendario y los filtros.
 
-**Ctrl+B** oculta o muestra la columna de la página en la que estás, y todas las columnas tienen el mismo ancho. Una columna que contiene más de lo que cabe muestra su barra de desplazamiento, y su pie se desvanece mientras haya más contenido debajo.
+En una ventana ancha, **Lugares** en **Archivos** y las columnas de navegación de **Proyectos**, **Bandeja de entrada**, **Git**, **Experimentos** y **Jobs** usan el mismo ancho guardado. Estas columnas siguen visibles al pulsar **Ctrl+B**. Para ocultar o mostrar **Lugares**, usa el botón de la barra lateral en **Archivos**.
 
-Mientras la página se vuelve a conectar con la app, un icono de Wi-Fi tachado aparece junto al logotipo en la parte superior de la columna, o en la parte superior de la barra de iconos cuando no se muestra ninguna columna (está oculta, o la página no tiene).
+Páginas como **Uso** y **Sistema** ocupan todo el ancho.
+
+Una columna que contiene más de lo que cabe muestra su barra de desplazamiento, y su pie se desvanece mientras haya más contenido debajo.
+
+Mientras la página se vuelve a conectar, aparece un icono de Wi-Fi tachado en la parte superior de la columna. Si no hay ninguna columna visible, aparece arriba en la barra de iconos.
 
 ### La barra lateral
 
@@ -99,7 +116,7 @@ La barra lateral es la columna que está junto a la barra de iconos. Contiene tu
 
 De arriba abajo tiene:
 
-- El logotipo **HYDΩR**, con el botón **Filtrar y agrupar sesiones** y **Ocultar barra lateral** (Ctrl+B) al final.
+- **Sesiones** para los administradores o el logotipo de **HYDΩR** para las demás cuentas. Al lado están **Filtrar y agrupar sesiones** y **Ocultar barra lateral** (Ctrl+B).
   - Mientras la barra lateral está oculta, el botón de la parte superior izquierda de la página vuelve a mostrarla, y la barra de iconos se queda.
   - En un teléfono, el cajón tiene aquí el logotipo, la bandeja de entrada, el botón de filtro y **Cerrar menú**.
 - Un selector de máquinas, solo cuando has añadido otras máquinas en [Configuración → Máquinas](/settings?s=machines).
@@ -108,7 +125,7 @@ De arriba abajo tiene:
 - **Nueva sesión**, que abre la [página de inicio](#the-start-page).
 - La lista de sesiones (consulta [La lista de sesiones](#the-session-list)).
 
-Para encontrar una sesión, usa el cuadro de búsqueda: **Búsqueda** en la barra de iconos (en un teléfono, **Búsqueda** entre las herramientas al final del cajón), o Ctrl+K (⌘K en un Mac). Encuentra sesiones por:
+Para encontrar una sesión, pulsa Ctrl+K (⌘K en un Mac) o, en el teléfono, toca **Búsqueda** en el cajón. El cuadro de búsqueda encuentra sesiones por:
 
 - su título y su carpeta;
 - el agente con el que se empezaron (escribe Tutor para encontrar las sesiones empezadas como Tutor; General queda fuera);
@@ -413,36 +430,33 @@ Una sesión que está trabajando sigue apareciendo en **Activas** además de en 
 
 ### La página de inicio
 
-**Nueva sesión** abre la página de inicio. Pregunta “¿En qué trabajamos?”, dice “Pide lo que quieras: investigación, documentos, planes, código.” y muestra un cuadro de mensaje grande con una fila de opciones debajo.
+**Nueva sesión** abre directamente el cuadro de mensaje.
 
-![La página de inicio: el cuadro de mensaje con su fila de opciones, la línea Mientras estabas fuera, las ideas para empezar y la línea Hoy](images/start-page.webp)
+![La página de inicio con el modelo, la carpeta y las opciones dentro del cuadro de mensaje y las sesiones recientes debajo](images/start-page.webp)
 
-La fila de opciones:
+Los controles también están dentro del cuadro de mensaje.
 
-- **Se ejecuta en**: el programa que hace el trabajo (Claude Code, Codex, Custom u otro agente que hayas agregado).
+- En **Opciones → Se ejecuta en** eliges el programa (Claude Code, Codex, Custom u otro agente que hayas añadido) y dónde se ejecuta, incluida la nube. En ordenador, un acceso directo a esta selección está justo antes de **Modelo**.
 - **Modelo**: el modelo de ese agente.
-- **Carpeta**: dónde trabaja el agente, o un proyecto, o una carpeta nueva creada para la tarea.
-- **Agente**: como quién trabaja la sesión (General, Investigador, Redactor, Programador, Tutor, Planificador, Analista, Creador de apps, o uno tuyo; consulta [Agentes](/guide/agents)).
-- **Opciones**: esfuerzo, permisos, memoria, un límite de gasto y más. El chip nombra las que hayas cambiado respecto a lo habitual.
+- En **Carpeta** eliges un proyecto, una carpeta existente o una nueva para la tarea.
+- En **Opciones → Agente** eliges quién lleva la sesión (General, Investigador, Redactor, Programador, Tutor, Planificador, Analista, Creador de apps o uno de los tuyos; consulta [Agentes](/guide/agents)).
+- En **Opciones** también puedes ajustar el **Esfuerzo**, los **Permisos**, la memoria, un límite de gasto y más. El botón indica qué ajustes has cambiado.
 
-En una computadora, una línea bajo el cuadro te recuerda: “Enter para empezar · Shift+Enter para una nueva línea”. Cuando el plan de un agente ha agotado su uso, un aviso sobre el cuadro lo indica y dice cuándo se restablece.
+Si el plan de un agente agota su cuota, aparece un aviso sobre el cuadro que indica cuándo se restablece.
 
-Cuando ha pasado algo desde tu última visita, **Mientras estabas fuera** aparece bajo el cuadro en una línea: lo que terminó, lo que te espera, lo que se ejecutó solo y lo que se ejecutará a continuación (consulta [Mientras estabas fuera](#while-you-were-away)). Cuando no ha pasado nada, no aparece.
+**Sesiones recientes** muestra hasta tres sesiones debajo del cuadro de mensaje, tanto en el ordenador como en el móvil, con las activas primero. Si ha habido actividad desde tu última visita, **Mientras estabas fuera** aparece en la misma cabecera (consulta [Mientras estabas fuera](#while-you-were-away)).
 
-Mientras el cuadro está vacío, las **ideas para empezar** aparecen debajo: tres peticiones de ejemplo, dos de tus apps y una automatización.
+- **Hoy**, debajo de las sesiones recientes, resume el día en una línea, por ejemplo, «Hoy · 7 sesiones · 12 cambios en archivos · 0,84 $». Las cifras en cero se omiten.
+  - El dinero es lo que costarían los tokens del día a precios de API, la misma estimación que **Costo de API (est.)** en la página de Actividad: con un plan (Claude Code, Codex) pagas en cambio la cuota de tu plan.
+  - Pasa el puntero sobre la línea para ver las líneas cambiadas, los tokens y las indicaciones; haz clic para ir a la página de Actividad.
+
+Con el cuadro vacío, **Ideas para empezar** ofrece tres peticiones de ejemplo, dos de tus apps y una automatización.
 
 - Haz clic en un ejemplo para ponerlo en el cuadro. Cámbialo como quieras y luego envíalo: no se envía nada hasta que lo hagas. Donde dice “…”, van tus propias palabras. Los ejemplos cambian cada día, y en una carpeta con código tratan de código.
 - Haz clic en una app para abrir su formulario: las dos apps que más ejecutas, o **Informe de investigación profunda** y **Planificador de viajes** hasta que hayas ejecutado alguna (consulta [Apps](/guide/apps)).
 - Haz clic en la automatización (“Todos los lunes a las 8:00, envíame …”) para ponerla en el cuadro: complétala y envíala, y el agente la configura como una [tarea programada](/guide/tasks).
 
-Las ideas se pliegan en cuanto empiezas a escribir. **Ocultar** las guarda para siempre, en todos los dispositivos; activa [Ideas para empezar](/settings?s=general&find=Starter%20ideas) en Configuración → App → General para recuperarlas. En un teléfono son una sola fila que se desplaza hacia los lados.
-
-Debajo de ellas:
-
-- **Hoy** resume el día en una línea: “Hoy · 7 sesiones · 12 ediciones de archivos · 0,84 US$”, omitiendo la parte que es cero.
-  - El dinero es lo que costarían los tokens del día a precios de API, la misma estimación que **Costo de API (est.)** en la página de Actividad: con un plan (Claude Code, Codex) pagas en cambio la cuota de tu plan.
-  - Pasa el puntero sobre la línea para ver las líneas cambiadas, los tokens y las indicaciones; haz clic para ir a la página de Actividad.
-- En un teléfono, **Recientes** lista tus seis últimas sesiones bajo el cuadro.
+**Ideas para empezar** aparece plegado si tienes sesiones recientes y desplegado si no tienes ninguna. Las ideas se pliegan en cuanto empiezas a escribir. **Ocultar** las guarda para siempre, en todos los dispositivos; activa [Ideas para empezar](/settings?s=general&find=Starter%20ideas) en Configuración → App → General para recuperarlas. En un teléfono son una sola fila que se desplaza hacia los lados.
 
 Arriba a la derecha, **Explorar** abre una revista hecha para ti: artículos y noticias recientes sobre lo que trabajas y te interesa, elegidos a partir de tu perfil y tus últimas sesiones (consulta [Explorar](/guide/apps#explore)). Un punto en ella significa que hay una nueva edición lista que aún no has abierto.
 
@@ -450,15 +464,15 @@ La página de inicio guarda sus elecciones por separado para cada proyecto, cada
 
 ### Mientras estabas fuera
 
-Al volver a la app, ves en un solo lugar lo que ocurrió mientras estabas fuera, bajo el cuadro de mensaje de la página de inicio (encima de las ideas para empezar). Está plegado en una línea, con lo más importante primero, como “1 te necesita · 1 falló · 3 hechas · siguiente: Resumen matutino a las 07:30 · Desde ayer 18:40”, omitiendo la parte que es cero.
+**Mientras estabas fuera** resume en una línea qué pasó desde tu última visita, por ejemplo, «1 te necesita · 1 falló · 3 terminadas». Las cifras en cero se omiten.
 
 ![Mientras estabas fuera, abierto en lo que falló: cada fila muestra el comienzo de su última respuesta o lo que salió mal, cómo terminó y cuándo](images/start-away.webp)
 
 Para abrirlo:
 
 - Haz clic en la línea para abrirlo, o en una de sus partes: **te necesita**, **falló** o **hechas** lo abre solo con esas (**Mostrar todo** recupera el resto).
-- **siguiente** abre las tareas programadas, y la hora muestra todo.
-- En un teléfono, toda la línea es un botón que lo abre, y la hora está en el encabezado del bloque abierto.
+- Si la línea muestra tu próxima tarea, pulsa su nombre para abrirla.
+- En el móvil, toca el resumen para abrirlo. El panel abierto indica desde cuándo abarca la actividad.
 
 Abierto, muestra hasta seis filas, las más importantes primero (**Mostrar … más** lista el resto):
 
@@ -491,7 +505,7 @@ Los pasos de abajo te llevan desde iniciar sesión hasta tu primer mensaje. El q
    - Claude Code, Codex, Grok Build y Antigravity CLI funcionan una vez que has iniciado sesión en ellos: abre [Configuración → Agentes → Cuentas](/settings?s=accounts&find=Accounts), busca el grupo **Cuentas**, pulsa **Iniciar sesión** junto al agente y sigue los pasos (abres un enlace, apruebas y pegas o escribes un código).
    - Custom necesita un modelo: añade uno en [Configuración → Agentes → Modelos](/settings?s=models).
 2. Pulsa **Nueva sesión** en la parte superior de la barra lateral. La app también se abre en la página de inicio.
-3. Pulsa **Se ejecuta en** debajo del cuadro de mensaje y elige el programa. **Modelo**, a su lado, elige su modelo; el marcado como "predeterminado" está bien para empezar.
+3. En el cuadro de mensaje, abre **Opciones → Se ejecuta en** y elige el programa. En **Modelo** puedes elegir su modelo. Para empezar, sirve el marcado como predeterminado.
 4. Pulsa **Carpeta** y elige dónde trabaja el agente:
    - un proyecto, en **Proyectos**, para trabajar en la carpeta de ese proyecto con sus documentos y pautas;
    - una de las carpetas que usaste últimamente, en **Carpetas**, u otra: **Examinar** tus carpetas, o escribe el nombre o la ruta de una carpeta en **Busca un proyecto o una carpeta, o escribe una ruta**;
@@ -499,7 +513,7 @@ Los pasos de abajo te llevan desde iniciar sesión hasta tu primer mensaje. El q
 
    La mayoría de los agentes empiezan en una carpeta de tarea nueva si no eliges una; Programador trabaja en la carpeta que elijas.
 5. Escribe en el cuadro de mensaje lo que quieres que se haga: describe una tarea o haz una pregunta.
-   - Añade archivos con el clip, o suéltalos sobre el cuadro.
+   - Abre el menú **+** para adjuntar archivos o una captura de pantalla si el dispositivo lo permite. En móviles sin captura, **Adjuntar archivos** abre directamente el selector de archivos. También puedes arrastrar archivos al cuadro.
    - Los archivos que ya están en esta computadora se envían desde la página Archivos: **Empezar una sesión con él** en el menú de un archivo (consulta [Empezar una sesión con archivos](/guide/files-git#start-a-session-with-files)).
 6. Pulsa Intro, o **Inicio**. En un teléfono, toca la flecha redonda.
 
@@ -509,7 +523,7 @@ Siguiente: [Sesiones](/guide/sessions) explica todo lo que puedes hacer en una s
 
 ## Busca todo con Ctrl+K
 
-El cuadro de búsqueda encuentra cualquier cosa de la app mientras escribes, como Spotlight en un Mac. Ábrelo con Ctrl+K (⌘K en un Mac) desde cualquier página, salvo mientras escribes en un editor de código o en una terminal. El icono **Búsqueda** de la barra de iconos (en un teléfono, **Búsqueda** entre las herramientas del panel) también lo abre. Pulsa Ctrl+K otra vez, o Esc, para cerrarlo.
+El cuadro de búsqueda encuentra cualquier cosa de la app mientras escribes, como Spotlight en un Mac. Ábrelo con Ctrl+K (⌘K en un Mac) desde cualquier página, salvo mientras escribes en un editor de código o en una terminal. En la computadora, los administradores también pueden pulsar **Buscar en Hydor** en el extremo derecho de la barra de herramientas de la página. Con cualquier otra cuenta, elige **Búsqueda** en la barra de iconos. En el teléfono, toca **Búsqueda** entre las herramientas al final del cajón. Usa el mismo atajo o pulsa Esc para cerrarlo.
 
 ![El cuadro de búsqueda con "tram" escrito: grupos de resultados a la izquierda y una vista previa de la imagen elegida a la derecha](images/start-search.webp)
 
@@ -586,17 +600,17 @@ En un iPhone o iPad, las notificaciones funcionan solo en la app añadida a la p
 
 ### Los menús se abren como hojas
 
-En un teléfono, las opciones bajo el cuadro de mensaje de la página de inicio (Se ejecuta en, Modelo, Carpeta, Agente, Opciones) se abren como hojas desde la parte inferior de la pantalla, sin quedar tapadas por el teclado. El campo de búsqueda de la hoja de carpetas espera hasta que lo toques, para que el teclado no cubra la lista.
+En el móvil, **Modelo**, **Carpeta** y **Opciones** se abren como paneles desde la parte inferior de la pantalla. Si eliges un ajuste de **Opciones**, se abre encima. El campo de búsqueda del panel de carpetas se activa cuando lo tocas para que el teclado no tape la lista.
 
 ### Escribir y enviar
 
-- La página de inicio lista tus seis sesiones más recientes bajo el cuadro de mensaje, como **Recientes**; **Todas las sesiones** abre el panel.
+- Toca una sesión reciente para reabrirla o la cabecera de **Sesiones recientes** para abrir el panel lateral.
 - Intro inicia una línea nueva. Toca la flecha redonda para empezar una sesión o enviar un mensaje (con un teclado conectado, Ctrl+Intro o ⌘Intro también envía).
 - En una sesión, el cuadro de mensaje muestra un chip con el modelo (y el esfuerzo y los permisos cuando no son los habituales). Abre una hoja con **Modelo**, **Esfuerzo**, **Permisos** y cuánto espacio de la conversación se ha usado, con **Compactar**.
 - Para citar parte de una respuesta o de tu propio mensaje, selecciónala: **Presupuesto** aparece justo debajo de la selección.
 - **Detalles** se abre sobre la conversación, solo cuando lo pides.
 - El cuadro de búsqueda ocupa toda la pantalla; **Cancelar** lo cierra.
-- El botón de captura de pantalla solo está en las computadoras.
+- Si tu móvil no puede capturar la pantalla, **Adjuntar archivos** abre directamente el selector de archivos.
 
 ## Atajos de teclado
 
@@ -605,7 +619,8 @@ En Mac, usa ⌘ donde esta tabla dice Ctrl, salvo en Ctrl+` y Ctrl+Space, que si
 | Teclas | Qué hace | Dónde |
 | --- | --- | --- |
 | Ctrl+K | Abre o cierra el cuadro de búsqueda | En cualquier lugar, salvo al escribir en un editor de código o en una terminal |
-| Ctrl+B | Muestra u oculta la columna junto a la barra de iconos: la barra lateral, o la de Apps, Agentes, Ayuda o Configuración (la barra de iconos se queda) | En cualquier lugar de una computadora, salvo en un editor de código |
+| Ctrl+B | Muestra u oculta la columna de navegación. La barra de iconos sigue visible | En la computadora, en Sesiones, Apps, Agentes, Ayuda, Configuración, Navegador o Programaciones, fuera de los editores de código |
+| ← / → | Reduce o aumenta el ancho de la columna de navegación izquierda en todas las páginas | En la computadora, con el foco en el borde derecho de la columna |
 | Ctrl+` | Muestra u oculta el panel de la terminal en la parte inferior | En una computadora |
 | Ctrl+P | Apertura rápida: salta a un archivo por una parte de su nombre, en la carpeta que muestra la página Archivos | En cualquier lugar |
 | Ctrl+Z | Deshace una acción de fijar, dejar de fijar, archivar, desarchivar o posponer, en un plazo de 8 segundos | Fuera de los campos de texto |
@@ -634,24 +649,24 @@ En Mac, usa ⌘ donde esta tabla dice Ctrl, salvo en Ctrl+` y Ctrl+Space, que si
 
 ## Obtener ayuda
 
-**Ayuda** en la barra de iconos (en el panel lateral en un teléfono) abre esta guía. Su primera página muestra un cuadro donde escribes una pregunta o unas palabras, algunas preguntas que la gente suele hacer y **Lo que Hydor puede hacer** (más abajo).
+Abre **Ayuda** en la barra de iconos o en el panel lateral del teléfono. La primera página muestra **Atajos de teclado**. Elige una fila para leer la sección que explica ese atajo. Debajo encontrarás guías relacionadas, preguntas frecuentes y **Lo que Hydor puede hacer**.
 
-![Primera página de Ayuda: la columna de temas, el cuadro para preguntar o buscar, algunas preguntas para hacer y las tarjetas de Lo que Hydor puede hacer](images/start-help.webp)
+![Ayuda con los temas a la izquierda, la búsqueda de la guía en la barra de herramientas y los atajos de teclado junto a los temas](images/start-help.webp)
 
 Cómo está organizada la guía:
 
-- **En una ventana ancha** tiene una columna del mismo tipo que la de la barra lateral: el logotipo y **Ocultar barra lateral** en una fila, luego **Inicio de Ayuda** y todos los temas, agrupados como los agrupa la primera página, cada uno con su icono y el abierto marcado. Con la columna oculta, las tarjetas también están en la primera página.
-- **En una ventana más estrecha o en un teléfono** las tarjetas de la primera página abren los temas, y **Todos los temas** en la parte superior de un tema vuelve atrás.
+- **En una ventana ancha**, elige un tema en la columna izquierda. El tema queda marcado y se abre a su lado. Elige **Atajos de teclado** para volver a la primera página.
+- **En el teléfono o con la columna oculta**, abre **Temas** junto al buscador de la guía para ver la misma lista. La flecha de regreso te lleva a la primera página.
 
-Escribe una pregunta o unas palabras en el cuadro de su primera página:
+Escribe una pregunta o unas palabras en el buscador de la parte superior de cualquier página de la guía. También puedes elegir una pregunta frecuente de la primera página para rellenar el campo.
 
-- **Las secciones que coinciden** aparecen mientras escribes; haz clic en una para abrirla. El cuadro de búsqueda (Ctrl+K) también las encuentra. Mientras escribes, las preguntas y **Lo que Hydor puede hacer** se apartan.
-- **Pulsa Enter**, o haz clic en **Preguntar**, y un agente responde en un panel junto a la guía, con enlaces al lugar correcto. También puede cambiar una configuración o preparar algo por ti, una vez que confirmes el cambio en una tarjeta.
+- **Las secciones que coinciden** aparecen mientras escribes. Haz clic en una o elígela con ↓ y ↑ y pulsa Enter. Esc borra el texto. Ctrl+K también encuentra las secciones.
+- Para enviar tu pregunta, elige **Preguntar a un agente** o pulsa Enter con esa fila seleccionada. El agente responde en un panel con enlaces a las secciones correspondientes. También puede cambiar un ajuste o preparar algo por ti cuando confirmes el cambio en una tarjeta.
   - La respuesta es una sesión normal, con el agente y el modelo que elegiste por última vez en la página de inicio: pregunta más en el panel, o ábrela en su propia página con la flecha de la parte superior del panel.
 
 ### Lo que Hydor puede hacer
 
-Debajo del cuadro, la primera página tiene **Lo que Hydor puede hacer**, una tarjeta para cada cosa que la gente suele pasar por alto: **Traer desde ChatGPT o Claude**, **Apps**, **Crea tu propia app**, **Tarjetas de respuesta**, **Sugerencias de palabras**, **Documentos, presentaciones y hojas de cálculo**, **Investigación profunda**, **Trabajo que se ejecuta solo**, **Objetivos**, **Experimentos**, **En tu teléfono** y, en las apps de escritorio, **Un navegador propio**.
+Debajo de las preguntas frecuentes encontrarás **Lo que Hydor puede hacer**, una tarjeta para cada cosa que la gente suele pasar por alto: **Traer desde ChatGPT o Claude**, **Apps**, **Crea tu propia app**, **Tarjetas de respuesta**, **Sugerencias de palabras**, **Documentos, presentaciones y hojas de cálculo**, **Investigación profunda**, **Trabajo que se ejecuta solo**, **Objetivos**, **Experimentos**, **En tu teléfono** y, en las apps de escritorio, **Un navegador propio**.
 
 Cada tarjeta tiene una línea sobre lo que hace y qué hacer primero:
 
@@ -663,23 +678,30 @@ La sección tiene una dirección propia, [Ayuda → Lo que Hydor puede hacer](/g
 
 ### Preguntar desde un tema
 
-En una ventana estrecha o en un teléfono, **Preguntar a un agente** en la parte superior derecha abre el mismo panel; también lo hace “Preguntar a un agente sobre la app” en el cuadro de búsqueda. Los temas se agrupan debajo del cuadro como tarjetas, o en la columna en una ventana ancha.
+Con el buscador vacío, **Preguntar a un agente** en la parte superior de la guía abre el panel de preguntas. También puedes abrirlo con «Preguntar a un agente sobre la app» en el buscador de Hydor.
 
-En un tema, el cuadro de la parte superior derecha busca secciones y también pregunta a un agente. Cada tema abre sus secciones de una en una (**Abrir todo** las muestra todas) y termina con cosas para preguntar a un agente: haz clic en una para ponerla en el cuadro del panel, cámbiala si quieres y envíala.
+Abre una sección o elige **Abrir todo**. Cada tema termina con preguntas para un agente. Elige una para ponerla en el panel, cámbiala si quieres y envíala.
 
 ### El recorrido de bienvenida
 
-El recorrido de bienvenida te muestra la app y configura los agentes que quieres usar. Empiézalo con **Hacer el recorrido** en la parte superior de Ayuda, desde [Hacer el recorrido](/settings?s=general&find=Take%20the%20tour) en Configuración → App → General, o escribiendo “recorrido” en el cuadro de búsqueda.
+El recorrido de bienvenida te muestra la app y configura los agentes que quieres usar. Empiézalo con **Hacer el recorrido** en la parte superior de Ayuda, desde [Hacer el recorrido](/settings?s=general&find=Take%20the%20tour) en Configuración → App → General, o escribiendo “recorrido” en el cuadro de búsqueda. Los datos de cuentas, modelos y agentes se cargan en segundo plano; si fallan, **Reintentar** los carga de nuevo sin perder tu selección de agentes.
 
-Sus pasos:
+Cada instalación nueva abre la pantalla **Te damos la bienvenida a Hydor**, en la web justo después de elegir una contraseña. Verás una Ω de cristal llena de agua en movimiento. Toca la Ω para pausar o reanudar el movimiento. El agua empieza quieta si tienes activado **Reducir movimiento** en tu dispositivo o si **Movimiento** está en **Desactivado** en Hydor.
+
+**Empezar** abre **Elige tus agentes**, con **Claude**, **ChatGPT**, **Google AI (Gemini)** y **Grok** en una sola lista. **Más opciones** muestra **Pago por uso**, **Gratis, en esta computadora** y **Otros agentes**. Las opciones adicionales que ya estén seleccionadas siguen visibles.
+
+Las páginas de configuración ocupan toda la pantalla y los puntos de progreso se ajustan a tus pasos. **Omitir el recorrido** en las primeras pantallas pide confirmación y desactiva los consejos. Esc cierra el recorrido sin cambiar el ajuste de los consejos.
+
+Esto es lo que verás:
 
 - **Sobre lo que otros asistentes saben de ti.** Todos tienen un paso sobre esto.
-  - Si no hay nada de otro agente en esta computadora, es **¿Vienes de ChatGPT o Claude?**: explica cómo pedirles tus datos (la exportación que te envían por correo, un .zip: en ChatGPT, Configuración → Controles de datos → Exportar datos; en Claude, Configuración → Privacidad → Exportar datos).
-    - **Trae lo que saben** abre [Traer desde otra app](/guide/memory#bring-in-from-other-assistants) sobre el recorrido, para leerlo en notas entre las que puedes elegir.
-  - Si Hydor encuentra en esta computadora la carpeta de otro agente que usaste antes (Claude Code, Codex u otro), el paso es **¿Vienes de otro agente?**: nombra lo que encontró, menciona también la exportación, y el mismo botón trae lo que ese agente sabe de ti y las habilidades que creaste.
-  - **Siguiente** continúa sin ello.
-- **Las herramientas de la barra lateral**, un paso para cada una. Después viene uno para **Apps**, con tres peticiones para probar, y la última página tiene **Ver lo que Hydor puede hacer**, que termina el recorrido y abre [Lo que Hydor puede hacer](/guide#what-hydor-can-do) en Ayuda.
-- **En una app de escritorio**, pueden seguir más pasos:
+  - **¿Vienes de ChatGPT o Claude?** te permite importar una exportación de ChatGPT o Claude. **Trae lo que saben** abre [Traer desde otra app](/guide/memory#bring-in-from-other-assistants) sobre el recorrido para que revises las notas y elijas qué conservar.
+  - Para pedir el archivo .zip por correo, ve a Configuración → Controles de datos → Exportar datos en ChatGPT, o a Configuración → Privacidad → Exportar datos en Claude.
+  - Si Hydor encuentra otro agente en esta computadora, como Claude Code o Codex, la página se llama **¿Vienes de otro agente?**. Enumera los agentes que encontró y también permite importar su memoria y sus habilidades.
+  - Con **Siguiente** puedes continuar sin importar nada.
+- **Conoce la aplicación** presenta **Proyectos**, **Archivos**, **Bandeja de entrada** y **Búsqueda** en un solo paso, además de **Navegador** en la app de escritorio.
+- El paso siguiente destaca **Apps** y propone tres peticiones para probar. La última página tiene **Ver lo que Hydor puede hacer**, que termina el recorrido y abre [Lo que Hydor puede hacer](/guide#what-hydor-can-do) en Ayuda.
+- **En una app de escritorio**, también puedes ver estos pasos:
   - Cuando Hydor encuentra otros navegadores en esta computadora, **¿Traer tus marcadores y tu historial?** enumera cada navegador con cuántos marcadores y páginas de historial tiene, e **Importar** junto a uno trae lo que está activado, **Marcadores** e **Historial** (consulta [Traer marcadores](/guide/web#bring-in-bookmarks) e [Historial](/guide/web#history)); **Siguiente** continúa sin importar.
   - En un Mac, mientras macOS impide que Hydor lea Safari, su fila tiene **Abrir Configuración del Sistema** en lugar de **Importar**; si Hydor tiene que reiniciarse después de que lo permitas allí, el recorrido vuelve a este paso.
   - Mientras otro navegador sea el predeterminado, **¿Quieres que Hydor sea tu navegador predeterminado?** tiene **Establecer como predeterminado** y **Omitir** (consulta [Establecer Hydor como tu navegador predeterminado](/guide/web#make-hydor-your-default-browser)).
@@ -694,26 +716,32 @@ Después del recorrido, unos consejos señalan el resto de la app, una parte cad
 
 ## Preguntar a un agente
 
+- “¿Qué hago si los datos de agentes no se cargan durante el recorrido de bienvenida?”
+- «¿Cómo configuro Claude y ChatGPT en el mismo recorrido de bienvenida?»
 - “¿Cuáles de mis sesiones están esperando algo de mí ahora mismo y qué necesita cada una?”
+- “¿En qué paso va mi informe y de quién falta una respuesta para continuar?”
 - “¿Qué está haciendo ahora cada una de mis sesiones en ejecución?”
 - “Empieza una sesión de Codex en ~/code/shop que haga pasar las pruebas del pago.”
 - “Busca la sesión en la que planificamos el viaje a Lisboa y fíjala.”
 - “¿Por qué una sesión que espera el reinicio de su uso sigue en Activas?”
 - “Muestra mis sesiones en la barra lateral por día, sin los grupos de carpetas.”
+- “¿Cómo puedo ensanchar la columna **Lugares** de **Archivos** con el teclado? ¿Se ensanchará también la barra lateral de mis sesiones?”
 - “Crea una carpeta llamada Viajes y pon dentro mis sesiones de Lisboa.”
 - “Crea una carpeta llamada Revisiones dentro de mi proyecto Tesis y pon esta sesión en ella.”
 - “Mueve mis sesiones de Lisboa al proyecto Viajes.”
 - “Archiva todas mis sesiones de la semana pasada que estén terminadas, con sus subagentes.”
 - “¿Cómo selecciono varias sesiones en la barra lateral y las pospongo juntas?”
-- “La próxima vez que abra la página de inicio, déjala configurada con Claude Code y el agente Investigador.”
-- “Oculta las ideas para empezar que hay debajo del cuadro de mensaje en la página de inicio.”
+- «¿Dónde elijo Claude Code y el Investigador para una sesión nueva?»
+- «Oculta **Ideas para empezar** en la página de inicio».
 - “¿Qué pasó mientras estuve fuera? ¿Falló algo?”
 - “Marca todo lo de Mientras no estabas como visto.”
 - “¿Cuánto costaron mis sesiones de hoy a precios de API?”
+- “¿Dónde encuentro la búsqueda en el teléfono?”
+- “¿Qué atajos de teclado de la Ayuda sirven para encontrar un archivo o buscar en una sesión?”
 - “Haz que mi cuadro de búsqueda solo busque en mis sesiones y páginas.”
 - “¿Puede el cuadro de búsqueda encontrar la página sobre hoteles en Lisboa que visité el mes pasado?” (en la app de escritorio: tu historial, marcadores y descargas, por sus palabras o por lo que son; los agentes no pueden verlos, solo los chats de IA que conservas)
 - “Pon Configuración primero entre las herramientas de la parte inferior de mi barra de iconos.”
-- “Pon Proyectos primero entre las secciones de mi barra de iconos.”
+- “Pon Proyectos como primera sección debajo de Archivos en mi computadora.”
 - “Pon mi proyecto Tesis primero entre los grupos de mi barra lateral.”
 - “¿Cuáles de mis proyectos creó Hydor a partir de mis sesiones de Claude Code y Codex?”
 - “¿Qué hay en mi bandeja de entrada?”

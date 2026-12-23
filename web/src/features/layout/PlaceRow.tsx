@@ -1,28 +1,28 @@
 import type { ReactNode } from 'react';
-import { cx } from '../../components/ui';
+import { LOCALE } from '../../i18n/locale';
 
-/**
- * One place in the list of a page's column (the Apps page's, the Files page's): a row with its icon, its name and how
- * many it holds, the open one marked. The same look in every column.
- */
-export function PlaceRow({ on, icon, label, count, onClick, mine }: { on: boolean; icon: ReactNode; label: string; count?: number; onClick: () => void; mine?: boolean }) {
+/** A destination in the Apps or Projects column. User-supplied and already localized names stay verbatim. */
+export function PlaceRow({ active, icon, label, title, count, onClick, literal }: {
+  active?: boolean;
+  icon: ReactNode;
+  label: string;
+  title?: string;
+  count?: number;
+  onClick: () => void;
+  literal?: boolean;
+}) {
   return (
     <button
       type="button"
+      data-nav-row
+      title={title}
+      aria-current={active ? 'page' : undefined}
       onClick={onClick}
-      aria-current={on ? 'true' : undefined}
-      className={cx('flex h-9 w-full min-w-0 items-center gap-2.5 rounded-lg px-2.5 text-left text-[13.5px] transition-colors', on ? 'bg-bg-2 font-medium text-fg' : 'text-fg-2 hover:bg-bg-1 hover:text-fg')}
+      className="flex min-w-0 items-center text-left"
     >
-      <span className="flex w-5 shrink-0 justify-center">{icon}</span>
-      <span translate={mine ? 'no' : undefined} className="min-w-0 flex-1 truncate">
-        {label}
-      </span>
-      {count !== undefined && count > 0 && <span className="tnum text-[12px] text-fg-3">{count}</span>}
+      <span data-nav-icon>{icon}</span>
+      <span translate={literal ? 'no' : undefined} className="min-w-0 flex-1 truncate">{label}</span>
+      {count != null && <span data-nav-count>{count.toLocaleString(LOCALE)}</span>}
     </button>
   );
-}
-
-/** A small label over a group of places (the Apps page's Kinds). */
-export function PlacesLabel({ children }: { children: ReactNode }) {
-  return <div className="px-2.5 pt-4 pb-1 text-[11.5px] font-medium tracking-wide text-fg-3 uppercase">{children}</div>;
 }

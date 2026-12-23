@@ -466,6 +466,21 @@ export function getRun(db: DB, id: string): RunRecord | null {
   return r ? toRun(r) : null;
 }
 
+/** On restart, recover a lost step link without loading every child's recipe. An app and its fallback agent share a path. */
+export function childrenByStep(db: DB, parent: string) {
+  type Child = { id: string; createdAt: number };
+  const children = new Map<string, Partial<Record<'app' | 'step', Child>>>();
+  // Keep the last attempt of each kind, even if it failed. Two attempts can start in the same millisecond.
+  const rows = db.prepare(`select id, step, source, created_at from app_runs
+    where parent = ? and step is not null and source in ('app','step') order by created_at, rowid`);
+  for (const r of rows.iterate(parent) as Iterable<{ id: string; step: string; source: 'app' | 'step'; created_at: number }>) {
+    const at = children.get(r.step) ?? {};
+    at[r.source] = { id: r.id, createdAt: r.created_at };
+    children.set(r.step, at);
+  }
+  return children;
+}
+
 export function runByKey(db: DB, key: string): RunRecord | null {
   const r = db.prepare('select * from app_runs where key = ? order by created_at desc limit 1').get(key) as RunRow | undefined;
   return r ? toRun(r) : null;

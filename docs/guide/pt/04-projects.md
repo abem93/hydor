@@ -34,7 +34,7 @@ Um projeto também pode reunir outros projetos. Isso é um **grupo**: veja [Reun
 
 ## Abrir os detalhes de um projeto
 
-Onde os detalhes de um projeto aparecem depende de onde você está. Na seção **Projetos** (a página Projetos ou a página de um projeto), eles são a página própria do projeto, no lugar da lista. De qualquer outro lugar (uma sessão, Configurações…), eles se abrem em uma janela sobre a página em que você está, que fica atrás, escurecida. Há várias maneiras de chegar a eles:
+Onde os detalhes de um projeto aparecem depende de onde você está. Na seção **Projetos** (a página Projetos ou a página de um projeto), eles são a página própria do projeto. De qualquer outro lugar (uma sessão, Configurações…), eles se abrem em uma janela sobre a página em que você está, que fica atrás, escurecida. Há várias maneiras de chegar a eles:
 
 - **Pela página Projetos**: clique no cartão de um projeto (veja [Encontrar todos os seus projetos](#find-all-your-projects)). A página do projeto se abre.
 - **Pela barra lateral**: na lista de sessões, clique no nome do projeto no cabeçalho dele. O menu ⋯ dele também tem **Detalhes do projeto**, como primeiro item.
@@ -51,7 +51,7 @@ A página e a janela mostram as mesmas coisas:
   - Na página do projeto, uma seta no canto superior esquerdo (**Todos os projetos**) vem primeiro.
   - À direita, **Nova sessão** começa uma sessão no projeto (no celular, a caneta) e **Mais** (⋯) tem o menu do projeto (veja [O menu do projeto](#the-projects-menu)).
   - A janela também tem ✕, que a fecha.
-- **Suas abas**: **Visão geral**, **Arquivos**, **Memória**, **Habilidades**, **Agentes**, **Regras** e **Configurações** (veja [Os detalhes de um projeto](#a-projects-details)).
+- **Suas abas**: **Visão geral**, **Arquivos**, **Jogo** (em projetos individuais), **Memória**, **Habilidades**, **Agentes**, **Regras** e **Configurações** (veja [Os detalhes de um projeto](#a-projects-details)).
 
 **Na página do projeto**, a seta volta para a página Projetos, e o botão Voltar do navegador também; não há ✕. A aba em que você está fica no endereço da página (`/projects/<id>/files`, `/projects/<id>/memory`…), então recarregar ou usar um link a mantém.
 
@@ -61,7 +61,7 @@ Uma pasta que você abre na aba **Arquivos** também fica no endereço, e Voltar
 
 ## Encontrar todos os seus projetos
 
-**Projetos** na barra de ícones (logo antes de **Arquivos**; no celular, na grade de ferramentas da gaveta da barra lateral) abre a página Projetos, ou vá para [/projects](/projects). Ela lista todos os projetos como cartões, na largura inteira da página, sem coluna ao lado da barra de ícones. O título mostra quantos são.
+Abra **Projetos** na barra de ícones ou acesse [/projects](/projects). No celular, procure o ícone nas ferramentas da barra lateral. Em uma tela larga, a lista continua ao lado do projeto aberto. Selecione o nome para abrir a **Visão geral** ou **Todos os projetos** para ver os cartões e as **Sessões recentes**. O número ao lado de cada nome indica quantas sessões o projeto tem.
 
 ![A página Projetos: um cartão para cada projeto, com suas sessões, arquivos, trabalho recente e o que custaram suas últimas semanas](images/projects-list.webp)
 
@@ -71,13 +71,13 @@ Uma pasta que você abre na aba **Arquivos** também fica no endereço, e Voltar
 
 Cada cartão mostra:
 
-- uma faixa na cor do projeto com sua marca e etiquetas: **Grupo** para um grupo, e **Do Claude Code** ou **Do Codex** para um projeto que o Hydor encontrou (veja [Projetos encontrados no Claude Code e no Codex](#projects-found-in-claude-code-and-codex));
+- **Grupo** para um grupo, e **Do Claude Code** ou **Do Codex** para um projeto que o Hydor encontrou (veja [Projetos encontrados no Claude Code e no Codex](#projects-found-in-claude-code-and-codex));
 - seu nome, do que ele trata (um grupo diz “Reúne” e os nomes de seus projetos) e sua pasta;
-- o que ele contém: suas sessões, documentos, habilidades e arquivos mantidos, e “Compartilhado com 2 pessoas” depois que você o compartilha;
+- **Sessões**, **Arquivos mantidos** e **Documentos** com suas quantidades. Selecione um número para abrir a lista de sessões, **Arquivos** ou **Memória** com o filtro de documentos. O cartão também mostra as habilidades do projeto e com quantas pessoas você o compartilha.
 - “2 em andamento” enquanto suas sessões estão trabalhando, e um ponto quando uma sessão terminou desde a última vez que você olhou;
 - quando ele esteve em atividade pela última vez, pequenas barras com as mensagens das últimas quatro semanas e quanto os tokens dessas semanas custariam a preços de API, como “$12,40” (aponte para ver quantos tokens são; veja [Como os custos são estimados](/guide/usage#how-costs-are-estimated)).
 
-Aponte para um cartão (em uma tela de toque eles ficam sempre visíveis) e **Nova sessão** começa uma sessão no projeto, e **Mais** (⋯) tem o menu do projeto:
+O lápis inicia uma sessão no projeto. **Mais** (⋯) abre o menu do projeto.
 
 - **Abrir a pasta em Arquivos** e, no app para computador, **Mostrar no Finder**, **Mostrar no Explorador de Arquivos** ou **Mostrar na pasta**.
 - **Só as sessões dele na barra lateral**.
@@ -175,7 +175,7 @@ Você começa uma sessão em um projeto a partir do próprio projeto, ou escolhe
 Há duas maneiras:
 
 - **A partir do projeto**: clique na caneta no fim do título dele na barra lateral, ou em **Nova sessão** no topo dos detalhes dele (em um celular, a caneta). A tela inicial se abre com o projeto escolhido e com o que você escolheu nele antes; se você ainda não escolheu nada ali, com o agente dele, quando houver um.
-- **A partir da tela inicial**: abra o chip de pasta na linha abaixo da caixa de mensagem. O menu dele tem duas listas curtas e um último item:
+- **Pela página inicial**, abra **Pasta** ou o projeto atual na caixa de mensagem. O menu tem duas listas curtas e um último item.
   - **Projetos**: os cinco em uso mais recente (e o escolhido, se não estiver entre eles), cada um com sua marca, seu nome e sua pasta. **Nova**, ao lado do título, cria um projeto e o escolhe.
   - **Pastas**: a pasta em uso e as que você usou por último.
   - **Nova pasta de tarefa**.
@@ -184,7 +184,7 @@ Há duas maneiras:
 
 Quando você escolhe um projeto, o chip mostra a marca e o nome dele no lugar de uma pasta, e a sessão trabalha na pasta do projeto.
 
-Em um projeto onde você ainda não escolheu nada, o chip **Agente** mostra o agente do próprio projeto, quando houver, com o programa, o modelo e as permissões que esse agente sugere, senão **Geral**; em um projeto onde você já escolheu, mostra o que você escolheu ali. Você ainda pode mudar qualquer um deles antes de começar. Depois digite sua mensagem e clique em **Início**.
+Se você ainda não fez uma escolha para um projeto, **Opções → Agente** mostra o agente do projeto, quando houver, ou **Geral**. O agente do projeto pode sugerir um programa, um modelo e permissões. Se você já fez uma escolha para esse projeto, ela é exibida. Você pode alterar essas configurações antes de digitar sua mensagem e clicar em **Início**.
 
 Cada projeto guarda suas próprias escolhas na tela inicial: programa, modelo, esforço, permissões, agente, memória, limite de gastos, **Confidencial** e **Novo worktree** (veja [O que a tela inicial lembra](/guide/sessions#what-the-start-page-remembers)). A tela inicial lembra o projeto para a sua próxima sessão, em qualquer dispositivo que você use. Para trabalhar fora dele de novo, escolha uma pasta ou **Nova pasta de tarefa** no mesmo menu. Se um projeto que você tinha escolhido for excluído, a tela inicial mantém a pasta dele, mas não o projeto.
 
@@ -209,7 +209,7 @@ Uma mensagem diz para onde ela foi, com **Desfazer**. Para mover várias sessõe
 
 ## Detalhes de um projeto
 
-Abra-os como descrito em [Abrir os detalhes de um projeto](#open-a-projects-details). As abas são **Visão geral**, **Arquivos**, **Memória**, **Pesquisa** (só em um projeto que tenha pesquisa: veja abaixo), **Habilidades**, **Agentes**, **Regras** e **Configurações**.
+Abra-os como descrito em [Abrir os detalhes de um projeto](#open-a-projects-details). As abas são **Visão geral**, **Arquivos**, **Jogo** (em projetos individuais), **Memória**, **Pesquisa** (só em um projeto que tenha pesquisa: veja abaixo), **Habilidades**, **Agentes**, **Regras** e **Configurações**. Na página do projeto, **Sessões** mostra as conversas mais recentes primeiro. **Arquivos** conta uma única vez cada item mantido e cada arquivo no primeiro nível da pasta do projeto.
 
 **Memória** e **Habilidades** têm uma contagem, exceto em um celular, onde as abas deixam as contagens de fora. Em um celular (ou em uma janela estreita), as abas que não cabem ficam em **Mais**, no fim da linha: toque nele para ver um menu com elas. Enquanto uma delas está aberta, o nome dela aparece ali no lugar de **Mais**. Cada aba aparece de imediato.
 
@@ -306,6 +306,18 @@ O que você guarda em uma sessão sem projeto fica com essa conversa (veja [Guar
 
 Para adicionar arquivos de outros lugares do app, use **Adicionar a um projeto** na página Arquivos, na janela de um arquivo ou nos cartões de arquivo de um agente: um arquivo é copiado para a pasta do projeto (ou para uma pasta que você escolher dentro dela), e uma pasta passa a fazer parte das que ele usa (veja [Adicionar arquivos a um projeto](/guide/files-git#add-files-to-a-project)).
 
+### Jogo
+
+Abra **Jogo** em um projeto individual. O Hydor procura motores de jogos e versões para navegador nos arquivos do projeto. Você pode conectar um editor em **Ferramentas**. Se quiser usar um serviço pago, pode configurá-lo separadamente.
+
+O plugin **Game development** vem ativado por padrão. Suas habilidades ficam disponíveis automaticamente para os agentes. Ao iniciar o agente, o Hydor carrega as ferramentas MCP do plugin se você pediu ao agente para criar um jogo ou se o Hydor identificou o projeto atual como um projeto de jogo. Se você desativar ou remover o plugin em **Plugins**, o Hydor mantém sua escolha.
+
+- Em **Reproduzir**, abra uma versão para navegador ou crie um jogo de exemplo em HTML com Phaser (2D) ou Three.js (3D). Cada exemplo carrega seu motor pela CDN do jsDelivr. Use **Salvar alterações** para manter a velocidade e a semente do exemplo. Você pode desfazer a alteração enquanto a prévia estiver aberta.
+- Quando o jogo informa seu estado, você pode pausar e avançar quadro a quadro. Clique em **Gravar** para gravar seus comandos, jogue e depois clique em **Parar de gravar** e **Salvar teste**. Restaurar um ponto de controle recupera apenas o estado do jogo em execução.
+- Em **Testes**, reproduza um teste salvo na versão original do jogo para ver se os objetos da cena correspondem aos da gravação no último quadro.
+- Em **Recursos**, visualize modelos glTF ou GLB com recursos incorporados, divida uma folha de sprites em quadros e sobreponha o quadro anterior como referência. Você também pode testar shaders de fragmentos e reproduzir áudio ou vídeo. Nas cenas e nos prefabs do Godot e do Unity em formato de texto, selecione um objeto para ver as propriedades.
+- Em **Design**, crie ou abra `GAME.md` para registrar os controles, as referências visuais e os objetivos dos testes de jogo.
+
 ### Memória
 
 O que o projeto lembra, em uma só lista: as notas dele, os artigos da wiki dele, os documentos dele e as descobertas dele. Uma caixa de busca no alto procura em tudo de uma vez, **Adicionar** inclui uma nota, arquivos ou uma pasta para manter atualizada, e os chips **Todos**, **Notas**, **Wiki**, **Documentos** e **Descobertas** estreitam a lista.
@@ -389,7 +401,7 @@ Um projeto pode ter um agente feito para ele, com **Um agente para ele** ao cria
 | Imagens e vídeos | um designer |
 | Slides | um apresentador |
 
-Ele leva o nome do projeto ("Engenheiro da Loja"), trabalha só no projeto e na pasta dele e, a menos que o projeto indique outro agente, as sessões do projeto começam com ele. Altere-o como qualquer agente seu. Quando você cria um projeto pela página inicial, o chip **Agente** muda para este agente assim que ele fica pronto, a menos que você tenha escolhido outro agente nesse meio-tempo.
+O agente recebe o nome do projeto (“Engenheiro da loja”) e trabalha apenas nele e na sua pasta. Novas sessões do projeto começam com ele, a menos que o projeto indique outro. Altere-o como qualquer outro agente seu. Ao criar um projeto pela página inicial, **Opções → Agente** seleciona o agente do projeto assim que ele fica pronto, a menos que você tenha escolhido outro enquanto isso.
 
 ### Regras
 
@@ -1071,6 +1083,7 @@ As ferramentas de conhecimento nunca trazem os documentos de outro projeto, nem 
 
 ## Peça a um agente
 
+- “Reproduza meu teste salvo e diga quais objetos da cena mudaram no último quadro.”
 - “Crie um projeto chamado Impostos 2026 para meus recibos e minha declaração de imposto de renda. As sessões dele devem começar como Pesquisador, e todos os agentes nele devem saber que os valores estão em EUR.”
 - “Crie um projeto chamado Loja para o meu código em ~/code/shop.”
 - “O que o meu projeto Tese guarda nos arquivos dele? Mova a planilha de acompanhamento de leituras para dentro dele.”
@@ -1079,7 +1092,7 @@ As ferramentas de conhecimento nunca trazem os documentos de outro projeto, nem 
 - “Quais dos meus projetos vieram do Claude Code ou do Codex?”
 - “Mova minha sessão sobre os formulários de imposto para o projeto Impostos 2026.”
 - “Tire estas três sessões do projeto delas.”
-- “Abra a página Projetos e ordene meus projetos pelo maior número de sessões.”
+- “Abra Projetos e me mostre as sessões mais recentes do meu projeto Tese.”
 - “Qual dos meus projetos está há um mês sem nenhuma sessão?”
 - “Compartilhe meu projeto Tese com qualquer pessoa que tenha o link, só para visualização, por uma semana.”
 - “Dê à conta da Maria acesso de edição ao meu projeto Tese.”

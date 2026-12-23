@@ -1,0 +1,257 @@
+/* Size against the monitor pane, including on a desktop with a narrow window. */
+.monitor-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  container: monitor / inline-size;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.monitor-content {
+  max-width: 1280px;
+  margin: auto;
+  padding: 16px 24px calc(24px + var(--safe-bottom));
+}
+.monitor-host {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-bottom: 12px;
+  color: var(--fg-3);
+  font-size: 12.5px;
+}
+.monitor-host span:first-child { color: var(--fg-2); font-weight: 560; }
+.monitor-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  color: var(--err);
+  font-size: 13px;
+}
+.monitor-empty { color: var(--fg-3); padding-block: 12px; font-size: 13px; }
+.monitor-panels :is(button, a, input) { scroll-margin-top: 120px; }
+.monitor-content :is(button, a, section):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Equal widths for four or five readings. Reserve the trend's space while the first samples arrive. */
+.monitor-readings { display: flex; gap: 8px; }
+.monitor-readings button {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  text-align: left;
+}
+.monitor-readings button:hover { border-color: var(--line-2); background: var(--bg-1); }
+.monitor-readings button[aria-current] { border-color: var(--accent); background: var(--accent-soft); }
+.monitor-label {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-2);
+  font-size: 12.5px;
+  font-weight: 520;
+}
+.monitor-label svg { flex: none; color: var(--fg-3); }
+.monitor-label svg:last-child { margin-left: auto; }
+.monitor-readings button:is(:hover, [aria-current]) .monitor-label,
+.monitor-readings button:is(:hover, [aria-current]) .monitor-label svg { color: var(--accent); }
+.monitor-readings strong { font-size: clamp(17px, 1.9cqi, 22px); font-weight: 610; line-height: 1.35; letter-spacing: -.025em; }
+.monitor-readings :is(strong, .monitor-sub) svg { display: inline; vertical-align: -.05em; margin-right: 2px; }
+.monitor-trend { grid-area: 2 / 2; min-width: 0; overflow: hidden; }
+.monitor-sub { grid-column: 1 / -1; font-size: 11.5px; color: var(--fg-3); }
+
+/* Keep every destination visible when scrolling past the summary, including with a phone keyboard open. */
+.monitor-nav {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  padding-block: 12px;
+  background: var(--bg);
+}
+.monitor-nav button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9px;
+  min-height: 38px;
+  padding: 4px;
+  color: var(--fg-2);
+  font-size: 13px;
+  font-weight: 510;
+}
+.monitor-nav svg, .monitor-card > header svg { flex: none; }
+.monitor-nav button:hover { background: var(--bg-2); color: var(--fg); }
+.monitor-nav button[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 640; }
+
+.monitor-panels, .monitor-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.monitor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.monitor-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.monitor-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.monitor-card[data-monitor-panel]:focus { border-color: var(--accent); }
+.monitor-card > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 28px;
+  margin-bottom: 12px;
+  color: var(--fg-3);
+  font-size: 12.5px;
+}
+.monitor-card > header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 610;
+  line-height: 1.4;
+  color: var(--fg);
+}
+.monitor-card > header h2 svg { color: var(--fg-3); }
+.monitor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  color: var(--accent);
+  font-weight: 520;
+  text-align: left;
+}
+.monitor-link:hover { text-decoration: underline; }
+.monitor-interface {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 100px));
+  align-items: center;
+  gap: 8px;
+  padding-block: 6px;
+  font-size: 12.5px;
+}
+.monitor-interface + .monitor-interface { border-top: 1px solid var(--line); }
+.monitor-interface span { justify-content: end; }
+.monitor-gpu-stats, .monitor-sensors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 8px 24px;
+}
+.monitor-gpu-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 152px), 1fr)); gap: 12px 16px; margin-top: 12px; }
+.monitor-kernel { display: flex; align-items: center; gap: 12px; padding-block: 8px; }
+.monitor-notebook { flex: 1; min-width: 0; text-align: left; }
+
+.monitor-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 9px;
+  background: var(--bg-1);
+  color: var(--fg-3);
+}
+.monitor-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.monitor-search input { flex: 1; min-width: 0; font-size: 13px; color: var(--fg); outline: none; }
+.monitor-search input::placeholder { color: var(--fg-3); }
+.monitor-table { width: 100%; text-align: right; font-size: 12.5px; }
+.monitor-table th { color: var(--fg-3); font-size: 12px; font-weight: 510; }
+.monitor-table tr { position: relative; }
+.monitor-table tbody tr { border-top: 1px solid var(--line); }
+.monitor-table :is(td, th) { padding: 8px 0 8px 16px; white-space: nowrap; }
+.monitor-table :is(td, th):first-child {
+  width: 100%;
+  max-width: 0;
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+}
+.monitor-table :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  font-weight: 520;
+  text-align: left;
+  width: 100%;
+}
+.monitor-table :is(button, a)::after { content: ''; position: absolute; inset: 0; }
+.monitor-table tr:has(:is(button, a)):is(:hover, :focus-within) { background: var(--bg-1); }
+.monitor-table :is(button, a) svg { flex: none; color: var(--fg-3); }
+.monitor-table [aria-expanded=true] svg { transform: rotate(90deg); }
+.monitor-table .monitor-wide { color: var(--fg-3); }
+.monitor-narrow { display: none; }
+.monitor-table .monitor-command td { background: var(--bg-1); padding-inline: 8px; }
+.monitor-command code { display: block; font-size: 12px; margin-top: 4px; white-space: pre-wrap; color: var(--fg-2); }
+
+@container monitor (width < 1050px) {
+  .monitor-sub { display: none; }
+}
+@container monitor (width < 850px) {
+  .monitor-readings button { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 10px; }
+  .monitor-trend { grid-area: auto; }
+  .monitor-nav svg { display: none; }
+}
+@container monitor (width < 760px) {
+  .monitor-content { padding: 12px 16px calc(20px + var(--safe-bottom)); }
+  .monitor-grid { grid-template-columns: minmax(0, 1fr); }
+  .monitor-nav button { min-height: 44px; }
+  .monitor-readings { flex-wrap: wrap; }
+  .monitor-readings button { flex-basis: 42%; grid-template-columns: auto minmax(0, 1fr); gap: 4px 8px; }
+  .monitor-readings:has(> :nth-child(5)) button:nth-child(-n+3) { flex-basis: 28%; }
+  .monitor-trend { grid-area: 2 / 2; }
+  .monitor-table :is(td, th) { padding-left: 8px; }
+  .monitor-wide { display: none; }
+  .monitor-narrow { display: block; color: var(--fg-3); font-size: 11.5px; }
+}
+@container monitor (width < 640px) {
+  .monitor-content { padding-inline: 12px; }
+  .monitor-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 8px; }
+  .monitor-nav button { font-size: 12.5px; }
+  .monitor-card { padding: 12px; }
+  .monitor-panels, .monitor-grid { gap: 8px; }
+  .monitor-link, .monitor-card [data-seg] { min-height: 36px; }
+  .monitor-kernel { flex-wrap: wrap; gap: 8px; justify-content: end; }
+  .monitor-notebook { flex-basis: calc(100% - 16px); }
+  .monitor-search { min-height: 44px; }
+  .monitor-search input { font-size: 16px; }
+  .monitor-table td:not(:first-child) { white-space: normal; overflow-wrap: normal; }
+  .monitor-table th:not(:first-child) { white-space: normal; hyphens: auto; overflow-wrap: break-word; }
+}
+@container monitor (width < 480px) {
+  .monitor-readings button { padding: 8px; }
+  .monitor-label { gap: 4px; font-size: 12px; }
+  .monitor-label svg:last-child { display: none; }
+  .monitor-table { font-size: 12px; }
+  .monitor-table th { font-size: 11.5px; }
+  .monitor-table :is(button, a) { gap: 4px; }
+  .monitor-interface { grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 82px)); gap: 4px; font-size: 12px; }
+}
+@container monitor (width < 370px) {
+  .monitor-label svg { display: none; }
+  .monitor-readings button { grid-template-columns: minmax(0, 1fr); }
+  .monitor-trend { grid-area: auto; }
+  .monitor-table :is(td, th) { padding-left: 4px; }
+}

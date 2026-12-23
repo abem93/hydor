@@ -137,7 +137,7 @@ async function marksFor(t: Tab, marks: Marked[]): Promise<StepMark[]> {
   return marks.filter((m, i) => i === marks.length - 1 || (m.loader === t.loaderId && Math.abs(m.scrollY - y) < 4)).map(({ scrollY: _y, loader: _l, ...m }) => m);
 }
 
-/** The agent's pointer goes to a place on the page and acts there: in the live view (gliding there first while someone watches), and on the step's picture. */
+/** Show the target in the live view and on the step's picture. */
 async function aim(b: SessionBrowser, t: Tab, p: { x: number; y: number; act: PointerAct; box?: { x: number; y: number; w: number; h: number }; dir?: Way }, marks: Marked[]) {
   const shown = await b.pointAt(t, p);
   const { glide: _g, keys: _k, ...mark } = shown;
@@ -147,7 +147,7 @@ async function aim(b: SessionBrowser, t: Tab, p: { x: number; y: number; act: Po
 
 /**
  * The agent's pointer to an element it clicks or points at: the point to act on, or why it can't. When the pointer
- * glided there, the element is found again after, since the page may have moved meanwhile (the click goes where it is).
+ * moves, recheck the element before clicking in case the page moved in the meantime.
  */
 async function aimAt(b: SessionBrowser, t: Tab, ref: ElRef, act: PointerAct, marks: Marked[]): Promise<{ x: number; y: number } | { error: string }> {
   const p = await t.point(ref);
@@ -320,9 +320,11 @@ export async function act(ctx: OpCtx, raw: unknown, screenshot: boolean): Promis
   if (typeof steps === 'string') return { text: steps, isError: true };
   const b = browserOf(ctx.key);
   if (!b || !b.active) return { text: 'The browser is not open: start with browser_open.', isError: true };
+  const takeovers = b.takeovers;
   const turned = await gate(b);
   if (turned) return { text: turned };
   const t0 = b.active;
+  if (!t0 || t0.closed) return { text: 'The tab closed. Read the page again before acting.', isError: true };
   return t0.run(async () => {
     const lines: string[] = [];
     const marks: Marked[] = [];
@@ -330,7 +332,21 @@ export async function act(ctx: OpCtx, raw: unknown, screenshot: boolean): Promis
     let ran = 0;
     const started = Date.now();
     for (const [i, s] of steps.entries()) {
-      const t = b.active!;
+      // Never resume a stale list of actions when the user hands the browser back.
+      if (b.driver === 'user' || b.asks.some((a) => a.kind !== 'local')) {
+        b.turnedAway = true;
+        stop = 'The browser is waiting for the user. Wait for handoff, then read the page again.';
+        break;
+      }
+      if (b.takeovers !== takeovers) {
+        stop = 'The user took over and handed the browser back. Read the updated page before continuing.';
+        break;
+      }
+      const t = b.active;
+      if (!t || t !== t0 || t.closed) {
+        stop = 'The active tab changed.';
+        break;
+      }
       if (t.dialog) {
         stop = dialogNote(t);
         break;
@@ -355,15 +371,28 @@ export async function act(ctx: OpCtx, raw: unknown, screenshot: boolean): Promis
         stop = r.stop;
         break;
       }
-      await t.settle(s.action === 'wait' ? 500 : 4000);
+      const next = steps[i + 1];
+      const nextField = next?.id !== undefined ? known.get(b.key)?.get(next.id) : undefined;
+      const light = s.action === 'type' && !s.enter && !s.secret && el && !el.sensitive &&
+        next?.action === 'type' && next.id !== s.id && !next.secret && !next.enter && nextField && !nextField.sensitive;
+      if (light) await t.lightReady();
+      else await t.settle(s.action === 'wait' ? 500 : 4000);
       if (t.dialog) {
         stop = dialogNote(t);
         break;
       }
       // A step that changed the page ends the list: the agent looks before going on.
-      const now = b.active!;
+      const now = b.active;
+      if (!now || now.closed) {
+        stop = 'The tab closed.';
+        break;
+      }
       if (now !== before.tab) {
         stop = `A new tab opened (${shownUrl(now.url)}); the browser is on it now.`;
+        break;
+      }
+      if (b.tabs.length !== before.tabs) {
+        stop = 'The tabs changed.';
         break;
       }
       if (t.loaderId !== before.loader || t.url !== before.url) {
@@ -372,8 +401,11 @@ export async function act(ctx: OpCtx, raw: unknown, screenshot: boolean): Promis
       }
     }
     if (stop && ran < steps.length) stop += ` Step${steps.length - ran > 1 ? `s ${ran + 1}–${steps.length}` : ` ${ran + 1}`} did not run.`;
-    const t = b.active!;
+    const t = b.driver === 'user' || b.asks.some((a) => a.kind !== 'local') || b.active?.closed ? null : b.active;
     const head = await step(b, t, `ran ${ran} of ${steps.length} step${steps.length > 1 ? 's' : ''}.`, marks);
+    if (!t) {
+      return { text: [head, ...lines, stop || 'The browser is no longer under your control.'].join('\n') };
+    }
     const body = t.dialog ? '' : await pageState(b, t, ctx);
     const img = screenshot && !t.dialog ? await labeled(b, t, ctx) : null;
     return { text: [head, ...lines, ...(stop ? [stop] : []), ...(body ? ['', body] : [])].join('\n'), images: img ? [img] : undefined };

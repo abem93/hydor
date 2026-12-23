@@ -32,13 +32,13 @@ Um app reúne tudo de que uma tarefa precisa, exceto os detalhes que mudam a cad
 - **A resposta**: os campos do resultado (um resumo, uma lista, uma tabela) que o agente preenche ao terminar. Um app sem campos de resposta devolve a resposta do agente.
 - **Quem faz**: o agente, o modelo ou nível dele, o modo e as ferramentas que ele pode usar.
 
-Cada vez que você executa um app, o Hydor começa uma sessão com a tarefa preenchida. O agente trabalha do início ao fim sem parar para perguntar nada: ele faz suposições sensatas e diz quais foram. Essa passagem única se chama **execução**. Depois você pode pedir alterações no resultado, e o agente entrega uma versão atualizada.
+Sempre que você envia o formulário, o Hydor começa uma **execução**. Ela pode realizar uma tarefa ou seguir vários passos. Algumas execuções fazem uma pausa para aguardar sua resposta ou aprovação. Quando o resultado estiver pronto, você pode pedir alterações na mesma execução.
 
 Abra a página Apps pelo bloco **Apps** na barra de ícones, ou acesse [/apps](/apps). No celular, a barra lateral é uma gaveta: abra-a primeiro. Você também pode encontrar qualquer app, seu ou pronto, digitando o nome dele na caixa de busca (Ctrl+K, ⌘K no Mac).
 
 ## Conheça a página Apps
 
-No computador, a página tem uma coluna ao lado da barra de ícones, como as Configurações. No topo ficam o logotipo do Hydor, **Novo app** e **Ocultar barra lateral** (Ctrl+B; **Mostrar barra lateral** a traz de volta). Abaixo ficam os lugares da página, cada um com o número de apps que contém e o lugar aberto marcado.
+No computador, a coluna **Biblioteca** ao lado da barra de ícones mostra a seção aberta e o número de apps. No topo, **Novo app** abre o menu de criação. Use **Ocultar barra lateral** e **Mostrar barra lateral** (Ctrl+B) para ocultar ou exibir a coluna.
 
 ![A página Apps: a coluna de lugares à esquerda, a caixa de busca e seus próprios apps à direita](images/apps-places.webp)
 
@@ -52,10 +52,8 @@ No computador, a página tem uma coluna ao lado da barra de ícones, como as Con
 Os lugares da coluna:
 
 - **Todos os apps**: a página inteira, como descrito abaixo.
-- **Fixados**, **Usados recentemente** e **Seus próprios apps**: cada um mostra apenas essa parte.
-  - **Fixados** e **Usados recentemente** aparecem quando passam a ter algo.
-  - **Seus próprios apps** sempre aparece, com **Criar um app**.
-- **Tipos**: um rótulo sobre uma linha para cada tipo de app com sua contagem (**Pesquisa**, **Planejando**, **Compras**, **Trabalho**, **Escrita**, **Aprendizado**, **Construir**, **Clima**, **Esportes**, **Comida**, **Diversão**, **Laboratório** e assim por diante, quando há dois ou mais). Um tipo mostra os apps desse tipo, os seus e os prontos.
+- **Favoritos** mostra os apps fixados, **Recentes** os que você executou há pouco e **Seus próprios apps** os que você criou ou adicionou. As três seções aparecem mesmo vazias.
+- Em **Categorias**, você vê quantos apps há em cada categoria. Escolha **Pesquisa**, **Compras** ou outra categoria para ver seus apps junto com os apps prontos.
 - **Apps web**: os apps web que você criou ou adicionou ([Um app web em palavras simples](#a-web-app-in-plain-words)).
 - **Apps conectados**, depois de uma linha: os serviços que todo agente pode usar, conectados uma só vez, com as chaves que eles usam ([Abrir Apps conectados](/guide/connections#open-connected-apps)). A linha dele os conta.
 
@@ -66,42 +64,35 @@ O lugar fica no endereço, então um link o abre:
 - `/apps?place=web`
 - `/apps/connected`
 
-No topo da página, uma linha mostra o nome do lugar à esquerda (**Todos os apps**, **Fixados**, **Pesquisa**, **Apps conectados**) e a caixa de busca à direita. Ao lado fica o que esse lugar oferece: a ordenação de **Seus próprios apps**, ou **Últimas execuções** de **Usados recentemente**. Ao escolher outro lugar, a caixa de busca é esvaziada.
-
-Em uma janela estreita e no celular não há coluna. A página tem o título **Apps**, com duas abas, **Apps de agentes** e **Apps conectados**, cada uma contando o que tem. **Novo app** fica no topo de **Apps de agentes**, e os tipos são chips abaixo da linha com o título.
+No celular ou em uma janela estreita, use o menu abaixo de **Apps** para acessar as mesmas seções, incluindo **Apps web** e **Apps conectados**. **Novo app** continua no topo.
 
 **Todos os apps**, de cima para baixo (os outros lugares mostram apenas a sua parte, sob a mesma linha):
 
-- **Encontre um app: clima, receitas, uma viagem…**: uma caixa que encontra qualquer app enquanto você digita, pelo nome, pelo tipo ou pelo que ele faz.
+- Busque na seção atual por tarefa, nome, categoria, pergunta, campo do resultado ou título de página. Ao mudar de seção, a busca é limpa. Em **Todos os apps**, a busca abrange toda a biblioteca.
   - Cada palavra digitada precisa corresponder a algo, e um plural encontra o singular: “receitas” encontra um app de receita.
   - Ela procura entre os seus, os prontos, os que você desinstalou e os blocos de construção, com a melhor correspondência primeiro.
   - Enter abre o primeiro; Esc limpa a caixa.
-  - Ela fica à direita da linha com o título da página (**Todos os apps**, ou o lugar escolhido), e permanece no topo enquanto a página rola.
-  - No lugar de um tipo, ela procura entre os apps desse tipo; nos outros, entre todos.
-  - Sem a coluna, abaixo dela, um chip para cada tipo de app mostra quantos ele tem (**Todos** primeiro, depois os tipos dos apps prontos), para mostrar um só tipo.
-- **Fixados**: os apps que você mais usa, como blocos grandes na ordem que você definiu, cada um a um toque de abrir.
+- **Favoritos** aparece primeiro. Selecione **Usar** para abrir o formulário ou a página de um app. Toque no alfinete no canto superior direito do cartão para adicionar o app aos favoritos ou removê-lo.
   - **Fixar no topo**, no **Mais** (⋯) do cartão de um app ou no menu **Mais** da página dele, o coloca aqui, e **Desafixar** ali o tira.
   - Arraste um bloco para movê-lo (no celular, pressione e segure primeiro), ou use o **Mais** (⋯) do bloco: **Desafixar**, **Mover para a esquerda** e **Mover para a direita**.
   - Até 12 apps; o app os guarda, então todos os dispositivos mostram os mesmos.
-- **Usados recentemente**: os apps que você executou há pouco, cada um uma vez, o mais recente primeiro (até 8).
+- **Recentes**: os apps que você executou há pouco, cada um uma vez, o mais recente primeiro (até 8).
   - Conta as execuções feitas pelo formulário, pela página ou tela do próprio app, ou executadas para você por um agente em um chat.
   - Cada cartão diz o que foi pedido por último, em que pé está essa execução e quando.
   - Seus botões: **Abrir o resultado** (um app com visualização própria abre na página dele), **Responder** enquanto espera por você, **Acompanhar** enquanto trabalha, ou **Abrir a execução** quando falhou ou foi interrompida; e **Executar de novo**, que abre o formulário preenchido com as mesmas respostas.
   - **Últimas execuções**, ao lado do título, desdobra suas últimas execuções (até seis) como uma lista. Antes de você usar um app, elas são a parte, sob esse nome.
   - As execuções a partir de linhas de um CSV e de páginas públicas ficam fora dessa lista, sob o app delas. O mesmo vale para as de um app que abre em página própria (Explore), que mostra as últimas execuções ali.
-  - Até você fixar um, uma linha diz para fixar os que você mais usa pelo menu ⋯ deles.
-- **Começar com**: antes de você executar qualquer app, quatro apps prontos que a maioria das pessoas usa (**Previsão do tempo**, **Planejador de viagens**, **Cozinhe com o que você tem** e **Comparar produtos**), cada um a um clique do formulário, com uma linha sobre o que são apps e **Saiba mais** ([O que é um app](#what-an-app-is)).
-- **Seus próprios apps**: os que você criou ou instalou a partir de um arquivo, com a contagem, e o bloco **Criar um app**, que abre [O que você quer criar?](#choose-what-to-make). A partir de quatro apps seus, o botão ao lado do título os ordena por **Mais usados**, **De A a Z** ou **Mais recentes**; este dispositivo lembra sua escolha.
-- **Apps prontos**: os que vêm com o Hydor, instalados, sob os tipos deles (**Pesquisa**, **Planejando**, **Compras**, **Clima**, **Esportes**, **Comida**, **Diversão** e os demais): execute um ou faça dele o seu para alterá-lo.
+- Antes da primeira execução, **Começar com** oferece até quatro apps instalados, como **Previsão do tempo** e **Planejador de viagens**. Os apps fixados ficam em **Favoritos**. **Saiba mais** abre [O que é um app](#what-an-app-is).
+- Em **Seus próprios apps**, você vê os apps que criou ou instalou a partir de um arquivo. Você também pode [escolher o que criar](#choose-what-to-make). Se tiver quatro apps próprios ou mais, use o botão ao lado do título para ordenar por **Mais usados**, **De A a Z** ou **Mais recentes**. Este dispositivo lembra sua escolha.
+- Os apps prontos são agrupados pelo que você quer fazer, como **Planejar uma viagem ou um passeio**. Use as categorias da biblioteca para filtrar a lista. Cada cartão mostra uma prévia das páginas que você pode abrir no resultado.
 
 Todo cartão, inclusive os seus, tem o mesmo tamanho. Ele mostra:
 
 - o ícone, o nome e o que o app faz;
-- o que ele pede (as perguntas do formulário, ou **Pronto para executar**);
 - pequenas marcas (aponte para uma para ver o texto): a resposta abre em uma visualização própria, com mapas, gráficos e tabelas; funciona em chats, então você pode pedir o que ele faz em qualquer sessão e o agente o executa ali; precisa de uma chave que o app ainda não tem; **Público** quando a página pública está aberta;
 - **Não instalado** ou **Bloco de construção**, quando for o caso, e quando foi executado pela última vez.
 
-O **Mais** dele (⋯, no canto superior direito; no computador aparece quando você aponta para o cartão) tem **Abrir**, **Fixar no topo** (ou **Desafixar**) e **Baixar como arquivo**. Quando nada corresponde ao que você digitou, a página diz “Nenhum app faz isso ainda”, com **Descreva para um agente**, que inicia o Criador de apps com suas palavras.
+Em **Mais** (⋯), no canto inferior direito, você encontra as perguntas do formulário e as opções **Abrir**, **Fixar no topo** ou **Desafixar** e **Baixar como arquivo**. Se não encontrar nada em **Todos os apps**, **Descreva para um agente** inicia o Criador de apps com suas palavras.
 
 Abaixo deles:
 
@@ -169,7 +160,7 @@ Estes vêm com o Hydor, já instalados: estão entre **Seus apps** desde o iníc
   - A tela dele tem **Visão geral** (os objetivos e os materiais para marcar conforme você os prepara), **Linha do tempo** (a aula como uma faixa só, cada atividade tão larga quanto seus minutos, depois cada atividade), **Apoio e verificações** e **Plano completo** (com **Copiar o plano**).
   - **Ensinado em** define o idioma da aula, dos materiais impressos e dos títulos do plano (se ficar vazio, é o seu idioma). **Alunos**, **Duração em minutos**, **Configuração**, **Com o que você tem para trabalhar** e **Ensinado em** partem da sua última resposta.
 - **Estúdio de podcast**: uma conversa de podcast entre duas pessoas sobre o que dizem as fontes de um projeto. Dura de 2 a 15 minutos e você pode ouvir no Hydor ou baixar em MP3.
-  - Com o plugin incluído **Podcast Studio**, o app lê as notas, os textos e as páginas da web da pasta `podcast/` do projeto selecionado, ou usa o conhecimento indexado próprio desse projeto. O conhecimento indexado exclui projetos compartilhados e de membros. Se o tema estiver vazio, seleciona trechos de vários documentos indexados do projeto; arquivos longos fornecem apenas excertos limitados. O roteiro usa somente essas fontes, e a geração para se nenhuma fonte for aproveitável.
+  - Com o plugin incluído **Podcast Studio**, o Hydor extrai texto de arquivos `.txt`, `.md` e `.html`, além de arquivos PDF, Office e OpenDocument, na pasta `podcast/` do projeto selecionado. Antes de **Executar**, o formulário estima o texto legível sem chamar uma IA. Se fontes e instruções couberem, o redator recebe o texto completo. Caso contrário, o modelo auxiliar do Hydor lê material longo em partes e o condensa em notas por arquivo focadas no tema, o que pode usar mais tempo e processamento do modelo. Não há limite fixo de caracteres no total. Os limites de segurança de quantidade de arquivos e bytes permanecem. Só arquivos que não podem ser lidos ou condensados são ignorados, com o motivo no aplicativo. O Hydor usa os demais arquivos. Se nenhum for legível, o processo para. O conhecimento indexado continua usando trechos selecionados e exclui projetos compartilhados e de membros.
   - Você escolhe o **Comprimento** (2, 3, 5, 10 ou 15 minutos), o público em **Para quem é** (de crianças de 6 a 9 anos a pesquisadores) e a **Expressividade (de 0 a 10)** (0 para uma conversa calma e direta, 3 amigável e natural, 6 animada com discordâncias respeitosas e 10 muito animada). Você também escolhe o **nome** e a **voz** de cada pessoa e decide se quer **Gerar também o áudio**. O Gemini TTS oferece 30 vozes com indicação de gênero. Se deixar um nome em branco, o app sorteia um que combine com a voz.
   - Antes de aprovar o áudio, você revisa o roteiro completo. Com sua aprovação ou com **Aprovar o roteiro automaticamente** ativado, as falas exatas, as vozes e as instruções de interpretação são enviadas ao Gemini TTS pelo OpenRouter, o que pode gerar cobrança. Os documentos de origem nunca são enviados ao TTS.
   - Episódios longos são gerados em partes de cerca de 25 falas e reunidos em um único MP3, sempre com as mesmas duas vozes.
@@ -254,14 +245,14 @@ Eles escrevem no idioma que você usa:
 - **Plano de economia**: como alcançar uma meta de economia até uma data: o que guardar a cada mês com os juros somados, o saldo crescendo em um gráfico e quando você chegaria economizando 20% a mais ou a menos.
   - Informe a moeda como símbolo ou código (EUR).
   - A tela dele tem **O plano** (**Economizar 50 a mais por mês** ou **Economizar 50 a menos**, quando você informou um valor), **Mês a mês** (os marcos e cada mês) e **Dicas**.
-- **Criar gráficos dos meus dados**: uma planilha, um CSV ou números colados, transformados em até três gráficos do tipo que mais combina, com o que mostram em poucas frases.
+- **Criar gráficos dos meus dados** transforma uma planilha, um CSV ou os números que você colar em até três gráficos e explica em poucas frases o que eles mostram. O app avisa quando a análise usa apenas as primeiras 2.000 linhas ou um gráfico mostra apenas os primeiros 300 pontos.
   - Os números são lidos do jeito que a coluna os escreve (“12,5”, “1.234,56”, “1,234.56”) e as datas no seu idioma.
   - A tela dele tem **Gráficos**, **O que os dados mostram** (cada conclusão, para copiar) e **Os dados** (as colunas resumidas e **Fazer outra pergunta sobre estes dados**).
 - **Um assunto como linha do tempo**: qualquer assunto como uma linha do tempo, lido da Wikipedia: seus momentos-chave com datas (até trinta **Em detalhes**), suas eras e a história resumida.
   - A tela dele tem **A linha do tempo** (mostre uma vertente; **Me teste sobre isso** inicia um quiz sobre o assunto) e **Em um gráfico** (os momentos por ano, os pontos de virada maiores e as eras).
 - **Explorar um lugar**: o que há ao redor de qualquer lugar (uma cidade, um bairro ou um ponto turístico), em um mapa.
-  - Os tipos de lugar que você cita em **O que você gosta** (parques para cães, cafés, parquinhos…) vêm primeiro, do OpenStreetMap, depois os pontos turísticos mais conhecidos da Wikipedia e do Wikidata, depois museus, parques e marcos, cada um com uma imagem e uma linha, com o melhor para você destacado e posto em ordem de caminhada. Se você não citar nada, ele trabalha só a partir dos pontos turísticos.
-  - A tela dele tem **A caminhada** (as paradas numeradas e ligadas no mapa, cada uma para marcar como vista; **O clima por lá**) e **Tudo ao redor** (mostre um tipo).
+  - Primeiro aparecem os tipos de lugar que você indicar em **O que você gosta** (parques para cães, cafés, parquinhos…), com dados do OpenStreetMap. Em seguida vêm os pontos turísticos mais conhecidos da Wikipédia e do Wikidata e, por fim, os museus, parques e monumentos. Cada lugar tem uma imagem e uma breve descrição. As paradas que você escolher são ordenadas pela distância em linha reta de uma à outra. Se você não indicar nada, o app usa apenas os pontos turísticos.
+  - Em **Paradas**, você vê as paradas numeradas e ligadas no mapa. Pode marcar cada uma como visitada e consultar **O clima por lá**. Em **Tudo ao redor**, você pode mostrar um só tipo de lugar.
 
 **Os apps para pesquisa e laboratório**
 
@@ -377,14 +368,14 @@ A página dele diz "Você desinstalou este app", também com **Instalar**.
 
 ## Executar um app
 
-1. Abra o app pela página Apps ou pela caixa de busca. No topo, a página diz o que ele faz, com **Suas respostas** (o formulário) logo abaixo e, ao lado delas (abaixo delas no celular), as partes listadas a seguir.
-2. Preencha o formulário. As perguntas marcadas com um **\*** vermelho são obrigatórias.
+1. Abra um app. Comece pelas perguntas principais. **Mais opções** mostra as demais configurações e resume suas escolhas.
+2. Responda às perguntas marcadas com um **\*** vermelho. Se houver exemplos, escolha um para preencher as respostas em branco e depois edite-as. O formulário avisa se faltam fontes, se as datas estão invertidas ou se há números fora do intervalo permitido.
 3. Confira a linha sob o formulário: ela diz quem executa o app, como “Claude Code · Sonnet · esforço alto · Automático”. Em um app pronto, **Alterar** mostra os seletores (veja abaixo); no seu próprio app, mude isso com **Editar**.
 4. Pressione **Executar**. A página da execução abre e acompanha o trabalho ao vivo.
 
-![A página de um app pronto: o formulário à esquerda e, à direita, o que você recebe, onde os agentes podem usá-lo, suas últimas execuções e como ele funciona](images/apps-form.webp)
+![Um app pronto com uma prévia das páginas do resultado, as perguntas principais e Mais opções](images/apps-form.webp)
 
-Ao lado do formulário (abaixo dele no celular), a página mostra:
+A página do app também mostra os detalhes a seguir acima ou abaixo do formulário.
 
 - **O que você recebe**: as páginas em que a resposta dele abre, ou os campos da resposta.
 - **Nas suas sessões**: se os agentes podem executá-lo por você (veja [Peça a um agente para executar um app por você](#have-an-agent-run-an-app-for-you)).
@@ -590,7 +581,7 @@ A página da execução mostra o nome do app, as respostas que ele recebeu em um
 
 ![Uma execução concluída: de onde veio, o cartão de status e o resultado na tela do app](images/apps-run.webp)
 
-O cartão de status no alto diz em que pé ela está:
+A linha de status mostra o andamento da execução. Se uma atualização falhar, o último resultado continua visível com um aviso. Tente de novo para ver se houve mudanças. Se a execução precisar retornar campos específicos, só poderá ser concluída com sucesso se a resposta for válida.
 
 - **Aguardando a vez**, **Iniciando…** ou **Em andamento**, com o tempo até agora. Enquanto trabalha, você vê os passos mais recentes (“Pesquisou na web”, “Leu uma página”, “Atualizou o plano”) e o início do que o agente disse por último.
 - **Precisa da sua aprovação na sessão** ou **Ele tem uma pergunta para você. na sessão**: o agente está esperando por você. Abra a sessão para responder; as aprovações também aparecem na [caixa de entrada](/inbox).
@@ -609,7 +600,7 @@ flowchart LR
 
 Quando um app com etapas não consegue obter algo que buscou (um site que barra programas, um serviço que limita requisições), uma linha discreta logo abaixo avisa, como **3 coisas não puderam ser obtidas**, recolhida: um clique abre a lista (veja [Quando a web deixa uma etapa na mão](#when-the-web-lets-a-step-down)).
 
-Abaixo vem o resultado. Um app com tela própria o mostra ali (veja [Sua tela](#its-view)); **Resposta simples**, no cartão de status, o mostra como cartão simples e tabelas, e **Sua tela** volta. Sem uma tela própria:
+Ao abrir uma execução concluída, você vê o resultado. Se o app tiver [uma tela própria](#its-view), escolha **Resposta simples** para ler os campos e as tabelas e depois **Tela do app** para voltar. Se o app não tiver tela própria, o resultado aparece nos formatos a seguir.
 
 - Campos de resposta curtos (texto, números, datas, links, sim ou não) ficam juntos em um só cartão.
 - Textos longos, listas e tabelas ganham cada um um cartão sob o seu título. O texto longo tem um botão **Copiar**; as tabelas têm **Copiar** e **CSV** (um download), e uma coluna de imagens as mostra pequenas (um clique abre uma grande).
@@ -640,7 +631,7 @@ A tela de um app é feita para a sua resposta: páginas que a mostram em element
 
 ![A página “Dia a dia” do Planejador de viagens: uma linha do tempo em que cada manhã, tarde e noite pode ser marcada como feita](images/apps-view.webp)
 
-- **Páginas**: as abas no alto; a primeira abre primeiro. Algumas páginas abrem a partir de um clique (um dia de uma viagem, um produto) e têm um caminho de volta no alto.
+- Abra as **Páginas** pelas abas no topo. Use as setas do teclado para trocar de aba, Home para ir à primeira e End para ir à última. Nas páginas de detalhes, como a de um dia de viagem, a opção de voltar fica no topo.
 - **Marcações e escolhas**: o que você marca como feito (uma reserva feita, uma ação concluída) fica com a execução, em todos os dispositivos; filtros e seleções (um tema, um responsável) duram enquanto a página está aberta.
 - **Botões que executam de novo**: **Tranquilo** ou **+ Mais um dia** em uma viagem, **Formal** em uma carta, uma caixa de novas perguntas sobre o mesmo documento. Cada um pergunta antes e então começa uma nova execução com as suas outras respostas como estavam (os arquivos também) e a abre.
 - **Botões que começam outro app**: **Pesquisa** em uma notícia ou na região de uma viagem, **Aprofundar** em uma descoberta: cada um pergunta antes, depois começa a execução desse app e a abre.
@@ -664,7 +655,7 @@ Uma execução não é definitiva. No pé da página da execução, uma caixa di
 
 ![A caixa no pé da página de uma execução, com uma alteração digitada](images/apps-followup.webp)
 
-1. Digite o que alterar: “Deixe o dia 2 menos cheio”, “Adicione uma coluna com os horários de funcionamento”, “Mais curto e mais caloroso”.
+1. Digite o que quer alterar, por exemplo, “Deixe mais tempo livre no dia 2”. Em um app pronto, você também pode escolher uma sugestão de alteração e editá-la antes de enviar.
 2. Pressione Enter ou o botão de seta. Shift+Enter começa uma nova linha. No celular, Enter começa uma nova linha: toque na seta para enviar.
 
 O pedido de acompanhamento vai para a sessão da execução. O agente faz o trabalho e entrega o que mudou: as partes que ele deixa de fora ficam como estavam, e o resultado na página é atualizado.
@@ -739,11 +730,11 @@ Os apps prontos não têm a aba Execuções: encontre as execuções deles em **
 Há quatro maneiras de começar:
 
 - **Do zero**: **Novo app** → **Começar do zero** na página Apps, ou vá para [/apps/new](/apps/new).
-- **Descrevendo o app**: na página Apps (ou na página Novo app), escreva o que ele deve fazer em **Descreva um app e um agente o cria** e pressione **Criar**.
-  - A caixa tem duas linhas que crescem conforme você escreve; Enter cria o app, Shift+Enter começa uma nova linha.
+- Para começar **descrevendo o app**, escolha **Descreva** na página Novo app. Diga o que você vai fornecer ao app e o que quer receber ou edite um exemplo. Pressione **Começar uma sessão**.
+  - Pressione Enter para começar a sessão e Shift+Enter para começar uma nova linha. Ao mudar para **Criar manualmente**, sua descrição e seu rascunho manual continuam separados.
   - Uma sessão começa na hora com o **Criador de apps** ([Agentes](/guide/agents)) e abre, com suas palavras como primeira mensagem, no programa e nas permissões que você escolheu por último. O Criador de apps pensa com **Melhor** (veja [Níveis](/settings?s=models&find=Tiers)).
   - **Nenhum app faz isso ainda**, quando uma busca na página Apps não encontra nada, começa uma sessão da mesma forma com o que você buscou.
-  - **Novo app** → **Descreva para um agente** abre a página inicial com o Criador de apps escolhido, para você escrever a mensagem lá.
+  - **Novo app** → **Descreva para um agente** abre **Descreva** diretamente.
   - Antes de criar qualquer coisa, o Criador de apps lê os apps prontos mais parecidos com o seu e mostra um esboço do app (veja [O esboço](#the-sketch)). Depois que você disser para criá-lo, ele cria o app, testa e entrega.
 - **A partir de um app pronto**: abra-o e pressione **Torná-lo meu** (no celular, **Editar**).
 - **A partir de uma sessão que deu certo**: abaixo da última resposta do agente em um turno em que ele usou uma ferramenta ou mostrou um card, pressione **Fazer isto de novo…** (as setas circulares, ao lado de **Ler em voz alta**) → **Transformar em app**. Ou, no menu da sessão (⋯), **Mais** → **Salvar como app**, que parte do último turno.
@@ -775,13 +766,13 @@ Você também pode pedir a um agente em qualquer sessão que crie um app para vo
 
 Você pode mudá-lo em **Quem faz** (veja [Quem faz](#who-does-it)).
 
-O construtor abre com o título **Novo app**: seu ícone, nome e descrição no topo (clique no nome ou na descrição para mudar), e depois suas partes como abas.
+Em **Criar manualmente**, clique no nome ou na descrição para fazer alterações. Escolha a seção que quer editar. Em telas largas, cada seção mostra um resumo, como o número de perguntas ou o agente escolhido.
 
 ![O construtor em um app salvo: as abas O que ele faz, Forma, Resposta, Design, Exemplos e Configurações, e o formulário com sua prévia](images/apps-builder.webp)
 
 - As abas são **O que ele faz** primeiro, depois **Forma**, **Resposta**, **Design**, **Exemplos** e **Configurações**.
 - **Configurações** reúne quem faz, suas ferramentas, seus limites, o que ele guarda, se ele responde no idioma da pessoa, se é um bloco e, depois de salvo, sua pasta e versões, cada uma recolhida em uma linha que diz como está configurada até você abri-la.
-- Todas as abas têm a mesma largura; no computador, as abas ficam no topo enquanto você rola a página, e no celular aparecem em duas linhas.
+- As seções ficam à esquerda em telas largas e acima do editor em janelas estreitas. Use os botões abaixo de cada seção para voltar ou avançar.
 - Em uma tela larga, **Forma** e **Resposta** têm uma **Prévia** ao lado que muda conforme você digita: o formulário como a página do app o pergunta, e uma resposta de exemplo como uma execução a mostra.
 
 Preencha as abas, teste com **Execução de teste** e pressione **Criar**. A página do app abre, pronta para executar.
@@ -1247,8 +1238,8 @@ Depois que uma execução com passos termina, cada um de seus passos tem **Execu
 
 Sites e serviços nem sempre respondem: alguns limitam a frequência com que podem ser consultados, alguns estão fora do ar ou lentos por um momento, e algumas páginas barram programas. Os passos de um app (um passo **Usar uma ferramenta** e `ctx.tool` em um programa) lidam com isso da melhor forma possível; os agentes em suas sessões decidem por conta própria.
 
-- **Tentar de novo**: uma chamada que falha de um jeito que pode passar (um serviço limitando requisições, um fora do ar ou lento por um momento, uma conexão que caiu) é repetida, três tentativas no total, após a espera que o serviço pede, ou então cerca de um segundo e depois três.
-  - Uma chamada nunca espera mais de 20 segundos.
+- O Hydor **tenta ler de novo** se uma leitura falhar por um problema que pode ser temporário (um serviço que limita as solicitações, fica lento ou sai do ar por um momento, ou uma queda de conexão). São até três tentativas no total. O Hydor aguarda o tempo indicado pelo serviço ou, se não houver indicação, cerca de um segundo antes da segunda tentativa e três antes da terceira.
+  - Cada chamada espera no máximo 20 segundos. Se uma reinicialização interromper uma ferramenta que pode fazer alterações, verifique se elas foram aplicadas antes de executar a ferramenta de novo. O Hydor interrompe a execução quando o resultado é desconhecido.
   - Uma que não pode dar certo (uma página que não existe, uma chave que falta, uma requisição que o serviço recusou) não é repetida.
 - **Não com muita frequência**: as chamadas a um serviço que pede isso são espaçadas, para todos os seus apps e execuções ao mesmo tempo: Semantic Scholar e o Nominatim do OpenStreetMap uma vez por segundo, arXiv uma vez a cada três segundos. Quando um serviço manda esperar, todas as execuções esperam.
 - **Não duas vezes**: uma página lida, uma busca na web ou uma requisição que só busca é mantida por cinco minutos (um dia para lugares e artigos de enciclopédia), para que os botões de uma tela que executam o app de novo não peçam a mesma coisa outra vez. Um passo **Usar uma ferramenta** pode manter a resposta por mais tempo, ou não manter.
@@ -1632,6 +1623,8 @@ As alterações no **hydor.json** de um app web entram em vigor quando você abr
 
 Os agentes do Hydor podem criar e executar apps para você pela API dele, com o seu OK em um cartão. Por exemplo:
 
+- “Encontre o app que mostra no mapa o roteiro de uma viagem de três dias. Planeje meu fim de semana em Lisboa e agrupe as paradas próximas para reduzir o tempo de deslocamento.”
+- "Use o Podcast Studio para criar um roteiro com a minha pasta podcast/ e me mostre quais arquivos foram ignorados. Estime o texto legível antes de executar."
 - "Faça um app chamado Relatório semanal que pergunte um projeto e um período, e responda com um resumo e uma tabela do que mudou."
 - "Faça um app que me diga os melhores dias de praia desta semana perto de uma cidade que eu indicar." (o Criador de apps mostra primeiro um esboço e cria o app quando você mandar)
 - "Faça um app web para a minha oficina de bicicletas onde os clientes agendem consertos e paguem um sinal." (se você não disser de que tipo, o agente pode mostrar os tipos em um cartão e, depois, um esboço antes de criar qualquer coisa)

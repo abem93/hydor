@@ -12,7 +12,7 @@ import { useDictation, type Dictation, type Problem } from './dictation';
 import { languageCode, languageName, LANGUAGES } from './languages';
 import { dictationMode, isApple, speechLang, useServerVoice, useVoicePrefs } from './prefs';
 
-const PROBLEMS: Record<Problem, { title: string; body: () => string }> = {
+export const PROBLEMS: Record<Problem, { title: string; body: () => string }> = {
   insecure: {
     title: 'The microphone needs a secure connection',
     body: () =>
@@ -104,7 +104,7 @@ function LanguageChip({ d }: { d: Dictation }) {
 }
 
 /** Above the message box while dictating: the time, what is heard, the language, and Done. */
-function LivePanel({ d }: { d: Dictation }) {
+export function LivePanel({ d, inline = false }: { d: Dictation; inline?: boolean }) {
   const tail = d.heard.length > 160 ? `…${d.heard.slice(-160)}` : d.heard;
   const words =
     d.phase === 'transcribing'
@@ -119,7 +119,7 @@ function LivePanel({ d }: { d: Dictation }) {
       role="status"
       aria-live="polite"
       data-dictation={d.phase}
-      className="absolute inset-x-1 bottom-full z-20 mb-2 flex items-center gap-2.5 rounded-2xl border border-line-2 bg-elevated px-3 py-2 shadow-lg sm:inset-x-3"
+      className={cx('mb-2 flex items-center gap-2.5 rounded-2xl border border-line-2 bg-elevated px-3 py-2', inline ? 'mx-3' : 'absolute inset-x-1 bottom-full z-20 shadow-lg sm:inset-x-3')}
     >
       {d.phase === 'transcribing' ? (
         <Throbber size={15} className="shrink-0" />

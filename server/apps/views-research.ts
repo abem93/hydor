@@ -25,7 +25,7 @@ const PAPER_CSS = String.raw`
 .pp h3 a:hover, .pp h4 a:hover { text-decoration: underline; text-decoration-color: var(--tc, var(--n-accent)); text-underline-offset: 3px; }
 .by { margin: 0; color: var(--n-muted); font-size: 13px; line-height: 1.4; }
 .tldr, .sum { margin: 0; font-size: 14.5px; line-height: 1.5; }
-.why, .rel { margin: 0; padding-left: 10px; border-left: 2px solid var(--tc, var(--n-accent)); color: var(--n-muted); font-size: 13.5px; font-style: italic; line-height: 1.45; }
+.why, .rel { margin: 0; padding-left: 10px; border-left: 2px solid var(--tc, var(--n-accent)); color: var(--n-muted); font-size: 13.5px; font-weight: 500; line-height: 1.45; }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 0; }
 .b { padding: 3px 10px; border: 1px solid var(--n-line); border-radius: 999px; background: none; color: var(--n-muted); font: inherit; font-size: 12.5px; line-height: 1.5; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .b:hover { color: var(--n-fg); border-color: var(--n-accent); }
@@ -55,6 +55,7 @@ const RADAR = String.raw`<header class="hero">
   <p class="kicker">Paper radar{{#edition}} · {{edition|longdate}}{{/edition}}</p>
   <h1>{{headline|or:Your new papers}}</h1>
   <p class="sub">{{papers|count}} picked for you from {{fetched|number}} new papers{{#window}}, {{window}}{{/window}}.</p>
+  {{#note}}<p class="note">{{note}}</p>{{/note}}
   {{#groups|count|over:1}}<nav class="chips" aria-label="Projects and topics">
     {{#state.group}}<button type="button" class="chip" data-event="group" data-name="">All</button>{{/state.group}}{{^state.group}}<span class="chip on">All</span>{{/state.group}}
     {{#groups}}<button type="button" class="chip t{{n}}{{#group|is:$state.group}} on{{/group}}" data-event="group" data-name="{{group}}"><i class="dot"></i>{{group}} <span class="ct">{{count}}</span></button>{{/groups}}
@@ -82,7 +83,7 @@ const RADAR = String.raw`<header class="hero">
   {{/papers}}</div>
 </section>{{/groups}}
 {{^papers}}<p class="empty">Nothing new for you since the last update.</p>{{/papers}}
-<p class="foot">From {{sources|or:arXiv}}. Saving a paper, or saying one is not for you, steers the next days’ picks.{{#note}} {{note}}.{{/note}}</p>`;
+<p class="foot">From {{sources|or:arXiv}}. Saving a paper, or saying one is not for you, steers the next days’ picks.</p>`;
 
 const RADAR_CSS =
   HERO_CSS +
@@ -199,8 +200,9 @@ const CITE_HEAD = String.raw`<header class="hero">
   <div class="stats">
     <div class="stat"><b>{{fresh|number}}</b><span>new this time</span></div>
     <div class="stat"><b>{{total|number}}</b><span>citations in all</span></div>
-    {{#hindex}}<div class="stat"><b>{{hindex}}</b><span>h-index</span></div>{{/hindex}}
+    {{#hindex|not:}}<div class="stat"><b>{{hindex}}</b><span>h-index</span></div>{{/hindex}}
   </div>
+  {{#note}}<p class="note">{{note}}</p>{{/note}}
   {{#citations|unique:kind|count}}<nav class="chips" aria-label="How they cite you">
     {{#state.kind}}<button type="button" class="chip" data-event="kind" data-name="">All</button>{{/state.kind}}{{^state.kind}}<span class="chip on">All</span>{{/state.kind}}
     {{#citations|unique:kind}}<button type="button" class="chip{{#.|is:$state.kind}} on{{/.}}" data-event="kind" data-name="{{.}}">{{.}}</button>{{/citations}}
@@ -219,7 +221,6 @@ const CITE_NEWS = String.raw`{{#sentences}}<p class="note says">{{sentences}}</p
   </article>{{/citations}}</div>
 </section>{{/new}}{{/papers}}
 {{^citations}}<p class="empty">No new citations since the last check.</p>{{/citations}}
-{{#note}}<p class="note">{{note}}</p>{{/note}}
 <p class="note">From {{source|or:Semantic Scholar}}. A citing paper with no sentence is one its service has not read in full.</p>`;
 
 const CITE_CSS =
@@ -290,11 +291,11 @@ const NM_HEAD = String.raw`<header class="hero">
   <p class="sub">{{listed|number}} models listed{{#young}}, {{young}} too new to judge yet{{/young}}{{#copies}}, {{copies}} copies in other formats left out{{/copies}}{{#later}}, {{later}} left for the next update{{/later}}.</p>
   <div class="stats">
     <div class="stat"><b>{{fresh|number}}</b><span>new this time</span></div>
-    <div class="stat"><b>{{models|where:state=beats|count}}</b><span>beat your best</span></div>
-    <div class="stat"><b>{{models|where:state=evaluating|count}}</b><span>being evaluated</span></div>
-    {{#best}}<div class="stat"><b>{{best}}</b><span>your best{{#metric}}, {{metric}}{{/metric}}</span></div>{{/best}}
+    {{#evaluates}}<div class="stat"><b>{{models|where:state=beats|count}}</b><span>beat your best</span></div>
+    <div class="stat"><b>{{models|where:state=evaluating|count}}</b><span>being evaluated</span></div>{{/evaluates}}
+    {{#best|not:}}<div class="stat"><b>{{best}}</b><span>your best{{#metric}}, {{metric}}{{/metric}}</span></div>{{/best}}
   </div>
-  {{#models|count}}<nav class="chips" aria-label="Show">
+  {{#models|unique:state|count|over:1}}<nav class="chips" aria-label="Show">
     {{#state.show}}<button type="button" class="chip" data-event="show" data-name="">All</button>{{/state.show}}{{^state.show}}<span class="chip on">All</span>{{/state.show}}
     {{#models|unique:state}}<button type="button" class="chip{{#.|is:$state.show}} on{{/.}}" data-event="show" data-name="{{.}}">{{.}}</button>{{/models}}
   </nav>{{/models}}
@@ -306,7 +307,7 @@ const NM_MODEL = String.raw`<article class="pp s-{{state|slug}}">
   <h3><a href="{{url}}" target="_blank" rel="noopener noreferrer">{{model}}</a></h3>
   {{#what}}<p class="tldr">{{what}}</p>{{/what}}
   <p class="facts">{{#size}}<span>{{size|number}}M parameters</span>{{/size}}{{#licence}}<span>{{licence}}</span>{{/licence}}<span>{{downloads|number}} downloads</span>{{#likes}}<span>{{likes}} likes</span>{{/likes}}</p>
-  {{#score}}<p class="score">Score <b>{{score}}</b>{{#state|is:beats}} · better than your best{{/state}}</p>{{/score}}
+  {{#score|not:}}<p class="score">Score <b>{{score}}</b>{{#state|is:beats}} · better than your best{{/state}}</p>{{/score}}
   {{#note}}<p class="by">{{note}}</p>{{/note}}
   <p class="acts"><a class="b" href="{{url}}" target="_blank" rel="noopener noreferrer">Its page</a><button type="button" class="b" data-event="copy_name" data-name="{{model}}">Copy its name</button></p>
 </article>`;
@@ -442,6 +443,7 @@ const DEADLINE_RADAR_UI: AppUi = {
       on: 'app',
       blocks: [
         { element: 'dl-head', data: 'last.result' },
+        { element: 'dl-missing', data: 'last.result', if: 'last.result.missing' },
         { element: 'dl-row', data: 'last.result.deadlines', where: { past: false, venue: '{{state.venue}}' }, each: true, empty: 'No deadline ahead in your venues.' },
         { element: 'dl-past', data: 'last.result' },
       ],
@@ -452,6 +454,7 @@ const DEADLINE_RADAR_UI: AppUi = {
       title: 'Timeline',
       blocks: [
         { element: 'dl-head', data: 'result' },
+        { element: 'dl-missing', data: 'result', if: 'result.missing' },
         { element: 'dl-row', data: 'result.deadlines', where: { past: false, venue: '{{state.venue}}' }, each: true, empty: 'No deadline ahead in your venues.' },
         { element: 'dl-past', data: 'result' },
       ],
@@ -578,13 +581,13 @@ const LIVING_RELATED_WORK_UI: AppUi = {
         { element: 'lrw-topics', data: 'data.papers', where: { hidden: { '!=': true } }, sort: '-added', limit: 1000 },
       ],
     },
-    { id: 'new', title: 'New this time', on: 'app', blocks: [{ element: 'lrw-new', data: 'data.papers', where: { added: '{{last.result.updated}}' }, sort: 'topic', limit: 300, each: true, empty: 'Nothing new since the last update.' }] },
+    { id: 'new', title: 'New this time', on: 'app', blocks: [{ element: 'lrw-new', data: 'data.papers', where: { added: '{{last.result.updated}}', hidden: { '!=': true } }, sort: 'topic', limit: 300, each: true, empty: 'Nothing new since the last update.' }] },
     {
       id: 'update',
       title: 'This update',
       blocks: [
         { element: 'lrw-head', data: 'result' },
-        { element: 'lrw-new', data: 'data.papers', where: { added: '{{result.updated}}' }, sort: 'topic', limit: 300, each: true, empty: 'This update added no papers.' },
+        { element: 'lrw-new', data: 'data.papers', where: { added: '{{result.updated}}', hidden: { '!=': true } }, sort: 'topic', limit: 300, each: true, empty: 'This update added no papers.' },
       ],
     },
   ],
@@ -629,10 +632,10 @@ const GAP_HEAD = String.raw`<header class="hero">
     <div class="stat"><b>{{ideas|where:verdict=partly done|count}}</b><span>partly done</span></div>
     <div class="stat"><b>{{ideas|where:fits=fits|count}}</b><span>fit your compute</span></div>
   </div>
-  <nav class="chips" aria-label="Show">
+  {{#ideas|unique:verdict|count|over:1}}<nav class="chips" aria-label="Show">
     {{#state.verdict}}<button type="button" class="chip" data-event="verdict" data-name="">All</button>{{/state.verdict}}{{^state.verdict}}<span class="chip on">All</span>{{/state.verdict}}
     {{#ideas|unique:verdict}}<button type="button" class="chip{{#.|is:$state.verdict}} on{{/.}}" data-event="verdict" data-name="{{.}}">{{.}}</button>{{/ideas}}
-  </nav>
+  </nav>{{/ideas}}
 </header>`;
 
 const GAP_IDEA = String.raw`<article class="idea v-{{verdict|slug}}">
@@ -641,7 +644,7 @@ const GAP_IDEA = String.raw`<article class="idea v-{{verdict|slug}}">
   <p class="body">{{idea}}</p>
   {{#why}}<p class="why" translate="no">{{why}}</p>{{/why}}
   {{#closest}}<p class="near">Closest work: {{#closest_url}}<a href="{{closest_url}}" target="_blank" rel="noopener noreferrer" translate="no">{{closest}}</a>{{/closest_url}}{{^closest_url}}<span translate="no">{{closest}}</span>{{/closest_url}}</p>{{/closest}}
-  <div class="exp"><b>The first experiment</b><p>{{first}}</p>{{#cost}}<p class="cost">{{cost}}</p>{{/cost}}</div>
+  {{#first}}<div class="exp"><b>The first experiment</b><p>{{first}}</p>{{#cost}}<p class="cost">{{cost}}</p>{{/cost}}</div>{{/first}}
   <p class="acts">
     <button type="button" class="n-btn n-primary" data-event="plan" data-question="{{title}}: {{idea}} First experiment: {{first}}">Plan it</button>
     <button type="button" class="b" data-event="dig" data-title="{{title}}" data-idea="{{idea}}">Dig deeper</button>

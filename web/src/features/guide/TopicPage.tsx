@@ -7,12 +7,10 @@ import { headingsOf, type GuideTopic } from '@shared/guide';
 import { openLightbox } from '../../components/Lightbox';
 import { Markdown } from '../../components/Markdown';
 import { cx } from '../../components/ui';
-import { go } from '../../lib/nav';
 import { mu } from '../../lib/machine';
 import { activeBase } from '../../lib/theme';
 import { useApp, useUI } from '../../lib/store';
 import { openAsk } from './ask';
-import { TopicIcon } from './AskBox';
 import { ASK_SECTION, examplesOf } from './search';
 import { GROUPS, lookOf, ordered } from './topics';
 
@@ -92,9 +90,9 @@ function SectionPicture({ url, alt }: { url: string; alt: string }) {
 }
 const sectionPicture = (url: string, alt: string) => <SectionPicture url={url} alt={alt} />;
 
-/** `column`: on a computer, where the page's top row and its column already name the topic. */
-export function TopicPage({ topic, topics, onOpen, column }: { topic: GuideTopic; topics: GuideTopic[]; onOpen: (t: string, s?: string) => void; column?: boolean }) {
+export function TopicPage({ topic, topics, onOpen }: { topic: GuideTopic; topics: GuideTopic[]; onOpen: (t: string, s?: string) => void }) {
   const look = lookOf(topic.id);
+  const Icon = look.icon;
   const group = GROUPS.find((g) => g.id === look.group)!;
   const { lead, figure } = useMemo(() => introOf(topic), [topic]);
   const { inner, sectionOf } = useMemo(() => anchorsOf(topic), [topic]);
@@ -168,35 +166,25 @@ export function TopicPage({ topic, topics, onOpen, column }: { topic: GuideTopic
 
   return (
     <article className="mx-auto max-w-[820px] px-4 pb-20 sm:px-6" onClickCapture={onLink}>
-      <header className={column ? 'pt-4' : 'pt-6 sm:pt-9'}>
-        {!column && (
-          <>
-            <div className="flex items-center gap-1 text-[12.5px] text-fg-3">
-              <button onClick={() => go('/guide')} className="rounded hover:text-fg">
-                Help
-              </button>
-              <ChevronRight size={13} className="shrink-0" />
-              <span className="truncate">{group.title}</span>
-            </div>
-            <div className="mt-3 flex items-center gap-3.5">
-              <TopicIcon id={topic.id} size="lg" />
-              <h2 className="min-w-0 text-[24px] leading-tight font-semibold tracking-tight sm:text-[28px]">{topic.title}</h2>
-            </div>
-          </>
-        )}
-        <Markdown text={lead} app resolveImage={imageUrl} className={cx('guide guide-lead', !column && 'mt-4')} />
+      <header className="pt-5 sm:pt-7">
+        <div className="flex items-center gap-1.5 text-[12.5px] text-fg-3">
+          <Icon size={15} className="shrink-0" />
+          {group.title}
+        </div>
+        <h2 translate="no" className="mt-2 text-[21px] leading-tight font-semibold tracking-tight [overflow-wrap:anywhere]">{topic.title}</h2>
+        <Markdown text={lead} app resolveImage={imageUrl} className="guide mt-2" />
         {figure && <Figure key={figure.src} src={figure.src} alt={figure.alt} />}
       </header>
 
       {sections.length > 0 && (
-        <section className="mt-9">
+        <section className="mt-6">
           <div className="mb-2.5 flex items-center justify-between gap-3 px-1">
             <h3 className="text-[13px] font-medium text-fg-3">{sections.length} sections</h3>
             <button onClick={() => setOpen(allOpen ? new Set() : new Set(sections.map((s) => s.id)))} className="rounded text-[12.5px] text-fg-3 hover:text-fg">
               {allOpen ? 'Close all' : 'Open all'}
             </button>
           </div>
-          <div ref={list} className="overflow-hidden rounded-2xl border border-line bg-panel">
+          <div ref={list} className="overflow-hidden rounded-xl border border-line bg-sidebar">
             {sections.map((s, i) => {
               const on = open.has(s.id);
               return (
@@ -205,10 +193,10 @@ export function TopicPage({ topic, topics, onOpen, column }: { topic: GuideTopic
                     <button
                       onClick={() => toggle(s.id)}
                       aria-expanded={on}
-                      className={cx('flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-bg-1', on && 'bg-bg-1')}
+                      className={cx('flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-bg-1', on && 'bg-bg-1')}
                     >
                       <ChevronRight size={16} className={cx('shrink-0 text-fg-3', on && 'rotate-90')} />
-                      <span className="min-w-0 flex-1 text-[15px] leading-snug font-medium">{s.title}</span>
+                      <span className="min-w-0 flex-1 text-[14px] leading-snug font-medium">{s.title}</span>
                     </button>
                   </h3>
                   <div
@@ -231,13 +219,13 @@ export function TopicPage({ topic, topics, onOpen, column }: { topic: GuideTopic
       )}
 
       {examples.length > 0 && (
-        <section id={ASK_SECTION} className="mt-9 scroll-mt-3 rounded-2xl border border-line bg-panel p-4 sm:p-5">
+        <section id={ASK_SECTION} className="mt-6 scroll-mt-3 rounded-xl border border-line bg-sidebar p-4 sm:p-5">
           <div className="flex items-center gap-2">
             <Sparkles size={16} className="text-accent" />
             <h3 className="text-[15px] font-semibold">Ask an agent</h3>
           </div>
           <p className="mt-1 text-[13px] leading-relaxed text-fg-3">Agents here know this guide, and can do these things for you. Pick one to change it before you ask, or ask in your own words.</p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <div className="mt-3 grid gap-2 @xl:grid-cols-2">
             {examples.map((ex) => (
               <button
                 key={ex}
@@ -253,7 +241,7 @@ export function TopicPage({ topic, topics, onOpen, column }: { topic: GuideTopic
       )}
 
       {(prev || next) && (
-        <nav className="mt-9 grid gap-2.5 sm:grid-cols-2" aria-label="Other topics">
+        <nav className="mt-6 grid gap-2.5 @xl:grid-cols-2" aria-label="Other topics">
           {prev ? (
             <button onClick={() => onOpen(prev.id)} className="flex items-center gap-3 rounded-2xl border border-line px-4 py-3 text-left transition-colors hover:bg-bg-1">
               <ArrowLeft size={16} className="shrink-0 text-fg-3" />
@@ -263,7 +251,7 @@ export function TopicPage({ topic, topics, onOpen, column }: { topic: GuideTopic
               </span>
             </button>
           ) : (
-            <span className="hidden sm:block" />
+            <span className="hidden @xl:block" />
           )}
           {next && (
             <button onClick={() => onOpen(next.id)} className="flex items-center gap-3 rounded-2xl border border-line px-4 py-3 text-right transition-colors hover:bg-bg-1">

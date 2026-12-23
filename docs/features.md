@@ -10,12 +10,12 @@ A session is one conversation with an agent in one folder. This part covers star
 
 How the start page and the folder menu work, what the app remembers for each place, and how sessions get their names.
 
-![The start page: the message box, and under it the row of choices Runs on, Model, Folder, Agent and Options](guide/images/sessions-start.webp)
+![The start page with model, folder and Options inside the message box](guide/images/sessions-start.webp)
 
 - **Start in any folder.** Start a Claude Code or Codex session in any folder, optionally in a worktree of its own (a new branch in a separate folder, so several agents can change one repository at once).
   - The folder menu lists your projects and the folders you used last under their own headings, each with where it is (a project's own folder only as the project), with Browse for any other folder and a new task folder.
   - It opens on the side of its chip with more room and fits without scrolling.
-  - Pick the model, how hard it thinks, and what it may do without asking you.
+  - Pick the model and folder in the message box. On desktop, **Runs on** sits just before **Model**. On any device, **Options** holds **Runs on** (the program and where it runs, including the cloud), **Agent**, **Effort** and **Permissions**. Use **+** to attach files or screenshots where capture is supported. On phones without capture, the attachment button opens the file picker directly.
 - **The start page remembers what you pick** for each project, each folder and the new task folder separately, on any device.
   - It keeps the program with its model, effort and permissions, the agent, memory, a spending cap (it asks you at 50% and 80% of it unless you change that), Confidential and the worktree switch.
   - A place you have not used opens with the defaults (the project's own agent, else General).
@@ -28,11 +28,12 @@ How the start page and the folder menu work, what the app remembers for each pla
   - **Build memory, then start** holds your message while the most important part is written (the session says Building memory, the card shows the progress, with Start now and Stop building) and sends it when that is read. What you send meanwhile goes after your first message, and the waiting survives a restart.
   - **Start without memory** starts now and does not ask that project for a week.
   - **Don't ask for this project** never asks again.
-- **Starter ideas** sit under the start page's empty message box ("Ask for anything: research, documents, plans, code.").
+- **Recent sessions** lists up to three sessions under the message box on desktop and phone, with active sessions first. **While you were away** appears in the same header when there’s activity to catch up on.
+  - **Today** appears below the sessions, for example, “Today · 7 sessions · 12 file edits · $0.84”. The amount is estimated at API prices. Point to it for the number of lines changed, tokens and prompts.
+- **Starter ideas** are folded under their heading when recent sessions exist and expanded otherwise. The start page opens straight into the message box.
   - They are three example requests that change each day (everyday work, research, documents, and code in a code folder), two of your apps (the ones you run most, else Deep research report and Trip planner) and an automation ("Every Monday at 8:00, send me …").
   - An example or the automation fills the box to change and send; an app opens its form.
   - They fold away as you type. Hide puts them away on every device (Settings → General → Starter ideas brings them back). On a phone they are one row that scrolls sideways.
-  - Under them, Today in a line: "Today · 7 sessions · 12 file edits · $0.84". The money is at API prices, which on a plan is not what you pay (its hover says so, with the lines, tokens and prompts).
 - **Sessions name themselves.** A moment after one starts with a request, the helper model gives it a title of a few words ("Weekend trip to Lisbon").
   - It shows in the sidebar, the header and the search box instead of the start of the message, and is passed to Claude Code and Codex for their own lists.
   - Nothing shows in the conversation; sessions started together with the same request share one title; a title you give it with Rename always stays.
@@ -45,14 +46,16 @@ What you see while an agent works, and how you stop it, message it and answer it
 
 ![A finished turn: your message, the outline of the agent's work in four parts, its reply, and the Files changed chip opened to the two files](guide/images/sessions-turn.webp)
 
+- Choose a session in the sidebar or the phone drawer to open its conversation. Switching sessions leaves work running and keeps drafts separate. Open **Team** or **Inbox** to see requests across sessions.
+- The header names the program running the session. In **Details**, open files and pages from **Output** or see recent messages and actions in **Activity**. **Changes**, **Commands** and **Info** are in the same panel.
 - **The Stop button** on the prompt bar shows a rotating ring while a session starts or works, paused while waiting for you and respecting reduced-motion preferences.
   - Once the turn is over, it stays, ring and all, while subagents or background tasks it started still run.
   - It stops all of them at once: the turn, the subagents, and the background tasks, with the ones they started (a stopped Hydor subagent does not report back and wake its parent). Pointing at it says what it stops ("Stops this turn, 2 subagents and 1 background task").
   - A stopped session shows stopped the moment Stop is pressed (here or in the header), while its agent takes a few seconds to finish, until the agent confirms it (or, still at work 20 seconds later, shows at work again).
-- **The Subagents and tasks tray** above the prompt bar shows what needs you, waits on a dependency, is running or idle, or has finished or failed.
-  - Open it to see subagents that need you and dependency waits ahead of running and finished work.
+- **Background work** above the message box counts running, waiting and failed work. Waiting includes queued jobs and subagents waiting for other work.
+  - Open it to inspect groups of subagents, tasks and jobs. Requests for your input and failures come first. Opening **Message queue** folds **Background work** and vice versa.
   - Linked reasons open approvals in the session that needs you, the job's details, or the session whose reply is pending. Missing or stale dependencies, failed prerequisites and cycles are called out.
-  - Tap a subagent to open its session, or tap a task or job to see its output. Where a row offers **Stop**, it stops that subagent or task. Jobs have their own controls.
+  - Tap a subagent to open its session, or tap a task or job to see its output. Where a row offers **Stop**, it stops that subagent or task. **⋯ → Stop all** asks before stopping the turn, subagents and supported tasks. Messages pause. Jobs keep running and have their own controls.
   - Done and stopped rows fold under a count while other work is present. If only finished work remains, opening the tray shows those rows directly.
 - **How long it has worked.** While a session works, its line says how long this turn has run and, after earlier turns, how long it has worked in all ("Working · 2m 10s · 47m in all"), in the session and in the sidebar.
 - **What each session is doing, in the sidebar.** A session's second line shows an icon, the kind of work (Thinking, Writing, Reading, Searching code, Editing, Running, Testing, Checking, Building, Installing, Shipping, Searching the web, Reading pages, Reading papers, Using the browser, Delegating, Waiting), a few of the agent's own words and the time: "Testing · npm run check · 2m 10s". The kind is worked out from the running step, with no model and never out of date; in a confidential session only the kind shows. Hover for the plan step ("Step 3 of 5 · …") and the full words.
@@ -66,7 +69,7 @@ What you see while an agent works, and how you stop it, message it and answer it
 - **Message the agent while it works.** Your note joins the running turn, or waits in a queue you can reorder and edit, attachments included. Quote any part of a reply, or of your own messages, into your next message.
   - Claude Code, Codex, Custom, Antigravity CLI, Grok Build and Hermes steer the running turn without cancelling it. Custom picks follow-ups up at the next model step after running tools finish, and an older Custom process kept across an app update queues the correction until the turn ends instead.
   - Other ACP agents that reject a second concurrent prompt cancel the current step and continue straight away with your message.
-  - A queued message has **Send now**.
+  - **Message queue** shows how many messages are waiting, when they go out and a preview of the next one. **Resume queue** lets paused messages go out in order as the agent becomes available. **Send now** sends one message and leaves any others on hold. Open **⋯** to remove a message or edit one of your own, including a copy from another session.
 - **Send later and repeat.** The arrow beside the send button (a long press on it on a phone) holds the message for **In an hour**, **This evening**, **Tomorrow morning**, **Next Monday morning**, a time you **Pick…**, or on a repeat: every day, every weekday, every week on a day or every month on a date, with an end date if you like.
   - When the time comes it goes in as your own message, word for word, to the session's own agent, model and permissions, into the queue when the agent is at work. A one-time message deletes itself once sent.
   - Each waits under the queue above the message box on every device, with **Send now**, **Edit** and **Cancel**, and is in Settings → Scheduled tasks with a **Message** mark. Attachments go only with **Send now**; agents can set one up with the card they use for any task.
@@ -82,8 +85,9 @@ A plan the app keeps outside the conversation, and goals that agree what done me
 ![A session with a goal at work: its bar above the message box, with the checks, a rule of yours, the money and time used, and the list of rounds kept and undone](guide/images/goals.webp)
 
 - **The plan.** Every session can have a plan kept by the app in its own database, outside the conversation: steps, each To do, Working, Done, Needs you or Failed, with a note where one helps, notes on the plan itself, and its last 60 versions (what changed, who changed it, **Go back to it**).
-  - It shows folded to one line above the conversation ("Plan · 3 of 7 done" with the step the agent is on) and opens to its steps, which you add, reword, move, set a state on, note or remove (the session's menu → Add a plan).
-  - Claude Code's to-do list and Codex's plan updates are copied into it as they are written, and every agent has `plan_get`, `plan_set`, `plan_step` and `plan_note`. A write made from an older read than your last change keeps your change and shows the agent your version first.
+  - The folded plan shows progress and the current step. Open it to see active work and the remaining steps. **Completed** restores the full order and **Notes** shows the latest notes first.
+  - Change a step’s words or state directly. Its **More actions** menu lets you add or edit a note, move the step or remove it. The history button opens earlier versions.
+  - Claude Code's to-do list and plan updates from Codex and Antigravity CLI are copied into it as they are written, and every agent has `plan_get`, `plan_set`, `plan_step` and `plan_note`. A write made from an older read than your last change keeps your change and shows the agent your version first.
   - What you change reaches the agent with your next message as a short note. After a compaction, and when a stopped session starts again with a step left, the plan goes back to it in a note too.
   - A fork gets a copy; a scheduled task's next run gets the last run's plan and notes; a goal's rounds show among the steps (the goal keeps those); a confidential session's agent has no plan tools.
 - **Pinned messages.** **Pin** under any message (yours or the agent's reply) keeps a copy of its words (up to 4,000 characters, 20 per session) with the plan. A "Pinned · 2" line above the conversation, under the plan, opens to each pin's first lines with **Go to it** and **Unpin**.
@@ -139,11 +143,11 @@ The rail, the sidebar's groups, folders for sessions, and picking several rows a
 
 ![The filter menu: chips for Agent, Runs on and Project, each with how many sessions it would show, and the switch Group by folder or project](guide/images/start-filter.webp)
 
-- **The rail and the sidebar.** A rail of tool icons sits at the left edge of every page on a computer (a tooltip names each one, with its shortcut, under the pointer or the keyboard). On the start page and in a session, the sidebar with your sessions sits beside it (its header: the logo, a filter and group button, and Hide).
+- **The rail and the sidebar.** A rail of tool icons sits at the left edge of every page on a computer (a tooltip names each one, with its shortcut, under the pointer or the keyboard). On the start page and in a session, the sidebar with your sessions sits beside it (its header shows Sessions, a filter and group button, and Hide).
   - A session started as an agent other than the usual one names it at the start of its row's second line (its icon and name). The usual one is its project's own agent for a session in a project that has one, General otherwise. Sessions started outside Hydor and deleted agents are not named either, and under Projects such a row keeps a second line for it.
-  - Apps, Agents, Help and Settings have a column of the same kind (the logo, their own list, Hide), the Browser its own tab column, and the other pages (Projects, Inbox, Usage, System…) use the whole width.
-  - `Ctrl+B` (or Sessions on the rail) hides and shows the column of the page you are on.
-  - The column's width, 180 to 560 pixels, is the same in all of them, set by dragging its edge or with the arrow keys on it, and kept.
+  - Apps, Agents, Help and Settings have the same kind of column. The Browser keeps tabs in its own column. Projects and Inbox show their own navigation on wide screens.
+  - `Ctrl+B` toggles the sidebar in Sessions, Apps, Agents, Browser, Settings and Help. Other sections keep their own controls.
+  - Desktop navigation columns use the same headings, spacing and selection highlight. Drag the right edge or focus it and press the left or right arrow key. The same width (180 to 560 pixels) applies across sections, including Files, Projects, Inbox, Git, Experiments, Jobs and Schedules. Hydor saves it on this device and restores it when a narrow window widens again.
   - A column's list shows its scroll bar whenever it holds more than fits (macOS would hide it until you scroll), and its foot fades while more is below.
 - **The filter button's menu** (a sheet from the bottom on a phone) has sections of chips:
   - **Agent**: All, then the agents your sessions were started as, the most used first.
@@ -155,7 +159,7 @@ The rail, the sidebar's groups, folders for sessions, and picking several rows a
 - **What the sidebar lists.** Sessions on the machine, including interactive sessions open in VS Code or a terminal. It leaves out one-off `claude -p` and `codex exec` runs.
   - **Active** lists sessions with activity in the last five minutes, including finished ones, and moves them back to their usual group after five quiet minutes.
   - Sessions awaiting automatic resume after a usage limit stay in Active until that scheduled resume is cleared.
-  - So do sessions whose background agents, commands or monitors, Hydor subagents, or jobs it started (with `job`, or runs of Experiments) are still running, until those end. These sessions still take messages. In the work tray and sidebar, a quiet lead shows the subagents or jobs it is waiting for.
+  - So do sessions whose background agents, commands or monitors, Hydor subagents, or jobs it started (with `job`, or runs of Experiments) are still running, until those end. These sessions still take messages. They stay active through delivery of subagent replies and automatic follow-ups. Messages on hold and jobs under Servers don’t keep them active. In the work tray and sidebar, a quiet lead shows the subagents or jobs it is waiting for.
   - An active session that is in a project, in a folder you made or in a folder's group under Projects shows there too while it is active (two rows for the one session, both opening it; when it is no longer active only the row in Active goes). A pinned one shows in Pinned too, instead of its place; one in no project and no folder only in Active; a snoozed one only in Snoozed.
 - **The groups, in order.** Active, then Pinned, then Folders (your own folders for sorting sessions that are in no project), then Projects: a group for each project and each folder you picked (task folders, the home folder and temporary ones go by day).
   - Groups are foldable and each starts folded. The Active, Pinned, Folders and Projects headings fold too, kept on each computer; folded, Active and Pinned show their count and a dot for a finished session.
@@ -189,9 +193,9 @@ The rail, the sidebar's groups, folders for sessions, and picking several rows a
 
 ![While you were away, opened to what failed: each row has the start of its last reply or what went wrong, how it ended and when](guide/images/start-away.webp)
 
-Under the start page's message box (above the starter ideas) shows what happened since your last visit, folded to a line with what matters first ("1 needs you · 1 failed · 3 done · next: Morning brief at 07:30 · Since yesterday 18:40").
+**While you were away** in the **Recent sessions** header sums up what happened since your last visit in a line with the most important items first, such as “1 needs you · 1 failed · 3 done”.
 
-- **Opening it.** Each part of the line opens it to just those (on a phone the whole line opens it, the time in the opened header). It stays folded until you open it, and as you left it on each device. Up to six rows are shown, most important first.
+- **Opening it.** On a computer, you can select a count to show just those items. On a phone, tap the summary to open it. The open panel shows how far back it goes. It remembers whether you left it open on each device. Up to six rows are shown, most important first.
 - **What it holds:**
   - what waits on you (approvals, questions, forms and calls held in the Outbox answered right there with the Inbox's own cards);
   - sessions that finished Done or Failed and that you have not opened since (the start of the last reply or the error, and the files made, each opening in Files; one whose subagents, background tasks or jobs still run waits until they end);
@@ -288,7 +292,7 @@ Several accounts per agent, which one a session uses, and what happens when one 
   - **Environment variables per account**, under each account's row in Settings → Agents → Accounts (the program's own sign-in too): `NAME=value` lines its programs start with, on top of your login shell's environment, for a proxy to reach the network (`https_proxy`, `http_proxy`, `all_proxy`, `no_proxy`), say.
     - The box is there as soon as the page opens, before the sign-in checks end (behind a proxy they can take up to a minute). Saving checks the row's sign-in again at once. A check that fails like a missing proxy (a timeout, a refused connection) says "Can't reach the network. Behind a proxy?" and opens the row's box; the sign-in dialog has a folded **Behind a proxy?** section with the same box, for before the first sign-in.
     - They apply to sessions started after you save. When a proxy variable is set, `no_proxy` and `NO_PROXY` also name localhost, 127.0.0.1 and ::1, so the agent still reaches the app's own tools.
-    - The app's own requests for the account (Custom's requests to your ChatGPT plan's models, an Anthropic API key check, Claude Code's limit resets) go through an `http://` or `https://` proxy from them; a `socks5://` one is left to the program.
+    - The app's own requests for the account (Custom's requests to your ChatGPT plan's models, Anthropic and OpenAI API key checks, Claude Code's limit resets) go through an `http://` or `https://` proxy from them; a `socks5://` one is left to the program.
     - A proxy for all of the app's own requests (model lists, OpenRouter, web search, reading pages): `https_proxy`, `http_proxy` and `no_proxy` in `~/.config/hydor.env` (the service and the desktop apps read it) or the shell the app starts from. localhost, 127.0.0.1 and ::1 stay direct, and an account's or endpoint's own proxy comes first.
     - At most 50 per account; `PATH`, `HOME`, `USER`, `SHELL`, the account folders' variables, `ANTHROPIC_API_KEY` and `HYDOR_…` are refused.
 - **Which account a session starts on.** The start page's Options → **Account**, shown with two or more to pick from, opens on **Automatic** ("Whichever has the most usage left").
@@ -304,13 +308,11 @@ Several accounts per agent, which one a session uses, and what happens when one 
 
 ```mermaid
 flowchart TD
-  A[A turn hits an account's limit] --> B{Switch accounts at a limit on?}
-  B -->|no| C[Session stops, or starts on the account you picked]
-  B -->|yes| D{Another account has usage left?}
+  A[A turn hits an account's limit] --> D{Account switching on and another eligible plan has usage left?}
   D -->|yes| E[Session moves with its history and carries on]
-  D -->|no| F{Use API credit at a limit on?}
+  D -->|no| F{API credit on and a key saved for this Claude Code or Codex session?}
   F -->|yes| G[Carries on billed to the API key, back to the plan when usage returns]
-  F -->|no| H[Waits and continues by itself on the first account back]
+  F -->|no| H[Waits for a reset or for you to resume it]
 ```
 
 - **Switch accounts at a limit** (on by default). A session whose account runs out of usage moves, with its history, to another account with usage left and carries on.
@@ -332,7 +334,7 @@ flowchart TD
   - The helper model's background jobs go to the next signed-in account, then Codex, then one of your Custom models: the one Custom's Quick tier names, then Standard, else the cheapest you added. Your Claude and ChatGPT plans' models are not used there, since they go through the same two programs; a linked Grok plan's are, through Grok Build.
   - Only when nothing could do the work does a card on every page ask you to sign in again (just "sign in" for a Claude Code or Codex never signed in here). While a session it stopped is on screen, that session's banner asks instead, so the card never covers it.
   - The Usage page leaves out a program's own account while it is signed out and you have added another.
-- **Use API credit at a limit** (off by default): Claude Code sessions carry on billed to an Anthropic API key saved for an account when every account is at its limit, and go back to the plan once it has usage again.
+- **Use API credit at a limit** is one switch for Claude Code and Codex, off by default. In **Accounts**, choose **⋯ → Add API key…** on a Claude Code account for an Anthropic key or on a Codex account for an OpenAI key. At a limit, Hydor tries another eligible plan first if account switching is on. If the session uses API credit, it uses its own account's key if saved, or another account's key for the same program. It returns to a plan when usage is available again. OpenAI API billing is separate from ChatGPT subscriptions and credits.
 
 ## Help with anything
 
@@ -348,12 +350,12 @@ Agents (on the rail; assistants before 0.37.0) are ready-made or your own helper
 - **Start as a built-in or your own agent**: a Researcher, Writer, Tutor, Planner, Analyst, Coder or App builder, or one of your own.
   - The App builder makes apps. The others answer in the answer UIs that suit their work: the Tutor with practice problems and flashcards, the Planner with itineraries and calendars, the Analyst with key figures and charts.
   - Switch to another agent in the session's message box when the work changes.
-- **The Agents page** shows each of yours as a card with how it is doing (working, needs you, budget spent), its projects, tier, next run and what it spent this month.
-  - On a computer it has a column beside the rail, as Apps': the logo, **New**, then the places to look.
+- **The Agents page** puts each agent's program, project, schedule and status on one row. Choose an agent to see its sessions, budget and settings.
+  - Use the filters to narrow the list by program, project or schedule. The find box searches within the selection.
     - **New**'s menu has New agent, Install an agent from a file, Import Claude Code agent files, and Hide.
-    - The places: All agents, Your agents, Needs you and On a schedule when some of yours are, Everywhere and each project that has agents of its own, Built in, and Schedules.
+    - **Schedules** opens the agenda for all agents.
   - All agents lists the built-in ones too, under yours.
-  - A row with the place's name has a find box (by name and line). An agent's own page keeps the column beside it; a phone keeps its header, tabs and chips.
+  - A phone stacks the same details under the agent's name.
   - An agent's page lists its recent sessions, with a link that shows all of them in the sidebar (filtered to that agent).
 - **New agent** opens a window in two steps.
   1. You say what it should do, or pick an idea (Paper digest, Weekly report, Change reviewer, Translator). The helper model drafts its instructions, tools (switches for reading, editing, commands, the web, a browser, the computer and other tools), tier and a schedule, or you set it up yourself.
@@ -361,7 +363,7 @@ Agents (on the rail; assistants before 0.37.0) are ready-made or your own helper
   - An agent's page reads its settings as sentences whose underlined words change it in place; **All settings** opens the same window for it. Claude Code's agent files import.
 - **Where and when it works**:
   - Everywhere, or only in some projects (offered only there, in the project's folder).
-  - On its schedules: scheduled tasks that run as it, listed on its page and, on a week with every other task, in the page's Schedules place. They are deleted with it.
+  - On its schedules: scheduled tasks that run as it, listed on its page and alongside other tasks on the Schedules page. They are deleted with it.
   - A task without a folder gets one of its own (`~/Hydor/<date>-<task>`).
 - **Tier**: it thinks with Quick, Standard, Best or Max, whose model Settings → Models → Tiers sets for Claude Code, Codex and Custom. Automatic keeps the model picked where it starts.
 - **Budget**: an agent keeps to a monthly budget, which caps each of its sessions at what is left and refuses new ones once it is spent.
@@ -559,9 +561,9 @@ Agents open sites, click, type and read pages, in a browser of their own.
   - The desktop app's own browser is in Settings → Browser's list and chosen first.
   - With it, **Show a window** and the download of a Chrome are not shown.
 - **You watch it live** above the message box:
-  - The agent's pointer glides to each place it acts, with a ring where it clicks.
+  - The agent's pointer glides without delaying actions, with a ring where it clicks.
   - The field it types into is outlined, with scrolls and keys beside it.
-  - Each step's picture is marked where it clicked.
+  - Actions can be grouped with one final page outline; signed-in safeguards still apply. Each step's picture is marked where it clicked, and its keyboard-accessible row expands to details and shows the action count for grouped steps.
 - **You take over** to log in, solve a check or pay, on a computer or a phone. In the desktop app a click or a key in the page takes over, and the agent waits.
   - On a phone, a key row under the page: **Type** (the phone's keyboard), **Paste** (what you copied, typed into the page as you, never seen by the agent), Tab, Enter, Esc, ⌫ and the arrows.
 - **Signing in**: with a sign-in saved in the vault, the agent signs in itself, typing the password without seeing it, on that site only.
@@ -576,12 +578,13 @@ The **Browser** tool on the rail, in the desktop app only: the web app and a pho
 
 ![Your own browser in the desktop app: the bar, the tab column and the page](guide/images/web-browser.webp)
 
+- After sign-in, the desktop app preloads your home page in the background if there are no saved tabs, or if the home page was in front and the other tabs will reopen asleep. Opening **Browser** reuses that page. Other browsing sessions wait until you open **Browser**.
 - Its tabs are real pages in the app's window, connecting to sites directly like any browser, kept between visits (up to 30; private tabs are not kept).
 - It keeps your sign-ins in a profile of its own that agents can never pick, and it can open addresses on your own network.
 
 #### Layout: a bar and three columns
 
-- **The bar** across the top holds back, forward, reload, home, the address box, **Save**, **Ask**, the buttons of the extensions you pinned, **Extensions**, **Add to Hydor** on a Web Store page, and a ⋯ menu.
+- **The address bar** lets you choose **Go**, **Search**, **Ask** or **Delegate**. The toolbar also holds back, forward, reload, home, **Save**, **Ask**, the buttons of the extensions you pinned, **Extensions**, **Add to Hydor** on a Web Store page, and a ⋯ menu.
   - **Extensions** (the puzzle piece) lists every extension that is on, to use, pin or unpin.
   - A purple **Private** chip shows in a private tab.
   - The translate and reader view buttons sit at the end of the address box when a page can use them.
@@ -1222,16 +1225,26 @@ A project's sessions, files, documents, memory, guidelines, skills and assistant
 
 ![The Projects page: a card for each project, with its sessions, files, recent work and what its last weeks cost](guide/images/projects-list.webp)
 
+#### Game development
+
+Open [Game](guide/04-projects.md#game) in an individual project. Hydor looks for engine markers, versions, scenes, art, browser builds and saved tests. It can recognize projects made with Godot, Unity, Unreal Engine, GameMaker, Defold, Construct, GDevelop, Bevy, Roblox, Ren’Py, Phaser, Three.js and other tools. An editor connection is separate.
+
+- **Play** opens an HTML build in a sandbox. The editable 2D and 3D starters use keyboard or touch. In a game that reports its state you can pause, step, inspect objects, adjust parameters, capture frames, restore a checkpoint and ask an agent about a specific moment. Save and undo changes to the two starters’ default speed and seed.
+- **Tests** replays recorded input with its initial state and compares scene objects at the recorded frame. Keep the earlier image, note and expected state in a project file. Use the file sharing dialog to share a build. A build with other files needs its assets too.
+- **Assets** shows the hierarchy and properties of text scenes in Godot and Unity, including Unity prefabs. Preview sprite sheets with onion skinning, embedded glTF and GLB files with animation and wireframe controls, GLSL fragments, sound and video. **Design** keeps controls, art direction and goals in a project’s GAME.md.
+- **Tools** connects to Godot, Unity, Unreal Engine and Blender through their editor bridges, or to PixelLab and Meshy. The [Game development plugin](../plugins/game-dev/README.md) is on by default. Its 12 skills join the skill library. Agents starting with a game development request or in a recognized game project get the game tools automatically. Turning it off or removing it in **Plugins** persists across restarts. Running a game or importing a project can execute its code. Use trusted projects.
+- In replies, agents can give you a game tuner, sprite inspector, combat balance calculator, replay scrubber, scene inspector, dialogue choices, tile painter with JSON export, animation state machine and frame profiler. These cards use the data in the reply. An agent can apply the values you send back.
+
 #### Starting and finding projects
 
 - **Pick a project by name** in the start page's folder menu instead of a folder (its own folder is listed only as the project, and starts sessions in it however it was picked).
   - Its sessions work in its own folder (a new one, or one you have) and any other folders of yours it works with.
   - They are told what its folder holds, remember what its earlier sessions learned and search its documents.
   - They get its guidelines and its own skills and start as its assistant.
-- **The Projects page** (Projects on the rail, right before Files, and in the phone's drawer; `/projects`) lists every project as a card, on the page's whole width. A card shows:
-  - A band in its colour with its mark and, for projects Hydor found, a Group, From Claude Code or From Codex chip.
+- **The Projects page** (on the rail and in the phone's drawer, `/projects`) has a project switcher on wide screens. Open a project's **Sessions** to see its conversations. The overview cards show the following.
+  - Its origin, such as a group or a project found through Claude Code or Codex.
   - Its name, what it is about (a group: Brings together …) and its folder.
-  - What it holds (sessions, documents, skills, kept files, Shared with N people).
+  - Counts that open its sessions, kept files and documents.
   - N working while its sessions work, and a dot when one finished since you last looked; when it was last at work.
   - Small bars for its last four weeks of messages, and what those weeks' tokens would cost at API prices (from a cent, its tokens on hover).
 - **Page controls**:
@@ -1956,26 +1969,28 @@ Small tools for one job that find things out and show them clearly: ready-made, 
 
 - **Apps** are small tools for one job that find things out and show them clearly, each with a form and a view of its answer:
   - Ready-made or your own (described to the App builder, built from scratch, or installed from a file, all under one New app menu).
-- **The Apps page.** On a computer the Apps page has a column of places beside the rail
-  - The same kind as the sessions' (the logo, New app and Hide sidebar, then All apps, Pinned, Recently used and Your own apps, a Kinds label over a row for each kind of app with its count, and, after a divider, Connected apps).
+- **The Apps page** groups your apps and ready-made apps in a searchable library.
+  - Choose **Favorites**, **Recent**, **Your own apps**, **Web apps**, a category or **Connected apps**. On a phone, use the filters above the apps.
   - The place is in the address (/apps, /apps?place=pinned, /apps?kind=Research), and the open one fills the page under a row with its name and the find box.
   - All apps has the apps you pin at its very top:
     - Big tiles in your order, dragged or moved from a tile's menu, up to 12, the same on every device.
     - Pin to the top and Unpin in each card's menu and an app's own page's.
   - A find box that stays at the top and finds any app as you type:
-    - Its name, kind and what it does, plurals too, Enter opens the best fit, on a phone or in a narrow window, with no column, its kinds are chips with their counts under it.
+    - Search by name, category, task, question, answer field or result page. Press Enter to open the best fit. A menu replaces the library column in narrow windows.
   - The apps you ran lately (each once, up to 8: how its last run went and when, Open the result or Answer it, Run again with the same answers; the latest runs folded beside them).
   - Four ready-made apps to start with for someone new.
-  - Your own apps (Most used, A to Z or Newest), the ready-made ones under their kinds (cards of one size, with what each asks for and marks for its own view, working in chats and a key it needs) and the ready-made apps you uninstalled, to install again.
-  - On a phone, one column with the two tabs Agent apps and Connected apps, the pinned and recent apps scrolling sideways.
+  - Your own apps (Most used, A to Z or Newest), 46 ready-made apps grouped under nine tasks with previews of their result pages and the ready-made apps you uninstalled, to install again.
+  - New app opens either a description with editable examples or a manual builder. Switch between drafts and jump directly to the task, form, answer, design, examples or settings.
 
 ![The Apps page: the column of places on the left, the find box and your own apps on the right](guide/images/apps-places.webp)
 
-- **Podcast Studio** turns excerpts from the project's `podcast/` folder or its own indexed knowledge into a two-speaker script. It needs the included Podcast Studio plugin.
-  - A topic searches the selected project's documents. Without one, Hydor samples passages across those documents. Shared and member projects' bases stay out. Empty sources stop the run.
+- **Podcast Studio** uses Hydor to extract text from `.txt`, `.md`, `.html`, PDF, Office and OpenDocument files in the selected project's `podcast/` folder and draft a two-speaker script. It needs the included Podcast Studio plugin.
+  - The form counts readable files and characters before you run it, without calling a model. If the sources and instructions fit, the script writer gets the full text. Otherwise the helper model reads long files in parts and makes notes on your topic for each one. This takes extra model calls. The folder has no total character limit. File count and size limits still apply. **Sources used** and the script review explain which files Hydor could not read or condense. The script uses the rest unless none are usable. Indexed knowledge searches the selected project's own documents or samples passages across them when the topic is blank. Shared and member projects stay out.
   - Review the complete script before making an MP3, or choose automatic approval. Gemini TTS receives the reviewed words, voices and delivery instructions through OpenRouter, which may charge for the audio. You can also keep just the script.
 
 - **Running an app and what it thinks with.** They run from the Apps page, the API, MCP, a public page, or once for each row of a CSV.
+  - Start with the main questions. Examples keep edits and saved preferences. More options summarizes additional choices. Built-in apps check source alternatives, date order and numeric limits before running.
+  - An app that promises structured results needs a valid submission to succeed. After a disconnect you can retry from the last visible result. Refine it in the same run with an editable suggestion or your own request.
   - An app thinks with a tier or a model by name:
     - Edit → Who does it, a step's What it thinks with, or Change beside a ready-made app's "runs with": the Model menu lists Quick, Standard, Best and Max first, each with the model it means now for that program, then the models by name.
     - A tier follows Settings → Models → Tiers and works whichever program runs the app, a model by name wins, an agent step's own pick replaces the app's.
@@ -2038,7 +2053,7 @@ Small tools for one job that find things out and show them clearly: ready-made, 
     - Swapped for the diet where one does not fit.
   - With one shopping list by aisle, its amounts scaled to the people (TheMealDB), gift ideas, what to watch tonight and where it streams (TVmaze), a game finder for games out now or coming soon (Nintendo Switch 2 too), each with its picture and trailer, and.
   - PC prices with their lowest ever, for the game asked for and no other (CheapShark), a quiz on any topic to play on its page, a book finder (Open Library), what's on in a city by day and on a map, a savings plan.
-  - Your own spreadsheet or numbers as charts, a topic as a timeline (Wikipedia) and a place explored on a map in walking order, the kinds of place you name (dog parks, cafés, playgrounds) first from OpenStreetMap, then its best-known sights (Wikidata, Wikipedia).
+  - Your own spreadsheet or numbers as charts, a topic as a timeline (Wikipedia) and a map of places ordered by straight-line distance, the kinds of place you name (dog parks, cafés, playgrounds) first from OpenStreetMap, then its best-known sights (Wikidata, Wikipedia).
   - They start their questions from About you (units, where you live, currency, diet, people at home, streaming services and country, the teams you follow) or from your last answer, and write in your language:
     - The sky in words, weekdays, months and money by Intl, Wikipedia in your language first and English when it has no page, a fridge list in any language read as English ingredient names with your own words shown back.
     - Numbers with a decimal comma and dates in your language read in your own data, and a game's US dollar price with its worth in your currency at the day's Frankfurter rate.
@@ -2674,7 +2689,7 @@ Keeping up with papers, reading and writing them, running experiments on your ow
 
 **Experiments** is on the rail (`/experiments`). Jobs wait for a GPU with enough free memory on any of your machines (or a SLURM cluster's queue over SSH), run in tmux and are kept as records.
 
-![The Experiments page on a computer: the queue line, the GPUs and the experiments by category in the column, and the Overview beside it with the runs going now and the experiments as cards](guide/images/experiments-overview.webp)
+![The Experiments overview with runs grouped by status, project filters and GPU usage](guide/images/experiments-overview.webp)
 
 ```mermaid
 flowchart TD
@@ -2704,12 +2719,13 @@ flowchart TD
 #### What a run keeps and how the page is laid out
 
 - **Records.** Each run keeps the commit and its changes, hyperparameters, seed, environment, log and metrics. What it prints again and again is drawn as curves, the most telling first; what it prints once is kept as values. It also shows how far the run has got with about how long is left.
-- **The page** has a column at the left (the queue, this computer's GPUs, **Find an experiment**, and the experiments by category) and an **Overview**: **Running now**, **Experiments** as cards and the **Latest runs**.
+- The **Overview** opens **By status**. **Running now** shows live progress, estimated time left and metrics when available. **Needs you** collects failures, lost runs and runs waiting for approval. **Queued** shows what runs are waiting for. **Finished** includes stopped runs.
+- Choose **By project** to see each project's runs grouped by experiment. Select a project or search for runs in either view. Expand **Latest runs** for the sortable table or **Experiments** for the cards. Search the left column for an experiment or expand a category or **Evaluations**. **Compute** keeps the queue and GPU meters at the bottom. On a phone, the project picker and **Compute** sit above the list.
 - **Titles and descriptions.** Every experiment has a **title, a short description and a category**.
   - They are written by the helper model soon after its first run (and again when it has twice the runs), by an agent that starts runs (experiment_describe) or by you (**Edit the title and description**).
   - They are found by the search box and **Find an experiment**.
 - **Built on another.** An experiment can be **built on another** (a parent, set by an agent with experiment_describe or by you in **Edit the title and description**), with the one thing it **changes** and what it **learned**.
-  - It stands under its parent in the column, and its page says **Built on**, **Changes:**, **Learned:** and **Built on this:**.
+  - The sidebar lists every generation below its parent, indenting up to two levels. Open **Findings** to follow links to the parent and subsequent experiments, see what changed and read what the runs showed.
   - A finished run's key metrics show how far they are over or under the parent's best finished run, worked out by the app: on the run's page, in the message a session gets when its run ends, and in experiment_get and experiment_list.
 - **Attempts.** A run that failed or was stopped and was started again shares one row with the later run ("4th attempt"; a tap unfolds the earlier ones). A run's page says which attempt it is and links either way.
 - **Star, note, archive.** Runs can be **starred** (the ones that count, first in the table and on the charts), given a **note** (yours or an agent's, experiment_note), and **archived**, one or many at once or a whole experiment. Archiving takes them out of the table, charts and counts and deletes nothing. The ticked runs can be starred, archived, stopped or deleted together.
@@ -2719,13 +2735,15 @@ flowchart TD
 
 ![The Runs tab: a row for each run with its status, metric columns, hyperparameters, runtime and start, and a starred run first](guide/images/experiments-runs.webp)
 
-- **An experiment's page has three tabs:**
-  - **Runs**: a table with a column per metric and per hyperparameter you choose (sortable, with the best of each column in bold, **Find a run**, **Filter**, **Columns**).
+- Each experiment has the following tabs.
+  - In **Runs**, select a status count to narrow the list. The counts follow your search and filters. Expand notes or earlier attempts in place. **List** shows progress, estimated time left, reasons for waits or failures, and the first metric with its curve when available. Choose **Table** and **Columns** for all the metrics and hyperparameters you want to compare. Sort by a heading, or use **Sort by** on a phone.
+  - **Findings** shows the full statements, verdicts and lessons for a named experiment. Select a finding to open its evidence in Memory.
   - **Charts**: a chart per metric over steps in sections (dev, train, Metrics, Other), up to 8 runs at once each keeping its colour, with **Smoothing**, a choice of X axis, a log scale, **Ignore outliers**, a drag to zoom and a bigger view with the numbers.
   - **Hyperparameters**: the best run, parallel coordinates, **Which hyperparameters matter** (ρ and η, a correlation, not proof) and each hyperparameter against a metric.
-- **A run's page** has **Overview** (key metrics with their curves, hyperparameters, values, details, code, command, environment and what happened), **Charts** and **Log**.
+- **A run's page** has **Overview** (progress, **Latest results**, hyperparameters, details and events, with code, command and environment under **Reproducibility**), **Charts** and **Log**.
   - Runs on this computer record what they used over time (GPU memory and use, processor and memory, under **System** on Charts) and the most of it.
 - **Try it first** (in New run, or experiment_try for agents) runs a command for 90 seconds and says whether it runs, what memory it used and how long the whole run should take. The memory is remembered for the same command.
+- **Experiment runs in a reply.** A single run opens directly. Multiple runs started together share one expandable summary with live counts. Open it to see the run names, timings, reported metrics and reasons for waits or failures. A shared wait explanation appears once. Select a row to open that run.
 - **Numbers in an agent's replies, linked to their runs.** A number in a reply (in a sentence or a table cell) that is a value the session read from a run's or a score's record (experiment_get, experiment_list, experiment_table, evaluation_score, evaluation_get, experiment_try) has a dotted underline and a card on hover or tap: "nDCG@10 of run bm25-base · exp-1", linked to that run's page, the evaluation's score or the table.
   - It is the same value at the reply's precision (0.41234 is 0.41, 0.412 and 0.4123; 41.2% is 0.412; a single decimal needs an exact value); whole numbers only under a metric's name, never counts, steps, seeds or years. Only records read before the reply count.
   - In a turn that read records, a decimal or percentage no record has, in a sentence or table row that names a metric they do have, gets a small muted **?** ("Not found in the runs this session read"). Versions, dates, money, sizes, times, changes, settings, p-values and section numbers are never marked, nor anything in code, links, maths or answer cards.
@@ -2816,6 +2834,7 @@ Evaluations that score every run the same way, the evolution that searches again
   4. repairs nothing, and reports "It holds", "It holds in part" or "It does not hold" with what it tried.
   - The break-the-result skill is the method, for every agent.
 - **Is this new?** (ask any agent, or the prior_work tool): one check of an idea or a result for earlier work.
+  - The collapsed card shows the idea being checked alongside its verdict. Open it to see the full idea, summary and papers.
   - It writes several searches that would find the idea under other names, searches arXiv, OpenAlex and Semantic Scholar, ranks what it finds against the idea with the local embedding model and has a model compare the nearest papers with it.
   - The verdict is already known, partly known, looks new, or not judged when nothing could be compared. It names the closest papers, what each shares with the idea and what differs, and reminds you that finding nothing is not proof.
   - Gap finder and the Research sprint use it for every idea and hypothesis.
@@ -2947,6 +2966,7 @@ Custom is the app's own agent, for models beyond Claude Code's and Codex's, and 
 - **Skills by group.** Custom's instructions name its skills by group (the project's, yours, then the library's groups such as Coding or Documents) rather than listing each, up to 200 skills (at most 40 of the project's and yours).
   - The ones that fit a new session's first message come with what each is for, and its skill tool loads one by name or finds one by what the work is.
 - **How full the context is.** The ring beside the message box shows it as a percentage (point at it for the tokens).
+  - On narrow session message boxes, Options may show only its sliders icon. The context meter stays separate.
   - The Options menu has a Context row ("42% in use") with an arrow that shows or hides a breakdown (folded at first): Instructions, Project instructions, Memory, App features, Skills, Tools and Conversation, each with its tokens and a bar for its share, estimated from the text and scaled to what the model's server counted.
   - Custom condenses by itself, so there is no Compact for it.
 
@@ -3001,7 +3021,7 @@ Its other models come from Settings → Models:
 - **They install by themselves** when first needed (Claude Code, Gemini CLI, OpenCode, Grok Build…, with npm into the app's folder). Antigravity CLI is not among them: its sign-in installs it with Google's installer and it updates itself.
 - **Once a day each is brought to its newest version.** The app's copies are updated with npm and your own installs with their own updater (`claude update`, `codex update`, `opencode upgrade`, `grok update`, or npm for `npm install -g` ones), Claude Code on its own release line (stable or latest).
 - **A new version is kept only once it starts and answers** the way the sessions use it (no sign-in or usage needed), within a minute of the computer being awake or two more on a second start. One that does not is undone, and the sessions keep running the version before.
-- **Settings → Accounts → Agent programs** shows each program's version and what is out, with Check now, Update now and Update automatically.
+- **Settings → Accounts → Agent programs** shows each program's version and what is out, with Check now, Update now and Update automatically. Codex shows the version sessions run. **Update now** can retry a failed automatic update.
 
 ## Following along
 
@@ -3013,7 +3033,7 @@ What the conversation looks like while and after an agent works, the cards and p
 
 - **A readable timeline.** The agent's messages read like a chat, and its work shows as an outline.
   - Each note it writes between steps starts a part: one line in a few words with a check, how many steps it took and the lines it changed.
-  - Its steps are folded under it with plain-words names ("Run the tests", "Read index.ts"), each a click away from its full output.
+  - Its steps are folded under it with plain-words names ("Run the tests", "Read index.ts"), each a click away from its full output. Open an image read step to see the file as it is now and click it to enlarge.
   - The part under way shows the agent's note in full and the step being taken now, so a long turn takes a few lines rather than the screen. Its latest parts show, the rest a click away.
   - What the agent writes between steps that reads as a reply (its answer to a message sent while it worked, a report with a list or a table) shows as a reply in its place, with the work before and after it each folded under a line of its own.
   - A step of Hydor's own that waits for a command Claude Code runs on its own shows Waiting in place of its clock, and counts from when it really starts.
@@ -3165,6 +3185,7 @@ A table, a chart, key figures, a ranking, a histogram with box plots or values o
 - **Before and after.** When an agent changes how a web app looks, it shows screenshots of each screen it changed from before and after, on a computer's or a phone's screen, in the light or dark theme.
   - A reply's screenshots are one card of small pictures, one per screen under headings the agent gives (a row of them, with Show all, when there are more; a phone sign and a sun-and-moon sign mark the versions a screen has).
   - Each opens a review (beside the conversation, or over the app on a phone) with a slider or side by side, computer and phone buttons, dark and light buttons, the agent's note, Looks good and Change something, and arrows to the reply's other screens.
+  - **Mark up** lets you draw on the displayed after or single image, add notes and put a copy in the draft. Open the before image large to mark it. The original stays unchanged.
 - **Screenshots an agent already has as files** (taken with a script, in another browser, or given to it) it shows in the same card with show_screenshots, instead of as pictures in its reply.
   - No Chromium is needed, and it is allowed in confidential sessions.
   - The pictures are copied into the app and kept with the session (they go when it is deleted, the oldest first past 500 MB in all), so they stay after the agent cleans up its own files.
@@ -3179,11 +3200,11 @@ A table, a chart, key figures, a ranking, a histogram with box plots or values o
 **Jobs** is on the rail (`/jobs`, with a count of what runs; [guide](guide/31-jobs.md)). It searches and filters background commands, monitors, subagents, detached work, SLURM jobs and runs of Experiments in one place.
 
 - **Search and filters.** **Search jobs** matches words across names, session and project titles, commands, IDs, tags, queue reasons, progress and recent output.
-  - Jobs are grouped under expandable project headings. A group includes its projects' jobs. A job belongs to its session's project or to the innermost project containing its folder.
-  - The status menu shows active work, running or queued jobs, servers, the most recent 500 jobs from the last 7 days, or failures.
+  - **By status** opens with separate groups for running jobs, queued jobs and servers. Choose **By project** for expandable project headings. A project group includes its projects' jobs. A job belongs to its session's project or to the innermost project containing its folder.
+  - Pick a status and see counts on the left or above the list on smaller screens. **Finished** shows up to the most recent 500 jobs from the last 7 days. **Failed** isolates failures. Searching before picking a status searches **All jobs**, including history.
   - The project and tag filters stay in the address (`/jobs?tag=…`, `/jobs?untagged=1`, `/jobs?project=<id>` or `none`).
 - **The list and its rows.** The list shows each job's state, progress, time left, queue reason or result as available.
-  - Open a row to see its session, command, dependencies and live output.
+  - Open a row to see its session, command, dependencies and live output beside the list or in a sheet on smaller screens. Press **Esc** to return.
   - Its ⋯ menu also opens the session or run, changes tags, stops the job after asking, or removes a finished job from the list. **Clear history** clears all finished jobs after asking.
   - **Timeline** plots running and queued jobs and their dependencies with the same search and filters.
 - **Servers.** Long-lived dev, API, notebook and model servers appear with their project and have no finish estimate.
@@ -3214,7 +3235,7 @@ A table, a chart, key figures, a ranking, a histogram with box plots or values o
   - A desktop app shows the system's own notifications, with its window in front, behind or closed, none for the session you are looking at, and a click opens the session.
   - Agents and apps' steps can also send you one themselves (notify_user) for what cannot wait.
   - A plain yes-or-no approval has Approve and Deny right on the notification (where the browser shows buttons; a desktop app's have none: click to open the session).
-- **The Inbox** lists everything waiting on you across sessions, scheduled tasks and machines, with approvals, questions and forms answered right there (and the notes of your browser's watches, with Dismiss).
+- **The Inbox** collects requests across sessions, scheduled tasks and machines. Filter by project or kind, then open one to answer a question, fill in a form or approve a request beside the list. On a phone, go back to the list after reading. **History** shows recorded Outbox calls you sent or dropped.
 
 ![The Outbox at the top of the Inbox: an email an agent wrote, held for your OK, with Send and Drop](guide/images/connections-outbox.webp)
 
@@ -3294,11 +3315,14 @@ The places beside the conversation: files, Git, preview, terminals, scheduled ta
 
 ### Files
 
-![The Files page: the places on the left, and the folder you are in on the right, as tiles with a picture of each file](guide/images/files-git-files.webp)
+![The Files page with Places beside the open folder](guide/images/files-git-files.webp)
 
 - **Places to start from**: recent files, home, pinned folders, your projects' folders, the folders sessions worked in, the trash.
   - Each folder shows as a list with dates, sizes and git status (folders open in place, as a tree) or as tiles with pictures.
-  - Sort, narrow as you type, pick several, drag to move (Alt copies) or to upload, keys for everything.
+  - On a computer, expand folders in **Places**, open folder tabs with **+** and go back or forward in each tab. Each keeps your filter, selection and scroll position while the app is open. The pencil lets you type a path such as `../notes`.
+  - On the Files page, click to select and see details, double-click or press Enter to open. A tap still opens on a phone. Press Space for a read-only preview, then use the arrow keys to browse. The inspector links a saved page to its source session when available.
+  - Sort, filter by name, drag to move (Alt copies) or upload. Cut, copy and paste files between folders in this window without changing the system clipboard. Save edits before moving a file.
+  - **New session** puts up to 20 selected files and folders in the message box by path. With nothing selected, **Use folder** sets the working folder for the new session.
 - **Each file or folder's menu:**
   - start a session with it (named by its path, nothing uploaded);
   - add it to a project (a file is copied into its folder, a folder joins those it works with);
@@ -3334,10 +3358,11 @@ The places beside the conversation: files, Git, preview, terminals, scheduled ta
 
 ### Git
 
-![The list of repositories, each with its branch and marks for changes and commits to push, and the open repository's name, branch and tabs](guide/images/files-git-repos.webp)
+![The Git sidebar with the repository, branch, sync status and files in the commit](guide/images/files-git-repos.webp)
 
 - **Your repositories** (those sessions worked in, and any you add: a folder on this computer, which can start a repository, or a clone from a link) with what changed and one Sync button.
   - Sync brings in and sends up commits, asking in plain words how to put them together when both sides moved on (your commits on top, or a merge).
+- **The Git sidebar** groups changes by what goes into the commit. Open the repository picker to find a repository by name or folder. On a phone, tap the repository and branch to open the sidebar.
 - **Commit from the app.**
   - Pick the files, see each diff unified or side by side, put back one part of a file.
   - Have the message drafted from the changes.
@@ -3358,6 +3383,7 @@ The places beside the conversation: files, Git, preview, terminals, scheduled ta
   - A screen goes to a new session as a picture, with a question.
   - **Mark up** (the pen button) picks parts of the page, draws on it and writes notes, then starts a session in the dev server's folder with the picture with the marks and each part's selector, words, HTML and source file and line.
 - **Terminal**: real shells that survive reloads and server restarts, with suggestions as you type (from your history, branches, scripts and folders, or written from a plain description) and an extra row of keys on phones.
+  - The page and bottom panel share a scrollable tab strip. Switch shells without losing output or a partly typed command. Double-click a tab or press F2 to rename it. On a focused tab, use the arrow keys, Home and End to switch or Delete to close.
   - A link a program broke over several rows opens and copies whole, and a terminal the app opens for a sign-in (an MCP server's, say) comes taller.
 
 ### Scheduled tasks
@@ -3410,9 +3436,10 @@ flowchart TD
   - It is made there paused, taken away here and only then turned on, so it never runs on both. Its notes, watcher state and last 50 runs go along; the sessions it started stay.
   - One running now doesn't move, and a copy that could not be taken away is deleted again.
 
-![Schedules: a week with each run as a block at its time, coloured by how it went, and the runs to come drawn faintly](guide/images/tasks-week.webp)
+![Schedules with upcoming work and the selected schedule’s details](guide/images/tasks-week.webp)
 
-- **Schedules** (a place in the Agents page's column, a tab on a phone; Settings → Scheduled tasks → Week view) shows everything that runs by itself: scheduled tasks, agents' and apps' schedules, board cards' refreshes, watchers and webhooks, on a week or a month in your time zone.
+- **Schedules** opens from Agents or search. Browse **Agenda**, **By agent** or **History**. Find a schedule by name or project, check a run and edit the schedule on the page.
+  - The calendar includes scheduled tasks, agents' and apps' schedules, board cards' refreshes, watchers and webhooks, on a week or a month in your time zone.
   - Each run that happened is a block at its time coloured by how it went (opening its session or its app run); the runs to come are drawn faintly with their names.
   - What runs more than eight times a day, watchers and webhooks show as one band a day with counts; five at once are gathered under "+N". Each day shows its cost, and there are filters by kind.
   - A list of them all has the last result, the next run, a pause switch, a delete button (not for a board card's refresh, which is stopped on its board) and a link to where each is changed.
@@ -3426,6 +3453,9 @@ flowchart TD
 ![Usage: how much of each plan you have used, and when it resets](guide/images/usage.webp)
 
 - **Usage** shows how much of each plan's limits (Claude Code, Codex, Grok Build and Antigravity CLI, each account) you have used and when they reset, what the same work would cost through the API, and activity over time.
+  - Select the last 24 hours, 7 days or 30 days. Choose a bar to inspect one hour or day and break down its costs by program, model or project. If you switch programs during a conversation, **Usage** and **Activity** count each part under the program that ran it. Unidentified ACP programs appear under **Other agents**. These estimates use API rates for input, cached input and output. They exclude tokens without a known price and do not represent subscription charges.
+  - Choose **Plan limits** at the top to jump to the full-width section below **Breakdown**. Compare each account’s usage and reset times or search by program, account name, email or plan. **Details** opens the additional charts when available.
+  - **Refresh** picks up the plan name Codex reports with your limits. **Usage** and **Settings → Agents → Accounts** show that plan even if your sign-in still lists the old one.
   - Antigravity CLI's is read when you look, as Google asks, and its card links to Google's page when Google wants the account verified.
   - Activity can be for every agent or one (Custom and the ACP agents by name), every model or one and every project or one (the sessions in no project too).
   - It covers today, this week, this month or this year so far, against the period before up to the same point, with a bar for each day, week, month or year.
@@ -3437,12 +3467,13 @@ flowchart TD
 
 ### System, settings and MCP
 
-![Monitor: tiles for CPU, memory, network and disk with a small chart each, and below them larger charts for the processor and its cores, memory, network and storage](guide/images/files-git-monitor.webp)
+![Monitor with resource readings, detailed charts and shortcuts to sessions and processes](guide/images/files-git-monitor.webp)
 
-- **System**: this computer under one tool on the rail, a tab each for Terminal, Preview and Monitor, and an overview with how it is doing and what its tools hold now (the shells running, the web apps to preview). Files, Git and Experiments each have an icon of their own on the rail.
-  - **Monitor** shows CPU, memory, GPUs, disks, network, each live session's programs and the busiest processes, live.
+- **System** shows the computer’s resource use and the sessions, terminals and local web apps running on it. Filter by name, folder or port and open an item directly. Choose a reading to inspect it in Monitor.
+  - **Monitor** shows live CPU, memory, GPU, disk and network charts. Jump to a session’s resource use or search the busiest processes by name, command, user or process ID.
 - **Each session's share of the computer**: its programs (the agent's, the commands it runs, the servers it starts) with their CPU and memory, in its Info and in Monitor.
   - On Linux, Settings → General → Limit each session puts each session in a systemd scope of its own with at most that much memory and so many processors, so a program that runs away is stopped alone, never the app or another session.
+- **Search settings** finds both sections and individual options. Choose a result to jump to the control. The directory keeps appearance, language, motion and text size at the top.
 - **Settings**: sign the agents in and out from the browser, and manage MCP servers, skills, plugins, Agent Guidelines and the CLAUDE.md / AGENTS.md instruction files.
 - **MCP servers** (Settings → MCP servers): add a command, HTTP or SSE server to Claude Code, Codex (through their own commands) or Custom (kept by Hydor, so no other program is needed), edit and remove Custom's, and **Check connections**.
   - An HTTP server that answers with OAuth details shows **Needs sign-in** for Custom. **Sign in** runs the same browser flow as connected apps (discovery, dynamic client registration or a client ID of yours), keeps the tokens sealed in the vault, adds them to requests itself, renews them, and asks to sign in again only when renewing fails.
@@ -3522,10 +3553,11 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ### Desktop apps
 
-![The first page of the welcome tour: Welcome to Hydor, with a request being done and Let's set it up](guide/images/app-tour.webp)
+![The first page of the welcome tour: Welcome to Hydor, with a glass Ω filled with water](guide/images/app-tour.webp)
 
 - **Desktop apps** for Mac (macOS 12+, Apple silicon or Intel), Windows (10 and 11, x64) and Linux (x64 and ARM: a .deb for Ubuntu and Debian, an AppImage for the others).
-  - The server and Node.js are in one app (and tmux on a Mac and on Linux), in a window of its own, in the menu bar (the notification area, the system tray) when the window is closed, opening at login.
+  - The app includes its own server and Node.js, plus tmux on Mac and Linux. It can start in the background at login.
+  - Closing the window keeps Hydor running in the Dock and menu bar on Mac, the notification area on Windows or the system tray on Linux. Click the Dock icon to reopen the window, or right-click it and choose **Quit**.
   - They find your programs through your login shell's PATH (on Windows, your own environment).
 - **Notifications.** They show a session's notices as the system's own notifications (Notification Center on a Mac, which asks once to allow them), even with the window closed, and click one to open its session.
   - When they are not allowed, the welcome tour's Turn on notifications and the Notify this device switch open System Settings at Hydor's notifications.
@@ -3542,6 +3574,7 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
   - **What it has.** A message box, the agent and project as last used, and chips for what can come along, each off until you turn it on: the Clipboard's text or picture, a Screenshot of a screen or window picked from small pictures, and the Selected file (what the Finder or File Explorer has selected; on Linux, the files copied in the file manager; or one chosen in a dialog).
   - **Enter** starts a session in the background and closes the window. A notification says when it is done (even a short run) and opens the session when clicked; a session that cannot start brings the window back with what was written and says why.
   - **Alt+Enter, or Ask,** gives a quick answer from the helper model in the window (no session, no tools: the clipboard's text, text files and pictures can come along). **Open as a session** carries the question and the answer on in a session.
+  - **Dictate** lets you speak a request with the app’s existing speech recognition. You can edit it before sending. Closing the window discards unfinished dictation.
   - **Closing.** Esc, the shortcut again or a click in another app closes it.
   - **Shortcut problems.** A shortcut another app already uses is said so, with a free one to offer; on Wayland, where the desktop may refuse system-wide shortcuts, the setting says so too. Each computer keeps its own shortcut, which agents can read and set (`PUT /device`).
 - **Show in the file manager.** In the desktop apps, a file or folder on this computer can be shown selected in the system's own file manager (Show in Finder on a Mac, Show in File Explorer on Windows, Show in folder on Linux; it never opens or runs anything).
@@ -3564,7 +3597,7 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
   - **What you see while it works.** A glow in the app's water colours lines every display's edges, with a note at the bottom ("An agent is using your Mac · Press Esc to stop"). Clicks go through it, and the agent's screenshots never show it (it is hidden for the moment a screenshot is taken).
   - A ring with an Agent tag circles the pointer the agent moves, which glides to each place instead of jumping, with a ripple on each click and the words or keys it types beside it, hidden from its screenshots too.
   - **Stopping.** Esc stops the agent (⌘⇧Esc too on a Mac), as do Stop in the menu bar or tray, in the session and in Settings; the agent pressing Escape itself does not.
-  - Each step shows in the conversation with the screen after it. Agents are told to look before they act and to leave passwords and payments to you.
+  - An agent can group predictable actions and take one final screenshot. If Hydor can’t verify the app it opened, the remaining actions stop. You can expand a step with the keyboard to see each action and the screenshot. Agents are told to look before they act and to leave passwords and payments to you.
   - **Which programs.** Every program the app runs can use it (Claude Code, Codex, Custom, Antigravity CLI, Grok Build, and other ACP agents whose program takes the app's tools and shows their pictures to its model). A Custom model that does not see images gets each screenshot described by the helper model (one that sees images), with where each button, field and link is on it.
 
 ### How the app looks
@@ -3592,21 +3625,23 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ![The rail at the left edge, with the tooltip of the Jobs tile and the numbers on Jobs and Inbox](guide/images/start-rail.webp)
 
+- **Start a session** from the Hydor logo above the Sessions icon on a computer with an administrator account. The magnifying glass shares the toolbar with the page's controls.
 - **The rail's icons** (a tooltip names each, with its shortcut):
   - Sessions (shows or hides the sidebar, or goes back to the session you had open);
-  - then the sections (Browser, which is in the desktop app only, Projects, Files, Agents, Apps, Git, Experiments);
-  - right under them Inbox (with a count of what waits on you) and Search;
+  - **Files**, directly below Sessions, reopens the folder or file you last used. On a phone **Files** and **Search** are in the drawer.
+  - then the sections (Browser, which is in the desktop app only, Projects, Agents, Apps, Git, Experiments and Jobs);
+  - right under them Inbox (with a count of what waits on you);
   - and below, after some space, Usage, System, Settings and Help.
   - The current page's icon is lit, with a bar of the accent colour beside it.
-- **Ordering the rail.** Each group stays in the order you drag it into, as sessions do, the same on every device (Inbox and Search stay right under the sections).
-  - A tool a newer version brings, such as Files, takes its usual place among its own group in an order you set: right before the next tool of its group that follows it in the usual order (else right after the one before it, as Git after Apps), not the end.
+- **Ordering the rail.** Sessions and Files stay at the top on desktop. Drag the other sections and the lower tools into your preferred order. Inbox stays right under the sections.
+  - A tool a newer version brings, such as Jobs, takes its usual place among its own group in an order you set: right before the next tool of its group that follows it in the usual order (else right after the one before it, as Git after Apps), not the end.
   - A phone has no rail, and its drawer holds them in one grid (hold one a moment to pick it up; the drawer's header has the Inbox).
   - On a computer, right-click an icon for Back to the usual order.
-- **Columns beside the rail.** The sessions' sidebar shows on the start page and in a session only; Apps, Agents, Help and Settings have a column of the same kind (logo, their list, Hide), and the Browser draws one of its own. The rail shows the offline mark when no column does. Sessions are found with the search box, not a field in the sidebar.
+- **Columns beside the rail.** The sessions' sidebar shows on the start page and in a session only; Apps, Agents, Help and Settings have a column of the same kind (page name, list, Hide), and the Browser draws one of its own. The rail shows the offline mark when no column does. Sessions are found with the search box, not a field in the sidebar.
 
 ### Search
 
-- **One search for everything**, like Spotlight: `Ctrl+K` (⌘K on a Mac) or Search on the rail finds, as you type:
+- **One search for everything.** Use **Search Hydor** at the top right of the page or press `Ctrl+K` (⌘K on a Mac). Non-admin accounts have **Search** on the rail. On a phone, tap **Search** in the drawer. As you type, it finds:
   - pages, every setting, sessions (by title, folder, first message and the agent they started as, archived ones too, marked Archived) and what was said in them;
   - memory notes, projects, apps, scheduled tasks, assistants, skills, plugins, kept pages, pictures and videos, connections, themes and files.
   - `Ctrl+F` finds within a conversation.
@@ -3622,30 +3657,26 @@ The desktop apps, how the app looks and finds things, how it teaches itself, upd
 
 ### Tour, tips and Help
 
-- **The welcome tour** is short, made for people new to AI and drawn in water (Hydor is the Greek for it), calmly.
-  - **What should do the work.** A short film of a request being done, then what should do the work: Claude, ChatGPT, Grok or Google AI (Gemini) with the plan you pay for, pay as you go through OpenRouter, free models on this computer, other agents. Each is set up on a page that fits the screen, its picture and words always in the same place.
+- **The welcome tour** opens on every new install, after you choose a password on the web. You can also start it from Help. Account, model and other agent details load in the background. If loading fails, choose **Retry** to keep your selections and try again. On small screens, tighter spacing keeps choices and navigation visible.
+  - **Welcome to Hydor** shows a glass Ω filled with moving water. Tap it to pause or play. The water starts still if your device has **Reduce motion** on or Hydor's **Motion** is **Off**.
+  - **Get started** opens **Choose your agents**, with **Claude**, **ChatGPT**, **Google AI (Gemini)** and **Grok** in one list. **More options** reveals **Pay as you go**, **Free, on this computer** and **Other agents**. Extra options that are already selected stay visible. Setup pages fill the screen and the progress dots adapt to your steps.
   - **The set-up:** sign-ins, the suggested OpenRouter models and those for pictures, music, voices and videos, or a model suggested for this computer installed with one click.
-  - **The look.** Beside each page, streams flow from what you picked into a pool around the Ω; small dots show the steps, over a sea whose waves drift gently.
-  - **Showing you around.** Then it shows you around as the app builds itself up, a ring of water lighting each part as it is explained, with first tasks to put in the message box. The message box's step mentions the grey word suggestions, the tools' step Files, Git and Experiments, and a step of its own lights Apps (what an app is, with requests to try).
-  - **Coming from another assistant.** Everyone gets one page about what other assistants know about you: "Coming from ChatGPT or Claude?" says how to ask for the export they email you and opens Bring in over the tour. When the folder of Claude Code, Codex or another agent is on this computer, it is "Coming from another agent?" and names what it found too.
+  - **Coming from ChatGPT or Claude?** opens **Bring in** so you can review notes from your data export and choose what to keep. If Hydor finds a local agent like Claude Code or Codex, **Coming from another agent?** also offers to import its memory and skills.
+  - **Showing you around.** Try a first task in the message box. **Find your way around** introduces **Projects**, **Files**, **Inbox** and **Search** in one step, plus **Browser** in the desktop app. The next step highlights **Apps** and gives you three requests to try.
   - **The end.** The last page's "See what Hydor can do" ends the tour at Help's "What Hydor can do".
   - **Other browsers.** In the desktop apps, when other browsers are on this computer, "Bring in your bookmarks and history?" lists them, each with how many bookmarks and pages of history it has, and **Import** beside one brings in what is switched on (Bookmarks, History).
     - On a Mac while macOS keeps Hydor from reading Safari, **Open System Settings** is offered instead (the tour comes back to this page if Hydor has to reopen). Next goes on without.
-  - Help shows it again.
 - **Tips** introduce the rest of the app as you come to it: the first time a part is on screen, a small card beside it says what it is for, with Learn more for the guide.
   - The parts are the inbox, a session's menu and details, the queue, a goal, the browser's panel, a spending cap, the Apps page, Make an app, an answer card, an app's card in a conversation, the panel beside the conversation, the grey word suggestions, a session's plan and work tray, a message from another session, Jobs, your own Browser, Suggestions in the inbox, rules, data files as tables, a project's Research tab, Settings → Memory….
   - One at a time and a while apart, never while you type or a menu is open; each shows once, on every device.
-  - Skip tips, or skipping the tour, stops them; Settings → General → Tips turns them on again.
+  - **Skip tips** stops them. **Skip the tour** on the opening screens asks for confirmation and stops them too. Esc closes the tour without changing your tips. **Settings → General → Tips** turns them on again.
   - The Git and Experiments pages have a short tour of their own instead, which comes the first time you open each (while tips are on, after the welcome tour). It lights each part of the page with a card in plain words (Skip, Back, Next, Done; Esc closes it); **Show me around** (a compass at the top right) starts it again.
 
 ![The Help group of Settings → General: Welcome tour with Take the tour, Tips and Starter ideas](guide/images/app-help.webp)
 
-- **Help** (on the rail) is a guide to every part of the app, its topics grouped on one page as cards.
-  - **Layout.** In a wide window it sits in a column of the same kind as the sessions' instead, with Hide sidebar beside the logo.
-  - **The first page** keeps its box, a few questions and "What Hydor can do": a card each for bringing in from ChatGPT or Claude, apps, making your own, answer cards, word suggestions, documents, deep research, work that runs by itself, goals, experiments, the phone and, in the desktop apps, the browser.
-  - **Each card** has a request to try or a place to open and a link to the guide.
-  - Each topic has a picture of that part of the app and its sections to open one at a time.
-  - **Asking.** One box finds sections as you type, or asks an agent on Enter: the answer, from the guide with links that open the place they name, shows in a panel beside it, and the agent can set things up for you there too.
+- **Help** opens with keyboard shortcuts linked to the matching guide sections, related guides and suggested questions.
+  - Choose a topic in the column or use **Topics** in a narrow window. **Search the guide** shows matches in the reading area.
+  - **Ask an agent** lets you ask about Hydor while you read. Follow the answer's links to the guide or the controls it describes.
   - Its sections show in the search box as well. The same guide is in [docs/guide](guide/).
 
 ### Updating and several machines
@@ -3872,3 +3903,5 @@ Stopping a local run during startup waits briefly for its own shell to become re
 File evidence in a project or its worktrees is stored with a project-relative path. Checkout folder names are left out; the retained path and label still cannot contain secrets.
 
 Changes to a web app’s **hydor.json** take effect when you next open its page or request its state, even if the file’s timestamp stays the same. Fixing an invalid file clears its error after it is read again.
+
+The schedules workspace opens with all definitions, including paused tasks, with its calendar after the list. Its agenda, history and in-place editor remain available.

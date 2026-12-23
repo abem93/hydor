@@ -1,8 +1,8 @@
 // The rail: a narrow column of icons at the left edge of every page on a computer. Sessions (which shows or hides the
-// sidebar), the sections (Browser, Projects, Agents, Apps), the inbox and Search right under them (they stay there), then, below
+// sidebar), Files, the sections (Browser, Projects, Agents, Apps, Git, Experiments, Jobs), the inbox right under them, then, below
 // a gap, the tools (Usage, System, Settings, Help); a tooltip beside an icon names it (and its key) under the pointer or
 // the keyboard's focus. The sections and the tools each keep the order you drag them into, on every device.
-// A phone has no rail: its drawer (Sidebar.tsx) holds the same.
+// Files stays below Sessions. Search lives in each page's toolbar. The phone drawer (Sidebar.tsx) keeps both in the shared order.
 import { cloneElement, createContext, isValidElement, memo, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useSearch } from 'wouter';
@@ -17,6 +17,7 @@ import { MOD } from '../../lib/format';
 import { go, sessionPath } from '../../lib/nav';
 import { isStartingKey } from '../../lib/starting';
 import { useApp, useSessions, useUI } from '../../lib/store';
+import { Logo } from '../../components/Logo';
 import { Count } from '../../components/Count';
 import { cx, Kbd, MenuItem, Popover, useMediaQuery } from '../../components/ui';
 import { openPalette } from '../palette/CommandPalette';
@@ -31,6 +32,9 @@ export const RAIL_WIDTH = 56;
 
 /** The session open last in this window: Sessions goes back to it. */
 let lastSession: string | null = null;
+function openLastSession() {
+  go(lastSession && useSessions.getState().byKey[lastSession] ? sessionPath(lastSession) : '/');
+}
 
 /** A drop ends with a click on the tile under the pointer; that click is ignored. */
 let lastDragEnd = 0;
@@ -184,11 +188,10 @@ function ToolTile({ t, drag, floating, onMenu }: { t: Tool; drag?: DragBits; flo
       onClick={t.go}
       extra={t.extra}
       tour={t.tour}
-      dataTip={t.id === 'search' ? 'search' : undefined}
       drag={drag}
       floating={floating}
       onMenu={onMenu}
-      sorted
+      sorted={!!drag}
     />
   );
 }
@@ -273,13 +276,13 @@ export const Rail = memo(function Rail() {
     return () => (cancelAnimationFrame(raf), watch.disconnect());
   }, [placeBar, staticMarker]);
 
-  const tools = useTools(go, openPalette, true);
+  const available = useTools(go, openPalette, true);
+  const files = available.find((t) => t.id === 'files');
+  const tools = available.filter((t) => t !== files && t.id !== 'search');
   const [tip, tipApi] = useRailTip();
   tools.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const sections = tools.filter((t) => SECTION_TOOLS.includes(t.id));
-  // Search sits under the Inbox and is not dragged: the tools below the gap are the rest.
-  const search = tools.find((t) => t.id === 'search');
-  const utilities = tools.filter((t) => !SECTION_TOOLS.includes(t.id) && t.id !== 'search');
+  const utilities = tools.filter((t) => !SECTION_TOOLS.includes(t.id));
   const dragging = dragId ? tools.find((t) => t.id === dragId) : undefined;
 
   const onDrop = ({ active, over }: DragEndEvent) => {
@@ -305,7 +308,7 @@ export const Rail = memo(function Rail() {
     const ui = useUI.getState();
     if (inSessions) return ui.set({ sideOpen: !ui.sideOpen });
     ui.set({ sideOpen: true });
-    go(lastSession && useSessions.getState().byKey[lastSession] ? sessionPath(lastSession) : '/');
+    openLastSession();
   };
 
   const group = (list: Tool[]) => (
@@ -319,9 +322,12 @@ export const Rail = memo(function Rail() {
   );
 
   return (
-    <nav data-rail data-tour="tools" data-i18n="nav" aria-label="Tools" className="flex h-full w-[56px] shrink-0 flex-col border-r border-line bg-sidebar pt-[calc(var(--safe-top)+8px)]">
+    <nav data-rail data-tour="tools" data-i18n="nav" aria-label="Tools" className="flex h-full w-[56px] shrink-0 flex-col border-r border-line bg-sidebar pt-[var(--safe-top)]">
       <TipCtx.Provider value={tipApi}>
-      {/* Offline: said beside the logo at the top of the column, or here while no column shows it. */}
+      <div className="grid h-[46px] shrink-0 place-items-center">
+        <Tile label="New session" icon={<Logo size={27} />} onClick={() => go('/')} />
+      </div>
+      {/* Offline: shown here when the open page has no column. */}
       {!connected && !columnShows && (
         <span title="Reconnecting…" className="flex h-8 shrink-0 items-center justify-center text-warn">
           <WifiOff size={15} />
@@ -343,9 +349,9 @@ export const Rail = memo(function Rail() {
         <div ref={areaRef} onScroll={() => tipApi.hide(true)} className="relative flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-2 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {!staticMarker && <span ref={bar} aria-hidden className={cx('rail-bar', glide && 'glide')} style={{ opacity: 0 }} />}
           <Tile label="Sessions" keys={inSessions ? `${MOD}B` : undefined} icon={<MessagesSquare size={19} />} current={inSessions} onClick={sessions} extra={<ElsewhereDot hidden={inSessions && sideOpen} />} />
+          {files && <ToolTile t={files} />}
           {group(sections)}
           <InboxTile current={loc === '/inbox'} />
-          {search && <ToolTile t={search} />}
           <Tile label="Scheduled tasks" icon={<Clock3 size={19} />} current={scheduledPage(loc, searchQuery)} onClick={() => go(SCHEDULED_TASKS_PATH)} tour="nav-scheduled" />
           <div className="min-h-2 flex-1" />
           {group(utilities)}

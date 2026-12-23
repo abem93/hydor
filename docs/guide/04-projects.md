@@ -34,7 +34,7 @@ A project can also bring other projects together. That is a **group**: see [Brin
 
 ## Open a project's details
 
-Where a project's details show depends on where you are. In the **Projects** section (the Projects page, or a project's page) they are the project's own page, in the list's place. From anywhere else (a session, Settings…) they open in a window over the page you are on, which stays behind it, dimmed. There are several ways in:
+Where a project's details show depends on where you are. In the **Projects** section (the Projects page, or a project's page) they are the project's own page. From anywhere else (a session, Settings…) they open in a window over the page you are on, which stays behind it, dimmed. There are several ways in:
 
 - **From the Projects page**: click a project's card (see [Find all your projects](#find-all-your-projects)). The project's page opens.
 - **From the sidebar**: in the session list, click the project's name in its heading. Its ⋯ menu has **Project details** too, as its first item.
@@ -51,7 +51,7 @@ The page and the window show the same things:
   - On the project's page, an arrow at the top left (**All projects**) comes first.
   - On the right, **New session** starts a session in the project (on a phone, the pen) and **More** (⋯) has the project's menu (see [The project's menu](#the-projects-menu)).
   - The window also has ✕, which closes it.
-- **Its tabs**: **Overview**, **Files**, **Memory**, **Skills**, **Agents**, **Rules** and **Settings** (see [A project's details](#a-projects-details)).
+- **Its tabs**: **Overview**, **Files**, **Game** (individual projects), **Memory**, **Skills**, **Agents**, **Rules** and **Settings** (see [A project's details](#a-projects-details)).
 
 **On the project's page**, the arrow goes back to the Projects page, and so does the browser's Back; there is no ✕. The tab you are on is in the page's address (`/projects/<id>/files`, `/projects/<id>/memory`…), so a reload or a link keeps it.
 
@@ -61,7 +61,7 @@ A folder you open on the **Files** tab is in the address too, and Back steps out
 
 ## Find all your projects
 
-**Projects** on the rail (right before **Files**; on a phone, in the grid of tools in the sidebar drawer) opens the Projects page, or go to [/projects](/projects). It lists every project as a card, on the whole width of the page, with no column beside the rail. The title shows how many there are.
+Open **Projects** on the rail or go to [/projects](/projects). On a phone, use the tools in the sidebar drawer. On a wide screen the list stays beside the project you open. Select its name for **Overview**, or pick **All projects** to see the cards and **Recent sessions**. The number beside each name counts sessions.
 
 ![The Projects page: a card for each project, with its sessions, files, recent work and what its last weeks cost](images/projects-list.webp)
 
@@ -71,13 +71,13 @@ A folder you open on the **Files** tab is in the address too, and Back steps out
 
 Each card shows:
 
-- a band in the project's colour with its mark, and chips: **Group** for a group, and **From Claude Code** or **From Codex** for a project Hydor found (see [Projects found in Claude Code and Codex](#projects-found-in-claude-code-and-codex));
+- **Group** for a group, and **From Claude Code** or **From Codex** for a project Hydor found (see [Projects found in Claude Code and Codex](#projects-found-in-claude-code-and-codex));
 - its name, what it is about (a group says "Brings together" and the names of its projects), and its folder;
-- what it holds: its sessions, documents, skills and kept files, and "Shared with 2 people" once you share it;
+- **Sessions**, **Kept files** and **Documents** with their counts. Select a count to open the session list, **Files**, or **Memory** filtered to documents. The card also shows the project's own skills and how many people you share it with.
 - "2 working" while its sessions are at work, and a dot when a session finished since you last looked;
 - when it was last at work, small bars for the messages of its last four weeks, and what those weeks' tokens would cost at API prices, such as "$12.40" (point at it for how many tokens that is; see [How costs are estimated](/guide/usage#how-costs-are-estimated)).
 
-Point at a card (on a touch screen they are always there) and **New session** starts a session in the project, and **More** (⋯) has the project's menu:
+The pen starts a new session in the project. **More** (⋯) opens the project's menu.
 
 - **Open its folder in Files**, and in the desktop app **Show in Finder**, **Show in File Explorer** or **Show in folder**.
 - **Only its sessions in the sidebar**.
@@ -175,7 +175,7 @@ You start a session in a project from the project itself, or by picking it on th
 There are two ways:
 
 - **From the project**: click the pen at the end of its heading in the sidebar, or **New session** at the top of its details (on a phone, the pen). The start page opens with the project picked and with what you picked in it before; if you have picked nothing there yet, with its agent when it has one.
-- **From the start page**: open the folder chip in the row under the message box. Its menu has two short lists and a last item:
+- **From the start page**, open **Folder** or the current project in the message box. Its menu has two short lists and a last item.
   - **Projects**: the five at work most recently (and the one picked, if it isn't among them), each with its mark, its name and its folder. **New**, beside the heading, makes a project and picks it.
   - **Folders**: the folder in use and the ones you used last.
   - **New task folder**.
@@ -184,7 +184,7 @@ There are two ways:
 
 When you pick a project, the chip shows its mark and name instead of a folder, and the session will work in the project's folder.
 
-In a project where you have not picked anything yet, the **Agent** chip shows the project's own agent when it has one, with any program, model and permissions that agent suggests, else **General**; in one where you have, it shows what you picked there. You can still change any of them before you start. Then type your message and click **Start**.
+If you have yet to make a choice for a project, **Options → Agent** shows the project’s own agent if it has one, or **General**. A project agent can suggest a program, model and permissions. If you’ve made a choice for this project before, it shows what you picked. You can change these settings before you type your message and click **Start**.
 
 Each project keeps its own picks on the start page: its program, model, effort, permissions, agent, memory, spending cap, **Confidential** and **New worktree** (see [What the start page remembers](/guide/sessions#what-the-start-page-remembers)). The start page remembers the project for your next session, on any device you use. To work outside it again, pick a folder or **New task folder** in the same menu. If a project you had picked is deleted, the start page keeps its folder but no longer the project.
 
@@ -209,7 +209,7 @@ A message says where it went, with **Undo**. To move many sessions at once, pick
 
 ## A project's details
 
-Open them as described in [Open a project's details](#open-a-projects-details). Their tabs are **Overview**, **Files**, **Memory**, **Research** (only in a project that has research in it: see below), **Skills**, **Agents**, **Rules** and **Settings**.
+Open them as described in [Open a project's details](#open-a-projects-details). Their tabs are **Overview**, **Files**, **Game** (individual projects), **Memory**, **Research** (only in a project that has research in it: see below), **Skills**, **Agents**, **Rules** and **Settings**. On the project's own page, **Sessions** lists its conversations, most recent first. The **Files** count includes kept items and files at the top of the project folder, counting each once.
 
 **Memory** and **Skills** have a count, except on a phone, where the tabs leave their counts out. On a phone (or in a narrow window), the tabs that do not fit are under **More** at the end of the row: tap it for a menu of them. While one of them is open, its name shows there in place of **More**. Each tab shows at once.
 
@@ -306,6 +306,18 @@ What you keep in a session with no project stays with that conversation (see [Ke
 
 To add files from elsewhere in the app, use **Add to a project** on the Files page, in a file's window or on an agent's file cards: a file is copied into the project's folder (or a folder you pick inside it), a folder joins those it works with (see [Add files to a project](/guide/files-git#add-files-to-a-project)).
 
+### Game
+
+Open **Game** in an individual project. Hydor looks for game engines and browser builds in its files. You can connect an editor under **Tools**. Paid services also have their own optional setup.
+
+The **Game development** plugin is on by default. Its skills are available to agents automatically. At agent startup, Hydor loads the plugin’s MCP tools if you’ve asked the agent to make a game or if Hydor recognizes the current project as a game project. If you turn the plugin off or remove it in **Plugins**, Hydor remembers your choice.
+
+- In **Play**, open a browser build or create a playable HTML starter with Phaser (2D) or Three.js (3D). Each starter loads its engine from the jsDelivr CDN. Use **Save changes** to keep the starter’s speed and seed. You can undo that edit while the preview is open.
+- When the build reports its game state, you can pause and step one frame at a time. Choose **Record** to capture your inputs, play, then choose **Stop recording** and **Save test**. Restoring a checkpoint returns only the running game to its earlier state.
+- In **Tests**, replay a saved test against its original build to see whether the scene objects match the recording at the final frame.
+- In **Assets**, preview glTF or GLB models with embedded resources, slice a sprite sheet into frames and overlay the previous frame with onion skinning. You can also try fragment shaders and play audio or video. For text scenes and prefabs from Godot and Unity, select an object to inspect its properties.
+- In **Design**, create or open `GAME.md` for controls, art references and playtest goals.
+
 ### Memory
 
 What the project remembers, in one list: its notes, its wiki's articles, its documents and its findings. A search box at the top looks through them all at once, **Add** puts in a note, files or a folder to keep up to date, and the chips **All**, **Notes**, **Wiki**, **Documents** and **Findings** narrow the list.
@@ -389,7 +401,7 @@ A project can have an agent made for it, with **An agent for it** when you make 
 | Pictures and videos | a designer |
 | Slides | a presenter |
 
-It is named after the project ("Shop engineer"), works only in the project and in its folder, and, unless the project names another agent, the project's sessions start as it. Change it like any agent of yours. When you make a project from the start page, its **Agent** chip switches to this agent once it is ready, unless you picked another agent meanwhile.
+It is named after the project (“Shop engineer”) and works only in that project and its folder. New sessions in the project start as that agent unless the project names another. Change it like any agent of yours. When you make a project from the start page, **Options → Agent** selects the project agent once it is ready, unless you picked another agent meanwhile.
 
 ### Rules
 
@@ -1071,6 +1083,7 @@ The knowledge tools never bring up another project's documents, not even when an
 
 ## Ask an agent
 
+- "Replay my saved playtest and tell me which scene objects changed at the final frame."
 - "Make a project called Taxes 2026 for my receipts and tax return. Its sessions should start as the Researcher, and every agent in it should know that amounts are in EUR."
 - "Make a project called Shop for my code in ~/code/shop."
 - "What does my Thesis project keep in its files? Move the reading tracker into it."
@@ -1079,7 +1092,7 @@ The knowledge tools never bring up another project's documents, not even when an
 - "Which of my projects came from Claude Code or Codex?"
 - "Move my session about the tax forms into the Taxes 2026 project."
 - "Take these three sessions out of their project."
-- "Open the Projects page and sort my projects by most sessions."
+- "Open Projects and show me the most recent sessions in my Thesis project."
 - "Which of my projects has had no session for a month?"
 - "Share my Thesis project with anyone who has the link, view only, for a week."
 - "Give Maria's account edit access to my Thesis project."

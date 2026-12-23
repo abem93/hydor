@@ -100,6 +100,8 @@ export const ROUTE_POLICY: Record<string, RouteCheck> = {
   // Projects: the list is filtered by grants; folders are confined in the handlers (workspace or a folder the account may edit).
   'GET /api/projects': always,
   'POST /api/projects': capability('canCreateProjects'),
+  'GET /api/projects/:id/game': project('view'),
+  'POST /api/projects/:id/game': project('edit'),
   'GET /api/projects/:id': project('view'),
   'PATCH /api/projects/:id': project('manage'),
   'DELETE /api/projects/:id': project('manage'),

@@ -30,7 +30,7 @@ Una investigación profunda sirve para preguntas que necesitan muchas fuentes: c
 
 ### Activarla
 
-1. En la página de inicio, abre **Opciones** (el chip a la derecha de la fila bajo el cuadro de mensaje) y elige **Investigación**.
+1. En la página de inicio, abre **Opciones** dentro del cuadro de mensaje y elige **Investigación**.
 2. Elige **Investigación profunda** («Busca ampliamente, comprueba las fuentes y las cita»). Sus ajustes aparecen debajo.
 3. Define los números y el tipo de informe que quieres (mira más abajo).
 4. Escribe tu pregunta en el cuadro de mensaje y pulsa **Inicio**.
@@ -425,7 +425,7 @@ flowchart TD
 
 ### Empezar un enfrentamiento
 
-1. En la página de inicio, elige el agente y el modelo como de costumbre: ese es el primer modelo del enfrentamiento.
+1. En la página de inicio, elige el programa en **Opciones → Se ejecuta en** y su **Modelo** en el cuadro de mensaje. Este es el primer modelo del enfrentamiento.
 2. Abre **Opciones** → **Arena** y elige **Comparar modelos** («El mismo prompt a más modelos, lado a lado») o **Debatir** («Leen las respuestas de los demás y las revisan, y después uno las fusiona»).
 3. En «Además del modelo que elegiste, pregunta también a (hasta 2)», marca uno o dos modelos más. La lista ofrece algunos modelos de Claude Code, Codex y Custom, y de los otros agentes que añadiste; cuando es larga, un campo **Buscar un modelo** la reduce.
 4. Escribe el prompt y pulsa **Inicio**.

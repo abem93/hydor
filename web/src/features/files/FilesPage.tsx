@@ -1,13 +1,9 @@
-// The Files page. On the left, the places: the files opened lately, home, the folders you pinned, your spaces'
-// folders, the folders sessions worked in, and the trash. On the right, the folder you are in (FolderView), a
-// search of names and text inside files, the recent files or the trash; files open in tabs above it, the
-// first tab going back to the folder. On a phone the folder fills the screen, the places are a sheet from the
-// page's title, and a file opens on a page of its own. Each folder has an address of its own (/files?dir=),
-// so Back goes to the folder you were in.
+// The Files page. Desktop folder tabs have separate histories. Editors still share the app's file tabs.
+// On a phone the places open as a sheet and a file fills the page.
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useSearch } from 'wouter';
-import { ChevronDown, Clock, FileText, Folder, House, NotebookText, Search, Sheet, Sigma, Table2, Trash2, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Clock, FileText, Folder, NotebookText, PanelLeft, PanelRight, Plus, Search, Sheet, Sigma, Table2, Trash2, X } from 'lucide-react';
 import { editorKindOf } from '@shared/documents';
 import { tableFormatOf } from '@shared/tables';
 import { api } from '../../lib/api';
@@ -17,8 +13,12 @@ import { useApp, useUI } from '../../lib/store';
 import { FolderFinder } from '../../components/FolderPicker';
 import { cx, Throbber, IconButton, MenuBack, Popover, SheetsOnPhone, useIsMobile, useMediaQuery } from '../../components/ui';
 import { PageHeader } from '../layout/PageHeader';
+import { NavPane, useNavWidth } from '../layout/SideColumn';
+import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { rememberFilesPlace } from './place';
-import { goFolder } from './actions';
+import { dropInto, folderUrl, goFolder, takesDrop } from './actions';
+import { newTab, step, visit, type FolderTab } from './folderNavigation';
+import './workspace.css';
 import { SlideColumn } from '../../components/SlideColumn';
 import { FileAskButton, FileAskPanel, FileAskPill, useFileAsk } from './FileAsk';
 import { FileEditor } from './FileEditor';
@@ -62,6 +62,7 @@ const IN_EDITOR = {
   sheet: { label: 'Open in the spreadsheet editor', icon: <Sheet size={14} /> },
   tex: { label: 'Open in the LaTeX editor', icon: <Sigma size={14} /> },
 };
+const ASK_PANEL_WIDTH = 400;
 
 /**
  * A file: notebooks open as notebooks (with their JSON a click away); Word, Excel and LaTeX files in the editor of
@@ -71,20 +72,29 @@ const IN_EDITOR = {
  * `embedded`: in a dialog over another page (FilePeek), showing documents as they look first. A file opened at a line
  * (a search's match) shows as text, at that line.
  */
-export function FileView({ path, line, embedded, narrow, onDirty }: { path: string; line?: number; embedded?: boolean; narrow?: boolean; onDirty?: (dirty: boolean) => void }) {
+export function FileView({ path, line, embedded, narrow, onDirty, contentWidth }: {
+  path: string;
+  line?: number;
+  embedded?: boolean;
+  narrow?: boolean;
+  onDirty?: (dirty: boolean) => void;
+  contentWidth?: number;
+}) {
   const saveFirst = useRef<(() => Promise<boolean>) | null>(null);
-  const wide = useMediaQuery('(min-width: 1100px)');
+  // Leave at least 320px for the editor between Places and the Ask panel.
+  const wide = useMediaQuery('(min-width: 1100px)') && (contentWidth == null || contentWidth >= ASK_PANEL_WIDTH + 320);
   const ask = useFileAsk();
   if (embedded) return <FileBody path={path} line={line} embedded narrow={narrow} onDirty={onDirty} />;
   // Ask an agent about the file: beside it on a wide screen, over it otherwise (folding away to watch it change).
   const panel = ask.open && <FileAskPanel path={path} beforeSend={() => saveFirst.current?.() ?? Promise.resolve(true)} className={wide ? 'w-[400px] shrink-0 border-l border-line' : undefined} />;
+  const compact = contentWidth != null && contentWidth - (wide && ask.open ? ASK_PANEL_WIDTH : 0) < 640;
   return (
     <div className="flex h-full min-h-0">
       <div className="min-w-0 flex-1">
-        <FileBody path={path} line={line} onDirty={onDirty} saveFirst={saveFirst} />
+        <FileBody path={path} line={line} narrow={compact} onDirty={onDirty} saveFirst={saveFirst} />
       </div>
       {wide && (
-        <SlideColumn open={!!panel} width={400}>
+        <SlideColumn open={!!panel} width={ASK_PANEL_WIDTH}>
           {panel || null}
         </SlideColumn>
       )}
@@ -94,7 +104,7 @@ export function FileView({ path, line, embedded, narrow, onDirty }: { path: stri
   );
 }
 
-/** The file itself; `saveFirst` (the Files page, not a dialog) brings the Ask button. `narrow`: where there is little room across (the panel beside a conversation). */
+/** The Files page passes `saveFirst` for the Ask button. Use `narrow` where Places or a conversation leaves little room. */
 function FileBody({
   path,
   line,
@@ -196,61 +206,102 @@ function FileBody({
   );
 }
 
-// The place last shown (a folder, a search…), which the first tab goes back to, and how that tab shows it.
-let lastPlace = '/files';
-let lastHere: { icon: ReactNode; label: string; appLabel: boolean } | null = null;
-
-/** Open files as tabs, after the place they were opened from. */
-function FileTabs({ current, place }: { current: string | null; place: { icon: ReactNode; label: string; appLabel: boolean } }) {
-  const tabs = useUI((s) => s.tabs).filter((t) => t.kind === 'file');
-  const dirty = useFiles((s) => s.dirty);
-  if (!tabs.length) return null;
-  // Closing a file with changes not saved asks first; closing the one shown goes to the last one left, or the folder.
-  const closeIt = async (id: string, active: boolean) => {
-    if (!(await closeFileTab(id))) return;
-    if (!active) return;
-    const rest = useUI.getState().tabs.filter((x) => x.kind === 'file');
-    go(rest.length ? filePath(rest[rest.length - 1].ref) : lastPlace);
+// Folder tabs live for this app window, like the last place the Files tool remembers.
+// Their history is local to each tab. The address bar continues to name the place on screen.
+let saved: { tabs: FolderTab[]; active: number } | undefined;
+let lastId = 0;
+function useFolderTabs(url: string | null, root: string) {
+  const [state, setState] = useState(() => saved ?? { tabs: [newTab(0, url ?? folderUrl(root))], active: 0 });
+  const { tabs, active } = state;
+  const tab = tabs[active];
+  const replaceTab = (next: FolderTab) => ({ tabs: tabs.map((x) => x === tab ? next : x), active });
+  if (url && tab.here.url !== url) setState(replaceTab(visit(tab, url)));
+  useLayoutEffect(() => { saved = state; }, [state]);
+  function show(next: typeof state) {
+    setState(next);
+    const to = next.tabs[next.active].here.url;
+    if (to !== url) go(to, true);
+  }
+  const turn = (way: 'past' | 'future') => show(replaceTab(step(tab, way)));
+  const add = (dir?: string) => show({ tabs: [...tabs, newTab(++lastId, dir ? folderUrl(dir) : tab.here.url)], active: tabs.length });
+  const close = (index: number) => {
+    if (tabs.length === 1) return;
+    const rest = tabs.filter((_, i) => i !== index);
+    const next = { tabs: rest, active: index < active ? active - 1 : Math.min(active, rest.length - 1) };
+    if (url && index === active) show(next);
+    else setState(next);
   };
-  const tab = 'group flex h-8.5 max-w-[220px] min-w-0 shrink-0 cursor-pointer items-center gap-1.5 rounded-t-lg border border-b-0 text-[13px] transition-colors';
+  return { tabs, tab, turn, add, close, choose: (index: number) => show({ tabs, active: index }) };
+}
+
+function tabTitle(url: string, home: string) {
+  const q = new URLSearchParams(url.split('?')[1]);
+  if (url.startsWith('/search?')) return { icon: <Search size={15} />, label: 'Search' };
+  if (q.get('place') === 'recent') return { icon: <Clock size={15} />, label: 'Recent files' };
+  if (q.get('place') === 'trash') return { icon: <Trash2 size={15} />, label: 'Trash' };
+  const dir = q.get('dir') || home;
+  return { icon: <Folder size={15} />, label: dir === home ? 'Home folder' : basename(dir) || dir, dir };
+}
+
+/** Editors keep their own tabs and the existing unsaved-changes guard. */
+function FileTabs({ current, folders, home, before, after }: {
+  current: string | null;
+  folders: ReturnType<typeof useFolderTabs>;
+  home: string;
+  before?: ReactNode;
+  after?: ReactNode;
+}) {
+  const files = useUI((s) => s.tabs).filter((t) => t.kind === 'file');
+  const dirty = useFiles((s) => s.dirty);
+  const track = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    track.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [current, folders.tab.id, files.length]);
+  const closeIt = async (id: string, active: boolean) => {
+    if (!(await closeFileTab(id)) || !active) return;
+    const rest = useUI.getState().tabs.filter((x) => x.kind === 'file');
+    go(rest.length ? filePath(rest[rest.length - 1].ref) : folders.tab.here.url);
+  };
+  const closeButton = (label: string, close: () => void) => (
+    <IconButton label={label} size="sm" onClick={close} className="files-close"><X size={13} /></IconButton>
+  );
   return (
-    <div className="flex h-10 shrink-0 items-end gap-1 overflow-x-auto border-b border-line px-2 [&::-webkit-scrollbar]:hidden">
-      <div onClick={() => go(lastPlace)} title="Back to the folder" className={cx(tab, 'px-3', !current ? 'border-line bg-bg text-fg' : 'border-transparent text-fg-3 hover:text-fg-2')}>
-        <span className="shrink-0 text-fg-3">{place.icon}</span>
-        {/* The first tab names an app place or an authored folder, just like the page title. */}
-        <span translate={place.appLabel ? undefined : "no"} className="min-w-0 truncate">
-          {place.label}
-        </span>
+    <div className="files-tabs flex h-[42px] shrink-0 items-center gap-1.5 border-b border-line px-2.5">
+      {before}
+      <div ref={track} className="-mb-px flex min-w-0 items-end gap-1 self-end overflow-x-auto [scrollbar-width:none]">
+        {folders.tabs.map((t, i) => {
+          const { label, dir, icon } = tabTitle(t.here.url, home);
+          const active = !current && t === folders.tab;
+          return (
+            <div key={t.id} className="files-tab" onAuxClick={(e) => e.button === 1 && folders.close(i)}
+              onDragOver={(e) => dir && takesDrop(e)} onDrop={(e) => dir && void dropInto(e, dir)}>
+              <button type="button" onClick={() => folders.choose(i)} title={dir ?? label} aria-current={active || undefined}>
+                {icon}
+                <span translate={dir && dir !== home ? 'no' : undefined} className="truncate">{label}</span>
+              </button>
+              {folders.tabs.length > 1 && closeButton('Close tab', () => folders.close(i))}
+            </div>
+          );
+        })}
+        {files.map((t) => {
+          const active = t.ref === current;
+          const close = () => void closeIt(t.id, active);
+          return (
+            <div key={t.id} className="files-tab" onAuxClick={(e) => e.button === 1 && close()}>
+              <button type="button" onClick={() => go(filePath(t.ref))} title={t.ref} aria-current={active || undefined}>
+                <FileText size={14} />
+                <span translate="no" className="truncate">{basename(t.ref)}</span>
+                {dirty[t.ref] && <span className="size-2 shrink-0 rounded-full bg-accent" title="Unsaved changes" />}
+              </button>
+              {closeButton('Close file', close)}
+            </div>
+          );
+        })}
       </div>
-      <span className="mb-2 h-4 w-px shrink-0 self-end bg-line" />
-      {tabs.map((t) => {
-        const active = t.ref === current;
-        return (
-          <div
-            key={t.id}
-            onClick={() => go(filePath(t.ref))}
-            onAuxClick={(e) => e.button === 1 && void closeIt(t.id, active)}
-            title={t.ref}
-            className={cx(tab, 'pr-1 pl-3', active ? 'border-line bg-bg text-fg' : 'border-transparent text-fg-3 hover:text-fg-2')}
-          >
-            <FileText size={14} className="shrink-0" />
-            <span translate="no" className="min-w-0 truncate">
-              {basename(t.ref)}
-            </span>
-            {dirty[t.ref] && <span className="h-2 w-2 shrink-0 rounded-full bg-accent" title="Unsaved changes" />}
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                void closeIt(t.id, active);
-              }}
-              className={cx('flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-md hover:bg-bg-3', active ? 'opacity-70' : 'opacity-0 group-hover:opacity-100')}
-              aria-label="Close file"
-            >
-              <X size={13} />
-            </button>
-          </div>
-        );
-      })}
+      <IconButton label="New folder tab" size="sm" onClick={() => folders.add()}><Plus size={16} /></IconButton>
+      <span className="flex-1" />
+      {after}
+      <WorkspaceSearch />
     </div>
   );
 }
@@ -283,7 +334,23 @@ export function FilesPage({ path, line, search }: { path: string | null; line?: 
     ro.observe(el);
     return () => ro.disconnect();
   }, [mobile]);
-  const fold = !mobile && pageWidth > 0 && pageWidth < 840;
+  const [collapsed, setCollapsed] = useState(false);
+  const [inspector, setInspector] = useState(true);
+  const [overlay, setOverlay] = useState(false);
+  const { width: navWidth } = useNavWidth();
+  const fold = !mobile && pageWidth > 0 && pageWidth < 680;
+  const side = !fold && !collapsed;
+  const contentWidth = pageWidth - (side ? navWidth : 0);
+  // Keep the inspector over the folder when its toolbar already needs two rows.
+  const small = pageWidth < 980 || contentWidth <= 680;
+  const url = path ? null : search ? searchUrl(query) : place === 'folder' ? folderUrl(dir, params.get('sel') ?? undefined) : `/files?place=${place}`;
+  const folders = useFolderTabs(url, root);
+  const { tab } = folders;
+  useEffect(() => setOverlay(false), [url, small, tab.id]);
+  useEffect(() => {
+    if (fold) setFinding(false);
+    else if (!mobile) setPlaces(false);
+  }, [fold, mobile]);
 
   // The folder shown is the one the rest of the app means by "the folder open in Files".
   useEffect(() => {
@@ -291,10 +358,9 @@ export function FilesPage({ path, line, search }: { path: string | null; line?: 
   }, [dir, place, path]);
   useEffect(() => {
     if (!path) {
-      lastPlace = `${location.pathname.replace(/^\/m\/[^/]+/, '')}${qs ? `?${qs}` : ''}`;
-      rememberFilesPlace(lastPlace);
+      rememberFilesPlace(tab.here.url);
     }
-  }, [path, qs]);
+  }, [path, tab.here.url]);
 
   // A file opened joins the recent ones; a folder given as a file opens as the folder.
   useEffect(() => {
@@ -322,17 +388,13 @@ export function FilesPage({ path, line, search }: { path: string | null; line?: 
   const onPlace = (p: 'recent' | 'trash') => (setPlaces(false), go(`/files?place=${p}`));
   const finder = <FolderFinder value={place === 'folder' ? dir : null} onPick={(p) => (setFinding(false), onDir(p))} lead={lead} autoFocus anchor={mobile || fold ? titleRef : findAt} />;
   const onFile = (p: string, l?: number) => showInFiles(p, l);
-  const shown =
-    place === 'search'
-      ? { icon: <Search size={14} />, label: 'Search', appLabel: true }
-      : place === 'recent'
-        ? { icon: <Clock size={14} />, label: 'Recent files', appLabel: true }
-        : place === 'trash'
-          ? { icon: <Trash2 size={14} />, label: 'Trash', appLabel: true }
-          : { icon: dir === home ? <House size={14} /> : <Folder size={14} />, label: dir === home ? 'Home folder' : basename(dir) || dir, appLabel: dir === home };
-  if (!path) lastHere = shown;
-  const here = path && lastHere ? lastHere : shown;
-
+  const here = tabTitle(tab.here.url, home);
+  const arrows = (
+    <div className="flex shrink-0 items-center gap-0.5">
+      <IconButton label="Back" size="sm" disabled={!tab.past.length} onClick={() => folders.turn('past')}><ChevronLeft size={17} /></IconButton>
+      <IconButton label="Forward" size="sm" disabled={!tab.future.length} onClick={() => folders.turn('future')}><ChevronRight size={17} /></IconButton>
+    </div>
+  );
   const main =
     place === 'search' ? (
       <SearchView query={query} onFile={onFile} />
@@ -341,14 +403,31 @@ export function FilesPage({ path, line, search }: { path: string | null; line?: 
     ) : place === 'recent' ? (
       <RecentView onFile={(p) => onFile(p)} />
     ) : (
-      <FolderView dir={dir} onDir={onDir} select={params.get('sel')} onFile={(p) => onFile(p)} onSearch={(q) => go(searchUrl({ q, in: dir }))} />
+      <FolderView
+        key={mobile ? 'mobile' : `${tab.id}-${tab.here.url}`}
+        dir={dir}
+        onDir={onDir}
+        select={params.get('sel')}
+        onFile={onFile}
+        onSearch={(q) => go(searchUrl({ q, in: dir }))}
+        workspace={mobile ? undefined : {
+          visit: tab.here,
+          history: arrows,
+          turn: folders.turn,
+          newTab: folders.add,
+          preview: small ? (overlay ? 'overlay' : false) : inspector,
+          hidePreview: () => setOverlay(false),
+        }}
+      />
     );
   const placesList = (
     <Places
+      docked={!mobile && side}
       place={place}
       dir={dir}
       onDir={onDir}
       onPlace={onPlace}
+      onNewTab={mobile ? undefined : (d) => (setPlaces(false), folders.add(d))}
       onFind={(el) => {
         if (mobile || fold) return setPlaces('find');
         findAt.current = el;
@@ -363,11 +442,10 @@ export function FilesPage({ path, line, search }: { path: string | null; line?: 
       ref={titleRef}
       type="button"
       onClick={() => setPlaces((o) => (o ? false : 'places'))}
-      className="-ml-1 flex max-w-full min-w-0 items-center gap-1 rounded-lg px-1 text-left hover:bg-bg-2 active:bg-bg-2"
+      className="-ml-1 flex max-w-[58vw] min-w-0 items-center gap-1 rounded-lg px-1 text-left hover:bg-bg-2 active:bg-bg-2"
       aria-label="Places"
     >
-      {/* Keep the origin with the cached title so app labels translate even while a file is open. */}
-      <span translate={here.appLabel ? undefined : "no"} className="truncate">
+      <span translate={here.dir && here.dir !== home ? 'no' : undefined} className="truncate">
         {here.label}
       </span>
       <ChevronDown size={15} className="shrink-0 text-fg-3" />
@@ -407,22 +485,43 @@ export function FilesPage({ path, line, search }: { path: string | null; line?: 
   }
 
   return (
-    <div ref={pageRef} className="flex h-full min-h-0 flex-col">
-      <PageHeader title="Files" tip="files" actions={fold ? title : undefined} />
+    <div ref={pageRef} className="files-workspace flex h-full min-h-0"
+      style={{ '--files-preview-width': `${Math.max(266, Math.min(pageWidth * .24, 312))}px` } as React.CSSProperties}>
       <UnsavedDialog />
-      <div className="flex min-h-0 flex-1">
-        {!fold && (
-          <nav aria-label="Places" className="w-[232px] shrink-0 overflow-y-auto border-r border-line bg-bg-1">
+      {side && (
+        <NavPane>
+          <nav aria-label="Places" className="@container/places flex h-full min-h-0 w-full flex-col border-r border-line">
+            <div data-nav-head>
+              <h1 data-tip="files" data-nav-title className="flex-1">Files</h1>
+              <IconButton label="Hide sidebar" size="sm" onClick={() => setCollapsed(true)}><PanelLeft size={16} /></IconButton>
+            </div>
             {placesList}
             <Popover anchor={findAt} open={finding} onClose={() => setFinding(false)} width={340}>
               {finder}
             </Popover>
           </nav>
-        )}
-        <div className="flex min-w-0 flex-1 flex-col">
-          <FileTabs current={path} place={here} />
-          <div className="min-h-0 flex-1">{path ? <FileView key={path} path={path} line={line} /> : main}</div>
-        </div>
+        </NavPane>
+      )}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <FileTabs
+          current={path}
+          folders={folders}
+          home={home}
+          before={!side && (
+            <IconButton ref={titleRef} label={fold ? 'Places' : 'Show sidebar'} size="sm"
+              onClick={() => fold ? setPlaces(places ? false : 'places') : setCollapsed(false)}>
+              <PanelLeft size={16} />
+            </IconButton>
+          )}
+          after={!path && (place === 'folder' ? (
+            <IconButton label="Toggle inspector" size="sm" aria-pressed={small ? overlay : inspector}
+              className={(small ? overlay : inspector) ? 'files-lit' : undefined}
+              onClick={() => small ? setOverlay(!overlay) : setInspector(!inspector)}>
+              <PanelRight size={16} />
+            </IconButton>
+          ) : arrows)}
+        />
+        <div className="min-h-0 flex-1">{path ? <FileView key={path} path={path} line={line} contentWidth={contentWidth} /> : main}</div>
       </div>
       {fold && placesMenu}
     </div>

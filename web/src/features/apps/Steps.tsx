@@ -56,6 +56,9 @@ export function RunSteps({ steps, onAgain, misses }: { steps: RunStepView[]; onA
                   {took(s) && <span className="text-[12px] text-fg-3">{took(s)}</span>}
                   {!!s.costUsd && <span className="text-[12px] text-fg-3">{money(s.costUsd)}</span>}
                 </div>
+                {s.sourceReport && shown.some((step) => step.status === 'failed') && (
+                  <div translate="no" className="mt-1 whitespace-pre-wrap break-words text-[12.5px] text-fg-2">{s.sourceReport}</div>
+                )}
                 {s.error && s.status !== 'skipped' && (
                   <div className={cx('mt-0.5 text-[12.5px] break-words', over || (s.rescued && s.status !== 'failed') ? 'text-fg-3' : 'text-err')} title={over && why ? s.error : undefined}>
                     {s.rescued && s.status !== 'failed' && <span>It failed: </span>}

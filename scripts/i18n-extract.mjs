@@ -197,6 +197,7 @@ const HTML_TAGS = new Set(
 function isText(s, jsx = false) {
   const t = s.replace(/\s+/g, ' ').trim();
   if (t.length < 2 || t.length > 2000 || !/[A-Za-z]/.test(t)) return false;
+  if (/^[a-z]+:not\(\[/.test(t)) return false; // A selector for the first available field.
   const bare = t.replace(/\{\d+\}/g, '');
   if (!/[A-Za-z]{2}/.test(bare)) return false;
   if (/^(https?:|\/|\.\/|#|data:|mailto:)/.test(t) || /:\/\//.test(t)) return false;
@@ -329,6 +330,9 @@ const NO_WORDS = new Set([
   'shared/highlight-asks.ts',
   // The Slack app's manifest and the Discord invitation: what is pasted into those services, not the app's words.
   'shared/chat-apps.ts',
+  // Built-in app strings are loaded with their views below. Do not extract space-separated field IDs.
+  'shared/app-design.ts',
+  'shared/app-preflight.ts',
   // A diagram's shapes, routes, layouts and drawing: their notes go to agents, the rest is code (the model's names of
   // arrows, fonts and looks, in diagram.ts, are the app's words).
   'shared/diagram-shapes.ts',
@@ -831,7 +835,7 @@ for (const f of NAMED.map((x) => `server/${x}.ts`)) {
 // The ready-made apps' views: the words of their pages and elements, as the pages translate them (shared/app-ui.ts).
 {
   const built = buildSync({
-    stdin: { contents: "import { VIEWS } from './server/apps/views.ts'; import { MORE_VIEWS } from './server/apps/views-more.ts'; import { RESEARCH_VIEWS } from './server/apps/views-research.ts'; import { PAPER_VIEWS } from './server/apps/views-papers.ts'; import { LAB_VIEWS } from './server/apps/views-lab.ts'; import { AUDIO_VIEWS } from './server/apps/templates-audio.ts'; import { EXPLORE_UI } from './server/apps/explore.ts'; import { uiTexts } from './shared/app-ui.ts'; export default [...Object.values(VIEWS), ...Object.values(MORE_VIEWS), ...Object.values(RESEARCH_VIEWS), ...Object.values(PAPER_VIEWS), ...Object.values(LAB_VIEWS), ...Object.values(AUDIO_VIEWS), EXPLORE_UI].flatMap((v) => uiTexts(v));", resolveDir: ROOT, loader: 'ts' },
+    stdin: { contents: "import { APP_DESIGNS } from './shared/app-design.ts'; import { APP_MESSAGES } from './shared/app-preflight.ts'; import { VIEWS } from './server/apps/views.ts'; import { MORE_VIEWS } from './server/apps/views-more.ts'; import { RESEARCH_VIEWS } from './server/apps/views-research.ts'; import { PAPER_VIEWS } from './server/apps/views-papers.ts'; import { LAB_VIEWS } from './server/apps/views-lab.ts'; import { AUDIO_VIEWS } from './server/apps/templates-audio.ts'; import { EXPLORE_UI } from './server/apps/explore.ts'; import { uiTexts } from './shared/app-ui.ts'; export default [...Object.values(VIEWS), ...Object.values(MORE_VIEWS), ...Object.values(RESEARCH_VIEWS), ...Object.values(PAPER_VIEWS), ...Object.values(LAB_VIEWS), ...Object.values(AUDIO_VIEWS), EXPLORE_UI].flatMap((v) => uiTexts(v)).concat(Object.values(APP_DESIGNS).flatMap(d => [d.summary, d.followUp]), Object.values(APP_MESSAGES));", resolveDir: ROOT, loader: 'ts' },
     bundle: true,
     format: 'esm',
     platform: 'node',

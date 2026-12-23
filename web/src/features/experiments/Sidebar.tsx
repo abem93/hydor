@@ -4,8 +4,8 @@
 // each with its latest score. The sidebar shows on screens 1024px wide and up; the Overview shows the same pieces
 // itself on narrower ones. While an evolution works on an evaluation, its second line says so instead. Archived
 // experiments are left out of the list, behind a quiet line at its bottom.
-import { useMemo, useState } from 'react';
-import { ArchiveRestore, ChevronDown, ChevronRight, Home as HomeIcon, Search, X } from 'lucide-react';
+import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ArchiveRestore, ChevronDown, ChevronRight, Cpu, Home as HomeIcon, Search, X } from 'lucide-react';
 import type { ExperimentGroup, GpuNow, QueueNow, RunRecord } from '@shared/experiments';
 import type { FindingVerdict } from '@shared/findings';
 import type { EvaluationListed } from '@shared/evaluations';
@@ -192,7 +192,7 @@ export function QueueLine({ runs }: { runs: RunRecord[] }) {
 export function GpuMeters({ gpus, runs, onOpen, className }: { gpus: GpuNow[]; runs: RunRecord[]; onOpen: (id: string) => void; className?: string }) {
   if (!gpus.length) return null;
   return (
-    <div className={cx('grid grid-cols-2 gap-x-3 gap-y-2', className)}>
+    <div className={cx('grid grid-cols-[repeat(auto-fit,minmax(min(110px,100%),1fr))] gap-x-3 gap-y-2', className)}>
       {gpus.map((g) => {
         const p = g.memTotal ? (g.memUsed / g.memTotal) * 100 : 0;
         // The run that holds it by its name (it may be one not listed any more).
@@ -216,9 +216,9 @@ export function GpuMeters({ gpus, runs, onOpen, className }: { gpus: GpuNow[]; r
 }
 
 /** The box that finds an experiment. */
-export function FindBox({ value, onChange, className }: { value: string; onChange: (v: string) => void; className?: string }) {
+export function FindBox({ value, onChange, className, sidebar }: { value: string; onChange: (v: string) => void; className?: string; sidebar?: boolean }) {
   return (
-    <div className={cx('relative', className)}>
+    <div data-nav-search={sidebar} className={cx('relative', className)}>
       <Search size={14} className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-fg-3" />
       <input
         value={value}
@@ -227,7 +227,7 @@ export function FindBox({ value, onChange, className }: { value: string; onChang
         placeholder="Find an experiment"
         aria-label="Find an experiment"
         spellCheck={false}
-        className={cx(inputCls, 'h-8 pr-7 pl-8 text-[13px]')}
+        className={sidebar ? 'h-full w-full bg-transparent pr-7 pl-8 outline-none placeholder:text-fg-3' : cx(inputCls, 'h-8 pr-7 pl-8 text-[13px]')}
       />
       {value && (
         <button type="button" aria-label="Clear" onClick={() => onChange('')} className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-fg-3 hover:bg-bg-2 hover:text-fg-2">
@@ -261,8 +261,10 @@ export function RunCount({ e }: { e: Pick<Entry, 'total' | 'earlier'> }) {
 }
 
 /** The archived experiments, behind a quiet line: each opens, or is brought back. */
-export function ArchivedExperiments({ entries, onOpen, className }: { entries: Entry[]; onOpen: (group: string) => void; className?: string }) {
+export function ArchivedExperiments({ entries, onOpen, className, current }: { entries: Entry[]; onOpen: (group: string) => void; className?: string; current?: string | null }) {
   const [shown, setShown] = useState(false);
+  // Only the desktop sidebar has a current selection. The narrow overview keeps its compact controls.
+  const sidebar = current === undefined ? undefined : true;
   if (!entries.length) return null;
   const back = async (group: string) => {
     try {
@@ -274,15 +276,15 @@ export function ArchivedExperiments({ entries, onOpen, className }: { entries: E
   };
   return (
     <div className={className}>
-      <button type="button" onClick={() => setShown((o) => !o)} aria-expanded={shown} className="flex min-h-8 items-center gap-1 rounded-lg px-2.5 text-[12px] text-fg-3 hover:text-fg-2">
-        {shown ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+      <button type="button" data-nav-row={sidebar} onClick={() => setShown((o) => !o)} aria-expanded={shown} className={cx('flex items-center', !sidebar && 'min-h-8 gap-1 rounded-lg px-2.5 text-[12px] text-fg-3 hover:text-fg-2')}>
+        {shown ? <ChevronDown data-nav-icon={sidebar} size={13} /> : <ChevronRight data-nav-icon={sidebar} size={13} />}
         <span>{`Archived · ${entries.length}`}</span>
       </button>
       {shown &&
         entries.map((e) => (
-          <div key={e.group} className="min-w-0 pb-1">
-            <button type="button" onClick={() => onOpen(e.group)} className="block w-full min-w-0 rounded-lg px-2.5 py-1 text-left hover:bg-bg-1">
-              <span translate="no" className="line-clamp-2 text-[13px] leading-snug break-words text-fg-2">
+          <div key={e.group} className={sidebar ? 'mt-0.5 min-w-0' : 'min-w-0 pb-1'}>
+            <button type="button" data-nav-row={sidebar} aria-current={current === e.group ? 'page' : undefined} onClick={() => onOpen(e.group)} className={cx('block min-w-0 text-left', !sidebar && 'w-full rounded-lg px-2.5 py-1 hover:bg-bg-1')}>
+              <span translate="no" className={cx('line-clamp-2 break-words', !sidebar && 'text-[13px] leading-snug text-fg-2')}>
                 {e.title}
               </span>
             </button>
@@ -297,44 +299,34 @@ export function ArchivedExperiments({ entries, onOpen, className }: { entries: E
 
 /** An experiment in the list: its title, and under it how many runs and what is going (or when the last was). `depth`: how far down the experiments built on one another it stands. */
 function Item({ e, selected, onOpen, depth = 0 }: { e: Found; selected: boolean; onOpen: () => void; depth?: number }) {
-  const active = e.going + e.waiting > 0;
+  const ref = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (selected) ref.current?.scrollIntoView({ block: 'nearest' });
+  }, [selected]);
   return (
     <button
+      ref={ref}
       type="button"
+      data-nav-row
       onClick={onOpen}
       aria-current={selected ? 'page' : undefined}
       title={e.group && e.title !== e.group ? `${e.title}\n${e.group}` : e.title || undefined}
-      style={depth ? { marginLeft: `${depth * 12}px`, width: `calc(100% - ${depth * 12}px)` } : undefined}
-      className={cx('block w-full min-w-0 rounded-lg px-2.5 py-1.5 text-left transition-colors', depth > 0 && 'border-l border-line', selected ? 'bg-bg-2' : 'hover:bg-bg-1')}
+      style={depth ? { marginLeft: depth * 10, width: `calc(100% - ${depth * 10}px)` } : undefined}
+      className={cx('block min-w-0 text-left transition-colors', depth > 0 && 'border-l border-line-2')}
     >
-      <div translate="no" className="truncate text-[13px] font-medium text-fg">
+      <div translate="no" className="line-clamp-2 leading-snug [overflow-wrap:anywhere]">
         {e.group ? e.title : <span translate="yes">Runs without an experiment</span>}
       </div>
-      <div className="flex min-w-0 items-center gap-1.5 text-[12px] text-fg-3">
+      <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] leading-4 font-normal text-fg-3">
         {e.viaRuns ? (
-          <span className="truncate">{`${e.viaRuns} ${e.viaRuns === 1 ? 'run matches' : 'runs match'}`}</span>
+          <span>{`${e.viaRuns} ${e.viaRuns === 1 ? 'run matches' : 'runs match'}`}</span>
         ) : (
           <>
-            {active && <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', activeTone(e))} />}
-            <span className="min-w-0 break-words">
-              <RunCount e={e} />
-              <span> · </span>
-              {active ? (
-                <>
-                  {e.going > 0 && <span>{`${e.going} running`}</span>}
-                  {e.going > 0 && e.waiting > 0 && <span> · </span>}
-                  {e.waiting > 0 && <span className="whitespace-nowrap">{`${e.waiting} waiting`}</span>}
-                </>
-              ) : (
-                <span title={fullDate(e.lastAt)}>{agoWords(e.lastAt)}</span>
-              )}
-              {e.verdict && e.verdict !== 'open' && (
-                <>
-                  <span> · </span>
-                  <VerdictWord verdict={e.verdict} />
-                </>
-              )}
-            </span>
+            <span title={e.earlier ? earlierWords(e.earlier) : undefined}>{runsWords(e.total)}</span>
+            {e.going > 0 && <span className="text-accent">{`${e.going} running`}</span>}
+            {e.waiting > 0 && <span className="text-warn">{`${e.waiting} waiting`}</span>}
+            {!e.going && !e.waiting && <span title={fullDate(e.lastAt)}>{agoWords(e.lastAt)}</span>}
+            {e.verdict && e.verdict !== 'open' && <VerdictWord verdict={e.verdict} />}
           </>
         )}
       </div>
@@ -369,91 +361,85 @@ export function EvaluationLine({ ev, scoring, evolving }: { ev: EvaluationListed
   );
 }
 
-const HEADING = 'truncate px-2.5 pt-2 pb-1 text-[11px] font-medium tracking-wide text-fg-3 uppercase';
+/** Keep the selected item and matches reachable even after folding a section. */
+function NavGroup({ label, count, own, reveal, children }: { label: string; count: number; own?: boolean; reveal: string | null; children: ReactNode }) {
+  const [open, setOpen] = useState(true);
+  useLayoutEffect(() => { if (reveal) setOpen(true); }, [reveal]);
+  return (
+    <section>
+      <button type="button" data-nav-group aria-expanded={open} onClick={() => setOpen(!open)}
+        className="mb-1 flex min-h-7 w-full items-center gap-1.5 rounded-md px-2 text-left hover:bg-bg-2">
+        {open ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+        <span translate={own ? 'no' : undefined} className="min-w-0 flex-1 truncate">{label}</span>
+        <span data-nav-count>{count}</span>
+      </button>
+      {open && <div className="flex flex-col gap-1">{children}</div>}
+    </section>
+  );
+}
 
-/**
- * The sidebar: the queue and the GPUs, a box to find an experiment, the Overview, the evaluations (when there are any)
- * and the experiments by category. `current` is the experiment open (its group, '' for the runs without one), null on
- * the Overview and on an evaluation (`evaluation`, its id).
- */
-export function Sidebar({ runs, entries, queue, q, onQ, current, onOverview, onOpen, onOpenRun, evaluations, scoring, evolving, evaluation, onOpenEvaluation }: { runs: RunRecord[] | null; entries: Entry[]; queue: QueueNow | null; q: string; onQ: (q: string) => void; current: string | null; onOverview: () => void; onOpen: (group: string) => void; onOpenRun: (id: string) => void; evaluations: EvaluationListed[]; scoring: Set<string>; evolving: Map<string, Evolution>; evaluation: string | null; onOpenEvaluation: (id: string) => void }) {
+export function Sidebar({ projects, runs, entries, queue, q, onQ, current, onOverview, onOpen, onOpenRun, evaluations, scoring, evolving, evaluation, onOpenEvaluation }: { projects?: ReactNode; runs: RunRecord[] | null; entries: Entry[]; queue: QueueNow | null; q: string; onQ: (q: string) => void; current: string | null; onOverview: () => void; onOpen: (group: string) => void; onOpenRun: (id: string) => void; evaluations: EvaluationListed[]; scoring: Set<string>; evolving: Map<string, Evolution>; evaluation: string | null; onOpenEvaluation: (id: string) => void }) {
   const listed = useMemo(() => entries.filter((e) => !e.archivedAt), [entries]);
   const archived = useMemo(() => entries.filter((e) => e.archivedAt), [entries]);
   const found = useMemo(() => findEntries(listed, q), [listed, q]);
   // Those built on another that is listed stand under it; the categories sort the rest.
   const tree = useMemo(() => nest(found), [found]);
   const { blocks, none } = useMemo(() => byCategory(tree.tops), [tree]);
-  const hasCategories = blocks.some((b) => b.label !== null);
-  const onOverviewNow = current === null && !evaluation;
+  const [compute, setCompute] = useState(true);
+  const searching = !!q.trim();
   return (
-    <aside className="hidden min-h-0 w-[232px] shrink-0 flex-col border-r border-line lg:flex xl:w-[256px]">
-      <div className="shrink-0 space-y-3 px-3 pt-3.5 pb-2">
-        <div data-intro="exp-queue" className="px-1 space-y-2.5">
-          <QueueLine runs={runs ?? []} />
-          {queue && <GpuMeters gpus={queue.gpus} runs={runs ?? []} onOpen={onOpenRun} />}
-          <AgentHoursLine queue={queue} />
-        </div>
-        <FindBox value={q} onChange={onQ} />
+    <aside className="flex h-full min-h-0 flex-col border-r border-line">
+      <div data-nav-list className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
+        {!projects && (
+          <button type="button" data-nav-row onClick={onOverview} aria-current={current === null && !evaluation ? 'page' : undefined} className="flex shrink-0 items-center text-left">
+            <HomeIcon data-nav-icon className="text-fg-3" />
+            Overview
+          </button>
+        )}
+        {projects}
+        <FindBox sidebar value={q} onChange={onQ} className="sticky top-0 z-10 shrink-0" />
+        <nav aria-label="Experiments" data-intro={found.length ? 'exp-list' : undefined} className="flex shrink-0 flex-col gap-3">
+          {!searching && evaluations.length > 0 && (
+            <div data-intro="exp-evals">
+              <NavGroup label="Evaluations" count={evaluations.length} reveal={evaluation}>
+                {evaluations.map((ev) => (
+                  <button key={ev.id} type="button" data-nav-row onClick={() => onOpenEvaluation(ev.id)}
+                    aria-current={evaluation === ev.id ? 'page' : undefined} title={ev.name} className="block min-w-0 text-left">
+                    <div translate="no" className="line-clamp-2 [overflow-wrap:anywhere]">{ev.name}</div>
+                    <EvaluationLine ev={ev} scoring={scoring.has(ev.id)} evolving={evolving.get(ev.id)} />
+                  </button>
+                ))}
+              </NavGroup>
+            </div>
+          )}
+          {runs === null && (
+            <div className="space-y-3 px-2.5 pt-1" aria-hidden>
+              {[0, 1, 2].map((i) => <div key={i} className="h-9 animate-pulse rounded bg-bg-2" />)}
+            </div>
+          )}
+          {blocks.map((b) => {
+            const items = b.items.flatMap((top) => branch(top, tree.kids));
+            return (
+              <NavGroup key={JSON.stringify(b.label)} own={b.label !== null} label={b.label ?? (blocks.length > 1 ? 'Other experiments' : 'Experiments')}
+                count={items.length} reveal={searching ? `search:${q}` : items.some(({ e }) => e.group === current) ? `group:${current}` : null}>
+                {items.map(({ e, depth }) => <Item key={e.group} e={e} depth={depth} selected={current === e.group} onOpen={() => onOpen(e.group)} />)}
+              </NavGroup>
+            );
+          })}
+          {none && <Item e={none} selected={current === ''} onOpen={() => onOpen('')} />}
+          {runs && !found.length && searching && <p className="px-2.5 py-3 text-[12.5px] text-fg-3">No experiment is like that.</p>}
+          <ArchivedExperiments entries={archived} onOpen={onOpen} current={current} />
+        </nav>
       </div>
-      <nav aria-label="Experiments" data-intro={found.length ? 'exp-list' : undefined} className="min-h-0 flex-1 overflow-y-auto px-3 pt-1 pb-4">
-        <button type="button" onClick={onOverview} aria-current={onOverviewNow ? 'page' : undefined} className={cx('mb-2 flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-left text-[13px] font-medium transition-colors', onOverviewNow ? 'bg-bg-2 text-fg' : 'text-fg-2 hover:bg-bg-1')}>
-          <HomeIcon size={14} className="shrink-0 text-fg-3" />
-          Overview
+      <div data-intro="exp-queue" className="max-h-[35%] shrink-0 overflow-y-auto border-t border-line px-4 py-3">
+        <button type="button" onClick={() => setCompute(!compute)} aria-expanded={compute}
+          className="flex min-h-7 w-full items-center gap-2 text-[13px] font-semibold text-fg-2 hover:text-fg">
+          <Cpu size={15} /> Compute <ChevronDown size={14} className={cx('ml-auto', !compute && '-rotate-90')} />
         </button>
-        {evaluations.length > 0 && (
-          <div data-intro="exp-evals" className="mb-2">
-            <div className={HEADING}>Evaluations</div>
-            {evaluations.map((ev) => (
-              <button
-                key={ev.id}
-                type="button"
-                onClick={() => onOpenEvaluation(ev.id)}
-                aria-current={evaluation === ev.id ? 'page' : undefined}
-                title={ev.name}
-                className={cx('block w-full min-w-0 rounded-lg px-2.5 py-1.5 text-left transition-colors', evaluation === ev.id ? 'bg-bg-2' : 'hover:bg-bg-1')}
-              >
-                <div translate="no" className="truncate text-[13px] font-medium text-fg">
-                  {ev.name}
-                </div>
-                <EvaluationLine ev={ev} scoring={scoring.has(ev.id)} evolving={evolving.get(ev.id)} />
-              </button>
-            ))}
-          </div>
-        )}
-        {/* Under the evaluations, the experiments need a heading of their own when no category gives them one. */}
-        {evaluations.length > 0 && !hasCategories && (blocks.length > 0 || none) && <div className={HEADING}>Experiments</div>}
-        {runs === null ? (
-          <div className="space-y-2 px-2.5 pt-1" aria-hidden>
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="space-y-1.5">
-                <div className="h-3 w-4/5 animate-pulse rounded bg-bg-2" />
-                <div className="h-2.5 w-1/2 animate-pulse rounded bg-bg-1" />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <>
-            {blocks.map((b, i) => (
-              <div key={b.label ?? `other${i}`} className="mb-2">
-                {hasCategories &&
-                  (b.label !== null ? (
-                    <div translate="no" className="truncate px-2.5 pt-2 pb-1 text-[11px] font-medium tracking-wide text-fg-3 uppercase">
-                      {b.label}
-                    </div>
-                  ) : (
-                    <div className="truncate px-2.5 pt-2 pb-1 text-[11px] font-medium tracking-wide text-fg-3 uppercase">Other experiments</div>
-                  ))}
-                {b.items.flatMap((top) =>
-                  branch(top, tree.kids).map(({ e, depth }) => <Item key={e.group} e={e} depth={depth} selected={current === e.group} onOpen={() => onOpen(e.group)} />),
-                )}
-              </div>
-            ))}
-            {none && <Item e={none} selected={current === ''} onOpen={() => onOpen('')} />}
-            {!found.length && q.trim() && <p className="px-2.5 py-3 text-[12.5px] text-fg-3">No experiment is like that.</p>}
-            <ArchivedExperiments entries={archived} onOpen={onOpen} className="mt-3" />
-          </>
-        )}
-      </nav>
+        <QueueLine runs={runs ?? []} />
+        {compute && queue && <GpuMeters className="mt-3" gpus={queue.gpus} runs={runs ?? []} onOpen={onOpenRun} />}
+        <AgentHoursLine queue={queue} />
+      </div>
     </aside>
   );
 }

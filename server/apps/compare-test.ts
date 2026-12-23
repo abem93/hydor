@@ -154,6 +154,8 @@ test('weighing them up: a score not found is no zero, but the middle of the othe
   const v = await program('score', { criteria: CRITERIA, facts, products: names, media: {}, budget: '' });
   // A: 4·5 + 4·5 + 3.5·2 (the middle of 5 and 2) = 47 of 60.
   assert.equal(v.comparison.find((r: any) => r.product === 'Phone A').score, 78);
+  assert.equal(v.comparison.find((r: any) => r.product === 'Phone A').coverage, '2/3');
+  assert.equal(v.comparison.find((r: any) => r.product === 'Phone B').coverage, '3/3');
   assert.match(v.matrix, /\| Phone A \| 4 \| 4 \| \? \| 78 \|/);
   assert.match(v.matrix, /\n\n\? Not found: counted as the middle of the others’ scores\.$/);
   assert.equal(v.comparison.find((r: any) => r.product === 'Phone A').scores.split('\n')[2], 'Battery life: not found — No battery test found');

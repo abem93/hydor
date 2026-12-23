@@ -10,7 +10,7 @@
  */
 const PAGES: RegExp[] = [
   /^\/$/,
-  /^\/(?:file|files|search|git|terminal|preview|system|system\/monitor|system\/experiments|experiments|jobs|inbox|usage|stats|arena|settings|customize|projects|spaces|apps|agents|knowledge|library|pages|published|guide|answers|browser|study)$/,
+  /^\/(?:file|files|search|git|terminal|preview|system|system\/monitor|system\/experiments|experiments|jobs|inbox|usage|stats|arena|settings|customize|projects|spaces|apps|agents|team|plans|knowledge|library|pages|published|guide|answers|browser|study)$/,
   /^\/(?:s|review)\/[^/]+$/,
   /^\/guide\/[a-z0-9-]+$/,
   /^\/(?:projects|spaces)\/[a-z0-9]+(?:\/(?:library|files|memory|knowledge|wiki|skills|agents|settings))?$/,

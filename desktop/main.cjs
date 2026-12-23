@@ -27,7 +27,7 @@
 // screen's edges with a note that Esc stops it (glow.cjs), the agent's pointer shows over the real one ({ type:
 // 'pointer' }), the menu bar or tray says so, with Stop, and Esc (⌘⇧Esc too on a Mac) stops it ({ type:
 // 'computer-stop' } to the server). The glow is hidden while the agent looks at the screen,
-// and Esc let go while the agent itself presses it; on Linux the app takes the agent's screenshots.
+// and Esc let go while the agent itself presses it; on Linux and macOS the app takes the agent's screenshots.
 //
 // The hydor command: bin/hydor (bin/hydor.cmd on Windows) in the copy the server runs from runs the app's own Node.js on
 // the app's own cli.js. At each start the app puts it on the PATH by itself, with no password and nothing shown
@@ -973,7 +973,7 @@ function permissions() {
 
 /**
  * The server asks: to hide the glow for a screenshot, to let go of Esc while the agent presses it, a picture of the
- * screen (Linux), what macOS allows, or to ask you for a permission (macOS's own prompt, then its settings).
+ * screen (Linux and macOS), what macOS allows, or to ask you for a permission (macOS's own prompt, then its settings).
  */
 async function answer(m) {
   const reply = (r) => toServer({ type: 'reply', id: m.id, ok: true, ...r });
@@ -1247,13 +1247,12 @@ function openWindow(at) {
     win.once('ready-to-show', () => win && win.show());
     win.on('close', (e) => {
       if (quitting) return;
-      // Closing the window keeps the app (and its agents) going, in the menu bar (the notification area, the tray).
+      // Keep the app and its agents running. On macOS the Dock icon lets you reopen Hydor or choose Quit.
       e.preventDefault();
       try {
         fs.writeFileSync(path.join(DATA, 'window.json'), JSON.stringify(win.getBounds()));
       } catch {}
       win.hide();
-      app.dock?.hide();
       if (!MAC && !exists(TRAY_TOLD)) {
         try {
           fs.writeFileSync(TRAY_TOLD, String(Date.now()));

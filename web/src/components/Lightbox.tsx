@@ -2,16 +2,19 @@
 // arrows step through several, Escape closes. A step's picture shows where the step acted on it. Edit opens the
 // picture in the picture editor, in a tab of its own (saved as a copy, kept, or back in place when the
 // one who opened it says where).
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { create } from 'zustand';
-import { ChevronLeft, ChevronRight, ExternalLink, SlidersHorizontal, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Pencil, SlidersHorizontal, X } from 'lucide-react';
 import type { Saved, SaveTo } from '@shared/mediaedit';
 import type { StepMark } from '@shared/pointer';
 import { openEditor, pageName } from '../features/mediaedit/host';
+import { machineBase } from '../lib/machine';
 import { toast } from '../lib/store';
 import { StepMarks } from './StepMarks';
 import { cx } from './ui';
+
+const ImageMarkup = lazy(() => import('../features/markup/ImageMarkup'));
 
 export interface LightboxImage {
   src: string;
@@ -27,12 +30,24 @@ export interface LightboxImage {
   edit?: false | { to?: SaveTo; save?: (r: Saved) => void | Promise<void>; from?: string };
 }
 
-const useLightbox = create<{ images: LightboxImage[]; index: number }>(() => ({ images: [], index: 0 }));
+interface Feedback {
+  sessionKey?: string;
+  onAdded?: () => void;
+  /** A review can open straight into Mark up, bypassing the viewer. */
+  markUp?: boolean;
+}
 
-export const openLightbox = (images: LightboxImage[], index = 0) => useLightbox.setState({ images, index });
+const useLightbox = create<{ images: LightboxImage[]; index: number; feedback?: Feedback; editing?: boolean }>(() => ({ images: [], index: 0 }));
+
+/** Remember the conversation when the picture opens. A later navigation must never redirect feedback. */
+export function openLightbox(images: LightboxImage[], index = 0, options: Feedback = {}) {
+  const session = /^\/s\/([^/]+)\/?$/.exec(location.pathname.slice(machineBase.length));
+  const sessionKey = options.sessionKey ?? (session ? decodeURIComponent(session[1]) : undefined);
+  useLightbox.setState({ images, index, feedback: sessionKey ? { ...options, sessionKey } : undefined, editing: options.markUp });
+}
 /** A picture's marks, once read, for the open view showing it. */
 export const markLightbox = (src: string, marks: StepMark[]) => useLightbox.setState((s) => (s.images.some((i) => i.src === src) ? { images: s.images.map((i) => (i.src === src ? { ...i, marks } : i)) } : s));
-const close = () => useLightbox.setState({ images: [], index: 0 });
+const close = () => useLightbox.setState({ images: [], index: 0, feedback: undefined, editing: false });
 
 /** The picture in the picture editor, in a tab of its own; the large view closes. */
 function edit(img: LightboxImage) {
@@ -50,7 +65,7 @@ function edit(img: LightboxImage) {
 }
 
 export function Lightbox() {
-  const { images, index } = useLightbox();
+  const { images, index, feedback, editing } = useLightbox();
   const [zoom, setZoom] = useState(false);
   const shown = useRef<HTMLImageElement>(null);
   const open = images.length > 0;
@@ -61,7 +76,7 @@ export function Lightbox() {
   };
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || editing) return;
     setZoom(false);
     const k = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -73,17 +88,39 @@ export function Lightbox() {
     window.addEventListener('keydown', k, true);
     return () => window.removeEventListener('keydown', k, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, index, images.length]);
+  }, [open, index, images.length, editing]);
 
   if (!open || !img) return null;
+  if (editing && feedback?.sessionKey)
+    return (
+      <Suspense fallback={<div className="scrim fixed inset-0 z-[70]" />}>
+        <ImageMarkup
+          key={img.src}
+          src={img.src}
+          name={img.name}
+          sessionKey={feedback.sessionKey}
+          onClose={() => (feedback.markUp ? close() : useLightbox.setState({ editing: false }))}
+          onAdded={() => {
+            close();
+            feedback.onAdded?.();
+          }}
+        />
+      </Suspense>
+    );
   return createPortal(
-    <div className="scrim holds fixed inset-0 z-[70] flex flex-col [--scrim:0.78]" onPointerDown={(e) => e.target === e.currentTarget && close()}>
+    <div className="scrim holds fixed inset-0 z-[70] flex flex-col [--scrim:0.78]" onClick={(e) => e.target === e.currentTarget && close()}>
       <div className="flex shrink-0 items-center gap-2 px-3 pt-[max(8px,var(--safe-top))] pb-2 text-[13px] text-white/80">
-        <span className="min-w-0 flex-1 truncate">{img.name ?? ''}</span>
+        <span translate="no" className="min-w-0 flex-1 truncate" title={img.name}>{img.name ?? ''}</span>
         {images.length > 1 && (
           <span className="tnum shrink-0 text-white/60">
             {index + 1} / {images.length}
           </span>
+        )}
+        {feedback && (
+          <button type="button" onClick={() => useLightbox.setState({ editing: true })} className="flex min-h-10 min-w-0 items-center gap-1.5 rounded-lg bg-white/10 px-3 font-medium text-white hover:bg-white/20">
+            <Pencil size={16} className="shrink-0" />
+            <span className="truncate">Mark up</span>
+          </button>
         )}
         {img.edit !== false && (
           <button onClick={() => edit(img)} className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-white/80 hover:bg-white/10 hover:text-white" title="Edit the picture" aria-label="Edit the picture">
@@ -100,7 +137,7 @@ export function Lightbox() {
       </div>
       <div
         className={cx('anim-modal-soft relative min-h-0 flex-1', zoom ? 'overflow-auto' : 'flex items-center justify-center overflow-hidden px-3 pb-3')}
-        onPointerDown={(e) => e.target === e.currentTarget && close()}
+        onClick={(e) => e.target === e.currentTarget && close()}
       >
         <img
           key={img.src}

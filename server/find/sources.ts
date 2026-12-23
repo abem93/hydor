@@ -11,6 +11,7 @@ import type { PageInfo } from '../../shared/pages.ts';
 import { isGroup } from '../../shared/spaces.ts';
 import type { SessionSummary } from '../../shared/types.ts';
 import { listApps } from '../apps/store.ts';
+import { appDesign } from '../../shared/app-design.ts';
 import { TEMPLATES } from '../apps/templates.ts';
 import { BUILTINS } from '../assistants/builtins.ts';
 import { allAssistants } from '../assistants/store.ts';
@@ -76,8 +77,8 @@ export const sessionItem = (s: Pick<SessionSummary, 'key' | 'title' | 'firstProm
 
 const catalog = (): Item[] => catalogItems().map((it) => ({ id: it.id, text: catalogText(it) }));
 /** An app's text for its vector: the search box finds apps by it, and agents' find_apps (apps/search.ts) by the same vector. */
-export const appItemText = (name: string, own: boolean, description?: string) => text(name, own ? 'An app' : 'A ready-made app', description);
-const templates = (): Item[] => TEMPLATES.map((t) => ({ id: `app:tpl:${t.id}`, text: appItemText(t.name, false, t.description) }));
+export const appItemText = (name: string, own: boolean, description?: string, id?: string) => text(name, own ? 'An app' : 'A ready-made app', !own && id ? appDesign(id)?.summary : undefined, description);
+const templates = (): Item[] => TEMPLATES.map((t) => ({ id: `app:tpl:${t.id}`, text: appItemText(t.name, false, t.description, t.id) }));
 const assistant = (a: { id: string; name: string; description?: string }): Item => ({ id: `asst:${a.id}`, text: text(a.name, 'An assistant', a.description) });
 /** A skill as the search box finds it (and agents' skill suggestions, skillpack/match.ts, by its vector). */
 export const skillItemText = (name: string, description?: string) => text(name.replace(/-/g, ' '), 'A skill', description);

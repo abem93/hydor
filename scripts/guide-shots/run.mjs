@@ -186,7 +186,6 @@ async function main() {
   makeData(path.join(home, '.hydor'));
   const cookie = await startServer();
   const api = apiFor(cookie);
-  const seeded = await seedApi(api, home, now, sessions);
   // Alex's sessions were started in Hydor (the app's own are, and so they show); those the API touched (a space, a
   // pin) take the time of their last message again. The imported ones stay as they came.
   const Database = createRequire(path.join(REPO, 'package.json'))('better-sqlite3');
@@ -197,6 +196,7 @@ async function main() {
      on conflict(key) do update set created_by_app = 1, created_at = excluded.created_at, updated_at = excluded.updated_at`,
   );
   for (const x of Object.values(sessions)) own.run(x.key, x.at - 60_000, x.at);
+  const seeded = await seedApi(api, home, now, sessions);
   awayData(db, sessions, now);
   wikiData(db, seeded.spaces, now);
   evolveData(db, home, now, seeded.evaluationId);

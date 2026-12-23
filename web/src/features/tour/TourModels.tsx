@@ -5,35 +5,25 @@
 // (GET /api/models/picks), each a click to install: they run with vLLM by default, which the tour never needs to
 // name; Settings → Models changes how. All of it reads and changes the same state as Settings.
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowUpRight, Check, Clapperboard, Cpu, Download, Image as ImageIcon, KeyRound, Mic, Music, Plus, Search, X } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, Clapperboard, Download, Image as ImageIcon, KeyRound, Mic, Music, Plus, Search, X } from 'lucide-react';
 import type { ModelsState, OpenRouterModel } from '@shared/types';
-import type { ImageModel, ImagesState } from '@shared/images';
-import type { AudioModel, VideoModel, VideosState } from '@shared/media';
 import { OPENROUTER_PICKS, type LocalPickView, type OpenRouterRole } from '@shared/model-picks';
 import { api, post, put } from '../../lib/api';
 import { go } from '../../lib/nav';
 import { toastError } from '../../lib/store';
 import { Button, cx, Throbber } from '../../components/ui';
-import { dollars, shortGpu, size, useModels } from '../settings/ModelsSettings';
+import { Pending, useTourData } from './TourData';
+import { dollars, shortGpu, size } from '../settings/ModelsSettings';
 
 /** Rows of a list on one quiet panel. */
-const panel = 'overflow-hidden rounded-2xl bg-panel/70 ring-1 ring-line divide-y divide-line';
-
-function Wait({ label }: { label: string }) {
-  return (
-    <div className="flex items-center gap-2.5 py-6 text-[13.5px] text-fg-3">
-      <Throbber size={18} /> {label}
-    </div>
-  );
-}
+const panel = 'tour-list';
 
 /** A small heading over a list, and what goes with it on the right. */
 function Label({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
-    <div className="mb-2 flex min-h-8 items-center gap-3 text-[13px]">
-      <span className="font-medium text-fg-2">{children}</span>
-      <span className="flex-1" />
-      {aside}
+    <div className="mb-2 flex min-h-8 flex-wrap items-center gap-x-2 text-[13px]">
+      <span className="flex-auto font-medium text-fg-2">{children}</span>
+      <div className="flex items-center gap-2">{aside}</div>
     </div>
   );
 }
@@ -61,19 +51,21 @@ function Toggle({ on, onClick, name, words = ['Add', 'Added'] }: { on: boolean; 
 
 /** OpenRouter: its key, then the models it suggests for Custom. */
 export function TourOpenRouter() {
-  const st = useModels();
-  if (!st) return <Wait label="Looking at your models…" />;
+  const { models } = useTourData();
+  const st = models.data;
+  if (!st) return <Pending read={models} label="Looking at your models…" />;
   return st.openrouter.keyHint ? <OrPicks st={st} /> : <OrKey />;
 }
 
 /** The models that make pictures, music, voices and videos: OpenRouter's key first, if it is not set yet. */
 export function TourMedia() {
-  const st = useModels();
-  if (!st) return <Wait label="Looking at your models…" />;
-  return st.openrouter.keyHint ? <MediaPicks /> : <OrKey />;
+  const { models } = useTourData();
+  const st = models.data;
+  if (!st) return <Pending read={models} label="Looking at your models…" />;
+  return st.openrouter.keyHint ? <MediaPicks /> : <OrKey media />;
 }
 
-function OrKey() {
+function OrKey({ media = false }: { media?: boolean }) {
   const [key, setKey] = useState('');
   const [busy, setBusy] = useState(false);
   const connect = async () => {
@@ -89,31 +81,46 @@ function OrKey() {
   };
   return (
     <div>
-      <ol className="mb-5 space-y-2.5 text-[14px] text-fg-2">
-        {[
-          <>
-            Make a free account at{' '}
-            <a href="https://openrouter.ai/keys" target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 font-medium text-accent hover:underline">
-              openrouter.ai
-              <ArrowUpRight size={13} />
-            </a>{' '}
-            and add a little credit.
-          </>,
-          'Create a key there: a long code that starts with sk-or-.',
-          'Paste it here.',
-        ].map((t, i) => (
-          <li key={i} className="flex gap-3">
-            <span className="tour-num">{i + 1}</span>
-            <span className="min-w-0 pt-px text-balance">{t}</span>
-          </li>
-        ))}
-      </ol>
+      {media ? (
+        <div className="tour-list tour-media-preview">
+          {OPENROUTER_PICKS.filter((p) => p.role !== 'text').map((p) => (
+            <div className="tour-row" key={p.id}>
+              <span className="tour-media-icon">{ROLE_ICON[p.role as Exclude<OpenRouterRole, 'text'>]}</span>
+              <div className="tour-preview-model">
+                <span translate="no" className="text-sm font-medium">
+                  {nameOf(p.id)}
+                </span>
+                <span className="tour-caption">{p.note}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <ol className="tour-list text-[14px] text-fg-2">
+          {[
+            <>
+              Make a free account at{' '}
+              <a href="https://openrouter.ai/keys" target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 font-medium text-accent hover:underline">
+                openrouter.ai
+                <ArrowUpRight size={13} />
+              </a>{' '}
+              and add a little credit.
+            </>,
+            'Create an API key and paste it below.',
+          ].map((t, i) => (
+            <li key={i} className="tour-row">
+              <span className="tour-num">{i + 1}</span>
+              <span className="min-w-0 pt-px text-balance">{t}</span>
+            </li>
+          ))}
+        </ol>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();
           if (key.trim() && !busy) void connect();
         }}
-        className="flex items-center gap-2 rounded-xl bg-panel/80 p-1.5 pl-4 ring-1 ring-line transition-[box-shadow] focus-within:ring-2 focus-within:ring-accent/45"
+        className="tour-key"
       >
         <KeyRound size={17} className="shrink-0 text-fg-3" />
         <input
@@ -126,59 +133,12 @@ function OrKey() {
           aria-label="Your OpenRouter key"
           className="h-9 min-w-0 flex-1 bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-3"
         />
-        <Button type="submit" variant="primary" className="h-9 rounded-lg px-4" disabled={!key.trim() || busy}>
+        <Button type="submit" variant="primary" className="tour-action" disabled={!key.trim() || busy}>
           {busy ? 'Connecting…' : 'Connect'}
         </Button>
       </form>
     </div>
   );
-}
-
-/** What a model that makes things costs, in words: an image, a song, a second. */
-const usd = (n: number) => (n >= 0.095 ? n.toFixed(2) : String(Number(n.toPrecision(1))));
-
-/** A sound model's price as it is sold: a song, a second, or about a minute of speech. */
-const audioPrice = (m: AudioModel) =>
-  m.free ? 'Free' : m.perSong ? `$${usd(m.perSong)} a song` : m.perSecond ? `$${usd(m.perSecond)} a second` : m.perMinute ? `about $${usd(m.perMinute)} a minute of speech` : undefined;
-
-interface MediaInfo {
-  label: string;
-  price?: string;
-}
-
-/** The models that make pictures, music, voices and videos, as their own lists describe them, and which is in use. */
-function useMedia() {
-  const [using, setUsing] = useState<Partial<Record<Exclude<OpenRouterRole, 'text'>, string>>>({});
-  const [info, setInfo] = useState<Record<string, MediaInfo>>({});
-  const [audio, setAudio] = useState(true);
-  useEffect(() => {
-    let alive = true;
-    api<ImagesState>('/api/images/settings').then((s) => alive && setUsing((u) => ({ ...u, image: s.using })), () => {});
-    api<VideosState>('/api/videos/settings').then((s) => alive && setUsing((u) => ({ ...u, video: s.using })), () => {});
-    api<{ usingMusic?: string; usingSpeech?: string }>('/api/audio/settings').then(
-      (s) => alive && setUsing((u) => ({ ...u, music: s.usingMusic, speech: s.usingSpeech })),
-      () => alive && setAudio(false),
-    );
-    const add = (list: { id: string; label: string; price?: string }[]) => alive && setInfo((m) => ({ ...m, ...Object.fromEntries(list.map((x) => [x.id, { label: x.label, price: x.price }])) }));
-    api<{ models: ImageModel[] }>('/api/images/models?q=seedream').then((r) => add(r.models.map((m) => ({ id: m.id, label: m.label, price: m.perImage ? `about $${usd(m.perImage)} a picture` : undefined }))), () => {});
-    api<{ models: VideoModel[] }>('/api/videos/models?q=seedance').then((r) => add(r.models.map((m) => ({ id: m.id, label: m.label, price: m.perSecond ? `$${usd(m.perSecond)} a second` : undefined }))), () => {});
-    for (const kind of ['music', 'speech'])
-      api<{ models: AudioModel[] }>(`/api/audio/models?kind=${kind}`).then(
-        (r) => add(r.models.map((m) => ({ id: m.id, label: m.label, price: audioPrice(m) }))),
-        () => {},
-      );
-    return () => {
-      alive = false;
-    };
-  }, []);
-  const use = (role: Exclude<OpenRouterRole, 'text'>, id: string) => {
-    setUsing((u) => ({ ...u, [role]: id }));
-    const done = (p: Promise<unknown>) => p.catch(toastError);
-    if (role === 'image') done(put('/api/images/settings', { model: id }));
-    else if (role === 'video') done(put('/api/videos/settings', { model: id }));
-    else done(put('/api/audio/settings', { [role]: id }));
-  };
-  return { using, info, use, audio };
 }
 
 const ROLE_ICON: Record<Exclude<OpenRouterRole, 'text'>, ReactNode> = {
@@ -188,11 +148,12 @@ const ROLE_ICON: Record<Exclude<OpenRouterRole, 'text'>, ReactNode> = {
   video: <Clapperboard size={16} />,
 };
 
-/** A model's name from its id, until its list says better: "bytedance-seed/seedream-5-0-pro" → "Seedream 5 0 Pro". */
+/** A model's name from its id, until its list says better: "bytedance-seed/seedream-5-0-pro" → "Seedream 5.0 Pro". */
 const nameOf = (id: string) =>
   id
     .split('/')
     .pop()!
+    .replace(/(\d)-(\d)/g, '$1.$2')
     .replace(/[-_]+/g, ' ')
     .replace(/\b\w/g, (c) => c.toUpperCase());
 
@@ -201,16 +162,11 @@ const priceWords = (m: OpenRouterModel) => (m.price ? `${dollars(m.price.input)}
 
 /** The models suggested for Custom, four rows; a search shows up to four others in their place. */
 function OrPicks({ st }: { st: ModelsState }) {
-  const [text, setText] = useState<(OpenRouterModel & { note: string })[] | null>(null);
+  const { router } = useTourData();
+  const text = router.data?.models ?? null;
   const [q, setQ] = useState<string | null>(null);
   const [hits, setHits] = useState<OpenRouterModel[] | null>(null);
   const [busy, setBusy] = useState(false);
-  useEffect(() => {
-    api<{ models: (OpenRouterModel & { note: string })[] }>('/api/models/openrouter/picks').then(
-      (r) => setText(r.models),
-      () => setText([]),
-    );
-  }, []);
   const words = q?.trim() ?? '';
   useEffect(() => {
     if (!words) return setHits(null);
@@ -292,7 +248,9 @@ function OrPicks({ st }: { st: ModelsState }) {
         </div>
       )}
       {!rows ? (
-        words ? null : <Wait label="Finding them…" />
+        words ? null : (
+          <Pending read={router} label="Finding them…" rows={4} />
+        )
       ) : rows.length ? (
         <div className={panel}>
           {rows.map((m) => {
@@ -312,14 +270,14 @@ function OrPicks({ st }: { st: ModelsState }) {
       ) : (
         <div className="rounded-2xl px-4 py-4 text-[13px] text-fg-3 ring-1 ring-line">Nothing by that name.</div>
       )}
-      <p className="mt-2.5 text-[12.5px] text-balance text-fg-3">You pick among those you add under the message box, when Custom Agent does the work.</p>
+      <p className="mt-3 text-center text-[13px] text-balance text-fg-3">You pick among those you add under the message box, when Custom Agent does the work.</p>
     </div>
   );
 }
 
 /** The models that make pictures, music, voices and videos: one for each, in use or a click away. */
 function MediaPicks() {
-  const media = useMedia();
+  const { media } = useTourData();
   const picks = OPENROUTER_PICKS.filter((p) => p.role !== 'text' && (media.audio || (p.role !== 'music' && p.role !== 'speech')));
   return (
     <div>
@@ -329,49 +287,29 @@ function MediaPicks() {
           const i = media.info[p.id];
           const label = i?.label ?? nameOf(p.id);
           return (
-            <div key={p.id} className="flex items-center gap-3.5 px-4 py-2.5">
+            <div key={p.id} className="tour-row">
               <span className="tour-media-icon">{ROLE_ICON[role]}</span>
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-[14px] font-medium text-fg">{label}</span>
-                  <span className="tour-note">{p.note}</span>
+                <div translate="no" className="text-[14px] font-medium text-fg">{label}</div>
+                <div className="tour-caption tnum">
+                  <span>{p.note}</span>{i?.price && <> · <span>{i.price}</span></>}
                 </div>
-                <div className="tnum text-[12.5px] text-fg-3">{i?.price ?? ' '}</div>
               </div>
               <Toggle on={media.using[role] === p.id} onClick={() => media.using[role] !== p.id && media.use(role, p.id)} name={label} words={['Use', 'In use']} />
             </div>
           );
         })}
       </div>
-      <p className="mt-2.5 text-[12.5px] text-balance text-fg-3">
-        Others, and whether agents may make each, are in{' '}
+      <div className="mt-3 text-center text-[13px]">
         <button type="button" className="font-medium text-accent hover:underline" onClick={() => go('/settings?s=images')}>
           Settings → Images, video and audio
         </button>
-        .
-      </p>
+      </div>
     </div>
   );
 }
 
 // ---- this computer ---------------------------------------------------------------------------------
-
-/** The models suggested for this computer, as the server sees them; again whenever downloads or models change. */
-function usePicks(st: ModelsState): LocalPickView[] | null {
-  const [picks, setPicks] = useState<LocalPickView[] | null>(null);
-  const sig = [st.local.map((m) => m.id).join(), st.downloads.map((d) => `${d.key}:${d.status}`).join(), st.vllm.path ?? '', st.ollama.version ?? ''].join('|');
-  useEffect(() => {
-    let alive = true;
-    api<{ picks: LocalPickView[] }>('/api/models/picks').then(
-      (r) => alive && setPicks(r.picks),
-      () => alive && setPicks([]),
-    );
-    return () => {
-      alive = false;
-    };
-  }, [sig]);
-  return picks;
-}
 
 /** This computer, in a few words: its graphics and memory. */
 function computerWords(st: ModelsState): string {
@@ -387,13 +325,15 @@ function computerWords(st: ModelsState): string {
 
 /** Models on this computer: what it has, and the suggested ones that run on it, a click to install. */
 export function TourLocal() {
-  const st = useModels();
-  if (!st) return <Wait label="Looking at this computer…" />;
+  const { models } = useTourData();
+  const st = models.data;
+  if (!st) return <Pending read={models} label="Looking at this computer…" />;
   return <Local st={st} />;
 }
 
 function Local({ st }: { st: ModelsState }) {
-  const picks = usePicks(st);
+  const { local } = useTourData();
+  const picks = local.data?.picks;
   const runs = picks?.filter((p) => p.runs) ?? [];
   const not = picks?.filter((p) => !p.runs) ?? [];
   const unready = runs.some((p) => !p.ready);
@@ -404,13 +344,14 @@ function Local({ st }: { st: ModelsState }) {
   );
   return (
     <div>
-      <div className="mb-4 flex items-center gap-2.5 text-[13.5px] text-fg-2">
-        <Cpu size={16} className="shrink-0 text-fg-3" />
-        <span className="min-w-0">{computerWords(st)}</span>
-      </div>
-      <Label>Suggested for this computer</Label>
+      <details className="tour-caption tour-machine">
+        <summary>
+          <span>Suggested for this computer</span> <ChevronDown size={14} aria-hidden />
+        </summary>
+        {computerWords(st)}
+      </details>
       {!picks ? (
-        <Wait label="Checking what runs well here…" />
+        <Pending read={local} label="Checking what runs well here…" />
       ) : runs.length ? (
         <div className={panel}>
           {runs.map((p) => (
@@ -420,25 +361,27 @@ function Local({ st }: { st: ModelsState }) {
       ) : (
         <p className="text-[14px] leading-relaxed text-balance text-fg-2">This computer is a little small for AI models. Pay as you go gives you the best ones without a strong computer, and you can add it any time.</p>
       )}
-      <p className="mt-2.5 text-[12.5px] leading-relaxed text-balance text-fg-3">
-        {unready ? (
-          <>They download now. To run them, this computer needs one more free program: {settings} sets it up.</>
-        ) : (
-          <>
-            {not.length > 0 && (
-              <span>
-                <span>Too big for this computer:</span> <span translate="no">{not.map((p) => p.name).join(', ')}</span>.{' '}
-              </span>
-            )}
-            <span>Hundreds more are in {settings}.</span>
-          </>
-        )}
-      </p>
+      {picks && (
+        <p className="mt-3 text-center text-[13px] leading-relaxed text-balance text-fg-3">
+          {unready ? (
+            <>They download now. To run them, this computer needs one more free program: {settings} sets it up.</>
+          ) : (
+            <>
+              {not.length > 0 && (
+                <span>
+                  <span>Too big for this computer:</span> <span translate="no">{not.map((p) => p.name).join(', ')}</span>.{' '}
+                </span>
+              )}
+              <span>Hundreds more are in {settings}.</span>
+            </>
+          )}
+        </p>
+      )}
     </div>
   );
 }
 
-/** One suggested model: what it is good for (on hover), how it runs here; Install, its download, or Installed. */
+/** One suggested model: what it is good for, how it runs here; Install, its download, or Installed. */
 function Pick({ p, st }: { p: LocalPickView; st: ModelsState }) {
   const [busy, setBusy] = useState(false);
   const d = p.coming ? st.downloads.find((x) => x.key === p.coming) : undefined;
@@ -457,22 +400,31 @@ function Pick({ p, st }: { p: LocalPickView; st: ModelsState }) {
     }
   };
   return (
-    <div className="px-4 py-2.5" title={p.blurb}>
+    <div className="px-4 py-3">
       <div className="flex items-center gap-3.5">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="text-[14px] font-medium text-fg">{p.name}</span>
-            <span className="text-[12.5px] text-fg-3">{p.maker}</span>
-            {p.best && <span className="tour-note tour-note-best">Best for this computer</span>}
+          <div className="flex flex-wrap items-baseline gap-x-2 text-[15px] font-medium text-fg">
+            <span translate="no">{p.name}</span>
+            {p.best && <span className="tour-note tour-note-best">Recommended</span>}
           </div>
-          <div className="tnum mt-0.5 flex flex-wrap items-center gap-x-2.5 text-[12.5px] text-fg-3">
-            <span className={cx('inline-flex items-center gap-1.5', p.fit.verdict === 'good' ? 'text-ok' : 'text-warn')}>
-              <span className="h-1.5 w-1.5 rounded-full bg-current" />
+          <details className="tour-caption">
+            <summary>
+              <span>
+                {size(p.sizeBytes)} · {p.maker}
+              </span>{' '}
+              <ChevronDown size={13} aria-hidden />
+            </summary>
+            <div className="mt-1.5">{p.blurb}</div>
+            <div className={p.fit.verdict === 'good' ? 'text-ok' : 'text-warn'}>
               {p.fit.verdict === 'good' ? (speed ? `Runs well: about ${speed} words a second` : 'Runs well here') : 'Runs here, slowly'}
-            </span>
-            <span>{size(p.sizeBytes)}</span>
-            {p.vision && <span>reads pictures</span>}
-          </div>
+              {p.vision && (
+                <>
+                  {' '}
+                  · <span>reads pictures</span>
+                </>
+              )}
+            </div>
+          </details>
         </div>
         <div className="shrink-0">
           {p.have ? (
@@ -484,7 +436,7 @@ function Pick({ p, st }: { p: LocalPickView; st: ModelsState }) {
               Cancel
             </Button>
           ) : (
-            <Button size="sm" variant="secondary" className="rounded-full" icon={<Download size={13} />} disabled={busy || !p.install} onClick={() => void install()}>
+            <Button size="sm" variant="secondary" className="tour-action" icon={<Download size={13} />} disabled={busy || !p.install} onClick={() => void install()}>
               Install
             </Button>
           )}

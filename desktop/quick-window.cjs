@@ -128,6 +128,10 @@ function createQuickWindow(o) {
     w.webContents.setUserAgent(`${w.webContents.getUserAgent()} ${o.userAgentSuffix}`);
     if (MAC) w.setVisibleOnAllWorkspaces(true);
     w.setAlwaysOnTop(true, 'floating');
+    // The window stays mounted and runs in the background. Drop microphone input on every hide.
+    w.on('hide', () => {
+      if (!w.webContents.isDestroyed()) w.webContents.send('hydor:quick-hidden');
+    });
     w.on('blur', () => {
       // Another app took the keys (a click elsewhere): the window goes, unless it is waiting for a picture or a file.
       setTimeout(() => {

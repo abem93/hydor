@@ -143,9 +143,11 @@ function onPath(cmd: string): string | null {
   return which(cmd, withPath(agentBaseEnv(), [], [path.join(config.home, '.local', 'bin')]), (d) => d === CLIENTS_BIN);
 }
 
+const namedBin = (cmd: string) => (cmd === 'claude' && process.env.CLAUDE_BIN) || (cmd === 'codex' && process.env.CODEX_BIN);
+
 /** Your own copy of a program, unless CLAUDE_BIN or CODEX_BIN names the one to run (that one is left as it is). */
 function ownCopy(cmd: string): string | null {
-  if ((cmd === 'claude' && process.env.CLAUDE_BIN) || (cmd === 'codex' && process.env.CODEX_BIN)) return null;
+  if (namedBin(cmd)) return null;
   return onPath(cmd);
 }
 
@@ -164,9 +166,12 @@ export function install(cmd: string, version = 'latest'): Promise<string> {
     const needs = (p.with ?? []).filter((c) => PACKAGES[c] && !onPath(c) && !managedBin(c)).map((c) => PACKAGES[c]);
     const specs = [`${p.pkg}@${version}`, ...needs.map((n) => `${n.pkg}@latest`)];
     const quiet = p.ignoreScripts || needs.some((n) => n.ignoreScripts) ? ['--ignore-scripts'] : [];
-    const r = await npm(['install', '--prefix', CLIENTS_DIR, ...specs, ...quiet, '--no-audit', '--no-fund', '--loglevel=error'], 15 * 60_000);
+    // Codex's executable is a platform-specific optional dependency, even on machines configured to omit those.
+    const platform = cmd === 'codex' || managedVersion('codex') ? ['--include=optional'] : [];
+    const r = await npm(['install', '--prefix', CLIENTS_DIR, ...specs, ...quiet, ...platform, '--no-audit', '--no-fund', '--loglevel=error'], 15 * 60_000);
     const bin = managedBin(cmd);
     if (!r.ok || !bin) throw new HttpError(500, `Could not install ${p.name}: ${r.out.split('\n').slice(-3).join(' ').slice(0, 300)}`);
+    if (cmd === 'codex' && version === 'latest') useNewestCodex();
     return bin;
   })().finally(() => busy.delete(cmd));
   busy.set(cmd, job);
@@ -202,9 +207,9 @@ export function acpEnvFor(cmd: string, env: Record<string, string>): Record<stri
 /** The Codex the app runs when nothing newer is installed: the one it came with (config.ts). */
 const firstCodexBin = config.codexBin;
 /** The native program of the app's own Codex copy, which the sessions run rather than its npm launcher. */
-function managedCodexNative(): string | null {
+function codexNative(root: string): string | null {
   const t = CODEX_TARGET[`${process.platform}-${process.arch}`];
-  const bin = t && path.join(CLIENTS_DIR, `node_modules/@openai/${t[0]}/vendor/${t[1]}/bin/codex${EXE}`);
+  const bin = t && path.join(root, `node_modules/@openai/${t[0]}/vendor/${t[1]}/bin/codex${EXE}`);
   return bin && fs.existsSync(bin) ? bin : null;
 }
 
@@ -212,8 +217,8 @@ function managedCodexNative(): string | null {
 export function useNewestCodex() {
   if (process.env.CODEX_BIN) return;
   const mine = managedVersion('codex');
-  const bundled = bundledCodex();
-  const bin = managedCodexNative();
+  const bundled = codexNative(APP_ROOT) && bundledCodex();
+  const bin = codexNative(CLIENTS_DIR);
   if (bin && mine && (!bundled || newer(mine, bundled))) config.codexBin = bin;
   else config.codexBin = firstCodexBin;
 }
@@ -437,6 +442,13 @@ function sessionsCopy(cmd: string): string | null {
   return onPath(cmd) ?? managedBin(cmd);
 }
 
+/** A current npm wrapper can be missing its native Codex. Compare against what sessions actually run. */
+export async function appVersion(cmd: string): Promise<string | null> {
+  if (cmd !== 'codex' || (!bundledCodex() && !managedVersion(cmd))) return managedVersion(cmd);
+  const bin = sessionsCopy(cmd);
+  return (bin ? await versionOf(bin) : null) ?? bundledCodex();
+}
+
 /** For a copy installed with npm -g: that npm folder (its prefix), when this user may write to it. */
 function globalNpm(bin: string, pkg: string): { npm: string; prefix: string; env: Record<string, string> } | null {
   const real = realpath(bin);
@@ -458,18 +470,21 @@ const npmGlobal = (g: NonNullable<ReturnType<typeof globalNpm>>, spec: string) =
   run(g.npm, ['install', '-g', '--prefix', g.prefix, spec, '--no-audit', '--no-fund', '--loglevel=error'], 15 * 60_000, g.env);
 
 /** The app's own copy to `to`, checked; one that does not work goes back to the version before (none: Codex runs the one the app came with again). */
-async function updateApp(cmd: string, to: string, bad: Bad): Promise<ClientUpdateItem> {
+async function updateApp(cmd: string, from: string, to: string, bad: Bad): Promise<ClientUpdateItem> {
   const name = PACKAGES[cmd].name;
-  const before = managedVersion(cmd);
-  const from = before ?? (cmd === 'codex' ? bundledCodex() : null) ?? undefined;
+  // Roll back to a managed copy only when it was the working one. Otherwise revert to the bundle.
+  const before = cmd === 'codex' && config.codexBin !== codexNative(CLIENTS_DIR) ? null : from;
   try {
     await install(cmd, to);
   } catch (e) {
     return { id: cmd, name, from, to, ok: false, error: (e as Error).message };
   }
   const now = managedVersion(cmd) ?? to;
-  const bin = cmd === 'codex' ? (managedCodexNative() ?? managedBin(cmd)) : managedBin(cmd);
-  const why = bin ? await works(cmd, bin) : 'npm did not put its command where it belongs';
+  const bin = cmd === 'codex' ? codexNative(CLIENTS_DIR) : managedBin(cmd);
+  const actual = bin && cmd === 'codex' ? await versionOf(bin) : null;
+  const why = !bin ? 'npm did not install the executable for this platform'
+    : cmd === 'codex' && actual !== to ? `expected Codex ${to}, but the executable reported ${actual ?? 'no version'}`
+    : await works(cmd, bin);
   if (!why) {
     delete bad[cmd];
     return { id: cmd, name, from, to: now, ok: true };
@@ -551,9 +566,8 @@ async function runUpdates(mode: Mode): Promise<void> {
     if (!installs) continue;
     job!.current = PACKAGES[cmd].name;
     // The app's copy (Codex: once newer than the one the app came with), unless CLAUDE_BIN or CODEX_BIN names another to run.
-    const base = managedVersion(cmd) ?? (cmd === 'codex' ? bundledCodex() : null);
-    const named = (cmd === 'claude' && process.env.CLAUDE_BIN) || (cmd === 'codex' && process.env.CODEX_BIN);
-    if (base && !named && newer(want, base) && !(auto && bad[cmd] === want)) items.push(await updateApp(cmd, want, bad));
+    const base = namedBin(cmd) ? null : await appVersion(cmd);
+    if (base && newer(want, base) && !(auto && bad[cmd] === want)) items.push(await updateApp(cmd, base, want, bad));
     // Your own: by itself only when its own updates are not turned off, and not a version that failed here.
     const own = ownCopy(cmd);
     if (!own || (auto && cmd === 'claude' && claudeUpdatesOff())) continue;
@@ -628,13 +642,16 @@ export async function clients(): Promise<ClientInfo[]> {
       .filter(([, p]) => !p.hidden)
       .map(async ([cmd, p]): Promise<ClientInfo> => {
       const bin = sessionsCopy(cmd);
-      const mine = managedVersion(cmd);
-      const bundled = cmd === 'codex' ? bundledCodex() : null;
+      const bundled = cmd === 'codex' && !namedBin(cmd) && bin === codexNative(APP_ROOT);
       const appCopy = !!bin && bin.startsWith(CLIENTS_DIR + path.sep);
-      const source: ClientInfo['source'] = !bin ? 'missing' : appCopy ? 'app' : cmd === 'codex' && bin === firstCodexBin && bundled ? 'bundled' : 'yours';
-      const version = (source === 'app' ? mine : source === 'bundled' ? bundled : bin ? await versionOf(bin) : null) ?? undefined;
+      const source: ClientInfo['source'] = !bin ? 'missing' : appCopy ? 'app' : bundled ? 'bundled' : 'yours';
+      const version = (source === 'app' || source === 'bundled' ? await appVersion(cmd) : bin ? await versionOf(bin) : null) ?? undefined;
       const failed = bad[source === 'app' || source === 'bundled' ? cmd : `${cmd}:yours`];
       const own = cmd === 'codex' ? ownCopy('codex') : null;
+      const yours = own && own !== bin ? { version: (await versionOf(own)) ?? undefined, path: own } : undefined;
+      // A failed automatic update still needs an Update now button for a manual retry.
+      const available = namedBin(cmd) ? undefined : latest[cmd];
+      const behind = available && ((version && newer(available, version)) || (yours?.version && newer(available, yours.version)));
       return {
         id: cmd,
         name: p.name,
@@ -642,9 +659,9 @@ export async function clients(): Promise<ClientInfo[]> {
         version,
         path: bin ?? undefined,
         installing: busy.has(cmd),
-        latest: version && latest[cmd] && newer(latest[cmd], version) && latest[cmd] !== failed ? latest[cmd] : undefined,
+        latest: behind ? available : undefined,
         failed: version && failed && newer(failed, version) ? failed : undefined,
-        yours: own && own !== bin ? { version: (await versionOf(own)) ?? undefined, path: own } : undefined,
+        yours,
       };
     }),
   );

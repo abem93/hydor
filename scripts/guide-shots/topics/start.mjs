@@ -19,7 +19,7 @@ export default ({ sleep, around, main, bottomOf, button, anyButton, last, chip, 
         await p.hover(railTile('Jobs'));
         await sleep(900);
         const r = await p.box(rail);
-        return p.shot(ctx.file, { clip: { x: 0, y: 0, width: r.width + 170, height: 800 } });
+        return p.shot(ctx.file, { clip: { x: r.x, y: r.y, width: r.width + 170, height: r.height } });
       },
     },
     {
@@ -99,10 +99,10 @@ export default ({ sleep, around, main, bottomOf, button, anyButton, last, chip, 
       height: 900,
       async take(p, ctx) {
         await ctx.go('/', { settle: 2200 });
-        await p.click(`js:[...document.querySelectorAll('main button')].find((b) => /needs you|failed|done/.test(b.textContent))`, { wait: 900 });
+        await p.click('[aria-label="While you were away"] button[title="Show what failed"]', { wait: 900 });
         await p.park();
         await sleep(1500);
-        return p.shot(ctx.file, { clip: await main(p, await bottomOf(p, `js:[...document.querySelectorAll('main *')].find((e) => !e.children.length && e.textContent.trim().startsWith('Try one'))`, -45)) });
+        return p.shot(ctx.file, { clip: await main(p, await bottomOf(p, '[aria-label="While you were away"]', 20)) });
       },
     },
     {

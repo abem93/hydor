@@ -192,6 +192,7 @@ O [Buscador de lacunas](/apps/t/gap-finder) cruza os seus artigos com os deste m
   - **O que ele cruzou** lista os seus artigos e os do mês que ele usou.
 - **A mesma verificação em qualquer sessão**: os agentes a usam em qualquer ideia ou resultado antes de persegui-los ou de chamá-los de novos.
   - Leva até dois minutos e aparece como um cartão, **Isso é novo?**, dizendo **Parece novo**, **Conhecido em parte**, **Já conhecido** ou **Não avaliado**, com os artigos mais próximos (cada um um link para a sua fonte) e o que é igual e o que difere.
+  - O cartão recolhido mostra a ideia avaliada junto ao veredito. Abra-o para ver a ideia completa, o resumo e os artigos.
   - Não encontrar nada não é prova de que seja novo.
   - As buscas vão para esses três serviços, então as sessões confidenciais não a têm.
 
@@ -836,3 +837,5 @@ O **Caderno de laboratório** guarda uma entrada datada para cada dia em que voc
 - "O que eu decidi sobre negativos difíceis na semana passada? Procure no meu caderno de laboratório."
 - "Escreva a entrada do meu caderno de laboratório para a última terça-feira."
 - "Inclua no meu relatório semanal o trabalho da pasta vinculada do meu projeto e de seus worktrees."
+
+- “Onde vejo os artigos por trás deste veredito?”

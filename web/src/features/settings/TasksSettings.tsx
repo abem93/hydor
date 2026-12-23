@@ -2,7 +2,7 @@
 // often, once, by a cron expression, when a webhook calls, or when a watcher sees a change. Each run
 // starts a new session (or posts into one you pick) with the task's prompt, and the task's history
 // keeps how each run went. Examples start common ones from a short form.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useSearch } from 'wouter';
 import { CalendarClock, CalendarDays, ChevronDown, Copy, CopyPlus, Eye, FlaskConical, LayoutDashboard, ListChecks, MailX, MessageSquare, MonitorUp, MoreHorizontal, Pencil, Play, Plus, Trash2, Webhook } from 'lucide-react';
 import { scheduleText, webhookSubjectField, type ScheduledTask, type TaskApp, type TaskDraft, type TaskRun, type TaskSchedule } from '@shared/automations';
@@ -18,7 +18,7 @@ import { toast, toastError, useApp, useSessions } from '../../lib/store';
 import { AgentIcon } from '../../components/AgentIcon';
 import { EffortPicker, ModelPicker, ModePicker, useCatalog } from '../../components/AgentPickers';
 import { FolderChip } from '../../components/FolderPicker';
-import { Badge, Button, cx, Dialog, Throbber, IconButton, inputCls, MenuItem, MenuSep, Popover, Segmented, Switch, useConfirm } from '../../components/ui';
+import { Badge, Button, cx, Dialog, Throbber, IconButton, inputCls, MenuItem, MenuSep, Popover, Segmented, SettingLayout, Switch, useConfirm } from '../../components/ui';
 import { RefreshIcon } from '../../components/RefreshIcon';
 import { FeatureStartOptions } from '../registry';
 import { autoOfferedFor, useAutoModel } from '../assistants/autoModel';
@@ -32,7 +32,9 @@ import { boxCls, browserZone, localTime, OutcomeBadge, RunDots } from '../automa
 import { defaultMode, lastAgent, TemplateGallery } from '../automations/Templates';
 import { blankWatch, WatchForm } from '../automations/WatchForm';
 import { LOCALE } from '../../i18n/locale';
+import { trWith } from '../../i18n/runtime';
 import { EmptyRow, Group, Notice, Row, SectionActions, Stack } from './kit';
+import { ScheduleTiming, timingError, toLocalInput, useSchedulePreview } from './ScheduleTiming';
 import { WouldHaveSent } from '../outbox/WouldHaveSent';
 
 export { scheduleText };
@@ -388,10 +390,6 @@ function PlainTaskRow({ t, onEdit, onDuplicate, onChanged, flush }: { t: Schedul
   );
 }
 
-function toLocalInput(ts: number) {
-  return new Date(ts - new Date(ts).getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
-}
-
 /** Settings beyond the agent's own, without the ones cleared. */
 const tidyExtra = (x: Record<string, unknown>) => {
   const out = Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined && v !== null && v !== ''));
@@ -420,7 +418,7 @@ function TestStrip({ run }: { run: TaskRun }) {
             )
           )}
         </div>
-        <p className="mt-0.5 line-clamp-3 text-[12.5px] leading-snug text-fg-2">
+        <p translate={run.summary ? 'no' : undefined} className="mt-0.5 line-clamp-3 text-[12.5px] leading-snug text-fg-2">
           {run.summary ??
             (run.status === 'running'
               ? run.dry
@@ -499,18 +497,9 @@ function AppAnswers({ app, schedule, onChange }: { app: TaskApp; schedule: TaskS
   );
 }
 
-export function TaskEditor({
-  open,
-  task,
-  initial,
-  title,
-  note,
-  onClose,
-  onSaved,
-  onSubmit,
-  submitLabel,
-  keepModel,
-}: {
+interface TaskEditorProps {
+  /** Show the editor inside the schedules page’s detail pane. */
+  inline?: boolean;
   open: boolean;
   task: ScheduledTask | null;
   /** A draft to start from (a template, a session, an agent's proposal). */
@@ -525,7 +514,26 @@ export function TaskEditor({
   submitLabel?: string;
   /** The draft changes a task that is saved already (an agent's proposed change): its model stays as it is. */
   keepModel?: boolean;
-}) {
+}
+
+/** Mount the draft before its pickers apply defaults. Refreshing the list must not discard edits. */
+export function TaskEditor(props: TaskEditorProps) {
+  if (!props.open) return null;
+  return <OpenTaskEditor key={props.task?.id ?? props.initial?.id ?? props.initial?.name} {...props} />;
+}
+
+function OpenTaskEditor({
+  inline = false,
+  task,
+  initial,
+  title,
+  note,
+  onClose,
+  onSaved,
+  onSubmit,
+  submitLabel,
+  keepModel,
+}: TaskEditorProps) {
   const boot = useApp((s) => s.boot);
   const sessions = useSessions();
   const blank = (): TaskDraft => {
@@ -540,24 +548,18 @@ export function TaskEditor({
       mode: w.agent === 'claude' ? 'default' : w.agent === 'codex' ? 'auto' : defaultMode(w.agent, w.acp),
     };
   };
-  const [d, setD] = useState<TaskDraft>(blank);
+  const [d, setD] = useState<TaskDraft>(() => task ? { ...draftOf(task), id: task.id, enabled: task.enabled } : { ...blank(), ...initial });
+  const id = useId();
+  const nameRef = useRef<HTMLInputElement>(null);
+  const promptRef = useRef<HTMLTextAreaElement>(null);
+  const [showErrors, setShowErrors] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   // Whether the model is the task's or was picked here, not left for Automatic to fill in.
-  const modelPicked = useRef(true);
-  const [unit, setUnit] = useState<'min' | 'hour'>('hour');
+  const modelPicked = useRef(!!task || !!keepModel || !!d.model || !!d.app);
+  const [unit, setUnit] = useState<'min' | 'hour'>(d.schedule.kind === 'every' && d.schedule.minutes % 60 !== 0 ? 'min' : 'hour');
   const [busy, setBusy] = useState(false);
-  const [preview, setPreview] = useState<{ next: number[]; tz: string } | null>(null);
   const [test, setTest] = useState<TaskRun | null>(null);
   const [testing, setTesting] = useState(false);
-  useEffect(() => {
-    if (!open) return;
-    const start = task ? draftOf(task) : initial ? { ...blank(), ...initial } : blank();
-    setD(task ? { ...start, id: task.id, enabled: task.enabled } : start);
-    setUnit(start.schedule.kind === 'every' && start.schedule.minutes % 60 !== 0 ? 'min' : 'hour');
-    setTest(null);
-    // A new task with no model of its own starts on Automatic where it is offered (below); a saved one keeps its model.
-    modelPicked.current = !!task || !!keepModel || !!start.model || !!start.app;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, task, initial]);
   const set = (p: Partial<TaskDraft>) => setD((x) => ({ ...x, ...p }));
   // Automatic for the task's program: its line in the model menu. The tiers and the team may load after the form opens,
   // so a new task whose model nobody has picked takes Automatic once it is offered.
@@ -565,8 +567,8 @@ export function TaskEditor({
   const confidential = isConfidential(d.extra);
   const auto = useAutoModel({ agent: d.agent, acpId: d.acpAgent, cat, confidential });
   useEffect(() => {
-    if (open && !modelPicked.current && auto.on && !d.model) setD((x) => (x.model ? x : { ...x, model: AUTO_MODEL }));
-  }, [open, auto.on, d.model]);
+    if (!modelPicked.current && auto.on && !d.model) setD((x) => (x.model ? x : { ...x, model: AUTO_MODEL }));
+  }, [auto.on, d.model]);
   // A confidential task picks among this computer's models: no Automatic.
   useEffect(() => {
     if (confidential && d.model === AUTO_MODEL) setD((x) => ({ ...x, model: undefined }));
@@ -577,14 +579,8 @@ export function TaskEditor({
     () => sessions.order.map((k) => sessions.byKey[k]).filter((s) => s && !s.archived && !s.subagentOf && s.agent === d.agent && (d.agent !== 'acp' || s.acpAgent === d.acpAgent)).slice(0, 40),
     [sessions, d.agent, d.acpAgent],
   );
-  // When it runs next, worked out by the server in your time zone.
-  const schedKey = JSON.stringify(sch);
-  useEffect(() => {
-    if (!open || sch.kind === 'webhook' || sch.kind === 'watch') return setPreview(null);
-    const h = setTimeout(() => post<{ next: number[]; tz: string }>('/api/automations/next', { schedule: sch }).then(setPreview, () => setPreview(null)), 250);
-    return () => clearTimeout(h);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, schedKey]);
+  const result = useSchedulePreview(sch, inline);
+  const preview = result?.times;
   // A test run reports back when it ends.
   useEffect(() => {
     if (!test || test.status !== 'running') return;
@@ -592,7 +588,16 @@ export function TaskEditor({
     return () => clearInterval(h);
   }, [test]);
 
+  const missingName = !d.name.trim();
+  const missingPrompt = !d.app && !d.prompt.trim();
+  const invalid = !!invalidHook || (inline && !!timingError(sch, result));
   const save = async () => {
+    if (invalid || busy) return;
+    if (missingName || missingPrompt) {
+      setShowErrors(true);
+      (missingName ? nameRef : promptRef).current?.focus();
+      return;
+    }
     setBusy(true);
     try {
       if (onSubmit) await onSubmit(d);
@@ -609,7 +614,7 @@ export function TaskEditor({
   const [confirm, confirmNode] = useConfirm();
   const remove = async () => {
     if (!task) return;
-    if (!(await confirm({ title: `Delete ${task.name}?`, body: 'It stops running, and its history goes. Sessions it started stay.', confirm: 'Delete', danger: true }))) return;
+    if (!inline && !(await confirm({ title: `Delete ${task.name}?`, body: 'It stops running, and its history goes. Sessions it started stay.', confirm: 'Delete', danger: true }))) return;
     setBusy(true);
     try {
       await del(`/api/tasks/${enc(task.id)}`);
@@ -637,84 +642,305 @@ export function TaskEditor({
   };
   const extra = d.extra ?? {};
 
+  const cannotTest = testing || invalid || missingName || missingPrompt;
+  const testButtons = (
+    <span className="inline-flex items-center">
+      <Button variant="ghost" icon={<FlaskConical size={14} />} onClick={() => runTest()} disabled={cannotTest} title="Run it once now, as the form is, without saving">
+        {testing ? 'Starting…' : 'Test run'}
+      </Button>
+      <IconButton ref={setTestAnchor} label="More ways to test" size="sm" disabled={cannotTest} onClick={() => setTestMenu((m) => !m)}>
+        <ChevronDown size={14} />
+      </IconButton>
+      <Popover anchor={{ current: testAnchor }} open={testMenu} onClose={() => setTestMenu(false)} align="start" prefer="above" width={340}>
+        <MenuItem icon={<FlaskConical size={14} />} onClick={() => runTest()}>
+          <span className="block">Test run</span>
+          <span className="block text-[11.5px] leading-snug text-fg-3">Runs like a real run, in a session of its own</span>
+        </MenuItem>
+        <MenuItem icon={<MailX size={14} />} onClick={() => runTest(true)}>
+          <span className="block">Test without sending</span>
+          <span className="block text-[11.5px] leading-snug text-fg-3">Nothing goes out: what it would send is listed</span>
+        </MenuItem>
+      </Popover>
+    </span>
+  );
+  const deleteButton = task && !onSubmit && (
+    <Button variant="ghost" className="text-err hover:text-err" icon={<Trash2 size={14} />} onClick={inline ? () => setDeleting(true) : remove} disabled={busy}>
+      Delete
+    </Button>
+  );
+  const noteText = note && <p className="rounded-xl bg-accent-soft px-3 py-2 text-[12.5px] leading-relaxed text-fg-2">{note}</p>;
+  const program = (
+    <AgentPicker
+      label={inline ? 'Program' : undefined}
+      agent={d.agent}
+      acpId={d.acpAgent ?? null}
+      acpList={boot?.acpAgents ?? []}
+      onPick={(a: Agent, id) => set({ agent: a, acpAgent: id ?? undefined, model: autoOfferedFor(auto.team, auto.tiers, a, id, confidential) ? AUTO_MODEL : undefined, effort: undefined, mode: a === 'claude' ? 'default' : a === 'codex' ? 'auto' : defaultMode(a, id), target: undefined })}
+    />
+  );
+  const folder = <FolderChip value={d.cwd} onChange={(c) => set({ cwd: c })} />;
+  const startOptions = (part?: 'lead' | 'rest') => (
+    <FeatureStartOptions part={part} value={extra} onChange={(p) => set({ extra: tidyExtra({ ...extra, ...p }) })} cwd={d.cwd} scheduled />
+  );
+  const agentOptions = (
+    <div className="flex flex-wrap items-center gap-0.5 rounded-xl border border-line-2 px-1.5 py-1">
+      <ModelPicker label="Model" agent={d.agent} acp={d.acpAgent} value={d.model ?? null} onChange={(v) => ((modelPicked.current = true), set({ model: v ?? undefined }))} localOnly={confidential} auto={auto.hint ?? (d.model === AUTO_MODEL ? auto.line : undefined)} />
+      <EffortPicker label="Effort" agent={d.agent} acp={d.acpAgent} model={d.model === AUTO_MODEL ? auto.bestModel : (d.model ?? null)} value={d.effort ?? null} onChange={(v) => set({ effort: v ?? undefined })} />
+      <ModePicker label="Permissions" agent={d.agent} acp={d.acpAgent} value={d.mode ?? null} onChange={(v) => set({ mode: v })} />
+      {startOptions(inline ? 'rest' : undefined)}
+    </div>
+  );
+  const instructions = (
+    <div>
+      {inline && <label htmlFor={id + '-prompt'} className="mb-1.5 block text-[12.5px] font-medium text-fg-2 max-md:text-[14px]">Instructions</label>}
+      <textarea
+        id={id + '-prompt'}
+        ref={promptRef}
+        required={inline}
+        aria-invalid={showErrors && missingPrompt}
+        aria-describedby={showErrors && missingPrompt ? id + '-prompt-error' : undefined}
+        value={d.prompt}
+        onChange={(e) => set({ prompt: e.target.value })}
+        rows={inline ? 3 : 5}
+        placeholder={sch.kind === 'webhook' ? 'Review this pull request: {{body.pull_request.html_url}}' : sch.kind === 'watch' ? 'What to do when it changes: what changed comes with each run' : 'What the agent should do each time'}
+        className={cx(inputCls, 'block h-auto resize-y py-2 leading-relaxed', inline ? 'min-h-[76px] text-[13px] aria-invalid:border-err' : 'min-h-[110px]')}
+      />
+      {showErrors && missingPrompt && <p role="alert" id={id + '-prompt-error'} className="mt-1 text-[12px] text-err">Tell the agent what to do each time.</p>}
+      {sch.kind === 'webhook' && (
+        <p className="mt-1.5 text-[12px] leading-relaxed text-fg-3">
+          Fill in parts of the call with <code className="font-mono">{'{{body.path.to.field}}'}</code>, <code className="font-mono">{'{{headers.name}}'}</code>,{' '}
+          <code className="font-mono">{'{{query.name}}'}</code>, <code className="font-mono">{'{{body}}'}</code> or <code className="font-mono">{'{{request}}'}</code>. They reach the agent marked as
+          outside data. Anyone with the address can start a run, so keep it private (or require a signature below) and prefer a mode that asks before changes.
+        </p>
+      )}
+    </div>
+  );
+  const answers = d.app && <AppAnswers key={d.app.id} app={d.app} schedule={sch} onChange={(app) => set({ app })} />;
+  const triggerOptions = (
+    <>
+      {sch.kind === 'watch' && <WatchForm value={sch} onChange={(s) => set({ schedule: s })} cwd={d.cwd} />}
+      {sch.kind === 'webhook' && (
+        <>
+          <p className="text-[12.5px] text-fg-3">Save the task to get its webhook address.</p>
+          <HookOptions value={sch} onChange={(s) => set({ schedule: s })} taskId={task?.schedule.kind === 'webhook' ? task.id : undefined} postsIntoSession={!!d.target && !d.app} />
+        </>
+      )}
+    </>
+  );
+  const runOptions = (
+    <div className="space-y-2">
+      {!inline && <div className="text-[12.5px] font-medium text-fg-2">Each run</div>}
+      {!d.app && (
+        <select aria-label="Each run" value={d.target ?? ''} onChange={(e) => set({ target: e.target.value || undefined })} className={cx(inputCls, 'h-9 text-[13px]')}>
+          <option value="">Starts a new session</option>
+          {d.target && !recent.some((s) => s.key === d.target) && <option value={d.target} translate="no">{sessions.byKey[d.target]?.title ?? d.target}</option>}
+          {recent.map((s) => (
+            <option key={s.key} value={s.key} translate="no">
+              {trWith('Posts into: {0}', s.title.slice(0, 70))}
+            </option>
+          ))}
+        </select>
+      )}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-fg-2">
+        <label className={cx('flex items-center gap-2', d.app && 'hidden')}>
+          Stops past $
+          <input
+            type="number"
+            min={0}
+            step={0.5}
+            value={typeof extra.capUsd === 'number' ? extra.capUsd : ''}
+            onChange={(e) => set({ extra: tidyExtra({ ...extra, capUsd: Number(e.target.value) > 0 ? Number(e.target.value) : undefined }) })}
+            placeholder="no cap"
+            className={cx(boxCls, 'h-8 w-24 text-[13px]')}
+          />
+        </label>
+        <label className="flex flex-wrap items-center gap-2">
+          Pause after
+          <input
+            type="number"
+            min={0}
+            value={d.failLimit ?? 3}
+            onChange={(e) => set({ failLimit: Math.max(0, Math.round(Number(e.target.value) || 0)) })}
+            className={cx(boxCls, 'h-8 w-16 text-[13px]')}
+          />
+          failures in a row
+        </label>
+        {(sch.kind === 'webhook' || sch.kind === 'watch') && (
+          <label className="flex flex-wrap items-center gap-2">
+            At most
+            <input
+              type="number"
+              min={0}
+              value={sch.perDay ?? ''}
+              onChange={(e) => set({ schedule: { ...sch, perDay: Number(e.target.value) >= 1 ? Math.round(Number(e.target.value)) : undefined } })}
+              placeholder="no limit"
+              className={cx(boxCls, 'h-8 w-24 text-[13px]')}
+            />
+            runs a day
+          </label>
+        )}
+      </div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-fg-2">
+        Notifications of its sessions
+        <Segmented<'all' | 'needs'>
+          label="Notifications of its sessions"
+          size="sm"
+          value={(extra.notify as { level?: string } | undefined)?.level === 'needs' ? 'needs' : 'all'}
+          onChange={(v) => set({ extra: tidyExtra({ ...extra, notify: v === 'needs' ? { level: 'needs' } : undefined }) })}
+          options={[
+            { value: 'all', label: 'All' },
+            { value: 'needs', label: 'Only when it needs me' },
+          ]}
+        />
+      </div>
+      <p className="text-[12px] leading-relaxed text-fg-3">
+        A run tells you how it went; one with nothing to report stays quiet, and failures always notify. On Only when it needs me, a run that went well stays quiet too: you hear of approvals, questions and failures. With 0, failures never pause it.
+      </p>
+    </div>
+  );
+
+  if (inline) {
+    // Keep nested picker and test buttons independent of saving. They can also open their own menus.
+    const summary = 'flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 text-[13px] font-medium text-fg-2 hover:text-fg';
+    return (
+      <section
+        data-i18n="schedules"
+        role="form"
+        aria-labelledby={id + '-title'}
+        className="mx-auto flex h-full min-h-0 w-full max-w-[590px] min-w-0 flex-col text-left text-[13px] wrap-anywhere [--pad:clamp(12px,5%,22px)] max-md:[&_:is(input,select,textarea)]:text-[16px] max-md:[&_:is(input:not([type=checkbox],[type=radio]),select,button)]:min-h-11"
+        onKeyDown={(e) => {
+          if (e.nativeEvent.isComposing || !e.currentTarget.contains(e.target as Node)) return;
+          // A picker may keep focus on its trigger. Let Escape dismiss just that picker,
+          // or the delete confirmation, before the page uses it to close the editor.
+          if (e.key === 'Escape') {
+            if (document.querySelector('[role="dialog"]')) e.preventDefault();
+            else if (deleting) {
+              e.preventDefault();
+              setDeleting(false);
+            }
+          }
+          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || e.target === nameRef.current)) {
+            e.preventDefault();
+            if (!deleting) void save();
+          }
+        }}
+      >
+        <div className="min-h-0 flex-1 space-y-3.5 overflow-y-auto overscroll-contain scroll-py-4 p-(--pad)">
+          <h2 id={id + '-title'} className="flex items-center gap-2 text-[17px] font-semibold tracking-tight max-md:text-[19px]">
+            <CalendarClock size={19} className="shrink-0 text-accent" aria-hidden />
+            {title ?? (task ? 'Edit schedule' : 'New schedule')}
+          </h2>
+          {noteText}
+          <div>
+            <label htmlFor={id + '-name'} className="mb-1.5 block text-[12.5px] font-medium text-fg-2 max-md:text-[14px]">Schedule name</label>
+            <input
+              id={id + '-name'}
+              ref={nameRef}
+              required
+              autoFocus
+              autoComplete="off"
+              value={d.name}
+              onChange={(e) => set({ name: e.target.value })}
+              placeholder="Morning paper review"
+              aria-invalid={showErrors && missingName}
+              aria-describedby={showErrors && missingName ? id + '-name-error' : undefined}
+              className={cx(inputCls, 'text-[13px] aria-invalid:border-err')}
+            />
+            {showErrors && missingName && <p role="alert" id={id + '-name-error'} className="mt-1 text-[12px] text-err">Give this schedule a name.</p>}
+          </div>
+          {d.app ? answers : (
+            <>
+              <div>
+                <div className="rounded-[10px] border border-line-2 bg-bg-1">
+                  <SettingLayout.Provider value="row">{startOptions('lead')}</SettingLayout.Provider>
+                </div>
+                <div className="-mx-1 mt-1 flex flex-wrap items-center gap-x-1 text-fg-3">
+                  {folder}
+                  {program}
+                </div>
+              </div>
+              {instructions}
+            </>
+          )}
+          <ScheduleTiming sch={sch} onChange={(schedule) => set({ schedule })} result={result} paused={d.enabled === false}>
+            {triggerOptions}
+          </ScheduleTiming>
+          <div className="divide-y divide-line border-y border-line">
+            {!d.app && (
+              <details className="group/options open:pb-3">
+                <summary className={summary}>
+                  Agent settings
+                  <ChevronDown size={15} className="shrink-0 text-fg-3 group-open/options:rotate-180" aria-hidden />
+                </summary>
+                <SettingLayout.Provider value="row">{agentOptions}</SettingLayout.Provider>
+              </details>
+            )}
+            <details className="group/options open:pb-3">
+              <summary className={summary}>
+                Each run
+                <ChevronDown size={15} className="shrink-0 text-fg-3 group-open/options:rotate-180" aria-hidden />
+              </summary>
+              {runOptions}
+            </details>
+          </div>
+          <div className="-mx-2 flex flex-wrap items-center justify-between gap-1">
+            {testButtons}
+            {!deleting && deleteButton}
+          </div>
+          {test && <TestStrip run={test} />}
+          {deleting && task && (
+            <div className="space-y-2 rounded-xl border border-err/30 bg-err/5 p-3" role="group" aria-labelledby={id + '-delete'}>
+              <h3 className="font-medium" id={id + '-delete'}>Delete <span translate="no">{task.name}</span>?</h3>
+              <p className="text-[12px] text-fg-2">It stops running, and its history goes. Sessions it started stay.</p>
+              <div className="flex flex-wrap justify-end gap-2">
+                <Button autoFocus onClick={() => setDeleting(false)} disabled={busy}>Keep schedule</Button>
+                <Button variant="danger" onClick={remove} disabled={busy}>Delete</Button>
+              </div>
+            </div>
+          )}
+        </div>
+        <div className="sticky bottom-0 flex shrink-0 flex-wrap justify-end gap-2 border-t border-line bg-panel px-(--pad) pt-3 pb-[max(12px,var(--safe-bottom))] max-md:[&>button]:grow">
+          <Button disabled={busy} onClick={onClose}>Cancel</Button>
+          <Button variant="primary" onClick={save} disabled={busy || invalid || deleting}>
+            {busy ? 'Saving…' : (submitLabel ?? (task ? 'Save changes' : 'Save schedule'))}
+          </Button>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <Dialog
-      open={open}
+      open
       onClose={onClose}
       title={title ?? (task ? 'Edit task' : 'New scheduled task')}
       width={620}
       footer={
         <>
           <span className="mr-auto inline-flex items-center">
-            <Button variant="ghost" icon={<FlaskConical size={14} />} onClick={() => runTest()} disabled={testing || !!invalidHook || !d.name.trim() || (!d.app && !d.prompt.trim())} title="Run it once now, as the form is, without saving">
-              {testing ? 'Starting…' : 'Test run'}
-            </Button>
-            <IconButton ref={setTestAnchor} label="More ways to test" size="sm" disabled={testing || !!invalidHook || !d.name.trim() || (!d.app && !d.prompt.trim())} onClick={() => setTestMenu((m) => !m)}>
-              <ChevronDown size={14} />
-            </IconButton>
-            <Popover anchor={{ current: testAnchor }} open={testMenu} onClose={() => setTestMenu(false)} align="start" prefer="above" width={340}>
-              <MenuItem icon={<FlaskConical size={14} />} onClick={() => runTest()}>
-                <span className="block">Test run</span>
-                <span className="block text-[11.5px] leading-snug text-fg-3">Runs like a real run, in a session of its own</span>
-              </MenuItem>
-              <MenuItem icon={<MailX size={14} />} onClick={() => runTest(true)}>
-                <span className="block">Test without sending</span>
-                <span className="block text-[11.5px] leading-snug text-fg-3">Nothing goes out: what it would send is listed</span>
-              </MenuItem>
-            </Popover>
-            {task && !onSubmit && (
-              <Button variant="ghost" className="ml-1 text-err hover:text-err" icon={<Trash2 size={14} />} onClick={remove} disabled={busy}>
-                Delete
-              </Button>
-            )}
+            {testButtons}
+            {deleteButton}
           </span>
           <Button variant="ghost" onClick={onClose}>
             Cancel
           </Button>
-          <Button variant="primary" onClick={save} disabled={busy || !!invalidHook || !d.name.trim() || (!d.app && !d.prompt.trim())}>
+          <Button variant="primary" onClick={save} disabled={busy || invalid || missingName || missingPrompt}>
             {busy ? 'Saving…' : (submitLabel ?? (task ? 'Save' : 'Create task'))}
           </Button>
         </>
       }
     >
       <div className="space-y-4">
-        {note && <p className="rounded-xl bg-accent-soft px-3 py-2 text-[12.5px] leading-relaxed text-fg-2">{note}</p>}
+        {noteText}
         <input value={d.name} onChange={(e) => set({ name: e.target.value })} placeholder="Name, e.g. Morning CI summary" className={inputCls} autoFocus={!initial} />
-        {d.app ? (
-          <AppAnswers app={d.app} schedule={sch} onChange={(app) => set({ app })} />
-        ) : (
+        {d.app ? answers : (
           <>
-        <div className="flex flex-wrap items-center gap-2">
-          <AgentPicker
-            agent={d.agent}
-            acpId={d.acpAgent ?? null}
-            acpList={boot?.acpAgents ?? []}
-            onPick={(a: Agent, id) => set({ agent: a, acpAgent: id ?? undefined, model: autoOfferedFor(auto.team, auto.tiers, a, id, confidential) ? AUTO_MODEL : undefined, effort: undefined, mode: a === 'claude' ? 'default' : a === 'codex' ? 'auto' : defaultMode(a, id), target: undefined })}
-          />
-          <FolderChip value={d.cwd} onChange={(c) => set({ cwd: c })} />
-        </div>
-        <div className="flex flex-wrap items-center gap-0.5 rounded-xl border border-line-2 px-1.5 py-1">
-          <ModelPicker label="Model" agent={d.agent} acp={d.acpAgent} value={d.model ?? null} onChange={(v) => ((modelPicked.current = true), set({ model: v ?? undefined }))} localOnly={confidential} auto={auto.hint ?? (d.model === AUTO_MODEL ? auto.line : undefined)} />
-          <EffortPicker label="Effort" agent={d.agent} acp={d.acpAgent} model={d.model === AUTO_MODEL ? auto.bestModel : (d.model ?? null)} value={d.effort ?? null} onChange={(v) => set({ effort: v ?? undefined })} />
-          <ModePicker label="Permissions" agent={d.agent} acp={d.acpAgent} value={d.mode ?? null} onChange={(v) => set({ mode: v })} />
-          <FeatureStartOptions value={extra} onChange={(p) => set({ extra: tidyExtra({ ...extra, ...p }) })} cwd={d.cwd} scheduled />
-        </div>
-        <div>
-          <textarea
-            value={d.prompt}
-            onChange={(e) => set({ prompt: e.target.value })}
-            rows={5}
-            placeholder={sch.kind === 'webhook' ? 'Review this pull request: {{body.pull_request.html_url}}' : sch.kind === 'watch' ? 'What to do when it changes: what changed comes with each run' : 'What the agent should do each time'}
-            className={cx(inputCls, 'h-auto min-h-[110px] resize-y py-2 leading-relaxed')}
-          />
-          {sch.kind === 'webhook' && (
-            <p className="mt-1.5 text-[12px] leading-relaxed text-fg-3">
-              Fill in parts of the call with <code className="font-mono">{'{{body.path.to.field}}'}</code>, <code className="font-mono">{'{{headers.name}}'}</code>,{' '}
-              <code className="font-mono">{'{{query.name}}'}</code>, <code className="font-mono">{'{{body}}'}</code> or <code className="font-mono">{'{{request}}'}</code>. They reach the agent marked as
-              outside data. Anyone with the address can start a run, so keep it private (or require a signature below) and prefer a mode that asks before changes.
-            </p>
-          )}
-        </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {program}
+              {folder}
+            </div>
+            {agentOptions}
+            {instructions}
           </>
         )}
         <div className="space-y-2.5">
@@ -810,13 +1036,7 @@ export function TaskEditor({
             </div>
           )}
           {sch.kind === 'once' && <input type="datetime-local" value={toLocalInput(sch.at)} onChange={(e) => set({ schedule: { kind: 'once', at: new Date(e.target.value).getTime() } })} className={cx(boxCls, 'h-8 w-60 text-[13px]')} />}
-          {sch.kind === 'watch' && <WatchForm value={sch} onChange={(s) => set({ schedule: s })} cwd={d.cwd} />}
-          {sch.kind === 'webhook' && (
-            <>
-              <p className="text-[12.5px] text-fg-3">Save the task to get its webhook address.</p>
-              <HookOptions value={sch} onChange={(s) => set({ schedule: s })} taskId={open && task?.schedule.kind === 'webhook' ? task.id : undefined} postsIntoSession={!!d.target && !d.app} />
-            </>
-          )}
+          {triggerOptions}
           {preview && preview.next.length > 0 && (
             <p className="text-[12px] text-fg-3">
               Next: {preview.next.map((t) => localTime(t, preview.tz)).join(' · ')}
@@ -824,73 +1044,7 @@ export function TaskEditor({
             </p>
           )}
         </div>
-        <div className="space-y-2">
-          <div className="text-[12.5px] font-medium text-fg-2">Each run</div>
-          {!d.app && (
-            <select value={d.target ?? ''} onChange={(e) => set({ target: e.target.value || undefined })} className={cx(inputCls, 'h-9 text-[13px]')}>
-              <option value="">Starts a new session</option>
-              {recent.map((s) => (
-                <option key={s.key} value={s.key}>
-                  Posts into: {s.title.slice(0, 70)}
-                </option>
-              ))}
-            </select>
-          )}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-fg-2">
-            <label className={cx('flex items-center gap-2', d.app && 'hidden')}>
-              Stops past $
-              <input
-                type="number"
-                min={0}
-                step={0.5}
-                value={typeof extra.capUsd === 'number' ? extra.capUsd : ''}
-                onChange={(e) => set({ extra: tidyExtra({ ...extra, capUsd: Number(e.target.value) > 0 ? Number(e.target.value) : undefined }) })}
-                placeholder="no cap"
-                className={cx(boxCls, 'h-8 w-24 text-[13px]')}
-              />
-            </label>
-            <label className="flex items-center gap-2">
-              Pause after
-              <input
-                type="number"
-                min={0}
-                value={d.failLimit ?? 3}
-                onChange={(e) => set({ failLimit: Math.max(0, Math.round(Number(e.target.value) || 0)) })}
-                className={cx(boxCls, 'h-8 w-16 text-[13px]')}
-              />
-              failures in a row
-            </label>
-            {(sch.kind === 'webhook' || sch.kind === 'watch') && (
-              <label className="flex items-center gap-2">
-                At most
-                <input
-                  type="number"
-                  min={0}
-                  value={sch.perDay ?? ''}
-                  onChange={(e) => set({ schedule: { ...sch, perDay: Number(e.target.value) >= 1 ? Math.round(Number(e.target.value)) : undefined } })}
-                  placeholder="no limit"
-                  className={cx(boxCls, 'h-8 w-24 text-[13px]')}
-                />
-                runs a day
-              </label>
-            )}
-          </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-fg-2">
-            Notifications of its sessions
-            <Segmented<'all' | 'needs'>
-              size="sm"
-              value={(extra.notify as { level?: string } | undefined)?.level === 'needs' ? 'needs' : 'all'}
-              onChange={(v) => set({ extra: tidyExtra({ ...extra, notify: v === 'needs' ? { level: 'needs' } : undefined }) })}
-              options={[
-                { value: 'all', label: 'All' },
-                { value: 'needs', label: 'Only when it needs me' },
-              ]}
-            />
-          </div>
-          <p className="text-[12px] leading-relaxed text-fg-3">
-            A run tells you how it went; one with nothing to report stays quiet, and failures always notify. On Only when it needs me, a run that went well stays quiet too: you hear of approvals, questions and failures. With 0, failures never pause it.
-          </p>
-        </div>
+        {runOptions}
         {test && <TestStrip run={test} />}
       </div>
       {confirmNode}

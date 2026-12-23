@@ -26,6 +26,7 @@ export function TermSuggest({ view, font, onPick }: { view: SuggestView; font: {
         <div
           aria-hidden
           data-ghost
+          translate="no"
           className="pointer-events-none absolute z-10 overflow-hidden whitespace-pre"
           style={{
             left: ghost.left,
@@ -65,10 +66,10 @@ export function TermSuggest({ view, font, onPick }: { view: SuggestView; font: {
                 <Icon size={13} className={cx('mt-[3px] shrink-0', s.kind === 'ask' || s.kind === 'ai' ? 'text-accent' : 'text-fg-3')} />
                 {s.kind === 'ask' ? (
                   <span className="min-w-0 flex-1 text-[12.5px] text-fg">
-                    Write a command for “<span className="text-fg-2">{s.label}</span>”
+                    Write a command for “<span translate="no" className="text-fg-2">{s.label}</span>”
                   </span>
                 ) : (
-                  <span className="min-w-0 flex-1">
+                  <span translate="no" className="min-w-0 flex-1">
                     <span className="block truncate font-mono text-[12px] text-fg">{s.label}</span>
                     {s.why && <span className="block truncate text-[11.5px] text-fg-3">{s.why}</span>}
                   </span>

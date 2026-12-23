@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { allSteps, evalRule, fillRefs, valueOf } from '../../shared/app-manifest.ts';
+import { readSourceFolder } from '../documents/folder.ts';
 import { templateById } from './templates.ts';
 
 const app = templateById('podcast-studio')!;
@@ -27,7 +28,7 @@ const prepareSources = (s: any, context: ReturnType<typeof scope>) => call('prep
 const files = step('files'), notes = step('notes'), sources = step('sources');
 const script = step('script'), prepared = step('prepared'), review = step('review'), voice = step('voice');
 const folderSource = 'Files in the podcast folder', knowledgeSource = 'Indexed knowledge of the project';
-assert.equal(files.tool, 'plugin:podcast-studio/prepare_sources');
+assert.equal(files.tool, 'read_document');
 assert.equal(sources.tool, 'plugin:podcast-studio/prepare_sources');
 assert.equal(notes.tool, 'knowledge_search');
 assert.deepEqual(notes.with, { query: '{{topic}}', projectOnly: true, limit: 12 });
@@ -43,15 +44,19 @@ if (spawnSync('python3', ['--version']).status !== 0) {
 const dir = mkdtempSync(join(tmpdir(), 'podcast-sources-'));
 try {
   mkdirSync(join(dir, 'podcast'));
-  writeFileSync(join(dir, 'podcast', 'long.txt'), 'a'.repeat(35000));
+  writeFileSync(join(dir, 'podcast', 'long.txt'), 'a'.repeat(15000) + 'END_MARKER');
   writeFileSync(join(dir, 'podcast', 'short.txt'), 'short source survives');
-  const fileScope = scope({ source: folderSource }, {}, { project_folder: dir });
+  const fileScope = scope({ source: folderSource, topic: 'normal topic' }, {}, { project_folder: dir });
   assert.equal(evalRule(files.if, fileScope), true);
   assert.equal(evalRule(notes.if, fileScope), false);
-  assert.deepEqual(args(files, fileScope), { project_folder: dir });
-  const fileResult = prepareSources(files, fileScope);
-  assert.ok(!fileResult.isError, JSON.stringify(fileResult));
-  const prompt = fillRefs(script.instructions, scope({ topic: 'normal topic' }, { files: { data: fileResult.structuredContent } }), { max: 100001 });
+  assert.deepEqual(args(files, fileScope), { path: 'podcast', folder: true, condenseFor: 'script', topic: 'normal topic' });
+  writeFileSync(join(dir, 'podcast', 'ignore.bin'), 'noise');
+  const fileResult = await readSourceFolder(join(dir, 'podcast'));
+  const fileValues = { text: fileResult.report, data: { text: fileResult.text, sourceReview: fileResult.report } };
+  const prompt = fillRefs(script.instructions, scope({ topic: 'normal topic' }, { files: fileValues, sources: {} }));
+  assert.match(prompt, /a{15000}END_MARKER/);
+  assert.doesNotMatch(prompt, /ignore.bin/);
+  assert.equal(valueOf(app.flow!.outputs!.report, scope({}, { files: fileValues })), fileResult.report);
   assert.ok(prompt.length < 28000, `prompt has ${prompt.length} characters`);
   assert.match(prompt, /short source survives/);
   assert.match(prompt, /a{1000}/);
@@ -74,7 +79,7 @@ try {
   assert.equal(prepareSources(sources, emptyKnowledge).isError, true);
   writeFileSync(join(dir, 'podcast', 'long.txt'), '  ');
   writeFileSync(join(dir, 'podcast', 'short.txt'), '');
-  assert.equal(prepareSources(files, fileScope).isError, true);
+  assert.ok((await readSourceFolder(join(dir, 'podcast'))).error);
 
   const lines = [
     { speaker: 'Ada', text: 'First. ' + 'x'.repeat(21000), manner: 'calm', source: 'secret-source.md' },
@@ -87,13 +92,16 @@ try {
   assert.deepEqual(data.turns, [{ text: lines[0].text, voice: 'Kore', instructions: 'calm' }, { text: lines[1].text, voice: 'Puck', instructions: 'warm' }]);
   assert.match(review.question, /OpenRouter/);
   assert.match(review.question, /\{\{prepared\.data\.review\}\}/);
-  const reviewScope = scope({}, { prepared: { data }, script: { title: 'Episode', lines } });
+  const reviewScope = scope({}, { files: fileValues, prepared: { data }, script: { title: 'Episode', lines } });
   const question = fillRefs(review.question, reviewScope, { max: 100001 });
   assert.match(question, /The final line is visible\./);
+  assert.match(question, /Skipped.*ignore.bin/);
+  assert.match(question, /Included.*long.txt/);
   assert.ok(question.length > 20000);
   assert.equal(voice.tool, 'voice_dialogue');
   const voiceArgs = args(voice, reviewScope);
   assert.deepEqual(voiceArgs.turns, data.turns);
+  assert.doesNotMatch(JSON.stringify(voiceArgs), /ignore.bin|long.txt/);
   assert.ok(!JSON.stringify(voiceArgs).includes('secret-source.md'));
   assert.ok(!JSON.stringify(voiceArgs).includes('other.md'));
 

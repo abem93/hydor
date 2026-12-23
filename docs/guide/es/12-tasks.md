@@ -2,6 +2,8 @@
 
 La lista de programaciones aparece primero; el calendario semanal o mensual está debajo.
 
+La página de programaciones se abre con todas las definiciones, incluidas las tareas pausadas. El calendario aparece después de la lista. Puedes cambiar a la agenda o al historial desde la navegación de la página.
+
 Abre **Tareas programadas** debajo de Buscar en la barra de iconos izquierda o debajo de **Nueva sesión** en la barra lateral de sesiones. En el teléfono, abre primero el menú. El acceso directo conserva la ventana actual y sigue seleccionado tanto en la lista de tareas como en su calendario.
 
 Una tarea programada es trabajo de un agente que empieza solo. Puede empezar:
@@ -51,8 +53,9 @@ Una tarea también puede ejecutar una de tus apps en lugar de un prompt: cada ve
 
 Las horas están en tu zona horaria, que la app toma de tu navegador. Una ejecución que no pudo empezar a su hora, porque la computadora estaba apagada o suspendida o la app no estaba abierta, se ejecuta en la siguiente oportunidad.
 
-Tus tareas están en [Configuración → Tareas programadas](/settings?s=tasks) (**Configuración → Agentes → Tareas programadas**). El cuadro de búsqueda (Ctrl+K, ⌘K en una Mac) también encuentra una tarea por su nombre y la abre ahí. Hay cinco formas de crear una:
+Tus tareas están en [Configuración → Tareas programadas](/settings?s=tasks) (**Configuración → Agentes → Tareas programadas**). El cuadro de búsqueda (Ctrl+K, ⌘K en una Mac) también encuentra una tarea por su nombre y la abre ahí. Puedes crear una tarea desde varios lugares.
 
+- En **Agentes → Programaciones**, selecciona **Nueva programación**. En la página de un agente, selecciona **Añadir una programación**.
 - **Nueva tarea** en Configuración, donde defines cada parte tú mismo.
 - **Empezar desde un ejemplo**: un formulario corto para una tarea común.
 - Pedírselo a un agente en cualquier conversación (“recuérdame el viernes a las 9”): te muestra una tarjeta que confirmas.
@@ -63,7 +66,7 @@ Que una sesión continúe sola cuando se restablece el límite de uso de un plan
 
 ## Ver tus tareas programadas
 
-[Configuración → Tareas programadas](/settings?s=tasks) tiene un grupo, **Tus tareas**, cuya línea indica tu zona horaria (su (i) añade que una ejecución que no pudo empezar, porque la computadora estaba apagada, se ejecuta en la siguiente oportunidad) y enumera tus tareas, las más antiguas primero. La lista se actualiza sola a medida que las ejecuciones empiezan y terminan. **Vista semanal**, junto a **Nueva tarea**, las muestra todas en un calendario (consulta [Ver la semana: qué se ejecutó y qué se ejecuta después](#see-the-week-what-ran-and-what-runs-next)). Cada fila muestra:
+En [Configuración → Tareas programadas](/settings?s=tasks), **Tus tareas** muestra primero las más antiguas. La zona horaria figura encima de la lista, que se actualiza cuando empieza o termina una ejecución. **Vista semanal**, junto a **Nueva tarea**, abre [Programaciones](#see-the-week-what-ran-and-what-runs-next) en la agenda del día. Cada fila muestra los siguientes datos.
 
 ![Tus tareas en Configuración → Tareas programadas: cada una con su disparador, sus últimas ejecuciones y el menú (⋯) abierto en una](images/tasks-row.webp)
 
@@ -83,53 +86,27 @@ Si aún no hay tareas, la lista dice “Aún no hay tareas programadas: empieza 
 
 ## Ver la semana: qué se ejecutó y qué se ejecuta después
 
-Todo lo que se ejecuta solo está en un único lugar: [Agentes → Programaciones](/agents/schedules), el lugar **Programaciones** de la columna de la página Agentes (una pestaña en la parte superior en un teléfono). **Vista semanal** en Configuración → Tareas programadas también la abre, y el cuadro de búsqueda también.
+Abre [Agentes → Programaciones](/agents/schedules) para ver las tareas, las programaciones de los agentes, las ejecuciones de apps, las actualizaciones de tableros y los mensajes que programaste para más tarde. También puedes abrir **Programaciones** desde el cuadro de búsqueda o con **Vista semanal** en Configuración. La página se abre en **Agenda**.
 
-![Programaciones: una semana con cada ejecución como un bloque a su hora, coloreado según cómo le fue, y las ejecuciones por venir dibujadas con trazo tenue](images/tasks-week.webp)
+![Programaciones con las ejecuciones del día y los detalles de la entrada seleccionada](images/tasks-week.webp)
 
-Reúne tus tareas programadas, las programaciones de tus agentes, las programaciones de tus apps (también **Actualizar automáticamente**), las tarjetas de tablero que se mantienen al día, los vigilantes y los webhooks, para que puedas ver qué se ejecuta mañana, por qué varias empezaron a las 08:00 y cómo fue la semana pasada.
+- **Agenda** muestra las ejecuciones pasadas y previstas de un día por orden de hora. Elige una fecha en el calendario pequeño, usa las flechas o vuelve a **Hoy**. **Ahora** marca la hora actual. Las ejecuciones frecuentes y los activadores por evento se resumen por día.
+- **Por agente** agrupa las programaciones por agente, app o tablero. Las demás tareas y los mensajes tienen grupos propios. Usa el interruptor de una fila para pausar o reanudar la programación. El **+** junto a un agente permite crear una programación para él.
+- **Historial** muestra hasta 50 ejecuciones recientes por programación, las más nuevas primero. Filtra por resultado y selecciona una ejecución para consultar el resultado, la duración y el costo cuando estén disponibles. Abre la sesión o la ejecución de la app, o elige **Ver programación**.
+- Abre **Calendario** con el botón de calendario de **Agenda** o desde el panel lateral. En **Semana**, los colores indican los resultados y los bloques de borde discontinuo marcan las próximas ejecuciones. Selecciona un bloque para ver los detalles o una cifra con **+** para ver las ejecuciones que coinciden. Las programaciones con más de ocho ejecuciones diarias, los vigilantes y los webhooks tienen una fila de totales diarios. En **Mes**, elige una fecha para abrir su semana. Los totales incluyen los fallos y el costo.
 
-- **La semana**: siete días lado a lado, de lunes a domingo, las horas en el lateral y hoy marcado, con una línea a la hora actual.
-  - Cada ejecución que ocurrió es un bloque a su hora, coloreado según cómo le fue: verde para **Hecho**, gris para **Nada nuevo**, ámbar para **Te necesita** (hecha en parte o bloqueada), rojo para **Fallido** (o con error).
-  - Las ejecuciones por venir se dibujan con trazo tenue, con un borde discontinuo y su nombre.
-  - Cuando empiezan más de tres a la vez, se muestran dos y un bloque **+2** (o más) enumera el resto.
-- **La columna de cada día** indica lo que costaron sus ejecuciones y cuántas fallaron.
-- **Cada pocos minutos, vigilantes y webhooks**: lo que se ejecuta más de ocho veces al día, los vigilantes y los webhooks se muestran como una banda por tarea sobre las horas, en lugar de un bloque por cada ejecución.
-  - Cada día tiene una barra de cómo le fue a sus ejecuciones, cuántas se ejecutaron y **+48** (por ejemplo) para las que están por venir.
-  - Haz clic en la línea para plegarlas.
-- **Haz clic en un bloque** para ver su tarjeta:
-  - cómo le fue, cuándo, cuánto tardó y cuánto costó, qué la inició (cuando no fue su programación), el resumen de una línea del agente;
-  - **Abrir su sesión** (o **Abrir su ejecución**, en una app), **Editar**, **Pausar** (o **Activar**) y **Eliminar**.
-  - Una ejecución por venir indica cuándo se ejecuta, con los mismos tres botones (**Editar**, **Pausar** o **Activar**, **Eliminar**).
-  - El día de una banda cuenta sus ejecuciones según cómo les fue, con **Abrir la más reciente** cuando tiene una sesión y los mismos tres.
-  - La actualización de una tarjeta de tablero no tiene **Eliminar**: se detiene en su tablero.
-- **Haz clic derecho en una entrada** (un bloque, una ejecución por venir o el día de una banda) o en una fila de la lista para ver un menú: **Editar**, **Pausar** (o **Activar**), **Mover a otra máquina…** (consulta [Mover una tarea a otra máquina](#move-a-task-to-another-machine)) y **Eliminar…**, que antes pregunta “¿Eliminar *nombre*?”.
-  - **Mover a otra máquina…** solo aparece cuando tienes otra máquina a la que moverla, y no para una programación que publica en una sesión.
-  - En la actualización de una tarjeta de tablero, el menú dice **Detenerla en su tablero** en su lugar y te lleva allí; no tiene **Mover a otra máquina…**.
-  - Con el teclado, la tecla de menú o Shift+F10 en una entrada enfocada lo abre y Esc lo cierra.
-  - Donde no hay clic derecho (un teléfono o una tableta), pulsa la entrada: su tarjeta tiene los mismos botones.
-- **‹** y **›** van a la semana anterior o posterior, y **Hoy** vuelve.
-- **Semana** y **Mes**, arriba a la derecha, cambian a un mes: cada día con una barra de cómo les fue a sus ejecuciones, cuántas se ejecutaron y fallaron, cuántas están por venir (y **+48 repeticiones** para lo que se ejecuta cada pocos minutos), y su costo. Haz clic en un día para abrir su semana.
-- La línea sobre el calendario suma lo que se muestra: cuántas se ejecutaron, cuántas fallaron, cuánto costaron y cuántas están por venir, y luego qué significan los colores y tu zona horaria.
-- **Los chips** de la parte superior (**Todos**, **Tareas**, **Agentes**, **Apps**, **Tableros**, **Vigilantes**, **Webhooks**, **En pausa**, cada uno con su cantidad) muestran solo esos: en el calendario, en sus totales y en la lista.
+Busca por nombre, horario, instrucciones, agente, app, tablero o proyecto. En **Calendario y filtros**, elige un proyecto o tipo de programación. En **Administrar**, **Requiere atención** muestra los inicios o las comprobaciones que fallaron, las pausas automáticas y las programaciones cuya última ejecución falló, se bloqueó o se completó solo en parte. **Activadores de eventos** reúne vigilantes y webhooks. **En pausa** muestra las programaciones desactivadas. Usa la × junto a un proyecto o tipo para quitar ese filtro.
 
-Debajo del calendario, **Todo lo que se ejecuta solo** enumera cada uno: primero lo que se ejecuta a continuación, luego los vigilantes y los webhooks, y después lo que está en pausa. Una fila muestra:
+Selecciona una entrada para ver las instrucciones, la última ejecución y la **Próxima ejecución**. Un vigilante muestra la próxima comprobación y un webhook espera una solicitud. Despliega las entradas de **Ejecuciones recientes** para ver los detalles. Según la entrada puedes elegir **Ejecutar ahora**, **Pausar**, **Reanudar**, **Duplicar** o **Eliminar**, o [moverla a otra máquina](#move-a-task-to-another-machine). Haz clic derecho en una fila o entrada del calendario, o pulsa Mayús+F10, para abrir su menú.
 
-- su nombre y de quién es (**Agente ·** y el agente, **App ·** y la app, **Tablero ·** y el tablero, o **Tarea**);
-- cuándo se ejecuta y cuándo la próxima vez, y por qué se pausó sola;
-- puntos para sus últimas ejecuciones con **Última ejecución hace 3 h:** y cómo le fue, el resumen del agente y **Abrir**.
+**Nueva programación**, **Editar** y **Duplicar** abren el editor en la misma página. La copia empieza como un borrador independiente. Al guardarla, la programación original queda intacta. Si eliges una fecha futura en **Agenda**, la programación nueva se configura para una sola ejecución a las 09:00 de ese día.
 
-A la derecha de una fila:
+1. Dale un nombre a la programación. Elige agente, carpeta y programa y escribe las **Instrucciones**. Si programaste una app, revisa las respuestas.
+2. En **Cuándo ejecutar**, elige **Semanal** para un día de la semana o **Días personalizados** para varios. También puedes elegir todos los días, los días laborables, un intervalo, una sola fecha, una expresión cron, un vigilante o un webhook. Si hay una hora programada, comprueba la zona horaria y la **Próxima ejecución**. Despliega la hora para ver las demás ejecuciones previstas, si las hay.
+3. Abre **Configuración del agente** para elegir modelo y permisos, o **Cada ejecución** para configurar sesión, límites y notificaciones. **Ejecución de prueba** ejecuta el borrador sin guardarlo. Para probarlo sin enviar nada, abre la flecha de al lado y elige **Probar sin enviar**.
+4. Selecciona **Guardar programación** para una programación nueva o una copia, **Guardar cambios** para una edición o **Cancelar** para salir sin guardar.
 
-- El interruptor la pausa o la activa.
-- La papelera la elimina tras preguntar (no en la actualización de una tarjeta de tablero).
-- El lápiz la abre donde la cambias:
-  - la programación de un agente, en la página del agente;
-  - la de una app, en las **Ejecuciones** de la app (o en la **Configuración** de su página, para **Actualizar automáticamente**);
-  - las actualizaciones de una tarjeta de tablero, en su tablero (su **Mantenerla al día…**: [Mantener las tarjetas al día](/guide/library#keep-cards-up-to-date));
-  - cualquier otra tarea, aquí en Configuración → Tareas programadas, con su formulario abierto.
-
-Las horas están en tu zona horaria. En un teléfono, Programaciones muestra un día a la vez: **‹** y **›**, o deslizar hacia un lado, van al día anterior o posterior.
+Puedes seguir editando tareas en **Configuración → Tareas programadas**, las programaciones de un agente en su página y las de una app en **Ejecuciones**. Cambia los mensajes programados en su sesión, **Actualizar automáticamente** en la configuración de la app y las [actualizaciones de tarjetas](/guide/library#keep-cards-up-to-date) en el tablero.
 
 ## Crear una nueva tarea
 
@@ -152,7 +129,7 @@ Las horas están en tu zona horaria. En un teléfono, Programaciones muestra un 
 
 ### Modelo, esfuerzo, permisos y otras opciones
 
-La fila de debajo tiene los selectores de la página de inicio:
+El editor de tareas tiene sus propios controles para configurar la nueva sesión.
 
 - **Modelo** y **Esfuerzo**: el modelo y cuánto se esfuerza en pensar. Si no los tocas, se usan los valores predeterminados del agente.
   - **Automático** aparece primero en el menú **Modelo**, como en la página de inicio: las sesiones de la tarea empiezan en Mejor, y su agente principal puede pasar a Máximo por su cuenta cuando un problema resulta demasiado difícil (consulta [Niveles: un modelo para cada tipo de trabajo](/guide/agents-models#tiers-a-model-for-each-kind-of-job)).
@@ -427,7 +404,7 @@ Si Hydor se ejecuta en más de una máquina (consulta [Usar otras máquinas desd
 **Dónde.** **Mover a otra máquina…** está en:
 
 - el menú de la tarea (⋯) en [Configuración → Tareas programadas](/settings?s=tasks) (y en la misma lista, bajo **Ejecuciones** de una app);
-- el menú del clic derecho de una entrada en [Programaciones](/agents/schedules), que incluye también las programaciones de tus agentes y las de tus apps.
+- los detalles o el menú del clic derecho de una entrada en [Programaciones](/agents/schedules), incluidas las de agentes y apps.
 
 Aparece cuando tienes otra máquina a la que mover la tarea, es decir, una de [Configuración → Máquinas](/settings?s=machines) que esta puede abrir (una máquina que solo usa esta no cuenta), o, en las páginas de otra máquina, esta máquina. No aparece para la actualización de una tarjeta de un tablero, que se queda con su tablero, ni para una tarea que publica en una sesión, que se queda donde está esa sesión.
 
@@ -551,12 +528,13 @@ Un recordatorio es una tarea cuya ejecución te avisa de algo a una hora determi
 
 ## En un teléfono
 
-[Configuración → Tareas programadas](/settings?s=tasks) funciona igual en un teléfono, y [Programaciones](/agents/schedules) muestra un día a la vez. El formulario de la tarea, los formularios de los ejemplos y las confirmaciones (antes de **Eliminar** o **Nueva dirección**) se abren como paneles desde la parte inferior de la pantalla.
+En [Configuración → Tareas programadas](/settings?s=tasks), los formularios y las confirmaciones se abren desde la parte inferior de la pantalla. En [Programaciones](/agents/schedules), toca una fecha en **Agenda** o abre **Calendario y filtros**. En **Calendario**, desliza el dedo hacia los lados o usa las flechas para cambiar de día. Toca una entrada para ver sus detalles. El editor ocupa toda la pantalla y los botones para guardar y cancelar quedan abajo. Toca **← Programaciones** para volver.
 
-Las opciones de **Cuándo** y los tipos de vigilante se desplazan hacia los lados cuando no caben, y los ejemplos son una columna de filas. Para recibir avisos de tus tareas con la app cerrada, activa las notificaciones del teléfono (consulta [Bandeja de entrada y notificaciones](/guide/inbox)).
+En Configuración, las opciones de **Cuándo** y los tipos de vigilante se desplazan hacia los lados cuando no caben, y los ejemplos son una columna de filas. Para recibir avisos de tus tareas con la app cerrada, activa las notificaciones del teléfono (consulta [Bandeja de entrada y notificaciones](/guide/inbox)).
 
 ## Pídeselo a un agente
 
+- “¿Qué programaciones requieren mi atención? Muéstrame el último problema y la próxima ejecución de cada una.”
 - «En mi webhook de pull requests, ejecuta en paralelo los distintos pull requests y conserva solo la última actualización pendiente de cada uno».
 - “Cada día laborable a las 7:30, dame el tiempo en Atenas y las noticias de IA desde ayer.”
 - “Recuérdame el viernes a las 9 llamar al dentista.”
@@ -584,3 +562,5 @@ Las opciones de **Cuándo** y los tipos de vigilante se desplazan hacia los lado
 - “Corrige las incidencias nuevas de ~/code/shop con la etiqueta fix-me, tres al día como máximo, como pull requests en borrador.”
 
 - «¿Dónde está el acceso directo a las tareas programadas en mi teléfono?»
+
+- Muéstrame todas mis programaciones pausadas y después el calendario debajo de la lista.

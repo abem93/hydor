@@ -23,7 +23,7 @@ Ce qui change :
 
 - **La barre latérale devient un tiroir.** Touchez **Menu** (≡) en haut à gauche d’une page ou d’une session pour l’ouvrir. Elle occupe tout l’écran, avec vos sessions, la boîte de réception et les outils ; touchez une session ou un outil pour y aller, ou **Fermer le menu** (✕) pour revenir.
 - **Les sélecteurs s’ouvrent en feuilles.** Elles montent depuis le bas de l’écran, au-dessus du clavier, avec la page assombrie derrière. Les boîtes de dialogue montent aussi depuis le bas.
-  - Sur la page de démarrage, les menus du programme, du modèle, du dossier, de l’agent et des **Options** sont des feuilles ; un réglage sous **Options** s’ouvre par-dessus sa feuille.
+  - Sur la page d’accueil, **Modèle**, **Dossier** et **Options** s’ouvrent dans des panneaux depuis la zone de message. Un réglage dans **Options**, comme **Fonctionne avec** ou **Agent**, s’ouvre par-dessus.
   - Dans une session, la pastille de la zone de message pour le modèle (ainsi que son effort et ses autorisations) ouvre une feuille de la même manière.
 - **Une chose à la fois.** Les Paramètres forment une liste, chaque section ayant sa propre page. Fichiers affiche un seul dossier, nommé en haut (touchez le nom pour accéder aux emplacements, **‹** pour le dossier parent), puis un fichier sur sa propre page avec **Retour**. La page Git liste vos dépôts, puis en ouvre un avec une flèche de retour.
 - **Le toucher au lieu de la souris.** Dans Fichiers, le ⋯ d’une ligne ouvre son menu, et un appui prolongé sur une ligne la sélectionne, pour agir sur plusieurs éléments à la fois. L’éditeur renvoie les longues lignes à la ligne. La page Terminal ajoute une rangée de touches qui manquent aux téléphones (Ctrl, Alt, Échap, Tab, les flèches et d’autres).
@@ -440,7 +440,7 @@ Pour recevoir la demande, le portable doit être connecté : Hydor lancé dessus
 
 ## Exécuter une session dans le cloud
 
-Une session peut s’exécuter sur une machine dédiée chez un fournisseur de cloud plutôt que sur cet ordinateur : **Fonctionne avec** → **Dans le cloud** sur la page de démarrage. Hydor démarre une boîte chez un fournisseur dont vous avez une clé, y installe Hydor, la rattache à vos machines, copie le dossier et démarre la session.
+Une session peut s’exécuter sur une machine dédiée chez un fournisseur de cloud plutôt que sur cet ordinateur : **Options → Fonctionne avec** → **Dans le cloud** sur la page de démarrage. Hydor démarre une boîte chez un fournisseur dont vous avez une clé, y installe Hydor, la rattache à vos machines, copie le dossier et démarre la session.
 
 ![Paramètres, Cloud : les trois fournisseurs avec chacun un bouton Ajouter la clé, et les boîtes en cours](images/devices-cloud.webp)
 
@@ -460,8 +460,8 @@ La clé reste dans le coffre, réservée au serveur de Hydor : aucun agent ne pe
 
 ### Démarrer une session dans le cloud
 
-1. Sur la page de démarrage, ouvrez **Fonctionne avec** et choisissez **Dans le cloud**, sous **Où elle s’exécute**.
-2. Choisissez le fournisseur et une taille. Chaque taille indique son prix à l’heure. **L’utiliser** conserve le choix, et **Fonctionne avec** affiche un nuage à côté du programme.
+1. Sur la page de démarrage, ouvrez **Options → Fonctionne avec** et choisissez **Dans le cloud**, sous **Où elle s’exécute**.
+2. Choisissez le fournisseur et la taille. Chaque taille indique son prix à l’heure. **L’utiliser** enregistre le choix et un nuage apparaît à côté d’**Options** dans la zone de message.
 3. Écrivez votre message et appuyez sur **Début**. Une boîte de dialogue indique de nouveau le prix à l’heure, le moment où la boîte est supprimée, ce qui est envoyé (la branche d’un dépôt à son dernier commit, ou le dossier), la manière dont les modifications reviennent, et si l’agent de la boîte est connecté depuis ici. Rien ne démarre tant que vous n’avez pas cliqué sur **Démarrer la boîte**.
 4. La boîte de dialogue suit les étapes : démarrage de la boîte, installation de Hydor, rattachement comme machine, copie du dossier et démarrage de la session. Ensuite, la session s’ouvre sur la boîte, comme sur vos [autres machines](#use-other-machines-from-one-app).
 
@@ -594,7 +594,7 @@ Comment les pull requests sont ouvertes et suivies : [Ouvrir une pull request de
 - « Lesquelles de mes machines peuvent ouvrir celle-ci via leur propre connexion, et sont-elles connectées en ce moment ? »
 - « Arrête de laisser mon serveur domestique ouvrir cette machine. »
 - « Quelles sessions se sont terminées sur mes autres machines pendant mon absence ? »
-- « Quelles machines cloud sont en cours d’exécution, et combien ont-elles coûté jusqu’ici ? »
+- « Où choisir une machine dans le cloud pour une nouvelle session, et lesquelles sont déjà en cours d’exécution ? »
 - « Rapatrie les modifications depuis ma machine cloud, puis supprime-la. »
 - « Supprime les machines cloud après 15 minutes d’inactivité au lieu de 30. »
 - « Quels jetons permettent aux autres agents de lire uniquement la mémoire d’un projet ? »

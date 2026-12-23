@@ -152,6 +152,7 @@ test('a Custom process from before the update queues unsupported follow-ups with
     takeMoveNote: () => '', emit: () => {}, saveFiles: () => [], saveImages: (v: unknown) => v,
     enqueue: (...args: unknown[]) => queued.push(args), touchApp: () => {},
     // send hands the message over under the delivering mark: the stand-in borrows both from the real class.
+    queueSummary: () => {}, queueAncestors: () => {},
     handing: proto.handing, sendNow: proto.sendNow,
   };
   await proto.send.call(m, key, '/follow-up', images, files);
@@ -226,6 +227,7 @@ test('send forwards mid-turn follow-ups to Antigravity/ACP agents directly, and 
     saveImages: (v: unknown) => v,
     enqueue: (...args: unknown[]) => queued.push(args),
     touchApp: () => {},
+    queueSummary: () => {}, queueAncestors: () => {},
     handing: proto.handing,
     sendNow: proto.sendNow,
   };

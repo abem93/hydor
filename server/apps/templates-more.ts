@@ -1625,15 +1625,17 @@ Diet: {{diet}}. Time to cook: {{time}}.
             String.raw`// Each recipe with its minutes and how hard it is, and whether it fits the time you have: those that do first; the
 // recipes the model made up when the database had none; the steps of each in order; what to buy for the first three.
 const low = (s) => String(s || '').toLowerCase().trim();
-const totals = rows(input.totals);
+const totals = rows(input.totals).filter((t) => low(t.recipe));
 const limit = input.time === 'Under 30 minutes' ? 30 : input.time === 'Under an hour' ? 60 : Infinity;
 let recipes = rows(input.recipes);
 if (!recipes.length)
   recipes = totals.map((t) => ({ name: String(t.recipe || 'An idea'), picture: null, area: '', minutes: null, difficulty: '', uses: list(input.have).length, missing: 0, uses_list: list(input.have).join(', '), missing_list: '', fits: null, video: null, link: null }));
 recipes = recipes.map((r, i) => {
   const t = totals.find((x) => low(x.recipe) === low(r.name)) || totals.find((x) => low(x.recipe).includes(low(r.name)) || low(r.name).includes(low(x.recipe))) || {};
-  const minutes = num(t.minutes);
-  return { ...r, minutes, difficulty: String(t.difficulty || ''), fits: minutes === null ? true : minutes <= limit, at: i };
+  const duration = Number(t.minutes);
+  const minutes = Number.isFinite(duration) && duration > 0 ? duration : null;
+  const fits = limit === Infinity ? true : minutes === null ? null : minutes <= limit;
+  return { ...r, minutes, difficulty: String(t.difficulty || ''), fits, at: i };
 });
 recipes.sort((a, b) => Number(b.fits) - Number(a.fits) || a.at - b.at);
 recipes = recipes.map(({ at, ...r }) => r);
@@ -2265,7 +2267,7 @@ return {
           id: 'streams',
           title: 'Find where each streams',
           do: 'model',
-          instructions: `Say where each of these streams in {{#urls.country}}{{urls.country}}{{/urls.country}}{{^urls.country}}the viewer's country{{/urls.country}}, from what was found about it (services like Netflix, Prime Video, Disney+, Max, Apple TV+; or to rent or buy){{#services}}, and whether it is on one of their services: {{services}}{{/services}}. Then pick the one to watch tonight.
+          instructions: `Say where each of these streams in {{#urls.country}}{{urls.country}}{{/urls.country}}{{^urls.country}}the viewer's country{{/urls.country}}, from what was found about it (services like Netflix, Prime Video, Disney+, Max, Apple TV+; or to rent or buy){{#services}}, and whether it is on one of their services: {{services}}{{/services}}. Use only the search evidence in each title’s where field. A channel or network alone does not establish current availability. Leave where blank and on_yours unset if unconfirmed. Then pick the one to watch tonight.
 
 {{look.items}}
 
@@ -2292,11 +2294,12 @@ const media = list(input.media && input.media.items);
 const picks = rows(input.picks)
   .slice(0, 6)
   .map((p, i) => {
-    const l = look.find((x) => low(x.title) === low(p.title)) || look[i] || {};
+    const l = look.find((x) => low(x.title) === low(p.title)) || {};
     const w = where.find((x) => low(x.title) === low(p.title)) || {};
     const m = media[i] && typeof media[i] === 'object' ? media[i] : {};
-    const on = w.on_yours === true || /^(yes|true)$/i.test(String(w.on_yours));
-    return { title: String(p.title || ''), year: num(p.year), kind: /show|series/i.test(String(p.kind)) ? 'Show' : 'Film', genre: String(p.genre || ''), minutes: num(p.minutes), rating: num(l.rating), where: String(w.where || l.channel || ''), on_yours: input.services ? on : null, why: String(p.why || ''), picture: l.picture || null, video: m.video || null, link: l.link || null, at: i };
+    const available = low(l.where) ? String(w.where || '').trim() : '';
+    const on = /^(yes|true)$/i.test(String(w.on_yours)) ? true : /^(no|false)$/i.test(String(w.on_yours)) ? false : null;
+    return { title: String(p.title || ''), year: num(p.year), kind: /show|series/i.test(String(p.kind)) ? 'Show' : 'Film', genre: String(p.genre || ''), minutes: num(p.minutes), rating: num(l.rating), where: available, on_yours: available && input.services ? on : null, why: String(p.why || ''), picture: l.picture || null, video: m.video || null, link: l.link || null, at: i };
   })
   .sort((a, b) => Number(!!b.on_yours) - Number(!!a.on_yours) || a.at - b.at)
   .map(({ at, ...p }) => p);
@@ -2876,7 +2879,7 @@ return { items: all.sort((a, b) => score(b) - score(a)).slice(0, 3).map((h) => (
           id: 'events',
           title: 'Pick out the events',
           do: 'model',
-          instructions: `List what is on in {{spot.label}} from {{dates.from}} to {{dates.to}}, from the listings and results below.{{#likes}} They like: {{likes}}: put those first.{{/likes}} Only events on those days (or running through them), each as the sources give it.
+          instructions: `List what is on in {{spot.label}} from {{dates.from}} to {{dates.to}}, from the listings and results below.{{#likes}} They like: {{likes}}: put those first.{{/likes}} Only events the sources confirm for those dates (or running through them). Omit undated listings, even from the summary. If none qualify, return an empty list.
 
 Listings:
 {{read.items}}
@@ -2922,7 +2925,12 @@ return { items };`,
 // (within 30 km); and each day with its weather.
 const found = list(input.found);
 const media = list(input.media && input.media.items);
-const day = (v) => (/^\d{4}-\d{2}-\d{2}/.exec(String(v || '')) || [''])[0];
+const day = (v) => {
+  const date = String(v || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return '';
+  const d = new Date(date + 'T00:00:00Z');
+  return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === date ? date : '';
+};
 const near = (a, b) => Math.hypot((a - Number(input.lat)) * 111, (b - Number(input.lng)) * 111 * Math.cos((Number(input.lat) * Math.PI) / 180)) < 30;
 const link = (v) => (/^https?:\/\/\S+$/.test(String(v || '').trim()) ? String(v).trim() : null);
 const events = rows(input.events)
@@ -2931,16 +2939,16 @@ const events = rows(input.events)
     const f = (((bodyOf(found[i]) || {}).features || [])[0] || {}).geometry;
     const c = f && Array.isArray(f.coordinates) && near(f.coordinates[1], f.coordinates[0]) ? f.coordinates : null;
     const m = media[i] && typeof media[i] === 'object' ? media[i] : {};
-    return { name: String(e.name || ''), date: day(e.date) || input.from, time: String(e.time || ''), venue: String(e.venue || ''), kind: String(e.kind || 'Other'), price: String(e.price || ''), why: String(e.why || ''), url: link(e.url), lat: c ? c[1] : null, lng: c ? c[0] : null, picture: link(m.picture) };
+    return { name: String(e.name || '').trim(), date: day(e.date), time: String(e.time || ''), venue: String(e.venue || ''), kind: String(e.kind || 'Other'), price: String(e.price || ''), why: String(e.why || ''), url: link(e.url), lat: c ? c[1] : null, lng: c ? c[0] : null, picture: link(m.picture) };
   })
-  .filter((e) => e.name && e.date >= input.from && e.date <= input.to)
+  .filter((e) => e.name && e.date && e.date >= input.from && e.date <= input.to)
   .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
 const w = (bodyOf(input.weather) || {}).daily || {};
 const days = [];
 for (let d = new Date(input.from + 'T00:00:00Z'); d.toISOString().slice(0, 10) <= input.to; d = new Date(d.getTime() + 86400000)) {
   const k = d.toISOString().slice(0, 10);
   const i = (w.time || []).indexOf(k);
-  days.push({ date: k, icon: i >= 0 ? (SKY[w.weather_code[i]] || ['', ''])[1] : '', high: i >= 0 ? w.temperature_2m_max[i] : null, low: i >= 0 ? w.temperature_2m_min[i] : null, chance: i >= 0 ? w.precipitation_probability_max[i] : null, events: events.filter((e) => e.date === k).length });
+  days.push({ date: k, icon: SKY[w.weather_code?.[i]]?.[1] || '', high: w.temperature_2m_max?.[i] ?? null, low: w.temperature_2m_min?.[i] ?? null, chance: w.precipitation_probability_max?.[i] ?? null, events: events.filter((e) => e.date === k).length });
 }
 return { events, days, mapped: events.filter((e) => e.lat !== null).length };`,
           outputs: [
@@ -2959,7 +2967,7 @@ return { events, days, mapped: events.filter((e) => e.lat !== null).length };`,
       { id: 'when', label: 'The days', type: 'text' },
       { id: 'summary', label: 'In short', type: 'text', required: true },
       { id: 'days', label: 'The days', type: 'table', columns: [{ id: 'date', label: 'Date', type: 'date' }, { id: 'icon', label: 'Sky', type: 'text' }, { id: 'high', label: 'High', type: 'number' }, { id: 'low', label: 'Low', type: 'number' }, { id: 'chance', label: 'Chance of rain, %', type: 'number' }, { id: 'events', label: 'Events', type: 'number' }] },
-      { id: 'events', label: 'Events', type: 'table', required: true, columns: EVENT_COLS },
+      { id: 'events', label: 'Events', type: 'table', columns: EVENT_COLS },
     ],
     examples: [
       { id: 'lisbon-this-weekend', name: 'Lisbon this weekend', inputs: { city: 'Lisbon', likes: 'Live music and food markets' }, checks: ['{{answer.days}} is not empty', '{{answer.city}} contains Lisbon'] },
@@ -3117,7 +3125,7 @@ Saving more or less: {{project.scenarios}}
     prompt: '',
     flow: {
       steps: [
-        { id: 'read', title: 'Read the file', do: 'tool', tool: 'read_document', if: '{{file}} is not empty', with: { path: '{{file}}', limit: 2000 }, failed: 'agent' },
+        { id: 'read', title: 'Read the file', do: 'tool', tool: 'read_document', if: '{{file}} is not empty', with: { path: '{{file}}', limit: 2010 }, failed: 'agent' },
         {
           id: 'parse',
           title: 'Read the table',
@@ -3127,27 +3135,61 @@ Saving more or less: {{project.scenarios}}
           code: String.raw`// The table: from the file (the first sheet's table, its row numbers and column letters left out) or as pasted (commas,
 // tabs, semicolons or a Markdown table), its first row the names when it reads as words; each column's kind (numbers,
 // dates or words) and what sums it up.
-const src = String(input.file || '').trim() ? String(input.file) : String(input.pasted || '');
-let lines = src.split('\n').map((l) => l.replace(/^\s*\d+\t/, ''));
+const file = String(input.file || '').trim();
+const src = (file || String(input.pasted || '')).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+// Only read_document prefixes lines with numbers. A pasted TSV may begin with a numeric column.
+const numbered = file && / · lines \d+–\d+ of \d+/.test(src.split('\n')[0]);
+let lines = src.split('\n');
+if (numbered) lines = lines.filter((l) => /^\s*\d+\t/.test(l)).map((l) => l.replace(/^\s*\d+\t/, ''));
+const sheet = lines.findIndex((l) => /^## Sheet: /.test(l));
+if (sheet >= 0) {
+  const next = lines.findIndex((l, i) => i > sheet && /^## Sheet: /.test(l));
+  lines = lines.slice(sheet, next < 0 ? undefined : next);
+}
+const partialFile = !!file && (/^… \((?:\d+ more lines:|cut here)/m.test(src) || /^## Sheet: .+ \(first \d+ rows/.test(lines[0] || ''));
 let table = [];
 const md = lines.filter((l) => /^\s*\|.*\|\s*$/.test(l) && !/^\s*\|[\s:|-]+\|\s*$/.test(l));
 if (md.length >= 2) {
-  table = md.map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
-  // A sheet read from a file: its column letters first, each row's number in front.
+  table = md.map((l) => l.trim().slice(1, -1).split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|')));
   if (table[0].slice(1).every((c) => /^[A-Z]{1,3}$/.test(c)) && !table[0][0]) table = table.slice(1).map((r) => r.slice(1));
 } else {
-  lines = lines.filter((l) => l.trim() && !/^#+ /.test(l));
-  const count = (c) => (lines[0] || '').split(c).length - 1;
-  const sep = ['\t', ';', ','].sort((a, b) => count(b) - count(a))[0];
-  table = lines.map((l) => {
-    if (count(sep) > 0) return l.split(sep).map((c) => c.trim().replace(/^"|"$/g, ''));
-    const m = /^(.*?)[\s:=]+(-?[\d.,]+%?)\s*$/.exec(l.trim());
-    return m ? [m[1], m[2]] : [l.trim()];
-  });
+  // Detect the delimiter on the first logical record, ignoring quoted separators and line breaks.
+  const text = lines.join('\n').replace(/^(?:[ \t]*\n|#+ [^\n]*\n)+/, '');
+  const counts = new Map([['\t', 0], [';', 0], [',', 0]]);
+  let quoted = false;
+  for (const c of text) {
+    if (c === '"') quoted = !quoted;
+    else if (!quoted && c === '\n') break;
+    else if (!quoted && counts.has(c)) counts.set(c, counts.get(c) + 1);
+  }
+  const [sep, count] = [...counts].sort((a, b) => b[1] - a[1])[0];
+  if (!count) {
+    table = text.split('\n').map((l) => {
+      const m = /^(.*?)[\s:=]+(-?[\d.,]+%?)\s*$/.exec(l.trim());
+      return m ? [m[1], m[2]] : [l.trim()];
+    });
+  } else {
+    let row = [];
+    let field = '';
+    quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted && c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else quoted = false;
+      } else if (!quoted && c === '"' && !field.trim()) quoted = true;
+      else if (!quoted && (c === sep || c === '\n')) {
+        row.push(field.trim());
+        field = '';
+        if (c === '\n') { table.push(row); row = []; }
+      } else field += c;
+    }
+    if (quoted) throw new Error('Unclosed quote in the table');
+    if (field || row.length) table.push([...row, field.trim()]);
+  }
 }
 table = table.filter((r) => r.some((c) => c !== ''));
 if (table.length < 2) throw new Error('Give a table with at least two rows: attach a spreadsheet, or paste the numbers');
-const width = Math.max(...table.map((r) => r.length));
 // A number as its column writes it: "12,5" (a decimal comma), "1.234,56", "1,234.56", "1 234,5", "12.5", with a currency
 // sign or a percent. A mark that stands alone ("1,234": a thousand or one and a bit?) is read the way the rest of its
 // column writes it (decimalOf), else as thousands.
@@ -3205,7 +3247,10 @@ const isDate = (v) => {
   return /^\d{4}-\d{2}(-\d{2})?$|^\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,4}$|^\d{4}\/\d{1,2}$|^(?:\d{4}年)?\d{1,2}月(\d{1,2}日)?$|^(q[1-4]|h[12])( \d{4})?$|^(19|20)\d{2}$/i.test(t) || named.test(flat(t));
 };
 const head = table[0].every((c) => asNum(c) === null) ? table[0] : table[0].map((_c, i) => 'Column ' + (i + 1));
-const body = (table[0] === head ? table.slice(1) : table).slice(0, 2000);
+const data = table[0] === head ? table.slice(1) : table;
+const body = data.slice(0, 2000);
+const truncated = partialFile || body.length < data.length;
+const width = Math.max(head.length, ...body.map((r) => r.length));
 const names = Array.from({ length: width }, (_v, i) => String(head[i] || 'Column ' + (i + 1)).trim() || 'Column ' + (i + 1));
 const decs = [];
 const columns = names.map((name, i) => {
@@ -3218,13 +3263,15 @@ const columns = names.map((name, i) => {
   return { name, kind, filled: vals.length, distinct: new Set(vals).size, min: kind === 'number' ? Math.min(...nums) : null, max: kind === 'number' ? Math.max(...nums) : null, mean: kind === 'number' ? Math.round((sum / nums.length) * 100) / 100 : null, total: kind === 'number' ? Math.round(sum * 100) / 100 : null };
 });
 const records = body.map((r) => Object.fromEntries(names.map((n, i) => [n, columns[i].kind === 'number' ? asNum(r[i], decs[i]) : String(r[i] === undefined ? '' : r[i]).trim()])));
-const preview = ['| ' + names.join(' | ') + ' |', '|' + ' --- |'.repeat(names.length), ...body.slice(0, 25).map((r) => '| ' + names.map((_n, i) => String(r[i] === undefined ? '' : r[i]).replace(/\|/g, '/')).join(' | ') + ' |')].join('\n');
-return { columns, records, preview, rows: body.length };`,
+const cell = (v) => String(v ?? '').replace(/\|/g, '/').replace(/\n/g, ' ');
+const preview = ['| ' + names.map(cell).join(' | ') + ' |', '|' + ' --- |'.repeat(names.length), ...body.slice(0, 25).map((r) => '| ' + names.map((_n, i) => cell(r[i])).join(' | ') + ' |')].join('\n');
+return { columns, records, preview, truncated, rows: body.length };`,
           outputs: [
             { id: 'columns', label: 'Columns', type: 'table', columns: [{ id: 'name', label: 'Column', type: 'text' }, { id: 'kind', label: 'Kind', type: 'text' }, { id: 'filled', label: 'Filled', type: 'number' }, { id: 'distinct', label: 'Different values', type: 'number' }, { id: 'min', label: 'Smallest', type: 'number' }, { id: 'max', label: 'Largest', type: 'number' }, { id: 'mean', label: 'Average', type: 'number' }, { id: 'total', label: 'Total', type: 'number' }] },
             { id: 'records', label: 'Rows', type: 'list' },
             { id: 'preview', label: 'The first rows', type: 'markdown' },
             { id: 'rows', label: 'How many rows', type: 'number' },
+            { id: 'truncated', label: 'Partial data', type: 'yesno' },
           ],
           failed: 'agent',
         },
@@ -3235,6 +3282,7 @@ return { columns, records, preview, rows: body.length };`,
           grounded: true,
           instructions: `Choose up to three charts that show this table best{{#question}}, for this question: {{question}}{{/question}}, and say what it shows.
 
+{{#parse.truncated}}Only the first {{parse.rows}} data rows were read. Limit all claims and totals to those rows.{{/parse.truncated}}
 Its columns (kind, how many filled, smallest, largest, average, total):
 {{parse.columns}}
 
@@ -3283,27 +3331,28 @@ for (const c of Array.isArray(input.charts) ? input.charts : []) {
   const how = String(c.combine || '').toLowerCase();
   const list = [...groups.values()].slice(0, 300).map((g) => ({ chart: n, x: g.x, y: Math.round((how.startsWith('av') ? g.sum / g.n : g.sum) * 100) / 100, series: g.series }));
   if (!list.length) continue;
-  charts.push({ n, kind, title: String(c.title || y + ' by ' + x), x_label: x, y_label: y });
+  charts.push({ n, kind, title: String(c.title || y + ' by ' + x), x_label: x, y_label: y, truncated: groups.size > list.length });
   points.push(...list);
 }
 if (!charts.length) throw new Error('No chart could be drawn from those columns');
 return { charts, points };`,
           outputs: [
-            { id: 'charts', label: 'Charts', type: 'table', columns: [{ id: 'n', label: 'Chart', type: 'number' }, { id: 'kind', label: 'Kind', type: 'text' }, { id: 'title', label: 'Title', type: 'text' }, { id: 'x_label', label: 'X axis', type: 'text' }, { id: 'y_label', label: 'Numbers', type: 'text' }] },
+            { id: 'charts', label: 'Charts', type: 'table', columns: [{ id: 'n', label: 'Chart', type: 'number' }, { id: 'kind', label: 'Kind', type: 'text' }, { id: 'title', label: 'Title', type: 'text' }, { id: 'x_label', label: 'X axis', type: 'text' }, { id: 'y_label', label: 'Numbers', type: 'text' }, { id: 'truncated', label: 'Partial data', type: 'yesno' }] },
             { id: 'points', label: 'Points', type: 'table', columns: [{ id: 'chart', label: 'Chart', type: 'number' }, { id: 'x', label: 'X', type: 'text' }, { id: 'y', label: 'Y', type: 'number' }, { id: 'series', label: 'Series', type: 'text' }] },
           ],
           failed: 'agent',
         },
       ],
-      outputs: { summary: '{{plan.summary}}', findings: '{{plan.findings}}', charts: '{{build.charts}}', points: '{{build.points}}', columns: '{{parse.columns}}', rows: '{{parse.rows}}' },
+      outputs: { summary: '{{plan.summary}}', findings: '{{plan.findings}}', charts: '{{build.charts}}', points: '{{build.points}}', columns: '{{parse.columns}}', rows: '{{parse.rows}}', truncated: '{{parse.truncated}}' },
     },
     answer: [
       { id: 'summary', label: 'What it shows', type: 'markdown', required: true },
       { id: 'findings', label: 'Findings', type: 'list' },
-      { id: 'charts', label: 'Charts', type: 'table', required: true, columns: [{ id: 'n', label: 'Chart', type: 'number' }, { id: 'kind', label: 'Kind', type: 'text' }, { id: 'title', label: 'Title', type: 'text' }, { id: 'x_label', label: 'X axis', type: 'text' }, { id: 'y_label', label: 'Numbers', type: 'text' }] },
+      { id: 'charts', label: 'Charts', type: 'table', required: true, columns: [{ id: 'n', label: 'Chart', type: 'number' }, { id: 'kind', label: 'Kind', type: 'text' }, { id: 'title', label: 'Title', type: 'text' }, { id: 'x_label', label: 'X axis', type: 'text' }, { id: 'y_label', label: 'Numbers', type: 'text' }, { id: 'truncated', label: 'Partial data', type: 'yesno' }] },
       { id: 'points', label: 'Points', type: 'table', columns: [{ id: 'chart', label: 'Chart', type: 'number' }, { id: 'x', label: 'X', type: 'text' }, { id: 'y', label: 'Y', type: 'number' }, { id: 'series', label: 'Series', type: 'text' }] },
       { id: 'columns', label: 'Columns', type: 'table', columns: [{ id: 'name', label: 'Column', type: 'text' }, { id: 'kind', label: 'Kind', type: 'text' }, { id: 'filled', label: 'Filled', type: 'number' }, { id: 'distinct', label: 'Different values', type: 'number' }, { id: 'min', label: 'Smallest', type: 'number' }, { id: 'max', label: 'Largest', type: 'number' }, { id: 'mean', label: 'Average', type: 'number' }, { id: 'total', label: 'Total', type: 'number' }] },
       { id: 'rows', label: 'Rows', type: 'number' },
+      { id: 'truncated', label: 'Partial data', type: 'yesno' },
     ],
     examples: [
       { id: 'sales-by-month', name: 'Sales by month', inputs: { data: 'Month, Sales, Costs\nJan, 120, 80\nFeb, 135, 82\nMar, 150, 90\nApr, 140, 95\nMay, 170, 99\nJun, 185, 101', question: 'How did sales and costs change?' }, checks: ['{{parse.rows}} = 6', '{{answer.charts}} is not empty'] },
@@ -3442,7 +3491,7 @@ return { events: events.map((e) => ({ ...e, era: era(e.year) })), eras, span: sh
     icon: 'map-pin',
     color: 'teal',
     category: 'Research',
-    description: 'What is around any place, on a map: the kinds of place you name (dog parks, cafés, playgrounds…) from OpenStreetMap, and sights, museums, parks and landmarks from Wikipedia and Wikidata, with pictures and a line on each, the best for you picked out and put in walking order.',
+    description: 'What is around any place, on a map: the kinds of place you name (dog parks, cafés, playgrounds…) from OpenStreetMap, and sights, museums, parks and landmarks from Wikipedia and Wikidata, with pictures and a line on each, your picks ordered by straight-line distance from one stop to the next.',
     fields: [
       { id: 'place', label: 'Where', type: 'text', required: true, placeholder: 'e.g. Alfama, Lisbon, or the Colosseum' },
       { id: 'interests', label: 'What you like', type: 'text', placeholder: 'e.g. History, views, or kinds of place on OpenStreetMap: dog parks, cafés, playgrounds' },
@@ -3777,14 +3826,13 @@ The list puts the best known first and says how far each is from the centre of {
         },
         {
           id: 'route',
-          title: 'Put them in walking order',
+          title: 'Order stops by distance',
           do: 'code',
           language: 'javascript',
           with: { places: '{{sort.places}}', picks: '{{pick.picks}}', lat: '{{spot.lat}}', lng: '{{spot.lng}}' },
           code:
             LIST +
-            String.raw`// The picks in walking order (from the centre, each time to the nearest left), numbered as stops, then the rest; and how
-// far the walk is.
+            String.raw`// From the centre, visit the nearest remaining pick. The legacy walk field sums the straight-line distances.
 const places = rows(input.places);
 const why = {};
 for (const p of rows(input.picks)) if (places[Number(p.n) - 1]) why[Number(p.n) - 1] = String(p.why || '');
@@ -3802,7 +3850,7 @@ while (left.length) {
 }
 const out = order.map((i, k) => ({ n: k + 1, ...places[i], why: why[i], pick: true })).concat(places.filter((_p, i) => !(i in why)).slice(0, 20).map((p) => ({ n: null, ...p, why: '', pick: false })));
 return { places: out, walk: Math.round(km * 10) / 10, stops: order.length };`,
-          outputs: [{ id: 'places', label: 'Places', type: 'table', columns: PLACE_COLS }, { id: 'walk', label: 'Walk, km', type: 'number' }, { id: 'stops', label: 'Stops', type: 'number' }],
+          outputs: [{ id: 'places', label: 'Places', type: 'table', columns: PLACE_COLS }, { id: 'walk', label: 'Straight-line distance, km', type: 'number' }, { id: 'stops', label: 'Stops', type: 'number' }],
           failed: 'agent',
         },
       ],
@@ -3813,7 +3861,7 @@ return { places: out, walk: Math.round(km * 10) / 10, stops: order.length };`,
       { id: 'at', label: 'Where on a map', type: 'text' },
       { id: 'summary', label: 'In short', type: 'markdown', required: true },
       { id: 'places', label: 'Places', type: 'table', required: true, columns: PLACE_COLS },
-      { id: 'walk', label: 'The walk, km', type: 'number' },
+      { id: 'walk', label: 'Straight-line distance, km', type: 'number' },
       { id: 'stops', label: 'Stops', type: 'number' },
     ],
     examples: [

@@ -350,7 +350,7 @@ pre { margin: 0 0 8px; padding: 10px 12px; border-radius: 10px; background: var(
   <p class="where">{{result.venue}}{{#result.year}}{{#result.venue}} · {{/result.venue}}{{result.year}}{{/result.year}}</p>
   <div class="chips"><span class="chip on">{{result.status}}</span>{{#result.project}}<span class="chip">{{result.project}}</span>{{/result.project}}{{#result.tags}}<span class="chip">#{{.}}</span>{{/result.tags}}</div>
   {{#result.note}}<p class="note">{{result.note}}</p>{{/result.note}}
-  <div class="n-row acts">{{#result.link}}<a class="n-btn" href="{{result.link}}" target="_blank" rel="noopener noreferrer">Its page ↗</a>{{/result.link}}<button type="button" class="n-btn n-primary" data-event="open_list">Open your reading list</button><span class="count">{{result.count|number}} papers in it</span></div>
+  <div class="n-row acts">{{#result.link}}<a class="n-btn" href="{{result.link}}" target="_blank" rel="noopener noreferrer">Its page ↗</a>{{/result.link}}<button type="button" class="n-btn n-primary" data-event="open_list">Open your reading list</button>{{#result.link}}<button type="button" class="n-btn" data-event="reproduce_result">Reproduce it</button>{{/result.link}}{{#result.count}}<span class="count">{{result.count|number}} papers in it</span>{{/result.count}}</div>
 </article>`,
       css:
         HERO_CSS +
@@ -415,6 +415,7 @@ pre { margin: 0 0 8px; padding: 12px 14px; border: 1px solid var(--n-line); bord
     open_pdf: [{ do: 'open', url: '/file?path={{item.pdf|url}}' }],
     reproduce: [{ do: 'open', url: '/apps/tpl:reproduce-paper?in.paper={{#item.arxiv}}arXiv%3A{{item.arxiv|url}}{{/item.arxiv}}{{^item.arxiv}}{{#item.doi}}{{item.doi|url}}{{/item.doi}}{{^item.doi}}{{item.title|url}}{{/item.doi}}{{/item.arxiv}}' }],
     open_list: [{ do: 'open', url: '/apps/tpl:reading-list' }],
+    reproduce_result: [{ do: 'open', url: '/apps/tpl:reproduce-paper?in.paper={{result.link|url}}' }],
     copy_result_bib: [{ do: 'copy', text: '{{result.bibtex}}' }],
   },
 };
@@ -430,7 +431,7 @@ const MATRIX: AppUi = {
         { element: 'mx-hero' },
         { element: 'mx-table', if: 'result.cells' },
         { title: 'Not read', element: 'mx-unread', if: 'result.unread' },
-        { element: 'mx-more' },
+        { element: 'mx-more', if: 'result.cells' },
       ],
     },
     { id: 'papers', title: 'Papers', blocks: [{ element: 'mx-paper', data: 'result.papers', each: true, layout: 'grid', empty: 'No papers' }] },
@@ -442,14 +443,15 @@ const MATRIX: AppUi = {
       html: String.raw`<header class="hero">
   <p class="kicker">Literature matrix{{#inputs.project}} · {{inputs.project}}{{/inputs.project}}</p>
   <h1>{{result.papers|where:read=true|count}} papers side by side</h1>
-  <p class="sub">Each cell says where the paper says it: its page, else its section.</p>
+  {{#result.synthesis}}<p class="sub" translate="no">{{result.synthesis|short:280}}</p>{{/result.synthesis}}
+  {{^result.cells}}<p class="warn">No comparisons yet. Check the paper links and try again.</p>{{/result.cells}}
   <div class="stats">
     <div class="stat"><b>{{result.papers|where:read=true|count}}</b><span>papers read</span></div>
     <div class="stat"><b>{{result.columns|count}}</b><span>columns</span></div>
     <div class="stat"><b>{{result.papers|where:read=false|count}}</b><span>not read</span></div>
   </div>
-  <div class="n-row acts">{{#result.sheet}}<button type="button" class="n-btn n-primary" data-event="open_sheet">Open the spreadsheet</button>{{/result.sheet}}<button type="button" class="n-btn" data-event="copy_table">Copy as a table</button></div>
-  {{^result.sheet}}<p class="warn">It could not be kept this time: copy it as a table instead.</p>{{/result.sheet}}
+  {{#result.cells|count}}<div class="n-row acts">{{#result.sheet}}<button type="button" class="n-btn n-primary" data-event="open_sheet">Open the spreadsheet</button>{{/result.sheet}}<button type="button" class="n-btn" data-event="copy_table">Copy as a table</button></div>
+  {{^result.sheet}}<p class="warn">It could not be kept this time: copy it as a table instead.</p>{{/result.sheet}}{{/result.cells}}
 </header>`,
       css:
         HERO_CSS +
@@ -463,7 +465,7 @@ const MATRIX: AppUi = {
       description: 'The matrix: a row for each paper read, a column for each thing compared, each cell with where it is said',
       html: String.raw`<div class="wrap"><table class="mx">
   <thead><tr><th class="paper">Paper</th>{{#result.columns}}<th>{{.}}</th>{{/result.columns}}</tr></thead>
-  <tbody>{{#result.papers|where:read=true}}<tr><th class="paper"><span class="no">{{n}}</span><b>{{title}}</b><small>{{authors|short:48}}{{#year}} · {{year}}{{/year}}</small></th>{{#result.cells|where:n=$n}}<td>{{answer}}{{#where}}<span class="at">{{where}}</span>{{/where}}</td>{{/result.cells}}</tr>{{/result.papers}}</tbody>
+  <tbody>{{#result.papers|where:read=true}}<tr><th class="paper"><span class="no">{{n}}</span>{{#link}}<a href="{{link}}" target="_blank" rel="noopener noreferrer" translate="no">{{title}} ↗</a>{{/link}}{{^link}}<b translate="no">{{title}}</b>{{/link}}{{#note}}<small>{{note}}</small>{{/note}}<small>{{authors|short:48}}{{#year}} · {{year}}{{/year}}</small></th>{{#result.cells|where:n=$n}}<td>{{answer}}{{#where}}<span class="at">{{where}}</span>{{/where}}</td>{{/result.cells}}</tr>{{/result.papers}}</tbody>
 </table></div>`,
       css: String.raw`
 .wrap { overflow-x: auto; border: 1px solid var(--n-line); border-radius: var(--n-radius); background: var(--n-card); }
@@ -471,6 +473,8 @@ const MATRIX: AppUi = {
 .mx th, .mx td { padding: 10px 12px; border-bottom: 1px solid var(--n-line); text-align: left; vertical-align: top; }
 .mx thead th { position: sticky; top: 0; background: var(--n-soft); color: var(--n-muted); font-size: 12px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
 .mx td { min-width: 200px; max-width: 320px; }
+.mx td, .mx th.paper { overflow-wrap: anywhere; }
+.mx a { color: var(--n-accent); font-weight: 600; }
 .mx th.paper { position: sticky; left: 0; z-index: 1; min-width: 200px; max-width: 260px; background: var(--n-card); border-right: 1px solid var(--n-line); }
 .mx thead th.paper { z-index: 2; background: var(--n-soft); }
 .no { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-right: 6px; border-radius: 6px; background: var(--n-accent-soft); color: var(--n-accent); font-size: 11.5px; font-weight: 700; }
@@ -538,7 +542,7 @@ h3 { margin: 0; font-size: 15px; line-height: 1.4; }
       },
     ],
     copy_synthesis: [{ do: 'copy', text: '{{result.synthesis}}' }],
-    more_column: [{ do: 'again', confirm: 'Make the matrix again with “{{event.column}}” as a column too? It reads the papers again: a new run.', inputs: { columns: '{{inputs.columns}}\n{{event.column}}' } }],
+    more_column: [{ do: 'again', confirm: 'Make the matrix again with “{{event.column}}” as a column too? It reads the papers again: a new run.', inputs: { columns: '{{result.columns|join:\\n}}\n{{event.column}}' } }],
   },
 };
 
@@ -571,16 +575,17 @@ const REPRODUCE: AppUi = {
       description: 'Whether it reproduced, in a word and in numbers, with its code, where the work is and its runs in Experiments',
       html: String.raw`<header class="hero {{#result.matched}}yes{{/result.matched}}{{^result.matched}}no{{/result.matched}}">
   <p class="kicker">Reproduction{{#result.paper}} · {{result.paper|short:90}}{{/result.paper}}</p>
-  <h1><span class="mark" aria-hidden="true">{{#result.matched}}✓{{/result.matched}}{{^result.matched}}≈{{/result.matched}}</span>{{result.verdict}}</h1>
+  <h1><span class="mark" aria-hidden="true">{{#result.matched}}✓{{/result.matched}}{{^result.matched}}!{{/result.matched}}</span>{{result.verdict}}</h1>
   {{#result.summary}}<p class="sub">{{result.summary}}</p>{{/result.summary}}
   <div class="stats">
-    <div class="stat"><b>{{result.results|where:close=true|count}} of {{result.results|count}}</b><span>numbers close to the paper’s</span></div>
-    <div class="stat"><b>{{result.hours|or:—}}</b><span>hours</span></div>
+    {{#result.results|count}}<div class="stat"><b>{{result.results|where:close=true|count}} of {{result.results|count}}</b><span>numbers close to the paper’s</span></div>{{/result.results}}
+    {{#result.hours}}<div class="stat"><b>{{result.hours}}</b><span>hours</span></div>{{/result.hours}}
     <div class="stat"><b>{{result.fixes|count}}</b><span>changes and fixes</span></div>
   </div>
   <p class="where">{{#result.repo}}<a href="{{result.repo}}" target="_blank" rel="noopener noreferrer">{{result.repo|host}} ↗</a>{{/result.repo}}{{#result.folder}}<span>{{result.folder}}</span><button type="button" class="n-btn" data-event="open_folder">Open the folder</button>{{/result.folder}}</p>
   {{#result.runs|first}}<p class="where">{{#result.runs|count|is:1}}<button type="button" class="n-btn" data-event="open_run" data-run="{{result.runs|first}}">Open its run in Experiments</button>{{/result.runs}}{{^result.runs|count|is:1}}<span>Its runs in Experiments</span>{{#result.runs}}<button type="button" class="n-btn" data-event="open_run" data-run="{{.}}">Run {{@number}}</button>{{/result.runs}}{{/result.runs}}</p>{{/result.runs}}
-  {{^result.matched}}<div class="n-row"><button type="button" class="n-btn" data-event="again">Try again</button></div>{{/result.matched}}
+  <div class="n-row">{{#result.report}}<button type="button" class="n-btn" data-event="copy_report">Copy the report</button>{{/result.report}}
+  {{^result.matched}}<button type="button" class="n-btn" data-event="again">Try again</button>{{/result.matched}}</div>
 </header>`,
       css:
         HERO_CSS +
@@ -598,7 +603,7 @@ const REPRODUCE: AppUi = {
       description: 'Each number beside the paper’s, with the difference: close ones in green, the others in amber',
       html: String.raw`<div class="wrap"><table class="cmp">
   <thead><tr><th>Metric</th><th>Setting</th><th class="num">The paper</th><th class="num">Ours</th><th class="num">Difference</th></tr></thead>
-  <tbody>{{#result.results}}<tr class="{{#close}}ok{{/close}}{{^close}}off{{/close}}"><td><b>{{metric}}</b></td><td>{{setting}}</td><td class="num">{{paper|number|or:—}}</td><td class="num">{{ours|number|or:—}}</td><td class="num diff">{{#difference|over:0}}+{{/difference}}{{difference|number|or:—}}</td></tr>{{#note}}<tr class="note"><td colspan="5">{{note}}</td></tr>{{/note}}{{/result.results}}</tbody>
+  <tbody>{{#result.results}}<tr class="{{#close}}ok{{/close}}{{^close}}off{{/close}}"><td><b>{{metric}}</b></td><td>{{setting}}</td><td class="num">{{paper|or:—}}</td><td class="num">{{ours|or:—}}</td><td class="num diff">{{#difference|over:0}}+{{/difference}}{{difference|or:—}}{{#close}} ✓{{/close}}</td></tr>{{#note}}<tr class="note"><td colspan="5">{{note}}</td></tr>{{/note}}{{/result.results}}</tbody>
 </table></div>`,
       css: String.raw`
 .wrap { overflow-x: auto; border: 1px solid var(--n-line); border-radius: var(--n-radius); background: var(--n-card); }
@@ -659,6 +664,7 @@ const REVIEWS: AppUi = {
       title: 'The reviews',
       blocks: [
         { element: 'rv-hero' },
+        { element: 'rv-risk', data: 'result.risks', each: true, limit: 1, if: 'result.risks' },
         { element: 'rv-card', data: 'result.reviews', each: true, empty: 'No reviews' },
       ],
     },
@@ -696,6 +702,7 @@ const REVIEWS: AppUi = {
     <div class="stat"><b>{{result.asks|count}}</b><span>baselines and ablations to add</span></div>
   </div>
   <p class="hint">Reviews written by a model on the venue’s form as of 2025, to find weak spots before real reviewers do: not a forecast of the decision.</p>
+  {{#result.reviews_text}}<div class="n-row"><button type="button" class="n-btn n-primary" data-event="answer_reviews">Answer these reviews</button><button type="button" class="n-btn" data-event="copy_reviews">Copy every review</button></div>{{/result.reviews_text}}
 </header>`,
       css:
         HERO_CSS +
@@ -843,10 +850,12 @@ const REBUTTAL: AppUi = {
     <div class="stat"><b>{{result.points|where:kind=Misread|count}}</b><span>misread</span></div>
     <div class="stat"><b>{{result.points|where:kind=Needs an experiment|count}}</b><span>need an experiment</span></div>
     <div class="stat"><b>{{result.points|where:kind=Needs words|count}}</b><span>need words</span></div>
-    <div class="stat"><b>{{result.experiments|count}}</b><span>experiments to run</span></div>
+    <div class="stat"><b>{{result.changes|count}}</b><span>Changes to make in the paper</span></div>
   </div>
+  {{#result.reviewers|where:over=true}}<p class="warning">{{reviewer}} · {{length|number}} / {{limit|number}} {{result.unit}} · over</p>{{/result.reviewers}}
+  {{#result.rebuttal}}<div class="n-row"><button type="button" class="n-btn" data-event="copy_all">Copy the whole rebuttal</button>{{#result.total}}<span>{{result.total|number}} {{result.unit}}</span>{{/result.total}}</div>{{/result.rebuttal}}
 </header>`,
-      css: HERO_CSS + STATS_CSS,
+      css: HERO_CSS + STATS_CSS + '.warning { color: var(--n-warn); font-weight: 600; } .n-row { margin-top: 14px; }',
     },
     'rb-kinds': {
       description: 'The kinds of point, to show one kind',
@@ -869,7 +878,7 @@ const REBUTTAL: AppUi = {
   <footer>
     <span class="len{{#length|over:$budget}} over{{/length}}"><span class="track"><span style="width: min(100%, calc({{length}} / {{budget}} * 100%))"></span></span>{{length|number}} of {{budget|number}} {{result.unit}}</span>
     {{#cites}}<span class="cites">Cites {{cites}}</span>{{/cites}}
-    <button type="button" class="n-btn" data-event="copy_reply">Copy</button>
+    {{#reply}}<button type="button" class="n-btn" data-event="copy_reply">Copy</button>{{/reply}}
   </footer>
 </article>`,
       css:
@@ -883,7 +892,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .needs-words { background: var(--n-accent-soft); color: var(--n-accent); }
 .who { margin-left: auto; color: var(--n-muted); font-size: 12.5px; }
 h3 { margin: 10px 0 8px; font-size: 15px; line-height: 1.45; }
-blockquote { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--n-line); border-radius: 0 10px 10px 0; background: var(--n-soft); color: var(--n-muted); font-size: 13.5px; font-style: italic; line-height: 1.5; }
+blockquote { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--n-line); border-radius: 0 10px 10px 0; background: var(--n-soft); color: var(--n-muted); font-size: 13.5px; font-weight: 500; line-height: 1.5; }
 .reply p { margin: 0; font-size: 14.5px; line-height: 1.6; }
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--n-line); color: var(--n-muted); font-size: 12.5px; }
 .len { display: inline-flex; align-items: center; gap: 8px; }
@@ -945,7 +954,7 @@ tbody tr:last-child td { border-bottom: 0; }
   },
   events: {
     kind: [{ do: 'set', name: 'kind', value: '{{event.kind}}' }],
-    copy_reply: [{ do: 'copy', text: '{{reply}}' }],
+    copy_reply: [{ do: 'copy', text: '{{item.reply}}' }],
     exp_done: [{ do: 'toggle', name: 'exp.@key', keep: true }],
     run_these: [{ do: 'experiments', inputs: { source: 'rebuttal', items: '{{result.experiments}}', paper: '{{inputs.paper}}' } }],
     change_done: [{ do: 'toggle', name: 'chg.@key', keep: true }],
@@ -962,7 +971,7 @@ const TALK: AppUi = {
       title: 'What was made',
       blocks: [
         { element: 'tk-hero' },
-        { element: 'tk-made', data: 'result.made', each: true, layout: 'grid', empty: 'Nothing was made this time.' },
+        { element: 'tk-made', data: 'result.made', each: true, layout: 'grid', if: 'result.made' },
       ],
     },
     {
@@ -997,14 +1006,18 @@ const TALK: AppUi = {
   <div class="stats">
     <div class="stat"><b>{{result.talk|count}}</b><span>slides</span></div>
     <div class="stat"><b>{{result.made|count}}</b><span>made</span></div>
-    <div class="stat"><b>{{result.x|count}}</b><span>posts in the thread</span></div>
+    {{#result.x|count}}<div class="stat"><b>{{result.x|count}}</b><span>posts in the thread</span></div>{{/result.x}}
   </div>
+  {{#result.x|count}}<div class="thread"><p translate="no">{{result.x|first}}</p><button type="button" class="n-btn" data-event="copy_x">Copy the thread</button></div>{{/result.x}}
+  {{^result.x}}{{^result.made}}<p class="sub">{{result.summary}}</p>{{/result.made}}{{/result.x}}
 </header>`,
       css:
         HERO_CSS +
         STATS_CSS +
         String.raw`
-.hook { margin: 10px 0 0; font-size: 15px; font-style: italic; }
+.thread { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.thread p { flex: 1 1 280px; margin: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.hook { margin: 10px 0 0; font-size: 15px; font-weight: 500; }
 `,
     },
     'tk-made': {
@@ -1083,7 +1096,7 @@ p { margin: 2px 0 0; font-size: 14.5px; line-height: 1.55; white-space: pre-wrap
     },
   },
   events: {
-    open_made: [{ do: 'open', url: '/pages/{{page}}' }],
+    open_made: [{ do: 'open', url: '/pages/{{item.page|url}}' }],
     platform: [{ do: 'set', name: 'platform', value: '{{event.platform}}' }],
     copy_post: [{ do: 'copy', text: '{{item}}' }],
     copy_x: [{ do: 'copy', text: '{{#result.x}}{{.}}\n\n{{/result.x}}' }],
@@ -1120,10 +1133,11 @@ const FIGURES: AppUi = {
       description: 'The figures’ size and font, their colours, and what was done',
       html: String.raw`<header class="hero">
   <p class="kicker">Figures for the paper</p>
-  <h1>{{result.figures|count}} figures, fit for print</h1>
-  {{#result.width}}<p class="sub">{{result.width}}</p>{{/result.width}}
-  {{#result.palette}}<div class="sw">{{#result.palette}}<span style="background: {{.}}" title="{{.}}"></span>{{/result.palette}}</div>{{/result.palette}}
+  <h1>{{result.figures|count}} · {{result.width|or:Before and after}}</h1>
+  {{#result.palette|count}}<div class="sw">{{#result.palette}}<span style="background: {{.}}" title="{{.}}"></span>{{/result.palette}}</div>{{/result.palette}}
   <div class="sum">{{result.summary|markdown}}</div>
+  {{#result.fonts}}<p class="sub"><b>The fonts</b> · <span translate="no">{{result.fonts}}</span></p>{{/result.fonts}}
+  {{#result.style}}<button type="button" class="n-btn" data-event="copy_style">Copy style file</button>{{/result.style}}
 </header>`,
       css:
         HERO_CSS +

@@ -192,6 +192,7 @@ La situación de un modelo es una de estas: **nueva**, **evaluating**, **evaluat
   - **Lo que cruzó** lista tus artículos y los del mes que usó.
 - **La misma comprobación en cualquier sesión**: los agentes la usan con cualquier idea o resultado antes de seguirla o darla por nueva.
   - Tarda hasta dos minutos y se muestra como una tarjeta, **¿Es algo nuevo?**, que dice **Parece nuevo**, **Se conoce en parte**, **Ya se conoce** o **Sin valorar**, con los artículos más cercanos (cada uno un enlace a su fuente) y qué es igual y qué difiere.
+  - La tarjeta contraída muestra la idea evaluada junto al veredicto. Ábrela para ver la idea completa, el resumen y los artículos.
   - No encontrar nada no es prueba de que sea nuevo.
   - Las búsquedas van a esos tres servicios, así que las sesiones confidenciales no la tienen.
 
@@ -836,3 +837,5 @@ Se abre en su propia página con el informe de esta semana (los siete días hast
 - “¿Qué decidí sobre los negativos difíciles la semana pasada? Búscalo en mi cuaderno de laboratorio.”
 - “Escribe la entrada de mi cuaderno de laboratorio del martes pasado.”
 - "Incluye en mi informe semanal el trabajo de la carpeta enlazada de mi proyecto y sus worktrees."
+
+- “¿Dónde veo los artículos detrás de este veredicto?”

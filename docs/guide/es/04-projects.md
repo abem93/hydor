@@ -34,7 +34,7 @@ Un proyecto también puede reunir otros proyectos. Eso es un **grupo**: consulta
 
 ## Abrir los detalles de un proyecto
 
-Dónde se muestran los detalles de un proyecto depende de dónde estés. En la sección **Proyectos** (la página Proyectos o la página de un proyecto) son la página propia del proyecto, en el lugar de la lista. Desde cualquier otro sitio (una sesión, Configuración…) se abren en una ventana sobre la página en la que estás, que queda detrás, atenuada. Hay varias formas de llegar:
+Dónde se muestran los detalles de un proyecto depende de dónde estés. En la sección **Proyectos** (la página Proyectos o la página de un proyecto) son la página propia del proyecto. Desde cualquier otro sitio (una sesión, Configuración…) se abren en una ventana sobre la página en la que estás, que queda detrás, atenuada. Hay varias formas de llegar:
 
 - **Desde la página Proyectos**: haz clic en la tarjeta de un proyecto (consulta [Encontrar todos tus proyectos](#find-all-your-projects)). Se abre la página del proyecto.
 - **Desde la barra lateral**: en la lista de sesiones, haz clic en el nombre del proyecto en su encabezado. Su menú ⋯ también tiene **Detalles del proyecto**, como primer elemento.
@@ -51,7 +51,7 @@ La página y la ventana muestran lo mismo:
   - En la página del proyecto, primero hay una flecha arriba a la izquierda (**Todos los proyectos**).
   - A la derecha, **Nueva sesión** empieza una sesión en el proyecto (en un teléfono, el lápiz) y **Más** (⋯) tiene el menú del proyecto (consulta [El menú del proyecto](#the-projects-menu)).
   - La ventana también tiene ✕, que la cierra.
-- **Sus pestañas**: **Resumen**, **Archivos**, **Memoria**, **Habilidades**, **Agentes**, **Reglas** y **Configuración** (consulta [Los detalles de un proyecto](#a-projects-details)).
+- **Sus pestañas**: **Resumen**, **Archivos**, **Juego** (en proyectos individuales), **Memoria**, **Habilidades**, **Agentes**, **Reglas** y **Configuración** (consulta [Los detalles de un proyecto](#a-projects-details)).
 
 **En la página del proyecto**, la flecha vuelve a la página Proyectos, y también lo hace el botón Atrás del navegador; no hay ✕. La pestaña en la que estás aparece en la dirección de la página (`/projects/<id>/files`, `/projects/<id>/memory`…), así que al recargar o seguir un enlace se conserva.
 
@@ -61,7 +61,7 @@ Una carpeta que abres en la pestaña **Archivos** también aparece en la direcci
 
 ## Encontrar todos tus proyectos
 
-**Proyectos** en la barra de iconos (justo antes de **Archivos**; en un teléfono, en la cuadrícula de herramientas del panel de la barra lateral) abre la página Proyectos, o ve a [/projects](/projects). Muestra cada proyecto como una tarjeta, en todo el ancho de la página, sin columna junto a la barra de iconos. El título indica cuántos hay.
+Abre **Proyectos** desde la barra de iconos o ve a [/projects](/projects). En el teléfono, busca el icono entre las herramientas del panel lateral. En una pantalla ancha la lista sigue visible junto al proyecto abierto. Selecciona su nombre para ver el **Resumen** o **Todos los proyectos** para ver las tarjetas y las **Sesiones recientes**. El número junto a cada nombre indica cuántas sesiones tiene.
 
 ![La página Proyectos: una tarjeta por proyecto, con sus sesiones, archivos, trabajo reciente y lo que costaron sus últimas semanas](images/projects-list.webp)
 
@@ -71,13 +71,13 @@ Una carpeta que abres en la pestaña **Archivos** también aparece en la direcci
 
 Cada tarjeta muestra:
 
-- una banda del color del proyecto con su marca, y etiquetas: **Grupo** para un grupo, y **De Claude Code** o **De Codex** para un proyecto que Hydor encontró (consulta [Proyectos encontrados en Claude Code y Codex](#projects-found-in-claude-code-and-codex));
+- **Grupo** para un grupo, y **De Claude Code** o **De Codex** para un proyecto que Hydor encontró (consulta [Proyectos encontrados en Claude Code y Codex](#projects-found-in-claude-code-and-codex));
 - su nombre, de qué trata (un grupo dice «Reúne» y los nombres de sus proyectos) y su carpeta;
-- lo que contiene: sus sesiones, documentos, habilidades y archivos conservados, y «Compartido con 2 personas» una vez que lo compartes;
+- **Sesiones**, **Archivos guardados** y **Documentos** con sus cantidades. Selecciona un número para abrir la lista de sesiones, **Archivos** o **Memoria** filtrada por documentos. La tarjeta también muestra las habilidades propias del proyecto y con cuántas personas lo compartes.
 - «2 en curso» mientras sus sesiones están trabajando, y un punto cuando una sesión terminó desde la última vez que miraste;
 - cuándo trabajó por última vez, barras pequeñas con los mensajes de sus últimas cuatro semanas y lo que costarían los tokens de esas semanas a precios de la API, como «$12,40» (apunta con el cursor para ver cuántos tokens son; consulta [Cómo se estiman los costos](/guide/usage#how-costs-are-estimated)).
 
-Apunta con el cursor a una tarjeta (en una pantalla táctil siempre están visibles) y **Nueva sesión** empieza una sesión en el proyecto, y **Más** (⋯) tiene el menú del proyecto:
+El lápiz inicia una sesión en el proyecto. **Más** (⋯) abre el menú del proyecto.
 
 - **Abrir su carpeta en Archivos** y, en la app de escritorio, **Mostrar en Finder**, **Mostrar en el Explorador de archivos** o **Mostrar en la carpeta**.
 - **Solo sus sesiones en la barra lateral**.
@@ -175,7 +175,7 @@ Empiezas una sesión en un proyecto desde el propio proyecto, o eligiéndolo en 
 Hay dos maneras:
 
 - **Desde el proyecto**: haz clic en el lápiz al final de su encabezado en la barra lateral, o en **Nueva sesión** en la parte superior de sus detalles (en un teléfono, el lápiz). Se abre la página de inicio con el proyecto elegido y con lo que elegiste en él antes; si todavía no has elegido nada ahí, con su agente cuando tiene uno.
-- **Desde la página de inicio**: abre el chip de carpeta en la fila bajo el cuadro de mensaje. Su menú tiene dos listas cortas y un último elemento:
+- **Desde la página de inicio**, abre **Carpeta** o el proyecto actual en el cuadro de mensaje. El menú tiene dos listas cortas y un último elemento.
   - **Proyectos**: los cinco con trabajo más reciente (y el elegido, si no está entre ellos), cada uno con su marca, su nombre y su carpeta. **Nueva**, junto al encabezado, crea un proyecto y lo elige.
   - **Carpetas**: la carpeta en uso y las que usaste últimamente.
   - **Nueva carpeta de tarea**.
@@ -184,7 +184,7 @@ Hay dos maneras:
 
 Cuando eliges un proyecto, el chip muestra su marca y su nombre en lugar de una carpeta, y la sesión trabajará en la carpeta del proyecto.
 
-En un proyecto donde todavía no has elegido nada, el chip **Agente** muestra el agente propio del proyecto cuando lo tiene, con el programa, el modelo y los permisos que ese agente sugiere, si no **General**; en uno donde ya has elegido, muestra lo que elegiste ahí. Aun así puedes cambiar cualquiera de ellos antes de empezar. Luego escribe tu mensaje y haz clic en **Inicio**.
+Si todavía no has elegido nada para un proyecto, **Opciones → Agente** muestra el agente propio del proyecto si tiene uno, o **General**. El agente del proyecto puede sugerir un programa, un modelo y permisos. Si ya habías elegido algo para ese proyecto, se muestra tu selección. Puedes cambiar estos ajustes antes de escribir tu mensaje y pulsar **Inicio**.
 
 Cada proyecto conserva sus propias elecciones en la página de inicio: su programa, modelo, esfuerzo, permisos, agente, memoria, límite de gasto, **Confidencial** y **Nuevo worktree** (consulta [Qué recuerda la página de inicio](/guide/sessions#what-the-start-page-remembers)). La página de inicio recuerda el proyecto para tu próxima sesión, en cualquier dispositivo que uses. Para volver a trabajar fuera de él, elige una carpeta o **Nueva carpeta de tarea** en el mismo menú. Si se elimina un proyecto que habías elegido, la página de inicio conserva su carpeta pero ya no el proyecto.
 
@@ -209,7 +209,7 @@ Un mensaje indica adónde fue, con **Deshacer**. Para mover muchas sesiones a la
 
 ## Los detalles de un proyecto
 
-Ábrelos como se describe en [Abrir los detalles de un proyecto](#open-a-projects-details). Sus pestañas son **Resumen**, **Archivos**, **Memoria**, **Investigación** (solo en un proyecto que tiene investigación: consulta más abajo), **Habilidades**, **Agentes**, **Reglas** y **Configuración**.
+Ábrelos como se describe en [Abrir los detalles de un proyecto](#open-a-projects-details). Sus pestañas son **Resumen**, **Archivos**, **Juego** (en proyectos individuales), **Memoria**, **Investigación** (solo en un proyecto que tiene investigación: consulta más abajo), **Habilidades**, **Agentes**, **Reglas** y **Configuración**. En la página del proyecto, **Sesiones** muestra primero las conversaciones más recientes. **Archivos** cuenta una sola vez cada elemento guardado y cada archivo en el primer nivel de la carpeta del proyecto.
 
 **Memoria** y **Habilidades** muestran un recuento, salvo en un teléfono, donde las pestañas omiten sus recuentos. En un teléfono (o en una ventana estrecha), las pestañas que no caben están bajo **Más** al final de la fila: tócala para ver un menú con ellas. Mientras una de ellas está abierta, su nombre aparece ahí en lugar de **Más**. Cada pestaña se muestra al instante.
 
@@ -306,6 +306,18 @@ Lo que conservas en una sesión sin proyecto se queda con esa conversación (con
 
 Para añadir archivos desde otra parte de la app, usa **Añadir a un proyecto** en la página Archivos, en la ventana de un archivo o en las tarjetas de archivo de un agente: un archivo se copia en la carpeta del proyecto (o en una carpeta que elijas dentro de ella), y una carpeta se une a aquellas con las que trabaja (consulta [Añadir archivos a un proyecto](/guide/files-git#add-files-to-a-project)).
 
+### Juego
+
+Abre **Juego** en un proyecto individual. Hydor busca motores de juego y versiones para el navegador en los archivos del proyecto. Puedes conectar un editor en **Herramientas**. Si quieres usar servicios de pago, puedes configurarlos por separado.
+
+El plugin **Game development** está activado por defecto. Sus habilidades están disponibles automáticamente para los agentes. Al iniciar el agente, Hydor carga las herramientas MCP del plugin si le has pedido que cree un juego o si Hydor reconoce el proyecto actual como un proyecto de juego. Si desactivas o eliminas el plugin en **Plugins**, Hydor recuerda tu elección.
+
+- En **Reproducir**, abre una versión para el navegador o crea un juego de ejemplo en HTML con Phaser (2D) o Three.js (3D). Cada ejemplo carga su motor desde la CDN de jsDelivr. Usa **Guardar cambios** para conservar la velocidad y la semilla del ejemplo. Puedes deshacer el cambio mientras la vista previa esté abierta.
+- Si el juego comunica su estado, puedes pausarlo y avanzar fotograma a fotograma. Selecciona **Grabar** para registrar tus acciones, juega y luego selecciona **Detener la grabación** y **Guardar prueba**. Al restaurar un punto de control, solo se recupera el estado del juego en ejecución.
+- En **Pruebas**, reproduce una prueba guardada con su versión original del juego para ver si los objetos de la escena coinciden con los de la grabación en el último fotograma.
+- En **Recursos**, puedes previsualizar modelos glTF o GLB con recursos incrustados, dividir una hoja de sprites en fotogramas y superponer el fotograma anterior como referencia. También puedes probar shaders de fragmentos y reproducir audio o video. En las escenas y prefabs de Godot y Unity guardados como texto, elige un objeto para ver sus propiedades.
+- En **Diseño**, crea o abre `GAME.md` para documentar los controles, las referencias visuales y los objetivos de las pruebas de juego.
+
 ### Memoria
 
 Lo que recuerda el proyecto, en una sola lista: sus notas, los artículos de su wiki, sus documentos y sus hallazgos. Un cuadro de búsqueda arriba los recorre todos a la vez, **Añadir** incluye una nota, archivos o una carpeta para mantener al día, y los chips **Todos**, **Notas**, **Wiki**, **Documentos** y **Hallazgos** acotan la lista.
@@ -389,7 +401,7 @@ Un proyecto puede tener un agente hecho para él, con **Un agente para él** cua
 | Imágenes y videos | un diseñador |
 | Diapositivas | un presentador |
 
-Lleva el nombre del proyecto («Ingeniero de Shop»), trabaja solo en el proyecto y en su carpeta y, a menos que el proyecto nombre a otro agente, las sesiones del proyecto empiezan con él. Cámbialo como cualquier agente tuyo. Cuando creas un proyecto desde la página de inicio, su chip **Agente** cambia a este agente en cuanto está listo, a menos que hayas elegido otro agente mientras tanto.
+El agente toma el nombre del proyecto («Ingeniero de la tienda») y trabaja solo en ese proyecto y su carpeta. Las sesiones del proyecto empiezan con él salvo que el proyecto designe a otro. Puedes cambiarlo como a cualquiera de tus agentes. Al crear un proyecto desde la página de inicio, **Opciones → Agente** selecciona el agente del proyecto cuando está listo, salvo que hayas elegido otro entretanto.
 
 ### Reglas
 
@@ -1071,6 +1083,7 @@ Las herramientas de conocimiento nunca muestran los documentos de otro proyecto,
 
 ## Pídeselo a un agente
 
+- “Reproduce mi prueba guardada y dime qué objetos de la escena cambiaron en el último fotograma.”
 - “Crea un proyecto llamado Impuestos 2026 para mis recibos y mi declaración de impuestos. Sus sesiones deben empezar como el Investigador, y todos los agentes del proyecto deben saber que los importes están en EUR.”
 - “Crea un proyecto llamado Tienda para mi código en ~/code/shop.”
 - “¿Qué guarda mi proyecto Tesis en sus archivos? Mueve a él el seguimiento de lecturas.”
@@ -1079,7 +1092,7 @@ Las herramientas de conocimiento nunca muestran los documentos de otro proyecto,
 - “¿Cuáles de mis proyectos vienen de Claude Code o Codex?”
 - “Mueve mi sesión sobre los formularios de impuestos al proyecto Impuestos 2026.”
 - “Saca estas tres sesiones de su proyecto.”
-- “Abre la página Proyectos y ordena mis proyectos por mayor número de sesiones.”
+- “Abre Proyectos y muéstrame las sesiones más recientes de mi proyecto Tesis.”
 - “¿Cuál de mis proyectos lleva un mes sin ninguna sesión?”
 - “Comparte mi proyecto Tesis con cualquiera que tenga el enlace, solo para ver, durante una semana.”
 - “Dale a la cuenta de María acceso de edición a mi proyecto Tesis.”

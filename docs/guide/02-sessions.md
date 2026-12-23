@@ -12,9 +12,9 @@ Hydor keeps running sessions reachable even when your data folder has a long pat
 
 ## Start a session
 
-**New session** at the top of the sidebar opens the start page. Write what you want done in the message box, check the row of choices under it, and press Enter (or **Start**; on a phone, the round arrow). The session's page opens at once, with your message and the agent at work on it (**Working**).
+**New session** at the top of the sidebar opens the start page. Write what you want done in the message box, check the choices in it, and press Enter (or **Start**; on a phone, the round arrow). The session's page opens at once, with your message and the agent at work on it (**Working**).
 
-![The start page: the message box, and under it the row of choices Runs on, Model, Folder, Agent and Options](images/sessions-start.webp)
+![The start page with model, folder and Options inside the message box](images/sessions-start.webp)
 
 If the session can't start, its page says why, and **Back to the start page** puts your message (and what you attached) back in the box.
 
@@ -34,11 +34,11 @@ A moment after it starts, the session gets its title: a few words for what you a
 
 You can draft a follow-up while the session starts and send it when ready.
 
-The row under the message box holds **Runs on**, **Model**, **Folder** (or **Project**), **Agent** and, at its end, **Options**. On a phone each of them opens as a sheet from the bottom of the screen.
+In the message box, pick **Model** and the **Folder** or **Project**. On a desktop, the **Runs on** program picker sits just before **Model**. You can also use **Options → Runs on** on every device. On a phone these menus open from the bottom of the screen. Open **Options** for **Agent**, **Effort**, **Permissions** and the other settings.
 
 ### Pick the agent and its model
 
-**Runs on** lists every program you can use, side by side:
+**Options → Runs on** lists every program you can use, side by side. It also lets you choose where to run.
 
 - **Claude Code**: Anthropic's agent, with a Claude plan or an API key.
 - **Codex**: OpenAI's agent, with a ChatGPT plan or an API key.
@@ -89,7 +89,7 @@ Whether a session gets a new task folder by default depends on the agent: most s
 
 ### Pick an agent
 
-**Agent** sets who the session works as:
+**Options → Agent** sets who the session works as:
 
 - **General** (until you pick another; in a project that has an agent of its own, that agent).
 - **Researcher**, **Writer**, **Coder**, **Tutor**, **Planner**, **Analyst** or **App builder**.
@@ -99,9 +99,9 @@ Point at one to read what it does and which program and model it uses. Picking o
 
 ### Options: effort, permissions and more
 
-**Options** holds the rest. Its chip reads "Options", or names what you set away from the usual, such as "High effort · Plan · $5.00 cap". On a computer, its menu ends with a reminder: Shift+Tab in the message box switches permissions.
+**Options** holds **Runs on**, **Agent**, effort, permissions and more. Its chip reads "Options", or names what you set away from the usual, such as "High effort · Plan · $5.00 cap". On a computer, its menu ends with a reminder: Shift+Tab in the message box switches permissions.
 
-![The Options menu on the start page: Effort, Permissions, Confidential, Memory, Spending cap, Swarm, Goal, Research and Arena](images/sessions-options.webp)
+![The Options menu on the start page, with Runs on, Agent, Effort, Permissions and other settings](images/sessions-options.webp)
 
 - **Effort**: how hard the model thinks.
   - **Default** uses the model's own, then the levels the model offers: **Low** (fast, light reasoning), **Medium** (balanced), **High** (deeper reasoning), **Xhigh** (extra-deep reasoning), **Max** (maximum reasoning), and on some models **Minimal**, **None** or **Ultra**.
@@ -244,12 +244,12 @@ What you copy out of the session, or open or send from elsewhere yourself (a lin
 
 ### Attach files, point at files, use commands
 
-- **Attach files** (the **+** at the left of the box's bottom row), drop files on the message box, or paste pictures and files into it.
+- Choose **Attach files** in the **+** menu at the left of the message box. Where screen capture is unavailable, the attachment button opens the file picker directly. You can also drop files or paste them into the box.
   - A message carries up to 25 MB of files.
   - Pictures (PNG, JPEG, GIF, WebP) go to the model as images, up to 8 a message; other files (up to 20) are saved on this computer and listed at the end of your message, so the agent opens them.
   - Remove one with its × before sending.
   - Files you have attached wait in the box until you send them, even while you go to another page (reloading the page clears them).
-- **Attach a screenshot** (in the same **+** menu, on computers; where the browser can't take one, the **+** is a paperclip that attaches files): your browser asks which screen, window or tab, and one picture of it is attached.
+- **Attach a screenshot** is in the **+** menu when screen capture is available. Choose a screen, window or tab when the browser asks.
 - **@**: type @ and part of a file's name to list matching files in the folder; ↑ ↓ to move, Enter or Tab to insert it, Esc to close.
 - **/**: at the very start of the message, / lists the agent's commands and skills (Claude Code's), with what each does.
 - **&**: type & and part of a session's title to address the message to other sessions too; see [Address other sessions with &](#address-other-sessions-with-).
@@ -298,14 +298,19 @@ The box empties when the session starts: while the agent gets going, the arrow o
 
 ## Follow the work in a session
 
+Choose a session in the sidebar to open its conversation. On a phone, open **Menu** first. You can switch sessions while an agent is working. Each conversation keeps its own draft.
+
+To find a session, expand its project in the sidebar or use **Filter and group sessions**. To answer requests across sessions, open **Inbox**.
+
 ### The header
 
-At the top of a session you see its icon and title, its status and where it works.
+The header shows the session’s icon, title, status and folder. It also names the program running the session, such as Claude Code or Codex.
 
 ![The header of a finished session: its status with the files it changed, the folder, branch and model, Resume, Details with its added and removed lines, and the menu](images/sessions-header.webp)
 
 - **The agent's icon and the title** (double-click it to rename), and a lock for a [confidential session](#keep-a-session-confidential).
 - **A status**: **Working**, **Needs you**, **Ready**, **Starting**, **Building memory**, **Stopping**, or "Open in VS Code" for a session running elsewhere. Point at it for what to do next.
+  - You’ll see **Ready** once the agent has finished, including its commands, background jobs and any replies from subagents. The session stays active while Hydor delivers those replies and the agent handles queued messages. Messages on hold and jobs under **Servers** don’t keep it active.
   - Once its agent is no longer running, the status says how the work ended.
   - **Done**: its last turn finished (with "· 2 files made" or "· 3 files changed" when it made or changed files).
   - **Stopped**: you stopped it or it was cut off before it finished.
@@ -438,6 +443,7 @@ Agents write their replies for this app, not for a terminal, so a reply can hold
   - While the reply is still being written, it builds up in place ("Writing…" until it has something to show), and it comes alive once it is complete.
 - **Pictures**: photos from the web (a place, a product, a plant, an artwork) and pictures on this computer, fitted to the reply.
   - Click one to see it large, where **Edit** opens it in the picture editor ([Edit pictures and videos](/guide/library#edit-pictures-and-videos)).
+  - In a session, choose **Mark up** to draw on the picture. **Add to message** puts a marked copy and notes in your draft for review before sending. The original stays unchanged.
   - Several pictures in a row show as a grid, each with its description under it: two side by side, four two by two, more three to a row (two on a phone). Click any of a reply's pictures and the viewer holds all of them, with arrows to go from one to the next.
   - Screenshots of an app or a page come as one card instead, which you review beside the conversation ([Review an agent's changes to a web app](/guide/files-git#review-an-agents-changes-to-a-web-app)).
   - Pictures from the web come through this app's server, so the site that has them never sees your browser. One that can't be loaded shows as a link to it.
@@ -556,7 +562,7 @@ Click any step to open it. What you see depends on the step:
 - **A command**: the command, the folder it ran in, its exit code and how long it took, a copy button, and its output (**Load full output** when it was cut short).
   - A check that failed lists what failed first, up to eight and then "3 more" (tests by name, type and lint errors by file and line). Click one to scroll the output to its line and mark it for a moment.
 - **A file edit**: the diff (**Load the full diff** when it was cut short).
-- **A file read**: a link to the file and what was read.
+- **A file read**: a link to the file and what was read. Opening a read step for an image shows the file as it is now. Click it to enlarge.
 - **A web page**: its address and what was read from it.
 - **A task given to a subagent**: **Task given**, and what came back.
 - **Anything else**: what the agent sent and what came back.
@@ -573,17 +579,19 @@ Some work runs beside the conversation, and is listed above the message box with
 
 A session can have a **Plan**: the steps of the work, each with a state (**To do**, **Working**, **Done**, **Needs you** or **Failed**), a note where one helps, and the plan's earlier versions. It shows above the conversation, folded to one line ("Plan · 3 of 7 done", with the step the agent is on), and opens to its steps when you click it. Open it from the session's menu (⋯) → **Add a plan** or **Show the plan**.
 
-![The plan opened above the conversation: five steps with their states, a box to add a step, and the buttons for earlier versions and for clearing the plan](images/sessions-plan.webp)
+Open **Plan** to see the work in progress, any steps that need attention and what comes next. **Completed** shows all steps in their original order. **Notes** opens the plan’s notes, newest first. Both start folded so there’s room for the conversation.
 
-The agent does not have to do anything new for it to be there. Claude Code's to-do list and Codex's plan updates are copied into it as the agent writes them, and every agent can also read and write it with its own tools (`plan_get`, `plan_set`, `plan_step` and `plan_note`).
+![The open plan with the current step highlighted, upcoming steps and a count of completed steps](images/sessions-plan.webp)
+
+The agent does not have to do anything new for it to be there. Claude Code's to-do list and plan updates from Codex and Antigravity CLI are copied into it as the agent writes them, and every agent can also read and write it with its own tools (`plan_get`, `plan_set`, `plan_step` and `plan_note`).
 
 The app keeps the plan in its own database, outside the conversation, so it survives a compaction, a restart and a move to another account, and a [fork](#fork-a-session) has a copy of it.
 
 You can change it too:
 
 - **Edit the steps**: type a step under **Add a step** and press Enter.
-  - Click a step's words to reword them, press its round mark to pick another state, move it with the arrows, add a note to it with **+**, or remove it with **×**.
-  - The arrows, **+** and **×** show when you point at a step (always on a phone).
+  - Click the words of a step to change them or its round mark to choose another state.
+  - Open **More actions** (⋯) beside the step to add or edit a note, move the step or remove it. Moving a step shows the full plan so you can see its new position.
 - **Earlier versions**: the clock button lists what changed, who changed it and when, with **Go back to it** to put one back (as a new version). Every change by you or the agent makes one, and the last 60 are kept. The bin button clears the plan.
 - **Reaching the agent**: what you change reaches the agent with your next message, as a short note saying what changed and what the plan reads now; until then the plan says "Your changes reach the agent with your next message".
   - If the agent writes its to-do list from before your change, your changes stand, and `plan_set` shows it your version first instead of writing over it.
@@ -756,7 +764,7 @@ You can type while a turn runs. What Enter does then is set by **Sending while a
 - **Join the turn** (the default): Enter adds your message to the turn in progress, so the agent takes it into account right away. Ctrl+Enter (⌘Enter on a Mac) puts it in the queue instead.
 - **Wait for it**: Enter puts your message in the queue, to go out when the turn ends. Ctrl+Enter adds it to the turn instead.
 
-The message box says which: "Send a follow-up into the running turn" or "Queue a message for when this turn ends". On a touch screen the send button does what Enter would.
+The message box shows "Send a message now" or "Queue a message". On a touch screen the send button does what Enter would.
 
 Every agent supports joining a running turn, both follow-ups sent while it works and **Send now** on a queued message:
 
@@ -769,18 +777,20 @@ A message that went in while the agent worked shows "sent while working" under i
 
 ## Manage the queue
 
-Queued messages wait above the message box, numbered in the order they go out; one you queue shows there the moment you send it. One goes out each time a turn ends, by itself.
+**Message queue** starts folded above the message box. Its heading shows how many messages are waiting, when they’ll go out and a preview of the next one. Tap the heading to see all the messages. Opening the queue folds **Background work** and vice versa.
 
-![Two queued messages above the message box, each with its number, a handle to drag, and the buttons Send now, Edit and Remove](images/sessions-queue.webp)
+A message from another session shows its sender and a preview. Select the preview to read the whole message. You can send or remove a message from another agent. Only your own messages can be edited.
 
-- Drag a message by its handle to change the order.
-- **Send now** (the arrow): sends it at once, into the running turn.
-- **Edit** (the pencil): change its text, take attachments off, or add more (**Attach**, or paste or drop files). Enter saves, Esc cancels.
-- **Remove** (the bin): takes it off the queue; its attachments are deleted.
+![Message queue above the message box showing how many messages are waiting and which goes next](images/sessions-queue.webp)
+
+- Unless the queue is paused, the next message goes out when the turn ends. The numbers show the order. Drag a message by its handle to change it.
+- **Send now** sends only that message. If the agent is working, the message joins the current turn. If the queue is paused, the rest stay paused.
+- On your message’s row, choose **⋯ → Edit** to change the text or remove attachments. To add files, use **Attach**, paste them or drop them in. Enter saves, Esc cancels.
+- **⋯ → Remove** takes the message out of the queue and deletes its attachments.
 - A Hydor subagent's reply does not wait for the turn to end when the agent can take it in as it works ([How replies come back](/guide/research#how-replies-come-back)).
   - It shows with "goes in at the next step" until the agent has it, and **Remove** takes it back (Codex does not give it back).
   - Replies that do wait for the end of the turn go out together, in one message.
-- When you stop the agent, or the app restarts, the queue pauses: "The queue is paused (the agent was stopped, or the server restarted)." **Resume** lets the messages go out again as the agent becomes free.
+- When you stop the agent or the app restarts, the heading shows **Paused**. Choose **Resume queue** to send the messages in order as the agent becomes available.
   - Messages that agents send each other (a session's messages to its Hydor subagents, and their replies) don't pause for a restart: if the agent they wait for is still at work, a reply goes into its turn and the others go out when the turn ends.
   - A spending cap that is reached holds the queue too; raising the cap lets it go on.
 
@@ -815,7 +825,7 @@ These messages are also in [Settings → Scheduled tasks](/settings?s=tasks) wit
 
 The message box of a session has the start page's **Agent** and its three choices **Model**, **Effort** and **Permissions**, in one chip beside the **+** (it opens **Options**, a sheet from the bottom on a phone). The chip names the agent and the model, and the effort and permissions when they are not the usual; it turns amber while the agent may do anything without asking (**Bypass**, or Codex's **Full access**).
 
-Below them are the rest of the start page's options for this session, in the same order:
+The menu also has these settings for the session.
 
 - **Account**: another account takes the session over from your next message; shown when the agent has two or more accounts.
 - **Confidential** and **Arena**: shown as they are. Both are picked when a session starts, and a click says how to get the other.
@@ -867,10 +877,12 @@ Press Ctrl+F (⌘F) in a session. **Find in this session** looks through your me
 
 ## The details panel: changes, commands and info
 
-**Details** in the header opens a panel with three tabs. On a wide screen it sits beside the conversation and stays open as you move between sessions; on a narrower one it slides over the page; on a phone it opens only when you ask.
+**Details** in the header opens a panel with five tabs. On a wide screen it sits beside the conversation and stays open as you move between sessions. On a narrower screen it slides over the page. On a phone it opens only when you ask.
 
 ![The Info tab of the details panel: the agent, status, folder, branch and model, when it started, its activity, tokens, output speed and where it was started](images/sessions-details.webp)
 
+- **Output** lets you open files and pages from the session.
+- **Activity** shows recent messages and actions, newest first.
 - **Changes**: every file the session changed, the most changed first, with lines added and removed. Click a file for each edit's diff; **Open** opens the file.
 - **Commands**: every shell command the agent ran, newest first, with **All**, **Failed** and **Background** filters. Click one for its output.
 - **Info**: the facts about the session.
@@ -916,7 +928,7 @@ Once the turn is over, the Stop button stays, with its ring, for as long as back
 
 Point at Stop to see what it stops: "Stops this turn, 2 subagents and 1 background task", or "Stops 2 subagents". It stops all of that at once: the turn, each subagent that runs, and each background task that runs, and the ones those started in turn.
 
-- A Hydor subagent stopped this way does not report back to its parent, and a report that was already on its way waits in the parent's paused queue instead of waking it; press **Resume** to let the queue go.
+- A Hydor subagent stopped this way does not report back to its parent. A report already on its way waits in the parent’s paused queue instead of waking it. Press **Resume queue** to let it through.
 - Jobs the session started (with the `job` command, or runs of Experiments) and work its agent left running on its own (Hydor finds it by itself) keep it at work until they end: its row in the sidebar reads "Waiting on 2 jobs · step 1200/5000 · 6 min left" (or "Waiting on 3 runs · nDCG@10 0.412 ↑ · 38 min left"), and "Working · 1 in background" when a command of its own runs too. Stop does not stop them, so it does not show for them alone: stop them in **Jobs**.
 
 What you can do:
@@ -1208,13 +1220,14 @@ See [Rename, pin, snooze, settle, archive or delete](#rename-pin-snooze-settle-a
 
 ### The work tray
 
-The work tray above the message box is headed **Subagents and tasks**. It shows what needs you, what is running or waiting, what is idle, and what finished or failed.
+Above the message box, **Background work** shows how many items are running, waiting or failed. The waiting count includes queued jobs and subagents waiting for another session, a job or a reply.
 
-- Expand it to see subagents that need you or are waiting on dependencies before running and finished work. A quiet Hydor session shows **Idle** if Hydor has no recorded result and nothing is waiting. **Done** means its turn finished and no dependencies remain.
+- Tap the heading to see rows grouped by status, starting with work that needs you and work that failed. Tap a group to open or fold it. A Hydor session shows **Idle** if there’s no recorded result and nothing is waiting. **Done** means its turn finished and no dependencies remain.
 - Tap a subagent to open its session, or tap a task or job to see its output.
 - Open a linked reason to see the session that needs your answer, the job that is still running, or the session whose reply is needed. A missing dependency has no available record. A stale dependency has no usable result and no known way to progress, for example when a peer's turn ended without a reply. A dependency cycle means that the wait leads back to a session already waiting in the chain.
-- Where a row offers **Stop**, it stops that subagent or task. Stopping a task asks first. Use a job’s menu to stop it. **Stop all** stops the turn, subagents and background tasks.
-- Done and stopped work folds under a count while other work is present. If only finished work remains, opening the tray shows its rows directly.
+- Use **Stop** on a row, where available, to stop that subagent or task. Stopping a task asks for confirmation. To stop a job, use its own menu.
+- Choose **⋯ → Stop all** beside **Background work** and confirm to stop the current turn, subagents and any tasks Hydor can stop. Queued messages pause. Jobs keep running.
+- While work is active, idle, finished and stopped items start folded. Otherwise, you see their rows as soon as you open the tray.
 - A session open in VS Code or a terminal lists its tasks in the tray but cannot stop them.
 - Swarm and campaign members are shown on their board, not here.
 
@@ -1286,7 +1299,7 @@ At session start in a Git project, the agent also gets a short list of checked-o
 
 - **Ask for it any time**: agents also have a `sessions_at_work` tool that gives the same ranking on demand. It takes a few words to look for, every project instead of just this one, how many hours back to look (1 to 48, 3 by default), how many sessions to show (10 by default, 25 at most), or one session in detail: its plan, its requests and the files it changed in the last day.
 - **A warning before a clash**: when an agent changes a file that another session at work changed and hasn't committed, it is warned. Claude Code hears it just before the edit, Custom with the answer to the edit, and Codex and other agents with their next step that calls Hydor, or with the next message. Each file and other session is warned about once, and the edit is never blocked.
-- **Who is left out**: a [confidential session](#keep-a-session-confidential) is never told of, and neither are another person's sessions. A session's own Hydor subagents and its lead are left out (its subagents are covered by the **Subagents and tasks** tray and `child_sessions`), but other subagents of the same lead are included, since they share a checkout.
+- **Who is left out**: a [confidential session](#keep-a-session-confidential) is never told of, and neither are another person's sessions. A session's own Hydor subagents and its lead are left out (its subagents are covered by the **Background work** tray and `child_sessions`), but other subagents of the same lead are included, since they share a checkout.
 - **Always on**: there is no setting for it.
 
 ## Everything in the session's menu
@@ -1352,6 +1365,10 @@ Open this session’s **Terminal** or **Browser** to work beside its conversatio
 
 ## Ask an agent
 
+- “How do I attach a screenshot to a new session?”
+- “How can I see the image Antigravity CLI read?”
+- "What’s left in this plan, and which steps need my input?"
+- "How do I open the conversation behind a request in my inbox?"
 - "Start a Claude Code session in ~/code/blog in a new worktree that adds an RSS feed, with a $5 spending cap."
 - "Ask me when this session has spent $2, and again at $4."
 - "Which sessions finished since this morning? Settle the ones that are done and archive the ones from last week."
@@ -1379,7 +1396,7 @@ Open this session’s **Terminal** or **Browser** to work beside its conversatio
 - "Every weekday at 9, ask this session for the build status, until the end of the month."
 - "Which messages are waiting to be sent later in this session? Cancel the Monday one."
 - "What does the rotating ring on Stop mean?"
-- "Stop everything this session started: its subagents and its background tasks."
+- "After I use Stop all, how do I send one queued message and leave the rest paused?"
 - "Which subagent needs me, and which ones are waiting for another session or job?"
 - "Which of these subagents did Hydor start, and which did Claude Code?"
 - "Open the subagent that wrote the tests."
@@ -1407,6 +1424,7 @@ Open this session’s **Terminal** or **Browser** to work beside its conversatio
 - "Show why attention weights sum to 1, with the equations and a numerical example."
 - "Chart the Sales tab of my Shop numbers spreadsheet by month, one line per region, and keep it current."
 - "Why did my new session ask whether to build the project's memory first, and what happens if I choose Start now?"
+- "Why is my session still Working after the agent replied?"
 - "Can I read along in Hydor while a Codex session runs in VS Code?"
 - "Tell my Codex session that its training scripts are in a new folder now, and ask whether its jobs still run."
 - "Make a rule for every session: never push to main in algoprog/hydor."
@@ -1430,3 +1448,5 @@ A session remains working while its program has unfinished command items, even b
 - "Why could this session not create a private connection?"
 
 - "Why did this confidential session’s command report no network access?"
+
+- “How can I draw on this screenshot and send you the changes?”

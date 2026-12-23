@@ -32,13 +32,13 @@ An app holds everything a task needs except the details that change each time:
 - **The answer**: the fields of the result (a summary, a list, a table) that the agent fills in when it is done. An app without answer fields gives the agent's reply instead.
 - **Who does it**: the agent, its model or tier, its mode, and the tools it may use.
 
-Each time you run an app, Hydor starts a session with the filled-in task. The agent works through it from start to finish without stopping to ask you things: it makes sensible assumptions and says what they were. That one go is called a **run**. You can then ask for changes to the result, and the agent hands in an updated one.
+Each time you submit the form, Hydor starts a **run**. It can do one task or work through several steps. Some runs pause for an answer or approval. When the result is ready, you can ask for changes in the same run.
 
 Open the Apps page from the **Apps** tile on the rail, or go to [/apps](/apps). On a phone the sidebar is a drawer: open it first. You can also find any app, yours or ready-made, by typing its name in the search box (Ctrl+K, ⌘K on a Mac).
 
 ## Find your way around the Apps page
 
-On a computer the page has a column beside the rail, as Settings does. At its top are the Hydor logo, **New app** and **Hide sidebar** (Ctrl+B; **Show sidebar** brings it back). Under them are the places of the page, each with how many apps it holds and the open one marked.
+On a computer the **Library** column sits beside the rail. It shows the current section and app counts. At the top, **New app** opens the creation menu. **Hide sidebar** and **Show sidebar** (Ctrl+B) give you more space or bring the column back.
 
 ![The Apps page: the column of places on the left, the find box and your own apps on the right](images/apps-places.webp)
 
@@ -52,10 +52,8 @@ On a computer the page has a column beside the rail, as Settings does. At its to
 The places in the column:
 
 - **All apps**: the whole page, as described below.
-- **Pinned**, **Recently used** and **Your own apps**: each shows that part alone.
-  - **Pinned** and **Recently used** are there once they have something.
-  - **Your own apps** always is, with **Make an app**.
-- **Kinds**: a label over a row for each kind of app with its count (**Research**, **Planning**, **Shopping**, **Work**, **Writing**, **Learning**, **Build**, **Weather**, **Sports**, **Food**, **Fun**, **Lab** and so on, once there are two or more). A kind shows the apps of that kind, yours and the ready-made ones.
+- **Favorites** shows your pinned apps, **Recent** shows the ones you ran lately, and **Your own apps** shows the ones you made or added. All three are available even when empty.
+- **Categories** shows how many apps are in each category. Choose **Research**, **Planning** or another category to see your apps alongside the ready-made ones.
 - **Web apps**: the web apps you made or added ([A web app in plain words](#a-web-app-in-plain-words)).
 - **Connected apps**, after a line: the services every agent can use, connected once, with the keys they use ([Open Connected apps](/guide/connections#open-connected-apps)). Its row counts them.
 
@@ -66,42 +64,35 @@ The place is in the address, so a link opens it:
 - `/apps?place=web`
 - `/apps/connected`
 
-At the top of the page a row names the place at the left (**All apps**, **Pinned**, **Research**, **Connected apps**) and has the find box at the right. Beside it is what that place has: the sort of **Your own apps**, or **Latest runs** of **Recently used**. Picking another place empties the find box.
-
-In a narrow window and on a phone there is no column. The page is headed **Apps**, with two tabs, **Agent apps** and **Connected apps**, each counting what it has. **New app** is at the top of **Agent apps**, and the kinds are chips under the row with the title.
+On a phone or in a narrow window, use the menu below **Apps** to switch between the same sections, including **Web apps** and **Connected apps**. **New app** stays at the top.
 
 **All apps**, from the top down (the other places show their part alone, under the same row):
 
-- **Find an app: weather, recipes, a trip…**: a box that finds any app as you type, by its name, its kind or what it does.
+- Search the current section by task, name, category, question, result field or page title. Switching sections clears the search. In **All apps**, search covers the entire library.
   - Every word you type must fit somewhere, and a plural finds its singular: "recipes" finds a recipe app.
   - It looks among yours, the ready-made ones, those you uninstalled and the building blocks, the best fit first.
   - Enter opens the first; Esc clears the box.
-  - It sits at the right of the row with the page's title (**All apps**, or the place you picked), and stays at the top as the page scrolls.
-  - On a kind's place it finds among that kind's apps; on the others, among all of them.
-  - Without the column, under it, a chip for each kind of app shows how many it has (**All** first, then the ready-made apps' kinds), to show one kind.
-- **Pinned**: the apps you use most, as big tiles in the order you put them, each a tap from opening.
+- **Favorites** appears first. Select **Use** to open an app’s form or page. Select the pin in the top right of a tile to add or remove that app from your favorites.
   - **Pin to the top**, in an app's card's **More** (⋯) or in the **More** menu of its own page, puts it here, and **Unpin** there takes it off.
   - Drag a tile to move it (on a phone, press and hold it first), or use the tile's **More** (⋯): **Unpin**, **Move left** and **Move right**.
   - Up to 12 apps; the app keeps them, so every device shows the same ones.
-- **Recently used**: the apps you ran lately, each once, the latest first (up to 8).
+- **Recent**: the apps you ran lately, each once, the latest first (up to 8).
   - It counts runs from their form, from their own page or screen, or run for you by an agent in a chat.
   - Each card says what it was last asked, how that run stands and when.
   - Its buttons: **Open the result** (an app with a view of its own opens on its page), **Answer it** while it waits for you, **Follow it** while it works, or **Open the run** when it failed or stopped; and **Run again**, which opens its form filled in with the same answers.
   - **Latest runs**, beside the title, unfolds your latest runs (up to six) as a list. Before you have used an app, they are the part, under that name.
   - Runs from rows of a CSV and from public pages stay out of that list, under their own app. So do those of an app that opens on its own page (Explore), which shows its latest there.
-  - Until you pin one, a line says to pin the ones you use most from their ⋯ menu.
-- **Start with**: before you have run any app, four ready-made ones most people use (**Weather outlook**, **Trip planner**, **Cook with what you have** and **Compare products**), each a click from its form, with a line on what apps are and **Learn more** ([What an app is](#what-an-app-is)).
-- **Your own apps**: the ones you made or installed from a file, with how many, and the **Make an app** tile, which opens [What do you want to make?](#choose-what-to-make). From four apps of yours, the button beside the title sorts them **Most used**, **A to Z** or **Newest**; this device remembers your choice.
-- **Ready-made apps**: the ones that come with Hydor, installed, under their kinds (**Research**, **Planning**, **Shopping**, **Weather**, **Sports**, **Food**, **Fun** and the rest): run one, or make it yours to change it.
+- **Start with** offers up to four installed apps before your first run, including **Weather outlook** and **Trip planner**. Apps already in **Favorites** stay there. **Learn more** opens [What an app is](#what-an-app-is).
+- **Your own apps** shows what you made or installed from a file. You can also [choose what to make](#choose-what-to-make). From four apps of yours, the button beside the title sorts them **Most used**, **A to Z** or **Newest**. This device remembers your choice.
+- Ready-made apps are grouped by what you want to do, such as **Plan a trip or a day out**. Use the categories in the library to narrow the list. Each card previews the pages you can open in its result.
 
 Every card, yours too, is the same size. It shows:
 
 - its icon, name and what it does;
-- what it asks for (its form's questions, or **Ready to run**);
 - small marks (point at one for its words): its answer opens in a view of its own, with maps, charts and tables; it works in chats, so you can ask for what it does in any session and the agent runs it there; it needs a key the app does not have yet; **Public** when its public page is open;
 - **Not installed** or **Building block** where that is so, and when it last ran.
 
-Its **More** (⋯, at its top right; on a computer it shows when you point at the card) has **Open**, **Pin to the top** (or **Unpin**) and **Download as a file**. When nothing matches what you typed, the page says "No app does that yet", with **Describe it to an agent**, which starts the App builder with your words.
+Open **More** (⋯) at the bottom right to see the form questions and the actions **Open**, **Pin to the top** or **Unpin**, and **Download as a file**. If a search in **All apps** finds nothing, **Describe it to an agent** starts the App builder with your words.
 
 Below them:
 
@@ -169,7 +160,7 @@ These come with Hydor, installed: they are among **Your apps** from the start, a
   - Its view has **Overview** (the objectives, and the materials to tick off as you get them ready), **Timeline** (the lesson as one strip, each activity as wide as its minutes, then each activity), **Support and checks** and **Whole plan** (with **Copy the plan**).
   - **Taught in** sets the language of the lesson, its handouts and the headings of the plan (left empty, it is your own language). **Learners**, **Length in minutes**, **Setting**, **What you have to work with** and **Taught in** start from your last answer.
 - **Podcast Studio**: a podcast-style conversation of two speakers about what a project's sources say, from 2 to 15 minutes, to listen to in Hydor or download as an MP3.
-  - With the included **Podcast Studio** plugin, it reads notes, text and web pages in the selected project's `podcast/` folder, or uses that project's own indexed knowledge. Indexed knowledge excludes shared and member projects. A blank topic samples passages across the project's indexed documents; long files contribute limited excerpts. The script uses only these sources, and generation stops if none are usable.
+  - With the included **Podcast Studio** plugin, Hydor reads `.txt`, `.md`, `.html`, PDF, Office and OpenDocument files in the selected project's `podcast/` folder. Before you choose **Run**, you can see the readable file count and text size. This check makes no model calls. The writer gets the full text when it fits. For longer material, the helper model reads it in parts and makes notes for your topic, which takes extra model calls. There is no total character limit. File count and size limits still apply. **Sources used** and the script review list any files Hydor could not read or condense and explain why. The episode continues with the rest unless none are usable. Indexed knowledge still uses selected excerpts and excludes shared and member projects.
   - You choose the **Length** (2, 3, 5, 10 or 15 minutes), **Who it is for** (from children aged 6 to 9 to researchers), **Liveliness (0 to 10)** (0 is a calm, plain talk, 3 friendly and natural, 6 lively with friendly disagreement, 10 very animated), the **name** and the **voice** of each speaker (the 30 voices of Gemini TTS, each with its gender; a name left empty is picked by chance to suit the voice) and whether to **Make the audio too**.
   - You review the complete script before approving audio. With your approval, or when **Approve the script automatically** is on, its exact lines, voices and delivery instructions are sent to Gemini TTS through OpenRouter, which may cost money. Source documents are never sent to TTS.
   - A long episode is made in parts of about 25 lines and joined into one MP3, always in the same two voices.
@@ -254,14 +245,14 @@ They write in the language you use:
 - **Savings plan**: how to reach a savings goal by a date: what to put aside each month with the interest added, the balance growing on a chart, and when you would get there saving 20% more or less.
   - Give the currency as a symbol or a code (EUR).
   - Its view has **The plan** (**Save 50 more a month** or **Save 50 less**, when you gave an amount), **Month by month** (the milestones and every month) and **Tips**.
-- **Chart my data**: a spreadsheet, a CSV or numbers you paste, turned into up to three charts of the kind that suits them, with what they show in a few sentences.
+- **Chart my data**: a spreadsheet, a CSV or numbers you paste, turned into up to three charts, with what they show in a few sentences. It flags when analysis uses only the first 2,000 rows or a chart displays only the first 300 points.
   - Numbers are read the way their column writes them ("12,5", "1.234,56", "1,234.56") and dates in your language.
   - Its view has **Charts**, **What the data shows** (each finding, to copy) and **The data** (its columns summed up, and **Ask another question of this data**).
 - **A topic as a timeline**: any topic as a timeline, read from Wikipedia: its key moments with dates (up to thirty **In depth**), its eras and the story in short.
   - Its view has **The timeline** (show one strand; **Quiz me on it** starts a quiz on the topic) and **On a chart** (the moments by year, the turning points bigger, and the eras).
 - **Explore a place**: what is around any place (a city, a district or a landmark), on a map.
-  - The kinds of place you name under **What you like** (dog parks, cafés, playgrounds…) come first, from OpenStreetMap, then the best-known sights from Wikipedia and Wikidata, then museums, parks and landmarks, with a picture and a line each, the best for you picked out and put in walking order. Name nothing and it works from the sights alone.
-  - Its view has **The walk** (the stops numbered and joined on the map, each to mark seen; **The weather there**) and **Everything around** (show one kind).
+  - The kinds of place you name under **What you like** (dog parks, cafés, playgrounds…) come first, from OpenStreetMap, then the best-known sights from Wikipedia and Wikidata, then museums, parks and landmarks, with a picture and a line each, your picks ordered by straight-line distance from one stop to the next. Name nothing and it works from the sights alone.
+  - Its view has **Stops** (the stops numbered and joined on the map, each to mark seen; **The weather there**) and **Everything around** (show one kind).
 
 **The apps for research and the lab**
 
@@ -377,14 +368,14 @@ Its own page says "You uninstalled it", with **Install** too.
 
 ## Run an app
 
-1. Open the app from the Apps page or the search box. Its page says what it does at the top, with **Your answers** (its form) under it, and beside them (under them on a phone) the parts listed below.
-2. Fill in the form. Questions marked with a red **\*** are needed.
+1. Open an app. Start with the main questions. **More options** shows the other settings and summarizes your choices.
+2. Fill in the questions marked with a red **\***. Where available, pick an example to fill blank answers, then edit them. The form points out missing sources, reversed dates or numbers outside the allowed range.
 3. Check the line under the form: it says who runs it, such as "Claude Code · Sonnet · high effort · Auto". On a ready-made app, **Change** shows the pickers (see below); on your own, change it with **Edit**.
 4. Press **Run**. The run's page opens and follows the work live.
 
-![A ready-made app's page: its form on the left, and what you get, where agents can use it, its latest runs and how it works on the right](images/apps-form.webp)
+![A ready-made app with a preview of its result pages, the main questions and More options](images/apps-form.webp)
 
-Beside the form (under it on a phone) the page shows:
+The app page also shows the following details above or below the form.
 
 - **What you get**: the pages its answer opens in, or its answer fields.
 - **In your sessions**: whether agents may run it for you (see [Have an agent run an app for you](#have-an-agent-run-an-app-for-you)).
@@ -590,7 +581,7 @@ The run's page shows the app's name, the answers it was given in a line ("Lisbon
 
 ![A finished run: where it came from, the status card, and the result in the app's view](images/apps-run.webp)
 
-The status card at the top says where it stands:
+The status line shows how the run is going. If an update fails, the last result stays visible with a warning. Retry to check for changes. A run that must return specific fields needs a valid answer to finish successfully.
 
 - **Waiting its turn**, **Starting…**, or **Working** with the time so far. While it works, you see its latest steps ("Searched the web", "Read a page", "Updated the plan") and the start of what the agent said last.
 - **It needs your approval in the session** or **It has a question for you in the session**: the agent is waiting for you. Open the session to answer; approvals also show in [the inbox](/inbox).
@@ -609,7 +600,7 @@ flowchart LR
 
 When an app with steps could not have something it looked for (a site that keeps programs out, a service limiting requests), a quiet line under it says so, such as **3 things could not be had**, folded: a click opens the list (see [When the web lets a step down](#when-the-web-lets-a-step-down)).
 
-Below it comes the result. An app with a view shows it there (see [Its view](#its-view)); **Plain answer**, in the status card, shows it as the plain card and tables instead, and **Its view** goes back. Without a view:
+A finished run opens on its result. For an app with [its own view](#its-view), choose **Plain answer** to read the fields and tables, then **App view** to switch back. Without a view, the result uses these formats.
 
 - Short answer fields (text, numbers, dates, links, yes or no) sit together in one card.
 - Long text, lists and tables each get a card under their heading. Long text has a **Copy** button; tables have **Copy** and **CSV** (a download), and a column of pictures shows them small (a click opens one large).
@@ -640,7 +631,7 @@ An app's view is made for its answer: pages that show it in elements of their ow
 
 ![The Trip planner's Day by day page: a timeline where each morning, afternoon and evening can be ticked off](images/apps-view.webp)
 
-- **Pages**: the tabs at its top; the first opens first. Some pages open from a click (a day of a trip, a product) and have a way back at their top.
+- **Pages** open from the tabs at the top. Use the arrow keys to switch tabs, Home for the first and End for the last. A detail page, such as a day of a trip, has a way back at the top.
 - **Ticks and choices**: what you tick off (a booking made, an action done) stays with the run, on every device; filters and picks (a topic, an owner) last while the page is open.
 - **Buttons that run it again**: **Relaxed** or **+ One more day** on a trip, **Formal** on a letter, a box of new questions about the same document. Each asks first, then starts a new run with your other answers as they were (its files too) and opens it.
 - **Buttons that start another app**: **Research** on a news story or a trip's area, **Dig deeper** on a finding: each asks first, then starts that app's run and opens it.
@@ -664,7 +655,7 @@ A run is not final. At the foot of the run's page, a box says **Ask for a change
 
 ![The box at the foot of a run's page, with a change typed in it](images/apps-followup.webp)
 
-1. Type what to change: "Make day 2 less packed", "Add a column for opening hours", "Shorter, and warmer".
+1. Type what to change, such as "Make day 2 less packed". On a ready-made app you can also select a suggested change and edit it before sending.
 2. Press Enter, or the arrow button. Shift+Enter starts a new line. On a phone Enter starts a new line: tap the arrow to send.
 
 The follow-up goes to the run's session. The agent does the work and hands in what changed: the parts it leaves out stay as they were, and the result on the page updates.
@@ -739,11 +730,11 @@ Ready-made apps have no Runs tab: find their runs under **Latest runs** on the A
 There are four ways to start:
 
 - **From scratch**: **New app** → **Start from scratch** on the Apps page, or go to [/apps/new](/apps/new).
-- **By describing it**: on the Apps page (or the New app page), write what it should do under **Describe an app, and an agent makes it** and press **Make it**.
-  - The box has two lines that grow as you write; Enter makes it, Shift+Enter starts a new line.
+- **By describing it**: on the New app page, choose **Describe it**. Say what you will give the app and what you want back, or edit an example. Press **Start a session**.
+  - Enter starts the session. Shift+Enter starts a new line. Switching to **Build by hand** keeps your description and your manual draft separate.
   - A session starts at once as the **App builder** ([Agents](/guide/agents)) and opens, with your words as its first message, on the program and permissions you picked last. The App builder thinks with **Best** (see [Tiers](/settings?s=models&find=Tiers)).
   - **No app does that yet**, when a search on the Apps page finds nothing, starts one the same way with what you searched for.
-  - **New app** → **Describe it to an agent** opens the start page with the App builder picked, for you to write the message there.
+  - **New app** → **Describe it to an agent** opens **Describe it** directly.
   - Before it makes anything, the App builder reads the ready-made apps closest to yours and shows a sketch of the app (see [The sketch](#the-sketch)). Once you say to build it, it makes the app, tries it and hands it over.
 - **From a ready-made app**: open it and press **Make it mine** (on a phone, **Edit**).
 - **From a session that went well**: under the agent's last reply of a turn in which it used a tool or showed a card, press **Do this again…** (the circling arrows, beside **Read aloud**) → **Make it an app**. Or, in the session's menu (⋯), **More** → **Save as an app**, which starts from the latest turn.
@@ -775,13 +766,13 @@ You can also ask an agent in any session to make an app for you (see [Ask an age
 
 You can change it under **Who does it** (see [Who does it](#who-does-it)).
 
-The builder opens under the title **New app**: its icon, name and description on top (click the name or the description to change it), then its parts as tabs.
+In **Build by hand**, click the name or description to change it. Choose any section to edit. On a wide screen each section shows a summary, such as the number of questions or the selected agent.
 
 ![The builder on a saved app: the tabs What it does, Form, Answer, Design, Examples and Settings, and the form with its preview](images/apps-builder.webp)
 
 - The tabs are **What it does** first, then **Form**, **Answer**, **Design**, **Examples** and **Settings**.
 - **Settings** holds who does it, its tools, its limits, what it keeps, whether it answers in the person's language, whether it is a block, and, once saved, its folder and versions, each folded to a line that says how it is set until you open it.
-- Every tab is as wide as the others; on a computer the tabs stay at the top as you scroll, and on a phone they show in two rows.
+- The sections sit on the left on wide screens and above the editor in narrow windows. Use the buttons below each section to move back or forward.
 - On a wide screen, **Form** and **Answer** have a **Preview** beside them that changes as you type: the form as the app's page asks it, and a made-up answer as a run shows it.
 
 Fill them in, try it with **Test run**, then press **Create**. The app's page opens, ready to run.
@@ -1247,8 +1238,8 @@ Once a run with steps has ended, each of its steps has **Run again from here** (
 
 Sites and services do not always answer: some limit how often they may be asked, some are down or slow for a moment, and some pages keep programs out. An app's steps (a **Use a tool** step, and `ctx.tool` in a program) meet that as well as they can; agents in their sessions decide for themselves.
 
-- **Tried again**: a call that fails in a way that may pass (a service limiting requests, one down or slow for a moment, a connection that dropped) is tried again, three tries in all, after the wait the service asks for, else about a second and then three.
-  - One call never waits more than 20 seconds.
+- **Tried again**: a read that fails in a way that may pass (a service limiting requests, one down or slow for a moment, a connection that dropped) is tried again, three tries in all, after the wait the service asks for, else about a second and then three.
+  - One call never waits more than 20 seconds. If a restart interrupts a tool that might change something, check whether it took effect before running it again. Hydor stops the run when the outcome is unknown.
   - One that cannot work (a page that is not there, a key that is missing, a request the service refused) is not tried again.
 - **Not too often**: calls to a service that asks for it are spaced out, for all your apps and runs at once: Semantic Scholar and OpenStreetMap's Nominatim once a second, arXiv once every three seconds. When a service says to wait, every run waits for it.
 - **Not twice**: a page read, a web search or a request that only fetches is kept for five minutes (a day for places and encyclopedia articles), so the buttons of a view that run the app again don't ask the same thing again. A **Use a tool** step can keep its answer longer, or not at all.
@@ -1632,6 +1623,8 @@ Changes to a web app’s **hydor.json** take effect when you next open its page 
 
 Agents in Hydor can make and run apps for you through its API, with your OK on a card. For example:
 
+- "Find the app that can map a three-day trip. Plan my Lisbon weekend and group nearby stops to cut travel time."
+- "Use Podcast Studio to draft a script from my podcast/ folder and show me any files it skipped. Estimate the readable text before running."
 - "Make an app called Weekly report that asks for a project and a date range, and answers with a summary and a table of what changed."
 - "Make me an app that tells me the best beach days this week near a town I name." (the App builder shows a sketch first, and builds it when you say so)
 - "Make me a web app for my bike shop where customers book repairs and pay a deposit." (if you do not say which kind, the agent can show the kinds on a card, and then a sketch before anything is made)

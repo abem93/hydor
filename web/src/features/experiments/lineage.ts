@@ -34,14 +34,19 @@ export function nest<T extends Nestable>(list: T[]): { tops: T[]; kids: Map<stri
   return { tops: list.filter((e) => !under(e)), kids };
 }
 
-/** An experiment with those built on it (and on them), each with how deep it is, the parent first. */
-export function branch<T extends Nestable>(e: T, kids: Map<string, T[]>, max = 4): { e: T; depth: number }[] {
+/** Depth only affects indentation. Even long research chains stay reachable. */
+export function branch<T extends Nestable>(e: T, kids: Map<string, T[]>, max = 2): { e: T; depth: number }[] {
   const out: { e: T; depth: number }[] = [];
-  const walk = (x: T, depth: number, path: Set<string>) => {
-    out.push({ e: x, depth });
-    for (const c of kids.get(x.group) ?? []) if (!path.has(c.group) && depth < max) walk(c, depth + 1, new Set([...path, c.group]));
-  };
-  walk(e, 0, new Set([e.group]));
+  const seen = new Set<string>();
+  const stack = [{ e, depth: 0 }];
+  while (stack.length) {
+    const row = stack.pop()!;
+    if (seen.has(row.e.group)) continue;
+    seen.add(row.e.group);
+    out.push(row);
+    const next = kids.get(row.e.group) ?? [];
+    for (let i = next.length - 1; i >= 0; i--) stack.push({ e: next[i], depth: Math.min(max, row.depth + 1) });
+  }
   return out;
 }
 

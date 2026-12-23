@@ -32,7 +32,7 @@
           "required": ["transport", "url"],
           "properties": {
             "transport": { "enum": ["http", "sse"], "description": "http: Streamable HTTP. sse: the older HTTP with server-sent events." },
-            "url": { "type": "string", "pattern": "^https://", "description": "May hold {{FIELD}} placeholders for fields that are not secret." }
+            "url": { "type": "string", "pattern": "^(https://|http://(localhost|127[.]0[.]0[.]1):[0-9]+/)", "description": "Only loopback editor connections may use HTTP. May hold {{FIELD}} placeholders for fields that are not secret." }
           }
         },
         {

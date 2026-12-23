@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parentPort, workerData } from 'node:worker_threads';
 import { openDb } from '../db.ts';
+import { RETIRE_SESSION } from '../sessionFacts.ts';
 import { ClaudeParser, claudeCost } from '../history/claude.ts';
 import { CodexParser } from '../history/codex.ts';
 import { AcpParser } from '../history/acp.ts';
@@ -159,11 +160,11 @@ const upsert = db.prepare(`
   insert into sessions (key, agent, id, path, size, mtime, offset, head, parse_version, state, cwd, git_branch, title,
     first_prompt, last_prompt, model, source, cli_version, created_at, updated_at, user_msgs, assistant_msgs, tool_calls,
     commands, bg_commands, files_changed, lines_added, lines_removed, turns, tokens_in, tokens_out, tokens_cached,
-    cost_usd, gen_ms, work_ms, parent_key, hidden, bg_tasks, cost_at, calls)
+    cost_usd, gen_ms, work_ms, parent_key, hidden, bg_tasks, cost_at, calls, acp_agent)
   values (@key, @agent, @id, @path, @size, @mtime, @offset, @head, @parse_version, @state, @cwd, @git_branch, @title,
     @first_prompt, @last_prompt, @model, @source, @cli_version, @created_at, @updated_at, @user_msgs, @assistant_msgs,
     @tool_calls, @commands, @bg_commands, @files_changed, @lines_added, @lines_removed, @turns, @tokens_in, @tokens_out,
-    @tokens_cached, @cost_usd, @gen_ms, @work_ms, @parent_key, @hidden, @bg_tasks, @cost_at, @calls)
+    @tokens_cached, @cost_usd, @gen_ms, @work_ms, @parent_key, @hidden, @bg_tasks, @cost_at, @calls, @acp_agent)
   on conflict(key) do update set
     agent = excluded.agent, id = excluded.id, path = excluded.path, size = excluded.size, mtime = excluded.mtime,
     offset = excluded.offset, head = excluded.head, parse_version = excluded.parse_version, state = excluded.state,
@@ -175,7 +176,7 @@ const upsert = db.prepare(`
     lines_removed = excluded.lines_removed, turns = excluded.turns, tokens_in = excluded.tokens_in,
     tokens_out = excluded.tokens_out, tokens_cached = excluded.tokens_cached, cost_usd = excluded.cost_usd, gen_ms = excluded.gen_ms, work_ms = excluded.work_ms,
     parent_key = excluded.parent_key, hidden = excluded.hidden, bg_tasks = excluded.bg_tasks,
-    cost_at = excluded.cost_at, calls = excluded.calls`);
+    cost_at = excluded.cost_at, calls = excluded.calls, acp_agent = excluded.acp_agent`);
 const delChunks = db.prepare('delete from chunk_text where key = ?');
 const addChunk = db.prepare('insert into chunk_text (key, kind, ts, text) values (?, ?, ?, ?)');
 const delActivity = db.prepare('delete from activity where key = ?');
@@ -278,6 +279,7 @@ async function indexFile(f: FileRef): Promise<string | null> {
     upsert.run({
       key,
       agent: f.agent,
+      acp_agent: parser instanceof AcpParser && typeof parser.summary.acpAgent === 'string' ? parser.summary.acpAgent.trim() || null : null,
       id,
       path: f.path,
       size: f.size,
@@ -399,7 +401,7 @@ async function pass(initial: boolean) {
       return !!k && restore(p, k);
     });
     if (gone.length && files.length) {
-      const retire = db.prepare('insert or replace into retired (key, cwd, model, acp_agent) select s.key, s.cwd, s.model, a.acp_agent from sessions s left join app_sessions a on a.key = s.key where s.key = ?');
+      const retire = db.prepare(RETIRE_SESSION);
       db.transaction(() => {
         for (const r of gone) {
           retire.run(r.key);

@@ -6,6 +6,7 @@
 // overlay shows the agent's pointer over the real one (the pointer glides to each place; a ripple on each click, the
 // keys and words beside it). Keys are the system's (cmd on a Mac, ctrl and win elsewhere); the app's Esc, which stops
 // the agent, is let go while the agent itself presses Escape.
+import { setTimeout as sleep } from 'node:timers/promises';
 import type { ComputerSystem } from '../../shared/computer.ts';
 import type { Agent } from '../../shared/types.ts';
 import { tellDesktop } from '../desktop.ts';
@@ -13,7 +14,7 @@ import type { RunCtx, RunTool, ToolOutput } from '../features/types.ts';
 import { actionSignal, beginInput, exclusive, finishInput, hooks, markActive, mayUse, releaseInput, thisHere, wasStopped, type InputLease } from './access.ts';
 import { readyControls, withoutEsc } from './glow.ts';
 import type { Machine, Shot } from './machine.ts';
-import { ACTION_NAMES, describe, KEYMAPS, marksFor, opsFor, parseInput, pressesEscape, showFor, toPicture, type Action, type Geometry, type Show } from './plan.ts';
+import { ACTION_NAMES, describe, KEYMAPS, marksFor, opsFor, parseInput, pressesEscape, repaintMs, showFor, toPicture, type Action, type Geometry, type Show } from './plan.ts';
 import { nextStep, saveStep } from './steps.ts';
 
 /** What runs on the computer, the system's machine unless the tests put stand-ins here. */
@@ -36,9 +37,26 @@ const systemHere = (): ComputerSystem => hooks.system() ?? 'mac';
 const geos = new Map<string, Geometry>();
 export const forgetGeometry = (key: string) => geos.delete(key);
 
-/** A moment for the screen to show what an action did, before the screenshot after it. */
-const SETTLE_MS = Number(process.env.HYDOR_COMPUTER_SETTLE_MS) || 700;
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const SETTLE_MS = Number(process.env.HYDOR_COMPUTER_SETTLE_MS);
+
+/** A launch can just switch to an existing window. Check locally, without taking pictures.
+ * App names can differ from process names. If we can't confirm focus, look before typing. */
+async function waitForApp(name: string, signal: AbortSignal): Promise<boolean> {
+  const normalize = (s: string) => s.toLowerCase().replace(/\.(app|exe)$/, '').replace(/\s/g, '');
+  const wanted = normalize(name);
+  const until = Date.now() + 1200;
+  let focused = false;
+  for (const ms of [100, 120, 180, 300, 500]) {
+    await sleep(Math.min(ms, Math.max(0, until - Date.now())), undefined, { signal });
+    const { info } = await machine.drive([{ op: 'info' }], signal);
+    // A launch can briefly focus an app while its window is still coming forward.
+    const matches = !!info?.app && normalize(info.app) === wanted;
+    if (focused && matches) return true;
+    focused = matches;
+    if (Date.now() >= until) break;
+  }
+  return false;
+}
 
 /** The screenshot in words: its size, what it shows, the app in front and the pointer. */
 function screenLine(s: Shot): string {
@@ -102,6 +120,7 @@ async function act(ctx: RunCtx, input: Record<string, unknown>): Promise<ToolOut
   if (no) return { text: no, isError: true };
   const run = actionSignal(ctx.key, ctx.signal);
   const lines: string[] = [];
+  let pause = '';
   // The screenshot the actions' coordinates are pixels of, and what was done, for the marks on the picture after.
   const before = geos.get(ctx.key);
   const done: Action[] = [];
@@ -109,8 +128,9 @@ async function act(ctx: RunCtx, input: Record<string, unknown>): Promise<ToolOut
   try {
     if (run.signal.aborted) throw new Error('Stopped');
     markActive(ctx.key, titleOf(ctx));
-    await exclusive(async () => {
+    const shot = await exclusive(async (): Promise<Shot | null> => {
       await readyControls(run.signal);
+      if (run.signal.aborted) throw new Error('Stopped');
       // The actions in runs of the driver's steps; apps opened, and the agent's own Escape, between them.
       let batch: Action[] = [];
       const flush = async () => {
@@ -137,8 +157,13 @@ async function act(ctx: RunCtx, input: Record<string, unknown>): Promise<ToolOut
           await flush();
           if (run.signal.aborted) throw new Error('Stopped');
           const opened = await machine.openApp(a.app, run.signal);
-          lines.push(describe(typeof opened === 'string' && opened ? { ...a, app: opened } : a));
-          await sleep(1200);
+          const app = opened || a.app;
+          lines.push(describe({ ...a, app }));
+          done.push(a);
+          if (!(await waitForApp(app, run.signal)) && done.length < parsed.actions.length) {
+            pause = 'Could not verify the app in front. Stopped before the remaining actions. Check the screen before continuing.';
+            break;
+          }
         } else if (pressesEscape(a, km)) {
           // Esc stops the agent when the user presses it: the app lets go of it while the agent does.
           await flush();
@@ -147,22 +172,18 @@ async function act(ctx: RunCtx, input: Record<string, unknown>): Promise<ToolOut
         } else batch.push(a);
       }
       await flush();
+      if (!parsed.screenshot) return null;
+      // Keep the action and its picture together, even if two tool calls arrive together.
+      const delay = Number.isFinite(SETTLE_MS) && SETTLE_MS >= 0 ? SETTLE_MS : repaintMs(done);
+      if (delay) await sleep(delay, undefined, { signal: run.signal });
+      if (run.signal.aborted) throw new Error('Stopped');
+      return machine.screenshot(run.signal);
     });
     if (run.signal.aborted) throw new Error('Stopped');
-    let shot: Shot | null = null;
-    if (parsed.screenshot) {
-      await sleep(SETTLE_MS);
-      if (run.signal.aborted) throw new Error('Stopped');
-      shot = await exclusive(() => {
-        if (run.signal.aborted) throw new Error('Stopped');
-        return machine.screenshot(run.signal);
-      });
-      if (run.signal.aborted) throw new Error('Stopped');
-      geos.set(ctx.key, shot.geo);
-    }
+    if (shot) geos.set(ctx.key, shot.geo);
     const n = nextStep(ctx.key);
     if (shot) saveStep(ctx.key, n, shot.jpeg, marksFor(done, before, shot.geo));
-    const text = [`Computer step ${n}:`, ...lines.map((l, i) => `${i + 1}. ${l}.`), shot ? screenLine(shot) : 'No screenshot after it (screenshot: false).'].join('\n');
+    const text = [`Computer step ${n}:`, ...lines.map((l, i) => `${i + 1}. ${l}.`), pause, shot ? screenLine(shot) : 'No screenshot after it (screenshot: false).'].filter(Boolean).join('\n');
     return { text, ...(shot ? { images: [{ data: shot.jpeg.toString('base64'), mimeType: 'image/jpeg' }] } : {}) };
   } catch (e) {
     // A stop or a failure part way: no button or key left held down.
@@ -240,7 +261,7 @@ export function computerTools(ctx: RunCtx): RunTool[] {
       name: 'computer_act',
       description: [
         `Use ${t.name}’s mouse and keyboard like a person at it: in desktop apps, or for what your browser tools cannot do (for websites, use the browser_* tools when you have them).`,
-        'One action, or several in steps (up to 10, done in order), then a new screenshot (screenshot: false leaves it out).',
+        'Group predictable actions in steps (up to 10), with one final screenshot. Stop the batch before an uncertain change, dialog or decision. Use screenshot: false only if no visual check is needed.',
         'Actions: left_click, double_click, triple_click, right_click, middle_click (coordinate; text: keys to hold), mouse_move (coordinate), left_click_drag (start_coordinate to coordinate), left_mouse_down, left_mouse_up,',
         `scroll (coordinate, scroll_direction, scroll_amount), type (text), key (text: ${t.keys}…; ${deleteKeys}), hold_key (text, duration), wait (duration), cursor_position, open_app (app).`,
         `Examples: {"action":"left_click","coordinate":[640,400]} · {"steps":[{"action":"open_app","app":"${t.apps}"},{"action":"key","text":"${t.shortcut}"},{"action":"type","text":"Shopping list"}]}.`,
@@ -274,7 +295,7 @@ export function computerInstructions(system: ComputerSystem = systemHere(), agen
   return [
     `You can use ${name} like a person at it (the computer_* tools): computer_screenshot shows you its screen, and computer_act clicks, types, presses keys, scrolls and opens apps there.`,
     'For websites, use your browser tools (browser_*) when you have them; use the computer itself for desktop apps, and for what the browser cannot do.',
-    'Take a screenshot before acting (coordinates are pixels of the latest one), and look at the screen after each action before the next.',
+    'Take a screenshot before acting (coordinates are pixels of the latest one). Group safe, predictable actions like focusing a known field and typing in computer_act steps. Inspect the returned screenshot before continuing. End a batch before a decision, a possible focus change to another app or a dialog. Avoid duplicate screenshots.',
     ...(agent === 'codex' ? [CODEX_PICTURES] : []),
     'The first use in a session asks the user to allow it. They see what you do (a glow lines their screen while you work) and can stop you at any time with Esc: after a stop, end your turn and tell them.',
     'Never type passwords, card numbers or codes, never pay, buy, send money or confirm anything costly or hard to undo, and never change security or privacy settings: stop and ask the user, in your reply, to do it themselves.',

@@ -217,7 +217,9 @@ export async function readDocument(file: string, o: ReadOptions = {}): Promise<D
   if (kind === 'pdf') doc = await readPdf(file, budget);
   else if (kind === 'csv') doc = readCsv(file, ext, budget, lim);
   else if (kind === 'rtf') {
-    const text = rtfText(fs.readFileSync(file, 'latin1')).slice(0, budget.max);
+    const full = rtfText(fs.readFileSync(file, 'latin1'));
+    budget.take(full.length);
+    const text = full.slice(0, budget.max);
     doc = { format: 'rtf', parts: [{ kind: 'body', blocks: text.split(/\n+/).filter((t) => t.trim()).map((t) => ({ k: 'p' as const, s: [{ t: t.trim() }] })) }], notes: [] };
   } else if (kind === 'legacy') doc = await readLegacy(file, ext, o);
   else {

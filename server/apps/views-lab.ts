@@ -138,7 +138,8 @@ const ANNOTATE_UI: AppUi = {
       description: 'The set: its name, its labels with their keys, and the guidelines to open',
       html: String.raw`<header class="hero">
   <p class="kicker">Annotation workbench</p>
-  <h1>{{result.name|or:Your set}}</h1>
+  <h1 translate="no">{{result.name|or:Your set}}</h1>
+  {{#result.total}}<p class="sub">{{result.count}} / {{result.total|number}}{{#result.column}} · <code translate="no">{{result.column}}</code>{{/result.column}}</p>{{/result.total}}
   <div class="chips">{{#result.labels}}<span class="chip"><kbd>{{@number}}</kbd>{{.}}</span>{{/result.labels}}</div>
   {{#result.guidelines}}<details class="guide"><summary>How to label</summary><div class="md">{{result.guidelines|markdown}}</div></details>{{/result.guidelines}}
 </header>`,
@@ -175,7 +176,12 @@ kbd { display: inline-grid; place-items: center; min-width: 18px; height: 18px; 
     <textarea class="note" rows="1" placeholder="A note on this one (optional)" aria-label="A note on this text" data-event="note" data-id="{{id}}" data-hotkey="note">{{notes}}</textarea>
     <p class="keys"><button type="button" class="link" data-event="skip" data-id="{{id}}" data-order="{{order}}" data-hotkey="skip">Skip for now</button><span>Keys 1 to {{result.labels|count}} label it; S skips it; Z changes the last one; N writes a note.</span></p>
   </article>{{/.}}
-  {{^.|where:done!=true|first}}<div class="all"><b>All {{.|count}} are labelled.</b> See how you and the model compare under Agreement, look through the Disagreements, then download or publish the set under Export.</div>{{/.}}
+  {{#.|where:done=true|count}}<div class="n-row">
+    {{^.|where:done!=true|first}}<b>All {{.|count}} are labelled.</b>{{/.}}
+    {{#.|where:done=true|where:agree=false|count}}<button type="button" class="n-btn" data-event="disagree">Disagreements · {{.|where:done=true|where:agree=false|count}}</button>{{/.}}
+    <button type="button" class="n-btn" data-event="agreement">Agreement</button>
+    <button type="button" class="n-btn" data-event="export">Export</button>
+  </div>{{/.}}
 </div>`,
       css: String.raw`
 .wb { display: flex; flex-direction: column; gap: 14px; }
@@ -186,7 +192,7 @@ kbd { display: inline-grid; place-items: center; min-width: 18px; height: 18px; 
 .last { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 10px 14px; border: 1px solid var(--n-line); border-left: 4px solid var(--n-ok); border-radius: var(--n-radius); background: var(--n-card); font-size: 14px; }
 .last.differ { border-left-color: var(--n-warn); }
 .last .what { color: var(--n-muted); font-size: 12.5px; }
-.last .why { flex-basis: 100%; color: var(--n-muted); font-style: italic; }
+.last .why { flex-basis: 100%; color: var(--n-muted); font-weight: 500; }
 .last .link { margin-left: auto; }
 .item { padding: 20px 22px; border: 1px solid var(--n-line); border-radius: calc(var(--n-radius) + 4px); background: var(--n-card); }
 .meta { margin: 0 0 10px; color: var(--n-muted); font-size: 12.5px; }
@@ -298,6 +304,9 @@ kbd { display: inline-grid; place-items: center; flex: none; min-width: 24px; he
     matrix: { code: AGREEMENT_WIDGET, css: AGREEMENT_WIDGET_CSS, height: '120px', description: 'The confusion matrix of your labels against the model’s, with the agreement worked out for the page' },
   },
   events: {
+    disagree: [{ do: 'page', page: 'disagree' }],
+    agreement: [{ do: 'page', page: 'agreement' }],
+    export: [{ do: 'page', page: 'export' }],
     label: [{ do: 'data', op: 'update', collection: 'items', id: '{{event.id}}', record: { label: '{{event.label}}', done: true, agree: '{{event.label|is:$event.model}}' } }],
     reopen: [{ do: 'data', op: 'update', collection: 'items', id: '{{event.id}}', record: { label: '', done: false, agree: '' } }],
     skip: [{ do: 'data', op: 'update', collection: 'items', id: '{{event.id}}', record: { order: '{{event.order|plus:100000}}' } }],
@@ -325,6 +334,7 @@ const SPRINT_UI: AppUi = {
       title: 'The sprint',
       blocks: [
         { element: 'sprint-hero' },
+        { title: 'What to try next', element: 'list', data: 'result.next', if: 'result.next' },
         { title: 'Hypotheses', element: 'hypothesis', data: 'result.hypotheses', each: true, layout: 'grid', empty: 'No hypotheses' },
       ],
     },
@@ -368,7 +378,12 @@ const SPRINT_UI: AppUi = {
     <div class="stat"><b>{{result.hypotheses|count}}</b><span>hypotheses</span></div>
     <div class="stat"><b>{{result.hypotheses|where:mark=supported|count}}</b><span>supported</span></div>
     <div class="stat"><b>{{result.runs|count}}</b><span>runs</span></div>
-    <div class="stat"><b>{{result.hours|number|or:0}}</b><span>GPU hours</span></div>
+    {{#result.hours}}<div class="stat"><b>{{result.hours|number}}</b><span>{{#result.runs|count}}GPU hours{{/result.runs}}{{^result.runs}}GPU hours planned{{/result.runs}}</span></div>{{/result.hours}}
+  </div>
+  <div class="n-row">
+    {{#result.results_page}}<button type="button" class="n-btn" data-event="open_table">Open it in Experiments</button>{{/result.results_page}}
+    {{#result.notebook}}<button type="button" class="n-btn" data-event="open_notebook">Open the notebook</button>{{/result.notebook}}
+    {{#result.report}}<button type="button" class="n-btn" data-event="copy_report">Copy the report</button>{{/result.report}}
   </div>
   {{#result.branch}}<p class="branch"><span class="n-tag">{{result.branch}}</span>{{#result.worktree}}<code>{{result.worktree}}</code>{{/result.worktree}}</p>{{/result.branch}}
 </header>`,
@@ -385,7 +400,8 @@ code { padding: 1px 6px; border-radius: 6px; background: var(--n-soft); font: 12
       html: String.raw`<article class="hyp {{mark}}">
   <div class="top"><span class="id">{{id}}</span><span class="verdict">{{#mark|is:supported}}Supported{{/mark}}{{#mark|is:refuted}}Not supported{{/mark}}{{#mark|is:unclear}}Unclear{{/mark}}{{#mark|is:untested}}Not tested{{/mark}}</span></div>
   <p class="h">{{hypothesis}}</p>
-  {{#evidence}}<p class="ev">{{evidence}}</p>{{/evidence}}
+  {{#evidence}}<p class="ev" translate="no">{{evidence}}</p>{{/evidence}}
+  {{#result.runs|where:hypothesis=$id}}{{#id}}<a class="run" href="/experiments/{{id|url}}" translate="no">{{name|or:$id}} · {{status}} · {{value|or:—}}</a>{{/id}}{{/result.runs}}
   {{#confirm}}<p class="crit"><b>Supported if</b> {{confirm}}</p>{{/confirm}}
   {{#refute}}<p class="crit"><b>Against it</b> {{refute}}</p>{{/refute}}
   {{#closest}}<p class="crit near"><b>Closest work</b> {{#closest_url}}<a href="{{closest_url}}" target="_blank" rel="noopener noreferrer" translate="no">{{closest}}</a>{{/closest_url}}{{^closest_url}}<span>{{closest}}</span>{{/closest_url}}</p>{{/closest}}
@@ -403,6 +419,7 @@ code { padding: 1px 6px; border-radius: 6px; background: var(--n-soft); font: 12
 .ev { margin: 0; font-size: 14px; line-height: 1.5; }
 .crit { margin: 0; color: var(--n-muted); font-size: 13px; line-height: 1.45; }
 .crit b { color: var(--n-fg); font-weight: 600; }
+.run { color: var(--n-accent); font: 13px var(--n-mono); overflow-wrap: anywhere; }
 .near { overflow-wrap: anywhere; } .near a { color: var(--n-accent); }
 `,
     },
@@ -493,14 +510,18 @@ const SWEEP_UI: AppUi = {
       description: 'The best settings and their metric, and the sweep in numbers',
       html: String.raw`<header class="hero">
   <p class="kicker">The best run · <span class="k">{{inputs.metric}}</span>, {{#inputs.better|is:Higher}}higher is better{{/inputs.better}}{{^inputs.better|is:Higher}}lower is better{{/inputs.better}}</p>
-  <h1><span class="v">{{result.best_value|number}}</span> {{result.best}}</h1>
+  <h1 translate="no"><span class="v">{{result.best_value|or:—}}</span> {{result.best}}</h1>
   <div class="stats">
     <div class="stat"><b>{{result.count}}</b><span>runs</span></div>
     <div class="stat"><b>{{result.stopped|or:0}}</b><span>stopped early</span></div>
     <div class="stat"><b>{{result.mattered|count}}</b><span>settings</span></div>
-    <div class="stat"><b>{{result.hours|number|or:0}}</b><span>GPU hours planned</span></div>
+    {{#result.hours}}<div class="stat"><b>{{result.hours}}</b><span>GPU hours planned</span></div>{{/result.hours}}
   </div>
-  {{#result.page}}<p class="go"><button type="button" class="n-btn" data-event="open_sweep">Open the sweep in Experiments</button></p>{{/result.page}}
+  <div class="go n-row">
+    {{#result.best_run}}<button type="button" class="n-btn n-primary" data-event="open_best">Open the best run</button>{{/result.best_run}}
+    {{#result.best}}<button type="button" class="n-btn" data-event="copy_best">Copy settings</button>{{/result.best}}
+    {{#result.page}}<button type="button" class="n-btn" data-event="open_sweep">Open the sweep in Experiments</button>{{/result.page}}
+  </div>
 </header>`,
       css:
         HERO_CSS +
@@ -545,7 +566,11 @@ h3 span:last-child { color: var(--n-muted); font-size: 12.5px; font-weight: 400;
 `,
     },
   },
-  events: { open_sweep: [{ do: 'open', url: '{{result.page}}' }] },
+  events: {
+    open_sweep: [{ do: 'open', url: '{{result.page}}' }],
+    open_best: [{ do: 'open', url: '/experiments/{{result.best_run|url}}' }],
+    copy_best: [{ do: 'copy', text: '{{result.best}}' }],
+  },
 };
 
 // ---- Weekly progress report ------------------------------------------------------------------------------------------
@@ -556,9 +581,10 @@ const REPORT_HEAD = String.raw`<header class="hero">
   {{#summary}}<p class="lead">{{summary}}</p>{{/summary}}
   {{#stats|count}}<p class="nums">{{#stats}}<span><b>{{count}}</b> {{#what|is:Sessions}}sessions{{/what}}{{#what|is:Commits}}commits{{/what}}{{#what|is:Experiment runs}}experiment runs{{/what}}{{#what|is:Made in the Library}}made or kept{{/what}}{{#what|is:Made or kept}}made or kept{{/what}}{{#what|is:Papers read}}papers read{{/what}}</span>{{/stats}}</p>{{/stats}}
   <div class="acts">
-    <button type="button" class="n-btn" data-event="copy_md">Copy as Markdown</button>
-    <button type="button" class="n-btn" data-event="copy_email">Copy as an email</button>
-    <button type="button" class="n-btn" data-event="save">Save as a document</button>
+    {{#markdown}}<button type="button" class="n-btn" data-event="copy_md">Copy as Markdown</button>{{/markdown}}
+    {{#email}}<button type="button" class="n-btn" data-event="copy_email">Copy as an email</button>{{/email}}
+    {{#markdown}}{{^state.saved.working}}<button type="button" class="n-btn" data-event="save">Save as a document</button>{{/state.saved.working}}{{/markdown}}
+    {{#next|count}}<button type="button" class="n-btn" data-event="copy_next">Copy next week’s plan</button>{{/next}}
     {{#state.saved.working}}<span class="st">Saving…</span>{{/state.saved.working}}
     {{^state.saved.working}}{{#state.saved.result.page}}<button type="button" class="link" data-event="open_doc" data-url="{{state.saved.result.page}}">Saved: open the document</button>{{/state.saved.result.page}}{{#state.saved.error}}<span class="st err">{{state.saved.error}}</span>{{/state.saved.error}}{{/state.saved.working}}
   </div>
@@ -607,6 +633,7 @@ const WEEKLY_UI: AppUi = {
     'report-body': { description: 'What got done, the results, problems and blockers, next week’s plan and questions to ask', html: REPORT_BODY, css: REPORT_BODY_CSS },
   },
   events: {
+    copy_next: [{ do: 'copy', text: '{{#item.next}}- {{.}}\n{{/item.next}}' }],
     copy_md: [{ do: 'copy', text: '{{item.markdown}}' }],
     copy_email: [{ do: 'copy', text: 'Subject: {{item.subject}}\n\n{{item.email}}' }],
     save: [{ do: 'run', flow: 'save', inputs: { title: '{{item.title}} ({{item.week}})', markdown: '{{item.markdown}}' }, as: 'saved' }],
@@ -628,7 +655,10 @@ const ENTRY = String.raw`<article class="entry">
     {{#open|count}}<section><h3>Open questions</h3><ul>{{#open}}<li>{{.}}</li>{{/open}}</ul></section>{{/open}}
   </div>
   {{#links|count}}<p class="links">{{#links}}{{#url}}<a href="{{url}}" class="lk {{kind|slug}}" data-event="go" data-url="{{url}}">{{title}}</a>{{/url}}{{^url}}<span class="lk {{kind|slug}}">{{title}}</span>{{/url}}{{/links}}</p>{{/links}}
-  {{#link}}<footer><button type="button" class="link" data-event="copy_link">Copy its link</button></footer>{{/link}}
+  <footer class="n-row">
+    {{#link}}<button type="button" class="link" data-event="copy_link">Copy its link</button>{{/link}}
+    {{#open|count}}<button type="button" class="link" data-event="copy_open">Copy open questions</button>{{/open}}
+  </footer>
 </article>`;
 
 const ENTRY_CSS =
@@ -722,6 +752,7 @@ input:focus { outline: none; border-color: var(--n-accent); box-shadow: 0 0 0 3p
       { do: 'set', name: 'found', value: '' },
     ],
     earlier: [{ do: 'run', flow: 'earlier', inputs: { date: '{{event.date}}', projects: '{{last.inputs.projects}}' }, as: 'early' }],
+    copy_open: [{ do: 'copy', text: '{{#item.open}}- {{.}}\n{{/item.open}}' }],
     copy_link: [{ do: 'copy', text: '{{item.link}}' }],
     go: [{ do: 'open', url: '{{event.url}}' }],
   },

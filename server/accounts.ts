@@ -104,7 +104,7 @@ export function addedAccounts(db: DB): AgentAccount[] {
 
 /**
  * What the Accounts page can draw at once, before any program is asked for its sign-in: the added accounts without a status,
- * which of the Claude Code accounts hold an API key, and every account's environment variables. It reads the database and
+ * which Claude Code and Codex accounts hold an API key, and every account's environment variables. It reads the database and
  * the vault only: no control process is started and no agent program runs (they do for the sign-in status, which can take a
  * minute behind a proxy), so a proxy can be set before anything has connected.
  */
@@ -116,9 +116,9 @@ export interface AccountList {
 
 export function accountList(db: DB): AccountList {
   const extra = addedAccounts(db);
-  // Which Claude accounts have an API key for API credit (OWN_ACCOUNT: Claude Code's own sign-in).
-  const apiKeys: Record<string, boolean> = { [OWN_ACCOUNT]: hasApiKey(db, undefined) };
-  for (const a of extra) if (a.agent === 'claude') apiKeys[a.id] = hasApiKey(db, a.id);
+  // Keep the original name for Claude's own account. Added IDs are unique across programs.
+  const apiKeys: Record<string, boolean> = { [OWN_ACCOUNT]: hasApiKey(db, undefined), 'codex:own': hasApiKey(db, undefined, 'codex') };
+  for (const a of extra) if (a.agent === 'claude' || a.agent === 'codex') apiKeys[a.id] = hasApiKey(db, a.id, a.agent);
   return { extra, apiKeys, env: accountEnvVars(db) };
 }
 
@@ -360,31 +360,34 @@ export function apiCreditOn(db: DB): boolean {
 }
 
 /**
- * The vault key that holds a Claude account's Anthropic API key, the API credit its sessions bill to when
+ * The vault name of the account's API key, used for its program's sessions when
  * every account is at its limit (undefined: the program's own account).
  */
-export const apiKeyName = (id: string | undefined) => (id ? `CLAUDE_API_KEY_${id.replace(/[^A-Za-z0-9]/g, '_').toUpperCase()}` : 'CLAUDE_API_KEY');
+export function apiKeyName(id: string | undefined, agent: 'claude' | 'codex' = 'claude') {
+  const prefix = agent === 'codex' ? 'HYDOR_CODEX_API_KEY' : 'CLAUDE_API_KEY';
+  return id ? `${prefix}_${id.replace(/[^A-Za-z0-9]/g, '_').toUpperCase()}` : prefix;
+}
 
-export function hasApiKey(db: DB, id: string | undefined): boolean {
+export function hasApiKey(db: DB, id: string | undefined, agent: 'claude' | 'codex' = 'claude'): boolean {
   try {
-    return !!secretView(db, apiKeyName(id));
+    return !!secretView(db, apiKeyName(id, agent));
   } catch {
     return false;
   }
 }
 
-export function apiKeyOf(db: DB, id: string | undefined): string | null {
+export function apiKeyOf(db: DB, id: string | undefined, agent: 'claude' | 'codex' = 'claude'): string | null {
   try {
-    return readSecret(db, apiKeyName(id))?.value ?? null;
+    return readSecret(db, apiKeyName(id, agent))?.value ?? null;
   } catch {
     return null;
   }
 }
 
-/** Keeps a Claude account's API key in the vault (an empty one removes it). */
-export function setApiKey(db: DB, id: string | undefined, key: string | null, label: string) {
-  if (!key) return deleteSecret(db, apiKeyName(id));
-  saveSecret(db, { name: apiKeyName(id), value: key, domains: ['api.anthropic.com'], note: `API credit for the Claude Code account ${label}, used when every account is at its usage limit` });
+/** Keeps the account's API key in the vault (an empty one removes it). */
+export function setApiKey(db: DB, id: string | undefined, key: string | null, label: string, agent: 'claude' | 'codex' = 'claude') {
+  if (!key) return deleteSecret(db, apiKeyName(id, agent));
+  saveSecret(db, { name: apiKeyName(id, agent), value: key, domains: [agent === 'codex' ? 'api.openai.com' : 'api.anthropic.com'], note: `API credit for the ${agent === 'codex' ? 'Codex' : 'Claude Code'} account ${label}, used when every account is at its usage limit` });
 }
 
 // ---- Claude subscriptions Claude Code refused ---------------------------------------------------------------------------
@@ -547,12 +550,14 @@ export function renameAccount(db: DB, id: string, name: string) {
 
 /** Forgets an account; `wipe` also deletes its folder: its sign-in and the history of its sessions. */
 export function removeAccount(db: DB, id: string, wipe: boolean) {
-  try {
-    deleteSecret(db, apiKeyName(id));
-  } catch {}
-  clearRefused(db, id);
   const a = accountById(db, id);
   if (!a) return;
+  if (a.agent === 'claude' || a.agent === 'codex') {
+    try {
+      deleteSecret(db, apiKeyName(id, a.agent));
+    } catch {}
+  }
+  clearRefused(db, id);
   forgetAccountEnv(db, a.agent, id);
   save(
     db,

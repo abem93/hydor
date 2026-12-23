@@ -1,6 +1,6 @@
 # Dateien, Git, Terminal und Vorschau
 
-**Dateien**, **Git** und **System** in der Leiste sind dein Zugang zu diesem Computer: Du kannst seine Dateien durchsuchen, finden, öffnen und bearbeiten, sie zu Projekten und neuen Sitzungen hinzufügen, in ihnen suchen, Jupyter-Notebooks ausführen, mit Git committen und pushen, Pull-Requests öffnen und prüfen, was ein Branch ändert.
+Über **Dateien**, **Git** und **System** in der Leiste links kannst du die Dateien auf diesem Computer durchsuchen, finden, öffnen und bearbeiten, sie zu Projekten und neuen Sitzungen hinzufügen und ihren Inhalt durchsuchen. Du kannst Jupyter-Notebooks ausführen, mit Git committen und pushen, Pull-Requests öffnen und prüfen, was ein Branch ändert.
 
 Terminals, Vorschauen der hier laufenden Web-Apps, Vorher-nachher-Screenshots der Änderungen eines Agenten daran und eine Live-Ansicht, wie es dem Computer gerade geht (Überwachen), sind ebenfalls hier. So kannst du die Arbeit eines Agenten prüfen und abschließen, ohne die App zu verlassen.
 
@@ -10,36 +10,39 @@ Terminals, Vorschauen der hier laufenden Web-Apps, Vorher-nachher-Screenshots de
 
 Klicke in der Leiste auf **System** oder gehe zu [System](/system). Eine Reihe von Tabs unter dem Titel führt dich zu den einzelnen Bereichen, und jeder hat seine eigene Adresse:
 
-- **Übersicht** ([öffnen](/system)): der Computer auf einen Blick und was seine Werkzeuge gerade enthalten (siehe [Die Übersicht](#the-overview)).
+- Die **Übersicht** ([öffnen](/system)) zeigt die Ressourcennutzung, aktive Sitzungen, Terminals und Vorschauen. Siehe [Die Übersicht](#the-overview).
 - **Terminal** ([öffnen](/terminal)): Shells auf diesem Computer (siehe [Das Terminal verwenden](#use-the-terminal)).
 - **Vorschau** ([öffnen](/preview)): die hier laufenden Web-Apps (siehe [Einen Dev-Server in der Vorschau ansehen](#look-at-a-dev-server-with-preview)). Sie erscheint nur auf den eigenen Seiten dieses Computers, nicht, während du einen anderen Computer ansiehst.
-- **Überwachen** ([öffnen](/system/monitor)): wie ausgelastet der Computer ist (siehe [Diesen Computer in „Überwachen“ beobachten](#watch-this-computer-in-monitor)).
+- Unter **Überwachen** ([öffnen](/system/monitor)) findest du ausführliche Diagramme und siehst, welche Sitzungen und Prozesse den Computer auslasten. Siehe [Diesen Computer in „Überwachen“ beobachten](#watch-this-computer-in-monitor).
 
 Auf dem Smartphone nennt der Titel den Bereich, in dem du bist (**System / Überwachen**): Tippe darauf, um alle Bereiche von System zu sehen, vier pro Reihe, und tippe auf einen, um dorthin zu gehen. Die eigenen Schaltflächen eines Tabs (etwa „Aktualisieren“ der Vorschau) stehen rechts neben dem Titel.
 
-**Dateien** und **Git** gehören nicht zu System: Beide haben ein eigenes Symbol in der Leiste (auf dem Smartphone unter den Werkzeugen in der Schublade). Klicke darauf oder gehe zu [Dateien](/files) (siehe [Die Seite „Dateien“ öffnen](#open-the-files-page)) oder [Git](/git) (siehe [Deine Repositorys auf der Git-Seite ansehen](#see-your-repositories-on-the-git-page)). Auch Experimente hat ein eigenes Symbol (siehe [Experimente](/guide/experiments)).
+Öffne **Dateien** oder **Git** in der Leiste links. Auf dem Handy findest du beides in der Schublade. Du kannst auch direkt zu [Dateien](/files) (siehe [Die Seite „Dateien“ öffnen](#open-the-files-page)) oder [Git](/git) (siehe [Deine Repositories auf der Git-Seite sehen](#see-your-repositories-on-the-git-page)) gehen. Auch Experimente hat ein eigenes Symbol (siehe [Experimente](/guide/experiments)).
 
 ## Die Übersicht
 
-**Übersicht** zeigt oben den Namen des Computers, sein System und wie lange er schon läuft, dazu vier Anzeigen: **Prozessor**, **Memory**, **Datenträger** (der Hauptdatenträger mit seinem freien Platz) und **Grafik** (wenn er NVIDIA-Grafikkarten hat). Eine Anzeige wird rot, wenn sie fast voll ist. Ein Klick darauf öffnet **Überwachen**.
+In der **Übersicht** siehst du den Namen des Computers, sein Betriebssystem und wie lange er schon läuft.
 
-![System, Übersicht: der Name des Computers und seine Anzeigen für Prozessor, Memory und Datenträger sowie je eine Karte für Terminal und Vorschau](images/files-git-overview.webp)
+Du siehst, wie stark **Prozessor** (CPU) und **Arbeitsspeicher** ausgelastet sind und wie viele Daten über das **Netzwerk** ein- und ausgehen. Wenn verfügbar, siehst du auch die Auslastung der **Grafik**. Kleine Diagramme zeigen, wie sich die Werte zuletzt entwickelt haben. Unter **Datenträger** siehst du, wie voll der Hauptdatenträger ist und wie viel Platz noch frei ist. Klicke auf einen Messwert, um unter **Überwachen** direkt zum passenden Abschnitt zu gelangen.
 
-Darunter steht für jedes Werkzeug eine Karte; ihr Titel oder **Öffnen** öffnet den zugehörigen Tab:
+![Systemübersicht mit dem Verlauf der Ressourcennutzung, CPU-Last und Arbeitsspeicher pro Sitzung, laufenden Terminals und Vorschauen der Web-Apps](images/files-git-overview.webp)
 
-- **Terminal**: die laufenden Shells und **Neu** für eine weitere.
-- **Vorschau**: die hier laufenden Web-Apps, jede mit ihrem Port. Klicke auf eine, um sie anzusehen.
+Du kannst die Listen der Sitzungen, Terminals und Vorschauen nach Name, Ordner oder Port filtern. Klicke auf die Überschrift einer Liste, um die vollständige Ansicht zu öffnen.
+
+- Wenn die Daten verfügbar sind, siehst du unter **Sitzungen** die aktuelle CPU-Last und den Speicherverbrauch jeder aktiven Sitzung. Klicke auf eine Sitzung, um sie zu öffnen.
+- Klicke auf ein Terminal, um zu seiner Shell zurückzukehren. Mit **Neues Terminal** startest du eine weitere.
+- Die **Vorschau** listet die hier laufenden Web-Apps mit ihren Ports auf. Klicke auf eine App, um sie anzusehen. Wenn du zu einem entfernten Computer wechselst, ist die **Vorschau** ausgeblendet.
 
 ## Die Seite „Dateien“ öffnen
 
-Klicke in der Leiste auf **Dateien** oder gehe zu [Dateien](/files). Auf einem Computer hat die Seite zwei Teile:
+Am Computer findest du [Dateien](/files) in der Leiste links direkt unter **Sitzungen**. Auf dem Handy öffnest du die Seite über die Schublade. Du kommst dorthin zurück, wo du aufgehört hast. Am Computer kannst du mehrere Ordner und Dateien gleichzeitig geöffnet lassen.
 
-- Links die **Orte**: die zuletzt geöffneten Dateien, dein persönlicher Ordner, angeheftete Ordner, die Ordner deiner Projekte, die Ordner, in denen Sitzungen gearbeitet haben, und der Papierkorb (siehe [Orte](/guide/files-git#places)).
-- Rechts der Ordner, in dem du bist, mit seinem Inhalt (siehe [Einen Ordner durchsuchen](/guide/files-git#browse-a-folder)). Dateien, die du öffnest, erscheinen auch dort, jede in einem Tab: Der erste Tab führt zurück zum Ordner.
+- Links unter **Orte** findest du zuletzt geöffnete Dateien, Ordner und den Papierkorb (siehe [Orte](/guide/files-git#places)).
+- Der aktuelle Ordner mit seinem Inhalt (siehe [Einen Ordner durchsuchen](/guide/files-git#browse-a-folder)). Mit **+** öffnest du einen weiteren Tab an derselben Stelle. Solange die App geöffnet ist, behält jeder Ordnertab seinen Verlauf, Filter, die Auswahl und die Scrollposition.
 
-![Die Seite „Dateien“: links die Orte, rechts der Ordner, in dem du bist, als Kacheln mit einem Bild jeder Datei](images/files-git-files.webp)
+![Die Seite Dateien mit den Orten neben dem geöffneten Ordner](images/files-git-files.webp)
 
-In einem kleinen Fenster werden die Orte zu einer Schaltfläche rechts neben dem Titel zusammengefaltet: Sie nennt den Ordner, in dem du bist, und ein Klick darauf listet die Orte auf.
+Mit den Schaltflächen an den Enden der Tableiste blendest du links **Orte** und rechts den Inspektor ein oder aus. In einem schmalen Fenster öffnen sie sich über dem Ordner.
 
 Auf dem Smartphone füllt der Ordner den Bildschirm. Sein Name oben rechts öffnet die Orte vom unteren Bildschirmrand aus; **‹** mit dem Namen des übergeordneten Ordners unter dem Titel geht einen Ordner nach oben, und die Zurück-Taste deines Smartphones führt zum vorherigen Ordner. Eine Datei öffnet sich auf einer eigenen Seite mit **Zurück**.
 
@@ -64,26 +67,26 @@ Weitere Wege dorthin:
 - **Bisherige Arbeitsordner der Sitzungen**: die Ordner, in denen Sitzungen zuletzt gearbeitet haben.
 - **Papierkorb**: was du gelöscht hast (siehe [Löschen und wiederherstellen](/guide/files-git#delete-and-put-back)).
 
-Auf einem Computer kannst du Dateien oder Zeilen auf einen Ordner unter den Orten ziehen, um sie dort abzulegen.
+Klappe unter **Orte** einen Ordner mit dem Pfeil auf. Strg+Klick (⌘+Klick auf dem Mac) oder ein Mittelklick öffnet ihn in einem neuen Tab. Ziehe Dateien auf einen Ordner in der Liste oder auf seinen Tab.
 
 ## Einen Ordner durchsuchen
 
-Die Leiste über dem Ordner enthält von links:
+Mit **Zurück** und **Vorwärts** wechselst du im aktuellen Tab zwischen besuchten Ordnern. In der Leiste über dem Ordner findest du weitere Funktionen.
 
 - **Übergeordneter Ordner** (der Pfeil nach oben).
 - Der Pfad des Ordners in Schritten: ein Haus für deinen persönlichen Ordner, dann **code › shop**; ein Ordner außerhalb deines persönlichen Ordners beginnt bei **Computer** (`/`).
   - Klicke auf einen Schritt, um dorthin zu gehen, oder ziehe Zeilen darauf, um sie dorthin zu verschieben.
   - Ein langer Pfad faltet seine Mitte zu **…** zusammen, das die Ordner dazwischen auflistet.
-  - Der letzte Schritt oder der kleine Pfeil daneben öffnet **Zu einem Ordner wechseln**.
-- **Suchen in** *dem Ordner*: grenzt die Liste beim Tippen auf die Namen ein, die enthalten, was du eingibst. Enter oder die Zeile **Alles in … nach „…“ durchsuchen, auch in Dateien** oben in der Liste durchsucht jeden Ordner darunter, Dateinamen und den Inhalt der Dateien (siehe [Dateien durchsuchen](/guide/files-git#search-files)).
-- **Hochladen**: lädt Dateien in den Ordner hoch, in dem du bist (siehe [Dateien und Ordner hochladen](#upload-files-and-folders)). Sein Pfeil (**Weitere Möglichkeiten zum Hochladen**) bietet **Dateien hochladen** und **Ordner hochladen**.
+  - Klicke auf den letzten Ordner oder den Stift, gib einen Pfad wie `~/code` oder `../notes` ein und drücke Enter. Der kleine Pfeil öffnet **Zu einem Ordner wechseln**.
+- **Filtern** grenzt die Liste beim Tippen nach Namen ein. Mit Enter durchsuchst du auch Unterordner nach Namen und Inhalten (siehe [Dateien durchsuchen](/guide/files-git#search-files)).
+- Mit **Dateien hochladen** lädst du Dateien in diesen Ordner hoch (siehe [Dateien und Ordner hochladen](#upload-files-and-folders)). Der Pfeil neben **Neuer Ordner** öffnet **Neu**.
 - **Neu**: **Neuer Ordner**, **Neue Datei**, **Neues Notebook**, **Dateien hochladen** und **Ordner hochladen**. Im Tab **Dateien** eines Projekts erstellt es auch, was die App erstellt, im Projekt (siehe [Dateien](/guide/projects#files)).
-- **Als Liste** oder **Als Kacheln mit Bildern**: der Wechsel zwischen den zwei Arten, einen Ordner anzuzeigen. Ordner erscheinen zuerst als Kacheln, bis du selbst die Liste wählst; der Browser merkt sich deine Wahl.
+- Wechsle zwischen **Als Liste** und **Als Kacheln mit Bildern**. Auf dem Computer zeigt die Seite **Dateien** anfangs eine Liste. Der Browser merkt sich deine Wahl.
 - **Mehr** (⋯): **Sortieren nach** (**Name**, **Änderungsdatum**, **Größe** oder **Typ** und **Reihenfolge umkehren**), **Versteckte Dateien anzeigen**, **An „Orte“ anheften**, **Neue Sitzung in diesem Ordner**, **Hier ein Terminal öffnen**, **Pfad kopieren**, **Im Finder anzeigen**, **Im Datei-Explorer anzeigen** oder **Im Ordner anzeigen** (in der Desktop-App; siehe [Mit Dateien und Ordnern arbeiten](/guide/files-git#work-with-files-and-folders)), **Als .zip herunterladen** und **Aktualisieren**.
 
 ![Ein Ordner als Liste, mit der Leiste darüber, zwei an Ort und Stelle geöffneten Ordnern und den Buchstaben, die Git neben Dateien setzt: U für eine neue Datei, M für eine geänderte](images/files-git-folder.webp)
 
-**Kacheln** sind die Art, wie Ordner zuerst angezeigt werden. Jede Kachel hat oben ein Bild der Datei (4:3), ein kleines Abzeichen mit ihrem Typ für Dokumente und Ähnliches (PDF, Word, Sheet, CSV, Slides, Notebook, LaTeX, HTML, Markdown, JSON, E-Book, Archiv, SVG, GIF, Video, Audio), ihren Namen und wann sie geändert wurde („Vor 2 Std. geändert“) und ein ⋯, das erscheint, wenn du darauf zeigst. Ein Ordner ist eine Ordnerkachel. Das Bild ist:
+**Kacheln** zeigen den Namen, ein Bild und bei manchen Dateien ein Kürzel wie PDF oder CSV. Zeige auf eine Kachel, um das ⋯-Menü zu sehen. Das Bild hängt von der Datei ab.
 
 - bei Bildern das Bild selbst; bei Videos ein Einzelbild;
 - bei PDFs die erste Seite; bei Word-, PowerPoint-, Excel- und OpenDocument-Dateien ihre erste Seite, Folie oder die ersten Zellen (oder das Bild, das die Datei mitbringt);
@@ -97,11 +100,11 @@ Eine Datei, die sie nicht zeichnen kann (ein unbekannter Typ, kein Werkzeug daf�
 
 **Die Liste** zeigt Ordner zuerst. In ihr zeigen Bilder eine kleine Vorschau anstelle ihres Symbols. Für jeden Eintrag zeigt sie seinen Namen, wann er geändert wurde („gerade eben“, „vor 5 Min.“, die Uhrzeit für heute, „Gestern“ oder das Datum) und seine Größe. Klicke auf den Titel einer Spalte, um danach zu sortieren, und noch einmal, um die Reihenfolge umzukehren.
 
-In einem schmalen Fenster hält die Leiste das Feld hinter einer Suchschaltfläche, und **Als Liste** und **Als Kacheln mit Bildern** wandern unter **Mehr**; die Spalten für Datum und Größe weichen den Namen.
+Auf der Seite **Dateien** wählst du eine Datei oder einen Ordner mit einem Klick aus. Rechts siehst du eine Vorschau und Details. Bei einer gespeicherten Seite führt ein Link zur Sitzung, die sie erstellt hat, sofern diese verfügbar ist.
 
-- Klicke auf einen Ordner, um hineinzugehen, oder auf seinen Pfeil, um ihn an Ort und Stelle zu öffnen wie in einem Baum; der Ordner merkt sich, welche seiner Ordner offen waren.
-- Klicke auf eine Datei, um sie zu öffnen.
-- Die Zeile unten zählt die Ordner und Dateien und addiert ihre Größe.
+- Öffne das ausgewählte Element mit einem Doppelklick oder mit Enter. Auf einem Touchscreen genügt einmaliges Tippen, im Tab **Dateien** eines Projekts ein Klick. Der Pfeil neben einem Ordner klappt ihn an Ort und Stelle auf.
+- Die Leertaste öffnet die schreibgeschützte **Schnellvorschau**. Blättere mit den Pfeiltasten, öffne das Element mit Enter oder schließe die Vorschau mit Esc. Sie zeigt bis zu 400 Einträge eines Ordners und Text oder Code unter 1 MB an und spielt Audio und Video ab. Bei anderen Dateien siehst du eventuell nur ein Vorschaubild oder ein Symbol.
+- Die untere Leiste zeigt die Anzahl der Elemente und die Größe der ausgewählten Dateien.
 - Die Liste aktualisiert sich alle 5 Sekunden, während du sie ansiehst, sodass Dateien, die die Agenten erstellen, von selbst erscheinen.
 
 Auf dem Smartphone zeigt jede Zeile Größe und Datum unter dem Namen; die Suchschaltfläche öffnet das Feld, **Mehr** enthält auch **Als Liste**, **Als Kacheln mit Bildern** und **Mehrere auswählen**, und die Schaltfläche **+** unten rechts fügt einen Ordner oder eine Datei hinzu oder lädt hoch.
@@ -124,7 +127,7 @@ In einem Git-Repository (einem Ordner, dessen Verlauf Git festhält) tragen Date
 
 Jede Zeile hat ein Menü. Zeige auf die Zeile und klicke am Ende auf **Mehr** (⋯) oder klicke mit der rechten Maustaste darauf; auf dem Smartphone tippst du auf ⋯. Es enthält:
 
-- **Öffnen**.
+- **Öffnen**. Auf dem Computer kannst du für einen Ordner auch **In neuem Tab öffnen** wählen.
 - **Bild bearbeiten** oder **Video bearbeiten** (bei einem Bild oder Video): Die Datei öffnet sich im Bild- bzw. Video-Editor. Dort überschreibt **Speichern** die Datei (die alte Version kommt in den Papierkorb) und **Kopie speichern** legt „Name (bearbeitet)“ daneben ab (siehe [Bilder und Videos bearbeiten](/guide/library#edit-pictures-and-videos)).
 - **Sitzung damit starten** (bei einer Datei; siehe [Sitzung mit Dateien starten](/guide/files-git#start-a-session-with-files)) oder **Neue Sitzung in diesem Ordner** (bei einem Ordner: die Startseite, auf der dieser Ordner ausgewählt ist).
 - **Zu einem Projekt hinzufügen** (siehe [Dateien zu einem Projekt hinzufügen](/guide/files-git#add-files-to-a-project)).
@@ -143,25 +146,30 @@ Um mehrere Dinge auf einmal zu bearbeiten, wähle sie aus:
 - Auf dem Computer klickst du auf das Kästchen am Anfang einer Zeile (es erscheint, wenn du auf die Zeile zeigst), mit Strg+Klick (⌘+Klick auf dem Mac) fügst du eines hinzu, mit Shift+Klick wählst du alles ab dem zuletzt Ausgewählten aus, und mit Strg+A wählst du alles aus.
 - Auf dem Smartphone hältst du eine Zeile gedrückt und tippst dann auf die anderen; oder **Mehr** → **Mehrere auswählen**.
 
-Die Leiste zeigt dann an, wie viele ausgewählt sind, mit **Sitzung starten**, **Zu einem Projekt hinzufügen**, **Verschieben nach**, **Löschen** und **Mehr** (⋯) für den Rest des Menüs: **Kopieren nach**, **Pfade kopieren**, **Als .zip herunterladen** und so weiter. Mit ✕ (oder Esc) hebst du die gesamte Auswahl auf.
+Die Leiste zeigt die Anzahl der ausgewählten Elemente. Über ⋯ kannst du sie gemeinsam verschieben, kopieren oder löschen. Auf dem Handy findest du die Aktionen über der Liste. ✕ hebt die Auswahl auf.
 
 ### Mit der Tastatur arbeiten
 
-Wenn die Liste aktiv ist (klicke zuerst darauf), auf dem Computer:
+Klicke zuerst auf der Seite **Dateien** in einen Ordner. Auf dem Mac verwendest du ⌘ für Strg und die Wahltaste für Alt.
 
 | Tasten | Was sie bewirken |
 | --- | --- |
 | ↑ ↓ | Zur Zeile darüber oder darunter gehen (mit Shift wird dabei ausgewählt) |
 | → ← | Einen Ordner direkt in der Liste öffnen oder schließen; bei Kacheln die Kachel daneben |
 | Enter | Öffnen |
-| Leertaste | Auswählen oder Auswahl aufheben |
-| Rücktaste | Der übergeordnete Ordner |
+| Leertaste | **Schnellvorschau** |
+| Alt+← / Alt+→ | **Zurück** / **Vorwärts** |
+| Strg+F / Strg+L | **Filtern** / Ordnerpfad bearbeiten |
+| Strg+Shift+N | **Neuer Ordner** |
+| Strg+X / Strg+C / Strg+V | **Ausschneiden** / **Kopieren** / **Einfügen** |
+| Shift+F10 | Menü des Elements öffnen |
+| Rücktaste / Alt+↑ | Zum übergeordneten Ordner wechseln |
 | Entf | Löschen |
 | F2 | Umbenennen |
 | Strg+A | Alles auswählen |
-| Esc | Auswahl aufheben, danach das Feld leeren |
+| Esc | Erst die Dateiablage leeren, dann die Auswahl aufheben, dann den Filter löschen |
 
-Wenn du einen Buchstaben tippst, beginnt damit **Suchen in**.
+Sobald du einen Buchstaben tippst, wird die Liste gefiltert. Wenn der Browser Strg+L abfängt, nutze den Stift neben dem Pfad.
 
 ### Datei oder Ordner anlegen
 
@@ -182,6 +190,8 @@ Ein Ordner kann nicht in sich selbst verschoben werden, und beim Verschieben wir
 
 - **Duplizieren** legt daneben eine Kopie an, deren Name hinter dem Namen „copy“ trägt (`report copy.pdf`, dann `report copy 2.pdf`).
 - **Kopieren nach** kopiert in einen anderen Ordner, den du wie bei **Verschieben nach** auswählst. Ist der Name dort vergeben, wird die Kopie auf dieselbe Weise benannt. **Anzeigen** in der Meldung öffnet diesen Ordner.
+
+Wähle auf der Seite **Dateien** die Aktion **Ausschneiden** oder **Kopieren**, öffne den Zielordner und wähle **Einfügen**. Das funktioniert auch zwischen Tabs im selben Hydor-Fenster. Die Zwischenablage des Systems bleibt unverändert. Speichere Änderungen vor dem Verschieben. Ausgeschnittene Dateien werden erst beim Einfügen verschoben.
 
 ### Löschen und wiederherstellen
 
@@ -237,9 +247,9 @@ Dinge, die du in einem Projekt behalten hast, bevor Hydor das tat, bekommen ihre
 
 **Eines öffnen.** In **Dateien** und im Tab **Dateien** eines Projekts trägt die Datei ein Kennzeichen, das sagt, was sie ist (**Dokument**, **Folien**, **Bild** …).
 
-- Ein Klick öffnet sie im Editor von Hydor oder auf der eigenen Seite des Bilds, Videos oder Tons, mit ihren Versionen, Kommentaren und dem Teilen.
+- Öffne die Datei im Editor von Hydor oder auf der Seite für das Bild, Video oder die Audiodatei, um Versionen, Kommentare und Freigaben zu sehen.
 - Ihr ⋯-Menü ist das Menü einer Datei (siehe [Mit Dateien und Ordnern arbeiten](/guide/files-git#work-with-files-and-folders)); was zum Ding selbst gehört, etwa Teilen, Exportieren oder das Verschieben nach **Kein Projekt**, findest du auf der Seite, die sich öffnet.
-- Ein LaTeX-Dokument, das ein Ordner ist, trägt das Kennzeichen **LaTeX**: Ein Klick öffnet den Ordner, und seine main.tex darin öffnet das Dokument im Editor von Hydor.
+- Bei einem Ordner mit der Kennzeichnung **LaTeX** öffnest du zuerst den Ordner und dann main.tex, um das Dokument zu bearbeiten.
 
 **Änderungen außerhalb von Hydor.** Wenn du, ein anderes Programm (etwa Word) oder das Skript eines Agenten die Datei ändert, kommt die Änderung als neue Version zurück, die in den Versionen des Dings als **in der Datei geändert** erscheint. Ein Bild, ein Video oder ein Ton behält die bisherige Fassung unter seinen **Früheren Versionen**.
 
@@ -262,19 +272,19 @@ Dinge, die du in einem Projekt behalten hast, bevor Hydor das tat, bekommen ihre
 
 So startet eine neue Sitzung mit einigen Dateien:
 
-1. Öffne das Menü einer Datei (oder wähle mehrere aus) und klicke auf **Sitzung damit starten** (oder auf **Sitzung starten** in der Leiste der Auswahl).
-2. Die Startseite öffnet sich mit den Dateien im Nachrichtenfeld, jede mit dem Vermerk „auf diesem Computer“. Entferne eine mit ihrem ✕, füge mit der Büroklammer Dateien von deinem Gerät hinzu und wähle wie gewohnt Agent und Ordner aus.
+1. Wähle auf dem Computer bis zu 20 Dateien oder Ordner aus und klicke rechts im Inspektor oder unten in der Leiste auf **Neue Sitzung**. Im Menü einer einzelnen Datei gibt es auch **Sitzung damit starten**. Auf dem Handy wählst du die Dateien aus und tippst auf **Sitzung starten**.
+2. Die Startseite öffnet sich mit den Dateien im Nachrichtenfeld, jeweils mit dem Vermerk „auf diesem Computer“. Mit ✕ entfernst du eine Datei, mit **Dateien anhängen** fügst du eine von deinem Gerät hinzu. Wähle den Ordner im Nachrichtenfeld und den Agenten unter **Optionen → Agent**.
 3. Tippe, was damit geschehen soll, und drücke auf **Starten**.
 
-Es wird nichts hochgeladen: Die Nachricht nennt jede Datei mit ihrem Pfad, sodass der Agent sie dort öffnet, wo sie liegt, und Bilder (PNG, JPEG, GIF und WebP bis 5 MB) gehen zusätzlich an das Modell zum Ansehen. Bis zu 20 Dateien gehen mit einer Nachricht.
+In der Nachricht erhält der Agent die Pfade auf diesem Computer. Du musst nichts hochladen. Bilder (PNG, JPEG, GIF und WebP bis 5 MB) gehen zusätzlich an das Modell.
 
-Bei einem Ordner öffnet **Neue Sitzung in diesem Ordner** die Startseite mit einer Sitzung, die in diesem Ordner arbeitet.
+Um im aktuellen Ordner zu arbeiten, hebe die Auswahl auf und wähle **Ordner verwenden**. Du kannst auch im Menü eines Ordners **Neue Sitzung in diesem Ordner** wählen.
 
 **Sitzung damit starten** findest du auch unter **Mehr** (⋯) einer Datei im Editor, im Fenster, in dem sich eine Datei über einer Sitzung öffnet, auf den Karten von Dateien, die ein Agent dir übergeben hat, und bei Bildern, die ein Agent erstellt hat.
 
 ## Dateien und Ordner hochladen
 
-- **Hochladen** in der Leiste lädt Dateien in den Ordner, in dem du dich befindest; sein Pfeil (**Weitere Möglichkeiten zum Hochladen**) und **Neu** enthalten **Dateien hochladen** und **Ordner hochladen**. Auf dem Smartphone wählst du mit der Schaltfläche **+** → **Dateien hochladen** Dateien oder Fotos vom Smartphone aus.
+- Wähle **Dateien hochladen** oder **Neu** → **Ordner hochladen**. Auf dem Handy tippst du auf **+** → **Dateien hochladen**, um Dateien oder Fotos auszuwählen.
 - Auf dem Computer ziehst du Dateien oder ganze Ordner von deinem Desktop auf den Ordner, auf einen Ordner darin oder auf einen Ort („Dateien hier ablegen, um sie hochzuladen“). Leere Ordner kommen ebenfalls mit.
 
 Uploads erscheinen unten rechts im Bereich **Uploads**: wie viel schon übertragen ist, Datei für Datei. **Abbrechen** stoppt einen, und mit ✕ entfernst du einen abgeschlossenen aus dem Bereich. Große Dateien werden in 32-MB-Stücken hochgeladen.
@@ -287,7 +297,7 @@ Bevor etwas gesendet wird, prüft die App, ob es in diesem Ordner Dateien mit de
 
 ## Eine Datei öffnen und bearbeiten
 
-Klicke im Ordner auf eine Datei. Sie öffnet sich im Editor, in einem eigenen Tab. Der erste Tab führt zurück zum Ordner (oder zur Suche, zu den zuletzt geöffneten Dateien oder zum Papierkorb), aus dem du die Datei geöffnet hast. Die letzten 12 Dateien, die du geöffnet hast, bleiben als Tabs erhalten: Klicke auf einen, um zu ihm zurückzukehren, und schließe ihn mit seinem ✕ oder mit einem Mittelklick. **Zuletzt geöffnete Dateien** listet unter den Orten die Dateien auf, die du zuletzt geöffnet hast.
+Auf dem Computer öffnet sich eine Datei in einem eigenen Tab. Klicke auf einen Ordnertab, um weiterzublättern. Die letzten 12 Dateien bleiben als Tabs geöffnet. Mit ✕ oder einem Mittelklick schließt du einen Tab. Unter **Zuletzt geöffnete Dateien** findest du die zuletzt geöffneten Dateien.
 
 ![Eine im Editor geöffnete Datei: oberhalb des Textes ihr Pfad und die Werkzeuge, unterhalb der Cursor, die Sprache, die Einrückung und die Zeilenenden](images/files-git-editor.webp)
 
@@ -598,7 +608,7 @@ Auch das Suchfeld (Strg+K, ⌘K auf dem Mac) findet Dateien nach Namen, aus dems
 
 ## Dateien durchsuchen
 
-Eine Suche findet Dateien nach ihren Namen und nach dem Text in ihnen, überall unter einem Ordner. Tippe in das Feld **Find in** eines Ordners und drücke Enter, oder gehe zu [In Dateien suchen](/search).
+Um einen Ordner samt Unterordnern nach Namen und Inhalten zu durchsuchen, gib unter **Filtern** deinen Suchbegriff ein und drücke Enter oder gehe zu [In Dateien suchen](/search).
 
 ![Eine Suche nach „discount“ in einem Ordner: zuerst die Datei mit diesem Namen, dann die passenden Zeilen in jeder Datei mit markiertem Wort](images/files-git-search.webp)
 
@@ -693,12 +703,12 @@ Ctrl+S (⌘S auf dem Mac) speichert. Wie bei anderen Dateien gilt: Ändert sich 
 
 ## Deine Repositories auf der Git-Seite sehen
 
-Klicke in der Leiste auf **Git** oder gehe zu [Git](/git). Links werden deine Git-Repositories aufgelistet, die zuletzt verwendeten zuerst:
+Klicke in der Leiste auf **Git** oder gehe zu [Git](/git). Klicke in der Seitenleiste auf den Namen des Repositorys. In der Liste stehen die zuletzt verwendeten Repositorys zuerst.
 
 - die, in denen deine Sitzungen gearbeitet haben (der Ordner einer Sitzung oder eine Datei, die eine Sitzung bearbeitet hat; vorübergehende Orte wie `/tmp` bleiben außen vor);
 - die, die du selbst hinzugefügt hast.
 
-Ab mehr als sechs findest du über ein Feld oben eines per Name.
+Gib einen Namen oder Ordner ins Suchfeld ein, um die Liste einzugrenzen.
 
 ![Die Liste der Repositories, jedes mit seinem Branch und Markierungen für Änderungen und zu pushende Commits, sowie Name, Branch und Tabs des geöffneten Repositorys](images/files-git-repos.webp)
 
@@ -706,7 +716,7 @@ Wenn du die Git-Seite zum ersten Mal öffnest, zeigt dir ein kurzer Rundgang fü
 
 Eine Karte erklärt in einfachen Worten, was Git ist (Speicherpunkte für einen Ordner: Commits, in einem Repository). Danach leuchtet jeder Teil der Seite nacheinander mit einer eigenen Karte auf: deine Repositories, **Änderungen**, **Commit**, eine Kopie online halten (**Push** und **Pull**), **Verlauf**, **Branches** und dass du einfach einen Agenten fragen kannst.
 
-Mit **Weiter** und **Zurück** gehst du voran bzw. zurück; **Fertig** beendet ihn, und **Überspringen** oder Esc schließt ihn früher. **Rundgang zeigen** (die Kompass-Schaltfläche oben rechts auf der Seite) startet ihn jederzeit neu.
+Mit **Weiter** und **Zurück** gehst du voran bzw. zurück; **Fertig** beendet ihn, und **Überspringen** oder Esc schließt ihn früher. **Rundgang zeigen** (die Kompass-Schaltfläche neben der Schaltfläche zum Aktualisieren) startet ihn jederzeit neu.
 
 Jedes Repository zeigt seinen Namen und Branch sowie kleine Markierungen, wenn etwas zu tun ist:
 
@@ -717,11 +727,11 @@ Jedes Repository zeigt seinen Namen und Branch sowie kleine Markierungen, wenn e
 
 Oben auf der Seite fragt **Remotes aller Repositories abrufen** (die Wolke) bei jedem Remote nach Neuem, und **Aktualisieren** liest die Liste neu ein.
 
-Klicke auf ein Repository, um es neben der Liste zu öffnen. Oben stehen: sein Name und Ordner, der aktuelle Branch, eine Zeile dazu, wo es im Vergleich zum Remote steht, **Synchronisieren** und ein ⋯-Menü. Darunter vier Tabs: **Änderungen**, **Verlauf**, **Branches** und **Stashes**.
+Wähle ein Repository aus. Über die Schaltfläche darunter wechselst du den Branch. Die Seitenleiste zeigt den Stand gegenüber dem Remote, **Synchronisieren**, das ⋯-Menü, die geänderten Dateien und die Commit-Nachricht. Das bleibt zusammen, wenn du zwischen **Änderungen**, **Verlauf**, **Branches** und **Stashes** wechselst.
 
 - Am Computer öffnet sich beim Aufruf der Seite das Repository, das du zuletzt verwendet hast.
-- In einem kleinen Fenster klappt die Liste in den Titel der Seite zusammen (klicke auf den Namen des Repositorys, um ein anderes zu wählen).
-- Auf dem Smartphone ist die Liste eine eigene Seite, und ein Repository öffnet sich darüber mit einem Zurück-Pfeil.
+- In kleinen Fenstern und auf dem Smartphone öffnest du die Seitenleiste über die Leiste mit Repository und Branch. Wähle eine Datei, um ihre Änderungen zu sehen, oder schließe die Seitenleiste, um zurückzukehren.
+- Auf dem Smartphone wählst du zuerst ein Repository aus der Liste. Der Zurück-Pfeil in der Seitenleiste bringt dich wieder zur Liste.
 
 ### Ein Repository hinzufügen
 
@@ -779,16 +789,16 @@ Das Git der App fragt nie nach einem Passwort: Push und Pull nutzen die SSH-Keys
 
 ![Der Tab „Änderungen“: jede geänderte Datei mit ihrem Buchstaben und den hinzugefügten und entfernten Zeilen, dem Kästchen, das sie in den Commit aufnimmt, und darunter der Zusammenfassung, der Beschreibung, Nachricht schreiben, Commit und Commit & Push](images/files-git-commit.webp)
 
-Klicke auf eine Datei, um ihre Änderungen neben der Liste zu sehen (auf dem Smartphone auf einer eigenen Seite). Wo genug Platz ist, zeigen **Einheitlich** und **Seite an Seite** die alten und neuen Zeilen untereinander oder nebeneinander.
+Mit den Pfeilen unter dem Diff wechselst du zwischen den Dateien. Klicke auf eine Datei, um ihre Änderungen neben der Liste zu sehen (auf dem Smartphone auf einer eigenen Seite). Wo genug Platz ist, zeigen **Einheitlich** und **Seite an Seite** die alten und neuen Zeilen untereinander oder nebeneinander.
 
-Es gibt keinen eigenen Staging-Schritt: Jede Datei hat ein Kästchen, das sie in den nächsten Commit aufnimmt (zuerst alle), und das Kästchen oben setzt oder entfernt alle Häkchen auf einmal („3 von 4 im Commit“).
+Anfangs sind alle geänderten Dateien ausgewählt. In zwei Gruppen siehst du, welche Dateien in den nächsten Commit kommen und welche draußen bleiben. Setze oder entferne das Häkchen, nutze die Schaltfläche über dem Diff oder ändere die Auswahl für eine ganze Gruppe. Bis zum Commit bleibt der Git-Index unverändert.
 
 - **Diesen Teil verwerfen** oben an jedem Teil der Änderungen einer Datei setzt nur diese Zeilen wieder so zurück, wie sie im letzten Commit waren (nach einer Rückfrage).
 - Das ⋯-Menü einer Datei:
   - **Datei öffnen**, **In Dateien anzeigen**, **Im Finder anzeigen**, **Im Datei-Explorer anzeigen** oder **Im Ordner anzeigen** (in der Desktop-App).
   - **Änderungen verwerfen** (bei einer neuen Datei **Neue Datei löschen**; beides fragt vorher nach und lässt sich nicht rückgängig machen).
   - **Ignoriere es** (eine neue Datei) oder **Nicht mehr verfolgen und ignorieren** (eine Datei, die Git verfolgt: Der nächste Commit nimmt sie aus dem Repository, auf diesem Computer bleibt sie erhalten). Beides trägt sie in `.gitignore` ein.
-- Das Kasten-Symbol oben in der Liste legt alle Änderungen in einem Stash beiseite (siehe [Änderungen mit einem Stash beiseitelegen](/guide/files-git#put-changes-aside-with-a-stash)).
+- Das Kasten-Symbol neben der Commit-Nachricht legt alle Änderungen in einem Stash beiseite (siehe [Änderungen mit einem Stash beiseitelegen](/guide/files-git#put-changes-aside-with-a-stash)).
 
 So committest du, unten in der Liste:
 
@@ -803,7 +813,7 @@ Ist alles committet, steht unter Änderungen **Keine Änderungen zum Committen**
 
 ## Wenn ein Merge bei Konflikten stoppt
 
-Wenn beide Seiten dieselben Zeilen geändert haben (bei einem Sync, der Commits holt, beim Mergen eines Branches oder beim Rückgängigmachen eines Commits), bleibt Git auf halbem Weg stehen, und das Repository meldet das über seinen Tabs: „Merge von origin/main in main angehalten: 1 Datei im Konflikt“. Die betroffenen Dateien sind dort aufgelistet und in Änderungen mit **C** markiert; klicke auf eine, um sie zu sehen.
+Wenn beide Seiten dieselben Zeilen geändert haben (bei einem Sync, der Commits holt, beim Mergen eines Branches oder beim Rückgängigmachen eines Commits), bleibt Git auf halbem Weg stehen, und das Repository meldet das unter seinen Tabs: „Merge von origin/main in main angehalten: 1 Datei im Konflikt“. Die betroffenen Dateien sind dort aufgelistet und in Änderungen mit **C** markiert; klicke auf eine, um sie zu sehen.
 
 In jeder dieser Dateien hat Git beide Versionen zwischen Markierungen gesetzt: `<<<<<<<` und deine, `=======`, dann die der anderen Seite bis `>>>>>>>`. Öffne die Datei, behalte, was bleiben soll, und lösche die Markierungen. Eine Datei gilt mit einem Häkchen als erledigt, sobald keine Markierungen mehr übrig sind. Danach:
 
@@ -930,10 +940,12 @@ Neue Dateien, die Git noch nicht verfolgt, werden angezeigt, wenn es kleine Text
 
 Klicke auf **System** und dann auf **Terminal** oder gehe zu [Terminal](/terminal): echte Shells auf diesem Computer. Ist keine geöffnet, startet eine in deinem Home-Ordner.
 
-![Die Terminal-Seite: eine Shell, ihr Tab nach ihrem Ordner benannt, und die Ausgabe von Git-Befehlen](images/files-git-terminal.webp)
+![Die Terminal-Seite mit zwei Shell-Tabs und der Ausgabe von Git-Befehlen im ausgewählten Tab](images/files-git-terminal.webp)
 
 - Jedes Terminal ist ein Tab, benannt nach seinem Ordner und dem darin laufenden Programm. **Neues Terminal** (+) öffnet ein weiteres, ebenfalls in deinem Home-Ordner.
-- Doppelklicke auf einen Tab, um ihn umzubenennen.
+- Wenn du zu einem Tab zurückwechselst, findest du dort das Arbeitsverzeichnis, den Befehlsverlauf, die Ausgabe und den angefangenen Befehl dieser Shell wieder. Bei vielen offenen Tabs kannst du durch die Tableiste scrollen. **Neues Terminal** bleibt erreichbar.
+- Doppelklicke auf einen Tab, um ihn umzubenennen, oder setze den Fokus auf den Tab und drücke F2. Mit der Eingabetaste (Enter) speicherst du den Namen, mit Esc brichst du ab.
+- Hat ein Tab den Fokus, wechselst du mit den Pfeiltasten nach links und rechts zwischen den Tabs. Mit Pos1 (Home) springst du zum ersten Tab, mit Ende (End) zum letzten. Mit Entf (Delete) schließt du den Tab.
 - ✕ schließt ein Terminal. Läuft darin noch ein Programm, fragt die App vorher nach, denn das Schließen beendet die Shell und alles, was darin läuft.
 - Links in der Ausgabe öffnen sich in einem neuen Tab. Ein langer Link, den ein Programm auf mehrere Zeilen umgebrochen hat, etwa ein Anmelde-Link, öffnet sich vollständig von jeder seiner Zeilen aus und wird vollständig kopiert, wenn du ihn ganz markierst.
 
@@ -1037,6 +1049,9 @@ Ein Agent, der Screenshots als Dateien hat (er hat sie mit einem Skript, in eine
 - Klicke auf ein Bild, um es zu prüfen: Auf einem breiten Bildschirm öffnet es sich neben der Unterhaltung, wie Seiten; in einem schmaleren Fenster oder auf einem Telefon über der App. Mit den Pfeilen oben gelangst du zu den anderen Ansichten der Antwort. Hat der Agent eine Notiz zur Ansicht geschrieben, steht sie oben.
 - Die Computer- und Telefon-Schaltflächen wechseln zwischen den Größen, die Mond- und Sonne-Schaltflächen zwischen dem dunklen und dem hellen Design, wenn der Agent beides aufgenommen hat. **Groß anzeigen** öffnet die Bilder über der App.
 - Hat der Agent für eine Ansicht ein Vorher-Bild geliefert, werden Vorher und Nachher übereinander angezeigt: Ziehe den Regler (oder drücke ← und →), um zwischen beiden zu wischen, oder wähle **Seite an Seite**.
+- Wähle **Markieren**, um auf dem **Nachher**-Bild in der gewählten Größe und im gewählten Design oder auf dem Einzelbild zu zeichnen. Das **Vorher**-Bild öffnest du dafür zuerst über **Groß anzeigen**.
+  - Zeichne frei oder füge Pfeile oder Rahmen hinzu. Du kannst eine Markierung rückgängig machen. Auf dem Handy zoomst du mit zwei Fingern und verschiebst damit das Bild.
+  - Tippe auf eine Nummer, um ihre Notiz zu bearbeiten, oder auf **Insgesamt**, um das ganze Bild zu kommentieren. **Zur Nachricht hinzufügen** legt die markierte Kopie und deine Kommentare in den Entwurf. Prüfe ihn vor dem Senden. Das Original bleibt unverändert.
 - **Sieht gut aus** und **Etwas ändern** setzen eine Zeile zur Ansicht in das Nachrichtenfeld, die du vollendest und abschickst.
 - Auf einem breiten Bildschirm öffnet sich das Nachher einer Ansicht von selbst neben der Unterhaltung, sobald es da ist.
 - Ein Nachher-Bild ohne Vorher-Bild wird allein angezeigt, mit „Kein Vorher-Bild zum Vergleichen“; der Agent erhält die Anweisung, beim nächsten Mal zuerst das Vorher-Bild aufzunehmen.
@@ -1049,36 +1064,37 @@ Die Bilder, die die App von einer Web-App macht, werden auf diesem Computer von 
 
 ## Diesen Computer im Monitor beobachten
 
-Klicke auf **System** und dann auf **Monitor**, oder gehe zu [Monitor](/system/monitor). Ganz oben stehen: der Name des Computers, sein Prozessor, wie viele Threads er hat, wie lange er schon läuft und sein Betriebssystem.
+Klicke auf **System** und dann auf **Überwachen** oder gehe zu [Überwachen](/system/monitor). Oben siehst du den Namen des Computers und wie lange er schon läuft. In breiteren Fenstern steht dort auch das Betriebssystem.
 
-![Monitor: Kacheln für CPU, Arbeitsspeicher, Netzwerk und Festplatte mit je einem kleinen Diagramm, darunter größere Diagramme für den Prozessor und seine Kerne, den Arbeitsspeicher, das Netzwerk und den Datenträger](images/files-git-monitor.webp)
+![Aktuelle Messwerte, sechs Bereiche und Diagramme für CPU, Arbeitsspeicher, Netzwerk und Datenträger unter „Überwachen“](images/files-git-monitor.webp)
 
-Die Kacheln oben zeigen mit einem kleinen Diagramm der letzten zwei Minuten:
+Die kleinen Diagramme zeigen den Verlauf der letzten zwei Minuten. Klicke auf einen Messwert, um die Detailansicht zu öffnen.
 
-- **CPU**: wie stark der Prozessor ausgelastet ist, und die durchschnittliche Last.
-- **Memory**: wie viel belegt ist, von wie viel insgesamt.
-- **GPU × n** (wenn NVIDIA-GPUs vorhanden sind): durchschnittliche Auslastung und belegter Grafikspeicher.
-- **Netzwerk**: eingehende und ausgehende Daten pro Sekunde.
-- **Festplatten-E/A**: gelesene und geschriebene Daten pro Sekunde.
+- **CPU** zeigt die Prozessorauslastung und die durchschnittliche Last. Unter **Arbeitsspeicher** siehst du, wie viel vom gesamten RAM belegt ist.
+- **GPU × n** zeigt bei NVIDIA-Grafikkarten die durchschnittliche Auslastung und den belegten Grafikspeicher.
+- **Netzwerk** zeigt, wie viele Daten pro Sekunde ein- und ausgehen. Unter **Datenträger** siehst du, wie viele Daten pro Sekunde gelesen und geschrieben werden.
 
-Weiter unten, ausführlicher:
+Mit der Leiste unter den Messwerten wechselst du zwischen sechs Bereichen. Sie bleibt beim Scrollen sichtbar.
 
-- **CPU**: ein Diagramm, die Last jedes Kerns und die Temperatur, wenn sie bekannt ist.
-- **Memory**: ein Diagramm, belegter RAM mit Cache und Puffern, Swap und wie viel noch verfügbar ist.
-- Eine Karte pro **GPU**: Auslastung, Grafikspeicher, Leistungsaufnahme im Verhältnis zum Limit, Temperatur, Lüfter, Leistungszustand und Taktfrequenz (auf einem Smartphone ohne Diagramm).
-- **Netzwerk**: Download und Upload sowie jede Netzwerkverbindung.
-- **Datenträger**: Lese- und Schreibvorgänge und jede Festplatte mit ihrem freien Speicherplatz, Dateisystem und Füllstand.
-- **Sensoren**: Temperaturen, ab 85 °C rot.
-- **Notebook-Kernel** (solange welche laufen): jeweils mit Umgebung, Status, Speicher, **Im Finder anzeigen**, **Im Datei-Explorer anzeigen** oder **Im Ordner anzeigen** (in der Desktop-App) für das zugehörige Notebook und **Herunterfahren**.
-- **Sitzungen** (solange welche laufen, unter Linux und auf einem Mac): die Programme jeder laufenden Sitzung (die ihres Agents, die Befehle, die er ausführt, die Server, die er gestartet hat), nach Speicherbedarf absteigend sortiert, mit der Anzahl, ihrer CPU-Last und ihrem Speicherverbrauch.
-  - Rechts stehen die Limits, unter denen Sitzungen laufen: Klicke darauf, um sie zu ändern ([Jede Sitzung begrenzen](/guide/app#limit-each-session)).
-  - Klicke auf eine Sitzung, um sie zu öffnen.
-- **Prozesse**: die 12 aktivsten Programme nach **CPU** oder **Memory** (oder **GPU**, bei Programmen, die eine nutzen), mit Prozess-ID, Benutzer, CPU und Speicher. Zeige auf eine Zeile, um den vollständigen Befehl zu sehen.
+- **Diagramme** öffnet sich zuerst. Hier siehst du die Aktivität von CPU, Arbeitsspeicher, Netzwerk und Datenträgern. Du kannst die Last jedes Kerns, die CPU-Temperatur (falls verfügbar), den belegten und verfügbaren RAM, Cache, Puffer und Swap prüfen. Klicke im Netzwerk- oder Datenträgerdiagramm auf **Details**, um mehr zu sehen.
+- **Sitzungen** zeigt unter Linux und auf dem Mac, wie viele Programme zu jeder aktiven Sitzung gehören und wie viel CPU und Arbeitsspeicher sie nutzen. Sitzungen mit dem höchsten Speicherverbrauch stehen oben. Klicke auf den Namen einer Sitzung, um sie zu öffnen.
+  - Klicke oben auf die Limits, um sie zu ändern. Das geht auch, wenn gerade keine Sitzung läuft ([Jede Sitzung begrenzen](/guide/app#limit-each-session)).
+- **Prozesse** listet bis zu 12 Programme mit der höchsten **CPU**-Last oder dem größten Bedarf an **Arbeitsspeicher** auf. Wähle **GPU**, falls verfügbar, um nach belegtem Grafikspeicher (VRAM) zu sortieren.
+  - Suche nach Prozessname, Befehl, Benutzer oder Prozess-ID (PID). Dabei werden alle diese Listen gemeinsam durchsucht und die Treffer nach der gewählten Ressource sortiert.
+  - Klicke auf einen Prozessnamen, um Befehl, PID und Benutzer zu sehen. Ein weiterer Klick blendet die Details aus. Du kannst auch auf eine Zeile zeigen, um den Befehl zu sehen.
+- **Netzwerk** zeigt, den Verlauf der Download- und Uploadraten sowie die aktuellen Übertragungsraten jeder Netzwerkschnittstelle.
+- **Datenträger** zeigt den Verlauf der Lese- und Schreibgeschwindigkeit sowie Dateisystem, Kapazität, belegten und freien Platz jedes Datenträgers.
+- **Hardware** zeigt das Prozessormodell, die Anzahl der Threads, Betriebssystem, Kernel und, falls verfügbar, Grafikspeicher.
+  - Unter **Sensoren** siehst du die Temperaturen, auch die der GPUs. Werte ab 85 °C erscheinen rot.
+  - Für jede **GPU** siehst du die Auslastung im Diagramm, den Speicherverbrauch und die Leistungsaufnahme mit den jeweiligen Limits sowie Temperatur, Lüfterdrehzahl, Leistungszustand und Taktfrequenz.
 
-Alle 2 Sekunden wird ein Messwert erfasst, solange die Seite geöffnet ist, und die letzten 10 Minuten werden gespeichert.
+Unter **Diagramme** und **Sitzungen** siehst du auch laufende **Notebook-Kernel** mit Umgebung, Status und Speicherverbrauch. Klicke auf den Namen eines Notebooks, um es zu öffnen. In der Desktop-App findest du es mit **Im Finder anzeigen**, **Im Datei-Explorer anzeigen** oder **Im Ordner anzeigen**. Mit **Herunterfahren** beendest du einen Kernel.
+
+Die Diagramme werden bei geöffneter Seite alle 2 Sekunden aktualisiert und zeigen bis zu 10 Minuten Verlauf.
 
 ## Einen Agent fragen
 
+- „Vergleiche die beiden angehängten Dateien und liste die Unterschiede auf. Lass beide Dateien unverändert.“
 - „Füge in der Datei, die ich geöffnet habe, über jeder Funktion einen Kommentar hinzu, der beschreibt, was sie macht.“
 - „Teile meinen Ordner ~/Documents/Thesis eine Woche lang mit allen, die den Link haben, nur zum Ansehen.“
 - „Wer hat Zugriff auf die Datei notes.md, die ich geöffnet habe?“
@@ -1101,9 +1117,10 @@ Alle 2 Sekunden wird ein Messwert erfasst, solange die Seite geöffnet ist, und 
 - „Sind die Prüfungen für den Pull-Request dieser Sitzung schon durchgelaufen?“
 - „Schreibe eine Leseanleitung für das, was dieser Branch ändert.“
 - „Löse die Merge-Konflikte in ~/code/shop-api: Behalte, was jede Seite beabsichtigt hat, und sag mir dann, was du gewählt hast.“
-- „Was hat sich diese Woche in ~/code/shop-api geändert? Fasse die Commits in einfachen Worten zusammen.“
+- „Wie prüfe ich jede Änderung in ~/code/shop-api und lasse die Testdateien beim nächsten Commit weg?“
 - „Die Suche wurde nach v2.3 in ~/code/shop-api langsam: Finde den Commit, der sie langsam gemacht hat.“
 - „Welche Entwicklungsserver laufen gerade auf diesem Computer?“
 - „Mach den Button auf der Checkout-Seite größer und zeig mir vorher und nachher auf einem Smartphone, im dunklen Design.“
 - „Führe die Playwright-Tests aus, die von jeder Seite Screenshots machen, und zeige sie mir dann unter einer Überschrift für jeden Teil der App, mit den Smartphone-Bildern neben denen vom Computer.“
-- „Was belegt auf diesem Computer am meisten Speicher?“
+- „Wie sehe ich, welche Sitzung den meisten Arbeitsspeicher belegt? Wie finde ich unter ‚Überwachen‘ einen Prozess anhand seiner PID?“
+- “Wie zeichne ich auf diesem Screenshot und sende dir die Änderungen?”

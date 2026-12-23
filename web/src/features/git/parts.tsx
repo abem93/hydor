@@ -2,7 +2,7 @@
 // a file's name with its folder, branch and tag labels, a failure said in plain words, the files a commit or
 // stash changed (each opening to its diff), and the way diffs are laid out.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, ChevronRight, Cloud, GitBranch, Tag, X } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Cloud, Columns2, GitBranch, List, Tag, X } from 'lucide-react';
 import type { GitChangedFile, GitFileStatus, GitRef } from '@shared/types';
 import { DiffStat, DiffView } from '../../components/DiffView';
 import { Button, cx, Dialog, IconButton, inputCls, Segmented } from '../../components/ui';
@@ -68,6 +68,19 @@ export type DiffLayout = 'unified' | 'split';
 export const SPLIT_MIN = 640;
 export const useDiffLayout = () => usePref<DiffLayout>('wa.git.diff', 'unified', ['unified', 'split']);
 
+/** The shared viewer puts both UI (e.g. Show all) and code into a diff. Only the table
+ * contains file contents. Keep it out of the page translator, including when switching layouts. */
+export function GitDiff(props: React.ComponentProps<typeof DiffView>) {
+  return (
+    <div ref={(el) => {
+      const table = el?.querySelector('table');
+      if (table) table.translate = false;
+    }}>
+      <DiffView {...props} />
+    </div>
+  );
+}
+
 /** Unified or Side by side. */
 export function DiffLayoutSwitch({ value, onChange }: { value: DiffLayout; onChange: (v: DiffLayout) => void }) {
   return (
@@ -75,9 +88,10 @@ export function DiffLayoutSwitch({ value, onChange }: { value: DiffLayout; onCha
       size="sm"
       value={value}
       onChange={onChange}
+      label="Diff layout"
       options={[
-        { value: 'unified', label: 'Unified' },
-        { value: 'split', label: 'Side by side' },
+        { value: 'unified', label: 'Unified', icon: <List size={14} /> },
+        { value: 'split', label: 'Side by side', icon: <Columns2 size={14} /> },
       ]}
     />
   );
@@ -113,15 +127,15 @@ export function Letter({ s }: { s: { letter: string; cls: string; label: string 
   );
 }
 
-/** A file's name, bold, with its folder after it, quieter; a rename's old path in the tooltip. */
-export function FileName({ path, from, className }: { path: string; from?: string; className?: string }) {
+/** A file's name with its folder after it and a rename's old path in the tooltip. Navigation rows set the name's weight. */
+export function FileName({ path, from, className, nav }: { path: string; from?: string; className?: string; nav?: boolean }) {
   const p = path.replace(/\/$/, '');
   const i = p.lastIndexOf('/');
   const name = (i >= 0 ? p.slice(i + 1) : p) + (path.endsWith('/') ? '/' : '');
   const dir = i >= 0 ? p.slice(0, i) : '';
   return (
     <span translate="no" title={from ? `${from} → ${path}` : path} className={cx('flex min-w-0 items-baseline gap-1.5', className)}>
-      <span className="shrink-0 truncate font-medium text-fg max-w-[75%]">{name}</span>
+      <span className={cx('shrink-0 truncate', !nav && 'font-medium text-fg', dir ? 'max-w-[75%]' : 'max-w-full')}>{name}</span>
       {dir && <span className="min-w-0 truncate text-[12px] text-fg-3">{dir}</span>}
     </span>
   );
@@ -188,7 +202,7 @@ export function FailureBox({ title, output, onClose, className }: { title: strin
           <X size={14} />
         </IconButton>
       </div>
-      {output && open && <pre className="term-out mt-2 max-h-48 overflow-auto rounded-lg px-3 py-2 text-[12px]">{output}</pre>}
+      {output && open && <pre translate="no" className="term-out mt-2 max-h-48 overflow-auto rounded-lg px-3 py-2 text-[12px]">{output}</pre>}
     </div>
   );
 }
@@ -248,6 +262,7 @@ export function ChangedFiles({ files, split }: { files: GitChangedFile[]; split:
                   return n;
                 })
               }
+              aria-expanded={on}
               className={cx('flex h-9 w-full items-center gap-2 px-2.5 text-left text-[13px] hover:bg-bg-2 max-md:h-11', on && 'bg-bg-1')}
             >
               <ChevronRight size={13} className={cx('shrink-0 text-fg-3', on && 'rotate-90')} />
@@ -257,7 +272,7 @@ export function ChangedFiles({ files, split }: { files: GitChangedFile[]; split:
             </button>
             {on && (
               <div className="border-t border-line">
-                {f.binary ? <div className="px-3 py-2 text-[12px] text-fg-3">A binary file: no lines to show.</div> : <DiffView diff={f.diff} split={split} className="max-h-[70vh] overflow-auto text-[12px]" />}
+                {f.binary ? <div className="px-3 py-2 text-[12px] text-fg-3">A binary file: no lines to show.</div> : <GitDiff diff={f.diff} split={split} className="max-h-[70vh] overflow-auto text-[12px]" />}
               </div>
             )}
           </div>

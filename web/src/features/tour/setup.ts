@@ -8,7 +8,7 @@ export function build(parts: string | null) {
   else document.documentElement.dataset.tourBuild = parts;
 }
 
-/** A new install chose its password: the tour goes on from what to use, and the app comes in empty. */
+/** A new install chose its password: the tour opens on the welcome page, and the app comes in empty. */
 let afterSetup = false;
 export const setupDone = () => {
   afterSetup = true;
@@ -29,4 +29,4 @@ export const DESKTOP_APP = /\b(?:HydorMac|HydorWindows|HydorLinux|NagetAgentMac)
 export const PHONE_STEP = DESKTOP_APP;
 
 /** Steps of a new install's tour before anything is picked, the password included (Tour.tsx checks it against its steps). */
-export const TOUR_SETUP_STEPS = PHONE_STEP ? 12 : 11;
+export const TOUR_SETUP_STEPS = PHONE_STEP ? 13 : 12;

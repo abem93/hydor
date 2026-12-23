@@ -486,7 +486,7 @@ const RowBody = memo(function RowBody({
           e.stopPropagation();
           onRename?.(s.key);
         }}
-        className={cx('min-w-0 flex-1 truncate text-[13.5px]', active || unread ? 'font-medium text-fg' : 'text-fg')}
+        className={cx('min-w-0 flex-1 truncate text-[13.5px]', active || unread ? 'font-[550] text-fg' : 'font-[450] text-fg-2')}
         translate="no"
       >
         <TitleText title={s.title} />
@@ -548,14 +548,14 @@ const RowBody = memo(function RowBody({
   const icon = (
     <span className={cx('relative shrink-0', !oneLine && 'mt-[3px]', selectable && 'group/ico')}>
       {/* While any session is picked, every icon is a box; otherwise one turns into a box under the pointer (on a computer). */}
-      <AgentIcon agent={s.agent} name={s.acpName} size={15} className={cx(selectable && (picking ? 'invisible' : !touch && 'group-hover/ico:invisible'))} />
+      <AgentIcon agent={s.agent} name={s.acpName} size={16} className={cx(selectable && (picking ? 'invisible' : !touch && 'group-hover/ico:invisible'))} />
       {selectable && <SelectBox s={s} picked={picked} show={picking} touch={!!touch} />}
       <StatusDot s={s} className={cx('absolute -right-0.5 -bottom-0.5 ring-2', active ? 'ring-bg-3' : menuOpen ? 'ring-bg-2' : 'ring-sidebar group-hover:ring-bg-2')} />
     </span>
   );
   const row = cx(
-    'group relative flex w-full gap-2.5 rounded-[10px] px-2.5 text-left transition-colors',
-    lifted ? 'bg-bg-2 shadow-lg ring-1 ring-line-2' : picked ? 'bg-accent/10 ring-1 ring-accent/40 ring-inset' : active ? 'bg-bg-3' : menuOpen ? 'bg-bg-2' : 'hover:bg-bg-2',
+    'group relative flex w-full gap-2.5 rounded-lg px-2.5 text-left transition-colors',
+    lifted ? 'bg-bg-2 shadow-lg ring-1 ring-line-2' : picked ? 'bg-accent/10 ring-1 ring-accent/40 ring-inset' : active ? 'bg-accent-soft' : menuOpen ? 'bg-bg-2' : 'hover:bg-bg-2',
   );
 
   if (oneLine) {
@@ -752,11 +752,12 @@ function SectionHead({ label, folded, count, unread, onFold }: { label: string; 
       type="button"
       aria-expanded={!folded}
       onClick={onFold}
+      data-nav-group
       className="sticky top-0 z-[1] flex w-full items-center gap-1.5 bg-sidebar px-1 pt-1.5 pb-1 text-left text-[12px] font-medium text-fg-3 hover:text-fg-2"
     >
       <ChevronRight size={12} className={cx('shrink-0 transition-transform duration-200', !folded && 'rotate-90')} />
       {label}
-      {folded && <span className="tnum ml-0.5 font-normal">{count}</span>}
+      {folded && <span data-nav-count className="tnum ml-0.5 font-normal">{count}</span>}
       {folded && unread && <span className="ml-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" title="Finished since you last looked" />}
     </button>
   );
@@ -1034,7 +1035,7 @@ function PlaceHead({ g, folded, home, onFold, handle, lifted, touch, hot }: { g:
               setMenu(true);
             }}
             className={cx(
-              'flex h-7 min-w-0 items-center rounded-lg pr-2 text-left text-[13px] font-medium text-fg-2 transition-colors select-none [-webkit-touch-callout:none] hover:bg-bg-2 hover:text-fg max-md:h-8',
+              'flex h-7 min-w-0 items-center rounded-lg pr-2 text-left text-[13px] font-medium text-fg-2 transition-colors select-none [-webkit-touch-callout:none] hover:bg-bg-2 hover:text-fg max-md:h-8 md:h-8 md:text-[13.5px]',
               project ? 'cursor-pointer gap-2 pl-1' : 'flex-1 cursor-default',
             )}
           >
@@ -1060,7 +1061,7 @@ function PlaceHead({ g, folded, home, onFold, handle, lifted, touch, hot }: { g:
             </span>
           </button>
           <span className="min-w-0 flex-1" />
-          {folded && <span className="tnum shrink-0 pr-2.5 pl-1 text-[11.5px] text-fg-3">{groupCount(g)}</span>}
+          {folded && <span data-nav-count className="tnum mr-2.5 ml-1 shrink-0 text-[11.5px] text-fg-3">{groupCount(g)}</span>}
         </div>
       )}
       {!lifted && !renaming && (
@@ -1195,7 +1196,7 @@ function BoxHead({ g, folded, hot, touch, onFold }: { g: SessionGroup; folded: b
               e.preventDefault();
               setMenu(true);
             }}
-            className="flex h-7 min-w-0 flex-1 cursor-default items-center rounded-lg pr-2 text-left text-[13px] font-medium text-fg-2 transition-colors select-none [-webkit-touch-callout:none] hover:bg-bg-2 hover:text-fg max-md:h-8"
+            className="flex h-7 min-w-0 flex-1 cursor-default items-center rounded-lg pr-2 text-left text-[13px] font-medium text-fg-2 transition-colors select-none [-webkit-touch-callout:none] hover:bg-bg-2 hover:text-fg max-md:h-8 md:h-8 md:text-[13.5px]"
           >
             <span className="mr-1 flex w-5 shrink-0 justify-center max-md:w-6">
               <ChevronRight data-fold-chevron="" size={12} className={cx('shrink-0 text-fg-3', !folded && 'rotate-90')} />
@@ -1206,7 +1207,7 @@ function BoxHead({ g, folded, hot, touch, onFold }: { g: SessionGroup; folded: b
             </span>
             {unread && <span className="ml-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" title="Finished since you last looked" />}
           </button>
-          {folded && <span className="tnum shrink-0 pr-2.5 pl-1 text-[11.5px] text-fg-3">{g.items.length}</span>}
+          {folded && <span data-nav-count className="tnum mr-2.5 ml-1 shrink-0 text-[11.5px] text-fg-3">{g.items.length}</span>}
         </div>
       )}
       {!renaming && (
@@ -1312,7 +1313,7 @@ function ProjectItems({ s, onDone }: { s: SessionSummary; onDone: () => void }) 
 function ListHead({ label, folded, onFold, tip, action, first }: { label: string; folded: boolean; onFold: () => void; tip?: TipId; action: ReactNode; first: boolean }) {
   return (
     <div className={cx('flex items-center pr-2', !first && 'mt-2')}>
-      <button type="button" data-tip={tip} aria-expanded={!folded} onClick={onFold} className="flex min-w-0 flex-1 items-center gap-1.5 px-3 pt-1.5 pb-1 text-left text-[12px] font-medium text-fg-3 hover:text-fg-2">
+      <button type="button" data-nav-group data-tip={tip} aria-expanded={!folded} onClick={onFold} className="flex min-w-0 flex-1 items-center gap-1.5 px-3 pt-1.5 pb-1 text-left text-[12px] font-medium text-fg-3 hover:text-fg-2">
         <ChevronRight size={12} className={cx('shrink-0 transition-transform duration-200', !folded && 'rotate-90')} />
         {label}
       </button>
@@ -1774,7 +1775,7 @@ export function SessionList({ query }: { query: string }) {
     // Folded spaces and folders close up into a list of them.
     const next = groups[i + 1];
     const frame = cx(
-      'px-2 transition-colors',
+      'px-2 transition-colors md:px-2.5',
       i > 0 && !tree && 'mt-2',
       place && !shutNow && next && isPlace(next) && 'mb-1.5',
       !tree && 'pb-1',
@@ -1790,7 +1791,7 @@ export function SessionList({ query }: { query: string }) {
           ) : g.kind === 'active' || g.kind === 'pinned' ? (
             <SectionHead label={g.label} folded={!!sectionFolds?.[g.kind]} count={g.items.length} unread={g.items.some(unreadOf)} onFold={() => foldSection(g.kind as 'active' | 'pinned')} />
           ) : (
-            <div className="sticky top-0 z-[1] bg-sidebar px-2.5 pt-1.5 pb-1 text-[12px] font-medium text-fg-3">{g.label}</div>
+            <div data-nav-group className="sticky top-0 z-[1] bg-sidebar px-2.5 pt-1.5 pb-1 text-[12px] font-medium text-fg-3">{g.label}</div>
           )}
           {sortable ? (
             <SortableContext items={g.keys} strategy={verticalListSortingStrategy}>

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import type { ModelPrice, ModelUsage } from '@shared/types';
 import { api, put } from '../../lib/api';
+import { tr } from '../../i18n/runtime';
 import { toast, toastError } from '../../lib/store';
 import { Button, Dialog, IconButton } from '../../components/ui';
 
@@ -32,11 +33,13 @@ export function ModelPricesDialog({ open, models, onClose, onSaved }: { open: bo
   const save = async () => {
     const prices: Record<string, ModelPrice> = {};
     for (const [m, d] of Object.entries(rows)) {
-      if (!d.input.trim() && !d.output.trim()) continue;
+      if (!d.input.trim() && !d.output.trim() && !d.cacheRead.trim()) continue;
       const input = Number(d.input);
       const output = Number(d.output);
-      if (!Number.isFinite(input) || !Number.isFinite(output)) return toast(`${m}: enter both the input and the output price`, 'error');
-      prices[m] = { input, output, cacheRead: d.cacheRead.trim() ? Number(d.cacheRead) : undefined };
+      const cacheRead = d.cacheRead.trim() ? Number(d.cacheRead) : undefined;
+      if (!d.input.trim() || !d.output.trim() || [input, output, cacheRead ?? 0].some((n) => !Number.isFinite(n) || n < 0))
+        return toast(`${m}: enter both the input and the output price`, 'error');
+      prices[m] = { input, output, cacheRead };
     }
     setBusy(true);
     try {
@@ -73,17 +76,17 @@ export function ModelPricesDialog({ open, models, onClose, onSaved }: { open: bo
               const set = (k: keyof Draft, v: string) => setRows((r) => ({ ...r, [m]: { ...r[m], [k]: v } }));
               return (
                 <tr key={m} className="border-t border-line">
-                  <td className="max-w-[220px] truncate py-1.5 pr-2 font-mono text-[12px]" title={m}>
+                  <td className="max-w-[220px] truncate py-1.5 pr-2 font-mono text-[12px]" title={m} translate="no">
                     {m}
                   </td>
                   <td className="py-1 pr-2">
-                    <input inputMode="decimal" value={d.input} onChange={(e) => set('input', e.target.value)} placeholder={t ? String(+t.input.toFixed(3)) : '—'} className={cell} />
+                    <input aria-label={`${m} · ${tr('Input')}`} inputMode="decimal" value={d.input} onChange={(e) => set('input', e.target.value)} placeholder={t ? String(+t.input.toFixed(3)) : '—'} className={cell} />
                   </td>
                   <td className="py-1 pr-2">
-                    <input inputMode="decimal" value={d.cacheRead} onChange={(e) => set('cacheRead', e.target.value)} placeholder={t ? String(+(t.cacheRead ?? t.input).toFixed(3)) : '—'} className={cell} />
+                    <input aria-label={`${m} · ${tr('Cached')}`} inputMode="decimal" value={d.cacheRead} onChange={(e) => set('cacheRead', e.target.value)} placeholder={t ? String(+(t.cacheRead ?? t.input).toFixed(3)) : '—'} className={cell} />
                   </td>
                   <td className="py-1 pr-2">
-                    <input inputMode="decimal" value={d.output} onChange={(e) => set('output', e.target.value)} placeholder={t ? String(+t.output.toFixed(3)) : '—'} className={cell} />
+                    <input aria-label={`${m} · ${tr('Output')}`} inputMode="decimal" value={d.output} onChange={(e) => set('output', e.target.value)} placeholder={t ? String(+t.output.toFixed(3)) : '—'} className={cell} />
                   </td>
                   <td className="py-1">
                     <IconButton label="Use the table's price" size="sm" onClick={() => setRows((r) => ({ ...r, [m]: { input: '', cacheRead: '', output: '' } }))}>

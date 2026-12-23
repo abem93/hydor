@@ -1,6 +1,6 @@
 # Files, Git, Terminal and Preview
 
-**Files**, **Git** and **System** on the rail are your way into this computer: browse, find, open and edit its files, add them to projects and to new sessions, search inside them, run Jupyter notebooks, commit and push with Git, open pull requests and review what a branch changes.
+From **Files**, **Git** and **System** on the rail, you can browse, find, open and edit the files on this computer, add them to projects and to new sessions, search inside them, run Jupyter notebooks, commit and push with Git, open pull requests and review what a branch changes.
 
 Terminals, previews of the web apps running here, before and after screenshots of an agent's changes to one, and a live view of how the computer is doing (Monitor) are here too, so you can check and finish an agent's work without leaving the app.
 
@@ -10,36 +10,39 @@ Terminals, previews of the web apps running here, before and after screenshots o
 
 Click **System** on the rail, or go to [System](/system). A row of tabs under its title takes you to each part, and each keeps its own address:
 
-- **Overview** ([open it](/system)): the computer at a glance, and what its tools hold now (see [The overview](#the-overview)).
+- **Overview** ([open it](/system)) shows resource use, active sessions, terminals and previews. See [The overview](#the-overview).
 - **Terminal** ([open it](/terminal)): shells on this computer (see [Use the terminal](#use-the-terminal)).
 - **Preview** ([open it](/preview)): the web apps running here (see [Look at a dev server with Preview](#look-at-a-dev-server-with-preview)). It shows only on this machine's own pages, not while you look at another machine.
-- **Monitor** ([open it](/system/monitor)): how busy the computer is (see [Watch this computer in Monitor](#watch-this-computer-in-monitor)).
+- **Monitor** ([open it](/system/monitor)) has detailed charts and shows how much CPU and memory sessions and processes use. See [Watch this computer in Monitor](#watch-this-computer-in-monitor).
 
 On a phone the title names the part you are in (**System / Monitor**): tap it for all of System's parts, four to a row, and tap one to go there. A tab's own buttons (such as Preview's refresh) sit at the right of the title.
 
-**Files** and **Git** are not under System: each has an icon of its own on the rail (on a phone, among the tools in the drawer). Click it, or go to [Files](/files) (see [Open the Files page](#open-the-files-page)) or [Git](/git) (see [See your repositories on the Git page](#see-your-repositories-on-the-git-page)). Experiments has an icon of its own too (see [Experiments](/guide/experiments)).
+Open **Files** or **Git** on the rail. On a phone, both are in the drawer. You can also go to [Files](/files) (see [Open the Files page](#open-the-files-page)) or [Git](/git) (see [See your repositories on the Git page](#see-your-repositories-on-the-git-page)). Experiments has an icon of its own too (see [Experiments](/guide/experiments)).
 
 ## The overview
 
-**Overview** shows, at the top, the computer's name, its system and how long it has been up, with four meters: **Processor**, **Memory**, **Disk** (the main disk, with its free space) and **Graphics** (when it has NVIDIA graphics cards). A meter turns red as it nears full. Click them to open **Monitor**.
+**Overview** shows the computer's name, operating system and how long it has been running.
 
-![System, Overview: the computer's name and its meters for processor, memory and disk, and a card each for Terminal and Preview](images/files-git-overview.webp)
+Check **Processor** (CPU) and **Memory** use, incoming and outgoing **Network** traffic and, when available, **Graphics** use. Small charts show recent changes. The **Disk** gauge shows how full the main disk is and how much space is free. Click a reading to go straight to that resource in **Monitor**.
 
-Below, a card for each tool; its title, or **Open**, opens its tab:
+![System overview with recent resource trends, CPU and memory use by session, running terminals and web app previews](images/files-git-overview.webp)
 
-- **Terminal**: the shells running, and **New** for another.
-- **Preview**: the web apps running here, each with its port. Click one to look at it.
+Filter the lists of sessions, terminals and previews by name, folder or port. Click a list's heading to open its full view.
+
+- When available, **Sessions** shows live CPU and memory use for each active session. Click a session to open it.
+- Click a terminal to return to its shell or choose **New terminal** to start another.
+- **Preview** lists web apps running here and their ports. Click an app to preview it. **Preview** is hidden when you switch to a remote computer.
 
 ## Open the Files page
 
-Click **Files** on the rail, or go to [Files](/files). On a computer the page has two parts:
+On a computer, open [Files](/files) on the rail, just below **Sessions**. On a phone, open it from the drawer. It opens where you left it. On a computer you can keep several folders and files open at once.
 
-- On the left, the **places**: the files you opened lately, your home folder, folders you pinned, your projects' folders, the folders sessions worked in, and the trash (see [Places](/guide/files-git#places)).
-- On the right, the folder you are in, with what is in it (see [Browse a folder](/guide/files-git#browse-a-folder)). Files you open show there too, each in a tab: the first tab goes back to the folder.
+- On the left, **Places** lists recent files, folders and the trash (see [Places](/guide/files-git#places)).
+- The folder tab shows the current folder and its contents (see [Browse a folder](/guide/files-git#browse-a-folder)). Press **+** to open another tab at the same place. Each folder tab keeps its own history, filter, selection and scroll position while the app is open.
 
-![The Files page: the places on the left, and the folder you are in on the right, as tiles with a picture of each file](images/files-git-files.webp)
+![The Files page with Places beside the open folder](images/files-git-files.webp)
 
-In a small window, the places fold into a button at the right of the title: it names the folder you are in, and a click on it lists the places.
+The buttons at the ends of the tab bar show or hide **Places** on the left and the inspector on the right. In a narrow window they open over the folder.
 
 On a phone the folder fills the screen. Its name at the top right opens the places, from the bottom of the screen; **‹** with the folder above's name, under the title, goes up a folder, and your phone's Back goes to the folder you were in before. A file opens on a page of its own, with **Back**.
 
@@ -64,26 +67,26 @@ Other ways in:
 - **Sessions worked in**: the folders sessions worked in lately.
 - **Trash**: what you deleted (see [Delete and put back](/guide/files-git#delete-and-put-back)).
 
-On a computer, drop files or rows on a folder among the places to put them there.
+Expand a folder in **Places** with its arrow. Ctrl+click (⌘+click on a Mac) or middle-click to open it in a new tab. Drop files on a folder here or on its tab.
 
 ## Browse a folder
 
-The bar over the folder holds, from the left:
+Use **Back** and **Forward** to retrace your steps in the current tab. The folder bar also has these controls.
 
 - **The folder above** (the up arrow).
 - The folder's path, in steps: a house for your home folder, then **code › shop**; a folder outside your home folder starts from **Computer** (`/`).
   - Click a step to go there, or drop rows on it to move them there.
   - A long path folds its middle into **…**, which lists the folders between.
-  - The last step, or the small arrow beside it, opens **Go to a folder**.
-- **Find in** *the folder*: narrows the list to the names that hold what you type, as you type. Enter, or the line **Search everything in … for "…", inside files too** at the top of the list, searches every folder under this one, file names and what is in the files (see [Search files](/guide/files-git#search-files)).
-- **Upload**: uploads files into the folder you are in (see [Upload files and folders](#upload-files-and-folders)). Its arrow (**More ways to upload**) has **Upload files** and **Upload a folder**.
+  - Click the last folder or the pencil to type a path such as `~/code` or `../notes`, then press Enter. The little arrow opens **Go to a folder**.
+- **Filter** narrows the list by name as you type. Press Enter to search names and contents in subfolders too (see [Search files](/guide/files-git#search-files)).
+- **Upload files** adds files to this folder (see [Upload files and folders](#upload-files-and-folders)). The arrow beside **New folder** opens **New**.
 - **New**: **New folder**, **New file**, **New notebook**, **Upload files** and **Upload a folder**. In a project's **Files** tab it also makes what the app makes, in the project (see [Files](/guide/projects#files)).
-- **As a list** or **As tiles, with pictures**: the switch between the two ways to show a folder. Folders show as tiles at first, until you pick the list yourself; the browser keeps your pick.
+- Switch between **As a list** and **As tiles, with pictures**. On a computer, the Files page starts with a list. The browser remembers your choice.
 - **More** (⋯): **Sort by** (**Name**, **Date changed**, **Size** or **Kind**, and **The other way round**), **Show hidden files**, **Pin to Places**, **New session in this folder**, **Open a terminal here**, **Copy path**, **Show in Finder**, **Show in File Explorer** or **Show in folder** (in the desktop app; see [Work with files and folders](/guide/files-git#work-with-files-and-folders)), **Download as .zip** and **Refresh**.
 
 ![A folder as a list, with the bar above it, two folders opened in place, and the letters git puts beside files: U for a new file, M for a changed one](images/files-git-folder.webp)
 
-**Tiles** are how folders show at first. Each tile has a picture of the file on top (4:3), a small badge with its kind for documents and the like (PDF, Word, Sheet, CSV, Slides, Notebook, LaTeX, HTML, Markdown, JSON, E-book, Archive, SVG, GIF, Video, Audio), its name and when it changed ("Changed 2 h ago"), and a ⋯ that shows when you point at it. A folder is a folder tile. The picture is:
+**Tiles** show the name, a picture and, for some files, a badge such as PDF or CSV. Point to a tile for its ⋯ menu. The picture depends on the file.
 
 - for pictures, the picture itself; for videos, a frame;
 - for PDFs, the first page; for Word, PowerPoint, Excel and OpenDocument files, their first page, slide or cells (or the picture the file carries);
@@ -97,11 +100,11 @@ A file it cannot draw (a kind it does not know, no tool for it here, a file that
 
 **The list** puts folders first. In it, pictures show a small thumbnail in place of their icon. For each thing it shows its name, when it changed ("just now", "5 min ago", the time for today, "Yesterday", or the date) and its size. Click a column's title to sort by it, and again for the other way round.
 
-In a narrow window the bar keeps the field behind a search button, and **As a list** and **As tiles, with pictures** move under **More**; the date and size columns give way to the names.
+On the Files page, click once to select a file or folder. The inspector shows a preview and details. For a saved page, it also links to the original session if available.
 
-- Click a folder to go into it, or its arrow to open it in place, as in a tree; the folder remembers which of its folders were open.
-- Click a file to open it.
-- The line at the bottom counts the folders and files and adds up their size.
+- Double-click or press Enter to open. On a touchscreen, tap once. In a project's Files tab, a single click opens the item too. A folder's arrow expands it in place.
+- Press Space for a read-only **Quick Look**. Use the arrow keys to browse, Enter to open and Esc to close. It lists up to 400 entries in a folder, shows text or code under 1 MB and plays audio or video. Other files may show only a thumbnail or icon.
+- The bottom bar shows the item count and the size of selected files.
 - The list refreshes every 5 seconds while you look at it, so files the agents make appear on their own.
 
 On a phone each row shows the size and date under the name; the search button opens the field, **More** holds **As a list**, **As tiles, with pictures** and **Pick several** too, and the **+** button at the bottom right adds a folder, a file or uploads.
@@ -124,7 +127,7 @@ Inside a git repository (a folder whose history git keeps), files with changes s
 
 Every row has a menu. Point at the row and click **More** (⋯) at its end, or right-click it; on a phone, tap its ⋯. It holds:
 
-- **Open**.
+- **Open**. For a folder, you can also choose **Open in new tab** on a computer.
 - **Edit the picture** or **Edit the video** (a picture or a video): it opens in the picture or video editor, where **Save** writes over the file (its old version goes to the Trash) and **Save a copy** puts "name (edited)" beside it (see [Edit pictures and videos](/guide/library#edit-pictures-and-videos)).
 - **Start a session with it** (a file; see [Start a session with files](/guide/files-git#start-a-session-with-files)), or **New session in this folder** (a folder: the start page, with that folder picked).
 - **Add to a project** (see [Add files to a project](/guide/files-git#add-files-to-a-project)).
@@ -143,25 +146,30 @@ To act on several things at once, pick them:
 - On a computer, click the box at the start of a row (it shows when you point at the row), Ctrl+click (⌘+click on a Mac) to add one, Shift+click to pick everything from the last one picked, or press Ctrl+A for all.
 - On a phone, press and hold a row, then tap the others; or **More** → **Pick several**.
 
-The bar then says how many are picked, with **Start a session**, **Add to a project**, **Move to**, **Delete**, and **More** (⋯) for the rest of the menu: **Copy to**, **Copy paths**, **Download as .zip** and so on. ✕ (or Esc) unpicks them all.
+The bar shows how many items you picked. Use ⋯ for actions such as moving, copying or deleting the items together. On a phone the actions are above the list. ✕ clears your selection.
 
 ### Use the keyboard
 
-With the list in use (click it first), on a computer:
+First click in the list or grid on the Files page. On a Mac, use ⌘ for Ctrl and Option for Alt.
 
 | Keys | What they do |
 | --- | --- |
 | ↑ ↓ | Move to the row above or below (Shift picks as it goes) |
 | → ← | Open or close a folder in place; in tiles, the tile beside |
 | Enter | Open |
-| Space | Pick or unpick |
-| Backspace | The folder above |
+| Space | **Quick Look** |
+| Alt+← / Alt+→ | **Back** / **Forward** |
+| Ctrl+F / Ctrl+L | **Filter** / Edit the folder path |
+| Ctrl+Shift+N | **New folder** |
+| Ctrl+X / Ctrl+C / Ctrl+V | **Cut** / **Copy** / **Paste** |
+| Shift+F10 | Open the item's menu |
+| Backspace / Alt+↑ | Go up a folder |
 | Delete | Delete |
 | F2 | Rename |
 | Ctrl+A | Pick all |
-| Esc | Unpick all, then empty the field |
+| Esc | Clear the file clipboard, then the selection, then the filter |
 
-Typing a letter starts **Find in** with it.
+Typing a letter starts filtering. If your browser takes Ctrl+L, use the pencil beside the path.
 
 ### Make a file or folder
 
@@ -182,6 +190,8 @@ A folder can't go into itself, and moving replaces nothing: if the place already
 
 - **Duplicate** makes a copy beside it, named with "copy" after the name (`report copy.pdf`, then `report copy 2.pdf`).
 - **Copy to** copies into another folder, picked as for **Move to**. If the name is taken there, the copy is named the same way. **Show** on the message opens that folder.
+
+On the Files page, choose **Cut** or **Copy**, open the destination folder and choose **Paste**. This works across tabs in the same Hydor window and leaves the system clipboard alone. Save edits before moving a file. A cut takes effect only when you paste.
 
 ### Delete and put back
 
@@ -237,9 +247,9 @@ Things you kept in a project before Hydor did this get their files shortly after
 
 **Open one.** In **Files** and in a project's **Files** tab, the file has a badge saying what it is (**Document**, **Slides**, **Picture**…).
 
-- A click opens it in Hydor's editor, or the picture's, video's or sound's own page, with its versions, comments and sharing.
+- Open it in Hydor's editor or on the picture, video or sound page to see versions, comments and sharing.
 - Its ⋯ menu is a file's menu (see [Work with files and folders](/guide/files-git#work-with-files-and-folders)); what belongs to the thing itself, such as sharing it, exporting it or moving it to **No project**, is on the page that opens.
-- A LaTeX document that is a folder has the **LaTeX** badge: a click opens the folder, and its main.tex there opens the document in Hydor's editor.
+- For a folder marked **LaTeX**, open the folder, then main.tex to edit the document.
 
 **Changes made outside Hydor.** When you, another program (such as Word) or an agent's script change the file, the change comes back in as a new version, which the thing's versions show as **changed in its file**. A picture, a video or a sound keeps the one it was among its **Earlier versions**.
 
@@ -262,19 +272,19 @@ Things you kept in a project before Hydor did this get their files shortly after
 
 To have a new session start with some files:
 
-1. Open the menu of a file (or pick several) and click **Start a session with it** (or **Start a session**, on the bar of what is picked).
-2. The start page opens with them in the message box, each marked "on this computer". Remove one with its ✕, add files from your device with the paperclip, pick the agent and folder as usual.
+1. On a computer, pick up to 20 files or folders and choose **New session** in the inspector or bottom bar. For a single file, its menu also offers **Start a session with it**. On a phone, pick the files and tap **Start a session**.
+2. The start page opens with the files in the message box, each marked “on this computer”. Remove a file with its ✕ or use **Attach files** to add one from your device. Choose the folder in the box and the agent under **Options → Agent**.
 3. Type what to do with them and press **Start**.
 
-Nothing is uploaded: the message names each file by its path, so the agent opens it where it is, and pictures (PNG, JPEG, GIF and WebP up to 5 MB) also go to the model to look at. Up to 20 files go with one message.
+The message gives the agent the paths on this computer. No upload is needed. Pictures (PNG, JPEG, GIF and WebP up to 5 MB) also go to the model.
 
-For a folder, **New session in this folder** opens the start page with the session set to work in it.
+To work in the current folder, clear the selection and choose **Use folder**. You can also choose **New session in this folder** from a folder's menu.
 
 **Start a session with it** is also in a file's **More** (⋯) in the editor, in the window a file opens in over a session, on the cards of files an agent handed you, and on pictures an agent made.
 
 ## Upload files and folders
 
-- **Upload** in the bar uploads files into the folder you are in; its arrow (**More ways to upload**), and **New**, have **Upload files** and **Upload a folder**. On a phone, the **+** button → **Upload files** picks files or photos from the phone.
+- Choose **Upload files** or **New** → **Upload a folder**. On a phone, tap **+** → **Upload files** to pick files or photos.
 - On a computer, drag files or whole folders from your desktop onto the folder, onto a folder in it, or onto a place ("Drop files here to upload them"). Empty folders come along too.
 
 Uploads show in the **Uploads** panel at the bottom right: how much has gone, file by file. **Cancel** stops one, and ✕ clears a finished one from the panel. Big files go up in 32 MB pieces.
@@ -287,7 +297,7 @@ Before anything is sent, the app checks for files with the same names in that fo
 
 ## Open and edit a file
 
-Click a file in the folder. It opens in the editor, in a tab of its own. The first tab goes back to the folder (or the search, the recent files or the trash) you opened it from. The last 12 files you opened stay as tabs: click one to go back to it, and close it with its ✕ or a middle click. **Recent files**, among the places, lists the ones you opened lately.
+On a computer, open a file in its own tab. Choose a folder tab to return to browsing. The last 12 files stay in tabs. Close one with ✕ or a middle click. **Recent files** lists files you opened lately.
 
 ![A file open in the editor: its path and tools above the text, and the cursor, language, indentation and line ends below](images/files-git-editor.webp)
 
@@ -598,7 +608,7 @@ The search box (Ctrl+K, ⌘K on a Mac) finds files by name too, from the same fo
 
 ## Search files
 
-One search finds files by their names and by the text inside them, everywhere under a folder. Type in a folder's **Find in** field and press Enter, or go to [Search in files](/search).
+To search names and contents throughout a folder, type in **Filter** and press Enter, or go to [Search in files](/search).
 
 ![A search for "discount" in a folder: the file with that name first, then the matching lines in each file with the word marked](images/files-git-search.webp)
 
@@ -693,12 +703,12 @@ Ctrl+S (⌘S on a Mac) saves. As with other files, if the notebook changes on di
 
 ## See your repositories on the Git page
 
-Click **Git** on the rail, or go to [Git](/git). On the left it lists your git repositories, the most recently used first:
+Open **Git** on the rail or go to [Git](/git). Click the repository name in the sidebar to see your repositories, most recently used first.
 
 - those your sessions worked in (a session's folder, or a file a session edited; throwaway places such as `/tmp` are left out);
 - those you added yourself.
 
-Once there are more than six, a field at the top finds one by name.
+Type a name or folder in the search field to narrow the list.
 
 ![The list of repositories, each with its branch and marks for changes and commits to push, and the open repository's name, branch and tabs](images/files-git-repos.webp)
 
@@ -706,7 +716,7 @@ The first time you open the Git page, a short tour written for people new to Git
 
 A card in plain words says what Git is (save points for a folder: commits, in a repository), then each part of the page lights up in turn with a card of its own: your repositories, **Changes**, **Commit**, keeping a copy online (**Push** and **Pull**), **History**, **Branches**, and that you can just ask an agent.
 
-Move with **Next** and **Back**; **Done** ends it, and **Skip** or Esc closes it sooner. **Show me around** (the compass button at the top right of the page) starts it again any time.
+Move with **Next** and **Back**; **Done** ends it, and **Skip** or Esc closes it sooner. **Show me around** (the compass button beside Refresh) starts it again any time.
 
 Each repository shows its name and branch, and small marks when there is something to do:
 
@@ -717,11 +727,11 @@ Each repository shows its name and branch, and small marks when there is somethi
 
 At the top of the page, **Fetch every repository’s remote** (the cloud) asks every remote what is new, and **Refresh** reads the list again.
 
-Click a repository to open it beside the list. At its top: its name and folder, the branch you are on, a line on where it stands against the remote, **Sync** and a ⋯ menu. Under them, four tabs: **Changes**, **History**, **Branches** and **Stashes**.
+Pick a repository and use the button below its name to switch branches. The sidebar shows how your branch compares with the remote, **Sync**, the ⋯ menu, changed files and the commit message. These stay together as you switch between **Changes**, **History**, **Branches** and **Stashes**.
 
 - On a computer the repository you used last opens when you come to the page.
-- In a small window the list folds into the page's title (click the repository's name to pick another).
-- On a phone the list is a page of its own, and a repository opens over it with a back arrow.
+- In a small window or on a phone, tap the bar with the repository and branch names to open the sidebar. Pick a file to see its changes, or close the sidebar to return.
+- On a phone, pick a repository from the list first. The back arrow in the sidebar returns to that list.
 
 ### Add a repository
 
@@ -779,16 +789,16 @@ The app's git never asks for a password: pushing and pulling use this computer's
 
 ![The Changes tab: each changed file with its letter and the lines added and removed, the box that puts it in the commit, and the summary, description, Write message, Commit and Commit & push below](images/files-git-commit.webp)
 
-Click a file to see its changes beside the list (on a phone, on a page of their own). Where there is room, **Unified** and **Side by side** show the old and new lines one under the other or next to each other.
+The arrows below the diff move between files. Click a file to see its changes beside the list (on a phone, on a page of their own). Where there is room, **Unified** and **Side by side** show the old and new lines one under the other or next to each other.
 
-There is no separate staging step: each file has a box that puts it in the next commit (all of them at first), and the box at the top ticks or unticks them all ("3 of 4 in the commit").
+Hydor selects all changed files at first. The two groups show which files will go into the next commit and which will stay out. Tick or untick a file, use the button above its diff or change the whole group at once. This selection leaves Git’s staging area alone until you commit.
 
 - **Discard this part**, at the top of each part of a file's changes, puts just those lines back as they were in the last commit (after a question).
 - A file's ⋯ menu:
   - **Open the file**, **Show in Files**, **Show in Finder**, **Show in File Explorer** or **Show in folder** (in the desktop app).
   - **Discard the changes** (for a new file, **Delete the new file**; both ask first and can't be undone).
   - **Ignore it** (a new file) or **Stop tracking and ignore** (a file git keeps: the next commit takes it out of the repository, and it stays on this computer). Both add it to `.gitignore`.
-- The box icon at the top of the list puts every change aside in a stash (see [Put changes aside with a stash](/guide/files-git#put-changes-aside-with-a-stash)).
+- The box icon beside the commit message puts every change aside in a stash (see [Put changes aside with a stash](/guide/files-git#put-changes-aside-with-a-stash)).
 
 To commit, at the bottom of the list:
 
@@ -803,7 +813,7 @@ When everything is committed, Changes says **Nothing to commit** and shows the l
 
 ## When a merge stops on conflicts
 
-When both sides changed the same lines (a Sync that brings commits in, merging a branch, reverting a commit), git stops part way, and the repository says so above its tabs: "Merging origin/main into main stopped: 1 file clashes". The files that clash are listed there and marked **C** in Changes; click one to see it.
+When both sides changed the same lines (a Sync that brings commits in, merging a branch, reverting a commit), git stops part way, and the repository says so below its tabs: "Merging origin/main into main stopped: 1 file clashes". The files that clash are listed there and marked **C** in Changes; click one to see it.
 
 In each such file, git has put both versions between markers: `<<<<<<<` and yours, `=======`, then theirs up to `>>>>>>>`. Open the file, keep what should stay and delete the markers. A file shows as settled, with a tick, once no markers are left. Then:
 
@@ -930,10 +940,12 @@ New files git doesn't track yet are shown when they are small text files. Binary
 
 Click **System**, then **Terminal**, or go to [Terminal](/terminal): real shells on this computer. If none is open, one starts in your home folder.
 
-![The Terminal page: one shell, its tab named after its folder, and the output of git commands](images/files-git-terminal.webp)
+![The Terminal page: two shell tabs and the output of git commands in the selected tab](images/files-git-terminal.webp)
 
 - Each terminal is a tab, named after its folder and the program running in it. **New terminal** (+) opens another, also in your home folder.
-- Double-click a tab to rename it.
+- Switch tabs to return to a shell with its own working folder, command history, output and unfinished command. Scroll the tab strip when you have many open. **New terminal** stays in reach.
+- Double-click a tab to rename it, or focus the tab and press F2. Enter saves the name and Escape cancels.
+- With a tab focused, use the left and right arrows to switch tabs, Home or End to jump to the first or last, and Delete to close it.
 - ✕ closes a terminal. If a program is still running in it, the app asks first, since closing ends the shell and everything it runs.
 - Links in the output open in a new tab. A long link that a program broke over several rows, such as a sign-in link, opens whole from any of its rows, and copies whole when you select all of it.
 
@@ -1037,6 +1049,9 @@ An agent that has screenshots as files (it took them with a script, in another b
 - Click a picture to review it: on a wide screen it opens beside the conversation, as pages do; in a narrower window or on a phone, over the app. The arrows at its top go to the reply's other screens. If the agent wrote a note about the screen, it shows at the top.
 - The computer and phone buttons switch between the sizes, and the moon and sun buttons between the dark and light themes, when the agent took both. **See them large** opens the pictures over the app.
 - When the agent gave a before picture for a screen, its before and after show one over the other: drag the slider (or press ← and →) to sweep between them, or pick **Side by side**.
+- Choose **Mark up** to draw on the **After** picture in the size and theme you selected, or on the single picture. To mark the **Before** picture, open it with **See them large** first.
+  - Draw freehand, add arrows or boxes, or undo a mark. On a phone, pinch to zoom and drag with two fingers to move around.
+  - Tap a number to edit its note or choose **Overall** to comment on the whole picture. **Add to message** puts a marked copy and the comments in your draft. Review it and send when ready. The original stays unchanged.
 - **Looks good** and **Change something** put a line about the screen in the message box, for you to finish and send.
 - On a wide screen, a screen's after opens beside the conversation by itself when it comes.
 - An after picture without a before one shows alone, with "No before picture to compare with"; the agent is told to take the before one first next time.
@@ -1049,36 +1064,37 @@ The pictures the app takes of a web app are taken on this computer by a Chromium
 
 ## Watch this computer in Monitor
 
-Click **System**, then **Monitor**, or go to [Monitor](/system/monitor). At the top: the computer's name, its processor, how many threads it has, how long it has been up, and its operating system.
+Click **System**, then **Monitor**, or go to [Monitor](/system/monitor). The top shows the computer's name and how long it has been running. Wider windows also show the operating system.
 
-![Monitor: tiles for CPU, memory, network and disk with a small chart each, and below them larger charts for the processor and its cores, memory, network and storage](images/files-git-monitor.webp)
+![Monitor with live readings, six sections and charts for CPU, memory, network and storage](images/files-git-monitor.webp)
 
-The tiles at the top show, with a small chart of the last two minutes:
+The small charts show the last two minutes. Click a reading to open its detailed view.
 
-- **CPU**: how busy the processor is, and the load averages.
-- **Memory**: how much is used, of how much.
-- **GPU × n** (when there are NVIDIA GPUs): average use, and graphics memory used.
-- **Network**: data in and out per second.
-- **Disk I/O**: data read and written per second.
+- **CPU** shows processor use and load averages. **Memory** shows used and total RAM.
+- **GPU × n** shows average use and graphics memory in use when NVIDIA GPUs are available.
+- **Network** shows data received and sent per second. **Storage** shows data read and written per second.
 
-Below, in more detail:
+Use the bar below the readings to switch between six sections. It stays in view as you scroll.
 
-- **CPU**: a chart, every core's load, and the temperature when known.
-- **Memory**: a chart, RAM used with cache and buffers, swap, and how much is available.
-- One card per **GPU**: use, graphics memory, power against its limit, temperature, fan, performance state and clock speed (on a phone, without its chart).
-- **Network**: download and upload, and each network connection.
-- **Storage**: reads and writes, and every disk with its free space, filesystem and how full it is.
-- **Sensors**: temperatures, red from 85 °C.
-- **Notebook kernels** (while any run): each with its environment, state, memory, **Show in Finder**, **Show in File Explorer** or **Show in folder** (in the desktop app) for its notebook, and **Shut down**.
-- **Sessions** (while any run, on Linux and a Mac): each live session's programs (its agent's, the commands it runs, the servers it started), the most memory first, with how many there are, their CPU and their memory.
-  - On the right, the limits sessions run under: click them to change them ([Limit each session](/guide/app#limit-each-session)).
-  - Click a session to open it.
-- **Processes**: the 12 busiest programs by **CPU** or **Memory** (or **GPU**, for those using one), with process ID, user, CPU and memory. Point at a row for its full command.
+- **Charts** opens first. It shows CPU, memory, network and storage activity. You can also check each core's load, CPU temperature when available, used and available RAM, cache, buffers and swap. Choose **Details** on the network or storage chart for a closer look.
+- On Linux and Mac, **Sessions** shows how many programs each active session runs and how much CPU and memory they use. Sessions using the most memory come first. Click a session's name to open it.
+  - Click the limits at the top to change them, even when no sessions are running ([Limit each session](/guide/app#limit-each-session)).
+- In **Processes**, choose **CPU** or **Memory** to see the top 12 programs by usage. Choose **GPU** when available to sort by graphics memory (VRAM).
+  - Search by process name, command, user or process ID (PID). The search looks across all three lists when available and sorts matches by the resource you picked.
+  - Click a process name to see its command, PID and user. Click again to hide the details. You can also point at a row to see the command.
+- **Network** shows download and upload speeds over time and the current rates for each network interface.
+- **Storage** shows read and write speeds over time and each disk's filesystem, capacity, used space and free space.
+- **Hardware** shows the processor model, thread count, operating system, kernel and, when available, graphics memory.
+  - **Sensors** shows temperatures, including GPU temperatures. Values of 85 °C or more appear in red.
+  - Each **GPU** has a usage chart, memory and power readings with their limits, temperature, fan speed, performance state and clock speed.
 
-It takes a reading every 2 seconds while the page is open and keeps the last 10 minutes.
+**Charts** and **Sessions** also show **Notebook kernels** while any are running, with their environment, state and memory use. Click a notebook's name to open it. In the desktop app, use **Show in Finder**, **Show in File Explorer** or **Show in folder** to locate it. Choose **Shut down** to stop a kernel.
+
+The charts update every 2 seconds while the page is open and show up to 10 minutes of history.
 
 ## Ask an agent
 
+- "Compare the two files I attached and list the changes without editing either one."
 - "In the file I have open, add a comment over each function saying what it does."
 - "Share my ~/Documents/Thesis folder with anyone who has the link, view only, for a week."
 - "Who has access to the notes.md file I have open?"
@@ -1101,9 +1117,10 @@ It takes a reading every 2 seconds while the page is open and keeps the last 10 
 - "Have the checks on this session's pull request passed yet?"
 - "Write a reading guide for what this branch changes."
 - "Resolve the merge conflicts in ~/code/shop-api: keep what each side meant, then tell me what you chose."
-- "What changed in ~/code/shop-api this week? Sum up the commits in plain words."
+- "How do I review each change in ~/code/shop-api and leave the test files out of my next commit?"
 - "Search went slow after v2.3 in ~/code/shop-api: find the commit that made it slow."
 - "Which dev servers are running on this computer right now?"
 - "Make the checkout page's button bigger, and show me before and after on a phone, in the dark theme."
 - "Run the Playwright tests that take screenshots of each page, then show me them under a heading for each part of the app, with the phone ones beside the computer ones."
-- "What's using the most memory on this computer?"
+- "How can I tell which session is using the most memory? How do I find a process by PID in Monitor?"
+- “How can I draw on this screenshot and send you the changes?”

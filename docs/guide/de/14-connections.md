@@ -68,6 +68,8 @@ Einiges von dem, was es dort gibt:
 - **KI und Alltag**: Hugging Face, Zapier, AllTrails, Kiwi.com, trivago, Strava.
 - **Auf diesem Computer**: Dateien auf diesem Computer (die Ordner, die du auswählst), Git, Zeit und ein Memory-Graph.
 
+Für die Spieleentwicklung verbindest du jeden Editor über seine eigene Schnittstelle. Mit Godot kannst du Szenenknoten untersuchen, mit Unity die Konsole lesen, mit Unreal Engine die Actors eines Levels auflisten und mit Blender ein Modell untersuchen. Meshy erzeugt 3D-Modelle, PixelLab Pixelgrafiken und Animationen. Aktiviere die Werkzeuge, die du dafür brauchst. Beim Erzeugen können Credits anfallen.
+
 Wenn kein Dienst passt, zeigt die Seite **Kein passender Dienst**. Du kannst den Dienst selbst hinzufügen: siehe [Einen Dienst zum Marktplatz hinzufügen](/guide/connections#add-a-service-to-the-marketplace). Neue Dienste kommen mit den Updates der App.
 
 ## Einen Dienst verbinden
@@ -603,6 +605,7 @@ Hydor fragt Claude Code höchstens alle 10 Minuten nach der Liste der Plugins un
 
 Agenten können das für dich erledigen, mit deinem OK auf einer Karte. Sie tippen nie den Wert eines Keys in die App: Für einen Key oder eine Anmeldung zeigen sie die Karte, auf der du ihn eingibst.
 
+- „Teste meine Unity-Verbindung und lies die letzten Fehlermeldungen in der Konsole.“
 - „Welche Konten sind verbunden? Teste Notion und sag mir, ob es funktioniert.“
 - „Finde die ungelesenen E-Mails meines Vermieters aus dieser Woche und fasse sie zusammen.“
 - „Entwirf eine Antwort auf Annas letzte E-Mail, in der ich sage, dass ich am Donnerstag Zeit habe, und speichere sie in meinen Entwürfen.“

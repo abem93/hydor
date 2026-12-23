@@ -115,7 +115,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, popup 
       },
     },
     {
-      // The welcome tour's page asking what should do the work.
+      // The welcome screen after the water has settled.
       id: 'app-tour',
       height: 900,
       async take(p, ctx) {
@@ -123,11 +123,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, popup 
         await p.eval(`(${button('Take the tour').slice(3)})?.scrollIntoView({ block: 'center' })`);
         await sleep(300);
         await p.click(button('Take the tour'), { wait: 2000 });
-        // The first page is the short film; Next goes on to the choice of who does the work.
-        for (let i = 0; i < 3; i++) {
-          if (await p.eval(`/Pay as you go/.test(document.body.innerText)`)) break;
-          await p.click(`js:[...document.querySelectorAll('button')].filter((b) => /^(Next|Get started|Continue|Start|Let.s set it up)/.test(b.textContent.trim())).pop()`, { wait: 1200 }).catch(() => {});
-        }
+        await p.waitFor(`!!document.querySelector('.tour-page[data-step="welcome"] .tour-water canvas')`);
         await p.park();
         await sleep(600);
         return p.shot(ctx.file);

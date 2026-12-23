@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "id": "unity",
+  "name": "Unity",
+  "description": "Inspect scenes and assets, edit objects and run tests with MCP for Unity.",
+  "category": "dev",
+  "icon": "unity",
+  "color": "#72839C",
+  "homepage": "https://github.com/CoplayDev/unity-mcp",
+  "docs": "https://github.com/CoplayDev/unity-mcp",
+  "server": {
+    "transport": "http",
+    "url": "http://localhost:8080/mcp"
+  },
+  "auth": {
+    "type": "none"
+  },
+  "defaultTools": [
+    "get_hierarchy",
+    "get_editor_state",
+    "read_console",
+    "get_scene_info"
+  ],
+  "notes": "Start the CoplayDev HTTP server in the Unity editor on this machine at port 8080. Use a trusted project.",
+  "keywords": [
+    "game development",
+    "games",
+    "editor",
+    "unity"
+  ],
+  "verified": null
+}

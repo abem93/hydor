@@ -4,11 +4,11 @@ Jobs muestra el trabajo largo que tus sesiones ejecutan en segundo plano, todo e
 
 Desde ahí puedes leer la salida de un trabajo y detenerlo, y puedes pedirle a un agente que ejecute una cosa tras otra.
 
-![La página Jobs con búsqueda, filtros de estado y grupos de proyectos desplegables](images/jobs.webp)
+![Jobs con los filtros de estado y sus recuentos junto a los grupos de trabajos en ejecución, trabajos en cola y servidores](images/jobs.webp)
 
 ## Qué muestra Jobs
 
-Haz clic en **Jobs** en la barra de iconos, o ve a [Jobs](/jobs). En un teléfono está entre las herramientas de la parte inferior del panel. Un número sobre su icono indica cuántos trabajos están en ejecución.
+Haz clic en **Jobs** en la barra de iconos, o ve a [Jobs](/jobs). En un teléfono está entre las herramientas de la parte inferior del panel. El número del icono indica cuántos trabajos están en ejecución, sin contar los servidores.
 
 Un trabajo es cualquiera de estos:
 
@@ -22,18 +22,20 @@ Escribe en **Buscar trabajos** para encontrar trabajo por nombre, sesión, proye
 
 Cada palabra puede venir de una parte distinta del trabajo. Por ejemplo, `unity evaluation` puede encontrar una evaluación por el clúster donde se ejecuta.
 
-El menú de estado elige qué trabajos muestra la página:
+Los filtros de estado y el número de trabajos de cada filtro permanecen visibles a la izquierda. En pantallas más pequeñas, desplázate horizontalmente por los filtros que hay encima de la lista.
 
-- **Activas** es la vista inicial. Muestra los trabajos en ejecución, los trabajos en cola y los servidores.
+- **Activas** es el filtro predeterminado. Muestra los trabajos en ejecución, los trabajos en cola y los servidores.
 - Elige **En ejecución**, **En cola** o **Servidores** para ver solo uno de ellos.
-- Elige **Terminadas** o **Fallido** para ver trabajos pasados, o **Todos**.
-- Si empiezas una búsqueda antes de elegir un estado, busca en **Todos**.
+- Elige **Terminados** para ver el historial reciente, **Fallido** para ver solo los fallos o **Todos los trabajos** para ver tanto los trabajos activos como los anteriores.
+- Si empiezas una búsqueda antes de elegir un estado, se aplica el filtro **Todos los trabajos**.
 
 Usa **Todos los proyectos** y **Todas las etiquetas** para acotar cualquier vista. La página se actualiza sola.
 
 ## En marcha
 
-Los trabajos se agrupan por proyecto. El encabezado de cada proyecto muestra cuánto trabajo hay en ejecución o en cola allí. Haz clic en el encabezado para contraer o expandir el proyecto. Los trabajos sin proyecto aparecen en **Sin proyecto**. El número de la barra de iconos cuenta los trabajos en ejecución que no son servidores.
+**Por estado** es la vista predeterminada. Muestra **En ejecución**, **En cola** y **Servidores** en grupos separados y agrupa los trabajos terminados por día.
+
+Elige **Por proyecto** para agrupar los mismos trabajos por proyecto. Cada encabezado indica cuántos trabajos están en ejecución o en cola. Haz clic en él para contraer o expandir el grupo. Los trabajos que no pertenecen a ningún proyecto aparecen en **Sin proyecto**.
 
 La fila de un trabajo muestra su nombre y estado y, cuando está disponible, su sesión. Si un trabajo no tiene título de sesión, una vista previa del comando puede decirte qué ejecuta. Haz clic en la fila para abrir [el panel del trabajo](#a-jobs-panel-and-stop), donde puedes leer el título completo de la sesión, el comando y la salida.
 
@@ -49,7 +51,7 @@ El menú **⋯** de una fila tiene:
 
 Un trabajo en ejecución indica cuánto tiempo lleva así («running for 12 min 05 s»). Cuando el trabajo informa de su avance, hay una barra de progreso con un porcentaje. Pasa el puntero sobre la barra para ver el recuento propio del trabajo, como «step 120/500». Cuando no hay tiempo restante que mostrar, ese recuento aparece debajo de la barra.
 
-![Trabajos en ejecución: cada fila muestra su estado, cuánto tiempo lleva en ejecución, una barra de progreso con su porcentaje y el tiempo restante](images/jobs-running.webp)
+![Trabajos en ejecución con el tiempo transcurrido, barras de progreso, porcentajes y tiempo restante estimado](images/jobs-running.webp)
 
 ### Tiempo restante
 
@@ -70,7 +72,7 @@ Pasa el puntero sobre el tiempo para ver cuál es; el panel del trabajo también
 
 Un trabajo en cola todavía no ha empezado. Su fila dice por qué:
 
-![Trabajos en cola: uno espera a que termine otro trabajo, dos se turnan en la cola gpu, cada uno con el momento en que debería empezar](images/jobs-queued.webp)
+![Trabajos en cola con los trabajos de los que dependen, su posición en la cola y la hora de inicio prevista](images/jobs-queued.webp)
 
 - **Espera a** y los nombres de otros trabajos: empieza cuando todos hayan terminado bien. Haz clic en un nombre para abrir ese trabajo. El panel de un trabajo por el que otros esperan dice **Luego** y quién sigue.
 - **Next in queue** y el nombre de la cola, o su lugar, como «3rd in queue gpu»: una cola ejecuta un trabajo a la vez, en el orden en que llegaron, entre todas tus sesiones. El primero de la fila puede seguir esperando a otro trabajo, y los que van detrás esperan también.
@@ -101,10 +103,10 @@ flowchart TD
 
 Algunos comandos nunca terminan por sí solos: un servidor de desarrollo, un servidor web o de API, un cuaderno o un servidor de modelos que una sesión dejó en ejecución en segundo plano. Jobs los distingue por su comando y los muestra con su proyecto.
 
-- Elige **Servidores** en el menú de estado para ver solo los servidores.
+- Elige **Servidores** para ver solo los servidores.
 - Se ejecutan hasta que los detengas, con **Detener** como en cualquier otro comando.
-- No se cuentan entre los trabajos en ejecución, y la vista **Cronología** los deja fuera.
-- Cuando uno termina, pasa a **Terminadas**.
+- Los servidores no se cuentan entre los trabajos en ejecución ni aparecen en el gráfico de **Cronología**.
+- Cuando uno termina, pasa a **Terminados**.
 
 El trabajo que un agente [dejó en ejecución por su cuenta](#how-agents-put-work-here) también aparece aquí cuando su comando parece un servidor o un worker: un servidor de desarrollo, `http.server`, un comando con `--port`, o uno que contenga la palabra serve, server, worker o daemon. Un trabajo así no mantiene activa su sesión: la sesión puede terminar mientras el servidor sigue en ejecución.
 
@@ -121,9 +123,9 @@ Nadie te pregunta antes, ya que puedes deshacerlo con un clic.
 
 ## Terminadas
 
-**Terminadas** muestra hasta 500 trabajos que terminaron en los últimos 7 días, agrupados por proyecto y ordenados del más reciente al más antiguo dentro de cada proyecto, bajo **Hoy**, **Ayer** o la fecha. **Mostrar más trabajos** muestra más del historial de ese proyecto. Cada uno indica cómo terminó y cuándo. Abre el trabajo para ver cuánto tardó.
+**Terminados** muestra hasta 500 trabajos que terminaron en los últimos 7 días, del más reciente al más antiguo, bajo **Hoy**, **Ayer** o la fecha correspondiente. En la vista **Por proyecto**, cada proyecto tiene su propio historial. Elige **Mostrar más trabajos** para ver entradas anteriores. Cada fila indica cuándo y cómo terminó el trabajo. Ábrelo para ver cuánto tardó.
 
-![Trabajos terminados por proyecto y día: Hecho, Terminó, Fallido con su código de salida y el motivo, y No llegó a empezar porque el trabajo que esperaba falló](images/jobs-finished.webp)
+![Trabajos terminados agrupados por día, con el código de salida y la causa de un fallo y el motivo por el que otro trabajo no llegó a empezar](images/jobs-finished.webp)
 
 | Etiqueta | Qué pasó |
 | --- | --- |
@@ -189,7 +191,7 @@ La etiqueta que eliges forma parte de la dirección de la página, así que pued
 
 ## Ver los trabajos de un proyecto
 
-Abre **Todos los proyectos** para ver los proyectos con trabajos y cuántos de ellos están en ejecución o esperando. Elige un proyecto o elige **Sin proyecto** para ver los trabajos que no pertenecen a ningún proyecto. Al elegir un proyecto se reinicia el filtro de etiqueta. Después puedes elegir una etiqueta que ese proyecto use. Expande o contrae un proyecto haciendo clic en su encabezado.
+En pantallas anchas, elige un proyecto en **Proyectos**, a la izquierda. En pantallas más pequeñas, abre **Todos los proyectos** para elegir uno. Elige **Sin proyecto** para ver los trabajos que no pertenecen a ningún proyecto. Al elegir un proyecto se reinicia el filtro de etiqueta. Después puedes elegir una etiqueta que ese proyecto use.
 
 El proyecto que eliges también forma parte de la dirección de la página (`?project=` y su id, o `?project=none`), así que puedes guardarla como marcador. Los trabajos de un [grupo](/guide/projects#bring-projects-together-in-a-group) incluyen los de los proyectos que reúne. Mientras un proyecto tiene trabajos en ejecución o esperando, o servidores que quedaron en ejecución, su propia página los muestra en [Resumen](/guide/projects#overview).
 
@@ -201,22 +203,24 @@ Un trabajo pertenece al proyecto de su sesión. Cuando no hay ninguno, pertenece
 
 ## La vista Cronología
 
-Cambia entre **Lista** y **Cronología** en la parte superior derecha; la app recuerda tu elección en este navegador. La cronología dibuja una barra por cada trabajo que se ejecuta o espera, a lo largo del reloj, con un punto del color de su etiqueta antes de su nombre. **Todas las etiquetas**, **Todos los proyectos** y **Buscar trabajos** la acotan igual que a la lista.
+Elige **Cronología** para ver cuándo se ejecutan los trabajos y cuándo está previsto que empiecen los que están en cola. Cada trabajo tiene una barra y, junto a su nombre, un punto del color de su etiqueta. Usa **Buscar trabajos**, **Todos los proyectos** y **Todas las etiquetas** igual que en la lista. Para volver a la lista, elige **Por estado** o **Por proyecto**. El navegador recuerda tu elección.
 
-![La vista Cronología: una barra por cada trabajo a lo largo del reloj, sólida para lo que ya se ejecutó, rayada para la estimación, discontinua para los trabajos que esperan, con la línea del momento actual](images/jobs-timeline.webp)
+![Cronología con barras sólidas para el tiempo transcurrido, franjas para las estimaciones, contornos discontinuos para los trabajos en cola y una línea que marca la hora actual](images/jobs-timeline.webp)
 
 - **Ejecutado hasta ahora** es sólido, y **Estimado** es la parte rayada que va después.
 - Los trabajos **En cola** son discontinuos, en el punto donde deberían empezar.
 - Una barra **Sin estimación** se desvanece.
 - La línea marcada **Ahora** es el presente, y unas líneas finas unen un trabajo con los que esperan por él.
 
-Un trabajo que supera su estimación se vuelve ámbar. Apunta a una barra para ver su estado y sus tiempos, y haz clic en ella para abrir el panel del trabajo. En una pantalla estrecha el gráfico se desplaza hacia los lados y los nombres se quedan fijos. Los trabajos terminados aparecen en una lista debajo.
+Un trabajo que supera su estimación se vuelve ámbar. Apunta a una barra para ver su estado y sus tiempos, y haz clic en ella para abrir el panel del trabajo. En una pantalla estrecha el gráfico se desplaza hacia los lados y los nombres se quedan fijos. Debajo del gráfico aparecen los servidores y los trabajos terminados que coinciden con tus filtros.
 
 ## El panel de un trabajo y Detener
 
-El panel se abre sobre el lado derecho de la página (toda la pantalla en un teléfono). Arriba están el nombre del trabajo, su estado, sus etiquetas, **Abrir sesión** (o **Abrir ejecución**) y **Detener**.
+Haz clic en un trabajo o sigue un enlace al trabajo para ver sus detalles. En pantallas anchas, el panel se abre junto a la lista. En pantallas más estrechas, se superpone a ella. Elige **Cerrar** o pulsa **Esc** para cerrarlo.
 
-![El panel de un trabajo: su estado, progreso y tiempo restante con el motivo, sus etiquetas, Abrir sesión y Detener, y después su sesión, proyecto, carpeta, comando y el final de su salida](images/jobs-panel.webp)
+El panel muestra el nombre, el estado y las etiquetas del trabajo, así como su progreso si está disponible. Usa **Abrir sesión** o **Abrir ejecución** para ver la sesión o la ejecución del experimento. Haz clic en el nombre del proyecto para abrirlo. **Detener** aparece cuando puedes detener el trabajo.
+
+![Detalles del trabajo con el progreso, el tiempo restante estimado, enlaces a la sesión y al proyecto, controles, el comando y las últimas líneas de la salida](images/jobs-panel.webp)
 
 Más abajo está lo que se sabe de él, como su sesión, proyecto y carpeta, cuándo empezó, cuánto tiempo le queda y por qué se estima así, qué espera y cómo terminó. En **Comando** puedes copiar el comando que ejecuta.
 
@@ -311,7 +315,7 @@ Algunos trabajos se envían fuera de la vista de Hydor, por ejemplo con un scrip
 - «Ejecuta la evaluación como un trabajo cuando termine la construcción del índice».
 - «Etiqueta el rastreo como data-collection».
 - «Muéstrame solo los experimentos que se están ejecutando».
-- «¿Qué se está ejecutando en mi proyecto Tesis?».
+- “Agrupa mis trabajos activos por proyecto y dime cuáles están en cola.”
 - «Encuentra la evaluación en unity y dime qué está esperando».
 - «Envía el entrenamiento al clúster y avísame cuando termine».
 - «Añade los trabajos del clúster 4815162 y 4815163 en hpc a Trabajos».

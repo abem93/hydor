@@ -25,7 +25,7 @@ import { botWall, failureOf, retryAfterMs } from '../web/failure.ts';
 import { apps } from './index.ts';
 import { startRun, startRuns, waitFor } from './runs.ts';
 import * as store from './store.ts';
-import { callTool, forgetAll, gate, readFailure, retryWait, setBrowserRead, whatOf, whyOf } from './sturdy.ts';
+import { callTool, forgetAll, gate, readFailure, replayable, retryWait, setBrowserRead, whatOf, whyOf } from './sturdy.ts';
 import { missLine } from './use.ts';
 
 if (!process.env.DATA_DIR?.startsWith('/tmp/') || !process.env.HYDOR_APPS_DIR?.startsWith('/tmp/')) {
@@ -99,8 +99,12 @@ test('a failure that may pass is tried again: after what the service asked, else
   const post = { ...read, safe: false };
   assert.equal(retryWait({ status: 500 }, post), null);
   assert.equal(retryWait({ kind: 'timeout' }, post), null);
-  assert.equal(retryWait({ status: 429 }, post), 1000);
-  assert.equal(retryWait({ kind: 'unreachable' }, post), 1000);
+  assert.equal(retryWait({ status: 429 }, post), null);
+  assert.equal(retryWait({ kind: 'unreachable' }, post), null);
+  assert.equal(retryWait({ status: 503 }, post), null);
+  assert.equal(replayable('http_request', { method: 'POST' }), false);
+  assert.equal(replayable('http_request', { method: 'get' }), true);
+  assert.equal(replayable('voice_dialogue', {}), false);
   const jittered = retryWait({ status: 503 }, { ...read, random: () => 0 })!;
   assert.ok(jittered >= 800 && jittered < 1000, `a little jitter (${jittered})`);
 });

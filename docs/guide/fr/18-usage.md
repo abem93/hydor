@@ -1,8 +1,8 @@
 # Utilisation, limites et coûts
 
-Claude Code, Codex, Grok Build et Antigravity CLI (avec votre offre Google AI) fonctionnent avec des offres qui ont des limites d’utilisation, et chaque appel à un modèle a un prix. Cette rubrique montre où voir quelle part de chaque offre vous avez utilisée et quand elle se réinitialise, ce qui se passe à une limite (et comment faire continuer les sessions toutes seules), ce que les agents ont fait au fil du temps, et comment l’app estime les coûts, y compris avec des prix que vous fixez vous-même.
+Dans **Utilisation**, vous pouvez voir combien coûteraient vos sessions aux tarifs de l’API et quelle part de chaque offre il vous reste. Vous pouvez aussi consulter les dates de réinitialisation des limites, configurer la reprise automatique des sessions et fixer vos propres prix par modèle.
 
-![Utilisation : la part de chaque offre que vous avez utilisée, et quand elle se réinitialise](images/usage.webp)
+![Utilisation avec un raccourci vers les limites de l’offre, le coût estimé de l’API sur sept jours et la répartition par programme](images/usage.webp)
 
 ## Ouvrir la page Utilisation
 
@@ -12,34 +12,41 @@ Ouvrez **Utilisation** dans la barre d’icônes (sur un téléphone, ouvrez d�
 - Elle devient rouge quand il ne reste plus rien.
 - Survolez-la pour voir ce qu’il reste sur chaque abonnement. Antigravity CLI est compté tel qu’il a été lu la dernière fois.
 
-La [page Utilisation](/usage) comporte trois onglets :
+La [page Utilisation](/usage) s’ouvre sur **7 jours**, aujourd’hui compris. Comme pour **30 jours**, chaque barre représente une journée dans votre fuseau horaire. Avec **24 heures**, chaque barre représente une heure, jusqu’à l’heure en cours incluse. Si cette option est indisponible sur un ordinateur équipé d’une ancienne version de Hydor, mettez l’app à jour sur cet ordinateur.
 
-- **Limites** (`/usage`) : ce qu’il reste de chaque offre, et quand elle se réinitialise.
-- **Activité** (`/stats`) : lignes modifiées, jetons et sessions au fil du temps.
-- **Arène** (`/arena`) : quels modèles l’emportent sur vos propres tâches.
+- Choisissez un total au-dessus du graphique pour en voir l’évolution. **Coût API (est.)** indique ce que coûteraient les jetons comptabilisés aux tarifs de l’API, en dollars américains. Les frais d’abonnement sont exclus. Votre facture peut être différente.
+- **Total des jetons** regroupe les jetons d’entrée ordinaires, ceux en cache et les jetons de sortie. **Jetons de sortie** mesure ce que les modèles ont écrit. **Requêtes** inclut vos messages ainsi que ceux des apps et des tâches planifiées.
+- Dans **Répartition**, choisissez **Programme**, **Modèle** ou **Projet**. Les couleurs des barres correspondent aux lignes du tableau. Chaque pourcentage indique la part de la ligne dans le total choisi. Les sessions sans projet figurent à la ligne **Aucun projet**. Sur un téléphone, le tableau affiche le coût et une autre valeur. Touchez un total pour changer cette valeur. Lorsqu’une conversation change de programme, la répartition par programme et Activité attribuent chaque partie au programme qui l’a exécutée. Une transcription ACP sans information sur le programme apparaît sous **Autres agents**.
+- Sélectionnez une barre pour voir la répartition et le coût estimé de cette heure ou de cette journée. Les totaux en haut couvrent toujours toute la période. Pour annuler la sélection, sélectionnez à nouveau la barre, cliquez sur la **×** à côté de la date ou changez de période. Lorsque le graphique a le focus, déplacez-vous avec les flèches gauche et droite, sélectionnez avec Entrée et annulez avec Échap.
+
+À côté de **Utilisation**, ouvrez **Activité** (`/stats`) pour suivre les lignes modifiées, les jetons et les sessions au fil du temps, ou **Arène** (`/arena`) pour comparer les modèles sur vos propres tâches. Depuis l’un ou l’autre onglet, choisissez **Limites** pour revenir au graphique et à la rubrique **Limites de l’offre**.
 
 ### À quelle fréquence les chiffres sont lus
 
-L’app lit votre utilisation à l’ouverture de la page, puis toutes les cinq minutes tant que l’app est ouverte. Dans l’onglet Limites, **Actualiser** la lit de nouveau tout de suite. Entre-temps, chaque carte affiche aussi ce que les sessions de ce compte ont appris en dernier du fournisseur, si bien qu’une limite qu’une session vient d’atteindre apparaît aussitôt sur sa carte.
+Hydor consulte la consommation de vos offres à l’ouverture de la page, puis toutes les cinq minutes tant que l’app est ouverte. Cliquez sur **Actualiser** à côté de **Limites de l’offre** pour mettre à jour les limites et le graphique. Chaque carte reprend aussi les dernières informations reçues du fournisseur par les sessions du compte. Vous voyez ainsi immédiatement si une session a atteint une limite.
 
 - **Grok Build** : son utilisation est lue auprès de son agent à quelques minutes d’intervalle, et **Actualiser** la lit aussi immédiatement.
-- **Antigravity CLI** : lue à l’ouverture de l’onglet Limites (de nouveau après deux minutes), avec **Actualiser**, et juste après votre connexion, jamais à intervalle régulier : Google demande aux apps de ne pas lire ses offres toutes seules. Sa carte indique depuis combien de temps la lecture date, et une limite dont la réinitialisation est passée depuis s’affiche comme non utilisée.
+- **Antigravity CLI** fait exception. Google demande aux apps d’éviter les vérifications automatiques. Hydor consulte l’offre à l’ouverture de **Utilisation** (les données de moins de deux minutes sont réutilisées), lorsque vous choisissez **Actualiser** et juste après la connexion. La carte indique depuis combien de temps les chiffres ont été relevés. Une fois l’heure de réinitialisation passée, la consommation correspondante s’affiche à zéro.
 - **Deux comptes ou plus d’un agent** : l’app les lit aussi à son démarrage, et quand une session démarre ou reçoit un message alors que les chiffres sont anciens.
 
 ## Lire les limites d’une offre
 
-L’onglet **Limites** comporte une carte pour Claude Code, une pour Codex, une pour Grok Build et une pour Antigravity CLI (une fois configurés : connecté sous Comptes, ou ajoutés dans [Paramètres → Agents → Plus d’agents](/settings?s=agents)), et une pour chaque compte que vous avez ajouté dans [Paramètres → Agents → Comptes](/settings?s=accounts).
+Sur ordinateur comme sur téléphone, choisissez **Limites de l’offre** à côté de **Utilisation**, en haut de la page, pour accéder directement à vos comptes. Vous pouvez aussi faire défiler la page jusqu’en dessous de **Répartition**. La rubrique occupe toute la largeur de la page.
 
-![L’onglet Limites : les cartes Claude Code et Codex, chacune avec ses limites, ses barres et ses heures de réinitialisation, ainsi que l’utilisation supplémentaire, les réinitialisations de limite, les surfaces et les jetons par jour](images/usage-limits.webp)
+Dans **Rechercher des comptes**, filtrez la liste par programme, nom de compte, adresse e-mail ou offre. Si le message **Aucun compte ne correspond** s’affiche, effacez votre recherche pour revoir tous les comptes.
 
-Le compte propre d’un programme n’a pas de carte tant qu’il est déconnecté et que le programme a un compte ajouté : les sessions utilisent ce dernier. Sur un grand écran, les cartes se placent par deux sur une ligne ; sur un téléphone, l’une sous l’autre.
+La liste comprend Claude Code et Codex. Grok Build et Antigravity CLI apparaissent dès que vous vous connectez depuis **Comptes** ou que vous les ajoutez dans [Paramètres → Agents → Plus d’agents](/settings?s=agents). Chaque compte ajouté dans [Paramètres → Agents → Comptes](/settings?s=accounts) a sa propre ligne. Si le compte du programme est déconnecté et que vous avez ajouté un autre compte, les sessions utilisent ce dernier et lui seul apparaît.
 
-Chaque carte indique l’e-mail et l’offre du compte, depuis combien de temps les chiffres ont été lus, et une ligne par limite (une fenêtre de temps avec un plafond d’utilisation). Chaque ligne donne le pourcentage utilisé, une barre, le pourcentage restant, et le moment de la réinitialisation (« se réinitialise dans 2 h 15 min » ; survolez pour l’heure exacte). Un signe d’avertissement apparaît à partir de 90 %.
+![Limites de l’offre avec une ligne par compte, les barres de consommation et les heures de réinitialisation de Claude Code et de Codex](images/usage-limits.webp)
 
-Les lignes diffèrent selon l’agent :
+La carte de chaque compte tient sur une ligne compacte. Elle indique l’adresse e-mail, l’offre et le temps écoulé depuis la dernière mise à jour. Si la place le permet, les limites sont regroupées à côté des informations du compte.
+
+Chaque limite fixe un plafond de consommation sur une période donnée. La barre de consommation indique en pourcentage ce que vous avez utilisé et ce qu’il vous reste. Vous voyez aussi le temps avant la réinitialisation (« se réinitialise dans 2 h 15 min »). Survolez le temps restant pour voir l’heure exacte. Un avertissement apparaît à partir de 90 %.
+
+Les limites varient selon l’agent.
 
 - **Claude Code** : **Session en cours (5 h)**, **Hebdomadaire · tous les modèles**, et des limites hebdomadaires pour un seul modèle, par exemple **Hebdomadaire · Sonnet uniquement**.
-- **Codex** : **Fenêtre de 5 heures**, **Hebdomadaire**, ou des fenêtres d’autres durées. Quand Codex a plusieurs limites, chaque ligne commence par le nom de la limite.
+- **Codex** : **Fenêtre de 5 heures**, **Hebdomadaire**, ou des fenêtres d’autres durées. Si Codex indique plusieurs limites, chaque barre porte le nom de la limite correspondante. Après un changement d’offre, choisissez **Actualiser** pour voir le nom de l’offre que Codex indique avec vos limites.
 - **Grok Build** : la part de l’utilisation de l’offre que la période a consommée, **Hebdomadaire** en règle générale (ou **Mensuel** ou **Quotidien**, selon la période de votre offre), avec le moment de la réinitialisation.
   - Les chiffres sont ceux de Grok. La carte indique aussi le nom de l’offre (SuperGrok Heavy, par exemple).
   - Le compte propre de Grok Build a sa carte, et chaque compte Grok que vous avez ajouté en a une.
@@ -57,6 +64,9 @@ Selon l’offre, la carte affiche aussi :
   - Pour Grok Build, c’est son solde prépayé en dollars ; pour Antigravity CLI, les crédits Google AI restants.
 - **Paiement à l’usage** (Grok Build) : quand l’offre l’a activé, ce que vous y avez dépensé ce mois-ci par rapport à son plafond (« 12,00 $ sur 50,00 $ ce mois-ci »).
 - **Réinitialisations de limite** : les réinitialisations que vous pouvez utiliser maintenant (voir [Utiliser une réinitialisation de limite](#use-a-limit-reset)).
+
+Si des graphiques sont disponibles pour un compte, dépliez **Détails** sur la ligne du compte pour les voir.
+
 - **Cette semaine par surface** (Claude) : comment l’utilisation de cette semaine se répartit entre les endroits où vous utilisez Claude.
 - **Jetons par jour** (Codex) : un graphique des 30 derniers jours, avec votre total cumulé. Un jeton est un morceau de mot ; les modèles comptent leur lecture et leur écriture en jetons.
 
@@ -114,9 +124,9 @@ Ce qui se produit dépend des réglages de la section suivante :
 ```mermaid
 flowchart TD
   A[Une offre n’a plus d’utilisation] --> B[Le tour s’arrête et un avis apparaît]
-  B --> C{Un autre compte de l’agent a-t-il encore de l’utilisation ?}
-  C -- oui, et Changer de compte à une limite est activé --> D[La session continue avec ce compte]
-  C -- non --> E{Claude Code avec Utiliser le crédit d’API à une limite activé ?}
+  B --> C{Changement de compte activé et utilisation disponible dans une autre offre compatible ?}
+  C -- oui --> D[La session continue avec ce compte]
+  C -- non --> E{Crédit d’API activé et clé enregistrée pour cette session Claude Code ou Codex ?}
   E -- oui --> F[La session continue, facturée à votre clé d’API]
   E -- non --> G{Reprendre après les limites d’utilisation activé, ou Reprendre à la réinitialisation pressé ?}
   G -- oui --> H[La session continue une minute après la réinitialisation]
@@ -148,9 +158,9 @@ Cela vaut avec le réglage activé ou avec **Reprendre à la réinitialisation**
 
 ### Continuer plutôt avec un autre compte
 
-Avec plus d’un compte pour l’agent (Claude Code, Codex ou Grok Build), [**Changer de compte à une limite**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) fait continuer la session avec un autre compte immédiatement, et n’attend que lorsque tous les comptes ont atteint leur limite (voir [Agents, comptes et modèles](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
+Pour Claude Code, Codex et Grok Build, [**Changer de compte à une limite**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) essaie d’abord un autre compte compatible qui a encore de l’utilisation disponible (voir [Agents, comptes et modèles](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
 
-Pour Claude Code, [**Utiliser le crédit d’API à une limite**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit) peut alors la faire continuer, facturée à une clé d’API Anthropic que vous avez enregistrée, au lieu d’attendre (voir [Utiliser le crédit d’API quand tous les comptes ont atteint leur limite](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)).
+Si aucun compte compatible n’est disponible ou que le changement de compte est désactivé, Claude Code et Codex peuvent continuer avec [**Utiliser le crédit d’API à une limite**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit), avec facturation sur une clé enregistrée pour le même programme (voir [Utiliser le crédit d’API quand tous les comptes ont atteint leur limite](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)). L’API OpenAI est facturée séparément de votre abonnement et de vos crédits ChatGPT.
 
 ## Utiliser une réinitialisation de limite
 
@@ -228,19 +238,19 @@ Plus bas, dans les deux vues, la période en cours à nouveau, comptée comme le
 - **Par modèle** : les sessions, les requêtes, l’entrée, l’entrée en cache, la sortie et le coût API de chaque modèle.
   - Elle liste les modèles de Custom (OpenRouter, Ollama, vLLM…) comme ceux de Claude et de Codex, ainsi que ceux de Grok Build et d’Antigravity CLI, qui indiquent ce que chaque tour a utilisé à sa fin.
   - Cliquez sur un modèle pour voir toute la page pour lui seul.
-  - Un modèle sans prix connu affiche **définir un prix** à la place. Survolez un modèle pour voir son prix par million de jetons et sa provenance (« votre prix » ou « table de prix publique »).
+  - Sauf pour OpenRouter, la mention **définir un prix** apparaît à côté des modèles dont le prix est inconnu. Survolez un modèle pour voir son prix par million de jetons et sa provenance (« votre prix » ou « table de prix publique »).
 
 Sur un téléphone, les tuiles sont placées deux par ligne, et certaines colonnes du tableau sont omises.
 
 ### Aujourd’hui sur la page d’accueil
 
-La page d’accueil résume la journée en une ligne sous la zone de message dès que les agents ont fait quelque chose aujourd’hui : « Aujourd’hui · 7 sessions · 12 modifications de fichiers · 0,84 $ », en omettant une partie qui vaut zéro. L’argent est le **Coût API (est.)** du jour : avec un abonnement (Claude Code, Codex), vous payez plutôt le prix de votre abonnement, comme l’indique l’info-bulle.
+La page d’accueil résume la journée en une ligne sous les sessions récentes dès que les agents ont fait quelque chose aujourd’hui : « Aujourd’hui · 7 sessions · 12 modifications de fichiers · 0,84 $ », en omettant une partie qui vaut zéro. L’argent est le **Coût API (est.)** du jour : avec un abonnement (Claude Code, Codex), vous payez plutôt le prix de votre abonnement, comme l’indique l’info-bulle.
 
 Survolez la ligne pour voir les lignes ajoutées et retirées, les jetons d’entrée et de sortie, et les requêtes ; cliquez dessus pour ouvrir Activité.
 
 ## Comment les coûts sont estimés
 
-Les abonnements Claude et ChatGPT sont forfaitaires : l’app affiche donc ce que le même travail coûterait aux prix de l’API (les prix à l’usage). Cela vous indique l’usage que vous tirez d’un abonnement, et ce que coûterait un modèle via l’API.
+Les abonnements Claude et ChatGPT sont forfaitaires. Pour voir ce que coûterait le même travail via l’API, dépliez **Tarifs des modèles** sous le graphique. Vous y trouverez les tarifs de chaque modèle en dollars américains par million de jetons pour **Entrée**, **En cache** et **Sortie**, ainsi que le nombre de jetons de chaque catégorie sur toute la période.
 
 La même estimation apparaît à plusieurs endroits :
 
@@ -254,7 +264,7 @@ Comment les prix sont calculés :
 - Les prix que vous définissez vous-même l’emportent sur la table.
 - Les jetons de chaque session sont facturés au prix de son modèle ; une session qui a changé de modèle est facturée au prix du dernier utilisé.
 - L’entrée en cache (le texte que le modèle a déjà lu, servi depuis son cache) est facturée au prix en cache, ou au prix d’entrée s’il n’y en a pas.
-- Les modèles sans prix connu (un simple nom de famille, comme « opus », ou un modèle que la table ne liste pas) comptent pour rien dans les totaux, et affichent **définir un prix** dans Par modèle.
+- Les jetons d’un modèle dont le prix est inconnu restent comptabilisés. Un tiret dans la colonne du coût indique qu’aucune estimation n’est disponible. Un astérisque signale une estimation partielle. Sous le graphique, une note précise combien de jetons ont été exclus du calcul du coût. Un prix connu de zéro correspond à une utilisation gratuite.
 
 Les modèles OpenRouter utilisent des prix récupérés automatiquement depuis OpenRouter, y compris les prix de l’entrée en cache. Vous n’avez pas besoin de les saisir. Si OpenRouter n’a aucun prix disponible, **Par modèle** affiche un tiret plutôt que de vous demander d’en définir un.
 
@@ -262,9 +272,9 @@ Les plafonds de dépenses utilisent les mêmes prix, mais reprennent le chiffre 
 
 ## Définir votre propre prix pour un modèle
 
-1. Dans l’onglet **Activité**, cliquez sur **Prix des modèles** en haut de **Par modèle**, ou sur **définir un prix** à côté d’un modèle.
-2. La boîte de dialogue **Prix des modèles** liste les modèles affichés, ainsi que ceux dont vous avez déjà défini le prix. Chacun a **Entrée**, **En cache** et **Sortie**, en dollars par million de jetons. Les champs vides utilisent le prix de la table publique, affiché en gris.
-3. Saisissez vos prix. L’entrée et la sortie sont toutes deux requises ; le prix en cache est facultatif (il coûte alors le prix d’entrée).
+1. Dans **Utilisation**, dépliez **Tarifs des modèles** sous le graphique et cliquez sur **Prix des modèles** au-dessus du tableau. Vous pouvez aussi ouvrir **Activité** et cliquer sur **Prix des modèles** en haut de **Par modèle** ou sur **définir un prix** à côté d’un modèle.
+2. La fenêtre **Prix des modèles** affiche les modèles utilisés au cours des 30 derniers jours si vous l’ouvrez depuis **Utilisation**, ou ceux de la vue en cours depuis **Activité**. Elle inclut aussi tous les modèles dont vous avez déjà fixé le prix. Les prix sont en dollars américains par million de jetons. Laissez toute la ligne vide pour utiliser le tarif public s’il est disponible.
+3. Renseignez les prix **Entrée** et **Sortie**. Si vous laissez **En cache** vide, le prix d’entrée s’applique aussi aux jetons en cache.
 4. Pour fixer le prix d’un modèle qui n’est pas listé, saisissez son ID dans **Autre ID de modèle** et cliquez sur **Ajouter**.
 5. Cliquez sur **Enregistrer les prix**.
 
@@ -361,15 +371,20 @@ L’onglet classe les modèles selon une cote (une cote Elo, qui démarre à 100
 
 ## Puis-je réinitialiser les chiffres ?
 
-Il n’existe aucun bouton pour effacer l’Activité. Supprimer vous-même une session (son menu → **Supprimer la session**) retire aussi ses chiffres de l’Activité ; les sessions supprimées pour cause d’inactivité conservent les leurs. Les limites de l’onglet Limites sont celles de vos forfaits : elles se réinitialisent selon le calendrier du fournisseur, ou avec une [réinitialisation de limite](#use-a-limit-reset).
+Les données restent intactes lorsque vous annulez la sélection d’une heure ou d’une journée. Il n’existe aucun bouton pour effacer toute l’activité. Si vous supprimez une session depuis son menu avec **Supprimer la session**, ses chiffres disparaissent des pages **Utilisation** et **Activité**. Les sessions supprimées pour cause d’inactivité conservent leurs chiffres. Votre fournisseur réinitialise les limites de votre offre selon son calendrier. Vous pouvez aussi utiliser une [réinitialisation de limite](#use-a-limit-reset).
 
 ## Demander à un agent
 
-- « Combien reste-t-il de mon forfait Claude cette semaine, et quand se réinitialise-t-il ? »
+- « Comment retrouver mon compte Codex professionnel et voir combien de jetons j’ai utilisés chaque jour ? »
+- « J’ai changé d’offre Codex. Comment l’actualiser dans Hydor ? »
 - « Combien reste-t-il de mon forfait Grok cette semaine ? »
 - « Combien reste-t-il de mon forfait Antigravity CLI, et quand se réinitialise-t-il ? »
 - « Active la reprise des sessions après les limites d’utilisation. »
 - « Reprends ma session “Refactor auth” quand la limite de Codex se réinitialisera. »
+- « Mes crédits ChatGPT couvrent-ils une session Codex qui continue avec une clé d’API OpenAI ? »
+- « J’ai remplacé Codex par Antigravity CLI en cours de conversation. Combien chaque programme a-t-il consommé aujourd’hui ? »
+- « Sur les 7 derniers jours, quelle journée a coûté le plus cher aux tarifs de l’API ? Détaille le coût par projet. »
+- « Pour les 30 derniers jours, indique le nombre de jetons d’entrée en cache par modèle et signale les modèles dont le prix est inconnu. »
 - « Combien le travail du mois dernier aurait-il coûté aux tarifs de l’API, par modèle ? »
 - « Combien a coûté chacun de mes projets aux tarifs de l’API ce mois-ci, et avec quels modèles ? »
 - « Comment cette semaine se compare-t-elle à la précédente, jusqu’ici ? »

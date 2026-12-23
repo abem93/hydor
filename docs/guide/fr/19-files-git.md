@@ -1,6 +1,6 @@
 # Fichiers, Git, Terminal et Aperçu
 
-**Fichiers**, **Git** et **Système** dans la barre d’icônes sont votre porte d’entrée vers cet ordinateur : parcourir, trouver, ouvrir et modifier ses fichiers, les ajouter à des projets et à de nouvelles sessions, y faire des recherches, exécuter des notebooks Jupyter, faire des commits et des push avec Git, ouvrir des pull requests et examiner ce qu’une branche modifie.
+Avec **Fichiers**, **Git** et **Système** dans la barre d’icônes, vous pouvez parcourir, trouver, ouvrir et modifier les fichiers de cet ordinateur, les ajouter à des projets et à de nouvelles sessions et rechercher du texte dans leur contenu. Vous pouvez aussi exécuter des notebooks Jupyter, faire des commits et des push avec Git, ouvrir des pull requests et examiner les modifications d’une branche.
 
 Des terminaux, des aperçus des apps web qui tournent ici, des captures d’écran avant et après les modifications d’un agent, et une vue en direct de l’état de l’ordinateur (Moniteur) sont aussi à votre disposition, pour que vous puissiez vérifier et terminer le travail d’un agent sans quitter l’app.
 
@@ -10,36 +10,39 @@ Des terminaux, des aperçus des apps web qui tournent ici, des captures d’écr
 
 Cliquez sur **Système** dans la barre d’icônes, ou allez à [Système](/system). Une rangée d’onglets sous son titre vous mène à chaque partie, et chacune a sa propre adresse :
 
-- **Vue d’ensemble** ([l’ouvrir](/system)) : l’ordinateur en un coup d’œil, et ce que contiennent ses outils en ce moment (voir [La vue d’ensemble](#the-overview)).
+- La **Vue d’ensemble** ([l’ouvrir](/system)) affiche l’utilisation des ressources, les sessions actives, les terminaux et les aperçus. Voir [La vue d’ensemble](#the-overview).
 - **Terminal** ([l’ouvrir](/terminal)) : les shells de cet ordinateur (voir [Utiliser le terminal](#use-the-terminal)).
 - **Aperçu** ([l’ouvrir](/preview)) : les apps web qui tournent ici (voir [Regarder un serveur de développement avec Aperçu](#look-at-a-dev-server-with-preview)). Il n’apparaît que sur les pages de cette machine, pas quand vous regardez une autre machine.
-- **Moniteur** ([l’ouvrir](/system/monitor)) : le niveau d’activité de l’ordinateur (voir [Surveiller cet ordinateur dans Moniteur](#watch-this-computer-in-monitor)).
+- Le **Moniteur** ([l’ouvrir](/system/monitor)) affiche des graphiques détaillés et indique quelles sessions et quels processus utilisent les ressources de l’ordinateur. Voir [Surveiller cet ordinateur dans Moniteur](#watch-this-computer-in-monitor).
 
 Sur un téléphone, le titre indique la partie où vous êtes (**Système / Moniteur**) : touchez-le pour afficher toutes les parties de Système, quatre par rangée, puis touchez-en une pour y aller. Les boutons propres à un onglet (comme l’actualisation d’Aperçu) se trouvent à droite du titre.
 
-**Fichiers** et **Git** ne sont pas dans Système : chacun a sa propre icône dans la barre d’icônes (sur un téléphone, parmi les outils du tiroir). Cliquez dessus, ou allez à [Fichiers](/files) (voir [Ouvrir la page Fichiers](#open-the-files-page)) ou à [Git](/git) (voir [Voir vos dépôts sur la page Git](#see-your-repositories-on-the-git-page)). Expériences a aussi sa propre icône (voir [Expériences](/guide/experiments)).
+Ouvrez **Fichiers** ou **Git** dans la barre d’icônes. Sur téléphone, les deux se trouvent dans le tiroir. Vous pouvez aussi accéder à [Fichiers](/files) (voir [Ouvrir la page Fichiers](#open-the-files-page)) ou à [Git](/git) (voir [Voir vos dépôts sur la page Git](#see-your-repositories-on-the-git-page)). Expériences a aussi sa propre icône (voir [Expériences](/guide/experiments)).
 
 ## La vue d’ensemble
 
-**Vue d’ensemble** affiche, en haut, le nom de l’ordinateur, son système et depuis combien de temps il est allumé, avec quatre jauges : **Processeur**, **Mémoire**, **Disque** (le disque principal, avec son espace libre) et **Carte graphique** (quand il a des cartes graphiques NVIDIA). Une jauge devient rouge à l’approche du plein. Cliquez dessus pour ouvrir **Moniteur**.
+La **Vue d’ensemble** indique le nom de l’ordinateur, son système d’exploitation et depuis combien de temps il fonctionne.
 
-![Système, Vue d’ensemble : le nom de l’ordinateur et ses jauges de processeur, de mémoire et de disque, et une carte pour Terminal et une pour Aperçu](images/files-git-overview.webp)
+Vous pouvez suivre l’utilisation du **Processeur** (CPU) et de la **Mémoire**, le trafic entrant et sortant sur le **Réseau** et, si la mesure est disponible, l’utilisation de la **Carte graphique**. De petits graphiques montrent l’évolution récente de ces valeurs. La jauge **Disque** indique l’espace occupé et l’espace libre sur le disque principal. Cliquez sur une valeur pour ouvrir la section correspondante du **Moniteur**.
 
-En dessous, une carte pour chaque outil ; son titre, ou **Ouvrir**, ouvre son onglet :
+![Vue d’ensemble du système avec l’évolution récente de l’utilisation des ressources, la consommation de CPU et de mémoire par session, les terminaux ouverts et les aperçus des apps web](images/files-git-overview.webp)
 
-- **Terminal** : les shells en cours, et **Nouveau** pour en ouvrir un autre.
-- **Aperçu** : les apps web qui tournent ici, chacune avec son port. Cliquez sur l’une pour la regarder.
+Vous pouvez filtrer les listes de sessions, de terminaux et d’aperçus par nom, dossier ou port. Cliquez sur le titre d’une liste pour ouvrir la vue complète.
+
+- Quand les données sont disponibles, **Sessions** indique en temps réel la consommation de CPU et de mémoire de chaque session active. Cliquez sur une session pour l’ouvrir.
+- Cliquez sur un terminal pour retrouver son shell ou choisissez **Nouveau terminal** pour en ouvrir un autre.
+- **Aperçu** liste les apps web qui s’exécutent ici et leurs ports. Cliquez sur une app pour la voir. Quand vous passez à un ordinateur distant, **Aperçu** disparaît.
 
 ## Ouvrir la page Fichiers
 
-Cliquez sur **Fichiers** dans la barre d’icônes, ou allez à [Fichiers](/files). Sur un ordinateur, la page comporte deux parties :
+Sur ordinateur, ouvrez [Fichiers](/files) dans la barre d’icônes à gauche, juste sous **Sessions**. Sur téléphone, ouvrez la page depuis le tiroir. La page s’ouvre là où vous l’aviez laissée. Sur ordinateur, vous pouvez garder plusieurs dossiers et fichiers ouverts à la fois.
 
-- À gauche, les **endroits** : les fichiers ouverts récemment, votre dossier personnel, les dossiers épinglés, les dossiers de vos projets, les dossiers où des sessions ont travaillé, et la corbeille (voir [Emplacements](/guide/files-git#places)).
-- À droite, le dossier où vous êtes, avec son contenu (voir [Parcourir un dossier](/guide/files-git#browse-a-folder)). Les fichiers que vous ouvrez s’affichent aussi là, chacun dans un onglet : le premier onglet ramène au dossier.
+- À gauche, **Emplacements** regroupe les fichiers récents, les dossiers et la corbeille (voir [Emplacements](/guide/files-git#places)).
+- Le dossier actuel et son contenu (voir [Parcourir un dossier](/guide/files-git#browse-a-folder)). Cliquez sur **+** pour ouvrir un autre onglet au même endroit. Tant que l’app reste ouverte, chaque onglet de dossier conserve son historique, son filtre, sa sélection et sa position de défilement.
 
-![La page Fichiers : les endroits à gauche, et le dossier où vous êtes à droite, en vignettes avec une image de chaque fichier](images/files-git-files.webp)
+![La page Fichiers avec les emplacements à côté du dossier ouvert](images/files-git-files.webp)
 
-Dans une petite fenêtre, les endroits se replient en un bouton à droite du titre : il porte le nom du dossier où vous êtes, et un clic dessus affiche la liste des endroits.
+Les boutons aux extrémités de la barre d’onglets affichent ou masquent les **Emplacements** à gauche et l’inspecteur à droite. Dans une fenêtre étroite, ils s’ouvrent par-dessus le dossier.
 
 Sur un téléphone, le dossier occupe tout l’écran. Son nom en haut à droite ouvre les endroits, depuis le bas de l’écran ; **‹** avec le nom du dossier parent, sous le titre, remonte d’un dossier, et le bouton Retour de votre téléphone ramène au dossier précédent. Un fichier s’ouvre sur une page à part, avec **Retour**.
 
@@ -64,26 +67,26 @@ Autres chemins d’accès :
 - **Sessions travaillées dans** : les dossiers où des sessions ont travaillé récemment.
 - **Corbeille** : ce que vous avez supprimé (voir [Supprimer et remettre en place](/guide/files-git#delete-and-put-back)).
 
-Sur un ordinateur, déposez des fichiers ou des lignes sur un dossier parmi les endroits pour les y placer.
+Dans **Emplacements**, dépliez un dossier avec sa flèche. Utilisez Ctrl+clic (⌘+clic sur Mac) ou le bouton du milieu pour l’ouvrir dans un nouvel onglet. Déposez des fichiers sur un dossier de cette liste ou sur son onglet.
 
 ## Parcourir un dossier
 
-La barre au-dessus du dossier contient, depuis la gauche :
+Utilisez **Retour** et **Suivant** pour parcourir l’historique de l’onglet actif. La barre du dossier propose aussi les commandes suivantes.
 
 - **Le dossier parent** (la flèche vers le haut).
 - Le chemin du dossier, par étapes : une maison pour votre dossier personnel, puis **code › shop** ; un dossier extérieur à votre dossier personnel part de **Ordinateur** (`/`).
   - Cliquez sur une étape pour y aller, ou déposez des lignes dessus pour les y déplacer.
   - Un long chemin replie son milieu en **…**, qui liste les dossiers intermédiaires.
-  - La dernière étape, ou la petite flèche à côté, ouvre **Aller à un dossier**.
-- **Rechercher dans** *le dossier* : réduit la liste aux noms qui contiennent ce que vous saisissez, au fur et à mesure. Entrée, ou la ligne **Rechercher partout dans … « … », y compris dans les fichiers** en haut de la liste, lance la recherche dans tous les dossiers situés sous celui-ci, dans les noms de fichiers et dans leur contenu (voir [Rechercher des fichiers](/guide/files-git#search-files)).
-- **Importer** : importe des fichiers dans le dossier où vous êtes (voir [Importer des fichiers et des dossiers](#upload-files-and-folders)). Sa flèche (**Autres façons de téléverser**) propose **Importer des fichiers** et **Importer un dossier**.
+  - Cliquez sur le dernier dossier ou sur le crayon, saisissez un chemin comme `~/code` ou `../notes`, puis appuyez sur Entrée. La petite flèche ouvre **Aller à un dossier**.
+- Le champ **Filtrer** restreint la liste par nom à mesure que vous tapez. Appuyez sur Entrée pour rechercher aussi dans les noms et le contenu des fichiers des sous-dossiers (voir [Rechercher des fichiers](/guide/files-git#search-files)).
+- **Importer des fichiers** ajoute des fichiers à ce dossier (voir [Importer des fichiers et des dossiers](#upload-files-and-folders)). La flèche à côté de **Nouveau dossier** ouvre **Nouveau**.
 - **Nouveau** : **Nouveau dossier**, **Nouveau fichier**, **Nouveau notebook**, **Importer des fichiers** et **Importer un dossier**. Dans l’onglet **Fichiers** d’un projet, il crée aussi ce que l’app sait créer, dans le projet (voir [Fichiers](/guide/projects#files)).
-- **En liste** ou **En vignettes, avec images** : le commutateur entre les deux façons d’afficher un dossier. Les dossiers s’affichent d’abord en vignettes, jusqu’à ce que vous choisissiez vous-même la liste ; le navigateur retient votre choix.
+- Choisissez **En liste** ou **En vignettes, avec images**. Sur ordinateur, la page **Fichiers** affiche d’abord une liste. Le navigateur retient votre choix.
 - **Plus** (⋯) : **Trier par** (**Nom**, **Date de modification**, **Taille** ou **Type**, et **Dans l’autre sens**), **Afficher les fichiers masqués**, **Épingler aux Emplacements**, **Nouvelle session dans ce dossier**, **Ouvrir un terminal ici**, **Copier le chemin**, **Afficher dans le Finder**, **Afficher dans l’Explorateur de fichiers** ou **Afficher dans le dossier** (dans l’app de bureau ; voir [Travailler avec des fichiers et des dossiers](/guide/files-git#work-with-files-and-folders)), **Télécharger en .zip** et **Actualiser**.
 
 ![Un dossier en liste, avec la barre au-dessus, deux dossiers ouverts sur place, et les lettres que git place à côté des fichiers : U pour un nouveau fichier, M pour un fichier modifié](images/files-git-folder.webp)
 
-Les **vignettes** sont la façon dont les dossiers s’affichent au départ. Chaque vignette porte en haut une image du fichier (4:3), un petit badge indiquant son type pour les documents et autres (PDF, Word, Sheet, CSV, Slides, Notebook, LaTeX, HTML, Markdown, JSON, E-book, Archive, SVG, GIF, Video, Audio), son nom et la date de sa modification (« Modifié il y a 2 h »), et un ⋯ qui apparaît quand on la pointe. Un dossier est une vignette de dossier. L’image est :
+Les **vignettes** affichent le nom, une image et parfois une étiquette comme PDF ou CSV. Survolez une vignette pour voir son menu ⋯. L’image dépend du type de fichier.
 
 - pour les images, l’image elle-même ; pour les vidéos, une image extraite de la vidéo ;
 - pour les PDF, la première page ; pour les fichiers Word, PowerPoint, Excel et OpenDocument, leur première page, diapositive ou cellules (ou l’image que porte le fichier) ;
@@ -97,11 +100,11 @@ Un fichier qu’elle ne sait pas dessiner (un type inconnu, aucun outil pour le 
 
 **La liste** place les dossiers en premier. Dans la liste, les images affichent une petite miniature à la place de leur icône. Pour chaque élément, elle indique son nom, la date de sa modification (« à l’instant », « il y a 5 min », l’heure pour aujourd’hui, « Hier », ou la date) et sa taille. Cliquez sur le titre d’une colonne pour trier selon elle, et de nouveau pour trier dans l’autre sens.
 
-Dans une fenêtre étroite, la barre range le champ derrière un bouton de recherche, et **En liste** et **En vignettes, avec images** passent sous **Plus** ; les colonnes de date et de taille cèdent la place aux noms.
+Sur la page **Fichiers**, un clic sélectionne un fichier ou un dossier. L’inspecteur affiche un aperçu. Pour une page enregistrée, il propose aussi un lien vers la session qui l’a créée si elle est disponible.
 
-- Cliquez sur un dossier pour y entrer, ou sur sa flèche pour l’ouvrir sur place, comme dans une arborescence ; le dossier se souvient de ceux de ses dossiers qui étaient ouverts.
-- Cliquez sur un fichier pour l’ouvrir.
-- La ligne en bas compte les dossiers et les fichiers et additionne leur taille.
+- Double-cliquez ou appuyez sur Entrée pour ouvrir l’élément. Sur un écran tactile, touchez-le une fois. Dans l’onglet **Fichiers** d’un projet, un clic suffit aussi. La flèche d’un dossier le déplie sur place.
+- Appuyez sur Espace pour ouvrir l’**Aperçu rapide** en lecture seule. Parcourez les éléments avec les flèches, ouvrez-en un avec Entrée et fermez l’aperçu avec Échap. Il affiche jusqu’à 400 éléments d’un dossier et les fichiers texte ou de code de moins de 1 Mo. Il lit aussi les sons et les vidéos. Les autres fichiers peuvent s’afficher sous forme de vignette ou d’icône.
+- La barre du bas indique le nombre d’éléments et la taille des fichiers sélectionnés.
 - La liste s’actualise toutes les 5 secondes pendant que vous la regardez, de sorte que les fichiers créés par les agents apparaissent d’eux-mêmes.
 
 Sur un téléphone, chaque ligne affiche la taille et la date sous le nom ; le bouton de recherche ouvre le champ, **Plus** contient aussi **En liste**, **En vignettes, avec images** et **En choisir plusieurs**, et le bouton **+** en bas à droite ajoute un dossier, un fichier ou importe des fichiers.
@@ -124,7 +127,7 @@ Dans un dépôt git (un dossier dont git garde l’historique), les fichiers mod
 
 Chaque ligne a un menu. Pointez la ligne et cliquez sur **Plus** (⋯) à son extrémité, ou faites un clic droit dessus ; sur un téléphone, touchez son ⋯. Il contient :
 
-- **Ouvrir**.
+- **Ouvrir**. Sur ordinateur, vous pouvez aussi choisir **Ouvrir dans un nouvel onglet** pour un dossier.
 - **Modifier l’image** ou **Modifier la vidéo** (une image ou une vidéo) : elle s’ouvre dans l’éditeur d’images ou de vidéos, où **Enregistrer** écrase le fichier (son ancienne version va dans la Corbeille) et **Enregistrer une copie** place « nom (modifié) » à côté (voir [Modifier des images et des vidéos](/guide/library#edit-pictures-and-videos)).
 - **Démarrer une session avec ce fichier** (un fichier ; voir [Démarrer une session avec des fichiers](/guide/files-git#start-a-session-with-files)), ou **Nouvelle session dans ce dossier** (un dossier : la page de démarrage, avec ce dossier choisi).
 - **Ajouter à un projet** (voir [Ajouter des fichiers à un projet](/guide/files-git#add-files-to-a-project)).
@@ -143,25 +146,30 @@ Pour agir sur plusieurs éléments à la fois, sélectionnez-les :
 - Sur un ordinateur, cliquez sur la case au début d’une ligne (elle apparaît quand vous pointez la ligne), Ctrl+clic (⌘+clic sur un Mac) pour en ajouter une, Maj+clic pour sélectionner tout depuis le dernier élément choisi, ou appuyez sur Ctrl+A pour tout sélectionner.
 - Sur un téléphone, appuyez longuement sur une ligne, puis touchez les autres ; ou **Plus** → **En choisir plusieurs**.
 
-La barre indique alors combien d’éléments sont sélectionnés, avec **Démarrer une session**, **Ajouter à un projet**, **Déplacer vers**, **Supprimer**, et **Plus** (⋯) pour le reste du menu : **Copier vers**, **Copier les chemins**, **Télécharger en .zip**, etc. ✕ (ou Échap) désélectionne tout.
+La barre indique le nombre d’éléments sélectionnés. Utilisez ⋯ pour les déplacer, les copier ou les supprimer ensemble. Sur un téléphone, les actions se trouvent au-dessus de la liste. ✕ annule la sélection.
 
 ### Utiliser le clavier
 
-Avec la liste active (cliquez d’abord dessus), sur un ordinateur :
+Cliquez d’abord dans un dossier de la page **Fichiers**. Sur Mac, utilisez ⌘ à la place de Ctrl et Option à la place d’Alt.
 
 | Touches | Effet |
 | --- | --- |
 | ↑ ↓ | Aller à la ligne du dessus ou du dessous (avec Maj, on sélectionne au passage) |
 | → ← | Ouvrir ou fermer un dossier sur place ; en mosaïque, la vignette voisine |
 | Entrée | Ouvrir |
-| Espace | Sélectionner ou désélectionner |
-| Retour arrière | Le dossier parent |
+| Espace | **Aperçu rapide** |
+| Alt+← / Alt+→ | **Retour** / **Suivant** |
+| Ctrl+F / Ctrl+L | **Filtrer** / Modifier le chemin du dossier |
+| Ctrl+Maj+N | **Nouveau dossier** |
+| Ctrl+X / Ctrl+C / Ctrl+V | **Couper** / **Copier** / **Coller** |
+| Maj+F10 | Ouvrir le menu de l’élément |
+| Retour arrière / Alt+↑ | Remonter d’un dossier |
 | Suppr | Supprimer |
 | F2 | Renommer |
 | Ctrl+A | Tout sélectionner |
-| Échap | Tout désélectionner, puis vider le champ |
+| Échap | Vider le presse-papiers de fichiers, puis annuler la sélection et enfin effacer le filtre |
 
-Taper une lettre lance **Rechercher dans** avec cette lettre.
+Tapez une lettre pour commencer à filtrer. Si votre navigateur utilise Ctrl+L, cliquez sur le crayon à côté du chemin.
 
 ### Créer un fichier ou un dossier
 
@@ -182,6 +190,8 @@ Un dossier ne peut pas être placé dans lui-même, et un déplacement ne rempla
 
 - **Dupliquer** crée une copie à côté, dont le nom comporte « copie » après le nom d’origine (`rapport copie.pdf`, puis `rapport copie 2.pdf`).
 - **Copier vers** copie dans un autre dossier, choisi comme pour **Déplacer vers**. Si le nom est déjà pris à cet endroit, la copie est nommée de la même façon. **Afficher** dans le message ouvre ce dossier.
+
+Sur la page **Fichiers**, choisissez **Couper** ou **Copier**, ouvrez le dossier de destination et choisissez **Coller**. Cela fonctionne entre les onglets d’une même fenêtre Hydor et laisse intact le presse-papiers du système. Enregistrez vos modifications avant de déplacer un fichier. Un fichier coupé ne change de place que lorsque vous le collez.
 
 ### Supprimer et remettre
 
@@ -237,9 +247,9 @@ Les éléments que vous aviez gardés dans un projet avant que Hydor ne fasse ce
 
 **Ouvrir un élément.** Dans **Fichiers** et dans l’onglet **Fichiers** d’un projet, le fichier porte un badge indiquant ce que c’est (**Document**, **Diapositives**, **Image**…).
 
-- Un clic l’ouvre dans l’éditeur de Hydor, ou sur la page propre à l’image, à la vidéo ou au son, avec ses versions, ses commentaires et son partage.
+- Ouvrez le fichier dans l’éditeur d’Hydor ou sur la page de l’image, de la vidéo ou du son pour voir les versions, les commentaires et les options de partage.
 - Son menu ⋯ est celui d’un fichier (voir [Travailler avec des fichiers et des dossiers](/guide/files-git#work-with-files-and-folders)) ; ce qui concerne l’élément lui-même, comme le partager, l’exporter ou le déplacer vers **Aucun projet**, se trouve sur la page qui s’ouvre.
-- Un document LaTeX qui est un dossier porte le badge **LaTeX** : un clic ouvre le dossier, et son main.tex ouvre le document dans l’éditeur de Hydor.
+- Si le dossier porte l’étiquette **LaTeX**, ouvrez-le puis ouvrez main.tex pour modifier le document.
 
 **Modifications faites hors de Hydor.** Quand vous, un autre programme (comme Word) ou le script d’un agent modifiez le fichier, la modification revient sous la forme d’une nouvelle version, que les versions de l’élément indiquent comme **modifié dans son fichier**. Une image, une vidéo ou un son conserve celle qu’il était parmi ses **Versions précédentes**.
 
@@ -262,19 +272,19 @@ Les éléments que vous aviez gardés dans un projet avant que Hydor ne fasse ce
 
 Pour qu’une nouvelle session démarre avec certains fichiers :
 
-1. Ouvrez le menu d’un fichier (ou sélectionnez-en plusieurs) et cliquez sur **Démarrer une session avec ce fichier** (ou **Démarrer une session**, sur la barre des éléments sélectionnés).
-2. La page de démarrage s’ouvre avec les fichiers dans la zone de message, chacun marqué « sur cet ordinateur ». Retirez-en un avec son ✕, ajoutez des fichiers de votre appareil avec le trombone, choisissez l’agent et le dossier comme d’habitude.
+1. Sur ordinateur, sélectionnez jusqu’à 20 fichiers ou dossiers et choisissez **Nouvelle session** dans l’inspecteur ou la barre du bas. Le menu d’un seul fichier propose aussi **Démarrer une session avec ce fichier**. Sur un téléphone, sélectionnez les fichiers et touchez **Démarrer une session**.
+2. La page d’accueil s’ouvre avec les fichiers dans la zone de message, tous marqués « sur cet ordinateur ». Retirez un fichier avec son ✕ ou utilisez **Joindre des fichiers** pour en ajouter un depuis votre appareil. Choisissez le dossier dans la zone de message et l’agent sous **Options → Agent**.
 3. Saisissez ce qu’il faut en faire et appuyez sur **Début**.
 
-Rien n’est importé : le message nomme chaque fichier par son chemin, de sorte que l’agent l’ouvre là où il se trouve, et les images (PNG, JPEG, GIF et WebP jusqu’à 5 Mo) sont aussi transmises au modèle pour qu’il les regarde. Jusqu’à 20 fichiers peuvent accompagner un message.
+Le message indique à l’agent les chemins sur cet ordinateur. Aucun import n’est nécessaire. Les images (PNG, JPEG, GIF et WebP jusqu’à 5 Mo) sont aussi transmises au modèle.
 
-Pour un dossier, **Nouvelle session dans ce dossier** ouvre la page de démarrage avec la session réglée pour travailler dedans.
+Pour travailler dans le dossier actuel, annulez la sélection et choisissez **Utiliser le dossier**. Vous pouvez aussi choisir **Nouvelle session dans ce dossier** dans le menu d’un dossier.
 
 **Démarrer une session avec ce fichier** figure aussi dans le menu **Plus** (⋯) d’un fichier dans l’éditeur, dans la fenêtre où un fichier s’ouvre au-dessus d’une session, sur les cartes des fichiers qu’un agent vous a remis et sur les images créées par un agent.
 
 ## Importer des fichiers et des dossiers
 
-- **Importer** dans la barre importe des fichiers dans le dossier où vous vous trouvez ; sa flèche (**Autres façons de téléverser**), et **Nouveau**, proposent **Importer des fichiers** et **Importer un dossier**. Sur un téléphone, le bouton **+** → **Importer des fichiers** permet de choisir des fichiers ou des photos du téléphone.
+- Choisissez **Importer des fichiers** ou **Nouveau** → **Importer un dossier**. Sur un téléphone, touchez **+** → **Importer des fichiers** pour choisir des fichiers ou des photos.
 - Sur un ordinateur, faites glisser des fichiers ou des dossiers entiers depuis votre bureau sur le dossier, sur un dossier qu’il contient ou sur un emplacement (« Déposez des fichiers ici pour les importer »). Les dossiers vides suivent aussi.
 
 Les imports s’affichent dans le panneau **Imports** en bas à droite : la progression, fichier par fichier. **Annuler** en arrête un, et ✕ retire du panneau un import terminé. Les gros fichiers sont envoyés par morceaux de 32 Mo.
@@ -287,7 +297,7 @@ Avant tout envoi, l’app vérifie s’il existe des fichiers de mêmes noms dan
 
 ## Ouvrir et modifier un fichier
 
-Cliquez sur un fichier dans le dossier. Il s’ouvre dans l’éditeur, dans un onglet à part. Le premier onglet ramène au dossier (ou à la recherche, aux fichiers récents ou à la corbeille) d’où vous l’avez ouvert. Les 12 derniers fichiers ouverts restent sous forme d’onglets : cliquez sur l’un d’eux pour y revenir, et fermez-le avec son ✕ ou d’un clic central. **Fichiers récents**, parmi les emplacements, liste ceux que vous avez ouverts récemment.
+Sur ordinateur, chaque fichier s’ouvre dans son propre onglet. Choisissez un onglet de dossier pour reprendre la navigation. Les 12 derniers fichiers restent ouverts dans des onglets. Fermez un onglet avec ✕ ou le bouton du milieu. **Fichiers récents** liste les fichiers ouverts récemment.
 
 ![Un fichier ouvert dans l’éditeur : son chemin et ses outils au-dessus du texte, et le curseur, le langage, l’indentation et les fins de ligne en dessous](images/files-git-editor.webp)
 
@@ -598,7 +608,7 @@ La zone de recherche (Ctrl+K, ⌘K sur un Mac) trouve aussi des fichiers par leu
 
 ## Rechercher dans les fichiers
 
-Une seule recherche trouve des fichiers par leur nom et par le texte qu’ils contiennent, partout sous un dossier. Saisissez votre recherche dans le champ **Rechercher dans** d’un dossier et appuyez sur Entrée, ou allez à [Rechercher dans les fichiers](/search).
+Pour rechercher dans les noms et le contenu des fichiers de tout un dossier, saisissez les mots dans **Filtrer** puis appuyez sur Entrée, ou allez à [Rechercher dans les fichiers](/search).
 
 ![Une recherche de « discount » dans un dossier : le fichier portant ce nom en premier, puis les lignes correspondantes de chaque fichier avec le mot mis en évidence](images/files-git-search.webp)
 
@@ -693,12 +703,12 @@ Ctrl+S (⌘S sur Mac) enregistre. Comme pour les autres fichiers, si le notebook
 
 ## Voir vos dépôts sur la page Git
 
-Cliquez sur **Git** dans la barre d’icônes, ou allez sur [Git](/git). À gauche, la page liste vos dépôts git, les plus récemment utilisés en premier :
+Ouvrez **Git** dans la barre d’icônes ou allez sur [Git](/git). Cliquez sur le nom du dépôt dans la barre latérale pour voir vos dépôts, les plus récemment utilisés en premier.
 
 - ceux dans lesquels vos sessions ont travaillé (le dossier d’une session, ou un fichier modifié par une session ; les emplacements temporaires comme `/tmp` sont exclus) ;
 - ceux que vous avez ajoutés vous-même.
 
-Au-delà de six, un champ en haut permet d’en trouver un par son nom.
+Saisissez un nom ou un dossier dans le champ de recherche pour filtrer la liste.
 
 ![La liste des dépôts, chacun avec sa branche et des repères pour les modifications et les commits à pousser, ainsi que le nom du dépôt ouvert, sa branche et ses onglets](images/files-git-repos.webp)
 
@@ -706,7 +716,7 @@ La première fois que vous ouvrez la page Git, une courte visite pensée pour le
 
 Une carte en termes simples explique ce qu’est Git (des points de sauvegarde pour un dossier : les commits, dans un dépôt), puis chaque partie de la page s’illumine tour à tour avec sa propre carte : vos dépôts, **Modifications**, **Commit**, la conservation d’une copie en ligne (**Pousser** et **Tirer**), **Historique**, **Branches**, et le fait que vous pouvez simplement demander à un agent.
 
-Avancez avec **Suivant** et **Retour** ; **Terminé** y met fin, et **Passer** ou Échap la ferme plus tôt. **Faire la visite** (le bouton en forme de boussole en haut à droite de la page) la relance à tout moment.
+Avancez avec **Suivant** et **Retour** ; **Terminé** y met fin, et **Passer** ou Échap la ferme plus tôt. **Faire la visite** (le bouton en forme de boussole à côté du bouton d’actualisation) la relance à tout moment.
 
 Chaque dépôt affiche son nom et sa branche, ainsi que de petits repères quand il y a quelque chose à faire :
 
@@ -717,11 +727,11 @@ Chaque dépôt affiche son nom et sa branche, ainsi que de petits repères quand
 
 En haut de la page, **Récupérer les dépôts distants de tous les dépôts** (le nuage) demande à chaque dépôt distant ce qui est nouveau, et **Actualiser** relit la liste.
 
-Cliquez sur un dépôt pour l’ouvrir à côté de la liste. En haut : son nom et son dossier, la branche sur laquelle vous êtes, une ligne indiquant où il en est par rapport au dépôt distant, **Synchroniser** et un menu ⋯. En dessous, quatre onglets : **Modifications**, **Historique**, **Branches** et **Remises**.
+Choisissez un dépôt. Le bouton sous son nom permet de changer de branche. La barre latérale indique où en est votre branche par rapport au dépôt distant et regroupe **Synchroniser**, le menu ⋯, les fichiers modifiés et le message de commit. Ces éléments restent en place quand vous passez de **Modifications** à **Historique**, **Branches** ou **Remises**.
 
 - Sur un ordinateur, le dépôt que vous avez utilisé en dernier s’ouvre quand vous arrivez sur la page.
-- Dans une petite fenêtre, la liste se replie dans le titre de la page (cliquez sur le nom du dépôt pour en choisir un autre).
-- Sur un téléphone, la liste est une page à part, et un dépôt s’ouvre par-dessus avec une flèche de retour.
+- Dans une petite fenêtre ou sur téléphone, touchez la barre qui indique le dépôt et la branche pour ouvrir la barre latérale. Choisissez un fichier pour voir ses modifications ou fermez la barre latérale pour revenir.
+- Sur téléphone, choisissez d’abord un dépôt dans la liste. La flèche de retour dans la barre latérale vous ramène à cette liste.
 
 ### Ajouter un dépôt
 
@@ -779,16 +789,16 @@ Le git de l’app ne demande jamais de mot de passe : pousser et tirer utilisent
 
 ![L’onglet Modifications : chaque fichier modifié avec sa lettre et les lignes ajoutées et supprimées, la case qui l’inclut dans le commit, et en dessous le résumé, la description, Rédiger le message, Commit et Commiter et pousser](images/files-git-commit.webp)
 
-Cliquez sur un fichier pour voir ses modifications à côté de la liste (sur un téléphone, sur une page à part). Quand la place le permet, **Unifié** et **Côte à côte** affichent les anciennes et les nouvelles lignes l’une sous l’autre ou l’une à côté de l’autre.
+Les flèches sous les différences permettent de passer d’un fichier à l’autre. Cliquez sur un fichier pour voir ses modifications à côté de la liste (sur un téléphone, sur une page à part). Quand la place le permet, **Unifié** et **Côte à côte** affichent les anciennes et les nouvelles lignes l’une sous l’autre ou l’une à côté de l’autre.
 
-Il n’y a pas d’étape distincte de préparation (staging) : chaque fichier a une case qui l’inclut dans le prochain commit (tous au départ), et la case en haut les coche ou les décoche tous (« 3 sur 4 dans le commit »).
+Tous les fichiers modifiés sont sélectionnés au départ. Les deux groupes indiquent les fichiers à inclure dans le prochain commit et ceux à laisser de côté. Cochez ou décochez un fichier, utilisez le bouton au-dessus des différences ou changez la sélection pour tout un groupe. Cette sélection laisse l’index Git intact jusqu’au commit.
 
 - **Annuler cette partie**, en haut de chaque partie des modifications d’un fichier, remet uniquement ces lignes comme elles étaient dans le dernier commit (après une question).
 - Le menu ⋯ d’un fichier :
   - **Ouvrir le fichier**, **Afficher dans Fichiers**, **Afficher dans le Finder**, **Afficher dans l’Explorateur de fichiers** ou **Afficher dans le dossier** (dans l’app de bureau).
   - **Annuler les modifications** (pour un nouveau fichier, **Supprimer le nouveau fichier** ; les deux demandent confirmation et sont irréversibles).
   - **L’ignorer** (un nouveau fichier) ou **Ne plus suivre et ignorer** (un fichier que git suit : le prochain commit le retire du dépôt, et il reste sur cet ordinateur). Les deux l’ajoutent à `.gitignore`.
-- L’icône de boîte en haut de la liste met toutes les modifications de côté dans une remise (voir [Mettre des modifications de côté avec une remise](/guide/files-git#put-changes-aside-with-a-stash)).
+- L’icône de boîte à côté du message de commit met toutes les modifications de côté dans une remise (voir [Mettre des modifications de côté avec une remise](/guide/files-git#put-changes-aside-with-a-stash)).
 
 Pour commiter, en bas de la liste :
 
@@ -803,7 +813,7 @@ Quand tout est commité, Modifications affiche **Rien à commiter** et montre le
 
 ## Quand une fusion s’arrête sur des conflits
 
-Quand les deux côtés ont modifié les mêmes lignes (une synchronisation qui apporte des commits, la fusion d’une branche, l’inversion d’un commit), git s’arrête en cours de route, et le dépôt l’indique au-dessus de ses onglets : « La fusion de origin/main dans main s’est arrêtée : 1 fichier est en conflit ». Les fichiers en conflit y sont listés et marqués **C** dans Modifications ; cliquez sur l’un d’eux pour le voir.
+Quand les deux côtés ont modifié les mêmes lignes (une synchronisation qui apporte des commits, la fusion d’une branche, l’inversion d’un commit), git s’arrête en cours de route, et le dépôt l’indique sous ses onglets : « La fusion de origin/main dans main s’est arrêtée : 1 fichier est en conflit ». Les fichiers en conflit y sont listés et marqués **C** dans Modifications ; cliquez sur l’un d’eux pour le voir.
 
 Dans chacun de ces fichiers, git a placé les deux versions entre des marqueurs : `<<<<<<<` et la vôtre, `=======`, puis l’autre jusqu’à `>>>>>>>`. Ouvrez le fichier, gardez ce qui doit rester et supprimez les marqueurs. Un fichier apparaît comme réglé, avec une coche, dès qu’il ne reste plus de marqueurs. Ensuite :
 
@@ -930,10 +940,12 @@ Les nouveaux fichiers que git ne suit pas encore sont affichés lorsqu’il s’
 
 Cliquez sur **Système**, puis sur **Terminal**, ou accédez à [Terminal](/terminal) : de vrais shells sur cet ordinateur. Si aucun n’est ouvert, un shell démarre dans votre dossier personnel.
 
-![La page Terminal : un shell, son onglet portant le nom de son dossier, et la sortie de commandes git](images/files-git-terminal.webp)
+![La page Terminal avec deux onglets de shell et la sortie de commandes Git dans l’onglet sélectionné](images/files-git-terminal.webp)
 
 - Chaque terminal est un onglet, nommé d’après son dossier et le programme qui s’y exécute. **Nouveau terminal** (+) en ouvre un autre, également dans votre dossier personnel.
-- Double-cliquez sur un onglet pour le renommer.
+- Quand vous revenez à un onglet, vous retrouvez le dossier de travail du shell, son historique de commandes, sa sortie et la commande que vous aviez commencé à saisir. Si vous avez beaucoup d’onglets ouverts, faites défiler la barre d’onglets. **Nouveau terminal** reste accessible.
+- Pour renommer un onglet, double-cliquez dessus ou placez le focus sur l’onglet et appuyez sur F2. Appuyez sur Entrée pour enregistrer le nom ou sur Échap pour annuler.
+- Quand un onglet a le focus, utilisez les flèches gauche et droite pour changer d’onglet, Début (Home) et Fin (End) pour passer au premier ou au dernier, et Suppr (Delete) pour le fermer.
 - ✕ ferme un terminal. Si un programme s’y exécute encore, l’app vous demande confirmation, car fermer le terminal met fin au shell et à tout ce qu’il exécute.
 - Les liens de la sortie s’ouvrent dans un nouvel onglet. Un long lien qu’un programme a coupé sur plusieurs lignes, comme un lien de connexion, s’ouvre en entier depuis n’importe laquelle de ses lignes, et se copie en entier lorsque vous le sélectionnez en entier.
 
@@ -1037,6 +1049,9 @@ Un agent qui dispose de captures d’écran sous forme de fichiers (il les a pri
 - Cliquez sur une image pour l’examiner : sur un grand écran, elle s’ouvre à côté de la conversation, comme les pages ; dans une fenêtre plus étroite ou sur un téléphone, par-dessus l’app. Les flèches en haut permettent d’accéder aux autres écrans de la réponse. Si l’agent a écrit une note sur l’écran, elle s’affiche en haut.
 - Les boutons ordinateur et téléphone permettent de passer d’une taille à l’autre, et les boutons lune et soleil d’un thème sombre à un thème clair, lorsque l’agent a pris les deux. **Les voir en grand** ouvre les images par-dessus l’app.
 - Lorsque l’agent a fourni une image avant pour un écran, son avant et son après s’affichent l’un sur l’autre : faites glisser le curseur (ou appuyez sur ← et →) pour passer de l’un à l’autre, ou choisissez **Côte à côte**.
+- Choisissez **Annoter** pour dessiner sur l’image **Après** dans la taille et le thème choisis, ou sur l’image seule. Pour annoter l’image **Avant**, ouvrez-la d’abord avec **Les voir en grand**.
+  - Dessinez à main levée, ajoutez des flèches ou des cadres, ou annulez une annotation. Sur téléphone, pincez pour zoomer et faites glisser deux doigts pour vous déplacer.
+  - Touchez un numéro pour modifier sa note ou **Global** pour commenter toute l’image. **Ajouter au message** place une copie annotée et vos commentaires dans le brouillon. Relisez-le avant de l’envoyer. L’original reste intact.
 - **Semble correct** et **Modifier quelque chose** placent une ligne à propos de l’écran dans la zone de message, que vous complétez et envoyez.
 - Sur un grand écran, l’après d’un écran s’ouvre de lui-même à côté de la conversation dès qu’il arrive.
 - Une image après sans image avant s’affiche seule, avec « Aucune image avant à comparer » ; l’agent reçoit la consigne de prendre d’abord l’image avant la prochaine fois.
@@ -1049,36 +1064,37 @@ Les images que l’app prend d’une app web sont prises sur cet ordinateur par 
 
 ## Surveiller cet ordinateur dans Moniteur
 
-Cliquez sur **Système**, puis sur **Moniteur**, ou allez dans [Moniteur](/system/monitor). En haut : le nom de l’ordinateur, son processeur, son nombre de threads, sa durée de fonctionnement et son système d’exploitation.
+Cliquez sur **Système**, puis sur **Moniteur**, ou allez dans [Moniteur](/system/monitor). En haut figurent le nom de l’ordinateur et sa durée de fonctionnement. Si la fenêtre est assez large, vous y voyez aussi le système d’exploitation.
 
-![Moniteur : des tuiles pour le processeur, la mémoire, le réseau et le disque avec un petit graphique chacune, et en dessous de plus grands graphiques pour le processeur et ses cœurs, la mémoire, le réseau et le stockage](images/files-git-monitor.webp)
+![Moniteur avec les mesures en temps réel, les six sections et les graphiques du processeur, de la mémoire, du réseau et du stockage](images/files-git-monitor.webp)
 
-Les tuiles en haut affichent, avec un petit graphique des deux dernières minutes :
+Les petits graphiques couvrent les deux dernières minutes. Cliquez sur une mesure pour en voir le détail.
 
-- **CPU** : le niveau de charge du processeur et les charges moyennes.
-- **Mémoire** : la quantité utilisée, sur la quantité totale.
-- **GPU × n** (quand il y a des GPU NVIDIA) : l’utilisation moyenne et la mémoire graphique utilisée.
-- **Réseau** : les données entrantes et sortantes par seconde.
-- **E/S disque** : les données lues et écrites par seconde.
+- **CPU** indique l’utilisation du processeur et les charges moyennes. **Mémoire** indique la quantité de RAM utilisée sur le total.
+- **GPU × n** indique l’utilisation moyenne des GPU NVIDIA et la mémoire graphique utilisée, si l’ordinateur en est équipé.
+- **Réseau** indique le volume de données reçues et envoyées par seconde. **Stockage** indique le volume de données lues et écrites par seconde.
 
-Plus bas, en détail :
+Utilisez la barre sous les mesures pour naviguer entre les six sections. Elle reste visible quand vous faites défiler la page.
 
-- **CPU** : un graphique, la charge de chaque cœur et la température quand elle est connue.
-- **Mémoire** : un graphique, la RAM utilisée avec le cache et les tampons, le swap et la quantité disponible.
-- Une carte par **GPU** : utilisation, mémoire graphique, consommation par rapport à sa limite, température, ventilateur, état de performance et fréquence d’horloge (sur un téléphone, sans son graphique).
-- **Réseau** : téléchargement et envoi, et chaque connexion réseau.
-- **Stockage** : lectures et écritures, et chaque disque avec son espace libre, son système de fichiers et son taux de remplissage.
-- **Capteurs** : les températures, en rouge à partir de 85 °C.
-- **Noyaux de notebook** (tant qu’il y en a en cours d’exécution) : chacun avec son environnement, son état, sa mémoire, **Afficher dans le Finder**, **Afficher dans l’Explorateur de fichiers** ou **Afficher dans le dossier** (dans l’app de bureau) pour son notebook, et **Arrêter**.
-- **Sessions** (tant qu’il y en a en cours d’exécution, sous Linux et sur Mac) : les programmes de chaque session active (ceux de son agent, les commandes qu’elle exécute, les serveurs qu’elle a démarrés), en commençant par ceux qui utilisent le plus de mémoire, avec leur nombre, leur CPU et leur mémoire.
-  - À droite, les limites sous lesquelles les sessions s’exécutent : cliquez dessus pour les modifier ([Limiter chaque session](/guide/app#limit-each-session)).
-  - Cliquez sur une session pour l’ouvrir.
-- **Processus** : les 12 programmes les plus sollicités selon le **CPU** ou la **Mémoire** (ou le **GPU**, pour ceux qui en utilisent un), avec l’identifiant du processus, l’utilisateur, le CPU et la mémoire. Pointez une ligne pour voir sa commande complète.
+- **Graphiques** s’ouvre en premier et montre l’activité du processeur, de la mémoire, du réseau et du stockage. Vous pouvez consulter la charge de chaque cœur, la température du processeur si elle est connue, la RAM utilisée et disponible, le cache, les tampons et l’espace d’échange. Choisissez **Détails** sur le graphique du réseau ou du stockage pour en savoir plus.
+- **Sessions** indique sous Linux et sur Mac le nombre de programmes de chaque session active et leur consommation de CPU et de mémoire. Les sessions qui utilisent le plus de mémoire figurent en tête. Cliquez sur le nom d’une session pour l’ouvrir.
+  - Cliquez sur les limites en haut pour les modifier, même si aucune session n’est active ([Limiter chaque session](/guide/app#limit-each-session)).
+- **Processus** affiche jusqu’à 12 programmes parmi ceux qui utilisent le plus de **CPU** ou de **Mémoire**. Choisissez **GPU** si cette option est disponible pour trier par utilisation de la mémoire graphique (VRAM).
+  - Recherchez un processus par nom, commande, utilisateur ou identifiant de processus (PID). La recherche porte sur l’ensemble de ces listes et classe les résultats selon la ressource choisie.
+  - Cliquez sur le nom d’un processus pour voir sa commande, son PID et son utilisateur. Cliquez à nouveau pour masquer les détails. Vous pouvez aussi survoler une ligne pour voir la commande.
+- **Réseau** montre l’évolution des débits de téléchargement et d’envoi et les débits actuels de chaque interface réseau.
+- **Stockage** montre l’évolution des vitesses de lecture et d’écriture ainsi que le système de fichiers, la capacité et l’espace occupé et libre de chaque disque.
+- **Matériel** indique le modèle du processeur, le nombre de threads, le système d’exploitation, le noyau et la mémoire graphique si elle est disponible.
+  - **Capteurs** affiche les températures, y compris celles des GPU. Les valeurs à partir de 85 °C apparaissent en rouge.
+  - Chaque **GPU** a son graphique d’utilisation. Vous voyez aussi la mémoire utilisée et la puissance consommée avec leurs limites, la température, la vitesse du ventilateur, l’état de performance et la fréquence d’horloge.
 
-Une mesure est effectuée toutes les 2 secondes tant que la page est ouverte, et les 10 dernières minutes sont conservées.
+**Graphiques** et **Sessions** affichent aussi les **Noyaux de notebook** en cours d’exécution avec leur environnement, leur état et leur consommation de mémoire. Cliquez sur le nom d’un notebook pour l’ouvrir. Dans l’app de bureau, utilisez **Afficher dans le Finder**, **Afficher dans l’Explorateur de fichiers** ou **Afficher dans le dossier** pour le localiser. Pour mettre fin à l’exécution d’un noyau, choisissez **Arrêter**.
+
+Tant que la page est ouverte, les graphiques se mettent à jour toutes les 2 secondes et montrent jusqu’à 10 minutes d’historique.
 
 ## Demander à un agent
 
+- « Compare les deux fichiers joints et liste les différences sans modifier les fichiers. »
 - « Dans le fichier que j’ai ouvert, ajoute au-dessus de chaque fonction un commentaire disant ce qu’elle fait. »
 - « Partage mon dossier ~/Documents/Thesis avec toute personne disposant du lien, en lecture seule, pendant une semaine. »
 - « Qui a accès au fichier notes.md que j’ai ouvert ? »
@@ -1101,9 +1117,10 @@ Une mesure est effectuée toutes les 2 secondes tant que la page est ouverte, et
 - « Les vérifications de la pull request de cette session sont-elles déjà passées ? »
 - « Rédige un guide de lecture pour ce que change cette branche. »
 - « Résous les conflits de fusion dans ~/code/shop-api : garde l’intention de chaque côté, puis dis-moi ce que tu as choisi. »
-- « Qu’est-ce qui a changé dans ~/code/shop-api cette semaine ? Résume les commits en termes simples. »
+- « Comment examiner chaque modification dans ~/code/shop-api et laisser les fichiers de test en dehors du prochain commit ? »
 - « La recherche est devenue lente après la v2.3 dans ~/code/shop-api : trouve le commit qui l’a ralentie. »
 - « Quels serveurs de développement tournent actuellement sur cet ordinateur ? »
 - « Agrandis le bouton de la page de paiement, et montre-moi l’avant et l’après sur un téléphone, avec le thème sombre. »
 - « Exécute les tests Playwright qui prennent des captures d’écran de chaque page, puis montre-les-moi sous un titre pour chaque partie de l’app, avec celles du téléphone à côté de celles de l’ordinateur. »
-- « Qu’est-ce qui utilise le plus de mémoire sur cet ordinateur ? »
+- « Comment voir quelle session utilise le plus de mémoire ? Comment retrouver un processus par son PID dans le Moniteur ? »
+- “Comment dessiner sur cette capture et vous envoyer les changements ?”

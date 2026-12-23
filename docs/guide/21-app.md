@@ -23,6 +23,8 @@ How the app looks and behaves for you, and how it keeps itself up to date. This 
 
 ## Pick dark, light or your device's mode
 
+In **Settings**, search for a section or option by name. Below the search field, **Appearance**, **Language**, **Motion** and **Text size** show the current values on this device. Select one to go straight to its controls.
+
 Open [Settings → App → General](/settings?s=general&find=Appearance). The **Appearance** group has a switch beside its title:
 
 - **Dark**: always a dark theme.
@@ -33,7 +35,7 @@ The mode is kept in this browser, so your phone and your computer can differ. Th
 
 ## Choose a theme
 
-Under the title, in the group's box, the themes show as small pictures of the app in their colours, in two rows: **Dark** and **Light**. Each picture has a menu (⋯, shown when you point at it on a computer).
+The **Dark** and **Light** previews show the theme you picked for each mode. Choose a preview to switch modes. Under each preview, a check marks the selected theme and each theme has its own menu (⋯).
 
 ![The theme pictures, with the menu of one open: Make a copy to edit and Copy to share](images/app-theme-menu.webp)
 
@@ -47,10 +49,10 @@ Four themes come with the app:
 Click a theme to use it. It becomes the theme for its mode, and the mode switches to it (unless the mode is **System**: then it shows whenever your device is in that mode).
 
 - Each mode keeps its own pick, so you can have Midnight at night and Sage by day.
-- With **System** on, the rows say which one is "showing now".
-- Typing a theme's name in the search box finds it too, and picking it switches to it.
+- With **System** on, the active preview says “showing now”.
+- To switch themes by name, press Ctrl+K (⌘K on a Mac), type the name and choose the theme.
 
-The menu on each picture (⋯) has:
+Open ⋯ beside a theme to see these options.
 
 - **Make a copy to edit**: opens the theme editor with a copy of it.
 - **Copy to share**: copies the theme as text, to import elsewhere.
@@ -101,7 +103,7 @@ The theme is added to your own and used at once. If the text isn't a theme, the 
 
 ## Change the language
 
-[Settings → App → General → Appearance → Language](/settings?s=general&find=Language) is a menu with the languages the app is shown in.
+[Settings → App → General → Preferences → Language](/settings?s=general&find=Language) is a menu with the languages the app is shown in.
 
 ![The Language menu open, with the eight languages the app is shown in](images/app-language.webp)
 
@@ -130,9 +132,9 @@ Agents write to you in the language you pick: they are asked to, unless you writ
 
 ## Choose how much moves
 
-[Settings → App → General → Appearance → Motion](/settings?s=general&find=Motion) decides how much of the app moves on this device.
+[Settings → App → General → Preferences → Motion](/settings?s=general&find=Motion) decides how much of the app moves on this device.
 
-![The Language, Motion and Text size rows of the Appearance group](images/app-motion.webp)
+![The Language, Motion and Text size rows of the Preferences group](images/app-motion.webp)
 
 Some examples of what moves:
 
@@ -176,7 +178,7 @@ A panel at the side (a session's details on a narrow screen, a background task's
 
 ## Make the text bigger
 
-If the text is small to read, for instance on a phone, [Settings → App → General → Appearance → Text size](/settings?s=general&find=Text%20size) makes it bigger on this device:
+If the text is small to read, for instance on a phone, [Settings → App → General → Preferences → Text size](/settings?s=general&find=Text%20size) makes it bigger on this device:
 
 | Choice | Size |
 | --- | --- |
@@ -254,6 +256,8 @@ What the switch can do depends on how the app runs, and the line under it (and i
 | **In a desktop app** | It opens in the background when you log in, with its icon in the menu bar (on Windows in the notification area of the taskbar, on Linux in the system tray) and its window closed. It is on from the first time you open it (the Mac app from the Applications folder) |
 | **Started some other way** | Turning it on sets it up as a service of your user. Where that isn't possible (no systemd for your user), the line says so |
 
+On a Mac, closing the window leaves Hydor running in the Dock and menu bar. Click the Dock icon to reopen the window, or right-click it and choose **Quit** to exit Hydor. When Hydor starts in the background at login, the window stays hidden.
+
 While the app loads, in a browser or while a desktop app starts, its logo shows with a stream of bright water running through the Ω. As soon as the app is ready it is there under the logo, which fades away as the Ω lights up whole and the screen around it clears. You can click and type straight away. If your device asks for reduced motion, the logo simply goes.
 
 ## Keep the computer awake
@@ -292,6 +296,8 @@ In the desktop apps (Mac, Windows and Linux), a shortcut that works in any app o
 - The shortcut is **⇧⌘Space** on a Mac and **Ctrl+Shift+Space** elsewhere.
 - [Settings → App → General → Quick ask](/settings?s=general&find=Quick%20ask%20shortcut) changes it.
 - The Hydor icon's menu has **Quick Ask** too.
+
+When dictation is available, press the microphone, speak, press it again, then review the text before sending.
 
 The window has a message box, the agent and the project to use (the ones you used last; change them in the window), and chips for what can come along. Nothing comes along unless you turn its chip on:
 
@@ -462,32 +468,31 @@ Once after the app updates, a note in the corner says "Updated to Hydor …" wit
 
 ## Take the tour
 
-The welcome tour is made for people new to AI. It opens with a short film of a request being done (you ask in your own words, the agent works step by step, the result is ready), then asks what should do the work. The tour opens by itself the first time you use the app.
+**Welcome to Hydor** opens on every new install, after you choose a password on the web. It shows a glass Ω filled with moving water. Tap the Ω to pause or play. The water starts still if your device has **Reduce motion** on or Hydor's **Motion** is **Off**. You can also start the tour from Help. Account, model and other agent details load in the background. If loading fails, choose **Retry** to keep your selections and try again.
 
-![The first page of the welcome tour: Welcome to Hydor, with a request being done and Let's set it up](images/app-tour.webp)
+![Welcome to Hydor, with a glass Ω filled with water](images/app-tour.webp)
 
-On the page that asks what should do the work you pick one or more of:
+On small screens, the tour uses tighter spacing to keep choices and navigation visible.
 
-- **Claude**, **ChatGPT**, **Grok** or **Google AI (Gemini)**: with the plan you already pay for.
-- **Pay as you go**: models from every company through OpenRouter.
-- **Free, on this computer**: models that run here.
-- **Other agents**.
+**Get started** opens **Choose your agents**, with **Claude**, **ChatGPT**, **Google AI (Gemini)** and **Grok** in one list. **More options** reveals **Pay as you go**, **Free, on this computer** and **Other agents**. Extra options that are already selected stay visible.
 
 ### Setting up what you picked
 
-The tour sets up each one you pick on pages that fill the screen, each with its picture and its words in the same place:
+The tour sets up each option you pick on pages that fill the screen:
 
 - signing in;
 - adding your OpenRouter key and picking the models for your agent, then the models that make pictures, music, voices and videos;
 - installing one of the models suggested for this computer with one click.
 
-The picture beside each page shows what you picked as streams flowing into a pool around the Ω, which fills as you pick more. Small dots at the bottom show where you are, over a sea whose waves drift gently.
+Small dots at the bottom adapt to the steps and show where you are.
 
 ### Bringing over what you already have
 
-One more page is for everyone: **Coming from ChatGPT or Claude?** It says they can bring over what those assistants know about you, from the export they email you (a .zip: in ChatGPT, Settings → Data controls → Export data; in Claude, Settings → Privacy → Export data), and opens [Bring in](/guide/memory#bring-in-from-other-assistants) over the tour to read it into notes you pick from.
+On **Coming from ChatGPT or Claude?**, choose **Bring in what they know**. This opens [Bring in](/guide/memory#bring-in-from-other-assistants) over the tour so you can review notes from your data export and choose what to keep.
 
-When another agent's folder is on this computer (Claude Code, Codex or another), the page is **Coming from another agent?**: it names what it found, mentions the export too, and the same button brings over what that agent knows and the skills you made. **Next** goes on without it.
+To request the .zip by email, go to Settings → Data controls → Export data in ChatGPT, or Settings → Privacy → Export data in Claude.
+
+If Hydor finds another agent on this computer, such as Claude Code or Codex, the page is titled **Coming from another agent?**. It lists the agents it found and also offers to import their memory and skills. **Next** continues without importing.
 
 ### Bringing in your bookmarks and history
 
@@ -511,8 +516,8 @@ While another browser is your computer's default, the page after it asks **Make 
 
 Then the tour shows you around the app part by part, with something to try on the way: a first task you can put in the message box with one click.
 
-- **The message box**: its step also says the grey words that show as you type are a guess at how you will go on, and Tab takes them.
-- **The tools**: its step says what each is for, **Files**, **Agents**, **Git**, **Experiments** and **Jobs** among them, and **Browser** in the desktop app.
+- **The message box**: type a request or pick an example. Drop in files or pictures, press Tab to accept a suggestion, and press Enter to send.
+- **Find your way around** gives you one overview of **Projects**, **Files**, **Inbox** and **Search**, plus **Browser** in the desktop app.
 - **Apps**: the step after it lights **Apps** in the sidebar and has three requests to try, such as "Plan 4 days in Lisbon in May".
   - It says what an app is: a job you do again and again, which asks a few questions and answers in a view of its own, which agents run for you in any chat and which you can make by describing it.
 - **Hear when it’s done**: turns on notifications for this device. In a desktop app, **Turn on notifications** shows a test notification, or, when your system isn't showing Hydor's notifications yet, opens its settings where you allow them (on a Mac, System Settings at Hydor's notifications) and checks again when you come back.
@@ -540,7 +545,7 @@ They also point out features that only show up in use:
 The Git and Experiments pages show a short tour the first time instead, which **Show me around** at the top right of the page starts again (see [See your repositories on the Git page](/guide/files-git#see-your-repositories-on-the-git-page) and [Open Experiments](/guide/experiments#open-experiments)).
 
 - **Got it**, or using the part it points at, puts a tip away for good, on every device.
-- **Skip tips** stops them all, on every device. **Skip the tour** on the tour's first page does too; closing the tour with ✕ leaves them on.
+- **Skip tips** stops them all, on every device. **Skip the tour** on the opening screens asks for confirmation and stops them too. Closing the tour with ✕ or Esc keeps your current tips setting.
 - Separately, the first time you pick a mode that costs several times what one agent does (**Swarm**, **Campaign**, **Deep research** or **Arena**), a dialog explains what it is for and what it costs before it is on.
   - It shows once for each mode, on every device, whether tips are on or not.
   - Ask an agent to show the tips again and it comes back too.
@@ -669,7 +674,7 @@ Someone who isn't an admin finds a smaller app: the projects, pages, files, fold
 - their name, username and role, and what they may do (**What you can do**);
 - what they spent this month of their budget;
 - **Change password** (their own, with the current one) and **Sign out**;
-- **Appearance** (theme and language for their browser).
+- **Appearance** and **Preferences** (theme and language for their browser).
 
 An admin account sees everything you do.
 
@@ -719,12 +724,15 @@ The rest is kept by the app and is the same on every device: themes you made, **
 
 ## Ask an agent
 
+- “What if agent details fail to load during the welcome tour?”
+- "What happens to my tips if I choose **Skip the tour** or close the welcome tour with Esc?"
 - "Make me a dark theme with a deep green background and an orange accent."
 - "Delete my theme called Test."
 - "Is there a newer version of Hydor? What changed in it?"
 - "Install the new version of Hydor that is waiting, now."
 - "Turn off automatic updates."
 - "Make sure the app starts when this computer starts."
+- "How do I quit Hydor on my Mac after closing its window?"
 - "Keep my computer awake only while agents work, not before scheduled tasks."
 - "Change the Quick ask shortcut to Alt+Space." or "Turn off the Quick ask shortcut."
 - "Why does Quick ask not open when I press its shortcut?"
@@ -748,3 +756,5 @@ The rest is kept by the app and is the same on every device: themes you made, **
 - "Which settings does the Tauri backend preserve when it starts?"
 
 - "How does the Tauri fork receive upstream fixes without losing our changes?"
+
+- "How do I get straight to Text size from the Settings list on my phone?"

@@ -18,15 +18,26 @@ Each conversation with an agent is a **session**. Sessions keep running when you
 
 ## Find your way around
 
-The screen has three parts:
+On a computer, **Sessions** and [**Files**](/files) are near the top of the rail on the left.
+
+If you’re an administrator, you have two shortcuts.
+
+- Click the Hydor logo above **Sessions** to start a new session.
+- Click the magnifying glass (**Search Hydor**) at the right end of any page’s toolbar to open the same search as Ctrl+K (⌘K on a Mac).
+
+To see what runs next, open **Agents** → [**Schedules**](/agents/schedules). To change the theme, choose **Switch between light and dark** in the search box.
+
+The rest of the screen has three parts.
 
 - The **rail**, a narrow strip of tools at the far left.
-- A **column** beside it on some pages: the **sidebar** with your sessions on the start page and in a session, or the Apps', Agents', Help's or Settings' own list.
+- A **navigation column** beside it on some pages, such as the **sidebar** with your sessions or **Places** in **Files**.
 - The page you are on (the start page, a session, Settings…).
 
 The rail is always there on a computer. On a phone there is no rail: the sidebar is a drawer that slides in and holds the tools too (see [Use the app on a phone](#use-the-app-on-a-phone)).
 
-On a computer you can make the column wider or narrower, from 180 to 560 pixels: drag its right edge, or click the edge and press the left and right arrow keys. The width is the same for every column and is kept in this browser.
+On a computer, drag the right edge of any left navigation column to resize it. To use the keyboard, press Tab until the edge has focus, then press ← or →.
+
+A shaded row marks the current selection in each desktop sidebar. All left navigation columns use the last width you set in this browser (180 to 560 pixels). If space is tight, the column narrows to fit. When you widen the window, the column returns to your chosen width as soon as there’s room.
 
 ### The rail
 
@@ -34,18 +45,19 @@ The rail is a column of icons; point at one, or move to it with Tab, and a toolt
 
 ![The rail at the left edge, with the tooltip of the Jobs tile and the numbers on Jobs and Inbox](images/start-rail.webp)
 
-From the top:
+**Sessions** and **Files** stay together at the top of the rail, just below the Hydor logo for administrators.
 
 - **Sessions**: shows your sessions in the sidebar.
   - While you are on the start page or in a session, it hides or shows the sidebar (the same as Ctrl+B).
   - From any other page it shows the sidebar and takes you back to the session you had open last in this window, or to the start page when there was none.
   - While the sidebar is hidden, a small dot on this tile says something happened on another machine (see [Switch between machines](/guide/devices#switch-between-machines)).
+- **Files** is just below **Sessions**. It opens where you left it.
 
-Then the sections of the app (the desktop app has eight; the web app and a phone have seven, with no **Browser**):
+You can reorder the sections below these two icons. **Browser** appears only in the desktop app.
 
 - **Browser**: a browser of your own, only in the desktop app, with tabs, private tabs, a smart address bar, page translation, reader view, bookmarks, history, an ad blocker and Chrome extensions, from which you can hand a page to an agent. See [Your own browser](/guide/web#your-own-browser).
 - **Projects**: every project as a card, with what it holds and when it was last at work; a click on a card opens the project's details. See [Find all your projects](/guide/projects#find-all-your-projects).
-- **Files**: the files on this computer, to browse, open and edit. See [Open the Files page](/guide/files-git#open-the-files-page).
+  - On a phone, **Files** follows **Projects** in the drawer by default. See [Open the Files page](/guide/files-git#open-the-files-page).
 - **Agents**: your agents, each with what it does, where and when it works, what it thinks with and whom it asks, and the ones that come with the app. See [Agents](/guide/agents).
 - **Apps**: tasks you run again and again: fill in a form, and an agent does the job. See [Apps](/guide/apps).
 - **Git**: your repositories, their changes, branches and history, with a short tour the first time you open it. See [See your repositories on the Git page](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -55,15 +67,14 @@ Then the sections of the app (the desktop app has eight; the web app and a phone
 Right under them, always in this place:
 
 - **Inbox**: everything waiting on you, such as approvals, questions and forms, from every session, scheduled task and machine. A number on its corner says how many things wait on you right now. See [Inbox and notifications](/guide/inbox).
-- **Search**: opens the search box (the same as Ctrl+K).
 
 Then, after some space, the tools:
 
-- **Usage**: how much of each plan's limits you have used and when they reset, with **Activity** and **Arena** tabs. See [Usage, limits and costs](/guide/usage).
+- **Usage**: estimated costs at API prices, how much of each plan you have used and when it resets, with **Activity** and **Arena** tabs. See [Usage, limits and costs](/guide/usage).
   - A thin bar under its icon shows how much is left across your paid subscriptions, or your free ones when you have no paid ones, red when nothing is left.
 - **System**: this computer, with a tab for each of its tools. See [Files, Git, Terminal and Preview](/guide/files-git).
   - **Overview**: how it is doing, and what its tools hold now.
-  - **Terminal**: shells that keep running when you leave the page.
+  - **Terminal**: a tab for each shell. Shells keep running when you leave the page.
   - **Preview**: a web app's development server running here; only on this machine's own pages.
   - **Monitor**: processors, graphics cards, memory, disks and the busiest programs, live.
 - **Settings**: everything the app can be set to. A dot on it means a newer version is out. See [Every setting](/guide/settings).
@@ -71,25 +82,31 @@ Then, after some space, the tools:
 
 ### Change the order of the rail
 
-The sections come in the order Browser, Projects, Files, Agents, Apps, Git, Experiments, Jobs, then Inbox and Search, and the tools below them in the order Usage, System, Settings, Help: that is their usual order. To change it:
+The sections come in the order Browser, Projects, Agents, Apps, Git, Experiments, Jobs, then Inbox, and the tools below them in the order Usage, System, Settings, Help: that is their usual order. To change it:
 
-- Drag a tile to another place among its own group (the sections, or the tools at the bottom). Inbox and Search stay right under the sections.
+- Drag a tile to another place among its own group (the sections, or the tools at the bottom). Inbox stays right under the sections.
 - Once you have moved them, right-click a tile and choose **Back to the usual order** to put them all back.
-- A tile that a newer version brings takes its usual place in the order you set (Files right before Agents, say), not the end of the list.
-- The tiles keep the order you set on every device, whichever machine you look at.
+- A tile that a newer version brings takes its usual place in the order you set (Jobs right after Experiments, for example), not the end of the list.
+- Your devices share the order you set, whichever machine you look at. On a phone, you can also move **Files** and **Search** in the drawer.
 
 In a window too short for every tile, the rail scrolls.
 
 ### Which pages have a column
 
+On a computer, **Ctrl+B** (⌘B on a Mac) shows or hides the following columns. The rail stays visible.
+
 - The sidebar with your sessions shows only on the start page, in a session and in its review.
-- The **Apps**, **Agents**, **Help** and **Settings** have a column of the same kind, with the logo, their own list (the places of the Apps page and the Agents page, the guide's topics, Settings' sections) and **Hide sidebar**.
+- **Apps**, **Agents**, **Help** and **Settings** each have a column with their own list and **Hide sidebar**. Administrators see the page name at the top of the column.
 - The **Browser** page shows its tabs in a column of its own.
-- The other pages (Projects, Inbox, Usage, System…) use the whole width.
+- In a wide window, **Agents** → **Schedules** has a column with the calendar and filters.
 
-**Ctrl+B** hides or shows the column of the page you are on, and every column has the same width. A column that holds more than fits shows its scroll bar, and its foot fades while there is more below.
+When there’s room, **Files** shows **Places** in a column. It shares your saved width with the navigation columns in **Projects**, **Inbox**, **Git**, **Experiments** and **Jobs**. **Ctrl+B** leaves these columns in place. To hide or show **Places**, use the sidebar button in **Files**.
 
-While the page reconnects to the app, a crossed-out Wi-Fi icon shows beside the logo at the top of the column, or at the top of the rail when no column is showing (it is hidden, or the page has none).
+Pages such as **Usage** and **System** use the whole width.
+
+A column that holds more than fits shows its scroll bar, and its foot fades while there is more below.
+
+While the page reconnects, a crossed-out Wi-Fi icon appears at the top of the column. If no column is visible, look at the top of the rail.
 
 ### The sidebar
 
@@ -99,7 +116,7 @@ The sidebar is the column beside the rail. It holds your sessions, in groups, un
 
 From the top it has:
 
-- The **HYDΩR** logo, with the **Filter and group sessions** button and **Hide sidebar** (Ctrl+B) at the end.
+- **Sessions** for administrators, or the **HYDΩR** logo for other accounts, followed by **Filter and group sessions** and **Hide sidebar** (Ctrl+B).
   - While the sidebar is hidden, the button at the top left of the page shows it again, and the rail stays.
   - On a phone the drawer has the logo, the inbox, the filter button and **Close menu** here instead.
 - A machine switcher, only once you have added other machines in [Settings → Machines](/settings?s=machines).
@@ -108,7 +125,7 @@ From the top it has:
 - **New session**, which opens the [start page](#the-start-page).
 - The session list (see [The session list](#the-session-list)).
 
-To find a session, use the search box: **Search** on the rail (on a phone, **Search** among the tools at the bottom of the drawer), or Ctrl+K (⌘K on a Mac). It finds sessions by:
+To find a session, press Ctrl+K (⌘K on a Mac) or tap **Search** in the drawer on a phone. The search box finds sessions by:
 
 - their title and their folder;
 - the agent they were started as (type Tutor to find the sessions started as Tutor; General is left out);
@@ -413,36 +430,33 @@ A session that is working still shows under **Active** besides its folder, and a
 
 ### The start page
 
-**New session** opens the start page. It asks "What should we work on?", says "Ask for anything: research, documents, plans, code.", and holds a large message box with a row of choices under it.
+**New session** opens straight into the message box.
 
-![The start page: the message box with its row of choices, the While you were away line, the starter ideas and the Today line](images/start-page.webp)
+![The start page with the model, folder and Options in the composer, and recent sessions below](images/start-page.webp)
 
-The row of choices:
+The message box also holds your choices.
 
-- **Runs on**: the program that does the work (Claude Code, Codex, Custom, or another agent you added).
+- **Options → Runs on** picks the program (Claude Code, Codex, Custom, or another agent you added) and where it runs, including in the cloud. On desktop, a shortcut to this picker sits immediately before **Model**.
 - **Model**: that agent's model.
-- **Folder**: where the agent works, or a project, or a new folder made for the task.
-- **Agent**: who the session works as (General, Researcher, Writer, Coder, Tutor, Planner, Analyst, App builder, or one of your own; see [Agents](/guide/agents)).
-- **Options**: effort, permissions, memory, a spending cap and more. The chip names any of them you set away from the usual.
+- **Folder** picks where the agent works. Choose a project, an existing folder or a new folder for the task.
+- **Options → Agent** picks who the session works as (General, Researcher, Writer, Coder, Tutor, Planner, Analyst, App builder, or one of your own; see [Agents](/guide/agents)).
+- Under **Options** you can also set **Effort**, **Permissions**, memory, a spending cap and more. The chip names settings you changed from the defaults.
 
-On a computer, a line under the box reminds you: "Enter to start · Shift+Enter for a new line". When an agent's plan has run out of usage, a banner above the box says so and when it resets.
+When an agent's plan has run out of usage, a banner above the box says so and when it resets.
 
-When something happened since your last visit, **While you were away** sits under the box in one line: what finished, what waits on you, what ran by itself and what runs next (see [While you were away](#while-you-were-away)). When nothing did, it is not there.
+**Recent sessions** lists up to three sessions under the message box on computers and phones, with active sessions first. **While you were away** appears in the same header when there’s activity to catch up on (see [While you were away](#while-you-were-away)).
 
-While the box is empty, **starter ideas** sit under it: three example requests, two of your apps and an automation.
+- **Today**, below the recent sessions, sums up the day in a line such as “Today · 7 sessions · 12 file edits · $0.84”, leaving out a part that is zero.
+  - The money is what the day's tokens would cost at API prices, the same estimate as **API cost (est.)** on the Activity page: on a plan (Claude Code, Codex) you pay your plan's fee instead.
+  - Hover over the line for the lines changed, the tokens and the prompts; click it for the Activity page.
+
+While the box is empty, **Starter ideas** offers three example requests, two of your apps and an automation.
 
 - Click an example to put it in the box. Change it as you like, then send it: nothing is sent until you do. Where it says "…", your own words go. The examples change each day, and in a folder with code they are about code.
 - Click an app to open its form: the two apps you run most, or **Deep research report** and **Trip planner** until you have run some (see [Apps](/guide/apps)).
 - Click the automation ("Every Monday at 8:00, send me …") to put it in the box: finish it and send it, and the agent sets it up as a [scheduled task](/guide/tasks).
 
-The ideas fold away as soon as you type. **Hide** puts them away for good, on every device; turn on [Starter ideas](/settings?s=general&find=Starter%20ideas) in Settings → App → General to bring them back. On a phone they are one row you scroll sideways.
-
-Below them:
-
-- **Today** sums up the day in a line: "Today · 7 sessions · 12 file edits · $0.84", leaving out a part that is zero.
-  - The money is what the day's tokens would cost at API prices, the same estimate as **API cost (est.)** on the Activity page: on a plan (Claude Code, Codex) you pay your plan's fee instead.
-  - Hover over the line for the lines changed, the tokens and the prompts; click it for the Activity page.
-- On a phone, **Recent** lists your six latest sessions under the box.
+If you have recent sessions, expand **Starter ideas** to see the suggestions. Otherwise they appear automatically. They fold away as soon as you type. **Hide** puts them away for good, on every device; turn on [Starter ideas](/settings?s=general&find=Starter%20ideas) in Settings → App → General to bring them back. On a phone they are one row you scroll sideways.
 
 At the top right, **Explore** opens a magazine made for you: articles and recent news on what you work on and care about, picked from your profile and your latest sessions (see [Explore](/guide/apps#explore)). A dot on it means a new edition is ready that you haven't opened yet.
 
@@ -450,15 +464,15 @@ The start page keeps its picks for each project, each folder and **New task fold
 
 ### While you were away
 
-Coming back to the app, you see in one place what happened while you were away, under the start page's message box (above the starter ideas). It is folded to one line, what matters most first, such as "1 needs you · 1 failed · 3 done · next: Morning brief at 07:30 · Since yesterday 18:40", leaving out a part that is zero.
+When you return to the app, the **Recent sessions** header shows what happened while you were away. It is folded to one line, what matters most first, such as "1 needs you · 1 failed · 3 done · next: Morning brief at 07:30", leaving out a part that is zero.
 
 ![While you were away, opened to what failed: each row has the start of its last reply or what went wrong, how it ended and when](images/start-away.webp)
 
 To open it:
 
 - Click the line to open it, or click one of its parts: **needs you**, **failed** or **done** opens it to just those (**Show all** brings back the rest).
-- **next** opens the scheduled tasks, and the time shows everything.
-- On a phone the whole line is one button that opens it, and the time is in the opened block's header.
+- If the line names your next task, select its name to open the task.
+- On a phone, tap the summary to open it. The open panel shows how far back it goes.
 
 Open, it shows up to six rows, the most important first (**Show … more** lists the rest):
 
@@ -491,7 +505,7 @@ The steps below take you from signing in to your first message. The one that nee
    - Claude Code, Codex, Grok Build and Antigravity CLI work once you are signed in to them: open [Settings → Agents → Accounts](/settings?s=accounts&find=Accounts), find the **Accounts** group, press **Sign in** next to the agent and follow the steps (you open a link, approve, and paste or enter a code).
    - Custom needs a model: add one in [Settings → Agents → Models](/settings?s=models).
 2. Press **New session** at the top of the sidebar. The app opens on the start page too.
-3. Press **Runs on** under the message box and pick the program. **Model** beside it picks its model; the one marked "default" is fine to start with.
+3. In the message box, open **Options → Runs on** and pick the program. Use **Model** in the box to pick its model. The one marked “default” is fine to start with.
 4. Press **Folder** and pick where the agent works:
    - a project, under **Projects**, to work in that project's folder with its documents and guidelines;
    - one of the folders you used last, under **Folders**, or another one: **Browse** your folders, or type a folder's name or path in **Find a project or folder, or type a path**;
@@ -499,7 +513,7 @@ The steps below take you from signing in to your first message. The one that nee
 
    Most agents start in a new task folder unless you pick a folder; Coder works in the folder you pick.
 5. Type what you want done in the message box: describe a task or ask a question.
-   - Add files with the paperclip, or drop them on the box.
+   - Open the **+** menu to attach files or a screenshot where capture is available. On phones without capture, **Attach files** opens the file picker directly. You can also drop files onto the message box.
    - Files already on this computer come along from the Files page: **Start a session with it** in a file's menu (see [Start a session with files](/guide/files-git#start-a-session-with-files)).
 6. Press Enter, or **Start**. On a phone, tap the round arrow.
 
@@ -509,7 +523,7 @@ Next: [Sessions](/guide/sessions) explains everything you can do in a session.
 
 ## Search everything with Ctrl+K
 
-The search box finds anything in the app as you type, like Spotlight on a Mac. Open it with Ctrl+K (⌘K on a Mac) from any page, except while you type in a code editor or a terminal. The **Search** tile on the rail (on a phone, **Search** among the tools in the drawer) opens it too. Press Ctrl+K again, or Esc, to close it.
+The search box finds anything in the app as you type, like Spotlight on a Mac. Open it with Ctrl+K (⌘K on a Mac) from any page, except while you type in a code editor or a terminal. On a computer, administrators can also click **Search Hydor** at the right end of the page toolbar. With any other account, choose **Search** on the rail. On a phone, tap **Search** among the tools at the bottom of the drawer. Use the same shortcut or press Esc to close it.
 
 ![The search box with "tram" typed: groups of results on the left, and a preview of the picture picked on the right](images/start-search.webp)
 
@@ -586,17 +600,17 @@ On an iPhone or iPad, notifications work only in the app added to the home scree
 
 ### Menus open as sheets
 
-On a phone, the choices under the start page's message box (Runs on, Model, Folder, Agent, Options) open as sheets from the bottom of the screen, clear of the keyboard. The folder sheet's find field waits until you tap it, so the keyboard does not cover the list.
+On a phone, **Model**, **Folder** and **Options** inside the message box open as sheets from the bottom of the screen. A setting in **Options** opens above its sheet. The folder sheet's find field waits until you tap it, so the keyboard does not cover the list.
 
 ### Typing and sending
 
-- The start page lists your six latest sessions under the message box, as **Recent**; **All sessions** opens the drawer.
+- Tap a recent session to reopen it. Tap the **Recent sessions** heading to open the drawer.
 - Enter starts a new line. Tap the round arrow to start a session or send a message (with a keyboard attached, Ctrl+Enter or ⌘Enter sends too).
 - In a session, the message box shows one chip with the model (and the effort and permissions when they are not the usual). It opens a sheet with **Model**, **Effort**, **Permissions** and how much of the conversation's room is used, with **Compact**.
 - To quote part of a reply or of your own message, select it: **Quote** appears just below the selection.
 - **Details** opens over the conversation, only when you ask.
 - The search box fills the screen; **Cancel** closes it.
-- The screenshot button is only on computers.
+- Where screen capture is unavailable, **Attach files** opens the file picker directly.
 
 ## Keyboard shortcuts
 
@@ -605,7 +619,8 @@ On a Mac, use ⌘ where this table says Ctrl, except for Ctrl+` and Ctrl+Space, 
 | Keys | What it does | Where |
 | --- | --- | --- |
 | Ctrl+K | Opens or closes the search box | Anywhere, except while typing in a code editor or terminal |
-| Ctrl+B | Shows or hides the column beside the rail: the sidebar, or the Apps', Agents', Help's or Settings' (the rail stays) | Anywhere on a computer, except in a code editor |
+| Ctrl+B | Shows or hides the navigation column. The rail stays visible | On a computer in Sessions, Apps, Agents, Help, Settings, Browser or Schedules, outside code editors |
+| ← / → | Narrows or widens the left navigation column on all pages | On a computer, with the column’s right edge focused |
 | Ctrl+` | Shows or hides the terminal panel at the bottom | On a computer |
 | Ctrl+P | Quick open: jump to a file by part of its name, in the folder the Files page shows | Anywhere |
 | Ctrl+Z | Undoes a pin, unpin, archive, unarchive or snooze, within 8 seconds | Outside text fields |
@@ -634,24 +649,24 @@ On a Mac, use ⌘ where this table says Ctrl, except for Ctrl+` and Ctrl+Space, 
 
 ## Get help
 
-**Help** on the rail (in the drawer on a phone) opens this guide. Its first page shows a box where you type a question or a few words, a few questions people often ask and **What Hydor can do** (below).
+Open **Help** on the rail or in the phone drawer. The first page shows **Keyboard shortcuts**. Select a row to read the section that explains it. Below the list you’ll find related guides, common questions and **What Hydor can do**.
 
-![Help's first page: the column of topics, the box to ask or search, a few questions to ask, and the cards of What Hydor can do](images/start-help.webp)
+![Help with topics on the left, guide search in the toolbar and keyboard shortcuts beside the topics](images/start-help.webp)
 
 How the guide is laid out:
 
-- **In a wide window** it has a column of the same kind as the sidebar's: the logo and **Hide sidebar** in a row, then **Help home** and every topic, grouped as the first page groups them, each with its icon and the open one marked. With the column hidden, the cards are on the first page too.
-- **In a narrower window or on a phone** the first page's cards open the topics, and **All topics** at the top of a topic goes back.
+- **In a wide window**, choose a topic in the column on the left. The guide opens beside it and marks the current topic. Choose **Keyboard shortcuts** to return to the first page.
+- **On a phone or when the column is hidden**, open **Topics** beside the guide search field to choose from the same list. The back arrow returns to the first page.
 
-Type a question or a few words in the box on its first page:
+Type a question or a few words in the search field at the top of any guide page. You can also choose a question on the first page to fill in the field.
 
-- **Sections that match** show as you type; click one to open it. The search box (Ctrl+K) finds them too. While you type, the questions and **What Hydor can do** step aside.
-- **Press Enter**, or click **Ask**, and an agent answers in a panel beside the guide, with links to the right place. It can also change a setting or set something up for you, once you confirm the change on a card.
+- **Matching sections** appear as you type. Click one, or use ↓ and ↑ then Enter to open it. Esc clears the field. Ctrl+K also finds guide sections.
+- To send your question, choose **Ask an agent** or press Enter with that row selected. An agent answers in a panel with links to the relevant sections. It can change a setting or set something up for you once you confirm on a card.
   - The answer is an ordinary session, with the agent and model you picked last on the start page: ask more in the panel, or open it on its own page with the arrow at the panel's top.
 
 ### What Hydor can do
 
-Under the box, the first page has **What Hydor can do**, a card for each thing people tend to miss: **Bring in from ChatGPT or Claude**, **Apps**, **Make your own app**, **Answer cards**, **Word suggestions**, **Documents, slides and spreadsheets**, **Deep research**, **Work that runs by itself**, **Goals**, **Experiments**, **On your phone** and, in the desktop apps, **A browser of its own**.
+Below the common questions, the first page has **What Hydor can do**, a card for each thing people tend to miss: **Bring in from ChatGPT or Claude**, **Apps**, **Make your own app**, **Answer cards**, **Word suggestions**, **Documents, slides and spreadsheets**, **Deep research**, **Work that runs by itself**, **Goals**, **Experiments**, **On your phone** and, in the desktop apps, **A browser of its own**.
 
 Each card has a line on what it does and what to do first:
 
@@ -663,23 +678,30 @@ The section has an address of its own, [Help → What Hydor can do](/guide#what-
 
 ### Ask from a topic
 
-In a narrow window or on a phone, **Ask an agent** at the top right opens the same panel; so does "Ask an agent about the app" in the search box. The topics are grouped under the box as cards, or in the column in a wide window.
+With the guide search field empty, **Ask an agent** at the top opens the question panel. You can also open it with “Ask an agent about the app” in Hydor’s search box.
 
-In a topic, the box at the top right finds sections and asks an agent too. Each topic opens its sections one at a time (**Open all** shows them all) and ends with things to ask an agent: click one to put it in the panel's box, change it if you like, and send it.
+Open a section to read it, or choose **Open all**. Each topic ends with questions for an agent. Select one to put it in the panel, edit it if you like, then send it.
 
 ### The welcome tour
 
-The welcome tour shows you around and sets up the agents you want to use. Start it with **Take the tour** at the top of Help, from [Take the tour](/settings?s=general&find=Take%20the%20tour) in Settings → App → General, or by typing "tour" in the search box.
+The welcome tour shows you around and sets up the agents you want to use. Start it with **Take the tour** at the top of Help, from [Take the tour](/settings?s=general&find=Take%20the%20tour) in Settings → App → General, or by typing "tour" in the search box. Account, model and other agent details load in the background. If loading fails, choose **Retry** to keep your selections and try again.
 
-Its steps:
+**Welcome to Hydor** opens on every new install, after you choose a password on the web. It shows a glass Ω filled with moving water. Tap the Ω to pause or play. The water starts still if your device has **Reduce motion** on or Hydor's **Motion** is **Off**.
+
+**Get started** opens **Choose your agents**, with **Claude**, **ChatGPT**, **Google AI (Gemini)** and **Grok** in one list. **More options** reveals **Pay as you go**, **Free, on this computer** and **Other agents**. Extra options that are already selected stay visible.
+
+Setup pages fill the screen and the progress dots adapt to your steps. **Skip the tour** on the opening screens asks for confirmation and turns off tips. Esc closes the tour without changing your tips.
+
+What you’ll see:
 
 - **About what other assistants know about you.** Everyone gets one step about this.
-  - With nothing of another agent on this computer it is **Coming from ChatGPT or Claude?**: it says how to ask them for your data (the export they email you, a .zip: in ChatGPT, Settings → Data controls → Export data; in Claude, Settings → Privacy → Export data).
-    - **Bring in what they know** opens [Bring in](/guide/memory#bring-in-from-other-assistants) over the tour, to read it into notes you pick from.
-  - If Hydor finds the folder of another agent you used before (Claude Code, Codex or another) on this computer, the step is **Coming from another agent?**: it names what it found, mentions the export too, and the same button brings over what that agent knows about you and the skills you made.
-  - **Next** goes on without it.
-- **The sidebar's tools**, one step each. After them comes one for **Apps**, with three requests to try, and the last page has **See what Hydor can do**, which ends the tour and opens [What Hydor can do](/guide#what-hydor-can-do) in Help.
-- **In a desktop app**, more steps may follow:
+  - On **Coming from ChatGPT or Claude?**, choose **Bring in what they know**. This opens [Bring in](/guide/memory#bring-in-from-other-assistants) over the tour so you can review notes from your data export and choose what to keep.
+  - To request the .zip by email, go to Settings → Data controls → Export data in ChatGPT, or Settings → Privacy → Export data in Claude.
+  - If Hydor finds another agent on this computer, such as Claude Code or Codex, the page is titled **Coming from another agent?**. It lists the agents it found and also offers to import their memory and skills.
+  - **Next** continues without importing.
+- **Find your way around** gives you one overview of **Projects**, **Files**, **Inbox** and **Search**, plus **Browser** in the desktop app.
+- The next step highlights **Apps** and gives you three requests to try. The last page has **See what Hydor can do**, which ends the tour and opens [What Hydor can do](/guide#what-hydor-can-do) in Help.
+- **In a desktop app**, you may also see these steps:
   - When Hydor finds other browsers on this computer, **Bring in your bookmarks and history?** lists each browser with how many bookmarks and pages of history it has, and **Import** beside one brings in what is switched on, **Bookmarks** and **History** (see [Bring in bookmarks](/guide/web#bring-in-bookmarks) and [History](/guide/web#history)); **Next** goes on without importing.
   - On a Mac, while macOS keeps Hydor from reading Safari, its row has **Open System Settings** in place of **Import**; if Hydor has to reopen after you allow it there, the tour comes back to this step.
   - While another browser is your default, **Make Hydor your default browser?** has **Make default** and **Skip** (see [Make Hydor your default browser](/guide/web#make-hydor-your-default-browser)).
@@ -694,26 +716,32 @@ After the tour, tips point out the rest of the app, one part at a time, the firs
 
 ## Ask an agent
 
+- “What if agent details fail to load during the welcome tour?”
+- "How do I set up both Claude and ChatGPT in the welcome tour?"
 - "Which of my sessions are waiting on me right now, and what does each one need?"
+- "How far along is my report, and whose reply do we need to finish it?"
 - "What is each of my running sessions doing right now?"
 - "Start a Codex session in ~/code/shop that makes the checkout tests pass."
 - "Find the session where we planned the Lisbon trip and pin it."
 - "Why is a session waiting for its usage reset still in Active?"
 - "List my sessions in the sidebar by day, without the folder groups."
+- “How can I widen **Places** in **Files** with the keyboard? Will my sessions sidebar get wider too?”
 - "Make a folder called Trips and put my Lisbon sessions in it."
 - "Make a folder called Reviews inside my Thesis project and put this session in it."
 - "Move my Lisbon sessions to the Trips project."
 - "Archive all my sessions from last week that are done, with their subagents."
 - "How do I pick several sessions in the sidebar and snooze them together?"
-- "Next time I open the start page, have it set to Claude Code with the Researcher agent."
-- "Hide the starter ideas under the message box on the start page."
+- “Where do I pick Claude Code and the Researcher for a new session?”
+- “Hide **Starter ideas** on the start page.”
 - "What happened while I was away? Anything failed?"
 - "Mark everything in While you were away as seen."
 - "What did my sessions today cost at API prices?"
+- "Where do I find Search on my phone?"
+- "Which keyboard shortcuts in Help let me find a file or search a session?"
 - "Make my search box look only in my sessions and pages."
 - "Can the search box find the page about Lisbon hotels I visited last month?" (in the desktop app: your history, bookmarks and downloads, by their words or what they are about; agents can't look at them, only at the AI chats you keep)
 - "Put Settings first among the tools at the bottom of my rail."
-- "Put Projects first among the sections of my rail."
+- "Make Projects the first section below Files on my computer."
 - "Put my Thesis project first among the groups in my sidebar."
 - "Which of my projects did Hydor make from my Claude Code and Codex sessions?"
 - "What is in my inbox?"

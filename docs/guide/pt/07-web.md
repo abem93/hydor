@@ -197,6 +197,8 @@ Alguns sites exigem cliques, formulários, logins ou scripts, que uma leitura si
   - Suas páginas são desenhadas rapidamente na janela do app, você clica em uma para usá-la, e ele continua funcionando com a janela fechada.
 - **Em qualquer outro lugar** (o app no Docker ou em um servidor, e um celular ou qualquer página da web que o acesse) é um Chromium de verdade que o app inicia no computador onde ele roda, e que você vê como uma imagem ao vivo.
 
+Ações do navegador podem ser agrupadas em um passo, com um resumo da página ao final. As proteções de sites conectados valem para cada ação.
+
 Com o navegador ativado, todo agente pode:
 
 - abrir uma página, na aba em que está ou em uma nova, com os scripts da página em execução;
@@ -246,14 +248,14 @@ No app para desktop, a visualização ao vivo é a própria página, desenhada p
 
 O navegador roda fora de vista, então a visualização ao vivo desenha o ponteiro do agente para você: uma seta grande na cor do app, com um halo suave e uma etiqueta **Agente** ao lado.
 
-- Antes de o agente clicar, digitar ou rolar, o ponteiro dele desliza de onde estava até aquele lugar, em cerca de um terço de segundo, para que seu olhar possa acompanhá-lo. Enquanto você assiste, o agente espera por ele; quando ninguém assiste ao navegador, ele não espera.
+- O ponteiro desliza até a ação sem atrasá-la.
 - Onde ele clica, um anel se espalha (dois no clique duplo).
 - O campo em que ele digita, ou a lista de que ele escolhe, ganha um contorno por um instante.
 - Uma rolagem mostra seu sentido com setas ao lado do ponteiro, e as teclas que ele pressiona (Enter, Tab, Ctrl+A) aparecem ao lado da etiqueta.
 - O ponteiro fica onde o agente agiu pela última vez. Na pequena imagem do painel dobrado, ele aparece como uma seta pequena.
 - Enquanto você está no comando, o ponteiro do agente some da visualização ao vivo: o seu é o único. Ele volta quando você devolve o navegador.
 
-Cada passo que o agente dá no navegador também aparece na conversa, entre os outros passos dele, como uma linha (“Abriu github.com”, “Clicou [12] botão "Entrar"”, “Perguntou a você: Entrar no GitHub”) com uma pequena imagem da página depois dela. Clique na linha para ver a imagem maior e a resposta completa do agente.
+Cada passo que o agente dá no navegador também aparece na conversa, entre os outros passos dele, como uma linha (“Abriu github.com”, “Clicou [12] botão "Entrar"”, “Perguntou a você: Entrar no GitHub”) com uma pequena imagem da página depois dela. Clique na linha para ver a imagem maior e a resposta completa do agente. As linhas também abrem pelo teclado; quando há várias ações, mostram a quantidade.
 
 - Na imagem maior, um anel marca onde o passo clicou e um contorno tracejado marca o campo em que digitou, numerado quando o passo fez várias coisas.
 - O app guarda as imagens dos últimos 400 passos de cada sessão; as de sessões sem uso há um mês são apagadas.
@@ -402,16 +404,17 @@ Como ele se comporta:
 - As abas dele são páginas reais na janela do app, com a velocidade e as teclas de qualquer navegador, e se conectam diretamente aos sites, como em qualquer navegador.
 - Um menu ou diálogo do app que se abre sobre a página a retira por um instante (uma imagem dela fica visível até que ele se feche).
 - Ele mantém seus logins entre as visitas, em um perfil próprio que nenhum agente pode escolher.
-- Ele abre de novo com as abas que você tinha (até 30; as em branco e as privadas ficam de fora). Com [Colocar abas não usadas para dormir](/guide/web#sleeping-tabs) ativado, só a que estava na frente carrega, e as outras voltam dormindo.
+- Ele abre de novo com as abas que você tinha (até 30; as em branco e as privadas ficam de fora). Com [Suspender abas sem uso](/guide/web#sleeping-tabs) ativado, só a aba que estava em primeiro plano é carregada, e as outras voltam suspensas.
+- Depois que você entra no Hydor neste computador, o app para desktop começa a carregar em segundo plano a página inicial que você escolheu, sem mudar de tela. Isso só acontece quando não há abas para restaurar ou quando a página inicial estava em primeiro plano e as demais abas salvas, se houver, voltam suspensas. Quando você abre o **Navegador**, o Hydor usa essa mesma página. Nos outros casos, o Hydor espera você abrir o **Navegador** para restaurar suas abas como de costume.
 - Suas abas também podem abrir endereços deste computador e da rede dele (um site que você está criando, por exemplo).
 - Se o navegador não consegue iniciar, a página diz por quê, com **Tentar de novo** e **Configurações do navegador**, que abre [Configurações → Navegador](/settings?s=browser).
 
 ### A barra e a caixa
 
-Uma barra corre pelo alto da página. À esquerda, sobre a coluna de abas, ficam o logotipo do app, **Nova aba** (+) e **Ocultar abas** (o mesmo que Ctrl+B), que recolhe a coluna de abas até que **Mostrar abas** a traga de volta. O restante da barra é para a página em que você está:
+**Nova aba** fica no topo da coluna de abas. **Ocultar abas** (Ctrl+B) recolhe a coluna e **Mostrar abas** a exibe de novo. **Buscar no Hydor** fica na ponta direita da barra. Em uma janela estreita, clique em **Mais ações** na barra de endereço para ver as ferramentas da página.
 
 - **Voltar**, **Avançar**, **Recarregar** e **Início** ficam à esquerda da caixa. Enquanto uma página carrega, Recarregar vira **Parar**. **Início** abre a sua página inicial na aba em que você está, como **Nova aba** faz em uma nova.
-- **A caixa** no meio é a barra de endereço.
+- Na barra de endereço, **Ir** abre um endereço ou pesquisa palavras. Com **Pesquisa**, você pode pesquisar até mesmo um endereço. Em um site, escolha **Perguntar** para tirar uma dúvida sobre a página ou **Delegar** para que um agente trabalhe em uma aba própria. Digite o pedido e pressione Enter. O seletor volta para **Ir**.
   - Em repouso, ela mostra o endereço da página como o site dela, com o resto do endereço em uma cor mais clara, e o lembrete **Ctrl+L**. Clique nela, ou pressione Ctrl+L, e ela mostra o endereço inteiro para você alterar. O que você digita ali permanece enquanto você está em outro app; um clique na página recoloca o endereço.
   - Digite um endereço, com ou sem https:// (`example.com`, `localhost:3000`, `192.168.1.5`, um endereço `file://`), e pressione Enter para abri-lo.
   - Qualquer outra coisa que você digitar é pesquisada com o seu mecanismo de busca (Google no início; veja [Configurações do navegador](/guide/web#browser-settings)). Um atalho como `yt` e um espaço antes das suas palavras pesquisa esse site em vez disso (veja [Sugestões](/guide/web#suggestions)).
@@ -491,7 +494,7 @@ A coluna à esquerda da página lista, de cima para baixo (**Ocultar abas**, ou 
   - Ctrl+clique (⌘+clique no Mac) ou Shift+clique escolhe linhas para [perguntar sobre várias abas](/guide/web#ask-about-several-tabs). Clique com o botão direito em uma linha, ou pressione o **⋯** dela, para abrir o menu da aba (veja [Grupos de abas e o menu da aba](/guide/web#tab-groups-and-the-tab-menu)).
   - As abas que você coloca em um grupo ficam sob o cabeçalho do grupo, e o botão de brilhos no fim do rótulo **Abas** agrupa suas abas com IA.
   - Uma aba que toca som mostra um alto-falante: clique nele para silenciar a aba e de novo para ouvir. Uma aba silenciada mantém o alto-falante.
-  - **Nova aba**, no fim, abre a sua página inicial. Fechar a última aba deixa uma em branco.
+  - **Nova aba** abre sua página inicial. Clique em **+** ao lado do nome de um grupo para abrir uma aba nele. Ao fechar a última aba, fica uma em branco.
 - **Ler depois**, abaixo das abas: as páginas que você deixou de lado (veja [Ler depois](/guide/web#read-later)), das mais novas às mais antigas, cada uma com o ícone e o título, e o número das que esperam.
   - Fica recolhida enquanto nada espera; a seta a abre. Clique em uma linha para abrir essa página em uma nova aba.
   - Aponte para uma linha para ver **Marcar como lida** (ela sai da lista) e **Remover**.
@@ -2004,13 +2007,15 @@ Enquanto um agente trabalha, um brilho contorna as bordas da sua tela, em todos 
 
 O agente move o seu próprio ponteiro do mouse, que é pequeno e fácil de perder. Por isso, enquanto ele trabalha, um anel grande com um halo suave, nas cores do brilho, circunda o ponteiro, com uma etiqueta **Agente** ao lado:
 
-- o ponteiro desliza até cada lugar em um quarto de segundo em vez de pular para lá, e o anel o acompanha, para que seus olhos possam seguir;
+- O ponteiro desliza brevemente até o destino, acompanhado pelo anel.
 - onde ele clica, uma ondulação se espalha (tracejada para o clique com o botão direito, duas para o duplo clique), e enquanto ele segura o botão (um arrasto), o anel se aperta e segue o arrasto;
 - as palavras que ele digita e as teclas que ele aperta (Ctrl+S, Enter) aparecem ao lado da etiqueta por um instante, e uma rolagem mostra o sentido com setas.
 
 O anel faz parte do brilho: os cliques passam por ele, ele nunca captura o teclado, as capturas de tela do agente nunca o mostram, e no Linux ele exige um desktop que componha as janelas.
 
-Cada passo aparece na conversa como uma linha com uma pequena imagem da tela depois dele: clique na imagem para vê-la grande, e na linha para ver a resposta completa do agente.
+Para ações previsíveis, como clicar em um campo e digitar nele, basta uma captura no final. Se o Hydor não conseguir confirmar qual aplicativo foi aberto, ele para antes da próxima ação.
+
+Cada passo aparece na conversa como uma linha com uma pequena imagem da tela depois dele: clique na imagem para vê-la grande, e na linha para ver a resposta completa do agente. As linhas também abrem pelo teclado; quando há várias ações, mostram a quantidade.
 
 - Aberta, a imagem marca onde o passo agiu: um anel onde ele clicou (dois para um duplo clique, tracejado para um clique com o botão direito), uma linha ao longo de um arrasto, uma seta onde ele rolou, numerados quando o passo fez várias coisas.
 - O app guarda as imagens dos últimos 200 passos de cada sessão; as das sessões sem uso há um mês são apagadas.
@@ -2057,14 +2062,14 @@ Stop também espera que um botão mantido pressionado entre chamadas de ferramen
 - "Como verifico se minhas senhas salvas apareceram em algum vazamento de dados?" (**Verificar vazamentos** no painel **Senhas**; os agentes nunca veem suas senhas, então apertar o botão é com você)
 - "Pare de me perguntar antes de os agentes pressionarem Enviar ou Excluir em sites onde eles estão conectados." (é em Configurações → Navegador → Perguntar antes de enviar em sites com login; ative de novo do mesmo jeito)
 - "O navegador dos meus agentes é o do próprio app desktop ou um Chromium?"
-- "Como dou a um agente a página que estou vendo na página Navegador?" (**Perguntar sobre esta página** dá a ele uma cópia; **Fazer** em Perguntar dá a ele uma aba própria nessa página)
+- "Como faço uma pergunta sobre a página sem deixar um agente usá-la?" (Escolha **Perguntar** na barra de endereço e digite sua pergunta. O agente recebe uma cópia da página. Com **Delegar**, ele recebe uma aba própria.)
 - "Peça a um agente para preencher o formulário desta página para mim." (**Perguntar** na barra e depois **Fazer**; ele recebe uma aba própria, conectado como você nesse site, e pergunta antes de enviar)
 - "Como pesquiso no YouTube ou na Wikipédia direto da barra de endereço?" (um atalho de pesquisa: digite `yt` ou `wiki`, um espaço e suas palavras; em **Configurações do navegador** → **Atalhos de pesquisa** você adiciona os seus)
 - "Deixe as páginas da web maiores por padrão e desative o corretor ortográfico." (**Configurações do navegador** → **Páginas** → **Zoom da página** e **Verificar ortografia**)
 - "Deixe mais larga a coluna ao lado da página." (arraste a borda esquerda dela; um clique duplo devolve a largura original)
 - "A quais teclas meu navegador responde?" (**Menu** → **Atalhos de teclado**)
 - "Adicione example.org/reports à minha barra de favoritos, em uma pasta chamada Trabalho."
-- "Como mudo o mecanismo de busca ou a página inicial do meu navegador?" (é em **Menu** → **Configurações** na página Navegador: é com você, os agentes não podem mudar)
+- "Como mudo a página inicial que o Hydor às vezes carrega em segundo plano depois que entro no app?" (No **Navegador**, vá a **Menu** → **Configurações** para mudar sua página inicial ou seu mecanismo de busca. Os agentes não podem mudar nenhuma dessas configurações.)
 - "Como permito anúncios em um site no meu navegador?" (a chave **Bloquear anúncios neste site** do escudo, desligada)
 - "Como limpo meu histórico de navegação e os cookies?" (**Configurações do navegador** → **Limpar dados de navegação**; o período vale para o histórico, a lista de downloads guardada com ele e as conversas com IA, não para cookies e arquivos em cache)
 - "Por que a barra de endereço sugere uma página que visitei e que não tem nenhuma das palavras que digitei?" (com a busca por significado ativada, ela também oferece páginas sobre o que você digitou)
@@ -2183,3 +2188,5 @@ Ao mudar para um painel do navegador transmitido, o Hydor espera brevemente que 
 Se você digitar outro endereço depois que uma página carregar, a página carregada fica no histórico mesmo que sua atualização visual ainda esteja pendente. As abas privadas continuam sem guardar histórico.
 
 - A página anterior desaparece do histórico se eu digitar outro endereço rapidamente?
+
+- “Preencha o formulário da biblioteca em um passo agrupado; vou acompanhar.”

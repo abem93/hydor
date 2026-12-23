@@ -2,7 +2,7 @@
 
 Status: standalone macOS candidate built with its own Node, tmux, server and production dependencies. Not install-ready: normal managed startup is gated and live data handoff is unverified.
 
-Current installed comparison: Electron0.162.0; immutable upstream source assessment has50 commits/802 changed files from the pinned0.156.0 base. Data compatibility remains unproven, including the new sessions.acp_agent column and run recovery behavior. No upstream candidate code was applied. The624516d8 review archive passes clean Linux build/types/50 selected suites and six native generated-data scenarios; full parity and live handoff remain open.
+Integration candidate: pinned original-upstream0.162.0 (`cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8`) is staged in a separate feature worktree, with67 conflict paths reconciled. This is not a release promotion or installation. The published0.156 checkpoint439f96003 passes754/754 default Linux suites and7 packaged scenarios; its exact archive remains retained. This integration passes focused native-policy, completion/parent, attribution/account, app-run recovery, guide and search checks, with zero root npm advisories. Complete integration Linux/native acceptance, generated old-schema migration/rollback compatibility, screenshots, physical/provider/iPad acceptance and human recovery/idle handoff remain required. Original app, data, vault and reviews remain untouched.
 
 | Area | Required evidence | Status |
 |---|---|---|

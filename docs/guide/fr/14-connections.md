@@ -68,6 +68,8 @@ Quelques exemples de ce que vous y trouverez :
 - **IA et vie quotidienne** : Hugging Face, Zapier, AllTrails, Kiwi.com, trivago, Strava.
 - **Sur cet ordinateur** : Fichiers sur cet ordinateur (les dossiers que vous choisissez), Git, Heure et un graphe de mémoire.
 
+Pour développer des jeux, connectez chaque éditeur via sa propre passerelle. Godot permet d’inspecter les nœuds d’une scène, Unity de lire la console, Unreal Engine de lister les acteurs d’un niveau et Blender d’examiner un modèle. Meshy génère des modèles 3D et PixelLab des images en pixel art et des animations. Activez les outils de génération dont vous avez besoin. La génération peut consommer des crédits.
+
 Quand aucun service ne correspond, la page affiche **Aucun service ne correspond**. Vous pouvez ajouter le service vous-même : voir [Ajouter un service au marketplace](/guide/connections#add-a-service-to-the-marketplace). De nouveaux services arrivent avec les mises à jour de l’app.
 
 ## Connecter un service
@@ -603,6 +605,7 @@ Hydor demande à Claude Code la liste des plugins au plus toutes les 10 minutes,
 
 Les agents peuvent faire tout cela pour vous, avec votre accord sur une carte. Ils ne saisissent jamais la valeur d’une clé dans l’app : pour une clé ou une connexion, ils affichent la carte où vous la saisissez.
 
+- « Teste ma connexion à Unity et lis les dernières erreurs de la console. »
 - « Quels comptes sont connectés ? Teste Notion et dis-moi si ça fonctionne. »
 - « Trouve les e-mails non lus de cette semaine de mon propriétaire et résume-les. »
 - « Rédige une réponse au dernier e-mail d’Anna disant que je peux la rencontrer jeudi, et enregistre-la dans mes Brouillons. »

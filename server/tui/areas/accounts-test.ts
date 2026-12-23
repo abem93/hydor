@@ -30,7 +30,7 @@ const accountsAnswer = {
     { id: 'acc1', agent: 'claude', name: 'Personal', status: { agent: 'claude', loggedIn: true, email: 'me@home.example' } },
     { id: 'acc2', agent: 'codex', name: 'Personal', status: { agent: 'codex', loggedIn: false } },
   ],
-  apiKeys: { own: true, acc1: false },
+  apiKeys: { own: true, acc1: false, 'codex:own': true, acc2: false },
 };
 // Claude Code picks Personal; Codex has no pick (Automatic: each new session starts on an account with usage left).
 const routes = { 'GET /api/accounts': accountsAnswer, 'GET /api/bootstrap': { start: { runs: { claude: { account: 'acc1' }, codex: { account: '' } } } } };
@@ -94,12 +94,13 @@ test('show: the program, who is signed in, whether new sessions use it, usage, t
   assert.match(a.out, /^New sessions +● start with it$/m);
   assert.match(a.out, /^API key +none$/m);
   assert.match(a.out, /At its limit \(Week\), lifts in 2 days/);
-  // Codex has no API key; the usage that cannot be read says so. Nothing picked for it: Automatic.
+  // Codex has an API key; the usage that cannot be read says so. Nothing picked for it: Automatic.
   const c = await run(conn, ['accounts', 'info', 'codex']);
   assert.match(c.out, /^New sessions +start on an account with usage left, this one or another \(hydor accounts use codex picks this one\)$/m);
   assert.match(c.out, /^State +Not signed in$/m);
-  assert.match(c.out, /^API key +not used by Codex$/m);
-  assert.doesNotMatch(c.out, /^API credit/m);
+  assert.match(c.out, /^API key +saved \(API credit/m);
+  assert.match(c.out, /^API credit +off$/m);
+  assert.match((await run(conn, ['accounts', 'show', 'acc2'])).out, /^API key +none$/m);
   assert.match(c.out, /Not signed in/);
   // By id, by email, picked on a terminal; --json has it all.
   assert.match((await run(conn, ['accounts', 'show', 'acc1'])).out, /^Personal · Claude Code$/m);

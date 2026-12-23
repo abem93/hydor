@@ -55,12 +55,15 @@ Um plugin que precisa de outros plugins os traz junto: eles são adicionados pri
 | --- | --- | --- |
 | **Áudio e vídeo** | Converte, corta, junta, comprime e inspeciona áudio e vídeo, extrai o som, nivela o volume de um podcast, encurta pausas longas, corta uma gravação a partir de uma lista das partes a manter, faz clipes verticais, GIFs e miniaturas, adiciona legendas e baixa mídia que você tem o direito de baixar. | ffmpeg neste computador (a página dele diz como obter). Instala o yt-dlp em um ambiente próprio. |
 | **Ebooks** | Lê os detalhes, o sumário e o texto de um EPUB, cria um EPUB válido com capa e sumário a partir de um manuscrito em Markdown ou HTML, e verifica ou repara um antes de ele ir para o Kindle, o Apple Books ou o Kobo. | Instala os pacotes Python de que precisa em um ambiente próprio. Com o EPUBCheck neste computador, também executa a verificação usada pelas lojas e, com o pandoc, aceita também arquivos do Word. |
+| **Game development** | Verifica, testa e compila projetos de jogos locais. Exporta folhas de sprites com o Aseprite e mapas com o Tiled. | Python 3.9 ou posterior. Para executar ferramentas nativas, você precisa de Linux ou macOS e do comando da ferramenta que vai usar. |
 | **Documentação de bibliotecas** | Documentação atual e exemplos de código de bibliotecas e frameworks de programação, do serviço do Context7, para que os agentes escrevam código para a versão que você usa. | Nada é instalado; as perguntas vão para o Context7. |
 | **Gravações de reuniões** | Transforma a gravação de uma reunião, chamada ou entrevista em anotações: um resumo, decisões, itens de ação com responsáveis e datas, perguntas em aberto e um e-mail de acompanhamento, cada um com o momento em que foi dito. | Traz junto o **Fala em texto**. |
 | **Python para dados** | Um Python próprio com pandas, NumPy, SciPy, Matplotlib, openpyxl e PyArrow, para analisar tabelas e fazer gráficos sem instalar nada no seu próprio Python. | Um ambiente Python próprio. |
 | **Fala em texto** | Transforma gravações, notas de voz e vídeos em texto e legendas neste computador, com o Whisper, em cerca de 100 idiomas. | Traz junto o **Áudio e vídeo**; seus modelos são baixados uma vez, na primeira vez que cada um é usado. Veja abaixo sobre a placa de vídeo. |
 | **Bancos de dados SQLite** | Ferramentas para olhar dentro de bancos de dados SQLite, consultá-los com segurança, alterá-los de uma só vez e levar dados de e para arquivos CSV. | Apenas o Python 3. |
 | **Texto de imagens** | Lê o texto em imagens, fotos de documentos, capturas de tela, recibos e PDFs escaneados, neste computador. | Veja abaixo sobre a placa de vídeo. |
+
+O plugin **Game development** vem ativado por padrão. Suas habilidades ficam disponíveis automaticamente para os agentes. Ao iniciar o agente, o Hydor carrega as ferramentas MCP do plugin se você pediu ao agente para criar um jogo ou se o Hydor identificou o projeto atual como um projeto de jogo. Se você desativar ou remover o plugin em **Plugins**, o Hydor mantém sua escolha. Conectar um editor ou um serviço pago é uma etapa separada e opcional.
 
 **Fala em texto** e **Texto de imagens** usam a placa de vídeo quando há uma e, caso contrário, a CPU:
 
@@ -227,6 +230,7 @@ Chaves nunca ficam em um plugin: o plugin informa os nomes das chaves de que pre
 
 ## Pergunte a um agente
 
+- “Use o Game development para executar a cena principal do meu projeto Godot e me diga se ela inicia.”
 - "Quais plugins eu tenho e o que cada um oferece aos agentes?"
 - "Adicione o plugin Speech to text e transcreva ~/Recordings/standup.m4a."
 - "Desative o plugin Library docs."

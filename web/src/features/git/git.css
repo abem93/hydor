@@ -1,0 +1,126 @@
+/* Only the docked repository is resizable. Leave room for file names beside the checkboxes and menus. */
+.git-nav {
+  container: git-nav / inline-size;
+}
+@container git-nav (width < 248px) {
+  .git-sync-actions {
+    min-width: 0;
+  }
+  .git-sync-actions > button:not(:last-child),
+  .git-commit-actions button {
+    flex-basis: auto;
+    max-width: 100%;
+    min-height: 32px;
+    height: auto;
+    padding: 4px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  [data-git-file] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0;
+  }
+  /* The line counts or binary label get their own line. */
+  [data-git-file] > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Keep every Git view within reach on narrow screens, including longer translations. */
+.git-toolbar {
+  container-type: inline-size;
+}
+.git-toolbar [role="radiogroup"] {
+  flex-wrap: nowrap;
+  overflow: clip;
+  overflow-clip-margin: 2px;
+  min-width: 0;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+}
+.git-toolbar [data-seg] {
+  min-width: 0;
+}
+.git-toolbar [data-seg] > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.git-toolbar [aria-checked="true"] {
+  color: var(--accent);
+}
+.git-toolbar [data-seg] > svg {
+  flex-shrink: 0;
+}
+@container (width < 550px) {
+  .git-toolbar [data-seg] {
+    padding-inline: 8px;
+    height: 34px;
+    font-size: 12px;
+  }
+  .git-toolbar [data-seg] > svg {
+    display: none;
+  }
+}
+@container (width < 364px) {
+  .git-toolbar [data-seg] {
+    padding-inline: 10px;
+  }
+  .git-toolbar [data-seg] > svg {
+    display: block;
+  }
+  .git-toolbar [aria-checked="false"] {
+    flex-shrink: 0;
+  }
+  .git-toolbar [aria-checked="false"] > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+
+/* Keep long code lines in the file card and leave room for both line numbers. */
+.git-workspace .diff {
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.git-workspace .diff table {
+  min-width: 0;
+}
+.git-workspace .diff td {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.git-workspace .diff td.ln,
+.git-workspace .diff td.sign {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.git-workspace .diff tr.hunk td {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  font-size: 12px;
+  padding: 6px 10px;
+}
+.git-workspace .diff tr.add td:first-child,
+.git-workspace .diff td.ln.add {
+  box-shadow: inset 3px 0 var(--add);
+}
+.git-workspace .diff tr.del td:first-child,
+.git-workspace .diff td.ln.del {
+  box-shadow: inset 3px 0 var(--del);
+}
+@media (max-width: 767px) {
+  .git-workspace .diff {
+    font-size: 11.5px;
+    line-height: 1.65;
+  }
+  .git-workspace .diff td.ln {
+    min-width: 2em;
+    padding-inline: 4px;
+  }
+  .git-workspace .diff td.sign {
+    padding-inline: 3px;
+  }
+}

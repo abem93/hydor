@@ -445,6 +445,14 @@ test('Meeting notes: due dates come as YYYY-MM-DD from a model reading Greek not
   assert.deepEqual([q.base, q.weekday], ['2026-11-21', 'Saturday'], 'no date: today');
 });
 
+test('A short excerpt of a long file still needs a coverage warning', async () => {
+  const file = 'lease.pdf · PDF · 12 pages · lines 1–2 of 500\n\n1\tRent\n2\tTerms\n… (498 more lines: read on with offset=3)';
+  const excerpt = await program('explain-contract', 'clauses', { file });
+  assert.equal(excerpt.cut, true);
+  assert.match(String(excerpt.cut_note), /part of the file/);
+  assert.doesNotMatch(String(excerpt.whole), /more lines/);
+});
+
 test('Explain a contract: clauses start at §, “Άρθρο”, “Article”, “Artikel”, “第…条” and the usual numbers; a contract too long says so to the reader, in their language', async () => {
   const contract = (heads: string[]) => heads.flatMap((h) => [`${h} Titel`, 'x'.repeat(4000)]).join('\n');
   for (const heads of [['§ 1', '§ 2', '§ 3'], ['Άρθρο 1', 'Άρθρο 2', 'Άρθρο 3'], ['Article 1', 'Article 2', 'Article 3'], ['Artikel 1', 'Artikel 2', 'Artikel 3'], ['第1条', '第2条', '第3条'], ['1.', '2.', '3.'], ['Artículo 1', 'Artículo 2', 'Artículo 3']]) {

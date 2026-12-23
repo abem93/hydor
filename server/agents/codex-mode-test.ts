@@ -2,7 +2,7 @@
 //   OUTDIR=dist/dev node scripts/build-server.mjs server/agents/codex-mode-test.ts && DATA_DIR=/tmp/hydor-test-perm node dist/dev/codex-mode-test.js
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
-import { CodexLive } from './codex.ts';
+import { CodexLive, codexSpec } from './codex.ts';
 
 const make = (mode = 'auto') => {
   const written: any[] = [];
@@ -29,6 +29,40 @@ const rulesBy = (asked: any[] = []) => ({
 const command = (id: number, cmd: string) => ({ id, method: 'item/commandExecution/requestApproval', params: { itemId: `c${id}`, command: cmd } });
 
 const tests: [string, () => void | Promise<void>][] = [
+  [
+    'API credit uses only an isolated login, before resuming the same OpenAI thread',
+    async () => {
+      const opts = { cwd: '/test', threadId: 'existing' };
+      const env = { CODEX_HOME: '/test/codex', OPENAI_API_KEY: 'from-shell', OPENAI_BASE_URL: 'https://example.org' };
+      assert.deepEqual(codexSpec(opts, env).args, ['app-server']);
+      const spec = codexSpec(opts, env, true);
+      assert.equal(spec.env.CODEX_HOME, env.CODEX_HOME);
+      assert.ok(!JSON.stringify(spec).includes('from-shell'));
+      assert.ok(spec.args.includes('cli_auth_credentials_store="ephemeral"'));
+      const config = { cli_auth_credentials_store: 'ephemeral', model_provider: 'openai', openai_base_url: 'https://api.openai.com/v1' };
+      const calls: any[] = [];
+      const boot = async (settings: object, key?: string) => {
+        calls.length = 0;
+        const runner = new EventEmitter() as any;
+        const live = new CodexLive(runner, opts);
+        runner.writeLine = (m: any) => {
+          calls.push(m);
+          const result = { 'config/read': { config: settings }, 'account/login/start': { type: 'apiKey' }, 'thread/resume': { thread: { id: opts.threadId }, modelProvider: 'openai' } }[m.method as string] ?? {};
+          if (m.id) queueMicrotask(() => runner.emit('line', JSON.stringify({ id: m.id, result }), false));
+        };
+        await live.boot(key);
+      };
+      await boot(config, 'test-credit-key');
+      assert.deepEqual(calls.filter((c) => JSON.stringify(c).includes('test-credit-key')).map((c) => c.method), ['account/login/start']);
+      assert.ok(calls.findIndex((c) => c.method === 'account/login/start') < calls.findIndex((c) => c.method === 'thread/resume'));
+      for (const unsafe of [{}, { ...config, cli_auth_credentials_store: 'file' }, { ...config, openai_base_url: env.OPENAI_BASE_URL }]) {
+        await assert.rejects(boot(unsafe, 'test-credit-key'), /isolate API credit/);
+        assert.ok(!calls.some((c) => c.method === 'account/login/start'));
+      }
+      await boot({});
+      assert.ok(!calls.some((c) => c.method === 'account/login/start'));
+    },
+  ],
   [
     'rules without the hook: a Block declines, an Ask is a card naming its rule that Full access does not answer, an Allow accepts',
     async () => {

@@ -573,6 +573,37 @@ try {
   }
 }
 
+// Codex can report a plan change in limits before its saved sign-in catches up.
+{
+  const codex = new CodexControl();
+  const account = { email: 'me@example.com', planType: 'prolite', type: 'chatgpt' };
+  let limits: object | null = { rateLimits: { planType: 'unknown' } };
+  (codex as any).call = async (method: string) => {
+    if (method === 'account/read') return { account };
+    if (method === 'account/rateLimits/read') {
+      if (!limits) throw new Error('network');
+      return limits;
+    }
+    return null;
+  };
+  assert.equal((await codex.usage()).account?.plan, 'prolite', 'unknown plan falls back to the sign-in');
+  limits = { rateLimits: { planType: 'pro' }, rateLimitsByLimitId: { codex: { limitId: 'codex' } } };
+  const upgraded = await codex.usage();
+  assert.equal(upgraded.account?.plan, 'pro', 'limits override the stale sign-in');
+  assert.equal((await codex.account()).plan, 'pro', 'Settings agrees with Usage');
+  limits = null;
+  assert.equal((await codex.usage()).account?.plan, 'pro', 'a failed read keeps the last plan');
+  account.planType = 'plus';
+  assert.equal((await codex.account()).plan, 'plus', 'a changed sign-in supersedes the cached plan');
+  account.planType = 'prolite';
+  account.email = 'other@example.com';
+  assert.equal((await codex.usage()).account?.plan, 'prolite', 'another account uses its own plan');
+
+  const merged = mergeCodexSnapshot(upgraded, { limitId: 'codex', planType: 'plus' });
+  assert.equal(merged?.account?.plan, 'plus', 'a live snapshot can lower the plan too');
+  assert.equal(upgraded.account?.plan, 'pro', 'snapshot merge leaves the previous report intact');
+}
+
 // CodexControl: no account is a signed-out reading, unless its model provider needs no sign-in.
 {
   const answer: { account: { email?: string; planType?: string; type?: string } | null; requiresOpenaiAuth?: boolean } = { account: null, requiresOpenaiAuth: true };
@@ -629,8 +660,19 @@ try {
   assert.equal(codex.lastUsage?.signedOut, true);
 
   // Signed in from Codex's own sign-in flow: what was read while signed out is dropped.
+  let offered = 'gpt-5.6-luna';
+  (codex as any).call = async (method: string) => {
+    assert.equal(method, 'model/list');
+    return { data: [{ model: offered }] };
+  };
+  assert.equal((await codex.models())[0].value, offered);
+  offered = 'gpt-6.2-sol';
   (codex as any).onNotification('account/login/completed', { success: true });
   assert.equal(codex.lastUsage, null);
+  assert.equal((await codex.models())[0].value, offered, 'sign-in replaces the signed-out catalog');
+  offered = 'gpt-6.3-astra';
+  (codex as any).onNotification('account/updated', {});
+  assert.equal((await codex.models())[0].value, offered, 'a changed account gets its own models');
   // A live rate-limit snapshot has nothing to merge into while signed out (null), as before any reading.
   const snap = { limitId: 'codex', primary: { usedPercent: 50, windowDurationMins: 300, resetsAt: 1_900_000_000 } };
   assert.equal(mergeCodexSnapshot({ agent: 'codex', ok: false, signedOut: true, error: 'Not signed in', fetchedAt: 1, windows: [] }, snap), null);

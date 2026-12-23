@@ -229,13 +229,29 @@ export default ({ sleep, main, around, last, button, anyButton, chip, bottomOf }
   const blogOf = (ctx) => `${ctx.home}/code/blog`;
   /** Beside the places on the Files page: the folder, the file, the search. */
   const right = async (p, height) => {
-    const m = await main(p);
-    return { x: m.x + 232, y: 56, width: m.width - 232, height: Math.min(height ?? m.height - 56, m.height - 56) };
+    const tabs = await p.box('.files-tabs');
+    return { x: tabs.x, y: tabs.y, width: tabs.width, height: Math.min(height ?? p.size.height, p.size.height - tabs.y) };
   };
   /** The System pages as they would show a made-up computer, and what Preview shows (a small web server of the demo). */
   const fakeSystem = async (p, ctx) => {
     startDevServer();
     await p.route(/\/api\/system(\?|$)/, async (req) => (req.method === 'GET' ? { json: { info: FAKE_INFO(), history: fakeSamples(300, Date.now()) } } : null));
+    // Match before the demo's catch-all /sessions/:key route.
+    p.routes.unshift({ test: /\/api\/sessions\/resources(\?|$)/, handler: async () => ({
+      json: {
+        measured: true, support: { ok: true }, limits: {},
+        sessions: [
+          { key: ctx.sessions.pretrain.key, agent: 'claude', title: 'Pretraining for long queries', cpu: 46.2, memory: 1.8 * GB, procs: 7 },
+          { key: ctx.sessions.checkout.key, agent: 'claude', title: 'Fix the checkout tests', cpu: 12.3, memory: 690 * 2 ** 20, procs: 3 },
+        ],
+      },
+    }) });
+    await p.route(/\/api\/terminals(\?|$)/, async () => ({
+      json: { terminals: [
+        { id: 'shop', name: 'Shop API', cwd: ctx.sessions.checkout.cwd, command: 'bash', createdAt: Date.now() - 16 * 60_000, attached: 0 },
+        { id: 'training', name: 'Model evaluation', cwd: ctx.sessions.pretrain.cwd, command: 'bash', createdAt: Date.now() - 83 * 60_000, attached: 0 },
+      ] },
+    }));
     await p.route(/\/api\/preview(\?|$)/, async (req) =>
       req.method === 'GET'
         ? {
@@ -289,7 +305,7 @@ export default ({ sleep, main, around, last, button, anyButton, chip, bottomOf }
     shot('files-git-table', fileAt('Documents/orders.jsonl'), { settle: 3500, clip: (p) => right(p) }),
     shot('files-git-search', (ctx) => `/search?q=discount&in=${encodeURIComponent(shopOf(ctx))}`, { settle: 3000, clip: (p) => right(p, 410) }),
     shot('files-git-notebook', fileAt('code/analysis/orders-by-region.ipynb'), { settle: 3500, clip: (p) => right(p, 500) }),
-    shot('files-git-repos', gitAt(), { clip: async (p) => ({ ...(await main(p)), height: 275, width: 800 }) }),
+    shot('files-git-repos', gitAt(), { clip: async (p) => ({ ...(await main(p)), height: 290 }) }),
     shot('files-git-sync', gitAt('branches'), {
       async prepare(p) {
         await p.click('button[aria-label="More"]', { wait: 700 });
@@ -303,7 +319,7 @@ export default ({ sleep, main, around, last, button, anyButton, chip, bottomOf }
         await p.type('Round the total once, after the discount and tax');
         await sleep(300);
       },
-      clip: async () => ({ x: 304, y: 164, width: 340, height: 476 }),
+      clip: (p) => around(p, ['aside[aria-label="Repository"]'], 0),
     }),
     shot('files-git-history', gitAt('history'), {
       height: 640,
@@ -327,14 +343,25 @@ export default ({ sleep, main, around, last, button, anyButton, chip, bottomOf }
       settle: 3500,
       async prepare(p, ctx) {
         // The shell's prompt is this computer's (user, host, folder): give it the demo's own, and show what Alex would.
-        await p.click('.xterm, [class*="xterm"]', { wait: 400 });
+        const active = '.term-tabs [role="tab"][aria-selected="true"]';
+        for (const name of ['Tests', 'Shop API']) {
+          if (name === 'Shop API') await p.click('.term-new', { wait: 1200 });
+          await p.eval(`document.querySelector('${active}').focus()`);
+          await p.key('F2', 'F2', 113);
+          await sleep(300);
+          await p.type(name);
+          await p.key('Enter', 'Enter', 13);
+          await sleep(500);
+        }
+        await p.click('[role="tabpanel"]:not([hidden]) .xterm', { wait: 400 });
         await p.type(`cd ${ctx.home}/code/shop-api && PS1='alex@laptop:~/code/shop-api$ ' && clear && git status -sb && git log --oneline -4`);
         await p.key('Enter', 'Enter', 13);
         await sleep(1800);
+        await p.eval("document.querySelector('.term-host')?.replaceChildren('laptop')");
       },
       clip: async (p) => ({ ...(await main(p)), height: 300 }),
     }),
-    systemShot('files-git-overview', '/system', { height: 640, clip: async (p) => ({ ...(await main(p)), height: 430 }) }),
+    systemShot('files-git-overview', '/system', { height: 950, clip: async (p) => ({ ...(await main(p)), height: 790 }) }),
     systemShot('files-git-preview', '/preview?port=8842', { height: 700, settle: 5000, clip: (p) => main(p) }),
     systemShot('files-git-monitor', '/system/monitor', { height: 1500, clip: async (p) => ({ ...(await main(p)), height: 922 }) }),
   ];

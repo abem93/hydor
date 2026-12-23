@@ -44,6 +44,7 @@ const TRIP: AppUi = {
       title: 'Your trip',
       blocks: [
         { element: 'trip-hero' },
+        { title: 'Closures and works', element: 'list', data: 'result.closures', if: 'result.closures' },
         { element: 'pace-switch' },
         { title: 'The plan', text: '{{result.overview}}', width: 'two-thirds' },
         { title: 'Day by day', element: 'day-row', data: 'result.days', each: true, width: 'third', empty: 'No days planned' },
@@ -137,7 +138,7 @@ h3 { margin: 0 0 6px; font-size: 13px; color: var(--n-muted); } p { margin: 0 0 
   <p class="when">{{inputs.start|date}}{{#result.days|last}} – {{date|date}}{{/result.days}}</p>
   <div class="stats">
     <div class="stat"><b>{{result.days|count}}</b><span>days planned</span></div>
-    {{#result.budget|where:item=Total|first}}<div class="stat"><b>{{estimate|split: (|first|short:22}}</b><span>estimated in all</span></div>{{/result.budget}}
+    {{#result.budget|where:item=Total|first}}<div class="stat cost"><b>{{estimate|split: (|first|short:22}}</b><span>estimated in all</span></div>{{/result.budget}}
     <div class="stat"><b>{{result.book_ahead|count}}</b><span>to book ahead</span></div>
   </div>
 </header>`,
@@ -149,6 +150,12 @@ h1 { margin: 4px 0 2px !important; font-size: 30px !important; letter-spacing: -
 .when { margin: 0 0 16px; color: var(--n-muted); }
 ${STATS_CSS}
 .stat { background: color-mix(in srgb, var(--n-card) 85%, transparent); }
+@media (max-width: 480px) {
+  .hero { padding: 15px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .cost { grid-column: 1 / -1; grid-row: 1; }
+  .stat { padding: 9px 11px; }
+}
 `,
     },
     'pace-switch': {
@@ -320,12 +327,21 @@ export const HERO_CSS = String.raw`
 .hero h1 { margin: 6px 0 4px !important; font-size: 24px !important; line-height: 1.25 !important; letter-spacing: -.015em; }
 .sub { margin: 0; color: var(--n-muted); font-size: 14px; }
 .hero .stats { margin-top: 16px; }
+.hero .stats .stat { border: 0; background: var(--n-card); }
+@media (max-width: 520px) {
+  .hero { padding: 14px; }
+  .hero h1 { font-size: 20px !important; }
+  .hero .stats { gap: 6px; margin-top: 12px; }
+  .hero .stats .stat { padding: 9px; }
+}
 `;
 
 /** Small rounded labels, and a row of them to pick one from (data-event on each). */
 export const CHIPS_CSS = String.raw`
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--n-line); border-radius: 999px; background: var(--n-card); color: var(--n-muted); font: inherit; font-size: 13px; line-height: 1.3; }
+button.chip { min-height: 34px; overflow-wrap: anywhere; text-align: left; }
+@media (pointer: coarse) { button.chip { min-height: 42px; } }
 button.chip:hover { color: var(--n-fg); border-color: var(--n-accent); }
 .chip.on { border-color: var(--n-accent); background: var(--n-accent-soft); color: var(--n-accent); font-weight: 600; }
 `;
@@ -342,6 +358,7 @@ const RESEARCH: AppUi = {
         { title: 'The answer', text: '{{result.summary}}', width: 'two-thirds' },
         { title: 'How sure it is', element: 'confidence', width: 'third', if: 'result.confidence' },
         { title: 'Key findings', element: 'finding', data: 'result.key_findings', each: true, empty: 'No findings' },
+        { title: 'Sources', element: 'source', data: 'result.sources', limit: 3, each: true, layout: 'grid', if: 'result.sources' },
       ],
     },
     {
@@ -493,7 +510,7 @@ const COMPARE: AppUi = {
   {{#result.pick}}{{#result.comparison|where:product=$result.pick|first}}{{#picture}}<img class="ph" src="{{picture}}" alt="">{{/picture}}{{/result.comparison}}{{/result.pick}}
   <p class="kicker">{{#result.comparison|count|is:1}}The only one compared{{/result.comparison}}{{^result.comparison|count|is:1}}🏆 The pick{{/result.comparison}}</p>
   {{#result.pick}}<h1>{{result.pick}}</h1><p class="lead">{{result.recommendation}}</p>{{/result.pick}}{{^result.pick}}<h1>{{result.recommendation}}</h1>{{/result.pick}}
-  {{#result.pick}}{{#result.comparison|where:product=$result.pick|first}}<div class="facts">{{#price}}<span class="pricebox"><span class="price">{{price}}</span>{{#shop}}<span class="shop">Seen at {{shop}}</span>{{/shop}}</span>{{/price}}{{#score}}<span class="chip">{{score}}/100 for what matters to you</span>{{/score}}{{#best_for}}<span class="for">Best for {{best_for}}</span>{{/best_for}}{{#link}}<a class="n-btn n-primary" href="{{link}}" target="_blank" rel="noopener noreferrer">See it ↗</a>{{/link}}</div>{{/result.comparison}}{{/result.pick}}
+  {{#result.pick}}{{#result.comparison|where:product=$result.pick|first}}<div class="facts">{{#price}}<span class="pricebox"><span class="price">{{price}}</span>{{#shop}}<span class="shop">Seen at {{shop}}</span>{{/shop}}</span>{{/price}}{{#score}}<span class="chip">{{score}}/100 for what matters to you</span>{{/score}}{{#coverage}}<span class="chip">Criteria scored · {{coverage}}</span>{{/coverage}}{{#best_for}}<span class="for">Best for {{best_for}}</span>{{/best_for}}{{#link}}<a class="n-btn n-primary" href="{{link}}" target="_blank" rel="noopener noreferrer">See it ↗</a>{{/link}}</div>{{/result.comparison}}{{/result.pick}}
   <div class="why">{{result.why|markdown}}</div>
 </section>`,
       css: String.raw`
@@ -577,6 +594,7 @@ th:last-child { color: var(--n-muted); }
   {{#product|is:$result.pick}}<span class="badge">🏆 The pick</span>{{/product}}{{^product|is:$result.pick}}{{#product|is:$result.runner_up}}<span class="badge quiet">Runner-up</span>{{/product}}{{/product}}
   <h3>{{product}}</h3>
   <div class="meta"><span class="price">{{price|short:60|or:No price found}}</span>{{#score}}<span class="score">{{score}}/100</span>{{/score}}</div>
+  {{#coverage}}<div class="n-muted">Criteria scored · {{coverage}}</div>{{/coverage}}
   {{#price}}{{#shop}}<p class="shop">Seen at {{shop}}</p>{{/shop}}{{/price}}
   {{#strengths|count}}<ul class="pros">{{#strengths|split}}<li>{{.}}</li>{{/strengths}}</ul>{{/strengths}}
   {{#weaknesses|count}}<ul class="cons">{{#weaknesses|split}}<li>{{.}}</li>{{/weaknesses}}</ul>{{/weaknesses}}
@@ -668,7 +686,7 @@ const DOCUMENT_QA: AppUi = {
       id: 'answers',
       title: 'Answers',
       blocks: [
-        { element: 'qa-search' },
+        { element: 'qa-search', if: 'result.answers|count|over:1' },
         { element: 'qa', data: 'result.answers', each: true, where: { question: { contains: '{{state.q}}' } }, empty: 'No answer has those words' },
         { element: 'ask-more' },
       ],
@@ -698,7 +716,7 @@ input:focus { border-color: var(--n-accent); box-shadow: 0 0 0 3px var(--n-accen
 h3 { display: flex; gap: 10px; margin: 0 56px 8px 0; font-size: 15.5px; line-height: 1.4; }
 .q { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--n-accent); color: var(--n-accent-fg); font-size: 12px; }
 .a { margin: 0 0 10px 32px; font-size: 15px; line-height: 1.55; }
-blockquote { margin: 0 0 0 32px; padding: 10px 12px; border-left: 3px solid var(--n-accent); border-radius: 0 10px 10px 0; background: var(--n-soft); color: var(--n-muted); font-size: 14px; font-style: italic; line-height: 1.5; }
+blockquote { margin: 0 0 0 32px; padding: 10px 12px; border-left: 3px solid var(--n-accent); border-radius: 0 10px 10px 0; background: var(--n-soft); color: var(--n-muted); font-size: 14px; font-weight: 500; line-height: 1.5; }
 cite { display: block; margin-top: 6px; font-style: normal; font-size: 12.5px; color: var(--n-accent); }
 .copy { position: absolute; top: 12px; right: 12px; padding: 3px 9px; border: 1px solid var(--n-line); border-radius: 999px; background: none; color: var(--n-muted); font: inherit; font-size: 12px; }
 .copy:hover { color: var(--n-fg); }
@@ -736,6 +754,7 @@ const MEETING: AppUi = {
       title: 'Overview',
       blocks: [
         { element: 'meeting-hero' },
+        { title: 'Actions', element: 'action', data: 'result.actions', each: true, sort: 'due', if: 'result.actions' },
         { title: 'Summary', text: '{{result.summary}}', width: 'two-thirds' },
         { title: 'Decided', element: 'decision', data: 'result.decisions', each: true, width: 'third', empty: 'Nothing was decided' },
       ],
@@ -850,7 +869,7 @@ const COVER: AppUi = {
     {
       id: 'letter',
       title: 'The letter',
-      blocks: [{ element: 'tone-switch' }, { element: 'letter' }],
+      blocks: [{ element: 'letter' }, { element: 'tone-switch' }],
     },
     {
       id: 'fit',
@@ -944,6 +963,7 @@ const LESSON: AppUi = {
       title: 'Overview',
       blocks: [
         { element: 'lesson-hero' },
+        { element: 'time-strip', data: 'result.timeline', if: 'result.timeline' },
         { title: 'By the end, learners can', element: 'objective', data: 'result.objectives', each: true, width: 'half' },
         { title: 'Materials to get ready', element: 'checklist', data: 'result.materials', width: 'half', if: 'result.materials' },
       ],
@@ -1046,7 +1066,7 @@ const NEWS: AppUi = {
       title: 'Stories',
       blocks: [
         { element: 'news-hero' },
-        { element: 'topic-filter' },
+        { element: 'topic-filter', if: 'result.stories|unique:topic|count|over:1' },
         { element: 'story', data: 'result.stories', each: true, layout: 'grid', where: { topic: '{{state.topic}}' }, sort: '-date', empty: 'No stories this week' },
       ],
     },
@@ -1132,7 +1152,7 @@ const CONTRACT: AppUi = {
       title: 'In short',
       blocks: [
         { element: 'contract-hero' },
-        { title: 'Not all of it was read', text: '{{result.cut_note}}', if: 'result.cut_note' },
+        { html: '<aside role="note" style="border-inline-start:3px solid var(--n-warn,var(--n-accent));background:var(--n-soft);padding:12px 16px;border-radius:8px"><strong>Not all of it was read</strong><br>{{result.cut_note}}</aside>', if: 'result.cut_note' },
         { title: 'What it says', text: '{{result.summary}}', width: 'two-thirds' },
         { title: 'Ask before you sign', element: 'questions', width: 'third', if: 'result.questions' },
       ],
@@ -1237,9 +1257,9 @@ const WEB_APP: AppUi = {
       title: 'What was built',
       blocks: [
         { element: 'built-hero' },
+        { title: 'What it does', text: '{{result.summary}}' },
         { title: 'How to open it', element: 'open-it', if: 'result.how_to_open' },
         { title: 'Its files', element: 'file', data: 'result.files', each: true, layout: 'row', if: 'result.files' },
-        { title: 'What it does', text: '{{result.summary}}' },
         { element: 'change-it' },
       ],
     },

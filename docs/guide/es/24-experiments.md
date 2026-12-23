@@ -12,7 +12,7 @@ Los agentes también lo usan: pide a cualquier agente que entrene algo en una GP
 
 Haz clic en **Experimentos** en la barra de iconos, o ve a [Experimentos](/experiments).
 
-![La página Experimentos en una computadora: la línea de la cola, las GPU y los experimentos por categoría en la columna, y a su lado el Resumen con las ejecuciones en curso y los experimentos como tarjetas](images/experiments-overview.webp)
+![El resumen de Experimentos con las ejecuciones agrupadas por estado, el filtro de proyectos a la izquierda y la cola y las GPU en Cómputo](images/experiments-overview.webp)
 
 ### El recorrido
 
@@ -25,54 +25,60 @@ La primera vez que abres la página, un recorrido breve pensado para quienes emp
 
 ### La columna
 
-En una computadora, una columna a la izquierda se mantiene junto a todo lo que abres aquí. De arriba abajo:
+En una computadora, la columna de la izquierda sigue visible cuando abres experimentos, evaluaciones y ejecuciones.
 
-- **La línea de la cola** indica qué está pasando (“2 en ejecución · 1 en espera”, o “Nada en ejecución ahora”).
-- **Las GPU**, debajo: las GPU de esta computadora como pequeños medidores que muestran la memoria que usa cada una.
+- En **Proyectos**, elige un proyecto para ver solo sus ejecuciones en el **Resumen**. Elige **Todos los proyectos** para quitar el filtro de proyecto. Al cambiar de proyecto, se borra la búsqueda de ejecuciones y el filtro de estado vuelve a **Todas las ejecuciones**.
+- **Cómputo** muestra cuántas ejecuciones están activas y cuántas esperan en la cola. Cada GPU de esta computadora tiene un medidor que indica cuánta memoria usa. Es plegable y está fijado al pie de la columna en computadoras.
   - Un medidor aparece en el color de acento cuando una de tus ejecuciones lo ocupa.
   - Pasa el cursor sobre uno para ver qué tan ocupada está y qué ejecución la ocupa; haz clic para abrir esa ejecución.
   - Cuando [limitas las horas de GPU de los agentes](#what-agents-may-use-gpu-hours) y se ha usado más de cuatro quintos del límite, una línea bajo las GPU lo indica: “Agentes: 92 de 100 horas de GPU en siete días”.
-- **Buscar un experimento** filtra la lista según lo que escribas: el título de un experimento, su descripción, su categoría, lo que cambia y lo que aprendió, su nombre, y los nombres y comandos de sus ejecuciones. Si un experimento coincide solo por sus ejecuciones, indica cuántas (“3 ejecuciones coinciden”).
-- **Resumen** te devuelve a la página que se describe más abajo.
-- **Evaluaciones**, cuando tienes alguna, con sus últimas puntuaciones ([Evaluaciones](#evaluations-keeping-score-the-same-way)).
-- **Los experimentos**, agrupados por categoría.
+- **Buscar un experimento** filtra la lista según lo que escribas: el título de un experimento, su descripción, su categoría, lo que cambia y lo que aprendió, su nombre, y los nombres y comandos de sus ejecuciones. Si un experimento coincide solo por sus ejecuciones, indica cuántas (“3 ejecuciones coinciden”). Está cerca de la parte superior.
+- Al abrir un experimento, una ejecución o una evaluación, aparece el enlace **Resumen** en la columna izquierda. Haz clic en él para volver a la lista de ejecuciones.
+- **Evaluaciones**, cuando tienes alguna, con sus últimas puntuaciones ([Evaluaciones](#evaluations-keeping-score-the-same-way)). Las evaluaciones y las categorías se pueden desplegar y plegar.
+- Haz clic en un experimento de la lista agrupada por categoría para abrirlo. Aquí también puedes consultar los experimentos archivados.
 
 Los experimentos de la columna funcionan así:
 
 - Cada categoría tiene un pequeño encabezado, y va primero la categoría con la ejecución más reciente. Los experimentos sin categoría quedan bajo **Otros experimentos**, y no hay encabezados mientras ninguno tenga categoría.
 - Cada experimento muestra su título y, debajo, cuántas ejecuciones tiene y cuántas están en curso (“6 ejecuciones · 1 en ejecución”), o cuándo fue su última ejecución (“23 ejecuciones · hace 2 h”).
-- Dentro de una categoría, va primero el experimento con la ejecución más reciente.
+- Dentro de una categoría, va primero el experimento con la ejecución más reciente. La jerarquía conserva todos los experimentos y limita la sangría a dos niveles.
 - Un experimento construido sobre otro aparece debajo de este, con una sangría, en el orden que tiene la lista (consulta [Experimentos construidos sobre otros](#experiments-built-on-others)).
 - **Ejecuciones sin experimento** es la última entrada, cuando existen esas ejecuciones.
 
 ### El Resumen
 
-El **Resumen** muestra tres cosas:
+De forma predeterminada, el **Resumen** agrupa las ejecuciones **Por estado**. Las cifras de cada estado y de **Todas las ejecuciones** tienen en cuenta el filtro de proyecto y la búsqueda. Elige un estado para ver solo esas ejecuciones o **Todas las ejecuciones** para quitar el filtro de estado.
 
-- **En ejecución ahora**, cuando algo se ejecuta o espera: una tarjeta por cada ejecución. Una tarjeta muestra:
-  - su estado, nombre y experimento;
-  - cuánto ha avanzado (“54 % · faltan unos 41 min”);
-  - su métrica principal con una pequeña curva, y sus GPU.
+- **En ejecución ahora** muestra las ejecuciones activas y, si se conocen, el progreso, el tiempo restante estimado, la métrica principal y las GPU.
+- **Te necesita** reúne las ejecuciones que fallaron, las que desaparecieron y las que indican **Espera por ti**.
+- **En cola** incluye las ejecuciones que esperan una GPU o su turno en la cola.
+- **Terminadas** incluye tanto las ejecuciones que se completaron como las que se detuvieron.
 
-  Una ejecución en espera indica el motivo. Haz clic en una tarjeta para abrir la ejecución. Cuando hay más de 12 en curso, **Mostrar las N** las muestra todas.
-- **Experimentos**: una tarjeta por cada uno, con su categoría, título y descripción, cuántas ejecuciones tiene, cuántas están en curso y cuándo fue la última, y el mejor valor de su métrica principal (“Mejor dev_bpb 1,599”). Haz clic en una para abrirla.
-- **Últimas ejecuciones**: una tabla con las 10 últimas ejecuciones de tus experimentos. **Mostrar las N ejecuciones** las muestra todas, con **Buscar una ejecución** encima.
+Elige **Por proyecto** para ver los experimentos de cada proyecto. Haz clic en el encabezado de un experimento para desplegar o contraer sus ejecuciones.
 
-En una pantalla estrecha no hay columna: el propio Resumen empieza con la línea de la cola, las GPU y **Buscar un experimento**, y muestra los experimentos como tarjetas.
+**Buscar una ejecución** te permite buscar por proyecto, experimento, nombre de la ejecución, comando, métrica, etiqueta, estado o lugar de ejecución. Haz clic en una fila para abrir la ejecución. Para comparar varias, marca sus casillas y elige **Comparar**.
+
+Al final de la página, despliega **Experimentos** para ver una tarjeta por experimento. Haz clic en una tarjeta para abrir el experimento.
+
+Despliega **Últimas ejecuciones** para ver las ejecuciones filtradas en una tabla. La tabla comparte los filtros de proyecto y estado y el campo **Buscar una ejecución** de la barra de herramientas con la lista de ejecuciones agrupadas. Haz clic en el encabezado de una columna para ordenar la tabla, pasa de una página a otra o despliega una ejecución para ver sus intentos anteriores.
 
 Si aún no hay ejecuciones, la página explica qué es Experimentos, con **Nueva ejecución**, o “pide a cualquier agente: “entrena esto en una GPU libre y avísame cuando termine””.
 
+Si un agente inicia varias ejecuciones por separado en una misma respuesta, el resumen **Ejecuciones de experimentos** indica cuántas están en curso, cuántas esperan y cuántas han terminado, han fallado o se han detenido. Despliégalo para ver el nombre de cada ejecución, cuánto tiempo llevan las que siguen en curso, las métricas disponibles y los motivos de las esperas o los fallos. Si varias esperan por el mismo motivo, este solo aparece una vez. Selecciona una fila para abrir esa ejecución. Una ejecución individual se abre directamente. Los barridos y las aprobaciones funcionan como siempre.
+
+![El resumen “Ejecuciones de experimentos” desplegado en la respuesta de un agente, con el número de ejecuciones por estado y una fila por ejecución](images/experiments-session.webp)
+
 ## Página de un experimento
 
-Haz clic en un experimento en la columna o en el Resumen. En la parte superior encontrarás:
+Abre un experimento desde la lista por categorías de la izquierda o desde una tarjeta de **Experimentos** en el **Resumen**. En la parte superior de la página verás los siguientes datos.
 
-- **Sus nombres**: su categoría y su nombre (el nombre que llevan sus ejecuciones, tal como lo escribiste en **Experimento**), luego su título en letras grandes y su descripción. Una descripción de más de tres líneas tiene **Más**.
-- **En qué se basa**, cuando el experimento está basado en otro (consulta [Experimentos basados en otros](#experiments-built-on-others)): **Basado en** y el título del experimento de origen, **Cambios:** y **Aprendido:** con lo que se escribió, y **Basado en esto:** con los experimentos construidos a partir de él. Los títulos son enlaces; cada línea solo aparece cuando hay algo que decir.
-- **Qué se encontró**: los hallazgos que registraron tus agentes cuya evidencia es una de las ejecuciones del experimento, o una tabla de resultados de ellas.
+- **Sus nombres**: su categoría y su nombre (el nombre que llevan sus ejecuciones, tal como lo escribiste en **Experimento**), luego su título en letras grandes y su descripción. Una descripción de más de dos líneas tiene **Más**.
+- **En qué se basa**, cuando el experimento está basado en otro (consulta [Experimentos basados en otros](#experiments-built-on-others)): **Basado en** y el título del experimento de origen, **Cambios:** y **Aprendido:** con lo que se escribió, y **Basado en esto:** con los experimentos construidos a partir de él. Los títulos son enlaces; cada línea solo aparece cuando hay algo que decir. En los experimentos con nombre, esto aparece en la pestaña **Hallazgos**.
+- **Qué se encontró**: los hallazgos que registraron tus agentes cuya evidencia es una de las ejecuciones del experimento, o una tabla de resultados de ellas. La pestaña **Hallazgos** muestra el texto completo de cada hallazgo.
   - Cada uno ocupa una línea con **Respaldado**, **Refutado**, **Poco claro** o **Abrir**, tal como los muestra la [Memoria](/guide/memory) del proyecto, junto con lo que afirma y lo que se aprendió.
   - Se muestran los tres más recientes; **N más** muestra el resto, y uno que un hallazgo posterior reemplazó no se muestra. Al tocarlo se abre en la Memoria de su proyecto.
   - Cuando hay ejecuciones terminadas y ningún hallazgo las menciona, aparece una línea discreta que dice “Aún ningún hallazgo dice qué mostró este experimento”, con **Pedir a un agente que lo escriba**: se abre la página de inicio con la petición escrita y sin enviar, en la carpeta de la última ejecución.
-- **Una línea de recuentos**: “9 ejecuciones + 6 intentos anteriores · 1 en ejecución · 2 en espera · 5 hechas · 1 fallida · última ejecución hace 2 h” (solo lo que es mayor que cero). Se cuentan las ejecuciones que se muestran; los [intentos anteriores](#the-runs-table) y las ejecuciones archivadas no.
+- En **Ejecuciones**, pulsa el número de [intentos anteriores](#the-runs-table) para verlos en filas independientes. Vuelve a pulsarlo para ocultarlos.
 - **A la derecha, un menú ⋯**, **Este experimento**, con las opciones que siguen.
 
 El menú ⋯ ofrece:
@@ -83,31 +89,31 @@ El menú ⋯ ofrece:
 - **Comparar las últimas 6** y **Elegirlas todas** (marca todas las ejecuciones).
 - **Archivar este experimento** (no mientras haya ejecuciones suyas en curso).
 
-Un experimento archivado sale de la columna y del Resumen, sin que se elimine nada. **Archivada · 3**, una línea discreta al final de la columna (y del Resumen en un teléfono), los abre, cada uno con **Recuperar**. Una ejecución iniciada en un experimento archivado también lo recupera. En un teléfono, una flecha a la izquierda del título permite volver atrás.
+Al archivar un experimento, se oculta de la lista y del **Resumen** sin que se elimine nada. Abre **Archivados · N** en la columna (en el teléfono, en **Experimentos**) y elige **Recuperar** para restaurarlo. También se recupera si inicias una ejecución en él. En el teléfono, la flecha junto al título te permite volver.
 
-Debajo hay tres pestañas: **Ejecuciones** (con cuántas hay), **Gráficos** e **Hiperparámetros** (cuando el experimento tiene dos o más ejecuciones que difieren en un hiperparámetro). La pestaña que elegiste por última vez se abre primero la próxima vez, en este dispositivo.
+Debajo hay cuatro pestañas para los experimentos con nombre: **Hallazgos**, **Ejecuciones** (con cuántas hay), **Gráficos** e **Hiperparámetros** (cuando el experimento tiene dos o más ejecuciones que difieren en un hiperparámetro). La pestaña que elegiste por última vez se abre primero la próxima vez, en este dispositivo.
 
 ### La tabla de ejecuciones
 
-La pestaña **Ejecuciones** muestra las ejecuciones del experimento como una tabla, con una fila para cada una.
+La pestaña **Ejecuciones** muestra las ejecuciones del experimento como una tabla, con una fila para cada una. Encima aparecen recuentos seleccionables: **Todas las ejecuciones**, **En ejecución** (incluye las que empiezan), **En espera** (incluye las que están en cola), **Fallidas o perdidas**, **Hecho** y **Detenidas**. Los recuentos siguen la búsqueda y los filtros de lugar, estrellas, intentos y archivo; el menú **Filtrar** conserva **En ejecución y en espera**.
 
 ![La pestaña Ejecuciones: una fila para cada ejecución con su estado, columnas de métricas, hiperparámetros, tiempo de ejecución e inicio, y una ejecución destacada al principio](images/experiments-runs.webp)
 
-Una fila tiene:
+Usa **Lista** para seguir el progreso y la curva de la primera métrica. En **Tabla**, usa **Columnas** para comparar métricas e hiperparámetros. En el móvil, pulsa **Ordenar por** para cambiar el orden. La fila también muestra el progreso y el tiempo restante cuando se conocen, y los motivos de fallo o espera. Una fila tiene:
 
 - una estrella, su nombre y su estado (“En ejecución 54%”, “Hecho”, “Fallida”, “Esperando una GPU”; apunta a un estado que espera para ver por qué);
 - una columna para cada métrica (su último valor; el mejor de cada columna en negrita) y para cada hiperparámetro;
 - **Tiempo de ejecución** e **Iniciada**;
 - cuando las ejecuciones del experimento están en más de un lugar, una columna **Dónde** que indica dónde.
 
-El orden es: primero las ejecuciones que están en marcha, luego las que esperan, en el orden en que empezarán, y después las que terminaron, la más reciente primero. Haz clic en el nombre de una columna para ordenar por ella. El primer clic en una métrica pone la mejor primero; haz clic de nuevo para invertirlo, y una tercera vez para volver a ese orden. La tabla se desplaza hacia los lados, y la casilla y el nombre de cada ejecución siguen a la vista.
+El orden es: primero las ejecuciones que están en marcha, luego las que esperan, en el orden en que empezarán, y después las que terminaron, la más reciente primero. Haz clic en el nombre de una columna para ordenar por ella. El primer clic en una métrica pone la mejor primero; haz clic de nuevo para invertirlo, y una tercera vez para volver a ese orden. En el teléfono, las filas se apilan para facilitar su lectura.
 
 - **Intentos.** Una ejecución que falló, se perdió o se detuvo y se volvió a iniciar comparte una fila con la ejecución posterior: la más reciente, con una etiqueta como **4.º intento**.
   - Cuenta como iniciada de nuevo cuando usaste **Ejecutar de nuevo**, cuando un agente indicó a qué ejecución reemplaza, o cuando el mismo comando, carpeta, semilla y ajustes se pusieron en cola después de que terminara. Dónde escriben las ejecuciones y desde qué punto de control continúan no cuentan.
   - Toca la etiqueta para desplegar los intentos anteriores debajo, cada uno con su estado y por qué terminó en pocas palabras; tócala de nuevo para plegarlos.
   - Ejecutar de nuevo una ejecución terminada es una repetición, no un intento: ambas conservan sus filas.
 - **Estrellas.** Toca la estrella a la izquierda de una ejecución para marcar las que cuentan. Las ejecuciones destacadas van primero y son las primeras en los gráficos. La página de una ejecución tiene la misma estrella.
-- **Notas.** Una nota que tú o un agente escribieron sobre una ejecución (“el error del tokenizador seguía en esta”) aparece como una segunda línea bajo su nombre; la de un agente empieza con **Agente:**. Escríbela o cámbiala en [la página de la ejecución](#a-runs-page).
+- **Notas.** Una nota que tú o un agente escribieron sobre una ejecución (“el error del tokenizador seguía en esta”) aparece como una segunda línea bajo su nombre; la de un agente empieza con **Agente:**. Escríbela o cámbiala en [la página de la ejecución](#a-runs-page). La nota se puede desplegar para leerla completa.
 
 Encima de la tabla:
 
@@ -555,7 +561,7 @@ Así, un barrido cuyas ejecuciones reescriben cada una un archivo de resultados 
 
 ## Página de una ejecución
 
-Haz clic en una ejecución (en una tabla, en una tarjeta o en el medidor de una GPU). En una computadora se abre en el lugar del experimento, con la columna aún a la izquierda; en una pantalla estrecha ocupa toda la pantalla, con una flecha para volver. El camino de vuelta es el enlace de arriba a la izquierda, con el nombre del experimento de la ejecución (**Resumen** para una ejecución sin experimento).
+Haz clic en la fila de una ejecución en el **Resumen** o en una tabla, o en el medidor de la GPU que usa. En una computadora, la columna sigue visible a la izquierda. En una pantalla estrecha, la ejecución ocupa toda la pantalla y una flecha te permite volver. El enlace de arriba a la izquierda abre el experimento al que pertenece la ejecución o, si no pertenece a ninguno, el **Resumen**.
 
 ![La página de una ejecución: su nombre con una estrella y Ejecutar de nuevo, la línea de estado, las pestañas Resumen, Gráficos y Log, y sus métricas clave, hiperparámetros y detalles](images/experiments-run.webp)
 
@@ -591,7 +597,7 @@ Debajo hay tres pestañas: **Resumen**, **Gráficos** (con cuántas curvas tiene
 
 ### Resumen
 
-**Resumen** contiene:
+**Últimos resultados** muestra los resultados más recientes; **Reproducibilidad**, plegada al principio, reúne el código, el comando y el entorno. **Resumen** contiene:
 
 - **Dónde falló por primera vez**, en primer lugar, para una ejecución que falló o se perdió, cuando su log lo muestra: el primer traceback de Python (con su última línea) o la primera línea con un error, unas líneas alrededor y **Abrir el registro en la línea N**, que muestra el log desde ahí.
   - «Memoria agotada» solo se da como motivo cuando el log o la computadora lo dicen: «Se quedó sin memoria en la GPU 2: había llegado a 21,8 de 24 GB, y otro programa ocupaba 9,1 GB allí cuando empezó».
@@ -705,7 +711,7 @@ Una ejecución que un agente empezó con «avísame cuando termine» (report) ta
 
 ## Títulos, descripciones y categorías
 
-Cada experimento tiene un título (unas pocas palabras sencillas: qué se entrena o se evalúa, con qué y qué se varía), una descripción (de una a tres frases) y una categoría (de una a tres palabras que nombran el área o la tarea, como “Modelado del lenguaje”). Se muestran en su página, en la columna y en las tarjetas del resumen, de modo que un nombre como `e7-pretrain` se convierte en una línea que entiendes, y el cuadro de búsqueda (Ctrl+K) y **Buscar un experimento** encuentran un experimento por ellos.
+Cada experimento tiene un título (unas pocas palabras sencillas: qué se entrena o se evalúa, con qué y qué se varía), una descripción (de una a tres frases) y una categoría (de una a tres palabras que nombran el área o la tarea, como “Modelado del lenguaje”). Se muestran en su página y en la lista de experimentos, de modo que un nombre como `e7-pretrain` se convierte en una línea que entiendes, y el cuadro de búsqueda (Ctrl+K) y **Buscar un experimento** encuentran un experimento por ellos.
 
 Quién los escribe:
 
@@ -742,7 +748,7 @@ La mejora respecto al padre la calcula la app, no un modelo.
 
 ## Comparar ejecuciones
 
-Marca la casilla de cada ejecución que quieras en una tabla de ejecuciones (la casilla del encabezado de la tabla marca todas las ejecuciones mostradas). Una barra en la parte inferior dice “3 elegidas” y ofrece:
+Marca las casillas de las ejecuciones que quieras en el **Resumen** o en una tabla de ejecuciones. La casilla del encabezado de la tabla selecciona todas las ejecuciones visibles. La barra de abajo indica cuántas elegiste (“3 elegidas”) y qué puedes hacer con ellas.
 
 - **Comparar** (de 2 ejecuciones en adelante, hasta 8);
 - **Estrella** (o **Quitar estrella**);
@@ -785,7 +791,7 @@ En una computadora, la columna lista las evaluaciones bajo **Evaluaciones**, enc
 - su última puntuación y cómo está respecto a la línea base (“0,431 · 0,019 mejor”), o
 - “Sin puntuación aún”, “Puntuando…” mientras se ejecuta una, “Evolucionando · 37 de 200” mientras [Evolucionar](#evolve-searching-for-a-better-version) trabaja en ella, o “cambiada” con una marca ámbar cuando sus archivos difieren.
 
-En un teléfono son tarjetas en la parte superior del resumen.
+En el teléfono, abre las evaluaciones desde el **Resumen**.
 
 ### Configurar una
 
@@ -1165,9 +1171,9 @@ Los barridos funcionan: cada ejecución es un trabajo. Las ejecuciones allí no 
 
 ## En un teléfono
 
-No hay columna: el Resumen empieza con la cola, las GPU y **Buscar un experimento**, y lista las evaluaciones (cuando tienes alguna) y los experimentos como tarjetas. Un experimento, una evaluación y una ejecución se abren en su lugar, con una flecha para volver.
+En una pantalla estrecha, usa el selector de proyectos del **Resumen** en lugar de la columna izquierda. Despliega **Cómputo** para consultar la cola y las GPU. Al final de la página, despliega **Experimentos** para acceder a **Buscar un experimento** y **Archivados · N**. Toca la flecha para volver desde un experimento, una evaluación o una ejecución.
 
-- Una tabla de ejecuciones se desplaza hacia los lados, y la casilla y el nombre de cada ejecución permanecen a la vista.
+- En el teléfono, las filas se apilan para facilitar su lectura.
 - Las ejecuciones de los gráficos son una fila de chips encima de ellos, y **Suavizado** está en el menú **Opciones del gráfico**.
 - El log de una ejecución se ajusta al ancho de la pantalla, y **Seguir** funciona como en una computadora.
 - Nueva ejecución, Comparar y las tablas se abren desde la parte inferior de la pantalla.
@@ -1188,6 +1194,7 @@ Tras ese tiempo de espera, el control para detener la ejecución vuelve a estar 
 
 - "¿Cómo evita Hydor detener otro proceso cuando el PID guardado de un experimento ya no es válido?"
 
+- «Muéstrame los hallazgos de este experimento y qué cambió respecto al experimento anterior.»
 - “Entrena esto en una GPU gratuita y avísame cuando termine.”
 - “Ejecuta este entrenamiento con reglas: detenlo si val_loss es mayor que 2,5 después del paso 2.000, o si se queda por detrás de la ejecución de referencia durante 3 lecturas, y avísame cuando no haya un nuevo mejor resultado en 2.000 pasos.”
 - “Ejecuta la evaluación y haz que escriba una línea en su archivo de notificaciones cada vez que se puntúe un checkpoint, para que puedas avisarme mientras se ejecuta.”
@@ -1199,6 +1206,7 @@ Tras ese tiempo de espera, el control para detener la ejecución vuelve a estar 
 - “Pon en cola la línea base para esta noche y sigue cambiando el código del próximo experimento.”
 - “Ejecuta eval.py en el clúster Unity con 2 GPU durante 4 horas.”
 - “Ejecuta train.py en Hugging Face Jobs con una a10g-small durante 2 horas y dime cuánto costó.”
+- “Inicia estas tres evaluaciones como ejecuciones independientes en una misma respuesta para que pueda seguirlas juntas.”
 - “Barre la tasa de aprendizaje con 1e-4, 3e-4 y 1e-3, con las semillas 1, 2 y 3, y detén pronto las ejecuciones malas.”
 - “¿Por qué falló mi última ejecución? Si la solución es clara, ejecútala de nuevo.”
 - “Anota en la ejecución de referencia de ayer que todavía tenía el error del tokenizador.”

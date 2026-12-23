@@ -848,11 +848,12 @@ test('Research sprint and Sweep planner, whole runs with Experiments’ tools as
     ['base-s1', '/w/retriever-sprint', `sprint-${s.id.slice(-10)}`, [`sprint:${s.id.slice(-10)}`, 'baseline'], 'baseline'],
     ['cur-s1', '/w/retriever-sprint', `sprint-${s.id.slice(-10)}`, [`sprint:${s.id.slice(-10)}`, 'H1'], 'curriculum'],
   ]);
+  assert.deepEqual(exp.calls.filter(([n]) => n === 'experiment_run').map(([, a]) => a.hours), [1, 1]);
   const table = exp.calls.find(([n]) => n === 'experiment_table')![1];
   assert.deepEqual([table.rows, table.columns, table.baseline, table.test], ['param:condition', [{ metric: 'mrr10', better: 'max' }], 'baseline', undefined], 'the test left to Experiments (paired over shared seeds)');
   assert.deepEqual(exp.calls.find(([n]) => n === 'experiment_run')![1].better, { mrr10: 'max' }, 'each run knows which way is better');
   assert.equal(sr.results_page, '/experiments?table=t1');
-  assert.deepEqual(sr.hypotheses.map((h: any) => [h.id, h.mark]), [['H1', 'supported'], ['H2', 'unclear']]);
+  assert.deepEqual(sr.hypotheses.map((h: any) => [h.id, h.mark]), [['H1', 'supported'], ['H2', 'untested']]);
   // Each hypothesis was checked for earlier work before anything was built: a column in what it gives, with its link.
   assert.deepEqual(sr.hypotheses.map((h: any) => [h.closest, h.closest_url]), [['Curriculum learning for [neural] rankers (2020)', 'https://arxiv.org/abs/2020.00001'], ['Already known: Training on long queries (2021)', 'https://arxiv.org/abs/2021.00001']]);
   const checks = exp.calls.filter(([n]) => n === 'prior_work').map(([, a]) => a);
@@ -870,7 +871,7 @@ test('Research sprint and Sweep planner, whole runs with Experiments’ tools as
     found.map((e) => [e.finding!.statement, e.finding!.verdict, e.finding!.learned, e.finding!.evidence.map((x) => `${x.kind} ${x.label}`), e.finding!.run]),
     [
       ['A curriculum helps long queries', 'supported', '0.34 against 0.31', ['run cur-s1', 'commit sprint/curriculum'], { id: s.id, app: 'Research sprint' }],
-      ['Long-only training helps', 'unclear', 'over the budget', ['commit sprint/curriculum'], { id: s.id, app: 'Research sprint' }],
+      ['Long-only training helps', 'open', 'over the budget', ['commit sprint/curriculum'], { id: s.id, app: 'Research sprint' }],
     ],
   );
   assert.equal(found[0].text, 'Supported: A curriculum helps long queries — 0.34 against 0.31');

@@ -1,5 +1,5 @@
 // What a project's details show: its own page in the Projects section (feature.tsx, `page`), or the window over the page
-// elsewhere (ProjectDialog.tsx). At the top, in the project's colour: on its page the arrow back to all projects, its
+// elsewhere (ProjectDialog.tsx). At the top, on its page the arrow back to all projects, its
 // mark, name and what it is about, New session, one menu (open its folder in Files, show only its sessions in the
 // sidebar, share it with people, delete it) and, in the window, Close; its tabs under them. Overview: its jobs at work
 // while there are some (jobs/ProjectJobs.tsx), its sessions, who it is shared with (ShareDialog.tsx) and what every session in it gets (its folder, guidelines, memory, skills and assistant), with a
@@ -8,15 +8,14 @@
 // (SpaceSkills), its agents and its settings. On its page the tab is in the address (replaced, so the browser's Back
 // leaves the project), and so is the folder its Files show; in the window they change in place. It shows at once from
 // the projects the app knows, and fills in what it fetches.
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Bot, Boxes, Brain, Check, ChevronRight, FlaskConical, FolderOpen, LayoutDashboard, MessagesSquare, ScrollText, Settings, Shield, Sparkles, SquarePen, Trash2, UserRound, X } from 'lucide-react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Bot, Boxes, Brain, Check, ChevronRight, FlaskConical, Gamepad2, FolderOpen, LayoutDashboard, MessagesSquare, ScrollText, Settings, Shield, Sparkles, SquarePen, Trash2, UserRound, X } from 'lucide-react';
 import type { SessionSummary } from '@shared/types';
 import { isGroup, MAX_SPACE_INSTRUCTIONS, MAX_TITLE_RULES, SPACE_COLORS, spaceColor, type Space, type SpaceView } from '@shared/spaces';
-import { AgentIcon } from '../../components/AgentIcon';
 import { Button, cx, Empty, IconButton, inputCls, Segmented, Switch, Tabs, Throbber, useConfirm, useMediaQuery } from '../../components/ui';
 import { api, enc, patch } from '../../lib/api';
-import { tildify, timeAgo } from '../../lib/format';
-import { closeProject, go, openProject, openSession, projectHref, type ProjectPart, type ProjectTab } from '../../lib/nav';
+import { tildify } from '../../lib/format';
+import { closeProject, go, openProject, projectHref, type ProjectPart, type ProjectTab } from '../../lib/nav';
 import { toastError, useApp, useCanUseAgents, useSessions } from '../../lib/store';
 import { tr, trIn } from '../../i18n/runtime';
 import { AgentsBoard } from '../assistants/AgentsBoard';
@@ -26,14 +25,15 @@ import { useAssistantsState } from '../assistants/state';
 import { ProjectJobs } from '../jobs/ProjectJobs';
 import { useKnowledge } from '../knowledge/parts';
 import { BackButton } from '../layout/PageHeader';
-import { ActivityText } from '../sessions/SessionList';
+import { WorkspaceSearch } from '../layout/WorkspaceBar';
+import { SessionRows, sessionsHref } from './ProjectSessions';
 import { MemberPicker, memberNames, SpaceMark, startInSpace } from './parts';
 import { deleteSpace, SpaceMenu } from './ProjectMenu';
 import { activityText, PersonMark, useShares } from './ShareDialog';
 import { openShareDialog } from './ShareHost';
 import { cameLine, SyncBadge } from './SyncMark';
 import { ProjectUsage } from './ProjectUsage';
-import { RecentFiles } from './RecentFiles';
+import { RecentFiles, useRecentFiles, type ProjectFiles } from './RecentFiles';
 import { SpaceFiles } from './SpaceFiles';
 import { SpaceSkillsTab } from './SpaceSkills';
 import { DEFAULT_WIKI_DOCUMENTS } from '@shared/wiki';
@@ -46,7 +46,9 @@ import { loadSpaces, useSpaces } from './state';
 import { projectNotify, setProjectNotify, untilText } from '../sessions/NotifyMenu';
 import { notifyUntil, type NotifyFor, type NotifyLevel, type NotifySetting } from '@shared/notify-level';
 
-export type SpaceTab = ProjectTab;
+const GameTab = lazy(() => import('../games/GameTab'));
+
+export type SpaceTab = ProjectTab | 'sessions';
 
 /** The kinds the Memory tab's chips narrow its list to: all first. */
 export type MemoryPart = ProjectPart;
@@ -110,8 +112,8 @@ function Fact({ icon, label, children, onClick }: { icon: ReactNode; label: stri
 /** How much the project remembers: notes, wiki articles and documents (what is loaded so far). */
 const memoryTotal = (m: SpaceMemory, view?: SpaceView) => (m.notes ?? 0) + (m.findings ?? 0) + (m.wiki?.on ? (m.wiki.articles?.length ?? 0) : 0) + (view?.docs ?? 0) || undefined;
 
-/** Its mark, name and what it is about over a wash of its colour, New session, its menu, and its tabs; on its page the arrow back to all projects before them, in the window Close after them. */
-function Top({ s, view, tab, onTab, memory, page }: { s: Space; view?: SpaceView; tab: SpaceTab; onTab: (t: SpaceTab) => void; memory: SpaceMemory; page?: boolean }) {
+/** The page keeps its back arrow and search in the toolbar. The window has Close instead. */
+function Top({ s, view, tab, onTab, memory, files, page }: { s: Space; view?: SpaceView; tab: SpaceTab; onTab: (t: SpaceTab) => void; memory: SpaceMemory; files?: number; page?: boolean }) {
   const canAgents = useCanUseAgents();
   const spaces = useSpaces();
   const home = useApp((x) => x.boot?.home);
@@ -120,31 +122,31 @@ function Top({ s, view, tab, onTab, memory, page }: { s: Space; view?: SpaceView
   const c = spaceColor(s);
   return (
     <header className="relative shrink-0 border-b border-line pt-[var(--safe-top)] sm:pt-0">
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `linear-gradient(180deg, color-mix(in oklab, ${c} 15%, transparent), color-mix(in oklab, ${c} 3%, transparent))` }} />
-      <div className={cx('relative flex items-center gap-2 pt-3 sm:gap-3 sm:pt-5', page ? 'pr-3 pl-2 sm:pr-6 sm:pl-4' : 'px-3 sm:px-6')}>
+      {!page && <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `linear-gradient(180deg, color-mix(in oklab, ${c} 15%, transparent), color-mix(in oklab, ${c} 3%, transparent))` }} />}
+      <div className={cx('relative flex items-center gap-2', page ? 'min-h-[46px] py-1 pr-3 pl-2 sm:pl-4' : 'px-3 pt-3 sm:gap-3 sm:px-6 sm:pt-5')}>
         {page && <BackButton label="All projects" onClick={closeProject} />}
-        <SpaceMark s={s} size={wide ? 46 : 34} className="rounded-[12px] max-sm:rounded-[10px]" />
+        <SpaceMark s={s} size={page ? 30 : wide ? 46 : 34} className={page ? 'rounded-lg max-[360px]:hidden' : 'rounded-[12px] max-sm:rounded-[10px]'} />
         <div className="min-w-0 flex-1">
-          <h1 translate="no" className="truncate text-[17px] leading-tight font-semibold tracking-tight sm:text-[21px]">
+          <h1 translate="no" title={s.name} className={cx('truncate leading-tight font-semibold tracking-tight', page ? 'text-[16px]' : 'text-[17px] sm:text-[21px]')}>
             {s.name}
           </h1>
-          <div translate={group ? undefined : 'no'} className="mt-0.5 truncate text-[12.5px] text-fg-3 sm:text-[13.5px]" title={group ? undefined : s.description || s.folder}>
+          <div translate={group ? undefined : 'no'} className={cx('truncate text-fg-3', page ? 'text-[12px] leading-4' : 'mt-0.5 text-[12.5px] sm:text-[13.5px]')} title={group ? undefined : s.description || s.folder}>
             {group ? tr(`Brings together ${memberNames(s, spaces)}`) : s.description || tildify(s.folder, home)}
           </div>
           {s.sync && <SyncBadge s={s} className="mt-0.5 max-w-full" />}
         </div>
-        {canAgents && <Button size="sm" variant="primary" icon={<SquarePen size={14} />} onClick={() => startInSpace(s)} title={tr(`New session in ${s.name}`)} className="max-sm:w-8 max-sm:px-0">
-          <span className="max-sm:hidden">New session</span>
+        {canAgents && <Button size="sm" variant="primary" icon={<SquarePen size={14} />} onClick={() => startInSpace(s)} aria-label={tr(`New session in ${s.name}`)} title={tr(`New session in ${s.name}`)} className="max-sm:w-8 max-sm:px-0 @max-[480px]/project:w-8 @max-[480px]/project:px-0">
+          <span className="max-sm:hidden @max-[480px]/project:hidden">New session</span>
         </Button>}
         <SpaceMenu s={s} />
-        {!page && (
+        {page ? <WorkspaceSearch /> : (
           <IconButton label="Close" onClick={closeProject}>
             <X size={18} />
           </IconButton>
         )}
       </div>
       {/* The tabs that do not fit (on a phone) are under More at the row's end; the open one's line lies on the border. */}
-      <div className="relative -mb-px px-1.5 pt-1 sm:px-4 sm:pt-3">
+      <div className={cx('relative -mb-px px-1.5 sm:px-4', !page && 'pt-1 sm:pt-3')}>
         <Tabs
           value={tab}
           dense={!wide}
@@ -152,7 +154,9 @@ function Top({ s, view, tab, onTab, memory, page }: { s: Space; view?: SpaceView
           onChange={onTab}
           options={[
             { value: 'overview', label: 'Overview', icon: <LayoutDashboard size={15} /> },
-            { value: 'files', label: 'Files', icon: <FolderOpen size={15} /> },
+            ...(page ? [{ value: 'sessions' as const, label: 'Sessions', count: wide ? view?.sessions : undefined, icon: <MessagesSquare size={15} /> }] : []),
+            { value: 'files', label: 'Files', count: page && wide ? files : undefined, icon: <FolderOpen size={15} /> },
+            ...(!isGroup(s) ? [{ value: 'game' as const, label: 'Game', icon: <Gamepad2 size={15} /> }] : []),
             { value: 'memory', label: 'Memory', count: wide ? memoryTotal(memory, view) : undefined, icon: <Brain size={15} /> },
             // Only a project with research in it (runs in its folder, a finding, an evaluation) has this tab.
             ...(view?.research || tab === 'research' ? [{ value: 'research' as const, label: trIn('research', 'Research'), icon: <FlaskConical size={15} />, tip: 'project-research' as const }] : []),
@@ -173,7 +177,7 @@ function Top({ s, view, tab, onTab, memory, page }: { s: Space; view?: SpaceView
 const RECENT = 6;
 
 /** Its sessions, who it is shared with, and what every session in it gets. */
-function OverviewTab({ s, view, keys, memory, onTab }: { s: Space; view?: SpaceView; keys?: string[]; memory: SpaceMemory; onTab: (t: SpaceTab) => void }) {
+function OverviewTab({ s, view, keys, memory, files, onTab, sessionsOnly }: { s: Space; view?: SpaceView; keys?: string[]; memory: SpaceMemory; files: ProjectFiles; onTab: (t: SpaceTab) => void; sessionsOnly: boolean }) {
   const canAgents = useCanUseAgents();
   const home = useApp((x) => x.boot?.home);
   const byKey = useSessions((x) => x.byKey);
@@ -187,13 +191,43 @@ function OverviewTab({ s, view, keys, memory, onTab }: { s: Space; view?: SpaceV
     for (const x of Object.values(byKey)) if (x.extra?.space === s.id && !x.subagentOf) out.set(x.key, x);
     return [...out.values()].sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
   }, [byKey, keys, s.id]);
-  const shown = all ? sessions : sessions.slice(0, RECENT);
+  const shown = sessionsOnly || all ? sessions : sessions.slice(0, RECENT);
   const to = onTab;
   const assistant = assistants.find((a) => a.id === s.assistant)?.name;
   const others = s.folders?.length ?? 0;
   const members = (s.members ?? []).map((id) => spaces?.find((x) => x.id === id)).filter((x): x is SpaceView => !!x);
+  const sessionList = (
+    <Card title="Sessions" count={sessions.length} action={!sessionsOnly && sessions.length > RECENT && <CardLink onClick={() => setAll((x) => !x)}>{all ? 'Show fewer' : tr(`All ${sessions.length}`)}</CardLink>}>
+      {sessions.length ? (
+        <div className="border-t border-line">
+          <SessionRows sessions={shown} />
+        </div>
+      ) : !keys ? (
+        <div className="flex justify-center border-t border-line py-6 text-fg-3">
+          <Throbber size={22} />
+        </div>
+      ) : (
+        <div className="border-t border-line">
+          <Blank
+            icon={<MessagesSquare size={19} />}
+            title="No sessions yet"
+            action={
+              canAgents && (
+                <Button size="sm" variant="primary" icon={<SquarePen size={14} />} onClick={() => startInSpace(s)}>
+                  New session
+                </Button>
+              )
+            }
+          >
+            A new one works in this project’s folder, with its guidelines, documents and skills.
+          </Blank>
+        </div>
+      )}
+    </Card>
+  );
+  if (sessionsOnly) return sessionList;
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid items-start gap-5 @min-[800px]:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0 space-y-5">
         <ProjectJobs
           s={s}
@@ -203,43 +237,9 @@ function OverviewTab({ s, view, keys, memory, onTab }: { s: Space; view?: SpaceV
             </Card>
           )}
         />
-        <Card title="Sessions" count={sessions.length} action={sessions.length > RECENT && <CardLink onClick={() => setAll((x) => !x)}>{all ? 'Show fewer' : tr(`All ${sessions.length}`)}</CardLink>}>
-          {sessions.length ? (
-            <div className="divide-y divide-line border-t border-line">
-              {shown.map((x) => (
-                <button key={x.key} type="button" onClick={() => openSession(x.key)} className="flex w-full min-w-0 items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-bg-1">
-                  <AgentIcon agent={x.agent} name={x.acpName} size={15} />
-                  <span translate="no" className="min-w-0 flex-1 truncate text-[13.5px]">
-                    {x.title}
-                  </span>
-                  <ActivityText s={x} className="max-w-[35%] shrink-0 text-[12px] max-sm:hidden" />
-                  <span className="tnum shrink-0 text-[12px] text-fg-3">{timeAgo(x.updatedAt)}</span>
-                </button>
-              ))}
-            </div>
-          ) : !keys ? (
-            <div className="flex justify-center border-t border-line py-6 text-fg-3">
-              <Throbber size={22} />
-            </div>
-          ) : (
-            <div className="border-t border-line">
-              <Blank
-                icon={<MessagesSquare size={19} />}
-                title="No sessions yet"
-                action={
-                  canAgents && (
-                  <Button size="sm" variant="primary" icon={<SquarePen size={14} />} onClick={() => startInSpace(s)}>
-                    New session
-                  </Button>)
-                }
-              >
-                A new one works in this project’s folder, with its guidelines, documents and skills.
-              </Blank>
-            </div>
-          )}
-        </Card>
+        {sessionList}
         <RecentFiles
-          s={s}
+          files={files}
           card={(count, body) => (
             <Card title="Files" count={count} action={<CardLink onClick={() => to('files')}>All files</CardLink>}>
               {body}
@@ -653,7 +653,7 @@ function Bare({ page, children }: { page?: boolean; children: ReactNode }) {
     <>
       <header className={cx('flex shrink-0 items-center border-b border-line px-2 pt-[calc(var(--safe-top)+8px)] pb-2 sm:pt-2', page ? 'justify-start sm:px-4' : 'justify-end')}>
         {page ? (
-          <BackButton label="All projects" onClick={closeProject} />
+          <><BackButton label="All projects" onClick={closeProject} /><span className="flex-1" /><WorkspaceSearch /></>
         ) : (
           <IconButton label="Close" onClick={closeProject}>
             <X size={18} />
@@ -693,7 +693,7 @@ export function SpacePage({ id, tab: first, part: firstPart, share, dir, note: f
     if (!share || !view || shared.current) return;
     shared.current = true;
     openShareDialog(view);
-    if (page) go(projectHref(id, first, { part: firstPart, dir }), true);
+    if (page) go(first === 'sessions' ? sessionsHref(id) : projectHref(id, first, { part: firstPart, dir }), true);
   }, [share, !!view]);
   // A project gets its Research tab as soon as it has research (a run in its folder, a finding, an evaluation): the list
   // is read again when the page opens and when runs, evaluations or findings change, until it has.
@@ -733,6 +733,8 @@ export function SpacePage({ id, tab: first, part: firstPart, share, dir, note: f
       live = false;
     };
   }, [id, spaces]);
+  const folder = (data?.space ?? view)?.folder;
+  const files = useRecentFiles(id, !gone && (page || tab === 'overview') ? folder : undefined, tab === 'files');
   if (gone)
     return (
       <Bare page={page}>
@@ -756,7 +758,7 @@ export function SpacePage({ id, tab: first, part: firstPart, share, dir, note: f
     setTab(t);
     if (t === 'memory') (setPart('all'), setNote(undefined));
     // On its page the address says which tab is open (in its place, so Back leaves the project rather than stepping through its tabs).
-    if (page) go(projectHref(id, t), true);
+    if (page) go(t === 'sessions' ? sessionsHref(id) : projectHref(id, t), true);
   };
   /** A finding (or all of them) in Memory, from the Research tab. */
   const showFinding = (n?: number) => {
@@ -767,12 +769,12 @@ export function SpacePage({ id, tab: first, part: firstPart, share, dir, note: f
   };
   return (
     <>
-      <Top s={s} view={view} tab={tab} onTab={to} memory={memory} page={page} />
+      <Top s={s} view={view} tab={tab} onTab={to} memory={memory} files={files.failed ? undefined : files.count} page={page} />
       {tab === 'files' ? (
         // The folder scrolls in its own box, so the window keeps its height.
         <div className="min-h-0 flex-1 pb-[var(--safe-bottom)]">
           <div className="h-full px-3 pt-4 pb-3 sm:px-6">
-            <SpaceFiles s={s} asked={dir} onSaved={saved} />
+            <SpaceFiles s={s} kept={files.kept} asked={dir} onSaved={saved} />
           </div>
         </div>
       ) : tab === 'memory' ? (
@@ -786,8 +788,10 @@ export function SpacePage({ id, tab: first, part: firstPart, share, dir, note: f
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto pb-[var(--safe-bottom)]">
           {/* On a wide page its cards keep the window's width, in the middle, as the Projects page's do. */}
-          <div className="mx-auto max-w-[1120px] px-3 py-5 sm:px-6 sm:py-6">
-            {tab === 'research' ? (
+          <div className="@container mx-auto max-w-[1120px] px-3 py-4 sm:px-5 sm:py-5">
+            {tab === 'game' && !isGroup(s) ? (
+              <Suspense fallback={<Throbber />}><GameTab key={s.id} s={s} /></Suspense>
+            ) : tab === 'research' ? (
               <ResearchTab s={s} onFinding={showFinding} />
             ) : tab === 'skills' ? (
               <SpaceSkillsTab s={s} />
@@ -798,7 +802,7 @@ export function SpacePage({ id, tab: first, part: firstPart, share, dir, note: f
             ) : tab === 'settings' ? (
               <SettingsTab s={s} onSaved={saved} onWikiChanged={memory.reload} />
             ) : (
-              <OverviewTab s={s} view={view} keys={data?.sessions} memory={memory} onTab={to} />
+              <OverviewTab s={s} view={view} keys={data?.sessions} memory={memory} files={files} onTab={to} sessionsOnly={tab === 'sessions'} />
             )}
           </div>
         </div>

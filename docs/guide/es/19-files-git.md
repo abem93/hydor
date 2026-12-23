@@ -1,6 +1,6 @@
 # Archivos, Git, Terminal y Vista previa
 
-**Archivos**, **Git** y **Sistema** en la barra de iconos son tu puerta de entrada a esta computadora: explora, busca, abre y edita sus archivos, agrégalos a proyectos y a nuevas sesiones, busca dentro de ellos, ejecuta cuadernos de Jupyter, haz commit y push con Git, abre pull requests y revisa lo que cambia una rama.
+Con **Archivos**, **Git** y **Sistema** en la barra de iconos, puedes explorar, buscar, abrir y editar los archivos de esta computadora, agregarlos a proyectos y sesiones nuevas y buscar en su contenido. También puedes ejecutar cuadernos de Jupyter, hacer commit y push con Git, abrir pull requests y revisar los cambios de una rama.
 
 También encontrarás aquí terminales, vistas previas de las apps web que se ejecutan en esta computadora, capturas de pantalla de antes y después de los cambios que un agente hizo en una de ellas, y una vista en vivo de cómo va la computadora (Monitor), para que puedas comprobar y terminar el trabajo de un agente sin salir de la app.
 
@@ -10,36 +10,39 @@ También encontrarás aquí terminales, vistas previas de las apps web que se ej
 
 Haz clic en **Sistema** en la barra de iconos, o ve a [Sistema](/system). Una fila de pestañas bajo su título te lleva a cada parte, y cada una tiene su propia dirección:
 
-- **Resumen** ([ábrelo](/system)): la computadora de un vistazo, y lo que contienen ahora sus herramientas (consulta [El resumen](#the-overview)).
+- **Resumen** ([ábrelo](/system)) muestra el uso de recursos, las sesiones activas, las terminales y las vistas previas. Consulta [El resumen](#the-overview).
 - **Terminal** ([ábrela](/terminal)): shells en esta computadora (consulta [Usar la terminal](#use-the-terminal)).
 - **Vista previa** ([ábrela](/preview)): las apps web que se ejecutan aquí (consulta [Ver un servidor de desarrollo con Vista previa](#look-at-a-dev-server-with-preview)). Solo aparece en las páginas de esta misma máquina, no mientras miras otra máquina.
-- **Monitor** ([ábrelo](/system/monitor)): qué tan ocupada está la computadora (consulta [Vigilar esta computadora en Monitor](#watch-this-computer-in-monitor)).
+- **Monitor** ([ábrelo](/system/monitor)) muestra gráficos detallados y qué sesiones y procesos usan los recursos de la computadora. Consulta [Vigilar esta computadora en Monitor](#watch-this-computer-in-monitor).
 
 En un teléfono, el título indica la parte en la que estás (**Sistema / Monitor**): tócalo para ver todas las partes de Sistema, de cuatro en cuatro por fila, y toca una para ir a ella. Los botones propios de una pestaña (como el de actualizar de Vista previa) quedan a la derecha del título.
 
-**Archivos** y **Git** no están dentro de Sistema: cada uno tiene su propio icono en la barra de iconos (en un teléfono, entre las herramientas del panel). Haz clic en él, o ve a [Archivos](/files) (consulta [Abrir la página Archivos](#open-the-files-page)) o a [Git](/git) (consulta [Ver tus repositorios en la página Git](#see-your-repositories-on-the-git-page)). Experimentos también tiene su propio icono (consulta [Experimentos](/guide/experiments)).
+Abre **Archivos** o **Git** desde la barra de iconos. En el teléfono, ambos están en el panel lateral. También puedes ir a [Archivos](/files) (consulta [Abrir la página Archivos](#open-the-files-page)) o a [Git](/git) (consulta [Ver tus repositorios en la página de Git](#see-your-repositories-on-the-git-page)). Experimentos también tiene su propio icono (consulta [Experimentos](/guide/experiments)).
 
 ## El resumen
 
-**Resumen** muestra, arriba, el nombre de la computadora, su sistema y cuánto tiempo lleva encendida, con cuatro medidores: **Procesador**, **Memoria**, **Disco** (el disco principal, con su espacio libre) y **Gráficos** (cuando tiene tarjetas gráficas NVIDIA). Un medidor se pone rojo cuando se acerca a lo lleno. Haz clic en ellos para abrir **Monitor**.
+En **Resumen** puedes ver el nombre de la computadora, su sistema operativo y cuánto tiempo lleva encendida.
 
-![Sistema, Resumen: el nombre de la computadora y sus medidores de procesador, memoria y disco, y una tarjeta para Terminal y otra para Vista previa](images/files-git-overview.webp)
+Consulta el uso del **Procesador** (CPU) y de la **Memoria**, el tráfico de entrada y salida de la **Red** y, cuando esté disponible, el uso de la tarjeta gráfica en **Gráficos**. Los gráficos pequeños muestran los cambios recientes. El indicador de **Disco** muestra el espacio ocupado y libre del disco principal. Haz clic en un valor para abrir la sección correspondiente de **Monitor**.
 
-Más abajo hay una tarjeta para cada herramienta; su título, o **Abrir**, abre su pestaña:
+![Resumen del sistema con las tendencias recientes de uso de recursos, el consumo de CPU y memoria por sesión, las terminales abiertas y las vistas previas de las apps web](images/files-git-overview.webp)
 
-- **Terminal**: las shells en ejecución, y **Nueva** para abrir otra.
-- **Vista previa**: las apps web que se ejecutan aquí, cada una con su puerto. Haz clic en una para verla.
+Puedes filtrar las listas de sesiones, terminales y vistas previas por nombre, carpeta o puerto. Haz clic en el título de una lista para abrir la vista completa.
+
+- Cuando hay datos disponibles, **Sesiones** muestra en tiempo real cuánta CPU y memoria usa cada sesión activa. Haz clic en una sesión para abrirla.
+- Haz clic en una terminal para volver a su shell o elige **Nueva terminal** para abrir otra.
+- **Vista previa** muestra las apps web que se ejecutan aquí y sus puertos. Haz clic en una app para verla. Si cambias a una computadora remota, **Vista previa** se oculta.
 
 ## Abrir la página Archivos
 
-Haz clic en **Archivos** en la barra de iconos, o ve a [Archivos](/files). En una computadora, la página tiene dos partes:
+En la computadora, abre [Archivos](/files) en la barra de iconos de la izquierda, justo debajo de **Sesiones**. En el teléfono, abre la página desde el panel lateral. La página se abre donde la dejaste. En la computadora puedes mantener varias carpetas y archivos abiertos a la vez.
 
-- A la izquierda, los **lugares**: los archivos que abriste hace poco, tu carpeta personal, las carpetas que fijaste, las carpetas de tus proyectos, las carpetas donde trabajaron las sesiones y la papelera (consulta [Lugares](/guide/files-git#places)).
-- A la derecha, la carpeta en la que estás, con lo que contiene (consulta [Explorar una carpeta](/guide/files-git#browse-a-folder)). Los archivos que abres también se muestran ahí, cada uno en una pestaña: la primera pestaña vuelve a la carpeta.
+- A la izquierda, en **Lugares**, tienes los archivos recientes, las carpetas y la papelera (consulta [Lugares](/guide/files-git#places)).
+- La carpeta actual y su contenido (consulta [Explorar una carpeta](/guide/files-git#browse-a-folder)). Pulsa **+** para abrir otra pestaña en el mismo lugar. Mientras la app esté abierta, cada pestaña de carpeta conserva su historial, filtro, selección y posición en la lista.
 
-![La página Archivos: los lugares a la izquierda, y la carpeta en la que estás a la derecha, como mosaicos con una imagen de cada archivo](images/files-git-files.webp)
+![La página Archivos con los lugares junto a la carpeta abierta](images/files-git-files.webp)
 
-En una ventana pequeña, los lugares se pliegan en un botón a la derecha del título: indica la carpeta en la que estás, y al hacer clic en él se muestran los lugares.
+Los botones de los extremos de la barra de pestañas muestran u ocultan **Lugares** a la izquierda y el inspector a la derecha. En ventanas estrechas se abren sobre la carpeta.
 
 En un teléfono, la carpeta ocupa toda la pantalla. Su nombre, arriba a la derecha, abre los lugares desde la parte inferior de la pantalla; **‹**, con el nombre de la carpeta superior, bajo el título, sube una carpeta, y el botón Atrás de tu teléfono vuelve a la carpeta en la que estabas antes. Un archivo se abre en una página propia, con **Atrás**.
 
@@ -64,26 +67,26 @@ Otras formas de llegar:
 - **Sesiones con trabajo en**: las carpetas donde trabajaron las sesiones hace poco.
 - **Papelera**: lo que eliminaste (consulta [Eliminar y recuperar](/guide/files-git#delete-and-put-back)).
 
-En una computadora, suelta archivos o filas sobre una carpeta de los lugares para ponerlos allí.
+En **Lugares**, haz clic en la flecha de una carpeta para desplegarla. Usa Ctrl+clic (⌘+clic en un Mac) o el botón central para abrirla en otra pestaña. Puedes soltar archivos sobre una carpeta de esta lista o sobre su pestaña.
 
 ## Explorar una carpeta
 
-La barra sobre la carpeta contiene, de izquierda a derecha:
+Usa **Atrás** y **Adelante** para recorrer el historial de la pestaña actual. La barra de la carpeta también ofrece estos controles.
 
 - **La carpeta superior** (la flecha hacia arriba).
 - La ruta de la carpeta, por pasos: una casa para tu carpeta personal, luego **code › shop**; una carpeta fuera de tu carpeta personal empieza desde **Computadora** (`/`).
   - Haz clic en un paso para ir allí, o suelta filas sobre él para moverlas allí.
   - Una ruta larga pliega su parte central en **…**, que muestra las carpetas intermedias.
-  - El último paso, o la flechita junto a él, abre **Ir a una carpeta**.
-- **Buscar en** *la carpeta*: reduce la lista a los nombres que contienen lo que escribes, mientras escribes. Enter, o la línea **Buscar todo en … "…", también dentro de los archivos** al principio de la lista, busca en todas las carpetas que hay debajo de esta, en los nombres de archivo y en lo que contienen los archivos (consulta [Buscar archivos](/guide/files-git#search-files)).
-- **Subir**: sube archivos a la carpeta en la que estás (consulta [Subir archivos y carpetas](#upload-files-and-folders)). Su flecha (**Más formas de subir**) tiene **Subir archivos** y **Subir una carpeta**.
+  - Haz clic en la última carpeta o en el lápiz, escribe una ruta como `~/code` o `../notes` y pulsa Enter. La flecha pequeña abre **Ir a una carpeta**.
+- **Filtrar** reduce la lista por nombre mientras escribes. Pulsa Enter para buscar nombres y contenido también en las subcarpetas (consulta [Buscar archivos](/guide/files-git#search-files)).
+- **Subir archivos** añade archivos a esta carpeta (consulta [Subir archivos y carpetas](#upload-files-and-folders)). La flecha junto a **Nueva carpeta** abre **Nueva**.
 - **Nueva**: **Nueva carpeta**, **Nuevo archivo**, **Nuevo cuaderno**, **Subir archivos** y **Subir una carpeta**. En la pestaña **Archivos** de un proyecto también crea lo que crea la app, dentro del proyecto (consulta [Archivos](/guide/projects#files)).
-- **Como lista** o **Como mosaicos, con imágenes**: el interruptor entre las dos formas de mostrar una carpeta. Al principio las carpetas se muestran como mosaicos, hasta que eliges la lista tú mismo; el navegador recuerda tu elección.
+- Alterna entre **Como lista** y **Como mosaicos, con imágenes**. En una computadora, la página **Archivos** empieza en modo de lista. El navegador recuerda tu elección.
 - **Más** (⋯): **Ordenar por** (**Nombre**, **Fecha de modificación**, **Tamaño** o **Tipo**, y **Al revés**), **Mostrar archivos ocultos**, **Fijar en Lugares**, **Nueva sesión en esta carpeta**, **Abrir una terminal aquí**, **Copiar ruta**, **Mostrar en Finder**, **Mostrar en el Explorador de archivos** o **Mostrar en la carpeta** (en la app de escritorio; consulta [Trabajar con archivos y carpetas](/guide/files-git#work-with-files-and-folders)), **Descargar como .zip** y **Actualizar**.
 
 ![Una carpeta como lista, con la barra encima, dos carpetas abiertas en su lugar y las letras que git pone junto a los archivos: U para un archivo nuevo, M para uno modificado](images/files-git-folder.webp)
 
-Los **mosaicos** son la forma en que se muestran las carpetas al principio. Cada mosaico tiene arriba una imagen del archivo (4:3), una pequeña insignia con su tipo para documentos y similares (PDF, Word, Sheet, CSV, Slides, Notebook, LaTeX, HTML, Markdown, JSON, E-book, Archive, SVG, GIF, Video, Audio), su nombre y cuándo cambió ("Modificado hace 2 h"), y un ⋯ que aparece al señalarlo. Una carpeta es un mosaico de carpeta. La imagen es:
+Los **mosaicos** muestran el nombre, una imagen y, en algunos casos, una etiqueta como PDF o CSV. Apunta a un mosaico para ver el menú ⋯. La imagen depende del tipo de archivo.
 
 - para imágenes, la imagen misma; para videos, un fotograma;
 - para PDF, la primera página; para archivos de Word, PowerPoint, Excel y OpenDocument, su primera página, diapositiva o celdas (o la imagen que lleva el archivo);
@@ -97,11 +100,11 @@ Un archivo que no puede dibujar (un tipo que no conoce, sin herramienta para él
 
 **La lista** pone primero las carpetas. En ella, las imágenes muestran una pequeña miniatura en lugar de su icono. De cada elemento muestra su nombre, cuándo cambió ("ahora mismo", "hace 5 min", la hora si es de hoy, "Ayer", o la fecha) y su tamaño. Haz clic en el título de una columna para ordenar por ella, y otra vez para invertir el orden.
 
-En una ventana estrecha, la barra guarda el campo tras un botón de búsqueda, y **Como lista** y **Como mosaicos, con imágenes** pasan a **Más**; las columnas de fecha y tamaño ceden su lugar a los nombres.
+En la página **Archivos**, haz un clic para seleccionar un archivo o una carpeta. El inspector muestra una vista previa. Si es una página guardada, incluye un enlace a la sesión que la creó cuando está disponible.
 
-- Haz clic en una carpeta para entrar en ella, o en su flecha para abrirla en su lugar, como en un árbol; la carpeta recuerda cuáles de sus carpetas estaban abiertas.
-- Haz clic en un archivo para abrirlo.
-- La línea de abajo cuenta las carpetas y los archivos y suma su tamaño.
+- Haz doble clic o pulsa Enter para abrir el elemento. En una pantalla táctil basta con un toque, y en la pestaña **Archivos** de un proyecto, con un clic. La flecha de una carpeta la despliega en el mismo sitio.
+- Pulsa Espacio para abrir la **Vista rápida** de solo lectura. Usa las flechas para recorrer los elementos, Enter para abrir uno y Esc para cerrar la vista. Muestra hasta 400 elementos de una carpeta y archivos de texto o código de menos de 1 MB. También reproduce audio y video. Para otros archivos puede que solo veas una miniatura o un icono.
+- La barra inferior muestra el número de elementos y el tamaño de los archivos seleccionados.
 - La lista se actualiza cada 5 segundos mientras la miras, así que los archivos que crean los agentes aparecen solos.
 
 En un teléfono, cada fila muestra el tamaño y la fecha bajo el nombre; el botón de búsqueda abre el campo, **Más** contiene también **Como lista**, **Como mosaicos, con imágenes** y **Elegir varios**, y el botón **+** de abajo a la derecha agrega una carpeta o un archivo, o sube archivos.
@@ -124,7 +127,7 @@ Dentro de un repositorio git (una carpeta cuyo historial guarda git), los archiv
 
 Cada fila tiene un menú. Apunta a la fila y haz clic en **Más** (⋯) al final de ella, o haz clic derecho; en un teléfono, toca su ⋯. Contiene:
 
-- **Abrir**.
+- **Abrir**. En una computadora, para una carpeta también puedes elegir **Abrir en una pestaña nueva**.
 - **Editar la imagen** o **Editar el video** (una imagen o un video): se abre en el editor de imágenes o de video, donde **Guardar** sobrescribe el archivo (su versión anterior va a la Papelera) y **Guardar una copia** pone “nombre (edited)” a su lado (consulta [Editar imágenes y videos](/guide/library#edit-pictures-and-videos)).
 - **Empezar una sesión con él** (un archivo; consulta [Empezar una sesión con archivos](/guide/files-git#start-a-session-with-files)), o **Nueva sesión en esta carpeta** (una carpeta: la página de inicio, con esa carpeta elegida).
 - **Añadir a un proyecto** (consulta [Añadir archivos a un proyecto](/guide/files-git#add-files-to-a-project)).
@@ -143,25 +146,30 @@ Para actuar sobre varios elementos a la vez, elígelos:
 - En una computadora, haz clic en la casilla al inicio de una fila (aparece al apuntar a la fila), Ctrl+clic (⌘+clic en un Mac) para añadir uno, Mayús+clic para elegir todo desde el último elegido, o pulsa Ctrl+A para elegirlo todo.
 - En un teléfono, mantén pulsada una fila y luego toca las demás; o **Más** → **Elegir varios**.
 
-La barra indica entonces cuántos elementos hay elegidos, con **Empezar una sesión**, **Añadir a un proyecto**, **Mover a**, **Eliminar** y **Más** (⋯) para el resto del menú: **Copiar en**, **Copiar rutas**, **Descargar como .zip** y más. ✕ (o Esc) los deselecciona todos.
+La barra indica cuántos elementos seleccionaste. Usa ⋯ para moverlos, copiarlos o eliminarlos juntos. En el teléfono las acciones están encima de la lista. ✕ borra la selección.
 
 ### Usar el teclado
 
-Con la lista en uso (haz clic en ella primero), en una computadora:
+Primero haz clic dentro de una carpeta en la página **Archivos**. En un Mac, usa ⌘ en lugar de Ctrl y Opción en lugar de Alt.
 
 | Teclas | Qué hacen |
 | --- | --- |
 | ↑ ↓ | Pasar a la fila de arriba o de abajo (con Mayús se elige sobre la marcha) |
 | → ← | Abrir o cerrar una carpeta en su lugar; en mosaicos, el mosaico contiguo |
 | Enter | Abrir |
-| Espacio | Elegir o dejar de elegir |
-| Retroceso | La carpeta superior |
+| Espacio | **Vista rápida** |
+| Alt+← / Alt+→ | **Atrás** / **Adelante** |
+| Ctrl+F / Ctrl+L | **Filtrar** / Editar la ruta de la carpeta |
+| Ctrl+Mayús+N | **Nueva carpeta** |
+| Ctrl+X / Ctrl+C / Ctrl+V | **Cortar** / **Copiar** / **Pegar** |
+| Mayús+F10 | Abrir el menú del elemento |
+| Retroceso / Alt+↑ | Subir una carpeta |
 | Supr | Eliminar |
 | F2 | Cambiar nombre |
 | Ctrl+A | Elegir todo |
-| Esc | Deseleccionar todo y luego vaciar el campo |
+| Esc | Vaciar el portapapeles de archivos, luego quitar la selección y después borrar el filtro |
 
-Al escribir una letra se empieza **Buscar en** con ella.
+Escribe una letra para empezar a filtrar. Si tu navegador usa Ctrl+L, haz clic en el lápiz junto a la ruta.
 
 ### Crear un archivo o una carpeta
 
@@ -182,6 +190,8 @@ Una carpeta no puede entrar en sí misma, y mover no reemplaza nada: si el desti
 
 - **Duplicar** crea una copia a su lado, con “copy” después del nombre (`report copy.pdf`, luego `report copy 2.pdf`).
 - **Copiar en** copia en otra carpeta, elegida como en **Mover a**. Si el nombre ya existe allí, la copia se nombra de la misma manera. **Mostrar** en el mensaje abre esa carpeta.
+
+En la página **Archivos**, elige **Cortar** o **Copiar**, abre la carpeta de destino y elige **Pegar**. Funciona entre pestañas de la misma ventana de Hydor y deja intacto el portapapeles del sistema. Guarda los cambios antes de mover un archivo. Al cortar, el archivo solo se mueve cuando lo pegas.
 
 ### Eliminar y devolver
 
@@ -237,9 +247,9 @@ Lo que conservaste en un proyecto antes de que Hydor hiciera esto obtiene sus ar
 
 **Abrir uno.** En **Archivos** y en la pestaña **Archivos** de un proyecto, el archivo tiene una insignia que indica qué es (**Documento**, **Diapositivas**, **Imagen**…).
 
-- Un clic lo abre en el editor de Hydor, o en la página propia de la imagen, el video o el sonido, con sus versiones, comentarios y opciones para compartir.
+- Abre el archivo en el editor de Hydor o en la página de la imagen, el video o el audio para ver las versiones, los comentarios y las opciones para compartir.
 - Su menú ⋯ es el menú de un archivo (consulta [Trabajar con archivos y carpetas](/guide/files-git#work-with-files-and-folders)); lo que pertenece al elemento mismo, como compartirlo, exportarlo o moverlo a **Sin proyecto**, está en la página que se abre.
-- Un documento LaTeX que es una carpeta tiene la insignia **LaTeX**: un clic abre la carpeta, y su main.tex abre allí el documento en el editor de Hydor.
+- Si la carpeta lleva la etiqueta **LaTeX**, abre la carpeta y luego main.tex para editar el documento.
 
 **Cambios hechos fuera de Hydor.** Cuando tú, otro programa (como Word) o el script de un agente modifican el archivo, el cambio vuelve como una versión nueva, que las versiones del elemento muestran como **cambiado en su archivo**. Una imagen, un video o un sonido conserva la que era entre sus **Versiones anteriores**.
 
@@ -262,19 +272,19 @@ Lo que conservaste en un proyecto antes de que Hydor hiciera esto obtiene sus ar
 
 Para que una sesión nueva empiece con algunos archivos:
 
-1. Abre el menú de un archivo (o elige varios) y haz clic en **Empezar una sesión con él** (o **Empezar una sesión**, en la barra de lo elegido).
-2. Se abre la página de inicio con ellos en el cuadro de mensaje, cada uno marcado como “en esta computadora”. Quita uno con su ✕, añade archivos de tu dispositivo con el clip, y elige el agente y la carpeta como de costumbre.
+1. En una computadora, selecciona hasta 20 archivos o carpetas y elige **Nueva sesión** en el inspector o la barra inferior. El menú de un archivo también ofrece **Empezar una sesión con él**. En el teléfono, selecciona los archivos y toca **Empezar una sesión**.
+2. Se abre la página de inicio con los archivos en el cuadro de mensaje, marcados como «en esta computadora». Quita un archivo con su ✕ o usa **Adjuntar archivos** para añadir uno de tu dispositivo. Elige la carpeta en el cuadro y el agente en **Opciones → Agente**.
 3. Escribe qué hacer con ellos y pulsa **Inicio**.
 
-No se sube nada: el mensaje nombra cada archivo por su ruta, así que el agente lo abre donde está, y las imágenes (PNG, JPEG, GIF y WebP de hasta 5 MB) también se envían al modelo para que las vea. Con un mensaje van hasta 20 archivos.
+El mensaje le da al agente las rutas en esta computadora. No hace falta subir nada. Las imágenes (PNG, JPEG, GIF y WebP de hasta 5 MB) también se envían al modelo.
 
-Para una carpeta, **Nueva sesión en esta carpeta** abre la página de inicio con la sesión configurada para trabajar en ella.
+Para trabajar en la carpeta actual, quita la selección y elige **Usar carpeta**. También puedes elegir **Nueva sesión en esta carpeta** en el menú de una carpeta.
 
 **Empezar una sesión con él** también está en **Más** (⋯) de un archivo en el editor, en la ventana en que se abre un archivo sobre una sesión, en las tarjetas de archivos que un agente te entregó y en las imágenes que creó un agente.
 
 ## Subir archivos y carpetas
 
-- **Subir** en la barra sube archivos a la carpeta en la que estás; su flecha (**Más formas de subir**) y **Nueva** tienen **Subir archivos** y **Subir una carpeta**. En un teléfono, el botón **+** → **Subir archivos** elige archivos o fotos del teléfono.
+- Elige **Subir archivos** o **Nueva** → **Subir una carpeta**. En el teléfono, toca **+** → **Subir archivos** para elegir archivos o fotos.
 - En una computadora, arrastra archivos o carpetas enteras desde tu escritorio a la carpeta, a una carpeta dentro de ella o a un lugar (“Suelta los archivos aquí para subirlos”). Las carpetas vacías también se incluyen.
 
 Las subidas aparecen en el panel **Subidas**, abajo a la derecha: cuánto se ha enviado, archivo por archivo. **Cancelar** detiene una, y ✕ quita del panel una ya terminada. Los archivos grandes se suben en fragmentos de 32 MB.
@@ -287,7 +297,7 @@ Antes de enviar nada, la app comprueba si hay archivos con los mismos nombres en
 
 ## Abrir y editar un archivo
 
-Haz clic en un archivo de la carpeta. Se abre en el editor, en una pestaña propia. La primera pestaña vuelve a la carpeta (o a la búsqueda, a los archivos recientes o a la papelera) desde la que lo abriste. Los últimos 12 archivos que abriste se quedan como pestañas: haz clic en una para volver a ella y ciérrala con su ✕ o con un clic con el botón central. **Archivos recientes**, entre los lugares, muestra los que abriste hace poco.
+En una computadora, cada archivo se abre en su propia pestaña. Elige la pestaña de una carpeta para seguir explorando. Los últimos 12 archivos se quedan en pestañas. Cierra una con ✕ o con el botón central del ratón. **Archivos recientes** muestra los archivos que abriste hace poco.
 
 ![Un archivo abierto en el editor: su ruta y las herramientas encima del texto, y el cursor, el lenguaje, la sangría y los finales de línea debajo](images/files-git-editor.webp)
 
@@ -598,7 +608,7 @@ El cuadro de búsqueda (Ctrl+K, ⌘K en un Mac) también encuentra archivos por 
 
 ## Buscar en los archivos
 
-Una sola búsqueda encuentra archivos por su nombre y por el texto que contienen, en cualquier lugar bajo una carpeta. Escribe en el campo **Buscar en** de una carpeta y pulsa Intro, o ve a [Buscar en archivos](/search).
+Para buscar nombres y contenido en toda una carpeta, escribe en **Filtrar** y pulsa Enter o ve a [Buscar en archivos](/search).
 
 ![Una búsqueda de “discount” en una carpeta: primero el archivo con ese nombre y luego las líneas coincidentes de cada archivo con la palabra marcada](images/files-git-search.webp)
 
@@ -693,12 +703,12 @@ Ctrl+S (⌘S en una Mac) guarda. Como con otros archivos, si el cuaderno cambia 
 
 ## Ver tus repositorios en la página de Git
 
-Haz clic en **Git** en la barra de iconos, o ve a [Git](/git). A la izquierda aparece la lista de tus repositorios git, con los usados más recientemente primero:
+Abre **Git** en la barra de iconos o ve a [Git](/git). Pulsa el nombre del repositorio en la barra lateral para ver tus repositorios, empezando por los que usaste más recientemente.
 
 - aquellos en los que trabajaron tus sesiones (la carpeta de una sesión, o un archivo que editó una sesión; los lugares temporales como `/tmp` se dejan fuera);
 - los que añadiste tú.
 
-Cuando hay más de seis, un campo en la parte superior permite buscar uno por nombre.
+Escribe un nombre o una carpeta en el campo de búsqueda para filtrar la lista.
 
 ![La lista de repositorios, cada uno con su rama y marcas de cambios y de commits por enviar, y el nombre, la rama y las pestañas del repositorio abierto](images/files-git-repos.webp)
 
@@ -706,7 +716,7 @@ La primera vez que abres la página de Git, un recorrido breve, pensado para qui
 
 Una tarjeta explica con palabras sencillas qué es Git (puntos de guardado para una carpeta: commits, en un repositorio); después se ilumina cada parte de la página, una por una, con su propia tarjeta: tus repositorios, **Cambios**, **Commit**, mantener una copia en línea (**Push** y **Pull**), **Historial**, **Ramas**, y que puedes simplemente pedírselo a un agente.
 
-Avanza con **Siguiente** y **Atrás**; **Hecho** lo termina, y **Omitir** o Esc lo cierran antes. **Muéstrame cómo funciona** (el botón de la brújula, arriba a la derecha de la página) lo inicia de nuevo cuando quieras.
+Avanza con **Siguiente** y **Atrás**; **Hecho** lo termina, y **Omitir** o Esc lo cierran antes. **Muéstrame cómo funciona** (el botón de la brújula, junto al botón de actualizar) lo inicia de nuevo cuando quieras.
 
 Cada repositorio muestra su nombre y su rama, y pequeñas marcas cuando hay algo por hacer:
 
@@ -717,11 +727,11 @@ Cada repositorio muestra su nombre y su rama, y pequeñas marcas cuando hay algo
 
 En la parte superior de la página, **Traer los datos del remoto de cada repositorio** (la nube) pregunta a cada remoto qué hay de nuevo, y **Actualizar** vuelve a leer la lista.
 
-Haz clic en un repositorio para abrirlo junto a la lista. En su parte superior: su nombre y su carpeta, la rama en la que estás, una línea sobre cómo está respecto al remoto, **Sincronizar** y un menú ⋯. Debajo, cuatro pestañas: **Cambios**, **Historial**, **Ramas** y **Stashes**.
+Elige un repositorio. El botón bajo su nombre te permite cambiar de rama. La barra lateral muestra el estado de tu rama respecto al remoto, **Sincronizar**, el menú ⋯, los archivos modificados y el mensaje del commit. Todo sigue ahí al pasar de **Cambios** a **Historial**, **Ramas** o **Stashes**.
 
 - En una computadora, se abre el repositorio que usaste por última vez cuando entras a la página.
-- En una ventana pequeña, la lista se pliega en el título de la página (haz clic en el nombre del repositorio para elegir otro).
-- En un teléfono, la lista es una página aparte, y un repositorio se abre encima con una flecha para volver.
+- En una ventana pequeña o en el teléfono, pulsa la barra con los nombres del repositorio y de la rama para abrir la barra lateral. Elige un archivo para ver sus cambios o cierra la barra lateral para volver.
+- En el teléfono, primero elige un repositorio de la lista. La flecha de la barra lateral te devuelve a la lista.
 
 ### Añadir un repositorio
 
@@ -779,16 +789,16 @@ El git de la app nunca pide una contraseña: enviar y traer usan las claves SSH 
 
 ![La pestaña Cambios: cada archivo modificado con su letra y las líneas añadidas y eliminadas, la casilla que lo incluye en el commit, y debajo el resumen, la descripción, Escribir mensaje, Commit y Commit y push](images/files-git-commit.webp)
 
-Haz clic en un archivo para ver sus cambios junto a la lista (en un teléfono, en una página aparte). Donde hay espacio, **Unificada** y **Lado a lado** muestran las líneas antiguas y nuevas una debajo de otra o una junto a otra.
+Las flechas bajo las diferencias te permiten pasar de un archivo a otro. Haz clic en un archivo para ver sus cambios junto a la lista (en un teléfono, en una página aparte). Donde hay espacio, **Unificada** y **Lado a lado** muestran las líneas antiguas y nuevas una debajo de otra o una junto a otra.
 
-No hay un paso de preparación (staging) aparte: cada archivo tiene una casilla que lo incluye en el próximo commit (al principio, todos), y la casilla de arriba los marca o desmarca todos (“3 de 4 en el commit”).
+Al principio se seleccionan todos los archivos modificados. Los dos grupos muestran qué archivos entrarán en el próximo commit y cuáles quedarán fuera. Marca o desmarca la casilla de un archivo, usa el botón sobre sus diferencias o cambia la selección de todo el grupo. Hasta que hagas el commit, la selección no modifica el índice de Git.
 
 - **Descartar esta parte**, en la parte superior de cada parte de los cambios de un archivo, devuelve solo esas líneas a como estaban en el último commit (después de una pregunta).
 - El menú ⋯ de un archivo:
   - **Abrir el archivo**, **Mostrar en Archivos**, **Mostrar en Finder**, **Mostrar en el Explorador de archivos** o **Mostrar en la carpeta** (en la app de escritorio).
   - **Descartar los cambios** (para un archivo nuevo, **Eliminar el archivo nuevo**; ambos preguntan antes y no se pueden deshacer).
   - **Ignorarlo** (un archivo nuevo) o **Dejar de rastrear e ignorar** (un archivo que git conserva: el próximo commit lo saca del repositorio, y sigue en esta computadora). Ambos lo añaden a `.gitignore`.
-- El icono de caja en la parte superior de la lista aparta todos los cambios en un stash (consulta [Apartar cambios con un stash](/guide/files-git#put-changes-aside-with-a-stash)).
+- El icono de caja junto al mensaje del commit aparta todos los cambios en un stash (consulta [Apartar cambios con un stash](/guide/files-git#put-changes-aside-with-a-stash)).
 
 Para hacer un commit, en la parte inferior de la lista:
 
@@ -803,7 +813,7 @@ Cuando todo está confirmado, Cambios dice **Nada que confirmar** y muestra el �
 
 ## Cuando un merge se detiene por conflictos
 
-Cuando ambos lados cambiaron las mismas líneas (una sincronización que trae commits, fusionar una rama, revertir un commit), git se detiene a medias, y el repositorio lo indica sobre sus pestañas: “Merging origin/main into main stopped: 1 file clashes”. Los archivos en conflicto aparecen ahí y están marcados con **C** en Cambios; haz clic en uno para verlo.
+Cuando ambos lados cambiaron las mismas líneas (una sincronización que trae commits, fusionar una rama, revertir un commit), git se detiene a medias, y el repositorio lo indica debajo de sus pestañas: “Merging origin/main into main stopped: 1 file clashes”. Los archivos en conflicto aparecen ahí y están marcados con **C** en Cambios; haz clic en uno para verlo.
 
 En cada uno de esos archivos, git ha puesto ambas versiones entre marcadores: `<<<<<<<` y la tuya, `=======`, y luego la otra hasta `>>>>>>>`. Abre el archivo, deja lo que deba quedarse y elimina los marcadores. Un archivo aparece como resuelto, con una marca de verificación, cuando ya no quedan marcadores. Después:
 
@@ -930,10 +940,12 @@ Los archivos nuevos que git aún no rastrea se muestran cuando son archivos de t
 
 Haz clic en **Sistema** y luego en **Terminal**, o ve a [Terminal](/terminal): shells reales en esta computadora. Si no hay ninguna abierta, se inicia una en tu carpeta de inicio.
 
-![La página Terminal: un shell, con su pestaña con el nombre de su carpeta, y la salida de comandos de git](images/files-git-terminal.webp)
+![La página Terminal con dos pestañas de shell y la salida de comandos de Git en la pestaña seleccionada](images/files-git-terminal.webp)
 
 - Cada terminal es una pestaña, con el nombre de su carpeta y del programa que se ejecuta en ella. **Nueva terminal** (+) abre otra, también en tu carpeta de inicio.
-- Haz doble clic en una pestaña para cambiarle el nombre.
+- Cuando vuelves a una pestaña, el shell conserva su carpeta de trabajo, el historial de comandos, la salida y el comando que dejaste a medio escribir. Si tienes muchas pestañas abiertas, desplázate por la barra de pestañas. **Nueva terminal** siempre queda a la vista.
+- Para cambiar el nombre de una pestaña, haz doble clic en ella o pon el foco en la pestaña y presiona F2. Presiona Enter para guardar el nombre o Escape para cancelar.
+- Con el foco en una pestaña, usa las flechas izquierda y derecha para cambiar de pestaña, Inicio (Home) o Fin (End) para ir a la primera o la última y Supr (Delete) para cerrarla.
 - ✕ cierra una terminal. Si aún hay un programa en ejecución, la app te pregunta antes, porque cerrarla termina el shell y todo lo que ejecuta.
 - Los enlaces de la salida se abren en una pestaña nueva. Un enlace largo que un programa partió en varias filas, como un enlace para iniciar sesión, se abre completo desde cualquiera de sus filas, y se copia completo cuando lo seleccionas entero.
 
@@ -1037,6 +1049,9 @@ Un agente que tiene capturas de pantalla como archivos (las tomó con un script,
 - Haz clic en una imagen para revisarla: en una pantalla ancha se abre junto a la conversación, como las páginas; en una ventana más estrecha o en un teléfono, sobre la app. Las flechas de su parte superior van a las otras pantallas de la respuesta. Si el agente escribió una nota sobre la pantalla, aparece arriba.
 - Los botones de computadora y teléfono cambian entre los tamaños, y los botones de luna y sol entre los temas oscuro y claro, cuando el agente tomó ambos. **Verlas en grande** abre las imágenes sobre la app.
 - Cuando el agente dio una imagen anterior de una pantalla, su antes y su después se muestran uno sobre otro: arrastra el control deslizante (o pulsa ← y →) para pasar de uno a otro, o elige **Lado a lado**.
+- Elige **Marcar** para dibujar sobre la imagen **Después** con el tamaño y el tema seleccionados, o sobre la única imagen disponible. Para marcar la imagen **Antes**, ábrela primero con **Verlas en grande**.
+  - Dibuja a mano alzada, añade flechas o recuadros o deshaz una marca. En el teléfono, pellizca para cambiar el zoom y arrastra con dos dedos para desplazarte.
+  - Toca un número para editar su nota o **General** para comentar toda la imagen. **Añadir al mensaje** coloca una copia marcada y tus comentarios en el borrador. Revísalo antes de enviarlo. El original no cambia.
 - **Todo bien** y **Cambiar algo** ponen una línea sobre la pantalla en el cuadro de mensaje, para que la termines y la envíes.
 - En una pantalla ancha, el después de una pantalla se abre por sí solo junto a la conversación cuando llega.
 - Una imagen posterior sin una anterior se muestra sola, con "No hay imagen anterior con la que comparar"; al agente se le indica que tome primero la anterior la próxima vez.
@@ -1049,36 +1064,37 @@ Las imágenes que la app toma de una app web las toma en esta computadora un Chr
 
 ## Vigilar esta computadora en Monitor
 
-Haz clic en **Sistema** y luego en **Monitor**, o ve a [Monitor](/system/monitor). Arriba verás el nombre de la computadora, su procesador, cuántos hilos tiene, cuánto tiempo lleva encendida y su sistema operativo.
+Haz clic en **Sistema** y luego en **Monitor**, o ve a [Monitor](/system/monitor). Arriba verás el nombre de la computadora y cuánto tiempo lleva encendida. Si la ventana es ancha, también verás el sistema operativo.
 
-![Monitor: mosaicos de CPU, memoria, red y disco con un pequeño gráfico cada uno, y debajo gráficos más grandes del procesador y sus núcleos, la memoria, la red y el almacenamiento](images/files-git-monitor.webp)
+![Monitor con lecturas en tiempo real, seis secciones y gráficos de CPU, memoria, red y almacenamiento](images/files-git-monitor.webp)
 
-Los mosaicos de la parte superior muestran, con un pequeño gráfico de los últimos dos minutos:
+Los gráficos pequeños muestran los últimos dos minutos. Haz clic en un valor para ver los detalles.
 
-- **CPU**: lo ocupado que está el procesador y los promedios de carga.
-- **Memoria**: cuánta se usa, de cuánta en total.
-- **GPU × n** (cuando hay GPU de NVIDIA): el uso promedio y la memoria gráfica usada.
-- **Red**: datos que entran y salen por segundo.
-- **E/S de disco**: datos leídos y escritos por segundo.
+- **CPU** muestra el uso del procesador y los promedios de carga. **Memoria** indica la cantidad de RAM en uso y la capacidad total.
+- **GPU × n** muestra el uso promedio y la memoria gráfica en uso cuando hay GPU de NVIDIA.
+- **Red** muestra cuántos datos se reciben y envían por segundo. **Almacenamiento** indica cuántos se leen y escriben por segundo.
 
-Más abajo, con más detalle:
+Usa la barra debajo de las lecturas para cambiar entre las seis secciones. La barra sigue visible al desplazarte.
 
-- **CPU**: un gráfico, la carga de cada núcleo y la temperatura cuando se conoce.
-- **Memoria**: un gráfico, la RAM usada con caché y búferes, el swap y cuánta hay disponible.
-- Una tarjeta por cada **GPU**: uso, memoria gráfica, consumo de energía frente a su límite, temperatura, ventilador, estado de rendimiento y velocidad de reloj (en un teléfono, sin su gráfico).
-- **Red**: descarga y subida, y cada conexión de red.
-- **Almacenamiento**: lecturas y escrituras, y cada disco con su espacio libre, su sistema de archivos y lo lleno que está.
-- **Sensores**: temperaturas, en rojo a partir de 85 °C.
-- **Kernels de cuadernos** (mientras haya alguno en ejecución): cada uno con su entorno, estado y memoria, **Mostrar en Finder**, **Mostrar en el Explorador de archivos** o **Mostrar en la carpeta** (en la app de escritorio) para abrir su cuaderno, y **Apagar**.
-- **Sesiones** (mientras haya alguna en ejecución, en Linux y en Mac): los programas de cada sesión activa (los de su agente, los comandos que ejecuta y los servidores que inició), primero los que más memoria usan, con cuántos hay, su CPU y su memoria.
-  - A la derecha, los límites con los que se ejecutan las sesiones: haz clic en ellos para cambiarlos ([Limitar cada sesión](/guide/app#limit-each-session)).
-  - Haz clic en una sesión para abrirla.
-- **Procesos**: los 12 programas más activos por **CPU** o **Memoria** (o **GPU**, para los que usan una), con ID de proceso, usuario, CPU y memoria. Apunta a una fila para ver su comando completo.
+- **Gráficos** se abre primero. Muestra la actividad de la CPU, la memoria, la red y el almacenamiento. Puedes consultar la carga de cada núcleo, la temperatura de la CPU cuando esté disponible, la RAM en uso y disponible, la caché, los búferes y el espacio de intercambio. Elige **Detalles** en el gráfico de red o almacenamiento para ver más información.
+- **Sesiones** muestra en Linux y Mac cuántos programas ejecuta cada sesión activa y cuánta CPU y memoria usan. Las sesiones que más memoria usan aparecen primero. Haz clic en el nombre de una sesión para abrirla.
+  - Haz clic en los límites de la parte superior para cambiarlos, aunque no haya sesiones activas ([Limitar cada sesión](/guide/app#limit-each-session)).
+- En **Procesos**, elige **CPU** o **Memoria** para ver los 12 programas que más consumen ese recurso. Si **GPU** está disponible, elige esa opción para ordenar por uso de memoria gráfica (VRAM).
+  - Busca por nombre del proceso, comando, usuario o ID del proceso (PID). La búsqueda abarca todas estas listas a la vez y ordena los resultados según el recurso elegido.
+  - Haz clic en el nombre de un proceso para ver el comando, el PID y el usuario. Vuelve a hacer clic para ocultar los detalles. También puedes pasar el puntero por una fila para ver el comando.
+- **Red** muestra la evolución de las velocidades de descarga y subida y las velocidades actuales de cada interfaz de red.
+- **Almacenamiento** muestra cómo cambian las velocidades de lectura y escritura y, para cada disco, el sistema de archivos, la capacidad y el espacio ocupado y libre.
+- **Hardware** muestra el modelo del procesador, el número de hilos, el sistema operativo, el kernel y la memoria gráfica cuando está disponible.
+  - **Sensores** muestra las temperaturas, incluidas las de las GPU. Los valores de 85 °C o más aparecen en rojo.
+  - Cada **GPU** tiene un gráfico de uso, datos de memoria y consumo eléctrico con sus respectivos límites, temperatura, velocidad del ventilador, estado de rendimiento y frecuencia de reloj.
 
-Toma una lectura cada 2 segundos mientras la página está abierta y conserva los últimos 10 minutos.
+En **Gráficos** y **Sesiones** también verás los **Kernels de cuadernos** en ejecución, con su entorno, estado y uso de memoria. Haz clic en el nombre de un cuaderno para abrirlo. En la app de escritorio, usa **Mostrar en Finder**, **Mostrar en el Explorador de archivos** o **Mostrar en la carpeta** para localizarlo. Elige **Apagar** para detener un kernel.
+
+Mientras la página esté abierta, los gráficos se actualizan cada 2 segundos y muestran hasta 10 minutos de historial.
 
 ## Pregunta a un agente
 
+- “Compara los dos archivos que adjunté y enumera los cambios sin modificar ninguno de los dos.”
 - "En el archivo que tengo abierto, añade sobre cada función un comentario que explique lo que hace."
 - "Comparte mi carpeta ~/Documents/Thesis con cualquiera que tenga el enlace, solo para ver, durante una semana."
 - "¿Quién tiene acceso al archivo notes.md que tengo abierto?"
@@ -1101,9 +1117,10 @@ Toma una lectura cada 2 segundos mientras la página está abierta y conserva lo
 - "¿Ya pasaron las comprobaciones del pull request de esta sesión?"
 - "Escribe una guía de lectura de lo que cambia esta rama."
 - "Resuelve los conflictos de fusión en ~/code/shop-api: conserva lo que quiso decir cada lado y luego dime qué elegiste."
-- "¿Qué cambió en ~/code/shop-api esta semana? Resume los commits con palabras sencillas."
+- "¿Cómo reviso cada cambio de ~/code/shop-api y dejo los archivos de prueba fuera del próximo commit?"
 - "La búsqueda se volvió lenta después de v2.3 en ~/code/shop-api: encuentra el commit que la hizo lenta."
 - "¿Qué servidores de desarrollo se están ejecutando ahora mismo en esta computadora?"
 - "Haz más grande el botón de la página de pago y muéstrame el antes y el después en un teléfono, con el tema oscuro."
 - "Ejecuta las pruebas de Playwright que toman capturas de pantalla de cada página y luego muéstramelas bajo un encabezado para cada parte de la app, con las del teléfono junto a las de la computadora."
-- "¿Qué está usando más memoria en esta computadora?"
+- "¿Cómo veo qué sesión usa más memoria? ¿Cómo busco un proceso por su PID en Monitor?"
+- “¿Cómo dibujo en esta captura y te envío los cambios?”

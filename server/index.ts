@@ -1636,6 +1636,27 @@ app.delete('/api/accounts/claude/api-keys/:account', async (req) => {
   return { ok: true };
 });
 
+app.put('/api/accounts/codex/api-keys/:account', async (req) => {
+  const id = (req.params as { account: string }).account;
+  const acct = id === OWN_ACCOUNT ? undefined : accountById(db, id);
+  if (id !== OWN_ACCOUNT && acct?.agent !== 'codex') throw new HttpError(404, 'No such Codex account');
+  const key = String((req.body as { key?: string })?.key ?? '').trim();
+  if (!/^sk-[A-Za-z0-9_-]{20,}$/.test(key) || key.startsWith('sk-ant-')) throw new HttpError(400, 'That is not an OpenAI API key');
+  const r = await fetchForAccount({ ...agentBaseEnv(), ...accountEnv(db, 'codex', acct?.id) }, 'https://api.openai.com/v1/models', { headers: { authorization: `Bearer ${key}` }, redirect: 'manual', signal: AbortSignal.timeout(15_000) }).catch(() => null);
+  if (r && (r.status === 401 || r.status === 403)) throw new HttpError(400, 'OpenAI refused that key');
+  setApiKey(db, acct?.id, key, acct?.name ?? sessions.accountName('codex', undefined), 'codex');
+  broadcastAccounts();
+  return { ok: true, checked: !!r?.ok };
+});
+app.delete('/api/accounts/codex/api-keys/:account', async (req) => {
+  const id = (req.params as { account: string }).account;
+  const acct = id === OWN_ACCOUNT ? undefined : accountById(db, id);
+  if (id !== OWN_ACCOUNT && acct?.agent !== 'codex') throw new HttpError(404, 'No such Codex account');
+  setApiKey(db, acct?.id, null, '', 'codex');
+  broadcastAccounts();
+  return { ok: true };
+});
+
 /**
  * The environment variables for an account's programs (a proxy for Codex behind one, say): `account` is "own" for the
  * program's own sign-in or an added account's id; none clears them. They apply to what starts after this.

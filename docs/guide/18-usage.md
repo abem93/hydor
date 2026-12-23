@@ -1,8 +1,8 @@
 # Usage, limits and costs
 
-Claude Code, Codex, Grok Build and Antigravity CLI (on your Google AI plan) run on plans with usage limits, and every model call has a price. This topic shows where to see how much of each plan you've used and when it resets, what happens at a limit (and how to have sessions continue by themselves), what the agents did over time, and how the app estimates costs, including prices you set yourself.
+Use **Usage** to see what your sessions would cost at API prices and how much of each plan you have left. You can also check when a limit resets, have sessions resume automatically and set your own model prices.
 
-![Usage: how much of each plan you have used, and when it resets](images/usage.webp)
+![Usage with a shortcut to Plan limits, estimated API costs for seven days and a breakdown by program](images/usage.webp)
 
 ## Open the Usage page
 
@@ -12,34 +12,41 @@ Open **Usage** on the rail (on a phone, open the sidebar first). A thin bar unde
 - It turns red when nothing is left.
 - Hover over it to see what each subscription has left. Antigravity CLI counts as it was last read.
 
-The [Usage page](/usage) has three tabs:
+The [Usage page](/usage) opens on **7 days**, including today. **30 days** also shows one bar per day in your time zone. **24 hours** shows one bar per hour, including the current hour. If that option is unavailable on a computer running an older version of Hydor, update it there.
 
-- **Limits** (`/usage`): how much of each plan is left, and when it resets.
-- **Activity** (`/stats`): lines changed, tokens and sessions over time.
-- **Arena** (`/arena`): which models win on your own tasks.
+- Pick a total above the chart to plot it. **API cost (est.)** shows the estimated value of the recorded tokens in USD at API prices. It excludes subscription fees. Your bill may differ.
+- **Total tokens** includes regular input, cached input and output. **Output tokens** counts what the models wrote. **Prompts** includes messages from apps and scheduled tasks as well as your own.
+- Under **Breakdown**, choose **Program**, **Model** or **Project**. The colours in the bars match the rows. Each percentage is that row’s share of the selected total. Sessions outside a project appear under **No project**. On a phone, the table shows the cost and one other figure. Tap a total to change which figure you see. If you switch programs during a conversation, **Usage** and **Activity** count each part under the program that ran it. If Hydor can no longer identify an ACP program, its usage appears under **Other agents**.
+- Select a bar to see the breakdown and estimated cost for that hour or day. The totals above the chart still cover the whole range. Select the bar again, click the **×** beside the date or change the range to clear the selection. With the chart focused, use the left and right arrows to move, Enter to select and Esc to clear.
+
+Beside **Usage**, open **Activity** (`/stats`) for lines changed, tokens and sessions over time, or **Arena** (`/arena`) to compare models on your tasks. From either tab, choose **Limits** to return to the chart and **Plan limits**.
 
 ### How often the numbers are read
 
-The app reads your usage when you open the page, and every five minutes while the app is open. On the Limits tab, **Refresh** reads it again now. In between, each card also shows what that account's sessions last heard from the provider, so a limit a session has just hit shows on its card at once.
+Hydor reads plan usage when you open the page and every five minutes while the app is open. **Refresh** beside **Plan limits** updates both the limits and the chart. Each account also shows the latest information its sessions received from the provider, so a newly reached limit appears right away.
 
 - **Grok Build**: its usage is read from its agent a few minutes apart, and **Refresh** reads it at once too.
-- **Antigravity CLI**: read when you open the Limits tab (again after two minutes), with **Refresh**, and right after you sign in, never on a clock: Google asks apps not to read its plans by themselves. Its card says how long ago that was, and a limit whose reset has passed since shows as unused.
+- **Antigravity CLI** is an exception. Google asks apps to avoid automatic checks. Hydor reads the plan when you open **Usage** (reusing a reading less than two minutes old), when you choose **Refresh** and right after sign-in. The card shows how old the reading is and treats a limit as unused once its reset time passes.
 - **Two or more accounts of an agent**: the app also reads them when it starts, and when a session starts or gets a message and the numbers are old.
 
 ## Read a plan's limits
 
-The **Limits** tab has a card for Claude Code, one for Codex, one for Grok Build and one for Antigravity CLI (once they are set up: signed in to under Accounts, or added in [Settings → Agents → More agents](/settings?s=agents)), and one for each account you added in [Settings → Agents → Accounts](/settings?s=accounts).
+Choose **Plan limits** beside **Usage** at the top of the page to jump straight to your accounts. On both desktop and phone, you can also scroll down to the full-width section below **Breakdown**.
 
-![The Limits tab: the Claude Code and Codex cards, each with its limits, bars and reset times, and the extra usage, limit resets, surfaces and daily tokens](images/usage-limits.webp)
+Use **Search accounts** to filter by program, account name, email or plan. If you see **No matching accounts**, clear the search to show all accounts again.
 
-A program's own account has no card while it is signed out and the program has an added account: sessions use that one. On a wide screen the cards sit two to a row; on a phone, one under the other.
+The list includes Claude Code and Codex. Grok Build and Antigravity CLI appear once you sign in under **Accounts** or add them in [Settings → Agents → More agents](/settings?s=agents). Each account you add in [Settings → Agents → Accounts](/settings?s=accounts) has its own row. If a program’s own account is signed out and you’ve added another, sessions use the added account and only that account appears.
 
-Each card shows the account's email and plan, how long ago the numbers were read, and one row per limit (a window of time with a cap on use). Each row gives the percentage used, a bar, the percentage left, and when it resets ("resets in 2 h 15 min"; hover for the exact time). A warning sign appears at 90% or more.
+![Plan limits with one row per account, usage bars and reset times for Claude Code and Codex](images/usage-limits.webp)
 
-The rows differ by agent:
+Each account card fits in one compact row. It shows the email, plan and time since the last update. When there’s room, the limits appear together beside the account information.
+
+Each limit caps usage over a period of time. A bar shows how much you’ve used, with the percentages used and left and the time until the limit resets (“resets in 2 h 15 min”). Hover over the countdown for the exact time. A warning appears at 90% or more.
+
+The limits vary by agent.
 
 - **Claude Code**: **Current session (5 h)**, **Weekly · all models**, and weekly limits for one model, such as **Weekly · Sonnet only**.
-- **Codex**: **5-hour window**, **Weekly**, or windows of other lengths. When Codex has several limits, each row starts with the limit's name.
+- **Codex**: **5-hour window**, **Weekly**, or windows of other lengths. When Codex reports several limits, each bar is labelled with the limit’s name. After a plan change, choose **Refresh** to see the plan name Codex reports with your limits.
 - **Grok Build**: how much of the plan's usage the period has used, **Weekly** as a rule (or **Monthly** or **Daily**, as your plan's period is), with when it resets.
   - The numbers are Grok's own. The card also names the plan (SuperGrok Heavy, say).
   - Grok Build's own account has its card, and each Grok account you added has one.
@@ -57,6 +64,9 @@ Depending on the plan, the card also shows:
   - For Grok Build it is its prepaid balance in dollars; for Antigravity CLI, the Google AI credits left.
 - **Pay as you go** (Grok Build): when the plan has it turned on, what you spent on it this month against its cap ("$12.00 of $50.00 this month").
 - **Limit resets**: resets you can use now (see [Use a limit reset](#use-a-limit-reset)).
+
+If the account has charts, expand **Details** in its row to see them.
+
 - **This week by surface** (Claude): how this week's use splits between the places you use Claude.
 - **Tokens per day** (Codex): a chart of the last 30 days, with your lifetime total. A token is a piece of a word; models count their reading and writing in tokens.
 
@@ -114,9 +124,9 @@ Which of these happens depends on the settings in the next section:
 ```mermaid
 flowchart TD
   A[A plan runs out of usage] --> B[The turn stops and a notice appears]
-  B --> C{Another account of the agent has usage left?}
-  C -- yes, and Switch accounts at a limit is on --> D[The session carries on with that account]
-  C -- no --> E{Claude Code with Use API credit at a limit on?}
+  B --> C{Account switching on and another eligible plan has usage left?}
+  C -- yes --> D[The session carries on with that account]
+  C -- no --> E{API credit on and a key saved for this Claude Code or Codex session?}
   E -- yes --> F[The session carries on, billed to your API key]
   E -- no --> G{Resume after usage limits on, or Resume at reset pressed?}
   G -- yes --> H[The session continues a minute after the reset]
@@ -148,9 +158,9 @@ This holds with the switch or with **Resume at reset**.
 
 ### Carry on with another account instead
 
-With more than one account for the agent (Claude Code, Codex or Grok Build), [**Switch accounts at a limit**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) carries the session on with another account right away instead, and waits only when every account is at its limit (see [Agents, accounts and models](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
+For Claude Code, Codex and Grok Build, [**Switch accounts at a limit**](/settings?s=accounts&find=Switch%20accounts%20at%20a%20limit) first tries another eligible account with usage left (see [Agents, accounts and models](/guide/agents-models#use-all-your-accounts-switch-at-a-limit)).
 
-For Claude Code, [**Use API credit at a limit**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit) can carry it on then, billed to an Anthropic API key you saved, instead of waiting (see [Use API credit when every account is at its limit](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)).
+If no eligible account is available or account switching is off, Claude Code and Codex can carry on with [**Use API credit at a limit**](/settings?s=accounts&find=Use%20API%20credit%20at%20a%20limit), billed to a saved key for the same program (see [Use API credit when every account is at its limit](/guide/agents-models#use-api-credit-when-every-account-is-at-its-limit)). OpenAI API charges are separate from your ChatGPT subscription and credits.
 
 ## Use a limit reset
 
@@ -228,19 +238,19 @@ Below, in both views, the period so far again, as the tiles count it:
 - **By model**: each model's sessions, prompts, input, cached input, output and API cost.
   - It lists Custom's models (OpenRouter, Ollama, vLLM…) as much as Claude's and Codex's, and those of Grok Build and Antigravity CLI, which say what each turn used as it ends.
   - Click a model to see the whole page for it alone.
-  - A model without a known price shows **set a price** instead. Hover over a model for its price per million tokens and where it comes from ("your price" or "public price table").
+  - Except for OpenRouter, a model without a known price shows **set a price** instead. Hover over a model for its price per million tokens and where it comes from ("your price" or "public price table").
 
 On a phone the tiles sit two to a row, and some table columns are left out.
 
 ### Today on the start page
 
-The start page sums up today in a line under the message box once the agents did something today: "Today · 7 sessions · 12 file edits · $0.84", leaving out a part that is zero. The money is the day's **API cost (est.)**: on a plan (Claude Code, Codex) you pay your plan's fee instead, as its hover says.
+The start page sums up today in a line below the recent sessions once the agents did something today: "Today · 7 sessions · 12 file edits · $0.84", leaving out a part that is zero. The money is the day's **API cost (est.)**: on a plan (Claude Code, Codex) you pay your plan's fee instead, as its hover says.
 
 Hover over the line for the lines added and removed, the input and output tokens, and the prompts; click it to open Activity.
 
 ## How costs are estimated
 
-Claude and ChatGPT plans are flat-rate, so the app shows what the same work would cost at API prices (pay-per-use prices). This tells you how much use you get from a plan, and what a model through the API would cost.
+Claude and ChatGPT subscriptions have a flat fee. To see what the same work would cost through the API, expand **Model rates** below the chart. It shows each model’s prices in USD per million tokens for **Input**, **Cached** and **Output**, and how many tokens of each kind the whole range includes.
 
 The same estimate shows in several places:
 
@@ -254,7 +264,7 @@ How the prices are worked out:
 - Prices you set yourself win over the table.
 - Each session's tokens are priced at its model; a session that changed models is priced at the one it used last.
 - Cached input (text the model read before, served from its cache) is priced at the cached price, or at the input price when there is none.
-- Models with no known price (a family name alone, such as "opus", or a model the table doesn't list) count for nothing in the totals, and show **set a price** in By model.
+- If a model's price is unknown, its tokens still count. A dash in the cost column means no estimate is available. An asterisk marks a partial estimate, and a note below the chart gives the number of tokens excluded from the cost. A known price of zero counts as free.
 
 OpenRouter models use prices fetched automatically from OpenRouter, including cached input prices. You do not need to enter them. If OpenRouter has no price available, **By model** shows a dash rather than asking you to set one.
 
@@ -262,9 +272,9 @@ Spending caps use the same prices, but take an agent's own figure where it repor
 
 ## Set your own price for a model
 
-1. On the **Activity** tab, click **Model prices** at the top of **By model**, or **set a price** next to a model.
-2. The **Model prices** dialog lists the models in view, and any you priced before. Each has **Input**, **Cached** and **Output**, in dollars per million tokens. Empty fields use the public table's price, shown in grey.
-3. Type your prices. Input and output are both needed; cached is optional (it then costs the input price).
+1. On **Usage**, expand **Model rates** below the chart and choose **Model prices** above the rates table. You can also open **Activity** and click **Model prices** above **By model** or **set a price** beside a model.
+2. **Model prices** lists models used in the last 30 days when opened from **Usage**, or the models in view from **Activity**, plus any you priced before. Prices are in USD per million tokens. Leave the whole row empty to use the public price when available.
+3. Enter both **Input** and **Output**. Leave **Cached** empty to use the input price for cached tokens.
 4. To price a model that isn't listed, type its ID in **Another model ID** and click **Add**.
 5. Click **Save prices**.
 
@@ -361,15 +371,20 @@ The tab ranks the models by a rating (an Elo rating, starting at 1000) over the 
 
 ## Can I reset the numbers?
 
-There is no button to clear Activity. Deleting a session yourself (its menu → **Delete session**) takes its numbers out of Activity too; sessions deleted because they were inactive keep theirs. The limits on the Limits tab are your plans' own: they reset on the provider's schedule, or with a [limit reset](#use-a-limit-reset).
+You can clear the time selection without deleting any data. There is no button to clear all activity. Deleting a session yourself (its menu → **Delete session**) removes its numbers from **Usage** and **Activity**. Sessions deleted for inactivity keep their numbers. The provider resets your plan limits on its own schedule. You can also use a [limit reset](#use-a-limit-reset).
 
 ## Ask an agent
 
-- "How much of my Claude plan is left this week, and when does it reset?"
+- "How do I find my work Codex account and see how many tokens I used each day?"
+- "I changed my Codex plan. How do I refresh it in Hydor?"
 - "How much of my Grok plan is left this week?"
 - "How much of my Antigravity CLI plan is left, and when does it reset?"
 - "Turn on resuming sessions after usage limits."
 - "Continue my session 'Refactor auth' when the Codex limit resets."
+- "Will my ChatGPT credits cover a Codex session that continues on an OpenAI API key?"
+- "I switched from Codex to Antigravity CLI. How much did each program use today?"
+- "Which day in the last 7 days cost the most at API prices? Break it down by project."
+- "For the last 30 days, show cached input by model and flag any models missing a price."
 - "What would last month's work have cost at API prices, by model?"
 - "What did each of my projects cost at API prices this month, and with which models?"
 - "How does this week compare with last week so far?"

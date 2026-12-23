@@ -333,10 +333,11 @@
     if (stage === 'tasks-calendar') {
       const schedules = await wait(() => document.querySelector('[data-i18n="schedules"]'), 'schedules page');
       const sections = await wait(() => {
-        const list = [...schedules.children].filter(el => el.tagName === 'SECTION');
-        return list.length === 2 && list[0].textContent.includes('Native schedule edited in WebKit') && list;
+        const tasks = schedules.querySelector('[data-schedule-task-list]');
+        const calendar = schedules.querySelector('[data-schedule-calendar]');
+        return tasks && calendar && tasks.textContent.includes('Native schedule edited in WebKit') && [tasks, calendar];
       }, 'schedule list and calendar');
-      assert(sections[0].textContent.includes('Everything that runs by itself'), 'task list is first');
+      assert(sections[0].textContent.includes('All schedules'), 'task list is first');
       assert(sections[1].textContent.includes('Today'), 'calendar is last');
       assert(sections[0].getBoundingClientRect().top < sections[1].getBoundingClientRect().top, 'calendar laid out after the task list');
       await scheduledSelection();

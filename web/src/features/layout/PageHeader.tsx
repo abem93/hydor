@@ -5,7 +5,9 @@ import { MOD } from '../../lib/format';
 import { useUI } from '../../lib/store';
 import { cx, IconButton, useIsMobile } from '../../components/ui';
 import { useLocation } from 'wouter';
+import { WorkspaceSearch } from './WorkspaceBar';
 import { columnOf } from './column';
+import { useNavWidth } from './SideColumn';
 
 /** Opens the navigation: the drawer on phones; on a computer the hidden column of the page (the sessions', the Library's, Settings'), and nothing on a page that has none. */
 export function NavButton() {
@@ -33,6 +35,16 @@ export function BackButton({ label, onClick }: { label: string; onClick: () => v
   );
 }
 
+/** A toolbar spanning both panes aligns its title with the navigation below. */
+function NavigationTitle({ children }: { children: ReactNode }) {
+  const { width } = useNavWidth();
+  return (
+    <div data-nav-head className="border-r border-line" style={{ width }}>
+      <h1 data-nav-title className="flex-1">{children}</h1>
+    </div>
+  );
+}
+
 /**
  * The top bar of a page: title, optional subtitle and actions, optional tabs underneath. `tip`: the tip that says
  * what the page is for, the first time it opens (features/tips), pointing at its title. `back`: an arrow before
@@ -40,6 +52,7 @@ export function BackButton({ label, onClick }: { label: string; onClick: () => v
  */
 export function PageHeader({
   title,
+  navigation,
   sub,
   actions,
   children,
@@ -48,6 +61,7 @@ export function PageHeader({
   back,
 }: {
   title: ReactNode;
+  navigation?: boolean;
   sub?: ReactNode;
   actions?: ReactNode;
   children?: ReactNode;
@@ -56,23 +70,29 @@ export function PageHeader({
   back?: { label: string; onClick: () => void };
 }) {
   return (
-    <header className={cx('shrink-0 border-b border-line bg-bg pt-[var(--safe-top)]', className)}>
-      <div className="flex h-14 items-center gap-2 px-3 sm:px-6">
+    <header className={cx('shrink-0 border-line bg-bg pt-[var(--safe-top)]', navigation ? 'flex' : 'border-b', className)}>
+      {navigation && <NavigationTitle>{title}</NavigationTitle>}
+      <div className={cx('flex items-center gap-2 md:py-1 md:pr-3', navigation
+        ? '@container/nav-actions min-h-[46px] min-w-0 flex-1 justify-end border-b border-line pl-2'
+        : 'min-h-14 px-3 sm:px-5 md:min-h-[46px]')}>
         <NavButton />
         {back && <BackButton label={back.label} onClick={back.onClick} />}
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate text-[16px] font-semibold tracking-tight">
-            {tip ? (
-              <span data-tip={tip} className="inline-block max-w-full truncate align-top">
-                {title}
-              </span>
-            ) : (
-              title
-            )}
-          </h1>
-          {sub && <div className="truncate text-[12.5px] text-fg-3">{sub}</div>}
-        </div>
+        {!navigation && (
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate text-[16px] font-semibold tracking-tight">
+              {tip ? (
+                <span data-tip={tip} className="inline-block max-w-full truncate align-top">
+                  {title}
+                </span>
+              ) : (
+                title
+              )}
+            </h1>
+            {sub && <div className="truncate text-[12.5px] text-fg-3">{sub}</div>}
+          </div>
+        )}
         {actions && <div className="flex shrink-0 items-center gap-1.5">{actions}</div>}
+        <WorkspaceSearch />
       </div>
       {children && <div className="-mb-px px-2 sm:px-4">{children}</div>}
     </header>

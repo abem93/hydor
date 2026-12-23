@@ -2,12 +2,12 @@
 // opened to its steps. The person adds, rewords, reorders and removes steps and sets their states; the agent hears of it
 // with their next message. A goal's rounds are steps the goal keeps.
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, Check, ChevronDown, CircleAlert, History, ListChecks, Plus, Target, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, ChevronDown, CircleAlert, Ellipsis, History, ListChecks, Pencil, Plus, StickyNote, Target, Trash2, X } from 'lucide-react';
 import { currentStep, planCount, planLine, STEP_STATES, type Plan, type PlanStep, type PlanVersion, type StepState } from '@shared/plan';
 import type { SessionSummary } from '@shared/types';
 import { LOCALE } from '../../i18n/locale';
 import { ago } from '../../lib/format';
-import { cx, IconButton, inputCls, Popover, useConfirm } from '../../components/ui';
+import { cx, IconButton, inputCls, MenuItem, Popover, useConfirm } from '../../components/ui';
 import { planApi, usePlan, usePlanUi } from './state';
 
 /** The states in words, as the dictionaries have them. */
@@ -37,7 +37,7 @@ function Mark({ state }: { state: StepState }) {
 /** A step's state: its mark, and a list of the five states over it (a native one, so a phone picks as it picks anything). */
 function StateSelect({ step, onPick, disabled }: { step: PlanStep; onPick: (s: StepState) => void; disabled?: boolean }) {
   return (
-    <span className="relative mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center">
+    <span className="relative mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full focus-within:ring-2 focus-within:ring-accent">
       <Mark state={step.state} />
       {!disabled && (
         <select
@@ -58,13 +58,20 @@ function StateSelect({ step, onPick, disabled }: { step: PlanStep; onPick: (s: S
   );
 }
 
-function StepRow({ k, step, plan }: { k: string; step: PlanStep; plan: Plan }) {
+function StepRow({ k, step, plan, showOrder }: { k: string; step: PlanStep; plan: Plan; showOrder: () => void }) {
+  const [menu, setMenu] = useState(false);
+  const more = useRef<HTMLButtonElement>(null);
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(step.text);
   const [note, setNote] = useState(false);
   const goal = step.round != null;
   const own = plan.steps.filter((x) => x.round == null);
   const at = own.findIndex((x) => x.id === step.id);
+  const move = (to: number) => {
+    setMenu(false);
+    showOrder();
+    void planApi.move(k, step.id, to).then(() => requestAnimationFrame(() => more.current?.scrollIntoView({ block: 'nearest' })));
+  };
   const commit = () => {
     setEditing(false);
     const t = text.trim();
@@ -72,9 +79,12 @@ function StepRow({ k, step, plan }: { k: string; step: PlanStep; plan: Plan }) {
     else setText(step.text);
   };
   return (
-    <li className="group flex items-start gap-2 rounded-lg px-1 py-1 hover:bg-bg-2/60 focus-within:bg-bg-2/60">
+    <li className={cx('flex items-start gap-2 rounded-lg p-1.5 focus-within:bg-bg-2/60', step.state === 'working' && 'bg-accent-soft', step.state === 'needs_you' && 'bg-warn/10', step.state === 'failed' && 'bg-err/10')}>
       <StateSelect step={step} disabled={goal} onPick={(s) => void planApi.edit(k, step.id, { state: s })} />
-      <div className="min-w-0 flex-1 text-[13.5px] leading-snug">
+      <div className="min-w-0 flex-1 py-1 text-[13.5px] leading-snug [overflow-wrap:anywhere]">
+        {step.state !== 'done' && step.state !== 'todo' && (
+          <div className={cx('mb-0.5 text-xs font-semibold', step.state === 'working' ? 'text-accent' : step.state === 'failed' ? 'text-err' : 'text-warn')}>{STATE_LABEL[step.state]}</div>
+        )}
         {editing ? (
           <input
             autoFocus
@@ -82,7 +92,7 @@ function StepRow({ k, step, plan }: { k: string; step: PlanStep; plan: Plan }) {
             onChange={(e) => setText(e.target.value)}
             onBlur={commit}
             onKeyDown={(e) => {
-              if (e.key === 'Enter') commit();
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing) e.currentTarget.blur();
               if (e.key === 'Escape') (setText(step.text), setEditing(false));
             }}
             className={cx(inputCls, 'h-7 px-2 text-[13.5px]')}
@@ -95,7 +105,7 @@ function StepRow({ k, step, plan }: { k: string; step: PlanStep; plan: Plan }) {
             disabled={goal}
             onClick={() => (setText(step.text), setEditing(true))}
             title={goal ? 'A round of the goal: the goal keeps it' : 'Click to reword'}
-            className={cx('block w-full cursor-text text-left disabled:cursor-default', step.state === 'done' && 'text-fg-3 line-through', step.state === 'working' && 'font-medium')}
+            className={cx('block w-full cursor-text text-left disabled:cursor-default', step.state === 'done' && 'text-fg-2', step.state === 'working' && 'font-medium')}
           >
             {step.text}
           </button>
@@ -112,7 +122,11 @@ function StepRow({ k, step, plan }: { k: string; step: PlanStep; plan: Plan }) {
                   setNote(false);
                   if (e.target.value.trim() !== (step.note ?? '')) void planApi.edit(k, step.id, { note: e.target.value.trim() });
                 }}
-                onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
+                onKeyDown={(e) => {
+                  if (e.nativeEvent.isComposing) return;
+                  if (e.key === 'Enter') e.currentTarget.blur();
+                  if (e.key === 'Escape') { e.currentTarget.value = step.note ?? ''; e.currentTarget.blur(); }
+                }}
                 className={cx(inputCls, 'h-7 px-2 text-[12.5px]')}
               />
             ) : (
@@ -126,22 +140,15 @@ function StepRow({ k, step, plan }: { k: string; step: PlanStep; plan: Plan }) {
           <Target size={12} /> Goal
         </span>
       ) : (
-        <span className="flex shrink-0 items-center opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 max-sm:opacity-100">
-          {!step.note && !note && (
-            <IconButton label="Add a note to this step" size="sm" onClick={() => setNote(true)}>
-              <Plus size={13} />
-            </IconButton>
-          )}
-          <IconButton label="Move up" size="sm" disabled={at <= 0} onClick={() => void planApi.move(k, step.id, at - 1)}>
-            <ArrowUp size={13} />
-          </IconButton>
-          <IconButton label="Move down" size="sm" disabled={at >= own.length - 1} onClick={() => void planApi.move(k, step.id, at + 1)}>
-            <ArrowDown size={13} />
-          </IconButton>
-          <IconButton label="Remove this step" size="sm" onClick={() => void planApi.remove(k, step.id)}>
-            <X size={13} />
-          </IconButton>
-        </span>
+        <>
+          <IconButton ref={more} size="sm" label="More actions" aria-expanded={menu} onClick={() => setMenu(!menu)}><Ellipsis size={16} /></IconButton>
+          <Popover open={menu} anchor={more} align="end" width={228} title="More actions" onClose={() => setMenu(false)}>
+            <MenuItem icon={<Pencil size={14} />} onClick={() => { setMenu(false); setNote(true); }}>{step.note ? 'Edit note' : 'Add a note to this step'}</MenuItem>
+            <MenuItem icon={<ArrowUp size={14} />} disabled={at <= 0} onClick={() => move(at - 1)}>Move up</MenuItem>
+            <MenuItem icon={<ArrowDown size={14} />} disabled={at >= own.length - 1} onClick={() => move(at + 1)}>Move down</MenuItem>
+            <MenuItem icon={<Trash2 size={14} />} danger onClick={() => { setMenu(false); void planApi.remove(k, step.id); }}>Remove this step</MenuItem>
+          </Popover>
+        </>
       )}
     </li>
   );
@@ -209,6 +216,9 @@ export function PlanDock({ s }: { s: SessionSummary }) {
   const toggle = usePlanUi((x) => x.toggle);
   const done = usePlanUi((x) => x.done);
   const [draft, setDraft] = useState('');
+  const [adding, setAdding] = useState(false);
+  const [completed, setCompleted] = useState(false);
+  const [notes, setNotes] = useState(false);
   const [versions, setVersions] = useState(false);
   const versionsBtn = useRef<HTMLButtonElement>(null);
   const addRef = useRef<HTMLInputElement>(null);
@@ -220,13 +230,22 @@ export function PlanDock({ s }: { s: SessionSummary }) {
   if (!has && !starting) return null;
   const steps = plan?.steps ?? [];
   const { done: n, total } = planCount(steps);
-  const now = currentStep(steps);
+  const now = currentStep(steps) ?? steps.find((x) => x.state === 'failed');
+  // Reordering always uses the original full list. The shorter view puts active work before the queue.
+  const visible = completed ? steps : [
+    ...steps.filter((x) => x.state !== 'todo' && x.state !== 'done'),
+    ...steps.filter((x) => x.state === 'todo'),
+  ];
   const add = async () => {
     const t = draft.trim();
-    if (!t) return;
-    setDraft('');
-    done(k);
-    await planApi.add(k, t);
+    if (!t || adding) return;
+    setAdding(true);
+    const saved = await planApi.add(k, t);
+    setAdding(false);
+    if (saved) {
+      setDraft((value) => value === draft ? '' : value);
+      done(k);
+    }
     addRef.current?.focus();
   };
   return (
@@ -235,13 +254,13 @@ export function PlanDock({ s }: { s: SessionSummary }) {
         <button
           type="button"
           aria-expanded={open}
-          onClick={() => toggle(k)}
+          onClick={() => { toggle(k); setCompleted(false); setNotes(false); }}
           className="flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left hover:bg-bg-2/50"
         >
           <ListChecks size={14} className="shrink-0 text-fg-3" />
           <span className="shrink-0 font-medium text-fg-2">{planLine(steps)}</span>
           {total > 0 && (
-            <span className="h-1.5 w-12 shrink-0 overflow-hidden rounded-full bg-bg-3 max-sm:hidden" aria-hidden>
+            <span className={cx('h-1.5 overflow-hidden rounded-full bg-bg-3', open ? 'mx-1 flex-1' : 'w-12 shrink-0 max-sm:hidden')} aria-hidden>
               <span className="block h-full rounded-full bg-ok transition-[width] duration-500" style={{ width: `${(n / total) * 100}%` }} />
             </span>
           )}
@@ -250,42 +269,50 @@ export function PlanDock({ s }: { s: SessionSummary }) {
               · {now.text}
             </span>
           )}
-          {open && <span className="flex-1" />}
+          {open && plan && plan.updated > 0 && <span className="text-xs text-fg-3 max-sm:hidden">Changed {ago(plan.updated)}</span>}
           {plan?.unseen && !open && <span className="shrink-0 text-[11.5px] text-warn max-sm:hidden">Your changes reach the agent with your next message</span>}
           <ChevronDown size={14} className={cx('shrink-0 text-fg-3 transition-transform', open && 'rotate-180')} />
         </button>
         {open && (
           <div className="anim-expand border-t border-line px-2 pt-1.5 pb-2">
-            {steps.length > 0 && (
-              <ul className="max-h-[min(42vh,380px)] space-y-0.5 overflow-y-auto pr-0.5">
-                {steps.map((x) => (
-                  <StepRow key={x.id} k={k} step={x} plan={plan!} />
-                ))}
-              </ul>
-            )}
-            {plan && plan.notes.length > 0 && (
-              <div className="mx-1 mt-2 space-y-1 border-t border-line pt-2 text-[12.5px] text-fg-3">
-                {plan.notes.slice(-4).map((x, i) => (
-                  <div key={`${x.at}-${i}`} className="flex gap-2">
-                    <span className="shrink-0">{who[x.by]}:</span>
-                    <span translate="no" className="min-w-0 flex-1">
-                      {x.text}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
+            <div className="max-h-[min(35dvh,340px)] overflow-y-auto overscroll-contain">
+              {plan && (n > 0 || plan.notes.length > 0) && (
+                <div className="sticky top-0 z-[1] flex flex-wrap items-center gap-x-2 bg-bg-1 pb-1 text-xs text-fg-3">
+                  {n > 0 && (
+                    <button type="button" aria-expanded={completed} onClick={() => setCompleted(!completed)} className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 hover:bg-bg-2 hover:text-fg">
+                      <Check className="text-ok" size={14} /><span>Completed</span><span className="tnum">{n}</span><ChevronDown size={13} className={cx(completed && 'rotate-180')} />
+                    </button>
+                  )}
+                  {plan.notes.length > 0 && (
+                    <button type="button" aria-expanded={notes} onClick={() => setNotes(!notes)} className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 hover:bg-bg-2 hover:text-fg">
+                      <StickyNote size={13} /><span>Notes</span><span className="tnum">{plan.notes.length}</span><ChevronDown size={13} className={cx(notes && 'rotate-180')} />
+                    </button>
+                  )}
+                </div>
+              )}
+              {notes && plan && [...plan.notes].reverse().map((x, i) => (
+                <div key={x.at + '-' + i} className="mx-2 mb-2 border-l-2 border-line-2 px-3 py-1 text-[13px]">
+                  <div className="mb-0.5 text-xs text-fg-3">{who[x.by]} · {when(x.at)}</div>
+                  <div translate="no" className="whitespace-pre-wrap [overflow-wrap:anywhere]">{x.text}</div>
+                </div>
+              ))}
+              {plan && visible.length > 0 && (
+                <ul className="space-y-0.5">
+                  {visible.map((x) => <StepRow key={x.id} k={k} step={x} plan={plan} showOrder={() => setCompleted(true)} />)}
+                </ul>
+              )}
+            </div>
             <div className="mt-1.5 flex items-center gap-1.5 px-1">
               <input
                 ref={addRef}
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && void add()}
+                onKeyDown={(e) => e.key === 'Enter' && !e.nativeEvent.isComposing && void add()}
                 placeholder={steps.length ? 'Add a step' : 'Add the first step of the plan'}
                 aria-label="Add a step"
-                className={cx(inputCls, 'h-8 flex-1 text-[13.5px]')}
+                className={cx(inputCls, 'h-8 min-w-0 flex-1 text-[13.5px]')}
               />
-              <IconButton label="Add a step" size="sm" disabled={!draft.trim()} onClick={() => void add()}>
+              <IconButton label="Add a step" size="sm" disabled={adding || !draft.trim()} onClick={() => void add()}>
                 <Plus size={15} />
               </IconButton>
               {has && (
@@ -306,7 +333,6 @@ export function PlanDock({ s }: { s: SessionSummary }) {
               )}
             </div>
             {plan?.unseen && <div className="mt-1.5 px-2 text-[12px] text-warn">Your changes reach the agent with your next message.</div>}
-            {plan && has && plan.updated > 0 && <div className="mt-1 px-2 text-[11.5px] text-fg-3">Changed {ago(plan.updated)}</div>}
           </div>
         )}
         {versions && plan && <Versions k={k} plan={plan} anchor={versionsBtn} onClose={() => setVersions(false)} />}

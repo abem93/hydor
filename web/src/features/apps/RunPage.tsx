@@ -1,7 +1,7 @@
 // One run's page: where it stands (live), its result as a card or table, the agent's reply, what was
 // asked, the follow-ups that refined it and a box for the next one, and a link to the full session.
-import { useRef, useState, type ReactNode } from 'react';
-import { ChevronRight, MessageSquareText, RotateCcw, Square, Trash2 } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ArrowUp, Check, ChevronRight, MessageSquareText, RefreshCw, RotateCcw, Square, Trash2 } from 'lucide-react';
 import { inputsLine, isActive } from '@shared/apps';
 import { del, enc, post } from '../../lib/api';
 import { ago } from '../../lib/format';
@@ -26,7 +26,7 @@ function Asked({ d }: { d: RunDetail }) {
   if (!fields.length) return null;
   return (
     <section className="rounded-2xl border border-line bg-panel px-4 pt-3 pb-3">
-      <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 text-left">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 text-left">
         <ChevronRight size={15} className={cx('shrink-0 text-fg-3 transition-transform', open && 'rotate-90')} />
         <h3 className="flex-1 text-[13.5px] font-semibold">What was asked</h3>
       </button>
@@ -35,7 +35,7 @@ function Asked({ d }: { d: RunDetail }) {
           {fields.map((f) => (
             <div key={f.id}>
               <dt className="text-[12px] text-fg-3">{f.label}</dt>
-              <dd className="text-[13.5px] break-words whitespace-pre-wrap">{f.type === 'file' ? d.run.inputs[f.id].split('/').pop() : f.type === 'project' && d.run.project ? d.run.project.name : d.run.inputs[f.id]}</dd>
+              <dd translate="no" className="text-[13.5px] break-words whitespace-pre-wrap">{f.type === 'file' ? d.run.inputs[f.id].split('/').pop() : f.type === 'project' && d.run.project ? d.run.project.name : d.run.inputs[f.id]}</dd>
             </div>
           ))}
         </dl>
@@ -45,19 +45,32 @@ function Asked({ d }: { d: RunDetail }) {
 }
 
 /** An Ask a person step waiting: its question, and yes or no or its form, answered here (the run goes on). */
-export function AnswerCard({ runId, q }: { runId: string; q: NonNullable<RunDetail['question']> }) {
+type QuestionProps = { runId: string; q: NonNullable<RunDetail['question']>; onAnswered?: () => void };
+
+export function AnswerCard(props: QuestionProps) {
+  return <Question key={`${props.runId}:${props.q.step}:${props.q.since}`} {...props} />;
+}
+
+function Question({ runId, q, onAnswered }: QuestionProps) {
   const [values, setValues] = useState<FormValues>(() => initialValues(q.fields ?? []));
+  const sending = useRef(false);
   const [busy, setBusy] = useState(false);
+  const [answered, setAnswered] = useState(false);
   const send = async (body: Record<string, unknown>) => {
+    if (sending.current) return;
+    sending.current = true;
     setBusy(true);
     try {
       await post(`/api/apps/runs/${enc(runId)}/answer`, { step: q.step, ...body });
+      setAnswered(true);
+      onAnswered?.();
     } catch (e) {
-      toastError(e);
-    } finally {
+      sending.current = false;
       setBusy(false);
+      toastError(e);
     }
   };
+  if (answered) return <div role="status" className="flex items-center gap-2 text-[13px] text-ok"><Check size={15} /> Answer sent</div>;
   return (
     <section className="rounded-2xl border border-warn/40 bg-warn/5 px-4 py-3">
       <div className="text-[12px] font-medium text-warn">Needs your answer</div>
@@ -114,52 +127,136 @@ export function viewCan(d: RunDetail): ViewCan[] {
 /** Whether the run takes a follow-up now: one with a session, or a finished run with steps (its first starts one). */
 export const canAsk = (d: RunDetail) => !d.noAsks && (!!d.run.key || !!d.recipe.steps);
 
+function showConversation(key: string) {
+  useSessionShow.getState().show(key, 'conversation');
+  openSession(key);
+}
+
+/** Visible even while scrolled to a follow-up. A retry only fetches the run, never repeats it. */
+export function RunLoadError({ error, retrying, retry, initial, children }: { error: string; retrying: boolean; retry: () => void; initial?: boolean; children?: ReactNode }) {
+  const action = (
+    <Button size="sm" disabled={retrying} onClick={retry} icon={retrying ? <Throbber /> : <RefreshCw size={14} />}>
+      Retry
+    </Button>
+  );
+  if (initial) return (
+    <Empty title="This run could not be opened">
+      <div role="alert" className="[overflow-wrap:anywhere]">{error}</div>
+      <div className="mt-3 flex flex-wrap justify-center gap-2">{action}{children}</div>
+    </Empty>
+  );
+  return (
+    <div className="max-h-[25vh] shrink-0 overflow-y-auto border-b border-warn/30 bg-warn/5">
+      <div className="mx-auto flex max-w-[860px] items-center gap-3 px-3 py-2 text-[13px] sm:px-6">
+        <div role="alert" className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+          <span className="font-medium text-warn">Couldn’t refresh this run.</span>{' '}
+          <span className="text-fg-2">{error}</span>
+        </div>
+        {action}
+      </div>
+    </div>
+  );
+}
+
+/** Scroll to new follow-ups only after they actually appear, whether sent here or in the session. */
+export function useFollowUpScroll(d: RunDetail | null) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const seen = useRef<{ id?: string; count: number }>({ count: 0 });
+  const count = d ? d.asks.length + d.queued.length : 0;
+  const id = d?.run.id;
+  useEffect(() => {
+    const previous = seen.current;
+    seen.current = { id, count };
+    if (previous.id !== id || count <= previous.count) return;
+    const frame = requestAnimationFrame(() => scroller.current?.scrollTo({ top: scroller.current.scrollHeight }));
+    return () => cancelAnimationFrame(frame);
+  }, [id, count]);
+  return scroller;
+}
+
 /** A run as its person sees it, on its page and in its session: the result, what was asked, the follow-ups. */
-export function RunView({ d, statusExtra, onAsked }: { d: RunDetail; statusExtra?: ReactNode; onAsked?: () => void }) {
+export function RunView({ d, statusExtra, onAsked, attention }: { d: RunDetail; statusExtra?: ReactNode; onAsked?: () => void; attention?: ReactNode }) {
   const r = d.run;
-  // A step asking you: the card below asks it, and the line above names it.
-  const asking = d.question ? d.steps?.find((s) => s.path === d.question!.step)?.title : undefined;
-  const progress = d.question && d.progress ? { ...d.progress, waiting: asking ? `“${asking}” needs your answer` : 'Needs your answer' } : d.progress;
+  const top = useRef<HTMLDivElement>(null);
+  const restarting = useRef(false);
+  const [restartingStep, setRestartingStep] = useState(false);
+  const again = d.slug || r.app.startsWith('tpl:') ? `${appPath(r.app)}?again=${enc(r.id)}` : null;
+  const failed = r.status === 'failed' || r.status === 'stopped';
+  const hasFollowUps = d.asks.length > 0 || d.queued.length > 0;
+  const restart = async (step: string) => {
+    if (restarting.current) return;
+    restarting.current = true;
+    setRestartingStep(true);
+    try {
+      const x = await post<{ run: { id: string } }>(`/api/apps/runs/${enc(r.id)}/again`, { from: step });
+      if (top.current) go(runPath(x.run.id));
+    } catch (e) {
+      toastError(e);
+    } finally {
+      restarting.current = false;
+      setRestartingStep(false);
+    }
+  };
+  const waitingSession = r.status === 'waiting' && !d.question && !d.progress.paused?.length
+    ? d.steps?.find((s) => s.status === 'waiting' && s.session)?.session ?? r.key
+    : undefined;
   return (
     <>
-      <RunBody
-        assets={d.recipe.assets}
-        run={r}
-        progress={progress}
-        answer={d.recipe.answer}
-        name={d.recipe.name}
-        statusExtra={statusExtra}
-        reply={d.asks.length ? (d.first ?? '') : undefined}
-        followUp={d.asks.at(-1) && { updated: d.asks.at(-1)!.updated && d.recipe.answer.length > 0 }}
-        view={
-          d.recipe.ui ? (
-            <AppView ui={d.recipe.ui} name={d.recipe.name} appId={r.app} run={r} answer={d.recipe.answer} view={d.view} can={viewCan(d)} translate={r.app.startsWith('tpl:')} onAsked={onAsked} assets={d.recipe.assets} />
-          ) : undefined
-        }
-      />
-      {d.question && <AnswerCard runId={r.id} q={d.question} />}
+      <div ref={top} className="min-w-0">
+        <RunBody
+          assets={d.recipe.assets}
+          run={r}
+          progress={d.progress}
+          answer={d.recipe.answer}
+          name={d.recipe.name}
+          statusExtra={statusExtra}
+          attention={
+            <>
+              {d.question && <AnswerCard runId={r.id} q={d.question} onAnswered={onAsked} />}
+              {attention}
+              {waitingSession && !attention && (
+                <Button size="sm" variant="primary" icon={<MessageSquareText size={14} />} onClick={() => showConversation(waitingSession)}>
+                  Open the session
+                </Button>
+              )}
+              {failed && again && (
+                <Button variant="primary" className="max-w-full !whitespace-normal" icon={<RotateCcw size={14} />} onClick={() => go(again)}>
+                  Run again with these answers
+                </Button>
+              )}
+            </>
+          }
+          reply={d.asks.length ? (d.first ?? '') : undefined}
+          followUp={d.asks.at(-1) && { updated: d.asks.at(-1)!.updated && d.recipe.answer.length > 0 }}
+          view={
+            d.recipe.ui ? (
+              <AppView ui={d.recipe.ui} name={d.recipe.name} appId={r.app} run={r} answer={d.recipe.answer} view={d.view} can={viewCan(d)} translate={r.app.startsWith('tpl:')} onAsked={onAsked} assets={d.recipe.assets} />
+            ) : undefined
+          }
+        />
+      </div>
       {d.steps && (
         <RunSteps
           steps={d.steps}
           misses={r.misses}
-          onAgain={
-            !isActive(r.status) && r.source !== 'public' && r.source !== 'step' && r.source !== 'app'
-              ? (step) =>
-                  post<{ run: { id: string } }>(`/api/apps/runs/${enc(r.id)}/again`, { from: step }).then(
-                    (x) => go(runPath(x.run.id)),
-                    toastError,
-                  )
-              : undefined
-          }
+          onAgain={!restartingStep && !isActive(r.status) && r.source !== 'public' && r.source !== 'step' && r.source !== 'app' ? restart : undefined}
         />
       )}
+      {restartingStep && <div role="status" className="flex items-center gap-2 text-[13px] text-fg-2"><Throbber /> Starting…</div>}
       <Asked d={d} />
       <FollowUps d={d} />
-      {!isActive(r.status) && (d.slug || r.app.startsWith('tpl:')) && (
-        <div className="flex justify-center pt-2">
-          <Button variant="ghost" icon={<RotateCcw size={14} />} onClick={() => go(`${appPath(r.app)}?again=${enc(r.id)}`)}>
-            Run again with these answers
-          </Button>
+      {((r.status === 'done' && again) || hasFollowUps) && (
+        <div className="flex flex-wrap justify-center gap-2">
+          {hasFollowUps && (
+            <Button variant="ghost" icon={<ArrowUp size={14} />} onClick={() => top.current?.scrollIntoView({ block: 'start' })}>
+              Back to result
+            </Button>
+          )}
+          {r.status === 'done' && again && (
+            <Button variant="ghost" className="max-w-full !whitespace-normal" icon={<RotateCcw size={14} />} onClick={() => go(again)}>
+              Run again with these answers
+            </Button>
+          )}
         </div>
       )}
     </>
@@ -167,35 +264,46 @@ export function RunView({ d, statusExtra, onAsked }: { d: RunDetail; statusExtra
 }
 
 export function RunPage({ id }: { id: string }) {
-  const { d, err, load } = useRunDetail(id);
+  const { d, err, load, retrying } = useRunDetail(id);
   const [ask, confirmNode] = useConfirm();
-  const scroller = useRef<HTMLDivElement>(null);
-  const active = d ? isActive(d.run.status) : false;
-  if (err && !d) return <Empty title="This run could not be opened">{err}</Empty>;
+  const [stopping, setStopping] = useState(false);
+  const scroller = useFollowUpScroll(d);
   const r = d?.run;
-  const back = d ? (d.slug ? appPath(r!.app) : r!.app.startsWith('tpl:') ? appPath(r!.app) : '/apps') : '/apps';
+  const active = r && isActive(r.status);
+  const back = d && (d.slug || d.run.app.startsWith('tpl:')) ? appPath(d.run.app) : '/apps';
+  const summary = d && inputsLine(d.recipe.fields, d.run.inputs, 70, d.run.project);
+  const stop = async () => {
+    if (stopping) return;
+    setStopping(true);
+    try {
+      await post(`/api/apps/runs/${enc(id)}/stop`);
+      await load();
+    } catch (e) {
+      toastError(e);
+    } finally {
+      setStopping(false);
+    }
+  };
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="flex h-full min-h-0 w-full min-w-0 flex-col">
       <PageHeader
         back={{ label: 'Back to the app', onClick: () => go(back) }}
         title={
           <span className="flex min-w-0 items-center gap-2.5">
             {d && <AppIcon icon={d.recipe.icon} color={d.recipe.color} size={26} />}
-            <span className="truncate">{d?.recipe.name ?? 'Run'}</span>
+            <span className="truncate" translate={!r || r.app.startsWith('tpl:') ? undefined : 'no'}>{d?.recipe.name ?? 'Run'}</span>
           </span>
         }
         sub={
           r ? (
             <span className="flex min-w-0 items-center gap-1.5">
-              {inputsLine(d!.recipe.fields, r.inputs, 70, r.project) && (
+              {summary && (
                 <>
-                  <span className="truncate text-fg-2" translate="no">
-                    {inputsLine(d!.recipe.fields, r.inputs, 70, r.project)}
-                  </span>
-                  <span className="shrink-0">·</span>
+                  <span className="truncate text-fg-2" translate="no">{summary}</span>
+                  <span className="shrink-0 max-sm:hidden">·</span>
                 </>
               )}
-              <span className="shrink-0">{`${SOURCE_LABEL[r.source]}${r.row ? ` ${r.row}` : ''} · started ${ago(r.createdAt)}`}</span>
+              <span className={cx('truncate', summary && 'max-sm:hidden')}>{`${SOURCE_LABEL[r.source]}${r.row ? ` ${r.row}` : ''} · started ${ago(r.createdAt)}`}</span>
               {(r.person || r.flow) && (
                 <>
                   <span className="shrink-0">·</span>
@@ -211,26 +319,17 @@ export function RunPage({ id }: { id: string }) {
           r && (
             <>
               {r.key && (
-                <Button
-                  size="sm"
-                  icon={<MessageSquareText size={14} />}
-                  onClick={() => {
-                    // Its session opens on the conversation: the result is what this page shows.
-                    useSessionShow.getState().show(r.key!, 'conversation');
-                    openSession(r.key!);
-                  }}
-                >
+                <Button size="sm" aria-label="Open the session" className="max-sm:!px-2" icon={<MessageSquareText size={15} />} onClick={() => showConversation(r.key!)}>
                   <span className="max-sm:hidden">Open the session</span>
-                  <span className="sm:hidden">Session</span>
                 </Button>
               )}
-              {!active && (d!.slug || r.app.startsWith('tpl:')) && r.source !== 'public' && (
-                <Button size="sm" variant="ghost" icon={<RotateCcw size={14} />} onClick={() => go(`${appPath(r.app)}?again=${enc(r.id)}`)}>
+              {!active && back !== '/apps' && r.source !== 'public' && (
+                <Button size="sm" variant="ghost" aria-label="Run again" className="max-sm:!px-2" icon={<RotateCcw size={15} />} onClick={() => go(`${back}?again=${enc(r.id)}`)}>
                   <span className="max-sm:hidden">Run again</span>
                 </Button>
               )}
               {active ? (
-                <Button size="sm" variant="ghost" icon={<Square size={12} />} onClick={() => post(`/api/apps/runs/${enc(id)}/stop`).then(load, toastError)}>
+                <Button size="sm" variant="ghost" disabled={stopping} icon={stopping ? <Throbber /> : <Square size={12} />} onClick={stop}>
                   Stop
                 </Button>
               ) : (
@@ -248,27 +347,31 @@ export function RunPage({ id }: { id: string }) {
           )
         }
       />
-      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
-        {!d ? (
+      {err && d && <RunLoadError error={err} retrying={retrying} retry={load} />}
+      <div ref={scroller} className="min-h-0 w-full min-w-0 flex-1 overflow-y-auto overscroll-contain">
+        {d ? (
+          <div className="mx-auto w-full min-w-0 max-w-[860px] space-y-3 px-3 pt-2 pb-5 [overflow-wrap:anywhere] sm:px-6 sm:pt-3">
+            <RunView
+              key={id}
+              d={d}
+              onAsked={load}
+              statusExtra={d.steps ? undefined : (
+                <span className="inline-flex min-w-0 max-w-[45%] max-sm:hidden">
+                  <RunsWith agent={d.recipe.agent} acpAgent={d.recipe.acpAgent} model={d.recipe.model} tier={d.recipe.tier} />
+                </span>
+              )}
+            />
+            {d.noAsks && <p className="pt-1 text-center text-[12.5px] text-fg-3">{d.noAsks}</p>}
+          </div>
+        ) : err ? (
+          <RunLoadError error={err} retrying={retrying} retry={load} initial />
+        ) : (
           <div className="flex justify-center py-20 text-fg-3">
             <Throbber size={28} />
           </div>
-        ) : (
-          <div className="mx-auto max-w-[860px] space-y-3 px-4 py-5 sm:px-6">
-            <RunView d={d} onAsked={() => void load()} statusExtra={d.steps ? undefined : <span className="max-sm:hidden"><RunsWith agent={d.recipe.agent} acpAgent={d.recipe.acpAgent} model={d.recipe.model} tier={d.recipe.tier} /></span>} />
-            {d.noAsks && d.run.key && <p className="pt-1 text-center text-[12.5px] text-fg-3">{d.noAsks}</p>}
-          </div>
         )}
       </div>
-      {d && canAsk(d) && (
-        <AskBox
-          d={d}
-          onSent={() => {
-            // The follow-up shows at the end, where the agent's answer comes.
-            load().then(() => requestAnimationFrame(() => scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: 'smooth' })));
-          }}
-        />
-      )}
+      {d && canAsk(d) && <AskBox key={id} d={d} onSent={load} />}
       {confirmNode}
     </div>
   );

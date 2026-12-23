@@ -2,21 +2,23 @@
 // session), what the agent said back and whether it handed in a new result; and the box on the run's page
 // to ask for the next change. The session's own message box does the same on the session's page.
 import { useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUp, Check, Clock, Hand } from 'lucide-react';
+import { ArrowUp, Check, Clock, Hand, PencilLine } from 'lucide-react';
+import { appDesign } from '@shared/app-design';
 import type { RunAsk, RunProgress } from '@shared/apps';
 import { isActive } from '@shared/apps';
-import { enc, post } from '../../lib/api';
+import { tr } from '../../i18n/runtime';
+import { draftText, keepDraftText } from '../../lib/drafts';
+import { putText } from '../../lib/featureEvents';
 import { clockTime } from '../../lib/format';
-import { toastError } from '../../lib/store';
 import { ReplyMarkdown } from '../../components/Markdown';
 import { cx, Throbber } from '../../components/ui';
-import type { RunDetail } from './api';
+import { askForChange, type RunDetail } from './api';
 import { useTextareaSuggest } from '../suggest/useTextareaSuggest';
 
 function Bubble({ text, at, note }: { text: string; at?: number; note?: string }) {
   return (
     <div className="flex flex-col items-end gap-1">
-      <div className="max-w-[88%] rounded-[18px] bg-bg-2 px-3.5 py-2 text-[14.5px] leading-relaxed break-words whitespace-pre-wrap sm:max-w-[78%]">{text || 'An image'}</div>
+      <div translate={text ? 'no' : undefined} className="max-w-[88%] rounded-[18px] bg-bg-2 px-3.5 py-2 text-[14.5px] leading-relaxed break-words whitespace-pre-wrap sm:max-w-[78%]">{text || 'An image'}</div>
       <div className="mr-2 text-[11.5px] text-fg-3">
         {note}
         {note && at ? ' · ' : ''}
@@ -86,17 +88,32 @@ export function FollowUps({ d }: { d: RunDetail }) {
   );
 }
 
+/** This only fills the composer. The person can edit the suggestion before sending it. */
+export function FollowUpSuggestion({ d, insert }: { d: RunDetail; insert: (text: string) => void }) {
+  const suggestion = appDesign(d.run.app)?.followUp;
+  if (!suggestion || d.run.status !== 'done' || d.queued.length || d.asks.length) return null;
+  const text = tr(suggestion);
+  return (
+    <button
+      type="button"
+      title="Add to draft"
+      onClick={() => insert(text)}
+      className="inline-flex min-h-9 max-w-full items-center gap-2 rounded-xl border border-line px-3 py-1.5 text-left text-[13px] leading-snug text-fg-2 transition-colors hover:border-line-2 hover:bg-bg-2 hover:text-fg"
+    >
+      <PencilLine size={14} className="shrink-0 text-accent" />
+      <span translate="no">{text}</span>
+    </button>
+  );
+}
+
 /** The run page's box for the next follow-up; the draft is the session's own, so it carries over there. */
 export function AskBox({ d, onSent }: { d: RunDetail; onSent: () => void }) {
-  // The session's own draft; a run with steps has none until its first change (then the draft starts in the session's).
-  const draft = `wa.draft.${d.run.key ?? `run:${d.run.id}`}`;
-  const [text, setText] = useState(() => {
-    try {
-      return localStorage.getItem(draft) ?? '';
-    } catch {
-      return '';
-    }
-  });
+  const runKey = `run:${d.run.id}`;
+  const key = d.run.key ?? runKey;
+  const draft = useRef(key);
+  const [text, setText] = useState(() => draftText(key));
+  const [error, setError] = useState('');
+  const sending = useRef(false);
   const [busy, setBusy] = useState(false);
   const ta = useRef<HTMLTextAreaElement>(null);
   const words = useTextareaSuggest(ta, { place: 'other', value: text });
@@ -104,11 +121,27 @@ export function AskBox({ d, onSent }: { d: RunDetail; onSent: () => void }) {
   const touch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
   const put = (t: string) => {
     setText(t);
-    try {
-      if (t) localStorage.setItem(draft, t);
-      else localStorage.removeItem(draft);
-    } catch {}
+    keepDraftText(draft.current, t);
+    setError('');
   };
+  // A run with steps gets a session on its first change. News of it can arrive before
+  // the POST returns, or while the person is away from the page. Carry any draft along.
+  useLayoutEffect(() => {
+    const changed = draft.current !== key;
+    const previous = changed ? draft.current : runKey;
+    draft.current = key;
+    if (previous === key) return;
+    const pending = draftText(previous);
+    const existing = draftText(key);
+    if (!pending) {
+      if (changed && existing) setText(existing);
+      return;
+    }
+    const merged = existing && existing !== pending ? putText(existing, pending) : pending;
+    setText(merged);
+    keepDraftText(key, merged);
+    if (draftText(key) === merged) keepDraftText(previous, '');
+  }, [key, runKey]);
   // The box grows with its text, up to a third of the screen.
   useLayoutEffect(() => {
     const el = ta.current;
@@ -118,25 +151,38 @@ export function AskBox({ d, onSent }: { d: RunDetail; onSent: () => void }) {
   }, [text]);
   const send = async () => {
     const t = text.trim();
-    if (!t || busy) return;
+    if (!t || sending.current) return;
+    sending.current = true;
     setBusy(true);
+    setError('');
     try {
-      await post(`/api/apps/runs/${enc(d.run.id)}/ask`, { text: t });
-      put('');
-      onSent();
+      await askForChange(d.run.id, t);
+      // The person may already be writing the next change, here or in the session.
+      if (draftText(draft.current) === text) keepDraftText(draft.current, '');
+      if (ta.current?.value === text) setText('');
+      if (ta.current) onSent();
     } catch (e) {
-      toastError(e);
+      setError((e as Error).message || tr('Could not send the change.'));
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   };
   const can = !!text.trim() && !busy;
   return (
-    <div className="shrink-0 px-3 pt-2 pb-[max(10px,var(--safe-bottom))] sm:px-6 sm:pb-4">
-      <div className="relative mx-auto flex max-w-[860px] items-end gap-1 rounded-[22px] border border-line-2 bg-panel py-1.5 pr-1.5 pl-4 shadow-[0_8px_30px_rgba(0,0,0,0.10)] transition-colors focus-within:border-accent/50">
+    <div className="mx-auto w-full max-w-[860px] shrink-0 space-y-2 px-3 pt-2 pb-[max(10px,var(--safe-bottom))] sm:px-6 sm:pb-4">
+      {error && <div role="alert" className="max-h-[15vh] overflow-y-auto px-1 text-[13px] break-words text-err">{error}</div>}
+      {!text && !busy && (
+        <FollowUpSuggestion d={d} insert={(value) => {
+          put(value);
+          ta.current?.focus();
+        }} />
+      )}
+      <div className="relative flex items-end gap-1 rounded-[22px] border border-line-2 bg-panel p-1 pl-4 shadow-[0_8px_30px_rgba(0,0,0,0.10)] transition-colors focus-within:border-accent/50">
         <textarea
           ref={ta}
           rows={1}
+          aria-label="Ask for a change"
           value={text}
           autoComplete="off"
           data-1p-ignore=""
@@ -146,11 +192,11 @@ export function AskBox({ d, onSent }: { d: RunDetail; onSent: () => void }) {
             if (words.onKeyDown(e)) return;
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && (!touch || e.metaKey || e.ctrlKey)) {
               e.preventDefault();
-              send();
+              if (!e.repeat) void send();
             }
           }}
           placeholder={active ? 'Ask for another change…' : d.recipe.answer.length ? 'Ask for a change to the result…' : 'Ask for a change…'}
-          className="block max-h-[33vh] min-h-[40px] min-w-0 flex-1 resize-none bg-transparent py-2 text-[15px] leading-relaxed outline-none placeholder:text-fg-3 focus-visible:outline-none"
+          className="block max-h-[33vh] min-h-11 min-w-0 flex-1 resize-none bg-transparent py-2 text-[16px] leading-relaxed outline-none placeholder:text-fg-3 focus-visible:outline-none sm:text-[15px]"
         />
         {words.overlay}
         <button
@@ -158,7 +204,7 @@ export function AskBox({ d, onSent }: { d: RunDetail; onSent: () => void }) {
           disabled={!can}
           title="Send (Enter)"
           aria-label="Send"
-          className={cx('group mb-px inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition duration-200 active:scale-90', can ? 'bg-accent text-accent-fg hover:opacity-90' : 'bg-bg-3 text-fg-3')}
+          className={cx('inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition duration-200 active:scale-90', can ? 'bg-accent text-accent-fg hover:opacity-90' : 'bg-bg-3 text-fg-3')}
         >
           {busy ? <Throbber /> : <ArrowUp size={16} strokeWidth={2.4} />}
         </button>

@@ -18,15 +18,26 @@ Jede Unterhaltung mit einem Agenten ist eine **Sitzung**. Sitzungen laufen weite
 
 ## Orientierung
 
-Der Bildschirm besteht aus drei Teilen:
+Am Computer findest du **Sitzungen** und [**Dateien**](/files) oben in der Leiste links.
+
+Mit einem Administratorkonto hast du zwei weitere Möglichkeiten.
+
+- Klicke auf das Hydor-Logo über **Sitzungen**, um eine neue Sitzung zu starten.
+- Die Lupe am rechten Ende der Werkzeugleiste jeder Seite (**Hydor durchsuchen**) öffnet dasselbe Suchfenster wie Strg+K (⌘K auf dem Mac).
+
+Unter **Agenten** → [**Zeitpläne**](/agents/schedules) siehst du, was als Nächstes läuft. Um das Design zu wechseln, wähle im Suchfeld **Zwischen Hell und Dunkel wechseln**.
+
+Der übrige Bildschirm besteht aus drei Teilen.
 
 - Der **Leiste**, einem schmalen Streifen mit Werkzeugen ganz links.
-- Einer **Spalte** daneben auf manchen Seiten: der **Seitenleiste** mit deinen Sitzungen auf der Startseite und in einer Sitzung, oder der eigenen Liste von Apps, Agenten, Hilfe oder Einstellungen.
+- Einer **Navigationsspalte** daneben auf manchen Seiten, etwa der **Seitenleiste** mit deinen Sitzungen oder der Spalte **Orte** unter **Dateien**.
 - Der Seite, auf der du gerade bist (die Startseite, eine Sitzung, die Einstellungen …).
 
 Die Leiste ist auf einem Computer immer da. Auf dem Handy gibt es keine Leiste: Die Seitenleiste ist eine Schublade, die hereingleitet und auch die Werkzeuge enthält (siehe [Die App auf dem Handy nutzen](#use-the-app-on-a-phone)).
 
-Auf einem Computer kannst du die Spalte breiter oder schmaler machen, von 180 bis 560 Pixeln: Ziehe ihren rechten Rand oder klicke auf den Rand und drücke die Pfeiltasten nach links und rechts. Die Breite ist für alle Spalten gleich und wird in diesem Browser gespeichert.
+Am Computer kannst du die Breite jeder linken Navigationsspalte ändern, indem du an ihrem rechten Rand ziehst. Mit der Tastatur drückst du die Tabulatortaste, bis der Rand den Fokus hat, und dann ← oder →.
+
+Eine hinterlegte Zeile zeigt in jeder Desktop-Seitenleiste die aktuelle Auswahl. Für alle linken Navigationsspalten gilt die Breite, die du zuletzt in diesem Browser eingestellt hast (180 bis 560 Pixel). Bei wenig Platz wird die Spalte vorübergehend schmaler. Wenn du das Fenster wieder verbreiterst, nimmt die Spalte die gewählte Breite an, sobald genug Platz ist.
 
 ### Die Leiste
 
@@ -34,18 +45,19 @@ Die Leiste ist eine Spalte mit Symbolen. Zeige auf eines oder gehe mit der Tab-T
 
 ![Die Leiste am linken Rand mit dem Tooltip der Kachel Jobs und den Zahlen bei Jobs und Posteingang](images/start-rail.webp)
 
-Von oben nach unten:
+**Sitzungen** und **Dateien** bleiben oben in der Leiste, bei einem Administratorkonto direkt unter dem Hydor-Logo.
 
 - **Sitzungen**: zeigt deine Sitzungen in der Seitenleiste.
   - Auf der Startseite oder in einer Sitzung blendet es die Seitenleiste aus oder ein (wie Ctrl+B).
   - Von jeder anderen Seite zeigt es die Seitenleiste und bringt dich zur Sitzung zurück, die du in diesem Fenster zuletzt geöffnet hattest, oder zur Startseite, falls es keine gab.
   - Solange die Seitenleiste ausgeblendet ist, zeigt ein kleiner Punkt auf dieser Kachel, dass auf einem anderen Computer etwas passiert ist (siehe [Zwischen Computern wechseln](/guide/devices#switch-between-machines)).
+- **Dateien** steht direkt unter **Sitzungen**. Du kommst dorthin zurück, wo du aufgehört hast.
 
-Dann die Bereiche der App (die Desktop-App hat acht, die Web-App und ein Handy haben sieben, ohne **Browser**):
+Die Bereiche unter diesen beiden Symbolen kannst du neu anordnen. **Browser** gibt es nur in der Desktop-App.
 
 - **Browser**: ein eigener Browser, nur in der Desktop-App, mit Tabs, privaten Tabs, einer intelligenten Adressleiste, Seitenübersetzung, Leseansicht, Lesezeichen, Verlauf, Werbeblocker und Chrome-Erweiterungen, von dem aus du eine Seite an einen Agenten übergeben kannst. Siehe [Dein eigener Browser](/guide/web#your-own-browser).
 - **Projekte**: jedes Projekt als Karte, mit dem, was es enthält, und wann zuletzt daran gearbeitet wurde. Ein Klick auf eine Karte öffnet die Details des Projekts. Siehe [Alle deine Projekte finden](/guide/projects#find-all-your-projects).
-- **Dateien**: die Dateien auf diesem Computer, zum Durchsuchen, Öffnen und Bearbeiten. Siehe [Die Dateien-Seite öffnen](/guide/files-git#open-the-files-page).
+  - Auf dem Handy folgt **Dateien** in der Schublade standardmäßig auf **Projekte**. Siehe [Die Seite „Dateien“ öffnen](/guide/files-git#open-the-files-page).
 - **Agenten**: deine Agenten, jeweils mit dem, was sie tun, wo und wann sie arbeiten, womit sie denken und wen sie fragen, dazu die Agenten, die mit der App mitkommen. Siehe [Agenten](/guide/agents).
 - **Apps**: Aufgaben, die du immer wieder ausführst: Du füllst ein Formular aus, und ein Agent erledigt die Arbeit. Siehe [Apps](/guide/apps).
 - **Git**: deine Repositorys, ihre Änderungen, Branches und ihr Verlauf, mit einer kurzen Tour beim ersten Öffnen. Siehe [Deine Repositorys auf der Git-Seite sehen](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -55,15 +67,14 @@ Dann die Bereiche der App (die Desktop-App hat acht, die Web-App und ein Handy h
 Direkt darunter, immer an dieser Stelle:
 
 - **Posteingang**: alles, was auf dich wartet, etwa Genehmigungen, Fragen und Formulare, aus jeder Sitzung, jeder geplanten Aufgabe und von jedem Computer. Eine Zahl an der Ecke sagt, wie viele Dinge gerade auf dich warten. Siehe [Posteingang und Benachrichtigungen](/guide/inbox).
-- **Suchen**: öffnet das Suchfeld (wie Ctrl+K).
 
 Dann, nach etwas Abstand, die Werkzeuge:
 
-- **Nutzung**: wie viel der Limits jedes Tarifs du verbraucht hast und wann sie zurückgesetzt werden, mit den Tabs **Aktivität** und **Arena**. Siehe [Nutzung, Limits und Kosten](/guide/usage).
+- **Nutzung** zeigt dir die geschätzten Kosten zu API-Preisen, wie viel du von jedem Tarif verbraucht hast und wann die Limits zurückgesetzt werden. Hier findest du auch die Tabs **Aktivität** und **Arena**. Siehe [Nutzung, Grenzen und Kosten](/guide/usage).
   - Ein dünner Balken unter dem Symbol zeigt, wie viel von deinen bezahlten Abos übrig ist, oder von den kostenlosen, wenn du keine bezahlten hast. Er ist rot, wenn nichts mehr übrig ist.
 - **System**: dieser Computer, mit einem Tab für jedes seiner Werkzeuge. Siehe [Dateien, Git, Terminal und Vorschau](/guide/files-git).
   - **Übersicht**: wie es ihm geht und was seine Werkzeuge gerade enthalten.
-  - **Terminal**: Shells, die weiterlaufen, wenn du die Seite verlässt.
+  - **Terminal** öffnet für jede Shell einen eigenen Tab. Die Shells laufen weiter, wenn du die Seite verlässt.
   - **Vorschau**: der Entwicklungsserver einer Web-App, der hier läuft; nur auf den eigenen Seiten dieses Computers.
   - **Überwachen**: Prozessoren, Grafikkarten, Arbeitsspeicher, Datenträger und die aktivsten Programme, live.
 - **Einstellungen**: alles, was sich in der App einstellen lässt. Ein Punkt darauf bedeutet, dass eine neuere Version verfügbar ist. Siehe [Alle Einstellungen](/guide/settings).
@@ -71,25 +82,31 @@ Dann, nach etwas Abstand, die Werkzeuge:
 
 ### Die Reihenfolge der Leiste ändern
 
-Die Bereiche stehen in der Reihenfolge Browser, Projekte, Dateien, Agenten, Apps, Git, Experimente, Jobs, dann Posteingang und Suchen, und die Werkzeuge darunter in der Reihenfolge Nutzung, System, Einstellungen, Hilfe: Das ist die gewohnte Reihenfolge. So änderst du sie:
+Die übliche Reihenfolge der Bereiche ist Browser, Projekte, Agenten, Apps, Git, Experimente, Jobs, dann Posteingang. Darunter folgen die Werkzeuge Nutzung, System, Einstellungen und Hilfe. Du kannst die Reihenfolge ändern.
 
-- Ziehe eine Kachel an eine andere Stelle innerhalb ihrer Gruppe (die Bereiche oder die Werkzeuge unten). Posteingang und Suchen bleiben direkt unter den Bereichen.
+- Ziehe eine Kachel an eine andere Stelle innerhalb ihrer Gruppe (die Bereiche oder die Werkzeuge unten). Der Posteingang bleibt direkt unter den Bereichen.
 - Wenn du sie verschoben hast, klicke mit der rechten Maustaste auf eine Kachel und wähle **Zurück zur gewohnten Reihenfolge**, um alle zurückzusetzen.
-- Eine Kachel, die eine neuere Version mitbringt, nimmt ihren gewohnten Platz in der von dir festgelegten Reihenfolge ein (Dateien etwa direkt vor Agenten), nicht das Ende der Liste.
-- Die Kacheln behalten die von dir festgelegte Reihenfolge auf jedem Gerät, egal auf welchen Computer du schaust.
+- Neue Kacheln werden an ihrer üblichen Stelle in deine Reihenfolge eingefügt, etwa Jobs direkt nach „Experimente“. Sie landen also nicht einfach am Ende der Liste.
+- Die Reihenfolge gilt auf allen Geräten, egal welchen Computer du gerade ansiehst. Auf dem Handy kannst du in der Schublade auch **Dateien** und **Suchen** verschieben.
 
 In einem Fenster, das für alle Kacheln zu niedrig ist, lässt sich die Leiste scrollen.
 
 ### Welche Seiten eine Spalte haben
 
+Am Computer blendest du mit **Strg+B** (⌘B auf dem Mac) die folgenden Spalten ein oder aus. Die Leiste bleibt sichtbar.
+
 - Die Seitenleiste mit deinen Sitzungen erscheint nur auf der Startseite, in einer Sitzung und in deren Review.
-- **Apps**, **Agenten**, **Hilfe** und **Einstellungen** haben eine Spalte derselben Art, mit dem Logo, ihrer eigenen Liste (die Bereiche der Apps-Seite und der Agenten-Seite, die Themen der Anleitung, die Abschnitte der Einstellungen) und **Seitenleiste ausblenden**.
+- **Apps**, **Agenten**, **Hilfe** und **Einstellungen** haben jeweils eine Spalte mit ihrer eigenen Liste und **Seitenleiste ausblenden**. Mit einem Administratorkonto siehst du oben in der Spalte den Seitennamen.
 - Die Seite **Browser** zeigt ihre Tabs in einer eigenen Spalte.
-- Die anderen Seiten (Projekte, Posteingang, Nutzung, System …) nutzen die ganze Breite.
+- In einem breiten Fenster findest du unter **Agenten** → **Zeitpläne** eine Spalte mit Kalender und Filtern.
 
-**Ctrl+B** blendet die Spalte der Seite, auf der du bist, aus oder ein, und alle Spalten haben dieselbe Breite. Eine Spalte, die mehr enthält, als hineinpasst, zeigt ihre Scrollleiste, und ihr Fuß blendet aus, solange weiter unten mehr steht.
+In einem breiten Fenster gilt dieselbe gespeicherte Breite auch für **Orte** unter **Dateien** und die Navigationsspalten auf den Seiten **Projekte**, **Posteingang**, **Git**, **Experimente** und **Jobs**. Diese Spalten bleiben bei **Strg+B** sichtbar. **Orte** blendest du unter **Dateien** mit der Schaltfläche für die Seitenleiste ein oder aus.
 
-Während die Seite sich wieder mit der App verbindet, erscheint ein durchgestrichenes WLAN-Symbol neben dem Logo oben in der Spalte, oder oben in der Leiste, wenn keine Spalte zu sehen ist (sie ist ausgeblendet oder die Seite hat keine).
+Seiten wie **Nutzung** und **System** nutzen die ganze Breite.
+
+Eine Spalte, die mehr enthält, als hineinpasst, zeigt ihre Scrollleiste, und ihr Fuß blendet aus, solange weiter unten mehr steht.
+
+Während sich die Seite wieder verbindet, erscheint oben in der Spalte ein durchgestrichenes WLAN-Symbol. Ist keine Spalte zu sehen, erscheint es oben in der Leiste links.
 
 ### Die Seitenleiste
 
@@ -99,7 +116,7 @@ Die **Seitenleiste** ist die Spalte neben der Leiste. Sie enthält deine Sitzung
 
 Von oben nach unten enthält sie:
 
-- Das Logo **HYDΩR**, mit der Schaltfläche **Sitzungen filtern und gruppieren** und **Seitenleiste ausblenden** (Ctrl+B) am Ende.
+- Bei einem Administratorkonto **Sitzungen**, bei anderen Konten das **HYDΩR**-Logo. Daneben stehen **Sitzungen filtern und gruppieren** und **Seitenleiste ausblenden** (Strg+B).
   - Solange die Seitenleiste ausgeblendet ist, zeigt die Schaltfläche oben links auf der Seite sie wieder an, und die Leiste bleibt.
   - Auf dem Handy hat die Schublade hier stattdessen das Logo, den Posteingang, die Filter-Schaltfläche und **Menü schließen**.
 - Einen Computer-Umschalter, erst wenn du in [Einstellungen → Computer](/settings?s=machines) weitere Computer hinzugefügt hast.
@@ -108,7 +125,7 @@ Von oben nach unten enthält sie:
 - **Neue Sitzung**, das die [Startseite](#the-start-page) öffnet.
 - Die Sitzungsliste (siehe [Die Sitzungsliste](#the-session-list)).
 
-Um eine Sitzung zu finden, nutze das Suchfeld: **Suchen** in der Leiste (auf dem Handy **Suchen** bei den Werkzeugen unten in der Schublade) oder Ctrl+K (⌘K auf einem Mac). Es findet Sitzungen anhand von:
+Um eine Sitzung zu finden, drücke Strg+K (⌘K auf dem Mac) oder tippe auf dem Smartphone in der Schublade auf **Suchen**. Das Suchfeld findet Sitzungen anhand von:
 
 - ihrem Titel und ihrem Ordner;
 - dem Agenten, als der sie gestartet wurden (tippe Nachhilfelehrer, um die als Nachhilfelehrer gestarteten Sitzungen zu finden; Allgemein ist ausgenommen);
@@ -413,36 +430,33 @@ Eine Sitzung, die gerade arbeitet, erscheint neben ihrem Ordner weiterhin unter 
 
 ### Die Startseite
 
-**Neue Sitzung** öffnet die Startseite. Sie fragt „Woran sollen wir arbeiten?“, sagt „Frag nach allem: Recherche, Dokumente, Pläne, Code.“ und enthält ein großes Nachrichtenfeld mit einer Reihe von Auswahlmöglichkeiten darunter.
+**Neue Sitzung** öffnet direkt das Nachrichtenfeld.
 
-![Die Startseite: das Nachrichtenfeld mit seiner Reihe von Auswahlmöglichkeiten, die Zeile „Während du weg warst“, die Ideen für den Einstieg und die Zeile „Heute“](images/start-page.webp)
+![Die Startseite mit Modell, Ordner und Optionen im Nachrichtenfeld und den letzten Sitzungen darunter](images/start-page.webp)
 
-Die Reihe der Auswahlmöglichkeiten:
+Im Nachrichtenfeld findest du auch die Einstellungen.
 
-- **Ausführungsumgebung**: das Programm, das die Arbeit erledigt (Claude Code, Codex, Custom oder ein anderer Agent, den du hinzugefügt hast).
+- Unter **Optionen → Ausführungsumgebung** wählst du das Programm (Claude Code, Codex, Custom oder einen anderen Agent, den du hinzugefügt hast) und wo es läuft, etwa in der Cloud. Auf dem Desktop steht eine Verknüpfung zu dieser Auswahl direkt vor **Modell**.
 - **Modell**: das Modell dieses Agents.
-- **Ordner**: wo der Agent arbeitet, oder ein Projekt, oder ein neuer, für die Aufgabe angelegter Ordner.
-- **Agent**: als wer die Sitzung arbeitet (Allgemein, Forscher, Schriftsteller, Programmierer, Nachhilfelehrer, Planer, Analyst, App builder oder einer deiner eigenen; siehe [Agenten](/guide/agents)).
-- **Optionen**: Aufwand, Berechtigungen, Memory, ein Ausgabenlimit und mehr. Der Chip nennt alle, die du abweichend vom Üblichen eingestellt hast.
+- Unter **Ordner** wählst du ein Projekt, einen vorhandenen Ordner oder einen neuen Ordner für die Aufgabe.
+- Unter **Optionen → Agent** wählst du, als wer die Sitzung arbeitet (Allgemein, Forscher, Schriftsteller, Programmierer, Nachhilfelehrer, Planer, Analyst, App builder oder einer deiner eigenen; siehe [Agenten](/guide/agents)).
+- Unter **Optionen** stellst du auch **Aufwand**, **Berechtigungen**, Memory, ein Ausgabenlimit und mehr ein. Der Chip nennt die Einstellungen, die du geändert hast.
 
-Auf einem Computer erinnert dich eine Zeile unter dem Feld: „Enter zum Starten · Umschalt+Enter für eine neue Zeile“. Wenn das Kontingent im Tarif eines Agents aufgebraucht ist, sagt das ein Banner über dem Feld, auch wann es zurückgesetzt wird.
+Wenn das Kontingent im Tarif eines Agents aufgebraucht ist, sagt dir ein Banner über dem Feld, wann es zurückgesetzt wird.
 
-Wenn seit deinem letzten Besuch etwas passiert ist, steht **Während du weg warst** in einer Zeile unter dem Feld: was fertig geworden ist, was auf dich wartet, was von selbst lief und was als Nächstes läuft (siehe [Während du weg warst](#while-you-were-away)). Wenn nichts passiert ist, fehlt sie.
+Unter **Letzte Sitzungen** stehen auf Computern und Smartphones bis zu drei Sitzungen unter dem Nachrichtenfeld, aktive zuerst. Wenn seit deinem letzten Besuch etwas passiert ist, erscheint **Während du weg warst** in derselben Kopfzeile (siehe [Während du weg warst](#while-you-were-away)).
 
-Solange das Feld leer ist, stehen darunter **Ideen für den Einstieg**: drei Beispielanfragen, zwei deiner Apps und eine Automatisierung.
+- **Heute** fasst unter den letzten Sitzungen den Tag in einer Zeile zusammen, etwa „Heute · 7 Sitzungen · 12 Dateiänderungen · 0,84 $“. Teile mit dem Wert null entfallen.
+  - Das Geld ist das, was die Tokens des Tages zu API-Preisen kosten würden, dieselbe Schätzung wie **API-Kosten (geschätzt)** auf der Seite „Aktivität“: Mit einem Tarif (Claude Code, Codex) zahlst du stattdessen die Gebühr deines Tarifs.
+  - Zeige auf die Zeile, um die geänderten Zeilen, die Tokens und die Prompts zu sehen; klicke darauf, um die Seite „Aktivität“ zu öffnen.
+
+Solange das Feld leer ist, findest du unter **Ideen für den Einstieg** drei Beispielanfragen, zwei deiner Apps und eine Automatisierung.
 
 - Klicke auf ein Beispiel, um es ins Feld zu setzen. Ändere es nach Belieben und sende es dann ab: Es wird nichts gesendet, bevor du es tust. Wo „…“ steht, kommen deine eigenen Worte hin. Die Beispiele wechseln jeden Tag, und in einem Ordner mit Code drehen sie sich um Code.
 - Klicke auf eine App, um ihr Formular zu öffnen: die zwei Apps, die du am häufigsten ausführst, oder **Bericht der tiefgehenden Recherche** und **Reiseplaner**, bis du welche ausgeführt hast (siehe [Apps](/guide/apps)).
 - Klicke auf die Automatisierung („Jeden Montag um 8:00 schick mir …“), um sie ins Feld zu setzen: Vervollständige und sende sie, dann richtet der Agent sie als [Geplante Aufgabe](/guide/tasks) ein.
 
-Die Ideen klappen weg, sobald du tippst. **Ausblenden** räumt sie dauerhaft weg, auf jedem Gerät; schalte [Ideen für den Einstieg](/settings?s=general&find=Starter%20ideas) unter Einstellungen → App → Allgemein ein, um sie zurückzuholen. Auf dem Smartphone sind sie eine Reihe, die du seitwärts scrollst.
-
-Darunter:
-
-- **Heute** fasst den Tag in einer Zeile zusammen: „Heute · 7 Sitzungen · 12 Dateiänderungen · 0,84 $“, wobei ein Teil, der null ist, weggelassen wird.
-  - Das Geld ist das, was die Tokens des Tages zu API-Preisen kosten würden, dieselbe Schätzung wie **API-Kosten (geschätzt)** auf der Seite „Aktivität“: Mit einem Tarif (Claude Code, Codex) zahlst du stattdessen die Gebühr deines Tarifs.
-  - Zeige auf die Zeile, um die geänderten Zeilen, die Tokens und die Prompts zu sehen; klicke darauf, um die Seite „Aktivität“ zu öffnen.
-- Auf dem Smartphone listet **Zuletzt verwendet** deine sechs neuesten Sitzungen unter dem Feld auf.
+Wenn es letzte Sitzungen gibt, sind die **Ideen für den Einstieg** zunächst eingeklappt. Sonst sind sie aufgeklappt. Die Ideen klappen weg, sobald du tippst. **Ausblenden** räumt sie dauerhaft weg, auf jedem Gerät; schalte [Ideen für den Einstieg](/settings?s=general&find=Starter%20ideas) unter Einstellungen → App → Allgemein ein, um sie zurückzuholen. Auf dem Smartphone sind sie eine Reihe, die du seitwärts scrollst.
 
 Oben rechts öffnet **Entdecken** ein Magazin, das für dich gemacht ist: Artikel und aktuelle Nachrichten zu dem, woran du arbeitest und was dir wichtig ist, ausgewählt anhand deines Profils und deiner letzten Sitzungen (siehe [Entdecken](/guide/apps#explore)). Ein Punkt daran bedeutet, dass eine neue Ausgabe bereitliegt, die du noch nicht geöffnet hast.
 
@@ -450,15 +464,15 @@ Die Startseite merkt sich ihre Auswahl für jedes Projekt, jeden Ordner und **Ne
 
 ### Während du weg warst
 
-Wenn du in die App zurückkommst, siehst du an einer Stelle, was passiert ist, während du weg warst: unter dem Nachrichtenfeld der Startseite (über den Ideen für den Einstieg). Es ist auf eine Zeile eingeklappt, das Wichtigste zuerst, etwa „1 braucht dich · 1 fehlgeschlagen · 3 erledigt · Weiter: Morgen-Briefing um 07:30 · Seit gestern 18:40“, wobei ein Teil, der null ist, weggelassen wird.
+**Während du weg warst** fasst in einer Zeile zusammen, was seit deinem letzten Besuch passiert ist, etwa „1 braucht dich · 1 fehlgeschlagen · 3 fertig“. Zahlen mit dem Wert null entfallen.
 
 ![Während du weg warst, geöffnet auf das, was fehlgeschlagen ist: Jede Zeile zeigt den Anfang ihrer letzten Antwort oder was schiefging, wie sie endete und wann](images/start-away.webp)
 
 So öffnest du es:
 
 - Klicke auf die Zeile, um sie zu öffnen, oder auf einen ihrer Teile: **braucht dich**, **fehlgeschlagen** oder **erledigt** öffnet sie nur mit diesen (**Alle anzeigen** bringt den Rest zurück).
-- **Weiter** öffnet die Geplanten Aufgaben, und die Uhrzeit zeigt alles.
-- Auf dem Smartphone ist die ganze Zeile eine Schaltfläche, die es öffnet, und die Uhrzeit steht in der Kopfzeile des geöffneten Blocks.
+- Wenn die Zeile deine nächste Aufgabe nennt, klicke auf ihren Namen, um sie zu öffnen.
+- Tippe auf dem Smartphone auf die Übersicht, um sie zu öffnen. Dort siehst du, bis wann sie zurückreicht.
 
 Geöffnet zeigt es bis zu sechs Zeilen, die wichtigsten zuerst (**… weitere anzeigen** listet den Rest auf):
 
@@ -491,7 +505,7 @@ Die folgenden Schritte führen dich von der Anmeldung bis zu deiner ersten Nachr
    - Claude Code, Codex, Grok Build und Antigravity CLI funktionieren, sobald du bei ihnen angemeldet bist: Öffne [Einstellungen → Agenten → Konten](/settings?s=accounts&find=Accounts), suche die Gruppe **Konten**, klicke neben dem Agenten auf **Anmelden** und folge den Schritten (du öffnest einen Link, genehmigst und fügst einen Code ein oder gibst ihn ein).
    - Custom braucht ein Modell: Füge eines unter [Einstellungen → Agenten → Modelle](/settings?s=models) hinzu.
 2. Klicke oben in der Seitenleiste auf **Neue Sitzung**. Die App öffnet sich auch auf der Startseite.
-3. Klicke unter dem Nachrichtenfeld auf **Ausführungsumgebung** und wähle das Programm. Mit **Modell** daneben wählst du dessen Modell; das mit „default“ markierte ist für den Anfang gut.
+3. Öffne im Nachrichtenfeld **Optionen → Ausführungsumgebung** und wähle das Programm. Unter **Modell** im Nachrichtenfeld wählst du sein Modell. Das als Standard markierte Modell eignet sich für den Anfang.
 4. Klicke auf **Ordner** und wähle, wo der Agent arbeitet:
    - ein Projekt unter **Projekte**, um im Ordner dieses Projekts mit seinen Dokumenten und Richtlinien zu arbeiten;
    - einen der zuletzt verwendeten Ordner unter **Ordner** oder einen anderen: Mit **Durchsuchen** blätterst du durch deine Ordner, oder du gibst den Namen oder Pfad eines Ordners in **Projekt oder Ordner suchen oder Pfad eingeben** ein;
@@ -499,7 +513,7 @@ Die folgenden Schritte führen dich von der Anmeldung bis zu deiner ersten Nachr
 
    Die meisten Agenten starten in einem neuen Aufgabenordner, wenn du keinen Ordner wählst; der Programmierer arbeitet in dem Ordner, den du wählst.
 5. Schreibe in das Nachrichtenfeld, was erledigt werden soll: Beschreibe eine Aufgabe oder stelle eine Frage.
-   - Füge Dateien mit der Büroklammer hinzu oder ziehe sie auf das Feld.
+   - Öffne das Menü **+**, um Dateien oder, wo möglich, einen Screenshot anzuhängen. Auf Smartphones ohne Aufnahmefunktion öffnet **Dateien anhängen** direkt die Dateiauswahl. Du kannst Dateien auch auf das Nachrichtenfeld ziehen.
    - Dateien, die schon auf diesem Computer liegen, übernimmst du von der Seite Dateien: **Sitzung damit starten** im Menü einer Datei (siehe [Sitzung mit Dateien starten](/guide/files-git#start-a-session-with-files)).
 6. Drücke die Eingabetaste oder klicke auf **Starten**. Tippe auf dem Smartphone auf den runden Pfeil.
 
@@ -509,7 +523,7 @@ Weiter: [Sitzungen](/guide/sessions) erklärt alles, was du in einer Sitzung tun
 
 ## Alles mit Strg+K durchsuchen
 
-Das Suchfeld findet beim Tippen alles in der App, ähnlich wie Spotlight auf dem Mac. Öffne es auf jeder Seite mit Strg+K (⌘K auf dem Mac), außer während du in einem Code-Editor oder einem Terminal tippst. Auch die Kachel **Suchen** in der Leiste (auf dem Smartphone **Suchen** unter den Werkzeugen in der Schublade) öffnet es. Drücke noch einmal Strg+K oder Esc, um es zu schließen.
+Das Suchfeld findet beim Tippen alles in der App, ähnlich wie Spotlight auf dem Mac. Öffne es auf jeder Seite mit Strg+K (⌘K auf dem Mac), außer während du in einem Code-Editor oder einem Terminal tippst. Am Computer kannst du mit einem Administratorkonto auch rechts in der Werkzeugleiste der Seite auf **Hydor durchsuchen** klicken. Bei anderen Konten wählst du **Suchen** in der Leiste links. Auf dem Smartphone tippst du unten in der Schublade bei den Werkzeugen auf **Suchen**. Mit derselben Tastenkombination oder mit Esc schließt du das Suchfeld wieder.
 
 ![Das Suchfeld mit der Eingabe „tram“: links Gruppen von Ergebnissen, rechts eine Vorschau des ausgewählten Bildes](images/start-search.webp)
 
@@ -586,17 +600,17 @@ Auf einem iPhone oder iPad funktionieren Benachrichtigungen nur in der App, die 
 
 ### Menüs öffnen sich als Sheets
 
-Auf dem Smartphone öffnen sich die Auswahlmöglichkeiten unter dem Nachrichtenfeld der Startseite (Ausführungsumgebung, Modell, Ordner, Agent, Optionen) als Sheets vom unteren Bildschirmrand, frei von der Tastatur. Das Suchfeld im Ordner-Sheet wartet, bis du es antippst, damit die Tastatur die Liste nicht verdeckt.
+Auf dem Smartphone öffnen sich **Modell**, **Ordner** und **Optionen** im Nachrichtenfeld als Menüs vom unteren Bildschirmrand. Eine Einstellung unter **Optionen** öffnet sich darüber. Die Suche im Ordnermenü wird erst aktiv, wenn du darauf tippst, damit die Tastatur die Liste nicht verdeckt.
 
 ### Tippen und Senden
 
-- Die Startseite listet deine sechs letzten Sitzungen unter dem Nachrichtenfeld als **Zuletzt verwendet**; **Alle Sitzungen** öffnet die Schublade.
+- Tippe auf eine der letzten Sitzungen, um sie erneut zu öffnen, oder auf die Überschrift **Letzte Sitzungen**, um die Seitenleiste zu öffnen.
 - Die Eingabetaste beginnt eine neue Zeile. Tippe auf den runden Pfeil, um eine Sitzung zu starten oder eine Nachricht zu senden (mit angeschlossener Tastatur sendet auch Strg+Eingabe oder ⌘Eingabe).
 - In einer Sitzung zeigt das Nachrichtenfeld einen Chip mit dem Modell (und dem Aufwand und den Berechtigungen, wenn sie vom Üblichen abweichen). Er öffnet ein Sheet mit **Modell**, **Aufwand**, **Berechtigungen** und der Angabe, wie viel vom Platz der Unterhaltung belegt ist, mit **Verdichten**.
 - Um einen Teil einer Antwort oder deiner eigenen Nachricht zu zitieren, markiere ihn: **Zitat** erscheint direkt unter der Markierung.
 - **Details** öffnet sich über der Unterhaltung, nur wenn du es verlangst.
 - Das Suchfeld füllt den Bildschirm; **Abbrechen** schließt es.
-- Die Screenshot-Schaltfläche gibt es nur auf Computern.
+- Ohne Bildschirmaufnahme öffnet **Dateien anhängen** direkt die Dateiauswahl.
 
 ## Tastenkürzel
 
@@ -605,7 +619,8 @@ Auf einem Mac verwendest du ⌘ überall dort, wo in dieser Tabelle Ctrl steht, 
 | Tasten | Was sie bewirken | Wo |
 | --- | --- | --- |
 | Ctrl+K | Öffnet oder schließt das Suchfeld | Überall, außer beim Tippen in einem Code-Editor oder Terminal |
-| Ctrl+B | Zeigt oder verbirgt die Spalte neben der Leiste: die Seitenleiste oder die von Apps, Agenten, Hilfe oder Einstellungen (die Leiste bleibt) | Überall auf einem Computer, außer in einem Code-Editor |
+| Ctrl+B | Blendet die Navigationsspalte ein oder aus. Die Leiste bleibt sichtbar | Am Computer unter Sitzungen, Apps, Agenten, Hilfe, Einstellungen, Browser oder Zeitpläne, außer in einem Code-Editor |
+| ← / → | Macht die linke Navigationsspalte auf allen Seiten schmaler oder breiter | Am Computer, wenn der rechte Rand der Spalte den Fokus hat |
 | Ctrl+` | Zeigt oder verbirgt das Terminal-Panel am unteren Rand | Auf einem Computer |
 | Ctrl+P | Schnellöffnen: springt anhand eines Teils des Namens zu einer Datei im Ordner, den die Seite „Dateien“ zeigt | Überall |
 | Ctrl+Z | Macht Anheften, Lösen, Archivieren, Wiederherstellen aus dem Archiv oder Zurückstellen innerhalb von 8 Sekunden rückgängig | Außerhalb von Textfeldern |
@@ -634,24 +649,24 @@ Auf einem Mac verwendest du ⌘ überall dort, wo in dieser Tabelle Ctrl steht, 
 
 ## Hilfe erhalten
 
-**Hilfe** in der Leiste (auf dem Smartphone in der Schublade) öffnet diese Anleitung. Ihre erste Seite zeigt ein Feld, in das du eine Frage oder ein paar Wörter tippst, ein paar häufig gestellte Fragen und **Was Hydor alles kann** (siehe unten).
+Öffne **Hilfe** in der Leiste links oder auf dem Smartphone in der Schublade. Auf der ersten Seite siehst du **Tastenkombinationen**. Wähle eine Zeile, um die Erklärung zu lesen. Darunter findest du verwandte Abschnitte, häufige Fragen und **Was Hydor alles kann**.
 
-![Die erste Seite der Hilfe: die Spalte mit den Themen, das Feld zum Fragen oder Suchen, ein paar Fragen zum Stellen und die Karten von „Was Hydor alles kann“](images/start-help.webp)
+![Die Hilfe mit der Themenspalte links, der Suche in der Werkzeugleiste und den Tastenkombinationen rechts daneben](images/start-help.webp)
 
 So ist die Anleitung aufgebaut:
 
-- **In einem breiten Fenster** hat sie eine Spalte von der Art der Seitenleiste: das Logo und **Seitenleiste ausblenden** in einer Zeile, darunter **Hilfe-Startseite** und jedes Thema, gruppiert wie auf der ersten Seite, jeweils mit seinem Symbol und dem geöffneten Thema markiert. Ist die Spalte ausgeblendet, sind die Karten auch auf der ersten Seite.
-- **In einem schmaleren Fenster oder auf dem Smartphone** öffnen die Karten der ersten Seite die Themen, und **Alle Themen** oben in einem Thema führt zurück.
+- **In einem breiten Fenster** wählst du links ein Thema. Es wird in der Spalte markiert und öffnet sich daneben. Mit **Tastenkombinationen** kommst du zurück zur ersten Seite.
+- **Auf dem Smartphone oder bei ausgeblendeter Spalte** öffnest du dieselbe Liste über **Themen** neben dem Suchfeld der Hilfe. Der Zurück-Pfeil führt zur ersten Seite.
 
-Tippe in das Feld auf der ersten Seite eine Frage oder ein paar Wörter:
+Gib oben auf einer beliebigen Seite der Hilfe eine Frage oder ein paar Wörter ins Suchfeld ein. Du kannst auch eine Frage auf der ersten Seite auswählen und so das Feld ausfüllen.
 
-- **Passende Abschnitte** erscheinen beim Tippen; klicke einen an, um ihn zu öffnen. Das Suchfeld (Ctrl+K) findet sie ebenfalls. Während du tippst, treten die Fragen und **Was Hydor alles kann** zur Seite.
-- **Drücke Enter** oder klicke auf **Fragen**, und ein Agent antwortet in einem Panel neben der Anleitung, mit Links zur passenden Stelle. Er kann auch eine Einstellung ändern oder etwas für dich einrichten, sobald du die Änderung auf einer Karte bestätigst.
+- **Passende Abschnitte** erscheinen beim Tippen. Klicke auf einen davon oder wähle ihn mit ↓ und ↑ aus und drücke die Eingabetaste. Esc leert das Feld. Auch mit Strg+K findest du die Abschnitte.
+- Wähle **Agenten fragen** oder drücke die Eingabetaste, wenn diese Zeile ausgewählt ist. Ein Agent antwortet in einem Panel mit Links zu den passenden Stellen. Wenn du die Änderung auf einer Karte bestätigst, kann er auch Einstellungen ändern oder etwas für dich einrichten.
   - Die Antwort ist eine gewöhnliche Sitzung, mit dem Agenten und dem Modell, die du zuletzt auf der Startseite gewählt hast: Frage im Panel weiter, oder öffne sie mit dem Pfeil oben im Panel auf einer eigenen Seite.
 
 ### Was Hydor alles kann
 
-Unter dem Feld hat die erste Seite **Was Hydor alles kann**, eine Karte für jede Sache, die Leute leicht übersehen: **Aus ChatGPT oder Claude übernehmen**, **Apps**, **Eigene App erstellen**, **Antwortkarten**, **Wortvorschläge**, **Dokumente, Folien und Tabellen**, **Tiefgehende Recherche**, **Arbeit, die von selbst läuft**, **Ziele**, **Experimente**, **Auf deinem Smartphone** und, in den Desktop-Apps, **Ein eigener Browser**.
+Unter den häufigen Fragen findest du auf der ersten Seite **Was Hydor alles kann**, eine Karte für jede Sache, die Leute leicht übersehen: **Aus ChatGPT oder Claude übernehmen**, **Apps**, **Eigene App erstellen**, **Antwortkarten**, **Wortvorschläge**, **Dokumente, Folien und Tabellen**, **Tiefgehende Recherche**, **Arbeit, die von selbst läuft**, **Ziele**, **Experimente**, **Auf deinem Smartphone** und, in den Desktop-Apps, **Ein eigener Browser**.
 
 Jede Karte hat eine Zeile dazu, was es tut und was du zuerst tun kannst:
 
@@ -663,23 +678,30 @@ Der Abschnitt hat eine eigene Adresse, [Hilfe → Was Hydor alles kann](/guide#w
 
 ### Aus einem Thema fragen
 
-In einem schmalen Fenster oder auf dem Smartphone öffnet **Agenten fragen** oben rechts dasselbe Panel; ebenso „Einen Agenten zur App fragen“ im Suchfeld. Die Themen sind unter dem Feld als Karten gruppiert, in einem breiten Fenster in der Spalte.
+Bei leerem Suchfeld öffnet **Agenten fragen** oben in der Hilfe das Panel. Auch „Einen Agenten zur App fragen“ in der Hydor-Suche öffnet es.
 
-In einem Thema findet das Feld oben rechts Abschnitte und fragt ebenfalls einen Agenten. Jedes Thema öffnet seine Abschnitte einzeln (**Alle öffnen** zeigt alle) und endet mit Dingen, die du einen Agenten fragen kannst: Klicke eines an, um es in das Feld des Panels zu setzen, ändere es nach Wunsch und sende es ab.
+Öffne einzelne Abschnitte oder wähle **Alle öffnen**. Am Ende jedes Themas findest du Fragen an einen Agenten. Wähle eine aus, ändere sie bei Bedarf im Panel und schicke sie ab.
 
 ### Die Willkommenstour
 
-Die Willkommenstour zeigt dir die App und richtet die Agenten ein, die du verwenden möchtest. Starte sie mit **Take a tour** oben in der Hilfe, über [Take a tour](/settings?s=general&find=Take%20the%20tour) in Einstellungen → App → Allgemein oder indem du „Tour“ in das Suchfeld tippst.
+Die Willkommenstour zeigt dir die App und richtet die Agenten ein, die du verwenden möchtest. Starte sie mit **Take a tour** oben in der Hilfe, über [Take a tour](/settings?s=general&find=Take%20the%20tour) in Einstellungen → App → Allgemein oder indem du „Tour“ in das Suchfeld tippst. Konto-, Modell- und andere Agentendaten laden im Hintergrund; bei einem Fehler versucht **Erneut versuchen** es erneut und behält deine Agentenauswahl.
 
-Ihre Schritte:
+Bei jeder neuen Installation öffnet sich **Willkommen bei Hydor**, im Web direkt nach dem Festlegen des Passworts. Ein gläsernes Ω ist mit Wasser gefüllt, das sich bewegt. Tippe auf das Ω, um die Bewegung anzuhalten oder fortzusetzen. Wenn **Bewegung reduzieren** auf deinem Gerät aktiv ist oder **Bewegung** in Hydor auf **Aus** steht, ist das Wasser anfangs still.
+
+Mit **Loslegen** öffnest du **Wähle deine Agenten** mit **Claude**, **ChatGPT**, **Google AI (Gemini)** und **Grok** in einer Liste. Unter **Weitere Optionen** findest du **Nach Verbrauch bezahlen**, **Kostenlos, auf diesem Computer** und **Andere Agenten**. Bereits ausgewählte Optionen aus diesem Bereich bleiben sichtbar.
+
+Die Einrichtungsseiten füllen den Bildschirm und die Fortschrittspunkte passen sich an deine Schritte an. **Tour überspringen** auf den ersten Seiten fragt nach einer Bestätigung und schaltet die Tipps aus. Mit Esc schließt du die Tour, ohne die Einstellung für Tipps zu ändern.
+
+Das siehst du in der Tour:
 
 - **Was andere Assistenten über dich wissen.** Dazu bekommt jeder einen Schritt.
-  - Ist auf diesem Computer nichts von einem anderen Agenten vorhanden, heißt er **Du kommst von ChatGPT oder Claude?**: Er erklärt, wie du dort nach deinen Daten fragst (der Export, den sie dir per E-Mail schicken, eine .zip-Datei: in ChatGPT unter Settings → Data controls → Export data; in Claude unter Settings → Privacy → Export data).
-    - **Ihr Wissen übernehmen** öffnet [Übernehmen](/guide/memory#bring-in-from-other-assistants) über der Tour, um es in Notizen einzulesen, aus denen du auswählst.
-  - Findet Hydor auf diesem Computer den Ordner eines anderen Agenten, den du früher genutzt hast (Claude Code, Codex oder einen anderen), heißt der Schritt **Nutzt du bereits einen anderen Agenten?**: Er nennt, was er gefunden hat, erwähnt den Export ebenfalls, und dieselbe Schaltfläche übernimmt, was dieser Agent über dich weiß, und die Skills, die du erstellt hast.
-  - **Weiter** geht ohne das weiter.
-- **Die Werkzeuge der Seitenleiste**, jeweils ein Schritt. Danach kommt einer für **Apps** mit drei Anfragen zum Ausprobieren, und die letzte Seite hat **Sieh, was Hydor kann**, was die Tour beendet und [Was Hydor alles kann](/guide#what-hydor-can-do) in der Hilfe öffnet.
-- **In einer Desktop-App** können weitere Schritte folgen:
+  - Unter **Du kommst von ChatGPT oder Claude?** kannst du einen Export aus ChatGPT oder Claude importieren. **Ihr Wissen übernehmen** öffnet [Übernehmen](/guide/memory#bring-in-from-other-assistants) über der Tour. Dort kannst du die Notizen durchsehen und entscheiden, was du behältst.
+  - Fordere die .zip-Datei per E-Mail an. Gehe dazu in ChatGPT zu Settings → Data controls → Export data oder in Claude zu Settings → Privacy → Export data.
+  - Wenn Hydor auf diesem Computer einen anderen Agenten wie Claude Code oder Codex findet, heißt die Seite **Nutzt du bereits einen anderen Agenten?**. Sie listet die gefundenen Agenten auf und bietet auch an, ihr Gedächtnis und ihre Skills zu übernehmen.
+  - Mit **Weiter** fährst du ohne Import fort.
+- **Finde dich zurecht** stellt **Projekte**, **Dateien**, **Posteingang** und **Suchen** in einem Schritt vor, in der Desktop-App auch **Browser**.
+- Der nächste Schritt hebt **Apps** hervor und bietet drei Anfragen zum Ausprobieren. Die letzte Seite hat **Sieh, was Hydor kann**, was die Tour beendet und [Was Hydor alles kann](/guide#what-hydor-can-do) in der Hilfe öffnet.
+- **In einer Desktop-App** können diese Schritte hinzukommen:
   - Findet Hydor andere Browser auf diesem Computer, listet **Lesezeichen und Verlauf importieren?** jeden Browser mit der Zahl seiner Lesezeichen und Verlaufseinträge auf, und **Importieren** neben einem Browser übernimmt, was eingeschaltet ist, **Lesezeichen** und **Verlauf** (siehe [Lesezeichen übernehmen](/guide/web#bring-in-bookmarks) und [Verlauf](/guide/web#history)); **Weiter** geht ohne Import weiter.
   - Auf einem Mac hat die Zeile statt **Importieren** die Schaltfläche **Systemeinstellungen öffnen**, solange macOS Hydor am Lesen von Safari hindert; muss Hydor nach deiner Erlaubnis dort neu starten, kehrt die Tour zu diesem Schritt zurück.
   - Solange ein anderer Browser dein Standard ist, bietet **Hydor zu deinem Standardbrowser machen?** die Schaltflächen **Als Standard festlegen** und **Überspringen** (siehe [Hydor zu deinem Standardbrowser machen](/guide/web#make-hydor-your-default-browser)).
@@ -694,26 +716,32 @@ Nach der Tour weisen Tipps auf den Rest der App hin, jeweils einen Teil nach dem
 
 ## Agenten fragen
 
+- “Was kann ich tun, wenn Agentendaten in der Willkommenstour nicht laden?”
+- „Wie richte ich in der Willkommenstour sowohl Claude als auch ChatGPT ein?“
 - „Welche meiner Sitzungen warten gerade auf mich, und was braucht jede davon?“
+- „Wie weit ist mein Bericht und auf wessen Antwort wartet die Sitzung?“
 - „Was macht jede meiner laufenden Sitzungen gerade?“
 - „Starte eine Codex-Sitzung in ~/code/shop, die dafür sorgt, dass die Checkout-Tests bestehen.“
 - „Finde die Sitzung, in der wir die Lissabon-Reise geplant haben, und hefte sie an.“
 - „Warum steht eine Sitzung, die auf das Zurücksetzen der Nutzung wartet, noch unter Aktiv?“
 - „Liste meine Sitzungen in der Seitenleiste nach Tagen auf, ohne die Ordnergruppen.“
+- „Wie mache ich die Spalte **Orte** unter **Dateien** mit der Tastatur breiter? Wird dann auch die Seitenleiste mit meinen Sitzungen breiter?“
 - „Erstelle einen Ordner namens Reisen und lege meine Lissabon-Sitzungen hinein.“
 - „Erstelle in meinem Projekt Abschlussarbeit einen Ordner namens Gutachten und lege diese Sitzung hinein.“
 - „Verschiebe meine Lissabon-Sitzungen in das Projekt Reisen.“
 - „Archiviere alle meine erledigten Sitzungen von letzter Woche samt ihren Subagenten.“
 - „Wie wähle ich mehrere Sitzungen in der Seitenleiste aus und stelle sie gemeinsam zurück?“
-- „Stelle die Startseite beim nächsten Öffnen auf Claude Code mit dem Agenten Forscher ein.“
-- „Blende die Startideen unter dem Nachrichtenfeld auf der Startseite aus.“
+- „Wo wähle ich Claude Code und den Forscher für eine neue Sitzung aus?“
+- „Blende **Ideen für den Einstieg** auf der Startseite aus.“
 - „Was ist passiert, während ich weg war? Ist etwas fehlgeschlagen?“
 - „Markiere alles unter „Während du weg warst“ als gesehen.“
 - „Was haben meine Sitzungen heute zu API-Preisen gekostet?“
+- „Wo finde ich die Suche auf dem Smartphone?“
+- „Mit welchen Tastenkombinationen aus der Hilfe finde ich eine Datei oder durchsuche eine Sitzung?“
 - „Stelle mein Suchfeld so ein, dass es nur in meinen Sitzungen und Seiten sucht.“
 - „Kann das Suchfeld die Seite über Hotels in Lissabon finden, die ich letzten Monat besucht habe?“ (in der Desktop-App: dein Verlauf, deine Lesezeichen und Downloads, nach ihren Wörtern oder danach, worum es geht; Agenten können sie nicht ansehen, nur die KI-Chats, die du behältst)
 - „Setze Einstellungen an die erste Stelle der Werkzeuge unten in meiner Leiste.“
-- „Setze Projekte an die erste Stelle der Bereiche meiner Leiste.“
+- „Setze Projekte auf meinem Computer als ersten Bereich direkt unter Dateien.“
 - „Setze mein Projekt Abschlussarbeit an die erste Stelle der Gruppen in meiner Seitenleiste.“
 - „Welche meiner Projekte hat Hydor aus meinen Claude-Code- und Codex-Sitzungen erstellt?“
 - „Was ist in meinem Posteingang?“

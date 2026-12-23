@@ -1,0 +1,23 @@
+.xpn-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  max-height: clamp(128px, 45vh, 500px);
+  overflow-y: auto;
+}
+.xpn-list button:focus-visible, .xpn-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.xpn-select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background-color: var(--sidebar);
+  color: var(--fg-2);
+  font-size: 13px;
+  text-overflow: ellipsis;
+}

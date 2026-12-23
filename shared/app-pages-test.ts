@@ -26,6 +26,8 @@ const pages = [
   '/apps/runs/r1a2b3',
   '/apps/a1b2c3/edit',
   '/agents',
+  '/team',
+  '/plans',
   '/agents/schedules',
   '/agents/research-helper-ab12',
   '/library?project=sp0123456789',

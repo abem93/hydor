@@ -2,6 +2,8 @@
 
 La liste des programmations apparaît en premier ; le calendrier hebdomadaire ou mensuel se trouve en dessous.
 
+La page des planifications affiche d’abord toutes les définitions, y compris les tâches en pause. Le calendrier suit la liste. Vous pouvez toujours accéder à l’agenda ou à l’historique depuis la navigation de la page.
+
 Ouvrez **Tâches planifiées** sous la recherche dans la barre d’icônes de gauche, ou sous **Nouvelle conversation** dans la barre latérale des conversations. Sur téléphone, ouvrez d’abord le menu. Ce raccourci conserve la fenêtre actuelle et reste sélectionné pour la liste des tâches et son calendrier.
 
 Une tâche planifiée est un travail d’agent qui démarre tout seul. Elle peut démarrer :
@@ -51,8 +53,9 @@ Une tâche peut aussi exécuter l’une de vos apps à la place d’un prompt : 
 
 Les heures sont exprimées dans votre fuseau horaire, que l’app reprend de votre navigateur. Une exécution qui n’a pas pu démarrer à l’heure prévue, parce que l’ordinateur était éteint ou en veille ou que l’app ne tournait pas, s’exécute dès que possible.
 
-Vos tâches se trouvent dans [Paramètres → Tâches planifiées](/settings?s=tasks) (**Paramètres → Agents → Tâches planifiées**). La zone de recherche (Ctrl+K, ⌘K sur Mac) trouve aussi une tâche par son nom et l’ouvre à cet endroit. Il y a cinq façons d’en créer une :
+Vos tâches se trouvent dans [Paramètres → Tâches planifiées](/settings?s=tasks) (**Paramètres → Agents → Tâches planifiées**). La zone de recherche (Ctrl+K, ⌘K sur Mac) trouve aussi une tâche par son nom et l’ouvre à cet endroit. Vous pouvez créer une tâche à plusieurs endroits.
 
+- Dans **Agents → Planifications**, sélectionnez **Nouvelle planification**. Sur la page d’un agent, sélectionnez **Ajouter une planification**.
 - **Nouvelle tâche** dans les Paramètres, où vous réglez chaque élément vous-même.
 - **Partir d’un exemple** : un court formulaire pour une tâche courante.
 - Demander à un agent dans n’importe quelle conversation (« rappelle-moi vendredi à 9 h ») : il affiche une carte que vous confirmez.
@@ -63,7 +66,7 @@ Reprendre une session toute seule une fois que la limite d’utilisation d’un 
 
 ## Voir vos tâches planifiées
 
-[Paramètres → Tâches planifiées](/settings?s=tasks) contient un groupe, **Vos tâches**, dont la ligne indique votre fuseau horaire (son (i) précise qu’une exécution qui n’a pas pu démarrer, parce que l’ordinateur était éteint, s’exécute dès que possible), et qui liste vos tâches, les plus anciennes d’abord. La liste se met à jour toute seule au fil des exécutions qui démarrent et se terminent. **Vue de la semaine**, à côté de **Nouvelle tâche**, les affiche toutes sur un calendrier (voir [Voir la semaine : ce qui s’est exécuté et ce qui s’exécute ensuite](#see-the-week-what-ran-and-what-runs-next)). Chaque ligne indique :
+Dans [Paramètres → Tâches planifiées](/settings?s=tasks), **Vos tâches** affiche les tâches les plus anciennes en premier. Votre fuseau horaire figure au-dessus de la liste, qui s’actualise au début et à la fin des exécutions. **Vue de la semaine**, à côté de **Nouvelle tâche**, ouvre [Planifications](#see-the-week-what-ran-and-what-runs-next) sur l’agenda du jour. Chaque ligne présente les informations suivantes.
 
 ![Vos tâches dans Paramètres → Tâches planifiées : chacune avec son déclencheur, ses dernières exécutions et le menu (⋯) ouvert sur l’une d’elles](images/tasks-row.webp)
 
@@ -83,53 +86,27 @@ Quand il n’y a encore aucune tâche, la liste indique « Aucune tâche planifi
 
 ## Voir la semaine : ce qui s’est exécuté et ce qui s’exécute ensuite
 
-Tout ce qui s’exécute tout seul est au même endroit : [Agents → Planifications](/agents/schedules), l’espace **Planifications** dans la colonne de la page Agents (un onglet en haut sur un téléphone). **Vue de la semaine** dans Paramètres → Tâches planifiées l’ouvre aussi, tout comme la zone de recherche.
+Ouvrez [Agents → Planifications](/agents/schedules) pour retrouver vos tâches, les planifications de vos agents, les exécutions d’apps, les actualisations de tableaux de bord et les messages dont vous avez différé l’envoi. Vous pouvez aussi ouvrir **Planifications** depuis la zone de recherche ou avec **Vue de la semaine** dans les paramètres. La page s’ouvre sur **Agenda**.
 
-![Planifications : une semaine avec chaque exécution sous forme de bloc à son heure, colorée selon son déroulement, et les exécutions à venir dessinées en transparence](images/tasks-week.webp)
+![Planifications avec les exécutions du jour et le détail de l’entrée sélectionnée](images/tasks-week.webp)
 
-Elle réunit vos tâches planifiées, les planifications de vos agents, celles de vos apps (**Mettre à jour automatiquement** aussi), les cartes de tableau de bord qui se tiennent à jour toutes seules, les surveillances et les webhooks, pour que vous voyiez ce qui s’exécute demain, pourquoi plusieurs tâches ont démarré à 08:00, et comment s’est passée la semaine dernière.
+- **Agenda** présente les exécutions passées et à venir d’une journée par ordre chronologique. Choisissez une date dans le petit calendrier, utilisez les flèches ou revenez à **Aujourd’hui**. **Maintenant** indique l’heure actuelle. Les exécutions fréquentes et les déclencheurs d’événements sont regroupés par jour.
+- **Par agent** regroupe les planifications par agent, app ou tableau de bord. Les autres tâches et les messages ont leurs propres groupes. Utilisez l’interrupteur de la ligne pour suspendre ou reprendre une planification. Le **+** à côté d’un agent sert à lui ajouter une planification.
+- **Historique** affiche jusqu’à 50 exécutions par planification, les plus récentes en premier. Filtrez par résultat et sélectionnez une exécution pour voir son résultat, sa durée et son coût, si disponibles. Ouvrez la session ou l’exécution de l’app, ou choisissez **Voir la planification**.
+- Ouvrez **Calendrier** avec le bouton du calendrier dans **Agenda** ou depuis le volet latéral. Dans **Semaine**, les couleurs indiquent les résultats et les blocs en pointillés signalent les exécutions à venir. Sélectionnez un bloc pour voir les détails ou un nombre précédé de **+** pour les exécutions simultanées. Les planifications qui dépassent huit exécutions par jour, les observateurs et les webhooks ont chacun une ligne de totaux quotidiens. Dans **Mois**, sélectionnez une date pour ouvrir sa semaine. Les totaux incluent les échecs et les coûts.
 
-- **La semaine** : sept jours côte à côte, du lundi au dimanche, les heures sur le côté et aujourd’hui repéré, avec un trait à l’heure actuelle.
-  - Chaque exécution passée est un bloc à son heure, colorée selon son déroulement : vert pour **Terminé**, gris pour **Rien de nouveau**, orange pour **Votre intervention est requise** (partiellement terminé ou bloqué), rouge pour **Échec** (ou une erreur).
-  - Les exécutions à venir sont dessinées en transparence, avec un bord en pointillés et leur nom.
-  - Quand plus de trois démarrent en même temps, deux s’affichent et un bloc **+2** (ou plus) liste les autres.
-- **La colonne de chaque jour** indique ce que ses exécutions ont coûté et combien ont échoué.
-- **Toutes les quelques minutes, surveillances et webhooks** : pour ce qui s’exécute plus de huit fois par jour, les surveillances et les webhooks apparaissent sous la forme d’une bande par tâche au-dessus des heures, plutôt que d’un bloc par exécution.
-  - Chaque jour a une barre qui montre le déroulement de ses exécutions, combien se sont exécutées, et **+48** (par exemple) pour celles à venir.
-  - Cliquez sur la ligne pour les replier.
-- **Cliquez sur un bloc** pour afficher sa carte :
-  - comment cela s’est passé, quand, combien de temps cela a pris et combien cela a coûté, ce qui l’a déclenchée (quand ce n’était pas sa planification), le résumé en une ligne de l’agent ;
-  - **Ouvrir sa session** (ou **Ouvrir son exécution**, pour une app), **Modifier**, **Pause** (ou **Activer**) et **Supprimer**.
-  - Une exécution à venir indique quand elle s’exécute, avec les trois mêmes boutons (**Modifier**, **Pause** ou **Activer**, **Supprimer**).
-  - Le jour d’une bande compte ses exécutions selon leur déroulement, avec **Ouvrir la dernière** quand il y a une session, et les trois mêmes boutons.
-  - L’actualisation d’une carte de tableau de bord n’a pas de **Supprimer** : on l’arrête sur son tableau de bord.
-- **Clic droit sur un élément** (un bloc, une exécution à venir ou le jour d’une bande) ou sur une ligne de la liste pour afficher un menu : **Modifier**, **Pause** (ou **Activer**), **Déplacer vers une autre machine…** (voir [Déplacer une tâche vers une autre machine](#move-a-task-to-another-machine)) et **Supprimer…**, qui demande d’abord « Supprimer *nom* ? ».
-  - **Déplacer vers une autre machine…** n’apparaît que quand vous avez une autre machine vers laquelle la déplacer, et pas pour une planification qui publie dans une session.
-  - Pour l’actualisation d’une carte de tableau de bord, le menu indique **L’arrêter sur son tableau de bord** à la place, et vous y conduit ; il n’a pas de **Déplacer vers une autre machine…**.
-  - Au clavier, la touche Menu ou Maj+F10 sur un élément sélectionné l’ouvre et Échap le ferme.
-  - Là où il n’y a pas de clic droit (téléphone ou tablette), appuyez sur l’élément : sa carte a les mêmes boutons.
-- **‹** et **›** passent à la semaine précédente ou suivante, et **Aujourd’hui** revient à la semaine en cours.
-- **Semaine** et **Mois**, en haut à droite, passent à un mois : chaque jour avec une barre du déroulement de ses exécutions, combien se sont exécutées et ont échoué, combien sont à venir (et **+48 répétitions** pour ce qui s’exécute toutes les quelques minutes), et son coût. Cliquez sur un jour pour ouvrir sa semaine.
-- La ligne au-dessus du calendrier additionne ce qui est affiché : combien se sont exécutées, combien ont échoué, ce qu’elles ont coûté et combien sont à venir, puis ce que signifient les couleurs et votre fuseau horaire.
-- **Les pastilles** en haut (**Tout**, **Tâches**, **Agents**, **Apps**, **Tableaux de bord**, **Surveillances**, **Webhooks**, **En pause**, chacune avec son nombre) n’affichent que ces éléments : sur le calendrier, dans ses totaux et dans la liste.
+Recherchez un nom, un horaire, des instructions, un agent, une app, un tableau de bord ou un projet. Dans **Calendrier et filtres**, choisissez un projet ou un type de planification. Sous **Gérer**, **Demande votre attention** regroupe les échecs de démarrage ou de vérification, les pauses automatiques et les planifications dont la dernière exécution a échoué, a été bloquée ou n’a abouti qu’en partie. **Déclencheurs d’événements** regroupe les observateurs et les webhooks. **En pause** présente les planifications désactivées. Utilisez la croix × à côté du projet ou du type pour retirer ce filtre.
 
-Sous le calendrier, **Tout ce qui s’exécute tout seul** liste chaque élément : ce qui s’exécute en premier d’abord, puis les surveillances et les webhooks, puis ce qui est en pause. Une ligne indique :
+Sélectionnez une entrée pour voir ses instructions, sa dernière exécution et la **Prochaine exécution**. Pour un observateur, vous voyez la prochaine vérification. Un webhook attend une requête. Développez une entrée sous **Exécutions récentes** pour en savoir plus. Selon le cas, vous pouvez choisir **Exécuter maintenant**, **Pause**, **Reprendre**, **Dupliquer** ou **Supprimer**, ou [déplacer la planification vers une autre machine](#move-a-task-to-another-machine). Un clic droit sur une ligne ou une entrée du calendrier, ou Maj+F10, ouvre son menu.
 
-- son nom et à qui elle appartient (**Agent ·** et l’agent, **App ·** et l’app, **Tableau de bord ·** et le tableau de bord, ou **Tâche**) ;
-- quand elle s’exécute et la prochaine fois, et pourquoi elle s’est mise en pause d’elle-même ;
-- des points pour ses dernières exécutions avec **Dernière exécution il y a 3 h :** et le déroulement, le résumé de l’agent et **Ouvrir**.
+**Nouvelle planification**, **Modifier** et **Dupliquer** ouvrent l’éditeur sur la même page. La copie est d’abord un brouillon distinct. Son enregistrement laisse l’original intact. Si vous choisissez une date future dans **Agenda**, la nouvelle planification prévoit par défaut une seule exécution à 9 h ce jour-là.
 
-À droite d’une ligne :
+1. Nommez la planification. Choisissez l’agent, le dossier et le programme et saisissez les **Instructions**. Pour une app planifiée, vérifiez les réponses.
+2. Sous **Quand exécuter**, choisissez **Hebdomadaire** pour un jour de la semaine ou **Jours personnalisés** pour plusieurs jours. Vous pouvez aussi choisir tous les jours, les jours de semaine, un intervalle, une seule date, une expression cron, un observateur ou un webhook. Si vous avez fixé une heure, vérifiez le fuseau horaire et la **Prochaine exécution**. Développez l’heure pour voir les exécutions suivantes, le cas échéant.
+3. Ouvrez **Paramètres de l’agent** pour le modèle et les autorisations, ou **Chaque exécution** pour la session, les limites et les notifications. **Exécution de test** lance le brouillon sans l’enregistrer. Pour faire un test sans rien envoyer, utilisez la flèche à côté et choisissez **Tester sans envoyer**.
+4. Sélectionnez **Enregistrer la planification** pour une nouvelle planification ou une copie, **Enregistrer les modifications** pour une modification, ou **Annuler** pour quitter sans enregistrer.
 
-- L’interrupteur la met en pause ou l’active.
-- La corbeille la supprime après confirmation (pas pour l’actualisation d’une carte de tableau de bord).
-- Le crayon l’ouvre là où vous la modifiez :
-  - la planification d’un agent, sur la page de l’agent ;
-  - celle d’une app, sous les **Exécutions** de l’app (ou les **Paramètres** de sa page, pour **Mettre à jour automatiquement**) ;
-  - les actualisations d’une carte de tableau de bord, sur son tableau de bord (son **La tenir à jour…** : [Tenir les cartes à jour](/guide/library#keep-cards-up-to-date)) ;
-  - toute autre tâche, ici dans Paramètres → Tâches planifiées, avec son formulaire ouvert.
-
-Les heures sont exprimées dans votre fuseau horaire. Sur un téléphone, Planifications affiche un jour à la fois : **‹** et **›**, ou un balayage latéral, passent au jour précédent ou suivant.
+Vous pouvez toujours modifier les tâches dans **Paramètres → Tâches planifiées**, les planifications d’un agent sur sa page et celles d’une app sous **Exécutions**. Modifiez les messages différés dans leur session, **Mettre à jour automatiquement** dans les paramètres de l’app et [l’actualisation des cartes](/guide/library#keep-cards-up-to-date) sur le tableau de bord.
 
 ## Créer une nouvelle tâche
 
@@ -152,7 +129,7 @@ Les heures sont exprimées dans votre fuseau horaire. Sur un téléphone, Planif
 
 ### Modèle, effort, autorisations et autres options
 
-La ligne située en dessous reprend les sélecteurs de la page de démarrage :
+L’éditeur de tâches dispose de ses propres commandes pour régler la nouvelle session.
 
 - **Modèle** et **Effort** : le modèle et l’intensité de sa réflexion. Si vous n’y touchez pas, ce sont les valeurs par défaut de l’agent.
   - **Automatique** arrive en premier dans le menu **Modèle**, comme sur la page de démarrage : les sessions de la tâche démarrent sur Meilleur, et leur agent principal peut passer lui-même à Max lorsqu’un problème s’avère trop difficile (voir [Niveaux : un modèle pour chaque type de travail](/guide/agents-models#tiers-a-model-for-each-kind-of-job)).
@@ -427,7 +404,7 @@ Si Hydor fonctionne sur plusieurs machines (voir [Utiliser d’autres machines d
 **Où.** **Déplacer vers une autre machine…** se trouve dans :
 
 - le menu (⋯) de la tâche, dans [Paramètres → Tâches planifiées](/settings?s=tasks) (et dans la même liste, sous **Exécutions** d’une app) ;
-- le menu contextuel (clic droit) d’une entrée de [Planifications](/agents/schedules), qui contient aussi les planifications de vos agents et celles de vos apps.
+- les détails ou le menu contextuel d’une entrée de [Planifications](/agents/schedules), y compris pour les agents et les apps.
 
 Il apparaît dès que vous avez une autre machine vers laquelle déplacer, c’est-à-dire une machine de [Paramètres → Machines](/settings?s=machines) que celle-ci peut ouvrir (une machine qui utilise seulement celle-ci n’en fait pas partie), ou, sur les pages d’une autre machine, cette machine-ci. Il n’apparaît pas pour l’actualisation d’une carte de tableau de bord, qui reste avec son tableau de bord, ni pour une tâche qui publie dans une session, qui reste là où se trouve cette session.
 
@@ -551,12 +528,13 @@ Un rappel est une tâche dont l’exécution vous signale quelque chose à une h
 
 ## Sur un téléphone
 
-[Paramètres → Tâches planifiées](/settings?s=tasks) fonctionne de la même façon sur un téléphone, et [Planifications](/agents/schedules) affiche un jour à la fois. Le formulaire de tâche, les formulaires des exemples et les confirmations (avant **Supprimer** ou **Nouvelle adresse**) s’ouvrent sous forme de panneaux depuis le bas de l’écran.
+Dans [Paramètres → Tâches planifiées](/settings?s=tasks), les formulaires et les confirmations s’ouvrent depuis le bas de l’écran. Dans [Planifications](/agents/schedules), touchez une date dans **Agenda** ou ouvrez **Calendrier et filtres**. Dans **Calendrier**, balayez l’écran horizontalement ou utilisez les flèches pour changer de jour. Touchez une entrée pour voir ses détails. L’éditeur occupe tout l’écran, avec les boutons d’enregistrement et d’annulation en bas. Touchez **← Planifications** pour revenir en arrière.
 
-Les choix sous **Quand** et les types d’observateur défilent latéralement quand ils ne tiennent pas à l’écran, et les exemples forment une seule colonne de lignes. Pour être averti par vos tâches lorsque l’app est fermée, activez les notifications sur le téléphone (voir [Boîte de réception et notifications](/guide/inbox)).
+Dans les paramètres, les choix sous **Quand** et les types d’observateur défilent latéralement quand ils ne tiennent pas à l’écran, et les exemples forment une seule colonne de lignes. Pour être averti par vos tâches lorsque l’app est fermée, activez les notifications sur le téléphone (voir [Boîte de réception et notifications](/guide/inbox)).
 
 ## Demander à un agent
 
+- « Quelles planifications demandent mon attention ? Pour chacune, indique-moi le dernier problème et la prochaine exécution. »
 - « Pour mon webhook de pull requests, traite les pull requests différentes en parallèle et garde seulement la dernière mise à jour en attente pour chacune. »
 - « Chaque jour de semaine à 7 h 30, donne-moi la météo à Athènes et l’actualité de l’IA depuis hier. »
 - « Rappelle-moi vendredi à 9 h d’appeler le dentiste. »
@@ -584,3 +562,5 @@ Les choix sous **Quand** et les types d’observateur défilent latéralement qu
 - « Corrige les nouveaux tickets de ~/code/shop étiquetés fix-me, trois par jour au maximum, sous forme de pull requests en brouillon. »
 
 - « Où se trouve le raccourci des tâches planifiées sur mon téléphone ? »
+
+- Montrez toutes mes planifications en pause, puis le calendrier sous la liste.

@@ -32,13 +32,13 @@ Eine App enthält alles, was eine Aufgabe braucht, außer den Angaben, die sich 
 - **Die Antwort**: die Felder des Ergebnisses (eine Zusammenfassung, eine Liste, eine Tabelle), die der Agent ausfüllt, wenn er fertig ist. Eine App ohne Antwortfelder liefert stattdessen die Antwort des Agenten.
 - **Ausführender Agent**: der Agent, sein Modell oder seine Leistungsstufe, sein Modus und die Tools, die er verwenden darf.
 
-Jedes Mal, wenn du eine App ausführst, startet Hydor eine Sitzung mit der ausgefüllten Aufgabe. Der Agent arbeitet sie von Anfang bis Ende durch, ohne zwischendurch nachzufragen: Er trifft sinnvolle Annahmen und sagt, welche das waren. Dieser eine Durchgang heißt **Lauf** (englisch: **laufen**). Danach kannst du Änderungen am Ergebnis anfordern, und der Agent liefert ein aktualisiertes.
+Jedes Mal, wenn du das Formular abschickst, startet Hydor einen **Lauf**. Dabei kann die App eine einzelne Aufgabe erledigen oder mehrere Schritte abarbeiten. Manche Läufe warten zwischendurch auf deine Antwort oder Genehmigung. Sobald das Ergebnis vorliegt, kannst du im selben Lauf Änderungen anfordern.
 
 Öffne die Seite „Apps“ über die Kachel **Apps** in der Leiste oder gehe zu [/apps](/apps). Auf dem Smartphone ist die Seitenleiste eine Schublade: Öffne sie zuerst. Du kannst jede App, eigene oder fertige, auch finden, indem du ihren Namen in das Suchfeld eingibst (Ctrl+K, ⌘K auf dem Mac).
 
 ## Dich auf der Seite „Apps“ zurechtfinden
 
-Auf einem Computer hat die Seite neben der Leiste eine Spalte, so wie die Einstellungen. Oben stehen das Hydor-Logo, **Neue App** und **Seitenleiste ausblenden** (Ctrl+B; **Seitenleiste einblenden** bringt sie zurück). Darunter stehen die Orte der Seite, jeweils mit der Anzahl der Apps, die er enthält, und der geöffnete ist markiert.
+Am Computer siehst du in der **Bibliothek** neben der Leiste den aktuellen Bereich und die Anzahl der Apps. Oben öffnet **Neue App** das Menü. Mit **Seitenleiste ausblenden** und **Seitenleiste einblenden** (Ctrl+B) kannst du die Spalte aus- und einblenden.
 
 ![Die Seite „Apps“: links die Spalte mit den Orten, rechts das Suchfeld und deine eigenen Apps](images/apps-places.webp)
 
@@ -52,10 +52,8 @@ Auf einem Computer hat die Seite neben der Leiste eine Spalte, so wie die Einste
 Die Orte in der Spalte:
 
 - **Alle Apps**: die ganze Seite, wie unten beschrieben.
-- **Angepinnt**, **Kürzlich verwendet** und **Deine eigenen Apps**: Jeder zeigt nur diesen Teil.
-  - **Angepinnt** und **Kürzlich verwendet** sind da, sobald sie etwas enthalten.
-  - **Deine eigenen Apps** ist immer da, mit **App erstellen**.
-- **Arten**: eine Beschriftung über einer Zeile für jede Art von App mit ihrer Anzahl (**Forschung**, **Planung**, **Einkaufen**, **Arbeit**, **Schreiben**, **Lernen**, **Build**, **Wetter**, **Sport**, **Essen**, **Spaß**, **Labor** und so weiter, sobald es zwei oder mehr gibt). Eine Art zeigt die Apps dieser Art, deine eigenen und die fertigen.
+- **Favoriten** zeigt deine angehefteten Apps, **Zuletzt verwendet** die zuletzt ausgeführten und **Deine eigenen Apps** die von dir erstellten oder hinzugefügten. Alle drei Bereiche bleiben auch dann sichtbar, wenn sie leer sind.
+- Unter **Kategorien** siehst du die Anzahl der Apps pro Kategorie. Wähle etwa **Forschung** oder **Planung**, um deine eigenen und die fertigen Apps dieser Kategorie zu sehen.
 - **Web-Apps**: die Web-Apps, die du erstellt oder hinzugefügt hast ([Eine Web-App in einfachen Worten](#a-web-app-in-plain-words)).
 - **Verbundene Apps**, nach einer Trennlinie: die Dienste, die jeder Agent verwenden kann, einmal verbunden, mit den Keys, die sie nutzen ([Verbundene Apps öffnen](/guide/connections#open-connected-apps)). Ihre Zeile zählt sie.
 
@@ -66,42 +64,35 @@ Der Ort steht in der Adresse, deshalb öffnet ihn ein Link:
 - `/apps?place=web`
 - `/apps/connected`
 
-Oben auf der Seite nennt eine Zeile links den Ort (**Alle Apps**, **Angepinnt**, **Forschung**, **Verbundene Apps**) und hat rechts das Suchfeld. Daneben steht, was dieser Ort bietet: die Sortierung von **Deine eigenen Apps** oder **Neueste Läufe** bei **Kürzlich verwendet**. Wenn du einen anderen Ort wählst, wird das Suchfeld geleert.
-
-In einem schmalen Fenster und auf dem Smartphone gibt es keine Spalte. Die Seite hat die Überschrift **Apps** mit zwei Tabs, **Agenten-Apps** und **Verbundene Apps**, die jeweils zählen, was sie enthalten. **Neue App** steht oben bei **Agenten-Apps**, und die Arten sind Chips unter der Zeile mit dem Titel.
+Auf dem Smartphone oder in einem schmalen Fenster findest du dieselben Bereiche im Menü unter **Apps**, auch **Web-Apps** und **Verbundene Apps**. **Neue App** bleibt oben.
 
 **Alle Apps**, von oben nach unten (die anderen Orte zeigen nur ihren Teil, unter derselben Zeile):
 
-- **App suchen: Wetter, Rezepte, Reise …**: ein Feld, das jede App schon beim Tippen findet, nach ihrem Namen, ihrer Art oder dem, was sie tut.
+- Durchsuche den aktuellen Bereich nach Aufgabe, Name, Kategorie, Frage, Ergebnisfeld oder Seitentitel. Wenn du den Bereich wechselst, wird das Suchfeld geleert. Unter **Alle Apps** durchsuchst du die gesamte Bibliothek.
   - Jedes Wort, das du eingibst, muss irgendwo passen, und ein Plural findet seinen Singular: „Rezepte“ findet eine Rezept-App.
   - Es sucht unter deinen Apps, den fertigen, denen, die du deinstalliert hast, und den Bausteinen, die beste Übereinstimmung zuerst.
   - Enter öffnet die erste; Esc leert das Feld.
-  - Es sitzt rechts in der Zeile mit dem Titel der Seite (**Alle Apps** oder der gewählte Ort) und bleibt beim Scrollen oben.
-  - Bei dem Ort einer Art sucht es unter den Apps dieser Art, bei den anderen unter allen.
-  - Ohne die Spalte zeigt darunter ein Chip für jede Art von App, wie viele es davon gibt (zuerst **Alle**, dann die Arten der fertigen Apps), um eine Art anzuzeigen.
-- **Angepinnt**: die Apps, die du am meisten nutzt, als große Kacheln in der Reihenfolge, die du festgelegt hast, jede nur einen Tipp vom Öffnen entfernt.
+- **Favoriten** steht ganz oben. Mit **Benutzen** öffnest du das Formular oder die Seite einer App. Über die Stecknadel rechts oben auf der Kachel fügst du sie den Favoriten hinzu oder entfernst sie wieder.
   - **Oben anheften** in der **Mehr**-Schaltfläche (⋯) der Karte einer App oder im Menü **Mehr** ihrer eigenen Seite legt sie hier ab, und **Lösen** dort nimmt sie wieder heraus.
   - Ziehe eine Kachel, um sie zu verschieben (auf dem Smartphone halte sie zuerst gedrückt), oder verwende das **Mehr** (⋯) der Kachel: **Lösen**, **Nach links verschieben** und **Nach rechts verschieben**.
   - Bis zu 12 Apps; die App merkt sie sich, sodass jedes Gerät dieselben zeigt.
-- **Kürzlich verwendet**: die Apps, die du zuletzt ausgeführt hast, jede einmal, die neueste zuerst (bis zu 8).
+- **Zuletzt verwendet**: die Apps, die du zuletzt ausgeführt hast, jede einmal, die neueste zuerst (bis zu 8).
   - Es zählt Läufe aus ihrem Formular, von ihrer eigenen Seite oder ihrem Bildschirm oder von einem Agenten in einem Chat für dich ausgeführte.
   - Jede Karte sagt, was zuletzt angefragt wurde, wie dieser Lauf steht und wann.
   - Ihre Schaltflächen: **Ergebnis öffnen** (eine App mit eigener Ansicht öffnet sich auf ihrer Seite), **Antworten**, solange sie auf dich wartet, **Verfolgen**, solange sie arbeitet, oder **Lauf öffnen**, wenn sie fehlgeschlagen ist oder angehalten wurde; und **Erneut ausführen**, was ihr Formular mit denselben Antworten ausgefüllt öffnet.
   - **Neueste Läufe** neben dem Titel klappt deine letzten Läufe (bis zu sechs) als Liste auf. Bevor du eine App verwendet hast, sind sie der Teil unter diesem Namen.
   - Läufe aus Zeilen einer CSV und von öffentlichen Seiten bleiben aus dieser Liste heraus, unter ihrer eigenen App. Ebenso die einer App, die auf ihrer eigenen Seite öffnet (Explore), die dort ihren letzten Lauf zeigt.
-  - Solange du keine angeheftet hast, sagt eine Zeile, dass du die am meisten genutzten über ihr ⋯-Menü anheften sollst.
-- **Beginne mit**: bevor du eine App ausgeführt hast, vier fertige, die die meisten verwenden (**Wetterausblick**, **Reiseplaner**, **Kochen mit deinen Vorräten** und **Produkte vergleichen**), jede einen Klick von ihrem Formular entfernt, mit einer Zeile darüber, was Apps sind, und **Mehr erfahren** ([Was eine App ist](#what-an-app-is)).
-- **Deine eigenen Apps**: die, die du erstellt oder von einer Datei installiert hast, mit der Anzahl, und die Kachel **App erstellen**, die [Was möchtest du erstellen?](#choose-what-to-make) öffnet. Ab vier eigenen Apps sortiert die Schaltfläche neben dem Titel sie nach **Am häufigsten verwendet**, **A bis Z** oder **Neueste**; dieses Gerät merkt sich deine Wahl.
-- **Fertige Apps**: die, die mit Hydor kommen, installiert, unter ihren Arten (**Forschung**, **Planung**, **Einkaufen**, **Wetter**, **Sport**, **Essen**, **Spaß** und die übrigen): Führe eine aus oder mache sie zu deiner eigenen, um sie zu ändern.
+- **Beginne mit** bietet dir vor dem ersten Lauf bis zu vier installierte Apps an, etwa **Wetterausblick** und **Reiseplaner**. Angeheftete Apps bleiben unter **Favoriten**. **Mehr erfahren** öffnet [Was eine App ist](#what-an-app-is).
+- Unter **Deine eigenen Apps** siehst du, was du selbst erstellt oder aus einer Datei installiert hast. Hier kannst du auch [auswählen, was du erstellen möchtest](#choose-what-to-make). Ab vier eigenen Apps kannst du sie über die Schaltfläche neben dem Titel sortieren. Zur Wahl stehen **Am häufigsten verwendet**, **A bis Z** und **Neueste**. Dieses Gerät merkt sich deine Wahl.
+- Die fertigen Apps sind nach Aufgaben gruppiert, zum Beispiel **Reise oder Tagesausflug planen**. Mit den Kategorien in der Bibliothek kannst du die Liste eingrenzen. Jede Karte zeigt eine Vorschau der Seiten, die du im Ergebnis öffnen kannst.
 
 Jede Karte, auch deine eigene, hat dieselbe Größe. Sie zeigt:
 
 - ihr Symbol, ihren Namen und was sie tut;
-- was sie abfragt (die Fragen ihres Formulars oder **Bereit zur Ausführung**);
 - kleine Markierungen (zeige darauf, um ihre Worte zu sehen): ihre Antwort öffnet sich in einer eigenen Ansicht mit Karten, Diagrammen und Tabellen; sie funktioniert in Chats, sodass du in jeder Sitzung um das bitten kannst, was sie tut, und der Agent sie dort ausführt; sie braucht einen Key, den die App noch nicht hat; **Öffentlich**, wenn ihre öffentliche Seite offen ist;
 - **Nicht installiert** oder **Baustein**, wo das zutrifft, und wann sie zuletzt lief.
 
-Ihr **Mehr** (⋯, oben rechts; auf einem Computer erscheint es, wenn du auf die Karte zeigst) hat **Öffnen**, **Oben anheften** (oder **Lösen**) und **Als Datei herunterladen**. Wenn nichts zu dem passt, was du getippt hast, sagt die Seite „Keine App kann das bisher“, mit **Einem Agenten beschreiben**, was den App builder mit deinen Worten startet.
+Unter **Mehr** (⋯) rechts unten findest du die Formularfragen sowie **Öffnen**, **Oben anheften** oder **Lösen** und **Als Datei herunterladen**. Findest du unter **Alle Apps** nichts, startet **Einem Agenten beschreiben** den App-Builder mit deinem Suchtext.
 
 Darunter:
 
@@ -169,7 +160,7 @@ Diese Apps sind bei Hydor bereits installiert: Sie gehören von Anfang an zu **D
   - Ihre Ansicht hat **Übersicht** (die Lernziele und die Materialien, die du abhaken kannst, sobald du sie bereit hast), **Zeitleiste** (die Stunde als ein Streifen, jede Aktivität so breit wie ihre Minuten, dann jede Aktivität einzeln), **Hilfestellungen und Verständnisfragen** und **Ganzer Plan** (mit **Plan kopieren**).
   - **Unterrichtet in** legt die Sprache der Stunde, ihrer Handouts und der Überschriften des Plans fest (leer gelassen ist es deine eigene Sprache). **Lernende**, **Länge in Minuten**, **Einstellung**, **Was dir zur Verfügung steht** und **Unterrichtet in** übernehmen deine letzte Antwort.
 - **Podcast-Studio**: ein 2 bis 15 Minuten langes Podcast-Gespräch zwischen zwei Personen über die Quellen eines Projekts. Du kannst es in Hydor anhören oder als MP3 herunterladen.
-  - Mit dem enthaltenen Plugin **Podcast Studio** liest die App Notizen, Texte und Webseiten im Ordner `podcast/` des ausgewählten Projekts oder nutzt dessen eigenes indiziertes Wissen. Beim indizierten Wissen bleiben gemeinsames Wissen und Projekte von Mitgliedern ausgeschlossen. Bei einem leeren Thema werden Passagen aus den indizierten Dokumenten des Projekts ausgewählt; aus langen Dateien werden nur begrenzte Auszüge verwendet. Das Skript stützt sich ausschließlich auf diese Quellen. Gibt es keine brauchbare Quelle, wird die Erstellung abgebrochen.
+  - Mit dem enthaltenen Plugin **Podcast Studio** extrahiert Hydor Text aus `.txt`-, `.md`- und `.html`-Dateien sowie PDF-, Office- und OpenDocument-Dateien im Ordner `podcast/` des ausgewählten Projekts. Vor **Ausführen** schätzt das Formular den lesbaren Text ohne KI-Aufruf. Passen Quellen und Anweisungen zusammen, erhält der Autor den vollständigen Text. Andernfalls liest Hydors Hilfsmodell lange Inhalte in Teilen und verdichtet sie pro Datei zu themenbezogenen Notizen. Das kann mehr Zeit und Modellnutzung kosten. Es gibt keine feste Gesamtzeichengrenze. Sicherheitsgrenzen für Dateizahl und Bytes bleiben bestehen. Nur Dateien, die nicht gelesen oder verdichtet werden können, werden mit Grund außerhalb des Audios übersprungen. Hydor verwendet die übrigen Dateien. Ist keine Datei lesbar, wird abgebrochen. Für indiziertes Wissen werden weiterhin ausgewählte Auszüge verwendet. Gemeinsame und Mitgliederprojekte sind ausgeschlossen.
   - Du wählst die **Länge** (2, 3, 5, 10 oder 15 Minuten), **Für wen es ist** (von Kindern zwischen 6 und 9 Jahren bis zu Forschenden) und die **Lebendigkeit (0 bis 10)** (0 ruhig und sachlich, 3 freundlich und natürlich, 6 lebhaft mit freundlichem Widerspruch, 10 sehr lebhaft). Du legst **Name** und **Stimme** für beide Personen fest und entscheidest, ob du **Audio auch erzeugen** möchtest. Zur Wahl stehen 30 Stimmen von Gemini TTS mit Geschlechtsangabe. Lässt du den Namen leer, wird zufällig ein zur Stimme passender Name gewählt.
   - Vor der Audiogenerierung prüfst du das vollständige Skript. Mit deiner Bestätigung oder bei eingeschaltetem **Skript automatisch annehmen** werden der genaue Wortlaut, die Stimmen und die Sprechhinweise über OpenRouter an Gemini TTS gesendet. Dafür können Kosten anfallen. Quelldokumente werden nie an TTS gesendet.
   - Bei längeren Folgen erzeugt die App das Audio in Abschnitten von etwa 25 Gesprächsbeiträgen und fügt sie zu einer MP3-Datei zusammen. Die beiden Stimmen bleiben gleich.
@@ -254,14 +245,14 @@ Sie schreiben in der Sprache, die du verwendest:
 - **Sparplan**: wie du ein Sparziel bis zu einem Datum erreichst: was du jeden Monat zurücklegen musst, mit hinzugerechneten Zinsen, der wachsende Kontostand in einem Diagramm und wann du dein Ziel erreichen würdest, wenn du 20 % mehr oder weniger sparst.
   - Gib die Währung als Symbol oder als Code an (EUR).
   - Ihre Ansicht hat **Der Plan** (**50 mehr pro Monat sparen** oder **50 weniger sparen**, wenn du einen Betrag angegeben hast), **Monat für Monat** (die Meilensteine und jeder Monat) und **Tipps**.
-- **Meine Daten als Diagramm darstellen**: eine Tabelle, eine CSV-Datei oder eingefügte Zahlen, umgewandelt in bis zu drei Diagramme der passenden Art, mit dem, was sie zeigen, in wenigen Sätzen.
+- **Meine Daten als Diagramm darstellen** erstellt aus einer Tabelle, einer CSV-Datei oder eingefügten Zahlen bis zu drei Diagramme und erklärt in wenigen Sätzen, was sie zeigen. Die App weist dich darauf hin, wenn sie nur die ersten 2.000 Zeilen auswertet oder ein Diagramm nur die ersten 300 Punkte zeigt.
   - Zahlen werden so gelesen, wie ihre Spalte sie schreibt („12,5“, „1.234,56“, „1,234.56“), und Datumsangaben in deiner Sprache.
   - Ihre Ansicht hat **Diagramme**, **Was die Daten zeigen** (jede Erkenntnis, zum Kopieren) und **Die Daten** (ihre Spalten zusammengefasst und **Weitere Frage zu diesen Daten stellen**).
 - **Ein Thema als Zeitleiste**: ein beliebiges Thema als Zeitleiste, aus Wikipedia gelesen: seine Schlüsselmomente mit Daten (bis zu dreißig **Ausführlich**), seine Epochen und die Geschichte in Kürze.
   - Ihre Ansicht hat **Die Zeitleiste** (zeige einen Strang; **Frage mich dazu ab** startet ein Quiz zum Thema) und **Im Diagramm** (die Momente nach Jahr, die Wendepunkte größer, und die Epochen).
 - **Ort erkunden**: was es rund um einen beliebigen Ort gibt (eine Stadt, einen Stadtteil oder ein Wahrzeichen), auf einer Karte.
-  - Die Arten von Orten, die du unter **Was dir gefällt** nennst (Hundeparks, Cafés, Spielplätze …), kommen zuerst, aus OpenStreetMap, dann die bekanntesten Sehenswürdigkeiten aus Wikipedia und Wikidata, dann Museen, Parks und Wahrzeichen, jedes mit einem Bild und einer Zeile, das Beste für dich herausgesucht und in Gehreihenfolge gebracht. Nennst du nichts, arbeitet sie nur mit den Sehenswürdigkeiten.
-  - Ihre Ansicht hat **Der Spaziergang** (die Stationen nummeriert und auf der Karte verbunden, jede zum Markieren als gesehen; **Das Wetter dort**) und **Alles rundherum** (zeige eine Art).
+  - Zuerst siehst du die Arten von Orten, die du unter **Was dir gefällt** angibst (Hundeparks, Cafés, Spielplätze …). Sie stammen aus OpenStreetMap. Danach folgen die bekanntesten Sehenswürdigkeiten aus Wikipedia und Wikidata, dann Museen, Parks und Wahrzeichen. Zu jedem Ort gibt es ein Bild und eine kurze Beschreibung. Die App sortiert deine Auswahl nach der Luftlinie von einer Station zur nächsten. Gibst du nichts an, berücksichtigt sie nur Sehenswürdigkeiten.
+  - Unter **Stationen** siehst du die nummerierten Stationen auf der Karte durch Linien verbunden. Du kannst jede als besucht markieren und über **Das Wetter dort** das Wetter abrufen. Unter **Alles rundherum** kannst du dir eine einzelne Art von Orten anzeigen lassen.
 
 **Die Apps für Forschung und Labor**
 
@@ -377,14 +368,14 @@ Auf ihrer eigenen Seite steht „Du hast sie deinstalliert“, ebenfalls mit **I
 
 ## Eine App ausführen
 
-1. Öffne die App über die Seite „Apps“ oder das Suchfeld. Oben steht auf ihrer Seite, was sie macht, darunter folgen **Deine Antworten** (das Formular) und daneben (auf dem Smartphone darunter) die unten aufgeführten Teile.
-2. Fülle das Formular aus. Fragen mit einem roten **\*** sind erforderlich.
+1. Öffne eine App und beginne mit den wichtigsten Fragen. Unter **Weitere Optionen** findest du die übrigen Einstellungen und eine Zusammenfassung deiner Auswahl.
+2. Beantworte die Fragen mit einem roten **\***. Wenn Beispiele verfügbar sind, kannst du eines auswählen, um leere Felder auszufüllen. Passe die Antworten anschließend an. Das Formular weist dich auf fehlende Quellen, vertauschte Datumsangaben und Zahlen außerhalb des zulässigen Bereichs hin.
 3. Sieh dir die Zeile unter dem Formular an: Sie zeigt, wer die App ausführt, zum Beispiel „Claude Code · Sonnet · hoher Aufwand · Automatisch“. Bei einer fertigen App zeigt **Ändern** die Auswahlfelder (siehe unten); bei deiner eigenen änderst du sie mit **Bearbeiten**.
 4. Drücke **Ausführen**. Die Seite des Laufs öffnet sich und zeigt die Arbeit live.
 
-![Die Seite einer fertigen App: links ihr Formular, rechts, was du erhältst, wo Agenten sie nutzen können, ihre neuesten Läufe und wie sie funktioniert](images/apps-form.webp)
+![Eine fertige App mit einer Vorschau der Ergebnisseiten, den wichtigsten Fragen und „Weitere Optionen“](images/apps-form.webp)
 
-Neben dem Formular (auf dem Smartphone darunter) zeigt die Seite:
+Oberhalb oder unterhalb des Formulars zeigt die App-Seite außerdem die folgenden Angaben.
 
 - **Was du erhältst**: die Seiten, in denen ihre Antwort geöffnet wird, oder ihre Antwortfelder.
 - **In deinen Sitzungen**: ob Agenten sie für dich ausführen dürfen (siehe [Einen Agenten eine App für dich ausführen lassen](#have-an-agent-run-an-app-for-you)).
@@ -590,7 +581,7 @@ Die Seite des Laufs zeigt den Namen der App, die Antworten, die sie bekommen hat
 
 ![Ein abgeschlossener Lauf: woher er kam, die Statuskarte und das Ergebnis in der Ansicht der App](images/apps-run.webp)
 
-Die Statuskarte oben zeigt, wo der Lauf steht:
+Die Statuszeile zeigt den Fortschritt des Laufs. Schlägt eine Aktualisierung fehl, bleibt das letzte Ergebnis mit einem Warnhinweis sichtbar. Wähle „Erneut versuchen“, um nach Änderungen zu suchen. Muss ein Lauf bestimmte Felder zurückgeben, kann er nur mit einer gültigen Antwort erfolgreich abgeschlossen werden.
 
 - **Wartet auf die Ausführung**, **Wird gestartet…** oder **Arbeitet** mit der bisherigen Zeit. Während der Lauf arbeitet, siehst du seine letzten Schritte („Im Web gesucht“, „Eine Seite gelesen“, „Den Plan aktualisiert“) und den Anfang dessen, was der Agent zuletzt gesagt hat.
 - **Die App braucht deine Genehmigung in der Sitzung** oder **Die App hat eine Frage an dich in der Sitzung**: Der Agent wartet auf dich. Öffne die Sitzung, um zu antworten; Genehmigungen erscheinen auch im [Posteingang](/inbox).
@@ -609,7 +600,7 @@ flowchart LR
 
 Wenn eine App mit Schritten etwas nicht bekommen konnte, wonach sie gesucht hat (eine Website, die Programme aussperrt, ein Dienst, der Anfragen begrenzt), steht darunter eine unauffällige, zugeklappte Zeile, zum Beispiel **3 Dinge konnten nicht abgerufen werden**: Ein Klick öffnet die Liste (siehe [Wenn das Web bei einem Schritt versagt](#when-the-web-lets-a-step-down)).
 
-Darunter folgt das Ergebnis. Eine App mit eigener Ansicht zeigt es dort (siehe [Eigene Ansicht](#its-view)); **Einfache Antwort** in der Statuskarte zeigt es stattdessen als einfache Karte und Tabellen, und **Eigene Ansicht** wechselt zurück. Ohne Ansicht gilt:
+Wenn du einen abgeschlossenen Lauf öffnest, siehst du zuerst das Ergebnis. Hat die App [eine eigene Ansicht](#its-view), wähle **Einfache Antwort**, um die Felder und Tabellen zu lesen. Mit **App-Ansicht** wechselst du zurück. Ohne eigene Ansicht erscheint das Ergebnis in den folgenden Formaten.
 
 - Kurze Ergebnisfelder (Text, Zahlen, Daten, Links, Ja oder Nein) stehen zusammen in einer Karte.
 - Langer Text, Listen und Tabellen bekommen jeweils eine Karte unter ihrer Überschrift. Langer Text hat eine Schaltfläche **Kopieren**; Tabellen haben **Kopieren** und **CSV** (ein Download), und eine Spalte mit Bildern zeigt sie klein (ein Klick öffnet eines groß).
@@ -640,7 +631,7 @@ Die Ansicht einer App ist auf ihre Antwort zugeschnitten: **Seiten**, die sie in
 
 ![Die Seite „Tag für Tag“ des Reiseplaners: eine Zeitleiste, in der jeder Morgen, Nachmittag und Abend abgehakt werden kann](images/apps-view.webp)
 
-- **Seiten**: die Tabs am oberen Rand; die erste öffnet sich zuerst. Manche Seiten öffnen sich per Klick (ein Tag einer Reise, ein Produkt) und haben oben einen Weg zurück.
+- **Seiten** öffnest du über die Tabs oben. Mit den Pfeiltasten wechselst du zwischen den Tabs, mit Pos1 springst du zum ersten und mit Ende zum letzten. Auf einer Detailseite, etwa zu einem Reisetag, kannst du oben zur vorherigen Seite zurückkehren.
 - **Häkchen und Auswahlen**: Was du abhakst (eine erledigte Buchung, eine erledigte Aktion), bleibt beim Lauf, auf jedem Gerät; Filter und Auswahlen (ein Thema, ein Verantwortlicher) gelten, solange die Seite geöffnet ist.
 - **Schaltflächen, die den Lauf erneut starten**: **Entspannt** oder **+ Noch ein Tag** bei einer Reise, **Formell** bei einem Brief, ein Feld für neue Fragen zum selben Dokument. Jede fragt zuerst nach, startet dann einen neuen Lauf mit deinen übrigen Antworten wie zuvor (auch mit seinen Dateien) und öffnet ihn.
 - **Schaltflächen, die eine andere App starten**: **Forschung** bei einer Nachricht oder der Umgebung einer Reise, **Vertiefen** bei einem Befund: Jede fragt zuerst nach, startet dann den Lauf dieser App und öffnet ihn.
@@ -664,7 +655,7 @@ Ein Lauf ist nicht endgültig. Am Ende der Seite des Laufs steht ein Feld mit **
 
 ![Das Feld am Ende der Seite eines Laufs, mit einer eingetippten Änderung](images/apps-followup.webp)
 
-1. Tippe, was sich ändern soll: „Mach Tag 2 weniger vollgepackt“, „Füge eine Spalte für die Öffnungszeiten hinzu“, „Kürzer und herzlicher“.
+1. Schreib, was sich ändern soll, zum Beispiel „Plane für Tag 2 weniger ein“. Bei einer fertigen App kannst du auch eine vorgeschlagene Änderung auswählen und vor dem Absenden bearbeiten.
 2. Drücke die Eingabetaste oder die Pfeiltaste. Umschalt+Eingabe beginnt eine neue Zeile. Auf einem Smartphone beginnt die Eingabetaste eine neue Zeile: Tippe zum Senden auf den Pfeil.
 
 Die Nachverfolgung geht an die Sitzung des Laufs. Der Agent erledigt die Arbeit und gibt ab, was sich geändert hat: Die Teile, die er auslässt, bleiben, wie sie waren, und das Ergebnis auf der Seite wird aktualisiert.
@@ -739,11 +730,11 @@ Fertige Apps haben keinen Tab „Ausführungen“: Ihre Läufe findest du unter 
 Es gibt vier Wege zu starten:
 
 - **Von Grund auf**: **Neue App** → **Von Grund auf beginnen** auf der Seite „Apps“, oder gehe zu [/apps/new](/apps/new).
-- **Durch eine Beschreibung**: Schreibe auf der Seite „Apps“ (oder der Seite „Neue App“) unter **Beschreibe eine App und ein Agent erstellt sie**, was die App tun soll, und drücke **Erstellen**.
-  - Das Feld hat zwei Zeilen, die beim Schreiben wachsen; mit der Eingabetaste wird erstellt, mit Umschalt+Eingabe beginnt eine neue Zeile.
+- Um die App **durch eine Beschreibung** zu erstellen, wähle auf der Seite „Neue App“ die Option **Beschreiben**. Gib an, was du der App geben und was du zurückbekommen möchtest, oder bearbeite ein Beispiel. Klicke auf **Sitzung starten**.
+  - Die Eingabetaste startet die Sitzung. Mit Umschalt+Eingabe beginnst du eine neue Zeile. Wenn du zu **Manuell erstellen** wechselst, bleiben deine Beschreibung und dein manueller Entwurf getrennt erhalten.
   - Sofort startet eine Sitzung als **App builder** ([Agenten](/guide/agents)) und öffnet sich, mit deinen Worten als erster Nachricht, mit dem Programm und den Berechtigungen, die du zuletzt gewählt hast. Der App builder denkt mit **Am besten** (siehe [Leistungsstufen](/settings?s=models&find=Tiers)).
   - **Das macht noch keine App**, wenn eine Suche auf der Seite „Apps“ nichts findet, startet auf die gleiche Weise eine Sitzung mit dem, wonach du gesucht hast.
-  - **Neue App** → **Einem Agenten beschreiben** öffnet die Startseite mit dem ausgewählten App builder, damit du dort die Nachricht schreibst.
+  - **Neue App** → **Einem Agenten beschreiben** öffnet direkt **Beschreiben**.
   - Bevor er etwas erstellt, liest der App builder die fertigen Apps, die deiner am nächsten kommen, und zeigt eine Skizze der App (siehe [Die Skizze](#the-sketch)). Sobald du sagst, dass er sie umsetzen soll, erstellt er die App, testet sie und übergibt sie dir.
 - **Aus einer fertigen App**: Öffne sie und drücke **Eigene Kopie erstellen** (auf dem Smartphone **Bearbeiten**).
 - **Aus einer gelungenen Sitzung**: Drücke unter der letzten Antwort des Agenten in einem Durchgang, in dem er ein Tool verwendet oder eine Karte gezeigt hat, auf **Das noch einmal tun…** (die kreisenden Pfeile, neben **Vorlesen**) → **Zur App machen**. Oder im Menü der Sitzung (⋯) auf **Mehr** → **Als App speichern**; das beginnt beim letzten Durchgang.
@@ -775,13 +766,13 @@ Du kannst in jeder Sitzung auch einen Agenten bitten, eine App für dich zu erst
 
 Du kannst sie unter **Ausführender Agent** ändern (siehe [Ausführender Agent](#who-does-it)).
 
-Der Builder öffnet sich unter dem Titel **Neue App**: oben sein Symbol, der Name und die Beschreibung (klicke auf den Namen oder die Beschreibung, um sie zu ändern), darunter seine Teile als Tabs.
+Klicke unter **Manuell erstellen** auf den Namen oder die Beschreibung, um den jeweiligen Text zu ändern. Wähle den Abschnitt aus, den du bearbeiten möchtest. Auf breiten Bildschirmen zeigt jeder Abschnitt eine Zusammenfassung, etwa die Anzahl der Fragen oder den ausgewählten Agenten.
 
 ![Der Builder bei einer gespeicherten App: die Tabs Was die App macht, Formular, Antwort, Design, Beispiele und Einstellungen sowie das Formular mit seiner Vorschau](images/apps-builder.webp)
 
 - Die Tabs sind zuerst **Was die App macht**, dann **Formular**, **Antwort**, **Design**, **Beispiele** und **Einstellungen**.
 - **Einstellungen** enthält, wer es ausführt, die Tools, die Limits, was gespeichert wird, ob die App in der Sprache der Person antwortet, ob sie ein Baustein ist und, sobald sie gespeichert ist, ihren Ordner und ihre Versionen. Jeder Bereich ist zu einer Zeile eingeklappt, die zeigt, wie er eingestellt ist, bis du ihn öffnest.
-- Alle Tabs sind gleich breit; auf einem Computer bleiben die Tabs beim Scrollen oben stehen, auf dem Smartphone werden sie in zwei Zeilen angezeigt.
+- Auf breiten Bildschirmen stehen die Abschnitte links, in schmalen Fenstern über dem Editor. Mit den Schaltflächen unter jedem Abschnitt wechselst du zum vorherigen oder nächsten Abschnitt.
 - Auf einem breiten Bildschirm haben **Formular** und **Antwort** daneben eine **Vorschau**, die sich beim Tippen ändert: das Formular, wie die Seite der App es abfragt, und eine erfundene Antwort, wie ein Lauf sie zeigt.
 
 Fülle sie aus, probiere die App mit **Testlauf** aus und drücke dann **Erstellen**. Die Seite der App öffnet sich, bereit zum Ausführen.
@@ -1247,8 +1238,8 @@ Nachdem ein Lauf mit Schritten beendet ist, hat jeder seiner Schritte **Von hier
 
 Websites und Dienste antworten nicht immer: Manche begrenzen, wie oft sie gefragt werden dürfen, manche sind kurz ausgefallen oder langsam, und manche Seiten sperren Programme aus. Die Schritte einer App (ein **Tool verwenden**-Schritt und `ctx.tool` in einem Programm) gehen damit so gut wie möglich um; Agenten in ihren Sitzungen entscheiden selbst.
 
-- **Erneut versucht**: Ein Aufruf, der auf eine Weise fehlschlägt, die vorübergehen kann (ein Dienst, der Anfragen begrenzt, einer, der kurz ausgefallen oder langsam ist, eine abgebrochene Verbindung), wird erneut versucht, insgesamt dreimal, nach der Wartezeit, die der Dienst verlangt, sonst nach etwa einer Sekunde und dann nach drei.
-  - Ein Aufruf wartet nie länger als 20 Sekunden.
+- **Erneut versucht** wird ein Lesezugriff, wenn die Ursache des Fehlers vorübergehend sein kann. Das gilt etwa bei einer unterbrochenen Verbindung oder wenn ein Dienst Anfragen begrenzt, kurz ausfällt oder langsam reagiert. Insgesamt gibt es drei Versuche. Hydor wartet jeweils so lange, wie der Dienst vorgibt, sonst zunächst etwa eine Sekunde und dann etwa drei Sekunden.
+  - Die Wartezeit pro Aufruf beträgt höchstens 20 Sekunden. Unterbricht ein Neustart ein Tool, das etwas ändern könnte, prüfe vor dem erneuten Aufruf, ob die Änderung schon erfolgt ist. Wenn unklar ist, was der Aufruf bewirkt hat, stoppt Hydor den Lauf.
   - Einer, der nicht funktionieren kann (eine Seite, die es nicht gibt, ein fehlender Key, eine Anfrage, die der Dienst abgelehnt hat), wird nicht erneut versucht.
 - **Nicht zu oft**: Aufrufe an einen Dienst, der es verlangt, werden zeitlich verteilt, für alle deine Apps und Läufe zusammen: Semantic Scholar und Nominatim von OpenStreetMap einmal pro Sekunde, arXiv einmal alle drei Sekunden. Sagt ein Dienst, dass man warten soll, wartet jeder Lauf.
 - **Nicht doppelt**: Eine gelesene Seite, eine Websuche oder eine Anfrage, die nur abruft, wird fünf Minuten lang behalten (einen Tag lang bei Orten und Enzyklopädie-Artikeln), sodass die Schaltflächen einer Ansicht, die die App erneut ausführen, nicht dasselbe nochmals abfragen. Ein **Tool verwenden**-Schritt kann seine Antwort länger oder gar nicht behalten.
@@ -1632,6 +1623,8 @@ Beim Herunterladen des Codes einer Web-App unter macOS und Linux bleiben Dateina
 
 Agenten in Hydor können über die API Apps für dich erstellen und ausführen, mit deinem OK auf einer Karte. Zum Beispiel:
 
+- „Finde die App, die eine dreitägige Reise auf einer Karte darstellen kann. Plane mein Wochenende in Lissabon und fasse nahe beieinanderliegende Ziele zusammen, um die Wege zu verkürzen.“
+- "Erstelle mit Podcast Studio ein Skript aus meinem Ordner podcast/ und zeig mir die übersprungenen Dateien. Schätze vor dem Ausführen den lesbaren Text."
 - „Erstelle eine App namens Wochenbericht, die nach einem Projekt und einem Zeitraum fragt und mit einer Zusammenfassung und einer Tabelle der Änderungen antwortet.“
 - „Erstelle mir eine App, die mir sagt, an welchen Tagen diese Woche das beste Strandwetter in der Nähe einer Stadt ist, die ich nenne.“ (der App builder zeigt zuerst eine Skizze und baut sie, wenn du es sagst)
 - „Erstelle mir eine Web-App für meinen Fahrradladen, in der Kunden Reparaturen buchen und eine Anzahlung leisten.“ (wenn du nicht sagst, welche Art, kann der Agent die Arten auf einer Karte zeigen und dann eine Skizze, bevor etwas angelegt wird)

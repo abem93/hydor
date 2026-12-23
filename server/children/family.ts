@@ -125,6 +125,7 @@ export function reportEnds(key: string) {
 }
 /** Whether a child's report is being written now (reportBegins … reportEnds). */
 export const reportOnItsWay = (key: string) => reporting.has(key);
+export const reportingChildren = () => reporting.keys();
 
 /**
  * Claude Code can wake on a background command without a new prompt. The transcript then has two replies to

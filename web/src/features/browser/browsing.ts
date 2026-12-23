@@ -85,6 +85,13 @@ export function takeView(view: BrowserView | undefined | null) {
   return view ?? null;
 }
 
+/** The signed-in desktop shell can prepare the native page without showing or subscribing to it.
+ * Discard this snapshot. Opening Browser gets the latest view and retries a failed launch. */
+export function preloadBrowserHome() {
+  if (!ownBrowserHere() || window.location.pathname === '/browser') return;
+  void post('/api/browser/browsing/open', { preload: true }).catch(() => {});
+}
+
 /** Starts your browser (reopening the tabs it had), and opens `url` in a new tab when given. */
 export async function openBrowsing(url?: string): Promise<BrowserView> {
   const r = await post<{ key: string; view: BrowserView }>('/api/browser/browsing/open', url ? { url } : {});

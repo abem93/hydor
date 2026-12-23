@@ -331,6 +331,7 @@ export function ProjectMemory({ s, memory, part, onPart, onTab, view, open }: { 
     return <Blank title="Nothing here." />;
   })();
 
+  const showReader = wide && !(empty && !sel);
   const kindChip = (k: ProjectPart, label: string, count?: number) => (
     <Chip key={k} on={part === k} count={count} onClick={() => onPart(k)}>
       {label}
@@ -481,8 +482,14 @@ export function ProjectMemory({ s, memory, part, onPart, onTab, view, open }: { 
       {st && !!bases?.length && <MeaningWait st={st} bases={bases} />}
       {found && !result?.meaning && <MeaningHint />}
 
-      <div className={cx('flex gap-3', wide ? 'min-h-0 flex-1' : 'flex-[1_0_auto]')}>
-        <div className={cx('flex min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-panel', wide ? 'w-[clamp(250px,40%,360px)] shrink-0' : 'flex-1', empty && wide && 'flex-1')}>
+      {/* A wide project sidebar can leave too little room for the reader beside the list. */}
+      <div className={cx('flex gap-3 @max-[640px]/project:flex-col', wide ? 'min-h-0 flex-1' : 'flex-[1_0_auto]')}>
+        <div className={cx(
+          'flex min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-panel',
+          wide ? 'w-[clamp(250px,40%,360px)] shrink-0 @max-[640px]/project:w-full' : 'flex-1',
+          empty && wide && 'flex-1',
+          showReader && '@max-[640px]/project:max-h-[40%]',
+        )}>
           <div className={wide ? 'min-h-0 flex-1 overflow-y-auto' : 'flex flex-1 flex-col'}>
             {empty ? (
               empty
@@ -506,8 +513,8 @@ export function ProjectMemory({ s, memory, part, onPart, onTab, view, open }: { 
             )}
           </div>
         </div>
-        {wide && !(empty && !sel) && (
-          <div className="min-w-0 flex-1 overflow-hidden rounded-xl border border-line bg-panel">
+        {showReader && (
+          <div className="min-h-0 min-w-0 flex-1 overflow-hidden rounded-xl border border-line bg-panel">
             {reader ?? <MemoryIntro name={s.name} articles={wikiOn ? articles.length : null} documents={docRows?.length ?? view?.docs ?? 0} findings={counts.findings ?? 0} />}
           </div>
         )}

@@ -25,12 +25,14 @@ import type { AskStep, CodeStep, DataStep, Flow, RepeatStep, Scope, Step, ValueS
 import { allSteps, asText, cleanFlow, evalRule, FN_STEP_TOOL, fillRefs, FLOW_LIMITS, lookup, momentOf, order, pluginStepTool, refAlone, refsIn, STEP_TOOLS, titleOf, usedFrom, valueOf } from '../../shared/app-manifest.ts';
 import { CONSOLE_ID } from '../agents/acp.ts';
 import { isTier } from '../../shared/tiers.ts';
+import { sourceNotes } from './source-notes.ts';
+import { readSourceFolder, type FolderNotes } from '../documents/folder.ts';
 import { extractText } from '../documents/extract.ts';
 import { runTools } from '../features/registry.ts';
 import { runFunctions } from './appfns.ts';
 import { AGENT_FILE } from '../models/config.ts';
 import type { RunCtx, RunTool } from '../features/types.ts';
-import { helper } from '../helper.ts';
+import { helper, helperParallel } from '../helper.ts';
 import { userTimezone } from '../userPrefs.ts';
 import { checkDaily } from './api.ts';
 import { runCode } from './code.ts';
@@ -40,8 +42,8 @@ import { closePluginServers, pluginServersWait, pluginTool } from './plugins.ts'
 import { aboutMe } from './me.ts';
 import { takeInAnswer } from './media.ts';
 import { listNumbers, ungroundedNumbers } from './grounded.ts';
-import { callKey, callTool, firstLine, whatOf, whyOf } from './sturdy.ts';
-import { getApp, getRun, getStep, listSteps, removeSteps, saveStep, updateRun, type RunRecord, type StepRecord } from './store.ts';
+import { callKey, callTool, firstLine, replayable, whatOf, whyOf } from './sturdy.ts';
+import { childrenByStep, getApp, getRun, getStep, listSteps, removeSteps, saveStep, updateRun, type RunRecord, type StepRecord } from './store.ts';
 
 /** Public runs' throwaway folders (as for one-step public runs). */
 const PUBLIC_DIR = path.join(os.tmpdir(), 'hydor-public-runs');
@@ -54,10 +56,14 @@ interface Exec {
   /** A public page's run: Custom with this model, the web only when `web`, spending at most `capUsd`. */
   pub?: { model: string; web: boolean; capUsd: number };
   stopping: boolean;
+  /** A write without a recorded outcome must not be tried again, even by a failure handler. */
+  uncertain?: string;
   abort: AbortController;
   /** Runs of its steps going now (agent steps, apps it called), and those of them that wait for the person. */
   children: Set<string>;
   waiting: Set<string>;
+  /** Children already launched when the server stopped, including any whose link from the step was lost. */
+  previousChildren?: ReturnType<typeof childrenByStep>;
   /** Steps as they ended, with their values: the result by name, and the reply. */
   ended: { id: string; kind: Step['do']; values: Record<string, unknown> }[];
   /** A test run tried in the graph: the steps it pauses before, whether it pauses before the next one too, and where it waits now (each with what lets it go on). */
@@ -168,6 +174,7 @@ export function resumeFlow(r: RunRecord) {
     pub = { model: a.public.model, web: a.public.web, capUsd: r.recipe.limits.capUsd ?? a.public.spendPerDay };
   }
   const x = execOf(r, { slug, public: pub });
+  x.previousChildren = childrenByStep(db(), r.id);
   execs.set(r.id, x);
   void (async () => {
     fs.mkdirSync(x.folder, { recursive: true, mode: 0o700 });
@@ -218,6 +225,7 @@ async function go(x: Exec, inputs: Record<string, unknown>) {
   const scope: Scope = { inputs, steps: Object.fromEntries(allSteps(x.flow.steps).map((s) => [s.id, null])), vars };
   try {
     await runList(x, x.flow.steps, scope, '');
+    if (x.uncertain) throw new Error(x.uncertain);
     await end(x, scope, 'done');
   } catch (e) {
     await end(x, scope, x.stopping || e instanceof Stopped ? 'stopped' : 'failed', (e as Error).message);
@@ -242,6 +250,7 @@ function record(x: Exec, at: string, s: Step, p: Partial<StepRecord>) {
 
 async function runOne(x: Exec, s: Step, scope: Scope, prefix: string) {
   if (x.stopping) throw new Stopped();
+  if (x.uncertain) throw new Error(x.uncertain);
   const at = `${prefix}${s.id}`;
   const before = getStep(db(), x.run.id, at);
   if (before?.status === 'skipped') return void (scope.steps[s.id] = {});
@@ -253,6 +262,18 @@ async function runOne(x: Exec, s: Step, scope: Scope, prefix: string) {
   if (before?.status === 'failed') return failed(x, s, scope, prefix, before.error ?? 'It failed');
   // It failed, and an agent was doing its work: that goes on.
   if (before?.rescued) return rescue(x, s, scope, prefix, before.error ?? 'It failed');
+  // The step path and its running state were saved before dispatch. Preserve that state until the
+  // run ends so a second restart cannot accidentally fall through to its automatic fallback.
+  if (before?.status === 'running' && (
+    (s.do === 'tool' && !replayable(s.tool, valueOf(s.with ?? {}, scope) as Record<string, unknown>)) ||
+    (s.do === 'data' && ['add', 'update', 'remove'].includes(s.op))
+  )) {
+    const why = s.do === 'tool' && s.tool === 'voice_dialogue'
+      ? 'Audio generation was interrupted and may have been billed. It was not repeated.'
+      : 'The server restarted before the outcome was saved. Check whether this action took effect before running it again.';
+    x.uncertain = `${titleOf(s)}: ${why}`;
+    throw new Error(x.uncertain);
+  }
   if (x.pause && !before && (x.pause.before.has(s.id) || x.pause.next)) await pauseAt(x, at);
   if (s.if && !before) {
     let holds: boolean;
@@ -275,7 +296,9 @@ async function runOne(x: Exec, s: Step, scope: Scope, prefix: string) {
   let values: Record<string, unknown>;
   try {
     values = await body(x, s, scope, prefix, at, before, cost);
+    if (x.uncertain) throw new Error(x.uncertain);
   } catch (e) {
+    if (x.uncertain) throw new Error(x.uncertain);
     if (e instanceof Stopped || x.stopping) {
       record(x, at, s, { status: 'stopped', endedAt: Date.now(), ...spent() });
       throw new Stopped();
@@ -311,8 +334,7 @@ async function body(x: Exec, s: Step, scope: Scope, prefix: string, at: string, 
     case 'model':
       return modelStep(x, s, scope, cost, at);
     case 'tool':
-      if (s.tool === 'voice_dialogue' && before?.status === 'running') throw new Error('Audio generation was interrupted and may have been billed. It was not repeated.');
-      return toolStep(x, s, scope, at);
+      return toolStep(x, s, scope, at, cost);
     case 'app':
       return appStep(x, s, scope, at, before);
     case 'data':
@@ -342,12 +364,19 @@ function capFor(x: Exec, own?: number): number | undefined {
   return Number.isFinite(cap) ? Math.round(cap * 100) / 100 : undefined;
 }
 
+const WRITER_LIMIT = 28_000;
+
 /** Instructions with their values; for an agent with files, long values go in files of the run's folder when the whole would be too long. */
 function agentPrompt(x: Exec, instructions: string, scope: Scope, at: string, noTools: boolean): string {
-  const whole = fillRefs(instructions, scope);
-  if (whole.length <= 28_000) return whole;
-  if (noTools) throw new Error('The instructions and sources exceed 28,000 characters. Shorten the input for this step, which cannot read files.');
-  if (x.pub) return fillRefs(instructions, scope, { max: 4000 }).slice(0, 29_000);
+  // A tool-free writer cannot retrieve anything omitted by the usual 20,000-character preview.
+  const whole = fillRefs(instructions, scope, noTools ? { max: WRITER_LIMIT + 1, preserveWhitespace: true } : {});
+  if (noTools) {
+    const prompt = withLanguage(x, whole);
+    if (prompt.length > WRITER_LIMIT) throw new Error('The instructions and sources exceed 28,000 characters. Shorten the input or remove files and try again. This step has not called the model.');
+    return prompt;
+  }
+  if (whole.length <= 28_000) return withLanguage(x, whole);
+  if (x.pub) return withLanguage(x, fillRefs(instructions, scope, { max: 4000 }).slice(0, 29_000));
   // Beside the app's folders, not in the project's, when the run works in one.
   const dir = x.run.project ? path.join(WORK_DIR, x.slug, `run-${x.run.id}`, 'values') : path.join(x.folder, 'values');
   fs.mkdirSync(dir, { recursive: true });
@@ -365,7 +394,7 @@ function agentPrompt(x: Exec, instructions: string, scope: Scope, at: string, no
   const inputs = Object.fromEntries(Object.entries(scope.inputs).map(([k, v]) => [k, out(v)]));
   for (const [id, vals] of Object.entries(steps)) if (vals) steps[id] = Object.fromEntries(Object.entries(vals).map(([k, v]) => [k, out(v)]));
   for (const [k, v] of Object.entries(vars)) vars[k] = out(v);
-  return fillRefs(instructions, { inputs, steps, vars }).slice(0, 29_500);
+  return withLanguage(x, fillRefs(instructions, { inputs, steps, vars }).slice(0, 29_500));
 }
 
 /** Follows a run of a step until it ends: the flow waits as it does, and stopping the flow stops it. */
@@ -518,19 +547,21 @@ async function ctxCall(x: Exec, scope: Scope, at: string, n: number, kind: strin
   if (x.stopping) throw new Stopped();
   const step = ctxStep(kind, a, `c${n}`);
   const before = getStep(db(), x.run.id, `${at}/c${n}`);
-  if (before && (before.kind !== step.do || before.title !== titleOf(step))) forgetFrom(x.run.id, at, n);
+  if (before && (before.kind !== step.do || before.title !== titleOf(step))) forgetFrom(x, at, n);
   const own: Scope = { inputs: (a.with && typeof a.with === 'object' ? a.with : {}) as Record<string, unknown>, steps: {}, vars: scope.vars };
   await runOne(x, step, own, `${at}/`);
   return own.steps[step.id] ?? {};
 }
 
 /** What a code step's calls from the n-th on left behind, and the steps inside them. */
-function forgetFrom(run: string, at: string, n: number) {
+function forgetFrom(x: Exec, at: string, n: number) {
   const mine = new RegExp(`^${at.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/c(\\d+)(?:[/#]|$)`);
-  removeSteps(db(), run, (path) => {
+  const forget = (path: string) => {
     const m = mine.exec(path);
     return !!m && Number(m[1]) >= n;
-  });
+  };
+  removeSteps(db(), x.run.id, forget);
+  if (x.previousChildren) for (const path of x.previousChildren.keys()) if (forget(path)) x.previousChildren.delete(path);
 }
 
 // ---- Ask a person ------------------------------------------------------------------------------------------
@@ -641,9 +672,30 @@ export function answerAsk(runId: string, path: string, values: Record<string, un
   return true;
 }
 
+/** Follow an existing child or link a new one in the transaction that creates it, before its first action. */
+function runChild(x: Exec, at: string, before: StepRecord | null, make: () => Pick<StartInput, 'app' | 'slug' | 'recipe' | 'inputs' | 'public' | 'person'>, rescueError?: string) {
+  const step = getStep(db(), x.run.id, at)!;
+  const source = step.kind === 'app' && rescueError === undefined ? 'app' : 'step';
+  const linked = before?.childRun && getRun(db(), before.childRun);
+  if (linked && (linked.parent === x.run.id || before?.reused) && linked.step === at && linked.source === source) return follow(x, linked.id);
+
+  const rescue: Partial<StepRecord> = rescueError === undefined ? {} : { status: 'running', rescued: true, error: rescueError, endedAt: undefined };
+  const link = (childRun: string) => saveStep(db(), { ...step, ...rescue, childRun });
+  // Older servers wrote the link after launching the child. Only recover a child from this attempt.
+  const previous = x.previousChildren?.get(at)?.[source];
+  let id: string;
+  if (previous && previous.createdAt >= (before?.startedAt ?? 0)) {
+    id = previous.id;
+    link(id);
+  } else {
+    id = startRun({ ...make(), source, parent: x.run.id, step: at, lang: x.run.lang, onStart: link }).id;
+  }
+  noteChanged(x.run.id);
+  return follow(x, id);
+}
+
 async function agentStep(x: Exec, s: Extract<Step, { do: 'agent' }>, scope: Scope, at: string, before: StepRecord | null): Promise<Record<string, unknown>> {
-  let childId = before?.childRun && getRun(db(), before.childRun) ? before.childRun : undefined;
-  if (!childId) {
+  const done = await runChild(x, at, before, () => {
     const recipe = x.run.recipe;
     const other = !!s.agent && s.agent !== recipe.agent;
     const child = cleanRecipe({
@@ -660,17 +712,15 @@ async function agentStep(x: Exec, s: Extract<Step, { do: 'agent' }>, scope: Scop
       effort: s.effort ?? (other || s.tier ? undefined : recipe.effort),
       mode: s.mode ?? recipe.mode,
       cwd: x.pub ? undefined : x.folder,
-      prompt: withLanguage(x, agentPrompt(x, s.instructions, scope, at, (s.tools ?? recipe.tools)?.length === 0)),
+      prompt: agentPrompt(x, s.instructions, scope, at, (s.tools ?? recipe.tools)?.length === 0),
       fields: [],
       answer: s.outputs ?? [],
       tools: s.tools !== undefined ? s.tools : recipe.tools,
       limits: { capUsd: capFor(x, s.capUsd) },
     });
     const pub = x.pub ? { ...x.pub, capUsd: capFor(x, s.capUsd) ?? x.pub.capUsd } : undefined;
-    childId = startRun({ app: x.run.app, slug: x.slug, recipe: child, source: 'step', inputs: {}, parent: x.run.id, step: at, public: pub, lang: x.run.lang, ...(x.run.person !== undefined ? { person: x.run.person } : {}) }).id;
-    record(x, at, s, { childRun: childId });
-  }
-  const done = await follow(x, childId);
+    return { app: x.run.app, slug: x.slug, recipe: child, inputs: {}, public: pub, person: x.run.person };
+  });
   if (done.status !== 'done') throw new Error(done.error || (done.status === 'stopped' ? 'Its agent was stopped' : 'Its agent did not finish'));
   if (s.outputs?.length && !done.result) throw new Error(`Its agent did not hand in ${s.outputs.map((f) => f.id).join(', ')}`);
   return { ...(done.result ?? {}), reply: done.reply ?? '' };
@@ -714,8 +764,7 @@ async function rescue(x: Exec, s: Step, scope: Scope, prefix: string, msg: strin
   const at = `${prefix}${s.id}`;
   const before = getStep(db(), x.run.id, at);
   const owed = owedBy(x.run.recipe, s);
-  let childId = before?.rescued && before.childRun && getRun(db(), before.childRun) ? before.childRun : undefined;
-  if (!childId) {
+  const done = await runChild(x, at, before, () => {
     const recipe = x.run.recipe;
     const prompt = [
       `A step of the app “${recipe.name}” failed. Do its work in its place, so that the run can go on.`,
@@ -748,10 +797,8 @@ async function rescue(x: Exec, s: Step, scope: Scope, prefix: string, msg: strin
       limits: { capUsd: capFor(x) },
     });
     const pub = x.pub ? { ...x.pub, capUsd: capFor(x) ?? x.pub.capUsd } : undefined;
-    childId = startRun({ app: x.run.app, slug: x.slug, recipe: child, source: 'step', inputs: {}, parent: x.run.id, step: at, public: pub, lang: x.run.lang, ...(x.run.person !== undefined ? { person: x.run.person } : {}) }).id;
-    record(x, at, s, { status: 'running', rescued: true, childRun: childId, error: msg, endedAt: undefined });
-  }
-  const done = await follow(x, childId);
+    return { app: x.run.app, slug: x.slug, recipe: child, inputs: {}, public: pub, person: x.run.person };
+  }, msg);
   if (x.stopping) {
     record(x, at, s, { status: 'stopped', endedAt: Date.now() });
     throw new Stopped();
@@ -790,8 +837,7 @@ function depthOf(r: RunRecord): number {
 
 async function appStep(x: Exec, s: Extract<Step, { do: 'app' }>, scope: Scope, at: string, before: StepRecord | null): Promise<Record<string, unknown>> {
   if (x.pub) throw new Error('A run from a public page cannot call other apps');
-  let childId = before?.childRun && getRun(db(), before.childRun) ? before.childRun : undefined;
-  if (!childId) {
+  const done = await runChild(x, at, before, () => {
     const target = getApp(db(), s.app);
     if (!target) throw new Error(`There is no app “${s.app}”`);
     if (depthOf(x.run) >= 3) throw new Error('Apps call each other too deep here (three levels at most)');
@@ -799,10 +845,8 @@ async function appStep(x: Exec, s: Extract<Step, { do: 'app' }>, scope: Scope, a
     const given = valueOf(s.with ?? {}, scope) as Record<string, unknown>;
     // The other app's form takes text, numbers and yes or no: lists and tables go in as text.
     const inputs = Object.fromEntries(Object.entries(given).map(([k, v]) => [k, v !== null && typeof v === 'object' ? asText(v) : v]));
-    childId = startRun({ app: target.id, slug: target.slug, recipe: target, source: 'app', inputs, parent: x.run.id, step: at, lang: x.run.lang }).id;
-    record(x, at, s, { childRun: childId });
-  }
-  const done = await follow(x, childId);
+    return { app: target.id, slug: target.slug, recipe: target, inputs };
+  });
   if (done.status !== 'done') throw new Error(done.error || (done.status === 'stopped' ? 'Its run was stopped' : 'Its run did not finish'));
   return { ...(done.result ?? {}), reply: done.reply ?? '' };
 }
@@ -920,7 +964,45 @@ async function judge(x: Exec, question: string, cost: Cost): Promise<{ yes: bool
 
 // ---- tools ------------------------------------------------------------------------------------------------
 
-async function toolStep(x: Exec, s: Extract<Step, { do: 'tool' }>, scope: Scope, at: string): Promise<Record<string, unknown>> {
+// Only a folder step that explicitly names its tool-free writer may send sources
+// to the helper. Size the notes against the actual prompt, including the language.
+function folderNotes(x: Exec, args: Record<string, unknown>, scope: Scope, cost: Cost): FolderNotes {
+  const writer = allSteps(x.flow.steps).find((step) => step.id === args.condenseFor);
+  if (writer?.do !== 'agent' || (writer.tools ?? x.run.recipe.tools)?.length !== 0)
+    throw new Error('condenseFor must name a writer step without tools.');
+  const instructions = withLanguage(x, fillRefs(writer.instructions, scope, { max: WRITER_LIMIT + 1, preserveWhitespace: true }));
+  const budget = WRITER_LIMIT - instructions.length;
+  if (budget <= 0) throw new Error('The instructions leave no space for sources. Shorten the instructions or the topic.');
+  const topic = typeof args.topic === 'string' ? args.topic : '';
+  const signal = x.abort.signal;
+  const cap = x.run.recipe.limits.capUsd;
+  const prior = cap === undefined ? 0 : spentSoFar(x) - cost.usd;
+  const atLimit = () => cap !== undefined && prior + cost.usd >= cap;
+  const checkLimit = () => {
+    signal.throwIfAborted();
+    if (atLimit()) throw new Error('The run reached its spending limit while preparing sources.');
+  };
+  return {
+    budget,
+    signal,
+    parallel: cap === undefined ? helperParallel(db()) : 1,
+    async condense(name, text, room) {
+      try {
+        return await sourceNotes(name, text, topic, room, async (system, prompt) => {
+          checkLimit();
+          const answer = await ask(x, system, prompt, undefined, cost);
+          checkLimit();
+          return answer;
+        });
+      } catch (error) {
+        if (x.stopping || signal.aborted || atLimit()) throw error;
+        return null;
+      }
+    },
+  };
+}
+
+async function toolStep(x: Exec, s: Extract<Step, { do: 'tool' }>, scope: Scope, at: string, cost: Cost): Promise<Record<string, unknown>> {
   // One of the functions of the web app this app is the flows half of (fn:<name>): its own rules say if it is offered (appfns.ts); it goes through the same tools every call does.
   const fn = FN_STEP_TOOL.test(s.tool);
   // An MCP tool of a plugin the app needs (plugins.ts): what it needs says which, so the list of tools does not.
@@ -947,6 +1029,23 @@ async function toolStep(x: Exec, s: Extract<Step, { do: 'tool' }>, scope: Scope,
   else tool = runTools(ctx).find((t) => t.name === toolName);
   if (!tool) throw new Error(`The tool ${s.tool} is not here: is its part of Hydor turned on?`);
   const args = valueOf(s.with ?? {}, scope) as Record<string, unknown>;
+  // A folder read is only available to a local step, within its selected project. Keep
+  // the report separate from the text sent to the writer, including on a failed read.
+  if (s.tool === 'read_document' && args.folder === true) {
+    const name = args.path;
+    const t = isLang(x.run.lang) ? wordsForLang(x.run.lang) : (s: string) => s;
+    if (x.pub || !x.run.project || typeof name !== 'string' || !name || /[\\/:]/.test(name) || name === '.' || name === '..')
+      throw new Error(t('Choose a project and the name of a folder directly inside it.'));
+    const notes = args.condenseFor ? folderNotes(x, args, scope, cost) : undefined;
+    const { text, report, error } = await readSourceFolder(path.join(x.run.project.folder, name), t, notes);
+    // The approval question renders Markdown. Bracket escapes are math delimiters there.
+    const review = report.replace(/[\\`*_{}\[\]<>~|$&!#+=]/g, (c) => `&#${c.charCodeAt(0)};`);
+    if (error || review.length > 19_000) {
+      record(x, at, s, { outputs: { text: report, data: { sourceReview: '' } } });
+      throw new Error(error || t('The file list is too long to review. Use fewer files or shorter filenames.'));
+    }
+    return { text: report, data: { text, sourceReview: review } };
+  }
   // A step's search is an exact call: its words are searched as written. A search otherwise has filters read out of its
   // words, and a month and a year that are part of what a step looks for ("events in Lisbon December 2026") became a
   // filter on when the pages were published: none were, yet. A step that wants a filter sets it (from, to, sites…).
@@ -1250,11 +1349,9 @@ function replyOf(ended: Exec['ended']): string | undefined {
  * nothing here); what cannot be kept stays as it was.
  */
 async function kept(x: Exec, recipe: AppRecipe, value: Record<string, unknown>): Promise<Record<string, unknown>> {
-  try {
-    return (await takeInAnswer(db(), recipe.answer, value, { cwd: x.folder, local: !x.pub })).value;
-  } catch {
-    return value;
-  }
+  const answer = await takeInAnswer(db(), recipe.answer, value, { cwd: x.folder, local: !x.pub });
+  if (answer.errors.length) throw new Error(`Could not save the result: ${answer.errors.join('; ')}`);
+  return answer.value;
 }
 
 async function end(x: Exec, scope: Scope | null, status: 'done' | 'failed' | 'stopped', error?: string) {
@@ -1264,7 +1361,18 @@ async function end(x: Exec, scope: Scope | null, status: 'done' | 'failed' | 'st
   let result: Record<string, unknown> | null = null;
   if (status === 'done' && x.run.flow && scope) {
     // A flow beside the main one gives back its outputs, by their own names (or nothing).
-    if (x.flow.outputs) result = Object.fromEntries(Object.entries(x.flow.outputs).map(([k, v]) => [k, valueOf(v, scope)]));
+    if (x.flow.outputs) {
+      const entries = Object.entries(x.flow.outputs);
+      // Named flows have no field schema. A direct reference must resolve, even when its value is false or zero.
+      const missing = entries.filter(([, v]) => {
+        const ref = refAlone(v);
+        return ref && lookup(ref, scope).value === undefined;
+      });
+      if (missing.length) {
+        status = 'failed';
+        error = `Missing flow outputs: ${missing.map(([k]) => k).join(', ')}`;
+      } else result = Object.fromEntries(entries.map(([k, v]) => [k, valueOf(v, scope)]));
+    }
   } else if (status === 'done' && recipe.answer.length && scope) {
     // Its outputs say where answer fields come from; the rest come by name, from the last step that gave one.
     const raw = { ...byName(recipe.answer, x.ended), ...Object.fromEntries(Object.entries(x.flow.outputs ?? {}).map(([k, v]) => [k, valueOf(v, scope)])) };
@@ -1309,6 +1417,8 @@ export function stepsOf(runId: string, o: { values?: boolean } = {}): RunStepVie
       if (st.endedAt) view.endedAt = st.endedAt;
     }
     if (o.values && st.outputs) {
+      const data = st.outputs.data as { sourceReview?: unknown } | undefined;
+      if (st.kind === 'tool' && typeof data?.sourceReview === 'string' && typeof st.outputs.text === 'string') view.sourceReport = st.outputs.text;
       // A step still asking shows its question; its form is on the run's card.
       const outs = st.kind === 'ask' && st.status === 'waiting' ? { question: st.outputs.question } : st.outputs;
       const s = JSON.stringify(outs);

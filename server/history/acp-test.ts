@@ -30,6 +30,57 @@ const said = p.items.filter((i) => i.kind === 'assistant') as any[];
 assert.equal(said.length, 1);
 assert.equal(said[0].text, 'Done and dusted.\n\nBye', 'a message starts at its first word, and keeps its own blank lines');
 
+// Antigravity can send a complete step or update the label, location and result independently.
+{
+  const step = (call: object, ...changes: object[]) => {
+    const q = new AcpParser({ retain: true, collectChunks: false });
+    q.feed(JSON.stringify({ t: 'meta', ts: t0, agent: 'antigravity', cwd: '/tmp/demo' }));
+    [call, ...changes].forEach((fields, i) => {
+      const sessionUpdate = i ? 'tool_call_update' : 'tool_call';
+      q.feed(JSON.stringify(update({ sessionUpdate, toolCallId: 'x', ...fields }, i + 1)));
+    });
+    const item = q.items.find((i) => i.kind === 'tool');
+    assert.ok(item);
+    return item.tool;
+  };
+  const content = (text: string) => [{ type: 'content', content: { type: 'text', text } }];
+  const path = '/tmp/demo/sunset.png';
+  const locations = [{ path }];
+  const read = { kind: 'read', name: 'read_file', title: 'File ../demo/sunset.png' };
+  const notice = 'Showing binary file of type image/png';
+  const output = notice + ' (MediaResolution=medium)';
+  const image = step({ ...read, locations, rawInput: { Path: path } }, { title: read.title, content: content(output), status: 'completed' });
+  assert.deepEqual([image.title, image.subtitle, image.output], [path, 'image', output]);
+  for (const [initial, later] of [
+    [{ locations }, { title: read.title }],
+    [{}, { locations }],
+    [{}, { rawInput: { Path: 'sunset.png' } }],
+    [{ rawInput: { AbsolutePath: path } }, {}],
+    [{ locations, rawInput: { Path: 'sunset.png' } }, { title: 'File sunset.png' }],
+  ]) {
+    const file = step({ ...read, ...initial }, { ...later, status: 'completed', content: content(notice) });
+    assert.deepEqual([file.title, file.subtitle], [path, 'image']);
+  }
+  const failed = step({ ...read, locations, status: 'failed', content: content('Permission denied') });
+  assert.deepEqual([failed.subtitle, failed.output], [undefined, 'Permission denied']);
+  const readText = (text: string) => step({ kind: 'read', rawInput: { Path: '/tmp/notes.md' }, status: 'completed', rawOutput: text });
+  for (const text of ['ordinary text', notice + '\nmore', 'Showing lines 1-2 of 2\n1: first\n3: last']) {
+    const plain = readText(text);
+    assert.deepEqual([plain.subtitle, plain.output], [undefined, text]);
+  }
+  const listing = readText('Showing lines 9-10 of 25\n9:   indented\n10: 1: value');
+  assert.deepEqual([listing.title, listing.subtitle, listing.output], ['/tmp/notes.md', 'lines 9–10 of 25', '  indented\n1: value']);
+  const edit = step({ kind: 'edit', title: 'File demo.ts', status: 'completed', rawInput: { TargetFile: '/tmp/demo.ts' } });
+  assert.deepEqual([edit.title, edit.subtitle], ['/tmp/demo.ts', undefined]);
+
+  const command = { kind: 'execute', title: 'Run command', rawInput: { CommandLine: 'npm test', toolSummary: 'Run tests' } };
+  for (const exit_code of [0, 7]) {
+    const result = step(command, { status: 'completed', rawOutput: { output: 'result', exit_code } });
+    assert.deepEqual([result.title, result.label, result.output], ['npm test', 'Run tests', 'result']);
+    assert.deepEqual([result.exitCode, result.status, result.durationMs], [exit_code, exit_code ? 'error' : 'ok', 100]);
+  }
+}
+
 // Antigravity CLI's quota notice at the end of a reply shows as the limit's error, not as its words.
 {
   const q = new AcpParser({ retain: true, collectChunks: false });

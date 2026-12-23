@@ -4,11 +4,11 @@
 
 Vous pouvez y lire la sortie d’un job et l’arrêter, et vous pouvez demander à un agent d’exécuter une chose après l’autre.
 
-![La page Jobs avec la recherche, les filtres d’état et les groupes de projets dépliables](images/jobs.webp)
+![La page Jobs avec les filtres de statut et leurs compteurs à côté des groupes de jobs en cours, de jobs en attente et de serveurs](images/jobs.webp)
 
 ## Ce que montre Jobs
 
-Cliquez sur **Jobs** dans la barre d’icônes, ou allez à [Jobs](/jobs). Sur un téléphone, il se trouve parmi les outils en bas du tiroir. Un nombre sur son icône indique combien de jobs sont en cours d’exécution.
+Cliquez sur **Jobs** dans la barre d’icônes, ou allez à [Jobs](/jobs). Sur un téléphone, il se trouve parmi les outils en bas du tiroir. Le nombre sur l’icône indique combien de jobs sont en cours d’exécution, hors serveurs.
 
 Un job est l’un des éléments suivants :
 
@@ -22,18 +22,20 @@ Saisissez du texte dans **Rechercher des tâches** pour trouver un travail par s
 
 Chaque mot peut provenir d’une partie différente du job. Par exemple, `unity evaluation` peut trouver une évaluation d’après le cluster sur lequel elle tourne.
 
-Le menu d’état choisit les jobs que la page affiche :
+Les filtres de statut et le nombre de jobs par filtre restent visibles à gauche. Sur un écran plus petit, faites défiler les filtres horizontalement au-dessus de la liste.
 
-- **Actives** est la vue de départ. Elle montre les jobs en cours d’exécution, les jobs en file d’attente et les serveurs.
+- **Actives** est le filtre par défaut. Il affiche les jobs en cours d’exécution, les jobs en file d’attente et les serveurs.
 - Choisissez **En cours d’exécution**, **En file d’attente** ou **Serveurs** pour voir l’une de ces catégories seule.
-- Choisissez **Terminées** ou **Échec** pour les jobs passés, ou **Tout**.
-- Si vous lancez une recherche avant de choisir un état, elle porte sur **Tout**.
+- Choisissez **Terminés** pour consulter l’historique récent, **Échec** pour voir uniquement les échecs ou **Tous les traitements** pour voir les jobs actifs et les jobs passés.
+- Si vous lancez une recherche avant de choisir un statut, le filtre **Tous les traitements** s’applique.
 
 Utilisez **Tous les projets** et **Toutes les étiquettes** pour affiner n’importe quelle vue. La page se met à jour toute seule.
 
 ## En cours de travail
 
-Les jobs sont regroupés par projet. Chaque titre de projet indique combien de travail y est en cours ou en attente. Cliquez sur le titre pour réduire ou développer le projet. Les jobs sans projet apparaissent sous **Aucun projet**. Le nombre affiché dans la barre d’icônes compte les jobs en cours d’exécution, hors serveurs.
+La vue par défaut, **Par statut**, sépare les groupes **En cours d’exécution**, **En file d’attente** et **Serveurs**. Elle regroupe les jobs terminés par jour.
+
+Choisissez **Par projet** pour regrouper les mêmes jobs par projet. Chaque titre indique le nombre de jobs en cours ou en attente. Cliquez dessus pour réduire ou développer le groupe. Les jobs sans projet apparaissent sous **Aucun projet**.
 
 Une ligne de job indique son nom et son état et, si possible, sa session. Pour un job dont la session n’a pas de titre, un aperçu de la commande peut vous dire ce qu’il exécute. Cliquez sur la ligne pour ouvrir [le panneau du job](#a-jobs-panel-and-stop), où vous pouvez lire le titre complet de la session, la commande et la sortie.
 
@@ -49,7 +51,7 @@ Le menu **⋯** d’une ligne propose :
 
 Un job en cours d’exécution indique depuis combien de temps il tourne (« en cours depuis 12 min 05 s »). Quand le job indique où il en est, une barre de progression s’affiche avec un pourcentage. Pointez la barre pour voir le décompte propre au job, par exemple « étape 120/500 ». Quand il n’y a pas de temps restant à afficher, ce décompte figure sous la barre.
 
-![Jobs en cours d’exécution : chaque ligne montre son état, depuis combien de temps il tourne, une barre de progression avec son pourcentage et le temps restant](images/jobs-running.webp)
+![Jobs en cours d’exécution avec le temps écoulé, les barres de progression, les pourcentages et le temps restant estimé](images/jobs-running.webp)
 
 ### Temps restant
 
@@ -70,7 +72,7 @@ Pointez le temps pour voir de laquelle il s’agit ; le panneau du job l’indiq
 
 Un job en file d’attente n’a pas encore démarré. Sa ligne en donne la raison :
 
-![Jobs en file d’attente : l’un attend la fin d’un autre job, deux se relaient dans la file gpu, chacun avec l’heure à laquelle il devrait démarrer](images/jobs-queued.webp)
+![Jobs en attente avec les jobs dont ils dépendent, leur place dans la file et l’heure de démarrage prévue](images/jobs-queued.webp)
 
 - **Attend** suivi des noms d’autres jobs : il démarre quand ils se sont tous bien terminés. Cliquez sur un nom pour ouvrir ce job. Le panneau d’un job que d’autres attendent affiche **Ensuite** et qui vient après.
 - **Prochaine dans la file** et le nom de la file, ou sa place, par exemple « 3e dans la file gpu » : une file exécute un seul job à la fois, dans l’ordre d’arrivée, pour toutes vos sessions. Le premier de la file peut encore attendre un autre job, et ceux qui le suivent attendent aussi.
@@ -101,10 +103,10 @@ flowchart TD
 
 Certaines commandes ne se terminent jamais d’elles-mêmes : un serveur de développement, un serveur web ou d’API, un notebook ou un serveur de modèle qu’une session a laissé tourner en arrière-plan. Jobs les reconnaît à leur commande et les affiche avec leur projet.
 
-- Choisissez **Serveurs** dans le menu d’état pour ne voir que les serveurs.
+- Choisissez **Serveurs** pour ne voir que les serveurs.
 - Ils tournent jusqu’à ce que vous les arrêtiez, avec **Arrêter** comme pour toute autre commande.
-- Ils ne sont pas comptés parmi les jobs en cours d’exécution, et la vue **Chronologie** les ignore.
-- Quand l’un d’eux se termine, il passe dans **Terminées**.
+- Les serveurs ne sont pas comptés parmi les jobs en cours d’exécution et ne figurent pas sur le graphique de la vue **Chronologie**.
+- Quand l’un d’eux se termine, il passe dans **Terminés**.
 
 Un travail qu’un agent a [laissé tourner de lui-même](#how-agents-put-work-here) arrive aussi ici quand sa commande ressemble à un serveur ou à un worker : un serveur de développement, `http.server`, une commande avec `--port`, ou une commande contenant le mot serve, server, worker ou daemon. Un tel job ne maintient pas sa session au travail : la session peut se terminer pendant que le serveur continue de tourner.
 
@@ -121,9 +123,9 @@ Aucune confirmation n’est demandée, puisque vous pouvez l’annuler d’un cl
 
 ## Terminées
 
-**Terminées** affiche jusqu’à 500 jobs achevés au cours des 7 derniers jours, regroupés par projet et classés du plus récent au plus ancien dans chaque projet, sous **Aujourd’hui**, **Hier** ou la date. **Afficher plus de tâches** montre davantage de l’historique de ce projet. Chacun indique comment et quand il s’est terminé. Ouvrez le job pour voir combien de temps il a pris.
+**Terminés** affiche jusqu’à 500 jobs terminés au cours des 7 derniers jours, du plus récent au plus ancien, sous **Aujourd’hui**, **Hier** ou la date correspondante. Dans la vue **Par projet**, chaque projet a son propre historique. Choisissez **Afficher plus de tâches** pour voir les entrées plus anciennes. Chaque ligne indique quand et comment le job s’est terminé. Ouvrez-le pour voir combien de temps il a pris.
 
-![Jobs terminés par projet et par jour : Terminé, Terminée, Échec avec son code de sortie et la raison, et Jamais démarré parce que le job qu’il attendait a échoué](images/jobs-finished.webp)
+![Jobs terminés regroupés par jour, avec le code de sortie et la cause d’un échec ainsi que la raison pour laquelle un autre job n’a jamais démarré](images/jobs-finished.webp)
 
 | Libellé | Ce qui s’est passé |
 | --- | --- |
@@ -189,7 +191,7 @@ L’étiquette que vous choisissez fait partie de l’adresse de la page, ce qui
 
 ## Voir les jobs d’un projet
 
-Ouvrez **Tous les projets** pour voir les projets qui ont des jobs et combien de leurs jobs tournent ou attendent. Choisissez un projet, ou **Aucun projet** pour voir les jobs extérieurs à tout projet. Choisir un projet réinitialise le filtre d’étiquette. Vous pouvez ensuite choisir une étiquette que ce projet utilise. Développez ou réduisez un projet en cliquant sur son titre.
+Sur un écran large, choisissez un projet sous **Projets**, à gauche. Sur un écran plus petit, ouvrez **Tous les projets** pour en choisir un. Choisissez **Aucun projet** pour voir les jobs sans projet. Choisir un projet réinitialise le filtre d’étiquette. Vous pouvez ensuite choisir une étiquette que ce projet utilise.
 
 Le projet que vous choisissez fait aussi partie de l’adresse de la page (`?project=` suivi de son identifiant, ou `?project=none`), ce qui vous permet de l’ajouter aux favoris. Les jobs d’un [groupe](/guide/projects#bring-projects-together-in-a-group) comprennent ceux des projets qu’il rassemble. Tant qu’un projet a des jobs en cours ou en attente, ou des serveurs laissés en marche, sa propre page les affiche sous [Vue d’ensemble](/guide/projects#overview).
 
@@ -201,22 +203,24 @@ Un job appartient au projet de sa session. Quand il n’y en a pas, il appartien
 
 ## La vue Chronologie
 
-Basculez entre **Liste** et **Chronologie** en haut à droite ; l’app retient votre choix dans ce navigateur. La chronologie dessine une barre pour chaque tâche qui s’exécute ou qui attend, le long de l’horloge, avec un point de la couleur de son étiquette avant son nom. **Toutes les étiquettes**, **Tous les projets** et **Rechercher des tâches** la filtrent comme ils filtrent la liste.
+Choisissez **Chronologie** pour voir quand les jobs s’exécutent et quand ceux qui sont en attente devraient démarrer. Chaque job a sa propre barre et un point de la couleur de son étiquette à côté de son nom. Utilisez **Rechercher des tâches**, **Tous les projets** et **Toutes les étiquettes** comme dans la liste. Pour revenir à la liste, choisissez **Par statut** ou **Par projet**. Le navigateur mémorise votre choix.
 
-![La vue Chronologie : une barre pour chaque tâche le long de l’horloge, pleine pour ce qui s’est exécuté, rayée pour l’estimation, en pointillés pour les tâches en attente, avec la ligne du présent](images/jobs-timeline.webp)
+![Chronologie avec des barres pleines pour le temps écoulé, des hachures pour les estimations, des contours en pointillés pour les jobs en attente et une ligne qui marque l’heure actuelle](images/jobs-timeline.webp)
 
 - **Exécution jusqu’ici** est pleine, et **Estimation** est la partie rayée qui la prolonge.
 - Les tâches **En file d’attente** sont en pointillés, là où elles devraient démarrer.
 - Une barre **Aucune estimation** s’estompe.
 - La ligne marquée **Maintenant** est le présent, et de fines lignes relient une tâche à celles qui l’attendent.
 
-Une tâche qui dépasse son estimation devient ambre. Pointez une barre pour lire son état et ses horaires, et cliquez dessus pour ouvrir le panneau de la tâche. Sur un écran étroit, le graphique défile latéralement et les noms restent en place. Les tâches terminées sont listées en dessous.
+Une tâche qui dépasse son estimation devient ambre. Pointez une barre pour lire son état et ses horaires, et cliquez dessus pour ouvrir le panneau de la tâche. Sur un écran étroit, le graphique défile latéralement et les noms restent en place. Les serveurs et les jobs terminés qui correspondent à vos filtres figurent sous le graphique.
 
 ## Le panneau d’une tâche et Arrêter
 
-Le panneau s’ouvre sur le côté droit de la page (sur tout l’écran sur un téléphone). En haut se trouvent le nom de la tâche, son état, ses étiquettes, **Ouvrir la session** (ou **Ouvrir l’exécution**) et **Arrêter**.
+Cliquez sur un job ou suivez un lien vers ce job pour voir ses détails. Sur un écran large, le panneau s’ouvre à côté de la liste. Sur un écran plus étroit, il se superpose à la liste. Choisissez **Fermer** ou appuyez sur **Esc** pour le fermer.
 
-![Le panneau d’une tâche : son état, sa progression et le temps restant avec la raison, ses étiquettes, Ouvrir la session et Arrêter, puis sa session, son projet, son dossier, sa commande et la fin de sa sortie](images/jobs-panel.webp)
+Le panneau indique le nom, le statut et les étiquettes du job, ainsi que sa progression si elle est disponible. Utilisez **Ouvrir la session** ou **Ouvrir l’exécution** pour consulter la session ou l’exécution de l’expérience. Cliquez sur le nom du projet pour l’ouvrir. **Arrêter** apparaît si vous pouvez arrêter le job.
+
+![Détails du job avec la progression, le temps restant estimé, les liens vers la session et le projet, les boutons de contrôle, la commande et les dernières lignes de sortie](images/jobs-panel.webp)
 
 Plus bas figure ce que l’on sait de la tâche, comme sa session, son projet et son dossier, son heure de démarrage, le temps qui lui reste et la raison de cette estimation, ce qu’elle attend et comment elle s’est terminée. Sous **Commande**, vous pouvez copier la commande qu’elle exécute.
 
@@ -311,7 +315,7 @@ Certaines tâches sont envoyées hors de la vue d’Hydor, par exemple par un sc
 - « Lance l’évaluation comme tâche après la fin de la construction de l’index. »
 - « Étiquette l’exploration web comme data-collection. »
 - « Montre-moi seulement les expériences en cours d’exécution. »
-- « Qu’est-ce qui tourne dans mon projet Thèse ? »
+- « Regroupe mes jobs actifs par projet et dis-moi lesquels sont en attente. »
 - « Trouve l’évaluation sur unity et dis-moi ce qu’elle attend. »
 - « Soumets l’entraînement au cluster et préviens-moi quand il est terminé. »
 - « Ajoute les tâches 4815162 et 4815163 du cluster hpc aux Tâches. »

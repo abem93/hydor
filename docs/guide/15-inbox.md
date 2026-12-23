@@ -14,14 +14,14 @@ In the Tauri candidate, notifications use macOS Notification Center through the 
 
 ## Open the inbox
 
-The inbox is the **Inbox** tile on the rail, with the tray icon, right under **Experiments** with **Search** below it (they stay there when you drag the other tiles). A number on its corner says how many things wait on you. [Open the inbox](/inbox).
+On a computer, look for the tray icon on the **Inbox** tile. It stays just below the sections on the rail, even when you reorder them. A number on its corner says how many things wait on you. [Open the inbox](/inbox).
 
 - **On a phone**, open the sidebar with **Menu** (≡) first: the button is at the top of the drawer.
 - **From the search box**: type "inbox" (Ctrl+K, ⌘K on a Mac).
 
-Its header says how many things wait on you ("3 waiting on you"). The newest are at the top. The list updates by itself as sessions start and stop waiting, and checks again every few seconds while you look at it. When nothing waits, it says "Nothing is waiting on you".
+**Needs you** shows how many items are waiting and refreshes every few seconds. Choose a project under **Projects**, then a type such as **Questions**. Select a request to read it beside the list and answer it there when a card offers that choice. On a phone, open **Filters** to pick a project and use **Back** to return to the list. **History** shows only calls you sent or dropped from the **Outbox**.
 
-The start page shows what waits on you too, first in **While you were away** under the message box, with what finished and what ran by itself since your last visit (see [While you were away](/guide/start#while-you-were-away)).
+The start page also lists what waits on you in **While you were away**, in the **Recent sessions** header. It includes what finished and what ran by itself since your last visit (see [While you were away](/guide/start#while-you-were-away)).
 
 ## What shows in the inbox
 
@@ -371,7 +371,7 @@ Approvals from your other machines can be answered the same way: the answer goes
 
 Agents can read what waits on you and send a test notification. They can't answer other sessions' approvals for you. A few things to try:
 
-- "What's waiting on me right now? Most urgent first."
+- "Which questions and approvals are waiting in my Thesis project?"
 - "Which sessions are asking me for a key, and what for?"
 - "What's waiting in my Outbox? Read me the emails before I send them."
 - "Sum up what each waiting session needs from me, in a line each."

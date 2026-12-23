@@ -12,9 +12,9 @@ Hydor hält laufende Sitzungen auch dann erreichbar, wenn dein Datenordner einen
 
 ## Eine Sitzung starten
 
-**Neue Sitzung** oben in der Seitenleiste öffnet die Startseite. Schreibe in das Nachrichtenfeld, was erledigt werden soll, prüfe die Reihe mit Auswahlmöglichkeiten darunter und drücke die Eingabetaste (oder **Starten**; auf dem Smartphone den runden Pfeil). Die Seite der Sitzung öffnet sich sofort, mit deiner Nachricht und dem Agenten bei der Arbeit daran (**Arbeitet**).
+**Neue Sitzung** oben in der Seitenleiste öffnet die Startseite. Schreibe in das Nachrichtenfeld, was erledigt werden soll, prüfe die Einstellungen darin und drücke die Eingabetaste (oder **Starten**; auf dem Smartphone den runden Pfeil). Die Seite der Sitzung öffnet sich sofort, mit deiner Nachricht und dem Agenten bei der Arbeit daran (**Arbeitet**).
 
-![Die Startseite: das Nachrichtenfeld und darunter die Reihe mit den Auswahlmöglichkeiten Ausführungsumgebung, Modell, Ordner, Agent und Optionen](images/sessions-start.webp)
+![Die Startseite mit Modell, Ordner und Optionen im Nachrichtenfeld](images/sessions-start.webp)
 
 Wenn die Sitzung nicht starten kann, steht auf ihrer Seite der Grund, und **Zurück zur Startseite** legt deine Nachricht (und alles, was du angehängt hast) wieder ins Feld.
 
@@ -34,11 +34,11 @@ Kurz nach dem Start bekommt die Sitzung ihren Titel: ein paar Worte dazu, worum 
 
 Während die Sitzung startet, kannst du eine weitere Nachricht schreiben und sie senden, sobald du bereit bist.
 
-Die Reihe unter dem Nachrichtenfeld enthält **Ausführungsumgebung**, **Modell**, **Ordner** (oder **Projekt**), **Agent** und am Ende **Optionen**. Auf dem Smartphone öffnet sich jede davon als Sheet vom unteren Bildschirmrand.
+Im Nachrichtenfeld wählst du **Modell** und **Ordner** oder **Projekt**. Am Desktop steht die Programmauswahl **Ausführungsumgebung** direkt vor **Modell**. Dieselbe Auswahl findest du auf allen Geräten auch unter **Optionen → Ausführungsumgebung**. Auf dem Smartphone öffnen sich diese Menüs vom unteren Bildschirmrand. Unter **Optionen** findest du außerdem **Agent**, **Aufwand**, **Berechtigungen** und die weiteren Einstellungen.
 
 ### Den Agenten und sein Modell wählen
 
-**Ausführungsumgebung** listet alle Programme auf, die du nutzen kannst, nebeneinander:
+Unter **Optionen → Ausführungsumgebung** findest du die Programme, die du nutzen kannst, und wählst, wo sie laufen.
 
 - **Claude Code**: der Agent von Anthropic, mit einem Claude-Tarif oder einem API-Key.
 - **Codex**: der Agent von OpenAI, mit einem ChatGPT-Tarif oder einem API-Key.
@@ -89,7 +89,7 @@ Ob eine Sitzung standardmäßig einen neuen Aufgabenordner bekommt, hängt vom A
 
 ### Einen Agenten wählen
 
-**Agent** legt fest, als wer die Sitzung arbeitet:
+Unter **Optionen → Agent** legst du fest, als wer die Sitzung arbeitet:
 
 - **Allgemein** (bis du einen anderen wählst; in einem Projekt mit eigenem Agenten dieser Agent).
 - **Forscher**, **Schriftsteller**, **Programmierer**, **Nachhilfelehrer**, **Planer**, **Analyst** oder **App builder**.
@@ -101,7 +101,7 @@ Zeige auf einen, um zu lesen, was er tut und welches Programm und Modell er verw
 
 **Optionen** enthält den Rest. Der zugehörige Chip zeigt „Optionen“ oder nennt, was du abweichend vom Üblichen eingestellt hast, etwa „Hoch Aufwand · Plan · $5.00 Limit“. Auf einem Computer endet das Menü mit einem Hinweis: Mit Shift+Tab im Nachrichtenfeld wechselst du die Berechtigungen.
 
-![Das Menü „Optionen“ auf der Startseite: Aufwand, Berechtigungen, Vertraulich, Memory, Ausgabenlimit, Schwarm, Ziel, Forschung und Arena](images/sessions-options.webp)
+![Das Menü „Optionen“ auf der Startseite mit Ausführungsumgebung, Agent, Aufwand, Berechtigungen und weiteren Einstellungen](images/sessions-options.webp)
 
 - **Aufwand**: wie intensiv das Modell nachdenkt.
   - **Standard** verwendet den Wert des Modells selbst, danach folgen die Stufen, die das Modell anbietet: **Niedrig** (schnelles, leichtes Nachdenken), **Mittel** (ausgewogen), **Hoch** (tieferes Nachdenken), **Xhigh** (besonders tiefes Nachdenken), **Max** (maximales Nachdenken) und bei einigen Modellen **Minimal**, **Keine** oder **Ultra**.
@@ -244,12 +244,12 @@ Was du aus der Sitzung kopierst oder von anderswo selbst öffnest oder sendest (
 
 ### Dateien anhängen, auf Dateien verweisen, Befehle nutzen
 
-- **Dateien anhängen** (das **+** links in der unteren Zeile des Eingabefelds), Dateien auf das Nachrichtenfeld ziehen oder Bilder und Dateien dort einfügen.
+- Wähle **Dateien anhängen** im Menü **+** links im Nachrichtenfeld. Ist keine Bildschirmaufnahme möglich, öffnet die Schaltfläche direkt die Dateiauswahl. Du kannst Dateien auch in das Nachrichtenfeld ziehen oder einfügen.
   - Eine Nachricht kann bis zu 25 MB an Dateien enthalten.
   - Bilder (PNG, JPEG, GIF, WebP) gehen als Bilder an das Modell, bis zu 8 pro Nachricht; andere Dateien (bis zu 20) werden auf diesem Computer gespeichert und am Ende deiner Nachricht aufgelistet, damit der Agent sie öffnet.
   - Entferne eine Datei vor dem Senden mit dem ×.
   - Angehängte Dateien warten im Feld, bis du sie sendest, auch wenn du zu einer anderen Seite wechselst (beim Neuladen der Seite werden sie entfernt).
-- **Screenshot anhängen** (im selben **+**-Menü, auf Computern; wo der Browser keinen aufnehmen kann, ist das **+** eine Büroklammer, mit der du Dateien anhängst): Dein Browser fragt, welchen Bildschirm, welches Fenster oder welchen Tab du teilen möchtest, und ein Bild davon wird angehängt.
+- **Screenshot anhängen** findest du im Menü **+**, wenn Bildschirmaufnahmen möglich sind. Wähle einen Bildschirm, ein Fenster oder einen Tab, wenn der Browser danach fragt.
 - **@**: Tippe @ und einen Teil eines Dateinamens, um passende Dateien im Ordner aufzulisten; mit ↑ ↓ wechselst du die Auswahl, mit Enter oder Tab fügst du die Datei ein, mit Esc schließt du die Liste.
 - **/**: Ganz am Anfang der Nachricht listet / die Befehle und Skills des Agenten (von Claude Code) auf, jeweils mit einer Erklärung.
 - **&**: Tippe & und einen Teil des Titels einer Sitzung, um die Nachricht auch an andere Sitzungen zu richten; siehe [Mit & andere Sitzungen ansprechen](#address-other-sessions-with-).
@@ -298,14 +298,19 @@ Das Feld leert sich, wenn die Sitzung startet: Während der Agent loslegt, läuf
 
 ## Der Arbeit in einer Sitzung folgen
 
+Wähle in der Seitenleiste eine Sitzung aus, um die Unterhaltung zu öffnen. Auf dem Handy öffnest du zuerst **Menü**. Du kannst zwischen Sitzungen wechseln, während ein Agent arbeitet. Jede Unterhaltung behält ihren eigenen Entwurf.
+
+Um eine Sitzung zu finden, klappe ihr Projekt in der Seitenleiste auf oder wähle **Sitzungen filtern und gruppieren**. Anfragen aus mehreren Sitzungen beantwortest du im **Posteingang**.
+
 ### Die Kopfzeile
 
-Oben in einer Sitzung siehst du ihr Symbol und ihren Titel, ihren Status und den Ort, an dem sie arbeitet.
+Die Kopfzeile zeigt Symbol, Titel, Status und Ordner der Sitzung. Dort steht auch der Name des Programms, in dem die Sitzung läuft, etwa Claude Code oder Codex.
 
 ![Die Kopfzeile einer abgeschlossenen Sitzung: ihr Status mit den geänderten Dateien, der Ordner, der Branch und das Modell, Fortsetzen, Details mit den hinzugefügten und entfernten Zeilen und das Menü](images/sessions-header.webp)
 
 - **Das Symbol des Agenten und der Titel** (Doppelklick zum Umbenennen) und ein Schloss für eine [vertrauliche Sitzung](#keep-a-session-confidential).
 - **Ein Status**: **Arbeitet**, **Braucht dich**, **Bereit**, **Wird gestartet**, **Memory wird erstellt**, **Anhalten** oder „In VS Code öffnen“ bei einer Sitzung, die anderswo läuft. Zeige darauf, um zu sehen, was als Nächstes zu tun ist.
+  - **Bereit** erscheint erst, wenn der Agent, seine Befehle und Hintergrundjobs fertig sind. Solange Hydor Antworten von Subagenten zustellt oder der Agent Nachrichten aus der Warteschlange bearbeitet, bleibt die Sitzung aktiv. Zurückgehaltene Nachrichten und Jobs unter **Server** zählen dabei nicht mit.
   - Sobald ihr Agent nicht mehr läuft, sagt der Status, wie die Arbeit geendet hat.
   - **Fertig**: Ihre letzte Runde wurde abgeschlossen (mit „· 2 Dateien erstellt“ oder „· 3 Dateien geändert“, wenn Dateien erstellt oder geändert wurden).
   - **Angehalten**: Du hast sie gestoppt, oder sie wurde unterbrochen, bevor sie fertig war.
@@ -438,6 +443,7 @@ Agenten schreiben ihre Antworten für diese App, nicht für ein Terminal, daher 
   - Solange die Antwort noch geschrieben wird, baut es sich an Ort und Stelle auf („Schreibt …“, bis es etwas zu zeigen hat), und es wird lebendig, sobald es vollständig ist.
 - **Bilder**: Fotos aus dem Web (ein Ort, ein Produkt, eine Pflanze, ein Kunstwerk) und Bilder auf diesem Computer, passend in die Antwort eingefügt.
   - Klicke auf eines, um es groß zu sehen; dort öffnet **Bearbeiten** es im Bildeditor ([Bilder und Videos bearbeiten](/guide/library#edit-pictures-and-videos)).
+  - Wähle in einer Unterhaltung **Markieren**, um auf dem Bild zu zeichnen. **Zur Nachricht hinzufügen** legt eine markierte Kopie und Notizen in deinen Entwurf. Prüfe ihn vor dem Senden. Das Original bleibt unverändert.
   - Mehrere Bilder in einer Reihe werden als Raster angezeigt, jedes mit seiner Beschreibung darunter: zwei nebeneinander, vier zwei mal zwei, mehr drei pro Reihe (zwei auf einem Smartphone). Klicke auf eines der Bilder einer Antwort, und der Viewer enthält alle, mit Pfeilen, um von einem zum nächsten zu gehen.
   - Screenshots einer App oder einer Seite kommen stattdessen als eine einzige Karte, die du neben der Unterhaltung prüfst ([Änderungen eines Agenten an einer Web-App prüfen](/guide/files-git#review-an-agents-changes-to-a-web-app)).
   - Bilder aus dem Web laufen über den Server dieser App, sodass die Website, die sie hat, deinen Browser nie sieht. Ein Bild, das sich nicht laden lässt, wird als Link darauf angezeigt.
@@ -556,7 +562,7 @@ Klicke auf einen beliebigen Schritt, um ihn zu öffnen. Was du siehst, hängt vo
 - **Ein Befehl**: der Befehl, der Ordner, in dem er lief, sein Exit-Code und wie lange er gedauert hat, eine Kopieren-Schaltfläche und seine Ausgabe (**Vollständige Ausgabe laden**, wenn sie gekürzt wurde).
   - Eine fehlgeschlagene Prüfung listet zuerst auf, was fehlgeschlagen ist, bis zu acht Einträge und dann „3 mehr“ (Tests nach Namen, Typ- und Lint-Fehler nach Datei und Zeile). Klicke einen an, um die Ausgabe zu seiner Zeile zu scrollen und sie kurz zu markieren.
 - **Eine Dateiänderung**: der Diff (**Vollständigen Diff laden**, wenn er gekürzt wurde).
-- **Eine gelesene Datei**: ein Link zur Datei und das, was gelesen wurde.
+- **Eine gelesene Datei**: ein Link zur Datei und das, was gelesen wurde. Öffnest du einen Leseschritt für ein Bild, siehst du die Datei in ihrem jetzigen Zustand. Klicke auf das Bild, um es zu vergrößern.
 - **Eine Webseite**: ihre Adresse und das, was von ihr gelesen wurde.
 - **Eine an einen Subagent erteilte Aufgabe**: **Aufgabe erteilt** und das, was zurückkam.
 - **Alles andere**: was der Agent gesendet hat und was zurückkam.
@@ -573,17 +579,19 @@ Manche Arbeit läuft neben der Unterhaltung und wird zusammen mit den Subagenten
 
 Eine Sitzung kann einen **Plan** haben: die Schritte der Arbeit, jeweils mit einem Status (**Zu tun**, **Arbeitet**, **Fertig**, **Braucht dich** oder **Fehlgeschlagen**), einer Notiz, wo sie hilft, und den früheren Versionen des Plans. Er erscheint über der Unterhaltung, auf eine Zeile eingeklappt („Plan · 3 von 7 erledigt“, mit dem Schritt, an dem der Agent gerade arbeitet), und öffnet sich mit einem Klick auf seine Schritte. Öffne ihn über das Menü (⋯) der Sitzung → **Plan hinzufügen** oder **Plan anzeigen**.
 
-![Der geöffnete Plan über der Unterhaltung: fünf Schritte mit ihren Status, ein Feld zum Hinzufügen eines Schritts und die Schaltflächen für frühere Versionen und zum Leeren des Plans](images/sessions-plan.webp)
+Öffne **Plan**, um zu sehen, woran der Agent gerade arbeitet, welche Schritte deine Aufmerksamkeit brauchen und was als Nächstes ansteht. Unter **Abgeschlossen** siehst du alle Schritte in ihrer ursprünglichen Reihenfolge. Unter **Notizen** findest du die Notizen zum Plan, die neuesten zuerst. Beide Bereiche sind anfangs eingeklappt, damit Platz für die Unterhaltung bleibt.
 
-Der Agent muss dafür nichts Neues tun. Die To-do-Liste von Claude Code und die Plan-Updates von Codex werden in den Plan übernommen, während der Agent sie schreibt, und jeder Agent kann ihn außerdem mit seinen eigenen Werkzeugen lesen und schreiben (`plan_get`, `plan_set`, `plan_step` und `plan_note`).
+![Der geöffnete Plan mit dem hervorgehobenen aktuellen Schritt, den nächsten Schritten und der Anzahl der abgeschlossenen Schritte](images/sessions-plan.webp)
+
+Der Agent muss dafür nichts Neues tun. Die To-do-Liste von Claude Code und die Plan-Updates von Codex und Antigravity CLI werden in den Plan übernommen, während der Agent sie schreibt, und jeder Agent kann ihn außerdem mit seinen eigenen Werkzeugen lesen und schreiben (`plan_get`, `plan_set`, `plan_step` und `plan_note`).
 
 Die App speichert den Plan in ihrer eigenen Datenbank, außerhalb der Unterhaltung. So übersteht er eine Komprimierung, einen Neustart und den Wechsel zu einem anderen Konto, und ein [Fork](#fork-a-session) erhält eine Kopie davon.
 
 Du kannst ihn auch selbst ändern:
 
 - **Die Schritte bearbeiten**: Gib unter **Schritt hinzufügen** einen Schritt ein und drücke die Eingabetaste.
-  - Klicke auf den Text eines Schritts, um ihn umzuformulieren, auf seine runde Markierung, um einen anderen Status zu wählen, verschiebe ihn mit den Pfeilen, füge ihm mit **+** eine Notiz hinzu oder entferne ihn mit **×**.
-  - Die Pfeile, **+** und **×** erscheinen, wenn du auf einen Schritt zeigst (auf dem Smartphone immer).
+  - Klicke auf den Text eines Schritts, um ihn zu ändern, oder auf die runde Markierung, um einen anderen Status zu wählen.
+  - Öffne neben dem Schritt **Weitere Aktionen** (⋯), um eine Notiz hinzuzufügen oder zu bearbeiten, den Schritt zu verschieben oder ihn zu entfernen. Wenn du einen Schritt verschiebst, siehst du den ganzen Plan und damit auch die neue Position des Schritts.
 - **Frühere Versionen**: Die Uhr-Schaltfläche listet auf, was sich geändert hat, wer es geändert hat und wann; mit **Dorthin zurückgehen** stellst du eine Version wieder her (als neue Version). Jede Änderung von dir oder vom Agenten erzeugt eine, und die letzten 60 werden behalten. Die Papierkorb-Schaltfläche leert den Plan.
 - **Den Agenten erreichen**: Was du änderst, erreicht den Agenten mit deiner nächsten Nachricht, als kurze Notiz, die sagt, was sich geändert hat und was der Plan jetzt enthält; bis dahin steht im Plan „Deine Änderungen erreichen den Agenten mit deiner nächsten Nachricht“.
   - Schreibt der Agent seine To-do-Liste aus der Zeit vor deiner Änderung, bleiben deine Änderungen bestehen, und `plan_set` zeigt ihm zuerst deine Version, statt sie zu überschreiben.
@@ -756,7 +764,7 @@ Du kannst tippen, während ein Durchlauf läuft. Was die Eingabetaste dann bewir
 - **In laufenden Durchlauf senden** (Standard): Die Eingabetaste fügt deine Nachricht dem laufenden Durchlauf hinzu, sodass der Agent sie sofort berücksichtigt. Mit Strg+Eingabe (⌘Eingabe auf dem Mac) kommt sie stattdessen in die Warteschlange.
 - **Auf Ende warten**: Die Eingabetaste stellt deine Nachricht in die Warteschlange, damit sie am Ende des Durchlaufs rausgeht. Mit Strg+Eingabe wird sie stattdessen dem Durchlauf hinzugefügt.
 
-Das Nachrichtenfeld zeigt, was gilt: „Nachfrage in den laufenden Durchlauf senden“ oder „Nachricht für das Ende dieses Durchlaufs einreihen“. Auf einem Touchscreen tut die Senden-Schaltfläche, was die Eingabetaste täte.
+Im Nachrichtenfeld steht „Nachricht jetzt senden“ oder „Nachricht vormerken“. Auf einem Touchscreen tut die Senden-Schaltfläche, was die Eingabetaste täte.
 
 Jeder Agent unterstützt es, sich einem laufenden Durchlauf anzuschließen, sowohl bei Nachfragen, die während der Arbeit gesendet werden, als auch bei **Jetzt senden** für eine Nachricht in der Warteschlange:
 
@@ -769,18 +777,20 @@ Eine Nachricht, die während der Arbeit des Agenten hineinging, zeigt darunter �
 
 ## Die Warteschlange verwalten
 
-Nachrichten in der Warteschlange warten über dem Nachrichtenfeld, in der Reihenfolge ihres Versands nummeriert; eine, die du einreihst, erscheint dort in dem Moment, in dem du sie sendest. Jedes Mal, wenn ein Durchlauf endet, geht von selbst eine hinaus.
+Die **Nachrichtenwarteschlange** über dem Nachrichtenfeld ist zunächst eingeklappt. Die Kopfzeile zeigt, wie viele Nachrichten warten und wann sie gesendet werden. Du siehst auch eine Vorschau der nächsten Nachricht. Tippe darauf, um alle Nachrichten zu sehen. Öffnest du die Warteschlange, klappt **Hintergrundarbeit** zu und umgekehrt.
 
-![Zwei Nachrichten in der Warteschlange über dem Nachrichtenfeld, jeweils mit ihrer Nummer, einem Griff zum Ziehen und den Schaltflächen Jetzt senden, Bearbeiten und Entfernen](images/sessions-queue.webp)
+Bei einer Nachricht aus einer anderen Sitzung siehst du den Absender und eine Vorschau. Wähle die Vorschau aus, um die ganze Nachricht zu lesen. Du kannst eine Nachricht von einem anderen Agenten senden oder aus der Warteschlange entfernen. Bearbeiten kannst du nur deine eigenen Nachrichten.
 
-- Ziehe eine Nachricht an ihrem Griff, um die Reihenfolge zu ändern.
-- **Jetzt senden** (der Pfeil): sendet sie sofort in den laufenden Durchlauf.
-- **Bearbeiten** (der Stift): ändere ihren Text, entferne Anhänge oder füge weitere hinzu (**Anhängen** oder Dateien einfügen bzw. ablegen). Eingabe speichert, Esc bricht ab.
-- **Entfernen** (der Mülleimer): nimmt sie aus der Warteschlange; ihre Anhänge werden gelöscht.
+![Die Nachrichtenwarteschlange über dem Nachrichtenfeld zeigt, wie viele Nachrichten warten und welche als Nächstes gesendet wird](images/sessions-queue.webp)
+
+- Wenn die Warteschlange nicht pausiert ist, wird die nächste Nachricht am Ende des Durchlaufs automatisch gesendet. Warten mehrere, zeigen die Nummern die Reihenfolge an. Ziehe eine Nachricht am Griff, um die Reihenfolge zu ändern.
+- **Jetzt senden** sendet nur diese Nachricht. Arbeitet der Agent gerade, erhält er sie im aktuellen Durchlauf. Ist die Warteschlange pausiert, bleiben die übrigen Nachrichten pausiert.
+- Wähle in der Zeile deiner Nachricht **⋯ → Bearbeiten**, um den Text zu ändern oder Anhänge zu entfernen. Neue Dateien kannst du über **Anhängen** hinzufügen, einfügen oder ins Feld ziehen. Die Eingabetaste speichert, Esc bricht ab.
+- **⋯ → Entfernen** nimmt die Nachricht aus der Warteschlange und löscht ihre Anhänge.
 - Die Antwort eines Hydor-Subagenten wartet nicht auf das Ende des Durchlaufs, wenn der Agent sie während der Arbeit aufnehmen kann ([So kommen Antworten zurück](/guide/research#how-replies-come-back)).
   - Sie erscheint mit „goes in at the next step“, bis der Agent sie hat, und mit **Entfernen** holst du sie zurück (Codex gibt sie nicht zurück).
   - Antworten, die auf das Ende des Durchlaufs warten, gehen gemeinsam in einer Nachricht hinaus.
-- Wenn du den Agenten stoppst oder die App neu startet, pausiert die Warteschlange: „The queue is paused (the agent was stopped, or the server restarted).“ Mit **Fortsetzen** gehen die Nachrichten wieder hinaus, sobald der Agent frei wird.
+- Wenn du den Agenten stoppst oder die App neu startet, steht in der Kopfzeile **Pausiert**. Mit **Warteschlange fortsetzen** werden die Nachrichten der Reihe nach gesendet, sobald der Agent wieder frei ist.
   - Nachrichten, die Agenten einander senden (die Nachrichten einer Sitzung an ihre Hydor-Subagenten und deren Antworten), pausieren bei einem Neustart nicht: Arbeitet der Agent, auf den sie warten, noch, geht eine Antwort in seinen Durchlauf, und die anderen gehen hinaus, wenn der Durchlauf endet.
   - Auch ein erreichtes **Ausgabenlimit** hält die Warteschlange an; wenn du das Limit erhöhst, geht es weiter.
 
@@ -815,7 +825,7 @@ Diese Nachrichten stehen auch unter [Einstellungen → Geplante Aufgaben](/setti
 
 Das Nachrichtenfeld einer Sitzung hat den **Agent** der Startseite und seine drei Auswahlen **Modell**, **Aufwand** und **Berechtigungen** in einem Chip neben dem **+** (es öffnet **Optionen**, auf dem Handy ein Sheet von unten). Der Chip nennt den Agenten und das Modell sowie Aufwand und Berechtigungen, wenn sie vom Üblichen abweichen; er wird gelb, solange der Agent alles ohne Nachfrage tun darf (**Bypass** oder **Voller Zugriff** bei Codex).
 
-Darunter stehen die übrigen Optionen der Startseite für diese Sitzung, in derselben Reihenfolge:
+Darunter findest du weitere Einstellungen für die Sitzung.
 
 - **Konto**: Ein anderes Konto übernimmt die Sitzung ab deiner nächsten Nachricht; wird angezeigt, wenn der Agent zwei oder mehr Konten hat.
 - **Vertraulich** und **Arena**: werden so angezeigt, wie sie sind. Beide werden beim Start einer Sitzung gewählt, und ein Klick sagt, wie du die andere Variante bekommst.
@@ -867,10 +877,12 @@ Drücke Strg+F (⌘F) in einer Sitzung. **In dieser Sitzung suchen** durchsucht 
 
 ## Das Details-Panel: Änderungen, Befehle und Infos
 
-**Details** in der Kopfzeile öffnet ein Panel mit drei Tabs. Auf einem breiten Bildschirm liegt es neben der Unterhaltung und bleibt offen, wenn du zwischen Sitzungen wechselst; auf einem schmaleren schiebt es sich über die Seite; auf einem Smartphone öffnet es sich nur, wenn du es aufrufst.
+Mit **Details** in der Kopfzeile öffnest du ein Panel mit fünf Tabs. Auf einem breiten Bildschirm liegt es neben der Unterhaltung und bleibt offen, wenn du zwischen Sitzungen wechselst. Auf einem schmaleren Bildschirm schiebt es sich über die Seite. Auf dem Smartphone öffnet es sich nur, wenn du es aufrufst.
 
 ![Der Tab „Infos“ des Details-Panels: der Agent, Status, Ordner, Branch und Modell, wann die Sitzung gestartet wurde, ihre Aktivität, Tokens, Ausgabegeschwindigkeit und wo sie gestartet wurde](images/sessions-details.webp)
 
+- Unter **Ausgabe** kannst du Dateien und Seiten aus der Sitzung öffnen.
+- **Aktivität** zeigt die letzten Nachrichten und Aktionen, die neuesten zuerst.
 - **Änderungen**: jede Datei, die die Sitzung geändert hat, die am stärksten geänderten zuerst, mit hinzugefügten und entfernten Zeilen. Klicke auf eine Datei, um den Diff jeder Bearbeitung zu sehen; mit **Öffnen** öffnest du die Datei.
 - **Befehle**: jeder Shell-Befehl, den der Agent ausgeführt hat, die neuesten zuerst, mit den Filtern **Alle**, **Fehlgeschlagen** und **Hintergrund**. Klicke auf einen Befehl, um seine Ausgabe zu sehen.
 - **Infos**: die Fakten zur Sitzung.
@@ -916,7 +928,7 @@ Nachdem der Turn vorbei ist, bleibt die Schaltfläche „Stoppen“ mit ihrem Ri
 
 Zeige auf „Stoppen“, um zu sehen, was es stoppt: „Stoppt diesen Turn, 2 Subagents und 1 Hintergrundaufgabe“ oder „Stoppt 2 Subagents“. Es stoppt all das auf einmal: den Turn, jeden laufenden Subagent und jede laufende Hintergrundaufgabe sowie die, die diese wiederum gestartet haben.
 
-- Ein auf diese Weise gestoppter Hydor-Subagent meldet sich nicht bei seinem übergeordneten Agenten zurück, und ein Bericht, der schon unterwegs war, wartet in der pausierten Warteschlange des übergeordneten Agenten, statt ihn aufzuwecken; drücke **Fortsetzen**, um die Warteschlange freizugeben.
+- Ein so gestoppter Hydor-Subagent meldet sich nicht bei seinem übergeordneten Agenten zurück. Ein Bericht, der schon unterwegs war, wartet in dessen pausierter Warteschlange, statt ihn aufzuwecken. Mit **Warteschlange fortsetzen** gibst du ihn frei.
 - Jobs, die die Sitzung gestartet hat (mit dem Befehl `job` oder durch Läufe von Experimenten), und Arbeit, die ihr Agent von selbst weiterlaufen ließ (Hydor findet sie selbst), halten sie bei der Arbeit, bis sie enden: Ihre Zeile in der Seitenleiste lautet „Wartet auf 2 Jobs · Schritt 1200/5000 · noch 6 Min.“ (oder „Wartet auf 3 Läufe · nDCG@10 0.412 ↑ · noch 38 Min.“) und „Arbeitet · 1 im Hintergrund“, wenn auch ein eigener Befehl läuft. „Stoppen“ stoppt sie nicht und erscheint deshalb für sie allein nicht: Stoppe sie unter **Jobs**.
 
 Was du tun kannst:
@@ -1208,13 +1220,14 @@ Siehe [Umbenennen, anheften, zurückstellen, abschließen, archivieren oder lös
 
 ### Das Arbeits-Tray
 
-Das Arbeits-Tray über dem Nachrichtenfeld heißt **Subagenten und Aufgaben**. Es zeigt, was dich braucht, was läuft oder wartet, was inaktiv ist und was fertig oder fehlgeschlagen ist.
+Unter **Hintergrundarbeit** über dem Nachrichtenfeld siehst du, wie viele Vorgänge laufen, warten oder fehlgeschlagen sind. Als wartend zählen Jobs in der Warteschlange und Subagenten, die auf eine andere Sitzung, einen Job oder eine Antwort warten.
 
-- Klappe es auf. Subagenten, die dich brauchen oder auf Abhängigkeiten warten, stehen vor laufender und abgeschlossener Arbeit. Eine ruhende Hydor-Sitzung zeigt **Inaktiv**, wenn kein Ergebnis erfasst ist und nichts mehr aussteht. **Fertig** bedeutet, dass ein Durchgang abgeschlossen ist und keine Abhängigkeiten ausstehen.
+- Tippe auf die Kopfzeile, um die Einträge nach Status gruppiert zu sehen. Oben steht, was dich braucht und was fehlgeschlagen ist. Tippe auf eine Gruppe, um sie auf- oder zuzuklappen. Eine ruhende Hydor-Sitzung zeigt **Inaktiv**, wenn kein Ergebnis erfasst ist und nichts mehr aussteht. **Fertig** bedeutet, dass ein Durchlauf abgeschlossen ist und keine Abhängigkeiten ausstehen.
 - Tippe auf einen Subagenten, um seine Sitzung zu öffnen, oder auf eine Aufgabe oder einen Job, um ihre Ausgabe zu sehen.
 - Öffne einen verlinkten Grund, um die Sitzung zu sehen, die deine Antwort braucht, den laufenden Job oder die Sitzung, deren Antwort aussteht. Bei einer fehlenden Abhängigkeit ist kein Eintrag verfügbar. Bei einer veralteten Abhängigkeit fehlt ein brauchbares Ergebnis und es ist unklar, wie sie weitergehen kann, etwa wenn eine andere Sitzung ihren Durchgang ohne Antwort beendet hat. Eine zyklische Abhängigkeit führt zu einer bereits wartenden Sitzung in der Kette zurück.
-- Wo eine Zeile **Stoppen** anbietet, stoppt es diesen Subagenten oder diese Aufgabe. Beim Stoppen einer Aufgabe wird zuerst nachgefragt. Einen Job stoppst du über sein Menü. **Alle stoppen** stoppt den Durchgang, die Subagenten und die Hintergrundaufgaben.
-- Fertige und gestoppte Arbeit wird unter einer Zahl eingeklappt, solange andere Arbeit da ist. Bleibt nur fertige Arbeit übrig, zeigt das geöffnete Tray ihre Zeilen direkt.
+- Mit **Stoppen** in einer Zeile stoppst du den jeweiligen Subagenten oder die Aufgabe, sofern die Schaltfläche verfügbar ist. Bei Aufgaben wirst du vorher um Bestätigung gebeten. Einen Job stoppst du über sein eigenes Menü.
+- Wähle neben **Hintergrundarbeit** den Eintrag **⋯ → Alle stoppen** und bestätige. Damit stoppst du den aktuellen Durchlauf, die Subagenten und alle Aufgaben, die Hydor stoppen kann. Nachrichten in der Warteschlange werden pausiert. Jobs laufen weiter.
+- Solange noch etwas läuft oder wartet, sind inaktive, fertige und gestoppte Einträge zunächst eingeklappt. Andernfalls siehst du die Zeilen beim Öffnen des Trays direkt.
 - Eine Sitzung, die in VS Code oder einem Terminal geöffnet ist, listet ihre Aufgaben im Tray auf, kann sie aber nicht stoppen.
 - Mitglieder von Schwärmen und Kampagnen werden auf ihrem Board angezeigt, nicht hier.
 
@@ -1286,7 +1299,7 @@ Beim Start einer Sitzung in einem Git-Projekt erhält der Agent zusätzlich zur 
 
 - **Jederzeit abrufbar**: Agenten haben außerdem ein Tool `sessions_at_work`, das auf Anfrage dieselbe Rangliste liefert. Es nimmt ein paar Suchwörter, alle Projekte statt nur dieses, wie viele Stunden zurückgeschaut werden soll (1 bis 48, standardmäßig 3), wie viele Sitzungen angezeigt werden sollen (standardmäßig 10, höchstens 25) oder eine einzelne Sitzung im Detail: ihren Plan, ihre Anfragen und die Dateien, die sie in den letzten 24 Stunden geändert hat.
 - **Eine Warnung vor einer Kollision**: Wenn ein Agent eine Datei ändert, die eine andere arbeitende Sitzung geändert und nicht committet hat, wird er gewarnt. Claude Code hört es direkt vor der Änderung, Custom mit der Antwort auf die Änderung, und Codex und andere Agenten mit ihrem nächsten Schritt, der Hydor aufruft, oder mit der nächsten Nachricht. Jede Datei und jede andere Sitzung wird nur einmal gemeldet, und die Änderung wird nie blockiert.
-- **Wer ausgelassen wird**: Von einer [vertraulichen Sitzung](#keep-a-session-confidential) erfährt nie jemand, und ebenso wenig von Sitzungen anderer Personen. Die eigenen Hydor-Subagenten einer Sitzung und ihr Leiter werden ausgelassen (ihre Subagenten deckt das Arbeits-Tray **Subagenten und Aufgaben** und `child_sessions` ab), aber andere Subagenten desselben Leiters sind enthalten, da sie einen Checkout teilen.
+- **Wer ausgelassen wird**: Von einer [vertraulichen Sitzung](#keep-a-session-confidential) erfährt nie jemand, und ebenso wenig von Sitzungen anderer Personen. Die eigenen Hydor-Subagenten einer Sitzung und ihr Leiter werden ausgelassen (ihre Subagenten deckt das Arbeits-Tray **Hintergrundarbeit** und `child_sessions` ab), aber andere Subagenten desselben Leiters sind enthalten, da sie einen Checkout teilen.
 - **Immer aktiv**: Dafür gibt es keine Einstellung.
 
 ## Alles im Menü der Sitzung
@@ -1352,6 +1365,10 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 
 ## Einen Agenten fragen
 
+- „Wie hänge ich einen Screenshot an eine neue Sitzung an?“
+- „Wie kann ich das Bild ansehen, das Antigravity CLI gelesen hat?“
+- „Was steht in diesem Plan noch aus und bei welchen Schritten ist meine Mithilfe gefragt?“
+- „Wie öffne ich von einer Anfrage im Posteingang aus die zugehörige Unterhaltung?“
 - „Starte eine Claude-Code-Sitzung in ~/code/blog in einem neuen Worktree, die einen RSS-Feed hinzufügt, mit einem Ausgabenlimit von 5 $."
 - „Frag mich, wenn diese Sitzung 2 $ ausgegeben hat, und noch einmal bei 4 $."
 - „Welche Sitzungen sind seit heute Morgen fertig geworden? Schließe die abgeschlossenen ab und archiviere die von letzter Woche."
@@ -1379,7 +1396,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - „Frag diese Sitzung jeden Werktag um 9 nach dem Build-Status, bis Monatsende.“
 - „Welche Nachrichten warten in dieser Sitzung auf späteres Senden? Brich die vom Montag ab.“
 - „Was bedeutet der rotierende Ring am Stopp-Button?"
-- „Stoppe alles, was diese Sitzung gestartet hat: ihre Subagenten und ihre Hintergrundaufgaben."
+- „Wie sende ich nach ‚Alle stoppen‘ nur eine Nachricht aus der Warteschlange und lasse die übrigen pausiert?“
 - „Welcher Subagent braucht dich, und welche warten auf eine andere Sitzung oder einen Job?“
 - „Welche dieser Subagenten hat Hydor gestartet, und welche Claude Code?"
 - „Öffne den Subagenten, der die Tests geschrieben hat."
@@ -1407,6 +1424,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - „Zeig, warum die Attention-Gewichte sich zu 1 summieren, mit den Gleichungen und einem Zahlenbeispiel."
 - „Erstelle aus dem Tabellenblatt Sales in meiner Tabelle Shop-Zahlen ein Diagramm nach Monat, eine Linie pro Region, und halte es aktuell."
 - „Warum hat meine neue Sitzung gefragt, ob zuerst das Memory des Projekts aufgebaut werden soll, und was passiert, wenn ich „Jetzt starten“ wähle?"
+- „Warum steht meine Sitzung noch auf Arbeitet, nachdem der Agent geantwortet hat?“
 - „Kann ich in Hydor mitlesen, während eine Codex-Sitzung in VS Code läuft?"
 - „Sag meiner Codex-Sitzung, dass ihre Trainingsskripte jetzt in einem neuen Ordner liegen, und frag, ob ihre Jobs noch laufen.“
 - „Erstelle eine Regel für jede Sitzung: nie auf main in algoprog/hydor pushen."
@@ -1430,3 +1448,5 @@ Eine Sitzung arbeitet weiter, solange ihr Programm noch nicht abgeschlossene Bef
 - "Warum konnte diese Sitzung keine private Verbindung anlegen?"
 
 - "Warum meldet der Befehl dieser vertraulichen Sitzung keinen Netzwerkzugriff?"
+
+- “Wie zeichne ich auf diesem Screenshot und sende dir die Änderungen?”

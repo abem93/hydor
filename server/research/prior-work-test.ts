@@ -413,7 +413,8 @@ test('titles and abstracts are data to the model: the prompt says so, and nothin
 test('the tool: every agent has it with a note on when to use it, apps’ steps too; it answers in JSON', async () => {
   const tool = runTools(ctx).find((t) => t.name === 'prior_work')!;
   assert.match(tool.description, /before pursuing a research idea, and again before calling a result new/);
-  assert.deepEqual(Object.keys((tool.inputSchema as { properties: object }).properties), ['idea', 'field', 'since', 'limit']);
+  assert.deepEqual(Object.keys((tool.inputSchema as { properties: object }).properties), ['title', 'idea', 'field', 'since', 'limit']);
+  assert.deepEqual((tool.inputSchema as { required: string[] }).required, ['idea']);
   const step = runTools({ ...ctx, step: true }).find((t) => t.name === 'prior_work')!;
   assert.ok('queries' in (step.inputSchema as { properties: object }).properties);
   assert.ok(STEP_TOOLS.includes('prior_work') && !STEP_ONLY_TOOLS.includes('prior_work'));

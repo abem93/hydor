@@ -87,8 +87,8 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, sessio
         await p.click(button('Change'), { wait: 700 });
         await p.park();
         await sleep(400);
-        const pace = `js:[...document.querySelectorAll('label, div, span, p')].find((e) => e.textContent.trim() === 'Let me choose before it plans')`;
-        return p.shot(ctx.file, { clip: await around(p, [pace, button('Run')], 16) });
+        const options = tab('More options');
+        return p.shot(ctx.file, { clip: await around(p, [options, button('Run')], 16) });
       },
     },
     // An agent ran the Trip planner for you in a session: its card under the reply.

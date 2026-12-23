@@ -14,14 +14,14 @@ En la versión candidata de Tauri, las notificaciones usan el Centro de notifica
 
 ## Abrir la bandeja de entrada
 
-La bandeja de entrada es el icono **Bandeja de entrada** de la barra de iconos, con el símbolo de una bandeja, justo debajo de **Experimentos** y con **Búsqueda** debajo (se quedan ahí aunque arrastres los demás iconos). Un número en su esquina indica cuántas cosas esperan algo de ti. [Abrir la bandeja de entrada](/inbox).
+En la computadora, busca **Bandeja de entrada** en la barra de iconos. El icono de la bandeja se queda justo debajo de las secciones aunque cambies su orden. Un número en su esquina indica cuántas cosas esperan algo de ti. [Abrir la bandeja de entrada](/inbox).
 
 - **En un teléfono**, abre primero la barra lateral con **Menú** (≡): el botón está en la parte superior del panel.
 - **Desde el cuadro de búsqueda**: escribe "bandeja de entrada" (Ctrl+K, ⌘K en Mac).
 
-Su encabezado indica cuántas cosas esperan algo de ti ("3 esperan algo de ti"). Las más recientes aparecen arriba. La lista se actualiza sola cuando las sesiones empiezan o dejan de esperar, y vuelve a comprobar cada pocos segundos mientras la miras. Cuando no hay nada pendiente, dice "No hay nada esperando algo de ti".
+En **Te necesita** puedes ver cuántas solicitudes quedan pendientes. La lista se actualiza cada pocos segundos. Elige un proyecto en **Proyectos** y luego un tipo, como **Preguntas**. Selecciona una solicitud para leerla junto a la lista y responder ahí mismo si la tarjeta te da esa opción. En el teléfono, elige un proyecto en **Filtros** y pulsa **Atrás** para volver a la lista. El **Historial** solo muestra las llamadas que enviaste o descartaste desde la **Bandeja de salida**.
 
-La página de inicio también muestra lo que espera tu respuesta, primero en **Mientras estabas fuera**, debajo del cuadro de mensajes, con lo que terminó y lo que se ejecutó solo desde tu última visita (consulta [Mientras estabas fuera](/guide/start#while-you-were-away)).
+En la página de inicio, **Mientras estabas fuera** aparece en la cabecera de **Sesiones recientes** y muestra qué espera tu respuesta, qué terminó y qué se ejecutó solo desde tu última visita (consulta [Mientras estabas fuera](/guide/start#while-you-were-away)).
 
 ## Qué aparece en la bandeja de entrada
 
@@ -371,7 +371,7 @@ Las aprobaciones de tus otras máquinas pueden responderse de la misma manera: l
 
 Los agentes pueden leer lo que está esperándote y enviar una notificación de prueba. No pueden responder por ti a las aprobaciones de otras sesiones. Algunas ideas para probar:
 
-- “¿Qué está esperándome ahora mismo? Lo más urgente primero.”
+- “¿Qué preguntas y solicitudes de aprobación tengo pendientes en mi proyecto Tesis?”
 - “¿Qué sesiones me piden una clave, y para qué?”
 - “¿Qué hay esperando en mi Bandeja de salida? Léeme los correos antes de que los envíe.”
 - “Resume lo que necesita de mí cada sesión que espera, en una línea cada una.”

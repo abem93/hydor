@@ -101,7 +101,7 @@ and it reads voice samples in any format (without it, WAV and MP3 only).
 
 ## The Mac app
 
-![The first page of the welcome tour: what should do the work, with the agents to pick from](guide/images/app-tour.webp)
+![Welcome to Hydor, with a glass Ω filled with water](guide/images/app-tour.webp)
 
 1. Download `Hydor-<version>-arm64-mac.dmg` (Apple silicon) or `…-x64-mac.dmg` (Intel) from the
    [Releases page](https://github.com/algoprog/hydor/releases/latest).
@@ -124,8 +124,9 @@ folder, the app offers to move itself to Applications, where it can update itsel
 
 The app runs the server inside it, with the Node.js and tmux that come with it, and shows Hydor in its own window.
 
-- **Closing the window** keeps it running, with its icon in the menu bar (**Open Hydor**, **Open in Browser**,
-  **Settings…**, **Quit Hydor**). Other devices reach it as they would any copy: see [Remote access](remote-access.md).
+- **Closing the window** leaves Hydor running in the Dock and menu bar. Click the Dock icon to reopen the window,
+  or right-click it and choose **Quit**. The menu bar still offers **Open Hydor**, **Open in Browser**, **Settings…**
+  and **Quit Hydor**. Other devices can still connect while Hydor is running (see [Remote access](remote-access.md)).
 - **At login.** It opens in the background when you log in (Settings → General → **Start when this computer starts**).
 - **Sleep.** While agents work, and from a few minutes before a scheduled task is due until it starts, it keeps the Mac
   from going to sleep by itself (Settings → General → **Keep the computer awake**); the screen may still turn off, and
@@ -531,7 +532,7 @@ The agents' programs keep up to date as well, however the app runs: once a day C
 others are brought to their newest version, the app's own copies with npm and yours with their own updater
 (`claude update`, `codex update`…), and a new version that does not work the way the sessions use it is undone.
 
-- Settings → Accounts → Agent programs has **Update now** and a switch to turn this off.
+- Settings → Accounts → Agent programs has **Update now** and a switch to turn this off. If a Codex update failed, use **Update now** to retry. Hydor checks the version of the executable it runs and installs the package for your platform even if npm normally skips optional dependencies.
 - The Docker image's Claude Code is left to the image (it sets `DISABLE_AUTOUPDATER=1`, and it is installed for all
   users).
 

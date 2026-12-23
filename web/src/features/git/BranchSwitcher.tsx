@@ -112,10 +112,12 @@ export function BranchSwitcher({ repo, apply, confirm }: { repo: GitRepoDetail; 
         onClick={() => setOpen((o) => !o)}
         disabled={busy}
         title={repo.branch ? 'Switch branch, or make a new one' : 'Not on a branch: pick one'}
-        className={cx('inline-flex h-7.5 max-w-[16rem] min-w-0 items-center gap-1.5 rounded-lg bg-bg-2 px-2.5 text-[13px] font-medium transition-colors hover:bg-bg-3 disabled:opacity-60', open && 'bg-bg-3')}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        className={cx('flex h-9 w-full min-w-0 items-center gap-2 rounded-lg border bg-bg px-2.5 text-left text-[13px] font-medium transition-colors hover:border-line-2 disabled:opacity-60 max-md:h-11', open ? 'border-accent' : 'border-line')}
       >
-        {busy ? <Throbber className="shrink-0" /> : <GitBranch size={14} className="shrink-0 text-fg-3" />}
-        <span translate="no" className="truncate">
+        {busy ? <Throbber className="shrink-0" /> : <GitBranch size={16} className="shrink-0 text-accent" />}
+        <span translate="no" title={repo.branch ?? undefined} className="flex-1 truncate">
           {repo.branch ?? (repo.head ? `Detached at ${short(repo.head)}` : 'No branch yet')}
         </span>
         <ChevronDown size={13} className="shrink-0 text-fg-3" />
@@ -133,7 +135,7 @@ export function BranchSwitcher({ repo, apply, confirm }: { repo: GitRepoDetail; 
             autoCorrect="off"
             placeholder="Find a branch, or name a new one"
             aria-label="Find a branch, or name a new one"
-            className="h-8.5 w-full rounded-lg bg-bg-2 pr-2.5 pl-8 text-[13px] outline-none placeholder:text-fg-3 max-sm:h-11 max-sm:text-[15px]"
+            className="h-8.5 w-full rounded-lg bg-bg-2 pr-2.5 pl-8 text-[13px] placeholder:text-fg-3 max-md:h-11 max-md:text-[16px]"
           />
         </div>
         {!data ? (

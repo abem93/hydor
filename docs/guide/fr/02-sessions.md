@@ -12,9 +12,9 @@ Hydor garde les sessions en cours accessibles même si le chemin de votre dossie
 
 ## Démarrer une session
 
-**Nouvelle session**, en haut de la barre latérale, ouvre la page de démarrage. Écrivez ce que vous voulez obtenir dans la zone de message, vérifiez la rangée de choix en dessous, puis appuyez sur Entrée (ou sur **Début** ; sur un téléphone, sur la flèche ronde). La page de la session s’ouvre aussitôt, avec votre message et l’agent déjà à l’œuvre (**En cours**).
+**Nouvelle session**, en haut de la barre latérale, ouvre la page de démarrage. Écrivez ce que vous voulez obtenir dans la zone de message, vérifiez les réglages dans la zone de message, puis appuyez sur Entrée (ou sur **Début** ; sur un téléphone, sur la flèche ronde). La page de la session s’ouvre aussitôt, avec votre message et l’agent déjà à l’œuvre (**En cours**).
 
-![La page de démarrage : la zone de message, et en dessous la rangée de choix Fonctionne avec, Modèle, Dossier, Agent et Options](images/sessions-start.webp)
+![La page d’accueil avec le modèle, le dossier et les options dans la zone de message](images/sessions-start.webp)
 
 Si la session ne peut pas démarrer, sa page en donne la raison, et **Retour à la page de démarrage** remet votre message (et ce que vous aviez joint) dans la zone de saisie.
 
@@ -34,11 +34,11 @@ Un instant après son démarrage, la session reçoit son titre : quelques mots r
 
 Pendant le démarrage de la session, vous pouvez préparer votre prochain message et l’envoyer quand il est prêt.
 
-La rangée sous la zone de message contient **Fonctionne avec**, **Modèle**, **Dossier** (ou **Projet**), **Agent** et, tout au bout, **Options**. Sur un téléphone, chacun s’ouvre dans une feuille qui monte du bas de l’écran.
+Dans la zone de message, choisissez le **Modèle** et le **Dossier** ou le **Projet**. Sur ordinateur, le sélecteur de programme **Fonctionne avec** se trouve juste avant **Modèle**. Le même choix se trouve aussi dans **Options → Fonctionne avec** sur tous les appareils. Sur téléphone, ces menus s’ouvrent depuis le bas de l’écran. Ouvrez les **Options** pour accéder à **Agent**, **Effort**, **Autorisations** et aux autres réglages.
 
 ### Choisir l’agent et son modèle
 
-**Fonctionne avec** liste côte à côte tous les programmes que vous pouvez utiliser :
+Sous **Options → Fonctionne avec**, vous trouvez les programmes disponibles et choisissez où les exécuter.
 
 - **Claude Code** : l’agent d’Anthropic, avec un forfait Claude ou une clé d’API.
 - **Codex** : l’agent d’OpenAI, avec un forfait ChatGPT ou une clé d’API.
@@ -89,7 +89,7 @@ Selon l’agent, une session reçoit ou non un nouveau dossier de tâche par dé
 
 ### Choisir un agent
 
-**Agent** détermine en tant que qui la session travaille :
+Dans **Options → Agent**, choisissez qui prend en charge la session.
 
 - **Général** (tant que vous n’en choisissez pas un autre ; dans un projet qui a son propre agent, cet agent).
 - **Chercheur**, **Rédacteur**, **Développeur**, **Tuteur**, **Planificateur**, **Analyste** ou **Créateur d’apps**.
@@ -101,7 +101,7 @@ Survolez-en un pour lire ce qu’il fait et quels programme et modèle il utilis
 
 **Options** regroupe le reste. Sa pastille affiche « Options », ou nomme ce que vous avez réglé différemment de l’usage habituel, par exemple « Effort élevé · Plan · Plafond 5,00 $ ». Sur un ordinateur, son menu se termine par un rappel : Shift+Tab dans la zone de message change d’autorisations.
 
-![Le menu Options sur la page de démarrage : Effort, Autorisations, Confidentielle, Mémoire, Plafond de dépenses, Essaim, But, Recherche et Arène](images/sessions-options.webp)
+![Le menu Options de la page d’accueil avec Fonctionne avec, Agent, Effort, Autorisations et d’autres réglages](images/sessions-options.webp)
 
 - **Effort** : l’intensité de réflexion du modèle.
   - **Par défaut** utilise le niveau propre au modèle, puis viennent les niveaux que le modèle propose : **Bas** (raisonnement rapide et léger), **Moyen** (équilibré), **Élevé** (raisonnement plus poussé), **Xhigh** (raisonnement très poussé), **Max** (raisonnement maximal), et sur certains modèles **Minimal**, **Aucun** ou **Ultra**.
@@ -244,12 +244,12 @@ Ce que vous copiez hors de la session, ou ouvrez ou envoyez vous-même depuis ai
 
 ### Joindre des fichiers, désigner des fichiers, utiliser des commandes
 
-- **Joindre des fichiers** (le **+** à gauche de la rangée du bas de la zone de message), déposez des fichiers sur la zone de message, ou collez-y des images et des fichiers.
+- Choisissez **Joindre des fichiers** dans le menu **+**, à gauche de la zone de message. Si la capture d’écran est indisponible, le bouton de pièce jointe ouvre directement le sélecteur de fichiers. Vous pouvez aussi déposer ou coller des fichiers dans la zone.
   - Un message peut contenir jusqu’à 25 Mo de fichiers.
   - Les images (PNG, JPEG, GIF, WebP) sont envoyées au modèle en tant qu’images, jusqu’à 8 par message ; les autres fichiers (jusqu’à 20) sont enregistrés sur cet ordinateur et listés à la fin de votre message, afin que l’agent les ouvre.
   - Retirez-en un avec son × avant l’envoi.
   - Les fichiers joints restent dans la zone jusqu’à leur envoi, même si vous passez à une autre page (recharger la page les efface).
-- **Joindre une capture d’écran** (dans le même menu **+**, sur ordinateur ; là où le navigateur ne peut pas en faire, le **+** devient un trombone qui joint des fichiers) : votre navigateur demande quel écran, quelle fenêtre ou quel onglet, et une image de celui-ci est jointe.
+- **Joindre une capture d’écran** se trouve dans le menu **+** lorsque la capture est disponible. Choisissez un écran, une fenêtre ou un onglet quand le navigateur vous le demande.
 - **@** : saisissez @ et une partie du nom d’un fichier pour lister les fichiers correspondants du dossier ; ↑ ↓ pour vous déplacer, Entrée ou Tab pour l’insérer, Échap pour fermer.
 - **/** : tout au début du message, / liste les commandes et les compétences de l’agent (celles de Claude Code), avec ce que fait chacune.
 - **&** : saisissez & et une partie du titre d’une session pour adresser aussi le message à d’autres sessions ; voir [Adresser d’autres sessions avec &](#address-other-sessions-with-).
@@ -298,14 +298,19 @@ La zone se vide au démarrage de la session : pendant que l’agent se met en ro
 
 ## Suivre le travail dans une session
 
+Sélectionnez une session dans la barre latérale pour ouvrir la conversation. Sur téléphone, ouvrez d’abord **Menu**. Vous pouvez changer de session pendant qu’un agent travaille. Chaque conversation conserve son propre brouillon.
+
+Pour retrouver une session, développez son projet dans la barre latérale ou choisissez **Filtrer et regrouper les sessions**. Pour répondre aux demandes de plusieurs sessions, ouvrez la **Boîte de réception**.
+
 ### L’en-tête
 
-En haut d’une session, vous voyez son icône et son titre, son statut et l’endroit où elle travaille.
+L’en-tête affiche l’icône, le titre, le statut et le dossier de la session. Il indique aussi le nom du programme qui exécute la session, par exemple Claude Code ou Codex.
 
 ![L’en-tête d’une session terminée : son statut avec les fichiers modifiés, le dossier, la branche et le modèle, Reprendre, Détails avec ses lignes ajoutées et supprimées, et le menu](images/sessions-header.webp)
 
 - **L’icône de l’agent et le titre** (double-cliquez dessus pour renommer), et un cadenas pour une [session confidentielle](#keep-a-session-confidential).
 - **Un statut** : **En cours**, **Votre intervention est requise**, **Prêt**, **Démarrage**, **Construction de la mémoire**, **Arrêt en cours**, ou « Open in VS Code » pour une session qui s’exécute ailleurs. Pointez-le pour savoir quoi faire ensuite.
+  - **Prêt** apparaît une fois que l’agent a terminé son travail, y compris les commandes et les tâches en arrière-plan. La session reste active pendant la transmission des réponses des sous-agents et le traitement des messages en file d’attente. Les messages suspendus et les tâches sous **Serveurs** ne comptent pas.
   - Une fois que son agent ne tourne plus, le statut indique comment le travail s’est terminé.
   - **Terminé** : son dernier tour s’est achevé (avec « · 2 files made » ou « · 3 files changed » lorsqu’il a créé ou modifié des fichiers).
   - **Arrêtées** : vous l’avez arrêtée ou elle a été interrompue avant la fin.
@@ -438,6 +443,7 @@ Les agents rédigent leurs réponses pour cette app, pas pour un terminal : une 
   - Pendant que la réponse s’écrit, il se construit sur place (« Rédaction… » tant qu’il n’a rien à montrer), et il prend vie une fois complet.
 - **Images** : des photos du web (un lieu, un produit, une plante, une œuvre d’art) et des images présentes sur cet ordinateur, ajustées à la réponse.
   - Cliquez sur une image pour la voir en grand ; **Modifier** l’ouvre alors dans l’éditeur d’images ([Modifier des images et des vidéos](/guide/library#edit-pictures-and-videos)).
+  - Dans une session, choisissez **Annoter** pour dessiner sur l’image. **Ajouter au message** place une copie annotée et les notes dans le brouillon. Vérifiez-le avant de l’envoyer. L’original reste intact.
   - Plusieurs images à la suite s’affichent en grille, chacune avec sa description dessous : deux côte à côte, quatre en deux par deux, davantage à raison de trois par ligne (deux sur un téléphone). Cliquez sur n’importe quelle image d’une réponse et la visionneuse les contient toutes, avec des flèches pour passer de l’une à l’autre.
   - Les captures d’écran d’une app ou d’une page arrivent plutôt sous la forme d’une seule carte, que vous examinez à côté de la conversation ([Examiner les modifications d’un agent sur une app web](/guide/files-git#review-an-agents-changes-to-a-web-app)).
   - Les images du web passent par le serveur de cette app, de sorte que le site qui les héberge ne voit jamais votre navigateur. Une image qui ne peut pas être chargée s’affiche sous la forme d’un lien vers elle.
@@ -556,7 +562,7 @@ Cliquez sur une étape pour l’ouvrir. Ce que vous voyez dépend de l’étape 
 - **Une commande** : la commande, le dossier dans lequel elle s’est exécutée, son code de sortie et sa durée, un bouton de copie, et sa sortie (**Charger toute la sortie** quand elle a été tronquée).
   - Une vérification en échec liste d’abord ce qui a échoué, huit éléments au maximum, puis « 3 de plus » (les tests par nom, les erreurs de typage et de lint par fichier et ligne). Cliquez sur l’un d’eux pour faire défiler la sortie jusqu’à sa ligne et la mettre en évidence un instant.
 - **Une modification de fichier** : le diff (**Charger le diff complet** quand il a été tronqué).
-- **Une lecture de fichier** : un lien vers le fichier et ce qui a été lu.
+- **Une lecture de fichier** : un lien vers le fichier et ce qui a été lu. Ouvrir une étape de lecture d’une image affiche le fichier dans son état actuel. Cliquez sur l’image pour l’agrandir.
 - **Une page web** : son adresse et ce qui en a été lu.
 - **Une tâche confiée à un sous-agent** : **Tâche confiée**, et ce qui est revenu.
 - **Tout le reste** : ce que l’agent a envoyé et ce qui est revenu.
@@ -573,17 +579,19 @@ Certains travaux s’exécutent à côté de la conversation et sont listés au-
 
 Une session peut avoir un **Plan** : les étapes du travail, chacune avec un état (**À faire**, **En cours**, **Terminé**, **Votre intervention est requise** ou **Échec**), une note quand elle est utile, et les versions précédentes du plan. Il s’affiche au-dessus de la conversation, replié sur une ligne (« Plan · 3 sur 7 terminées », avec l’étape en cours de l’agent), et se déploie sur ses étapes quand vous cliquez dessus. Ouvrez-le depuis le menu de la session (⋯) → **Ajouter un plan** ou **Afficher le plan**.
 
-![Le plan ouvert au-dessus de la conversation : cinq étapes avec leurs états, une zone pour ajouter une étape, et les boutons des versions précédentes et de l’effacement du plan](images/sessions-plan.webp)
+Ouvrez **Plan** pour voir le travail en cours, les étapes qui demandent votre attention et ce qui est prévu ensuite. **Terminé** affiche toutes les étapes dans leur ordre initial. **Notes** affiche les notes du plan, de la plus récente à la plus ancienne. Les deux sections sont repliées par défaut pour laisser de la place à la conversation.
 
-L’agent n’a rien de nouveau à faire pour qu’il soit là. La liste de tâches de Claude Code et les mises à jour de plan de Codex y sont copiées au fur et à mesure que l’agent les écrit, et tous les agents peuvent aussi le lire et l’écrire avec leurs propres outils (`plan_get`, `plan_set`, `plan_step` et `plan_note`).
+![Le plan ouvert avec l’étape en cours en surbrillance, les prochaines étapes et le nombre d’étapes terminées](images/sessions-plan.webp)
+
+L’agent n’a rien de nouveau à faire pour qu’il soit là. La liste de tâches de Claude Code et les mises à jour de plan de Codex et d’Antigravity CLI y sont copiées au fur et à mesure que l’agent les écrit, et tous les agents peuvent aussi le lire et l’écrire avec leurs propres outils (`plan_get`, `plan_set`, `plan_step` et `plan_note`).
 
 L’app conserve le plan dans sa propre base de données, en dehors de la conversation, si bien qu’il survit à un compactage, à un redémarrage et à un changement de compte, et qu’un [fork](#fork-a-session) en reçoit une copie.
 
 Vous pouvez aussi le modifier :
 
 - **Modifier les étapes** : saisissez une étape sous **Ajouter une étape** et appuyez sur Entrée.
-  - Cliquez sur le texte d’une étape pour le reformuler, appuyez sur sa pastille ronde pour choisir un autre état, déplacez-la avec les flèches, ajoutez-lui une note avec **+**, ou retirez-la avec **×**.
-  - Les flèches, **+** et **×** apparaissent quand vous pointez une étape (toujours visibles sur un téléphone).
+  - Cliquez sur le texte d’une étape pour le modifier ou sur sa pastille ronde pour choisir un autre état.
+  - Ouvrez **Plus d’actions** (⋯) à côté de l’étape pour ajouter ou modifier une note, déplacer l’étape ou la retirer. Quand vous déplacez une étape, le plan s’affiche en entier pour que vous puissiez voir sa nouvelle position.
 - **Versions précédentes** : le bouton en forme d’horloge liste ce qui a changé, qui l’a changé et quand, avec **Y revenir** pour en rétablir une (sous la forme d’une nouvelle version). Chaque modification, par vous ou par l’agent, crée une version, et les 60 dernières sont conservées. Le bouton en forme de corbeille efface le plan.
 - **Informer l’agent** : ce que vous modifiez parvient à l’agent avec votre prochain message, sous la forme d’une courte note indiquant ce qui a changé et ce que le plan indique désormais. D’ici là, le plan affiche « Vos modifications parviendront à l’agent avec votre prochain message ».
   - Si l’agent écrit sa liste de tâches à partir d’un état antérieur à votre modification, vos changements prévalent, et `plan_set` lui montre d’abord votre version au lieu d’écrire par-dessus.
@@ -756,7 +764,7 @@ Vous pouvez écrire pendant qu’un tour est en cours. Ce que fait alors Entrée
 - **Rejoindre le tour** (par défaut) : Entrée ajoute votre message au tour en cours, de sorte que l’agent en tient compte tout de suite. Ctrl+Entrée (⌘Entrée sur Mac) le place plutôt dans la file d’attente.
 - **Attendre qu’il se termine** : Entrée place votre message dans la file d’attente, pour qu’il parte à la fin du tour. Ctrl+Entrée l’ajoute plutôt au tour.
 
-La zone de message indique lequel des deux s’applique : « Envoyer un message de suivi dans le tour en cours » ou « Mettre un message en file d’attente pour la fin de ce tour ». Sur un écran tactile, le bouton d’envoi fait ce que ferait Entrée.
+La zone de message affiche « Envoyer un message maintenant » ou « Mettre un message en file d’attente ». Sur un écran tactile, le bouton d’envoi fait ce que ferait Entrée.
 
 Tous les agents permettent de rejoindre un tour en cours, aussi bien pour les messages de suivi envoyés pendant qu’il travaille que pour **Envoyer maintenant** sur un message en file d’attente :
 
@@ -769,18 +777,20 @@ Un message parti pendant que l’agent travaillait affiche « envoyé pendant le
 
 ## Gérer la file d’attente
 
-Les messages en file d’attente patientent au-dessus de la zone de message, numérotés dans l’ordre où ils partent ; un message que vous mettez en file d’attente s’y affiche dès que vous l’envoyez. Un message part à chaque fin de tour, automatiquement.
+La **File d’attente des messages** est repliée par défaut au-dessus de la zone de message. L’en-tête indique le nombre de messages en attente et le moment de l’envoi, avec un aperçu du prochain message. Touchez-le pour voir tous les messages. Ouvrir la file replie le panneau **Travail en arrière-plan** et inversement.
 
-![Deux messages en file d’attente au-dessus de la zone de message, chacun avec son numéro, une poignée pour le déplacer et les boutons Envoyer maintenant, Modifier et Retirer](images/sessions-queue.webp)
+Pour chaque message provenant d’une autre session, vous voyez le nom de l’expéditeur et un aperçu. Sélectionnez l’aperçu pour lire le message en entier. Vous pouvez envoyer un message d’un autre agent ou le retirer de la file d’attente. Vous ne pouvez modifier que vos propres messages.
 
-- Faites glisser un message par sa poignée pour changer l’ordre.
-- **Envoyer maintenant** (la flèche) : l’envoie tout de suite, dans le tour en cours.
-- **Modifier** (le crayon) : change son texte, retire des pièces jointes ou en ajoute d’autres (**Joindre**, ou collez ou déposez des fichiers). Entrée enregistre, Échap annule.
-- **Retirer** (la corbeille) : le retire de la file d’attente ; ses pièces jointes sont supprimées.
+![La file d’attente au-dessus de la zone de message indique combien de messages attendent et lequel partira en premier](images/sessions-queue.webp)
+
+- Si la file n’est pas en pause, le message suivant part automatiquement à la fin du tour. Si plusieurs messages attendent, leurs numéros indiquent l’ordre d’envoi. Faites glisser un message par sa poignée pour changer cet ordre.
+- **Envoyer maintenant** envoie uniquement le message choisi. Si l’agent travaille, il le reçoit pendant le tour en cours. Si la file est en pause, les autres messages restent en pause.
+- Sur la ligne de votre message, choisissez **⋯ → Modifier** pour changer le texte ou retirer des pièces jointes. Pour en ajouter, utilisez **Joindre**, collez les fichiers ou faites-les glisser dans la zone de message. Entrée enregistre les modifications et Échap les annule.
+- **⋯ → Retirer** enlève le message de la file et supprime ses pièces jointes.
 - La réponse d’un sous-agent Hydor n’attend pas la fin du tour lorsque l’agent peut la prendre en compte pendant qu’il travaille ([Comment les réponses reviennent](/guide/research#how-replies-come-back)).
   - Elle s’affiche avec « part à la prochaine étape » tant que l’agent ne l’a pas reçue, et **Retirer** la reprend (Codex ne la rend pas).
   - Les réponses qui attendent la fin du tour partent ensemble, dans un seul message.
-- Lorsque vous arrêtez l’agent, ou que l’app redémarre, la file d’attente se met en pause : « La file d’attente est en pause (l’agent a été arrêté, ou le serveur a redémarré). » **Reprendre** permet aux messages de repartir dès que l’agent est libre.
+- Si vous arrêtez l’agent ou si l’app redémarre, l’en-tête affiche **En pause**. Choisissez **Reprendre la file** pour que les messages partent dans l’ordre à mesure que l’agent se libère.
   - Les messages que les agents s’envoient entre eux (les messages d’une session à ses sous-agents Hydor, et leurs réponses) ne se mettent pas en pause lors d’un redémarrage : si l’agent qu’ils attendent est encore au travail, une réponse entre dans son tour et les autres partent à la fin du tour.
   - Un plafond de dépenses atteint retient aussi la file d’attente ; relever le plafond lui permet de continuer.
 
@@ -815,7 +825,7 @@ Ces messages figurent aussi dans [Paramètres → Tâches planifiées](/settings
 
 La zone de message d’une session reprend le choix **Agent** de la page de démarrage et ses trois choix **Modèle**, **Effort** et **Autorisations**, dans une seule pastille à côté du **+** (elle ouvre **Options**, une feuille qui monte du bas sur un téléphone). La pastille nomme l’agent et le modèle, ainsi que l’effort et les autorisations lorsqu’ils ne sont pas ceux d’usage ; elle devient ambrée tant que l’agent peut tout faire sans demander (**Contourner**, ou **Accès complet** de Codex).
 
-En dessous se trouvent les autres options de la page de démarrage pour cette session, dans le même ordre :
+Le menu contient aussi ces réglages pour la session.
 
 - **Compte** : un autre compte prend le relais de la session dès votre prochain message ; affiché lorsque l’agent a au moins deux comptes.
 - **Confidentielle** et **Arène** : affichées telles quelles. Les deux se choisissent au démarrage d’une session, et un clic indique comment obtenir l’autre.
@@ -867,10 +877,12 @@ Appuyez sur Ctrl+F (⌘F) dans une session. **Rechercher dans cette session** pa
 
 ## Le panneau Détails : modifications, commandes et infos
 
-**Détails** dans l’en-tête ouvre un panneau à trois onglets. Sur un grand écran, il se place à côté de la conversation et reste ouvert quand vous passez d’une session à l’autre ; sur un écran plus étroit, il se glisse par-dessus la page ; sur un téléphone, il ne s’ouvre que si vous le demandez.
+**Détails** dans l’en-tête ouvre un panneau à cinq onglets. Sur un grand écran, il se place à côté de la conversation et reste ouvert quand vous passez d’une session à l’autre. Sur un écran plus étroit, il se glisse par-dessus la page. Sur téléphone, il ne s’ouvre que si vous le demandez.
 
 ![L’onglet Info du panneau Détails : l’agent, l’état, le dossier, la branche et le modèle, l’heure de démarrage, l’activité, les tokens, la vitesse de sortie et l’endroit où la session a été démarrée](images/sessions-details.webp)
 
+- **Sortie** permet d’ouvrir les fichiers et les pages de la session.
+- **Activité** affiche les derniers messages et actions, du plus récent au plus ancien.
 - **Modifications** : tous les fichiers modifiés par la session, du plus modifié au moins modifié, avec les lignes ajoutées et supprimées. Cliquez sur un fichier pour voir le diff de chaque modification ; **Ouvrir** ouvre le fichier.
 - **Commandes** : toutes les commandes shell exécutées par l’agent, de la plus récente à la plus ancienne, avec les filtres **Tout**, **Échec** et **Arrière-plan**. Cliquez sur une commande pour voir sa sortie.
 - **Info** : les informations sur la session.
@@ -916,7 +928,7 @@ Une fois le tour terminé, le bouton Arrêter reste affiché, avec son anneau, t
 
 Pointez Arrêter pour voir ce qu’il arrête : « Arrête ce tour, 2 sous-agents et 1 tâche en arrière-plan », ou « Arrête 2 sous-agents ». Il arrête tout cela d’un coup : le tour, chaque sous-agent en cours et chaque tâche en arrière-plan en cours, ainsi que ceux qu’ils ont eux-mêmes lancés.
 
-- Un sous-agent Hydor arrêté de cette façon ne fait pas de rapport à son parent, et un rapport déjà en route attend dans la file en pause du parent au lieu de le réveiller ; cliquez sur **Reprendre** pour libérer la file.
+- Un sous-agent Hydor arrêté de cette façon n’envoie pas de rapport à son agent principal. Un rapport déjà en route attend dans la file en pause de l’agent principal sans le réveiller. Appuyez sur **Reprendre la file** pour le transmettre.
 - Les jobs lancés par la session (avec la commande `job`, ou les exécutions d’Expériences) et le travail que son agent a laissé tourner de lui-même (Hydor le repère tout seul) la gardent au travail jusqu’à leur fin : sa ligne dans la barre latérale indique « En attente de 2 jobs · étape 1200/5000 · 6 min restantes » (ou « En attente de 3 exécutions · nDCG@10 0.412 ↑ · 38 min restantes »), et « En cours · 1 en arrière-plan » quand une commande à elle tourne aussi. Arrêter ne les arrête pas, donc le bouton ne s’affiche pas pour eux seuls : arrêtez-les dans **Jobs**.
 
 Ce que vous pouvez faire :
@@ -1208,13 +1220,14 @@ Voir [Renommer, épingler, reporter, clore, archiver ou supprimer](#rename-pin-s
 
 ### Le panneau de travail
 
-Le panneau de travail au-dessus de la zone de message s’intitule **Sous-agents et tâches**. Il indique ce qui a besoin de vous, ce qui est en cours ou en attente, ce qui est inactif et ce qui a réussi ou échoué.
+Au-dessus de la zone de message, **Travail en arrière-plan** indique combien d’éléments sont en cours, en attente ou en échec. Le nombre d’éléments en attente comprend les jobs en file d’attente et les sous-agents qui attendent une autre session, un job ou une réponse.
 
-- Dépliez-le pour voir les sous-agents qui ont besoin de vous ou qui attendent une dépendance avant les travaux en cours et terminés. Une session Hydor affiche **Inactif** si aucun résultat n’est enregistré et qu’elle n’attend rien. **Terminé** indique que le tour s’est achevé et qu’aucune dépendance ne reste en attente.
+- Touchez l’en-tête pour voir les lignes regroupées par état. Les éléments qui demandent votre intervention et les échecs apparaissent en premier. Touchez un groupe pour le déplier ou le replier. Une session Hydor affiche **Inactif** si aucun résultat n’est enregistré et qu’elle n’attend rien. **Terminé** indique que le tour s’est achevé et qu’aucune dépendance ne reste en attente.
 - Touchez un sous-agent pour ouvrir sa session, ou une tâche ou un travail pour voir sa sortie.
 - Ouvrez un motif lié pour voir la session qui attend votre réponse, le travail encore en cours ou la session dont la réponse est attendue. Une dépendance manquante n’a aucun enregistrement disponible. Une dépendance obsolète n’a ni résultat exploitable ni moyen connu d’avancer, par exemple si une autre session termine son tour sans répondre. Un cycle ramène l’attente à une session qui attend déjà dans la chaîne.
-- Quand une ligne propose **Arrêter**, il arrête ce sous-agent ou cette tâche. Arrêter une tâche demande d’abord confirmation. Utilisez le menu d’un travail pour l’arrêter. **Tout arrêter** arrête le tour, les sous-agents et les tâches d’arrière-plan.
-- Les travaux terminés et arrêtés se replient sous un compteur tant que d’autres travaux sont présents. S’il ne reste que des travaux terminés, ouvrir le panneau affiche directement leurs lignes.
+- Si la ligne propose **Arrêter**, utilisez ce bouton pour arrêter le sous-agent ou la tâche. L’arrêt d’une tâche demande confirmation. Pour arrêter un job, utilisez son propre menu.
+- À côté de **Travail en arrière-plan**, choisissez **⋯ → Tout arrêter** et confirmez. Hydor interrompt le tour en cours, les sous-agents et les tâches qu’il peut arrêter. Les messages en file d’attente sont mis en pause. Les jobs continuent de tourner.
+- Tant qu’il reste du travail en cours ou en attente, les éléments inactifs, terminés ou arrêtés sont repliés par défaut. Sinon, leurs lignes apparaissent dès l’ouverture du panneau.
 - Une session ouverte dans VS Code ou dans un terminal liste ses tâches dans le panneau mais ne peut pas les arrêter.
 - Les membres d’un essaim ou d’une campagne s’affichent sur leur tableau de bord, pas ici.
 
@@ -1286,7 +1299,7 @@ Au démarrage d’une session dans un projet Git, l’agent reçoit, en plus du 
 
 - **À demander quand vous voulez** : les agents disposent aussi d’un outil `sessions_at_work` qui donne le même classement à la demande. Il accepte quelques mots à chercher, tous les projets au lieu du seul projet courant, le nombre d’heures à remonter (de 1 à 48, 3 par défaut), le nombre de sessions à montrer (10 par défaut, 25 au plus) ou une session en détail : son plan, ses demandes et les fichiers qu’elle a modifiés ces dernières 24 heures.
 - **Un avertissement avant un conflit** : quand un agent modifie un fichier qu’une autre session en cours de travail a modifié sans le commiter, il est averti. Claude Code l’entend juste avant la modification, Custom avec la réponse de la modification, et Codex et les autres agents avec leur prochaine étape qui appelle Hydor, ou avec le message suivant. Chaque fichier et chaque autre session ne sont signalés qu’une fois, et la modification n’est jamais bloquée.
-- **Qui est laissé de côté** : une [session confidentielle](#keep-a-session-confidential) n’est jamais signalée, pas plus que les sessions d’une autre personne. Les sous-agents Hydor d’une session et son responsable sont laissés de côté (le panneau **Sous-agents et tâches** et `child_sessions` s’en chargent), mais les autres sous-agents du même responsable sont inclus, car ils partagent un checkout.
+- **Qui est laissé de côté** : une [session confidentielle](#keep-a-session-confidential) n’est jamais signalée, pas plus que les sessions d’une autre personne. Les sous-agents Hydor d’une session et son responsable sont laissés de côté (le panneau **Travail en arrière-plan** et `child_sessions` s’en chargent), mais les autres sous-agents du même responsable sont inclus, car ils partagent un checkout.
 - **Toujours actif** : il n’y a aucun réglage pour cela.
 
 ## Tout ce que contient le menu de la session
@@ -1352,6 +1365,10 @@ Ouvrez le **Terminal** ou le **Navigateur** de cette session pour travailler à 
 
 ## Demander à un agent
 
+- « Comment joindre une capture d’écran à une nouvelle session ? »
+- « Comment voir l’image qu’Antigravity CLI a lue ? »
+- « Que reste-t-il à faire dans ce plan et quelles étapes nécessitent mon intervention ? »
+- « Comment ouvrir la conversation à partir d’une demande dans ma boîte de réception ? »
 - « Démarre une session Claude Code dans ~/code/blog dans un nouveau worktree qui ajoute un flux RSS, avec un plafond de dépenses de 5 $. »
 - « Préviens-moi quand cette session aura dépensé 2 $, puis de nouveau à 4 $. »
 - « Quelles sessions se sont terminées depuis ce matin ? Règle celles qui sont terminées et archive celles de la semaine dernière. »
@@ -1379,7 +1396,7 @@ Ouvrez le **Terminal** ou le **Navigateur** de cette session pour travailler à 
 - « Chaque jour ouvré à 9 h, demande à cette session l’état du build, jusqu’à la fin du mois. »
 - « Quels messages attendent d’être envoyés plus tard dans cette session ? Annule celui de lundi. »
 - « Que signifie l’anneau qui tourne sur Arrêter ? »
-- « Arrête tout ce que cette session a démarré : ses sous-agents et ses tâches en arrière-plan. »
+- « Après avoir choisi Tout arrêter, comment envoyer un seul message de la file et laisser les autres en pause ? »
 - « Quel sous-agent a besoin de moi et lesquels attendent une autre session ou un travail ? »
 - « Parmi ces sous-agents, lesquels Hydor a-t-il démarrés, et lesquels Claude Code ? »
 - « Ouvre le sous-agent qui a écrit les tests. »
@@ -1407,6 +1424,7 @@ Ouvrez le **Terminal** ou le **Navigateur** de cette session pour travailler à 
 - « Montre pourquoi les poids d’attention ont une somme égale à 1, avec les équations et un exemple numérique. »
 - « Fais un graphique de l’onglet Ventes de ma feuille de calcul des chiffres de la boutique par mois, une ligne par région, et garde-le à jour. »
 - « Pourquoi ma nouvelle session m’a-t-elle demandé s’il fallait d’abord construire la mémoire du projet, et que se passe-t-il si je choisis Démarrer maintenant ? »
+- « Pourquoi ma session est-elle encore en cours après la réponse de l’agent ? »
 - « Puis-je suivre dans Hydor pendant qu’une session Codex s’exécute dans VS Code ? »
 - « Dites à ma session Codex que ses scripts d’entraînement sont maintenant dans un nouveau dossier, et demandez-lui si ses tâches tournent encore. »
 - « Crée une règle pour toutes les sessions : ne jamais pousser sur main dans algoprog/hydor. »
@@ -1430,3 +1448,5 @@ Une session continue de travailler tant que son programme a des commandes inache
 - "Pourquoi cette session n’a-t-elle pas pu créer une connexion privée ?"
 
 - "Pourquoi la commande de cette session confidentielle a-t-elle indiqué une absence d’accès au réseau ?"
+
+- “Comment dessiner sur cette capture et vous envoyer les changements ?”

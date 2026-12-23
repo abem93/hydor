@@ -116,18 +116,17 @@ function AssistantMenu({ list, cur, heading, onPick, onSettings }: { list: Assis
   );
 }
 
+type StartProps = { value: SessionExtra; onChange: StartChange };
+
 /**
  * The start page's agent picker: which agent the new session starts as, from those that work in the project picked.
  * The one in `value` (picked, or last used in this place) while it exists and works there; else the default: the
  * project's own agent while it works there, else General. A default set by itself follows the project's own agent
- * once that is made (it is drafted in the background), until another is picked. It never shows none.
+ * once that is made (it is drafted in the background), until another is picked. This stays mounted while Options is closed so its connections apply.
  */
-export function AssistantStartOption({ value, onChange }: { value: SessionExtra; onChange: StartChange }) {
+export function useStartAssistant({ value, onChange }: StartProps) {
   const st = useAssistantsState();
   const spaces = useSpaces();
-  const sheet = useSheets();
-  const ref = useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = useState(false);
   const space = typeof value.space === 'string' ? value.space : null;
   const id = typeof value.assistant === 'string' ? value.assistant : undefined;
   // The agent it set by itself, and the one whose connections it last turned on.
@@ -150,6 +149,23 @@ export function AssistantStartOption({ value, onChange }: { value: SessionExtra;
     applied.current = cur.id;
     set(cur, { auto: true });
   }, [cur?.id, id]);
+  const pick = (a: Assistant) => {
+    auto.current = null;
+    applied.current = a.id;
+    set(a);
+  };
+  return { st, cur, space, pick };
+}
+
+export function AssistantStartOption(props: StartProps) {
+  const selection = useStartAssistant(props);
+  return <StartAssistantPicker {...selection} />;
+}
+
+export function StartAssistantPicker({ st, cur, space, pick }: ReturnType<typeof useStartAssistant>) {
+  const sheet = useSheets();
+  const ref = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
   if (!st) return null;
   return (
     <>
@@ -175,9 +191,7 @@ export function AssistantStartOption({ value, onChange }: { value: SessionExtra;
           cur={cur}
           heading="Start as"
           onPick={(a) => {
-            auto.current = null;
-            applied.current = a.id;
-            set(a);
+            pick(a);
             setOpen(false);
           }}
           onSettings={() => {

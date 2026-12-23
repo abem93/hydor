@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { isAppNotice } from '../shared/app-notice.ts';
+import { continuing } from '../shared/session-dependencies.ts';
 import { isChildNews } from '../shared/children.ts';
 import { needOfCard, type Need, type SessionWork } from '../shared/doing.ts';
 import type { AccountAgent, Agent, AgentCatalog, AgentUsage, BackgroundTask, ExternalState, LiveOverlay, LiveState, ModelOption, NotifyEvent, PullRequestInfo, QueuedMessage, ScheduledMessage, SessionPrefs, SessionSummary, TimelineItem, ToolInfo, WorktreeInfo } from '../shared/types.ts';
@@ -26,6 +27,7 @@ import { dependencyWaiters, endDependencyWait, withDependencyStates } from './ch
 import type { Ending } from '../shared/ending.ts';
 import type { JobEntry } from '../shared/jobs.ts';
 import { kvGet, kvSet } from './db.ts';
+import { RETIRE_SESSION } from './sessionFacts.ts';
 import { answerHeld, heldCards } from './heldCards.ts';
 import { answersText, dropForm, recordStandingAnswer, standingForm, standingForms } from './openForms.ts';
 import { formContent } from '../shared/forms.ts';
@@ -54,7 +56,7 @@ import { addNote, dropNotes } from './notes.ts';
 import { parseExtra, sessionExtra, setSessionExtra } from './sessionExtra.ts';
 import type { SessionExtra } from '../shared/features.ts';
 import { approvalKind, heldQuick, quickAnswer, type InboxItem } from '../shared/inbox.ts';
-import { accountById, accountEnv, accountOfPath, accountPool, apiCreditOn, apiKeyOf, autoSwitchOn, claudeTranscriptOf, clearRefused, clearWay, grokSessionMove, historyMoves, moveAcross, noteRefused, ownMcpServers, shareTrust, subscriptionRefused } from './accounts.ts';
+import { accountById, accountEnv, accountOfPath, accountPool, apiCreditOn, apiKeyOf, autoSwitchOn, claudeTranscriptOf, clearRefused, clearWay, grokSessionMove, hasApiKey, historyMoves, moveAcross, noteRefused, ownMcpServers, shareTrust, subscriptionRefused } from './accounts.ts';
 import { deletePath } from './files.ts';
 import { AcpLive, acpAgent, acpAgents, acpSessionOf, acpTranscriptPath, ACP_DIR, CONSOLE_ID, findCommand } from './agents/acp.ts';
 import { DEFAULT_MODE, modeMenu, type AcpMode } from './agents/acp-modes.ts';
@@ -85,7 +87,7 @@ import { opensTurn } from './opinion/turns.ts';
 import { gitReceipt, headOf, lastTurn, parseReceipt, ranCommit, receiptOf, recordReceipt } from './receipt/index.ts';
 import { filesOf, sessionEnd } from '../shared/ending.ts';
 import { recordEnding } from './away/index.ts';
-import { ancestorsOf, archiveCascade, childKeys, isRunningStatus, queueGoesOn, runningBelow, runningChildren, subagentLinks, subagentSessionsOf, workStatus } from './children/family.ts';
+import { ancestorsOf, archiveCascade, childKeys, isRunningStatus, queueGoesOn, reportBegins, reportEnds, reportingChildren, runningBelow, runningChildren, subagentLinks, subagentSessionsOf, workStatus } from './children/family.ts';
 import { effectiveChildMode, modeFamily } from './children/modes.ts';
 import type { PeerLog } from './children/peer-log.ts';
 import { hubDir, wikiMemoryOn, wikiSpaceOfSession } from './wiki/roots.ts';
@@ -319,8 +321,10 @@ interface Live {
   acpAgent?: string;
   /** What the capabilities have for the first message after the agent started (SpawnAdditions.notes), until it goes. */
   firstNotes?: string;
-  /** A Claude session billed to its account's API credit (an Anthropic API key), every account being at its limit. */
+  /** A Claude Code or Codex session running on API credit after a plan limit. */
   apiCredit?: boolean;
+  /** Compare a temporary Codex login with the current key before another turn. Never persisted. */
+  creditFingerprint?: string;
 }
 
 interface AgentPart {
@@ -778,10 +782,14 @@ export class SessionManager extends EventEmitter {
    * turns whose background tasks still run counts: it is not finished.
    */
   private runningHelpers(): Map<string, Set<string>> {
-    const live = [...this.lives].map(([k, l]): [string, string] => [k, workStatus(l.adapter.state)]);
-    // So is one whose jobs wait or run, as one with background tasks is.
-    const jobs = (this.jobSessions?.() ?? []).map((k): [string, string] => [k, 'working']);
-    return runningChildren(this.db, [...live, ...jobs]);
+    const statuses = new Map([...this.lives].map(([k, l]) => [k, workStatus(l.adapter.state)]));
+    for (const k of this.jobSessions?.() ?? []) statuses.set(k, 'working');
+    // From the adapter's last event through the transcript delay and report delivery, even if the child exits.
+    for (const k of this.endedTurns.keys()) statuses.set(k, 'working');
+    for (const k of reportingChildren()) statuses.set(k, 'working');
+    for (const k of this.sending?.keys() ?? []) statuses.set(k, 'working');
+    for (const [k, q] of this.queues) if (q.length && !this.held.has(k) && !this.resumeLookup?.(k)) statuses.set(k, 'working');
+    return runningChildren(this.db, statuses);
   }
 
   private rowToSummary(r: Row, helpers: Map<string, Set<string>> = this.runningHelpers()): SessionSummary {
@@ -865,6 +873,7 @@ export class SessionManager extends EventEmitter {
       resumeAt,
       // Waiting out a limit although an account has room: that account is kept for the sessions moved there lately.
       limitKept: resumeAt !== undefined ? this.limitKept(r.key) : undefined,
+      delivering: this.sending?.has(r.key) || undefined,
       ...this.queueOf(r.key),
       scheduled: this.scheduledLookup?.(r.key),
       createdByApp: !!r.created_by_app,
@@ -1024,6 +1033,7 @@ export class SessionManager extends EventEmitter {
   atWork(key: string): boolean {
     const l = this.lives.get(key);
     if (this.gates.get(key)?.state === 'building') return true;
+    if (this.delivering(key) || (this.queues.get(key)?.length && !this.held.has(key) && !this.resumeLookup?.(key))) return true;
     if (l && isRunningStatus(workStatus(l.adapter.state))) return true;
     if (this.runningHelpers().get(key)?.size) return true;
     if (this.jobsAtWork?.(key)) return true;
@@ -1077,7 +1087,7 @@ export class SessionManager extends EventEmitter {
   private turnHeads = new Map<string, Promise<string | undefined>>();
   /**
    * "Finished" notices held back because the session was still at work when its turn ended (stillAtWork), by key: when
-   * the first turn held ended. Each goes out once that work is over: at the end of the next turn, however short (the
+   * the latest turn held ended. Each goes out once that work is over: at the end of the next turn, however short (the
    * agent woken by what it waited on), or a moment after the work ended when no turn follows (releaseHeld). In memory only.
    */
   private heldDone = new Map<string, number>();
@@ -1088,6 +1098,22 @@ export class SessionManager extends EventEmitter {
    */
   private watchStatus(list: SessionSummary[]) {
     const now = Date.now();
+    const scheduleEnd = (s: SessionSummary, status: 'idle' | 'error', startedAt: number, external: boolean) => {
+      const parent = !external && typeof s.extra?.parent === 'string' ? s.extra.parent : undefined;
+      if (parent) reportBegins(s.key);
+      setTimeout(() => {
+        // The children hook takes over the report while it reads, checks and hands the reply to the parent.
+        turnEnded({ key: s.key, agent: s.agent, cwd: s.cwd, status, startedAt, endedAt: now, external });
+        // turnEnded dispatches its hooks as microtasks. Release our count after the hook starts its own.
+        if (parent) {
+          queueMicrotask(() => {
+            reportEnds(s.key);
+            this.queueSummary(parent);
+          });
+        }
+      }, 1500);
+      setTimeout(() => this.chargeOwner(s.key, true), 2500);
+    };
     for (const s of list) {
       const st = phaseOf(s);
       const prev = this.statuses.get(s.key);
@@ -1100,8 +1126,7 @@ export class SessionManager extends EventEmitter {
         // one the plan's usage limit stopped goes on as below. A turn the agent starts by itself on a background task's
         // notice while its account is at the limit is that quick: the request is refused at once.
         if (ended !== undefined && (st === 'idle' || st === 'error')) {
-          const t = { key: s.key, agent: s.agent, cwd: s.cwd, status: st, startedAt: ended, endedAt: now, external: false };
-          setTimeout(() => turnEnded(t), 1500), setTimeout(() => this.chargeOwner(s.key, true), 2500);
+          scheduleEnd(s, st, ended, false);
           setTimeout(() => this.keepEnding(s.key, s.agent, st, now, s.live?.error, { startedAt: ended, cwd: s.cwd }), 2000);
           setTimeout(() => void this.retitle(s.key).catch(() => {}), 2000);
           const hit = this.limitHits.delete(s.key);
@@ -1167,8 +1192,7 @@ export class SessionManager extends EventEmitter {
       if (st === 'idle' && busy(prev.status) && this.lives.get(s.key)?.apiCredit) this.leaveCredit(s.key).catch(() => {});
       // The capabilities hear of every ended turn (memory notes, spending, automations), once its last lines are in.
       if ((st === 'idle' || st === 'error') && busy(prev.status)) {
-        const t = { key: s.key, agent: s.agent, cwd: s.cwd, status: st, startedAt: prev.turnStart, endedAt: now, external: !!s.external };
-        setTimeout(() => turnEnded(t), 1500), setTimeout(() => this.chargeOwner(s.key, true), 2500);
+        scheduleEnd(s, st, prev.turnStart, !!s.external);
         // How it ended, for the start page's "While you were away", once its last lines are in too.
         setTimeout(() => this.keepEnding(s.key, s.agent, st, now, s.live?.error, { startedAt: prev.turnStart, cwd: s.cwd }), 2000);
         setTimeout(() => void this.retitle(s.key).catch(() => {}), 2000);
@@ -1198,15 +1222,11 @@ export class SessionManager extends EventEmitter {
       return;
     }
     if (!long && held === undefined) return;
-    // Work the turn left running on its own is looked for now, so it holds the notice.
-    this.sweepDetached?.();
-    if (this.stillAtWork(s)) {
-      this.heldDone.set(s.key, held ?? now);
-      return;
-    }
-    this.heldDone.delete(s.key);
-    // The last lines of the transcript land a moment after the turn ends.
-    setTimeout(() => this.notify({ key: s.key, title: s.title, agent: s.agent, at: now, kind: 'done', body: this.lastReply(s.key) ?? 'Finished' } satisfies NotifyEvent), 1500);
+    // A process may have detached since the adapter's last event.
+    if (!s.jobs) this.sweepDetached?.();
+    // The transcript can land late. Keep the notice cancellable and recheck work even for a clean turn end.
+    this.heldDone.set(s.key, now);
+    if (!this.stillAtWork(s)) this.releaseHeld(s.key, 1500);
   }
 
   /**
@@ -1221,7 +1241,7 @@ export class SessionManager extends EventEmitter {
       if (!s) return void this.heldDone.delete(key);
       // One whose process ended is still held only for its jobs (watchStatus): it goes out once they end too.
       const st = phaseOf(s);
-      if ((st !== 'idle' && st !== 'off') || this.stillAtWork(s)) return;
+      if ((st !== 'idle' && st !== 'off') || s.live?.status === 'starting' || s.live?.status === 'stopping' || this.stillAtWork(s)) return;
       this.heldDone.delete(key);
       this.notify({ key, title: s.title, agent: s.agent, at: Date.now(), kind: 'done', body: this.lastReply(key) ?? 'Finished' } satisfies NotifyEvent);
     }, grace);
@@ -1256,7 +1276,8 @@ export class SessionManager extends EventEmitter {
     const carry = () => {
       const lim = this.lastUsageOf(agent, this.accountOf(s.key) ?? s.account)?.limited;
       const resetsAt = lim?.resetsAt && lim.resetsAt > now ? lim.resetsAt : undefined;
-      return switching
+      const credit = !s.external && (agent === 'codex' || agent === 'claude') && apiCreditOn(this.db);
+      return switching || credit
         ? this.switchAtLimit(s.key, resetsAt).catch((e: Error) => {
             failed(e);
             // It stays on its account, so it continues when that resets, as when no other account has usage left.
@@ -1268,7 +1289,7 @@ export class SessionManager extends EventEmitter {
     };
     // An ACP agent's limit hit (Grok Build's, Antigravity CLI's) may say nothing of when it lifts: its usage is read afresh
     // first (see the limithit handler).
-    const read = isAcpAccountAgent(agent) ? this.limitReads.get(s.key) : undefined;
+    const read = this.limitReads.get(s.key);
     const after: Promise<LimitAfter | null | void> = read ? read.then(carry, carry) : carry();
     this.limitAfter.set(s.key, { at: now, after: after.then((a) => a ?? null) });
     // The messages other sessions sent this one that the limit holds: when it continues, or that it does not by itself.
@@ -1510,9 +1531,9 @@ export class SessionManager extends EventEmitter {
    */
   stillAtWork(s: SessionSummary): boolean {
     // Asked of Jobs too: work found just now may be later than the summary.
-    if (s.jobs || this.jobsAtWork?.(s.key)) return true;
+    if (continuing(s) || s.jobs || this.jobsAtWork?.(s.key)) return true;
     const l = s.live && s.live.status !== 'exited' ? s.live : null;
-    if (l?.status === 'idle' && l.openCommands) return true;
+    if (l && workStatus(l) === 'working') return true;
     const tasks = l ? (l.status === 'error' ? [] : l.backgroundTasks) : s.external?.backgroundTasks;
     if ((tasks ?? []).some((t) => t.status === 'running')) return true;
     return (this.runningHelpers().get(s.key)?.size ?? 0) > 0;
@@ -1866,6 +1887,7 @@ export class SessionManager extends EventEmitter {
     // The list shows the status and whether background tasks still run.
     let lastStatus = adapter.state.status;
     let lastTasks = 0;
+    let lastCommands = 0;
     let dependencyTurn = adapter.state.turnStartedAt;
     endDependencyWait(this.db, key, dependencyTurn);
     let turnBegan = 0;
@@ -1898,10 +1920,14 @@ export class SessionManager extends EventEmitter {
         lastGoal = goal;
         this.queueSummary(key);
       }
-      if (adapter.state.status !== lastStatus || tasks !== lastTasks) {
+      const commands = adapter.state.openCommands ?? 0;
+      if (adapter.state.status !== lastStatus || tasks !== lastTasks || commands !== lastCommands) {
         const was = lastStatus;
         lastStatus = adapter.state.status;
+        // Discover detached work before publishing idle, including quick turns that send no notice.
+        if (lastStatus === 'idle' && !tasks && !commands && (was === 'working' || was === 'waiting' || lastTasks || lastCommands)) this.sweepDetached?.();
         lastTasks = tasks;
+        lastCommands = commands;
         this.queueSummary(key);
         this.queueAncestors(key);
         // Noted for watchStatus, which looks only now and then and could miss a quick turn.
@@ -1953,12 +1979,16 @@ export class SessionManager extends EventEmitter {
       if (this.acpAccountAgentOf(key) === 'antigravity') antigravityControl(this.db).notePlan(tier);
     });
     adapter.on('limithit', (hit?: { label: string; resetsAt: number | null }) => {
+      // An OpenAI API quota error is not a ChatGPT plan limit.
+      if (l.apiCredit && adapter.agent === 'codex') return;
       if (!this.userStopped.has(key)) this.limitHits.add(key);
       // Antigravity CLI's limit comes from its error (its usage is only read when a person looks): which one, of which models, and when it lifts.
       if (adapter.agent === 'acp' && hit?.label && this.acpAccountAgentOf(key) === 'antigravity') antigravityControl(this.db).noteLimit({ ...hit, model: agyGroup(adapter.state.model) });
       // An ACP agent's account has no rate-limit event (Grok Build, Antigravity CLI): its usage is read now, so the limit and
       // its reset are known.
-      const acct = adapter.agent === 'acp' ? this.acpAccountAgentOf(key) : null;
+      // Codex may report the error before its updated windows. Confirm the plan
+      // limit before an automatic retry could incur API charges.
+      const acct = adapter.agent === 'acp' ? this.acpAccountAgentOf(key) : adapter.agent === 'codex' && apiCreditOn(this.db) ? 'codex' : null;
       if (acct) {
         const read = this.usageOf(acct, this.lives.get(key)?.account, 0)
           .then(() => undefined)
@@ -1997,7 +2027,7 @@ export class SessionManager extends EventEmitter {
     adapter.on('toolstream', (e: unknown) => this.emit('toolstream', key, e));
     adapter.on('ratelimit', (info: any) => {
       // Plan limits are Claude Code's and Codex's: an ACP agent (Grok Build too) has none the app reads.
-      if (adapter.agent === 'acp') return;
+      if (adapter.agent === 'acp' || l.apiCredit) return;
       // Limits belong to the account the session runs as.
       const account = this.lives.get(key)?.account;
       const tell = (u: AgentUsage) => this.emit('usage', account ? { accounts: { [account]: u } } : { [adapter.agent]: u });
@@ -2145,9 +2175,9 @@ export class SessionManager extends EventEmitter {
     }
     // Claude Code keeps a copy of each file it edits, per message, so "Edit from here" can put them back.
     const env: Record<string, string> = agent === 'claude' ? { ...agentBaseEnv(), ...acct, CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING: '1' } : { ...agentBaseEnv(), ...acct };
-    // Every account at its limit and Use API credit on: Claude Code bills this run to the account's API key.
-    const credit = agent === 'claude' && !opts.subscriptionOnly ? await this.creditKey(account, claudeFamily(opts.model)) : null;
-    if (credit) env.ANTHROPIC_API_KEY = credit;
+    // Codex gets its temporary login over the runner pipe, outside its environment and run metadata.
+    const credit = opts.subscriptionOnly ? null : await this.creditKey(account, agent === 'claude' ? claudeFamily(opts.model) : null, agent);
+    if (credit && agent === 'claude') env.ANTHROPIC_API_KEY = credit;
     const runId = crypto.randomBytes(6).toString('hex');
     if (agent === 'claude') {
       const sessionId = opts.sessionId ?? crypto.randomUUID();
@@ -2193,15 +2223,15 @@ export class SessionManager extends EventEmitter {
     // The person's rules: Codex's hook before every step, where its version and settings take one (server/rules).
     const rulesHookCommand = env.HYDOR_RULES_HOOKS === '1' ? codexRulesHookCommand() : undefined;
     if (rulesHookCommand) env.HYDOR_RULES_HOOK_TOKEN = rulesHookToken(runId);
-    const o = { cwd, threadId: opts.threadId, forkFrom: opts.forkFrom, forkLastTurn: opts.forkFrom ? opts.forkAt : undefined, model: opts.model, effort: opts.effort, mode: opts.mode, pageServer: pageServerUrl(runId), add, wikiHookCommand, rulesHookCommand };
+    const o = { cwd, apiCredit: !!credit || undefined, threadId: opts.threadId, forkFrom: opts.forkFrom, forkLastTurn: opts.forkFrom ? opts.forkAt : undefined, model: opts.model, effort: opts.effort, mode: opts.mode, pageServer: pageServerUrl(runId), add, wikiHookCommand, rulesHookCommand };
     const meta: RunMeta = { runId, agent, key: opts.key, nativeKey: opts.key ? '' : undefined, createdAt: Date.now(), cwd, opts: { ...o, account }, connectionDelegation: extra.connectionDelegation };
     const booted = this.markBooting(runId);
     try {
-      const runner = await this.startRunner(meta, codexSpec(o, env), opts.detached);
+      const runner = await this.startRunner(meta, codexSpec(o, env, !!credit), opts.detached);
       const adapter = new CodexLive(runner, o);
       await runner.connect();
       try {
-        await adapter.boot();
+        await adapter.boot(credit);
       } catch (e) {
         const tail = lastWords(runner.stderrTail());
         runner.stop(500);
@@ -2216,7 +2246,7 @@ export class SessionManager extends EventEmitter {
         setHook(meta.key, adapter.rulesHook.on, adapter.rulesHook.why);
         if (adapter.rulesHook.on || adapter.rulesHook.version) setCodexHooks(adapter.rulesHook.on);
       }
-      const l: Live = { key: meta.key, agent, cwd, adapter, runner, account, firstNotes: add.notes.join('\n\n') || undefined };
+      const l: Live = { key: meta.key, agent, cwd, adapter, runner, account, apiCredit: o.apiCredit, creditFingerprint: credit ? crypto.createHash('sha256').update(credit).digest('hex') : undefined, firstNotes: add.notes.join('\n\n') || undefined };
       if (!opts.detached) this.attach(l);
       return l;
     } finally {
@@ -3567,6 +3597,7 @@ export class SessionManager extends EventEmitter {
       const family = this.familyOf(key);
       // In turn with the other sessions moving by themselves, and never onto an account kept for those moved there lately.
       const moved = await this.inTurn(agent, async (): Promise<{ value: LimitAfter | null; arrived?: Promise<void> }> => {
+        if (!autoSwitchOn(this.db)) return { value: null };
         const to = await this.freeAccount(agent, from, family, false, true);
         if (!to) return { value: null };
         // Its plan does not include the session's model, rather than a limit.
@@ -3584,7 +3615,7 @@ export class SessionManager extends EventEmitter {
         return { value: { goes: 'account', to: this.accountName(agent, to.id) }, arrived };
       });
       if (moved) return moved;
-      if (agent === 'claude' && (await this.toCredit(key))) {
+      if ((agent === 'claude' || agent === 'codex') && (await this.toCredit(key, agent))) {
         await this.deliverOrQueue(key, `${this.accountName(agent, from)} reached its usage limit and no other account has usage left, so this session now runs on API credit. Continue where you left off.${subagentsLine(stopped)}`, { resume: true });
         return { goes: 'credit' };
       }
@@ -3809,7 +3840,7 @@ export class SessionManager extends EventEmitter {
       const moved = byItself ? await this.inTurn(agent, move) : (await move()).value;
       if (moved) return moved;
     }
-    if (agent === 'claude' && (await this.toCredit(key))) return 'send';
+    if ((agent === 'claude' || agent === 'codex') && (await this.toCredit(key, agent))) return 'send';
     // Nowhere to go while a reading that worked says its own account is still at the limit (or its plan turned the model
     // away, or its subscription was refused): continued by itself, its message would only be turned away, so it waits for
     // the next account back. Yours goes.
@@ -3828,32 +3859,35 @@ export class SessionManager extends EventEmitter {
   }
 
   /**
-   * The API key a Claude run as this account bills to: with Use API credit on, when the account is at its plan's
+   * The API key a run as this account bills to: with Use API credit on, when the account is at its plan's
    * limit and no other has usage left (Switch accounts at a limit on), its own key, else another account's. Null
    * otherwise: a usage that could not be read never moves work onto API billing.
    */
-  private async creditKey(account: string | undefined, family: string | null = null): Promise<string | null> {
+  private async creditKey(account: string | undefined, family: string | null = null, agent: 'claude' | 'codex' = 'claude'): Promise<string | null> {
     if (!apiCreditOn(this.db)) return null;
-    const keys = [account, ...accountPool(this.db, 'claude').filter((id) => id !== account)].map((id) => apiKeyOf(this.db, id));
-    if (!keys.some(Boolean)) return null;
+    const pool = [account, ...accountPool(this.db, agent).filter((id) => id !== account)];
+    const source = pool.findIndex((id) => hasApiKey(this.db, id, agent));
+    if (source < 0) return null;
     // For the model it runs: a limit of another model alone leaves the plan, and a plan that turned that model away does not.
-    const own = await this.usageOf('claude', account);
-    if (!own?.ok || (!SessionManager.usedUp(own, family) && !this.refusesModel('claude', account, family) && !this.refusedSubscription('claude', account, own))) return null;
-    if (autoSwitchOn(this.db) && (await this.freeAccount('claude', account, family))) return null;
-    return keys.find(Boolean) ?? null;
+    const own = await this.usageOf(agent, account, agent === 'codex' ? 15_000 : undefined);
+    if (!own?.ok || own.signedOut || isSignedOut(agent, account)) return null;
+    if (agent === 'codex' && (this.controlFor('codex', account).limitsUnavailable || pastItsReset(own))) return null;
+    if (!SessionManager.usedUp(own, family) && !this.refusesModel(agent, account, family) && !this.refusedSubscription(agent, account, own)) return null;
+    if (autoSwitchOn(this.db) && (await this.freeAccount(agent, account, family))) return null;
+    return apiCreditOn(this.db) ? apiKeyOf(this.db, pool[source], agent) : null;
   }
 
   /**
-   * Moves a Claude session at its limit onto API credit when that is how it would run now: its agent process
+   * Moves a Claude Code or Codex session at its limit onto API credit when that is how it would run now: its agent process
    * stops, and the next message starts it again billed to the API key. True when it did.
    */
-  private async toCredit(key: string): Promise<boolean> {
+  private async toCredit(key: string, agent: 'claude' | 'codex'): Promise<boolean> {
     // Already on it: a limit now is the API's own (credit used up), and nothing changes.
     if (this.external.get(nativeKeyOf(this.db, key)) || this.lives.get(key)?.apiCredit) return false;
-    if (!(await this.creditKey(this.accountOf(key), this.familyOf(key)))) return false;
+    if (!(await this.creditKey(this.accountOf(key), this.familyOf(key), agent))) return false;
     await this.stopAndWait(key);
     const s = this.summary(key);
-    this.emit('toast', { level: 'info', text: `${s?.title ?? 'A session'}: every Claude account is at its usage limit, so it continues on API credit` });
+    this.emit('toast', { level: 'info', text: `${s?.title ?? 'A session'}: every ${agent === 'codex' ? 'Codex' : 'Claude'} account is at its usage limit, so it continues on API credit` });
     return true;
   }
 
@@ -3864,17 +3898,19 @@ export class SessionManager extends EventEmitter {
   private async leaveCredit(key: string) {
     const l = this.lives.get(key);
     if (!l?.apiCredit || this.switching.has(key)) return;
+    const agent = this.accountAgentOf(key);
+    if (agent !== 'claude' && agent !== 'codex') return;
     this.switching.add(key);
     try {
       const from = this.accountOf(key);
       const family = this.familyOf(key);
-      const own = await this.usageOf('claude', from, 600_000);
-      if (own?.ok && !SessionManager.usedUp(own, family) && !this.refusesModel('claude', from, family) && !this.refusedSubscription('claude', from, own)) {
+      const own = await this.usageOf(agent, from, 600_000);
+      if (own?.ok && !SessionManager.usedUp(own, family) && !this.refusesModel(agent, from, family) && !this.refusedSubscription(agent, from, own)) {
         if (this.lives.get(key) === l && l.adapter.state.status === 'idle') await this.stopAndWait(key);
         return;
       }
       if (!autoSwitchOn(this.db)) return;
-      const to = await this.freeAccount('claude', from, family);
+      const to = await this.freeAccount(agent, from, family);
       if (to && this.lives.get(key) === l && l.adapter.state.status === 'idle') await this.carryOver(key, from, to.id);
     } finally {
       this.switching.delete(key);
@@ -4826,12 +4862,18 @@ export class SessionManager extends EventEmitter {
   private async handing<T>(key: string, fn: () => Promise<T>): Promise<T> {
     const m = (this.sending ??= new Map());
     m.set(key, (m.get(key) ?? 0) + 1);
+    this.queueSummary(key);
+    this.queueAncestors(key);
     try {
       return await fn();
     } finally {
       const n = (m.get(key) ?? 1) - 1;
       if (n > 0) m.set(key, n);
-      else m.delete(key);
+      else {
+        m.delete(key);
+        this.queueSummary(key);
+        this.queueAncestors(key);
+      }
     }
   }
 
@@ -5259,6 +5301,14 @@ export class SessionManager extends EventEmitter {
 
   private async sendNow(key: string, text: string, images: ImageInput[], files: FileInput[], queued: () => 'queued', subscriptionOnly = false): Promise<'queued' | undefined> {
     await beforeSend(key);
+    // A key may have been removed, rotated or disabled while the session sat idle.
+    // Recheck the plan too, even on a single account with account switching off.
+    const paid = this.lives.get(key);
+    if (paid?.agent === 'codex' && paid.apiCredit && paid.adapter.state.status === 'idle') {
+      const current = await this.creditKey(paid.account, null, 'codex');
+      if (this.lives.get(key) === paid && paid.adapter.state.status === 'idle' &&
+          (!current || crypto.createHash('sha256').update(current).digest('hex') !== paid.creditFingerprint)) await this.stopAndWait(key);
+    }
     await this.switchBeforeSend(key).catch(() => {});
     if (subscriptionOnly && this.userStopped.has(key)) return;
     if (!this.lives.has(key)) await this.start(key, {}, undefined, subscriptionOnly);
@@ -5483,7 +5533,7 @@ export class SessionManager extends EventEmitter {
       out.push({
         key: l.key,
         external: false,
-        status: l.adapter.exited ? 'exited' : s.status,
+        status: l.adapter.exited ? 'exited' : workStatus(s),
         error: s.error,
         startedAt: s.startedAt,
         turnStartedAt: s.turnStartedAt,
@@ -5869,9 +5919,7 @@ export class SessionManager extends EventEmitter {
     this.db.prepare('delete from queued where key = ?').run(key);
     for (const native of nativeKeys) {
       this.db.prepare('delete from chunk_text where key = ?').run(native);
-      if (o.keepActivity)
-        this.db.prepare('insert or replace into retired (key, cwd, model, acp_agent) select s.key, s.cwd, s.model, a.acp_agent from sessions s left join app_sessions a on a.key = ? where s.key = ?')
-          .run(key, native);
+      if (o.keepActivity) this.db.prepare(RETIRE_SESSION).run(native);
       else {
         this.db.prepare('delete from activity where key = ? or root = ?').run(native, native);
         this.db.prepare('delete from retired where key = ?').run(native);
@@ -5940,7 +5988,7 @@ export class SessionManager extends EventEmitter {
       const s = l.adapter.state;
       // A session waiting on the memory question or its build has had no message yet: it is not idle, it is waiting for you.
       if (this.gates.has(l.key)) continue;
-      if (s.status === 'idle' && !s.pendingApprovals && !(s.backgroundTasks?.length) && now - l.adapter.lastActivity > config.idleStopMs) {
+      if (resting(l.adapter) && !s.pendingApprovals && now - l.adapter.lastActivity > config.idleStopMs) {
         console.log(`[idle] stopping ${l.key}`);
         l.adapter.stop();
       }

@@ -32,15 +32,15 @@ Customは、他のエージェントと同じように、プロジェクトの`A
 
 ## Customのセッションを始める
 
-スタートページの**エージェント**メニューでCustomを選び、続けて**モデル**でモデルを選びます。
+スタートページの**オプション → 実行環境**メニューでCustomを選び、続けて**モデル**でモデルを選びます。
 
 ![スタートページのエージェントメニュー：Claude Code、Codex、Custom（「Any model: OpenRouter, Ollama, vLLM」）、実行場所、Custom用モデル](images/custom-agent.webp)
 
-1. スタートページで**エージェント**をクリックし、**Custom**（「Any model: OpenRouter, Ollama, vLLM」）を選びます。
+1. スタートページで**オプション → 実行環境**をクリックし、**Custom**（「Any model: OpenRouter, Ollama, vLLM」）を選びます。
 2. **モデル**をクリックし、使うモデルを選びます。メニューに表示されている場合は**自動**も選べます。
    - Customのティアは、持っているモデルから自動で埋まります。Claudeプランのモデル、次にChatGPTプランのモデル、次にGrokプランのモデル、最後にこのコンピューター以外で追加したモデルの順です。
    - 最高ティアにモデルが指定されると、**自動**のセッションはそのモデルで始まり、サブエージェントを指揮します（[ティア：仕事の種類ごとのモデル](/guide/agents-models#tiers-a-model-for-each-kind-of-job)をご覧ください）。
-   - 一覧が空の場合は、先にモデルを追加します。**エージェント** → **Custom用モデル**から追加できます。
+   - 一覧が空の場合は、先にモデルを追加します。**オプション → 実行環境** → **Custom用モデル**から追加できます。
 3. **オプション**で**権限**を選びます（[Customが確認なしでできることを選ぶ](#choose-what-custom-may-do-without-asking)をご覧ください）。**思考レベル**は、推論するモデルで選べます。それ以外のモデルには、Customの思考レベル設定はありません。選べる内容はモデルによって異なります。
    - ClaudeやChatGPT、Grokのプランのモデル：そのプログラムが一覧に出す思考レベル（**デフォルト**を選んでいる間は、プログラム自身の設定）
    - [OpenRouterのモデル](/guide/agents-models#effort-for-openrouter-models)：OpenRouterが一覧に出す思考レベル（**デフォルト**を選んでいる間は中）

@@ -47,8 +47,8 @@ export function takeClosedTab(index = 0): ClosedTab | undefined {
   return Number.isInteger(index) && index >= 0 && index < closedTabs.length ? closedTabs.splice(index, 1)[0] : undefined;
 }
 
-/** How long the agent's pointer takes to glide to where it acts, while someone watches (the action waits for it). */
-export const GLIDE_MS = 300;
+/** How long the live pointer takes to glide while someone watches. */
+export const GLIDE_MS = 90;
 /** The session's browser a tab belongs to. */
 const ownerOf = (t: Tab) => t.owner as SessionBrowser;
 /** A browser nobody used or watched for this long closes. */
@@ -764,6 +764,8 @@ export class SessionBrowser implements TabOwner {
   groups = new TabGroups();
   active: Tab | null = null;
   driver: 'agent' | 'user' = 'agent';
+  /** A handoff invalidates any pending batch even when control returns between two actions. */
+  takeovers = 0;
   asks: BrowserAsk[] = [];
   /** What the user allowed pressing on signed-in sites (confirm.ts): the button's words and site, until when. */
   allowed = new Map<string, number>();
@@ -1050,8 +1052,8 @@ export class SessionBrowser implements TabOwner {
 
   /**
    * The agent's pointer, for the live view: it goes to a place on the page (CSS pixels; a key is pressed where it
-   * rests) and acts there. While someone watches, it glides from where it was and this waits as long, so the eye has
-   * followed it before the click lands; nobody watching, nothing waits. Returns what was shown, in fractions.
+   * rests) and acts there. While someone watches, it glides from where it was without delaying the action.
+   * Returns what was shown, in fractions.
    */
   async pointAt(t: Tab, p: { x?: number; y?: number; act: PointerAct; box?: { x: number; y: number; w: number; h: number }; dir?: Way; keys?: string }): Promise<AgentPointer> {
     const from = this.pointer ?? { x: 0.5, y: 0.5 };
@@ -1069,7 +1071,6 @@ export class SessionBrowser implements TabOwner {
     this.pointerTab = t.targetId;
     d().toSubscribers(this.key, { t: 'feature', id: 'browser', key: this.key, data: { type: 'pointer', tab: t.targetId, pointer: shown } });
     this.changed();
-    if (shown.glide) await sleep(shown.glide);
     return shown;
   }
 
@@ -1096,6 +1097,7 @@ export class SessionBrowser implements TabOwner {
   async takeOver(on: boolean, fit?: { w: number; h: number; scale: number }) {
     this.lastUse = Date.now();
     if (on) {
+      this.takeovers++;
       this.driver = 'user';
       const t = await this.tab();
       if (t.free) {

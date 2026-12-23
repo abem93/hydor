@@ -1,7 +1,7 @@
 // Experiments, a section of its own on the rail: jobs that wait for a free GPU on any of your machines (or a cluster's
 // queue), run on their own, and are kept so you can compare them. The address says what shows: /experiments is the
-// Overview (what runs now, the experiments as cards, the latest runs), ?e=<experiment> one experiment (its runs,
-// charts and hyperparameters; ?e= alone is the runs without one), ?evaluation=<id> one evaluation (&score=<id> one of
+// Overview (runs by status or project), ?e=<experiment> one experiment (its runs,
+// charts, findings and hyperparameters; ?e= alone is the runs without one), ?evaluation=<id> one evaluation (&score=<id> one of
 // its scores), ?evolution=<id> one evolution (&try=<id> one of its tries), /experiments/<id> one run. A wide screen has
 // a sidebar with the queue, the GPUs, the evaluations and the experiments by category; a narrow one stacks the views.
 // Ticked runs (by their key) stay ticked from view to view, in a bar at the bottom to compare them, make a table, or
@@ -32,6 +32,8 @@ import { EvolutionView } from './EvolutionView';
 import { evolvingBy } from './evolveWords';
 import { ExperimentView } from './Experiment';
 import { Home } from './Home';
+import { GroupSwitch, useRunOverview } from './RunOverview';
+import { ProjectNav } from './ProjectNav';
 import { NewRun } from './NewRun';
 import { nightDay } from './nightWords';
 import { PickedBar } from './PickedBar';
@@ -39,12 +41,13 @@ import { Places } from './Places';
 import { useExperimentMarks } from './marksStore';
 import { standingsOf } from './runList';
 import { RunView } from './RunView';
+import { NavPane } from '../layout/SideColumn';
 import { entriesOf, Sidebar } from './Sidebar';
 import { TableDialog, TablesList, type TableStart } from './TableDialog';
 import { EXPERIMENTS_TOUR } from './tour';
 
 const TAB_KEY = 'hydor.experiments.tab';
-const EXPERIMENT_TABS: ExperimentTab[] = ['runs', 'charts', 'params'];
+const EXPERIMENT_TABS: ExperimentTab[] = ['runs', 'charts', 'params', 'findings'];
 const RUN_TABS: RunTab[] = ['overview', 'charts', 'log'];
 /** Runs compared at once, at most (as many as the charts draw). */
 const MOST_COMPARED = 8;
@@ -64,7 +67,7 @@ export function ExperimentsPage() {
   const search = useSearch();
   const q = new URLSearchParams(search);
   const wide = useMediaQuery('(min-width: 1024px)');
-  const { runs, error } = useRuns(true);
+  const { runs, error, reload } = useRuns(true);
   const { groups } = useGroups();
   const queue = useQueue();
   const [clusters, setClusters] = useState<ClusterSpec[]>([]);
@@ -161,6 +164,7 @@ export function ExperimentsPage() {
 
   const all = runs ?? [];
   const entries = useMemo(() => entriesOf(all, groups), [runs, groups]); // eslint-disable-line react-hooks/exhaustive-deps
+  const dashboard = useRunOverview(view === 'overview' ? runs : null, entries, placeOf);
   const categories = useMemo(() => [...new Set([...groups.values()].map((g) => g.category?.trim() ?? '').filter(Boolean))].sort((a, b) => a.localeCompare(b)), [groups]);
 
   // The night the address names, and its runs (this computer's; they may be older than the ones loaded).
@@ -243,6 +247,7 @@ export function ExperimentsPage() {
   let expTab: ExperimentTab = fromAddress ?? savedTab();
   // The Hyperparameters tab is there for 2 runs or more whose settings differ.
   const expRows = useMemo(() => standingsOf(expRuns).rows, [expRuns]);
+  if (!experiment && expTab === 'findings') expTab = 'runs';
   if (!fromAddress && expTab === 'params' && !(expRows.length >= 2 && differingParams(expRows).length)) expTab = 'runs';
   const onExpTab = (t: ExperimentTab) => {
     try {
@@ -262,6 +267,7 @@ export function ExperimentsPage() {
 
   const actions = (
     <div className="flex items-center gap-1">
+      {view === 'overview' && wide && <GroupSwitch view={dashboard} />}
       <TourButton id="experiments" />
       <Button data-intro="exp-new" size="sm" variant="primary" icon={<Plus size={15} />} onClick={() => setNewRun({ group: view === 'experiment' && experiment ? experiment : undefined })}>
         New run
@@ -388,6 +394,8 @@ export function ExperimentsPage() {
           )
         ) : (
           <Home
+            view={dashboard}
+            onRetry={reload}
             runs={runs}
             error={error}
             entries={entries}
@@ -416,25 +424,28 @@ export function ExperimentsPage() {
   return (
     // data-i18n: the page's own words where they mean something else elsewhere ("Run" is a run here, not "to run").
     <div data-i18n="experiments" className="flex h-full min-h-0 flex-col">
-      {!detailOnPhone && <PageHeader title="Experiments" actions={actions} />}
+      {!detailOnPhone && <PageHeader navigation={wide} title="Experiments" actions={actions} />}
       <div className="flex min-h-0 flex-1">
         {wide && (
-          <Sidebar
-            runs={runs}
-            entries={entries}
-            queue={queue}
-            q={find}
-            onQ={setFind}
-            current={current}
-            onOverview={overview}
-            onOpen={openExperiment}
-            onOpenRun={(id) => openRun({ id })}
-            evaluations={evals}
-            scoring={scoring}
-            evolving={evolving}
-            evaluation={evaluation ?? evolutionOf}
-            onOpenEvaluation={openEvaluation}
-          />
+          <NavPane>
+            <Sidebar
+              projects={view === 'overview' && runs?.length ? <ProjectNav {...dashboard.nav} narrow={false} /> : undefined}
+              runs={runs}
+              entries={entries}
+              queue={queue}
+              q={find}
+              onQ={setFind}
+              current={current}
+              onOverview={overview}
+              onOpen={openExperiment}
+              onOpenRun={(id) => openRun({ id })}
+              evaluations={evals}
+              scoring={scoring}
+              evolving={evolving}
+              evaluation={evaluation ?? evolutionOf}
+              onOpenEvaluation={openEvaluation}
+            />
+          </NavPane>
         )}
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           {body}

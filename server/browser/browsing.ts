@@ -960,14 +960,23 @@ export function browsingRoutes(d: Deps) {
    * Your browsing, started when it is not running, with the tabs it had last time (and the home page when it had none,
    * unless a page is about to be opened in it: `home` false). Only in the desktop app.
    */
-  const browsing = (home = true) => {
+  function browsing(home?: boolean): Promise<SessionBrowser>;
+  function browsing(home: 'preload'): Promise<SessionBrowser | null>;
+  function browsing(home: boolean | 'preload' = true) {
     requireDesktop();
     return alone(async () => {
+      // Decide inside the same queue as an explicit open. Startup must never select a tab,
+      // replace a link from another app or wake unrelated pages in the background.
+      if (home === 'preload' && browserOf(BROWSING_KEY)) return null;
+      const saved = savedTabs(kv.get(TABS_KEY));
+      if (home === 'preload' && saved.tabs.length) {
+        const prefs = browsingPrefs(db);
+        if (saved.tabs[saved.active] !== prefs.home || (saved.tabs.length > 1 && !prefs.sleepTabs)) return null;
+      }
       const b = await ensureBrowser(BROWSING_KEY, downloadsFolder(), BROWSING_PROFILE);
       if (!restored.has(b)) {
         restored.add(b);
         tellPrefs();
-        const saved = savedTabs(kv.get(TABS_KEY));
         const made: (Tab | undefined)[] = [];
         // With Put unused tabs to sleep on, only the tab that was in front loads: the others come back asleep, with their titles and icons.
         const drowsy = browsingPrefs(db).sleepTabs;
@@ -1010,7 +1019,7 @@ export function browsingRoutes(d: Deps) {
       }
       return b;
     });
-  };
+  }
 
   /** The tabs as the sleeping clock sees them (sleep.ts): the rule's facts and what asking the page and putting it to sleep do. */
   const sleepCandidates = (b: SessionBrowser): SleepCandidate[] =>
@@ -1076,6 +1085,11 @@ export function browsingRoutes(d: Deps) {
 
   app.post('/api/browser/browsing/open', async (req) => {
     const url = typeof B(req).url === 'string' ? B(req).url.trim() : '';
+    if (B(req).preload === true) {
+      if (url) throw new HttpError(400, 'Only the home page can be preloaded');
+      const b = await browsing('preload');
+      return { key: BROWSING_KEY, view: b?.view() ?? null };
+    }
     const b = await browsing(!url);
     if (url) await go(b, url, { newTab: true });
     return { key: BROWSING_KEY, view: b.view() };

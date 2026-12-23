@@ -18,15 +18,26 @@ Chaque conversation avec un agent est une **session**. Les sessions continuent d
 
 ## Se repérer
 
-L’écran comporte trois parties :
+Sur ordinateur, **Sessions** et [**Fichiers**](/files) se trouvent en haut de la barre d’icônes à gauche.
+
+Avec un compte administrateur, vous disposez de deux raccourcis.
+
+- Cliquez sur le logo Hydor au-dessus de **Sessions** pour démarrer une nouvelle session.
+- La loupe à droite de la barre d’outils de chaque page (**Rechercher dans Hydor**) ouvre la même fenêtre de recherche que Ctrl+K (⌘K sur Mac).
+
+Pour voir les prochaines exécutions, ouvrez **Agents** → [**Planifications**](/agents/schedules). Pour changer de thème, choisissez **Basculer entre clair et sombre** dans la zone de recherche.
+
+Le reste de l’écran se divise en trois parties.
 
 - La **barre d’icônes**, une bande étroite d’outils tout à gauche.
-- Une **colonne** à côté, sur certaines pages : la **barre latérale** avec vos sessions sur la page de démarrage et dans une session, ou la liste propre aux Apps, aux Agents, à l’Aide ou aux Paramètres.
+- Sur certaines pages, une **colonne de navigation** à côté de la barre d’icônes, comme la **barre latérale** qui liste vos sessions ou la colonne **Emplacements** dans **Fichiers**.
 - La page où vous vous trouvez (la page de démarrage, une session, les Paramètres…).
 
 Sur un ordinateur, la barre d’icônes est toujours présente. Sur un téléphone, il n’y a pas de barre d’icônes : la barre latérale est un tiroir qui s’ouvre en glissant et qui contient aussi les outils (voir [Utiliser l’app sur un téléphone](#use-the-app-on-a-phone)).
 
-Sur un ordinateur, vous pouvez élargir ou rétrécir la colonne, de 180 à 560 pixels : faites glisser son bord droit, ou cliquez sur le bord et appuyez sur les flèches gauche et droite du clavier. La largeur est la même pour toutes les colonnes et elle est conservée dans ce navigateur.
+Sur ordinateur, faites glisser le bord droit d’une colonne de navigation située à gauche pour en régler la largeur. Au clavier, appuyez sur Tab jusqu’à ce que le bord soit en surbrillance, puis sur ← ou →.
+
+Sur ordinateur, une ligne en surbrillance indique la sélection en cours dans chaque barre latérale. Toutes les colonnes de navigation à gauche reprennent la dernière largeur que vous avez choisie dans ce navigateur (de 180 à 560 pixels). Si la place manque, la colonne se rétrécit temporairement. Quand vous élargissez la fenêtre, la colonne retrouve la largeur choisie dès qu’il y a assez de place.
 
 ### La barre d’icônes
 
@@ -34,18 +45,19 @@ La barre d’icônes est une colonne d’icônes ; pointez-en une, ou rejoignez-
 
 ![La barre d’icônes au bord gauche, avec l’infobulle de la tuile Jobs et les nombres sur Jobs et Boîte de réception](images/start-rail.webp)
 
-De haut en bas :
+**Sessions** et **Fichiers** restent en haut de la barre d’icônes, juste sous le logo Hydor pour les administrateurs.
 
 - **Sessions** : affiche vos sessions dans la barre latérale.
   - Quand vous êtes sur la page de démarrage ou dans une session, elle masque ou affiche la barre latérale (comme Ctrl+B).
   - Depuis toute autre page, elle affiche la barre latérale et vous ramène à la session que vous aviez ouverte en dernier dans cette fenêtre, ou à la page de démarrage s’il n’y en avait pas.
   - Tant que la barre latérale est masquée, un petit point sur cette tuile indique qu’il s’est passé quelque chose sur une autre machine (voir [Passer d’une machine à l’autre](/guide/devices#switch-between-machines)).
+- **Fichiers** se trouve juste sous **Sessions**. La page s’ouvre là où vous l’aviez laissée.
 
-Viennent ensuite les sections de l’app (l’app de bureau en compte huit ; l’app web et le téléphone en ont sept, sans **Navigateur**) :
+Vous pouvez changer l’ordre des sections sous ces deux icônes. **Navigateur** apparaît uniquement dans l’app de bureau.
 
 - **Navigateur** : un navigateur bien à vous, uniquement dans l’app de bureau, avec des onglets, des onglets privés, une barre d’adresse intelligente, la traduction des pages, le mode lecture, des favoris, un historique, un bloqueur de publicités et des extensions Chrome, depuis lequel vous pouvez confier une page à un agent. Voir [Votre propre navigateur](/guide/web#your-own-browser).
 - **Projets** : chaque projet sous forme de carte, avec ce qu’il contient et la date de sa dernière activité ; un clic sur une carte ouvre les détails du projet. Voir [Retrouver tous vos projets](/guide/projects#find-all-your-projects).
-- **Fichiers** : les fichiers de cet ordinateur, à parcourir, ouvrir et modifier. Voir [Ouvrir la page Fichiers](/guide/files-git#open-the-files-page).
+  - Sur téléphone, **Fichiers** vient par défaut juste après **Projets** dans le tiroir. Voir [Ouvrir la page Fichiers](/guide/files-git#open-the-files-page).
 - **Agents** : vos agents, avec pour chacun ce qu’il fait, où et quand il travaille, avec quoi il réfléchit et qui il sollicite, ainsi que ceux fournis avec l’app. Voir [Agents](/guide/agents).
 - **Apps** : les tâches que vous exécutez encore et encore : remplissez un formulaire, et un agent fait le travail. Voir [Apps](/guide/apps).
 - **Git** : vos dépôts, leurs modifications, leurs branches et leur historique, avec une courte visite guidée la première fois que vous l’ouvrez. Voir [Voir vos dépôts sur la page Git](/guide/files-git#see-your-repositories-on-the-git-page).
@@ -55,15 +67,14 @@ Viennent ensuite les sections de l’app (l’app de bureau en compte huit ; l�
 Juste en dessous, toujours au même endroit :
 
 - **Boîte de réception** : tout ce qui vous attend, comme les approbations, les questions et les formulaires, de toutes les sessions, tâches planifiées et machines. Un nombre sur son coin indique combien de choses vous attendent en ce moment. Voir [Boîte de réception et notifications](/guide/inbox).
-- **Recherche** : ouvre la zone de recherche (comme Ctrl+K).
 
 Puis, après un espace, les outils :
 
-- **Utilisation** : la part des limites de chaque forfait que vous avez utilisée et le moment où elles se réinitialisent, avec les onglets **Activité** et **Arène**. Voir [Utilisation, limites et coûts](/guide/usage).
+- **Utilisation** affiche une estimation des coûts aux tarifs de l’API, la part consommée de chaque forfait et la date de réinitialisation des limites. Vous y trouverez aussi les onglets **Activité** et **Arène**. Voir [Utilisation, limites et coûts](/guide/usage).
   - Une fine barre sous son icône montre ce qu’il reste sur l’ensemble de vos abonnements payants, ou de vos abonnements gratuits si vous n’en avez aucun de payant, en rouge quand il ne reste plus rien.
 - **Système** : cet ordinateur, avec un onglet pour chacun de ses outils. Voir [Fichiers, Git, Terminal et Aperçu](/guide/files-git).
   - **Vue d’ensemble** : son état, et ce que contiennent ses outils en ce moment.
-  - **Terminal** : des shells qui continuent de tourner quand vous quittez la page.
+  - **Terminal** affiche un onglet par shell. Les shells continuent de fonctionner quand vous quittez la page.
   - **Aperçu** : le serveur de développement d’une app web qui tourne ici ; uniquement sur les pages propres à cette machine.
   - **Moniteur** : processeurs, cartes graphiques, mémoire, disques et programmes les plus gourmands, en direct.
 - **Paramètres** : tout ce que l’app permet de régler. Un point dessus signifie qu’une version plus récente est disponible. Voir [Tous les paramètres](/guide/settings).
@@ -71,25 +82,31 @@ Puis, après un espace, les outils :
 
 ### Changer l’ordre de la barre d’icônes
 
-Les sections se suivent dans l’ordre Navigateur, Projets, Fichiers, Agents, Apps, Git, Expériences, Jobs, puis Boîte de réception et Recherche, et les outils en dessous dans l’ordre Utilisation, Système, Paramètres, Aide : c’est leur ordre habituel. Pour le modifier :
+Les sections Navigateur, Projets, Agents, Apps, Git, Expériences, Jobs et Boîte de réception apparaissent habituellement dans cet ordre. En dessous se trouvent les outils Utilisation, Système, Paramètres et Aide, dans cet ordre. Vous pouvez modifier cet ordre.
 
-- Faites glisser une tuile à un autre endroit de son propre groupe (les sections, ou les outils en bas). La Boîte de réception et la Recherche restent juste sous les sections.
+- Faites glisser une tuile à un autre endroit de son propre groupe (les sections, ou les outils en bas). La boîte de réception reste juste sous les sections.
 - Une fois les tuiles déplacées, faites un clic droit sur l’une d’elles et choisissez **Revenir à l’ordre habituel** pour toutes les remettre en place.
-- Une tuile apportée par une version plus récente prend sa place habituelle dans l’ordre que vous avez défini (Fichiers juste avant Agents, par exemple), et non la fin de la liste.
-- Les tuiles gardent l’ordre que vous avez défini sur tous vos appareils, quelle que soit la machine que vous regardez.
+- Quand une nouvelle version ajoute une tuile, celle-ci prend sa place habituelle dans l’ordre que vous avez défini, au lieu de se retrouver en fin de liste. Par exemple, Jobs se place juste après Expériences.
+- L’ordre choisi s’applique à tous vos appareils, quelle que soit la machine que vous consultez. Sur téléphone, vous pouvez aussi déplacer **Fichiers** et **Recherche** dans le tiroir.
 
 Dans une fenêtre trop basse pour afficher toutes les tuiles, la barre d’icônes défile.
 
 ### Les pages qui ont une colonne
 
+Sur ordinateur, **Ctrl+B** (⌘B sur Mac) affiche ou masque les colonnes suivantes. La barre d’icônes reste visible.
+
 - La barre latérale avec vos sessions ne s’affiche que sur la page de démarrage, dans une session et dans sa relecture.
-- Les pages **Apps**, **Agents**, **Aide** et **Paramètres** ont une colonne du même genre, avec le logo, leur propre liste (les rubriques de la page Apps et de la page Agents, les sujets du guide, les sections des Paramètres) et **Masquer la barre latérale**.
+- **Apps**, **Agents**, **Aide** et **Paramètres** ont chacun une colonne avec leur propre liste et le bouton **Masquer la barre latérale**. Les administrateurs voient le nom de la page en haut de la colonne.
 - La page **Navigateur** affiche ses onglets dans une colonne à elle.
-- Les autres pages (Projets, Boîte de réception, Utilisation, Système…) occupent toute la largeur.
+- Dans une fenêtre large, **Agents** → **Planifications** affiche une colonne avec le calendrier et les filtres.
 
-**Ctrl+B** masque ou affiche la colonne de la page où vous vous trouvez, et toutes les colonnes ont la même largeur. Une colonne qui contient plus que ce qui tient affiche sa barre de défilement, et son pied s’estompe tant qu’il reste du contenu en dessous.
+Dans une fenêtre large, la colonne **Emplacements** de **Fichiers** et les colonnes de navigation de **Projets**, **Boîte de réception**, **Git**, **Expériences** et **Jobs** reprennent la même largeur enregistrée. Ces colonnes restent visibles quand vous appuyez sur **Ctrl+B**. Pour masquer ou afficher **Emplacements**, utilisez le bouton de la barre latérale dans **Fichiers**.
 
-Pendant que la page se reconnecte à l’app, une icône Wi-Fi barrée s’affiche à côté du logo en haut de la colonne, ou en haut de la barre d’icônes quand aucune colonne n’est affichée (elle est masquée, ou la page n’en a pas).
+Les pages comme **Utilisation** et **Système** occupent toute la largeur.
+
+Une colonne qui contient plus que ce qui tient affiche sa barre de défilement, et son pied s’estompe tant qu’il reste du contenu en dessous.
+
+Pendant la reconnexion, une icône Wi-Fi barrée apparaît en haut de la colonne. Si aucune colonne n’est visible, elle apparaît en haut de la barre d’icônes.
 
 ### La barre latérale
 
@@ -99,7 +116,7 @@ La barre latérale est la colonne à côté de la barre d’icônes. Elle contie
 
 De haut en bas, elle comprend :
 
-- Le logo **HYDΩR**, avec le bouton **Filtrer et regrouper les sessions** et **Masquer la barre latérale** (Ctrl+B) à la fin.
+- Le titre **Sessions** pour les administrateurs ou le logo **HYDΩR** pour les autres comptes. À côté se trouvent **Filtrer et regrouper les sessions** et **Masquer la barre latérale** (Ctrl+B).
   - Tant que la barre latérale est masquée, le bouton en haut à gauche de la page l’affiche de nouveau, et la barre d’icônes reste.
   - Sur un téléphone, le tiroir a ici le logo, la boîte de réception, le bouton de filtre et **Fermer le menu** à la place.
 - Un sélecteur de machine, uniquement une fois que vous avez ajouté d’autres machines dans [Paramètres → Machines](/settings?s=machines).
@@ -108,7 +125,7 @@ De haut en bas, elle comprend :
 - **Nouvelle session**, qui ouvre la [page de démarrage](#the-start-page).
 - La liste des sessions (voir [La liste des sessions](#the-session-list)).
 
-Pour trouver une session, utilisez la zone de recherche : **Recherche** dans la barre d’icônes (sur un téléphone, **Recherche** parmi les outils au bas du tiroir), ou Ctrl+K (⌘K sur un Mac). Elle trouve les sessions d’après :
+Pour trouver une session, appuyez sur Ctrl+K (⌘K sur Mac) ou, sur téléphone, touchez **Recherche** dans le tiroir. La zone de recherche trouve les sessions d’après :
 
 - leur titre et leur dossier ;
 - l’agent avec lequel elles ont été démarrées (tapez Tuteur pour trouver les sessions démarrées avec Tuteur ; Général est exclu) ;
@@ -413,36 +430,33 @@ Une session en cours d’exécution apparaît toujours sous **Actives** en plus 
 
 ### La page de démarrage
 
-**Nouvelle session** ouvre la page de démarrage. Elle demande « Sur quoi travaillons-nous ? », indique « Demandez ce que vous voulez : recherche, documents, plans, code. » et propose une grande zone de message avec une rangée de choix en dessous.
+**Nouvelle session** ouvre directement la zone de message.
 
-![La page de démarrage : la zone de message avec sa rangée de choix, la ligne Pendant votre absence, les idées pour démarrer et la ligne Aujourd’hui](images/start-page.webp)
+![La page d’accueil avec le modèle, le dossier et les options dans la zone de message, puis les sessions récentes en dessous](images/start-page.webp)
 
-La rangée de choix :
+Les réglages se trouvent dans la zone de message.
 
-- **Fonctionne avec** : le programme qui fait le travail (Claude Code, Codex, Custom ou un autre agent que vous avez ajouté).
+- Dans **Options → Fonctionne avec**, choisissez le programme (Claude Code, Codex, Custom ou un autre agent que vous avez ajouté) et où il s’exécute, notamment dans le cloud. Sur ordinateur, un raccourci vers ce choix se trouve juste avant **Modèle**.
 - **Modèle** : le modèle de cet agent.
-- **Dossier** : l’endroit où l’agent travaille, ou un projet, ou un nouveau dossier créé pour la tâche.
-- **Agent** : le rôle sous lequel la session travaille (Général, Chercheur, Rédacteur, Développeur, Tuteur, Planificateur, Analyste, Créateur d’apps, ou l’un des vôtres ; voir [Agents](/guide/agents)).
-- **Options** : effort, autorisations, mémoire, plafond de dépenses et plus encore. La puce nomme chacune de celles que vous avez réglées autrement que par défaut.
+- Dans **Dossier**, choisissez un projet, un dossier existant ou un nouveau dossier pour la tâche.
+- Dans **Options → Agent**, choisissez le rôle de la session (Général, Chercheur, Rédacteur, Développeur, Tuteur, Planificateur, Analyste, Créateur d’apps ou un de vos agents, voir [Agents](/guide/agents)).
+- Dans **Options**, vous pouvez également régler l’**Effort**, les **Autorisations**, la mémoire, le plafond de dépenses et d’autres paramètres. Le bouton indique les réglages que vous avez modifiés.
 
-Sur un ordinateur, une ligne sous la zone vous le rappelle : « Entrée pour démarrer · Maj+Entrée pour un retour à la ligne ». Lorsque le forfait d’un agent a épuisé son utilisation, une bannière au-dessus de la zone l’indique, avec la date de réinitialisation.
+Lorsque le quota d’un agent est épuisé, un bandeau au-dessus de la zone indique quand il sera renouvelé.
 
-Lorsqu’il s’est passé quelque chose depuis votre dernière visite, **Pendant votre absence** apparaît sous la zone en une ligne : ce qui est terminé, ce qui attend votre intervention, ce qui s’est exécuté tout seul et ce qui s’exécute ensuite (voir [Pendant votre absence](#while-you-were-away)). Lorsqu’il ne s’est rien passé, cette ligne n’apparaît pas.
+**Sessions récentes** affiche jusqu’à trois sessions sous la zone de message, sur ordinateur et sur téléphone, avec les sessions actives en premier. S’il y a eu de l’activité depuis votre dernière visite, **Pendant votre absence** apparaît dans le même en-tête (voir [Pendant votre absence](#while-you-were-away)).
 
-Tant que la zone est vide, des **idées pour démarrer** s’affichent dessous : trois exemples de demandes, deux de vos apps et une automatisation.
+- **Aujourd’hui**, sous les sessions récentes, résume la journée en une ligne, par exemple « Aujourd’hui · 7 sessions · 12 modifications de fichiers · 0,84 $ ». Les valeurs nulles sont omises.
+  - Le montant correspond à ce que coûteraient les tokens de la journée aux tarifs de l’API, la même estimation que **Coût API (est.)** sur la page Activité : avec un forfait (Claude Code, Codex), vous payez à la place le prix de votre forfait.
+  - Placez le pointeur sur la ligne pour voir les lignes modifiées, les tokens et les prompts ; cliquez dessus pour ouvrir la page Activité.
+
+Quand la zone est vide, **Idées pour démarrer** propose trois exemples de demandes, deux de vos apps et une automatisation.
 
 - Cliquez sur un exemple pour le placer dans la zone. Modifiez-le comme vous voulez, puis envoyez-le : rien n’est envoyé avant. Là où il y a « … », mettez vos propres mots. Les exemples changent chaque jour, et dans un dossier contenant du code, ils portent sur le code.
 - Cliquez sur une app pour ouvrir son formulaire : ce sont les deux apps que vous exécutez le plus, ou **Rapport de recherche approfondie** et **Planificateur de voyage** tant que vous n’en avez pas exécuté (voir [Apps](/guide/apps)).
 - Cliquez sur l’automatisation (« Tous les lundis à 8 h 00, envoie-moi … ») pour la placer dans la zone : complétez-la et envoyez-la, et l’agent la configure comme une [tâche planifiée](/guide/tasks).
 
-Les idées se replient dès que vous tapez. **Masquer** les range définitivement, sur tous les appareils ; activez [Idées pour démarrer](/settings?s=general&find=Starter%20ideas) dans Paramètres → App → Général pour les faire revenir. Sur un téléphone, elles forment une seule rangée que vous faites défiler latéralement.
-
-En dessous :
-
-- **Aujourd’hui** résume la journée en une ligne : « Aujourd’hui · 7 sessions · 12 modifications de fichiers · 0,84 $ », en omettant la partie qui vaut zéro.
-  - Le montant correspond à ce que coûteraient les tokens de la journée aux tarifs de l’API, la même estimation que **Coût API (est.)** sur la page Activité : avec un forfait (Claude Code, Codex), vous payez à la place le prix de votre forfait.
-  - Placez le pointeur sur la ligne pour voir les lignes modifiées, les tokens et les prompts ; cliquez dessus pour ouvrir la page Activité.
-- Sur un téléphone, **Récentes** liste vos six dernières sessions sous la zone.
+La rubrique **Idées pour démarrer** est repliée si vous avez des sessions récentes et déployée si vous n’en avez aucune. Les idées se replient dès que vous tapez. **Masquer** les range définitivement, sur tous les appareils ; activez [Idées pour démarrer](/settings?s=general&find=Starter%20ideas) dans Paramètres → App → Général pour les faire revenir. Sur un téléphone, elles forment une seule rangée que vous faites défiler latéralement.
 
 En haut à droite, **Explorer** ouvre un magazine fait pour vous : des articles et des actualités récentes sur ce qui vous occupe et vous intéresse, choisis d’après votre profil et vos dernières sessions (voir [Explorer](/guide/apps#explore)). Un point dessus signale qu’une nouvelle édition est prête et que vous ne l’avez pas encore ouverte.
 
@@ -450,15 +464,15 @@ La page de démarrage mémorise ses choix séparément pour chaque projet, chaqu
 
 ### Pendant votre absence
 
-Lorsque vous revenez dans l’app, vous voyez en un seul endroit ce qui s’est passé pendant votre absence, sous la zone de message de la page de démarrage (au-dessus des idées pour démarrer). Le bloc est replié sur une ligne, le plus important en premier, par exemple « 1 a besoin de vous · 1 échec · 3 terminées · suivant : Morning brief à 07:30 · Depuis hier 18:40 », en omettant la partie qui vaut zéro.
+**Pendant votre absence** résume ce qui s’est passé depuis votre dernière visite en une ligne, par exemple « 1 vous attend · 1 échec · 3 terminées ». Les valeurs nulles sont omises.
 
 ![Pendant votre absence, ouvert sur ce qui a échoué : chaque ligne montre le début de sa dernière réponse ou ce qui s’est mal passé, comment elle s’est terminée et quand](images/start-away.webp)
 
 Pour l’ouvrir :
 
 - Cliquez sur la ligne pour l’ouvrir, ou cliquez sur l’une de ses parties : **a besoin de vous**, **échec** ou **terminées** l’ouvre sur ces seules lignes (**Tout afficher** ramène le reste).
-- **suivant** ouvre les tâches planifiées, et l’heure affiche tout.
-- Sur un téléphone, toute la ligne est un seul bouton qui l’ouvre, et l’heure se trouve dans l’en-tête du bloc ouvert.
+- Si la ligne indique votre prochaine tâche, sélectionnez son nom pour l’ouvrir.
+- Sur téléphone, touchez le résumé pour l’ouvrir. Le panneau ouvert indique depuis quand l’activité est prise en compte.
 
 Une fois ouvert, le bloc affiche jusqu’à six lignes, les plus importantes en premier (**Afficher … de plus** liste les autres) :
 
@@ -491,7 +505,7 @@ Les étapes ci-dessous vous mènent de la connexion à votre premier message. Se
    - Claude Code, Codex, Grok Build et Antigravity CLI fonctionnent dès que vous y êtes connecté : ouvrez [Paramètres → Agents → Comptes](/settings?s=accounts&find=Accounts), repérez le groupe **Comptes**, appuyez sur **Se connecter** à côté de l’agent et suivez les étapes (vous ouvrez un lien, vous approuvez, puis vous collez ou saisissez un code).
    - Custom a besoin d’un modèle : ajoutez-en un dans [Paramètres → Agents → Modèles](/settings?s=models).
 2. Appuyez sur **Nouvelle session** en haut de la barre latérale. L’app s’ouvre aussi sur la page de démarrage.
-3. Appuyez sur **Fonctionne avec** sous la zone de message et choisissez le programme. **Modèle**, à côté, choisit son modèle ; celui marqué « par défaut » convient pour commencer.
+3. Dans la zone de message, ouvrez **Options → Fonctionne avec** et choisissez le programme. Utilisez **Modèle** dans la zone pour choisir son modèle. Celui marqué par défaut convient pour commencer.
 4. Appuyez sur **Dossier** et choisissez où l’agent travaille :
    - un projet, sous **Projets**, pour travailler dans le dossier de ce projet, avec ses documents et ses consignes ;
    - l’un des derniers dossiers que vous avez utilisés, sous **Dossiers**, ou un autre : **Parcourir** vos dossiers, ou saisissez le nom ou le chemin d’un dossier dans **Cherchez un projet ou un dossier, ou saisissez un chemin** ;
@@ -499,7 +513,7 @@ Les étapes ci-dessous vous mènent de la connexion à votre premier message. Se
 
    La plupart des agents démarrent dans un nouveau dossier de tâche si vous ne choisissez pas de dossier ; Développeur travaille dans le dossier que vous choisissez.
 5. Saisissez ce que vous voulez faire dans la zone de message : décrivez une tâche ou posez une question.
-   - Ajoutez des fichiers avec le trombone, ou déposez-les sur la zone.
+   - Ouvrez le menu **+** pour joindre des fichiers ou une capture d’écran si l’appareil le permet. Sur les téléphones sans capture, **Joindre des fichiers** ouvre directement le sélecteur de fichiers. Vous pouvez aussi déposer les fichiers dans la zone de message.
    - Les fichiers déjà présents sur cet ordinateur viennent de la page Fichiers : **Démarrer une session avec ce fichier** dans le menu d’un fichier (voir [Démarrer une session avec des fichiers](/guide/files-git#start-a-session-with-files)).
 6. Appuyez sur Entrée, ou sur **Début**. Sur un téléphone, touchez la flèche ronde.
 
@@ -509,7 +523,7 @@ Suite : [Sessions](/guide/sessions) explique tout ce que vous pouvez faire dans 
 
 ## Tout rechercher avec Ctrl+K
 
-La zone de recherche trouve tout ce qui se trouve dans l’app pendant que vous saisissez, comme Spotlight sur un Mac. Ouvrez-la avec Ctrl+K (⌘K sur un Mac) depuis n’importe quelle page, sauf pendant que vous écrivez dans un éditeur de code ou un terminal. La tuile **Recherche** de la barre d’icônes (sur un téléphone, **Recherche** parmi les outils du tiroir) l’ouvre aussi. Appuyez de nouveau sur Ctrl+K, ou sur Échap, pour la fermer.
+La zone de recherche trouve tout ce qui se trouve dans l’app pendant que vous saisissez, comme Spotlight sur un Mac. Ouvrez-la avec Ctrl+K (⌘K sur un Mac) depuis n’importe quelle page, sauf pendant que vous écrivez dans un éditeur de code ou un terminal. Sur ordinateur, les administrateurs peuvent aussi cliquer sur **Rechercher dans Hydor** à droite de la barre d’outils de la page. Avec un autre compte, choisissez **Recherche** dans la barre d’icônes. Sur téléphone, touchez **Recherche** parmi les outils au bas du tiroir. Utilisez le même raccourci ou appuyez sur Échap pour la fermer.
 
 ![La zone de recherche avec « tram » saisi : les groupes de résultats à gauche, et un aperçu de l’image choisie à droite](images/start-search.webp)
 
@@ -586,17 +600,17 @@ Sur un iPhone ou un iPad, les notifications ne fonctionnent que dans l’app ajo
 
 ### Les menus s’ouvrent en feuilles
 
-Sur un téléphone, les choix sous la zone de message de la page de démarrage (Fonctionne avec, Modèle, Dossier, Agent, Options) s’ouvrent en feuilles depuis le bas de l’écran, au-dessus du clavier. Le champ de recherche de la feuille des dossiers attend que vous le touchiez, pour que le clavier ne cache pas la liste.
+Sur téléphone, **Modèle**, **Dossier** et **Options** s’ouvrent dans des panneaux depuis le bas de l’écran. Un réglage dans **Options** s’ouvre par-dessus. Le champ de recherche des dossiers s’active quand vous le touchez, pour que le clavier ne masque pas la liste.
 
 ### Saisir et envoyer
 
-- La page de démarrage liste vos six dernières sessions sous la zone de message, sous **Récentes** ; **Toutes les sessions** ouvre le tiroir.
+- Touchez une session récente pour la rouvrir ou l’en-tête **Sessions récentes** pour ouvrir le volet latéral.
 - Entrée passe à la ligne. Touchez la flèche ronde pour démarrer une session ou envoyer un message (avec un clavier branché, Ctrl+Entrée ou ⌘Entrée envoie aussi).
 - Dans une session, la zone de message affiche une pastille avec le modèle (et l’effort et les autorisations quand ils ne sont pas les habituels). Elle ouvre une feuille avec **Modèle**, **Effort**, **Autorisations** et la part de l’espace de la conversation déjà utilisée, avec **Compacter**.
 - Pour citer une partie d’une réponse ou de votre propre message, sélectionnez-la : **Devis** apparaît juste sous la sélection.
 - **Détails** s’ouvre par-dessus la conversation, seulement quand vous le demandez.
 - La zone de recherche occupe tout l’écran ; **Annuler** la ferme.
-- Le bouton de capture d’écran n’existe que sur les ordinateurs.
+- Sans capture d’écran, **Joindre des fichiers** ouvre directement le sélecteur de fichiers.
 
 ## Raccourcis clavier
 
@@ -605,7 +619,8 @@ Sur Mac, utilisez ⌘ là où ce tableau indique Ctrl, sauf pour Ctrl+` et Ctrl+
 | Touches | Action | Où |
 | --- | --- | --- |
 | Ctrl+K | Ouvre ou ferme la zone de recherche | Partout, sauf pendant la saisie dans un éditeur de code ou un terminal |
-| Ctrl+B | Affiche ou masque la colonne à côté de la barre d’icônes : la barre latérale, ou celle des Apps, des agents, de l’Aide ou des Paramètres (la barre d’icônes reste) | Partout sur ordinateur, sauf dans un éditeur de code |
+| Ctrl+B | Affiche ou masque la colonne de navigation. La barre d’icônes reste visible | Sur ordinateur, dans Sessions, Apps, Agents, Aide, Paramètres, Navigateur ou Planifications, hors des éditeurs de code |
+| ← / → | Rétrécit ou élargit la colonne de navigation de gauche sur toutes les pages | Sur ordinateur, quand le bord droit de la colonne est en surbrillance |
 | Ctrl+` | Affiche ou masque le panneau du terminal en bas | Sur ordinateur |
 | Ctrl+P | Ouverture rapide : accéder à un fichier à partir d’une partie de son nom, dans le dossier que montre la page Fichiers | Partout |
 | Ctrl+Z | Annule un épinglage, un désépinglage, un archivage, un désarchivage ou une mise en pause, dans les 8 secondes | En dehors des champs de texte |
@@ -634,24 +649,24 @@ Sur Mac, utilisez ⌘ là où ce tableau indique Ctrl, sauf pour Ctrl+` et Ctrl+
 
 ## Obtenir de l’aide
 
-**Aide** dans la barre d’icônes (dans le tiroir sur téléphone) ouvre ce guide. Sa première page affiche une zone où saisir une question ou quelques mots, quelques questions fréquentes et **Ce que Hydor sait faire** (ci-dessous).
+Ouvrez **Aide** dans la barre d’icônes ou dans le tiroir sur téléphone. La première page affiche les **Raccourcis clavier**. Sélectionnez une ligne pour lire la section qui explique le raccourci. Plus bas, vous trouverez des guides associés, des questions fréquentes et **Ce que Hydor sait faire**.
 
-![Première page de l’Aide : la colonne des sujets, la zone pour demander ou chercher, quelques questions à poser et les cartes de Ce que Hydor sait faire](images/start-help.webp)
+![L’aide avec les sujets à gauche, la recherche dans le guide dans la barre d’outils et les raccourcis clavier à côté des sujets](images/start-help.webp)
 
 Organisation du guide :
 
-- **Dans une fenêtre large**, il y a une colonne du même genre que celle de la barre latérale : le logo et **Masquer la barre latérale** sur une ligne, puis **Accueil de l’aide** et tous les sujets, regroupés comme le fait la première page, chacun avec son icône et le sujet ouvert marqué. Quand la colonne est masquée, les cartes figurent aussi sur la première page.
-- **Dans une fenêtre plus étroite ou sur téléphone**, les cartes de la première page ouvrent les sujets, et **Tous les sujets** en haut d’un sujet permet de revenir en arrière.
+- **Dans une fenêtre large**, choisissez un sujet dans la colonne de gauche. Le sujet est mis en évidence et s’ouvre à côté de la colonne. Sélectionnez **Raccourcis clavier** pour revenir à la première page.
+- **Sur téléphone ou lorsque la colonne est masquée**, choisissez **Sujets** à côté de la zone de recherche du guide pour retrouver la même liste. La flèche de retour vous ramène à la première page.
 
-Saisissez une question ou quelques mots dans la zone de la première page :
+Saisissez une question ou quelques mots dans la zone de recherche en haut de n’importe quelle page du guide. Vous pouvez aussi sélectionner une question fréquente sur la première page pour remplir le champ.
 
-- **Les sections correspondantes** s’affichent au fil de la saisie ; cliquez sur l’une d’elles pour l’ouvrir. La zone de recherche (Ctrl+K) les trouve aussi. Pendant que vous saisissez, les questions et **Ce que Hydor sait faire** s’effacent.
-- **Appuyez sur Entrée**, ou cliquez sur **Demander**, et un agent répond dans un panneau à côté du guide, avec des liens vers le bon endroit. Il peut aussi modifier un paramètre ou configurer quelque chose pour vous, une fois que vous avez confirmé la modification sur une carte.
+- **Les sections correspondantes** s’affichent au fil de la saisie. Cliquez sur une section ou sélectionnez-la avec ↓ et ↑ puis appuyez sur Entrée. Échap vide le champ. Ctrl+K trouve aussi les sections du guide.
+- Pour envoyer votre question, choisissez **Demander à un agent** ou appuyez sur Entrée lorsque cette ligne est sélectionnée. L’agent répond dans un panneau avec des liens vers les sections utiles. Il peut aussi modifier un réglage ou configurer quelque chose pour vous après votre confirmation sur une carte.
   - La réponse est une session ordinaire, avec l’agent et le modèle que vous avez choisis en dernier sur la page de démarrage : posez d’autres questions dans le panneau, ou ouvrez-la sur sa propre page avec la flèche en haut du panneau.
 
 ### Ce que Hydor sait faire
 
-Sous la zone, la première page affiche **Ce que Hydor sait faire**, une carte pour chaque fonction qu’on a tendance à manquer : **Importer depuis ChatGPT ou Claude**, **Apps**, **Créer votre propre app**, **Cartes de réponse**, **Suggestions de mots**, **Documents, diapositives et feuilles de calcul**, **Recherche approfondie**, **Un travail qui s’exécute tout seul**, **Objectifs**, **Expériences**, **Sur votre téléphone** et, dans les apps de bureau, **Un navigateur à part entière**.
+Sous les questions fréquentes, la première page affiche **Ce que Hydor sait faire**, une carte pour chaque fonction qu’on a tendance à manquer : **Importer depuis ChatGPT ou Claude**, **Apps**, **Créer votre propre app**, **Cartes de réponse**, **Suggestions de mots**, **Documents, diapositives et feuilles de calcul**, **Recherche approfondie**, **Un travail qui s’exécute tout seul**, **Objectifs**, **Expériences**, **Sur votre téléphone** et, dans les apps de bureau, **Un navigateur à part entière**.
 
 Chaque carte indique en une ligne ce que la fonction permet et par où commencer :
 
@@ -663,23 +678,30 @@ La section a sa propre adresse, [Aide → Ce que Hydor sait faire](/guide#what-h
 
 ### Demander depuis un sujet
 
-Dans une fenêtre étroite ou sur téléphone, **Demander à un agent** en haut à droite ouvre le même panneau ; « Demander à un agent à propos de l’app » dans la zone de recherche aussi. Les sujets sont regroupés sous la zone sous forme de cartes, ou dans la colonne dans une fenêtre large.
+Lorsque la zone de recherche est vide, **Demander à un agent** en haut du guide ouvre le panneau de questions. Vous pouvez aussi l’ouvrir avec « Demander à un agent à propos de l’app » dans la recherche de Hydor.
 
-Dans un sujet, la zone en haut à droite trouve des sections et interroge aussi un agent. Chaque sujet ouvre ses sections une à une (**Tout ouvrir** les affiche toutes) et se termine par des idées à demander à un agent : cliquez sur l’une d’elles pour la placer dans la zone du panneau, modifiez-la si vous le souhaitez, puis envoyez-la.
+Ouvrez une section ou choisissez **Tout ouvrir**. Chaque sujet se termine par des questions à poser à un agent. Sélectionnez-en une pour la placer dans le panneau, modifiez-la si vous le souhaitez, puis envoyez-la.
 
 ### La visite de bienvenue
 
-La visite de bienvenue vous fait découvrir l’app et configure les agents que vous voulez utiliser. Lancez-la avec **Faire la visite** en haut de l’Aide, depuis [Faire la visite](/settings?s=general&find=Take%20the%20tour) dans Paramètres → App → Général, ou en saisissant « visite » dans la zone de recherche.
+La visite de bienvenue vous fait découvrir l’app et configure les agents que vous voulez utiliser. Lancez-la avec **Faire la visite** en haut de l’Aide, depuis [Faire la visite](/settings?s=general&find=Take%20the%20tour) dans Paramètres → App → Général, ou en saisissant « visite » dans la zone de recherche. Les comptes, modèles et autres détails des agents se chargent en arrière-plan ; en cas d’échec, **Réessayer** relance le chargement sur place et conserve vos choix d’agents.
 
-Ses étapes :
+À chaque nouvelle installation, **Bienvenue dans Hydor** s’ouvre, juste après le choix du mot de passe sur le web. Un Ω en verre contient de l’eau en mouvement. Touchez le Ω pour mettre l’animation en pause ou la reprendre. L’eau est immobile au départ si **Réduire les animations** est activé sur votre appareil ou si le réglage **Animations** est sur **Désactivé** dans Hydor.
+
+**Commencer** ouvre **Choisissez vos agents**, avec **Claude**, **ChatGPT**, **Google AI (Gemini)** et **Grok** dans une seule liste. **Plus d’options** affiche **Paiement à l’usage**, **Gratuit, sur cet ordinateur** et **Autres agents**. Les options supplémentaires déjà sélectionnées restent visibles.
+
+Les pages de configuration occupent tout l’écran et les points de progression s’adaptent à vos étapes. **Passer la visite** sur les premiers écrans demande une confirmation et désactive les astuces. Échap ferme la visite sans modifier le réglage des astuces.
+
+Ce que vous verrez pendant la visite :
 
 - **Ce que d’autres assistants savent de vous.** Tout le monde a droit à une étape à ce sujet.
-  - S’il n’y a rien d’un autre agent sur cet ordinateur, c’est **Vous venez de ChatGPT ou de Claude ?** : elle explique comment leur demander vos données (l’export qu’ils vous envoient par e-mail, un .zip : dans ChatGPT, Paramètres → Contrôle des données → Exporter les données ; dans Claude, Paramètres → Confidentialité → Exporter les données).
-    - **Importez ce qu’ils savent** ouvre [l’import](/guide/memory#bring-in-from-other-assistants) par-dessus la visite, pour le lire sous forme de notes parmi lesquelles choisir.
-  - Si Hydor trouve sur cet ordinateur le dossier d’un autre agent que vous avez utilisé auparavant (Claude Code, Codex ou un autre), l’étape est **Vous venez d’un autre agent ?** : elle indique ce qui a été trouvé, mentionne aussi l’export, et le même bouton reprend ce que cet agent sait de vous ainsi que les compétences que vous avez créées.
-  - **Suivant** continue sans cela.
-- **Les outils de la barre latérale**, une étape chacun. Vient ensuite une étape pour **Apps**, avec trois demandes à essayer, et la dernière page propose **Voir ce que Hydor sait faire**, qui met fin à la visite et ouvre [Ce que Hydor sait faire](/guide#what-hydor-can-do) dans l’Aide.
-- **Dans une app de bureau**, d’autres étapes peuvent suivre :
+  - **Vous venez de ChatGPT ou de Claude ?** permet d’importer un export de ChatGPT ou de Claude. **Importez ce qu’ils savent** ouvre [l’import](/guide/memory#bring-in-from-other-assistants) par-dessus la visite pour que vous puissiez vérifier les notes et choisir celles à conserver.
+  - Pour demander le fichier .zip par e-mail, allez dans Paramètres → Contrôle des données → Exporter les données dans ChatGPT, ou dans Paramètres → Confidentialité → Exporter les données dans Claude.
+  - Si Hydor trouve un autre agent sur cet ordinateur, comme Claude Code ou Codex, la page s’intitule **Vous venez d’un autre agent ?**. Elle liste les agents trouvés et propose aussi d’importer leur mémoire et leurs compétences.
+  - Choisissez **Suivant** pour continuer sans importer.
+- **Repérez-vous** présente **Projets**, **Fichiers**, **Boîte de réception** et **Recherche** en une seule étape, ainsi que **Navigateur** dans l’app de bureau.
+- L’étape suivante met **Apps** en évidence et propose trois demandes à essayer. La dernière page propose **Voir ce que Hydor sait faire**, qui met fin à la visite et ouvre [Ce que Hydor sait faire](/guide#what-hydor-can-do) dans l’Aide.
+- **Dans une app de bureau**, vous pouvez aussi voir ces étapes :
   - Quand Hydor trouve d’autres navigateurs sur cet ordinateur, **Importer vos favoris et votre historique ?** liste chaque navigateur avec le nombre de ses favoris et de ses pages d’historique, et **Importer** à côté de l’un d’eux reprend ce qui est activé, **Favoris** et **Historique** (voir [Importer des favoris](/guide/web#bring-in-bookmarks) et [Historique](/guide/web#history)) ; **Suivant** continue sans importer.
   - Sur Mac, tant que macOS empêche Hydor de lire Safari, sa ligne propose **Ouvrir les Réglages Système** à la place d’**Importer** ; si Hydor doit se rouvrir après que vous l’avez autorisé là, la visite revient à cette étape.
   - Tant qu’un autre navigateur est votre navigateur par défaut, **Faire de Hydor votre navigateur par défaut ?** propose **Définir par défaut** et **Passer** (voir [Faire de Hydor votre navigateur par défaut](/guide/web#make-hydor-your-default-browser)).
@@ -694,26 +716,32 @@ Après la visite, des astuces signalent le reste de l’app, une partie à la fo
 
 ## Demander à un agent
 
+- “Que faire si les détails des agents ne se chargent pas pendant la visite de bienvenue ?”
+- « Comment configurer à la fois Claude et ChatGPT pendant la visite de bienvenue ? »
 - « Lesquelles de mes sessions attendent quelque chose de moi en ce moment, et que faut-il à chacune ? »
+- « Où en est mon rapport et de qui attend-on une réponse pour continuer ? »
 - « Que fait chacune de mes sessions en cours en ce moment ? »
 - « Démarre une session Codex dans ~/code/shop qui fait passer les tests du paiement. »
 - « Retrouve la session où nous avons préparé le voyage à Lisbonne et épingle-la. »
 - « Pourquoi une session qui attend la réinitialisation de son utilisation est-elle toujours dans Actives ? »
 - « Liste mes sessions de la barre latérale par jour, sans les groupes de dossiers. »
+- « Comment élargir la colonne **Emplacements** dans **Fichiers** avec le clavier ? La barre latérale de mes sessions s’élargira-t-elle aussi ? »
 - « Crée un dossier nommé Voyages et mets-y mes sessions sur Lisbonne. »
 - « Crée un dossier nommé Relectures dans mon projet Thèse et mets-y cette session. »
 - « Déplace mes sessions sur Lisbonne vers le projet Voyages. »
 - « Archive toutes mes sessions de la semaine dernière qui sont terminées, avec leurs sous-agents. »
 - « Comment sélectionner plusieurs sessions dans la barre latérale et les mettre en pause ensemble ? »
-- « La prochaine fois que j’ouvre la page de démarrage, règle-la sur Claude Code avec l’agent Chercheur. »
-- « Masque les idées de départ sous la zone de message de la page de démarrage. »
+- « Où choisir Claude Code et le Chercheur pour une nouvelle session ? »
+- « Masque **Idées pour démarrer** sur la page d’accueil. »
 - « Que s’est-il passé pendant mon absence ? Y a-t-il eu des échecs ? »
 - « Marque tout ce qui figure dans Pendant votre absence comme vu. »
 - « Combien mes sessions d’aujourd’hui ont-elles coûté aux tarifs de l’API ? »
+- « Où se trouve la recherche sur mon téléphone ? »
+- « Quels raccourcis clavier de l’aide permettent de trouver un fichier ou de rechercher du texte dans une session ? »
 - « Fais en sorte que ma zone de recherche ne cherche que dans mes sessions et mes pages. »
 - « La zone de recherche peut-elle retrouver la page sur les hôtels de Lisbonne que j’ai consultée le mois dernier ? » (dans l’app de bureau : votre historique, vos favoris et vos téléchargements, par leurs mots ou par leur sujet ; les agents ne peuvent pas les consulter, seulement les conversations avec l’IA que vous gardez)
 - « Mets Paramètres en premier parmi les outils en bas de ma barre d’icônes. »
-- « Mets Projets en premier parmi les sections de ma barre d’icônes. »
+- « Sur mon ordinateur, mets Projets en première position parmi les sections sous Fichiers. »
 - « Mets mon projet Thèse en premier parmi les groupes de ma barre latérale. »
 - « Lesquels de mes projets Hydor a-t-il créés à partir de mes sessions Claude Code et Codex ? »
 - « Que contient ma boîte de réception ? »

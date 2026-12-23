@@ -1,6 +1,6 @@
 // The Jobs page's search and filters. The picked tag and project are in the address
 // (/jobs?tag=…, /jobs?untagged=1, /jobs?project=<id> or none, together); the words searched for are not.
-import { useRef, useState, type ReactNode } from 'react';
+import { useRef, useState } from 'react';
 import { Boxes, ChevronDown, Search, Tag, X } from 'lucide-react';
 import { cx, MenuItem, MenuSep, Popover } from '../../components/ui';
 import { SpaceMark } from '../spaces/parts';
@@ -124,18 +124,18 @@ function TagMenu({ tags, tag, untagged, project }: Picked & { tags: ReturnType<t
   );
 }
 
-export function Toolbar({ tags, projects, tag, untagged, project, query, onQuery, status }: Picked & {
+export function Toolbar({ tags, projects, tag, untagged, project, query, onQuery, showProjects }: Picked & {
   tags: ReturnType<typeof tagChips>;
   projects: ReturnType<typeof projectCounts>;
   query: string;
   onQuery: (query: string) => void;
-  status?: ReactNode;
+  showProjects: boolean;
 }) {
   const input = useRef<HTMLInputElement>(null);
-  const hasProjects = projects.projects.length > 0 || !!project;
+  const hasProjects = showProjects && (projects.projects.length > 0 || !!project);
   const hasTags = tags.tags.length > 0 || tags.untagged.total > 0 || !!tag || !!untagged;
   return (
-    <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
+    <div className="jobs-search">
       <div className="relative min-w-0 flex-1">
         <Search size={17} aria-hidden className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-fg-3" />
         <input
@@ -167,9 +167,8 @@ export function Toolbar({ tags, projects, tag, untagged, project, query, onQuery
           </button>
         )}
       </div>
-      {(status || hasProjects || hasTags) && (
-        <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:max-w-[56%] sm:justify-end">
-          {status}
+      {(hasProjects || hasTags) && (
+        <div className="jobs-filters">
           {hasProjects && <ProjectMenu counts={projects} project={project} />}
           {hasTags && <TagMenu tags={tags} tag={tag} untagged={untagged} project={project} />}
         </div>

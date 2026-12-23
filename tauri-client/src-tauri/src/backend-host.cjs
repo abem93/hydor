@@ -19,7 +19,7 @@ for (const key of ['home', 'dataDir']) {
 }
 if (scratch && fs.existsSync(path.join(c.dataDir, 'vault.key.sealed'))) throw new Error('Never open an existing sealed vault in a scratch host');
 if (!Number.isInteger(c.port) || c.port < 1024 || c.port > 65535 || (scratch && c.port === 8790)) throw new Error('Scratch port must differ from live Hydor');
-if (JSON.parse(fs.readFileSync(path.join(c.serverRoot, 'package.json'), 'utf8')).version !== '0.156.0') throw new Error('Backend release mismatch');
+if (JSON.parse(fs.readFileSync(path.join(c.serverRoot, 'package.json'), 'utf8')).version !== '0.162.0') throw new Error('Backend release mismatch');
 // Match the desktop's private backend configuration; fixtures never read login profiles.
 function blockedEnvironment(key) {
   return /^(ELECTRON_|DYLD_|NODE_CHANNEL_)/.test(key) || ['NODE_OPTIONS','NODE_PATH','NODE_UNIQUE_ID','LD_PRELOAD','LD_AUDIT','OPENSSL_CONF','OPENSSL_MODULES','OPENSSL_ENGINES'].includes(key);

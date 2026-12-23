@@ -55,10 +55,12 @@ export interface Entry extends Findable {
   place?: string[];
   /** What people or agents wrote about it (a description), after the facts in the list: never translated. */
   note?: string;
-  /** Its title, where and body are what people or pages wrote (a page's title, a file's name): never translated. */
+  /** Its title and body are what people or pages wrote: never translated. */
   own?: boolean;
   /** What opening it does, in a few words ("Opens Settings → Memory, at this option"). */
   opens?: string;
+  /** A download with neither a local file nor a source page has no preview action. */
+  unavailable?: boolean;
   /** The place it is in (a setting's section, sec:memory): visiting that counts for it too, half as much. */
   within?: string;
   run: () => void;
@@ -166,7 +168,7 @@ export function staticEntries(): Entry[] {
   const shipped = new Set(catalogItems().map((it) => it.theme));
   for (const t of themes)
     if (!shipped.has(t.name))
-      out.push({ id: `theme:${t.id}`, group: 'Themes', icon: <Palette size={15} />, title: t.name, keywords: `theme appearance ${t.base}`, text: `A ${t.base} theme of your own`, where: 'Settings › App › General', opens: 'Switches to it', within: 'sec:general', run: () => pickTheme(t) });
+      out.push({ id: `theme:${t.id}`, group: 'Themes', own: true, icon: <Palette size={15} />, title: t.name, keywords: `theme appearance ${t.base}`, text: `A ${t.base} theme of your own`, where: 'Settings › App › General', opens: 'Switches to it', within: 'sec:general', run: () => pickTheme(t) });
   return out;
 }
 
@@ -181,7 +183,7 @@ export async function liveEntries(): Promise<Entry[]> {
   const [apps, tasks, assistants, lib, pages, conns, spaces, media, plugins] = await Promise.all([
     get<Gallery>('/api/apps'),
     get<{ tasks: ScheduledTask[] }>('/api/tasks'),
-    get<{ assistants?: { id: string; name: string; description?: string }[] }>('/api/assistants'),
+    get<{ assistants?: { id: string; name: string; description?: string; builtin?: boolean }[] }>('/api/assistants'),
     get<SkillLibrary>('/api/skillpack'),
     get<{ pages: PageInfo[]; folders?: LibFolder[] }>('/api/pages'),
     get<{ connections: ConnectionView[] }>('/api/connections'),
@@ -194,6 +196,7 @@ export async function liveEntries(): Promise<Entry[]> {
     out.push({
       id: `space:${s.id}`,
       group: 'Projects',
+      own: true,
       icon: <SpaceMark s={s} />,
       mark: <SpaceMark s={s} size={22} />,
       title: s.name,
@@ -210,13 +213,14 @@ export async function liveEntries(): Promise<Entry[]> {
       run: () => go(`/projects/${encodeURIComponent(s.id)}`),
     });
   for (const a of apps?.apps ?? [])
-    out.push({ id: `app:${a.id}`, group: 'Apps', icon: <LayoutGrid size={15} />, title: a.name, keywords: 'template', text: a.description, where: 'Apps', body: a.description, opens: 'Opens the app', run: () => go(appPath(a.id)) });
+    out.push({ id: `app:${a.id}`, group: 'Apps', own: true, icon: <LayoutGrid size={15} />, title: a.name, keywords: 'template', text: a.description, where: 'Apps', body: a.description, opens: 'Opens the app', run: () => go(appPath(a.id)) });
   for (const t of apps?.templates ?? [])
     out.push({ id: `app:tpl:${t.id}`, group: 'Apps', icon: <LayoutGrid size={15} />, title: t.name, keywords: 'template', text: t.description, where: 'Apps › Ready-made', body: t.description, opens: 'Opens the app', run: () => go(appPath(`tpl:${t.id}`)) });
   for (const t of tasks?.tasks ?? [])
     out.push({
       id: `task:${t.id}`,
       group: 'Scheduled tasks',
+      own: true,
       icon: <CalendarClock size={15} />,
       title: t.name,
       keywords: 'scheduled task automation',
@@ -228,7 +232,7 @@ export async function liveEntries(): Promise<Entry[]> {
       run: () => go(settingsAt('tasks', t.name)),
     });
   for (const a of Array.isArray(assistants) ? assistants : (assistants?.assistants ?? []))
-    out.push({ id: `asst:${a.id}`, group: 'Agents', icon: <Bot size={15} />, title: a.name, keywords: 'agent assistant', text: a.description, where: 'Agents', body: a.description, opens: 'Opens the Agents page, at this agent', within: 'sec:assistants', run: () => go(`/agents/${encodeURIComponent(a.id)}`) });
+    out.push({ id: `asst:${a.id}`, group: 'Agents', own: !a.builtin, icon: <Bot size={15} />, title: a.name, keywords: 'agent assistant', text: a.description, where: 'Agents', body: a.description, opens: 'Opens the Agents page, at this agent', within: 'sec:assistants', run: () => go(`/agents/${encodeURIComponent(a.id)}`) });
   for (const s of lib?.skills ?? [])
     out.push({ id: `skill:${s.name}`, group: 'Skills', icon: <Library size={15} />, title: s.name, keywords: `skill ${s.triggers.join(' ')}`, text: s.description, where: 'Settings › Agents › Skills', body: s.description, opens: 'Opens Settings → Skills, at this skill', within: 'sec:skills', run: () => go(settingsAt('skills', s.name)) });
   for (const p of [...(plugins?.installed ?? []), ...(plugins?.available ?? [])])
@@ -317,6 +321,7 @@ export async function liveEntries(): Promise<Entry[]> {
     out.push({
       id: `conn:${c.id}`,
       group: 'Connections',
+      own: true,
       icon: <Cable size={15} />,
       title: c.name,
       keywords: `connection ${c.app?.name ?? ''}`,

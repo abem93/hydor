@@ -92,7 +92,7 @@ export function TableView({
   onText?: () => void;
 }) {
   const mobile = useIsMobile();
-  const wide = useMediaQuery('(min-width: 1000px)');
+  const wide = useMediaQuery('(min-width: 1000px)') && (embedded || !narrow);
   const canAgents = useCanUseAgents();
   const format = tableFormatOf(path);
   const { info, error: infoError, version } = useTableInfo(path);

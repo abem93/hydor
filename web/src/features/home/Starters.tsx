@@ -122,12 +122,12 @@ function Tile({ icon, onClick, children, title }: { icon: ReactNode; onClick: ()
       onClick={onClick}
       title={title}
       className={cx(
-        'group flex min-w-0 items-start gap-2.5 rounded-xl border border-line bg-panel/60 px-3 py-2.5 text-left text-[13px] leading-snug text-fg-2 transition-colors hover:border-line-2 hover:bg-bg-2 hover:text-fg',
-        mobile && 'w-[232px] shrink-0 snap-start',
+        'group press-card flex min-w-0 items-start gap-2.5 rounded-xl border border-line bg-panel/70 p-3 text-left text-[13px] leading-[18px] text-fg-2 transition-colors hover:border-accent/40 hover:bg-panel hover:text-fg',
+        mobile && 'w-[min(82%,288px)] shrink-0 snap-start',
       )}
     >
-      <span className="mt-px flex shrink-0 text-fg-3 transition-colors group-hover:text-fg-2">{icon}</span>
-      <span className="min-w-0 flex-1">{children}</span>
+      <span className="grid size-7 shrink-0 place-items-center rounded-[9px] text-accent [&:has(>svg)]:bg-accent-soft">{icon}</span>
+      <span className="min-w-0 flex-1 wrap-anywhere">{children}</span>
     </button>
   );
 }
@@ -155,34 +155,34 @@ export function Starters({ place, onFill }: { place: StarterPlace; onFill: (text
     toast('Starter ideas hidden: Settings → General → Starter ideas brings them back');
   };
   return (
-    <section aria-label="Starter ideas" className="anim-in mt-5">
-      <div className="mb-2 flex items-center justify-between px-1 text-[12px] text-fg-3">
+    <section aria-label="Starter ideas" className="@container mt-5 [html[data-motion=full]_&]:animate-[rise-in_200ms_var(--ease-app)_both]">
+      <div className="mb-2 flex items-center justify-between gap-3 text-[12.5px] font-medium text-fg-2">
         <span>Try one, or write your own</span>
-        <button onClick={hide} title="Hide the starter ideas (Settings → General brings them back)" className="flex items-center gap-1 rounded-md px-1.5 py-0.5 hover:bg-bg-2 hover:text-fg-2">
+        <button onClick={hide} title="Hide the starter ideas (Settings → General brings them back)" className="press flex min-h-6 shrink-0 items-center gap-1 rounded-md px-1.5 text-[12px] font-normal text-fg-3 hover:bg-bg-2 hover:text-fg max-md:min-h-9">
           <X size={12} />
           Hide
         </button>
       </div>
-      <div className={cx(mobile ? '-mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]' : 'grid grid-cols-3 gap-2')}>
+      <div className={cx(mobile ? '-mx-4 flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 py-1 [scrollbar-width:none]' : 'grid gap-2.5 @min-[420px]:grid-cols-2 @min-[668px]:grid-cols-3')}>
         {examples.map((e) => (
           <Tile key={e.text} icon={ICON[e.kind]} onClick={() => onFill(tr(e.text))} title="Put it in the box, to change and send">
-            <span className="line-clamp-2">{e.text}</span>
+            <span className="line-clamp-3 text-pretty">{e.text}</span>
           </Tile>
         ))}
         {(apps ?? []).map((a) => (
-          <Tile key={a.id} icon={<AppIcon icon={a.icon} color={a.color} size={18} />} onClick={() => go(appPath(a.id))} title="Open the app’s form">
+          <Tile key={a.id} icon={<AppIcon icon={a.icon} color={a.color} size={28} />} onClick={() => go(appPath(a.id))} title="Open the app’s form">
             <span className="block truncate font-medium text-fg" translate={a.id.startsWith('tpl:') ? undefined : 'no'}>
               {a.name}
             </span>
             {a.description && (
-              <span className="block truncate text-[12px] text-fg-3" translate={a.id.startsWith('tpl:') ? undefined : 'no'}>
+              <span className="line-clamp-2 text-[12px] text-fg-3" translate={a.id.startsWith('tpl:') ? undefined : 'no'}>
                 {a.description}
               </span>
             )}
           </Tile>
         ))}
         <Tile icon={<CalendarClock size={15} />} onClick={() => onFill(tr(auto))} title="Put it in the box: the agent sets it up as a scheduled task">
-          <span className="line-clamp-2">{auto}</span>
+          <span className="line-clamp-3 text-pretty">{auto}</span>
         </Tile>
       </div>
     </section>

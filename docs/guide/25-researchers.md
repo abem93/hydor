@@ -192,6 +192,7 @@ Where a model stands is one of **new**, **evaluating**, **evaluated**, **beats**
   - **What it crossed** lists your papers and the month's it used.
 - **The same check in any session**: agents use it on any idea or result before they pursue it or call it new.
   - It takes up to two minutes and shows as a card, **Is this new?**, saying **Looks new**, **Partly known**, **Already known** or **Not judged**, with the closest papers (each a link to its source) and what is the same and what differs.
+  - The collapsed card shows the idea being checked alongside its verdict. Open it to see the full idea, summary and papers.
   - Finding nothing is not proof that it is new.
   - The searches go to those three services, so confidential sessions don't have it.
 
@@ -836,3 +837,5 @@ It opens on its own page with this week's report (the seven days up to the day i
 - "What did I decide about hard negatives last week? Look in my lab notebook."
 - "Write my lab notebook's entry for last Tuesday."
 - "Include the work from my project’s linked folder and its worktrees in my weekly report."
+
+- "Where can I see the papers behind this verdict?"

@@ -128,7 +128,7 @@ export class CodexControl extends EventEmitter {
   private proc: ChildProcess | null = null;
   private rpc: RpcPeer | null = null;
   private ready: Promise<void> | null = null;
-  private modelsCache: { at: number; models: ModelOption[] } | null = null;
+  private modelsCache: { at: number; models: Promise<ModelOption[]> } | null = null;
   flows = new Map<string, LoginFlow & { loginId?: string }>();
   lastUsage: AgentUsage | null = null;
 
@@ -195,11 +195,15 @@ export class CodexControl extends EventEmitter {
         }
       }
       // What was read while it was signed out no longer holds.
-      if (p.success && this.lastUsage?.signedOut) this.lastUsage = null;
+      if (p.success) {
+        this.modelsCache = null;
+        if (this.lastUsage?.signedOut) this.lastUsage = null;
+      }
       this.emit('account');
     } else if (method === 'account/rateLimits/updated') {
       this.emit('ratelimit', p.rateLimits);
     } else if (method === 'account/updated') {
+      this.modelsCache = null;
       this.emit('account');
     }
   }
@@ -215,10 +219,24 @@ export class CodexControl extends EventEmitter {
 
   async models(force = false): Promise<ModelOption[]> {
     if (!force && this.modelsCache && Date.now() - this.modelsCache.at < 10 * 60_000) return this.modelsCache.models;
-    const r = await this.call('model/list', { includeHidden: false });
-    const models = codexModels(r?.data);
+    // Cache the request itself so a reply from before an account change cannot refill the cache.
+    const models = this.call('model/list', { includeHidden: false }).then((r) => codexModels(r?.data));
     this.modelsCache = { at: Date.now(), models };
-    return models;
+    try {
+      return await models;
+    } catch (e) {
+      if (this.modelsCache?.models === models) this.modelsCache = null;
+      throw e;
+    }
+  }
+
+  // Codex's saved sign-in can lag a subscription change. Reuse the plan from limits
+  // only while the email and the plan on that sign-in still match the last reading.
+  private lastSignInPlan?: string;
+  private accountPlan(a: Json): string | undefined {
+    const last = this.lastUsage;
+    if (a.email && last?.ok && last.account?.email === a.email && this.lastSignInPlan === a.planType && last.account?.plan) return last.account.plan;
+    return a.planType ?? a.type;
   }
 
   async account(): Promise<AccountStatus> {
@@ -228,11 +246,15 @@ export class CodexControl extends EventEmitter {
       this.emit('signin', !codexSignedOut(r), a?.email ?? undefined);
       // A model provider of its own that asks for no OpenAI sign-in (config.toml) works with none.
       if (!a) return { agent: 'codex', loggedIn: false, detail: r?.requiresOpenaiAuth ? 'Not signed in' : undefined, ...(r?.requiresOpenaiAuth === false ? { noSignInNeeded: true } : {}) };
-      return { agent: 'codex', loggedIn: true, email: a.email ?? undefined, plan: a.planType ?? a.type, method: a.type === 'chatgpt' ? 'ChatGPT' : a.type };
+      return { agent: 'codex', loggedIn: true, email: a.email ?? undefined, plan: this.accountPlan(a), method: a.type === 'chatgpt' ? 'ChatGPT' : a.type };
     } catch (e) {
       return { agent: 'codex', loggedIn: false, error: (e as Error).message };
     }
   }
+
+  // Keep the previous windows for display on a network error, but never use them
+  // to decide to start billing to an OpenAI API key.
+  limitsUnavailable = false;
 
   async usage(): Promise<AgentUsage> {
     const fetchedAt = Date.now();
@@ -242,6 +264,7 @@ export class CodexControl extends EventEmitter {
         this.call('account/rateLimits/read', null).catch(() => null),
         this.call('account/usage/read', null).catch(() => null),
       ]);
+      this.limitsUnavailable = !limits;
       const out = codexSignedOut(acct);
       this.emit('signin', !out, acct?.account?.email ?? undefined);
       // Its usage has no limits then, which must not read as none used. Its email stays, to name the account by.
@@ -250,9 +273,10 @@ export class CodexControl extends EventEmitter {
         agent: 'codex',
         ok: true,
         fetchedAt,
-        account: acct?.account ? { email: acct.account.email ?? undefined, plan: acct.account.planType ?? acct.account.type } : undefined,
+        account: acct?.account ? { email: acct.account.email ?? undefined, plan: this.accountPlan(acct.account) } : undefined,
         windows: [],
       };
+      this.lastSignInPlan = acct?.account?.planType;
       applyCodexLimits(u, limits);
       // The limits did not come this time (a moment's network trouble, say): the same account's last ones stand, resets
       // and all, rather than none ("No usage limits reported").
@@ -325,6 +349,7 @@ export class CodexControl extends EventEmitter {
 
   async logout() {
     await this.call('account/logout', {});
+    this.modelsCache = null;
     this.emit('signin', false);
     this.emit('account');
   }
@@ -361,6 +386,11 @@ export function applyCodexLimits(u: AgentUsage, limits: Json | null) {
   if (!limits) return;
   const snaps: Json[] = limits.rateLimitsByLimitId ? Object.values(limits.rateLimitsByLimitId) : limits.rateLimits ? [limits.rateLimits] : [];
   const windows: UsageWindow[] = [];
+  // The primary snapshot may carry the plan even when windows are grouped by limit ID.
+  const plan = [limits.rateLimits, limits.rateLimitsByLimitId?.codex, ...snaps]
+    .map((s) => s?.planType)
+    .find((p) => typeof p === 'string' && p && p !== 'unknown');
+  if (plan && u.account) u.account = { ...u.account, plan };
   const multi = snaps.length > 1;
   for (const s of snaps) {
     const prefix = multi ? `${s.limitName ?? s.limitId ?? 'Codex'} · ` : '';
@@ -379,7 +409,6 @@ export function applyCodexLimits(u: AgentUsage, limits: Json | null) {
       });
     }
     if (s.credits && !u.credits) u.credits = { balance: s.credits.balance ?? undefined, unlimited: !!s.credits.unlimited, hasCredits: !!s.credits.hasCredits };
-    if (s.planType && u.account && !u.account.plan) u.account.plan = s.planType;
   }
   u.windows = windows;
   // The backend says when usage is used up; percentages alone can lag.

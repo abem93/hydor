@@ -30,7 +30,7 @@ A deep research is for questions that need many sources: comparing options, chec
 
 ### Turn it on
 
-1. On the start page, open **Options** (the chip at the right of the row under the message box) and pick **Research**.
+1. On the start page, open **Options** inside the message box and pick **Research**.
 2. Choose **Deep research** ("Searches widely, checks the sources, cites them"). Its settings appear below it.
 3. Set the numbers and the kind of report you want (see below).
 4. Type your question in the message box and press **Start**.
@@ -425,7 +425,7 @@ flowchart TD
 
 ### Start a match
 
-1. On the start page, pick the agent and model as usual: that is the first model in the match.
+1. On the start page, choose the program in **Options → Runs on** and pick its **Model** in the message box. This is the first model in the match.
 2. Open **Options** → **Arena** and choose **Compare models** ("The same prompt to more models, side by side"), or **Debate** ("They read each other's answers and revise, then one merges them").
 3. Under "Beside the model you picked, also ask (up to 2)", tick one or two more models. The list offers a few models each of Claude Code, Codex and Custom, and the other agents you added; when it is long, a **Find a model** field narrows it.
 4. Type the prompt and press **Start**.

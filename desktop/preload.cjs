@@ -126,6 +126,7 @@ if (own) {
       open: () => ipcRenderer.invoke('hydor:quick-open'),
       ready: () => ipcRenderer.invoke('hydor:quick-ready'),
       onShow: (fn) => listen('hydor:quick-show', fn),
+      onHide: (fn) => listen('hydor:quick-hidden', fn),
       clipboard: () => ipcRenderer.invoke('hydor:quick-clipboard'),
       files: () => ipcRenderer.invoke('hydor:quick-files'),
       chooseFile: () => ipcRenderer.invoke('hydor:quick-choose-file'),

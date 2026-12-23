@@ -21,6 +21,7 @@
 import { importedHelper, scheduledRun, isChatgptProjectFolder, type FolderOrigin, type SessionFolder } from '@shared/sidebar';
 import type { SpaceView } from '@shared/spaces';
 import type { SessionSummary } from '@shared/types';
+import { continuing } from '@shared/session-dependencies';
 import { basename, dayGroup, dirname, inside, isWinPath, joinPath, pathParts, sepOf } from '../../lib/format';
 import { folderSources, fromOrigins, type FolderSource } from '../../lib/origin';
 
@@ -57,7 +58,7 @@ export const ACTIVE_MS = 5 * 60_000;
  * quiet meanwhile. A Hydor subagent's end changes its parent's summary too, which groups the list again, as a job's end does.
  */
 export const hasBackgroundWork = (s: SessionSummary) =>
-  !!(s.live && s.live.status !== 'exited' && s.live.status !== 'error' && s.live.backgroundTasks?.length) || !!s.external?.backgroundTasks?.length || !!s.helpers || !!s.jobs;
+  continuing(s) || !!(s.live && s.live.status !== 'exited' && s.live.status !== 'error' && (s.live.backgroundTasks?.length || s.live.openCommands)) || !!s.external?.backgroundTasks?.length || !!s.helpers || !!s.jobs;
 export const lastActivityAt = (s: SessionSummary) => Math.max(s.updatedAt ?? s.createdAt ?? 0, s.doneAt ?? 0, s.live?.startedAt ?? 0, s.live?.turnStartedAt ?? 0, s.external?.since ?? 0);
 
 /** Whether a space or folder group shows folded: as you left it, else folded (each starts as its heading, and opens when you open it). */

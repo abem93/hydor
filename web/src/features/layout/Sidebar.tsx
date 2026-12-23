@@ -329,7 +329,7 @@ export const Sidebar = memo(function Sidebar({ mobile }: { mobile?: boolean }) {
   // What narrows the list: the column's own action, and a button of the drawer's header on phones.
   const filterButton = (
     <>
-      {/* Search is the rail's (and Ctrl+K's): it finds sessions with the rest. What stays here narrows the list itself. */}
+      {/* Universal search (Ctrl+K) finds sessions with the rest. This filter narrows the list itself. */}
       <IconButton ref={filterRef} label="Filter and group sessions" active={filtered} onClick={() => setFilterOpen((o) => !o)}>
         <ListFilter size={16} className={cx(filtered && 'text-accent')} />
       </IconButton>
@@ -354,7 +354,7 @@ export const Sidebar = memo(function Sidebar({ mobile }: { mobile?: boolean }) {
   const list = (
     <>
       {(!scoped || selecting || canUseAgents || filtered) && (
-        <div data-tour="sidebar-search" className="space-y-2 px-3 pb-3">
+        <div data-tour="sidebar-search" className="space-y-2 px-3 pb-3 md:px-2.5 md:pt-2 md:pb-2">
           {!scoped && <MachineSwitcher onGo={mobile ? close : undefined} />}
           {/* While sessions are picked in the list, their actions take the place of New session and the filters. */}
           {selecting ? (
@@ -364,7 +364,7 @@ export const Sidebar = memo(function Sidebar({ mobile }: { mobile?: boolean }) {
               {canUseAgents && (
                 <button
                   onClick={() => nav('/')}
-                  className="flex h-9 w-full items-center gap-2.5 rounded-[10px] bg-bg-2 px-3 text-[13.5px] font-medium text-fg ring-1 ring-line-2 transition-colors ring-inset hover:bg-bg-3"
+                  className="flex h-9 w-full items-center gap-2.5 rounded-lg bg-bg-2 px-2.5 text-[13.5px] font-medium text-fg ring-1 ring-line-2 transition-colors ring-inset hover:bg-bg-3"
                 >
                   <SquarePen size={16} className="shrink-0" />
                   New session

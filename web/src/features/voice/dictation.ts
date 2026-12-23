@@ -1,7 +1,7 @@
 // Dictation: speech into the message being written, never sent by itself. The browser's own recognition
 // shows the words as they come and adds them when you stop; otherwise the microphone is recorded and
 // the server turns the recording into text (whisper.cpp or a service, Settings → Voice).
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { mu } from '../../lib/machine';
 import { toast } from '../../lib/store';
 import { canRecord, SpeechRecognition, speechLang } from './prefs';
@@ -110,6 +110,8 @@ export interface Dictation {
   clearProblem(): void;
   start(mode: 'browser' | 'server'): void;
   stop(): void;
+  /** Discard any unfinished recording or transcript when a window is hidden. */
+  cancel(): void;
   /** The language changed while listening. */
   relang(lang: string): void;
   /** Gets the input level while the server's recognition records. */
@@ -129,6 +131,12 @@ export function useDictation(insert: (text: string) => void): Dictation {
 
   // Leaving the page drops a dictation under way: its words have nowhere to go.
   useEffect(() => () => sess.current?.abort(), []);
+  const cancel = useCallback(() => {
+    sess.current?.abort();
+    setPhase('idle');
+    setHeard('');
+    setProblem(null);
+  }, []);
 
   const done = (s: Session) => {
     if (sess.current !== s) return;
@@ -164,6 +172,7 @@ export function useDictation(insert: (text: string) => void): Dictation {
     };
     rec.onstart = () => sess.current === s && setPhase('listening');
     rec.onresult = (e: any) => {
+      if (sess.current !== s) return;
       got = heardOf(e.results);
       setHeard(join(join(carry, got.final), got.interim));
     };
@@ -218,6 +227,7 @@ export function useDictation(insert: (text: string) => void): Dictation {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     } catch (e) {
       void ctx?.close().catch(() => {});
+      if (sess.current !== s) return;
       done(s);
       const p = problemOfMediaError(e);
       return p === 'other' ? toast(`The microphone did not start: ${(e as Error).message}`, 'error') : setProblem(p);
@@ -276,6 +286,7 @@ export function useDictation(insert: (text: string) => void): Dictation {
     since,
     problem,
     clearProblem: () => setProblem(null),
+    cancel,
     start: (m) => {
       if (sess.current) return;
       setProblem(null);

@@ -14,14 +14,14 @@ Dans la version candidate de Tauri, les notifications utilisent le Centre de not
 
 ## Ouvrir la boîte de réception
 
-La boîte de réception est la vignette **Boîte de réception** de la barre d’icônes, avec l’icône de bac, juste sous **Expériences** et au-dessus de **Recherche** (elles restent là quand vous déplacez les autres vignettes). Un nombre sur son coin indique combien d’éléments vous attendent. [Ouvrir la boîte de réception](/inbox).
+Sur ordinateur, repérez la vignette **Boîte de réception** à son icône en forme de bac. Elle reste juste sous les sections de la barre d’icônes, même si vous changez leur ordre. Un nombre sur son coin indique combien d’éléments vous attendent. [Ouvrir la boîte de réception](/inbox).
 
 - **Sur un téléphone**, ouvrez d’abord la barre latérale avec **Menu** (≡) : le bouton se trouve en haut du panneau.
 - **Depuis la zone de recherche** : saisissez « boîte de réception » (Ctrl+K, ⌘K sur Mac).
 
-Son en-tête indique combien d’éléments vous attendent (« 3 en attente de votre réponse »). Les plus récents sont en haut. La liste se met à jour toute seule quand des sessions commencent ou cessent d’attendre, et se revérifie toutes les quelques secondes pendant que vous la regardez. Quand rien n’attend, elle indique « Rien ne vous attend ».
+La rubrique **Votre intervention est requise** indique le nombre de demandes en attente. La liste s’actualise toutes les quelques secondes. Choisissez un projet dans **Projets**, puis un type de demande, par exemple **Questions**. Sélectionnez une demande pour la lire à côté de la liste et y répondre directement si la carte le permet. Sur téléphone, choisissez le projet dans **Filtres** et appuyez sur **Retour** pour revenir à la liste. L’**Historique** affiche uniquement les appels que vous avez envoyés ou abandonnés depuis la **Boîte d’envoi**.
 
-La page d’accueil montre aussi ce qui attend votre réponse, en premier dans **Pendant votre absence**, sous la zone de message, avec ce qui s’est terminé et ce qui s’est exécuté tout seul depuis votre dernière visite (voir [Pendant votre absence](/guide/start#while-you-were-away)).
+Sur la page d’accueil, **Pendant votre absence**, dans l’en-tête **Sessions récentes**, indique ce qui attend votre réponse, ce qui a abouti et ce qui s’est exécuté automatiquement depuis votre dernière visite (voir [Pendant votre absence](/guide/start#while-you-were-away)).
 
 ## Ce qui apparaît dans la Boîte de réception
 
@@ -371,7 +371,7 @@ Les approbations de vos autres machines peuvent être traitées de la même faç
 
 Les agents peuvent lire ce qui vous attend et envoyer une notification de test. Ils ne peuvent pas répondre à votre place aux approbations des autres sessions. Quelques idées à essayer :
 
-- « Qu’est-ce qui m’attend en ce moment ? Le plus urgent d’abord. »
+- « Quelles questions et demandes d’approbation sont en attente dans mon projet Thèse ? »
 - « Quelles sessions me demandent une clé, et pour quoi faire ? »
 - « Qu’y a-t-il dans ma Boîte d’envoi ? Lis-moi les e-mails avant que je les envoie. »
 - « Résume ce que chaque session en attente me demande, en une ligne chacune. »

@@ -60,6 +60,7 @@ class Sessions extends EventEmitter {
     this.all.set(key, { title: key, items: [], ...f });
     db.prepare('insert or ignore into app_sessions (key, agent, created_at, updated_at) values (?, ?, ?, ?)').run(key, f.agent, Date.now() + this.n, Date.now() + this.n++);
   }
+  queueSummary() {}
   summary(key: string): SessionSummary | null {
     const f = this.all.get(key);
     if (!f) return null;

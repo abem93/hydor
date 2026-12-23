@@ -1,25 +1,25 @@
-// One repository: its name and folder, the branch (a switcher), one line on where it stands against the
-// remote, one Sync button that does what is needed, and a ⋯ menu with the rest. Under them, when a merge or
-// rebase stopped on files that clash, a banner that says so and offers the ways on. Then the tabs: Changes,
-// History, Branches and Stashes. What is open in a tab (a file, a commit, a stash) is in the page's address,
-// so Back goes where you were (on a phone each opens as a page of its own).
-import { useCallback, useEffect, useRef, useState } from 'react';
+// One repository. Its picker, branch, sync actions, files and commit stay together in the sidebar.
+// The address keeps the open view and file, commit or stash, including when the sidebar folds away.
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useSearch } from 'wouter';
-import { AlertTriangle, ArrowLeft, Check, CircleAlert, Sparkles } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Check, ChevronRight, CircleAlert, Files, GitBranch, History, PackageOpen, PanelLeft, Sparkles, X } from 'lucide-react';
 import type { GitActionResult, GitOperationKind, GitRepo, GitRepoDetail } from '@shared/types';
 import { api, post } from '../../lib/api';
-import { tildify } from '../../lib/format';
 import { tr } from '../../i18n/runtime';
 import { go } from '../../lib/nav';
-import { toast, toastError, useApp } from '../../lib/store';
-import { Button, cx, Empty, IconButton, Tabs, Throbber, useConfirm, useIsMobile } from '../../components/ui';
+import { toast, toastError } from '../../lib/store';
+import { Button, cx, Empty, IconButton, Segmented, Throbber, useConfirm, useIsMobile } from '../../components/ui';
 import { BranchSwitcher } from './BranchSwitcher';
 import { BranchesTab } from './BranchesTab';
-import { ChangesTab } from './ChangesTab';
+import { ChangesList, ChangesTab, useChanges } from './ChangesTab';
+import { NavButton, PageHeader } from '../layout/PageHeader';
+import { NavPane, useNavWidth } from '../layout/SideColumn';
+import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { HistoryTab } from './HistoryTab';
-import { askAgent, FailureBox, repoUrl, TABS, useWidth, type Tab } from './parts';
+import { askAgent, FailureBox, filesN, repoUrl, TABS, useWidth, type Tab } from './parts';
 import { RemotesDialog, RepoMenu, Standing, SyncButton, useSync } from './RepoHeader';
 import { StashesTab } from './StashesTab';
+import './git.css';
 
 /** What each tab gets: the repository, and the ways to change it and to move around in it. */
 export interface RepoCtx {
@@ -29,6 +29,8 @@ export interface RepoCtx {
   reload: () => Promise<void>;
   /** Wide enough for a list and what is picked in it side by side. */
   wide: boolean;
+  /** Repository controls are beside the diff, outside the full-width drawer. */
+  docked: boolean;
   phone: boolean;
   sel: { file: string | null; c: string | null; stash: string | null };
   /** Opens a tab, or something in it; `push` adds a step to Back (a page of its own). */
@@ -36,9 +38,20 @@ export interface RepoCtx {
   confirm: ReturnType<typeof useConfirm>[0];
 }
 
-export function RepoView({ path, onChanged, onBack, onRemoved }: { path: string; onChanged: (r: GitRepo) => void; onBack?: () => void; onRemoved: () => void }) {
+interface RepoProps {
+  path: string;
+  onChanged: (r: GitRepo) => void;
+  onBack?: () => void;
+  onRemoved: () => void;
+  picker: ReactNode;
+  actions: ReactNode;
+}
+
+export function RepoView({ path, onChanged, onBack, onRemoved, picker, actions }: RepoProps) {
   const phone = useIsMobile();
-  const home = useApp((s) => s.boot?.home);
+  const [showFiles, setShowFiles] = useState(false);
+  const pathButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const params = new URLSearchParams(useSearch());
   const tabParam = params.get('tab') as Tab | null;
   const tab: Tab = tabParam && TABS.includes(tabParam) ? tabParam : 'changes';
@@ -49,7 +62,20 @@ export function RepoView({ path, onChanged, onBack, onRemoved }: { path: string;
   const [remotes, setRemotes] = useState(false);
   const [confirm, confirmNode] = useConfirm();
   const [box, width] = useWidth<HTMLDivElement>();
-  const wide = !phone && width >= 640;
+  const { width: navWidth } = useNavWidth();
+  const docked = !phone && width >= 840;
+  const wide = !phone && width - (docked ? navWidth : 0) >= 700;
+  const sidebar = !docked && showFiles;
+  const changes = useChanges(path, repo);
+  useEffect(() => {
+    if (docked || failure || repo?.op) setShowFiles(false);
+  }, [docked, failure, repo?.op?.kind]);
+  const wasOpen = useRef(false);
+  useLayoutEffect(() => {
+    if (sidebar) closeButton.current?.focus();
+    else if (wasOpen.current) pathButton.current?.focus();
+    wasOpen.current = sidebar;
+  }, [sidebar]);
   const seq = useRef(0);
   const changed = useRef(onChanged);
   changed.current = onChanged;
@@ -104,6 +130,7 @@ export function RepoView({ path, onChanged, onBack, onRemoved }: { path: string;
   }, []);
 
   const open = (o: { tab?: Tab; file?: string | null; c?: string | null; stash?: string | null }, push = false) => {
+    if (sidebar) setShowFiles(false);
     const t = o.tab ?? tab;
     const keep = t === tab;
     go(repoUrl(path, { tab: t, file: 'file' in o ? o.file : keep ? sel.file : null, c: 'c' in o ? o.c : keep ? sel.c : null, stash: 'stash' in o ? o.stash : keep ? sel.stash : null }), !push);
@@ -126,7 +153,7 @@ export function RepoView({ path, onChanged, onBack, onRemoved }: { path: string;
 
   // One element throughout, loading or not: its width decides the layout.
   const frame = (children: React.ReactNode) => (
-    <div ref={box} className={cx('flex h-full min-h-0 flex-col', phone && 'pt-[var(--safe-top)]')}>
+    <div ref={box} className="git-workspace flex h-full min-h-0 min-w-0 flex-col">
       {confirmNode}
       {sync.node}
       {children}
@@ -135,11 +162,8 @@ export function RepoView({ path, onChanged, onBack, onRemoved }: { path: string;
   if (error && !repo)
     return frame(
       <>
-        {onBack && (
-          <IconButton label="All repositories" onClick={onBack} className="m-2">
-            <ArrowLeft size={18} />
-          </IconButton>
-        )}
+        <PageHeader title="Git" actions={actions} back={onBack ? { label: 'All repositories', onClick: onBack } : undefined} />
+        <div className="mx-auto mt-3 w-full max-w-sm px-3">{picker}</div>
         <Empty icon={<CircleAlert size={20} />} title="Could not open this repository">
           {error}
           {/Not a repository from your sessions/.test(error) && (
@@ -154,60 +178,99 @@ export function RepoView({ path, onChanged, onBack, onRemoved }: { path: string;
     );
   if (!repo)
     return frame(
-      <div data-intro-loading className="flex flex-1 items-center justify-center text-fg-3">
-        <Throbber size={34} />
-      </div>,
+      <>
+        <PageHeader title="Git" actions={actions} />
+        <div data-intro-loading className="flex flex-1 items-center justify-center text-fg-3">
+          <Throbber size={34} />
+        </div>
+      </>,
     );
 
-  const ctx: RepoCtx = { repo, apply, reload: load, wide, phone, sel, open, confirm };
-  // The marked words let the page's tour light their tabs.
+  const ctx: RepoCtx = { repo, apply, reload: load, wide, docked, phone, sel, open, confirm };
   const tabs = [
-    { value: 'changes' as const, label: <span data-intro="git-changes">Changes</span>, count: repo.changed > 0 ? repo.changed.toLocaleString() : undefined },
-    { value: 'history' as const, label: <span data-intro="git-history">History</span> },
-    { value: 'branches' as const, label: <span data-intro="git-branches">Branches</span> },
-    { value: 'stashes' as const, label: 'Stashes', count: repo.stashes.length || undefined },
+    { value: 'changes' as const, icon: <Files size={15} />, label: <span data-intro="git-changes">Changes</span>, title: 'Changes' },
+    { value: 'history' as const, icon: <History size={15} />, label: <span data-intro="git-history">History</span>, title: 'History' },
+    { value: 'branches' as const, icon: <GitBranch size={15} />, label: <span data-intro="git-branches">Branches</span>, title: 'Branches' },
+    { value: 'stashes' as const, icon: <PackageOpen size={15} />, label: <span><span>Stashes</span>{repo.stashes.length > 0 && <span className="tnum ml-1 text-accent">{repo.stashes.length}</span>}</span>, title: 'Stashes' },
   ];
-  return frame(
-    <>
-      <RemotesDialog repo={repo} apply={apply} open={remotes} onClose={() => setRemotes(false)} />
-      <header className={cx('shrink-0', phone ? 'px-3 pt-2' : 'px-6 pt-4')}>
-        <div className="flex items-start gap-2">
-          {onBack && (
-            <IconButton label="All repositories" onClick={onBack} className="-ml-1">
-              <ArrowLeft size={18} />
-            </IconButton>
-          )}
-          <div className="min-w-0 flex-1">
-            <h1 translate="no" className="truncate text-[19px] leading-tight font-semibold tracking-tight max-md:text-[18px]">
-              {repo.name}
-            </h1>
-            <div translate="no" className="mt-0.5 truncate font-mono text-[12px] text-fg-3" title={repo.path}>
-              {tildify(repo.path, home)}
-            </div>
-          </div>
-          <div data-intro="git-sync" className="flex shrink-0 items-start gap-2">
+  // Keep all four controls together, even when they need their own line below the title.
+  const stackActions = docked && navWidth < 268;
+  const title = <h2 data-nav-title={docked || undefined} className={docked ? 'flex-1' : 'min-w-0 flex-1 truncate px-1.5 text-[13px] font-semibold'}>Repository</h2>;
+  const navigation = (
+    <aside
+      aria-label="Repository"
+      className={cx('min-h-0 shrink-0 flex-col overflow-y-auto', docked ? 'git-nav flex h-full w-full border-r border-line' : sidebar ? 'flex w-full bg-bg-1' : 'hidden')}
+      onKeyDown={(e) => {
+        if (sidebar && e.key === 'Escape' && e.currentTarget.contains(e.target as Node)) setShowFiles(false);
+      }}
+    >
+      <div data-nav-head={(docked && !stackActions) || undefined}
+        className={cx('shrink-0', !docked && 'flex min-h-[46px] items-center gap-0.5 px-2')}>
+        {onBack && <IconButton label="All repositories" onClick={onBack}><ArrowLeft size={17} /></IconButton>}
+        {stackActions ? <div data-nav-head>{title}</div> : title}
+        {docked ? <div className={cx('flex shrink-0 items-center gap-1', stackActions && 'justify-between px-2.5 pt-2')}>{actions}</div> : actions}
+        {sidebar && <WorkspaceSearch />}
+        {sidebar && <IconButton ref={closeButton} label="Close" onClick={() => setShowFiles(false)}><X size={17} /></IconButton>}
+      </div>
+      <div className={cx('shrink-0 space-y-2 pb-2', docked ? 'px-2.5 pt-2' : 'px-3')}>
+        {picker}
+        <BranchSwitcher repo={repo} apply={apply} confirm={confirm} />
+        <div data-intro="git-sync" className="flex flex-wrap items-center gap-1">
+          <div className="min-w-28 flex-1"><Standing repo={repo} onRemotes={() => setRemotes(true)} /></div>
+          <div className="git-sync-actions ml-auto flex items-center gap-1">
             <SyncButton repo={repo} sync={sync} />
             <RepoMenu repo={repo} apply={apply} sync={sync} confirm={confirm} onRemotes={() => setRemotes(true)} onRemoved={onRemoved} />
           </div>
         </div>
-        <div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
-          <BranchSwitcher repo={repo} apply={apply} confirm={confirm} />
-          <Standing repo={repo} onRemotes={() => setRemotes(true)} />
-        </div>
-      </header>
-      {(failure || repo.error) && (
-        <div className={cx('shrink-0', phone ? 'px-3 pt-3' : 'px-6 pt-3')}>
-          {failure ? (
-            <FailureBox title={failure.title} output={failure.output} onClose={() => setFailure(null)} />
-          ) : (
-            <FailureBox title="Git couldn’t read this repository’s state" output={repo.error ?? ''} onClose={() => void load()} />
+      </div>
+      <ChangesList ctx={ctx} changes={changes} active={tab === 'changes'} />
+    </aside>
+  );
+  return frame(
+    <>
+      <RemotesDialog repo={repo} apply={apply} open={remotes} onClose={() => setRemotes(false)} />
+      <div className="flex min-h-0 flex-1 pt-[var(--safe-top)]">
+        {docked ? <NavPane>{navigation}</NavPane> : navigation}
+        <div className={cx('min-h-0 min-w-0 flex-1 flex-col', sidebar ? 'hidden' : 'flex')}>
+          <header className="git-toolbar flex min-h-[46px] shrink-0 items-center gap-3 border-b border-line py-1 pr-3 pl-5 max-md:gap-1 max-md:px-2">
+            <NavButton />
+            <h1 className="mr-auto text-[17px] font-semibold tracking-tight">Git</h1>
+            <Segmented size="sm" label="Git" value={tab} options={tabs} onChange={(t) => open({ tab: t })} />
+            {!sidebar && <WorkspaceSearch />}
+          </header>
+          {!docked && (
+            <button
+              ref={pathButton}
+              onClick={() => setShowFiles(true)}
+              aria-label="Show sidebar"
+              title="Show sidebar"
+              className="mx-3 mt-2 flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-line bg-bg-1 px-2.5 text-[13px] hover:bg-bg-2"
+            >
+              <PanelLeft size={16} className="shrink-0 text-accent" />
+              <span translate="no" className="truncate font-medium">{repo.name}</span>
+              <ChevronRight size={13} className="shrink-0 text-fg-3" />
+              <span translate="no" className="truncate text-fg-2">{repo.branch ?? 'detached'}</span>
+              <span className="ml-auto shrink-0 text-[12px] text-fg-3">{filesN(repo.files.length)}</span>
+            </button>
           )}
+          {(failure || repo.error || repo.op) && (
+            <div className="max-h-[45%] shrink-0 overflow-y-auto pb-2">
+              {(failure || repo.error) && (
+                <div className="px-5 pt-3 max-md:px-3">
+                  {failure ? (
+                    <FailureBox title={failure.title} output={failure.output} onClose={() => setFailure(null)} />
+                  ) : (
+                    <FailureBox title="Git couldn’t read this repository’s state" output={repo.error ?? ''} onClose={() => void load()} />
+                  )}
+                </div>
+              )}
+              {repo.op && <Operation ctx={ctx} />}
+            </div>
+          )}
+          <div className="min-h-0 flex-1">
+            {tab === 'changes' ? <ChangesTab ctx={ctx} changes={changes} /> : tab === 'history' ? <HistoryTab ctx={ctx} /> : tab === 'branches' ? <BranchesTab ctx={ctx} /> : <StashesTab ctx={ctx} />}
+          </div>
         </div>
-      )}
-      {repo.op && <Operation ctx={ctx} />}
-      <Tabs value={tab} options={tabs} onChange={(t) => open({ tab: t })} className={cx('mt-2 shrink-0 border-b border-line', phone ? 'px-1.5' : 'px-4')} />
-      <div className="min-h-0 flex-1">
-        {tab === 'changes' ? <ChangesTab ctx={ctx} /> : tab === 'history' ? <HistoryTab ctx={ctx} /> : tab === 'branches' ? <BranchesTab ctx={ctx} /> : <StashesTab ctx={ctx} />}
       </div>
     </>,
   );

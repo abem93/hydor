@@ -57,7 +57,8 @@ create table if not exists sessions (
   hidden integer not null default 0,
   bg_tasks text,
   cost_at integer,
-  calls text
+  calls text,
+  acp_agent text
 );
 create index if not exists sessions_updated on sessions(updated_at desc);
 create index if not exists sessions_path on sessions(path);
@@ -178,6 +179,12 @@ export function openDb(file = paths.db, o: { cacheMb?: number } = {}): DB {
   if (!cols.has('work_ms')) {
     try {
       db.exec('alter table sessions add column work_ms integer not null default 0');
+    } catch {} // the indexer's connection got there first
+  }
+  // The program in each ACP transcript's header, even after the conversation switches programs.
+  if (!cols.has('acp_agent')) {
+    try {
+      db.exec('alter table sessions add column acp_agent text');
     } catch {} // the indexer's connection got there first
   }
   // Claude Code's spending after its saved total (server/budget/spend.ts): when the total was saved (a parent), and a

@@ -400,7 +400,7 @@ function AccountRow({
         </span>
       )}
       {apiKey && (
-        <span className="ml-2 align-middle" title="An Anthropic API key is saved for this account: used only when every account is at its usage limit and Use API credit at a limit is on">
+        <span className="ml-2 align-middle" title="This account has a saved key for Use API credit at a limit">
           <Badge>API credit</Badge>
         </span>
       )}
@@ -539,15 +539,15 @@ function AutoSwitchSetting() {
   );
 }
 
-/** When every Claude Code account is at its limit, sessions carry on billed to an Anthropic API key saved for an account. Kept on the server. */
+/** Allow sessions to use saved API keys when their subscription usage runs out. */
 function ApiCreditSetting() {
   const on = useAppSettings((s) => s.apiCredit);
   useEffect(() => void useAppSettings.getState().load(), []);
   return (
     <Row
       label="Use API credit at a limit"
-      hint="Carry on billed to an API key when every account is out"
-      info="When every Claude Code account is at its usage limit, sessions carry on billed to an account’s Anthropic API key instead of stopping. Off until you turn it on."
+      hint="Use a saved API key when no subscription usage is available"
+      info="If a session reaches its usage limit and has no plan it can switch to, it can continue using a saved API key for the same program. Codex prefers the key saved on its own account. API usage is billed separately from subscriptions. Off until you turn it on."
       control={
         on === null ? (
           <Throbber className="text-fg-3" />
@@ -566,21 +566,23 @@ function ApiCreditSetting() {
   );
 }
 
-/** Saves the Anthropic API key of a Claude Code account (its API credit): checked with Anthropic, kept encrypted. */
-function ApiKeyDialog({ target, onClose, onDone }: { target: { id: string; name: string } | null; onClose: () => void; onDone: () => void }) {
+type ApiKeyTarget = { id: string; name: string; agent: 'claude' | 'codex' };
+
+/** Save an Anthropic or OpenAI API key for an account. */
+function ApiKeyDialog({ target, onClose, onDone }: { target: ApiKeyTarget | null; onClose: () => void; onDone: () => void }) {
   const [key, setKey] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => {
     setKey('');
     setError('');
-  }, [target?.id]);
+  }, [target?.agent, target?.id]);
   const save = async () => {
     if (!target || !key.trim() || busy) return;
     setBusy(true);
     setError('');
     try {
-      await put(`/api/accounts/claude/api-keys/${encodeURIComponent(target.id)}`, { key: key.trim() });
+      await put(`/api/accounts/${target.agent}/api-keys/${encodeURIComponent(target.id)}`, { key: key.trim() });
       onDone();
       onClose();
     } catch (e) {
@@ -599,11 +601,11 @@ function ApiKeyDialog({ target, onClose, onDone }: { target: { id: string; name:
         }}
       >
         <label className="block">
-          <span className="mb-1.5 block text-[12px] font-medium text-fg-2">Anthropic API key</span>
-          <input autoFocus type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder="sk-ant-…" className={cx(inputCls, 'w-full font-mono text-[12.5px]')} />
+          <span className="mb-1.5 block text-[12px] font-medium text-fg-2">{target?.agent === 'codex' ? 'OpenAI API key' : 'Anthropic API key'}</span>
+          <input autoFocus type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder={target?.agent === 'codex' ? 'sk-…' : 'sk-ant-…'} className={cx(inputCls, 'w-full font-mono text-[12.5px]')} />
         </label>
         <p className="text-[12px] leading-snug text-fg-3">
-          From console.anthropic.com → API keys. Used only when every account is at its usage limit and Use API credit at a limit is on. Kept encrypted on this computer.
+          {target?.agent === 'codex' ? 'From platform.openai.com → API keys. Available when Codex reaches its usage limit, has no plan it can switch to, and Use API credit at a limit is on. API usage is billed separately from your ChatGPT subscription. Kept encrypted on this computer.' : 'From console.anthropic.com → API keys. Used only when every account is at its usage limit and Use API credit at a limit is on. Kept encrypted on this computer.'}
         </p>
         {error && <p className="text-[12.5px] text-err">{error}</p>}
         <div className="flex justify-end gap-2">
@@ -634,7 +636,7 @@ type AccountsInfo = { claude?: AccountStatus; codex?: AccountStatus; grok?: Acco
 export function AccountSettings() {
   const [accounts, setAccounts] = useState<AccountsInfo | null>(null);
   const [adding, setAdding] = useState(false);
-  const [keyFor, setKeyFor] = useState<{ id: string; name: string } | null>(null);
+  const [keyFor, setKeyFor] = useState<ApiKeyTarget | null>(null);
   const [confirm, confirmNode] = useConfirm();
   // The rows come first (GET /api/accounts/list answers at once, so each row and its Environment variables box are there while
   // the programs are asked for their sign-ins), then the statuses (GET /api/accounts, up to a minute behind a proxy).
@@ -707,22 +709,26 @@ export function AccountSettings() {
     await del(`/api/agent-accounts/${a.id}${wipe ? '?wipe=1' : ''}`).catch(toastError);
     load();
   };
-  /** A Claude Code account’s API key actions (its API credit): `id` is "own" for the program’s own sign-in. */
-  const keyActions = (id: string, name: string): RowAction[] => [
-    { label: accounts?.apiKeys?.[id] ? 'Change API key…' : 'Add API key…', icon: <KeyRound size={14} />, run: () => setKeyFor({ id, name }) },
-    ...(accounts?.apiKeys?.[id]
-      ? [
-          {
-            label: 'Remove API key',
-            icon: <Trash2 size={14} />,
-            run: () =>
-              void del(`/api/accounts/claude/api-keys/${encodeURIComponent(id)}`)
-                .catch(toastError)
-                .then(() => load()),
-          },
-        ]
-      : []),
-  ];
+  const hasKey = (agent: AccountAgent, id: string) => {
+    if (agent !== 'claude' && agent !== 'codex') return false;
+    return !!accounts?.apiKeys?.[agent === 'codex' && id === OWN_ACCOUNT ? 'codex:own' : id];
+  };
+  const keyActions = (agent: AccountAgent, id: string, name: string): RowAction[] => {
+    if (agent !== 'claude' && agent !== 'codex') return [];
+    const saved = hasKey(agent, id);
+    const actions: RowAction[] = [
+      { label: saved ? 'Change API key…' : 'Add API key…', icon: <KeyRound size={14} />, run: () => setKeyFor({ id, name, agent }) },
+    ];
+    if (saved) actions.push({
+      label: 'Remove API key',
+      icon: <Trash2 size={14} />,
+      run: () =>
+        void del(`/api/accounts/${agent}/api-keys/${encodeURIComponent(id)}`)
+          .catch(toastError)
+          .then(() => load()),
+    });
+    return actions;
+  };
   // All of a program's accounts are equal: the ones signed in first (its own sign-in, then the added ones in their order), then the ones that are not.
   const rows = (agent: AccountAgent, own: AccountStatus | undefined) => {
     const added = (accounts?.extra ?? []).filter((x) => x.agent === agent);
@@ -738,9 +744,9 @@ export function AccountSettings() {
           a={own ?? null}
           onChange={load}
           spare={!!own && !own.loggedIn && added.some((x) => x.status?.loggedIn)}
-          apiKey={agent === 'claude' && !!accounts?.apiKeys?.[OWN_ACCOUNT]}
+          apiKey={hasKey(agent, OWN_ACCOUNT)}
           env={accounts?.env?.[`${agent}:${OWN_ACCOUNT}`]}
-          actions={agent === 'claude' ? keyActions(OWN_ACCOUNT, 'Claude Code') : []}
+          actions={keyActions(agent, OWN_ACCOUNT, agentName(agent))}
         />
       ),
     });
@@ -754,11 +760,11 @@ export function AccountSettings() {
             a={x.status ?? null}
             account={x}
             onChange={load}
-            apiKey={x.agent === 'claude' && !!accounts?.apiKeys?.[x.id]}
+            apiKey={hasKey(x.agent, x.id)}
             env={accounts?.env?.[`${x.agent}:${x.id}`]}
             actions={[
               { label: 'Rename', icon: <Pencil size={14} />, run: () => rename(x) },
-              ...(x.agent === 'claude' ? keyActions(x.id, x.name) : []),
+              ...keyActions(x.agent, x.id, x.name),
               { label: 'Remove', icon: <Trash2 size={14} />, danger: true, run: () => remove(x) },
             ]}
           />
@@ -767,7 +773,7 @@ export function AccountSettings() {
     return [...list.filter((e) => e.signedIn), ...list.filter((e) => !e.signedIn)].map((e) => e.node);
   };
   const switchable = !!accounts?.extra.length;
-  const limits = switchable || !!accounts?.claude?.loggedIn || !!accounts?.extra.some((x) => x.agent === 'claude');
+  const canUseApiCredit = accounts?.claude?.loggedIn || accounts?.codex?.loggedIn || accounts?.extra.some((x) => x.agent === 'claude' || x.agent === 'codex');
   return (
     <Stack>
       <Group
@@ -784,10 +790,10 @@ export function AccountSettings() {
         {rows('grok', accounts?.grok)}
         {rows('antigravity', accounts?.antigravity)}
       </Group>
-      {limits && (
+      {(switchable || canUseApiCredit) && (
         <Group title="At a usage limit">
           {switchable && <AutoSwitchSetting />}
-          {(accounts?.claude?.loggedIn || accounts?.extra.some((x) => x.agent === 'claude')) && <ApiCreditSetting />}
+          {canUseApiCredit && <ApiCreditSetting />}
         </Group>
       )}
       <AgentPrograms />

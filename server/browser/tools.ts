@@ -90,6 +90,7 @@ export function browserTools(ctx: RunCtx): RunTool[] {
       name: 'browser_act',
       description: [
         'Click, type, choose, scroll or press keys on the open page: up to 10 steps, then its new outline.',
+        'Batch independent safe steps using the latest outline; request another image only when needed.',
         'Steps use the element numbers of the latest outline, for example:',
         '{"action":"click","id":12} · {"action":"type","id":7,"text":"hello","enter":true} · {"action":"select","id":9,"option":"Canada"} ·',
         '{"action":"scroll","direction":"down"} · {"action":"keys","keys":"Escape"} · {"action":"hover","id":3} · {"action":"back"} · {"action":"wait","seconds":2}.',

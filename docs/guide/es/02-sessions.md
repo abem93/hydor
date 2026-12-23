@@ -12,9 +12,9 @@ Hydor mantiene accesibles las sesiones en curso aunque tu carpeta de datos tenga
 
 ## Empezar una sesión
 
-**Nueva sesión**, al principio de la barra lateral, abre la página de inicio. Escribe lo que quieres que se haga en el cuadro de mensaje, revisa la fila de opciones que hay debajo y pulsa Enter (o **Inicio**; en un teléfono, la flecha redonda). La página de la sesión se abre de inmediato, con tu mensaje y el agente trabajando en él (**Funcionando**).
+**Nueva sesión**, al principio de la barra lateral, abre la página de inicio. Escribe lo que quieres que se haga en el cuadro de mensaje, revisa las opciones dentro del cuadro y pulsa Enter (o **Inicio**; en un teléfono, la flecha redonda). La página de la sesión se abre de inmediato, con tu mensaje y el agente trabajando en él (**Funcionando**).
 
-![La página de inicio: el cuadro de mensaje y, debajo, la fila de opciones Se ejecuta en, Modelo, Carpeta, Agente y Opciones](images/sessions-start.webp)
+![La página de inicio con el modelo, la carpeta y las opciones dentro del cuadro de mensaje](images/sessions-start.webp)
 
 Si la sesión no puede empezar, su página explica por qué, y **Volver a la página de inicio** vuelve a poner tu mensaje (y lo que adjuntaste) en el cuadro.
 
@@ -34,11 +34,11 @@ Poco después de empezar, la sesión recibe su título: unas pocas palabras sobr
 
 Mientras arranca la sesión, puedes preparar el siguiente mensaje y enviarlo cuando lo tengas listo.
 
-La fila debajo del cuadro de mensaje contiene **Se ejecuta en**, **Modelo**, **Carpeta** (o **Proyecto**), **Agente** y, al final, **Opciones**. En un teléfono, cada una se abre como una hoja desde la parte inferior de la pantalla.
+En el cuadro de mensaje eliges **Modelo** y **Carpeta** o **Proyecto**. En el ordenador, el selector de programa **Se ejecuta en** está justo antes de **Modelo**. La misma opción también está en **Opciones → Se ejecuta en** en todos los dispositivos. En el móvil estos menús se abren desde la parte inferior de la pantalla. Abre **Opciones** para ver **Agente**, **Esfuerzo**, **Permisos** y los demás ajustes.
 
 ### Elegir el agente y su modelo
 
-**Se ejecuta en** muestra todos los programas que puedes usar, uno al lado del otro:
+En **Opciones → Se ejecuta en** se muestran los programas disponibles y eliges dónde se ejecutan.
 
 - **Claude Code**: el agente de Anthropic, con un plan de Claude o una clave de API.
 - **Codex**: el agente de OpenAI, con un plan de ChatGPT o una clave de API.
@@ -89,7 +89,7 @@ Que una sesión reciba por defecto una nueva carpeta de tarea depende del agente
 
 ### Elegir un agente
 
-**Agente** define como quién trabaja la sesión:
+En **Opciones → Agente** eliges quién lleva la sesión.
 
 - **General** (hasta que elijas otro; en un proyecto que tiene un agente propio, ese agente).
 - **Investigador**, **Redactor**, **Programador**, **Tutor**, **Planificador**, **Analista** o **Creador de apps**.
@@ -101,7 +101,7 @@ Señala uno para leer qué hace y qué programa y modelo usa. Al elegirlo tambi�
 
 **Opciones** reúne el resto. Su chip dice “Opciones”, o nombra lo que cambiaste respecto a lo habitual, por ejemplo “Esfuerzo alto · Plan · Tope de $5,00”. En una computadora, su menú termina con un recordatorio: Shift+Tab en el cuadro de mensaje cambia los permisos.
 
-![El menú Opciones en la página de inicio: Esfuerzo, Permisos, Confidencial, Memoria, Límite de gasto, Enjambre, Objetivo, Investigación y Arena](images/sessions-options.webp)
+![El menú Opciones de la página de inicio con Se ejecuta en, Agente, Esfuerzo, Permisos y otros ajustes](images/sessions-options.webp)
 
 - **Esfuerzo**: cuánto piensa el modelo.
   - **Predeterminado** usa el propio del modelo; después vienen los niveles que ofrece el modelo: **Bajo** (rápido, razonamiento ligero), **Media** (equilibrado), **Alto** (razonamiento más profundo), **Xhigh** (razonamiento extraprofundo), **Máximo** (razonamiento máximo) y, en algunos modelos, **Minimalista**, **Ninguno** o **Ultra**.
@@ -244,12 +244,12 @@ Lo que copias fuera de la sesión, o abres o envías tú mismo desde otro lugar 
 
 ### Adjuntar archivos, señalar archivos y usar comandos
 
-- **Adjuntar archivos** (el **+** a la izquierda de la fila inferior del cuadro), suelta archivos sobre el cuadro de mensaje, o pega imágenes y archivos en él.
+- Elige **Adjuntar archivos** en el menú **+** a la izquierda del cuadro de mensaje. Si no se puede capturar la pantalla, el botón de adjuntar abre directamente el selector de archivos. También puedes arrastrar o pegar archivos en el cuadro.
   - Un mensaje puede llevar hasta 25 MB de archivos.
   - Las imágenes (PNG, JPEG, GIF, WebP) llegan al modelo como imágenes, hasta 8 por mensaje; los demás archivos (hasta 20) se guardan en esta computadora y se enumeran al final de tu mensaje, para que el agente los abra.
   - Quita uno con su × antes de enviar.
   - Los archivos que has adjuntado esperan en el cuadro hasta que los envíes, incluso si vas a otra página (al recargar la página se borran).
-- **Adjuntar una captura de pantalla** (en el mismo menú **+**, en computadoras; donde el navegador no puede hacerla, el **+** es un clip que adjunta archivos): tu navegador te pregunta qué pantalla, ventana o pestaña, y se adjunta una imagen de ella.
+- **Adjuntar una captura de pantalla** está en el menú **+** si puedes capturar la pantalla. Elige una pantalla, ventana o pestaña cuando te lo pida el navegador.
 - **@**: escribe @ y parte del nombre de un archivo para ver una lista de los archivos de la carpeta que coinciden; ↑ ↓ para moverte, Enter o Tab para insertarlo, Esc para cerrar.
 - **/**: al comienzo del mensaje, / muestra los comandos y las habilidades del agente (los de Claude Code), con lo que hace cada uno.
 - **&**: escribe & y parte del título de una sesión para dirigir el mensaje también a otras sesiones; consulta [Dirige a otras sesiones con &](#address-other-sessions-with-).
@@ -298,14 +298,19 @@ El cuadro se vacía cuando empieza la sesión: mientras el agente se pone en mar
 
 ## Sigue el trabajo en una sesión
 
+Elige una sesión en la barra lateral para abrir su conversación. En el teléfono, abre primero **Menú**. Puedes cambiar de sesión mientras un agente trabaja. Cada conversación conserva su propio borrador.
+
+Para encontrar una sesión, despliega su proyecto en la barra lateral o elige **Filtrar y agrupar sesiones**. Para responder a solicitudes de distintas sesiones, abre la **Bandeja de entrada**.
+
 ### El encabezado
 
-En la parte superior de una sesión ves su icono y título, su estado y dónde trabaja.
+El encabezado muestra el icono, el título, el estado y la carpeta de la sesión. También indica en qué programa se ejecuta, por ejemplo, Claude Code o Codex.
 
 ![El encabezado de una sesión terminada: su estado con los archivos que cambió, la carpeta, la rama y el modelo, Reanudar, Detalles con sus líneas añadidas y eliminadas, y el menú](images/sessions-header.webp)
 
 - **El icono del agente y el título** (haz doble clic para renombrarlo), y un candado para una [sesión confidencial](#keep-a-session-confidential).
 - **Un estado**: **Funcionando**, **Te necesita**, **Listo**, **Iniciando**, **Creando memoria**, **Deteniendo**, o "Open in VS Code" para una sesión que se ejecuta en otro lugar. Apunta con el cursor para ver qué hacer a continuación.
+  - **Listo** aparece cuando el agente termina su trabajo, incluidos los comandos y las tareas en segundo plano. La sesión sigue activa mientras Hydor entrega las respuestas de los subagentes o el agente procesa los mensajes en cola. Los mensajes retenidos y las tareas de **Servidores** no cuentan.
   - Cuando su agente ya no está en ejecución, el estado indica cómo terminó el trabajo.
   - **Hecho**: su último turno terminó (con "· 2 files made" o "· 3 files changed" cuando creó o cambió archivos).
   - **Detenidas**: la detuviste o se cortó antes de terminar.
@@ -438,6 +443,7 @@ Los agentes escriben sus respuestas para esta app, no para una terminal, así qu
   - Mientras la respuesta aún se está escribiendo, se va construyendo en su lugar (“Escribiendo…” hasta que tiene algo que mostrar), y cobra vida cuando está completa.
 - **Imágenes**: fotos de la web (un lugar, un producto, una planta, una obra de arte) e imágenes de esta computadora, ajustadas a la respuesta.
   - Haz clic en una para verla en grande, donde **Editar** la abre en el editor de imágenes ([Editar imágenes y videos](/guide/library#edit-pictures-and-videos)).
+  - En una sesión, elige **Marcar** para dibujar en la imagen. **Añadir al mensaje** pone una copia marcada y las notas en el borrador. Revísalo antes de enviarlo. El original no cambia.
   - Varias imágenes seguidas se muestran como una cuadrícula, cada una con su descripción debajo: dos lado a lado, cuatro en dos por dos, más de cuatro de tres en tres por fila (dos en un teléfono). Haz clic en cualquiera de las imágenes de una respuesta y el visor las contiene todas, con flechas para pasar de una a otra.
   - Las capturas de pantalla de una app o de una página llegan en cambio como una sola tarjeta, que revisas junto a la conversación ([Revisar los cambios de un agente en una app web](/guide/files-git#review-an-agents-changes-to-a-web-app)).
   - Las imágenes de la web pasan por el servidor de esta app, de modo que el sitio que las tiene nunca ve tu navegador. Una que no se puede cargar se muestra como un enlace a ella.
@@ -556,7 +562,7 @@ Haz clic en cualquier paso para abrirlo. Lo que ves depende del paso:
 - **Un comando**: el comando, la carpeta donde se ejecutó, su código de salida y cuánto tardó, un botón de copiar y su salida (**Cargar toda la salida** cuando se cortó).
   - Una comprobación que falló lista primero lo que falló, hasta ocho y luego «3 más» (las pruebas por nombre, los errores de tipos y de lint por archivo y línea). Haz clic en uno para desplazar la salida hasta su línea y marcarla un momento.
 - **Una edición de archivo**: el diff (**Cargar el diff completo** cuando se cortó).
-- **Una lectura de archivo**: un enlace al archivo y lo que se leyó.
+- **Una lectura de archivo**: un enlace al archivo y lo que se leyó. Al abrir un paso de lectura de una imagen, ves el archivo tal como está ahora. Haz clic en la imagen para ampliarla.
 - **Una página web**: su dirección y lo que se leyó de ella.
 - **Una tarea dada a un subagente**: **Tarea asignada**, y lo que devolvió.
 - **Cualquier otra cosa**: lo que envió el agente y lo que devolvió.
@@ -573,17 +579,19 @@ Parte del trabajo se ejecuta junto a la conversación y aparece sobre el cuadro 
 
 Una sesión puede tener un **Plan**: los pasos del trabajo, cada uno con un estado (**Por hacer**, **Funcionando**, **Hecho**, **Te necesita** o **Fallido**), una nota donde ayude y las versiones anteriores del plan. Se muestra sobre la conversación, plegado en una línea (“Plan · 3 de 7 hechos”, con el paso en que está el agente), y al hacer clic se abre y muestra sus pasos. Ábrelo desde el menú de la sesión (⋯) → **Añadir un plan** o **Mostrar el plan**.
 
-![El plan abierto sobre la conversación: cinco pasos con sus estados, un cuadro para añadir un paso y los botones de las versiones anteriores y para vaciar el plan](images/sessions-plan.webp)
+Abre **Plan** para ver qué está en curso, qué pasos requieren tu atención y qué viene después. En **Completado** verás todos los pasos en su orden original. En **Notas** verás las notas del plan, empezando por las más recientes. Al principio, ambas secciones están plegadas para dejar espacio para la conversación.
 
-El agente no tiene que hacer nada nuevo para que exista. La lista de tareas de Claude Code y las actualizaciones del plan de Codex se copian en él a medida que el agente las escribe, y todos los agentes también pueden leerlo y escribirlo con sus propias herramientas (`plan_get`, `plan_set`, `plan_step` y `plan_note`).
+![El plan abierto con el paso actual resaltado, los próximos pasos y el número de pasos completados](images/sessions-plan.webp)
+
+El agente no tiene que hacer nada nuevo para que exista. La lista de tareas de Claude Code y las actualizaciones del plan de Codex y Antigravity CLI se copian en él a medida que el agente las escribe, y todos los agentes también pueden leerlo y escribirlo con sus propias herramientas (`plan_get`, `plan_set`, `plan_step` y `plan_note`).
 
 La app guarda el plan en su propia base de datos, fuera de la conversación, así que sobrevive a una compactación, a un reinicio y a un cambio a otra cuenta, y una [bifurcación](#fork-a-session) tiene una copia de él.
 
 Tú también puedes cambiarlo:
 
 - **Editar los pasos**: escribe un paso en **Añadir un paso** y pulsa Intro.
-  - Haz clic en las palabras de un paso para reformularlas, pulsa su marca redonda para elegir otro estado, muévelo con las flechas, añádele una nota con **+** o quítalo con **×**.
-  - Las flechas, **+** y **×** aparecen al apuntar a un paso (siempre visibles en un teléfono).
+  - Haz clic en el texto de un paso para cambiarlo o en su marca redonda para elegir otro estado.
+  - Abre **Más acciones** (⋯) junto al paso para añadir o editar una nota, mover el paso o quitarlo. Al mover un paso, se muestra el plan completo para que veas su nueva posición.
 - **Versiones anteriores**: el botón del reloj muestra qué cambió, quién lo cambió y cuándo, con **Volver a ella** para recuperar una (como una versión nueva). Cada cambio tuyo o del agente crea una, y se conservan las últimas 60. El botón de la papelera vacía el plan.
 - **Cómo le llega al agente**: lo que cambias le llega al agente con tu siguiente mensaje, como una nota breve que dice qué cambió y qué dice ahora el plan; hasta entonces, el plan muestra “Tus cambios llegan al agente con tu siguiente mensaje”.
   - Si el agente escribe su lista de tareas con datos anteriores a tu cambio, tus cambios prevalecen, y `plan_set` le muestra primero tu versión en lugar de sobrescribirla.
@@ -756,7 +764,7 @@ Puedes escribir mientras un turno está en marcha. Lo que hace Enter entonces lo
 - **Unirse al turno** (el valor por defecto): Enter añade tu mensaje al turno en curso, de modo que el agente lo tiene en cuenta enseguida. Ctrl+Enter (⌘Enter en Mac) lo pone en la cola.
 - **Esperar**: Enter pone tu mensaje en la cola, para que salga cuando termine el turno. Ctrl+Enter lo añade al turno.
 
-El cuadro de mensaje indica cuál de los dos: “Enviar un seguimiento al turno en curso” o “Poner un mensaje en la cola para cuando termine este turno”. En una pantalla táctil, el botón de enviar hace lo que haría Enter.
+El cuadro de mensaje muestra “Enviar un mensaje ahora” o “Poner un mensaje en cola”. En una pantalla táctil, el botón de enviar hace lo que haría Enter.
 
 Todos los agentes admiten unirse a un turno en curso, tanto con los seguimientos enviados mientras trabaja como con **Enviar ahora** en un mensaje de la cola:
 
@@ -769,18 +777,20 @@ Un mensaje que entró mientras el agente trabajaba muestra “enviado mientras t
 
 ## Gestionar la cola
 
-Los mensajes en cola esperan encima del cuadro de mensaje, numerados en el orden en que saldrán; el que pones en la cola aparece ahí en el momento de enviarlo. Sale uno cada vez que termina un turno, por sí solo.
+La **Cola de mensajes** aparece plegada por defecto sobre el cuadro de mensaje. El encabezado muestra cuántos mensajes esperan, cuándo se enviarán y una vista previa del siguiente. Tócalo para ver todos los mensajes. Al abrir la cola se pliega **Trabajo en segundo plano** y viceversa.
 
-![Dos mensajes en cola encima del cuadro de mensaje, cada uno con su número, un asa para arrastrar y los botones Enviar ahora, Editar y Quitar](images/sessions-queue.webp)
+Cuando llega un mensaje de otra sesión, ves quién lo envió y una vista previa. Selecciona la vista previa para leer el mensaje completo. Puedes enviar un mensaje de otro agente o quitarlo de la cola. Solo puedes editar tus propios mensajes.
 
-- Arrastra un mensaje por su asa para cambiar el orden.
-- **Enviar ahora** (la flecha): lo envía al instante, al turno en curso.
-- **Editar** (el lápiz): cambia su texto, quita archivos adjuntos o añade más (**Adjuntar**, o pega o suelta archivos). Enter guarda, Esc cancela.
-- **Quitar** (la papelera): lo saca de la cola; sus archivos adjuntos se eliminan.
+![La cola de mensajes sobre el cuadro de mensaje muestra cuántos mensajes esperan y cuál es el siguiente](images/sessions-queue.webp)
+
+- Si la cola no está en pausa, el siguiente mensaje se envía automáticamente al terminar el turno. Si hay varios, los números indican el orden. Arrastra un mensaje por el asa para cambiarlo.
+- **Enviar ahora** envía solo ese mensaje. Si el agente está trabajando, lo recibe en el turno en curso. Si la cola está en pausa, los demás mensajes siguen en pausa.
+- En la fila de tu mensaje, elige **⋯ → Editar** para cambiar el texto o quitar archivos adjuntos. Para añadir más, usa **Adjuntar**, pega los archivos o arrástralos y suéltalos. Enter guarda los cambios y Esc los cancela.
+- **⋯ → Quitar** saca el mensaje de la cola y elimina sus archivos adjuntos.
 - La respuesta de un subagente de Hydor no espera a que termine el turno cuando el agente puede incorporarla mientras trabaja ([Cómo vuelven las respuestas](/guide/research#how-replies-come-back)).
   - Aparece con “entra en el siguiente paso” hasta que el agente la tiene, y **Quitar** la recupera (Codex no la devuelve).
   - Las respuestas que sí esperan al final del turno salen juntas, en un solo mensaje.
-- Cuando detienes al agente, o la app se reinicia, la cola se pausa: “La cola está en pausa (el agente se detuvo o el servidor se reinició).” **Reanudar** deja que los mensajes vuelvan a salir a medida que el agente queda libre.
+- Si detienes al agente o la app se reinicia, el encabezado indica **En pausa**. Elige **Reanudar cola** para que los mensajes se envíen en orden a medida que el agente quede libre.
   - Los mensajes que se envían los agentes entre sí (los mensajes de una sesión a sus subagentes de Hydor y las respuestas de estos) no se pausan con un reinicio: si el agente que esperan sigue trabajando, una respuesta entra en su turno y los demás salen cuando termina el turno.
   - Un límite de gasto alcanzado también retiene la cola; al subir el límite, continúa.
 
@@ -815,7 +825,7 @@ Estos mensajes también aparecen en [Configuración → Tareas programadas](/set
 
 El cuadro de mensaje de una sesión tiene el **Agente** de la página de inicio y sus tres opciones **Modelo**, **Esfuerzo** y **Permisos**, en un solo chip junto al **+** (que abre **Opciones**, una hoja que sube desde abajo en un teléfono). El chip nombra el agente y el modelo, y el esfuerzo y los permisos cuando no son los habituales; se vuelve ámbar mientras el agente puede hacerlo todo sin preguntar (**Omitir**, o **Acceso total** de Codex).
 
-Debajo están el resto de las opciones de la página de inicio para esta sesión, en el mismo orden:
+El menú también incluye estos ajustes de la sesión.
 
 - **Cuenta**: otra cuenta se hace cargo de la sesión desde tu siguiente mensaje; se muestra cuando el agente tiene dos o más cuentas.
 - **Confidencial** y **Arena**: se muestran tal como están. Ambas se eligen al empezar una sesión, y un clic indica cómo conseguir la otra.
@@ -867,10 +877,12 @@ Pulsa Ctrl+F (⌘F) en una sesión. **Buscar en esta sesión** recorre tus mensa
 
 ## El panel de detalles: cambios, comandos e información
 
-**Detalles** en el encabezado abre un panel con tres pestañas. En una pantalla ancha se coloca junto a la conversación y se mantiene abierto cuando pasas de una sesión a otra; en una más estrecha se desliza sobre la página; en un teléfono solo se abre cuando lo pides.
+**Detalles** en el encabezado abre un panel con cinco pestañas. En una pantalla ancha se coloca junto a la conversación y se mantiene abierto cuando pasas de una sesión a otra. En una pantalla más estrecha se desliza sobre la página. En el teléfono solo se abre cuando lo pides.
 
 ![La pestaña Información del panel de detalles: el agente, el estado, la carpeta, la rama y el modelo, cuándo empezó, su actividad, los tokens, la velocidad de salida y dónde se inició](images/sessions-details.webp)
 
+- En **Salida** puedes abrir archivos y páginas de la sesión.
+- **Actividad** muestra los mensajes y las acciones recientes, con lo más reciente primero.
 - **Cambios**: todos los archivos que la sesión modificó, primero los que más cambiaron, con las líneas añadidas y eliminadas. Haz clic en un archivo para ver el diff de cada edición; **Abrir** abre el archivo.
 - **Comandos**: todos los comandos de shell que ejecutó el agente, los más recientes primero, con los filtros **Todos**, **Fallido** y **Fondo**. Haz clic en uno para ver su salida.
 - **Información**: los datos de la sesión.
@@ -916,7 +928,7 @@ Cuando el turno termina, el botón Detener permanece, con su anillo, mientras si
 
 Apunta a Detener para ver qué detiene: «Detiene este turno, 2 subagentes y 1 tarea en segundo plano», o «Detiene 2 subagentes». Detiene todo eso a la vez: el turno, cada subagente que se ejecuta y cada tarea en segundo plano que se ejecuta, y las que estas iniciaron a su vez.
 
-- Un subagente de Hydor detenido de esta manera no informa a su principal, y un informe que ya iba en camino espera en la cola pausada del principal en lugar de despertarlo; pulsa **Reanudar** para dejar pasar la cola.
+- Un subagente de Hydor detenido de esta forma no envía un informe al agente principal. Si el informe ya estaba en camino, espera en la cola en pausa del agente principal sin reactivarlo. Pulsa **Reanudar cola** para que se entregue.
 - Los jobs que la sesión inició (con el comando `job`, o ejecuciones de Experimentos) y el trabajo que su agente dejó ejecutándose por su cuenta (Hydor lo detecta por sí mismo) la mantienen en marcha hasta que terminan: su fila en la barra lateral dice «Esperando 2 jobs · paso 1200/5000 · Faltan 6 min» (o «Esperando 3 ejecuciones · nDCG@10 0.412 ↑ · Faltan 38 min»), y «Trabajando · 1 en segundo plano» cuando también se ejecuta un comando propio. Detener no los detiene, así que no aparece solo por ellos: deténlos en **Jobs**.
 
 Lo que puedes hacer:
@@ -1208,13 +1220,14 @@ Consulta [Cambiar nombre, fijar, posponer, dar por terminada, archivar o elimina
 
 ### La bandeja de trabajo
 
-La bandeja de trabajo sobre el cuadro de mensajes se llama **Subagentes y tareas**. Indica qué te necesita, qué está en ejecución o en espera, qué está inactivo y qué ha terminado o fallado.
+Sobre el cuadro de mensaje, **Trabajo en segundo plano** muestra cuántos elementos están en ejecución, cuántos esperan y cuántos han fallado. La cifra de elementos en espera incluye los trabajos en cola y los subagentes que esperan a que termine otra sesión o un trabajo, o a que llegue una respuesta.
 
-- Despliégala para ver, antes que el trabajo en curso o terminado, los subagentes que te necesitan o que esperan una dependencia. Una sesión de Hydor muestra **Inactiva** si no se ha registrado ningún resultado y no queda nada pendiente. **Terminado** indica que el turno acabó y todas las dependencias se resolvieron.
+- Toca el encabezado para ver las filas agrupadas por estado. Primero ves lo que requiere tu atención y lo que ha fallado. Toca un grupo para abrirlo o plegarlo. Una sesión de Hydor muestra **Inactivo** si no se ha registrado ningún resultado y no queda nada pendiente. **Hecho** indica que el turno acabó y todas las dependencias se resolvieron.
 - Toca un subagente para abrir su sesión, o toca una tarea o un trabajo para ver su salida.
 - Abre un motivo enlazado para ver qué sesión necesita tu respuesta, qué trabajo sigue ejecutándose o de qué sesión se espera respuesta. Una dependencia ausente no tiene un registro disponible. Una dependencia obsoleta carece de un resultado utilizable y no hay una forma conocida de que avance, por ejemplo cuando otra sesión termina su turno sin responder. En un ciclo, la espera vuelve a una sesión que ya estaba esperando en la cadena.
-- Donde una fila ofrece **Detener**, detiene ese subagente o esa tarea. Detener una tarea pregunta primero. Usa el menú de un trabajo para detenerlo. **Detener todo** detiene el turno, los subagentes y las tareas en segundo plano.
-- El trabajo terminado y detenido se pliega bajo un número mientras haya otro trabajo. Si solo queda trabajo terminado, al abrir la bandeja se muestran sus filas directamente.
+- Si una fila ofrece **Detener**, úsalo para detener ese subagente o tarea. Para detener una tarea se pide confirmación. Para detener un trabajo, usa su propio menú.
+- Junto a **Trabajo en segundo plano**, elige **⋯ → Detener todo** y confirma. Se detienen el turno actual, los subagentes y las tareas que Hydor puede detener. Los mensajes en cola se pausan. Los trabajos siguen en ejecución.
+- Mientras haya trabajo activo, los elementos inactivos, terminados o detenidos aparecen plegados por defecto. Si ya no hay trabajo activo, al abrir la bandeja ves sus filas directamente.
 - Una sesión abierta en VS Code o en una terminal muestra sus tareas en la bandeja, pero no puede detenerlas.
 - Los miembros de un enjambre o de una campaña se muestran en su tablero, no aquí.
 
@@ -1286,7 +1299,7 @@ Al empezar una sesión en un proyecto Git, el agente recibe, aparte de la clasif
 
 - **Pídelo cuando quieras**: los agentes también tienen una herramienta `sessions_at_work` que da la misma clasificación a petición. Admite unas palabras que buscar, todos los proyectos en lugar de solo este, cuántas horas atrás mirar (de 1 a 48, 3 por defecto), cuántas sesiones mostrar (10 por defecto, 25 como máximo) o una sesión en detalle: su plan, sus peticiones y los archivos que cambió en las últimas 24 horas.
 - **Un aviso antes de un choque**: cuando un agente cambia un archivo que otra sesión en curso cambió y no ha confirmado, recibe un aviso. Claude Code lo oye justo antes de la edición, Custom con la respuesta de la edición, y Codex y otros agentes con su siguiente paso que llame a Hydor, o con el siguiente mensaje. Se avisa una sola vez por archivo y por otra sesión, y la edición nunca se bloquea.
-- **Quién se deja fuera**: de una [sesión confidencial](#keep-a-session-confidential) nunca se informa, ni tampoco de las sesiones de otra persona. Los subagentes de Hydor propios de una sesión y su responsable se dejan fuera (de sus subagentes se ocupan la bandeja **Subagentes y tareas** y `child_sessions`), pero se incluyen otros subagentes del mismo responsable, porque comparten un checkout.
+- **Quién se deja fuera**: de una [sesión confidencial](#keep-a-session-confidential) nunca se informa, ni tampoco de las sesiones de otra persona. Los subagentes de Hydor propios de una sesión y su responsable se dejan fuera (de sus subagentes se ocupan la bandeja **Trabajo en segundo plano** y `child_sessions`), pero se incluyen otros subagentes del mismo responsable, porque comparten un checkout.
 - **Siempre activo**: no hay ningún ajuste para ello.
 
 ## Todo lo que hay en el menú de la sesión
@@ -1352,6 +1365,10 @@ Abre el **Terminal** o el **Navegador** de esta sesión para trabajar junto a su
 
 ## Pregunta a un agente
 
+- «¿Cómo adjunto una captura de pantalla a una sesión nueva?»
+- «¿Cómo puedo ver la imagen que leyó Antigravity CLI?»
+- “¿Qué queda por hacer en este plan y en qué pasos se necesita mi ayuda?”
+- “¿Cómo abro la conversación desde una solicitud en mi bandeja de entrada?”
 - “Empieza una sesión de Claude Code en ~/code/blog en un nuevo worktree que añada un feed RSS, con un límite de gasto de 5 $.”
 - “Pregúntame cuando esta sesión haya gastado 2 $, y otra vez a los 4 $.”
 - “¿Qué sesiones terminaron desde esta mañana? Da por cerradas las que ya están listas y archiva las de la semana pasada.”
@@ -1379,7 +1396,7 @@ Abre el **Terminal** o el **Navegador** de esta sesión para trabajar junto a su
 - «Todos los días laborables a las 9, pídele a esta sesión el estado de la compilación, hasta fin de mes».
 - «¿Qué mensajes están esperando para enviarse más tarde en esta sesión? Cancela el del lunes».
 - “¿Qué significa el anillo giratorio en Detener?”
-- “Detén todo lo que ha empezado esta sesión: sus subagentes y sus tareas en segundo plano.”
+- “Después de elegir Detener todo, ¿cómo envío un solo mensaje de la cola y dejo los demás en pausa?”
 - «¿Qué subagente me necesita y cuáles esperan a otra sesión o a un trabajo?»
 - “¿Cuáles de estos subagentes empezó Hydor y cuáles Claude Code?”
 - “Abre el subagente que escribió las pruebas.”
@@ -1407,6 +1424,7 @@ Abre el **Terminal** o el **Navegador** de esta sesión para trabajar junto a su
 - “Muestra por qué los pesos de atención suman 1, con las ecuaciones y un ejemplo numérico.”
 - “Haz un gráfico de la pestaña Ventas de mi hoja de cálculo de cifras de la tienda por mes, una línea por región, y mantenlo actualizado.”
 - “¿Por qué mi nueva sesión preguntó si construir primero la memoria del proyecto y qué pasa si elijo Start now?”
+- “¿Por qué mi sesión sigue funcionando después de que el agente haya respondido?”
 - “¿Puedo seguir la lectura en Hydor mientras una sesión de Codex se ejecuta en VS Code?”
 - “Dile a mi sesión de Codex que sus scripts de entrenamiento están ahora en una carpeta nueva, y pregúntale si sus trabajos siguen ejecutándose.”
 - “Crea una regla para todas las sesiones: nunca hacer push a main en algoprog/hydor.”
@@ -1430,3 +1448,5 @@ Una sesión sigue trabajando mientras su programa tenga comandos sin terminar, i
 - "¿Por qué esta sesión no pudo crear una conexión privada?"
 
 - "¿Por qué el comando de esta sesión confidencial indicó que no tiene acceso a la red?"
+
+- “¿Cómo dibujo en esta captura y te envío los cambios?”

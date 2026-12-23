@@ -126,7 +126,7 @@ export function GeneratedImages({ item, sessionKey }: { item: ToolItem; sessionK
                 No longer there
               </div>
             ) : (
-              <button type="button" onClick={() => openLightbox(srcs, i)} className="block h-full w-full cursor-zoom-in" aria-label={`Show ${basename(p.path)} full size`}>
+              <button type="button" onClick={() => openLightbox(srcs, i, { sessionKey })} className="block h-full w-full cursor-zoom-in" aria-label={`Show ${basename(p.path)} full size`}>
                 <img src={srcs[i].src} alt={prompt ?? ''} loading="lazy" onError={() => setBroken((b) => new Set(b).add(p.path))} className="h-full w-full object-cover" />
               </button>
             )}

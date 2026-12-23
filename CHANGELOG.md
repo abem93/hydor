@@ -3,6 +3,117 @@
 What changed in each version of Hydor (called Naget Agent until 0.20), newest first. The app shows these in Settings → General →
 Release notes, and says what is new after it updates.
 
+## 0.162.0 · 22 December 2026
+
+Follow live runs, compare results and read what each experiment showed in the redesigned **Experiments** page.
+
+- Select a status count to see which runs are waiting, running or finished. The list shows progress, time remaining and reasons for waits or failures when available. Expand notes and earlier attempts in place.
+- Switch to **Table** to compare metrics and hyperparameters side by side. On a phone, each run’s details stack under its name.
+- Open **Findings** to read the full conclusions, see what changed from the parent experiment and follow the evidence. Search now reveals matches in collapsed categories, and long chains of experiments stay visible.
+- A run’s page puts problems and **Latest results** up front. Expand **Reproducibility** for the code, command and environment.
+
+## 0.161.0 · 22 December 2026
+
+Find all 46 ready-made apps by task, try an example and refine the result in the same run.
+
+- Search by a question or the result you want. Each app shows what you’ll get, puts the main questions first and summarizes the rest under **More options**. Try an example without losing your edits.
+- In **New app**, switch between **Describe it** and **Build by hand** without losing either draft. Open any of six sections to change the task, form, answer, design, examples or settings.
+- Results use the full width on phones. Edit a suggested follow-up before sending it. If a refresh fails, the last answer stays visible while you retry.
+- **Chart my data** handles quoted CSV and flags row and chart limits. **Explore a place** shows straight-line distances. **Compare products** shows how many criteria have scores.
+- **Reproduce a paper** flags missing measurements. **Sweep planner** checks that a trial fits the budget, validates changes to the plan and applies a time limit to each run.
+- Runs that need a structured answer now report when it’s missing. After a restart, Hydor reconnects to child runs and stops if it can’t tell whether an interrupted action took effect. Check the outcome before running it again.
+
+## 0.160.2 · 21 December 2026
+
+**Podcast Studio** now handles folders with more than 28,000 characters of source text.
+
+- Before you run it, you can see how many files Hydor can read and how much text they contain.
+- If the full text won’t fit alongside the script instructions, the helper model reads long files in parts and makes notes on your topic. This takes extra model calls.
+- If a file can’t be read or condensed, Hydor lists it in **Sources used** and continues with the remaining files. The file report stays out of the audio.
+
+## 0.160.1 · 21 December 2026
+
+Collapsed **Is this new?** cards now show which idea each verdict belongs to.
+
+- The heading shows a short title or the start of the idea, including in older conversations. Tap it to read the full idea, summary and closest papers.
+
+## 0.160.0 · 21 December 2026
+
+Draw on a screenshot or image in a conversation to show your agent exactly what to change.
+
+- Choose **Mark up** to draw freehand, add arrows and boxes, or leave numbered comments. On a phone, pinch to zoom and drag with two fingers to move around.
+- **Add to message** puts a marked copy and your notes in your draft. You can review them before sending, and the original image stays unchanged.
+- **Is this new?** now starts collapsed with the verdict visible. Tap the heading to see the closest papers and how they compare.
+
+## 0.159.4 · 19 December 2026
+
+Usage and Activity now credit each program for its part of a conversation when you switch programs.
+
+- Hydor rereads saved transcripts to recover missing program names, including Antigravity CLI. Your token counts and estimated costs stay the same.
+- When the record no longer identifies the program, the row shows **Other agents** in place of a question mark. Choose **Other agents** in Activity to see just those records.
+
+## 0.159.3 · 19 December 2026
+
+Antigravity CLI sessions now show image previews, command results and progress on the session plan.
+
+- Open a step where the agent read an image to see the current file. Click the preview to enlarge it. This also works with Claude Code and Codex.
+- Antigravity file links open the right file. Reads and edits show the path once, and numbered text reads show the line range separately so you can copy the code.
+- Commands show their description, duration and exit code when available. A nonzero exit marks the command as failed, even when Antigravity reports that it finished.
+- Antigravity’s step list now updates the session plan automatically. Failed steps are marked in the conversation.
+
+## 0.159.2 · 19 December 2026
+
+You can answer questions while Codex keeps working.
+
+- Codex questions now show the full prompt and choices. Pick an option or type your own answer. The card stays open until you send your reply from it.
+- In Hydor Dark, **New session** now has the same black background as the conversation.
+
+## 0.159.1 · 17 December 2026
+
+The message box and welcome tour fit better on small screens.
+
+- In a narrow session, **Options** turns into a sliders button so it stays clear of the context percentage. If space runs out, the voice and send controls move together to a second row.
+- The welcome tour uses tighter spacing on short screens and places instructions beside the choices in landscape, so you can see the examples and navigation without scrolling.
+
+## 0.159.0 · 17 December 2026
+
+Codex can continue on an OpenAI API key when your ChatGPT plan reaches its limit.
+
+- In **Settings → Agents → Accounts**, open **⋯ → Add API key…** on a Codex account. **Use API credit at a limit** is shared with Claude Code and is off by default. OpenAI bills API usage separately from your ChatGPT subscription and credits.
+- With account switching on, Hydor tries another available Codex plan first. If it needs API credit, it prefers the session account’s key and can use another Codex account’s key. The session keeps its history and returns to a plan when usage is available again.
+- After a plan change, choose **Refresh** in **Usage**. Usage and Accounts now show the plan Codex reports with your limits, even when your saved sign-in still lists the previous plan.
+
+## 0.158.1 · 17 December 2026
+
+Switch programs beside the model picker on desktop and get the current Codex model list after signing in or updating.
+
+- On the desktop start page, choose Claude Code, Codex or Custom just before **Model**. On phones, use **Options → Runs on** as before.
+- Hydor now includes Codex 0.178.0. Reopen **Model** after signing in or updating to see the models available to your account, including GPT-6.2 Sol and GPT-6.3 Astra on supported plans.
+- **Settings → Accounts → Agent programs** checks the Codex executable that sessions use. **Update now** can repair a missing platform package and retry a failed automatic update.
+
+## 0.158.0 · 17 December 2026
+
+Set up your agents in a full-screen welcome tour and see session titles and status more clearly.
+
+- Choose **Get started** to go straight to **Choose your agents**. The tour adapts to your choices. Tap the glass Ω to pause or resume the water animation.
+- The tour keeps navigation in place as account and model details load. If those details fail to load, choose **Retry** without losing your selections.
+- On wider screens, the session title and status share the top row. The model, folder, Git branch and account appear underneath.
+
+## 0.157.0 · 17 December 2026
+
+Manage agents and files side by side, follow work across projects and build playable games in Hydor.
+
+- Choose a model and folder in the new session message box. Open **Options** to change the agent, program, effort or permissions. **Search Hydor** now shares the page toolbar, leaving more room for your work. Drag the right edge of a sidebar to set its width across all sections.
+- Find agents by program or schedule, pin favorite apps and filter Inbox requests by project. Open a project’s **Sessions** tab to pick up a conversation. Settings and Help each have their own search.
+- Follow the current plan step and see what’s next. **Background work** groups subagents, tasks and jobs. The **Message queue** shows who sent each message and which one goes out next. Sessions stay active while commands, replies or follow-ups are still pending.
+- Keep folders open in **Files** tabs, press Space to preview a file and start a session with your selection. Compare changes side by side in **Git** and keep independent shells open in **Terminal** tabs.
+- Open **Agents → Schedules** to see the agenda, calendar and run history. Filter by agent, edit a schedule in place or check why a run failed.
+- Group **Jobs** and **Experiments** by status or project to see progress and reasons for waiting. **System** shows which sessions are using your computer’s resources.
+- Compare plan limits and reset times across accounts in **Usage**. See estimated costs at API prices by program, model or project.
+- Open **Game** in a project to try a playable 2D or 3D starter, inspect scenes and assets, connect a game editor and record tests you can replay.
+- In the desktop app, dictate a request in **Quick ask**, or ask about a page and delegate work from the Browser address bar. When Browser starts on your home page, Hydor loads it in the background after sign-in. Agents can perform groups of browser and computer actions faster. On Mac, closing the window keeps Hydor in the Dock.
+- **Podcast Studio** reads the full extracted text of supported files in your project’s `podcast/` folder, including PDFs and Office documents. It reports skipped files and stops before drafting if the instructions and sources exceed 28,000 characters. An empty source or delivery note no longer makes a finished script fail.
+
 ## 0.156.0 · 15 December 2026
 
 Agents can see which Git branches your other sessions are using, and you can keep typing while an agent starts.

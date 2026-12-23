@@ -37,5 +37,17 @@
     "review persisted app run recovery and optional fields",
     "generated current-release database/transcript and rollback compatibility",
     "complete human native recovery import and idle handoff"
-  ]
+  ],
+  "candidateCodeStagedInSeparateWorktree": true,
+  "generatedSchemaMigrationAndClosedBackupRestore": {
+    "test": "server/db-release-migration-test.ts",
+    "log": "/tmp/hydor-check-ghw9g26f/run.log",
+    "preserves": [
+      "session data",
+      "parent and scheduled-task metadata",
+      "unknown fields",
+      "transcript program attribution"
+    ],
+    "realDataCopied": false
+  }
 }

@@ -1,11 +1,12 @@
 // Apps in the pages: what the server sends, where each page lives, and live news of runs.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { AppBatch, AppDef, AppField, AppRecipe, AppRun, AppTemplate, RunAsk, RunProgress, RunStepView } from '@shared/apps';
 import type { EnvView } from '@shared/app-manifest';
 import { withPick, type RunsWithView } from '@shared/app-run-with';
 import type { PluginNeed } from '@shared/plugins';
 import { isActive } from '@shared/apps';
-import { api, enc } from '../../lib/api';
+import { api, enc, lostOnTheWay, post } from '../../lib/api';
+import { tr } from '../../i18n/runtime';
 import { onFeatureEvent } from '../../lib/featureEvents';
 import type { KeyState } from './AppKeys';
 
@@ -151,38 +152,70 @@ export function useRunEvents(fn: (run: AppRun) => void) {
   );
 }
 
-/** A run as its page shows it, kept current: on news of it, and every 2 s while it works or has follow-ups waiting. */
+/** A run as its page shows it. Polls wait for the previous read to finish. A live event or an
+ * explicit refresh supersedes that read, and a failed refresh leaves the last answer in place. */
 export function useRunDetail(id: string) {
-  const [d, setD] = useState<RunDetail | null>(null);
-  const [err, setErr] = useState('');
-  // Only the latest look lands: an older answer arriving late would show the run going back.
-  const seq = useRef(0);
-  const load = useCallback(() => {
-    const n = ++seq.current;
-    return api<RunDetail>(`/api/apps/runs/${enc(id)}`).then(
-      (r) => {
-        if (n !== seq.current) return;
-        setD(r);
-        setErr('');
-      },
-      (e) => {
-        if (n === seq.current) setErr((e as Error).message);
-      },
-    );
+  const [state, setState] = useState<{ id: string; d: RunDetail | null; err: string; retrying: boolean }>();
+  const request = useRef<AbortController | null>(null);
+  const current = useRef<string | null>(null);
+  const load = useCallback(async () => {
+    if (current.current !== id) return;
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
+    const timeout = window.setTimeout(() => controller.abort(), 20_000);
+    setState((s) => s?.err && s.id === id ? { ...s, retrying: true } : s);
+    try {
+      const d = await api<RunDetail>(`/api/apps/runs/${enc(id)}`, { signal: controller.signal });
+      if (request.current !== controller) return;
+      if (d?.run?.id !== id) throw new Error(tr('This run could not be opened'));
+      setState({ id, d, err: '', retrying: false });
+    } catch (e) {
+      if (request.current !== controller) return;
+      const err = controller.signal.aborted ? tr('The request timed out.') : (e as Error).message || tr('This run could not be opened');
+      setState((s) => ({ id, d: s?.id === id ? s.d : null, err, retrying: false }));
+    } finally {
+      window.clearTimeout(timeout);
+      if (request.current === controller) request.current = null;
+    }
   }, [id]);
-  useEffect(() => {
-    setD(null);
-    setErr('');
-    load();
-  }, [load]);
+  useLayoutEffect(() => {
+    current.current = id;
+    void load();
+    return () => {
+      current.current = null;
+      request.current?.abort();
+      request.current = null;
+    };
+  }, [id, load]);
   useRunEvents((run) => run.id === id && load());
-  const busy = !!d && (isActive(d.run.status) || d.queued.length > 0);
   useEffect(() => {
-    if (!busy) return;
-    const t = setInterval(load, 2000);
-    return () => clearInterval(t);
-  }, [busy, load]);
-  return { d, err, load };
+    if (state?.id !== id || !state.d || state.retrying) return;
+    if (!state.err && !isActive(state.d.run.status) && !state.d.queued.length) return;
+    const t = window.setTimeout(() => {
+      if (!request.current) void load();
+    }, state.err ? 5000 : 2000);
+    return () => window.clearTimeout(t);
+  }, [state, id, load]);
+  const shown = state?.id === id ? state : undefined;
+  return { d: shown?.d ?? null, err: shown?.err ?? '', retrying: !!shown?.retrying, load };
+}
+
+// A view and its composer can both ask the same agent. Do not queue a second copy during a slow POST.
+const sending = new Set<string>();
+export async function askForChange(id: string, text: string) {
+  const key = JSON.stringify([id, text.trim()]);
+  if (sending.has(key)) throw new Error(tr('This change is already being sent.'));
+  sending.add(key);
+  try {
+    const result = await post<{ run: AppRun }>(`/api/apps/runs/${enc(id)}/ask`, { text });
+    if (result?.run?.id !== id) throw new Error(tr('Couldn’t confirm delivery. Check Follow-ups before sending again.'));
+  } catch (e) {
+    if (lostOnTheWay(e)) throw new Error(tr('Couldn’t confirm delivery. Check Follow-ups before sending again.'));
+    throw e;
+  } finally {
+    sending.delete(key);
+  }
 }
 
 export const money = (n?: number | null) => (n == null ? '' : n === 0 ? '$0' : n < 0.01 ? '<$0.01' : `$${n < 10 ? n.toFixed(2) : n.toFixed(0)}`);

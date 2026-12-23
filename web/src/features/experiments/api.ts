@@ -15,7 +15,7 @@ export { metricScore, rankMetrics };
 
 /** A run's page's tabs, and an experiment's. */
 export type RunTab = 'overview' | 'charts' | 'log';
-export type ExperimentTab = 'runs' | 'charts' | 'params';
+export type ExperimentTab = 'runs' | 'charts' | 'params' | 'findings';
 
 /** A run's page: /experiments/<id>, with ?m=<machine> for a run kept on another machine, and &tab= for a tab other than Overview. */
 export const runPath = (r: Pick<RunRecord, 'id' | 'machine'>, tab?: RunTab) => {

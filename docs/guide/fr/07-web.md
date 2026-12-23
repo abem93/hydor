@@ -197,6 +197,8 @@ Certains sites demandent de cliquer, de remplir des formulaires, de se connecter
   - Ses pages s’affichent rapidement dans la fenêtre de l’app, vous cliquez dans l’une d’elles pour l’utiliser, et il continue de fonctionner quand la fenêtre est fermée.
 - **Partout ailleurs** (l’app dans Docker ou sur un serveur, un téléphone ou toute page web qui y accède), c’est un vrai Chromium que l’app démarre sur l’ordinateur où elle s’exécute, et que vous voyez sous forme d’image en direct.
 
+Les actions du navigateur peuvent être regroupées en une étape, avec un seul aperçu de la page à la fin. Les protections des sites connectés s’appliquent à chaque action.
+
 Avec le navigateur activé, chaque agent peut :
 
 - ouvrir une page, dans l’onglet courant ou dans un nouveau, avec les scripts de la page en cours d’exécution ;
@@ -246,14 +248,14 @@ Dans l’app de bureau, la vue en direct est la page elle-même, dessinée par l
 
 Le navigateur s’exécute hors de vue, c’est pourquoi la vue en direct dessine pour vous le pointeur de l’agent : une grande flèche aux couleurs de l’app, avec un halo doux et une étiquette **Agent** à côté.
 
-- Avant que l’agent clique, saisisse ou fasse défiler, son pointeur glisse de sa position précédente jusqu’à cet endroit, en un tiers de seconde environ, pour que votre regard puisse le suivre. Tant que vous regardez, l’agent l’attend ; quand personne ne regarde le navigateur, il n’attend pas.
+- Le pointeur glisse vers l’action sans la retarder.
 - À l’endroit du clic, un anneau se propage (deux pour un double-clic).
 - Le champ dans lequel il saisit, ou la liste dans laquelle il choisit, est brièvement entouré d’un contour.
 - Un défilement montre sa direction avec des flèches à côté du pointeur, et les touches qu’il actionne (Entrée, Tab, Ctrl+A) s’affichent à côté de l’étiquette.
 - Le pointeur reste là où l’agent a agi en dernier. Sur la petite image du panneau replié, il apparaît sous forme de petite flèche.
 - Pendant que vous avez la main, le pointeur de l’agent disparaît de la vue en direct : le vôtre est le seul. Il revient quand vous rendez le navigateur.
 
-Chaque étape que l’agent réalise dans le navigateur apparaît aussi dans la conversation, parmi ses autres étapes, sous forme d’une ligne (« github.com ouvert », « Clic sur [12] bouton "Se connecter" », « Vous a demandé : se connecter à GitHub ») suivie d’une petite image de la page. Cliquez sur la ligne pour voir l’image en plus grand et la réponse complète de l’agent.
+Chaque étape que l’agent réalise dans le navigateur apparaît aussi dans la conversation, parmi ses autres étapes, sous forme d’une ligne (« github.com ouvert », « Clic sur [12] bouton "Se connecter" », « Vous a demandé : se connecter à GitHub ») suivie d’une petite image de la page. Cliquez sur la ligne pour voir l’image en plus grand et la réponse complète de l’agent. Les lignes s’ouvrent aussi au clavier ; celles qui regroupent plusieurs actions en indiquent le nombre.
 
 - Sur la plus grande image, un anneau marque l’endroit du clic de l’étape et un contour en pointillés le champ dans lequel elle a saisi, avec des numéros quand l’étape a fait plusieurs choses.
 - L’app garde les images des 400 dernières étapes de chaque session ; celles des sessions inutilisées depuis un mois disparaissent.
@@ -403,15 +405,16 @@ Son comportement :
 - Un menu ou une boîte de dialogue de l’app qui s’ouvre par-dessus la page la fait disparaître un instant (une image de la page reste affichée jusqu’à la fermeture).
 - Il conserve vos connexions d’une visite à l’autre, dans un profil qui lui est propre et qu’aucun agent ne peut choisir.
 - Il se rouvre avec les onglets que vous aviez (jusqu’à 30 ; les onglets vides et privés sont exclus). Avec [Mettre en veille les onglets inutilisés](/guide/web#sleeping-tabs) activé, seul celui qui était au premier plan se charge, et les autres reviennent en veille.
+- Après votre connexion à Hydor sur cet ordinateur, l’app de bureau commence à charger en arrière-plan la page d’accueil que vous avez choisie, sans changer d’écran. Elle ne le fait que si aucun onglet n’est à restaurer ou si votre page d’accueil était au premier plan et que les éventuels autres onglets enregistrés seront restaurés en veille. Quand vous ouvrez **Navigateur**, Hydor utilise cette même page. Dans les autres cas, Hydor attend que vous ouvriez **Navigateur** pour restaurer vos onglets comme d’habitude.
 - Vos onglets peuvent aussi ouvrir des adresses sur cet ordinateur et son réseau (un site web que vous créez, par exemple).
 - Si le navigateur ne peut pas démarrer, la page en donne la raison, avec **Réessayer** et **Paramètres du navigateur**, qui ouvre [Paramètres → Navigateur](/settings?s=browser).
 
 ### La barre et la zone d’adresse
 
-Une barre court en haut de la page. À sa gauche, au-dessus de la colonne d’onglets, se trouvent le logo de l’app, **Nouvel onglet** (+) et **Masquer les onglets** (comme Ctrl+B), qui replie la colonne d’onglets jusqu’à ce que **Afficher les onglets** la ramène. Le reste de la barre concerne la page où vous êtes :
+**Nouvel onglet** se trouve en haut de la colonne des onglets. **Masquer les onglets** (Ctrl+B) replie la colonne et **Afficher les onglets** la rétablit. **Rechercher dans Hydor** est tout à droite de la barre. Dans une fenêtre étroite, cliquez sur **Plus d’actions** dans la barre d’adresse pour afficher les outils de la page.
 
 - **Retour**, **Suivant**, **Recharger** et **Accueil** sont à gauche de la zone. Pendant le chargement d’une page, Recharger devient **Arrêter**. **Accueil** ouvre votre page d’accueil dans l’onglet courant, comme **Nouvel onglet** le fait dans un nouvel onglet.
-- **La zone** au milieu est la barre d’adresse.
+- Dans la barre d’adresse, **Go** ouvre une adresse ou recherche des mots. Avec **Recherche**, vous pouvez même rechercher une adresse. Sur un site web, choisissez **Demander** pour poser une question sur la page ou **Déléguer** pour qu’un agent travaille dans son propre onglet. Saisissez votre demande et appuyez sur Entrée. Le sélecteur revient à **Go**.
   - Au repos, elle affiche l’adresse de la page par son site, le reste de l’adresse dans une couleur plus pâle, et le rappel **Ctrl+L**. Cliquez dessus, ou appuyez sur Ctrl+L, et elle affiche l’adresse complète à modifier. Ce que vous y saisissez reste pendant que vous êtes dans une autre app ; un clic dans la page remet l’adresse.
   - Saisissez une adresse, avec ou sans https:// (`example.com`, `localhost:3000`, `192.168.1.5`, une adresse `file://`), et appuyez sur Entrée pour l’ouvrir.
   - Tout le reste est recherché avec votre moteur de recherche (Google au départ ; voir [Paramètres du navigateur](/guide/web#browser-settings)). Un raccourci comme `yt` suivi d’une espace avant vos mots lance la recherche sur ce site (voir [Suggestions](/guide/web#suggestions)).
@@ -491,7 +494,7 @@ La colonne à gauche de la page liste, du haut vers le bas (**Masquer les onglet
   - Ctrl+clic (⌘+clic sur Mac) ou Maj+clic sélectionne des lignes pour [poser une question sur plusieurs onglets](/guide/web#ask-about-several-tabs). Faites un clic droit sur une ligne, ou appuyez sur son **⋯**, pour le menu de l’onglet (voir [Groupes d’onglets et menu de l’onglet](/guide/web#tab-groups-and-the-tab-menu)).
   - Les onglets que vous placez dans un groupe se trouvent sous l’en-tête du groupe, et le bouton d’étincelles à la fin du libellé **Onglets** regroupe vos onglets avec l’IA.
   - Un onglet qui émet du son affiche un haut-parleur : cliquez dessus pour couper le son de l’onglet, et encore une fois pour l’entendre. Un onglet muet garde son haut-parleur.
-  - **Nouvel onglet** à la fin ouvre votre page d’accueil. Fermer le dernier onglet en laisse un vide.
+  - **Nouvel onglet** ouvre votre page d’accueil. Cliquez sur **+** à côté du nom d’un groupe pour y ouvrir un onglet. Si vous fermez le dernier onglet, il en reste un vide.
 - **Lire plus tard**, sous les onglets : les pages que vous mettez de côté (voir [Lire plus tard](/guide/web#read-later)), les plus récentes d’abord, chacune avec son icône et son titre, et le nombre de pages en attente.
   - Elle est repliée tant que rien n’attend ; sa flèche l’ouvre. Cliquez sur une ligne pour ouvrir cette page dans un nouvel onglet.
   - Pointez une ligne pour **Marquer comme lu** (elle quitte la liste) et **Retirer**.
@@ -2004,13 +2007,15 @@ Pendant qu’un agent travaille, une lueur borde les bords de votre écran, sur 
 
 L’agent déplace votre propre pointeur de souris, qui est petit et facile à perdre. Aussi, pendant qu’il travaille, un grand anneau au halo doux, aux couleurs de la lueur, entoure le pointeur, avec une étiquette **Agent** à côté :
 
-- le pointeur glisse vers chaque endroit en un quart de seconde au lieu d’y sauter, et l’anneau le suit, pour que votre œil puisse suivre ;
+- Le pointeur glisse brièvement vers sa destination, accompagné de l’anneau.
 - là où il clique, une onde se propage (en pointillés pour un clic droit, deux pour un double-clic), et pendant qu’il maintient le bouton enfoncé (un glisser-déposer), l’anneau se resserre et suit le mouvement ;
 - les mots qu’il saisit et les touches qu’il presse (Ctrl+S, Entrée) s’affichent un instant à côté de l’étiquette, et un défilement montre son sens par des flèches.
 
 L’anneau fait partie de la lueur : les clics le traversent, il ne prend jamais le clavier, les captures d’écran de l’agent ne le montrent jamais, et sous Linux il faut un bureau qui compose ses fenêtres.
 
-Chaque étape apparaît dans la conversation sous forme de ligne accompagnée d’une petite image de l’écran qui la suit : cliquez sur l’image pour la voir en grand, et sur la ligne pour la réponse complète de l’agent.
+Pour des actions prévisibles, comme cliquer dans un champ puis y saisir du texte, une seule capture à la fin suffit. Si Hydor ne peut pas confirmer quelle application s’est ouverte, il s’arrête avant l’action suivante.
+
+Chaque étape apparaît dans la conversation sous forme de ligne accompagnée d’une petite image de l’écran qui la suit : cliquez sur l’image pour la voir en grand, et sur la ligne pour la réponse complète de l’agent. Les lignes s’ouvrent aussi au clavier ; celles qui regroupent plusieurs actions en indiquent le nombre.
 
 - Ouverte, l’image marque l’endroit où l’étape a agi : un anneau là où elle a cliqué (deux pour un double-clic, en pointillés pour un clic droit), une ligne le long d’un glisser-déposer, une flèche là où elle a fait défiler, numérotés lorsque l’étape a fait plusieurs choses.
 - L’app conserve les images des 200 dernières étapes de chaque session ; celles des sessions inactives depuis un mois disparaissent.
@@ -2057,14 +2062,14 @@ Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’o
 - « Comment vérifier si mes mots de passe enregistrés figuraient dans une fuite de données ? » (**Rechercher des fuites de données** dans le panneau **Mots de passe** ; les agents ne voient jamais vos mots de passe, donc c’est à vous d’appuyer dessus)
 - « Arrête de me demander confirmation avant que les agents appuient sur Envoyer ou Supprimer sur les sites où ils sont connectés. » (c’est Paramètres → Navigateur → Demander avant d’envoyer sur les sites connectés ; réactivez-le de la même façon)
 - « Le navigateur de mes agents est-il celui de l’app de bureau ou un Chromium ? »
-- « Comment donner à un agent la page que je regarde dans la page Navigateur ? » (**Poser une question sur cette page** lui en donne une copie ; **Agir** dans Demander lui donne un onglet à lui, sur cette page)
+- « Comment poser une question sur la page sans permettre à un agent de l’utiliser ? » (Choisissez **Demander** dans la barre d’adresse et saisissez votre question. L’agent reçoit une copie de la page. Avec **Déléguer**, il dispose de son propre onglet.)
 - « Demande à un agent de remplir le formulaire de cette page à ma place. » (**Demander** dans la barre, puis **Agir** ; il obtient un onglet à lui, connecté comme vous sur ce site, et demande avant d’envoyer)
 - « Comment faire une recherche sur YouTube ou Wikipédia directement depuis la barre d’adresse ? » (un raccourci de recherche : tapez `yt` ou `wiki`, un espace et vos mots ; **Paramètres du navigateur** → **Raccourcis de recherche** permet d’ajouter les vôtres)
 - « Agrandis les pages web par défaut et désactive le correcteur orthographique. » (**Paramètres du navigateur** → **Pages** → **Zoom des pages** et **Vérifier l’orthographe**)
 - « Élargis la colonne à côté de la page. » (faites glisser son bord gauche ; un double-clic rétablit sa largeur)
 - « À quelles touches mon navigateur répond-il ? » (**Menu** → **Raccourcis clavier**)
 - « Ajoute example.org/reports à ma barre de favoris, dans un dossier appelé Travail. »
-- « Comment changer le moteur de recherche ou la page d’accueil de mon navigateur ? » (c’est **Menu** → **Paramètres** sur la page Navigateur : à vous de le changer, les agents ne le peuvent pas)
+- « Comment changer la page d’accueil que Hydor charge parfois en arrière-plan après ma connexion ? » (Dans **Navigateur**, ouvrez **Menu** → **Paramètres** pour changer votre page d’accueil ou votre moteur de recherche. Les agents ne peuvent modifier ni l’un ni l’autre.)
 - « Comment autoriser les publicités sur un seul site dans mon navigateur ? » (le commutateur **Bloquer les publicités sur ce site** du bouclier, désactivé)
 - « Comment effacer mon historique de navigation et mes cookies ? » (**Paramètres du navigateur** → **Effacer les données de navigation** ; la période compte pour l’historique, la liste des téléchargements conservée avec lui et les conversations IA, mais pas pour les cookies ni les fichiers en cache)
 - « Pourquoi la barre d’adresse me suggère-t-elle une page que j’ai visitée et qui ne contient aucun des mots que j’ai tapés ? » (avec la recherche par le sens activée, elle propose aussi des pages qui parlent de ce que vous avez tapé)
@@ -2183,3 +2188,5 @@ Lorsque vous passez à un volet de navigateur diffusé, Hydor attend brièvement
 Si vous saisissez une autre adresse après le chargement d’une page, la page chargée reste dans votre historique même si son affichage attendait encore une mise à jour. Les onglets privés ne conservent toujours aucun historique.
 
 - La page précédente disparaît-elle de l’historique si je saisis rapidement une autre adresse ?
+
+- « Remplissez le formulaire de la bibliothèque en une étape groupée ; je regarde. »

@@ -23,6 +23,8 @@ Comment l’app s’affiche et se comporte pour vous, et comment elle se met à 
 
 ## Choisir le mode sombre, clair ou celui de votre appareil
 
+Dans **Paramètres**, recherchez une section ou une option par son nom. Sous le champ de recherche, **Apparence**, **Langue**, **Animations** et **Taille du texte** indiquent les valeurs actuelles sur cet appareil. Sélectionnez-en une pour accéder directement au réglage.
+
 Ouvrez [Paramètres → App → Général](/settings?s=general&find=Appearance). Le groupe **Apparence** a un sélecteur à côté de son titre :
 
 - **Sombre** : toujours un thème sombre.
@@ -33,7 +35,7 @@ Le mode est conservé dans ce navigateur : votre téléphone et votre ordinateur
 
 ## Choisir un thème
 
-Sous le titre, dans l’encadré du groupe, les thèmes apparaissent sous forme de petites images de l’app à leurs couleurs, sur deux rangées : **Sombre** et **Clair**. Chaque image a un menu (⋯, affiché au survol sur un ordinateur).
+Les aperçus **Sombre** et **Clair** montrent le thème choisi pour chaque mode. Sélectionnez un aperçu pour changer de mode. Sous chaque aperçu, une coche indique le thème sélectionné. Chaque thème a son propre menu (⋯).
 
 ![Les images des thèmes, avec le menu de l’une d’elles ouvert : Créer une copie à modifier et Copier pour partager](images/app-theme-menu.webp)
 
@@ -47,10 +49,10 @@ Quatre thèmes sont fournis avec l’app :
 Cliquez sur un thème pour l’utiliser. Il devient le thème de son mode, et le mode passe sur celui-ci (sauf si le mode est **Système** : le thème s’affiche alors chaque fois que votre appareil est dans ce mode).
 
 - Chaque mode garde son propre choix : vous pouvez avoir Minuit la nuit et Sauge le jour.
-- Quand **Système** est activé, les rangées indiquent lequel est « affiché maintenant ».
-- Saisir le nom d’un thème dans la zone de recherche le trouve aussi, et le choisir y bascule.
+- En mode **Système**, l’aperçu actif indique quel thème est affiché.
+- Pour changer de thème par son nom, appuyez sur Ctrl+K (⌘K sur Mac), saisissez le nom et choisissez le thème.
 
-Le menu de chaque image (⋯) propose :
+Ouvrez ⋯ à côté d’un thème pour afficher les options suivantes.
 
 - **Créer une copie à modifier** : ouvre l’éditeur de thème avec une copie du thème.
 - **Copier pour partager** : copie le thème sous forme de texte, à importer ailleurs.
@@ -101,7 +103,7 @@ Le thème est ajouté aux vôtres et utilisé aussitôt. Si le texte n’est pas
 
 ## Changer de langue
 
-[Paramètres → App → Général → Apparence → Langue](/settings?s=general&find=Language) est un menu qui propose les langues dans lesquelles l’app est affichée.
+[Paramètres → App → Général → Préférences → Langue](/settings?s=general&find=Language) est un menu qui propose les langues dans lesquelles l’app est affichée.
 
 ![Le menu Langue ouvert, avec les huit langues dans lesquelles l’app est affichée](images/app-language.webp)
 
@@ -130,9 +132,9 @@ Les agents vous écrivent dans la langue que vous choisissez : on le leur demand
 
 ## Choisir la part de mouvement
 
-[Paramètres → App → Général → Apparence → Mouvement](/settings?s=general&find=Motion) détermine la part de l’app qui bouge sur cet appareil.
+[Paramètres → App → Général → Préférences → Animations](/settings?s=general&find=Motion) détermine la part de l’app qui bouge sur cet appareil.
 
-![Les lignes Langue, Mouvement et Taille du texte du groupe Apparence](images/app-motion.webp)
+![Les lignes Langue, Animations et Taille du texte du groupe Préférences](images/app-motion.webp)
 
 Quelques exemples de ce qui bouge :
 
@@ -176,7 +178,7 @@ Un panneau latéral (les détails d’une session sur un écran étroit, le pann
 
 ## Agrandir le texte
 
-Si le texte est petit à lire, par exemple sur un téléphone, [Paramètres → App → Général → Apparence → Taille du texte](/settings?s=general&find=Text%20size) l’agrandit sur cet appareil :
+Si le texte est petit à lire, par exemple sur un téléphone, [Paramètres → App → Général → Préférences → Taille du texte](/settings?s=general&find=Text%20size) l’agrandit sur cet appareil :
 
 | Choix | Taille |
 | --- | --- |
@@ -254,6 +256,8 @@ Ce que l’interrupteur peut faire dépend de la manière dont l’app s’exéc
 | **Dans une app de bureau** | Elle s’ouvre en arrière-plan quand vous vous connectez, avec son icône dans la barre des menus (sous Windows dans la zone de notification de la barre des tâches, sous Linux dans la zone de notification du système) et sa fenêtre fermée. Elle est activée dès la première ouverture (l’app Mac depuis le dossier Applications) |
 | **Lancée d’une autre manière** | L’activer la configure comme un service de votre utilisateur. Quand ce n’est pas possible (pas de systemd pour votre utilisateur), la ligne l’indique |
 
+Sur Mac, quand vous fermez la fenêtre, Hydor continue de fonctionner et son icône reste dans le Dock et la barre des menus. Cliquez sur l’icône du Dock pour rouvrir la fenêtre. Pour quitter Hydor, faites un clic droit sur cette icône et choisissez **Quitter**. Quand Hydor démarre en arrière-plan à l’ouverture de session, la fenêtre reste masquée.
+
 Pendant le chargement de l’app, dans un navigateur ou au démarrage d’une app de bureau, son logo s’affiche avec un filet d’eau vive qui traverse le Ω. Dès que l’app est prête, elle apparaît sous le logo, qui s’efface tandis que le Ω s’illumine entièrement et que l’écran autour se dégage. Vous pouvez cliquer et saisir du texte immédiatement. Si votre appareil demande de réduire les animations, le logo disparaît simplement.
 
 ## Garder l’ordinateur éveillé
@@ -292,6 +296,8 @@ Dans les apps de bureau (Mac, Windows et Linux), un raccourci qui fonctionne dan
 - Le raccourci est **⇧⌘Space** sur Mac et **Ctrl+Shift+Space** ailleurs.
 - [Paramètres → App → Général → Demande rapide](/settings?s=general&find=Quick%20ask%20shortcut) permet de le modifier.
 - Le menu de l’icône Hydor propose aussi **Demande rapide**.
+
+Lorsque la dictée est disponible, appuyez sur le microphone, parlez, appuyez de nouveau dessus, puis relisez le texte avant de l’envoyer.
 
 La fenêtre comporte une zone de message, l’agent et le projet à utiliser (ceux que vous avez utilisés en dernier ; modifiez-les dans la fenêtre), et des pastilles pour ce qui peut être joint. Rien n’est joint tant que vous n’activez pas sa pastille :
 
@@ -462,32 +468,31 @@ Une fois après la mise à jour de l’app, une note dans le coin affiche « Mis
 
 ## Faire la visite
 
-La visite de bienvenue est pensée pour les personnes qui découvrent l’IA. Elle s’ouvre sur un court film montrant une demande en cours de réalisation (vous demandez avec vos propres mots, l’agent travaille étape par étape, le résultat est prêt), puis demande ce qui doit faire le travail. La visite s’ouvre toute seule la première fois que vous utilisez l’app.
+À chaque nouvelle installation, **Bienvenue dans Hydor** s’ouvre, juste après le choix du mot de passe sur le web. Un Ω en verre contient de l’eau en mouvement. Touchez le Ω pour mettre l’animation en pause ou la reprendre. L’eau est immobile au départ si **Réduire les animations** est activé sur votre appareil ou si le réglage **Animations** est sur **Désactivé** dans Hydor. Vous pouvez aussi lancer la visite depuis l’Aide. Les comptes, modèles et autres détails des agents se chargent en arrière-plan ; en cas d’échec, **Réessayer** relance le chargement sur place et conserve vos choix d’agents.
 
-![La première page de la visite de bienvenue : Bienvenue dans Hydor, avec une demande en cours de réalisation et Configurons tout ça](images/app-tour.webp)
+![Bienvenue dans Hydor, avec un Ω en verre rempli d’eau](images/app-tour.webp)
 
-Sur la page qui demande ce qui doit faire le travail, vous choisissez une ou plusieurs options parmi :
+Sur les petits écrans, la visite réduit les espacements pour garder les choix et la navigation visibles.
 
-- **Claude**, **ChatGPT**, **Grok** ou **Google AI (Gemini)** : avec l’abonnement que vous payez déjà.
-- **Paiement à l’usage** : des modèles de toutes les entreprises via OpenRouter.
-- **Gratuit, sur cet ordinateur** : des modèles qui s’exécutent ici.
-- **Autres agents**.
+**Commencer** ouvre **Choisissez vos agents**, avec **Claude**, **ChatGPT**, **Google AI (Gemini)** et **Grok** dans une seule liste. **Plus d’options** affiche **Paiement à l’usage**, **Gratuit, sur cet ordinateur** et **Autres agents**. Les options supplémentaires déjà sélectionnées restent visibles.
 
 ### Configurer ce que vous avez choisi
 
-La visite configure chaque option choisie sur des pages qui remplissent l’écran, chacune avec son image et ses mots au même endroit :
+La visite configure chaque option choisie sur des pages qui occupent tout l’écran :
 
 - la connexion ;
 - l’ajout de votre clé OpenRouter et le choix des modèles pour votre agent, puis des modèles qui créent des images, de la musique, des voix et des vidéos ;
 - l’installation en un clic de l’un des modèles suggérés pour cet ordinateur.
 
-L’image à côté de chaque page montre ce que vous avez choisi sous forme de flux qui coulent vers un bassin autour du Ω, lequel se remplit à mesure que vous choisissez davantage. De petits points en bas indiquent où vous en êtes, au-dessus d’une mer dont les vagues dérivent doucement.
+Les points en bas indiquent où vous en êtes et s’adaptent à vos étapes.
 
 ### Importer ce que vous avez déjà
 
-Une page de plus s’adresse à tout le monde : **Vous venez de ChatGPT ou de Claude ?** Elle explique que vous pouvez importer ce que ces assistants savent de vous, à partir de l’export qu’ils vous envoient par e-mail (un .zip : dans ChatGPT, Paramètres → Contrôles des données → Exporter les données ; dans Claude, Paramètres → Confidentialité → Exporter les données), et ouvre [Importer](/guide/memory#bring-in-from-other-assistants) par-dessus la visite pour le lire sous forme de notes parmi lesquelles vous choisissez.
+**Vous venez de ChatGPT ou de Claude ?** permet d’importer un export de ChatGPT ou de Claude. **Importez ce qu’ils savent** ouvre [Importer](/guide/memory#bring-in-from-other-assistants) par-dessus la visite pour que vous puissiez vérifier les notes et choisir celles à conserver.
 
-Lorsque le dossier d’un autre agent est présent sur cet ordinateur (Claude Code, Codex ou un autre), la page devient **Vous venez d’un autre agent ?** : elle indique ce qu’elle a trouvé, mentionne aussi l’export, et le même bouton importe ce que cet agent sait ainsi que les compétences que vous avez créées. **Suivant** continue sans importer.
+Pour demander le fichier .zip par e-mail, allez dans Paramètres → Contrôle des données → Exporter les données dans ChatGPT, ou dans Paramètres → Confidentialité → Exporter les données dans Claude.
+
+Si Hydor trouve un autre agent sur cet ordinateur, comme Claude Code ou Codex, la page s’intitule **Vous venez d’un autre agent ?**. Elle liste les agents trouvés et propose aussi d’importer leur mémoire et leurs compétences. Choisissez **Suivant** pour continuer sans importer.
 
 ### Importer vos favoris et votre historique
 
@@ -511,8 +516,8 @@ Tant qu’un autre navigateur est celui par défaut de votre ordinateur, la page
 
 Ensuite, la visite vous fait découvrir l’app partie par partie, avec quelque chose à essayer en chemin : une première tâche que vous pouvez placer d’un clic dans la zone de message.
 
-- **La zone de message** : son étape explique aussi que les mots grisés qui s’affichent pendant que vous écrivez sont une supposition de la suite, et que Tab les accepte.
-- **Les outils** : son étape dit à quoi sert chacun, dont **Fichiers**, **Agents**, **Git**, **Expériences** et **Jobs**, et **Navigateur** dans l’app de bureau.
+- **La zone de message** : saisissez une demande ou choisissez un exemple. Déposez des fichiers ou des images, appuyez sur Tab pour accepter une suggestion et sur Entrée pour envoyer.
+- **Repérez-vous** présente **Projets**, **Fichiers**, **Boîte de réception** et **Recherche** en une seule étape, ainsi que **Navigateur** dans l’app de bureau.
 - **Apps** : l’étape suivante met **Apps** en lumière dans la barre latérale et propose trois demandes à essayer, comme « Planifie 4 jours à Lisbonne en mai ».
   - Elle explique ce qu’est une app : une tâche que vous refaites sans cesse, qui pose quelques questions et répond dans une vue à elle, que les agents exécutent pour vous dans n’importe quelle conversation et que vous pouvez créer en la décrivant.
 - **Être prévenu à la fin** : active les notifications pour cet appareil. Dans une app de bureau, **Activer les notifications** affiche une notification de test ou, si votre système n’affiche pas encore les notifications de Hydor, ouvre ses réglages où vous les autorisez (sur un Mac, Réglages Système, section des notifications de Hydor) et vérifie à nouveau à votre retour.
@@ -540,7 +545,7 @@ Elles signalent aussi des fonctions qui n’apparaissent qu’à l’usage :
 Les pages Git et Expériences affichent à la place une courte visite la première fois, que **Faire la visite** en haut à droite de la page relance (voir [Voir vos dépôts sur la page Git](/guide/files-git#see-your-repositories-on-the-git-page) et [Ouvrir Expériences](/guide/experiments#open-experiments)).
 
 - **Compris**, ou l’utilisation de la partie qu’elle désigne, range une astuce pour de bon, sur tous les appareils.
-- **Ignorer les conseils** les arrête toutes, sur tous les appareils. **Passer la visite** sur la première page de la visite fait de même ; fermer la visite avec ✕ les laisse activées.
+- **Ignorer les conseils** les arrête toutes, sur tous les appareils. **Passer la visite** sur les premiers écrans demande une confirmation et désactive aussi les astuces. Fermer la visite avec ✕ ou Échap conserve le réglage des astuces.
 - Par ailleurs, la première fois que vous choisissez un mode qui coûte plusieurs fois ce que coûte un seul agent (**Essaim**, **Campagne**, **Recherche approfondie** ou **Arène**), une boîte de dialogue explique à quoi il sert et ce qu’il coûte avant son activation.
   - Elle s’affiche une seule fois pour chaque mode, sur tous les appareils, que les astuces soient activées ou non.
   - Demandez à un agent d’afficher à nouveau les astuces, et elle revient aussi.
@@ -669,7 +674,7 @@ Une personne qui n’est pas admin trouve une app plus réduite : les projets, p
 - son nom, son nom d’utilisateur et son rôle, et ce qu’elle peut faire (**Ce que vous pouvez faire**) ;
 - ce qu’elle a dépensé ce mois-ci sur son budget ;
 - **Changer le mot de passe** (le sien, avec l’actuel) et **Se déconnecter** ;
-- **Apparence** (thème et langue pour son navigateur).
+- **Apparence** et **Préférences** (thème et langue pour son navigateur).
 
 Un compte admin voit tout ce que vous voyez.
 
@@ -719,12 +724,15 @@ Le reste est conservé par l’app et est identique sur tous les appareils : les
 
 ## Demander à un agent
 
+- “Que faire si les détails des agents ne se chargent pas pendant la visite de bienvenue ?”
+- « Qu’arrive-t-il à mes astuces si je choisis **Passer la visite** ou si je ferme la visite de bienvenue avec Échap ? »
 - « Crée-moi un thème sombre avec un fond vert profond et un accent orange. »
 - « Supprime mon thème nommé Test. »
 - « Existe-t-il une version plus récente de Hydor ? Qu’est-ce qui a changé ? »
 - « Installe maintenant la nouvelle version de Hydor qui est en attente. »
 - « Désactive les mises à jour automatiques. »
 - « Assure-toi que l’app démarre au démarrage de cet ordinateur. »
+- « Comment quitter Hydor sur mon Mac après avoir fermé sa fenêtre ? »
 - « Garde mon ordinateur éveillé uniquement pendant que les agents travaillent, pas avant les tâches planifiées. »
 - « Change le raccourci Quick ask en Alt+Espace. » ou « Désactive le raccourci Quick ask. »
 - « Pourquoi Quick ask ne s’ouvre-t-il pas quand j’appuie sur son raccourci ? »
@@ -748,3 +756,5 @@ Le reste est conservé par l’app et est identique sur tous les appareils : les
 - "Quels paramètres le serveur de Tauri conserve-t-il au démarrage ?"
 
 - "Comment le fork Tauri reçoit-il les corrections du projet d’origine sans perdre nos changements ?"
+
+- « Comment accéder directement à Taille du texte depuis la liste des paramètres sur mon téléphone ? »

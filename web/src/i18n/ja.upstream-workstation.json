@@ -1,0 +1,23 @@
+{
+  "app apps agent apps gallery templates ready-made tasks tools forms install uninstall download file view chart map weather recipes quiz find kinds research planning shopping all apps library search by task questions results examples more options describe build by hand": "アプリ エージェント ギャラリー テンプレート 既製タスク ツール フォーム インストール アンインストール ダウンロード ファイル 表示 グラフ 地図 天気 レシピ クイズ 種類 調査 計画 買い物 すべてのアプリ ライブラリ タスクで検索 質問 結果 例 その他のオプション 説明 手動で作成",
+  "ArrowDown ArrowUp": "ArrowDown ArrowUp",
+  "ArrowUp ArrowDown": "ArrowUp ArrowDown",
+  "condenseFor must name a writer step without tools.": "condenseFor にはツールを使わない執筆ステップを指定してください。",
+  "connect-src blob: data:": "connect-src blob: data:",
+  "const defaults = /* hydor-tuning */": "const defaults = /* hydor-tuning */",
+  "could not decode helper input": "補助プログラムの入力を読み取れませんでした",
+  "expected a list of operations": "操作の一覧が必要です",
+  "F2 Delete": "F2 Delete",
+  "Follow runs by status or project, see what is waiting or failed, and compare runs, metrics and hyperparameters with charts and results tables": "状態やプロジェクト別に実行を追跡し、待機中や失敗した作業を確認して、グラフと結果表で実行、指標、ハイパーパラメーターを比較できます",
+  "img-src blob: data:": "img-src blob: data:",
+  "program-{0} status-{1}": "program-{0} status-{1}",
+  "projects spaces project workspace group groups game development games 2D 3D playtest assets scenes game engine Godot Unreal Unity Blender Phaser Three.js all projects find a project search sort recent activity name most sessions new project new group of projects cards folders you work in make a project sessions working finished project details name files project files kept documents knowledge memory notes wiki memory tab guidelines instructions skills folder overview settings tab most documents to read into its wiki limit": "プロジェクト スペース 作業場所 グループ ゲーム開発 ゲーム 2D 3D プレイテスト アセット シーン ゲームエンジン Godot Unreal Unity Blender Phaser Three.js すべてのプロジェクト プロジェクトを検索 並べ替え 最近のアクティビティ 名前 セッション数 新規プロジェクト 新規グループ カード 作業フォルダー プロジェクトを作成 セッション 作業中 完了 プロジェクト詳細 名前 ファイル 保存した文書 ナレッジ メモリーノート wiki メモリータブ ガイドライン 指示 スキル フォルダー 概要 設定 wikiに読み込む文書数の上限",
+  "scBackRow scLink": "scBackRow scLink",
+  "scChip scSearchChip": "scChip scSearchChip",
+  "scLink mb-3": "scLink mb-3",
+  "scLink mt-2": "scLink mt-2",
+  "The instructions leave no space for sources. Shorten the instructions or the topic.": "指示が長いため、資料を入れる余地がありません。指示かトピックを短くしてください。",
+  "The run reached its spending limit while preparing sources.": "資料の準備中に実行の支出上限に達しました。",
+  "Transform": "トランスフォーム",
+  "w-8.5 px-0!": "w-8.5 px-0!"
+}

@@ -197,6 +197,8 @@ Some sites need clicking, forms, logins or scripts, which a plain read can't get
   - Its pages draw fast in the app's window, you click into one to use it, and it keeps working with the window closed.
 - **Anywhere else** (the app in Docker or on a server, and a phone or any web page looking at it) it is a real Chromium that the app starts on the computer where it runs, which you see as a live picture.
 
+An agent can fill several fields in one step and read the updated page once at the end. On sites where you’re signed in, each action still has the same checks.
+
 With the browser on, every agent can:
 
 - open a page, in the tab it is on or a new one, with the page's scripts running;
@@ -246,14 +248,14 @@ In the desktop app, the live view is the page itself, drawn by the app and kept 
 
 The browser runs out of sight, so the live view draws the agent's pointer for you: a large arrow in the app's colour, with a soft halo and an **Agent** tag beside it.
 
-- Before the agent clicks, types or scrolls, its pointer glides from where it was to that place, in about a third of a second, so your eye can follow it. While you watch, the agent waits for it; when nobody watches the browser, it doesn't wait.
+- The pointer glides to each target as the agent clicks, types or scrolls. The agent can carry on while the pointer moves.
 - Where it clicks, a ring spreads (two for a double click).
 - The field it types into, or the list it chooses from, gets an outline for a moment.
 - A scroll shows its way with arrows beside the pointer, and the keys it presses (Enter, Tab, Ctrl+A) show beside the tag.
 - The pointer stays where the agent last acted. On the small picture of the folded panel, it shows as a small arrow.
 - While you drive, the agent's pointer goes from the live view: yours is the only one. It comes back when you hand the browser back.
 
-Each step the agent takes in the browser also shows in the conversation, among its other steps, as a line (“Opened github.com”, “Clicked [12] button "Sign in"”, “Asked you: Log in to GitHub”) with a small picture of the page after it. Click the line to see the picture larger and the agent's full answer.
+Each step the agent takes in the browser also shows in the conversation, among its other steps, as a line (“Opened github.com”, “Clicked [12] button "Sign in"”, “Asked you: Log in to GitHub”) with a small picture of the page after it. Click the line, or use the keyboard, to expand the picture and the agent's full answer. A step with several actions shows their count.
 
 - On the larger picture, a ring marks where the step clicked and a dashed outline the field it typed into, numbered when the step did several things.
 - The app keeps the pictures of each session's last 400 steps; those of sessions untouched for a month go.
@@ -403,15 +405,16 @@ How it behaves:
 - A menu or dialog of the app that opens over the page takes it away for a moment (a picture of it shows until it closes).
 - It keeps your sign-ins between visits, in a profile of its own that no agent can pick.
 - It opens again with the tabs you had (up to 30; blank ones and private ones are left out). With [Put unused tabs to sleep](/guide/web#sleeping-tabs) on, only the one that was in front loads, and the others come back asleep.
+- After you sign in to Hydor on this computer, the desktop app starts loading your chosen home page in the background without switching screens. It does this only if there are no tabs to restore, or if your home page was in front and any other saved tabs will come back asleep. When you open **Browser**, Hydor uses that same page. In all other cases, it waits until you open **Browser** to restore your tabs as usual.
 - Your tabs can open addresses on this computer and its network too (a website you are building, say).
 - If the browser can't start, the page says why, with **Try again** and **Browser settings**, which opens [Settings → Browser](/settings?s=browser).
 
 ### The bar and the box
 
-A bar runs across the top of the page. At its left, over the tab column, are the app's logo, **New tab** (+) and **Hide tabs** (the same as Ctrl+B), which folds the tab column away until **Show tabs** brings it back. The rest of the bar is for the page you are on:
+**New tab** is at the top of the tab column. **Hide tabs** (Ctrl+B) folds the column away and **Show tabs** brings it back. **Search Hydor** is at the far right of the bar. In a narrow window, **More actions** in the address bar reveals the page tools.
 
 - **Back**, **Forward**, **Reload** and **Home** are at the left of the box. While a page loads, Reload is **Stop**. **Home** opens your home page in the tab you are on, as **New tab** does in a new one.
-- **The box** in the middle is the address bar.
+- In the address bar, **Go** opens an address or searches for words. Pick **Search** to search even for an address. On a website, pick **Ask** to ask about the page or **Delegate** to have an agent work in its own tab. Type your request and press Enter. The picker returns to **Go**.
   - At rest it shows the page's address as its site, with the rest of the address in a paler colour, and the reminder **Ctrl+L**. Click it, or press Ctrl+L, and it shows the whole address to change. What you type there stays while you are in another app; a click into the page puts the address back.
   - Type an address, with or without https:// (`example.com`, `localhost:3000`, `192.168.1.5`, a `file://` address), and press Enter to open it.
   - Anything else you type is searched for with your search engine (Google at first; see [Browser settings](/guide/web#browser-settings)). A shortcut such as `yt` and a space before your words searches that site instead (see [Suggestions](/guide/web#suggestions)).
@@ -491,7 +494,7 @@ The column at the left of the page lists, from the top (**Hide tabs**, or Ctrl+B
   - Ctrl+click (⌘+click on a Mac) or Shift+click picks rows to [ask about several tabs](/guide/web#ask-about-several-tabs). Right-click a row, or press its **⋯**, for the tab's menu (see [Tab groups and the tab menu](/guide/web#tab-groups-and-the-tab-menu)).
   - Tabs you put in a group sit under the group's header, and the sparkles button at the end of the **Tabs** label groups your tabs with AI.
   - A tab that plays sound shows a speaker: click it to mute the tab, and again to hear it. A muted tab keeps its speaker.
-  - **New tab** at the end opens your home page. Closing the last tab leaves a blank one.
+  - **New tab** opens your home page. Press **+** beside a group’s name to open a tab in that group. Closing the last tab leaves a blank one.
 - **Read later**, under the tabs: the pages you set aside (see [Read later](/guide/web#read-later)), newest first, each with its icon and title, and the number waiting.
   - It is folded while nothing waits; its arrow opens it. Click a row to open that page in a new tab.
   - Point at a row for **Mark as read** (it leaves the list) and **Remove**.
@@ -2005,13 +2008,15 @@ While an agent works, a glow lines the edges of your screen, on every display, a
 
 The agent moves your own mouse pointer, which is small and easy to lose. So while it works, a large ring with a soft halo, in the glow's colours, circles the pointer, with an **Agent** tag beside it:
 
-- the pointer glides to each place in a quarter of a second instead of jumping there, and the ring goes with it, so your eye can follow;
+- the ring follows the pointer as it glides to each place, so you can follow it;
 - where it clicks, a ripple spreads (a dashed one for a right click, two for a double click), and while it holds the button down (a drag), the ring tightens and follows the drag;
 - the words it types, and the keys it presses (Ctrl+S, Enter), show beside the tag for a moment, and a scroll shows its way with arrows.
 
 The ring is part of the glow: clicks go through it, it never takes the keyboard, the agent's screenshots never show it, and on Linux it needs a desktop that composites its windows.
 
-Each step shows in the conversation as a line with a small picture of the screen after it: click the picture to see it large, and the line for the agent's full answer.
+For predictable actions, like clicking a field and typing in it, an agent can take one screenshot at the end of the group. If Hydor can’t verify which app opened, it stops before the next action.
+
+Each step shows in the conversation as a line with a small picture of the screen after it. Click the picture to see it large; click the line or use the keyboard to expand the full answer. A step with several actions shows their count.
 
 - Opened, the picture marks where the step acted: a ring where it clicked (two for a double click, dashed for a right click), a line along a drag, an arrow where it scrolled, numbered when the step did several things.
 - The app keeps the pictures of each session's last 200 steps; those of sessions untouched for a month go.
@@ -2059,14 +2064,14 @@ Stop also waits for a button held between tool calls to be released. Another ses
 - "How do I check whether my saved passwords were in a data breach?" (**Check for breaches** in the **Passwords** panel; agents never see your passwords, so pressing it is yours)
 - "Stop asking me before agents press Send or Delete on sites they're signed in to." (it is Settings → Browser → Ask before sending on signed-in sites; turn it back on the same way)
 - "Is my agents' browser the desktop app's own or a Chromium?"
-- "How do I give an agent the page I'm looking at in the Browser page?" (**Ask about this page** gives it a copy; **Do** in Ask gives it a tab of its own at the page)
+- "How can I ask about the page without letting an agent use it?" (pick **Ask** in the address bar and type your question. The agent gets a copy of the page. **Delegate** gives it a tab of its own.)
 - "Have an agent fill in the form on this page for me." (**Ask** in the bar, then **Do**; it gets a tab of its own, signed in as you on that site, and asks before it sends)
 - "How do I search YouTube or Wikipedia straight from the address bar?" (a search shortcut: type `yt` or `wiki`, a space and your words; **Browser settings** → **Search shortcuts** adds your own)
 - "Make web pages bigger by default, and turn off the spell checker." (**Browser settings** → **Pages** → **Page zoom** and **Check spelling**)
 - "Make the column beside the page wider." (drag its left edge; a double-click puts back its width)
 - "Which keys does my browser answer?" (**Menu** → **Keyboard shortcuts**)
 - "Add example.org/reports to my bookmarks bar in a folder called Work."
-- "How do I change my browser's search engine or home page?" (it is **Menu** → **Settings** on the Browser page: yours to change, agents can't)
+- "How do I change the home page Hydor sometimes loads in the background after I sign in?" (In **Browser**, go to **Menu** → **Settings** to change your home page or search engine. Agents can't change either.)
 - "How do I allow ads on one site in my browser?" (the shield's **Block ads on this site** switch, off)
 - "How do I clear my browsing history and cookies?" (**Browser settings** → **Clear browsing data**; the time range counts for the history, the list of downloads kept with it and the AI chats, not for cookies and cached files)
 - "Why does the address bar suggest a page I visited that has none of the words I typed?" (with search by meaning on, it also offers pages about what you typed)
@@ -2136,7 +2141,7 @@ Stop also waits for a button held between tool calls to be released. Another ses
 - "Which Chrome extensions are in my browser, and which of them run in the agents' browsers too?"
 - "Add the extension at https://chromewebstore.google.com/detail/… to my browser." (the app asks you first, every time)
 - "Keep only my password manager on the toolbar, and the other extensions in the Extensions menu." (the pin beside each extension in the **Extensions** button's menu)
-- "Fill in the library card form at riverside.example.org for me; I'll watch." (its pointer shows in the live view where it clicks and types)
+- "Fill in the name and address together on the library card form at riverside.example.org. Let me check before you submit it." (its pointer shows in the live view where it clicks and types)
 - "Open Notes on my Mac and start a note with today's shopping list."
 - "Open Notepad and write down today's shopping list." (on Windows; the glow around the screen shows while it works, its ring shows where it points, and Esc stops it)
 - "Explain how to stop computer use in Tauri and why a stopped session needs my approval again."

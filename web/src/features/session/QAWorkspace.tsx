@@ -38,7 +38,7 @@ function SessionTerminal({ s }: { s: SessionSummary }) {
     } catch (e) { toastError(e); }
     finally { setCreating(false); }
   };
-  return terminal ? <TerminalView key={terminal.id} id={terminal.id} /> : (
+  return terminal ? <div className="flex h-full min-h-0 flex-col"><TerminalView key={terminal.id} id={terminal.id} /></div> : (
     <div className="flex flex-1 items-center justify-center p-4">
       <Button disabled={loading || creating || !cwd} onClick={() => void start()}>Open a terminal here</Button>
     </div>

@@ -9,7 +9,7 @@ import {spawnHost} from './host.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../..');
 const scratch=fs.realpathSync(fs.mkdtempSync('/tmp/hydor-computer-protocol-'));
 const home=path.join(scratch,'home'),data=path.join(scratch,'data'),serverRoot=path.join(scratch,'server');fs.mkdirSync(home);fs.mkdirSync(data);fs.mkdirSync(serverRoot);
-fs.writeFileSync(path.join(serverRoot,'package.json'),JSON.stringify({version:'0.156.0',type:'module'}));
+fs.writeFileSync(path.join(serverRoot,'package.json'),JSON.stringify({version:JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version,type:'module'}));
 fs.mkdirSync(path.join(serverRoot,'desktop'));
 fs.copyFileSync(path.join(root,'desktop/notices.cjs'),path.join(serverRoot,'desktop/notices.cjs'));
 fs.copyFileSync(path.join(root,'tauri-client/native/notices.cjs'),path.join(serverRoot,'desktop/tauri-notices.cjs'));

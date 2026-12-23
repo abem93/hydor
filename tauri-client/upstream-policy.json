@@ -2,7 +2,7 @@
   "schema": 1,
   "upstreamRepository": "algoprog/hydor",
   "forkRepository": "abem93/hydor",
-  "upstreamBase": "b069fdf14a75d6989e84cceca81bc53006180ed4",
+  "upstreamBase": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
   "channel": "manual-review",
   "allowUpstreamDesktopArtifacts": false,
   "requiredAcceptance": [

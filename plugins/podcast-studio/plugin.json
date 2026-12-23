@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "podcast-studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Reads the notes, pages and documents in a project's podcast/ folder as plain text, as the sources for a podcast-style conversation.",
   "author": { "name": "Hydor Devs", "url": "https://hydor.app" },
   "license": "AGPL-3.0-only",

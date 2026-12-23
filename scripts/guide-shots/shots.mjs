@@ -16,7 +16,8 @@ async function main(p, bottom) {
   const rail = await p.box('nav[data-rail]');
   const side = await p.box('aside[data-tour="sidebar"]');
   const x = Math.round(Math.max(rail ? rail.x + rail.width : 0, side ? side.x + side.width : 0));
-  return { x, y: 0, width: p.size.width - x, height: Math.min(p.size.height, bottom ?? p.size.height) };
+  const y = Math.round(rail?.y ?? 0);
+  return { x, y, width: p.size.width - x, height: Math.min(p.size.height, bottom ?? p.size.height) - y };
 }
 
 /** Where the last of these elements ends, plus some room. */
@@ -120,7 +121,9 @@ const startMenu = (id, label, o = {}) => ({
       await p.click('textarea');
       await p.type(o.text);
     }
-    await p.click(chip('[data-tour="composer"]', label), { wait: 700 });
+    const nested = label === 'Agent' || label === 'Runs on';
+    await p.click(chip('[data-tour="composer"]', nested ? 'Options' : label), { wait: 700 });
+    if (nested) await p.click(chip('[role="dialog"]', label), { wait: 700 });
     if (o.then) await o.then(p);
     await p.park();
     await sleep(400);
@@ -221,7 +224,7 @@ const SESSIONS_SHOTS = [
   },
   startMenu('sessions-options', 'Options', { alone: true }),
   // The header of a finished session: status with its files, folder, branch, model, Resume, Details with its lines and the menu.
-  sessionPart('sessions-header', 'invoices', { clip: (p) => main(p, 84) }),
+  sessionPart('sessions-header', 'invoices', { clip: async (p) => main(p, await bottomOf(p, '[data-session-canvas] > header', 1)) }),
   // A finished turn: its outline of parts, then the reply and the chips under it.
   sessionPart('sessions-turn', 'invoices', {
     height: 900,
@@ -259,12 +262,22 @@ const SESSIONS_SHOTS = [
   sessionPart('sessions-queue', 'checkout', {
     setup: (ctx) => ({
       [ctx.sessions.checkout.key]: working(ctx.sessions.checkout.since, {
+        queueHeld: true,
         queue: [
           { id: 'q1', text: 'After that, add a test for rounding a 10% discount.', at: Date.now() - 20_000 },
-          { id: 'q2', text: 'Then add a line about it to CHANGELOG.md.', at: Date.now() - 12_000 },
+          { id: 'q2', text: '<hydor-session-message from="codex:qa" from-name="Checkout tests">\nI checked the receipt totals. The discount now rounds to the nearest cent.\n</hydor-session-message>', at: Date.now() - 12_000 },
         ],
       }),
     }),
+    prepare: async (p) => {
+      if (!(await p.eval(`document.querySelector('.queue-toggle[aria-expanded="false"]') && !!document.querySelector('.queue-resume')`))) {
+        throw new Error('Expected a folded, paused message queue');
+      }
+      await p.click('[data-tip="queue"] .queue-toggle', { wait: 350 });
+      if (!(await p.eval(`document.querySelectorAll('.queue-message-row').length === 2 && !document.querySelector('.session-queue').innerText.includes('<hydor-session-message')`))) {
+        throw new Error('Expected both queued messages with readable previews');
+      }
+    },
     clip: async (p) => {
       const m = await main(p);
       const q = await p.box('[data-tip="queue"]');
@@ -300,13 +313,14 @@ const SESSIONS_SHOTS = [
   sessionPart('sessions-details', 'invoices', {
     height: 800,
     prepare: async (p) => {
-      await p.click(`js:document.querySelector('[title^="Changes, commands"]')`, { wait: 1200 });
+      await p.click('[data-tip="details"]', { wait: 1200 });
+      const more = '[data-session-canvas] + aside [role="tab"][aria-haspopup="menu"]';
+      if (await p.box(more)) await p.click(more, { wait: 350 });
       await p.click(button('Info'), { wait: 1200 });
     },
     clip: async (p) => {
-      const tab = await p.box(button('Changes'));
-      const x = Math.round(tab.x - 26);
-      return { x, y: 0, width: p.size.width - x, height: 532 };
+      const panel = await p.box('[data-session-canvas] + aside');
+      return { x: panel.x, y: panel.y, width: panel.width, height: 532 };
     },
   }),
   // Settings → Capabilities → Rules, with three rules of Alex's.
@@ -437,8 +451,7 @@ export const SHOTS = [
     async take(p, ctx) {
       await ctx.go('/apps', { settle: 1500 });
       await p.park();
-      const firstKind = `js:[...document.querySelectorAll('main section')].find((s) => /Ready-made apps/.test(s.querySelector('h2')?.textContent ?? ''))?.querySelector('.grid')?.lastElementChild`;
-      return p.shot(ctx.file, { clip: await main(p, await bottomOf(p, firstKind, 24)) });
+      return p.shot(ctx.file, { clip: await main(p) });
     },
   },
   {
@@ -461,15 +474,21 @@ export const SHOTS = [
     async take(p, ctx) {
       await ctx.go('/inbox', { settle: 1500 });
       await p.park();
-      return p.shot(ctx.file, { clip: await main(p, await bottomOf(p, last('main .rounded-xl'), 32)) });
+      return p.shot(ctx.file, { clip: await main(p, await bottomOf(p, last('main section > button[aria-pressed]'), 40)) });
     },
   },
   {
     id: 'usage',
+    height: 1030,
+    async setup(ctx) {
+      // Give the demo transcript a price even when the public table is unavailable.
+      await ctx.api('PUT', '/api/prices', { prices: { 'claude-opus-5-5': { input: 4, output: 20, cacheRead: 0.2 } } });
+      return {};
+    },
     async take(p, ctx) {
-      await ctx.go('/usage', { settle: 1500 });
+      await ctx.go('/usage', { settle: 2000 });
       await p.park();
-      return p.shot(ctx.file, { clip: await main(p, await bottomOf(p, last('main .rounded-2xl'), 32)) });
+      return p.shot(ctx.file, { clip: await main(p) });
     },
   },
   {
@@ -498,7 +517,7 @@ export const SHOTS = [
       return p.shot(ctx.file, { clip: await main(p) });
     },
   },
-  startMenu('agents-models', 'Claude Code'),
+  startMenu('agents-models', 'Runs on'),
   startMenu('research', 'Options', {
     text: 'Which heat pumps work best below −20 °C? Compare the models sold in Maine.',
     alone: true,
@@ -593,7 +612,7 @@ export const SHOTS = [
     },
   },
   {
-    // Jobs: search, filters and active jobs grouped by project. The demo runs nothing, so the page is answered with made-up jobs
+    // Jobs: search, filters and active jobs grouped by status. The demo runs nothing, so the page is answered with made-up jobs
     // (`jobs`: demo.mjs, run.mjs).
     id: 'jobs',
     jobs: true,
@@ -606,7 +625,7 @@ export const SHOTS = [
     },
   },
   settingsShot('custom', 'models', { height: 1101 }),
-  settingsShot('app', 'general', { until: button('Import') }),
+  settingsShot('app', 'general', { height: 850 }),
   ...SESSIONS_SHOTS,
   ...TOPIC_SHOTS,
 ];

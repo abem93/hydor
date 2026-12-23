@@ -94,6 +94,7 @@ function manager() {
     db,
     lives: new Map(),
     statuses: new Map(),
+    endedTurns: new Map(),
     releasing: new Set(),
     userStopped: new Set(),
     queues: new Map(),
@@ -351,6 +352,10 @@ test('a message on its way to the agent: the session counts as delivering from t
   assert.equal(h.m.queues.get(key), undefined, 'taken off the queue');
   assert.equal(h.adapter.state.status, 'idle', 'and the agent is not at work yet');
   assert.equal(h.m.delivering(key), true, 'so the session is delivering');
+  assert.equal(h.m.atWork(key), true);
+  const inFlight = proto.summary.call(h.m, key);
+  assert.equal(inFlight.delivering, true);
+  assert.equal(inFlight.workState.kind, 'working');
   release();
   await sleep(20);
   assert.equal(h.sent.at(-1)?.text, 'the person’s message');
@@ -820,8 +825,12 @@ test('the idle reaper leaves a session alone while it waits on the question or t
     let stoppedBy = 0;
     h.adapter.stop = () => stoppedBy++;
     h.adapter.lastActivity = Date.now() - 4 * 3600_000;
+    h.adapter.state.openCommands = 1;
     h.m.reapIdle();
-    assert.equal(stoppedBy, 1, 'after the gate is gone it is an idle session like any other');
+    assert.equal(stoppedBy, 0, 'an open command keeps the agent alive between turns');
+    h.adapter.state.openCommands = 0;
+    h.m.reapIdle();
+    assert.equal(stoppedBy, 1, 'the agent can be reaped once its last command ends');
   } finally {
     config.idleStopMs = saved;
   }

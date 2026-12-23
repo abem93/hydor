@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "forkCheckpoint": "e05463b70b0cd1ace0c87511cb1a40801e034ac5",
+  "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+  "runtimeVersion": "0.162.0",
+  "purpose": "align exact review-build pins; not release promotion",
+  "sourceIntegrationComplete": false,
+  "reviewIncomplete": true,
+  "fullIntegrationSuitePassed": false,
+  "installedApplicationChanged": false,
+  "realDataCopied": false,
+  "liveHandoff": false,
+  "manualChannelRetained": true,
+  "reviewedReconciliations": [
+    "native control readiness and action/screenshot ownership",
+    "per-session terminal adapter with persistent upstream tabs",
+    "all-definition-first schedules and calendar ordering",
+    "manual/internal child metadata and registration",
+    "queued/reserved continuation with held/future work excluded",
+    "browser page edit/keyboard ownership and graceful fixture shutdown"
+  ],
+  "pending": [
+    "upstream commit disposition review",
+    "generated current-release transcript/usage/retirement/rollback compatibility",
+    "new native package and complete source/license verification",
+    "complete Linux and packaged regression acceptance",
+    "updated UI screenshots",
+    "physical/provider/iPad acceptance and human recovery/idle handoff"
+  ],
+  "conflictPathsResolved": 67,
+  "focusedChecks": {
+    "completionNative": "/tmp/hydor-check-oy6htr3_/run.log",
+    "parentRunRecovery": "/tmp/hydor-check-xu39msnc/run.log",
+    "usageAttributionAccounts": "/tmp/hydor-check-phyhj7f2/run.log",
+    "nativePolicy": "/tmp/hydor-check-6jdz1vjs/run.log",
+    "guideSearch": "/tmp/hydor-check-kxp89usn/run.log",
+    "dependencyAudit": "/tmp/hydor-check-e4rjmygh/run.log",
+    "priorSchemaBackupAttribution": "/tmp/hydor-check-ghw9g26f/run.log",
+    "sharedBuild": "/tmp/hydor-check-qs1evqs3/run.log",
+    "finalConsistency": "/tmp/hydor-check-l0764jz8/run.log"
+  },
+  "translationCoverage": {
+    "newKeysMissing": 0,
+    "inheritedNonGermanMissingEach": 187
+  },
+  "generatedPriorSchemaMigrationPassed": true,
+  "closedGeneratedBackupRestorePassed": true,
+  "dataCompatibilityProven": false
+}

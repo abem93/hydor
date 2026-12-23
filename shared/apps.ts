@@ -340,6 +340,8 @@ export interface RunStepView {
   session?: string;
   startedAt?: number;
   endedAt?: number;
+  /** Included and skipped files, even when the folder could not be used. */
+  sourceReport?: string;
   /** What it gave (long values shortened). */
   values?: Record<string, unknown>;
   /** Taken over from the run it ran again from: what it gave then, not run again. */

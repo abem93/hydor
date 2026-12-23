@@ -1,4 +1,4 @@
-// Ctrl+K, or Search in the sidebar: one box to find anything, like Spotlight. As you type it shows at once, by
+// Ctrl+K, or Search in the top bar: one box to find anything, like Spotlight. As you type it shows at once, by
 // their words, the app's places and actions, every setting, themes and the sessions you have, with apps, tasks,
 // assistants, skills, pages and connections (fetched when it opens); then what the server adds: sessions about
 // the same thing in other words, messages that hold the words, memory notes, and files. With search by meaning
@@ -11,7 +11,7 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { create } from 'zustand';
-import { ArrowRight, BookOpen, Bot, BotMessageSquare, Boxes, Brain, Cable, CalendarClock, Check, ChevronDown, Clock, Compass, CornerDownLeft, Download, FileText, Globe, LayoutGrid, Layers, Library, LibraryBig, ListFilter, MessageSquareText, MessagesSquare, Search, Settings, Sparkles, Star, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Bot, BotMessageSquare, Boxes, Brain, Cable, CalendarClock, Check, ChevronDown, Clock, Compass, CornerDownLeft, Download, FileText, Globe, LayoutGrid, Layers, Library, LibraryBig, ListFilter, MessageSquareText, MessagesSquare, Search, Settings, Sparkles, Star, X } from 'lucide-react';
 import { kindLabel } from '@shared/documents';
 import { FIND_PLACES, matchItem, matchStrength, queryAffinity, queryWords, usageBoost, type FindPlace, type FindResponse, type FindUsage, type FoundBrowsing } from '@shared/find';
 import { DEFAULT_ASSISTANT } from '@shared/assistants';
@@ -21,7 +21,7 @@ import { MOD, ago, basename, bytes, dirname, markRuns, tildify, timeAgo } from '
 import { go, openFile, sessionPath } from '../../lib/nav';
 import { isAdminUser, useApp, useSessions, useUI } from '../../lib/store';
 import { AgentIcon } from '../../components/AgentIcon';
-import { Button, cx, Kbd, MenuLabel, MenuSep, Popover, SheetsOnPhone, Throbber, useIsMobile, useMediaQuery, useSheets } from '../../components/ui';
+import { Button, cx, Kbd, MenuLabel, MenuSep, Popover, SheetsOnPhone, Throbber, useIsMobile, useSheets } from '../../components/ui';
 import { ownBrowserHere, showDownload } from '../browser/browsing';
 import { FileIcon } from '../documents/fileTypes';
 import { folderName } from '../sessions/SessionList';
@@ -126,7 +126,7 @@ function marked(title: string, marks?: [number, number][]): ReactNode {
   marks.forEach(([a, b], i) => {
     if (a > at) out.push(title.slice(at, a));
     out.push(
-      <mark key={i} className="rounded-[3px] bg-accent/20 text-fg">
+      <mark key={i} className="rounded-[3px] bg-accent/25 text-fg">
         {title.slice(a, b)}
       </mark>,
     );
@@ -139,7 +139,7 @@ function marked(title: string, marks?: [number, number][]): ReactNode {
 function snippet(s: string): ReactNode {
   return markRuns(s).map((r, i) =>
     r.hit ? (
-      <mark key={i} className="rounded-[3px] bg-accent/20 text-fg">
+      <mark key={i} className="rounded-[3px] bg-accent/25 text-fg">
         {r.text}
       </mark>
     ) : (
@@ -163,15 +163,16 @@ function sessionEntry(s: { key: string; agent: SessionSummary['agent']; acpName?
   return {
     id: `s:${s.key}${find ? `:${find}` : ''}`,
     group: 'Sessions',
+    own: !!s.title,
     icon: <AgentIcon agent={s.agent} name={s.acpName} size={15} />,
     title: s.title || 'Untitled',
-    where: folderName(s.cwd, home),
+    where: [folderName(s.cwd, home), agent && !agent.usual ? agent.name : null].filter(Boolean).join(' · '),
     // An archived session is out of the sidebar's list, so the search box is where it is found again: said so.
     hint: s.archived ? 'Archived' : s.updatedAt ? timeAgo(s.updatedAt) : undefined,
     body: s.firstPrompt && s.firstPrompt !== s.title ? s.firstPrompt : undefined,
     facts: [
       ...(agent ? [['Agent', agent.name] as [string, string]] : []),
-      ['Folder', s.cwd ?? ''],
+      ['Folder', tildify(s.cwd, home)],
       ['Last active', s.updatedAt ? timeAgo(s.updatedAt) : ''],
     ],
     opens: find ? 'Opens the session where it was said' : 'Opens the session',
@@ -271,6 +272,7 @@ function browsingEntry(b: FoundBrowsing, home?: string): Entry {
       ['Downloaded', at],
     ],
     opens: b.path ? 'Shows the file in its folder' : b.url ? 'Opens the page it came from, in a new tab of your browser' : 'Nothing to open: the download did not finish',
+    unavailable: !b.path && !b.url,
     run: () => (b.path ? showDownload(b.path) : b.url ? open(b.url)() : undefined),
   };
 }
@@ -333,7 +335,7 @@ function rank(q: string, all: Entry[], sessions: SessionSummary[], server: FindR
   server?.sessions.forEach((s, i) => add({ entry: sessionEntry(s, home), score: 0.8 * rrf(i), strength: 0.6 }));
   server?.messages.forEach((m, i) => {
     const e = sessionEntry({ key: m.key, agent: m.agent, title: m.title, cwd: m.cwd, updatedAt: m.updatedAt }, home, q.trim());
-    add({ entry: { ...e, id: `m:${m.key}:${m.ts ?? i}`, group: 'In messages', icon: <MessageSquareText size={15} />, body: m.snippet.replace(/[\u0001\u0002]/g, ''), hint: m.ts ? timeAgo(m.ts) : e.hint }, score: rrf(i), label: <span className="line-clamp-1">{snippet(m.snippet)}</span>, sub: m.title });
+    add({ entry: { ...e, id: `m:${m.key}:${m.ts ?? i}`, group: 'In messages', icon: <MessageSquareText size={15} />, body: m.snippet.replace(/[\u0001\u0002]/g, ''), hint: m.ts ? timeAgo(m.ts) : e.hint }, score: rrf(i), label: snippet(m.snippet), sub: m.title });
   });
   server?.notes.forEach((n, i) => {
     // Your profile has a section of its own in Settings → Memory, pointed at by its title.
@@ -343,6 +345,7 @@ function rank(q: string, all: Entry[], sessions: SessionSummary[], server: FindR
       entry: {
         id: `note:${n.id}`,
         group: 'Memory',
+        own: true,
         icon: <Brain size={15} />,
         title: n.text,
         where: `Memory › ${where}`,
@@ -481,8 +484,6 @@ export function CommandPalette() {
   const [picking, setPicking] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  // Beside the list, a preview of the one picked, where there is room.
-  const wide = useMediaQuery('(min-width: 900px)') && !mobile;
   const close = () => usePalette.setState({ open: false });
   // Where it looks, as kept on the server, from the start (the box opens that way at once).
   useEffect(() => loadScope(), []);
@@ -595,11 +596,11 @@ export function CommandPalette() {
     if (!BROWSING_GROUPS.has(r.hit.entry.group)) notePick(r.hit.entry.id, q);
     r.hit.entry.run();
   };
-  const current = rows[sel]?.kind === 'hit' ? (rows[sel] as { hit: Hit }).hit : null;
+  const current = rows[sel];
 
   return createPortal(
     <div
-      className={cx('scrim holds fixed inset-0 z-[55] flex justify-center [--scrim:0.3]', mobile ? '' : 'px-3 pt-[11vh]')}
+      className="scrim holds fixed inset-0 z-[55] flex items-center justify-center [--scrim:0.45] md:p-4"
       onPointerDown={(e) => e.target === e.currentTarget && close()}
     >
       <div
@@ -608,19 +609,20 @@ export function CommandPalette() {
         // Escape from inside the preview (its video player) closes the box too; the field handles its own.
         onKeyDown={(e) => e.key === 'Escape' && !e.defaultPrevented && !picking && close()}
         className={cx(
-          'anim-modal-soft flex flex-col overflow-hidden bg-elevated shadow-lg',
-          mobile ? 'h-full w-full pt-[var(--safe-top)]' : cx('h-fit max-h-[72vh] w-full rounded-2xl border border-line', wide ? 'max-w-[860px]' : 'max-w-[640px]'),
+          'anim-modal-soft flex w-full flex-col overflow-hidden bg-bg-1 shadow-2xl',
+          mobile ? 'h-full pt-[var(--safe-top)]' : 'h-[min(570px,89dvh)] max-w-[840px] rounded-[18px] border border-line-2',
         )}
       >
-        <div className="flex items-center gap-3 border-b border-line px-4">
+        <div className="flex shrink-0 items-center gap-2 border-b border-line bg-panel pr-2 pl-3 md:pr-3 md:pl-4">
           <Search size={19} className="shrink-0 text-fg-3" />
           <input
             ref={inputRef}
             autoFocus
             role="combobox"
+            aria-label="Search"
             aria-expanded
             aria-controls="find-list"
-            aria-activedescendant={`find-${sel}`}
+            aria-activedescendant={current ? `find-${sel}` : undefined}
             value={q}
             onChange={(e) => {
               setQ(e.target.value);
@@ -636,7 +638,7 @@ export function CommandPalette() {
                 else close();
               } else if (e.key === 'ArrowDown') {
                 e.preventDefault();
-                setSel((v) => Math.min(v + 1, rows.length - 1));
+                if (rows.length) setSel((v) => Math.min(v + 1, rows.length - 1));
               } else if (e.key === 'ArrowUp') {
                 e.preventDefault();
                 setSel((v) => Math.max(v - 1, 0));
@@ -645,28 +647,41 @@ export function CommandPalette() {
                 pick(sel);
               }
             }}
-            placeholder={places.length ? 'Search…' : 'Search settings, sessions, apps, notes, files…'}
+            placeholder={mobile || places.length ? 'Search…' : 'Search settings, sessions, apps, notes, files…'}
             enterKeyHint="go"
-            className="h-14 min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-fg-3"
+            className="h-14 min-w-0 flex-1 bg-transparent px-0.5 text-base caret-accent outline-none placeholder:text-fg-3 focus-visible:outline-none md:h-[58px]"
           />
           {busy && <Throbber className="text-fg-3" />}
           <SearchIn places={places} open={picking} onOpen={() => setPicking((o) => !o)} onClose={donePicking} mobile={mobile} />
           {mobile ? (
-            <button onClick={close} className="shrink-0 text-[15px] text-accent">
+            <button onClick={close} className="press h-11 shrink-0 px-1 text-[15px] text-accent">
               Cancel
             </button>
           ) : (
-            q && (
-              <button onClick={() => setQ('')} aria-label="Clear" className="shrink-0 rounded-full p-1 text-fg-3 hover:bg-bg-2 hover:text-fg">
-                <X size={15} />
-              </button>
-            )
+            <button
+              onClick={() => {
+                if (!q) return close();
+                setQ('');
+                setSel(0);
+                inputRef.current?.focus();
+              }}
+              aria-label={q ? 'Clear' : 'Close'}
+              className="press grid size-8 shrink-0 place-items-center rounded-lg text-fg-3 hover:bg-bg-2 hover:text-fg"
+            >
+              <X size={16} />
+            </button>
           )}
         </div>
         <div className="flex min-h-0 flex-1">
-          <div ref={listRef} id="find-list" role="listbox" className={cx('min-h-0 overflow-y-auto p-1.5', wide ? 'w-[55%] border-r border-line' : 'w-full')}>
+          <div
+            ref={listRef}
+            id="find-list"
+            role="listbox"
+            aria-label="Search"
+            className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-[7px] pt-1 pb-[max(12px,var(--safe-bottom))]"
+          >
             {!rows.length && (
-              <div className="px-3 py-10 text-center text-[13.5px] text-fg-3">
+              <div role="status" className="px-3 py-12 text-center text-[13.5px] wrap-anywhere text-fg-3">
                 <div>{busy ? 'Looking…' : q.trim() ? `Nothing found for “${q.trim()}”` : places.length ? 'Type to search' : 'Type to search everything'}</div>
                 {!busy && q.trim() && places.length > 0 && (
                   <Button size="sm" variant="secondary" icon={<Layers size={14} />} onClick={() => setScope([])} className="mt-3">
@@ -681,62 +696,54 @@ export function CommandPalette() {
                 (i === 0 && !r.group ? 'Best match' : r.first ? (!q.trim() && r.group === 'Sessions' ? 'Recent sessions' : !q.trim() && !places.length && r.group === 'Go to' ? 'Suggestions' : r.group) : null);
               return (
                 <div key={r.kind === 'hit' ? `${r.group ?? 'top'}:${r.hit.entry.id}` : `more:${r.group}`}>
-                  {head && <div className="px-2.5 pt-2.5 pb-1 text-[11.5px] font-medium tracking-wide text-fg-3">{head}</div>}
-                  {r.kind === 'hit' ? (
-                    r.hit.entry.visual ? (
-                      <button
-                        id={`find-${i}`}
-                        role="option"
-                        aria-selected={i === sel}
-                        data-i={i}
-                        onMouseMove={() => sel !== i && setSel(i)}
-                        onClick={() => pick(i)}
-                        className={cx('flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left transition-colors', !r.group ? 'min-h-[68px]' : 'min-h-14', i === sel ? 'bg-accent-soft text-fg' : 'text-fg-2')}
-                      >
-                        <Thumb v={r.hit.entry.visual} size={!r.group ? 56 : 44} />
-                        <span className="min-w-0 flex-1">
-                          <span translate="no" className={cx('block truncate font-medium text-fg', !r.group ? 'text-[14.5px]' : 'text-[13.5px]')}>
-                            {r.hit.label ?? marked(r.hit.entry.title, r.hit.marks)}
-                          </span>
-                          <MetaLine e={r.hit.entry} />
-                        </span>
-                        {r.hit.entry.hint && <span className="shrink-0 text-[11.5px] text-fg-3">{r.hit.entry.hint}</span>}
-                        {i === sel && <CornerDownLeft size={12} className="shrink-0 text-fg-3 max-sm:hidden" />}
-                      </button>
+                  {head && <div className="px-2.5 pt-2 pb-1 text-[11.5px] font-medium text-fg-3">{head}</div>}
+                  <button
+                    id={`find-${i}`}
+                    role="option"
+                    aria-selected={i === sel}
+                    data-i={i}
+                    onMouseMove={() => sel !== i && setSel(i)}
+                    onClick={() => pick(i)}
+                    className={cx(
+                      'flex min-h-11 w-full items-center gap-2.5 rounded-[10px] px-2.5 py-1.5 text-left focus-visible:-outline-offset-2 md:min-h-[34px]',
+                      i === sel && 'bg-accent-soft inset-ring inset-ring-accent/15',
+                    )}
+                  >
+                    {r.kind === 'hit' ? (
+                      <Result hit={r.hit} />
                     ) : (
-                      <button
-                        id={`find-${i}`}
-                        role="option"
-                        aria-selected={i === sel}
-                        data-i={i}
-                        onMouseMove={() => sel !== i && setSel(i)}
-                        onClick={() => pick(i)}
-                        className={cx('flex w-full items-center gap-2.5 rounded-lg px-2.5 text-left transition-colors', !r.group ? 'h-12' : 'h-9 max-sm:h-11', i === sel ? 'bg-accent-soft text-fg' : 'text-fg-2')}
-                      >
-                        <span className={cx('flex shrink-0 items-center justify-center rounded-md', !r.group ? 'h-8 w-8 bg-bg-2 text-fg-2' : 'w-4 text-fg-3')}>{r.hit.entry.icon}</span>
-                        <span className="min-w-0 flex-1">
-                          <span translate={r.hit.entry.own ? 'no' : undefined} className={cx('block truncate', !r.group ? 'text-[14.5px] font-medium text-fg' : 'text-[13.5px]')}>{r.hit.label ?? marked(r.hit.entry.title, r.hit.marks)}</span>
-                          {!r.group && (r.hit.sub ?? r.hit.entry.where) && <span translate={r.hit.entry.own ? 'no' : undefined} className="block truncate text-[12px] text-fg-3">{r.hit.sub ?? r.hit.entry.where}</span>}
-                        </span>
-                        {r.group && (r.hit.sub ?? r.hit.entry.where) && <span translate={r.hit.entry.own ? 'no' : undefined} className="max-w-[38%] shrink-0 truncate text-[11.5px] text-fg-3">{r.hit.sub ?? r.hit.entry.where}</span>}
-                        {r.hit.entry.hint && !(r.group && (r.hit.sub ?? r.hit.entry.where)) && <span className="shrink-0 text-[11.5px] text-fg-3">{r.hit.entry.hint}</span>}
-                        {i === sel && <CornerDownLeft size={12} className="shrink-0 text-fg-3" />}
-                      </button>
-                    )
-                  ) : (
-                    <button id={`find-${i}`} data-i={i} onMouseMove={() => sel !== i && setSel(i)} onClick={() => pick(i)} className={cx('flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-left text-[12.5px] max-sm:h-10', i === sel ? 'bg-accent-soft text-fg' : 'text-fg-3')}>
-                      <ChevronDown size={13} className="w-4 shrink-0" />
-                      {r.n} more in {r.group}
-                    </button>
-                  )}
+                      <span className="flex items-center gap-2.5 text-[12.5px] font-medium text-accent">
+                        <ChevronDown size={14} className="w-4 shrink-0" />
+                        {r.n} more in {r.group}
+                      </span>
+                    )}
+                    {i === sel && <CornerDownLeft size={12} className="shrink-0 text-fg-3 max-md:hidden" />}
+                  </button>
                 </div>
               );
             })}
           </div>
-          {wide && <Preview hit={current} q={q} onOpen={() => pick(sel)} />}
+          {!mobile && current && (
+            <div
+              key={current.kind === 'hit' ? current.hit.entry.id : current.group}
+              className={cx(
+                'flex w-[45%] min-w-0 flex-col overflow-y-auto overscroll-contain border-l border-line bg-sidebar p-5 pb-2 wrap-anywhere [&>*]:shrink-0',
+                current.kind === 'hit' && current.hit.entry.visual ? 'gap-2' : 'gap-3',
+              )}
+            >
+              {current.kind === 'hit' ? (
+                <Preview hit={current.hit} onOpen={() => pick(sel)} />
+              ) : (
+                <button onClick={() => pick(sel)} className="flex items-center gap-2 self-start rounded-lg p-2 text-[13px] font-medium text-accent hover:bg-bg-2">
+                  <ChevronDown size={14} />
+                  {current.n} more in {current.group}
+                </button>
+              )}
+            </div>
+          )}
         </div>
         {!mobile && (
-          <div className="flex items-center gap-3 border-t border-line px-4 py-2 text-[11.5px] text-fg-3">
+          <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-4 py-2 text-[11px] text-fg-3">
             <span className="flex items-center gap-1">
               <Kbd>↑</Kbd>
               <Kbd>↓</Kbd> to move
@@ -781,9 +788,10 @@ function SearchIn({ places, open, onOpen, onClose, mobile }: { places: FindPlace
         aria-haspopup="dialog"
         title={places.length ? `Search in: ${places.map((p) => PLACES[p].label).join(', ')}` : 'Search in: everywhere'}
         className={cx(
-          'flex h-8 max-w-[45%] min-w-0 shrink-0 items-center gap-1.5 rounded-lg px-2 text-[12.5px] transition-colors hover:bg-bg-2',
-          places.length ? 'text-accent' : 'text-fg-3 hover:text-fg',
-          open && 'bg-bg-2',
+          'press flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-lg px-2 text-[12px] md:h-8',
+          mobile ? 'max-w-[34%]' : 'max-w-[45%]',
+          places.length ? 'bg-accent-soft text-accent' : 'bg-bg-2 text-fg-2 hover:text-fg',
+          open ? 'inset-ring inset-ring-accent/50' : 'hover:bg-bg-3',
         )}
       >
         <ListFilter size={15} className="shrink-0" />
@@ -793,7 +801,7 @@ function SearchIn({ places, open, onOpen, onClose, mobile }: { places: FindPlace
       </button>
       <SheetsOnPhone.Provider value>
         {/* As wide as its longest name needs (a language's names may be longer), two by two. */}
-        <Popover anchor={ref} open={open} onClose={onClose} align="end" z={56} title="Search in" className="sm:min-w-96">
+        <Popover anchor={ref} open={open} onClose={onClose} align="end" z={56} title="Search in" className="md:min-w-[410px] md:p-2">
           <ScopeMenu places={places} />
         </Popover>
       </SheetsOnPhone.Provider>
@@ -832,7 +840,7 @@ function ScopeMenu({ places }: { places: FindPlace[] }) {
       {!sheet && <MenuLabel>Search in</MenuLabel>}
       <PlaceRow icon={<Layers size={15} />} label="Everywhere" on={!places.length} onClick={() => setScope([])} />
       <MenuSep />
-      <div className="grid grid-cols-2 gap-x-1">
+      <div className="grid grid-cols-2 gap-x-1 max-[320px]:grid-cols-1">
         {FIND_PLACES.filter((p) => p !== 'browsing' || ownBrowserHere() || places.includes(p)).map((p) => (
           <PlaceRow key={p} icon={PLACES[p].icon} label={PLACES[p].label} on={places.includes(p)} onClick={() => flip(p)} />
         ))}
@@ -852,17 +860,20 @@ function PlaceRow({ icon, label, on, onClick }: { icon: ReactNode; label: string
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className="flex min-h-8.5 w-full items-center gap-2.5 rounded-lg px-2.5 py-1 text-left text-[13.5px] text-fg transition-colors hover:bg-bg-2 max-sm:min-h-11"
+      className={cx(
+        'press flex min-h-11 w-full items-center gap-1.5 rounded-lg px-2 py-1 text-left text-[13px] md:min-h-9 md:gap-2.5 md:px-2.5 md:text-[13.5px]',
+        on ? 'bg-accent-soft font-medium text-accent' : 'text-fg hover:bg-bg-2',
+      )}
     >
-      <span className="flex w-4 shrink-0 items-center justify-center text-fg-3">{icon}</span>
-      <span className="min-w-0 flex-1 leading-tight">{label}</span>
+      <span className={cx('flex w-4 shrink-0 items-center justify-center', !on && 'text-fg-3')}>{icon}</span>
+      <span className="min-w-0 flex-1 leading-tight wrap-anywhere">{label}</span>
       <Check size={14} strokeWidth={2.5} className={cx('shrink-0', !on && 'invisible')} />
     </button>
   );
 }
 
 /** Facts whose values are names people gave or paths (a project, a folder, a model): never translated. */
-const OWN_FACTS = new Set(['Folder', 'Project', 'Made with']);
+const OWN_FACTS = new Set(['Folder', 'Project', 'Made with', 'Agent']);
 
 /** Parts side by side with a mark between them, each its own text (translated alone, or not at all). */
 const joinParts = (parts: ReactNode[], mark: string) =>
@@ -872,6 +883,31 @@ const joinParts = (parts: ReactNode[], mark: string) =>
       {p}
     </Fragment>
   ));
+
+/** A session's folder and agent, a message's session title and browsing addresses keep their original names. */
+const ownPlace = (e: Entry) => e.group === 'Sessions' || e.group === 'In messages' || BROWSING_GROUPS.has(e.group);
+
+/** Keep the whole row width for the title, with its folder or other context on the next line. */
+function Result({ hit }: { hit: Hit }) {
+  const e = hit.entry;
+  const sub = hit.sub ?? e.where;
+  return (
+    <>
+      {e.visual ? <Thumb v={e.visual} size={38} /> : <span className="grid w-4 shrink-0 place-items-center text-fg-3">{e.icon}</span>}
+      <span className="min-w-0 flex-1">
+        <span translate={e.visual || e.own ? 'no' : undefined} className="block truncate text-[14px] leading-5 font-medium text-fg md:text-[13.5px] md:leading-[18px]">
+          {hit.label ?? marked(e.title, hit.marks)}
+        </span>
+        {e.visual ? (
+          <MetaLine e={e} />
+        ) : sub && sub !== e.group ? (
+          <span translate={ownPlace(e) ? 'no' : undefined} className="block truncate text-[12px] leading-4 text-fg-3 md:text-[11.5px]">{sub}</span>
+        ) : null}
+      </span>
+      {e.hint && <span className="max-w-[28%] shrink-0 truncate text-[11.5px] text-fg-3">{e.hint}</span>}
+    </>
+  );
+}
 
 /** A result's line of facts under its title: the app's words (translated), then where it is kept and its description, as people wrote them. */
 function MetaLine({ e }: { e: Entry }) {
@@ -890,62 +926,54 @@ function WhereLine({ e }: { e: Entry }) {
 }
 
 /** More about the one picked: where it is, what it says, and where opening it goes. */
-function Preview({ hit, q, onOpen }: { hit: Hit | null; q: string; onOpen: () => void }) {
-  if (!hit) return <div className="hidden w-[45%] items-center justify-center p-6 text-center text-[13px] text-fg-3 md:flex">{q.trim() ? '' : 'Settings, sessions, apps, notes and files, all in one place'}</div>;
+function Preview({ hit, onOpen }: { hit: Hit; onOpen: () => void }) {
   const e = hit.entry;
   const facts = (e.facts ?? []).filter(([, v]) => v);
-  const big = e.visual && hasBigVisual(e.visual) ? <BigVisual v={e.visual} title={e.title} onOpen={onOpen} /> : null;
   return (
-    // Its parts keep their height and the preview scrolls (a picture above a long description would squeeze it to a line).
-    <div className="flex w-[45%] min-w-0 flex-col gap-3 overflow-y-auto p-5 [&>*]:shrink-0">
-      {big ? (
-        <>
-          {big}
-          <div className="min-w-0">
-            <div translate="no" className="text-[15px] leading-snug font-medium break-words text-fg">
-              {e.title}
-            </div>
-            <WhereLine e={e} />
-          </div>
-        </>
+    <>
+      {e.visual && hasBigVisual(e.visual) ? (
+        <BigVisual v={e.visual} title={e.title} onOpen={onOpen} />
       ) : (
-        <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bg-2 text-fg-2 [&_svg]:h-5 [&_svg]:w-5">{e.mark ?? e.icon}</span>
-          <div className="min-w-0 pt-0.5">
-            <div translate={e.visual || e.own ? 'no' : undefined} className="text-[15px] leading-snug font-medium break-words text-fg">
-              {e.group === 'In messages' ? hit.sub : e.title}
-            </div>
-            {e.visual ? <WhereLine e={e} /> : e.where && <div translate={e.own ? 'no' : undefined} className="mt-0.5 text-[12px] break-words text-fg-3">{e.where}</div>}
-          </div>
+        <div className="flex items-center gap-2 text-[12px] font-medium text-fg-3">
+          {e.mark ?? e.icon}
+          {e.group}
         </div>
       )}
+      <div>
+        <h2 translate={e.visual || e.own ? 'no' : undefined} className="text-base leading-snug font-semibold tracking-tight text-fg">
+          {e.group === 'In messages' ? hit.sub : marked(e.title, hit.marks)}
+        </h2>
+        {e.visual ? <WhereLine e={e} /> : e.where && e.where !== e.group && <div translate={ownPlace(e) ? 'no' : undefined} className="mt-1 text-[12px] text-fg-3">{e.where}</div>}
+      </div>
       {e.group === 'In messages' ? (
-        <div className="rounded-xl bg-bg-2 px-3 py-2.5 text-[13px] leading-relaxed text-fg-2">{hit.label}</div>
+        <div translate="no" className="rounded-xl bg-bg-2 px-3 py-2.5 text-[13px] leading-relaxed text-fg-2">{hit.label}</div>
       ) : (
-        e.body && (
-          <div translate={e.own ? 'no' : undefined} className={cx('line-clamp-[12] text-[13px] leading-relaxed text-fg-2', e.own ? (/\s/.test(e.body.trim()) ? 'break-words' : 'break-all') : 'whitespace-pre-wrap')}>
+        e.body && e.body !== e.title && (
+          <div translate={e.own || e.note || e.visual?.type === 'media' ? 'no' : undefined} className="line-clamp-[12] text-[13px] leading-relaxed whitespace-pre-wrap text-fg-2">
             {e.body}
           </div>
         )
       )}
       {facts.length > 0 && (
-        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[12px]">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[12px]">
           {facts.map(([k, v]) => (
             <div key={k} className="contents">
               <dt className="text-fg-3">{k}</dt>
-              <dd translate={OWN_FACTS.has(k) ? 'no' : undefined} className="min-w-0 truncate text-fg-2">
+              <dd translate={OWN_FACTS.has(k) ? 'no' : undefined} className="min-w-0 text-fg-2">
                 {v}
               </dd>
             </div>
           ))}
         </dl>
       )}
-      <div className="mt-auto flex items-center gap-1.5 pt-2 text-[12px] text-fg-3">
-        <ArrowRight size={13} />
-        {e.opens ?? 'Opens it'}
-        <span className="flex-1" />
-        <Kbd>↵</Kbd>
-      </div>
-    </div>
+      {e.unavailable ? (
+        <div role="status" className="text-[12px] text-fg-3">{e.opens}</div>
+      ) : (
+        <button onClick={onOpen} className="press -ml-2 flex items-center gap-2 self-start rounded-lg px-2 py-1 text-left text-[12.5px] font-medium text-accent hover:bg-bg-2">
+          {e.opens ?? e.title}
+          <ArrowUpRight size={14} className="shrink-0" />
+        </button>
+      )}
+    </>
   );
 }

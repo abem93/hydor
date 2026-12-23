@@ -1,16 +1,10 @@
 // Computer steps in the conversation: what the agent did on the computer in a line, with a small picture of the screen
 // after it (its answer starts "Computer step N"), marked where the step clicked, dragged or scrolled; the picture opens
 // large, the line opens the full answer.
-import { memo, useEffect, useRef, useState } from 'react';
-import { ChevronRight, Monitor, MousePointerClick, XCircle } from 'lucide-react';
+import { memo } from 'react';
+import { Monitor, MousePointerClick } from 'lucide-react';
 import type { ToolItem } from '@shared/types';
-import { markLightbox, openLightbox } from '../../components/Lightbox';
-import { StepMarks, useStepMarks } from '../../components/StepMarks';
-import { cx } from '../../components/ui';
-import { StepClock } from '../../components/StepClock';
-import { enc } from '../../lib/api';
-import { mu } from '../../lib/machine';
-import { ToolDetail } from '../session/items';
+import { ActionStep, completedActions } from '../../components/ActionStep';
 import { nagetTool } from '../registry';
 
 type Args = Record<string, any>;
@@ -57,67 +51,22 @@ function actionLine(a: Args): string {
   }
 }
 
-/** What the step did, from the answer's numbered lines ("1. Clicked at (640, 400)."), else what was asked. */
-function summary(tool: string, a: Args, running: boolean, output?: string): string {
+/** What the agent asked for while its step is running. */
+function summary(tool: string, a: Args, running: boolean): string {
   if (tool === 'computer_screenshot') return running ? 'Looking at the screen' : 'Looked at the screen';
-  const did = [...(output ?? '').slice(0, 3000).matchAll(/^\d+\. (.+)$/gm)].map((m) => m[1].replace(/\.$/, ''));
-  if (!running && did.length) return did.join(' · ');
   const steps: Args[] = Array.isArray(a.steps) ? a.steps : [a];
   return steps.map(actionLine).join(', ');
 }
 
 export const ComputerStep = memo(function ComputerStep({ item, sessionKey }: { item: ToolItem; sessionKey: string }) {
   const t = item.tool;
-  const [open, setOpen] = useState(false);
-  const [noPic, setNoPic] = useState(false);
   const tool = nagetTool(t.name) ?? t.name;
   const running = t.status === 'running' || t.status === 'pending';
-  // Asked for but waiting its turn: quiet, with no busy look.
-  const busy = running && !t.queued;
   const n = /Computer step (\d+)/.exec((t.output ?? '').slice(0, 200))?.[1];
-  const pic = n && !noPic ? mu(`/api/computer/sessions/${enc(sessionKey)}/steps/${n}`) : null;
   const failed = t.status === 'error' || (!n && !running && !!t.output);
+  const picture = /\nNo screenshot after it \(screenshot: false\)\.$/.test(t.output ?? '') ? undefined : n;
   const Icon = tool === 'computer_screenshot' ? Monitor : MousePointerClick;
-  const big = useRef<HTMLImageElement>(null);
-  const [wanted, setWanted] = useState(false);
-  // Read once the picture opens (here, or large).
-  const marks = useStepMarks(n && !noPic && tool === 'computer_act' ? `/api/computer/sessions/${enc(sessionKey)}/steps/${n}.json` : null, open || wanted);
-  const enlarge = () => {
-    setWanted(true);
-    if (pic) openLightbox([{ src: pic, name: summary(tool, (t.input ?? {}) as Args, false, t.output), marks }]);
-  };
-  useEffect(() => {
-    if (pic && marks.length) markLightbox(pic, marks);
-  }, [pic, marks]);
-  return (
-    <div className="tl-item">
-      <div className={cx('group flex min-h-8 w-full items-center gap-2.5 rounded-lg px-2 py-1 transition-colors hover:bg-bg-2', open && 'bg-bg-2')}>
-        <button onClick={() => setOpen((o) => !o)} className="flex min-w-0 flex-1 items-center gap-2.5 text-left">
-          <Icon size={14} className={cx('shrink-0', failed ? 'text-err' : busy ? 'text-busy' : 'text-fg-3')} />
-          <span className={cx('min-w-0 flex-1 truncate text-[13px]', busy ? 'shine' : 'text-fg-2')}>{summary(tool, (t.input ?? {}) as Args, running, t.output)}</span>
-        </button>
-        {pic && (
-          <button onClick={enlarge} className="shrink-0 cursor-zoom-in" aria-label="Show the screen larger">
-            <img src={pic} alt="" loading="lazy" onError={() => setNoPic(true)} className="h-7 w-11 rounded border border-line object-cover object-top" />
-          </button>
-        )}
-        {running && t.queued && <StepClock t={t} />}
-        {failed && <XCircle size={14} className="shrink-0 text-err" />}
-        <ChevronRight size={14} onClick={() => setOpen((o) => !o)} className={cx('shrink-0 cursor-pointer text-fg-3 opacity-0 transition group-hover:opacity-100', open && 'rotate-90 opacity-100')} />
-      </div>
-      {open && (
-        <div>
-          {pic && (
-            <div className="pt-1.5 pl-7">
-              <button onClick={enlarge} className="relative inline-block max-w-full cursor-zoom-in align-top">
-                <img ref={big} src={pic} alt="The screen after this step" className="max-h-[260px] max-w-full rounded-lg border border-line" />
-                <StepMarks img={big} marks={marks} />
-              </button>
-            </div>
-          )}
-          <ToolDetail t={t} item={item} sessionKey={sessionKey} />
-        </div>
-      )}
-    </div>
-  );
+  const actions = !running && tool === 'computer_act' ? completedActions(t.output) : [];
+  const label = actions.join(' · ') || summary(tool, (t.input ?? {}) as Args, running);
+  return <ActionStep item={item} sessionKey={sessionKey} kind="computer" icon={Icon} label={label} actions={actions} failed={failed} picture={picture} />;
 });

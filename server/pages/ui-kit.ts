@@ -15,18 +15,21 @@ const scriptSafe = (src: string) => src.replace(/<\/(script)/gi, '<\\/$1').repla
 
 /** The view's own look: tabs, blocks side by side, and the built-in elements, in the page kit's colours. */
 const UI_CSS = `
-.n-ui{display:block}
-.n-ui-tabs{display:flex;gap:4px;margin:0 0 18px;padding:0 0 0;border-bottom:1px solid var(--n-line);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.n-ui-tabs::-webkit-scrollbar{display:none}
-.n-ui-tab{flex:none;position:relative;padding:9px 12px 11px;border:0;background:none;color:var(--n-muted);font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
-.n-ui-tab:hover{color:var(--n-fg)}
-.n-ui-tab[aria-selected=true]{color:var(--n-fg)}
-.n-ui-tab.n-ui-tab-wait{opacity:.5}
-.n-ui-tab[aria-selected=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px;background:var(--n-accent)}
+.n-ui{display:block;min-width:0;overflow-wrap:anywhere}
+.n-ui-tabs{display:flex;gap:4px;margin:0 0 18px;padding:4px;border:1px solid var(--n-line);border-radius:14px;background:var(--n-soft);flex-wrap:wrap}
+.n-ui-tab{flex:1 0 auto;max-width:100%;min-height:38px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--n-muted);font:inherit;font-size:14px;font-weight:500;cursor:pointer;line-height:1.35;white-space:normal;text-wrap:balance}
+.n-ui-tab:hover{color:var(--n-fg);background:var(--n-card)}
+.n-ui-tab[aria-selected=true]{background:var(--n-card);color:var(--n-fg);font-weight:600;box-shadow:inset 0 0 0 1px var(--n-line),0 1px 3px rgb(0 0 0 / .06)}
+.n-ui-tab[aria-selected=true]::before{content:"";display:inline-block;width:6px;height:6px;margin-inline-end:7px;vertical-align:2px;border-radius:50%;background:var(--n-accent)}
+.n-ui-tab:focus-visible,.n-ui-back:focus-visible{outline:2px solid var(--n-accent);outline-offset:-2px}
+.n-ui-tab.n-ui-tab-wait{opacity:.65}
+@media(max-width:520px){.n-ui-tabs{gap:2px;margin-bottom:14px}.n-ui-tab{min-height:42px;padding:7px 9px;font-size:13px}}
 .n-ui-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;padding:4px 0;border:0;background:none;color:var(--n-muted);font:inherit;font-size:14px;cursor:pointer}
 .n-ui-back:hover{color:var(--n-accent)}
 .n-ui-blocks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:start}
 .n-ui-block{grid-column:span 6;min-width:0}
+.n-ui-block img,.n-ui-block video{max-width:100%}
+.n-ui-block pre{max-width:100%;overflow:auto}
 @media (min-width:700px){.n-ui-w-half{grid-column:span 3}.n-ui-w-third{grid-column:span 2}.n-ui-w-two-thirds{grid-column:span 4}}
 .n-ui-title{margin:0 0 10px!important;font-size:15px!important;font-weight:600;letter-spacing:-.005em}
 .n-ui-each{display:flex;flex-direction:column;gap:12px}
@@ -52,6 +55,8 @@ const UI_CSS = `
 .n-ui-md th,.n-ui-md td,.n-ui-table th,.n-ui-table td{padding:8px 10px;border-bottom:1px solid var(--n-line);text-align:left;vertical-align:top}
 .n-ui-md th,.n-ui-table th{color:var(--n-muted);font-weight:500;white-space:nowrap}
 .n-ui-table{overflow-x:auto;border:1px solid var(--n-line);border-radius:var(--n-radius);background:var(--n-card)}
+.n-ui-table th{background:var(--n-soft)}
+.n-ui-table tbody tr:hover{background:var(--n-soft)}
 .n-ui-table tr:last-child td{border-bottom:0}
 .n-ui-table td.n-ui-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .n-ui-thumb{display:block;width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--n-soft);cursor:zoom-in}
@@ -511,18 +516,28 @@ function uiKit(cfg: { n: string; def: any; ctx: any; can: string[]; labels: Reco
       const there = tabs.find(hasSomething);
       if ((!now || !hasSomething(now)) && there) page = there.id;
     }
-    const p = pages.find((x: any) => x.id === page) ?? tabs[0] ?? pages[0];
+    // A refinement can remove a tab (e.g. a map when there are no more stops).
+    // Never leave its stale content selected after the corresponding control disappears.
+    const current = pages.find((x: any) => x.id === page);
+    const p = current && (current.tab === false || tabs.includes(current)) ? current : tabs[0] ?? pages[0];
     if (!p) return '';
+    if (page !== p.id) {
+      history.length = 0;
+      pageItem = null;
+      pageKey = '';
+    }
     page = p.id;
-    const nav =
-      tabs.length > 1
-        ? `<nav class="n-ui-tabs" role="tablist">${tabs.map((t: any) => `<button type="button" class="n-ui-tab${ctx.partial && !hasSomething(t) ? ' n-ui-tab-wait' : ''}" role="tab" data-n-page="${esc(t.id)}" aria-selected="${t.id === p.id || (p.tab === false && history.length && history[history.length - 1].page === t.id) ? 'true' : 'false'}">${esc(t.title)}</button>`).join('')}</nav>`
-        : '';
+    const parent = p.tab === false ? [...history].reverse().find((h) => tabs.some((t: any) => t.id === h.page))?.page : p.id;
+    const selected = Math.max(0, tabs.findIndex((t: any) => t.id === parent));
+    const nav = tabs.length > 1 ? `<nav class="n-ui-tabs" role="tablist">${tabs.map((t: any, index: number) =>
+      `<button type="button" id="n-ui-tab-${index}" class="n-ui-tab${ctx.partial && !hasSomething(t) ? ' n-ui-tab-wait' : ''}" role="tab" data-n-page="${esc(t.id)}" aria-controls="n-ui-panel" tabindex="${index === selected ? 0 : -1}" aria-selected="${index === selected}">${esc(t.title)}</button>`
+    ).join('')}</nav>` : '';
     const back = p.tab === false ? `<button type="button" class="n-ui-back" data-n-back>← ${esc(history.length ? (pages.find((x: any) => x.id === history[history.length - 1].page)?.title ?? L('back', 'Back')) : L('back', 'Back'))}</button>` : '';
     const body = p.blocks.map(block).join('');
     // Some of this page is not there yet: one quiet line where it will be.
     const wait = held ? `<p class="n-ui-block n-ui-note">${esc(L('working', 'Still working on this part…'))}</p>` : '';
-    return `${nav}${back}<div class="n-ui-blocks" data-n-pg="${esc(p.id)}">${body}${wait}</div>`;
+    const panel = nav ? ` id="n-ui-panel" role="tabpanel" aria-labelledby="n-ui-tab-${selected}" tabindex="0"` : '';
+    return `${nav}${back}<div class="n-ui-blocks"${panel} data-n-pg="${esc(p.id)}">${body}${wait}</div>`;
   };
 
   // What a template may not do: run scripts, load frames, or point a link at a script. Its values are escaped
@@ -596,20 +611,8 @@ function uiKit(cfg: { n: string; def: any; ctx: any; can: string[]; labels: Reco
       const next = document.createElement('div');
       next.append(t.content);
       morph(box, Object.assign(next, { id: 'n-ui', className: 'n-ui' }));
-      // On another page now: its tab in sight, where the tabs are wider than the screen (a phone).
-      if (page !== drawnPage) {
-        drawnPage = page;
-        const nav = box.querySelector('.n-ui-tabs');
-        const tab = nav?.querySelector('[aria-selected=true]');
-        if (nav && tab) {
-          const a = tab.getBoundingClientRect();
-          const b = nav.getBoundingClientRect();
-          if (a.left < b.left || a.right > b.right) nav.scrollLeft += a.left - b.left - 16;
-        }
-      }
     });
   }
-  let drawnPage = '';
 
   // ---- what a click does -----------------------------------------------------------------------------------------
   const toast = (text: string, error = false) => text && call('say', { text, error }).catch(() => {});
@@ -859,6 +862,18 @@ function uiKit(cfg: { n: string; def: any; ctx: any; can: string[]; labels: Reco
   // Choices that are not buttons or links can be reached and used from the keyboard too.
   document.addEventListener('keydown', (e) => {
     const t = e.target as Element | null;
+    if (t && mine(t) && t.matches('.n-ui-tab') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const tabs = [...box.querySelectorAll<HTMLButtonElement>('.n-ui-tabs > .n-ui-tab')];
+      const i = tabs.findIndex((b) => b === t);
+      if (i < 0) return;
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1
+        : e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : -1;
+      if (next < 0) return;
+      e.preventDefault();
+      tabs[next].focus({ preventScroll: true });
+      tabs[next].click();
+      return;
+    }
     if ((e.key === 'Enter' || e.key === ' ') && t && mine(t) && t.matches('[data-event]:not(button):not(a):not(input):not(select):not(textarea):not(form)')) {
       e.preventDefault();
       void fire(t.getAttribute('data-event')!, t, valuesOf(t));

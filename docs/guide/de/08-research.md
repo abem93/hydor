@@ -30,7 +30,7 @@ Eine tiefgehende Recherche ist für Fragen gedacht, die viele Quellen brauchen: 
 
 ### Einschalten
 
-1. Öffne auf der Startseite **Optionen** (der Chip rechts in der Zeile unter dem Nachrichtenfeld) und wähle **Forschung**.
+1. Öffne auf der Startseite **Optionen** im Nachrichtenfeld und wähle **Forschung**.
 2. Wähle **Tiefgehende Recherche** („Sucht breit, prüft die Quellen, nennt sie“). Darunter erscheinen die zugehörigen Einstellungen.
 3. Lege die Zahlen und die Art des Berichts fest (siehe unten).
 4. Tippe deine Frage ins Nachrichtenfeld und drücke **Starten**.
@@ -425,7 +425,7 @@ flowchart TD
 
 ### Ein Spiel starten
 
-1. Wähle auf der Startseite wie gewohnt den Agenten und das Modell aus: Das ist das erste Modell im Spiel.
+1. Wähle auf der Startseite unter **Optionen → Ausführungsumgebung** das Programm und unter **Modell** im Nachrichtenfeld das Modell. Das ist das erste Modell im Vergleich.
 2. Öffne **Optionen** → **Arena** und wähle **Modelle vergleichen** („Derselbe Prompt an mehrere Modelle, nebeneinander“) oder **Debattieren** („Sie lesen die Antworten der anderen und überarbeiten ihre eigene, dann führt eines sie zusammen“).
 3. Hake unter „Neben dem gewählten Modell auch fragen (bis zu 2)“ ein oder zwei weitere Modelle an. Die Liste bietet jeweils ein paar Modelle von Claude Code, Codex und Custom sowie die anderen Agenten, die du hinzugefügt hast. Ist sie lang, grenzt ein Feld **Modell suchen** sie ein.
 4. Gib den Prompt ein und drücke **Starten**.

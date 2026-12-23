@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema.json",
+  "id": "unreal",
+  "name": "Unreal Engine",
+  "description": "Inspect actors, work with Blueprints and run automation through Unreal MCP.",
+  "category": "dev",
+  "icon": "unreal",
+  "color": "#5A73BB",
+  "homepage": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?lang=en-US",
+  "docs": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?lang=en-US",
+  "server": {
+    "transport": "http",
+    "url": "http://127.0.0.1:8000/mcp"
+  },
+  "auth": {
+    "type": "none"
+  },
+  "defaultTools": [
+    "list_toolsets",
+    "describe_toolsets",
+    "describe_tools"
+  ],
+  "notes": "Enable Unreal MCP in a compatible Unreal Editor on this machine at port 8000. Review tool access before enabling code execution.",
+  "keywords": [
+    "game development",
+    "games",
+    "editor",
+    "unreal"
+  ],
+  "verified": null
+}

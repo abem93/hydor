@@ -1,8 +1,37 @@
-import { FileText, Folder, X } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { FileText, Folder, MonitorUp, Paperclip, Plus, X } from 'lucide-react';
 import type { Attachment } from '../lib/attachments';
 import { bytes } from '../lib/format';
-import { cx } from './ui';
+import { cx, MenuItem, Popover } from './ui';
 import { openLightbox } from './Lightbox';
+
+/** Attach files, or a screenshot where the browser can take one: one + button, its menu only when there are two. */
+export function AddButton({ onFiles, onScreen, disabled }: { onFiles: () => void; onScreen?: () => void; disabled?: boolean }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const cls = 'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-fg-2 transition-colors hover:bg-bg-2 hover:text-fg disabled:opacity-50';
+  if (!onScreen)
+    return (
+      <button type="button" className={cls} onClick={onFiles} disabled={disabled} title="Attach files" aria-label="Attach files">
+        <Paperclip size={16} />
+      </button>
+    );
+  return (
+    <>
+      <button ref={ref} type="button" className={cx(cls, open && 'bg-bg-2 text-fg')} onClick={() => setOpen((o) => !o)} disabled={disabled} title="Attach files or a screenshot" aria-label="Attach" aria-expanded={open}>
+        <Plus size={18} className={cx('transition-transform duration-150', open && 'rotate-45')} />
+      </button>
+      <Popover anchor={ref} open={open} onClose={() => setOpen(false)} width={220} prefer="above" sheet>
+        <MenuItem icon={<Paperclip size={15} />} onClick={() => (setOpen(false), onFiles())}>
+          Attach files
+        </MenuItem>
+        <MenuItem icon={<MonitorUp size={15} />} onClick={() => (setOpen(false), onScreen())}>
+          Attach a screenshot
+        </MenuItem>
+      </Popover>
+    </>
+  );
+}
 
 function Remove({ name, onClick }: { name: string; onClick: () => void }) {
   return (
@@ -13,7 +42,7 @@ function Remove({ name, onClick }: { name: string; onClick: () => void }) {
 }
 
 /** Thumbnails for images, name and size chips for other files, each removable. */
-export function AttachmentList({ items, onRemove, className }: { items: Attachment[]; onRemove: (a: Attachment) => void; className?: string }) {
+export function AttachmentList({ items, onRemove, className, sessionKey }: { items: Attachment[]; sessionKey?: string; onRemove: (a: Attachment) => void; className?: string }) {
   if (!items.length) return null;
   return (
     <div className={cx('flex flex-wrap gap-2', className)}>
@@ -27,6 +56,7 @@ export function AttachmentList({ items, onRemove, className }: { items: Attachme
                 openLightbox(
                   imgs.map((x) => ({ src: x.url!, name: x.name })),
                   imgs.indexOf(a),
+                  { sessionKey },
                 );
               }}
               className="block cursor-zoom-in"

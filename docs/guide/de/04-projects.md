@@ -34,7 +34,7 @@ Ein Projekt kann auch andere Projekte zusammenführen. Das ist eine **Gruppe**: 
 
 ## Die Details eines Projekts öffnen
 
-Wo die Details eines Projekts erscheinen, hängt davon ab, wo du gerade bist. Im Bereich **Projekte** (auf der Seite „Projekte“ oder der Seite eines Projekts) sind sie die eigene Seite des Projekts, an der Stelle der Liste. Von überall sonst (einer Sitzung, den Einstellungen …) öffnen sie sich in einem Fenster über der Seite, auf der du bist; sie bleibt abgedunkelt dahinter. Es gibt mehrere Wege dorthin:
+Wo die Details eines Projekts erscheinen, hängt davon ab, wo du gerade bist. Im Bereich **Projekte** (auf der Seite „Projekte“ oder der Seite eines Projekts) sind sie die eigene Seite des Projekts. Von überall sonst (einer Sitzung, den Einstellungen …) öffnen sie sich in einem Fenster über der Seite, auf der du bist; sie bleibt abgedunkelt dahinter. Es gibt mehrere Wege dorthin:
 
 - **Von der Seite „Projekte“**: Klicke auf die Karte eines Projekts (siehe [Alle deine Projekte finden](#find-all-your-projects)). Die Seite des Projekts öffnet sich.
 - **Von der Seitenleiste**: Klicke in der Sitzungsliste in der Überschrift auf den Namen des Projekts. Sein ⋯-Menü hat als ersten Eintrag ebenfalls **Projektdetails**.
@@ -51,7 +51,7 @@ Die Seite und das Fenster zeigen dasselbe:
   - Auf der Seite des Projekts steht zuerst ein Pfeil oben links (**Alle Projekte**).
   - Rechts startet **Neue Sitzung** eine Sitzung im Projekt (auf einem Handy der Stift), und **Mehr** (⋯) enthält das Menü des Projekts (siehe [Das Menü des Projekts](#the-projects-menu)).
   - Das Fenster hat außerdem ✕, das es schließt.
-- **Seine Tabs**: **Übersicht**, **Dateien**, **Memory**, **Skills**, **Agenten**, **Regeln** und **Einstellungen** (siehe [Die Details eines Projekts](#a-projects-details)).
+- **Seine Tabs**: **Übersicht**, **Dateien**, **Spiel** (bei einzelnen Projekten), **Memory**, **Skills**, **Agenten**, **Regeln** und **Einstellungen** (siehe [Die Details eines Projekts](#a-projects-details)).
 
 **Auf der Seite des Projekts** führt der Pfeil zurück zur Seite „Projekte“, ebenso der Zurück-Button des Browsers; es gibt kein ✕. Der Tab, auf dem du bist, steht in der Adresse der Seite (`/projects/<id>/files`, `/projects/<id>/memory` …), sodass ein Neuladen oder ein Link ihn beibehält.
 
@@ -61,7 +61,7 @@ Ein Ordner, den du im Tab **Dateien** öffnest, steht ebenfalls in der Adresse, 
 
 ## Alle deine Projekte finden
 
-**Projekte** in der Leiste (direkt vor **Dateien**; auf einem Handy im Raster der Werkzeuge in der Schublade der Seitenleiste) öffnet die Seite „Projekte“, oder gehe zu [/projects](/projects). Sie listet jedes Projekt als Karte auf, über die ganze Breite der Seite, ohne Spalte neben der Leiste. Der Titel zeigt, wie viele es sind.
+Öffne **Projekte** in der Leiste oder gehe zu [/projects](/projects). Auf dem Handy findest du das Symbol im Werkzeugraster der Seitenleiste. Auf einem breiten Bildschirm bleibt die Liste neben dem geöffneten Projekt stehen. Klicke auf einen Namen für die **Übersicht** oder auf **Alle Projekte** für die Karten und **Letzte Sitzungen**. Neben jedem Namen steht die Zahl der Sitzungen.
 
 ![Die Seite „Projekte“: eine Karte für jedes Projekt, mit seinen Sitzungen, Dateien, der letzten Arbeit und dem, was seine letzten Wochen gekostet haben](images/projects-list.webp)
 
@@ -71,13 +71,13 @@ Ein Ordner, den du im Tab **Dateien** öffnest, steht ebenfalls in der Adresse, 
 
 Jede Karte zeigt:
 
-- ein Band in der Farbe des Projekts mit seinem Zeichen und Chips: **Gruppe** für eine Gruppe sowie **Von Claude Code** oder **Von Codex** für ein Projekt, das Hydor gefunden hat (siehe [In Claude Code und Codex gefundene Projekte](#projects-found-in-claude-code-and-codex));
+- **Gruppe** für eine Gruppe sowie **Von Claude Code** oder **Von Codex** für ein Projekt, das Hydor gefunden hat (siehe [In Claude Code und Codex gefundene Projekte](#projects-found-in-claude-code-and-codex));
 - seinen Namen, worum es geht (eine Gruppe sagt „Führt zusammen“ und nennt die Namen ihrer Projekte) und seinen Ordner;
-- was es enthält: seine Sitzungen, Dokumente, Skills und behaltenen Dateien, und „Mit 2 Personen geteilt“, sobald du es teilst;
+- **Sitzungen**, **Behaltene Dateien** und **Dokumente** mit ihrer Anzahl. Klicke auf eine Zahl, um die Sitzungsliste, **Dateien** oder die nach Dokumenten gefilterte Ansicht von **Memory** zu öffnen. Die Karte zeigt auch die eigenen Skills des Projekts und mit wie vielen Personen du es teilst.
 - „2 in Arbeit“, solange seine Sitzungen arbeiten, und einen Punkt, wenn eine Sitzung fertig wurde, seit du zuletzt nachgesehen hast;
 - wann es zuletzt in Arbeit war, kleine Balken für die Nachrichten der letzten vier Wochen und was die Tokens dieser Wochen zu API-Preisen kosten würden, etwa „12,40 $“ (zeige darauf, um zu sehen, wie viele Tokens das sind; siehe [Wie Kosten geschätzt werden](/guide/usage#how-costs-are-estimated)).
 
-Zeige auf eine Karte (auf einem Touchscreen sind sie immer da), dann startet **Neue Sitzung** eine Sitzung im Projekt, und **Mehr** (⋯) enthält das Menü des Projekts:
+Mit dem Stift startest du eine neue Sitzung im Projekt. **Mehr** (⋯) öffnet das Projektmenü.
 
 - **Ordner unter „Dateien“ öffnen** und in der Desktop-App **Im Finder anzeigen**, **Im Datei-Explorer anzeigen** oder **Im Ordner anzeigen**.
 - **Nur Projektsitzungen in der Seitenleiste**.
@@ -175,7 +175,7 @@ Du startest eine Sitzung in einem Projekt vom Projekt aus oder indem du es auf d
 Es gibt zwei Wege:
 
 - **Vom Projekt aus**: Klicke auf den Stift am Ende seiner Überschrift in der Seitenleiste oder oben in seinen Details auf **Neue Sitzung** (auf dem Smartphone der Stift). Die Startseite öffnet sich mit dem gewählten Projekt und mit dem, was du dort zuvor gewählt hast; wenn du dort noch nichts gewählt hast, mit seinem Agenten, falls es einen hat.
-- **Von der Startseite aus**: Öffne den Ordner-Chip in der Zeile unter dem Nachrichtenfeld. Sein Menü hat zwei kurze Listen und einen letzten Eintrag:
+- **Von der Startseite aus** öffnest du **Ordner** oder das aktuelle Projekt im Nachrichtenfeld. Das Menü enthält zwei kurze Listen und einen letzten Eintrag.
   - **Projekte**: die fünf zuletzt aktiven (und das gewählte, falls es nicht darunter ist), jeweils mit Zeichen, Namen und Ordner. **Neu** neben der Überschrift erstellt ein Projekt und wählt es.
   - **Ordner**: der verwendete Ordner und die zuletzt verwendeten.
   - **Neuer Aufgabenordner**.
@@ -184,7 +184,7 @@ Es gibt zwei Wege:
 
 Wenn du ein Projekt wählst, zeigt der Chip statt eines Ordners sein Zeichen und seinen Namen, und die Sitzung arbeitet im Ordner des Projekts.
 
-In einem Projekt, in dem du noch nichts gewählt hast, zeigt der Chip **Agent** den eigenen Agenten des Projekts, falls es einen hat, mit Programm, Modell und Berechtigungen, die dieser Agent vorschlägt, sonst **Allgemein**; in einem Projekt, in dem du schon gewählt hast, zeigt er, was du dort gewählt hast. Du kannst jedes davon vor dem Start noch ändern. Gib dann deine Nachricht ein und klicke auf **Starten**.
+Wenn du in einem Projekt noch nichts gewählt hast, zeigt **Optionen → Agent** den Agenten des Projekts an, sofern es einen hat, sonst **Allgemein**. Der Agent kann ein Programm, ein Modell und Berechtigungen vorschlagen. Wenn du schon etwas ausgewählt hast, siehst du diese Auswahl. Du kannst die Einstellungen vor dem Start ändern. Gib dann deine Nachricht ein und klicke auf **Starten**.
 
 Jedes Projekt merkt sich seine eigenen Auswahlen auf der Startseite: sein Programm, Modell, den Aufwand, die Berechtigungen, den Agenten, Memory, das Ausgabenlimit, **Vertraulich** und **Neuer Worktree** (siehe [Was sich die Startseite merkt](/guide/sessions#what-the-start-page-remembers)). Die Startseite merkt sich das Projekt für deine nächste Sitzung, auf jedem Gerät, das du verwendest. Um wieder außerhalb davon zu arbeiten, wähle im selben Menü einen Ordner oder **Neuer Aufgabenordner**. Wird ein Projekt gelöscht, das du gewählt hattest, behält die Startseite seinen Ordner, aber nicht mehr das Projekt.
 
@@ -209,7 +209,7 @@ Eine Meldung sagt, wohin sie gekommen ist, mit **Rückgängig machen**. Um viele
 
 ## Die Details eines Projekts
 
-Öffne sie wie unter [Die Details eines Projekts öffnen](#open-a-projects-details) beschrieben. Ihre Tabs sind **Übersicht**, **Dateien**, **Memory**, **Forschung** (nur in einem Projekt, in dem es Forschung gibt: siehe unten), **Skills**, **Agenten**, **Regeln** und **Einstellungen**.
+Öffne sie wie unter [Die Details eines Projekts öffnen](#open-a-projects-details) beschrieben. Ihre Tabs sind **Übersicht**, **Dateien**, **Spiel** (bei einzelnen Projekten), **Memory**, **Forschung** (nur in einem Projekt, in dem es Forschung gibt: siehe unten), **Skills**, **Agenten**, **Regeln** und **Einstellungen**. Auf der Projektseite zeigt **Sitzungen** die neuesten Sitzungen zuerst. Bei **Dateien** zählen die behaltenen Dateien und die Dateien direkt im Projektordner jeweils nur einmal.
 
 **Memory** und **Skills** zeigen eine Zahl, außer auf dem Smartphone, wo die Tabs ihre Zahlen weglassen. Auf dem Smartphone (oder in einem schmalen Fenster) stehen die Tabs, die nicht passen, unter **Mehr** am Ende der Zeile: Tippe darauf, um ein Menü mit ihnen zu öffnen. Solange einer davon geöffnet ist, steht sein Name dort anstelle von **Mehr**. Jeder Tab wird sofort angezeigt.
 
@@ -306,6 +306,18 @@ Was du in einer Sitzung ohne Projekt behältst, bleibt bei dieser Unterhaltung (
 
 Um Dateien von anderswo in der App hinzuzufügen, nutze **Zu einem Projekt hinzufügen** auf der Seite „Dateien“, im Fenster einer Datei oder auf den Dateikarten eines Agenten: Eine Datei wird in den Ordner des Projekts kopiert (oder in einen Ordner darin, den du wählst), ein Ordner kommt zu denen, mit denen es arbeitet (siehe [Dateien zu einem Projekt hinzufügen](/guide/files-git#add-files-to-a-project)).
 
+### Spiel
+
+Öffne in einem einzelnen Projekt den Tab **Spiel**. Hydor sucht in den Projektdateien nach Spiel-Engines und Browser-Builds. Unter **Werkzeuge** kannst du einen Editor verbinden. Kostenpflichtige Dienste richtest du bei Bedarf separat ein.
+
+Das Plugin **Game development** ist standardmäßig eingeschaltet. Seine Skills stehen Agenten automatisch zur Verfügung. Hydor lädt die MCP-Werkzeuge des Plugins beim Start des Agenten, wenn du ihn bittest, ein Spiel zu entwickeln, oder wenn Hydor das aktuelle Projekt als Spielprojekt erkennt. Wenn du das Plugin unter **Plugins** ausschaltest oder entfernst, merkt sich Hydor deine Wahl.
+
+- Unter **Abspielen** kannst du einen Browser-Build öffnen oder ein spielbares HTML-Beispiel mit Phaser (2D) oder Three.js (3D) erstellen. Beide Beispiele laden ihre Engine vom CDN jsDelivr. Mit **Änderungen speichern** behältst du Geschwindigkeit und Startwert des Beispiels bei. Solange die Vorschau geöffnet ist, kannst du die Änderung rückgängig machen.
+- Wenn der Build seinen Spielzustand meldet, kannst du pausieren und bildweise weiterschalten. Wähle **Aufnahme**, um deine Eingaben aufzuzeichnen, spiele eine Runde und wähle dann **Aufnahme stoppen** und **Test speichern**. Wenn du einen Checkpoint wiederherstellst, setzt du nur den Zustand des laufenden Spiels zurück.
+- Unter **Tests** kannst du einen gespeicherten Test mit dem ursprünglichen Build wiederholen. Du siehst, ob die Szenenobjekte im letzten Frame mit der Aufnahme übereinstimmen.
+- Unter **Assets** siehst du eine Vorschau von glTF- und GLB-Modellen mit eingebetteten Ressourcen. Zerlege ein Sprite-Sheet in Einzelbilder und blende das jeweils vorherige Bild zum Vergleich ein. Du kannst auch Fragment-Shader ausprobieren und Audio oder Video abspielen. Bei textbasierten Szenen und Prefabs aus Godot und Unity kannst du ein Objekt auswählen und seine Eigenschaften ansehen.
+- Unter **Design** erstellst oder öffnest du `GAME.md` für die Steuerung, Bildreferenzen und Ziele deiner Spieltests.
+
 ### Memory
 
 Was das Projekt sich merkt, in einer Liste: seine Notizen, die Artikel seines Wikis, seine Dokumente und seine Erkenntnisse. Ein Suchfeld oben durchsucht alles auf einmal, **Hinzufügen** legt eine Notiz, Dateien oder einen Ordner ab, der aktuell gehalten wird, und die Chips **Alle**, **Notizen**, **Wiki**, **Dokumente** und **Erkenntnisse** grenzen die Liste ein.
@@ -389,7 +401,7 @@ Ein Projekt kann einen eigens für es erstellten Agenten haben, mit **Ein Agent 
 | Bildern und Videos | ein Designer |
 | Folien | ein Präsentator |
 
-Er ist nach dem Projekt benannt („Shop-Entwickler“), arbeitet nur im Projekt und in seinem Ordner, und, sofern das Projekt keinen anderen Agenten nennt, starten die Sitzungen des Projekts mit ihm. Ändere ihn wie jeden deiner Agenten. Wenn du ein Projekt von der Startseite aus erstellst, wechselt sein Chip **Agent** zu diesem Agenten, sobald er fertig ist, es sei denn, du hast inzwischen einen anderen gewählt.
+Der Agent trägt den Namen des Projekts („Shop-Entwickler“) und arbeitet nur in diesem Projekt und seinem Ordner. Neue Sitzungen nutzen diesen Agenten, sofern das Projekt keinen anderen vorgibt. Du kannst ihn wie jeden deiner Agenten ändern. Erstellst du ein Projekt auf der Startseite, wählt **Optionen → Agent** den Projektagenten aus, sobald er bereit ist. Eine zwischenzeitliche Auswahl bleibt bestehen.
 
 ### Regeln
 
@@ -1071,6 +1083,7 @@ Die Wissenswerkzeuge zeigen nie Dokumente eines anderen Projekts, selbst dann ni
 
 ## Einen Agenten bitten
 
+- „Spiele meinen gespeicherten Test ab und sag mir, welche Szenenobjekte sich im letzten Frame geändert haben.“
 - „Leg ein Projekt namens Steuern 2026 für meine Belege und meine Steuererklärung an. Seine Sitzungen sollen als Forscher starten, und jeder Agent darin soll wissen, dass Beträge in EUR angegeben sind.“
 - „Leg ein Projekt namens Shop für meinen Code in ~/code/shop an.“
 - „Was enthält mein Projekt Abschlussarbeit in seinen Dateien? Verschiebe den Lese-Tracker hinein.“
@@ -1079,7 +1092,7 @@ Die Wissenswerkzeuge zeigen nie Dokumente eines anderen Projekts, selbst dann ni
 - „Welche meiner Projekte stammen von Claude Code oder Codex?“
 - „Verschiebe meine Sitzung zu den Steuerformularen in das Projekt Steuern 2026.“
 - „Nimm diese drei Sitzungen aus ihrem Projekt heraus.“
-- „Öffne die Seite Projekte und sortiere meine Projekte nach den meisten Sitzungen.“
+- „Öffne Projekte und zeig mir die letzten Sitzungen in meinem Projekt Abschlussarbeit.“
 - „Welches meiner Projekte hatte einen Monat lang keine Sitzung?“
 - „Teile mein Projekt Abschlussarbeit eine Woche lang mit allen, die den Link haben, nur zum Ansehen.“
 - „Gib Marias Konto Bearbeitungszugriff auf mein Projekt Abschlussarbeit.“

@@ -30,7 +30,7 @@ Uma pesquisa aprofundada serve para perguntas que precisam de muitas fontes: com
 
 ### Ativar
 
-1. Na página inicial, abra **Opções** (o botão à direita da linha abaixo da caixa de mensagem) e escolha **Pesquisa**.
+1. Na página inicial, abra **Opções** dentro da caixa de mensagem e escolha **Pesquisa**.
 2. Escolha **Pesquisa aprofundada** (“Busca em muitas fontes, confere e cita”). As configurações aparecem logo abaixo.
 3. Defina os números e o tipo de relatório que você quer (veja abaixo).
 4. Digite sua pergunta na caixa de mensagem e pressione **Início**.
@@ -425,7 +425,7 @@ flowchart TD
 
 ### Começar uma disputa
 
-1. Na página inicial, escolha o agente e o modelo como de costume: esse é o primeiro modelo da disputa.
+1. Na página inicial, escolha o programa em **Opções → Executa em** e o **Modelo** na caixa de mensagem. Esse é o primeiro modelo da disputa.
 2. Abra **Opções** → **Arena** e escolha **Comparar modelos** (“O mesmo prompt para mais modelos, lado a lado”) ou **Debater** (“Eles leem as respostas uns dos outros e revisam, depois um as mescla”).
 3. Em “Além do modelo que você escolheu, pergunte também a (até 2)”, marque mais um ou dois modelos. A lista oferece alguns modelos de cada um entre Claude Code, Codex e Custom, e dos outros agentes que você adicionou; quando ela é longa, um campo **Encontrar um modelo** filtra a lista.
 4. Digite o prompt e pressione **Início**.

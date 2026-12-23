@@ -218,6 +218,14 @@ const FIRST_TEN = ['deep-research', 'trip-planner', 'compare-products', 'documen
 
 test('templates: forty-six tasks in steps, each checking out as a save checks it, using its needed fields, giving every answer field it needs, asking a person only when someone is there, its programs readable; five blocks, whose steps check out and use theirs', async () => {
   const tasks = TEMPLATES.filter((t) => !t.block);
+  // These checks must stop. A fallback agent cannot verify that a record was saved, supply a
+  // missing measurement, approve a launch or replace the code that enforces a spending limit.
+  const mustStop = new Set([
+    'reading-list/record', 'reading-list/answer', 'reproduce-paper/compare',
+    'research-sprint/brief', 'research-sprint/check', 'research-sprint/fit', 'research-sprint/approve',
+    'sweep-planner/ready', 'sweep-planner/plan', 'sweep-planner/check_plan', 'sweep-planner/final',
+    'sweep-planner/started', 'sweep-planner/analyse',
+  ]);
   assert.equal(tasks.length, 46);
   assert.deepEqual(tasks.slice(0, 10).map((t) => t.id), FIRST_TEN, 'the first ten keep their place');
   const blocks = TEMPLATES.filter((t) => t.block);
@@ -252,12 +260,12 @@ test('templates: forty-six tasks in steps, each checking out as a save checks it
     }
     assert.ok(new Set(steps.map((s) => s.do)).size >= (FIRST_TEN.includes(t.id) ? 4 : 2), `${t.id}: several kinds of step`);
     assert.ok(steps.every((s) => s.title), `${t.id}: each step says what it does`);
-    // A person is asked only when the form says so and the run comes from the form, a test or a session (an agent ran it for them there): never the API, rows or a schedule; nobody answering does not stop it.
+    // A person is asked only when the form says so and the run comes from the form, a test or a session (an agent ran it for them there): never the API, rows or a schedule; a launch awaiting approval cannot continue after a timeout.
     for (const s of steps.filter((x) => x.do === 'ask')) {
       assert.match(s.if ?? '', /^\{\{(\w+)\}\} and \{\{run\.source\}\} = web or \{\{\1\}\} and \{\{run\.source\}\} = test or \{\{\1\}\} and \{\{run\.source\}\} = session$/, `${t.id}: ${s.id} asks only when someone is there`);
       const field = t.fields.find((f) => f.id === /^\{\{(\w+)\}\}/.exec(s.if!)![1]);
       assert.equal(field?.type, 'yesno', `${t.id}: ${s.id} asks when a yes/no on the form says so`);
-      assert.equal(s.failed, 'skip', `${t.id}: ${s.id} goes on when nobody answers`);
+      assert.equal(s.failed, mustStop.delete(`${t.id}/${s.id}`) ? undefined : 'skip', `${t.id}: ${s.id} handles an unanswered question`);
     }
     for (const s of steps) {
       if (s.do !== 'code') continue;
@@ -267,12 +275,17 @@ test('templates: forty-six tasks in steps, each checking out as a save checks it
         const p = spawnSync('python3', ['-I', '-c', 'import ast, sys; ast.parse(sys.stdin.read())'], { input: program });
         assert.equal(p.status, 0, `${t.id}: ${s.id} reads as Python: ${p.stderr}`);
       } else assert.doesNotThrow(() => new AsyncFunction('input', 'ctx', s.code), `${t.id}: ${s.id} reads as JavaScript`);
+      if (mustStop.delete(`${t.id}/${s.id}`)) {
+        assert.equal(s.failed, undefined, `${t.id}: ${s.id} cannot be bypassed`);
+        continue;
+      }
       // Where the sandbox cannot run, an agent does a program's work (one inside a round may go without instead).
       // The steps that say a paper could not be read end the run on purpose, with a line the person reads: an agent in their place would go on without the paper.
       const stops = s.id === 'unreadable' || s.id === 'unreadable_text';
       assert.ok(s.failed === 'agent' || stops || (s.failed === 'skip' && steps.some((r) => r.do === 'repeat' && allSteps(r.steps).includes(s))), `${t.id}: ${s.id} says what happens when it cannot run`);
     }
   }
+  assert.deepEqual([...mustStop], [], 'every required check still exists');
 });
 
 test('ready-made apps: each recipe, flow, view and set of examples cleans up without a word to fix; each example’s answers pass its form and its checks read; ids, icons and kinds are as the Apps page wants them', () => {
@@ -382,7 +395,7 @@ test('submit_result: only on an app run, checks the fields, saves the result; to
   assert.ok(events.length > 0, 'the pages heard of it');
 });
 
-test('nudge: a run that ends without its result is reminded once, then ends', async () => {
+test('nudge: a run that ends without its result is reminded once, then fails', async () => {
   const app = store.saveApp(db, { recipe: recipe({ name: 'Nudged' }) });
   const run = startRun({ app: app.id, slug: app.slug, recipe: app, source: 'api', inputs: { city: 'Rome' } });
   await sleep(50);
@@ -396,7 +409,8 @@ test('nudge: a run that ends without its result is reminded once, then ends', as
   sessions.end(key, 'Done.');
   await sleep(2200);
   const r = store.getRun(db, run.id)!;
-  assert.equal(r.status, 'done');
+  assert.equal(r.status, 'failed');
+  assert.match(r.error!, /after one reminder.*submit_result/);
   // The reply that reads like an answer, not the short one after the reminder.
   assert.match(r.reply!, /^I wrote the plan/);
   assert.equal(sessions.sent.filter((s) => s.key === key).length, 1, 'only one reminder');
@@ -637,6 +651,8 @@ test('public page: visitor sees the form only; runs use Custom without shell or 
   assert.equal(apps.allowTool!('submit_result', ctx), true);
   // One run at a time per visitor.
   assert.equal((await go(cookieA, '1.1.1.1')).statusCode, 429);
+  const submitted = await apps.tools!(ctx)[0].run({ summary: 'A day in Nice', days: [{ day: 1, date: '2026-11-03', plan: 'Walk' }] }, ctx);
+  assert.match(String(submitted), /Saved/);
   await sessions.endFully(made.key, 'Nice, done.');
   // Another visitor cannot open it.
   const theirs = await http.inject({ method: 'GET', url: `/a-api/${a.slug}/run/${r1.json().run.id}`, headers: { cookie: 'naget_visitor=someone-else-entirely-1234' } });
@@ -1035,6 +1051,26 @@ test('a message one app clearly does: the agent hears which, with its form; a cl
   const note = useNote(db)!;
   assert.match(note, /see whether one of their \d+ apps does it/);
   assert.match(note, /The others: .*"game-finder" \(Game finder\)|"game-finder": Game finder/);
+});
+
+test('built-in validation rejects invalid API starts and lets a session correct the supplied values', async () => {
+  const key = 'claude:fix-dates';
+  const inputs = { city: 'Athens', from: '2027-05-10', to: '2027-05-08' };
+  const res = await http.inject({ method: 'POST', url: '/api/apps/tpl:whats-on/runs', payload: { inputs } });
+  assert.equal(res.statusCode, 400, res.body);
+  assert.match(res.json().error, /end date/);
+  sessions.items.set(key, [{ kind: 'user', id: 'u1', seq: 0, text: 'Find events in Athens' }]);
+  sessions.cards = [];
+  sessions.answerWith = () => ({ decision: 'decline' });
+  try {
+    await useTool(key).run({ app: 'whats-on', inputs }, sessionCtx(key));
+    const ids = sessions.cards[0].form.fields.map((f: { id: string }) => f.id);
+    assert.ok(ids.includes('to') && ids.includes('from'));
+    assert.ok(!ids.includes('city'));
+    assert.equal(store.listRuns(db, { app: 'tpl:whats-on' }).filter((r) => r.askedBy === key).length, 0);
+  } finally {
+    sessions.answerWith = null;
+  }
 });
 
 test('use_app: what the request lacks is asked on the app’s own card (optional ones may stay empty); it runs with a card in the conversation and the call gives its answer', async () => {

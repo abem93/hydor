@@ -55,12 +55,15 @@ Un plugin qui a besoin d’autres plugins les emmène avec lui : ils sont ajout�
 | --- | --- | --- |
 | **Audio et vidéo** | Convertit, découpe, assemble, compresse et inspecte l’audio et la vidéo, extrait le son, uniformise le volume d’un podcast, raccourcit les longues pauses, coupe un enregistrement à partir d’une liste des parties à garder, crée des clips verticaux, des GIF et des miniatures, ajoute des sous-titres et télécharge les médias auxquels vous avez droit. | ffmpeg sur cet ordinateur (sa page explique comment l’obtenir). Il installe yt-dlp dans son propre environnement. |
 | **Livres numériques** | Lit les informations, la table des matières et le texte d’un EPUB, crée un EPUB valide avec une couverture et une table des matières à partir d’un manuscrit en Markdown ou en HTML, et le vérifie ou le répare avant son envoi vers Kindle, Apple Books ou Kobo. | Il installe les paquets Python dont il a besoin dans son propre environnement. Avec EPUBCheck sur cet ordinateur, il exécute aussi la vérification utilisée par les boutiques, et avec pandoc il accepte aussi les fichiers Word. |
+| **Game development** | Vérifie, teste et compile des projets de jeu locaux. Exporte des planches de sprites avec Aseprite et des cartes avec Tiled. | Python 3.9 ou ultérieur. Pour exécuter les outils natifs, il faut Linux ou macOS et la commande correspondant à l’outil utilisé. |
 | **Documentation de bibliothèques** | La documentation à jour et des exemples de code pour les bibliothèques et les frameworks de programmation, grâce au service de Context7, pour que les agents écrivent du code adapté à la version que vous utilisez. | Rien n’est installé ; les questions sont envoyées à Context7. |
 | **Enregistrements de réunions** | Transforme l’enregistrement d’une réunion, d’un appel ou d’un entretien en notes : un résumé, les décisions, les actions avec leurs responsables et leurs dates, les questions ouvertes et un e-mail de suivi, chacun avec l’heure à laquelle cela a été dit. | Il emmène **Reconnaissance vocale** avec lui. |
 | **Python pour les données** | Un Python à part avec pandas, NumPy, SciPy, Matplotlib, openpyxl et PyArrow, pour analyser des tableaux et créer des graphiques sans rien installer dans votre propre Python. | Son propre environnement Python. |
 | **Reconnaissance vocale** | Transforme des enregistrements, des notes vocales et des vidéos en texte et en sous-titres sur cet ordinateur, avec Whisper, dans une centaine de langues. | Il emmène **Audio et vidéo** avec lui ; ses modèles se téléchargent une fois, à la première utilisation de chacun. Voir plus bas pour la carte graphique. |
 | **Bases de données SQLite** | Des outils pour explorer les bases de données SQLite, les interroger en toute sécurité, les modifier en une seule fois et transférer des données depuis et vers des fichiers CSV. | Uniquement Python 3. |
 | **Texte à partir d’images** | Lit le texte des images, des photos de documents, des captures d’écran, des tickets de caisse et des PDF numérisés, sur cet ordinateur. | Voir plus bas pour la carte graphique. |
+
+Le plugin **Game development** est activé par défaut. Ses compétences sont automatiquement à la disposition des agents. Au démarrage de l’agent, Hydor charge les outils MCP du plugin si vous avez demandé à l’agent de créer un jeu ou si Hydor reconnaît le projet en cours comme un projet de jeu. Si vous désactivez ou supprimez le plugin dans **Plugins**, Hydor conserve votre choix. La connexion à un éditeur ou à un service payant est une étape distincte et facultative.
 
 **Reconnaissance vocale** et **Texte à partir d’images** utilisent la carte graphique quand il y en a une, et le processeur sinon :
 
@@ -227,6 +230,7 @@ Les clés ne sont jamais placées dans un plugin&nbsp;: un plugin nomme les clé
 
 ## Demander à un agent
 
+- « Lance la scène principale de mon projet Godot avec Game development et dis-moi si elle démarre. »
 - « Quels plugins ai-je, et qu’apporte chacun aux agents ? »
 - « Ajoute le plugin Speech to text et transcris ~/Recordings/standup.m4a. »
 - « Désactive le plugin Library docs. »

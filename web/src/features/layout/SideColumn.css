@@ -1,0 +1,83 @@
+/* Desktop navigation shared by the page columns and full-width toolbars.
+   The surface is intentionally absent from drawers and filter popovers. */
+[data-nav-surface] {
+  font-family: var(--font-sans);
+  background: var(--sidebar);
+}
+[data-nav-head] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 46px;
+  padding: 0 8px 0 16px;
+  background: var(--sidebar);
+  border-bottom: 1px solid var(--line);
+}
+[data-nav-title] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 15px/20px var(--font-sans);
+  letter-spacing: -.02em;
+  color: var(--fg);
+}
+[data-nav-surface] [data-nav-list] {
+  padding: 8px 10px 12px;
+}
+[data-nav-surface] [data-nav-group] {
+  font: 600 12px/18px var(--font-sans);
+  color: var(--fg-3);
+  text-transform: none;
+  letter-spacing: normal;
+}
+[data-nav-surface] [data-nav-row] {
+  width: 100%;
+  min-height: 36px;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font: 450 13.5px/20px var(--font-sans);
+  color: var(--fg-2);
+}
+@media (hover: hover) {
+  [data-nav-surface] [data-nav-row]:hover {
+    color: var(--fg);
+    background-color: var(--bg-2);
+  }
+}
+[data-nav-surface] [data-nav-row]:is([data-nav-active="true"], [aria-current="page"], [aria-pressed="true"]) {
+  background-color: var(--accent-soft);
+  color: var(--fg);
+  font-weight: 550;
+}
+[data-nav-surface] [data-nav-row]:is([data-nav-active="true"], [aria-current="page"], [aria-pressed="true"]) [data-nav-icon] {
+  color: var(--accent);
+}
+[data-nav-surface] [data-nav-icon] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+[data-nav-surface] [data-nav-icon] > svg {
+  width: 100%;
+  height: 100%;
+}
+[data-nav-surface] [data-nav-count] {
+  padding: 0;
+  background: transparent;
+  color: var(--fg-3);
+  font: 500 12px/18px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+[data-nav-surface] [data-nav-search] {
+  height: 34px;
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 400 13px/18px var(--font-sans);
+}
+[data-nav-surface] [data-nav-search]:focus-within {
+  border-color: var(--accent);
+}

@@ -6,7 +6,7 @@ This topic covers the Agents page and the agents that come with the app, making 
 
 It also covers where an agent works, its schedules, its tiers, the agents it hands work to, its monthly budget and what it hands back; starting and switching sessions as an agent; sharing an agent as a file and importing Claude Code's agent files; task folders and clean-up after a task; and the four commands every agent finds in its shell.
 
-![The Agents page: your agents, each in a card with how it is doing, and the built-in ones under them](images/agents.webp)
+![The Agents page with program filters, schedules and the status of each agent](images/agents.webp)
 
 ## What an agent is
 
@@ -36,31 +36,28 @@ An agent is a role a session takes on. Text that every agent should follow in ev
 
 Open **Agents** on the rail, or go to [/agents](/agents). On a phone the sidebar is a drawer: open it first. [Settings → Capabilities → Your agents](/settings?s=assistants&find=Your%20agents) has a **Your agents** row that opens this page too (it says how many agents are your own); the rest of that section is about task folders and clean-up, below.
 
-- **On a computer** the page has a column beside the rail, as Apps and Settings do. At the top are the logo, **New** and **Hide sidebar** (Ctrl+B, ⌘B on a Mac); the places are under them.
+- **On a computer** the page has a column beside the rail, as Apps and Settings do. At the top are **New** and **Hide sidebar** (Ctrl+B, ⌘B on a Mac); the places are under them.
   - **New** opens a menu:
     - **New agent** makes one (see [Make an agent](#make-an-agent)).
     - **Install an agent from a file** installs one from a file someone gave you (see [Share an agent as a file](#share-an-agent-as-a-file)).
     - **Import Claude Code agent files** brings in Claude Code's agent files (see [Import Claude Code's agent files](#import-claude-codes-agent-files)).
 - **The places** in the column each have how many agents they hold:
-  - **All agents**: every agent as a card: yours, then the ones that come with the app under **Built in**.
+  - **All agents** lists yours first, followed by the built-in agents.
   - **Your agents**: only yours.
   - **Built in**: only the ones that come with the app; a click on one opens its own page.
-  - **Needs you** and **On a schedule**: each shows while some of yours do.
+  - **On a schedule** shows agents with an active schedule. **Paused** shows those whose schedules are all paused. **When asked** shows those without a schedule. **Needs you** appears when a session is waiting for your answer.
   - **Everywhere** and each project that has agents of its own, under **Where they work**.
-  - **Schedules**, after a line, shows everything that runs by itself on a week:
+  - **Schedules** opens a separate page. It shows
     - your agents' schedules with your other scheduled tasks, your apps' schedules, watchers and webhooks, each run coloured by how it went;
-    - what runs next, and a list of them all with a switch to pause each (see [See the week: what ran and what runs next](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
+    - what runs next, the history of past runs and controls to pause individual schedules (see [See the week: what ran and what runs next](/guide/tasks#see-the-week-what-ran-and-what-runs-next)).
   - The open place is marked, and the address keeps it (`/agents?place=mine`, `/agents/schedules`), so a link opens it.
-- At the top of the page, the name of the place is at the left and the find box at the right: **Find an agent** narrows the cards, and the built-in agents, to those whose name or line has what you type.
-- Your agents show as cards. Each card has the agent's name, its line, how it is doing (**Working**, **Needs you** when one of its sessions waits for your answer, **Budget spent**, or **Idle**), the projects it works in (or **Everywhere**), its tier, when it runs next, how many messages wait in its inbox, and what it spent this month.
-- **On a phone and in a narrow window** there is no column:
-  - The page keeps its title, with **New agent**, **Import** and **Install** at the right, and two tabs under it (**Your agents** and **Schedules**).
-  - Chips above the cards show **All**, **Everywhere**, each project that has agents of its own, **On a schedule** and **Needs you**.
-  - The agents that come with the app are under **Built in**.
+- Under **Programs**, pick a program to narrow the list. Each count reflects your other filters and the name or description you typed in **Find an agent**. **Clear filters** brings everyone back.
+- Each row shows the agent, project, tier or model, schedule, status and session count. **Runs on** shows the program the agent suggests. If it suggests none, you see the program from its latest session, or that it can use any program if it has no sessions. Click the schedule to go straight to that agent’s schedules.
+- On a phone or in a narrow window, use **Filter** and the **Schedules** calendar button beside **Find an agent**. The buttons at the top let you create, import or install an agent.
 
 ### An agent's own page
 
-Click a card for the agent's own page, which keeps the column beside it with that agent marked (**Your agents** for one of yours):
+Open a row to read the agent’s **Instructions**, see its sessions and start another one. For an agent of your own, change its suggested program under **Runs on**. The back arrow returns to the filtered list.
 
 ![An agent's own page: its settings as a sentence, what it handed back, its examples, its schedules and what it spent this month](images/agents-agent.webp)
 
@@ -78,7 +75,7 @@ Click a card for the agent's own page, which keeps the column beside it with tha
 
 Eight agents come with the app. None of them suggests a program, model, tier or permission mode, so they keep what you picked on the start page, and none of them limits what it may use or spends. All but Coder start a session without a folder in a new task folder (see [Task folders](#task-folders-where-a-task-without-a-folder-works)). You can't change or delete them, but you can duplicate one and change the copy (see [Duplicate or delete an agent](#duplicate-or-delete-an-agent)).
 
-![The Built in place of the Agents page: the eight agents that come with the app, each in a card](images/agents-builtin.webp)
+![The eight built-in agents in the list](images/agents-builtin.webp)
 
 Each one leans on the [answer UIs](/guide/sessions#answer-uis-cards-charts-and-maps-in-replies) that suit its work (a fact check, practice problems you answer in place, an itinerary with a map, key figures and charts), so what is better seen than read comes as something to look at, compare, tick off or try.
 
@@ -236,7 +233,7 @@ The same way, an agent can change one of your agents (only what you ask for chan
 On a computer a column at the left lists eight sections, each with what it is set to now under its name, so the whole agent shows at a glance; click one to see its settings beside it. When a section is longer than the window, a **More below** button shows there is more. On a phone, **Set up** lists the sections with what each is set to; tap one to open it, and **‹ All settings** goes back.
 
 - **About**:
-  - **One line about it**: up to 160 characters, shown on its card and in the start page's menu, such as "Keeps the household accounts in order".
+  - **One line about it**: up to 160 characters, shown on its page and in the start page's menu, such as "Keeps the household accounts in order".
   - **Instructions**: who it is and how it works, up to 20,000 characters. It reads this at the start of every session. Write it the way the built-ins do: "You are the user's bookkeeper for this session", then a few lines on how it works ("Ask for the statements you need", "Keep totals in a spreadsheet in the working folder").
 - **Where and when**:
   - **Where it works**: **Everywhere**, or **Only in some projects** with a switch for each project (see [Where an agent works](#where-an-agent-works)).
@@ -389,7 +386,7 @@ An agent works when you start a session as it, when another agent hands it work,
 - An agent in any session can add, change or remove an agent's schedules for you (see [Ask an agent to make one](#ask-an-agent-to-make-one)).
 - A schedule that is no longer needed goes by itself: a one-off schedule after a run that went well, and a schedule whose run finds its job done (what it waited or watched for has happened, as its message said to stop then), which the run's notification says. An agent's schedules are deleted with it.
 
-Every schedule is also in [Settings → Agents → Scheduled tasks](/settings?s=tasks), with all the others; a task's **Agent** option is the agent its runs work as. The [**Schedules**](/agents/schedules) place in the Agents page's column (a tab at the top on a phone) shows them on a week with every other task: what ran, how it went and what runs next, with **Agent ·** and the agent's name on each in its list; its pencil opens the agent's page.
+Every schedule is also in [Settings → Agents → Scheduled tasks](/settings?s=tasks), with all the others; a task's **Agent** option is the agent its runs work as. The [**Schedules**](/agents/schedules) place in the Agents page's column (the calendar button on a phone) shows them on a week with every other task: what ran, how it went and what runs next, with **Agent ·** and the agent's name on each in its list; its pencil opens the agent's page.
 
 ## What an agent thinks with: tiers
 
@@ -472,7 +469,7 @@ An agent's monthly limit (**Budget** in **All settings**, or its sentence on its
 
 - Each session started as it gets a spending cap of what is left of the budget (the lower one, when the session has a cap of its own).
 - What its plain subagents spend counts towards it; a named agent's work counts towards that agent's own budget.
-- Once the budget is spent, no session starts as it until the next month: a scheduled run says why it could not start, and its card says **Budget spent**.
+- Once the budget is spent, no session starts as it until the next month: a scheduled run says why it could not start, and its row says **Budget spent**.
 
 What each session spends is worked out as in [Usage and costs](/guide/usage). Leave it at **No limit** for none.
 
@@ -537,8 +534,8 @@ On its page, **Inbox** lists the messages, each with how it stands (**Waiting it
 
 ## Start a session as an agent
 
-1. Open the [start page](/). Under the message box, a row shows who does the work: the program, the model, the folder and the **Agent** chip, which names the agent picked now.
-2. Click **Agent**. Under **Start as**, the built-in agents come first, then your own under **Yours**: those that work everywhere and in the project picked.
+1. Open the [start page](/). The model and folder are in the message box, and **Options → Runs on** picks the program.
+2. Open **Options → Agent**. Under **Start as**, the built-in agents come first, then your own under **Yours**: those that work everywhere and in the project picked.
    - On a computer, the names sit in a grid, two to a row. Point at one to see its line under the grid: its description and, when it suggests a program, "Uses" followed by that program and its model.
    - On a phone, the menu opens as a sheet from the bottom of the screen and lists each agent with its line.
 3. Pick one. Then type your task and press Enter, or **Start**.
@@ -770,7 +767,7 @@ To turn this off, start the app with the environment variable `HYDOR_SHELL_TOOLS
 - "Make Quick mean Haiku for Claude Code and my local Qwen model for Custom."
 - "Turn off Max for hard problems, so sessions on Automatic stay on Best."
 - "Import my Claude Code agent file ~/.claude/agents/code-reviewer.md as an agent."
-- "Which agents do I have, what does each think with, and what did they spend this month?"
+- "Which of my agents suggest Codex, and which of them have an active schedule?"
 - "Make my Paper scout hand back a list of papers, each with a title, a link and why it matters, as a kept page and a notification."
 - "Make my Bookkeeper add a row with this week's spending and its biggest items to my Household budget spreadsheet every Friday."
 - "Have my Weekly report agent email its report to maria@example.com every Monday, with the subject Weekly report {date}."

@@ -1,0 +1,118 @@
+.sys-content {
+  max-width: 1168px;
+  margin-inline: auto;
+  padding: 20px clamp(12px, 2.1vw, 24px) 40px;
+  container: system-home / inline-size;
+}
+.sys-activity { margin-top: 26px; }
+.sys-activity > header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.sys-activity h2 { margin-right: auto; font-size: 16px; font-weight: 600; }
+.sys-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 10px;
+  color: var(--fg-3);
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  height: 34px;
+}
+.sys-filter:focus-within { border-color: var(--accent); }
+.sys-filter button { padding: 8px; margin-right: -8px; border-radius: 8px; }
+.sys-filter input::-webkit-search-cancel-button { display: none; }
+.sys-activity input {
+  min-width: 0;
+  width: 225px;
+  flex: 1;
+  color: var(--fg);
+  font-size: 13px;
+  outline: none;
+}
+.sys-groups, .sys-tools { display: grid; align-items: start; gap: 14px; min-width: 0; }
+.sys-groups:has(> .sys-list):has(.sys-tools .sys-list) { grid-template-columns: 1.12fr 1fr; }
+.sys-tools:empty { display: none; }
+.sys-groups:not(:has(> .sys-list)) .sys-tools { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+.sys-list {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0 6px 5px;
+}
+.sys-activity button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sys-list h3 button, .sys-entry, .sys-processes {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  min-width: 0;
+  border-radius: 9px;
+  padding: 8px 10px;
+  line-height: 1.4;
+  font-size: 13px;
+}
+.sys-list h3 button {
+  width: 100%;
+  min-height: 40px;
+  margin-block: 4px;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sys-list h3::after { display: block; content: ''; border-bottom: 1px solid var(--line); margin: 0 8px 4px; }
+.sys-list h3 svg { color: var(--fg-3); }
+.sys-list h3 svg:last-child { margin-left: auto; }
+.sys-list h3 b, .sys-entry code {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-2);
+  padding: 1px 6px;
+  background: var(--bg-2);
+  border-radius: 6px;
+}
+.sys-entry { width: 100%; min-height: 56px; }
+.sys-list button:hover, .sys-processes:hover { background: var(--bg-2); }
+.sys-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--bg-2);
+}
+.sys-entry[data-type=terminal] .sys-mark { color: var(--ok); background: color-mix(in srgb, currentColor 11%, transparent); }
+.sys-entry[data-type=preview] .sys-mark { color: var(--busy); background: color-mix(in srgb, currentColor 11%, transparent); }
+.sys-name { min-width: 0; flex: 1; font-weight: 500; font-size: 13.5px; }
+.sys-name > span, .sys-name > small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sys-entry small { color: var(--fg-3); font-size: 12px; font-weight: 400; }
+.sys-name small span + span { margin-left: 7px; }
+.sys-values { display: grid; justify-items: end; font-variant-numeric: tabular-nums; }
+.sys-empty { padding: 14px 10px; color: var(--fg-3); font-size: 13px; }
+.sys-more { color: var(--accent); width: 100%; min-height: 36px; border-radius: 8px; font-size: 13px; }
+.sys-processes { color: var(--fg-2); gap: 6px; }
+@container system-home (max-width: 724px) {
+  .sys-groups:has(> .sys-list):has(.sys-tools .sys-list) { grid-template-columns: minmax(0,1fr); }
+  .sys-activity { margin-top: 20px; }
+  .sys-activity > header { gap: 8px; }
+  .sys-processes { order: 2; }
+  .sys-activity header:has(.sys-processes) { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .sys-activity .sys-processes { padding-inline: 4px; justify-self: end; }
+  .sys-activity header > button:not(.sys-processes) { justify-self: end; white-space: normal; max-width: 51cqw; height: auto; padding: 8px; }
+  .sys-filter { width: 100%; order: 1; height: 38px; }
+  .sys-activity input { font-size: 16px; }
+  .sys-list h3 button, .sys-entry { padding-inline: 7px; gap: 8px; }
+}
+@container system-home (max-width: 420px) {
+  .sys-activity h2 { font-size: 15px; }
+  .sys-activity > header > button { min-height: 36px; }
+  .sys-name > span { white-space: normal; overflow-wrap: anywhere; }
+  .sys-mark { height: 27px; width: 27px; }
+}

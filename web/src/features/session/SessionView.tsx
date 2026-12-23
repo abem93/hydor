@@ -18,12 +18,14 @@ import { DiffStat, DiffView } from '../../components/DiffView';
 import { CopyButton } from '../../components/Markdown';
 import { Badge, Button, cx, Dialog, Throbber, Empty, IconButton, inputCls, Segmented, Tabs, useConfirm, useIsMobile, useMediaQuery } from '../../components/ui';
 import { NavButton } from '../layout/PageHeader';
+import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { Composer, handoffName } from './Composer';
 import { WikiCheckpoint } from './WikiCheckpoint';
 import { SessionCtx, ToolRow } from './items';
 import { useTaskPanel } from './TaskLog';
 import { TaskItem } from './WorkRow';
 import { Timeline } from './Timeline';
+import { SessionHistory, type HistoryTab } from './SessionHistory';
 import { PrBadge, PullRequestDialog } from './PullRequest';
 import { SessionMenu, useReplayChildren } from './SessionMenu';
 import { useConvZoomInput, ZoomPill } from './ZoomControls';
@@ -161,12 +163,11 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
   }
 
   return (
-    <header className="shrink-0 border-b border-line pt-[var(--safe-top)]">
-      <div className="flex min-h-14 items-center gap-2 px-3 py-2 sm:px-5">
+    <header className="@container shrink-0 border-b border-line pt-[var(--safe-top)]">
+      <div className="flex min-h-14 items-center gap-2 px-3 py-2 sm:px-5 md:pr-3 @max-[761px]:flex-wrap @max-[761px]:gap-y-1 @max-[761px]:py-1.5">
         <NavButton />
-        <div className="min-w-0 flex-1">
-          <div className="flex min-w-0 items-center gap-2">
-            <AgentIcon agent={s.agent} name={s.acpName} size={16} />
+        <div className="min-w-0 flex-1 @max-[761px]:contents @min-[761px]:flex @min-[761px]:flex-col @min-[761px]:gap-1">
+          <div className="flex min-w-0 items-center gap-2 @max-[761px]:flex-1">
             {renaming ? (
               <input
                 autoFocus
@@ -185,24 +186,30 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
               </button>
             )}
             <ConfidentialLock s={s} />
+            <span className="hidden @min-[761px]:contents"><StatusPill s={s} end={end} /></span>
           </div>
-          <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[12.5px] text-fg-3">
-            <StatusPill s={s} end={end} />
+          <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto text-[12.5px] @min-[761px]:gap-4 text-fg-3 [scrollbar-width:none] @max-[761px]:order-last @max-[761px]:w-full">
+            <span className="contents @min-[761px]:hidden"><StatusPill s={s} end={end} /></span>
+            <span translate="no" className="flex max-w-[36%] shrink-0 items-center gap-1.5 font-medium text-fg-2">
+              <AgentIcon agent={s.agent} name={s.acpName} size={14} />
+              <span className="truncate">{agentName(s.agent, s.acpName)}</span>
+              {!mobile && model && <span className="truncate font-normal text-fg-3" title={modelLabel(cat, model)}>{modelLabel(cat, model)}</span>}
+            </span>
             {!quiet && s.cwd && (
-              <button className="min-w-0 truncate hover:text-fg" onClick={() => (useUI.getState().set({ explorerRoot: s.cwd! }), go('/files'))} title={s.cwd}>
-                {tildify(s.cwd, home)}
+              <button translate="no" className="flex min-w-0 items-center gap-1.5 hover:text-fg hover:underline @max-[761px]:shrink-0" onClick={() => (useUI.getState().set({ explorerRoot: s.cwd! }), go('/files'))} title={s.cwd}>
+                <FolderOpen size={13} className="hidden shrink-0 @min-[761px]:block" />
+                <span className="truncate">{tildify(s.cwd, home)}</span>
               </button>
             )}
             {!quiet && !mobile && s.gitBranch && s.gitBranch !== 'HEAD' && (
-              <span className="flex shrink-0 items-center gap-1">
-                · <GitBranch size={12} /> <span translate="no">{s.gitBranch}</span>
+              <span className="flex max-w-[24%] shrink-0 items-center gap-1">
+                <GitBranch size={13} className="shrink-0" /> <span translate="no" className="truncate" title={s.gitBranch}>{s.gitBranch}</span>
               </span>
             )}
             {s.pr && <PrBadge pr={s.pr} onClick={() => setPrOpen(true)} />}
-            {!mobile && model && <span className="shrink-0">· {modelLabel(cat, model)}</span>}
-            {accountName && <span className="flex min-w-0 items-center gap-1 whitespace-nowrap">· <UserRound size={12} className="shrink-0" /> <span translate="no" className="truncate">{accountName}</span></span>}
+            {accountName && <span className="flex min-w-0 items-center gap-1 whitespace-nowrap @max-[761px]:shrink-0"><UserRound size={13} className="shrink-0" /> <span translate="no" className="truncate" title={accountName}>{accountName}</span></span>}
             {s.apiCredit && (
-              <span className="shrink-0" title="Billed to the account's Anthropic API key: every Claude account is at its usage limit">
+              <span className="shrink-0" title="This session is billed through a saved API key after reaching a subscription usage limit.">
                 <Badge tone="warn">API credit</Badge>
               </span>
             )}
@@ -216,7 +223,9 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
           className={cx('px-2.5', detailsOpen && 'bg-bg-2 text-fg')}
           onClick={onDetails}
           data-tip="details"
-          title="Changes, commands and session info"
+          aria-label="Details"
+          aria-expanded={detailsOpen}
+          title="Output, activity, changes, commands and session info"
           icon={<PanelRight size={16} />}
         >
           {!mobile && (!quiet && (st.linesAdded || st.linesRemoved) ? <DiffStat added={st.linesAdded} removed={st.linesRemoved} compact className="text-[12px]" /> : <span>Details</span>)}
@@ -239,6 +248,7 @@ function Header({ s, detailsOpen, onDetails, onFork, conversation }: { s: Sessio
             />
           </>
         )}
+        <WorkspaceSearch />
       </div>
       {confirmNode}
       {s.cwd && <PullRequestDialog s={s} open={prOpen} onClose={() => setPrOpen(false)} />}
@@ -581,26 +591,42 @@ function InfoPanel({ s }: { s: SessionSummary }) {
   );
 }
 
-function Details({ s, version, onClose }: { s: SessionSummary; version: number; onClose: () => void }) {
-  const tab = useUI((x) => x.detailsTab);
+function Details({ s, version, history, onHistory, onClose }: {
+  s: SessionSummary;
+  version: number;
+  history: HistoryTab | null;
+  onHistory: (tab: HistoryTab | null) => void;
+  onClose: () => void;
+}) {
+  const savedTab = useUI((x) => x.detailsTab);
+  const tab = history ?? savedTab;
   return (
     <div className="flex h-full min-h-0 flex-col bg-bg">
       <div className="flex h-14 shrink-0 items-end gap-1 border-b border-line pt-[var(--safe-top)] pr-2 pl-2">
-        <Tabs<DetailsTab>
+        <Tabs<DetailsTab | HistoryTab>
+          dense
+          fold
+          className="min-w-0 flex-1"
           value={tab}
-          onChange={(t) => useUI.getState().set({ detailsTab: t })}
+          onChange={(t) => {
+            if (t === 'output' || t === 'activity') return onHistory(t);
+            onHistory(null);
+            useUI.getState().set({ detailsTab: t });
+          }}
           options={[
+            { value: 'output', label: 'Output' },
+            { value: 'activity', label: 'Activity' },
             { value: 'changes', label: 'Changes', count: s.stats.filesChanged },
             { value: 'commands', label: 'Commands', count: s.stats.commands },
             { value: 'info', label: 'Info' },
           ]}
         />
-        <span className="flex-1" />
         <IconButton label="Close" className="mb-2" onClick={onClose}>
           <X size={17} />
         </IconButton>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div key={tab} className="min-h-0 flex-1 overflow-y-auto">
+        {history && <SessionHistory s={s} tab={history} onActivity={() => onHistory('activity')} />}
         {tab === 'changes' && <ChangesList s={s} version={version} />}
         {tab === 'commands' && <CommandsList s={s} version={version} />}
         {tab === 'info' && <InfoPanel s={s} />}
@@ -620,6 +646,8 @@ export function SessionView({ sessionKey }: { sessionKey: string }) {
   const mobile = useIsMobile();
   // Desktop remembers the panel; on a phone it opens only when asked.
   const [phoneDetails, setPhoneDetails] = useState(false);
+  // Output and Activity stay local to this view. A link to a diff returns to the shared Details selection.
+  const [history, setHistory] = useState<HistoryTab | null>('output');
   const detailsOpen = mobile ? phoneDetails : savedDetails;
   const setDetails = (v: boolean) => (mobile ? setPhoneDetails(v) : useUI.getState().set({ detailsOpen: v }));
   const [missing, setMissing] = useState(false);
@@ -714,6 +742,7 @@ export function SessionView({ sessionKey }: { sessionKey: string }) {
       sessionKey,
       cwd: summary?.cwd,
       openChanges: (path?: string) => {
+        setHistory(null);
         useUI.getState().set({ detailsTab: 'changes', detailsFocus: path ?? null });
         ctxNow.current.side?.close(sessionKey);
         ctxNow.current.setDetails(true);
@@ -726,19 +755,14 @@ export function SessionView({ sessionKey }: { sessionKey: string }) {
   if (missing && !s) return <Empty title="Session not found">It may have been deleted.</Empty>;
   if (!summary) return <div className="flex h-full items-center justify-center text-fg-3"><Throbber size={34} /></div>;
   const close = () => setDetails(false);
-  const openChanges = (path?: string) => {
-    useUI.getState().set({ detailsTab: 'changes', detailsFocus: path ?? null });
-    side?.close(sessionKey);
-    setDetails(true);
-  };
-  const version = tl?.total ?? 0;
+  const details = <Details key={sessionKey} s={summary} version={tl?.total ?? 0} history={history} onHistory={setHistory} onClose={close} />;
   const pane = sessionPaneOf(summary);
   const show: SessionShow = pane ? (chosen ?? 'pane') : 'conversation';
 
   const view = (
     <SessionCtx.Provider value={sessionCtx}>
       <div className="flex h-full min-h-0 flex-col lg:flex-row">
-        <div ref={setColumn} className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <div ref={setColumn} data-session-canvas className="flex min-h-0 min-w-0 flex-1 flex-col">
           <Header
             s={summary}
             conversation={show === 'conversation'}
@@ -781,14 +805,14 @@ export function SessionView({ sessionKey }: { sessionKey: string }) {
           detailsOpen &&
           (wide ? (
             <aside className="w-[400px] shrink-0 border-l border-line">
-              <Details s={summary} version={version} onClose={close} />
+              {details}
             </aside>
           ) : (
             // Over the whole app, so the sidebar dims with the rest and its group headings stay behind.
             createPortal(
               <div className="scrim holds fixed inset-0 z-40 flex justify-end [--scrim:0.26]" onPointerDown={(e) => e.target === e.currentTarget && close()}>
                 <div className="anim-modal-side h-full w-full max-w-[440px] border-l border-line shadow-lg">
-                  <Details s={summary} version={version} onClose={close} />
+                  {details}
                 </div>
               </div>,
               document.body,

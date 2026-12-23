@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "id": "godot",
+  "name": "Godot",
+  "description": "Inspect, edit and playtest a Godot project through the Godot MCP Toolkit.",
+  "category": "dev",
+  "icon": "godot",
+  "color": "#478CBF",
+  "homepage": "https://github.com/NPGameDev/godot-mcp-toolkit",
+  "docs": "https://github.com/NPGameDev/godot-mcp-toolkit",
+  "server": {
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@npgamedev/godot-mcp-server@1.1.2"
+    ]
+  },
+  "auth": {
+    "type": "none"
+  },
+  "defaultTools": [
+    "project_get_settings",
+    "scene_get_tree",
+    "node_get_property",
+    "editor_get_console",
+    "runtime_screenshot",
+    "debugger_get_log"
+  ],
+  "notes": "Install and enable the toolkit in the trusted project first. The bridge needs Node.js 22 or later and can run project code.",
+  "keywords": [
+    "game development",
+    "games",
+    "editor",
+    "godot"
+  ],
+  "verified": null
+}

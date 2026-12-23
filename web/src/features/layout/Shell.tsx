@@ -5,6 +5,7 @@ import { isAdminUser, useApp, useCurrentUser, useSessions, useUI } from '../../l
 import { Boxes, CircleHelp, Folder, MessagesSquare, Search, Settings as SettingsIcon, ShieldAlert } from 'lucide-react';
 import type { AuthStateUser } from '@shared/users';
 import { cx, useIsMobile } from '../../components/ui';
+import { ownBrowserHere, preloadBrowserHome } from '../browser/browsing';
 import { FilesPage } from '../files/FilesPage';
 import { QuickOpen } from '../files/FileSearch';
 import { UploadTrays } from '../pages/UploadTray';
@@ -174,7 +175,8 @@ function Page() {
   if (isSession && params) {
     const key = decodeURIComponent(params.key);
     // A session you just started, until the server has started it (lib/starting.ts).
-    return isStartingKey(key) ? <StartingSession id={key} /> : <SessionView sessionKey={key} />;
+    if (isStartingKey(key)) return <StartingSession id={key} />;
+    return <SessionView key={key} sessionKey={key} />;
   }
   if (isReview && rparams) return <ReviewPage sessionKey={decodeURIComponent(rparams.key)} />;
   if (loc === '/file' || loc === '/files' || loc === '/search') {
@@ -224,6 +226,9 @@ function Redirect({ to }: { to: string }) {
  * ?space=; until late November 2026 Experiments was a tab of System, /system/experiments…), or null.
  */
 function movedAddress(loc: string): string | null {
+  // Old workspace links in messages and bookmarks still open a relevant destination.
+  if (loc === '/team') return '/inbox';
+  if (loc === '/plans') return '/';
   // As the address has them: wouter's own search comes unescaped.
   const { search, hash } = window.location;
   if (loc === '/spaces' || loc.startsWith('/spaces/')) return `/projects${loc.slice('/spaces'.length)}${search}${hash}`;
@@ -310,6 +315,13 @@ export function Shell() {
   const showSessions = !scoped || !!user.capabilities.canUseAgents || hasSessions;
   useTitleBadge();
 
+  // Quick ask runs outside this shell. Let the initial route and any incoming link take priority.
+  useEffect(() => {
+    if (scoped || !ownBrowserHere()) return;
+    const timer = window.setTimeout(preloadBrowserHome, 0);
+    return () => window.clearTimeout(timer);
+  }, [scoped]);
+
   // Moving to another page closes the drawer.
   useEffect(() => {
     if (useUI.getState().drawerOpen) useUI.getState().set({ drawerOpen: false });
@@ -348,58 +360,30 @@ export function Shell() {
     if (!panelOpen && useUI.getState().panelGrown) useUI.getState().set({ panelGrown: 0 });
   }, [panelOpen]);
 
-  if (mobile) {
-    return (
-      <div data-shell className="flex h-dvh flex-col overflow-hidden bg-bg">
-        <EditorHost>
-          <CrashGuard again={loc}>
-            <Routes />
-          </CrashGuard>
-        </EditorHost>
-        <MobileDrawer />
-        <UploadTrays />
-        <QuickOpen />
-        <CommandPalette />
-        <CountVisits />
-        <ReleaseNotes />
-        <WhatsNew />
-        <FilePeek />
-        <ArxivHost />
-        <StudioHost />
-        <ProjectDialogHost />
-        <ShareDialogHost />
-<SendDialogHost />
-        <MoveDialogHost />
-        <MachineAsk />
-        <Lightbox />
-        <VideoBox />
-        <Tour />
-        <Tips />
-        <HandsFree />
-      </div>
-    );
-  }
-
+  // Keep the page mounted through a resize so an open editor, draft or chart selection survives.
   return (
-    <div data-shell className="flex h-dvh overflow-hidden bg-bg">
-      {scoped ? <ScopedRail /> : <Rail />}
-      {/* The sessions' column on the start page and in sessions; Settings and the other pages with one draw theirs, and the rest use the whole width. */}
-      {columnOf(loc) === 'sessions' && showSessions && <Sidebar />}
-      <main className="flex min-w-0 flex-1 flex-col">
-        <EditorHost>
-          <CrashGuard again={loc}>
-            <Routes />
-          </CrashGuard>
-        </EditorHost>
-        {!scoped && panelOpen && loc !== '/terminal' && (
-          <>
-            <div onPointerDown={dragPanel} className="h-1 shrink-0 cursor-row-resize border-t border-line hover:bg-accent/30" />
-            <div style={{ height: panelHeight }} className="shrink-0">
-              <TerminalPanel />
-            </div>
-          </>
-        )}
-      </main>
+    <div data-shell className="flex h-dvh flex-col overflow-hidden bg-bg">
+      <div className="flex min-h-0 flex-1">
+        {!mobile && (scoped ? <ScopedRail /> : <Rail />)}
+        {/* The sessions' column on the start page and in sessions; Settings and the other pages with one draw theirs, and the rest use the whole width. */}
+        {!mobile && columnOf(loc) === 'sessions' && showSessions && <Sidebar />}
+        <main className="flex min-w-0 flex-1 flex-col">
+          <EditorHost>
+            <CrashGuard again={loc}>
+              <Routes />
+            </CrashGuard>
+          </EditorHost>
+          {!mobile && !scoped && panelOpen && loc !== '/terminal' && (
+            <>
+              <div onPointerDown={dragPanel} className="h-1 shrink-0 cursor-row-resize border-t border-line hover:bg-accent/30" />
+              <div style={{ height: panelHeight, maxHeight: 'calc(100% - 100px)' }} className="shrink-0">
+                <TerminalPanel />
+              </div>
+            </>
+          )}
+        </main>
+      </div>
+      {mobile && <MobileDrawer />}
       <UploadTrays />
       <QuickOpen />
       <CommandPalette />
@@ -411,7 +395,7 @@ export function Shell() {
       <StudioHost />
       <ProjectDialogHost />
       <ShareDialogHost />
-<SendDialogHost />
+      <SendDialogHost />
       <MoveDialogHost />
       <MachineAsk />
       <Lightbox />

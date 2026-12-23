@@ -24,6 +24,8 @@ import { kvSet, openDb } from '../db.ts';
 import { setTiers, tierPick } from '../assistants/tiers.ts';
 import { addNote, notesOf } from '../notes.ts';
 import { setSessionExtra } from '../sessionExtra.ts';
+import { createSpace } from '../spaces/index.ts';
+import { documents } from '../documents/index.ts';
 import { Scheduler } from '../scheduler.ts';
 import type { SessionManager } from '../sessions.ts';
 import { registerFeatures } from '../features/registry.ts';
@@ -169,7 +171,7 @@ http.setErrorHandler((err: Error, _req, reply) => {
 const scheduler = new Scheduler(db, sessions as unknown as SessionManager);
 const deps = { app: http, db, sessions: sessions as any, scheduler, models: null as any, broadcast: () => {}, toSubscribers: () => {}, publicBase: () => 'http://test.local' } as Deps;
 apps.routes!(deps);
-registerFeatures([fakeTools, automations], deps);
+registerFeatures([fakeTools, automations, documents], deps);
 startRuns(deps);
 await http.ready();
 setHelperModel(db, 'fake');
@@ -349,6 +351,104 @@ test('values: text, tables and lists; one value alone keeps its kind; sections; 
 });
 
 // ---- running ------------------------------------------------------------------------------------------------
+
+test('folder sources reach a tool-free writer whole or stop before a session starts', async () => {
+  const project = createSpace(db, { name: 'Podcast', folder: tmp });
+  const folder = path.join(tmp, 'podcast');
+  fs.mkdirSync(folder);
+  fs.writeFileSync(path.join(folder, 'ignored.bin'), 'not for the writer');
+  const podcast = templateById('podcast-studio')!;
+  const files = { ...podcast.flow!.steps.find((s) => s.id === 'files')!, with: { path: 'podcast', folder: true } };
+  const a = app({
+    fields: podcast.fields.filter((f) => ['project', 'source'].includes(f.id)),
+    flow: { steps: [files, { id: 'write', do: 'agent', instructions: 'Write from {{files.data.text}}', tools: [] }] },
+  });
+  const run = (size: number) => {
+    fs.writeFileSync(path.join(folder, 'notes.md'), 'a'.repeat(size) + ' END_MARKER\n\n\n{{today}}');
+    return startRun({ app: a.id, slug: a.slug, recipe: a, source: 'web', inputs: { project: project.id, source: 'Files in the podcast folder' } });
+  };
+  const fits = run(21_000);
+  const child = await agentAnswers(fits.id, 'write', null);
+  const prompt = sessions.made.find((m) => m.key === child.key)!.o.prompt;
+  assert.match(prompt, /a{21000} END_MARKER\n\n\n\{\{today\}\}/);
+  assert.doesNotMatch(prompt, /ignored.bin/);
+  assert.equal((await ended(fits.id)).status, 'done');
+  const before = sessions.made.length;
+  for (const size of [27_980, 56_822]) {
+    const stopped = await ended(run(size).id);
+    assert.equal(stopped.status, 'failed');
+    assert.match(stopped.error!, /28,000/);
+    const report = flowSteps(stopped.id, { values: true })[0].sourceReport!;
+    assert.match(report, /Included.*notes.md/);
+    assert.match(report, /Skipped.*ignored.bin/);
+    assert.equal(sessions.made.length, before);
+  }
+});
+
+test('Podcast Studio previews folder size, condenses whole files and skips failed sources outside the script', async () => {
+  const root = fs.mkdtempSync(path.join(tmp, 'podcast-large-'));
+  const folder = path.join(root, 'podcast');
+  fs.mkdirSync(folder);
+  const project = createSpace(db, { name: 'Large podcast', folder: root });
+  const template = templateById('podcast-studio')!;
+  const files = template.flow!.steps.find((s) => s.id === 'files')!;
+  const script = template.flow!.steps.find((s) => s.id === 'script')!;
+  const a = app({ fields: template.fields, flow: { steps: [files, { ...script, outputs: [] }] } });
+  const inputs = { project: project.id, source: 'Files in the podcast folder', topic: 'ocean currents' };
+  const start = () => startRun({ app: a.id, slug: a.slug, recipe: a, source: 'web', inputs });
+  const write = async () => {
+    const run = start();
+    const child = await agentAnswers(run.id, 'script', null);
+    const prompt = sessions.made.find((m) => m.key === child.key)!.o.prompt as string;
+    assert.ok(prompt.length <= 28_000);
+    assert.doesNotMatch(prompt, /ignored\.bin/);
+    assert.equal((await ended(run.id)).status, 'done');
+    return { prompt, report: flowSteps(run.id, { values: true })[0].sourceReport! };
+  };
+  const priorAnswer = model.answer;
+  try {
+    const first = 'A'.repeat(196_000) + ' END_SENTINEL';
+    const second = 'SECOND_SENTINEL ' + 'B'.repeat(35_000);
+    fs.writeFileSync(path.join(folder, 'first.txt'), first);
+    fs.writeFileSync(path.join(folder, 'second.txt'), second);
+    fs.writeFileSync(path.join(folder, 'ignored.bin'), 'ignored');
+    model.calls.length = 0;
+    const preview = await http.inject({ url: `/api/apps/podcast-sources?project=${project.id}` });
+    assert.deepEqual(preview.json(), { files: 2, characters: `first.txt\n${first}\n\nsecond.txt\n${second}`.length });
+    assert.equal(model.calls.length, 0);
+
+    model.answer = () => `NOTES_${model.calls.length}_COMPLETE`;
+    const large = await write();
+    for (const [name, text] of [['first.txt', first], ['second.txt', second]]) {
+      const parts = model.calls.filter((c) => c.user.includes(name));
+      assert.ok(parts.every((c) => c.user.includes('ocean currents')));
+      assert.equal(parts.map((c) => c.user.slice(c.user.indexOf('\n\n') + 2)).join(''), text);
+      assert.ok(large.prompt.includes(name));
+    }
+    for (let i = 1; i <= model.calls.length; i++) assert.ok(large.prompt.includes(`NOTES_${i}_COMPLETE`));
+    assert.match(large.report, /Skipped.*ignored\.bin/);
+
+    model.answer = (_system, user) => user.includes('SECOND_SENTINEL') ? '' : 'SURVIVING_NOTES';
+    const partial = await write();
+    assert.match(partial.prompt, /SURVIVING_NOTES/);
+    assert.doesNotMatch(partial.prompt, /second\.txt/);
+    assert.match(partial.report, /Skipped.*second\.txt/);
+
+    model.answer = () => '';
+    const failed = await ended(start().id);
+    assert.equal(failed.status, 'failed');
+    assert.match(flowSteps(failed.id, { values: true })[0].sourceReport!, /Skipped.*first\.txt/);
+
+    fs.writeFileSync(path.join(folder, 'first.txt'), 'small original source');
+    fs.unlinkSync(path.join(folder, 'second.txt'));
+    model.calls.length = 0;
+    assert.match((await write()).prompt, /small original source/);
+    assert.equal(model.calls.length, 0);
+  } finally {
+    model.answer = priorAnswer;
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
 
 test('a flow from the API: a model step, then an agent step that uses its values; each step shown, the answer by name', async () => {
   model.answer = (system) => (system.includes('angle') ? JSON.stringify({ angle: 'Throughput on one GPU', questions: ['How fast?', 'How cheap?'] }) : '{}');
@@ -534,7 +634,7 @@ test('If it fails, an agent tries: it gets what the step was given and why it fa
   sessions.end(c2.key!, 'Still nothing.');
   const d2 = await ended(r2.id);
   assert.equal(d2.status, 'failed');
-  assert.match(d2.error!, /That page could not be read \(and the agent in its place: it did not hand in text\)/);
+  assert.match(d2.error!, /That page could not be read \(and the agent in its place: The agent did not hand in the result after one reminder.*submit_result with text\.\)/);
 });
 
 /** A tool call as a transcript shows it. */
@@ -2468,9 +2568,34 @@ const filling = (p: Record<string, unknown> = {}) =>
 
 let filledRun = '';
 
+test('flow results reject a missing local file or unresolved output and keep a real zero', async () => {
+  const steps = [{ id: 'n', do: 'value', op: 'count', of: '{{topic}}' }];
+  const a = app({
+    name: 'Output checks', fields: [{ id: 'topic', label: 'Topic', type: 'text' }],
+    answer: [{ id: 'files', type: 'media', label: 'Files' }],
+    flow: { steps, outputs: { files: path.join(tmp, 'missing.png') } },
+    flows: {
+      missing: { steps, inputs: [{ id: 'topic', label: 'Topic', type: 'text' }], outputs: { n: '{{n.value[1]}}' } },
+      count: { steps, inputs: [{ id: 'topic', label: 'Topic', type: 'text' }], outputs: { n: '{{n.value}}' } },
+    },
+  });
+  const run = (flow?: string) => ended(startRun({ app: a.id, slug: a.slug, recipe: a, source: 'web', inputs: { topic: '' }, flow }).id);
+  const file = await run();
+  assert.equal(file.status, 'failed');
+  assert.match(file.error!, /Could not save the result.*missing.png/);
+  const missing = await run('missing');
+  assert.equal(missing.status, 'failed');
+  assert.match(missing.error!, /Missing flow outputs: n/);
+  const count = await run('count');
+  assert.equal(count.status, 'done', count.error);
+  assert.deepEqual(count.result, { n: 0 });
+});
+
 test('the answer so far: as steps end, the fields they fill show while the last step works; a value that does not fit, or a file here, waits; gone at the end', async () => {
   model.answer = (_system, user) => (/weather/i.test(user) ? JSON.stringify({ weather: 'Sunny, 24°' }) : '{}');
-  searchAs = (a) => JSON.stringify({ results: [{ title: `About ${a.query}`, url: 'https://example.com/1', file: '/tmp/nowhere-apps-e.png' }] });
+  const file = path.join(tmp, 'plan.txt');
+  fs.writeFileSync(file, 'Trip notes');
+  searchAs = (a) => JSON.stringify({ results: [{ title: `About ${a.query}`, url: 'https://example.com/1', file }] });
   try {
     const a = filling();
     const run = startRun({ app: a.id, slug: a.slug, recipe: a, source: 'web', inputs: { topic: 'Lisbon' } });
