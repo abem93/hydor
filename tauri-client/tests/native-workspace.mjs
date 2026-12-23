@@ -104,7 +104,7 @@ const env = Object.fromEntries(['PATH', 'LANG', 'TZ', 'TERM', 'HOME'].filter(k =
 env.CUDA_VISIBLE_DEVICES = '';
 // Native macOS Keychain needs the login environment; the Node supervisor sets its child's scratch HOME itself.
 const executable = process.env.HYDOR_TAURI_EXE || path.join(root, 'tauri-client/src-tauri/target/release/hydor-tauri');
-const app = spawn(executable, ['--scratch-backend', config, '--scratch-proof', proof, '--scratch-script', script], { env, stdio: ['ignore', log, log] });
+const app = spawn(executable, ['-ApplePersistenceIgnoreState','YES','--scratch-backend', config, '--scratch-proof', proof, '--scratch-script', script], { env, stdio: ['ignore', log, log] });
 try {
  const exit = await Promise.race([new Promise(resolve => app.once('exit', resolve)), new Promise((_, reject) => { const timer = setTimeout(() => reject(Error('Native workspace timed out')), 120000); timer.unref(); })]);
  const result = fs.existsSync(proof) ? JSON.parse(fs.readFileSync(proof, 'utf8')) : null;

@@ -27,7 +27,7 @@ for(let phase=0;phase<3;phase++){
  ${phase===1?"const changed=await d.quick.set('Control+Alt+J');check(changed.on&&changed.setting==='Control+Alt+J','Settings repairs the shortcut');":''}
  window.__hydorScratchProof={done:true,ok:true,phase:${phase},attempts:n.fixture.attempts,accepted:n.fixture.accepted,noPrompt:true,savedConflict:true,settingsRepair:${phase===1}};
  }catch(error){window.__hydorScratchProof={done:true,ok:false,error:String(error)};}})()`);
- const log=fs.openSync(path.join(scratch,`native-${phase}.log`),'w'),app=spawn(exe,['--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env,stdio:['ignore',log,log]});const exited=new Promise(r=>app.once('exit',r));
+ const log=fs.openSync(path.join(scratch,`native-${phase}.log`),'w'),app=spawn(exe,['-ApplePersistenceIgnoreState','YES','--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env,stdio:['ignore',log,log]});const exited=new Promise(r=>app.once('exit',r));
  try{const status=await Promise.race([exited,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Native startup timeout: '+scratch)),45000);timer.unref();})]);const result=JSON.parse(fs.readFileSync(proof,'utf8'));assert.equal(status,0,JSON.stringify(result));assert(result.ok,JSON.stringify(result));results.push(result);
  const saved=JSON.parse(fs.readFileSync(setting,'utf8'));assert.equal(saved.shortcut,phase===0?'Control+Alt+H':'Control+Alt+J');assert.equal(saved.told,phase===1?null:`${taken}:taken`);
  }finally{if(app.exitCode===null&&app.signalCode===null){app.kill('SIGTERM');await exited;}fs.closeSync(log);}

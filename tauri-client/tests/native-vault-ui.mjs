@@ -41,7 +41,7 @@ try{
 }finally{const exit=new Promise(r=>bootstrap.once('exit',r));bootstrap.stdin.end();if(bootstrap.exitCode===null)await exit;lines.close();}
 const script=path.join(scratch,'proof-script.js'),proof=path.join(scratch,'proof.json'),log=fs.openSync(path.join(scratch,'native.log'),'w');
 fs.writeFileSync(script,fs.readFileSync(path.join(root,'tauri-client/tests/vault-ui-proof.js'),'utf8').replace('__SCM_FIXTURE__',JSON.stringify({origin:scmOrigin})));
-const native=spawn(executable,['--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env:{PATH:fixtureEnv.PATH,HOME:home,CUDA_VISIBLE_DEVICES:''},stdio:['ignore',log,log]});
+const native=spawn(executable,['-ApplePersistenceIgnoreState','YES','--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env:{PATH:fixtureEnv.PATH,HOME:home,CUDA_VISIBLE_DEVICES:''},stdio:['ignore',log,log]});
 try{
  const exit=await Promise.race([new Promise(r=>native.once('exit',r)),new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Native vault UI proof timed out')),120000);timer.unref();})]);
  const result=fs.existsSync(proof)?JSON.parse(fs.readFileSync(proof,'utf8')):null;assert.equal(exit,0,JSON.stringify(result));assert.equal(result?.ok,true,JSON.stringify(result));

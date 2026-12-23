@@ -32,7 +32,7 @@ fs.writeFileSync(script,`(async()=>{if(window.__downloadFixture)return;window.__
  }catch(error){window.__hydorScratchProof={done:true,ok:false,error:String(error)};}})()`);
 const livePid=()=>spawnSync('lsof',['-t','-iTCP:8790','-sTCP:LISTEN'],{encoding:'utf8'}).stdout.trim(),before=livePid();
 const env=Object.fromEntries(['PATH','HOME','LANG','TZ','TERM'].filter(key=>process.env[key]).map(key=>[key,process.env[key]]));env.CUDA_VISIBLE_DEVICES='';
-const log=fs.openSync(path.join(scratch,'native.log'),'w');let app=spawn(executable,['--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env,stdio:['ignore',log,log]});let exited=new Promise(resolve=>app.once('exit',resolve));let ok=false;
+const log=fs.openSync(path.join(scratch,'native.log'),'w');let app=spawn(executable,['-ApplePersistenceIgnoreState','YES','--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env,stdio:['ignore',log,log]});let exited=new Promise(resolve=>app.once('exit',resolve));let ok=false;
 try{
  const status=await Promise.race([exited,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Native downloads timed out: '+scratch)),45000);timer.unref();})]);
  const result=fs.existsSync(proof)?JSON.parse(fs.readFileSync(proof,'utf8')):null;assert.equal(status,0,JSON.stringify(result));assert.equal(result?.ok,true,JSON.stringify(result));assert.equal(livePid(),before,'Live backend unchanged');assert(!fs.existsSync(path.join(data,'vault.key')));
@@ -46,7 +46,7 @@ try{
  assert(files.every(file=>/^[0-9a-f-]{36}-[^/]+$/.test(file)));assert(result.privateSignIn);
  const restartProof=path.join(scratch,'restart-proof.json');
  fs.writeFileSync(script,`fetch('/fixture/saved').then(r=>r.json()).then(state=>{window.__hydorScratchProof={done:true,ok:state.files===4,scratchDirectoryReused:state.files===4};}).catch(error=>{window.__hydorScratchProof={done:true,ok:false,error:String(error)};});`);
- app=spawn(executable,['--scratch-backend',config,'--scratch-proof',restartProof,'--scratch-script',script],{env,stdio:['ignore',log,log]});exited=new Promise(resolve=>app.once('exit',resolve));
+ app=spawn(executable,['-ApplePersistenceIgnoreState','YES','--scratch-backend',config,'--scratch-proof',restartProof,'--scratch-script',script],{env,stdio:['ignore',log,log]});exited=new Promise(resolve=>app.once('exit',resolve));
  const restarted=await Promise.race([exited,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Native download restart timed out: '+scratch)),45000);timer.unref();})]);
  assert.equal(restarted,0);assert.equal(JSON.parse(fs.readFileSync(restartProof,'utf8')).scratchDirectoryReused,true);assert.equal(livePid(),before);
  fs.writeFileSync(proof,JSON.stringify({...result,filesVerified:true,concurrentSameUrl:true,foreignPageDenied:true,scratchOnly:true,scratchDirectoryReused:true}));

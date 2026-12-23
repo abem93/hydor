@@ -34,7 +34,7 @@ fs.writeFileSync(script,`(async()=>{if(window.__noticeFixture)return;window.__no
  }catch(error){window.__hydorScratchProof={done:true,ok:false,error:String(error)};}})()`);
 const livePid=()=>spawnSync('lsof',['-t','-iTCP:8790','-sTCP:LISTEN'],{encoding:'utf8'}).stdout.trim(),before=livePid();
 const env=Object.fromEntries(['PATH','HOME','LANG','TZ','TERM'].filter(key=>process.env[key]).map(key=>[key,process.env[key]]));env.CUDA_VISIBLE_DEVICES='';
-const log=fs.openSync(path.join(scratch,'native.log'),'w'),app=spawn(executable,['--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env,stdio:['ignore',log,log]});const exited=new Promise(resolve=>app.once('exit',resolve));let ok=false;
+const log=fs.openSync(path.join(scratch,'native.log'),'w'),app=spawn(executable,['-ApplePersistenceIgnoreState','YES','--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env,stdio:['ignore',log,log]});const exited=new Promise(resolve=>app.once('exit',resolve));let ok=false;
 try{
  const status=await Promise.race([exited,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Native notifications timed out: '+scratch)),45000);timer.unref();})]);
  const result=fs.existsSync(proof)?JSON.parse(fs.readFileSync(proof,'utf8')):null;assert.equal(status,0,JSON.stringify(result));assert.equal(result?.ok,true,JSON.stringify(result));assert.equal(livePid(),before,'Live backend unchanged');assert(!fs.existsSync(path.join(data,'vault.key')));

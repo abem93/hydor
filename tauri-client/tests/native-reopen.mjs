@@ -27,7 +27,7 @@ const waitExit=process=>process.exitCode!==null || process.signalCode!==null ? P
 const launch=(name,body)=>{
  const script=path.join(scratch,name+'.js');fs.writeFileSync(script,`(async()=>{try{${body}}catch(e){window.__hydorScratchProof={done:true,ok:false,error:String(e)}}})()`);
  const log=fs.openSync(path.join(scratch,name+'.log'),'w');logs.push(log);
- child=spawn(app,['--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env,stdio:['ignore',log,log]});return child;
+ child=spawn(app,['-ApplePersistenceIgnoreState','YES','--scratch-backend',config,'--scratch-proof',proof,'--scratch-script',script],{env,stdio:['ignore',log,log]});return child;
 };
 const waitProof=async predicate=>{
  const deadline=Date.now()+45000;

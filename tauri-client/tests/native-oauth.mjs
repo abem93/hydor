@@ -68,7 +68,7 @@ try{
  const configFile=path.join(scratch,'config.json'),script=path.join(scratch,'proof-script.js'),proof=path.join(scratch,'proof.json');
  fs.writeFileSync(configFile,JSON.stringify(config));fs.writeFileSync(script,fs.readFileSync(path.join(root,'tauri-client/tests/oauth-proof.js'),'utf8').replace('__FIXTURES__',JSON.stringify(fixture)));
  const env=Object.fromEntries(['PATH','HOME','LANG','TZ','TERM'].filter(k=>process.env[k]).map(k=>[k,process.env[k]]));env.CUDA_VISIBLE_DEVICES='';
- log=fs.openSync(path.join(scratch,'native.log'),'w');app=spawn(executable,['--scratch-backend',configFile,'--scratch-proof',proof,'--scratch-script',script],{env,stdio:['ignore',log,log]});
+ log=fs.openSync(path.join(scratch,'native.log'),'w');app=spawn(executable,['-ApplePersistenceIgnoreState','YES','--scratch-backend',configFile,'--scratch-proof',proof,'--scratch-script',script],{env,stdio:['ignore',log,log]});
  const handled=new Set(),deadline=Date.now()+120000;
  let result;
  while(Date.now()<deadline){
