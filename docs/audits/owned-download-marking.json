@@ -23,13 +23,14 @@
       "log": "/tmp/hydor-native-download-build-3ch6rwjh/run.log"
     },
     "nativeCli": {
-      "proof": "/tmp/hydor-native-marker-cli-run-uskdz_ys/tmp/hydor-native-download-cli-qON9hV/proof.json",
-      "log": "/tmp/hydor-native-marker-cli-run-uskdz_ys/run.log",
-      "artifact": "/tmp/hydor-native-marker-artifact-9o5sv86e/artifact.json",
+      "proof": "/tmp/hydor-native-marker-cli-run-6qoamq_b/tmp/hydor-native-download-cli-8JdNzO/proof.json",
+      "log": "/tmp/hydor-native-marker-cli-run-6qoamq_b/run.log",
+      "artifact": "/tmp/hydor-native-marker-artifact-uwbzigdz/artifact.json",
       "binarySha256": "65adbc2d02e2e4f80ba2c078bd6b151e06b00aae70d9d6f2de8a93650779e757",
       "realQuarantineAndOrigin": true,
       "bytesUnchanged": true,
-      "noBackendDatabaseOrVaultCreated": true
+      "noBackendDatabaseOrVaultCreated": true,
+      "sourceClean": true
     }
   },
   "behavior": [
@@ -61,7 +62,7 @@
     "https://developer.apple.com/documentation/foundation/urlresourcekey/quarantinepropertieskey?language=objc"
   ],
   "remaining": [
-    "clean-source Linux build/types/browser and affected-host suites",
+    "close isolated personal-Chromium credential-store flag gap before further personal-browser QA",
     "production job-row authority capture and serialized grant preparation",
     "legacy keep/shared writable-directory adoption and crash-holding recovery",
     "scanner/prober/helper staging and human-only/private-tab/policy route reuse",
@@ -72,5 +73,33 @@
   "installedAppChanged": false,
   "liveDataCopied": false,
   "realProfileUsed": false,
-  "vaultCalled": false
+  "vaultCalled": false,
+  "sourceCommit": "6464314155b12094fbe35220fb5f9bc68f6ab469",
+  "linux": {
+    "sourceClean": true,
+    "build": true,
+    "types": true,
+    "browserSuites": 112,
+    "affectedHostSuites": 4,
+    "passedTotal": 116,
+    "guestRoot": "/tmp/hydor-qa-disk/hydor-native-marker-qgcmygdv",
+    "proof": "/tmp/hydor-qa-disk/hydor-native-marker-qgcmygdv/proof.json",
+    "details": "/tmp/hydor-qa-disk/hydor-native-marker-qgcmygdv/tmp/hydor-check/20261223-154806-669772.log",
+    "hostMounts": false,
+    "realDataCopied": false
+  },
+  "archive": {
+    "path": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/native-marking-64643141",
+    "checksummedArtifacts": 30,
+    "installer": false,
+    "scopeSupplement": {
+      "SCOPE_CORRECTION.md": "606f80690486ed525c693bba60de6f081f2616031f0f690d4ed5958428a3ce02"
+    }
+  },
+  "credentialStoreScope": {
+    "nativeHelperHasNoVaultOrKeychainCalls": true,
+    "broaderPersonalBrowserTestIsolationClearance": false,
+    "verifiedGap": "personal-purpose Chromium launch omits mock/basic flags even when HYDOR_ISOLATED=1",
+    "actualOsCredentialStoreAccessOrChangeEstablished": false
+  }
 }
