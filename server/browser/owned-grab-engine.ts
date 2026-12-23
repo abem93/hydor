@@ -10,10 +10,14 @@ export interface GrabPart {
   /** Releases the path lease and closes its fd. It must settle before another attempt starts. */
   close(): Promise<void>;
 }
+export interface OwnedGrabGrant {
+  open(signal: AbortSignal): Promise<GrabPart>;
+  discard(): Promise<void>;
+}
 export interface OwnedGrabOptions {
   request: TransferOptions['request'];
-  open(order: GrabOrder, signal: AbortSignal): Promise<GrabPart>;
-  discard(order: GrabOrder): Promise<void>;
+  /** Captures the exact job authority before order returns and the scheduler can remove its row. */
+  prepare(order: GrabOrder): OwnedGrabGrant;
   ask(url: string, page: string): Promise<GrabAnswer>;
   /** Closes the owned browser when a file lease cannot be released with certainty. */
   fatal(error: unknown): void;
@@ -23,6 +27,7 @@ interface Lane {tail: Promise<void>; attempts: Set<Attempt>;}
 export class OwnedGrabEngine implements GrabEngine {
   readonly discardsParts = true;
   private lanes = new Map<string, Lane>();
+  private grants = new Map<string, {file: string; grant: OwnedGrabGrant}>();
   private listeners = new Set<(e: GrabNews) => void>();
   private closed = false;
   private failClosed(error: unknown) {
@@ -42,9 +47,21 @@ export class OwnedGrabEngine implements GrabEngine {
     lane.tail = tail;
     void tail.then(() => {if (lane.tail === tail) this.lanes.delete(key);});
   }
+  private granted(order: GrabOrder): OwnedGrabGrant {
+    const key = order.key!, file = order.file!;
+    const previous = this.grants.get(key);
+    if (previous) {
+      if (previous.file !== file) throw new Error('The download part grant changed');
+      return previous.grant;
+    }
+    const grant = this.options.prepare(order);
+    this.grants.set(key, {file, grant});
+    return grant;
+  }
   order(m: GrabOrder): void {
     if (this.closed) {if (m.key && (m.op === 'start' || m.op === 'resume')) this.emit({key: m.key, state: 'failed', gone: true, error: 'The download engine has closed.'}); return;}
     if (m.op === 'reset') {
+      for (const [key] of this.grants) if (!this.lanes.has(key)) this.grants.delete(key);
       for (const lane of this.lanes.values()) for (const a of lane.attempts) {a.want = 'reset'; a.stop.abort();}
       return;
     }
@@ -55,7 +72,9 @@ export class OwnedGrabEngine implements GrabEngine {
       if (lane) for (const a of lane.attempts) {a.want = m.op; a.stop.abort();}
       if (m.op === 'cancel' && m.file) {
         if (!lane) {lane = {tail: Promise.resolve(), attempts: new Set()}; this.lanes.set(key, lane);}
-        this.queue(key, lane, () => this.options.discard(m));
+        let grant: OwnedGrabGrant;
+        try {grant = this.granted(m);} catch (error) {if (!lane.attempts.size) this.lanes.delete(key); this.failClosed(error); return;}
+        this.queue(key, lane, async () => {await grant.discard(); this.grants.delete(key);});
       }
       return;
     }
@@ -64,6 +83,13 @@ export class OwnedGrabEngine implements GrabEngine {
     if (!lane) {lane = {tail: Promise.resolve(), attempts: new Set()}; this.lanes.set(key, lane);}
     // Duplicate resume notifications cannot create simultaneous writers for the same part.
     if ([...lane.attempts].some(a => !a.stop.signal.aborted)) return;
+    let grant: OwnedGrabGrant;
+    try {grant = this.granted(m);} catch (error) {
+      if (error instanceof UncertainGrabRelease) this.failClosed(error);
+      if (!lane.attempts.size) this.lanes.delete(key);
+      this.emit({key, state: 'failed', gone: true, error: 'The download part could not be granted.'});
+      return;
+    }
     const attempt: Attempt = {stop: new AbortController()};
     lane.attempts.add(attempt);
     const current = lane;
@@ -72,7 +98,7 @@ export class OwnedGrabEngine implements GrabEngine {
       try {
         if (this.closed) throw new Error('The download engine has closed');
         if (attempt.stop.signal.aborted) throw new DOMException('The download was stopped', 'AbortError');
-        part = await this.options.open(m, attempt.stop.signal);
+        part = await grant.open(attempt.stop.signal);
         if (this.closed) throw new Error('The download engine has closed');
         if (attempt.stop.signal.aborted) throw new DOMException('The download was stopped', 'AbortError');
         result = await transferResource({url: m.url!, file: part.file, request: this.options.request, signal: attempt.stop.signal, resume: m.op === 'resume' ? m.resume : undefined, mark: part.mark,
@@ -90,10 +116,11 @@ export class OwnedGrabEngine implements GrabEngine {
         try {await part?.close();} catch (caught) {error = caught; result = undefined; this.failClosed(caught);}
         current.attempts.delete(attempt);
       }
+      if (attempt.want === 'reset' && !current.attempts.size) this.grants.delete(key);
       if (attempt.want === 'cancel' || attempt.want === 'reset') return;
       if (attempt.want === 'pause' && !error) {this.emit({key, state: 'paused', ...latest}); return;}
       if (attempt.want === 'pause' && (error as Error)?.name === 'AbortError') {this.emit({key, state: 'paused', ...latest}); return;}
-      if (result && !error) {this.emit({key, state: 'done', ...result}); return;}
+      if (result && !error) {this.grants.delete(key); this.emit({key, state: 'done', ...result}); return;}
       this.emit({key, state: 'failed', ...latest, gone: true, error: 'The file could not be downloaded or protected.'});
     });
   }

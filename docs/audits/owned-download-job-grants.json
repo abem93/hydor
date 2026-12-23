@@ -1,0 +1,28 @@
+{
+  "status": "mac-targeted-verified",
+  "parentCommit": "87affcb156f7c5db5c1cfb2d461577ef681aa62d",
+  "sourceFiles": {
+    "server/browser/owned-grab-engine.ts": "b9cadead2cd485143d85b684cc0d2932925d60577f484333e0023d60db9f65b9",
+    "server/browser/owned-grab-engine-test.ts": "84ed75bc4d8355c148595b5a7574e266171a3eaf7cc250c5ac5ebf897c7fcf2c",
+    "server/browser/owned-grab-integration-test.ts": "8a81ce9b013197e8d7d6abc553b74e4968944683aee8f1c98900a1fb3648c97e"
+  },
+  "before": "/tmp/hydor-check-guxtyibm/run.log",
+  "after": {
+    "log": "/tmp/hydor-check-ztj8ary2/run.log",
+    "types": true,
+    "passed": 4
+  },
+  "verified": [
+    "exact part grant captured before scheduler order returns",
+    "same grant retained across pause/resume and delayed close",
+    "job can be removed from generated database before close and deletion still waits for close",
+    "denied grants open no writer; denied cancellation queue settles"
+  ],
+  "remaining": [
+    "clean-source Linux acceptance",
+    "production route/scanner/prober integration",
+    "legacy parts and final filename parity",
+    "fresh native packaging and full release gates"
+  ],
+  "installedOrLiveDataChanged": false
+}

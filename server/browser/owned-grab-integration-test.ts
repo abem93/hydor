@@ -15,16 +15,24 @@ let release!: () => void; const gate = new Promise<void>(r => {release = r;});
 let grant: PreparedGrabPart | undefined, file = '', received = 0, fatal = 0;
 const engine = Object.assign(new OwnedGrabEngine({
   request: async (_url, o) => new Response(new ReadableStream({start(controller) {controller.enqueue(Buffer.from('generated')); o.signal!.addEventListener('abort', () => controller.error(new DOMException('Stopped', 'AbortError')), {once: true});}})),
-  open: async (order, signal) => {file = order.file!; grant = prepareGrabPart(order, directory, async () => {}); const part = await grant.open(signal); return {...part, close: async () => {await gate; await part.close();}};},
-  discard: async () => {await grant?.discard();}, ask: async () => ({status: 200}), fatal: () => {fatal++;},
+  prepare: order => {
+    const row = db.prepare('select key, part, state from browser_grab_items where key = ?').get(order.key) as {key: string; part: string; state: string} | undefined;
+    assert(row && row.part === order.file && row.state === 'running', 'Capture only the exact live job row');
+    file = order.file!; grant = prepareGrabPart(order, directory, async () => {});
+    const prepared = grant;
+    return {open: async signal => {const part = await prepared.open(signal); return {...part, close: async () => {await gate; await part.close();}};}, discard: () => prepared.discard()};
+  }, ask: async () => ({status: 200}), fatal: () => {fatal++;},
 }), {discardsParts: true});
 engine.listen(value => {received = value.received ?? received;});
 const jobs = new Grabber(db, engine, {free: () => 1024 ** 3});
 try {
   const job = jobs.create({page: {url: 'https://generated.example/page', title: 'Generated', host: 'generated.example'}, space: null, dir: directory, files: [{url: 'https://generated.example/file', name: 'generated.bin', program: false}]});
+  assert(grant, 'The exact job must grant its part before the scheduler can clear or remove its row');
   const end = Date.now() + 5000; while (!received) {assert(Date.now() < end, 'Generated transfer progress required'); await new Promise(r => setTimeout(r, 5));}
   jobs.stop(job.id);
   assert(fs.existsSync(file), 'The scheduler must leave part deletion to the owning engine until its writer closes');
-  release(); await engine.settled(); assert(!fs.existsSync(file)); assert.equal(fatal, 0); assert.equal(jobs.get(job.id).state, 'stopped');
+  assert.equal(jobs.get(job.id).state, 'stopped');
+  jobs.remove(job.id); assert.throws(() => jobs.get(job.id), /No such/);
+  release(); await engine.settled(); assert(!fs.existsSync(file)); assert.equal(fatal, 0);
 } finally {release(); engine.order({op: 'reset'}); await engine.settled(); jobs.close(); db.close(); fs.rmSync(root, {recursive: true, force: true});}
 console.log('PASS owned scheduler integration: stopped jobs retain the part until its live writer closes, then the authorized engine removes it.');
