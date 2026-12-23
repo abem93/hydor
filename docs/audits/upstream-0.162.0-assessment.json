@@ -337,9 +337,11 @@
         "web/src/lib/activity.ts",
         "web/src/lib/store.ts"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-with-fork-adaptations",
+      "evidence": [
+        "docs/audits/upstream-session-completion-review.json"
+      ],
+      "reason": "Retain shared backend/UI completion accounting through open commands, queued-turn handoff and child-report delivery. Reporting uses counted begin/end ownership across transcript delay and overlapping reports. Held queues, reset-time waits and scheduled future messages do not count as automatic continuation. Recheck before completion notice."
     },
     {
       "commit": "8ca9b501779d9474fda3a4531def1b3e42be6faf",
@@ -2710,5 +2712,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 25
+  "runtimeCommitReviewsRemaining": 24
 }

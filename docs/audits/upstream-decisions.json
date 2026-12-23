@@ -227,6 +227,48 @@
         "/tmp/hydor-check-0of61bow/run.log"
       ],
       "remaining": "All other runtime, image and documentation hunks in this upstream commit remain pending. Fresh clean-source native acceptance of on-demand startup is required."
+    },
+    {
+      "commit": "3f0a9b0e67dd20aec492599b9ab9d2da2b206483",
+      "disposition": "retain-with-fork-adaptations",
+      "scope": [
+        "README.md",
+        "docs/features.md",
+        "docs/guide/02-sessions.md",
+        "docs/guide/de/02-sessions.md",
+        "docs/guide/el/02-sessions.md",
+        "docs/guide/es/02-sessions.md",
+        "docs/guide/fr/02-sessions.md",
+        "docs/guide/ja/02-sessions.md",
+        "docs/guide/pt/02-sessions.md",
+        "docs/guide/zh/02-sessions.md",
+        "server/agents/codex-commands-test.ts",
+        "server/agents/codex.ts",
+        "server/children/children-test.ts",
+        "server/children/dependencies-test.ts",
+        "server/children/dependencies.ts",
+        "server/children/family.ts",
+        "server/children/index.ts",
+        "server/jobs/jobs-test.ts",
+        "server/sessions-limit-test.ts",
+        "server/sessions-memory-test.ts",
+        "server/sessions-turnend-test.ts",
+        "server/sessions.ts",
+        "server/swarm/swarm-test.ts",
+        "shared/session-dependencies.ts",
+        "shared/types.ts",
+        "web/src/features/sessions/groups.ts",
+        "web/src/features/workspace/handoffs-test.ts",
+        "web/src/lib/activity-test.ts",
+        "web/src/lib/activity.ts",
+        "web/src/lib/store.ts"
+      ],
+      "reason": "Retain shared backend/UI completion accounting through open commands, queued-turn handoff and child-report delivery. Reporting uses counted begin/end ownership across transcript delay and overlapping reports. Held queues, reset-time waits and scheduled future messages do not count as automatic continuation. Recheck before completion notice.",
+      "evidence": [
+        "docs/audits/upstream-session-completion-review.json",
+        "/tmp/hydor-check-us22r0wt/run.log"
+      ],
+      "remaining": "Later Team/Plans retirement and actual provider acceptance remain separate."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "status": "component-verified-native-after-pending",
+  "status": "native-package-verified",
   "parentCommit": "7a8c2a7e130c5b9f9df22b21377e53dc21034858",
   "upstreamCommit": "cba5538d2ff7de392b5517ee48d9fe5d610c0ecf",
   "scope": "startup preload only; remainder of original commit remains pending",
@@ -21,7 +21,12 @@
     "componentAfter": "/tmp/hydor-check-0of61bow/run.log",
     "types": true,
     "passed": 12,
-    "nativeAfter": "pending fresh clean-source package"
+    "nativeAfter": "/private/tmp/hydor-native-downloads-jBMON7/proof.json",
+    "package": "/tmp/hydor-source-proof-3cadab57.json",
+    "workspace": "/private/tmp/hydor-native-workspace-jqIHb6/proof.json",
+    "finalComponent": "/tmp/hydor-check-dq89varz/run.log",
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/browser-on-demand-3cadab57",
+    "checksummedArtifacts": 21
   },
   "preserved": [
     "Original Electron preload",
@@ -29,5 +34,6 @@
     "Separate per-session QA browser"
   ],
   "installedAppChanged": false,
-  "liveHandoff": false
+  "liveHandoff": false,
+  "sourceCommit": "3cadab577b51abb11136b66ce9250bf11afdddf3"
 }

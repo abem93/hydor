@@ -1,0 +1,50 @@
+{
+  "status": "reviewed-retain-with-existing-fork-adaptations",
+  "sourceCommit": "3cadab577b51abb11136b66ce9250bf11afdddf3",
+  "upstreamCommit": "3f0a9b0e67dd20aec492599b9ab9d2da2b206483",
+  "readScope": "Complete original runtime, tests, README/features and all eight session-guide changes; no binary hunks in this commit. Current report accounting, queue/delivery state, notification recheck and fork differences inspected.",
+  "sourceFiles": {
+    "server/agents/codex-commands-test.ts": "f8ab3c6c01bdd1f642b0e27f2c20f693859e2e0c2c5a55e1dd809358e5b1c3b6",
+    "server/agents/codex.ts": "2d0c7b1df015d0c3b01eaa5b7c03d1b6483fa56cec09056fdd5a754a8765156f",
+    "server/children/children-test.ts": "00bfa907d09dc45054e225426a9188d5d1bc9ffd62123f70cb00a6cc5505b1c6",
+    "server/children/dependencies-test.ts": "3134d7d8b80ceea794032acb16d7579998d86b724267907b3c28713f7d78dd3a",
+    "server/children/dependencies.ts": "56f376e85849e3748bc71935e1532830431218a92ba1c8b14f31f6bc514aee6b",
+    "server/children/family.ts": "7b0da7d9688775f7ae41217420d61eb73d44a512e2436c302b9f50f23cecc1f5",
+    "server/children/index.ts": "af4505d577a959c86ce4ab9aaeea7a0486bf25206080e1ed415ae85ded241852",
+    "server/jobs/jobs-test.ts": "ae40c54fe22cb3a9a2866bc225ff26cec0805ec45891819609f4fc71a2b66ded",
+    "server/sessions-limit-test.ts": "d8507d2d4f37c2392945be308d97ca768326f739bf66861683c006d221a69467",
+    "server/sessions-memory-test.ts": "01c7a1c523af9fd255e782b9bd68c6820153c6452e23f68773b9ec595fb742aa",
+    "server/sessions-turnend-test.ts": "ac9405a67470329be6fc0cace6b1c61f59dfaae13de2352ccf47b7443731d405",
+    "server/sessions.ts": "7d6246309210256d520483a0c93b52475edbf9615533560725745da111ea5a16",
+    "server/swarm/swarm-test.ts": "e1093287ca80ea745d43062195b15879ee81dfcb0c6db4d0fa0d057c905d2c64",
+    "shared/session-dependencies.ts": "4caf19e11e95bd53696c4abd177442c1f4517c0e4741a703b01a817e11585b2b",
+    "shared/types.ts": "abbc8f7ac1429022ec6158203fadc4346406cafea1d22741e681780ef390bf3d",
+    "web/src/features/sessions/groups.ts": "4741839e5882e4233159ca625da11d5237771922c2ca94655626f079c6fa729c",
+    "web/src/lib/activity-test.ts": "b9cbd60675328ea8a08020b1048a5988681ec5a864ea21a30036d24eeb314c42",
+    "web/src/lib/activity.ts": "132d3ba38b69214c836d9606d44b941fe66e01a730e748d8e4d490fd8d59a594",
+    "web/src/lib/store.ts": "a712f05c35d0a7137b8ce048f218fef859ef9288f01ae07bf4a85a8233f6949a"
+  },
+  "decision": "Retain shared backend/UI completion accounting through open commands, queued-turn handoff and child-report delivery. Reporting uses counted begin/end ownership across transcript delay and overlapping reports. Held queues, reset-time waits and scheduled future messages do not count as automatic continuation. Recheck before completion notice.",
+  "forkAdaptations": [
+    "Existing sidebar task/internal roles and scheduled filter preserved",
+    "Existing background-task guard retained for waiting states",
+    "Previously verified adapter turn-order fixes and open-command regressions retained"
+  ],
+  "removedHistoricalTest": {
+    "path": "web/src/features/workspace/handoffs-test.ts",
+    "removedBy": "6e1d16657",
+    "reason": "Team/Plans workspace retired in a later upstream commit; not a current test target. Its removal belongs to that separate pending review.",
+    "initialSelectorLog": "/tmp/hydor-check-_gg4vmfw/run.log"
+  },
+  "evidence": {
+    "currentComponent": "/tmp/hydor-check-us22r0wt/run.log",
+    "types": true,
+    "passed": 11,
+    "nativeWorkspace": "/private/tmp/hydor-native-workspace-jqIHb6/proof.json"
+  },
+  "remaining": [
+    "Actual provider-delivery acceptance is not established by generated fixtures",
+    "Later Team/Plans retirement and remaining upstream commits require separate review"
+  ],
+  "liveDataChanged": false
+}
