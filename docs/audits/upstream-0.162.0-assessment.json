@@ -2708,9 +2708,12 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain",
+      "evidence": [
+        "docs/audits/upstream-experiment-redesign-review.json",
+        "docs/audits/native-experiment-navigation.json"
+      ],
+      "reason": "Retain the shared Experiments redesign: status counts follow visible rows, List and Table remain available, full experiment lineage stays reachable, Findings and Reproducibility get explicit sections, and responsive rows stack. These React changes apply to Tauri/WebKit; the server changes only navigation descriptions and preserve existing execution, GPU budget and approval boundaries."
     },
     {
       "commit": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
@@ -2733,5 +2736,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 15
+  "runtimeCommitReviewsRemaining": 14
 }

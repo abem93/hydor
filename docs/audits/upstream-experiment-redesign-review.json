@@ -1,0 +1,502 @@
+{
+  "status": "shared-runtime-source-reviewed",
+  "upstreamCommit": "15f94a3a75c791b941949822e7aea2a50e7619db",
+  "sourceBase": "2244d894e7b29f249fc439d651a658722e0d7244",
+  "originalFiles": 56,
+  "codeFiles": 20,
+  "disposition": "retain",
+  "reason": "Retain the shared Experiments redesign: status counts follow visible rows, List and Table remain available, full experiment lineage stays reachable, Findings and Reproducibility get explicit sections, and responsive rows stack. These React changes apply to Tauri/WebKit; the server changes only navigation descriptions and preserve existing execution, GPU budget and approval boundaries.",
+  "sourceFiles": {
+    "README.md": {
+      "upstreamSha256": "df9ac4247aae0346cb127fe3ad3c930e1cd46e490cdfd343e8467048a36e8bf0",
+      "currentSha256": "cad5250c16d086bd6bba42c35ca2a1278b95544c45c5062697a272992a20fca4"
+    },
+    "docs/features.md": {
+      "upstreamSha256": "de0d2ee1e02845cdb3cc13bde2975f1256a573d7d0df411b2638e295b79178c2",
+      "currentSha256": "e95b4d84a5294ef0d418d269bd7eaf78f60fcbd92b2db55d76bcb011aeb289e5"
+    },
+    "docs/guide/24-experiments.md": {
+      "upstreamSha256": "58694fb68b10112c1ac102a8abfa8e061f35ca100553465e5feeedab16a6c40d",
+      "currentSha256": "02cf7feb42382f3571ed66961a9d174e8a92ea3dcb1ccdcaed8ac63d2ea3c409"
+    },
+    "docs/guide/de/24-experiments.md": {
+      "upstreamSha256": "43c35e4d5db3378abd2a6a7d346944a00f9976d214fdcc2726bb25d6c099916c",
+      "currentSha256": "469943b89e5aa2a27231f60fe4e28a8475040b57f2fe92a595f0e36ca94aacd5"
+    },
+    "docs/guide/el/24-experiments.md": {
+      "upstreamSha256": "8414996ed5dbceba956a0fb8494c600f23a497312396d0d377d922148e7c5358",
+      "currentSha256": "0a4ddf8147dc700fdef7ae3b0a0bd899325f813f36d8e5f7f7827c350217be44"
+    },
+    "docs/guide/es/24-experiments.md": {
+      "upstreamSha256": "b5be3e5fa76d784e95e102b8c04a6fab40b9851d018dd4fe05902e862678b420",
+      "currentSha256": "7dda8ab7cc23130b9a40648e7a1d6d14ebdd4b99fedc9e4ee9e102b20295425d"
+    },
+    "docs/guide/fr/24-experiments.md": {
+      "upstreamSha256": "e98feccb3eb6cc8c57ed4ff65b5bb7044f22820ff84be3526c4be9c1e217d268",
+      "currentSha256": "73ba441d2ba3388ac146c0216927b125cd84eb19f0de5d4bc235539989041c25"
+    },
+    "docs/guide/images/experiments-evaluation-light.webp": {
+      "upstreamSha256": "4752e0ff26de59b201fbab20c3be484d5392d4074f896d7db1cfcd6657d795f6",
+      "currentSha256": "4752e0ff26de59b201fbab20c3be484d5392d4074f896d7db1cfcd6657d795f6"
+    },
+    "docs/guide/images/experiments-evaluation.webp": {
+      "upstreamSha256": "7eaf9a776327bdf71e086925ee257b0d050970137a05bedc42a558aee8bdb98d",
+      "currentSha256": "7eaf9a776327bdf71e086925ee257b0d050970137a05bedc42a558aee8bdb98d"
+    },
+    "docs/guide/images/experiments-evolve-light.webp": {
+      "upstreamSha256": "faff6085f331aa9dc3f88bac0d5ab5217c638ffd0923602e2afddd5d6f898ce3",
+      "currentSha256": "faff6085f331aa9dc3f88bac0d5ab5217c638ffd0923602e2afddd5d6f898ce3"
+    },
+    "docs/guide/images/experiments-evolve.webp": {
+      "upstreamSha256": "4152cdf03595a8cfa10620af17ba67451851e805dd027a82f59dea6bf474f0c1",
+      "currentSha256": "4152cdf03595a8cfa10620af17ba67451851e805dd027a82f59dea6bf474f0c1"
+    },
+    "docs/guide/images/experiments-hyperparameters-light.webp": {
+      "upstreamSha256": "96ab2586d336b8784662fd009bdf6074910e5d19fb023c72afc751fc46e152f8",
+      "currentSha256": "96ab2586d336b8784662fd009bdf6074910e5d19fb023c72afc751fc46e152f8"
+    },
+    "docs/guide/images/experiments-hyperparameters.webp": {
+      "upstreamSha256": "4e681a78755249f723d6f4cb9f922d1a4ea74d0e60774992c1002dcb079ff003",
+      "currentSha256": "4e681a78755249f723d6f4cb9f922d1a4ea74d0e60774992c1002dcb079ff003"
+    },
+    "docs/guide/images/experiments-light.webp": {
+      "upstreamSha256": "36881d18982f82b7cd36f4463c7092078e9d1dc86fd9d21f6d3cc425ed700a28",
+      "currentSha256": "36881d18982f82b7cd36f4463c7092078e9d1dc86fd9d21f6d3cc425ed700a28"
+    },
+    "docs/guide/images/experiments-overview-light.webp": {
+      "upstreamSha256": "a0e99c203523a99432d7b9a2b37f43d2c51fbef0c188f4ccf061093053050dea",
+      "currentSha256": "a0e99c203523a99432d7b9a2b37f43d2c51fbef0c188f4ccf061093053050dea"
+    },
+    "docs/guide/images/experiments-overview.webp": {
+      "upstreamSha256": "a2797a85e3888fb67896cadd991ae769a4c00fd85fb26384cf861382a7800834",
+      "currentSha256": "a2797a85e3888fb67896cadd991ae769a4c00fd85fb26384cf861382a7800834"
+    },
+    "docs/guide/images/experiments-run-light.webp": {
+      "upstreamSha256": "002a87d1c97fba970650c19321e8114485cdc2c3b15061c8348947679b31c790",
+      "currentSha256": "002a87d1c97fba970650c19321e8114485cdc2c3b15061c8348947679b31c790"
+    },
+    "docs/guide/images/experiments-run-record-light.webp": {
+      "upstreamSha256": "0b91231053ee450d16b863aded552d9e09de4d9693d1b4a58e5cb8c23a4d5122",
+      "currentSha256": "0b91231053ee450d16b863aded552d9e09de4d9693d1b4a58e5cb8c23a4d5122"
+    },
+    "docs/guide/images/experiments-run-record.webp": {
+      "upstreamSha256": "78be43f9f71d74a4a8f0add04ad065ca64a8484526539c8947a18d8a1789b254",
+      "currentSha256": "78be43f9f71d74a4a8f0add04ad065ca64a8484526539c8947a18d8a1789b254"
+    },
+    "docs/guide/images/experiments-run.webp": {
+      "upstreamSha256": "27da712cbbe6af2cf0e660c549dd985226d4d2b0aefa1e889ab96be1e2c43b6b",
+      "currentSha256": "27da712cbbe6af2cf0e660c549dd985226d4d2b0aefa1e889ab96be1e2c43b6b"
+    },
+    "docs/guide/images/experiments-runs-light.webp": {
+      "upstreamSha256": "0cec2208279330c932995688ca4095b62578cef8c3aff42036de4af03bd1b7e1",
+      "currentSha256": "0cec2208279330c932995688ca4095b62578cef8c3aff42036de4af03bd1b7e1"
+    },
+    "docs/guide/images/experiments-runs.webp": {
+      "upstreamSha256": "7a14ae6692deff4e8655b6e3385ca20e55977213603a819b27322cf598e7ba5a",
+      "currentSha256": "7a14ae6692deff4e8655b6e3385ca20e55977213603a819b27322cf598e7ba5a"
+    },
+    "docs/guide/images/experiments.webp": {
+      "upstreamSha256": "d4e0e19ac64c8f46afe26bdedb4536706738907f005e04fd8db403b0219a8943",
+      "currentSha256": "d4e0e19ac64c8f46afe26bdedb4536706738907f005e04fd8db403b0219a8943"
+    },
+    "docs/guide/ja/24-experiments.md": {
+      "upstreamSha256": "5207cf3e3601c7b1d6cd3690a10b9ccfaedd788eb61bcfae02c9969fb814ba7f",
+      "currentSha256": "eb3b211355cf72ec191914c8979d2a0bcba5306c9864692ca9f9865d46bbdaf6"
+    },
+    "docs/guide/pt/24-experiments.md": {
+      "upstreamSha256": "94f99c451f4faed35688efb91e5e6ca0ed65d5ca53902b4e12fd5a0f36faf337",
+      "currentSha256": "fa3c9ef8b6437925c87b4cfc67956c55de1da67e2eaabea4c0570a1e189b5bfb"
+    },
+    "docs/guide/zh/24-experiments.md": {
+      "upstreamSha256": "6b63e98cd422a2bb1a2d342d16e8d61d1c62abedce0cdc32d5286117b427ec6c",
+      "currentSha256": "5c1dad7a963174fe8819b8a7aa35b84244d630d5b6bb7978f070794df6d94c52"
+    },
+    "docs/media/readme-experiments.webp": {
+      "upstreamSha256": "989af8db8286529d1eb947efcacfaf762a195d8cc1b035a672ece0ccddcbeb76",
+      "currentSha256": "989af8db8286529d1eb947efcacfaf762a195d8cc1b035a672ece0ccddcbeb76"
+    },
+    "scripts/guide-shots/topics/experiments.mjs": {
+      "upstreamSha256": "f3e9b206b908a8bc11afd4b8ed06e22c99bd9c83af881a628f8f9b1dfec7f993",
+      "currentSha256": "f3e9b206b908a8bc11afd4b8ed06e22c99bd9c83af881a628f8f9b1dfec7f993"
+    },
+    "server/experiments/tools.ts": {
+      "upstreamSha256": "a6637c907b53568b3a15975a8fa1c4d4992ad1b5ca15f1fe0a27bc0ef79732fd",
+      "currentSha256": "e043451c45e8ab72bd71a310eff3fc2492fdb386ffed319052e2649dda759dd5"
+    },
+    "server/find/shipped-vectors.json": {
+      "upstreamSha256": "94fc21fcc389a9c57f7a8a6f43854ec7bcf18e1bf7330c88ea030403364b15f3",
+      "currentSha256": "bcb7eb7d52c11b30287e7c4973ef54c922dad17f60e1212e96df61b81da177cf"
+    },
+    "shared/find-catalog.ts": {
+      "upstreamSha256": "bd642d7e9abd9227e3d78a12b8596630b08de8bbcb03b61150ba9f7dab172406",
+      "currentSha256": "f1552e7fc660dca11c51fc1beee77acd32a3224dabf1b46add6010451bc1b4cd"
+    },
+    "web/src/features/experiments/Experiment.tsx": {
+      "upstreamSha256": "ded97a23e9c8bcdbbc5bb2010cae6afd0de3f5c30fbca92524eae55bacfaafd4",
+      "currentSha256": "ded97a23e9c8bcdbbc5bb2010cae6afd0de3f5c30fbca92524eae55bacfaafd4"
+    },
+    "web/src/features/experiments/ExperimentsPage.tsx": {
+      "upstreamSha256": "4d32d55a7c772926a7c9c4e2f31d93776f2fbed5f73053bb3c0e8ec68fcc2761",
+      "currentSha256": "4d32d55a7c772926a7c9c4e2f31d93776f2fbed5f73053bb3c0e8ec68fcc2761"
+    },
+    "web/src/features/experiments/Findings.tsx": {
+      "upstreamSha256": "56aa07ff97e746fa5995c25c312c2ff29adb3a43162ea5f77ae5a93bafd7d027",
+      "currentSha256": "56aa07ff97e746fa5995c25c312c2ff29adb3a43162ea5f77ae5a93bafd7d027"
+    },
+    "web/src/features/experiments/Home.tsx": {
+      "upstreamSha256": "8d9f8b210d00cf6e024bf1ab8e8b702a8fa8307c034d70a97dcb271e394c39db",
+      "currentSha256": "8d9f8b210d00cf6e024bf1ab8e8b702a8fa8307c034d70a97dcb271e394c39db"
+    },
+    "web/src/features/experiments/OverviewRun.css": {
+      "upstreamSha256": "76edbdad581a4a96214d324f5c3482cae36c9d8e2b3c01da089abbf19e8e7ae2",
+      "currentSha256": "76edbdad581a4a96214d324f5c3482cae36c9d8e2b3c01da089abbf19e8e7ae2"
+    },
+    "web/src/features/experiments/OverviewRun.tsx": {
+      "upstreamSha256": "2ff904e1d07440288953cfd04c71989e67229f058ac634c91106476f8693363a",
+      "currentSha256": "2ff904e1d07440288953cfd04c71989e67229f058ac634c91106476f8693363a"
+    },
+    "web/src/features/experiments/RunOverview.css": {
+      "upstreamSha256": "d6281fcbf6cde600b2ee3b3fa93f55388a31ea4e50db3bae4fa999d277eb6e23",
+      "currentSha256": "d6281fcbf6cde600b2ee3b3fa93f55388a31ea4e50db3bae4fa999d277eb6e23"
+    },
+    "web/src/features/experiments/RunOverview.tsx": {
+      "upstreamSha256": "bf8c4b721c78b1b24825ee40988ca7ff24215dbb5375c9fe674656f8c7c29ca8",
+      "currentSha256": "bf8c4b721c78b1b24825ee40988ca7ff24215dbb5375c9fe674656f8c7c29ca8"
+    },
+    "web/src/features/experiments/RunView.tsx": {
+      "upstreamSha256": "2e14e7e33160ec1fd3d24dc9a92bd9e147c122fc8ba77dcd42dae758242b2912",
+      "currentSha256": "2e14e7e33160ec1fd3d24dc9a92bd9e147c122fc8ba77dcd42dae758242b2912"
+    },
+    "web/src/features/experiments/RunsTable.css": {
+      "upstreamSha256": "86b433898641a9d3a20c3edaa1cbe705d1690c74fba73c38a9e4b07fe67dfaa7",
+      "currentSha256": "86b433898641a9d3a20c3edaa1cbe705d1690c74fba73c38a9e4b07fe67dfaa7"
+    },
+    "web/src/features/experiments/RunsTable.tsx": {
+      "upstreamSha256": "ed9d90dcca70d3677b46c3a80f295d5e942e32f2a89b0d2ab0a93d9135d306a3",
+      "currentSha256": "ed9d90dcca70d3677b46c3a80f295d5e942e32f2a89b0d2ab0a93d9135d306a3"
+    },
+    "web/src/features/experiments/Sidebar.tsx": {
+      "upstreamSha256": "b9c85ad6b4d28f4b16ce2f6c00b17695fa6cdf94eac7e31ccac056db6d6c16b3",
+      "currentSha256": "b9c85ad6b4d28f4b16ce2f6c00b17695fa6cdf94eac7e31ccac056db6d6c16b3"
+    },
+    "web/src/features/experiments/api.ts": {
+      "upstreamSha256": "45b45d73fd71b496972e7a80219546fd98b753335c609c521e5e2f7bad9a491b",
+      "currentSha256": "45b45d73fd71b496972e7a80219546fd98b753335c609c521e5e2f7bad9a491b"
+    },
+    "web/src/features/experiments/lineage-test.ts": {
+      "upstreamSha256": "b96c71bb59c0dd7df986f62c2428176a159c2427f0020281bed557a25c8059ae",
+      "currentSha256": "b96c71bb59c0dd7df986f62c2428176a159c2427f0020281bed557a25c8059ae"
+    },
+    "web/src/features/experiments/lineage.ts": {
+      "upstreamSha256": "6a543ce26763ace10e06de7654a6623ebef3e662bc965b9df9e82c9a7b5db5fb",
+      "currentSha256": "6a543ce26763ace10e06de7654a6623ebef3e662bc965b9df9e82c9a7b5db5fb"
+    },
+    "web/src/features/experiments/runList-test.ts": {
+      "upstreamSha256": "0d0d44f9eccc1a13c439077b3ed0f70373572f0cdadc7f5cc90213e2af1a1b95",
+      "currentSha256": "0d0d44f9eccc1a13c439077b3ed0f70373572f0cdadc7f5cc90213e2af1a1b95"
+    },
+    "web/src/features/experiments/runList.ts": {
+      "upstreamSha256": "dc5bb59eec777a7fcdef89410c8ce7e072822fc3d52eca36d9e811f6059b97cf",
+      "currentSha256": "dc5bb59eec777a7fcdef89410c8ce7e072822fc3d52eca36d9e811f6059b97cf"
+    },
+    "web/src/i18n/de.json": {
+      "upstreamSha256": "e868b597654e6379cdfd8a45535dace7d3b1ca31c2a2693049dbc5aca9d5c77d",
+      "currentSha256": "b37fe389ef8f500bb2e14ca5361d5dc719d470a61a2e6f451d81653fee921696"
+    },
+    "web/src/i18n/el.json": {
+      "upstreamSha256": "cddc7aff74acbfbef1c25015e3697f1a0e2f62693b12e08e8ef3e5a9c1512631",
+      "currentSha256": "e810deaffff36b7aaebc20ae5310ab344a5758b10ac026c9de55e5a96ec13501"
+    },
+    "web/src/i18n/es.json": {
+      "upstreamSha256": "0f4a0cc3eb5006284b08701a45e89356f1eb1c0067048c142e8e7b4be099ab68",
+      "currentSha256": "167715fd10d0030e0e4c8896215d19f691d5ebf949b9b763e26aa27a28b756e4"
+    },
+    "web/src/i18n/fr.json": {
+      "upstreamSha256": "37a4043c0780e30339104155c5e9d0f5b204f9f93918d8d1f17839d14da1241a",
+      "currentSha256": "e1b789cf05609492110ca36ce8ad8a07b0c31dee97e1251c242cf8ef5f0a47e0"
+    },
+    "web/src/i18n/ja.json": {
+      "upstreamSha256": "23067f6d718f71cdc154396dc0f349f2b0c10d2043d5c628b3a73f4df466ae63",
+      "currentSha256": "9a5199f35c4076cd441b671629025e37c79958d8060ac0ae8e07c01913189b46"
+    },
+    "web/src/i18n/pt.json": {
+      "upstreamSha256": "d99514ee5d322c02764fe83cc05096a2cb5976f12b7f7285d6e6ef595bcbec7f",
+      "currentSha256": "5e8324357b9b1f10d2802fbb940a38bbe792721eb037733c094f65787862789a"
+    },
+    "web/src/i18n/strings.json": {
+      "upstreamSha256": "0b0855c32b0cf766b13cff22825b6cd15232f26bd0b5ddcfc04421cd1a74f22e",
+      "currentSha256": "169d903a7467d39c94f03fd9310428f6497f2c28a8c82a1a7f65e6ba9dedc1e5"
+    },
+    "web/src/i18n/zh.json": {
+      "upstreamSha256": "e1b49378b4cb67e4b49a603171f19f25d23031e6acda8f26d5dc436b34f5ffad",
+      "currentSha256": "e70cecc06987af80ed453b8c35ff09e1ffaf359c3049e2fae55f4cc79b501c3f"
+    }
+  },
+  "reviewScope": [
+    "Complete original runtime, styles and regression diffs; current keyed experiment remount and reproducibility section inspected",
+    "English feature/guide changes and guide-shot/catalog tooling",
+    "Seven translated guide structures, added catalog-string placeholders, vector metadata and all17 image formats/dimensions; three representative images visually inspected"
+  ],
+  "findings": [
+    "Iterative lineage walk limits indentation without dropping descendants and prevents cycles/repeated groups",
+    "Status counts share a bucket function with visible-row filters and respect search/archive/earlier-attempt pools",
+    "List metric-series requests are bounded to24 rows; table column and sort controls stay separate",
+    "Finding text remains escaped React text; parent navigation and suggestion links open existing routes without starting work",
+    "Notes expand in place, indeterminate selection moves to layout effect, responsive table labels and focus outlines remain available",
+    "Held-run controls and code/environment information remain behind existing user actions; no new native privilege or server job action added"
+  ],
+  "validation": {
+    "currentCheck": "/tmp/hydor-check-p7ju1_tg/run.log",
+    "currentSuites": 8,
+    "native": "docs/audits/native-experiment-navigation.json",
+    "historicalFullLinuxProof": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/full-regression-c7de6b5d/linux-proof.json",
+    "historicalFullLinuxSuites": 792,
+    "historicalSource": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
+    "all20OriginalCodeFilesUnchangedSinceFullRun": true
+  },
+  "assets": {
+    "uiAdded": 1,
+    "uiRemoved": 2,
+    "languages": {
+      "de": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "el": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "es": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "fr": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "ja": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "pt": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "zh": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      }
+    },
+    "guide": {
+      "de": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh": {
+        "headingCount": 85,
+        "englishHeadingCount": 85,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      }
+    },
+    "images": {
+      "docs/guide/images/experiments-evaluation-light.webp": {
+        "bytes": 57366,
+        "sha256": "4752e0ff26de59b201fbab20c3be484d5392d4074f896d7db1cfcd6657d795f6",
+        "size": [
+          1600,
+          906
+        ]
+      },
+      "docs/guide/images/experiments-evaluation.webp": {
+        "bytes": 54948,
+        "sha256": "7eaf9a776327bdf71e086925ee257b0d050970137a05bedc42a558aee8bdb98d",
+        "size": [
+          1600,
+          906
+        ]
+      },
+      "docs/guide/images/experiments-evolve-light.webp": {
+        "bytes": 108918,
+        "sha256": "faff6085f331aa9dc3f88bac0d5ab5217c638ffd0923602e2afddd5d6f898ce3",
+        "size": [
+          1600,
+          1438
+        ]
+      },
+      "docs/guide/images/experiments-evolve.webp": {
+        "bytes": 103568,
+        "sha256": "4152cdf03595a8cfa10620af17ba67451851e805dd027a82f59dea6bf474f0c1",
+        "size": [
+          1600,
+          1438
+        ]
+      },
+      "docs/guide/images/experiments-hyperparameters-light.webp": {
+        "bytes": 76228,
+        "sha256": "96ab2586d336b8784662fd009bdf6074910e5d19fb023c72afc751fc46e152f8",
+        "size": [
+          1600,
+          1229
+        ]
+      },
+      "docs/guide/images/experiments-hyperparameters.webp": {
+        "bytes": 72834,
+        "sha256": "4e681a78755249f723d6f4cb9f922d1a4ea74d0e60774992c1002dcb079ff003",
+        "size": [
+          1600,
+          1229
+        ]
+      },
+      "docs/guide/images/experiments-light.webp": {
+        "bytes": 82884,
+        "sha256": "36881d18982f82b7cd36f4463c7092078e9d1dc86fd9d21f6d3cc425ed700a28",
+        "size": [
+          1600,
+          1124
+        ]
+      },
+      "docs/guide/images/experiments-overview-light.webp": {
+        "bytes": 77152,
+        "sha256": "a0e99c203523a99432d7b9a2b37f43d2c51fbef0c188f4ccf061093053050dea",
+        "size": [
+          1600,
+          993
+        ]
+      },
+      "docs/guide/images/experiments-overview.webp": {
+        "bytes": 74322,
+        "sha256": "a2797a85e3888fb67896cadd991ae769a4c00fd85fb26384cf861382a7800834",
+        "size": [
+          1600,
+          993
+        ]
+      },
+      "docs/guide/images/experiments-run-light.webp": {
+        "bytes": 70970,
+        "sha256": "002a87d1c97fba970650c19321e8114485cdc2c3b15061c8348947679b31c790",
+        "size": [
+          1600,
+          1176
+        ]
+      },
+      "docs/guide/images/experiments-run-record-light.webp": {
+        "bytes": 34874,
+        "sha256": "0b91231053ee450d16b863aded552d9e09de4d9693d1b4a58e5cb8c23a4d5122",
+        "size": [
+          712,
+          1242
+        ]
+      },
+      "docs/guide/images/experiments-run-record.webp": {
+        "bytes": 29718,
+        "sha256": "78be43f9f71d74a4a8f0add04ad065ca64a8484526539c8947a18d8a1789b254",
+        "size": [
+          712,
+          1242
+        ]
+      },
+      "docs/guide/images/experiments-run.webp": {
+        "bytes": 66646,
+        "sha256": "27da712cbbe6af2cf0e660c549dd985226d4d2b0aefa1e889ab96be1e2c43b6b",
+        "size": [
+          1600,
+          1176
+        ]
+      },
+      "docs/guide/images/experiments-runs-light.webp": {
+        "bytes": 65040,
+        "sha256": "0cec2208279330c932995688ca4095b62578cef8c3aff42036de4af03bd1b7e1",
+        "size": [
+          1600,
+          744
+        ]
+      },
+      "docs/guide/images/experiments-runs.webp": {
+        "bytes": 64812,
+        "sha256": "7a14ae6692deff4e8655b6e3385ca20e55977213603a819b27322cf598e7ba5a",
+        "size": [
+          1600,
+          744
+        ]
+      },
+      "docs/guide/images/experiments.webp": {
+        "bytes": 80202,
+        "sha256": "d4e0e19ac64c8f46afe26bdedb4536706738907f005e04fd8db403b0219a8943",
+        "size": [
+          1600,
+          1124
+        ]
+      },
+      "docs/media/readme-experiments.webp": {
+        "bytes": 74964,
+        "sha256": "989af8db8286529d1eb947efcacfaf762a195d8cc1b035a672ece0ccddcbeb76",
+        "size": [
+          1600,
+          1000
+        ]
+      }
+    },
+    "vectors": {
+      "modelUnchanged": true,
+      "added": 5,
+      "removed": 5,
+      "replacedExisting": 0
+    }
+  },
+  "visuallyInspectedImages": [
+    "docs/guide/images/experiments-run.webp",
+    "docs/guide/images/experiments-runs.webp",
+    "docs/guide/images/experiments-overview-light.webp"
+  ],
+  "translationReview": "Structural validation only: added catalog text is nonempty and numeric placeholders match in seven languages; all85 guide heading counts and link addresses match English. Existing dictionary values are unchanged. Independent semantic review of all translations is not established.",
+  "remaining": [
+    "No live provider, remote host, cluster or GPU execution",
+    "No complete charts, evaluations, evolution, metrics-stream, findings-evidence or physical-device acceptance",
+    "No signed installer, notarization or live-data handoff acceptance",
+    "Remaining upstream, distribution, platform and live-data handoff gates"
+  ],
+  "runtimeCommitReviewsRemaining": 14,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/experiment-navigation-2244d894",
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}

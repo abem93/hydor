@@ -1,0 +1,73 @@
+{
+  "status": "native-generated-experiment-navigation-verified",
+  "sourceBase": "2244d894e7b29f249fc439d651a658722e0d7244",
+  "packageSource": {
+    "base": "2d10375aa12b84fdbfb77946e30b1259d75215d2",
+    "modified": false,
+    "archive": "source.tar.gz",
+    "sha256": "c339485e81065ca4dc7c9dbbf7ea4d00fc3987895747fc705307ce8ba3f27c9a"
+  },
+  "proofs": [
+    "/private/tmp/hydor-native-experiments-qyFbHp/proof.json",
+    "/private/tmp/hydor-native-experiments-kuMfIJ/proof.json"
+  ],
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/experiment-navigation-2244d894",
+  "requestedWindowSizes": [
+    [
+      1280,
+      800
+    ],
+    [
+      334,
+      480
+    ]
+  ],
+  "contentSizes": [
+    {
+      "height": 768,
+      "width": 1280
+    },
+    {
+      "height": 448,
+      "width": 334
+    }
+  ],
+  "tableGeometry": [
+    {
+      "bodyDisplay": "table-row-group",
+      "right": 1260,
+      "scrollWidth": 902,
+      "viewport": 1280,
+      "width": 902
+    },
+    {
+      "bodyDisplay": "block",
+      "right": 309,
+      "scrollWidth": 295,
+      "viewport": 334,
+      "width": 295
+    }
+  ],
+  "checks": [
+    "Three actual generated local CPU jobs per fixture, two success and one intentional failure; explicit gpus0 and no provider",
+    "Status buckets and search counts agree with visible rows",
+    "List/Table selection survives reload without starting more jobs",
+    "Wide table body is table-row-group; narrow body is block with no sideways row overflow",
+    "Run detail expands Reproducibility and shows generated command and private working folder",
+    "Findings shows learned metadata and parent link navigates to correct experiment",
+    "Eleven UI/backend source files match package source; independent scratch data/profiles, Keychain disabled, live8790 listener unchanged"
+  ],
+  "sourceFiles": {
+    "tauri-client/tests/native-experiments.mjs": "a61f0510dd6e5576bd1564d7af9f1127012f3417b49a20b8d8071c4c0090e666",
+    "tauri-client/tests/experiments-proof.js": "0065370cae91bf1dfd4ebe0cc7d9d17ea11fa5643dd65c5f270da19b82a1afa1"
+  },
+  "affectedCheck": "/tmp/hydor-check-p7ju1_tg/run.log",
+  "affectedSuites": 8,
+  "notEstablished": [
+    "No live provider, remote host, cluster or GPU execution",
+    "No complete charts, evaluations, evolution, metrics-stream, findings-evidence or physical-device acceptance",
+    "No signed installer, notarization or live-data handoff acceptance"
+  ],
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}
