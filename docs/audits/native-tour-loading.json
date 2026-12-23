@@ -1,0 +1,56 @@
+{
+  "status": "native-delayed-setup-loading-verified",
+  "sourceBase": "5d32f7fd35ecde097be26f8e0082420822a16170",
+  "packageSource": {
+    "base": "2d10375aa12b84fdbfb77946e30b1259d75215d2",
+    "modified": false,
+    "archive": "source.tar.gz",
+    "sha256": "c339485e81065ca4dc7c9dbbf7ea4d00fc3987895747fc705307ce8ba3f27c9a"
+  },
+  "proofs": [
+    "/private/tmp/hydor-native-tour-loading-iYOYwN/proof.json",
+    "/private/tmp/hydor-native-tour-loading-HxHsVr/proof.json"
+  ],
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/tour-loading-5d32f7fd",
+  "requestedWindowSizes": [
+    [
+      768,
+      480
+    ],
+    [
+      334,
+      480
+    ]
+  ],
+  "contentSizes": [
+    {
+      "height": 448,
+      "width": 768
+    },
+    {
+      "height": 448,
+      "width": 334
+    }
+  ],
+  "checks": [
+    "A late model read does not overwrite the manually selected plan",
+    "Back from pending account setup retains the choice and reuses both reads",
+    "Injected account GET failure exposes Retry; explicit Retry makes one more GET and retains chosen account",
+    "Account footer position and size differ by no more than1pixel before/after loading; measured title/footer remain within viewport",
+    "Fixture refuses protected account/model/import writes and clicks no sign-in/install/permission control",
+    "Five relevant source files match packaged source; private data/profiles, Keychain disabled, live8790 listener unchanged"
+  ],
+  "sourceFiles": {
+    "tauri-client/tests/native-tour-loading.mjs": "40adf86930705b18c05cb6f52cd01f168cdfee245c1d62de3148010db7c6c5d6",
+    "tauri-client/tests/tour-loading-proof.js": "bb4d3d47db65df31eeef07cec815c9b9f794107bdefc9d500a50cd9f4c509196"
+  },
+  "affectedCheck": "/tmp/hydor-check-5dx8gae_/run.log",
+  "fixtureCorrection": "Wait for the rendered selected state after clicking; the first attempt asserted synchronously before React committed it. No application change was needed.",
+  "notEstablished": [
+    "Generated delayed responses and an injected HTTP503, not a live provider outage or sign-in",
+    "Footer bounds and position, not screenshot, whole-page visual or physical-device acceptance",
+    "No model installation/generation, recovery import, native permission, provider setup or live handoff tested"
+  ],
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}

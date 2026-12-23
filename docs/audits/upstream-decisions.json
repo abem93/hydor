@@ -864,6 +864,55 @@
         "No signed installer, notarization or live-data handoff acceptance",
         "Remaining upstream, distribution, platform and live-data handoff gates"
       ]
+    },
+    {
+      "commit": "c23b9874c8e447d22f893bc45d49becb26e258ad",
+      "disposition": "retain",
+      "scope": [
+        "README.md",
+        "docs/features.md",
+        "docs/guide/01-start.md",
+        "docs/guide/21-app.md",
+        "docs/guide/de/01-start.md",
+        "docs/guide/de/21-app.md",
+        "docs/guide/el/01-start.md",
+        "docs/guide/el/21-app.md",
+        "docs/guide/es/01-start.md",
+        "docs/guide/es/21-app.md",
+        "docs/guide/fr/01-start.md",
+        "docs/guide/fr/21-app.md",
+        "docs/guide/ja/01-start.md",
+        "docs/guide/ja/21-app.md",
+        "docs/guide/pt/01-start.md",
+        "docs/guide/pt/21-app.md",
+        "docs/guide/zh/01-start.md",
+        "docs/guide/zh/21-app.md",
+        "server/find/shipped-vectors.json",
+        "web/src/features/tour/Tour.tsx",
+        "web/src/features/tour/TourData.tsx",
+        "web/src/features/tour/TourModels.tsx",
+        "web/src/features/tour/tourMedia.ts",
+        "web/src/i18n/de.json",
+        "web/src/i18n/el.json",
+        "web/src/i18n/es.json",
+        "web/src/i18n/fr.json",
+        "web/src/i18n/ja.json",
+        "web/src/i18n/pt.json",
+        "web/src/i18n/strings.json",
+        "web/src/i18n/zh.json",
+        "web/src/styles.css"
+      ],
+      "reason": "Retain the shared welcome-tour loading changes: tour-scoped cancellable reads survive Back, live model updates supersede older reads, late discovery cannot overwrite manual choices, stale tour-discovery replies are rejected, and setup exposes Retry while keeping footer controls available. Import, sign-in, model installation and permission actions still require explicit clicks. The earlier water-animation redesign is a separate pending original commit.",
+      "evidence": [
+        "docs/audits/upstream-tour-loading-review.json",
+        "docs/audits/native-tour-loading.json"
+      ],
+      "remaining": [
+        "Generated delayed responses and an injected HTTP503, not a live provider outage or sign-in",
+        "Footer bounds and position, not screenshot, whole-page visual or physical-device acceptance",
+        "No model installation/generation, recovery import, native permission, provider setup or live handoff tested",
+        "Earlier water-animation original1e76 and other upstream/distribution/platform gates remain pending"
+      ]
     }
   ]
 }

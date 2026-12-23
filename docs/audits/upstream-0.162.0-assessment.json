@@ -1844,9 +1844,12 @@
         "web/src/i18n/zh.json",
         "web/src/styles.css"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain",
+      "evidence": [
+        "docs/audits/upstream-tour-loading-review.json",
+        "docs/audits/native-tour-loading.json"
+      ],
+      "reason": "Retain the shared welcome-tour loading changes: tour-scoped cancellable reads survive Back, live model updates supersede older reads, late discovery cannot overwrite manual choices, stale tour-discovery replies are rejected, and setup exposes Retry while keeping footer controls available. Import, sign-in, model installation and permission actions still require explicit clicks. The earlier water-animation redesign is a separate pending original commit."
     },
     {
       "commit": "162ad870d3da851f3be8564111cafc293803338a",
@@ -2736,5 +2739,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 14
+  "runtimeCommitReviewsRemaining": 13
 }
