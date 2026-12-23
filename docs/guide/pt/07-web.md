@@ -2179,3 +2179,7 @@ Nas visualizações ao vivo, interagir com um painel ativa a própria aba do nav
 Ao mudar para um painel do navegador transmitido, o Hydor espera brevemente que ele apareça antes de enviar seu primeiro clique. Se a página mudar ou o agente retomar o controle, as entradas param. Se a página ainda não estiver pronta, tente novamente.
 
 - Por que preciso repetir o primeiro clique depois de mudar de painel do navegador?
+
+Se você digitar outro endereço depois que uma página carregar, a página carregada fica no histórico mesmo que sua atualização visual ainda esteja pendente. As abas privadas continuam sem guardar histórico.
+
+- A página anterior desaparece do histórico se eu digitar outro endereço rapidamente?

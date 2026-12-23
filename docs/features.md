@@ -3850,3 +3850,5 @@ In streamed views, interacting with a pane activates its own browser tab so embe
 When you switch to a streamed browser pane, Hydor waits briefly for it to display before sending your first click. If the page changes or control returns to the agent, input stops. If the page is not ready, try again.
 
 A session remains working while its program has unfinished command items, even between replies. Those commands count as background work, including when the session is a child of another session. Completed commands stop counting; an exited or failed program is not kept working by stale command counts.
+
+When you enter another address after a page has loaded, the loaded page stays in your history even if its display update was still pending. Private tabs still keep no history.

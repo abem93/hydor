@@ -2179,3 +2179,7 @@ Dans les vues en direct, interagir avec un volet active son propre onglet de nav
 Lorsque vous passez à un volet de navigateur diffusé, Hydor attend brièvement son affichage avant d’envoyer votre premier clic. Si la page change ou si l’agent reprend le contrôle, la saisie s’arrête. Si la page n’est pas prête, réessayez.
 
 - Pourquoi dois-je réessayer mon premier clic après avoir changé de volet de navigateur ?
+
+Si vous saisissez une autre adresse après le chargement d’une page, la page chargée reste dans votre historique même si son affichage attendait encore une mise à jour. Les onglets privés ne conservent toujours aucun historique.
+
+- La page précédente disparaît-elle de l’historique si je saisis rapidement une autre adresse ?

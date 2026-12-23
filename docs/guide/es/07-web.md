@@ -2179,3 +2179,7 @@ En las vistas en directo, al interactuar con un panel se activa su propia pesta�
 Al cambiar a un panel del navegador transmitido, Hydor espera brevemente a que se muestre antes de enviar tu primer clic. Si la página cambia o el agente recupera el control, las entradas se detienen. Si la página aún no está lista, inténtalo de nuevo.
 
 - ¿Por qué tengo que repetir el primer clic tras cambiar de panel del navegador?
+
+Si introduces otra dirección después de que una página se haya cargado, la página cargada se conserva en tu historial aunque su actualización visual siga pendiente. Las pestañas privadas siguen sin guardar historial.
+
+- ¿Se pierde la página anterior del historial si introduzco otra dirección rápidamente?

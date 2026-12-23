@@ -1064,6 +1064,8 @@ export function browsingRoutes(d: Deps) {
     else if (o.newTab && !blankOnly(b)) t = await b.newTab();
     else t = await b.tab();
     b.setActive(t);
+    // Settle the previous navigation before its delayed view can consume the next typed marker.
+    recorder?.seen(b.view());
     // Typing the address of the page you are on reloads it: not another visit.
     if (o.typed && !o.plain && addressOf(text) && historyUrl(target)?.replace(/#.*$/s, '') !== historyUrl(t.url)?.replace(/#.*$/s, '')) recorder?.typed(t.targetId, t.incognito);
     // A page that cannot load shows the browser's own error page: nothing more to say here.

@@ -32,7 +32,7 @@ import { addVisit, listHistory } from './history.ts';
 import { find } from '../find/index.ts';
 import { internalHeaders } from '../internal.ts';
 import { shownUrl } from './outline.ts';
-import { browserOf, closeAll, ensureBrowser, setBrowserDeps, SessionBrowser, takeClosedTab, closedTabList } from './session.ts';
+import { browserOf, closeAll, ensureBrowser, setBrowserDeps, SessionBrowser, takeClosedTab, closedTabList, emitView } from './session.ts';
 import type { Tab } from './tab.ts';
 import { setBrowserSettings, sessionOptions } from './settings.ts';
 
@@ -925,6 +925,7 @@ async function realBrowser() {
       await call('POST', '/api/browser/browsing/go', { text: `${base}/mail` });
       await until('the inbox', () => b.active?.title === 'Inbox');
       await until('back possible', () => b.active!.canGoBack === true);
+      await until('the tab icon', () => b.active?.favicon === `${base}/icon.png`);
       const v = (await call('GET', '/api/browser/sessions/browsing')).view;
       const tab = v.tabs.find((t: { active: boolean }) => t.active);
       assert.equal(tab.canGoBack, true);
@@ -1185,6 +1186,30 @@ async function realBrowser() {
       const n = b.tabs.length;
       await call('POST', '/api/browser/browsing/tabs', {});
       await until('the home page', () => b.tabs.length === n + 1 && b.active?.url === `${base}/home` && b.active.title === 'Home');
+    });
+    for (const next of ['typed','new-tab'] as const) await check(`real: a rapid ${next} navigation retains the prior typed visit while view delivery is coalesced`, async () => {
+      const b=browserOf(BROWSING_KEY)!,original=b.active!;
+      const firstUrl=base+`/coalesced-${next}-first`,secondUrl=base+`/coalesced-${next}-second`;
+      const changed=b.changed;
+      b.changed=()=>{};
+      try {
+        // Drain an already scheduled view, then hold further view notifications during both navigations.
+        await new Promise(r=>setTimeout(r,250));
+        emitView(BROWSING_KEY);
+        await call('POST','/api/browser/browsing/go',{text:firstUrl,tab:original.targetId});
+        await until('first coalesced page loaded',()=>b.active?.url===firstUrl&&!b.active.navigating);
+        if(next==='typed')await call('POST','/api/browser/browsing/go',{text:secondUrl,tab:original.targetId});
+        else await call('POST','/api/browser/browsing/tabs',{url:secondUrl});
+        await until('second coalesced page loaded',()=>b.active?.url===secondUrl&&!b.active.navigating);
+        emitView(BROWSING_KEY);
+        const first=(await history(`coalesced-${next}-first`))[0],second=(await history(`coalesced-${next}-second`))[0];
+        assert(first,'The previous committed navigation must be recorded before another navigation replaces its marker');
+        assert(second);
+        assert.deepEqual([first.visits,first.typed,second.visits,second.typed],[1,1,1,next==='typed'?1:0]);
+      } finally {
+        if(next==='new-tab'&&b.active!==original)await call('DELETE',`/api/browser/browsing/tabs/${b.active!.targetId}`);
+        b.changed=changed;b.changed();
+      }
     });
     await check('real: pages you go to are in the history: typed in the address bar counts typed, a link or a new tab does not', async () => {
       const b = browserOf(BROWSING_KEY)!;

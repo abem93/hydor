@@ -2179,3 +2179,7 @@ In Live-Ansichten aktiviert die Bedienung eines Bereichs dessen eigenen Browser-
 Wenn du zu einem gestreamten Browserbereich wechselst, wartet Hydor kurz, bis er angezeigt wird, bevor es deinen ersten Klick sendet. Wenn sich die Seite ändert oder der Agent die Steuerung übernimmt, werden keine weiteren Eingaben gesendet. Ist die Seite noch nicht bereit, versuch es erneut.
 
 - Warum soll ich meinen ersten Klick nach dem Wechsel des Browserbereichs wiederholen?
+
+Wenn du nach dem Laden einer Seite eine weitere Adresse eingibst, bleibt die geladene Seite im Verlauf, auch wenn ihre Anzeige noch nicht aktualisiert wurde. Private Tabs speichern weiterhin keinen Verlauf.
+
+- Geht die vorherige Seite im Verlauf verloren, wenn ich schnell eine weitere Adresse eingebe?
