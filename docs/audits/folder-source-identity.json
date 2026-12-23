@@ -1,0 +1,27 @@
+{
+  "status": "mac-component-verified-linux-flow-pending",
+  "sourceBase": "6bf67a5afb0c15960475ee79b6dbe80e7276a3af",
+  "files": {
+    "server/documents/folder.ts": "4dabd5ca1c8d863a4f2e167c07981ff01e214078550947768a63b771def9d8a8",
+    "server/documents/folder-test.ts": "b2a81342d58abf42163c16f6ca3c1157d592e76e5cdc456c3d77131c6718355d"
+  },
+  "verifiedGap": "Directory traversal checks did not bind a later file open to its canonical selected path. A generated transient path change let unrelated fixture contents contribute to the result.",
+  "before": "/tmp/hydor-check-ttavyhpb/run.log",
+  "excludedFixtureAttempt": "/tmp/hydor-check-bumhjegi/run.log only failed to exercise the macOS canonical path; not gap evidence",
+  "correction": "Before and after reading, require canonical file path, matching opened-file device/inode and unchanged selected-root device/inode. Reject changed paths before decoding, document parsing or model handoff.",
+  "upstreamReviewScope": "Folder reader portion of e5d5153a68 and22b339bc53 only; complete commits remain pending.",
+  "testData": "Generated temporary files only; no real accounts, profiles, projects or model calls.",
+  "fullRegressionAccepted": false,
+  "validation": {
+    "mac": "/tmp/hydor-check-2ifiv4u0/run.log",
+    "types": true,
+    "suites": 4,
+    "vectors": "/tmp/hydor-check-ymxwby46/run.log",
+    "broadMacAttempts": [
+      "/tmp/hydor-check-y8j1vbhi/run.log",
+      "/tmp/hydor-check-4q_lkf8t/run.log"
+    ],
+    "broadMacResult": "Both flow runs56/64. Explicit bwrap absence in code-step cases; other downstream/Ask-person assertions not independently attributed. Not accepted as passing. Linux affected flow verification required.",
+    "linux": "pending clean source after prior full suite finishes"
+  }
+}

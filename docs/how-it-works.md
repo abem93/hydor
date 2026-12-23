@@ -453,3 +453,5 @@ Changes to a web app’s **hydor.json** take effect when you next open its page 
 The schedules workspace opens with all definitions, including paused tasks, with its calendar after the list. Its agenda, history and in-place editor remain available.
 
 Once a local run ends, follow-up stop signals cannot interrupt recording its exit status. The command retains its normal interrupt and grace period; protection applies only while the local wrapper publishes the completed exit record.
+
+Folder sources are checked against the opened file and selected folder before and after reading. A changed path is skipped before its contents reach the writer.

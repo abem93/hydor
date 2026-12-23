@@ -1684,3 +1684,5 @@ Agents in Hydor can make and run apps for you through its API, with your OK on a
 
 - "Open my web app and its development preview on this Mac."
 - "Download this web app’s code and check that its source filenames are preserved."
+
+Folder sources are checked against the opened file and selected folder before and after reading. A changed path is skipped before its contents reach the writer.

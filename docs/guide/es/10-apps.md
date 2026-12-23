@@ -1684,3 +1684,5 @@ Los agentes de Hydor pueden crear y ejecutar apps por ti mediante su API, con tu
 
 - "Abre mi aplicación web y su vista previa de desarrollo en este Mac."
 - "Descarga el código de esta aplicación web y comprueba que se conservan los nombres de los archivos fuente."
+
+Las fuentes de una carpeta se comprueban con el archivo abierto y la carpeta seleccionada antes y después de leerlas. Una ruta modificada se omite antes de enviar su contenido al redactor.

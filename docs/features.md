@@ -3917,3 +3917,5 @@ Paused Electron download jobs in the Tauri candidate can adopt their verified ol
 The workstation build starts the separate personal-browser engine when you open Browser. The original Electron preload path remains in shared source; opening Browser, following a browser link and restoring tabs on entry keep the existing controls. Generated native startup diagnostics verify the earlier unsolicited context; the new native fixture requires a closed personal browser before entry and then exercises the actual Browser workflow.
 
 Once a local run ends, follow-up stop signals cannot interrupt recording its exit status. The command retains its normal interrupt and grace period; protection applies only while the local wrapper publishes the completed exit record.
+
+Folder sources are checked against the opened file and selected folder before and after reading. A changed path is skipped before its contents reach the writer.

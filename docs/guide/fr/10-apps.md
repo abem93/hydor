@@ -1684,3 +1684,5 @@ Les agents d’Hydor peuvent créer et exécuter des apps pour vous via son API,
 
 - "Ouvrez mon application web et son aperçu de développement sur ce Mac."
 - "Téléchargez le code de cette application web et vérifiez que les noms des fichiers sources sont préservés."
+
+Les sources d’un dossier sont vérifiées par rapport au fichier ouvert et au dossier choisi avant et après la lecture. Un chemin modifié est ignoré avant de transmettre son contenu au rédacteur.

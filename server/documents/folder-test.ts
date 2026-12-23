@@ -10,6 +10,35 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-folder-test-'));
 const put = (name: string, data: string | Buffer) => fs.writeFileSync(path.join(root, name), data);
 try {
   assert.ok((await readSourceFolder(root)).error);
+  if (process.platform !== 'win32') {
+    const owned = path.join(root, 'owned'), saved = path.join(root, 'saved');
+    const other = fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-folder-other-'));
+    fs.mkdirSync(owned);
+    fs.writeFileSync(path.join(owned, 'source.txt'), 'selected source');
+    fs.writeFileSync(path.join(other, 'source.txt'), 'unrelated fixture contents');
+    const target = fs.realpathSync(path.join(owned, 'source.txt'));
+    const originalOpen = fs.promises.open;
+    let changed = false;
+    fs.promises.open = (async (...args: Parameters<typeof originalOpen>) => {
+      if (!changed && args[0] === target) {
+        changed = true;
+        fs.renameSync(owned, saved); fs.symlinkSync(other, owned);
+        try { return await originalOpen(...args); }
+        finally { fs.unlinkSync(owned); fs.renameSync(saved, owned); }
+      }
+      return originalOpen(...args);
+    }) as typeof originalOpen;
+    try {
+      const read = await readSourceFolder(root);
+      assert(changed);
+      assert(!read.text.includes('unrelated fixture contents'), 'changed source paths cannot contribute unrelated contents');
+    } finally {
+      fs.promises.open = originalOpen;
+      fs.rmSync(owned, { recursive: true, force: true });
+      fs.rmSync(other, { recursive: true, force: true });
+    }
+  }
+
   put('bad.txt', Buffer.from([0xff, 0xfe]));
   put('empty.md', '   ');
   put('photo.png', 'not a source');

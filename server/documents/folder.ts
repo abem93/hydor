@@ -44,6 +44,14 @@ export async function readSourceFolder(root: string, t: (s: string) => string = 
   let reportOverflow = false;
   let reportLength = 0;
   let scratch: string | undefined;
+  let rootPath = '';
+  let rootIdentity: fs.Stats | undefined;
+  const same = (a: fs.Stats, b: fs.Stats) => a.dev === b.dev && a.ino === b.ino;
+  const checkSource = async (file: string, opened: fs.Stats) => {
+    const [real, current, root] = await Promise.all([fs.promises.realpath(file), fs.promises.lstat(file), fs.promises.lstat(rootPath)]);
+    if (real !== file || !current.isFile() || !same(current, opened) || !rootIdentity || !root.isDirectory() || !same(root, rootIdentity))
+      throw new SourceError('file changed while reading');
+  };
   // Keep one plain-text report line per file. The review escapes Markdown separately.
   const safe = (s: string) => s.replace(/[\x00-\x1f\x7f]/g, ' ');
   const addLine = (line: string) => {
@@ -83,6 +91,7 @@ export async function readSourceFolder(root: string, t: (s: string) => string = 
         try {
           const stat = await handle.stat();
           if (!stat.isFile()) throw new SourceError('not a regular file');
+          await checkSource(file, stat);
           if (stat.size > MAX_FILE_BYTES) { blocked = true; throw new SourceError(`file exceeds ${MAX_FILE_BYTES / 1048576} MB limit`); }
           if (totalBytes + stat.size > MAX_TOTAL_BYTES) { blocked = true; throw new SourceError('aggregate file size exceeds 100 MB limit'); }
           totalBytes += stat.size;
@@ -94,6 +103,7 @@ export async function readSourceFolder(root: string, t: (s: string) => string = 
             used += bytesRead;
           }
           if (used !== stat.size) throw new SourceError('file changed while reading');
+          await checkSource(file, stat);
           data = buffer.subarray(0, used);
         } finally { await handle.close(); }
         let text: string;
@@ -143,6 +153,8 @@ export async function readSourceFolder(root: string, t: (s: string) => string = 
     const stat = await fs.promises.lstat(root);
     if (!stat.isDirectory()) throw new Error();
     const realRoot = await fs.promises.realpath(root);
+    rootPath = realRoot; rootIdentity = await fs.promises.lstat(realRoot);
+    if (!rootIdentity.isDirectory() || !same(rootIdentity, stat)) throw new Error();
     await walk(realRoot, '');
   } catch {
     notes?.signal.throwIfAborted();
