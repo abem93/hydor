@@ -313,7 +313,7 @@ On a Mac, the app puts the command on your PATH by itself.
   **Options** holds **Runs on** for the program and cloud, **Agent** for who does the work,
   plus effort and permissions. In a narrow session, look for the sliders icon to open **Options**. Use **+** for files or a screenshot where supported. On phones without screen capture,
   the attachment button opens the file picker directly.
-- On desktop and phone, **Recent sessions** lists up to three sessions below the message box, with
+- On desktop and phone, **Recent sessions** lists up to three parent conversations below the message box, with
   **While you were away** in the same header and **Today** below. **Starter ideas** starts folded when there are
   recent sessions and open when there are none.
 - While a new session starts, you can draft a follow-up and send it when ready.

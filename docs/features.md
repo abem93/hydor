@@ -28,7 +28,7 @@ How the start page and the folder menu work, what the app remembers for each pla
   - **Build memory, then start** holds your message while the most important part is written (the session says Building memory, the card shows the progress, with Start now and Stop building) and sends it when that is read. What you send meanwhile goes after your first message, and the waiting survives a restart.
   - **Start without memory** starts now and does not ask that project for a week.
   - **Don't ask for this project** never asks again.
-- **Recent sessions** lists up to three sessions under the message box on desktop and phone, with active sessions first. **While you were away** appears in the same header when there’s activity to catch up on.
+- **Recent sessions** lists up to three sessions under the message box on desktop and phone, with active sessions first. Child tasks stay under their parent in the sidebar; internal helpers stay in the parent conversation and work tray. **While you were away** appears in the same header when there’s activity to catch up on.
   - **Today** appears below the sessions, for example, “Today · 7 sessions · 12 file edits · $0.84”. The amount is estimated at API prices. Point to it for the number of lines changed, tokens and prompts.
 - **Starter ideas** are folded under their heading when recent sessions exist and expanded otherwise. The start page opens straight into the message box.
   - They are three example requests that change each day (everyday work, research, documents, and code in a code folder), two of your apps (the ones you run most, else Deep research report and Trip planner) and an automation ("Every Monday at 8:00, send me …").

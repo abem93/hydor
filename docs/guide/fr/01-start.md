@@ -434,6 +434,8 @@ Une session en cours d’exécution apparaît toujours sous **Actives** en plus 
 
 ![La page d’accueil avec le modèle, le dossier et les options dans la zone de message, puis les sessions récentes en dessous](images/start-page.webp)
 
+Les sessions récentes affichent les conversations parentes. Ouvrez une conversation parente pour accéder à ses tâches enfants suivies. Les assistants internes restent dans la conversation parente et dans le volet de travail.
+
 Les réglages se trouvent dans la zone de message.
 
 - Dans **Options → Fonctionne avec**, choisissez le programme (Claude Code, Codex, Custom ou un autre agent que vous avez ajouté) et où il s’exécute, notamment dans le cloud. Sur ordinateur, un raccourci vers ce choix se trouve juste avant **Modèle**.

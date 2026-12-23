@@ -434,6 +434,8 @@ Uma sessão em andamento continua aparecendo em **Ativas** além de sua pasta, e
 
 ![A página inicial com modelo, pasta e opções dentro da caixa de mensagem e as sessões recentes abaixo](images/start-page.webp)
 
+As sessões recentes mostram as conversas principais. Abra uma delas para acessar suas tarefas filhas acompanhadas. Os auxiliares internos ficam na conversa principal e na bandeja de trabalho.
+
 As opções ficam dentro da caixa de mensagem.
 
 - Em **Opções → Executa em**, escolha o programa (Claude Code, Codex, Custom ou outro agente que você adicionou) e onde ele roda, inclusive na nuvem. No computador, um atalho para essa escolha fica logo antes de **Modelo**.

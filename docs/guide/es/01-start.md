@@ -434,6 +434,8 @@ Una sesión que está trabajando sigue apareciendo en **Activas** además de en 
 
 ![La página de inicio con el modelo, la carpeta y las opciones dentro del cuadro de mensaje y las sesiones recientes debajo](images/start-page.webp)
 
+Las sesiones recientes muestran las conversaciones principales. Abre una para acceder a sus tareas secundarias. Los asistentes internos permanecen en la conversación principal y en la bandeja de trabajo.
+
 Los controles también están dentro del cuadro de mensaje.
 
 - En **Opciones → Se ejecuta en** eliges el programa (Claude Code, Codex, Custom u otro agente que hayas añadido) y dónde se ejecuta, incluida la nube. En ordenador, un acceso directo a esta selección está justo antes de **Modelo**.

@@ -434,6 +434,8 @@ Eine Sitzung, die gerade arbeitet, erscheint neben ihrem Ordner weiterhin unter 
 
 ![Die Startseite mit Modell, Ordner und Optionen im Nachrichtenfeld und den letzten Sitzungen darunter](images/start-page.webp)
 
+Die letzten Sitzungen zeigen die übergeordneten Unterhaltungen. Öffne eine davon, um ihre nachverfolgten Unteraufgaben zu erreichen. Interne Helfer bleiben in der übergeordneten Unterhaltung und in der Arbeitsübersicht.
+
 Im Nachrichtenfeld findest du auch die Einstellungen.
 
 - Unter **Optionen → Ausführungsumgebung** wählst du das Programm (Claude Code, Codex, Custom oder einen anderen Agent, den du hinzugefügt hast) und wo es läuft, etwa in der Cloud. Auf dem Desktop steht eine Verknüpfung zu dieser Auswahl direkt vor **Modell**.

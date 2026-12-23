@@ -39,6 +39,7 @@ import { AgentPicker } from './AgentPicker';
 import { ExploreButton } from './ExploreButton';
 import { Starters } from './Starters';
 import { Away } from './Away';
+import { recentRoots } from './recent';
 import { machineId } from '../../lib/machine';
 import { FeatureComposerButtons, FeatureStartOptions } from '../registry';
 import { taskFolderFor, useAssistantDefaults, useTaskFolder, WorkFolderChip } from '../assistants/start';
@@ -884,7 +885,7 @@ function RecentSessions({ children: starters }: { children: ReactNode }) {
   const { byKey, order } = useSessions();
   const list = useMemo(() => {
     // The sidebar pins some sessions first. Here the last activity decides.
-    const visible = order.map((k) => byKey[k]).filter((s) => s && !s.archived && !s.subagentOf);
+    const visible = recentRoots(byKey, order);
     const active = sortActive(visible.filter((s) => activityOf(s)));
     const recent = visible.filter((s) => !activityOf(s)).sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
     return [...active, ...recent].slice(0, 3);

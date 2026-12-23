@@ -434,6 +434,8 @@ A session that is working still shows under **Active** besides its folder, and a
 
 ![The start page with the model, folder and Options in the composer, and recent sessions below](images/start-page.webp)
 
+Recent sessions shows parent conversations; open a parent to reach its tracked child tasks. Internal helpers stay in the parent conversation and work tray.
+
 The message box also holds your choices.
 
 - **Options → Runs on** picks the program (Claude Code, Codex, Custom, or another agent you added) and where it runs, including in the cloud. On desktop, a shortcut to this picker sits immediately before **Model**.
