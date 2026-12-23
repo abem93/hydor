@@ -221,13 +221,20 @@ const main = async () => {
   // A failed automatic update still offers that same version for a manual retry.
   const savedBad = kvGet(db, 'clients.bad');
   const savedLatest = kvGet(db, 'clients.latest');
+  const namedCodex = process.env.CODEX_BIN, selectedCodex = config.codexBin;
   try {
+    if (namedCodex !== undefined) assert.equal((await clients()).find((c) => c.id === 'codex')?.latest, undefined, 'an explicitly selected program is not offered an automatic replacement');
+    delete process.env.CODEX_BIN;
+    config.codexBin = codex;
     kvSet(db, 'clients.bad', JSON.stringify({ codex: '999.0.0', 'codex:yours': '999.0.0' }));
     kvSet(db, 'clients.latest', JSON.stringify({ latest: { codex: '999.0.0' } }));
     const row = (await clients()).find((c) => c.id === 'codex');
     assert.equal(row?.latest, '999.0.0', 'the failed update remains available to retry');
     assert.equal(row?.failed, '999.0.0', 'the failed version is also reported');
   } finally {
+    config.codexBin = selectedCodex;
+    if (namedCodex === undefined) delete process.env.CODEX_BIN;
+    else process.env.CODEX_BIN = namedCodex;
     for (const [key, value] of [['clients.bad', savedBad], ['clients.latest', savedLatest]] as const) {
       if (value === undefined) db.prepare('delete from kv where k = ?').run(key);
       else kvSet(db, key, value);
