@@ -1,0 +1,31 @@
+{
+  "status": "reviewed-retain-shared-account-and-picker-behavior",
+  "sourceBase": "a5c4d318e183c43addec03e2fe5559e454e5a55c",
+  "upstreamCommit": "f0143044566b92cf06cbaa264d81314bfb1afc1e",
+  "sourceFiles": {
+    "server/agents/control.ts": "dbd51bd7363f658537df739722cac1d9dac0b7217f2c307068e8bd70a1908451",
+    "server/agents/usage-test.ts": "c0d765abdb6f8eb1e8e251b3e5a53ecf14746b0b31b65b726d7591f8b0d1ddf6",
+    "web/src/components/AgentPickers.tsx": "e0f854dfede62bbe876b748bb8b36e53ae8b74b2b98a2161c91334d2422dbe58",
+    "web/src/features/home/HomePage.tsx": "642fb6ffc4cdf3b57c82688fda37560c17a2cfebf0c4c2fa6bb180a88012698b"
+  },
+  "readScope": [
+    "Complete runtime/test hunks",
+    "README/features and all eight start/session-guide translation changes",
+    "Original eight light/dark guide images extracted from the commit and visually inspected",
+    "Root dependency pin and all six platform alias version/URL/integrity changes in the lockfile"
+  ],
+  "decision": "Retain shared account-event/logout cache invalidation, promise-bound catalog caching and picker-open refresh. Retain desktop program shortcut before Model and mobile Options access; no Electron API is used.",
+  "dependencyScope": "Retain exact0.178.0 CLI/platform pins and integrity fields already staged in candidate. This disposition is not a new audit of every bundled binary or live provider compatibility. Distribution/license and real-provider gates remain separate.",
+  "imageScope": "Original guide screenshots illustrate stock upstream ordering (Active before Pinned). They are evidence for this upstream change, not proof of fork sidebar order. Current fork pin order is separately native-verified.",
+  "evidence": {
+    "accountTest": "/tmp/hydor-check-ge5j6ot7/run.log",
+    "types": true,
+    "nativeWorkspace": "/private/tmp/hydor-native-workspace-Fe0ELq/proof.json"
+  },
+  "liveAccountChanged": false,
+  "remaining": [
+    "Physical provider/account acceptance",
+    "Final guide pictures must reflect the fork layout",
+    "Remaining source/distribution/platform/handoff gates"
+  ]
+}
