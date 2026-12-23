@@ -1229,3 +1229,5 @@ Após esse tempo limite, o controle de parada volta a ficar disponível.
 - "Quais tentativas da evolução o revisor não contou, e por quê?"
 
 - "Pare a execução local que acabei de iniciar."
+
+Depois que uma execução local termina, sinais de parada posteriores não interrompem o registro do seu status de saída.

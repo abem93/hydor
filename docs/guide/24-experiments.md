@@ -1229,3 +1229,5 @@ That timeout restores the Stop control rather than leaving it disabled.
 - "Which tries of the evolution did the reviewer not count, and why?"
 
 - "Stop the local run I just started."
+
+Once a local run ends, follow-up stop signals cannot interrupt recording its exit status.

@@ -72,6 +72,8 @@ export function wrapperScript(o: { id: string; folder: string; cwd: string; env:
     ...exports,
     `bash ${q(f.command)} >> ${q(f.log)} 2>&1 < /dev/null`,
     'code=$?',
+    // The command has ended; later stop signals must not interrupt its exit record.
+    ...(o.commandPublishesPid ? ["trap '' INT TERM"] : []),
     `echo $code > ${q(f.exit + '.tmp')} && mv ${q(f.exit + '.tmp')} ${q(f.exit)}`,
     '',
   ].join('\n');

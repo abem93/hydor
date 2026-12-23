@@ -1,0 +1,27 @@
+{
+  "status": "mac-verified-linux-pending",
+  "sourceBase": "b15bcddb9bf78783bfb8ec4132bc379f529270c4",
+  "failure": {
+    "fullLinux": "791/792; local-stop early exit assertion failed",
+    "repeatLinux": "/tmp/hydor-qa-disk/hydor-local-stop-repeat-v9slnyec/run.log",
+    "diagnostic": "/tmp/hydor-qa-disk/hydor-local-stop-diag-f7axpy3n/run.log",
+    "observed": "Second diagnostic attempt: wrapper no longer alive, exit missing, exit.tmp present. First attempt passes.",
+    "deterministicMacBefore": "/tmp/hydor-check-94p7yk_x/run.log"
+  },
+  "correction": "After the foreground local command ends and its exit code is captured, ignore further INT/TERM while publishing the exit record. Preserve the running command signal/grace behavior, attempt identity fences and SSH wrapper default.",
+  "regression": "Generated mv stand-in receives TERM during publication; completed exit must still be recorded. No live process or real job is used.",
+  "sourceFiles": {
+    "server/experiments/local.ts": "3a79107d0d2e375e8dbc90019996d964f46a5d588929f45a36c798ffa064638f",
+    "server/experiments/local-stop-test.ts": "860d5a9ab936b40eab4d2257c1ebb0beacb097873487cf529fa0ec3116168d41"
+  },
+  "validation": {
+    "mac": "/tmp/hydor-check-bba49twd/run.log",
+    "types": true,
+    "suites": 5,
+    "durationSeconds": 220,
+    "vectors": "/tmp/hydor-check-tgl7cixl/run.log",
+    "linux": "pending clean commit"
+  },
+  "fullRegressionAccepted": false,
+  "liveAppDataOrReviewsChanged": false
+}

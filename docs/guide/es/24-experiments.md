@@ -1229,3 +1229,5 @@ Tras ese tiempo de espera, el control para detener la ejecución vuelve a estar 
 - “¿Qué intentos de la evolución no contó el revisor y por qué?”
 
 - "Detén la ejecución local que acabo de iniciar."
+
+Cuando termina una ejecución local, las señales de detención posteriores no interrumpen el registro de su estado de salida.

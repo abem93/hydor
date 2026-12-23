@@ -1229,3 +1229,5 @@ Après ce délai, la commande d’arrêt redevient disponible au lieu de rester 
 - « Quels essais de l’évolution le relecteur n’a-t-il pas comptés, et pourquoi ? »
 
 - "Arrêtez l’exécution locale que je viens de lancer."
+
+Une fois une exécution locale terminée, les signaux d’arrêt suivants ne peuvent pas interrompre l’enregistrement de son statut de sortie.

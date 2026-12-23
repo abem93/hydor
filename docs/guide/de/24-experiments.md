@@ -1229,3 +1229,5 @@ Nach dieser Zeitüberschreitung ist die Schaltfläche zum Stoppen wieder verfüg
 - „Welche Versuche der Evolution hat der Prüfer nicht gezählt, und warum?“
 
 - "Stoppe den lokalen Lauf, den ich gerade gestartet habe."
+
+Sobald ein lokaler Lauf endet, können weitere Stoppsignale das Speichern seines Exit-Status nicht unterbrechen.

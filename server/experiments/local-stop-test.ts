@@ -27,6 +27,14 @@ fs.writeFileSync(path.join(bin, 'tmux'), [
 process.env.PATH = bin + path.delimiter + process.env.PATH;
 const originalWrite = fs.writeFileSync;
 const earlyFiles = files(path.join(temp, 'early-run'));
+const realMv = execFileSync('which', ['mv'], { encoding: 'utf8' }).trim();
+// A follow-up stop can reach the exit publisher after the command has already ended.
+fs.writeFileSync(path.join(bin, 'mv'), [
+  '#!/bin/bash',
+  `if [ "$1" = ${quote(earlyFiles.exit + '.tmp')} ]; then kill -TERM $$; fi`,
+  `exec ${quote(realMv)} "$@"`, '',
+].join('\n'), { mode: 0o700 });
+
 let paused = 0;
 fs.writeFileSync = ((...args: Parameters<typeof fs.writeFileSync>) => {
   const [file, data, options] = args;
