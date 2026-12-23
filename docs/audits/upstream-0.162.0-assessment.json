@@ -754,9 +754,11 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain",
+      "evidence": [
+        "docs/audits/upstream-usage-accounts-review.json"
+      ],
+      "reason": "Retain the shared account comparison and legacy redirects. Team/Plans were introduced and retired within this candidate release, not present in the original fork base. Conversation plan controls, Inbox approvals/questions and fork parent/status/pinned/schedule behavior remain in their existing surfaces."
     },
     {
       "commit": "9e2aad6c2da6a0bf0b48dbbdaedb89b32f77d5d3",
@@ -2747,5 +2749,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 10
+  "runtimeCommitReviewsRemaining": 9
 }

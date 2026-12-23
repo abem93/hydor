@@ -657,3 +657,9 @@ The same package measures twelve navigation panes at560px, keyboard bounds at180
 The original Jobs workspace redesign is source-reviewed and retained;10 original upstream runtime reviews remain. Actual packaged WebKit on source51816142 passed generated CPU success/failure counts, status filtering, No project grouping, saved view reload, inspector command/cwd, wide geometry and generated log API checks. The reusable fixture is `tests/native-jobs.mjs` (default1280×800).
 
 Narrow hidden-window sheet geometry failed both immediate and settled-position assertions; its root cause remains unconfirmed. Foreground/narrow animation, live output/follow/Retry, actual running/queued controls and physical input are not accepted by this proof. See `docs/audits/upstream-jobs-workspace-review.json`. No installed application, real data, connections or reviews were changed.
+
+## Usage account comparison review
+
+The original account comparison and Team/Plans retirement change is source-reviewed and retained;9 original runtime reviews remain. Team/Plans did not exist in the original fork base. Session plans and Inbox approvals/questions remain, along with fork parent grouping, work-state indicators, pinned order and Scheduled tasks shortcuts.
+
+Actual packaged WebKit on source51816142 passed generated display-only Usage checks at1280×768 and334×448 content sizes: legacy redirects, Plan limits focus, report/error/signed-out states, zero balances/spending, Details, account search/counts and responsive bounds. `tests/native-usage.mjs` is reusable. See `docs/audits/upstream-usage-accounts-review.json` for the two corrected fixture assertions and evidence. No real provider, added-account lifecycle, paid reset/switch, verification flow, physical input or visible animation acceptance is claimed. No installed application or live data changed.

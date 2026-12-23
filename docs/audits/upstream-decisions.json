@@ -1061,6 +1061,16 @@
         "docs/audits/upstream-jobs-workspace-review.json"
       ],
       "remaining": "Scoped native wide proof only; narrow hidden geometry, visible output and running controls remain open.10 original reviews remain; no installation authorization."
+    },
+    {
+      "commit": "6e1d166577a0acf932224e3caa1e578df58b1317",
+      "candidate": "9fa3433522cc0033e7bc72408d9bbf10a583bbd7",
+      "disposition": "retain",
+      "reason": "Retain the shared account comparison and legacy redirects. Team/Plans were introduced and retired within this candidate release, not present in the original fork base. Conversation plan controls, Inbox approvals/questions and fork parent/status/pinned/schedule behavior remain in their existing surfaces.",
+      "evidence": [
+        "docs/audits/upstream-usage-accounts-review.json"
+      ],
+      "remaining": "Generated native display evidence at1280/334 only; real provider/account, physical input and remaining release gates stay open.9 original runtime reviews remain; no installation authorization."
     }
   ]
 }
