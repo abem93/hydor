@@ -1,0 +1,5 @@
+# Verify generated nested input focus before opening its menu
+
+The original nested-frame check fails independently on macOS (`/tmp/hydor-check-vr7kextc/run.log`) as well as in the current full Linux run. Ten unconditional diagnostic runs pass; a later failure-only diagnostic reproduces on its seventh attempt (`/tmp/hydor-nested-repeat-f_gtsbai/results.json`, `/tmp/hydor-check-t7icalxh/run.log`). Its capture reaches the correct leaf URL and correct input geometry, but the leaf has no focus and BODY is active. The protected context correctly refuses to create a writable field lease.
+
+In this generated input-only fixture, repeat the same pointer coordinates within a five-second budget until the actual owned leaf reports input focus. Require that positive focus assertion before opening the menu; retain every context/edit/copy and private-outline assertion. No typing occurs until focus is confirmed, and no context authority, production retry, frame mapping or timeout policy changes. Clean Linux and complete acceptance remain required.
