@@ -1,0 +1,76 @@
+{
+  "status": "native-component-verified-not-connected-to-jobs",
+  "parentCommit": "712edb8f7d2b3f945fadae58e81938a58a49386a",
+  "sourceFiles": {
+    "server/browser/owned-download-marker.ts": "d554f7f9d3024c27a44a4bc6a1e094eec7a585953425ce286da4ffef11ab8c67",
+    "server/browser/owned-download-marker-test.ts": "008187e3dff279f3ba9c46ada23f0a4b911ab4eb9437e9c91b1f86eee1f245aa",
+    "server/tauri-environment-test.ts": "ef762e7d23600ed67007f362510a4e8894f9dc291bfbaff9f34a7bc1b0a6491c",
+    "tauri-client/src-tauri/src/download_marking.rs": "3ff7e7695f96369c4458b09fd0992b7b5a31b895fc6be8f81a4c3bcadfc38cd4",
+    "tauri-client/src-tauri/src/main.rs": "1754fe56ca17affb5738ad73906d090cf998afea5e16f3dfdc155625e37b1e2e",
+    "tauri-client/src-tauri/src/backend-host.cjs": "22e181d9cb73cca9a238c2e25738f080452143d0608caf0bb10e97076b8ae87a",
+    "tauri-client/tests/native-download-marking.mjs": "e945ee529c2d86aa1ac1801f7c5c5101f2a09cbebadeb63a9b4cc1d86113452c"
+  },
+  "mac": {
+    "types": true,
+    "browserSuites": 112,
+    "additionalHostSuites": 4,
+    "passedTotal": 116,
+    "log": "/tmp/hydor-check-0bk2vxbl/run.log",
+    "nativeTests": {
+      "passed": 5,
+      "build": true,
+      "proof": "/tmp/hydor-native-download-build-3ch6rwjh/proof.json",
+      "log": "/tmp/hydor-native-download-build-3ch6rwjh/run.log"
+    },
+    "nativeCli": {
+      "proof": "/tmp/hydor-native-marker-cli-run-uskdz_ys/tmp/hydor-native-download-cli-qON9hV/proof.json",
+      "log": "/tmp/hydor-native-marker-cli-run-uskdz_ys/run.log",
+      "artifact": "/tmp/hydor-native-marker-artifact-9o5sv86e/artifact.json",
+      "binarySha256": "65adbc2d02e2e4f80ba2c078bd6b151e06b00aae70d9d6f2de8a93650779e757",
+      "realQuarantineAndOrigin": true,
+      "bytesUnchanged": true,
+      "noBackendDatabaseOrVaultCreated": true
+    }
+  },
+  "behavior": [
+    "fixed helper mode before window/backend/vault startup",
+    "one inherited read-write descriptor; no file-path argument",
+    "owned regular single-link part namespace and canonical non-shared-writable parent",
+    "public Foundation quarantine API; descriptor-bound binary-plist origin metadata",
+    "credential refusal and query/fragment stripping before metadata persistence",
+    "quarantine flags and fsync verified before a correlated bounded acknowledgement",
+    "Node output/time bounds, approval recheck and helper exit before abort/timeout settles",
+    "uncertain helper exit closes the owned engine",
+    "matching-host fd-v1 capability; inherited desktop flags stripped",
+    "helper executable pinned to actual native parent in managed and scratch modes; display app path cannot choose it"
+  ],
+  "testDiagnostics": {
+    "generatedHelperSyntax": {
+      "initial": "/tmp/hydor-check-kw2myy6m/run.log",
+      "diagnostic": "/tmp/hydor-check-6daa6uf7/tmp/hydor-check/20261223-151226-77870.log",
+      "cause": "newline escape in generated test module; fixed without changing bridge protocol assertions"
+    },
+    "artifactPreflight": {
+      "initial": "/tmp/hydor-native-marker-cli-run-fwptgglu/run.log",
+      "cause": "optimized binary need not retain the contiguous helper flag string",
+      "correction": "require exact Cargo executable/source provenance, not a string search; no older binary was launched"
+    }
+  },
+  "documentation": [
+    "https://developer.apple.com/documentation/foundation/urlresourcevalues/quarantineproperties",
+    "https://developer.apple.com/documentation/foundation/urlresourcekey/quarantinepropertieskey?language=objc"
+  ],
+  "remaining": [
+    "clean-source Linux build/types/browser and affected-host suites",
+    "production job-row authority capture and serialized grant preparation",
+    "legacy keep/shared writable-directory adoption and crash-holding recovery",
+    "scanner/prober/helper staging and human-only/private-tab/policy route reuse",
+    "exact-package download job/UI acceptance",
+    "wider source/upstream/physical/provider/iPad/recovery/idle handoff gates"
+  ],
+  "nativePackageRebuilt": false,
+  "installedAppChanged": false,
+  "liveDataCopied": false,
+  "realProfileUsed": false,
+  "vaultCalled": false
+}

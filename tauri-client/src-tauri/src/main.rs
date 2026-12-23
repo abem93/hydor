@@ -39,6 +39,8 @@ mod media_permission;
 mod tray;
 mod downloads;
 #[cfg(not(feature = "vault-fixture"))]
+mod download_marking;
+#[cfg(not(feature = "vault-fixture"))]
 mod quick;
 #[cfg(not(feature = "vault-fixture"))]
 use std::io::{BufRead, BufReader, Write};
@@ -136,6 +138,11 @@ mod proof_dimensions_tests{
 #[cfg(not(feature = "vault-fixture"))]
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(String::as_str) == Some("--mark-owned-download") {
+        if args.len() != 2 {eprintln!("Invalid download protection arguments"); std::process::exit(2);}
+        if let Err(error) = download_marking::run() {eprintln!("{error}"); std::process::exit(1);}
+        return;
+    }
     if matches!(args.get(1).map(String::as_str),Some("--headless-backend" | "--scratch-headless-backend")) {
         if args.len()!=3{eprintln!("A native host configuration is required");std::process::exit(2);}
         if let Err(error)=headless::run(std::path::Path::new(&args[2]),args[1]=="--scratch-headless-backend"){eprintln!("{error}");std::process::exit(1);}return;
@@ -203,6 +210,8 @@ fn main() {
                     return Err("Scratch backend must use the bundled server".into());
                 }
                 config_value["nativeDesktop"] = true.into();
+                config_value["nativeDownloadProtection"] = cfg!(target_os = "macos").into();
+                config_value["nativeDownloadExecutable"] = std::env::current_exe()?.canonicalize()?.to_string_lossy().to_string().into();
                 config_value["headless"] = false.into();
                 let mut child = runtime::node_command(runtime.node)
                     .arg("-e").arg(include_str!("backend-host.cjs")).arg(config_value.to_string())

@@ -15,12 +15,12 @@ fs.writeFileSync(path.join(serverRoot, 'dist/server/index.js'), '// vault.key.ta
 const source = fs.readFileSync(path.resolve('tauri-client/src-tauri/src/backend-host.cjs'), 'utf8');
 const boundary = source.indexOf('// On macOS the native parent');
 assert(boundary > 0, 'Environment construction must precede ownership and process startup');
-function environment(mode: string, headless = false, configured = false, loginFails = false, nativeDesktop = false) {
+function environment(mode: string, headless = false, configured = false, loginFails = false, nativeDesktop = false, nativeDownloadProtection = false, markerExecutable = true) {
   const config = { mode, home, dataDir: scratch, serverRoot, port: mode === 'managed' ? 8790 : 43210,
-    nativeVault: true, headless, nativeDesktop, appPath: path.join(scratch, 'Hydor Tauri.app') };
+    nativeVault: true, headless, nativeDesktop, nativeDownloadProtection, nativeDownloadExecutable: markerExecutable ? path.join(scratch, 'actual-native-parent') : undefined, appPath: path.join(scratch, 'Hydor Tauri.app') };
   return vm.runInNewContext(source.slice(0, boundary) + '\n;({env,scratch});', {
     process: { argv: [process.execPath, JSON.stringify(config)], execPath: process.execPath,
-      env: { PATH: '/usr/bin:/bin', HOME: '/not-the-fixture', ...(mode === 'scratch' ? {PREVIEW_PORT:'0',APPS_PORT:'0',HYDOR_EMBED:'off'} : {}), ...(configured ? { HTTPS_PROXY: 'http://fixture.invalid:8080' } : {}) } },
+      env: { PATH: '/usr/bin:/bin', HOME: '/not-the-fixture', HYDOR_DESKTOP_DOWNLOAD_MARKER: 'fd-v1', HYDOR_DESKTOP_DOWNLOAD_EXECUTABLE: '/untrusted-inherited-parent', ...(mode === 'scratch' ? {PREVIEW_PORT:'0',APPS_PORT:'0',HYDOR_EMBED:'off'} : {}), ...(configured ? { HTTPS_PROXY: 'http://fixture.invalid:8080' } : {}) } },
     require: (name: string) => {
       if (name === 'node:child_process') return { fork: () => { throw Error('No processes in environment test'); }, spawnSync: (_shell: string, args: string[], options: {env:Record<string,string>;timeout:number}) => { assert.deepEqual(Array.from(args).slice(0,1), ['-ilc']); assert.equal(options.env.HOME, home); assert.equal(options.timeout, 10000); if (mode !== 'managed') throw Error('Scratch must not read a login shell'); if (loginFails) return {status:1}; return {status:0, stdout:'shell chatter__HYDOR_ENV__PATH=/fixture/bin\0CLAUDE_CONFIG_DIR=/fixture/claude\0CODEX_HOME=/fixture/codex\0NODE_OPTIONS=fixture-blocked\0'}; } };
       return require(name);
@@ -29,9 +29,18 @@ function environment(mode: string, headless = false, configured = false, loginFa
 }
 try {
   assert.equal(environment('managed',false,false,false,true).HYDOR_OWNED_BROWSER,'streamed');
+  assert.equal(environment('managed',false,false,false,true).HYDOR_DESKTOP_DOWNLOAD_MARKER,undefined);
+  assert.equal(environment('managed',false,false,false,true,true).HYDOR_DESKTOP_DOWNLOAD_MARKER,'fd-v1');
+  assert.equal(environment('managed',false,false,false,true,true).HYDOR_DESKTOP_DOWNLOAD_EXECUTABLE,path.join(scratch,'actual-native-parent'));
+  assert.equal(environment('managed',false,false,false,true,true,false).HYDOR_DESKTOP_DOWNLOAD_MARKER,undefined);
+  assert.equal(environment('managed',true,false,false,true,true).HYDOR_DESKTOP_DOWNLOAD_EXECUTABLE,undefined);
+  assert.equal(environment('managed',true,false,false,true,true).HYDOR_DESKTOP_DOWNLOAD_MARKER,undefined);
+  assert.equal(environment('managed',false,false,false,false,true).HYDOR_DESKTOP_DOWNLOAD_MARKER,undefined);
   assert.equal(environment('managed',true,false,false,true).HYDOR_OWNED_BROWSER,undefined);
   const normal = environment('managed');
   assert.equal(normal.HYDOR_OWNED_BROWSER,undefined);
+  assert.equal(normal.HYDOR_DESKTOP_DOWNLOAD_MARKER,undefined);
+  assert.equal(normal.HYDOR_DESKTOP_DOWNLOAD_EXECUTABLE,undefined);
   assert.equal(normal.PREVIEW_PORT, undefined, 'Normal app must retain the upstream preview listener default');
   assert.equal(normal.APPS_PORT, undefined, 'Normal app must retain the upstream web-app listener default');
   assert.equal(normal.NODE_ENV, 'production');
@@ -56,6 +65,8 @@ try {
   assert.equal(configured.HYDOR_DESKTOP_UPDATABLE, '0');
   assert.equal(configured.HYDOR_DESKTOP_BROWSER, undefined);
   assert.equal(configured.HYDOR_OWNED_BROWSER, undefined);
+  assert.equal(configured.HYDOR_DESKTOP_DOWNLOAD_MARKER, undefined);
+  assert.equal(configured.HYDOR_DESKTOP_DOWNLOAD_EXECUTABLE, undefined);
   assert.equal(configured.HYDOR_DESKTOP_CACHE, path.join(home,'Library/Caches/HydorTauri'));
   assert.equal(configured.DYLD_INSERT_LIBRARIES, undefined);
   const fallback = environment('managed', false, true, true);

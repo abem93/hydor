@@ -70,6 +70,7 @@ if (scratch) {
 }
 if(c.headless===true){delete env.HYDOR_DESKTOP;delete env.HYDOR_DESKTOP_APP;env.HYDOR_NATIVE_HOST='tauri';}
 if(c.nativeDesktop===true&&c.headless!==true)env.HYDOR_OWNED_BROWSER='streamed';else delete env.HYDOR_OWNED_BROWSER;
+if(c.nativeDesktop===true&&c.headless!==true&&c.nativeDownloadProtection===true&&typeof c.nativeDownloadExecutable==='string'&&path.isAbsolute(c.nativeDownloadExecutable)){env.HYDOR_DESKTOP_DOWNLOAD_MARKER='fd-v1';env.HYDOR_DESKTOP_DOWNLOAD_EXECUTABLE=c.nativeDownloadExecutable;}else{delete env.HYDOR_DESKTOP_DOWNLOAD_MARKER;delete env.HYDOR_DESKTOP_DOWNLOAD_EXECUTABLE;}
 if (c.nativeVault === true) {
   if (!fs.readFileSync(path.join(c.serverRoot,'dist/server/index.js'),'utf8').includes('vault.key.tauri.sealed')) throw new Error('Backend does not support the separate Tauri vault');
   env.HYDOR_VAULT_PROVIDER = 'tauri';
