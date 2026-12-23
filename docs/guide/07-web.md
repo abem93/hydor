@@ -2176,3 +2176,7 @@ Focused text fields in same-origin and separate-process frames support the editi
 Embedded links use their document base address, including self-contained frames.
 
 In streamed views, interacting with a pane activates its own browser tab so embedded fields receive your clicks and typing.
+
+When you switch to a streamed browser pane, Hydor waits briefly for it to display before sending your first click. If the page changes or control returns to the agent, input stops. If the page is not ready, try again.
+
+- Why did my first click ask me to try again after switching browser panes?

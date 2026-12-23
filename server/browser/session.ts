@@ -1,3 +1,4 @@
+import {prepareStreamInput} from './stream-input-ready.ts';
 // The browsers: one Chromium per profile (a fresh one shared by sessions, each in a browser context of
 // its own, or a named profile that keeps logins), and each session's browser in it: its tabs, who
 // drives (the agent, or the user who took over), what waits for the user, and its live view, with
@@ -1119,15 +1120,16 @@ export class SessionBrowser implements TabOwner {
     const t = target === undefined ? this.active : this.tabs.find(tab => tab.targetId === target && !tab.closed && !tab.asleep);
     if (!t) { if (target !== undefined) throw new HttpError(404, 'That browser tab is not open'); return; }
     this.lastUse = Date.now();
-    // Background Chromium frames do not receive pointer input until their tab is active.
-    if (!this.chromium.native) await t.s.send('Page.bringToFront', {}, 5000);
+    const owns = () => !this.closed && this.driver === 'user' && !t.closed && !t.asleep && !t.dialog && this.tabs.includes(t);
+    const current = this.chromium.native ? owns : await prepareStreamInput(t, owns);
+    if (!current) return;
     // Input is in the page's CSS pixels, across the whole frame: its scrollbars too (measured without them, a click
     // landed up to their width to the left), and a zoomed-out page (a phone layout without a viewport tag) shows more.
     const { w, h } = await t.frameSize();
     const k = w / Math.max(1, t.viewport.w);
     let typed = false;
     for (const e of events.slice(0, 200)) {
-      if (t.dialog || this.closed || this.driver !== 'user' || t.closed || t.asleep || !this.tabs.includes(t)) break;
+      if (!current()) break;
       try {
         if (e.t === 'mouse') {
           const type = e.type === 'down' ? 'mousePressed' : e.type === 'up' ? 'mouseReleased' : 'mouseMoved';

@@ -9,5 +9,6 @@
   "The browser page moved; open its menu again": "Η σελίδα του προγράμματος περιήγησης μετακινήθηκε· ανοίξτε ξανά το μενού της",
   "There is no web address here": "Δεν υπάρχει διεύθυνση ιστού εδώ",
   "There is nothing to copy here": "Δεν υπάρχει κάτι για αντιγραφή εδώ",
-  "The browser frame changed; open its menu again": "Το πλαίσιο του προγράμματος περιήγησης άλλαξε· ανοίξτε ξανά το μενού του"
+  "The browser frame changed; open its menu again": "Το πλαίσιο του προγράμματος περιήγησης άλλαξε· ανοίξτε ξανά το μενού του",
+  "The browser page is not ready for input; try again": "Η σελίδα του προγράμματος περιήγησης δεν είναι έτοιμη για εισαγωγή· δοκιμάστε ξανά"
 }

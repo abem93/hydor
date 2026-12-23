@@ -589,3 +589,5 @@ Rich-editor privacy covers direct typing and menu actions and follows the actual
 Frame context links honor their document base address, including srcdoc; unsafe and credential-bearing destinations remain refused. Integrated source tests cover borders, scale, rotation, skew and perspective. Packaged acceptance remains pending.
 
 In streamed views, interacting with a pane activates its own browser tab so embedded fields receive your clicks and typing.
+
+When you switch to a streamed browser pane, Hydor waits briefly for it to display before sending your first click. If the page changes or control returns to the agent, input stops. If the page is not ready, try again.

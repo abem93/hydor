@@ -27568,6 +27568,7 @@
 "The browser menu is busy":"server/browser/routes.ts",
 "The browser page changed; open its menu again":"server/browser/tab.ts",
 "The browser page context is unavailable":"server/browser/owned-site-data.ts",
+"The browser page is not ready for input; try again":"server/browser/stream-input-ready.ts",
 "The browser page moved; open its menu again":"server/browser/tab.ts",
 "The Browser page: pages you use yourself, which agents never get":"web/src/features/browser/Settings.tsx",
 "The browser pipe already has a reader":"server/browser/cdp-pipe.ts",

@@ -2175,3 +2175,7 @@ Les champs actifs des cadres de même origine ou de processus distincts proposen
 Les liens intégrés utilisent leur adresse de base, y compris dans les cadres autonomes.
 
 Dans les vues en direct, interagir avec un volet active son propre onglet de navigateur pour que les champs intégrés reçoivent vos clics et votre saisie.
+
+Lorsque vous passez à un volet de navigateur diffusé, Hydor attend brièvement son affichage avant d’envoyer votre premier clic. Si la page change ou si l’agent reprend le contrôle, la saisie s’arrête. Si la page n’est pas prête, réessayez.
+
+- Pourquoi dois-je réessayer mon premier clic après avoir changé de volet de navigateur ?

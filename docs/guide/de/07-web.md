@@ -2175,3 +2175,7 @@ Fokussierte Textfelder in gleichursprünglichen Frames und Frames in getrennten 
 Eingebettete Links verwenden die Basisadresse ihres Dokuments, auch in eigenständigen Frames.
 
 In Live-Ansichten aktiviert die Bedienung eines Bereichs dessen eigenen Browser-Tab, damit eingebettete Felder deine Klicks und Eingaben erhalten.
+
+Wenn du zu einem gestreamten Browserbereich wechselst, wartet Hydor kurz, bis er angezeigt wird, bevor es deinen ersten Klick sendet. Wenn sich die Seite ändert oder der Agent die Steuerung übernimmt, werden keine weiteren Eingaben gesendet. Ist die Seite noch nicht bereit, versuch es erneut.
+
+- Warum soll ich meinen ersten Klick nach dem Wechsel des Browserbereichs wiederholen?

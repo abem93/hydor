@@ -9,5 +9,6 @@
   "The browser page moved; open its menu again": "浏览器页面已移动，请重新打开菜单",
   "There is no web address here": "此处没有网址",
   "There is nothing to copy here": "此处没有可复制的内容",
-  "The browser frame changed; open its menu again": "浏览器框架已改变，请重新打开菜单"
+  "The browser frame changed; open its menu again": "浏览器框架已改变，请重新打开菜单",
+  "The browser page is not ready for input; try again": "浏览器页面尚未准备好接收输入，请重试"
 }

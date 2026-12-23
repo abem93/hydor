@@ -9,5 +9,6 @@
   "The browser page moved; open its menu again": "La página del navegador se ha desplazado; abre su menú de nuevo",
   "There is no web address here": "Aquí no hay una dirección web",
   "There is nothing to copy here": "Aquí no hay nada que copiar",
-  "The browser frame changed; open its menu again": "El marco del navegador ha cambiado; abre su menú otra vez"
+  "The browser frame changed; open its menu again": "El marco del navegador ha cambiado; abre su menú otra vez",
+  "The browser page is not ready for input; try again": "La página del navegador aún no está lista para recibir entradas; inténtalo de nuevo"
 }

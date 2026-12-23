@@ -2175,3 +2175,7 @@ Campos focados em quadros da mesma origem ou de processos separados oferecem o m
 Links incorporados usam o endereço base do documento, inclusive em quadros autocontidos.
 
 Nas visualizações ao vivo, interagir com um painel ativa a própria aba do navegador para que os campos incorporados recebam seus cliques e sua digitação.
+
+Ao mudar para um painel do navegador transmitido, o Hydor espera brevemente que ele apareça antes de enviar seu primeiro clique. Se a página mudar ou o agente retomar o controle, as entradas param. Se a página ainda não estiver pronta, tente novamente.
+
+- Por que preciso repetir o primeiro clique depois de mudar de painel do navegador?

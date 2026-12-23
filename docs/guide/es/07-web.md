@@ -2175,3 +2175,7 @@ Los campos enfocados de marcos del mismo origen o de procesos separados admiten 
 Los enlaces incrustados usan la dirección base de su documento, incluso en marcos autocontenidos.
 
 En las vistas en directo, al interactuar con un panel se activa su propia pestaña del navegador para que los campos incrustados reciban tus clics y lo que escribes.
+
+Al cambiar a un panel del navegador transmitido, Hydor espera brevemente a que se muestre antes de enviar tu primer clic. Si la página cambia o el agente recupera el control, las entradas se detienen. Si la página aún no está lista, inténtalo de nuevo.
+
+- ¿Por qué tengo que repetir el primer clic tras cambiar de panel del navegador?
