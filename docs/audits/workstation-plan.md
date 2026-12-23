@@ -4,6 +4,8 @@ Audit date: 16 December 2026. Status: **audit incomplete; standalone Tauri candi
 
 ## Current checkpoint
 
+The supplementary ab7471d4c review build adds streamed audio/video controls. All85 affected suites/types pass on Mac and Linux; Linux build, four packaged native scenarios and exact source/signature/assets/notices checks pass. Its20-artifact archive is retained. The complete777-suite baseline below belongs to e76b4712b. No live handoff or release promotion occurred.
+
 The current0.162 integration is not promoted: clean e76b4712b passes Linux build/types and777/777 default suites,11 corrected-batch checks,9 generated packaged checks and exact source/signature/license verification. The18 phone-card pictures and six guide pictures were inspected. Its exact review package and65 checksummed artifacts are archived separately; the earlier771/777 result and all six failures remain historical evidence. Wider source-security, physical/provider/iPad and complete human recovery/idle handoff gates remain open. This is Abraham Mejia’s personal fork of the original Hydor work.
 
 This is Abraham Mejia’s personal `abem93/hydor` fork of `algoprog/hydor`, maintained independently of BulkLoads. The BulkLoads production-read-only restriction remains a safety boundary for any external QA; its issue and reviewer workflow does not define this fork’s release process.

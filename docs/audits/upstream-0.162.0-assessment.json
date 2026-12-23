@@ -1449,9 +1449,11 @@
         "package-lock.json",
         "package.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-release-metadata",
+      "evidence": [
+        "docs/audits/upstream-0.162.0-release-metadata.json"
+      ],
+      "reason": "Only original release notes and version metadata; JSON manifests are unchanged after removing root version fields. No Electron-specific runtime change to port."
     },
     {
       "commit": "ec05e71fdb95860cf24d6f00a9c8fa6f66ab3536",
@@ -1690,7 +1692,7 @@
     },
     {
       "commit": "a5658cb62a9e719e20b691f9b046fa046a020d30",
-      "subject": "Use the website’s open-source AI workspace messaging in the README",
+      "subject": "Use the website\u2019s open-source AI workspace messaging in the README",
       "url": "https://github.com/algoprog/hydor/commit/a5658cb62a9e719e20b691f9b046fa046a020d30",
       "areas": [
         "documentation-and-release-notes"
@@ -1721,7 +1723,7 @@
     },
     {
       "commit": "1e76f13f8d9002326213acc467889b3c64f0c0d9",
-      "subject": "Redesign the welcome tour with a water-filled Ω and go straight to agent setup",
+      "subject": "Redesign the welcome tour with a water-filled \u03a9 and go straight to agent setup",
       "url": "https://github.com/algoprog/hydor/commit/1e76f13f8d9002326213acc467889b3c64f0c0d9",
       "areas": [
         "documentation-and-release-notes",
@@ -1834,9 +1836,11 @@
         "package-lock.json",
         "package.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-release-metadata",
+      "evidence": [
+        "docs/audits/upstream-0.162.0-release-metadata.json"
+      ],
+      "reason": "Only original release notes and version metadata; JSON manifests are unchanged after removing root version fields. No Electron-specific runtime change to port."
     },
     {
       "commit": "f0143044566b92cf06cbaa264d81314bfb1afc1e",
@@ -1926,9 +1930,11 @@
         "package-lock.json",
         "package.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-release-metadata",
+      "evidence": [
+        "docs/audits/upstream-0.162.0-release-metadata.json"
+      ],
+      "reason": "Only original release notes and version metadata; JSON manifests are unchanged after removing root version fields. No Electron-specific runtime change to port."
     },
     {
       "commit": "2b89f34e1f25c7e954f1ac20b77fe4b48a68d6a9",
@@ -2039,9 +2045,11 @@
         "package-lock.json",
         "package.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-release-metadata",
+      "evidence": [
+        "docs/audits/upstream-0.162.0-release-metadata.json"
+      ],
+      "reason": "Only original release notes and version metadata; JSON manifests are unchanged after removing root version fields. No Electron-specific runtime change to port."
     },
     {
       "commit": "29231f8c8426c34a84f9dc4c0188a10962ba4b79",
@@ -2093,9 +2101,11 @@
         "package-lock.json",
         "package.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-release-metadata",
+      "evidence": [
+        "docs/audits/upstream-0.162.0-release-metadata.json"
+      ],
+      "reason": "Only original release notes and version metadata; JSON manifests are unchanged after removing root version fields. No Electron-specific runtime change to port."
     },
     {
       "commit": "e2079acc398426deff752a8d3c863e1437b447ce",
@@ -2132,9 +2142,11 @@
         "package-lock.json",
         "package.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-release-metadata",
+      "evidence": [
+        "docs/audits/upstream-0.162.0-release-metadata.json"
+      ],
+      "reason": "Only original release notes and version metadata; JSON manifests are unchanged after removing root version fields. No Electron-specific runtime change to port."
     },
     {
       "commit": "ac273662abdc20418a758715c721d92bd33f4ab9",
@@ -2181,13 +2193,15 @@
         "package-lock.json",
         "package.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-release-metadata",
+      "evidence": [
+        "docs/audits/upstream-0.162.0-release-metadata.json"
+      ],
+      "reason": "Only original release notes and version metadata; JSON manifests are unchanged after removing root version fields. No Electron-specific runtime change to port."
     },
     {
       "commit": "460e57952e2cdb5829ec62129072bb607a40e67f",
-      "subject": "Keep each program’s usage when a conversation switches agents",
+      "subject": "Keep each program\u2019s usage when a conversation switches agents",
       "url": "https://github.com/algoprog/hydor/commit/460e57952e2cdb5829ec62129072bb607a40e67f",
       "areas": [
         "documentation-and-release-notes",
@@ -2232,9 +2246,11 @@
         "package-lock.json",
         "package.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-release-metadata",
+      "evidence": [
+        "docs/audits/upstream-0.162.0-release-metadata.json"
+      ],
+      "reason": "Only original release notes and version metadata; JSON manifests are unchanged after removing root version fields. No Electron-specific runtime change to port."
     },
     {
       "commit": "fbbcd604f8e5166007f74c2151454040aec12ae0",
@@ -2336,9 +2352,11 @@
         "package-lock.json",
         "package.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-release-metadata",
+      "evidence": [
+        "docs/audits/upstream-0.162.0-release-metadata.json"
+      ],
+      "reason": "Only original release notes and version metadata; JSON manifests are unchanged after removing root version fields. No Electron-specific runtime change to port."
     },
     {
       "commit": "f4c87ad935a2e7471861b95ae320967aae9a4ef8",
@@ -2432,9 +2450,11 @@
         "package-lock.json",
         "package.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-release-metadata",
+      "evidence": [
+        "docs/audits/upstream-0.162.0-release-metadata.json"
+      ],
+      "reason": "Only original release notes and version metadata; JSON manifests are unchanged after removing root version fields. No Electron-specific runtime change to port."
     },
     {
       "commit": "079c908862465e33967890dec32108b80c58d6a3",
@@ -2558,9 +2578,11 @@
         "package-lock.json",
         "package.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-release-metadata",
+      "evidence": [
+        "docs/audits/upstream-0.162.0-release-metadata.json"
+      ],
+      "reason": "Only original release notes and version metadata; JSON manifests are unchanged after removing root version fields. No Electron-specific runtime change to port."
     },
     {
       "commit": "15f94a3a75c791b941949822e7aea2a50e7619db",
@@ -2647,9 +2669,13 @@
         "package-lock.json",
         "package.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-release-metadata",
+      "evidence": [
+        "docs/audits/upstream-0.162.0-release-metadata.json"
+      ],
+      "reason": "Only original release notes and version metadata; JSON manifests are unchanged after removing root version fields. No Electron-specific runtime change to port."
     }
-  ]
+  ],
+  "releaseMetadataDispositionsVerified": 12,
+  "runtimeCommitReviewsRemaining": 38
 }

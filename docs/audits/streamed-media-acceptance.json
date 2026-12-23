@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "packagedSourceCommit": "ab7471d4c7454c2534a52bf67636502b250435b6",
+  "beforeSignal": {
+    "applicationSourceCommit": "6b45ede0bd837bebbafe20e3513280f3ba4c1e7a",
+    "log": "/tmp/hydor-check-71j8fjdu/run.log",
+    "failure": "Selected video control metadata is missing"
+  },
+  "macAffectedCheck": {
+    "types": true,
+    "passed": 85,
+    "log": "/tmp/hydor-check-4xivddvt/run.log"
+  },
+  "linuxAffectedCheck": {
+    "build": true,
+    "types": true,
+    "passed": 85,
+    "proof": "/tmp/hydor-qa-disk/hydor-media-context-y7bv9o31/proof.json",
+    "networkBrowserSelftestExcluded": true
+  },
+  "packagedNative": {
+    "passed": 4,
+    "scenarios": [
+      "rendered media menu and refusal checks",
+      "core session workspace and scheduling",
+      "personal browser",
+      "local Git and worktree terminals"
+    ],
+    "mediaProof": "/private/tmp/hydor-native-workspace-LzTNvd/proof.json",
+    "regressionResults": "/tmp/hydor-media-native-regressions-yupg8dkm/results.json"
+  },
+  "staticPackage": {
+    "agentToolFilesMatched": 36,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "sourceCommit": "ab7471d4c7454c2534a52bf67636502b250435b6",
+    "sourceArchiveSha256": "2602361f7572cf7d73c241cc72f8d589270e8d9b2bd9257a21409e18ca12d1b4",
+    "criticalHashes": 14,
+    "sourceFilesMatched": 7402,
+    "macMetadataFiles": 7402,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "installReady": false,
+    "installedApplicationChanged": false,
+    "liveHandoff": false
+  },
+  "dependencyLocksUnchangedSinceAuditedBaseline": true,
+  "fullDefaultSuiteBaseline": {
+    "sourceCommit": "e76b4712ba4d88f6129bb25b0794f4f0a9a2198d",
+    "passed": 777,
+    "excludedNeeds": 12,
+    "repeatedForThisFeatureBuild": false
+  },
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/ab7471d4",
+  "checksummedArtifacts": 20,
+  "realDataCopied": false,
+  "installedApplicationChanged": false,
+  "liveHandoff": false,
+  "installReady": false,
+  "remaining": [
+    "media picture-in-picture, file and AI context operations",
+    "physical audio and native/provider acceptance",
+    "wider source-security and upstream disposition review",
+    "physical iPad/external-display/PWA acceptance",
+    "complete human recovery import and idle-review backup/handoff"
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+  "verifiedMetadataOnly": 12,
+  "otherCommitsRemainPending": 38,
+  "method": "Compare each commit with its first parent: paths restricted to CHANGELOG.md/package manifests; manifests equivalent after removing root version fields only. No runtime or dependency changes.",
+  "commits": [
+    {
+      "commit": "31fe6ecf748be4e2c6639a7a87a28aa60502e63e",
+      "paths": [
+        "CHANGELOG.md",
+        "package-lock.json",
+        "package.json"
+      ],
+      "runtimeChanges": false,
+      "jsonEquivalentExceptRootVersion": true,
+      "disposition": "retain original release notes and version metadata; no shell-specific fix to port"
+    },
+    {
+      "commit": "162ad870d3da851f3be8564111cafc293803338a",
+      "paths": [
+        "CHANGELOG.md",
+        "package-lock.json",
+        "package.json"
+      ],
+      "runtimeChanges": false,
+      "jsonEquivalentExceptRootVersion": true,
+      "disposition": "retain original release notes and version metadata; no shell-specific fix to port"
+    },
+    {
+      "commit": "304ce240c49e580f39970f540c256be8f428bb6f",
+      "paths": [
+        "CHANGELOG.md",
+        "package-lock.json",
+        "package.json"
+      ],
+      "runtimeChanges": false,
+      "jsonEquivalentExceptRootVersion": true,
+      "disposition": "retain original release notes and version metadata; no shell-specific fix to port"
+    },
+    {
+      "commit": "9fa3433522cc0033e7bc72408d9bbf10a583bbd7",
+      "paths": [
+        "CHANGELOG.md",
+        "package-lock.json",
+        "package.json"
+      ],
+      "runtimeChanges": false,
+      "jsonEquivalentExceptRootVersion": true,
+      "disposition": "retain original release notes and version metadata; no shell-specific fix to port"
+    },
+    {
+      "commit": "cef380f296b69d36046526bbc630ba0813bdc172",
+      "paths": [
+        "CHANGELOG.md",
+        "package-lock.json",
+        "package.json"
+      ],
+      "runtimeChanges": false,
+      "jsonEquivalentExceptRootVersion": true,
+      "disposition": "retain original release notes and version metadata; no shell-specific fix to port"
+    },
+    {
+      "commit": "49f24597bcfcfbd731fc250fd750d9f0cf53dd70",
+      "paths": [
+        "CHANGELOG.md",
+        "package-lock.json",
+        "package.json"
+      ],
+      "runtimeChanges": false,
+      "jsonEquivalentExceptRootVersion": true,
+      "disposition": "retain original release notes and version metadata; no shell-specific fix to port"
+    },
+    {
+      "commit": "c8af6d56752f8984ff2be24127038a3f93a40e56",
+      "paths": [
+        "CHANGELOG.md",
+        "package-lock.json",
+        "package.json"
+      ],
+      "runtimeChanges": false,
+      "jsonEquivalentExceptRootVersion": true,
+      "disposition": "retain original release notes and version metadata; no shell-specific fix to port"
+    },
+    {
+      "commit": "6c76ed53f2e29e3a2d005c6c9dedd942bb532a2b",
+      "paths": [
+        "CHANGELOG.md",
+        "package-lock.json",
+        "package.json"
+      ],
+      "runtimeChanges": false,
+      "jsonEquivalentExceptRootVersion": true,
+      "disposition": "retain original release notes and version metadata; no shell-specific fix to port"
+    },
+    {
+      "commit": "779723d21494e157e4b7f2cc36c1d122489b5bd8",
+      "paths": [
+        "CHANGELOG.md",
+        "package-lock.json",
+        "package.json"
+      ],
+      "runtimeChanges": false,
+      "jsonEquivalentExceptRootVersion": true,
+      "disposition": "retain original release notes and version metadata; no shell-specific fix to port"
+    },
+    {
+      "commit": "4cf8e484d5e0467e12aa30e8526a86905fa3bf40",
+      "paths": [
+        "CHANGELOG.md",
+        "package-lock.json",
+        "package.json"
+      ],
+      "runtimeChanges": false,
+      "jsonEquivalentExceptRootVersion": true,
+      "disposition": "retain original release notes and version metadata; no shell-specific fix to port"
+    },
+    {
+      "commit": "7281fdf7ee0be7d8f68dde8cb172cb1425a42ba7",
+      "paths": [
+        "CHANGELOG.md",
+        "package-lock.json",
+        "package.json"
+      ],
+      "runtimeChanges": false,
+      "jsonEquivalentExceptRootVersion": true,
+      "disposition": "retain original release notes and version metadata; no shell-specific fix to port"
+    },
+    {
+      "commit": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+      "paths": [
+        "CHANGELOG.md",
+        "package-lock.json",
+        "package.json"
+      ],
+      "runtimeChanges": false,
+      "jsonEquivalentExceptRootVersion": true,
+      "disposition": "retain original release notes and version metadata; no shell-specific fix to port"
+    }
+  ]
+}
