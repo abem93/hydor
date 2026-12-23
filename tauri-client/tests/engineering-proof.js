@@ -24,8 +24,11 @@
   }
   if(stage==='changes'){
    await wait(()=>document.body.innerText.includes('Worktree committed line')&&document.body.innerText.includes('Worktree working line'),'Rendered working diff');
-   if(innerWidth>=1100)assert(document.querySelector('[data-intro="git-repos"]').innerText.includes('main-repository'),'Repository sidebar');
-   else assert(document.body.innerText.includes('worktree-a'),'Compact repository identity');
+   const picker=await wait(()=>document.querySelector('button[aria-label="Repositories"]'),'Repository picker');
+   assert(picker.innerText.includes('worktree-a'),'Selected worktree identity');picker.click();
+   await wait(()=>[...document.querySelectorAll('[data-intro="git-repos"] button[title]')].some(row=>row.title===fixture.repo),'Main repository in picker');
+   const selected=[...document.querySelectorAll('[data-intro="git-repos"] button[title]')].find(row=>row.title===fixture.dirs[0]);
+   assert(selected?.getAttribute('aria-current')==='page','Selected worktree in repository picker');result.repositoryPicker=true;
    result.renderedDiff=true;localStorage.setItem('wa.git.scope','all');next('history','history');return;
   }
   if(stage==='history'){
