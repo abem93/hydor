@@ -10,6 +10,8 @@ In the macOS Tauri candidate, downloading a file from the app itself opens **Sav
 
 The macOS Tauri candidate waits for its native Stop shortcuts and visible activity overlay before a computer action can start. If readiness or hiding the overlay for a screenshot cannot be confirmed, the action stops. A long-running action keeps its session marked active. Automated checks use simulated controls; real permission, display and keyboard checks are still required before installation.
 
+The workstation build starts your personal browser when you open **Browser**.
+
 ## How agents search the web
 
 Every agent you run here (Claude Code, Codex, Custom and agents that speak ACP) gets three tools from the app: a web search, a way to read a page, and a way to find pictures and videos of things. They work the same whatever the model, so a small model on your own computer searches as well as a large one.
@@ -405,7 +407,7 @@ How it behaves:
 - A menu or dialog of the app that opens over the page takes it away for a moment (a picture of it shows until it closes).
 - It keeps your sign-ins between visits, in a profile of its own that no agent can pick.
 - It opens again with the tabs you had (up to 30; blank ones and private ones are left out). With [Put unused tabs to sleep](/guide/web#sleeping-tabs) on, only the one that was in front loads, and the others come back asleep.
-- After you sign in to Hydor on this computer, the desktop app starts loading your chosen home page in the background without switching screens. It does this only if there are no tabs to restore, or if your home page was in front and any other saved tabs will come back asleep. When you open **Browser**, Hydor uses that same page. In all other cases, it waits until you open **Browser** to restore your tabs as usual.
+- Original Electron build: After you sign in to Hydor on this computer, the desktop app starts loading your chosen home page in the background without switching screens. It does this only if there are no tabs to restore, or if your home page was in front and any other saved tabs will come back asleep. When you open **Browser**, Hydor uses that same page. In all other cases, it waits until you open **Browser** to restore your tabs as usual.
 - Your tabs can open addresses on this computer and its network too (a website you are building, say).
 - If the browser can't start, the page says why, with **Try again** and **Browser settings**, which opens [Settings → Browser](/settings?s=browser).
 
@@ -2199,3 +2201,4 @@ In your personal browser, the streamed page menu also offers **Bookmark this pag
 Panels in Browser and Files open without a slide while the app is hidden, so they are ready when you return. Your foreground Motion choice still applies.
 
 - Why does an Ask panel open without animation when I return to the app?
+- “Does the workstation browser start before I open it?”

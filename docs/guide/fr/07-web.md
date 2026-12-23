@@ -10,6 +10,8 @@ Dans la version candidate de Tauri pour macOS, télécharger un fichier depuis l
 
 La version candidate Tauri pour macOS attend que ses raccourcis natifs d’arrêt et son indicateur d’activité visible soient prêts avant de lancer une action sur l’ordinateur. Si cette disponibilité ou le masquage de l’indicateur pour une capture ne peuvent pas être confirmés, l’action s’arrête. Une action longue garde sa session active. Les vérifications automatiques simulent les commandes ; les autorisations, écrans et touches réels doivent encore être vérifiés avant l’installation.
 
+Dans cette version pour poste de travail, votre navigateur personnel démarre lorsque vous ouvrez **Navigateur**.
+
 ## Comment les agents cherchent sur le web
 
 Chaque agent que vous exécutez ici (Claude Code, Codex, Custom et les agents qui parlent ACP) reçoit trois outils de l’app : une recherche web, un moyen de lire une page et un moyen de trouver des images et des vidéos de choses précises. Ils fonctionnent de la même façon quel que soit le modèle : un petit modèle sur votre propre ordinateur cherche aussi bien qu’un grand.
@@ -405,7 +407,7 @@ Son comportement :
 - Un menu ou une boîte de dialogue de l’app qui s’ouvre par-dessus la page la fait disparaître un instant (une image de la page reste affichée jusqu’à la fermeture).
 - Il conserve vos connexions d’une visite à l’autre, dans un profil qui lui est propre et qu’aucun agent ne peut choisir.
 - Il se rouvre avec les onglets que vous aviez (jusqu’à 30 ; les onglets vides et privés sont exclus). Avec [Mettre en veille les onglets inutilisés](/guide/web#sleeping-tabs) activé, seul celui qui était au premier plan se charge, et les autres reviennent en veille.
-- Après votre connexion à Hydor sur cet ordinateur, l’app de bureau commence à charger en arrière-plan la page d’accueil que vous avez choisie, sans changer d’écran. Elle ne le fait que si aucun onglet n’est à restaurer ou si votre page d’accueil était au premier plan et que les éventuels autres onglets enregistrés seront restaurés en veille. Quand vous ouvrez **Navigateur**, Hydor utilise cette même page. Dans les autres cas, Hydor attend que vous ouvriez **Navigateur** pour restaurer vos onglets comme d’habitude.
+- Version Electron d’origine : Après votre connexion à Hydor sur cet ordinateur, l’app de bureau commence à charger en arrière-plan la page d’accueil que vous avez choisie, sans changer d’écran. Elle ne le fait que si aucun onglet n’est à restaurer ou si votre page d’accueil était au premier plan et que les éventuels autres onglets enregistrés seront restaurés en veille. Quand vous ouvrez **Navigateur**, Hydor utilise cette même page. Dans les autres cas, Hydor attend que vous ouvriez **Navigateur** pour restaurer vos onglets comme d’habitude.
 - Vos onglets peuvent aussi ouvrir des adresses sur cet ordinateur et son réseau (un site web que vous créez, par exemple).
 - Si le navigateur ne peut pas démarrer, la page en donne la raison, avec **Réessayer** et **Paramètres du navigateur**, qui ouvre [Paramètres → Navigateur](/settings?s=browser).
 
@@ -2200,3 +2202,4 @@ Dans votre navigateur personnel, le menu de la page diffusée propose aussi **Aj
 Les panneaux de Navigateur et Fichiers s’ouvrent sans glissement lorsque l’app est masquée, afin d’être prêts à votre retour. Votre choix d’animation reste appliqué au premier plan.
 
 - Pourquoi le panneau Demander s’ouvre-t-il sans animation quand je reviens dans l’app ?
+- “Le navigateur de cette version démarre-t-il avant que je l’ouvre ?”

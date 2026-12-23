@@ -13,8 +13,13 @@
     await wait(async () => (await fetch('/api/sessions')).ok, 'private sign-in');
     assert(window.hydorDesktop?.browserMode === 'streamed', 'Actual owned browser capability');
     const previous = sessionStorage.getItem('download-proof');
-    if (previous) {jobIds = JSON.parse(previous); assert(Array.isArray(jobIds) && jobIds.length === 5, 'Saved job identifiers'); const kept = await jobs(); assert(jobIds.every(id => kept.some(job => job.id === id)), 'Jobs survive WebKit reload'); window.__hydorScratchProof = {done: true, ok: true, actualDownloadControls: true, scanProbePreview: true, unexpectedProgramRefused: true, pauseResume: true, stopCleanup: true, privateRefused: true, legacyKeepAdoption: true, reload: true, jobIds, cookieExposed: document.cookie.includes('wa_session=')}; return;}
-    if (location.pathname !== '/browser') {location.href = '/browser?url=' + encodeURIComponent(fixture.pageOrigin + '/files'); return;}
+    if (previous) {jobIds = JSON.parse(previous); assert(Array.isArray(jobIds) && jobIds.length === 5, 'Saved job identifiers'); const kept = await jobs(); assert(jobIds.every(id => kept.some(job => job.id === id)), 'Jobs survive WebKit reload'); assert(sessionStorage.getItem('personal-browser-deferred') === '1', 'Personal browser stayed on demand before entry'); window.__hydorScratchProof = {done: true, ok: true, actualDownloadControls: true, personalBrowserDeferred: true, scanProbePreview: true, unexpectedProgramRefused: true, pauseResume: true, stopCleanup: true, privateRefused: true, legacyKeepAdoption: true, reload: true, jobIds, cookieExposed: document.cookie.includes('wa_session=')}; return;}
+    if (location.pathname !== '/browser') {
+      await new Promise(resolve => setTimeout(resolve, 2500));
+      assert(!(await view()).open, 'Personal browser stays closed until you enter Browser');
+      sessionStorage.setItem('personal-browser-deferred', '1');
+      location.href = '/browser?url=' + encodeURIComponent(fixture.pageOrigin + '/files'); return;
+    }
     const normal = await wait(async () => (await view()).tabs.find(t => t.title === 'Generated downloads' && t.url.endsWith('/files')), 'Generated normal download page');
     const menu = await wait(() => document.querySelector('button[aria-label="Menu"]'), 'Browser menu'); menu.click();
     (await wait(() => button('Downloads'), 'Downloads menu item')).click();

@@ -89,7 +89,7 @@ try {
   native = spawn(executable, ['-ApplePersistenceIgnoreState', 'YES', '--scratch-backend', config, '--scratch-proof', proof, '--scratch-script', script], {env: {PATH: process.env.PATH, HOME: home, CUDA_VISIBLE_DEVICES: ''}, stdio: ['ignore', log, log]});
   const exit = await Promise.race([new Promise(r => native.once('exit', r)), new Promise((_, reject) => {const timer = setTimeout(() => reject(Error('Native download proof timed out')), 120000); timer.unref();})]);
   const result = fs.existsSync(proof) ? JSON.parse(fs.readFileSync(proof, 'utf8')) : null; fs.writeFileSync(path.join(scratch, 'requests.json'), JSON.stringify(requests, null, 2));
-  assert.equal(exit, 0, JSON.stringify(result)); assert.equal(result?.ok, true, JSON.stringify(result)); assert.equal(result.cookieExposed, false);
+  assert.equal(exit, 0, JSON.stringify(result)); assert.equal(result?.ok, true, JSON.stringify(result)); assert.equal(result.cookieExposed, false); assert.equal(result.personalBrowserDeferred, true);
   const downloads = path.join(home, 'Downloads');
   for (const [name, bytes] of [['report.txt', report], ['picture.png', picture], ['slow.bin', slow], ['legacy.bin', legacy]]) {
     const file = path.join(downloads, name); assert(fs.readFileSync(file).equals(bytes), name + ': exact bytes'); assert.equal(fs.statSync(file).mode & 0o777, 0o600);

@@ -413,7 +413,7 @@ On a Mac, the app puts the command on your PATH by itself.
 - [Web search](docs/search-providers.md) follows your provider order across agents and subagents. Naget Search is first by default. Only a provider failure triggers a fallback.
 - Research with cited sources, deep research reports, and a browser you can watch and take over
   ([research](docs/guide/08-research.md)). In the desktop apps that browser runs inside the app, with nothing to install.
-- **A browser of your own** in the desktop app, with your home page preloaded when you start there,
+- **A browser of your own** in the desktop app, with on-demand startup in this workstation build and home-page preloading in the original Electron build,
   an address bar that finds your tabs, bookmarks and history by
   what a page is about, an ad and tracker blocker that hides cookie banners, private tabs, pages translated into your
   language or said in simpler words, reader view with reading aids, a paper’s page saved to your project with its PDF
@@ -680,3 +680,5 @@ Browser and Files side panels open immediately while the app is hidden, keeping 
 The Tauri candidate now connects Download everything to the owned personal browser through the existing scan list, filters, probes, previews and job queue. The human-only route and private-tab restrictions remain. Jobs capture exact database-backed file grants, retain page referrers, stream decoded responses, require native quarantine marking and pause for size approval or lost disk space. Generated component checks cover the queue and transfer behavior; the new native-owned-grabs fixture exercises the actual packaged controls, but fresh package acceptance and legacy-part/shared-folder recovery remain pending.
 
 Paused Electron download jobs in the Tauri candidate can adopt their verified old .keep links. Keeper-only parts are restored without overwrite, paired links are reduced to one before writing, and interrupted private claims can be resumed. Every known link must identify the same owned inode with no additional hard links; symlinks, changed keepers and unknown recovery contents are preserved and refused. New transfers never adopt colliding keepers. Generated native acceptance seeds a paused legacy pair and requires actual Range resume, exact final bytes and quarantine metadata; fresh acceptance of this addition remains pending.
+
+The workstation build starts the separate personal-browser engine when you open Browser. The original Electron preload path remains in shared source; opening Browser, following a browser link and restoring tabs on entry keep the existing controls. Generated native startup diagnostics verify the earlier unsolicited context; the new native fixture requires a closed personal browser before entry and then exercises the actual Browser workflow.

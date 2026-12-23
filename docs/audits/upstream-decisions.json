@@ -213,6 +213,20 @@
         "/tmp/hydor-check-ekbxlaor/run.log"
       ],
       "remaining": "No actual provider billing, live data migration or whole-app acceptance is implied."
+    },
+    {
+      "commit": "cba5538d2ff7de392b5517ee48d9fe5d610c0ecf",
+      "disposition": "adapt",
+      "scope": [
+        "web/src/features/browser/browsing.ts: preloadBrowserHome startup eligibility"
+      ],
+      "reason": "The streamed workstation capability activated the shared Shell preload effect before the person opened Browser. A generated native startup diagnostic observed an open personal-browser context. Limit background preload to the actual local Electron browser bridge. The workstation personal browser starts on explicit Browser entry.",
+      "evidence": [
+        "docs/audits/browser-on-demand-startup.json",
+        "/private/tmp/hydor-native-startup-browser-gAgC5X/proof.json",
+        "/tmp/hydor-check-0of61bow/run.log"
+      ],
+      "remaining": "All other runtime, image and documentation hunks in this upstream commit remain pending. Fresh clean-source native acceptance of on-demand startup is required."
     }
   ]
 }

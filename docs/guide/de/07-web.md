@@ -10,6 +10,8 @@ In der Tauri-Kandidatin für macOS öffnet ein Download aus der App selbst **Sav
 
 Der macOS-Tauri-Kandidat wartet vor einer Computeraktion auf seine nativen Stopp-Tastenkürzel und die sichtbare Aktivitätsanzeige. Kann die Bereitschaft oder das Ausblenden der Anzeige für einen Screenshot nicht bestätigt werden, stoppt die Aktion. Eine länger laufende Aktion hält die Sitzung aktiv. Automatische Prüfungen simulieren die Steuerung; echte Berechtigungen, Bildschirme und Tastatureingaben müssen vor der Installation noch geprüft werden.
 
+Im Workstation-Build startet dein persönlicher Browser, wenn du **Browser** öffnest.
+
 ## So suchen Agents im Web
 
 Jeder Agent, den du hier ausführst (Claude Code, Codex, Custom und Agents, die ACP sprechen), bekommt von der App drei Werkzeuge: eine Websuche, eine Möglichkeit, eine Seite zu lesen, und eine Möglichkeit, Bilder und Videos zu Dingen zu finden. Sie funktionieren unabhängig vom Modell, sodass ein kleines Modell auf deinem eigenen Computer genauso gut sucht wie ein großes.
@@ -405,7 +407,7 @@ Wie er sich verhält:
 - Ein Menü oder Dialog der App, der sich über der Seite öffnet, verdeckt sie für einen Moment (bis er sich schließt, ist ein Bild von ihr zu sehen).
 - Er behält deine Anmeldungen zwischen den Besuchen, in einem eigenen Profil, das kein Agent wählen kann.
 - Er öffnet sich wieder mit den Tabs, die du hattest (bis zu 30; leere und private bleiben außen vor). Ist [Ungenutzte Tabs schlafen legen](/guide/web#sleeping-tabs) eingeschaltet, wird nur der Tab geladen, der vorn war, und die anderen kommen im Ruhezustand zurück.
-- Nach deiner Anmeldung bei Hydor auf diesem Computer beginnt die Desktop-App, deine Startseite im Hintergrund zu laden. Das passiert nur, wenn es keine Tabs zum Wiederherstellen gibt oder wenn deine Startseite vorn war und alle weiteren gespeicherten Tabs im Ruhezustand zurückkehren. Du bleibst in der aktuellen Ansicht. Wenn du **Browser** öffnest, verwendet Hydor dieselbe Seite. In allen anderen Fällen stellt Hydor deine Tabs wie gewohnt erst wieder her, wenn du **Browser** öffnest.
+- Ursprüngliche Electron-Version: Nach deiner Anmeldung bei Hydor auf diesem Computer beginnt die Desktop-App, deine Startseite im Hintergrund zu laden. Das passiert nur, wenn es keine Tabs zum Wiederherstellen gibt oder wenn deine Startseite vorn war und alle weiteren gespeicherten Tabs im Ruhezustand zurückkehren. Du bleibst in der aktuellen Ansicht. Wenn du **Browser** öffnest, verwendet Hydor dieselbe Seite. In allen anderen Fällen stellt Hydor deine Tabs wie gewohnt erst wieder her, wenn du **Browser** öffnest.
 - Deine Tabs können auch Adressen auf diesem Computer und in seinem Netzwerk öffnen (zum Beispiel eine Website, die du gerade baust).
 - Kann der Browser nicht starten, nennt die Seite den Grund, mit **Erneut versuchen** und **Browser-Einstellungen**, was [Einstellungen → Browser](/settings?s=browser) öffnet.
 
@@ -2200,3 +2202,4 @@ Im persönlichen Browser bietet das Menü der übertragenen Seite auch **Lesezei
 Die Spalten in Browser und Dateien öffnen sich ohne Einschieben, während die App verborgen ist, damit sie beim Zurückkehren bereit sind. Deine Bewegungseinstellung gilt weiterhin, wenn die App im Vordergrund ist.
 
 - Warum öffnet sich die Fragen-Spalte ohne Animation, wenn ich zur App zurückkehre?
+- “Startet der Browser im Workstation-Build, bevor ich ihn öffne?”

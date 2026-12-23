@@ -10,6 +10,8 @@ En la versión candidata de Tauri para macOS, descargar un archivo desde la prop
 
 La versión candidata de Tauri para macOS espera a que estén listos los atajos nativos de parada y el indicador visible de actividad antes de iniciar una acción en el ordenador. Si no puede confirmar que estén listos o que el indicador esté oculto para una captura, la acción se detiene. Una acción larga mantiene la sesión activa. Las pruebas automáticas simulan los controles; todavía hay que comprobar los permisos, las pantallas y el teclado reales antes de instalar.
 
+En esta versión para estación de trabajo, tu navegador personal se inicia al abrir **Navegador**.
+
 ## Cómo buscan los agentes en la web
 
 Todos los agentes que ejecutas aquí (Claude Code, Codex, Custom y los agentes que usan ACP) reciben de la app tres herramientas: una búsqueda web, una forma de leer una página y una forma de encontrar imágenes y videos de cosas. Funcionan igual sea cual sea el modelo, así que un modelo pequeño en tu propia computadora busca igual de bien que uno grande.
@@ -405,7 +407,7 @@ Cómo se comporta:
 - Un menú o diálogo de la app que se abre sobre la página la quita por un momento (se muestra una imagen de ella hasta que se cierra).
 - Conserva tus inicios de sesión entre visitas, en un perfil propio que ningún agente puede elegir.
 - Se abre de nuevo con las pestañas que tenías (hasta 30; las pestañas en blanco y las privadas se omiten). Con [Suspender pestañas sin usar](/guide/web#sleeping-tabs) activado, solo se carga la que estaba al frente, y las demás vuelven suspendidas.
-- Cuando inicias sesión en Hydor en esta computadora, la app de escritorio empieza a cargar en segundo plano la página de inicio que elegiste, sin cambiar de pantalla. Solo lo hace si no hay pestañas que restaurar o si la página de inicio era la pestaña activa y las demás pestañas guardadas, si las hay, se restauran suspendidas. Cuando abres **Navegador**, Hydor usa esa misma página. En los demás casos, espera a que abras **Navegador** para restaurar tus pestañas como de costumbre.
+- Versión original de Electron: Cuando inicias sesión en Hydor en esta computadora, la app de escritorio empieza a cargar en segundo plano la página de inicio que elegiste, sin cambiar de pantalla. Solo lo hace si no hay pestañas que restaurar o si la página de inicio era la pestaña activa y las demás pestañas guardadas, si las hay, se restauran suspendidas. Cuando abres **Navegador**, Hydor usa esa misma página. En los demás casos, espera a que abras **Navegador** para restaurar tus pestañas como de costumbre.
 - Tus pestañas también pueden abrir direcciones de esta computadora y de su red (por ejemplo, un sitio web que estás creando).
 - Si el navegador no puede iniciarse, la página explica por qué, con **Reintentar** y **Configuración del navegador**, que abre [Configuración → Navegador](/settings?s=browser).
 
@@ -2200,3 +2202,4 @@ En tu navegador personal, el menú de la página transmitida también ofrece **A
 Los paneles de Navegador y Archivos se abren sin deslizarse cuando la app está oculta, para estar listos cuando vuelvas. Tu opción de movimiento sigue aplicándose en primer plano.
 
 - ¿Por qué el panel Preguntar aparece sin animación cuando vuelvo a la app?
+- “¿El navegador de esta versión se inicia antes de que lo abra?”

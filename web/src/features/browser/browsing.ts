@@ -89,7 +89,8 @@ export function takeView(view: BrowserView | undefined | null) {
 /** The signed-in desktop shell can prepare the native page without showing or subscribing to it.
  * Discard this snapshot. Opening Browser gets the latest view and retries a failed launch. */
 export function preloadBrowserHome() {
-  if (!ownBrowserHere() || window.location.pathname === '/browser') return;
+  // Keep the workstation’s separate owned engine on demand.
+  if (!desktopBrowser() || machineId || window.location.pathname === '/browser') return;
   void post('/api/browser/browsing/open', { preload: true }).catch(() => {});
 }
 

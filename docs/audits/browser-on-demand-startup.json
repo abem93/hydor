@@ -1,0 +1,33 @@
+{
+  "status": "component-verified-native-after-pending",
+  "parentCommit": "7a8c2a7e130c5b9f9df22b21377e53dc21034858",
+  "upstreamCommit": "cba5538d2ff7de392b5517ee48d9fe5d610c0ecf",
+  "scope": "startup preload only; remainder of original commit remains pending",
+  "sourceFiles": {
+    "web/src/features/browser/browsing.ts": "1697fe828e7ff4639b47e690f51f01aac304b96ca846a19b3a886a8dae426457"
+  },
+  "verifiedGap": "The streamed workstation capability activated the shared Shell preload effect before the person opened Browser. A generated native startup diagnostic observed an open personal-browser context.",
+  "correction": "Limit background preload to the actual local Electron browser bridge. The workstation personal browser starts on explicit Browser entry.",
+  "evidence": {
+    "before": "/private/tmp/hydor-native-startup-browser-gAgC5X/proof.json",
+    "beforeResult": {
+      "ok": true,
+      "warmed": true,
+      "tabs": [
+        "about:blank"
+      ],
+      "cookieExposed": false
+    },
+    "componentAfter": "/tmp/hydor-check-0of61bow/run.log",
+    "types": true,
+    "passed": 12,
+    "nativeAfter": "pending fresh clean-source package"
+  },
+  "preserved": [
+    "Original Electron preload",
+    "Explicit Browser entry and saved-tab restoration",
+    "Separate per-session QA browser"
+  ],
+  "installedAppChanged": false,
+  "liveHandoff": false
+}

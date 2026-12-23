@@ -10,6 +10,8 @@ Na versão candidata do Tauri para macOS, baixar um arquivo pelo próprio app ab
 
 A versão candidata do Tauri para macOS aguarda os atalhos nativos de parada e o indicador visível de atividade antes de iniciar uma ação no computador. Se não puder confirmar que estão prontos ou que o indicador está oculto para uma captura, a ação é interrompida. Uma ação demorada mantém a sessão ativa. As verificações automáticas simulam os controles; as permissões, telas e teclas reais ainda precisam ser verificadas antes da instalação.
 
+Nesta versão para estação de trabalho, seu navegador pessoal inicia quando você abre **Navegador**.
+
 ## Como os agentes pesquisam na web
 
 Todo agente que você executa aqui (Claude Code, Codex, Custom e agentes que falam ACP) recebe três ferramentas do app: uma pesquisa na web, uma forma de ler uma página e uma forma de encontrar imagens e vídeos de coisas. Elas funcionam do mesmo jeito seja qual for o modelo, então um modelo pequeno no seu próprio computador pesquisa tão bem quanto um grande.
@@ -405,7 +407,7 @@ Como ele se comporta:
 - Um menu ou diálogo do app que se abre sobre a página a retira por um instante (uma imagem dela fica visível até que ele se feche).
 - Ele mantém seus logins entre as visitas, em um perfil próprio que nenhum agente pode escolher.
 - Ele abre de novo com as abas que você tinha (até 30; as em branco e as privadas ficam de fora). Com [Suspender abas sem uso](/guide/web#sleeping-tabs) ativado, só a aba que estava em primeiro plano é carregada, e as outras voltam suspensas.
-- Depois que você entra no Hydor neste computador, o app para desktop começa a carregar em segundo plano a página inicial que você escolheu, sem mudar de tela. Isso só acontece quando não há abas para restaurar ou quando a página inicial estava em primeiro plano e as demais abas salvas, se houver, voltam suspensas. Quando você abre o **Navegador**, o Hydor usa essa mesma página. Nos outros casos, o Hydor espera você abrir o **Navegador** para restaurar suas abas como de costume.
+- Versão original em Electron: Depois que você entra no Hydor neste computador, o app para desktop começa a carregar em segundo plano a página inicial que você escolheu, sem mudar de tela. Isso só acontece quando não há abas para restaurar ou quando a página inicial estava em primeiro plano e as demais abas salvas, se houver, voltam suspensas. Quando você abre o **Navegador**, o Hydor usa essa mesma página. Nos outros casos, o Hydor espera você abrir o **Navegador** para restaurar suas abas como de costume.
 - Suas abas também podem abrir endereços deste computador e da rede dele (um site que você está criando, por exemplo).
 - Se o navegador não consegue iniciar, a página diz por quê, com **Tentar de novo** e **Configurações do navegador**, que abre [Configurações → Navegador](/settings?s=browser).
 
@@ -2200,3 +2202,4 @@ No navegador pessoal, o menu da página transmitida também oferece **Favoritar 
 Os painéis de Navegador e Arquivos abrem sem deslizar enquanto o app está oculto, para estarem prontos quando você voltar. Sua escolha de movimento continua valendo em primeiro plano.
 
 - Por que o painel Perguntar abre sem animação quando volto ao app?
+- “O navegador desta versão inicia antes de eu abri-lo?”
