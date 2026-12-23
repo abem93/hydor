@@ -1,0 +1,40 @@
+{
+  "status": "source-reviewed-retain-shared-session-activity",
+  "sourceBase": "d71f0288630bc432fcf4d1199741dc37c3be4d0a",
+  "upstreamCommit": "679588dd6af3d4fb12f0a7bb1a8695d7ccd1d104",
+  "sourceFiles": {
+    "web/src/features/session/Composer.tsx": "4058b8f13f42fa0fec362291e15e3bc5df6ab9ff03cabe125c26dd29e31afadb",
+    "web/src/features/session/QueueList.tsx": "c1a2aca6ab75f3da00edf7e4a9cfd1fe7820d50e89adbb2a95554b9e14df2ad9",
+    "web/src/features/session/QueueRows.css": "9d40b13994d2ffb69c45ec689a7230f1a99a4bbbec0fd72fadfc99e893ba1ffa",
+    "web/src/features/session/SessionActivity.css": "6e308d3ee41380ded90233d7ca872498f20266b43a48999117122cf29b49b46d",
+    "web/src/features/session/WorkTray.css": "375ec93ea7b78e254043ffbb432afc53c75904bd2a8235145159e59cbb6c8cd1",
+    "web/src/features/session/WorkTray.tsx": "cbff850f19be1dceb5d892e82c5be2d5f6760359db4eb42775dde72c0c6b8092"
+  },
+  "readScope": [
+    "Complete original Composer, QueueList and WorkTray runtime diff and all three CSS additions",
+    "README/features, English session guide and changed text in seven translations",
+    "Original four dark/light queue/later guide images inspected; generated guide-shot assertions read",
+    "Thirteen new translation keys per language: nonempty strings and placeholders verified, existing values unchanged",
+    "One vector replaced; embedding model unchanged; no dependencies or native binaries changed"
+  ],
+  "decision": "Retain separate shared Background work and Message queue disclosures, next-message preview, readable internal notices and preserved queued editor attachments. Stop all requires confirmation and leaves jobs running; Send now uses the existing one-message route while Resume queue is explicit. This commit adds no server endpoint, native capability, provider action or changed approval boundary.",
+  "boundaries": [
+    "Queue is folded initially; work and queue open independently through one keyed session disclosure state",
+    "Internal notices use readable labels; personal message and copied peer message editing remain distinct from internal notices",
+    "Open queue editor stays mounted with unsaved attachments when another panel opens",
+    "Confirmation before Stop all; job controls remain separate; own running-location stop guards retained",
+    "Native per-session workspace and fork parent/task/internal/scheduled filters are unchanged"
+  ],
+  "candidateDifferences": "WorkTray and all three CSS files match the original commit. Later shared composer sizing and image-feedback additions are tracked separately. Current QueueList differs only by the later captured session key for image feedback.",
+  "evidence": {
+    "affectedCheck": "/tmp/hydor-check-d_dwau8g/run.log",
+    "types": true,
+    "suites": 12
+  },
+  "remaining": [
+    "Actual packaged queue/work panel interaction, edit preservation, menu keyboard and drag coverage",
+    "Physical iPad/touch and screenshot matrix",
+    "Other upstream/runtime/distribution/provider/handoff gates"
+  ],
+  "installedAppOrDataChanged": false
+}

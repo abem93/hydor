@@ -670,9 +670,11 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-session-activity",
+      "evidence": [
+        "docs/audits/upstream-session-activity-review.json"
+      ],
+      "reason": "Retain separate shared Background work and Message queue disclosures, next-message preview, readable internal notices and preserved queued editor attachments. Stop all requires confirmation and leaves jobs running; Send now uses the existing one-message route while Resume queue is explicit. This commit adds no server endpoint, native capability, provider action or changed approval boundary."
     },
     {
       "commit": "6e1d166577a0acf932224e3caa1e578df58b1317",
@@ -2722,5 +2724,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 19
+  "runtimeCommitReviewsRemaining": 18
 }

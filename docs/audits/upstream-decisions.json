@@ -516,6 +516,51 @@
         "Touch/keyboard/screenshot visual matrix and physical iPad acceptance",
         "Remaining source/distribution/platform/provider/handoff gates"
       ]
+    },
+    {
+      "commit": "679588dd6af3d4fb12f0a7bb1a8695d7ccd1d104",
+      "disposition": "retain",
+      "scope": [
+        "README.md",
+        "docs/features.md",
+        "docs/guide/02-sessions.md",
+        "docs/guide/de/02-sessions.md",
+        "docs/guide/el/02-sessions.md",
+        "docs/guide/es/02-sessions.md",
+        "docs/guide/fr/02-sessions.md",
+        "docs/guide/images/sessions-later-light.webp",
+        "docs/guide/images/sessions-later.webp",
+        "docs/guide/images/sessions-queue-light.webp",
+        "docs/guide/images/sessions-queue.webp",
+        "docs/guide/ja/02-sessions.md",
+        "docs/guide/pt/02-sessions.md",
+        "docs/guide/zh/02-sessions.md",
+        "scripts/guide-shots/shots.mjs",
+        "server/find/shipped-vectors.json",
+        "web/src/features/session/Composer.tsx",
+        "web/src/features/session/QueueList.tsx",
+        "web/src/features/session/QueueRows.css",
+        "web/src/features/session/SessionActivity.css",
+        "web/src/features/session/WorkTray.css",
+        "web/src/features/session/WorkTray.tsx",
+        "web/src/i18n/de.json",
+        "web/src/i18n/el.json",
+        "web/src/i18n/es.json",
+        "web/src/i18n/fr.json",
+        "web/src/i18n/ja.json",
+        "web/src/i18n/pt.json",
+        "web/src/i18n/strings.json",
+        "web/src/i18n/zh.json"
+      ],
+      "reason": "Retain separate shared Background work and Message queue disclosures, next-message preview, readable internal notices and preserved queued editor attachments. Stop all requires confirmation and leaves jobs running; Send now uses the existing one-message route while Resume queue is explicit. This commit adds no server endpoint, native capability, provider action or changed approval boundary.",
+      "evidence": [
+        "docs/audits/upstream-session-activity-review.json"
+      ],
+      "remaining": [
+        "Actual packaged queue/work panel interaction, edit preservation, menu keyboard and drag coverage",
+        "Physical iPad/touch and screenshot matrix",
+        "Other upstream/runtime/distribution/provider/handoff gates"
+      ]
     }
   ]
 }

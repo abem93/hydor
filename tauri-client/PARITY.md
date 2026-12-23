@@ -2,7 +2,7 @@
 
 Status: standalone macOS candidate built with its own Node, tmux, server and production dependencies. Not install-ready: normal managed startup is gated and live data handoff is unverified.
 
-Integration candidate: original-upstream0.162.0 on the personal fork. Clean c7de6b5d4 passes Linux build and792/792 default suites;12 NEEDS suites remain excluded. Later folder/plugin file-identity defenses pass scoped Mac/Linux checks, and clean fd91e8b67 passes exact-package source/signature/assets/licenses and native core-workspace acceptance. Clean2d10375aa matches78 plugin files and passes15 actual bundled-plugin tests plus native core workspace acceptance.19 original upstream reviews, remaining browser/source/distribution/physical/provider/iPad gates, complete human recovery import, consistent backup and idle-review handoff remain open. The installed app, data and reviews remain untouched.
+Integration candidate: original-upstream0.162.0 on the personal fork. Clean c7de6b5d4 passes Linux build and792/792 default suites;12 NEEDS suites remain excluded. Later folder/plugin file-identity defenses pass scoped Mac/Linux checks, and clean fd91e8b67 passes exact-package source/signature/assets/licenses and native core-workspace acceptance. Clean2d10375aa matches78 plugin files and passes15 actual bundled-plugin tests plus native core workspace acceptance.18 original upstream reviews, remaining browser/source/distribution/physical/provider/iPad gates, complete human recovery import, consistent backup and idle-review handoff remain open. The installed app, data and reviews remain untouched.
 
 | Area | Required evidence | Status |
 |---|---|---|

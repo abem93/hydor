@@ -349,3 +349,5 @@ Clean2d10375aa package/source/plugin verification and native core workspace pass
 Image-copy markupfbe0a78a has a complete shared-source disposition and five passing affected suites. Captured-session draft routing and existing attachment limits remain; actual native canvas-to-draft/touch/visual acceptance is still required.19 original upstream reviews remain.
 
 Verified generated image-feedback draft flow in exact package2d10375aa at two window sizes, using separate scratch backends: zoom retains full PNG dimensions, original rendered pixels stay unchanged, feedback text remains editable, no turn is sent, and live8790 is unchanged. Added repeatable native fixture; no physical pointer/OS-file-picker acceptance claimed.
+
+Reviewed original679588dd6a session activity changes: retain separate queue/background disclosures, next-message preview, readable internal notices, unsaved editor preservation and explicit stop/resume semantics. Types and12 affected suites pass; no new native permission or server endpoint. Actual queue/work UI interactions remain a separate native acceptance gate.18 upstream runtime reviews remain.
