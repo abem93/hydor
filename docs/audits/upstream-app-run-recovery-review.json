@@ -49,10 +49,11 @@
   ],
   "remaining": [
     "Complete original079c908862 UI/templates/forms/views/source disposition",
-    "App-run native UI, real-provider and physical-device acceptance",
+    "Remaining app-run native UI paths, real-provider and physical-device acceptance",
     "Remaining upstream/distribution/platform/handoff gates"
   ],
   "runtimeCommitReviewsRemaining": 16,
   "installedAppOrDataChanged": false,
-  "platformLimit": "The same bubblewrap-only code-step requirement is present in pinned original-upstream cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8 server/apps/code.ts; the Mac sandbox cases are not a Tauri-only regression."
+  "platformLimit": "The same bubblewrap-only code-step requirement is present in pinned original-upstream cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8 server/apps/code.ts; the Mac sandbox cases are not a Tauri-only regression.",
+  "additionalUiEvidence": "docs/audits/native-app-launch.json"
 }

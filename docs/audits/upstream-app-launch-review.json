@@ -1,0 +1,72 @@
+{
+  "status": "partial-launch-result-source-review",
+  "upstreamCommit": "079c908862465e33967890dec32108b80c58d6a3",
+  "sourceBase": "3ae42bde2e75c6e6e286926d00fb406567511395",
+  "scope": "Complete original commit diffs for listed files; complete new launch/discovery/LaunchForm files and tests. This does not clear the full upstream commit.",
+  "files": {
+    "web/src/features/apps/AppPage.tsx": {
+      "currentSha256": "fa62800b97e3acec346d46e1432b3a106427655dc9f4c5e00d96d29d99737257",
+      "upstreamBlob": "1ddc815a3467f0c4c5c7cab380a9954826d73278"
+    },
+    "web/src/features/apps/RunPage.tsx": {
+      "currentSha256": "30f36cdf1cffba1d80f855bcce44447360d944dd9139757ec2097978ef007869",
+      "upstreamBlob": "ef19b7f79544aaccde6b72a7513b5df552483c21"
+    },
+    "web/src/features/apps/Form.tsx": {
+      "currentSha256": "98e67fc636494bb18ab0bc00ace58e538838108e8a270cddfc642765ad21b06f",
+      "upstreamBlob": "cef41c2880ce782dcc58fdb38032dbaa4414a8d7"
+    },
+    "web/src/features/apps/LaunchForm.tsx": {
+      "currentSha256": "ea101781159da10dd37f90d22d301c0beec3daedec5808df8f4c12542eafd2fe",
+      "upstreamBlob": "305bc86fd43a7a149b940c24140087da3e39f624"
+    },
+    "web/src/features/apps/launch.ts": {
+      "currentSha256": "58302a6346b3fdd516dfa90512e56c19e7d962bd68b6304c6ee3829dd7c1d764",
+      "upstreamBlob": "b1630d76cac288c6a2dc587c2834a59c8ba8b566"
+    },
+    "web/src/features/apps/launch-test.ts": {
+      "currentSha256": "1ce69ba0292ab2d15cd28e2e28f4845395632129e2587d67beac2a03c301629a",
+      "upstreamBlob": "fd8cb1686341f4a9a1d23a4f714f6c3fa8b8be7e"
+    },
+    "web/src/features/apps/discovery.ts": {
+      "currentSha256": "af2e6f26e287bd1ddee90099fe9a4f26e5bddd6bf698319f57da56ba9d3eead3",
+      "upstreamBlob": "c6b43b978d0edca10bea5a598c7c3207acd83bf2"
+    },
+    "web/src/features/apps/discovery-test.ts": {
+      "currentSha256": "b560373b9bb028de7b93702c354d538577279c6ecc3f615aa7665fbdc782ef3f",
+      "upstreamBlob": "bb05a13f4cf9793cd179b7e46d04c8fc3692b550"
+    },
+    "web/src/features/apps/Result.tsx": {
+      "currentSha256": "b1a5ba25d04e43240d5a27a2e084e5832018c3224d06fb9a870e3d4448f80969",
+      "upstreamBlob": "c75d39e6d8b5d430ffc38b3bc47a78d01e980822"
+    },
+    "web/src/features/apps/FollowUps.tsx": {
+      "currentSha256": "63cbe7b6c8a2b5815fc1a42b43a5bfcf96e355245e8ba37734ec9809d2582ea7",
+      "upstreamBlob": "d7b34437ed9e25914b9801ff4aa34a72c5a66fd8"
+    },
+    "web/src/features/apps/api.ts": {
+      "currentSha256": "bc00c907de0e763ad63611d8311879c078ea444bdce472d220b601a8e0305f41",
+      "upstreamBlob": "01b89c0d201bed59c7fbab430aa3478d9c65fb0b"
+    }
+  },
+  "findings": [
+    "Required/invalid secondary fields are revealed; explicit edits and blanks survive late settings and examples",
+    "Examples do not invent command/path/permission inputs or reuse uploaded-file names as attachments",
+    "Earlier-answer loading is cancellable, rejects mismatched run/app/flow and blocks submission after failure",
+    "Form, question and follow-up submission have in-flight guards; uncertain follow-up delivery asks for inspection instead of silent retry",
+    "Run refreshes cancel superseded requests and retain cached answers on failure; result and question state are keyed to the current run",
+    "User-authored values are rendered as text/Markdown or through existing scoped app view permissions; no new native capability in these diffs"
+  ],
+  "evidence": [
+    "docs/audits/native-app-launch.json",
+    "/tmp/hydor-check-eqdywik3/run.log"
+  ],
+  "remaining": [
+    "Gallery/Recent and Builder/BuilderParts source review",
+    "Remaining server, templates, views, UI-kit, search/catalog, translations, guides and images from original079",
+    "Native rich/custom views, upload, follow-up and refresh failure interactions",
+    "Real-provider, OS/distribution and physical-device acceptance"
+  ],
+  "fullCommitDisposition": "pending",
+  "runtimeCommitReviewsRemaining": 16
+}

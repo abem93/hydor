@@ -2614,7 +2614,9 @@
       ],
       "disposition": "pending",
       "evidence": [
-        "docs/audits/upstream-app-run-recovery-review.json"
+        "docs/audits/upstream-app-run-recovery-review.json",
+        "docs/audits/upstream-app-launch-review.json",
+        "docs/audits/native-app-launch.json"
       ],
       "reason": "Retain reviewed run-recovery core: transactional child links and lost-link recovery, one reminder per turn, single completion notification, preserved earlier result on failed follow-up, refusal to repeat uncertain writes or retry unknown tools solely on readOnlyHint. This is a partial original-commit disposition; discovery/forms/templates/views and other changed files remain pending."
     },

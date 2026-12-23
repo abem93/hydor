@@ -1,0 +1,60 @@
+{
+  "status": "native-generated-app-launch-verified",
+  "sourceBase": "3ae42bde2e75c6e6e286926d00fb406567511395",
+  "packageSource": {
+    "base": "2d10375aa12b84fdbfb77946e30b1259d75215d2",
+    "modified": false,
+    "archive": "source.tar.gz",
+    "sha256": "c339485e81065ca4dc7c9dbbf7ea4d00fc3987895747fc705307ce8ba3f27c9a"
+  },
+  "proofs": [
+    "/private/tmp/hydor-native-app-run-Snbz1Q/proof.json",
+    "/private/tmp/hydor-native-app-run-9q6leG/proof.json"
+  ],
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/native-app-launch-2d10375a",
+  "requestedWindowSizes": [
+    [
+      768,
+      480
+    ],
+    [
+      334,
+      480
+    ]
+  ],
+  "actualContentSizes": [
+    {
+      "height": 448,
+      "width": 768
+    },
+    {
+      "height": 448,
+      "width": 334
+    }
+  ],
+  "checks": [
+    "Blank required input creates no run",
+    "Typed input launches through the associated form submit button",
+    "Waiting confirmation remains after reload; no automatic answer",
+    "Explicit Yes produces the rendered expected result and one saved record",
+    "Run again prefills earlier answers without creating another run",
+    "Eight relevant UI/recovery source files match package source; private profiles, no Keychain, live8790 listener unchanged"
+  ],
+  "sourceFiles": {
+    "tauri-client/tests/native-app-run.mjs": "5101cffbd140350f7bd855ecab594a9229fa7affd8f117bb532314f11f8cfcf3",
+    "tauri-client/tests/app-run-proof.js": "3f6152c14f1f268f69f28f5649da92330ae46ce09314ef71c12f5a231a1547a0"
+  },
+  "affectedCheck": "/tmp/hydor-check-eqdywik3/run.log",
+  "fixtureCorrections": [
+    "A global Run text selector matched a separate sidebar control; target the submit button linked to the launch form",
+    "Use default-text inputs without requiring a literal type attribute; record DOM diagnostics and bound waits/cleanup"
+  ],
+  "notEstablished": [
+    "Real provider or paid-service execution",
+    "Rich/custom app views, builder, uploads, public apps and every follow-up/error path",
+    "Physical gestures, OS file picker or physical iPad/external display",
+    "Full original upstream079 disposition, distribution and live installation acceptance"
+  ],
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}
