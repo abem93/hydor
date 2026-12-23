@@ -143,6 +143,8 @@ Cada hallazgo tiene:
 - **Lo aprendido**: una o dos frases con las cifras, dónde se cumple o por qué falló.
 - **Evidencia**, como máximo 12 elementos: ejecuciones, puntuaciones y tablas de resultados de [Experimentos](/guide/experiments), commits, archivos, artículos y sesiones.
 
+Los archivos de evidencia de un proyecto o sus worktrees se guardan con una ruta relativa al proyecto. Se omite el nombre de la carpeta del checkout; la ruta y la etiqueta guardadas siguen sin poder contener secretos.
+
 Una cifra medida en lo aprendido (una puntuación, una mejora, una proporción) necesita la ejecución, la puntuación o la tabla de donde sale o, si es lo que informa un artículo, ese artículo; de lo contrario, el hallazgo se rechaza. Los números en nombres (BM25, nDCG@10), los años y los recuentos como 3 semillas no son cifras medidas.
 
 **Los agentes los registran.** En un proyecto, a los agentes se les indica que revisen sus hallazgos antes de proponer o empezar un experimento, y que registren uno después de cada resultado, también cuando no funcionó o no quedó claro.
@@ -926,3 +928,5 @@ Tú mismo puedes buscar en sesiones anteriores con el cuadro de búsqueda (Ctrl+
 - «Antes usaba otro agente: trae lo que sabe sobre mí y las habilidades que creé, y muéstrame antes la lista.»
 - «Trae mi exportación de ChatGPT y conserva también las conversaciones.» (la casilla **Conservar también las conversaciones** la marcas tú, en **Traer…**)
 - "¿Qué día del calendario local usa la fecha de fin de esta nota en mi servidor Hydor?"
+
+- "Guarda este hallazgo con el archivo de mi worktree como evidencia."

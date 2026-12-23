@@ -143,6 +143,8 @@ Cada descoberta tem:
 - **O que foi aprendido**: uma ou duas frases com os números, onde a descoberta vale, ou por que falhou.
 - **Evidência**, no máximo 12 itens: execuções, pontuações e tabelas de resultados dos [Experimentos](/guide/experiments), commits, arquivos, artigos e sessões.
 
+Arquivos usados como evidência em um projeto ou em seus worktrees são salvos com um caminho relativo ao projeto. O nome da pasta do checkout fica de fora; o caminho e o rótulo salvos continuam sem poder conter segredos.
+
 Um número medido em O que foi aprendido (uma pontuação, um ganho, uma proporção) precisa da execução, da pontuação ou da tabela de onde vem ou, quando é o que um artigo relata, desse artigo; caso contrário, a descoberta é recusada. Números em nomes (BM25, nDCG@10), anos e contagens como 3 seeds não são números medidos.
 
 **Os agentes registram as descobertas.** Em um projeto, os agentes são instruídos a olhar as descobertas antes de propor ou começar um experimento, e a registrar uma depois de cada resultado, inclusive quando não funcionou ou ficou pouco claro.
@@ -926,3 +928,5 @@ Você mesmo pode pesquisar sessões passadas com a caixa de pesquisa (Ctrl+K, ou
 - “Eu usava outro agente antes: traga o que ele sabe sobre mim e as habilidades que criei, e mostre-me a lista primeiro.”
 - “Traga minha exportação do ChatGPT e guarde também as conversas.” (a marcação **Guardar também as próprias conversas** é sua, em **Trazer…**)
 - "Qual dia do calendário local a data final desta nota usa no meu servidor Hydor?"
+
+- "Registre esta descoberta usando o arquivo do meu worktree como evidência."

@@ -33,6 +33,7 @@ import { findNotes } from './search.ts';
 import * as store from './store.ts';
 import { nearGroups, tidy, type Ask } from './tidy.ts';
 import { memoryTools } from './tools.ts';
+import { secretIn } from './secrets.ts';
 
 if (!process.env.DATA_DIR?.startsWith('/tmp/')) {
   console.error('Run with DATA_DIR=/tmp/… so nothing touches real data.');
@@ -66,7 +67,8 @@ sh(repo, ['init', '-q', '-b', 'main']);
 put(repo, 'train/negatives.py', 'MINE = "bm25"\n');
 put(repo, 'train/curriculum.py', 'ORDER = "short-first"\n');
 const head = commit(repo, 'first');
-const worktree = path.join(tmp, 'retriever-sprint');
+const worktree = path.join(tmp, 'retriever-sprint-Ab3Cd4Ef5Gh6Ij7Kl8Mn9Op0Qr1St2Uv3Wx4Yz5');
+assert.equal(secretIn(`${worktree}/train/negatives.py:1`), 'a key or token', 'the generated checkout prefix exercises the guard');
 sh(repo, ['worktree', 'add', '-q', '-b', 'sprint/curriculum', worktree]);
 const R: store.Place = { scope: 'repo', scopeKey: repo };
 
@@ -311,6 +313,13 @@ test('evidence: a file by its path in the project (from a worktree too), a branc
   const got = await json('finding_record', { ...gain, evidence: [{ kind: 'run', ref: 'x1' }, { kind: 'file', ref: `${worktree}/train/negatives.py:1` }, { kind: 'commit', ref: 'sprint/curriculum' }, { kind: 'commit', ref: 'no-such-branch' }] }, toolCtx('claude:wt', worktree));
   assert.equal(store.getEntry(db, got.number)!.scopeKey, repo, 'a worktree’s findings are its repository’s');
   assert.deepEqual(got.evidence.slice(1), [{ kind: 'file', ref: 'train/negatives.py:1' }, { kind: 'commit', ref: head, label: 'sprint/curriculum' }, { kind: 'commit', ref: 'no-such-branch' }]);
+  const key = 'sk-' + 'proj-' + 'a'.repeat(30);
+  const refuses = (evidence: unknown[]) => assert.rejects(json('finding_record', { ...gain, evidence }, toolCtx('claude:wt', worktree)), /Secrets are never saved/);
+  await refuses([{ kind: 'file', ref: `train/${key}.py` }]);
+  await refuses([{ kind: 'file', ref: `${worktree}/train/${key}.py` }]);
+  await refuses([{ kind: 'file', ref: `${worktree}/train/negatives.py`, label: key }]);
+  await refuses([{ kind: 'file', ref: path.join(tmp, 'outside-Ab3Cd4Ef5Gh6Ij7Kl8Mn9Op0Qr1St2Uv3Wx4Yz5', 'file.py') }]);
+
 });
 
 // ---- the tidy-up, staleness, promotion ------------------------------------------------------------

@@ -143,6 +143,8 @@ Each finding has:
 - **What was learned**: a sentence or two with the numbers, where it holds, or why it failed.
 - **Evidence**, at most 12 pieces: runs, scores and results tables of [Experiments](/guide/experiments), commits, files, papers and sessions.
 
+File evidence in a project or its worktrees is stored with a project-relative path. Checkout folder names are left out; the retained path and label still cannot contain secrets.
+
 A measured number in what was learned (a score, a gain, a share) needs the run, score or table it comes from, or, when it is what a paper reports, that paper; otherwise the finding is refused. Numbers in names (BM25, nDCG@10), years and counts such as 3 seeds are not measured numbers.
 
 **Agents record them.** In a project, agents are told to look at its findings before they propose or start an experiment, and to record one after each result, also when it did not work or was unclear.
@@ -926,3 +928,5 @@ You can search past sessions yourself with the search box (Ctrl+K, or ⌘K on a 
 - "I used another agent before: bring in what it knows about me and the skills I made, and show me the list first."
 - "Bring in my ChatGPT export and keep the conversations too." (the tick **Also keep the conversations themselves** is yours, in **Bring in…**)
 - "Which local calendar day does this note’s end date use on my Hydor server?"
+
+- "Record this finding with the file in my worktree as evidence."

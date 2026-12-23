@@ -143,6 +143,8 @@ Chaque résultat comporte :
 - **Ce qui a été appris** : une phrase ou deux avec les chiffres, les cas où cela tient, ou la raison de l’échec.
 - **Preuves**, 12 au maximum : exécutions, scores et tableaux de résultats des [Expériences](/guide/experiments), commits, fichiers, articles et sessions.
 
+Les fichiers servant de preuves dans un projet ou ses worktrees sont enregistrés avec un chemin relatif au projet. Le nom du dossier du checkout est omis ; le chemin et le libellé conservés ne doivent toujours pas contenir de secrets.
+
 Un chiffre mesuré dans ce qui a été appris (un score, un gain, une part) exige l’exécution, le score ou le tableau dont il provient, ou, s’il s’agit de ce que rapporte un article, cet article ; sinon le résultat est refusé. Les nombres dans les noms (BM25, nDCG@10), les années et les décomptes comme 3 seeds ne sont pas des chiffres mesurés.
 
 **Les agents les enregistrent.** Dans un projet, les agents ont pour consigne de consulter ses résultats avant de proposer ou de lancer une expérience, et d’en enregistrer un après chaque résultat, y compris quand cela n’a pas fonctionné ou n’était pas clair.
@@ -926,3 +928,5 @@ Vous pouvez rechercher vous-même dans les sessions passées avec la zone de rec
 - « J’utilisais un autre agent auparavant : importe ce qu’il sait de moi et les compétences que j’ai créées, et montre-moi d’abord la liste. »
 - « Importe mon export ChatGPT et conserve aussi les conversations. » (la case **Conserver aussi les conversations elles-mêmes** est à cocher par vous, dans **Importer…**)
 - "Quel jour du calendrier local la date de fin de cette note utilise-t-elle sur mon serveur Hydor ?"
+
+- "Enregistrez cette conclusion avec le fichier de mon worktree comme preuve."

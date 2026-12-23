@@ -143,6 +143,8 @@ Jede Erkenntnis hat:
 - **Was gelernt wurde**: ein bis zwei Sätze mit den Zahlen, dazu, wo es gilt oder warum es gescheitert ist.
 - **Belege**, höchstens 12: Läufe, Scores und Ergebnistabellen aus [Experimenten](/guide/experiments), Commits, Dateien, Paper und Sitzungen.
 
+Dateien als Belege aus einem Projekt oder seinen Worktrees werden mit einem projektbezogenen Pfad gespeichert. Der Name des Checkout-Ordners entfällt; der gespeicherte Pfad und die Beschriftung dürfen weiterhin keine Geheimnisse enthalten.
+
 Eine gemessene Zahl in „Was gelernt wurde“ (ein Score, ein Gewinn, ein Anteil) braucht den Lauf, den Score oder die Tabelle, aus der sie stammt, oder, wenn sie von einem Paper berichtet wird, dieses Paper; sonst wird die Erkenntnis abgelehnt. Zahlen in Namen (BM25, nDCG@10), Jahreszahlen und Anzahlen wie 3 Seeds sind keine gemessenen Zahlen.
 
 **Agenten halten sie fest.** In einem Projekt sollen Agenten sich die Erkenntnisse ansehen, bevor sie ein Experiment vorschlagen oder starten, und nach jedem Ergebnis eine festhalten, auch wenn es nicht funktioniert hat oder unklar war.
@@ -926,3 +928,5 @@ Du kannst vergangene Sitzungen auch selbst mit dem Suchfeld durchsuchen (Ctrl+K,
 - „Ich habe vorher einen anderen Agenten benutzt: Importiere, was er über mich weiß, und die Skills, die ich erstellt habe, und zeig mir zuerst die Liste.“
 - „Importiere meinen ChatGPT-Export und behalte auch die Unterhaltungen.“ (der Haken bei **Auch die Unterhaltungen selbst behalten** ist deine Sache, in **Importieren …**)
 - "Welchen lokalen Kalendertag verwendet das Enddatum dieser Notiz auf meinem Hydor-Server?"
+
+- "Halte diese Erkenntnis mit der Datei in meinem Worktree als Beleg fest."

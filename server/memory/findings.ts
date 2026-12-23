@@ -48,14 +48,14 @@ async function evidenceOf(v: unknown, root: string): Promise<FindingEvidence[]> 
     if (!EVIDENCE_KINDS.includes(kind)) throw new Error(`An evidence's kind should be one of ${EVIDENCE_KINDS.join(', ')}.`);
     if (!ref || ref.length > MAX_REF) throw new Error(`Each piece of evidence needs a "ref" of at most ${MAX_REF} characters (a run's id, a commit, a file…).`);
     if (label.length > MAX_LABEL) label = `${label.slice(0, MAX_LABEL - 1).trimEnd()}…`;
-    const secret = secretIn(`${ref}\n${label}`);
-    if (secret) throw new Error(`The evidence seems to hold ${secret}. ${NOT_SAVED}`);
     if (kind === 'file' && path.isAbsolute(ref)) {
       // By its path in the project, so a file in a worktree is the project's file.
       const m = /^(.*?)(:\d+(?:-\d+)?)?$/.exec(ref)!;
       const at = fileInProject(m[1]);
       if (at && at.project === root) ref = `${at.rel}${m[2] ?? ''}`;
     }
+    const secret = secretIn(`${ref}\n${label}`);
+    if (secret) throw new Error(`The evidence seems to hold ${secret}. ${NOT_SAVED}`);
     if (kind === 'commit' && !/^[0-9a-f]{7,64}$/i.test(ref) && !ref.startsWith('-')) {
       // A branch or a tag moves on: the commit it stands for now is what the finding rests on.
       const hash = (await git(root, ['rev-parse', '--verify', '-q', '--end-of-options', `${ref}^{commit}`], { timeout: 5000 }))?.trim();
@@ -164,7 +164,7 @@ const EVIDENCE_SCHEMA = {
       kind: { type: 'string', enum: EVIDENCE_KINDS },
       ref: {
         type: 'string',
-        description: 'run: its id · score: "<evaluation id>/<score id>" · table: its id · commit: its hash or branch · file: its path in the project · paper: its address · session: its key.',
+        description: 'run: its id · score: "<evaluation id>/<score id>" · table: its id · commit: its hash or branch · file: its path in the project (checkout paths are saved relative) · paper: its address · session: its key.',
       },
       label: { type: 'string', description: 'A few words naming it.' },
     },

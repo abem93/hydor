@@ -3868,3 +3868,5 @@ Long data-folder paths also keep a private terminal address, so shells still rec
 Local runs in separate Hydor data folders stay independent, even when the folder paths are long, and remain tracked after restarting the backend.
 
 Stopping a local run during startup waits briefly for its own shell to become ready. If startup is still pending, you can try stopping it again.
+
+File evidence in a project or its worktrees is stored with a project-relative path. Checkout folder names are left out; the retained path and label still cannot contain secrets.

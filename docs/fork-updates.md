@@ -121,3 +121,5 @@ A fixture asserting one notification batch must supply one batch; retain separat
 Scratch browser teardown requests graceful closure on its own profile connection and confirms the process close event before deleting that profile. Keep the bounded forced-exit fallback and original scan/download assertions; see [browser teardown evidence](audits/browser-profile-teardown.md).
 
 Local process identity must be published only after the wrapper's signal handlers and foreground shell are ready. Preserve the shared SSH wrapper default and the delayed-publication/replacement-start regression; see [local stop readiness](audits/local-stop-readiness.md).
+
+Check normalized known-project evidence references for secrets while retaining filename, label and outside-project refusals. Do not relax detector patterns or thresholds; keep the token-shaped generated-checkout regression. See [finding evidence normalization](audits/finding-evidence-normalization.md).
