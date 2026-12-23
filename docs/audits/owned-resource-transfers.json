@@ -42,18 +42,39 @@
     "documentation": [
       "https://developer.apple.com/documentation/foundation/urlresourcevalues/quarantineproperties",
       "https://developer.apple.com/documentation/foundation/urlresourcekey/quarantinepropertieskey?language=objc"
-    ]
+    ],
+    "generatedBundle": {
+      "proof": "/tmp/hydor-bundled-marking-kbzxx6sq/proof.json",
+      "outcome": "generated bundle ID matches the fork; Foundation still omits agent/type readback while quarantine0081 is present and file bytes stay unchanged; actual native marker is not implemented"
+    }
   },
   "remaining": [
     "production part-path authorization and safe lease adapter",
     "real packaged native quarantine/origin helper with identity verification",
     "scanner/prober/helper staging and human-only/private-tab route reuse",
-    "Linux clean-source acceptance",
     "exact-package native job UI pause/resume/cancel/restart acceptance",
     "remaining wider source/physical/provider/iPad/recovery/idle-handoff gates"
   ],
   "installedAppChanged": false,
   "liveDataCopied": false,
   "realProfileUsed": false,
-  "nativePackageRebuilt": false
+  "nativePackageRebuilt": false,
+  "sourceCommit": "68feee02565b32ce7171813334030195991548b6",
+  "linux": {
+    "build": true,
+    "types": true,
+    "browserSuites": 109,
+    "passed": 109,
+    "guestRoot": "/tmp/hydor-qa-disk/hydor-owned-transfers-90e8cnpp",
+    "proof": "/tmp/hydor-qa-disk/hydor-owned-transfers-90e8cnpp/proof.json",
+    "details": "/tmp/hydor-qa-disk/hydor-owned-transfers-90e8cnpp/tmp/hydor-check/20261223-143206-639897.log",
+    "sourceClean": true,
+    "hostMounts": false,
+    "realDataCopied": false
+  },
+  "archive": {
+    "path": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/owned-transfers-68feee02",
+    "checksummedArtifacts": 23,
+    "installer": false
+  }
 }
