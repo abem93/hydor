@@ -913,6 +913,62 @@
         "No model installation/generation, recovery import, native permission, provider setup or live handoff tested",
         "Earlier water-animation original1e76 and other upstream/distribution/platform gates remain pending"
       ]
+    },
+    {
+      "commit": "1e76f13f8d9002326213acc467889b3c64f0c0d9",
+      "disposition": "retain",
+      "scope": [
+        "README.md",
+        "docs/features.md",
+        "docs/guide/01-start.md",
+        "docs/guide/21-app.md",
+        "docs/guide/de/01-start.md",
+        "docs/guide/de/21-app.md",
+        "docs/guide/el/01-start.md",
+        "docs/guide/el/21-app.md",
+        "docs/guide/es/01-start.md",
+        "docs/guide/es/21-app.md",
+        "docs/guide/fr/01-start.md",
+        "docs/guide/fr/21-app.md",
+        "docs/guide/images/app-tour-light.webp",
+        "docs/guide/images/app-tour.webp",
+        "docs/guide/ja/01-start.md",
+        "docs/guide/ja/21-app.md",
+        "docs/guide/pt/01-start.md",
+        "docs/guide/pt/21-app.md",
+        "docs/guide/zh/01-start.md",
+        "docs/guide/zh/21-app.md",
+        "docs/install.md",
+        "scripts/guide-shots/topics/app.mjs",
+        "server/find/shipped-vectors.json",
+        "shared/find-catalog.ts",
+        "web/src/features/auth/AuthScreens.tsx",
+        "web/src/features/tour/Tour.tsx",
+        "web/src/features/tour/WaterMark.tsx",
+        "web/src/features/tour/scenes.tsx",
+        "web/src/features/tour/setup.ts",
+        "web/src/features/tour/water.ts",
+        "web/src/i18n/de.json",
+        "web/src/i18n/el.json",
+        "web/src/i18n/es.json",
+        "web/src/i18n/fr.json",
+        "web/src/i18n/ja.json",
+        "web/src/i18n/pt.json",
+        "web/src/i18n/strings.json",
+        "web/src/i18n/zh.json",
+        "web/src/styles.css"
+      ],
+      "reason": "Retain the shared welcome redesign: compact fullscreen setup, explicit skip confirmation, focus and inert-state controls, bounded Canvas2D water with manual pause and reduced-motion handling. Sign-in, import, permission and install actions retain explicit user boundaries. Native hidden-window controls and initial short-window geometry have scoped evidence; visible animation and physical-device acceptance remain open.",
+      "evidence": [
+        "docs/audits/upstream-tour-water-review.json",
+        "docs/audits/native-tour-water.json"
+      ],
+      "remaining": [
+        "Scratch windows remain genuinely hidden: visible animation, frame rate, occlusion transitions and physical input are not established",
+        "DOM motion preference changes are generated; operating-system Reduce motion changes are not tested",
+        "No account sign-in, model installation, permission prompt, recovery import or live handoff tested",
+        "Other upstream dispositions and distribution/platform gates remain pending"
+      ]
     }
   ]
 }

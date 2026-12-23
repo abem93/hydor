@@ -1,0 +1,367 @@
+{
+  "status": "shared-runtime-source-reviewed",
+  "upstreamCommit": "1e76f13f8d9002326213acc467889b3c64f0c0d9",
+  "sourceBase": "414decc67dbc3ed420082f375f816017398cd134",
+  "originalFiles": 39,
+  "codeFiles": 9,
+  "disposition": "retain",
+  "reason": "Retain the shared welcome redesign: compact fullscreen setup, explicit skip confirmation, focus and inert-state controls, bounded Canvas2D water with manual pause and reduced-motion handling. Sign-in, import, permission and install actions retain explicit user boundaries. Native hidden-window controls and initial short-window geometry have scoped evidence; visible animation and physical-device acceptance remain open.",
+  "sourceFiles": {
+    "README.md": {
+      "upstreamSha256": "a33a67250d60dd7fbd949e63758f4952ba16ce0bfa23c12ad79ee0690013165d",
+      "currentSha256": "cad5250c16d086bd6bba42c35ca2a1278b95544c45c5062697a272992a20fca4"
+    },
+    "docs/features.md": {
+      "upstreamSha256": "4859dd552ddc25ea9bd12429b5e9fa45e5deb38a33fd84d44bf9b7e551a74810",
+      "currentSha256": "e95b4d84a5294ef0d418d269bd7eaf78f60fcbd92b2db55d76bcb011aeb289e5"
+    },
+    "docs/guide/01-start.md": {
+      "upstreamSha256": "6f31c666a65dbf205be4d887b246b93a1811a7aae87196546ff3863c6827a872",
+      "currentSha256": "48abeb7286adacb1450b70cb2f8eaebb075102a516b964218df58ba4db3505b4"
+    },
+    "docs/guide/21-app.md": {
+      "upstreamSha256": "f9097c5f82f0660c18bbba1ebcd20b169714686138c4cdc4e1dd7f36632fd073",
+      "currentSha256": "eb07560661e1285acac96ee12860adcba68efee53172b32fae65f98a9d7a58c0"
+    },
+    "docs/guide/de/01-start.md": {
+      "upstreamSha256": "ac1dd45d7731cc84ae9e15859505392869244b9c80d21cf3a4f2f312ab81408e",
+      "currentSha256": "26f9eda9a5bd8018a946a73a55a316de931f383798db8b91d33e906f185a820e"
+    },
+    "docs/guide/de/21-app.md": {
+      "upstreamSha256": "44b5aad464d4df9f273aea15ed7498eba4de28bea1084945670d5852a9f6eabb",
+      "currentSha256": "19762c8f73ee5237b441bca4714585e803fc3edfdf5fddeee3540feb0beb4c69"
+    },
+    "docs/guide/el/01-start.md": {
+      "upstreamSha256": "a0b8ed7ef6ab32e391af670e7994237805cc6b4d5d73c4d589f59497418acdbd",
+      "currentSha256": "bdd88c34b97e8cc748012554871c295f8eca9b928256fcbb629697d924159abc"
+    },
+    "docs/guide/el/21-app.md": {
+      "upstreamSha256": "a59d03df6579b1b48761b74020bf68a1a06f95fa8bc28b1f5ea749817287efdf",
+      "currentSha256": "98e7b6672b364776c0b714e3ea205996d9467e1a2e5b6e987a47b37d88f882e7"
+    },
+    "docs/guide/es/01-start.md": {
+      "upstreamSha256": "8709d80327b7b2d5c841af356fdd379828f78fe6108d3b3fe0e12f6d37f765c5",
+      "currentSha256": "faa932cefbc430c140a981d2dce5ac2a1d90e8bf0cf0caec294b6d5fab2b1452"
+    },
+    "docs/guide/es/21-app.md": {
+      "upstreamSha256": "c5a774752ddad37220431a005fec4a8a4d9d721a8f57b4f714afca4d67d72040",
+      "currentSha256": "5fe90b2ac72a8de9a2572530540e734fab92ea58ffecbfb06d20af2a5a8fe6ac"
+    },
+    "docs/guide/fr/01-start.md": {
+      "upstreamSha256": "81f7bce01d74c72021cc856ae323c7af234ef2381cff1e523193cd8ed04f1dca",
+      "currentSha256": "e2bdbbe9760103f42ace81ea88cef33c4f6eefe864f740e3d7d92617f0955a20"
+    },
+    "docs/guide/fr/21-app.md": {
+      "upstreamSha256": "822f5940330e399359c4829c6969cb3e6779ff09b70a8187acd3447ad97637e5",
+      "currentSha256": "723c032bcfab75aa45096034054aa0b8ca0acea52967d24b6998322eb677d70d"
+    },
+    "docs/guide/images/app-tour-light.webp": {
+      "upstreamSha256": "0234e351cb520dbca9f28212d39a851f0534538be78f903c4357ef79ce2d808d",
+      "currentSha256": "0234e351cb520dbca9f28212d39a851f0534538be78f903c4357ef79ce2d808d"
+    },
+    "docs/guide/images/app-tour.webp": {
+      "upstreamSha256": "7ea720697a09120e3aac23b9e42fdb59d664fab94a0636c2d857a535fe9428f9",
+      "currentSha256": "7ea720697a09120e3aac23b9e42fdb59d664fab94a0636c2d857a535fe9428f9"
+    },
+    "docs/guide/ja/01-start.md": {
+      "upstreamSha256": "a382750a9efa86c3c7b4687bf38a0df445c58a20b621fd5a86e6648a7eda3fea",
+      "currentSha256": "f6ccfb01d6fde91218e608b5f13759efbd566ab08de8b05aac42f29a3349da72"
+    },
+    "docs/guide/ja/21-app.md": {
+      "upstreamSha256": "f1a4a967e937dd4bc201953100030dd94f8c6017845fd66f1f4790325d60d40e",
+      "currentSha256": "481dbd1126f373c97a03e701651df17d723ba8d9a4a0a8a9fc17e50b29744138"
+    },
+    "docs/guide/pt/01-start.md": {
+      "upstreamSha256": "1fab51aa2be0defbc54141fc2d8f1e2d1931ac699473003dd077e753b5424685",
+      "currentSha256": "134c5d0926f6a272b0535208b7afbb9124cd6a32d3f49c9e8626f5f09714e4a2"
+    },
+    "docs/guide/pt/21-app.md": {
+      "upstreamSha256": "f8efc0435e8f946fa111f754941364dc4bd70a5fcc10205df417ad056c726ef7",
+      "currentSha256": "b7b5c5ad075633aa58abac377b095980fcc299a5a209feaee13f5b2cd5d8edfb"
+    },
+    "docs/guide/zh/01-start.md": {
+      "upstreamSha256": "2dae25401ccc81b92a50dc45d01dda218cc89ba809ce97d06eedb6af338d7fae",
+      "currentSha256": "f4f95899f480c7d7a064fc00283025d9275656f081f71a776f7fe9ae3b9168c5"
+    },
+    "docs/guide/zh/21-app.md": {
+      "upstreamSha256": "c8cdbcd694d024fdb9ea199b33acc46994b67daab5d1321452f4e81be4b76234",
+      "currentSha256": "b03195a7a6931f4e50e7691a2d767c1f484308dd468b286b1e65e4346f73f65e"
+    },
+    "docs/install.md": {
+      "upstreamSha256": "e6d55feffe852192a5a0554f6a951567fe0554431c906d96dc7bb57b23963fa6",
+      "currentSha256": "1487f73f04fd758690b9c26cb46c0afb2325ee1fb20da839c675361904f76ca6"
+    },
+    "scripts/guide-shots/topics/app.mjs": {
+      "upstreamSha256": "2932bfb4b600448e5a079bf9fb9b240fe3caacf08df774385fb8b9fd2c5a0526",
+      "currentSha256": "2932bfb4b600448e5a079bf9fb9b240fe3caacf08df774385fb8b9fd2c5a0526"
+    },
+    "server/find/shipped-vectors.json": {
+      "upstreamSha256": "fcd172f0b1e75dae980cf7b775ff094b31ba95b95dca9fbd84499f6e216b820f",
+      "currentSha256": "bcb7eb7d52c11b30287e7c4973ef54c922dad17f60e1212e96df61b81da177cf"
+    },
+    "shared/find-catalog.ts": {
+      "upstreamSha256": "fbe7618b121fea0bbe7048d7c587e01598662e2cb2a7a7c533fc746e82999231",
+      "currentSha256": "f1552e7fc660dca11c51fc1beee77acd32a3224dabf1b46add6010451bc1b4cd"
+    },
+    "web/src/features/auth/AuthScreens.tsx": {
+      "upstreamSha256": "e7c7abccd4ca56c1ccdb5a48e6a7e779dac767232ad35c8147c393ad1adce7c0",
+      "currentSha256": "e7c7abccd4ca56c1ccdb5a48e6a7e779dac767232ad35c8147c393ad1adce7c0"
+    },
+    "web/src/features/tour/Tour.tsx": {
+      "upstreamSha256": "b2a59edeb9d06f8f2f733f0d60131c7600974c7561d50a9eb534b7608636b095",
+      "currentSha256": "e5b5a43fefc64fefb0c1ca14bd7278589d1860d81dc0cd0e97eafdebd9ea826d"
+    },
+    "web/src/features/tour/WaterMark.tsx": {
+      "upstreamSha256": "bd9b0a6a946bcb04e1d452a06c0b33c44fe2a66e8c3b4f2c6d2d89af122627e3",
+      "currentSha256": "bd9b0a6a946bcb04e1d452a06c0b33c44fe2a66e8c3b4f2c6d2d89af122627e3"
+    },
+    "web/src/features/tour/scenes.tsx": {
+      "upstreamSha256": "ca1f07266c883e0319244f20da5fa3745652ac7d35b2dfdd6acc22de69696913",
+      "currentSha256": "ca1f07266c883e0319244f20da5fa3745652ac7d35b2dfdd6acc22de69696913"
+    },
+    "web/src/features/tour/setup.ts": {
+      "upstreamSha256": "8416ebdefd7fe69579fb4bf932181faa956eef2cdaacd00b4bb7bf3378d6e03e",
+      "currentSha256": "8416ebdefd7fe69579fb4bf932181faa956eef2cdaacd00b4bb7bf3378d6e03e"
+    },
+    "web/src/features/tour/water.ts": {
+      "upstreamSha256": "4ab23daa625ce4fa536c0c21de22be49a81a99941f32eeaee61a454630e7d317",
+      "currentSha256": "4ab23daa625ce4fa536c0c21de22be49a81a99941f32eeaee61a454630e7d317"
+    },
+    "web/src/i18n/de.json": {
+      "upstreamSha256": "d6f316815fad8557b59305e1016522d8dab2ce8ff992aac353d0bf7b7328a5a6",
+      "currentSha256": "b37fe389ef8f500bb2e14ca5361d5dc719d470a61a2e6f451d81653fee921696"
+    },
+    "web/src/i18n/el.json": {
+      "upstreamSha256": "384c7d35606bec94b441737c24ba1c08605f9885c44bd466768d010cfdc09de8",
+      "currentSha256": "e810deaffff36b7aaebc20ae5310ab344a5758b10ac026c9de55e5a96ec13501"
+    },
+    "web/src/i18n/es.json": {
+      "upstreamSha256": "1186f6eb2571a7d3db9cc87c6f10ed55dea66f0ada8849456554d004b6ccec5e",
+      "currentSha256": "167715fd10d0030e0e4c8896215d19f691d5ebf949b9b763e26aa27a28b756e4"
+    },
+    "web/src/i18n/fr.json": {
+      "upstreamSha256": "79b218bfdd8328308b73ed924e215499c1a0eb0733e79d21280bcac71f597fa6",
+      "currentSha256": "e1b789cf05609492110ca36ce8ad8a07b0c31dee97e1251c242cf8ef5f0a47e0"
+    },
+    "web/src/i18n/ja.json": {
+      "upstreamSha256": "959f2eea11c110b40bdf08dee5715f99b47eea17af2ee4c8bdfa2c66c87d7046",
+      "currentSha256": "9a5199f35c4076cd441b671629025e37c79958d8060ac0ae8e07c01913189b46"
+    },
+    "web/src/i18n/pt.json": {
+      "upstreamSha256": "443817d2eb8045cd59cae7013598f7877fd01e82b2380e8a7bbdff5b046753bd",
+      "currentSha256": "5e8324357b9b1f10d2802fbb940a38bbe792721eb037733c094f65787862789a"
+    },
+    "web/src/i18n/strings.json": {
+      "upstreamSha256": "ec6d38f9759d5847d2f074d8422de7e3dc9ac9f5c6fde5d199e6e4d3eea2bfb3",
+      "currentSha256": "169d903a7467d39c94f03fd9310428f6497f2c28a8c82a1a7f65e6ba9dedc1e5"
+    },
+    "web/src/i18n/zh.json": {
+      "upstreamSha256": "054d303fd7f9c81a96c6de22222f966a8f7232e19c94454973aedbf2997a883b",
+      "currentSha256": "e70cecc06987af80ed453b8c35ff09e1ffaf359c3049e2fae55f4cc79b501c3f"
+    },
+    "web/src/styles.css": {
+      "upstreamSha256": "2ff497873007c253a3c07f15e2fd33f96bf84b08b72933b52400889609f10d93",
+      "currentSha256": "30927c288735049e8c4f0b656c331727f1adcae0b14c9795db8181cde171ab43"
+    }
+  },
+  "reviewScope": [
+    "Complete original Tour, WaterMark, water, scenes, setup, AuthScreens, styles, guide-shot and find-catalog changes",
+    "English README, feature, install and two-guide changes; twenty-three added UI strings",
+    "Seven translated guide structures, added-string placeholders, vector metadata and both tour images"
+  ],
+  "findings": [
+    "Canvas dimensions are bounded352/464; cached geometry and CPU pixel loops use Canvas2D, with no WebGL, provider request or model compute",
+    "Animation schedules at30fps only while playing, intersecting and not document.hidden; cleanup cancels the frame and disconnects observers",
+    "Manual pause survives Back; a newly opened tour and motion attribute changes follow device preference; unavailable Canvas2D falls back to Logo",
+    "Fullscreen content scrolls within responsive safe-area rules; title focus, Tab containment and inert underlying/outgoing pages protect dialog navigation",
+    "Skip requires confirmation and turns off tips; Escape closes without the skip action. Sign-in/import/install/permission operations remain explicit",
+    "Later cancellable-read, retry, selection and anchored-footer refinements are reviewed separately in upstream-tour-loading-review.json"
+  ],
+  "validation": {
+    "currentCheck": "/tmp/hydor-check-8kh_4z7c/run.log",
+    "currentSuites": 2,
+    "native": "docs/audits/native-tour-water.json",
+    "nativeGeometry": "docs/audits/native-tour-geometry.json",
+    "nativeLoading": "docs/audits/native-tour-loading.json",
+    "historicalFullLinuxProof": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/full-regression-c7de6b5d/linux-proof.json",
+    "historicalFullLinuxSuites": 792,
+    "historicalSource": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
+    "all9OriginalCodeFilesUnchangedSinceFullRun": true
+  },
+  "assets": {
+    "uiAdded": 23,
+    "uiRemoved": 35,
+    "languages": {
+      "de": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "el": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "es": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "fr": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "ja": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "pt": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "zh": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      }
+    },
+    "guides": {
+      "de": {
+        "01-start.md": {
+          "headingCount": 41,
+          "englishHeadingCount": 41,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        },
+        "21-app.md": {
+          "headingCount": 58,
+          "englishHeadingCount": 58,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        }
+      },
+      "el": {
+        "01-start.md": {
+          "headingCount": 41,
+          "englishHeadingCount": 41,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        },
+        "21-app.md": {
+          "headingCount": 58,
+          "englishHeadingCount": 58,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        }
+      },
+      "es": {
+        "01-start.md": {
+          "headingCount": 41,
+          "englishHeadingCount": 41,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        },
+        "21-app.md": {
+          "headingCount": 58,
+          "englishHeadingCount": 58,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        }
+      },
+      "fr": {
+        "01-start.md": {
+          "headingCount": 41,
+          "englishHeadingCount": 41,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        },
+        "21-app.md": {
+          "headingCount": 58,
+          "englishHeadingCount": 58,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        }
+      },
+      "ja": {
+        "01-start.md": {
+          "headingCount": 41,
+          "englishHeadingCount": 41,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        },
+        "21-app.md": {
+          "headingCount": 58,
+          "englishHeadingCount": 58,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        }
+      },
+      "pt": {
+        "01-start.md": {
+          "headingCount": 41,
+          "englishHeadingCount": 41,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        },
+        "21-app.md": {
+          "headingCount": 58,
+          "englishHeadingCount": 58,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        }
+      },
+      "zh": {
+        "01-start.md": {
+          "headingCount": 41,
+          "englishHeadingCount": 41,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        },
+        "21-app.md": {
+          "headingCount": 58,
+          "englishHeadingCount": 58,
+          "linkAddressesMatch": true,
+          "scriptTags": 0
+        }
+      }
+    },
+    "vectors": {
+      "modelUnchanged": true,
+      "added": 4,
+      "removed": 4,
+      "replacedExisting": 0
+    },
+    "images": [
+      {
+        "file": "docs/guide/images/app-tour.webp",
+        "width": 1600,
+        "height": 1125,
+        "sha256": "7ea720697a09120e3aac23b9e42fdb59d664fab94a0636c2d857a535fe9428f9",
+        "visuallyInspected": true,
+        "observation": "Centered water-filled omega, welcome title, Get started and Skip the tour; no user/session data visible"
+      },
+      {
+        "file": "docs/guide/images/app-tour-light.webp",
+        "width": 1600,
+        "height": 1125,
+        "sha256": "0234e351cb520dbca9f28212d39a851f0534538be78f903c4357ef79ce2d808d",
+        "visuallyInspected": true,
+        "observation": "Centered water-filled omega, welcome title, Get started and Skip the tour; no user/session data visible"
+      }
+    ]
+  },
+  "translationReview": "Structural validation only:23 added strings are nonempty with matching numeric placeholders in seven languages; existing values are unchanged. Two guides preserve41/58 heading counts and all link addresses. Independent semantic review of every translation is not established. Both1600x1125 tour images decoded and were visually inspected.",
+  "remaining": [
+    "Scratch windows remain genuinely hidden: visible animation, frame rate, occlusion transitions and physical input are not established",
+    "DOM motion preference changes are generated; operating-system Reduce motion changes are not tested",
+    "No account sign-in, model installation, permission prompt, recovery import or live handoff tested",
+    "Other upstream dispositions and distribution/platform gates remain pending"
+  ],
+  "runtimeCommitReviewsRemaining": 12,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/tour-water-414decc6",
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}

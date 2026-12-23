@@ -1,0 +1,60 @@
+{
+  "status": "native-hidden-window-motion-controls-verified",
+  "sourceBase": "414decc67dbc3ed420082f375f816017398cd134",
+  "packageSource": {
+    "base": "2d10375aa12b84fdbfb77946e30b1259d75215d2",
+    "modified": false,
+    "archive": "source.tar.gz",
+    "sha256": "c339485e81065ca4dc7c9dbbf7ea4d00fc3987895747fc705307ce8ba3f27c9a"
+  },
+  "proofs": [
+    "/private/tmp/hydor-native-tour-water-I1q634/proof.json",
+    "/private/tmp/hydor-native-tour-water-d3oJJ9/proof.json"
+  ],
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/tour-water-414decc6",
+  "requestedWindowSizes": [
+    [
+      768,
+      480
+    ],
+    [
+      334,
+      480
+    ]
+  ],
+  "contentSizes": [
+    {
+      "height": 448,
+      "width": 768
+    },
+    {
+      "height": 448,
+      "width": 334
+    }
+  ],
+  "checks": [
+    "A real bounded352/464px canvas contains more than1000 painted pixels",
+    "Eight consecutive samples remain identical with motion off, with hidden-window Play, and after Pause",
+    "Back preserves the manual pause; generated motion preference changes update the control",
+    "Skip opens confirmation with the underlying page inert; Keep going restores an interactive welcome page",
+    "Seven relevant UI/style/motion files match packaged source; private data/profiles, no Keychain, live8790 listener unchanged"
+  ],
+  "sourceFiles": {
+    "tauri-client/tests/native-tour-water.mjs": "d475c0114d2c605257b454956138f48980cd11e4804d74449a93b06d47bfa2fd",
+    "tauri-client/tests/tour-water-proof.js": "7a79c000eeeceef84d52208a885fc2eee951af183a586094636baadcb389313f"
+  },
+  "affectedCheck": "/tmp/hydor-check-8kh_4z7c/run.log",
+  "fixtureCorrection": "The initial direct motion attribute change occurred before setup finished applying motion, and the fixture wrongly expected visible movement in an intentionally hidden window. Diagnostics showed a painted canvas and data-motion=full. The final fixture waits for welcome, applies its generated preference there, asserts the real hidden state, checks painted pixels and makes no visible-animation claim. Product source and native visibility policy are unchanged.",
+  "notEstablished": [
+    "Scratch windows remain genuinely hidden: visible animation, frame rate, occlusion transitions and physical input are not established",
+    "DOM motion preference changes are generated; operating-system Reduce motion changes are not tested",
+    "No account sign-in, model installation, permission prompt, recovery import or live handoff tested"
+  ],
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "executedSourceFiles": {
+    "tauri-client/tests/native-tour-water.mjs": "d475c0114d2c605257b454956138f48980cd11e4804d74449a93b06d47bfa2fd",
+    "tauri-client/tests/tour-water-proof.js": "661b24740903e6593a777e41f9f6cfff29617959532645e0c7b083a4850ca90f"
+  },
+  "postVerificationCleanup": "Removed trailing whitespace from an otherwise blank fixture line. Whitespace-token comparison is identical; executed-tour-water-proof.js preserves the exact verified script. No application or executable statement changed."
+}

@@ -1797,9 +1797,12 @@
         "web/src/i18n/zh.json",
         "web/src/styles.css"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain",
+      "evidence": [
+        "docs/audits/upstream-tour-water-review.json",
+        "docs/audits/native-tour-water.json"
+      ],
+      "reason": "Retain the shared welcome redesign: compact fullscreen setup, explicit skip confirmation, focus and inert-state controls, bounded Canvas2D water with manual pause and reduced-motion handling. Sign-in, import, permission and install actions retain explicit user boundaries. Native hidden-window controls and initial short-window geometry have scoped evidence; visible animation and physical-device acceptance remain open."
     },
     {
       "commit": "c23b9874c8e447d22f893bc45d49becb26e258ad",
@@ -2739,5 +2742,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 13
+  "runtimeCommitReviewsRemaining": 12
 }
