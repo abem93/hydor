@@ -1,5 +1,5 @@
 {
-  "status": "mac-verified-linux-pending",
+  "status": "mac-linux-and-native-package-verified",
   "sourceBase": "b15bcddb9bf78783bfb8ec4132bc379f529270c4",
   "failure": {
     "fullLinux": "791/792; local-stop early exit assertion failed",
@@ -20,8 +20,16 @@
     "suites": 5,
     "durationSeconds": 220,
     "vectors": "/tmp/hydor-check-tgl7cixl/run.log",
-    "linux": "pending clean commit"
+    "linux": "/tmp/hydor-qa-disk/hydor-local-exit-_4ft1dgh/proof.json",
+    "linuxBuild": true,
+    "linuxTypes": true,
+    "linuxSuites": 5,
+    "linuxSeconds": 283,
+    "package": "/tmp/hydor-source-proof-c7de6b5d.json",
+    "nativeWorkspace": "/private/tmp/hydor-native-workspace-Fe0ELq/proof.json",
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/local-exit-c7de6b5d"
   },
   "fullRegressionAccepted": false,
-  "liveAppDataOrReviewsChanged": false
+  "liveAppDataOrReviewsChanged": false,
+  "sourceCommit": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d"
 }
