@@ -610,3 +610,5 @@ Skill and plugin synchronization refreshes file-content and secret checks after 
 Two-column PDF imports retain a large title beside smaller body text when the PDF reader combines both into one line. Column splitting preserves each part’s font size and keeps raised text aligned.
 
 Long data-folder paths also keep a private terminal address, so shells still reconnect after a backend restart. A copied data folder gets its own terminal server.
+
+Local runs in separate Hydor data folders stay independent, even when the folder paths are long, and remain tracked after restarting the backend.

@@ -308,6 +308,8 @@ O motivo de uma tarefa em espera termina com uma hora no seu próprio relógio, 
 
 As execuções continuam no tmux (ou em segundo plano, onde não há tmux) quando o app reinicia ou é atualizado. Quando o app volta, ele as encontra de novo, lê o que imprimiram nesse meio-tempo e vê quais terminaram. Uma cujo processo sumiu é marcada como **Sumiu** (e, quando diz como continuar, é iniciada de novo: veja [Interromper e continuar](#stopping-and-carrying-on)).
 
+Execuções locais em pastas de dados separadas do Hydor continuam independentes, mesmo com caminhos longos, e seguem sendo acompanhadas após reiniciar o servidor.
+
 ## Execuções que esperam a noite
 
 Quando suas GPUs também servem ao seu próprio trabalho de dia, ou a serviços que precisam continuar rápidos, mande para a noite o que pode esperar (controles, varreduras mais amplas, ideias que valem uma tentativa).

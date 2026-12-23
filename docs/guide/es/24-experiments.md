@@ -308,6 +308,8 @@ El motivo de un trabajo en espera termina con una hora de tu propio reloj: “Ha
 
 Las ejecuciones siguen en tmux (o en segundo plano, donde no hay tmux) cuando la app se reinicia o se actualiza. Cuando la app vuelve, las encuentra de nuevo, lee lo que imprimieron entretanto y ve cuáles terminaron. Una cuyo proceso desapareció se marca como **Desapareció** (y, cuando indica cómo continuar, se empieza de nuevo: consulta [Detener y continuar](#stopping-and-carrying-on)).
 
+Las ejecuciones locales en carpetas de datos de Hydor separadas permanecen independientes, incluso con rutas largas, y siguen registrándose tras reiniciar el servidor.
+
 ## Ejecuciones que esperan la noche
 
 Cuando tus GPU también sirven para tu trabajo diario o para servicios que deben seguir siendo rápidos, envía a la noche lo que puede esperar (controles, barridos más amplios, ideas que valga la pena probar).

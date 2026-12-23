@@ -1,0 +1,11 @@
+# Experiment servers must belong to one data folder
+
+While the full Linux run on 40d1ae229 was still running, it reported an experiment-rules failure. Its final output and cause were not yet available. Independent source review found that long-path experiment roots use a temporary socket named only for the user ID. Two data folders sharing a temporary base therefore select the same tmux server; a test's stop-server call can affect both. This is an isolation defect regardless of whether it explains that full-run failure.
+
+A generated two-process control starts a real tiny job in each long data folder with the same private temporary base. Against the original implementation plus only an exported address accessor, the endpoints are equal: /tmp/hydor-check-an8hd5ya/run.log. Both owned wrappers are stopped during cleanup. No real experiment or user server is used.
+
+Reuse the private persistent socket resolver, scoped to the physical experiment directory rather than the browser-terminal directory. Valid original short socket paths stay in that directory; long paths receive separate checked addresses with restart persistence and copy separation. Do not adopt or stop the former ambiguous shared fallback server. Live data handoff remains gated; keep all existing work idle and backed up before any transition.
+
+The corrected regression also verifies each server lists only its own job and that stopping the first server leaves the second attached. Mac types and six affected suites pass: /tmp/hydor-check-ka056w60/run.log. This is modified-source evidence, not clean Linux/full-package acceptance. All 97 Mac experiment cases also pass after the runtime change: /tmp/hydor-check-fkaa_vb8/run.log. The completed earlier clean Linux run reports 749/753; its rules failure expected the first notice to contain all 105 lines but received line 43, while all 105 were counted. That batching assertion is separate from endpoint isolation and still needs investigation. Browser-grab and subscription failures remain open; do not infer their causes from this socket defect.
+
+The tightened worker path guards and current guide checks pass in /tmp/hydor-check-x5rhwe7e/run.log. The full Linux source remains 40d1ae229, before this correction; do not call its results current-source acceptance.

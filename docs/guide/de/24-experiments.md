@@ -308,6 +308,8 @@ Der Grund eines wartenden Jobs endet mit einer Uhrzeit nach deiner eigenen Uhr: 
 
 Läufe laufen in tmux weiter (oder im Hintergrund, wo es kein tmux gibt), wenn die App neu startet oder aktualisiert wird. Sobald die App zurück ist, findet sie sie wieder, liest, was sie inzwischen ausgegeben haben, und sieht, welche beendet sind. Ein Lauf, dessen Prozess weg ist, wird als **Nicht mehr vorhanden** markiert (und, wenn er angibt, wie er weitermacht, wieder gestartet: siehe [Stoppen und Weitermachen](#stopping-and-carrying-on)).
 
+Lokale Läufe in getrennten Hydor-Datenordnern bleiben unabhängig, auch bei langen Ordnerpfaden, und werden nach einem Backend-Neustart weiter erfasst.
+
 ## Läufe, die auf die Nacht warten
 
 Wenn deine GPUs tagsüber auch für deine eigene Arbeit oder für Dienste da sind, die schnell bleiben müssen, schicke alles, was warten kann (Kontrollläufe, breitere Sweeps, Ideen, die einen Versuch wert sind), in die Nacht.

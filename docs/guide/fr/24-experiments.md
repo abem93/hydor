@@ -308,6 +308,8 @@ La raison d’attente d’une tâche se termine par une heure de votre propre ho
 
 Les exécutions continuent dans tmux (ou en arrière-plan, là où il n’y a pas tmux) quand l’app redémarre ou se met à jour. Quand l’app revient, elle les retrouve, lit ce qu’elles ont affiché entre-temps et voit lesquelles se sont terminées. Une exécution dont le processus a disparu est marquée **Disparu** (et, quand elle indique comment reprendre, elle est redémarrée : voir [Arrêt et reprise](#stopping-and-carrying-on)).
 
+Les exécutions locales dans des dossiers de données Hydor distincts restent indépendantes, même avec de longs chemins, et restent suivies après un redémarrage du serveur.
+
 ## Exécutions qui attendent la nuit
 
 Quand vos GPU servent aussi à votre propre travail le jour, ou à des services qui doivent rester rapides, envoyez à la nuit ce qui peut attendre (témoins, balayages plus larges, idées qui valent un essai).

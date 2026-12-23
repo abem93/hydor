@@ -109,3 +109,5 @@ Retain the mixed-font PDF column regression during shared backend integration. T
 Keep the SSH stand-in’s short private tmux base when integrating the test suite. Its generated home and data stay isolated, and all metrics, deadline and stop assertions remain. The compared0.156.0 and fetched0.162.0 helper slices retain the same long-socket assumption; this is a test-fixture correction, not a change to production SSH behavior. See ssh-fixture-tmux-paths.md in the audit records.
 
 Keep terminal sockets reachable for long data-folder paths without changing the legacy short address. Retain private atomic records, restart persistence and physical-directory copy isolation; rerun the real tmux and platform checks. See [terminal path evidence](audits/terminal-long-paths.md).
+
+Keep local experiment tmux servers separate across data folders, including long paths and a shared temporary base. Preserve the two-live-job/stop-one control and review any legacy fallback adoption separately. See [experiment socket isolation](audits/experiment-socket-isolation.md).

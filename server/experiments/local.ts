@@ -7,18 +7,18 @@
 import { execFile, spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { agentBaseEnv } from '../env.ts';
+import { terminalSocket } from '../terminal-socket.ts';
 import { bashPath, killTree, WIN } from '../platform.ts';
 import { q } from './capture.ts';
 import { RUNS_ROOT } from './records.ts';
 import { processInfo } from '../webapps/sweep.ts';
 
-/** tmux's socket: under the app's data, or in the temporary folder when that path is too long for a socket. */
-function socketPath(): string {
-  const p = path.join(RUNS_ROOT, 'tmux.sock');
-  return p.length <= 100 ? p : path.join(os.tmpdir(), `hydor-exp-${process.getuid?.() ?? 0}.sock`);
+/** Each physical experiment data folder owns its restart-persistent private tmux address. */
+export function socketPath(): string {
+  fs.mkdirSync(RUNS_ROOT, { recursive: true, mode: 0o700 });
+  return terminalSocket(RUNS_ROOT);
 }
 
 const session = (id: string) => `x${id}`;

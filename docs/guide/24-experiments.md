@@ -308,6 +308,8 @@ A waiting job's reason ends with a time on your own clock, "About 14:20, when â€
 
 Runs go on in tmux (or in the background, where there is no tmux) when the app restarts or updates. When the app is back, it finds them again, reads what they printed meanwhile and sees which ended. One whose process went missing is marked **Went missing** (and, when it says how to carry on, is started again: see [Stopping and carrying on](#stopping-and-carrying-on)).
 
+Local runs in separate Hydor data folders stay independent, even when the folder paths are long, and remain tracked after restarting the backend.
+
 ## Runs that wait for the night
 
 When your GPUs are also for your own work by day, or for services that must stay fast, send what can wait (controls, wider sweeps, ideas worth a try) to the night.
