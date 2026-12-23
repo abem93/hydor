@@ -1,0 +1,59 @@
+{
+  "status": "internal-source-verified-not-connected-to-routes",
+  "parentCommit": "953d0e06bbdda8d73026759d3d48845d2d651519",
+  "files": {
+    "server/browser/owned-resource-transfer.ts": "672da4913b7cc4525a9fe62e3aee3e95d11a3c4ab72a4b97d90bc5cf005d0cab",
+    "server/browser/owned-resource-transfer-test.ts": "5c4a6e7619faa78a12751ef6166731257a6a201cdd33ebc78c4c80483bd20d03",
+    "server/browser/owned-resource-transfer-chromium-test.ts": "1ed2a1f2f13b4651b3c690a8faeb8db889ef786a7bf5e69d61152e0886a7c2a4",
+    "server/browser/owned-grab-engine.ts": "7488407eb6e31597e97bf8053866e8191b94c6f1c10c1314443eb15e2715f22d",
+    "server/browser/owned-grab-engine-test.ts": "6cf63f4019bf71528aeb9602b0411b8cdd066ca833f965539bdb0ed90f92bdd0"
+  },
+  "mac": {
+    "types": true,
+    "allBrowserSuites": 109,
+    "passed": 109,
+    "log": "/tmp/hydor-check-khqtb5tb/run.log",
+    "affectedFinal": "/tmp/hydor-check-718un5_t/run.log",
+    "earlierRun": {
+      "passed": 108,
+      "total": 109,
+      "log": "/tmp/hydor-check-s8zskeif/run.log",
+      "failure": "forms-fill fixture Chromium startup timeout before assertions; preserved, no timeout increase or fixture change"
+    }
+  },
+  "behavior": [
+    "positional short writes and exact response length checks",
+    "partial response offset, total, strong entity tag, modified date and final destination validation",
+    "one bounded clean retry after invalid partial metadata; old part preserved until accepted complete headers",
+    "actual Chromium HttpOnly cookie jar and real partial-file pause/resume with exact byte comparison",
+    "fsync, mandatory successful marking and fsync before completion",
+    "serialized exclusive caller-held file leases; resume and cancel wait for closure",
+    "quiet reset, duplicate resume suppression and fail-closed uncertain release"
+  ],
+  "markingExperiments": {
+    "fdUrl": {
+      "proof": "/tmp/hydor-native-marking-19cegeb2/proof.json",
+      "outcome": "Foundation refuses NSURLQuarantinePropertiesKey through /dev/fd; no protection claimed"
+    },
+    "generatedFileUrl": {
+      "proof": "/tmp/hydor-native-marking-path-2nf9yrhd/proof.json",
+      "outcome": "public Foundation file-URL setter produces quarantine 0081 and preserves bytes; unbundled helper agent/type readback blank; packaged attribution remains unverified"
+    },
+    "documentation": [
+      "https://developer.apple.com/documentation/foundation/urlresourcevalues/quarantineproperties",
+      "https://developer.apple.com/documentation/foundation/urlresourcekey/quarantinepropertieskey?language=objc"
+    ]
+  },
+  "remaining": [
+    "production part-path authorization and safe lease adapter",
+    "real packaged native quarantine/origin helper with identity verification",
+    "scanner/prober/helper staging and human-only/private-tab route reuse",
+    "Linux clean-source acceptance",
+    "exact-package native job UI pause/resume/cancel/restart acceptance",
+    "remaining wider source/physical/provider/iPad/recovery/idle-handoff gates"
+  ],
+  "installedAppChanged": false,
+  "liveDataCopied": false,
+  "realProfileUsed": false,
+  "nativePackageRebuilt": false
+}
