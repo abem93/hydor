@@ -75,8 +75,13 @@ try {
  }
  db.prepare('update app_sessions set pinned = 1 where key = ?').run(parent);
  db.prepare('insert into spaces (id,data,created_at) values (?,?,?)').run('qaproject', JSON.stringify({ id: 'qaproject', name: 'BulkLoads QA', color: 'blue', folder: dirs[0], createdAt: now }), now);
- db.prepare('insert into task_runs (id,task_id,trigger,started_at,ended_at,status,summary,key) values (?,?,?,?,?,?,?,?)').run('qa-recorded-run', task.id, 'schedule', now - 1000, now, 'ok', 'Scratch recorded review', scheduled);
+ db.prepare('insert into task_runs (id,task_id,trigger,started_at,ended_at,status,summary,key) values (?,?,?,?,?,?,?,?)').run('qa-recorded-run', task.id, 'schedule', now - 1000, now, 'done', 'Scratch recorded review', scheduled);
  db.close();
+ const recorded = await fetch(`http://127.0.0.1:${port}/api/automations/tasks/${task.id}/runs`, { headers: { cookie: 'wa_session=' + ready.token } });
+ assert(recorded.ok, 'Generated recorded-run fixture is readable');
+ const recordedRun = (await recorded.json()).runs.find(run => run.id === 'qa-recorded-run');
+ assert.equal(recordedRun?.status, 'done', 'Generated completion uses the canonical run outcome');
+ assert.equal(recordedRun?.key, scheduled, 'Generated history retains its scheduled session');
  const projectCheck = await fetch(`http://127.0.0.1:${port}/api/projects`, { headers: { cookie: 'wa_session=' + ready.token } });
  assert(projectCheck.ok, 'Scratch project fixture: ' + (await projectCheck.text()).slice(0, 400));
  const response = await fetch(`http://127.0.0.1:${port}/api/browser/settings`, { method: 'PUT', headers: { cookie: 'wa_session=' + ready.token, origin: `http://127.0.0.1:${port}`, 'content-type': 'application/json' }, body: JSON.stringify({ enabled: true, chrome: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true }) });
