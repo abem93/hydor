@@ -939,6 +939,8 @@ Clique em **Sistema** e depois em **Terminal**, ou vá para [Terminal](/terminal
 
 Os terminais rodam no servidor tmux privado do próprio app, então continuam rodando quando você sai da página, a recarrega ou fecha o navegador, e também durante reinicializações do app: volte e eles estarão como você os deixou.
 
+Caminhos longos da pasta de dados também mantêm um endereço privado de terminal, para reconectar os shells após reiniciar o servidor. Uma cópia da pasta de dados recebe seu próprio servidor de terminais.
+
 Para abrir um terminal em outra pasta, inicie-o a partir dela: na página Arquivos, o menu de uma pasta ou **Mais** (⋯) para a pasta em que você está (**Abrir um terminal aqui**), o editor (**Terminal nesta pasta**), um repositório na página Git (**Abrir um terminal aqui**) e o menu da sessão → **Pasta e código** → **Abrir um terminal aqui**.
 
 ### O painel do terminal

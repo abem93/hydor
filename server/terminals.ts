@@ -7,11 +7,12 @@ import path from 'node:path';
 import * as pty from 'node-pty';
 import { HttpError } from './auth.ts';
 import { config } from './config.ts';
+import { terminalSocket } from './terminal-socket.ts';
 import { agentBaseEnv } from './env.ts';
 import { resolvePath } from './files.ts';
 import { bashPath, killTree, WIN, windowsPathOf } from './platform.ts';
 
-const SOCK = path.join(config.dataDir, 'tmux.sock');
+const socket = () => terminalSocket(config.dataDir);
 const CONF = path.join(config.dataDir, 'tmux.conf');
 const bundledTmux = path.resolve(path.dirname(process.execPath), '../../bin/tmux');
 const TMUX = process.platform === 'darwin' && fs.existsSync(bundledTmux) ? bundledTmux : 'tmux';
@@ -42,7 +43,7 @@ export interface TerminalInfo {
 
 function tmux(args: string[], timeout = 8000): Promise<{ stdout: string; stderr: string; code: number }> {
   return new Promise((resolve) => {
-    execFile(TMUX, ['-S', SOCK, '-f', CONF, ...args], { env: agentBaseEnv(), timeout }, (err, stdout, stderr) =>
+    execFile(TMUX, ['-S', socket(), '-f', CONF, ...args], { env: agentBaseEnv(), timeout }, (err, stdout, stderr) =>
       resolve({ stdout: String(stdout ?? ''), stderr: String(stderr ?? ''), code: err ? ((err as any).code ?? 1) : 0 }),
     );
   });
@@ -136,7 +137,7 @@ export function attachTerminal(id: string, cols: number, rows: number): Terminal
   checkId(id);
   if (WIN) return win.attach(id, cols, rows);
   ensureTmuxConf();
-  return pty.spawn(TMUX, ['-S', SOCK, '-f', CONF, 'attach-session', '-t', id], {
+  return pty.spawn(TMUX, ['-S', socket(), '-f', CONF, 'attach-session', '-t', id], {
     name: 'xterm-256color',
     cols: Math.max(10, Math.min(cols || 120, 500)),
     rows: Math.max(4, Math.min(rows || 32, 300)),

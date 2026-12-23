@@ -939,6 +939,8 @@ Click **System**, then **Terminal**, or go to [Terminal](/terminal): real shells
 
 Terminals run in the app's own private tmux server, so they keep running when you leave the page, reload it or close the browser, and through restarts of the app: come back and they're as you left them.
 
+Long data-folder paths also keep a private terminal address, so shells still reconnect after a backend restart. A copied data folder gets its own terminal server.
+
 To open one in another folder, start it from there: on the Files page, a folder's menu or **More** (⋯) for the folder you're in (**Open a terminal here**), the editor (**Terminal in this folder**), a repository on the Git page (**Open a terminal here**) and the session's menu → **Folder and code** → **Open a terminal here**.
 
 ### The terminal panel

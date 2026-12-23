@@ -939,6 +939,8 @@ Klicke auf **System** und dann auf **Terminal** oder gehe zu [Terminal](/termina
 
 Terminals laufen im privaten tmux-Server der App. Sie laufen also weiter, wenn du die Seite verlässt, neu lädst oder den Browser schließt, und auch über Neustarts der App hinweg: Wenn du zurückkommst, ist alles so, wie du es verlassen hast.
 
+Auch bei langen Datenordnerpfaden bleibt eine private Terminaladresse erhalten, damit sich Shells nach einem Backend-Neustart wieder verbinden. Ein kopierter Datenordner bekommt einen eigenen Terminalserver.
+
 Um eines in einem anderen Ordner zu öffnen, starte es von dort: auf der Dateien-Seite über das Menü eines Ordners oder **Mehr** (⋯) für den Ordner, in dem du bist (**Hier ein Terminal öffnen**), im Editor (**Terminal in diesem Ordner**), bei einem Repository auf der Git-Seite (**Hier ein Terminal öffnen**) und im Menü der Sitzung → **Ordner und Code** → **Hier ein Terminal öffnen**.
 
 ### Der Terminalbereich

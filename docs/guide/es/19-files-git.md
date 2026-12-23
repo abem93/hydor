@@ -939,6 +939,8 @@ Haz clic en **Sistema** y luego en **Terminal**, o ve a [Terminal](/terminal): s
 
 Las terminales se ejecutan en el servidor tmux privado de la app, así que siguen funcionando cuando sales de la página, la recargas o cierras el navegador, y también al reiniciar la app: vuelve y las encontrarás como las dejaste.
 
+Las rutas largas de la carpeta de datos también conservan una dirección privada del terminal, para volver a conectar las shells tras reiniciar el servidor. Una copia de la carpeta de datos tiene su propio servidor de terminales.
+
 Para abrir una en otra carpeta, empieza desde ahí: en la página Archivos, el menú de una carpeta o **Más** (⋯) para la carpeta en la que estás (**Abrir una terminal aquí**), el editor (**Terminal en esta carpeta**), un repositorio en la página Git (**Abrir una terminal aquí**) y el menú de la sesión → **Carpeta y código** → **Abrir una terminal aquí**.
 
 ### El panel de la terminal

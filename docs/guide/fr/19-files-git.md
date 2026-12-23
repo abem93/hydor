@@ -939,6 +939,8 @@ Cliquez sur **Système**, puis sur **Terminal**, ou accédez à [Terminal](/term
 
 Les terminaux s’exécutent dans le propre serveur tmux privé de l’app : ils continuent donc de tourner quand vous quittez la page, la rechargez ou fermez le navigateur, et même après un redémarrage de l’app. Revenez, et vous les retrouvez comme vous les aviez laissés.
 
+Les longs chemins du dossier de données conservent aussi une adresse privée de terminal pour retrouver les shells après un redémarrage du serveur. Une copie du dossier de données obtient son propre serveur de terminaux.
+
 Pour en ouvrir un dans un autre dossier, lancez-le depuis ce dossier : sur la page Fichiers, le menu d’un dossier ou **Plus** (⋯) pour le dossier dans lequel vous êtes (**Ouvrir un terminal ici**), l’éditeur (**Terminal dans ce dossier**), un dépôt sur la page Git (**Ouvrir un terminal ici**), et le menu de la session → **Dossier et code** → **Ouvrir un terminal ici**.
 
 ### Le panneau du terminal
