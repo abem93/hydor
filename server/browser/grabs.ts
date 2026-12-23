@@ -35,6 +35,8 @@ export interface GrabAnswer {
 
 /** What transfers files: the desktop app, or a stand-in in tests. */
 export interface GrabEngine {
+  /** The engine removes cancelled parts only after its writer has closed. */
+  discardsParts?: boolean;
   order(m: GrabOrder): void;
   ask(url: string, page: string): Promise<GrabAnswer>;
   listen(fn: (e: GrabNews) => void): () => void;
@@ -457,7 +459,10 @@ export class Grabber {
 
   /** A transfer let go: the app cancels it, and its part goes. */
   private discard(it: ItemRow) {
-    if (it.key) this.engine.order({ op: 'cancel', key: it.key, file: it.part });
+    if (it.key) {
+      this.engine.order({ op: 'cancel', key: it.key, file: it.part });
+      if (this.engine.discardsParts) return;
+    }
     removePart(it.part);
   }
 

@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {openDb} from '../db.ts';
+import {Grabber} from './grabs.ts';
+import {OwnedGrabEngine} from './owned-grab-engine.ts';
+import {prepareGrabPart, type PreparedGrabPart} from './owned-grab-parts.ts';
+const data = process.env.DATA_DIR;
+assert(data && path.resolve(data).startsWith(path.resolve(os.tmpdir()) + path.sep), 'A private scratch DATA_DIR is required');
+const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-grab-integration-')));
+const db = openDb(path.join(root, 'generated.sqlite'));
+const directory = path.join(root, 'files'); fs.mkdirSync(directory, {mode: 0o700});
+let release!: () => void; const gate = new Promise<void>(r => {release = r;});
+let grant: PreparedGrabPart | undefined, file = '', received = 0, fatal = 0;
+const engine = Object.assign(new OwnedGrabEngine({
+  request: async (_url, o) => new Response(new ReadableStream({start(controller) {controller.enqueue(Buffer.from('generated')); o.signal!.addEventListener('abort', () => controller.error(new DOMException('Stopped', 'AbortError')), {once: true});}})),
+  open: async (order, signal) => {file = order.file!; grant = prepareGrabPart(order, directory, async () => {}); const part = await grant.open(signal); return {...part, close: async () => {await gate; await part.close();}};},
+  discard: async () => {await grant?.discard();}, ask: async () => ({status: 200}), fatal: () => {fatal++;},
+}), {discardsParts: true});
+engine.listen(value => {received = value.received ?? received;});
+const jobs = new Grabber(db, engine, {free: () => 1024 ** 3});
+try {
+  const job = jobs.create({page: {url: 'https://generated.example/page', title: 'Generated', host: 'generated.example'}, space: null, dir: directory, files: [{url: 'https://generated.example/file', name: 'generated.bin', program: false}]});
+  const end = Date.now() + 5000; while (!received) {assert(Date.now() < end, 'Generated transfer progress required'); await new Promise(r => setTimeout(r, 5));}
+  jobs.stop(job.id);
+  assert(fs.existsSync(file), 'The scheduler must leave part deletion to the owning engine until its writer closes');
+  release(); await engine.settled(); assert(!fs.existsSync(file)); assert.equal(fatal, 0); assert.equal(jobs.get(job.id).state, 'stopped');
+} finally {release(); engine.order({op: 'reset'}); await engine.settled(); jobs.close(); db.close(); fs.rmSync(root, {recursive: true, force: true});}
+console.log('PASS owned scheduler integration: stopped jobs retain the part until its live writer closes, then the authorized engine removes it.');

@@ -3,6 +3,7 @@ import type {FileHandle} from 'node:fs/promises';
 import type {GrabNews} from '../desktop.ts';
 import type {GrabAnswer, GrabEngine, GrabOrder} from './grabs.ts';
 import {transferResource, type TransferOptions, type TransferProgress} from './owned-resource-transfer.ts';
+export class UncertainGrabRelease extends Error {}
 export interface GrabPart {
   file: FileHandle;
   mark: TransferOptions['mark'];
@@ -20,6 +21,7 @@ export interface OwnedGrabOptions {
 interface Attempt {stop: AbortController; want?: 'pause' | 'cancel' | 'reset' | 'fatal';}
 interface Lane {tail: Promise<void>; attempts: Set<Attempt>;}
 export class OwnedGrabEngine implements GrabEngine {
+  readonly discardsParts = true;
   private lanes = new Map<string, Lane>();
   private listeners = new Set<(e: GrabNews) => void>();
   private closed = false;
@@ -76,7 +78,7 @@ export class OwnedGrabEngine implements GrabEngine {
         result = await transferResource({url: m.url!, file: part.file, request: this.options.request, signal: attempt.stop.signal, resume: m.op === 'resume' ? m.resume : undefined, mark: part.mark,
           progress: value => {latest = value; this.emit({key, state: 'progress', ...value});},
         });
-      } catch (caught) {error = caught;}
+      } catch (caught) {error = caught; if (caught instanceof UncertainGrabRelease) this.failClosed(caught);}
       finally {
         try {
           // A pause may interrupt a short write before the progress callback; the actual fd size is authoritative.

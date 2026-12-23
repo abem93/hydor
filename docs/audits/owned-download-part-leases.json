@@ -1,0 +1,61 @@
+{
+  "status": "internal-mac-source-verified-not-exposed",
+  "parentCommit": "670f06565e311fc0b6ba81ce4c1ee0effb2968d9",
+  "sourceFiles": {
+    "server/browser/grabs.ts": "882d4a771b479bd41f2e3aef856ab84ee1885f9e6c19957774737899db29d477",
+    "server/browser/owned-grab-engine.ts": "10b45f3b8821a0ca79abaf2157b34a4cfd9558568c9b013fa853b9143dc2ab84",
+    "server/browser/owned-grab-engine-test.ts": "b487cb38b64c4b71acab5a94abb0b38b11826282a37c78e7a7988d9fe544c1c6",
+    "server/browser/owned-grab-parts.ts": "766999ac471c8b4b1e9ea8dacf7477eccd87cd10f3ecd750c7de8c3b00156ecc",
+    "server/browser/owned-grab-parts-test.ts": "c27af1dd6b56e6e0697abae621acf2421d83a436c8fb19bb3e89d248f839c12c",
+    "server/browser/owned-grab-integration-test.ts": "24700ed97224130aae603e62b7e50af9c86ac78f2cf48d22ae8e59fcd2595d41"
+  },
+  "before": {
+    "schedulerUnlink": "/tmp/hydor-check-pujnkcnj/run.log",
+    "discardReplacement": "/tmp/hydor-check-vsxc0jvk/run.log"
+  },
+  "checks": {
+    "affectedAfterInitialFix": "/tmp/hydor-check-wq2upzbm/run.log",
+    "broadBeforeAdditionalDiscardRace": {
+      "log": "/tmp/hydor-check-j67karzz/run.log",
+      "types": true,
+      "browserSuites": 111,
+      "passed": 111
+    },
+    "afterPrivateHoldingFix": "/tmp/hydor-check-8pbux8rg/run.log",
+    "finalMac": {
+      "log": "/tmp/hydor-check-g03rh7g8/run.log",
+      "types": true,
+      "browserSuites": 111,
+      "passed": 111
+    },
+    "afterAdditionalReplacementAndRestoreChecks": "/tmp/hydor-check-8jj4c72u/run.log"
+  },
+  "behavior": [
+    "exact job-key filename and caller-approved canonical directory",
+    "user ownership, no group/public write and no-follow exclusive mode0600 creation",
+    "descriptor/path inode checks around marking; symlink/hard-link and legacy keep refusal",
+    "active writer cannot discard; uncertain release poisons the engine",
+    "shared scheduler delegates deletion only when engine declares ownership; other engines retain original cleanup",
+    "private holding claim prevents unlink of a swapped file; blocked restoration preserves it instead of overwriting"
+  ],
+  "remaining": [
+    "clean-source Linux build/types/all-browser acceptance",
+    "capture current job-row authority synchronously before cancellation clears its row",
+    "coalesced resume grant preparation",
+    "legacy keep adoption and shared writable-directory support",
+    "exact-ownership recovery for crash-preserved holding folders",
+    "production native marker and scanner/prober/routes/UI/exact-package integration",
+    "wider upstream/source/physical/provider/iPad/recovery/idle handoff gates"
+  ],
+  "nativePrototype": {
+    "status": "paused after three failed standalone runs; no production native code or marker enabled",
+    "doubtfulAssumption": "minimal standalone Foundation features match the app feature graph",
+    "verifiedCause": "NSDictionary.from_slices requires NSObject; the standalone manifest omitted it, and previously omitted std/alloc",
+    "lastProof": "/tmp/hydor-rust-marking-qjtkdktp/proof.json"
+  },
+  "installedAppChanged": false,
+  "liveBackendChanged": false,
+  "realDataCopied": false,
+  "keychainAccessed": false,
+  "nativePackageRebuilt": false
+}

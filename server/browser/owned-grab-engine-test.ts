@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {OwnedGrabEngine, type OwnedGrabOptions} from './owned-grab-engine.ts';
+import {OwnedGrabEngine, UncertainGrabRelease, type OwnedGrabOptions} from './owned-grab-engine.ts';
 import type {GrabNews} from '../desktop.ts';
 const data = process.env.DATA_DIR;
 assert(data && path.resolve(data).startsWith(path.resolve(os.tmpdir()) + path.sep), 'A private scratch DATA_DIR is required');
@@ -62,6 +62,7 @@ try {
     s.options.open = async (m, signal) => {const part = await open(m, signal); return {...part, mark: async () => {throw new Error('Generated platform marking refusal');}};};
     s.gateClose(); engine.order(start); await engine.settled(); assert.equal(s.news.at(-1)?.state, 'failed'); assert(!s.news.some(x => x.state === 'done')); assert.equal(s.fatal(), 0);
   });
+  await fixture(async (engine, s) => {s.options.open = async () => {throw new UncertainGrabRelease('Generated uncertain open cleanup');}; s.gateClose(); engine.order(start); await engine.settled(); assert.equal(s.fatal(), 1); assert.equal(s.news.at(-1)?.state, 'failed');});
   await fixture(async (engine, s) => {engine.order(start); engine.order({op: 'pause', key: start.key}); s.gateClose(); await engine.settled(); assert.equal(s.opened(), 0);});
 } finally {await fs.rm(root, {recursive: true, force: true});}
 console.log('PASS owned grab engine: serialized file leases, pause/resume ordering, duplicate suppression, cancel-after-close, quiet reset, marking failure and fail-closed uncertain release.');
