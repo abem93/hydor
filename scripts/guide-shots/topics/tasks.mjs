@@ -122,6 +122,7 @@ export default ({ sleep, main, bottomOf, around, last, button, anyButton, cardWi
         await tasks(ctx);
         await ctx.go('/agents/schedules', { settle: 2500 });
         await hideHome(p);
+        await p.eval("document.querySelector('[data-schedule-calendar]')?.scrollIntoView({ block: 'start' })");
         await p.park();
         await sleep(600);
         return p.shot(ctx.file, { clip: await main(p) });

@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "553c4e7834f451215ef7f0408fd77a5ffa1da35a",
+  "calendarFramingOverrideSha256": "5059398dc867fdbb9edf9a45fb4fff0cb70b4892b76d7eceea99ef8f378c5d98",
+  "exit": 0,
+  "images": {
+    "tasks-week.webp": "9541751dde15b1dced9a8ad12d3c2d486306bef62cecee658fa02a9d0fecc4a6",
+    "tasks.webp": "1f67311a95a3759f3eeaefacada630f71a79d5f3136c92abb1950d45804dd5f2",
+    "tasks-light.webp": "4f8877980380e43b2c5fa6d9b819a485ac4aa8c84ff0cd5dd3a9faa310ce539d",
+    "web-browser-light.webp": "2b65443bef5cede56cfc9509f9b11bccffed264069ca4c8917cba013f3d46733",
+    "web-browser.webp": "55b2b1da3ce3af52fe9f11ee200cd616c4c116c75eac05e1bd1dac06f5d1ebb3",
+    "tasks-week-light.webp": "14864ea970e4bc38079bf270dd8dd3183c7d4d7e68cde7dc9225bd9b254f1b76"
+  },
+  "gpuDisabled": true,
+  "tailscaleFake": true,
+  "hostFilesystemMounts": false,
+  "realDataCopied": false,
+  "ipDefaultRouteAbsent": true,
+  "unixBrokerIsolationNotInferredFromRouting": true,
+  "root": "/tmp/hydor-qa-disk/hydor-upstream-guides-w8hwrxag",
+  "log": "/tmp/hydor-qa-disk/hydor-upstream-guides-w8hwrxag/run.log",
+  "visualReviewCompleted": true,
+  "framing": "calendar scrolled into view after the all-task list; original product order unchanged",
+  "installationReady": false
+}
