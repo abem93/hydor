@@ -56,10 +56,13 @@ export async function transferResource(o: TransferOptions): Promise<TransferProg
     check(o.signal);
     const describe = (answer: Response, from: number) => {
       if (![200, 206].includes(answer.status) || !answer.body) throw new Error(`The download returned HTTP ${answer.status}`);
-      const encoding = answer.headers.get('content-encoding');
-      if (encoding && encoding.toLowerCase() !== 'identity') throw new Error('Encoded downloads cannot be saved by this transport');
-      const final = web(answer.url || url), length = integer(answer.headers.get('content-length'));
-      const etag = answer.headers.get('etag') ?? '', lastModified = answer.headers.get('last-modified') ?? '';
+      const encoding = (answer.headers.get('content-encoding') ?? 'identity').trim().toLowerCase();
+      const encoded = encoding !== 'identity';
+      if (encoded && (!encoding || !encoding.split(',').every(value => ['gzip', 'x-gzip', 'deflate', 'br', 'zstd'].includes(value.trim())))) throw new Error('Unsupported download encoding');
+      // Chromium supplies decoded bytes; representation lengths and Range validators cannot describe that saved file.
+      if (encoded && answer.status === 206) throw new Error('Encoded partial downloads cannot be resumed');
+      const final = web(answer.url || url), length = encoded ? undefined : integer(answer.headers.get('content-length'));
+      const etag = encoded ? '' : answer.headers.get('etag') ?? '', lastModified = encoded ? '' : answer.headers.get('last-modified') ?? '';
       if (answer.status === 206) {
         const match = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(answer.headers.get('content-range') ?? '');
         if (!match) throw new Error('Invalid partial download range');
@@ -112,6 +115,7 @@ export async function transferResource(o: TransferOptions): Promise<TransferProg
       o.progress(progress());
     }
     if (total !== undefined && received !== total) throw new Error('The file did not arrive whole');
+    if (total === undefined) {total = received; o.progress(progress());}
     check(o.signal);
     await o.file.sync();
     check(o.signal);

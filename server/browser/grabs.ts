@@ -369,7 +369,7 @@ export class Grabber {
 
   /** The bytes a job's files are in all, as far as known: what it still takes and has saved. */
   private total(id: number): number {
-    return (this.db.prepare(`select coalesce(sum(size), 0) as n from browser_grab_items where grab = ? and state not in ('there', 'copy', 'failed')`).get(id) as { n: number }).n;
+    return (this.db.prepare(`select coalesce(sum(max(coalesce(size, 0), received)), 0) as n from browser_grab_items where grab = ? and state not in ('there', 'copy', 'failed')`).get(id) as { n: number }).n;
   }
 
   /** The file an earlier job saved from this address (or with this content) into the folder, still there. */
@@ -561,7 +561,7 @@ export class Grabber {
     } else if (e.restarted && !it.restarted) patch.restarted = 1;
     // The real size takes the guess's place.
     if (typeof e.total === 'number' && e.total > 0) patch.size = e.total;
-    if (e.etag && e.lastModified && e.urlChain?.length) patch.resume = JSON.stringify({ etag: e.etag, lastModified: e.lastModified, urlChain: e.urlChain, startTime: e.startTime, total: e.total ?? 0 } satisfies GrabResume);
+    if (e.etag !== undefined && e.lastModified !== undefined) patch.resume = e.etag && e.lastModified && e.urlChain?.length ? JSON.stringify({ etag: e.etag, lastModified: e.lastModified, urlChain: e.urlChain, startTime: e.startTime, total: e.total ?? 0 } satisfies GrabResume) : '';
     this.set(it, patch);
     const now = { ...it, ...patch };
     if (e.state === 'done') {
@@ -573,7 +573,9 @@ export class Grabber {
     if (it.state !== 'running') return;
     if (e.state === 'progress') {
       const job = this.job(it.grab);
-      if (!job.big && patch.size !== undefined && this.total(it.grab) > this.big) return this.pause(it.grab, 'big');
+      if (!job.big && this.total(it.grab) > this.big) return this.pause(it.grab, 'big');
+      const room = (this.o.free ?? freeBytes)(job.dir);
+      if (room !== null && room < Math.max(0, (now.size ?? 0) - now.received) + SPARE) return this.pause(it.grab, 'disk');
       this.changed();
       return;
     }

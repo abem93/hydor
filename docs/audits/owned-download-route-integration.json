@@ -1,0 +1,59 @@
+{
+  "status": "component-verified-native-package-pending",
+  "parentCommit": "5de14e3bddf7d43766e7254676102ec33dd6cad9",
+  "sourceFiles": {
+    "server/browser/grab-routes.ts": "fc56a2307c3b74da550b950e00fbaa41938ab533471f0f0866419710a542c03b",
+    "server/browser/grabs.ts": "e9dce89fdb8a99648a5aacd8574afcffc14859f039a843f75872011426589fda",
+    "server/browser/owned-grab-parts.ts": "ef5762f28d229d330248a4664544ed62eb840703de35be285650d03cc6a335e0",
+    "server/browser/owned-grab-engine.ts": "b574321aa19f0b0021bf2d2d5b8c9b2f36d657087346e702a9274938f4542d77",
+    "server/browser/owned-grab-engine-test.ts": "e1a7696cfee7c8f0a7fcf5aa66e938f89c368e7018f1be71064d5cfe2b615dd0",
+    "server/browser/owned-grab-integration-test.ts": "978a5813a918ecceebc06ce0f1c47ee6dc2175f431da56edbd29a23e70736257",
+    "server/browser/owned-resource-transfer.ts": "b25f878aea07968ebe9962b028bff7b7aaadd4b9ac8e08b08e223279e45fa559",
+    "server/browser/owned-resource-transfer-test.ts": "f6b7ccf85f3826f6a44c2add6c6e58cee804f601f58122f40d8a89124a1c7cac",
+    "server/browser/owned-resource-transfer-chromium-test.ts": "ac05c9e236ba7e0469c1dbaa2b8fcd3606265b94ccc05a9c50077349fae9baf8",
+    "tauri-client/tests/native-owned-grabs.mjs": "c6ad534cfc95f931be53825db91dabf9e1b4276535823917a09f1fbd318e1044",
+    "tauri-client/tests/owned-grabs-proof.js": "643d86008c48b5bcd2dc7e437160ecea3f14d1eba1f5dcfe9d4722244c82989a"
+  },
+  "before": {
+    "unknownLengthApproval": "/tmp/hydor-check-oxws_gcu/run.log",
+    "lostDiskSpace": "/tmp/hydor-check-qs6f50ty/run.log",
+    "encodedResponse": "/tmp/hydor-check-9okr3mmi/run.log",
+    "decodedSizeObservation": "/tmp/hydor-encoded-observation-irfTP9/proof.json"
+  },
+  "diagnostics": {
+    "throttleExpectationBeforeFinalSizeUpdate": "/tmp/hydor-check-z1it47d1/run.log",
+    "upstreamChromeStartupTimeout": "/tmp/hydor-check-e6454t7y/run.log"
+  },
+  "after": {
+    "types": true,
+    "fiveSuites": "/tmp/hydor-check-9spsf14n/run.log",
+    "unchangedBrowserStartupAssertionsPass": true,
+    "decodedEncodingsTested": [
+      "gzip",
+      "deflate",
+      "br"
+    ],
+    "nativeFixtureSyntax": true,
+    "macBrowserAndHost": {
+      "log": "/tmp/hydor-check-45brwmsk/run.log",
+      "types": true,
+      "passed": 116
+    }
+  },
+  "boundary": [
+    "same human-only endpoints and scan-selected file IDs",
+    "private tabs refuse the feature",
+    "all destinations use existing browser URL policy and proxy",
+    "exact job URL/part/directory bound before row removal",
+    "only the normal owned browser can be closed on engine failure",
+    "generated HOME/DATA and credential wrappers only"
+  ],
+  "remaining": [
+    "fresh native package and actual UI/metadata acceptance",
+    "legacy keep-file adoption and shared writable folders",
+    "private discard holding recovery",
+    "remaining complete browser/security/upstream/physical acceptance",
+    "human recovery/consistent backup/idle-review handoff"
+  ],
+  "installedOrLiveDataChanged": false
+}

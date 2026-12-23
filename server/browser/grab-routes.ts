@@ -19,6 +19,8 @@ import type { FastifyRequest } from 'fastify';
 import { BROWSING_KEY } from '../../shared/browser.ts';
 import { extOf, GRAB_EXTS, GRAB_MOST, GRAB_PROBE_MOST, isProgram, kindOfExt, type GrabFile, type GrabKind, type GrabProbe, type GrabScan } from '../../shared/grabs.ts';
 import { HttpError } from '../auth.ts';
+import {config} from '../config.ts';
+import type {DB} from '../db.ts';
 import { askDesktop, onDesktop, tellDesktop } from '../desktop.ts';
 import type { Deps } from '../features/types.ts';
 import { spaceById } from '../spaces/index.ts';
@@ -26,7 +28,13 @@ import { spaceChoice } from '../spaces/choice.ts';
 import { checkProjectDir } from '../spaces/kept-files.ts';
 import { requireDesktop } from './browsing.ts';
 import { Grabber, grabFilters, keepGrabFilters, safeName, type GrabberOptions, type GrabEngine } from './grabs.ts';
-import { browserOf, downloadsFolder } from './session.ts';
+import {ownedGrabHelpers, ownedGrabScanSource} from './owned-grab-helpers.ts';
+import {OwnedGrabEngine} from './owned-grab-engine.ts';
+import {prepareOwnedJobPart} from './owned-grab-parts.ts';
+import {markOwnedDownload} from './owned-download-marker.ts';
+import {refusal} from './guard.ts';
+import type {ResourceOptions} from './owned-resource-request.ts';
+import { browserOf, downloadsFolder, ensureBrowser, type SessionBrowser } from './session.ts';
 
 /** What the scan in the page gives (desktop/grab-page.cjs). */
 export interface RawScan {
@@ -64,6 +72,8 @@ export interface GrabRouteEnv {
   engine: GrabEngine;
   downloads(): string;
   options?: GrabberOptions;
+  directory?(dir: string): string;
+  close?(): Promise<void>;
 }
 
 const desktopEngine: GrabEngine = {
@@ -84,33 +94,76 @@ function ownTab(id: string) {
 async function ready(id: string) {
   const o = ownTab(id);
   if (!o) throw new HttpError(404, 'No such tab');
-  if (!o.b.chromium.native) throw new HttpError(409, 'Download everything works in the desktop app’s own browser');
+  if (!o.b.chromium.native && !o.b.chromium.ownedZoom) throw new HttpError(409, 'Download everything works in the desktop app’s own browser');
   if (o.t.asleep) await o.b.wake(o.t);
   await o.t.waitLoad(3000);
   return o;
 }
 
-const realEnv: GrabRouteEnv = {
-  desktop: requireDesktop,
-  tab: (id) => {
-    const o = ownTab(id);
-    return o ? { private: o.t.incognito, url: o.t.url, title: o.t.title } : undefined;
-  },
-  scan: async (id) => {
-    const { b, t } = await ready(id);
-    return (await b.chromium.cdp.send('Hydor.grabScan', { targetId: t.liveId }, undefined, 20_000)) as RawScan;
-  },
-  probe: async (id, items, page) => {
-    const { b, t } = await ready(id);
-    return ((await b.chromium.cdp.send('Hydor.grabProbe', { targetId: t.liveId, items, page }, undefined, 90_000)) as { results: RawProbe[] }).results;
-  },
-  preview: async (id, url, page) => {
-    const { b, t } = await ready(id);
-    return ((await b.chromium.cdp.send('Hydor.grabPreview', { targetId: t.liveId, url, page }, undefined, 30_000)) as { picture: { type: string; data: string } | null }).picture;
-  },
-  engine: desktopEngine,
-  downloads: downloadsFolder,
-};
+function realEnv(db: DB): GrabRouteEnv {
+  const owned = process.env.HYDOR_DESKTOP_FLAVOR === 'tauri' && process.env.HYDOR_OWNED_BROWSER === 'streamed';
+  const check = (b: SessionBrowser) => {
+    requireDesktop();
+    if (browserOf(BROWSING_KEY) !== b || b.closed || b.driver !== 'user' || !b.chromium.ownedZoom) throw new HttpError(409, 'Downloads need your normal browser under your control');
+  };
+  const requestFor = (b: SessionBrowser) => async (url: string, options: ResourceOptions = {}): Promise<Response> => {
+    check(b);
+    return b.chromium.requestResource(url, async destination => {
+      check(b);
+      const why = await refusal(destination, 'Document', b.policy(), config.port);
+      check(b);
+      if (why) throw new HttpError(403, why);
+    }, options);
+  };
+  const request = async (url: string, options: ResourceOptions = {}) => {
+    requireDesktop();
+    const b = await ensureBrowser(BROWSING_KEY, downloadsFolder(), undefined, {empty: true});
+    return requestFor(b)(url, options);
+  };
+  let prober: ReturnType<ReturnType<typeof ownedGrabHelpers>['createProber']> | undefined;
+  const probes = () => prober ??= ownedGrabHelpers().createProber();
+  const engine = owned ? new OwnedGrabEngine({
+    request,
+    prepare: order => {
+      requireDesktop();
+      const grant = prepareOwnedJobPart(db, order, markOwnedDownload);
+      return {...grant, request: (url, options) => {
+        const referer = ownedGrabHelpers().refererFor(grant.page, url);
+        return request(url, {...options, headers: {...options.headers, ...(referer ? {Referer: referer} : {})}});
+      }};
+    },
+    ask: (url, page) => probes().recheck(request, url, page),
+    fatal: () => {void browserOf(BROWSING_KEY)?.close('The download engine stopped safely').catch(() => {});},
+  }) : undefined;
+  return {
+    desktop: requireDesktop,
+    tab: (id) => {
+      const o = ownTab(id);
+      return o ? { private: o.t.incognito, url: o.t.url, title: o.t.title } : undefined;
+    },
+    scan: async (id) => {
+      const { b, t } = await ready(id);
+      if (b.chromium.ownedZoom) {check(b); if (t.incognito) throw new HttpError(409, 'A private tab cannot download in one go'); const result = await t.evaluate<RawScan>(ownedGrabScanSource()); check(b); if (t.closed || t.incognito || !b.tabs.includes(t)) throw new HttpError(409, 'The scanned tab changed'); return result;}
+      return (await b.chromium.cdp.send('Hydor.grabScan', { targetId: t.liveId }, undefined, 20_000)) as RawScan;
+    },
+    probe: async (id, items, page) => {
+      const { b, t } = await ready(id);
+      if (b.chromium.ownedZoom) {check(b); if (t.incognito) throw new HttpError(409, 'A private tab cannot download in one go'); return probes().probe(requestFor(b), items, page);}
+      return ((await b.chromium.cdp.send('Hydor.grabProbe', { targetId: t.liveId, items, page }, undefined, 90_000)) as { results: RawProbe[] }).results;
+    },
+    preview: async (id, url, page) => {
+      const { b, t } = await ready(id);
+      if (b.chromium.ownedZoom) {check(b); if (t.incognito) throw new HttpError(409, 'A private tab cannot download in one go'); return ownedGrabHelpers().preview(requestFor(b), url, page);}
+      return ((await b.chromium.cdp.send('Hydor.grabPreview', { targetId: t.liveId, url, page }, undefined, 30_000)) as { picture: { type: string; data: string } | null }).picture;
+    },
+    engine: engine ?? desktopEngine,
+    downloads: downloadsFolder,
+    ...(engine ? {
+      directory: (dir: string) => fs.realpathSync(dir),
+      close: async () => {engine.order({op: 'reset'}); await engine.settled();},
+    } : {}),
+  };
+}
 
 // ---- what a scan found, as files --------------------------------------------------------------------------------------
 
@@ -228,7 +281,7 @@ const siteOf = (v: unknown): string => {
   return s;
 };
 
-export function grabRoutes(d: Pick<Deps, 'app' | 'db' | 'broadcast'>, env: GrabRouteEnv = realEnv): Grabber {
+export function grabRoutes(d: Pick<Deps, 'app' | 'db' | 'broadcast'>, env: GrabRouteEnv = realEnv(d.db)): Grabber {
   const { app, db } = d;
   const scans = new Map<string, Kept>();
   let told = 0;
@@ -355,6 +408,7 @@ export function grabRoutes(d: Pick<Deps, 'app' | 'db' | 'broadcast'>, env: GrabR
       if (!root || !fs.statSync(root, { throwIfNoEntry: false })?.isDirectory()) throw new HttpError(400, 'That project has no folder on this computer');
       dir ??= path.resolve(root);
     } else dir = env.downloads();
+    dir = env.directory?.(dir) ?? dir;
     return { job: grabber.create({ page: s.page, space, dir, files: files.map((f) => ({ url: f.url, name: f.name, size: f.size, program: f.program })), big: B(req).big === true }) };
   });
 
@@ -376,6 +430,6 @@ export function grabRoutes(d: Pick<Deps, 'app' | 'db' | 'broadcast'>, env: GrabR
     return { removed: true };
   });
 
-  app.addHook('onClose', async () => grabber.close());
+  app.addHook('onClose', async () => {grabber.close(); await env.close?.();});
   return grabber;
 }

@@ -76,6 +76,14 @@ try {
     s.options.prepare = () => {throw new Error('Generated authority refusal');};
     engine.order(start); await engine.settled(); assert.equal(s.opened(), 0); assert.equal(s.news.at(-1)?.state, 'failed'); assert.equal(s.fatal(), 0);
   });
+  await fixture(async (engine, s) => {
+    const prepare = s.options.prepare;
+    s.options.request = async () => {throw new Error('Use the job-bound request');};
+    s.options.prepare = order => ({...prepare(order), request: async () => new Response(new ReadableStream({start(controller) {for (let i = 0; i < 100; i++) controller.enqueue(Buffer.alloc(1024)); controller.close();}}))});
+    s.options.now = () => 0; s.gateClose(); engine.order(start); await engine.settled();
+    assert.equal(s.news.filter(x => x.state === 'progress').length, 3, 'Headers, first bytes and final size are immediate; intermediate chunk progress is throttled');
+    assert.equal(s.news.at(-1)?.state, 'done'); assert.equal(s.news.at(-1)?.received, 100 * 1024, 'Completion retains the latest byte count');
+  });
   await fixture(async (engine, s) => {engine.order(start); engine.order({op: 'pause', key: start.key}); s.gateClose(); await engine.settled(); assert.equal(s.opened(), 0);});
 } finally {await fs.rm(root, {recursive: true, force: true});}
 console.log('PASS owned grab engine: serialized file leases, pause/resume ordering, duplicate suppression, cancel-after-close, quiet reset, marking failure and fail-closed uncertain release.');

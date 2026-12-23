@@ -1,5 +1,5 @@
 {
-  "status": "mac-component-verified",
+  "status": "mac-and-linux-component-verified",
   "parentCommit": "a5141bf6a",
   "sourceFiles": {
     "server/browser/owned-grab-helpers.ts": "4d36d055b145d83dc02233ce0b1682ba74ff5ceef1d8858df09f6d16d4327f33",
@@ -25,10 +25,24 @@
     "native runtime refuses missing download-helper checksums"
   ],
   "remaining": [
-    "clean-source Linux acceptance",
     "production route/scanner/prober integration",
     "legacy/shared-directory and crash recovery parity",
     "fresh native packaging and full release gates"
   ],
-  "installedOrLiveDataChanged": false
+  "installedOrLiveDataChanged": false,
+  "sourceCommit": "5de14e3bddf7d43766e7254676102ec33dd6cad9",
+  "linux": {
+    "sourceCommit": "5de14e3bddf7d43766e7254676102ec33dd6cad9",
+    "build": true,
+    "types": true,
+    "passed": 116,
+    "sourceClean": true,
+    "proof": "/tmp/hydor-qa-disk/hydor-download-metadata-0uirt4g3/proof.json",
+    "details": "/tmp/hydor-qa-disk/hydor-download-metadata-0uirt4g3/tmp/hydor-check/20261223-163252-700211.log"
+  },
+  "archive": {
+    "path": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/download-metadata-5de14e3b",
+    "checksummedArtifacts": 25,
+    "installer": false
+  }
 }

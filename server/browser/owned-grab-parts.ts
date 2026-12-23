@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {open} from 'node:fs/promises';
+import type {DB} from '../db.ts';
 import type {GrabOrder} from './grabs.ts';
 import {UncertainGrabRelease, type GrabPart} from './owned-grab-engine.ts';
 import type {TransferOptions} from './owned-resource-transfer.ts';
@@ -92,4 +93,16 @@ export function prepareGrabPart(order: GrabOrder, approvedDirectory: string, mar
       }
     },
   };
+}
+
+/** The scheduler is the only authority: browser input cannot select a free-standing path or URL. */
+export function prepareOwnedJobPart(db: DB, order: GrabOrder, mark: TransferOptions['mark']): PreparedGrabPart & {page: string} {
+  if (!['start', 'resume', 'cancel'].includes(order.op) || !order.key || !order.file) throw new Error('Invalid download job order');
+  const row = db.prepare(`select i.key, i.part, i.url, i.state, g.dir, g.page_url, g.state as job_state
+    from browser_grab_items i join browser_grabs g on g.id = i.grab where i.key = ?`).get(order.key) as
+    {key: string; part: string; url: string; state: string; dir: string; page_url: string; job_state: string} | undefined;
+  if (!row || row.part !== order.file || !['running', 'paused', 'waiting'].includes(row.state) ||
+      !['running', 'paused'].includes(row.job_state) || (order.op !== 'cancel' && row.url !== order.url))
+    throw new Error('The exact download job no longer grants this part');
+  return {...prepareGrabPart(order, row.dir, mark), page: row.page_url};
 }

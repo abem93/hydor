@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
+import {gzipSync, deflateSync, brotliCompressSync} from 'node:zlib';
 import path from 'node:path';
 import {CdpSession} from './cdp.ts';
 import {OwnedResourceTargets} from './owned-resource-targets.ts';
@@ -11,10 +12,13 @@ const data = process.env.DATA_DIR;
 assert(data && path.resolve(data).startsWith(path.resolve(os.tmpdir()) + path.sep), 'A private scratch DATA_DIR is required');
 const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hydor-real-transfer-'));
 const bytes = Buffer.alloc(256 * 1024); for (let i = 0; i < bytes.length; i++) bytes[i] = i % 251;
+const decoded = Buffer.from('Generated encoded fixture '.repeat(100));
+const encodings: Record<string, Buffer> = {gzip: gzipSync(decoded), deflate: deflateSync(decoded), br: brotliCompressSync(decoded)};
 const seen: {range?: string; ifRange?: string; cookie: boolean}[] = [];
 try {
   const result = await withPage('owned-file-transfer', {
     '/seed': () => ({body: '<title>Generated normal tab</title>', headers: {'Set-Cookie': 'generated-transfer=yes; HttpOnly; SameSite=Lax; Path=/'}}),
+    '/encoded': req => {const coding = new URL(req.url!, 'http://generated').searchParams.get('coding') ?? 'gzip'; const body = encodings[coding]; assert(body); return {body, headers: {'Content-Encoding': coding, 'Content-Length': String(body.length), ETag: '"encoded"', 'Last-Modified': 'Wed, 23 Dec 2026 10:00:00 GMT'}};},
     '/file': req => {
       const cookie = (req.headers.cookie ?? '').includes('generated-transfer=yes');
       seen.push({range: req.headers.range, ifRange: req.headers['if-range'] as string | undefined, cookie});
@@ -39,6 +43,14 @@ try {
     try {
       await cdp.send('Target.setAutoAttach', {autoAttach: true, waitForDebuggerOnStart: true, flatten: true});
       const request = resourceRequester(() => manager.open(), url => {assert.equal(new URL(url).origin, origin);});
+      for (const coding of Object.keys(encodings)) {
+        const encodedFile = await fs.open(path.join(root, coding), 'wx+');
+        try {
+          const done = await transferResource({url: origin + '/encoded?coding=' + coding, file: encodedFile, request, signal: new AbortController().signal, mark: async () => {}, progress: () => {}});
+          assert.equal(done.total, decoded.length); assert.equal(done.etag, ''); assert.equal(done.lastModified, '');
+          assert((await fs.readFile(path.join(root, coding))).equals(decoded), coding + ': exact decoded bytes');
+        } finally {await encodedFile.close();}
+      }
       const file = await fs.open(path.join(root, 'part'), 'wx+'), url = origin + '/file';
       let latest!: TransferProgress, marked = 0;
       const stop = new AbortController();

@@ -11,11 +11,13 @@ export interface GrabPart {
   close(): Promise<void>;
 }
 export interface OwnedGrabGrant {
+  request?: TransferOptions['request'];
   open(signal: AbortSignal): Promise<GrabPart>;
   discard(): Promise<void>;
 }
 export interface OwnedGrabOptions {
   request: TransferOptions['request'];
+  now?(): number;
   /** Captures the exact job authority before order returns and the scheduler can remove its row. */
   prepare(order: GrabOrder): OwnedGrabGrant;
   ask(url: string, page: string): Promise<GrabAnswer>;
@@ -94,6 +96,7 @@ export class OwnedGrabEngine implements GrabEngine {
     lane.attempts.add(attempt);
     const current = lane;
     this.queue(key, current, async () => {
+      let reported: number | undefined, reportedTotal: number | undefined, reportedBytes = false;
       let part: GrabPart | undefined, latest: TransferProgress | undefined, result: TransferProgress | undefined, error: unknown;
       try {
         if (this.closed) throw new Error('The download engine has closed');
@@ -101,8 +104,14 @@ export class OwnedGrabEngine implements GrabEngine {
         part = await grant.open(attempt.stop.signal);
         if (this.closed) throw new Error('The download engine has closed');
         if (attempt.stop.signal.aborted) throw new DOMException('The download was stopped', 'AbortError');
-        result = await transferResource({url: m.url!, file: part.file, request: this.options.request, signal: attempt.stop.signal, resume: m.op === 'resume' ? m.resume : undefined, had: m.had, mark: part.mark,
-          progress: value => {latest = value; this.emit({key, state: 'progress', ...value});},
+        result = await transferResource({url: m.url!, file: part.file, request: grant.request ?? this.options.request, signal: attempt.stop.signal, resume: m.op === 'resume' ? m.resume : undefined, had: m.had, mark: part.mark,
+          progress: value => {
+            latest = value;
+            const now = (this.options.now ?? Date.now)();
+            if (reported === undefined || (!reportedBytes && value.received > 0) || value.total !== reportedTotal || now - reported >= 500) {
+              reported = now; reportedTotal = value.total; reportedBytes ||= value.received > 0; this.emit({key, state: 'progress', ...value});
+            }
+          },
         });
       } catch (caught) {error = caught; if (caught instanceof UncertainGrabRelease) this.failClosed(caught);}
       finally {
