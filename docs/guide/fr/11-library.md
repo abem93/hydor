@@ -1217,7 +1217,7 @@ Les documents sont conservés comme des pages, avec des versions, une image parm
   - demandez à un agent (« rédige-moi une lettre de motivation pour cette offre d’emploi », « transforme mes notes en un rapport de deux pages »)
   - **Nouveau** dans les **Fichiers** d’un projet, puis **Document** ([ou Nouveau document depuis la zone de recherche](/?new=doc)), pour démarrer :
     - à vide ;
-    - à partir d’un de vos fichiers avec **Ouvrir un fichier Word, PDF ou texte** (un PDF arrive sous forme de texte : son titre, ses titres de section, ses paragraphes et ses listes, sans ses images ; un PDF numérisé n’a pas de texte à importer) ;
+    - à partir d’un de vos fichiers avec **Ouvrir un fichier Word, PDF ou texte** (un PDF arrive sous forme de texte : son titre, ses titres de section, ses paragraphes et ses listes, sans ses images ; un PDF numérisé n’a pas de texte à importer) ; Les grands titres gardent leur style même lorsqu’ils partagent une ligne avec du texte plus petit dans la colonne voisine.
     - à partir de l’un des types que l’agent produit bien (un CV, un compte rendu de réunion, un dossier de demande de subvention : [Créé avec l’IA à partir d’un type](#made-with-ai-from-a-kind)).
 - **Les menus**, au-dessus de la page :
   - **Modifier** (**Annuler**, **Rétablir**, **Couper**, **Copier**, **Coller**, **Coller sans la mise en forme**, **Tout sélectionner**, **Trouver** et **Rechercher et remplacer**)
@@ -2785,3 +2785,5 @@ Les agents peuvent lire et modifier ce que vous conservez, avec votre accord sur
 - « Qu’est-ce qui s’actualise sur mon tableau de bord Boutique, quand, et combien cela coûte-t-il par mois ? »
 - « Arrête d’actualiser la carte des visiteurs et fais actualiser le graphique des ventes en semaine avec Standard. »
 - "Exportez ces clips avec des coupes et des fondus à 30 images par seconde."
+
+- "Ouvrez ce PDF à deux colonnes comme document en conservant le style de son titre."

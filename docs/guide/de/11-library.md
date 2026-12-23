@@ -1216,7 +1216,7 @@ Dokumente werden wie Seiten aufbewahrt: mit Versionen, als Bild unter den Dateie
   - Bitte einen Agenten darum („Schreib mir ein Anschreiben für diese Stellenanzeige“, „Mach aus meinen Notizen einen zweiseitigen Bericht“)
   - **Neu** in den **Dateien** eines Projekts, dann **Dokument** ([oder „Neues Dokument“ im Suchfeld](/?new=doc)), um zu beginnen:
     - leer.
-    - Aus einer eigenen Datei mit **Word-, PDF- oder Textdatei öffnen** (eine PDF-Datei kommt als ihr Text herein: Titel, Überschriften, Absätze und Listen, ohne Bilder; eine gescannte PDF-Datei hat keinen Text, der sich übernehmen lässt).
+    - Aus einer eigenen Datei mit **Word-, PDF- oder Textdatei öffnen** (eine PDF-Datei kommt als ihr Text herein: Titel, Überschriften, Absätze und Listen, ohne Bilder; eine gescannte PDF-Datei hat keinen Text, der sich übernehmen lässt). Große Titel behalten ihren Stil neben kleinerem Text in der nächsten Spalte, auch wenn beides auf derselben Zeile steht.
     - Aus einer der Arten, die ein Agent gut erstellt (ein Lebenslauf, ein Besprechungsprotokoll, ein Förderantrag: [Mit KI aus einer Art erstellt](#made-with-ai-from-a-kind)).
 - **Die Menüs** über der Seite:
   - **Bearbeiten** (**Rückgängig machen**, **Wiederholen**, **Ausschneiden**, **Kopieren**, **Einfügen**, **Ohne Formatierung einfügen**, **Alles auswählen**, **Finden** und **Suchen und ersetzen**)
@@ -2784,3 +2784,5 @@ Agenten können das, was du aufbewahrst, für dich lesen und ändern – mit dei
 - „Was wird auf meinem Board Shop wann aktualisiert und was kostet das im Monat?“
 - „Hör auf, die Besucherkarte zu aktualisieren, und lass das Umsatzdiagramm werktags mit Standard aktualisieren.“
 - "Exportiere diese Clips mit Schnitten und Überblendungen bei 30 Bildern pro Sekunde."
+
+- "Öffne diese zweispaltige PDF-Datei als Dokument und behalte den Stil des Titels bei."

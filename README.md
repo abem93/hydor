@@ -606,3 +606,5 @@ Running sessions remain reachable when their data-folder paths exceed native Uni
 Confidential command results explain that network access is unavailable when Linux refuses socket creation as well as when a connection is refused. Other file-permission errors keep their existing messages.
 
 Skill and plugin synchronization refreshes file-content and secret checks after edits with preserved file sizes and modification times, and after atomic file replacement. Existing hash formats and transfer approval rules stay the same.
+
+Two-column PDF imports retain a large title beside smaller body text when the PDF reader combines both into one line. Column splitting preserves each part’s font size and keeps raised text aligned.

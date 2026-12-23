@@ -417,6 +417,23 @@ ok(
   // A footnote's number raised beside a word goes back into its line.
   const raised = normalizeDoc({ blocks: pdfBlocks([{ w: 612, h: 792, lines: [{ ...L('Water boils at sea level.', 72, 100, 11, 140), xs: [...'Water boils at sea level.'].map((_, i): [number, number] => [72 + i * 5.6, 77 + i * 5.6]) }, L('1', 129, 96, 7, 4)] }]) });
   ok(raised.blocks[0].type === 'p' && runsText(raised.blocks[0].runs) === 'Water boils1 at sea level.', 'a raised number goes back into its line', raised.blocks);
+  // A title and smaller text in another column may share one extracted PDF line.
+  const left = 'Two columns', right = 'Right column begins here.', mixedText = left + ' ' + right;
+  const mixed: PdfLine & { fontSizes: number[] } = {
+    ...L(mixedText, 72, 100, 11, 400),
+    xs: [...mixedText].map((_, i): [number, number] => i < left.length ? [72 + i * 12, 84 + i * 12] : i === left.length ? [204, 330] : [330 + (i - left.length - 1) * 5.5, 335.5 + (i - left.length - 1) * 5.5]),
+    fontSizes: [...mixedText].map((_, i) => i < left.length ? 24 : 11),
+  };
+  const mixedDoc = normalizeDoc({ blocks: pdfBlocks([{ w: 612, h: 792, lines: [mixed,
+    L('Left column first body line with words.', 72, 114, 11, 190), L('Right column continues with more words.', 330, 114, 11, 210),
+    L('Left column next body line with words.', 72, 128, 11, 190), L('Right column ends with more words.', 330, 128, 11, 210),
+    L('Left column final body line.', 72, 142, 11, 150), L('Right column final body line.', 330, 142, 11, 170),
+    L('Left column last body line.', 72, 156, 11, 150), L('Right column last body line.', 330, 156, 11, 170),
+  ] }]) });
+  const titleBlock = mixedDoc.blocks.find(b => b.type === 'p' && runsText(b.runs) === left);
+  ok(titleBlock?.type === 'p' && titleBlock.style === 'title', 'a split column keeps its title size', mixedDoc.blocks);
+  const rightBlocks = mixedDoc.blocks.filter(b => b.type === 'p' && runsText(b.runs).startsWith('Right column'));
+  ok(rightBlocks.length > 0 && rightBlocks.every(b => b.type === 'p' && !b.style), 'the smaller column remains body text', rightBlocks);
   let threw = '';
   try {
     docFromPdf(Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n'));

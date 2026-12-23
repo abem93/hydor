@@ -1218,7 +1218,7 @@ Documents are kept like pages, with versions, a picture among the project's file
   - ask an agent ("write me a cover letter for this job ad", "turn my notes into a two-page report")
   - **New** in a project's **Files**, then **Document** ([or New document from the search box](/?new=doc)), to start:
     - empty.
-    - From a file of yours with **Open a Word, PDF or text file** (a PDF comes in as its words: its title, headings, paragraphs and lists, without its pictures; a scanned PDF has no words to bring).
+    - From a file of yours with **Open a Word, PDF or text file** (a PDF comes in as its words: its title, headings, paragraphs and lists, without its pictures; a scanned PDF has no words to bring). Large titles keep their heading style beside smaller text in the next column, even when both share a line.
     - From one of the kinds an agent makes well (a CV, meeting minutes, a grant proposal: [Made with AI from a kind](#made-with-ai-from-a-kind)).
 - **The menus**, over the page:
   - **Edit** (**Undo**, **Redo**, **Cut**, **Copy**, **Paste**, **Paste without formatting**, **Select all**, **Find** and **Find and replace**)
@@ -2786,3 +2786,5 @@ Agents can read and change what you keep for you, with your OK on a card. A few 
 - "What refreshes on my Shop board, when, and what does it cost a month?"
 - "Stop refreshing the visitors card, and make the sales chart refresh on weekdays with Standard."
 - "Export these clips with cuts and dissolves at 30 frames a second."
+
+- "Open this two-column PDF as a document and keep its title style."

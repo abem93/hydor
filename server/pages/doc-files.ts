@@ -994,6 +994,8 @@ export interface PdfLine {
   size: number;
   /** Where each of its characters starts and ends across the page, when known: to cut it in two where columns meet. */
   xs?: [number, number][];
+  /** Each character's font size, retained when one extracted line spans different columns. */
+  fontSizes?: number[];
 }
 
 export interface PdfPageText {
@@ -1025,7 +1027,8 @@ function pdfLine(l: Line): PdfLine | null {
     const after = xs.slice(ci + 1).find((y) => !Number.isNaN(y[0]))?.[0] ?? before;
     xs[ci] = [before, Math.max(before, after)];
   });
-  return { text: l.text, x: l.x, y: l.y, w: l.w, h: l.h, base: bases[bases.length >> 1], size, xs };
+  const fontSizes = chars.map((_, ci) => gs[l.map[ci] ?? -1]?.size ?? size);
+  return { text: l.text, x: l.x, y: l.y, w: l.w, h: l.h, base: bases[bases.length >> 1], size, xs, fontSizes };
 }
 
 /**
@@ -1212,7 +1215,18 @@ function cutAt(l: PdfLine, g: { x0: number; x1: number }, width: number): { left
     const solid = xs.filter((_, i) => chars[a + i] !== ' ');
     const x0 = Math.min(...solid.map((x) => x[0]));
     const x1 = Math.max(...solid.map((x) => x[1]));
-    return { ...l, text: chars.slice(a, b).join(''), xs, x: x0, w: x1 - x0 };
+    const piece: PdfLine = { ...l, text: chars.slice(a, b).join(''), xs, x: x0, w: x1 - x0 };
+    if (l.fontSizes) {
+      piece.fontSizes = l.fontSizes.slice(a, b);
+      const sizes = new Map<number, number>();
+      piece.fontSizes.forEach((size, i) => {
+        if (!chars[a + i].trim() || !Number.isFinite(size) || size <= 0) return;
+        const rounded = Math.round(size * 2) / 2;
+        sizes.set(rounded, (sizes.get(rounded) ?? 0) + 1);
+      });
+      piece.size = [...sizes].sort((x, y) => y[1] - x[1] || y[0] - x[0])[0]?.[0] ?? l.size;
+    }
+    return piece;
   };
   return { left: part(0, k), right: part(k, chars.length) };
 }
@@ -1242,6 +1256,7 @@ function withRaised(lines: PdfLine[]): PdfLine[] {
       text: [...chars.slice(0, k), ...t.text, ...chars.slice(k)].join(''),
       w: Math.max(host.x + host.w, t.x + t.w) - host.x,
       ...(host.xs ? { xs: [...host.xs.slice(0, k), ...(t.xs ?? [...t.text].map((): [number, number] => [t.x, t.x + t.w])), ...host.xs.slice(k)] } : {}),
+      ...(host.fontSizes ? { fontSizes: [...host.fontSizes.slice(0, k), ...(t.fontSizes ?? [...t.text].map(() => t.size)), ...host.fontSizes.slice(k)] } : {}),
     };
     out.splice(out.indexOf(host), 1, merged);
     out.splice(out.indexOf(t), 1);

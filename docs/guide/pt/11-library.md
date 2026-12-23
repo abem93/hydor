@@ -1216,7 +1216,7 @@ Os documentos são guardados como páginas, com versões, uma imagem entre os ar
   - peça a um agente ("escreva uma carta de apresentação para esta vaga", "transforme minhas anotações em um relatório de duas páginas")
   - **Nova** nos **Arquivos** de um projeto, depois **Documento** ([ou Novo documento na caixa de busca](/?new=doc)), para começar:
     - em branco.
-    - A partir de um arquivo seu com **Abrir um arquivo do Word, PDF ou de texto** (um PDF entra como as palavras dele: título, títulos de seção, parágrafos e listas, sem as imagens; um PDF digitalizado não tem palavras para trazer).
+    - A partir de um arquivo seu com **Abrir um arquivo do Word, PDF ou de texto** (um PDF entra como as palavras dele: título, títulos de seção, parágrafos e listas, sem as imagens; um PDF digitalizado não tem palavras para trazer). Títulos grandes mantêm seu estilo mesmo quando ficam na mesma linha que um texto menor na coluna ao lado.
     - A partir de um dos tipos que um agente faz bem (um currículo, uma ata de reunião, uma proposta de financiamento: [Feito com IA a partir de um tipo](#made-with-ai-from-a-kind)).
 - **Os menus**, acima da página:
   - **Editar** (**Desfazer**, **Refazer**, **Recortar**, **Copiar**, **Colar**, **Colar sem formatação**, **Selecionar tudo**, **Encontrar** e **Localizar e substituir**)
@@ -2784,3 +2784,5 @@ Os agentes podem ler e alterar o que você guarda, com a sua autorização em um
 - "O que é atualizado no meu painel Loja, quando e quanto isso custa por mês?"
 - "Pare de atualizar o cartão de visitantes e faça o gráfico de vendas ser atualizado nos dias úteis com Padrão."
 - "Exporte estes clipes com cortes e dissoluções a 30 quadros por segundo."
+
+- "Abra este PDF de duas colunas como documento e mantenha o estilo do título."
