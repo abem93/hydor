@@ -759,6 +759,8 @@ Dois apps prontos, em **Trabalho** na página de [Apps](/apps), escrevem o que v
 
 Sessões com a memória desativada e sessões confidenciais ficam de fora, e o trabalho das sessões que os agentes iniciam para partes de uma tarefa também (ele conta como o da sessão que as criou). Os dois apps abrem em uma página própria e podem se atualizar sozinhos.
 
+Os relatórios tratam uma pasta vinculada e sua pasta real como o mesmo projeto, incluindo os worktrees desse repositório. Os caminhos originais das pastas de trabalho continuam visíveis.
+
 ### Relatório semanal de progresso
 
 O **Relatório semanal de progresso** transforma sua semana em uma atualização para seu orientador, sua equipe ou um gestor: o que foi feito, resultados com seus números, problemas e o que bloqueia você, o plano da próxima semana e perguntas a fazer.
@@ -833,3 +835,4 @@ O **Caderno de laboratório** guarda uma entrada datada para cada dia em que voc
 - "Ative meu relatório semanal de progresso: para o meu orientador, às sextas às 15:00, só o projeto Retriever."
 - "O que eu decidi sobre negativos difíceis na semana passada? Procure no meu caderno de laboratório."
 - "Escreva a entrada do meu caderno de laboratório para a última terça-feira."
+- "Inclua no meu relatório semanal o trabalho da pasta vinculada do meu projeto e de seus worktrees."

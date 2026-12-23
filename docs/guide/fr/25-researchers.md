@@ -759,6 +759,8 @@ Deux apps prêtes à l’emploi, sous **Travail** dans la page [Apps](/apps), r�
 
 Les sessions dont la mémoire est désactivée et les sessions confidentielles sont exclues, de même que le travail des sessions que les agents démarrent pour des parties d’une tâche (il est compté avec celui de leur session parente). Les deux apps s’ouvrent sur une page qui leur est propre et peuvent se mettre à jour toutes seules.
 
+Les rapports considèrent un dossier lié et son dossier réel comme le même projet, y compris les worktrees de ce dépôt. Les chemins d’origine des dossiers de travail restent visibles.
+
 ### Rapport d’avancement hebdomadaire
 
 **Rapport d’avancement hebdomadaire** transforme votre semaine en un point d’étape pour votre directeur de recherche, votre équipe ou un responsable : ce qui a été fait, les résultats avec leurs chiffres, les problèmes et ce qui vous bloque, le plan de la semaine suivante, et les questions à poser.
@@ -833,3 +835,4 @@ Il s’ouvre sur sa propre page avec le rapport de cette semaine (les sept jours
 - « Active mon rapport d’avancement hebdomadaire : pour mon directeur de thèse, le vendredi à 15 h 00, uniquement pour le projet Retriever. »
 - « Qu’ai-je décidé à propos des négatifs difficiles la semaine dernière ? Cherche dans mon cahier de laboratoire. »
 - « Rédige l’entrée de mon cahier de laboratoire pour mardi dernier. »
+- "Incluez dans mon rapport hebdomadaire le travail du dossier lié de mon projet et de ses worktrees."

@@ -759,6 +759,8 @@ Zwei vorgefertigte Apps unter **Arbeit** auf der Seite [Apps](/apps) schreiben a
 
 Sitzungen mit ausgeschaltetem Memory und vertrauliche Sitzungen bleiben außen vor, ebenso die Arbeit von Sitzungen, die Agenten für Teile einer Aufgabe starten (sie zählt zu ihrer übergeordneten Sitzung). Beide Apps öffnen sich auf einer eigenen Seite und können sich von selbst aktualisieren.
 
+Berichte behandeln einen verlinkten Ordner und seinen tatsächlichen Ordner als dasselbe Projekt, einschließlich der Worktrees dieses Repositorys. Die ursprünglichen Arbeitsordnerpfade bleiben sichtbar.
+
 ### Wöchentlicher Fortschrittsbericht
 
 Der **Wöchentlicher Fortschrittsbericht** macht aus deiner Woche ein Update für deine Betreuerin oder deinen Betreuer, dein Team oder eine Führungskraft: was erledigt wurde, Ergebnisse mit ihren Zahlen, Probleme und was dich blockiert, der Plan für nächste Woche und Fragen, die zu stellen sind.
@@ -833,3 +835,4 @@ Das **Laborbuch** führt für jeden Tag, an dem du gearbeitet hast, einen datier
 - „Schalte meinen wöchentlichen Fortschrittsbericht ein: für meinen Betreuer, freitags um 15:00 Uhr, nur das Projekt Retriever."
 - „Was habe ich letzte Woche zu Hard Negatives entschieden? Sieh in meinem Laborbuch nach."
 - „Schreibe den Eintrag in meinem Laborbuch für letzten Dienstag."
+- "Nimm die Arbeit im verlinkten Ordner meines Projekts und seinen Worktrees in meinen Wochenbericht auf."

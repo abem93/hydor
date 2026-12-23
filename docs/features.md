@@ -2666,7 +2666,7 @@ Keeping up with papers, reading and writing them, running experiments on your ow
   - **Annotation workbench**: you and a model label the same sample, the model's label hidden until you give yours. It shows disagreements, Cohen's κ and a confusion matrix, and publishes on Hugging Face with a dataset card.
   - **Research sprint**: hypotheses, code on its own branch, runs in Experiments, an analysis notebook and a report, with you approving each step.
   - **Sweep planner**: a sweep fitted to a budget of runs or GPU hours, reading the script only when the form leaves settings or a run's time open, and how much each setting mattered.
-  - **Weekly progress report** for your advisor, team or manager.
+  - **Weekly progress report** for your advisor, team or manager. Linked and physical folders match the same project, including its worktrees.
   - **Lab notebook**: a dated entry for each day you worked, kept apart from memory, searchable and written in your language.
   - Both report and notebook check that every number they write is in what they read of your work. The sprint and the sweep start from the last repository or folder, and plan within what About you says you can run on.
 

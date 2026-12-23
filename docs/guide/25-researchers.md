@@ -759,6 +759,8 @@ Two ready-made apps, under **Work** on the [Apps](/apps) page, write up what you
 
 Sessions with memory off and Confidential sessions are left out, and so is the work of sessions agents start for parts of a task (it counts as their parent's). Both apps open on a page of their own, and can update by themselves.
 
+Reports treat a linked folder and its real folder as the same project, including that repository’s worktrees. The original working-folder paths remain visible.
+
 ### Weekly progress report
 
 **Weekly progress report** turns your week into an update for your advisor, your team or a manager: what got done, results with their numbers, problems and what blocks you, next week's plan, and questions to ask.
@@ -833,3 +835,4 @@ It opens on its own page with this week's report (the seven days up to the day i
 - "Turn on my weekly progress report: for my advisor, Fridays at 15:00, only the Retriever project."
 - "What did I decide about hard negatives last week? Look in my lab notebook."
 - "Write my lab notebook's entry for last Tuesday."
+- "Include the work from my project’s linked folder and its worktrees in my weekly report."

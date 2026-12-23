@@ -759,6 +759,8 @@ Dos apps listas para usar, en **Trabajo** dentro de la página [Apps](/apps), re
 
 Las sesiones con la memoria desactivada y las sesiones confidenciales se dejan fuera, y también el trabajo de las sesiones que los agentes inician para partes de una tarea (cuenta como el de su sesión de origen). Ambas apps se abren en una página propia, y pueden actualizarse solas.
 
+Los informes consideran una carpeta enlazada y su carpeta real como el mismo proyecto, incluidos los worktrees de ese repositorio. Las rutas originales de las carpetas de trabajo siguen visibles.
+
 ### Informe semanal de avances
 
 **Informe semanal de avances** convierte tu semana en una actualización para tu director, tu equipo o un jefe: lo que se hizo, resultados con sus números, problemas y lo que te bloquea, el plan de la semana siguiente y preguntas que hacer.
@@ -833,3 +835,4 @@ Se abre en su propia página con el informe de esta semana (los siete días hast
 - “Activa mi informe semanal de progreso: para mi director, los viernes a las 15:00, solo el proyecto Retriever.”
 - “¿Qué decidí sobre los negativos difíciles la semana pasada? Búscalo en mi cuaderno de laboratorio.”
 - “Escribe la entrada de mi cuaderno de laboratorio del martes pasado.”
+- "Incluye en mi informe semanal el trabajo de la carpeta enlazada de mi proyecto y sus worktrees."
