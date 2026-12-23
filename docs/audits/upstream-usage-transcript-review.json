@@ -1,0 +1,64 @@
+{
+  "status": "reviewed-retain-shared-backend-and-ui",
+  "sourceBase": "680853af4ebccde08c6638e3fdd7dc51aadf3329",
+  "upstreamCommits": [
+    "460e57952e2cdb5829ec62129072bb607a40e67f",
+    "ac273662abdc20418a758715c721d92bd33f4ab9"
+  ],
+  "sourceFiles": {
+    "server/db.ts": "349d35e2d3899bd74f1a71122bb5eff5e1bc4de875dd9d7251b05790b5f07d91",
+    "server/history/common.ts": "5c81956d2def005486aacb1b23a86aee57f17c51409519c06cca7e0bd5d1278c",
+    "server/indexer/worker.ts": "5fb08dcf5b9fb03c34dcbf0cd41218cefd72262ec8e16f32bf0fc5bde3ec1921",
+    "server/sessionFacts.ts": "ac2249a072ecef1d1dce188adcdcb6120d72fa92abc6fa8642756f5d2bffdc05",
+    "server/sessions.ts": "7d6246309210256d520483a0c93b52475edbf9615533560725745da111ea5a16",
+    "server/stats.ts": "b4671edb15308f31fde8694c3f4a0e15c3739c2bff1e738a975ebf869781e317",
+    "server/stats-test.ts": "b3b3e2bb6bf32a13f9fb253bc1c59f2aaf81f0faf23c8ae0427dce8576c6c7bf",
+    "web/src/features/usage/UsageOverview.tsx": "65c178b8acc79289cf33dc1c348c513d7a74780bcb7a547d30faab8d0f26c9fb",
+    "server/history/acp.ts": "9c4639221e831f57ddde6c7944b6b30e50ee14f086f53cf5f3a55f0f4ca06ffc",
+    "server/history/acp-test.ts": "d75caf1da50c8a5d6a22362f9cfde98393d0d5e4b09d197bce4d0e3cd9ca35ec",
+    "server/plan/index.ts": "82afe3e62a003bc2e76a99ca4f710be3b9ba70986b741813022c1b0e494a8465",
+    "server/plan/tools.ts": "fa424d27d88da7efb3527b218b9d5631de8b123822678c33ae714970330be8f9",
+    "server/plan/plan-test.ts": "34acdd6c86ff43210c58671243ee43dff44b88cfe5aab50466cac7fa1ef36a11",
+    "web/src/features/session/items.tsx": "91743033fe1bdbe33b057c53a6322e17b2fb9cd0906aeaba981f1e0a59c033ae"
+  },
+  "readScope": [
+    "complete original runtime and test hunks",
+    "all README/features/English-guide and seven translation changes",
+    "new API filter description and shipped-vector entry shape",
+    "existing raw-file path authorization/CSP and machine/portal URL helpers"
+  ],
+  "candidateDifferences": {
+    "server/sessions.ts": "existing four-line fork activity/background-task gate only; RETIRE_SESSION changes are retained"
+  },
+  "decisions": {
+    "460e57952e": "Retain nullable transcript program attribution, ACP parse-version refresh, indexed-header precedence and matching retired/active fallback; unknown attribution stays separately filterable. No Electron dependency or billing action.",
+    "ac273662ab": "Retain native output/path normalization, command exit status and completed valid plan mirroring. Image reads use the existing authorized same-machine raw-file route on expansion; no transcript command is executed by this parser/rendering change."
+  },
+  "boundaries": [
+    "SQL values remain parameterized and agent filter is whitelisted",
+    "migration adds a nullable column and refreshes ACP indexing, without deleting source transcripts",
+    "tool output remains clipped and React text rendering is used",
+    "failed/malformed/in-progress plan updates do not replace the accepted list",
+    "raw image delivery retains requirePathPerm(view), sandbox CSP and portal blocking",
+    "no new IPC or remote command capability is introduced"
+  ],
+  "acceptance": {
+    "types": true,
+    "passed": 9,
+    "log": "/tmp/hydor-check-ekbxlaor/run.log",
+    "suites": [
+      "server/stats-test.ts",
+      "server/indexer/",
+      "server/history/acp-test.ts",
+      "server/plan/plan-test.ts",
+      "web/src/features/usage/usageSeries-test.ts",
+      "server/guide/guide-test.ts",
+      "server/find/find-test.ts"
+    ]
+  },
+  "remaining": [
+    "real provider and physical image UI acceptance are not inferred",
+    "complete default Linux suite is running separately",
+    "other upstream and whole-app release gates remain open"
+  ]
+}

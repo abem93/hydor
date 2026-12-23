@@ -2201,9 +2201,11 @@
         "server/plan/tools.ts",
         "web/src/features/session/items.tsx"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-backend-ui",
+      "evidence": [
+        "docs/audits/upstream-usage-transcript-review.json"
+      ],
+      "reason": "Full parser/plan/renderer and documentation changes reviewed. Keep normalized native paths/output/exit status and accepted completed plan lists. Image previews reuse existing path-authorized, sandboxed machine-aware delivery on expansion; no command execution is added. Nine isolated relevant suites pass."
     },
     {
       "commit": "c8af6d56752f8984ff2be24127038a3f93a40e56",
@@ -2254,9 +2256,11 @@
         "server/stats.ts",
         "web/src/features/usage/UsageOverview.tsx"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-backend-ui",
+      "evidence": [
+        "docs/audits/upstream-usage-transcript-review.json"
+      ],
+      "reason": "Full production/test/documentation hunks reviewed. Keep per-transcript program attribution and retirement/indexing migration on the shared backend; unknown programs remain separately filterable. No billing action or Electron-specific path. Existing fork activity gate preserved. Nine isolated usage/indexing/parser/plan/guide/search suites pass."
     },
     {
       "commit": "6c76ed53f2e29e3a2d005c6c9dedd942bb532a2b",
@@ -2706,5 +2710,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 27
+  "runtimeCommitReviewsRemaining": 25
 }
