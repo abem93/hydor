@@ -76,5 +76,19 @@
     "wider source-security and upstream review",
     "real providers and physical iPad/external-display/PWA",
     "complete human recovery import and idle-review backup/handoff"
-  ]
+  ],
+  "nativeReadinessSupplement": {
+    "packagedSourceCommit": "35a459d74e10711f643a21d50da2ee73db032a0c",
+    "fixtureSha256": "3c07f96eece57bc00e7f09552cb6a94ac7656a0aea2ff9cd41cd9c20015f896f",
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/35a459d7-readiness-supplement",
+    "passed": true,
+    "strongerPrerequisites": [
+      "decoded current-tab JPEG",
+      "visible frame class",
+      "positive layout bounds",
+      "input-enabled live-view container"
+    ],
+    "rootCauseClaimed": false,
+    "applicationCodeChanged": false
+  }
 }
