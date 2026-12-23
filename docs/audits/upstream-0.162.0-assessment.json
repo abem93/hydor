@@ -1568,9 +1568,10 @@
       ],
       "disposition": "retain",
       "evidence": [
-        "docs/audits/upstream-navigation-width-review.json"
+        "docs/audits/upstream-navigation-width-review.json",
+        "docs/audits/native-navigation-width.json"
       ],
-      "reason": "Retain the shared navigation-width changes: all desktop navigation panes reuse the existing bounded saved width and keyboard-accessible resize handle; pointer capture preserves the grab offset; content switches to compact, stacked or sheet layouts when panels leave too little space. This is source and regression acceptance. Native cross-section resizing/persistence and physical pointer/keyboard acceptance remain separate open gates."
+      "reason": "Retain the shared navigation-width changes: bounded saved widths and keyboard-accessible handles, responsive content and preserved grab offset. Source review/current24 selected tests and actual packaged WebKit cover twelve wide panes, keyboard limits, real window clamping/restoration and reload persistence. Physical input/external-display and all nested-content acceptance remain open."
     },
     {
       "commit": "cba5538d2ff7de392b5517ee48d9fe5d610c0ecf",

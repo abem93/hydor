@@ -14,9 +14,18 @@
     "beforeExceptionVerified": true,
     "normalModeDoesNotEnterProofCallback": true
   },
-  "nativeNormalizationProbe": "pending clean-source rebuild and end-to-end NaN/Infinity sentinel result",
+  "nativeNormalizationProbe": "Verified with actual package51816142; see native-navigation-width.json",
   "nativeWidthAcceptance": "pending third run; no product width fix claimed",
   "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/proof-json-normalization-cdc271a7",
   "installedApplicationChanged": false,
-  "liveDataChanged": false
+  "liveDataChanged": false,
+  "followupAcceptance": {
+    "source": "51816142e3ec7836df1c9e26082f5687acf1ff5a",
+    "nativeSourceSha256": "7a2009329c7c328ae0ca6e3ed884aa45883d97359d58ab757656808d5050540f",
+    "evidence": [
+      "docs/audits/native-navigation-width.json",
+      "docs/audits/native-workspace-51816142.json"
+    ],
+    "boundedResizeAndJsonProbeVerified": true
+  }
 }

@@ -1040,14 +1040,16 @@
         "web/src/features/spaces/SpacePage.tsx",
         "web/src/features/spaces/memory/ProjectMemory.tsx"
       ],
-      "reason": "Retain the shared navigation-width changes: all desktop navigation panes reuse the existing bounded saved width and keyboard-accessible resize handle; pointer capture preserves the grab offset; content switches to compact, stacked or sheet layouts when panels leave too little space. This is source and regression acceptance. Native cross-section resizing/persistence and physical pointer/keyboard acceptance remain separate open gates.",
+      "reason": "Retain the shared navigation-width changes: bounded saved widths and keyboard-accessible handles, responsive content and preserved grab offset. Source review/current24 selected tests and actual packaged WebKit cover twelve wide panes, keyboard limits, real window clamping/restoration and reload persistence. Physical input/external-display and all nested-content acceptance remain open.",
       "evidence": [
-        "docs/audits/upstream-navigation-width-review.json"
+        "docs/audits/upstream-navigation-width-review.json",
+        "docs/audits/native-navigation-width.json"
       ],
       "remaining": [
-        "Native cross-section keyboard resize, width persistence/reload and clamp/restore behavior are not established by this source review",
-        "Physical pointer capture, external-display resizing, iPad keyboard/trackpad and visual stutter/performance checks remain open",
-        "Other upstream dispositions, final distribution and protected-data idle handoff gates remain pending"
+        "Generated DOM keyboard events, not physical keyboard/pointer/trackpad input",
+        "Real native resizing in a hidden window; physical iPad/external monitors, screenshots, frame-rate and perceived stutter are not established",
+        "Top-level navigation panes and selected responsive states, not every nested file/table/project-memory form",
+        "No real provider, vault recovery import, live user-data handoff or installation acceptance"
       ]
     }
   ]

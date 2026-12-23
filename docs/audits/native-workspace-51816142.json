@@ -1,0 +1,116 @@
+{
+  "status": "fresh-package-core-workspace-verified",
+  "sourceBase": "51816142e3ec7836df1c9e26082f5687acf1ff5a",
+  "packageVerification": {
+    "agentToolFilesMatched": 36,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "sourceCommit": "51816142e3ec7836df1c9e26082f5687acf1ff5a",
+    "sourceArchiveSha256": "43201be95c7e89d57b8add523b2a89fdcd27cf389e6004111ae687a407a3133b",
+    "criticalHashes": 16,
+    "sourceFilesMatched": 7448,
+    "macMetadataFiles": 7448,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "installReady": false,
+    "installedApplicationChanged": false,
+    "liveHandoff": false
+  },
+  "proof": "/private/tmp/hydor-native-workspace-M4zrbQ/proof.json",
+  "wrapperProof": "/tmp/hydor-workspace-native-run-2g1f_u3j/proof.json",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/native-navigation-width-51816142",
+  "checks": [
+    "Real worktree and working-file cwd terminals, input, environment and reload persistence",
+    "Generated local per-session QA browser pixels/control, rich and iframe editing, context menu and isolation",
+    "Parent/manual-child/internal-review grouping, manual Active eligibility and scheduled project visibility; pinned above Active",
+    "Scheduled rail shortcut SPA, direct aligned rail marker, editor, history/session links and filter persistence",
+    "Automatic sign-in recovery, event reconnect and retained terminals after owned shutdown; default scratch proof callback needs no resize opt-in"
+  ],
+  "results": {
+    "ok": true,
+    "terminal0": {
+      "cwd": "/private/tmp/hydor-native-workspace-M4zrbQ/home/worktree-a",
+      "id": "tmy0ntzaoze",
+      "input": true,
+      "rendered": true
+    },
+    "terminal1": {
+      "cwd": "/private/tmp/hydor-native-workspace-M4zrbQ/home/working-files-b",
+      "id": "tmy0ntzyjnf",
+      "input": true,
+      "rendered": true
+    },
+    "terminalReload": true,
+    "terminalEnvironment": true,
+    "browser": {
+      "hiddenFixtureWatch": true,
+      "keyboardInput": true,
+      "livePixels": true,
+      "open": true,
+      "pointerClick": true,
+      "scopedInput": true,
+      "url": "http://127.0.0.1:63809/submitted?value=native-qa",
+      "userControl": true
+    },
+    "sessionRichEditing": true,
+    "sessionIframeEditing": true,
+    "sessionContextMenu": true,
+    "grouping": {
+      "explicitTask": true,
+      "internalReviewHidden": true,
+      "manualActive": true,
+      "parent": true,
+      "scheduledProject": true
+    },
+    "pinnedAboveActive": true,
+    "tasksSidebar": true,
+    "taskEdit": true,
+    "taskHistory": true,
+    "taskSession": true,
+    "filterPersistence": true,
+    "shortcutSPA": true,
+    "railMarker": {
+      "aligned": true,
+      "direct": true,
+      "selectionUnique": true
+    },
+    "forkUpdateStatus": true,
+    "signInAfterRevocation": true,
+    "eventReconnect": true,
+    "stopPreservesTerminals": true
+  },
+  "packagedPluginVerification": {
+    "sourceCommit": "51816142e3ec7836df1c9e26082f5687acf1ff5a",
+    "trackedPluginFilesMatched": 78,
+    "actualPackagedPluginTestExit": 0,
+    "sourceArchiveSha256": "43201be95c7e89d57b8add523b2a89fdcd27cf389e6004111ae687a407a3133b",
+    "generatedDataOnly": true,
+    "installedAppChanged": false,
+    "realProfilesCopied": false,
+    "log": "/tmp/hydor-packaged-plugin-52_g4kr6/run.log"
+  },
+  "notEstablished": [
+    "Generated DOM keyboard events, not physical keyboard/pointer/trackpad input",
+    "Real native resizing in a hidden window; physical iPad/external monitors, screenshots, frame-rate and perceived stutter are not established",
+    "Top-level navigation panes and selected responsive states, not every nested file/table/project-memory form",
+    "No real provider, vault recovery import, live user-data handoff or installation acceptance"
+  ],
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "installReady": false,
+  "nativeExecutableSha256": "8208e43f9c7a4587bf01d905315c8e4afdc6eefae021a110fc8b07362a9d3020",
+  "runtimeManifestSha256": "2cf370e83f7c242e21d0aef45dfcd115fe7dfeb981466eb6c58c192e8c383ca2"
+}

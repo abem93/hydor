@@ -5,7 +5,7 @@
   "originalFiles": 65,
   "codeFiles": 21,
   "disposition": "retain",
-  "reason": "Retain the shared navigation-width changes: all desktop navigation panes reuse the existing bounded saved width and keyboard-accessible resize handle; pointer capture preserves the grab offset; content switches to compact, stacked or sheet layouts when panels leave too little space. This is source and regression acceptance. Native cross-section resizing/persistence and physical pointer/keyboard acceptance remain separate open gates.",
+  "reason": "Retain the shared navigation-width changes: bounded saved widths and keyboard-accessible handles, responsive content and preserved grab offset. Source review/current24 selected tests and actual packaged WebKit cover twelve wide panes, keyboard limits, real window clamping/restoration and reload persistence. Physical input/external-display and all nested-content acceptance remain open.",
   "sourceFiles": {
     "CHANGELOG.md": {
       "upstreamSha256": "bd57d7749f2c0e22127d72c9fb9c57b6d07f400c59c79c9dda6a6ec6bea7e95b",
@@ -295,7 +295,8 @@
       "sha256": "c339485e81065ca4dc7c9dbbf7ea4d00fc3987895747fc705307ce8ba3f27c9a"
     },
     "all21CodeFilesMatchPackagedSource": true,
-    "nativeWidthAcceptance": "pending"
+    "nativeWidthAcceptance": "scoped verified; docs/audits/native-navigation-width.json",
+    "nativeEvidence": "docs/audits/native-navigation-width.json"
   },
   "assets": {
     "uiAdded": 0,
@@ -687,9 +688,10 @@
   },
   "translationReview": "Structural only: the start guide keeps41 headings and identical link addresses in seven languages, with no script tags. No UI dictionary entries or existing translated values changed. Independent semantic review of every translated paragraph is not established. One vector is replaced with model unchanged.",
   "remaining": [
-    "Native cross-section keyboard resize, width persistence/reload and clamp/restore behavior are not established by this source review",
-    "Physical pointer capture, external-display resizing, iPad keyboard/trackpad and visual stutter/performance checks remain open",
-    "Other upstream dispositions, final distribution and protected-data idle handoff gates remain pending"
+    "Generated DOM keyboard events, not physical keyboard/pointer/trackpad input",
+    "Real native resizing in a hidden window; physical iPad/external monitors, screenshots, frame-rate and perceived stutter are not established",
+    "Top-level navigation panes and selected responsive states, not every nested file/table/project-memory form",
+    "Other upstream dispositions, distribution and protected-data idle handoff gates remain pending"
   ],
   "runtimeCommitReviewsRemaining": 11,
   "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/navigation-width-7cb460e4",

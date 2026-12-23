@@ -19,8 +19,17 @@
     "Dimensions must be integer logical sizes300..4096 by480..2160; invalid shape, missing size, negatives, fractions, strings and out-of-range values are rejected",
     "Both dimension boundaries are accepted; normal mode never enables the callback by source gating"
   ],
-  "nativeWindowResizeAcceptance": "pending clean-source build and actual native fixture",
+  "nativeWindowResizeAcceptance": "Verified with actual package51816142; see native-navigation-width.json",
   "installedApplicationChanged": false,
   "liveDataChanged": false,
-  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/scratch-resize-policy-215f0eac"
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/scratch-resize-policy-215f0eac",
+  "followupAcceptance": {
+    "source": "51816142e3ec7836df1c9e26082f5687acf1ff5a",
+    "nativeSourceSha256": "7a2009329c7c328ae0ca6e3ed884aa45883d97359d58ab757656808d5050540f",
+    "evidence": [
+      "docs/audits/native-navigation-width.json",
+      "docs/audits/native-workspace-51816142.json"
+    ],
+    "boundedResizeAndJsonProbeVerified": true
+  }
 }

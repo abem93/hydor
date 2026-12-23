@@ -1,0 +1,436 @@
+{
+  "status": "native-cross-section-width-and-resize-verified",
+  "sourceBase": "51816142e3ec7836df1c9e26082f5687acf1ff5a",
+  "packageSource": {
+    "base": "51816142e3ec7836df1c9e26082f5687acf1ff5a",
+    "modified": false,
+    "archive": "source.tar.gz",
+    "sha256": "43201be95c7e89d57b8add523b2a89fdcd27cf389e6004111ae687a407a3133b"
+  },
+  "packageVerification": {
+    "agentToolFilesMatched": 36,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "sourceCommit": "51816142e3ec7836df1c9e26082f5687acf1ff5a",
+    "sourceArchiveSha256": "43201be95c7e89d57b8add523b2a89fdcd27cf389e6004111ae687a407a3133b",
+    "criticalHashes": 16,
+    "sourceFilesMatched": 7448,
+    "macMetadataFiles": 7448,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "installReady": false,
+    "installedApplicationChanged": false,
+    "liveHandoff": false
+  },
+  "proof": "/private/tmp/hydor-native-navigation-width-zjzTSp/proof.json",
+  "wrapperProof": "/tmp/hydor-native-navigation-width-zj2_0vwb/proof.json",
+  "pipelineProof": "/tmp/hydor-resize-candidate-pzcoq2lb/proof.json",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/native-navigation-width-51816142",
+  "checks": [
+    "Twelve wide sections each render a560px pane matching the accessibility width, within viewport and without root horizontal overflow",
+    "Focused keyboard handlers save10px changes and respect180/560 limits; generated boundary preferences seed minimum/maximum scenarios",
+    "The real native window shrinks1280to768: Files and Settings clamp to392 while saved choice stays560",
+    "Help intentionally hides navigation below1024 and restores560 after the real window widens back to1280",
+    "Settings retains560 after full page reload; the fixture creates no sessions",
+    "NaN/Infinity sentinel diagnostics cross the native callback as JSON null without Foundation abort",
+    "All32 relevant UI/server/native source files match the package; private data/profiles, no Keychain, live8790 listener unchanged"
+  ],
+  "sections": [
+    {
+      "label": "Sessions",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Files",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/files",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Projects",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/projects",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Git",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/git?path=%2Fprivate%2Ftmp%2Fhydor-native-navigation-width-zjzTSp%2Fhome%2Fworktree",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Inbox",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/inbox",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Jobs",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/jobs",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Experiments",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/experiments",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Apps",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/apps",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Help",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/guide",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Settings",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/settings",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Agents",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/agents",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Schedules",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/agents/schedules",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Files",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/files?dir=%2Fprivate%2Ftmp%2Fhydor-native-navigation-width-zjzTSp%2Fhome",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Files minimum",
+      "max": 560,
+      "pane": {
+        "right": 236,
+        "width": 180,
+        "x": 56
+      },
+      "path": "/files?dir=%2Fprivate%2Ftmp%2Fhydor-native-navigation-width-zjzTSp%2Fhome",
+      "saved": 180,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 180
+    },
+    {
+      "label": "Files before shrink",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/files?dir=%2Fprivate%2Ftmp%2Fhydor-native-navigation-width-zjzTSp%2Fhome",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Files clamped",
+      "max": 392,
+      "pane": {
+        "right": 448,
+        "width": 392,
+        "x": 56
+      },
+      "path": "/files?dir=%2Fprivate%2Ftmp%2Fhydor-native-navigation-width-zjzTSp%2Fhome",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 768
+      },
+      "width": 392
+    },
+    {
+      "label": "Settings",
+      "max": 392,
+      "pane": {
+        "right": 448,
+        "width": 392,
+        "x": 56
+      },
+      "path": "/settings",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 768
+      },
+      "width": 392
+    },
+    {
+      "hidden": true,
+      "label": "Help narrow",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 768
+      }
+    },
+    {
+      "label": "Help restored",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/guide",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Settings",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/settings",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    },
+    {
+      "label": "Settings after reload",
+      "max": 560,
+      "pane": {
+        "right": 616,
+        "width": 560,
+        "x": 56
+      },
+      "path": "/settings",
+      "saved": 560,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "width": 560
+    }
+  ],
+  "serializationProbe": {
+    "infinite": null,
+    "nan": null
+  },
+  "sourceFiles": {
+    "web/src/features/apps/Gallery.tsx": "40af521dcc96cf1ec2aed491b72d24671195a1a4c6ccd6be28d16845c236973b",
+    "web/src/features/automations/ScheduleSidebar.tsx": "d331398a109b173eaf7787241607094b58f24d3bc152424d5b0fd1eab3d48029",
+    "web/src/features/automations/SchedulesView.tsx": "6491378fceb704c5fbdbce40dc2753f587bb0cab2ebc21a9b97189fd7c5f948c",
+    "web/src/features/automations/schedules.css": "e0503f9e4015772ba831b1668179e30f8f965a0759b2c7d2660de039fe626285",
+    "web/src/features/experiments/ExperimentsPage.tsx": "4d32d55a7c772926a7c9c4e2f31d93776f2fbed5f73053bb3c0e8ec68fcc2761",
+    "web/src/features/experiments/Sidebar.tsx": "b9c85ad6b4d28f4b16ce2f6c00b17695fa6cdf94eac7e31ccac056db6d6c16b3",
+    "web/src/features/files/FileEditor.tsx": "5dcb407fcf398fcce35794cdf3f4997f4308ccf15662ccb1a5dbed25096b4515",
+    "web/src/features/files/FilesPage.tsx": "919748c565bd124889afc34007431cb1f1c28002be0ad0f20cc5eea2fb5668fb",
+    "web/src/features/files/Places.tsx": "d407c2c919a291ca049b8b07075a2f070a9d84c10c41dc2d2328b25a143cac07",
+    "web/src/features/files/table/TableView.tsx": "438e18ca5a1aaacdd9c933d01d4b6776869a112d0e29b8bd3c1b59d1115bd602",
+    "web/src/features/files/workspace.css": "6d1461b7fad29f9ea38d92608bc1998e511150cfe76af7fe208bc6b8a8088784",
+    "web/src/features/git/ChangesTab.tsx": "b519be05e589525866fb4631d21ae280c40a98a16df07a86f06d46d1bccdf742",
+    "web/src/features/git/RepoView.tsx": "72476c5f3aa525526133910fe95c45f02f5e77afe60eeccee2c10cd5118a65c2",
+    "web/src/features/git/git.css": "9160ec997d1b45dfa5a16cbeb6021cbc222956361514f4821f80c71c13044674",
+    "web/src/features/inbox/InboxPage.tsx": "a1478f86fd1ca03fa839ef62595e538df43357702071e7c9a87b0b3aa7c3623c",
+    "web/src/features/jobs/JobsPage.css": "29857118ebc26e639197395d9a42f3c858ffa3274e306797de5303db35c853b1",
+    "web/src/features/jobs/JobsPage.tsx": "48cab9e045a117ed1021e22ae502e72a7a6377b34e6cdc8c82c199611d9aab14",
+    "web/src/features/layout/SideColumn.tsx": "fc6820331d33cf6300642be03919566f716713ed4f569aa04f3571e0b9c4dce8",
+    "web/src/features/spaces/ProjectsPage.tsx": "11369834cad52eb9b7cb91e3ead5468edd295ab96deec15b4a8712f5cfdff5bd",
+    "web/src/features/spaces/SpacePage.tsx": "62d258a1d9fe600528bc7400cf2007f4f82e3680999d777fbc61a7a8d7a70345",
+    "web/src/features/spaces/memory/ProjectMemory.tsx": "d4538d77cec1c61735d7e0cd602f09f1d4c27f0b94ffd056bce6b0fddbfc30c9",
+    "web/src/lib/store.ts": "a712f05c35d0a7137b8ce048f218fef859ef9288f01ae07bf4a85a8233f6949a",
+    "web/src/features/layout/Sidebar.tsx": "a6a6f2d22d077cf5485ba6ecc43aa018200d4e54c6ca722a751bed378a4eb82d",
+    "web/src/features/layout/Rail.tsx": "67ae9d1eba71a7296740295bfa93300f3a33d9cfe8d66f0af5a9df94744c150d",
+    "web/src/features/layout/tools.tsx": "064c96be0aedc328b21a032a0eab4beceb32f60f0a9a30365f848cafb4cfc392",
+    "web/src/features/guide/HelpColumn.tsx": "f64876dd5468ecd1b73d84d6f07eec4c1c1786469fac36838dcfb170f65193a4",
+    "web/src/features/settings/SettingsPage.tsx": "40900be0f74a2c8de092f8ae1da004873b61c05de119bec68462e6a501bc7d61",
+    "server/spaces/index.ts": "ffb7ac056d8e52910263d7f7af0d998a1c8f4f7843df9386598a9a870f6233cf",
+    "server/index.ts": "b0f45e0ca68d48fd682b2b9c3178879d014d3a80021b24102975b8e0ed23767e",
+    "tauri-client/src-tauri/src/main.rs": "7a2009329c7c328ae0ca6e3ed884aa45883d97359d58ab757656808d5050540f",
+    "web/src/features/guide/GuidePage.tsx": "120fba7b51c8e888551d9fb7e7f998de6a7330eee801d23ef15ba6d0c8af3e83",
+    "web/src/components/ui.tsx": "e78989d40b9050e2d0418385c31b86a0364f1d1c3a190863a4003a9c5bd65705"
+  },
+  "fixtureFiles": {
+    "tauri-client/tests/native-navigation-width.mjs": "76f242efab7b6e74fa4eb1110e999f68cb17910a27c1eb72f0fccc92c2c3f2a9",
+    "tauri-client/tests/navigation-width-proof.js": "c7bbdb5e93f1e4e836e0ff6b509fb0444d31c1cc141376ceace258f55c1e83e2"
+  },
+  "physicalInputTested": false,
+  "notEstablished": [
+    "Generated DOM keyboard events, not physical keyboard/pointer/trackpad input",
+    "Real native resizing in a hidden window; physical iPad/external monitors, screenshots, frame-rate and perceived stutter are not established",
+    "Top-level navigation panes and selected responsive states, not every nested file/table/project-memory form",
+    "No real provider, vault recovery import, live user-data handoff or installation acceptance"
+  ],
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "installReady": false,
+  "nativeExecutableSha256": "8208e43f9c7a4587bf01d905315c8e4afdc6eefae021a110fc8b07362a9d3020",
+  "runtimeManifestSha256": "2cf370e83f7c242e21d0aef45dfcd115fe7dfeb981466eb6c58c192e8c383ca2"
+}
