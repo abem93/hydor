@@ -1,0 +1,9 @@
+# Native browser reload readiness
+
+The clean31bd40bf9 bundle passes exact-source static verification and both generated session protocols, then the workspace scenario fails its immediate address equality assertion at browser-reload. Its terminal/worktree/input/reload and browser pixel/input/rich/iframe editing stages pass first. Original proof: /private/tmp/hydor-native-workspace-e7P1Gb/proof.json. The incomplete candidate record is preserved under the private network-note/31bd40bf review archive and is not release acceptance.
+
+The session address is populated by a React effect after browser state arrives. The existing fixture waits for the control button but immediately asserts the separate address field. Three generated diagnostic runs with unchanged runtime and a bounded wait for the same exact address complete the full workspace scenario. The retained backend URL and final address are correct; these runs also observed a correct initial address. Therefore the original failure's exact transient value/cause is unconfirmed; do not rewrite it as a proved application-state loss or a proved timing-only defect.
+
+Improve the fixture by explicitly asserting the backend's selected URL, waiting within its existing30-second deadline for that same URL in the address field, and retaining the original equality, Go and Back assertions. Record the initial/final addresses in generated proof for future investigation. A persistently lost or wrong address still fails. No timeout was increased, browser destination broadened or product code changed.
+
+Diagnostic controls: /tmp/hydor-check-ur1moywa/run.log and /tmp/hydor-browser-reload-controls-ek75sns2 (two further full runs). Full clean-source native acceptance and repeated release runs remain required. No behavior change to the app; only generated scratch data/profiles were used, without Keychain or installed-app changes.

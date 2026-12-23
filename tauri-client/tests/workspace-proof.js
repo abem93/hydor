@@ -246,7 +246,12 @@
     if (stage === 'browser-reload') {
       await wait(() => button('Hand back'), 'browser pane and control survive reload');
       const address = workspace().querySelector('input[aria-label="Address"]');
+      results.browserReloadReadiness = { initialAddress: address.value };
+      const retained = (await call('/api/browser/sessions/' + encodeURIComponent(fixture.keys[0]))).view;
+      assert(retained.tabs.find(tab => tab.active)?.url === fixture.page + '/submitted?value=native-qa', 'backend retains the selected browser address');
+      await wait(() => address.value === fixture.page + '/submitted?value=native-qa', 'restored browser address reaches the session pane');
       assert(address.value === fixture.page + '/submitted?value=native-qa', 'browser retains address');
+      results.browserReloadReadiness.finalAddress = address.value;
       setValue(address, fixture.page + '/session-a-next'); button('Go').click();
       await wait(async () => (await call('/api/browser/sessions/' + encodeURIComponent(fixture.keys[0]))).view.tabs.some(t => t.url === fixture.page + '/session-a-next'), 'browser navigation');
       button('Back').click();
