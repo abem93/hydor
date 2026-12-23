@@ -2060,9 +2060,11 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-optional-api-credit",
+      "evidence": [
+        "docs/audits/upstream-api-credit-review.json"
+      ],
+      "reason": "Retain optional shared-backend API-credit fallback for feature parity. It remains off on a fresh installation and requires a saved key for the same program, readable exhausted subscription usage and explicit enablement. Temporary login must report ephemeral credential storage and the expected provider/API address before the key is sent through the private runner pipe. No Tauri capability or automatic enabling is introduced."
     },
     {
       "commit": "9fa3433522cc0033e7bc72408d9bbf10a583bbd7",
@@ -2726,5 +2728,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 17
+  "runtimeCommitReviewsRemaining": 16
 }

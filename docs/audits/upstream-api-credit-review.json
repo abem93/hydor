@@ -1,0 +1,62 @@
+{
+  "status": "source-reviewed-retain-optional-api-credit",
+  "sourceBase": "a9151ca80c5be5f15a03bf73fb7be021f96f8d7d",
+  "upstreamCommit": "2fef5707543560bdfee3de2f41c9efaf9c1b3044",
+  "sourceFiles": {
+    "server/accounts-test.ts": "97dd1cc0ffa818e03886e9d8f7608983d2beb5e642f04a2a3942f88d68be129c",
+    "server/accounts.ts": "c47ac996eaca27b192231b6ecfb332f1e3f083c4706d4cb594ad40eac9367a4e",
+    "server/agents/codex-mode-test.ts": "ad2c26a447eeffc8ca2f4a0b762be6624aee2df0aba616d197b3486c9238d8a8",
+    "server/agents/codex.ts": "2d0c7b1df015d0c3b01eaa5b7c03d1b6483fa56cec09056fdd5a754a8765156f",
+    "server/agents/control.ts": "dbd51bd7363f658537df739722cac1d9dac0b7217f2c307068e8bd70a1908451",
+    "server/guide/api.ts": "5eb5e722b8c22f0eece98fa41320e2944b7651cc34cc7b8de95768de65738eae",
+    "server/index.ts": "b0f45e0ca68d48fd682b2b9c3178879d014d3a80021b24102975b8e0ed23767e",
+    "server/sessions-limit-test.ts": "2beb8f520bfe2c2e958f058554e12263c38631f7efad8654f90efed57800213e",
+    "server/sessions.ts": "7d6246309210256d520483a0c93b52475edbf9615533560725745da111ea5a16",
+    "server/tui/areas/accounts-test.ts": "e4340a19aeee787814b6fdfe034ab8dc041a24cb94d52b24a9da4ed4d77a3681",
+    "server/tui/areas/accounts.ts": "c2b31f317b1537360d2c37aedee750f609d576fadf3b3565d3f6fd2c2e3d83ed",
+    "server/tui/settings-table.ts": "57142845ffd704cb85d9bf7753a53b68547fbf92719095155daf426de25df678",
+    "shared/find-catalog.ts": "f1552e7fc660dca11c51fc1beee77acd32a3224dabf1b46add6010451bc1b4cd",
+    "shared/types.ts": "abbc8f7ac1429022ec6158203fadc4346406cafea1d22741e681780ef390bf3d",
+    "web/src/features/session/SessionView.tsx": "b9afd80ef49dc47e52320e0df9f9a1b6c5b4fe37dd7c2a444f7af07f80613027",
+    "web/src/features/settings/AccountSettings.tsx": "19fc285865343d414bf51f007b1e5d7a038357d85faaf7b2884a81aa49b53d0a",
+    "server/users/route-policy-test.ts": "df8b474aa8b7fa066b545bdef4bd4965af39a63bfd4f3a13144a478dc621668d"
+  },
+  "readScope": [
+    "Original runtime and test changes across account vault names, account listings, temporary login, usage control, session fallback/recheck, routes, TUI, settings and session badge",
+    "English README/features and affected account/usage/settings/API guide changes; both original dark/light guide images inspected",
+    "Seven dictionaries: sixteen additions each, nonempty strings/placeholders verified and existing values unchanged; translated guide heading counts and executable-tag checks verified",
+    "Two vectors replaced with embedding model unchanged; no dependency or native binary change",
+    "Existing root authorization and runner input path inspected: non-admin routes default deny, origin/sign-in checks retained and runner input is forwarded without an input journal"
+  ],
+  "decision": "Retain optional shared-backend API-credit fallback for feature parity. It remains off on a fresh installation and requires a saved key for the same program, readable exhausted subscription usage and explicit enablement. Temporary login must report ephemeral credential storage and the expected provider/API address before the key is sent through the private runner pipe. No Tauri capability or automatic enabling is introduced.",
+  "boundaries": [
+    "Separate program vault names and account IDs; removing an account removes that program key",
+    "Manual key endpoint rejects wrong-program accounts and obvious wrong-provider key formats; model-list check uses fixed HTTPS address, manual redirects and bounded timeout",
+    "API-key routes remain refused by the application guide tool and unavailable to non-admin route policy",
+    "No paid fallback from unknown, signed-out, unreadable or past-reset usage; a spare eligible plan takes priority when switching is enabled",
+    "Temporary login verifies effective config before login and returned model provider before accepting the thread; key is absent from argv/environment/run metadata",
+    "API-quota errors do not become subscription-plan limits; idle paid sessions recheck key revocation/rotation before another turn"
+  ],
+  "addedRegressionCoverage": [
+    "Fresh installation has API credit disabled",
+    "Signed-out usage cannot authorize credit despite cached exhausted windows",
+    "Cached exhausted limit past reset cannot authorize credit",
+    "Disable or key removal during asynchronous usage lookup revokes the pending fallback decision",
+    "Member/viewer users cannot alter app billing switches or either program key route"
+  ],
+  "candidateDifferences": "Core account, control, temporary-login and account-settings runtime files match the reviewed upstream commit. Existing fork workspace/sidebar/update and browser-policy additions remain separate; paid-fallback logic is unchanged. This change adds regression coverage, not runtime behavior.",
+  "evidence": {
+    "initialAffectedCheck": "/tmp/hydor-check-2jnwtixr/run.log",
+    "addedBoundaryCheck": "/tmp/hydor-check-plmoij7u/run.log",
+    "types": true,
+    "suites": 7
+  },
+  "notEstablished": [
+    "Real paid-provider compatibility or charge execution; all test credentials and provider responses are generated",
+    "Independent semantic review of every translated sentence",
+    "Complete OS, distribution, remaining upstream and live handoff acceptance"
+  ],
+  "installedAppOrDataChanged": false,
+  "realProviderKeyUsed": false,
+  "billingEnabled": false
+}

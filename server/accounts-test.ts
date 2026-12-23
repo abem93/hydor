@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { vaultTables } from './connections/vault.ts';
-import { apiKeyOf, setApiKey, accountEnvVars, accountList, accountUserEnv, parseAccountEnv, setAccountUserEnv, REFUSED_NO_PLAN_RETRY_MS, REFUSED_RETRY_MS, accountById, accountEnv, accountPool, addAccount, claudeTranscriptOf, clearRefused, clearWay, grokHome, grokHomeOf, grokSessionMove, historyMoves, moveAcross, noteRefused, ownMcpServers, removeAccount, shareTrust, subscriptionRefused } from './accounts.ts';
+import { apiCreditOn, apiKeyOf, setApiKey, accountEnvVars, accountList, accountUserEnv, parseAccountEnv, setAccountUserEnv, REFUSED_NO_PLAN_RETRY_MS, REFUSED_RETRY_MS, accountById, accountEnv, accountPool, addAccount, claudeTranscriptOf, clearRefused, clearWay, grokHome, grokHomeOf, grokSessionMove, historyMoves, moveAcross, noteRefused, ownMcpServers, removeAccount, shareTrust, subscriptionRefused } from './accounts.ts';
 import { HttpError } from './auth.ts';
 import { config } from './config.ts';
 import { kvGet, kvSet, openDb } from './db.ts';
@@ -25,6 +25,7 @@ if (!config.dataDir.startsWith('/tmp/') || !config.claudeProjectsDir.startsWith(
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-accounts-test-'));
 const db = openDb(path.join(tmp, 'test.db'));
+assert.equal(apiCreditOn(db), false, 'a fresh installation must not enable separately billed fallback');
 const work = addAccount(db, 'claude', 'Work');
 const projects = path.join(accountById(db, work.id)!.dir, 'projects');
 const cwd = '/home/u/my app';

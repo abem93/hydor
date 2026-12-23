@@ -579,6 +579,10 @@ test('Codex credit key requires its own key, readable limited usage and no spare
     assert.equal(await credit(), null, 'unknown usage cannot start paid work');
     t.m.usageOf = async () => ({ ok: false });
     assert.equal(await credit(), null, 'signed-out or failed usage cannot start paid work');
+    t.m.usageOf = async () => ({ ...okLimited, signedOut: true });
+    assert.equal(await credit(), null, 'signed-out usage cannot authorize credit even with cached exhausted windows');
+    t.m.usageOf = async () => ({ ...okLimited, fetchedAt: Date.now() - 2000, limited: { label: 'x', resetsAt: Date.now() - 1000 } });
+    assert.equal(await credit(), null, 'a cached limit past its reset cannot authorize credit');
     t.m.usageOf = async () => okLimited;
     t.m.freeAccount = async () => ({ id: 'spare' });
     assert.equal(await credit(), null, 'a spare plan takes priority');
@@ -587,6 +591,13 @@ test('Codex credit key requires its own key, readable limited usage and no spare
     assert.equal(await credit(), null, 'credit is disabled');
     kvSet(db, 'api_credit', '1');
     assert.equal(await credit(), 'fake-codex-key');
+    t.m.usageOf = async () => { kvSet(db, 'api_credit', '0'); return okLimited; };
+    assert.equal(await credit(), null, 'disabling credit while usage loads revokes the pending decision');
+    kvSet(db, 'api_credit', '1');
+    t.m.usageOf = async () => { setApiKey(db, 'credit-test', null, 'test', 'codex'); return okLimited; };
+    assert.equal(await credit(), null, 'removing the key while usage loads revokes the pending decision');
+    setApiKey(db, 'credit-test', 'fake-codex-key', 'test', 'codex');
+    t.m.usageOf = async () => okLimited;
     t.m.controlFor = () => ({ limitsUnavailable: true });
     assert.equal(await credit(), null, 'cached limits after a failed read cannot authorize a charge');
   } finally {
