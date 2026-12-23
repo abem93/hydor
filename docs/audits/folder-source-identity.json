@@ -1,5 +1,5 @@
 {
-  "status": "mac-component-verified-linux-flow-pending",
+  "status": "mac-linux-and-native-package-verified",
   "sourceBase": "6bf67a5afb0c15960475ee79b6dbe80e7276a3af",
   "files": {
     "server/documents/folder.ts": "4dabd5ca1c8d863a4f2e167c07981ff01e214078550947768a63b771def9d8a8",
@@ -22,6 +22,13 @@
       "/tmp/hydor-check-4q_lkf8t/run.log"
     ],
     "broadMacResult": "Both flow runs56/64. Explicit bwrap absence in code-step cases; other downstream/Ask-person assertions not independently attributed. Not accepted as passing. Linux affected flow verification required.",
-    "linux": "pending clean source after prior full suite finishes"
-  }
+    "linux": "/tmp/hydor-qa-disk/hydor-folder-identity-psxdcz17/proof.json",
+    "linuxTypes": true,
+    "linuxSuites": 5,
+    "linuxSeconds": 108,
+    "package": "/tmp/hydor-source-proof-fd91e8b6.json",
+    "nativeWorkspace": "/private/tmp/hydor-native-workspace-uGYWXL/proof.json",
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/folder-identity-fd91e8b6"
+  },
+  "sourceCommit": "fd91e8b6734281b282cbf79b9d3fb337bc0e8a38"
 }
