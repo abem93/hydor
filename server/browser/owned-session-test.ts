@@ -1,4 +1,5 @@
 // Actual inherited-pipe CDP transport with generated executables; no real Chromium, Keychain or website.
+// Run with DATA_DIR=/tmp/hydor-test-owned-session and HOME=/tmp/hydor-test-owned-session-home.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,6 +8,7 @@ import { config } from '../config.ts';
 import { Chromium, type SessionBrowser } from './session.ts';
 import type {Tab} from './tab.ts';
 assert(process.env.DATA_DIR?.startsWith('/tmp/'));
+process.env.HYDOR_ISOLATED='1';
 fs.mkdirSync(config.dataDir, { recursive: true });
 const root = fs.realpathSync(fs.mkdtempSync(path.join(config.dataDir, 'owned-session-')));
 const record = path.join(root, 'protocol.jsonl');
@@ -56,8 +58,8 @@ try {
   assert.equal(engine.dir, path.join(fs.realpathSync(config.dataDir), 'browser/native-profiles/personal'));
   const launch = records().find(x => x.kind === 'launch' && x.mode === 'ok');
   assert(launch.args.some((arg: string) => arg.startsWith('--proxy-server=')), 'Existing network guard proxy is retained');
-  assert(!launch.args.includes('--password-store=basic'));
-  assert(!launch.args.includes('--use-mock-keychain'));
+  assert(launch.args.includes('--password-store=basic'));
+  assert(launch.args.includes('--use-mock-keychain'));
   assert(!launch.args.includes('--no-sandbox'));
   assert(launch.args.includes('--remote-debugging-pipe'));assert(!launch.args.some((arg:string)=>arg.startsWith('--remote-debugging-port')));
   assert(records().some(x => x.kind === 'command' && x.method === 'Target.setAutoAttach'));

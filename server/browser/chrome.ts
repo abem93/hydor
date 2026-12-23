@@ -14,6 +14,7 @@ import { DESKTOP_CHROME, type ChromeDownload, type ChromeInfo } from '../../shar
 import { config } from '../config.ts';
 import { desktopChromium } from '../desktop.ts';
 import { proxyArgs } from './proxy.ts';
+import {isolatedPersonalProfile} from './isolated-profile.ts';
 
 export const BROWSER_DIR = path.join(config.dataDir, 'browser');
 const CFT_DIR = path.join(BROWSER_DIR, 'chrome');
@@ -236,7 +237,7 @@ function args(o: LaunchOpts, sandbox: boolean): string[] {
     '--disable-dev-shm-usage',
     '--disable-features=Translate,MediaRouter,OptimizationHints,AutofillServerCommunication,InterestFeedContentSuggestions',
     '--metrics-recording-only',
-    ...(o.purpose === 'personal' ? [] : ['--password-store=basic', '--use-mock-keychain', '--mute-audio']),
+    ...(o.purpose === 'personal' && !isolatedPersonalProfile(o.userDataDir) ? [] : ['--password-store=basic', '--use-mock-keychain', '--mute-audio']),
     '--force-color-profile=srgb',
     // WebRTC must not reveal or reach the local network either.
     '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
@@ -308,6 +309,7 @@ function start(bin: string, o: LaunchOpts, sandbox: boolean): Promise<Launched> 
 export async function launchChrome(c: ChromeInfo, o: Omit<LaunchOpts, 'shell'>): Promise<Launched> {
   if((o.pipe&&o.purpose!=='personal')||(o.extensionDebugging&&(!o.pipe||o.purpose!=='personal')))throw new Error('Extension management requires a personal browser private pipe');
   if (c.source === 'desktop' || c.path === DESKTOP_CHROME) throw new Error('The desktop app’s own browser is started by the desktop app (launchDesktop), not run as a program');
+  if (o.purpose === 'personal') isolatedPersonalProfile(o.userDataDir);
   fs.mkdirSync(o.userDataDir, { recursive: true, mode: 0o700 });
   const opts = { ...o, shell: c.shell };
   if (o.purpose === 'personal' && (c.shell || noSandbox.has(c.path))) throw new Error('Personal browsing requires a full Chromium with its sandbox');

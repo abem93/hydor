@@ -1,4 +1,5 @@
 // Generated browser/profile/extension only. Never reads real browser data or Keychain.
+// Run with DATA_DIR=/tmp/hydor-test-extensions and HOME=/tmp/hydor-test-extensions-home.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +15,7 @@ import {pickRunnableChrome} from './chrome.ts';
 import {launchOwnedBrowser} from './owned-engine.ts';
 import {OwnedExtensionActions,type ExtensionActionTab} from './owned-extension-actions.ts';
 import {OwnedExtensionSnapshots} from './owned-extension-snapshots.ts';
+process.env.HYDOR_ISOLATED='1';
 const chrome=pickRunnableChrome('');
 assert(chrome&&!chrome.shell,'A full Chromium is required for the owned extension acceptance test');
 assert(process.env.HYDOR_ISOLATED==='1'&&process.env.DATA_DIR?.startsWith('/tmp/'));
@@ -29,6 +31,7 @@ let privateContext:string|undefined;
 let launched:Awaited<ReturnType<typeof launchOwnedBrowser>>|undefined;
 try{
  launched=await launchOwnedBrowser({...chrome,path:wrapper},{profile:'generated-extension',headless:true,extensionDebugging:true});
+ for(const flag of ['--use-mock-keychain','--password-store=basic','--mute-audio'])assert(launched.proc.spawnargs.includes(flag),'The launcher itself must isolate generated credentials before the wrapper runs');
  assert('cdp' in launched&&launched.cdp,'Owned browser must expose private pipe CDP');
  assert.equal(launched.wsUrl,'','Owned browser must not open a debugging TCP port');
  const cdp=launched.cdp;

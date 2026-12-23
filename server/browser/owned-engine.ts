@@ -4,8 +4,10 @@ import path from 'node:path';
 import type { ChromeInfo } from '../../shared/browser.ts';
 import { config } from '../config.ts';
 import { launchChrome, type Launched } from './chrome.ts';
+import {isolatedPersonalProfile} from './isolated-profile.ts';
 
 export function ownedBrowserProfile(profile: string): string {
+  isolatedPersonalProfile();
   if (!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(profile)) throw new Error('Invalid owned browser profile');
   const root = fs.realpathSync(config.dataDir), uid = fs.statSync(root).uid;
   let dir = root;
