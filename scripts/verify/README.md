@@ -155,3 +155,5 @@ The `issue-fixer` skill points here for Hydor's own issues: build the tree in a 
 through the routes or the page above (write down the calls and what came back), fix, build again, `stop`, `start`, show it
 passes, `stop`. The pull request's "How it was reproduced" says which calls or pages and what was seen, as the steps a
 reviewer can repeat.
+
+For long scratch data paths, `stop` reads the built server's private terminal address resolver and stops that own tmux server. It does not create an address during cleanup. Older built trees retain their original data-folder socket handling.

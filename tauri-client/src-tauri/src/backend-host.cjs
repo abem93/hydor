@@ -201,7 +201,10 @@ function finish() {
   vaultUi?.reset();passwordRequests?.reset();printRequests?.reset();
   notices?.close();
   clearTimeout(timer); clearTimeout(retry); clearTimeout(startupRetry);
-  if(locked&&scratch)spawnSync(path.resolve(path.dirname(process.execPath),'../../bin/tmux'),['-S',path.join(c.dataDir,'tmux.sock'),'kill-server'],{stdio:'ignore',timeout:5000});
+  if(locked&&scratch)try {
+    const sock=require(path.join(c.serverRoot,'dist/server/terminal-socket.js')).terminalSocket(c.dataDir,false);
+    spawnSync(path.resolve(path.dirname(process.execPath),'../../bin/tmux'),['-S',sock,'kill-server'],{stdio:'ignore',timeout:5000});
+  } catch {}
   try { const current=locked&&ownerRecord();if(current&&current.pid===process.pid&&current.stat.ino===ownership.stat.ino&&current.stat.dev===ownership.stat.dev)fs.unlinkSync(lock); } catch {}
   process.exit(exitCode);
 }

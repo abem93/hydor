@@ -24,7 +24,7 @@ for(const [from,to] of [['server/browser/crx-format.cjs','server/browser/crx-for
 // Supply the exact modified source with the candidate, including uncommitted implementation files.
 const sources=execFileSync('git',['ls-files','-co','--exclude-standard','-z'],{cwd:root}).toString().split('\0').filter(name=>name&&!name.startsWith('docs/audits/'));
 execFileSync('tar',['-czf',path.join(out,'source.tar.gz'),'--null','-T','-'],{cwd:root,input:sources.join('\0')+'\0'});
-const required=['node/bin/node','bin/tmux','server/package.json','server/dist/server/index.js','server/dist/web/index.html','server/desktop/notices.cjs','server/desktop/tauri-notices.cjs','server/desktop/tauri-vault-ui.cjs','server/desktop/tauri-password-requests.cjs','server/desktop/tauri-print-requests.cjs','server/desktop/passwords-preload.cjs','server/desktop/passwords.cjs','server/server/browser/crx-format.cjs'];
+const required=['node/bin/node','bin/tmux','server/package.json','server/dist/server/index.js','server/dist/server/terminal-socket.js','server/dist/web/index.html','server/desktop/notices.cjs','server/desktop/tauri-notices.cjs','server/desktop/tauri-vault-ui.cjs','server/desktop/tauri-password-requests.cjs','server/desktop/tauri-print-requests.cjs','server/desktop/passwords-preload.cjs','server/desktop/passwords.cjs','server/server/browser/crx-format.cjs'];
 const critical=Object.fromEntries(required.map(name=>[name,crypto.createHash('sha256').update(fs.readFileSync(path.join(out,name))).digest('hex')]));
 const version=JSON.parse(fs.readFileSync(path.join(out,'server/package.json'),'utf8')).version;
 const policy=JSON.parse(fs.readFileSync(path.join(client,'upstream-policy.json'),'utf8'));

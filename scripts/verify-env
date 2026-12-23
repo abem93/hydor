@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fs.realpathSync(fileURLToPath(import.meta.url)));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -286,8 +286,13 @@ async function stop(quiet = false) {
   }
   if (ours(st)) {
     // The processes it started: its tmux server (a socket of its own), what the server started, then the server.
-    const sock = path.join(st.dataDir, 'tmux.sock');
-    if (fs.existsSync(sock)) spawnSync('tmux', ['-S', sock, 'kill-server'], { stdio: 'ignore', timeout: 5000 });
+    let sock = path.join(st.dataDir, 'tmux.sock');
+    const resolver = path.join(st.root, 'dist/server/terminal-socket.js');
+    if (fs.existsSync(resolver)) {
+      try { sock = (await import(pathToFileURL(resolver).href)).terminalSocket(st.dataDir, false); }
+      catch { sock = null; }
+    }
+    if (sock && fs.existsSync(sock)) spawnSync('tmux', ['-S', sock, 'kill-server'], { stdio: 'ignore', timeout: 5000 });
     const mine = [...descendants(st.pid), st.pid];
     for (const p of mine) {
       try {

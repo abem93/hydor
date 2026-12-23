@@ -10,7 +10,7 @@ const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../..')
 const runtimeRoot=path.join(root,'tauri-client/runtime');
 assert(fs.existsSync(path.join(runtimeRoot,'runtime.json')),'Stage the standalone runtime first');
 const scratch=fs.realpathSync(fs.mkdtempSync('/tmp/hydor-host-lifecycle-'));
-const home=path.join(scratch,'home'),data=path.join(scratch,'data');fs.mkdirSync(home);fs.mkdirSync(data);
+const home=path.join(scratch,'home'),data=path.join(scratch,process.argv.includes('--long-data')?'data-'.repeat(25):'data');fs.mkdirSync(home);fs.mkdirSync(data);
 const probe=net.createServer();await new Promise(r=>probe.listen(0,'127.0.0.1',r));const port=probe.address().port;await new Promise(r=>probe.close(r));
 const config=path.join(scratch,'config.json');fs.writeFileSync(config,JSON.stringify({mode:'scratch',home,dataDir:data,port,nativeDesktop:true,serverRoot:path.join(runtimeRoot,'server')}));
 const script=fs.readFileSync(path.join(root,'tauri-client/src-tauri/src/backend-host.cjs'),'utf8');
@@ -84,6 +84,7 @@ try {
  if(host.exitCode===null&&host.signalCode===null){host.stdin.end();await exited;}
  lines.close();
  assert(!fs.existsSync(path.join(data,'tauri-host.lock')),'Graceful shutdown releases only its own lock');
- const tmux=net.createConnection(path.join(data,'tmux.sock'));await new Promise((resolve,reject)=>{tmux.once('error',resolve);tmux.once('connect',()=>{tmux.destroy();reject(Error('Scratch tmux survived explicit shutdown'));});});
+ const {terminalSocket}=await import(path.join(runtimeRoot,'server/dist/server/terminal-socket.js'));
+ const tmux=net.createConnection(terminalSocket(data,false));await new Promise((resolve,reject)=>{tmux.once('error',resolve);tmux.once('connect',()=>{tmux.destroy();reject(Error('Scratch tmux survived explicit shutdown'));});});
  console.log('PASS managed backend: explicit shutdown cleans up the owned scratch processes and lock.');
 }

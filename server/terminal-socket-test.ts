@@ -18,12 +18,15 @@ if (process.argv[2] === '--address') {
   let live: string | undefined;
   try {
     assert.equal(terminalSocket(root), path.join(root, 'tmux.sock'));
+    const absent = make('unopened-data-');
+    assert.throws(() => terminalSocket(absent, false)); assert.deepEqual(fs.readdirSync(absent), [], 'cleanup cannot allocate an address');
     const data = make('long-data-');
     const addresses = await Promise.all(Array.from({ length: 6 }, () => promisify(execFile)(process.execPath, [import.meta.filename, '--address', data], { timeout: 10_000 })));
     assert.equal(new Set(addresses.map(x => x.stdout)).size, 1, 'concurrent backends publish one complete address');
     const socket = remember(data);
     assert(Buffer.byteLength(socket) < 100);
     assert.equal(fs.statSync(path.dirname(socket)).mode & 0o777, 0o700);
+    assert.equal(terminalSocket(data, false), socket);
     assert.equal(childAddress(data), socket, 'a separate backend process reuses the address');
     const moved = path.join(root, 'moved-data-'.repeat(10)); fs.renameSync(data, moved);
     assert.equal(childAddress(moved), socket, 'moving the same data directory preserves terminals');

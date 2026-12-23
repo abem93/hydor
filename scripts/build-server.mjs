@@ -4,6 +4,7 @@ import { build } from 'esbuild';
 const entries = {
   index: 'server/index.ts',
   runner: 'server/runner/runner.ts',
+  'terminal-socket': 'server/terminal-socket.ts',
   'index-worker': 'server/indexer/worker.ts',
   cli: 'server/cli.ts',
   agent: 'server/agent/main.ts',
