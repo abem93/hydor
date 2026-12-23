@@ -1,0 +1,474 @@
+{
+  "status": "shared-runtime-source-reviewed",
+  "upstreamCommit": "b482bcbba4421557a7d7da1900f695ce90c5295b",
+  "sourceBase": "3f72006dfd32dc02181ccafc8d5fa6f6b1b7fdd6",
+  "originalFiles": 46,
+  "codeFiles": 13,
+  "disposition": "retain",
+  "reason": "Retain shared Jobs status/project views and inspector: counts and row scopes share the same snapshot, view choice persists, responsive controls retain existing execution and confirmation boundaries. No new backend execution or native permission is introduced.",
+  "sourceFiles": {
+    "README.md": {
+      "upstreamSha256": "c30097ab49cc31b618fed2955d6435eed4d1075696f132f29ab8217c95f2eb11",
+      "currentSha256": "cad5250c16d086bd6bba42c35ca2a1278b95544c45c5062697a272992a20fca4"
+    },
+    "docs/features.md": {
+      "upstreamSha256": "c47917df358277e9e1183b311512fe04af25f3dcc9944bdcea768a87b71d9ba7",
+      "currentSha256": "e95b4d84a5294ef0d418d269bd7eaf78f60fcbd92b2db55d76bcb011aeb289e5"
+    },
+    "docs/guide/31-jobs.md": {
+      "upstreamSha256": "6695587e4e3730b252574cd3d9053960a7740b9a8d57d2b6aab812be155be8a6",
+      "currentSha256": "e746a8f5d57086ea165828c73750aca16e3568202c29e88857aae3e75440cf03"
+    },
+    "docs/guide/de/31-jobs.md": {
+      "upstreamSha256": "28db8a3e9023b2422724a940463008c6e97ac4911597da385a3e9d318f46045c",
+      "currentSha256": "dd3e29e359ff6035ba6fd34eb3b789f7cd95dcf00267e8e231cde587a9fdd99f"
+    },
+    "docs/guide/el/31-jobs.md": {
+      "upstreamSha256": "bc9c9beddb4c62abf9abe4256da03547ebf567805c18c06f4adb63ad1c9f3936",
+      "currentSha256": "446a261d194c174e2cd16f21b64f7ef4c50cd0347d029c3b7b12eed6a906282f"
+    },
+    "docs/guide/es/31-jobs.md": {
+      "upstreamSha256": "cf0cbb3e561d5f35c7cc873b720360db9558ac6f3402a7e89e19f29a60f7548c",
+      "currentSha256": "d5b4377c9ec116313e2d5638a65b5d274117ab4bdd43d0eddd0868127df2d530"
+    },
+    "docs/guide/fr/31-jobs.md": {
+      "upstreamSha256": "7e02722fb8587c54dd8829315dc236bb889eab562e4db6c8deb4e3b5937d3b81",
+      "currentSha256": "7c2b008d2873fc760d9cdd99d4eab1eab6e291dab0f48810b5706ff8c8a49c60"
+    },
+    "docs/guide/images/jobs-finished-light.webp": {
+      "upstreamSha256": "0f9cdc86aadb58681012c3996490d925f6b13d64913434afc5416e158b49a31e",
+      "currentSha256": "0f9cdc86aadb58681012c3996490d925f6b13d64913434afc5416e158b49a31e"
+    },
+    "docs/guide/images/jobs-finished.webp": {
+      "upstreamSha256": "54cbb6e5256dd3366787bada847ec1dadf2d6c6a01ad924d1762aff1264f2e95",
+      "currentSha256": "54cbb6e5256dd3366787bada847ec1dadf2d6c6a01ad924d1762aff1264f2e95"
+    },
+    "docs/guide/images/jobs-light.webp": {
+      "upstreamSha256": "dfa4d6961b3fcf9fcf9a9730ed168e6a1d4d35acc4e6ce38c226db7dd6ec9ea3",
+      "currentSha256": "3c0df8a949fa842542f756194c43863b74bcb3685e90b72a91c617e45452aa5e"
+    },
+    "docs/guide/images/jobs-panel-light.webp": {
+      "upstreamSha256": "93e737c37cb07d443b378b92de0e1750b4cf6ce73a0d614061a35a5af0903828",
+      "currentSha256": "93e737c37cb07d443b378b92de0e1750b4cf6ce73a0d614061a35a5af0903828"
+    },
+    "docs/guide/images/jobs-panel.webp": {
+      "upstreamSha256": "48ed3eac0bef1b7b29a34c3cc24d7d7695b9a7b9fc3a6abfe9fd8734b46f4403",
+      "currentSha256": "48ed3eac0bef1b7b29a34c3cc24d7d7695b9a7b9fc3a6abfe9fd8734b46f4403"
+    },
+    "docs/guide/images/jobs-queued-light.webp": {
+      "upstreamSha256": "4030f9cfb9f921af607ffac25ff4697e28ae87945399627e6f3bd29a2c80a834",
+      "currentSha256": "4030f9cfb9f921af607ffac25ff4697e28ae87945399627e6f3bd29a2c80a834"
+    },
+    "docs/guide/images/jobs-queued.webp": {
+      "upstreamSha256": "25ed787d8cb5c2ff172b9cca24f74851123aa8de31588c2ccff55758af17e428",
+      "currentSha256": "25ed787d8cb5c2ff172b9cca24f74851123aa8de31588c2ccff55758af17e428"
+    },
+    "docs/guide/images/jobs-running-light.webp": {
+      "upstreamSha256": "c01ca6e07ecf7a4ef2b25c474b402fd7eba31f73692623e83a03abc0d6355999",
+      "currentSha256": "e0fc8db927bda83488343ce35ba502d1c97ba2e7b3fa33b1fcd0dbbf9b1f0ff8"
+    },
+    "docs/guide/images/jobs-running.webp": {
+      "upstreamSha256": "7705a4e256ce72c22ab278e0e0dd76ac371bcf70ad01bb4f933359f915e45624",
+      "currentSha256": "2863c476d566dcb8df2706bbc2d5ad20036bbb8c5476978d636e7c260f9baef2"
+    },
+    "docs/guide/images/jobs-tags-light.webp": {
+      "upstreamSha256": "a6fe830eb97942a99538e767fc6b019594e3d433031b3d03c49598d0cf916f22",
+      "currentSha256": "a6fe830eb97942a99538e767fc6b019594e3d433031b3d03c49598d0cf916f22"
+    },
+    "docs/guide/images/jobs-tags.webp": {
+      "upstreamSha256": "bbd9ae1202ad0a03a7a1416a0cbf421a4a206eea4c6482d8d3c0dea59e199de9",
+      "currentSha256": "bbd9ae1202ad0a03a7a1416a0cbf421a4a206eea4c6482d8d3c0dea59e199de9"
+    },
+    "docs/guide/images/jobs-timeline-light.webp": {
+      "upstreamSha256": "c3fdda2e58d6cefeec79c6ea756a9b26f9fbf4d76d8488ed4baa888f37e67145",
+      "currentSha256": "c3fdda2e58d6cefeec79c6ea756a9b26f9fbf4d76d8488ed4baa888f37e67145"
+    },
+    "docs/guide/images/jobs-timeline.webp": {
+      "upstreamSha256": "98b746d21cdf0e13b05337239610a3b08c25b622c4f627c29424789682121802",
+      "currentSha256": "98b746d21cdf0e13b05337239610a3b08c25b622c4f627c29424789682121802"
+    },
+    "docs/guide/images/jobs.webp": {
+      "upstreamSha256": "dfa3f48f19ae877af66b7ff5ac23e9fc2c156c42beadef73429145845a6dffee",
+      "currentSha256": "7dbcb3cab6d84f6cf6d40d47001f7212cb9047b7391249a6af011ed78630b27f"
+    },
+    "docs/guide/ja/31-jobs.md": {
+      "upstreamSha256": "55ca4051f8e6cde180aab20be8a43f0803208d5f8df83dc56d4254f2eaa1fd55",
+      "currentSha256": "9228f8ee0b607b52fbeffb3e858527e1ee5cffe944395d3eb0851c331c293070"
+    },
+    "docs/guide/pt/31-jobs.md": {
+      "upstreamSha256": "cf4d25c87aa9bb6c1f31d0493ca2f377fcc1d7c0a6e67ecf8d16679a5546e5a5",
+      "currentSha256": "8fc3e15e201f963eacfdfe61407dd6f747dea159baa6ecf8cdd337eaa96815d4"
+    },
+    "docs/guide/zh/31-jobs.md": {
+      "upstreamSha256": "dc478c9b6aa8c62e55effd6a503a1367da9850d1cb6bf73fbc250acde53a0c1b",
+      "currentSha256": "afdfc45fc47bbad195f07757c4855e3395912e72f4105bafeddb2d0e68e9ba0c"
+    },
+    "scripts/guide-shots/shots.mjs": {
+      "upstreamSha256": "0c85da6200f0a20ae7db326f923d087d4ef3fbe8214cc1f15260b1bc3a02ee25",
+      "currentSha256": "9f1be0443a9b9a97ded3a62a96fc9587bf148cc9d850eae6763c5b95e0e1c1ad"
+    },
+    "scripts/guide-shots/topics/jobs.mjs": {
+      "upstreamSha256": "68f9f5043a4ec3494ef1772bcd1d3938669f1661fdb339b14b7bcfa844c53122",
+      "currentSha256": "68f9f5043a4ec3494ef1772bcd1d3938669f1661fdb339b14b7bcfa844c53122"
+    },
+    "server/find/shipped-vectors.json": {
+      "upstreamSha256": "9c7a8ade98c1cf7ef1e021f003f0042b2dfc0178d3f2f68a1bd8f23bc9acf3ee",
+      "currentSha256": "bcb7eb7d52c11b30287e7c4973ef54c922dad17f60e1212e96df61b81da177cf"
+    },
+    "shared/find-catalog.ts": {
+      "upstreamSha256": "0a71425c8876c5c47e039cf84fc0547bd6c6627a03d86935e423c3d908009244",
+      "currentSha256": "f1552e7fc660dca11c51fc1beee77acd32a3224dabf1b46add6010451bc1b4cd"
+    },
+    "web/src/features/jobs/JobListRow.css": {
+      "upstreamSha256": "1cb95544e56b5cf17d22ec617374182a28e240f6288a4fb85277fb0a00a28c43",
+      "currentSha256": "1cb95544e56b5cf17d22ec617374182a28e240f6288a4fb85277fb0a00a28c43"
+    },
+    "web/src/features/jobs/JobPanel.css": {
+      "upstreamSha256": "8f2e5c6e611d3579ebffba67f8c82d5920cc9e937f2b8907fc5703e08a8c26ce",
+      "currentSha256": "8f2e5c6e611d3579ebffba67f8c82d5920cc9e937f2b8907fc5703e08a8c26ce"
+    },
+    "web/src/features/jobs/JobPanel.tsx": {
+      "upstreamSha256": "c67390d834b4b956c02027e3e01165f518eaea5afc75241c52f8a01c9b4e5708",
+      "currentSha256": "c67390d834b4b956c02027e3e01165f518eaea5afc75241c52f8a01c9b4e5708"
+    },
+    "web/src/features/jobs/JobRow.tsx": {
+      "upstreamSha256": "1971b6c8854609eae23fbabc4f50cd52df481e2097b41897ef13c53305aee164",
+      "currentSha256": "1971b6c8854609eae23fbabc4f50cd52df481e2097b41897ef13c53305aee164"
+    },
+    "web/src/features/jobs/JobsPage.css": {
+      "upstreamSha256": "6e386683b50fe8d41eaa0a97309853c8a3a2cd92ab335130e8067e0d67c7cc6a",
+      "currentSha256": "29857118ebc26e639197395d9a42f3c858ffa3274e306797de5303db35c853b1"
+    },
+    "web/src/features/jobs/JobsPage.tsx": {
+      "upstreamSha256": "b1de7ddeffc34c9bfaa220d26be8b3fb7102499ca5e635a9407b23553b067fb7",
+      "currentSha256": "48cab9e045a117ed1021e22ae502e72a7a6377b34e6cdc8c82c199611d9aab14"
+    },
+    "web/src/features/jobs/Toolbar.tsx": {
+      "upstreamSha256": "91a82bd2cdfadd4a2d918252ecfdacd7ec2d3bf21133b59a21efb09b01e8d762",
+      "currentSha256": "91a82bd2cdfadd4a2d918252ecfdacd7ec2d3bf21133b59a21efb09b01e8d762"
+    },
+    "web/src/features/jobs/actions.tsx": {
+      "upstreamSha256": "4191723d39cb185ed38299836f85ea72b42e1a827737769a2fb5c195f2534158",
+      "currentSha256": "4191723d39cb185ed38299836f85ea72b42e1a827737769a2fb5c195f2534158"
+    },
+    "web/src/features/jobs/scope-test.ts": {
+      "upstreamSha256": "f73b100655dc3f5e1221c419de30121baea392da3f30a61196d6af0bd4336611",
+      "currentSha256": "f73b100655dc3f5e1221c419de30121baea392da3f30a61196d6af0bd4336611"
+    },
+    "web/src/features/jobs/scope.ts": {
+      "upstreamSha256": "84beb5a05e10b4a29064b45d0053a852a6cf200975386643644c5757f9834033",
+      "currentSha256": "84beb5a05e10b4a29064b45d0053a852a6cf200975386643644c5757f9834033"
+    },
+    "web/src/i18n/de.json": {
+      "upstreamSha256": "a4729caa729b42ffeb64d6c83bc918929eaa32c0bb12b133df83dedda2af2dc1",
+      "currentSha256": "b37fe389ef8f500bb2e14ca5361d5dc719d470a61a2e6f451d81653fee921696"
+    },
+    "web/src/i18n/el.json": {
+      "upstreamSha256": "d3c0f5ebaa1d969ef9e76b7b5990defdecd96f05f1980a3eb33bf065a725b7c0",
+      "currentSha256": "e810deaffff36b7aaebc20ae5310ab344a5758b10ac026c9de55e5a96ec13501"
+    },
+    "web/src/i18n/es.json": {
+      "upstreamSha256": "1b4c5c5046a73078a9c3eeb0384246e8546fd789288fef7fed3a3e9ad1a7eb1f",
+      "currentSha256": "167715fd10d0030e0e4c8896215d19f691d5ebf949b9b763e26aa27a28b756e4"
+    },
+    "web/src/i18n/fr.json": {
+      "upstreamSha256": "d3f7eaad297f2f4ce716e29460190f685199f7bbf2de123c07ae74d357db7adf",
+      "currentSha256": "e1b789cf05609492110ca36ce8ad8a07b0c31dee97e1251c242cf8ef5f0a47e0"
+    },
+    "web/src/i18n/ja.json": {
+      "upstreamSha256": "abc77ac554cbd081db26197c630d6cae6ed9f853a487cb3a26ac8b7b20fe21f1",
+      "currentSha256": "9a5199f35c4076cd441b671629025e37c79958d8060ac0ae8e07c01913189b46"
+    },
+    "web/src/i18n/pt.json": {
+      "upstreamSha256": "c17245f00cdcb0f70d6d7804c6c436c6266f92499cb44d7904af45d93493e2d0",
+      "currentSha256": "5e8324357b9b1f10d2802fbb940a38bbe792721eb037733c094f65787862789a"
+    },
+    "web/src/i18n/strings.json": {
+      "upstreamSha256": "262a1f6a76bd5c8582bd839930d3b0c41be61ecf3b975eb353a05bf6559c9c6e",
+      "currentSha256": "169d903a7467d39c94f03fd9310428f6497f2c28a8c82a1a7f65e6ba9dedc1e5"
+    },
+    "web/src/i18n/zh.json": {
+      "upstreamSha256": "6e543379685999be5b666247955c12313c9d08d10fd6322c5cd554d6aa5b0592",
+      "currentSha256": "e70cecc06987af80ed453b8c35ff09e1ffaf359c3049e2fae55f4cc79b501c3f"
+    }
+  },
+  "reviewScope": [
+    "Complete original1958-line code/style/tool patch across13files; English README/features/Jobs guide changes",
+    "Current Jobs actions/store and relevant backend aggregation/routes; all13 code files unchanged since historical clean c7de6b5d full-suite run",
+    "Seven UI/guide structural translations, vector delta,14 decoded images and four representative visual inspections"
+  ],
+  "findings": [
+    "Counts and visible rows share jobsForScope/jobCounts; failed is a finished subset and servers retain a separate scope",
+    "View choice persists, search/status/project changes dismiss stale selection, nested controls and text selection do not open rows",
+    "Stop/remove/clear keep existing authenticated handlers and confirmations; display-only commands are rendered as text",
+    "Output cancels requests and listeners, retries errors, follows only near the tail, and defers fetches while document is hidden",
+    "No verified in-scope product security issue found"
+  ],
+  "validation": {
+    "currentCheck": "/tmp/hydor-check-eq5jo3c6/run.log",
+    "currentSuites": 7,
+    "historicalSource": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
+    "all13CodeFilesUnchangedSinceFullRun": true,
+    "historicalFullLinuxSuites": 792,
+    "nativeWideProof": "/private/tmp/hydor-native-jobs-lf1f3h/proof.json",
+    "packageSource": "51816142e3ec7836df1c9e26082f5687acf1ff5a",
+    "nativeTests": "tauri-client/tests/native-jobs.mjs",
+    "nativeWideVerified": [
+      "Real generated success/failure CPU jobs, gpus0",
+      "Status counts and failed/finished filtering",
+      "No-project grouping and view persistence across reload",
+      "Inspector actual command/cwd, wide viewport geometry and actual generated log API"
+    ],
+    "nativeNarrowFailures": [
+      "/private/tmp/hydor-native-jobs-9k4IgW/proof.json",
+      "/private/tmp/hydor-native-jobs-BzHYm7/proof.json"
+    ],
+    "narrowDisposition": "Not accepted: hidden-window sheet geometry failed immediately and after waiting. No root cause or product defect established; foreground animation/geometry remains open. No visibility override was used.",
+    "archiveChecksums": {
+      "native-narrow-immediate-failure.json": "57c98c346c7cea7b0794eadbacad95137bd45ebddcf1df10db48833d377e04cc",
+      "executed-proof.js": "5ae8cf73a74b13bf2f88f85afc12c704391e0407fa1a45115259e816eaff6c64",
+      "original-code.patch": "7f77a5c38dd69b9f894389784ba4561b448bbfe273158e602f7fa3bba2804ec8",
+      "native-run.log": "8423403ae724b933cb8b6987a1e6003c1506803479aed572a530e089cc061b01",
+      "executed-runner.mjs": "f200276e3aeee3fd37267d343695c70762b3a1c280d966212fa022c34670a9a1",
+      "native-wide-proof.json": "30138d8e0d069063953a9ed9f866e47c9710a112ed92d85b0e742819f70ab7d9",
+      "check.log": "ceb4bdf0050a2464a78a80192ca4ccffadbe445e3e91e6edc06619181bcd4464",
+      "assets-proof.json": "9ed53f0f541c6cfd855c1be0555f50304e57eadfa88f2d1c3cb2ab597cfbb1d8",
+      "native-narrow-settled-failure.json": "df995c78b63b633d0cad2006f480db2b42bc461809d42f21e006f42859037e68"
+    }
+  },
+  "assets": {
+    "uiAdded": 3,
+    "uiRemoved": 2,
+    "languages": {
+      "de": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "el": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "es": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "fr": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "ja": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "pt": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "zh": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      }
+    },
+    "guide": {
+      "de": {
+        "headingCount": 20,
+        "englishHeadingCount": 20,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el": {
+        "headingCount": 20,
+        "englishHeadingCount": 20,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es": {
+        "headingCount": 20,
+        "englishHeadingCount": 20,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr": {
+        "headingCount": 20,
+        "englishHeadingCount": 20,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja": {
+        "headingCount": 20,
+        "englishHeadingCount": 20,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt": {
+        "headingCount": 20,
+        "englishHeadingCount": 20,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh": {
+        "headingCount": 20,
+        "englishHeadingCount": 20,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      }
+    },
+    "images": {
+      "docs/guide/images/jobs-finished-light.webp": {
+        "bytes": 59060,
+        "sha256": "0f9cdc86aadb58681012c3996490d925f6b13d64913434afc5416e158b49a31e",
+        "size": [
+          1600,
+          1072
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-finished.webp": {
+        "bytes": 55932,
+        "sha256": "54cbb6e5256dd3366787bada847ec1dadf2d6c6a01ad924d1762aff1264f2e95",
+        "size": [
+          1600,
+          1072
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-light.webp": {
+        "bytes": 81930,
+        "sha256": "dfa4d6961b3fcf9fcf9a9730ed168e6a1d4d35acc4e6ce38c226db7dd6ec9ea3",
+        "size": [
+          1600,
+          1427
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-panel-light.webp": {
+        "bytes": 81612,
+        "sha256": "93e737c37cb07d443b378b92de0e1750b4cf6ce73a0d614061a35a5af0903828",
+        "size": [
+          768,
+          1688
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-panel.webp": {
+        "bytes": 81192,
+        "sha256": "48ed3eac0bef1b7b29a34c3cc24d7d7695b9a7b9fc3a6abfe9fd8734b46f4403",
+        "size": [
+          768,
+          1688
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-queued-light.webp": {
+        "bytes": 25024,
+        "sha256": "4030f9cfb9f921af607ffac25ff4697e28ae87945399627e6f3bd29a2c80a834",
+        "size": [
+          1600,
+          350
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-queued.webp": {
+        "bytes": 22004,
+        "sha256": "25ed787d8cb5c2ff172b9cca24f74851123aa8de31588c2ccff55758af17e428",
+        "size": [
+          1600,
+          350
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-running-light.webp": {
+        "bytes": 23712,
+        "sha256": "c01ca6e07ecf7a4ef2b25c474b402fd7eba31f73692623e83a03abc0d6355999",
+        "size": [
+          1600,
+          350
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-running.webp": {
+        "bytes": 21166,
+        "sha256": "7705a4e256ce72c22ab278e0e0dd76ac371bcf70ad01bb4f933359f915e45624",
+        "size": [
+          1600,
+          350
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-tags-light.webp": {
+        "bytes": 33390,
+        "sha256": "a6fe830eb97942a99538e767fc6b019594e3d433031b3d03c49598d0cf916f22",
+        "size": [
+          880,
+          798
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-tags.webp": {
+        "bytes": 28958,
+        "sha256": "bbd9ae1202ad0a03a7a1416a0cbf421a4a206eea4c6482d8d3c0dea59e199de9",
+        "size": [
+          880,
+          798
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-timeline-light.webp": {
+        "bytes": 39834,
+        "sha256": "c3fdda2e58d6cefeec79c6ea756a9b26f9fbf4d76d8488ed4baa888f37e67145",
+        "size": [
+          1600,
+          735
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs-timeline.webp": {
+        "bytes": 35340,
+        "sha256": "98b746d21cdf0e13b05337239610a3b08c25b622c4f627c29424789682121802",
+        "size": [
+          1600,
+          735
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/jobs.webp": {
+        "bytes": 76892,
+        "sha256": "dfa3f48f19ae877af66b7ff5ac23e9fc2c156c42beadef73429145845a6dffee",
+        "size": [
+          1600,
+          1427
+        ],
+        "decodedToPNG": true
+      }
+    },
+    "vectors": {
+      "modelUnchanged": true,
+      "added": 10,
+      "removed": 10,
+      "replacedExisting": 0
+    },
+    "visuallyInspected": [
+      "jobs.webp",
+      "jobs-panel.webp",
+      "jobs-queued-light.webp",
+      "jobs-finished-light.webp"
+    ]
+  },
+  "translationReview": "Structural checks only; full semantic translation acceptance not established.",
+  "remaining": [
+    "Foreground live-output/follow/Retry and narrow-sheet animation/geometry acceptance",
+    "Real running/queued/dependency/server controls, project association and physical touch/keyboard acceptance",
+    "Other upstream reviews, native parity, distribution, protected recovery and idle handoff gates"
+  ],
+  "runtimeCommitReviewsRemaining": 10,
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/jobs-workspace-3f72006d"
+}

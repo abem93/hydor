@@ -1051,6 +1051,16 @@
         "Top-level navigation panes and selected responsive states, not every nested file/table/project-memory form",
         "No real provider, vault recovery import, live user-data handoff or installation acceptance"
       ]
+    },
+    {
+      "commit": "b482bcbba4421557a7d7da1900f695ce90c5295b",
+      "candidate": "9fa3433522cc0033e7bc72408d9bbf10a583bbd7",
+      "disposition": "retain",
+      "reason": "Retain shared Jobs status/project views and inspector: counts and row scopes share the same snapshot, view choice persists, responsive controls retain existing execution and confirmation boundaries. No new backend execution or native permission is introduced.",
+      "evidence": [
+        "docs/audits/upstream-jobs-workspace-review.json"
+      ],
+      "remaining": "Scoped native wide proof only; narrow hidden geometry, visible output and running controls remain open.10 original reviews remain; no installation authorization."
     }
   ]
 }

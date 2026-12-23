@@ -624,9 +624,11 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain",
+      "evidence": [
+        "docs/audits/upstream-jobs-workspace-review.json"
+      ],
+      "reason": "Retain shared Jobs status/project views and inspector: counts and row scopes share the same snapshot, view choice persists, responsive controls retain existing execution and confirmation boundaries. No new backend execution or native permission is introduced."
     },
     {
       "commit": "679588dd6af3d4fb12f0a7bb1a8695d7ccd1d104",
@@ -2745,5 +2747,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 11
+  "runtimeCommitReviewsRemaining": 10
 }

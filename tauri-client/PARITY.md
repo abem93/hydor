@@ -651,3 +651,9 @@ Packaged managed server2d10375aa passes a real private-backend crash during a ge
 Clean source51816142 passes exact-package source/assets/signature/licenses and fresh native core workspace acceptance: worktree/working-file terminals and reload, generated local QA browser/frame editing, parent/manual-child/internal grouping, pins, Scheduled shortcut/editor/history/filter persistence, sign-in recovery and retained terminals. All78 packaged plugin files match source and15 packaged Python tests pass. No live data or Keychain is used.
 
 The same package measures twelve navigation panes at560px, keyboard bounds at180/560, real hidden-window1280→768→1280 clamping392/saved560/restored560, Help’s intentional narrow hiding, and reload persistence. Non-finite proof diagnostics now become JSON null instead of aborting native serialization. See native-navigation-width.json and native-workspace-51816142.json. Physical pointer/keyboard, external monitors/iPad, all nested content, providers, eleven upstream dispositions and human recovery/idle handoff remain open. This is a review candidate, not installation acceptance.
+
+## Background Jobs source review
+
+The original Jobs workspace redesign is source-reviewed and retained;10 original upstream runtime reviews remain. Actual packaged WebKit on source51816142 passed generated CPU success/failure counts, status filtering, No project grouping, saved view reload, inspector command/cwd, wide geometry and generated log API checks. The reusable fixture is `tests/native-jobs.mjs` (default1280×800).
+
+Narrow hidden-window sheet geometry failed both immediate and settled-position assertions; its root cause remains unconfirmed. Foreground/narrow animation, live output/follow/Retry, actual running/queued controls and physical input are not accepted by this proof. See `docs/audits/upstream-jobs-workspace-review.json`. No installed application, real data, connections or reviews were changed.
