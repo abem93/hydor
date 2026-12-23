@@ -1,0 +1,15 @@
+{
+  "diagnosticOnly": true,
+  "flagOriginallyDroppedByEnvironmentAllowlist": true,
+  "ownedProcessTreeStopped": true,
+  "scratchData": "/private/tmp/hydor-native-workspace-2evSyo",
+  "nativeVaultMetadataCreated": false,
+  "scratchModeRoutesOnlyToSeparateTestService": true,
+  "fixtureKeychainOperationNotExcluded": true,
+  "fixtureItemCreationUnconfirmed": true,
+  "existingDataCopied": false,
+  "systemKeychainQueriedForInvestigation": false,
+  "productionSupervisorVaultNamespaceReachable": false,
+  "beforeGuardTest": "/tmp/hydor-check-m1itpj6l/run.log",
+  "afterGuardTest": "/tmp/hydor-check-qns4pc0d/run.log"
+}

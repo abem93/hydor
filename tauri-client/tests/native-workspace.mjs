@@ -10,8 +10,7 @@ import { createRequire } from 'node:module';
 const engineering = process.env.HYDOR_ENGINEERING_ONLY === '1';
 const responsive = process.env.HYDOR_RESPONSIVE_ONLY === '1';
 assert(!(engineering && responsive),'Select one native proof scenario');
-if(responsive)assert.equal(process.env.HYDOR_TEST_NO_KEYCHAIN,'1','Responsive fixture must exclude Keychain access');
-if(engineering)assert.equal(process.env.HYDOR_TEST_NO_KEYCHAIN,'1','Engineering fixture must exclude all Keychain access');
+assert.equal(process.env.HYDOR_TEST_NO_KEYCHAIN,'1','GUI workspace fixtures require HYDOR_TEST_NO_KEYCHAIN=1');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const runtimeRoot = process.env.HYDOR_TEST_RUNTIME || path.join(root, 'tauri-client/runtime');
 assert(fs.existsSync(path.join(runtimeRoot, 'runtime.json')), 'Stage the standalone runtime first');
@@ -89,7 +88,7 @@ if(process.env.HYDOR_TEST_STALE_OWNER==='1'){
 }
 // GUI regression can exclude all native Keychain access; protected-vault acceptance uses
 // native-headless.mjs with the production namespace compiled out.
-settings.nativeVault = process.env.HYDOR_TEST_NO_KEYCHAIN !== '1'; settings.bridgeFixtureFolder = dirs[0]; fs.writeFileSync(config, JSON.stringify(settings));
+settings.nativeVault = false; settings.bridgeFixtureFolder = dirs[0]; fs.writeFileSync(config, JSON.stringify(settings));
 const browserEvents=[];
 const pages = http.createServer((req, res) => { if(req.url==='/qa-frame'){browserEvents.push('generated-child-loaded');fs.writeFileSync(path.join(scratch,'browser-events.json'),JSON.stringify(browserEvents));res.setHeader('Content-Type','text/html');res.end('<textarea style="position:absolute;left:5px;top:5px;width:200px;height:40px"></textarea>');return;} if(req.url.startsWith('/qa-event?')){browserEvents.push(req.url);fs.writeFileSync(path.join(scratch,'browser-events.json'),JSON.stringify(browserEvents));res.writeHead(204);res.end();return;}res.setHeader('Content-Type', 'text/html'); res.end(`<title>Native QA ${req.url}</title><style>html{background:#123c56;color:white}input,button{position:fixed;left:20px;width:240px;height:40px;box-sizing:border-box}input{top:20px}button{top:100px}</style><input aria-label="Generated QA input" oninput="document.title='QA typed '+this.value"><button onclick="location.href='/submitted?value='+encodeURIComponent(document.querySelector('input').value)">Submit generated QA</button><p style="position:fixed;top:160px">Local QA fixture</p><div contenteditable="true" style="position:fixed;left:20px;top:230px;width:240px;min-height:40px;border:1px solid white"></div><iframe src="http://localhost:${req.headers.host.split(':').pop()}/qa-frame" style="position:fixed;left:20px;top:320px;width:300px;height:100px;border:0"></iframe><script>for(const type of ['pointerdown','focusin','input'])document.addEventListener(type,event=>fetch('/qa-event?'+new URLSearchParams({type,target:event.target.tagName,value:event.target.value||'',title:document.title,x:event.clientX||0,y:event.clientY||0})));</script>`); });
 await new Promise(r => pages.listen(0, '127.0.0.1', r));
