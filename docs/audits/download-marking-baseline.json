@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "experiment": "/tmp/hydor-grab-marking-spike-6mBZwy/proof.json",
+  "browser": "Chrome/159.0.8154.113",
+  "generatedBytes": 10485760,
+  "nativeDownloadCompleted": true,
+  "macQuarantinePresent": true,
+  "keychainUsed": false,
+  "realDataCopied": false,
+  "installedApplicationChanged": false,
+  "implementationRequired": "Streamed files must receive Hydor download quarantine/origin metadata before job completion; exact native acceptance remains required. No manual removal of security attributes or borrowed Chrome identity.",
+  "references": [
+    "https://developer.apple.com/documentation/foundation/urlresourcevalues/quarantineproperties",
+    "https://chromium.googlesource.com/chromium/src/+/HEAD/components/services/quarantine/quarantine_mac.mm"
+  ],
+  "complete": false
+}

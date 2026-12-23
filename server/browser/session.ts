@@ -60,6 +60,12 @@ const AFTER_TURN_MS = 5 * 60_000;
 const STAGING = path.join(BROWSER_DIR, 'downloads');
 const PIDS = path.join(BROWSER_DIR, 'pids.json');
 
+export function newEphemeralProfile(): string {
+  const root = path.join(BROWSER_DIR, 'run');
+  fs.mkdirSync(root, {recursive: true, mode: 0o700});
+  return fs.mkdtempSync(path.join(root, `fresh-${process.pid}-`));
+}
+
 let deps: Deps | null = null;
 export const setBrowserDeps = (d: Deps) => (deps = d);
 const d = () => {
@@ -87,6 +93,7 @@ function extensionsOf(profile: string): { id: string; path: string }[] {
 }
 
 export class Chromium {
+  private profileRemoved: Promise<void> = Promise.resolve();
   private extensionRuntime?:OwnedExtensionRuntime;
   private extensionActions?:OwnedExtensionActions;
   async ownedExtensionAction(id:string):Promise<void>{
@@ -145,8 +152,7 @@ export class Chromium {
     const own = chrome.path === DESKTOP_CHROME;
     const personal = profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri';
     if (personal && own) throw new Error('Tauri personal browsing requires an owned Chromium executable');
-    const dir = own ? '' : personal ? ownedBrowserProfile('personal') : profile ? profileDir(profile) : path.join(BROWSER_DIR, 'run', `fresh-${process.pid}`);
-    if (!profile && dir) fs.rmSync(dir, { recursive: true, force: true });
+    const dir = own ? '' : personal ? ownedBrowserProfile('personal') : profile ? profileDir(profile) : newEphemeralProfile();
     // Everything outside a session's own context goes through the process's proxy: a named profile's
     // sessions (they share its context), and the pages the app opens for itself.
     let self: Chromium | null = null;
@@ -626,6 +632,7 @@ export class Chromium {
   async close() {
     if (this.closed) {
       await this.stopped;
+      await this.profileRemoved;
       return;
     }
     try {
@@ -637,6 +644,7 @@ export class Chromium {
     } catch {}
     this.gone();
     await this.stopped;
+    await this.profileRemoved;
   }
 
   gone() {
@@ -650,7 +658,10 @@ export class Chromium {
     this.proxy.close();
     for (const t of [...this.tabs.values()]) this.dropTab(t);
     if (processes.get(this.profile) === this) processes.delete(this.profile);
-    if (!this.profile && this.dir) fs.rmSync(this.dir, { recursive: true, force: true });
+    if (!this.profile && this.dir) {
+      this.profileRemoved = this.stopped.then(() => fs.promises.rm(this.dir, {recursive: true, force: true, maxRetries: 10, retryDelay: 100}))
+        .catch(error => {console.error(`[browser] temporary profile cleanup: ${(error as NodeJS.ErrnoException).code ?? 'failed'}`);});
+    }
     for (const b of [...browsers.values()]) if (b.chromium === this) void b.close('The browser stopped');
   }
 }

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "baseCommit": "39bb6a5ae1c28fd47a2b788e3ef9f02bc9e791e3",
+  "sourceFiles": {
+    "server/browser/session.ts": "b375de42e8fa3ba62ff5a920af6c3a6f33282deaa46e678b79cdbd1271bae25c",
+    "server/browser/profile-cleanup-test.ts": "715ab831557f14c6374e7b01e2ffe0cc73867febed1b53a355e25e54c696ebf5"
+  },
+  "beforeLinux": {
+    "sourceCommit": "39bb6a5ae1c28fd47a2b788e3ef9f02bc9e791e3",
+    "build": true,
+    "types": true,
+    "passed": 101,
+    "total": 102,
+    "failure": "Uncaught ENOTEMPTY from Chromium.gone removing a temporary profile while Chromium children were still writing.",
+    "proof": "/tmp/hydor-qa-disk/hydor-resource-stream-8qwuo4lr/proof.json",
+    "log": "/tmp/hydor-qa-disk/hydor-resource-stream-8qwuo4lr/run.log"
+  },
+  "deterministicBefore": "/tmp/hydor-check-_yl5h2v4/run.log",
+  "fix": [
+    "Wait for the browser process to stop before removing its temporary profile",
+    "Use bounded asynchronous removal retries and contain final cleanup errors",
+    "Await profile cleanup from both explicit-close paths",
+    "Allocate each fresh browser an atomic unique directory so old cleanup cannot delete its replacement",
+    "Keep named and personal profiles unchanged"
+  ],
+  "macAfter": {
+    "types": true,
+    "browserSuitesPassed": 103,
+    "explicitLocalSelftestIncluded": true,
+    "log": "/tmp/hydor-check-tpx8km4w/run.log",
+    "fixtureFollowup": "An explicit scratch-DATA_DIR precondition was added after the full103 run; production source is unchanged. Final types and guarded cleanup fixture pass in /tmp/hydor-check-fwrb5p6v/run.log."
+  },
+  "linuxAfter": "pending clean committed source acceptance",
+  "installedApplicationChanged": false,
+  "realProfilesTouched": false,
+  "realDataCopied": false,
+  "liveHandoff": false
+}

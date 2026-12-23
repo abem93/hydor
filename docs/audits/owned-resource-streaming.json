@@ -49,7 +49,15 @@
     "Cookie response header suppression"
   ],
   "nativePackagedAcceptance": false,
-  "linuxAcceptance": "pending",
+  "linuxAcceptance": {
+    "sourceCommit": "39bb6a5ae1c28fd47a2b788e3ef9f02bc9e791e3",
+    "build": true,
+    "types": true,
+    "passed": 101,
+    "total": 102,
+    "failure": "Existing Chromium.gone temporary-profile cleanup race; see browser-profile-cleanup.json.",
+    "complete": false
+  },
   "productionRoutesConnected": false,
   "completeDownloadFeature": false,
   "dependencyLocksChanged": false,
@@ -62,5 +70,10 @@
     "Reuse the existing scanner/prober, filters, scheduler and routes with private/user-control fences",
     "Rendered download UI and exact-package native acceptance",
     "Wider source-security, physical/provider/iPad and human recovery/idle handoff gates"
-  ]
+  ],
+  "macCleanupFollowup": {
+    "types": true,
+    "passed": 103,
+    "log": "/tmp/hydor-check-tpx8km4w/run.log"
+  }
 }
