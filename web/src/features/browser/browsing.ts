@@ -1,6 +1,7 @@
 // What the Browser page (BrowserPage.tsx) shares between its parts: the browser of your own (key 'browsing') as
 // the server's routes have it, your bookmarks and extensions, the agents' browsers open now, the desktop app's
 // bridge to its pages, and the plain words for what a site may ask for.
+import {onStreamPageCommand,StreamPageCommands} from './stream-page-commands';
 import { useEffect, useState } from 'react';
 import { create } from 'zustand';
 import {
@@ -772,16 +773,16 @@ export const zoomPercent = (z: number) => (z > 10 ? Math.round(z) : Math.round(z
 
 /** Hears the tabs' states and what the right-click menu asks, as long as the page is open (the function it returns stops). */
 export function listenTabs(onCommand: (c: import('./PageView').PageCommand) => void): () => void {
+  const commands=new StreamPageCommands({here:streamedBrowserHere,view:()=>useBrowser.getState().views[KEY],select:async id=>{await switchTab(id);},perform:onCommand});
+  const offStream=onStreamPageCommand(command=>commands.run(command));
   const b = desktopBrowser();
-  if (!b) return () => {};
-  const off1 = b.onTabState((c) => {
+  const off1 = b?.onTabState((c) => {
     const { target, ...rest } = c;
     useTabState.setState((s) => ({ byTab: { ...s.byTab, [target]: { ...s.byTab[target], ...rest } } }));
   });
-  const off2 = b.onCommand(onCommand);
+  const off2 = b?.onCommand(onCommand);
   return () => {
-    off1();
-    off2();
+    commands.dispose();offStream();off1?.();off2?.();
   };
 }
 

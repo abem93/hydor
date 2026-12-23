@@ -3862,7 +3862,7 @@ On narrow session panes, Options can show its sliders icon while the context met
 
 The Tauri Mac preview prints the selected personal-browser page through a private PDF snapshot and the system print dialog. You confirm or cancel; temporary copies are removed and no download history is added.
 
-The shared streamed-browser context menu supports link/image tabs, address and selected-page-text copying, and navigation while you have control. One-use actions expire and refuse changed documents or views; private links stay private. Streamed audio/video menus also support Play/Pause, Mute/Unmute, Loop and Show controls for the captured player. Changed sources, players, playback state or control owners require a fresh menu. Picture in picture, media file and AI context actions remain open parity work.
+The shared streamed-browser context menu supports link/image tabs, address and selected-page-text copying, and navigation while you have control. One-use actions expire and refuse changed documents or views; private links stay private. Streamed audio/video menus also support Play/Pause, Mute/Unmute, Loop and Show controls for the captured player. Changed sources, players, playback state or control owners require a fresh menu. Picture in picture, media file and remaining page actions remain open parity work.
 
 Opening the streamed-page context menu cancels a pending touch tap, so releasing a long press cannot click the page underneath.
 
@@ -3905,3 +3905,5 @@ File evidence in a project or its worktrees is stored with a project-relative pa
 Changes to a web app’s **hydor.json** take effect when you next open its page or request its state, even if the file’s timestamp stays the same. Fixing an invalid file clears its error after it is read again.
 
 The schedules workspace opens with all definitions, including paused tasks, with its calendar after the list. Its agenda, history and in-place editor remain available.
+
+The personal streamed-page menu reuses existing Bookmarks, Read later, selected-text Ask and translation. Ask opens a quoted question without submitting; private tabs omit it. Explicit private bookmarking, Read later and selected-text translation retain their existing workflows. Commands select their captured pane and refuse changed load identity, control or page lifetime; no native command or file capability is added.

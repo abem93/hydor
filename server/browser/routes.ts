@@ -1,3 +1,4 @@
+import {READING_ACTIONS,pageReadingCommand,personalPage} from './page-reading-actions.ts';
 import {PageCutTickets} from './page-cut-tickets.ts';
 import {PageContextMenus,releaseContextCapture} from './page-context.ts';
 // The browser's API for the pages: Settings → Browser, and each session's browser (its live view, the
@@ -132,12 +133,13 @@ export function browserRoutes(d: Deps) {
     if(body.op==='cut-commit'){const result=await cutTickets.finish(b,t,body.token,true);b.changed();return result;}
     if(body.op==='prepare'){
       if(contextPreparing>=8)throw new HttpError(429,'The browser menu is busy');
-      contextPreparing++;try{return contextMenus.prepare(b,t,await t.pageContext(body.x,body.y,owns,body.keyboard??false));}finally{contextPreparing--;}
+      contextPreparing++;try{const capture=await t.pageContext(body.x,body.y,owns,body.keyboard??false);const page=key(req)===BROWSING_KEY?personalPage(t.url,t.title,t.incognito,t.loadedAt):undefined;if(page)capture.context.personal=page;return contextMenus.prepare(b,t,capture);}finally{contextPreparing--;}
     }
     if(body.op!=='pick')throw new HttpError(400,'Choose prepare or pick');
     const capture=await contextMenus.claim(b,t,body.token,body.action);
     try{owns();
     const {context}=capture,action=body.action;
+    if(READING_ACTIONS.includes(action)){if(key(req)!==BROWSING_KEY)throw new HttpError(409,'Your own browser is in the desktop app');return {command:pageReadingCommand(context,action,t.targetId)};}
     if(action.startsWith('media-')){if(!capture.media)throw new HttpError(409,'The media changed; open its menu again');await capture.media.run(action);b.changed();return {view:b.view()};}
     if(action==='copy-link'||action==='copy-image-address'||action==='copy'){
       if(action==='copy'&&capture.field)return await capture.field.run('copy');

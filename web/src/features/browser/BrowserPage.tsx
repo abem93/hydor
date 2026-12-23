@@ -892,7 +892,7 @@ function OwnBrowser() {
     () =>
       listenTabs((c) => {
         if (c.cmd === 'ask') {
-          const t = activeTab(st.current.view);
+          const t = c.target ? useBrowser.getState().views[KEY]?.tabs.find(tab=>tab.id===c.target) : activeTab(st.current.view);
           // Agents never get private tabs.
           if (!t || t.private) return;
           pickForAsk(t.id, { text: c.text, url: c.url });

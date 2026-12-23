@@ -1,6 +1,7 @@
 // Shared streamed-page menu. Electron's native-page menu remains in PageView.
 import {useEffect,useState} from 'react';
-import type {BrowserContextAction,BrowserPageContext} from '@shared/browser-context';
+import {deliverStreamPageCommand} from './stream-page-commands';
+import type {BrowserReadingCommand,BrowserContextAction,BrowserPageContext} from '@shared/browser-context';
 import {post} from '../../lib/api';
 import {toastError} from '../../lib/store';
 import {ContextMenu,type ContextMenuAt,type MenuEntry,type MenuAction} from '../pages/common/menus';
@@ -23,7 +24,7 @@ export function StreamContextMenu({k,target,point,onClose}:{k:string;target:stri
     void written.then(()=>ticket).then(value=>post(bpath(k,'/context'),{op:'cut-commit',target,token:value.cutToken})).then(()=>loadBrowser(k)).catch(cancel);
    }catch(error){cancel(error);}return;
   }
-  const result=post<{text?:string}>(bpath(k,'/context'),{op:'pick',target,token:menu.token,action});
+  const result=post<{text?:string;command?:BrowserReadingCommand}>(bpath(k,'/context'),{op:'pick',target,token:menu.token,action});
   // WebKit requires clipboard permission to begin during this actual menu press, before the network reply.
   if(action.startsWith('copy')){
    const text=result.then(value=>{if(typeof value.text!=='string')throw Error('There is nothing to copy here');return new Blob([value.text],{type:'text/plain'});});
@@ -33,7 +34,7 @@ export function StreamContextMenu({k,target,point,onClose}:{k:string;target:stri
     void navigator.clipboard.write([new ClipboardItem({'text/plain':text})]).catch(toastError);
    }else void result.then(value=>navigator.clipboard.writeText(value.text??'')).catch(toastError);
    }catch(error){toastError(error);}
-  }else void result.then(()=>loadBrowser(k)).catch(toastError);
+  }else void result.then(async value=>{if(value.command)await deliverStreamPageCommand(value.command);else await loadBrowser(k);}).catch(toastError);
  };
  const item=(label:string,action:BrowserContextAction,disabled=false):MenuAction=>({label,disabled,run:()=>pick(action)});
  const items:MenuEntry[]=menu?[
@@ -48,7 +49,8 @@ export function StreamContextMenu({k,target,point,onClose}:{k:string;target:stri
    item('Undo','undo',!menu.context.editing.writable),item('Redo','redo',!menu.context.editing.writable),
    item('Cut','cut',!menu.context.editing.copy||!menu.context.editing.writable),item('Copy','copy',!menu.context.editing.copy),item('Paste','paste',!menu.context.editing.writable),item('Select all','select-all'),'-' as const,
   ]:[]),
-  ...(!menu.context.editing&&menu.context.selection?[item('Copy','copy'),'-' as const]:[]),
+  ...(!menu.context.editing&&menu.context.selection?[item('Copy','copy'),...(menu.context.personal?[...(!menu.context.personal.private?[item(`Ask an agent about “${menu.context.selection.slice(0,80)}”`,'ask-selection')]:[]),item(`Translate “${menu.context.selection.slice(0,80)}”`,'translate-selection')]:[]),'-' as const]:[]),
+  ...(menu.context.personal?[item('Bookmark this page','bookmark'),item('Read this page later','read-later'),'-' as const]:[]),
   item('Back','back',!menu.context.back),item('Forward','forward',!menu.context.forward),item('Reload','reload'),
  ]:[];
  return <div onKeyDown={e=>e.stopPropagation()} onKeyUp={e=>e.stopPropagation()} onPaste={e=>e.stopPropagation()}><ContextMenu at={menu?point:null} items={items} onClose={onClose}/></div>;

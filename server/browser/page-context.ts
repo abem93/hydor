@@ -1,10 +1,11 @@
 // One-use, document-fenced context menus; no caller-supplied script or destination.
+import {READING_ACTIONS} from './page-reading-actions.ts';
 import {MEDIA_ACTIONS,type captureMediaLease} from './page-media-lease.ts';
 import type {captureFieldLease} from './page-field-lease.ts';
 import crypto from 'node:crypto';
 import {HttpError} from '../auth.ts';
 import type {BrowserPageContext,BrowserContextAction} from '../../shared/browser-context.ts';
-export const CONTEXT_ACTIONS:readonly BrowserContextAction[]=['open-link','copy-link','open-image','copy-image-address','copy','back','forward','reload','paste','select-all','undo','redo','cut',...MEDIA_ACTIONS];
+export const CONTEXT_ACTIONS:readonly BrowserContextAction[]=['open-link','copy-link','open-image','copy-image-address','copy','back','forward','reload','paste','select-all','undo','redo','cut',...MEDIA_ACTIONS,...READING_ACTIONS];
 /** Called only in an isolated world. It reads visible context, never input values or HTML. */
 export function contextScript(x:unknown,y:unknown,keyboard:unknown=false):string {
  if(typeof keyboard!=='boolean'||typeof x!=='number'||typeof y!=='number'||![x,y].every(Number.isFinite)||x<0||y<0||x>=1||y>=1)throw new HttpError(400,'Choose a point inside the browser page');

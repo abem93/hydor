@@ -21,6 +21,7 @@ const received=[],requests=[];
 const pages=http.createServer((req,res)=>{
  requests.push({method:req.method,path:req.url});
  const requestUrl=new URL(req.url,'http://fixture');
+ if(requestUrl.pathname==='/reading-actions'){res.setHeader('content-type','text/html');res.end('<title>Generated reading actions</title><style>body{margin:0;background:#123c56;color:white}p{margin:0;line-height:30px;position:fixed;left:20px;top:20px;width:400px;height:40px}</style><p>Generated reading selection</p>');return;}
  if(requestUrl.pathname==='/qa-frame'){res.setHeader('content-type','text/html');res.end('<textarea style="position:absolute;left:5px;top:5px;width:200px;height:30px"></textarea>');return;}
  if(requestUrl.pathname==='/site-state'){
   const value=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('generated_site_http='))?.split('=')[1]||'missing';
@@ -85,6 +86,7 @@ try{
  assert(result.editableContextUI&&result.editableCutUI&&result.scratchClipboardOnly,'Actual editable menu with isolated clipboard adapter');
  assert(result.richEditableContextUI,'Actual rich-text context editing');
  assert(result.iframeEditableContextUI,'Actual cross-process iframe editing');
+ assert(result.readingMenuActions&&result.readingAskNoSend&&result.readingTranslationUI&&result.readingPrivateAskDenied,'Existing reading workflows are reachable from streamed menus without automatic submission');
  assert(result.streamedContextLink&&result.streamedContextPrivate&&result.streamedContextKeyboard&&result.streamedContextFences,'Streamed menu actual link/private/keyboard/ownership acceptance');
  assert(result.printMenuUI&&result.printKeyboardUI&&result.printTargetDenied&&result.printForwardedDenied&&result.printNoNativePrinter,'Actual scoped printing controls');assert.deepEqual(result.nativePrint,{fixture:true,validated:2,nativePrintRequests:0},'Native PDFKit parsed both snapshots without print operations');assert.deepEqual(fs.readdirSync(path.join(data,'print-jobs')),[],'Temporary print jobs removed before showing the dialog');
  assert(fs.readFileSync(path.join(data,'vault.key')).equals(generated),'Generated vault key unchanged');assert.equal(fs.statSync(path.join(data,'vault.key')).mode&0o777,0o600);
