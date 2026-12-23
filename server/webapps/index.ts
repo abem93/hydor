@@ -77,7 +77,7 @@ import type { Deps, Feature } from "../features/types.ts";
 import { ownerName } from "../spaces/share.ts";
 import { type BuiltApp, createBuilds } from "./build.ts";
 import { createContractChecks, type ContractChecks } from "./contract-run.ts";
-import { type AppShape, setLaunchedFolders, shapeOf, shapeStamp } from "./shape.ts";
+import { type AppShape, setLaunchedFolders, shapeOf, shapeSource } from "./shape.ts";
 import { readChecks } from "./checks.ts";
 import { dayOf, isPictureId, keeper, normalizeChoose, readAnswer, summarize } from "./choose.ts";
 import { registerStandingAnswer } from "../openForms.ts";
@@ -310,10 +310,11 @@ export function createWebapps(o: WebappsOptions): Webapps {
   /** An app's shape (shape.ts), read from its folder: kept while the file it comes from is as it was, as the proxy asks on every request. */
   const shapes = new Map<string, { key: string; shape: AppShape }>();
   const shapeFor = (folder: string): AppShape => {
-    const key = shapeStamp(folder);
+    const source = shapeSource(folder);
+    const key = source.key;
     const hit = shapes.get(folder);
     if (hit && hit.key === key) return hit.shape;
-    const shape = shapeOf(folder);
+    const shape = source.read();
     shapes.set(folder, { key, shape });
     return shape;
   };

@@ -1624,6 +1624,8 @@ Le fichier d’une app prête à l’emploi indique de quelle app il s’agit : 
 
 Le téléchargement du code d’une application web sur macOS et Linux préserve les noms de fichiers contenant des espaces ou des sauts de ligne. La liaison de ses flux refuse de déplacer le dossier d’une application d’agent à l’intérieur de lui-même, même lorsque plusieurs chemins désignent le même dossier.
 
+Les modifications du fichier **hydor.json** d’une application web prennent effet à la prochaine ouverture de sa page ou consultation de son état, même si sa date ne change pas. Si vous corrigez un fichier invalide, son erreur disparaît à la prochaine lecture.
+
 ## Demander à un agent
 
 - Quel serveur peut exécuter les étapes de code et quelle est la limite mémoire de Python ?

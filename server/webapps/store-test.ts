@@ -18,7 +18,7 @@ import {
   setStage,
   webAppBySlug,
 } from "./store.ts";
-import { shapeOf } from "./shape.ts";
+import { shapeOf, shapeSource } from "./shape.ts";
 
 if (!process.env.DATA_DIR?.startsWith("/tmp/")) {
   console.error("Run with DATA_DIR=/tmp/… so nothing touches real data.");
@@ -153,7 +153,10 @@ try {
   step("hydor.json is read each time: a broken or huge one is a sentence, never a crash", () => {
     const a = addWebApp(db, { folder: app("lenient", { ...plain, name: "Lenient" }) }, dataDir);
     assert.equal(shapeOf(a.folder).ok, true);
+    const before = shapeSource(a.folder);
     fs.writeFileSync(path.join(a.folder, "hydor.json"), "{ nope");
+    assert.equal(before.read().name, "Lenient", "a snapshot parses the bytes its key describes");
+    assert.notEqual(shapeSource(a.folder).key, before.key);
     assert.equal(shapeOf(a.folder).ok, false);
     fs.writeFileSync(path.join(a.folder, "hydor.json"), JSON.stringify({ pad: "x".repeat(70 * 1024) }));
     assert.match(shapeOf(a.folder).problem!, /too large/);

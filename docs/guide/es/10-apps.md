@@ -1624,6 +1624,8 @@ El archivo de una app ya preparada indica de qué app se trata: donde desinstala
 
 Al descargar el código de una aplicación web en macOS y Linux, se conservan los nombres de archivo con espacios o saltos de línea. Al vincular sus flujos, se impide mover la carpeta de una aplicación de agente dentro de sí misma, incluso si distintas rutas apuntan a la misma carpeta.
 
+Los cambios en **hydor.json** de una aplicación web se aplican al volver a abrir su página o consultar su estado, aunque la fecha del archivo no cambie. Si corriges un archivo no válido, el error desaparece cuando se vuelve a leer.
+
 ## Pídeselo a un agente
 
 - ¿Qué backend puede ejecutar pasos de código y qué límite de memoria tiene Python?

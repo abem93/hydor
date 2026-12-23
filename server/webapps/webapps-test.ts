@@ -968,6 +968,7 @@ try {
     const file = path.join(ok.folder, "hydor.json");
     const was = fs.readFileSync(file, "utf8");
     fs.writeFileSync(file, "{ broken");
+    fs.utimesSync(file, 1, 1);
     const a = await get(main, ok.id);
     assert.equal(a.shape.ok, false);
     assert.equal((await main.call<WebAppsList>("GET", "/api/webapps")).json.apps.find((x) => x.id === ok.id)!.shape.ok, false);
@@ -975,6 +976,7 @@ try {
     assert.equal(o.status, 409);
     assert.equal((await main.call("POST", `/api/webapps/${ok.id}/build`)).status, 409);
     fs.writeFileSync(file, was);
+    fs.utimesSync(file, 1, 1);
     assert.equal((await get(main, ok.id)).shape.ok, true);
   });
 

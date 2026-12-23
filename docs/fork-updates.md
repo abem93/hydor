@@ -123,3 +123,5 @@ Scratch browser teardown requests graceful closure on its own profile connection
 Local process identity must be published only after the wrapper's signal handlers and foreground shell are ready. Preserve the shared SSH wrapper default and the delayed-publication/replacement-start regression; see [local stop readiness](audits/local-stop-readiness.md).
 
 Check normalized known-project evidence references for secrets while retaining filename, label and outside-project refusals. Do not relax detector patterns or thresholds; keep the token-shaped generated-checkout regression. See [finding evidence normalization](audits/finding-evidence-normalization.md).
+
+The webapp manifest cache failure is reproduced with unchanged runtime by restoring valid content while preserving its modification time. Cache keys and parsing now use the same content snapshot; original manifest validation and refusal checks remain. Mac lifecycle checks pass. See audits/webapp-manifest-cache.md; clean Linux and full-repeat acceptance remain required.

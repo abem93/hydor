@@ -616,3 +616,5 @@ Local runs in separate Hydor data folders stay independent, even when the folder
 Stopping a local run during startup waits briefly for its own shell to become ready. If startup is still pending, you can try stopping it again.
 
 File evidence in a project or its worktrees is stored with a project-relative path. Checkout folder names are left out; the retained path and label still cannot contain secrets.
+
+Changes to a web app’s **hydor.json** take effect when you next open its page or request its state, even if the file’s timestamp stays the same. Fixing an invalid file clears its error after it is read again.

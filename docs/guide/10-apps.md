@@ -1624,6 +1624,8 @@ A ready-made app's file says which app it is: where you uninstalled that app, in
 
 Downloading a web app’s code on macOS and Linux preserves filenames with spaces or line breaks. Linking its flows refuses moving an agent app’s folder inside itself, including when different paths point to the same folder.
 
+Changes to a web app’s **hydor.json** take effect when you next open its page or request its state, even if the file’s timestamp stays the same. Fixing an invalid file clears its error after it is read again.
+
 ## Ask an agent
 
 - Which backend can run code steps, and what memory limit does Python have?

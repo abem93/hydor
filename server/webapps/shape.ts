@@ -2,6 +2,7 @@
 // where its database is. An app says so itself in hydor.json (the contract, shared/hydor-file.ts); everything after this reads
 // the shape.
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { HYDOR_FILE, HYDOR_FILE_MAX, type HydorFile, type HydorKey, readHydorText, type SignIn } from "../../shared/hydor-file.ts";
 import { contractRunShape, type RunShape } from "./run-app.ts";
@@ -56,23 +57,29 @@ export function contractShape(file: HydorFile): AppShape {
   };
 }
 
-function fileShape(folder: string): AppShape {
+/** A cache key and parser for the same manifest bytes. */
+export function shapeSource(folder: string): { key: string; read: () => AppShape } {
+  const failed = (problem: string) => ({ key: `error:${problem}`, read: () => broken([problem], NO_RUN) });
   const file = path.join(folder, HYDOR_FILE);
   let text: string;
   try {
     const st = fs.lstatSync(file);
     // A link could lead anywhere on this computer; a file of the app's own is what says how it runs.
-    if (!st.isFile()) return broken([`${HYDOR_FILE} in this folder is not a plain file.`], NO_RUN);
-    if (st.size > HYDOR_FILE_MAX) return broken([`${HYDOR_FILE} is too large to be one (over 64 KB).`], NO_RUN);
+    if (!st.isFile()) return failed(`${HYDOR_FILE} in this folder is not a plain file.`);
+    if (st.size > HYDOR_FILE_MAX) return failed(`${HYDOR_FILE} is too large to be one (over 64 KB).`);
     text = fs.readFileSync(file, "utf8");
   } catch (e) {
     const code = (e as NodeJS.ErrnoException).code;
-    if (code === "ENOENT" || code === "ENOTDIR") return broken([fs.existsSync(folder) ? `This folder has no ${HYDOR_FILE} yet, which says how Hydor builds and runs the app.` : "The folder is not there any more."], NO_RUN);
-    return broken([`${HYDOR_FILE} could not be read (${(e as Error).message}).`], NO_RUN);
+    if (code === "ENOENT" || code === "ENOTDIR") return failed(fs.existsSync(folder) ? `This folder has no ${HYDOR_FILE} yet, which says how Hydor builds and runs the app.` : "The folder is not there any more.");
+    return failed(`${HYDOR_FILE} could not be read (${(e as Error).message}).`);
   }
-  const r = readHydorText(text);
-  if (!r.ok) return broken(r.problems, NO_RUN);
-  return contractShape(r.file);
+  return {
+    key: `text:${createHash("sha256").update(text).digest("hex")}`,
+    read: () => {
+      const r = readHydorText(text);
+      return r.ok ? contractShape(r.file) : broken(r.problems, NO_RUN);
+    },
+  };
 }
 
 /** The folder of a web app's launched version inside Hydor, when it has one (set by the feature, which knows the launches). */
@@ -107,14 +114,5 @@ export function listedKeys(web: { id?: string; folder: string }): HydorKey[] {
 
 /** The shape of the app in `folder`, read now. A missing or broken file is `ok: false` with why, never an error. */
 export function shapeOf(folder: string): AppShape {
-  return fileShape(folder);
-}
-
-/** What changes the shape: for what is kept until it does (the proxy asks on every request). */
-export function shapeStamp(folder: string): string {
-  try {
-    return String(fs.statSync(path.join(folder, HYDOR_FILE)).mtimeMs);
-  } catch {
-    return "-";
-  }
+  return shapeSource(folder).read();
 }

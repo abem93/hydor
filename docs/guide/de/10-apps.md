@@ -1624,6 +1624,8 @@ Die Datei einer fertigen App legt fest, um welche App es sich handelt: Wenn du d
 
 Beim Herunterladen des Codes einer Web-App unter macOS und Linux bleiben Dateinamen mit Leerzeichen oder Zeilenumbrüchen erhalten. Beim Verknüpfen ihrer Flows wird verhindert, dass der Ordner einer Agent-App in sich selbst verschoben wird, auch wenn verschiedene Pfade denselben Ordner bezeichnen.
 
+Änderungen an der **hydor.json** einer Web-App werden beim nächsten Öffnen ihrer Seite oder Abrufen ihres Zustands wirksam, auch wenn der Zeitstempel gleich bleibt. Wenn du eine ungültige Datei korrigierst, verschwindet der Fehler nach dem nächsten Lesen.
+
 ## Einen Agenten fragen
 
 - Welches Backend kann Code-Schritte ausführen und welches Speicherlimit hat Python?
