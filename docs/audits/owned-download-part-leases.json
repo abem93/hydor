@@ -1,5 +1,5 @@
 {
-  "status": "internal-mac-source-verified-not-exposed",
+  "status": "internal-source-verified-not-exposed",
   "parentCommit": "670f06565e311fc0b6ba81ce4c1ee0effb2968d9",
   "sourceFiles": {
     "server/browser/grabs.ts": "882d4a771b479bd41f2e3aef856ab84ee1885f9e6c19957774737899db29d477",
@@ -28,7 +28,19 @@
       "browserSuites": 111,
       "passed": 111
     },
-    "afterAdditionalReplacementAndRestoreChecks": "/tmp/hydor-check-8jj4c72u/run.log"
+    "afterAdditionalReplacementAndRestoreChecks": "/tmp/hydor-check-8jj4c72u/run.log",
+    "linux": {
+      "sourceClean": true,
+      "build": true,
+      "types": true,
+      "browserSuites": 111,
+      "passed": 111,
+      "guestRoot": "/tmp/hydor-qa-disk/hydor-part-leases-t9kfga6u",
+      "proof": "/tmp/hydor-qa-disk/hydor-part-leases-t9kfga6u/proof.json",
+      "details": "/tmp/hydor-qa-disk/hydor-part-leases-t9kfga6u/tmp/hydor-check/20261223-145548-654824.log",
+      "hostMounts": false,
+      "realDataCopied": false
+    }
   },
   "behavior": [
     "exact job-key filename and caller-approved canonical directory",
@@ -39,7 +51,6 @@
     "private holding claim prevents unlink of a swapped file; blocked restoration preserves it instead of overwriting"
   ],
   "remaining": [
-    "clean-source Linux build/types/all-browser acceptance",
     "capture current job-row authority synchronously before cancellation clears its row",
     "coalesced resume grant preparation",
     "legacy keep adoption and shared writable-directory support",
@@ -51,11 +62,26 @@
     "status": "paused after three failed standalone runs; no production native code or marker enabled",
     "doubtfulAssumption": "minimal standalone Foundation features match the app feature graph",
     "verifiedCause": "NSDictionary.from_slices requires NSObject; the standalone manifest omitted it, and previously omitted std/alloc",
-    "lastProof": "/tmp/hydor-rust-marking-qjtkdktp/proof.json"
+    "lastProof": "/tmp/hydor-rust-marking-qjtkdktp/proof.json",
+    "actualLockedAppFeatureEvidence": "/tmp/hydor-native-feature-tree-w39wzfyv/tree.log",
+    "actualAppIncludes": [
+      "std",
+      "alloc",
+      "NSObject",
+      "NSDictionary",
+      "NSURL",
+      "NSEnumerator"
+    ]
   },
   "installedAppChanged": false,
   "liveBackendChanged": false,
   "realDataCopied": false,
   "keychainAccessed": false,
-  "nativePackageRebuilt": false
+  "nativePackageRebuilt": false,
+  "sourceCommit": "5af363f621d7ff85fded4cb27c258fc8f53a9460",
+  "archive": {
+    "path": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/part-leases-5af363f6",
+    "checksummedArtifacts": 37,
+    "installer": false
+  }
 }
