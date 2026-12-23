@@ -1930,9 +1930,11 @@
         "server/clients-test.ts",
         "server/clients.ts"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-program-updater",
+      "evidence": [
+        "docs/audits/upstream-program-update-review.json"
+      ],
+      "reason": "Read the complete executable-resolution/update/retry diff, generated test adaptation and all documentation translations. The shared runtime is unchanged from the candidate. Explicit program selections remain protected; native version/handshake checks and working-version fallback stay intact. Program updates are separate from the stock desktop-app updater, which remains disabled in managed Tauri mode."
     },
     {
       "commit": "304ce240c49e580f39970f540c256be8f428bb6f",
@@ -2700,5 +2702,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 30
+  "runtimeCommitReviewsRemaining": 29
 }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "commit": "44fafe55e1d5fad92b52ab7068130162c264b54a",
+  "completeRuntimeDiffRead": true,
+  "allEightGuideTranslationsRead": true,
+  "runtimeMatchesCandidate": true,
+  "testAdaptationReviewed": "Temporarily clear explicit program selection only for the unnamed-copy fixture and restore in finally. Explicit replacement refusal remains asserted; all original rollback assertions retained.",
+  "currentTest": {
+    "log": "/tmp/hydor-check-og366il2/run.log",
+    "types": true,
+    "suitesPassed": 1,
+    "generatedExecutablesOnly": true,
+    "realProgramsUpdated": false
+  },
+  "desktopUpdateBoundary": "Fork-managed desktop app updates remain review-only. Shared provider-program update selection is a separate feature.",
+  "remaining": [
+    "registry supply-chain freshness and actual installed-program acceptance are not asserted",
+    "physical/provider and human recovery/idle handoff gates remain open"
+  ],
+  "remainingUpstreamDispositions": 29,
+  "installedApplicationChanged": false,
+  "realDataCopied": false
+}
