@@ -1,0 +1,39 @@
+{
+  "status": "mac-component-verified-linux-and-native-pending",
+  "parentCommit": "fb07be450ca20571e6337c36b0a477ada2aa862c",
+  "sourceFiles": {
+    "server/browser/owned-grab-legacy.ts": "a7b01bb8f657ee353c819956acce5e96e4370d99fc94ff484893d64aa55033da",
+    "server/browser/owned-grab-parts.ts": "9c0fe78bdb3ef03b5dee8524ac06f18d18d0a89b76b9a81f3ee0f5746693fb07",
+    "server/browser/owned-grab-parts-test.ts": "36684a566ac4881153c26600e07c6d2cf678b3b4464ff534f68ad0b416227da6",
+    "tauri-client/tests/native-owned-grabs.mjs": "1d1958c72cbcb03e0a3d9a842d90e3830454f40fe587edab1406de6c84584fe6",
+    "tauri-client/tests/owned-grabs-proof.js": "dc3a1b34870203520be7726e02e49f36aea8cb42bd2fd44585a7a8c7d5187cf9"
+  },
+  "before": "/tmp/hydor-check-2vo_h7n4/run.log",
+  "afterSoFar": [
+    "/tmp/hydor-check-8utdekt5/run.log",
+    "/tmp/hydor-check-gz7di2xo/run.log",
+    "/tmp/hydor-check-qk8p42wd/run.log",
+    "/tmp/hydor-check-xa_w09pv/run.log",
+    "/tmp/hydor-check-iygua7zf/run.log"
+  ],
+  "scope": [
+    "exact previously granted canonical part only",
+    "same inode and exact known hard-link count",
+    "no overwrite when restoring a missing part",
+    "fresh private claims preserve replaced keepers",
+    "interrupted claims recover without recursive deletion",
+    "new transfers refuse collisions"
+  ],
+  "remaining": [
+    "clean-source Linux acceptance",
+    "fresh native probe/preview and cold legacy acceptance",
+    "shared writable folders and cancelled-part holding recovery",
+    "remaining browser/source/upstream/physical and human handoff gates"
+  ],
+  "installedOrLiveDataChanged": false,
+  "macBroad": {
+    "types": true,
+    "passed": 116,
+    "log": "/tmp/hydor-check-iygua7zf/run.log"
+  }
+}

@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {open} from 'node:fs/promises';
+import {adoptLegacyGrabPart} from './owned-grab-legacy.ts';
 import type {DB} from '../db.ts';
 import type {GrabOrder} from './grabs.ts';
 import {UncertainGrabRelease, type GrabPart} from './owned-grab-engine.ts';
@@ -28,9 +29,10 @@ export function prepareGrabPart(order: GrabOrder, approvedDirectory: string, mar
   const parent = fs.lstatSync(directory);
   if (!ownDirectory(parent)) throw new Error('Downloads need an owned directory without group or public write access');
   const checkParent = () => {const now = fs.lstatSync(directory); if (!ownDirectory(now) || !same(parent, now) || fs.realpathSync(directory) !== directory) throw new Error('The download directory changed');};
+  if (order.op !== 'start') adoptLegacyGrabPart(file, checkParent);
   const initial = fs.lstatSync(file, {throwIfNoEntry: false});
   if (initial && (!owner(initial) || order.op === 'start')) throw new Error('The download part is not an exclusive owned file');
-  // Legacy .keep hard links require a separately verified adoption path; never write through an unverified link.
+  // A new transfer never adopts a colliding keeper; resumed jobs have already verified every known link.
   if (fs.lstatSync(file + '.keep', {throwIfNoEntry: false})) throw new Error('The saved download needs legacy-part adoption');
   let identity = initial, active = false, poisoned = false;
   const checkFile = (stat: fs.Stats) => {
