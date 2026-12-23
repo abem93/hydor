@@ -345,3 +345,5 @@ Clean c7de6b5d4 full Linux regression:792/792 default suites pass;12 NEEDS exclu
 Long-source preparation22b339bc53 has a complete retain disposition with existing folder identity defense. Five current Mac suites and unchanged-source Linux flow evidence cover the shared implementation;21 original upstream reviews remain. No live provider billing, full parity or handoff clearance is implied.
 
 Clean2d10375aa package/source/plugin verification and native core workspace pass;78 plugin files match and15 tests run from the actual bundle. Compact controls/tour source review29231f8c is complete, with short-height/landscape and physical-device acceptance still open.20 original upstream reviews remain.
+
+Image-copy markupfbe0a78a has a complete shared-source disposition and five passing affected suites. Captured-session draft routing and existing attachment limits remain; actual native canvas-to-draft/touch/visual acceptance is still required.19 original upstream reviews remain.

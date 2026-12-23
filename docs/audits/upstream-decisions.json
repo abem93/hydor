@@ -452,6 +452,70 @@
         "Fresh short-height/landscape tour visual matrix",
         "Physical iPad/external-display and remaining platform/provider/handoff acceptance"
       ]
+    },
+    {
+      "commit": "fbe0a78a8c1f1a3ec247c5c24f03a447e9de34fc",
+      "disposition": "retain",
+      "scope": [
+        "README.md",
+        "docs/features.md",
+        "docs/guide/02-sessions.md",
+        "docs/guide/19-files-git.md",
+        "docs/guide/de/02-sessions.md",
+        "docs/guide/de/19-files-git.md",
+        "docs/guide/el/02-sessions.md",
+        "docs/guide/el/19-files-git.md",
+        "docs/guide/es/02-sessions.md",
+        "docs/guide/es/19-files-git.md",
+        "docs/guide/fr/02-sessions.md",
+        "docs/guide/fr/19-files-git.md",
+        "docs/guide/ja/02-sessions.md",
+        "docs/guide/ja/19-files-git.md",
+        "docs/guide/pt/02-sessions.md",
+        "docs/guide/pt/19-files-git.md",
+        "docs/guide/zh/02-sessions.md",
+        "docs/guide/zh/19-files-git.md",
+        "server/find/shipped-vectors.json",
+        "server/shots/index.ts",
+        "shared/find-catalog.ts",
+        "web/src/components/ActionStep.tsx",
+        "web/src/components/Attachments.tsx",
+        "web/src/components/Lightbox.tsx",
+        "web/src/components/Markdown.tsx",
+        "web/src/components/answer/kit.tsx",
+        "web/src/components/ui.tsx",
+        "web/src/features/images/GeneratedImages.tsx",
+        "web/src/features/markup/ImageMarkup.tsx",
+        "web/src/features/markup/MarkupSheet.tsx",
+        "web/src/features/markup/compose.ts",
+        "web/src/features/markup/image.ts",
+        "web/src/features/markup/markup-test.ts",
+        "web/src/features/markup/useMarkup.ts",
+        "web/src/features/session/Composer.tsx",
+        "web/src/features/session/QueueList.tsx",
+        "web/src/features/session/items.tsx",
+        "web/src/features/shots/Review.tsx",
+        "web/src/i18n/de.json",
+        "web/src/i18n/el.json",
+        "web/src/i18n/es.json",
+        "web/src/i18n/fr.json",
+        "web/src/i18n/ja.json",
+        "web/src/i18n/pt.json",
+        "web/src/i18n/strings.json",
+        "web/src/i18n/zh.json",
+        "web/src/lib/featureEvents-test.ts",
+        "web/src/lib/featureEvents.ts"
+      ],
+      "reason": "Retain shared image-copy markup with original-session draft targeting, bounded PNG rendering, independent numbered comments and atomic existing upload limits. Feedback includes files and therefore follows the add-to-draft branch, preserving explicit sending. Viewer/canvas failures keep the draft operation unsuccessful; no original-file write, native permission, native command or server endpoint is added.",
+      "evidence": [
+        "docs/audits/upstream-image-markup-review.json",
+        "/tmp/hydor-check-71pnxo3g/run.log"
+      ],
+      "remaining": [
+        "Actual packaged WebKit draw/zoom/canvas-to-PNG-to-draft workflow",
+        "Touch/keyboard/screenshot visual matrix and physical iPad acceptance",
+        "Remaining source/distribution/platform/provider/handoff gates"
+      ]
     }
   ]
 }

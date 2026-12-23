@@ -2374,9 +2374,11 @@
         "web/src/lib/featureEvents-test.ts",
         "web/src/lib/featureEvents.ts"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-image-markup",
+      "evidence": [
+        "docs/audits/upstream-image-markup-review.json"
+      ],
+      "reason": "Retain shared image-copy markup with original-session draft targeting, bounded PNG rendering, independent numbered comments and atomic existing upload limits. Feedback includes files and therefore follows the add-to-draft branch, preserving explicit sending. Viewer/canvas failures keep the draft operation unsuccessful; no original-file write, native permission, native command or server endpoint is added."
     },
     {
       "commit": "779723d21494e157e4b7f2cc36c1d122489b5bd8",
@@ -2720,5 +2722,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 20
+  "runtimeCommitReviewsRemaining": 19
 }

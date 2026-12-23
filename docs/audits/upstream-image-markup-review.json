@@ -1,0 +1,54 @@
+{
+  "status": "source-reviewed-retain-shared-image-markup",
+  "sourceBase": "49b14c239da95521155eefc3d969613ba3b0d085",
+  "upstreamCommit": "fbe0a78a8c1f1a3ec247c5c24f03a447e9de34fc",
+  "sourceFiles": {
+    "server/shots/index.ts": "eb40fbf9c2fb430ecfb709ed86effef601d2268068a9c9921125fe9102ce1129",
+    "shared/find-catalog.ts": "f1552e7fc660dca11c51fc1beee77acd32a3224dabf1b46add6010451bc1b4cd",
+    "web/src/components/ActionStep.tsx": "343a07a3b666a49da615cb4349e09497aef75357ddc96807d2df73668601c970",
+    "web/src/components/Attachments.tsx": "ccd5afb97f87ca1fad5faf9fd21e92ec50456a93051b807e98713f1ee8bab055",
+    "web/src/components/Lightbox.tsx": "23334c06bee6cb6b0e968648f063d4df944b8535900f590bff03a40844f49f3c",
+    "web/src/components/Markdown.tsx": "e1cb3809606f7801ab000a8abd1dc56a6c2775a4114318d2f33fa180f1a6a0fd",
+    "web/src/components/answer/kit.tsx": "3b59a7c9ee60e0a192e7215c16eff0270a290227fdf7f6ec681ef04c84080fe9",
+    "web/src/components/ui.tsx": "e78989d40b9050e2d0418385c31b86a0364f1d1c3a190863a4003a9c5bd65705",
+    "web/src/features/images/GeneratedImages.tsx": "79eb212c90cb905fdb83728acbefc241941f8897301b2c7af060a8f9a3d8d060",
+    "web/src/features/markup/ImageMarkup.tsx": "5cfae26d749cb2c57065b664beae9e569321299808744de41096933cf68ab2ca",
+    "web/src/features/markup/MarkupSheet.tsx": "2a9716a0646401b9468e5db81f78a7d89dcb100e3f1ad8b26348740e3064288d",
+    "web/src/features/markup/compose.ts": "a905eabd0020edb7eb0bf9440115e6cd51a7cf5a460d61e257bb4b8d6139a193",
+    "web/src/features/markup/image.ts": "8aa9169f32f7014b70bd4471aa20ff2c865909065bba5164c44278d5de05b72f",
+    "web/src/features/markup/markup-test.ts": "4db191f4734920ffae98efc88002f532b7ec47710d2a0d84329129ba83c994a7",
+    "web/src/features/markup/useMarkup.ts": "e2659e20cbc6bd98c05072e7397bc2920b2d6b4333f28d0272d087bab6646c0f",
+    "web/src/features/session/Composer.tsx": "4058b8f13f42fa0fec362291e15e3bc5df6ab9ff03cabe125c26dd29e31afadb",
+    "web/src/features/session/QueueList.tsx": "c1a2aca6ab75f3da00edf7e4a9cfd1fe7820d50e89adbb2a95554b9e14df2ad9",
+    "web/src/features/session/items.tsx": "91743033fe1bdbe33b057c53a6322e17b2fb9cd0906aeaba981f1e0a59c033ae",
+    "web/src/features/shots/Review.tsx": "c61095c63941b6c1ae1413e1fd37e327ac9b09db4f2ce780b51244d5ce1fae7e",
+    "web/src/lib/featureEvents-test.ts": "f4244ed9cbe5b6dbf93d0ce081bd3460128b945f7457dc7faf011d50f4407def",
+    "web/src/lib/featureEvents.ts": "0723c54bfae5e92b747daa4b4d7e391616db2c12e9afe90755056f0af4c61d54"
+  },
+  "readScope": [
+    "Complete original runtime and tests including281-line editor, viewer/attachment/screenshot glue and markup hook refactor",
+    "README/features and both English guide topics plus seven translations",
+    "Seven new translation keys per language: no existing values changed, nonempty strings and placeholders verified",
+    "Catalog addition and one new vector; model unchanged; no binary or dependency changes"
+  ],
+  "decision": "Retain shared image-copy markup with original-session draft targeting, bounded PNG rendering, independent numbered comments and atomic existing upload limits. Feedback includes files and therefore follows the add-to-draft branch, preserving explicit sending. Viewer/canvas failures keep the draft operation unsuccessful; no original-file write, native permission, native command or server endpoint is added.",
+  "boundaries": [
+    "PNG render width/height/area bounded",
+    "Captured session key and composer key gate prevent redirecting feedback after navigation",
+    "Existing25MiB/eight-uploaded-image limits and busy/locked rejection retained",
+    "Pointer cancellation and mounted-state guards retained",
+    "Source descriptions tell screenshot tools about feedback without adding runtime actions"
+  ],
+  "candidateDifferences": "Runtime matches pinned upstream candidate; catalog image row unchanged while other existing fork catalog entries differ.",
+  "evidence": {
+    "affectedCheck": "/tmp/hydor-check-71pnxo3g/run.log",
+    "types": true,
+    "suites": 5
+  },
+  "remaining": [
+    "Actual packaged WebKit draw/zoom/canvas-to-PNG-to-draft workflow",
+    "Touch/keyboard/screenshot visual matrix and physical iPad acceptance",
+    "Remaining source/distribution/platform/provider/handoff gates"
+  ],
+  "installedAppOrDataChanged": false
+}
