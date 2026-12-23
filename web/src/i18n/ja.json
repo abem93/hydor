@@ -34962,5 +34962,6 @@
   "Extension review is busy": "拡張機能の確認処理は混み合っています",
   "This extension needs a supported Manifest V3 version": "この拡張機能には対応する Manifest V3 バージョンが必要です",
   "The approved extension changed; review it again": "承認した拡張機能が変更されました。もう一度確認してください",
-  "Secure network isolation is not available on this architecture": "このアーキテクチャでは安全なネットワーク隔離を利用できません"
+  "Secure network isolation is not available on this architecture": "このアーキテクチャでは安全なネットワーク隔離を利用できません",
+  "Hydor could not create a private connection for this session": "Hydorはこのセッションの非公開の接続を作成できませんでした"
 }

@@ -60,7 +60,8 @@ export class LineSplitter {
 }
 
 /**
- * Where a runner listens. On Linux and macOS: a Unix socket, `sock` in its folder, which only you may open. On
+ * Where a runner listens. On Linux and macOS: a private Unix socket, normally `sock` in its folder. Long paths use
+ * a private temporary socket and a keyed address record in the run folder. On
  * Windows: a named pipe with a random name; `sock` in its folder is then a file that holds that name and a key, which
  * a client sends first ({ op: 'auth' }) before it hears anything, since a pipe cannot be kept to its owner the way the
  * socket's file is (your data folder can).
@@ -70,14 +71,40 @@ export interface RunnerAddress {
   key?: string;
 }
 
-/** The address a runner in `dir` listens at, once it does (null before). */
-export function readAddress(dir: string, fs: typeof import('node:fs'), path: typeof import('node:path')): RunnerAddress | null {
-  const file = path.join(dir, 'sock');
-  if (process.platform !== 'win32') return fs.existsSync(file) ? { path: file } : null;
-  try {
-    const a = JSON.parse(fs.readFileSync(file, 'utf8')) as RunnerAddress;
-    return typeof a?.path === 'string' && typeof a.key === 'string' ? a : null;
-  } catch {
-    return null;
+/** Portable native pathname limits documented by Node; Windows uses its named-pipe transport. */
+export const UNIX_SOCKET_PATH_BYTES=process.platform==='linux'?107:103;
+
+/** A shared writable base must be owned by the system/person and protect children with its sticky bit. */
+export function privateRunnerTmp(fs:typeof import('node:fs')):string {
+ const uid=process.getuid?.(),base=fs.realpathSync('/tmp'),st=fs.lstatSync(base);
+ if(uid===undefined||!st.isDirectory()||st.isSymbolicLink()||(st.uid!==0&&st.uid!==uid)||((st.mode&0o022)!==0&&(st.mode&0o1000)===0))
+  throw new Error('Hydor could not create a private connection for this session');
+ return base;
+}
+
+/** The original short Unix socket, or a bounded private address record after its endpoint is listening. */
+export function readAddress(dir:string,fs:typeof import('node:fs'),path:typeof import('node:path')):RunnerAddress|null {
+ const file=path.join(dir,'sock');let fd:number|undefined;
+ try{
+  const entry=fs.lstatSync(file);
+  if(process.platform!=='win32'&&entry.isSocket())return Buffer.byteLength(file)<=UNIX_SOCKET_PATH_BYTES?{path:file}:null;
+  if(!entry.isFile()||entry.isSymbolicLink())return null;
+  fd=fs.openSync(file,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW??0));
+  const st=fs.fstatSync(fd);
+  if(!st.isFile()||st.size>1024)return null;
+  if(process.platform!=='win32'&&(st.uid!==process.getuid?.()||(st.mode&0o077)!==0))return null;
+  const bytes=Buffer.alloc(1025),length=fs.readSync(fd,bytes,0,bytes.length,0);
+  if(length>1024)return null;
+  const value:unknown=JSON.parse(bytes.subarray(0,length).toString('utf8'));
+  if(!value||typeof value!=='object'||!('path' in value)||typeof value.path!=='string'||!('key' in value)||typeof value.key!=='string')return null;
+  if(process.platform!=='win32'){
+   if(!/^[0-9a-f]{48}$/.test(value.key)||Buffer.byteLength(value.path)>UNIX_SOCKET_PATH_BYTES)return null;
+   const parent=path.dirname(value.path),base=privateRunnerTmp(fs);
+   if(path.dirname(parent)!==base||!/^hydor-runner-[A-Za-z0-9_-]{6,32}$/.test(path.basename(parent))||value.path!==path.join(parent,'sock'))return null;
+   const folder=fs.lstatSync(parent),socket=fs.lstatSync(value.path),uid=process.getuid?.();
+   if(!folder.isDirectory()||folder.isSymbolicLink()||folder.uid!==uid||(folder.mode&0o077)!==0||!socket.isSocket()||socket.uid!==uid||(socket.mode&0o077)!==0)return null;
   }
+  return {path:value.path,key:value.key};
+ }catch{return null;}
+ finally{if(fd!==undefined)fs.closeSync(fd);}
 }

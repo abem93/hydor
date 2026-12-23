@@ -6,6 +6,8 @@ When a completed turn’s transcript arrives late, its answer and completed stat
 
 A session is one conversation with an agent, in one folder: you say what you want, the agent works, and you follow along, approve what it wants to do and steer it. This topic covers everything about sessions: the start page and its options, what you see while an agent works, messaging it mid-turn, and everything in a session's menu, from forking and goals to worktrees and sharing.
 
+Hydor keeps running sessions reachable even when your data folder has a long path. Your conversation history stays in that folder. For these long paths on macOS and Linux, starting a session requires a private temporary connection; if Hydor cannot create it, the session reports an error before starting any work.
+
 ![A session at work: the agent’s steps and replies, and a card asking to run a command](images/sessions.webp)
 
 ## Start a session
@@ -1423,3 +1425,5 @@ Open this session’s **Terminal** or **Browser** to work beside its conversatio
 A session remains working while its program has unfinished command items, even between replies. Those commands count as background work, including when the session is a child of another session. Completed commands stop counting; an exited or failed program is not kept working by stale command counts.
 
 - Why is my session still working after the agent replied?
+
+- "Why could this session not create a private connection?"

@@ -14,6 +14,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { encodeFrame, FrameDecoder, FRAME_CONTROL, FRAME_STDERR, FRAME_STDOUT } from './frames.ts';
 import { launch } from '../platform.ts';
+import { runnerEndpoint,type RunnerEndpoint } from './address.ts';
 
 const runDir = process.argv[2];
 if (!runDir) {
@@ -32,7 +33,13 @@ const spec = JSON.parse(fs.readFileSync(path.join(runDir, 'spec.json'), 'utf8'))
 const WIN = process.platform === 'win32';
 /** The file that says where this runner listens: the socket itself, or on Windows the pipe's name and key. */
 const sockPath = path.join(runDir, 'sock');
-const address: { path: string; key?: string } = WIN ? { path: `\\\\.\\pipe\\hydor-runner-${crypto.randomBytes(12).toString('hex')}`, key: crypto.randomBytes(24).toString('hex') } : { path: sockPath };
+let endpoint:RunnerEndpoint;
+try{endpoint=runnerEndpoint(runDir);}
+catch(e){
+ fs.writeFileSync(path.join(runDir,'exit.json'),JSON.stringify({code:null,signal:null,error:(e as Error).message,at:Date.now()}),{mode:0o600});
+ process.exit(1);
+}
+const address=endpoint.address;
 const MAX_STDERR = 8 * 1024 * 1024;
 
 const outFd = fs.openSync(path.join(runDir, 'out.log'), 'a');
@@ -58,6 +65,8 @@ const child = spawn(program.cmd, program.args, {
 
 const startedAt = Date.now();
 const clients = new Set<net.Socket>();
+const peers = new Set<net.Socket>();
+let startupError:string|undefined;
 let exited = false;
 
 function writeState(extra: Record<string, unknown> = {}) {
@@ -96,7 +105,7 @@ child.on('error', (err) => {
   finish(null, null, err.message);
 });
 
-child.on('close', (code, signal) => finish(code, signal));
+child.on('close', (code, signal) => finish(code, signal,startupError));
 
 let stopTimers: NodeJS.Timeout[] = [];
 
@@ -128,18 +137,18 @@ function finish(code: number | null, signal: NodeJS.Signals | null, error?: stri
     // Its folder is gone (below): nobody is left to read it.
   }
   broadcast(encodeFrame(FRAME_CONTROL, JSON.stringify({ op: 'exit', ...info })));
-  for (const c of clients) c.end();
-  server.close();
-  try {
-    fs.rmSync(sockPath, { force: true });
-  } catch {}
+  for (const c of peers) { if(clients.has(c))c.end();else c.destroy(); }
+  try{server.close(()=>endpoint.cleanup());}catch{endpoint.cleanup();}
+  if(!WIN&&endpoint.record)setTimeout(()=>{for(const c of peers)c.destroy();},200);
+  // Retain an inactive fallback record with exit.json; never unlink a replacement record.
+  if(WIN||!endpoint.record)try{fs.rmSync(sockPath,{force:true});}catch{}
   setTimeout(() => process.exit(0), 300);
 }
 
 const server = net.createServer((sock) => {
+  peers.add(sock);
   const decoder = new FrameDecoder();
-  // A client hears the agent once it is known: at once on a Unix socket (only you can open it), on Windows after it
-  // sends the key from the address file.
+  // Legacy short sockets use their private folder; recorded endpoints require the existing key handshake.
   let known = false;
   const welcome = () => {
     known = true;
@@ -157,7 +166,7 @@ const server = net.createServer((sock) => {
         return;
       }
       if (!known) {
-        const ok = msg.op === 'auth' && typeof msg.key === 'string' && msg.key.length === address.key!.length && crypto.timingSafeEqual(Buffer.from(msg.key), Buffer.from(address.key!));
+        const ok = msg.op === 'auth' && typeof msg.key === 'string' && /^[0-9a-f]{48}$/.test(msg.key) && crypto.timingSafeEqual(Buffer.from(msg.key), Buffer.from(address.key!));
         if (ok) welcome();
         else sock.destroy();
         return;
@@ -167,9 +176,11 @@ const server = net.createServer((sock) => {
       else if (msg.op === 'stop') stop(msg.graceMs);
     });
   });
-  sock.on('close', () => clients.delete(sock));
+  sock.on('close', () => {clients.delete(sock);peers.delete(sock);});
   sock.on('error', () => clients.delete(sock));
 });
+
+server.on('error',error=>{startupError=error.message;stop(0);});
 
 process.on('SIGTERM', () => stop(2000));
 process.on('SIGINT', () => stop(2000));
@@ -189,13 +200,13 @@ try {
   fs.rmSync(sockPath, { force: true });
 } catch {}
 server.listen(address.path, () => {
-  if (WIN) {
-    // Written whole, then put in place: a client never reads half of it.
-    fs.writeFileSync(`${sockPath}.tmp`, JSON.stringify(address), { mode: 0o600 });
-    fs.renameSync(`${sockPath}.tmp`, sockPath);
-    return;
-  }
-  try {
-    fs.chmodSync(sockPath, 0o600);
-  } catch {}
+  try{
+    if(endpoint.record){
+      if(!WIN)fs.chmodSync(address.path,0o600);
+      fs.writeFileSync(`${sockPath}.tmp`,JSON.stringify(address),{mode:0o600,...(!WIN?{flag:'wx'}:{})});
+      fs.renameSync(`${sockPath}.tmp`,sockPath);
+    }else{
+      fs.chmodSync(sockPath,0o600);
+    }
+  }catch(e){startupError=(e as Error).message;stop(0);}
 });

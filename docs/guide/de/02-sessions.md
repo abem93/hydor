@@ -6,6 +6,8 @@ Wenn das Protokoll eines abgeschlossenen Durchgangs verspätet eintrifft, ersche
 
 Eine Sitzung ist eine Unterhaltung mit einem Agenten in einem Ordner: Du sagst, was du möchtest, der Agent arbeitet, und du verfolgst mit, genehmigst, was er tun will, und steuerst ihn. Dieses Thema behandelt alles rund um Sitzungen: die Startseite und ihre Optionen, was du siehst, während ein Agent arbeitet, Nachrichten mitten in einer Runde und alles im Menü einer Sitzung, vom Forken und von Zielen bis zu Worktrees und zum Teilen.
 
+Hydor hält laufende Sitzungen auch dann erreichbar, wenn dein Datenordner einen langen Pfad hat. Der Verlauf deiner Unterhaltung bleibt in diesem Ordner. Bei solchen langen Pfaden braucht der Start einer Sitzung unter macOS und Linux eine private temporäre Verbindung. Kann Hydor sie nicht anlegen, meldet die Sitzung einen Fehler, bevor die Arbeit beginnt.
+
 ![Eine Sitzung bei der Arbeit: die Schritte und Antworten des Agenten und eine Karte, die darum bittet, einen Befehl auszuführen](images/sessions.webp)
 
 ## Eine Sitzung starten
@@ -1423,3 +1425,5 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 Eine Sitzung arbeitet weiter, solange ihr Programm noch nicht abgeschlossene Befehle hat, auch zwischen Antworten. Diese Befehle zählen als Hintergrundarbeit, auch in einer untergeordneten Sitzung. Abgeschlossene Befehle zählen nicht mehr. Veraltete Befehlszahlen halten ein beendetes oder fehlgeschlagenes Programm nicht aktiv.
 
 - Warum arbeitet meine Sitzung noch, nachdem der Agent geantwortet hat?
+
+- "Warum konnte diese Sitzung keine private Verbindung anlegen?"

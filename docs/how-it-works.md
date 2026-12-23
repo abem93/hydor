@@ -30,7 +30,7 @@ flowchart TD
   - The live stream only adds what is not written yet: text as it streams, commands still running, approvals.
 - **Agents outlive the server.** Each live agent runs under a detached runner that holds its input and output and logs
   everything. Restart or upgrade the server and it reconnects, replaying what it missed.
-  - The server talks to a runner over a Unix socket only you can open.
+  - The server talks to a runner over a Unix socket only you can open. Long data paths use a fresh private temporary directory and the existing key handshake; a private address record stays in the run folder. History and logs stay in the configured data folder.
   - On Windows the runner listens on a named pipe, which hears nothing from a client until it gives the key written in
     your data folder.
   - A runner whose folder is deleted while its agent runs (the data folder of a copy of the app, removed) stops the

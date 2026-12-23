@@ -6,6 +6,8 @@ Si le journal d’un tour terminé arrive en retard, sa réponse et son état te
 
 Une session est une conversation avec un agent, dans un dossier : vous dites ce que vous voulez, l’agent travaille, et vous suivez le déroulement, approuvez ce qu’il veut faire et le guidez. Cette rubrique couvre tout ce qui concerne les sessions : la page de démarrage et ses options, ce que vous voyez pendant que l’agent travaille, comment lui écrire en cours de tour, et tout ce que contient le menu d’une session, du fork aux objectifs, des worktrees au partage.
 
+Hydor garde les sessions en cours accessibles même si le chemin de votre dossier de données est long. L’historique de votre conversation reste dans ce dossier. Pour ces longs chemins sous macOS et Linux, le démarrage d’une session nécessite une connexion temporaire privée ; si Hydor ne peut pas la créer, la session signale une erreur avant de commencer le travail.
+
 ![Une session au travail : les étapes et les réponses de l’agent, et une carte demandant d’exécuter une commande](images/sessions.webp)
 
 ## Démarrer une session
@@ -1423,3 +1425,5 @@ Ouvrez le **Terminal** ou le **Navigateur** de cette session pour travailler à 
 Une session continue de travailler tant que son programme a des commandes inachevées, même entre deux réponses. Ces commandes comptent comme travail en arrière-plan, y compris dans une session enfant. Les commandes terminées ne comptent plus ; un ancien décompte ne maintient pas actif un programme arrêté ou en échec.
 
 - Pourquoi ma session travaille-t-elle encore après la réponse de l’agent ?
+
+- "Pourquoi cette session n’a-t-elle pas pu créer une connexion privée ?"

@@ -147,6 +147,8 @@ learning itself.
 
 ![Settings → Memory: what agents remember about you and your projects](guide/images/memory.webp)
 
+Long `DATA_DIR` paths are supported for session runners on macOS and Linux. Their history and logs stay in the data folder. Connections that exceed the native socket path limit use a private directory beneath the canonical system `/tmp`, independent of `TMPDIR`. That temporary base must be available and protect private child directories; startup refuses to launch work otherwise. Normal session shutdown removes the private endpoint.
+
 In `DATA_DIR`:
 
 | What | Where |

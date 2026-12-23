@@ -6,6 +6,8 @@ Se o registro de um turno concluído chegar atrasado, a resposta e o estado de c
 
 Uma sessão é uma conversa com um agente, em uma pasta: você diz o que quer, o agente trabalha, e você acompanha, aprova o que ele quer fazer e o orienta. Este tópico cobre tudo sobre sessões: a página inicial e suas opções, o que você vê enquanto um agente trabalha, como enviar mensagens a ele no meio de uma vez, e tudo o que há no menu de uma sessão, de bifurcar e objetivos a worktrees e compartilhamento.
 
+O Hydor mantém as sessões em andamento acessíveis mesmo quando sua pasta de dados tem um caminho longo. O histórico da conversa permanece nessa pasta. Com esses caminhos longos no macOS e no Linux, iniciar uma sessão exige uma conexão temporária privada; se o Hydor não conseguir criá-la, a sessão mostra um erro antes de começar o trabalho.
+
 ![Uma sessão em andamento: os passos e as respostas do agente, e um cartão pedindo para executar um comando](images/sessions.webp)
 
 ## Começar uma sessão
@@ -1423,3 +1425,5 @@ Abra o **Terminal** ou o **Navegador** desta sessão para trabalhar ao lado da c
 Uma sessão continua trabalhando enquanto seu programa tiver comandos inacabados, mesmo entre respostas. Esses comandos contam como trabalho em segundo plano, inclusive em sessões filhas. Comandos concluídos deixam de contar; contagens antigas não mantêm ativo um programa encerrado ou com falha.
 
 - Por que minha sessão continua trabalhando depois que o agente respondeu?
+
+- "Por que esta sessão não conseguiu criar uma conexão privada?"

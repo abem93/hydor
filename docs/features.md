@@ -3854,3 +3854,5 @@ A session remains working while its program has unfinished command items, even b
 When you enter another address after a page has loaded, the loaded page stays in your history even if its display update was still pending. Private tabs still keep no history.
 
 Linux confidential and restricted-account commands block local Unix-socket brokers in addition to IP networking. Private child-process pipes remain available. File access still follows the selected permissions mode; separate programs may react to writable files.
+
+Running sessions remain reachable when their data-folder paths exceed native Unix socket limits. Their history stays in the configured data folder; macOS and Linux use a private temporary connection for those runs and refuse startup if it cannot be prepared.

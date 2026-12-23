@@ -6,6 +6,8 @@ Si el registro de un turno terminado llega tarde, la respuesta y su estado de fi
 
 Una sesión es una conversación con un agente, en una carpeta: tú dices lo que quieres, el agente trabaja y tú lo sigues, apruebas lo que quiere hacer y lo guías. Este tema cubre todo lo relacionado con las sesiones: la página de inicio y sus opciones, lo que ves mientras un agente trabaja, cómo enviarle mensajes a mitad de un turno y todo lo que hay en el menú de una sesión, desde bifurcar y los objetivos hasta los worktrees y compartir.
 
+Hydor mantiene accesibles las sesiones en curso aunque tu carpeta de datos tenga una ruta larga. El historial de tu conversación permanece en esa carpeta. Con estas rutas largas en macOS y Linux, iniciar una sesión requiere una conexión temporal privada; si Hydor no puede crearla, la sesión muestra un error antes de empezar a trabajar.
+
 ![Una sesión en marcha: los pasos y respuestas del agente, y una tarjeta que pide ejecutar un comando](images/sessions.webp)
 
 ## Empezar una sesión
@@ -1423,3 +1425,5 @@ Abre el **Terminal** o el **Navegador** de esta sesión para trabajar junto a su
 Una sesión sigue trabajando mientras su programa tenga comandos sin terminar, incluso entre respuestas. Esos comandos cuentan como trabajo en segundo plano, también en sesiones secundarias. Los comandos completados dejan de contar; los recuentos antiguos no mantienen activo un programa que ha terminado o fallado.
 
 - ¿Por qué mi sesión sigue trabajando después de que el agente haya respondido?
+
+- "¿Por qué esta sesión no pudo crear una conexión privada?"

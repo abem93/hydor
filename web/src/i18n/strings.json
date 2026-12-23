@@ -13258,6 +13258,7 @@
 "Hydor checks it first. If anything goes wrong, what people use now stays as it is.":"web/src/features/webapps/simple/OnlineView.tsx",
 "Hydor closes and opens again by itself in a moment. Running agents carry on.":"web/src/components/UpdateScreen.tsx",
 "Hydor connects and shows what the machine says it is. Nothing is recorded until you say it is the right one.":"web/src/features/webapps/Launch.tsx",
+"Hydor could not create a private connection for this session":"server/runner/frames.ts",
 "Hydor could not look at it":"shared/weekly-words.ts",
 "Hydor could not make your server safe, so it has not taken it":"web/src/features/webapps/simple/OnlineView.tsx",
 "Hydor could not reach {0} to check it for 3 days":"server/jobs/slurm.ts",

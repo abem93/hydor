@@ -34961,5 +34961,6 @@
   "Extension review is busy": "La vérification de l’extension est occupée",
   "This extension needs a supported Manifest V3 version": "Cette extension nécessite une version prise en charge de Manifest V3",
   "The approved extension changed; review it again": "L’extension approuvée a changé ; vérifiez-la à nouveau",
-  "Secure network isolation is not available on this architecture": "L’isolation réseau sécurisée n’est pas disponible sur cette architecture"
+  "Secure network isolation is not available on this architecture": "L’isolation réseau sécurisée n’est pas disponible sur cette architecture",
+  "Hydor could not create a private connection for this session": "Hydor n’a pas pu créer de connexion privée pour cette session"
 }

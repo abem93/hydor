@@ -600,3 +600,5 @@ When you enter another address after a page has loaded, the loaded page stays in
 Weekly reports and lab notebooks include worktrees when a project uses a linked folder; original working paths remain visible.
 
 Agent command reports honor their output limits including headers and filenames, with valid Unicode when text is shortened.
+
+Running sessions remain reachable when their data-folder paths exceed native Unix socket limits. Their history stays in the configured data folder; macOS and Linux use a private temporary connection for those runs and refuse startup if it cannot be prepared.
