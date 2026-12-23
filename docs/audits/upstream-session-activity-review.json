@@ -32,9 +32,10 @@
     "suites": 12
   },
   "remaining": [
-    "Actual packaged queue/work panel interaction, edit preservation, menu keyboard and drag coverage",
+    "Actual packaged background-work panels, unsaved attachment preservation, menu keyboard and drag coverage",
     "Physical iPad/touch and screenshot matrix",
     "Other upstream/runtime/distribution/provider/handoff gates"
   ],
-  "installedAppOrDataChanged": false
+  "installedAppOrDataChanged": false,
+  "nativeAcceptance": "docs/audits/native-queue-controls.json"
 }

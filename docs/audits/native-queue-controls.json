@@ -1,0 +1,39 @@
+{
+  "status": "native-paused-queue-controls-verified",
+  "packageSource": {
+    "base": "2d10375aa12b84fdbfb77946e30b1259d75215d2",
+    "modified": false,
+    "archive": "source.tar.gz",
+    "sha256": "c339485e81065ca4dc7c9dbbf7ea4d00fc3987895747fc705307ce8ba3f27c9a"
+  },
+  "proof": "/private/tmp/hydor-native-agent-HscK8g/proof.json",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/native-queue-2d10375a",
+  "requestedWindowSize": [
+    768,
+    480
+  ],
+  "checks": [
+    "Folded queue and next-message preview",
+    "Unsaved text remains when editor folds and reopens; saved edit reaches server",
+    "Send now sends one while second message remains held",
+    "Reload retains held message; explicit Resume queue completes it",
+    "Independent scratch backend/profiles and generated provider protocol responses; Keychain disabled; live8790 listener unchanged"
+  ],
+  "sourceFiles": {
+    "tauri-client/tests/native-queue.mjs": "ec7ebb726d7fde8d06766b23d9e5f37a23ee143218c7c1e92bfef9dd2f01b27f",
+    "tauri-client/tests/queue-proof.js": "3e507fe24871a72e459174fb00e978dd7b2c1517ac290f6dddd4769f61862325"
+  },
+  "affectedCheck": "/tmp/hydor-check-fvjazpnt/run.log",
+  "suites": 6,
+  "notEstablished": [
+    "Drag/pointer gestures or physical iPad",
+    "Unsaved attachment preservation",
+    "Background-work menu and every keyboard interaction"
+  ],
+  "fixtureCorrections": [
+    "Queue metadata belongs in session detail summary",
+    "After Stop the runner may be absent, so live is null"
+  ],
+  "installedApplicationChanged": false,
+  "liveDataChanged": false
+}
