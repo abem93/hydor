@@ -48,7 +48,15 @@
   ],
   "actualChromium": "Automatic hidden-target attachment, concurrent normal page separation, generated HttpOnly cookie continuity, capacity and cancellation cleanup; user document unchanged.",
   "privateHostFixture": "Exercises actual Chromium host wiring without a process, real profile, native permission or Keychain.",
-  "linuxCheck": "pending clean committed source",
+  "linuxCheck": {
+    "sourceCommit": "8a35792ae147f90fd5c230d8bbdcd914db3891ed",
+    "build": true,
+    "types": true,
+    "browserSuitesPassed": 106,
+    "explicitLocalSelftestIncluded": true,
+    "proof": "/tmp/hydor-qa-disk/hydor-managed-targets-xqt6gymb/proof.json",
+    "log": "/tmp/hydor-qa-disk/hydor-managed-targets-xqt6gymb/run.log"
+  },
   "nativePackagedAcceptance": false,
   "apiRoutesAdded": false,
   "nativePermissionsAdded": false,
@@ -62,5 +70,8 @@
     "Existing scanner/prober/route and rendered UI integration",
     "Exact-package acceptance and wider safety/upstream review",
     "Physical/provider/iPad and complete human recovery/idle handoff"
-  ]
+  ],
+  "verifiedSourceCommit": "8a35792ae147f90fd5c230d8bbdcd914db3891ed",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/managed-targets-8a35792a",
+  "checksummedArtifacts": 23
 }
