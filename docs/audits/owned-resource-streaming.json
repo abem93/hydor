@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "baseCommit": "eaf0a407d9cc38edc2ea8e41d968b5eaf6e10189",
+  "sourceFiles": {
+    "server/browser/owned-resource-request.ts": "a383e3b6517bf43947f1f1f5527b15ebf725d1408dfa219aa225f65bd0cea8ba",
+    "server/browser/owned-resource-request-test.ts": "afeb97bd3ff2bdcd7dcc79d543cb822de75e232ce1d53db90fdba9550b6cfac9",
+    "server/browser/owned-resource-chromium-test.ts": "72c198a03a8e1390828bebe970c56aa7ec0a7ba11a94ffa1e294f0aaf637ea7f"
+  },
+  "experiment": {
+    "proof": "/tmp/hydor-grab-stream-spike-8EH6Lp/proof.json",
+    "browser": "Chrome/159.0.8154.113",
+    "generatedFileBytes": 10485760,
+    "networkResourceHeadersMs": 6998,
+    "fetchStreamHeadersMs": 27,
+    "fetchStreamSentBytes": 65536,
+    "keychainUsed": false
+  },
+  "verifiedCorrections": [
+    {
+      "beforeLog": "/tmp/hydor-check-avldcva0/run.log",
+      "problem": "An empty, non-EOF IO chunk left the body read unsettled.",
+      "correction": "Read through a bounded run of empty chunks and fail after eight."
+    },
+    {
+      "beforeLog": "/tmp/hydor-check-0gcqibba/run.log",
+      "problem": "Range request arrived as a full200 response.",
+      "correction": "Enable Network on the leased target before setting its request headers."
+    }
+  ],
+  "macCheck": {
+    "types": true,
+    "browserSuitesPassed": 102,
+    "log": "/tmp/hydor-check-crgiwm7r/run.log",
+    "explicitLocalBrowserSelftestIncluded": true,
+    "sourceChecked": "The three new source/test file hashes above; no application route calls the adapter."
+  },
+  "actualChromiumAssertions": [
+    "Cookie-authenticated generated GET without cookie APIs or credential headers",
+    "Headers before the seven-second10MB file finishes; cancel before512KiB",
+    "HEAD and resumed Range/If-Range attachment bytes",
+    "Redirect authorization before network delivery, bounded redirect loop and401 response",
+    "No execution of downloaded HTML or frames; abort and complete target cleanup"
+  ],
+  "transportUnitAssertions": [
+    "HTTP(S), GET/HEAD and fixed-header validation",
+    "Authorization refusal before request delivery",
+    "No prefetch, bounded chunks and empty-read count",
+    "Abort/cancel, native navigation timeout after headers and cleanup errors",
+    "Cookie response header suppression"
+  ],
+  "nativePackagedAcceptance": false,
+  "linuxAcceptance": "pending",
+  "productionRoutesConnected": false,
+  "completeDownloadFeature": false,
+  "dependencyLocksChanged": false,
+  "realDataCopied": false,
+  "installedApplicationChanged": false,
+  "liveHandoff": false,
+  "remaining": [
+    "Bounded managed hidden-target ownership and browser shutdown integration",
+    "Job-engine pause/resume/cancel/restart and macOS download marking",
+    "Reuse the existing scanner/prober, filters, scheduler and routes with private/user-control fences",
+    "Rendered download UI and exact-package native acceptance",
+    "Wider source-security, physical/provider/iPad and human recovery/idle handoff gates"
+  ]
+}
