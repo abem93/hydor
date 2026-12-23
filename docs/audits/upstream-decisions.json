@@ -370,6 +370,52 @@
         "Generated tests do not establish real-provider synthesis or physical/platform acceptance",
         "Not whole-source, distribution or installation clearance"
       ]
+    },
+    {
+      "commit": "22b339bc53cfa6f4c234e61a824544f37969c888",
+      "disposition": "retain-with-existing-defense",
+      "scope": [
+        "README.md",
+        "docs/features.md",
+        "docs/guide/10-apps.md",
+        "docs/guide/90-api.md",
+        "docs/guide/de/10-apps.md",
+        "docs/guide/el/10-apps.md",
+        "docs/guide/es/10-apps.md",
+        "docs/guide/fr/10-apps.md",
+        "docs/guide/ja/10-apps.md",
+        "docs/guide/pt/10-apps.md",
+        "docs/guide/zh/10-apps.md",
+        "plugins/podcast-studio/README.md",
+        "server/apps/flow-test.ts",
+        "server/apps/flow.ts",
+        "server/apps/index.ts",
+        "server/apps/podcast-sources-test.ts",
+        "server/apps/schema.ts",
+        "server/apps/source-notes-test.ts",
+        "server/apps/source-notes.ts",
+        "server/apps/templates-audio.ts",
+        "server/documents/folder.ts",
+        "server/find/shipped-vectors.json",
+        "web/src/features/apps/AppPage.tsx",
+        "web/src/i18n/de.json",
+        "web/src/i18n/el.json",
+        "web/src/i18n/es.json",
+        "web/src/i18n/fr.json",
+        "web/src/i18n/ja.json",
+        "web/src/i18n/pt.json",
+        "web/src/i18n/strings.json",
+        "web/src/i18n/zh.json"
+      ],
+      "reason": "Retain shared local size preview without model calls and optional per-file notes for an explicitly named tool-free writer. Complete chunks and whitespace/Unicode boundaries are retained; oversized replies retry once, failed whole sources are reported, final writer size is checked. Keep shared-project/public-run refusal, human audio review, cancellation propagation and serialized preparation under spending caps.",
+      "evidence": [
+        "docs/audits/upstream-source-notes-review.json",
+        "/tmp/hydor-check-qc5qnxs2/run.log"
+      ],
+      "remaining": [
+        "Actual helper-provider billing and synthesis are not established by generated tests",
+        "Remaining source/native/browser/platform/distribution/handoff gates"
+      ]
     }
   ]
 }

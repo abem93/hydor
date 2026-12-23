@@ -2472,9 +2472,11 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-with-existing-source-identity-defense",
+      "evidence": [
+        "docs/audits/upstream-source-notes-review.json"
+      ],
+      "reason": "Retain shared local size preview without model calls and optional per-file notes for an explicitly named tool-free writer. Complete chunks and whitespace/Unicode boundaries are retained; oversized replies retry once, failed whole sources are reported, final writer size is checked. Keep shared-project/public-run refusal, human audio review, cancellation propagation and serialized preparation under spending caps."
     },
     {
       "commit": "4cf8e484d5e0467e12aa30e8526a86905fa3bf40",
@@ -2716,5 +2718,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 22
+  "runtimeCommitReviewsRemaining": 21
 }

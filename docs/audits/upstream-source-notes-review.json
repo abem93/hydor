@@ -1,0 +1,42 @@
+{
+  "status": "reviewed-retain-with-existing-source-identity-defense",
+  "sourceBase": "9bb9a47fc8c92580cdec94774e6984e24ebce480",
+  "upstreamCommit": "22b339bc53cfa6f4c234e61a824544f37969c888",
+  "sourceFiles": {
+    "server/apps/flow-test.ts": "ae9fe4f104bd60bc88da454cb92cd48fcae15c083dd58db4475ee64dad5e2b9a",
+    "server/apps/flow.ts": "d8ad9202b41d0169fec3e88c1f8a986977d58ad588c06753864141a3e43586dd",
+    "server/apps/index.ts": "83124a743acd53e59a1520dfc69338e51f39cc89a42f0b20847db36a6205c6db",
+    "server/apps/podcast-sources-test.ts": "5fc61b182f5f201ce86ade4ab07bdc394303cd895fda35d47349c0951fbd9f0b",
+    "server/apps/schema.ts": "b5f987e75d5362b62e4f88b8fcdc90d33d9f1d224877390662a11da826af70a0",
+    "server/apps/source-notes-test.ts": "50b0d1fddafac3769104135e0a51800587964c353ae4840e6bd6424b926cc2bc",
+    "server/apps/source-notes.ts": "a1ab51c1016bf28bd3c2ccb1388421d73b49863363a8826698159ba5ec9d2047",
+    "server/apps/templates-audio.ts": "14f520210d8ef763c51598243aa12993f1a176e222e77d4aacb4f6cff457897c",
+    "server/documents/folder.ts": "4dabd5ca1c8d863a4f2e167c07981ff01e214078550947768a63b771def9d8a8",
+    "web/src/features/apps/AppPage.tsx": "fa62800b97e3acec346d46e1432b3a106427655dc9f4c5e00d96d29d99737257"
+  },
+  "readScope": [
+    "Complete original runtime and tests plus current helper/cost/cancellation paths",
+    "README/features/plugin docs and English/seven translated guide changes",
+    "Exact changed API spans and new preview route description",
+    "Eight new UI strings per language; existing strings unchanged; placeholder structure verified",
+    "One shipped vector removed/added; embedding model unchanged; no binary/dependency changes"
+  ],
+  "decision": "Retain shared local size preview without model calls and optional per-file notes for an explicitly named tool-free writer. Complete chunks and whitespace/Unicode boundaries are retained; oversized replies retry once, failed whole sources are reported, final writer size is checked. Keep shared-project/public-run refusal, human audio review, cancellation propagation and serialized preparation under spending caps.",
+  "candidateDifferences": [
+    "Folder reader retains the verified file/root identity defense",
+    "App builder note documents existing Linux bubblewrap and Python address-space requirements; preview route unchanged"
+  ],
+  "evidence": {
+    "macCurrent": "/tmp/hydor-check-qc5qnxs2/run.log",
+    "types": true,
+    "suites": 5,
+    "linuxFlow": "/tmp/hydor-qa-disk/hydor-folder-identity-psxdcz17/proof.json",
+    "linuxReuseVerified": "Relevant flow, folder, source-notes, preview route, template and form files are unchanged since that accepted source.",
+    "fullDefaultCheckpoint": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d:792/792; source scope remains separate"
+  },
+  "remaining": [
+    "Actual helper-provider billing and synthesis are not established by generated tests",
+    "Remaining source/native/browser/platform/distribution/handoff gates"
+  ],
+  "liveDataOrAccountChanged": false
+}
