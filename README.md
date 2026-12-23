@@ -598,3 +598,5 @@ A session remains working while its program has unfinished command items, even b
 When you enter another address after a page has loaded, the loaded page stays in your history even if its display update was still pending. Private tabs still keep no history.
 
 Weekly reports and lab notebooks include worktrees when a project uses a linked folder; original working paths remain visible.
+
+Agent command reports honor their output limits including headers and filenames, with valid Unicode when text is shortened.

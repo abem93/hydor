@@ -99,3 +99,5 @@ The database source now adds sessions.acp_agent, with shared usage/indexing/reti
 The current624516d8 candidate separately passes a clean Linux build/types/50 selected suites and six actual bundled generated-data native scenarios. It remains a0.156.0-based review candidate. Preserve its archive and installed Electron rollback while reviewing later source; source acceptance must precede matching backend/UI/native packaging and an idle handoff.
 
 Retain the independent work-log directory-link regression when integrating upstream. Linked project folders must include the repository’s real worktrees in reports and project/run filters; caches must not outlive a request. The compared source is recorded in docs/audits/worklog-linked-projects.md.
+
+Retain the independent waitfor total-output-budget regressions during upstream integration. Header and filename costs must not exceed --max-chars, including tiny limits and Unicode boundaries. Keep long absolute-path coverage separate from the stricter relative-path budget-sharing fixture; the runtime fix is independent of Electron/Tauri.

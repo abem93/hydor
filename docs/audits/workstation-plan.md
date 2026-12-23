@@ -4,7 +4,7 @@ Audit date: 16 December 2026. Status: **audit incomplete; standalone Tauri candi
 
 ## Current checkpoint
 
-The release-check ledger separates the original18 Linux failures from their targeted resolution evidence: ten have dispositions and eight remain open. See release-check-ledger.md; no current full-suite pass is claimed.
+The release-check ledger separates the original18 Linux failures from their targeted resolution evidence: ten have dispositions, the verified output-budget correction is under clean-source validation, and seven others remain open. See release-check-ledger.md; no current full-suite pass is claimed.
 
 The624516d8 review candidate passes clean Linux build/types/50 selected suites and six bundled native generated-data scenarios. It includes the reproduced Unix-broker isolation correction; historical no-default-route assertions alone are insufficient (linux-network-brokers.md). Root parser pins are fixed and verified in the package. Wider Mac checking is40/48, distinguishing Linux-only app code from a reproduced worktree-alias project association bug. The separate work-log correction now passes its original Mac fixtures and the complete Linux Lab suite; its current-source package acceptance is pending. Two Linux fake installer failures pass unchanged on disk-backed scratch. These checks do not close the full repository safety audit.
 

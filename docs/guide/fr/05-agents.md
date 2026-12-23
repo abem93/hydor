@@ -719,6 +719,7 @@ Désactivez-le, et les agents laissent en place ce qu’ils ont créé. Dans les
 Chaque session que l’app démarre, qu’elle fonctionne avec Claude Code, Codex ou Custom, trouve quatre petites commandes dans son shell, et on lui dit à quoi elles servent. Vous n’avez rien à faire pour les obtenir : l’app les y place elle-même, dans les apps de bureau pour Mac, Windows et Linux, dans Docker et dans une copie que vous exécutez depuis le dépôt, et elles n’exigent rien d’installé sur votre ordinateur.
 
 - **`waitfor`** attend la fin d’un long travail en un seul appel, là où un agent vérifierait sinon sans cesse toutes les quelques secondes.
+  - La limite de sortie comprend les lignes d’état et les noms de fichiers. Les limites très petites raccourcissent aussi les en-têtes ; le texte Unicode tronqué reste valide.
   - Il peut attendre qu’un programme se termine, qu’un fichier apparaisse, qu’une ligne s’affiche dans un journal, qu’une adresse web réponde, qu’un job Slurm sur un cluster quitte sa file, ou qu’une commande réussisse.
   - Il peut s’arrêter à la première ligne d’un journal indiquant que le travail a planté, afficher la fin du journal une fois terminé, et abandonner au bout d’un délai que vous fixez. Il peut aussi lancer lui-même une commande et l’attendre.
   - Un agent l’exécute comme commande en arrière-plan quand l’attente peut dépasser quelques minutes, pour que la conversation continue pendant ce temps.
@@ -783,3 +784,4 @@ Pour désactiver cela, démarrez l’app avec la variable d’environnement `HYD
 - « Mets désormais les nouveaux dossiers de tâches dans ~/Documents/Tasks. »
 - « Quelles commandes mes agents ont-ils dans leur shell, et comment les désactiver ? »
 - « Exécute le script d’entraînement et attends qu’il se termine, en t’arrêtant plus tôt si le journal montre une erreur. »
+- "Attendez la fin de ma compilation et affichez au maximum 450 caractères, état et journal compris."

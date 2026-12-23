@@ -719,6 +719,7 @@ Schaltest du ihn aus, lassen Agenten zurück, was sie angelegt haben. In beiden 
 In jeder Sitzung, die die App startet, ob sie mit Claude Code, Codex oder Custom arbeitet, findet der Agent vier kleine Befehle in seiner Shell und erfährt, wofür sie da sind. Du musst nichts tun, um sie zu bekommen: Die App legt sie selbst dorthin, in den Desktop-Apps für Mac, Windows und Linux, in Docker und in einer Kopie, die du aus dem Repository ausführst, und sie brauchen nichts, was auf deinem Computer installiert sein müsste.
 
 - **`waitfor`** wartet in einem Aufruf darauf, dass eine lange Aufgabe fertig wird, wo ein Agent sonst alle paar Sekunden immer wieder nachsehen würde.
+  - Die Ausgabelänge umfasst Statuszeilen und Dateinamen. Sehr kleine Grenzen kürzen auch Überschriften; gekürzter Unicode bleibt gültig.
   - Es kann warten, bis ein Programm endet, eine Datei erscheint, eine Zeile in einem Log auftaucht, eine Webadresse antwortet, ein Slurm-Job auf einem Cluster seine Warteschlange verlässt oder ein Befehl gelingt.
   - Es kann bei der ersten Zeile eines Logs stoppen, die sagt, dass der Job abgestürzt ist, das Ende des Logs zeigen, wenn er fertig ist, und nach einer von dir festgelegten Zeit aufgeben. Es kann auch selbst einen Befehl starten und auf ihn warten.
   - Ein Agent führt es als Hintergrundbefehl aus, wenn das Warten mehr als ein paar Minuten dauern kann, sodass die Unterhaltung währenddessen weitergeht.
@@ -783,3 +784,4 @@ Um das auszuschalten, starte die App mit der Umgebungsvariable `HYDOR_SHELL_TOOL
 - „Lege neue Aufgabenordner ab jetzt in ~/Documents/Tasks ab.“
 - „Welche Befehle bekommen meine Agenten in ihrer Shell, und wie schalte ich sie aus?“
 - „Führe das Trainingsskript aus und warte, bis es fertig ist, und brich früher ab, wenn das Log einen Fehler zeigt.“
+- "Warte auf meinen Build und zeige höchstens 450 Zeichen einschließlich Status und Log."

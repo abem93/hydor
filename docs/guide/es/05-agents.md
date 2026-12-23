@@ -719,6 +719,7 @@ Si lo desactivas, los agentes dejan en su sitio lo que crearon. En ambos casos, 
 Toda sesión que inicia la app, ya trabaje con Claude Code, Codex o Custom, encuentra cuatro comandos pequeños en su shell y se le explica para qué sirven. No tienes que hacer nada para tenerlos: la app los pone ella misma, en las apps de escritorio para Mac, Windows y Linux, en Docker y en una copia que ejecutes desde el repositorio, y no necesitan nada instalado en tu computadora.
 
 - **`waitfor`** espera en una sola llamada a que termine un trabajo largo, donde de otro modo un agente comprobaría una y otra vez cada pocos segundos.
+  - El límite de salida incluye las líneas de estado y los nombres de archivo. Los límites muy pequeños también acortan los encabezados; el texto Unicode recortado sigue siendo válido.
   - Puede esperar a que un programa termine, a que aparezca un archivo, a que surja una línea en un registro, a que una dirección web responda, a que un trabajo de Slurm en un clúster salga de su cola o a que un comando tenga éxito.
   - Puede detenerse en la primera línea de un registro que diga que el trabajo falló, mostrar el final del registro cuando termina y rendirse después de un tiempo que tú fijes. También puede iniciar un comando por sí mismo y esperarlo.
   - Un agente lo ejecuta como comando en segundo plano cuando la espera puede durar más de unos minutos, de modo que la conversación continúa mientras tanto.
@@ -783,3 +784,4 @@ Para desactivar esto, inicia la app con la variable de entorno `HYDOR_SHELL_TOOL
 - "A partir de ahora, pon las carpetas de tareas nuevas en ~/Documents/Tasks."
 - "¿Qué comandos reciben mis agentes en su shell y cómo los desactivo?"
 - "Ejecuta el script de entrenamiento y espera a que termine, deteniéndote antes si el registro muestra un error."
+- "Espera a que termine mi compilación y muestra como máximo 450 caracteres, incluidos el estado y el registro."

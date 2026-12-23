@@ -20,6 +20,8 @@ Each has `--help`.
 
 ## waitfor
 
+`--max-chars` limits the whole report, including headers, file names and newlines. Very small limits also shorten status lines. Lines stay within 300 characters and Unicode clipping never splits a surrogate pair.
+
 Waits for a long job in one call and prints one short result, instead of an agent polling again and again. It can wait
 for a process to exit (`--pid`, `--proc`), a file to appear or go (`--file`, `--gone`), a line in a log (`--log` with
 `--match`), a web address to answer (`--http`), a systemd unit (`--unit`), a Slurm job (`--slurm`, with `--via 'ssh host'`

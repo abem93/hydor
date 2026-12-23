@@ -33,7 +33,7 @@ Options:
   --every DUR           poll interval (default 2s; http 5s; slurm 15s; logs at most 1s)
   --tail FILE[:N]       after the wait print the last N (15) lines of FILE (repeatable)
   --grep REGEX          keep only matching lines in the tails (before taking last N)
-  --max-chars N         cap total output (default 2000); lines cut at 300 chars
+  --max-chars N         cap total output including headers (default 2000); lines cut at 300 chars
   --out FILE            with '--': file for command stdout+stderr (default $TMPDIR/waitfor-PID.log)
   --from-start          count existing log content too
   --all  --quiet  --help
@@ -215,7 +215,13 @@ function fmtDur(ms) {
   if (m) return sec ? `${m}m${p2(sec)}s` : `${m}m`;
   return `${sec}s`;
 }
-const cut = (l, n = 300) => (l.length > n ? l.slice(0, n - 1) + '…' : l);
+const cut = (l, n = 300) => {
+  if (n <= 0) return '';
+  if (l.length <= n) return l;
+  let prefix = l.slice(0, n - 1);
+  if (/[\uD800-\uDBFF]$/.test(prefix)) prefix = prefix.slice(0, -1);
+  return prefix + '…';
+};
 const ANSI = /\x1b\[[0-9;?]*[ -/]*[@-~]/g;
 function cleanLine(raw) {
   const segs = raw.replace(ANSI, '').split('\r');
@@ -801,31 +807,37 @@ function buildTails(o, defaults) {
 }
 
 function assemble(head, tails, cap) {
-  head = head.map((l) => cut(l));
-  const parts = [...head];
-  let budget = cap - head.reduce((a, l) => a + l.length + 1, 0);
+  const parts = [];
+  let budget = cap;
+  for (const line of head) {
+    if (budget <= 0) break;
+    const shown = cut(line, Math.min(300, budget - 1));
+    parts.push(shown);
+    budget -= shown.length + 1;
+  }
   const cost = (t) => t.heading.length + 1 + t.lines.reduce((a, l) => a + l.length + 1, 0);
-  const order = tails.map((t, i) => ({ t, i })).sort((a, b) => cost(a.t) - cost(b.t));
+  const order = tails.map((t, i) => ({ t: { ...t, heading: cut(t.heading) }, i })).sort((a, b) => cost(a.t) - cost(b.t));
   const shown = new Array(tails.length);
   let left = order.length;
   for (const { t, i } of order) {
-    const share = Math.floor(budget / left--);
+    const share = Math.max(0, Math.floor(budget / left--));
+    if (!share) continue;
     if (cost(t) <= share) { shown[i] = t; budget -= cost(t); continue; }
-    // keep the END of the tail, say how many lines were dropped
-    const headingFor = (k) => `--- ${t.file} (last ${k} of ${t.total} lines; ${t.total - k} dropped for --max-chars)`;
+    // Keep the end; both the actual heading and its newline count against this share.
+    const headingFor = (k) => cut(t.total ? `--- ${t.file} (last ${k} of ${t.total} lines; ${t.total - k} dropped for --max-chars)` : t.heading, Math.min(300, share - 1));
     let used = 0;
     const kept = [];
     for (let j = t.lines.length - 1; j >= 0; j--) {
-      const l = t.lines[j];
-      if (headingFor(t.total).length + 1 + used + l.length + 1 > share) break;
-      used += l.length + 1; kept.unshift(l);
+      const line = t.lines[j];
+      if (headingFor(kept.length + 1).length + 1 + used + line.length + 1 > share) break;
+      used += line.length + 1; kept.unshift(line);
     }
     const heading = headingFor(kept.length);
     shown[i] = { heading, lines: kept };
     budget -= heading.length + 1 + used;
   }
-  for (const t of shown) { parts.push(t.heading, ...t.lines); }
-  return parts.join('\n') + '\n';
+  for (const t of shown) if (t) parts.push(t.heading, ...t.lines);
+  return parts.length ? parts.join('\n') + '\n' : '';
 }
 
 // ---------- main ----------

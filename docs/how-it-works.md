@@ -431,3 +431,5 @@ The owned Tauri Personal Browser now connects over inherited Chromium debugging 
 Linux network-cut execution combines bubblewrap network/PID namespaces with a native-ABI seccomp filter. It refuses socket and io_uring entry points while permitting private Unix stream/seqpacket pairs. Code-step RPC and stdin are preserved. Confidential/restricted commands, app code steps and isolated TeX use this wrapper; the intentional registry proxy has its own policy. Unsupported strict isolation fails closed. This does not prevent external programs from reacting to files writable under the selected mode.
 
 Work-log project comparisons resolve existing directory links with a per-request cache, including project/group and run filters. Recorded display paths are retained. Missing folders use the previous absolute-path matching, and changing a link is observed on the next request.
+
+The waitfor report budget counts every status/header line and newline, then divides the remaining space between log tails. Each tail is charged for its actual displayed heading; clipped text retains valid Unicode. A tiny limit can shorten or omit metadata while preserving the exit status.

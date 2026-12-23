@@ -607,21 +607,47 @@ test('output cap: keeps header and the END of the tail, says how many lines were
 });
 
 test('output cap: budget is shared between several tails; long lines are cut to 300 chars', async () => {
-  const a = tmp('a.log'), b = tmp('b.log'), f = tmp('flag-file');
-  fs.writeFileSync(f, '');
-  fs.writeFileSync(a, 'y'.repeat(1000) + '\n');
-  fs.writeFileSync(b, Array.from({ length: 50 }, (_, i) => `b${i}`).join('\n') + '\n');
-  let r = await run(['--file', f, '--tail', a, '--tail', `${b}:50`, '--max-chars', '450']);
-  assert.ok(r.stdout.length <= 450, `len ${r.stdout.length}`);
+  const a = path.basename(tmp('a.log')), b = path.basename(tmp('b.log')), f = path.basename(tmp('flag-file'));
+  const local = (args) => run(args, { cwd: TMP });
+  fs.writeFileSync(path.join(TMP, f), '');
+  fs.writeFileSync(path.join(TMP, a), 'y'.repeat(1000) + '\n');
+  fs.writeFileSync(path.join(TMP, b), Array.from({ length: 50 }, (_, i) => `b${i}`).join('\n') + '\n');
+  let r = await local(['--file', f, '--tail', a, '--tail', `${b}:50`, '--max-chars', '300']);
+  assert.ok(r.stdout.length <= 300, `len ${r.stdout.length}`);
   assert.ok(r.stdout.split('\n').every((l) => l.length <= 300));
   assert.match(r.stdout, /--- .*a\.log \(last 0 of 1 lines; 1 dropped for --max-chars\)\n/);
   assert.match(r.stdout, /--- .*b\.log \(last \d+ of 50 lines; \d+ dropped for --max-chars\)\nb\d+\n/);
   assert.match(r.stdout, /b49\n$/);
-  r = await run(['--file', f, '--tail', a, '--tail', `${b}:50`, '--max-chars', '800']);
+  r = await local(['--file', f, '--tail', a, '--tail', `${b}:50`, '--max-chars', '800']);
   assert.ok(r.stdout.length <= 800, `len ${r.stdout.length}`);
   assert.match(r.stdout, /--- .*a\.log \(last 1 lines\)\ny{299}…\n/);
-  r = await run(['--file', f, '--tail', a, '--max-chars', '5000']);
+  r = await local(['--file', f, '--tail', a, '--max-chars', '5000']);
   assert.match(r.stdout, /y{299}…\n$/);
+});
+
+test('output cap: long headers and tiny limits stay bounded without damaged Unicode', async () => {
+  const dir = tmp('long-generated-folder-'.repeat(5));
+  fs.mkdirSync(dir);
+  const flag = path.join(dir, 'flag'), a = path.join(dir, 'a.log'), b = path.join(dir, 'b.log');
+  fs.writeFileSync(flag, '');
+  fs.writeFileSync(a, '\u{1f600}'.repeat(170) + '\n');
+  fs.writeFileSync(b, 'last fixture line\n');
+  for (const cap of [450, 1, 2, 50, 800, 5000]) {
+    const r = await run(['--file', flag, '--tail', a, '--tail', b, '--max-chars', String(cap)]);
+    assert.equal(r.code, 0);
+    assert.ok(r.stdout.length <= cap, 'cap ' + cap + ', got ' + r.stdout.length);
+    assert.ok(r.stdout.split('\n').every(line => line.length <= 300));
+    assert.ok(!r.stdout.includes('\ufffd'), 'Clipping valid text must not introduce replacement characters');
+    assert.ok(!r.stdout.includes('undefined'));
+    assert.ok(r.stdout.endsWith('\n'));
+  }
+  const all = await run(['--file', flag, '--file', a, '--all', '--max-chars', '50']);
+  assert.equal(all.code, 0);
+  assert.ok(all.stdout.length <= 50, 'The status list shares the same output budget');
+  const missing = await run(['--file', flag, '--tail', path.join(dir, 'missing'), '--max-chars', '400']);
+  assert.equal(missing.code, 0);
+  assert.ok(missing.stdout.length <= 400);
+  assert.ok(!missing.stdout.includes('undefined'));
 });
 
 test('--tail: missing file and --grep with no matches are reported, not fatal', async () => {

@@ -492,7 +492,7 @@ flowchart TD
 Commands on every agent's PATH, and the app's own guide and API.
 
 - **Commands in every agent's shell**: `waitfor`, `job`, `edits` and `sym` (`leancheck`, which says whether a Lean file's proofs hold, is a fifth: For researchers, below).
-  - `waitfor`: wait for a long job in one call: a program, a file, a line in a log, a web address, a Slurm job, a systemd unit (Linux only) or a command, stopping at the first crash line, with the end of the log shown.
+  - `waitfor`: wait for a long job in one call: a program, a file, a line in a log, a web address, a Slurm job, a systemd unit (Linux only) or a command, stopping at the first crash line, with the end of the log shown. Its output limit includes status lines, file names and newlines; tiny limits shorten headers too.
   - `job`: long work that shows in Jobs with its progress and time left, tagged with the kind of work it is, after other jobs or in a queue.
     - `job adopt` is for work already running and `job slurm` for SLURM jobs sent out of sight.
     - Work an agent leaves running on its own, and the SLURM jobs it submits, are found without it (below).

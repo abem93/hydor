@@ -2,7 +2,7 @@
 
 The ordinary-checkout run on d3a5c395 reports726/744 passing,18 failures;12 repository NEEDS suites were not run. These original counts are retained, not rewritten as a current full-suite pass. Historical no-default-route evidence does not prove Unix-broker isolation; see linux-network-brokers.md.
 
-Ten initial failures now have targeted resolution evidence; eight remain open. This is triage of that run, not a complete security audit or parity acceptance. Source-specific native, full release, provider/OS/iPad, upstream/data compatibility and recovery/idle handoff gates still apply.
+Ten initial failures have targeted resolution evidence; the output-budget correction has passing modified-source runtime checks pending clean acceptance, and seven other failures remain open. This is triage of that run, not a complete security audit or parity acceptance. Source-specific native, full release, provider/OS/iPad, upstream/data compatibility and recovery/idle handoff gates still apply.
 
 | Original failing suite | Targeted status and evidence |
 |---|---|
@@ -15,8 +15,8 @@ Ten initial failures now have targeted resolution evidence; eight remain open. T
 | wiki/document | Pass on unchanged d3a5c395 after VM-only QA utilities installed. |
 | images/local | Pass unchanged on d3a5c395 with disk-backed scratch; fake installers only, no GPU. |
 | voice/whisper | Pass unchanged on d3a5c395 with disk-backed scratch; fake build tools only, no GPU. |
-| clients | Fixture assumes no CLAUDE_BIN override; unchanged Linux control passes, corrected fixture passes Mac/Linux under original sentinel. See clients-fixture-environment.md. |
-| agent-tools | OPEN: shared output-tail budget assertion. |
+| clients | Fixture assumes no CLAUDE_BIN override; unchanged Linux control passes, corrected fixture passes Mac/Linux under original sentinel. Clean620cbbb3 Linux build/types/test also passes. See clients-fixture-environment.md. |
+| agent-tools | Verified report-cap overflow corrected; full tool suites pass Mac/Linux diagnostics. Instruction budget retained after shortening the new note. Clean acceptance pending; see waitfor-output-budget.md. |
 | agentchecks/bench | OPEN: scratch server readiness timeout; original server log was removed by fixture cleanup, so reproduce with retained diagnostics before fixing. |
 | experiments/local-stop | OPEN: same-owned-start early-stop assertion on Linux. |
 | items/endpoint | OPEN: file signature ordering and dependent skill-transfer assertions; verify before changing serialization or filesystem logic. |

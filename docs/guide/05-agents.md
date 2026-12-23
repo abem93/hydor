@@ -719,6 +719,7 @@ Turn it off and agents leave what they made in place. Either way, agents follow 
 Every session the app starts, whether it works with Claude Code, Codex or Custom, finds four small commands in its shell, and is told what they are for. You do nothing to get them: the app puts them there itself, in the desktop apps for Mac, Windows and Linux, in Docker and in a copy you run from the repository, and they need nothing installed on your computer.
 
 - **`waitfor`** waits for a long job to finish in one call, where an agent would otherwise check again and again every few seconds.
+  - The output limit includes status lines and file names. Very small limits shorten headers too; clipped Unicode stays valid.
   - It can wait for a program to exit, a file to appear, a line to show up in a log, a web address to answer, a Slurm job on a cluster to leave its queue, or a command to succeed.
   - It can stop at the first line of a log that says the job crashed, show the end of the log when it is done, and give up after a time you set. It can also start a command itself and wait for it.
   - An agent runs it as a background command when the wait may take more than a few minutes, so the conversation carries on meanwhile.
@@ -783,3 +784,4 @@ To turn this off, start the app with the environment variable `HYDOR_SHELL_TOOLS
 - "Put new task folders in ~/Documents/Tasks from now on."
 - "Which commands do my agents get in their shell, and how do I turn them off?"
 - "Run the training script and wait for it to finish, stopping early if the log shows an error."
+- "Wait for my build and show at most 450 characters, including the status and log."
