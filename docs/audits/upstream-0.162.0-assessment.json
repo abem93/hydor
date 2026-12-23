@@ -1976,9 +1976,12 @@
         "server/agents/usage-test.ts",
         "server/find/shipped-vectors.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-usage",
+      "evidence": [
+        "docs/audits/upstream-question-usage-review.json",
+        "docs/audits/start-guide-refresh.json"
+      ],
+      "reason": "Complete runtime/tests/docs including all translations reviewed. Display plan cache is fenced to matching email and sign-in plan; unknown values fall back, changed sign-in supersedes the cache. No new account capability, credential write or automatic paid-credit authorization. Runtime/test files unchanged from candidate and full-suite baseline."
     },
     {
       "commit": "2fef5707543560bdfee3de2f41c9efaf9c1b3044",
@@ -2142,9 +2145,12 @@
         "web/src/features/home/HomePage.tsx",
         "web/src/features/session/items.tsx"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "retain-shared-parser",
+      "evidence": [
+        "docs/audits/upstream-question-usage-review.json",
+        "docs/audits/start-guide-refresh.json"
+      ],
+      "reason": "Complete production/test diffs read; async question delivery remains waiting until its matching reply. Current parser/UI code is unchanged from candidate and retained full-suite baseline. All three original images inspected; fork start/sidebar/composer guide images refreshed in dark/light with generated data."
     },
     {
       "commit": "49f24597bcfcfbd731fc250fd750d9f0cf53dd70",
@@ -2694,5 +2700,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 32
+  "runtimeCommitReviewsRemaining": 30
 }

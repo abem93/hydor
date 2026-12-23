@@ -18,7 +18,8 @@
     "productionAndTestDiffsRead": true,
     "currentCodeUnchangedFromCandidateAndFullSuiteBaseline": true,
     "threeImagesVisuallyInspected": true,
-    "dispositionRemainsPending": true,
-    "remaining": "Reconcile the upstream full-sidebar start illustration: it still shows Pinned below Active and lacks the fork Scheduled tasks shortcut. Refresh with generated data; do not use the live installation."
+    "dispositionRemainsPending": false,
+    "remaining": "Physical/provider acceptance stays separate; stale guide images were replaced with eight inspected generated captures.",
+    "guideFollowupResolvedBy": "docs/audits/start-guide-refresh.json"
   }
 }

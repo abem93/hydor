@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "sourceCommit": "8f4ee71f7540fbe31e23728d598b8729aff54449",
+  "views": [
+    "start",
+    "start-sidebar",
+    "start-page",
+    "sessions-start"
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "images": {
+    "start-page.webp": "133858535801781e1c34788638eeeeb236b14b5dd3e5231481de33371f7541e7",
+    "start-sidebar.webp": "c22f14e4f4e3774b2e8e84efc24959bfa1f6d0349566bdac1d1c5881d7918eb2",
+    "sessions-start-light.webp": "9e17b51e56c1aa9fcbaa381e03df46b7650e9d38e8917518811d71051d5ba1d0",
+    "start-light.webp": "ba3e011b573341ef3a6f2b6563d4d53062261b64c46bf42ec50d727410671507",
+    "start-sidebar-light.webp": "fb643035157ac9683d17fde8c723bb741a5b9a412edd799a8b5b01a2eda4cdcd",
+    "start-page-light.webp": "bca607486c89810a177891772aa7291996750b4734b13835d3bd0f90192014cf",
+    "start.webp": "390a7101f4a96d52709ecb99b5c10b7c5c696a3bd7fb60aa88de227f5a8f6028",
+    "sessions-start.webp": "f4a8de83badd99d495cbed1c0e5b51c61cc0be80ec67df0604857f00e7918724"
+  },
+  "visuallyInspected": 8,
+  "configuredHarness": "scripts/guide-shots/run.mjs using isolated Linux Chromium",
+  "exit": 0,
+  "logWarningRetained": "evaluation: fetch failed after all images were emitted",
+  "realDataCopied": false,
+  "installedApplicationChanged": false,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/start-guide-refresh",
+  "checksummedArtifacts": 12,
+  "physicalWebKitIPadAcceptance": false
+}

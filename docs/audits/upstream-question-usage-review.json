@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "commits": [
+    "e2079acc398426deff752a8d3c863e1437b447ce",
+    "2b89f34e1f25c7e954f1ac20b77fe4b48a68d6a9"
+  ],
+  "completeRuntimeAndTestsRead": true,
+  "usageDocsAllEightLanguagesRead": true,
+  "sourceCodeMatchesCandidateAndRetainedFullSuiteBaseline": true,
+  "beforeAndAfterProviderInteractionClaimed": false,
+  "sourceReviewOnly": "No new provider access, credentials or plan/account changes were performed. Existing generated regression fixtures cover delayed replies, plan changes, unknown readings, account switches and failed refreshes.",
+  "guideRefresh": "docs/audits/start-guide-refresh.json",
+  "realDataCopied": false,
+  "remainingUpstreamDispositions": 30,
+  "physicalAndRealProviderAcceptanceRequired": true
+}
