@@ -115,3 +115,5 @@ Keep local experiment tmux servers separate across data folders, including long 
 Temporary-file cleanup fixtures must inspect the exact files used by their own request and preserve concurrent request files. Keep the generated unrelated-file control; see [request file fixture evidence](audits/request-temporary-file-fixture.md).
 
 Store fixtures that expect a particular app's name must select its recorded identity rather than incidental creation order. Retain the valid different-first-row control and exact duplicate-folder assertions; see [store fixture identity](audits/store-fixture-identity.md).
+
+A fixture asserting one notification batch must supply one batch; retain separate streaming/rate-limit checks and the original line/event caps. See [notice batch fixture](audits/notice-batch-fixture.md).

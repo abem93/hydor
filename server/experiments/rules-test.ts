@@ -21,6 +21,7 @@ import type { Deps, RunCtx } from '../features/types.ts';
 import { setGpuReader } from './gpus.ts';
 import { experiments } from './index.ts';
 import { files, stopTmuxServer } from './local.ts';
+import { q } from './capture.ts';
 import { Tracker } from './metrics.ts';
 import { forgetSays, gather, sayGap } from './notices.ts';
 import { cleanJob, forgetNotices, runAgain, submit, tick, useDeps } from './queue.ts';
@@ -403,7 +404,10 @@ test('with no session the person is told; a trial and a score get no file; at mo
   notices.length = 0;
   forgetNotices();
   forgetSays();
-  const r = await job({ command: `for i in $(seq 1 105); do echo "n $i" >> "$HYDOR_NOTIFY_FILE"; done; sleep 0.5`, name: 'chatty' });
+  // One batch: incremental output may legitimately be noticed before its last line.
+  const payload = Array.from({ length: 105 }, (_, i) => `n ${i + 1}\n`).join('');
+  const write = `const fs=require('node:fs');const fd=fs.openSync(process.env.HYDOR_NOTIFY_FILE,'a');fs.writeSync(fd,${JSON.stringify(payload)});fs.closeSync(fd);`;
+  const r = await job({ command: `${q(process.execPath)} -e ${q(write)}; sleep 0.5`, name: 'chatty' });
   await until(ended(r.id), 20_000);
   const run = getRun(db, r.id)!;
   assert.equal(run.said, 105);
