@@ -133,49 +133,57 @@ const main = async () => {
 
   // Your own Claude Code updates to a version that does not start: the sessions keep the one before.
   const bad: Record<string, string> = {};
-  const before = fs.realpathSync(link);
-  next('1.1.0');
-  let it = await updateOwn('claude', link, '1.0.0', '1.1.0', bad, false);
-  assert.equal(it?.ok, false);
-  assert.equal(it?.to, '1.1.0');
-  assert.equal(it?.kept, '1.0.0', 'kept the version that worked');
-  assert.match(it?.error ?? '', /boom/);
-  assert.equal(fs.realpathSync(link), path.join(dir, 'versions', '1.1.0'), 'your own command is as its updater left it');
-  assert.equal(config.claudeBin, before, 'the sessions run the version before');
-  assert.equal(bad['claude:yours'], '1.1.0', 'and that version is not tried again by itself');
-  assert.equal(await versionOf(link), '1.1.0', 'a version is read again once the file changes');
+  // This case tests an unnamed own copy, not an explicit CLAUDE_BIN selection.
+  const namedClaude = process.env.CLAUDE_BIN;
+  delete process.env.CLAUDE_BIN;
+  try {
+    const before = fs.realpathSync(link);
+    next('1.1.0');
+    let it = await updateOwn('claude', link, '1.0.0', '1.1.0', bad, false);
+    assert.equal(it?.ok, false);
+    assert.equal(it?.to, '1.1.0');
+    assert.equal(it?.kept, '1.0.0', 'kept the version that worked');
+    assert.match(it?.error ?? '', /boom/);
+    assert.equal(fs.realpathSync(link), path.join(dir, 'versions', '1.1.0'), 'your own command is as its updater left it');
+    assert.equal(config.claudeBin, before, 'the sessions run the version before');
+    assert.equal(bad['claude:yours'], '1.1.0', 'and that version is not tried again by itself');
+    assert.equal(await versionOf(link), '1.1.0', 'a version is read again once the file changes');
 
-  // Another that does not work: still the one that last worked, not the one in between.
-  next('1.1.1');
-  it = await updateOwn('claude', link, '1.1.0', '1.1.1', bad, true);
-  assert.equal(it?.kept, '1.0.0');
-  assert.equal(config.claudeBin, before);
-  assert.equal(bad['claude:yours'], '1.1.1');
+    // Another that does not work: still the one that last worked, not the one in between.
+    next('1.1.1');
+    it = await updateOwn('claude', link, '1.1.0', '1.1.1', bad, true);
+    assert.equal(it?.kept, '1.0.0');
+    assert.equal(config.claudeBin, before);
+    assert.equal(bad['claude:yours'], '1.1.1');
 
-  // An updater that leaves it where it was says so.
-  next('1.1.1');
-  it = await updateOwn('claude', link, '1.1.1', '1.2.0', bad, false);
-  assert.equal(it?.ok, false);
-  assert.match(it?.error ?? '', /still 1\.1\.1 after its updater ran: Claude Code is up to date/);
+    // An updater that leaves it where it was says so.
+    next('1.1.1');
+    it = await updateOwn('claude', link, '1.1.1', '1.2.0', bad, false);
+    assert.equal(it?.ok, false);
+    assert.match(it?.error ?? '', /still 1\.1\.1 after its updater ran: Claude Code is up to date/);
 
-  // One that works: done, and the sessions run your own command again.
-  next('1.2.0');
-  it = await updateOwn('claude', link, '1.1.1', '1.2.0', bad, true);
-  assert.deepEqual(it, { id: 'claude', name: 'Claude Code', yours: undefined, from: '1.1.1', to: '1.2.0', ok: true });
-  assert.equal(bad['claude:yours'], undefined);
-  assert.equal(JSON.parse(kvGet(db, 'clients.pin') ?? 'null'), null, 'no version kept any more');
-  // The verified updater's command remains active even when no Claude is on PATH.
-  assert.equal(config.claudeBin, link);
+    // One that works: done, and the sessions run your own command again.
+    next('1.2.0');
+    it = await updateOwn('claude', link, '1.1.1', '1.2.0', bad, true);
+    assert.deepEqual(it, { id: 'claude', name: 'Claude Code', yours: undefined, from: '1.1.1', to: '1.2.0', ok: true });
+    assert.equal(bad['claude:yours'], undefined);
+    assert.equal(JSON.parse(kvGet(db, 'clients.pin') ?? 'null'), null, 'no version kept any more');
+    // The verified updater's command remains active even when no Claude is on PATH.
+    assert.equal(config.claudeBin, link);
 
-  // One so broken it no longer says its version: undone too.
-  script(path.join(dir, 'versions', '1.3.0'), 'echo "Segmentation fault" >&2; exit 139');
-  next('1.3.0');
-  it = await updateOwn('claude', link, '1.2.0', '1.3.0', bad, true);
-  assert.equal(it?.ok, false);
-  assert.match(it?.error ?? '', /no longer says its version/);
-  assert.equal(it?.kept, '1.2.0');
-  assert.equal(config.claudeBin, path.join(dir, 'versions', '1.2.0'));
-  assert.equal(bad['claude:yours'], '1.3.0');
+    // One so broken it no longer says its version: undone too.
+    script(path.join(dir, 'versions', '1.3.0'), 'echo "Segmentation fault" >&2; exit 139');
+    next('1.3.0');
+    it = await updateOwn('claude', link, '1.2.0', '1.3.0', bad, true);
+    assert.equal(it?.ok, false);
+    assert.match(it?.error ?? '', /no longer says its version/);
+    assert.equal(it?.kept, '1.2.0');
+    assert.equal(config.claudeBin, path.join(dir, 'versions', '1.2.0'));
+    assert.equal(bad['claude:yours'], '1.3.0');
+  } finally {
+    if (namedClaude === undefined) delete process.env.CLAUDE_BIN;
+    else process.env.CLAUDE_BIN = namedClaude;
+  }
 
   // A program with no updater of its own and not from npm: Update now says so, a run by itself passes it by.
   assert.equal(await updateOwn('gemini', gemini, '0.66.0', '0.67.0', bad, true), null);
