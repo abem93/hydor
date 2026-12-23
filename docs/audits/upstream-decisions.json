@@ -84,6 +84,24 @@
         "git show c719043cd2d718dcbaebd9b89a67776a7e112952 -- desktop/main.cjs"
       ],
       "remaining": "This disposition covers the Electron runtime hunk only. Physical macOS close/Dock/reopen behavior and the upstream documentation/vector hunks require their own acceptance or reconciliation. The native-reopen regression proves scratch backend crash recovery and sign-in, not a physical Dock click; the baseline is unchanged."
+    },
+    {
+      "commit": "3f0a9b0e67dd20aec492599b9ab9d2da2b206483",
+      "disposition": "adapt",
+      "scope": [
+        "server/children/family.ts: openCommands accounting",
+        "server/sessions.ts: resting and stillAtWork command gates",
+        "web/src/lib/activity.ts: idle open-command background count"
+      ],
+      "reason": "Backend parent status/completion and sidebar activity regressions reproduce on the fork: an idle program with two unfinished command items is counted as done. Keep ended/error process handling and existing fork task/internal grouping. No queued-turn, reporting or notification-delay changes are adopted here.",
+      "before": [
+        "/tmp/hydor-check-4r8u4a_i/run.log"
+      ],
+      "after": [
+        "/tmp/hydor-check-_y814yeo/run.log"
+      ],
+      "independentRegression": "server/sessions-open-commands-test.ts; web/src/lib/activity-test.ts",
+      "remaining": "Types and eight focused suites pass. Full changed checks, current package and native proof are still required. All other hunks and the pinned upstream baseline remain unchanged."
     }
   ]
 }

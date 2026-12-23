@@ -227,4 +227,16 @@ test('words: kinds, ordinals, metrics, time left', () => {
   assert.equal(leftWords(10_000), 'under a minute left');
 });
 
+
+// A program can finish its turn while command items keep running.
+test('unfinished command items keep an idle session working until they settle', () => {
+  const active=activityOf(ses({live:live('idle',{openCommands:2})}));
+  assert.equal(isWorking(active),true);
+  assert.equal(inBackground(active),true);
+  assert.equal(active?.background,2);
+  assert.equal(isWorking(activityOf(ses({live:live('idle',{openCommands:0})}))),false);
+  assert.equal(isWorking(activityOf(ses({live:live('exited',{openCommands:2})}))),false);
+  assert.equal(isWorking(activityOf(ses({live:live('error',{openCommands:2})}))),false);
+});
+
 console.log(`${passed}/${total} passed`);

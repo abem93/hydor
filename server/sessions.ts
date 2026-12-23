@@ -492,7 +492,7 @@ export function onThisComputer(list: unknown): { paths: string[]; images: ImageI
 }
 
 /** A live session's program between turns: idle, with no background task of its own still running. */
-const resting = (a: LiveAdapter) => !a.exited && a.state.status === 'idle' && !a.state.backgroundTasks?.length;
+const resting = (a: LiveAdapter) => !a.exited && a.state.status === 'idle' && !a.state.backgroundTasks?.length && !a.state.openCommands;
 
 function alive(pid: number): boolean {
   try {
@@ -1512,6 +1512,7 @@ export class SessionManager extends EventEmitter {
     // Asked of Jobs too: work found just now may be later than the summary.
     if (s.jobs || this.jobsAtWork?.(s.key)) return true;
     const l = s.live && s.live.status !== 'exited' ? s.live : null;
+    if (l?.status === 'idle' && l.openCommands) return true;
     const tasks = l ? (l.status === 'error' ? [] : l.backgroundTasks) : s.external?.backgroundTasks;
     if ((tasks ?? []).some((t) => t.status === 'running')) return true;
     return (this.runningHelpers().get(s.key)?.size ?? 0) > 0;

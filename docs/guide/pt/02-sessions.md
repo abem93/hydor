@@ -1418,3 +1418,7 @@ Abra o **Terminal** ou o **Navegador** desta sessão para trabalhar ao lado da c
 - "Como redimensiono o terminal ou navegador da sessão em uma tela estreita?"
 
 - "Por que Opções vira um ícone em um painel de sessão estreito?"
+
+Uma sessão continua trabalhando enquanto seu programa tiver comandos inacabados, mesmo entre respostas. Esses comandos contam como trabalho em segundo plano, inclusive em sessões filhas. Comandos concluídos deixam de contar; contagens antigas não mantêm ativo um programa encerrado ou com falha.
+
+- Por que minha sessão continua trabalhando depois que o agente respondeu?

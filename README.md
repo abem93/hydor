@@ -591,3 +591,5 @@ Frame context links honor their document base address, including srcdoc; unsafe 
 In streamed views, interacting with a pane activates its own browser tab so embedded fields receive your clicks and typing.
 
 When you switch to a streamed browser pane, Hydor waits briefly for it to display before sending your first click. If the page changes or control returns to the agent, input stops. If the page is not ready, try again.
+
+A session remains working while its program has unfinished command items, even between replies. Those commands count as background work, including when the session is a child of another session. Completed commands stop counting; an exited or failed program is not kept working by stale command counts.

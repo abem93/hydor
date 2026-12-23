@@ -1418,3 +1418,7 @@ Ouvrez le **Terminal** ou le **Navigateur** de cette session pour travailler à 
 - "Comment redimensionner le terminal ou le navigateur de la session sur un écran étroit ?"
 
 - "Pourquoi Options devient-il une icône dans un volet de session étroit ?"
+
+Une session continue de travailler tant que son programme a des commandes inachevées, même entre deux réponses. Ces commandes comptent comme travail en arrière-plan, y compris dans une session enfant. Les commandes terminées ne comptent plus ; un ancien décompte ne maintient pas actif un programme arrêté ou en échec.
+
+- Pourquoi ma session travaille-t-elle encore après la réponse de l’agent ?

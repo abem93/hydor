@@ -1418,3 +1418,7 @@ Abre el **Terminal** o el **Navegador** de esta sesión para trabajar junto a su
 - "¿Cómo cambio el tamaño del terminal o navegador de la sesión en una pantalla estrecha?"
 
 - "¿Por qué Opciones se convierte en un icono en un panel de sesión estrecho?"
+
+Una sesión sigue trabajando mientras su programa tenga comandos sin terminar, incluso entre respuestas. Esos comandos cuentan como trabajo en segundo plano, también en sesiones secundarias. Los comandos completados dejan de contar; los recuentos antiguos no mantienen activo un programa que ha terminado o fallado.
+
+- ¿Por qué mi sesión sigue trabajando después de que el agente haya respondido?

@@ -1418,3 +1418,7 @@ Open this session’s **Terminal** or **Browser** to work beside its conversatio
 - "How do I resize the session terminal or browser on a narrow screen?"
 
 - "Why does Options become an icon in a narrow session pane?"
+
+A session remains working while its program has unfinished command items, even between replies. Those commands count as background work, including when the session is a child of another session. Completed commands stop counting; an exited or failed program is not kept working by stale command counts.
+
+- Why is my session still working after the agent replied?

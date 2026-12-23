@@ -1418,3 +1418,7 @@ Die Schaltfläche ⋯ oben rechts in einer Sitzung öffnet ihr Menü. Einige Ein
 - "Wie ändere ich die Größe des Terminals oder Browsers einer Sitzung auf einem schmalen Bildschirm?"
 
 - "Warum wird Optionen in einem schmalen Sitzungsbereich zum Symbol?"
+
+Eine Sitzung arbeitet weiter, solange ihr Programm noch nicht abgeschlossene Befehle hat, auch zwischen Antworten. Diese Befehle zählen als Hintergrundarbeit, auch in einer untergeordneten Sitzung. Abgeschlossene Befehle zählen nicht mehr. Veraltete Befehlszahlen halten ein beendetes oder fehlgeschlagenes Programm nicht aktiv.
+
+- Warum arbeitet meine Sitzung noch, nachdem der Agent geantwortet hat?

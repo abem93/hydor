@@ -178,7 +178,7 @@ export function queueGoesOn(queue: { text: string; at: number; attachments: numb
   return queue.every((m) => m.at > stopped);
 }
 
-type LiveWork = Pick<LiveState, 'status' | 'backgroundTasks'>;
+type LiveWork = Pick<LiveState, 'status' | 'backgroundTasks' | 'openCommands'>;
 
 /** The background tasks of a live session still running (none once its process has ended or failed). */
 const runningTasks = (live?: LiveWork | null): BackgroundTask[] =>
@@ -188,13 +188,14 @@ const runningTasks = (live?: LiveWork | null): BackgroundTask[] =>
  * A live session's status as its parent counts it: "working" also while it is between turns with background tasks
  * still running (its program's own subagents, commands, monitors, workflows), since it is not finished until they end.
  */
-export const workStatus = (live: LiveWork): string => (live.status === 'idle' && runningTasks(live).length ? 'working' : live.status);
+export const workStatus = (live: LiveWork): string => (live.status === 'idle' && (live.openCommands || runningTasks(live).length) ? 'working' : live.status);
 
 /** What a session still has at work besides its own turn: subagents (its program's own and its Hydor subagents), and other background tasks (commands, monitors). */
 export function stillAtWork(s: Pick<SessionSummary, 'live' | 'helpers'>): { subagents: number; background: number } {
   const tasks = runningTasks(s.live);
   const agents = tasks.filter((t) => (t.kind ?? '').toLowerCase().includes('agent')).length;
-  return { subagents: agents + (s.helpers ?? 0), background: tasks.length - agents };
+  const commands = s.live?.status === 'idle' ? s.live.openCommands ?? 0 : 0;
+  return { subagents: agents + (s.helpers ?? 0), background: tasks.length - agents + commands };
 }
 
 /**
