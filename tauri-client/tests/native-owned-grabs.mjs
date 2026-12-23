@@ -18,6 +18,7 @@ const home = path.join(scratch, 'home'), data = path.join(scratch, 'data');
 for (const dir of [home, data, path.join(home, 'Downloads'), path.join(home, '.claude'), path.join(home, '.codex')]) fs.mkdirSync(dir, {recursive: true, mode: 0o700});
 const key = crypto.randomBytes(32); fs.writeFileSync(path.join(data, 'vault.key'), key, {mode: 0o600});
 const report = Buffer.from('<script>fetch("/must-not-run")</script>Generated report.');
+const unexpected = Buffer.from('Generated distinct unexpected program payload.');
 const picture = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3ioAAAAASUVORK5CYII=', 'base64');
 const slow = Buffer.alloc(256 * 1024); for (let i = 0; i < slow.length; i++) slow[i] = i % 251;
 const requests = [];
@@ -31,7 +32,7 @@ const pages = http.createServer((req, res) => {
   }
   if (url.pathname.startsWith('/file/')) {
     if (!(req.headers.cookie || '').includes('generated_download=yes')) {res.writeHead(403); res.end(); return;}
-    const bytes = url.pathname.endsWith('picture.png') ? picture : url.pathname.endsWith('slow.bin') ? slow : report;
+    const bytes = url.pathname.endsWith('picture.png') ? picture : url.pathname.endsWith('slow.bin') ? slow : url.pathname.endsWith('unexpected.txt') ? unexpected : report;
     const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
     const from = range ? Number(range[1]) : 0, to = range && range[2] ? Math.min(Number(range[2]), bytes.length - 1) : bytes.length - 1;
     res.statusCode = range ? 206 : 200;
