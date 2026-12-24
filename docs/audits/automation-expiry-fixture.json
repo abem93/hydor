@@ -15,5 +15,27 @@
   "correction": "Use one millisecond before the actual next scheduled send as the end time instead of assuming next send is more than an hour away.",
   "realTasksModified": false,
   "realDataCopied": false,
-  "linuxFullRegressionStillRunning": true
+  "linuxFullRegressionStillRunning": false,
+  "linuxCorrectedFixture": {
+    "sourceCommit": "322566019514ac35f9de43cd831a5c4bb6e5c511",
+    "cases": [
+      {
+        "case": "automation-expiry-check",
+        "exit": 0
+      }
+    ],
+    "sourceCleanAfter": true,
+    "testSha256": "ad17bbe2b13987e40142400e359ac17a1efad212ceaf2a92042d4c083d815b2a",
+    "schedulerSha256": "d9e80435951e2e9822f7da9424c52059bf68b52fa922948c3b022e4f761c10cc",
+    "log": "/tmp/hydor-qa-disk/hydor-expiry-corrected-gvri5olp/run.log",
+    "generatedDataOnly": true,
+    "noDefaultRoute": true,
+    "readonlyCgroups": true
+  },
+  "fullRegressionSummary": {
+    "passed": 799,
+    "total": 800,
+    "soleFailureThisFixture": true,
+    "excludedEnvironmentSuites": 12
+  }
 }

@@ -141,8 +141,8 @@
     "physicalAuthenticatorTested": false
   },
   "nativeProofCompletionGuard": "The Settings-close check waits for a successful native capability reply with unavailable metadata, not merely invocation or old UI text.",
-  "packagedCommit": "bab877c0ef8d27924580c8d159265e944c9ee5b4",
-  "matchingNativeEvidence": "docs/audits/native-package-bab877c0.json",
+  "packagedCommit": "322566019514ac35f9de43cd831a5c4bb6e5c511",
+  "matchingNativeEvidence": "docs/audits/native-package-32256601.json",
   "matchingLinuxAcceptance": {
     "sourceCommit": "9ff332cf2651cc86e7c5802e2714a91b906c236a",
     "cases": [
@@ -208,5 +208,6 @@
     "failedAcceptance": "native-observer-before.json",
     "diagnostic": "native-observer-diagnostic.json",
     "correctedDiagnostic": "native-observer-corrected.json"
-  }
+  },
+  "fullRegressionEvidence": "docs/audits/native-package-32256601.json"
 }

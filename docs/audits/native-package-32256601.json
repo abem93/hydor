@@ -1,0 +1,289 @@
+{
+  "sourceCommit": "322566019514ac35f9de43cd831a5c4bb6e5c511",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/window-browser-32256601",
+  "packageVerification": {
+    "agentToolFilesMatched": 36,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "sourceCommit": "322566019514ac35f9de43cd831a5c4bb6e5c511",
+    "sourceArchiveSha256": "f00632e4175cd50419fdcd47059578ea9da842442e01e6d651d48c6243760930",
+    "criticalHashes": 16,
+    "sourceFilesMatched": 7473,
+    "macMetadataFiles": 7473,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "installReady": false,
+    "installedApplicationChanged": false,
+    "liveHandoff": false
+  },
+  "nativeAcceptance": {
+    "sourceCommit": "322566019514ac35f9de43cd831a5c4bb6e5c511",
+    "cases": [
+      {
+        "case": "corresponding-source",
+        "exit": 0,
+        "log": "/tmp/hydor-passkey-package-acceptance-o7l6tx04/corresponding-source/run.log"
+      },
+      {
+        "case": "personal-browser",
+        "exit": 0,
+        "log": "/tmp/hydor-passkey-package-acceptance-o7l6tx04/personal-browser/run.log"
+      },
+      {
+        "case": "workspace",
+        "exit": 0,
+        "log": "/tmp/hydor-passkey-package-acceptance-o7l6tx04/workspace/run.log"
+      }
+    ],
+    "generatedDataOnly": true,
+    "realKeychainAccessed": false,
+    "installedAppModified": false,
+    "realHandoff": false
+  },
+  "personalBrowser": {
+    "passkeysActualMode": true,
+    "passkeysLiveState": true,
+    "passkeysSettingsTruthful": true,
+    "extensionReviewUI": true,
+    "extensionPermissionsUI": true,
+    "extensionActionUI": true,
+    "extensionDisableUI": true,
+    "siteDataIsolation": true,
+    "pageExports": true,
+    "reload": true,
+    "forwardedDenied": true
+  },
+  "workspace": {
+    "tasksSidebar": true,
+    "taskEdit": true,
+    "taskHistory": true,
+    "taskSession": true,
+    "calendarBottom": true,
+    "pinnedAboveActive": true,
+    "grouping": {
+      "explicitTask": true,
+      "internalReviewHidden": true,
+      "manualActive": true,
+      "parent": true,
+      "scheduledProject": true
+    },
+    "filterPersistence": true,
+    "terminal0": {
+      "cwd": "/private/tmp/hydor-native-workspace-U7Jukw/home/worktree-a",
+      "id": "tmy17pv6z83",
+      "input": true,
+      "rendered": true
+    },
+    "terminal1": {
+      "cwd": "/private/tmp/hydor-native-workspace-U7Jukw/home/working-files-b",
+      "id": "tmy17pvv95h",
+      "input": true,
+      "rendered": true
+    },
+    "terminalReload": true,
+    "terminalEnvironment": true,
+    "browserReload": true,
+    "eventReconnect": true,
+    "signInAfterRevocation": true,
+    "stopPreservesTerminals": true,
+    "railMarker": {
+      "aligned": true,
+      "direct": true,
+      "selectionUnique": true
+    }
+  },
+  "linuxFocused": {
+    "sourceCommit": "9ff332cf2651cc86e7c5802e2714a91b906c236a",
+    "cases": [
+      {
+        "case": "source-check",
+        "exit": 0
+      },
+      {
+        "case": "build-headed-test",
+        "exit": 0
+      },
+      {
+        "case": "actual-headed-browser",
+        "exit": 0
+      }
+    ],
+    "sourceCleanAfter": true,
+    "sourceHashes": {
+      "server/browser/session.ts": "e3a1efa43e4e8697b0fa143df51bf43d248f1c295541b60be22b6398135781b0",
+      "server/browser/password-actions.ts": "6b93f7ca6d7edcae91bbb8e1c763cc88071b78e5fe0ac5980186c81a496a0a24",
+      "server/browser/passkey-window-test.ts": "5e2c1709d2b272688f9b8fe2ec3102afb858bad65bc1dc18c08e2fef5b0e407d",
+      "web/src/features/browser/passwordsState.ts": "643b6a44e186092432013547c0a7f05e91e23beafa7b85a2a36d0c2d56e3d5ae"
+    },
+    "browser": {
+      "ok": true,
+      "ownedPrivatePipe": true,
+      "debuggingTcp": false,
+      "headlessFlag": false,
+      "capability": {
+        "platform": "linux",
+        "securityKeys": true,
+        "platformAuth": "none",
+        "synced": false,
+        "browserWindow": true
+      },
+      "actualDocumentVisible": true,
+      "secureGeneratedLocalhost": true,
+      "virtualUsbRegistration": true,
+      "virtualUsbAssertion": true,
+      "credentialMatched": true,
+      "physicalAuthenticatorTested": false,
+      "realAccountsUsed": false,
+      "realKeychainAccessed": false,
+      "gpuDisabled": true,
+      "browserVersion": "Chrome/156.0.8078.159",
+      "windowBounds": {
+        "left": 10,
+        "top": 10,
+        "width": 1279,
+        "height": 799,
+        "windowState": "normal"
+      }
+    },
+    "log": "/tmp/hydor-qa-disk/hydor-window-committed-0ubuawdd/run.log",
+    "generatedDataOnly": true,
+    "noDefaultRoute": true,
+    "readonlyCgroups": true,
+    "physicalHardware": false
+  },
+  "linuxToPackageDifference": [
+    "docs/audits/automation-expiry-fixture.json",
+    "docs/audits/native-package-bab877c0.json",
+    "docs/audits/window-passkeys-source.json",
+    "docs/fork-updates.md",
+    "server/automations/tests.ts",
+    "tauri-client/PARITY.md",
+    "tauri-client/README.md",
+    "tauri-client/tests/personal-browser-proof.js"
+  ],
+  "nativeObserverCorrection": {
+    "cause": "Tauri invoke is non-writable, so assigning a counter did not observe real calls.",
+    "correction": "The fixture observes completed metadata callbacks and passes each original callback unchanged; read-only native methods stay intact.",
+    "failedAcceptance": "native-observer-before.json",
+    "diagnostic": "native-observer-diagnostic.json",
+    "correctedDiagnostic": "native-observer-corrected.json"
+  },
+  "affectedChecks": {
+    "browserGuideFindTranslationSuites": 122,
+    "nativePasswordUnitTests": 7,
+    "finalTypesAndTwoFocusedSuites": true,
+    "publishedPolicyGuideAndTypesLog": "/tmp/hydor-check-r1dufd8h/run.log"
+  },
+  "rustAudit": {
+    "sourceCommit": "b2ce1fa1ddaca9f6f56f94a5d27cd5b03e993cb7",
+    "exit": 0,
+    "lockSha256": "26b9fc9ec4031a4cded3cb5903d0e9c31ad011d1fa8fcc3795166e00d79b2044",
+    "freshAdvisoryDatabase": true,
+    "vulnerabilities": {
+      "found": false,
+      "count": 0,
+      "list": []
+    },
+    "warnings": {},
+    "database": {
+      "advisory-count": 1691,
+      "last-commit": "b935532369496f94343cd356147c9516516e0f42",
+      "last-updated": "2026-12-24T03:49:44+01:00"
+    },
+    "lockfile": {
+      "dependency-count": 424
+    },
+    "report": "/tmp/hydor-rust-audit-g2hi_1qj/audit.json"
+  },
+  "fullRegression": {
+    "status": "complete-full-run-and-verified-fixture-repair",
+    "initial": {
+      "sourceCommit": "9ff332cf2651cc86e7c5802e2714a91b906c236a",
+      "diagnosticOnly": false,
+      "sourceModified": false,
+      "exit": 1,
+      "testsRequested": "entire default checkout suite; repository NEEDS suites remain excluded",
+      "hostFilesystemMounts": false,
+      "ipDefaultRouteAbsent": true,
+      "unixBrokerIsolationNotInferredFromRouting": true,
+      "userId": 1000,
+      "realDataCopied": false,
+      "node": "v22.23.4",
+      "log": "/tmp/hydor-qa-disk/hydor-full-window-q5lzysf0/run.log"
+    },
+    "correctedFixture": {
+      "sourceCommit": "322566019514ac35f9de43cd831a5c4bb6e5c511",
+      "cases": [
+        {
+          "case": "automation-expiry-check",
+          "exit": 0
+        }
+      ],
+      "sourceCleanAfter": true,
+      "testSha256": "ad17bbe2b13987e40142400e359ac17a1efad212ceaf2a92042d4c083d815b2a",
+      "schedulerSha256": "d9e80435951e2e9822f7da9424c52059bf68b52fa922948c3b022e4f761c10cc",
+      "log": "/tmp/hydor-qa-disk/hydor-expiry-corrected-gvri5olp/run.log",
+      "generatedDataOnly": true,
+      "noDefaultRoute": true,
+      "readonlyCgroups": true
+    },
+    "sourceRelationship": {
+      "fullRunSource": "9ff332cf2651cc86e7c5802e2714a91b906c236a",
+      "correctedCheckSource": "322566019514ac35f9de43cd831a5c4bb6e5c511",
+      "onlyChangedPaths": [
+        "docs/audits/automation-expiry-fixture.json",
+        "docs/audits/native-package-bab877c0.json",
+        "docs/audits/window-passkeys-source.json",
+        "docs/fork-updates.md",
+        "server/automations/tests.ts",
+        "tauri-client/PARITY.md",
+        "tauri-client/README.md",
+        "tauri-client/tests/personal-browser-proof.js"
+      ],
+      "fullSuitesPassed": 799,
+      "fullSuitesTotal": 800,
+      "knownFailure": "server/automations/tests.ts",
+      "correctedAutomationSuitePassed": true,
+      "correctedTypesPassed": true,
+      "excludedEnvironmentSuites": 12,
+      "realDataCopied": false,
+      "installedApplicationChanged": false,
+      "applicationRuntimeSourceUnchanged": true
+    },
+    "singleAllGreenRunAfterCorrection": false,
+    "allKnownFailuresResolved": true,
+    "fullLog": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/window-browser-32256601/linux-full-run.log",
+    "correctedLog": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/window-browser-32256601/linux-corrected-run.log"
+  },
+  "npmAudit": {
+    "freshRegistryCheckPerformed": false,
+    "reason": "Automatic approval review requires explicit permission for npm dependency metadata upload; permission remains pending."
+  },
+  "limits": [
+    "Hidden generated-data native checks do not prove physical input, hardware passkeys, real printers, OS permissions or actual service accounts.",
+    "The owned browser controls its passkey methods; no direct platform-authenticator integration is added to the streamed app view.",
+    "Full physical iPad, external-display and remaining complete application acceptance are open.",
+    "Real recovery import, consistent protected-data backup and idle-review verification remain required before live handoff.",
+    "The initial full run passed799 of800 suites. Its sole unchanged test-fixture failure is preserved and the corrected suite passes separately on Mac and Linux; no single all-green800-suite rerun is claimed."
+  ],
+  "installReady": false,
+  "installedApplicationChanged": false,
+  "realDataCopied": false,
+  "realKeychainAccessed": false,
+  "realDataHandoff": false,
+  "automationFixtureEvidence": "docs/audits/automation-expiry-fixture.json",
+  "linuxRuntimeSourceMatchesPackage": true
+}
