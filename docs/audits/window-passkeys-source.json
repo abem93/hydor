@@ -1,0 +1,115 @@
+{
+  "baseCommit": "5845bd75c59681087759620050b7f369a23e4825",
+  "workingTreeAtVerification": true,
+  "status": "source-verified-matching-package-pending",
+  "changedSourceHashes": {
+    ".github/workflows/tauri-candidate.yml": "cd493a45bec7f9fea28d671e3b2eb3275fe20f48e72aa3e2febf492e4de5ad25",
+    "README.md": "25a3efdc59fe42a646e7542d2cdae1331494ea96b0bbbb5d96f25eb656b632e5",
+    "docs/features.md": "f3933df216b15e992824b4e7941da4aba23a569f3a3a177e856342a2d2b9ba25",
+    "docs/guide/07-web.md": "0789ff51b0b812883062b351cf025a66d587904ed06eecb4c2b601baeee79a10",
+    "server/browser/logins.ts": "09482e816dec404700e493ce6271854addad702239e03a3e2a5a1b13e1bb3927",
+    "server/browser/password-actions.ts": "6b93f7ca6d7edcae91bbb8e1c763cc88071b78e5fe0ac5980186c81a496a0a24",
+    "server/browser/session.ts": "e3a1efa43e4e8697b0fa143df51bf43d248f1c295541b60be22b6398135781b0",
+    "server/browser/passkeys-test.ts": "80e45acfa7f12e84f8f67e0165949b26f1884eae8c0cb03af5558904ee34d31f",
+    "server/browser/passkey-window-test.ts": "d1df803209300663fd2747a4d4fcf528a3d6209dab7b6dfbbdab338af8e1fcf1",
+    "server/find/shipped-vectors.json": "78f817c048041780e46ad11df2a9313474fb7c16bd03a20ac14239d7e0d5a11c",
+    "server/tauri-password-requests-test.ts": "7204c7f7674a7f745b67378aab10c424ad085381b79c3ba20cd5b80bf81bab2e",
+    "shared/passwords.ts": "9d7c8fe2a895a25c37991008c7ecd50167082b7e82685eb437e902b8ac9b92d3",
+    "tauri-client/README.md": "8fa4b323769a1665aecf49b7e616550a9cd71c98467b8df4f29201681e08df26",
+    "tauri-client/native/password-requests.cjs": "7ebeb14ec0a5dcb5b27beed7b342d9fcd741210a7623170fc785275340053cd8",
+    "tauri-client/src-tauri/src/password_ui.rs": "d2d79185cb250fed90943d2a3afc337c9f383c789aee9e681d1a3f23dff1235c",
+    "tauri-client/tests/native-personal-browser.mjs": "b18d5c80c8c536901bd5247637b91f95dee49b9702b35d54775473618dd69eaa",
+    "tauri-client/tests/password-requests.mjs": "9536c19c0d94a40cc8bbd2f7cd6bd2c4df20b278cc963d8965d6c2d163473def",
+    "tauri-client/tests/personal-browser-proof.js": "9e5263732c63a2f96191834e844d562072bbfc57a1efea3be9934762533ecf4e",
+    "web/src/features/browser/Passwords.tsx": "8d1fcb1075f354f048eda56a6dce8c596887d306ee33e8976832aeb4073f3ce8",
+    "web/src/features/browser/Settings.tsx": "c5bfe6bedf890faa8d4705d59446f9d2928f90f46826a0aff2b17c6982a730b4",
+    "web/src/features/browser/passkeyWords.ts": "1c5405a10862d582dac809d50f88ff3979cd4ca1a8f147f233236249aeee7f8d",
+    "web/src/features/browser/passkeyWords-test.ts": "00d39926ab8c939d0947a59afb69e0e0f9d5fe37adbf0989323930fd10201f85",
+    "web/src/features/browser/passwordsState.ts": "643b6a44e186092432013547c0a7f05e91e23beafa7b85a2a36d0c2d56e3d5ae",
+    "web/src/features/browser/passwordsState-test.ts": "9785790347669a04a9d265584bbe10ebdb3971f172a635b4fdff1400bdbaeb9e",
+    "web/src/i18n/strings.json": "ccf66dab6272bff89e68e88d298486c8f94447aa861abaa3c6c54dc73aed98b3",
+    "docs/guide/de/07-web.md": "eae7369af8ec196d7ec0d41d85deb707b7157a709e792741f0c2d5c76d808917",
+    "web/src/i18n/de.json": "c8f43ef7b7a78f0d235df975c0845ccf4da9e1b0968d08f4eeb1a23a3d9fc9d2",
+    "docs/guide/el/07-web.md": "4e01a4141a6db277b274d7cd08ab46d3387f8a61f7e313d8ad01662d0659458c",
+    "web/src/i18n/el.json": "aa65e90cbe09b6f846c1d9e0c97a34f0df83027fd2f221474d8e8edcd59de9c2",
+    "docs/guide/es/07-web.md": "79ebbf18b5c7c0bdab3225ca051b102d9d2db27a0616a6a34bd59b0c5ab97eb6",
+    "web/src/i18n/es.json": "734cc50da10532ffb9143ad3018b66d96f2f227ea37e25c023d6a2ec41b77e49",
+    "docs/guide/fr/07-web.md": "0c1486ed04fb2b679dfa21c38114099c024056d255610025125768b0d7d4c18c",
+    "web/src/i18n/fr.json": "943db38921ed9fc57ced475ffe39e1b0de65652e27d25593b345524a6dd3e3e5",
+    "docs/guide/ja/07-web.md": "4c9d38222d18826710c1e0604b3ebae5bc8993220950eb5b28548c0ecdb0267b",
+    "web/src/i18n/ja.json": "69f4c76a4c891a72f1cdbe355a09b3d0cc846f7fc52d1d18296be6a0b0c5f3ba",
+    "docs/guide/pt/07-web.md": "50b89f95eb985a6f47874528d8a88614c284534ccef82997fe76eee188e8967f",
+    "web/src/i18n/pt.json": "21231bec2cc5b434923d83dc544595a945db416bfa25f3c8fc54398ef303f046",
+    "docs/guide/zh/07-web.md": "999caff8ace4a2919f8f967a3c5e78d239066786492d84fb533109ae5e3a7c75",
+    "web/src/i18n/zh.json": "4597a9a1e0ee93cb1f502f0ec77bc5199ca46c0e36c2ce928e87fb383bafa116"
+  },
+  "scope": [
+    "Actual launched headless mode is retained on Chromium; availability never trusts a merely saved setting.",
+    "Only the open owned personal full browser under user control advertises its own sign-in window. No browser or authenticator starts for a metadata request.",
+    "Private zero-field capability request and exact metadata reply schema preserve generation, expiry, child and trusted-window restrictions; no HTTP credential endpoint.",
+    "Settings and Browser subscribe to actual personal state and connection changes; older or disconnected replies cannot restore stale availability.",
+    "The full browser owns its sign-in methods. Hydor does not read, import or keep its passkeys. Default headless mode remains unavailable."
+  ],
+  "checks": {
+    "initialFocused": "/tmp/hydor-check-k4dbf3p_/run.log",
+    "fixturePortabilityFailure": "/tmp/hydor-check-q_5n_s8y/run.log",
+    "correctedFiveSuites": "/tmp/hydor-check-m70mxp82/run.log",
+    "guideTranslationFindNineteenSuites": "/tmp/hydor-check-8tg4o696/run.log",
+    "browserAndNative": {
+      "parentCommit": "5845bd75c59681087759620050b7f369a23e4825",
+      "workingTreeModified": true,
+      "cargoLockSha256": "26b9fc9ec4031a4cded3cb5903d0e9c31ad011d1fa8fcc3795166e00d79b2044",
+      "cases": [
+        {
+          "case": "generated-settings-guide",
+          "exit": 0,
+          "log": "/tmp/hydor-window-passkey-milestone-yo91qdg_/settings-guide.log"
+        },
+        {
+          "case": "native-password-unit",
+          "exit": 0,
+          "log": "/tmp/hydor-window-passkey-milestone-yo91qdg_/native-tests.log"
+        },
+        {
+          "case": "browser-guide-find-i18n",
+          "exit": 0,
+          "log": "/tmp/hydor-window-passkey-milestone-yo91qdg_/browser-check.log"
+        }
+      ],
+      "privateProfiles": true,
+      "realKeychainAccessed": false,
+      "installedAppModified": false,
+      "npmAuditUpload": false
+    },
+    "finalSubscriptionReconnectTwoSuites": "/tmp/hydor-check-oycrilnx/run.log"
+  },
+  "existingWindowPrototype": {
+    "sourceCommit": "d5bc6b42ec05dccea675752f5eb8486f07af8317",
+    "localEvidence": "/tmp/hydor-headed-passkey-review-yacl_aso",
+    "actualHeadedOwnedChromium": true,
+    "actualDocumentVisible": true,
+    "virtualUsbRegistrationAndAssertion": true,
+    "privatePipe": true,
+    "physicalKeyTested": false,
+    "modeReportingChangeIncluded": false
+  },
+  "fixtureCorrection": "The new default Mac regression originally used a Linux proc path and a private-constructor utility type. Both were corrected without changing product behavior; all five relevant suites then passed.",
+  "documentation": {
+    "uiLanguages": 8,
+    "guides": 8,
+    "settingsGuideRegenerated": true,
+    "vectorsRegeneratedOnCpu": true,
+    "manualCiChecksUpdated": true,
+    "remoteWorkflowDispatched": false
+  },
+  "pending": [
+    "Exact committed Linux headed-mode regression including new capability helper.",
+    "Matching self-contained native package and actual Settings-only state subscription acceptance.",
+    "Physical authenticator/OS/device acceptance and remaining complete app parity.",
+    "Explicit npm advisory-upload approval, human recovery import, consistent live backup and idle-review handoff."
+  ],
+  "installedApplicationChanged": false,
+  "realDataCopied": false,
+  "realKeychainAccessed": false,
+  "installReady": false
+}

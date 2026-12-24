@@ -1,6 +1,6 @@
 // Native-only personal-tab actions. Passwords go directly from the vault to the owned CDP session.
 import {BROWSING_KEY, BROWSING_PROFILE} from '../../shared/browser.ts';
-import {siteOf, type TabFields} from '../../shared/passwords.ts';
+import {siteOf, type TabFields, type PasskeyState} from '../../shared/passwords.ts';
 import {HttpError} from '../auth.ts';
 import type {DB} from '../db.ts';
 import {fillable,loginOrigin,readLogin,touchLogin} from './logins.ts';
@@ -46,4 +46,18 @@ export async function suggestPersonalPassword(target:unknown,browser:PasswordBro
  const filled=await tab.fillPassword({url,username:'',password},true);
  if(ownTab(target,browser)!==tab||tab.url!==url)throw new HttpError(409,'The personal browser tab changed');
  return {filled};
+}
+
+export interface PasskeyBrowser {
+  key: string; driver: 'user' | 'agent'; closed: boolean;
+  chromium: {native: boolean; profile: string; closed: boolean; headless: boolean; chrome: {shell?: boolean}};
+}
+/** Only the running owned full-browser window can offer its own authenticator UI. Does not start a browser. */
+export function personalPasskeys(browser: PasskeyBrowser | undefined = browserOf(BROWSING_KEY)): PasskeyState {
+  const browserWindow = process.env.HYDOR_DESKTOP_FLAVOR === 'tauri' && !!browser &&
+    browser.key === BROWSING_KEY && browser.driver === 'user' && browser.closed === false &&
+    browser.chromium.native === false && browser.chromium.profile === BROWSING_PROFILE &&
+    browser.chromium.closed === false && browser.chromium.headless === false && !browser.chromium.chrome.shell;
+  return {platform: process.platform === 'darwin' ? 'mac' : process.platform === 'win32' ? 'windows' : 'linux',
+    securityKeys: browserWindow, platformAuth: 'none', synced: false, browserWindow};
 }

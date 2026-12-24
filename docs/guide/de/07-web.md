@@ -1667,7 +1667,9 @@ Dafür verlässt nichts deinen Computer, und es wird kein Modell aufgerufen. Ein
 
 ### Passwörter und Passkeys
 
-In der Tauri-Vorschau füllt der Passwort-Chip gespeicherte Zugangsdaten aus oder schlägt für eine Registrierung ein starkes Passwort vor. Nach einer erfolgreichen Anmeldung bietet die Leiste **Anzeigen**, **Speichern**, **Nicht jetzt** und **Nie für diese Website** an. Nichts wird automatisch gespeichert. Unbeantwortete Fragen bleiben höchstens 30 Minuten im Speicher und verschwinden, wenn der Tab geschlossen wird oder ein Agent die Steuerung übernimmt. Physische Sicherheitsschlüssel und Plattform-Passkeys sind in dieser Vorschau nicht verfügbar. Die Einstellungen zeigen die vom Browser gemeldete Verfügbarkeit von Passkeys; während die Antwort geladen wird, steht dort **Wird geprüft …**.
+In der Tauri-Vorschau füllt der Passwort-Chip gespeicherte Zugangsdaten aus oder schlägt für eine Registrierung ein starkes Passwort vor. Nach einer erfolgreichen Anmeldung bietet die Leiste **Anzeigen**, **Speichern**, **Nicht jetzt** und **Nie für diese Website** an. Nichts wird automatisch gespeichert. Unbeantwortete Fragen bleiben höchstens 30 Minuten im Speicher und verschwinden, wenn der Tab geschlossen wird oder ein Agent die Steuerung übernimmt. Ohne eigenes Browserfenster sind Passkeys nicht verfügbar. Die Einstellungen zeigen die vom Browser gemeldete Verfügbarkeit von Passkeys; während die Antwort geladen wird, steht dort **Wird geprüft …**.
+
+Aktiviere **Ein Fenster anzeigen** unter [**Einstellungen → Browser**](/settings?s=browser&find=Show%20a%20window), bevor du deinen eigenen Browser öffnest. Läuft er bereits, übernimm die Wahl beim nächsten Neustart der App, wenn keine Aufgaben laufen. Bestehende Sitzungen laufen weiter, wenn du die Option speicherst. Schließe die Passkey-Anmeldung in diesem Browserfenster ab; dein gewählter Browser bestimmt die verfügbaren Methoden. Die Einstellungen melden Passkeys nur als verfügbar, wenn dein eigener vollständiger Browser geöffnet ist und du die Steuerung hast. Hydor liest oder speichert diese Passkeys nicht.
 
 Passwortfelder werden erneut geprüft, nachdem die Seite oder ein eingebetteter Frame dargestellt oder in der Größe geändert wurde.
 
@@ -1696,6 +1698,8 @@ Deine Passwörter werden in der Datenbank des Tresors gespeichert, mit dem Schl�
 Agenten sehen nie deine Passwörter, deine Benutzernamen oder den Bereich, außer bei einer Anmeldung, bei der **Agenten dürfen es verwenden** eingeschaltet ist, und dann nur über den Namen. Wo der Schlüssel des Tresors aufbewahrt wird und wie du einen Wiederherstellungsschlüssel speicherst, steht unter [Wo der Schlüssel des Tresors aufbewahrt wird](/guide/connections#where-the-vaults-key-is-kept).
 
 Unter [Einstellungen → Browser → Passwörter](/settings?s=browser&find=Passwords) findest du **Speichern von Passwörtern anbieten** (die Leiste), **Starkes Passwort anbieten** (der Vorschlag des Chips **Passwörter** in Registrierungsformularen), **Passkeys**, den Schalter für den Schlüssel des Tresors und den Wiederherstellungsschlüssel.
+
+Die folgenden Passkey-Grenzen gelten für den eingebetteten Electron-Browser. In Tauris eigenem Browserfenster verwaltet dein gewählter Browser seine Anmeldemethoden selbst.
 
 **Passkeys** funktionieren so, wie Chromium sie anbietet: Eine Website, die dich mit einem Passkey anmeldet, kann auf jedem Computer einen Sicherheitsschlüssel (USB oder NFC) verwenden, unter Windows zusätzlich Windows Hello. Auf einem Mac ist Touch ID ausgeschaltet: Apple erlaubt einer App die Nutzung nur, wenn Apple die App mit einer Schlüsselbundgruppe signiert hat, und diese Kopie von Hydor ist selbst signiert.
 
@@ -2043,6 +2047,8 @@ Die Tauri-Kandidatin liest jetzt den Status von Bedienungshilfen und Bildschirma
 Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste losgelassen wird. Eine andere Sitzung kann die Eingabe erst nach der Bereinigung übernehmen. Schlägt sie fehl, meldet Stop einen Fehler und die nativen Stopptasten bleiben für einen erneuten Versuch aktiv. Die Bereinigung einer älteren Aktion kann die Eingabe einer neueren Sitzung nicht freigeben. Auch das Ende eines Turns, das Entfernen einer Sitzung oder das Abschalten der Computernutzung löst die Bereinigung aus.
 
 ## Einen Agenten fragen
+
+- Wie melde ich mich mit einem Passkey in Tauris Browserfenster an?
 
 - Warum folgen Adressleiste und Seitensuche dem Bereich, in den ich in Tauris geteilter Ansicht klicke?
 

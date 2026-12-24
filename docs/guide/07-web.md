@@ -1668,7 +1668,9 @@ Nothing leaves your computer for any of this, and no model is called. A link ano
 
 ### Passwords and passkeys
 
-In the Tauri preview, the password chip fills a saved sign-in or suggests a strong password for a sign-up form. After a successful sign-in, the bar offers **Show**, **Save**, **Not now** and **Never for this site**. Nothing is saved automatically. Unanswered questions stay only in memory for up to 30 minutes and go away when the tab closes or an agent takes control. Physical security keys and platform passkeys are not available in this preview. Settings shows the passkey availability reported by your browser; while the answer loads, it shows **Checking…**.
+In the Tauri preview, the password chip fills a saved sign-in or suggests a strong password for a sign-up form. After a successful sign-in, the bar offers **Show**, **Save**, **Not now** and **Never for this site**. Nothing is saved automatically. Unanswered questions stay only in memory for up to 30 minutes and go away when the tab closes or an agent takes control. Passkeys are unavailable without a separate browser window. Settings shows the passkey availability reported by your browser; while the answer loads, it shows **Checking…**.
+
+Enable **Show a window** in [**Settings → Browser**](/settings?s=browser&find=Show%20a%20window) before opening your personal Browser. If it is already running, apply this choice at your next idle app restart. Existing sessions keep running when you save the option. Complete passkey sign-in in that browser window; your selected browser determines the available methods. Settings reports availability only while your own full browser is open and you have control. Hydor does not read or keep these passkeys.
 
 Password fields are checked again after a page or embedded frame is laid out or resized.
 
@@ -1697,6 +1699,8 @@ Your passwords are kept in the vault's database, encrypted with the vault's key,
 Agents never see your passwords, your usernames or the panel, except a sign-in whose **Agents may use it** is on, and then only by name. Where the vault's key is kept, and how to save a recovery key, is in [Where the vault's key is kept](/guide/connections#where-the-vaults-key-is-kept).
 
 [Settings → Browser → Passwords](/settings?s=browser&find=Passwords) has **Offer to save passwords** (the bar), **Offer a strong password** (the **Passwords** chip's suggestion on sign-up forms), **Passkeys**, the vault key's switch and the recovery key.
+
+The following passkey limits describe the embedded Electron browser. In Tauri’s separate browser window, your selected browser manages its own sign-in methods.
 
 **Passkeys** work as Chromium offers them: a site that signs you in with a passkey can use a security key (USB or NFC) on every computer, and Windows Hello on Windows. On a Mac, Touch ID is off: Apple lets an app use it only when Apple has signed the app with a keychain group, and this copy of Hydor is signed by itself.
 
@@ -2044,6 +2048,8 @@ The Tauri candidate now reads macOS Accessibility and Screen Recording permissio
 Stop also waits for a button held between tool calls to be released. Another session cannot take over the input until cleanup finishes. If cleanup fails, Stop reports failure and the native stop keys stay armed so you can retry. Cleanup from an older action cannot release a newer session’s input. Ending a turn, removing a session or disabling computer use also schedules cleanup.
 
 ## Ask an agent
+
+- How do I sign in with a passkey in Tauri’s browser window?
 
 - Why do the address bar and find-in-page follow the pane I click in Tauri split view?
 

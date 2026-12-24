@@ -15,6 +15,7 @@ const text=(v,max)=>typeof v==='string'&&v.length<=max;
 const login=v=>typeof v==='string'&&LOGIN.test(v);
 const natural=v=>Number.isSafeInteger(v)&&v>=0;
 function operation(op,payload){
+ if(op==='passkeys'&&fields(payload,[]))return {what:'pw-passkeys',fields:{}};
  if(op==='pending-state'&&fields(payload,[]))return {what:'pw-pending-state',fields:{}};
  if(['pending-show','pending-never','pending-dismiss'].includes(op)&&fields(payload,['id'])&&pending(payload.id))return {what:'pw-'+op,fields:{...payload}};
  if(op==='pending-save'&&fields(payload,['id'],['username','password'])&&pending(payload.id)&&(!Object.hasOwn(payload,'username')||text(payload.username,500))&&(!Object.hasOwn(payload,'password')||text(payload.password,4096)))return {what:'pw-pending-save',fields:{...payload}};
@@ -37,6 +38,7 @@ function view(v){
  return true;
 }
 function safeAnswer(p,answer){
+ if(p.op==='passkeys')return fields(answer,['platform','securityKeys','platformAuth','synced','browserWindow'])&&['mac','windows','linux'].includes(answer.platform)&&typeof answer.securityKeys==='boolean'&&answer.platformAuth==='none'&&answer.synced===false&&answer.browserWindow===answer.securityKeys?{...answer}:null;
  if(p.op==='pending-state'){
   if(!fields(answer,['tabs','pending'])||!Array.isArray(answer.tabs)||answer.tabs.length>64||!Array.isArray(answer.pending)||answer.pending.length>64)return null;
   const ids=new Set(),questions=new Set();

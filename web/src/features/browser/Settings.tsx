@@ -145,7 +145,7 @@ export function BrowserSettingsBody() {
           <Row
             label="Show a window"
             hint={st?.chrome?.shell ? 'Playwright’s headless shell cannot show one' : 'A window on this machine’s screen too'}
-            info="Off: the browser runs out of sight and you watch it here. On: a window on this machine’s screen too."
+            info="Off: the browser runs out of sight and you watch it here. On: a window on this machine’s screen too. Applies when the browser next starts."
             control={st && s ? <Switch on={!s.headless && !st.chrome?.shell} label="Show a window" disabled={!!st.chrome?.shell} onChange={(v) => set({ headless: !v })} /> : <Throbber className="text-fg-3" />}
           />
         )}

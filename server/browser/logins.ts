@@ -451,6 +451,7 @@ export function passwordRoutes(d: Deps, o: { breachBase?: string } = {}) {
   });
 
   // What only the desktop app asks, over its own channel (a password's value goes nowhere else).
+  answerDesktop('pw-passkeys', async () => ({ ...(await import('./password-actions.ts')).personalPasskeys() }));
   answerDesktop('pw-form-tab', async (m) => ({ ...(await import('./password-actions.ts')).personalTabFields(m.target) }));
   answerDesktop('pw-form-suggest',async m=>(await import('./password-actions.ts')).suggestPersonalPassword(m.target));
   answerDesktop('pw-form-fill', async (m) => (await import('./password-actions.ts')).fillPersonalLogin(db, m.target, m.id));

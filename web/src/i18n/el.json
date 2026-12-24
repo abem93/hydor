@@ -37511,5 +37511,7 @@
   "The approved extension changed; review it again": "Η εγκεκριμένη επέκταση άλλαξε· ελέγξτε την ξανά",
   "Secure network isolation is not available on this architecture": "Η ασφαλής απομόνωση δικτύου δεν είναι διαθέσιμη σε αυτή την αρχιτεκτονική",
   "Hydor could not create a private connection for this session": "Το Hydor δεν μπόρεσε να δημιουργήσει ιδιωτική σύνδεση για αυτή τη συνεδρία",
-  "Passkeys are not available in this browser.": "Τα κλειδιά πρόσβασης δεν είναι διαθέσιμα σε αυτό το πρόγραμμα περιήγησης."
+  "Passkeys are not available in this browser.": "Τα κλειδιά πρόσβασης δεν είναι διαθέσιμα σε αυτό το πρόγραμμα περιήγησης.",
+  "Complete passkey sign-in in the browser window. Your browser determines which methods are available.": "Ολοκληρώστε τη σύνδεση με κλειδί πρόσβασης στο παράθυρο του προγράμματος περιήγησης. Το πρόγραμμα περιήγησής σας καθορίζει ποιες μέθοδοι είναι διαθέσιμες.",
+  "Off: the browser runs out of sight and you watch it here. On: a window on this machine’s screen too. Applies when the browser next starts.": "Ανενεργό: το πρόγραμμα περιήγησης τρέχει αθέατο και το παρακολουθείτε εδώ. Ενεργό: και ένα παράθυρο στην οθόνη αυτού του μηχανήματος. Ισχύει την επόμενη φορά που θα ξεκινήσει το πρόγραμμα περιήγησης."
 }

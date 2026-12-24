@@ -4,10 +4,12 @@
 // The bar's questions and each tab's sign-in fields come from the app (desktop/passwords.cjs); the vault key's switch and
 // recovery key too (`hydorDesktop.vault`). Passwords.tsx draws the panel, the bar, the key chip and the settings.
 import { useEffect } from 'react';
+import { BROWSING_KEY, type BrowserEvent } from '@shared/browser';
 import { create } from 'zustand';
 import type { ImportCounts, LoginView, PasskeyState, PasswordsList, PendingSignin, TabFields, VaultKeyState } from '@shared/passwords';
 import { api, del, enc, patch, post } from '../../lib/api';
 import { onFeatureEvent } from '../../lib/featureEvents';
+import { live } from '../../lib/ws';
 import { machineId } from '../../lib/machine';
 import { toast } from '../../lib/store';
 
@@ -106,6 +108,7 @@ const takeVault = (r: { state: VaultKeyState } | null) => {
  * and the bar's questions. Reads the list, the vault's state and the questions waiting once.
  */
 export function usePasswordsLive(on: boolean) {
+  usePasskeysLive(on);
   useEffect(() => {
     if (!on) return;
     void loadPasswords();
@@ -113,7 +116,6 @@ export function usePasswordsLive(on: boolean) {
     if (passwordsHere()) {
       const b = bridge();
       void b.pending().then((pending) => usePasswords.setState({ pending }), () => {});
-      void loadPasskeys();
       offs.push(
         b.onTab((t) => usePasswords.setState((s) => ({ tabs: { ...s.tabs, [t.target]: t } }))),
         b.onPending((p) => usePasswords.setState((s) => ({ pending: [...s.pending.filter((x) => x.id !== p.id), p] }))),
@@ -124,11 +126,41 @@ export function usePasswordsLive(on: boolean) {
   }, [on]);
 }
 
-/** What passkeys can do here (the desktop app says). */
-export async function loadPasskeys() {
-  if (!passwordsHere() || usePasswords.getState().passkeys) return;
+/** Subscribe only to personal-browser ownership/open changes, never its frames or page updates. */
+export function listenPasskeys(): () => void {
+  if (!passwordsHere()) return () => {};
+  let mode: string | undefined;
+  const off = onFeatureEvent('browser', (event) => {
+    const data = event.data as BrowserEvent;
+    if (event.key !== BROWSING_KEY || data.type !== 'state') return;
+    const next = data.view.open ? data.view.driver : 'closed';
+    if (mode === next) return;
+    mode = next;
+    void loadPasskeys(true);
+  });
+  const offStatus = live.onStatus((up) => {
+    mode = undefined;
+    if (up) void loadPasskeys(true);
+    else {++passkeyRead; usePasswords.setState({passkeys: null});}
+  });
+  const offSocket = live.sub(BROWSING_KEY);
+  void loadPasskeys(true);
+  return () => {off(); offStatus(); offSocket();};
+}
+
+export function usePasskeysLive(on = true) {
+  useEffect(() => {if (on) return listenPasskeys();}, [on]);
+}
+
+let passkeyRead = 0;
+/** The latest native read wins across browser restarts and control handoffs. */
+export async function loadPasskeys(force = false) {
+  if (!passwordsHere() || (!force && usePasswords.getState().passkeys)) return;
+  const read = ++passkeyRead;
+  if (force) usePasswords.setState({ passkeys: null });
   try {
-    usePasswords.setState({ passkeys: await bridge().passkeys() });
+    const passkeys = await bridge().passkeys();
+    if (read === passkeyRead) usePasswords.setState({ passkeys });
   } catch {}
 }
 

@@ -35688,5 +35688,7 @@
   "The approved extension changed; review it again": "承認した拡張機能が変更されました。もう一度確認してください",
   "Secure network isolation is not available on this architecture": "このアーキテクチャでは安全なネットワーク隔離を利用できません",
   "Hydor could not create a private connection for this session": "Hydorはこのセッションの非公開の接続を作成できませんでした",
-  "Passkeys are not available in this browser.": "このブラウザーではパスキーを利用できません。"
+  "Passkeys are not available in this browser.": "このブラウザーではパスキーを利用できません。",
+  "Complete passkey sign-in in the browser window. Your browser determines which methods are available.": "ブラウザーのウィンドウでパスキーによるログインを完了してください。利用できる方法はブラウザーによって決まります。",
+  "Off: the browser runs out of sight and you watch it here. On: a window on this machine’s screen too. Applies when the browser next starts.": "オフ：ブラウザは画面に表示されずに動作し、ここで確認できます。オン：このマシンの画面にもウィンドウを表示します。ブラウザーを次に起動したときに反映されます。"
 }

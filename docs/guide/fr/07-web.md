@@ -1667,7 +1667,9 @@ Rien ne quitte votre ordinateur pour tout cela, et aucun modèle n’est appelé
 
 ### Mots de passe et clés d’accès
 
-Dans la version préliminaire Tauri, la pastille des mots de passe remplit une connexion enregistrée ou propose un mot de passe robuste pour une inscription. Après une connexion réussie, la barre propose **Afficher**, **Enregistrer**, **Pas maintenant** et **Jamais pour ce site**. Rien n’est enregistré automatiquement. Les questions sans réponse restent seulement en mémoire pendant 30 minutes au maximum et disparaissent à la fermeture de l’onglet ou lorsqu’un agent prend le contrôle. Les clés de sécurité physiques et les clés d’accès de la plateforme ne sont pas disponibles dans cette version préliminaire. Les paramètres affichent la disponibilité des clés d’accès signalée par le navigateur ; pendant le chargement de la réponse, ils affichent **Vérification…**.
+Dans la version préliminaire Tauri, la pastille des mots de passe remplit une connexion enregistrée ou propose un mot de passe robuste pour une inscription. Après une connexion réussie, la barre propose **Afficher**, **Enregistrer**, **Pas maintenant** et **Jamais pour ce site**. Rien n’est enregistré automatiquement. Les questions sans réponse restent seulement en mémoire pendant 30 minutes au maximum et disparaissent à la fermeture de l’onglet ou lorsqu’un agent prend le contrôle. Les clés d’accès ne sont pas disponibles sans fenêtre de navigateur séparée. Les paramètres affichent la disponibilité des clés d’accès signalée par le navigateur ; pendant le chargement de la réponse, ils affichent **Vérification…**.
+
+Activez **Afficher une fenêtre** dans [**Paramètres → Navigateur**](/settings?s=browser&find=Show%20a%20window) avant d’ouvrir votre navigateur personnel. S’il fonctionne déjà, appliquez ce choix au prochain redémarrage de l’app lorsqu’aucune tâche n’est en cours. Les sessions existantes continuent lorsque vous enregistrez l’option. Terminez la connexion par clé d’accès dans cette fenêtre ; le navigateur choisi détermine les méthodes disponibles. Les paramètres indiquent leur disponibilité uniquement si votre navigateur personnel complet est ouvert et que vous avez le contrôle. Hydor ne lit ni ne conserve ces clés d’accès.
 
 Les champs de mot de passe sont vérifiés à nouveau après l’affichage ou le redimensionnement de la page ou d’un cadre intégré.
 
@@ -1696,6 +1698,8 @@ Vos mots de passe sont conservés dans la base de données du coffre, chiffrés 
 Les agents ne voient jamais vos mots de passe, vos noms d’utilisateur ni le panneau, sauf une connexion dont l’option **Les agents peuvent l’utiliser** est activée, et alors seulement par son nom. L’endroit où la clé du coffre est conservée, et la façon d’enregistrer une clé de récupération, sont décrits dans [Où la clé du coffre est conservée](/guide/connections#where-the-vaults-key-is-kept).
 
 [Paramètres → Navigateur → Mots de passe](/settings?s=browser&find=Passwords) propose **Proposer d’enregistrer les mots de passe** (la barre), **Proposer un mot de passe robuste** (la suggestion de la pastille **Mots de passe** sur les formulaires d’inscription), **Clés d’accès**, l’interrupteur de la clé du coffre et la clé de récupération.
+
+Les limites suivantes concernent le navigateur Electron intégré. Dans la fenêtre séparée de Tauri, le navigateur choisi gère ses propres méthodes de connexion.
 
 Les **clés d’accès** fonctionnent comme Chromium les propose : un site qui vous connecte avec une clé d’accès peut utiliser une clé de sécurité (USB ou NFC) sur tous les ordinateurs, et Windows Hello sous Windows. Sur un Mac, Touch ID est désactivé : Apple n’autorise une app à l’utiliser que si Apple l’a signée avec un groupe de trousseau, et cet exemplaire de Hydor est signé par lui-même.
 
@@ -2043,6 +2047,8 @@ La version candidate de Tauri lit les autorisations macOS d’Accessibilité et 
 Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’outils. Une autre session ne peut pas prendre le contrôle de la saisie avant la fin du nettoyage. S’il échoue, Stop signale l’échec et les touches d’arrêt natives restent actives pour vous permettre de réessayer. Le nettoyage d’une ancienne action ne peut pas relâcher les entrées d’une session plus récente. La fin d’un tour, la suppression d’une session ou la désactivation du contrôle de l’ordinateur déclenche aussi le nettoyage.
 
 ## Demander à un agent
+
+- Comment me connecter avec une clé d’accès dans la fenêtre du navigateur de Tauri ?
 
 - Pourquoi la barre d’adresse et la recherche suivent-elles le volet choisi dans la vue partagée Tauri ?
 

@@ -37,6 +37,8 @@ if(process.env.HYDOR_PASSWORD_FIXTURE_CHILD==='1'){
  const ask=(op:string,payload:Record<string,unknown>)=>new Promise<any>((resolve,reject)=>{const id=crypto.randomUUID(),timer=setTimeout(()=>{waiting.delete(id);reject(Error('Generated password request timed out'));},8000);waiting.set(id,{resolve,timer});broker.request({type:'password-client-request',id,generation:1,expiresAt:Date.now()+5000,op,payload});});
  try{
   await ready;
+  const capabilities=await ask('passkeys',{});assert.equal(capabilities.ok,true);
+  assert.deepEqual(capabilities.answer,{platform:process.platform==='darwin'?'mac':process.platform==='win32'?'windows':'linux',securityKeys:false,platformAuth:'none',synced:false,browserWindow:false},'Metadata reads do not start an owned browser');
   const saved=await ask('save',{url:'https://generated.example/login',username:'generated-user',password:'generated-native-password',note:'generated-note'});assert.equal(saved.ok,true,"saved action: "+JSON.stringify(saved));const id=saved.answer.login.id;
   assert.equal((await ask('tab',{target:'generated-target'})).ok,false,'A private form request cannot pick an absent personal tab');
   assert.equal((await ask('fill',{target:'generated-target',id})).ok,false,'A saved login alone does not authorize any target');

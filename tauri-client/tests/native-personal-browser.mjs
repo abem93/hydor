@@ -84,6 +84,8 @@ try{
  const rows=db.prepare('select id,username,password,note from browser_logins').all();assert.equal(db.prepare('select v from kv where k=?').get('browser.extensions').v,legacyPreferences,'Legacy extension preferences retained without rewrite');db.close();assert.equal(rows.length,2);assert(rows.some(row=>row.id===result.recordId));
  for(const row of rows)for(const key of ['username','password','note']){if(key==='note'&&row[key]===null)continue;assert.match(row[key],/^v1\.[0-9a-f]{8}\./,'Generated login '+key+' is encrypted');}
  assert.equal(result.passkeysSettingsTruthful,true,'Settings describes the actual native capability after reload');
+ assert.equal(result.passkeysActualMode,true,'Saved mode changes do not misreport a running browser');
+ assert.equal(result.passkeysLiveState,true,'Settings receives browser changes without remaining on Browser');
  assert(result.editableContextUI&&result.editableCutUI&&result.scratchClipboardOnly,'Actual editable menu with isolated clipboard adapter');
  assert(result.richEditableContextUI,'Actual rich-text context editing');
  assert(result.iframeEditableContextUI,'Actual cross-process iframe editing');

@@ -111,12 +111,14 @@ export interface TabFields {
 /** What passkeys can do in this app (desktop/passwords.cjs): only what Chromium offers, said plainly. */
 export interface PasskeyState {
   platform: 'mac' | 'windows' | 'linux';
-  /** Security keys (USB or NFC). */
+  /** Security keys reported as available by the desktop browser. */
   securityKeys: boolean;
   /** The computer's own: Windows Hello; on a Mac, Touch ID is off (it needs Apple's signing, which this Hydor does not have). */
   platformAuth: 'windows-hello' | 'touch-id-off' | 'none';
-  /** Passkeys kept by iCloud Keychain or another app (1Password…): not reachable here. */
+  /** Direct app integration with another provider: none. A full browser window handles its own methods. */
   synced: false;
+  /** A full browser window handles sign-in; Hydor does not read its passkeys. */
+  browserWindow?: boolean;
 }
 
 /** The longest password, username and note kept. */

@@ -226,6 +226,12 @@ fn tab_fields(value: &Value) -> bool {
 fn fill_result(value: &Value) -> bool {
     exact(value, &["filled"], &[]) && value["filled"].as_u64().is_some_and(|n| n <= 10000)
 }
+fn passkey_state(value: &Value) -> bool {
+    let platform = if cfg!(target_os="macos") {"mac"} else if cfg!(target_os="windows") {"windows"} else {"linux"};
+    exact(value, &["platform","securityKeys","platformAuth","synced","browserWindow"], &[]) &&
+        value["platform"] == platform && value["platformAuth"] == "none" && value["synced"] == false &&
+        value["securityKeys"].is_boolean() && value["browserWindow"] == value["securityKeys"]
+}
 fn pending_id(value:&Value)->bool {
  value.as_str().and_then(|id|id.strip_prefix("pq_")).is_some_and(|id|id.len()==22&&id.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'_'||b==b'-'))
 }
@@ -525,8 +531,9 @@ pub async fn password_action(
                 let answer=ask(&window,generation,"suggest",fields.0.take())?;if !fill_result(&answer.0){return Err(ERROR.into());}Ok(json!({"filled":answer.0["filled"]}))
             }
             "passkeys" if exact(&fields.0,&[],&[]) => {
-                // The current streamed/headless browser has no physical authenticator integration.
-                Ok(json!({"platform":if cfg!(target_os="macos"){"mac"}else if cfg!(target_os="windows"){"windows"}else{"linux"},"securityKeys":false,"platformAuth":if cfg!(target_os="macos"){"touch-id-off"}else{"none"},"synced":false}))
+                let answer=ask(&window,generation,"passkeys",json!({}))?;
+                if !passkey_state(&answer.0) { return Err(ERROR.into()); }
+                Ok(answer.0.clone())
             }
             "fill" if exact(&fields.0,&["target","id"],&[]) && target_id(&fields.0["target"]) && record_id(&fields.0["id"]) => {
                 let answer=ask(&window,generation,"fill",fields.0.take())?;
@@ -600,6 +607,17 @@ mod tests {
     }
 
     use super::*;
+    #[test]
+    fn passkey_capabilities_are_exact_platform_metadata() {
+        let platform=if cfg!(target_os="macos") {"mac"} else if cfg!(target_os="windows") {"windows"} else {"linux"};
+        let base=json!({"platform":platform,"securityKeys":true,"platformAuth":"none","synced":false,"browserWindow":true});
+        assert!(passkey_state(&base));
+        let mut closed=base.clone();closed["securityKeys"]=false.into();closed["browserWindow"]=false.into();assert!(passkey_state(&closed));
+        for (key,value) in [("password",json!("generated secret")),("securityKeys",json!("true")),("browserWindow",json!(false)),("platform",json!("other")),("platformAuth",json!("windows-hello")),("synced",json!(true))] {
+            let mut invalid=base.clone();invalid[key]=value;assert!(!passkey_state(&invalid));
+        }
+        let mut missing=base;missing.as_object_mut().unwrap().remove("browserWindow");assert!(!passkey_state(&missing));
+    }
     #[test]
     fn personal_form_actions_are_bounded_metadata_only() {
         assert!(target_id(&json!("generated-target")));

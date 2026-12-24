@@ -23,7 +23,7 @@ import {
   dismissRecoveryOffer,
   fillLogin,
   importCounts,
-  loadPasskeys,
+  usePasskeysLive,
   loadVault,
   loginsFor,
   openWithRecoveryKey,
@@ -614,11 +614,11 @@ export function PasswordsSettings({ vaultOnly = false }: { vaultOnly?: boolean }
   const prefs = usePrefs((s) => s.prefs);
   const v = usePasswords((s) => s.vault);
   const passkeys = usePasswords((s) => s.passkeys);
+  usePasskeysLive(!vaultOnly);
   const [confirm, confirmNode] = useConfirm();
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     void loadVault();
-    void loadPasskeys();
   }, []);
   const sealed = v?.mode === 'sealed';
   const flip = async (on: boolean) => {

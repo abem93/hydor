@@ -149,6 +149,7 @@ export class Chromium {
     /** The desktop app's connection to its own browser (desktopEngine.ts), when this is that one. */
     readonly conn: string | null = null,
     private readonly stopped: Promise<void> = Promise.resolve(),
+    readonly headless: boolean = false,
   ) {
     this.cdp = cdp;
     if (this.ownedZoom) this.resourceTargets = new OwnedResourceTargets(cdp, () => this.gone());
@@ -211,7 +212,7 @@ export class Chromium {
       proxy.close();
       throw e;
     }
-    const c = (self = new Chromium(profile, chrome, dir, proc, cdp, proxy, null, stopped));
+    const c = (self = new Chromium(profile, chrome, dir, proc, cdp, proxy, null, stopped, headless));
     try {
       await c.init();
       if(personal&&deps&&process.connected===true){

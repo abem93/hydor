@@ -1667,7 +1667,9 @@ Nada sai do seu computador por causa disso, e nenhum modelo é chamado. Um link 
 
 ### Senhas e chaves de acesso
 
-Na prévia do Tauri, o chip de senhas preenche um login salvo ou sugere uma senha forte para cadastro. Após um login bem-sucedido, a barra oferece **Mostrar**, **Salvar**, **Agora não** e **Nunca para este site**. Nada é salvo automaticamente. Perguntas sem resposta ficam apenas na memória por até 30 minutos e desaparecem quando a aba fecha ou um agente assume o controle. Chaves de segurança físicas e chaves de acesso da plataforma não estão disponíveis nesta prévia. As configurações mostram a disponibilidade de chaves de acesso informada pelo navegador; enquanto a resposta carrega, mostram **Verificando…**.
+Na prévia do Tauri, o chip de senhas preenche um login salvo ou sugere uma senha forte para cadastro. Após um login bem-sucedido, a barra oferece **Mostrar**, **Salvar**, **Agora não** e **Nunca para este site**. Nada é salvo automaticamente. Perguntas sem resposta ficam apenas na memória por até 30 minutos e desaparecem quando a aba fecha ou um agente assume o controle. Chaves de acesso não estão disponíveis sem uma janela separada do navegador. As configurações mostram a disponibilidade de chaves de acesso informada pelo navegador; enquanto a resposta carrega, mostram **Verificando…**.
+
+Ative **Mostrar uma janela** em [**Configurações → Navegador**](/settings?s=browser&find=Show%20a%20window) antes de abrir seu próprio navegador. Se ele já estiver em execução, aplique a escolha na próxima reinicialização do app sem tarefas em andamento. As sessões existentes continuam quando você salva a opção. Conclua o login com chave de acesso nessa janela; o navegador escolhido determina os métodos disponíveis. As configurações só indicam disponibilidade enquanto seu próprio navegador completo estiver aberto e você tiver o controle. O Hydor não lê nem guarda essas chaves de acesso.
 
 Os campos de senha são verificados novamente depois que a página ou um quadro incorporado é exibido ou redimensionado.
 
@@ -1696,6 +1698,8 @@ Suas senhas ficam guardadas no banco de dados do cofre, criptografadas com a cha
 Os agentes nunca veem suas senhas, seus nomes de usuário nem o painel, exceto um login cuja opção **Os agentes podem usá-la** esteja ativada, e então somente pelo nome. Onde a chave do cofre fica guardada e como salvar uma chave de recuperação estão em [Onde fica a chave do cofre](/guide/connections#where-the-vaults-key-is-kept).
 
 [Configurações → Navegador → Senhas](/settings?s=browser&find=Passwords) tem **Oferecer para salvar senhas** (a barra), **Oferecer uma senha forte** (a sugestão do chip **Senhas** em formulários de cadastro), **Chaves de acesso**, o interruptor da chave do cofre e a chave de recuperação.
+
+Os limites a seguir descrevem o navegador integrado do Electron. Na janela separada do Tauri, o navegador escolhido gerencia seus próprios métodos de login.
 
 As **Chaves de acesso** funcionam como o Chromium as oferece: um site que permite entrar com uma chave de acesso pode usar uma chave de segurança (USB ou NFC) em qualquer computador, e o Windows Hello no Windows. No Mac, o Touch ID fica desativado: a Apple só permite que um app o use quando ela mesma assinou o app com um grupo de chaveiro, e esta cópia do Hydor é assinada por conta própria.
 
@@ -2043,6 +2047,8 @@ A versão candidata do Tauri lê os estados de Acessibilidade e Gravação de Te
 Stop também espera que um botão mantido pressionado entre chamadas de ferramentas seja solto. Outra sessão só pode assumir a entrada depois da limpeza. Se ela falhar, Stop informa a falha e as teclas nativas de parada continuam ativas para você tentar de novo. A limpeza de uma ação antiga não pode soltar a entrada de uma sessão mais recente. Encerrar um turno, remover uma sessão ou desativar o uso do computador também agenda a limpeza.
 
 ## Pedir a um agente
+
+- Como faço login com uma chave de acesso na janela do navegador do Tauri?
 
 - Por que a barra de endereços e a busca seguem o painel em que clico na visualização dividida do Tauri?
 

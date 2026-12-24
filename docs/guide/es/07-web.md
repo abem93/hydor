@@ -1667,7 +1667,9 @@ Nada sale de tu computadora por nada de esto, y no se llama a ningún modelo. Un
 
 ### Contraseñas y llaves de acceso
 
-En la versión preliminar de Tauri, el chip de contraseñas rellena un inicio de sesión guardado o sugiere una contraseña segura para registrarte. Tras iniciar sesión correctamente, la barra ofrece **Mostrar**, **Guardar**, **Ahora no** y **Nunca para este sitio**. No se guarda nada automáticamente. Las preguntas sin responder permanecen solo en memoria hasta 30 minutos y desaparecen al cerrar la pestaña o ceder el control a un agente. Las llaves de seguridad físicas y las claves de acceso de la plataforma no están disponibles en esta versión preliminar. La configuración muestra la disponibilidad de llaves de acceso que informa el navegador; mientras se carga la respuesta, muestra **Comprobando…**.
+En la versión preliminar de Tauri, el chip de contraseñas rellena un inicio de sesión guardado o sugiere una contraseña segura para registrarte. Tras iniciar sesión correctamente, la barra ofrece **Mostrar**, **Guardar**, **Ahora no** y **Nunca para este sitio**. No se guarda nada automáticamente. Las preguntas sin responder permanecen solo en memoria hasta 30 minutos y desaparecen al cerrar la pestaña o ceder el control a un agente. Las llaves de acceso no están disponibles sin una ventana de navegador independiente. La configuración muestra la disponibilidad de llaves de acceso que informa el navegador; mientras se carga la respuesta, muestra **Comprobando…**.
+
+Activa **Mostrar una ventana** en [**Configuración → Navegador**](/settings?s=browser&find=Show%20a%20window) antes de abrir tu propio navegador. Si ya está funcionando, aplica esta elección en el próximo reinicio de la app cuando no haya tareas en curso. Las sesiones existentes siguen funcionando al guardar la opción. Completa el inicio de sesión con llave de acceso en esa ventana; el navegador elegido determina los métodos disponibles. La configuración solo indica disponibilidad cuando tu propio navegador completo está abierto y tienes el control. Hydor no lee ni guarda estas llaves de acceso.
 
 Los campos de contraseña se vuelven a comprobar después de que la página o un marco incrustado se muestre o cambie de tamaño.
 
@@ -1696,6 +1698,8 @@ Tus contraseñas se guardan en la base de datos de la bóveda, cifradas con la c
 Los agentes nunca ven tus contraseñas, tus nombres de usuario ni el panel, salvo un inicio de sesión que tenga activada la opción **Los agentes pueden usarla**, y entonces solo por su nombre. Dónde se guarda la clave de la bóveda y cómo guardar una clave de recuperación se explica en [Dónde se guarda la clave de la bóveda](/guide/connections#where-the-vaults-key-is-kept).
 
 [Configuración → Navegador → Contraseñas](/settings?s=browser&find=Passwords) tiene **Ofrecer guardar contraseñas** (la barra), **Ofrecer una contraseña segura** (la sugerencia del chip **Contraseñas** en los formularios de registro), **Llaves de acceso**, el interruptor de la clave de la bóveda y la clave de recuperación.
+
+Los siguientes límites de llaves de acceso describen el navegador integrado de Electron. En la ventana independiente de Tauri, el navegador elegido gestiona sus propios métodos de inicio de sesión.
 
 Las **llaves de acceso** funcionan como las ofrece Chromium: un sitio que te permite iniciar sesión con una llave de acceso puede usar una llave de seguridad (USB o NFC) en cualquier computadora, y Windows Hello en Windows. En una Mac, Touch ID está desactivado: Apple solo permite que una app lo use cuando Apple ha firmado la app con un grupo de llaveros, y esta copia de Hydor está firmada por sí misma.
 
@@ -2043,6 +2047,8 @@ La versión candidata de Tauri consulta los permisos de Accesibilidad y Grabaci�
 Stop también espera a que se suelte un botón mantenido entre llamadas a herramientas. Otra sesión no puede controlar la entrada hasta que termine la limpieza. Si falla, Stop informa del fallo y las teclas nativas de parada siguen activas para que puedas reintentarlo. La limpieza de una acción anterior no puede soltar la entrada de una sesión más reciente. Terminar un turno, quitar una sesión o desactivar el uso de la computadora también programa la limpieza.
 
 ## Pregunta a un agente
+
+- ¿Cómo inicio sesión con una llave de acceso en la ventana del navegador de Tauri?
 
 - ¿Por qué la barra de direcciones y la búsqueda siguen el panel que pulso en la vista dividida de Tauri?
 

@@ -36404,5 +36404,7 @@
   "The approved extension changed; review it again": "Die freigegebene Erweiterung wurde geändert; prüfe sie erneut",
   "Secure network isolation is not available on this architecture": "Sichere Netzwerkisolierung ist auf dieser Architektur nicht verfügbar",
   "Hydor could not create a private connection for this session": "Hydor konnte keine private Verbindung für diese Sitzung anlegen",
-  "Passkeys are not available in this browser.": "Passkeys sind in diesem Browser nicht verfügbar."
+  "Passkeys are not available in this browser.": "Passkeys sind in diesem Browser nicht verfügbar.",
+  "Complete passkey sign-in in the browser window. Your browser determines which methods are available.": "Schließe die Passkey-Anmeldung im Browserfenster ab. Dein Browser bestimmt, welche Methoden verfügbar sind.",
+  "Off: the browser runs out of sight and you watch it here. On: a window on this machine’s screen too. Applies when the browser next starts.": "Aus: Der Browser läuft im Hintergrund und du siehst ihn hier. Ein: Zusätzlich erscheint ein Fenster auf dem Bildschirm dieses Computers. Wirkt beim nächsten Start des Browsers."
 }
