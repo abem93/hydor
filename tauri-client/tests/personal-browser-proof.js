@@ -20,13 +20,16 @@
    if(location.pathname!=='/settings'){location.href='/settings?s=browser&find=Passkeys';return;}
    await wait(()=>document.body.innerText.includes('Passkeys are not available in this browser.'),'Settings reflects the real unavailable passkey capability');
    assert(!document.body.innerText.includes('Security keys work.'),'Settings does not promise unsupported security keys');
-   const nativeInvoke=window.__TAURI_INTERNALS__.invoke.bind(window.__TAURI_INTERNALS__);let passkeyReads=0,lastPasskey;
-   window.__TAURI_INTERNALS__.invoke=(name,args)=>{const request=nativeInvoke(name,args);return name==='password_action'&&args?.op==='passkeys'?request.then(value=>{passkeyReads++;lastPasskey=value;return value;}):request;};
+   // Native invoke is read-only; observe completed replies without replacing it.
+   const callbacks=window.__TAURI_INTERNALS__.callbacks,originalSet=callbacks.set;let passkeyReads=0,lastPasskey;
+   assert(callbacks instanceof Map&&!Object.hasOwn(callbacks,'set'),'Unmodified native callback registry is available to the scratch fixture');
+   callbacks.set=function(id,callback){return originalSet.call(this,id,value=>{if(value&&typeof value.securityKeys==='boolean'&&typeof value.browserWindow==='boolean'&&value.platformAuth==='none'&&value.synced===false){passkeyReads++;lastPasskey=value;}return callback(value);});};
+   assert(Object.hasOwn(callbacks,'set'),'Observe actual replies without replacing read-only native invoke');
    try {
     await call('/api/browser/sessions/browsing/close',{});
     await wait(()=>passkeyReads>0&&lastPasskey?.securityKeys===false&&lastPasskey?.browserWindow===false&&document.body.innerText.includes('Passkeys are not available in this browser.'),'Settings receives the real browser-close event and completes the native capability read');
     assert(!(await view()).open,'Only the generated personal browser closed');
-   } finally {window.__TAURI_INTERNALS__.invoke=nativeInvoke;}
+   } finally {delete callbacks.set;assert(callbacks.set===originalSet,'Native callback registry restored');}
    window.__hydorScratchProof={done:true,ok:true,...result,reload:true,forwardedDenied:true,passkeysSettingsTruthful:true,passkeysLiveState:true,cookieExposed:document.cookie.includes('wa_session='),keychainUsed:false};return;
   }
   if(location.pathname!=='/browser'){location.href='/browser?url='+encodeURIComponent(fixture.pageOrigin+'/a');return;}
