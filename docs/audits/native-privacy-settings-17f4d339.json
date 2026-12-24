@@ -1,0 +1,595 @@
+{
+  "sourceCommit": "17f4d339bfa6226be0fbf12f8804776241fa1920",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/privacy-settings-17f4d339",
+  "packageVerification": {
+    "sourceCommit": "17f4d339bfa6226be0fbf12f8804776241fa1920",
+    "sourceArchiveSha256": "a8223ffebd8c40d53ab911578b8a18769fa365e9470fafd938e15b96b2201dfb",
+    "criticalHashes": 16,
+    "sourceFilesMatched": 7477,
+    "macMetadataFiles": 7477,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "agentToolFilesMatched": 36,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "packageLaunched": false,
+    "liveHandoffPerformed": false
+  },
+  "acceptance": {
+    "sourceCommit": "17f4d339bfa6226be0fbf12f8804776241fa1920",
+    "cases": [
+      {
+        "case": "package",
+        "exit": 0,
+        "log": "/tmp/hydor-native-settings-acceptance-x_usx9gl/package/run.log",
+        "result": {
+          "sourceCommit": "17f4d339bfa6226be0fbf12f8804776241fa1920",
+          "sourceArchiveSha256": "a8223ffebd8c40d53ab911578b8a18769fa365e9470fafd938e15b96b2201dfb",
+          "criticalHashes": 16,
+          "sourceFilesMatched": 7477,
+          "macMetadataFiles": 7477,
+          "compiledServerMatched": true,
+          "webAssetsMatched": 620,
+          "agentToolFilesMatched": 36,
+          "productionReact": true,
+          "strictSignature": true,
+          "architecture": "arm64",
+          "nativeLicenseEntries": 244,
+          "missingLicenseTexts": 0,
+          "fixedParsers": {
+            "parse5": {
+              "version": "8.1.1",
+              "copies": 1
+            },
+            "domutils": {
+              "version": "4.1.0",
+              "copies": 1
+            }
+          },
+          "packageLaunched": false,
+          "liveHandoffPerformed": false
+        }
+      },
+      {
+        "case": "bridge",
+        "exit": 0,
+        "log": "/tmp/hydor-native-settings-acceptance-x_usx9gl/bridge/run.log",
+        "nativeProof": "/private/tmp/hydor-native-workspace-D4R81Q/proof.json",
+        "result": {
+          "auxiliaryCookie": true,
+          "auxiliaryNativeDenied": true,
+          "cookieExposed": false,
+          "done": true,
+          "externalLinks": true,
+          "fullDiskAccess": true,
+          "nativeDesktopSettings": {
+            "fixture": true,
+            "fullDiskRequests": 0
+          },
+          "nativeMediaPolicy": {
+            "cameraDenied": true,
+            "fixture": true,
+            "microphoneDenied": true
+          },
+          "nativePrint": {
+            "fixture": true,
+            "nativePrintRequests": 0,
+            "validated": 0
+          },
+          "nativeTray": {
+            "actionsWithoutSideEffects": true,
+            "fixture": true,
+            "iconInstalled": false
+          },
+          "ok": true,
+          "queryPaths": true,
+          "sandboxedPreview": {
+            "bridgeAbsent": true,
+            "kind": "hydor-native-frame-probe",
+            "nativeDenied": true,
+            "origin": "null",
+            "parentDenied": true
+          },
+          "shortcutPermissionDenied": true,
+          "stopConfirmed": true
+        }
+      },
+      {
+        "case": "workspace",
+        "exit": 0,
+        "log": "/tmp/hydor-native-settings-acceptance-x_usx9gl/workspace/run.log",
+        "nativeProof": "/private/tmp/hydor-native-workspace-80Abix/proof.json",
+        "result": {
+          "browser": {
+            "hiddenFixtureWatch": true,
+            "keyboardInput": true,
+            "livePixels": true,
+            "open": true,
+            "pointerClick": true,
+            "scopedInput": true,
+            "url": "http://127.0.0.1:60226/submitted?value=native-qa",
+            "userControl": true
+          },
+          "browserDiagnostics": {
+            "image": {
+              "h": 500,
+              "rect": {
+                "bottom": 610.171875,
+                "height": 222.359375,
+                "left": 829.203125,
+                "right": 1183,
+                "top": 387.8125,
+                "width": 353.796875,
+                "x": 829.203125,
+                "y": 387.8125
+              },
+              "w": 800
+            },
+            "inputTrace": [
+              {
+                "body": "{\"events\":[{\"t\":\"mouse\",\"type\":\"move\",\"x\":0.078125,\"y\":0.04999999999999995}],\"target\":\"82B55C7471751237673B98E9BB332B6E\"}",
+                "status": 200
+              },
+              {
+                "body": "{\"events\":[{\"t\":\"mouse\",\"type\":\"down\",\"x\":0.078125,\"y\":0.04999999999999995,\"button\":\"left\",\"clicks\":1},{\"t\":\"mouse\",\"type\":\"up\",\"x\":0.078125,\"y\":0.04999999999999995,\"button\":\"left\",\"clicks\":1},{\"t\":\"text\",\"text\":\"native-qa\"},{\"t\":\"mouse\",\"type\":\"move\",\"x\":0.078125,\"y\":0.1500000000000001},{\"t\":\"mouse\",\"type\":\"down\",\"x\":0.078125,\"y\":0.1500000000000001,\"button\":\"left\",\"clicks\":1},{\"t\":\"mouse\",\"type\":\"up\",\"x\":0.078125,\"y\":0.1500000000000001,\"button\":\"left\",\"clicks\":1}],\"target\":\"82B55C7471751237673B98E9BB332B6E\"}",
+                "status": 200
+              },
+              {
+                "body": "{\"events\":[{\"t\":\"mouse\",\"type\":\"move\",\"x\":0.078125,\"y\":0.3125}],\"target\":\"82B55C7471751237673B98E9BB332B6E\"}",
+                "status": 200
+              },
+              {
+                "body": "{\"events\":[{\"t\":\"mouse\",\"type\":\"down\",\"x\":0.078125,\"y\":0.3125,\"button\":\"left\",\"clicks\":1},{\"t\":\"mouse\",\"type\":\"up\",\"x\":0.078125,\"y\":0.3125,\"button\":\"left\",\"clicks\":1}],\"target\":\"82B55C7471751237673B98E9BB332B6E\"}",
+                "status": 200
+              },
+              {
+                "body": "{\"events\":[{\"t\":\"mouse\",\"type\":\"move\",\"x\":0.078125,\"y\":0.42499999999999993}],\"target\":\"82B55C7471751237673B98E9BB332B6E\"}",
+                "status": 200
+              },
+              {
+                "body": "{\"events\":[{\"t\":\"mouse\",\"type\":\"down\",\"x\":0.078125,\"y\":0.42499999999999993,\"button\":\"left\",\"clicks\":1},{\"t\":\"mouse\",\"type\":\"up\",\"x\":0.078125,\"y\":0.42499999999999993,\"button\":\"left\",\"clicks\":1}],\"target\":\"82B55C7471751237673B98E9BB332B6E\"}",
+                "status": 200
+              }
+            ],
+            "viewport": {
+              "h": 800,
+              "w": 1280
+            }
+          },
+          "browserReload": true,
+          "browserReloadReadiness": {
+            "finalAddress": "http://127.0.0.1:60226/submitted?value=native-qa",
+            "initialAddress": "http://127.0.0.1:60226/submitted?value=native-qa"
+          },
+          "calendarBottom": true,
+          "contextLongPressNoClick": true,
+          "cookieExposed": false,
+          "desktopBridge": {
+            "coreDenied": true,
+            "foreignContextsDenied": true,
+            "inPlaceSignIn": true,
+            "pickerFixture": true,
+            "revealFixture": true,
+            "signIn": true
+          },
+          "desktopUserAgentRecognized": true,
+          "done": true,
+          "eventReconnect": true,
+          "filterPersistence": true,
+          "fixture": {
+            "places": [
+              "space:qaproject"
+            ],
+            "projects": [
+              "qaproject"
+            ],
+            "sessions": [
+              {
+                "key": "claude:qa-native-b"
+              },
+              {
+                "key": "claude:qa-parent",
+                "space": "qaproject"
+              },
+              {
+                "key": "claude:qa-native-a"
+              },
+              {
+                "key": "claude:qa-child-task",
+                "space": "qaproject"
+              },
+              {
+                "key": "codex:qa-internal-review",
+                "space": "qaproject"
+              },
+              {
+                "key": "claude:qa-scheduled",
+                "space": "qaproject"
+              }
+            ]
+          },
+          "forkUpdateStatus": true,
+          "framePreparations": [
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": false,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "Native QA /submitted?value=native-qa",
+                "url": "http://127.0.0.1:60226/submitted?value=native-qa"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": false,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "Native QA /submitted?value=native-qa",
+                "url": "http://127.0.0.1:60226/submitted?value=native-qa"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": true,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "Native QA /submitted?value=native-qa",
+                "url": "http://127.0.0.1:60226/submitted?value=native-qa"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": true,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "Native QA /submitted?value=native-qa",
+                "url": "http://127.0.0.1:60226/submitted?value=native-qa"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": true,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "Native QA /submitted?value=native-qa",
+                "url": "http://127.0.0.1:60226/submitted?value=native-qa"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": false,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "Native QA /submitted?value=native-qa",
+                "url": "http://127.0.0.1:60226/submitted?value=native-qa"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": false,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "Native QA /submitted?value=native-qa",
+                "url": "http://127.0.0.1:60226/submitted?value=native-qa"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": true,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "Native QA /submitted?value=native-qa",
+                "url": "http://127.0.0.1:60226/submitted?value=native-qa"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": false,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "",
+                "url": "http://localhost:60226/qa-frame"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": false,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "",
+                "url": "http://localhost:60226/qa-frame"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": true,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "",
+                "url": "http://localhost:60226/qa-frame"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": true,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "",
+                "url": "http://localhost:60226/qa-frame"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": true,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "",
+                "url": "http://localhost:60226/qa-frame"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": false,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "",
+                "url": "http://localhost:60226/qa-frame"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": false,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "",
+                "url": "http://localhost:60226/qa-frame"
+              },
+              "status": 200
+            },
+            {
+              "context": {
+                "back": true,
+                "editing": {
+                  "copy": true,
+                  "writable": true
+                },
+                "forward": false,
+                "image": "",
+                "link": "",
+                "selection": "",
+                "title": "",
+                "url": "http://localhost:60226/qa-frame"
+              },
+              "status": 200
+            }
+          ],
+          "fullDiskAccess": true,
+          "grouping": {
+            "explicitTask": true,
+            "internalReviewHidden": true,
+            "manualActive": true,
+            "parent": true,
+            "scheduledProject": true
+          },
+          "nativeDesktopSettings": {
+            "fixture": true,
+            "fullDiskRequests": 0
+          },
+          "nativeMediaPolicy": {
+            "cameraDenied": true,
+            "fixture": true,
+            "microphoneDenied": true
+          },
+          "nativePrint": {
+            "fixture": true,
+            "nativePrintRequests": 0,
+            "validated": 0
+          },
+          "nativeTray": {
+            "actionsWithoutSideEffects": true,
+            "fixture": true,
+            "iconInstalled": false
+          },
+          "ok": true,
+          "pinnedAboveActive": true,
+          "railMarker": {
+            "aligned": true,
+            "direct": true,
+            "selectionUnique": true
+          },
+          "sessionContextMenu": true,
+          "sessionIframeEditing": true,
+          "sessionRichEditing": true,
+          "shortcutSPA": true,
+          "signInAfterRevocation": true,
+          "stopPreservesTerminals": true,
+          "taskEdit": true,
+          "taskHistory": true,
+          "taskSession": true,
+          "tasksSidebar": true,
+          "terminal0": {
+            "cwd": "/private/tmp/hydor-native-workspace-80Abix/home/worktree-a",
+            "id": "tmy1bc9rzij",
+            "input": true,
+            "rendered": true
+          },
+          "terminal1": {
+            "cwd": "/private/tmp/hydor-native-workspace-80Abix/home/working-files-b",
+            "id": "tmy1bcagoql",
+            "input": true,
+            "rendered": true
+          },
+          "terminalEnvironment": true,
+          "terminalReload": true,
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) HydorMac/0.162.0 HydorTauri/0.162.0"
+        }
+      }
+    ],
+    "privateDataAndProfiles": true,
+    "realKeychainUsed": false,
+    "installedAppChanged": false,
+    "OSSettingsOpened": false,
+    "liveHandoff": false
+  },
+  "before": {
+    "source": "f28dde15ae6d767348f9cd06199cf27f9d3ed2ed",
+    "exit": 1,
+    "observedMissingFullDiskAccess": true,
+    "OSCalls": false,
+    "realDataUsed": false,
+    "log": "/tmp/hydor-native-settings-before-rcn6ahj6/run.log"
+  },
+  "nativeUnitTests": {
+    "passed": 3,
+    "filter": "desktop_bridge::tests",
+    "sourceModifiedAtCheck": true,
+    "sourceBehaviorMatchesPackage": true
+  },
+  "affectedCheckPassed": true,
+  "evidenceSha256": {
+    "before.json": "0d99cb51320f84f1eb5f4ddfa2fbbac39221c7893a5c2568be35aa36d91060d8",
+    "bridge.json": "6399838306c22d3f8d13fb3a27f342641f78bf6b3cd4adcb64d346d7994900ed",
+    "workspace.json": "9f628a4a9df0c253cda911128624c280e967e7ccd5d0bcc9e080928f4146e55b",
+    "acceptance.json": "ea7d9622a8508e7221493ea7f44da5a9ef74af00c41da3e47297149fdbc43549",
+    "affected-check.log": "17af20b06650058f8fb90c2180eecfd757c3a38a9ed24ea454e6480690e37b7b",
+    "rust-tests.json": "70e8c0fa9a559e177150c4af69a0eae7fdfa7fe71327b89c9198e88972d14144",
+    "rust-tests.log": "ecf61d95be34feffb4ca9e45f0e91a4e5209dd525fdec3f88578e3e11b4c681e",
+    "workspace.log": "18c3e76f22b0abb5b7968333af7b9db53aaa9d5fea3adb6175b82711efa9b951",
+    "bridge.log": "8054e5a62687cf2a6a2f269e4351e5994f839b35f825d8012ec5a5e2a065fc00",
+    "before.log": "3f7e0bab19315b8baa34360e42131e93058734932201877fc1324114b4e45f2b",
+    "build.json": "203c4645ae89599d5c2bce930280317503a8ff7209d5657485cb28450ba8daad",
+    "package.log": "99935773c81fd3fccf370d712b2df44a0211586ce454b326029a1ef1fcc1a0cb",
+    "build.log": "079d09cf8fc6bab00e7b7371b25581824049e4a83142480120f520e9b7d07972"
+  },
+  "defaultSuiteBaseline": {
+    "sourceCommit": "1b9bd3d05bc048d80c305bdfd8e3d4c5a6d31b71",
+    "passed": 800,
+    "excluded": 12,
+    "notRerunForThisNativeChange": true
+  },
+  "remainingSoftwareGaps": [
+    "Default browser registration and incoming OS link handling",
+    "Dropped-file native paths and move capability"
+  ],
+  "realPermissionsChanged": false,
+  "installedAppChanged": false,
+  "liveHandoff": false,
+  "installReady": false
+}
