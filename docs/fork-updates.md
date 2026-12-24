@@ -154,3 +154,8 @@ Standalone candidate `da8f6d99` passes package integrity and all seven isolated 
 ## Complete current Linux regression
 
 808/808 default suites, build and typecheck passed at `4ced0e26`; the twelve optional NEEDS suites remain excluded. The isolated VM driver was restored and the owned VM stopped. This replaces the earlier focused 108-suite result as current shared-code regression evidence, without extending physical/provider or live-data claims. See [evidence](audits/linux-complete-4ced0e26.json).
+
+
+## Existing service and database integrations
+
+The [workstation integration evaluation](workstation-integrations.md) records the existing GitHub, Linear, Slack and PostgreSQL paths and the decision to use established MySQL/database clients before building replacements. Client setup and live-provider acceptance remain pending. Review dynamically resolved stdio tools separately from locked application dependencies: existing catalog probe dates are not current provenance or advisory clearance, and a future MySQL catalog entry requires reviewed version selection and generated-database tests. No tools were installed or connected during this evaluation.

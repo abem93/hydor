@@ -86,7 +86,7 @@ but SDK availability is unverified. No existing user database or agent configura
 | Remote iPad | `server/phone`, push, responsive web, Tailscale origins | Real iPad PWA, reconnect, notification and Stage Manager validation |
 | Engineering | git, worktrees, pullrequests, terminals, preview modules | Inventory UI gaps before adding replacements |
 | Session hierarchy | subagents, children, sidebar, projects | Verify collapse, ordering and status semantics across devices |
-| Integrations | catalog entries for GitHub, Linear, Slack and Postgres | Validate least-privilege configuration; evaluate existing MySQL tools |
+| Integrations | catalog entries for GitHub, Linear, Slack and Postgres | [Source/tool evaluation recorded](../workstation-integrations.md); selected client setup and least-privilege live acceptance remain pending |
 
 Module presence is verified; end-to-end behavior and feature completeness are not yet verified.
 Electron supplies a large browser/native bridge including Chromium automation, passwords,
