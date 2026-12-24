@@ -1,0 +1,19 @@
+{
+  "sourceBlobs": {
+    "d5bc6b42ec05dccea675752f5eb8486f07af8317": "19f73a79ed27c85fa2e6be1d3555f5206b2218b1",
+    "9ff332cf2651cc86e7c5802e2714a91b906c236a": "19f73a79ed27c85fa2e6be1d3555f5206b2218b1",
+    "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8": "19f73a79ed27c85fa2e6be1d3555f5206b2218b1"
+  },
+  "failedMacLog": "/tmp/hydor-check-mby50vn6/run.log",
+  "failedLinuxSuite": "server/automations/tests.ts",
+  "cause": "The fixture end time of now plus one hour can include its next 09:00 send; it then correctly remains scheduled.",
+  "applicationSchedulingChanged": false,
+  "status": "verified-test-fixture-corrected",
+  "afterLog": "/tmp/hydor-check-2h0bro9t/run.log",
+  "afterTypesPassed": true,
+  "afterAutomationCasesPassed": 90,
+  "correction": "Use one millisecond before the actual next scheduled send as the end time instead of assuming next send is more than an hour away.",
+  "realTasksModified": false,
+  "realDataCopied": false,
+  "linuxFullRegressionStillRunning": true
+}

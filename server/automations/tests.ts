@@ -1691,8 +1691,8 @@ await test('a repeating message sets its next time first, goes on, and ends afte
   const again = scheduler.task(t.id);
   assert.ok(again.nextAt && again.nextAt > Date.now(), 'set for its next time');
   assert.equal(scheduler.messagesFor('claude:later-3')?.length, 1);
-  // Its end date is before the next time: it sends once more and goes away.
-  db.prepare('update tasks set next_at = ?, until_at = ? where id = ?').run(Date.now() - 1000, Date.now() + 3_600_000, t.id);
+  // End before the actual next send, even when 09:00 is less than an hour away.
+  db.prepare('update tasks set next_at = ?, until_at = ? where id = ?').run(Date.now() - 1000, again.nextAt! - 1, t.id);
   await tickNow();
   assert.equal(sessions.delivered.length, before + 2);
   assert.equal(scheduler.list().some((x) => x.id === t.id), false);
