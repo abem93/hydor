@@ -276,19 +276,14 @@ function run() {
   send({ ready: true });
   var pending = '';
   while (true) {
-    var pool = $.NSAutoreleasePool.alloc.init;
-    try {
-      var data = input.availableData;
-      if (!data.length) return; // An unterminated request at EOF was never fully sent.
-      // Helper escapes non-ASCII characters, so a read cannot split a UTF-8 character.
-      var chunk = ObjC.unwrap($.NSString.alloc.initWithDataEncoding(data, $.NSUTF8StringEncoding));
-      if (typeof chunk !== 'string') throw new Error('could not decode helper input');
-      var lines = (pending + chunk).split('\n');
-      pending = lines.pop();
-      for (var i = 0; i < lines.length; i++) reply(lines[i]);
-    } finally {
-      pool.drain;
-    }
+    var data = input.availableData;
+    if (Number(data.length) === 0) return; // JXA reports a string; discard any partial frame at EOF.
+    // Helper escapes non-ASCII characters, so a read cannot split a UTF-8 character.
+    var chunk = ObjC.unwrap($.NSString.alloc.initWithDataEncoding(data, $.NSUTF8StringEncoding));
+    if (typeof chunk !== 'string') throw new Error('could not decode helper input');
+    var lines = (pending + chunk).split('\n');
+    pending = lines.pop();
+    for (var i = 0; i < lines.length; i++) reply(lines[i]);
   }
 }
 `;

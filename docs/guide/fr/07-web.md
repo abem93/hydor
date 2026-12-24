@@ -1970,6 +1970,8 @@ L’utilisation de l’ordinateur est désactivée au départ. Chaque agent a au
 
 ![Paramètres → Utilisation de l’ordinateur : l’interrupteur, les deux autorisations macOS et la note sur l’arrêt d’un agent](images/web-computer.webp)
 
+Sous macOS, les demandes successives réutilisent le processus d’entrée auxiliaire, qui se termine proprement à la fermeture de la connexion. Arrêter interrompt toujours les actions en cours.
+
 Chaque programme que l’app exécute peut l’utiliser : Claude Code, Codex, Custom, Antigravity CLI, Grok Build, et d’autres agents qui parlent ACP, dans la mesure où leur programme accepte les outils de l’app et montre leurs images à son modèle.
 
 Un modèle Custom qui ne voit pas les images reçoit chaque capture d’écran sous forme de texte, rédigée par le modèle d’appoint, avec l’emplacement de chaque bouton, champ et lien, afin qu’il sache où cliquer (cela demande un modèle d’appoint qui voit les images : voir [Images pour les modèles qui ne voient pas](/guide/custom#images-for-models-that-dont-see)).

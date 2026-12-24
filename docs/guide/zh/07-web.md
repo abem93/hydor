@@ -1970,6 +1970,8 @@ Tauri 预览版会保留已保存的扩展程序和偏好设置，但旧开关�
 
 ![设置 → 电脑操控：开关、两项 macOS 权限，以及关于停止智能体的说明](images/web-computer.webp)
 
+在 macOS 上，连续请求会复用同一个输入辅助进程，连接关闭后该进程会正常退出。停止操作仍会中断当前动作。
+
 应用运行的每个程序都可以使用它：Claude Code、Codex、Custom、Antigravity CLI、Grok Build，以及其他使用 ACP 的智能体，只要其程序接受应用的工具并把图片展示给它的模型。
 
 不能看图片的 Custom 模型，会由辅助模型用文字描述每张截图，包括每个按钮、字段和链接在截图中的位置，这样它就知道该点哪里（这需要一个能看图片的辅助模型：见 [为不能看图片的模型处理图片](/guide/custom#images-for-models-that-dont-see)）。

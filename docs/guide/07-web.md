@@ -1971,6 +1971,8 @@ Computer use is off at first. Each agent also has its own **Use the computer** s
 
 ![Settings → Computer use: the switch, the two macOS permissions and the note about stopping an agent](images/web-computer.webp)
 
+On macOS, repeated requests reuse the input helper and a closed connection shuts it down cleanly. Stop still interrupts current actions.
+
 Every program the app runs can use it: Claude Code, Codex, Custom, Antigravity CLI, Grok Build, and other agents that speak ACP as far as their program takes the app's tools and shows their pictures to its model.
 
 A Custom model that doesn't see images gets each screenshot in words from the helper model, with where each button, field and link is on it, so it knows where to click (this needs a helper model that sees images: see [Images for models that don't see](/guide/custom#images-for-models-that-dont-see)).

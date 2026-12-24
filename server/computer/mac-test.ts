@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -14,11 +14,13 @@ import { MAX_SIDE, toPicture, toScreen, type Op } from './plan.ts';
 function runStdio(chunks: string[], writeReply: (value: unknown) => void, typed: string[]) {
   const dollar = Object.assign((s: string) => ({ dataUsingEncoding: () => Buffer.from(s, 'utf8') }), {
     NSFileHandle: {
-      fileHandleWithStandardInput: { get availableData() { return Buffer.from(chunks.shift() ?? '', 'ascii'); } },
+      fileHandleWithStandardInput: { get availableData() {
+        const bytes = Buffer.from(chunks.shift() ?? '', 'ascii');
+        return { length: String(bytes.length), bytes };
+      } },
       fileHandleWithStandardOutput: { writeData: (data: Buffer) => writeReply(JSON.parse(data.toString('utf8'))) },
     },
-    NSString: { alloc: { initWithDataEncoding: (data: Buffer) => data.toString('utf8') } },
-    NSAutoreleasePool: { alloc: { init: { drain: undefined } } },
+    NSString: { alloc: { initWithDataEncoding: (data: { bytes: Buffer }) => data.bytes.toString('utf8') } },
     CGEventCreate: () => ({}),
     CGEventGetLocation: () => ({ x: 10, y: 20 }),
   });
@@ -251,6 +253,36 @@ test('native macOS osascript answers successive CoreGraphics requests over the s
     assert.equal(helper.start(), ready);
   } finally {
     helper.stop();
+  }
+});
+
+test('native stdio recognizes EOF and discards an incomplete frame without spinning', { skip: process.platform !== 'darwin' }, async () => {
+  for (const tail of ['', asciiJson({ id: 2, ops: [] })]) {
+    const child = spawn('/usr/bin/osascript', ['-l', 'JavaScript', '-e', DRIVER_LOOP], { stdio: ['pipe', 'pipe', 'pipe'] });
+    let output = '', errors = '';
+    child.stdout.setEncoding('utf8');
+    child.stderr.setEncoding('utf8');
+    child.stdout.on('data', chunk => { output += chunk; });
+    child.stderr.on('data', chunk => { errors += chunk; });
+    const done = new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve, reject) => {
+      child.once('error', reject);
+      child.once('close', (code, signal) => resolve({ code, signal }));
+    });
+    const timeout = setTimeout(() => child.kill('SIGKILL'), 5_000);
+    child.stdin.on('error', () => {});
+    child.stdin.end(asciiJson({ id: 1, ops: [] }) + '\n' + tail);
+    try {
+      const result = await done;
+      assert.equal(result.signal, null, 'EOF must not need a forced stop');
+      assert.equal(result.code, 0, errors);
+      assert.deepEqual(output.trim().split('\n').map(line => JSON.parse(line)), [
+        { ready: true },
+        { id: 1, ok: true, out: { done: 0, positions: [] } },
+      ]);
+    } finally {
+      clearTimeout(timeout);
+      if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
+    }
   }
 });
 

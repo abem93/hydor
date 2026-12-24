@@ -267,6 +267,14 @@ fn again(app: &tauri::AppHandle) -> Result<bool, String> {
     }
     Ok(true)
 }
+fn notify_hidden(window: &WebviewWindow) {
+    if let Some(state) = window.app_handle().try_state::<Service>() {
+        if own_quick(window, &state.origin) {
+            let _ = window.eval("window.dispatchEvent(new Event('__hydorQuickHide'))");
+        }
+    }
+}
+
 fn hide(app: &tauri::AppHandle) -> Result<bool, String> {
     if let Some(state) = app.try_state::<Service>() {
         state
@@ -281,6 +289,7 @@ fn hide(app: &tauri::AppHandle) -> Result<bool, String> {
         }
     }
     if let Some(window) = app.get_webview_window("hydor-quick") {
+        notify_hidden(&window);
         window.hide().map_err(|_| "Quick ask cannot be hidden")?;
         return Ok(true);
     }
@@ -497,6 +506,7 @@ async fn screenshot(
         let revision = state.visibility.load(std::sync::atomic::Ordering::Acquire);
         let visible = window.is_visible().unwrap_or(false);
         let exclude = if state.fixture { 0 } else { mac::window_number(&window)? };
+        notify_hidden(&window);
         if window.hide().is_err() || window.is_visible().unwrap_or(true) {
             if visible { let _ = again(window.app_handle()); }
             return Err("Quick ask did not confirm capture concealment".into());

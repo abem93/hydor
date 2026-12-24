@@ -297,7 +297,7 @@ In den Desktop-Apps (Mac, Windows und Linux) öffnet ein Tastenkürzel, das in j
 - Unter [Einstellungen → App → Allgemein → Schnelle Frage](/settings?s=general&find=Quick%20ask%20shortcut) kannst du es ändern.
 - Das Menü des Hydor-Symbols hat ebenfalls **Schnelle Frage**.
 
-Wenn Diktieren verfügbar ist, drücke auf das Mikrofon, sprich, drücke erneut darauf und überprüfe den Text, bevor du ihn sendest.
+Wenn Diktieren verfügbar ist, drücke auf das Mikrofon, sprich, drücke erneut darauf und überprüfe den Text, bevor du ihn sendest. Wenn du das Fenster ausblendest oder schließt, wird unvollständiges Diktat verworfen, auch wenn Ergebnisse später eintreffen. Diktieren sendet keine Anfrage von selbst.
 
 Das Fenster hat ein Nachrichtenfeld, den Agenten und das Projekt, die verwendet werden (die zuletzt genutzten; im Fenster änderbar), und Chips für das, was mitgehen kann. Nichts geht mit, wenn du den Chip nicht einschaltest:
 

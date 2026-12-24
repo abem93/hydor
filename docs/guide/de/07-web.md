@@ -1970,6 +1970,8 @@ Computer Use ist zunächst ausgeschaltet. Jeder Agent hat außerdem einen eigene
 
 ![Einstellungen → Computer Use: der Schalter, die zwei macOS-Berechtigungen und der Hinweis zum Stoppen eines Agenten](images/web-computer.webp)
 
+Unter macOS verwenden wiederholte Anfragen denselben Eingabehelfer. Wenn die Verbindung geschlossen wird, beendet er sich sauber. Stopp unterbricht weiterhin die laufenden Aktionen.
+
 Jedes Programm, das die App ausführt, kann es nutzen: Claude Code, Codex, Custom, Antigravity CLI, Grok Build und andere Agenten, die ACP sprechen, soweit ihr Programm die Werkzeuge der App übernimmt und ihrem Modell deren Bilder zeigt.
 
 Ein Custom-Modell, das keine Bilder sieht, bekommt jeden Screenshot vom Hilfsmodell in Worten beschrieben, einschließlich dessen, wo auf ihm jede Schaltfläche, jedes Feld und jeder Link ist, damit es weiß, wohin es klicken muss (dafür braucht es ein Hilfsmodell, das Bilder sieht: siehe [Bilder für Modelle, die nicht sehen](/guide/custom#images-for-models-that-dont-see)).

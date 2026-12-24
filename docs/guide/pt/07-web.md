@@ -1970,6 +1970,8 @@ O Uso do computador começa desligado. Cada agente também tem a sua própria ch
 
 ![Configurações → Uso do computador: a chave, as duas permissões do macOS e a nota sobre como parar um agente](images/web-computer.webp)
 
+No macOS, solicitações sucessivas reutilizam o processo auxiliar de entrada, que termina corretamente quando a conexão é fechada. Parar continua interrompendo as ações em andamento.
+
 Todo programa que o app executa pode usá-lo: Claude Code, Codex, Custom, Antigravity CLI, Grok Build e outros agentes que falam ACP, até onde o programa deles aceita as ferramentas do app e mostra as imagens ao seu modelo.
 
 Um modelo Custom que não enxerga imagens recebe cada captura de tela descrita em palavras pelo modelo auxiliar, com a posição de cada botão, campo e link, para saber onde clicar (isso exige um modelo auxiliar que enxergue imagens: veja [Imagens para modelos que não enxergam](/guide/custom#images-for-models-that-dont-see)).

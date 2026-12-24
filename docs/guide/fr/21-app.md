@@ -297,7 +297,7 @@ Dans les apps de bureau (Mac, Windows et Linux), un raccourci qui fonctionne dan
 - [Paramètres → App → Général → Demande rapide](/settings?s=general&find=Quick%20ask%20shortcut) permet de le modifier.
 - Le menu de l’icône Hydor propose aussi **Demande rapide**.
 
-Lorsque la dictée est disponible, appuyez sur le microphone, parlez, appuyez de nouveau dessus, puis relisez le texte avant de l’envoyer.
+Lorsque la dictée est disponible, appuyez sur le microphone, parlez, appuyez de nouveau dessus, puis relisez le texte avant de l’envoyer. Masquer ou fermer la fenêtre annule la dictée inachevée, y compris les résultats qui arrivent plus tard. La dictée n’envoie jamais de demande toute seule.
 
 La fenêtre comporte une zone de message, l’agent et le projet à utiliser (ceux que vous avez utilisés en dernier ; modifiez-les dans la fenêtre), et des pastilles pour ce qui peut être joint. Rien n’est joint tant que vous n’activez pas sa pastille :
 

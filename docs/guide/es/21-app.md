@@ -297,7 +297,7 @@ En las apps de escritorio (Mac, Windows y Linux), un atajo que funciona en cualq
 - [Configuración → App → General → Pregunta rápida](/settings?s=general&find=Quick%20ask%20shortcut) lo cambia.
 - El menú del icono de Hydor también tiene **Pregunta rápida**.
 
-Cuando el dictado esté disponible, pulsa el micrófono, habla, púlsalo de nuevo y revisa el texto antes de enviarlo.
+Cuando el dictado esté disponible, pulsa el micrófono, habla, púlsalo de nuevo y revisa el texto antes de enviarlo. Al ocultar o cerrar la ventana se descarta el dictado sin terminar, incluidos los resultados que lleguen más tarde. El dictado nunca envía una solicitud por sí solo.
 
 La ventana tiene un cuadro de mensaje, el agente y el proyecto que se van a usar (los que usaste la última vez; cámbialos en la ventana) y chips para lo que puede acompañar a tu pregunta. No se adjunta nada a menos que actives su chip:
 

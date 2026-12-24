@@ -6,5 +6,7 @@
 	<string>Hydor uses your camera when you choose to record a slide.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Hydor uses your microphone when you choose to record a message, narration, or audio.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Hydor uses speech recognition when you choose to dictate a request or message. Your device may send speech to Apple for transcription.</string>
 </dict>
 </plist>

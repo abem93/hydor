@@ -297,7 +297,7 @@ Nos apps de desktop (Mac, Windows e Linux), um atalho que funciona em qualquer a
 - [Configurações → App → Geral → Pergunta rápida](/settings?s=general&find=Quick%20ask%20shortcut) permite alterá-lo.
 - O menu do ícone do Hydor também tem **Quick Ask**.
 
-Quando o ditado estiver disponível, pressione o microfone, fale, pressione-o novamente e revise o texto antes de enviar.
+Quando o ditado estiver disponível, pressione o microfone, fale, pressione-o novamente e revise o texto antes de enviar. Ocultar ou fechar a janela descarta o ditado inacabado, inclusive os resultados que chegam depois. O ditado nunca envia uma solicitação por conta própria.
 
 A janela tem uma caixa de mensagem, o agente e o projeto a usar (os que você usou por último; mude-os na janela) e chips para o que pode acompanhar a pergunta. Nada acompanha a menos que você ative o chip correspondente:
 
