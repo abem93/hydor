@@ -697,3 +697,6 @@ The standalone Podcast Studio plugin also checks source-file and folder identiti
 
 
 The Tauri candidate uses the existing web file-upload drop areas; dropped files are copied and originals stay in place.
+
+
+The shared uploader accepts flat file lists directly, including in-memory files, and preserves nested paths and empty folders in directory drops.

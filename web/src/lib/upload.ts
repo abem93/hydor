@@ -55,7 +55,8 @@ export function entriesFromDrop(dt: DataTransfer): FileSystemEntry[] {
     const e = item.webkitGetAsEntry?.();
     if (e) out.push(e);
   }
-  return out;
+  // Flat files already carry their bytes; WebKit entries cannot resolve in-memory Files.
+  return out.some((entry) => entry.isDirectory) || !dt.files.length ? out : [];
 }
 
 export async function walkEntries(entries: FileSystemEntry[]): Promise<{ files: PickedFile[]; emptyDirs: string[] }> {

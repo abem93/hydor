@@ -8,6 +8,8 @@ Terminals, Vorschauen der hier laufenden Web-Apps, Vorher-nachher-Screenshots de
 
 Wenn du in Tauri Dateien in einen Upload-Bereich ziehst, werden sie kopiert. Deine Originale bleiben an ihrem Platz.
 
+Beim Ablegen einzelner Dateien bleibt ihr Inhalt erhalten, auch bei im Speicher erzeugten Dateien. Beim Ablegen von Ordnern bleiben verschachtelte Pfade und leere Ordner erhalten.
+
 ## System öffnen
 
 Klicke in der Leiste auf **System** oder gehe zu [System](/system). Eine Reihe von Tabs unter dem Titel führt dich zu den einzelnen Bereichen, und jeder hat seine eigene Adresse:

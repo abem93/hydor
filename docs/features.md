@@ -3926,3 +3926,6 @@ The standalone Podcast Studio plugin also checks source-file and folder identiti
 
 
 The Tauri main window uses HTML file-drop upload handling. Files are copied through existing upload controls; native-path import moves remain pending.
+
+
+Flat file drops use the provided FileList bytes without requiring a backing filesystem entry, improving WebKit compatibility for in-memory files. Directory drops still use their entry trees, including nested paths and empty folders.

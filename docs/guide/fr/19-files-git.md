@@ -8,6 +8,8 @@ Des terminaux, des aperçus des apps web qui tournent ici, des captures d’écr
 
 Dans Tauri, déposer des fichiers dans une zone d’envoi les copie. Vos originaux restent à leur emplacement.
 
+Les fichiers déposés conservent leur contenu, y compris ceux créés en mémoire. Les dossiers déposés conservent leurs chemins imbriqués et leurs dossiers vides.
+
 ## Ouvrir Système
 
 Cliquez sur **Système** dans la barre d’icônes, ou allez à [Système](/system). Une rangée d’onglets sous son titre vous mène à chaque partie, et chacune a sa propre adresse :

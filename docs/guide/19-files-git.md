@@ -8,6 +8,8 @@ Terminals, previews of the web apps running here, before and after screenshots o
 
 In Tauri, dropping files into an upload area copies them. Your originals stay where they are.
 
+Flat file drops keep the supplied contents, including files created in memory. Folder drops keep nested paths and empty folders.
+
 ## Open System
 
 Click **System** on the rail, or go to [System](/system). A row of tabs under its title takes you to each part, and each keeps its own address:

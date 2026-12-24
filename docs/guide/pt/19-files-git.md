@@ -8,6 +8,8 @@ Terminais, prévias dos apps web que estão rodando aqui, capturas de tela de an
 
 No Tauri, soltar arquivos em uma área de envio cria cópias. Os originais ficam onde estão.
 
+Os arquivos soltos mantêm seu conteúdo, inclusive os criados na memória. As pastas soltas mantêm os caminhos aninhados e as pastas vazias.
+
 ## Abrir o Sistema
 
 Clique em **Sistema** na barra de ícones ou vá para [Sistema](/system). Uma fileira de abas sob o título leva você a cada parte, e cada uma tem o seu próprio endereço:
