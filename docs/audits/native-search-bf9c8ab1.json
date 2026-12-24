@@ -1,0 +1,113 @@
+{
+  "status": "scoped-native-reviewed",
+  "sourceCommit": "bf9c8ab17773283a53f54cea96ae853586a45439",
+  "cases": [
+    {
+      "applicationSearchShortcut": true,
+      "desktopPreview": true,
+      "dialogFitsViewport": true,
+      "documentVisibility": "hidden",
+      "done": true,
+      "enterOpensProject": true,
+      "escapeClearAndClose": true,
+      "generatedDataOnly": true,
+      "keyboardActiveOption": true,
+      "nativeMediaPolicy": {
+        "cameraDenied": true,
+        "fixture": true,
+        "microphoneDenied": true
+      },
+      "nativePrint": {
+        "fixture": true,
+        "nativePrintRequests": 0,
+        "validated": 0
+      },
+      "nativeTray": {
+        "actionsWithoutSideEffects": true,
+        "fixture": true,
+        "iconInstalled": false
+      },
+      "noSessionsStarted": true,
+      "ok": true,
+      "physicalInputTested": false,
+      "realProjectRecord": true,
+      "realProjectResult": true,
+      "searchProvidersTested": false,
+      "userTitleTranslationMarker": true,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "requestedWindowSize": [
+        1280,
+        800
+      ],
+      "uiSourceMatchesPackage": true,
+      "packageSource": {
+        "base": "bf9c8ab17773283a53f54cea96ae853586a45439",
+        "modified": false,
+        "archive": "source.tar.gz",
+        "sha256": "23ba5888bff3ba6d1f018cb673f03674798071ab142f4d0f6eda366efbfe765c"
+      },
+      "liveBackendUnchanged": true
+    },
+    {
+      "applicationSearchShortcut": true,
+      "desktopPreview": false,
+      "dialogFitsViewport": true,
+      "documentVisibility": "hidden",
+      "done": true,
+      "enterOpensProject": true,
+      "escapeClearAndClose": true,
+      "generatedDataOnly": true,
+      "keyboardActiveOption": true,
+      "nativeMediaPolicy": {
+        "cameraDenied": true,
+        "fixture": true,
+        "microphoneDenied": true
+      },
+      "nativePrint": {
+        "fixture": true,
+        "nativePrintRequests": 0,
+        "validated": 0
+      },
+      "nativeTray": {
+        "actionsWithoutSideEffects": true,
+        "fixture": true,
+        "iconInstalled": false
+      },
+      "noSessionsStarted": true,
+      "ok": true,
+      "physicalInputTested": false,
+      "realProjectRecord": true,
+      "realProjectResult": true,
+      "searchProvidersTested": false,
+      "userTitleTranslationMarker": true,
+      "viewport": {
+        "height": 448,
+        "width": 334
+      },
+      "requestedWindowSize": [
+        334,
+        480
+      ],
+      "uiSourceMatchesPackage": true,
+      "packageSource": {
+        "base": "bf9c8ab17773283a53f54cea96ae853586a45439",
+        "modified": false,
+        "archive": "source.tar.gz",
+        "sha256": "23ba5888bff3ba6d1f018cb673f03674798071ab142f4d0f6eda366efbfe765c"
+      },
+      "liveBackendUnchanged": true
+    }
+  ],
+  "wrapper": "/tmp/hydor-native-search-gloj8yqz/proof.json",
+  "scope": "Current actual packaged WebKit, private generated project, application shortcut, keyboard selection/Enter, exact user title, Escape clear/close, wide preview, narrow bounds and no started sessions",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/quick-helper-bf9c8ab1",
+  "limits": [
+    "Hidden native windows and generated DOM keys; no physical keyboard, external providers, complete search corpus or visual acceptance"
+  ],
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "liveBackendUnchanged": true
+}

@@ -1,0 +1,136 @@
+{
+  "status": "scoped-native-reviewed",
+  "sourceCommit": "bf9c8ab17773283a53f54cea96ae853586a45439",
+  "package": {
+    "agentToolFilesMatched": 36,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "sourceCommit": "bf9c8ab17773283a53f54cea96ae853586a45439",
+    "sourceArchiveSha256": "23ba5888bff3ba6d1f018cb673f03674798071ab142f4d0f6eda366efbfe765c",
+    "criticalHashes": 16,
+    "sourceFilesMatched": 7464,
+    "macMetadataFiles": 7464,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "installReady": false,
+    "installedApplicationChanged": false,
+    "liveHandoff": false
+  },
+  "cases": [
+    {
+      "syntheticNativeProvidersOnly": true,
+      "continueSessionUiRequest": true,
+      "foreignContextsDenied": true,
+      "dictationDiscardOnHide": true,
+      "screenshotOptIn": true,
+      "renderedQuickPage": true,
+      "dictationEditableDraft": true,
+      "nativeOsCaptureDisabled": true,
+      "chosenClipboard": true,
+      "dictationNoAutomaticSend": true,
+      "rootClipboardDenied": true,
+      "ok": true,
+      "dictationLateResultIgnored": true,
+      "realMicrophoneUsed": false,
+      "dictationUsesGeneratedRecognition": true,
+      "dictationHideCallback": true,
+      "shortcutRestored": true,
+      "failureNoticeNoPrompt": true,
+      "generalCommandsDenied": true,
+      "realAgentStarted": false,
+      "done": true,
+      "helperUiRequest": true,
+      "quickIndependentSignIn": true,
+      "shortcutReload": true,
+      "nativeGeneratedPng": true,
+      "screenshotChooser": true,
+      "sharedPrivateSignIn": true,
+      "captureCancelled": true,
+      "cookieExposed": false,
+      "failureNotice": true,
+      "failureNoticeAccepted": false
+    },
+    {
+      "failureNotice": true,
+      "captureCancelled": true,
+      "continueSessionUiRequest": true,
+      "screenshotOptIn": true,
+      "dictationDiscardOnHide": true,
+      "renderedQuickPage": true,
+      "failureNoticeAccepted": true,
+      "nativeOsCaptureDisabled": true,
+      "chosenClipboard": true,
+      "dictationNoAutomaticSend": true,
+      "rootClipboardDenied": true,
+      "ok": true,
+      "dictationLateResultIgnored": true,
+      "dictationUsesGeneratedRecognition": true,
+      "realMicrophoneUsed": false,
+      "shortcutReload": true,
+      "shortcutRestored": true,
+      "done": true,
+      "generalCommandsDenied": true,
+      "screenshotChooser": true,
+      "nativeGeneratedPng": true,
+      "realAgentStarted": false,
+      "dictationHideCallback": true,
+      "quickIndependentSignIn": true,
+      "failureNoticeNoPrompt": true,
+      "helperUiRequest": true,
+      "sharedPrivateSignIn": true,
+      "syntheticNativeProvidersOnly": true,
+      "cookieExposed": false,
+      "dictationEditableDraft": true,
+      "foreignContextsDenied": true
+    }
+  ],
+  "proofWrapper": "/tmp/hydor-native-quick-run-17i2j3ld/proof.json",
+  "changes": [
+    "Owned Quick window receives a fixed hide event on normal dismissal and screenshot concealment",
+    "Shared Dictate chip is available when recognition is supported; hide cancels it, late results are ignored, completed words stay editable and dictation does not send by itself",
+    "Speech-recognition purpose text is included in the built application; permission policy remains unchanged"
+  ],
+  "boundaries": [
+    "No new frontend IPC or window-management capability",
+    "Native scratch mode denies real camera/microphone and uses generated recognition callbacks",
+    "Existing root/foreign-route/clipboard/sign-in restrictions and screenshot cancellation passed again"
+  ],
+  "metadata": {
+    "source": "bf9c8ab17773283a53f54cea96ae853586a45439",
+    "speechPurposePresent": true,
+    "microphonePurposePresent": true,
+    "realMicrophoneAccessed": false,
+    "speechPurpose": "Hydor uses speech recognition when you choose to dictate a request or message. Your device may send speech to Apple for transcription."
+  },
+  "metadataReference": "https://developer.apple.com/documentation/bundleresources/information-property-list/nsspeechrecognitionusagedescription",
+  "before": "/tmp/hydor-check-9r57dswk/run.log",
+  "after": "/tmp/hydor-check-amfnr1on/run.log",
+  "rustUnitTests": {
+    "quickGuards": 3,
+    "mediaPolicy": 3,
+    "log": "/tmp/hydor-quick-rust-check-da8wflbh/run.log"
+  },
+  "limits": [
+    "Generated recognition and helper/session responses; no actual microphone, speech service, provider or recording tested",
+    "Hidden native windows and generated DOM actions; physical shortcut/blur, OS permissions, accessibility, audio and visual acceptance remain open",
+    "No real Keychain, live data, reviews or installation handoff"
+  ],
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/quick-helper-bf9c8ab1",
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "liveBackendUnchanged": true,
+  "installReady": false
+}

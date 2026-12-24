@@ -1,0 +1,651 @@
+{
+  "reviewBaseline": "cb55832453f5a211b09c78c4705df426863d58a7",
+  "currentApplicationSource": "bf9c8ab17773283a53f54cea96ae853586a45439",
+  "validation": {
+    "typesPassed": true,
+    "combinedMappedSuites": 135,
+    "combinedCheck": "/tmp/hydor-check-l34v01qz/run.log",
+    "coverageLimits": "Server coverage narrowed9of83; five paths have no direct test mapping. Four integration/platform suites skipped by the mapper; browser/selftest was then explicitly selected and passed. Windows, X11 and Electron desktop suites were not run.",
+    "browserIntegration": "/tmp/hydor-check-kl5szbgb/run.log",
+    "browserIntegrationPassed": true,
+    "macFinalCheck": "/tmp/hydor-check-ojk4z6tq/run.log",
+    "macMappedSuites": 4,
+    "macLimits": "Actual native read-only CoreGraphics metadata and EOF tests passed; real desktopCapturer pixels intentionally skipped. No mouse/keyboard input posted.",
+    "rustQuickAndMediaSuites": 6,
+    "rustCheck": "/tmp/hydor-quick-rust-check-da8wflbh/run.log",
+    "historicalSource": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
+    "historicalDefaultLinuxSuites": 792,
+    "notCurrentFullRegression": true,
+    "vectors": "/tmp/hydor-check-7j8r7_ne/run.log",
+    "shippedTexts": 1353,
+    "newVectorsNeeded": 0,
+    "package": {
+      "agentToolFilesMatched": 36,
+      "fixedParsers": {
+        "parse5": {
+          "version": "8.1.1",
+          "copies": 1
+        },
+        "domutils": {
+          "version": "4.1.0",
+          "copies": 1
+        }
+      },
+      "sourceCommit": "bf9c8ab17773283a53f54cea96ae853586a45439",
+      "sourceArchiveSha256": "23ba5888bff3ba6d1f018cb673f03674798071ab142f4d0f6eda366efbfe765c",
+      "criticalHashes": 16,
+      "sourceFilesMatched": 7464,
+      "macMetadataFiles": 7464,
+      "compiledServerMatched": true,
+      "webAssetsMatched": 620,
+      "productionReact": true,
+      "strictSignature": true,
+      "architecture": "arm64",
+      "nativeLicenseEntries": 244,
+      "missingLicenseTexts": 0,
+      "installReady": false,
+      "installedApplicationChanged": false,
+      "liveHandoff": false
+    }
+  },
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/quick-helper-bf9c8ab1",
+  "archiveChecksums": {
+    "grouped-original-code.patch": "513fcd9c953667223bba267f58baed4f9640aad589691096a1590405fb6808c1",
+    "grouped-original-English.patch": "d470c621f9b88a2c80c93963cc9d6969b52db1e1e10d847dc1f6a69037532623",
+    "grouped-assets-proof.json": "ad78cb4b4e97a19e56ee03509b9c4c7f64fc7f26ed43d1548316abfe465ab8f4",
+    "focus-original-code.patch": "47334cad9768325d760f96c56a042d90ebb13db7b360ebd0b036a6398de64c40",
+    "focus-original-English.patch": "3992a06c2a920cceafac970aff25a3da39515359cfdbe05d0a9769b3e4a3bfb9",
+    "focus-assets-proof.json": "bc322d54e728cd304cffa11881a245456237f001094fc19784fe9aa8423d83a2",
+    "package-proof.json": "e05bb73bcb222714f688bd295418f3a466447a8148a7ef5e464dd226b6fba1c6",
+    "build.log": "bbb318a0f7b58e086f22c64d27c6ce9268dc0fc7bcf8b0b1943f4df4ac8707e6",
+    "build-proof.json": "83e018fe174fbd66d7fe6bab394336a43eeb0b79f6528f2d1cc48d5209147b59",
+    "combined-check.log": "74c84897ffea49ae4e78eada2a152f8173271c366fae965686abb4b55deff37d",
+    "browser-integration.log": "eb98062148b7fbed22355c32369e98f8f3ceb3eb41d20c8b59c0b9a1f65c48e3",
+    "quick-before.log": "49a3e246e4d47ed90f166df184d22d98cc639089d058d006268f5bc0644e5348",
+    "quick-after.log": "8efc97d8fa1687c70945c2c559b6c0f83878eae2e23dc4919c52f5ca7fce5e41",
+    "metadata-check.log": "9a51fde99216a4786fca44380f07a1b3dfdc5d76efaf3e9b8cf2344229b4a6d9",
+    "mac-before.log": "8cd07dd95dc131ff3d36e53fc876df7fccbceb7f18e2afa7d6a3e57f43440b36",
+    "mac-after.log": "d3f03d1c6fe1835caf9ec0166653577fc39ea0f41efad482c23c5b197292fe4a",
+    "jxa-stream-values.json": "4c3bb52da75898ab1b9a1507ca84ef17d778b8c7491777a56dec5c27054e744b",
+    "jxa-1000-frames.json": "1792d521a9f0840f071f1be5a096e33408ce0edb3dfa7b34393ded8c8fc68851",
+    "rust-check.log": "54dcc8b0053bd5fb12c51c2a82123ab79b3d8bdbe48fece47b57440f1e8d5879",
+    "rust-proof.json": "343caff413276158e5f14646c2686834efb762b313a336c92c8aadbace42031b",
+    "vectors.log": "32b840550254a9dad51b08faffe9a51f17ad4840bb6376a8e757cfca3d9ec759",
+    "speech-metadata.json": "0be02dbbf533097ff167950da37500a7c0e244dd9e3bea844b3fafdf17a63233",
+    "quick-notice-fallback.json": "14b626c6789026632f98a2fcfe0821e9401565606509464f5dff45ab3961035a",
+    "quick-notice-accepted.json": "63660198ad57cbd2c7f1f78fe6dd5dc385bc01b1010555455f77dbf2f25c945c",
+    "quick-wrapper.json": "11af5c8c3b10b973f1a98747839df0112f0e386375416b186504d31157e43663",
+    "quick-fallback.log": "c17be25b917990490b3a15a2a72f6617ff9d12754136cee491abc85604d19a2a",
+    "quick-accepted.log": "d8bf6eeae9ddfcbdb402fb51f39f2e83c2f5788873907461ecc718b4980024dd",
+    "workspace.json": "f6303706623fee49698d8a0a4304b8a35a8cba90b969995cd33cc27f60717ce8",
+    "workspace-wrapper.json": "5d08141ecc47c88d678659050b3fd5133d30a9539ad1d055a7d789abed8788e3",
+    "workspace.log": "098cdac1bb2324044391dc06221e6e43b8b9d3dd8d834b571583c5ae7de691df",
+    "search-wide.json": "7398b38b41fa47edc2f108e37da86e4bcbd06cac2046b1a859a4e0ca5ba93d3a",
+    "search-narrow.json": "3a05d7e403c1ff1026c1967c2a3a9486b59067771188f5049341d1e5f673b2ce",
+    "search-wrapper.json": "2b783f78c93eabd7bc49bd399d76372fbea6a8c98897912debd9ce432d62d66c",
+    "search.log": "bc3362c60a481d817eef835b4832bcf3b7654c9f9ed15f49e952199975d41b0b",
+    "sessions-header.png": "13f7625054377abdad5f1b8ead19b14bf0d442f1bbb6858497c9400efe73f381",
+    "sessions-details-light.png": "8ff67026eded974e7f7787e6487a6a64ea410020105661ef3cb110c3a05d51d2",
+    "start-sidebar.png": "37be6c8e54e7f3fe26fd93d14cbc88da2de1c5df89c8bc6b42601766aafc0609",
+    "Hydor Tauri.app/Contents/MacOS/hydor-tauri": "3135a8ae307597a8cd1a450c08e3eb64414b33aaead9875f48c1f9d521c59c57",
+    "Hydor Tauri.app/Contents/Info.plist": "bc11fa0831726bbca21c649e2f1a085f4ff1f5e780bd116a7993741fbdb13663",
+    "Hydor Tauri.app/Contents/Resources/runtime/runtime.json": "93b71c30722e2b6211bad44ab38a60220b860ad5ae530621825d49f41c0a52cc",
+    "Hydor Tauri.app/Contents/Resources/runtime/source.tar.gz": "23ba5888bff3ba6d1f018cb673f03674798071ab142f4d0f6eda366efbfe765c"
+  },
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "runtimeCommitReviewsRemaining": 2,
+  "status": "adapted-source-and-scoped-native-reviewed",
+  "upstreamCommit": "9b1b41ca452daa9f649cd860a659dd2e9dc9836f",
+  "originalFiles": 78,
+  "codeFiles": 16,
+  "disposition": "adapt",
+  "reason": "Retain shared program attribution, Output/Activity history, accurate background-work status, theme scoping and unified search. Keep the final direct-conversation navigation after upstream227627c3 retired the temporary Focus/Review mode; do not restore that transient experiment or displace the fork parent grouping, pinned order, Scheduled shortcut and per-session QA tools.",
+  "reviewScope": [
+    "Complete1432-line original16-file code/style/test/tool patch, including the four temporary Focus/Review files",
+    "Complete177-line English README/features/start/sessions/inbox/API patch",
+    "Seven UI dictionaries,21 guide structures,26 decoded images/three viewed,19labelsadded/1removed and5vectorsadded/5removed"
+  ],
+  "sourceFiles": {
+    "scripts/guide-shots/shots.mjs": {
+      "original": "b788627c23f169505cfcc35c843d1a8091297bed998ee2dbe95fe58f2ffd6832",
+      "baseline": "9f1be0443a9b9a97ded3a62a96fc9587bf148cc9d850eae6763c5b95e0e1c1ad",
+      "historical": "9f1be0443a9b9a97ded3a62a96fc9587bf148cc9d850eae6763c5b95e0e1c1ad",
+      "current": "9f1be0443a9b9a97ded3a62a96fc9587bf148cc9d850eae6763c5b95e0e1c1ad"
+    },
+    "shared/sidebar.ts": {
+      "original": "db561e2ae9d741d0fba0f81410286e58c5d3970e5a9f8b72ce67b792a95675fd",
+      "baseline": "b6ee17af97815aa2933aaf4a4910e971e2ee81282fda68e0e95d29da5d04463f",
+      "historical": "b6ee17af97815aa2933aaf4a4910e971e2ee81282fda68e0e95d29da5d04463f",
+      "current": "b6ee17af97815aa2933aaf4a4910e971e2ee81282fda68e0e95d29da5d04463f"
+    },
+    "web/src/features/layout/Rail.tsx": {
+      "original": "575b20612bd0b6f534aed888e14d0c924b254d3de32c087d8c0fe6d59c0cd314",
+      "baseline": "67ae9d1eba71a7296740295bfa93300f3a33d9cfe8d66f0af5a9df94744c150d",
+      "historical": "67ae9d1eba71a7296740295bfa93300f3a33d9cfe8d66f0af5a9df94744c150d",
+      "current": "67ae9d1eba71a7296740295bfa93300f3a33d9cfe8d66f0af5a9df94744c150d"
+    },
+    "web/src/features/layout/Shell.tsx": {
+      "original": "bccba16ae52bfdffd4c06d0e07e9de26969ad73004c5d714e24fb5bcb7dab267",
+      "baseline": "0ac76df9a07e8a0d9ed2a51ea0522e8d5163d69fc705a6e2218b2f01346baecd",
+      "historical": "0ac76df9a07e8a0d9ed2a51ea0522e8d5163d69fc705a6e2218b2f01346baecd",
+      "current": "0ac76df9a07e8a0d9ed2a51ea0522e8d5163d69fc705a6e2218b2f01346baecd"
+    },
+    "web/src/features/layout/Sidebar.tsx": {
+      "original": "232d6f9328cdae0264ba52a1853389a8775e869039a27dc2074f0659b7ac8ba7",
+      "baseline": "a6a6f2d22d077cf5485ba6ecc43aa018200d4e54c6ca722a751bed378a4eb82d",
+      "historical": "a6a6f2d22d077cf5485ba6ecc43aa018200d4e54c6ca722a751bed378a4eb82d",
+      "current": "a6a6f2d22d077cf5485ba6ecc43aa018200d4e54c6ca722a751bed378a4eb82d"
+    },
+    "web/src/features/layout/WorkspaceBar.tsx": {
+      "original": "c2f122b6d1a81518f452287c8e1beb8137b5a93d203043eb6f1fd6e18f2ca268",
+      "baseline": "cc80c8aca6e95ae9ce7eea3208a64f153e8c12d14a590f0ecd7181005b4f952f",
+      "historical": "cc80c8aca6e95ae9ce7eea3208a64f153e8c12d14a590f0ecd7181005b4f952f",
+      "current": "cc80c8aca6e95ae9ce7eea3208a64f153e8c12d14a590f0ecd7181005b4f952f"
+    },
+    "web/src/features/session/ReviewPane.css": {
+      "original": "f0d6dda08d01732e132d7b83a9c99a7b252f0c0eefa7304adfad40a932554db7",
+      "baseline": null,
+      "historical": null,
+      "current": null
+    },
+    "web/src/features/session/ReviewPane.tsx": {
+      "original": "5b6368b0f77ab64319cf391c176356375e755fe52b64693ccea8e8a922ad244e",
+      "baseline": null,
+      "historical": null,
+      "current": null
+    },
+    "web/src/features/session/SessionHistory.tsx": {
+      "original": "ae61b6841af8f46c79334d5ffd483e10a6176b17b7fc1c1a4b0acef9cf2f5e73",
+      "baseline": "ae61b6841af8f46c79334d5ffd483e10a6176b17b7fc1c1a4b0acef9cf2f5e73",
+      "historical": "ae61b6841af8f46c79334d5ffd483e10a6176b17b7fc1c1a4b0acef9cf2f5e73",
+      "current": "ae61b6841af8f46c79334d5ffd483e10a6176b17b7fc1c1a4b0acef9cf2f5e73"
+    },
+    "web/src/features/session/SessionModes.css": {
+      "original": "d47c304e95b31100374241c97e82b60ed08670aac7da6667b878326361826b13",
+      "baseline": null,
+      "historical": null,
+      "current": null
+    },
+    "web/src/features/session/SessionModes.tsx": {
+      "original": "ff40847ad862f14ec204fab679496275131052ad5b1639c160aeaff234284c3b",
+      "baseline": null,
+      "historical": null,
+      "current": null
+    },
+    "web/src/features/session/SessionView.tsx": {
+      "original": "d615775ef6558e64c6cf04a86ea7ad0176a331a496c5333bffc8d331d4927b8f",
+      "baseline": "b9afd80ef49dc47e52320e0df9f9a1b6c5b4fe37dd7c2a444f7af07f80613027",
+      "historical": "b9afd80ef49dc47e52320e0df9f9a1b6c5b4fe37dd7c2a444f7af07f80613027",
+      "current": "b9afd80ef49dc47e52320e0df9f9a1b6c5b4fe37dd7c2a444f7af07f80613027"
+    },
+    "web/src/features/workspace/handoffs-test.ts": {
+      "original": "6f71145c9fc4127bcf306ef6d808fc3b0c631c42b37a10be90d8a54cf9b181f9",
+      "baseline": null,
+      "historical": null,
+      "current": null
+    },
+    "web/src/features/workspace/handoffs.ts": {
+      "original": "e0eaa7cbf7aa960f1133d2f9263e62e1ae005da5ecf476ec7b59af6ea8e34bb0",
+      "baseline": null,
+      "historical": null,
+      "current": null
+    },
+    "web/src/lib/theme.ts": {
+      "original": "05adfcf28604028f5f80387228fded86d6ec48e201d4acfbd64c80a2a5430000",
+      "baseline": "05adfcf28604028f5f80387228fded86d6ec48e201d4acfbd64c80a2a5430000",
+      "historical": "05adfcf28604028f5f80387228fded86d6ec48e201d4acfbd64c80a2a5430000",
+      "current": "05adfcf28604028f5f80387228fded86d6ec48e201d4acfbd64c80a2a5430000"
+    },
+    "web/src/styles.css": {
+      "original": "083d53da078a422a28a0ccae900b73da823d3f96044a7b6b607d8a1c299473c2",
+      "baseline": "30927c288735049e8c4f0b656c331727f1adcae0b14c9795db8181cde171ab43",
+      "historical": "30927c288735049e8c4f0b656c331727f1adcae0b14c9795db8181cde171ab43",
+      "current": "30927c288735049e8c4f0b656c331727f1adcae0b14c9795db8181cde171ab43"
+    }
+  },
+  "all16CurrentStatesMatchHistorical": true,
+  "retirement": {
+    "introducedBy": "9b1b41ca452daa9f649cd860a659dd2e9dc9836f",
+    "retiredBy": "227627c396635021deecd503cade2de173dbe1d4",
+    "notPresentInOriginalForkBase": "b069fdf14a75d6989e84cceca81bc53006180ed4",
+    "files": [
+      "web/src/features/session/ReviewPane.tsx",
+      "web/src/features/session/ReviewPane.css",
+      "web/src/features/session/SessionModes.tsx",
+      "web/src/features/session/SessionModes.css"
+    ],
+    "laterRetirementReviewedIn": "docs/audits/upstream-session-workflow-review.json"
+  },
+  "assets": {
+    "uiAdded": 19,
+    "uiRemoved": 1,
+    "languages": {
+      "de": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "el": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "es": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "fr": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "ja": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "pt": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "zh": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      }
+    },
+    "guide": {
+      "de/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/01-start.md": {
+        "headingCount": 41,
+        "englishHeadingCount": 41,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/02-sessions.md": {
+        "headingCount": 69,
+        "englishHeadingCount": 69,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/15-inbox.md": {
+        "headingCount": 31,
+        "englishHeadingCount": 31,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      }
+    },
+    "images": {
+      "docs/guide/images/sessions-approval-light.webp": {
+        "bytes": 13972,
+        "sha256": "f214a3d4941e09ffbbff43e3b709b3f502d8c9387131234be19b715cf78be902",
+        "size": [
+          1600,
+          431
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-approval.webp": {
+        "bytes": 13222,
+        "sha256": "84e5f6eb2fd6a27f9b72999a22a2e284c18ce733bb50d7593b7d364ee0329cb8",
+        "size": [
+          1600,
+          431
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-details-light.webp": {
+        "bytes": 38566,
+        "sha256": "bd083c21da71a822fefbce105c714f322c899c3c8bd2167ce521ae4a17e34fea",
+        "size": [
+          800,
+          1064
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-details.webp": {
+        "bytes": 38616,
+        "sha256": "f24a2e16defef0f4ff389ee27a15f4d9e23d418403ae01f7bcc86da9321234b1",
+        "size": [
+          800,
+          1064
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-header-light.webp": {
+        "bytes": 15472,
+        "sha256": "dcdbba04d34ccd0c61bd92675b354b904caea31464eba0acb583c2942340d4f9",
+        "size": [
+          1600,
+          190
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-header.webp": {
+        "bytes": 16346,
+        "sha256": "36c431ec0d4f219f6e18d3049c8cf9b3363e805671869773e046936e698d457e",
+        "size": [
+          1600,
+          190
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-light.webp": {
+        "bytes": 62414,
+        "sha256": "29e5bf532330b9b7d011033f695059c7b79e5c6467a85d6323c800b121cbc778",
+        "size": [
+          1600,
+          1532
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-menu-light.webp": {
+        "bytes": 26754,
+        "sha256": "6d19babba69e17a93f32a64f83dfa4f259b0d2c7234e31d091eaffc481dd1947",
+        "size": [
+          520,
+          1248
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-menu.webp": {
+        "bytes": 24186,
+        "sha256": "365940e932bf8d6b285025ff1bcca48c0e3d0dddbcb1e3dfca3acd171b5884eb",
+        "size": [
+          520,
+          1248
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-plan-light.webp": {
+        "bytes": 35842,
+        "sha256": "807234b89b16dd71225e189c0823f21213af8705266cfd2d72b755a1e58c0f74",
+        "size": [
+          1600,
+          680
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-plan.webp": {
+        "bytes": 34786,
+        "sha256": "1a2dd22ed0e9cb3eaf54184ec13b81509971f7e1ad70a243a2561ce0093c4099",
+        "size": [
+          1600,
+          680
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-question-light.webp": {
+        "bytes": 28098,
+        "sha256": "c02679d2dba75122b4cbf634e472878bffc4561ed41e33edc922dd1e49f73f51",
+        "size": [
+          1600,
+          786
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-question.webp": {
+        "bytes": 24296,
+        "sha256": "c824a55aee581da1036018452d92b842a07696ca232d96f2ae1760badfe80260",
+        "size": [
+          1600,
+          786
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-turn-light.webp": {
+        "bytes": 56662,
+        "sha256": "d3f2ef3a0eccfcd1d1f1cff0da54126e79ad23e24538beeccbe3842b293a6b9f",
+        "size": [
+          1600,
+          988
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions-turn.webp": {
+        "bytes": 57996,
+        "sha256": "9572e1b4e22e8b35a770c96f22cf179068cf249dc1ed8b2c5af94f2ea5dd252b",
+        "size": [
+          1600,
+          988
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/sessions.webp": {
+        "bytes": 62296,
+        "sha256": "1d5cb4321f59c32da5c6cc664c9f5442e91d03c5f31b12169e781c5c98b0ee6a",
+        "size": [
+          1600,
+          1532
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-filter-light.webp": {
+        "bytes": 49420,
+        "sha256": "90bd5b3726441c0847286a0bec03ce9a95efaf0ec080c50e2ccdc747638714fa",
+        "size": [
+          672,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-filter.webp": {
+        "bytes": 46372,
+        "sha256": "99f14796ea014a59a2678bc24e80cd75ec02cd52708072edbe6bae7f844d51b6",
+        "size": [
+          672,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-light.webp": {
+        "bytes": 56960,
+        "sha256": "73e2ad5696cbf62aa3103f590f9a496669a44c394be47ac1f66589d159039b59",
+        "size": [
+          1600,
+          1000
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-rail-light.webp": {
+        "bytes": 39934,
+        "sha256": "159e66d7fbc4ba44e36a6441e0ecc44891dd830b91c906bd91fb70455d0735f9",
+        "size": [
+          452,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-rail.webp": {
+        "bytes": 39336,
+        "sha256": "48a9fdf4b2e8f4b5c84af6b4fefeac727f1c57afe83bfff1dac6c5a9a5a132ac",
+        "size": [
+          452,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-select-light.webp": {
+        "bytes": 38628,
+        "sha256": "a521b1270125f3e0422569cc13eddc588f52bb32d816204201f810c7abb4d208",
+        "size": [
+          560,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-select.webp": {
+        "bytes": 38264,
+        "sha256": "78cb8928aa13ce851c5f5f34994823272e4c9a507e26051e6871177c688ff712",
+        "size": [
+          560,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-sidebar-light.webp": {
+        "bytes": 44878,
+        "sha256": "fddee3bd043e0baa2ce8674822e7bfaee2bfce1f59d72d139308a20e2178008c",
+        "size": [
+          672,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start-sidebar.webp": {
+        "bytes": 44292,
+        "sha256": "00808a14845f44c48d02b3f512c1e2c179c132d7cb369285a83bcba0b783eaeb",
+        "size": [
+          672,
+          1488
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/start.webp": {
+        "bytes": 55644,
+        "sha256": "fb4f192d6af908db059eb59d124383aafb29eadc9a58f3eccd9a1bb74502aeea",
+        "size": [
+          1600,
+          1000
+        ],
+        "decodedToPNG": true
+      }
+    },
+    "vectors": {
+      "modelUnchanged": true,
+      "added": 5,
+      "removed": 5,
+      "replacedExisting": 0
+    },
+    "visuallyInspected": [
+      "sessions-header.webp",
+      "sessions-details-light.webp",
+      "start-sidebar.webp"
+    ]
+  },
+  "findings": [
+    "Saved session keys never authorize fetching hidden sessions; original Review inbox reads were admin-only and confidential previews omitted contents",
+    "Current conversations, Inbox approval cards and Git review route remain; the removed mode was not part of the original fork release",
+    "Output uses completed tool results and existing machine-aware authorized file navigation, keeps confidential PR previews hidden and does not execute output files",
+    "Background helpers/jobs use the shared activity status; reported waits keep their precedence",
+    "Black session canvas is scoped to the Hydor Dark theme; phone navigation and keyboard search remain"
+  ],
+  "nativeSearch": "docs/audits/native-search-bf9c8ab1.json",
+  "nativeWorkspace": "docs/audits/native-workspace-bf9c8ab1.json",
+  "translationReview": "Structural review only. Original screenshots show a temporary upstream layout and are documentation evidence, not current fork rendering or acceptance.",
+  "remaining": [
+    "Complete Output/Activity content and file/PR workflows across real programs and accounts",
+    "Current guide pictures, physical input/visual/performance/iPad/external-display acceptance",
+    "Remaining game-development and eight-workspace originals plus browser/distribution/provider/recovery/idle-handoff gates"
+  ]
+}

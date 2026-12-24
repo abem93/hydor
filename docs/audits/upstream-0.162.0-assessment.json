@@ -202,9 +202,13 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "adapt",
+      "evidence": [
+        "docs/audits/upstream-grouped-actions-review.json",
+        "docs/audits/native-quick-dictation.json",
+        "docs/audits/native-workspace-bf9c8ab1.json"
+      ],
+      "reason": "Retain grouped browser/computer actions, handoff/navigation checks and shared action disclosures. Adapt Quick hide notifications to the scoped Tauri window; fix the verified persistent Mac helper crash and EOF spin. Electron in-memory capture remains an Electron optimization; Tauri computer-control readiness and real OS acceptance remain separately gated."
     },
     {
       "commit": "9b1b41ca452daa9f649cd860a659dd2e9dc9836f",
@@ -296,9 +300,13 @@
         "web/src/lib/theme.ts",
         "web/src/styles.css"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "adapt",
+      "evidence": [
+        "docs/audits/upstream-session-navigation-review.json",
+        "docs/audits/native-search-bf9c8ab1.json",
+        "docs/audits/native-workspace-bf9c8ab1.json"
+      ],
+      "reason": "Retain shared program attribution, Output/Activity history, accurate background-work status, theme scoping and unified search. Keep the final direct-conversation navigation after upstream227627c3 retired the temporary Focus/Review mode; do not restore that transient experiment or displace the fork parent grouping, pinned order, Scheduled shortcut and per-session QA tools."
     },
     {
       "commit": "3f0a9b0e67dd20aec492599b9ab9d2da2b206483",
@@ -2764,5 +2772,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 4
+  "runtimeCommitReviewsRemaining": 2
 }

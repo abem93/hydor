@@ -1125,6 +1125,30 @@
         "docs/audits/native-workspace-cd7c4253.json"
       ],
       "remaining": "Scoped generated-data native acceptance; visible/physical/provider and release/handoff gates remain.4 original runtime reviews remain; no installation authorization."
+    },
+    {
+      "commit": "fa7417de866f33cd55f222cb9d813b6e684e9391",
+      "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+      "disposition": "adapt",
+      "reason": "Retain grouped browser/computer actions, handoff/navigation checks and shared action disclosures. Adapt Quick hide notifications to the scoped Tauri window; fix the verified persistent Mac helper crash and EOF spin. Electron in-memory capture remains an Electron optimization; Tauri computer-control readiness and real OS acceptance remain separately gated.",
+      "evidence": [
+        "docs/audits/upstream-grouped-actions-review.json",
+        "docs/audits/native-quick-dictation.json",
+        "docs/audits/native-workspace-bf9c8ab1.json"
+      ],
+      "remaining": "Scoped generated native acceptance; real OS, physical/provider/browser/distribution and recovery/idle-handoff gates remain.2 original runtime reviews remain; no installation authorization."
+    },
+    {
+      "commit": "9b1b41ca452daa9f649cd860a659dd2e9dc9836f",
+      "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+      "disposition": "adapt",
+      "reason": "Retain shared program attribution, Output/Activity history, accurate background-work status, theme scoping and unified search. Keep the final direct-conversation navigation after upstream227627c3 retired the temporary Focus/Review mode; do not restore that transient experiment or displace the fork parent grouping, pinned order, Scheduled shortcut and per-session QA tools.",
+      "evidence": [
+        "docs/audits/upstream-session-navigation-review.json",
+        "docs/audits/native-search-bf9c8ab1.json",
+        "docs/audits/native-workspace-bf9c8ab1.json"
+      ],
+      "remaining": "Scoped generated native acceptance; real OS, physical/provider/browser/distribution and recovery/idle-handoff gates remain.2 original runtime reviews remain; no installation authorization."
     }
   ]
 }

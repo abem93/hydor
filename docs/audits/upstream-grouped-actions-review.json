@@ -1,0 +1,471 @@
+{
+  "reviewBaseline": "cb55832453f5a211b09c78c4705df426863d58a7",
+  "currentApplicationSource": "bf9c8ab17773283a53f54cea96ae853586a45439",
+  "validation": {
+    "typesPassed": true,
+    "combinedMappedSuites": 135,
+    "combinedCheck": "/tmp/hydor-check-l34v01qz/run.log",
+    "coverageLimits": "Server coverage narrowed9of83; five paths have no direct test mapping. Four integration/platform suites skipped by the mapper; browser/selftest was then explicitly selected and passed. Windows, X11 and Electron desktop suites were not run.",
+    "browserIntegration": "/tmp/hydor-check-kl5szbgb/run.log",
+    "browserIntegrationPassed": true,
+    "macFinalCheck": "/tmp/hydor-check-ojk4z6tq/run.log",
+    "macMappedSuites": 4,
+    "macLimits": "Actual native read-only CoreGraphics metadata and EOF tests passed; real desktopCapturer pixels intentionally skipped. No mouse/keyboard input posted.",
+    "rustQuickAndMediaSuites": 6,
+    "rustCheck": "/tmp/hydor-quick-rust-check-da8wflbh/run.log",
+    "historicalSource": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
+    "historicalDefaultLinuxSuites": 792,
+    "notCurrentFullRegression": true,
+    "vectors": "/tmp/hydor-check-7j8r7_ne/run.log",
+    "shippedTexts": 1353,
+    "newVectorsNeeded": 0,
+    "package": {
+      "agentToolFilesMatched": 36,
+      "fixedParsers": {
+        "parse5": {
+          "version": "8.1.1",
+          "copies": 1
+        },
+        "domutils": {
+          "version": "4.1.0",
+          "copies": 1
+        }
+      },
+      "sourceCommit": "bf9c8ab17773283a53f54cea96ae853586a45439",
+      "sourceArchiveSha256": "23ba5888bff3ba6d1f018cb673f03674798071ab142f4d0f6eda366efbfe765c",
+      "criticalHashes": 16,
+      "sourceFilesMatched": 7464,
+      "macMetadataFiles": 7464,
+      "compiledServerMatched": true,
+      "webAssetsMatched": 620,
+      "productionReact": true,
+      "strictSignature": true,
+      "architecture": "arm64",
+      "nativeLicenseEntries": 244,
+      "missingLicenseTexts": 0,
+      "installReady": false,
+      "installedApplicationChanged": false,
+      "liveHandoff": false
+    }
+  },
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/quick-helper-bf9c8ab1",
+  "archiveChecksums": {
+    "grouped-original-code.patch": "513fcd9c953667223bba267f58baed4f9640aad589691096a1590405fb6808c1",
+    "grouped-original-English.patch": "d470c621f9b88a2c80c93963cc9d6969b52db1e1e10d847dc1f6a69037532623",
+    "grouped-assets-proof.json": "ad78cb4b4e97a19e56ee03509b9c4c7f64fc7f26ed43d1548316abfe465ab8f4",
+    "focus-original-code.patch": "47334cad9768325d760f96c56a042d90ebb13db7b360ebd0b036a6398de64c40",
+    "focus-original-English.patch": "3992a06c2a920cceafac970aff25a3da39515359cfdbe05d0a9769b3e4a3bfb9",
+    "focus-assets-proof.json": "bc322d54e728cd304cffa11881a245456237f001094fc19784fe9aa8423d83a2",
+    "package-proof.json": "e05bb73bcb222714f688bd295418f3a466447a8148a7ef5e464dd226b6fba1c6",
+    "build.log": "bbb318a0f7b58e086f22c64d27c6ce9268dc0fc7bcf8b0b1943f4df4ac8707e6",
+    "build-proof.json": "83e018fe174fbd66d7fe6bab394336a43eeb0b79f6528f2d1cc48d5209147b59",
+    "combined-check.log": "74c84897ffea49ae4e78eada2a152f8173271c366fae965686abb4b55deff37d",
+    "browser-integration.log": "eb98062148b7fbed22355c32369e98f8f3ceb3eb41d20c8b59c0b9a1f65c48e3",
+    "quick-before.log": "49a3e246e4d47ed90f166df184d22d98cc639089d058d006268f5bc0644e5348",
+    "quick-after.log": "8efc97d8fa1687c70945c2c559b6c0f83878eae2e23dc4919c52f5ca7fce5e41",
+    "metadata-check.log": "9a51fde99216a4786fca44380f07a1b3dfdc5d76efaf3e9b8cf2344229b4a6d9",
+    "mac-before.log": "8cd07dd95dc131ff3d36e53fc876df7fccbceb7f18e2afa7d6a3e57f43440b36",
+    "mac-after.log": "d3f03d1c6fe1835caf9ec0166653577fc39ea0f41efad482c23c5b197292fe4a",
+    "jxa-stream-values.json": "4c3bb52da75898ab1b9a1507ca84ef17d778b8c7491777a56dec5c27054e744b",
+    "jxa-1000-frames.json": "1792d521a9f0840f071f1be5a096e33408ce0edb3dfa7b34393ded8c8fc68851",
+    "rust-check.log": "54dcc8b0053bd5fb12c51c2a82123ab79b3d8bdbe48fece47b57440f1e8d5879",
+    "rust-proof.json": "343caff413276158e5f14646c2686834efb762b313a336c92c8aadbace42031b",
+    "vectors.log": "32b840550254a9dad51b08faffe9a51f17ad4840bb6376a8e757cfca3d9ec759",
+    "speech-metadata.json": "0be02dbbf533097ff167950da37500a7c0e244dd9e3bea844b3fafdf17a63233",
+    "quick-notice-fallback.json": "14b626c6789026632f98a2fcfe0821e9401565606509464f5dff45ab3961035a",
+    "quick-notice-accepted.json": "63660198ad57cbd2c7f1f78fe6dd5dc385bc01b1010555455f77dbf2f25c945c",
+    "quick-wrapper.json": "11af5c8c3b10b973f1a98747839df0112f0e386375416b186504d31157e43663",
+    "quick-fallback.log": "c17be25b917990490b3a15a2a72f6617ff9d12754136cee491abc85604d19a2a",
+    "quick-accepted.log": "d8bf6eeae9ddfcbdb402fb51f39f2e83c2f5788873907461ecc718b4980024dd",
+    "workspace.json": "f6303706623fee49698d8a0a4304b8a35a8cba90b969995cd33cc27f60717ce8",
+    "workspace-wrapper.json": "5d08141ecc47c88d678659050b3fd5133d30a9539ad1d055a7d789abed8788e3",
+    "workspace.log": "098cdac1bb2324044391dc06221e6e43b8b9d3dd8d834b571583c5ae7de691df",
+    "search-wide.json": "7398b38b41fa47edc2f108e37da86e4bcbd06cac2046b1a859a4e0ca5ba93d3a",
+    "search-narrow.json": "3a05d7e403c1ff1026c1967c2a3a9486b59067771188f5049341d1e5f673b2ce",
+    "search-wrapper.json": "2b783f78c93eabd7bc49bd399d76372fbea6a8c98897912debd9ce432d62d66c",
+    "search.log": "bc3362c60a481d817eef835b4832bcf3b7654c9f9ed15f49e952199975d41b0b",
+    "sessions-header.png": "13f7625054377abdad5f1b8ead19b14bf0d442f1bbb6858497c9400efe73f381",
+    "sessions-details-light.png": "8ff67026eded974e7f7787e6487a6a64ea410020105661ef3cb110c3a05d51d2",
+    "start-sidebar.png": "37be6c8e54e7f3fe26fd93d14cbc88da2de1c5df89c8bc6b42601766aafc0609",
+    "Hydor Tauri.app/Contents/MacOS/hydor-tauri": "3135a8ae307597a8cd1a450c08e3eb64414b33aaead9875f48c1f9d521c59c57",
+    "Hydor Tauri.app/Contents/Info.plist": "bc11fa0831726bbca21c649e2f1a085f4ff1f5e780bd116a7993741fbdb13663",
+    "Hydor Tauri.app/Contents/Resources/runtime/runtime.json": "93b71c30722e2b6211bad44ab38a60220b860ad5ae530621825d49f41c0a52cc",
+    "Hydor Tauri.app/Contents/Resources/runtime/source.tar.gz": "23ba5888bff3ba6d1f018cb673f03674798071ab142f4d0f6eda366efbfe765c"
+  },
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "runtimeCommitReviewsRemaining": 2,
+  "status": "adapted-source-and-scoped-native-reviewed",
+  "upstreamCommit": "fa7417de866f33cd55f222cb9d813b6e684e9391",
+  "originalFiles": 53,
+  "codeFiles": 27,
+  "disposition": "adapt",
+  "reason": "Retain grouped browser/computer actions, handoff/navigation checks and shared action disclosures. Adapt Quick hide notifications to the scoped Tauri window; fix the verified persistent Mac helper crash and EOF spin. Electron in-memory capture remains an Electron optimization; Tauri computer-control readiness and real OS acceptance remain separately gated.",
+  "reviewScope": [
+    "Complete2066-line original27-file code/test patch",
+    "Complete125-line English README/features/web/app guide patch",
+    "Seven UI dictionaries,14 guide structures,1labeladded/1removed, unchanged vectors and no image changes"
+  ],
+  "sourceFiles": {
+    "desktop/glow.cjs": {
+      "original": "10c58673086e13f2a835dd307c2c9811ce3e1ffe22ad6aa9967385012aadd525",
+      "baseline": "10c58673086e13f2a835dd307c2c9811ce3e1ffe22ad6aa9967385012aadd525",
+      "historical": "10c58673086e13f2a835dd307c2c9811ce3e1ffe22ad6aa9967385012aadd525",
+      "current": "10c58673086e13f2a835dd307c2c9811ce3e1ffe22ad6aa9967385012aadd525"
+    },
+    "desktop/main.cjs": {
+      "original": "12c90b95227309722defcee1972cfb26d44315b6b0e9d8d1c8f07adcd3e2d0a7",
+      "baseline": "8c11babb57f4bfc36a541dfeae56c23d888a4e7577d3ec6e07ea05e92d706bd9",
+      "historical": "8c11babb57f4bfc36a541dfeae56c23d888a4e7577d3ec6e07ea05e92d706bd9",
+      "current": "8c11babb57f4bfc36a541dfeae56c23d888a4e7577d3ec6e07ea05e92d706bd9"
+    },
+    "desktop/preload.cjs": {
+      "original": "2c46787df2a09ca0566d47301cd61799cf7682b8fd319b47793103cf5d26866b",
+      "baseline": "2c46787df2a09ca0566d47301cd61799cf7682b8fd319b47793103cf5d26866b",
+      "historical": "2c46787df2a09ca0566d47301cd61799cf7682b8fd319b47793103cf5d26866b",
+      "current": "2c46787df2a09ca0566d47301cd61799cf7682b8fd319b47793103cf5d26866b"
+    },
+    "desktop/quick-window.cjs": {
+      "original": "08868e3f1025e337213bfa528e55225a8c967a6dd1f12c98517c4ec3970fd233",
+      "baseline": "08868e3f1025e337213bfa528e55225a8c967a6dd1f12c98517c4ec3970fd233",
+      "historical": "08868e3f1025e337213bfa528e55225a8c967a6dd1f12c98517c4ec3970fd233",
+      "current": "08868e3f1025e337213bfa528e55225a8c967a6dd1f12c98517c4ec3970fd233"
+    },
+    "server/browser/grab-test.ts": {
+      "original": "e4c5fe7b72868a4fc703ffc65cc55ebeaf56fed192d7b2ce2f91ee2ea3e7e62c",
+      "baseline": "34d3169366f6b2cc8ac28d02556c262639a60ec35eaee99542d0a08d5444a220",
+      "historical": "34d3169366f6b2cc8ac28d02556c262639a60ec35eaee99542d0a08d5444a220",
+      "current": "34d3169366f6b2cc8ac28d02556c262639a60ec35eaee99542d0a08d5444a220"
+    },
+    "server/browser/ops.ts": {
+      "original": "4e5dca56358601c933b66004a0321fae55ba6cad24e6df55e3fa0023a416ef5c",
+      "baseline": "4e5dca56358601c933b66004a0321fae55ba6cad24e6df55e3fa0023a416ef5c",
+      "historical": "4e5dca56358601c933b66004a0321fae55ba6cad24e6df55e3fa0023a416ef5c",
+      "current": "4e5dca56358601c933b66004a0321fae55ba6cad24e6df55e3fa0023a416ef5c"
+    },
+    "server/browser/selftest.ts": {
+      "original": "179770cf6a08ba9281002b3b6d01f808e69c7b198e90558ddd7771e8f1b06d5d",
+      "baseline": "af5a481407d5033ea034c339633b0def3683df70ee43062f6054823e7030da97",
+      "historical": "af5a481407d5033ea034c339633b0def3683df70ee43062f6054823e7030da97",
+      "current": "af5a481407d5033ea034c339633b0def3683df70ee43062f6054823e7030da97"
+    },
+    "server/browser/session.ts": {
+      "original": "f345ab183a72964857e040700e0ab13cc9dbb70c40a878a57f7f209134466402",
+      "baseline": "c5a073d2b9d148310ed7129e4e146b12cc30ddbf64986f373aef66ccbb0e4bc6",
+      "historical": "c5a073d2b9d148310ed7129e4e146b12cc30ddbf64986f373aef66ccbb0e4bc6",
+      "current": "c5a073d2b9d148310ed7129e4e146b12cc30ddbf64986f373aef66ccbb0e4bc6"
+    },
+    "server/browser/tab.ts": {
+      "original": "2171b93965fdb7f9d53b89a98ab71bbef7dcfd59e223a8390c68a2887dc456bc",
+      "baseline": "d4be57504940e2d2a878655159ef6b4f6fd322508657538be42482dfee245a06",
+      "historical": "d4be57504940e2d2a878655159ef6b4f6fd322508657538be42482dfee245a06",
+      "current": "d4be57504940e2d2a878655159ef6b4f6fd322508657538be42482dfee245a06"
+    },
+    "server/browser/tools.ts": {
+      "original": "2cbd78ff5b3e657aeb8271566e503af71457c993f061a2022aecb23873ba1c42",
+      "baseline": "2cbd78ff5b3e657aeb8271566e503af71457c993f061a2022aecb23873ba1c42",
+      "historical": "2cbd78ff5b3e657aeb8271566e503af71457c993f061a2022aecb23873ba1c42",
+      "current": "2cbd78ff5b3e657aeb8271566e503af71457c993f061a2022aecb23873ba1c42"
+    },
+    "server/computer/computer-test.ts": {
+      "original": "9bef3999dc5cf3489ebd2930a3a4e6faab0d3fa3ea63aade8a319f4adfd68f7c",
+      "baseline": "c46f8e8c8d0e711eab7849c981bb3d4c5167520e11e0a268c0e6a73c7378930c",
+      "historical": "c46f8e8c8d0e711eab7849c981bb3d4c5167520e11e0a268c0e6a73c7378930c",
+      "current": "c46f8e8c8d0e711eab7849c981bb3d4c5167520e11e0a268c0e6a73c7378930c"
+    },
+    "server/computer/driver.ts": {
+      "original": "e59e10e6226da0363afa0fb2bced166beb74e026e3cac5f168fe8e1b73bb2181",
+      "baseline": "e59e10e6226da0363afa0fb2bced166beb74e026e3cac5f168fe8e1b73bb2181",
+      "historical": "e59e10e6226da0363afa0fb2bced166beb74e026e3cac5f168fe8e1b73bb2181",
+      "current": "0d9c38104befad215347c1493f099638c042875be8a173b12ad8c827ed99b9e3"
+    },
+    "server/computer/helper.ts": {
+      "original": "5369d2705b5bc2c5ca3b78b55349f869cd0e0274adbe903c1cd350c62b591fef",
+      "baseline": "5369d2705b5bc2c5ca3b78b55349f869cd0e0274adbe903c1cd350c62b591fef",
+      "historical": "5369d2705b5bc2c5ca3b78b55349f869cd0e0274adbe903c1cd350c62b591fef",
+      "current": "5369d2705b5bc2c5ca3b78b55349f869cd0e0274adbe903c1cd350c62b591fef"
+    },
+    "server/computer/mac-test.ts": {
+      "original": "136defab3f5063557486410b783add6628100039d489beca03bc86b2c75d1dbf",
+      "baseline": "136defab3f5063557486410b783add6628100039d489beca03bc86b2c75d1dbf",
+      "historical": "136defab3f5063557486410b783add6628100039d489beca03bc86b2c75d1dbf",
+      "current": "eca558172704d5d604aeda803ecafc0a27fc4eb1ae9dbbbf0be5c97b0acf014e"
+    },
+    "server/computer/mac.ts": {
+      "original": "9fe2eb26d79f187ad9f44b35e94da0bfef31ddd28f6d7c7e6743a713262d4bbb",
+      "baseline": "9fe2eb26d79f187ad9f44b35e94da0bfef31ddd28f6d7c7e6743a713262d4bbb",
+      "historical": "9fe2eb26d79f187ad9f44b35e94da0bfef31ddd28f6d7c7e6743a713262d4bbb",
+      "current": "9fe2eb26d79f187ad9f44b35e94da0bfef31ddd28f6d7c7e6743a713262d4bbb"
+    },
+    "server/computer/plan.ts": {
+      "original": "f00ff02fbeb24d8668a0ba2327a27d0393e873c7a05aba7c242c0b8447bdfe74",
+      "baseline": "f00ff02fbeb24d8668a0ba2327a27d0393e873c7a05aba7c242c0b8447bdfe74",
+      "historical": "f00ff02fbeb24d8668a0ba2327a27d0393e873c7a05aba7c242c0b8447bdfe74",
+      "current": "f00ff02fbeb24d8668a0ba2327a27d0393e873c7a05aba7c242c0b8447bdfe74"
+    },
+    "server/computer/tools.ts": {
+      "original": "ff0bcad8ac0885245987f01b361b96b18b72e5c243846b7f5a81c79e12c92da0",
+      "baseline": "ab18efad85b5b073f8f986ad135f6cd22dee2810b35de7c02cc71710f1393997",
+      "historical": "ab18efad85b5b073f8f986ad135f6cd22dee2810b35de7c02cc71710f1393997",
+      "current": "ab18efad85b5b073f8f986ad135f6cd22dee2810b35de7c02cc71710f1393997"
+    },
+    "server/desktop.ts": {
+      "original": "3dddc5587560b43329bda15f237385454c5c3871ac9492d07b717efef1b23379",
+      "baseline": "fe93ca96f0b54469a1f57340bbfe6b794ebe911c6390c60d5ec3d8523a760179",
+      "historical": "fe93ca96f0b54469a1f57340bbfe6b794ebe911c6390c60d5ec3d8523a760179",
+      "current": "fe93ca96f0b54469a1f57340bbfe6b794ebe911c6390c60d5ec3d8523a760179"
+    },
+    "shared/pointer.ts": {
+      "original": "ab529fb66489b67a9aa12581de47a8701082b556135e978c8cf649136217fb58",
+      "baseline": "ab529fb66489b67a9aa12581de47a8701082b556135e978c8cf649136217fb58",
+      "historical": "ab529fb66489b67a9aa12581de47a8701082b556135e978c8cf649136217fb58",
+      "current": "ab529fb66489b67a9aa12581de47a8701082b556135e978c8cf649136217fb58"
+    },
+    "web/src/components/ActionStep.tsx": {
+      "original": "8aacc93b99d084733639d37b2e3464d9a291981b470ff5e26caadfab5980ae43",
+      "baseline": "343a07a3b666a49da615cb4349e09497aef75357ddc96807d2df73668601c970",
+      "historical": "343a07a3b666a49da615cb4349e09497aef75357ddc96807d2df73668601c970",
+      "current": "343a07a3b666a49da615cb4349e09497aef75357ddc96807d2df73668601c970"
+    },
+    "web/src/features/browser/AgentPointer.tsx": {
+      "original": "1c9e20feaf5ecf6a63b6d18a66fa5918222af4b2569354fea65045b7e33566ab",
+      "baseline": "922174e88021e3e784f3a753b41537b49e2492ebf0f83c142d159e641ed5b240",
+      "historical": "922174e88021e3e784f3a753b41537b49e2492ebf0f83c142d159e641ed5b240",
+      "current": "922174e88021e3e784f3a753b41537b49e2492ebf0f83c142d159e641ed5b240"
+    },
+    "web/src/features/browser/Steps.tsx": {
+      "original": "f4cb6e8be2195dd0c8f1d50a31c019c28d5003885637731e0776c95b2830939a",
+      "baseline": "f4cb6e8be2195dd0c8f1d50a31c019c28d5003885637731e0776c95b2830939a",
+      "historical": "f4cb6e8be2195dd0c8f1d50a31c019c28d5003885637731e0776c95b2830939a",
+      "current": "f4cb6e8be2195dd0c8f1d50a31c019c28d5003885637731e0776c95b2830939a"
+    },
+    "web/src/features/computer/Steps.tsx": {
+      "original": "846e06390bd347fb78d5d89165fa0f4ea490f9b4fffa77a7774e3a31f0640e04",
+      "baseline": "846e06390bd347fb78d5d89165fa0f4ea490f9b4fffa77a7774e3a31f0640e04",
+      "historical": "846e06390bd347fb78d5d89165fa0f4ea490f9b4fffa77a7774e3a31f0640e04",
+      "current": "846e06390bd347fb78d5d89165fa0f4ea490f9b4fffa77a7774e3a31f0640e04"
+    },
+    "web/src/features/quick/QuickPage.tsx": {
+      "original": "1c61e205906f7751359bfb56fc6399e51f1429bdb4ce17d90d54eb8cd125bdbe",
+      "baseline": "215df5f330128ef9be4d57307bc5cd448f5ab5f7a74c20d054b6bde309eada46",
+      "historical": "215df5f330128ef9be4d57307bc5cd448f5ab5f7a74c20d054b6bde309eada46",
+      "current": "215df5f330128ef9be4d57307bc5cd448f5ab5f7a74c20d054b6bde309eada46"
+    },
+    "web/src/features/quick/bridge.ts": {
+      "original": "a73de97b3e21d4900ffb88da9105361fa41120c998921f472c67e0c644df0270",
+      "baseline": "e3904d1cc5907bb27672202d8bfd39b3d6c3f805cd3cd44dd6d524b72902e670",
+      "historical": "e3904d1cc5907bb27672202d8bfd39b3d6c3f805cd3cd44dd6d524b72902e670",
+      "current": "e3904d1cc5907bb27672202d8bfd39b3d6c3f805cd3cd44dd6d524b72902e670"
+    },
+    "web/src/features/voice/MicButton.tsx": {
+      "original": "87729c34733d15b4c5e0566f92061415c1975accff9767d24abc6585a110de5b",
+      "baseline": "87729c34733d15b4c5e0566f92061415c1975accff9767d24abc6585a110de5b",
+      "historical": "87729c34733d15b4c5e0566f92061415c1975accff9767d24abc6585a110de5b",
+      "current": "87729c34733d15b4c5e0566f92061415c1975accff9767d24abc6585a110de5b"
+    },
+    "web/src/features/voice/dictation.ts": {
+      "original": "fe18a97a8ad32df95874cc0cd2831c351eeb00944b96f2da08d056b5ac9437ae",
+      "baseline": "fe18a97a8ad32df95874cc0cd2831c351eeb00944b96f2da08d056b5ac9437ae",
+      "historical": "fe18a97a8ad32df95874cc0cd2831c351eeb00944b96f2da08d056b5ac9437ae",
+      "current": "fe18a97a8ad32df95874cc0cd2831c351eeb00944b96f2da08d056b5ac9437ae"
+    }
+  },
+  "all27BaselineStatesMatchHistorical": true,
+  "currentOriginalStatesMatchingHistorical": 25,
+  "changedOriginalFiles": [
+    "server/computer/driver.ts",
+    "server/computer/mac-test.ts"
+  ],
+  "assets": {
+    "uiAdded": 1,
+    "uiRemoved": 1,
+    "languages": {
+      "de": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "el": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "es": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "fr": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "ja": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "pt": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "zh": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      }
+    },
+    "guide": {
+      "de/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/21-app.md": {
+        "headingCount": 58,
+        "englishHeadingCount": 58,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/21-app.md": {
+        "headingCount": 58,
+        "englishHeadingCount": 58,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/21-app.md": {
+        "headingCount": 58,
+        "englishHeadingCount": 58,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/21-app.md": {
+        "headingCount": 58,
+        "englishHeadingCount": 58,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/21-app.md": {
+        "headingCount": 58,
+        "englishHeadingCount": 58,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/21-app.md": {
+        "headingCount": 58,
+        "englishHeadingCount": 58,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/07-web.md": {
+        "headingCount": 107,
+        "englishHeadingCount": 107,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/21-app.md": {
+        "headingCount": 58,
+        "englishHeadingCount": 58,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      }
+    },
+    "images": {},
+    "vectors": {
+      "modelUnchanged": true,
+      "added": 0,
+      "removed": 0,
+      "replacedExisting": 0
+    }
+  },
+  "findings": [
+    "A stale browser batch stops after user takeover, including takeover followed by immediate handback, tab changes and navigation; ordinary safe form fields use a lighter settle without changing per-action safeguards",
+    "Mac helper never replays a sent operation after exit/Stop; fallback remains limited to failures before the persistent process is ready",
+    "JXA retaining NSAutoreleasePool caused a real native abort; removing the manual pool fixes startup",
+    "JXA NSData.length is a string; numeric conversion is required for EOF so a closed pipe does not spin",
+    "Missing Tauri onHide hid the shared Dictate chip; its owned notification now cancels unfinished recognition and ignores late results"
+  ],
+  "macProof": {
+    "before": "/tmp/hydor-check-9crs18c1/run.log",
+    "observedNativeByteCounts": [
+      {
+        "inputLength": 16,
+        "exit": 0,
+        "stdout": "{\"kind\":\"string\",\"length\":16,\"truth\":true,\"text\":\"Generated input\\n\"}\n",
+        "stderr": ""
+      },
+      {
+        "inputLength": 0,
+        "exit": 0,
+        "stdout": "{\"kind\":\"string\",\"length\":0,\"truth\":true,\"text\":\"\"}\n",
+        "stderr": ""
+      }
+    ],
+    "bounded1000FrameProof": {
+      "exit": 0,
+      "replies": 1001,
+      "ready": [
+        {
+          "ready": true
+        }
+      ],
+      "last": [
+        {
+          "id": 1000,
+          "ok": true,
+          "out": {
+            "done": 0,
+            "positions": []
+          }
+        }
+      ],
+      "stderr": "",
+      "noInputPosted": true,
+      "timeoutSeconds": 10
+    },
+    "finalCheck": "/tmp/hydor-check-ojk4z6tq/run.log",
+    "portableTestNowUsesNativeStringCounts": true,
+    "nativeEofAndPartialFrameTests": true,
+    "diagnosticLimit": "An earlier diagnostic used the wrong timeout units and was stopped by its verified owned PIDs. The final probe uses a ten-second bound, performs no input and exits normally. Rejected manual C pools were not applied to source."
+  },
+  "nativeQuick": "docs/audits/native-quick-dictation.json",
+  "nativeWorkspace": "docs/audits/native-workspace-bf9c8ab1.json",
+  "translationReview": "Original structural checks only, not complete semantic translation acceptance. The fork descriptions were updated in all eight web/app guides and guide/search checks passed.",
+  "remaining": [
+    "Real Mac microphone/speech service, permission prompts, screenshots, overlay/stop keys and physical computer control",
+    "Visible action-card/highlight rendering, guide-image refresh and physical keyboard/pointer/iPad/external displays",
+    "Remaining game-development and eight-workspace originals plus browser/distribution/provider/recovery/idle-handoff gates"
+  ]
+}

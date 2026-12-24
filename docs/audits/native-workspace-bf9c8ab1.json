@@ -1,0 +1,66 @@
+{
+  "status": "scoped-native-reviewed",
+  "sourceCommit": "bf9c8ab17773283a53f54cea96ae853586a45439",
+  "package": {
+    "agentToolFilesMatched": 36,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "sourceCommit": "bf9c8ab17773283a53f54cea96ae853586a45439",
+    "sourceArchiveSha256": "23ba5888bff3ba6d1f018cb673f03674798071ab142f4d0f6eda366efbfe765c",
+    "criticalHashes": 16,
+    "sourceFilesMatched": 7464,
+    "macMetadataFiles": 7464,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "installReady": false,
+    "installedApplicationChanged": false,
+    "liveHandoff": false
+  },
+  "proof": "/private/tmp/hydor-native-workspace-K7aVMj/proof.json",
+  "wrapper": "/tmp/hydor-workspace-native-run-n86an1p2/proof.json",
+  "checks": {
+    "calendarBottom": true,
+    "shortcutSPA": true,
+    "filterPersistence": true,
+    "grouping": {
+      "explicitTask": true,
+      "internalReviewHidden": true,
+      "manualActive": true,
+      "parent": true,
+      "scheduledProject": true
+    },
+    "pinnedAboveActive": true,
+    "terminalEnvironment": true,
+    "terminalReload": true,
+    "taskEdit": true,
+    "taskHistory": true,
+    "taskSession": true,
+    "sessionContextMenu": true,
+    "sessionRichEditing": true,
+    "sessionIframeEditing": true,
+    "signInAfterRevocation": true,
+    "eventReconnect": true,
+    "stopPreservesTerminals": true
+  },
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/quick-helper-bf9c8ab1",
+  "limits": [
+    "Private generated-data WebKit scenario; no real provider, physical input, vault or handoff acceptance",
+    "Linux792-suite result remains historical c7de6b5d, not a current full regression"
+  ],
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "liveBackendUnchanged": true
+}
