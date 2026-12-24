@@ -11,9 +11,11 @@
   if(stage==='links'){
    const state=await wait(async()=>{const state=await view();return state?.tabs&&fixture.urls.every(url=>state.tabs.some(tab=>tab.url===url))?state:null;},'Every incoming page opens in its own tab');
    const tabs=state.tabs.filter(tab=>fixture.urls.includes(tab.url));assert(JSON.stringify(tabs.map(tab=>tab.url))===JSON.stringify(fixture.urls),'Incoming tabs keep arrival order');assert(tabs.every(tab=>!tab.private),'Incoming tabs are normal tabs');
+   await wait(()=>['Generated incoming /first','Generated incoming /second','Generated incoming local HTML'].every(title=>[...document.querySelectorAll('[role="tab"]')].some(tab=>tab.getAttribute('title')===title)),'All three incoming browser tab rows render');
+   result.incomingTabRows=true;
    result.incomingTabs=true;result.incomingOrder=true;result.normalTabs=true;result.localHTML=true;
    const before=await window.hydorDesktop.defaultBrowser.state();assert(before.state==='no'&&before.can===true&&before.how==='dialog','Generated browser state before the choice');
-   sessionStorage.setItem('incoming-result',JSON.stringify(result));sessionStorage.setItem('incoming-stage','default');location.href='/browser?panel=settings';return;
+   sessionStorage.setItem('incoming-result',JSON.stringify(result));sessionStorage.setItem('incoming-stage','default');location.href='/settings?s=browser&find=Default%20browser';return;
   }
   assert(stage==='default','Known proof stage');
   const row=()=>[...document.querySelectorAll('span')].find(node=>node.textContent.trim()==='Default browser')?.parentElement?.parentElement?.parentElement;
