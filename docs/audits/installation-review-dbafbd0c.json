@@ -1,0 +1,577 @@
+{
+  "sourceCommit": "dbafbd0c62c9c5cf986a61f7fe1372821435dd1e",
+  "status": "bounded-root-and-retained-installer-entrypoint-review; legacy source defect and full release gates remain open",
+  "lockSha256": {
+    "package-lock.json": "2837ee67ed5ab9eea83bd2425c1744ddb311badd04295c46297ade99f4fe6c54",
+    "desktop/package-lock.json": "91dfa32138da5dd5bb02cccf1324240aea3f4993a4807d835d664935e2f4b434"
+  },
+  "packages": [
+    {
+      "package": "better-sqlite3",
+      "version": "13.0.3",
+      "hasInstallScript": true,
+      "cachedTarballSRIValid": true,
+      "cachedTarballSha256": "77e0513dc1a469fb3bceec4c7fb5ad3f403109787eda05be047ec17fd56868cb",
+      "installedLifecycleScriptsMatchOriginal": true,
+      "integrity": "sha512-RbOBxmLBG8uvFUc15X9+9SFemKcQ0WBuISBVkpuiaUB2qblC8UWlHEjdWVoZ8AdhSwmoEgsiXKfopX0CQxaACQ==",
+      "archiveVerified": true
+    },
+    {
+      "package": "cbor-extract",
+      "version": "2.2.3",
+      "hasInstallScript": true,
+      "cachedTarballSRIValid": true,
+      "cachedTarballSha256": "14d607030f21fb6dbbc89c94fb0feec807f74d9b6d4a22c22e1a2077c9539448",
+      "installedLifecycleScriptsMatchOriginal": true,
+      "integrity": "sha512-zTOCEYwiQDChj5DV/sUqccv3jhdZqbhymztwcrW2LncIG2fPPkb1ceK5rmr0bdtxzJCXoWzZ95shA+uaSH8cKw==",
+      "archiveVerified": true
+    },
+    {
+      "package": "esbuild",
+      "version": "0.28.2",
+      "hasInstallScript": true,
+      "cachedTarballSRIValid": true,
+      "cachedTarballSha256": "e045f94c235c7adc50e77ba2a579c7bec41b496b6b47c3a7845f7c1e19959a88",
+      "installedLifecycleScriptsMatchOriginal": true,
+      "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==",
+      "archiveVerified": true
+    },
+    {
+      "package": "fsevents",
+      "version": "2.3.3",
+      "hasInstallScript": true,
+      "cachedTarballSRIValid": true,
+      "cachedTarballSha256": "c77e7a5d5ff31dd7acea7c44d4a0455e0528cdacbd24a8cb6c82b66d239b587e",
+      "installedLifecycleScriptsMatchOriginal": true,
+      "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
+      "archiveVerified": true
+    },
+    {
+      "package": "node-pty",
+      "version": "1.1.0",
+      "hasInstallScript": true,
+      "cachedTarballSRIValid": true,
+      "cachedTarballSha256": "c7517f19083ddcb05f276904680eb2b11a6b5ecab778b8e4e5685a6d645b3f60",
+      "installedLifecycleScriptsMatchOriginal": true,
+      "integrity": "sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==",
+      "archiveVerified": true
+    },
+    {
+      "package": "protobufjs",
+      "version": "7.6.6",
+      "hasInstallScript": true,
+      "cachedTarballSRIValid": true,
+      "cachedTarballSha256": "df0241b3046b505d27396da6eef107f14dffb108f77aa89cfd9611a928eb6dfe",
+      "installedLifecycleScriptsMatchOriginal": true,
+      "integrity": "sha512-dYDWdjSl5RNb7SgPxGQcRU+GtvP7s2fpkrY0r432PcOIaZ0/rBcxEZnQN67iJhFuQiVw754JDoPruPCNdGsbjg==",
+      "archiveVerified": true
+    },
+    {
+      "package": "zeromq",
+      "version": "6.8.0",
+      "hasInstallScript": true,
+      "cachedTarballSRIValid": true,
+      "cachedTarballSha256": "404f865b2b33a8ed47b46a36de8cc8b55671ceb7e41af14576d75960587be5ec",
+      "installedLifecycleScriptsMatchOriginal": true,
+      "integrity": "sha512-0LBpwZKNn4e6YZRDuHVvzXsSHlCx6nTk2B0O9KWQ2vUe3lau7PYPcmnFpJfOwEUTNcKn39x4GgzVU+dQyIJnNg==",
+      "archiveVerified": true
+    },
+    {
+      "package": "node-gyp-build-optional-packages",
+      "version": "5.1.1",
+      "hasInstallScript": false,
+      "cachedTarballSRIValid": true,
+      "cachedTarballSha256": "623a94073d3ec090418ff5dd465448b692cdb6bfe3ffe277692a43c1ccffeaac",
+      "installedLifecycleScriptsMatchOriginal": true,
+      "integrity": "sha512-+P72GAjVAbTxjjwUmwjVrqrdZROD4nf8KgpBoDxqXXTiYZZt/ud60dE5yvCSr9lRO8e8yv6kgJIC0K0PfZFVQw==",
+      "archiveVerified": true
+    },
+    {
+      "package": "cmake-ts",
+      "version": "1.0.2",
+      "hasInstallScript": false,
+      "cachedTarballSRIValid": true,
+      "cachedTarballSha256": "e616670aed3a6dd9ccf929b7941f68108e1c9a52e4979da0aac7eb79dfa78885",
+      "installedLifecycleScriptsMatchOriginal": true,
+      "integrity": "sha512-5l++JHE7MxFuyV/OwJf3ek7ZZN1aGPFPM5oUz6AnK5inQAPe4TFXRMz5sA2qg2FRgByPWdqO+gSfIPo8GzoKNQ==",
+      "archiveVerified": true
+    },
+    {
+      "package": "electron-winstaller",
+      "version": "5.4.0",
+      "hasInstallScript": true,
+      "integrity": "sha512-bO3y10YikuUwUuDUQRM4KfwNkKhnpVO7IPdbsrejwN9/AABJzzTQ4GeHwyzNSrVO+tEH3/Np255a3sVZpZDjvg==",
+      "archiveVerified": true,
+      "archiveSource": "follow-up direct public registry GET, no advisory request",
+      "cachedTarballSRIValid": true,
+      "cachedTarballSha256": "47af97b326224acce783b4bceb5b53e4bd275e76eaf08fe20ffe3eb19480adb1",
+      "installedLifecycleScriptsMatchOriginal": true
+    }
+  ],
+  "reviewedSourceFiles": [
+    {
+      "package": "better-sqlite3",
+      "version": "13.0.3",
+      "path": "package.json",
+      "bytes": 1838,
+      "sha256": "6c9ea355190dfce3646ad4d2a31c9506de36d884a6461b3655a2a0c4ba3d1695",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "better-sqlite3",
+      "version": "13.0.3",
+      "path": "binding.gyp",
+      "bytes": 2044,
+      "sha256": "a265a08fb92d0bbb93f596a53134e58ea89c74faec771725dec6940cea63be3f",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "better-sqlite3",
+      "version": "13.0.3",
+      "path": "lib/binding.js",
+      "bytes": 2123,
+      "sha256": "4fe0f892facc02af7db0a1770150565d2e944e7da3c6493116d8e2a01a0f9b19",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "better-sqlite3",
+      "version": "13.0.3",
+      "path": "deps/common.gypi",
+      "bytes": 1584,
+      "sha256": "e71a565cd7733e05efc3a2792b54e260126f03f490325aa2a201202acbbdb315",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "better-sqlite3",
+      "version": "13.0.3",
+      "path": "deps/sqlite3.gyp",
+      "bytes": 2542,
+      "sha256": "a009b8f80cf0a944eacaf71a84e590504f353fbd8f8b341138d0c3094e372d18",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "better-sqlite3",
+      "version": "13.0.3",
+      "path": "deps/copy.js",
+      "bytes": 897,
+      "sha256": "05a2bd41dbd96e33e2fc6cf4bcbc722b4bc8c529813b882f92113d7dbbbece67",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "cbor-extract",
+      "version": "2.2.3",
+      "path": "package.json",
+      "bytes": 2294,
+      "sha256": "eea10242b2c3543b7127c34f1d80d7e89e8acd1b0982069e44df144fe3326ad1",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "cbor-extract",
+      "version": "2.2.3",
+      "path": "binding.gyp",
+      "bytes": 1378,
+      "sha256": "273ffa4661b5fd6610a52e660056e4028ef927cd7e16cdae7581e72add9fb18b",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "esbuild",
+      "version": "0.28.2",
+      "path": "package.json",
+      "bytes": 3980,
+      "sha256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "esbuild",
+      "version": "0.28.2",
+      "path": "install.js",
+      "bytes": 11773,
+      "sha256": "612294e278914443bdcf81cb17f54afec34dbdd2ebd999a6ee187912320cc315",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "fsevents",
+      "version": "2.3.3",
+      "path": "package.json",
+      "bytes": 1348,
+      "sha256": "500839fcc76f6c5efcb454e6614b23c26775e75e1140619fff9ca64c291aec2b",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "fsevents",
+      "version": "2.3.3",
+      "path": "fsevents.js",
+      "bytes": 2483,
+      "sha256": "1d75660f48786792f0e98d6dabfd301883c8f2a8f61aa690cbf58fb4386c0f1a",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "node-pty",
+      "version": "1.1.0",
+      "path": "package.json",
+      "bytes": 1615,
+      "sha256": "f8b6a14f7022c14f1cd5d109486f5dacd32bffb63a9a63e38eced37dacb47439",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "node-pty",
+      "version": "1.1.0",
+      "path": "scripts/prebuild.js",
+      "bytes": 1172,
+      "sha256": "7e604b10f7769d7dc95947d3481c00513b9e3bb6c561d5264506350a16a0381a",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "node-pty",
+      "version": "1.1.0",
+      "path": "scripts/post-install.js",
+      "bytes": 2573,
+      "sha256": "b15bb24cd3388b05392eeb200aa805e2827356818d111b93847e1b0f6a6ada46",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "node-pty",
+      "version": "1.1.0",
+      "path": "binding.gyp",
+      "bytes": 2807,
+      "sha256": "2e6fdfd713f8b3485dd4e2f4efe93bf5436a5ff4eec4deb45533b09b6932efff",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "protobufjs",
+      "version": "7.6.6",
+      "path": "package.json",
+      "bytes": 4169,
+      "sha256": "0e56b70de03bffc143e74311b42ae22b557370a4a1f4b5066568fbc77857639a",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "protobufjs",
+      "version": "7.6.6",
+      "path": "scripts/postinstall.js",
+      "bytes": 1071,
+      "sha256": "5af8463b97ee8e309b4a2111f9479bacdf0c180de0ca0155527679b1fc6d9e6c",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "zeromq",
+      "version": "6.8.0",
+      "path": "package.json",
+      "bytes": 5556,
+      "sha256": "e1e097054e2dd394271c9cb842d68807f6365f54b639f8831b355ef533236402",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "zeromq",
+      "version": "6.8.0",
+      "path": "script/install.js",
+      "bytes": 1287,
+      "sha256": "33e1791da162d0cb021e00cba1c12b43e115cba3efa024a1db23cff8ab6faf55",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "zeromq",
+      "version": "6.8.0",
+      "path": "lib/load-addon.js",
+      "bytes": 468,
+      "sha256": "732f3afbb71361fbc7d6d239bccfc57a544fc5b3c8322fbfb7b218d998a4ba33",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "node-gyp-build-optional-packages",
+      "version": "5.1.1",
+      "path": "package.json",
+      "bytes": 897,
+      "sha256": "682f0355bbcb766a1798b3205a270591613f9871374b21d5152d68800c505b29",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "node-gyp-build-optional-packages",
+      "version": "5.1.1",
+      "path": "bin.js",
+      "bytes": 2133,
+      "sha256": "51e8db53fe3d4f27907ec1865f42d1cb7f6ba280dd7029a477c6642fdb405128",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "node-gyp-build-optional-packages",
+      "version": "5.1.1",
+      "path": "index.js",
+      "bytes": 6790,
+      "sha256": "a48e6f1121b85aca01f2eed5b4af4b691e33ce33235a6901efb8b13a0111db7c",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "node-gyp-build-optional-packages",
+      "version": "5.1.1",
+      "path": "build-test.js",
+      "bytes": 398,
+      "sha256": "34c19ff8b6675d6d27c63a7df44d77a442805eeea8756d1c89e0264f4a3028f6",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "cmake-ts",
+      "version": "1.0.2",
+      "path": "package.json",
+      "bytes": 5256,
+      "sha256": "a351b1724f7c219bbe3abaf6e8557558565953464b760e4dbe0694d2165d0db6",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "cmake-ts",
+      "version": "1.0.2",
+      "path": "build/lib.js",
+      "bytes": 293768,
+      "sha256": "36388eba853bb56d881b3abe7fc758d3d2555702dcd8af8ad2522d9959c68e40",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "cmake-ts",
+      "version": "1.0.2",
+      "path": "build/main.js",
+      "bytes": 336578,
+      "sha256": "3f381b6469e9f821dde46942149b0e95e9a7fb85e24bea5fb48eae7155774f09",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "cmake-ts",
+      "version": "1.0.2",
+      "path": "build/loader.js",
+      "bytes": 2781,
+      "sha256": "9dd76c0be697a939593260fa29655591ad6fab7283d4be2db70b361db98aa4f7",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "cmake-ts",
+      "version": "1.0.2",
+      "path": "build/lib.js.map",
+      "bytes": 1143948,
+      "sha256": "df3e20d1a0379f7a9af00491176f4367aa60dcb9acfaf3406ca0d3e6fca55410",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "cmake-ts",
+      "version": "1.0.2",
+      "path": "build/main.js.map",
+      "bytes": 1331584,
+      "sha256": "ef71e25e2d84df1c98b5636b1e93419b264f4dad562d5792f022d4d9b9e0cdf2",
+      "installedBytesMatchLockedArchive": true
+    },
+    {
+      "package": "cmake-ts",
+      "version": "1.0.2",
+      "path": "build/loader.js.map",
+      "bytes": 10849,
+      "sha256": "b9b0550fb4dacef46f03502e5597262ed282ba4d797d01a7d6973ad66f3c852d",
+      "installedBytesMatchLockedArchive": true
+    }
+  ],
+  "mappedCmakeOwnSources": [
+    {
+      "path": "args.ts",
+      "lines": 238,
+      "sha256": "a14df843aa45f28c446da689618dfab57c40a6c18406dc5ec2db34461a79600a"
+    },
+    {
+      "path": "argumentBuilder.ts",
+      "lines": 205,
+      "sha256": "ab7c0dc77494310a1f4cbe82089a19a853b10b0bbe836b7f255c5ae990938b9f"
+    },
+    {
+      "path": "build.ts",
+      "lines": 154,
+      "sha256": "1559875df0ee3e9c7cee954d94564549ce2b092ed1ced89137adffc493d218f8"
+    },
+    {
+      "path": "config.ts",
+      "lines": 249,
+      "sha256": "d431aa8e76ddb8be8ec4565922251af8fdd9eadd17c30ef661233ec1d2513b84"
+    },
+    {
+      "path": "deps/mkdirp.ts",
+      "lines": 4,
+      "sha256": "0794a7fb6f145dd7f4ec513d0c7f89085a1705d67964dea2f7bf8529b3dac747"
+    },
+    {
+      "path": "generator.ts",
+      "lines": 78,
+      "sha256": "9d0ea08daa9ff87b47816b7e79215bcc5b8a0c700d8b0b3ce40f3373730ec0a4"
+    },
+    {
+      "path": "libc.ts",
+      "lines": 15,
+      "sha256": "5358270f67d59620c37412050d891d8c8b41556eee3eb83118399d7dd4ad4ae3"
+    },
+    {
+      "path": "loader.ts",
+      "lines": 45,
+      "sha256": "b8ff3d77c76ab74d9ed7b3972110466c5346ed098226eb5f72f846e013857736"
+    },
+    {
+      "path": "main.ts",
+      "lines": 22,
+      "sha256": "7f109d3a25fdce035c2e791145c2f0af381b4c4633c3d48ae9b57548ca34e5d4"
+    },
+    {
+      "path": "manifest.ts",
+      "lines": 134,
+      "sha256": "4e15802b112e9a3b389ec8b2cdf6f2d027a1438cdf5e1db703ed5b8eb6b206a3"
+    },
+    {
+      "path": "nodeAPIInclude/index.ts",
+      "lines": 17,
+      "sha256": "993f0bda21c02a53364b3a022717e4a4364788d8ce116ddc572ed4f2aafb317a"
+    },
+    {
+      "path": "nodeAPIInclude/resolve.ts",
+      "lines": 80,
+      "sha256": "bcfc113c856c751c543e537854b383751c10c797e85828a2dc3ee6fa56f66e25"
+    },
+    {
+      "path": "nodeAPIInclude/search.ts",
+      "lines": 39,
+      "sha256": "50cb86148edc52caa0c0d1b008fba8b626d0aa1c25c3c20e137e87c7241471c5"
+    },
+    {
+      "path": "override.ts",
+      "lines": 85,
+      "sha256": "a579c1751ee20e12aaa7c5a1efcf9b90f98247342df34da4a4515db78096f80d"
+    },
+    {
+      "path": "runtimeDistribution.ts",
+      "lines": 198,
+      "sha256": "d899dff30fbb440790ff8a21ebeb10f1e189672a07657cd53a77f368154cd808"
+    },
+    {
+      "path": "urlRegistry.ts",
+      "lines": 92,
+      "sha256": "aa4cac34ba1889243cc94a38eb3f1b13500629fff9811c1133c221646fcb3db7"
+    },
+    {
+      "path": "utils/download.ts",
+      "lines": 157,
+      "sha256": "f5478614fdae4e5b08feb97856801e56e7b30a7b4bd9b0a514e2e2dd84ce9d41"
+    },
+    {
+      "path": "utils/env.ts",
+      "lines": 13,
+      "sha256": "11d7b1e8e3c78bf4617fe8a92e4dfc7575d9be25e7aaa2dc15cac118fd67658a"
+    },
+    {
+      "path": "utils/exec.ts",
+      "lines": 47,
+      "sha256": "256878bc7ccf59421b3bc6d6045afc3858218bba23cfeb9c2d69b861c85f8c37"
+    },
+    {
+      "path": "utils/fs.ts",
+      "lines": 30,
+      "sha256": "f8e6acfdc288e77e9c2db6a7ad5f7e3dcd6e4f7cb2a5e67c23ce8e4e05174726"
+    },
+    {
+      "path": "utils/logger.ts",
+      "lines": 79,
+      "sha256": "850b5284b1c8a081d48433bda432179be645274224c1faccb2e588f14242345f"
+    },
+    {
+      "path": "utils/retry.ts",
+      "lines": 33,
+      "sha256": "ce14e0d6a5151d5f58a0b057c9c04106141d32f78c978b33c93dbc7771110f0d"
+    },
+    {
+      "path": "vcvarsall.ts",
+      "lines": 229,
+      "sha256": "0f5d04200dbb5a3ca1351f1097683563319eca711c718a7d58cc752ef7266850"
+    }
+  ],
+  "sourceMapsAreNotIndependentReproducibleBuildProof": true,
+  "macEsbuildBinary": {
+    "version": "0.28.2",
+    "sha256": "10b6243df618d374bb2d5c9cfbe7052e1405f6aa4e53a6164f11a91b9f2e1384",
+    "matchesSRIAuthenticatedManifest": true,
+    "executed": false
+  },
+  "legacyArchiveSearch": {
+    "checkedExactPaths": 7140,
+    "found": false,
+    "tarballIntegrityVerified": false,
+    "noConfigOrCacheIndexRead": true,
+    "networkUsed": false
+  },
+  "scope": {
+    "rootLockInstallFlagPackages": 7,
+    "verifiedCachedArchives": 9,
+    "byteMatchedInstalledFiles": 32,
+    "cmakeOwnMappedSourcesRead": 23,
+    "rootAndDesktopProjectConsumerHooks": false,
+    "npmImplementationRead": "bundled npm 10.9.9: run-script-pkg.js; Arborist rebuild queue handling",
+    "bundledThirdPartyCodeFullyReviewed": false,
+    "nativeSourceCodeFullyReviewed": false,
+    "producerPublishHooksReviewed": false,
+    "retainedWindowsInstallerAuthenticated": true,
+    "fullDependencyAdvisoryClearance": false,
+    "additionalPublicArchivesVerified": 1,
+    "retainedWindowsInstallerSourceRead": true
+  },
+  "observations": [
+    "better-sqlite3 has no explicit install hook but binding.gyp triggers npm implicit node-gyp rebuild; its reviewed gyp path detects local prebuilds or compiles bundled SQLite.",
+    "cbor-extract invokes its locked native build helper, probes local prebuilds and falls back to node-gyp. Its hook supplies no optional helper shell commands.",
+    "esbuild uses a local optional platform package when present; missing-package fallbacks can invoke npm or download from the registry. Fetched binary bytes are compared to the literal esbuild.binaryHashes manifest field before adoption. The existing optional-dependency path does not invoke that extra check; the current Mac binary was independently compared here.",
+    "fsevents is flagged in the lock but its authenticated manifest has no consumer install lifecycle script or binding.gyp; prepublishOnly is producer-side.",
+    "node-pty chooses a prebuild or node-gyp and performs package-local postinstall cleanup; its gyp references bundled platform sources and node-addon-api.",
+    "protobufjs postinstall reads package metadata and emits compatibility warnings; no network or subprocess operation appears in this entrypoint.",
+    "zeromq probes its local native addon and falls back to cmake-ts. Reviewed cmake-ts sources can fetch runtime headers/libraries, invoke local compiler tools and write staging/build outputs.",
+    "cmake-ts Node/iojs header tar verification occurs after extraction; cached headers are accepted by file presence. Electron header path does not use that checksum list. This is a source-build trust-boundary limitation, not a reproduced exploit or a clearance of the extraction library.",
+    "The retained electron-winstaller manifest and install script match a follow-up locked public archive (SRI verified). The source uses const arch = os.arch rather than os.arch(), so filename construction receives a function instead of the architecture string. This verified source defect was not reproduced by executing the hook; prior scripts-disabled installs do not prove lifecycle success. It is excluded from the Tauri runtime."
+  ],
+  "remaining": [
+    "Resolve the retained Windows installer source defect through a reviewed upstream release or tracked packaging strategy before claiming legacy tooling clean-install parity; do not silently patch ignored node_modules.",
+    "Review remaining transitive/bundled native toolchains and any enabled source-build network paths in a disposable builder without user credentials; do not run unreviewed hooks in a personal environment.",
+    "Complete the approved current npm advisory lookup; this offline source review does not substitute for advisory data.",
+    "Complete physical/device/provider acceptance and human recovery import, cold backup and idle-review handoff."
+  ],
+  "isolation": {
+    "hooksExecuted": false,
+    "packagesDownloaded": true,
+    "networkUsed": true,
+    "advisoryGraphUploaded": false,
+    "privateConfigOrCacheIndexesRead": false,
+    "realDataOrConnectionsOpened": false,
+    "installedAppChanged": false,
+    "keychainAccessed": false,
+    "downloadScope": "one exact public locked archive; no installation or hook execution",
+    "archiveSelectionOnly": true
+  },
+  "evidenceDirectory": "/tmp/hydor-lifecycle-review-79p680nf",
+  "publicArchiveFollowup": {
+    "package": "electron-winstaller",
+    "version": "5.4.0",
+    "url": "https://registry.npmjs.org/electron-winstaller/-/electron-winstaller-5.4.0.tgz",
+    "bytes": 9141554,
+    "integrity": "sha512-bO3y10YikuUwUuDUQRM4KfwNkKhnpVO7IPdbsrejwN9/AABJzzTQ4GeHwyzNSrVO+tEH3/Np255a3sVZpZDjvg==",
+    "integrityVerified": true,
+    "tarballSha256": "47af97b326224acce783b4bceb5b53e4bd275e76eaf08fe20ffe3eb19480adb1",
+    "selectedMembers": {
+      "package/package.json": {
+        "bytes": 1584,
+        "sha256": "00208e3bf724e68bdc13f72339daff74f8a411a8d3e416cb2b324cf14ed89ec7"
+      },
+      "package/script/select-7z-arch.js": {
+        "bytes": 540,
+        "sha256": "3819ea164df4ab1d23a6e3f8a551f2029974aead10422f929d2ad169ef3049f4"
+      },
+      "package/LICENSE": {
+        "bytes": 1055,
+        "sha256": "379ecb81d11a2c2a72225e0cf8cd04803b220da64e1668042ddd0d04bd1c8666"
+      }
+    },
+    "localHookMatchesLockedArchive": true,
+    "hookExecuted": false,
+    "archiveExtractedToFilesystem": false,
+    "selectedRegularMembersCopied": true,
+    "advisoryRequestMade": false,
+    "dependencyGraphUploaded": false,
+    "noUserConfigOrCredentialsRead": true
+  },
+  "evidenceArchive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/installation-review-dbafbd0c",
+  "followupArchive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/installation-review-dbafbd0c/locked-installer-followup"
+}
