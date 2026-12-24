@@ -144,3 +144,8 @@ The new shared browser code now also passes Linux typechecking and all 108 affec
 
 
 Fresh native dependency review passes against RustSec commit `bc59f0e1a3b483937cc168f612e1fee83e0216ec` (2026-12-24T13:07:25+01:00): 424 dependencies, zero advisories and zero warnings. The lock hash matches package `6606c78c`. The public database was downloaded and scanned locally; no dependency graph was uploaded. This does not clear the separate npm advisory lookup, which remains pending explicit permission.
+
+
+## Flat file compatibility acceptance
+
+Standalone candidate `da8f6d99` passes package integrity and all seven isolated native checks. Flat uploads use the supplied FileList bytes, without the earlier test-only items mask; directory traversal preserves nested files and empty folders. Actual saved bytes are independently checked on disk at desktop and compact sizes. Per-page file choices, Scheduled editing/history/filter persistence, pinned/parent organization, working-directory terminals, session browser, Personal Browser and incoming links also pass their generated-data scenarios. These are hidden WebKit checks; visible and physical/device/provider acceptance, approved npm metadata lookup and human recovery/backup/idle handoff remain pending. This package has not replaced the installed app. See [scoped evidence](audits/native-flat-files-da8f6d99.json).

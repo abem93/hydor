@@ -819,3 +819,8 @@ Visible fixture preparation reuses the existing native `--scratch-visible` mode 
 
 
 Shared flat-file compatibility source improvement: the uploader now takes flat FileList bytes directly and preserves entry traversal for directories. The earlier generated WebKit NotFoundError is the before-state signal. The native regression uses an unmodified flat transfer plus an explicit generated folder tree with nested bytes and an empty directory. Matching new-package acceptance is pending; the current archived package remains `6606c78c`.
+
+
+## Flat file compatibility acceptance
+
+Standalone candidate `da8f6d99` passes package integrity and all seven isolated native checks. Flat uploads use the supplied FileList bytes, without the earlier test-only items mask; directory traversal preserves nested files and empty folders. Actual saved bytes are independently checked on disk at desktop and compact sizes. Per-page file choices, Scheduled editing/history/filter persistence, pinned/parent organization, working-directory terminals, session browser, Personal Browser and incoming links also pass their generated-data scenarios. These are hidden WebKit checks; visible and physical/device/provider acceptance, approved npm metadata lookup and human recovery/backup/idle handoff remain pending. This package has not replaced the installed app. See [scoped evidence](../docs/audits/native-flat-files-da8f6d99.json).
