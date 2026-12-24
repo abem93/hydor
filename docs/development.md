@@ -838,3 +838,8 @@ The native-tour-water fixture measures the actual painted welcome canvas in an i
 For native responsive checks, the scratch proof runner can opt into bounded native window resizing with --scratch-resize. Resize requests exist only in the temporary proof result of an unfinished scratch script; normal mode and non-opted-in scratch runs ignore them. Use actual viewport observations after resizing. Keep private profiles, no-Keychain guards, live-port refusal and current packaged-source checks.
 
 Native proof diagnostics must be JSON-safe. The scratch poll normalizes its generated result before crossing WebKit’s native result serializer; NaN and Infinity become null. Responsive fixtures must check each page’s actual breakpoint: Help hides its navigation below1024px, while Settings retains it at768px.
+
+
+### Visible Tauri checks
+
+The opt-in `HYDOR_TEST_NO_KEYCHAIN=1 HYDOR_ISOLATED=1 HYDOR_VISIBLE_SYSTEM=1 node tauri-client/tests/native-system.mjs` uses a built standalone app, private application data and profiles, an in-memory WebKit store and its own server port. It briefly shows a real native window so visibility-dependent System polling and rendered sidebar geometry can be checked. System snapshots read host metrics; the proof records request status and layout/timing results, without retaining host values or process lists. No real session or connection is copied. Add `--hidden-control` to check the explicit hidden override. Normal fixtures remain hidden, and the visible flag requires scratch mode plus a private proof.

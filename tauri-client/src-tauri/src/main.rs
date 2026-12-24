@@ -330,6 +330,7 @@ fn main() {
                 } else { None }
             } else { None };
             let proof_resize = scratch && script.is_some() && args.iter().any(|arg| arg == "--scratch-resize");
+            let proof_visible = scratch && proof.is_some() && args.iter().any(|arg| arg == "--scratch-visible");
             #[cfg(target_os = "macos")]
             if !scratch { vault_menu(app)?; computer_control::menu(app)?; }
             let mut initialization = String::new();
@@ -463,7 +464,7 @@ fn main() {
             }
             #[cfg(target_os = "macos")]
             tray::install(app, scratch)?;
-            if !scratch && !args.iter().any(|arg| arg == "--hidden") { window.show()?; }
+            if !args.iter().any(|arg| arg == "--hidden") && (!scratch || proof_visible) { window.show()?; }
             Ok(())
         })
         .on_window_event(|window, event| {
