@@ -8,6 +8,8 @@ Cette rubrique traite de la page Projets, des détails d’un projet, de la cré
 
 ![La page d’un projet : ses sessions, ses fichiers les plus récents et ce que reçoit chaque session, sous ses onglets](images/projects.webp)
 
+Les listes de sessions du projet regroupent les tâches enfants sous leur session parente, avec un compteur dépliable. Les revues internes, les assistants de commandes et les sous-agents du programme restent dans la conversation parente et le volet des tâches. La limite des sessions récentes porte sur les parents ; les exécutions planifiées restent dans l’historique du projet.
+
 ## Ce qu’est un projet
 
 Un projet est un travail avec tout ce qui lui appartient, comme les projets dans ChatGPT ou Claude. Une déclaration d’impôts, une thèse, un jardin, un site web : chacun peut être un projet. Sur la page de démarrage, vous choisissez un projet par son nom plutôt qu’un dossier, et chaque session que vous y démarrez :

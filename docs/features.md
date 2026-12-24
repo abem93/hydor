@@ -3768,7 +3768,7 @@ Schedules shows its task list before the week/month calendar.
 
 **Scheduled runs in Active:** the sidebar filter menu and Settings → General include a default-on switch. Only sessions with a nonempty `extra.automations.task` are excluded from Active; project, folder, date and task views retain them. Manual sessions remain eligible for Active.
 
-Parent sessions nest separately tracked child tasks. Internal reviews, command helpers and native program subagents stay in the parent conversation and tray, without standalone sidebar rows. Existing unclassified children retain their grouping.
+Parent sessions nest separately tracked child tasks in the sidebar and project session lists. Project lists apply recent limits after grouping and let you expand each parent’s tasks. Internal reviews, command helpers and native program subagents stay in the parent conversation and tray, without standalone sidebar rows. Existing unclassified children retain their grouping.
 
 Pinned sessions appear above Active in the sidebar. Dragging an unpinned session to pin it uses the top Pinned position.
 

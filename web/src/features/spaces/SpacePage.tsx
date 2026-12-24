@@ -27,6 +27,7 @@ import { useKnowledge } from '../knowledge/parts';
 import { BackButton } from '../layout/PageHeader';
 import { WorkspaceSearch } from '../layout/WorkspaceBar';
 import { SessionRows, sessionsHref } from './ProjectSessions';
+import { projectSessionTree } from './projectSessionTree';
 import { MemberPicker, memberNames, SpaceMark, startInSpace } from './parts';
 import { deleteSpace, SpaceMenu } from './ProjectMenu';
 import { activityText, PersonMark, useShares } from './ShareDialog';
@@ -191,16 +192,16 @@ function OverviewTab({ s, view, keys, memory, files, onTab, sessionsOnly }: { s:
     for (const x of Object.values(byKey)) if (x.extra?.space === s.id && !x.subagentOf) out.set(x.key, x);
     return [...out.values()].sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
   }, [byKey, keys, s.id]);
-  const shown = sessionsOnly || all ? sessions : sessions.slice(0, RECENT);
+  const tree = useMemo(() => projectSessionTree(sessions), [sessions]);
   const to = onTab;
   const assistant = assistants.find((a) => a.id === s.assistant)?.name;
   const others = s.folders?.length ?? 0;
   const members = (s.members ?? []).map((id) => spaces?.find((x) => x.id === id)).filter((x): x is SpaceView => !!x);
   const sessionList = (
-    <Card title="Sessions" count={sessions.length} action={!sessionsOnly && sessions.length > RECENT && <CardLink onClick={() => setAll((x) => !x)}>{all ? 'Show fewer' : tr(`All ${sessions.length}`)}</CardLink>}>
-      {sessions.length ? (
+    <Card title="Sessions" count={tree.count} action={!sessionsOnly && tree.roots.length > RECENT && <CardLink onClick={() => setAll((x) => !x)}>{all ? 'Show fewer' : tr(`All ${tree.count}`)}</CardLink>}>
+      {tree.roots.length ? (
         <div className="border-t border-line">
-          <SessionRows sessions={shown} />
+          <SessionRows tree={tree} limit={sessionsOnly || all ? undefined : RECENT} />
         </div>
       ) : !keys ? (
         <div className="flex justify-center border-t border-line py-6 text-fg-3">

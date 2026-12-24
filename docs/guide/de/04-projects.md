@@ -8,6 +8,8 @@ Dieses Thema behandelt die Seite „Projekte“, die Details eines Projekts, das
 
 ![Die eigene Seite eines Projekts: seine Sitzungen, seine neuesten Dateien und was jede Sitzung darin bekommt, unter seinen Tabs](images/projects.webp)
 
+In den Sitzungslisten eines Projekts stehen untergeordnete Aufgaben unter ihrer übergeordneten Sitzung und lassen sich über die Aufgabenanzahl aufklappen. Interne Reviews, Befehlshilfen und Programm-Subagents bleiben in der übergeordneten Unterhaltung und der Aufgabenleiste. Die Begrenzung der letzten Sitzungen gilt für übergeordnete Sitzungen; geplante Ausführungen bleiben im Projektverlauf.
+
 ## Was ein Projekt ist
 
 Ein Projekt ist eine Arbeit mit allem, was dazugehört, wie Projekte in ChatGPT oder Claude. Eine Steuererklärung, eine Abschlussarbeit, ein Garten, eine Website: Jedes davon kann ein Projekt sein. Auf der Startseite wählst du ein Projekt über seinen Namen statt über einen Ordner, und jede Sitzung, die du darin startest:

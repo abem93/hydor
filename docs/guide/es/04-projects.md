@@ -8,6 +8,8 @@ Este tema trata de la página Proyectos, los detalles de un proyecto, cómo crea
 
 ![La página de un proyecto: sus sesiones, sus archivos más recientes y lo que recibe cada sesión, bajo sus pestañas](images/projects.webp)
 
+Las listas de sesiones del proyecto agrupan las tareas secundarias debajo de su sesión principal, con un contador que puedes desplegar. Las revisiones internas, las ayudas de comandos y los subagentes del programa permanecen en la conversación principal y la bandeja. El límite de sesiones recientes se aplica a las principales; las ejecuciones programadas siguen en el historial del proyecto.
+
 ## Qué es un proyecto
 
 Un proyecto es un trabajo con todo lo que le pertenece, como los Proyectos de ChatGPT o de Claude. Una declaración de impuestos, una tesis, un jardín, un sitio web: cada uno puede ser un proyecto. En la página de inicio eliges un proyecto por su nombre en lugar de una carpeta, y cada sesión que empiezas en él:

@@ -8,6 +8,8 @@ This topic covers the Projects page, a project's details, making and using proje
 
 ![A project's own page: its sessions, its newest files and what every session in it gets, under its tabs](images/projects.webp)
 
+Project session lists group child tasks beneath their parent, with an expandable task count. Internal reviews, command helpers and program subagents stay in the parent conversation and tray. Recent-session limits apply to parents; scheduled runs remain in project history.
+
 ## What a project is
 
 A project is one piece of work with everything that belongs to it, like Projects in ChatGPT or Claude. A tax return, a thesis, a garden, a website: each can be a project. On the start page you pick a project by its name instead of a folder, and every session you start in it:

@@ -27,6 +27,7 @@ import { memberNames, NewSpaceDialog, startInSpace, useSpaceSuggestions } from '
 import { SpaceMenu } from './ProjectMenu';
 import { SyncBadge } from './SyncMark';
 import { SessionRows, sessionsHref } from './ProjectSessions';
+import { projectSessionTree } from './projectSessionTree';
 import { useSpaces } from './state';
 
 // ---- what the page keeps ----------------------------------------------------------------------------------------
@@ -404,13 +405,14 @@ function RecentSessions({ spaces }: { spaces: SpaceView[] }) {
   const names = useMemo(() => new Map(spaces.map((s) => [s.id, s.name])), [spaces]);
   const sessions = useSessions(useShallow((st) => Object.values(st.byKey)
     .filter((x) => !x.archived && !x.subagentOf && names.has(sessionSpaceId(x) ?? ''))
-    .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0)).slice(0, 5)));
-  if (!sessions.length) return null;
+    .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))));
+  const tree = useMemo(() => projectSessionTree(sessions), [sessions]);
+  if (!tree.roots.length) return null;
   return (
     <section>
       <h2 className="mb-3 text-[16px] font-semibold tracking-tight">Recent sessions</h2>
       <div className="overflow-hidden rounded-[14px] border border-line bg-panel">
-        <SessionRows sessions={sessions} names={names} />
+        <SessionRows tree={tree} limit={5} names={names} />
       </div>
     </section>
   );
