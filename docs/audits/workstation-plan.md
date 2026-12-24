@@ -12,6 +12,8 @@ Installation remains gated. A fresh read-only OS check still finds the Mac conso
 
 The [bounded installation-source review](installation-review-dbafbd0c.md) authenticates nine cached archives and 32 selected installed files against the unchanged locks, and reads 23 package-owned CMake sources from authenticated source maps. A follow-up exact locked public archive authenticates the retained Windows installer and verifies its architecture-selection source defect; it is excluded from the Tauri runtime. Root and retained-installer entrypoints are recorded; transitive/native-source review, legacy clean-install parity and current npm advisory permission remain open. No hooks, package installation, real-profile access or installed-app changes occurred.
 
+The existing signed runtime additionally passes the expanded generated extension popup/Options workflow: reviewed activation, actual decoded WebKit pixels, stored setting across reload and Options, browser-only content and UI removal. Its two fixture corrections and unchanged runtime scope are retained in [native extension-page evidence](native-extension-pages-da8f6d99.json). Reviewed extension activation in agent browsers remains disabled in the current managed UI and is an explicit functional parity gap.
+
 ## Historical candidate checkpoints
 
 The following checkpoints retain their original source boundaries and test results. They do not replace the current checkpoint or prove current installation readiness.

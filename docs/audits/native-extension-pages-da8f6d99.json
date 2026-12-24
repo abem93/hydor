@@ -1,0 +1,95 @@
+{
+  "status": "generated-native-extension-popup-options-workflow-passed",
+  "forkHeadBeforeFixtureChanges": "a11424f37cae0b55e03ffce5fd051a69752a903c",
+  "fixtureWorkingTreeModified": true,
+  "packageSourceCommit": "da8f6d99c81990ba9459f980db4d6b321766d8ce",
+  "packageArchiveSha256": "908efe0aa28f8ab4d0c79fbae40c9ea8b85aadf782e5e65f82a714dced731a1a",
+  "strictSignatureBefore": true,
+  "sourceVerification": "Nine selected extension/browser/backend feature sources match the packaged commit; new external fixture code is identified separately. This is not a new whole-package source verification or a rebuilt package.",
+  "fixtureSourceSha256": {
+    "tauri-client/tests/native-personal-browser.mjs": "c80331665716f0b17923033738bedf9ecacc59524143dc0bffb193d551be10a5",
+    "tauri-client/tests/personal-browser-proof.js": "e85a842692b3671efeef3cdcc572f32ad0f4ba36293d7ac6ee6aa0e4d1f9035d"
+  },
+  "accepted": {
+    "extensionPopupUI": true,
+    "extensionOptionsUI": true,
+    "extensionStoredSetting": true,
+    "extensionPopupReload": true,
+    "extensionContentPrivilegeBoundary": true,
+    "extensionRemovedUI": true
+  },
+  "extensionDocumentVisibility": "hidden",
+  "pixelCheck": {
+    "method": "Decode each selected generated extension JPEG in actual WebKit Canvas and compare a background sample to the generated page color.",
+    "expectedRGB": [
+      36,
+      87,
+      200
+    ],
+    "tolerancePerChannel": 12,
+    "rawPixelValuesRetained": false
+  },
+  "storage": "Actual chrome.storage.local: popup writes saved, popup reload reads saved, Options reads saved.",
+  "privilegeBoundary": "Both generated extension pages execute their own scripts and report neither hydorDesktop nor __TAURI_INTERNALS__.",
+  "generatedPointerInput": "The normal scoped browser input API targets only the selected generated extension tab; no physical input claim.",
+  "preservedHostChecks": {
+    "privatePipe": true,
+    "noDebuggingTcpListener": true,
+    "extensionManagementRequiresReview": true,
+    "legacyExtensionPathsNotLoaded": true,
+    "legacyExtensionPreferencesRetained": true,
+    "realPageZoom": true,
+    "privateZoomIsolation": true,
+    "realPageExports": true,
+    "exportsPrivateFiles": true,
+    "wholePageBeyondViewport": true,
+    "encryptedLoginRows": true,
+    "keyFileUnchanged": true,
+    "liveBackendUnchanged": true,
+    "realFilledFormSubmitted": true,
+    "personalCookiesRetained": true,
+    "manualSaveOnly": true,
+    "strongPasswordReachedSignup": true
+  },
+  "failedRuns": [
+    {
+      "case": "initial-pin-assumption",
+      "result": "Timeout: Popup toolbar action",
+      "verifiedCause": "A new extension defaults pinned; the new fixture clicked its switch and unpinned it. Generated DB pinned=false confirmed.",
+      "correction": "Seed the generated extension unpinned, then exercise and assert the real UI pin action."
+    },
+    {
+      "case": "missing-hidden-watch-lease",
+      "result": "Timeout: Decoded generated extension pixels",
+      "verifiedByPassingControl": "Same runtime passes after the new generated tabs request explicit watch leases, as other hidden fixture tabs already do.",
+      "correction": "Keep production visibility checks unchanged, assert actual hidden visibility and validate distinctive decoded pixels."
+    }
+  ],
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/flat-files-da8f6d99/extension-pages-native",
+  "evidenceSha256": {
+    "passing-host-proof.json": "cc13a5bd7721c06f0eac5c72a90d99c54f6e0455ba1de7ffa13b3d8c4f1ece08",
+    "passing-run.log": "88ca56b6b5152d08bba511dd3c5ecf2fd4ef91beb70e02e5a04ef8d26bcd457e",
+    "passing-native-proof.json": "59ac0fb985722386fb861fd47eb2b650b441976c634d232fd4291413bb1513cf",
+    "passing-native.log": "d5c014a1b24b5f92340ef7392bbaaf5d03019cf67eede25d175edda0d93b9345",
+    "pin-failure-host-proof.json": "18763a6e6b7681f639dc31c715f7064e48857ec72c6e14bd2ccfa5475b114279",
+    "pin-failure-native-proof.json": "daf1730e7ca42f6fa74581f624775e2b16602f9bf92168a56ce3603a1541aa62",
+    "pin-diagnostic.json": "d03f6afd9ae113b92672804eb4be0795daad21339831831eacd3b6d2d3b72990",
+    "watch-failure-host-proof.json": "0150fe1d80f08a981d96be1a995bed7ec37c45acefcb65f796728a31b934aba2",
+    "watch-failure-native-proof.json": "8219a88de4a4753e8b049cc2676c919211389b256c4f1a895b7082f6a12b382c",
+    "watch-diagnostic.json": "48f4d896ae6790c7cc1251df212f6f7ffc8d5ca68907631deb03c794eebf9210",
+    "native-personal-browser.mjs": "c80331665716f0b17923033738bedf9ecacc59524143dc0bffb193d551be10a5",
+    "personal-browser-proof.js": "e85a842692b3671efeef3cdcc572f32ad0f4ba36293d7ac6ee6aa0e4d1f9035d",
+    "host-driver.py": "a49c2cbdec1cfd4205a15d56e843eb3029088599370e09102616959ec4ab4b28"
+  },
+  "productCodeChanged": false,
+  "packageRebuilt": false,
+  "realDataOrConnectionsUsed": false,
+  "realKeychainAccessed": false,
+  "installedAppChanged": false,
+  "installReady": false,
+  "remaining": [
+    "Visible/physical Mac and OS dialogs, physical iPad/Stage Manager/external display and provider acceptance.",
+    "Other extension operations and reviewed activation in agent browsers; current managed extension UI explicitly disables agent activation.",
+    "Current npm advisory permission, human complete recovery import, consistent cold backup and verified idle-review handoff."
+  ]
+}

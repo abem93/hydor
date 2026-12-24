@@ -867,3 +867,6 @@ The same visible gate is available for the full per-session workflow: `node taur
 
 
 The flat-file upload regression uses an unmodified generated DataTransfer FileList: WebKit’s synthetic filesystem entry can reject NotFoundError although the File has readable bytes. Flat drops now use FileList bytes directly; directory entries remain necessary for hierarchy. The native fixture also delivers a generated DirectoryEntry tree alongside a nonempty dummy FileList to catch accidental flattening; Node independently checks nested contents and the empty folder. Neither case forges trusted status or infers host paths. Physical OS-drop acceptance remains separate.
+
+
+The isolated native Personal Browser check includes a generated extension popup/Options workflow, storage persistence, actual decoded WebKit pixels and no native bridge in extension content. Its new tabs use the same explicit watch leases as the other hidden fixture tabs; it asserts genuine hidden document visibility and makes no physical input or display claim. The fixture verifies selected extension feature sources against the package and records the package commit independently of the external test source. Never substitute a real browser profile or downloaded extension for these generated files.
