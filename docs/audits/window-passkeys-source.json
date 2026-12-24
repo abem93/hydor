@@ -11,7 +11,7 @@
     "server/browser/password-actions.ts": "6b93f7ca6d7edcae91bbb8e1c763cc88071b78e5fe0ac5980186c81a496a0a24",
     "server/browser/session.ts": "e3a1efa43e4e8697b0fa143df51bf43d248f1c295541b60be22b6398135781b0",
     "server/browser/passkeys-test.ts": "80e45acfa7f12e84f8f67e0165949b26f1884eae8c0cb03af5558904ee34d31f",
-    "server/browser/passkey-window-test.ts": "d1df803209300663fd2747a4d4fcf528a3d6209dab7b6dfbbdab338af8e1fcf1",
+    "server/browser/passkey-window-test.ts": "5e2c1709d2b272688f9b8fe2ec3102afb858bad65bc1dc18c08e2fef5b0e407d",
     "server/find/shipped-vectors.json": "78f817c048041780e46ad11df2a9313474fb7c16bd03a20ac14239d7e0d5a11c",
     "server/tauri-password-requests-test.ts": "7204c7f7674a7f745b67378aab10c424ad085381b79c3ba20cd5b80bf81bab2e",
     "shared/passwords.ts": "9d7c8fe2a895a25c37991008c7ecd50167082b7e82685eb437e902b8ac9b92d3",
@@ -20,7 +20,7 @@
     "tauri-client/src-tauri/src/password_ui.rs": "d2d79185cb250fed90943d2a3afc337c9f383c789aee9e681d1a3f23dff1235c",
     "tauri-client/tests/native-personal-browser.mjs": "b18d5c80c8c536901bd5247637b91f95dee49b9702b35d54775473618dd69eaa",
     "tauri-client/tests/password-requests.mjs": "9536c19c0d94a40cc8bbd2f7cd6bd2c4df20b278cc963d8965d6c2d163473def",
-    "tauri-client/tests/personal-browser-proof.js": "9e5263732c63a2f96191834e844d562072bbfc57a1efea3be9934762533ecf4e",
+    "tauri-client/tests/personal-browser-proof.js": "dda88375aa74aaef0059269319a9a9d248b1a2811cf6523d029812b037015e15",
     "web/src/features/browser/Passwords.tsx": "8d1fcb1075f354f048eda56a6dce8c596887d306ee33e8976832aeb4073f3ce8",
     "web/src/features/browser/Settings.tsx": "c5bfe6bedf890faa8d4705d59446f9d2928f90f46826a0aff2b17c6982a730b4",
     "web/src/features/browser/passkeyWords.ts": "1c5405a10862d582dac809d50f88ff3979cd4ca1a8f147f233236249aeee7f8d",
@@ -81,7 +81,9 @@
       "installedAppModified": false,
       "npmAuditUpload": false
     },
-    "finalSubscriptionReconnectTwoSuites": "/tmp/hydor-check-oycrilnx/run.log"
+    "finalSubscriptionReconnectTwoSuites": "/tmp/hydor-check-oycrilnx/run.log",
+    "shortCanonicalTemporaryRootFiveSuites": "/tmp/hydor-check-or9rdxj6/run.log",
+    "nativeProofCompletionGuardAndTwoSuites": "/tmp/hydor-check-ij14xohb/run.log"
   },
   "existingWindowPrototype": {
     "sourceCommit": "d5bc6b42ec05dccea675752f5eb8486f07af8317",
@@ -111,5 +113,33 @@
   "installedApplicationChanged": false,
   "realDataCopied": false,
   "realKeychainAccessed": false,
-  "installReady": false
+  "installReady": false,
+  "matchingLinuxDiagnostic": {
+    "sourceCommit": "74501a665f9aad2c8170545f5238a33f4c8b5ba5",
+    "sourceCleanAfter": true,
+    "firstSourceCheck": "/tmp/hydor-window-committed-host-n492pjvg/proof.json",
+    "localEvidence": "/tmp/hydor-passkey-diagnostic-review-bci2y9no",
+    "cases": [
+      {
+        "case": "long-headless",
+        "exit": 1,
+        "temporaryDirectoryLength": 86
+      },
+      {
+        "case": "short-headless",
+        "exit": 0,
+        "temporaryDirectoryLength": 49
+      },
+      {
+        "case": "short-headed",
+        "exit": 0,
+        "temporaryDirectoryLength": 50
+      }
+    ],
+    "confirmedCause": "FATAL process_singleton_posix.cc: Socket path too long",
+    "appCodeChangedForDiagnosis": false,
+    "fix": "The generated test now uses a short canonical private temporary root; no sandbox, GPU or networking controls were weakened.",
+    "physicalAuthenticatorTested": false
+  },
+  "nativeProofCompletionGuard": "The Settings-close check waits for a successful native capability reply with unavailable metadata, not merely invocation or old UI text."
 }

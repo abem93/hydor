@@ -4,7 +4,9 @@ import http from 'node:http';
 import {spawnSync} from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
-const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-passkey-window-')));
+// Chromium's singleton socket must fit even when the test runner's TMPDIR is deeply nested.
+const tempRoot = process.platform === 'win32' ? os.tmpdir() : fs.realpathSync('/tmp');
+const scratch = fs.realpathSync(fs.mkdtempSync(path.join(tempRoot, 'hydor-pk-')));
 for (const [key,name] of [['HOME','home'],['DATA_DIR','data'],['CLAUDE_CONFIG_DIR','claude'],['CODEX_HOME','codex'],['TMPDIR','tmp']]) {
  const dir=path.join(scratch,name);fs.mkdirSync(dir,{mode:0o700});process.env[key]=dir;
 }

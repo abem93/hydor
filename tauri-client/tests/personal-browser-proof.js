@@ -20,11 +20,11 @@
    if(location.pathname!=='/settings'){location.href='/settings?s=browser&find=Passkeys';return;}
    await wait(()=>document.body.innerText.includes('Passkeys are not available in this browser.'),'Settings reflects the real unavailable passkey capability');
    assert(!document.body.innerText.includes('Security keys work.'),'Settings does not promise unsupported security keys');
-   const nativeInvoke=window.__TAURI_INTERNALS__.invoke.bind(window.__TAURI_INTERNALS__);let passkeyReads=0;
-   window.__TAURI_INTERNALS__.invoke=(name,args)=>{if(name==='password_action'&&args?.op==='passkeys')passkeyReads++;return nativeInvoke(name,args);};
+   const nativeInvoke=window.__TAURI_INTERNALS__.invoke.bind(window.__TAURI_INTERNALS__);let passkeyReads=0,lastPasskey;
+   window.__TAURI_INTERNALS__.invoke=(name,args)=>{const request=nativeInvoke(name,args);return name==='password_action'&&args?.op==='passkeys'?request.then(value=>{passkeyReads++;lastPasskey=value;return value;}):request;};
    try {
     await call('/api/browser/sessions/browsing/close',{});
-    await wait(()=>passkeyReads>0&&document.body.innerText.includes('Passkeys are not available in this browser.'),'Settings receives the real browser-close event and rereads native capabilities');
+    await wait(()=>passkeyReads>0&&lastPasskey?.securityKeys===false&&lastPasskey?.browserWindow===false&&document.body.innerText.includes('Passkeys are not available in this browser.'),'Settings receives the real browser-close event and completes the native capability read');
     assert(!(await view()).open,'Only the generated personal browser closed');
    } finally {window.__TAURI_INTERNALS__.invoke=nativeInvoke;}
    window.__hydorScratchProof={done:true,ok:true,...result,reload:true,forwardedDenied:true,passkeysSettingsTruthful:true,passkeysLiveState:true,cookieExposed:document.cookie.includes('wa_session='),keychainUsed:false};return;
