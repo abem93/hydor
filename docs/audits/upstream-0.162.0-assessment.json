@@ -566,9 +566,13 @@
         "web/src/lib/motion.ts",
         "web/src/styles.css"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "adapt",
+      "evidence": [
+        "docs/audits/upstream-session-workflow-review.json",
+        "docs/audits/native-terminal-tabs.json",
+        "docs/audits/native-workspace-cd7c4253.json"
+      ],
+      "reason": "Retain the shared session, queue, plan, schedules, terminal-tab and estimated-usage behavior while preserving the fork Scheduled shortcut, calendar-last layout, parent/helper hierarchy, pinned order and per-session QA workspace. Add the verified backend tmux locale fix exposed by native acceptance."
     },
     {
       "commit": "b482bcbba4421557a7d7da1900f695ce90c5295b",
@@ -2760,5 +2764,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 5
+  "runtimeCommitReviewsRemaining": 4
 }

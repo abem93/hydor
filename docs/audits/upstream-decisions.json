@@ -1113,6 +1113,18 @@
         "docs/audits/native-workspace-fbdb81d9.json"
       ],
       "remaining": "Scoped generated-data native acceptance only; physical/provider and release/handoff gates remain.5 original runtime reviews remain; no installation authorization."
+    },
+    {
+      "commit": "227627c396635021deecd503cade2de173dbe1d4",
+      "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+      "disposition": "adapt",
+      "reason": "Retain the shared session, queue, plan, schedules, terminal-tab and estimated-usage behavior while preserving the fork Scheduled shortcut, calendar-last layout, parent/helper hierarchy, pinned order and per-session QA workspace. Add the verified backend tmux locale fix exposed by native acceptance.",
+      "evidence": [
+        "docs/audits/upstream-session-workflow-review.json",
+        "docs/audits/native-terminal-tabs.json",
+        "docs/audits/native-workspace-cd7c4253.json"
+      ],
+      "remaining": "Scoped generated-data native acceptance; visible/physical/provider and release/handoff gates remain.4 original runtime reviews remain; no installation authorization."
     }
   ]
 }

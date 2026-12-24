@@ -1,0 +1,161 @@
+{
+  "status": "scoped-native-reviewed",
+  "sourceCommit": "cd7c4253249db5fe52b9bf65d195fe49902d0ce2",
+  "package": {
+    "agentToolFilesMatched": 36,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "sourceCommit": "cd7c4253249db5fe52b9bf65d195fe49902d0ce2",
+    "sourceArchiveSha256": "d3dd80d7b97d11f5966f8f279ac42fb235f9ff14d0d101507edd65bc500ef839",
+    "criticalHashes": 16,
+    "sourceFilesMatched": 7463,
+    "macMetadataFiles": 7463,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "installReady": false,
+    "installedApplicationChanged": false,
+    "liveHandoff": false
+  },
+  "cases": [
+    {
+      "cancelKeepsForegroundProcess": true,
+      "closingSelectsNeighbor": true,
+      "documentVisibility": "hidden",
+      "done": true,
+      "foregroundCloseConfirmation": true,
+      "generatedDataOnly": true,
+      "liveViewAndDraftRetained": true,
+      "nativeMediaPolicy": {
+        "cameraDenied": true,
+        "fixture": true,
+        "microphoneDenied": true
+      },
+      "nativePrint": {
+        "fixture": true,
+        "nativePrintRequests": 0,
+        "validated": 0
+      },
+      "nativeTray": {
+        "actionsWithoutSideEffects": true,
+        "fixture": true,
+        "iconInstalled": false
+      },
+      "noSessionsStarted": true,
+      "ok": true,
+      "physicalInputTested": false,
+      "reloadKeepsNameAndSelection": true,
+      "reloadKeepsTerminalIds": true,
+      "reloadReplaysPriorOutput": true,
+      "renameByKeyboard": true,
+      "renameEscapePreservesName": true,
+      "tabKeyboardNavigation": true,
+      "unicodeCommandOutput": true,
+      "viewport": {
+        "height": 768,
+        "width": 1280
+      },
+      "visualRenderingTested": false,
+      "requestedWindowSize": [
+        1280,
+        800
+      ],
+      "uiSourceMatchesPackage": true,
+      "sourceGuardCount": 13,
+      "packageSource": {
+        "base": "cd7c4253249db5fe52b9bf65d195fe49902d0ce2",
+        "modified": false,
+        "archive": "source.tar.gz",
+        "sha256": "d3dd80d7b97d11f5966f8f279ac42fb235f9ff14d0d101507edd65bc500ef839"
+      },
+      "liveBackendUnchanged": true
+    },
+    {
+      "cancelKeepsForegroundProcess": true,
+      "closingSelectsNeighbor": true,
+      "documentVisibility": "hidden",
+      "done": true,
+      "foregroundCloseConfirmation": true,
+      "generatedDataOnly": true,
+      "liveViewAndDraftRetained": true,
+      "nativeMediaPolicy": {
+        "cameraDenied": true,
+        "fixture": true,
+        "microphoneDenied": true
+      },
+      "nativePrint": {
+        "fixture": true,
+        "nativePrintRequests": 0,
+        "validated": 0
+      },
+      "nativeTray": {
+        "actionsWithoutSideEffects": true,
+        "fixture": true,
+        "iconInstalled": false
+      },
+      "noSessionsStarted": true,
+      "ok": true,
+      "physicalInputTested": false,
+      "reloadKeepsNameAndSelection": true,
+      "reloadKeepsTerminalIds": true,
+      "reloadReplaysPriorOutput": true,
+      "renameByKeyboard": true,
+      "renameEscapePreservesName": true,
+      "tabKeyboardNavigation": true,
+      "unicodeCommandOutput": true,
+      "viewport": {
+        "height": 448,
+        "width": 768
+      },
+      "visualRenderingTested": false,
+      "requestedWindowSize": [
+        768,
+        480
+      ],
+      "uiSourceMatchesPackage": true,
+      "sourceGuardCount": 13,
+      "packageSource": {
+        "base": "cd7c4253249db5fe52b9bf65d195fe49902d0ce2",
+        "modified": false,
+        "archive": "source.tar.gz",
+        "sha256": "d3dd80d7b97d11f5966f8f279ac42fb235f9ff14d0d101507edd65bc500ef839"
+      },
+      "liveBackendUnchanged": true
+    }
+  ],
+  "diagnosis": {
+    "before": "Without a UTF-8 locale, tmux replaces the literal tab separators in its formatted output with underscores. The server cannot parse the listing and the UI removes a still-running shell.",
+    "rawComparison": "/private/tmp/hydor-term-diagnostic-LaNL2U/proof.json",
+    "fix": "Force the tmux UTF-8 client flag for structured command output and PTY attachments; do not change the host locale.",
+    "cleanFailingRegression": "/tmp/hydor-check-wslret6_/run.log",
+    "passingCheck": "/tmp/hydor-check-_36nr8dm/run.log"
+  },
+  "scope": [
+    "Actual packaged WebKit, generated private shells and passive observation of the real terminal transport",
+    "F2 rename and Escape cancellation, Home/End/arrow switching, same xterm instance and unfinished command retained",
+    "Unicode output, same terminal IDs/name/selection after reload and prior output replay",
+    "Fresh foreground-process close confirmation; Cancel retains sleep; closing idle sibling selects surviving neighbor"
+  ],
+  "limits": [
+    "Hidden windows and generated DOM events; visual rendering, physical keys/pointer and performance are not established",
+    "No real providers, accounts, Keychain, live data or reviews used",
+    "Checkout PTY spawn is unavailable on this Mac; its portable regression checks listing/context while packaged native acceptance exercises actual PTY input/output"
+  ],
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/terminal-locale-cd7c4253",
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "liveBackendUnchanged": true,
+  "installReady": false
+}
