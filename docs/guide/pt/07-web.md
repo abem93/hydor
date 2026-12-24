@@ -1640,6 +1640,8 @@ Quando o Hydor é o seu navegador padrão, um link em que você clica em um e-ma
 
 No **Hydor Tauri** em um Mac, **Tornar padrão** pede ao macOS que escolha esta cópia do app. Confirme a escolha na caixa de diálogo do sistema.
 
+Os links aceitos abrem um por um, na ordem em que chegam. Se uma página não abrir, os links restantes não são descartados.
+
 - Nunca é uma aba privada, e só endereços da web (http e https) e seus próprios arquivos .html abrem de fora: outros tipos de link, como `javascript:` ou `data:`, são descartados.
 - Funciona com o Hydor em execução, fechado na barra de menus ou na bandeja, e sem estar em execução (o link o inicia).
 - Links nas próprias páginas do Hydor que apontam para fora do app abrem do mesmo jeito, então nada passa pelo sistema e volta.

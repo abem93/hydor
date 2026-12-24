@@ -1640,6 +1640,8 @@ Dès que Hydor est votre navigateur par défaut, un lien sur lequel vous cliquez
 
 Dans **Hydor Tauri** sur un Mac, **Définir par défaut** demande à macOS de choisir cette copie de l’app. Confirmez votre choix dans la boîte de dialogue du système.
 
+Les liens acceptés s’ouvrent un par un, dans leur ordre d’arrivée. Si une page ne peut pas s’ouvrir, les liens restants ne sont pas abandonnés.
+
 - Ce n’est jamais un onglet privé, et seuls les adresses web (http et https) et vos propres fichiers .html s’ouvrent depuis l’extérieur : les autres types de liens, comme `javascript:` ou `data:`, sont ignorés.
 - Cela fonctionne quand Hydor est en cours d’exécution, réduit dans la barre de menus ou la zone de notification, et quand il n’est pas lancé (le lien le démarre).
 - Les liens des pages propres à Hydor qui pointent hors de l’app s’ouvrent de la même façon, si bien que rien ne fait l’aller-retour par le système.

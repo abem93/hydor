@@ -16,8 +16,9 @@
    sessionStorage.setItem('incoming-result',JSON.stringify(result));sessionStorage.setItem('incoming-stage','default');location.href='/browser?panel=settings';return;
   }
   assert(stage==='default','Known proof stage');
-  const make=await wait(()=>document.body.innerText.includes('Default browser')&&[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='Make default'&&!button.disabled),'Actual Default browser row and enabled Make default');make.click();
-  await wait(()=>document.body.innerText.includes('Hydor is your default browser'),'Actual setting reports completed generated choice');
+  const row=()=>[...document.querySelectorAll('span')].find(node=>node.textContent.trim()==='Default browser')?.parentElement?.parentElement?.parentElement;
+  const make=await wait(()=>row()&&[...row().querySelectorAll('button')].find(button=>button.textContent.trim()==='Make default'&&!button.disabled),'Actual Default browser row and enabled Make default');make.click();
+  await wait(()=>row()?.textContent.includes('Hydor is your default browser')&&![...row().querySelectorAll('button')].some(button=>button.textContent.trim()==='Make default'),'Actual setting row reports completed generated choice');
   assert((await window.hydorDesktop.defaultBrowser.state()).state==='yes','Native choice persists across reads');
   result.defaultBrowserUI=true;result.generatedChoice=true;result.cookieExposed=document.cookie.includes('wa_session=');assert(!result.cookieExposed,'Private authentication is not exposed');
   window.__hydorScratchProof={...result,done:true,ok:true};

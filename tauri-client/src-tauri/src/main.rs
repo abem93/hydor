@@ -478,7 +478,7 @@ fn main() {
         })
         .on_window_event(|window, event| {
             quick::event(window,event);
-            if window.label()=="hydor" && matches!(event,tauri::WindowEvent::Focused(true)){notifications::in_view(window.app_handle());}
+            if window.label()=="hydor" && matches!(event,tauri::WindowEvent::Focused(true)){notifications::in_view(window.app_handle());native_links::refresh_choice(window.app_handle());}
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 if window.label() == "hydor" && window.app_handle().try_state::<Mutex<ManagedHost>>().is_some() {
                     api.prevent_close();

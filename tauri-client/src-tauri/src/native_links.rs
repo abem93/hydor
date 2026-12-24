@@ -8,12 +8,12 @@ pub struct Links {
     fixture:bool,
     fixture_root:Option<PathBuf>,
     pending:Mutex<VecDeque<String>>,
-    fake_default:AtomicBool,
+    default_choice:AtomicBool,
     active:Arc<AtomicUsize>,
     received:AtomicUsize,
 }
 impl Links {
-    fn new(fixture:bool,fixture_root:Option<PathBuf>)->Self{Self{fixture,fixture_root,pending:Mutex::new(VecDeque::new()),fake_default:AtomicBool::new(false),active:Arc::new(AtomicUsize::new(0)),received:AtomicUsize::new(0)}}
+    fn new(fixture:bool,fixture_root:Option<PathBuf>)->Self{Self{fixture,fixture_root,pending:Mutex::new(VecDeque::new()),default_choice:AtomicBool::new(false),active:Arc::new(AtomicUsize::new(0)),received:AtomicUsize::new(0)}}
     fn enqueue(&self,values:impl IntoIterator<Item=String>)->usize{
         let Ok(mut pending)=self.pending.lock()else{return 0;};let mut added=0;
         for value in values.into_iter().take(LIMIT){if pending.len()>=LIMIT{break;}if !pending.contains(&value){pending.push_back(value);added+=1;}}
@@ -111,12 +111,15 @@ pub async fn browser_defaults(window:WebviewWindow,op:String)->Result<Value,Stri
     let (fixture,_)=crate::desktop_bridge::owned_fixture(&window)?;
     let state=window.app_handle().try_state::<Links>().ok_or(ERROR)?;
     if fixture{
-        if op=="make"{state.fake_default.store(true,Ordering::Release);}
-        let value=if state.fake_default.load(Ordering::Acquire){"yes"}else{"no"};
+        if op=="make"{state.default_choice.store(true,Ordering::Release);}
+        let value=if state.default_choice.load(Ordering::Acquire){"yes"}else{"no"};
+        refresh_choice(window.app_handle());
         return Ok(if op=="state"{json!({"state":value,"can":true,"how":"dialog"})}else{json!({"ok":true,"state":value,"how":"dialog"})});
     }
     let active=Active::claim(&state.active)?;
-    tauri::async_runtime::spawn_blocking(move||{let _active=active;native_operation(window,op=="make")}).await.map_err(|_|ERROR.to_string())?
+    let app=window.app_handle().clone();
+    let result=tauri::async_runtime::spawn_blocking(move||{let _active=active;native_operation(window,op=="make")}).await.map_err(|_|ERROR.to_string())?;
+    if result.is_ok(){refresh_choice(&app);}result
 }
 #[cfg(target_os="macos")]
 extern "C" {
@@ -147,6 +150,16 @@ fn native_operation(window:WebviewWindow,make:bool)->Result<Value,String>{
     }
     #[cfg(not(target_os="macos"))]{let _=(window,make);Err(ERROR.into())}
 }
+pub fn is_default(app:&tauri::AppHandle)->bool{app.try_state::<Links>().is_some_and(|state|state.default_choice.load(Ordering::Acquire))}
+pub fn refresh_now(app:&tauri::AppHandle)->bool{
+    let Some(state)=app.try_state::<Links>()else{return false;};
+    #[cfg(target_os="macos")]
+    if !state.fixture{let mut can=false;let value=unsafe{hydor_default_browser_state(&mut can)};if value!=0{state.default_choice.store(value==2,Ordering::Release);}}
+    let yes=state.default_choice.load(Ordering::Acquire);
+    #[cfg(target_os="macos")]crate::tray::default_browser(app,yes);
+    yes
+}
+pub fn refresh_choice(app:&tauri::AppHandle){let app=app.clone();let current=app.clone();let _=app.run_on_main_thread(move||{refresh_now(&current);});}
 pub fn fixture_proof(app:&tauri::AppHandle)->Option<Value>{
     let state=app.try_state::<Links>()?;if !state.fixture{return None;}
     #[cfg(target_os="macos")]let (reads,requests)=unsafe{(hydor_default_browser_reads(),hydor_default_browser_requests())};

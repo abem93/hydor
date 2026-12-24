@@ -1641,6 +1641,8 @@ Once Hydor is your default browser, a link you click in a mail, a chat or any ot
 
 In **Hydor Tauri** on a Mac, **Make default** asks macOS to choose this copy of the app. Confirm the choice in the system dialog.
 
+Accepted links open one by one, in arrival order. A page that fails to open does not discard the remaining links.
+
 - It is never a private tab, and nothing but web addresses (http and https) and your own .html files opens from outside: other kinds of link, such as `javascript:` or `data:`, are dropped.
 - It works with Hydor running, closed to the menu bar or tray, and not running (the link starts it).
 - Links in Hydor's own pages that point outside the app open the same way, so nothing bounces through the system and back.

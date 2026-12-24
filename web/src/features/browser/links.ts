@@ -3,6 +3,9 @@
 // new tab, as it does for its own ?url=. Only web addresses and local HTML files arrive (desktop/links.cjs); this checks again.
 import { machineId } from '../../lib/machine';
 import { go } from '../../lib/nav';
+import { toastError } from '../../lib/store';
+import { tr } from '../../i18n/runtime';
+import { IncomingPages } from './incoming-pages';
 
 let listening = false;
 
@@ -11,8 +14,13 @@ export function listenForLinks() {
   const bridge = (window as unknown as { hydorDesktop?: { onOpenLink?: (fn: (url: string) => void) => () => void } }).hydorDesktop;
   if (listening || machineId || typeof bridge?.onOpenLink !== 'function') return;
   listening = true;
-  bridge.onOpenLink((url) => {
-    if (!/^(https?|file):\/\//i.test(url)) return;
-    go(`/browser?url=${encodeURIComponent(url)}`);
+  const pages = new IncomingPages(
+    () => !machineId && typeof (window as unknown as {hydorDesktop?: {onOpenLink?: unknown}}).hydorDesktop?.onOpenLink === 'function',
+    async url => (await import('./browsing')).openBrowsing(url),
+    () => go('/browser'),
+    toastError,
+  );
+  bridge.onOpenLink(url => {
+    if (!pages.enqueue(url)) toastError(new Error(tr('Too many pages are waiting to open.')));
   });
 }

@@ -1640,6 +1640,8 @@ Cuando Hydor es tu navegador predeterminado, un enlace en el que haces clic en u
 
 En **Hydor Tauri** en una Mac, **Establecer como predeterminado** le pide a macOS que elija esta copia de la app. Confirma la elección en el cuadro de diálogo del sistema.
 
+Los enlaces aceptados se abren uno por uno, en el orden en que llegan. Si una página no se puede abrir, los demás enlaces no se descartan.
+
 - Nunca es una pestaña privada, y desde fuera solo se abren direcciones web (http y https) y tus propios archivos .html: otros tipos de enlace, como `javascript:` o `data:`, se descartan.
 - Funciona con Hydor en ejecución, cerrado en la barra de menús o en la bandeja, y sin ejecutarse (el enlace lo inicia).
 - Los enlaces de las propias páginas de Hydor que apuntan fuera de la app se abren del mismo modo, de forma que nada rebota por el sistema y vuelve.

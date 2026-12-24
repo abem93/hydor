@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {IncomingPages} from './incoming-pages.ts';
+let here=true,release!:()=>void,shown=0;const opened:string[]=[],errors:unknown[]=[];
+const pages=new IncomingPages(()=>here,async url=>{opened.push(url);if(url.endsWith('/one'))await new Promise<void>(resolve=>{release=resolve;});if(url.endsWith('/failed'))throw Error('Generated page failure');},()=>{shown++;},error=>errors.push(error));
+for(const url of ['https://example.invalid/one','https://example.invalid/failed','file:///tmp/generated-three.html'])assert(pages.enqueue(url));
+assert.deepEqual(opened,['https://example.invalid/one'],'A second page waits for the first browser request');release();await pages.settled();assert.deepEqual(opened,['https://example.invalid/one','https://example.invalid/failed','file:///tmp/generated-three.html']);assert.equal(shown,2);assert.equal(errors.length,1,'One failed page does not discard the rest');
+for(const url of ['javascript:alert(1)','data:text/html,generated','/relative'])pages.enqueue(url);await pages.settled();assert.equal(opened.length,3);
+let pending!:()=>void;here=true;shown=0;const foreign=new IncomingPages(()=>here,async()=>new Promise<void>(resolve=>{pending=resolve;}),()=>{shown++;},error=>errors.push(error));foreign.enqueue('https://example.invalid/first');foreign.enqueue('https://example.invalid/second');here=false;pending();await foreign.settled();assert.equal(shown,0,'A pending page cannot navigate after leaving this machine');
+let unblock!:()=>void,requests=0;here=true;const bounded=new IncomingPages(()=>here,async()=>{requests++;if(requests===1)await new Promise<void>(resolve=>{unblock=resolve;});},()=>{},error=>errors.push(error));for(let i=0;i<32;i++)assert(bounded.enqueue('https://example.invalid/'+i));assert.equal(bounded.enqueue('https://example.invalid/overflow'),false);unblock();await bounded.settled();assert.equal(requests,32,'Incoming page backlog is bounded without coalescing accepted pages');
+console.log('PASS incoming pages: ordered delivery, failure continuation, context-change guard and bounded backlog.');

@@ -1640,6 +1640,8 @@ Sobald Hydor dein Standardbrowser ist, holt ein Link, den du in einer Mail, eine
 
 In **Hydor Tauri** auf einem Mac bittet **Als Standard festlegen** macOS, diese Kopie der App auszuwählen. Bestätige die Auswahl im Systemdialog.
 
+Angenommene Links öffnen sich nacheinander in der Reihenfolge ihres Eingangs. Wenn sich eine Seite nicht öffnen lässt, werden die übrigen Links trotzdem geöffnet.
+
 - Es ist nie ein privater Tab, und von außen werden nur Webadressen (http und https) und deine eigenen .html-Dateien geöffnet: Andere Arten von Links, etwa `javascript:` oder `data:`, werden verworfen.
 - Es funktioniert, wenn Hydor läuft, wenn es in die Menüleiste oder den Tray geschlossen ist und wenn es nicht läuft (der Link startet es).
 - Links in Hydors eigenen Seiten, die aus der App hinausführen, öffnen sich auf dieselbe Weise, sodass nichts über das System hin und zurück springt.
