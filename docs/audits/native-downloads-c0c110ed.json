@@ -1,0 +1,74 @@
+{
+  "packageSource": "c0c110edbeaa1217feb2ef41887c15404bfc0a05",
+  "sourceAtCheck": "c79ce2b5d18a38cf25d5f8f3115f2dae19a5a92d",
+  "sourceDiffersOnlyInDocumentation": true,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/passkey-status-c0c110ed/downloads-acceptance",
+  "affectedCheck": {
+    "types": true,
+    "passed": 3
+  },
+  "native": {
+    "actualDownloadControls": true,
+    "cookieExposed": false,
+    "done": true,
+    "jobIds": [
+      501,
+      502,
+      503,
+      504,
+      500
+    ],
+    "legacyKeepAdoption": true,
+    "nativeMediaPolicy": {
+      "cameraDenied": true,
+      "fixture": true,
+      "microphoneDenied": true
+    },
+    "nativePrint": {
+      "fixture": true,
+      "nativePrintRequests": 0,
+      "validated": 0
+    },
+    "nativeTray": {
+      "actionsWithoutSideEffects": true,
+      "fixture": true,
+      "iconInstalled": false
+    },
+    "ok": true,
+    "pauseResume": true,
+    "personalBrowserDeferred": true,
+    "privateRefused": true,
+    "reload": true,
+    "scanProbePreview": true,
+    "stopCleanup": true,
+    "unexpectedProgramRefused": true,
+    "hostVerification": {
+      "exactBytes": true,
+      "quarantineRetained": true,
+      "privateFiles": true,
+      "noExecutedDownload": true,
+      "rangeResume": true,
+      "legacyKeepAdopted": true,
+      "cookiesInChromium": true,
+      "pageReferrer": true,
+      "noLeftoverParts": true,
+      "liveBackendUnchanged": true,
+      "generatedKeyUnchanged": true
+    }
+  },
+  "filesystemReview": {
+    "filesFullyRead": [
+      "server/browser/owned-grab-parts.ts",
+      "server/browser/owned-grab-legacy.ts",
+      "server/browser/owned-grab-engine.ts",
+      "server/browser/owned-grab-parts-test.ts"
+    ],
+    "sharedWritableFolders": "Intentionally refused; existing generated chmod-0777 regression passes. No permissions were relaxed.",
+    "changedFileDuringDiscard": "Existing adversarial replacement and occupied-path fixtures preserve both the replacement and original, including private holding when restoration cannot safely overwrite.",
+    "crashRecoveryLimit": "Source review indicates a crash between rename and unlink can retain a private orphan. Automatic restoration or deletion of unverified holding files remains unsupported; this is preserved data, not a demonstrated overwrite or privilege bypass. No real crash or human recovery is claimed."
+  },
+  "physicalInputVerified": false,
+  "realKeychainAccessed": false,
+  "installedOrLiveDataChanged": false,
+  "installReady": false
+}
