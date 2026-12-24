@@ -401,5 +401,29 @@
       "prior-state.json": "08324b30b8058ff6fa5c24a83f113f95aa4f669166d7968d373403fd68bf529e",
       "proof.json": "3ab3100a5a666904dc7223057f27032309c1dba5ccddd38126ff9ea0f43e072e"
     }
+  },
+  "currentRustAdvisories": {
+    "status": "passed",
+    "sourceCommit": "416a339aecf3d42323bbfc0c9a1c7f1341430313",
+    "lockSha256": "26b9fc9ec4031a4cded3cb5903d0e9c31ad011d1fa8fcc3795166e00d79b2044",
+    "matchesPackagedNativeLock": true,
+    "dependencies": 424,
+    "vulnerabilities": 0,
+    "warnings": 0,
+    "database": {
+      "advisory-count": 1691,
+      "last-commit": "bc59f0e1a3b483937cc168f612e1fee83e0216ec",
+      "last-updated": "2026-12-24T13:07:25+01:00"
+    },
+    "databaseSource": "https://github.com/RustSec/advisory-db",
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/html-drops-6606c78c/rust-advisories",
+    "dependencyGraphUploaded": false,
+    "npmAdvisoryLookupPerformed": false,
+    "firstSandboxAttempt": "The DNS-blocked sandbox attempt returned no advisory report. The approved public-database fetch and local scan then passed.",
+    "evidenceSha256": {
+      "audit.json": "0571ea013ee2c11f0be4dd9608c030f8641364325cd6cf91b6652c89799771b7",
+      "audit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "proof.json": "25046af0557738e9d9fd6927fb3bb4d3063109dd4641f56939122400165f9b87"
+    }
   }
 }

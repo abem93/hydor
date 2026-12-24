@@ -141,3 +141,6 @@ After building a clean committed fork revision on macOS, run `python3 -B tauri-c
 
 
 The new shared browser code now also passes Linux typechecking and all 108 affected suites on clean `a039813b`, using the prescribed `npm run check -- --base 9746daf1d5da4cc85dbc5e19d05c2c70ac2481b6 --jobs=2`. Its runtime source is identical to package `6606c78c`; the four intervening files are acceptance documentation only. The network-dependent browser self-test was excluded by the runner. This is a focused result, separate from the earlier full 804-suite run. The VM had no Mac mounts or outbound route; the original QA driver was restored and the owned VM stopped.
+
+
+Fresh native dependency review passes against RustSec commit `bc59f0e1a3b483937cc168f612e1fee83e0216ec` (2026-12-24T13:07:25+01:00): 424 dependencies, zero advisories and zero warnings. The lock hash matches package `6606c78c`. The public database was downloaded and scanned locally; no dependency graph was uploaded. This does not clear the separate npm advisory lookup, which remains pending explicit permission.
