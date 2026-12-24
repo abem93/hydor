@@ -1,0 +1,179 @@
+{
+  "sourceCommit": "c0c110edbeaa1217feb2ef41887c15404bfc0a05",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/passkey-status-c0c110ed",
+  "sourceArchiveSha256": "635daafb14a30515e1dc38becd290dc23011253a48c692b7bc7e1292e9887c3c",
+  "packageVerification": {
+    "agentToolFilesMatched": 36,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "sourceCommit": "c0c110edbeaa1217feb2ef41887c15404bfc0a05",
+    "sourceArchiveSha256": "635daafb14a30515e1dc38becd290dc23011253a48c692b7bc7e1292e9887c3c",
+    "criticalHashes": 16,
+    "sourceFilesMatched": 7470,
+    "macMetadataFiles": 7470,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "installReady": false,
+    "installedApplicationChanged": false,
+    "liveHandoff": false
+  },
+  "affectedCheck": {
+    "types": true,
+    "suitesPassed": 15,
+    "log": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/passkey-status-c0c110ed/affected-check.log"
+  },
+  "nativeAcceptance": {
+    "sourceCommit": "c0c110edbeaa1217feb2ef41887c15404bfc0a05",
+    "cases": [
+      {
+        "case": "corresponding-source",
+        "exit": 0,
+        "log": "/tmp/hydor-passkey-package-acceptance-9v7xk29l/corresponding-source/run.log"
+      },
+      {
+        "case": "personal-browser",
+        "exit": 0,
+        "log": "/tmp/hydor-passkey-package-acceptance-9v7xk29l/personal-browser/run.log"
+      },
+      {
+        "case": "workspace",
+        "exit": 0,
+        "log": "/tmp/hydor-passkey-package-acceptance-9v7xk29l/workspace/run.log"
+      }
+    ],
+    "generatedDataOnly": true,
+    "realKeychainAccessed": false,
+    "installedAppModified": false,
+    "realHandoff": false
+  },
+  "personalBrowserSettings": {
+    "reportedUnsupportedPasskeys": true,
+    "unavailableHintRenderedAfterReload": true
+  },
+  "workspace": {
+    "tasksSidebar": true,
+    "taskEdit": true,
+    "taskHistory": true,
+    "taskSession": true,
+    "calendarBottom": true,
+    "pinnedAboveActive": true,
+    "grouping": {
+      "explicitTask": true,
+      "internalReviewHidden": true,
+      "manualActive": true,
+      "parent": true,
+      "scheduledProject": true
+    },
+    "terminal0": {
+      "cwd": "/private/tmp/hydor-native-workspace-1lS8Cf/home/worktree-a",
+      "id": "tmy12jn2g7p",
+      "input": true,
+      "rendered": true
+    },
+    "terminal1": {
+      "cwd": "/private/tmp/hydor-native-workspace-1lS8Cf/home/working-files-b",
+      "id": "tmy12jnr4p4",
+      "input": true,
+      "rendered": true
+    },
+    "terminalReload": true,
+    "terminalEnvironment": true,
+    "signInAfterRevocation": true,
+    "stopPreservesTerminals": true
+  },
+  "rustAudit": {
+    "sourceCommit": "b2ce1fa1ddaca9f6f56f94a5d27cd5b03e993cb7",
+    "exit": 0,
+    "lockSha256": "26b9fc9ec4031a4cded3cb5903d0e9c31ad011d1fa8fcc3795166e00d79b2044",
+    "freshAdvisoryDatabase": true,
+    "vulnerabilities": {
+      "found": false,
+      "count": 0,
+      "list": []
+    },
+    "warnings": {},
+    "database": {
+      "advisory-count": 1691,
+      "last-commit": "b935532369496f94343cd356147c9516516e0f42",
+      "last-updated": "2026-12-24T03:49:44+01:00"
+    },
+    "lockfile": {
+      "dependency-count": 424
+    },
+    "report": "/tmp/hydor-rust-audit-g2hi_1qj/audit.json"
+  },
+  "previousConversationChecks": {
+    "packageSource": {
+      "base": "b65c0b112eb26e49253d5bee4ccce784525fe815",
+      "modified": false,
+      "archive": "source.tar.gz",
+      "sha256": "98627baf5703961b6daac36069d51e350754c405ff3b1010341a707b8fb6a11d"
+    },
+    "head": "b2ce1fa1ddaca9f6f56f94a5d27cd5b03e993cb7",
+    "onlyCiAndDocumentationChanged": true,
+    "cases": [
+      {
+        "protocol": "claude",
+        "compact": false,
+        "exit": 0,
+        "log": "/tmp/hydor-current-agent-check-2uqel4ow/claude-normal/run.log"
+      },
+      {
+        "protocol": "codex",
+        "compact": false,
+        "exit": 0,
+        "log": "/tmp/hydor-current-agent-check-2uqel4ow/codex-normal/run.log"
+      },
+      {
+        "protocol": "claude",
+        "compact": true,
+        "exit": 0,
+        "log": "/tmp/hydor-current-agent-check-2uqel4ow/claude-compact/run.log"
+      },
+      {
+        "protocol": "codex",
+        "compact": true,
+        "exit": 0,
+        "log": "/tmp/hydor-current-agent-check-2uqel4ow/codex-compact/run.log"
+      }
+    ],
+    "generatedStandinsOnly": true,
+    "realProfilesCopied": false,
+    "realCredentialsUsed": false
+  },
+  "codeRollback": {
+    "version": "0.162.0",
+    "path": "/Users/abrahammejia/Hydor/tauri-review-builds/electron-0.162-baseline-045d6c3c/Hydor.app",
+    "signatureVerified": true,
+    "codeOnly": true,
+    "consistentUserDataBackupExists": false
+  },
+  "npmAudit": {
+    "freshRegistryCheckPerformed": false,
+    "reason": "Automatic approval review requires explicit user permission before dependency metadata upload to registry.npmjs.org; permission remains pending.",
+    "offlinePayloadReview": "/tmp/hydor-audit-payload-review-7kr6kbju/UPLOAD-SCOPE.md"
+  },
+  "limits": [
+    "Native tests use generated data and hidden WebKit windows; no physical input, hardware authenticator, actual printer or real provider verification.",
+    "Physical platform checks and remaining browser/native parity cases are not completed by these results.",
+    "The current UI-only change has 15 affected passing suites and native acceptance; the full 796-suite Linux run remains tied to d5bc6b42, not this source commit.",
+    "The signed original application backup contains code only; real recovery import, consistent data backup and review-idle verification remain required before handoff."
+  ],
+  "installReady": false,
+  "installedApplicationChanged": false,
+  "realKeychainAccessed": false,
+  "realDataHandoff": false
+}
