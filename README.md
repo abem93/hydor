@@ -694,3 +694,6 @@ Once a local run ends, follow-up stop signals cannot interrupt recording its exi
 Folder sources are checked against the opened file and selected folder before and after reading. A changed path is skipped before its contents reach the writer.
 
 The standalone Podcast Studio plugin also checks source-file and folder identities before and after bounded reads, refusing changed paths before returning contents.
+
+
+The Tauri candidate uses the existing web file-upload drop areas; dropped files are copied and originals stay in place.

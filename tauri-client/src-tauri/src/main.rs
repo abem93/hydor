@@ -356,6 +356,7 @@ fn main() {
             #[cfg(target_os = "macos")]
             let window = window.with_webview_configuration(webview_config::root(scratch)?);
             let window = window
+            .disable_drag_drop_handler()
             .title("Hydor Tauri")
             .inner_size(proof_dimensions.map_or(1200.0,|size|size.0), proof_dimensions.map_or(820.0,|size|size.1))
             .initialization_script(initialization)
@@ -379,7 +380,7 @@ fn main() {
                     }
                     // Each auxiliary view gets a distinct IPC identity with no app command capability.
                     if let Ok(child) = tauri::WebviewWindowBuilder::new(&popup_app, format!("app-link-{}", uuid::Uuid::new_v4()), tauri::WebviewUrl::External(url))
-                        .window_features(features).title("Hydor Tauri").inner_size(1100.0, 800.0)
+                        .window_features(features).disable_drag_drop_handler().title("Hydor Tauri").inner_size(1100.0, 800.0)
                         .initialization_script("window.opener = null;")
                         .on_navigation(move |next| next.origin() == origin && next.username().is_empty() && next.password().is_none())
                         .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)

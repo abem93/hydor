@@ -6,6 +6,8 @@ También encontrarás aquí terminales, vistas previas de las apps web que se ej
 
 ![La página de Git: los cambios de un repositorio junto al diff de un archivo, el cuadro del commit y Sync](images/files-git.webp)
 
+En Tauri, arrastrar archivos a una zona de subida los copia. Los originales se quedan donde están.
+
 ## Abrir Sistema
 
 Haz clic en **Sistema** en la barra de iconos, o ve a [Sistema](/system). Una fila de pestañas bajo su título te lleva a cada parte, y cada una tiene su propia dirección:

@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "762feec7bb48b8970b981ce1b9ae7dc1307dee77",
+  "packageSource": "eeab08daf21b63ef6f9eeace56916aa01c9d23d6",
+  "mainSha256": "d95d1202171ea07d18a0c9cba75ef716feac8e811b34532042cd74ea6bd01d9a",
+  "verifiedSourceGap": "The main and auxiliary app webviews leave the Tauri native drag handler enabled, while the app has no DragDrop handler. Locked tauri-runtime-wry 2.14.0 returns true for those events, and wry 0.58.2 then skips WebKit\u2019s normal drag handling.",
+  "runtimePhysicalDropReproduced": false,
+  "nativePathMovesImplemented": false,
+  "installedAppChanged": false,
+  "affectedViews": [
+    "main owned window",
+    "same-origin auxiliary app views"
+  ],
+  "auxiliaryNativePrivilegesAdded": false
+}

@@ -6,6 +6,8 @@ Terminals, previews of the web apps running here, before and after screenshots o
 
 ![The Git page: a repository’s changes beside one file’s diff, the commit box, and Sync](images/files-git.webp)
 
+In Tauri, dropping files into an upload area copies them. Your originals stay where they are.
+
 ## Open System
 
 Click **System** on the rail, or go to [System](/system). A row of tabs under its title takes you to each part, and each keeps its own address:

@@ -93,3 +93,8 @@ After building from a clean committed checkout, run `python3 -B tauri-client/scr
 
 
 The per-page streamed file picker uses the viewing device’s HTML file input and private bounded transfers, not arbitrary native paths. `tests/native-file-choices.mjs` verifies generated file/folder selections through the real WebKit UI and Chromium inputs, including cross-site frames, cancellation, navigation and reload. Its generated selections do not verify the physical system picker. Run with the same private profiles and `HYDOR_TEST_NO_KEYCHAIN=1 HYDOR_ISOLATED=1` as the existing native tests; it refuses a package whose feature source differs from the checkout.
+
+
+The main and auxiliary app webviews use HTML file drops, allowing the shared upload controls to receive file bytes. Auxiliary views retain their separate IPC identity without application command capabilities. `tests/native-files.mjs` verifies generated drops and actual saved bytes. This does not establish physical OS-drop acceptance or Electron-style native-path import moves.
+
+The generated drop fixture exercises the shared FileList fallback: WebKit’s filesystem-entry adapter cannot resolve in-memory generated Files. The fixture keeps `isTrusted` false and neither maps generated Files to native paths nor tests physical OS dragging.

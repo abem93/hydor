@@ -854,3 +854,8 @@ The opt-in `HYDOR_TEST_NO_KEYCHAIN=1 HYDOR_ISOLATED=1 HYDOR_VISIBLE_SYSTEM=1 nod
 
 
 For native incoming-link parity, run `HYDOR_TEST_NO_KEYCHAIN=1 HYDOR_ISOLATED=1 node tauri-client/tests/native-links.mjs` against a matching review package. It seeds two generated loopback pages and one HTML file inside its private fixture folder through scratch-proof-only startup arguments, then checks actual Browser tabs and the existing default-browser setting with generated native replies. Scratch never handles actual OS open events or reads/changes OS defaults. Physical Launch Services delivery and the macOS consent dialog remain separate acceptance gates.
+
+
+Tauri’s main and auxiliary app webviews disable the framework drag handler so WebKit can deliver HTML file drops to existing upload controls. Auxiliary views keep their separate IPC identity and receive no application command capability. `native-files.mjs` checks generated multi-file/Unicode/empty drops and independently checks saved bytes on disk. Generated DOM drops do not verify physical OS dragging or native-path import moves. No File-to-native-path shim, forged trusted event or arbitrary filesystem command is added.
+
+The generated drop fixture exercises the shared FileList fallback: WebKit’s filesystem-entry adapter cannot resolve in-memory generated Files. The fixture keeps `isTrusted` false and neither maps generated Files to native paths nor tests physical OS dragging.

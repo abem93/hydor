@@ -6,6 +6,8 @@ Terminais, prévias dos apps web que estão rodando aqui, capturas de tela de an
 
 ![A página do Git: as alterações de um repositório ao lado do diff de um arquivo, a caixa de commit e Sync](images/files-git.webp)
 
+No Tauri, soltar arquivos em uma área de envio cria cópias. Os originais ficam onde estão.
+
 ## Abrir o Sistema
 
 Clique em **Sistema** na barra de ícones ou vá para [Sistema](/system). Uma fileira de abas sob o título leva você a cada parte, e cada uma tem o seu próprio endereço:

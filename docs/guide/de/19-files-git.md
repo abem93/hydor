@@ -6,6 +6,8 @@ Terminals, Vorschauen der hier laufenden Web-Apps, Vorher-nachher-Screenshots de
 
 ![Die Git-Seite: die Änderungen eines Repositorys neben dem Diff einer Datei, das Commit-Feld und Sync](images/files-git.webp)
 
+Wenn du in Tauri Dateien in einen Upload-Bereich ziehst, werden sie kopiert. Deine Originale bleiben an ihrem Platz.
+
 ## System öffnen
 
 Klicke in der Leiste auf **System** oder gehe zu [System](/system). Eine Reihe von Tabs unter dem Titel führt dich zu den einzelnen Bereichen, und jeder hat seine eigene Adresse:

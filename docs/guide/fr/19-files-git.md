@@ -6,6 +6,8 @@ Des terminaux, des aperçus des apps web qui tournent ici, des captures d’écr
 
 ![La page Git : les modifications d’un dépôt à côté du diff d’un fichier, la zone de commit et Sync](images/files-git.webp)
 
+Dans Tauri, déposer des fichiers dans une zone d’envoi les copie. Vos originaux restent à leur emplacement.
+
 ## Ouvrir Système
 
 Cliquez sur **Système** dans la barre d’icônes, ou allez à [Système](/system). Une rangée d’onglets sous son titre vous mène à chaque partie, et chacune a sa propre adresse :
