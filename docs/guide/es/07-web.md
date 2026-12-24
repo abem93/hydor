@@ -12,6 +12,10 @@ La versión candidata de Tauri para macOS espera a que estén listos los atajos 
 
 En esta versión para estación de trabajo, tu navegador personal se inicia al abrir **Navegador**.
 
+En una pestaña de navegador transmitida, pulsa **Tomar el control** y usa el control de subida de archivos del sitio. **Archivos para esta página** muestra la dirección de la página. Pulsa **Elegir archivos** o, si se solicita, **Elegir una carpeta** y usa el selector de este dispositivo. Cada selección admite hasta 32 archivos; las páginas abiertas pueden conservar hasta 1 GB en total. **Cancelar** mantiene intacta cualquier selección anterior. Un cambio de página o la devolución del control no puede redirigir una selección pendiente a otra solicitud. El sitio puede empezar a subir al cambiar su campo de archivos; Hydor no añade una acción de envío aparte. Los originales no cambian y las copias adjuntadas siguen disponibles para esa página después de devolver el control.
+
+![El selector de archivos de una página de navegador transmitida](images/web-file-picker.webp)
+
 ## Cómo buscan los agentes en la web
 
 Todos los agentes que ejecutas aquí (Claude Code, Codex, Custom y los agentes que usan ACP) reciben de la app tres herramientas: una búsqueda web, una forma de leer una página y una forma de encontrar imágenes y videos de cosas. Funcionan igual sea cual sea el modelo, así que un modelo pequeño en tu propia computadora busca igual de bien que uno grande.
@@ -2216,3 +2220,5 @@ Los paneles de Navegador y Archivos se abren sin deslizarse cuando la app está 
 - ¿Por qué el panel Preguntar aparece sin animación cuando vuelvo a la app?
 - “¿El navegador de esta versión se inicia antes de que lo abra?”
 - “Ayúdame a hacer de Hydor Tauri el navegador predeterminado de mi Mac.” (confirma tú el cuadro de diálogo del sistema)
+
+- “Abre el navegador de esta sesión para que pueda tomar el control y elegir un archivo; espera hasta que lo devuelva.”

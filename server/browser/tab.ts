@@ -1,4 +1,5 @@
 import {captureContextFrame,resolveContextFrame} from './context-frame.ts';
+import {TabFileChoices} from './tab-file-choices.ts';
 import {randomUUID} from 'node:crypto';
 import {captureMediaLease} from './page-media-lease.ts';
 import {captureFieldLease} from './page-field-lease.ts';
@@ -146,7 +147,21 @@ export class Tab {
   vaultTyped = new Map<string, string>();
   /** Requests refused since the agent last looked. */
   blocked: { url: string; why: string }[] = [];
-  fileChooser: { backendNodeId: number; multiple: boolean } | null = null;
+  fileChooser: { backendNodeId: number; multiple: boolean; session?: string } | null = null;
+  private choices = new TabFileChoices({
+    enabled: () => !this.free,
+    live: () => !this.closed && !this.asleep && !this.s.cdp.closed,
+    document: () => JSON.stringify([this.s.id,this.loaderId]),
+    has: session => session === this.s || [...this.frames.values()].includes(session),
+    frame: id => this.frames.get(id),
+    source: () => this.fileChooser,
+    start: (session,backendNodeId,multiple) => (this.fileChooser = {backendNodeId,multiple,...(session === this.s ? {} : {session:session.id})}),
+    clear: source => { if (this.fileChooser === source) this.fileChooser = null; },
+    changed: () => this.owner.changed(),
+  });
+  get fileChoice() { return this.choices.info; }
+  captureFileChoice(request: unknown) { return this.choices.capture(request); }
+  dismissFileChoice(request: unknown) { this.choices.dismiss(request); }
   viewport = { w: 1280, h: 800, mobile: false, scale: 1 };
   private pane = {...this.viewport};
   pageZoom = 1;
@@ -266,6 +281,7 @@ export class Tab {
   }
 
   private listenFrames(session: CdpSession, epoch: number) {
+    this.offs.push(this.choices.listen(session));
     this.offs.push(session.on('Target.attachedToTarget', p => {
       const child = new CdpSession(session.cdp, p.sessionId);
       const setup = async () => {
@@ -275,6 +291,7 @@ export class Tab {
           if (this.guarded) await child.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });
           this.listenFrames(child, epoch);
           await child.send('Page.enable');
+          if (!this.free) await child.send('Page.setInterceptFileChooserDialog', {enabled:true}).catch(()=>{});
           if (this.passwordConfig) await this.attachPasswords(child, epoch);
           await child.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: this.guarded || !!this.passwordConfig, flatten: true });
         }
@@ -338,9 +355,6 @@ export class Tab {
       this.dialog = null;
       this.owner.dialog(this, null);
     });
-    on('Page.fileChooserOpened', (p) => {
-      if (p.backendNodeId) this.fileChooser = { backendNodeId: p.backendNodeId, multiple: p.mode === 'selectMultiple' };
-    });
     on('Network.requestWillBeSent', (p) => {
       if (p.type === 'WebSocket' || p.type === 'EventSource') return;
       this.inflight.set(p.requestId, Date.now());
@@ -383,6 +397,7 @@ export class Tab {
   fallAsleep() {
     if (this.closed || this.asleep) return;
     this.asleep = true;
+    this.choices.reset();
     this.clearPasswords();
     this.sleepAt = Date.now();
     if (this.navTimer) clearTimeout(this.navTimer);
@@ -561,6 +576,7 @@ export class Tab {
   close() {
     if (this.closed) return;
     this.closed = true;
+    this.choices.reset();
     passwordEvent(this,{kind:'closed'});
     this.clearPasswords();
     if (this.navTimer) clearTimeout(this.navTimer);
@@ -571,6 +587,7 @@ export class Tab {
   }
 
   private newDocument(loaderId: string) {
+    this.choices.reset();
     this.loaderId = loaderId;
     this.world = null;
     this.owner.forget(this, this.ids.values());

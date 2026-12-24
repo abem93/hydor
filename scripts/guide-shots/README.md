@@ -24,6 +24,8 @@ For a topic's pictures (the Sessions topic's `sessions-<part>` shots are the mod
 `--shots <file>` takes another list of shots instead of the guide's, such as the website's whole windows of the app
 (`website/shots.mjs`, see `website/README.md`).
 
+`--shots scripts/guide-shots/file-picker-shot.mjs --only web-file-picker` shows the streamed page’s file chooser in a generated session. Its mocked request is guide demo data; native upload behavior is checked separately by `tauri-client/tests/native-file-choices.mjs`.
+
 The README's pictures (`docs/media/readme-*.webp`) come from `readme-shots.mjs` the same way, then `readme-frame.py` (Pillow)
 gives the windows their rounded corners and puts the phone over the session's dimmed window; its header says how.
 A list of shots may export `prepare(ctx)`, which run.mjs calls once the demo is seeded (with its API and its database) to

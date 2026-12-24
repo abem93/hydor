@@ -1,4 +1,5 @@
 import {StreamContextMenu,type StreamMenuPoint} from './StreamContextMenu';
+import {FilePicker} from './FilePicker';
 import {isMenuKey} from '../pages/common/menus';
 // The live view of a browser: its screencast with the agent's pointer over it, and while the user drives
 // (the agent's pointer gone), their mouse, touch, wheel and keys sent to the page. A phone's own keyboard
@@ -232,6 +233,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
     }
   };
 
+  const fileChoice = view.tabs.find(t=>t.id===target)?.fileChoice;
   const ratio = size.w / Math.max(1, size.h);
   return (
     <div
@@ -257,6 +259,7 @@ export const LiveView = forwardRef<LiveViewApi, { k: string; view: BrowserView; 
         onContextMenu={e=>{if(!driving||!has||!target)return;e.preventDefault();e.stopPropagation();touch.current=null;const p=at(e);setContext({owner:identity,x:e.clientX,y:e.clientY,px:p.x,py:p.y});}}
         className={cx('block h-full w-full select-none', driving ? 'cursor-default touch-none' : 'pointer-events-none', !has && 'invisible')}
       />
+      {driving&&target&&fileChoice&&<FilePicker key={identity+fileChoice.id} k={k} target={target} choice={fileChoice}/>}
       {context&&context.owner===identity&&driving&&has&&target&&<StreamContextMenu key={identity+JSON.stringify(context)} k={k} target={target} point={context} onClose={()=>setContext(null)}/>}
       {has && !driving && <AgentPointer key={JSON.stringify([k,target])} k={k} tab={target} rest={view.pointerTab === target || (!view.pointerTab && view.tabs.find(t => t.active)?.id === target) ? view.pointer : undefined} small={small} />}
       {!has && (

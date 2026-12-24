@@ -835,7 +835,7 @@ export async function upload(ctx: OpCtx, id: number, paths: string[]): Promise<T
         target = { ...ref, backendNodeId: desc.node.backendNodeId };
         await t.s.send('DOM.removeAttribute', { nodeId: q.nodeId, name: 'data-naget-upload' }).catch(() => {});
       } else if (own === 'none') {
-        if (t.fileChooser) target = { ...ref, session: '', backendNodeId: t.fileChooser.backendNodeId };
+        if (t.fileChooser) target = { ...ref, session: t.fileChooser.session ?? '', backendNodeId: t.fileChooser.backendNodeId };
         else return { text: `[${id}] is not a file input. Pick the element marked “file input” in the outline.`, isError: true };
       }
       await t.setFiles(target, files);

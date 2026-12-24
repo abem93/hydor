@@ -12,6 +12,10 @@ Der macOS-Tauri-Kandidat wartet vor einer Computeraktion auf seine nativen Stopp
 
 Im Workstation-Build startet dein persönlicher Browser, wenn du **Browser** öffnest.
 
+Drücke in einem übertragenen Browser-Tab auf **Übernehmen** und nutze das Upload-Feld der Website. **Dateien für diese Seite** zeigt die Seitenadresse. Drücke auf **Dateien auswählen** oder, wenn verlangt, **Ordner auswählen** und nutze die Dateiauswahl dieses Geräts. Jede Auswahl darf bis zu 32 Dateien enthalten; offene Seiten können zusammen bis zu 1 GB behalten. **Abbrechen** lässt eine frühere Auswahl unverändert. Ein Seitenwechsel oder die Rückgabe der Kontrolle kann eine ausstehende Auswahl nicht auf eine andere Anfrage umlenken. Die Website kann schon beim Ändern ihres Dateifelds hochladen; Hydor löst kein zusätzliches Absenden aus. Die Originale bleiben unverändert, und erfolgreich angehängte Kopien bleiben für die Seite verfügbar, nachdem du die Kontrolle zurückgegeben hast.
+
+![Die Dateiauswahl für eine übertragene Browserseite](images/web-file-picker.webp)
+
 ## So suchen Agents im Web
 
 Jeder Agent, den du hier ausführst (Claude Code, Codex, Custom und Agents, die ACP sprechen), bekommt von der App drei Werkzeuge: eine Websuche, eine Möglichkeit, eine Seite zu lesen, und eine Möglichkeit, Bilder und Videos zu Dingen zu finden. Sie funktionieren unabhängig vom Modell, sodass ein kleines Modell auf deinem eigenen Computer genauso gut sucht wie ein großes.
@@ -2216,3 +2220,5 @@ Die Spalten in Browser und Dateien öffnen sich ohne Einschieben, während die A
 - Warum öffnet sich die Fragen-Spalte ohne Animation, wenn ich zur App zurückkehre?
 - “Startet der Browser im Workstation-Build, bevor ich ihn öffne?”
 - „Hilf mir, Hydor Tauri zum Standardbrowser meines Macs zu machen.“ (Den Systemdialog bestätigst du selbst.)
+
+- “Öffne den Browser dieser Unterhaltung, damit ich übernehmen und selbst eine Datei auswählen kann; warte, bis ich ihn zurückgebe.”

@@ -1,4 +1,5 @@
 import {READING_ACTIONS,pageReadingCommand,personalPage} from './page-reading-actions.ts';
+import {fileChoiceRoutes} from './file-choice-routes.ts';
 import {PageCutTickets} from './page-cut-tickets.ts';
 import {PageContextMenus,releaseContextCapture} from './page-context.ts';
 // The browser's API for the pages: Settings → Browser, and each session's browser (its live view, the
@@ -76,6 +77,7 @@ export function browserRoutes(d: Deps) {
     if (!b) throw new HttpError(404, 'The browser is not open');
     return b;
   };
+  fileChoiceRoutes(app,key,browserOf);
   const cwdOf = (k: string) => d.sessions.summary(k)?.cwd || config.defaultCwd;
 
   app.get('/api/browser/sessions/:key', async (req) => ({ view: viewOf(key(req)), options: outsideSessions(key(req)) ? {} : sessionOptions(db, key(req)) }));

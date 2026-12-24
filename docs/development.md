@@ -592,6 +592,14 @@ Before starting Node, the native host verifies its own Keychain seal and that it
 
 The managed-startup source is implemented but has not taken ownership of this Mac's live data. Native parity, full checks, current connections, idle handoff, and release packaging remain gates. The upstream Electron updater is disabled in the fork until a verified fork update mechanism exists.
 
+### File inputs in streamed browser tabs
+
+The shared file-picker overlay uses HTML file selection on the viewing device, not a generic native filesystem bridge. Opaque requests bind the exact CDP input, session, frame and document; the transfer lease also captures the browser identity, driver and takeover generation. Raw chunks accept no host paths. The human API is refused both by tool policy and by the server for in-process calls; regular authenticated web/Tauri clients use the same routes. Private copies are capped by count, byte reservations, disk space and chunk size, with exact offsets and file identity checks.
+
+Pending selection validity differs from attached-file lifetime. Revocation aborts pending work; handing control back after attachment does not delete files Chromium may still read. An uncertain attachment acknowledgement conservatively retains its copies until the document dies. Expired copies from dead processes are pruned only inside the private staging root after checking a private ownership receipt. Cancellation changes no previous file input value, and the app adds no form-submit action.
+
+The storage, cleanup, CDP request and HTTP ownership scripts beside the implementation use generated temporary files. Native acceptance must exercise the actual shared picker with generated selections and real Chromium file-input bytes, including iframe routing and stale-page refusal. Automated selection is not evidence of a physical system picker. Preserve the separate signed Electron rollback and never copy existing user data or profiles into these tests.
+
 ### Scoped native file controls in the Tauri fork
 
 The macOS shell reuses the shared frontend's `hydorDesktop.chooseFolder`, `reveal` and `signIn` interface. App-command permissions are generated explicitly; only a runtime capability for the owned loopback origin and known frontend pages grants them. Setup pages, forwarded machines, shared links, raw file/API responses and other origins have no grant. The injected script refuses child frames and rechecks the current path for every call, while Rust validates the app window and URL again. It never grants generic filesystem, shell or window-management permissions. Sign-in confirms a private native cookie installation with a boolean; it returns no credential. A stopped backend disables the bridge until the owned private channel reports ready again.

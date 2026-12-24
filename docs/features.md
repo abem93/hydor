@@ -684,6 +684,8 @@ The **Browser** tool on the rail, in the desktop app only: the web app and a pho
 
 #### Hydor as your default browser
 
+Streamed browser panes provide **Files for this page**, showing the requesting page’s address, **Choose files** or **Choose a folder**, progress and **Cancel**. Each picker belongs to its tab and request, including cross-site frames. Selections use this device’s file picker, with up to 32 files and a shared 1 GB limit; originals stay unchanged. Pending transfers cannot follow another tab, document or control handoff. Cancelling preserves prior input selections, and attached copies remain available after handing control back. The website may react to file-input changes normally; Hydor does not submit its form separately. In-process agent API calls are refused; existing browser upload tools keep their own approvals.
+
 Links other apps hand to Hydor come to the Hydor window as a new tab of the Browser page. Accepted links open sequentially in arrival order, and one failed page does not discard later links. The macOS Tauri fork uses its own application registration and private native choice action; tests use generated replies without changing the computer’s default.
 
 - **Which links**: desktop app on Mac, Windows and Linux. A mail, a chat, `open https://…` or an .html file; with Hydor running, closed to the tray or not running.

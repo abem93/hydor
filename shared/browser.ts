@@ -9,6 +9,15 @@ import type { TabForm } from './page-forms.ts';
 import type { SeenLevel, TabSeen } from './seen.ts';
 import type { SimplifyLevel, TabPaper, TabReading, TabTerms } from './reading.ts';
 
+/** A website input waiting for the person to choose files, scoped to this exact page. */
+export interface BrowserFileChoice {
+  id: string;
+  multiple: boolean;
+  directory: boolean;
+  accept: string;
+  url: string;
+}
+
 /** One tab of a session's browser. */
 export interface BrowserTab {
   id: string;
@@ -20,6 +29,7 @@ export interface BrowserTab {
   zoom?: number;
   /** When its page last finished loading (ms): a reload too quick to be seen loading still shows as a new load. */
   loadedAt?: number;
+  fileChoice?: BrowserFileChoice;
   /** The page's icon (an address, or a data: URL), when it has one. */
   favicon?: string;
   canGoBack?: boolean;

@@ -999,6 +999,7 @@ export class SessionBrowser implements TabOwner {
         loading: t.navigating || undefined,
         ...(t.asleep ? { asleep: true } : {}),
         ...(t.loadedAt ? { loadedAt: t.loadedAt } : {}),
+        ...(this.driver === 'user' && t.fileChoice ? {fileChoice:t.fileChoice} : {}),
         ...(t.favicon ? { favicon: t.favicon } : {}),
         ...(t.canGoBack ? { canGoBack: true } : {}),
         ...(t.canGoForward ? { canGoForward: true } : {}),

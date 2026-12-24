@@ -12,6 +12,10 @@ La version candidate Tauri pour macOS attend que ses raccourcis natifs d’arrê
 
 Dans cette version pour poste de travail, votre navigateur personnel démarre lorsque vous ouvrez **Navigateur**.
 
+Dans un onglet de navigateur diffusé, appuyez sur **Prendre la main** et utilisez le contrôle d’envoi de fichiers du site. **Fichiers pour cette page** affiche l’adresse de la page. Appuyez sur **Choisir des fichiers** ou, si demandé, **Choisir un dossier**, puis utilisez le sélecteur de cet appareil. Chaque sélection accepte jusqu’à 32 fichiers ; les pages ouvertes peuvent conserver jusqu’à 1 Go au total. **Annuler** préserve toute sélection précédente. Un changement de page ou la restitution de la main ne peut pas rediriger une sélection en attente vers une autre demande. Le site peut envoyer les fichiers dès que son champ change ; Hydor n’ajoute aucune action d’envoi distincte. Les originaux restent inchangés et les copies jointes restent accessibles à cette page après la restitution de la main.
+
+![Le sélecteur de fichiers d’une page de navigateur diffusée](images/web-file-picker.webp)
+
 ## Comment les agents cherchent sur le web
 
 Chaque agent que vous exécutez ici (Claude Code, Codex, Custom et les agents qui parlent ACP) reçoit trois outils de l’app : une recherche web, un moyen de lire une page et un moyen de trouver des images et des vidéos de choses précises. Ils fonctionnent de la même façon quel que soit le modèle : un petit modèle sur votre propre ordinateur cherche aussi bien qu’un grand.
@@ -2216,3 +2220,5 @@ Les panneaux de Navigateur et Fichiers s’ouvrent sans glissement lorsque l’a
 - Pourquoi le panneau Demander s’ouvre-t-il sans animation quand je reviens dans l’app ?
 - “Le navigateur de cette version démarre-t-il avant que je l’ouvre ?”
 - « Aidez-moi à faire de Hydor Tauri le navigateur par défaut de mon Mac. » (confirmez vous-même la boîte de dialogue du système)
+
+- “Ouvrez le navigateur de cette session pour que je puisse prendre la main et choisir un fichier ; attendez que je vous rende la main.”

@@ -12,6 +12,10 @@ The macOS Tauri candidate waits for its native Stop shortcuts and visible activi
 
 The workstation build starts your personal browser when you open **Browser**.
 
+In a streamed browser tab, press **Take over** and use the website’s file upload control. **Files for this page** shows the page address. Press **Choose files**, or **Choose a folder** when requested, and use this device’s picker. Each selection can contain up to 32 files; open pages can retain up to 1 GB in total. **Cancel** leaves any previous selection intact. A changed page or control handoff cannot redirect a pending selection to another request. The website may upload as soon as its file input changes; Hydor adds no separate Submit action. Originals stay unchanged, and successfully attached copies remain available to that page after you hand control back.
+
+![The file chooser for a streamed browser page](images/web-file-picker.webp)
+
 ## How agents search the web
 
 Every agent you run here (Claude Code, Codex, Custom and agents that speak ACP) gets three tools from the app: a web search, a way to read a page, and a way to find pictures and videos of things. They work the same whatever the model, so a small model on your own computer searches as well as a large one.
@@ -2215,3 +2219,5 @@ Panels in Browser and Files open without a slide while the app is hidden, so the
 - Why does an Ask panel open without animation when I return to the app?
 - “Does the workstation browser start before I open it?”
 - “Help me make Hydor Tauri my Mac’s default browser.” (confirm the system dialog yourself)
+
+- “Open this session’s browser so I can take over and choose a file myself; wait until I hand it back.”

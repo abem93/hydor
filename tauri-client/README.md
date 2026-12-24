@@ -90,3 +90,6 @@ Visible native System QA is opt-in: `HYDOR_TEST_NO_KEYCHAIN=1 HYDOR_ISOLATED=1 H
 
 
 After building from a clean committed checkout, run `python3 -B tauri-client/scripts/verify-macos-package.py` on macOS. The check compares the source archive, compiled server, complete web asset set, runtime checksum contract, parser pins, bundled tools, native license inventory, architecture and signature. It launches no application and performs no network lookup or data handoff. Python 3.9 or newer is needed for this maintainer check. The manual review workflow runs the same check before its native scenarios and artifact upload.
+
+
+The per-page streamed file picker uses the viewing device’s HTML file input and private bounded transfers, not arbitrary native paths. `tests/native-file-choices.mjs` verifies generated file/folder selections through the real WebKit UI and Chromium inputs, including cross-site frames, cancellation, navigation and reload. Its generated selections do not verify the physical system picker. Run with the same private profiles and `HYDOR_TEST_NO_KEYCHAIN=1 HYDOR_ISOLATED=1` as the existing native tests; it refuses a package whose feature source differs from the checkout.
