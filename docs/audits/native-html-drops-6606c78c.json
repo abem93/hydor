@@ -348,5 +348,58 @@
     "package-run.log": "9d5f06fb70e8211d3e600dc0c7225e9995ebea220dbf41a3e3119c22f06abf91",
     "guide-check.log": "1ee9ad8c87becefbf627741ef09ca4e9a8988cde6ee1533d436dd9ce17fddeda",
     "files-run.log": "f4af069e6b794b1dbf3818cd8263653eb42280c0da79dec82904b91e693c69c4"
+  },
+  "linuxFocused": {
+    "status": "passed",
+    "sourceCommit": "a039813b073c78323d5f307a6770abe52c01988f",
+    "packageSource": "6606c78c06b59cdf12743186f77e4617f922bac4",
+    "runtimeSourceIdenticalToPackage": true,
+    "onlyDifferencesFromPackageSource": [
+      "docs/audits/native-html-drops-6606c78c.json",
+      "docs/audits/workstation-plan.md",
+      "docs/fork-updates.md",
+      "tauri-client/PARITY.md"
+    ],
+    "types": true,
+    "affectedSuites": 108,
+    "fullSuite": false,
+    "excluded": [
+      "server/browser/selftest.ts (a browser and the network)"
+    ],
+    "command": [
+      "/opt/hydor-linux/tools/node-v22.23.4-linux-arm64/bin/node",
+      "/opt/hydor-linux/tools/node-v22.23.4-linux-arm64/lib/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "check",
+      "--",
+      "--base",
+      "9746daf1d5da4cc85dbc5e19d05c2c70ac2481b6",
+      "--jobs=2"
+    ],
+    "successSummary": [
+      "check ok: types ok (8.8s) \u00b7 108 tests ok: server/browser/bookmark-organize-test.ts, server/browser/bookmarks-test.ts, server/browser/browsing-test.ts, +105 more (69s) \u00b7 no test maps to shared/browser.ts \u00b7 not run here: server/browser/selftest.ts (a browser and the network)"
+    ],
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/html-drops-6606c78c/linux-focused",
+    "sourceBundleSha256": "1f19055921908441d2ef44bd3507db06bf7b4d03cd4e8fff21a6bd061fe46c99",
+    "containment": {
+      "outboundNetworkBlocked": true,
+      "networkNamespaceLoopbackOnly": true,
+      "cgroupReadOnly": true,
+      "hostFilesystemMounts": false,
+      "userId": 1000,
+      "gpuDisabled": true,
+      "realDataCopied": false,
+      "driverRestored": true,
+      "ownedVMStopped": true
+    },
+    "evidenceSha256": {
+      "guest-proof.json": "231638f64106ede7c1d1141b8e25e5dbf3cad5b097339d251ff2e4cf7c0d70ad",
+      "containment.log": "041bfc7145e836b382df894943920775ca7d14f7b6ce7085b87180a0e5c73f15",
+      "guest-run.log": "630e5a18fd2118f93a11d0c2b80281aabb29f2decbb3598a3635a7c2e92c88a5",
+      "source-stage.log": "f7ad04d4ce1e712ce39ae65e7bd1706bfe3703919b50e37adbc4be6388aa4b80",
+      "stop.log": "596686e64f2a3a17158289aac0a53eaed54072641834bee80339654caccb36a5",
+      "prior-state.json": "08324b30b8058ff6fa5c24a83f113f95aa4f669166d7968d373403fd68bf529e",
+      "proof.json": "3ab3100a5a666904dc7223057f27032309c1dba5ccddd38126ff9ea0f43e072e"
+    }
   }
 }
