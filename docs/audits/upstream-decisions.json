@@ -1159,6 +1159,16 @@
         "docs/audits/upstream-game-development-review.json"
       ],
       "remaining": "Source and scoped generated-data regressions only; optional native Game UI/editor/browser and release/handoff acceptance remain. One original runtime review remains; no installation authorization."
+    },
+    {
+      "commit": "428d818b553ea1a7b568e286c5ddab5ffe9de4f5",
+      "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+      "disposition": "adapt",
+      "reason": "Retain the shared eight-workspace navigation, scoped search, explicit browser actions, Git selections and permission-aware inbox. Adapt project session lists to build parent trees before limiting roots, hide internal helpers and retain expandable manual child tasks.",
+      "evidence": [
+        "docs/audits/upstream-eight-workspaces-review.json"
+      ],
+      "remaining": "Original runtime source reviews complete; current full regression, visible/platform/provider/browser/distribution and recovery/idle-handoff gates remain. No installation authorization."
     }
   ]
 }

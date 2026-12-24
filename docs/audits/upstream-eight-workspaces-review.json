@@ -1,0 +1,444 @@
+{
+  "status": "source-reviewed-with-scoped-native-regressions",
+  "upstreamCommit": "428d818b553ea1a7b568e286c5ddab5ffe9de4f5",
+  "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+  "reviewBaseline": "c7b46ed071ff323647322262ff20ae20aefd68f6",
+  "packageSource": "b65c0b112eb26e49253d5bee4ccce784525fe815",
+  "originalFiles": 198,
+  "codeFiles": 59,
+  "disposition": "adapt",
+  "reason": "Retain the shared eight-workspace navigation, scoped search, explicit browser actions, Git selections and permission-aware inbox. Adapt project session lists to build parent trees before limiting roots, hide internal helpers and retain expandable manual child tasks.",
+  "reviewScope": {
+    "originalCodePatchLinesFullyRead": 9586,
+    "EnglishPatchLinesFullyRead": 731,
+    "codePatch": "original-code.patch",
+    "EnglishPatch": "original-English.patch"
+  },
+  "sourceFiles": {
+    "scripts/guide-shots/shots.mjs": {
+      "original": "9f1be0443a9b9a97ded3a62a96fc9587bf148cc9d850eae6763c5b95e0e1c1ad",
+      "baseline": "9f1be0443a9b9a97ded3a62a96fc9587bf148cc9d850eae6763c5b95e0e1c1ad",
+      "historical": "9f1be0443a9b9a97ded3a62a96fc9587bf148cc9d850eae6763c5b95e0e1c1ad",
+      "current": "9f1be0443a9b9a97ded3a62a96fc9587bf148cc9d850eae6763c5b95e0e1c1ad"
+    },
+    "scripts/guide-shots/topics/files-git.mjs": {
+      "original": "236faeed4e41b1e0e2ef3adc6e008520486f9de2a331af5bc832eff1c5d56232",
+      "baseline": "236faeed4e41b1e0e2ef3adc6e008520486f9de2a331af5bc832eff1c5d56232",
+      "historical": "236faeed4e41b1e0e2ef3adc6e008520486f9de2a331af5bc832eff1c5d56232",
+      "current": "236faeed4e41b1e0e2ef3adc6e008520486f9de2a331af5bc832eff1c5d56232"
+    },
+    "scripts/guide-shots/topics/inbox.mjs": {
+      "original": "7318c32fa85e33ea9abd1c9d882545a45ca50a3b638f08143d24293b78ae9605",
+      "baseline": "7318c32fa85e33ea9abd1c9d882545a45ca50a3b638f08143d24293b78ae9605",
+      "historical": "7318c32fa85e33ea9abd1c9d882545a45ca50a3b638f08143d24293b78ae9605",
+      "current": "7318c32fa85e33ea9abd1c9d882545a45ca50a3b638f08143d24293b78ae9605"
+    },
+    "web/src/features/apps/Gallery.tsx": {
+      "original": "fa689c198ccefe43c82a0685df4ee02cbb2f2a8b901b7260d08037230b9bf552",
+      "baseline": "40af521dcc96cf1ec2aed491b72d24671195a1a4c6ccd6be28d16845c236973b",
+      "historical": "40af521dcc96cf1ec2aed491b72d24671195a1a4c6ccd6be28d16845c236973b",
+      "current": "40af521dcc96cf1ec2aed491b72d24671195a1a4c6ccd6be28d16845c236973b"
+    },
+    "web/src/features/apps/Pinned.tsx": {
+      "original": "2367b77772a35fde3c2f47059e74790a963527a865bafc107e457c316d0f401c",
+      "baseline": "2367b77772a35fde3c2f47059e74790a963527a865bafc107e457c316d0f401c",
+      "historical": "2367b77772a35fde3c2f47059e74790a963527a865bafc107e457c316d0f401c",
+      "current": "2367b77772a35fde3c2f47059e74790a963527a865bafc107e457c316d0f401c"
+    },
+    "web/src/features/apps/Recent.tsx": {
+      "original": "25bda810fdc1b36308c5993d8f58ba2e7252daf64a7ab04bdb1d4b3844ba3f4f",
+      "baseline": "48058cfb2c987f5d1f3e0429b50f24f52e6d5eed01e4bf95d1e36622c253b704",
+      "historical": "48058cfb2c987f5d1f3e0429b50f24f52e6d5eed01e4bf95d1e36622c253b704",
+      "current": "48058cfb2c987f5d1f3e0429b50f24f52e6d5eed01e4bf95d1e36622c253b704"
+    },
+    "web/src/features/assistants/AgentEditor.tsx": {
+      "original": "c6c07256681825d55e3e555df72dbee86db87981cffe30188e98244341f2dd32",
+      "baseline": "c6c07256681825d55e3e555df72dbee86db87981cffe30188e98244341f2dd32",
+      "historical": "c6c07256681825d55e3e555df72dbee86db87981cffe30188e98244341f2dd32",
+      "current": "c6c07256681825d55e3e555df72dbee86db87981cffe30188e98244341f2dd32"
+    },
+    "web/src/features/assistants/AgentList.tsx": {
+      "original": "80d38393203f257391018cfcd4ac67f9a87f176c197e5bac9737999ec622ba6b",
+      "baseline": "c2137194d6cb8b131a88b71cecc4319f1d9e899b68cfed9797415b4b384fc745",
+      "historical": "c2137194d6cb8b131a88b71cecc4319f1d9e899b68cfed9797415b4b384fc745",
+      "current": "c2137194d6cb8b131a88b71cecc4319f1d9e899b68cfed9797415b4b384fc745"
+    },
+    "web/src/features/assistants/AgentsPage.tsx": {
+      "original": "c6c7afb68b06cebd439c59b090a869ae86ab712c73460851607ef7e286ba39c1",
+      "baseline": "a95a554ec222ff6a8368d81f23f8fda3cca612a1bd6cd881fbe29df8d2cd7a69",
+      "historical": "a95a554ec222ff6a8368d81f23f8fda3cca612a1bd6cd881fbe29df8d2cd7a69",
+      "current": "a95a554ec222ff6a8368d81f23f8fda3cca612a1bd6cd881fbe29df8d2cd7a69"
+    },
+    "web/src/features/automations/SchedulesView.tsx": {
+      "original": "f21f0194f37fa4f7e266a54e2aed6db64cec3892027d1ae4bd1d070d28370250",
+      "baseline": "6491378fceb704c5fbdbce40dc2753f587bb0cab2ebc21a9b97189fd7c5f948c",
+      "historical": "6491378fceb704c5fbdbce40dc2753f587bb0cab2ebc21a9b97189fd7c5f948c",
+      "current": "6491378fceb704c5fbdbce40dc2753f587bb0cab2ebc21a9b97189fd7c5f948c"
+    },
+    "web/src/features/automations/schedules.css": {
+      "original": "0b4513e749cfc8c7e06bbd25f18f3c1a652bf096acff656013466b5433eb4803",
+      "baseline": "e0503f9e4015772ba831b1668179e30f8f965a0759b2c7d2660de039fe626285",
+      "historical": "e0503f9e4015772ba831b1668179e30f8f965a0759b2c7d2660de039fe626285",
+      "current": "e0503f9e4015772ba831b1668179e30f8f965a0759b2c7d2660de039fe626285"
+    },
+    "web/src/features/browser/AgentView.tsx": {
+      "original": "703d08448643301baececa4a9666c10bc23ef50b1045568a029a4c96d913c359",
+      "baseline": "703d08448643301baececa4a9666c10bc23ef50b1045568a029a4c96d913c359",
+      "historical": "703d08448643301baececa4a9666c10bc23ef50b1045568a029a4c96d913c359",
+      "current": "703d08448643301baececa4a9666c10bc23ef50b1045568a029a4c96d913c359"
+    },
+    "web/src/features/browser/BrowserAsk.tsx": {
+      "original": "e10db0912a9d01df3dba609e06b5b1cbfa4b90710d6bad27fe9444b94ac2787c",
+      "baseline": "e10db0912a9d01df3dba609e06b5b1cbfa4b90710d6bad27fe9444b94ac2787c",
+      "historical": "e10db0912a9d01df3dba609e06b5b1cbfa4b90710d6bad27fe9444b94ac2787c",
+      "current": "e10db0912a9d01df3dba609e06b5b1cbfa4b90710d6bad27fe9444b94ac2787c"
+    },
+    "web/src/features/browser/BrowserPage.tsx": {
+      "original": "98e2e467f810bf39e9b9ed5c11c12d1dffb0eb4ef7d831642526560af8ce8166",
+      "baseline": "26d53cec8df7a95778ee67275802f331accbd88acb990fdb637c4b8d28de5b54",
+      "historical": "26d53cec8df7a95778ee67275802f331accbd88acb990fdb637c4b8d28de5b54",
+      "current": "26d53cec8df7a95778ee67275802f331accbd88acb990fdb637c4b8d28de5b54"
+    },
+    "web/src/features/browser/Omnibox.tsx": {
+      "original": "78bfa20c74f0368acff7650a02e0573cd3b9f18f9812fe79c422b925b6706dab",
+      "baseline": "78bfa20c74f0368acff7650a02e0573cd3b9f18f9812fe79c422b925b6706dab",
+      "historical": "78bfa20c74f0368acff7650a02e0573cd3b9f18f9812fe79c422b925b6706dab",
+      "current": "78bfa20c74f0368acff7650a02e0573cd3b9f18f9812fe79c422b925b6706dab"
+    },
+    "web/src/features/browser/TabColumn.tsx": {
+      "original": "3e65da83e5ab627d3b6e1be88c278d7984b801e4c47718c9f4346daa277c387f",
+      "baseline": "4514c9c21beb66bd51ff0964d97cc908837dbe6bd3d5d924d681a045ff14f38d",
+      "historical": "4514c9c21beb66bd51ff0964d97cc908837dbe6bd3d5d924d681a045ff14f38d",
+      "current": "4514c9c21beb66bd51ff0964d97cc908837dbe6bd3d5d924d681a045ff14f38d"
+    },
+    "web/src/features/browser/TabStrip.tsx": {
+      "original": "ce0bb31fe187e8146298eb566e4a1144a70863c0cb459925b2dc1d1c16dd2d91",
+      "baseline": "ce0bb31fe187e8146298eb566e4a1144a70863c0cb459925b2dc1d1c16dd2d91",
+      "historical": "ce0bb31fe187e8146298eb566e4a1144a70863c0cb459925b2dc1d1c16dd2d91",
+      "current": "ce0bb31fe187e8146298eb566e4a1144a70863c0cb459925b2dc1d1c16dd2d91"
+    },
+    "web/src/features/files/FilesPage.tsx": {
+      "original": "d18b4e12338ade3a83d7d2869b17c526dfaaf9d67c5c0b441660606639b2f700",
+      "baseline": "919748c565bd124889afc34007431cb1f1c28002be0ad0f20cc5eea2fb5668fb",
+      "historical": "919748c565bd124889afc34007431cb1f1c28002be0ad0f20cc5eea2fb5668fb",
+      "current": "919748c565bd124889afc34007431cb1f1c28002be0ad0f20cc5eea2fb5668fb"
+    },
+    "web/src/features/git/BranchSwitcher.tsx": {
+      "original": "1fd1d70799883efc118e6517e138d72dbb920bdb392d8bc20e3f84fabfb572ca",
+      "baseline": "1fd1d70799883efc118e6517e138d72dbb920bdb392d8bc20e3f84fabfb572ca",
+      "historical": "1fd1d70799883efc118e6517e138d72dbb920bdb392d8bc20e3f84fabfb572ca",
+      "current": "1fd1d70799883efc118e6517e138d72dbb920bdb392d8bc20e3f84fabfb572ca"
+    },
+    "web/src/features/git/BranchesTab.tsx": {
+      "original": "d81bf4e5d7ed8972b3d3aea834c155ea0965dc269f1ae87fa08887a8a9577afe",
+      "baseline": "d81bf4e5d7ed8972b3d3aea834c155ea0965dc269f1ae87fa08887a8a9577afe",
+      "historical": "d81bf4e5d7ed8972b3d3aea834c155ea0965dc269f1ae87fa08887a8a9577afe",
+      "current": "d81bf4e5d7ed8972b3d3aea834c155ea0965dc269f1ae87fa08887a8a9577afe"
+    },
+    "web/src/features/git/ChangesTab.tsx": {
+      "original": "00ce9c87b18c5e20247b66dc1a9aad0ddc4272aa99ba48a1c5c65bbf817a311f",
+      "baseline": "b519be05e589525866fb4631d21ae280c40a98a16df07a86f06d46d1bccdf742",
+      "historical": "b519be05e589525866fb4631d21ae280c40a98a16df07a86f06d46d1bccdf742",
+      "current": "b519be05e589525866fb4631d21ae280c40a98a16df07a86f06d46d1bccdf742"
+    },
+    "web/src/features/git/GitPage.tsx": {
+      "original": "ee382527ac0210e2d87d200c39c9f1c3bf8fc1c6277c4e45239eb86a99416f90",
+      "baseline": "ee382527ac0210e2d87d200c39c9f1c3bf8fc1c6277c4e45239eb86a99416f90",
+      "historical": "ee382527ac0210e2d87d200c39c9f1c3bf8fc1c6277c4e45239eb86a99416f90",
+      "current": "ee382527ac0210e2d87d200c39c9f1c3bf8fc1c6277c4e45239eb86a99416f90"
+    },
+    "web/src/features/git/HistoryTab.tsx": {
+      "original": "cfb80f566ab8a90a572f6a63848aa639cc4932be81932123b4482367df4a8aca",
+      "baseline": "cfb80f566ab8a90a572f6a63848aa639cc4932be81932123b4482367df4a8aca",
+      "historical": "cfb80f566ab8a90a572f6a63848aa639cc4932be81932123b4482367df4a8aca",
+      "current": "cfb80f566ab8a90a572f6a63848aa639cc4932be81932123b4482367df4a8aca"
+    },
+    "web/src/features/git/RepoHeader.tsx": {
+      "original": "c49f904dc1bae2d8363157141dfd5e3d5277c3b02d4fe9d8122966ff3131edc7",
+      "baseline": "c49f904dc1bae2d8363157141dfd5e3d5277c3b02d4fe9d8122966ff3131edc7",
+      "historical": "c49f904dc1bae2d8363157141dfd5e3d5277c3b02d4fe9d8122966ff3131edc7",
+      "current": "c49f904dc1bae2d8363157141dfd5e3d5277c3b02d4fe9d8122966ff3131edc7"
+    },
+    "web/src/features/git/RepoView.tsx": {
+      "original": "414c2ff80e295599c4d529aae0eeb1c4e13e5a776d110b9d7250badeab9e44f7",
+      "baseline": "72476c5f3aa525526133910fe95c45f02f5e77afe60eeccee2c10cd5118a65c2",
+      "historical": "72476c5f3aa525526133910fe95c45f02f5e77afe60eeccee2c10cd5118a65c2",
+      "current": "72476c5f3aa525526133910fe95c45f02f5e77afe60eeccee2c10cd5118a65c2"
+    },
+    "web/src/features/git/git.css": {
+      "original": "f512822a5690ca339511e138c759fb7a38b720d35a91025aafc09a923d088806",
+      "baseline": "9160ec997d1b45dfa5a16cbeb6021cbc222956361514f4821f80c71c13044674",
+      "historical": "9160ec997d1b45dfa5a16cbeb6021cbc222956361514f4821f80c71c13044674",
+      "current": "9160ec997d1b45dfa5a16cbeb6021cbc222956361514f4821f80c71c13044674"
+    },
+    "web/src/features/git/parts.tsx": {
+      "original": "319cabc4eaad2ce676c274affea45a88e597e1b91ea1a41575fa40d59d9bf5c3",
+      "baseline": "2ac9d4720af7a90a09158bef5de5672c7b75a18db81927129e10dfe5e5cb4bd1",
+      "historical": "2ac9d4720af7a90a09158bef5de5672c7b75a18db81927129e10dfe5e5cb4bd1",
+      "current": "2ac9d4720af7a90a09158bef5de5672c7b75a18db81927129e10dfe5e5cb4bd1"
+    },
+    "web/src/features/guide/AskBox.tsx": {
+      "original": "6c1e7dcd7f8dd128310edbe30a053988959c0240d91f820c77a4486f812423cc",
+      "baseline": "6c1e7dcd7f8dd128310edbe30a053988959c0240d91f820c77a4486f812423cc",
+      "historical": "6c1e7dcd7f8dd128310edbe30a053988959c0240d91f820c77a4486f812423cc",
+      "current": "6c1e7dcd7f8dd128310edbe30a053988959c0240d91f820c77a4486f812423cc"
+    },
+    "web/src/features/guide/AskPanel.tsx": {
+      "original": "fdc89495ff517124849a11effaeb35c9b312c99c6d63af37d9168de9d9fa7f55",
+      "baseline": "fdc89495ff517124849a11effaeb35c9b312c99c6d63af37d9168de9d9fa7f55",
+      "historical": "fdc89495ff517124849a11effaeb35c9b312c99c6d63af37d9168de9d9fa7f55",
+      "current": "fdc89495ff517124849a11effaeb35c9b312c99c6d63af37d9168de9d9fa7f55"
+    },
+    "web/src/features/guide/GuidePage.tsx": {
+      "original": "b7b9526b4d9baf5ebd6dd56a9dc5584bbba3806818e0b31c9004bfd2c925e0de",
+      "baseline": "120fba7b51c8e888551d9fb7e7f998de6a7330eee801d23ef15ba6d0c8af3e83",
+      "historical": "120fba7b51c8e888551d9fb7e7f998de6a7330eee801d23ef15ba6d0c8af3e83",
+      "current": "120fba7b51c8e888551d9fb7e7f998de6a7330eee801d23ef15ba6d0c8af3e83"
+    },
+    "web/src/features/guide/HelpColumn.tsx": {
+      "original": "056ace28616fff50b5bb23f8916681d8906ff1f673df2d2d59f656a4447ce125",
+      "baseline": "f64876dd5468ecd1b73d84d6f07eec4c1c1786469fac36838dcfb170f65193a4",
+      "historical": "f64876dd5468ecd1b73d84d6f07eec4c1c1786469fac36838dcfb170f65193a4",
+      "current": "f64876dd5468ecd1b73d84d6f07eec4c1c1786469fac36838dcfb170f65193a4"
+    },
+    "web/src/features/guide/HelpHome.tsx": {
+      "original": "8e666d2af9b108e39f186b82b0cf273d3ba85fbc277d2d90edecfba03db5ce0b",
+      "baseline": "8e666d2af9b108e39f186b82b0cf273d3ba85fbc277d2d90edecfba03db5ce0b",
+      "historical": "8e666d2af9b108e39f186b82b0cf273d3ba85fbc277d2d90edecfba03db5ce0b",
+      "current": "8e666d2af9b108e39f186b82b0cf273d3ba85fbc277d2d90edecfba03db5ce0b"
+    },
+    "web/src/features/guide/Highlights.tsx": {
+      "original": "88e307b91774f8365b6064f7d2627c1674622484867106a31c9e3f4778c82229",
+      "baseline": "88e307b91774f8365b6064f7d2627c1674622484867106a31c9e3f4778c82229",
+      "historical": "88e307b91774f8365b6064f7d2627c1674622484867106a31c9e3f4778c82229",
+      "current": "88e307b91774f8365b6064f7d2627c1674622484867106a31c9e3f4778c82229"
+    },
+    "web/src/features/guide/TopicPage.tsx": {
+      "original": "2d5be48d5c6d71f9c1d2d78baa27d07be4cf52048f47671b86d9caeade21944e",
+      "baseline": "2d5be48d5c6d71f9c1d2d78baa27d07be4cf52048f47671b86d9caeade21944e",
+      "historical": "2d5be48d5c6d71f9c1d2d78baa27d07be4cf52048f47671b86d9caeade21944e",
+      "current": "2d5be48d5c6d71f9c1d2d78baa27d07be4cf52048f47671b86d9caeade21944e"
+    },
+    "web/src/features/guide/search.ts": {
+      "original": "772a6f1300ea283b0fb359b7486d97fbec8894a74a703043928b366f998d3b28",
+      "baseline": "772a6f1300ea283b0fb359b7486d97fbec8894a74a703043928b366f998d3b28",
+      "historical": "772a6f1300ea283b0fb359b7486d97fbec8894a74a703043928b366f998d3b28",
+      "current": "772a6f1300ea283b0fb359b7486d97fbec8894a74a703043928b366f998d3b28"
+    },
+    "web/src/features/guide/topics.ts": {
+      "original": "494570cbbcf8d786b5031afa8e79b5f1cc97fcab789935f413325e8e036f107a",
+      "baseline": "494570cbbcf8d786b5031afa8e79b5f1cc97fcab789935f413325e8e036f107a",
+      "historical": "494570cbbcf8d786b5031afa8e79b5f1cc97fcab789935f413325e8e036f107a",
+      "current": "494570cbbcf8d786b5031afa8e79b5f1cc97fcab789935f413325e8e036f107a"
+    },
+    "web/src/features/home/HomePage.tsx": {
+      "original": "3c6b75b25bca427be8bff2733eb523dd0e5fedb026fe98224cc7e4fa69e9f8fe",
+      "baseline": "4aa56dbb931abf46e007b766e4d574a74ddf67a99428d94a5cb47014ce593a8f",
+      "historical": "642fb6ffc4cdf3b57c82688fda37560c17a2cfebf0c4c2fa6bb180a88012698b",
+      "current": "4aa56dbb931abf46e007b766e4d574a74ddf67a99428d94a5cb47014ce593a8f"
+    },
+    "web/src/features/inbox/InboxPage.tsx": {
+      "original": "393120252aba0ec186c3d4e8f6c92d7cda3659c60fc4e35e5c5ceacdb582f31f",
+      "baseline": "a1478f86fd1ca03fa839ef62595e538df43357702071e7c9a87b0b3aa7c3623c",
+      "historical": "a1478f86fd1ca03fa839ef62595e538df43357702071e7c9a87b0b3aa7c3623c",
+      "current": "a1478f86fd1ca03fa839ef62595e538df43357702071e7c9a87b0b3aa7c3623c"
+    },
+    "web/src/features/inbox/inbox.css": {
+      "original": "ff2f3196634c46b0a98ab1cbd6c5749ac7fc4279302ecf34a470e7f392e36f65",
+      "baseline": "ff2f3196634c46b0a98ab1cbd6c5749ac7fc4279302ecf34a470e7f392e36f65",
+      "historical": "ff2f3196634c46b0a98ab1cbd6c5749ac7fc4279302ecf34a470e7f392e36f65",
+      "current": "ff2f3196634c46b0a98ab1cbd6c5749ac7fc4279302ecf34a470e7f392e36f65"
+    },
+    "web/src/features/inbox/requests.ts": {
+      "original": "ff6bad726e14a3b2b09fc123d06e2d6346642af4ad7ab204ceb58994c23cb83d",
+      "baseline": "ff6bad726e14a3b2b09fc123d06e2d6346642af4ad7ab204ceb58994c23cb83d",
+      "historical": "ff6bad726e14a3b2b09fc123d06e2d6346642af4ad7ab204ceb58994c23cb83d",
+      "current": "ff6bad726e14a3b2b09fc123d06e2d6346642af4ad7ab204ceb58994c23cb83d"
+    },
+    "web/src/features/jobs/JobsPage.tsx": {
+      "original": "ef03a53bed0cf62f88584f0f60e2fb65bd9d90d881ebc7ed5b56a05c3a726afd",
+      "baseline": "48cab9e045a117ed1021e22ae502e72a7a6377b34e6cdc8c82c199611d9aab14",
+      "historical": "48cab9e045a117ed1021e22ae502e72a7a6377b34e6cdc8c82c199611d9aab14",
+      "current": "48cab9e045a117ed1021e22ae502e72a7a6377b34e6cdc8c82c199611d9aab14"
+    },
+    "web/src/features/layout/PageHeader.tsx": {
+      "original": "0ec91c055ed4f70d68bfc254b4c04d096868bb95552a696f9587f505ee726690",
+      "baseline": "7aa893a74e97e9daa2f018e8894c7cde83bc22a28c9637d45486233565722359",
+      "historical": "7aa893a74e97e9daa2f018e8894c7cde83bc22a28c9637d45486233565722359",
+      "current": "7aa893a74e97e9daa2f018e8894c7cde83bc22a28c9637d45486233565722359"
+    },
+    "web/src/features/layout/Rail.tsx": {
+      "original": "23b4904ca2b2fae593894272a16510369b5ba1501b82983ee7fea26814cc93ce",
+      "baseline": "67ae9d1eba71a7296740295bfa93300f3a33d9cfe8d66f0af5a9df94744c150d",
+      "historical": "67ae9d1eba71a7296740295bfa93300f3a33d9cfe8d66f0af5a9df94744c150d",
+      "current": "67ae9d1eba71a7296740295bfa93300f3a33d9cfe8d66f0af5a9df94744c150d"
+    },
+    "web/src/features/layout/Shell.tsx": {
+      "original": "f033f295e9d67d8b89555a63fc138e2524850d4621819fd952ab5b5143a02e71",
+      "baseline": "0ac76df9a07e8a0d9ed2a51ea0522e8d5163d69fc705a6e2218b2f01346baecd",
+      "historical": "0ac76df9a07e8a0d9ed2a51ea0522e8d5163d69fc705a6e2218b2f01346baecd",
+      "current": "0ac76df9a07e8a0d9ed2a51ea0522e8d5163d69fc705a6e2218b2f01346baecd"
+    },
+    "web/src/features/layout/SideColumn.tsx": {
+      "original": "09847af6afcca042ffa8bbdbd8d5da5fc0059b4fb33dc469c241a5539fb9209e",
+      "baseline": "fc6820331d33cf6300642be03919566f716713ed4f569aa04f3571e0b9c4dce8",
+      "historical": "fc6820331d33cf6300642be03919566f716713ed4f569aa04f3571e0b9c4dce8",
+      "current": "fc6820331d33cf6300642be03919566f716713ed4f569aa04f3571e0b9c4dce8"
+    },
+    "web/src/features/layout/WorkspaceBar.css": {
+      "original": null,
+      "baseline": null,
+      "historical": null,
+      "current": null
+    },
+    "web/src/features/layout/WorkspaceBar.tsx": {
+      "original": "cc80c8aca6e95ae9ce7eea3208a64f153e8c12d14a590f0ecd7181005b4f952f",
+      "baseline": "cc80c8aca6e95ae9ce7eea3208a64f153e8c12d14a590f0ecd7181005b4f952f",
+      "historical": "cc80c8aca6e95ae9ce7eea3208a64f153e8c12d14a590f0ecd7181005b4f952f",
+      "current": "cc80c8aca6e95ae9ce7eea3208a64f153e8c12d14a590f0ecd7181005b4f952f"
+    },
+    "web/src/features/session/SessionView.tsx": {
+      "original": "c6cbf2734fa709f8ae81f05ee82b681e6f504a0f60d99d15c67405636c20b1b7",
+      "baseline": "b9afd80ef49dc47e52320e0df9f9a1b6c5b4fe37dd7c2a444f7af07f80613027",
+      "historical": "b9afd80ef49dc47e52320e0df9f9a1b6c5b4fe37dd7c2a444f7af07f80613027",
+      "current": "b9afd80ef49dc47e52320e0df9f9a1b6c5b4fe37dd7c2a444f7af07f80613027"
+    },
+    "web/src/features/settings/GeneralSettings.tsx": {
+      "original": "2bdde04d8bcde3bbda42be05934b578b123b1c8a3524078a0293b7ebbce6c5e8",
+      "baseline": "d92233fe52be443b3414a44a84e4a064fa907f01f932816b0e442e7da857d15d",
+      "historical": "d92233fe52be443b3414a44a84e4a064fa907f01f932816b0e442e7da857d15d",
+      "current": "d92233fe52be443b3414a44a84e4a064fa907f01f932816b0e442e7da857d15d"
+    },
+    "web/src/features/settings/SettingsPage.tsx": {
+      "original": "0542787303b420f30bcd7a7fca3c59861bc5c8bd9215a5763f20ec0e8cb8906e",
+      "baseline": "40900be0f74a2c8de092f8ae1da004873b61c05de119bec68462e6a501bc7d61",
+      "historical": "40900be0f74a2c8de092f8ae1da004873b61c05de119bec68462e6a501bc7d61",
+      "current": "40900be0f74a2c8de092f8ae1da004873b61c05de119bec68462e6a501bc7d61"
+    },
+    "web/src/features/settings/Themes.tsx": {
+      "original": "2a17f14277e75234143daf160e4a37e2ae5dffc4d772c58e48348f498f43674d",
+      "baseline": "2a17f14277e75234143daf160e4a37e2ae5dffc4d772c58e48348f498f43674d",
+      "historical": "2a17f14277e75234143daf160e4a37e2ae5dffc4d772c58e48348f498f43674d",
+      "current": "2a17f14277e75234143daf160e4a37e2ae5dffc4d772c58e48348f498f43674d"
+    },
+    "web/src/features/settings/kit.tsx": {
+      "original": "f6aa9ce57c4ae6adcb74f9e17dbe699c79f28bc99dc2cbc5c8ad34af57f43d0c",
+      "baseline": "f6aa9ce57c4ae6adcb74f9e17dbe699c79f28bc99dc2cbc5c8ad34af57f43d0c",
+      "historical": "f6aa9ce57c4ae6adcb74f9e17dbe699c79f28bc99dc2cbc5c8ad34af57f43d0c",
+      "current": "f6aa9ce57c4ae6adcb74f9e17dbe699c79f28bc99dc2cbc5c8ad34af57f43d0c"
+    },
+    "web/src/features/spaces/ProjectSessions.tsx": {
+      "original": "2a09862ddf654b89412c49727cf33365b0cba459453e060c9c016afbb034cf1b",
+      "baseline": "2a09862ddf654b89412c49727cf33365b0cba459453e060c9c016afbb034cf1b",
+      "historical": "2a09862ddf654b89412c49727cf33365b0cba459453e060c9c016afbb034cf1b",
+      "current": "69af0f3f88a7fed0efba020ea17dff8e202f317cdead4dbe5134ef5600ba7a81"
+    },
+    "web/src/features/spaces/ProjectsPage.tsx": {
+      "original": "053e0326f46f442bbec78ddbe52bd33b89080b00bc3c0d9e29a82192a4907ef6",
+      "baseline": "11369834cad52eb9b7cb91e3ead5468edd295ab96deec15b4a8712f5cfdff5bd",
+      "historical": "11369834cad52eb9b7cb91e3ead5468edd295ab96deec15b4a8712f5cfdff5bd",
+      "current": "4160e67a86aa6e8ab12135e6b234ab98ae2bde25533aeb67bc4bdd097a1240a7"
+    },
+    "web/src/features/spaces/RecentFiles.tsx": {
+      "original": "d72b9cee319f8776c063eee067f957afd9d8d16f8e18a49a559a1f5361d53822",
+      "baseline": "d72b9cee319f8776c063eee067f957afd9d8d16f8e18a49a559a1f5361d53822",
+      "historical": "d72b9cee319f8776c063eee067f957afd9d8d16f8e18a49a559a1f5361d53822",
+      "current": "d72b9cee319f8776c063eee067f957afd9d8d16f8e18a49a559a1f5361d53822"
+    },
+    "web/src/features/spaces/SpaceFiles.tsx": {
+      "original": "6e6b5a901305304aa3d39bd120dd2758aab106aba2999976fcd771ae25384790",
+      "baseline": "6e6b5a901305304aa3d39bd120dd2758aab106aba2999976fcd771ae25384790",
+      "historical": "6e6b5a901305304aa3d39bd120dd2758aab106aba2999976fcd771ae25384790",
+      "current": "6e6b5a901305304aa3d39bd120dd2758aab106aba2999976fcd771ae25384790"
+    },
+    "web/src/features/spaces/SpacePage.tsx": {
+      "original": "c810ec18f203405eb55480acdff15759a5eb694a104141d7e82f6c8db0f192bc",
+      "baseline": "62d258a1d9fe600528bc7400cf2007f4f82e3680999d777fbc61a7a8d7a70345",
+      "historical": "62d258a1d9fe600528bc7400cf2007f4f82e3680999d777fbc61a7a8d7a70345",
+      "current": "06a130b5ec7b2e53a08b60a65f94d8985326d98a49e74eda7ef6f617d65b0ceb"
+    },
+    "web/src/features/spaces/feature.tsx": {
+      "original": "96e70b0cd989244116d52fb04f7ae4dfab4e28e628540d5ae2bc264681437f37",
+      "baseline": "96e70b0cd989244116d52fb04f7ae4dfab4e28e628540d5ae2bc264681437f37",
+      "historical": "96e70b0cd989244116d52fb04f7ae4dfab4e28e628540d5ae2bc264681437f37",
+      "current": "96e70b0cd989244116d52fb04f7ae4dfab4e28e628540d5ae2bc264681437f37"
+    },
+    "web/src/features/usage/UsageOverview.tsx": {
+      "original": "b9ad642e8604e24d35298812e00b458dac35d0661e18c71672e01282565c57cd",
+      "baseline": "65c178b8acc79289cf33dc1c348c513d7a74780bcb7a547d30faab8d0f26c9fb",
+      "historical": "65c178b8acc79289cf33dc1c348c513d7a74780bcb7a547d30faab8d0f26c9fb",
+      "current": "65c178b8acc79289cf33dc1c348c513d7a74780bcb7a547d30faab8d0f26c9fb"
+    }
+  },
+  "currentHistoricalMatches": 55,
+  "findings": [
+    {
+      "kind": "verified-feature-gap",
+      "location": "Projects recent and project session lists",
+      "before": "Five generated rows appeared as separate recent entries, including a manual child, internal review and command helper. The project-page baseline did not wait for completed session rows, so that page is not claimed as before-state proof.",
+      "fix": "Reuse the sidebar hierarchy and ChildNest; limit roots after grouping; count reachable visible conversations; preserve archived project history.",
+      "after": "Actual packaged WebKit at 1280 and 334 widths shows parent/manual roots, expands/collapses/reopens the child, hides helper rows and opens the child without starting a provider."
+    }
+  ],
+  "securityReview": [
+    "No confirmed new application security defect in the original changes.",
+    "Scoped/nonadministrator rails and private browser pages remain permission-gated. Browser Ask/Do use explicit requests rather than search suggestions; navigation resets pending actions.",
+    "Git retains backend authorization and index-independent selection. Repository identity resets selection state; shortcuts guard composition/repeat.",
+    "Inbox request identity includes machine/group, stale fetches cannot overwrite newer feeds, history remains read-only and vanished cards do not imply approval. Existing approval components retain their boundaries."
+  ],
+  "validation": {
+    "mappedCheck": "types and 38 affected suites pass",
+    "mappedCheckLog": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/project-parent-b65c0b11/scoped-check.log",
+    "guideCheck": "types and guide/tree suites pass",
+    "vectors": "1353 shipped vectors, no missing or changed text",
+    "package": "clean source identity, corresponding source, server/web hashes, production React, strict ad-hoc signature, arm64, 244 native license records with no missing text",
+    "nativeProjects": [
+      "projects-wide.json",
+      "projects-narrow.json"
+    ],
+    "nativeCore": "workspace.json",
+    "liveBackendUnchanged": true,
+    "generatedDataOnly": true
+  },
+  "assets": {
+    "newLabels": 31,
+    "languagesStructuralChecks": 7,
+    "guideStructures": 56,
+    "imagesDecoded": 64,
+    "imagesViewed": [
+      "files-git-commit",
+      "inbox",
+      "app"
+    ],
+    "vectorsAdded": 17,
+    "vectorsRemoved": 17,
+    "modelUnchanged": true,
+    "evidence": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/project-parent-b65c0b11/assets.json",
+    "semanticTranslationAcceptanceComplete": false
+  },
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/project-parent-b65c0b11",
+  "archiveChecksums": {
+    "source-proof.json": "6078cbae5a53eda5709317480646b5fb10609cf16a095628e384594cce5cbbae",
+    "build-proof.json": "c40f06f9c3ede9b9aed769fad74c824d623be16e34cef75502dde8f65fa85a99",
+    "build.log": "ddcce2644b6b408654c746668c9dcf517f7daf5e8c193fe7ff1262824b5f6a79",
+    "projects-before.json": "d2219bd65d7270b420b1a4fc0b4609844c3a9ad8106eedf558b7599124e4100a",
+    "projects-wide.json": "fc2fe5a8a910c84e36a22b3908ea06f261568bcb7a64424d7763fe8f1d27e3a9",
+    "projects-narrow.json": "6e4bb70c5371f1725f41e4ac7214f56b633123d34455306197eb31f1548ef229",
+    "workspace.json": "981afb6d4613729c39c5f10e05780927222fca3d58ee2946b3f60c95e5698940",
+    "scoped-check.log": "8eacea5ab06c466f6d3f3db59de540fa5916309876961a929b1d9d38efdffa39",
+    "guide-check.log": "539f60899a066b187ac3c872a511d5a10087e431496d9840dda5790f5a9894ab",
+    "vectors.log": "32b840550254a9dad51b08faffe9a51f17ad4840bb6376a8e757cfca3d9ec759",
+    "original-code.patch": "45cdf7a3e2794096fea240460cb3f5da627b8b5a33c48518aecc38c3807594e9",
+    "original-English.patch": "c40c3f909a900c1de6386d8f7ec4184b044f53a0a0d3734285cc67f319bc4d12",
+    "assets.json": "81f3c65ff34cf39a1b1ec1f8d074e1018bd2ba35364ef1e4b197f3361d23406a"
+  },
+  "remaining": [
+    "Current full default regression; prior 792-suite Linux proof predates this source.",
+    "Expanded visible, physical-input, platform, provider, Git/Inbox and browser parity acceptance; project guide screenshots still need refresh.",
+    "Distribution signing/notarization, real recovery and idle-review handoff. Hidden native fixtures do not prove physical input or screenshot appearance."
+  ],
+  "runtimeCommitReviewsRemaining": 0,
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "installationAuthorized": false
+}

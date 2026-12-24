@@ -1476,9 +1476,11 @@
         "web/src/i18n/strings.json",
         "web/src/i18n/zh.json"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "adapt",
+      "evidence": [
+        "docs/audits/upstream-eight-workspaces-review.json"
+      ],
+      "reason": "Retain the shared eight-workspace navigation, scoped search, explicit browser actions, Git selections and permission-aware inbox. Adapt project session lists to build parent trees before limiting roots, hide internal helpers and retain expandable manual child tasks."
     },
     {
       "commit": "31fe6ecf748be4e2c6639a7a87a28aa60502e63e",
@@ -2774,5 +2776,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 1
+  "runtimeCommitReviewsRemaining": 0
 }
