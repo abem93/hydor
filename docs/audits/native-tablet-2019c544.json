@@ -1,0 +1,120 @@
+{
+  "packageSource": "2019c544cb3be0610dca240de9a88c81be86d23d",
+  "checkout": "b8222d5856bfa41c9ef43dfc40bf7f3352f828d0",
+  "onlyDocumentationChangedSincePackage": true,
+  "cases": [
+    {
+      "width": 834,
+      "height": 768,
+      "exit": 0,
+      "log": "/tmp/hydor-tablet-native-0suu3xxi/834x768/run.log",
+      "result": {
+        "browserLayout": true,
+        "compactResize": true,
+        "composerVisible": true,
+        "done": true,
+        "heightPersistence": true,
+        "nativeMediaPolicy": {
+          "cameraDenied": true,
+          "fixture": true,
+          "microphoneDenied": true
+        },
+        "nativePrint": {
+          "fixture": true,
+          "nativePrintRequests": 0,
+          "validated": 0
+        },
+        "nativeTray": {
+          "actionsWithoutSideEffects": true,
+          "fixture": true,
+          "iconInstalled": false
+        },
+        "ok": true,
+        "resize": {
+          "after": 515.1875,
+          "before": 331.1875,
+          "conversation": 220.8125
+        },
+        "terminalId": "tmy1as5fkan",
+        "terminalReattach": true,
+        "terminalWorktree": true,
+        "viewport": {
+          "height": 736,
+          "width": 834
+        }
+      },
+      "nativeProof": "/private/tmp/hydor-native-workspace-KydRqg/proof.json"
+    },
+    {
+      "width": 999,
+      "height": 570,
+      "exit": 0,
+      "log": "/tmp/hydor-tablet-native-0suu3xxi/999x570/run.log",
+      "result": {
+        "browserLayout": true,
+        "compactResize": true,
+        "composerVisible": true,
+        "done": true,
+        "heightPersistence": true,
+        "nativeMediaPolicy": {
+          "cameraDenied": true,
+          "fixture": true,
+          "microphoneDenied": true
+        },
+        "nativePrint": {
+          "fixture": true,
+          "nativePrintRequests": 0,
+          "validated": 0
+        },
+        "nativeTray": {
+          "actionsWithoutSideEffects": true,
+          "fixture": true,
+          "iconInstalled": false
+        },
+        "ok": true,
+        "resize": {
+          "after": 358,
+          "before": 242.09375,
+          "conversation": 180
+        },
+        "terminalId": "tmy1as9mhyi",
+        "terminalReattach": true,
+        "terminalWorktree": true,
+        "viewport": {
+          "height": 538,
+          "width": 999
+        }
+      },
+      "nativeProof": "/private/tmp/hydor-native-workspace-LaXXuK/proof.json"
+    }
+  ],
+  "realDataUsed": false,
+  "realKeychainUsed": false,
+  "physicalDeviceAcceptance": false,
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/tablet-2019c544",
+  "evidenceSha256": {
+    "console-state.json": "212a50a3c313fde910bdca351f205cab3cbc7c9cb107f81d0c833e3120f36595",
+    "834x768.log": "7041b3d803eee832698733d10076f79c8f7314d27ffc5fccae76f3f60a555a16",
+    "834x768.json": "4ac9ee3eac96d43de9ed1a20fcc13d3d608cb115cb9f9f09bd4feb512fe85720",
+    "driver.py": "3860d2906fc7ca1ccc906cc845ef9be3ab4427e8bf5e6c5d6fe4c9fa0bc7f301",
+    "999x570.log": "4b21403a6ebfd3bd24a1126600ff5062fb0a256928a6b52bf1a30bcf2c71951e",
+    "999x570.json": "60c2598f84de3044472510fd441728911537bb3cb90a29c502c40ec8079312be",
+    "proof.json": "906ed2a066b5084eec12011835360047d030443227d69534e1930eceac3237b9"
+  },
+  "currentConsoleState": {
+    "displayActive": "0",
+    "displayAsleep": "1",
+    "displayOnline": "1",
+    "loginDone": true,
+    "onConsole": true,
+    "screenLocked": true,
+    "readOnly": true,
+    "displayWoken": false,
+    "screenshotsTaken": false
+  },
+  "packageArchive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/package-verifier-2019c544",
+  "actualViewportExcludesNativeTitleBar": true,
+  "hiddenNativeWindows": true,
+  "physicalIPadStageManagerOrExternalMonitorTested": false,
+  "installReady": false
+}
