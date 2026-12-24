@@ -1,0 +1,102 @@
+{
+  "sourceCommit": "4ced0e2686425d3b1b60b10930b5238aaaf25134",
+  "packagedRuntimeCommit": "da8f6d99c81990ba9459f980db4d6b321766d8ce",
+  "runtimeSourceIdentical": true,
+  "onlyDifferencesSincePackage": [
+    "docs/audits/native-flat-files-da8f6d99.json",
+    "docs/audits/workstation-plan.md",
+    "docs/fork-updates.md",
+    "tauri-client/PARITY.md"
+  ],
+  "status": "complete-default-linux-regression-passed",
+  "build": "passed",
+  "typecheck": "passed",
+  "suiteCounts": {
+    "passed": 808,
+    "total": 808
+  },
+  "summary": "808 of 808 passed; not run here (--all runs them): selftest.ts (a browser and the network), windows-test.ts (Windows), x11-test.ts (an X display), selftest.ts (the network), desktop-test.ts (the desktop app built (desktop/)), live-test.ts (a test mail server (GreenMail; see the file)), pagechecks-proof-test.ts (a Chromium and the network (the real apps in server/webapps/fixtures/apps, one of which installs its packages)), pagechecks-test.ts (a Chromium (some minutes; ports 4700 to 4709)), launch-proof-test.ts (Docker with privileged containers, the network and HYDOR_LAUNCH_PROOF=1), server-proof-test.ts (Docker with privileged containers, a Chromium, the network and HYDOR_SERVER_PROOF=1), walk-test.ts (a Chromium, HOME and DATA_DIR in scratch folders, ports 4760 to 4768 (with HYDOR_WALK_SERVER=1, Docker too)), codex-live-test.ts (a locally installed Codex CLI and local loopback networking)",
+  "optionalNotRun": [
+    {
+      "test": "server/wiki/session/codex-live-test.ts",
+      "needs": "a locally installed Codex CLI and local loopback networking"
+    },
+    {
+      "test": "server/browser/selftest.ts",
+      "needs": "a browser and the network"
+    },
+    {
+      "test": "server/connections/selftest.ts",
+      "needs": "the network"
+    },
+    {
+      "test": "server/computer/windows-test.ts",
+      "needs": "Windows"
+    },
+    {
+      "test": "server/computer/x11-test.ts",
+      "needs": "an X display"
+    },
+    {
+      "test": "server/desktop-test.ts",
+      "needs": "the desktop app built (desktop/)"
+    },
+    {
+      "test": "server/webapps/pagechecks/pagechecks-test.ts",
+      "needs": "a Chromium (some minutes; ports 4700 to 4709)"
+    },
+    {
+      "test": "server/webapps/pagechecks/pagechecks-proof-test.ts",
+      "needs": "a Chromium and the network (the real apps in server/webapps/fixtures/apps, one of which installs its packages)"
+    },
+    {
+      "test": "server/mail/live-test.ts",
+      "needs": "a test mail server (GreenMail; see the file)"
+    },
+    {
+      "test": "server/webapps/server-proof-test.ts",
+      "needs": "Docker with privileged containers, a Chromium, the network and HYDOR_SERVER_PROOF=1"
+    },
+    {
+      "test": "server/webapps/remote/launch-proof-test.ts",
+      "needs": "Docker with privileged containers, the network and HYDOR_LAUNCH_PROOF=1"
+    },
+    {
+      "test": "server/webapps/walk-test.ts",
+      "needs": "a Chromium, HOME and DATA_DIR in scratch folders, ports 4760 to 4768 (with HYDOR_WALK_SERVER=1, Docker too)"
+    }
+  ],
+  "metadataCaveat": "Raw guest prescribedExclusions is empty because its observer filtered literal NEEDS. The exact terminal summary and source runner confirm the twelve optional exclusions enumerated here; execution was not changed.",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/flat-files-da8f6d99/linux-complete-4ced0e26",
+  "isolation": {
+    "userId": 1000,
+    "macFilesystemMounts": false,
+    "ipDefaultRouteAbsent": true,
+    "cgroupReadOnly": true,
+    "realDataCopied": false,
+    "gpuDisabled": true,
+    "privateHomeDataAndProfiles": true,
+    "driverRestored": true,
+    "ownedVMStopped": true
+  },
+  "notVerified": [
+    "Optional browser/network/display/Windows/Docker/live-provider suites",
+    "Visible/physical Mac, iPad, Stage Manager or external-display acceptance",
+    "Current npm advisory clearance",
+    "Real recovery import, cold data backup and idle handoff"
+  ],
+  "installReady": false,
+  "evidenceSha256": {
+    "start.log": "d962ec3aa2e08d9ee331458ad453b69f7c00f87d5e95b8916bcc542af6482aef",
+    "run.log": "b05e4cb52a83f6167a560c1363431d739f865b506fb1d33a068681a8f1f0ff1f",
+    "guest-proof.json": "f6582bb4a14397481de14e30febc4f30c16d50ef86b417c1b8c7e1f4fed5ec17",
+    "console-readiness.json": "e2ba3b8d1f997ed4d9f16bc72a212505954db8781c457fefb91f52e2810a033e",
+    "containment.log": "705f835cb3a1c6e5a2b595a3793feda8856d3ef1bf0ace17d78f6d7646dc408b",
+    "guest-run.log": "a03f74c7dfebea8ad0365372568b57254d22ffcdd3905afb08f9508582536b9b",
+    "source-stage.log": "53f8bbd19df908c8585ef3314d26fd5770ef1c8f3c1f7a3cd518210742167c35",
+    "host-driver.py": "f496a93fdd5d92061d24b26a3880b49f9114d860df2dbc384be006277673acae",
+    "stop.log": "914c6cdc407b21b9e57edb6a0932b5af5047c793b087a1f844435fcba95fab62",
+    "guest-driver.py": "faf25756f0d9842362998c048fd7d86eb3415bb3a776ecbf9fa2cb27eed1c60a",
+    "proof.json": "922207d2de3fc1f4f9793c5dc99097a44d93dee442cc3ba8ed6057370c3424e4"
+  }
+}
