@@ -1,0 +1,150 @@
+{
+  "sourceCommit": "2019c544cb3be0610dca240de9a88c81be86d23d",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/package-verifier-2019c544",
+  "packageVerification": {
+    "sourceCommit": "2019c544cb3be0610dca240de9a88c81be86d23d",
+    "sourceArchiveSha256": "17ff61e84fa38d3391d704ec0d321d962a342fc9342f7a27fc1b86f3f40f455f",
+    "criticalHashes": 16,
+    "sourceFilesMatched": 7476,
+    "macMetadataFiles": 7476,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 620,
+    "agentToolFilesMatched": 36,
+    "productionReact": true,
+    "strictSignature": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "packageLaunched": false,
+    "liveHandoffPerformed": false
+  },
+  "generatedVerifierNegativeCases": [
+    {
+      "optimized": false,
+      "exit": 1,
+      "outsideFileRefused": true
+    },
+    {
+      "optimized": true,
+      "exit": 1,
+      "outsideFileRefused": true
+    }
+  ],
+  "regression": {
+    "sourceCommit": "1b9bd3d05bc048d80c305bdfd8e3d4c5a6d31b71",
+    "passed": 800,
+    "total": 800,
+    "excludedEnvironmentSuites": 12,
+    "sourceCleanBeforeAndAfter": true,
+    "realDataCopied": false
+  },
+  "nativeAcceptance": {
+    "sourceCommit": "1b9bd3d05bc048d80c305bdfd8e3d4c5a6d31b71",
+    "allThreeCasesPassed": true,
+    "hiddenOverridePassed": true,
+    "visibleSystemPassed": false,
+    "visibleBlocker": "Mac console locked and display asleep; genuine WebKit visibility remains hidden",
+    "proof": {
+      "sourceCommit": "1b9bd3d05bc048d80c305bdfd8e3d4c5a6d31b71",
+      "cases": [
+        {
+          "case": "corresponding-source",
+          "exit": 0,
+          "log": "/tmp/hydor-passkey-package-acceptance-04v0xevp/corresponding-source/run.log"
+        },
+        {
+          "case": "personal-browser",
+          "exit": 0,
+          "log": "/tmp/hydor-passkey-package-acceptance-04v0xevp/personal-browser/run.log"
+        },
+        {
+          "case": "workspace",
+          "exit": 0,
+          "log": "/tmp/hydor-passkey-package-acceptance-04v0xevp/workspace/run.log"
+        }
+      ],
+      "generatedDataOnly": true,
+      "realKeychainAccessed": false,
+      "installedAppModified": false,
+      "realHandoff": false
+    }
+  },
+  "changesSinceTestedSource": [
+    ".github/workflows/tauri-candidate.yml",
+    "README.md",
+    "docs/fork-updates.md",
+    "tauri-client/README.md",
+    "tauri-client/scripts/verify-macos-package.py"
+  ],
+  "applicationRuntimeUnchangedSinceTestedSource": true,
+  "installReady": false,
+  "liveHandoff": false,
+  "originalAppModified": false,
+  "remainingGates": [
+    "Awake unlocked physical macOS acceptance and remaining platform/provider matrix",
+    "Approved npm advisory metadata upload",
+    "Human complete vault recovery import",
+    "Consistent cold data backup and verified idle-review handoff"
+  ],
+  "evidenceSha256": {
+    "package-negative.log": "27d1f613d2e071ab89ed08f284d89b2df2fb099a740aef08b75c0790d35f0779",
+    "console-display-state.log": "64de299db248fc63ba16a02f635b57f16a66bb32dbbe7327f84514e78fba9c4a",
+    "linux-bootstrap-restored.log": "08f8a41b5bbe0f09c8de07a4e9ccde80d56652b1e1e8431552c49558b3be5ee3",
+    "corresponding-source.log": "2f74e0be784b552e459f2a77144f6499717f094a6b7f3ec9da2778bf0806c291",
+    "workspace.json": "2ceb95d35ff17765d798ce98e00c6cbc9141800c7e278d90ec4f1dcf2aedc768",
+    "linux-host-proof.json": "9ebae44fec40d583f54e248b83327b2a17043a0a9d2346d0f01d2c720d11e684",
+    "linux-full-run.log": "6326b8652ace4049746cdfba65070820c77fbb1d826aea8cebe0f237fab1b5ec",
+    "linux-full-proof.json": "17deed4db634fc823eba7cee1076f09fa00ab69085ad53432f6bfaaebc3acf36",
+    "original-installation.json": "e109e5867fe948fd5511707eaca07bf7c87a456c1502b4612e3f88ee14c575f0",
+    "affected-check.log": "791e92602af5259cd8acd5a7485566d1890d1b0930b9fb402ba8671ffcc9f6c4",
+    "workspace.log": "769617af25c5e01cd4c1fb463ebc6b2018fef9f71a32e912362985bac338b159",
+    "package-verification.json": "1456e36d6095de9976f669f3af5ff60e57e466d799ecccae291be0c0a1fc63ed",
+    "package-positive.log": "cb0764ca5524e0181e94041069bebeb8ecc1b3a687f790c669d220d89290f610",
+    "personal-browser.json": "fae7887e196ede61382416222eb52019230ef9db02af7b38d95b3df9f613bd96",
+    "package-optimized-negative.log": "27d1f613d2e071ab89ed08f284d89b2df2fb099a740aef08b75c0790d35f0779",
+    "build-proof.json": "befbea590e043c3505f8f0ed3ec29540f409ab70104577ec4e6a8551abda64d9",
+    "hidden-control.json": "df0fad65c139748211e1ea4c5a4d7c6aab98aeb269b44c48a01250f7838f6304",
+    "native-acceptance.json": "28b20c0558924c1bd0722bf58852da4c8474598bd0e7e48fe4751f2c1347409d",
+    "visible-environment-blocked.json": "b57ae12aeac9297b707951bd09957cfe410590d898938400353fd15f8a2ff90d",
+    "status.json": "862f609c7441e2cd664807794a5c099ad313a99d26e4a1c473d0b2bcae5a5726",
+    "personal-browser.log": "04574cbcc30be69b8b6228693225f84acdf4c51e2f77e1e7ec4d5fa7b91aa364",
+    "build.log": "82f0955f40660bec061f318fe169282f911a2505444c0bb09578da2053f60642"
+  },
+  "originalInstallation": {
+    "installedVersion": "0.162.0",
+    "bundleIdentifier": "com.hydor.app",
+    "strictSignatureValid": true,
+    "codeResourcesUnchanged": true,
+    "installedWebIndexUnchanged": true,
+    "backendListenerPresent": false,
+    "servedAssetsVerified": false,
+    "reason": "No installed app was launched or restarted for this check.",
+    "appDataOrProfilesOpened": false,
+    "keychainAccessed": false,
+    "originalAppModified": false
+  },
+  "linuxContainment": {
+    "sourceCommit": "1b9bd3d05bc048d80c305bdfd8e3d4c5a6d31b71",
+    "diagnosticOnly": false,
+    "sourceModified": false,
+    "exit": 0,
+    "testsRequested": "entire default suite; prescribed NEEDS exclusions remain",
+    "hostFilesystemMounts": false,
+    "ipDefaultRouteAbsent": true,
+    "unixBrokerIsolationNotInferredFromRouting": true,
+    "userId": 1000,
+    "realDataCopied": false,
+    "node": "v22.23.4",
+    "log": "/tmp/hydor-qa-disk/hydor-full-visible-2ipj6tf1/run.log"
+  }
+}
