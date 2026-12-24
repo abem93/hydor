@@ -942,6 +942,8 @@ Klicke auf **System** und dann auf **Terminal** oder gehe zu [Terminal](/termina
 
 ![Die Terminal-Seite mit zwei Shell-Tabs und der Ausgabe von Git-Befehlen im ausgewählten Tab](images/files-git-terminal.webp)
 
+Shell-Tabs und ihre Namen bleiben auch verfügbar, wenn dein Computer kein UTF-8-Gebietsschema verwendet.
+
 - Jedes Terminal ist ein Tab, benannt nach seinem Ordner und dem darin laufenden Programm. **Neues Terminal** (+) öffnet ein weiteres, ebenfalls in deinem Home-Ordner.
 - Wenn du zu einem Tab zurückwechselst, findest du dort das Arbeitsverzeichnis, den Befehlsverlauf, die Ausgabe und den angefangenen Befehl dieser Shell wieder. Bei vielen offenen Tabs kannst du durch die Tableiste scrollen. **Neues Terminal** bleibt erreichbar.
 - Doppelklicke auf einen Tab, um ihn umzubenennen, oder setze den Fokus auf den Tab und drücke F2. Mit der Eingabetaste (Enter) speicherst du den Namen, mit Esc brichst du ab.

@@ -459,7 +459,7 @@ On a Mac, the app puts the command on your PATH by itself.
 - [System](docs/guide/19-files-git.md#the-overview) shows which sessions are using the computer. Find a terminal
   or local web app, and open a resource chart to see what’s keeping the machine busy.
 - [Terminal](docs/guide/19-files-git.md#use-the-terminal) keeps independent shell tabs on the full page and
-  in the bottom panel. Rename tabs with F2 and switch between them with the arrow keys.
+  in the bottom panel. Rename tabs with F2 and switch between them with the arrow keys. Shell tabs remain listed on hosts without a UTF-8 locale.
 - Open [Files](docs/guide/19-files-git.md#browse-a-folder) below Sessions on the rail to keep folders open in tabs, press Space to preview
   a file and choose **New session** to give an agent the files and folders you picked.
 - **Everything you keep is in the files of its project**: a project's details (from the sidebar) have a **Files** tab

@@ -942,6 +942,8 @@ Clique em **Sistema** e depois em **Terminal**, ou vá para [Terminal](/terminal
 
 ![A página Terminal com duas abas de shell e a saída de comandos do Git na aba selecionada](images/files-git-terminal.webp)
 
+As abas do terminal e seus nomes continuam disponíveis mesmo quando seu computador não usa uma configuração regional UTF-8.
+
 - Cada terminal é uma aba, nomeada segundo a pasta e o programa que está rodando nela. **Novo terminal** (+) abre outro, também na sua pasta pessoal.
 - Ao voltar para uma aba, você encontra a pasta de trabalho do shell, o histórico de comandos, a saída e o comando que deixou pela metade. Se houver muitas abas abertas, role a barra de abas. **Novo terminal** fica sempre à vista.
 - Para renomear uma aba, clique duas vezes nela ou coloque o foco na aba e pressione F2. Pressione Enter para salvar o nome ou Escape para cancelar.

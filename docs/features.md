@@ -3383,7 +3383,7 @@ The places beside the conversation: files, Git, preview, terminals, scheduled ta
   - A screen goes to a new session as a picture, with a question.
   - **Mark up** (the pen button) picks parts of the page, draws on it and writes notes, then starts a session in the dev server's folder with the picture with the marks and each part's selector, words, HTML and source file and line.
 - **Terminal**: real shells that survive reloads and server restarts, with suggestions as you type (from your history, branches, scripts and folders, or written from a plain description) and an extra row of keys on phones.
-  - The page and bottom panel share a scrollable tab strip. Switch shells without losing output or a partly typed command. Double-click a tab or press F2 to rename it. On a focused tab, use the arrow keys, Home and End to switch or Delete to close.
+  - The page and bottom panel share a scrollable tab strip. Switch shells without losing output or a partly typed command. Double-click a tab or press F2 to rename it. Names and working folders remain intact on hosts without a UTF-8 locale. On a focused tab, use the arrow keys, Home and End to switch or Delete to close.
   - A link a program broke over several rows opens and copies whole, and a terminal the app opens for a sign-in (an MCP server's, say) comes taller.
 
 ### Scheduled tasks

@@ -942,6 +942,8 @@ Haz clic en **Sistema** y luego en **Terminal**, o ve a [Terminal](/terminal): s
 
 ![La página Terminal con dos pestañas de shell y la salida de comandos de Git en la pestaña seleccionada](images/files-git-terminal.webp)
 
+Las pestañas de terminal y sus nombres siguen disponibles aunque tu equipo no use una configuración regional UTF-8.
+
 - Cada terminal es una pestaña, con el nombre de su carpeta y del programa que se ejecuta en ella. **Nueva terminal** (+) abre otra, también en tu carpeta de inicio.
 - Cuando vuelves a una pestaña, el shell conserva su carpeta de trabajo, el historial de comandos, la salida y el comando que dejaste a medio escribir. Si tienes muchas pestañas abiertas, desplázate por la barra de pestañas. **Nueva terminal** siempre queda a la vista.
 - Para cambiar el nombre de una pestaña, haz doble clic en ella o pon el foco en la pestaña y presiona F2. Presiona Enter para guardar el nombre o Escape para cancelar.

@@ -942,6 +942,8 @@ Click **System**, then **Terminal**, or go to [Terminal](/terminal): real shells
 
 ![The Terminal page: two shell tabs and the output of git commands in the selected tab](images/files-git-terminal.webp)
 
+Shell tabs and their names remain available even when your computer does not use a UTF-8 locale.
+
 - Each terminal is a tab, named after its folder and the program running in it. **New terminal** (+) opens another, also in your home folder.
 - Switch tabs to return to a shell with its own working folder, command history, output and unfinished command. Scroll the tab strip when you have many open. **New terminal** stays in reach.
 - Double-click a tab to rename it, or focus the tab and press F2. Enter saves the name and Escape cancels.

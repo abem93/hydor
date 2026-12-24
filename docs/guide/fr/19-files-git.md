@@ -942,6 +942,8 @@ Cliquez sur **Système**, puis sur **Terminal**, ou accédez à [Terminal](/term
 
 ![La page Terminal avec deux onglets de shell et la sortie de commandes Git dans l’onglet sélectionné](images/files-git-terminal.webp)
 
+Les onglets de terminal et leurs noms restent disponibles même si votre ordinateur n’utilise pas de paramètres régionaux UTF-8.
+
 - Chaque terminal est un onglet, nommé d’après son dossier et le programme qui s’y exécute. **Nouveau terminal** (+) en ouvre un autre, également dans votre dossier personnel.
 - Quand vous revenez à un onglet, vous retrouvez le dossier de travail du shell, son historique de commandes, sa sortie et la commande que vous aviez commencé à saisir. Si vous avez beaucoup d’onglets ouverts, faites défiler la barre d’onglets. **Nouveau terminal** reste accessible.
 - Pour renommer un onglet, double-cliquez dessus ou placez le focus sur l’onglet et appuyez sur F2. Appuyez sur Entrée pour enregistrer le nom ou sur Échap pour annuler.
