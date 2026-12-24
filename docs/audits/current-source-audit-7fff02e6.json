@@ -1,0 +1,171 @@
+{
+  "sourceCommit": "7fff02e6b992012ccb1a4fa5358db993f063fceb",
+  "status": "current-source-inventory-and-bounded-secret-review-complete",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/source-audit-7fff02e6",
+  "inventory": {
+    "trackedFiles": 7683,
+    "bytesRead": 242928842,
+    "classification": {
+      "text": 6826,
+      "binary": 857
+    },
+    "modeCounts": {
+      "100644": 7639,
+      "100755": 44
+    },
+    "allBytesMatchIndexedBlobs": true,
+    "symlinks": 0,
+    "submodules": 0,
+    "unmergedEntries": 0,
+    "lexicalIndicatorRows": 1901,
+    "lexicalCategoryCounts": {
+      "filesystem-mutation": 940,
+      "network-request-or-listener": 385,
+      "shell-or-process": 440,
+      "permission-or-secret-boundary": 45,
+      "native-command-boundary": 8,
+      "dynamic-evaluation": 83
+    },
+    "lexicalIndicatorsAreNotVulnerabilityFindings": true,
+    "changedPathsSinceInitialRelease": 1639,
+    "initialRelease": "b069fdf14a75d6989e84cceca81bc53006180ed4",
+    "historicalInitialInventory": 6907
+  },
+  "lockfiles": [
+    {
+      "path": "package-lock.json",
+      "sha256": "2837ee67ed5ab9eea83bd2425c1744ddb311badd04295c46297ade99f4fe6c54",
+      "packageEntries": 714,
+      "resolvedHosts": {
+        "registry.npmjs.org": 707
+      },
+      "resolvedURLsWithUserInfo": [],
+      "installScriptPackages": [
+        {
+          "package": "node_modules/better-sqlite3",
+          "version": "13.0.3"
+        },
+        {
+          "package": "node_modules/cbor-extract",
+          "version": "2.2.3"
+        },
+        {
+          "package": "node_modules/esbuild",
+          "version": "0.28.2"
+        },
+        {
+          "package": "node_modules/fsevents",
+          "version": "2.3.3"
+        },
+        {
+          "package": "node_modules/node-pty",
+          "version": "1.1.0"
+        },
+        {
+          "package": "node_modules/protobufjs",
+          "version": "7.6.6"
+        },
+        {
+          "package": "node_modules/zeromq",
+          "version": "6.8.0"
+        }
+      ]
+    },
+    {
+      "path": "desktop/package-lock.json",
+      "sha256": "91dfa32138da5dd5bb02cccf1324240aea3f4993a4807d835d664935e2f4b434",
+      "packageEntries": 268,
+      "resolvedHosts": {
+        "registry.npmjs.org": 267
+      },
+      "resolvedURLsWithUserInfo": [],
+      "installScriptPackages": [
+        {
+          "package": "node_modules/electron-winstaller",
+          "version": "5.4.0"
+        }
+      ]
+    }
+  ],
+  "scanner": {
+    "version": "8.30.1",
+    "sha256": "00e91bbe655bd7c47753e8cfe61cb76ea1a5d7e7702fe161ee40102b46b3823b",
+    "syntheticCalibration": {
+      "detected": true,
+      "scannerReportRedacted": true,
+      "scannerDiagnosticsRedacted": true,
+      "exportPipelineUsesFixedMetadataFieldsOnly": true
+    },
+    "snapshotCandidates": 40,
+    "historyCandidates": 42,
+    "reachableCommits": 3344,
+    "snapshotMetadataDigestsVerified": 21,
+    "historyMetadataDigestsVerified": 22,
+    "priorSnapshotCodeBlocksUnchanged": 19,
+    "priorHistoryFindingIdentitiesRetained": 20,
+    "priorReviewedSource": "439f96003465b49f694047162b535d9a66a32899",
+    "changedContextReview": {
+      "path": "tauri-client/tests/password-requests.mjs",
+      "line": 11,
+      "kind": "in-process password-request broker unit fixture",
+      "sameFlaggedBlockAsPrior": true,
+      "mockChildObjectsPresent": true,
+      "fakeClockSeedPresent": true,
+      "inMemoryTransportPresent": true,
+      "factoryLoadedFromTestArgument": true,
+      "noChildProcessOrNetworkImports": true,
+      "realCredentialValidityChecked": false
+    },
+    "assessment": "No newly established credential exposure in this bounded scan. All new candidates are independently verified source-provenance hashes. Previously reviewed code/test candidates remain unchanged. No provider credential validity was tested.",
+    "nonzeroFindingExitCodesRetained": true,
+    "sourceIgnoreAndInlineAllowCommentsDisabled": true,
+    "defaultRuleAllowListsActive": true,
+    "maxTargetMegabytes": 64,
+    "maxDecodeDepth": 5,
+    "archiveTraversal": false,
+    "matchedValuesExported": false,
+    "assessmentMethod": "Immutable prior finding/block comparison, independently recomputed source digests, and manual structural review of the unit-fixture context that changed."
+  },
+  "isolation": {
+    "noDependenciesOrBuildOutputsScanned": true,
+    "noRealDataProfilesOrKeychainAccessed": true,
+    "noNetworkOrRegistryUploads": true,
+    "noPackagesInstalled": true,
+    "guestUserId": 1000,
+    "noHostFilesystemMounts": true,
+    "noIPDefaultRoute": true,
+    "cgroupReadOnly": true,
+    "driverRestored": true,
+    "ownedVMStopped": true,
+    "noAuditedRepositoryScriptsExecuted": true
+  },
+  "scopeLimits": [
+    "Selected lexical patterns and default secret rules are not full semantic or malware clearance.",
+    "Binary/media files were read and hashed; their executable/media semantics and nested archive contents were not reviewed.",
+    "This does not replace advisory scans or lifecycle-hook source review of dependencies outside the tracked tree.",
+    "Live provider, physical-device and protected-data handoff acceptance remain incomplete."
+  ],
+  "semanticSafetyCleared": false,
+  "installReady": false,
+  "evidenceSha256": {
+    "scanner-prior-state.json": "15237bd394ec93f90ae93b538fe00be3d1ae9b0a4d5553f5072a3c40baa292ae",
+    "scanner-guest.py": "0ed38e515bdb13e62ca7ca793dd3b294595ae2a4491a84b3daa36a1cdb37aa3b",
+    "inventory-driver.py": "2242253b74be082f520a0b1e1296aceb93363e47915c38d40c6ac1cfcbfc53db",
+    "scanner-source-stage.log": "9bf3de9b0180793ab4f8802eb4b40d7b9c73ce817b80192838e999f132a21dd2",
+    "inventory-dependency-metadata.json": "39dcc1c30cee261826f8fa8abc1667be92441afcb6ba744cb97da7503f9910d9",
+    "digest-assessment-driver.py": "c5a51af15f2318379fd67869cb4f60564e8b787d7816430bd4f8a564281c3054",
+    "scanner-stop.log": "8494d79fd92bd6c189fe7b7644d7d1a45e67aee49c82f55f3e86cf9a8abdab72",
+    "scanner-proof.json": "eef009ff066e0b0143e3bc8948d9e900cf56db38ec1ac6bbf98f9e945a8f187b",
+    "inventory-changes-since-initial-release.txt": "200b0a0190634d3aca05c43602297ee702cca92ea8f19c649a2e468332323433",
+    "scanner-candidate-assessment.json": "486301547e87d8f72e2abed6b41748af26ecd5cf149216a52c923da1c5df666a",
+    "scanner-stage.py": "0da9098309eff66abfa55427ce95a5ea1ceca341ecffd7003b82e27a7bb91dc1",
+    "inventory-lexical-indicators.json": "d7a1882f0764b2e6500e231d5990151a5f850a23003bd4f3a2fdfb7bdc72a903",
+    "scanner-host.py": "05553530c1166d067288d06fb615f8e3227c327681dac48869e0b313b978c15c",
+    "scanner-run.log": "1c0a6f4b1ff93b7846d43c6e94cc6ebbc177c2adc43b1ef7a6fc10dfd5c07e1c",
+    "scanner-containment.log": "b03f9f3c7801069588be05c78b476d4b09bf261c5cd907cdd4d8b3708da2203f",
+    "scanner-sanitized-guest-proof.json": "431072d90b085be6fadc3fafa3e649ab7efc102c87048f504da0ac1019acad7e",
+    "inventory-proof.json": "3a45d856ba40e24de8db71b5604b0292d1ed4d00c81409beb0417921f5801168",
+    "inventory-file-manifest.json": "065078016d5ff65aa54a073d42304c008b3e8c03ccd9c87b7a63602829abfc50",
+    "scanner-start.log": "ff493732a9b065d4418a8a234df8559ac6c0062b58bae64328f0e6c4cd049d5a"
+  }
+}
