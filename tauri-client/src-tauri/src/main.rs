@@ -11,6 +11,8 @@ mod power;
 #[cfg(not(feature = "vault-fixture"))]
 mod desktop_bridge;
 #[cfg(not(feature = "vault-fixture"))]
+mod native_links;
+#[cfg(not(feature = "vault-fixture"))]
 mod vault_ui;
 #[cfg(not(feature = "vault-fixture"))]
 mod password_ui;
@@ -185,7 +187,7 @@ fn main() {
     }
     tauri::Builder::default()
         .on_permission_request(media_permission::request)
-        .invoke_handler(tauri::generate_handler![desktop_bridge::choose_folder, desktop_bridge::full_disk_access, desktop_bridge::reveal_file, desktop_bridge::refresh_sign_in, vault_ui::vault_action, password_ui::password_action, print_ui::print_browser, desktop_bridge::open_external, desktop_bridge::stop_computer, notifications::listen_notices, notifications::notices_state, notifications::test_notice, notifications::notice_settings, quick::quick_settings, quick::quick_window])
+        .invoke_handler(tauri::generate_handler![desktop_bridge::choose_folder, desktop_bridge::full_disk_access, native_links::browser_defaults, native_links::take_open_links, desktop_bridge::reveal_file, desktop_bridge::refresh_sign_in, vault_ui::vault_action, password_ui::password_action, print_ui::print_browser, desktop_bridge::open_external, desktop_bridge::stop_computer, notifications::listen_notices, notifications::notices_state, notifications::test_notice, notifications::notice_settings, quick::quick_settings, quick::quick_window])
         .setup(|app| {
             app.manage(vault_ui::VaultUi::default());
             app.manage(password_ui::PasswordUi::default());
@@ -336,7 +338,8 @@ fn main() {
             let mut initialization = String::new();
             if let Some(url) = &target {
                 let origin = url.origin().ascii_serialization();
-                desktop_bridge::install(app, origin.clone(), bridge_fixture, scratch)?;
+                desktop_bridge::install(app, origin.clone(), bridge_fixture.clone(), scratch)?;
+                native_links::install(app, &origin, scratch, bridge_fixture)?;
                 quick::install(app, origin.clone(), managed_data.ok_or("Missing Quick ask data directory")?, scratch, quick_proof.as_ref())?;
                 #[cfg(target_os = "macos")]
                 initialization.push_str(&include_str!("desktop-bridge.js").replace("__OWNED_ORIGIN__", &origin).replace("__OWNED_PAGES__", &serde_json::to_string(notifications::paths())?));
@@ -416,6 +419,7 @@ fn main() {
                                         if let (Some(tray), Some(object)) = (tray::fixture_proof(&handle), value.as_object_mut()) { object.insert("nativeTray".into(), tray); }
                                         if let (Some(print), Some(object)) = (print_ui::fixture_proof(&handle), value.as_object_mut()) { object.insert("nativePrint".into(), print); }
                                         if let (Some(settings), Some(object)) = (desktop_bridge::fixture_proof(&handle), value.as_object_mut()) { object.insert("nativeDesktopSettings".into(), settings); }
+                                        if let (Some(links), Some(object)) = (native_links::fixture_proof(&handle), value.as_object_mut()) { object.insert("nativeLinks".into(), links); }
                                         if let Ok(bytes) = serde_json::to_vec(&value) { let _ = std::fs::write(&output, bytes); }
                                         if value["done"] == true {
                                             handle.exit(if value["ok"] == true { 0 } else { 1 });
@@ -465,6 +469,10 @@ fn main() {
             }
             #[cfg(target_os = "macos")]
             tray::install(app, scratch)?;
+            if scratch && args.iter().any(|arg| arg == "--scratch-proof") && args.iter().any(|arg| arg == "--scratch-script") {
+                let pages=args.windows(2).filter(|pair|pair[0]=="--scratch-open-url").map(|pair|pair[1].clone()).collect::<Vec<_>>();
+                native_links::seed_fixture(app.handle(), &pages)?;
+            } else if !scratch { native_links::initial(app.handle(), &args); }
             if !args.iter().any(|arg| arg == "--hidden") && (!scratch || proof_visible) { window.show()?; }
             Ok(())
         })
@@ -481,6 +489,8 @@ fn main() {
         .build(tauri::generate_context!())
         .expect("Could not start Hydor Tauri")
         .run(|app, event| {
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Opened { urls } = &event { native_links::opened(app, urls); }
             #[cfg(target_os = "macos")]
             if let tauri::RunEvent::Reopen { has_visible_windows: false, .. } = event {
                 if let Some(window) = app.get_webview_window("hydor") {

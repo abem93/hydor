@@ -111,6 +111,7 @@ try {
  const result = fs.existsSync(proof) ? JSON.parse(fs.readFileSync(proof, 'utf8')) : null;
  assert.equal(exit, 0, JSON.stringify(result)); assert.equal(result?.ok, true, 'Native WebKit proof missing');
  assert.deepEqual(result.nativeMediaPolicy,{fixture:true,microphoneDenied:true,cameraDenied:true},'Actual scratch media adapter refuses capture');
+ assert.deepEqual(result.nativeLinks,{fixture:true,defaultReads:0,defaultRequests:0,received:0},'Scratch never queries or changes the OS default browser');
  assert.deepEqual(result.nativeDesktopSettings,{fixture:true,fullDiskRequests:0},'Scratch never opens Full Disk Access settings');
  assert.deepEqual(result.nativeTray,{fixture:true,iconInstalled:false,actionsWithoutSideEffects:true},'All native menu actions stay free of OS side effects in scratch');
  assert.equal(livePid(), before, 'Live backend PID changed');

@@ -1638,6 +1638,8 @@ Was noch nicht angezeigt wird, wartet, bis es an der Reihe ist, und kommt wieder
 
 Sobald Hydor dein Standardbrowser ist, holt ein Link, den du in einer Mail, einem Chat oder einer anderen App anklickst, das Hydor-Fenster nach vorn und öffnet die Seite in einem neuen Tab der Seite **Browser**.
 
+In **Hydor Tauri** auf einem Mac bittet **Als Standard festlegen** macOS, diese Kopie der App auszuwählen. Bestätige die Auswahl im Systemdialog.
+
 - Es ist nie ein privater Tab, und von außen werden nur Webadressen (http und https) und deine eigenen .html-Dateien geöffnet: Andere Arten von Links, etwa `javascript:` oder `data:`, werden verworfen.
 - Es funktioniert, wenn Hydor läuft, wenn es in die Menüleiste oder den Tray geschlossen ist und wenn es nicht läuft (der Link startet es).
 - Links in Hydors eigenen Seiten, die aus der App hinausführen, öffnen sich auf dieselbe Weise, sodass nichts über das System hin und zurück springt.
@@ -2211,3 +2213,4 @@ Die Spalten in Browser und Dateien öffnen sich ohne Einschieben, während die A
 
 - Warum öffnet sich die Fragen-Spalte ohne Animation, wenn ich zur App zurückkehre?
 - “Startet der Browser im Workstation-Build, bevor ich ihn öffne?”
+- „Hilf mir, Hydor Tauri zum Standardbrowser meines Macs zu machen.“ (Den Systemdialog bestätigst du selbst.)

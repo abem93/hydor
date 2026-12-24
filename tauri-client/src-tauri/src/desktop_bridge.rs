@@ -202,6 +202,7 @@ pub fn signed_in(app: &tauri::AppHandle, ready: bool) -> bool {
     #[cfg(target_os = "macos")] crate::tray::backend(app, ready);
     if let Some(state) = app.try_state::<DesktopBridge>() {
         state.serving.store(ready, Ordering::Release);
+        if ready { crate::native_links::ready(app); }
         if let Ok(mut waiting) = state.signing_in.lock() {
             let requested = !waiting.is_empty();
             for (_, reply) in waiting.drain() { let _ = reply.send(ready); }

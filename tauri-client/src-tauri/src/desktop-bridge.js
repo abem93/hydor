@@ -6,6 +6,29 @@
   if (!ownNotice() || !window.__TAURI_INTERNALS__?.invoke) return;
   const invoke = (name, args) => own() ? window.__TAURI_INTERNALS__.invoke(name, args) : Promise.reject(new Error('This page belongs to another machine or shared context'));
   const invokeNotice = (name, args) => ownNotice() ? window.__TAURI_INTERNALS__.invoke(name, args) : Promise.reject(new Error('This page belongs to another machine or shared context'));
+  let linkBusy = false, linkAgain = false;
+  const linkHandlers = new Set();
+  const pullLinks = async () => {
+    if (!own() || !linkHandlers.size) return;
+    if (linkBusy) { linkAgain = true; return; }
+    linkBusy = true;
+    try {
+      do {
+        linkAgain = false;
+        const urls = await invoke('take_open_links', {});
+        if (!own() || !linkHandlers.size) return;
+        if (Array.isArray(urls)) for (const url of urls) if (typeof url === 'string') for (const fn of linkHandlers) { try { fn(url); } catch {} }
+      } while (linkAgain && own() && linkHandlers.size);
+    } catch {} finally { linkBusy = false; }
+  };
+  const openLink = fn => {
+    if (!own() || typeof fn !== 'function') return () => {};
+    if (linkHandlers.size >= 16) throw Error('Too many incoming-link listeners');
+    linkHandlers.add(fn); void pullLinks();
+    return () => linkHandlers.delete(fn);
+  };
+  window.addEventListener('__hydorOpenLinks', () => { void pullLinks(); });
+  const defaultBrowser = Object.freeze({state: () => invoke('browser_defaults', {op:'state'}), make: () => invoke('browser_defaults', {op:'make'})});
   let noticeHandlers;
   const receive = event => {
     if (!noticeHandlers || !event || typeof event !== 'object') return;
@@ -72,6 +95,8 @@
     passkeys: () => passwordCall('passkeys'),
   });
   Object.defineProperty(window, 'hydorDesktop', { value: Object.freeze({
+    get defaultBrowser() { return own() ? defaultBrowser : undefined; },
+    get onOpenLink() { return own() ? openLink : undefined; },
     get passwords() { return own() ? passwords : undefined; },
     get browserMode() { return own() ? 'streamed' : undefined; },
     get printPage() { return own() && location.pathname === '/browser' ? target => invoke('print_browser', {target:String(target || '')}) : undefined; },

@@ -68,7 +68,7 @@
       results.forkUpdateStatus = true;
       const desktop = await wait(() => window.hydorDesktop, 'restricted native bridge');
       assert(Object.isFrozen(desktop), 'native bridge is immutable');
-      assert(Object.keys(desktop).sort().join(',') === 'browserMode,chooseFolder,fullDiskAccess,noticeSettings,notices,onNotices,openExternal,passwords,printPage,quick,reveal,signIn,stopComputer,testNotice,vault', 'only the scoped file/control, notification, Quick settings and vault methods are exposed');
+      assert(Object.keys(desktop).sort().join(',') === 'browserMode,chooseFolder,defaultBrowser,fullDiskAccess,noticeSettings,notices,onNotices,onOpenLink,openExternal,passwords,printPage,quick,reveal,signIn,stopComputer,testNotice,vault', 'only the scoped file/control, notification, Quick settings and vault methods are exposed');
       assert(desktop.printPage === undefined, 'settings page has no personal-browser printing capability');
       let rootPrintDenied=false;
       try { await window.__TAURI_INTERNALS__.invoke('print_browser', {target:'generated-foreign-target'}); } catch { rootPrintDenied=true; }
@@ -85,6 +85,9 @@
       assert(await desktop.reveal('/not-there-hydor-fixture') === false, 'missing reveal refused');
       assert(await desktop.fullDiskAccess() === true, 'fixed Full Disk Access settings action crosses actual IPC without opening OS settings in scratch');
       results.fullDiskAccess = true;
+      assert((await desktop.defaultBrowser.state()).state === 'no', 'scratch starts with a generated browser choice');
+      assert((await desktop.defaultBrowser.make()).state === 'yes' && (await desktop.defaultBrowser.state()).state === 'yes', 'native default choice crosses IPC using generated state only');
+      results.defaultBrowser = true;
       assert(await desktop.stopComputer() === 0, 'native stop confirms the owned backend has revoked computer access');
       assert(await desktop.signIn() === true, 'compatible sign-in bridge confirms private cookie installation');
       window.__nativeBridgeNoReload = true;
@@ -112,6 +115,12 @@
         try { await invoke('full_disk_access', {}); } catch { settingsNative=true; }
         history.replaceState(null, '', original);
         assert(settingsGuard&&settingsNative,'both script and native settings policy refuse '+path);
+        history.replaceState(null, '', path);
+        let defaultsDenied=false,linksDenied=false;
+        try { await invoke('browser_defaults',{op:'make'}); } catch { defaultsDenied=true; }
+        try { await invoke('take_open_links',{}); } catch { linksDenied=true; }
+        assert(defaultsDenied&&linksDenied&&desktop.defaultBrowser===undefined&&desktop.onOpenLink===undefined,'browser choice and links refuse '+path);
+        history.replaceState(null, '', original);
         history.replaceState(null, '', path);
         let noticeGuard=false,noticeNative=false;
         try { await desktop.notices(); } catch { noticeGuard=true; }

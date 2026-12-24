@@ -1638,6 +1638,8 @@ O que ainda não foi mostrado espera a vez e volta quando a barra anterior é re
 
 Quando o Hydor é o seu navegador padrão, um link em que você clica em um e-mail, em um chat ou em qualquer outro app traz a janela do Hydor para a frente com a página em uma nova aba da página **Navegador**.
 
+No **Hydor Tauri** em um Mac, **Tornar padrão** pede ao macOS que escolha esta cópia do app. Confirme a escolha na caixa de diálogo do sistema.
+
 - Nunca é uma aba privada, e só endereços da web (http e https) e seus próprios arquivos .html abrem de fora: outros tipos de link, como `javascript:` ou `data:`, são descartados.
 - Funciona com o Hydor em execução, fechado na barra de menus ou na bandeja, e sem estar em execução (o link o inicia).
 - Links nas próprias páginas do Hydor que apontam para fora do app abrem do mesmo jeito, então nada passa pelo sistema e volta.
@@ -2211,3 +2213,4 @@ Os painéis de Navegador e Arquivos abrem sem deslizar enquanto o app está ocul
 
 - Por que o painel Perguntar abre sem animação quando volto ao app?
 - “O navegador desta versão inicia antes de eu abri-lo?”
+- “Ajude-me a tornar o Hydor Tauri o navegador padrão do meu Mac.” (confirme você a caixa de diálogo do sistema)

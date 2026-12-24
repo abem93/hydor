@@ -1638,6 +1638,8 @@ Ce qui n’est pas encore affiché attend son tour et revient quand la barre pr�
 
 Dès que Hydor est votre navigateur par défaut, un lien sur lequel vous cliquez dans un e-mail, une conversation ou n’importe quelle autre app ramène la fenêtre de Hydor au premier plan, avec la page dans un nouvel onglet de la page **Navigateur**.
 
+Dans **Hydor Tauri** sur un Mac, **Définir par défaut** demande à macOS de choisir cette copie de l’app. Confirmez votre choix dans la boîte de dialogue du système.
+
 - Ce n’est jamais un onglet privé, et seuls les adresses web (http et https) et vos propres fichiers .html s’ouvrent depuis l’extérieur : les autres types de liens, comme `javascript:` ou `data:`, sont ignorés.
 - Cela fonctionne quand Hydor est en cours d’exécution, réduit dans la barre de menus ou la zone de notification, et quand il n’est pas lancé (le lien le démarre).
 - Les liens des pages propres à Hydor qui pointent hors de l’app s’ouvrent de la même façon, si bien que rien ne fait l’aller-retour par le système.
@@ -2211,3 +2213,4 @@ Les panneaux de Navigateur et Fichiers s’ouvrent sans glissement lorsque l’a
 
 - Pourquoi le panneau Demander s’ouvre-t-il sans animation quand je reviens dans l’app ?
 - “Le navigateur de cette version démarre-t-il avant que je l’ouvre ?”
+- « Aidez-moi à faire de Hydor Tauri le navigateur par défaut de mon Mac. » (confirmez vous-même la boîte de dialogue du système)

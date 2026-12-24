@@ -1638,6 +1638,8 @@ Lo que aún no se muestra espera su turno y vuelve cuando se responde la barra a
 
 Cuando Hydor es tu navegador predeterminado, un enlace en el que haces clic en un correo, un chat o cualquier otra app trae al frente la ventana de Hydor con la página en una pestaña nueva de la página **Navegador**.
 
+En **Hydor Tauri** en una Mac, **Establecer como predeterminado** le pide a macOS que elija esta copia de la app. Confirma la elección en el cuadro de diálogo del sistema.
+
 - Nunca es una pestaña privada, y desde fuera solo se abren direcciones web (http y https) y tus propios archivos .html: otros tipos de enlace, como `javascript:` o `data:`, se descartan.
 - Funciona con Hydor en ejecución, cerrado en la barra de menús o en la bandeja, y sin ejecutarse (el enlace lo inicia).
 - Los enlaces de las propias páginas de Hydor que apuntan fuera de la app se abren del mismo modo, de forma que nada rebota por el sistema y vuelve.
@@ -2211,3 +2213,4 @@ Los paneles de Navegador y Archivos se abren sin deslizarse cuando la app está 
 
 - ¿Por qué el panel Preguntar aparece sin animación cuando vuelvo a la app?
 - “¿El navegador de esta versión se inicia antes de que lo abra?”
+- “Ayúdame a hacer de Hydor Tauri el navegador predeterminado de mi Mac.” (confirma tú el cuadro de diálogo del sistema)

@@ -4,6 +4,7 @@ fn main() {
     {
         println!("cargo:rerun-if-changed=native/quick_capture.m");
         println!("cargo:rerun-if-changed=native/print_page.m");
+        println!("cargo:rerun-if-changed=native/default_browser.m");
         let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
         let arch = match std::env::var("CARGO_CFG_TARGET_ARCH").unwrap().as_str() {
             "aarch64" => "arm64",
@@ -15,7 +16,7 @@ fn main() {
             std::fs::remove_file(&archive).expect("Remove the previous native archive");
         }
         let mut objects = Vec::new();
-        for name in ["quick_capture", "print_page"] {
+        for name in ["quick_capture", "print_page", "default_browser"] {
             let object = out.join(format!("{name}.o"));
             assert!(std::process::Command::new("/usr/bin/xcrun")
                 .args(["--sdk", "macosx", "clang", "-fobjc-arc", "-fblocks", "-mmacosx-version-min=12.0", "-arch", arch, "-c"])
@@ -37,6 +38,8 @@ fn main() {
         tauri_build::AppManifest::new().commands(&[
             "choose_folder",
             "full_disk_access",
+            "browser_defaults",
+            "take_open_links",
             "reveal_file",
             "refresh_sign_in",
             "vault_action",

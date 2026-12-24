@@ -138,10 +138,13 @@ def verify(repo, app):
         parsers[name] = {'version': version, 'copies': len(copies)}
     info = plistlib.loads(contained(app, 'Contents/Info.plist').read_bytes())
     require(info['CFBundleShortVersionString'] == package['version'], 'Native bundle version differs')
+    registrations = plistlib.loads((repo / 'tauri-client/src-tauri/Info.plist').read_bytes())
+    for key in ['CFBundleURLTypes', 'CFBundleDocumentTypes']:
+        require(info.get(key) == registrations[key], 'Native browser registration differs: ' + key)
     architecture = command(['/usr/bin/lipo', '-archs', str(contained(app, 'Contents/MacOS/hydor-tauri'))]).strip()
     require(architecture == {'arm64': 'arm64', 'x64': 'x86_64'}.get(manifest['arch']), 'Native and backend architectures differ')
     command(['/usr/bin/codesign', '--verify', '--deep', '--strict', str(app)])
-    return {'sourceCommit': head, 'sourceArchiveSha256': source['sha256'], 'criticalHashes': len(required), 'sourceFilesMatched': len(seen), 'macMetadataFiles': metadata, 'compiledServerMatched': True, 'webAssetsMatched': web_count, 'agentToolFilesMatched': tools, 'productionReact': True, 'strictSignature': True, 'architecture': architecture, 'nativeLicenseEntries': len(notices['records']), 'missingLicenseTexts': 0, 'fixedParsers': parsers, 'packageLaunched': False, 'liveHandoffPerformed': False}
+    return {'sourceCommit': head, 'sourceArchiveSha256': source['sha256'], 'criticalHashes': len(required), 'sourceFilesMatched': len(seen), 'macMetadataFiles': metadata, 'compiledServerMatched': True, 'webAssetsMatched': web_count, 'agentToolFilesMatched': tools, 'productionReact': True, 'strictSignature': True, 'browserRegistrationMatched': True, 'architecture': architecture, 'nativeLicenseEntries': len(notices['records']), 'missingLicenseTexts': 0, 'fixedParsers': parsers, 'packageLaunched': False, 'liveHandoffPerformed': False}
 
 
 if __name__ == '__main__':

@@ -1639,6 +1639,8 @@ What is not shown yet waits its turn and comes back when the bar before it is an
 
 Once Hydor is your default browser, a link you click in a mail, a chat or any other app brings the Hydor window forward with the page in a new tab of the **Browser** page.
 
+In **Hydor Tauri** on a Mac, **Make default** asks macOS to choose this copy of the app. Confirm the choice in the system dialog.
+
 - It is never a private tab, and nothing but web addresses (http and https) and your own .html files opens from outside: other kinds of link, such as `javascript:` or `data:`, are dropped.
 - It works with Hydor running, closed to the menu bar or tray, and not running (the link starts it).
 - Links in Hydor's own pages that point outside the app open the same way, so nothing bounces through the system and back.
@@ -2210,3 +2212,4 @@ Panels in Browser and Files open without a slide while the app is hidden, so the
 
 - Why does an Ask panel open without animation when I return to the app?
 - “Does the workstation browser start before I open it?”
+- “Help me make Hydor Tauri my Mac’s default browser.” (confirm the system dialog yourself)

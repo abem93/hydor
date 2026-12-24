@@ -684,7 +684,7 @@ The **Browser** tool on the rail, in the desktop app only: the web app and a pho
 
 #### Hydor as your default browser
 
-Links other apps hand to Hydor come to the Hydor window as a new tab of the Browser page.
+Links other apps hand to Hydor come to the Hydor window as a new tab of the Browser page. The macOS Tauri fork uses its own application registration and private native choice action; tests use generated replies without changing the computer’s default.
 
 - **Which links**: desktop app on Mac, Windows and Linux. A mail, a chat, `open https://…` or an .html file; with Hydor running, closed to the tray or not running.
   - Only http, https and local HTML files open, never as a private tab.
