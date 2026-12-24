@@ -1,0 +1,50 @@
+{
+  "status": "passed-default-regression",
+  "sourceCommit": "d5bc6b42ec05dccea675752f5eb8486f07af8317",
+  "packageSource": "b65c0b112eb26e49253d5bee4ccce784525fe815",
+  "applicationSourceRelationship": "The full-test commit differs from the package source only in audit documentation.",
+  "build": "passed",
+  "defaultSuitesPassed": 796,
+  "defaultSuitesTotal": 796,
+  "excludedEnvironmentSuites": 12,
+  "excludedNeeds": [
+    "browser/network selftest",
+    "Windows",
+    "X display",
+    "network selftest",
+    "built Electron desktop",
+    "GreenMail mail server",
+    "networked Chromium app proof",
+    "Chromium page checks",
+    "privileged Docker launch proof",
+    "privileged Docker/Chromium server proof",
+    "Chromium walkthrough / optional Docker",
+    "installed external program live test"
+  ],
+  "isolation": {
+    "privateHomeDataAgentProfiles": true,
+    "copiedRealSessions": false,
+    "hostFilesystemMounts": false,
+    "loopbackOnlyNetwork": true,
+    "readOnlyCgroups": true,
+    "nonRootUid": 1000,
+    "cudaVisibleDevices": "",
+    "modelsDisabled": true,
+    "independentDependencies": true
+  },
+  "evidence": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/project-parent-b65c0b11",
+  "checksums": {
+    "linux-full-proof.json": "f70c5055a4fb4b1f193f7499c03b4aefa278a4c2626b79ae38b07640f5bc2201",
+    "linux-full-run.log": "490bd1ecacddcbf6f44f450622f0503cda9831531190fa4ee678e0301c55b3c0",
+    "linux-full-host-proof.json": "be3d9b8b8afa993591e2dbf6dc294b46bafe19af997d4d0fefa6fe9669ff7df0",
+    "linux-full-transfer.py": "9d7b425c569c44b480fe3784511edb3099b1a6eef5779b8ef00957e6fb219c21",
+    "linux-full-retry.py": "f5f63a2c73524bb80e9d951c7ad3198c585461ef618b0944caae99ecf60379a1"
+  },
+  "remaining": [
+    "Optional environment-dependent suites and real provider/OS/physical-device/browser/distribution acceptance.",
+    "Real vault recovery, consistent backup and idle-review handoff."
+  ],
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "installationAuthorized": false
+}

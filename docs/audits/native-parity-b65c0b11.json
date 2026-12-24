@@ -1,0 +1,37 @@
+{
+  "status": "passed-scoped-native-regressions",
+  "packageSource": "b65c0b112eb26e49253d5bee4ccce784525fe815",
+  "packageSourceArchiveSha256": "98627baf5703961b6daac36069d51e350754c405ff3b1010341a707b8fb6a11d",
+  "sourceHeadAtExecution": "d5bc6b42ec05dccea675752f5eb8486f07af8317",
+  "headDifferenceAtExecution": "Audit documentation only; application sources matched the package.",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/project-parent-b65c0b11",
+  "evidence": {
+    "personal-browser.json": "2be72eee2012093140d78848ea92adb2b2ad2f6699e69c964d1169414ae01730",
+    "personal-browser-wrapper.json": "16e7b973142b5dde505b1c3c6cb6185e32b32a5b4cf83b4b74c3127f4a24f720",
+    "personal-browser.log": "6046c50a07890335c735fcda8a9570fc3ed3ab9bc7e5e65dcecc3ab9623d8ad4",
+    "terminal-tabs-wide.json": "2b43a4a56143d1f6f7e7a661d0c14a4c860d0648c494d3b23d440764da8b02b7",
+    "terminal-tabs-compact.json": "353383d2684f8d6c964f66b9d967f8f8cf5eecc197bbaa5db9b184b7283181fe",
+    "home-wide.json": "41ba9816648e5adbd15f76043019b47bbbeae7494a8fc54eadf44104127a52b4",
+    "home-narrow.json": "cd1c82c41023a588003cdc3c9f28d898c29cdc8e63bfd2b3711bf7d407a9d898",
+    "search-wide.json": "aa0a55d5787ec3a23f260737f441b834564f9414d7d988074754e2e314993ca4",
+    "search-narrow.json": "cd86f0c83333d452a59088032a964fe39b2cbb8264b82a2e2390e2e7db4a0598",
+    "quick-notice-no.json": "6e70fc3457ef645b92497ba80b129a30e0012f3795b9aa260b9145a9dbc1435f",
+    "quick-notice-yes.json": "767ceae25dd0eed110a30a872daccea90b3d9680e4fcf2347af7bbe3f776ef08",
+    "quick-wrapper.json": "c4b8be1efcb272f191580275d44fc1438daf038d14f882dfadc32d5a56647c54"
+  },
+  "verified": [
+    "Packaged owned browser: private pipe, generated login save/fill and encrypted rows, private/normal cookies and site-data isolation, editable/rich/iframe context actions, extension review/permissions/action/disable, zoom/find/split focus and PNG/PDF exports.",
+    "Global terminal tabs at 1280 and 768 widths: real input/output, persistent names/selection/output after reload, UTF-8, keyboard tab management and cancelled foreground-close preservation.",
+    "Home parent grouping/composer at 1280 and 334 widths; application search shortcut, exact user titles, keyboard choice, Escape and Enter project navigation at the same widths.",
+    "Quick in both generated failure-notice states: private sign-in, chosen context, generated screenshot chooser/cancellation, generated dictation hide/cancel/late-result refusal/editable draft and no automatic send."
+  ],
+  "limits": [
+    "Genuinely hidden native windows and generated input; no physical keyboard/mouse or native screenshot acceptance.",
+    "Generated browser credentials/key, mock Keychain and local fixture pages only. No real connections or installation data copied.",
+    "Quick speech/OS capture/provider replies and print operations use fixture providers. Actual microphone, OS permissions, physical printing and passkeys remain open.",
+    "Full default Linux regression on d5bc6b42 is still running; this record does not claim its completion."
+  ],
+  "liveBackendUnchanged": true,
+  "installedApplicationChanged": false,
+  "installationAuthorized": false
+}

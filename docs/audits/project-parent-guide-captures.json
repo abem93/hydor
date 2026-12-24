@@ -1,0 +1,194 @@
+{
+  "status": "passed-and-visually-reviewed",
+  "applicationSource": "d5bc6b42ec05dccea675752f5eb8486f07af8317",
+  "nativePackageSource": "b65c0b112eb26e49253d5bee4ccce784525fe815",
+  "browser": "Existing repository Linux Chromium guide harness; Dia is unavailable in the isolated guest. This is not native WebKit or a physical-device proof.",
+  "screenshots": {
+    "projects.webp": {
+      "bytes": 85722,
+      "sha256": "30297a5b5b2308c5adee8271b48edc11f0014834a4ba95f3d17f402579b8b632",
+      "proof": {
+        "historyInitiallyLoaded": false,
+        "historyWaitMs": 919,
+        "expandedFullList": false,
+        "finishedThumbnails": true,
+        "theme": "dark",
+        "id": "projects",
+        "viewport": {
+          "width": 1280,
+          "height": 1100,
+          "scale": 2,
+          "mobile": false
+        },
+        "manualChildNested": true,
+        "internalReviewHidden": true,
+        "scheduledProjectHistory": true,
+        "generatedDataOnly": true,
+        "browser": "repository Linux Chromium guide harness",
+        "nativeWebKit": false
+      }
+    },
+    "projects-light.webp": {
+      "bytes": 92438,
+      "sha256": "72c4d0711791f94e8bc719ad0516b26ea2c2ed84884b37c259145be463bda2e9",
+      "proof": {
+        "historyInitiallyLoaded": true,
+        "historyWaitMs": 5,
+        "expandedFullList": false,
+        "finishedThumbnails": true,
+        "theme": "light",
+        "id": "projects",
+        "viewport": {
+          "width": 1280,
+          "height": 1100,
+          "scale": 2,
+          "mobile": false
+        },
+        "manualChildNested": true,
+        "internalReviewHidden": true,
+        "scheduledProjectHistory": true,
+        "generatedDataOnly": true,
+        "browser": "repository Linux Chromium guide harness",
+        "nativeWebKit": false
+      }
+    },
+    "projects-list.webp": {
+      "bytes": 84854,
+      "sha256": "53eff31f1b422fbc6d7e32365a9e08054d5991c7b263d04b5aeb256eb745b187",
+      "proof": {
+        "historyInitiallyLoaded": true,
+        "historyWaitMs": 2,
+        "expandedFullList": false,
+        "finishedThumbnails": false,
+        "theme": "dark",
+        "id": "projects-list",
+        "viewport": {
+          "width": 1280,
+          "height": 1600,
+          "scale": 2,
+          "mobile": false
+        },
+        "manualChildNested": true,
+        "internalReviewHidden": true,
+        "scheduledProjectHistory": false,
+        "generatedDataOnly": true,
+        "browser": "repository Linux Chromium guide harness",
+        "nativeWebKit": false
+      }
+    },
+    "projects-list-light.webp": {
+      "bytes": 93302,
+      "sha256": "39cfc39475134af7fffaf13efad9bde3f454e8c9e6c18de69a0ca4285943a0f1",
+      "proof": {
+        "historyInitiallyLoaded": true,
+        "historyWaitMs": 3,
+        "expandedFullList": false,
+        "finishedThumbnails": false,
+        "theme": "light",
+        "id": "projects-list",
+        "viewport": {
+          "width": 1280,
+          "height": 1600,
+          "scale": 2,
+          "mobile": false
+        },
+        "manualChildNested": true,
+        "internalReviewHidden": true,
+        "scheduledProjectHistory": false,
+        "generatedDataOnly": true,
+        "browser": "repository Linux Chromium guide harness",
+        "nativeWebKit": false
+      }
+    },
+    "projects-parent-phone.webp": {
+      "bytes": 50318,
+      "sha256": "4797f27dbf3a1af3ca94b25eae29aec48db453ea112008df1c97cb43d3ed5dd4",
+      "proof": {
+        "historyInitiallyLoaded": true,
+        "historyWaitMs": 4,
+        "expandedFullList": false,
+        "finishedThumbnails": false,
+        "theme": "dark",
+        "id": "projects-parent-phone",
+        "viewport": {
+          "width": 334,
+          "height": 900,
+          "scale": 3,
+          "mobile": true
+        },
+        "manualChildNested": true,
+        "internalReviewHidden": true,
+        "scheduledProjectHistory": true,
+        "generatedDataOnly": true,
+        "browser": "repository Linux Chromium guide harness",
+        "nativeWebKit": false
+      }
+    },
+    "projects-parent-phone-light.webp": {
+      "bytes": 55398,
+      "sha256": "7466fabb0564802170b48b356c8e6c8815f7655d1e4b8ddf4ae5775243dcb1c5",
+      "proof": {
+        "historyInitiallyLoaded": true,
+        "historyWaitMs": 4,
+        "expandedFullList": false,
+        "finishedThumbnails": false,
+        "theme": "light",
+        "id": "projects-parent-phone",
+        "viewport": {
+          "width": 334,
+          "height": 900,
+          "scale": 3,
+          "mobile": true
+        },
+        "manualChildNested": true,
+        "internalReviewHidden": true,
+        "scheduledProjectHistory": true,
+        "generatedDataOnly": true,
+        "browser": "repository Linux Chromium guide harness",
+        "nativeWebKit": false
+      }
+    }
+  },
+  "allSixImagesVisuallyReviewed": true,
+  "guideImagesUpdated": [
+    "projects.webp",
+    "projects-light.webp",
+    "projects-list.webp",
+    "projects-list-light.webp"
+  ],
+  "phoneEvidenceOnly": [
+    "projects-parent-phone.webp",
+    "projects-parent-phone-light.webp"
+  ],
+  "viewportChecks": "334 CSS pixels with touch emulation in both themes; 1280 wide overview and project cards/recent rows.",
+  "fixtureCorrections": [
+    "First Overview assertion ran before history loaded; final captures wait for the scheduled row. The observed dark wait was919ms.",
+    "Visual review found a clipped list heading and unfinished dark thumbnails; final captures use1600px list height and wait for five finished thumbnails.",
+    "The first local transfer helper required an unavailable optional image library; standard-library hashing and the existing local image viewer verified the images instead."
+  ],
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/project-parent-b65c0b11/project-guide-captures",
+  "archiveChecksums": {
+    "projects-list-light.webp.json": "61b8fe2ceecb837b56b114b9c2a97a6e7685ffd82576f20e9be6abdae59bc122",
+    "projects-list.webp": "53eff31f1b422fbc6d7e32365a9e08054d5991c7b263d04b5aeb256eb745b187",
+    "run.log": "a8e7bc8afda800f87f5a7bd1dae37975db91d970c4837dc93fdc6760f4a71b85",
+    "projects.webp": "30297a5b5b2308c5adee8271b48edc11f0014834a4ba95f3d17f402579b8b632",
+    "projects-list.webp.json": "d1a7625d63caece256167b40147e54e4e92f79dc8c676cd34d1a9186325c776b",
+    "projects-parent-phone-light.webp.json": "e2b0635a7b19d0c7d1a56b7c3ad1290253cfda5ba010037d2a6818c2f5f51a9c",
+    "attempt1.log": "eb4989c1de909a178598f0df90f6ef28896264230e2b46ca1d4b7a335e8e19f3",
+    "projects-light.webp": "72c4d0711791f94e8bc719ad0516b26ea2c2ed84884b37c259145be463bda2e9",
+    "shots.mjs": "eb301f8916db87fc3a7de7aa6cf941218c1ac669289639a55ccd7aa66da0ff40",
+    "projects.webp.json": "5a30fa76ed62d0211939d422c82a3aa0f6947e839ed6db7cb149e2f963847618",
+    "projects-parent-phone.webp.json": "50b39e88bc327d1537331097ef4a9776cd04acd639377935080a73a9476a4678",
+    "driver.py": "9b65c54b2eec463fa984994d66de30a6334faf64930e35a775e2157e6f0aaa47",
+    "projects-light.webp.json": "40e9d1a503ebd40d0e8754875971557d1af03267cc548076f62cb260b199bd8e",
+    "projects-list-light.webp": "39cfc39475134af7fffaf13efad9bde3f454e8c9e6c18de69a0ca4285943a0f1",
+    "projects-parent-phone.webp": "4797f27dbf3a1af3ca94b25eae29aec48db453ea112008df1c97cb43d3ed5dd4",
+    "attempt1-proof.json": "c8f30b5789c9fea3ac827fe36203960fc349c9e2a9bf05078825be5e459f38e4",
+    "proof.json": "5242f3c5c5f06efe4ffad6622ef05a6e903c6f40ce875b9817c5771adf9b1930",
+    "projects-parent-phone-light.webp": "7466fabb0564802170b48b356c8e6c8815f7655d1e4b8ddf4ae5775243dcb1c5"
+  },
+  "generatedDataOnly": true,
+  "sourceApplicationChangedForCaptures": false,
+  "liveInstallationChanged": false,
+  "installationAuthorized": false
+}
