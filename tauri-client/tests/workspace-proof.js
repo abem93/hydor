@@ -68,7 +68,7 @@
       results.forkUpdateStatus = true;
       const desktop = await wait(() => window.hydorDesktop, 'restricted native bridge');
       assert(Object.isFrozen(desktop), 'native bridge is immutable');
-      assert(Object.keys(desktop).sort().join(',') === 'browserMode,chooseFolder,noticeSettings,notices,onNotices,openExternal,passwords,printPage,quick,reveal,signIn,stopComputer,testNotice,vault', 'only the scoped file/control, notification, Quick settings and vault methods are exposed');
+      assert(Object.keys(desktop).sort().join(',') === 'browserMode,chooseFolder,fullDiskAccess,noticeSettings,notices,onNotices,openExternal,passwords,printPage,quick,reveal,signIn,stopComputer,testNotice,vault', 'only the scoped file/control, notification, Quick settings and vault methods are exposed');
       assert(desktop.printPage === undefined, 'settings page has no personal-browser printing capability');
       let rootPrintDenied=false;
       try { await window.__TAURI_INTERNALS__.invoke('print_browser', {target:'generated-foreign-target'}); } catch { rootPrintDenied=true; }
@@ -83,6 +83,8 @@
       assert(await desktop.reveal('relative') === false, 'relative reveal refused');
       assert(await desktop.reveal('//other-host/share') === false, 'network reveal refused');
       assert(await desktop.reveal('/not-there-hydor-fixture') === false, 'missing reveal refused');
+      assert(await desktop.fullDiskAccess() === true, 'fixed Full Disk Access settings action crosses actual IPC without opening OS settings in scratch');
+      results.fullDiskAccess = true;
       assert(await desktop.stopComputer() === 0, 'native stop confirms the owned backend has revoked computer access');
       assert(await desktop.signIn() === true, 'compatible sign-in bridge confirms private cookie installation');
       window.__nativeBridgeNoReload = true;
@@ -104,6 +106,12 @@
         try { await invoke('choose_folder', {current:''}); } catch (error) { native = /not allowed|only in this Mac/i.test(String(error)); }
         history.replaceState(null, '', original);
         assert(guarded && native, 'both script and native policy refuse ' + path);
+        history.replaceState(null, '', path);
+        let settingsGuard=false,settingsNative=false;
+        try { await desktop.fullDiskAccess(); } catch { settingsGuard=true; }
+        try { await invoke('full_disk_access', {}); } catch { settingsNative=true; }
+        history.replaceState(null, '', original);
+        assert(settingsGuard&&settingsNative,'both script and native settings policy refuse '+path);
         history.replaceState(null, '', path);
         let noticeGuard=false,noticeNative=false;
         try { await desktop.notices(); } catch { noticeGuard=true; }

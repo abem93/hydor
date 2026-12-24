@@ -11,6 +11,7 @@
     assert(/AppleWebKit\//.test(navigator.userAgent), 'WebKit supplies its real engine identity');
     await wait(()=>fetch('/api/sessions').then(r=>r.ok,()=>false),'authenticated app');
     const bridge=await wait(()=>window.hydorDesktop,'native bridge');
+    assert(await bridge.fullDiskAccess()===true,'fixed Full Disk Access settings action crosses native IPC in scratch');
     assert(await bridge.stopComputer()===0,'private native stop confirmed by the actual owned backend');
     let shortcutDenied=false;try{await window.__TAURI_INTERNALS__.invoke('plugin:global-shortcut|register',{shortcuts:['Escape']});}catch(error){shortcutDenied=/not allowed|denied/i.test(String(error));}
     assert(shortcutDenied,'global shortcut registration has no frontend permission');
@@ -52,6 +53,6 @@
     assert(result.origin==='null','preview has an opaque sandbox origin');
     assert(result.parentDenied&&result.nativeDenied&&result.bridgeAbsent,'sandboxed preview cannot reach native files or the parent bridge');
     assert(!document.cookie.split(';').some(value=>value.trim().startsWith('wa_session=')),'native cookie remains HttpOnly');
-    window.__hydorScratchProof={done:true,ok:true,queryPaths:true,stopConfirmed:true,shortcutPermissionDenied:true,externalLinks:true,auxiliaryCookie:true,auxiliaryNativeDenied:true,sandboxedPreview:result,cookieExposed:false};
+    window.__hydorScratchProof={done:true,ok:true,queryPaths:true,fullDiskAccess:true,stopConfirmed:true,shortcutPermissionDenied:true,externalLinks:true,auxiliaryCookie:true,auxiliaryNativeDenied:true,sandboxedPreview:result,cookieExposed:false};
   } catch(error){window.__hydorScratchProof={done:true,ok:false,error:error.message};}
 })();

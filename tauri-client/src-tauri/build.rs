@@ -36,6 +36,7 @@ fn main() {
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(
         tauri_build::AppManifest::new().commands(&[
             "choose_folder",
+            "full_disk_access",
             "reveal_file",
             "refresh_sign_in",
             "vault_action",

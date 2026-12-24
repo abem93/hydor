@@ -185,7 +185,7 @@ fn main() {
     }
     tauri::Builder::default()
         .on_permission_request(media_permission::request)
-        .invoke_handler(tauri::generate_handler![desktop_bridge::choose_folder, desktop_bridge::reveal_file, desktop_bridge::refresh_sign_in, vault_ui::vault_action, password_ui::password_action, print_ui::print_browser, desktop_bridge::open_external, desktop_bridge::stop_computer, notifications::listen_notices, notifications::notices_state, notifications::test_notice, notifications::notice_settings, quick::quick_settings, quick::quick_window])
+        .invoke_handler(tauri::generate_handler![desktop_bridge::choose_folder, desktop_bridge::full_disk_access, desktop_bridge::reveal_file, desktop_bridge::refresh_sign_in, vault_ui::vault_action, password_ui::password_action, print_ui::print_browser, desktop_bridge::open_external, desktop_bridge::stop_computer, notifications::listen_notices, notifications::notices_state, notifications::test_notice, notifications::notice_settings, quick::quick_settings, quick::quick_window])
         .setup(|app| {
             app.manage(vault_ui::VaultUi::default());
             app.manage(password_ui::PasswordUi::default());
@@ -415,6 +415,7 @@ fn main() {
                                         #[cfg(target_os = "macos")]
                                         if let (Some(tray), Some(object)) = (tray::fixture_proof(&handle), value.as_object_mut()) { object.insert("nativeTray".into(), tray); }
                                         if let (Some(print), Some(object)) = (print_ui::fixture_proof(&handle), value.as_object_mut()) { object.insert("nativePrint".into(), print); }
+                                        if let (Some(settings), Some(object)) = (desktop_bridge::fixture_proof(&handle), value.as_object_mut()) { object.insert("nativeDesktopSettings".into(), settings); }
                                         if let Ok(bytes) = serde_json::to_vec(&value) { let _ = std::fs::write(&output, bytes); }
                                         if value["done"] == true {
                                             handle.exit(if value["ok"] == true { 0 } else { 1 });

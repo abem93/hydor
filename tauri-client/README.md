@@ -30,6 +30,8 @@ The Scheduled tasks shortcut opens the existing editor/history. Separately track
 tasks nest beneath their parent; internal reviews stay in the parent conversation/tray.
 Pinned precedes Active. See [PARITY.md](PARITY.md) for verified evidence and remaining work.
 
+The existing Full Disk Access action is also available in Tauri: it opens the fixed macOS privacy settings page only when chosen from an owned app page, without granting access or changing permissions. Scratch mode returns a generated acknowledgement and never opens System Settings; native proof records zero OS requests.
+
 The native file bridge uses generated application-command permissions and a runtime capability for the exact owned origin and known app paths. Its JavaScript guard is checked again on every call after SPA navigation; Rust also checks the window and current page. No filesystem, shell or window-management plugin permissions are granted. Native access is disabled when the owned backend is unavailable. Folder/reveal scratch fixtures exercise real native IPC without opening dialogs or Finder while reviews continue; real OS dialog acceptance remains a final handoff check.
 
 The native parent now holds a kernel lifetime lease for the canonical data directory. After a crash, verified stale metadata can be reclaimed; a live or ambiguous owner cannot be displaced. Inert lease files are kept, so do not delete one to force a second host. Normal shutdown retains managed terminals, and a recovered host reattaches them. Scratch fixtures add their own equivalent lifetime lease and clean only their generated processes.

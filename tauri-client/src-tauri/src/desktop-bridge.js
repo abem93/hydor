@@ -94,6 +94,7 @@
     stopComputer: () => invoke('stop_computer', {}),
     openExternal: target => invoke('open_external', {target:String(target || '')}),
     signIn: () => invoke('refresh_sign_in', {}),
+    fullDiskAccess: () => invoke('full_disk_access', {}),
     chooseFolder: current => invoke('choose_folder', {current:String(current || '')}),
     reveal: target => invoke('reveal_file', {target:String(target || '')}),
   }), writable:false, configurable:false });

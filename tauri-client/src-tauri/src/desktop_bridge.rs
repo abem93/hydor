@@ -12,10 +12,11 @@ pub struct DesktopBridge {
     fixture: bool,
     serving: Arc<AtomicBool>,
     signing_in: Mutex<HashMap<String, mpsc::Sender<bool>>>,
+    settings_requests: std::sync::atomic::AtomicUsize,
 }
 
 impl DesktopBridge {
-    pub fn new(origin: String, fixture_folder: Option<PathBuf>, fixture: bool, serving: Arc<AtomicBool>) -> Self { Self { origin, fixture_folder, fixture, serving, signing_in:Mutex::new(HashMap::new()) } }
+    pub fn new(origin: String, fixture_folder: Option<PathBuf>, fixture: bool, serving: Arc<AtomicBool>) -> Self { Self { origin, fixture_folder, fixture, serving, signing_in:Mutex::new(HashMap::new()), settings_requests:std::sync::atomic::AtomicUsize::new(0) } }
     fn authorize(&self, window: &WebviewWindow) -> Result<(), String> {
         if !self.serving.load(Ordering::Acquire) { return Err("The owned backend is not available".into()); }
         self.authorize_context(window)
@@ -37,7 +38,7 @@ pub fn capability(origin: &str) -> String {
     serde_json::json!({
         "identifier":"owned-desktop-files", "local":false, "webviews":["hydor"],
         "platforms":["macOS"], "remote":{"urls":page_paths().iter().map(|p|format!("{origin}{p}")).collect::<Vec<_>>()},
-        "permissions":["allow-choose-folder","allow-reveal-file","allow-refresh-sign-in","allow-open-external","allow-stop-computer","allow-vault-action","allow-password-action"]
+        "permissions":["allow-choose-folder","allow-full-disk-access","allow-reveal-file","allow-refresh-sign-in","allow-open-external","allow-stop-computer","allow-vault-action","allow-password-action"]
     }).to_string()
 }
 
@@ -123,6 +124,27 @@ pub async fn stop_computer(window: WebviewWindow, state: State<'_, DesktopBridge
     // Stop remains reachable while readiness is lost; it can revoke, never grant, access.
     state.authorize_context(&window)?;
     crate::computer_control::request_stop(window.app_handle().clone()).await
+}
+
+pub fn fixture_proof(app: &tauri::AppHandle) -> Option<serde_json::Value> {
+    let state = app.try_state::<DesktopBridge>()?;
+    state.fixture.then(|| serde_json::json!({"fixture":true,"fullDiskRequests":state.settings_requests.load(Ordering::Relaxed)}))
+}
+
+#[tauri::command]
+pub async fn full_disk_access(window: WebviewWindow) -> Result<bool, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let state = window.app_handle().try_state::<DesktopBridge>().ok_or("Native settings are unavailable")?;
+        state.authorize(&window)?;
+        if state.fixture { return Ok(true); }
+        #[cfg(target_os = "macos")] {
+            state.settings_requests.fetch_add(1, Ordering::Relaxed);
+            return Ok(std::process::Command::new("/usr/bin/open")
+                .arg("x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")
+                .status().map(|status| status.success()).unwrap_or(false));
+        }
+        #[cfg(not(target_os = "macos"))] { Ok(false) }
+    }).await.map_err(|_| "The settings action stopped".to_string())?
 }
 
 #[tauri::command]
