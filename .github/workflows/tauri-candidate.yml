@@ -51,6 +51,8 @@ jobs:
         run: |
           desktop/scripts/stage.sh
           node tauri-client/scripts/build-macos.mjs
+      - name: Verify matched source and bundled assets
+        run: python3 -B tauri-client/scripts/verify-macos-package.py
       - name: Packaged native acceptance with generated data only
         env:
           HYDOR_TEST_NO_KEYCHAIN: '1'

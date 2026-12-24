@@ -83,3 +83,6 @@ Windowed passkey source support reports only the running owned personal browserâ
 
 
 Visible native System QA is opt-in: `HYDOR_TEST_NO_KEYCHAIN=1 HYDOR_ISOLATED=1 HYDOR_VISIBLE_SYSTEM=1 node tauri-client/tests/native-system.mjs`. It briefly shows the actual app on a private scratch backend and checks System loading, retry, real read-only host snapshots, polling, navigation and sidebar-marker geometry. Host metric values and process lists are not retained in the proof. Repeat with `--hidden-control` to verify that explicit hidden mode takes precedence. `--scratch-visible` only shows a window with both scratch mode and a private proof; ordinary fixtures remain hidden. This does not prove physical input, hardware permissions or perceived performance.
+
+
+After building from a clean committed checkout, run `python3 -B tauri-client/scripts/verify-macos-package.py` on macOS. The check compares the source archive, compiled server, complete web asset set, runtime checksum contract, parser pins, bundled tools, native license inventory, architecture and signature. It launches no application and performs no network lookup or data handoff. Python 3.9 or newer is needed for this maintainer check. The manual review workflow runs the same check before its native scenarios and artifact upload.
