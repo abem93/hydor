@@ -1260,9 +1260,11 @@
         "web/src/i18n/zh.json",
         "web/src/lib/nav.ts"
       ],
-      "disposition": "pending",
-      "evidence": [],
-      "reason": ""
+      "disposition": "adapt",
+      "evidence": [
+        "docs/audits/upstream-game-development-review.json"
+      ],
+      "reason": "Retain shared game-project discovery, inert scene inspection, sandboxed previews, fixed-argument native tools and separately configured editor bridges. Normalize private Python fixture roots to the canonical macOS temporary path; no application behavior or approval policy changes."
     },
     {
       "commit": "428d818b553ea1a7b568e286c5ddab5ffe9de4f5",
@@ -2772,5 +2774,5 @@
     }
   ],
   "releaseMetadataDispositionsVerified": 12,
-  "runtimeCommitReviewsRemaining": 2
+  "runtimeCommitReviewsRemaining": 1
 }

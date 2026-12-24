@@ -120,7 +120,7 @@ class NativeTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.project = Path(temp.name) / 'project with spaces'
+        self.project = Path(temp.name).resolve() / 'project with spaces'
         self.project.mkdir()
         bin_dir = Path(temp.name) / 'bin'
         bin_dir.mkdir()

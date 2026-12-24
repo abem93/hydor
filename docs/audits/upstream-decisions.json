@@ -1149,6 +1149,16 @@
         "docs/audits/native-workspace-bf9c8ab1.json"
       ],
       "remaining": "Scoped generated native acceptance; real OS, physical/provider/browser/distribution and recovery/idle-handoff gates remain.2 original runtime reviews remain; no installation authorization."
+    },
+    {
+      "commit": "9aae8fec4769099f70c033abd838956015b76ce8",
+      "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+      "disposition": "adapt",
+      "reason": "Retain shared game-project discovery, inert scene inspection, sandboxed previews, fixed-argument native tools and separately configured editor bridges. Normalize private Python fixture roots to the canonical macOS temporary path; no application behavior or approval policy changes.",
+      "evidence": [
+        "docs/audits/upstream-game-development-review.json"
+      ],
+      "remaining": "Source and scoped generated-data regressions only; optional native Game UI/editor/browser and release/handoff acceptance remain. One original runtime review remains; no installation authorization."
     }
   ]
 }

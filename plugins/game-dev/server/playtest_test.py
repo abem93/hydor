@@ -24,7 +24,7 @@ class PlaytestTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
-        self.project = Path(scratch.name)
+        self.project = Path(scratch.name).resolve()
         self.game = self.project / 'level.html'
         self.game.touch()
         self.case = self.project / 'level.playtest.json'
@@ -111,7 +111,7 @@ class BrowserTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
-        self.project = Path(scratch.name)
+        self.project = Path(scratch.name).resolve()
         self.game = self.project / 'level.html'
         self.game.write_text(GAME)
         self.case = self.project / 'level.playtest.json'

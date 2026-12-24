@@ -1,0 +1,556 @@
+{
+  "status": "source-and-scoped-regressions-reviewed",
+  "upstreamCommit": "9aae8fec4769099f70c033abd838956015b76ce8",
+  "candidate": "cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8",
+  "reviewBaseline": "61fca8443885c75d21d708cc82dee169071863fd",
+  "originalFiles": 108,
+  "codeFiles": 41,
+  "disposition": "adapt",
+  "reason": "Retain shared game-project discovery, inert scene inspection, sandboxed previews, fixed-argument native tools and separately configured editor bridges. Normalize private Python fixture roots to the canonical macOS temporary path; no application behavior or approval policy changes.",
+  "reviewScope": [
+    "Complete 6785-line original code/test patch across 41 files",
+    "Complete 430-line English documentation/catalog patch and 415-line plugin manifest/instruction/skill artifacts; artifacts reviewed as product data, not applied as work instructions",
+    "Seven UI dictionaries, 21 guide structures, six decoded guide images with three inspected, and vector metadata"
+  ],
+  "sourceFiles": {
+    "plugins/game-dev/server/editor_bridge.py": {
+      "original": "7d14ae1479fbbcdd77fd40a384048a580e88967d095517c1300d1f5b1aba10e3",
+      "baseline": "7d14ae1479fbbcdd77fd40a384048a580e88967d095517c1300d1f5b1aba10e3",
+      "historical": "7d14ae1479fbbcdd77fd40a384048a580e88967d095517c1300d1f5b1aba10e3",
+      "current": "7d14ae1479fbbcdd77fd40a384048a580e88967d095517c1300d1f5b1aba10e3"
+    },
+    "plugins/game-dev/server/game_server.py": {
+      "original": "92a260b0ae8715a2c074bd3820a711df654ef80a2ed661fe9d110a8465804e3f",
+      "baseline": "92a260b0ae8715a2c074bd3820a711df654ef80a2ed661fe9d110a8465804e3f",
+      "historical": "92a260b0ae8715a2c074bd3820a711df654ef80a2ed661fe9d110a8465804e3f",
+      "current": "92a260b0ae8715a2c074bd3820a711df654ef80a2ed661fe9d110a8465804e3f"
+    },
+    "plugins/game-dev/server/game_test.py": {
+      "original": "d9db6de77a87de8c81496544de313c9493a1e29e5868cac5ca2a59b48441cd69",
+      "baseline": "d9db6de77a87de8c81496544de313c9493a1e29e5868cac5ca2a59b48441cd69",
+      "historical": "d9db6de77a87de8c81496544de313c9493a1e29e5868cac5ca2a59b48441cd69",
+      "current": "e10bbd2fabd02ae322a5ac06c3a805714468826c4dd1e286d00337fb4f1cf2a1"
+    },
+    "plugins/game-dev/server/mcp_server.py": {
+      "original": "26bc99b222223e84d1914fba7b291e86d76c1cc2219e10a1c1c8540071d0cc31",
+      "baseline": "26bc99b222223e84d1914fba7b291e86d76c1cc2219e10a1c1c8540071d0cc31",
+      "historical": "26bc99b222223e84d1914fba7b291e86d76c1cc2219e10a1c1c8540071d0cc31",
+      "current": "26bc99b222223e84d1914fba7b291e86d76c1cc2219e10a1c1c8540071d0cc31"
+    },
+    "plugins/game-dev/server/playtest.py": {
+      "original": "2b137cfa0b80420283bd7334b414f56ac80255258e0aa2d5b0e06f8eb63921c9",
+      "baseline": "2b137cfa0b80420283bd7334b414f56ac80255258e0aa2d5b0e06f8eb63921c9",
+      "historical": "2b137cfa0b80420283bd7334b414f56ac80255258e0aa2d5b0e06f8eb63921c9",
+      "current": "2b137cfa0b80420283bd7334b414f56ac80255258e0aa2d5b0e06f8eb63921c9"
+    },
+    "plugins/game-dev/server/playtest_test.py": {
+      "original": "a32af9553224f98aebbd8743533c9b2f4d2b4726b76fde990e06d9481b1688ce",
+      "baseline": "a32af9553224f98aebbd8743533c9b2f4d2b4726b76fde990e06d9481b1688ce",
+      "historical": "a32af9553224f98aebbd8743533c9b2f4d2b4726b76fde990e06d9481b1688ce",
+      "current": "8ad7c68862cac3301cf91887759b106002efa7f70daf8c3d96202d23649134b9"
+    },
+    "plugins/game-dev/server/processes.py": {
+      "original": "92572fe43fdc7a5e782b583fde663232e52e8a93ba1662cdcfbb53aba3d1da52",
+      "baseline": "92572fe43fdc7a5e782b583fde663232e52e8a93ba1662cdcfbb53aba3d1da52",
+      "historical": "92572fe43fdc7a5e782b583fde663232e52e8a93ba1662cdcfbb53aba3d1da52",
+      "current": "92572fe43fdc7a5e782b583fde663232e52e8a93ba1662cdcfbb53aba3d1da52"
+    },
+    "server/games/intent-test.ts": {
+      "original": "6df379ec5867691c71109c9710d08839c249d9fe7be6b30e8f10e861aff70c53",
+      "baseline": "6df379ec5867691c71109c9710d08839c249d9fe7be6b30e8f10e861aff70c53",
+      "historical": "6df379ec5867691c71109c9710d08839c249d9fe7be6b30e8f10e861aff70c53",
+      "current": "6df379ec5867691c71109c9710d08839c249d9fe7be6b30e8f10e861aff70c53"
+    },
+    "server/games/intent.ts": {
+      "original": "bcbebc7192a4485023199c9acc3d27e7c9c8e4a2604beafa49dd539d09e84c8d",
+      "baseline": "bcbebc7192a4485023199c9acc3d27e7c9c8e4a2604beafa49dd539d09e84c8d",
+      "historical": "bcbebc7192a4485023199c9acc3d27e7c9c8e4a2604beafa49dd539d09e84c8d",
+      "current": "bcbebc7192a4485023199c9acc3d27e7c9c8e4a2604beafa49dd539d09e84c8d"
+    },
+    "server/games/project-test.ts": {
+      "original": "7bf5c18eb37f8e14aa69d765c05dd01e583e24181c589c5a278c66ffe3ab499b",
+      "baseline": "7bf5c18eb37f8e14aa69d765c05dd01e583e24181c589c5a278c66ffe3ab499b",
+      "historical": "7bf5c18eb37f8e14aa69d765c05dd01e583e24181c589c5a278c66ffe3ab499b",
+      "current": "7bf5c18eb37f8e14aa69d765c05dd01e583e24181c589c5a278c66ffe3ab499b"
+    },
+    "server/games/project.ts": {
+      "original": "acd2c7d0d2673ff48527e0b6bd0a8841b8eb13b7f5411877c720186c6a5a4f27",
+      "baseline": "acd2c7d0d2673ff48527e0b6bd0a8841b8eb13b7f5411877c720186c6a5a4f27",
+      "historical": "acd2c7d0d2673ff48527e0b6bd0a8841b8eb13b7f5411877c720186c6a5a4f27",
+      "current": "acd2c7d0d2673ff48527e0b6bd0a8841b8eb13b7f5411877c720186c6a5a4f27"
+    },
+    "server/games/starters-test.ts": {
+      "original": "4a8dab3f0d20c1d7df977e5175c9aad0544c8af940d6604fb0d2c37b537342bf",
+      "baseline": "4a8dab3f0d20c1d7df977e5175c9aad0544c8af940d6604fb0d2c37b537342bf",
+      "historical": "4a8dab3f0d20c1d7df977e5175c9aad0544c8af940d6604fb0d2c37b537342bf",
+      "current": "4a8dab3f0d20c1d7df977e5175c9aad0544c8af940d6604fb0d2c37b537342bf"
+    },
+    "server/games/starters.ts": {
+      "original": "9ca58429308c2db85b034ff601dd86e851fb92143ab82d3686402b8af0910472",
+      "baseline": "9ca58429308c2db85b034ff601dd86e851fb92143ab82d3686402b8af0910472",
+      "historical": "9ca58429308c2db85b034ff601dd86e851fb92143ab82d3686402b8af0910472",
+      "current": "9ca58429308c2db85b034ff601dd86e851fb92143ab82d3686402b8af0910472"
+    },
+    "server/plugins/index.ts": {
+      "original": "c05c5b29bda91939771e1af39c70556cdbf5e22662da48529312f9f558977138",
+      "baseline": "c05c5b29bda91939771e1af39c70556cdbf5e22662da48529312f9f558977138",
+      "historical": "c05c5b29bda91939771e1af39c70556cdbf5e22662da48529312f9f558977138",
+      "current": "c05c5b29bda91939771e1af39c70556cdbf5e22662da48529312f9f558977138"
+    },
+    "server/plugins/plugins-test.ts": {
+      "original": "2923253d59b9a4af38f653ac22c96e106a019708598f134e3d7d85bb76b65da3",
+      "baseline": "c6407409768830b247408c9dca445cdab1a6e50a6a16944576263709548ace14",
+      "historical": "c6407409768830b247408c9dca445cdab1a6e50a6a16944576263709548ace14",
+      "current": "c6407409768830b247408c9dca445cdab1a6e50a6a16944576263709548ace14"
+    },
+    "server/plugins/store.ts": {
+      "original": "9ef18fedc7e73cdbbb23baa120d254916bea12bd3670ecdf3113cb5ddee8fbe4",
+      "baseline": "9ef18fedc7e73cdbbb23baa120d254916bea12bd3670ecdf3113cb5ddee8fbe4",
+      "historical": "9ef18fedc7e73cdbbb23baa120d254916bea12bd3670ecdf3113cb5ddee8fbe4",
+      "current": "9ef18fedc7e73cdbbb23baa120d254916bea12bd3670ecdf3113cb5ddee8fbe4"
+    },
+    "server/spaces/index.ts": {
+      "original": "ffb7ac056d8e52910263d7f7af0d998a1c8f4f7843df9386598a9a870f6233cf",
+      "baseline": "ffb7ac056d8e52910263d7f7af0d998a1c8f4f7843df9386598a9a870f6233cf",
+      "historical": "ffb7ac056d8e52910263d7f7af0d998a1c8f4f7843df9386598a9a870f6233cf",
+      "current": "ffb7ac056d8e52910263d7f7af0d998a1c8f4f7843df9386598a9a870f6233cf"
+    },
+    "server/users/route-policy.ts": {
+      "original": "106e8cdff2ad5fe61ecd869d65b081b5cf1cbe69a5e254fd0729dbdf510364da",
+      "baseline": "106e8cdff2ad5fe61ecd869d65b081b5cf1cbe69a5e254fd0729dbdf510364da",
+      "historical": "106e8cdff2ad5fe61ecd869d65b081b5cf1cbe69a5e254fd0729dbdf510364da",
+      "current": "106e8cdff2ad5fe61ecd869d65b081b5cf1cbe69a5e254fd0729dbdf510364da"
+    },
+    "shared/answer-ui/games.ts": {
+      "original": "60b0c3de149d297ee3868f4cec19143fad4a29d72457eafdb16ff154ef3f7257",
+      "baseline": "60b0c3de149d297ee3868f4cec19143fad4a29d72457eafdb16ff154ef3f7257",
+      "historical": "60b0c3de149d297ee3868f4cec19143fad4a29d72457eafdb16ff154ef3f7257",
+      "current": "60b0c3de149d297ee3868f4cec19143fad4a29d72457eafdb16ff154ef3f7257"
+    },
+    "shared/answer-ui/index.ts": {
+      "original": "ad81189c6cc639f25aa801c7b2c6232ee2a3cddae8d6e436023c05796e685fcc",
+      "baseline": "ad81189c6cc639f25aa801c7b2c6232ee2a3cddae8d6e436023c05796e685fcc",
+      "historical": "ad81189c6cc639f25aa801c7b2c6232ee2a3cddae8d6e436023c05796e685fcc",
+      "current": "ad81189c6cc639f25aa801c7b2c6232ee2a3cddae8d6e436023c05796e685fcc"
+    },
+    "shared/find-catalog.ts": {
+      "original": "901f355b5ad4a319685a11afb19ee6392cd4e73811270db4a2c1cdb2f1a1ac6a",
+      "baseline": "f1552e7fc660dca11c51fc1beee77acd32a3224dabf1b46add6010451bc1b4cd",
+      "historical": "f1552e7fc660dca11c51fc1beee77acd32a3224dabf1b46add6010451bc1b4cd",
+      "current": "f1552e7fc660dca11c51fc1beee77acd32a3224dabf1b46add6010451bc1b4cd"
+    },
+    "shared/games.ts": {
+      "original": "4072cdb82e952318084adee758a5082a21ac5d0333cc2cabfeb277a91fa2a9be",
+      "baseline": "4072cdb82e952318084adee758a5082a21ac5d0333cc2cabfeb277a91fa2a9be",
+      "historical": "4072cdb82e952318084adee758a5082a21ac5d0333cc2cabfeb277a91fa2a9be",
+      "current": "4072cdb82e952318084adee758a5082a21ac5d0333cc2cabfeb277a91fa2a9be"
+    },
+    "web/src/components/answer/registry.ts": {
+      "original": "dada69181cc9eaadd503b926cb70b183bbdda6795fc05e0cba328a24d7e217c3",
+      "baseline": "dada69181cc9eaadd503b926cb70b183bbdda6795fc05e0cba328a24d7e217c3",
+      "historical": "dada69181cc9eaadd503b926cb70b183bbdda6795fc05e0cba328a24d7e217c3",
+      "current": "dada69181cc9eaadd503b926cb70b183bbdda6795fc05e0cba328a24d7e217c3"
+    },
+    "web/src/components/answer/uis/game-kit.tsx": {
+      "original": "675012e3c10da74bec163633f5b7e73ce1459436a6bb638778e60745d11bb64b",
+      "baseline": "675012e3c10da74bec163633f5b7e73ce1459436a6bb638778e60745d11bb64b",
+      "historical": "675012e3c10da74bec163633f5b7e73ce1459436a6bb638778e60745d11bb64b",
+      "current": "675012e3c10da74bec163633f5b7e73ce1459436a6bb638778e60745d11bb64b"
+    },
+    "web/src/components/answer/uis/game-model-test.ts": {
+      "original": "4058cc5af08d60a793996dd1388e393d9197685712b8dd58e5359ffa9d0a1341",
+      "baseline": "4058cc5af08d60a793996dd1388e393d9197685712b8dd58e5359ffa9d0a1341",
+      "historical": "4058cc5af08d60a793996dd1388e393d9197685712b8dd58e5359ffa9d0a1341",
+      "current": "4058cc5af08d60a793996dd1388e393d9197685712b8dd58e5359ffa9d0a1341"
+    },
+    "web/src/components/answer/uis/game-model.ts": {
+      "original": "c1b3d5848914f50e25b080799d3fd251565aca69326dbbf459a52619a2de406b",
+      "baseline": "c1b3d5848914f50e25b080799d3fd251565aca69326dbbf459a52619a2de406b",
+      "historical": "c1b3d5848914f50e25b080799d3fd251565aca69326dbbf459a52619a2de406b",
+      "current": "c1b3d5848914f50e25b080799d3fd251565aca69326dbbf459a52619a2de406b"
+    },
+    "web/src/components/answer/uis/games-editors.tsx": {
+      "original": "f382d6ef03b0975776112e6e9b92f0bb4eee0a8657c15aacdc6e651b621e8d08",
+      "baseline": "f382d6ef03b0975776112e6e9b92f0bb4eee0a8657c15aacdc6e651b621e8d08",
+      "historical": "f382d6ef03b0975776112e6e9b92f0bb4eee0a8657c15aacdc6e651b621e8d08",
+      "current": "f382d6ef03b0975776112e6e9b92f0bb4eee0a8657c15aacdc6e651b621e8d08"
+    },
+    "web/src/components/answer/uis/games.tsx": {
+      "original": "9bf3bab624203f413ce9b033c18e0ade5f268b991ca259f3c8535e66303645c1",
+      "baseline": "9bf3bab624203f413ce9b033c18e0ade5f268b991ca259f3c8535e66303645c1",
+      "historical": "9bf3bab624203f413ce9b033c18e0ade5f268b991ca259f3c8535e66303645c1",
+      "current": "9bf3bab624203f413ce9b033c18e0ade5f268b991ca259f3c8535e66303645c1"
+    },
+    "web/src/features/games/AssetFrame.tsx": {
+      "original": "9b4d467fa6ba8e75545ee855d7c6e7c45fe36caa5c4f1ad8437b4370a89dccd6",
+      "baseline": "9b4d467fa6ba8e75545ee855d7c6e7c45fe36caa5c4f1ad8437b4370a89dccd6",
+      "historical": "9b4d467fa6ba8e75545ee855d7c6e7c45fe36caa5c4f1ad8437b4370a89dccd6",
+      "current": "9b4d467fa6ba8e75545ee855d7c6e7c45fe36caa5c4f1ad8437b4370a89dccd6"
+    },
+    "web/src/features/games/AssetModel.tsx": {
+      "original": "245820a3eaf7c2251928e980282179a9b5acf9cca6f79d4503ab389c64d3e039",
+      "baseline": "245820a3eaf7c2251928e980282179a9b5acf9cca6f79d4503ab389c64d3e039",
+      "historical": "245820a3eaf7c2251928e980282179a9b5acf9cca6f79d4503ab389c64d3e039",
+      "current": "245820a3eaf7c2251928e980282179a9b5acf9cca6f79d4503ab389c64d3e039"
+    },
+    "web/src/features/games/AssetShader.tsx": {
+      "original": "d1c6e44ee75f7bb289842f4c35544a3414116f09750de45a3762ec2346d63d78",
+      "baseline": "d1c6e44ee75f7bb289842f4c35544a3414116f09750de45a3762ec2346d63d78",
+      "historical": "d1c6e44ee75f7bb289842f4c35544a3414116f09750de45a3762ec2346d63d78",
+      "current": "d1c6e44ee75f7bb289842f4c35544a3414116f09750de45a3762ec2346d63d78"
+    },
+    "web/src/features/games/AssetTools.tsx": {
+      "original": "6ef01981bffaa04f35c363fce3332854e826b148600715374cc92d47573ef4e9",
+      "baseline": "6ef01981bffaa04f35c363fce3332854e826b148600715374cc92d47573ef4e9",
+      "historical": "6ef01981bffaa04f35c363fce3332854e826b148600715374cc92d47573ef4e9",
+      "current": "6ef01981bffaa04f35c363fce3332854e826b148600715374cc92d47573ef4e9"
+    },
+    "web/src/features/games/GameTab.tsx": {
+      "original": "017986bdf38b48ac846ed8ef355f5f12d1fa37accee38ee2eb55a3cdd8e13d1a",
+      "baseline": "017986bdf38b48ac846ed8ef355f5f12d1fa37accee38ee2eb55a3cdd8e13d1a",
+      "historical": "017986bdf38b48ac846ed8ef355f5f12d1fa37accee38ee2eb55a3cdd8e13d1a",
+      "current": "017986bdf38b48ac846ed8ef355f5f12d1fa37accee38ee2eb55a3cdd8e13d1a"
+    },
+    "web/src/features/games/NativeScene.tsx": {
+      "original": "422b9c24db36a485f3e63af4a29c92a542f5fa1782eaf0d004ab856dd0d2ab1a",
+      "baseline": "422b9c24db36a485f3e63af4a29c92a542f5fa1782eaf0d004ab856dd0d2ab1a",
+      "historical": "422b9c24db36a485f3e63af4a29c92a542f5fa1782eaf0d004ab856dd0d2ab1a",
+      "current": "422b9c24db36a485f3e63af4a29c92a542f5fa1782eaf0d004ab856dd0d2ab1a"
+    },
+    "web/src/features/games/Play.tsx": {
+      "original": "3b9673d76212f4dc0a99ea0b762e5506fdd8a69536f56f7ee43a9d4bbbd24fed",
+      "baseline": "3b9673d76212f4dc0a99ea0b762e5506fdd8a69536f56f7ee43a9d4bbbd24fed",
+      "historical": "3b9673d76212f4dc0a99ea0b762e5506fdd8a69536f56f7ee43a9d4bbbd24fed",
+      "current": "3b9673d76212f4dc0a99ea0b762e5506fdd8a69536f56f7ee43a9d4bbbd24fed"
+    },
+    "web/src/features/games/runtime-test.ts": {
+      "original": "dba7332790a11aed6a5fc27a567b5af63e4b8cd5f24253c32b2c296912c3412b",
+      "baseline": "dba7332790a11aed6a5fc27a567b5af63e4b8cd5f24253c32b2c296912c3412b",
+      "historical": "dba7332790a11aed6a5fc27a567b5af63e4b8cd5f24253c32b2c296912c3412b",
+      "current": "dba7332790a11aed6a5fc27a567b5af63e4b8cd5f24253c32b2c296912c3412b"
+    },
+    "web/src/features/games/runtime.ts": {
+      "original": "808fee8ac97aab5f8acef3a8ea262dda1c894966f543014213c0ad084b49e9bc",
+      "baseline": "808fee8ac97aab5f8acef3a8ea262dda1c894966f543014213c0ad084b49e9bc",
+      "historical": "808fee8ac97aab5f8acef3a8ea262dda1c894966f543014213c0ad084b49e9bc",
+      "current": "808fee8ac97aab5f8acef3a8ea262dda1c894966f543014213c0ad084b49e9bc"
+    },
+    "web/src/features/games/scene-test.ts": {
+      "original": "f2ae7ef7b93f04b93555746157336bb7aa3bd7eea6786b0b28a6a71ac5a6d629",
+      "baseline": "f2ae7ef7b93f04b93555746157336bb7aa3bd7eea6786b0b28a6a71ac5a6d629",
+      "historical": "f2ae7ef7b93f04b93555746157336bb7aa3bd7eea6786b0b28a6a71ac5a6d629",
+      "current": "f2ae7ef7b93f04b93555746157336bb7aa3bd7eea6786b0b28a6a71ac5a6d629"
+    },
+    "web/src/features/games/scene.ts": {
+      "original": "743f6fa648c4db44cfaf936375aad3a10f8a5ca2ce827b6dc9a716534a34239a",
+      "baseline": "743f6fa648c4db44cfaf936375aad3a10f8a5ca2ce827b6dc9a716534a34239a",
+      "historical": "743f6fa648c4db44cfaf936375aad3a10f8a5ca2ce827b6dc9a716534a34239a",
+      "current": "743f6fa648c4db44cfaf936375aad3a10f8a5ca2ce827b6dc9a716534a34239a"
+    },
+    "web/src/features/spaces/SpacePage.tsx": {
+      "original": "6d1160bc73dea895cd7b13a999f898a65bcb15210dcd44a97159a338039d27e4",
+      "baseline": "62d258a1d9fe600528bc7400cf2007f4f82e3680999d777fbc61a7a8d7a70345",
+      "historical": "62d258a1d9fe600528bc7400cf2007f4f82e3680999d777fbc61a7a8d7a70345",
+      "current": "62d258a1d9fe600528bc7400cf2007f4f82e3680999d777fbc61a7a8d7a70345"
+    },
+    "web/src/lib/nav.ts": {
+      "original": "29ce25b9672d7334119d49bce9435c2589996534f2c83cecd316639902cffb27",
+      "baseline": "29ce25b9672d7334119d49bce9435c2589996534f2c83cecd316639902cffb27",
+      "historical": "29ce25b9672d7334119d49bce9435c2589996534f2c83cecd316639902cffb27",
+      "current": "29ce25b9672d7334119d49bce9435c2589996534f2c83cecd316639902cffb27"
+    }
+  },
+  "all41PreFixStatesMatchedHistorical": true,
+  "currentHistoricalMatches": 39,
+  "changedOriginalFiles": [
+    "plugins/game-dev/server/game_test.py",
+    "plugins/game-dev/server/playtest_test.py"
+  ],
+  "findings": [
+    "Game API inventory requires project view access; starter creation requires edit access and uses exclusive creation",
+    "Inventory is bounded and skips symbolic links in its entries; this is not a sandbox against concurrent hostile filesystem mutation",
+    "Native tools execute trusted project code with fixed argument vectors, bounded output/deadlines and process-group cleanup; configured agent approval modes remain in force",
+    "Built-in game plugin defaults once, persists explicit disable/removal, loads MCP additions only for matching tasks, and excludes browser-only/confidential sessions",
+    "Configured editor bridge accepts fixed absolute commands or exact loopback HTTP endpoints, refuses redirects and constrains callable tool arguments",
+    "Playtests use a disposable offline browser context and scripts-only game frame; only exact pinned Phaser/Three.js engine URLs can be fetched without redirects",
+    "Model previews reject file-supplied external resource references; scene values and shader text remain data, not application JavaScript",
+    "Verified regression-test defect: unresolved /tmp fixtures failed canonical /private/tmp artifact containment on macOS. Three scratch roots now resolve before use; no application filesystem containment was changed"
+  ],
+  "validation": {
+    "originalSourceTypesPassed": true,
+    "originalSourceMappedSuites": 94,
+    "originalSourceCheck": "/tmp/hydor-check-l_n77563/run.log",
+    "finalCheck": "/tmp/hydor-check-cussmi_x/run.log",
+    "pythonBefore": "/tmp/hydor-game-python-check-j70rhe0o/run.log",
+    "pythonAfter": "/tmp/hydor-game-python-check-kp93mjxi/run.log",
+    "pythonTestsReported": 19,
+    "pythonActivePassed": 13,
+    "pythonSkipped": 6,
+    "pythonSkipReason": "Optional real-browser fixtures remain disabled; no installed game engine or GPU used",
+    "executionNotes": "A concurrent elevated request was superseded by the command approval UI. The non-elevated rerun passed the artifact path assertion but could not bind its random loopback HTTP fixture. The final elevated run tests that same generated fixture; no application safety check was disabled.",
+    "historicalSource": "c7de6b5d4a889ee69babcbc071c6314ebe05ce2d",
+    "historicalDefaultLinuxSuites": 792,
+    "notCurrentFullRegression": true,
+    "noDirectMap": [
+      "shared/games.ts"
+    ]
+  },
+  "assets": {
+    "uiAdded": 163,
+    "uiRemoved": 0,
+    "languages": {
+      "de": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "el": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "es": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "fr": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "ja": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "pt": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      },
+      "zh": {
+        "missingAdded": [],
+        "placeholderMismatch": [],
+        "existingValuesChanged": 0
+      }
+    },
+    "guide": {
+      "de/04-projects.md": {
+        "headingCount": 67,
+        "englishHeadingCount": 67,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/14-connections.md": {
+        "headingCount": 45,
+        "englishHeadingCount": 45,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "de/23-plugins.md": {
+        "headingCount": 16,
+        "englishHeadingCount": 16,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/04-projects.md": {
+        "headingCount": 67,
+        "englishHeadingCount": 67,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/14-connections.md": {
+        "headingCount": 45,
+        "englishHeadingCount": 45,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "el/23-plugins.md": {
+        "headingCount": 16,
+        "englishHeadingCount": 16,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/04-projects.md": {
+        "headingCount": 67,
+        "englishHeadingCount": 67,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/14-connections.md": {
+        "headingCount": 45,
+        "englishHeadingCount": 45,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "es/23-plugins.md": {
+        "headingCount": 16,
+        "englishHeadingCount": 16,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/04-projects.md": {
+        "headingCount": 67,
+        "englishHeadingCount": 67,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/14-connections.md": {
+        "headingCount": 45,
+        "englishHeadingCount": 45,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "fr/23-plugins.md": {
+        "headingCount": 16,
+        "englishHeadingCount": 16,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/04-projects.md": {
+        "headingCount": 67,
+        "englishHeadingCount": 67,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/14-connections.md": {
+        "headingCount": 45,
+        "englishHeadingCount": 45,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "ja/23-plugins.md": {
+        "headingCount": 16,
+        "englishHeadingCount": 16,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/04-projects.md": {
+        "headingCount": 67,
+        "englishHeadingCount": 67,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/14-connections.md": {
+        "headingCount": 45,
+        "englishHeadingCount": 45,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "pt/23-plugins.md": {
+        "headingCount": 16,
+        "englishHeadingCount": 16,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/04-projects.md": {
+        "headingCount": 67,
+        "englishHeadingCount": 67,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/14-connections.md": {
+        "headingCount": 45,
+        "englishHeadingCount": 45,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      },
+      "zh/23-plugins.md": {
+        "headingCount": 16,
+        "englishHeadingCount": 16,
+        "linkAddressesMatch": true,
+        "scriptTags": 0
+      }
+    },
+    "images": {
+      "docs/guide/images/connections-light.webp": {
+        "bytes": 87064,
+        "sha256": "0a5da23dc951df336afc7d3b64ddf6a0cefcc55d60f9fce7e4d62a90cff60c9d",
+        "size": [
+          1600,
+          986
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/connections.webp": {
+        "bytes": 82600,
+        "sha256": "18f9c049dbe1869770b9b70a146bbbd237a5fd156b3b8ccf2210af372bad0b97",
+        "size": [
+          1600,
+          986
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/plugins-light.webp": {
+        "bytes": 86116,
+        "sha256": "eaf8a6ff48e0a7bd28a02f64d3bd798542a0e4d91890c25e3808f0d280073325",
+        "size": [
+          1600,
+          1220
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/plugins.webp": {
+        "bytes": 79690,
+        "sha256": "5213bfa5884ddcafa6376ded8199e390759c2cf4b25314b7e85e47a67cfbb930",
+        "size": [
+          1600,
+          1220
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects-light.webp": {
+        "bytes": 71696,
+        "sha256": "cba7a0dbd846effd5cd71a5b186a846370517fdd4186366eb7d7fc13b25b267d",
+        "size": [
+          1600,
+          1075
+        ],
+        "decodedToPNG": true
+      },
+      "docs/guide/images/projects.webp": {
+        "bytes": 68768,
+        "sha256": "8f7a078996a910ad689f611d0097c4b3b159678bd22fdeef9f6467b338a1b52b",
+        "size": [
+          1600,
+          1075
+        ],
+        "decodedToPNG": true
+      }
+    },
+    "vectors": {
+      "modelUnchanged": true,
+      "added": 14,
+      "removed": 5,
+      "replacedExisting": 0
+    }
+  },
+  "translationReview": "Structural and placeholder checks only; not complete semantic translation acceptance. Historical screenshots are source-review material, not current native visual acceptance.",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/game-source-review-61fca844",
+  "archiveChecksums": {
+    "python-before.log": "05c3126535a10dc9c9f05724112195e161926eb8db103d846ccbb78c72ac6301",
+    "projects.png": "b130a99381321a78ffd6a5c76f6cfe1cc320ffccf3e80abf9dc4c350d3901b8b",
+    "python-sandbox.log": "ffeac080701faf3f9bf9ae861533a3be5d81b07772333d7e1757360675c2ee11",
+    "fixture-fix.patch": "c4dfedcebbd20797a9fb4b9ed68202a2c95df90382dc933dbde61f500473b8bf",
+    "original-code.patch": "2560532e51a7dd70bae49379c4d4651962a8b1a4f7883d2408fae1e8097cc69b",
+    "connections.png": "1dbba92a29f610364bb1b11dc213f935bfe1908508f5567e2a8e3220da2f3687",
+    "plugins.png": "01e55d7c57ae1603706355c31b6bf8a276b37348c0b2ed0b8315f399efe7cb61",
+    "plugin-artifacts.txt": "24e338f4c49e05c15285c92de8a3d8c7955980d7b40bade39f0a779c0b585f10",
+    "original-English.patch": "989dbe8641a45fecfcf43c9694baf98748faec4eebf003ea714fba1fe4fab9fa",
+    "final-check.log": "8414067507e48c5fad20ca7d181c2917938ae1d102e3962cd3755bd92e2617fc",
+    "assets-proof.json": "481106fdcc6cff1cc82fda4c68dcd167fe0eba61657f75ba2a76d4146aac45bf",
+    "python-after.log": "cc7a55fdd55ad038c7543775ab7dc04f12f568dd13a9384600fd6b5f5116ea34",
+    "original-source-check.log": "933db500cf5f1b006b748fa852db2c8de0505f6df3c6506cae0d930fe250d59e"
+  },
+  "remaining": [
+    "Actual native Game UI and optional engine/editor/browser integration; no real engine, account, paid service, media playback or GPU acceptance is claimed",
+    "Eight-workspace original review and current full regression",
+    "Visible/physical browser, platform/provider/distribution and recovery/idle-handoff gates"
+  ],
+  "installedApplicationChanged": false,
+  "liveDataChanged": false,
+  "nativePackageRebuilt": false,
+  "runtimeCommitReviewsRemaining": 1,
+  "installationAuthorized": false
+}
