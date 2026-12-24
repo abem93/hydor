@@ -14,6 +14,7 @@ import { Group, Row } from '../settings/kit';
 import { BarRow } from './BarQueue';
 import { savePrefs, usePrefs } from './browsing';
 import { Note, Panel } from './Panel';
+import { passkeyWords } from './passkeyWords';
 import {
   answerPending,
   checkBreaches,
@@ -608,14 +609,6 @@ export function KeyPopover({ tab, anchor, open, onClose }: { tab: BrowserTab; an
 }
 
 // ---- Settings → Browser → Passwords -------------------------------------------------------------------------------------
-
-/** What passkeys can do here, in a line. */
-function passkeyWords(p: { platformAuth: string } | null): string {
-  if (!p) return 'Security keys work on sites that offer passkeys.';
-  if (p.platformAuth === 'windows-hello') return 'Windows Hello and security keys work. Passkeys kept on your phone or in another app are not reachable here.';
-  if (p.platformAuth === 'touch-id-off') return 'Security keys work. Touch ID is off: it needs Apple’s signing for this app, which this copy of Hydor does not have.';
-  return 'Security keys work. Passkeys kept on your phone or in another app are not reachable here.';
-}
 
 export function PasswordsSettings({ vaultOnly = false }: { vaultOnly?: boolean } = {}) {
   const prefs = usePrefs((s) => s.prefs);

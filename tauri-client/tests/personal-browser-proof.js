@@ -17,7 +17,10 @@
    await wait(async()=>{const v=await view();return v.open&&v.tabs.some(t=>t.url.includes('/submitted'));},'personal tabs survive WebKit reload');
    assert(await invoke('reveal',{id:result.recordId})==='generated-personal-password','encrypted login retained');
    const original=location.pathname+location.search;history.replaceState({},'','/m/foreign/browser');assert(window.hydorDesktop.browserMode===undefined,'forwarded SPA context loses capability');let denied=false;try{await invoke('fill',{target:result.target,id:result.recordId});}catch{denied=true;}assert(denied,'forwarded native fill denied');history.replaceState({},'',original);
-   window.__hydorScratchProof={done:true,ok:true,...result,reload:true,forwardedDenied:true,cookieExposed:document.cookie.includes('wa_session='),keychainUsed:false};return;
+   if(location.pathname!=='/settings'){location.href='/settings?s=browser&find=Passkeys';return;}
+   await wait(()=>document.body.innerText.includes('Passkeys are not available in this browser.'),'Settings reflects the real unavailable passkey capability');
+   assert(!document.body.innerText.includes('Security keys work.'),'Settings does not promise unsupported security keys');
+   window.__hydorScratchProof={done:true,ok:true,...result,reload:true,forwardedDenied:true,passkeysSettingsTruthful:true,cookieExposed:document.cookie.includes('wa_session='),keychainUsed:false};return;
   }
   if(location.pathname!=='/browser'){location.href='/browser?url='+encodeURIComponent(fixture.pageOrigin+'/a');return;}
   const alpha=await wait(async()=>{const v=await view();return v.open&&v.tabs.find(t=>t.title==='Generated Alpha');},'Personal Browser UI starts actual Chromium');

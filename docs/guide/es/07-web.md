@@ -1667,7 +1667,7 @@ Nada sale de tu computadora por nada de esto, y no se llama a ningún modelo. Un
 
 ### Contraseñas y llaves de acceso
 
-En la versión preliminar de Tauri, el chip de contraseñas rellena un inicio de sesión guardado o sugiere una contraseña segura para registrarte. Tras iniciar sesión correctamente, la barra ofrece **Mostrar**, **Guardar**, **Ahora no** y **Nunca para este sitio**. No se guarda nada automáticamente. Las preguntas sin responder permanecen solo en memoria hasta 30 minutos y desaparecen al cerrar la pestaña o ceder el control a un agente. Las llaves de seguridad físicas y las claves de acceso de la plataforma no están disponibles en esta versión preliminar.
+En la versión preliminar de Tauri, el chip de contraseñas rellena un inicio de sesión guardado o sugiere una contraseña segura para registrarte. Tras iniciar sesión correctamente, la barra ofrece **Mostrar**, **Guardar**, **Ahora no** y **Nunca para este sitio**. No se guarda nada automáticamente. Las preguntas sin responder permanecen solo en memoria hasta 30 minutos y desaparecen al cerrar la pestaña o ceder el control a un agente. Las llaves de seguridad físicas y las claves de acceso de la plataforma no están disponibles en esta versión preliminar. La configuración muestra la disponibilidad de llaves de acceso que informa el navegador; mientras se carga la respuesta, muestra **Comprobando…**.
 
 Los campos de contraseña se vuelven a comprobar después de que la página o un marco incrustado se muestre o cambie de tamaño.
 

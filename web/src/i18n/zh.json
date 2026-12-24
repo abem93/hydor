@@ -37508,5 +37508,6 @@
   "This extension needs a supported Manifest V3 version": "此扩展需要受支持的 Manifest V3 版本",
   "The approved extension changed; review it again": "已批准的扩展发生了变化，请重新审核",
   "Secure network isolation is not available on this architecture": "此架构不支持安全的网络隔离",
-  "Hydor could not create a private connection for this session": "Hydor 无法为此会话创建私有连接"
+  "Hydor could not create a private connection for this session": "Hydor 无法为此会话创建私有连接",
+  "Passkeys are not available in this browser.": "此浏览器不支持通行密钥。"
 }

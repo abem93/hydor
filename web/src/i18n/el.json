@@ -37510,5 +37510,6 @@
   "This extension needs a supported Manifest V3 version": "Αυτή η επέκταση χρειάζεται υποστηριζόμενη έκδοση Manifest V3",
   "The approved extension changed; review it again": "Η εγκεκριμένη επέκταση άλλαξε· ελέγξτε την ξανά",
   "Secure network isolation is not available on this architecture": "Η ασφαλής απομόνωση δικτύου δεν είναι διαθέσιμη σε αυτή την αρχιτεκτονική",
-  "Hydor could not create a private connection for this session": "Το Hydor δεν μπόρεσε να δημιουργήσει ιδιωτική σύνδεση για αυτή τη συνεδρία"
+  "Hydor could not create a private connection for this session": "Το Hydor δεν μπόρεσε να δημιουργήσει ιδιωτική σύνδεση για αυτή τη συνεδρία",
+  "Passkeys are not available in this browser.": "Τα κλειδιά πρόσβασης δεν είναι διαθέσιμα σε αυτό το πρόγραμμα περιήγησης."
 }

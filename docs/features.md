@@ -950,7 +950,7 @@ What your own browser keeps for you.
   - **Import…** from Chrome, Edge, Firefox, Safari, Bitwarden and 1Password exports (counts first, one-time codes not imported, then the offer to trash the file).
   - **Agents may use it** for each sign-in, which writes two vault keys (`LOGIN_<SITE>_USERNAME`, `LOGIN_<SITE>_PASSWORD`) for that host only, typed by agents by name without seeing them.
 - **How passwords are held**: sealed in the vault's database, each value bound to its row and column; no route returns one, and agents are refused every route of your own browsing.
-- **Passkeys** as Chromium offers them: security keys everywhere, Windows Hello on Windows. Touch ID is off (it needs Apple's signing with a keychain group), and the app says so.
+- **Passkeys** as the desktop browser reports them: the Electron browser supports security keys and Windows Hello on Windows; the streamed Tauri preview reports passkeys unavailable. Settings waits for the capability report before describing support. Touch ID is off (it needs Apple's signing with a keychain group), and the app says so.
   - Settings → Browser → **Passwords** has the two offers, the passkey state, the vault key's switch and the recovery key.
 - **The vault's key in the system's key store** (desktop app): the macOS Keychain, Windows' DPAPI or a GNOME or KDE keyring, through Electron's safeStorage, handed to the server over the app's private channel only.
   - The key file is sealed, read back and checked before it is deleted, then the vault gets a key that was never on the disk.

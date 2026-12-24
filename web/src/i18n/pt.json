@@ -35687,5 +35687,6 @@
   "This extension needs a supported Manifest V3 version": "Esta extensão precisa de uma versão compatível do Manifest V3",
   "The approved extension changed; review it again": "A extensão aprovada mudou; revise-a novamente",
   "Secure network isolation is not available on this architecture": "O isolamento seguro de rede não está disponível nesta arquitetura",
-  "Hydor could not create a private connection for this session": "O Hydor não conseguiu criar uma conexão privada para esta sessão"
+  "Hydor could not create a private connection for this session": "O Hydor não conseguiu criar uma conexão privada para esta sessão",
+  "Passkeys are not available in this browser.": "Chaves de acesso não estão disponíveis neste navegador."
 }

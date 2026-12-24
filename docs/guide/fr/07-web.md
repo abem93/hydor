@@ -1667,7 +1667,7 @@ Rien ne quitte votre ordinateur pour tout cela, et aucun modèle n’est appelé
 
 ### Mots de passe et clés d’accès
 
-Dans la version préliminaire Tauri, la pastille des mots de passe remplit une connexion enregistrée ou propose un mot de passe robuste pour une inscription. Après une connexion réussie, la barre propose **Afficher**, **Enregistrer**, **Pas maintenant** et **Jamais pour ce site**. Rien n’est enregistré automatiquement. Les questions sans réponse restent seulement en mémoire pendant 30 minutes au maximum et disparaissent à la fermeture de l’onglet ou lorsqu’un agent prend le contrôle. Les clés de sécurité physiques et les clés d’accès de la plateforme ne sont pas disponibles dans cette version préliminaire.
+Dans la version préliminaire Tauri, la pastille des mots de passe remplit une connexion enregistrée ou propose un mot de passe robuste pour une inscription. Après une connexion réussie, la barre propose **Afficher**, **Enregistrer**, **Pas maintenant** et **Jamais pour ce site**. Rien n’est enregistré automatiquement. Les questions sans réponse restent seulement en mémoire pendant 30 minutes au maximum et disparaissent à la fermeture de l’onglet ou lorsqu’un agent prend le contrôle. Les clés de sécurité physiques et les clés d’accès de la plateforme ne sont pas disponibles dans cette version préliminaire. Les paramètres affichent la disponibilité des clés d’accès signalée par le navigateur ; pendant le chargement de la réponse, ils affichent **Vérification…**.
 
 Les champs de mot de passe sont vérifiés à nouveau après l’affichage ou le redimensionnement de la page ou d’un cadre intégré.
 

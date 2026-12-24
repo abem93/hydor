@@ -1668,7 +1668,7 @@ Nothing leaves your computer for any of this, and no model is called. A link ano
 
 ### Passwords and passkeys
 
-In the Tauri preview, the password chip fills a saved sign-in or suggests a strong password for a sign-up form. After a successful sign-in, the bar offers **Show**, **Save**, **Not now** and **Never for this site**. Nothing is saved automatically. Unanswered questions stay only in memory for up to 30 minutes and go away when the tab closes or an agent takes control. Physical security keys and platform passkeys are not available in this preview.
+In the Tauri preview, the password chip fills a saved sign-in or suggests a strong password for a sign-up form. After a successful sign-in, the bar offers **Show**, **Save**, **Not now** and **Never for this site**. Nothing is saved automatically. Unanswered questions stay only in memory for up to 30 minutes and go away when the tab closes or an agent takes control. Physical security keys and platform passkeys are not available in this preview. Settings shows the passkey availability reported by your browser; while the answer loads, it shows **Checking…**.
 
 Password fields are checked again after a page or embedded frame is laid out or resized.
 

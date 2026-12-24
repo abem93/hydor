@@ -1667,7 +1667,7 @@ Nada sai do seu computador por causa disso, e nenhum modelo é chamado. Um link 
 
 ### Senhas e chaves de acesso
 
-Na prévia do Tauri, o chip de senhas preenche um login salvo ou sugere uma senha forte para cadastro. Após um login bem-sucedido, a barra oferece **Mostrar**, **Salvar**, **Agora não** e **Nunca para este site**. Nada é salvo automaticamente. Perguntas sem resposta ficam apenas na memória por até 30 minutos e desaparecem quando a aba fecha ou um agente assume o controle. Chaves de segurança físicas e chaves de acesso da plataforma não estão disponíveis nesta prévia.
+Na prévia do Tauri, o chip de senhas preenche um login salvo ou sugere uma senha forte para cadastro. Após um login bem-sucedido, a barra oferece **Mostrar**, **Salvar**, **Agora não** e **Nunca para este site**. Nada é salvo automaticamente. Perguntas sem resposta ficam apenas na memória por até 30 minutos e desaparecem quando a aba fecha ou um agente assume o controle. Chaves de segurança físicas e chaves de acesso da plataforma não estão disponíveis nesta prévia. As configurações mostram a disponibilidade de chaves de acesso informada pelo navegador; enquanto a resposta carrega, mostram **Verificando…**.
 
 Os campos de senha são verificados novamente depois que a página ou um quadro incorporado é exibido ou redimensionado.
 

@@ -1667,7 +1667,7 @@ Dafür verlässt nichts deinen Computer, und es wird kein Modell aufgerufen. Ein
 
 ### Passwörter und Passkeys
 
-In der Tauri-Vorschau füllt der Passwort-Chip gespeicherte Zugangsdaten aus oder schlägt für eine Registrierung ein starkes Passwort vor. Nach einer erfolgreichen Anmeldung bietet die Leiste **Anzeigen**, **Speichern**, **Nicht jetzt** und **Nie für diese Website** an. Nichts wird automatisch gespeichert. Unbeantwortete Fragen bleiben höchstens 30 Minuten im Speicher und verschwinden, wenn der Tab geschlossen wird oder ein Agent die Steuerung übernimmt. Physische Sicherheitsschlüssel und Plattform-Passkeys sind in dieser Vorschau nicht verfügbar.
+In der Tauri-Vorschau füllt der Passwort-Chip gespeicherte Zugangsdaten aus oder schlägt für eine Registrierung ein starkes Passwort vor. Nach einer erfolgreichen Anmeldung bietet die Leiste **Anzeigen**, **Speichern**, **Nicht jetzt** und **Nie für diese Website** an. Nichts wird automatisch gespeichert. Unbeantwortete Fragen bleiben höchstens 30 Minuten im Speicher und verschwinden, wenn der Tab geschlossen wird oder ein Agent die Steuerung übernimmt. Physische Sicherheitsschlüssel und Plattform-Passkeys sind in dieser Vorschau nicht verfügbar. Die Einstellungen zeigen die vom Browser gemeldete Verfügbarkeit von Passkeys; während die Antwort geladen wird, steht dort **Wird geprüft …**.
 
 Passwortfelder werden erneut geprüft, nachdem die Seite oder ein eingebetteter Frame dargestellt oder in der Größe geändert wurde.
 
