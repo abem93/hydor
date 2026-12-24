@@ -1,0 +1,113 @@
+{
+  "sourceCommit": "4ced0e2686425d3b1b60b10930b5238aaaf25134",
+  "currentForkHead": "3b6a97a99c8f5b05cee9e0886ab72035324a2eed",
+  "packagedRuntimeCommit": "da8f6d99c81990ba9459f980db4d6b321766d8ce",
+  "onlyDocumentationDiffers": [
+    "docs/audits/linux-complete-4ced0e26.json",
+    "docs/audits/workstation-plan.md",
+    "docs/fork-updates.md",
+    "docs/workstation-integrations.md",
+    "tauri-client/PARITY.md"
+  ],
+  "status": "two-additional-local-browser-suites-passed",
+  "cases": [
+    {
+      "case": "browser",
+      "test": "server/browser/selftest.ts",
+      "exit": 0,
+      "assertionChecksPassed": 32,
+      "noBrowserSkip": false,
+      "log": "/tmp/hydor-qa-disk/hydor-optional-browser-1addn0jh/browser/run.log"
+    },
+    {
+      "case": "pagechecks",
+      "test": "server/webapps/pagechecks/pagechecks-test.ts",
+      "exit": 0,
+      "assertionChecksPassed": 53,
+      "noBrowserSkip": false,
+      "log": "/tmp/hydor-qa-disk/hydor-optional-browser-1addn0jh/pagechecks/run.log"
+    }
+  ],
+  "defaultSuiteEvidence": "linux-complete-4ced0e26.json",
+  "defaultSuiteCountUnchanged": 808,
+  "configuredOptionalCountUnchanged": 12,
+  "additionalOptionalSuitesExecuted": 2,
+  "remainingOptionalNotRunHere": [
+    {
+      "test": "server/wiki/session/codex-live-test.ts",
+      "needs": "a locally installed Codex CLI and local loopback networking"
+    },
+    {
+      "test": "server/connections/selftest.ts",
+      "needs": "the network"
+    },
+    {
+      "test": "server/computer/windows-test.ts",
+      "needs": "Windows"
+    },
+    {
+      "test": "server/computer/x11-test.ts",
+      "needs": "an X display"
+    },
+    {
+      "test": "server/desktop-test.ts",
+      "needs": "the desktop app built (desktop/)"
+    },
+    {
+      "test": "server/webapps/pagechecks/pagechecks-proof-test.ts",
+      "needs": "a Chromium and the network (the real apps in server/webapps/fixtures/apps, one of which installs its packages)"
+    },
+    {
+      "test": "server/mail/live-test.ts",
+      "needs": "a test mail server (GreenMail; see the file)"
+    },
+    {
+      "test": "server/webapps/server-proof-test.ts",
+      "needs": "Docker with privileged containers, a Chromium, the network and HYDOR_SERVER_PROOF=1"
+    },
+    {
+      "test": "server/webapps/remote/launch-proof-test.ts",
+      "needs": "Docker with privileged containers, the network and HYDOR_LAUNCH_PROOF=1"
+    },
+    {
+      "test": "server/webapps/walk-test.ts",
+      "needs": "a Chromium, HOME and DATA_DIR in scratch folders, ports 4760 to 4768 (with HYDOR_WALK_SERVER=1, Docker too)"
+    }
+  ],
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/flat-files-da8f6d99/linux-browser-4ced0e26",
+  "isolation": {
+    "userId": 1000,
+    "privateDataAndProfiles": true,
+    "ipDefaultRouteAbsent": true,
+    "cgroupReadOnly": true,
+    "hostFilesystemMounts": false,
+    "realDataCopied": false,
+    "browserInstalledBeforeRun": true,
+    "packagesDownloaded": false,
+    "macWindowsOpened": false,
+    "sourceCleanAfter": true
+  },
+  "driverRestored": true,
+  "ownedVMStopped": true,
+  "notVerified": [
+    "Physical and visible Mac/iPad/Stage Manager/external-display acceptance",
+    "Real providers, recovery import, cold backup and idle handoff",
+    "Current npm advisory clearance",
+    "Other optional suites not executed by this supplement"
+  ],
+  "installReady": false,
+  "evidenceSha256": {
+    "pagechecks-run.log": "c467812477497962c103ea6c75e77523d27ccab3f5201a61b4fd1f0994f9b982",
+    "start.log": "1bb0d67b22e86491f1a0e4f94133e741233400f71bad9f4eea4d09ead793cdb9",
+    "browser-run.log": "5014627dc0a901cc5bede19c9fc0fb54138974334a5f3b1dc7981ae1d8e9ce7a",
+    "run.log": "14d6828864ca493d9beb7238056e28c3c903adc6282b08a2b1a7a4aa17f6ea51",
+    "guest-proof.json": "5c52c658454ff3649cd2c2dcced1859143971a4636b275ddd5301e0c18afdba0",
+    "console-readiness.json": "93549ca701d19c9958f6786d4f50f11d7f623168b03dca8c158be6dbd807d343",
+    "containment.log": "beee4e2145bd56677a9b78c210085b2b924872ddefa4a606e699276e3661e2b6",
+    "host-driver.py": "c2a0cea95f5b8cf33d87da5de3237ee722eaf491a11bc4442e2730b3d725a25b",
+    "stop.log": "b38bf1cde53179db7db6bb566384b8a6a97f02fffa2aade3b74e359d1415018c",
+    "prior-state.json": "d67a9cef8427dcb406dae4f0bb5de534f7081c8fe7bfeef51575b4569ef794f3",
+    "guest-driver.py": "5d800b392ef3fecaec7d0fb65077548af0e418ccfb9a12aa1b4c606d75895812",
+    "proof.json": "1faf551aac9e6de14b9cac4107fb993c60db472db88608d8c76a3a305079f11d"
+  }
+}
