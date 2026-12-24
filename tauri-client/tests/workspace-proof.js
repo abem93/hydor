@@ -367,7 +367,7 @@
       assert(location.pathname === '/agents/schedules', 'renewed window retains its page');
       await wait(() => document.querySelector('[data-i18n="schedules"]'), 'authenticated schedules page after renewal');
       assert(!document.cookie.split(';').some(value => value.trim().startsWith('wa_session=')), 'renewed cookie remains private');
-      window.__hydorScratchProof = { done: true, ok: true, ...results, signInAfterRevocation: true };
+      window.__hydorScratchProof = { done: true, ok: true, ...results, signInAfterRevocation: true, documentVisibility:document.visibilityState };
     }
   } catch (error) { window.__hydorScratchProof = { done: true, ok: false, stage: sessionStorage.getItem('qa-stage'), error: error.message, ...results }; }
 })();

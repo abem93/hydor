@@ -71,7 +71,7 @@
    if(stage==='menu-terminal'){
     result.menuTerminalCwd=terminal.cwd;sessionStorage.setItem('engineering-result',JSON.stringify(result));sessionStorage.setItem('engineering-stage','menu-terminal-fallback');location.href='/s/'+encodeURIComponent(fixture.keys[1]);return;
    }
-   result.menuTerminalFallback=terminal.cwd;result.cookieExposed=document.cookie.includes('wa_session=');assert(!result.cookieExposed,'HttpOnly sign-in');window.__hydorScratchProof={...result,done:true,ok:true};return;
+   result.menuTerminalFallback=terminal.cwd;result.cookieExposed=document.cookie.includes('wa_session=');assert(!result.cookieExposed,'HttpOnly sign-in');window.__hydorScratchProof={...result,done:true,ok:true,documentVisibility:document.visibilityState};return;
   }
   throw Error('Unknown engineering stage');
  }catch(error){window.__hydorScratchProof={...result,done:true,ok:false,stage,error:String(error),text:document.body.innerText.slice(-1200)};}

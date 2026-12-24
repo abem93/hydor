@@ -1,4 +1,5 @@
 import {spawnHost} from './host.mjs';
+import {requireVisibleConsole} from './visible-preflight.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,6 +13,8 @@ const engineering = process.env.HYDOR_ENGINEERING_ONLY === '1';
 const responsive = process.env.HYDOR_RESPONSIVE_ONLY === '1';
 assert([engineering,responsive,media].filter(Boolean).length<=1,'Select one native proof scenario');
 assert.equal(process.env.HYDOR_TEST_NO_KEYCHAIN,'1','GUI workspace fixtures require HYDOR_TEST_NO_KEYCHAIN=1');
+assert(process.argv.length<=3&&(process.argv[2]===undefined||process.argv[2]==='--visible'),'Use optional --visible only');
+const visible=process.argv[2]==='--visible',visibleBefore=visible?requireVisibleConsole():null;
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const runtimeRoot = process.env.HYDOR_TEST_RUNTIME || path.join(root, 'tauri-client/runtime');
 assert(fs.existsSync(path.join(runtimeRoot, 'runtime.json')), 'Stage the standalone runtime first');
@@ -105,7 +108,7 @@ const env = Object.fromEntries(['PATH', 'LANG', 'TZ', 'TERM', 'HOME'].filter(k =
 env.CUDA_VISIBLE_DEVICES = '';
 // Native macOS Keychain needs the login environment; the Node supervisor sets its child's scratch HOME itself.
 const executable = process.env.HYDOR_TAURI_EXE || path.join(root, 'tauri-client/src-tauri/target/release/hydor-tauri');
-const app = spawn(executable, ['-ApplePersistenceIgnoreState','YES','--scratch-backend', config, '--scratch-proof', proof, '--scratch-script', script], { env, stdio: ['ignore', log, log] });
+const app = spawn(executable, ['-ApplePersistenceIgnoreState','YES','--scratch-backend', config, '--scratch-proof', proof, '--scratch-script', script,...(visible?['--scratch-visible']:[])], { env, stdio: ['ignore', log, log] });
 try {
  const exit = await Promise.race([new Promise(resolve => app.once('exit', resolve)), new Promise((_, reject) => { const timer = setTimeout(() => reject(Error('Native workspace timed out')), 120000); timer.unref(); })]);
  const result = fs.existsSync(proof) ? JSON.parse(fs.readFileSync(proof, 'utf8')) : null;
@@ -120,6 +123,8 @@ try {
  if(!engineering&&!responsive&&!media&&process.env.HYDOR_BRIDGE_ONLY!=='1'){assert.equal(result.fullDiskAccess,true,'Actual fixed native privacy settings action');assert.equal(result.forkUpdateStatus,true,'Actual rendered fork update status');assert.equal(result.eventReconnect,true,'Actual event transport replacement after online');assert.equal(result.sessionContextMenu,true,'Actual per-session streamed context menu');assert.equal(result.sessionRichEditing,true,'Actual per-session rich-editor paste/copy/undo');assert.equal(result.sessionIframeEditing,true,'Actual per-session cross-process iframe editing');assert(browserEvents.includes('generated-child-loaded'),'Generated cross-process iframe reached its explicitly allowed fixture server');assert.equal(result.contextLongPressNoClick,true,'Context long press cannot click the generated form');assert(browserEvents.some(url=>url.includes('type=input&target=INPUT&value=native-qa')), 'Generated page received typed QA text');assert(browserEvents.some(url=>url.includes('type=pointerdown&target=BUTTON')), 'Generated page received QA button pointer');}
  assert(!fs.existsSync(path.join(data, 'vault.key')), 'No plaintext scratch vault key');
  if(engineering){assert.equal(git(['-C',repo,'rev-parse','HEAD']),gitHashes.main,'Main branch unchanged');assert.equal(git(['-C',dirs[0],'log','-1','--format=%s']),'Native engineering selected change');assert.equal(git(['-C',dirs[0],'status','--porcelain']),'?? untracked.txt','Only the excluded generated file remains');assert.equal(fs.readFileSync(path.join(dirs[0],'untracked.txt'),'utf8'),'Generated untracked file\n');assert.equal(git(['-C',repo,'remote']), '','No external Git remote');}
+ if(visible){assert.equal(result.documentVisibility,'visible','Actual workspace document must be visible');result.visibleConsole={before:visibleBefore,after:requireVisibleConsole()};result.visibleVerification=true;}else{assert.equal(result.documentVisibility,'hidden','Default workspace fixture must remain hidden');result.visibleVerification=false;}
+ fs.writeFileSync(proof,JSON.stringify(result,null,2)+'\n');
  console.log('PASS native WebKit workspace:', JSON.stringify(result));
  if(process.env.HYDOR_TEST_STALE_OWNER==='1')console.log('PASS actual Tauri startup recovered a leftover legacy owner under its kernel lifetime lease.');
  console.log('Proof:', proof);

@@ -425,5 +425,78 @@
       "audit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "proof.json": "25046af0557738e9d9fd6927fb3bb4d3063109dd4641f56939122400165f9b87"
     }
+  },
+  "visibleFixturePreparation": {
+    "status": "refusal-and-default-hidden-checks-passed",
+    "productSource": "6606c78c06b59cdf12743186f77e4617f922bac4",
+    "fixtureSourceBase": "8ca628377f86ba87eacea7b30d4ebb9354152fbb",
+    "applicationRuntimeChanged": false,
+    "existingNativeMode": "--scratch-visible",
+    "newRunnerOptions": [
+      "native-files.mjs <dimensions> --visible",
+      "native-workspace.mjs --visible"
+    ],
+    "readiness": "Read-only console preflight and postflight; absent sessions, locked console or sleeping/unknown display refuse before app launch. Generated UI must report its actual visibility.",
+    "cases": [
+      {
+        "case": "files",
+        "unavailableConsoleRefusedBeforeFixtureSetup": true,
+        "nativeLaunchBlockedInNegativeCheck": true,
+        "defaultHiddenCasePassed": true,
+        "actualDocumentVisibility": "hidden",
+        "positiveVisibleAcceptance": false,
+        "receipt": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/html-drops-6606c78c/visible-fixture/files-receipt.json"
+      },
+      {
+        "case": "workspace",
+        "unavailableConsoleRefusedBeforeFixtureSetup": true,
+        "nativeLaunchBlockedInNegativeCheck": true,
+        "defaultHiddenCasePassed": true,
+        "actualDocumentVisibility": "hidden",
+        "positiveVisibleAcceptance": false,
+        "receipt": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/html-drops-6606c78c/visible-fixture/workspace-receipt.json"
+      }
+    ],
+    "consoleProbeRequestsPermissions": false,
+    "consoleProbeCapturesScreens": false,
+    "consoleProbeAccessesKeychain": false,
+    "visibilityOrTrustedStatusForged": false,
+    "positiveVisibleAcceptance": false,
+    "physicalInputTested": false,
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/html-drops-6606c78c/visible-fixture",
+    "fixtureHashes": {
+      "native-files.mjs": "ce3093f9d5e65bdef72ae2808e3581c5ddd48a6d06dbac594e05f01d7a85748b",
+      "native-workspace.mjs": "df96f02b0912ca2278937e21022b3604139cd64b12a5d02f9856c2ecee11c998",
+      "workspace-proof.js": "31d04f94453708cea86bd3570bb563e9757c6bd41cfc1c7cc62304a6aa75be8f",
+      "responsive-workspace-proof.js": "17b543e3137c98f1039ed0f7542ab3f2db3a8b27902e6b27abbc4c7e5a168749",
+      "engineering-proof.js": "2e9dbd758c3b1180bf0dd7cfedf39a360f3f2762304cf747cf926b1af8a59775",
+      "media-proof.js": "e8da0c851ff47e726d42a0a64de6763295814e81bb160a1253b503a27f3923ee",
+      "desktop-bridge-proof.js": "8301b6e5e23023020e324e5bb7b5a7baa80ae0ab90651cccd147ca0bb17bdad6",
+      "visible-console.swift": "c0814317fb5457a30b4a69d646435cb453e79cc217a6ea11095db3b1f6622610",
+      "visible-preflight.mjs": "f6861dba9df2660477643ca7babd5df3d9283821aea11eff294382468ca7b147"
+    },
+    "evidenceSha256": {
+      "source-check.log": "ddda49de10dc40ad4dac202714f3bc8bee0dada31c722380ce88e9a767a87b71",
+      "engineering-proof.js": "2e9dbd758c3b1180bf0dd7cfedf39a360f3f2762304cf747cf926b1af8a59775",
+      "files-refusal.log": "095bcffeb05b554e95c05585ff3ba23c823a27eef8d69147b6fe82835c9fd249",
+      "negative-launch-guard.mjs": "3eb908cacc9e77a7295d1884a5fc5fe7043856b3e01da8e3ffa0c9bfd1774602",
+      "native-workspace.mjs": "df96f02b0912ca2278937e21022b3604139cd64b12a5d02f9856c2ecee11c998",
+      "visible-preflight.mjs": "f6861dba9df2660477643ca7babd5df3d9283821aea11eff294382468ca7b147",
+      "visible-console.swift": "c0814317fb5457a30b4a69d646435cb453e79cc217a6ea11095db3b1f6622610",
+      "files-hidden-proof.json": "8f66ba0cf0c7897488004a9cdd7b48e982e2beb3c7812358ac41ea8dc4469d83",
+      "desktop-bridge-proof.js": "8301b6e5e23023020e324e5bb7b5a7baa80ae0ab90651cccd147ca0bb17bdad6",
+      "workspace-receipt.json": "d890821c4385601cc481183aac758dea14099fd3ebecc34914d6afbd5aba68b8",
+      "workspace-console-proof.json": "187680eba66e54656c13ee6c6e462976376c9f493488229fcb60a306b08b872f",
+      "files-hidden.log": "58b3bd9c3a19d94c3f64fcef253ad664f4d72533e897954e627c0a79ffa832a8",
+      "media-proof.js": "e8da0c851ff47e726d42a0a64de6763295814e81bb160a1253b503a27f3923ee",
+      "workspace-hidden.log": "5bd9e56a609963d673a5db603564a9ba4575bf35c61b3859b2c5470f1d07bac9",
+      "workspace-proof.js": "31d04f94453708cea86bd3570bb563e9757c6bd41cfc1c7cc62304a6aa75be8f",
+      "workspace-hidden-proof.json": "da3e77fa2ca7730511b856646348596840cbdfffa56705ed4b28285d8a037da3",
+      "native-files.mjs": "ce3093f9d5e65bdef72ae2808e3581c5ddd48a6d06dbac594e05f01d7a85748b",
+      "files-console-proof.json": "187680eba66e54656c13ee6c6e462976376c9f493488229fcb60a306b08b872f",
+      "workspace-refusal.log": "96898d8bbf4578e5c831e80c282b544d59e3d4cad4f8cd9ff304f0bb09135fd1",
+      "files-receipt.json": "94cc93da91f7d9bdca5a7280702e4f4648241f649a21757eabd379fd24a383e8",
+      "responsive-workspace-proof.js": "17b543e3137c98f1039ed0f7542ab3f2db3a8b27902e6b27abbc4c7e5a168749"
+    }
   }
 }

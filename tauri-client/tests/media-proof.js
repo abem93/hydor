@@ -35,6 +35,6 @@
   const stale=await fetch(base+'/context',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'pick',target:active.id,token:ticket.token,action:'media-loop'})});assert(stale.status===409,'Old menu cannot mutate replacement document');result.mediaChangedDocumentDenied=true;
   const current=(await state()).view;const revoked=await call(base+'/context',{op:'prepare',target:active.id,x:100/current.viewport.w,y:70/current.viewport.h});button('Hand back').click();await wait(()=>button('Take over'),'Control returned');
   const denied=await fetch(base+'/context',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'pick',target:active.id,token:revoked.token,action:'media-loop'})});assert(denied.status===409,'Lost control prevents media mutation');result.mediaControlRevoked=true;
-  window.__hydorScratchProof={...result,ok:true,done:true};
+  window.__hydorScratchProof={...result,ok:true,done:true,documentVisibility:document.visibilityState};
  }catch(error){window.__hydorScratchProof={...result,ok:false,done:true,error:String(error),text:document.body.innerText.slice(-1800)};}
 })();

@@ -53,6 +53,6 @@
     assert(result.origin==='null','preview has an opaque sandbox origin');
     assert(result.parentDenied&&result.nativeDenied&&result.bridgeAbsent,'sandboxed preview cannot reach native files or the parent bridge');
     assert(!document.cookie.split(';').some(value=>value.trim().startsWith('wa_session=')),'native cookie remains HttpOnly');
-    window.__hydorScratchProof={done:true,ok:true,queryPaths:true,fullDiskAccess:true,stopConfirmed:true,shortcutPermissionDenied:true,externalLinks:true,auxiliaryCookie:true,auxiliaryNativeDenied:true,sandboxedPreview:result,cookieExposed:false};
+    window.__hydorScratchProof={done:true,ok:true,queryPaths:true,fullDiskAccess:true,stopConfirmed:true,shortcutPermissionDenied:true,externalLinks:true,auxiliaryCookie:true,auxiliaryNativeDenied:true,sandboxedPreview:result,cookieExposed:false,documentVisibility:document.visibilityState};
   } catch(error){window.__hydorScratchProof={done:true,ok:false,error:error.message};}
 })();

@@ -37,7 +37,7 @@
    const rect=address.getBoundingClientRect();assert(rect.width>=40&&rect.left>=0&&rect.right<=innerWidth+1,'Compact address is usable and inside viewport');
    await call('/api/browser/sessions/'+encodeURIComponent(fixture.keys[0])+'/watch',{w:800,h:500,viewer:'compact-native-proof'});
    const picture=await wait(()=>{const image=workspace().querySelector('img[alt="The browser’s page"]');return image?.naturalWidth>0?image:null;},'decoded live browser frame');assert(picture.getBoundingClientRect().width>100,'Compact browser has a rendered page');
-   assert(document.documentElement.scrollWidth<=innerWidth+1,'Browser does not overflow compact document');result.browserLayout=true;result.viewport={width:innerWidth,height:innerHeight};window.__hydorScratchProof={...result,done:true,ok:true};return;
+   assert(document.documentElement.scrollWidth<=innerWidth+1,'Browser does not overflow compact document');result.browserLayout=true;result.viewport={width:innerWidth,height:innerHeight};window.__hydorScratchProof={...result,done:true,ok:true,documentVisibility:document.visibilityState};return;
   }
   throw Error('Unknown compact proof stage');
  }catch(error){window.__hydorScratchProof={...result,done:true,ok:false,stage,error:String(error),text:document.body.innerText.slice(-1000)};}
