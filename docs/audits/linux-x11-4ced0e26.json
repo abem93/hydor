@@ -1,0 +1,126 @@
+{
+  "sourceCommit": "4ced0e2686425d3b1b60b10930b5238aaaf25134",
+  "currentForkHead": "488eda8e5a301d008d88829b027b9b3bc44bc091",
+  "packagedRuntimeCommit": "da8f6d99c81990ba9459f980db4d6b321766d8ce",
+  "onlyDocumentationDiffers": [
+    "docs/audits/current-source-audit-7fff02e6.json",
+    "docs/audits/installation-review-dbafbd0c.json",
+    "docs/audits/installation-review-dbafbd0c.md",
+    "docs/audits/linux-browser-supplement-4ced0e26.json",
+    "docs/audits/linux-complete-4ced0e26.json",
+    "docs/audits/linux-local-walk-4ced0e26.json",
+    "docs/audits/workstation-plan.md",
+    "docs/fork-updates.md",
+    "docs/workstation-integrations.md",
+    "tauri-client/PARITY.md"
+  ],
+  "status": "unchanged-optional-linux-x11-input-suite-passed",
+  "test": "server/computer/x11-test.ts",
+  "cases": [
+    {
+      "case": "build",
+      "exit": 0
+    },
+    {
+      "case": "isolated-input",
+      "exit": 0
+    }
+  ],
+  "assertions": {
+    "passed": 8,
+    "total": 8
+  },
+  "skipped": false,
+  "sourceHashes": {
+    "server/computer/x11-test.ts": "a9645d7884f8a2e37300f88d13bfa1dd82adbc82388534b400fded847506cbc2",
+    "server/computer/linux.ts": "24c4fc552b91eb80e556ef799fa873c028a46e32e3183fdb538f0ad3e3895486",
+    "server/computer/x11-helper.py": "9665106df084039ec68e3329817bc8427afd5ae3c4b9c8c47fd6baaa89d3011e",
+    "server/computer/helper.ts": "5369d2705b5bc2c5ca3b78b55349f869cd0e0274adbe903c1cd350c62b591fef",
+    "server/computer/plan.ts": "f00ff02fbeb24d8668a0ba2327a27d0393e873c7a05aba7c242c0b8447bdfe74"
+  },
+  "coverage": [
+    "Helper startup on an owned X11 display and no-compositor response",
+    "Pointer positioning and eased movement",
+    "Left/right/double click and modifiers",
+    "Scrolling and drag motion",
+    "Unicode keyboard entry and mapping restoration",
+    "Named keys, shortcuts and release",
+    "Generated desktop-entry app launch and unknown-app refusal"
+  ],
+  "scopeLimits": [
+    "No screenshot capture acceptance; the source suite explicitly excludes it.",
+    "No physical Mac, iPad, Stage Manager, external display, permissions or hardware acceptance.",
+    "No live provider, connection, vault recovery, backup or handoff acceptance.",
+    "No current npm advisory clearance or complete source-safety claim."
+  ],
+  "defaultSuiteCountUnchanged": 808,
+  "configuredOptionalCountUnchanged": 12,
+  "otherOptionalSuitesUnverified": [
+    {
+      "test": "server/wiki/session/codex-live-test.ts",
+      "needs": "a locally installed Codex CLI and local loopback networking"
+    },
+    {
+      "test": "server/connections/selftest.ts",
+      "needs": "the network"
+    },
+    {
+      "test": "server/computer/windows-test.ts",
+      "needs": "Windows"
+    },
+    {
+      "test": "server/desktop-test.ts",
+      "needs": "the desktop app built (desktop/)"
+    },
+    {
+      "test": "server/webapps/pagechecks/pagechecks-proof-test.ts",
+      "needs": "a Chromium and the network (the real apps in server/webapps/fixtures/apps, one of which installs its packages)"
+    },
+    {
+      "test": "server/mail/live-test.ts",
+      "needs": "a test mail server (GreenMail; see the file)"
+    },
+    {
+      "test": "server/webapps/server-proof-test.ts",
+      "needs": "Docker with privileged containers, a Chromium, the network and HYDOR_SERVER_PROOF=1"
+    },
+    {
+      "test": "server/webapps/remote/launch-proof-test.ts",
+      "needs": "Docker with privileged containers, the network and HYDOR_LAUNCH_PROOF=1"
+    }
+  ],
+  "localWalkRemoteVariantUnverified": true,
+  "isolation": {
+    "uid": 1000,
+    "privateDataAndProfiles": true,
+    "onlyOwnedVirtualDisplay": true,
+    "displayTcpDisabledByTest": true,
+    "noDefaultRoute": true,
+    "readonlyCgroups": true,
+    "noHostMounts": true,
+    "noPackagesInstalledOrDownloaded": true,
+    "macInputOrWindowsUsed": false,
+    "screenshotAcceptance": false,
+    "realDataUsed": false
+  },
+  "sourceCleanAfter": true,
+  "driverRestored": true,
+  "ownedVMStopped": true,
+  "finalVMStateVerified": "Stopped",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/flat-files-da8f6d99/linux-x11-4ced0e26",
+  "evidenceSha256": {
+    "capabilities.json": "429ece0e1e357a17b49bfdb42d63845f7f2c92905490a5a13d9c8a791f0fe726",
+    "containment.log": "0dded18089ffd76bd398233f3945e9e4387860109b0d77479d14320a9de8c1cc",
+    "final-state.json": "00e490005ae326bc799519faeb1e0789d4637428ca35ef5f0953019c621d4f5c",
+    "guest-proof.json": "68007cd729f448a2c704ffc209b97a25fcceb1eb5f77636fadfa8746db7161d6",
+    "guest-run.log": "d33bcb2f4699a632ec09468291112f3474b55cb46b62c695c7ff1fa869534013",
+    "prior-state.json": "a1f3c0e6651c367fd26cdf5fd1e020bbf7b27fe1561baa29a98089295b0f6fe6",
+    "proof.json": "f5d708e0193b75f7be5e3741493d730b51327284727a674547ac20443aa1e4c8",
+    "run.log": "a5dec939c002cdc076fd8b29841e10ee970704cc220ce0e388cb693711b251b3",
+    "start.log": "fbf0b11e3aaf6cc97978ec7adb83a343c78abae16c2f271dc98815acf94198bc",
+    "stop.log": "b439fb0b99bee527d7abea54f52c1b9e89c5c8aada89b800fa9e4efb727a0187",
+    "hydor-x11-host.py": "41cbb52dc2c995eb5884a765040befdcdfbf3c465677025ea66ce42385db7f29",
+    "hydor-x11-guest.py": "43abbc6b1e8815bfc58abc85d6b6e137547a181dafc5a2521257cadf28abf654"
+  },
+  "installReady": false
+}
