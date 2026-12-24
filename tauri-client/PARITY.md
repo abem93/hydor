@@ -2,7 +2,7 @@
 
 Status: standalone macOS candidate built with its own Node, tmux, server and production dependencies. Not install-ready: normal managed startup is gated and live data handoff is unverified.
 
-Integration candidate: upstream 0.162.0 on the personal fork. Current package `c0c110ed` passes exact source/server/web/signature/license checks and fresh native core workspace and Personal Browser acceptance, including the corrected unsupported-passkey Settings text. The UI-only change passes types and 15 affected suites; the earlier clean Linux source `d5bc6b42` passed 796/796 default suites with 12 environment-dependent exclusions. Original runtime source review is complete. Physical/platform/provider/browser acceptance, real recovery, consistent data backup and idle-review handoff remain open. The installed app, data and reviews remain untouched. See [current package evidence](../docs/audits/native-package-c0c110ed.json).
+Integration candidate: upstream 0.162.0 on the personal fork. Current package `bab877c0` passes exact source/server/web/signature/license checks and fresh native core workspace and Personal Browser acceptance. Actual launched browser mode, Settings-only state refresh, Scheduled tasks, parent/pinned organization and directory-correct persistent terminals pass generated-data checks. Updated Linux runtime source `9ff332cf` passes ten focused suites and the actual windowed virtual-key flow; a fresh full regression is in progress. Physical/platform/provider acceptance, real recovery, consistent data backup and idle-review handoff remain open. The installed app, data and reviews remain untouched. See [current package evidence](../docs/audits/native-package-bab877c0.json).
 
 | Area | Required evidence | Status |
 |---|---|---|
@@ -769,3 +769,13 @@ Types and 122 browser/guide/search/translation suites and seven native password-
 
 
 The first matching Linux source run exposed a fixture path limit: nesting its private temporary directory made Chromium’s singleton Unix socket too long. The full stderr confirmed that fatal error; the later CPU-frequency message was only a warning. The same unchanged commit passed both headless and actual headed virtual-key flows with short temporary paths. The regression now uses a short canonical private temporary root, with the original sandbox and network controls preserved. See the source audit’s diagnostic record; this does not claim physical-key acceptance.
+
+
+### Matching windowed-browser package acceptance
+
+Clean `bab877c0` builds and passes all three package checks: exact corresponding source, native Personal Browser and core workspace. Settings refreshes after the actual generated browser closes. The initial reply counter failed because Tauri invoke is read-only; the corrected fixture observes real completed callbacks without replacing native methods. Both the failed diagnostic and successful corrected run are retained. No application behavior was changed for this fixture correction.
+
+Linux `9ff332cf` passes types and ten focused suites plus real headed virtual-key registration and authentication. Its runtime source matches the package; only the native test observer differs. The full updated regression is running separately and must not be represented by the previous 796-suite result. The signed candidate and 22 evidence files are preserved in `~/Hydor/tauri-review-builds/upstream-0.162/window-browser-bab877c0`. Hardware passkeys and physical/platform/provider acceptance remain pending. Existing code rollback copies, data, Keychain and reviews are unchanged; normal startup and live handoff remain gated.
+
+
+The fresh full Linux run exposed an unchanged automation test assumption: during the hour before its09:00 send, an end time one hour from now correctly leaves the task scheduled. The exact test blob matches both the previous regression and upstream0.162.0. A private Mac reproduction fails before the correction and passes all90 cases afterward by ending immediately before the actual next send. Scheduling behavior is unchanged. The full Linux run remains in progress; see [fixture evidence](../docs/audits/automation-expiry-fixture.json).

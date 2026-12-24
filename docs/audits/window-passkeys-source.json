@@ -1,7 +1,7 @@
 {
   "baseCommit": "5845bd75c59681087759620050b7f369a23e4825",
   "workingTreeAtVerification": true,
-  "status": "source-verified-matching-package-pending",
+  "status": "source-and-matching-native-package-verified",
   "changedSourceHashes": {
     ".github/workflows/tauri-candidate.yml": "cd493a45bec7f9fea28d671e3b2eb3275fe20f48e72aa3e2febf492e4de5ad25",
     "README.md": "25a3efdc59fe42a646e7542d2cdae1331494ea96b0bbbb5d96f25eb656b632e5",
@@ -20,7 +20,7 @@
     "tauri-client/src-tauri/src/password_ui.rs": "d2d79185cb250fed90943d2a3afc337c9f383c789aee9e681d1a3f23dff1235c",
     "tauri-client/tests/native-personal-browser.mjs": "b18d5c80c8c536901bd5247637b91f95dee49b9702b35d54775473618dd69eaa",
     "tauri-client/tests/password-requests.mjs": "9536c19c0d94a40cc8bbd2f7cd6bd2c4df20b278cc963d8965d6c2d163473def",
-    "tauri-client/tests/personal-browser-proof.js": "dda88375aa74aaef0059269319a9a9d248b1a2811cf6523d029812b037015e15",
+    "tauri-client/tests/personal-browser-proof.js": "3910394cd2a2c252266aa4613546ffc3a753dd48681b1ffa68511f2803210d7c",
     "web/src/features/browser/Passwords.tsx": "8d1fcb1075f354f048eda56a6dce8c596887d306ee33e8976832aeb4073f3ce8",
     "web/src/features/browser/Settings.tsx": "c5bfe6bedf890faa8d4705d59446f9d2928f90f46826a0aff2b17c6982a730b4",
     "web/src/features/browser/passkeyWords.ts": "1c5405a10862d582dac809d50f88ff3979cd4ca1a8f147f233236249aeee7f8d",
@@ -83,7 +83,8 @@
     },
     "finalSubscriptionReconnectTwoSuites": "/tmp/hydor-check-oycrilnx/run.log",
     "shortCanonicalTemporaryRootFiveSuites": "/tmp/hydor-check-or9rdxj6/run.log",
-    "nativeProofCompletionGuardAndTwoSuites": "/tmp/hydor-check-ij14xohb/run.log"
+    "nativeProofCompletionGuardAndTwoSuites": "/tmp/hydor-check-ij14xohb/run.log",
+    "finalNativeObserverTypesAndTwoSuites": "/tmp/hydor-check-cqpd_0rn/run.log"
   },
   "existingWindowPrototype": {
     "sourceCommit": "d5bc6b42ec05dccea675752f5eb8486f07af8317",
@@ -105,10 +106,8 @@
     "remoteWorkflowDispatched": false
   },
   "pending": [
-    "Exact committed Linux headed-mode regression including new capability helper.",
-    "Matching self-contained native package and actual Settings-only state subscription acceptance.",
-    "Physical authenticator/OS/device acceptance and remaining complete app parity.",
-    "Explicit npm advisory-upload approval, human recovery import, consistent live backup and idle-review handoff."
+    "Physical authenticator/OS/device acceptance and remaining complete application parity.",
+    "Explicit npm metadata-upload approval, human recovery import, consistent live backup and idle-review handoff."
   ],
   "installedApplicationChanged": false,
   "realDataCopied": false,
@@ -141,5 +140,73 @@
     "fix": "The generated test now uses a short canonical private temporary root; no sandbox, GPU or networking controls were weakened.",
     "physicalAuthenticatorTested": false
   },
-  "nativeProofCompletionGuard": "The Settings-close check waits for a successful native capability reply with unavailable metadata, not merely invocation or old UI text."
+  "nativeProofCompletionGuard": "The Settings-close check waits for a successful native capability reply with unavailable metadata, not merely invocation or old UI text.",
+  "packagedCommit": "bab877c0ef8d27924580c8d159265e944c9ee5b4",
+  "matchingNativeEvidence": "docs/audits/native-package-bab877c0.json",
+  "matchingLinuxAcceptance": {
+    "sourceCommit": "9ff332cf2651cc86e7c5802e2714a91b906c236a",
+    "cases": [
+      {
+        "case": "source-check",
+        "exit": 0
+      },
+      {
+        "case": "build-headed-test",
+        "exit": 0
+      },
+      {
+        "case": "actual-headed-browser",
+        "exit": 0
+      }
+    ],
+    "sourceCleanAfter": true,
+    "sourceHashes": {
+      "server/browser/session.ts": "e3a1efa43e4e8697b0fa143df51bf43d248f1c295541b60be22b6398135781b0",
+      "server/browser/password-actions.ts": "6b93f7ca6d7edcae91bbb8e1c763cc88071b78e5fe0ac5980186c81a496a0a24",
+      "server/browser/passkey-window-test.ts": "5e2c1709d2b272688f9b8fe2ec3102afb858bad65bc1dc18c08e2fef5b0e407d",
+      "web/src/features/browser/passwordsState.ts": "643b6a44e186092432013547c0a7f05e91e23beafa7b85a2a36d0c2d56e3d5ae"
+    },
+    "browser": {
+      "ok": true,
+      "ownedPrivatePipe": true,
+      "debuggingTcp": false,
+      "headlessFlag": false,
+      "capability": {
+        "platform": "linux",
+        "securityKeys": true,
+        "platformAuth": "none",
+        "synced": false,
+        "browserWindow": true
+      },
+      "actualDocumentVisible": true,
+      "secureGeneratedLocalhost": true,
+      "virtualUsbRegistration": true,
+      "virtualUsbAssertion": true,
+      "credentialMatched": true,
+      "physicalAuthenticatorTested": false,
+      "realAccountsUsed": false,
+      "realKeychainAccessed": false,
+      "gpuDisabled": true,
+      "browserVersion": "Chrome/156.0.8078.159",
+      "windowBounds": {
+        "left": 10,
+        "top": 10,
+        "width": 1279,
+        "height": 799,
+        "windowState": "normal"
+      }
+    },
+    "log": "/tmp/hydor-qa-disk/hydor-window-committed-0ubuawdd/run.log",
+    "generatedDataOnly": true,
+    "noDefaultRoute": true,
+    "readonlyCgroups": true,
+    "physicalHardware": false
+  },
+  "nativeObserverCorrection": {
+    "cause": "Tauri invoke is non-writable, so assigning a counter did not observe real calls.",
+    "correction": "The fixture observes completed metadata callbacks and passes each original callback unchanged; read-only native methods stay intact.",
+    "failedAcceptance": "native-observer-before.json",
+    "diagnostic": "native-observer-diagnostic.json",
+    "correctedDiagnostic": "native-observer-corrected.json"
+  }
 }
