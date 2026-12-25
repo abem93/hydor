@@ -1,11 +1,11 @@
 {
   "status": "tested-component-only-application-not-wired",
-  "baseCommit": "37f3d09b57b4ad9ac095b9fd644e1b8283da646e",
+  "baseCommit": "b062debf38e1a3bd871a7f7b7bc41eb96f656447",
   "evidence": {
-    "afterSevenSuites": "/tmp/hydor-check-s547z4lf/run.log",
+    "afterEightSuites": "/tmp/hydor-check-16b_sae0/run.log",
     "types": true,
-    "proofPath": "/tmp/hydor-check-s547z4lf/tmp/hydor-filter-identity-proof-aA7odW/proof.json",
-    "proofSha256": "1185b5366114505198df53dfb77ff5ba8f8b69205c995c0897373474991aa406",
+    "proofPath": "/tmp/hydor-check-g31u439g/tmp/hydor-filter-identity-proof-wtlqXZ/proof.json",
+    "proofSha256": "3e57c0a4273c6e61bea1c9929edab7820be18e1582037c4277e3b7712abc0d33",
     "result": {
       "generatedDataOnly": true,
       "applicationWired": false,
@@ -23,9 +23,9 @@
         "found": true,
         "version": 1,
         "document": {
-          "tabId": 1024044252,
+          "tabId": 2040248477,
           "frameId": 0,
-          "documentId": "A9C3BC60F6E21E265E8C59E3AA476A7A",
+          "documentId": "49061EBC7FD49F402DF2D576031D1AEE",
           "incognito": false
         }
       },
@@ -33,6 +33,7 @@
       "onlyBoundDocumentStyled": true,
       "contentLookupDenied": true,
       "pageCannotReadIdentity": true,
+      "controllerRejectsReloadedBinding": true,
       "oldDocumentRejected": true,
       "oldDocumentDoesNotRetargetReload": true,
       "privateIdentityNotInNormalWorker": true,
@@ -42,13 +43,17 @@
         "styleObservedWhilePaused": true
       },
       "documentBoundStyleBeforeEarliestInline": true,
+      "helperCleanupCompleted": true,
+      "documentControllerUsed": true,
+      "controllerFailures": [],
       "scriptDisabledHiddenHelpers": true,
       "permissionScope": [
         "scripting",
         "HTTP/HTTPS host access"
       ],
       "extensionId": "fkplikcknfpcdinloaflfngmoekmbnba"
-    }
+    },
+    "afterAffectedThreeSuites": "/tmp/hydor-check-g31u439g/run.log"
   },
   "sourceSha256": {
     "desktop/filter-helper/manifest.json": "251b2e71a71d1896a937e356f6970629eceb5fc61b01fae7d7ebe8d86bb2918f",
@@ -56,10 +61,12 @@
     "desktop/filter-helper/frame.js": "feb53129f3cb139956d486a2e78fc1bc89ae5d022d96cff7b9e208e0871c9014",
     "desktop/filter-helper/worker.js": "90274d24ac8cd4d5d8e0d8a3d40dee31217eb7f9079dc379e3b8d4a10fa109d0",
     "server/browser/owned-filter-helper-test.ts": "50290cdbb4cabb9d90e9d38e5c0798158ae9e640adc3e7d802035eff7179d078",
-    "server/browser/owned-filter-identity-browser-test.ts": "1263b4c79422f67396101263f55b7a93e86233ff2c6f9e8d39e257b4b4fd8729"
+    "server/browser/owned-filter-identity-browser-test.ts": "ef6a9b0993c75e0c38d4ee37572635700bc1a97c652e13ce0a71fd6b13ebc652",
+    "server/browser/owned-filter-documents.ts": "3114e8ab91f58486813d96a728abb3db07ce3e918929598b9f0b832b514d6467",
+    "server/browser/owned-filter-documents-test.ts": "5ddd29a3a0a43e0d91731715b16d3fdf76fe8b34a16d57929d926f4e09911d31"
   },
   "remaining": [
-    "Opaque Node bindings with application ownership and context-generation fences",
+    "Application frame registry, lifecycle retirement and ownership-generation integration",
     "Runtime staging, integrity checks and fixed helper identity/path contract",
     "Nested/sandboxed frames, early private CSS and concurrent renderer pauses",
     "Application integration, source-matched package and Linux/browser acceptance"

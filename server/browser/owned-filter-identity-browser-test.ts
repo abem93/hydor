@@ -9,6 +9,7 @@ import {APP_ROOT} from '../config.ts';
 import {CdpSession} from './cdp.ts';
 import {pickRunnableChrome} from './chrome.ts';
 import {launchOwnedBrowser} from './owned-engine.ts';
+import {OwnedFilterDocuments, type PendingFilterStyle} from './owned-filter-documents.ts';
 
 assert(process.env.HYDOR_ISOLATED==='1'&&process.env.DATA_DIR?.startsWith('/tmp/'));
 const proofRoot=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-identity-proof-'));
@@ -20,6 +21,7 @@ const site=http.createServer((req,res)=>{
 });
 site.listen(0,'127.0.0.1');await once(site,'listening');const origin='http://127.0.0.1:'+(site.address()as import('node:net').AddressInfo).port;
 let launched:Awaited<ReturnType<typeof launchOwnedBrowser>>|undefined;
+const controllers:OwnedFilterDocuments[]=[],controllerFailures:string[]=[];
 try{
   const chrome=pickRunnableChrome('');assert(chrome);launched=await launchOwnedBrowser(chrome,{profile:'filter-identity-test',headless:true,extensionDebugging:true});
   assert(launched.cdp&&launched.wsUrl===''&&launched.proc.spawnargs.includes('--use-mock-keychain')&&!launched.proc.spawnargs.includes('--no-sandbox'));
@@ -36,7 +38,13 @@ try{
       return awaitPromise?r.result?.value:r.result;
     };
     for(let i=0;i<100;i++){try{if(await call('!!chrome.runtime && !!chrome.scripting'))break;}catch{}await new Promise(r=>setTimeout(r,10));}
-    return {s,call};
+    const closers=new Set<()=>void>();let closed=false;
+    const documents=new OwnedFilterDocuments(loaded.id,!!context,{
+      send:(method,params,ms)=>s.send(method,params,ms),on:(method,fn)=>s.on(method,fn),
+      onClose(fn){closers.add(fn);return()=>{closers.delete(fn);};},
+      async close(){if(closed)return;closed=true;await cdp.send('Target.closeTarget',{targetId:page.targetId});for(const fn of [...closers])fn();},
+    },error=>{controllerFailures.push(error.message);});controllers.push(documents);
+    return {s,call,documents};
   };
   const normalHelper=await helper();
   const page=async(context?:string)=>{
@@ -76,8 +84,8 @@ try{
   const bind=async(p:Awaited<ReturnType<typeof page>>,h:Awaited<ReturnType<typeof helper>>,frameId:string)=>{
     const id=await p.identity(frameId);
     // Re-registering is idempotent and also handles a cold/restarted ephemeral worker. Its JS callback need not run while paused.
-    await p.s.send('Runtime.evaluate',{uniqueContextId:id.context.uniqueId,expression:'chrome.runtime.sendMessage({op:"register",nonce:globalThis.__hydorFilterFrame.nonce})',awaitPromise:false});
-    for(let i=0;i<100;i++){const row=await lookup(h,id.value.nonce);proof.lastLookup=row;if(row.ok&&row.found){assert.equal(row.document.incognito,id.value.incognito);return {context:id.context,document:row.document,nonce:id.value.nonce};}await new Promise(r=>setTimeout(r,10));}
+    await p.s.send('Runtime.evaluate',{uniqueContextId:id.context.uniqueId,expression:'(()=>{void chrome.runtime.sendMessage({op:"register",nonce:globalThis.__hydorFilterFrame.nonce}).catch(()=>{});return true;})()',awaitPromise:false,returnByValue:true});
+    for(let i=0;i<100;i++){const row=await lookup(h,id.value.nonce);proof.lastLookup=row;if(row.ok&&row.found){assert.equal(row.document.incognito,id.value.incognito);const binding=await h.documents.bind({session:p.s,context:{uniqueId:id.context.uniqueId,origin:id.context.origin,frameId,isDefault:id.context.auxData.isDefault},current:()=>p.contexts.get(id.context.id)?.uniqueId===id.context.uniqueId&&!cdp.closed});return {context:id.context,document:row.document,nonce:id.value.nonce,binding};}await new Promise(r=>setTimeout(r,10));}
     throw new Error('The browser document registration did not arrive');
   };
   const normal=await page();await normal.navigate('/root');
@@ -89,31 +97,32 @@ try{
   assert.deepEqual(denied,{ok:false});assert.equal(await normal.evaluate('typeof globalThis.__hydorFilterFrame'),'undefined');
   const root=await bind(normal,normalHelper,rootFrame),left=await bind(normal,normalHelper,leftFrame),right=await bind(normal,normalHelper,rightFrame);
   assert.equal(root.document.frameId,0);assert.equal(left.document.tabId,right.document.tabId);assert.notEqual(left.document.frameId,right.document.frameId);assert.notEqual(left.document.documentId,right.document.documentId);
-  await normalHelper.call(`chrome.scripting.insertCSS({target:{tabId:${left.document.tabId},documentIds:[${JSON.stringify(left.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'})`);
+  const leftStyle=await normalHelper.documents.insertStyle(left.binding,'#fixture{display:none!important}');await normalHelper.documents.completeStyle(leftStyle);
   assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',left.context.uniqueId),'none');assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',right.context.uniqueId),'block');
   proof.sameUrlFramesAreDistinct=true;proof.onlyBoundDocumentStyled=true;proof.contentLookupDenied=true;proof.pageCannotReadIdentity=true;
-  await normal.navigate('/same',leftFrame);const reloaded=await bind(normal,normalHelper,leftFrame);assert.notEqual(reloaded.document.documentId,left.document.documentId);assert.notEqual(reloaded.context.uniqueId,left.context.uniqueId);
-  try{await normalHelper.call(`chrome.scripting.insertCSS({target:{tabId:${left.document.tabId},documentIds:[${JSON.stringify(left.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'})`);proof.oldDocumentRejected=false;}catch{proof.oldDocumentRejected=true;}
+  await normal.navigate('/same',leftFrame);const reloaded=await bind(normal,normalHelper,leftFrame);assert.notEqual(reloaded.document.documentId,left.document.documentId);assert.notEqual(reloaded.context.uniqueId,left.context.uniqueId);await assert.rejects(normalHelper.documents.insertStyle(left.binding,'#fixture{display:none!important}'),/document changed/);normalHelper.documents.forget(left.binding);proof.controllerRejectsReloadedBinding=true;
+  try{await normalHelper.call(`chrome.scripting.insertCSS({target:{tabId:${left.document.tabId},documentIds:[${JSON.stringify(left.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'})`);proof.oldDocumentRejected=false;}catch{proof.oldDocumentRejected=true;}assert.equal(proof.oldDocumentRejected,true);
   assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',reloaded.context.uniqueId),'block');proof.oldDocumentDoesNotRetargetReload=true;
   const privateContext=await cdp.send('Target.createBrowserContext',{disposeOnDetach:false});const privateHelper=await helper(privateContext.browserContextId),privatePage=await page(privateContext.browserContextId);await privatePage.navigate('/private');const privateTree=await privatePage.s.send('Page.getFrameTree');
   const privateIdentity=await privatePage.identity(privateTree.frameTree.frame.id);assert.equal(privateIdentity.value.incognito,true);assert.deepEqual(await lookup(normalHelper,privateIdentity.value.nonce),{ok:true,found:false});
   const privateBinding=await bind(privatePage,privateHelper,privateTree.frameTree.frame.id);assert.equal(privateBinding.document.incognito,true);proof.privateIdentityNotInNormalWorker=true;
-  await privateHelper.call(`chrome.scripting.insertCSS({target:{tabId:${privateBinding.document.tabId},documentIds:[${JSON.stringify(privateBinding.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'})`);assert.equal(await privatePage.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');proof.privateDocumentStyled=true;
+  const privateStyle=await privateHelper.documents.insertStyle(privateBinding.binding,'#fixture{display:none!important}');await privateHelper.documents.completeStyle(privateStyle);assert.equal(await privatePage.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');proof.privateDocumentStyled=true;
   const early=await page();let earlyResult:Record<string,unknown>|undefined;
   const ready=new Promise<void>(resolve=>early.s.on('Debugger.paused',()=>{void(async()=>{
-    let promiseId:string|undefined;
+    let pending:PendingFilterStyle|undefined;
     try{
       const frame=(await early.s.send('Page.getFrameTree')).frameTree.frame.id;const binding=await bind(early,normalHelper,frame);
-      const issued=await normalHelper.call(`chrome.scripting.insertCSS({target:{tabId:${binding.document.tabId},documentIds:[${JSON.stringify(binding.document.documentId)}]},css:'html{--hydor-filter-identity-probe:ready!important}',origin:'USER'})`,false);promiseId=issued?.objectId;
+      pending=await normalHelper.documents.insertStyle(binding.binding,'html{--hydor-filter-identity-probe:ready!important}');
       let applied=false;for(let i=0;i<100;i++){if(await early.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready"')){applied=true;break;}await new Promise(r=>setTimeout(r,10));}
       earlyResult={boundBeforeResume:true,styleObservedWhilePaused:applied};
     }catch(error){earlyResult={error:String(error)};}
-    finally{await early.s.send('Debugger.resume').catch(()=>{});if(promiseId){await normalHelper.s.send('Runtime.awaitPromise',{promiseObjectId:promiseId,returnByValue:true},1000).catch(()=>{});await normalHelper.s.send('Runtime.releaseObject',{objectId:promiseId}).catch(()=>{});}resolve();}
+    finally{await early.s.send('Debugger.resume').catch(()=>{});if(pending){try{await normalHelper.documents.completeStyle(pending);}catch(error){earlyResult={...earlyResult,completionError:String(error)};}}resolve();}
   })();}));
   await early.s.send('Debugger.enable');await early.s.send('Page.addScriptToEvaluateOnNewDocument',{worldName:'generated-identity-pause',source:'(()=>{const stop=()=>{debugger;};if(document.documentElement)stop();else{const o=new MutationObserver(()=>{if(document.documentElement){o.disconnect();stop();}});o.observe(document,{childList:true});}})();'});
-  await early.navigate('/early');await ready;proof.early=earlyResult;assert.equal(earlyResult?.boundBeforeResume,true,JSON.stringify(earlyResult));assert.equal(earlyResult?.styleObservedWhilePaused,true);assert.equal(await early.evaluate('window.generatedEarlyIdentityStyled'),true);proof.documentBoundStyleBeforeEarliestInline=true;
+  await early.navigate('/early');await ready;proof.early=earlyResult;assert.equal(earlyResult?.boundBeforeResume,true,JSON.stringify(earlyResult));assert.equal(earlyResult?.styleObservedWhilePaused,true);assert.equal(earlyResult?.completionError,undefined);assert.equal(await early.evaluate('window.generatedEarlyIdentityStyled'),true);proof.documentBoundStyleBeforeEarliestInline=true;
+  await Promise.all(controllers.map(controller=>controller.close()));assert.deepEqual(controllerFailures,[]);proof.helperCleanupCompleted=true;proof.documentControllerUsed=true;proof.controllerFailures=controllerFailures;
   proof.scriptDisabledHiddenHelpers=true;proof.permissionScope=['scripting','HTTP/HTTPS host access'];proof.extensionId=loaded.id;
   fs.writeFileSync(path.join(proofRoot,'proof.json'),JSON.stringify(proof,null,2));console.log('Proof: '+path.join(proofRoot,'proof.json'));
   console.log('PASS actual document identity: immutable browser document IDs, identical frame URLs, isolated nonce, denied content lookup, reload non-retargeting, split private metadata, hidden script-disabled helpers and document-bound USER CSS before earliest inline. Application integration remains separate.');
 }catch(error){proof.error=String(error);fs.writeFileSync(path.join(proofRoot,'proof.json'),JSON.stringify(proof,null,2));console.log('Proof: '+path.join(proofRoot,'proof.json'));console.log('Identity proof: '+JSON.stringify(proof));throw error;}
-finally{if(launched){const p=launched.proc,stopped=p.exitCode!==null||p.signalCode!==null?Promise.resolve():once(p,'exit');await launched.cdp?.send('Browser.close',{},undefined,1000).catch(()=>{});const t=setTimeout(()=>p.kill('SIGKILL'),5000);await stopped;clearTimeout(t);}site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));}
+finally{await Promise.allSettled(controllers.map(controller=>controller.close()));if(launched){const p=launched.proc,stopped=p.exitCode!==null||p.signalCode!==null?Promise.resolve():once(p,'exit');await launched.cdp?.send('Browser.close',{},undefined,1000).catch(()=>{});const t=setTimeout(()=>p.kill('SIGKILL'),5000);await stopped;clearTimeout(t);}site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));}
