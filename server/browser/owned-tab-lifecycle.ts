@@ -21,14 +21,15 @@ export class OwnedTabLifecycle {
         url=saved.entries[0].url;
         if(typeof url!=='string'||url.length>4000||! /^(https?:\/\/|file:\/\/|chrome-extension:\/\/)/i.test(url))throw new HttpError(400,'Invalid saved tab address');
       }
-      await tab.stopCast();
+      tab.suspendFilterFrames();
+      try {await tab.stopCast();} catch (error) {tab.resumeFilterFrames();throw error;}
       this.frozen.set(tab,{url});tab.asleep=true;tab.sleepAt=Date.now();tab.owner.changed();
       try { await tab.s.send('Page.setWebLifecycleState',{state:'frozen'}); }
       catch(error) {
         // A timed-out command may have reached Chromium. Keep input blocked unless resume is confirmed.
         try {
           await tab.s.send('Page.setWebLifecycleState',{state:'active'});
-          this.frozen.delete(tab);tab.asleep=false;tab.sleepAt=0;tab.owner.changed();
+          this.frozen.delete(tab);tab.asleep=false;tab.sleepAt=0;tab.resumeFilterFrames();tab.owner.changed();
         } catch {}
         throw error;
       }
@@ -41,6 +42,7 @@ export class OwnedTabLifecycle {
       if(!state){if(tab.asleep)throw new HttpError(409,'That tab has no owned page to wake');return;}
       await tab.s.send('Page.setWebLifecycleState',{state:'active'});
       if(tab.closed||!this.owned(tab))return;
+      tab.resumeFilterFrames();
       // Only an unloaded restored tab navigates. A frozen live document never replays a request.
       const url=state.url;delete state.url;
       try { if(url) { const error=await tab.navigate(url);if(error)throw new Error(error); } }

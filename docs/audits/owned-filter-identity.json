@@ -1,13 +1,13 @@
 {
-  "status": "tested-component-only-application-not-wired",
-  "baseCommit": "a0aaf7ffce582057e5a9cdb940817ebdecf0ccf0",
+  "status": "owned-tab-frame-metadata-wired-filter-dispatcher-not-enabled",
+  "baseCommit": "d3c5613bb2603b66d8ede56c664a51f2b40f848e",
   "evidence": {
     "afterNineSuites": "/tmp/hydor-check-4wghpn89/run.log",
     "afterFinalAffectedFiveSuites": "/tmp/hydor-check-woyb0um5/run.log",
     "afterFinalNativeSourceSixSuites": "/tmp/hydor-check-7uft79_4/run.log",
     "types": true,
-    "proofPath": "/tmp/hydor-check-woyb0um5/tmp/hydor-filter-identity-proof-3rvHtf/proof.json",
-    "proofSha256": "7064d5f0c29799bdf445e4a738be5356c3ed51c41cab63bf0a62b183ed7f61c0",
+    "proofPath": "/tmp/hydor-check-xuca73ah/tmp/hydor-filter-identity-proof-RMnCcX/proof.json",
+    "proofSha256": "06d8c009bb8000083720eddea1a2b37920f541db5cb136f987b8dec710ddd6df",
     "result": {
       "generatedDataOnly": true,
       "applicationWired": false,
@@ -44,9 +44,9 @@
         "found": true,
         "version": 1,
         "document": {
-          "tabId": 573193546,
+          "tabId": 1071973439,
           "frameId": 0,
-          "documentId": "599F6ED72E469A68801EDB102F0AA674",
+          "documentId": "DD4BAF1B84AE650092AB7BCB22E286FD",
           "incognito": false
         }
       },
@@ -59,11 +59,51 @@
       "oldDocumentDoesNotRetargetReload": true,
       "privateIdentityNotInNormalWorker": true,
       "privateDocumentStyled": true,
+      "freezeWakePreservesDocumentButRetiresBinding": true,
+      "ownerTransferRetiresBindingAndKeepsBrowsingEligible": true,
+      "closedTabRetiresBinding": true,
+      "actualOopNestedFrameSourceAndStyle": true,
+      "removedParentRetiresNestedBindings": true,
+      "sandboxRootChildCount": 0,
+      "sandboxAttachedSessions": 1,
+      "sandboxNativeFrame": {
+        "frame": {
+          "id": "EF0AFEE90414E115788CBA15EF947564",
+          "parentId": "93DD64B9C4AF43044283A489BCBC3955",
+          "loaderId": "EDD0B39CCFD9C7A8151035806A0BCC47",
+          "name": "",
+          "url": "http://127.0.0.1:63219/same",
+          "domainAndRegistry": "",
+          "securityOrigin": "://",
+          "securityOriginDetails": {
+            "isLocalhost": false
+          },
+          "mimeType": "text/html",
+          "adFrameStatus": {
+            "adFrameType": "none",
+            "explanations": []
+          },
+          "secureContextType": "Secure",
+          "crossOriginIsolatedContextType": "NotIsolatedFeatureDisabled",
+          "gatedAPIFeatures": []
+        }
+      },
+      "sandboxRegistryPage": {
+        "url": "http://127.0.0.1:63219/sandbox",
+        "sourceUrl": "http://127.0.0.1:63219/same",
+        "mainFrame": "93DD64B9C4AF43044283A489BCBC3955",
+        "private": false,
+        "allowed": true,
+        "document": "1:1:EDD0B39CCFD9C7A8151035806A0BCC47"
+      },
+      "sandboxFrameDocumentBoundStyle": true,
       "early": {
         "boundBeforeResume": true,
         "styleObservedWhilePaused": true
       },
       "documentBoundStyleBeforeEarliestInline": true,
+      "actualTabFrameRegistryUsed": true,
+      "frameRegistryFailures": [],
       "helperCleanupCompleted": true,
       "documentControllerUsed": true,
       "controllerFailures": [],
@@ -108,38 +148,68 @@
       ],
       "actualPackageStaged": false,
       "matchingPackageAccepted": false
+    },
+    "afterChangedFilesCheck": {
+      "log": "/tmp/hydor-check-nevbouu_/run.log",
+      "testsPassed": 111,
+      "types": true,
+      "excluded": [
+        "server/browser/selftest.ts \u2014 needs a browser and the network"
+      ]
+    },
+    "afterFinalAffectedSixSuites": "/tmp/hydor-check-xuca73ah/run.log",
+    "rootGuardRegression": {
+      "before": "/tmp/hydor-check-a6umh61t/run.log",
+      "beforeFailure": "A refused root guard cannot resume its tab: 4 !== 3",
+      "after": "/tmp/hydor-check-xuca73ah/run.log",
+      "generatedTransportOnly": true
+    },
+    "parentSwapRegression": {
+      "before": "/tmp/hydor-check-qpktk2t_/run.log",
+      "beforeFailure": "A parent process swap retires descendant bindings",
+      "after": "/tmp/hydor-check-xuca73ah/run.log"
     }
   },
   "sourceSha256": {
-    "desktop/filter-helper/manifest.json": "78e7db1aee2b265d7b7932e371519a24b89aa75e373f0da6a2115bb78e4a201b",
-    "desktop/filter-helper/helper.html": "0ff4d194254446044edf64eeffeb128684416ae29c0ddafa720d60324a4aa1e7",
     "desktop/filter-helper/frame.js": "feb53129f3cb139956d486a2e78fc1bc89ae5d022d96cff7b9e208e0871c9014",
+    "desktop/filter-helper/helper.html": "0ff4d194254446044edf64eeffeb128684416ae29c0ddafa720d60324a4aa1e7",
+    "desktop/filter-helper/manifest.json": "78e7db1aee2b265d7b7932e371519a24b89aa75e373f0da6a2115bb78e4a201b",
     "desktop/filter-helper/worker.js": "90274d24ac8cd4d5d8e0d8a3d40dee31217eb7f9079dc379e3b8d4a10fa109d0",
-    "server/browser/owned-filter-helper-test.ts": "50290cdbb4cabb9d90e9d38e5c0798158ae9e640adc3e7d802035eff7179d078",
-    "server/browser/owned-filter-identity-browser-test.ts": "1d1baf65ee91e35a7bbf069b6f10f58bea54ce876b68842e1769573bd94c215d",
-    "server/browser/owned-filter-documents.ts": "3114e8ab91f58486813d96a728abb3db07ce3e918929598b9f0b832b514d6467",
-    "server/browser/owned-filter-documents-test.ts": "5ddd29a3a0a43e0d91731715b16d3fdf76fe8b34a16d57929d926f4e09911d31",
-    "server/browser/owned-filter-resource.ts": "7d6e91c8726fb22e8b346ed3718f0b99b55ae9a3805fd3097d7f5536535d0e78",
-    "server/browser/owned-filter-resource-test.ts": "70d043dadcaba5a9b1c8a2413cc6ac8c6fd0893d38f8c6978def42079bf8c805",
-    "server/browser/owned-filter-runtime-test.ts": "4c83d3b05f9c7e4b7f8c6a6f84b4fbbc5390b7a005d1ea1de436ed40cae9de74",
-    "server/browser/owned-extension-runtime.ts": "6e98896e77843fc967825a94fae01cddb65065fcda24cb9cb21f465f0f657818",
-    "server/browser/owned-extension-runtime-test.ts": "dfdc877e02dfa2089abae1c5e0b1edfcc4f1811d149c5bae02c4471b0cf0a69c",
     "server/browser/owned-extension-badges-browser-test.ts": "cd6c04500938cc4451b959ce48e76e6f25b6b842c26d94499a0830e810d78886",
+    "server/browser/owned-extension-runtime-test.ts": "dfdc877e02dfa2089abae1c5e0b1edfcc4f1811d149c5bae02c4471b0cf0a69c",
+    "server/browser/owned-extension-runtime.ts": "6e98896e77843fc967825a94fae01cddb65065fcda24cb9cb21f465f0f657818",
     "server/browser/owned-extensions-browser-test.ts": "461e079a50a0e49cc3598b59ac126aa06ea9cc3e2be0fe8f5c1e2e20ccd679be",
+    "server/browser/owned-filter-documents-test.ts": "a5966fd94642d99236eb07ecfb37b1cef33fe9087591182e8bb7df6e00271d25",
+    "server/browser/owned-filter-documents.ts": "d5b09e1cc4d108d84a28cec782c7d38d635286114933aebee59e38562b9acc43",
+    "server/browser/owned-filter-frames-test.ts": "98c1fcb095d828512482452b98e8d4b7862fb0143b72e2b50dc617e7965154ed",
+    "server/browser/owned-filter-frames.ts": "dba7cef888a2bcf22b4777315a5aa7805ea734b9bf4ea56a22d2240f0c717f13",
+    "server/browser/owned-filter-helper-test.ts": "50290cdbb4cabb9d90e9d38e5c0798158ae9e640adc3e7d802035eff7179d078",
+    "server/browser/owned-filter-identity-browser-test.ts": "cddd03254216888249a4e5467e6a8d7b4a343bf70cb3d839763f56a132a758e3",
+    "server/browser/owned-filter-resource-test.ts": "70d043dadcaba5a9b1c8a2413cc6ac8c6fd0893d38f8c6978def42079bf8c805",
+    "server/browser/owned-filter-resource.ts": "7d6e91c8726fb22e8b346ed3718f0b99b55ae9a3805fd3097d7f5536535d0e78",
+    "server/browser/owned-filter-runtime-test.ts": "4c83d3b05f9c7e4b7f8c6a6f84b4fbbc5390b7a005d1ea1de436ed40cae9de74",
+    "server/browser/owned-session-test.ts": "a7ec18d0af9db157064a8f8a965c1bb7a062bd0e2d70290611aeafbfcd1c8944",
+    "server/browser/owned-tab-lifecycle-test.ts": "8c113d1aa6cd1bfe8774e48dfeb482e93e1881e37de1c0e575eb557984fe2917",
+    "server/browser/owned-tab-lifecycle.ts": "dbc2e7153793392275a00e2d3d66eb0c534ced6e7d8e00a4abb8000706ce4ab0",
+    "server/browser/session.ts": "c54948890a8c52ff6ade3463527418544eddea5f3375c9e9801a893219b8059f",
+    "server/browser/tab-frame-attach-test.ts": "38d710cba7fbf74f9c91209db2931350000be5a45d9c349ef44a8ab1302c7e57",
+    "server/browser/tab.ts": "a472628f08528db26947c880cdafba3f631940ef9b3d6eb48f7be43c24c550ef",
     "server/tauri-build-test.ts": "3c1f3f14d9955450000d58f85a9a10677b1ea685edf88a653bdd01f84b0bce8a",
     "tauri-client/scripts/stage-runtime.mjs": "286e5e4429f6314adf0586128193f8f81696ebbf7274117128d2e25de1858eaf",
     "tauri-client/src-tauri/src/runtime.rs": "78aac335edf102bce3be2d863e4904ba63f3c607e4fcd034a40882b1a708eb68"
   },
   "remaining": [
-    "Application frame registry, lifecycle retirement and ownership-generation integration",
     "Hidden normal/private helper leases and guarded request dispatcher integration",
-    "Cosmetics/scriptlets/procedural runtime, concurrent pauses and early nested/sandboxed/private CSS",
+    "Cosmetics/scriptlets/procedural runtime, normal navigation during pending styles, concurrent pauses and early nested/sandboxed/private CSS",
     "Statistics/shared controls, workers/WebSockets and streaming/large-document/performance acceptance",
-    "Source-matched package, current Linux/visible/provider acceptance and safe idle recovery handoff"
+    "New source-matched package and current Linux/visible/provider acceptance",
+    "Safe backup/recovery/import and freshly idle live handoff"
   ],
   "dependenciesChanged": false,
   "installedAppChanged": false,
   "realDataUsed": false,
   "realKeychainUsed": false,
-  "liveHandoffPerformed": false
+  "liveHandoffPerformed": false,
+  "applicationFrameMetadataSourceWired": true,
+  "applicationFilteringEnabled": false
 }

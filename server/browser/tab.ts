@@ -1,3 +1,4 @@
+import {OwnedFilterFrames, type FilterFrameAuthority} from './owned-filter-frames.ts';
 import {captureContextFrame,resolveContextFrame} from './context-frame.ts';
 import {TabFileChoices} from './tab-file-choices.ts';
 import {randomUUID} from 'node:crypto';
@@ -241,6 +242,19 @@ export class Tab {
     this.liveId = targetId;
   }
 
+  /** Owned browsing metadata includes private and handed-over tabs, separate from password access. */
+  private filterConfig?: {authority: () => FilterFrameAuthority | undefined; fatal: (error: Error) => void};
+  private filterFrameRegistry?: OwnedFilterFrames;
+  private filtersSuspended = false;
+  get filterFrames() {return this.filterFrameRegistry;}
+  get hasFilterFrames() {return !!this.filterConfig;}
+  configureFilterFrames(authority: () => FilterFrameAuthority | undefined, fatal: (error: Error) => void) {
+    if (this.offs.length || this.closed || this.filterConfig) throw new Error('Frame metadata requires a new owned tab');
+    this.filterConfig = {authority, fatal};
+  }
+  invalidateFilterFrames() {this.filterFrameRegistry?.invalidate();}
+  suspendFilterFrames() {this.filtersSuspended = true;this.invalidateFilterFrames();}
+  resumeFilterFrames() {this.filtersSuspended = false;this.invalidateFilterFrames();}
   /** The owned personal browser supplies this before init; agent and private tabs never receive it. */
   private passwordConfig: { preload: string; allowed: () => boolean } | undefined;
   private passwordDrivers = new Map<string, PasswordForms>();
@@ -290,10 +304,11 @@ export class Tab {
           this.frames.set(p.targetInfo.targetId, child);
           if (this.guarded) await child.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });
           this.listenFrames(child, epoch);
+          if (this.filterFrameRegistry) await this.filterFrameRegistry.attach(child, false);
           await child.send('Page.enable');
           if (!this.free) await child.send('Page.setInterceptFileChooserDialog', {enabled:true}).catch(()=>{});
           if (this.passwordConfig) await this.attachPasswords(child, epoch);
-          await child.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: this.guarded || !!this.passwordConfig, flatten: true });
+          await child.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: this.guarded || !!this.passwordConfig || !!this.filterFrameRegistry, flatten: true });
         }
         return !this.closed && epoch === this.passwordEpoch;
       };
@@ -302,12 +317,14 @@ export class Tab {
         await child.send('Runtime.runIfWaitingForDebugger');
       }).catch(async () => {
         if (this.frames.get(p.targetInfo.targetId) === child) this.frames.delete(p.targetInfo.targetId);
+        this.filterFrameRegistry?.detach(p.sessionId);
         const driver = this.passwordDrivers.get(p.sessionId);
         if (driver) { this.passwordDrivers.delete(p.sessionId); await driver.dispose().catch(() => {}); }
         await session.cdp.send('Target.closeTarget', { targetId: p.targetInfo.targetId }).catch(() => {});
         session.cdp.dropSession(p.sessionId);
       });
     }), session.on('Target.detachedFromTarget', p => {
+      this.filterFrameRegistry?.detach(p.sessionId);
       for (const [id, child] of this.frames) if (child.id === p.sessionId) this.frames.delete(id);
       const driver = this.passwordDrivers.get(p.sessionId);
       if (driver) { this.passwordDrivers.delete(p.sessionId); void driver.dispose(); }
@@ -318,6 +335,12 @@ export class Tab {
   /** Sets the tab up before its page runs (it waits for this, attached on start). */
   async init(viewport: { w: number; h: number; mobile?: boolean; scale?: number }, free = false) {
     this.free = free;
+    if (this.filterConfig) {
+      this.filterFrameRegistry?.close();
+      const config = this.filterConfig;
+      this.filterFrameRegistry = new OwnedFilterFrames(() => !this.closed && !this.filtersSuspended ? config.authority() : undefined, config.fatal);
+      await this.filterFrameRegistry.attach(this.s, true);
+    }
     const on = (m: string, fn: (p: any) => void) => this.offs.push(this.s.on(m, fn));
     on('Page.frameStartedLoading', (p) => {
       if (p.frameId === this.liveId) {
@@ -383,7 +406,7 @@ export class Tab {
       free ? Promise.resolve() : this.s.send('Page.setInterceptFileChooserDialog', { enabled: true }).catch(() => {}),
       this.s.send('Emulation.setUserAgentOverride', { userAgent: this.userAgent }),
       // A guarded tab's frames in other processes wait until their guard is on (the handler above resumes them).
-      free ? Promise.resolve() : this.s.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: this.guarded || !!this.passwordConfig, flatten: true }),
+      free ? Promise.resolve() : this.s.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: this.guarded || !!this.passwordConfig || !!this.filterFrameRegistry, flatten: true }),
       free ? Promise.resolve() : this.setViewport(viewport.w, viewport.h, viewport.mobile ?? false, viewport.scale ?? 1),
     ]);
     await this.attachPasswords(this.s, passwordEpoch);
@@ -397,6 +420,7 @@ export class Tab {
   fallAsleep() {
     if (this.closed || this.asleep) return;
     this.asleep = true;
+    this.suspendFilterFrames();this.filterFrameRegistry?.close();
     this.choices.reset();
     this.clearPasswords();
     this.sleepAt = Date.now();
@@ -440,6 +464,7 @@ export class Tab {
   async wake(s: CdpSession, liveId: string, viewport: { w: number; h: number; mobile?: boolean; scale?: number }, free: boolean) {
     this.s = s;
     this.liveId = liveId;
+    this.resumeFilterFrames();
     this.quietSince = Date.now();
     await this.init(viewport, free);
     // Awake once it is set up (what waits for the wake goes on then).
@@ -485,6 +510,7 @@ export class Tab {
 
   /** Where the tab belongs from now on (a tab handed to an agent, or taken back): its element numbers were the old owner's. */
   reown(owner: TabOwner) {
+    this.invalidateFilterFrames();
     this.owner.forget(this, this.ids.values());
     this.ids.clear();
     this.prev = null;
@@ -576,6 +602,7 @@ export class Tab {
   close() {
     if (this.closed) return;
     this.closed = true;
+    this.suspendFilterFrames();this.filterFrameRegistry?.close();
     this.choices.reset();
     passwordEvent(this,{kind:'closed'});
     this.clearPasswords();

@@ -11,12 +11,14 @@ export interface FilterDocumentScope {
   context: {uniqueId: string; origin: string; frameId: string; isDefault: boolean};
   /** Checks the same live context, frame, browser partition and application ownership generation. */
   current(): boolean;
+  onRetire?(fn: () => void): () => void;
 }
 interface DocumentRecord {
   scope: FilterDocumentScope;
   tabId: number;
   documentId: string;
   active: boolean;
+  offRetire?: () => void;
 }
 interface StyleRecord {document: DocumentRecord; objectId?: string; active: boolean}
 const NONCE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -46,9 +48,10 @@ export class OwnedFilterDocuments {
     if (this.closed || this.halted || scope.context.origin !== this.origin || scope.context.isDefault !== false || typeof scope.context.uniqueId !== 'string' || !scope.context.uniqueId || scope.context.uniqueId.length > 256 || typeof scope.context.frameId !== 'string' || !scope.context.frameId || !scope.current()) throw new Error('The filtered browser document changed');
   }
   private check(row: DocumentRecord) {if (!this.current(row)) throw new Error('The filtered browser document changed');}
+  private retire(row: DocumentRecord) {row.active = false;this.live.delete(row);const off = row.offRetire;delete row.offRetire;off?.();}
   private halt(error: Error) {
     if (this.halted) return;
-    this.halted = true;for (const row of this.live) row.active = false;this.live.clear();
+    this.halted = true;for (const row of [...this.live]) this.retire(row);
     try {this.uncertain(error);} catch {}
   }
   private expression(body: string): string {
@@ -60,7 +63,7 @@ export class OwnedFilterDocuments {
   }
   async bind(scope: FilterDocumentScope): Promise<FilterDocumentBinding> {
     // Copy authoritative metadata so later mutation of the caller's descriptor cannot retarget a command.
-    scope = {session: scope.session, context: {...scope.context}, current: scope.current};
+    scope = {session: scope.session, context: {...scope.context}, current: scope.current, onRetire: scope.onRetire};
     this.checkScope(scope);
     if (this.live.size >= 2048) throw new Error('Too many filter document bindings');
     const identity = this.value(await scope.session.send('Runtime.evaluate', {
@@ -89,8 +92,10 @@ export class OwnedFilterDocuments {
         const d = reply.document;
         if (reply.version !== 1 || !d || !Number.isSafeInteger(d.tabId) || d.tabId < 0 || !Number.isSafeInteger(d.frameId) || d.frameId < 0 || typeof d.documentId !== 'string' || !DOCUMENT.test(d.documentId) || d.incognito !== this.incognito) throw new Error('Invalid browser filter document identity');
         if (this.live.size >= 2048) throw new Error('Too many filter document bindings');
-        const binding = opaque<FilterDocumentBinding>(), row = {scope, tabId: d.tabId, documentId: d.documentId, active: true};
-        this.documents.set(binding, row);this.live.add(row);return binding;
+        const binding = opaque<FilterDocumentBinding>(), row: DocumentRecord = {scope, tabId: d.tabId, documentId: d.documentId, active: true};
+        this.documents.set(binding, row);this.live.add(row);
+        try {const off = scope.onRetire?.(() => this.forget(binding));if (!row.active) {off?.();throw new Error('The filtered browser document changed');}row.offRetire = off;this.check(row);return binding;}
+        catch (error) {this.forget(binding);throw error;}
       }
       await new Promise(resolve => setTimeout(resolve, 10));
     }
@@ -98,7 +103,7 @@ export class OwnedFilterDocuments {
   }
   forget(binding: FilterDocumentBinding) {
     const row = this.documents.get(binding);if (!row) return;
-    row.active = false;this.live.delete(row);this.documents.delete(binding);
+    this.retire(row);this.documents.delete(binding);
     if ([...this.pending].some(style => style.document === row)) this.halt(new Error('A pending filter style lost its document'));
   }
   async insertStyle(binding: FilterDocumentBinding, css: string): Promise<PendingFilterStyle> {
@@ -142,8 +147,7 @@ export class OwnedFilterDocuments {
     if (this.closing) return this.closing;
     this.closed = true;
     this.offClose?.();
-    for (const row of this.live) row.active = false;
-    this.live.clear();
+    for (const row of [...this.live]) this.retire(row);
     if (this.pending.size) this.halt(new Error('The filter helper closed with pending styles'));
     this.closing = (async () => {
       try {await Promise.all([...this.pending].map(style => this.release(style)));}

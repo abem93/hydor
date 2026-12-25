@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import {OwnedTabLifecycle} from './owned-tab-lifecycle.ts';
 import type {Tab} from './tab.ts';
-const commands:string[]=[];let failFreeze=false,failResume=false,owned=true,release!:()=>void;
+const commands:string[]=[];let filterSuspended=false;let failFreeze=false,failResume=false,owned=true,release!:()=>void;
 let pause:Promise<void>|undefined;
-const tab={closed:false,incognito:false,asleep:false,sleepAt:0,url:'https://generated.example/',owner:{changed:()=>{}},stopCast:async()=>{},refreshNav:()=>{},navigate:async(url:string)=>{commands.push('navigate:'+url);return null;},s:{send:async(_method:string,{state}:{state:string})=>{commands.push(state);if(state==='frozen'){if(pause)await pause;if(failFreeze)throw Error('Uncertain freeze');}else if(failResume)throw Error('Unconfirmed resume');}}} as unknown as Tab;
+const tab={suspendFilterFrames:()=>{filterSuspended=true;},resumeFilterFrames:()=>{filterSuspended=false;},closed:false,incognito:false,asleep:false,sleepAt:0,url:'https://generated.example/',owner:{changed:()=>{}},stopCast:async()=>{},refreshNav:()=>{},navigate:async(url:string)=>{commands.push('navigate:'+url);return null;},s:{send:async(_method:string,{state}:{state:string})=>{commands.push(state);if(state==='frozen'){if(pause)await pause;if(failFreeze)throw Error('Uncertain freeze');}else if(failResume)throw Error('Unconfirmed resume');}}} as unknown as Tab;
 const lifecycle=new OwnedTabLifecycle(()=>owned);
 // A wake received before the freeze acknowledgment waits for that operation, then actually resumes it.
-pause=new Promise(r=>{release=r;});const sleeping=lifecycle.sleep(tab),waking=lifecycle.wake(tab);await new Promise(r=>setTimeout(r,0));assert(tab.asleep);release();await Promise.all([sleeping,waking]);assert(!tab.asleep);assert.deepEqual(commands,['frozen','active']);pause=undefined;
-failFreeze=true;failResume=true;await assert.rejects(lifecycle.sleep(tab),/Uncertain/);assert(tab.asleep,'Ambiguous freeze/resume failure must keep input blocked');
+pause=new Promise(r=>{release=r;});const sleeping=lifecycle.sleep(tab),waking=lifecycle.wake(tab);await new Promise(r=>setTimeout(r,0));assert(tab.asleep);release();await Promise.all([sleeping,waking]);assert(!tab.asleep);assert(!filterSuspended);assert.deepEqual(commands,['frozen','active']);pause=undefined;
+failFreeze=true;failResume=true;await assert.rejects(lifecycle.sleep(tab),/Uncertain/);assert(tab.asleep,'Ambiguous freeze/resume failure must keep input blocked');assert(filterSuspended);
 failFreeze=false;failResume=false;await lifecycle.wake(tab);assert(!tab.asleep);
-failFreeze=true;await assert.rejects(lifecycle.sleep(tab),/Uncertain/);assert(!tab.asleep,'Confirmed rollback permits input again');failFreeze=false;
+failFreeze=true;await assert.rejects(lifecycle.sleep(tab),/Uncertain/);assert(!tab.asleep,'Confirmed rollback permits input again');assert(!filterSuspended);failFreeze=false;
 owned=false;const count=commands.length;await assert.rejects(lifecycle.sleep(tab),/personal tab/);assert.equal(commands.length,count);owned=true;
 await assert.rejects(lifecycle.sleep(tab,{entries:[{url:'javascript:alert(1)',title:''}]}),/saved blank/);
 tab.url='about:blank';await assert.rejects(lifecycle.sleep(tab,{entries:[{url:'javascript:alert(1)',title:''}]}),/Invalid saved/);

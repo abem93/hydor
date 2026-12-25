@@ -14,18 +14,21 @@ import {OwnedExtensionRuntime} from './owned-extension-runtime.ts';
 import {OwnedExtensionReviews, type ReviewSource} from './owned-extension-reviews.ts';
 import {OwnedExtensionSnapshots} from './owned-extension-snapshots.ts';
 import {openDb} from '../db.ts';
+import {Tab} from './tab.ts';
+import {OwnedTabLifecycle} from './owned-tab-lifecycle.ts';
 
 assert(process.env.HYDOR_ISOLATED==='1'&&process.env.DATA_DIR?.startsWith('/tmp/'));
 const proofRoot=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-identity-proof-'));
 const proof: Record<string,any>={generatedDataOnly:true,applicationWired:false,liveAppChanged:false,realKeychainUsed:false};
 const site=http.createServer((req,res)=>{
   res.setHeader('content-type','text/html');res.setHeader('cache-control','no-store');
-  const children=req.url==='/root'?'<iframe src="/same"></iframe><iframe src="/same"></iframe>':'';
+  const address=site.address();const port=address&&typeof address==='object'?address.port:0;
+  const children=req.url==='/root'?'<iframe src="/same"></iframe><iframe src="/same"></iframe>':req.url==='/cross'?'<iframe src="http://localhost:'+port+'/middle"></iframe>':req.url==='/middle'?'<iframe src="/same"></iframe>':req.url==='/sandbox'?'<iframe sandbox="allow-scripts" src="/same"></iframe>':'';
   res.end('<!doctype html><html><head><script>window.generatedEarlyIdentityStyled=getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready";</script><style>#fixture{display:block!important}</style></head><body><div id="fixture" style="display:block!important">Generated frame</div>'+children+'</body></html>');
 });
 site.listen(0,'127.0.0.1');await once(site,'listening');const origin='http://127.0.0.1:'+(site.address()as import('node:net').AddressInfo).port;
 let launched:Awaited<ReturnType<typeof launchOwnedBrowser>>|undefined,reviewDb:ReturnType<typeof openDb>|undefined,reviewRoot:string|undefined;
-const controllers:OwnedFilterDocuments[]=[],controllerFailures:string[]=[];
+const controllers:OwnedFilterDocuments[]=[],controllerFailures:string[]=[],tabs:Tab[]=[],frameFailures:string[]=[];
 try{
   const chrome=pickRunnableChrome('');assert(chrome);const resource=bundledFilterHelper(),runtimeFailures:string[]=[];
   reviewRoot=fs.mkdtempSync(path.join(process.env.DATA_DIR!,'filter-reviewed-'));reviewDb=openDb(path.join(reviewRoot,'reviews.db'));
@@ -65,6 +68,7 @@ try{
   await reviews.revoke(source.id);await currentRuntime.sync();assert(!currentRuntime.approved(userId));
   const afterRevoke=await cdp.send('Extensions.getExtensions');assert.equal(afterRevoke.extensions.length,1);assert.equal(afterRevoke.extensions[0].id,resource.id);proof.userRevocationPreservesBuiltIn=true;
   const loaded={id:resource.id};
+  const rawContexts:any[]=[];const offRawContexts=cdp.on('Runtime.executionContextCreated',(p,sid)=>{if(rawContexts.length<256)rawContexts.push({session:sid,context:p.context});});
   const extensionOrigin='chrome-extension://'+loaded.id;
   const helper=async(context?:string)=>{
     const page=await cdp.send('Target.createTarget',{url:extensionOrigin+'/helper.html',background:true,hidden:true,...(context?{browserContextId:context}:{})});
@@ -89,17 +93,21 @@ try{
     const target=await cdp.send('Target.createTarget',{url:'about:blank',...(context?{browserContextId:context}:{})});
     const attached=await cdp.send('Target.attachToTarget',{targetId:target.targetId,flatten:true});const s=new CdpSession(cdp,attached.sessionId),contexts=new Map<number,any>();
     s.on('Runtime.executionContextCreated',p=>contexts.set(p.context.id,p.context));s.on('Runtime.executionContextDestroyed',p=>contexts.delete(p.executionContextId));s.on('Runtime.executionContextsCleared',()=>contexts.clear());
-    await s.send('Runtime.enable');await s.send('Page.enable');
+    const owner={newId:()=>1,forget:()=>{},changed:()=>{},dialog:()=>{},opening:()=>0,takeovers:0,driver:'user' as 'user'|'agent'};
+    const tab=new Tab(owner,target.targetId,s,proof.browser.userAgent);tab.incognito=!!context;tabs.push(tab);
+    tab.configureFilterFrames(()=>{const current=tab.owner as typeof owner;return {owner:current,generation:current.takeovers,driver:current.driver,private:tab.incognito};},error=>{frameFailures.push(error.message);launched?.proc.kill('SIGKILL');});
+    await tab.init({w:1000,h:700});assert(tab.filterFrames);const worlds=new Map<string,Pick<CdpSession,'send'>>();
     const evaluate=async(expression:string,uniqueContextId?:string,awaitPromise=false)=>{
-      const r=await s.send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise,...(uniqueContextId?{uniqueContextId}:{})});
+      const selected=uniqueContextId?worlds.get(uniqueContextId)??s:s;
+      const r=await selected.send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise,...(uniqueContextId?{uniqueContextId}:{})});
       if(r.exceptionDetails)throw new Error(r.exceptionDetails.text+': '+r.result?.description);return r.result.value;
     };
     const world=async(frameId:string)=>{
       for(let i=0;i<150;i++){
-        const found=[...contexts.values()].filter(c=>c.auxData?.frameId===frameId&&c.auxData?.isDefault===false&&c.origin===extensionOrigin).at(-1);
-        if(found)return found;await new Promise(r=>setTimeout(r,10));
+        const scope=tab.filterFrames?.scope(frameId);
+        if(scope){worlds.set(scope.context.uniqueId,scope.session);return scope.context;}await new Promise(r=>setTimeout(r,10));
       }
-      proof.contexts=[...contexts.values()].map(c=>({id:c.id,uniqueId:c.uniqueId,origin:c.origin,name:c.name,auxData:c.auxData}));throw new Error('No authoritative extension world for the actual frame');
+      proof.allContexts=rawContexts;proof.contexts=[...contexts.values()].map(c=>({id:c.id,uniqueId:c.uniqueId,origin:c.origin,name:c.name,auxData:c.auxData}));throw new Error('No authoritative extension world for the actual frame');
     };
     const navigate=async(pathname:string,frameId?:string)=>{
       await s.send('Page.navigate',{url:origin+pathname,...(frameId?{frameId}:{})});
@@ -116,14 +124,14 @@ try{
       assert.equal(value.extension,loaded.id);assert.equal(value.version,1);assert.match(value.nonce,/^[0-9a-f-]{36}$/i);
       return {context,value};
     };
-    return {s,world,evaluate,navigate,identity,contexts};
+    return {s,tab,world,evaluate,navigate,identity,contexts};
   };
   const lookup=async(h:Awaited<ReturnType<typeof helper>>,nonce:string)=>h.call(`chrome.runtime.sendMessage({op:'lookup',nonce:${JSON.stringify(nonce)}})`);
   const bind=async(p:Awaited<ReturnType<typeof page>>,h:Awaited<ReturnType<typeof helper>>,frameId:string)=>{
-    const id=await p.identity(frameId);
+    const id=await p.identity(frameId);const scope=p.tab.filterFrames?.scope(frameId);assert(scope);assert.equal(scope.context.uniqueId,id.context.uniqueId);
     // Re-registering is idempotent and also handles a cold/restarted ephemeral worker. Its JS callback need not run while paused.
-    await p.s.send('Runtime.evaluate',{uniqueContextId:id.context.uniqueId,expression:'(()=>{void chrome.runtime.sendMessage({op:"register",nonce:globalThis.__hydorFilterFrame.nonce}).catch(()=>{});return true;})()',awaitPromise:false,returnByValue:true});
-    for(let i=0;i<100;i++){const row=await lookup(h,id.value.nonce);proof.lastLookup=row;if(row.ok&&row.found){assert.equal(row.document.incognito,id.value.incognito);const binding=await h.documents.bind({session:p.s,context:{uniqueId:id.context.uniqueId,origin:id.context.origin,frameId,isDefault:id.context.auxData.isDefault},current:()=>p.contexts.get(id.context.id)?.uniqueId===id.context.uniqueId&&!cdp.closed});return {context:id.context,document:row.document,nonce:id.value.nonce,binding};}await new Promise(r=>setTimeout(r,10));}
+    await scope.session.send('Runtime.evaluate',{uniqueContextId:id.context.uniqueId,expression:'(()=>{void chrome.runtime.sendMessage({op:"register",nonce:globalThis.__hydorFilterFrame.nonce}).catch(()=>{});return true;})()',awaitPromise:false,returnByValue:true});
+    for(let i=0;i<100;i++){const row=await lookup(h,id.value.nonce);proof.lastLookup=row;if(row.ok&&row.found){assert.equal(row.document.incognito,id.value.incognito);const binding=await h.documents.bind(scope);return {context:id.context,document:row.document,nonce:id.value.nonce,binding};}await new Promise(r=>setTimeout(r,10));}
     throw new Error('The browser document registration did not arrive');
   };
   const normal=await page();await normal.navigate('/root');
@@ -138,13 +146,32 @@ try{
   const leftStyle=await normalHelper.documents.insertStyle(left.binding,'#fixture{display:none!important}');await normalHelper.documents.completeStyle(leftStyle);
   assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',left.context.uniqueId),'none');assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',right.context.uniqueId),'block');
   proof.sameUrlFramesAreDistinct=true;proof.onlyBoundDocumentStyled=true;proof.contentLookupDenied=true;proof.pageCannotReadIdentity=true;
-  await normal.navigate('/same',leftFrame);const reloaded=await bind(normal,normalHelper,leftFrame);assert.notEqual(reloaded.document.documentId,left.document.documentId);assert.notEqual(reloaded.context.uniqueId,left.context.uniqueId);await assert.rejects(normalHelper.documents.insertStyle(left.binding,'#fixture{display:none!important}'),/document changed/);normalHelper.documents.forget(left.binding);proof.controllerRejectsReloadedBinding=true;
+  await normal.navigate('/same',leftFrame);const reloaded=await bind(normal,normalHelper,leftFrame);assert.notEqual(reloaded.document.documentId,left.document.documentId);assert.notEqual(reloaded.context.uniqueId,left.context.uniqueId);await assert.rejects(normalHelper.documents.insertStyle(left.binding,'#fixture{display:none!important}'),/Unknown filter document binding/);normalHelper.documents.forget(left.binding);proof.controllerRejectsReloadedBinding=true;
   try{await normalHelper.call(`chrome.scripting.insertCSS({target:{tabId:${left.document.tabId},documentIds:[${JSON.stringify(left.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'})`);proof.oldDocumentRejected=false;}catch{proof.oldDocumentRejected=true;}assert.equal(proof.oldDocumentRejected,true);
   assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',reloaded.context.uniqueId),'block');proof.oldDocumentDoesNotRetargetReload=true;
   const privateContext=await cdp.send('Target.createBrowserContext',{disposeOnDetach:false});const privateHelper=await helper(privateContext.browserContextId),privatePage=await page(privateContext.browserContextId);await privatePage.navigate('/private');const privateTree=await privatePage.s.send('Page.getFrameTree');
   const privateIdentity=await privatePage.identity(privateTree.frameTree.frame.id);assert.equal(privateIdentity.value.incognito,true);assert.deepEqual(await lookup(normalHelper,privateIdentity.value.nonce),{ok:true,found:false});
   const privateBinding=await bind(privatePage,privateHelper,privateTree.frameTree.frame.id);assert.equal(privateBinding.document.incognito,true);proof.privateIdentityNotInNormalWorker=true;
   const privateStyle=await privateHelper.documents.insertStyle(privateBinding.binding,'#fixture{display:none!important}');await privateHelper.documents.completeStyle(privateStyle);assert.equal(await privatePage.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');proof.privateDocumentStyled=true;
+  const lifetime=await page();await lifetime.navigate('/lifecycle');const lifetimeFrame=(await lifetime.s.send('Page.getFrameTree')).frameTree.frame.id;
+  const beforeSleep=await bind(lifetime,normalHelper,lifetimeFrame),sleepScope=lifetime.tab.filterFrames!.scope(lifetimeFrame)!;
+  const lifecycle=new OwnedTabLifecycle(tab=>tab===lifetime.tab&&!tab.closed);await lifecycle.sleep(lifetime.tab);assert(lifetime.tab.asleep);assert(!sleepScope.current());assert.equal(lifetime.tab.filterFrames!.scope(lifetimeFrame),undefined);
+  await assert.rejects(normalHelper.documents.insertStyle(beforeSleep.binding,'#fixture{display:none!important}'),/Unknown filter document binding/);
+  await lifecycle.wake(lifetime.tab);assert(!lifetime.tab.asleep);const awake=await bind(lifetime,normalHelper,lifetimeFrame);assert.equal(awake.document.documentId,beforeSleep.document.documentId);
+  const beforeOwner=lifetime.tab.filterFrames!.scope(lifetimeFrame)!;const replacement={...lifetime.tab.owner,takeovers:1,driver:'agent' as const};lifetime.tab.reown(replacement);assert(!beforeOwner.current());
+  await assert.rejects(normalHelper.documents.insertStyle(awake.binding,'#fixture{display:none!important}'),/Unknown filter document binding/);
+  const handed=await bind(lifetime,normalHelper,lifetimeFrame),handedStyle=await normalHelper.documents.insertStyle(handed.binding,'#fixture{display:none!important}');await normalHelper.documents.completeStyle(handedStyle);assert.equal(await lifetime.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');
+  lifetime.tab.close();await assert.rejects(normalHelper.documents.insertStyle(handed.binding,'body{}'),/Unknown filter document binding/);proof.freezeWakePreservesDocumentButRetiresBinding=true;proof.ownerTransferRetiresBindingAndKeepsBrowsingEligible=true;proof.closedTabRetiresBinding=true;
+  const cross=await page();await cross.navigate('/cross');assert(cross.tab.frames.size>0,'Actual cross-site frame uses its own attached session');
+  const crossSession=[...cross.tab.frames.values()][0],crossTree=await crossSession.send('Page.getFrameTree'),crossFrame=crossTree.frameTree.frame.id;
+  const crossBinding=await bind(cross,normalHelper,crossFrame);assert.equal(cross.tab.filterFrames!.scope(crossFrame)!.session,crossSession);assert.notEqual(crossSession,cross.s);
+  assert.equal(cross.tab.filterFrames!.page(crossFrame,'Document').sourceUrl,origin+'/cross');assert.equal(cross.tab.filterFrames!.page(crossFrame,'Script').sourceUrl,'http://localhost:'+(site.address()as import('node:net').AddressInfo).port+'/middle');
+  assert.equal(crossTree.frameTree.childFrames.length,1);const nestedFrame=crossTree.frameTree.childFrames[0].frame.id,nested=await bind(cross,normalHelper,nestedFrame),nestedStyle=await normalHelper.documents.insertStyle(nested.binding,'#fixture{display:none!important}');await normalHelper.documents.completeStyle(nestedStyle);
+  assert.equal(await cross.evaluate('getComputedStyle(document.getElementById("fixture")).display',nested.context.uniqueId),'none');assert.equal(await cross.evaluate('getComputedStyle(document.getElementById("fixture")).display',crossBinding.context.uniqueId),'block');
+  await cross.evaluate('document.querySelector("iframe").remove()');for(let i=0;i<100&&cross.tab.filterFrames!.scope(crossFrame);i++)await new Promise(r=>setTimeout(r,10));
+  assert.equal(cross.tab.filterFrames!.scope(crossFrame),undefined);assert.equal(cross.tab.filterFrames!.scope(nestedFrame),undefined);await assert.rejects(normalHelper.documents.insertStyle(nested.binding,'body{}'),/Unknown filter document binding/);proof.actualOopNestedFrameSourceAndStyle=true;proof.removedParentRetiresNestedBindings=true;
+  const sandbox=await page();await sandbox.navigate('/sandbox');let sandboxTree=await sandbox.s.send('Page.getFrameTree');proof.sandboxRootChildCount=sandboxTree.frameTree.childFrames?.length??0;proof.sandboxAttachedSessions=sandbox.tab.frames.size;let sandboxFrame=sandboxTree.frameTree.childFrames?.[0]?.frame?.id;if(!sandboxFrame){const child=[...sandbox.tab.frames.values()][0];assert(child,'Sandbox child has an actual attached session');sandboxTree=await child.send('Page.getFrameTree');sandboxFrame=sandboxTree.frameTree.frame.id;}proof.sandboxNativeFrame=sandboxTree.frameTree;proof.sandboxRegistryPage=sandbox.tab.filterFrames!.page(sandboxFrame,'Script');const sandboxBinding=await bind(sandbox,normalHelper,sandboxFrame);
+  const sandboxStyle=await normalHelper.documents.insertStyle(sandboxBinding.binding,'#fixture{display:none!important}');await normalHelper.documents.completeStyle(sandboxStyle);assert.equal(await sandbox.evaluate('getComputedStyle(document.getElementById("fixture")).display',sandboxBinding.context.uniqueId),'none');proof.sandboxFrameDocumentBoundStyle=true;
   const early=await page();let earlyResult:Record<string,unknown>|undefined;
   const ready=new Promise<void>(resolve=>early.s.on('Debugger.paused',()=>{void(async()=>{
     let pending:PendingFilterStyle|undefined;
@@ -158,9 +185,10 @@ try{
   })();}));
   await early.s.send('Debugger.enable');await early.s.send('Page.addScriptToEvaluateOnNewDocument',{worldName:'generated-identity-pause',source:'(()=>{const stop=()=>{debugger;};if(document.documentElement)stop();else{const o=new MutationObserver(()=>{if(document.documentElement){o.disconnect();stop();}});o.observe(document,{childList:true});}})();'});
   await early.navigate('/early');await ready;proof.early=earlyResult;assert.equal(earlyResult?.boundBeforeResume,true,JSON.stringify(earlyResult));assert.equal(earlyResult?.styleObservedWhilePaused,true);assert.equal(earlyResult?.completionError,undefined);assert.equal(await early.evaluate('window.generatedEarlyIdentityStyled'),true);proof.documentBoundStyleBeforeEarliestInline=true;
+  offRawContexts();assert.deepEqual(frameFailures,[]);proof.actualTabFrameRegistryUsed=true;proof.frameRegistryFailures=frameFailures;
   await Promise.all(controllers.map(controller=>controller.close()));assert.deepEqual(controllerFailures,[]);proof.helperCleanupCompleted=true;proof.documentControllerUsed=true;proof.controllerFailures=controllerFailures;
   proof.scriptDisabledHiddenHelpers=true;proof.permissionScope=['scripting','HTTP/HTTPS host access'];proof.extensionId=loaded.id;
   fs.writeFileSync(path.join(proofRoot,'proof.json'),JSON.stringify(proof,null,2));console.log('Proof: '+path.join(proofRoot,'proof.json'));
   console.log('PASS actual document identity: immutable browser document IDs, identical frame URLs, isolated nonce, denied content lookup, reload non-retargeting, split private metadata, hidden script-disabled helpers and document-bound USER CSS before earliest inline. Application integration remains separate.');
 }catch(error){proof.error=String(error);fs.writeFileSync(path.join(proofRoot,'proof.json'),JSON.stringify(proof,null,2));console.log('Proof: '+path.join(proofRoot,'proof.json'));console.log('Identity proof: '+JSON.stringify(proof));throw error;}
-finally{await Promise.allSettled(controllers.map(controller=>controller.close()));if(launched){const p=launched.proc,stopped=p.exitCode!==null||p.signalCode!==null?Promise.resolve():once(p,'exit');await launched.cdp?.send('Browser.close',{},undefined,1000).catch(()=>{});const t=setTimeout(()=>p.kill('SIGKILL'),5000);await stopped;clearTimeout(t);}reviewDb?.close();if(reviewRoot)fs.rmSync(reviewRoot,{recursive:true,force:true});site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));}
+finally{await Promise.allSettled(controllers.map(controller=>controller.close()));for(const tab of tabs)tab.close();if(launched){const p=launched.proc,stopped=p.exitCode!==null||p.signalCode!==null?Promise.resolve():once(p,'exit');await launched.cdp?.send('Browser.close',{},undefined,1000).catch(()=>{});const t=setTimeout(()=>p.kill('SIGKILL'),5000);await stopped;clearTimeout(t);}reviewDb?.close();if(reviewRoot)fs.rmSync(reviewRoot,{recursive:true,force:true});site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));}

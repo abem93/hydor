@@ -5,7 +5,7 @@ import type {ResourceTarget} from './owned-resource-request.ts';
 
 function fixture(incognito = false) {
   const id = 'a'.repeat(32), nonce = '20000000-0000-4000-8000-000000000001', documentId = '10000000000040008000000000000001';
-  const calls: {method: string; params: any}[] = [], inserted: any[] = [], fatals: Error[] = [], closers = new Set<() => void>();
+  const calls: {method: string; params: any}[] = [], inserted: any[] = [], fatals: Error[] = [], closers = new Set<() => void>(), retirees = new Set<() => void>();
   let current = true, closed = 0, stage = 0, after = (_stage: number) => {}, fail = '', identity: any;
   let metadata: any = {ok: true, found: true, version: 1, document: {tabId: 4, frameId: 7, documentId, incognito}};
   identity = {extension: id, incognito, version: 1, nonce, frozen: true, writable: false, configurable: false, enumerable: false};
@@ -33,8 +33,8 @@ function fixture(incognito = false) {
     async close() {closed++;for (const fn of [...closers]) fn();},
   };
   const controller = new OwnedFilterDocuments(id, incognito, helper, error => {fatals.push(error);});
-  const scope = {session, context: {uniqueId: 'generated-unique-context', origin: 'chrome-extension://' + id, frameId: 'generated-frame', isDefault: false}, current: () => current};
-  return {controller, scope, calls, inserted, fatals, world, get closed() {return closed;}, set current(value: boolean) {current = value;}, set after(value: typeof after) {after = value;}, set fail(value: string) {fail = value;}, set metadata(value: any) {metadata = value;}, set identity(value: any) {identity = value;}};
+  const scope = {session, context: {uniqueId: 'generated-unique-context', origin: 'chrome-extension://' + id, frameId: 'generated-frame', isDefault: false}, current: () => current, onRetire: (fn: () => void) => {retirees.add(fn);return () => {retirees.delete(fn);};}};
+  return {controller, scope, calls, inserted, fatals, world, retire() {for (const fn of [...retirees]) fn();}, get listeners() {return retirees.size;}, get closed() {return closed;}, set current(value: boolean) {current = value;}, set after(value: typeof after) {after = value;}, set fail(value: string) {fail = value;}, set metadata(value: any) {metadata = value;}, set identity(value: any) {identity = value;}};
 }
 {
   const f = fixture(), binding = await f.controller.bind(f.scope);
@@ -117,4 +117,15 @@ for (const wrongRealm of [false, true]) {
   await assert.rejects(f.controller.bind(f.scope), /Unexpected filter helper context/);assert.equal(f.inserted.length, 0);await f.controller.close();
 }
 
+{
+  const f = fixture(), binding = await f.controller.bind(f.scope);assert.equal(f.listeners, 1);f.retire();assert.equal(f.listeners, 0);
+  await assert.rejects(f.controller.insertStyle(binding, 'body{}'), /Unknown filter document binding/);assert.equal(f.fatals.length, 0);await f.controller.close();
+}
+{
+  const f = fixture(), binding = await f.controller.bind(f.scope);await f.controller.insertStyle(binding, 'body{}');f.retire();assert.equal(f.listeners, 0);assert.equal(f.fatals.length, 1);await f.controller.close();assert(f.calls.some(c => c.method === 'Runtime.releaseObject'));
+}
+{
+  const f = fixture();let removed = 0;f.scope.onRetire = fn => {fn();return () => {removed++;};};
+  await assert.rejects(f.controller.bind(f.scope), /document changed/);assert.equal(removed, 1);await f.controller.close();
+}
 console.log('PASS filter document controller: opaque bindings, exact native document targeting, context/ownership fences, private realm, immutable identity, bounded styles, pending promise completion, revocation and mandatory remote-handle cleanup.');

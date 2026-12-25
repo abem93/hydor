@@ -15,7 +15,7 @@ const record = path.join(root, 'protocol.jsonl');
 const worker = path.join(root, 'browser.cjs');
 fs.writeFileSync(worker, `
 const fs=require('node:fs');
-const mode=process.argv[2];let sequence=0,versionReads=0,failPasswords=false,closeOwnerOnResume=false;
+const mode=process.argv[2];let sequence=0,versionReads=0,failPasswords=false,failGuard=false,closeOwnerOnResume=false;
 const log=v=>fs.appendFileSync(${JSON.stringify(record)},JSON.stringify(v)+'\\n');
 log({kind:'launch',mode,pid:process.pid,args:process.argv.slice(3)});
 if(mode==='connect-fail'){process.exit(3);}
@@ -23,9 +23,11 @@ const socket={send:raw=>fs.writeSync(4,raw+'\\0'),close:()=>{fs.closeSync(4);set
 let buffered='';const input=fs.createReadStream('/dev/null',{fd:3,autoClose:false});input.on('data',chunk=>{buffered+=chunk;for(let at;(at=buffered.indexOf('\\0'))>=0;){const raw=buffered.slice(0,at);buffered=buffered.slice(at+1);if(raw)handle(raw);}});
 function handle(raw){
  const msg=JSON.parse(raw);log({kind:'command',mode,method:msg.method,params:msg.params,sessionId:msg.sessionId});
- let result={};const failed=mode==='init-fail'&&msg.method==='Browser.getVersion'&&++versionReads>1||failPasswords&&msg.method==='Page.addScriptToEvaluateOnNewDocument';
+ let result={};const failed=mode==='init-fail'&&msg.method==='Browser.getVersion'&&++versionReads>1||failPasswords&&msg.method==='Page.addScriptToEvaluateOnNewDocument'||failGuard&&msg.method==='Fetch.enable';
  if(msg.method==='Generated.failPasswords')failPasswords=true;
  if(msg.method==='Generated.allowPasswords')failPasswords=false;
+ if(msg.method==='Generated.failGuard')failGuard=true;
+ if(msg.method==='Generated.allowGuard')failGuard=false;
  if(msg.method==='Generated.closeOwnerOnResume')closeOwnerOnResume=true;
  if(msg.method==='Runtime.runIfWaitingForDebugger'&&closeOwnerOnResume){closeOwnerOnResume=false;socket.send(JSON.stringify({method:'Generated.ownerClosed',params:{}}));}
  if(msg.method==='Browser.getVersion')result={protocolVersion:'1.3',product:'Chrome/159.0.0.0',userAgent:'Generated Chromium/1.0'};
@@ -65,7 +67,7 @@ try {
   assert(records().some(x => x.kind === 'command' && x.method === 'Target.setAutoAttach'));
   const removed=new Map<string,number>();
   const ownerFor=(key:string)=>{
-    const owner={key,driver:'user',closed:false,pendingTabs:0,privateOpening:0,privateCtx:undefined as string|undefined,tabs:[] as Tab[],
+    const owner={key,chromium:engine,takeovers:0,driver:'user',closed:false,pendingTabs:0,privateOpening:0,privateCtx:undefined as string|undefined,tabs:[] as Tab[],
       viewportFor:()=>({w:1000,h:700}),changed:()=>{},dialog:()=>{},newId:()=>1,forget:()=>{},opening:()=>0,
       adopt:(tab:Tab)=>owner.tabs.push(tab),tabGone:(tab:Tab)=>{removed.set(key,(removed.get(key)??0)+1);owner.tabs=owner.tabs.filter(t=>t!==tab);}};
     return owner as unknown as SessionBrowser;
@@ -73,17 +75,25 @@ try {
   const settled=async(predicate:()=>boolean)=>{for(let i=0;i<200;i++){if(predicate())return;await new Promise(r=>setTimeout(r,10));}assert.fail('Generated personal session did not settle');};
   const personal=ownerFor(BROWSING_KEY);
   const ownTab=await engine.newTab(personal,undefined);await settled(()=>personal.pendingTabs===0);
-  assert.equal(ownTab.hasPasswordForms,true);
+  assert.equal(ownTab.hasPasswordForms,true);assert(ownTab.filterFrames);
   const protocol=records().filter(x=>x.sessionId===ownTab.s.id);
   assert(protocol.findIndex(x=>x.method==='Page.addScriptToEvaluateOnNewDocument')<protocol.findIndex(x=>x.method==='Runtime.runIfWaitingForDebugger'),'Personal form setup completes before its page resumes');
   await engine.closeTab(ownTab);
   const scripts=()=>records().filter(x=>x.method==='Page.addScriptToEvaluateOnNewDocument'&&!x.params?.worldName?.startsWith('hydor-title-')).length;
   const before=scripts();personal.privateCtx='generated-private';
   const privateTab=await engine.newTab(personal,personal.privateCtx);await privateTab.ready;await settled(()=>personal.pendingTabs===0);
-  assert.equal(privateTab.hasPasswordForms,false);assert.equal(scripts(),before);await engine.closeTab(privateTab);
+  assert.equal(privateTab.hasPasswordForms,false);assert(privateTab.filterFrames);assert.equal(scripts(),before);await engine.closeTab(privateTab);
   const agent=ownerFor('generated-agent');
   const agentTab=await engine.newTab(agent,undefined);await agentTab.ready;await settled(()=>agent.pendingTabs===0);
-  assert.equal(agentTab.hasPasswordForms,false);assert.equal(scripts(),before);await engine.closeTab(agentTab);
+  assert.equal(agentTab.hasPasswordForms,false);assert(agentTab.filterFrames);assert.equal(scripts(),before);await engine.closeTab(agentTab);
+  await engine.cdp.send('Generated.failGuard');
+  const beforeGuard=records().filter(x=>x.method==='Runtime.runIfWaitingForDebugger').length;
+  let guardRejected=false;try{await engine.newTab(agent,undefined);}catch(error){assert.match(String(error),/Generated CDP initialization failure/);guardRejected=true;}
+  await settled(()=>agent.pendingTabs===0);
+  assert.equal(records().filter(x=>x.method==='Runtime.runIfWaitingForDebugger').length,beforeGuard,'A refused root guard cannot resume its tab');
+  assert.equal(agent.tabs.length,0,'A refused root guard cannot adopt a session tab');
+  assert(guardRejected,'The caller receives the failed guard instead of a usable tab');
+  await engine.cdp.send('Generated.allowGuard');
   const closing=ownerFor(BROWSING_KEY);
   const stopClosing=engine.cdp.on('Generated.ownerClosed',()=>{closing.closed=true;},'');
   await engine.cdp.send('Generated.closeOwnerOnResume');

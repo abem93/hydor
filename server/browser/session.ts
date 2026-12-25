@@ -364,7 +364,7 @@ export class Chromium {
         for (let i = 0; i < 100 && !this.tabs.has(targetId); i++) await sleep(50);
         const t = this.tabs.get(targetId);
         if (!t) throw new Error('The new tab did not open');
-        if (t.hasPasswordForms) await t.ready;
+        if (t.hasPasswordForms || t.hasFilterFrames || t.guarded) await t.ready;
         return t;
       } finally {
         this.creating = null;
@@ -403,13 +403,13 @@ export class Chromium {
       this.sessions.set(p.sessionId, sleeper);
       const owner = ownerOf(sleeper);
       const init = sleeper.wake(s, info.targetId, owner.viewportFor(), this.native && owner.key === BROWSING_KEY).catch(error => {
-        if (sleeper.hasPasswordForms) throw error;
+        if (sleeper.hasPasswordForms || sleeper.hasFilterFrames || sleeper.guarded) throw error;
         console.error(`[browser] tab wake: ${(error as Error).message}`);
       });
       sleeper.ready = init;
       try {
-        try { if (sleeper.hasPasswordForms) await init; }
-        finally { await s.send('Runtime.runIfWaitingForDebugger').catch(() => {}); }
+        if (sleeper.hasPasswordForms || sleeper.hasFilterFrames || sleeper.guarded) await init;
+        await s.send('Runtime.runIfWaitingForDebugger');
         await init;
       } catch (error) {
         await this.cdp.send('Target.closeTarget', { targetId: info.targetId }).catch(() => {});
@@ -431,54 +431,44 @@ export class Chromium {
     this.frames.set(info.targetId, tab);
     this.sessions.set(p.sessionId, tab);
     owner.pendingTabs++;
-    // A tab in your private context (a pop-up or a link a private tab opened too) is private.
     const priv = !!owner.privateCtx && info.browserContextId === owner.privateCtx;
-    if (priv) {
-      tab.incognito = true;
-      owner.privateOpening++;
-    }
-    if (!this.native && this.profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri' && owner.key === BROWSING_KEY && !priv) {
-      try { tab.configurePasswords(personalPasswordPreload(), () => !owner.closed && owner.driver === 'user' && tab.owner === owner); }
-      catch {
-        owner.pendingTabs--;
-        await this.closeTab(tab).catch(() => {});
-        throw new Error('The personal browser password resource is unavailable');
+    if (priv) {tab.incognito = true;owner.privateOpening++;}
+    const setup = (async () => {
+      try {
+        if (this.ownedPersonal && !this.chrome.shell) tab.configureFilterFrames(() => {
+          const actual = ownerOf(tab);
+          return !this.closed && !tab.closed && this.tabs.get(tab.liveId) === tab && !actual.closed && actual.chromium === this
+            ? {owner: actual, generation: actual.takeovers, driver: actual.driver, private: tab.incognito} : undefined;
+        }, () => this.gone());
+        if (!this.native && this.profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri' && owner.key === BROWSING_KEY && !priv) {
+          try {tab.configurePasswords(personalPasswordPreload(), () => !owner.closed && owner.driver === 'user' && tab.owner === owner);}
+          catch {throw new Error('The personal browser password resource is unavailable');}
+        }
+        const free = this.native && owner.key === BROWSING_KEY;
+        if (this.profile === BROWSING_PROFILE && owner.key !== BROWSING_KEY) await this.guardTab(tab);
+        const init = tab.init(owner.viewportFor(), free).catch(error => {
+          if (tab.hasPasswordForms || tab.hasFilterFrames || tab.guarded) throw error;
+          console.error(`[browser] tab setup: ${(error as Error).message}`);
+        });
+        if (tab.hasPasswordForms || tab.hasFilterFrames || tab.guarded) await init;
+        await s.send('Runtime.runIfWaitingForDebugger');
+        await init;
+      } catch (error) {
+        await this.closeTab(tab).catch(() => {});throw error;
+      } finally {
+        owner.pendingTabs--;if (priv) owner.privateOpening--;
       }
-    }
-    // Set up before its page runs: the commands go out first, then it resumes (a popup waits on both).
-    // Your own browsing in the desktop app has no page size of its own: the app's window gives each page one.
-    const free = this.native && owner.key === BROWSING_KEY;
-    // A tab (a popup too) that an agent works in, in your browsing's browser, is held to that session's rules from its first request.
-    const guarded = this.profile === BROWSING_PROFILE && owner.key !== BROWSING_KEY;
-    // The guard goes on before anything else, and before the page runs: its first request is held to the rules too.
-    if (guarded) await this.guardTab(tab).catch((e) => console.error(`[browser] tab guard: ${(e as Error).message}`));
-    const init = tab.init(owner.viewportFor(), free).catch(error => {
-      if (tab.hasPasswordForms) throw error;
-      console.error(`[browser] tab setup: ${(error as Error).message}`);
-    });
-    tab.ready = init;
-    try {
-      try { if (tab.hasPasswordForms) await init; }
-      finally { await s.send('Runtime.runIfWaitingForDebugger').catch(() => {}); }
-      await init;
-    } catch (error) {
-      owner.pendingTabs--;
-      if (priv) owner.privateOpening--;
-      await this.closeTab(tab).catch(() => {});
-      throw error;
-    }
-    owner.pendingTabs--;
-    if (!tab.closed) {
-      if (owner.closed) await this.closeTab(tab);
-      else owner.adopt(tab, opener);
-    }
-    if (priv) owner.privateOpening--;
+      if (!tab.closed) {if (owner.closed) await this.closeTab(tab);else owner.adopt(tab, opener);}
+    })();
+    tab.ready = setup;
+    await setup;
   }
 
   private detached(sessionId: string, targetId?: string) {
     this.resourceTargets?.detached(sessionId, targetId);
-    this.cdp.dropSession(sessionId);
     const t = this.sessions.get(sessionId);
+    t?.filterFrames?.detach(sessionId);
+    this.cdp.dropSession(sessionId);
     this.sessions.delete(sessionId);
     if (t && targetId === t.liveId) this.dropTab(t);
   }
