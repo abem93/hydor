@@ -1,0 +1,131 @@
+{
+  "status": "generated-native-and-complete-default-linux-acceptance-passed",
+  "packageSourceCommit": "bbaaa4e26fafb2d28d1a50d60bc081136167839c",
+  "reviewedUpstreamVersion": "0.162.0",
+  "package": {
+    "sourceCommit": "bbaaa4e26fafb2d28d1a50d60bc081136167839c",
+    "sourceArchiveSha256": "a83ae48833fba11c3a1b4c49d2771c677b1392b06b7b0d732ba8eacae7f340e0",
+    "criticalHashes": 16,
+    "sourceFilesMatched": 7510,
+    "macMetadataFiles": 7510,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 636,
+    "agentToolFilesMatched": 36,
+    "productionReact": true,
+    "strictSignature": true,
+    "browserRegistrationMatched": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "packageLaunched": false,
+    "liveHandoffPerformed": false
+  },
+  "native": {
+    "cases": [
+      {
+        "name": "package",
+        "exit": 0,
+        "proof": null
+      },
+      {
+        "name": "personal",
+        "exit": 0,
+        "proof": "/private/tmp/hydor-native-personal-qgyDnK/proof.json"
+      },
+      {
+        "name": "workspace",
+        "exit": 0,
+        "proof": "/private/tmp/hydor-native-workspace-zUP9nj/proof.json"
+      },
+      {
+        "name": "file-choices",
+        "exit": 0,
+        "proof": "/private/tmp/hydor-native-files-iEc2Cq/proof.json"
+      },
+      {
+        "name": "files",
+        "exit": 0,
+        "proof": null
+      },
+      {
+        "name": "incoming-links",
+        "exit": 0,
+        "proof": "/private/tmp/hydor-native-links-0rLQtT/proof.json"
+      }
+    ],
+    "taskExtensions": {
+      "taskExtensionConsentUI": true,
+      "taskExtensionDefaultOff": true,
+      "taskExtensionFreshExcluded": true,
+      "taskExtensionPersonalReviewRevokes": true,
+      "taskExtensionReenabled": true,
+      "taskExtensionReload": true,
+      "taskExtensionScript": true,
+      "taskExtensionSwitchRevokes": true
+    },
+    "documentVisibility": "hidden",
+    "generatedDataOnly": true,
+    "realKeychainUsed": false
+  },
+  "linux": {
+    "sourceCommit": "bbaaa4e26fafb2d28d1a50d60bc081136167839c",
+    "buildAndTypecheckPassed": true,
+    "suiteCounts": {
+      "passed": 812,
+      "total": 812
+    },
+    "defaultNeedsExclusionsRemain": 12,
+    "driverRestored": true,
+    "ownedVMStopped": true,
+    "independentFinalVmState": "Stopped",
+    "realDataCopied": false
+  },
+  "affectedCheck": "/tmp/hydor-check-6we443xw/run.log",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/task-extensions-bbaaa4e2",
+  "initialEvidenceFiles": 27,
+  "linuxEvidenceFiles": 8,
+  "visiblePreflight": {
+    "ready": false,
+    "console": {
+      "locked": true,
+      "lockFlagPresent": true,
+      "loginDone": true,
+      "mainDisplayAsleep": true,
+      "onConsole": true,
+      "readOnly": true,
+      "sessionAvailable": true
+    },
+    "probeExit": 0,
+    "probeError": null,
+    "readOnly": true,
+    "probeLaunchesApp": false
+  },
+  "visiblePreflightArchive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/task-extensions-bbaaa4e2/visible-preflight",
+  "previousFailuresRetained": [
+    "Earlier password-reveal timing timeout; not reproduced by subsequent runs, cause unresolved",
+    "Generated task-extension content covered later reading text; fixture approval cleanup corrected",
+    "Linux generated cookie lost on restart; normal protocol-close force kill corrected, security stops remain immediate",
+    "One stale guide search vector regenerated",
+    "Already-closed cleanup regression corrected before final build"
+  ],
+  "remainingGates": [
+    "Full Electron parity: remaining browser operations including badges and visible/physical/provider acceptance",
+    "Physical iPad, Stage Manager and external display acceptance",
+    "Current dependency-advisory verification and remaining bounded source/security review",
+    "Complete human recovery import, consistent cold backup and fresh idle-review handoff"
+  ],
+  "signedInstalledAppChanged": false,
+  "liveDataCopied": false,
+  "liveHandoffPerformed": false,
+  "releasePublished": false
+}

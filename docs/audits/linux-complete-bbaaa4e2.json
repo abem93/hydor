@@ -1,0 +1,45 @@
+{
+  "status": "complete-default-linux-run-passed",
+  "host": {
+    "sourceCommit": "bbaaa4e26fafb2d28d1a50d60bc081136167839c",
+    "checkExit": 0,
+    "guest": {
+      "sourceCommit": "bbaaa4e26fafb2d28d1a50d60bc081136167839c",
+      "diagnosticOnly": false,
+      "sourceModified": false,
+      "exit": 0,
+      "testsRequested": "entire default suite; prescribed NEEDS exclusions remain",
+      "hostFilesystemMounts": false,
+      "ipDefaultRouteAbsent": true,
+      "unixBrokerIsolationNotInferredFromRouting": true,
+      "userId": 1000,
+      "realDataCopied": false,
+      "node": "v22.23.4",
+      "log": "/tmp/hydor-qa-disk/hydor-task-extension-complete-c5ida8iv/run.log",
+      "suiteCounts": {
+        "passed": 812,
+        "total": 812
+      },
+      "prescribedExclusions": []
+    },
+    "sourceBundleSha256": "1082d9e0d04bda88b39aebcca6d80306902435b9464a36280d8073eceda631a1",
+    "driverRestored": true,
+    "ownedVMStopped": true,
+    "fullSuite": true,
+    "realDataUsed": false,
+    "hostRoot": "/tmp/hydor-task-extension-linux-host-6_gw4efb"
+  },
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/task-extensions-bbaaa4e2/linux-full",
+  "archivedFiles": {
+    "run.log": "74e961424bf23ba66c6a944a826b3b3934b4adf628b242e84662ce199fe5ac94",
+    "guest-proof.json": "b5fb849248fdc84906e7134e572f1f15c72eaa7cb9377b1565d979b6e1506cdd",
+    "containment.log": "5f291f514ffcdab03c566bda1c71c68ac6e9936b8fd7a19f678dff273a23c92d",
+    "guest-run.log": "8264c6d3dfcec938659e42e2d41cb9d4768383c04e99e0c5e010338abc05a1c4",
+    "source-stage.log": "1d4dd95e74664ca9fd4ace5ead6d5d93c7f4aedf80e96e3281b6e7e6485b14f1",
+    "stop.log": "1646a11e924e76d8e7a86e5124ed76ba05b7bd6c7f6b1ddd29e39365e337f1b4",
+    "final-vm-state.json": "e1cdca3854331e6be82f9548a12e2499382bbe3939e0aee48135f907688a95b8",
+    "proof.json": "99d861702cb516e05bcb28608fa52b64128916d03e029b4a2e1b646cd8142ab7"
+  },
+  "independentFinalVmState": "Stopped",
+  "scope": "Build, typecheck and all 812 default suites. The twelve prescribed NEEDS exclusions remain; this is not physical/provider or live-data acceptance."
+}
