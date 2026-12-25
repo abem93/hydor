@@ -1,6 +1,9 @@
 import {createFilterPartition} from './owned-filter-partition.ts';
 // Generated Chromium/resource/runtime proof; application tab ownership and live-profile integration remain separate.
 import assert from 'node:assert/strict';
+import {FiltersEngine, Request} from '@ghostery/adblocker';
+import type {FilterSessionPreparation} from './owned-filter-frames.ts';
+import {cosmeticsFor} from '../../desktop/adblock-cosmetics.cjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -24,9 +27,10 @@ const proofRoot=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-identity-proo
 const proof: Record<string,any>={generatedDataOnly:true,applicationWired:false,liveAppChanged:false,realKeychainUsed:false};
 const site=http.createServer((req,res)=>{
   res.setHeader('content-type','text/html');res.setHeader('cache-control','no-store');
+  res.setHeader('content-security-policy',"script-src 'nonce-fixture' 'strict-dynamic'; require-trusted-types-for 'script'");
   const address=site.address();const port=address&&typeof address==='object'?address.port:0;
   const children=req.url==='/root'?'<iframe src="/same"></iframe><iframe src="/same"></iframe>':req.url==='/cross'?'<iframe src="http://localhost:'+port+'/middle"></iframe>':req.url==='/middle'?'<iframe src="/same"></iframe>':req.url==='/sandbox'?'<iframe sandbox="allow-scripts" src="/same"></iframe>':'';
-  res.end('<!doctype html><html><head><script>window.generatedEarlyIdentityStyled=getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready";</script><style>#fixture{display:block!important}</style></head><body><div id="fixture" style="display:block!important">Generated frame</div>'+children+'</body></html>');
+  res.end('<!doctype html><html><head><script nonce="fixture">window.generatedEarlyFilterScripts=(window.generatedFilterScriptlets||[]).slice();window.generatedEarlyIdentityStyled=getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready";</script><style>#fixture{display:block!important}</style></head><body><div id="fixture" style="display:block!important">Generated frame</div>'+children+'</body></html>');
 });
 site.listen(0,'127.0.0.1');await once(site,'listening');const origin='http://127.0.0.1:'+(site.address()as import('node:net').AddressInfo).port;
 let launched:Awaited<ReturnType<typeof launchOwnedBrowser>>|undefined,reviewDb:ReturnType<typeof openDb>|undefined,reviewRoot:string|undefined;
@@ -100,13 +104,13 @@ try{
     return {s,call,documents};
   };
   const normalHelper=await helper();
-  const page=async(context?:string)=>{
+  const page=async(context?:string,prepare?:FilterSessionPreparation)=>{
     const target=await cdp.send('Target.createTarget',{url:'about:blank',...(context?{browserContextId:context}:{})});
     const attached=await cdp.send('Target.attachToTarget',{targetId:target.targetId,flatten:true});const s=new CdpSession(cdp,attached.sessionId),contexts=new Map<number,any>();
     s.on('Runtime.executionContextCreated',p=>contexts.set(p.context.id,p.context));s.on('Runtime.executionContextDestroyed',p=>contexts.delete(p.executionContextId));s.on('Runtime.executionContextsCleared',()=>contexts.clear());
     const owner={newId:()=>1,forget:()=>{},changed:()=>{},dialog:()=>{},opening:()=>0,takeovers:0,driver:'user' as 'user'|'agent'};
     const tab=new Tab(owner,target.targetId,s,proof.browser.userAgent);tab.incognito=!!context;tabs.push(tab);
-    tab.configureFilterFrames(()=>{const current=tab.owner as typeof owner;return {partition:partitionOf(context),owner:current,generation:current.takeovers,driver:current.driver,private:tab.incognito};},error=>{frameFailures.push(error.message);launched?.proc.kill('SIGKILL');});
+    tab.configureFilterFrames(()=>{const current=tab.owner as typeof owner;return {partition:partitionOf(context),owner:current,generation:current.takeovers,driver:current.driver,private:tab.incognito};},error=>{frameFailures.push(error.message);launched?.proc.kill('SIGKILL');},prepare);
     await tab.init({w:1000,h:700});assert(tab.filterFrames);const worlds=new Map<string,Pick<CdpSession,'send'>>();
     const evaluate=async(expression:string,uniqueContextId?:string,awaitPromise=false)=>{
       const selected=uniqueContextId?worlds.get(uniqueContextId)??s:s;
@@ -156,8 +160,13 @@ try{
   assert.equal(root.document.frameId,0);assert.equal(left.document.tabId,right.document.tabId);assert.notEqual(left.document.frameId,right.document.frameId);assert.notEqual(left.document.documentId,right.document.documentId);
   const leftStyle=await normalHelper.documents.insertStyle(left.binding,'#fixture{display:none!important}');await normalHelper.documents.completeStyle(leftStyle);
   assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',left.context.uniqueId),'none');assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',right.context.uniqueId),'block');
+  await normalHelper.documents.runScripts(left.binding,['globalThis.generatedBoundFilterScript="left-only"']);
+  for(const [frameId,wanted]of[[leftFrame,'left-only'],[rightFrame,undefined]]as const){const scope=normal.tab.filterFrames!.scope(frameId)!;assert(scope.mainWorld);const value=await scope.session.send('Runtime.evaluate',{uniqueContextId:scope.mainWorld.uniqueId,expression:'globalThis.generatedBoundFilterScript',returnByValue:true});assert.equal(value.result.value,wanted);}
+  proof.mainWorldBoundToOnlySameUrlPeer=true;
   proof.sameUrlFramesAreDistinct=true;proof.onlyBoundDocumentStyled=true;proof.contentLookupDenied=true;proof.pageCannotReadIdentity=true;
   await normal.navigate('/same',leftFrame);const reloaded=await bind(normal,normalHelper,leftFrame);assert.notEqual(reloaded.document.documentId,left.document.documentId);assert.notEqual(reloaded.context.uniqueId,left.context.uniqueId);await assert.rejects(normalHelper.documents.insertStyle(left.binding,'#fixture{display:none!important}'),/Unknown filter document binding/);normalHelper.documents.forget(left.binding);proof.controllerRejectsReloadedBinding=true;
+  await assert.rejects(normalHelper.documents.runScripts(left.binding,['globalThis.generatedBoundFilterScript="stale"']),/Unknown filter document binding/);
+  const reloadedScope=normal.tab.filterFrames!.scope(leftFrame)!;assert(reloadedScope.mainWorld);const untouched=await reloadedScope.session.send('Runtime.evaluate',{uniqueContextId:reloadedScope.mainWorld.uniqueId,expression:'typeof globalThis.generatedBoundFilterScript',returnByValue:true});assert.equal(untouched.result.value,'undefined');proof.staleMainWorldBindingRefusedOnReload=true;
   try{await normalHelper.call(`chrome.scripting.insertCSS({target:{tabId:${left.document.tabId},documentIds:[${JSON.stringify(left.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'})`);proof.oldDocumentRejected=false;}catch{proof.oldDocumentRejected=true;}assert.equal(proof.oldDocumentRejected,true);
   proof.retiredDocumentRemoval=await normalHelper.call(`chrome.scripting.removeCSS({target:{tabId:${left.document.tabId},documentIds:[${JSON.stringify(left.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'}).then(()=>({removed:true}),error=>({removed:false,error:String(error)}))`);
   assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',reloaded.context.uniqueId),'block');proof.oldDocumentDoesNotRetargetReload=true;
@@ -205,6 +214,9 @@ try{
   assert.equal(cross.tab.filterFrames!.scope(crossFrame),undefined);assert.equal(cross.tab.filterFrames!.scope(nestedFrame),undefined);await assert.rejects(normalHelper.documents.insertStyle(nested.binding,'body{}'),/Unknown filter document binding/);proof.actualOopNestedFrameSourceAndStyle=true;proof.removedParentRetiresNestedBindings=true;
   const sandbox=await page();await sandbox.navigate('/sandbox');let sandboxTree=await sandbox.s.send('Page.getFrameTree');proof.sandboxRootChildCount=sandboxTree.frameTree.childFrames?.length??0;proof.sandboxAttachedSessions=sandbox.tab.frames.size;let sandboxFrame=sandboxTree.frameTree.childFrames?.[0]?.frame?.id;if(!sandboxFrame){const child=[...sandbox.tab.frames.values()][0];assert(child,'Sandbox child has an actual attached session');sandboxTree=await child.send('Page.getFrameTree');sandboxFrame=sandboxTree.frameTree.frame.id;}proof.sandboxNativeFrame=sandboxTree.frameTree;proof.sandboxRegistryPage=sandbox.tab.filterFrames!.page(sandboxFrame,'Script');const sandboxBinding=await bind(sandbox,normalHelper,sandboxFrame);
   const sandboxStyle=await normalHelper.documents.insertStyle(sandboxBinding.binding,'#fixture{display:none!important}');await normalHelper.documents.completeStyle(sandboxStyle);assert.equal(await sandbox.evaluate('getComputedStyle(document.getElementById("fixture")).display',sandboxBinding.context.uniqueId),'none');proof.sandboxFrameDocumentBoundStyle=true;
+  const scriptEngine=FiltersEngine.parse('127.0.0.1,localhost##+js(generated-probe, 50%)');
+  scriptEngine.updateResources(JSON.stringify({scriptlets:[{name:'generated-probe.js',aliases:[],dependencies:[],body:'function generatedProbe(value){(globalThis.generatedFilterScriptlets??=[]).push(value);}' }],redirects:[]}), 'generated');
+  const trustedScripts=cosmeticsFor(scriptEngine,{url:origin+'/early',hostname:'127.0.0.1',domain:'127.0.0.1',getBaseRules:true,getInjectionRules:true,getRulesFromHostname:true,getRulesFromDOM:false}).scripts;assert.equal(trustedScripts.length,1);
   proof.earlyCases=[];
   await Promise.all([{private:false,cancel:false},{private:false,cancel:true},{private:true,cancel:false},{private:true,cancel:true}].map(async scenario=>{
     const early=await page(scenario.private?privateContext.browserContextId:undefined),h=scenario.private?privateHelper:normalHelper;let earlyResult:Record<string,unknown>|undefined;
@@ -212,9 +224,10 @@ try{
       let pending:PendingFilterStyle|undefined;
       try{
         const frame=(await early.s.send('Page.getFrameTree')).frameTree.frame.id,binding=await bind(early,h,frame);
+        const scriptEffects=await h.documents.runScripts(binding.binding,trustedScripts);assert.deepEqual(scriptEffects,{applied:1,failed:0});
         pending=await h.documents.insertStyle(binding.binding,'html{--hydor-filter-identity-probe:ready!important}');
         let applied=false;for(let i=0;i<100;i++){if(await early.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready"')){applied=true;break;}await new Promise(r=>setTimeout(r,10));}
-        earlyResult={...scenario,boundBeforeResume:true,styleObservedWhilePaused:applied};
+        earlyResult={...scenario,boundBeforeResume:true,styleObservedWhilePaused:applied,mainWorldScriptBeforeResume:true};
         if(scenario.cancel){
           h.documents.forget(binding.binding);let removed=false;
           for(let i=0;i<100;i++){if(await early.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()===""')){removed=true;break;}await new Promise(r=>setTimeout(r,10));}
@@ -231,11 +244,61 @@ try{
     await early.navigate('/early');await ready;proof.earlyCases.push(earlyResult);
     assert.equal(earlyResult?.boundBeforeResume,true,JSON.stringify(earlyResult));assert.equal(earlyResult?.styleObservedWhilePaused,true);assert.equal(earlyResult?.completionError,undefined);
     assert.equal(await early.evaluate('window.generatedEarlyIdentityStyled'),!scenario.cancel,JSON.stringify(earlyResult));
+    assert.deepEqual(await early.evaluate('window.generatedEarlyFilterScripts'),['50%']);
+    const root=(await early.s.send('Page.getFrameTree')).frameTree.frame.id,isolated=await early.world(root);assert.equal(await early.evaluate('typeof globalThis.generatedFilterScriptlets',isolated.uniqueId),'undefined');
     if(scenario.cancel){assert.equal(earlyResult?.removedBeforeResume,true);assert.equal(earlyResult?.retiredCompletionRejected,true);}
     else if(!scenario.private)proof.early=earlyResult;
   }));
-  assert.equal(proof.earlyCases.length,4);proof.concurrentPausedDocuments=true;
+  assert.equal(proof.earlyCases.length,4);proof.concurrentPausedDocuments=true;proof.mainWorldScriptsBeforeEarliestInlineUnderCSP=true;
   proof.documentBoundStyleBeforeEarliestInline=true;proof.privateStyleBeforeEarliestInline=true;proof.retiredStyleRemovedBeforeEarliestInline=true;
+  proof.earlyFrameCases=[];
+  await Promise.all([false,true].flatMap(privateMode=>[
+    {privateMode,path:'/root',frames:3}, {privateMode,path:'/cross',frames:3}, {privateMode,path:'/sandbox',frames:2},
+  ]).map(async scenario=>{
+    const h=scenario.privateMode?privateHelper:normalHelper,results=new Map<string,any>(),errors:string[]=[],work=new Set<Promise<void>>();
+    let early!:Awaited<ReturnType<typeof page>>;
+    const source='(()=>{if(!/^https?:$/.test(location.protocol)||globalThis.__generatedEarlyProbe)return;globalThis.__generatedEarlyProbe=true;const stop=()=>{debugger;};if(document.documentElement)stop();else{const o=new MutationObserver(()=>{if(document.documentElement){o.disconnect();stop();}});o.observe(document,{childList:true});}})();\n//# sourceURL=hydor-filter-early-probe';
+    const prepare:FilterSessionPreparation=async session=>{
+      const contexts=new Map<number,any>(),scripts=new Map<string,any>();
+      const offs=[session.on('Runtime.executionContextCreated',p=>contexts.set(p.context.id,p.context)),session.on('Debugger.scriptParsed',p=>scripts.set(p.scriptId,p))];
+      offs.push(session.on('Debugger.paused',p=>{
+        const script=scripts.get(p.callFrames?.[0]?.location?.scriptId);
+        if(script?.url!=='hydor-filter-early-probe'){void session.send('Debugger.resume').catch(error=>errors.push(String(error)));return;}
+        const operation=(async()=>{
+          let pending:PendingFilterStyle|undefined;
+          try{
+            const frameId=contexts.get(script.executionContextId)?.auxData?.frameId??script.executionContextAuxData?.frameId;assert(typeof frameId==='string');
+            assert(!results.has(frameId),'Each generated document pauses once');
+            const binding=await bind(early,h,frameId),scope=early.tab.filterFrames?.scope(frameId);assert(scope?.mainWorld);
+            const url=early.tab.filterFrames!.page(frameId,'Script').sourceUrl,request=Request.fromRawDetails({url,type:'main_frame'});
+            const calculated=cosmeticsFor(scriptEngine,{url,hostname:request.hostname,domain:request.domain,getBaseRules:true,getInjectionRules:true,getRulesFromHostname:true,getRulesFromDOM:false});assert.equal(calculated.scripts.length,1);
+            assert.deepEqual(await h.documents.runScripts(binding.binding,calculated.scripts),{applied:1,failed:0});
+            pending=await h.documents.insertStyle(binding.binding,'html{--hydor-filter-identity-probe:ready!important}');
+            let styled=false;for(let i=0;i<100;i++){if(await early.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready"',scope.context.uniqueId)){styled=true;break;}await new Promise(resolve=>setTimeout(resolve,10));}
+            assert(styled,'CSS is observed while the exact child document is paused');
+            results.set(frameId,{frameId,session:session.id,styledWhilePaused:styled,scriptBeforeResume:true});
+          }catch(error){errors.push(String(error));}
+          finally{await session.send('Debugger.resume').catch(error=>errors.push(String(error)));if(pending)await h.documents.completeStyle(pending).catch(error=>errors.push(String(error)));}
+        })();work.add(operation);void operation.finally(()=>work.delete(operation));
+      }));
+      await session.send('Debugger.enable');await session.send('Page.addScriptToEvaluateOnNewDocument',{worldName:'generated-early-frames',source});
+      return()=>{for(const off of offs)off();};
+    };
+    early=await page(scenario.privateMode?privateContext.browserContextId:undefined,prepare);
+    await early.navigate(scenario.path);
+    for(let i=0;i<500&&(!errors.length&&(results.size!==scenario.frames||work.size));i++)await new Promise(resolve=>setTimeout(resolve,10));
+    await Promise.all([...work]);
+    const nativeTrees=await Promise.all([early.s,...new Set(early.tab.frames.values())].map(async session=>({session:session.id,tree:(await session.send('Page.getFrameTree')).frameTree})));
+    const parents=new Map<string,string|undefined>();const walk=(node:any,parent?:string)=>{const nativeParent=node.frame.parentId??parent;if(parents.has(node.frame.id))assert.equal(parents.get(node.frame.id),nativeParent);parents.set(node.frame.id,nativeParent);for(const child of node.childFrames??[])walk(child,node.frame.id);};for(const entry of nativeTrees)walk(entry.tree);
+    const frames=[...parents.keys()],sessions=new Set([...results.values()].map(value=>value.session));
+    const record={...scenario,results:[...results.values()],errors,nativeFrameCount:frames.length,nativeSessionCount:nativeTrees.length,effectSessions:sessions.size};proof.earlyFrameCases.push(record);
+    for(const parent of parents.values())if(parent)assert(parents.has(parent),'Every native child remains connected to the captured tree');
+    if(scenario.path==='/root')assert.equal(sessions.size,1,'Same-process sibling documents use the same debugger session');
+    if(scenario.path==='/cross')assert(sessions.size>=2,'The cross-site nested case exercises separate native renderer sessions');
+    assert.deepEqual(errors,[],JSON.stringify(record));assert.equal(results.size,scenario.frames,JSON.stringify(record));assert.equal(frames.length,scenario.frames);
+    for(const frameId of frames){const scope=early.tab.filterFrames?.scope(frameId);assert(scope?.mainWorld);const observed=await scope.session.send('Runtime.evaluate',{uniqueContextId:scope.mainWorld.uniqueId,expression:'({styled:window.generatedEarlyIdentityStyled,scripts:window.generatedEarlyFilterScripts})',returnByValue:true});assert.deepEqual(observed.result.value,{styled:true,scripts:['50%']},JSON.stringify(record));}
+  }));
+  assert.equal(proof.earlyFrameCases.length,6);proof.nestedSandboxSharedRendererMainAndPrivateEarlyEffects=true;
   offRawContexts();assert.deepEqual(frameFailures,[]);proof.actualTabFrameRegistryUsed=true;proof.frameRegistryFailures=frameFailures;
   await Promise.all(controllers.map(controller=>controller.close()));assert.deepEqual(controllerFailures,[]);proof.helperCleanupCompleted=true;proof.documentControllerUsed=true;proof.managedHelperLeasesUsed=true;proof.controllerFailures=controllerFailures;
   await leases.disposeContext(privateLeaseContext);await Promise.all([...leaseOperations]);for(const off of leaseOffs)off();leases.shutdown();assert.deepEqual(controllerFailures,[]);

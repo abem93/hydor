@@ -12,6 +12,8 @@ export interface FilterDocumentScope {
   partition: FilterPartition;
   session: Pick<CdpSession, 'send'>;
   context: {uniqueId: string; origin: string; frameId: string; isDefault: boolean};
+  /** Captured from the native frame registry, never supplied by page messages. */
+  mainWorld?: {uniqueId: string; isDefault: true};
   /** Checks the same live context, frame, browser partition and application ownership generation. */
   current(): boolean;
   onRetire?(fn: () => void): () => void;
@@ -22,6 +24,7 @@ interface DocumentRecord {
   documentId: string;
   active: boolean;
   offRetire?: () => void;
+  scriptsStarted?: boolean;
 }
 interface StyleRecord {
   document: DocumentRecord;
@@ -47,6 +50,10 @@ export class OwnedFilterDocuments {
   private pending = new Set<StyleRecord>();
   private installed = new Set<StyleRecord>();
   private bytes = 0;
+  private scriptBytes = 0;
+  private scriptBatches = 0;
+  private runningScripts = new Set<Promise<void>>();
+  private terminated = false;
   private closed = false;
   private halted = false;
   private closing?: Promise<void>;
@@ -61,6 +68,8 @@ export class OwnedFilterDocuments {
     try {return !this.closed && !this.halted && row.active && this.live.has(row) && row.scope.current();} catch {return false;}
   }
   private checkScope(scope: FilterDocumentScope) {
+    const main = scope.mainWorld;
+    if (main && (main.isDefault !== true || typeof main.uniqueId !== 'string' || !main.uniqueId || main.uniqueId.length > 256 || main.uniqueId === scope.context.uniqueId)) throw new Error('The filtered browser document changed');
     if (this.closed || this.halted || scope.partition !== this.partition || scope.context.origin !== this.origin || scope.context.isDefault !== false || typeof scope.context.uniqueId !== 'string' || !scope.context.uniqueId || scope.context.uniqueId.length > 256 || typeof scope.context.frameId !== 'string' || !scope.context.frameId || !scope.current()) throw new Error('The filtered browser document changed');
   }
   private check(row: DocumentRecord) {if (!this.current(row)) throw new Error('The filtered browser document changed');}
@@ -79,7 +88,7 @@ export class OwnedFilterDocuments {
   }
   async bind(scope: FilterDocumentScope): Promise<FilterDocumentBinding> {
     // Copy authoritative metadata so later mutation of the caller's descriptor cannot retarget a command.
-    scope = {partition: scope.partition, session: scope.session, context: {...scope.context}, current: scope.current, onRetire: scope.onRetire};
+    scope = {partition: scope.partition, session: scope.session, context: {...scope.context}, ...(scope.mainWorld ? {mainWorld: {...scope.mainWorld}} : {}), current: scope.current, onRetire: scope.onRetire};
     this.checkScope(scope);await this.sweep(false);this.checkScope(scope);
     if (this.live.size >= 2048) throw new Error('Too many filter document bindings');
     const identity = this.value(await scope.session.send('Runtime.evaluate', {
@@ -116,6 +125,40 @@ export class OwnedFilterDocuments {
       await new Promise(resolve => setTimeout(resolve, 10));
     }
     throw new Error('The browser filter document did not register');
+  }
+  /** Internal trusted filter output only. Native unique contexts cannot retarget a replacement document. */
+  async runScripts(binding: FilterDocumentBinding, scripts: readonly string[]): Promise<{applied: number; failed: number}> {
+    const row = this.documents.get(binding);
+    if (!row) throw new Error('Unknown filter document binding');this.check(row);
+    if (!row.scope.mainWorld) throw new Error('The filtered document main world is unavailable');
+    if (!Array.isArray(scripts) || scripts.length > 128 || scripts.some(code => typeof code !== 'string' || !code.length || Buffer.byteLength(code, 'utf8') > 1024 * 1024)) throw new Error('Invalid filter scripts');
+    const codes = [...scripts], bytes = codes.reduce((n, code) => n + Buffer.byteLength(code, 'utf8'), 0);
+    if (bytes > 4 * 1024 * 1024 || this.scriptBytes + bytes > 16 * 1024 * 1024 || this.scriptBatches >= 64) throw new Error('Too many pending filter scripts');
+    if (row.scriptsStarted) throw new Error('Filter binding scripts were already started');
+    row.scriptsStarted = true;this.scriptBatches++;this.scriptBytes += bytes;
+    let finished!: () => void;const done = new Promise<void>(resolve => {finished = resolve;});this.runningScripts.add(done);
+    const objectGroup = `hydor-filter-scripts-${randomUUID()}`;
+    let applied = 0, failed = 0;
+    try {
+      for (const code of codes) {
+        this.check(row);
+        let result: any;
+        try {
+          result = await row.scope.session.send('Runtime.evaluate', {
+            uniqueContextId: row.scope.mainWorld.uniqueId, expression: code + '\n;void 0', objectGroup,
+            awaitPromise: false, returnByValue: true, timeout: 1000, allowUnsafeEvalBlockedByCSP: true,
+          }, 2000);
+        } catch (error) {this.halt(error as Error);throw error;}
+        this.check(row);
+        if (!result?.result && !result?.exceptionDetails) {const error = new Error('The filter script effect was not confirmed');this.halt(error);throw error;}
+        if (result.exceptionDetails) failed++;else applied++;
+      }
+      return {applied, failed};
+    } finally {
+      try {if (!this.terminated) await row.scope.session.send('Runtime.releaseObjectGroup', {objectGroup}, 1000);}
+      catch (error) {this.halt(error as Error);throw error;}
+      finally {this.scriptBatches--;this.scriptBytes -= bytes;this.runningScripts.delete(done);finished();}
+    }
   }
   private retireStyles(row: DocumentRecord) {
     for (const style of this.installed) if (style.document === row) {
@@ -235,7 +278,7 @@ export class OwnedFilterDocuments {
   }
   /** Only after the owning browser is being terminated: no native document can be reused by this host. */
   shutdown() {
-    this.closed = true;this.halted = true;this.offClose?.();
+    this.closed = true;this.halted = true;this.terminated = true;this.offClose?.();
     for (const row of [...this.live]) this.retire(row);
     for (const style of this.installed) {style.active = false;style.retiring = true;delete style.objectId;}
     this.installed.clear();this.pending.clear();this.bytes = 0;
@@ -247,8 +290,8 @@ export class OwnedFilterDocuments {
     for (const row of [...this.live]) {this.retire(row);this.retireStyles(row);}
     for (const style of this.installed) {style.retiring = true;void this.cancel(style).catch(error => this.halt(error as Error));}
     this.closing = (async () => {
-      try {await Promise.all([...this.installed].map(style => style.ready));await this.sweep(true);}
-      finally {await this.helper.close();}
+      try {await Promise.all([...this.runningScripts]);if (this.terminated) return;await Promise.all([...this.installed].map(style => style.ready));await this.sweep(true);}
+      finally {if (!this.terminated) await this.helper.close();}
     })();
     return this.closing;
   }

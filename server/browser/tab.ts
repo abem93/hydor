@@ -1,4 +1,4 @@
-import {OwnedFilterFrames, type FilterFrameAuthority} from './owned-filter-frames.ts';
+import {OwnedFilterFrames, type FilterFrameAuthority, type FilterSessionPreparation} from './owned-filter-frames.ts';
 import {captureContextFrame,resolveContextFrame} from './context-frame.ts';
 import {TabFileChoices} from './tab-file-choices.ts';
 import {randomUUID} from 'node:crypto';
@@ -243,14 +243,14 @@ export class Tab {
   }
 
   /** Owned browsing metadata includes private and handed-over tabs, separate from password access. */
-  private filterConfig?: {authority: () => FilterFrameAuthority | undefined; fatal: (error: Error) => void};
+  private filterConfig?: {authority: () => FilterFrameAuthority | undefined; fatal: (error: Error) => void; prepare?: FilterSessionPreparation};
   private filterFrameRegistry?: OwnedFilterFrames;
   private filtersSuspended = false;
   get filterFrames() {return this.filterFrameRegistry;}
   get hasFilterFrames() {return !!this.filterConfig;}
-  configureFilterFrames(authority: () => FilterFrameAuthority | undefined, fatal: (error: Error) => void) {
+  configureFilterFrames(authority: () => FilterFrameAuthority | undefined, fatal: (error: Error) => void, prepare?: FilterSessionPreparation) {
     if (this.offs.length || this.closed || this.filterConfig) throw new Error('Frame metadata requires a new owned tab');
-    this.filterConfig = {authority, fatal};
+    this.filterConfig = {authority, fatal, prepare};
   }
   invalidateFilterFrames() {this.filterFrameRegistry?.invalidate();}
   suspendFilterFrames() {this.filtersSuspended = true;this.invalidateFilterFrames();}
@@ -338,7 +338,7 @@ export class Tab {
     if (this.filterConfig) {
       this.filterFrameRegistry?.close();
       const config = this.filterConfig;
-      this.filterFrameRegistry = new OwnedFilterFrames(() => !this.closed && !this.filtersSuspended ? config.authority() : undefined, config.fatal);
+      this.filterFrameRegistry = new OwnedFilterFrames(() => !this.closed && !this.filtersSuspended ? config.authority() : undefined, config.fatal, config.prepare);
       await this.filterFrameRegistry.attach(this.s, true);
     }
     const on = (m: string, fn: (p: any) => void) => this.offs.push(this.s.on(m, fn));

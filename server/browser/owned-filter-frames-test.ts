@@ -1,12 +1,12 @@
 import {createFilterPartition} from './owned-filter-partition.ts';
 import assert from 'node:assert/strict';
-import {OwnedFilterFrames, type FilterFrameAuthority} from './owned-filter-frames.ts';
+import {OwnedFilterFrames, type FilterFrameAuthority, type FilterSessionPreparation} from './owned-filter-frames.ts';
 import type {CdpSession} from './cdp.ts';
 import {OWNED_FILTER_HELPER_ID} from './owned-filter-resource.ts';
 
-function fixture() {
+function fixture(prepare?: FilterSessionPreparation) {
   let authority: FilterFrameAuthority | undefined = {partition: createFilterPartition(), owner: {}, generation: 0, driver: 'user', private: false};
-  const failures: Error[] = [], registry = new OwnedFilterFrames(() => authority, error => {failures.push(error);});
+  const failures: Error[] = [], registry = new OwnedFilterFrames(() => authority, error => {failures.push(error);}, prepare);
   const session = (id: string, tree: any) => {
     const events = new Map<string, Set<(p: any) => void>>();let beforeReply = () => {};
     const emit = (name: string, params: any) => {for (const fn of [...(events.get(name) ?? [])]) fn(params);};
@@ -75,4 +75,35 @@ console.log('PASS frame registry: exact isolated contexts, same-URL peers, autho
 {
   const f=fixture();await f.registry.attach(f.main.s,true);f.main.context('root');const original=f.registry.scope('root')!;const before=original.partition;
   f.authority={...f.authority!,partition:createFilterPartition()};assert(!original.current());const fresh=f.registry.scope('root')!;assert.notEqual(fresh.partition,before);assert(fresh.current());f.registry.close();
+}
+
+{
+  const f = fixture();await f.registry.attach(f.main.s, true);f.main.context('root');const isolated = f.registry.scope('root')!;
+  assert.equal(isolated.mainWorld, undefined);
+  const create = (id: number, uniqueId: string, frameId = 'root') => f.main.emit('Runtime.executionContextCreated', {context: {id, uniqueId, origin: 'https://root.generated.invalid', auxData: {frameId, isDefault: true}}});
+  create(100, 'native-main-a');assert(!isolated.current());const first = f.registry.scope('root')!;
+  assert.equal(first.mainWorld?.uniqueId, 'native-main-a');assert(first.current());assert(Object.isFrozen(first));assert(Object.isFrozen(first.mainWorld));assert(Object.isFrozen(first.context));
+  assert.throws(() => {first.mainWorld!.uniqueId = 'foreign';}, TypeError);
+  f.main.context('right', 2);create(101, 'native-main-peer', 'right');assert.equal(f.registry.scope('right')?.mainWorld?.uniqueId, 'native-main-peer');assert.equal(first.mainWorld?.uniqueId, 'native-main-a');
+  f.main.emit('Runtime.executionContextDestroyed', {executionContextId: 100, executionContextUniqueId: 'obsolete'});assert(first.current());
+  f.main.emit('Runtime.executionContextDestroyed', {executionContextId: 100, executionContextUniqueId: 'native-main-a'});assert(!first.current());
+  create(100, 'native-main-b');assert.equal(f.registry.scope('root')?.mainWorld, undefined, 'A default world before commit is provisional');
+  f.main.emit('Page.frameNavigated', {frame: {id: 'root', loaderId: 'reloaded-main', url: 'https://root.generated.invalid/'}});
+  f.main.context('root', 3, 'new-isolated');assert.equal(f.registry.scope('root')?.mainWorld?.uniqueId, 'native-main-b');
+  const final = f.registry.scope('root')!;f.authority = {...f.authority!, generation: 1};assert(!final.current());
+  assert.equal(f.registry.scope('root')?.mainWorld?.uniqueId, 'native-main-b');assert.deepEqual(f.failures, []);f.registry.close();
+}
+
+for (const closeDuringPrepare of [false, true]) {
+  let start!: () => void, resume!: () => void, cleaned = 0, attached = false;
+  const started = new Promise<void>(resolve => {start = resolve;}), gate = new Promise<void>(resolve => {resume = resolve;});
+  const f = fixture(async (session, main) => {assert.equal(session.id, 'main');assert.equal(main, true);start();await gate;return () => {cleaned++;};});
+  const pending = f.registry.attach(f.main.s, true).then(() => {attached = true;});await started;assert.equal(attached, false, 'Attachment cannot finish before document-effects preparation');
+  if (closeDuringPrepare) f.registry.close();resume();
+  if (closeDuringPrepare) await assert.rejects(pending, /session changed/);else await pending;
+  f.registry.close();assert.equal(cleaned, 1);assert.equal(f.main.listenerCount(), 0);
+}
+{
+  const f = fixture(async () => {throw new Error('Generated filter preparation refusal');});
+  await assert.rejects(f.registry.attach(f.main.s, true), /preparation refusal/);assert.equal(f.main.listenerCount(), 0);assert.equal(f.registry.scope('root'), undefined);
 }

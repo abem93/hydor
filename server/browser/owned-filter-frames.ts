@@ -7,10 +7,11 @@ import {OWNED_FILTER_HELPER_ID} from './owned-filter-resource.ts';
 
 export interface FilterFrameAuthority {partition: FilterPartition; owner: object; generation: number; driver: 'user' | 'agent'; private: boolean}
 type Session = Pick<CdpSession, 'id' | 'send' | 'on'>;
+export type FilterSessionPreparation = (session: Session, main: boolean) => Promise<void | (() => void)>;
 interface Entry {session: Session; main: boolean; active: boolean; root?: string; contexts: Map<number, Context>; offs: (() => void)[]}
 interface Frame {id: string; parent?: string; children: Set<string>; url: string; loader: string; version: number; stamp: number; boundary: number; entry?: Entry}
-interface Context {id: number; uniqueId: string; frame: Frame; entry: Entry; version: number; created: number; committed: boolean; lease?: Lease}
-interface Lease {active: boolean; context: Context; frameVersion: number; generation: number; listeners: Set<() => void>; scope: FilterDocumentScope}
+interface Context {isDefault: boolean; id: number; uniqueId: string; frame: Frame; entry: Entry; version: number; created: number; committed: boolean; lease?: Lease}
+interface Lease {active: boolean; context: Context; mainWorld?: Context; frameVersion: number; generation: number; listeners: Set<() => void>; scope: FilterDocumentScope}
 const token = (value: unknown): value is string => typeof value === 'string' && value.length > 0 && value.length <= 256;
 const web = (value: string) => /^https?:\/\//i.test(value);
 const inherited = (value: string) => /^(about:(blank|srcdoc)([?#]|$)|data:|blob:)/i.test(value);
@@ -25,7 +26,7 @@ export class OwnedFilterFrames {
   private authority?: FilterFrameAuthority;
   private closed = false;
   private origin = 'chrome-extension://' + OWNED_FILTER_HELPER_ID;
-  constructor(private readAuthority: () => FilterFrameAuthority | undefined, private fatal: (error: Error) => void) {}
+  constructor(private readAuthority: () => FilterFrameAuthority | undefined, private fatal: (error: Error) => void, private prepare?: FilterSessionPreparation) {}
   private refresh(): FilterFrameAuthority | undefined {
     if (this.closed) return undefined;
     let value: FilterFrameAuthority | undefined;
@@ -68,6 +69,7 @@ export class OwnedFilterFrames {
   }
   private dropContext(context: Context) {
     this.retire(context.lease);
+    if (context.isDefault) for (const peer of this.contexts(context.frame)) this.retire(peer.lease);
     if (context.entry.contexts.get(context.id) === context) context.entry.contexts.delete(context.id);
     context.frame.boundary = ++this.sequence;
   }
@@ -90,9 +92,10 @@ export class OwnedFilterFrames {
     if (changed) {
       frame.version++;
       for (const child of [...frame.children]) {const value = this.frames.get(child);if (value) this.remove(value);}
+      const boundary = frame.boundary;
       for (const context of this.contexts(frame)) {
         // A fresh context can precede its commit event after the previous native context was destroyed.
-        const fresh = context.entry === entry && frame.boundary > frame.stamp && context.created > frame.boundary;
+        const fresh = context.entry === entry && boundary > frame.stamp && context.created > boundary;
         this.retire(context.lease);if (fresh) {context.version = frame.version;context.committed = true;}else this.dropContext(context);
       }
     }
@@ -103,14 +106,18 @@ export class OwnedFilterFrames {
     return frame;
   }
   private created(entry: Entry, raw: any) {
-    if (!raw || raw.origin !== this.origin || raw.auxData?.isDefault !== false || !token(raw.auxData?.frameId) || !token(raw.uniqueId) || !Number.isSafeInteger(raw.id) || raw.id < 1) return;
+    const isDefault = raw?.auxData?.isDefault;
+    if (!raw || typeof isDefault !== 'boolean' || (!isDefault && raw.origin !== this.origin) || !token(raw.auxData?.frameId) || !token(raw.uniqueId) || !Number.isSafeInteger(raw.id) || raw.id < 1) return;
     const frame = this.frame(raw.auxData.frameId), old = entry.contexts.get(raw.id);
-    if (old && old.uniqueId === raw.uniqueId && old.frame === frame) return;
+    if (old && old.uniqueId === raw.uniqueId && old.frame === frame && old.isDefault === isDefault) return;
     if (old) this.dropContext(old);
-    for (const context of this.contexts(frame)) this.dropContext(context);
+    for (const context of this.contexts(frame)) {
+      if (context.isDefault === isDefault) this.dropContext(context);
+      else if (isDefault) this.retire(context.lease);
+    }
     if (entry.contexts.size >= 4096) throw new Error('The browser context registry exceeded its limits');
     if (frame.entry !== entry) {frame.version++;frame.entry = entry;}
-    entry.contexts.set(raw.id, {id: raw.id, uniqueId: raw.uniqueId, frame, entry, version: frame.version, committed: !frame.loader || frame.boundary <= frame.stamp, created: ++this.sequence});
+    entry.contexts.set(raw.id, {isDefault, id: raw.id, uniqueId: raw.uniqueId, frame, entry, version: frame.version, committed: !frame.loader || frame.boundary <= frame.stamp, created: ++this.sequence});
   }
   async attach(session: Session, main: boolean): Promise<void> {
     if (this.closed || this.entries.has(session.id) || main && [...this.entries.values()].some(entry => entry.main)) throw new Error('The browser frame session changed');
@@ -155,6 +162,9 @@ export class OwnedFilterFrames {
         for (const child of node.childFrames ?? []) seed(child, frame.id, depth + 1);
       };
       if (!staleRoot) seed(tree.frameTree);await session.send('Runtime.enable');check();
+      const cleanup = await this.prepare?.(session, main);
+      try {check();} catch (error) {cleanup?.();throw error;}
+      if (cleanup) entry.offs.push(cleanup);
     } catch (error) {this.detach(session.id);throw error;}
   }
   detach(id: string) {
@@ -187,23 +197,27 @@ export class OwnedFilterFrames {
     const url = this.url(main), sourceUrl = this.url(source);
     return {url, sourceUrl, mainFrame: this.main, private: authority?.private ?? false, allowed: !!authority && !!frame && this.connected(frame) && !!url && !!sourceUrl, document: frame ? `${this.generation}:${frame.version}:${frame.loader}` : undefined};
   }
+  private contextCurrent(context: Context): boolean {
+    const frame = context.frame, entry = context.entry;
+    return this.frames.get(frame.id) === frame && frame.entry === entry && context.version === frame.version && context.committed && entry.active && this.entries.get(entry.session.id) === entry && entry.contexts.get(context.id) === context && this.connected(frame);
+  }
   private current(lease: Lease): boolean {
     if (!this.refresh() || !lease.active || this.closed) return false;
-    const context = lease.context, frame = context.frame, entry = context.entry;
-    return this.generation === lease.generation && this.frames.get(frame.id) === frame && frame.version === lease.frameVersion && frame.entry === entry && context.version === frame.version && context.committed && entry.active && this.entries.get(entry.session.id) === entry && entry.contexts.get(context.id) === context && this.connected(frame);
+    return this.generation === lease.generation && lease.context.frame.version === lease.frameVersion && this.contextCurrent(lease.context) && (!lease.mainWorld || this.contextCurrent(lease.mainWorld));
   }
   scope(frameId: string): FilterDocumentScope | undefined {
     if (!this.refresh()) return undefined;
     const frame = this.frames.get(frameId);if (!frame || !this.connected(frame) || !this.url(frame)) return undefined;
-    const context = [...(frame.entry?.contexts.values() ?? [])].find(value => value.frame === frame && value.version === frame.version && value.committed);
+    const context = [...(frame.entry?.contexts.values() ?? [])].find(value => !value.isDefault && value.frame === frame && value.version === frame.version && value.committed);
     if (!context) return undefined;
     if (context.lease && this.current(context.lease)) return context.lease.scope;
     this.retire(context.lease);
-    const lease = {active: true, context, frameVersion: frame.version, generation: this.generation, listeners: new Set<() => void>()} as Lease;
-    lease.scope = {partition: this.authority!.partition, session: context.entry.session, context: {uniqueId: context.uniqueId, origin: this.origin, frameId, isDefault: false}, current: () => this.current(lease), onRetire: fn => {
+    const mainWorld = [...context.entry.contexts.values()].find(value => value.isDefault && value.frame === frame && this.contextCurrent(value));
+    const lease = {active: true, context, mainWorld, frameVersion: frame.version, generation: this.generation, listeners: new Set<() => void>()} as Lease;
+    lease.scope = Object.freeze({... (mainWorld ? {mainWorld: Object.freeze({uniqueId: mainWorld.uniqueId, isDefault: true as const})} : {}), partition: this.authority!.partition, session: context.entry.session, context: Object.freeze({uniqueId: context.uniqueId, origin: this.origin, frameId, isDefault: false}), current: () => this.current(lease), onRetire: (fn: () => void) => {
       if (!this.current(lease)) {fn();return () => {};}
       lease.listeners.add(fn);return () => {lease.listeners.delete(fn);};
-    }};
+    }});
     context.lease = lease;this.leases.add(lease);return lease.scope;
   }
   close() {

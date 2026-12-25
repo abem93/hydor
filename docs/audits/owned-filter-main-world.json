@@ -1,0 +1,126 @@
+{
+  "status": "exact-main-world-and-early-http-frame-components-passed-automatic-filtering-incomplete",
+  "parentCommit": "05df896a2a210d310d3ec9a97032097b89476532",
+  "sourceHashes": {
+    "server/browser/owned-filter-documents.ts": "c50ad3e1c1fdc0c6a0922ae8df7b435a98836069f0e2cc2b6063f2af36f86401",
+    "server/browser/owned-filter-documents-test.ts": "d34d607e0191d32dc8ac665059d4d06af2365a961dba6adaa07a5847fffdce02",
+    "server/browser/owned-filter-frames.ts": "029877f3f2d0b8f93dc1963bd9421d10733178f48de8901463ff0ab2681b8b71",
+    "server/browser/owned-filter-frames-test.ts": "58ad2aab1422bfb618fc2e241cce35d4f0c3b2aec7e3dc94545ef6c26d41a894",
+    "server/browser/owned-filter-identity-browser-test.ts": "c468e994d54c0bb75788a83c5fd34964f037eae25b2744ce053f410d26e651f7",
+    "server/browser/tab.ts": "8a548384c3d6d17a0b909c2ee5b980a66928a35442ef7b93d0b10bd849795fb0",
+    "server/browser/tab-frame-attach-test.ts": "c8d0f62b584f69777c4d9991c25d34c466dfa9b27d24570186bd15e29afa481d"
+  },
+  "checks": {
+    "types": true,
+    "explicitIsolatedBrowserAndPreparationScripts": 117,
+    "fullCheck": "/tmp/hydor-check-4mr0fkp3/run.log",
+    "fullCheckSha256": "10634860c24342a7f6824bcd8519cbe38259b69ad24cd6353edcb688fcbd0ca7",
+    "fullCheckScope": "Production code and previous fixture revision; only added native same-URL/reload assertions afterward. Final focused check covers that test-only addition.",
+    "finalFocusedCheck": "/tmp/hydor-check-uw58xorr/run.log",
+    "finalFocusedCheckSha256": "766d7f7a25675a9d89f3656d1b844ffb373a7d6191c581976cb38c8db6272efa"
+  },
+  "browserProof": {
+    "path": "/tmp/hydor-check-uw58xorr/tmp/hydor-filter-identity-proof-liYhYQ/proof.json",
+    "sha256": "2df380401104f404e56eb856b9f4e128016553788536bb9164107993aacef51b",
+    "browser": "Chrome/159.0.8154.113",
+    "rootCases": 4,
+    "childCases": [
+      {
+        "privateMode": false,
+        "path": "/sandbox",
+        "frames": 2,
+        "nativeFrameCount": 2,
+        "nativeSessionCount": 2,
+        "effectSessions": 2,
+        "errors": []
+      },
+      {
+        "privateMode": true,
+        "path": "/root",
+        "frames": 3,
+        "nativeFrameCount": 3,
+        "nativeSessionCount": 1,
+        "effectSessions": 1,
+        "errors": []
+      },
+      {
+        "privateMode": false,
+        "path": "/root",
+        "frames": 3,
+        "nativeFrameCount": 3,
+        "nativeSessionCount": 1,
+        "effectSessions": 1,
+        "errors": []
+      },
+      {
+        "privateMode": true,
+        "path": "/sandbox",
+        "frames": 2,
+        "nativeFrameCount": 2,
+        "nativeSessionCount": 2,
+        "effectSessions": 2,
+        "errors": []
+      },
+      {
+        "privateMode": false,
+        "path": "/cross",
+        "frames": 3,
+        "nativeFrameCount": 3,
+        "nativeSessionCount": 2,
+        "effectSessions": 2,
+        "errors": []
+      },
+      {
+        "privateMode": true,
+        "path": "/cross",
+        "frames": 3,
+        "nativeFrameCount": 3,
+        "nativeSessionCount": 2,
+        "effectSessions": 2,
+        "errors": []
+      }
+    ]
+  },
+  "beforeState": {
+    "teardown": {
+      "log": "/tmp/hydor-check-mdbg68pq/run.log",
+      "sha256": "f72ae263c67a8753ad8be145589eedb06f49e8a306e1544a84e76232351218dc",
+      "finding": "New unpublished script path closed its helper before an in-flight script and cleanup settled. New drain regression failed before and passes after the correction."
+    },
+    "fixtureEnumeration": {
+      "log": "/tmp/hydor-check-4m66s6h2/run.log",
+      "sha256": "abaf25b481e313c8c4684a0807cdbd412aa7e8811ddebeb496422a24dd929499",
+      "finding": "Fixture counted only root renderer tree for sandbox; exact two-frame expectation retained and all native renderer trees now enumerated. This was a fixture error, not an application defect."
+    }
+  },
+  "verified": [
+    "Immutable native default/isolated world descriptors and coupled lease retirement",
+    "Same-URL peer script isolation and stale binding refusal after actual reload",
+    "Trusted engine-produced scriptlets and USER CSS before earliest inline scripts under CSP/Trusted Types",
+    "Six concurrent generated normal/private HTTP cases: shared-renderer siblings, cross-process nested and sandboxed frames",
+    "Awaited pre-resume preparation; failure closes native frame without resume in actual Tab transport fixture",
+    "Per-binding script batch once; 128 scripts, 1 MiB each, 4 MiB batch, 16 MiB aggregate, 64 active/cleanup-pending batches",
+    "Script errors isolated; uncertain command or object-group cleanup requests owned-host retirement",
+    "Normal closure drains active scripts and cleanup; terminal-host shutdown sends no late cleanup commands"
+  ],
+  "limits": {
+    "applicationFilteringEnabled": false,
+    "nativeDocumentDeduplicationAcrossRebindingsImplemented": false,
+    "proceduralRuntimeImplemented": false,
+    "inheritedDocumentEarlyTimingVerified": false,
+    "linuxOrOlderBrowserAcceptance": false,
+    "newSourcePackageAccepted": false,
+    "physicalAcceptance": false,
+    "realKeychainUsed": false,
+    "realDataCopied": false,
+    "signedInstalledAppChanged": false,
+    "liveHandoffPerformed": false
+  },
+  "remaining": [
+    "Automatic network/effects adapter and once-per-native-document coordination across rebindings",
+    "Inherited blank/srcdoc/data/blob early behavior; procedural runtime and bounded feature transport",
+    "Configuration/allowance cleanup, statistics, streaming/performance and large documents",
+    "Current Linux/older-browser, packaged/physical/provider/iPad acceptance",
+    "Complete original recovery import, consistent cold backup and freshly idle handoff"
+  ]
+}
