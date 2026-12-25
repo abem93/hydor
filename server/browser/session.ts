@@ -1,3 +1,5 @@
+import {OwnedRequestDispatcher} from './owned-request-dispatcher.ts';
+import type {FilterPause} from './owned-adblock-network.ts';
 import {OwnedResourceTargets} from './owned-resource-targets.ts';
 import {resourceRequester, type ResourceOptions} from './owned-resource-request.ts';
 import {prepareStreamInput} from './stream-input-ready.ts';
@@ -98,6 +100,12 @@ function extensionsOf(profile: string): { id: string; path: string }[] {
 
 export class Chromium {
   private resourceTargets?: OwnedResourceTargets;
+  private requests = new OwnedRequestDispatcher({
+    resourceOwns: session => this.resourceTargets?.ownsSession(session) ?? false,
+    approval: (pause, session) => this.requestApproval(pause, session),
+    send: (method, params, session) => this.cdp.send(method, params, session),
+    fatal: () => this.gone(),
+  });
   private profileRemoved: Promise<void> = Promise.resolve();
   private closing?:Promise<void>;
   private gracefulClose=false;
@@ -549,20 +557,23 @@ export class Chromium {
   }
 
   /** The guard: each request goes on, or fails before it leaves (answered where it was paused: the browser, or a tab). */
-  private async paused(p: any, sid?: string) {
-    if (this.resourceTargets?.ownsSession(sid)) return;
-    const tab = (p.frameId ? this.frames.get(p.frameId) : undefined) ?? (sid ? this.sessions.get(sid) : undefined);
-    const policy = tab ? ownerOf(tab).policy() : globalPolicy();
-    let why: string | null = null;
-    try {
-      why = await refusal(p.request.url, p.resourceType, policy, config.port);
-    } catch {
-      why = null;
-    }
-    if (why) {
-      if (tab) noteBlocked(tab, String(p.request.url), why);
-      await this.cdp.send('Fetch.failRequest', { requestId: p.requestId, errorReason: 'BlockedByClient' }, sid).catch(() => {});
-    } else await this.cdp.send('Fetch.continueRequest', { requestId: p.requestId }, sid).catch(() => {});
+  private paused(p: FilterPause, sid?: string) {return this.requests.dispatch(p, sid);}
+
+  private requestApproval(p: FilterPause, sid?: string) {
+    const lookup = () => (p.frameId ? this.frames.get(p.frameId) : undefined) ?? (sid ? this.sessions.get(sid) : undefined);
+    const tab = lookup(), owner = tab ? ownerOf(tab) : undefined;
+    const read = () => tab ? ownerOf(tab).policy() : globalPolicy();
+    const raw = read(), policy = {...raw, allow: [...raw.allow], block: [...raw.block], local: [...raw.local]};
+    const stamp = JSON.stringify(policy), generation = owner?.takeovers, driver = owner?.driver;
+    return {
+      current: () => {
+        if (this.closed || lookup() !== tab) return false;
+        if (tab && (!owner || tab.closed || this.tabs.get(tab.liveId) !== tab || ownerOf(tab) !== owner || owner.closed || owner.chromium !== this || owner.takeovers !== generation || owner.driver !== driver)) return false;
+        return JSON.stringify(read()) === stamp;
+      },
+      check: () => refusal(p.request.url, p.resourceType, policy, config.port),
+      blocked: (why: string) => {if (tab) noteBlocked(tab, p.request.url, why);},
+    };
   }
 
   /** From now on every request of this tab (of your own browsing) passes the guard, held to its owner's rules. */
@@ -688,6 +699,7 @@ export class Chromium {
   gone() {
     if (this.closed) return;
     this.closed = true;
+    this.requests.close();
     this.resourceTargets?.shutdown();
     this.cdp.close();
     if(!this.gracefulClose){

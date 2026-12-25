@@ -39,6 +39,7 @@ function handle(raw){
   socket.send(JSON.stringify({method:'Target.attachedToTarget',params:{sessionId:'generated-session-'+sequence,targetInfo:{type:'page',targetId,browserContextId:msg.params.browserContextId,hydorSlot:msg.params.hydorWake},waitingForDebugger:true}}));
  }
  socket.send(JSON.stringify({id:msg.id,...(msg.sessionId?{sessionId:msg.sessionId}:{}),...(failed?{error:{message:'Generated CDP initialization failure'}}:{result})}));
+ if(msg.method==='Generated.pause')socket.send(JSON.stringify({method:'Fetch.requestPaused',params:msg.params.pause,sessionId:msg.params.session}));
  if(msg.method==='Generated.disconnect')socket.close();if(msg.method==='Browser.close')setTimeout(()=>process.exit(0),10);
 }`);
 const quote = (s: string) => "'" + s.replaceAll("'", "'\\''") + "'";
@@ -65,9 +66,10 @@ try {
   assert(!launch.args.includes('--no-sandbox'));
   assert(launch.args.includes('--remote-debugging-pipe'));assert(!launch.args.some((arg:string)=>arg.startsWith('--remote-debugging-port')));
   assert(records().some(x => x.kind === 'command' && x.method === 'Target.setAutoAttach'));
-  const removed=new Map<string,number>();
+  const removed=new Map<string,number>();let policyFault=false;
   const ownerFor=(key:string)=>{
     const owner={key,chromium:engine,takeovers:0,driver:'user',closed:false,pendingTabs:0,privateOpening:0,privateCtx:undefined as string|undefined,tabs:[] as Tab[],
+      policy:()=>({get blockPrivate(){if(policyFault)throw new Error('Generated approval check failure');return false;},allow:[],block:[],local:[]}),
       viewportFor:()=>({w:1000,h:700}),changed:()=>{},dialog:()=>{},newId:()=>1,forget:()=>{},opening:()=>0,
       adopt:(tab:Tab)=>owner.tabs.push(tab),tabGone:(tab:Tab)=>{removed.set(key,(removed.get(key)??0)+1);owner.tabs=owner.tabs.filter(t=>t!==tab);}};
     return owner as unknown as SessionBrowser;
@@ -78,6 +80,16 @@ try {
   assert.equal(ownTab.hasPasswordForms,true);assert(ownTab.filterFrames);
   const protocol=records().filter(x=>x.sessionId===ownTab.s.id);
   assert(protocol.findIndex(x=>x.method==='Page.addScriptToEvaluateOnNewDocument')<protocol.findIndex(x=>x.method==='Runtime.runIfWaitingForDebugger'),'Personal form setup completes before its page resumes');
+  const pause=async(id:string)=>{
+    await engine!.cdp.send('Generated.pause',{session:ownTab.s.id,pause:{requestId:id,request:{url:'https://generated.invalid/resource'},resourceType:'Script'}});
+    await settled(()=>records().some(x=>x.params?.requestId===id&&['Fetch.continueRequest','Fetch.failRequest'].includes(x.method)));
+    return records().filter(x=>x.params?.requestId===id&&['Fetch.continueRequest','Fetch.failRequest'].includes(x.method));
+  };
+  assert.equal((await pause('generated-allowed'))[0].method,'Fetch.continueRequest');
+  policyFault=true;
+  const denied=await pause('generated-policy-fault');
+  assert.equal(denied.length,1);assert.equal(denied[0].method,'Fetch.failRequest','A failed approval check must not permit the request');
+  policyFault=false;
   await engine.closeTab(ownTab);
   const scripts=()=>records().filter(x=>x.method==='Page.addScriptToEvaluateOnNewDocument'&&!x.params?.worldName?.startsWith('hydor-title-')).length;
   const before=scripts();personal.privateCtx='generated-private';

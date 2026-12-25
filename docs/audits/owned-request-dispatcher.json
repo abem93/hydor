@@ -1,0 +1,110 @@
+{
+  "base": "e2cd0324dfc389ba1af74899432b9ab286d4224f",
+  "scope": "Application request dispatch and generated guard/filter composition; production filtering is still disabled.",
+  "source_sha256": {
+    "server/browser/owned-request-dispatcher.ts": "0222752549e097dd7db2a179f2918b2a38e2cb52e11a6d9200f905169c4a5583",
+    "server/browser/owned-request-dispatcher-test.ts": "359cd5c1edc08714ef89b36c2f9c83a6cd739cedb0790603bf763133d6492c86",
+    "server/browser/session.ts": "6bc9876fab9883001b3d5487984218dff8fe09f119ae3018c2ddb54bc7e71981",
+    "server/browser/owned-session-test.ts": "791e9f1a1d1513dcb9dd0c6774d28e35d2492443d2717395a135001dc60f2a4a",
+    "server/browser/owned-adblock-network.ts": "2f834a9d1ed52be835ba9e1e2d12a2854e3c167ce136b44c8d7b82a41f9a5858",
+    "server/browser/owned-adblock-network-test.ts": "ed4750cb47094c87393e9d7f365c986d643d887c80c3e8ff685a431dd57e6f81",
+    "server/browser/owned-adblock-network-browser-test.ts": "ca2bce329b5fd07ee563d830e81a8ce3d8c504b96e52af5d5c58b51e60125e26",
+    "server/browser/profile-cleanup-test.ts": "019599de173cb7eccb22b590ab55a032a2f137a34df0bb9be7aa04c39a78a3da"
+  },
+  "regression": {
+    "before": "/tmp/hydor-check-y9s_cic8/run.log",
+    "observed": "The actual inherited-pipe application handler sent Fetch.continueRequest when a generated approval check failed; the regression required Fetch.failRequest.",
+    "after": "/tmp/hydor-check-of1yysim/run.log",
+    "result": "Types and six focused test scripts passed, including the actual application handler regression."
+  },
+  "composition": {
+    "raw_proof": "/tmp/hydor-check-of1yysim/tmp/hydor-filter-network-proof-nF6prm/proof.json",
+    "result": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/159.0.8154.113",
+        "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "jsVersion": "15.9.128.73"
+      },
+      "generatedDataOnly": true,
+      "liveAppChanged": false,
+      "realKeychainUsed": false,
+      "normalMainPage": true,
+      "blockedBeforeAllow": {
+        "/blocked.js": 0,
+        "/surrogate.js": 0,
+        "/blocked-frame": 0,
+        "/surrogate.gif": 0
+      },
+      "serverHits": {
+        "/page": 2,
+        "/ordinary.js": 2,
+        "/favicon.ico": 2,
+        "/blocked.js": 1,
+        "/surrogate.js": 1,
+        "/surrogate.gif": 1,
+        "/blocked-frame": 1,
+        "/csp": 1,
+        "/csp-gzip": 1,
+        "/csp-br": 1
+      },
+      "binarySurrogateWidth": 1,
+      "compressedCases": [
+        {
+          "path": "/csp-gzip",
+          "inlineBlocked": true,
+          "text": "Generated CSP page"
+        },
+        {
+          "path": "/csp-br",
+          "inlineBlocked": true,
+          "text": "Generated CSP page"
+        }
+      ],
+      "originalImagePolicyRetained": true,
+      "cookieRetained": true,
+      "failures": [],
+      "applicationWired": false,
+      "callerApprovalTested": true,
+      "guardChecks": 32,
+      "guardDenials": [
+        "127.0.0.1 is on the list of blocked sites",
+        "127.0.0.1 is on the list of blocked sites"
+      ],
+      "deniedServerHits": 0,
+      "singleReplyPerPause": true
+    }
+  },
+  "additional_checks": [
+    "Duplicate in-flight events coalesce by native session, request and stage.",
+    "Resource-transfer sessions retain responder precedence.",
+    "Changed owner, driver, generation or approval policy prevents fallback continuation.",
+    "A live approval fence is checked during buffered response reads and before fulfillment; revoked streams still close.",
+    "Filter failure after a possible protocol effect does not send a second answer and retires the owned browser.",
+    "Synchronous transport refusal does not trigger a second protocol answer.",
+    "Dispatcher admission is bounded and browser shutdown retires pending work."
+  ],
+  "broader_check_correction": "The first broad run passed 112/113 scripts. Its profile-cleanup fixture omitted newly constructed dispatcher state. The fixture now includes dispatcher retirement and verifies it closes on disconnect.",
+  "isolation": "Generated loopback servers, inherited-pipe executable, private test HOME/DATA_DIR/CLAUDE_CONFIG_DIR/CODEX_HOME/TMPDIR and scratch browser profiles; no real account or installed-app data.",
+  "not_proved": [
+    "Production helper/context lifecycle and enabled engine/document-effects integration.",
+    "Early private/nested/sandboxed or concurrent cosmetic injection.",
+    "Streaming/large-document/performance parity and ordinary pending-effect cancellation.",
+    "A rebuilt native package matching this source, current Linux acceptance, physical-device/provider acceptance or live handoff."
+  ],
+  "broad_check": {
+    "command": "npm run check -- --jobs=1",
+    "log": "/tmp/hydor-check-bli4f3na/run.log",
+    "result": "/tmp/hydor-check-bli4f3na/run.log\n\n> hydor@0.162.0 check\n> node scripts/check.mjs --jobs=1\n\ncheck ok: types ok (3.4s) \u00b7 113 tests ok: server/browser/bookmark-organize-test.ts, server/browser/bookmarks-test.ts, server/browser/browsing-test.ts, +110 more (148s) \u00b7 not run here: server/browser/selftest.ts (a browser and the network)"
+  },
+  "parallel_timing_investigation": {
+    "failed_log": "/tmp/hydor-check-oel6qfr1/run.log",
+    "observed": "The parallel run passed 111/113 scripts. Two unchanged generated-process fixtures hit their 1\u20132 second startup deadlines. No production or fixture timeout was changed.",
+    "unchanged_serial_check": {
+      "log": "/tmp/hydor-check-fywsxbmq/run.log",
+      "result": "/tmp/hydor-check-fywsxbmq/run.log\n\n> hydor@0.162.0 check\n> node scripts/check.mjs --jobs=1 server/browser/owned-download-marker-test.ts server/browser/owned-engine-test.ts\n\ncheck ok: types ok (3.4s) \u00b7 2 tests ok: server/browser/owned-download-marker-test.ts, server/browser/owned-engine-test.ts (3.6s)"
+    },
+    "acceptance": "The complete changed-file check was rerun serially; its result is recorded under broad_check."
+  }
+}

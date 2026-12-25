@@ -340,6 +340,8 @@ Quando uma página abre um pop-up (um alerta, uma pergunta de sim ou não, um pe
 
 Com [Manter as páginas fora deste computador e da rede dele](/settings?s=browser&find=Keep%20pages%20off%20this%20machine%20and%20its%20network) ativado (como vem no início), as páginas não conseguem acessar este computador nem outros dispositivos da rede dele. Quando um agente quer acessar um deles, por exemplo um site que você está criando e que roda neste computador (um servidor de desenvolvimento), ele pergunta antes: "Quer abrir localhost:3000, neste computador ou na rede dele", com **Não permitir** e **Permitir nesta sessão**.
 
+Neste fork, uma solicitação é bloqueada se a verificação de permissões não puder ser concluída ou se o responsável pela aba ou as regras de permissão mudarem durante a verificação. Você pode tentar carregar a página novamente.
+
 Permitir faz com que o navegador desta sessão abra esse endereço daí em diante, e o agente é avisado para abri-lo de novo.
 
 Um endereço deste computador ou da rede dele que você mesmo digita enquanto assume o controle é permitido para a sessão da mesma forma. **Sites desta sessão**, no menu do navegador, lista o que você permitiu em "Permitido neste computador ou na rede dele"; o × ao lado de um item o remove. O próprio Hydor nunca pode ser aberto pelo navegador.
@@ -2233,3 +2235,5 @@ Os painéis de Navegador e Arquivos abrem sem deslizar enquanto o app está ocul
 - “As extensões aprovadas para tarefas também funcionam quando o servidor não tem uma janela no desktop?”
 
 - "Por que o indicador da extensão está oculto nesta aba?"
+
+- Por que minha solicitação do navegador foi bloqueada após uma falha na verificação de permissões ou uma mudança de responsável pela aba?

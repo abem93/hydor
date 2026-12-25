@@ -340,6 +340,8 @@ Quand une page ouvre une fenêtre contextuelle (une alerte, une question oui ou 
 
 Avec [Garder les pages hors de cette machine et de son réseau](/settings?s=browser&find=Keep%20pages%20off%20this%20machine%20and%20its%20network) activé (c’est le cas au départ), les pages ne peuvent pas atteindre cet ordinateur ni les autres appareils de son réseau. Quand un agent en veut une, par exemple un site web que vous créez et qui tourne sur cet ordinateur (un serveur de développement), il demande d’abord : « Souhaite ouvrir localhost:3000, sur cette machine ou son réseau », avec **Ne pas autoriser** et **Autoriser pour cette session**.
 
+Dans ce fork, une requête est bloquée si la vérification des autorisations ne peut pas aboutir ou si le propriétaire de l’onglet ou les règles d’autorisation changent pendant cette vérification. Vous pouvez essayer de recharger la page.
+
 Si vous autorisez, le navigateur de cette session peut ouvrir cette adresse à partir de ce moment, et l’agent est invité à l’ouvrir de nouveau.
 
 Une adresse sur cet ordinateur ou son réseau que vous saisissez vous-même pendant que vous pilotez est autorisée pour la session de la même façon. **Sites de cette session**, dans le menu du navigateur, liste ce que vous avez autorisé sous « Autorisé sur cette machine ou son réseau » ; le × à côté de chaque élément le retire. Hydor lui-même ne peut jamais être ouvert depuis le navigateur.
@@ -2233,3 +2235,5 @@ Les panneaux de Navigateur et Fichiers s’ouvrent sans glissement lorsque l’a
 - « Les extensions approuvées pour les tâches fonctionnent-elles aussi sans fenêtre de bureau sur le serveur ? »
 
 - "Pourquoi le badge de l’extension est-il masqué dans cet onglet ?"
+
+- Pourquoi ma requête a-t-elle été bloquée après un échec de vérification des autorisations ou un changement de propriétaire de l’onglet ?

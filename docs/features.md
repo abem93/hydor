@@ -3929,3 +3929,7 @@ The Tauri main window uses HTML file-drop upload handling. Files are copied thro
 
 
 Flat file drops use the provided FileList bytes without requiring a backing filesystem entry, improving WebKit compatibility for in-memory files. Directory drops still use their entry trees, including nested paths and empty folders.
+
+### Guarded browser request dispatch
+
+Guarded requests are denied when an approval check fails or ownership or policy changes while it runs. Transfer helpers keep their separate responder. Generated Chromium composition checks verify that local preview allowances work, ad allowances do not override network approvals, and each observed pause receives one answer. The filtering adapter is tested through the dispatcher but is not enabled in the application yet.

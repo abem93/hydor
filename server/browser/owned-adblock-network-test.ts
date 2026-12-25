@@ -72,5 +72,10 @@ afterSend = method => {if(method==='Fetch.fulfillRequest')documentId='committed'
 assert.equal(await network.respond(response,session.id),true,'Successful fulfillment can naturally commit the new document');afterSend=()=>{};
 const redirectStart = calls.length;await network.respond({...response,responseStatusCode:302},session.id);
 assert(!calls.slice(redirectStart).some(c=>c.method==='Fetch.takeResponseBodyAsStream'),'Intermediate redirects are not committed documents');
+let approved = true;const policyRace = calls.length;
+afterSend = method => {if (method === 'IO.read') approved = false;};
+await assert.rejects(network.respond(response,session.id,()=>approved), /approval changed/);afterSend = () => {};
+assert(calls.slice(policyRace).some(call=>call.method==='IO.close'), 'Policy revocation still closes its owned response stream');
+assert(!calls.slice(policyRace).some(call=>call.method==='Fetch.fulfillRequest'), 'A changed approval policy cannot receive the buffered response');
 detach(); assert.equal(network.has(session.id), false); assert.equal(await network.respond(request('https://ads.generated.invalid/a.js'), session.id), false);
 console.log('Owned filter responder: real rules, surrogate bytes/no-cache, CSP preservation, top/subframe distinction, allowed sites, privacy marker and closed-frame refusal passed. Caller policy and browser integration are separate.');

@@ -147,7 +147,7 @@ flowchart TD
     Y[Your own tab] --> P
 ```
 
-- Every connection of an agent's browser passes a checkpoint of the server's that keeps it off this computer's network.
+- Every connection of an agent's browser passes a checkpoint of the server's that keeps it off this computer's network. A failed approval check denies its request. The request dispatcher rechecks ownership and the approval policy after asynchronous checks; download helpers retain their own responder.
 - Your own tabs connect directly, as in any browser. An agent's tab in your browser, from **Do** in Ask, is still checked
   page by page.
 

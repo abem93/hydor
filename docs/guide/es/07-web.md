@@ -340,6 +340,8 @@ Cuando una página abre una ventana emergente (una alerta, una pregunta de sí o
 
 Con [Keep pages off this machine and its network](/settings?s=browser&find=Keep%20pages%20off%20this%20machine%20and%20its%20network) activado (como viene al principio), las páginas no pueden acceder a esta computadora ni a otros dispositivos de su red. Cuando un agente quiere abrir una, por ejemplo un sitio web que estás creando y que se ejecuta en esta computadora (un servidor de desarrollo), antes te pregunta: “Quiere abrir localhost:3000, en esta máquina o en su red”, con **No permitir** y **Permitir en esta sesión**.
 
+En este fork se bloquea una solicitud si no se puede completar la comprobación de permisos o si durante ella cambia el propietario de la pestaña o la política de permisos. Puedes intentar cargar la página de nuevo.
+
 Si lo permites, el navegador de esta sesión puede abrir esa dirección desde ese momento, y al agente se le indica que vuelva a abrirla.
 
 Una dirección de esta computadora o de su red que escribes tú mismo mientras manejas el navegador se permite para la sesión de la misma forma. **Sitios de esta sesión**, en el menú del navegador, muestra lo que permitiste en “Permitido en esta máquina o en su red”; la × junto a cada uno lo quita. Hydor nunca se puede abrir desde el navegador.
@@ -2233,3 +2235,5 @@ Los paneles de Navegador y Archivos se abren sin deslizarse cuando la app está 
 - «¿Las extensiones aprobadas para tareas también funcionan cuando el servidor no tiene una ventana de escritorio?»
 
 - "¿Por qué no se ve la insignia de la extensión en esta pestaña?"
+
+- ¿Por qué se bloqueó mi solicitud del navegador después de fallar la comprobación de permisos o cambiar el propietario de la pestaña?

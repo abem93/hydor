@@ -52,10 +52,11 @@ export class OwnedAdblockNetwork {
   }
   has(session: string | undefined) {return !!session && this.sessions.has(session);}
   clear() {this.sessions.clear();}
-  private async responsePolicy(entry: Entry, p: FilterPause, initial: FilterPage, headers: {name: string; value: string}[]) {
+  private async responsePolicy(entry: Entry, p: FilterPause, initial: FilterPage, headers: {name: string; value: string}[], approved: () => boolean) {
     const deadline = Date.now() + 30_000, chunks: Buffer[] = [];
     let stream: string | undefined, length = 0, empty = 0;
     const validate = () => {
+      if (!approved()) throw new Error('The filtered request approval changed');
       const current = entry.page(p.frameId,p.resourceType);
       if (this.sessions.get(entry.session.id) !== entry || !current.allowed || current.url !== initial.url || current.sourceUrl !== initial.sourceUrl || current.mainFrame !== initial.mainFrame || current.document !== initial.document || current.private !== initial.private) throw new Error('The filtered document changed');
       if (Date.now() >= deadline) throw new Error('The filtered response took too long');
@@ -82,7 +83,7 @@ export class OwnedAdblockNetwork {
       const copied = headers.filter(h => !['content-length', 'transfer-encoding', 'content-encoding', 'cache-control'].includes(h.name.toLowerCase()));
       validate();
       await entry.session.send('Fetch.fulfillRequest', {requestId: p.requestId, responseCode: p.responseStatusCode, responseHeaders: [...copied, {name: 'Content-Length', value: String(body.length)}, {name: 'Cache-Control', value: 'no-store'}], body: body.toString('base64')}, Math.max(1, deadline-Date.now()));
-      if (this.sessions.get(entry.session.id) !== entry || !entry.page(p.frameId,p.resourceType).allowed) throw new Error('The filtered frame changed');
+      if (!approved() || this.sessions.get(entry.session.id) !== entry || !entry.page(p.frameId,p.resourceType).allowed) throw new Error('The filtered frame changed');
     } finally {
       this.buffered -= length;
       if (stream) {
@@ -91,9 +92,10 @@ export class OwnedAdblockNetwork {
       }
     }
   }
-  async respond(p: FilterPause, sid: string | undefined): Promise<boolean> {
+  async respond(p: FilterPause, sid: string | undefined, approved: () => boolean = () => true): Promise<boolean> {
     const entry = sid ? this.sessions.get(sid) : undefined;
     if (!entry) return false;
+    if (!approved()) throw new Error('The filtered request approval changed');
     const page = entry.page(p.frameId,p.resourceType), engine = this.source.engine;
     if (!page.allowed) return false;
     const response = p.responseStatusCode !== undefined || p.responseErrorReason !== undefined;
@@ -103,7 +105,7 @@ export class OwnedAdblockNetwork {
     const top = main ? p.request.url : page.url;
     const source = main ? p.request.url : page.sourceUrl;
     const bypass = !engine || !web(p.request.url) || !web(top) || this.allows(hostOf(top));
-    const send = (method: string, params: object) => entry.session.send(method, params, 3000);
+    const send = (method: string, params: object) => {if (!approved()) throw new Error('The filtered request approval changed');return entry.session.send(method, params, 3000);};
     const go = () => send(response ? 'Fetch.continueResponse' : 'Fetch.continueRequest', {requestId});
     if (bypass || p.responseErrorReason || (p.resourceType === 'Document' && (!page.mainFrame || !p.frameId))) {await go(); return true;}
     const request = Request.fromRawDetails({url: p.request.url, sourceUrl: web(source)?source:undefined, type: type as Parameters<typeof Request.fromRawDetails>[0]['type']});
@@ -113,7 +115,7 @@ export class OwnedAdblockNetwork {
       if (csp.length > 64 * 1024 || /[\r\n]/.test(csp)) throw new Error('The filter policy is invalid');
       const headers = p.responseHeaders ?? [];
       if (!Number.isInteger(p.responseStatusCode) || p.responseStatusCode! < 100 || p.responseStatusCode! > 599 || headers.length > 512) throw new Error('The response headers could not be filtered');
-      await this.responsePolicy(entry, p, page, [...headers, {name: 'Content-Security-Policy', value: csp}]);
+      await this.responsePolicy(entry, p, page, [...headers, {name: 'Content-Security-Policy', value: csp}], approved);
       return true;
     }
     if (main) {await go(); return true;}

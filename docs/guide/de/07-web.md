@@ -340,6 +340,8 @@ Wenn eine Seite ein Pop-up öffnet (eine Warnung, eine Ja-Nein-Frage, eine Texte
 
 Ist [Seiten von diesem Computer und seinem Netzwerk fernhalten](/settings?s=browser&find=Keep%20pages%20off%20this%20machine%20and%20its%20network) eingeschaltet (so ist es anfangs), können Seiten weder diesen Computer noch andere Geräte in seinem Netzwerk erreichen. Möchte ein Agent trotzdem eine solche Adresse öffnen, zum Beispiel eine Website, die du gerade baust und die auf diesem Computer läuft (ein Dev-Server), fragt er zuerst: „Möchte localhost:3000 öffnen, auf diesem Computer oder in seinem Netzwerk“, mit **Nicht zulassen** und **Für diese Sitzung erlauben**.
 
+In diesem Fork wird eine Anfrage blockiert, wenn ihre Berechtigungsprüfung nicht abgeschlossen werden kann oder sich währenddessen der Besitzer des Tabs oder die Berechtigungsregeln ändern. Du kannst versuchen, die Seite erneut zu laden.
+
 Wenn du es erlaubst, kann der Browser dieser Sitzung diese Adresse ab dann öffnen, und der Agent wird angewiesen, sie erneut zu öffnen.
 
 Eine Adresse auf diesem Computer oder in seinem Netzwerk, die du selbst eingibst, während du den Browser steuerst, wird auf dieselbe Weise für die Sitzung erlaubt. **Websites für diese Sitzung** im Menü des Browsers listet unter „Auf diesem Computer oder in seinem Netzwerk erlaubt“ auf, was du erlaubt hast; mit dem × daneben nimmst du eine Adresse wieder heraus. Hydor selbst lässt sich nie im Browser öffnen.
@@ -2233,3 +2235,5 @@ Die Spalten in Browser und Dateien öffnen sich ohne Einschieben, während die A
 - „Laufen genehmigte Aufgabenerweiterungen auch, wenn der Server kein Desktop-Fenster hat?“
 
 - "Warum ist das Badge der Erweiterung in diesem Tab ausgeblendet?"
+
+- Warum wurde meine Browser-Anfrage nach einer fehlgeschlagenen Berechtigungsprüfung oder einem Besitzerwechsel des Tabs blockiert?

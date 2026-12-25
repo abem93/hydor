@@ -340,6 +340,8 @@ When a page opens a pop-up (an alert, a yes-or-no question, a prompt for text, o
 
 With [Keep pages off this machine and its network](/settings?s=browser&find=Keep%20pages%20off%20this%20machine%20and%20its%20network) on (as it is at first), pages can't reach this computer or other devices on its network. When an agent wants one, for example a website you are building that runs on this computer (a dev server), it asks first: "Wants to open localhost:3000, on this machine or its network", with **Don’t allow** and **Allow for this session**.
 
+In this fork, a request is blocked if its approval check cannot finish, or if the tab’s owner or approval policy changes during that check. You can try loading the page again.
+
 Allowing it lets this session's browser open that address from then on, and the agent is told to open it again.
 
 An address on this computer or its network that you type yourself while you drive is allowed for the session the same way. **Sites for this session**, in the browser's menu, lists what you allowed under "Allowed on this machine or its network"; the × beside one takes it away. Hydor itself can never be opened from the browser.
@@ -2232,3 +2234,5 @@ Panels in Browser and Files open without a slide while the app is hidden, so the
 - "Do approved task extensions also work when the server has no desktop window?"
 
 - "Why is this tab’s extension badge hidden?"
+
+- Why was my browser request blocked after an approval check failed or the tab changed owner?
