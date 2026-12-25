@@ -25,8 +25,11 @@ const db=openDb(path.join(root,'test.db')),app=Fastify();app.setErrorHandler((er
 const deps={app,db,sessions:{summary:()=>null,list:()=>({sessions:[],total:0})},scheduler:{list:()=>[]},models:null,broadcast:()=>{},toSubscribers:()=>{},publicBase:()=>origin} as unknown as Deps;
 setBrowserDeps(deps);extensionRoutes(deps);browserRoutes(deps);setBrowserSettings(db,{enabled:true,chrome:chrome.path,headless:true,blockPrivate:true,allow:[new URL(origin).host]});
 const profile=addProfile(db,'Generated task profile'),marker=path.join(profileDir(profile.id),'generated-existing-state');fs.writeFileSync(marker,'Retain generated profile state');
-const flavor=process.env.HYDOR_DESKTOP_FLAVOR,owned=process.env.HYDOR_OWNED_BROWSER,connected=Object.getOwnPropertyDescriptor(process,'connected');
-process.env.HYDOR_DESKTOP_FLAVOR='tauri';process.env.HYDOR_OWNED_BROWSER='streamed';Object.defineProperty(process,'connected',{configurable:true,value:true});
+const flavor=process.env.HYDOR_DESKTOP_FLAVOR,owned=process.env.HYDOR_OWNED_BROWSER,nativeHost=process.env.HYDOR_NATIVE_HOST,connected=Object.getOwnPropertyDescriptor(process,'connected');
+const headless=process.env.HYDOR_TEST_HEADLESS_EXTENSIONS==='1';
+process.env.HYDOR_DESKTOP_FLAVOR='tauri';
+if(headless){delete process.env.HYDOR_OWNED_BROWSER;process.env.HYDOR_NATIVE_HOST='tauri';}else{process.env.HYDOR_OWNED_BROWSER='streamed';delete process.env.HYDOR_NATIVE_HOST;}
+Object.defineProperty(process,'connected',{configurable:true,value:true});
 const call=async(method:'GET'|'POST'|'PATCH',url:string,payload?:object)=>{const response=await app.inject({method,url,...(payload?{payload}:{})});assert.equal(response.statusCode,200,response.body);return response.json();};
 const settled=async(fn:()=>Promise<boolean>,label:string)=>{for(let i=0;i<200;i++){if(await fn())return;await new Promise(resolve=>setTimeout(resolve,25));}assert.fail(label);};
 try{
@@ -81,11 +84,12 @@ try{
   await peerNavigate('peer-globally-revoked');assert.equal(await peerMarker(),null,'A failing first controller must not skip global revocation in the peer profile');
  }finally{engine.revokeOwnedExtension=revoke;}
  assert.equal(fs.readFileSync(marker,'utf8'),'Retain generated profile state');
- console.log('PASS real task profile: private pipe and existing profile, no legacy/personal-only grant, approved immutable content script, fresh/private exclusion, live switch/review unloading, reopened approved extension and retained profile/cookie data.');
+ console.log('PASS real '+(headless?'headless':'desktop')+' task profile: private pipe and existing profile, no legacy/personal-only grant, approved immutable content script, fresh/private exclusion, live switch/review unloading, reopened approved extension and retained profile/cookie data.');
 }finally{
  await closeAll();await app.close();db.close();site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));
  if(connected)Object.defineProperty(process,'connected',connected);else delete (process as any).connected;
  if(flavor===undefined)delete process.env.HYDOR_DESKTOP_FLAVOR;else process.env.HYDOR_DESKTOP_FLAVOR=flavor;
  if(owned===undefined)delete process.env.HYDOR_OWNED_BROWSER;else process.env.HYDOR_OWNED_BROWSER=owned;
+ if(nativeHost===undefined)delete process.env.HYDOR_NATIVE_HOST;else process.env.HYDOR_NATIVE_HOST=nativeHost;
  fs.rmSync(root,{recursive:true,force:true});
 }

@@ -1,0 +1,85 @@
+{
+  "status": "source-headless-task-extensions-verified-package-pending",
+  "baseCommit": "1bb0cddaf9bd54e78d7b37a9ccac0a8f76ceebb1",
+  "behavior": "Reviewed fixed copies activate in named task profiles of the canonical private headless host; ordinary web authentication and personal Browser restrictions remain.",
+  "before": {
+    "unitLog": "/tmp/hydor-check-sn2m133_/run.log",
+    "unitFailure": "Headless task browser lacked the private protocol pipe",
+    "httpProof": "/tmp/hydor-headless-extension-run-2flsyeja/proof.json",
+    "httpFailure": "Approved copy stayed pending in the live named profile"
+  },
+  "after": {
+    "affectedCheck": {
+      "log": "/tmp/hydor-check-t2mqb32k/run.log",
+      "types": true,
+      "suitesPassed": 98
+    },
+    "focusedCheck": {
+      "log": "/tmp/hydor-check-ujilcdh2/run.log",
+      "suitesPassed": 2
+    },
+    "httpProof": {
+      "exit": 0,
+      "log": "/tmp/hydor-headless-extension-run-ipudwyxr/run.log",
+      "sourceCommit": "1bb0cddaf9bd54e78d7b37a9ccac0a8f76ceebb1",
+      "fixtureSha256": "411fe1a01ed4740a611d8eb9a0554e4566e32bb3b56ac8e85fe7d0ffd6a7810b",
+      "compiledServerSha256": "0bf4cb68a68e0eb03ab5585b09b1310fa8fa31f315f54e72b266353633ceb12c",
+      "nativeProof": "/private/tmp/hydor-headless-extensions-2K4zGo/proof.json",
+      "result": {
+        "ok": true,
+        "sourceBackedScratchSupervisor": true,
+        "fullHttpBackend": true,
+        "desktopIdentity": false,
+        "readyTokenExposed": false,
+        "unauthenticatedDenied": true,
+        "normalWebSetup": true,
+        "namedProfileApprovedCode": true,
+        "noLegacyOrPersonalOnlyGrant": true,
+        "liveRevocation": true,
+        "healthyBrowserRetained": true,
+        "realKeychainUsed": false,
+        "nativeVaultProviderUnavailable": true,
+        "vaultRequestsRefused": 1,
+        "noPlaintextVaultFallback": true,
+        "generatedDataOnly": true,
+        "liveHandoff": false,
+        "serverRoot": "/Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor",
+        "compiledServerSha256": "0bf4cb68a68e0eb03ab5585b09b1310fa8fa31f315f54e72b266353633ceb12c"
+      }
+    },
+    "compiledBackendScope": "Built after runtime fix, before later documentation/tool-instruction wording; fresh matching-source package is still required."
+  },
+  "fixtureCorrections": [
+    "Wait for ready after startup messages",
+    "Use canonical native-vault host context, explicitly refusing all vault operations; no key material imported or accessed"
+  ],
+  "changedFilesSha256": {
+    "README.md": "bf6221c0d4cabf0ca07e537dab71e519b3b33bc49a2ae08c7ec59f279f424786",
+    "docs/configuration.md": "8434797f20d3ee8f22a4201494ac0e7125e16aac9b2b82b670d881c5f3967818",
+    "docs/development.md": "0ebb9c5294db44a4bdf929c726a40f4c11fddd8073974dc999e026bbd8906cf2",
+    "docs/features.md": "48f3979c28772f4ee2cbcf0ded6b02e683b1631872612fcfef99f017b9fde399",
+    "docs/guide/07-web.md": "d7ad11349f465317a839b08725904a8f8b1642164046ba152ceca9e817d86a3c",
+    "docs/guide/90-api.md": "c9fd880d9610cfbbc9c8443585d23e3b2f42e9753f49592fe163a681bd08eb3a",
+    "docs/guide/de/07-web.md": "17ac667b4f58f724a7c2e453048380f93546055071e88fe78fddff38ff2707c9",
+    "docs/guide/el/07-web.md": "37828893f9ad0c0c3c8aa52d0b32295daa477709b5b89d7cd07e10b779e19dd7",
+    "docs/guide/es/07-web.md": "c9dd5574c96424092b66ea8c47eedd2d8f33d4026d31efa0d302d9b56022215b",
+    "docs/guide/fr/07-web.md": "7497f3aa9b63b74677838d8e112bcc04f4478e0b948b70c3c2709b3fa3897751",
+    "docs/guide/ja/07-web.md": "cab9bf480248fe018d53a2b5bf4f0a0886b265da368e1e9ad792bcb18b3b110c",
+    "docs/guide/pt/07-web.md": "aebabc3c9cc39d47fc1c0c397c23d6a5abb692de7d07f0ad6cd27639d007e80c",
+    "docs/guide/zh/07-web.md": "636b120618567db21125e2ecf4938d0c10af6d2dceee52c754e1ff49e3baf993",
+    "server/browser/owned-task-profile-browser-test.ts": "9e78ce4a158403c1726eddee6c007e9fef917abd79f4155f6ce83fa9541456eb",
+    "server/browser/session.ts": "3afc96ac01b88ee6132cd109ad0680a641659536fa3ec1ff721eadc8d678f333",
+    "server/browser/tools.ts": "bb1284cf531b45bb856cd6ad6518e56f5ccd1e32da4a3e28e12a5447b7675bee",
+    "server/browser/owned-headless-task-profile-browser-test.ts": "2a40ee27581af4feb666b2c523fbbc1e400c3e5515b0adbd56b976afcd46edaf",
+    "tauri-client/tests/headless-task-extensions.mjs": "411fe1a01ed4740a611d8eb9a0554e4566e32bb3b56ac8e85fe7d0ffd6a7810b"
+  },
+  "limitations": [
+    "Unit workflow mocks the ownership boundary; full HTTP fixture uses the actual supervisor and ordinary setup/authentication.",
+    "Source-backed generated fixture is not packaged or visible UI acceptance.",
+    "No real Keychain access, unlocked connection acceptance, data copy or handoff.",
+    "Full parity, physical-device QA and recovery-backed idle installation remain open."
+  ],
+  "signedInstalledAppChanged": false,
+  "realDataUsed": false,
+  "liveHandoffPerformed": false
+}

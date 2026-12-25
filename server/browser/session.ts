@@ -14,6 +14,7 @@ import { BROWSING_KEY, BROWSING_PROFILE, DESKTOP_CHROME, type BrowserAsk, type B
 import type { AgentPointer, PointerAct, Way } from '../../shared/pointer.ts';
 import { HttpError } from '../auth.ts';
 import { config } from '../config.ts';
+import {nativeVaultHost} from '../desktop.ts';
 import type { Deps } from '../features/types.ts';
 import { addNote, notesOf, updateNote } from '../notes.ts';
 import { Cdp, CdpSession } from './cdp.ts';
@@ -164,7 +165,7 @@ export class Chromium {
     // The desktop app's own browser keeps its profiles itself (in its own folder): no folder here.
     const own = chrome.path === DESKTOP_CHROME;
     const personal = profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri';
-    const managedTask = !!profile&&profile!==BROWSING_PROFILE&&!!deps&&process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&process.env.HYDOR_OWNED_BROWSER==='streamed'&&process.connected===true;
+    const managedTask = !!profile&&profile!==BROWSING_PROFILE&&!!deps&&process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&(process.env.HYDOR_OWNED_BROWSER==='streamed'||nativeVaultHost)&&process.connected===true;
     const reviewedTask = managedTask&&!chrome.shell;
     if(managedTask&&own)throw new Error('Tauri task profiles require an owned Chromium executable');
     if(managedTask&&chrome.shell&&(await ownedExtensionReviews(deps!.db).eligible('agents')).length)throw new Error('Reviewed task extensions require a full Chromium browser');

@@ -1807,7 +1807,7 @@ To bring in a file instead, press **From a file** and choose a bookmarks file ex
 
 Hydor checks the signatures of downloaded CRX2 and CRX3 packages before installing them. An invalid signature, changed download or damaged package leaves the previous extension in place. A folder you load yourself is local source code, not a signed store package.
 
-In the Tauri preview, saved extension entries and preferences are kept, but old switches do not grant execution. In **Extensions**, choose **Review access**, inspect the requested permissions and choose **Approve copy**. Select **Also in agents’ browsers** in that review to include named task profiles. Only the fixed copy you reviewed runs; source-folder edits need another review. A personal-only review removes task permission while keeping the saved task preference. Switching task access off unloads the copy from running task profiles and keeps its consent for later. Turning the extension off or removing it withdraws approval everywhere. When a browser profile closes, Hydor gives it time to save its state. A stuck browser or a security failure can still require an immediate stop.
+In the Tauri preview, saved extension entries and preferences are kept, but old switches do not grant execution. In **Extensions**, choose **Review access**, inspect the requested permissions and choose **Approve copy**. Select **Also in agents’ browsers** in that review to include named task profiles. Only the fixed copy you reviewed runs; source-folder edits need another review. A personal-only review removes task permission while keeping the saved task preference. Switching task access off unloads the copy from running task profiles and keeps its consent for later. Turning the extension off or removing it withdraws approval everywhere. When a browser profile closes, Hydor gives it time to save its state. A stuck browser or a security failure can still require an immediate stop. Approved task copies also run when the standalone server has no desktop window. Web clients still sign in normally; this does not open your personal Browser or unlock the vault.
 
 Task extensions require a full Chromium browser with its sandbox and use your existing named profile folder. Fresh browsers and private tabs stay excluded. Activation in your personal Browser still waits while handed-over agent tabs are open. Review tokens expire after five minutes. Streamed browsing opens popup pages in a tab; badges and remaining compatibility checks are still being completed.
 
@@ -2228,3 +2228,5 @@ Panels in Browser and Files open without a slide while the app is hidden, so the
 - “Open this session’s browser so I can take over and choose a file myself; wait until I hand it back.”
 
 - "How do I approve an extension for named task profiles?"
+
+- "Do approved task extensions also work when the server has no desktop window?"
