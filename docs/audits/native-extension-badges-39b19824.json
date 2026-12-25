@@ -1,0 +1,268 @@
+{
+  "status": "matching-package-and-scoped-browser-acceptance-passed",
+  "packageSourceCommit": "39b198241b15965f8c7468193969324edc6133b4",
+  "package": {
+    "sourceCommit": "39b198241b15965f8c7468193969324edc6133b4",
+    "sourceArchiveSha256": "159043d924f0fa3853f4c4a17cb09282c937a666d6b818f9e0fdab77588921dd",
+    "criticalHashes": 16,
+    "sourceFilesMatched": 7519,
+    "macMetadataFiles": 7519,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 636,
+    "agentToolFilesMatched": 36,
+    "productionReact": true,
+    "strictSignature": true,
+    "browserRegistrationMatched": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "packageLaunched": false,
+    "liveHandoffPerformed": false
+  },
+  "nativeCases": [
+    {
+      "name": "package",
+      "exit": 0,
+      "proof": null
+    },
+    {
+      "name": "headless-http",
+      "exit": 0,
+      "proof": "/private/tmp/hydor-headless-extensions-7iYDAP/proof.json"
+    },
+    {
+      "name": "workspace",
+      "exit": 0,
+      "proof": "/private/tmp/hydor-native-workspace-tjzU5e/proof.json"
+    },
+    {
+      "name": "personal",
+      "exit": 0,
+      "proof": "/private/tmp/hydor-native-personal-Z4IWx6/proof.json"
+    },
+    {
+      "name": "file-choices",
+      "exit": 0,
+      "proof": "/private/tmp/hydor-native-files-Mlgcg5/proof.json"
+    },
+    {
+      "name": "files",
+      "exit": 0,
+      "proof": null
+    },
+    {
+      "name": "incoming-links",
+      "exit": 0,
+      "proof": "/private/tmp/hydor-native-links-xirSEM/proof.json"
+    }
+  ],
+  "badges": {
+    "extensionBadgeUI": true,
+    "extensionBadgePerTab": true,
+    "extensionBadgeTitle": true,
+    "extensionBadgePrivateCleared": true,
+    "extensionBadgeDisabledCleared": true,
+    "extensionBadgeReadNoTab": true
+  },
+  "nativeBadgeDiagnostics": {
+    "requests": [
+      {
+        "address": "http://127.0.0.1:55469/a?extension-ui",
+        "at": 1798218732328,
+        "rendered": "G",
+        "status": 200,
+        "text": "G",
+        "title": "Generated extension action"
+      },
+      {
+        "address": "http://127.0.0.1:55469/a?extension-ui",
+        "at": 1798218732344,
+        "rendered": "G",
+        "status": 200,
+        "text": "G",
+        "title": "Generated extension action"
+      },
+      {
+        "address": "http://127.0.0.1:55469/a?extension-ui",
+        "at": 1798218732575,
+        "rendered": "G",
+        "status": 200,
+        "text": "ACT",
+        "title": "Generated badge ACT"
+      },
+      {
+        "address": "http://127.0.0.1:55469/submitted",
+        "at": 1798218732608,
+        "status": 200,
+        "text": "G",
+        "title": "Generated extension action"
+      },
+      {
+        "address": "http://127.0.0.1:55469/a?extension-ui",
+        "at": 1798218732707,
+        "status": 200,
+        "text": "ACT",
+        "title": "Generated badge ACT"
+      },
+      {
+        "address": "http://127.0.0.1:55469/a?badge-private",
+        "at": 1798218732973,
+        "error": "The selected browser page changed",
+        "status": 409
+      },
+      {
+        "address": "http://127.0.0.1:55469/a?extension-ui",
+        "at": 1798218733037,
+        "status": 200,
+        "text": "ACT",
+        "title": "Generated badge ACT"
+      }
+    ],
+    "snapshots": [
+      {
+        "active": {
+          "id": "FB6D53BDA80A2F77A91AE5D5D0B3EFF2",
+          "loadedAt": 1798218729572,
+          "url": "http://127.0.0.1:55469/submitted"
+        },
+        "address": "http://127.0.0.1:55469/submitted",
+        "at": 1798218732682,
+        "label": "badge peer",
+        "rendered": "G",
+        "title": "Generated extension action",
+        "visibility": "hidden"
+      },
+      {
+        "active": {
+          "id": "0A597D1465C88085D8ABA61C1F366078",
+          "loadedAt": 1798218732199,
+          "url": "http://127.0.0.1:55469/a?extension-ui"
+        },
+        "address": "http://127.0.0.1:55469/a?extension-ui",
+        "at": 1798218732789,
+        "label": "badge action",
+        "rendered": "ACT",
+        "title": "Generated badge ACT",
+        "visibility": "hidden"
+      },
+      {
+        "active": {
+          "id": "0A597D1465C88085D8ABA61C1F366078",
+          "loadedAt": 1798218732199,
+          "url": "http://127.0.0.1:55469/a?extension-ui"
+        },
+        "address": "http://127.0.0.1:55469/a?extension-ui",
+        "at": 1798218733081,
+        "label": "normal badge after private",
+        "rendered": "ACT",
+        "title": "Generated badge ACT",
+        "visibility": "hidden"
+      },
+      {
+        "active": {
+          "id": "0A597D1465C88085D8ABA61C1F366078",
+          "loadedAt": 1798218732199,
+          "url": "http://127.0.0.1:55469/a?extension-ui"
+        },
+        "address": "http://127.0.0.1:55469/a?extension-ui",
+        "at": 1798218733396,
+        "label": "badge disabled",
+        "visibility": "hidden"
+      }
+    ]
+  },
+  "linux": {
+    "sourceCommit": "39b198241b15965f8c7468193969324edc6133b4",
+    "checkExit": 0,
+    "guest": {
+      "sourceCommit": "39b198241b15965f8c7468193969324edc6133b4",
+      "diagnosticOnly": false,
+      "sourceModified": false,
+      "exit": 0,
+      "testsRequested": [
+        "server/browser/",
+        "web/src/features/browser/",
+        "server/guide/guide-test.ts",
+        "server/find/find-test.ts",
+        "server/language/language-test.ts",
+        "server/fork-release-policy-test.ts",
+        "server/tauri-updates-test.ts"
+      ],
+      "hostFilesystemMounts": false,
+      "ipDefaultRouteAbsent": true,
+      "unixBrokerIsolationNotInferredFromRouting": true,
+      "userId": 1000,
+      "realDataCopied": false,
+      "node": "v22.23.4",
+      "log": "/tmp/hydor-qa-disk/bgs-idopvpzw/run.log",
+      "suiteCounts": {
+        "passed": 145,
+        "total": 145
+      },
+      "prescribedExclusions": [],
+      "headlessHttp": {
+        "ok": true,
+        "sourceBackedScratchSupervisor": true,
+        "fullHttpBackend": true,
+        "desktopIdentity": false,
+        "readyTokenExposed": false,
+        "unauthenticatedDenied": true,
+        "normalWebSetup": true,
+        "namedProfileApprovedCode": true,
+        "noLegacyOrPersonalOnlyGrant": true,
+        "liveRevocation": true,
+        "healthyBrowserRetained": true,
+        "realKeychainUsed": false,
+        "nativeVaultProviderUnavailable": true,
+        "vaultRequestsRefused": 1,
+        "noPlaintextVaultFallback": true,
+        "generatedDataOnly": true,
+        "liveHandoff": false,
+        "serverRoot": "/opt/hydor-linux/source-browser-39b19824",
+        "compiledServerSha256": "e359ef3a8f5ffb88f7153077960ae0ff305c14afa8af132dbdce38b88fa842fc"
+      }
+    },
+    "sourceBundleSha256": "e93dd48325549558eec24ae82a5a138f74edf0a010effee19615724317973f10",
+    "driverRestored": true,
+    "ownedVMStopped": true,
+    "fullSuite": false,
+    "realDataUsed": false,
+    "hostRoot": "/tmp/hydor-badge-linux-host-wp46u8ky"
+  },
+  "independentVmStopped": true,
+  "linuxEvidenceFiles": 9,
+  "nativeArchive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/extension-badges-39b19824",
+  "nativeEvidenceFiles": 18,
+  "headlessHttpScope": "Source-matched CJS supervisor with packaged Node/server; no native headless vault acceptance.",
+  "previousFullLinuxBaseline": {
+    "commit": "bbaaa4e26fafb2d28d1a50d60bc081136167839c",
+    "defaultSuites": 812,
+    "sameSourceAsNewCandidate": false
+  },
+  "fixtureCorrection": {
+    "before": "/private/tmp/hydor-native-personal-UjZKIx/proof.json",
+    "after": "/private/tmp/hydor-native-personal-8I2vKZ/proof.json",
+    "reason": "The prior raw API tab selection could accept an already rendered global badge without proving React observed the peer selection. The fixture now clicks the actual tab row and waits for selected row, backend active tab and address acknowledgement. Getter and DOM observations are recorded without changing replies. No product timeout, visibility or permission was relaxed."
+  },
+  "remainingGates": [
+    "Remaining browser operations and visible/physical Mac acceptance",
+    "Physical iPad, Stage Manager, external display, PWA and real-provider acceptance",
+    "Complete human recovery import, cold backup and freshly idle handoff",
+    "Distribution and separately scoped source/native audit acceptance"
+  ],
+  "signedInstalledAppChanged": false,
+  "realDataCopied": false,
+  "realKeychainUsed": false,
+  "liveHandoffPerformed": false,
+  "releasePublished": false
+}
