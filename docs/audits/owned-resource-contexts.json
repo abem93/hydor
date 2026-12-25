@@ -1,0 +1,31 @@
+{
+  "base": "529c9e49e25a27f37b48f53f28aa9e44fe39e72c",
+  "scope": "Internal hidden-target context capabilities; application filtering remains disabled pending dispatcher and document-effect integration.",
+  "source_sha256": {
+    "server/browser/owned-resource-targets.ts": "ab9e579337e30d47f49fcaf050f40ab353db73d3acc3ecfd8704754cf160ad24",
+    "server/browser/owned-resource-targets-test.ts": "cf68cf4d75a69396311fdb864e22583530b5c157d5f023484eb6b7f7b4f423b9",
+    "server/browser/owned-resource-targets-chromium-test.ts": "c1127c96c17d3037cf5ece7767185272bf8dd7e7dfc97f7fc16fa665886f33a3"
+  },
+  "checks": {
+    "prescribed_command": "python3 -B /tmp/hydor-upstream-isolated-npm.py run check -- --jobs=2 server/browser/owned-resource-targets-test.ts server/browser/owned-resource-targets-chromium-test.ts server/browser/owned-resource-transfer-chromium-test.ts",
+    "passing_log": "/tmp/hydor-check-j1q0ur9i/run.log",
+    "result": "Types and all three test scripts passed."
+  },
+  "proved": [
+    "Exact private target/context identity is checked before script guard and debugger resume.",
+    "Unrecognized capability handles are rejected without creating a target.",
+    "Normal and private helpers share the existing global admission bound.",
+    "Revocation during target creation closes the allocated target without resuming it.",
+    "Revocation blocks subsequent commands and closes only the associated helpers.",
+    "A generated real Chromium private-context cookie is reused by another private helper and absent from normal transfers; normal cookies are absent from private transfers.",
+    "The exact private helper disappears before native private-context disposal; normal transfers still work afterward."
+  ],
+  "test_correction": "The initial private-target assertion counted unrelated browser extension workers. The passing test checks the exact generated helper identity and waits boundedly for native target disappearance.",
+  "not_proved": [
+    "Production helper lease wiring and guard-first filtering dispatcher.",
+    "Normal and private full cosmetics/scriptlet/procedural filtering parity.",
+    "A rebuilt native package matching these source changes.",
+    "Installed application, real credentials, live reviews, or handoff."
+  ],
+  "isolation": "Generated local HTTP fixtures, private HOME/DATA_DIR/CLAUDE_CONFIG_DIR/CODEX_HOME/TMPDIR and scratch browser profiles; no installed application or user data copied."
+}

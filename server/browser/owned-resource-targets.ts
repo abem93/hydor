@@ -1,6 +1,10 @@
 import type {Cdp, CdpSession} from './cdp.ts';
 import type {ResourceTarget} from './owned-resource-request.ts';
+declare const contextBrand: unique symbol;
+export interface ResourceContext {readonly [contextBrand]: true}
+interface ContextState {id: string; current: () => boolean; active: boolean}
 interface Lease {
+  context?: ContextState;
   target: string;
   session?: CdpSession;
   ready: Promise<CdpSession>;
@@ -10,8 +14,9 @@ interface Lease {
   closing?: Promise<void>;
   listeners: Set<() => void>;
 }
-/** Internal blank targets share the owned normal context; none is adopted into the tab list. */
+/** Internal blank targets use only host-owned contexts; none is adopted into the tab list. */
 export class OwnedResourceTargets {
+  private contexts = new WeakMap<ResourceContext, ContextState>();
   private targets = new Map<string, Lease>();
   private sessions = new Map<string, Lease>();
   private retired = new Set<string>();
@@ -22,6 +27,21 @@ export class OwnedResourceTargets {
   private closed = false;
   constructor(private cdp: Cdp, private fatal: (error: Error) => void, private limit = 12, private attachMs = 5000) {
     if (!Number.isInteger(limit) || limit < 1 || limit > 12 || !Number.isFinite(attachMs) || attachMs < 1 || attachMs > 10_000) throw new Error('Invalid download target limits');
+  }
+  context(id: string, current: () => boolean): ResourceContext {
+    if (this.closed || typeof id !== 'string' || !id || !current()) throw new Error('The helper context is unavailable');
+    const context = Object.freeze({}) as ResourceContext;
+    this.contexts.set(context, {id, current, active: true});
+    return context;
+  }
+  private live(context?: ContextState) {try {return !this.closed && (!context || (context.active && context.current()));} catch {return false;}}
+  async disposeContext(context: ResourceContext): Promise<void> {
+    const state = this.contexts.get(context);
+    if (!state) throw new Error('Unknown helper context');
+    state.active = false;
+    // Include creations already in flight; queued creations observe the revoked handle before allocation.
+    await this.turn;
+    await Promise.all([...this.targets.values()].filter(lease => lease.context === state).map(lease => this.close(lease)));
   }
   ownsSession(id?: string): boolean {return !!id && this.sessions.has(id);}
   private stop(error: Error) {if (!this.closed) {this.shutdown(error); this.fatal(error);}}
@@ -49,22 +69,24 @@ export class OwnedResourceTargets {
     })();
     return lease.closing;
   }
-  open(): Promise<ResourceTarget> {
-    if (this.closed) return Promise.reject(new Error('The download browser has closed'));
+  open(context?: ResourceContext): Promise<ResourceTarget> {
+    const state = context ? this.contexts.get(context) : undefined;
+    if (context && !state) return Promise.reject(new Error('Unknown helper context'));
+    if (!this.live(state)) return Promise.reject(new Error('The helper context has closed'));
     if (this.reserved >= this.limit) return Promise.reject(new Error('Too many download requests are open'));
     this.reserved++;
     const create = async (): Promise<ResourceTarget> => {
-      if (this.closed) {this.reserved--; throw new Error('The download browser has closed');}
+      if (!this.live(state)) {this.reserved--; throw new Error('The helper context has closed');}
       let lease: Lease | undefined;
       this.registration = new Promise(resolve => {this.registered = resolve;});
       try {
-        const info = await this.cdp.send('Target.createTarget', {url: 'about:blank', background: true, hidden: true}, undefined, 5000);
+        const info = await this.cdp.send('Target.createTarget', {url: 'about:blank', background: true, hidden: true, ...(state ? {browserContextId: state.id} : {})}, undefined, 5000);
         if (this.closed) throw new Error('The download browser has closed');
         if (typeof info.targetId !== 'string' || !info.targetId || this.targets.has(info.targetId)) throw new Error('Invalid download target identity');
         let resolve!: Lease['resolve'], reject!: Lease['reject'];
         const ready = new Promise<CdpSession>((yes, no) => {resolve = yes; reject = no;});
         void ready.catch(() => {});
-        lease = {target: info.targetId, ready, resolve, reject, closed: false, listeners: new Set()};
+        lease = {target: info.targetId, context: state, ready, resolve, reject, closed: false, listeners: new Set()};
         this.targets.set(lease.target, lease);
       } catch (error) {
         // An unanswered creation could have allocated an unknown page. Close the owned browser.
@@ -76,10 +98,11 @@ export class OwnedResourceTargets {
       }
       let timer: ReturnType<typeof setTimeout> | undefined;
       try {
+        if (!this.live(state)) throw new Error('The helper context has closed');
         const waiting = new Promise<never>((_, reject) => {timer = setTimeout(() => reject(new Error('The download target did not attach')), this.attachMs);});
         const session = await Promise.race([lease.ready, waiting]);
-        if (lease.closed || this.closed) throw new Error('The download browser has closed');
-        const check = () => {if (lease!.closed || this.closed) throw new Error('The download target has closed');};
+        if (lease.closed || !this.live(state)) throw new Error('The helper context has closed');
+        const check = () => {if (lease!.closed || !this.live(state)) throw new Error('The download target has closed');};
         return {
           send: (method, params, ms) => {check(); return session.send(method, params, ms);},
           on: (method, fn) => {check(); return session.on(method, fn);},
@@ -103,10 +126,16 @@ export class OwnedResourceTargets {
     if (lease.session) {this.stop(new Error('A download target attached twice')); return true;}
     lease.session = session; this.sessions.set(session.id, lease);
     try {
+      if (lease.context) {
+        const {targetInfo} = await this.cdp.send('Target.getTargetInfo', {targetId: target}, undefined, 5000);
+        if (targetInfo?.targetId !== target || targetInfo?.browserContextId !== lease.context.id) throw new Error('The helper context identity changed');
+      }
+      if (lease.closed || !this.live(lease.context)) throw new Error('The helper context has closed');
       await session.send('Emulation.setScriptExecutionDisabled', {value: true});
-      if (lease.closed || this.closed) return true;
+      if (lease.closed || !this.live(lease.context)) throw new Error('The helper context has closed');
       await session.send('Runtime.runIfWaitingForDebugger');
-      if (!lease.closed && !this.closed) lease.resolve(session);
+      if (lease.closed || !this.live(lease.context)) throw new Error('The helper context has closed');
+      lease.resolve(session);
     } catch (error) {lease.reject(error as Error); await this.close(lease).catch(() => {});}
     return true;
   }
