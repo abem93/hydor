@@ -1,15 +1,19 @@
-// Real identity/Chrome API proof; application ownership and runtime loading are not enabled here.
+// Generated Chromium/resource/runtime proof; application tab ownership and live-profile integration remain separate.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import http from 'node:http';
 import {once} from 'node:events';
-import {APP_ROOT} from '../config.ts';
 import {CdpSession} from './cdp.ts';
 import {pickRunnableChrome} from './chrome.ts';
 import {launchOwnedBrowser} from './owned-engine.ts';
 import {OwnedFilterDocuments, type PendingFilterStyle} from './owned-filter-documents.ts';
+import {bundledFilterHelper} from './owned-filter-resource.ts';
+import {OwnedExtensionRuntime} from './owned-extension-runtime.ts';
+import {OwnedExtensionReviews, type ReviewSource} from './owned-extension-reviews.ts';
+import {OwnedExtensionSnapshots} from './owned-extension-snapshots.ts';
+import {openDb} from '../db.ts';
 
 assert(process.env.HYDOR_ISOLATED==='1'&&process.env.DATA_DIR?.startsWith('/tmp/'));
 const proofRoot=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-identity-proof-'));
@@ -20,13 +24,47 @@ const site=http.createServer((req,res)=>{
   res.end('<!doctype html><html><head><script>window.generatedEarlyIdentityStyled=getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready";</script><style>#fixture{display:block!important}</style></head><body><div id="fixture" style="display:block!important">Generated frame</div>'+children+'</body></html>');
 });
 site.listen(0,'127.0.0.1');await once(site,'listening');const origin='http://127.0.0.1:'+(site.address()as import('node:net').AddressInfo).port;
-let launched:Awaited<ReturnType<typeof launchOwnedBrowser>>|undefined;
+let launched:Awaited<ReturnType<typeof launchOwnedBrowser>>|undefined,reviewDb:ReturnType<typeof openDb>|undefined,reviewRoot:string|undefined;
 const controllers:OwnedFilterDocuments[]=[],controllerFailures:string[]=[];
 try{
-  const chrome=pickRunnableChrome('');assert(chrome);launched=await launchOwnedBrowser(chrome,{profile:'filter-identity-test',headless:true,extensionDebugging:true});
-  assert(launched.cdp&&launched.wsUrl===''&&launched.proc.spawnargs.includes('--use-mock-keychain')&&!launched.proc.spawnargs.includes('--no-sandbox'));
-  const cdp=launched.cdp;proof.browser=await cdp.send('Browser.getVersion');
-  const loaded=await cdp.send('Extensions.loadUnpacked',{path:path.join(APP_ROOT,'desktop/filter-helper'),enableInIncognito:true});
+  const chrome=pickRunnableChrome('');assert(chrome);const resource=bundledFilterHelper(),runtimeFailures:string[]=[];
+  reviewRoot=fs.mkdtempSync(path.join(process.env.DATA_DIR!,'filter-reviewed-'));reviewDb=openDb(path.join(reviewRoot,'reviews.db'));
+  const sources:ReviewSource[]=[],reviews=new OwnedExtensionReviews(reviewDb,new OwnedExtensionSnapshots(path.join(reviewRoot,'snapshots')),()=>sources);
+  let currentRuntime:OwnedExtensionRuntime|undefined;
+  proof.helperRuntimeRestarts=[];
+  for(let run=0;run<2;run++){
+    launched=await launchOwnedBrowser(chrome,{profile:'filter-identity-test',headless:true,extensionDebugging:true});
+    assert(launched.cdp&&launched.wsUrl===''&&launched.proc.spawnargs.includes('--use-mock-keychain')&&!launched.proc.spawnargs.includes('--no-sandbox'));
+    const current=launched.cdp,before=await current.send('Extensions.getExtensions');
+    const runtime=new OwnedExtensionRuntime(current,reviews,async()=>{runtimeFailures.push('Runtime requested owned-browser shutdown');await current.send('Browser.close').catch(()=>{});},'browsing',resource);
+    currentRuntime=runtime;await runtime.sync();await runtime.sync();assert(!runtime.approved(resource.id));assert.equal(runtime.runtimeId(resource.id),undefined);
+    const state=await current.send('Extensions.getExtensions');assert.equal(state.extensions.length,1);assert.equal(state.extensions[0].id,resource.id);assert.equal(state.extensions[0].path,resource.dir);assert.equal(state.extensions[0].enabled,true);
+    const recovered=new OwnedExtensionRuntime(current,reviews,async()=>{runtimeFailures.push('Recreated runtime requested shutdown');await current.send('Browser.close').catch(()=>{});},'browsing',resource);await recovered.sync();
+    proof.helperRuntimeRestarts.push({run,initialHelpers:before.extensions.filter((e:any)=>e.id===resource.id).length,verifiedHelpers:state.extensions.length,runtimeRecreated:true});
+    if(run===0){const process=launched.proc,stopped=process.exitCode!==null||process.signalCode!==null?Promise.resolve():once(process,'exit');await current.send('Browser.close',{},undefined,1000);const timer=setTimeout(()=>process.kill('SIGKILL'),5000);await stopped;clearTimeout(timer);launched=undefined;}
+  }
+  assert(launched?.cdp);const cdp=launched.cdp;proof.browser=await cdp.send('Browser.getVersion');
+  assert.deepEqual(runtimeFailures,[]);proof.fixedHelperRuntimeAndRestart=true;proof.userExtensionApprovals='Actual generated review records with explicit approval; no real accounts or profiles';
+  const generatedExtension=path.join(reviewRoot,'extension');fs.mkdirSync(generatedExtension,{mode:0o700});
+  fs.writeFileSync(path.join(generatedExtension,'manifest.json'),JSON.stringify({manifest_version:3,name:'Generated reviewed peer',version:'1.0'}));
+  const source:ReviewSource={id:'a'.repeat(32),dir:generatedExtension,source:'folder',name:'Generated reviewed peer',version:'1.0',enabled:true,agents:false};sources.push(source);
+  const proposal=await reviews.prepare(source.id);await reviews.approve(proposal.token,false);assert(currentRuntime);await currentRuntime.sync();
+  const userId=currentRuntime.runtimeId(source.id);assert(userId&&userId!==resource.id);assert(currentRuntime.approved(userId));assert(!currentRuntime.approved(resource.id));
+  const together=await cdp.send('Extensions.getExtensions');assert.equal(together.extensions.length,2);assert(together.extensions.some((entry:any)=>entry.id===resource.id&&entry.enabled));
+  const userTarget=await cdp.send('Target.createTarget',{url:'chrome-extension://'+userId+'/manifest.json',background:true,hidden:true});
+  try{
+    const attached=await cdp.send('Target.attachToTarget',{targetId:userTarget.targetId,flatten:true});const userSession=new CdpSession(cdp,attached.sessionId);await userSession.send('Emulation.setScriptExecutionDisabled',{value:true});
+    let confirmed=false;
+    for(let i=0;i<100;i++){
+      const result=await userSession.send('Runtime.evaluate',{expression:'new Promise(resolve=>chrome.extension.isAllowedIncognitoAccess(resolve))',awaitPromise:true,returnByValue:true});
+      if(!result.exceptionDetails&&typeof result.result?.value==='boolean'){assert.equal(result.result.value,false);confirmed=true;break;}await new Promise(resolve=>setTimeout(resolve,10));
+    }
+    assert(confirmed,'Actual reviewed user extension private-access denial was confirmed');
+  }finally{await cdp.send('Target.closeTarget',{targetId:userTarget.targetId});}
+  proof.reviewedUserExtensionCoexists=true;proof.userExtensionPrivateAccessDenied=true;
+  await reviews.revoke(source.id);await currentRuntime.sync();assert(!currentRuntime.approved(userId));
+  const afterRevoke=await cdp.send('Extensions.getExtensions');assert.equal(afterRevoke.extensions.length,1);assert.equal(afterRevoke.extensions[0].id,resource.id);proof.userRevocationPreservesBuiltIn=true;
+  const loaded={id:resource.id};
   const extensionOrigin='chrome-extension://'+loaded.id;
   const helper=async(context?:string)=>{
     const page=await cdp.send('Target.createTarget',{url:extensionOrigin+'/helper.html',background:true,hidden:true,...(context?{browserContextId:context}:{})});
@@ -125,4 +163,4 @@ try{
   fs.writeFileSync(path.join(proofRoot,'proof.json'),JSON.stringify(proof,null,2));console.log('Proof: '+path.join(proofRoot,'proof.json'));
   console.log('PASS actual document identity: immutable browser document IDs, identical frame URLs, isolated nonce, denied content lookup, reload non-retargeting, split private metadata, hidden script-disabled helpers and document-bound USER CSS before earliest inline. Application integration remains separate.');
 }catch(error){proof.error=String(error);fs.writeFileSync(path.join(proofRoot,'proof.json'),JSON.stringify(proof,null,2));console.log('Proof: '+path.join(proofRoot,'proof.json'));console.log('Identity proof: '+JSON.stringify(proof));throw error;}
-finally{await Promise.allSettled(controllers.map(controller=>controller.close()));if(launched){const p=launched.proc,stopped=p.exitCode!==null||p.signalCode!==null?Promise.resolve():once(p,'exit');await launched.cdp?.send('Browser.close',{},undefined,1000).catch(()=>{});const t=setTimeout(()=>p.kill('SIGKILL'),5000);await stopped;clearTimeout(t);}site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));}
+finally{await Promise.allSettled(controllers.map(controller=>controller.close()));if(launched){const p=launched.proc,stopped=p.exitCode!==null||p.signalCode!==null?Promise.resolve():once(p,'exit');await launched.cdp?.send('Browser.close',{},undefined,1000).catch(()=>{});const t=setTimeout(()=>p.kill('SIGKILL'),5000);await stopped;clearTimeout(t);}reviewDb?.close();if(reviewRoot)fs.rmSync(reviewRoot,{recursive:true,force:true});site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));}

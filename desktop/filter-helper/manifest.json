@@ -2,17 +2,34 @@
   "manifest_version": 3,
   "name": "Hydor browser filters",
   "version": "1.0.0",
-  "permissions": ["scripting"],
-  "host_permissions": ["http://*/*", "https://*/*"],
+  "permissions": [
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
   "incognito": "split",
-  "background": {"service_worker": "worker.js"},
-  "content_scripts": [{
-    "matches": ["http://*/*", "https://*/*"],
-    "js": ["frame.js"],
-    "all_frames": true,
-    "run_at": "document_start",
-    "match_about_blank": true,
-    "match_origin_as_fallback": true
-  }],
-  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"}
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "frame.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtx7i2MZqPAO9bSrUVEqU1fOsXahNfxGlF4116DE2soZG0w//uSIwXrgI6ENq2rR3xyCNM/FjFOF33tyoh9zgnkI24F9sdUHTEmyAYjNs7lGdDyYm1O7VFo5e+H5PD1jKHtP6Z2OqA3cYm3dpBSBtHTi0nzPywKY/o9ArZqQm9nEU2XT5MZz3DaUu9c+y9Qe21Jf3RepF+/jHMfVCFYmWV6ErgS+6YMVdWU6xTBPn9L5dFo2AhlyWDvqZEEXPAk5dFDqLq1o8Ug78Q6iFjWDrcDCy8DaF8Y08d8d+nmhuI710SzBSreR9bbDf5nH5G9bFsyHsxh1xDMx4yMKxo/J4pQIDAQAB"
 }
