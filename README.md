@@ -627,7 +627,7 @@ Downloaded browser extension packages are authenticated before installation. Inv
 
 The Tauri preview preserves extension records and choices but does not auto-load their folders from legacy enabled or agent flags. Explicit new-engine review and runtime controls remain a release gate.
 
-The Tauri development candidate supports explicit permission review of fixed extension copies in Personal Browser and named task profiles. In the review, choose **Also in agents’ browsers** to grant task access. Saved legacy switches alone do not grant execution. Task profiles retain their existing directories, proxy policy and sign-ins; fresh browsers and private tabs stay excluded. Running profiles unload a copy when task access is withdrawn. Streamed popup and Options workflows are verified with generated data; badges, packaged task-review UI and physical/provider acceptance remain release gates.
+The Tauri development candidate supports explicit permission review of fixed extension copies in Personal Browser and named task profiles. In the review, choose **Also in agents’ browsers** to grant task access. Saved legacy switches alone do not grant execution. Task profiles retain their existing directories, proxy policy and sign-ins; fresh browsers and private tabs stay excluded. Running profiles unload a copy when task access is withdrawn. Normal profile shutdown now allows Chromium to finish saving state; security failures still stop it immediately. Streamed popup and Options workflows are verified with generated data; badges, packaged task-review UI and physical/provider acceptance remain release gates.
 
 On narrow session panes, Options can show its sliders icon while the context meter stays separate. Action controls wrap so Send and Stop remain usable.
 

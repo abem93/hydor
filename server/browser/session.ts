@@ -97,6 +97,8 @@ function extensionsOf(profile: string): { id: string; path: string }[] {
 export class Chromium {
   private resourceTargets?: OwnedResourceTargets;
   private profileRemoved: Promise<void> = Promise.resolve();
+  private closing?:Promise<void>;
+  private gracefulClose=false;
   private extensionRuntime?:OwnedExtensionRuntime;
   private extensionScope?:'browsing'|'agents';
   private extensionActions?:OwnedExtensionActions;
@@ -223,7 +225,7 @@ export class Chromium {
       await c.init();
       if((personal||reviewedTask)&&deps&&process.connected===true){
         c.extensionScope=reviewedTask?'agents':'browsing';
-        c.extensionRuntime=new OwnedExtensionRuntime(c.cdp,ownedExtensionReviews(deps.db),()=>c.close(),c.extensionScope);
+        c.extensionRuntime=new OwnedExtensionRuntime(c.cdp,ownedExtensionReviews(deps.db),()=>c.close(true),c.extensionScope);
         if(personal)c.extensionActions=new OwnedExtensionActions(c.cdp,tab=>{
           const actual=c.tabs.get(tab.targetId);if(actual!==tab)return false;
           const owner=ownerOf(actual);return c.ownedZoom&&!c.closed&&!owner.closed&&owner.key===BROWSING_KEY&&owner.driver==='user'&&owner.active===actual&&owner.chromium===c;
@@ -650,22 +652,33 @@ export class Chromium {
     });
   }
 
-  async close() {
-    if (this.closed) {
+  async close(force=false) {
+    if(this.closed&&!force&&!this.closing){
       await this.stopped;
       await this.profileRemoved;
       return;
     }
-    try {
-      await this.cdp.send('Browser.close', {}, undefined, 5000);
-    } catch {}
-    await sleep(300);
-    try {
-      this.proc.kill('SIGKILL');
-    } catch {}
-    this.gone();
-    await this.stopped;
-    await this.profileRemoved;
+    if(force){
+      this.gracefulClose=false;
+      this.gone();
+      try{this.proc.kill('SIGKILL');}catch{}
+    }
+    if(!this.closing)this.closing=(async()=>{
+      if(!this.closed){
+        this.gracefulClose=true;
+        try{await this.cdp.send('Browser.close',{},undefined,5000);}catch{}
+      }
+      let timer:ReturnType<typeof setTimeout>|undefined;
+      try{
+        if(this.native)await sleep(300);
+        else await Promise.race([this.stopped,new Promise<void>(resolve=>{timer=setTimeout(resolve,5000);})]);
+      }finally{if(timer)clearTimeout(timer);}
+      try{this.proc.kill('SIGKILL');}catch{}
+      this.gone();
+      await this.stopped;
+      await this.profileRemoved;
+    })();
+    await this.closing;
   }
 
   gone() {
@@ -673,10 +686,10 @@ export class Chromium {
     this.closed = true;
     this.resourceTargets?.shutdown();
     this.cdp.close();
-    try {
-      this.proc.kill('SIGKILL');
-    } catch {}
-    rememberPid(this.proc.pid, false);
+    if(!this.gracefulClose){
+      try{this.proc.kill('SIGKILL');}catch{}
+      rememberPid(this.proc.pid,false);
+    }else void this.stopped.then(()=>rememberPid(this.proc.pid,false));
     this.proxy.close();
     for (const t of [...this.tabs.values()]) this.dropTab(t);
     if (processes.get(this.profile) === this) processes.delete(this.profile);

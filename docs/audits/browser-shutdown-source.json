@@ -1,0 +1,56 @@
+{
+  "status": "browser-shutdown-source-regressions-passed-platform-reverification-pending",
+  "baseCommit": "9da87ed4e9960aff30fe0d8ecfc7d340c4e40836",
+  "before": {
+    "linuxFullRun": "/tmp/hydor-task-extension-linux-host-oa6vdzac/proof.json",
+    "passed": 809,
+    "total": 811,
+    "failures": [
+      "Generated persistent profile cookie missing after Chromium restart",
+      "One missing guide:web#chrome-extensions search vector"
+    ],
+    "deterministicShutdownRegression": "/tmp/hydor-check-d7ccmivk/run.log"
+  },
+  "cause": "Chromium protocol closure called gone(), which force-killed the process before profile state necessarily finished writing. The normal close path also imposed a fixed 300ms kill.",
+  "change": "Normal close is idempotent, allows bounded process exit and retains the PID registry until exit. Security-controller failures explicitly force immediate stop; unexpected protocol loss still force-stops. Fresh temporary-profile cleanup still waits for process exit.",
+  "intermediateAffectedFailure": {
+    "log": "/tmp/hydor-check-y7bik69m/run.log",
+    "passed": 97,
+    "total": 98,
+    "correction": "Preserve the existing already-closed cleanup path before entering the graceful-close controller."
+  },
+  "targetedAfter": {
+    "log": "/tmp/hydor-check-xh_puph_/run.log",
+    "suites": 4,
+    "types": true,
+    "passed": true
+  },
+  "affectedAfter": {
+    "log": "/tmp/hydor-check-6we443xw/run.log",
+    "passed": true,
+    "types": true
+  },
+  "vectors": {
+    "log": "/tmp/hydor-check-_2h5bho9/run.log",
+    "texts": 1353,
+    "new": 1,
+    "obsolete": 1,
+    "modelChanged": false,
+    "cpuOnly": true
+  },
+  "sourceSha256": {
+    "server/browser/chromium-shutdown-test.ts": "317f66d19b4010ce4f55b9808c449fa01eb8f70299e4a4459d88502ac8671b32",
+    "server/browser/session.ts": "b6549ef66739ee5412c143e4f6d92f768f92b537c614882c4bbe94448d98c1fe",
+    "server/find/shipped-vectors.json": "c55bf1f4f11d2893536e7b3f934ad2756b222cd61c73bec1cc6b8be8db5f6a97"
+  },
+  "previousNativeCheckpoint": {
+    "sourceCommit": "9da87ed4e9960aff30fe0d8ecfc7d340c4e40836",
+    "sixCasesPassed": true,
+    "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/task-extensions-9da87ed4",
+    "supersededForCurrentRuntime": true
+  },
+  "realDataUsed": false,
+  "realKeychainUsed": false,
+  "installedAppChanged": false,
+  "liveHandoffPerformed": false
+}
