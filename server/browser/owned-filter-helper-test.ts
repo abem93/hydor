@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import {APP_ROOT} from '../config.ts';
+
+const dir = path.join(APP_ROOT, 'desktop/filter-helper');
+const code = fs.readFileSync(path.join(dir, 'worker.js'), 'utf8');
+function fixture(incognito = false) {
+  let listener: (message: unknown, sender: any, reply: (data: any) => void) => boolean;
+  let now = 0;
+  const id = 'a'.repeat(32);
+  vm.runInNewContext(code, {performance: {now: () => now}, chrome: {extension: {inIncognitoContext: incognito}, runtime: {id, getURL: (name: string) => 'chrome-extension://' + id + '/' + name, onMessage: {addListener(fn: typeof listener) {listener = fn;}}}}});
+  const send = (message: unknown, sender: any) => {let value: any;listener(message, sender, reply => {assert.equal(value, undefined);value = JSON.parse(JSON.stringify(reply));});return value;};
+  const source = {id, url: 'https://generated.invalid/frame?private=not-stored', tab: {id: 4}, frameId: 7, documentId: '10000000000040008000000000000001', documentLifecycle: 'active'};
+  const helper = {id, url: 'chrome-extension://' + id + '/helper.html'};
+  return {send, source, helper, tick(ms: number) {now += ms;}};
+}
+const nonce = '20000000-0000-4000-8000-000000000001';
+const f = fixture();
+assert.deepEqual(f.send({op:'register',nonce},f.source),{ok:true});
+assert.deepEqual(f.send({op:'lookup',nonce},f.source),{ok:false},'Content code cannot retrieve browser identity');
+assert.deepEqual(f.send({op:'lookup',nonce},{...f.helper,id:'b'.repeat(32)}),{ok:false});
+assert.deepEqual(f.send({op:'lookup',nonce},{...f.helper,url:f.helper.url+'?forged'}),{ok:false});
+const found = f.send({op:'lookup',nonce},f.helper);
+assert.deepEqual(found,{ok:true,found:true,version:1,document:{tabId:4,frameId:7,documentId:f.source.documentId,incognito:false}});
+assert(!JSON.stringify(found).includes('generated.invalid'),'No URL or query is retained in the identity record');
+assert.deepEqual(f.send({op:'lookup',nonce},f.helper),{ok:true,found:false},'Lookups consume their nonce');
+for (const sender of [{...f.source,id:'foreign'}, {...f.source,frameId:-1}, {...f.source,documentId:'forged'}, {...f.source,documentId:nonce}, {...f.source,documentId:'a'.repeat(31)}, {...f.source,documentId:'g'.repeat(32)}, {...f.source,tab:{id:1.1}}, {...f.source,url:f.helper.url}, {...f.source,documentLifecycle:'cached'}]) assert.deepEqual(f.send({op:'register',nonce},sender),{ok:false});
+for (const message of [null,[],{op:'register',nonce:'bad'},{op:'register',nonce,documentId:f.source.documentId},{op:'insertCSS',nonce,css:'body{}'}]) assert.deepEqual(f.send(message,f.source),{ok:false});
+assert.deepEqual(f.send({op:'register',nonce},f.source),{ok:true});
+assert.deepEqual(f.send({op:'register',nonce},{...f.source,documentId:'10000000000040008000000000000002'}),{ok:false},'A second document cannot replace an existing registration');
+f.tick(120001);assert.deepEqual(f.send({op:'lookup',nonce},f.helper),{ok:true,found:false});
+const privateContext = fixture(true);privateContext.send({op:'register',nonce},privateContext.source);assert.equal(privateContext.send({op:'lookup',nonce},privateContext.helper).document.incognito,true);assert.deepEqual(f.send({op:'lookup',nonce},f.helper),{ok:true,found:false});
+for(let i=0;i<2049;i++)f.send({op:'register',nonce:'30000000-0000-4000-8000-'+i.toString(16).padStart(12,'0')},f.source);
+assert.deepEqual(f.send({op:'lookup',nonce:'30000000-0000-4000-8000-000000000000'},f.helper),{ok:true,found:false});
+const isolated: any = {crypto: {randomUUID: () => nonce}, chrome: {runtime: {sendMessage: () => Promise.resolve({ok: true})}}};
+vm.runInNewContext(fs.readFileSync(path.join(dir, 'frame.js'), 'utf8'), isolated);
+const descriptor = Object.getOwnPropertyDescriptor(isolated, '__hydorFilterFrame');
+assert(descriptor && !descriptor.writable && !descriptor.configurable && !descriptor.enumerable);
+assert(Object.isFrozen(descriptor.value));assert.equal(descriptor.value.nonce, nonce);
+vm.runInNewContext(fs.readFileSync(path.join(dir, 'frame.js'), 'utf8'), isolated);
+assert.equal(isolated.__hydorFilterFrame, descriptor.value, 'Repeated bootstrap preserves the immutable nonce');
+const manifest = JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8'));
+assert.deepEqual(manifest.permissions,['scripting']);assert.equal(manifest.incognito,'split');assert(!manifest.externally_connectable && !manifest.web_accessible_resources);
+assert(!fs.readFileSync(path.join(dir,'helper.html'),'utf8').includes('<script'));
+console.log('Filter helper unit: browser-owned fields, nonce consumption/collision/expiry/cap, private realm, no content lookup or style/native operation, minimal permissions passed. No production loading enabled.');

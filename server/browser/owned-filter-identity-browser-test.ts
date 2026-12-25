@@ -1,0 +1,119 @@
+// Real identity/Chrome API proof; application ownership and runtime loading are not enabled here.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import http from 'node:http';
+import {once} from 'node:events';
+import {APP_ROOT} from '../config.ts';
+import {CdpSession} from './cdp.ts';
+import {pickRunnableChrome} from './chrome.ts';
+import {launchOwnedBrowser} from './owned-engine.ts';
+
+assert(process.env.HYDOR_ISOLATED==='1'&&process.env.DATA_DIR?.startsWith('/tmp/'));
+const proofRoot=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-identity-proof-'));
+const proof: Record<string,any>={generatedDataOnly:true,applicationWired:false,liveAppChanged:false,realKeychainUsed:false};
+const site=http.createServer((req,res)=>{
+  res.setHeader('content-type','text/html');res.setHeader('cache-control','no-store');
+  const children=req.url==='/root'?'<iframe src="/same"></iframe><iframe src="/same"></iframe>':'';
+  res.end('<!doctype html><html><head><script>window.generatedEarlyIdentityStyled=getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready";</script><style>#fixture{display:block!important}</style></head><body><div id="fixture" style="display:block!important">Generated frame</div>'+children+'</body></html>');
+});
+site.listen(0,'127.0.0.1');await once(site,'listening');const origin='http://127.0.0.1:'+(site.address()as import('node:net').AddressInfo).port;
+let launched:Awaited<ReturnType<typeof launchOwnedBrowser>>|undefined;
+try{
+  const chrome=pickRunnableChrome('');assert(chrome);launched=await launchOwnedBrowser(chrome,{profile:'filter-identity-test',headless:true,extensionDebugging:true});
+  assert(launched.cdp&&launched.wsUrl===''&&launched.proc.spawnargs.includes('--use-mock-keychain')&&!launched.proc.spawnargs.includes('--no-sandbox'));
+  const cdp=launched.cdp;proof.browser=await cdp.send('Browser.getVersion');
+  const loaded=await cdp.send('Extensions.loadUnpacked',{path:path.join(APP_ROOT,'desktop/filter-helper'),enableInIncognito:true});
+  const extensionOrigin='chrome-extension://'+loaded.id;
+  const helper=async(context?:string)=>{
+    const page=await cdp.send('Target.createTarget',{url:extensionOrigin+'/helper.html',background:true,hidden:true,...(context?{browserContextId:context}:{})});
+    const attached=await cdp.send('Target.attachToTarget',{targetId:page.targetId,flatten:true});const s=new CdpSession(cdp,attached.sessionId);
+    await s.send('Emulation.setScriptExecutionDisabled',{value:true});
+    const call=async(expression:string,awaitPromise=true)=>{
+      const r=await s.send('Runtime.evaluate',{expression,awaitPromise,returnByValue:awaitPromise},3000);
+      if(r.exceptionDetails)throw new Error(r.exceptionDetails.text+': '+r.result?.description);
+      return awaitPromise?r.result?.value:r.result;
+    };
+    for(let i=0;i<100;i++){try{if(await call('!!chrome.runtime && !!chrome.scripting'))break;}catch{}await new Promise(r=>setTimeout(r,10));}
+    return {s,call};
+  };
+  const normalHelper=await helper();
+  const page=async(context?:string)=>{
+    const target=await cdp.send('Target.createTarget',{url:'about:blank',...(context?{browserContextId:context}:{})});
+    const attached=await cdp.send('Target.attachToTarget',{targetId:target.targetId,flatten:true});const s=new CdpSession(cdp,attached.sessionId),contexts=new Map<number,any>();
+    s.on('Runtime.executionContextCreated',p=>contexts.set(p.context.id,p.context));s.on('Runtime.executionContextDestroyed',p=>contexts.delete(p.executionContextId));s.on('Runtime.executionContextsCleared',()=>contexts.clear());
+    await s.send('Runtime.enable');await s.send('Page.enable');
+    const evaluate=async(expression:string,uniqueContextId?:string,awaitPromise=false)=>{
+      const r=await s.send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise,...(uniqueContextId?{uniqueContextId}:{})});
+      if(r.exceptionDetails)throw new Error(r.exceptionDetails.text+': '+r.result?.description);return r.result.value;
+    };
+    const world=async(frameId:string)=>{
+      for(let i=0;i<150;i++){
+        const found=[...contexts.values()].filter(c=>c.auxData?.frameId===frameId&&c.auxData?.isDefault===false&&c.origin===extensionOrigin).at(-1);
+        if(found)return found;await new Promise(r=>setTimeout(r,10));
+      }
+      proof.contexts=[...contexts.values()].map(c=>({id:c.id,uniqueId:c.uniqueId,origin:c.origin,name:c.name,auxData:c.auxData}));throw new Error('No authoritative extension world for the actual frame');
+    };
+    const navigate=async(pathname:string,frameId?:string)=>{
+      await s.send('Page.navigate',{url:origin+pathname,...(frameId?{frameId}:{})});
+      for(let i=0;i<200;i++){
+        if(!frameId&&await evaluate('location.href')===origin+pathname&&await evaluate('document.readyState')==='complete')return;
+        if(frameId){const w=await world(frameId);try{if(await evaluate('location.href',w.uniqueId)===origin+pathname&&await evaluate('document.readyState',w.uniqueId)==='complete')return;}catch{}}
+        await new Promise(r=>setTimeout(r,10));
+      }
+      throw new Error('Generated navigation did not finish');
+    };
+    const identity=async(frameId:string)=>{
+      const context=await world(frameId);assert(typeof context.uniqueId==='string');
+      const value=await evaluate('({extension:chrome.runtime.id,...globalThis.__hydorFilterFrame,incognito:chrome.extension.inIncognitoContext})',context.uniqueId);
+      assert.equal(value.extension,loaded.id);assert.equal(value.version,1);assert.match(value.nonce,/^[0-9a-f-]{36}$/i);
+      return {context,value};
+    };
+    return {s,world,evaluate,navigate,identity,contexts};
+  };
+  const lookup=async(h:Awaited<ReturnType<typeof helper>>,nonce:string)=>h.call(`chrome.runtime.sendMessage({op:'lookup',nonce:${JSON.stringify(nonce)}})`);
+  const bind=async(p:Awaited<ReturnType<typeof page>>,h:Awaited<ReturnType<typeof helper>>,frameId:string)=>{
+    const id=await p.identity(frameId);
+    // Re-registering is idempotent and also handles a cold/restarted ephemeral worker. Its JS callback need not run while paused.
+    await p.s.send('Runtime.evaluate',{uniqueContextId:id.context.uniqueId,expression:'chrome.runtime.sendMessage({op:"register",nonce:globalThis.__hydorFilterFrame.nonce})',awaitPromise:false});
+    for(let i=0;i<100;i++){const row=await lookup(h,id.value.nonce);proof.lastLookup=row;if(row.ok&&row.found){assert.equal(row.document.incognito,id.value.incognito);return {context:id.context,document:row.document,nonce:id.value.nonce};}await new Promise(r=>setTimeout(r,10));}
+    throw new Error('The browser document registration did not arrive');
+  };
+  const normal=await page();await normal.navigate('/root');
+  const tree=await normal.s.send('Page.getFrameTree');assert.equal(tree.frameTree.childFrames.length,2);
+  const rootFrame=tree.frameTree.frame.id,leftFrame=tree.frameTree.childFrames[0].frame.id,rightFrame=tree.frameTree.childFrames[1].frame.id;
+  assert.equal(tree.frameTree.childFrames[0].frame.url,tree.frameTree.childFrames[1].frame.url);
+  const rootIdentity=await normal.identity(rootFrame);
+  const denied=await normal.evaluate(`chrome.runtime.sendMessage({op:'lookup',nonce:${JSON.stringify(rootIdentity.value.nonce)}})`,rootIdentity.context.uniqueId,true);
+  assert.deepEqual(denied,{ok:false});assert.equal(await normal.evaluate('typeof globalThis.__hydorFilterFrame'),'undefined');
+  const root=await bind(normal,normalHelper,rootFrame),left=await bind(normal,normalHelper,leftFrame),right=await bind(normal,normalHelper,rightFrame);
+  assert.equal(root.document.frameId,0);assert.equal(left.document.tabId,right.document.tabId);assert.notEqual(left.document.frameId,right.document.frameId);assert.notEqual(left.document.documentId,right.document.documentId);
+  await normalHelper.call(`chrome.scripting.insertCSS({target:{tabId:${left.document.tabId},documentIds:[${JSON.stringify(left.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'})`);
+  assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',left.context.uniqueId),'none');assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',right.context.uniqueId),'block');
+  proof.sameUrlFramesAreDistinct=true;proof.onlyBoundDocumentStyled=true;proof.contentLookupDenied=true;proof.pageCannotReadIdentity=true;
+  await normal.navigate('/same',leftFrame);const reloaded=await bind(normal,normalHelper,leftFrame);assert.notEqual(reloaded.document.documentId,left.document.documentId);assert.notEqual(reloaded.context.uniqueId,left.context.uniqueId);
+  try{await normalHelper.call(`chrome.scripting.insertCSS({target:{tabId:${left.document.tabId},documentIds:[${JSON.stringify(left.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'})`);proof.oldDocumentRejected=false;}catch{proof.oldDocumentRejected=true;}
+  assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',reloaded.context.uniqueId),'block');proof.oldDocumentDoesNotRetargetReload=true;
+  const privateContext=await cdp.send('Target.createBrowserContext',{disposeOnDetach:false});const privateHelper=await helper(privateContext.browserContextId),privatePage=await page(privateContext.browserContextId);await privatePage.navigate('/private');const privateTree=await privatePage.s.send('Page.getFrameTree');
+  const privateIdentity=await privatePage.identity(privateTree.frameTree.frame.id);assert.equal(privateIdentity.value.incognito,true);assert.deepEqual(await lookup(normalHelper,privateIdentity.value.nonce),{ok:true,found:false});
+  const privateBinding=await bind(privatePage,privateHelper,privateTree.frameTree.frame.id);assert.equal(privateBinding.document.incognito,true);proof.privateIdentityNotInNormalWorker=true;
+  await privateHelper.call(`chrome.scripting.insertCSS({target:{tabId:${privateBinding.document.tabId},documentIds:[${JSON.stringify(privateBinding.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'})`);assert.equal(await privatePage.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');proof.privateDocumentStyled=true;
+  const early=await page();let earlyResult:Record<string,unknown>|undefined;
+  const ready=new Promise<void>(resolve=>early.s.on('Debugger.paused',()=>{void(async()=>{
+    let promiseId:string|undefined;
+    try{
+      const frame=(await early.s.send('Page.getFrameTree')).frameTree.frame.id;const binding=await bind(early,normalHelper,frame);
+      const issued=await normalHelper.call(`chrome.scripting.insertCSS({target:{tabId:${binding.document.tabId},documentIds:[${JSON.stringify(binding.document.documentId)}]},css:'html{--hydor-filter-identity-probe:ready!important}',origin:'USER'})`,false);promiseId=issued?.objectId;
+      let applied=false;for(let i=0;i<100;i++){if(await early.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready"')){applied=true;break;}await new Promise(r=>setTimeout(r,10));}
+      earlyResult={boundBeforeResume:true,styleObservedWhilePaused:applied};
+    }catch(error){earlyResult={error:String(error)};}
+    finally{await early.s.send('Debugger.resume').catch(()=>{});if(promiseId){await normalHelper.s.send('Runtime.awaitPromise',{promiseObjectId:promiseId,returnByValue:true},1000).catch(()=>{});await normalHelper.s.send('Runtime.releaseObject',{objectId:promiseId}).catch(()=>{});}resolve();}
+  })();}));
+  await early.s.send('Debugger.enable');await early.s.send('Page.addScriptToEvaluateOnNewDocument',{worldName:'generated-identity-pause',source:'(()=>{const stop=()=>{debugger;};if(document.documentElement)stop();else{const o=new MutationObserver(()=>{if(document.documentElement){o.disconnect();stop();}});o.observe(document,{childList:true});}})();'});
+  await early.navigate('/early');await ready;proof.early=earlyResult;assert.equal(earlyResult?.boundBeforeResume,true,JSON.stringify(earlyResult));assert.equal(earlyResult?.styleObservedWhilePaused,true);assert.equal(await early.evaluate('window.generatedEarlyIdentityStyled'),true);proof.documentBoundStyleBeforeEarliestInline=true;
+  proof.scriptDisabledHiddenHelpers=true;proof.permissionScope=['scripting','HTTP/HTTPS host access'];proof.extensionId=loaded.id;
+  fs.writeFileSync(path.join(proofRoot,'proof.json'),JSON.stringify(proof,null,2));console.log('Proof: '+path.join(proofRoot,'proof.json'));
+  console.log('PASS actual document identity: immutable browser document IDs, identical frame URLs, isolated nonce, denied content lookup, reload non-retargeting, split private metadata, hidden script-disabled helpers and document-bound USER CSS before earliest inline. Application integration remains separate.');
+}catch(error){proof.error=String(error);fs.writeFileSync(path.join(proofRoot,'proof.json'),JSON.stringify(proof,null,2));console.log('Proof: '+path.join(proofRoot,'proof.json'));console.log('Identity proof: '+JSON.stringify(proof));throw error;}
+finally{if(launched){const p=launched.proc,stopped=p.exitCode!==null||p.signalCode!==null?Promise.resolve():once(p,'exit');await launched.cdp?.send('Browser.close',{},undefined,1000).catch(()=>{});const t=setTimeout(()=>p.kill('SIGKILL'),5000);await stopped;clearTimeout(t);}site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));}
