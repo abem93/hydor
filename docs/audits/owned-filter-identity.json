@@ -146,8 +146,9 @@
         "server/desktop/passwords.cjs",
         "server/server/browser/crx-format.cjs"
       ],
-      "actualPackageStaged": false,
-      "matchingPackageAccepted": false
+      "scope": "Runtime unit fixtures; matching core package is recorded separately below",
+      "unitFixtureStagedPackage": false,
+      "unitFixtureAcceptedPackage": false
     },
     "afterChangedFilesCheck": {
       "log": "/tmp/hydor-check-nevbouu_/run.log",
@@ -168,6 +169,14 @@
       "before": "/tmp/hydor-check-qpktk2t_/run.log",
       "beforeFailure": "A parent process swap retires descendant bindings",
       "after": "/tmp/hydor-check-xuca73ah/run.log"
+    },
+    "matchingCorePackage": {
+      "sourceCommit": "40281d7ce94f0f2c25ea820c9a531a400820e3dd",
+      "record": "docs/audits/frame-lifetimes-package.json",
+      "candidate": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/extension-badges-40281d7c/Hydor Tauri.app",
+      "sevenCasesPassed": true,
+      "fullFilteringAccepted": false,
+      "installReady": false
     }
   },
   "sourceSha256": {
@@ -202,7 +211,7 @@
     "Hidden normal/private helper leases and guarded request dispatcher integration",
     "Cosmetics/scriptlets/procedural runtime, normal navigation during pending styles, concurrent pauses and early nested/sandboxed/private CSS",
     "Statistics/shared controls, workers/WebSockets and streaming/large-document/performance acceptance",
-    "New source-matched package and current Linux/visible/provider acceptance",
+    "Full-filter source-matched package and current Linux/visible/provider acceptance",
     "Safe backup/recovery/import and freshly idle live handoff"
   ],
   "dependenciesChanged": false,

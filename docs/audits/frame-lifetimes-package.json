@@ -1,0 +1,117 @@
+{
+  "status": "review-candidate-core-acceptance-passed-full-goal-incomplete",
+  "sourceCommit": "40281d7ce94f0f2c25ea820c9a531a400820e3dd",
+  "candidate": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/extension-badges-40281d7c/Hydor Tauri.app",
+  "evidence": {
+    "proof": "/tmp/hydor-frame-package-ffobu8vw/archive-proof.json",
+    "sha256": "e25d30afb6e8080ce7c5c40030ecc4c5eb1c9d5facfa1734b15ab6207e5d2a89",
+    "archivedEvidence": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/extension-badges-40281d7c/evidence",
+    "archivedFileHashesVerified": 20,
+    "cases": [
+      {
+        "case": "package",
+        "exit": 0,
+        "log": "/tmp/hydor-frame-package-ffobu8vw/package/run.log",
+        "logSha256": "5ab12807cc8906bc5550efad41acee056bd0589bdca09cf18105c306d47b0c6f",
+        "result": {
+          "sourceCommit": "40281d7ce94f0f2c25ea820c9a531a400820e3dd",
+          "sourceArchiveSha256": "6f9bf8e80afe5a5f6fdd42a27341f93ccc4169a3f3513e6d2f610b3c4651ad06",
+          "criticalHashes": 21,
+          "sourceFilesMatched": 7540,
+          "macMetadataFiles": 7540,
+          "compiledServerMatched": true,
+          "webAssetsMatched": 636,
+          "agentToolFilesMatched": 36,
+          "productionReact": true,
+          "strictSignature": true,
+          "browserRegistrationMatched": true,
+          "architecture": "arm64",
+          "nativeLicenseEntries": 244,
+          "missingLicenseTexts": 0,
+          "fixedParsers": {
+            "parse5": {
+              "version": "8.1.1",
+              "copies": 1
+            },
+            "domutils": {
+              "version": "4.1.0",
+              "copies": 1
+            }
+          },
+          "packageLaunched": false,
+          "liveHandoffPerformed": false
+        }
+      },
+      {
+        "case": "headless-http",
+        "exit": 0,
+        "log": "/tmp/hydor-frame-package-ffobu8vw/headless-http/run.log",
+        "logSha256": "4a138d49abbbc018cfa423b99aca7c47501598a1cac43d0e9c12a6570a1fdf68",
+        "fixtureProof": "/private/tmp/hydor-headless-extensions-ji70N6/proof.json",
+        "fixtureProofSha256": "728b01bee3c33bff576077a7cacfc5d35985651c1549660298244e5e09805079"
+      },
+      {
+        "case": "workspace",
+        "exit": 0,
+        "log": "/tmp/hydor-frame-package-ffobu8vw/workspace/run.log",
+        "logSha256": "962b43a68e5c0bcd4d1aa51ce665afb93d9a006bc67b9323fcddc9699dfe58fc",
+        "fixtureProof": "/private/tmp/hydor-native-workspace-wE6oZn/proof.json",
+        "fixtureProofSha256": "ae714ece13d66673aeedf56a2f8b0f1c09dabad1166d247eaea00073114c7eca"
+      },
+      {
+        "case": "personal",
+        "exit": 0,
+        "log": "/tmp/hydor-frame-package-ffobu8vw/personal/run.log",
+        "logSha256": "35a782b521a053263c72459fe1059bb4aeaf7bf731976dc1cb197645235e5346",
+        "fixtureProof": "/private/tmp/hydor-native-personal-fpWBu0/proof.json",
+        "fixtureProofSha256": "3f002f8e05c9777ad9029bbd9d92afa57a74c4aa2d6bb1749d6c0ab9740e66af"
+      },
+      {
+        "case": "file-choices",
+        "exit": 0,
+        "log": "/tmp/hydor-frame-package-ffobu8vw/file-choices/run.log",
+        "logSha256": "7467ce735e2bd3c091b28e0de27223d0a2c3e5ac22389b0e16d8c2f9cd18c6d2",
+        "fixtureProof": "/private/tmp/hydor-native-files-zVLzFs/proof.json",
+        "fixtureProofSha256": "92c13375003ba8a2943c5f43ab218a96b440d999554451fc6bcdde2d95490869"
+      },
+      {
+        "case": "files",
+        "exit": 0,
+        "log": "/tmp/hydor-frame-package-ffobu8vw/files/run.log",
+        "logSha256": "08dcf3add40fef8c8b3e76e6c8f18dfe1bc09b87fe81231424ac2829b3c4b055"
+      },
+      {
+        "case": "incoming-links",
+        "exit": 0,
+        "log": "/tmp/hydor-frame-package-ffobu8vw/incoming-links/run.log",
+        "logSha256": "42f3b536fd8d583d61cd7f19275c1b6d49c1288d352d89be7e6eb5af2051efe1",
+        "fixtureProof": "/private/tmp/hydor-native-links-P6y79e/proof.json",
+        "fixtureProofSha256": "030a37aeea225fcd5c440a2f65d1460f4fb04affd31df5205b2839a6d0cc91d3"
+      }
+    ]
+  },
+  "applicationFrameMetadataWired": true,
+  "applicationFilteringEnabled": false,
+  "acceptanceScope": [
+    "Clean-source package, exact compiled server/web/source resources, strict ad-hoc arm64 signature and native license inventory",
+    "Packaged Node/server through source-matched CJS headless supervisor; this is not a native protected-vault acceptance test",
+    "Hidden native WebKit workspace: worktree terminals, session browser, Scheduled tasks, parent/pinned organization and reload/sign-in recovery",
+    "Personal browser, file choices, Files and incoming links with generated data and fixture OS adapters"
+  ],
+  "limits": {
+    "notarized": false,
+    "physicalAcceptance": false,
+    "realProvidersVerified": false,
+    "realKeychainUsed": false,
+    "realDataCopied": false,
+    "signedInstalledAppChanged": false,
+    "liveHandoffPerformed": false,
+    "installReady": false
+  },
+  "remaining": [
+    "Production helper leases and guarded filtering dispatcher; cosmetics/scriptlets/statistics parity",
+    "Pending-style navigation, concurrent pauses, early private/nested/sandboxed behavior and performance/large-document acceptance",
+    "Current Linux-host regression and actual Mac/iPad/external-display/provider/permission acceptance",
+    "Complete original-key recovery import, safe cold backup and freshly idle live handoff"
+  ]
+}

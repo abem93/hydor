@@ -1,6 +1,6 @@
 # Owned-browser filtering integration gate
 
-The portable engine and request responder are tested components, not an enabled application feature. The last source-matched native review candidate remains `39b19824`. The current work adds no HTTP route, frontend capability, live profile change or installed application change. The staging and integrity contracts include the fixed helper, but the application has not enabled it.
+The portable engine and request responder are tested components, not an enabled application feature. The source-matched `40281d7ce` native review candidate passed package, headless HTTP and five hidden native workspace/browser/file/link suites; `frame-lifetimes-package.json` records its exact scope. It remains a review candidate, with full filtering and live handoff unfinished. The current work adds no HTTP route, frontend capability, live profile change or installed application change. The staging and integrity contracts include the fixed helper, but the application has not enabled it.
 
 The responder passes generated Chromium checks for local top-level navigation, script/frame/image blocking before the server receives those requests, text and binary surrogates, site allowances, original and added CSP enforcement, retained cookies, and gzip/Brotli HTML. Unit checks cover frame-source matching separately from top-site allowances/statistics, navigation cancellation, stream ownership changes, cleanup failure and buffer release. These do not establish the application's network approval ordering, frame registry or frontend behavior.
 
