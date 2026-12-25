@@ -1,0 +1,177 @@
+{
+  "status": "offline-known-advisory-scan-passed",
+  "sourceCommit": "a79b9c16606d02559c12b49a3d4f93232716040b",
+  "snapshotRetrievedAt": "2026-12-25T15:40:01.055327+00:00",
+  "database": {
+    "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
+    "finalUrl": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
+    "bytes": 225882754,
+    "sha256": "6ed30c3a5fd624cd123bdc8b0466442c5ff20554e0fa2c00920bb5253adb8b5f",
+    "lastModified": "Fri, 25 Dec 2026 15:18:55 GMT",
+    "etag": "\"0fb06fee5a88d1d4ff50f0b158a5b689\""
+  },
+  "databaseInventory": {
+    "entries": 234864,
+    "expandedBytes": 402218910,
+    "largestEntry": 1148610
+  },
+  "scanner": {
+    "version": "2.8.1",
+    "sha256": "883a9bd165b837e92a745ec87d7a307d663420009f553d1a78415a399a7d63fc",
+    "release": "https://github.com/google/osv-scanner/releases/tag/v2.8.1",
+    "releaseApiDigestMatched": true,
+    "checksumFileMatched": true,
+    "provenanceSubjectMatched": true,
+    "provenanceSignatureVerified": false
+  },
+  "scan": {
+    "sourceCommit": "a79b9c16606d02559c12b49a3d4f93232716040b",
+    "scannerVersion": "2.8.1",
+    "scannerSha256": "883a9bd165b837e92a745ec87d7a307d663420009f553d1a78415a399a7d63fc",
+    "databaseSha256": "6ed30c3a5fd624cd123bdc8b0466442c5ff20554e0fa2c00920bb5253adb8b5f",
+    "offlineFlag": true,
+    "noResolveFlag": true,
+    "noExclusionsConfig": true,
+    "loopbackOnly": true,
+    "ipDefaultRouteAbsent": true,
+    "macFilesystemMounted": false,
+    "readOnlyCgroups": true,
+    "userId": 1000,
+    "projectInformationUploaded": false,
+    "packageCodeExecuted": false,
+    "negativeControlMatched": true,
+    "fixedControlClearedSelectedAdvisory": true,
+    "selectedControlAdvisory": "GHSA-35jh-r3h4-6jhm",
+    "coverage": [
+      {
+        "lockfile": "desktop/package-lock.json",
+        "sha256": "91dfa32138da5dd5bb02cccf1324240aea3f4993a4807d835d664935e2f4b434",
+        "expectedUniqueVersions": 261,
+        "extractedUniqueVersions": 261,
+        "missing": [],
+        "extra": [],
+        "dependencyInstances": 267
+      },
+      {
+        "lockfile": "package-lock.json",
+        "sha256": "2837ee67ed5ab9eea83bd2425c1744ddb311badd04295c46297ade99f4fe6c54",
+        "expectedUniqueVersions": 710,
+        "extractedUniqueVersions": 710,
+        "missing": [],
+        "extra": [],
+        "dependencyInstances": 713
+      },
+      {
+        "lockfile": "server/webapps/fixtures/apps/crews/package-lock.json",
+        "sha256": "e5a4f662b22e72d5a865c54d008896999447476f8c03391e9f01c4c02ad490b0",
+        "expectedUniqueVersions": 65,
+        "extractedUniqueVersions": 65,
+        "missing": [],
+        "extra": [],
+        "dependencyInstances": 65
+      }
+    ],
+    "coverageComplete": true,
+    "cases": [
+      {
+        "case": "control-before",
+        "exit": 1,
+        "json": "/tmp/hydor-qa-disk/osv-bwwluwbn/control-before.json",
+        "stderr": "/tmp/hydor-qa-disk/osv-bwwluwbn/control-before.err",
+        "extractedVersions": 1,
+        "advisoryIds": [
+          "GHSA-29mw-wpgm-hmr9",
+          "GHSA-35jh-r3h4-6jhm",
+          "GHSA-r5fr-rjxr-66jc",
+          "GHSA-xxjr-mmjv-4gpg"
+        ],
+        "sources": [
+          {
+            "path": "/opt/hydor-linux/osv-zl1p7zsb/controls/before/package-lock.json",
+            "type": "lockfile"
+          }
+        ]
+      },
+      {
+        "case": "control-fixed",
+        "exit": 1,
+        "json": "/tmp/hydor-qa-disk/osv-bwwluwbn/control-fixed.json",
+        "stderr": "/tmp/hydor-qa-disk/osv-bwwluwbn/control-fixed.err",
+        "extractedVersions": 1,
+        "advisoryIds": [
+          "GHSA-r5fr-rjxr-66jc",
+          "GHSA-xxjr-mmjv-4gpg"
+        ],
+        "sources": [
+          {
+            "path": "/opt/hydor-linux/osv-zl1p7zsb/controls/fixed/package-lock.json",
+            "type": "lockfile"
+          }
+        ]
+      },
+      {
+        "case": "desktop",
+        "exit": 0,
+        "json": "/tmp/hydor-qa-disk/osv-bwwluwbn/desktop.json",
+        "stderr": "/tmp/hydor-qa-disk/osv-bwwluwbn/desktop.err",
+        "extractedVersions": 261,
+        "advisoryIds": [],
+        "sources": [
+          {
+            "path": "/opt/hydor-linux/osv-zl1p7zsb/inputs/desktop/package-lock.json",
+            "type": "lockfile"
+          }
+        ]
+      },
+      {
+        "case": "root",
+        "exit": 0,
+        "json": "/tmp/hydor-qa-disk/osv-bwwluwbn/root.json",
+        "stderr": "/tmp/hydor-qa-disk/osv-bwwluwbn/root.err",
+        "extractedVersions": 710,
+        "advisoryIds": [],
+        "sources": [
+          {
+            "path": "/opt/hydor-linux/osv-zl1p7zsb/inputs/package-lock.json",
+            "type": "lockfile"
+          }
+        ]
+      },
+      {
+        "case": "fixture",
+        "exit": 0,
+        "json": "/tmp/hydor-qa-disk/osv-bwwluwbn/fixture.json",
+        "stderr": "/tmp/hydor-qa-disk/osv-bwwluwbn/fixture.err",
+        "extractedVersions": 65,
+        "advisoryIds": [],
+        "sources": [
+          {
+            "path": "/opt/hydor-linux/osv-zl1p7zsb/inputs/server/webapps/fixtures/apps/crews/package-lock.json",
+            "type": "lockfile"
+          }
+        ]
+      }
+    ],
+    "findings": [],
+    "realDataUsed": false
+  },
+  "qaDriverRestored": true,
+  "independentVmStopped": true,
+  "publicInputArchive": "/Users/abrahammejia/Hydor/tauri-build-tools/advisory-snapshots/npm-6ed30c3a5fd6",
+  "reportArchive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/headless-tasks-721f5d5d/offline-advisories",
+  "reportArchivePayloads": 26,
+  "projectInformationUploaded": false,
+  "npmAuditInvoked": false,
+  "packageCodeExecuted": false,
+  "realDataUsed": false,
+  "applicationBehaviorChanged": false,
+  "signedInstalledAppChanged": false,
+  "liveHandoffPerformed": false,
+  "limitations": [
+    "Known advisories against exact npm names and locked versions in this snapshot; not a semantic source audit or blanket safety clearance.",
+    "Three tracked npm lockfiles, including development and optional dependencies. Native/Cargo/runtime binary advisories remain separately scoped.",
+    "Offline mode disables dependency resolution and call analysis. No package code, fix command or install command was executed.",
+    "The fixed generated control clears the selected advisory only; it still reports other advisories, proving no broad all-clear assumption.",
+    "Public input hashes agree with official release metadata; this audit did not cryptographically verify the SLSA provenance signature."
+  ]
+}
