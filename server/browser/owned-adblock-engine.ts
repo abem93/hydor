@@ -8,6 +8,7 @@ import {FiltersEngine} from '@ghostery/adblocker';
 import {adListsToUse, isOptionalAdList, type BrowsingPrefs, type AdblockStats} from '../../shared/browser.ts';
 import {createListStore, type AdblockList} from '../../desktop/adblock-lists.cjs';
 import type {AdblockBuildInput, AdblockBuildResult} from '../../desktop/adblock-build.cjs';
+import {cosmeticsFor, type CosmeticInput, type CosmeticResult} from '../../desktop/adblock-cosmetics.cjs';
 import {APP_ROOT} from '../config.ts';
 
 const require = createRequire(import.meta.url);
@@ -82,6 +83,10 @@ export class OwnedAdblockEngine {
   get engine(): FiltersEngine | null {
     const s = this.snapshot;
     return !this.closed && this.enabled && s && s.ids.join(',') === this.lists.map(l => l.id).join(',') ? s.engine : null;
+  }
+  cosmetics(input: CosmeticInput): CosmeticResult | null {
+    const engine = this.engine;
+    return engine ? cosmeticsFor(engine, input) : null;
   }
   status(): AdblockStats['lists'] {
     const s = this.snapshot;

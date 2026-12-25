@@ -30,7 +30,7 @@ const fakeFetch: typeof fetch = async (input, init = {}) => {
   if (oversized) return new Response('generated', {headers: {'content-length': String(25 * 1024 * 1024)}});
   if (url === RESOURCES_URL) return new Response(JSON.stringify({scriptlets: [], redirects: []}));
   const privacy = /privacy/i.test(url);
-  return new Response('! Expires: 4 days\n' + (privacy ? '||tracker.generated.invalid^\n' : '||ads.generated.invalid^\n'));
+  return new Response('! Expires: 4 days\n' + (privacy ? '||tracker.generated.invalid^\n' : '||ads.generated.invalid^\nsite.generated.invalid##.generated-bait\n'));
 };
 const request = (host: string) => Request.fromRawDetails({url: `https://${host}/ad.js`, sourceUrl: 'https://site.generated.invalid/', type: 'script'});
 const diagnostics: string[][] = [];
@@ -38,12 +38,15 @@ const make = (name: string) => new OwnedAdblockEngine({dir: path.join(root, name
 const instances: OwnedAdblockEngine[] = [];
 try {
   const engine = make('main'); instances.push(engine);
+  const frame = {url: 'https://site.generated.invalid/', hostname: 'site.generated.invalid', domain: 'generated.invalid', getBaseRules: true, getInjectionRules: true, getRulesFromHostname: true, getRulesFromDOM: false};
+  assert.equal(engine.cosmetics(frame), null, 'Unconfigured engines have no page effects');
   assert.equal(await engine.refresh(), false); assert.equal(calls.length, 0);
   engine.configure({...prefs, adLists: ['unknown', 'https://untrusted.invalid/list', 'ublock-injected', 'easylist-cookies']});
   assert.equal(calls.length, 0, 'Configuration alone never downloads lists');
   const first = engine.refresh(); assert.equal(engine.refresh(), first, 'Concurrent ordinary updates share one job');
   assert.equal(await first, true, JSON.stringify(diagnostics)); assert(engine.engine);
   assert(engine.engine.match(request('ads.generated.invalid')).match);
+  assert.match(engine.cosmetics(frame)!.styles, /generated-bait/, 'Owned engines use the shared desktop calculation');
   const tracker = engine.engine.match(request('tracker.generated.invalid'));
   assert(tracker.match); assert.equal(engine.kind(tracker.filter?.getId(), 'tracker.generated.invalid'), 'tracker');
   assert(!engine.engine.match(request('ordinary.generated.invalid')).match);
@@ -52,7 +55,7 @@ try {
   const count = calls.length;
   offline = true;
   assert.equal(await engine.refresh(), true); assert.equal(calls.length, count, 'Fresh cache loads without any network call');
-  await engine.close(); assert.equal(engine.engine, null);
+  await engine.close(); assert.equal(engine.engine, null);assert.equal(engine.cosmetics(frame), null, 'Closed engines cannot supply page effects');
   const restart = make('main'); instances.push(restart); restart.configure(prefs);
   assert.equal(await restart.refresh(), true); assert.equal(calls.length, count, 'Serialized engine survives a process-owner restart');
   assert(restart.engine?.match(request('ads.generated.invalid')).match);
@@ -60,7 +63,7 @@ try {
   assert.equal(await restart.refresh(true), true, 'A failed refresh retains a matching selected-list snapshot');
   assert.equal(restart.engine, beforeFailure); assert(calls.length > count, 'A later forced refresh is not swallowed by an already resolved promise');
   const beforeOff = calls.length;
-  restart.configure({...prefs, adblock: false}); assert.equal(restart.engine, null);
+  restart.configure({...prefs, adblock: false}); assert.equal(restart.engine, null);assert.equal(restart.cosmetics(frame), null, 'Disabled engines cannot supply page effects');
   assert.equal(await restart.refresh(true), false); assert.equal(calls.length, beforeOff, 'Disabled blocking never downloads');
   restart.configure({...prefs, cookieBanners: false}); assert.equal(restart.engine, null, 'A prior cookie-list snapshot cannot satisfy changed consent');
   assert.equal(await restart.refresh(), true); assert(!restart.status().ids.includes('easylist-cookies'));

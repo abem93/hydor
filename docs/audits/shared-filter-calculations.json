@@ -1,0 +1,54 @@
+{
+  "status": "shared-calculation-parity-passed-browser-injection-incomplete",
+  "parentCommit": "a2dffad14233dd724c69c537318e60afb4e41ca8",
+  "sourceHashes": {
+    "desktop/adblock-cosmetics.cjs": "cfc1996594dde3fd1ff0c94d884bcccfc4a79542e18eefbdac97371f23da9bdc",
+    "desktop/adblock-cosmetics.d.cts": "922d4199ada3755900fb64fa165c97623227c21b26f74a1d0c2e7a2d0909ee45",
+    "desktop/adblock.cjs": "aa6a5a5acc1305a8afbe80de4b081f49fd2f94661095dd3e6e54db517ed581ad",
+    "desktop/electron-builder.cjs": "74ce5306b602ec690b4fe6e534780fcacf22b263b4a85c6803c3c08f3c9a7e5f",
+    "server/browser/owned-adblock-engine.ts": "c31f06a4f9a63d8542149801c08572b5ffa3d1a44cd1c68e70fb369f5669ad5b",
+    "server/browser/owned-adblock-engine-test.ts": "f8118d6c845b86af6ad844004ad476a47597990893957fc4bf4a0b2dd3021f53",
+    "server/browser/owned-filter-cosmetics-test.ts": "a1bb5cd03ef685f5456c224ee043968eca94cd23301052c8534dce2372cb9e52",
+    "tauri-client/scripts/stage-runtime.mjs": "a3a75e8c46f3f922d021a438cf28f425db38001dfec1ce072cf2ed22f31e56b7",
+    "tauri-client/src-tauri/src/runtime.rs": "81dc189d0e349fa2d4a439454074e5d3d1f5ce7468f5c34585ea4d89774cf52b"
+  },
+  "extractedFunctionsUnchangedAfterUnindent": true,
+  "extractedFunctionSourceSha256": "70927caf647064bb55246d1b7801c0930d9818fd70ebca7f7a8ef2b72f7f1880",
+  "checks": {
+    "types": true,
+    "explicitTopLevelBrowserAndTauriPreparationScripts": 117,
+    "nativeRuntimeTests": 3,
+    "logs": {
+      "/tmp/hydor-check-g6tf0zij/run.log": "4886fd6a605b1c0771bd456cef9dd12a45ee85a0402150482e5630a302627bde",
+      "/tmp/hydor-check-mifc_kh5/run.log": "5e7e7f90ce122014a579cb5d2ede701e992209b0b5a9f82f84542ff00da1b1bd",
+      "/tmp/hydor-check-i2nfrhyl/run.log": "6b121bda9e9c314dac4cc40a7a3825ec4b01b68f3e6d322b3ff80e6e75e7797d",
+      "/tmp/hydor-native-runtime-tests-epa6sqva/build.log": "400b6da2595d54a679951a56f4ec712fa5b080b3e35063be1c36bce025f5c0d8"
+    }
+  },
+  "verified": [
+    "Specific, generic and procedural cosmetic calculation with real Ghostery engine",
+    "Cosmetic and scriptlet exceptions, trusted-list-only trusted scriptlets",
+    "Percent/literal replacement-pattern arguments decode once and repeated class dependencies remain block scoped",
+    "Serialized engine reuse and disabled/closed owned-engine effects refusal",
+    "Both desktop packaging manifests include shared module; native minimum checksums refuse missing/altered module"
+  ],
+  "interruptedRun": {
+    "log": "/tmp/hydor-check-0bs2kiut/run.log",
+    "reason": "Explicit directory selection also selected network-dependent self-test; stopped after 68 cases before that test and confirmed zero leftover scratch processes. Corrected explicit list completed 117 cases."
+  },
+  "limits": {
+    "browserInjectionEnabled": false,
+    "applicationFilteringEnabled": false,
+    "newSourcePackageAccepted": false,
+    "realDataCopied": false,
+    "realKeychainUsed": false,
+    "signedInstalledAppChanged": false,
+    "liveHandoffPerformed": false
+  },
+  "remaining": [
+    "Automatic cosmetic/scriptlet/procedural application and early-document timing",
+    "Network filtering/statistics/control integration and performance acceptance",
+    "Current Linux/older-browser, physical/provider/iPad acceptance",
+    "Complete human recovery import, consistent cold backup and freshly idle handoff"
+  ]
+}
