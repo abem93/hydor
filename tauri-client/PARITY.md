@@ -30,6 +30,8 @@ Offline dependency checkpoint: the 25 December 2026 OSV npm snapshot reports zer
 
 Badge source milestone: the streamed toolbar now reads approved extension text/color/title through existing script-disabled hidden targets, with selected-document/ownership/review fences and no read-triggered activation. Real Chromium same-URL peers, two picture streams, workerless defaults, revocation and cleanup pass; types plus 106 affected suites pass, and the final frontend/search/policy state passes 16 suites. Matching native UI/package and scoped Linux acceptance now pass on `39b19824`; physical acceptance remains pending. See [source evidence](../docs/audits/extension-badge-source.json) and [matching acceptance](../docs/audits/native-extension-badges-39b19824.json).
 
+Portable ad-block foundation: `OwnedAdblockEngine` reuses the existing list store and worker builder with the locked Ghostery core, fixed shipped list IDs, bounded HTTPS responses, serialized/cancellable updates, hashed cache metadata and worker-exit acknowledgement. The unmodified CommonJS builder is a required checksummed runtime resource because serializing its bundled function reproduces an undefined-require failure. Generated-list engine checks pass; browser interception, cosmetics, statistics UI and matching packaged acceptance are not implemented by this foundation. Existing app behavior is unchanged.
+
 Never claim readiness from build success alone. Keep the signed app and its Keychain access unchanged.
 Do not start a second backend on live data or copy its database, vault, cookies or agent profiles into tests.
 Use scratch data for managed-host development. Review idleness must be checked at handoff time.

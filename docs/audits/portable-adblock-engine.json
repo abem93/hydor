@@ -1,0 +1,55 @@
+{
+  "status": "portable-engine-foundation-only-browser-ui-not-wired",
+  "baseCommit": "5944749b4299d12bb6045b4082f8badb484abff0",
+  "dependenciesChanged": false,
+  "behaviorChange": false,
+  "realDataUsed": false,
+  "installedAppChanged": false,
+  "checks": {
+    "initialWorkerFailure": "/tmp/hydor-check-kxgr9pak/run.log",
+    "diagnosedWorkerFailure": "/tmp/hydor-check-q8w3txio/run.log",
+    "realWorkerAfterFix": "/tmp/hydor-check-dzqsnhgu/run.log",
+    "lifecycleAndPolicy": "/tmp/hydor-check-2if6_dj1/run.log",
+    "nativeIntegrity": {
+      "log": "/tmp/hydor-native-runtime-tests-irmdmkp4/build.log",
+      "passed": 3,
+      "scope": "Runtime launcher/integrity/native-host unit checks; generated files, not a packaged native acceptance run."
+    },
+    "streamedResponseBound": "/tmp/hydor-check-md6hb642/run.log",
+    "finalIndexedLookup": {
+      "log": "/tmp/hydor-check-s795z4qv/run.log",
+      "types": true,
+      "suites": 3,
+      "scope": "Final source includes constant-time tracker lookups, actual streamed response-byte cap and resource failure status."
+    }
+  },
+  "verifiedBundlingCause": {
+    "probeRoot": "/tmp/hydor-filter-worker-probe-uro3dnv7",
+    "originalWorker": true,
+    "bundledWorker": false,
+    "error": "ReferenceError: __require is not defined",
+    "resolution": "Keep the unmodified CommonJS builder as a required checksummed runtime resource; use it to create the worker source."
+  },
+  "boundaries": [
+    "Fixed shipped optional IDs and core catalog; no client-supplied URLs or executable paths.",
+    "HTTPS with redirects refused, actual response-byte and aggregate update limits.",
+    "One serialized worker, memory/deadline limits, cancellation and termination acknowledgement.",
+    "Generation-fenced publication; off, changed selected lists and close immediately withhold the old engine.",
+    "Hash-bound binary cache, original worker/config/library provenance in cache identity, atomic private writes.",
+    "Real Ghostery parsing, worker, serialization and matching; only network responses are generated test fixtures."
+  ],
+  "remaining": [
+    "Owned-browser request interception and guard ordering",
+    "Frame cosmetics/scriptlets/CSP/redirects with existing approval boundaries",
+    "Statistics and streamed UI wiring",
+    "Matching package, Linux and visible/physical acceptance"
+  ],
+  "filesSha256": {
+    "desktop/adblock-build.d.cts": "58825e51360ae1ce997f7331ec8aca9e7c1140a750e9e90e92e0d42750644963",
+    "desktop/adblock-lists.d.cts": "bc25cd2806723c033db8fe298f0405b18fee898108b9b188f77c450cf990e26e",
+    "server/browser/owned-adblock-engine.ts": "67a7b5949af287b37907408399e7d4678f862f75c00afb7cd6e992d4e78ab83d",
+    "server/browser/owned-adblock-engine-test.ts": "6a59c1208f9416fa923eff1f29a729cd4ea9b3a8d5b68e91cbcd6e4a8deb9eef",
+    "tauri-client/scripts/stage-runtime.mjs": "89d5a6ba692b9eb3f587ac96e62e304fa1fac403517c05e8378cf3345af2844d",
+    "tauri-client/src-tauri/src/runtime.rs": "d3fb937c3b0736928bfcd5b4ae668657e73d0f94ba46d4cd96bc9308c0cbb961"
+  }
+}
