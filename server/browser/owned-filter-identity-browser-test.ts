@@ -8,6 +8,7 @@ import {once} from 'node:events';
 import {CdpSession} from './cdp.ts';
 import {pickRunnableChrome} from './chrome.ts';
 import {launchOwnedBrowser} from './owned-engine.ts';
+import {OwnedResourceTargets, type ResourceContext} from './owned-resource-targets.ts';
 import {OwnedFilterDocuments, type PendingFilterStyle} from './owned-filter-documents.ts';
 import {bundledFilterHelper} from './owned-filter-resource.ts';
 import {OwnedExtensionRuntime} from './owned-extension-runtime.ts';
@@ -70,22 +71,30 @@ try{
   const loaded={id:resource.id};
   const rawContexts:any[]=[];const offRawContexts=cdp.on('Runtime.executionContextCreated',(p,sid)=>{if(rawContexts.length<256)rawContexts.push({session:sid,context:p.context});});
   const extensionOrigin='chrome-extension://'+loaded.id;
-  const helper=async(context?:string)=>{
-    const page=await cdp.send('Target.createTarget',{url:extensionOrigin+'/helper.html',background:true,hidden:true,...(context?{browserContextId:context}:{})});
-    const attached=await cdp.send('Target.attachToTarget',{targetId:page.targetId,flatten:true});const s=new CdpSession(cdp,attached.sessionId);
-    await s.send('Emulation.setScriptExecutionDisabled',{value:true});
+  const leases=new OwnedResourceTargets(cdp,error=>{controllerFailures.push(error.message);launched?.proc.kill('SIGKILL');});
+  cdp.onClose(()=>leases.shutdown());
+  const leaseOperations=new Set<Promise<unknown>>();
+  const leaseOffs=[
+    cdp.on('Target.attachedToTarget',(p,parent)=>{
+      if(parent)return;
+      const session=new CdpSession(cdp,p.sessionId);
+      const operation=leases.attached(p.targetInfo.targetId,session).then(async owned=>{if(!owned)await session.send('Runtime.runIfWaitingForDebugger');}).catch(error=>{controllerFailures.push(String(error));});
+      leaseOperations.add(operation);void operation.finally(()=>leaseOperations.delete(operation));
+    }),
+    cdp.on('Target.detachedFromTarget',p=>{leases.detached(p.sessionId,p.targetId);cdp.dropSession(p.sessionId);}),
+    cdp.on('Target.targetDestroyed',p=>leases.destroyed(p.targetId)),
+  ];
+  await cdp.send('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:true,flatten:true});
+  const helper=async(context?:ResourceContext)=>{
+    const s=await leases.open(context);
+    await s.send('Page.navigate',{url:extensionOrigin+'/helper.html'});
     const call=async(expression:string,awaitPromise=true)=>{
       const r=await s.send('Runtime.evaluate',{expression,awaitPromise,returnByValue:awaitPromise},3000);
       if(r.exceptionDetails)throw new Error(r.exceptionDetails.text+': '+r.result?.description);
       return awaitPromise?r.result?.value:r.result;
     };
     for(let i=0;i<100;i++){try{if(await call('!!chrome.runtime && !!chrome.scripting'))break;}catch{}await new Promise(r=>setTimeout(r,10));}
-    const closers=new Set<()=>void>();let closed=false;
-    const documents=new OwnedFilterDocuments(loaded.id,!!context,{
-      send:(method,params,ms)=>s.send(method,params,ms),on:(method,fn)=>s.on(method,fn),
-      onClose(fn){closers.add(fn);return()=>{closers.delete(fn);};},
-      async close(){if(closed)return;closed=true;await cdp.send('Target.closeTarget',{targetId:page.targetId});for(const fn of [...closers])fn();},
-    },error=>{controllerFailures.push(error.message);});controllers.push(documents);
+    const documents=new OwnedFilterDocuments(loaded.id,!!context,s,error=>{controllerFailures.push(error.message);});controllers.push(documents);
     return {s,call,documents};
   };
   const normalHelper=await helper();
@@ -149,7 +158,7 @@ try{
   await normal.navigate('/same',leftFrame);const reloaded=await bind(normal,normalHelper,leftFrame);assert.notEqual(reloaded.document.documentId,left.document.documentId);assert.notEqual(reloaded.context.uniqueId,left.context.uniqueId);await assert.rejects(normalHelper.documents.insertStyle(left.binding,'#fixture{display:none!important}'),/Unknown filter document binding/);normalHelper.documents.forget(left.binding);proof.controllerRejectsReloadedBinding=true;
   try{await normalHelper.call(`chrome.scripting.insertCSS({target:{tabId:${left.document.tabId},documentIds:[${JSON.stringify(left.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'})`);proof.oldDocumentRejected=false;}catch{proof.oldDocumentRejected=true;}assert.equal(proof.oldDocumentRejected,true);
   assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',reloaded.context.uniqueId),'block');proof.oldDocumentDoesNotRetargetReload=true;
-  const privateContext=await cdp.send('Target.createBrowserContext',{disposeOnDetach:false});const privateHelper=await helper(privateContext.browserContextId),privatePage=await page(privateContext.browserContextId);await privatePage.navigate('/private');const privateTree=await privatePage.s.send('Page.getFrameTree');
+  const privateContext=await cdp.send('Target.createBrowserContext',{disposeOnDetach:false});const privateLeaseContext=leases.context(privateContext.browserContextId,()=>true);const privateHelper=await helper(privateLeaseContext),privatePage=await page(privateContext.browserContextId);await privatePage.navigate('/private');const privateTree=await privatePage.s.send('Page.getFrameTree');
   const privateIdentity=await privatePage.identity(privateTree.frameTree.frame.id);assert.equal(privateIdentity.value.incognito,true);assert.deepEqual(await lookup(normalHelper,privateIdentity.value.nonce),{ok:true,found:false});
   const privateBinding=await bind(privatePage,privateHelper,privateTree.frameTree.frame.id);assert.equal(privateBinding.document.incognito,true);proof.privateIdentityNotInNormalWorker=true;
   const privateStyle=await privateHelper.documents.insertStyle(privateBinding.binding,'#fixture{display:none!important}');await privateHelper.documents.completeStyle(privateStyle);assert.equal(await privatePage.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');proof.privateDocumentStyled=true;
@@ -186,7 +195,8 @@ try{
   await early.s.send('Debugger.enable');await early.s.send('Page.addScriptToEvaluateOnNewDocument',{worldName:'generated-identity-pause',source:'(()=>{const stop=()=>{debugger;};if(document.documentElement)stop();else{const o=new MutationObserver(()=>{if(document.documentElement){o.disconnect();stop();}});o.observe(document,{childList:true});}})();'});
   await early.navigate('/early');await ready;proof.early=earlyResult;assert.equal(earlyResult?.boundBeforeResume,true,JSON.stringify(earlyResult));assert.equal(earlyResult?.styleObservedWhilePaused,true);assert.equal(earlyResult?.completionError,undefined);assert.equal(await early.evaluate('window.generatedEarlyIdentityStyled'),true);proof.documentBoundStyleBeforeEarliestInline=true;
   offRawContexts();assert.deepEqual(frameFailures,[]);proof.actualTabFrameRegistryUsed=true;proof.frameRegistryFailures=frameFailures;
-  await Promise.all(controllers.map(controller=>controller.close()));assert.deepEqual(controllerFailures,[]);proof.helperCleanupCompleted=true;proof.documentControllerUsed=true;proof.controllerFailures=controllerFailures;
+  await Promise.all(controllers.map(controller=>controller.close()));assert.deepEqual(controllerFailures,[]);proof.helperCleanupCompleted=true;proof.documentControllerUsed=true;proof.managedHelperLeasesUsed=true;proof.controllerFailures=controllerFailures;
+  await leases.disposeContext(privateLeaseContext);await Promise.all([...leaseOperations]);for(const off of leaseOffs)off();leases.shutdown();assert.deepEqual(controllerFailures,[]);
   proof.scriptDisabledHiddenHelpers=true;proof.permissionScope=['scripting','HTTP/HTTPS host access'];proof.extensionId=loaded.id;
   fs.writeFileSync(path.join(proofRoot,'proof.json'),JSON.stringify(proof,null,2));console.log('Proof: '+path.join(proofRoot,'proof.json'));
   console.log('PASS actual document identity: immutable browser document IDs, identical frame URLs, isolated nonce, denied content lookup, reload non-retargeting, split private metadata, hidden script-disabled helpers and document-bound USER CSS before earliest inline. Application integration remains separate.');

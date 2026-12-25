@@ -27,5 +27,43 @@
     "A rebuilt native package matching these source changes.",
     "Installed application, real credentials, live reviews, or handoff."
   ],
-  "isolation": "Generated local HTTP fixtures, private HOME/DATA_DIR/CLAUDE_CONFIG_DIR/CODEX_HOME/TMPDIR and scratch browser profiles; no installed application or user data copied."
+  "isolation": "Generated local HTTP fixtures, private HOME/DATA_DIR/CLAUDE_CONFIG_DIR/CODEX_HOME/TMPDIR and scratch browser profiles; no installed application or user data copied.",
+  "composition": {
+    "log": "/tmp/hydor-check-lhg0ksnm/run.log",
+    "raw_proof": "/tmp/hydor-check-lhg0ksnm/tmp/hydor-filter-identity-proof-rCit3B/proof.json",
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.113",
+      "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.73"
+    },
+    "source_sha256": {
+      "server/browser/owned-filter-identity-browser-test.ts": "fc93d249164e34b3bd8610d6bbef5565219573d3620155f4cbf4bdb92f97f7c2",
+      "server/browser/owned-filter-documents.ts": "d5b09e1cc4d108d84a28cec782c7d38d635286114933aebee59e38562b9acc43",
+      "server/browser/owned-filter-frames.ts": "dba7cef888a2bcf22b4777315a5aa7805ea734b9bf4ea56a22d2240f0c717f13",
+      "server/browser/owned-resource-targets.ts": "ab9e579337e30d47f49fcaf050f40ab353db73d3acc3ecfd8704754cf160ad24"
+    },
+    "results": {
+      "sameUrlFramesAreDistinct": true,
+      "onlyBoundDocumentStyled": true,
+      "controllerRejectsReloadedBinding": true,
+      "oldDocumentDoesNotRetargetReload": true,
+      "privateIdentityNotInNormalWorker": true,
+      "privateDocumentStyled": true,
+      "freezeWakePreservesDocumentButRetiresBinding": true,
+      "ownerTransferRetiresBindingAndKeepsBrowsingEligible": true,
+      "closedTabRetiresBinding": true,
+      "actualOopNestedFrameSourceAndStyle": true,
+      "removedParentRetiresNestedBindings": true,
+      "sandboxFrameDocumentBoundStyle": true,
+      "documentBoundStyleBeforeEarliestInline": true,
+      "actualTabFrameRegistryUsed": true,
+      "helperCleanupCompleted": true,
+      "documentControllerUsed": true,
+      "managedHelperLeasesUsed": true,
+      "scriptDisabledHiddenHelpers": true
+    },
+    "limits": "Generated fixed-helper/runtime/Tab/lease composition only; production filtering, early private/child timing, packaged acceptance and handoff remain unproved."
+  }
 }
