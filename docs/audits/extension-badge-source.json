@@ -1,0 +1,266 @@
+{
+  "status": "source-badge-status-verified-matching-package-pending",
+  "baseCommit": "29140c798c195d8596cb566f3d1dca21e1f184ca",
+  "before": {
+    "route404": "/tmp/hydor-check-xfopoeoj/run.log",
+    "typeErrors": false,
+    "appSourceChanged": false
+  },
+  "checks": {
+    "fullAffected": {
+      "log": "/tmp/hydor-check-2arr4wkw/run.log",
+      "types": true,
+      "suites": 106,
+      "includesActualTwoPictureStreams": true,
+      "scope": "Before final frontend capability-loss guard/presentation cleanup; that final frontend state passes the separate full frontend/search/policy run."
+    },
+    "finalFrontendSearchAndPolicy": {
+      "log": "/tmp/hydor-check-iqb3iw6p/run.log",
+      "types": true,
+      "suites": 16
+    },
+    "focused": {
+      "log": "/tmp/hydor-check-fbi9ovug/run.log",
+      "types": true,
+      "suites": 5
+    }
+  },
+  "feasibility": [
+    {
+      "exit": 0,
+      "log": "/tmp/hydor-badge-probe-9zcsav1q/run.log",
+      "sourceCommit": "29140c798c195d8596cb566f3d1dca21e1f184ca",
+      "realDataUsed": false,
+      "installedAppChanged": false,
+      "fixtureProof": "/tmp/hydor-badge-probe-9zcsav1q/data/badge-uenltC/proof.json",
+      "result": {
+        "ok": true,
+        "chrome": "Chrome/159.0.8154.113",
+        "reviewedCopy": true,
+        "privatePipe": true,
+        "sandbox": true,
+        "hiddenManifestActionContext": true,
+        "identicalPageIdentity": true,
+        "windowIdMatches": true,
+        "perTabGetter": true,
+        "globalFallback": true,
+        "snapshots": [
+          {
+            "id": 1232742482,
+            "windowId": 1232742480,
+            "owner": "first",
+            "text": "A",
+            "global": "G",
+            "color": [
+              24,
+              80,
+              160,
+              255
+            ],
+            "title": "Generated global title"
+          },
+          {
+            "id": 1232742483,
+            "windowId": 1232742480,
+            "owner": "peer",
+            "text": "B",
+            "global": "G",
+            "color": [
+              24,
+              80,
+              160,
+              255
+            ],
+            "title": "Generated global title"
+          },
+          {
+            "id": 1232742482,
+            "windowId": 1232742480,
+            "owner": "first",
+            "text": "A",
+            "global": "G",
+            "color": [
+              24,
+              80,
+              160,
+              255
+            ],
+            "title": "Generated global title"
+          }
+        ],
+        "extensionTabList": [
+          {
+            "id": 1232742481,
+            "windowId": 1232742480,
+            "active": false
+          },
+          {
+            "id": 1232742482,
+            "windowId": 1232742480,
+            "active": true
+          },
+          {
+            "id": 1232742483,
+            "windowId": 1232742480,
+            "active": false
+          }
+        ],
+        "realKeychainUsed": false,
+        "generatedDataOnly": true,
+        "productionImplementation": false
+      }
+    },
+    {
+      "exit": 0,
+      "log": "/tmp/hydor-badge-probe-l_68ecur/run.log",
+      "sourceCommit": "29140c798c195d8596cb566f3d1dca21e1f184ca",
+      "realDataUsed": false,
+      "installedAppChanged": false,
+      "fixtureProof": "/tmp/hydor-badge-probe-l_68ecur/data/badge-45XgBh/proof.json",
+      "result": {
+        "ok": true,
+        "chrome": "Chrome/159.0.8154.113",
+        "reviewedCopy": true,
+        "privatePipe": true,
+        "sandbox": true,
+        "hiddenManifestActionContext": true,
+        "scriptDisabledRead": true,
+        "workerlessRead": true,
+        "hiddenReadDoesNotChangeTabs": true,
+        "identicalPageIdentity": true,
+        "windowIdMatches": true,
+        "perTabGetter": true,
+        "globalFallback": true,
+        "snapshots": [
+          {
+            "id": 2096100230,
+            "windowId": 2096100228,
+            "owner": "first",
+            "text": "A",
+            "global": "G",
+            "color": [
+              24,
+              80,
+              160,
+              255
+            ],
+            "title": "Generated global title"
+          },
+          {
+            "id": 2096100231,
+            "windowId": 2096100228,
+            "owner": "peer",
+            "text": "B",
+            "global": "G",
+            "color": [
+              24,
+              80,
+              160,
+              255
+            ],
+            "title": "Generated global title"
+          },
+          {
+            "id": 2096100230,
+            "windowId": 2096100228,
+            "owner": "first",
+            "text": "A",
+            "global": "G",
+            "color": [
+              24,
+              80,
+              160,
+              255
+            ],
+            "title": "Generated global title"
+          }
+        ],
+        "extensionTabList": [
+          {
+            "id": 2096100229,
+            "windowId": 2096100228,
+            "active": false
+          },
+          {
+            "id": 2096100230,
+            "windowId": 2096100228,
+            "active": true
+          },
+          {
+            "id": 2096100231,
+            "windowId": 2096100228,
+            "active": false
+          }
+        ],
+        "realKeychainUsed": false,
+        "generatedDataOnly": true,
+        "productionImplementation": false
+      }
+    }
+  ],
+  "boundaries": [
+    "Existing script-disabled hidden-target leases; no visible tab or new native command permission.",
+    "Fixed approved extension identity, current normal user-owned document, isolated visibility and before/after revocation/navigation fences.",
+    "Private/headless/shared/closed/sleeping/navigating/foreign status refused; existing agent API refusal remains.",
+    "Bounded status before protocol transfer and after reply; text12, title200, canonical RGBA; serialized two-entry queue and five-second deadline.",
+    "Only explicit user selection activates Chromium; status reads do not select tabs or invoke actions.",
+    "Sequential visible-only polling with immediate document refresh, abort and late-reply fencing; no reads continue after owned-page capability is lost."
+  ],
+  "translationCoverage": {
+    "newMessages": 9,
+    "languages": 7,
+    "guides": 8,
+    "preexistingMissingNonGerman": 184,
+    "newMissing": 0
+  },
+  "vectors": {
+    "log": "/tmp/hydor-check-ik8j8mu7/run.log",
+    "texts": 1353,
+    "new": 0,
+    "removed": 0
+  },
+  "changedFilesSha256": {
+    "README.md": "e574d5594f8c76bf8bee32757e35d3c0aefc1f3b4f178b1b491127629e85720c",
+    "docs/configuration.md": "06ef7cb7e14b86cfa0d9335068fa6a670c1c75818f08750494296c21d2baa937",
+    "docs/development.md": "de7db3d57c25dc4dec5d412b86976747b8f50cbeeac566b440452d9f5fcbc3aa",
+    "docs/features.md": "cbef38ee1dad183ced0551eb239e26b28c4f561e78faa2909b7a6b1c571d799e",
+    "docs/guide/07-web.md": "15e417330639e98bd931109473c7522f834fdcb412e63566ab907783cd0d6076",
+    "docs/guide/90-api.md": "a2458a1846b3a5c244a8d2ed9863b415cac7d6bbb12fa7df92b4b42c0f9b4757",
+    "docs/guide/de/07-web.md": "11a45fabcde9dc0734e35d5d1855d8839c214626029349fc7e9e40af00a65d31",
+    "docs/guide/el/07-web.md": "f4c584f2b4963d1b0129d3ec19da9906f0d9b5d90272aaf232a5be60b2861611",
+    "docs/guide/es/07-web.md": "3c0115ee9ac94643d4420ce26aaa7c21ded2de64b3cd5431fe7ad9b47f76a6eb",
+    "docs/guide/fr/07-web.md": "f427b3119f025ff5c9680762c01e75abb199dd5a17be55d7c222c3e743c4b990",
+    "docs/guide/ja/07-web.md": "2b88acbf0190920adcffd348347738da7653ab06b089742e6dbb1ffad25e717b",
+    "docs/guide/pt/07-web.md": "3706967ad0c6277b897b823e83aed5a88e987ec030023fab3477398667323aa4",
+    "docs/guide/zh/07-web.md": "9dbea2a389b2c6fd3b4fd3f70cd46b5804a6fec815dc7670d5857ffac966f01e",
+    "server/browser/browsing.ts": "25fcbb258546d93b9cdffff6151239c0174d5c3c30152e0a63af51db17a57772",
+    "server/browser/extensions.ts": "8b150c83f6e1fd12e9387ed23ba7bdd00bf316bd6c4c57dc8a6818c5d1f82304",
+    "server/browser/routes.ts": "b05b884a09c079b7fa17f548c35b4648322c5af816044f08d1efbb73ae8d9fdb",
+    "server/browser/session.ts": "15b916b8383b9f940039be272050bcc0733a4da28b0c6f44fd1cf55d1638ed38",
+    "server/browser/tools.ts": "be0e282a67db44ab3458e2a59a341128686f28e054df89283e8111d5d3f9a08e",
+    "tauri-client/tests/native-personal-browser.mjs": "44a547842515176faf734133cb5f90c7db133193fba19626ec4dc99c9242dd42",
+    "tauri-client/tests/personal-browser-proof.js": "539b109cbb992332cbf7ad2d2eb85b63f69189dc9eea0e5a1e2b0201d0a7e35d",
+    "web/src/features/browser/Extensions.tsx": "d7d6470a692b7d528cacad1fdcb9f9d6a2adbe283689780c0ba5553eb38a8213",
+    "web/src/i18n/de.json": "1166cfc2fb0b0dcdb83bb37437798cdcfa849a5bb1d2c59c7a597f6c261713a5",
+    "web/src/i18n/el.json": "3ccd3f7940c0cfbaca2caf80b176aae2f59cc88ba1f65baa3fe7b08a66d7ffbc",
+    "web/src/i18n/es.json": "903d72796f066b12f30a66f4c614f9c4194080911ffe3f0389f73f07577ab6dd",
+    "web/src/i18n/fr.json": "f3b8f0809a22e71272cdc8945aa85357362fd832eaa4d80845377b6337e445a3",
+    "web/src/i18n/ja.json": "2dfe7ff70faf7113e012d0ef8a79d930db7aa07889c86ae82a87ae385a502021",
+    "web/src/i18n/pt.json": "560ed7bbf7239a403c5b52e533893c880854331cc499bb3be9461368891bd3a9",
+    "web/src/i18n/strings.json": "150050183f84d68d4d16248e80eed55fe002a0ca19e02830569ed9f69dc0274b",
+    "web/src/i18n/zh.json": "9f6ddb1cbba5981fcae977c35261119c96813cfa0074416fcb57627f784b3003",
+    "server/browser/owned-extension-badge-routes-test.ts": "b22f9053d163fb9efd9bb814f4045e503430eec0900fd2fe8315f89b981434dd",
+    "server/browser/owned-extension-badges-browser-test.ts": "cd6c04500938cc4451b959ce48e76e6f25b6b842c26d94499a0830e810d78886",
+    "server/browser/owned-extension-badges-test.ts": "eabb7ebc1db9a92fc014834c8950523b2f27b74003a8ee719202c07c0f9d4d4a",
+    "server/browser/owned-extension-badges.ts": "7ca1aeb958a76e2473d9a150d792769745bb7b6e73825dc2df3fc55668b494ef",
+    "server/browser/owned-tab-selection-test.ts": "6b8919a91483f5757910b8139565b6eec20cdd7182e842557c0a9f27aea475eb",
+    "web/src/features/browser/extension-badges-test.ts": "69d9538ccb1da8ce946d28c8d1a7c74872103825cfc7a840b7b4586aca925bf1",
+    "web/src/features/browser/extension-badges.ts": "2f91a2d193326a2bade70212d25410bd7c6d3a7f886f6995c622557353596bf4"
+  },
+  "scope": "Real Chromium controller fixture mocks tab ownership at its unit boundary. Matching native UI, Linux and physical acceptance remain separate gates.",
+  "signedInstalledAppChanged": false,
+  "realDataUsed": false,
+  "realKeychainUsed": false,
+  "liveHandoffPerformed": false,
+  "dependenciesChanged": false
+}

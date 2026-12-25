@@ -28,6 +28,8 @@ The earlier `bbaaa4e2` package remains the broader baseline for six native scena
 
 Offline dependency checkpoint: the 25 December 2026 OSV npm snapshot reports zero matches across all three tracked npm lockfiles (710 root, 261 desktop and 65 fixture unique package versions per lockfile), with no extraction omissions. Generated controls verify the selected advisory is detected and cleared at its recorded fix. OSV-Scanner 2.8.1 ran with `--offline --no-resolve` in the isolated network namespace; no dependency graph was uploaded. See [scope and evidence](../docs/audits/npm-offline-2026-12-25.md). This does not replace semantic source review, separately scoped native advisory checks or installation acceptance.
 
+Badge source milestone: the streamed toolbar now reads approved extension text/color/title through existing script-disabled hidden targets, with selected-document/ownership/review fences and no read-triggered activation. Real Chromium same-URL peers, two picture streams, workerless defaults, revocation and cleanup pass; types plus 106 affected suites pass, and the final frontend/search/policy state passes 16 suites. Matching native UI/package, Linux and physical acceptance are pending. See [source evidence](../docs/audits/extension-badge-source.json).
+
 Never claim readiness from build success alone. Keep the signed app and its Keychain access unchanged.
 Do not start a second backend on live data or copy its database, vault, cookies or agent profiles into tests.
 Use scratch data for managed-host development. Review idleness must be checked at handoff time.

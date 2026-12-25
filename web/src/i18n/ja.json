@@ -35810,5 +35810,14 @@
   "Tauri task profiles require an owned Chromium executable": "Tauri のタスクプロファイルにはアプリが管理する Chromium 実行ファイルが必要です",
   "The extension changed after review": "確認後に拡張機能が変更されました",
   "Reviewed task browsing requires a full Chromium with its sandbox": "確認済みタスクのブラウジングにはサンドボックス付きの完全版 Chromium が必要です",
-  "Reviewed task browsing requires the Chromium sandbox; the browser did not start": "確認済みタスクのブラウジングには Chromium のサンドボックスが必要です。ブラウザは起動しませんでした"
+  "Reviewed task browsing requires the Chromium sandbox; the browser did not start": "確認済みタスクのブラウジングには Chromium のサンドボックスが必要です。ブラウザは起動しませんでした",
+  "Extension status is busy": "拡張機能の状態を確認中です",
+  "Open your Browser before reading extension status": "拡張機能の状態を確認する前にブラウザを開いてください",
+  "Review this extension before reading its status": "状態を確認する前にこの拡張機能のアクセス権を確認してください",
+  "Select this browser tab before reading its extension status": "拡張機能の状態を確認する前に、このブラウザのタブを選択してください",
+  "The extension status could not be confirmed": "拡張機能の状態を確認できませんでした",
+  "The extension status is unavailable": "拡張機能の状態を取得できません",
+  "The owned browser is unavailable": "アプリが管理するブラウザを利用できません",
+  "The selected browser page changed": "選択したブラウザのページが変わりました",
+  "The selected browser window changed": "選択したブラウザのウィンドウが変わりました"
 }

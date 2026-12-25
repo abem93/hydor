@@ -37631,5 +37631,14 @@
   "Tauri task profiles require an owned Chromium executable": "Tauri 任务配置文件需要由应用管理的 Chromium 可执行文件",
   "The extension changed after review": "扩展程序在检查后发生了更改",
   "Reviewed task browsing requires a full Chromium with its sandbox": "经过检查的任务浏览需要带沙盒的完整 Chromium",
-  "Reviewed task browsing requires the Chromium sandbox; the browser did not start": "经过检查的任务浏览需要 Chromium 沙盒；浏览器未启动"
+  "Reviewed task browsing requires the Chromium sandbox; the browser did not start": "经过检查的任务浏览需要 Chromium 沙盒；浏览器未启动",
+  "Extension status is busy": "正在读取扩展程序状态",
+  "Open your Browser before reading extension status": "请先打开浏览器，再读取扩展程序状态",
+  "Review this extension before reading its status": "请先检查此扩展程序的访问权限，再读取其状态",
+  "Select this browser tab before reading its extension status": "请先选择此浏览器标签页，再读取其扩展程序状态",
+  "The extension status could not be confirmed": "无法确认扩展程序状态",
+  "The extension status is unavailable": "扩展程序状态不可用",
+  "The owned browser is unavailable": "应用管理的浏览器不可用",
+  "The selected browser page changed": "所选浏览器页面已更改",
+  "The selected browser window changed": "所选浏览器窗口已更改"
 }

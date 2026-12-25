@@ -37633,5 +37633,14 @@
   "Tauri task profiles require an owned Chromium executable": "Τα προφίλ εργασιών Tauri απαιτούν εκτελέσιμο Chromium που διαχειρίζεται η εφαρμογή",
   "The extension changed after review": "Η επέκταση άλλαξε μετά τον έλεγχο",
   "Reviewed task browsing requires a full Chromium with its sandbox": "Η περιήγηση ελεγμένων εργασιών απαιτεί πλήρες Chromium με το περιβάλλον απομόνωσής του",
-  "Reviewed task browsing requires the Chromium sandbox; the browser did not start": "Η περιήγηση ελεγμένων εργασιών απαιτεί το περιβάλλον απομόνωσης Chromium· το πρόγραμμα περιήγησης δεν ξεκίνησε"
+  "Reviewed task browsing requires the Chromium sandbox; the browser did not start": "Η περιήγηση ελεγμένων εργασιών απαιτεί το περιβάλλον απομόνωσης Chromium· το πρόγραμμα περιήγησης δεν ξεκίνησε",
+  "Extension status is busy": "Γίνεται ήδη ανάγνωση της κατάστασης της επέκτασης",
+  "Open your Browser before reading extension status": "Ανοίξτε το πρόγραμμα περιήγησής σας πριν διαβάσετε την κατάσταση της επέκτασης",
+  "Review this extension before reading its status": "Ελέγξτε αυτή την επέκταση πριν διαβάσετε την κατάστασή της",
+  "Select this browser tab before reading its extension status": "Επιλέξτε αυτή την καρτέλα πριν διαβάσετε την κατάσταση των επεκτάσεών της",
+  "The extension status could not be confirmed": "Δεν ήταν δυνατή η επιβεβαίωση της κατάστασης της επέκτασης",
+  "The extension status is unavailable": "Η κατάσταση της επέκτασης δεν είναι διαθέσιμη",
+  "The owned browser is unavailable": "Το πρόγραμμα περιήγησης που διαχειρίζεται η εφαρμογή δεν είναι διαθέσιμο",
+  "The selected browser page changed": "Η επιλεγμένη σελίδα του προγράμματος περιήγησης άλλαξε",
+  "The selected browser window changed": "Το επιλεγμένο παράθυρο του προγράμματος περιήγησης άλλαξε"
 }

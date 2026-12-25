@@ -1,3 +1,4 @@
+import type {OwnedExtensionBadge} from './owned-extension-badges.ts';
 // Chrome extensions for your own browsing (the desktop app's browser runs them): where they come from (the Chrome Web Store,
 // a folder on this computer, another browser here), how each is read (its manifest: names in the user's language, its toolbar
 // button, icon and options page, what it asks for that the desktop app's browser does not have), and the registry of them
@@ -42,7 +43,7 @@ function readAll(db: DB): Stored[] {
   }
 }
 const writeAll = (db: DB, list: Stored[]) => kvSet(db, KEY, JSON.stringify(list));
-interface OwnedExtensionHost {sync:()=>Promise<boolean>;runtimeId:(id:string)=>string|undefined;agentsActive?:(id:string)=>boolean;action:(id:string)=>Promise<void>;revoke:(id:string)=>Promise<void>;}
+interface OwnedExtensionHost {sync:()=>Promise<boolean>;runtimeId:(id:string)=>string|undefined;agentsActive?:(id:string)=>boolean;action:(id:string)=>Promise<void>;badge:(id:string)=>Promise<OwnedExtensionBadge&{extension:string}>;revoke:(id:string)=>Promise<void>;}
 let ownedHost:OwnedExtensionHost|undefined;
 export function setOwnedExtensionHost(host:OwnedExtensionHost){ownedHost=host;}
 const ownedReviews=new WeakMap<DB,OwnedExtensionReviews>();
@@ -635,6 +636,13 @@ export function extensionRoutes(d: Deps) {
     if(b.agents){const list=readAll(db),entry=list.find(value=>value.id===id);if(!entry)throw new HttpError(409,'The extension changed after review');if(!entry.agents){entry.agents=true;writeAll(db,list);changed();}}
     const synced=await ownedHost?.sync(),active=synced&&!!ownedHost?.runtimeId(id)||b.agents&&ownedHost?.agentsActive?.(id)===true;
     return {approved:true,activation:active?'active':'pending'};
+  });
+  app.get('/api/browser/extensions/:id/badge',async(req,reply)=>{
+    managedReview();
+    if(process.env.HYDOR_DESKTOP!=='mac'||process.env.HYDOR_OWNED_BROWSER!=='streamed')throw new HttpError(409,'Your own browser is in the desktop app');
+    const id=(req.params as {id:string}).id;find(id);
+    if(!ownedHost)throw new HttpError(409,'Open your Browser before reading extension status');
+    reply.header('Cache-Control','private, no-store');return {badge:await ownedHost.badge(id)};
   });
   app.post('/api/browser/extensions/:id/action',async req=>{
     managedReview();const id=(req.params as {id:string}).id;find(id);

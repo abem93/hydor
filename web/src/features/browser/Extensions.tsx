@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { FolderOpen, MoreVertical, Pin, PinOff, Power, Puzzle, Settings2, Trash2 } from 'lucide-react';
 import type { BrowserExtension, ExtensionSource } from '@shared/browser';
-import { del, enc, patch, post } from '../../lib/api';
+import { api, del, enc, patch, post } from '../../lib/api';
 import { mu } from '../../lib/machine';
 import { toast, toastError } from '../../lib/store';
 import { Button, cx, IconButton, inputCls, MenuItem, MenuLabel, MenuSep, Popover, Switch, Throbber, useConfirm } from '../../components/ui';
-import { addFromStore, chooseFolder, desktopBrowser, extensionPage, listenBadges, loadExtensions, newTab, useBadges, useExtensions } from './browsing';
+import { addFromStore, chooseFolder, desktopBrowser, extensionPage, KEY, listenBadges, streamedBrowserHere, loadExtensions, newTab, useBadges, useExtensions, type ExtensionBadge } from './browsing';
 import { Note, Panel } from './Panel';
+import {useBrowser} from './store';
+import {watchExtensionBadges} from './extension-badges';
 
 /** An extension's icon, or a puzzle piece when it has none. */
 function Icon({ e, size }: { e: Pick<BrowserExtension, 'id' | 'icon'>; size: number }) {
@@ -86,6 +88,38 @@ function IconWithBadge({ e, size, badge }: { e: Pick<BrowserExtension, 'id' | 'i
 export function ExtensionButtons({ onManage }: { onManage: () => void }) {
   const state = useExtensions((s) => s.state);
   const badges = useBadges((s) => s.byId);
+  const view = useBrowser(s => s.views[KEY]);
+  const active = view?.tabs.find(t => t.active);
+  const streamed = streamedBrowserHere();
+  const scope = streamed && view?.open && view.driver === 'user' && active && !active.private && !active.asleep && !active.loading
+    ? JSON.stringify([active.id, active.url, active.loadedAt]) : null;
+  const statusIds = JSON.stringify((state?.extensions ?? []).filter(e => e.enabled && e.runtimeId && e.action).map(e => [e.id, e.runtimeId]));
+  useEffect(() => {
+    if (!streamed) {
+      if (!desktopBrowser()) useBadges.setState({ byId: {} });
+      return;
+    }
+    const publish = (badges: Record<string, ExtensionBadge>) => {
+      const byId = streamedBrowserHere() ? badges : {};
+      useBadges.setState(s => JSON.stringify(s.byId) === JSON.stringify(byId) ? s : { byId });
+    };
+    if (!scope) { publish({}); return; }
+    const ids = (JSON.parse(statusIds) as [string, string][]).map(([id]) => id);
+    return watchExtensionBadges({
+      ids,
+      read: async (id, signal) => {
+        if (!streamedBrowserHere()) throw new Error('The owned browser is unavailable');
+        return (await api<{ badge: ExtensionBadge }>('/api/browser/extensions/' + enc(id) + '/badge', { signal, base: '' })).badge;
+      },
+      publish,
+      visible: () => streamedBrowserHere() && document.visibilityState === 'visible',
+      visibility: fn => {
+        document.addEventListener('visibilitychange', fn);
+        return () => document.removeEventListener('visibilitychange', fn);
+      },
+    });
+  }, [streamed, scope, statusIds]);
+
   const [ask, confirmNode] = useConfirm();
   const [menu, setMenu] = useState(false);
   const [more, setMore] = useState<string | null>(null);
@@ -147,7 +181,7 @@ export function ExtensionButtons({ onManage }: { onManage: () => void }) {
           >
             <Icon e={e} size={20} />
             {b?.text && (
-              <span className="pointer-events-none absolute right-0 bottom-0 max-w-8 truncate rounded px-[3px] text-[9px] leading-[12px] font-semibold text-white" style={{ background: b.color || 'var(--accent)' }}>
+              <span translate="no" className="pointer-events-none absolute right-0 bottom-0 max-w-8 truncate rounded px-[3px] text-[9px] leading-[12px] font-semibold text-white" style={{ background: b.color || 'var(--accent)' }}>
                 {b.text}
               </span>
             )}

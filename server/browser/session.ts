@@ -25,7 +25,8 @@ import { launchDesktop, onDesktopFront, onDesktopInput, sendExtensions } from '.
 import { addDownload } from './downloads.ts';
 import { extensionsFor, onExtensionsChange,ownedExtensionReviews,setOwnedExtensionHost } from './extensions.ts';
 import {OwnedExtensionRuntime} from './owned-extension-runtime.ts';
-import {OwnedExtensionActions} from './owned-extension-actions.ts';
+import {OwnedExtensionActions,type ExtensionActionTab} from './owned-extension-actions.ts';
+import {OwnedExtensionBadges} from './owned-extension-badges.ts';
 import { hostPort, isPrivate, refusal, type Policy } from './guard.ts';
 import { BrowserProxy, contextProxy } from './proxy.ts';
 import { allow, hostOf } from './confirm.ts';
@@ -103,6 +104,18 @@ export class Chromium {
   private extensionRuntime?:OwnedExtensionRuntime;
   private extensionScope?:'browsing'|'agents';
   private extensionActions?:OwnedExtensionActions;
+  private extensionBadges?:OwnedExtensionBadges;
+  private ownsExtensionTab(tab:ExtensionActionTab):boolean{
+    const actual=this.tabs.get(tab.targetId);if(actual!==tab)return false;
+    const owner=ownerOf(actual);return this.ownedZoom&&!this.closed&&!owner.closed&&owner.key===BROWSING_KEY&&owner.driver==='user'&&owner.active===actual&&owner.chromium===this;
+  }
+  async ownedExtensionBadge(id:string){
+    const b=browserOf(BROWSING_KEY),tab=b?.active,runtimeId=this.extensionRuntime?.runtimeId(id);
+    if(!this.extensionBadges||!b||!tab||!runtimeId)throw new HttpError(409,'Review this extension before reading its status');
+    await b.settleSelection();
+    return {extension:id,...await this.extensionBadges.read(runtimeId,tab)};
+  }
+
   async ownedExtensionAction(id:string):Promise<void>{
     const b=browserOf(BROWSING_KEY),tab=b?.active,runtimeId=this.extensionRuntime?.runtimeId(id);
     if(!this.extensionActions||!tab||!runtimeId)throw new HttpError(409,'Review this extension before using it');
@@ -227,10 +240,10 @@ export class Chromium {
       if((personal||reviewedTask)&&deps&&process.connected===true){
         c.extensionScope=reviewedTask?'agents':'browsing';
         c.extensionRuntime=new OwnedExtensionRuntime(c.cdp,ownedExtensionReviews(deps.db),()=>c.close(true),c.extensionScope);
-        if(personal)c.extensionActions=new OwnedExtensionActions(c.cdp,tab=>{
-          const actual=c.tabs.get(tab.targetId);if(actual!==tab)return false;
-          const owner=ownerOf(actual);return c.ownedZoom&&!c.closed&&!owner.closed&&owner.key===BROWSING_KEY&&owner.driver==='user'&&owner.active===actual&&owner.chromium===c;
-        },id=>c.extensionRuntime?.approved(id)===true);
+        if(personal){
+          c.extensionActions=new OwnedExtensionActions(c.cdp,tab=>c.ownsExtensionTab(tab),id=>c.extensionRuntime?.approved(id)===true);
+          c.extensionBadges=new OwnedExtensionBadges(c.cdp,()=>{if(!c.resourceTargets)throw new HttpError(409,'The owned browser is unavailable');return c.resourceTargets.open();},tab=>c.ownsExtensionTab(tab),id=>c.extensionRuntime?.approved(id)===true);
+        }
         await c.syncOwnedExtensions();
       }
     } catch (e) {
@@ -810,6 +823,8 @@ export class SessionBrowser implements TabOwner {
   /** The groups of its tabs (your own browsing's: the tab column shows them). */
   groups = new TabGroups();
   active: Tab | null = null;
+  private selection:Promise<void>=Promise.resolve();
+  private selectionVersion=0;
   driver: 'agent' | 'user' = 'agent';
   /** A handoff invalidates any pending batch even when control returns between two actions. */
   takeovers = 0;
@@ -938,7 +953,7 @@ export class SessionBrowser implements TabOwner {
     this.groups.forget(tab.targetId);
     void this.streams.refresh().catch(() => {});
     for (const [id, r] of this.refs) if (r.tab === tab) this.refs.delete(id);
-    if (this.active === tab) this.setActive(this.tabs[this.tabs.length - 1] ?? null);
+    if (this.active === tab) void this.select(this.tabs[this.tabs.length - 1] ?? null).catch(e=>console.error(`[browser] selecting a tab: ${(e as Error).message}`));
     // The last private tab closing ends private browsing: the desktop app forgets the context's cookies, site data and cache.
     if (tab.incognito) this.endPrivate();
     // Your own browsing is never left without a tab (it is not closed by closing the last one, as an agent's is). Private
@@ -958,6 +973,7 @@ export class SessionBrowser implements TabOwner {
   }
 
   setActive(tab: Tab | null) {
+    this.selectionVersion++;
     const was = this.active;
     this.active = tab;
     if (was && was !== tab) void this.streams.refresh().catch(() => {});
@@ -965,6 +981,20 @@ export class SessionBrowser implements TabOwner {
     // A tab you go to that is asleep opens again.
     if (tab?.asleep && !tab.closed) this.wake(tab).catch((e) => console.error(`[browser] waking a tab: ${(e as Error).message}`));
   }
+
+  /** User tab selection also updates Chromium's real active tab; status reads never activate one. */
+  async select(tab:Tab|null):Promise<void>{
+    if(tab&&(!this.tabs.includes(tab)||tab.owner!==this))throw new HttpError(404,'That browser tab is not open');
+    this.setActive(tab);
+    if(!tab||this.key!==BROWSING_KEY||!this.chromium.ownedZoom)return;
+    const version=this.selectionVersion,target=tab.targetId;
+    const run=async()=>{
+      if(this.closed||this.driver!=='user'||this.active!==tab||this.selectionVersion!==version||tab.closed||tab.asleep||tab.owner!==this||tab.targetId!==target)return;
+      await this.chromium.cdp.send('Target.activateTarget',{targetId:target},undefined,2000);
+    };
+    const next=this.selection.then(run,run);this.selection=next;void next.catch(()=>{});await next;
+  }
+  settleSelection():Promise<void>{return this.selection;}
 
   /** Opens a sleeping tab's page again (the same tab, with its history). */
   async wake(t: Tab): Promise<void> {
@@ -1414,7 +1444,7 @@ export async function takeBack(tabId: string): Promise<SessionBrowser> {
   const url = t.url;
   const mine = await home.newTab();
   if (/^https?:/i.test(url)) await mine.navigate(url).catch(() => null);
-  home.setActive(mine);
+  await home.select(mine);
   home.changed();
   await tellAgent(b.key, 'I took the page back: it is mine again in my own browser, and your tab is closed.');
   // Its last tab closing closes its browser.
@@ -1594,5 +1624,6 @@ setOwnedExtensionHost({
   runtimeId:id=>browserOf(BROWSING_KEY)?.chromium.ownedExtensionId(id),
   agentsActive:id=>[...processes.values()].some(engine=>!engine.closed&&!!engine.profile&&engine.profile!==BROWSING_PROFILE&&!!engine.ownedExtensionId(id)),
   revoke:async id=>{await runOwnedExtensionEngines(engine=>engine.revokeOwnedExtension(id));},
+  badge:async id=>{const b=browserOf(BROWSING_KEY);if(!b)throw new HttpError(409,'Open your Browser before reading extension status');return b.chromium.ownedExtensionBadge(id);},
   action:async id=>{const b=browserOf(BROWSING_KEY);if(!b)throw new HttpError(409,'Open your Browser before using an extension');await b.chromium.ownedExtensionAction(id);},
 });

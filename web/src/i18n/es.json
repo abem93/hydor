@@ -35809,5 +35809,14 @@
   "Tauri task profiles require an owned Chromium executable": "Los perfiles de tareas de Tauri necesitan un ejecutable de Chromium gestionado por la aplicación",
   "The extension changed after review": "La extensión cambió después de la revisión",
   "Reviewed task browsing requires a full Chromium with its sandbox": "La navegación de tareas revisadas requiere Chromium completo con su aislamiento",
-  "Reviewed task browsing requires the Chromium sandbox; the browser did not start": "La navegación de tareas revisadas requiere el aislamiento de Chromium; el navegador no se inició"
+  "Reviewed task browsing requires the Chromium sandbox; the browser did not start": "La navegación de tareas revisadas requiere el aislamiento de Chromium; el navegador no se inició",
+  "Extension status is busy": "Se está consultando el estado de la extensión",
+  "Open your Browser before reading extension status": "Abre tu navegador antes de consultar el estado de la extensión",
+  "Review this extension before reading its status": "Revisa esta extensión antes de consultar su estado",
+  "Select this browser tab before reading its extension status": "Selecciona esta pestaña antes de consultar el estado de sus extensiones",
+  "The extension status could not be confirmed": "No se pudo confirmar el estado de la extensión",
+  "The extension status is unavailable": "El estado de la extensión no está disponible",
+  "The owned browser is unavailable": "El navegador administrado por la aplicación no está disponible",
+  "The selected browser page changed": "La página seleccionada del navegador ha cambiado",
+  "The selected browser window changed": "La ventana seleccionada del navegador ha cambiado"
 }

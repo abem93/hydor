@@ -1014,7 +1014,7 @@ export function browsingRoutes(d: Deps) {
           void b.tabs[0].navigate(browsingPrefs(db).home).catch(() => {});
         }
         const front = b.tabs[saved.active];
-        if (front) b.setActive(front);
+        if (front) await b.select(front);
         b.changed();
       }
       return b;
@@ -1072,7 +1072,7 @@ export function browsingRoutes(d: Deps) {
     } else if (o.private && o.newTab) t = await b.newTab({ private: true });
     else if (o.newTab && !blankOnly(b)) t = await b.newTab();
     else t = await b.tab();
-    b.setActive(t);
+    await b.select(t);
     // Settle the previous navigation before its delayed view can consume the next typed marker.
     recorder?.seen(b.view());
     // Typing the address of the page you are on reloads it: not another visit.
@@ -1104,7 +1104,7 @@ export function browsingRoutes(d: Deps) {
     else {
       // A browser with only a blank tab (it just started) uses it, unless the tab is to be private.
       const t = priv ? await b.newTab({ private: true }) : blankOnly(b) ? b.tabs[0] : await b.newTab();
-      b.setActive(t);
+      await b.select(t);
       recorder?.quiet(t.targetId);
       void t.navigate(browsingPrefs(db).home).catch(() => {});
       b.changed();

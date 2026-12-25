@@ -1809,7 +1809,7 @@ Hydor checks the signatures of downloaded CRX2 and CRX3 packages before installi
 
 In the Tauri preview, saved extension entries and preferences are kept, but old switches do not grant execution. In **Extensions**, choose **Review access**, inspect the requested permissions and choose **Approve copy**. Select **Also in agents’ browsers** in that review to include named task profiles. Only the fixed copy you reviewed runs; source-folder edits need another review. A personal-only review removes task permission while keeping the saved task preference. Switching task access off unloads the copy from running task profiles and keeps its consent for later. Turning the extension off or removing it withdraws approval everywhere. When a browser profile closes, Hydor gives it time to save its state. A stuck browser or a security failure can still require an immediate stop. Approved task copies also run when the standalone server has no desktop window. Web clients still sign in normally; this does not open your personal Browser or unlock the vault.
 
-Task extensions require a full Chromium browser with its sandbox and use your existing named profile folder. Fresh browsers and private tabs stay excluded. Activation in your personal Browser still waits while handed-over agent tabs are open. Review tokens expire after five minutes. Streamed browsing opens popup pages in a tab; badges and remaining compatibility checks are still being completed.
+Task extensions require a full Chromium browser with its sandbox and use your existing named profile folder. Fresh browsers and private tabs stay excluded. Activation in your personal Browser still waits while handed-over agent tabs are open. Review tokens expire after five minutes. Streamed browsing opens popup pages in a tab. Approved extensions show badge text and tooltips for the selected normal tab. Badges are hidden while the page is loading or asleep, for private tabs, or while an agent drives. Selecting a tab updates Chromium’s active tab; reading a badge does not select a tab or invoke an extension.
 
 Your own browser can run Chrome extensions: a password manager, a dark mode, a translator. Press **Menu** (⋯) → **Extensions**, or go to [Extensions](/browser?panel=extensions). Extensions run in the desktop app's own browser. Elsewhere the panel keeps them and says so ("Extensions run in the desktop app’s own browser. They are kept here and run there."). An extension runs with your sign-ins and can read the sites it asks for, so add only ones you trust.
 
@@ -2230,3 +2230,5 @@ Panels in Browser and Files open without a slide while the app is hidden, so the
 - "How do I approve an extension for named task profiles?"
 
 - "Do approved task extensions also work when the server has no desktop window?"
+
+- "Why is this tab’s extension badge hidden?"

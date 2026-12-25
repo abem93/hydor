@@ -219,7 +219,7 @@ export function browserRoutes(d: Deps) {
       await b.closeTab(t);
       return { view: b.view() };
     }
-    b.setActive(t);
+    await b.select(t);
     b.changed();
     return { view: b.view() };
   });
