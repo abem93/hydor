@@ -870,3 +870,8 @@ The flat-file upload regression uses an unmodified generated DataTransfer FileLi
 
 
 The isolated native Personal Browser check includes a generated extension popup/Options workflow, storage persistence, actual decoded WebKit pixels and no native bridge in extension content. Its new tabs use the same explicit watch leases as the other hidden fixture tabs; it asserts genuine hidden document visibility and makes no physical input or display claim. The fixture verifies selected extension feature sources against the package and records the package commit independently of the external test source. Never substitute a real browser profile or downloaded extension for these generated files.
+
+
+Reviewed task extensions use the existing named-profile path and automation credential policy with a sandboxed full Chromium, an inherited debugging pipe and a filtered child environment. Only verified snapshot receipts explicitly permitting agent use are loaded; legacy CLI extension paths are refused. Runtime synchronization unloads revoked task copies without stopping a healthy profile. The generated real-browser regression checks the normal user-navigation grant, immutable copies, fresh/private exclusion, live revocation and persistence of a generated HTTP-only cookie across a real process restart. This uses mocked managed ownership at its unit boundary; native packaged UI, physical and live-data handoff acceptance remain separate gates.
+
+Synchronization and global revocation attempt every running owned profile even when an earlier controller fails. The generated two-profile regression preserves the failing before-state and checks that peer extensions are unloaded before the error is returned.

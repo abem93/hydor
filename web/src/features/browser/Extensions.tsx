@@ -338,10 +338,10 @@ export function ExtensionButtons({ onManage }: { onManage: () => void }) {
 
 interface ReviewProposal {token:string;name:string;version:string;identityChanged:boolean;permissions:Record<string,string[]>;}
 function ExtensionReview({e}:{e:BrowserExtension}){
-  const [review,setReview]=useState<ReviewProposal|null>(null),[busy,setBusy]=useState(false);
-  const prepare=async()=>{setBusy(true);try{setReview(await post('/api/browser/extensions/reviews/prepare',{id:e.id}));}catch(error){toastError(error);}finally{setBusy(false);}};
+  const [review,setReview]=useState<ReviewProposal|null>(null),[busy,setBusy]=useState(false),[allowAgents,setAllowAgents]=useState(false);
+  const prepare=async()=>{setBusy(true);setAllowAgents(false);try{setReview(await post('/api/browser/extensions/reviews/prepare',{id:e.id}));}catch(error){toastError(error);}finally{setBusy(false);}};
   const cancel=async()=>{if(!review)return;setBusy(true);try{await post('/api/browser/extensions/reviews/cancel',{token:review.token});setReview(null);}catch(error){toastError(error);}finally{setBusy(false);}};
-  const approve=async()=>{if(!review)return;setBusy(true);try{const result=await post<{activation:string}>('/api/browser/extensions/reviews/approve',{token:review.token,agents:false});setReview(null);await loadExtensions();toast(result.activation==='active'?'Extension activated':'Approved; open your Browser to activate it');}catch(error){toastError(error);}finally{setBusy(false);}};
+  const approve=async()=>{if(!review)return;setBusy(true);try{const result=await post<{activation:string}>('/api/browser/extensions/reviews/approve',{token:review.token,agents:allowAgents});setReview(null);await loadExtensions();toast(result.activation==='active'?'Extension activated':'Approved; open your Browser to activate it');}catch(error){toastError(error);}finally{setBusy(false);}};
   const labels:Record<string,string>={required:'Required permissions',optional:'Optional permissions',hosts:'Site access',optionalHosts:'Optional site access',contentScripts:'Content script sites',externalSites:'Sites that can contact this extension',externalExtensions:'Extensions that can contact this extension'};
   return <section className="mt-3 rounded-lg border border-line p-3" aria-label="Extension access review">
     {!review?<Button size="sm" disabled={busy} onClick={()=>void prepare()}>Review access</Button>:<>
@@ -349,7 +349,8 @@ function ExtensionReview({e}:{e:BrowserExtension}){
       <p className="mt-2 text-xs text-fg-2">Review the requested access before running this fixed copy. Later edits to its source folder are not activated automatically.</p>
       {review.identityChanged&&<p className="mt-2 text-xs text-fg-2">This local copy uses a separate browser extension identity.</p>}
       <div className="mt-2 max-h-64 overflow-y-auto">{Object.entries(review.permissions).filter(([,values])=>values.length).map(([key,values])=><div key={key} className="mt-2"><div className="text-xs font-medium">{labels[key]||key}</div><ul className="mt-1 list-inside list-disc text-xs text-fg-2">{values.map((value,index)=><li translate="no" className="break-all" key={index}>{value}</li>)}</ul></div>)}</div>
-      <p className="mt-2 text-xs text-fg-3">Private browsing stays disabled. Agent-browser activation is still being completed.</p>
+      <label className="mt-3 flex items-center gap-2 text-xs"><Switch on={allowAgents} onChange={setAllowAgents} disabled={busy} label="Also in agents’ browsers" />Also in agents’ browsers</label>
+      <p className="mt-2 text-xs text-fg-3">Task access applies only to named profiles. Private tabs and fresh browsers stay excluded.</p>
       <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" disabled={busy} onClick={()=>void approve()}>Approve copy</Button><Button size="sm" variant="ghost" disabled={busy} onClick={()=>void cancel()}>Cancel</Button></div>
     </>}
   </section>;
@@ -389,7 +390,7 @@ function ExtensionRow({ e, runs }: { e: BrowserExtension; runs: boolean }) {
       )}
       {!!e.unsupported?.length && <div className="mt-1.5 text-[12px] leading-snug text-fg-3">Some parts may not work here: {[...new Set(e.unsupported.map(partName))].join(', ')}</div>}
       <label className="mt-2.5 flex items-center gap-2.5 text-[12.5px] text-fg-2">
-        <Switch disabled={managed} on={managed?false:e.agents} onChange={(agents) => void set({ agents })} label="Also in agents’ browsers" className="scale-90" />
+        <Switch disabled={managed&&!e.agentsApproved} on={managed?!!e.agentsApproved&&e.agents:e.agents} onChange={(agents) => void set({ agents })} label="Also in agents’ browsers" className="scale-90" />
         Also in agents’ browsers
       </label>
       {e.enabled && e.action && (
@@ -398,7 +399,7 @@ function ExtensionRow({ e, runs }: { e: BrowserExtension; runs: boolean }) {
           Pin to toolbar
         </label>
       )}
-      {managed&&<><p className="mt-2 text-xs text-fg-3">Saved agent preferences are retained; agent-browser activation is not available yet.</p><ExtensionReview e={e}/></>}
+      {managed&&<><p className="mt-2 text-xs text-fg-3">Review access to allow this fixed copy in named task profiles.</p><ExtensionReview e={e}/></>}
       <div className="mt-2.5 flex gap-2">
         {e.options && runs && (
           <Button size="sm" icon={<Settings2 size={14} />} onClick={() => void newTab(extensionPage(e.runtimeId??e.id, e.options!))}>

@@ -201,8 +201,8 @@ export function plainUserAgent(ua: string): string {
 
 interface LaunchOpts {
   /** Personal browsing keeps OS credential protection and requires the Chromium sandbox. */
-  purpose?: 'automation' | 'personal';
-  /** Private inherited transport for the supervised personal browser only. */
+  purpose?: 'automation' | 'personal' | 'reviewed-task';
+  /** Private inherited transport for app-owned supervised browsers. */
   pipe?: boolean;
   /** Explicit extension-management capability on that private pipe only. */
   extensionDebugging?: boolean;
@@ -222,6 +222,8 @@ interface LaunchOpts {
    */
   extensions?: string[];
 }
+
+const supervised = (o: LaunchOpts) => o.purpose === 'personal' || o.purpose === 'reviewed-task';
 
 function args(o: LaunchOpts, sandbox: boolean): string[] {
   const a = [
@@ -261,7 +263,7 @@ function args(o: LaunchOpts, sandbox: boolean): string[] {
 
 function start(bin: string, o: LaunchOpts, sandbox: boolean): Promise<Launched> {
   return new Promise((resolve, reject) => {
-    const env = o.purpose === 'personal'
+    const env = supervised(o)
       ? Object.fromEntries(['PATH', 'HOME', 'USER', 'LOGNAME', 'TMPDIR', 'LANG', 'LC_ALL', 'TZ', 'DISPLAY', 'XAUTHORITY', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP'].flatMap((key) => process.env[key] === undefined ? [] : [[key, process.env[key]!]]))
       : { ...process.env };
     const proc = spawn(bin, args(o, sandbox), { stdio: o.pipe ? ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] : ['ignore', 'ignore', 'pipe'], env });
@@ -275,7 +277,7 @@ function start(bin: string, o: LaunchOpts, sandbox: boolean): Promise<Launched> 
       if (e) {
         if(err && !(e as {stderr?:string}).stderr)Object.assign(e,{stderr:err});
         cdp?.close();
-        const waitForExit = o.purpose === 'personal' && proc.pid !== undefined && proc.exitCode === null && proc.signalCode === null;
+        const waitForExit = supervised(o) && proc.pid !== undefined && proc.exitCode === null && proc.signalCode === null;
         if (waitForExit) proc.once('exit', () => reject(e));
         try {
           proc.kill('SIGKILL');
@@ -307,12 +309,13 @@ function start(bin: string, o: LaunchOpts, sandbox: boolean): Promise<Launched> 
 }
 
 export async function launchChrome(c: ChromeInfo, o: Omit<LaunchOpts, 'shell'>): Promise<Launched> {
-  if((o.pipe&&o.purpose!=='personal')||(o.extensionDebugging&&(!o.pipe||o.purpose!=='personal')))throw new Error('Extension management requires a personal browser private pipe');
+  if((o.pipe&&!supervised(o))||(o.extensionDebugging&&(!o.pipe||!supervised(o))))throw new Error('Extension management requires a supervised browser private pipe');
+  if(o.purpose==='reviewed-task'&&(!o.pipe||!o.extensionDebugging||o.extensions?.length))throw new Error('Reviewed task extensions require a private pipe with approved-copy management');
   if (c.source === 'desktop' || c.path === DESKTOP_CHROME) throw new Error('The desktop app’s own browser is started by the desktop app (launchDesktop), not run as a program');
-  if (o.purpose === 'personal') isolatedPersonalProfile(o.userDataDir);
+  if (supervised(o)) isolatedPersonalProfile(o.userDataDir);
   fs.mkdirSync(o.userDataDir, { recursive: true, mode: 0o700 });
   const opts = { ...o, shell: c.shell };
-  if (o.purpose === 'personal' && (c.shell || noSandbox.has(c.path))) throw new Error('Personal browsing requires a full Chromium with its sandbox');
+  if (supervised(o) && (c.shell || noSandbox.has(c.path))) throw new Error(o.purpose==='personal'?'Personal browsing requires a full Chromium with its sandbox':'Reviewed task browsing requires a full Chromium with its sandbox');
   if (!noSandbox.has(c.path)) {
     try {
       return await start(c.path, opts, true);
@@ -320,7 +323,7 @@ export async function launchChrome(c: ChromeInfo, o: Omit<LaunchOpts, 'shell'>):
       const why = String((e as { stderr?: string }).stderr ?? '');
       // Ubuntu 23.10+ and containers often refuse the sandbox's user namespaces; so does running as root.
       if (!/sandbox|namespace|--no-sandbox|zygote/i.test(why)) throw new Error(`${(e as Error).message}${why ? `: ${lastLine(why)}` : ''}`);
-      if (o.purpose === 'personal') throw new Error('Personal browsing requires the Chromium sandbox; the browser did not start');
+      if (supervised(o)) throw new Error(o.purpose==='personal'?'Personal browsing requires the Chromium sandbox; the browser did not start':'Reviewed task browsing requires the Chromium sandbox; the browser did not start');
       noSandbox.add(c.path);
       const line = why.split('\n').find((l) => /sandbox/i.test(l)) ?? why;
       console.warn(`[browser] Chrome's sandbox is not available here; running without it (${lastLine(line)})`);

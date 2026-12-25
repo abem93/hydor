@@ -1389,6 +1389,7 @@ Klicke in eine der Seiten in Tauris geteilter Ansicht: Adressleiste, Seitensuche
 
 In Tauri ändern **Zoom** und ⌘+/⌘−/⌘0 das Seitenlayout, während der Bereich gleich groß bleibt. Seiten derselben Website teilen deine Wahl, solange der Browser geöffnet ist. Private Tabs haben eigene Werte, die beim Schließen des letzten privaten Tabs vergessen werden. **Zoom zurücksetzen** verwendet deinen gespeicherten Standard aus den Browsereinstellungen. Eine Größenänderung behält Zoom und Zeigerpositionen bei; die Stile der Website werden nicht umgeschrieben.
 
+
 In der Tauri-Vorschau speichert **Menü → Screenshot oder PDF** einen PNG-Screenshot des sichtbaren Bereichs, der ganzen Seite oder eine PDF-Datei in Downloads. Ganze Seiten sind auf 16.384 CSS-Pixel je Richtung und insgesamt 32 Millionen Bildpunkte begrenzt; jede Datei darf höchstens 32 MB groß sein. Diese Exporte werden nicht in die Zwischenablage kopiert. Ein Export bricht ab, wenn der Tab navigiert oder einem Agenten übergeben wird. Aus privaten Tabs exportierte Dateien werden nicht im Browserverlauf erfasst.
 
 ### Browser-Einstellungen
@@ -1801,9 +1802,13 @@ Um stattdessen eine Datei zu importieren, drücke **Aus einer Datei** und wähle
 
 ## Chrome-Erweiterungen
 
+![Erweiterungszugriff vor der Freigabe für benannte Aufgabenprofile prüfen](images/web-extension-review.webp)
+
 Hydor prüft die Signaturen heruntergeladener CRX2- und CRX3-Pakete vor der Installation. Bei einer ungültigen Signatur, einem geänderten Download oder einem beschädigten Paket bleibt die bisherige Erweiterung erhalten. Ein selbst geladener Ordner ist lokaler Quellcode, kein signiertes Store-Paket.
 
-In der Tauri-Vorschau bleiben gespeicherte Erweiterungen und Einstellungen erhalten; alte Schalter erlauben jedoch keine Ausführung. Wähle unter **Erweiterungen** die Option **Zugriff prüfen**, prüfe die angeforderten Berechtigungen und wähle **Kopie genehmigen**. Nur diese feste Kopie läuft in deinem persönlichen Browser; Änderungen am Quellordner werden nicht automatisch übernommen. Die Prüfung läuft nach fünf Minuten ab. Die Aktivierung wartet, solange Agenten-Tabs geöffnet sind; öffne deinen Browser erneut, um eine wartende Kopie zu aktivieren. Hefte eine genehmigte Erweiterung an, um ihre Symbolleistenaktion zu nutzen. Ausschalten oder Entfernen widerruft die Genehmigung. Die Aktivierung für private und Agenten-Tabs, die Popup-Kompatibilität und Badges werden noch fertiggestellt.
+In der Tauri-Vorschau bleiben gespeicherte Erweiterungen und Einstellungen erhalten; alte Schalter erlauben jedoch keine Ausführung. Wähle unter **Erweiterungen** die Option **Zugriff prüfen**, prüfe die angeforderten Berechtigungen und wähle **Kopie genehmigen**. Aktiviere bei dieser Prüfung **Auch in den Browsern der Agenten**, um benannte Aufgabenprofile einzubeziehen. Nur die geprüfte feste Kopie wird ausgeführt; Änderungen am Quellordner brauchen eine neue Prüfung. Eine Genehmigung nur für deinen persönlichen Browser entzieht Aufgaben die Berechtigung, erhält aber die gespeicherte Einstellung. Schaltest du den Aufgabenzugriff aus, wird die Kopie aus laufenden Aufgabenprofilen entfernt; die Genehmigung bleibt für später erhalten. Ausschalten oder Entfernen der Erweiterung widerruft die Genehmigung überall.
+
+Aufgabenerweiterungen benötigen ein vollständiges Chromium mit Sandbox und verwenden deinen vorhandenen benannten Profilordner. Browser ohne Profil und private Tabs bleiben ausgeschlossen. Die Aktivierung in deinem persönlichen Browser wartet weiterhin, solange übergebene Agenten-Tabs geöffnet sind. Prüfungen laufen nach fünf Minuten ab. Beim gestreamten Browsen öffnen sich Popup-Seiten in einem Tab; Badges und weitere Kompatibilitätsprüfungen werden noch fertiggestellt.
 
 Dein eigener Browser kann Chrome-Erweiterungen ausführen: einen Passwortmanager, einen Dunkelmodus, einen Übersetzer. Drücke **Menü** (⋯) → **Erweiterungen** oder gehe zu [Erweiterungen](/browser?panel=extensions). Erweiterungen laufen im eigenen Browser der Desktop-App. Anderswo bewahrt das Panel sie auf und weist darauf hin („Erweiterungen laufen im eigenen Browser der Desktop-App. Sie werden hier gespeichert und dort ausgeführt.“). Eine Erweiterung läuft mit deinen Anmeldungen und kann die Seiten lesen, für die sie Zugriff anfordert. Füge deshalb nur Erweiterungen hinzu, denen du vertraust.
 
@@ -2222,3 +2227,5 @@ Die Spalten in Browser und Dateien öffnen sich ohne Einschieben, während die A
 - „Hilf mir, Hydor Tauri zum Standardbrowser meines Macs zu machen.“ (Den Systemdialog bestätigst du selbst.)
 
 - “Öffne den Browser dieser Unterhaltung, damit ich übernehmen und selbst eine Datei auswählen kann; warte, bis ich ihn zurückgebe.”
+
+- "Wie genehmige ich eine Erweiterung für benannte Aufgabenprofile?"

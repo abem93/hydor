@@ -62,6 +62,10 @@ export class OwnedExtensionReviews {
     if(kvGet(this.db,KEY)!==original)throw stale();
     return result;
   }
+  hasAgentConsent(id:string):boolean{
+    const receipt=this.receipts().find(row=>row.id===id),source=this.sources().find(entry=>entry.id===id);
+    return !!(receipt?.agents&&source&&fingerprint(source)===receipt.fingerprint);
+  }
   isCurrent(id:string,hash:string,where:'browsing'|'agents'):boolean{
     const receipt=this.receipts().find(r=>r.id===id),source=this.sources().find(e=>e.id===id);
     return !!(receipt&&source?.enabled&&receipt.snapshot.hash===hash&&fingerprint(source)===receipt.fingerprint&&(where==='browsing'||source.agents&&receipt.agents));

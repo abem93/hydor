@@ -537,6 +537,10 @@ export interface BrowserExtension {
   installedAt: number;
   /** Verified loaded copy in the owned Tauri browser. */
   runtimeId?: string;
+  /** Explicit fixed-copy consent for named task profiles, independent of the saved switch. */
+  agentsApproved?: boolean;
+  /** The approved copy is loaded in at least one running owned task profile. */
+  agentsActive?: boolean;
 }
 
 /** An extension installed in another browser on this computer, which can be brought in. */

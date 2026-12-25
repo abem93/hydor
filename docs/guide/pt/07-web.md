@@ -1389,6 +1389,7 @@ Clique em uma página na visualização dividida do Tauri para que a barra de en
 
 No Tauri, **Zoom** e ⌘+/⌘−/⌘0 mudam o layout da página sem mudar o tamanho do painel. Páginas do mesmo site compartilham sua escolha enquanto o navegador está aberto. Abas privadas mantêm valores separados, esquecidos quando a última é fechada. **Redefinir zoom** usa seu padrão salvo nas configurações do navegador. Redimensionar o painel preserva o zoom e a posição do ponteiro, sem reescrever os estilos do site.
 
+
 Na prévia do Tauri, **Menu → Captura de tela ou PDF** salva em Downloads um PNG da área visível, da página inteira ou um PDF. As capturas completas são limitadas a 16.384 pixels CSS por direção e reduzidas a no máximo 32 milhões de pixels; cada arquivo tem limite de 32 MB. Esses arquivos não são copiados para a área de transferência. A exportação para se a aba navegar ou for entregue a um agente. Exportações explícitas de abas privadas criam arquivos sem adicioná-los ao histórico.
 
 ### Configurações do navegador
@@ -1801,9 +1802,13 @@ Para trazer um arquivo, pressione **De um arquivo** e escolha um arquivo de favo
 
 ## Extensões do Chrome
 
+![Revise o acesso da extensão antes de permitir perfis de tarefas com nome](images/web-extension-review.webp)
+
 O Hydor verifica as assinaturas dos pacotes CRX2 e CRX3 baixados antes de instalá-los. Uma assinatura inválida, um download alterado ou um pacote danificado mantém a extensão anterior. Uma pasta que você carrega é código-fonte local, não um pacote assinado da loja.
 
-Na prévia do Tauri, suas extensões e preferências salvas são mantidas, mas os controles antigos não autorizam a execução. Em **Extensões**, escolha **Revisar acesso**, confira as permissões solicitadas e escolha **Aprovar cópia**. Somente essa cópia fixa é executada no seu navegador pessoal; editar a pasta de origem não a atualiza automaticamente. A revisão expira após cinco minutos. A ativação espera enquanto houver abas de agentes abertas; abra ou reabra seu navegador para ativar uma cópia pendente. Fixe uma extensão aprovada para usar sua ação na barra. Desativar ou remover a extensão retira a aprovação. A ativação privada e para agentes, a compatibilidade de pop-ups e os indicadores ainda estão em desenvolvimento.
+Na prévia do Tauri, suas extensões e preferências salvas são mantidas, mas os controles antigos não autorizam a execução. Em **Extensões**, escolha **Revisar acesso**, confira as permissões solicitadas e escolha **Aprovar cópia**. Marque **Também nos navegadores dos agentes** nessa revisão para incluir os perfis de tarefas com nome. Somente a cópia fixa que você revisou é executada; alterações na pasta de origem exigem outra revisão. Uma aprovação apenas para seu navegador pessoal retira a permissão das tarefas e mantém a preferência salva. Desativar o acesso das tarefas remove a cópia dos perfis de tarefas em execução e mantém o consentimento para depois. Desativar ou remover a extensão retira a aprovação em todos os lugares.
+
+As extensões de tarefas exigem um Chromium completo com sua sandbox e usam a pasta existente do perfil com nome. Navegadores sem perfil e abas privadas continuam excluídos. A ativação no seu navegador pessoal ainda espera enquanto houver abas entregues a agentes abertas. As revisões expiram após cinco minutos. Na navegação transmitida, as páginas de pop-up abrem em uma aba; os indicadores e outras verificações de compatibilidade continuam em desenvolvimento.
 
 Seu próprio navegador pode executar extensões do Chrome: um gerenciador de senhas, um modo escuro, um tradutor. Pressione **Menu** (⋯) → **Extensões**, ou vá para [Extensões](/browser?panel=extensions). As extensões são executadas no navegador do próprio app para desktop. Em outros lugares, o painel as mantém e avisa isso (“As extensões são executadas no navegador do próprio app para desktop. Elas ficam guardadas aqui e são executadas lá.”). Uma extensão funciona com os seus logins e pode ler os sites que ela pede, então adicione apenas extensões em que você confia.
 
@@ -2222,3 +2227,5 @@ Os painéis de Navegador e Arquivos abrem sem deslizar enquanto o app está ocul
 - “Ajude-me a tornar o Hydor Tauri o navegador padrão do meu Mac.” (confirme você a caixa de diálogo do sistema)
 
 - “Abra o navegador desta sessão para eu assumir e escolher um arquivo; espere até eu devolver o controle.”
+
+- "Como aprovo uma extensão para perfis de tarefas com nome?"

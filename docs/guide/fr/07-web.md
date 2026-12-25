@@ -1801,9 +1801,14 @@ Pour importer un fichier à la place, appuyez sur **Depuis un fichier** et chois
 
 ## Extensions Chrome
 
+![Examinez les accès de l’extension avant d’autoriser les profils de tâches nommés](images/web-extension-review.webp)
+
 Hydor vérifie les signatures des paquets CRX2 et CRX3 téléchargés avant de les installer. Une signature invalide, un téléchargement modifié ou un paquet endommagé laisse l’extension précédente en place. Un dossier que vous chargez vous-même contient du code source local, pas un paquet signé de la boutique.
 
-Dans la préversion Tauri, vos extensions et préférences enregistrées sont conservées, mais les anciens interrupteurs ne permettent pas leur exécution. Dans **Extensions**, choisissez **Examiner les accès**, vérifiez les autorisations demandées, puis choisissez **Approuver la copie**. Seule cette copie figée fonctionne dans votre navigateur personnel ; modifier son dossier source ne la met pas à jour automatiquement. La validation expire après cinq minutes. L’activation attend tant que des onglets d’agents sont ouverts ; ouvrez ou rouvrez votre navigateur pour activer une copie en attente. Épinglez une extension approuvée pour utiliser son action dans la barre. La désactiver ou la supprimer retire l’approbation. L’activation privée et pour les agents, la compatibilité des fenêtres contextuelles et les badges restent en cours de réalisation.
+
+Dans la préversion Tauri, vos extensions et préférences enregistrées sont conservées, mais les anciens interrupteurs ne permettent pas leur exécution. Dans **Extensions**, choisissez **Examiner les accès**, vérifiez les autorisations demandées, puis choisissez **Approuver la copie**. Sélectionnez **Aussi dans les navigateurs des agents** dans cet examen pour inclure les profils de tâches nommés. Seule la copie figée examinée s’exécute ; les modifications du dossier source nécessitent un nouvel examen. Une approbation limitée à votre navigateur personnel retire l’autorisation des tâches tout en conservant la préférence enregistrée. Désactiver l’accès des tâches retire la copie des profils de tâches en cours et conserve le consentement pour plus tard. Désactiver ou retirer l’extension révoque l’approbation partout.
+
+Les extensions des tâches nécessitent un Chromium complet avec son bac à sable et utilisent le dossier existant du profil nommé. Les navigateurs sans profil et les onglets privés restent exclus. L’activation dans votre navigateur personnel attend toujours tant que des onglets confiés aux agents sont ouverts. Les examens expirent après cinq minutes. En navigation diffusée, les pages contextuelles s’ouvrent dans un onglet ; les badges et les autres vérifications de compatibilité restent en cours.
 
 Votre propre navigateur peut exécuter des extensions Chrome : un gestionnaire de mots de passe, un mode sombre, un traducteur. Appuyez sur **Menu** (⋯) → **Extensions**, ou allez à [Extensions](/browser?panel=extensions). Les extensions s’exécutent dans le navigateur propre à l’app de bureau. Ailleurs, le panneau les conserve et l’indique (« Les extensions s’exécutent dans le navigateur propre à l’app de bureau. Elles sont conservées ici et s’exécutent là-bas. »). Une extension s’exécute avec vos connexions et peut lire les sites qu’elle demande ; n’ajoutez donc que celles auxquelles vous faites confiance.
 
@@ -2222,3 +2227,5 @@ Les panneaux de Navigateur et Fichiers s’ouvrent sans glissement lorsque l’a
 - « Aidez-moi à faire de Hydor Tauri le navigateur par défaut de mon Mac. » (confirmez vous-même la boîte de dialogue du système)
 
 - “Ouvrez le navigateur de cette session pour que je puisse prendre la main et choisir un fichier ; attendez que je vous rende la main.”
+
+- "Comment approuver une extension pour les profils de tâches nommés ?"

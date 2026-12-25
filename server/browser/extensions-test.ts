@@ -532,6 +532,32 @@ test('managed review routes bind one-use consent to the installed fixed copy wit
  }
 });
 
+test('task consent is explicit, reflects the fixed copy and preserves legacy switches',async()=>{
+ const flavor=process.env.HYDOR_DESKTOP_FLAVOR,connected=Object.getOwnPropertyDescriptor(process,'connected');
+ const dir=path.join(tmp,'generated-task-consent');write(path.join(dir,'manifest.json'),manifest({name:'Generated task consent',manifest_version:3}));
+ let id:string|undefined;
+ try{
+  process.env.HYDOR_DESKTOP_FLAVOR='tauri';Object.defineProperty(process,'connected',{configurable:true,value:true});
+  const installed=await call('POST','/api/browser/extensions/folder',{path:dir});assert.equal(installed.status,200);id=installed.json.extension.id;
+  const state=async()=>(await call('GET','/api/browser/extensions')).json.extensions.find((entry:any)=>entry.id===id);
+  await call('PATCH','/api/browser/extensions/'+id,{agents:true});assert.equal((await state()).agentsApproved,false,'A legacy switch is not fixed-copy consent');assert.equal((await ex.ownedExtensionReviews(db).eligible('agents')).length,0);
+  await call('PATCH','/api/browser/extensions/'+id,{agents:false});
+  let prepared=await call('POST','/api/browser/extensions/reviews/prepare',{id});
+  const approved=await call('POST','/api/browser/extensions/reviews/approve',{token:prepared.json.token,agents:true});assert.equal(approved.status,200);
+  assert.equal((await state()).agents,true,'Explicit task approval also enables the requested task preference');assert.equal((await state()).agentsApproved,true);
+  assert.equal((await ex.ownedExtensionReviews(db).eligible('agents')).length,1);
+  await call('PATCH','/api/browser/extensions/'+id,{agents:false});assert.equal((await state()).agentsApproved,true,'The consent receipt survives a task switch');assert.equal((await ex.ownedExtensionReviews(db).eligible('agents')).length,0);
+  await call('PATCH','/api/browser/extensions/'+id,{agents:true});assert.equal((await ex.ownedExtensionReviews(db).eligible('agents')).length,1);
+  prepared=await call('POST','/api/browser/extensions/reviews/prepare',{id});await call('POST','/api/browser/extensions/reviews/approve',{token:prepared.json.token,agents:false});
+  assert.equal((await state()).agentsApproved,false,'A later personal-only review removes task consent');assert.equal((await state()).agents,true,'Personal-only review keeps the saved legacy preference');assert.equal((await ex.ownedExtensionReviews(db).eligible('agents')).length,0);
+  await call('PATCH','/api/browser/extensions/'+id,{enabled:false});assert.equal((await state()).agentsApproved,false);
+ }finally{
+  if(id){await ex.ownedExtensionReviews(db).revoke(id);await call('DELETE','/api/browser/extensions/'+id);}
+  if(connected)Object.defineProperty(process,'connected',connected);else delete (process as any).connected;
+  if(flavor===undefined)delete process.env.HYDOR_DESKTOP_FLAVOR;else process.env.HYDOR_DESKTOP_FLAVOR=flavor;
+ }
+});
+
 test('the icon: the file with its content type; none for an extension without one', async () => {
   const r = await call('GET', `/api/browser/extensions/${eOn}/icon`);
   assert.equal(r.status, 404, 'its manifest names no icon');

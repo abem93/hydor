@@ -1,0 +1,77 @@
+{
+  "status": "task-extension-source-verified-native-package-pending",
+  "baseCommit": "814af1fdd72ca935a2761993c58bdf3b8c5dcaa9",
+  "affectedCheck": {
+    "exit": 0,
+    "types": true,
+    "suites": 111,
+    "log": "/tmp/hydor-check-g5_8fg18/run.log"
+  },
+  "newRegressions": [
+    "Scope-specific consent and cancellation with generated receipts and mocked protocol",
+    "Private-pipe task launcher, no legacy paths or unsafe fallback; generated executable",
+    "Real Chromium named profiles with generated local pages, immutable approved code, switch/review revocation, fresh/private exclusions, reopened cookie/profile state",
+    "Multi-profile synchronization and global revocation continue after another controller fails"
+  ],
+  "beforeFailures": {
+    "scope": "/tmp/hydor-check-_ilfvzcx/run.log",
+    "launcher": "/tmp/hydor-check-9s6yf2wg/run.log",
+    "metadata": "/tmp/hydor-check-3qpc3x5i/run.log",
+    "multiProfileRevocation": "/tmp/hydor-check-yrhczyxl/run.log"
+  },
+  "intermediateCheck": {
+    "log": "/tmp/hydor-check-rss_op3o/run.log",
+    "passed": 107,
+    "total": 111,
+    "failures": [
+      "German guide image ordering",
+      "Three browser tests timed out"
+    ]
+  },
+  "targetedFollowup": {
+    "log": "/tmp/hydor-check-jciqpbrk/run.log",
+    "types": true,
+    "passed": 5,
+    "total": 5
+  },
+  "guideDemo": {
+    "baseCommit": "814af1fdd72ca935a2761993c58bdf3b8c5dcaa9",
+    "uncommittedPatchSha256": "e9502d38bcab86c3f572a9d331a35888ee951c52529cbf041af78b2ff3e5a274",
+    "exit": 0,
+    "images": {
+      "web-extension-review-light.webp": "41a086af8a2fa4dfa9224e864f600621eeeb2043487b08fd7293f4bcab3fd2c1",
+      "web-extension-review.webp": "7ed6c667fd2903e006acb0bd1aea7fb9f63c41fdf1b13f4dcceae34795182d7c"
+    },
+    "guideDemoOnly": true,
+    "nativeBehaviorProofSeparate": true,
+    "generatedDataOnly": true,
+    "root": "/tmp/hydor-task-extension-guide-y_24d6u0"
+  },
+  "changedCodeSha256": {
+    "scripts/guide-shots/extension-review-shot.mjs": "1844be16298528d80c1286eac4df99fd949dc0a22ecd46b50675ec1b13f582dd",
+    "server/browser/owned-extension-runtime-scope-test.ts": "8c914921ae741fc310c623d976b2a79f82baa1485f080ba52605026151b15c99",
+    "server/browser/owned-task-profile-browser-test.ts": "dadad7dc07996b054e768508fb220e39454c9862d7164ccab9df8b2f1fa52e57",
+    "server/browser/reviewed-task-launch-test.ts": "1b5c804322ccb5daa3b440c400ea9d793407b29a04fd217a2753e87376c9b83e",
+    "server/browser/chrome.ts": "4eeb2f1206d5a2b7192e8093155c24777f0dd54bcbabb90baa1ca77210d1d107",
+    "server/browser/extensions-test.ts": "5d07d60ddb61eb7369335698feaa05c453c0bb5a165a80a55e4003534d4691b5",
+    "server/browser/extensions.ts": "920be3a9a331f8969f9908129391e8afbba17951b2c7ec451fdff782b9dc5bec",
+    "server/browser/owned-extension-reviews.ts": "333bbf06835f641c505ef0d755e86840c8851a9aa68023c382cc6ac100a65712",
+    "server/browser/owned-extension-runtime.ts": "08272d039350aa3bac58daccfca939fbe2fe3f3ecac86054d7c2902fec63e02e",
+    "server/browser/session.ts": "cc0580f9116a036b0f0cdf4127ff8c468ed841c8c780840ed2db00a120b19f76",
+    "server/browser/tools.ts": "206886e2d178f8f9c8cd1f2df8255292a7b4b2f080d46fb9608c1ae143d54a60",
+    "shared/browser.ts": "0f13573f546e2de2f7861f5dc1a5ddd0c9b3a2c7c227f8b31429a912df4f03fa",
+    "tauri-client/tests/native-personal-browser.mjs": "e398c68ae833c39f6e978cda77bf20e7da838fb5a4f119d517ba18308d87737c",
+    "tauri-client/tests/personal-browser-proof.js": "ccb5a2e9dffe927570766445055a02c2fd346db3aa1f5ab71f4e7a9b6b75619d",
+    "web/src/features/browser/Extensions.tsx": "50cfcf5198ce87754f1a7898405d8cc7a582a5e57f46eecee5083ba82d7e58b3"
+  },
+  "mockBoundary": "Real-Chromium unit fixture mocks managed IPC ownership; packaged native ownership and UI acceptance are separate, pending checks.",
+  "limitations": [
+    "Not full Electron parity or installation acceptance",
+    "No physical Mac/iPad/external display or real provider checks",
+    "Current npm advisory lookup permission, complete human recovery import, cold backup and idle handoff remain open"
+  ],
+  "realDataCopied": false,
+  "realKeychainUsed": false,
+  "signedInstalledAppChanged": false,
+  "liveHandoffPerformed": false
+}

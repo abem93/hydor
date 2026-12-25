@@ -1675,6 +1675,7 @@ Nada sale de tu computadora por nada de esto, y no se llama a ningún modelo. Un
 
 ### Contraseñas y llaves de acceso
 
+
 En la versión preliminar de Tauri, el chip de contraseñas rellena un inicio de sesión guardado o sugiere una contraseña segura para registrarte. Tras iniciar sesión correctamente, la barra ofrece **Mostrar**, **Guardar**, **Ahora no** y **Nunca para este sitio**. No se guarda nada automáticamente. Las preguntas sin responder permanecen solo en memoria hasta 30 minutos y desaparecen al cerrar la pestaña o ceder el control a un agente. Las llaves de acceso no están disponibles sin una ventana de navegador independiente. La configuración muestra la disponibilidad de llaves de acceso que informa el navegador; mientras se carga la respuesta, muestra **Comprobando…**.
 
 Activa **Mostrar una ventana** en [**Configuración → Navegador**](/settings?s=browser&find=Show%20a%20window) antes de abrir tu propio navegador. Si ya está funcionando, aplica esta elección en el próximo reinicio de la app cuando no haya tareas en curso. Las sesiones existentes siguen funcionando al guardar la opción. Completa el inicio de sesión con llave de acceso en esa ventana; el navegador elegido determina los métodos disponibles. La configuración solo indica disponibilidad cuando tu propio navegador completo está abierto y tienes el control. Hydor no lee ni guarda estas llaves de acceso.
@@ -1801,9 +1802,13 @@ Para traer un archivo en su lugar, pulsa **Desde un archivo** y elige un archivo
 
 ## Extensiones de Chrome
 
+![Revisa el acceso de la extensión antes de permitir perfiles de tareas con nombre](images/web-extension-review.webp)
+
 Hydor comprueba las firmas de los paquetes CRX2 y CRX3 descargados antes de instalarlos. Si la firma no es válida, la descarga cambia o el paquete está dañado, se conserva la extensión anterior. Una carpeta que cargas tú es código fuente local, no un paquete firmado de la tienda.
 
-En la versión preliminar de Tauri se conservan las extensiones y preferencias guardadas, pero los interruptores anteriores no autorizan su ejecución. En **Extensiones**, elige **Revisar acceso**, comprueba los permisos solicitados y elige **Aprobar copia**. Solo esa copia fija se ejecuta en tu navegador personal; editar su carpeta de origen no la actualiza automáticamente. La revisión caduca a los cinco minutos. La activación espera mientras haya pestañas de agentes abiertas; abre o vuelve a abrir tu navegador para activar una copia pendiente. Fija una extensión aprobada para usar su acción en la barra. Desactivarla o eliminarla retira la aprobación. La activación privada y para agentes, la compatibilidad de ventanas emergentes y las insignias siguen en desarrollo.
+En la versión preliminar de Tauri se conservan las extensiones y preferencias guardadas, pero los interruptores anteriores no autorizan su ejecución. En **Extensiones**, elige **Revisar acceso**, comprueba los permisos solicitados y elige **Aprobar copia**. Selecciona **También en los navegadores de los agentes** en esa revisión para incluir los perfiles de tareas con nombre. Solo se ejecuta la copia fija que revisaste; los cambios en la carpeta de origen requieren otra revisión. Una aprobación solo para tu navegador personal retira el permiso de las tareas, pero conserva la preferencia guardada. Desactivar el acceso para tareas retira la copia de los perfiles de tareas en ejecución y conserva el consentimiento para después. Desactivar o quitar la extensión retira la aprobación en todas partes.
+
+Las extensiones de tareas necesitan un Chromium completo con su aislamiento y usan la carpeta existente del perfil con nombre. Los navegadores sin perfil y las pestañas privadas quedan excluidos. La activación en tu navegador personal sigue esperando mientras haya pestañas entregadas a agentes abiertas. Las revisiones caducan a los cinco minutos. En la navegación transmitida, las páginas emergentes se abren en una pestaña; las insignias y otras comprobaciones de compatibilidad siguen en desarrollo.
 
 Tu propio navegador puede ejecutar extensiones de Chrome: un administrador de contraseñas, un modo oscuro, un traductor. Pulsa **Menú** (⋯) → **Extensiones**, o ve a [Extensiones](/browser?panel=extensions). Las extensiones se ejecutan en el navegador propio de la app de escritorio. En otros lugares, el panel las conserva y lo indica («Extensions run in the desktop app’s own browser. They are kept here and run there.»). Una extensión se ejecuta con tus inicios de sesión y puede leer los sitios que solicita, así que añade solo las que sean de confianza.
 
@@ -2222,3 +2227,5 @@ Los paneles de Navegador y Archivos se abren sin deslizarse cuando la app está 
 - “Ayúdame a hacer de Hydor Tauri el navegador predeterminado de mi Mac.” (confirma tú el cuadro de diálogo del sistema)
 
 - “Abre el navegador de esta sesión para que pueda tomar el control y elegir un archivo; espera hasta que lo devuelva.”
+
+- "¿Cómo apruebo una extensión para perfiles de tareas con nombre?"

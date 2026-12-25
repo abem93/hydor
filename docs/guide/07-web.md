@@ -659,6 +659,7 @@ The limits:
 
 ### Mark up a page
 
+
 In the Tauri preview, Mark up also works on a normal tab in your own Browser. The picture stays in memory until you send it. If the page navigates, scrolls, changes zoom or resizes, start Mark up again before picking another part. Private tabs and tabs controlled by an agent cannot be marked up.
 
 **Mark up** shows an agent what you mean: you pick parts of a page, draw on it and write a note beside each mark, and the agent gets a picture of the page with your marks on it and what each picked part is. It works in the desktop app's Browser page, in a web app's pane (beside a conversation, or on the app's own page) and in Preview.
@@ -1802,9 +1803,13 @@ To bring in a file instead, press **From a file** and choose a bookmarks file ex
 
 ## Chrome extensions
 
+![Review extension access before allowing named task profiles](images/web-extension-review.webp)
+
 Hydor checks the signatures of downloaded CRX2 and CRX3 packages before installing them. An invalid signature, changed download or damaged package leaves the previous extension in place. A folder you load yourself is local source code, not a signed store package.
 
-In the Tauri preview, saved extension entries and preferences are kept, but old switches do not grant execution. In **Extensions**, choose **Review access**, inspect the requested permissions, then choose **Approve copy**. Only that fixed copy runs in your personal Browser; editing its source folder does not update it automatically. Review tokens expire after five minutes. Activation waits while agent tabs are open; open or reopen your Browser to activate a pending copy. Pin an approved extension to use its toolbar action. Turning it off or removing it withdraws approval. Private and agent-browser activation, popup compatibility and badges are still being completed.
+In the Tauri preview, saved extension entries and preferences are kept, but old switches do not grant execution. In **Extensions**, choose **Review access**, inspect the requested permissions and choose **Approve copy**. Select **Also in agents’ browsers** in that review to include named task profiles. Only the fixed copy you reviewed runs; source-folder edits need another review. A personal-only review removes task permission while keeping the saved task preference. Switching task access off unloads the copy from running task profiles and keeps its consent for later. Turning the extension off or removing it withdraws approval everywhere.
+
+Task extensions require a full Chromium browser with its sandbox and use your existing named profile folder. Fresh browsers and private tabs stay excluded. Activation in your personal Browser still waits while handed-over agent tabs are open. Review tokens expire after five minutes. Streamed browsing opens popup pages in a tab; badges and remaining compatibility checks are still being completed.
 
 Your own browser can run Chrome extensions: a password manager, a dark mode, a translator. Press **Menu** (⋯) → **Extensions**, or go to [Extensions](/browser?panel=extensions). Extensions run in the desktop app's own browser. Elsewhere the panel keeps them and says so ("Extensions run in the desktop app’s own browser. They are kept here and run there."). An extension runs with your sign-ins and can read the sites it asks for, so add only ones you trust.
 
@@ -2221,3 +2226,5 @@ Panels in Browser and Files open without a slide while the app is hidden, so the
 - “Help me make Hydor Tauri my Mac’s default browser.” (confirm the system dialog yourself)
 
 - “Open this session’s browser so I can take over and choose a file myself; wait until I hand it back.”
+
+- "How do I approve an extension for named task profiles?"

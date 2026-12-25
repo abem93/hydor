@@ -42,7 +42,7 @@ function readAll(db: DB): Stored[] {
   }
 }
 const writeAll = (db: DB, list: Stored[]) => kvSet(db, KEY, JSON.stringify(list));
-interface OwnedExtensionHost {sync:()=>Promise<boolean>;runtimeId:(id:string)=>string|undefined;action:(id:string)=>Promise<void>;revoke:(id:string)=>Promise<void>;}
+interface OwnedExtensionHost {sync:()=>Promise<boolean>;runtimeId:(id:string)=>string|undefined;agentsActive?:(id:string)=>boolean;action:(id:string)=>Promise<void>;revoke:(id:string)=>Promise<void>;}
 let ownedHost:OwnedExtensionHost|undefined;
 export function setOwnedExtensionHost(host:OwnedExtensionHost){ownedHost=host;}
 const ownedReviews=new WeakMap<DB,OwnedExtensionReviews>();
@@ -608,7 +608,7 @@ export function extensionState(db: DB): ExtensionsState {
   }
   if (dirty) writeAll(db, list);
   const managed=process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&process.connected===true;
-  return { extensions: list.map(e=>({...strip(e),...(managed?{runtimeId:ownedHost?.runtimeId(e.id)}:{})})), sources: sourcesOf(db), runs: desktop !== null||managed&&!!list.some(e=>ownedHost?.runtimeId(e.id)),...(managed?{reviewRequired:true}:{}) };
+  return { extensions: list.map(e=>({...strip(e),...(managed?{runtimeId:ownedHost?.runtimeId(e.id),agentsApproved:ownedExtensionReviews(db).hasAgentConsent(e.id),agentsActive:ownedHost?.agentsActive?.(e.id)===true}:{})})), sources: sourcesOf(db), runs: desktop !== null||managed&&!!list.some(e=>ownedHost?.runtimeId(e.id)),...(managed?{reviewRequired:true}:{}) };
 }
 
 export function extensionRoutes(d: Deps) {
@@ -631,7 +631,10 @@ export function extensionRoutes(d: Deps) {
   });
   app.post('/api/browser/extensions/reviews/approve',async req=>{
     const reviews=managedReview(),b=body(req);if(typeof b.token!=='string'||typeof b.agents!=='boolean')throw new HttpError(400,'Choose an extension review and its agent access');
-    const id=await reviews.approve(b.token,b.agents),synced=await ownedHost?.sync();return {approved:true,activation:synced&&ownedHost?.runtimeId(id)?'active':'pending'};
+    const id=await reviews.approve(b.token,b.agents);
+    if(b.agents){const list=readAll(db),entry=list.find(value=>value.id===id);if(!entry)throw new HttpError(409,'The extension changed after review');if(!entry.agents){entry.agents=true;writeAll(db,list);changed();}}
+    const synced=await ownedHost?.sync(),active=synced&&!!ownedHost?.runtimeId(id)||b.agents&&ownedHost?.agentsActive?.(id)===true;
+    return {approved:true,activation:active?'active':'pending'};
   });
   app.post('/api/browser/extensions/:id/action',async req=>{
     managedReview();const id=(req.params as {id:string}).id;find(id);

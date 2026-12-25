@@ -98,6 +98,7 @@ export class Chromium {
   private resourceTargets?: OwnedResourceTargets;
   private profileRemoved: Promise<void> = Promise.resolve();
   private extensionRuntime?:OwnedExtensionRuntime;
+  private extensionScope?:'browsing'|'agents';
   private extensionActions?:OwnedExtensionActions;
   async ownedExtensionAction(id:string):Promise<void>{
     const b=browserOf(BROWSING_KEY),tab=b?.active,runtimeId=this.extensionRuntime?.runtimeId(id);
@@ -106,7 +107,7 @@ export class Chromium {
   }
   async syncOwnedExtensions():Promise<boolean>{
     if(!this.extensionRuntime||this.closed)return false;
-    if([...browsers.values()].some(b=>b.chromium===this&&!b.closed&&(b.key!==BROWSING_KEY||b.driver!=='user')&&b.tabs.length))return false;
+    if(this.extensionScope==='browsing'&&[...browsers.values()].some(b=>b.chromium===this&&!b.closed&&(b.key!==BROWSING_KEY||b.driver!=='user')&&b.tabs.length))return false;
     await this.extensionRuntime.sync();return true;
   }
   async revokeOwnedExtension(id:string){await this.extensionRuntime?.revoke(id);}
@@ -161,6 +162,10 @@ export class Chromium {
     // The desktop app's own browser keeps its profiles itself (in its own folder): no folder here.
     const own = chrome.path === DESKTOP_CHROME;
     const personal = profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri';
+    const managedTask = !!profile&&profile!==BROWSING_PROFILE&&!!deps&&process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&process.env.HYDOR_OWNED_BROWSER==='streamed'&&process.connected===true;
+    const reviewedTask = managedTask&&!chrome.shell;
+    if(managedTask&&own)throw new Error('Tauri task profiles require an owned Chromium executable');
+    if(managedTask&&chrome.shell&&(await ownedExtensionReviews(deps!.db).eligible('agents')).length)throw new Error('Reviewed task extensions require a full Chromium browser');
     if (personal && own) throw new Error('Tauri personal browsing requires an owned Chromium executable');
     const dir = own ? '' : personal ? ownedBrowserProfile('personal') : profile ? profileDir(profile) : newEphemeralProfile();
     // Everything outside a session's own context goes through the process's proxy: a named profile's
@@ -194,6 +199,7 @@ export class Chromium {
       const extensions = extensionsOf(profile).map((x) => x.path);
       launched = personal
         ? await launchOwnedBrowser(chrome, { profile: 'personal', headless, proxy: proxy.port, extensions,extensionDebugging:!!deps&&process.connected===true })
+        : reviewedTask ? await launchChrome(chrome,{purpose:'reviewed-task',userDataDir:dir,headless,proxy:proxy.port,pipe:true,extensionDebugging:true})
         : await launchChrome(chrome, { userDataDir: dir, headless, proxy: proxy.port, extensions });
     } catch (e) {
       proxy.close();
@@ -215,9 +221,10 @@ export class Chromium {
     const c = (self = new Chromium(profile, chrome, dir, proc, cdp, proxy, null, stopped, headless));
     try {
       await c.init();
-      if(personal&&deps&&process.connected===true){
-        c.extensionRuntime=new OwnedExtensionRuntime(c.cdp,ownedExtensionReviews(deps.db),()=>c.close());
-        c.extensionActions=new OwnedExtensionActions(c.cdp,tab=>{
+      if((personal||reviewedTask)&&deps&&process.connected===true){
+        c.extensionScope=reviewedTask?'agents':'browsing';
+        c.extensionRuntime=new OwnedExtensionRuntime(c.cdp,ownedExtensionReviews(deps.db),()=>c.close(),c.extensionScope);
+        if(personal)c.extensionActions=new OwnedExtensionActions(c.cdp,tab=>{
           const actual=c.tabs.get(tab.targetId);if(actual!==tab)return false;
           const owner=ownerOf(actual);return c.ownedZoom&&!c.closed&&!owner.closed&&owner.key===BROWSING_KEY&&owner.driver==='user'&&owner.active===actual&&owner.chromium===c;
         },id=>c.extensionRuntime?.approved(id)===true);
@@ -1558,9 +1565,20 @@ onExtensionsChange(() => {
   for (const c of processes.values()) if (c.native && c.profile && !c.closed) sendExtensions(c.profile, extensionsOf(c.profile));
 });
 
+// A failing browser must not prevent the remaining profiles from withdrawing access.
+async function runOwnedExtensionEngines<T>(run:(engine:Chromium)=>Promise<T>):Promise<T[]>{
+  const personal=browserOf(BROWSING_KEY)?.chromium;
+  const engines=[...new Set([...processes.values(),...(personal?[personal]:[])])].filter(engine=>!engine.closed);
+  const results=await Promise.allSettled(engines.map(async engine=>run(engine)));
+  const failure=results.find(result=>result.status==='rejected');
+  if(failure?.status==='rejected')throw failure.reason;
+  return results.flatMap(result=>result.status==='fulfilled'?[result.value]:[]);
+}
+
 setOwnedExtensionHost({
-  sync:async()=>{const b=browserOf(BROWSING_KEY);return b?b.chromium.syncOwnedExtensions():false;},
+  sync:async()=>(await runOwnedExtensionEngines(engine=>engine.syncOwnedExtensions())).some(Boolean),
   runtimeId:id=>browserOf(BROWSING_KEY)?.chromium.ownedExtensionId(id),
-  revoke:async id=>{await browserOf(BROWSING_KEY)?.chromium.revokeOwnedExtension(id);},
+  agentsActive:id=>[...processes.values()].some(engine=>!engine.closed&&!!engine.profile&&engine.profile!==BROWSING_PROFILE&&!!engine.ownedExtensionId(id)),
+  revoke:async id=>{await runOwnedExtensionEngines(engine=>engine.revokeOwnedExtension(id));},
   action:async id=>{const b=browserOf(BROWSING_KEY);if(!b)throw new HttpError(409,'Open your Browser before using an extension');await b.chromium.ownedExtensionAction(id);},
 });

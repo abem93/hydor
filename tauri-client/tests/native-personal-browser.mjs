@@ -50,7 +50,7 @@ const config=path.join(scratch,'config.json'),settings={mode:'scratch',home,data
 const livePid=()=>spawnSync('lsof',['-t','-iTCP:8790','-sTCP:LISTEN'],{encoding:'utf8'}).stdout.trim();const before=livePid();
 const packagedSource=JSON.parse(fs.readFileSync(path.join(runtime,'runtime.json'),'utf8')).source;
 assert.match(packagedSource.base,/^[0-9a-f]{40}$/);
-for(const file of ['server/browser/extensions.ts','server/browser/session.ts','server/browser/owned-extension-runtime.ts','server/browser/owned-extension-reviews.ts','server/browser/browsing.ts','web/src/features/browser/Extensions.tsx','web/src/features/browser/BrowserPage.tsx','web/src/features/browser/browsing.ts','tauri-client/src-tauri/src/backend-host.cjs']){
+for(const file of ['server/browser/chrome.ts','shared/browser.ts','server/browser/extensions.ts','server/browser/session.ts','server/browser/owned-extension-runtime.ts','server/browser/owned-extension-reviews.ts','server/browser/browsing.ts','web/src/features/browser/Extensions.tsx','web/src/features/browser/BrowserPage.tsx','web/src/features/browser/browsing.ts','tauri-client/src-tauri/src/backend-host.cjs']){
  const original=spawnSync('git',['show',packagedSource.base+':'+file],{cwd:root,encoding:'utf8'});assert.equal(original.status,0);assert.equal(fs.readFileSync(path.join(root,file),'utf8'),original.stdout,'Packaged extension feature source must match '+file);
 }
 const popupExtensionFolder=path.join(home,'generated-popup-extension');fs.mkdirSync(popupExtensionFolder,{mode:0o700});
@@ -80,7 +80,7 @@ try{
  const browsers=await call('/api/browser/settings');const chrome=browsers.chromes.find(c=>c.source!=='desktop'&&!c.shell);assert(chrome,'Real Chromium required');
  const wrapper=path.join(home,'Applications/Google Chrome.app/Contents/MacOS/Google Chrome');fs.mkdirSync(path.dirname(wrapper),{recursive:true});
  const quote=s=>"'"+s.replaceAll("'","'\\''")+"'";
- fs.writeFileSync(wrapper,`#!/bin/sh\nif [ "$1" != "--version" ]; then printf '%s\\n' "$@" > ${quote(path.join(home,'generated-browser-args.txt'))}; fi\nexec ${quote(chrome.path)} --use-mock-keychain --password-store=basic "$@"\n`,{mode:0o700});
+ fs.writeFileSync(wrapper,`#!/bin/sh\nif [ "$1" != "--version" ]; then printf '%s\\n' "$@" > ${quote(path.join(home,'generated-browser-args-'))}$$.txt; fi\nexec ${quote(chrome.path)} --use-mock-keychain --password-store=basic "$@"\n`,{mode:0o700});
  await call('/api/browser/settings',{enabled:true,chrome:wrapper,headless:true},'PUT');
  await call('/api/browser/browsing/prefs',{home:pageOrigin+'/a',suggest:false,importOffered:true},'PATCH');
  const denied=await fetch(`http://127.0.0.1:${port}/api/browser/browsing/open`,{method:'POST',headers,body:'{}'});assert.equal(denied.status,409,'Non-native bootstrap cannot open the personal browser');
@@ -97,6 +97,7 @@ try{
  const rows=db.prepare('select id,username,password,note from browser_logins').all();assert.equal(db.prepare('select v from kv where k=?').get('browser.extensions').v,legacyPreferences,'Legacy extension preferences retained without rewrite');db.close();assert.equal(rows.length,2);assert(rows.some(row=>row.id===result.recordId));
  for(const row of rows)for(const key of ['username','password','note']){if(key==='note'&&row[key]===null)continue;assert.match(row[key],/^v1\.[0-9a-f]{8}\./,'Generated login '+key+' is encrypted');}
  assert.equal(result.extensionDocumentVisibility,'hidden','Extension fixture reports its actual hidden document');
+ for(const field of ['taskExtensionDefaultOff','taskExtensionConsentUI','taskExtensionScript','taskExtensionSwitchRevokes','taskExtensionReenabled','taskExtensionFreshExcluded','taskExtensionPersonalReviewRevokes','taskExtensionReload'])assert.equal(result[field],true,field);
  assert(result.extensionPopupUI&&result.extensionOptionsUI&&result.extensionStoredSetting&&result.extensionPopupReload&&result.extensionContentPrivilegeBoundary&&result.extensionRemovedUI,'Generated extension popup/Options/storage/reload/removal and content privilege boundary');
  assert.equal(result.passkeysSettingsTruthful,true,'Settings describes the actual native capability after reload');
  assert.equal(result.passkeysActualMode,true,'Saved mode changes do not misreport a running browser');
@@ -113,7 +114,12 @@ try{
  const heights=[];const exports=fs.readdirSync(path.join(home,'Downloads'));assert.equal(exports.filter(n=>n.endsWith('.png')).length,2);assert.equal(exports.filter(n=>n.endsWith('.pdf')).length,1);
  for(const name of exports){const file=path.join(home,'Downloads',name),bytes=fs.readFileSync(file);assert.equal(fs.statSync(file).mode&0o777,0o600);if(name.endsWith('.png')){assert.equal(bytes.subarray(1,4).toString(),'PNG');heights.push(bytes.readUInt32BE(20));assert(bytes.readUInt32BE(16)>0&&bytes.readUInt32BE(20)>0);}else{assert.equal(bytes.subarray(0,5).toString(),'%PDF-');assert(bytes.subarray(-1024).includes(Buffer.from('%%EOF')));}}
  assert.equal(new Set(heights).size,2,'Whole-page capture includes content beyond the viewport');
- const browserArgs=fs.readFileSync(path.join(home,'generated-browser-args.txt'),'utf8').trim().split('\n');assert(browserArgs.includes('--remote-debugging-pipe'),'Packaged owned browser uses inherited pipes');assert(!browserArgs.some(arg=>arg.startsWith('--remote-debugging-port')),'No owned-browser debugging TCP listener');assert(browserArgs.includes('--enable-unsafe-extension-debugging'),'Owned host extension capability uses the private pipe');assert(!browserArgs.some(arg=>arg.startsWith('--load-extension=')||arg.startsWith('--disable-extensions-except=')),'Legacy entries must not become extension launch paths');
+ const launches=fs.readdirSync(home).filter(name=>/^generated-browser-args-\d+\.txt$/.test(name)).map(name=>fs.readFileSync(path.join(home,name),'utf8').trim().split('\n'));
+ const supervised=launches.filter(args=>args.includes('--remote-debugging-pipe'));
+ assert(supervised.length>=2,'Personal and named-task processes use inherited pipes');
+ assert(supervised.every(args=>!args.some(arg=>arg.startsWith('--remote-debugging-port'))&&args.includes('--enable-unsafe-extension-debugging')&&!args.includes('--no-sandbox')),'Supervised browsers retain their private pipe, capability and sandbox');
+ assert(launches.some(args=>args.includes('--remote-debugging-port=0')&&!args.includes('--enable-unsafe-extension-debugging')),'Fresh automation retains its existing transport without extension-management capability');
+ assert(launches.every(args=>!args.some(arg=>arg.startsWith('--load-extension=')||arg.startsWith('--disable-extensions-except='))),'Legacy entries never become launch paths');
  assert.equal(livePid(),before,'Live backend PID unchanged');assert(!fs.existsSync(path.join(data,'vault.key.tauri.sealed')),'No native key store used');
  fs.writeFileSync(proof,JSON.stringify({...result,packagedSourceCommit:packagedSource.base,extensionFeatureSourceMatched:true,hostVerification:{privatePipe:true,noDebuggingTcpListener:true,extensionManagementRequiresReview:true,legacyExtensionPathsNotLoaded:true,legacyExtensionPreferencesRetained:true,realPageZoom:true,privateZoomIsolation:true,realPageExports:true,exportsPrivateFiles:true,wholePageBeyondViewport:true,encryptedLoginRows:true,keyFileUnchanged:true,liveBackendUnchanged:true,realFilledFormSubmitted:true,personalCookiesRetained:true,manualSaveOnly:true,strongPasswordReachedSignup:true}},null,2)+'\n');
  console.log('PASS native owned Personal Browser: real extension review/permissions/toolbar action/disable, UI entry/Chromium pixels, zoom menu/keys/default/private isolation, PNG/PDF exports, tab-scoped find/fit, positive private native login fill, generated form submission/cookies, reload and forwarded-capability refusal; full browser/password parity remains open.');console.log('Proof:',proof);
