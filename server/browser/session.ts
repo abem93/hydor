@@ -1,3 +1,7 @@
+import {createFilterPartition, type FilterPartition} from './owned-filter-partition.ts';
+import {OwnedFilterHelpers} from './owned-filter-helpers.ts';
+import {bundledFilterHelper} from './owned-filter-resource.ts';
+import type {OwnedFilterDocuments} from './owned-filter-documents.ts';
 import {OwnedRequestDispatcher} from './owned-request-dispatcher.ts';
 import type {FilterPause} from './owned-adblock-network.ts';
 import {OwnedResourceTargets} from './owned-resource-targets.ts';
@@ -100,6 +104,16 @@ function extensionsOf(profile: string): { id: string; path: string }[] {
 
 export class Chromium {
   private resourceTargets?: OwnedResourceTargets;
+  private filterHelpers?: OwnedFilterHelpers;
+  private normalFilterPartition = createFilterPartition();
+  private filterPartitions = new Map<string, FilterPartition>();
+  private filterTabContexts = new WeakMap<Tab, string | undefined>();
+  private filterPartition(context?: string): FilterPartition {
+    if (context === undefined) return this.normalFilterPartition;
+    let value = this.filterPartitions.get(context);
+    if (!value) {value = createFilterPartition();this.filterPartitions.set(context, value);}
+    return value;
+  }
   private requests = new OwnedRequestDispatcher({
     resourceOwns: session => this.resourceTargets?.ownsSession(session) ?? false,
     approval: (pause, session) => this.requestApproval(pause, session),
@@ -140,6 +154,18 @@ export class Chromium {
     const check = () => {if (!this.resourceTargets || !this.ownedZoom || this.closed) throw new HttpError(409, 'Downloads need the owned browser');};
     check();
     return resourceRequester(() => this.resourceTargets!.open(), async destination => {check(); await authorize(destination); check();})(url, options);
+  }
+  /** Internal filter capability, selected from this host's live tab rather than a client-supplied context. */
+  async filterDocuments(tab: Tab): Promise<OwnedFilterDocuments> {
+    const owner = tab && ownerOf(tab), context = this.filterTabContexts.get(tab);
+    if (!owner || !this.filterTabContexts.has(tab)) throw new HttpError(409, 'The browser filter helper is unavailable');
+    const generation = owner.takeovers;
+    const current = () => this.ownedZoom && !this.closed && !tab.closed && this.tabs.get(tab.liveId) === tab && this.filterTabContexts.get(tab) === context && ownerOf(tab) === owner && !owner.closed && owner.chromium === this && owner.takeovers === generation;
+    if (!this.filterHelpers || !current()) throw new HttpError(409, 'The browser filter helper is unavailable');
+    if (tab.incognito && (!context || owner.privateCtx !== context || this.contexts.get(context) !== owner)) throw new HttpError(409, 'The private browser filter context changed');
+    const documents = await this.filterHelpers.open(context);
+    if (!current() || (tab.incognito && owner.privateCtx !== context)) throw new HttpError(409, 'The browser filter context changed');
+    return documents;
   }
   readonly pageZoom=new OwnedPageZoom();
   get ownedZoom() {return !this.native&&this.profile===BROWSING_PROFILE&&process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&process.env.HYDOR_OWNED_BROWSER==='streamed'&&process.connected===true;}
@@ -247,12 +273,21 @@ export class Chromium {
       await c.init();
       if((personal||reviewedTask)&&deps&&process.connected===true){
         c.extensionScope=reviewedTask?'agents':'browsing';
-        c.extensionRuntime=new OwnedExtensionRuntime(c.cdp,ownedExtensionReviews(deps.db),()=>c.close(true),c.extensionScope);
+        const filterResource=c.ownedZoom?bundledFilterHelper():undefined;
+        c.extensionRuntime=new OwnedExtensionRuntime(c.cdp,ownedExtensionReviews(deps.db),()=>c.close(true),c.extensionScope,filterResource);
         if(personal){
           c.extensionActions=new OwnedExtensionActions(c.cdp,tab=>c.ownsExtensionTab(tab),id=>c.extensionRuntime?.approved(id)===true);
           c.extensionBadges=new OwnedExtensionBadges(c.cdp,()=>{if(!c.resourceTargets)throw new HttpError(409,'The owned browser is unavailable');return c.resourceTargets.open();},tab=>c.ownsExtensionTab(tab),id=>c.extensionRuntime?.approved(id)===true);
         }
         await c.syncOwnedExtensions();
+        if(filterResource){
+          c.filterHelpers=new OwnedFilterHelpers(c.resourceTargets!,filterResource,{
+            current:()=>!c.closed,partition:id=>c.filterPartition(id),
+            disposeContext:async id=>{c.contexts.delete(id);c.filterPartitions.delete(id);await c.cdp.send('Target.disposeBrowserContext',{browserContextId:id},undefined,5000);},
+            fatal:()=>c.gone(),
+          });
+          await c.filterHelpers.open();
+        }
       }
     } catch (e) {
       c.gone();
@@ -346,18 +381,37 @@ export class Chromium {
    */
   privateContext(owner: SessionBrowser): Promise<string> {
     return this.serial(async () => {
+      if (this.closed || owner.closed) throw new Error('The private browser has closed');
       if (owner.privateCtx) return owner.privateCtx;
-      const { browserContextId } = await this.cdp.send('Target.createBrowserContext', { disposeOnDetach: false, hydorPrivate: true });
-      this.contexts.set(browserContextId, owner);
-      owner.privateCtx = browserContextId;
-      await this.cdp.send('Browser.setDownloadBehavior', { behavior: 'allowAndName', downloadPath: STAGING, eventsEnabled: true, browserContextId });
-      return browserContextId;
+      let browserContextId: string;
+      try {
+        const result = await this.cdp.send('Target.createBrowserContext', {disposeOnDetach: false, ...(this.native ? {hydorPrivate: true} : {})});
+        browserContextId = result.browserContextId;
+        if (typeof browserContextId !== 'string' || !browserContextId || this.contexts.has(browserContextId)) throw new Error('Invalid private browser context identity');
+      } catch (error) {if (this.filterHelpers) await this.close(true);throw error;}
+      this.contexts.set(browserContextId, owner);owner.privateCtx = browserContextId;
+      try {
+        if (this.closed || owner.closed) throw new Error('The private browser has closed');
+        await this.cdp.send('Browser.setDownloadBehavior', {behavior: 'allowAndName', downloadPath: STAGING, eventsEnabled: true, browserContextId});
+        if (this.closed || owner.closed) throw new Error('The private browser has closed');
+        this.filterHelpers?.registerContext(browserContextId, () => !this.closed && this.contexts.get(browserContextId) === owner);
+        return browserContextId;
+      } catch (error) {
+        if (owner.privateCtx === browserContextId) owner.privateCtx = undefined;
+        await this.disposeContext(browserContextId);throw error;
+      }
     });
   }
 
   async disposeContext(ctx: string) {
-    this.contexts.delete(ctx);
-    await this.cdp.send('Target.disposeBrowserContext', { browserContextId: ctx }).catch(() => {});
+    const helpers = this.filterHelpers;
+    try {
+      if (helpers?.hasContext(ctx)) await helpers.disposeContext(ctx);
+      else {this.contexts.delete(ctx);this.filterPartitions.delete(ctx);if (!this.closed) await this.cdp.send('Target.disposeBrowserContext', {browserContextId: ctx}, undefined, 5000);}
+    } catch {
+      // Unconfirmed owned-private disposal is contained by terminating its browser before returning.
+      if (helpers) await this.close(true);
+    }
   }
 
   newTab(owner: SessionBrowser, ctx: string | undefined): Promise<Tab> {
@@ -428,6 +482,11 @@ export class Chromium {
       return;
     }
     const opener = info.openerId ? this.tabs.get(info.openerId) : undefined;
+    const contextOwner = this.contexts.get(info.browserContextId);
+    if (this.filterHelpers?.hasContext(info.browserContextId) && (!contextOwner || contextOwner.closed || contextOwner.privateCtx !== info.browserContextId)) {
+      const result = await this.cdp.send('Target.closeTarget', {targetId: info.targetId}, undefined, 5000).catch(() => null);
+      if (!result || result.success === false) await this.disposeContext(info.browserContextId);return;
+    }
     // A tab nobody asked for in your own browsing (an extension opened it) is yours.
     const owner = this.contexts.get(info.browserContextId) ?? (opener ? ownerOf(opener) : undefined) ?? this.creating ?? (this.profile === BROWSING_PROFILE ? browserOf(BROWSING_KEY) : undefined);
     if (!owner || owner.closed) {
@@ -441,12 +500,14 @@ export class Chromium {
     owner.pendingTabs++;
     const priv = !!owner.privateCtx && info.browserContextId === owner.privateCtx;
     if (priv) {tab.incognito = true;owner.privateOpening++;}
+    const filterContext = priv ? info.browserContextId as string : undefined;this.filterTabContexts.set(tab, filterContext);
+    const filterPartition = this.filterPartition(filterContext);
     const setup = (async () => {
       try {
         if (this.ownedPersonal && !this.chrome.shell) tab.configureFilterFrames(() => {
           const actual = ownerOf(tab);
-          return !this.closed && !tab.closed && this.tabs.get(tab.liveId) === tab && !actual.closed && actual.chromium === this
-            ? {owner: actual, generation: actual.takeovers, driver: actual.driver, private: tab.incognito} : undefined;
+          return !this.closed && !tab.closed && this.tabs.get(tab.liveId) === tab && !actual.closed && actual.chromium === this && (!priv || (actual.privateCtx === filterContext && this.contexts.get(filterContext!) === actual))
+            ? {partition: filterPartition, owner: actual, generation: actual.takeovers, driver: actual.driver, private: tab.incognito} : undefined;
         }, () => this.gone());
         if (!this.native && this.profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri' && owner.key === BROWSING_KEY && !priv) {
           try {tab.configurePasswords(personalPasswordPreload(), () => !owner.closed && owner.driver === 'user' && tab.owner === owner);}
@@ -485,6 +546,7 @@ export class Chromium {
     this.ownedTabs.forget(t);
     if (this.tabs.get(t.liveId) !== t) return;
     this.tabs.delete(t.liveId);
+    this.filterTabContexts.delete(t);
     this.pageZoom.forget(t);
     if(t.incognito&&![...this.tabs.values()].some(tab=>tab.incognito))this.pageZoom.clearPrivate();
     for (const [f, x] of this.frames) if (x === t) this.frames.delete(f);
@@ -569,6 +631,7 @@ export class Chromium {
       current: () => {
         if (this.closed || lookup() !== tab) return false;
         if (tab && (!owner || tab.closed || this.tabs.get(tab.liveId) !== tab || ownerOf(tab) !== owner || owner.closed || owner.chromium !== this || owner.takeovers !== generation || owner.driver !== driver)) return false;
+        if (tab?.incognito) {const context = this.filterTabContexts.get(tab);if (!context || owner!.privateCtx !== context || this.contexts.get(context) !== owner) return false;}
         return JSON.stringify(read()) === stamp;
       },
       check: () => refusal(p.request.url, p.resourceType, policy, config.port),
@@ -680,6 +743,7 @@ export class Chromium {
     }
     if(!this.closing)this.closing=(async()=>{
       if(!this.closed){
+        this.filterHelpers?.shutdown();
         this.gracefulClose=true;
         try{await this.cdp.send('Browser.close',{},undefined,5000);}catch{}
       }
@@ -700,6 +764,8 @@ export class Chromium {
     if (this.closed) return;
     this.closed = true;
     this.requests.close();
+    this.filterHelpers?.shutdown();
+    this.filterPartitions?.clear();
     this.resourceTargets?.shutdown();
     this.cdp.close();
     if(!this.gracefulClose){

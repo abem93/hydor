@@ -1,10 +1,11 @@
+import {createFilterPartition} from './owned-filter-partition.ts';
 import assert from 'node:assert/strict';
 import {OwnedFilterFrames, type FilterFrameAuthority} from './owned-filter-frames.ts';
 import type {CdpSession} from './cdp.ts';
 import {OWNED_FILTER_HELPER_ID} from './owned-filter-resource.ts';
 
 function fixture() {
-  let authority: FilterFrameAuthority | undefined = {owner: {}, generation: 0, driver: 'user', private: false};
+  let authority: FilterFrameAuthority | undefined = {partition: createFilterPartition(), owner: {}, generation: 0, driver: 'user', private: false};
   const failures: Error[] = [], registry = new OwnedFilterFrames(() => authority, error => {failures.push(error);});
   const session = (id: string, tree: any) => {
     const events = new Map<string, Set<(p: any) => void>>();let beforeReply = () => {};
@@ -46,7 +47,7 @@ function fixture() {
   f.authority = {...f.authority!, driver: 'agent', generation: 1};assert(!scope.current());assert.equal(retired, 1);assert(f.registry.page('root', 'Script').allowed, 'Eligible handed-over browsing partitions retain filtering');
   scope = f.registry.scope('root')!;f.registry.invalidate();assert(!scope.current());assert(f.registry.scope('root')?.current());
   scope = f.registry.scope('root')!;f.authority = undefined;assert.equal(f.registry.scope('root'), undefined);assert(!scope.current());
-  f.authority = {owner: {}, generation: 2, driver: 'user', private: true};assert.equal(f.registry.page('root', 'Script').private, true);assert(f.registry.scope('root')?.current());f.registry.close();
+  f.authority = {partition: createFilterPartition(), owner: {}, generation: 2, driver: 'user', private: true};assert.equal(f.registry.page('root', 'Script').private, true);assert(f.registry.scope('root')?.current());f.registry.close();
 }
 {
   const f = fixture();await f.registry.attach(f.main.s, true);f.main.context('root');const scope = f.registry.scope('root')!;
@@ -70,3 +71,8 @@ function fixture() {
   f.main.emit('Page.frameDetached', {frameId: 'left', reason: 'swap'});assert(!scope.current(), 'A parent process swap retires descendant bindings');f.registry.close();
 }
 console.log('PASS frame registry: exact isolated contexts, same-URL peers, authoritative frame sources, both native commit/context orders, stale snapshots, parent/child removal, OOP swaps, ownership/freeze generations, private state and listener retirement.');
+
+{
+  const f=fixture();await f.registry.attach(f.main.s,true);f.main.context('root');const original=f.registry.scope('root')!;const before=original.partition;
+  f.authority={...f.authority!,partition:createFilterPartition()};assert(!original.current());const fresh=f.registry.scope('root')!;assert.notEqual(fresh.partition,before);assert(fresh.current());f.registry.close();
+}

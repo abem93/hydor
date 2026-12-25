@@ -1,0 +1,120 @@
+// Actual backend lifecycle in a genuine IPC child and scratch Chromium. No native-vault or installed-app acceptance.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import http from 'node:http';
+import {fork} from 'node:child_process';
+import {once} from 'node:events';
+import {BROWSING_KEY, BROWSING_PROFILE} from '../../shared/browser.ts';
+import {config} from '../config.ts';
+import {openDb} from '../db.ts';
+import type {Deps} from '../features/types.ts';
+import {pickRunnableChrome} from './chrome.ts';
+import {Chromium, setBrowserDeps, type SessionBrowser} from './session.ts';
+import {setBrowserSettings} from './settings.ts';
+import {OWNED_FILTER_HELPER_ID} from './owned-filter-resource.ts';
+import type {Tab} from './tab.ts';
+assert(process.env.HYDOR_ISOLATED === '1' && process.env.DATA_DIR?.startsWith('/tmp/'));
+const pause = () => new Promise(resolve => setTimeout(resolve, 10));
+async function childRun() {
+  assert.equal(process.connected, true, 'Backend ownership uses an actual IPC channel');
+  process.env.HYDOR_DESKTOP_FLAVOR = 'tauri';process.env.HYDOR_OWNED_BROWSER = 'streamed';
+  const db = openDb(path.join(config.dataDir, 'generated-helper-host.db'));
+  setBrowserDeps({db} as Deps);setBrowserSettings(db, {headless:true,blockPrivate:false});
+  const site = http.createServer((req,res) => {
+    res.setHeader('content-type','text/html');res.setHeader('cache-control','no-store');
+    if(req.url==='/normal')res.setHeader('Set-Cookie','generatedRealm=normal; SameSite=Lax; Path=/');
+    if(req.url==='/private')res.setHeader('Set-Cookie','generatedRealm=private; SameSite=Lax; Path=/');
+    res.end('<!doctype html><style>#fixture{display:block!important}</style><p id="fixture">Generated backend helper page</p>');
+  });
+  let engine:Chromium|undefined;
+  const disconnected = () => {void Promise.resolve(engine?.close(true)).finally(()=>process.exit(1));};
+  process.once('disconnect',disconnected);
+  try {
+    site.listen(0,'127.0.0.1');await once(site,'listening');const origin='http://127.0.0.1:'+(site.address()as import('node:net').AddressInfo).port;
+    const chrome=pickRunnableChrome('');assert(chrome,'Actual Chromium is required');engine=await Chromium.start(BROWSING_PROFILE,chrome,true);
+    const host=engine,proc=host.proc as unknown as import('node:child_process').ChildProcess;
+    assert(proc.spawnargs.includes('--use-mock-keychain'));assert(proc.spawnargs.includes('--password-store=basic'));assert(!proc.spawnargs.includes('--no-sandbox'));assert.equal(host.ownedZoom,true);
+    const proof:Record<string,unknown>={browser:await host.cdp.send('Browser.getVersion'),generatedDataOnly:true,genuineBackendIPC:true,realKeychainUsed:false,protectedVaultAcceptance:false,applicationFilterEngineEnabled:false};
+    const extensions=await host.cdp.send('Extensions.getExtensions');assert.equal(extensions.extensions.length,1);assert.equal(extensions.extensions[0].id,OWNED_FILTER_HELPER_ID);assert.equal(host.ownedExtensionId(OWNED_FILTER_HELPER_ID),undefined);
+    assert.equal(host.tabs.size,0,'The eagerly initialized helper is never adopted as a session tab');
+    const ownerFor=(key:string)=>{
+      const owner={key,chromium:host,takeovers:0,driver:'user',closed:false,pendingTabs:0,privateOpening:0,privateCtx:undefined as string|undefined,tabs:[] as Tab[],
+        policy:()=>({blockPrivate:false,allow:[],block:[],local:[]}),viewportFor:()=>({w:1000,h:700}),changed:()=>{},dialog:()=>{},newId:()=>1,forget:()=>{},opening:()=>0,
+        adopt:(tab:Tab)=>owner.tabs.push(tab),tabGone:(tab:Tab)=>{owner.tabs=owner.tabs.filter(t=>t!==tab);}};
+      return owner as unknown as SessionBrowser;
+    };
+    const loaded=async(tab:Tab,route:string)=>{
+      await tab.s.send('Page.navigate',{url:origin+route});
+      for(let i=0;i<300;i++){if(await tab.evaluate<boolean>(`location.href===${JSON.stringify(origin+route)}&&document.readyState==='complete'`).catch(()=>false))return;await pause();}
+      assert.fail('The generated backend page did not finish');
+    };
+    const scopeFor=async(tab:Tab)=>{
+      const frame=(await tab.s.send('Page.getFrameTree')).frameTree.frame.id;
+      for(let i=0;i<300;i++){const scope=tab.filterFrames?.scope(frame);if(scope)return scope;await pause();}
+      throw new Error('The actual backend frame registry did not expose the fixed helper world');
+    };
+    const normalOwner=ownerFor('generated-browsing-task'),normal=await host.newTab(normalOwner,undefined);await loaded(normal,'/normal');
+    const normalDocs=await host.filterDocuments(normal),normalScope=await scopeFor(normal),normalBinding=await normalDocs.bind(normalScope);
+    const normalStyle=await normalDocs.insertStyle(normalBinding,'#fixture{display:none!important}');await normalDocs.completeStyle(normalStyle);assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');
+    assert((await normal.evaluate<string>('document.cookie')).includes('generatedRealm=normal'));
+    await assert.rejects(host.filterDocuments({} as Tab));
+    const user=ownerFor(BROWSING_KEY),context=await host.privateContext(user),privateTab=await host.newTab(user,context);await loaded(privateTab,'/private');
+    const stale=host.filterDocuments(privateTab);user.takeovers++;await assert.rejects(stale,/context changed/);
+    const privateDocs=await host.filterDocuments(privateTab);assert.notEqual(privateDocs,normalDocs);const privateScope=await scopeFor(privateTab),privateBinding=await privateDocs.bind(privateScope);
+    const privateStyle=await privateDocs.insertStyle(privateBinding,'#fixture{display:none!important}');await privateDocs.completeStyle(privateStyle);
+    assert.equal(await privateTab.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');assert((await privateTab.evaluate<string>('document.cookie')).includes('generatedRealm=private'));
+    assert.equal(host.tabs.size,2,'Normal and private hidden helpers stay outside session tab maps');
+    const sibling=ownerFor(BROWSING_KEY),siblingContext=await host.privateContext(sibling),siblingTab=await host.newTab(sibling,siblingContext);await loaded(siblingTab,'/sibling-private');
+    const siblingDocs=await host.filterDocuments(siblingTab),siblingScope=await scopeFor(siblingTab);assert(privateScope.current());assert.notEqual(siblingScope.partition,privateScope.partition);
+    let foreignReads=0;const foreignScope={...privateScope,session:{send:(...args:Parameters<typeof privateScope.session.send>)=>{foreignReads++;return privateScope.session.send(...args);}}};
+    await assert.rejects(siblingDocs.bind(foreignScope),/document changed/);assert.equal(foreignReads,0,'A foreign private partition is refused before reading its document');
+    assert.equal(await siblingTab.evaluate('document.cookie'),'');sibling.privateCtx=undefined;await host.disposeContext(siblingContext);assert(!host.closed);proof.twoPrivatePartitionsIsolated=true;
+    user.privateCtx=undefined;const movedContext=await host.privateContext(user);
+    await assert.rejects(host.filterDocuments(privateTab),/context changed/,'A live tab cannot be routed through the UI’s replacement private context');
+    user.privateCtx=context;await host.disposeContext(movedContext);
+    user.privateCtx=undefined;
+    const popupSend=host.cdp.send.bind(host.cdp);let popupFaultTarget:string|undefined;
+    host.cdp.send=((method:string,params:Record<string,unknown>={},session?:string,timeout?:number)=>{
+      if(method==='Target.closeTarget'&&!popupFaultTarget){popupFaultTarget=String(params.targetId);return Promise.reject(new Error('Generated retiring popup close failure'));}
+      return popupSend(method,params,session,timeout);
+    }) as typeof host.cdp.send;
+    const orphan=await host.cdp.send('Target.createTarget',{url:'about:blank',background:true,browserContextId:context});
+    for(let i=0;;i++){const targets=await host.cdp.send('Target.getTargets');if(!targets.targetInfos.some((target:any)=>target.targetId===orphan.targetId))break;assert(i<300,'A popup from a retiring private context must close');await pause();}
+    assert(!host.tabs.has(orphan.targetId));assert.equal(popupFaultTarget,orphan.targetId);host.cdp.send=popupSend;proof.retiringPrivatePopupRejected=true;proof.popupCloseFaultContainedInPrivateContext=true;
+    await host.disposeContext(context);assert(!host.closed);assert(!(await host.cdp.send('Target.getBrowserContexts')).browserContextIds.includes(context));
+    await assert.rejects(privateDocs.bind(privateScope),/document changed/);assert.equal(await host.filterDocuments(normal),normalDocs);assert((await normal.evaluate<string>('document.cookie')).includes('generatedRealm=normal'));
+    proof.normalPrivateStyles=true;proof.hiddenHelpersNotAdopted=true;proof.staleGenerationRefused=true;proof.nativeContextSelectionRefusedStaleUI=true;proof.uiContextClearedBeforeCleanup=true;proof.normalSurvivesPrivateDisposal=true;
+    const freshContext=await host.privateContext(user),freshPrivate=await host.newTab(user,freshContext);await loaded(freshPrivate,'/fresh-private');assert.equal(await freshPrivate.evaluate('document.cookie'),'');
+    await host.filterDocuments(freshPrivate);user.closed=true;user.privateCtx=undefined;await host.disposeContext(freshContext);assert(!host.closed);assert.equal(await host.filterDocuments(normal),normalDocs);
+    proof.privateCookiesForgotten=true;proof.closedOwnerCleanupKeepsNativeLease=true;
+    const marker=path.join(host.dir,'generated-retained-profile');fs.writeFileSync(marker,'generated persistent profile');
+    const last=ownerFor(BROWSING_KEY),failureContext=await host.privateContext(last),failureTab=await host.newTab(last,failureContext);await loaded(failureTab,'/disposal-fault');await host.filterDocuments(failureTab);
+    const original=host.cdp.send.bind(host.cdp);let injected=false;
+    host.cdp.send=((method:string,params:Record<string,unknown>={},session?:string,timeout?:number)=>{
+      if(method==='Target.disposeBrowserContext'&&params.browserContextId===failureContext){injected=true;return Promise.reject(new Error('Generated native context disposal failure'));}
+      return original(method,params,session,timeout);
+    }) as typeof host.cdp.send;
+    await host.disposeContext(failureContext);assert(injected);assert(host.closed);assert.throws(()=>process.kill(proc.pid!,0),{code:'ESRCH'});assert.equal(fs.readFileSync(marker,'utf8'),'generated persistent profile');
+    proof.nativeDisposalFaultInjected=true;proof.faultWaitsForOwnedBrowserExit=true;proof.persistentProfilePreserved=true;
+    await new Promise<void>((resolve,reject)=>process.send!({kind:'filter-host-proof',proof},error=>error?reject(error):resolve()));
+  } finally {
+    await engine?.close();site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));db.close();process.removeListener('disconnect',disconnected);
+  }
+}
+if(process.env.HYDOR_TEST_FILTER_HOST_CHILD==='1') {
+  try{await childRun();}catch(error){console.error(error);process.exitCode=1;}finally{if(process.connected)process.disconnect();}
+}else{
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-host-'));const env:NodeJS.ProcessEnv={...process.env,HYDOR_TEST_FILTER_HOST_CHILD:'1'};
+  for(const [key,name]of [['HOME','home'],['DATA_DIR','data'],['CLAUDE_CONFIG_DIR','claude'],['CODEX_HOME','codex'],['TMPDIR','tmp']]){const dir=path.join(root,name);fs.mkdirSync(dir,{mode:0o700});env[key]=dir;}
+  const child=fork(process.argv[1],[],{env,execArgv:[],stdio:['ignore','pipe','pipe','ipc']});let stdout='',stderr='',proof:Record<string,unknown>|undefined,timedOut=false;
+  child.stdout!.on('data',data=>{stdout=(stdout+data).slice(-1024*1024);});child.stderr!.on('data',data=>{stderr=(stderr+data).slice(-1024*1024);});
+  child.on('message',(message:any)=>{if(message?.kind==='filter-host-proof')proof=message.proof;});
+  const timeout=setTimeout(()=>{timedOut=true;if(child.connected)child.disconnect();setTimeout(()=>child.kill('SIGKILL'),5000).unref();},90_000);
+  try{
+    const [code,signal]=await once(child,'close');assert(!timedOut,'The actual backend helper fixture exceeded its deadline');assert.equal(signal,null);assert.equal(code,0,stdout+'\n'+stderr);assert(proof);
+    const proofRoot=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-host-proof-'));fs.writeFileSync(path.join(proofRoot,'proof.json'),JSON.stringify(proof,null,2));console.log('Proof: '+path.join(proofRoot,'proof.json'));
+    console.log('PASS actual backend helper lifecycle: genuine IPC, verified runtime, hidden normal/private startup, tab-generation fencing, styles, cookie/context disposal, closed-owner cleanup and physical owned-process exit on injected disposal failure. Native vault, installed UI and full filtering remain separate.');
+  }finally{clearTimeout(timeout);if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');fs.rmSync(root,{recursive:true,force:true,maxRetries:10,retryDelay:200});}
+}

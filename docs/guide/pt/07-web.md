@@ -1804,6 +1804,8 @@ Para trazer um arquivo, pressione **De um arquivo** e escolha um arquivo de favo
 
 ## Extensões do Chrome
 
+Na versão candidata do Tauri, **Hydor browser filters** é o componente fixo gerenciado pelo Hydor. Ele inicia com o navegador da app e mantém as páginas auxiliares privadas em seu próprio contexto. As extensões que você instala mantêm as regras atuais de revisão e acesso privado. O ciclo de vida do componente está conectado; a filtragem integrada completa ainda está sendo concluída.
+
 ![Revise o acesso da extensão antes de permitir perfis de tarefas com nome](images/web-extension-review.webp)
 
 O Hydor verifica as assinaturas dos pacotes CRX2 e CRX3 baixados antes de instalá-los. Uma assinatura inválida, um download alterado ou um pacote danificado mantém a extensão anterior. Uma pasta que você carrega é código-fonte local, não um pacote assinado da loja.
@@ -2237,3 +2239,5 @@ Os painéis de Navegador e Arquivos abrem sem deslizar enquanto o app está ocul
 - "Por que o indicador da extensão está oculto nesta aba?"
 
 - Por que minha solicitação do navegador foi bloqueada após uma falha na verificação de permissões ou uma mudança de responsável pela aba?
+
+- Por que a app gerencia o Hydor browser filters e o que já está conectado na versão candidata do Tauri?

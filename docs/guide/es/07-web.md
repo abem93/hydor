@@ -1804,6 +1804,8 @@ Para traer un archivo en su lugar, pulsa **Desde un archivo** y elige un archivo
 
 ## Extensiones de Chrome
 
+En la versión candidata de Tauri, **Hydor browser filters** es el componente fijo que administra Hydor. Se inicia con el navegador de la app y mantiene las páginas auxiliares privadas en su propio contexto. Las extensiones que instalas conservan sus reglas de revisión y acceso privado. El ciclo de vida del componente ya está conectado; el filtrado integrado completo sigue en desarrollo.
+
 ![Revisa el acceso de la extensión antes de permitir perfiles de tareas con nombre](images/web-extension-review.webp)
 
 Hydor comprueba las firmas de los paquetes CRX2 y CRX3 descargados antes de instalarlos. Si la firma no es válida, la descarga cambia o el paquete está dañado, se conserva la extensión anterior. Una carpeta que cargas tú es código fuente local, no un paquete firmado de la tienda.
@@ -2237,3 +2239,5 @@ Los paneles de Navegador y Archivos se abren sin deslizarse cuando la app está 
 - "¿Por qué no se ve la insignia de la extensión en esta pestaña?"
 
 - ¿Por qué se bloqueó mi solicitud del navegador después de fallar la comprobación de permisos o cambiar el propietario de la pestaña?
+
+- ¿Por qué la app administra Hydor browser filters y qué está ya conectado en la versión candidata de Tauri?

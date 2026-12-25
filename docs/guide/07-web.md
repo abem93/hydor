@@ -1805,6 +1805,8 @@ To bring in a file instead, press **From a file** and choose a bookmarks file ex
 
 ## Chrome extensions
 
+In the Tauri candidate, **Hydor browser filters** is Hydor’s fixed, app-managed helper. It starts with the owned browser and keeps private helper pages in their own context. User-installed extensions keep their existing review and private-access rules. The helper lifecycle is connected; full built-in filtering is still being completed.
+
 ![Review extension access before allowing named task profiles](images/web-extension-review.webp)
 
 Hydor checks the signatures of downloaded CRX2 and CRX3 packages before installing them. An invalid signature, changed download or damaged package leaves the previous extension in place. A folder you load yourself is local source code, not a signed store package.
@@ -2236,3 +2238,5 @@ Panels in Browser and Files open without a slide while the app is hidden, so the
 - "Why is this tab’s extension badge hidden?"
 
 - Why was my browser request blocked after an approval check failed or the tab changed owner?
+
+- Why is Hydor browser filters app-managed, and what is already connected in the Tauri candidate?

@@ -1,3 +1,4 @@
+import {isFilterPartition, type FilterPartition} from './owned-filter-partition.ts';
 // Internal document capabilities. Application routes never accept a frame, tab, document or context ID.
 import {randomUUID} from 'node:crypto';
 import type {CdpSession} from './cdp.ts';
@@ -8,6 +9,7 @@ declare const styleBrand: unique symbol;
 export interface FilterDocumentBinding {readonly [documentBrand]: true}
 export interface PendingFilterStyle {readonly [styleBrand]: true}
 export interface FilterDocumentScope {
+  partition: FilterPartition;
   session: Pick<CdpSession, 'send'>;
   context: {uniqueId: string; origin: string; frameId: string; isDefault: boolean};
   /** Checks the same live context, frame, browser partition and application ownership generation. */
@@ -50,8 +52,8 @@ export class OwnedFilterDocuments {
   private closing?: Promise<void>;
   private offClose: () => void;
   private readonly origin: string;
-  constructor(private id: string, private incognito: boolean, private helper: ResourceTarget, private uncertain: (error: Error) => void) {
-    if (!/^[a-p]{32}$/.test(id) || typeof incognito !== 'boolean') throw new Error('Invalid filter helper identity');
+  constructor(private id: string, private incognito: boolean, private helper: ResourceTarget, private uncertain: (error: Error) => void, private readonly partition: FilterPartition) {
+    if (!/^[a-p]{32}$/.test(id) || typeof incognito !== 'boolean' || !isFilterPartition(partition)) throw new Error('Invalid filter helper identity');
     this.origin = 'chrome-extension://' + id;
     this.offClose = helper.onClose(() => {void this.close().catch(error => this.halt(error as Error));});
   }
@@ -59,7 +61,7 @@ export class OwnedFilterDocuments {
     try {return !this.closed && !this.halted && row.active && this.live.has(row) && row.scope.current();} catch {return false;}
   }
   private checkScope(scope: FilterDocumentScope) {
-    if (this.closed || this.halted || scope.context.origin !== this.origin || scope.context.isDefault !== false || typeof scope.context.uniqueId !== 'string' || !scope.context.uniqueId || scope.context.uniqueId.length > 256 || typeof scope.context.frameId !== 'string' || !scope.context.frameId || !scope.current()) throw new Error('The filtered browser document changed');
+    if (this.closed || this.halted || scope.partition !== this.partition || scope.context.origin !== this.origin || scope.context.isDefault !== false || typeof scope.context.uniqueId !== 'string' || !scope.context.uniqueId || scope.context.uniqueId.length > 256 || typeof scope.context.frameId !== 'string' || !scope.context.frameId || !scope.current()) throw new Error('The filtered browser document changed');
   }
   private check(row: DocumentRecord) {if (!this.current(row)) throw new Error('The filtered browser document changed');}
   private retire(row: DocumentRecord) {row.active = false;this.live.delete(row);const off = row.offRetire;delete row.offRetire;off?.();}
@@ -77,7 +79,7 @@ export class OwnedFilterDocuments {
   }
   async bind(scope: FilterDocumentScope): Promise<FilterDocumentBinding> {
     // Copy authoritative metadata so later mutation of the caller's descriptor cannot retarget a command.
-    scope = {session: scope.session, context: {...scope.context}, current: scope.current, onRetire: scope.onRetire};
+    scope = {partition: scope.partition, session: scope.session, context: {...scope.context}, current: scope.current, onRetire: scope.onRetire};
     this.checkScope(scope);await this.sweep(false);this.checkScope(scope);
     if (this.live.size >= 2048) throw new Error('Too many filter document bindings');
     const identity = this.value(await scope.session.send('Runtime.evaluate', {
@@ -230,6 +232,14 @@ export class OwnedFilterDocuments {
       if (objectId) try {await this.helper.send('Runtime.releaseObject', {objectId}, 1000);} catch (error) {this.halt(error as Error);throw error;}
     })();
     return style.releasing;
+  }
+  /** Only after the owning browser is being terminated: no native document can be reused by this host. */
+  shutdown() {
+    this.closed = true;this.halted = true;this.offClose?.();
+    for (const row of [...this.live]) this.retire(row);
+    for (const style of this.installed) {style.active = false;style.retiring = true;delete style.objectId;}
+    this.installed.clear();this.pending.clear();this.bytes = 0;
+    this.documents = new WeakMap();this.styles = new WeakMap();this.closing = Promise.resolve();
   }
   close(): Promise<void> {
     if (this.closing) return this.closing;

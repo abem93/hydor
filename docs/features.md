@@ -3933,3 +3933,5 @@ Flat file drops use the provided FileList bytes without requiring a backing file
 ### Guarded browser request dispatch
 
 Guarded requests are denied when an approval check fails or ownership or policy changes while it runs. Transfer helpers keep their separate responder. Generated Chromium composition checks verify that local preview allowances work, ad allowances do not override network approvals, and each observed pause receives one answer. The filtering adapter is tested through the dispatcher but is not enabled in the application yet.
+
+The owned backend now manages the fixed helper’s normal/private lifetime. Helpers stay outside session tab lists, and capabilities bind captured native partitions rather than the UI’s current private context. Private cleanup completes before native context disposal while normal browsing remains available. User-installed extensions retain their reviewed-snapshot and private-access rules. The full filtering adapter remains disabled pending the remaining effects and workflow checks.

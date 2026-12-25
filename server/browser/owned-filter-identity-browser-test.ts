@@ -1,3 +1,4 @@
+import {createFilterPartition} from './owned-filter-partition.ts';
 // Generated Chromium/resource/runtime proof; application tab ownership and live-profile integration remain separate.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -71,6 +72,7 @@ try{
   const loaded={id:resource.id};
   const rawContexts:any[]=[];const offRawContexts=cdp.on('Runtime.executionContextCreated',(p,sid)=>{if(rawContexts.length<256)rawContexts.push({session:sid,context:p.context});});
   const extensionOrigin='chrome-extension://'+loaded.id;
+  const partitions=new Map<string|undefined,ReturnType<typeof createFilterPartition>>();const partitionOf=(context?:string)=>{let value=partitions.get(context);if(!value){value=createFilterPartition();partitions.set(context,value);}return value;};
   const leases=new OwnedResourceTargets(cdp,error=>{controllerFailures.push(error.message);launched?.proc.kill('SIGKILL');});
   cdp.onClose(()=>leases.shutdown());
   const leaseOperations=new Set<Promise<unknown>>();
@@ -85,7 +87,7 @@ try{
     cdp.on('Target.targetDestroyed',p=>leases.destroyed(p.targetId)),
   ];
   await cdp.send('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:true,flatten:true});
-  const helper=async(context?:ResourceContext)=>{
+  const helper=async(context?:ResourceContext,partition=partitionOf())=>{
     const s=await leases.open(context);
     await s.send('Page.navigate',{url:extensionOrigin+'/helper.html'});
     const call=async(expression:string,awaitPromise=true)=>{
@@ -94,7 +96,7 @@ try{
       return awaitPromise?r.result?.value:r.result;
     };
     for(let i=0;i<100;i++){try{if(await call('!!chrome.runtime && !!chrome.scripting'))break;}catch{}await new Promise(r=>setTimeout(r,10));}
-    const documents=new OwnedFilterDocuments(loaded.id,!!context,s,error=>{controllerFailures.push(error.message);});controllers.push(documents);
+    const documents=new OwnedFilterDocuments(loaded.id,!!context,s,error=>{controllerFailures.push(error.message);},partition);controllers.push(documents);
     return {s,call,documents};
   };
   const normalHelper=await helper();
@@ -104,7 +106,7 @@ try{
     s.on('Runtime.executionContextCreated',p=>contexts.set(p.context.id,p.context));s.on('Runtime.executionContextDestroyed',p=>contexts.delete(p.executionContextId));s.on('Runtime.executionContextsCleared',()=>contexts.clear());
     const owner={newId:()=>1,forget:()=>{},changed:()=>{},dialog:()=>{},opening:()=>0,takeovers:0,driver:'user' as 'user'|'agent'};
     const tab=new Tab(owner,target.targetId,s,proof.browser.userAgent);tab.incognito=!!context;tabs.push(tab);
-    tab.configureFilterFrames(()=>{const current=tab.owner as typeof owner;return {owner:current,generation:current.takeovers,driver:current.driver,private:tab.incognito};},error=>{frameFailures.push(error.message);launched?.proc.kill('SIGKILL');});
+    tab.configureFilterFrames(()=>{const current=tab.owner as typeof owner;return {partition:partitionOf(context),owner:current,generation:current.takeovers,driver:current.driver,private:tab.incognito};},error=>{frameFailures.push(error.message);launched?.proc.kill('SIGKILL');});
     await tab.init({w:1000,h:700});assert(tab.filterFrames);const worlds=new Map<string,Pick<CdpSession,'send'>>();
     const evaluate=async(expression:string,uniqueContextId?:string,awaitPromise=false)=>{
       const selected=uniqueContextId?worlds.get(uniqueContextId)??s:s;
@@ -162,7 +164,7 @@ try{
   const departed=await page();await departed.navigate('/departed');const departedTree=await departed.s.send('Page.getFrameTree'),departedBinding=await bind(departed,normalHelper,departedTree.frameTree.frame.id);
   await cdp.send('Target.closeTarget',{targetId:departed.tab.liveId});
   proof.closedTabRemoval=await normalHelper.call(`chrome.scripting.removeCSS({target:{tabId:${departedBinding.document.tabId},documentIds:[${JSON.stringify(departedBinding.document.documentId)}]},css:'body{}',origin:'USER'}).then(()=>({removed:true}),error=>({removed:false,error:String(error),message:error.message}))`);
-  const privateContext=await cdp.send('Target.createBrowserContext',{disposeOnDetach:false});const privateLeaseContext=leases.context(privateContext.browserContextId,()=>true);const privateHelper=await helper(privateLeaseContext),privatePage=await page(privateContext.browserContextId);await privatePage.navigate('/private');const privateTree=await privatePage.s.send('Page.getFrameTree');
+  const privateContext=await cdp.send('Target.createBrowserContext',{disposeOnDetach:false});const privateLeaseContext=leases.context(privateContext.browserContextId,()=>true);const privateHelper=await helper(privateLeaseContext,partitionOf(privateContext.browserContextId)),privatePage=await page(privateContext.browserContextId);await privatePage.navigate('/private');const privateTree=await privatePage.s.send('Page.getFrameTree');
   const privateIdentity=await privatePage.identity(privateTree.frameTree.frame.id);assert.equal(privateIdentity.value.incognito,true);assert.deepEqual(await lookup(normalHelper,privateIdentity.value.nonce),{ok:true,found:false});
   const privateBinding=await bind(privatePage,privateHelper,privateTree.frameTree.frame.id);assert.equal(privateBinding.document.incognito,true);proof.privateIdentityNotInNormalWorker=true;
   const privateStyle=await privateHelper.documents.insertStyle(privateBinding.binding,'#fixture{display:none!important}');await privateHelper.documents.completeStyle(privateStyle);assert.equal(await privatePage.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');proof.privateDocumentStyled=true;

@@ -1,10 +1,11 @@
+import {isFilterPartition, type FilterPartition} from './owned-filter-partition.ts';
 // Native frame/context metadata only. No page script, network decision or public protocol endpoint.
 import type {CdpSession} from './cdp.ts';
 import type {FilterDocumentScope} from './owned-filter-documents.ts';
 import type {FilterPage} from './owned-adblock-network.ts';
 import {OWNED_FILTER_HELPER_ID} from './owned-filter-resource.ts';
 
-export interface FilterFrameAuthority {owner: object; generation: number; driver: 'user' | 'agent'; private: boolean}
+export interface FilterFrameAuthority {partition: FilterPartition; owner: object; generation: number; driver: 'user' | 'agent'; private: boolean}
 type Session = Pick<CdpSession, 'id' | 'send' | 'on'>;
 interface Entry {session: Session; main: boolean; active: boolean; root?: string; contexts: Map<number, Context>; offs: (() => void)[]}
 interface Frame {id: string; parent?: string; children: Set<string>; url: string; loader: string; version: number; stamp: number; boundary: number; entry?: Entry}
@@ -29,9 +30,9 @@ export class OwnedFilterFrames {
     if (this.closed) return undefined;
     let value: FilterFrameAuthority | undefined;
     try {value = this.readAuthority();} catch {}
-    if (value && (!value.owner || typeof value.owner !== 'object' || !Number.isSafeInteger(value.generation) || value.generation < 0 || !['user', 'agent'].includes(value.driver) || typeof value.private !== 'boolean')) value = undefined;
+    if (value && (!isFilterPartition(value.partition) || !value.owner || typeof value.owner !== 'object' || !Number.isSafeInteger(value.generation) || value.generation < 0 || !['user', 'agent'].includes(value.driver) || typeof value.private !== 'boolean')) value = undefined;
     const old = this.authority;
-    if (old?.owner !== value?.owner || old?.generation !== value?.generation || old?.driver !== value?.driver || old?.private !== value?.private) {
+    if (old?.partition !== value?.partition || old?.owner !== value?.owner || old?.generation !== value?.generation || old?.driver !== value?.driver || old?.private !== value?.private) {
       this.authority = value ? {...value} : undefined;this.invalidate();
     }
     return this.authority;
@@ -199,7 +200,7 @@ export class OwnedFilterFrames {
     if (context.lease && this.current(context.lease)) return context.lease.scope;
     this.retire(context.lease);
     const lease = {active: true, context, frameVersion: frame.version, generation: this.generation, listeners: new Set<() => void>()} as Lease;
-    lease.scope = {session: context.entry.session, context: {uniqueId: context.uniqueId, origin: this.origin, frameId, isDefault: false}, current: () => this.current(lease), onRetire: fn => {
+    lease.scope = {partition: this.authority!.partition, session: context.entry.session, context: {uniqueId: context.uniqueId, origin: this.origin, frameId, isDefault: false}, current: () => this.current(lease), onRetire: fn => {
       if (!this.current(lease)) {fn();return () => {};}
       lease.listeners.add(fn);return () => {lease.listeners.delete(fn);};
     }};

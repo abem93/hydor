@@ -455,3 +455,7 @@ The schedules workspace opens with all definitions, including paused tasks, with
 Once a local run ends, follow-up stop signals cannot interrupt recording its exit status. The command retains its normal interrupt and grace period; protection applies only while the local wrapper publishes the completed exit record.
 
 Folder sources are checked against the opened file and selected folder before and after reading. A changed path is skipped before its contents reach the writer.
+
+### Owned browser filter helper lifecycle
+
+The Tauri backend supplies only the verified bundled helper to the browsing extension runtime. It eagerly prepares a hidden normal helper and lazily opens registered private helpers, never adopting either into session tabs. Helper and document capabilities share a process-local partition identity captured from native context allocation. Retirement stops new work, removes owned effects and closes helpers before revoking their leases and disposing the private native context. Whole-browser shutdown discards helper bookkeeping before transport closure. Unknown private disposal retires the owned browser and waits for process exit; its persistent profile directory is retained. This lifecycle is connected, but the full filtering engine/effects adapter is still disabled.

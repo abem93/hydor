@@ -1804,6 +1804,8 @@ Um stattdessen eine Datei zu importieren, drücke **Aus einer Datei** und wähle
 
 ## Chrome-Erweiterungen
 
+Im Tauri-Kandidaten ist **Hydor browser filters** Hydors fest integrierter, von der App verwalteter Helfer. Er startet mit dem eigenen Browser der App und hält private Helferseiten in ihrem eigenen Kontext. Für Erweiterungen, die du selbst installierst, gelten weiterhin die bisherigen Prüfungen und Regeln für privaten Zugriff. Der Lebenszyklus des Helfers ist angebunden; die vollständige integrierte Filterung wird noch fertiggestellt.
+
 ![Erweiterungszugriff vor der Freigabe für benannte Aufgabenprofile prüfen](images/web-extension-review.webp)
 
 Hydor prüft die Signaturen heruntergeladener CRX2- und CRX3-Pakete vor der Installation. Bei einer ungültigen Signatur, einem geänderten Download oder einem beschädigten Paket bleibt die bisherige Erweiterung erhalten. Ein selbst geladener Ordner ist lokaler Quellcode, kein signiertes Store-Paket.
@@ -2237,3 +2239,5 @@ Die Spalten in Browser und Dateien öffnen sich ohne Einschieben, während die A
 - "Warum ist das Badge der Erweiterung in diesem Tab ausgeblendet?"
 
 - Warum wurde meine Browser-Anfrage nach einer fehlgeschlagenen Berechtigungsprüfung oder einem Besitzerwechsel des Tabs blockiert?
+
+- Warum verwaltet die App Hydor browser filters selbst, und was ist im Tauri-Kandidaten schon angebunden?

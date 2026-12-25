@@ -1,0 +1,82 @@
+{
+  "base": "677d7c7ac76e203d84e15681c8634a9e9c3b26ac",
+  "scope": "Production helper/context lifecycle, not enabled automatic engine/effects or install acceptance.",
+  "source_sha256": {
+    "server/browser/owned-filter-documents.ts": "705adb68e0f6054447a4ae223f09a462b3defccf1c01d47367b0dc85c3f3914b",
+    "server/browser/owned-filter-documents-test.ts": "f4bffac82c0f77460c2b11c9008fc465a758e970b1fce143a90e4104c8d617c9",
+    "server/browser/owned-filter-frames.ts": "615797df8a30da3d58865438a1eb17bae69d84fc7bd3dc99fee9cee0a1e323a7",
+    "server/browser/owned-filter-frames-test.ts": "ab4aa546f542818c419a928c12f5ed73c52e82cfdcbbd05c7ffbb6d3fa842685",
+    "server/browser/owned-filter-identity-browser-test.ts": "9b84a5a917d8532893e6c9fc2dfbedc6c27be954e8ef312b557f5bf81298f77f",
+    "server/browser/owned-filter-helpers.ts": "b5d68f63af402351f39d277322f0d4a739c27294ee287ebcf2965efc7f33cf0a",
+    "server/browser/owned-filter-helpers-test.ts": "9ab98bdd0cd4074c23a3819fdbdcbc1a7e0de4b25c26363a60ec3f503f43b34e",
+    "server/browser/owned-filter-host-browser-test.ts": "3c44215688f25fc527a5a76fbd9965a7153cd554121e765ee450963df259246a",
+    "server/browser/owned-filter-partition.ts": "662e737cc262255f442576f700cc8c6cb79a72858930413576e57f0ddac857bb",
+    "server/browser/owned-filter-partition-test.ts": "43bac460b29f706afa0ce640239e3cb5fae4dba1a5f35c0f0d688808b95de5fc",
+    "server/browser/session.ts": "ec88e82ce8d323f8a23af82ad6b4cca0b88c9a69592dc1a76a76d27136147e18"
+  },
+  "regression": {
+    "before": "/tmp/hydor-check-ffei1ma0/run.log",
+    "observed": "During initial unpublished wiring, a still-live tab was accepted through its owner\u2019s replacement private context. The fixture required rejection.",
+    "after": "/tmp/hydor-check-6selw6w7/run.log",
+    "corrected": "Captured native tab context plus opaque partition identity now rejects replacement UI context and foreign private document scopes before reads."
+  },
+  "focused_check": {
+    "log": "/tmp/hydor-check-6selw6w7/run.log",
+    "result": "Types and nine affected test scripts passed serially."
+  },
+  "raw_proof": "/tmp/hydor-check-6selw6w7/tmp/hydor-filter-host-proof-a7ztan/proof.json",
+  "proof": {
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.113",
+      "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.73"
+    },
+    "generatedDataOnly": true,
+    "genuineBackendIPC": true,
+    "realKeychainUsed": false,
+    "protectedVaultAcceptance": false,
+    "applicationFilterEngineEnabled": false,
+    "twoPrivatePartitionsIsolated": true,
+    "retiringPrivatePopupRejected": true,
+    "popupCloseFaultContainedInPrivateContext": true,
+    "normalPrivateStyles": true,
+    "hiddenHelpersNotAdopted": true,
+    "staleGenerationRefused": true,
+    "nativeContextSelectionRefusedStaleUI": true,
+    "uiContextClearedBeforeCleanup": true,
+    "normalSurvivesPrivateDisposal": true,
+    "privateCookiesForgotten": true,
+    "closedOwnerCleanupKeepsNativeLease": true,
+    "nativeDisposalFaultInjected": true,
+    "faultWaitsForOwnedBrowserExit": true,
+    "persistentProfilePreserved": true
+  },
+  "limits": {
+    "registered_private_contexts": 8,
+    "remembered_disposals": 64,
+    "helper_startup_deadline_ms": 5000,
+    "resource_admission": "The existing shared bounded target manager is retained."
+  },
+  "contracts": [
+    "Only the fixed verified resource is passed to owned browsing startup; user-installed extensions retain reviewed snapshots and private-access denial.",
+    "Normal helper startup is eager, private helper startup coalesced/lazy; helpers are never adopted into session tab maps.",
+    "UI ownership can stop new work while native context ownership remains available for inverse cleanup.",
+    "Cleanup precedes helper target revocation and native private-context disposal; repeated disposal shares one operation.",
+    "Retiring private popups cannot be adopted; popup-close failure can be contained by disposing its private context.",
+    "Unconfirmed native private disposal awaits full owned-browser termination; this proves process exit, not automatic crash recovery.",
+    "Whole-host shutdown discards bookkeeping only while the host is being terminated."
+  ],
+  "not_proved": [
+    "Automatic filtering engine/network/effects configuration, including disable and site allowances.",
+    "Full scriptlet/procedural/worker/WebSocket/CSP streaming/performance parity.",
+    "Source-matched native package and current Linux/older-browser compatibility.",
+    "Protected vault/Keychain, physical/provider/iPad/PWA acceptance or real-data/reviews-idle handoff."
+  ],
+  "isolation": "Fresh child HOME/DATA_DIR/CLAUDE_CONFIG_DIR/CODEX_HOME/TMPDIR and generated loopback pages; genuine IPC and real sandboxed scratch Chromium with mock credentials. No real profile, installed app, vault, connections or reviews used.",
+  "prescribed_check": {
+    "log": "/tmp/hydor-check-ofgcs0v6/run.log",
+    "result": "/tmp/hydor-check-ofgcs0v6/run.log\n\n> hydor@0.162.0 check\n> node scripts/check.mjs --jobs=1\n\ncheck ok: types ok (3.3s) \u00b7 117 tests ok: server/browser/bookmark-organize-test.ts, server/browser/bookmarks-test.ts, server/browser/browsing-test.ts, +114 more (154s) \u00b7 not run here: server/browser/selftest.ts (a browser and the network)"
+  }
+}

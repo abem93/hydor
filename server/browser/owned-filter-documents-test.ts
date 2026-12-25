@@ -1,9 +1,11 @@
+import {createFilterPartition} from './owned-filter-partition.ts';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {OwnedFilterDocuments, type FilterDocumentBinding, type PendingFilterStyle} from './owned-filter-documents.ts';
 import type {ResourceTarget} from './owned-resource-request.ts';
 
 function fixture(incognito = false) {
+  const partition = createFilterPartition();
   const id = 'a'.repeat(32), nonce = '20000000-0000-4000-8000-000000000001', documentId = '10000000000040008000000000000001';
   const calls: {method: string; params: any}[] = [], inserted: any[] = [], removed: any[] = [], fatals: Error[] = [], closers = new Set<() => void>(), retirees = new Set<() => void>();
   const handles = new Map<string, any>(), applied = new Set<string>(), suspended: (() => void)[] = [];
@@ -42,8 +44,8 @@ function fixture(incognito = false) {
     onClose(fn) {closers.add(fn);return () => {closers.delete(fn);};},
     async close() {closed++;handles.clear();for (const fn of [...closers]) fn();},
   };
-  const controller = new OwnedFilterDocuments(id, incognito, helper, error => {fatals.push(error);});
-  const scope = {session, context: {uniqueId: 'generated-unique-context', origin: 'chrome-extension://' + id, frameId: 'generated-frame', isDefault: false}, current: () => current, onRetire: (fn: () => void) => {retirees.add(fn);return () => {retirees.delete(fn);};}};
+  const controller = new OwnedFilterDocuments(id, incognito, helper, error => {fatals.push(error);}, partition);
+  const scope = {partition, session, context: {uniqueId: 'generated-unique-context', origin: 'chrome-extension://' + id, frameId: 'generated-frame', isDefault: false}, current: () => current, onRetire: (fn: () => void) => {retirees.add(fn);return () => {retirees.delete(fn);};}};
   return {controller, scope, calls, inserted, removed, applied, fatals, world, handles, retire() {for (const fn of [...retirees]) fn();}, unpause() {hold = false;for (const resolve of suspended.splice(0)) resolve();}, get listeners() {return retirees.size;}, get closed() {return closed;}, set current(value: boolean) {current = value;}, set after(value: typeof after) {after = value;}, set fail(value: string) {fail = value;}, set metadata(value: any) {metadata = value;}, set identity(value: any) {identity = value;}, set hold(value: boolean) {hold = value;}, set removalFailure(value: boolean) {removalFailure = value;}, set removalMessage(value: string) {removalMessage = value;}};
 }
 {
@@ -145,4 +147,17 @@ for (const message of ['No document with id 10000000000040008000000000000001 in 
   f.applied.clear();f.removalFailure=true;f.removalMessage=message;f.controller.forget(binding);
   if(message.includes('foreign')){await assert.rejects(f.controller.flushRetired(),/not removed/);assert.equal(f.fatals.length,1);}else{await f.controller.flushRetired();assert.equal(f.fatals.length,0);}
   await f.controller.close();assert.equal(f.handles.size,0);
+}
+
+{
+  const f=fixture(),binding=await f.controller.bind(f.scope);await f.controller.insertStyle(binding,'body{}');const before=f.calls.length;
+  f.controller.shutdown();assert.equal(f.calls.length,before);assert.equal(f.listeners,0);await f.controller.close();assert.equal(f.closed,0);assert.equal(f.fatals.length,0);await assert.rejects(f.controller.bind(f.scope),/document changed/);
+}
+
+{
+  const f=fixture();await assert.rejects(f.controller.bind({...f.scope,partition:createFilterPartition()}),/document changed/);assert.equal(f.calls.length,0);await f.controller.close();
+}
+
+{
+  const f=fixture(),serialized=JSON.parse(JSON.stringify(f.scope.partition));await assert.rejects(f.controller.bind({...f.scope,partition:serialized}),/document changed/);assert.equal(f.calls.length,0);await f.controller.close();
 }

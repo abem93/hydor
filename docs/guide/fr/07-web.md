@@ -1803,6 +1803,8 @@ Pour importer un fichier à la place, appuyez sur **Depuis un fichier** et chois
 
 ## Extensions Chrome
 
+Dans la version candidate de Tauri, **Hydor browser filters** est le composant fixe géré par Hydor. Il démarre avec le navigateur de l’app et conserve les pages auxiliaires privées dans leur propre contexte. Les extensions que vous installez gardent leurs règles de vérification et d’accès privé. Le cycle de vie du composant est connecté ; le filtrage intégré complet reste en cours de réalisation.
+
 ![Examinez les accès de l’extension avant d’autoriser les profils de tâches nommés](images/web-extension-review.webp)
 
 Hydor vérifie les signatures des paquets CRX2 et CRX3 téléchargés avant de les installer. Une signature invalide, un téléchargement modifié ou un paquet endommagé laisse l’extension précédente en place. Un dossier que vous chargez vous-même contient du code source local, pas un paquet signé de la boutique.
@@ -2237,3 +2239,5 @@ Les panneaux de Navigateur et Fichiers s’ouvrent sans glissement lorsque l’a
 - "Pourquoi le badge de l’extension est-il masqué dans cet onglet ?"
 
 - Pourquoi ma requête a-t-elle été bloquée après un échec de vérification des autorisations ou un changement de propriétaire de l’onglet ?
+
+- Pourquoi l’app gère-t-elle Hydor browser filters et quels éléments sont déjà connectés dans la version candidate de Tauri ?
