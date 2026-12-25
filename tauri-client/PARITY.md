@@ -32,6 +32,8 @@ Badge source milestone: the streamed toolbar now reads approved extension text/c
 
 Portable ad-block foundation: `OwnedAdblockEngine` reuses the existing list store and worker builder with the locked Ghostery core, fixed shipped list IDs, bounded HTTPS responses, serialized/cancellable updates, hashed cache metadata and worker-exit acknowledgement. The unmodified CommonJS builder is a required checksummed runtime resource because serializing its bundled function reproduces an undefined-require failure. Generated-list engine checks pass; browser interception, cosmetics, statistics UI and matching packaged acceptance are not implemented by this foundation. Existing app behavior is unchanged.
 
+Filter transport prototype: generated Chromium now passes text/binary substitution, blocking before server delivery, site allowances and original/added CSP on plain, gzip and Brotli HTML. Unit regressions verify frame-source context, revocation and stream cleanup. A separate loopback-only helper probe establishes normal user-origin CSS, private-context CSS and early normal-root insertion; late CSP rule updates are explicitly unsupported. No application dispatcher, production helper, cosmetics or statistics UI is enabled by these tests. CSP buffering costs, limits, frame identity and pause coordination remain release gates. See [component evidence](../docs/audits/owned-filter-network.json) and [integration gate](../docs/audits/owned-filter-frame-plan.md).
+
 Never claim readiness from build success alone. Keep the signed app and its Keychain access unchanged.
 Do not start a second backend on live data or copy its database, vault, cookies or agent profiles into tests.
 Use scratch data for managed-host development. Review idleness must be checked at handoff time.

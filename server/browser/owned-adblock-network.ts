@@ -1,0 +1,140 @@
+import {Request, type FiltersEngine} from '@ghostery/adblocker';
+import type {BlockedKind} from '../../shared/browser.ts';
+import type {CdpSession} from './cdp.ts';
+
+export class UncertainFilterStream extends Error {}
+
+export interface FilterPage {
+  url: string;
+  sourceUrl: string;
+  mainFrame: string;
+  private: boolean;
+  allowed: boolean;
+  document?: string;
+}
+export interface FilterBlock {host: string; site: string; kind: BlockedKind; type: string; private: boolean}
+export interface FilterSource {
+  readonly engine: FiltersEngine | null;
+  kind(id: number | undefined, host: string): BlockedKind;
+}
+export interface FilterPause {
+  requestId: string;
+  request: {url: string};
+  resourceType: string;
+  frameId?: string;
+  responseStatusCode?: number;
+  responseErrorReason?: string;
+  responseStatusText?: string;
+  responseHeaders?: {name: string; value: string}[];
+}
+type Session = Pick<CdpSession, 'id'> & {send(method: string, params?: object, timeoutMs?: number): Promise<unknown>};
+type Entry = {session: Session; page: (frameId?:string, resourceType?:string) => FilterPage; blocked: (block: FilterBlock) => void};
+const TYPES: Record<string, string> = {Document: 'subFrame', Stylesheet: 'stylesheet', Image: 'image', Media: 'media', Font: 'font', Script: 'script', XHR: 'xhr', Fetch: 'xhr', Ping: 'ping', WebSocket: 'websocket'};
+const hostOf = (url: string) => {try {return new URL(url).hostname.toLowerCase().replace(/\.$/, '');} catch {return '';}};
+const web = (url: string) => /^https?:\/\//i.test(url);
+
+/** One internal request responder. The caller applies network approval policy before calling it. */
+export class OwnedAdblockNetwork {
+  private sessions = new Map<string, Entry>();
+  private buffered = 0;
+  private allowedSites: string[] = [];
+  constructor(private source: FilterSource) {}
+  configure(allowAds: string[]) {
+    this.allowedSites = [...new Set(allowAds.map(h => h.trim().toLowerCase().replace(/^\.+|\.+$/g, '')).filter(h => h.length <= 253 && /^[a-z0-9][a-z0-9.-]*$/.test(h)))];
+  }
+  allows(host: string) {return this.allowedSites.some(site => host === site || host.endsWith('.' + site));}
+  async attach(session: Session, page: (frameId?:string, resourceType?:string) => FilterPage, blocked: (block: FilterBlock) => void): Promise<() => void> {
+    if (this.sessions.has(session.id)) throw new Error('This browser frame already has a filter responder');
+    const entry = {session, page, blocked}; this.sessions.set(session.id, entry);
+    try {await session.send('Fetch.enable', {patterns: [{urlPattern: '*', requestStage: 'Request'}, {urlPattern: '*', requestStage: 'Response'}]});}
+    catch (error) {this.sessions.delete(session.id); throw error;}
+    return () => {if (this.sessions.get(session.id) === entry) this.sessions.delete(session.id);};
+  }
+  has(session: string | undefined) {return !!session && this.sessions.has(session);}
+  clear() {this.sessions.clear();}
+  private async responsePolicy(entry: Entry, p: FilterPause, initial: FilterPage, headers: {name: string; value: string}[]) {
+    const deadline = Date.now() + 30_000, chunks: Buffer[] = [];
+    let stream: string | undefined, length = 0, empty = 0;
+    const validate = () => {
+      const current = entry.page(p.frameId,p.resourceType);
+      if (this.sessions.get(entry.session.id) !== entry || !current.allowed || current.url !== initial.url || current.sourceUrl !== initial.sourceUrl || current.mainFrame !== initial.mainFrame || current.document !== initial.document || current.private !== initial.private) throw new Error('The filtered document changed');
+      if (Date.now() >= deadline) throw new Error('The filtered response took too long');
+    };
+    const send = async (method: string, params: object) => {validate(); const result = await entry.session.send(method, params, Math.max(1, deadline - Date.now())); validate(); return result;};
+    try {
+      validate();
+      const taken = await entry.session.send('Fetch.takeResponseBodyAsStream', {requestId: p.requestId}, Math.max(1, deadline - Date.now())) as {stream?: unknown};
+      if (typeof taken.stream !== 'string' || !taken.stream) throw new Error('The response stream is unavailable');
+      stream = taken.stream; validate();
+      for (;;) {
+        const chunk = await send('IO.read', {handle: stream, size: 64 * 1024}) as {data?: unknown; base64Encoded?: unknown; eof?: unknown};
+        if (typeof chunk.data !== 'string' || chunk.data.length > 90_000 || typeof chunk.eof !== 'boolean') throw new Error('The response stream is invalid');
+        const bytes = Buffer.from(chunk.data, chunk.base64Encoded ? 'base64' : 'utf8');
+        if (bytes.length > 64 * 1024 || length + bytes.length > 16 * 1024 * 1024 || this.buffered + bytes.length > 64 * 1024 * 1024) throw new Error('The filtered response is too large');
+        length += bytes.length; this.buffered += bytes.length; chunks.push(bytes);
+        if (chunk.eof) break;
+        if (!bytes.length && ++empty > 8) throw new Error('The response stream stopped');
+        if (bytes.length) empty = 0;
+      }
+      validate(); await entry.session.send('IO.close', {handle: stream}, Math.max(1, deadline - Date.now())); stream = undefined; validate();
+      const body = Buffer.concat(chunks);
+      // A body override makes the additional policy take effect. The header-only real-browser test left the inline script running.
+      const copied = headers.filter(h => !['content-length', 'transfer-encoding', 'content-encoding', 'cache-control'].includes(h.name.toLowerCase()));
+      validate();
+      await entry.session.send('Fetch.fulfillRequest', {requestId: p.requestId, responseCode: p.responseStatusCode, responseHeaders: [...copied, {name: 'Content-Length', value: String(body.length)}, {name: 'Cache-Control', value: 'no-store'}], body: body.toString('base64')}, Math.max(1, deadline-Date.now()));
+      if (this.sessions.get(entry.session.id) !== entry || !entry.page(p.frameId,p.resourceType).allowed) throw new Error('The filtered frame changed');
+    } finally {
+      this.buffered -= length;
+      if (stream) {
+        try {await entry.session.send('IO.close', {handle: stream}, 1000);}
+        catch {throw new UncertainFilterStream('The filtered response stream could not be closed');}
+      }
+    }
+  }
+  async respond(p: FilterPause, sid: string | undefined): Promise<boolean> {
+    const entry = sid ? this.sessions.get(sid) : undefined;
+    if (!entry) return false;
+    const page = entry.page(p.frameId,p.resourceType), engine = this.source.engine;
+    if (!page.allowed) return false;
+    const response = p.responseStatusCode !== undefined || p.responseErrorReason !== undefined;
+    const requestId = p.requestId;
+    const main = p.resourceType === 'Document' && p.frameId === page.mainFrame;
+    const type = main ? 'mainFrame' : TYPES[p.resourceType] ?? 'other';
+    const top = main ? p.request.url : page.url;
+    const source = main ? p.request.url : page.sourceUrl;
+    const bypass = !engine || !web(p.request.url) || !web(top) || this.allows(hostOf(top));
+    const send = (method: string, params: object) => entry.session.send(method, params, 3000);
+    const go = () => send(response ? 'Fetch.continueResponse' : 'Fetch.continueRequest', {requestId});
+    if (bypass || p.responseErrorReason || (p.resourceType === 'Document' && (!page.mainFrame || !p.frameId))) {await go(); return true;}
+    const request = Request.fromRawDetails({url: p.request.url, sourceUrl: web(source)?source:undefined, type: type as Parameters<typeof Request.fromRawDetails>[0]['type']});
+    if (response) {
+      const csp = p.resourceType === 'Document' ? engine.getCSPDirectives(request) : undefined;
+      if (!csp || [204,205,304].includes(p.responseStatusCode ?? 0) || (p.responseStatusCode! >= 300 && p.responseStatusCode! < 400)) {await go(); return true;}
+      if (csp.length > 64 * 1024 || /[\r\n]/.test(csp)) throw new Error('The filter policy is invalid');
+      const headers = p.responseHeaders ?? [];
+      if (!Number.isInteger(p.responseStatusCode) || p.responseStatusCode! < 100 || p.responseStatusCode! > 599 || headers.length > 512) throw new Error('The response headers could not be filtered');
+      await this.responsePolicy(entry, p, page, [...headers, {name: 'Content-Security-Policy', value: csp}]);
+      return true;
+    }
+    if (main) {await go(); return true;}
+    const match = engine.match(request);
+    if (!match.match && !match.redirect) {await go(); return true;}
+    let replaced = false;
+    if (match.redirect && match.redirect.body.length <= 2 * 1024 * 1024 && match.redirect.contentType.length <= 200 && !/[\r\n]/.test(match.redirect.contentType)) {
+      const base64 = /;\s*base64(?:;|$)/i.test(match.redirect.contentType);
+      const body = Buffer.from(match.redirect.body, base64 ? 'base64' : 'utf8');
+      const mime = match.redirect.contentType.replace(/;\s*base64(?=;|$)/ig, '');
+      if (body.length <= 2 * 1024 * 1024 && /^[a-z0-9!#$&^_.+-]+\/[a-z0-9!#$&^_.+-]+(?:;[^\r\n]*)?$/i.test(mime)) {
+        await send('Fetch.fulfillRequest', {requestId, responseCode: 200, responseHeaders: [{name: 'Content-Type', value: mime}, {name: 'Content-Length', value: String(body.length)}, {name: 'Cache-Control', value: 'no-store'}, {name: 'Access-Control-Allow-Origin', value: '*'}], body: body.toString('base64')});
+        replaced = true;
+      }
+    }
+    if (!replaced) await send('Fetch.failRequest', {requestId, errorReason: 'BlockedByClient'});
+    // Only completed CDP decisions count. A closed target cannot publish a late page statistic.
+    if (this.sessions.get(sid!) === entry && entry.page(p.frameId,p.resourceType).allowed) {
+      const host = hostOf(p.request.url);
+      entry.blocked({host, site: hostOf(top).replace(/^www\./, ''), kind: this.source.kind(match.filter?.getId(), host), type, private: page.private});
+    }
+    return true;
+  }
+}

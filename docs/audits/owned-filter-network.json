@@ -1,0 +1,126 @@
+{
+  "status": "tested-components-only-application-not-wired",
+  "baseCommit": "ad4619ba31d151f60963ce03ca076bd80939d211",
+  "evidence": {
+    "beforeFrameContext": "/tmp/hydor-check-7hck0t2u/run.log",
+    "afterSixSuites": "/tmp/hydor-check-7gl98upg/run.log",
+    "types": true,
+    "proofs": {
+      "network": {
+        "path": "/tmp/hydor-check-7gl98upg/tmp/hydor-filter-network-proof-Y8s290/proof.json",
+        "sha256": "a1489ea6e0ac771ec7bd262662f2556275a9ceb1524f31125f64e7527f2cd31c",
+        "result": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/159.0.8154.113",
+            "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "jsVersion": "15.9.128.73"
+          },
+          "generatedDataOnly": true,
+          "liveAppChanged": false,
+          "realKeychainUsed": false,
+          "normalMainPage": true,
+          "blockedBeforeAllow": {
+            "/blocked.js": 0,
+            "/surrogate.js": 0,
+            "/blocked-frame": 0,
+            "/surrogate.gif": 0
+          },
+          "serverHits": {
+            "/page": 2,
+            "/ordinary.js": 2,
+            "/favicon.ico": 2,
+            "/blocked.js": 1,
+            "/surrogate.js": 1,
+            "/surrogate.gif": 1,
+            "/blocked-frame": 1,
+            "/csp": 1,
+            "/csp-gzip": 1,
+            "/csp-br": 1
+          },
+          "binarySurrogateWidth": 1,
+          "compressedCases": [
+            {
+              "path": "/csp-gzip",
+              "inlineBlocked": true,
+              "text": "Generated CSP page"
+            },
+            {
+              "path": "/csp-br",
+              "inlineBlocked": true,
+              "text": "Generated CSP page"
+            }
+          ],
+          "originalImagePolicyRetained": true,
+          "cookieRetained": true,
+          "failures": [],
+          "applicationWired": false,
+          "callerApprovalTested": false
+        }
+      },
+      "capabilities": {
+        "path": "/tmp/hydor-check-7gl98upg/tmp/hydor-filter-cap-proof-aAcJ6G/proof.json",
+        "sha256": "69c37b1eeae7f9d68b0d9ad499a4e888dc01f59c45f0095ef1db90fd37767207",
+        "result": {
+          "generatedDataOnly": true,
+          "liveAppChanged": false,
+          "realKeychainUsed": false,
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/159.0.8154.113",
+            "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "jsVersion": "15.9.128.73"
+          },
+          "incognitoAccess": true,
+          "stage": "paused CSS",
+          "requestPausedDnrCsp": false,
+          "retainedCookie": true,
+          "preinstalledDnrCsp": true,
+          "userOriginOverridesInlineImportant": true,
+          "privateHelperContext": {
+            "incognito": true,
+            "allowed": true
+          },
+          "actualPrivateUserCss": true,
+          "pauseHasRoot": true,
+          "cssPromiseCompleted": true,
+          "realDebuggerPause": true,
+          "userCssAppliedWhilePaused": true,
+          "userCssBeforeFirstInline": true,
+          "failures": [],
+          "extensionIncognitoEnabled": true
+        }
+      }
+    },
+    "beforeHandleCleanup": "/tmp/hydor-check-6uke46xo/run.log",
+    "beforeCsp": "/tmp/hydor-check-z8ivzba3/run.log",
+    "generatedDataOnly": true,
+    "applicationWired": false
+  },
+  "limits": {
+    "cspDocumentBytes": 16777216,
+    "aggregateCspBytes": 67108864,
+    "cspDeadlineMs": 30000,
+    "surrogateBytes": 2097152
+  },
+  "remaining": [
+    "Application network guard and request dispatcher integration",
+    "Exact document/frame identity and first-party helper integrity/permission review",
+    "Cosmetics/scriptlets/procedural runtime and shared-renderer pause coordination",
+    "Statistics and existing shared React UI",
+    "Streaming/large-document/performance, matching package, Linux and visible/provider acceptance"
+  ],
+  "sourceSha256": {
+    "server/browser/owned-adblock-network.ts": "b6581c9ec1b49447bf1ef43be9a786203e63cc00667f367f0fbe47f9da74ca65",
+    "server/browser/owned-adblock-network-test.ts": "0d0ce77b757020020b8d6a0accaebc93e9f47905241376e1641a7ed0d21af8c6",
+    "server/browser/owned-adblock-network-browser-test.ts": "88c013bb08ce0045e5063002afb728a698ad28b6df9b340241d8eb82ec2b66e9",
+    "server/browser/owned-filter-capabilities-browser-test.ts": "b0791ad90f593780bae67cfcda185ed9764e0b41a1cc0f43632b0fedf1a4cd7c"
+  },
+  "dependenciesChanged": false,
+  "installedAppChanged": false,
+  "realDataUsed": false,
+  "realKeychainUsed": false,
+  "liveHandoffPerformed": false
+}
