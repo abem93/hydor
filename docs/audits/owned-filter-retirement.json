@@ -1,0 +1,210 @@
+{
+  "base": "38f7edd8985498042999e6b830936185420120af",
+  "scope": "Internal exact-document stylesheet lifetime, not enabled application filtering or install acceptance.",
+  "source_sha256": {
+    "server/browser/owned-filter-documents.ts": "a9ec835a026122e84d7047cd6ca53fff95518a8b5eff8991681f38ba14fee584",
+    "server/browser/owned-filter-documents-test.ts": "4e320929ddf03b88154d425944222338f598bbb500c9d8e83ae237ec19021e8b",
+    "server/browser/owned-filter-identity-browser-test.ts": "466077deec2e57192a2df19dcdf599639bdafce5323a449693f9044fda5029e7"
+  },
+  "baseline": {
+    "controller_sha256": "d5b09e1cc4d108d84a28cec782c7d38d635286114933aebee59e38562b9acc43",
+    "verified_behavior": "The published controller called the host shutdown callback when a binding with a pending style was forgotten; its unit tests asserted that shutdown."
+  },
+  "native_absence_probes": [
+    "/tmp/hydor-check-rrlxt2u0/tmp/hydor-filter-identity-proof-WQpfcR/proof.json",
+    "/tmp/hydor-check-_rdo2ivq/tmp/hydor-filter-identity-proof-swYPiU/proof.json"
+  ],
+  "focused_check": {
+    "log": "/tmp/hydor-check-cz9o1xpr/run.log",
+    "result": "Typecheck and five selected test scripts passed serially."
+  },
+  "raw_proof": "/tmp/hydor-check-cz9o1xpr/tmp/hydor-filter-identity-proof-ZksK8Z/proof.json",
+  "browser_proof": {
+    "generatedDataOnly": true,
+    "applicationWired": false,
+    "liveAppChanged": false,
+    "realKeychainUsed": false,
+    "helperRuntimeRestarts": [
+      {
+        "run": 0,
+        "initialHelpers": 0,
+        "verifiedHelpers": 1,
+        "runtimeRecreated": true
+      },
+      {
+        "run": 1,
+        "initialHelpers": 0,
+        "verifiedHelpers": 1,
+        "runtimeRecreated": true
+      }
+    ],
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.113",
+      "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.73"
+    },
+    "fixedHelperRuntimeAndRestart": true,
+    "userExtensionApprovals": "Actual generated review records with explicit approval; no real accounts or profiles",
+    "reviewedUserExtensionCoexists": true,
+    "userExtensionPrivateAccessDenied": true,
+    "userRevocationPreservesBuiltIn": true,
+    "lastLookup": {
+      "ok": true,
+      "found": true,
+      "version": 1,
+      "document": {
+        "tabId": 780426455,
+        "frameId": 0,
+        "documentId": "B7CC95FD8C026DCD067114C60586F430",
+        "incognito": true
+      }
+    },
+    "sameUrlFramesAreDistinct": true,
+    "onlyBoundDocumentStyled": true,
+    "contentLookupDenied": true,
+    "pageCannotReadIdentity": true,
+    "controllerRejectsReloadedBinding": true,
+    "oldDocumentRejected": true,
+    "retiredDocumentRemoval": {
+      "removed": false,
+      "error": "Error: No document with id 6F5857C80B5A07E5B7B81893F14DA222 in tab with id 780426442"
+    },
+    "oldDocumentDoesNotRetargetReload": true,
+    "closedTabRemoval": {
+      "removed": false,
+      "error": "Error: No tab with id: 780426443",
+      "message": "No tab with id: 780426443"
+    },
+    "privateIdentityNotInNormalWorker": true,
+    "privateDocumentStyled": true,
+    "privateDocumentRemoval": {
+      "removed": true
+    },
+    "retiredNavigation": [
+      {
+        "private": false,
+        "reloadNotStyled": true,
+        "freshStyleSurvivesOldCleanup": true,
+        "appliedStyleRemoved": true
+      },
+      {
+        "private": true,
+        "reloadNotStyled": true,
+        "freshStyleSurvivesOldCleanup": true,
+        "appliedStyleRemoved": true
+      }
+    ],
+    "pendingStyleFreezeWakeRetired": true,
+    "freezeWakePreservesDocumentButRetiresBinding": true,
+    "ownerTransferRetiresBindingAndKeepsBrowsingEligible": true,
+    "closedTabRetiresBinding": true,
+    "actualOopNestedFrameSourceAndStyle": true,
+    "removedParentRetiresNestedBindings": true,
+    "sandboxRootChildCount": 0,
+    "sandboxAttachedSessions": 1,
+    "sandboxNativeFrame": {
+      "frame": {
+        "id": "6C02D418E5A1AF91065100B02D51A34B",
+        "parentId": "AFD66504E6EC475CAF5B4C0E88091ED1",
+        "loaderId": "E00C6F689918187F70C923C323915F31",
+        "name": "",
+        "url": "http://127.0.0.1:54109/same",
+        "domainAndRegistry": "",
+        "securityOrigin": "://",
+        "securityOriginDetails": {
+          "isLocalhost": false
+        },
+        "mimeType": "text/html",
+        "adFrameStatus": {
+          "adFrameType": "none",
+          "explanations": []
+        },
+        "secureContextType": "Secure",
+        "crossOriginIsolatedContextType": "NotIsolatedFeatureDisabled",
+        "gatedAPIFeatures": []
+      }
+    },
+    "sandboxRegistryPage": {
+      "url": "http://127.0.0.1:54109/sandbox",
+      "sourceUrl": "http://127.0.0.1:54109/same",
+      "mainFrame": "AFD66504E6EC475CAF5B4C0E88091ED1",
+      "private": false,
+      "allowed": true,
+      "document": "1:1:E00C6F689918187F70C923C323915F31"
+    },
+    "sandboxFrameDocumentBoundStyle": true,
+    "earlyCases": [
+      {
+        "private": false,
+        "cancel": false,
+        "boundBeforeResume": true,
+        "styleObservedWhilePaused": true
+      },
+      {
+        "private": true,
+        "cancel": false,
+        "boundBeforeResume": true,
+        "styleObservedWhilePaused": true
+      },
+      {
+        "private": false,
+        "cancel": true,
+        "boundBeforeResume": true,
+        "styleObservedWhilePaused": true,
+        "removedBeforeResume": true,
+        "retiredCompletionRejected": true
+      },
+      {
+        "private": true,
+        "cancel": true,
+        "boundBeforeResume": true,
+        "styleObservedWhilePaused": true,
+        "removedBeforeResume": true,
+        "retiredCompletionRejected": true
+      }
+    ],
+    "early": {
+      "private": false,
+      "cancel": false,
+      "boundBeforeResume": true,
+      "styleObservedWhilePaused": true
+    },
+    "concurrentPausedDocuments": true,
+    "documentBoundStyleBeforeEarliestInline": true,
+    "privateStyleBeforeEarliestInline": true,
+    "retiredStyleRemovedBeforeEarliestInline": true,
+    "actualTabFrameRegistryUsed": true,
+    "frameRegistryFailures": [],
+    "helperCleanupCompleted": true,
+    "documentControllerUsed": true,
+    "managedHelperLeasesUsed": true,
+    "controllerFailures": [],
+    "scriptDisabledHiddenHelpers": true,
+    "permissionScope": [
+      "scripting",
+      "HTTP/HTTPS host access"
+    ],
+    "extensionId": "oedjkfadljpblhlbaiijffogecjkbjjb"
+  },
+  "contract": [
+    "Each stylesheet uses distinct CSS text and the exact native document ID; immediate removal is repeated after insertion completion.",
+    "Binding retirement queues cancellation without waiting for a paused document; callers resume/wake, then complete the ticket or flushRetired.",
+    "Installed style state remains owned until retired; remote handles have one release owner under concurrent cleanup.",
+    "Only exact observed native missing-document/tab messages for the captured identity count as absence. Other failures remain fatal.",
+    "Admission bounds: 64 pending insertions, 4096 style records, 64 MiB aggregate CSS."
+  ],
+  "reference": "https://developer.chrome.com/docs/extensions/reference/api/scripting#method-removeCSS",
+  "not_proved": [
+    "Production helper/context lifecycle and enabled filtering, including configuration changes and allowances.",
+    "Early nested/sandboxed or shared-renderer child-frame pauses.",
+    "Older-browser/Linux API compatibility and full scriptlet/procedural/performance parity.",
+    "Current native package, physical/provider/iPad acceptance, recovery import or live handoff."
+  ],
+  "isolation": "Generated loopback pages, fixed test helper/runtime, actual private scratch Chromium and private HOME/DATA_DIR/CLAUDE_CONFIG_DIR/CODEX_HOME/TMPDIR. No installed app, real user profile, vault, Keychain or reviews touched.",
+  "prescribed_check": {
+    "log": "/tmp/hydor-check-y9m7nzir/run.log",
+    "result": "/tmp/hydor-check-y9m7nzir/run.log\n\n> hydor@0.162.0 check\n> node scripts/check.mjs --jobs=1\n\ncheck ok: types ok (3.4s) \u00b7 2 tests ok: server/browser/owned-filter-documents-test.ts, server/browser/owned-filter-identity-browser-test.ts (1.9s) \u00b7 narrowed: 2 of 113 tests in server/browser (all: npm run check -- server/browser/)"
+  }
+}

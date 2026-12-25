@@ -157,16 +157,38 @@ try{
   proof.sameUrlFramesAreDistinct=true;proof.onlyBoundDocumentStyled=true;proof.contentLookupDenied=true;proof.pageCannotReadIdentity=true;
   await normal.navigate('/same',leftFrame);const reloaded=await bind(normal,normalHelper,leftFrame);assert.notEqual(reloaded.document.documentId,left.document.documentId);assert.notEqual(reloaded.context.uniqueId,left.context.uniqueId);await assert.rejects(normalHelper.documents.insertStyle(left.binding,'#fixture{display:none!important}'),/Unknown filter document binding/);normalHelper.documents.forget(left.binding);proof.controllerRejectsReloadedBinding=true;
   try{await normalHelper.call(`chrome.scripting.insertCSS({target:{tabId:${left.document.tabId},documentIds:[${JSON.stringify(left.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'})`);proof.oldDocumentRejected=false;}catch{proof.oldDocumentRejected=true;}assert.equal(proof.oldDocumentRejected,true);
+  proof.retiredDocumentRemoval=await normalHelper.call(`chrome.scripting.removeCSS({target:{tabId:${left.document.tabId},documentIds:[${JSON.stringify(left.document.documentId)}]},css:'#fixture{display:none!important}',origin:'USER'}).then(()=>({removed:true}),error=>({removed:false,error:String(error)}))`);
   assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',reloaded.context.uniqueId),'block');proof.oldDocumentDoesNotRetargetReload=true;
+  const departed=await page();await departed.navigate('/departed');const departedTree=await departed.s.send('Page.getFrameTree'),departedBinding=await bind(departed,normalHelper,departedTree.frameTree.frame.id);
+  await cdp.send('Target.closeTarget',{targetId:departed.tab.liveId});
+  proof.closedTabRemoval=await normalHelper.call(`chrome.scripting.removeCSS({target:{tabId:${departedBinding.document.tabId},documentIds:[${JSON.stringify(departedBinding.document.documentId)}]},css:'body{}',origin:'USER'}).then(()=>({removed:true}),error=>({removed:false,error:String(error),message:error.message}))`);
   const privateContext=await cdp.send('Target.createBrowserContext',{disposeOnDetach:false});const privateLeaseContext=leases.context(privateContext.browserContextId,()=>true);const privateHelper=await helper(privateLeaseContext),privatePage=await page(privateContext.browserContextId);await privatePage.navigate('/private');const privateTree=await privatePage.s.send('Page.getFrameTree');
   const privateIdentity=await privatePage.identity(privateTree.frameTree.frame.id);assert.equal(privateIdentity.value.incognito,true);assert.deepEqual(await lookup(normalHelper,privateIdentity.value.nonce),{ok:true,found:false});
   const privateBinding=await bind(privatePage,privateHelper,privateTree.frameTree.frame.id);assert.equal(privateBinding.document.incognito,true);proof.privateIdentityNotInNormalWorker=true;
   const privateStyle=await privateHelper.documents.insertStyle(privateBinding.binding,'#fixture{display:none!important}');await privateHelper.documents.completeStyle(privateStyle);assert.equal(await privatePage.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');proof.privateDocumentStyled=true;
+  const privateRemovalOptions={target:{tabId:privateBinding.document.tabId,documentIds:[privateBinding.document.documentId]},css:'html{--hydor-native-removal-probe:ready!important}',origin:'USER'};
+  await privateHelper.call(`chrome.scripting.insertCSS(${JSON.stringify(privateRemovalOptions)})`);
+  assert.equal(await privatePage.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--hydor-native-removal-probe").trim()'),'ready');
+  proof.privateDocumentRemoval=await privateHelper.call(`chrome.scripting.removeCSS(${JSON.stringify(privateRemovalOptions)}).then(()=>({removed:true}),error=>({removed:false,error:String(error)}))`);
+  assert.equal(proof.privateDocumentRemoval.removed,true);assert.equal(await privatePage.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--hydor-native-removal-probe").trim()'),'');
+  proof.retiredNavigation=[];
+  for(const realm of [{private:false,context:undefined,helper:normalHelper},{private:true,context:privateContext.browserContextId as string,helper:privateHelper}]){
+    const moving=await page(realm.context);await moving.navigate('/cancel-navigation');const frame=(await moving.s.send('Page.getFrameTree')).frameTree.frame.id;
+    const initial=await bind(moving,realm.helper,frame),pending=await realm.helper.documents.insertStyle(initial.binding,'#fixture{display:none!important}');
+    await moving.navigate('/cancel-navigation?new');await assert.rejects(realm.helper.documents.completeStyle(pending),/document changed/);await realm.helper.documents.flushRetired();
+    assert.equal(await moving.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'block');
+    const old=await bind(moving,realm.helper,frame),oldTicket=await realm.helper.documents.insertStyle(old.binding,'#fixture{display:none!important}');await realm.helper.documents.completeStyle(oldTicket);realm.helper.documents.forget(old.binding);
+    const fresh=await bind(moving,realm.helper,frame),freshTicket=await realm.helper.documents.insertStyle(fresh.binding,'#fixture{display:none!important}');await realm.helper.documents.completeStyle(freshTicket);await realm.helper.documents.flushRetired();
+    assert.equal(await moving.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none','Retired cleanup cannot remove a newer same-text stylesheet');
+    realm.helper.documents.forget(fresh.binding);await realm.helper.documents.flushRetired();assert.equal(await moving.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'block');
+    proof.retiredNavigation.push({private:realm.private,reloadNotStyled:true,freshStyleSurvivesOldCleanup:true,appliedStyleRemoved:true});
+  }
   const lifetime=await page();await lifetime.navigate('/lifecycle');const lifetimeFrame=(await lifetime.s.send('Page.getFrameTree')).frameTree.frame.id;
   const beforeSleep=await bind(lifetime,normalHelper,lifetimeFrame),sleepScope=lifetime.tab.filterFrames!.scope(lifetimeFrame)!;
+  const sleepStyle=await normalHelper.documents.insertStyle(beforeSleep.binding,'#fixture{display:none!important}');
   const lifecycle=new OwnedTabLifecycle(tab=>tab===lifetime.tab&&!tab.closed);await lifecycle.sleep(lifetime.tab);assert(lifetime.tab.asleep);assert(!sleepScope.current());assert.equal(lifetime.tab.filterFrames!.scope(lifetimeFrame),undefined);
   await assert.rejects(normalHelper.documents.insertStyle(beforeSleep.binding,'#fixture{display:none!important}'),/Unknown filter document binding/);
-  await lifecycle.wake(lifetime.tab);assert(!lifetime.tab.asleep);const awake=await bind(lifetime,normalHelper,lifetimeFrame);assert.equal(awake.document.documentId,beforeSleep.document.documentId);
+  await lifecycle.wake(lifetime.tab);assert(!lifetime.tab.asleep);const awake=await bind(lifetime,normalHelper,lifetimeFrame);await assert.rejects(normalHelper.documents.completeStyle(sleepStyle),/document changed/);await normalHelper.documents.flushRetired();assert.equal(await lifetime.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'block');proof.pendingStyleFreezeWakeRetired=true;assert.equal(awake.document.documentId,beforeSleep.document.documentId);
   const beforeOwner=lifetime.tab.filterFrames!.scope(lifetimeFrame)!;const replacement={...lifetime.tab.owner,takeovers:1,driver:'agent' as const};lifetime.tab.reown(replacement);assert(!beforeOwner.current());
   await assert.rejects(normalHelper.documents.insertStyle(awake.binding,'#fixture{display:none!important}'),/Unknown filter document binding/);
   const handed=await bind(lifetime,normalHelper,lifetimeFrame),handedStyle=await normalHelper.documents.insertStyle(handed.binding,'#fixture{display:none!important}');await normalHelper.documents.completeStyle(handedStyle);assert.equal(await lifetime.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');
@@ -181,19 +203,37 @@ try{
   assert.equal(cross.tab.filterFrames!.scope(crossFrame),undefined);assert.equal(cross.tab.filterFrames!.scope(nestedFrame),undefined);await assert.rejects(normalHelper.documents.insertStyle(nested.binding,'body{}'),/Unknown filter document binding/);proof.actualOopNestedFrameSourceAndStyle=true;proof.removedParentRetiresNestedBindings=true;
   const sandbox=await page();await sandbox.navigate('/sandbox');let sandboxTree=await sandbox.s.send('Page.getFrameTree');proof.sandboxRootChildCount=sandboxTree.frameTree.childFrames?.length??0;proof.sandboxAttachedSessions=sandbox.tab.frames.size;let sandboxFrame=sandboxTree.frameTree.childFrames?.[0]?.frame?.id;if(!sandboxFrame){const child=[...sandbox.tab.frames.values()][0];assert(child,'Sandbox child has an actual attached session');sandboxTree=await child.send('Page.getFrameTree');sandboxFrame=sandboxTree.frameTree.frame.id;}proof.sandboxNativeFrame=sandboxTree.frameTree;proof.sandboxRegistryPage=sandbox.tab.filterFrames!.page(sandboxFrame,'Script');const sandboxBinding=await bind(sandbox,normalHelper,sandboxFrame);
   const sandboxStyle=await normalHelper.documents.insertStyle(sandboxBinding.binding,'#fixture{display:none!important}');await normalHelper.documents.completeStyle(sandboxStyle);assert.equal(await sandbox.evaluate('getComputedStyle(document.getElementById("fixture")).display',sandboxBinding.context.uniqueId),'none');proof.sandboxFrameDocumentBoundStyle=true;
-  const early=await page();let earlyResult:Record<string,unknown>|undefined;
-  const ready=new Promise<void>(resolve=>early.s.on('Debugger.paused',()=>{void(async()=>{
-    let pending:PendingFilterStyle|undefined;
-    try{
-      const frame=(await early.s.send('Page.getFrameTree')).frameTree.frame.id;const binding=await bind(early,normalHelper,frame);
-      pending=await normalHelper.documents.insertStyle(binding.binding,'html{--hydor-filter-identity-probe:ready!important}');
-      let applied=false;for(let i=0;i<100;i++){if(await early.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready"')){applied=true;break;}await new Promise(r=>setTimeout(r,10));}
-      earlyResult={boundBeforeResume:true,styleObservedWhilePaused:applied};
-    }catch(error){earlyResult={error:String(error)};}
-    finally{await early.s.send('Debugger.resume').catch(()=>{});if(pending){try{await normalHelper.documents.completeStyle(pending);}catch(error){earlyResult={...earlyResult,completionError:String(error)};}}resolve();}
-  })();}));
-  await early.s.send('Debugger.enable');await early.s.send('Page.addScriptToEvaluateOnNewDocument',{worldName:'generated-identity-pause',source:'(()=>{const stop=()=>{debugger;};if(document.documentElement)stop();else{const o=new MutationObserver(()=>{if(document.documentElement){o.disconnect();stop();}});o.observe(document,{childList:true});}})();'});
-  await early.navigate('/early');await ready;proof.early=earlyResult;assert.equal(earlyResult?.boundBeforeResume,true,JSON.stringify(earlyResult));assert.equal(earlyResult?.styleObservedWhilePaused,true);assert.equal(earlyResult?.completionError,undefined);assert.equal(await early.evaluate('window.generatedEarlyIdentityStyled'),true);proof.documentBoundStyleBeforeEarliestInline=true;
+  proof.earlyCases=[];
+  await Promise.all([{private:false,cancel:false},{private:false,cancel:true},{private:true,cancel:false},{private:true,cancel:true}].map(async scenario=>{
+    const early=await page(scenario.private?privateContext.browserContextId:undefined),h=scenario.private?privateHelper:normalHelper;let earlyResult:Record<string,unknown>|undefined;
+    const ready=new Promise<void>(resolve=>early.s.on('Debugger.paused',()=>{void(async()=>{
+      let pending:PendingFilterStyle|undefined;
+      try{
+        const frame=(await early.s.send('Page.getFrameTree')).frameTree.frame.id,binding=await bind(early,h,frame);
+        pending=await h.documents.insertStyle(binding.binding,'html{--hydor-filter-identity-probe:ready!important}');
+        let applied=false;for(let i=0;i<100;i++){if(await early.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready"')){applied=true;break;}await new Promise(r=>setTimeout(r,10));}
+        earlyResult={...scenario,boundBeforeResume:true,styleObservedWhilePaused:applied};
+        if(scenario.cancel){
+          h.documents.forget(binding.binding);let removed=false;
+          for(let i=0;i<100;i++){if(await early.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()===""')){removed=true;break;}await new Promise(r=>setTimeout(r,10));}
+          earlyResult.removedBeforeResume=removed;
+        }
+      }catch(error){earlyResult={...scenario,error:String(error)};}
+      finally{
+        await early.s.send('Debugger.resume').catch(()=>{});
+        if(pending)try{await h.documents.completeStyle(pending);}catch(error){if(scenario.cancel&&/document changed/.test(String(error)))earlyResult={...earlyResult,retiredCompletionRejected:true};else earlyResult={...earlyResult,completionError:String(error)};}
+        resolve();
+      }
+    })();}));
+    await early.s.send('Debugger.enable');await early.s.send('Page.addScriptToEvaluateOnNewDocument',{worldName:'generated-identity-pause',source:'(()=>{const stop=()=>{debugger;};if(document.documentElement)stop();else{const o=new MutationObserver(()=>{if(document.documentElement){o.disconnect();stop();}});o.observe(document,{childList:true});}})();'});
+    await early.navigate('/early');await ready;proof.earlyCases.push(earlyResult);
+    assert.equal(earlyResult?.boundBeforeResume,true,JSON.stringify(earlyResult));assert.equal(earlyResult?.styleObservedWhilePaused,true);assert.equal(earlyResult?.completionError,undefined);
+    assert.equal(await early.evaluate('window.generatedEarlyIdentityStyled'),!scenario.cancel,JSON.stringify(earlyResult));
+    if(scenario.cancel){assert.equal(earlyResult?.removedBeforeResume,true);assert.equal(earlyResult?.retiredCompletionRejected,true);}
+    else if(!scenario.private)proof.early=earlyResult;
+  }));
+  assert.equal(proof.earlyCases.length,4);proof.concurrentPausedDocuments=true;
+  proof.documentBoundStyleBeforeEarliestInline=true;proof.privateStyleBeforeEarliestInline=true;proof.retiredStyleRemovedBeforeEarliestInline=true;
   offRawContexts();assert.deepEqual(frameFailures,[]);proof.actualTabFrameRegistryUsed=true;proof.frameRegistryFailures=frameFailures;
   await Promise.all(controllers.map(controller=>controller.close()));assert.deepEqual(controllerFailures,[]);proof.helperCleanupCompleted=true;proof.documentControllerUsed=true;proof.managedHelperLeasesUsed=true;proof.controllerFailures=controllerFailures;
   await leases.disposeContext(privateLeaseContext);await Promise.all([...leaseOperations]);for(const off of leaseOffs)off();leases.shutdown();assert.deepEqual(controllerFailures,[]);

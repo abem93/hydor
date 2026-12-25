@@ -1,4 +1,5 @@
 // Internal document capabilities. Application routes never accept a frame, tab, document or context ID.
+import {randomUUID} from 'node:crypto';
 import type {CdpSession} from './cdp.ts';
 import type {ResourceTarget} from './owned-resource-request.ts';
 
@@ -20,7 +21,18 @@ interface DocumentRecord {
   active: boolean;
   offRetire?: () => void;
 }
-interface StyleRecord {document: DocumentRecord; objectId?: string; active: boolean}
+interface StyleRecord {
+  document: DocumentRecord;
+  objectId?: string;
+  active: boolean;
+  retiring: boolean;
+  bytes: number;
+  ready: Promise<void>;
+  cancelling?: Promise<void>;
+  releasing?: Promise<void>;
+  removed?: boolean;
+}
+class RetiredFilterDocument extends Error {constructor() {super('The filtered browser document changed');}}
 const NONCE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DOCUMENT = /^[0-9a-f]{32}$/i;
 const opaque = <T>(): T => Object.freeze(Object.create(null)) as T;
@@ -31,6 +43,8 @@ export class OwnedFilterDocuments {
   private live = new Set<DocumentRecord>();
   private styles = new WeakMap<PendingFilterStyle, StyleRecord>();
   private pending = new Set<StyleRecord>();
+  private installed = new Set<StyleRecord>();
+  private bytes = 0;
   private closed = false;
   private halted = false;
   private closing?: Promise<void>;
@@ -64,7 +78,7 @@ export class OwnedFilterDocuments {
   async bind(scope: FilterDocumentScope): Promise<FilterDocumentBinding> {
     // Copy authoritative metadata so later mutation of the caller's descriptor cannot retarget a command.
     scope = {session: scope.session, context: {...scope.context}, current: scope.current, onRetire: scope.onRetire};
-    this.checkScope(scope);
+    this.checkScope(scope);await this.sweep(false);this.checkScope(scope);
     if (this.live.size >= 2048) throw new Error('Too many filter document bindings');
     const identity = this.value(await scope.session.send('Runtime.evaluate', {
       uniqueContextId: scope.context.uniqueId,
@@ -101,56 +115,129 @@ export class OwnedFilterDocuments {
     }
     throw new Error('The browser filter document did not register');
   }
+  private retireStyles(row: DocumentRecord) {
+    for (const style of this.installed) if (style.document === row) {
+      style.retiring = true;void this.cancel(style).catch(error => this.halt(error as Error));
+    }
+  }
   forget(binding: FilterDocumentBinding) {
     const row = this.documents.get(binding);if (!row) return;
-    this.retire(row);this.documents.delete(binding);
-    if ([...this.pending].some(style => style.document === row)) this.halt(new Error('A pending filter style lost its document'));
+    this.retire(row);this.documents.delete(binding);this.retireStyles(row);
   }
+  private call(style: StyleRecord, operation: 'cancel' | 'snapshot' | 'finish', wait = false): Promise<any> {
+    if (!style.objectId) return Promise.reject(new Error('The filter stylesheet handle is unavailable'));
+    return this.helper.send('Runtime.callFunctionOn', {
+      objectId: style.objectId,
+      functionDeclaration: `function(){if(location.href!==${JSON.stringify(this.origin + '/helper.html')}||chrome.runtime.id!==${JSON.stringify(this.id)}||chrome.extension.inIncognitoContext!==${this.incognito})throw Error('Unexpected filter helper context');return this.${operation}();}`,
+      awaitPromise: wait, returnByValue: true,
+    }, 2000).then(result => this.value(result));
+  }
+  private cancel(style: StyleRecord): Promise<void> {
+    style.retiring = true;
+    if (!style.active || !style.objectId) return Promise.resolve();
+    return style.cancelling ??= this.call(style, 'cancel').then(() => {});
+  }
+  private async sweep(wait: boolean) {
+    const rows = [...this.installed].filter(style => style.retiring);
+    for (let i = 0; i < rows.length; i += 8) await Promise.all(rows.slice(i, i + 8).map(async style => {
+      if (wait) await style.ready;
+      if (!style.active || !style.objectId) return;
+      try {
+        await this.cancel(style);
+        if (!style.active && style.removed) return;
+        const result = await this.call(style, wait ? 'finish' : 'snapshot', wait);
+        if (result?.status === 'removed') {style.removed = true;await this.release(style);}
+        else if (!['pending', 'retiring'].includes(result?.status) || wait) throw new Error('The retired filter stylesheet was not removed');
+      } catch (error) {this.halt(error as Error);await this.release(style).catch(() => {});throw error;}
+    }));
+  }
+  /** After resuming paused documents, confirm their retired styles are removed. */
+  flushRetired(): Promise<void> {return this.sweep(true);}
   async insertStyle(binding: FilterDocumentBinding, css: string): Promise<PendingFilterStyle> {
     const row = this.documents.get(binding);
     if (!row) throw new Error('Unknown filter document binding');this.check(row);
     if (typeof css !== 'string' || !css.length || Buffer.byteLength(css, 'utf8') > 2 * 1024 * 1024) throw new Error('Invalid filter stylesheet');
-    if (this.pending.size >= 64) throw new Error('Too many pending filter styles');
-    const ticket = opaque<PendingFilterStyle>(), style: StyleRecord = {document: row, active: true};
-    this.styles.set(ticket, style);this.pending.add(style);
+    await this.sweep(false);this.check(row);
+    const uniqueCSS = `/* hydor-filter-${randomUUID()} */\n${css}`, bytes = Buffer.byteLength(uniqueCSS, 'utf8');
+    if (this.pending.size >= 64 || this.installed.size >= 4096 || this.bytes + bytes > 64 * 1024 * 1024) throw new Error('Too many pending filter styles');
+    let ready!: () => void;
+    const ticket = opaque<PendingFilterStyle>(), style: StyleRecord = {document: row, active: true, retiring: false, bytes, ready: new Promise(resolve => {ready = resolve;})};
+    this.styles.set(ticket, style);this.pending.add(style);this.installed.add(style);this.bytes += bytes;
+    const injection = {target: {tabId: row.tabId, documentIds: [row.documentId]}, css: uniqueCSS, origin: 'USER'};
     try {
       const result = await this.helper.send('Runtime.evaluate', {
-        expression: this.expression(`chrome.scripting.insertCSS(${JSON.stringify({target: {tabId: row.tabId, documentIds: [row.documentId]}, css, origin: 'USER'})})`),
+        expression: this.expression(`(()=>{
+          const injection=${JSON.stringify(injection)};
+          Object.freeze(injection.target.documentIds);Object.freeze(injection.target);Object.freeze(injection);
+          let wanted=true,status='pending',removal;
+          const snapshot=()=>({status});
+          const remove=async()=>{try{await chrome.scripting.removeCSS(injection);}catch(error){
+            if(error?.message!==${JSON.stringify('No document with id ' + row.documentId + ' in tab with id ' + row.tabId)}&&error?.message!==${JSON.stringify('No tab with id: ' + row.tabId)})throw error;
+          }};
+          let applied;try{applied=Promise.resolve(chrome.scripting.insertCSS(injection));}catch(error){applied=Promise.reject(error);}
+          applied.then(()=>{if(wanted)status='applied';},()=>{if(wanted)status='failed';});
+          const cancel=()=>{
+            // Unique stylesheet text makes both removals safe for newer insertions.
+            if(wanted){wanted=false;status='retiring';const first=remove();
+              removal=Promise.allSettled([applied,first]).then(remove).then(()=>{status='removed';},()=>{status='failed';});
+            }return snapshot();
+          };
+          const finish=async()=>{await applied.catch(()=>{});if(!wanted)await removal;return snapshot();};
+          return Object.freeze({cancel,snapshot,finish});
+        })()`),
         awaitPromise: false, returnByValue: false,
       }, 2000);
-      // Retain the remote handle before checking a possibly revoked document, so cleanup cannot leak it.
       if (typeof result.result?.objectId === 'string' && result.result.objectId) style.objectId = result.result.objectId;
-      this.check(row);
-      if (!style.active || result.exceptionDetails || result.result?.subtype !== 'promise' || !style.objectId) throw new Error('The document stylesheet was not confirmed');
+      if (result.exceptionDetails || result.result?.type !== 'object' || !style.objectId) throw new Error('The document stylesheet was not confirmed');
+      if (!this.current(row) || style.retiring) {this.retire(row);this.retireStyles(row);await this.cancel(style);throw new RetiredFilterDocument();}
       return ticket;
-    } catch (error) {this.halt(error as Error);await this.release(style);throw error;}
+    } catch (error) {
+      if (!(error instanceof RetiredFilterDocument)) {this.halt(error as Error);await this.release(style);}
+      throw error;
+    } finally {ready();}
   }
-  /** Call after resuming the target's debugger; insertion can take effect before this promise settles. */
+  /** Call after resuming the target debugger. Native CSS can take effect before its acknowledgement. */
   async completeStyle(ticket: PendingFilterStyle): Promise<void> {
     const style = this.styles.get(ticket);
-    if (!style || !style.active || !style.objectId) throw new Error('Unknown pending filter stylesheet');
+    if (!style) throw new Error('Unknown pending filter stylesheet');
     this.styles.delete(ticket);
+    if (style.removed) {await this.release(style);throw new RetiredFilterDocument();}
+    if (!style.active || !style.objectId) throw new Error('Unknown pending filter stylesheet');
     try {
-      this.check(style.document);
-      const result = await this.helper.send('Runtime.awaitPromise', {promiseObjectId: style.objectId, returnByValue: true}, 2000);
-      this.check(style.document);
-      if (!style.active || result.exceptionDetails) throw new Error('The document stylesheet did not finish');
-    } catch (error) {this.halt(error as Error);throw error;}
-    finally {await this.release(style);}
+      if (!this.current(style.document) || style.retiring) {this.retire(style.document);this.retireStyles(style.document);await this.cancel(style);}
+      if (style.removed) {await this.release(style);throw new RetiredFilterDocument();}
+      let result = await this.call(style, 'finish', true);
+      if (!this.current(style.document) || style.retiring) {
+        this.retire(style.document);this.retireStyles(style.document);await this.cancel(style);
+        if (style.removed) {await this.release(style);throw new RetiredFilterDocument();}
+        result = await this.call(style, 'finish', true);
+        if (result?.status !== 'removed') throw new Error('The retired filter stylesheet was not removed');
+        style.removed = true;await this.release(style);throw new RetiredFilterDocument();
+      }
+      if (result?.status !== 'applied') throw new Error('The document stylesheet did not finish');
+      this.pending.delete(style);
+    } catch (error) {
+      if (!(error instanceof RetiredFilterDocument)) {this.halt(error as Error);await this.release(style);}
+      throw error;
+    }
   }
-  private async release(style: StyleRecord): Promise<void> {
+  private release(style: StyleRecord): Promise<void> {
+    if (style.releasing) return style.releasing;
     style.active = false;this.pending.delete(style);
+    if (this.installed.delete(style)) this.bytes -= style.bytes;
     const objectId = style.objectId;delete style.objectId;
-    if (objectId) await this.helper.send('Runtime.releaseObject', {objectId}, 1000).catch(error => {this.halt(error as Error);throw error;});
+    style.releasing = (async () => {
+      if (objectId) try {await this.helper.send('Runtime.releaseObject', {objectId}, 1000);} catch (error) {this.halt(error as Error);throw error;}
+    })();
+    return style.releasing;
   }
   close(): Promise<void> {
     if (this.closing) return this.closing;
-    this.closed = true;
-    this.offClose?.();
-    for (const row of [...this.live]) this.retire(row);
-    if (this.pending.size) this.halt(new Error('The filter helper closed with pending styles'));
+    this.closed = true;this.offClose?.();
+    for (const row of [...this.live]) {this.retire(row);this.retireStyles(row);}
+    for (const style of this.installed) {style.retiring = true;void this.cancel(style).catch(error => this.halt(error as Error));}
     this.closing = (async () => {
-      try {await Promise.all([...this.pending].map(style => this.release(style)));}
+      try {await Promise.all([...this.installed].map(style => style.ready));await this.sweep(true);}
       finally {await this.helper.close();}
     })();
     return this.closing;
