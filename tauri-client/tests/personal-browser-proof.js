@@ -297,7 +297,12 @@
   await call(freshPath+'/close',{});
   await taskReview(false);await taskNavigate('withdrawn');assert(await taskMarker()===0,'Personal-only review withdraws task execution');
   const withdrawn=(await call('/api/browser/extensions')).extensions.find(e=>e.id===savedExtension.id);assert(withdrawn.agents&&!withdrawn.agentsApproved&&!withdrawn.agentsActive,'Personal-only review retains saved preference without granting execution');
-  await call(taskPath+'/close',{});extensionPanel.querySelector('button[aria-label="Close"]').click();
+  await call(taskPath+'/close',{});
+  // The next reading fixture must not be covered by this generated content script.
+  await call('/api/browser/extensions/'+savedExtension.id,{enabled:false},'PATCH');
+  await call('/api/browser/extensions/'+savedExtension.id,{enabled:true},'PATCH');
+  const reset=(await call('/api/browser/extensions')).extensions.find(e=>e.id===savedExtension.id);assert(reset.agents&&!reset.runtimeId&&!reset.agentsApproved&&!reset.agentsActive,'Original saved preferences remain without execution approval');
+  extensionPanel.querySelector('button[aria-label="Close"]').click();
   const popupInstalled=await call('/api/browser/extensions/folder',{path:fixture.popupExtensionFolder}),popupExtension=popupInstalled.extension;
   assert(popupExtension.name==='Generated popup extension','Only the generated popup extension is added');
   await call('/api/browser/extensions/'+popupExtension.id,{pinned:false},'PATCH');

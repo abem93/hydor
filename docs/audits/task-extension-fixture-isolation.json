@@ -1,0 +1,19 @@
+{
+  "status": "fixture-isolation-corrected-native-reverification-pending",
+  "runtimeSourceCommit": "ca0ba47adaafc37da2c72f5df4f45b6d953ef9ef",
+  "runtimeCodeChanged": false,
+  "firstNativeFailure": {
+    "proof": "/private/tmp/hydor-native-personal-aa05PC/proof.json",
+    "error": "Timeout: Show reads pending password privately",
+    "observation": "Failure snapshot contains the generated displayed password; the unchanged rerun passed this step. Timing cause remains unresolved."
+  },
+  "secondNativeFailure": {
+    "proof": "/private/tmp/hydor-native-personal-uPyVWj/proof.json",
+    "error": "Timeout: Actual generated page selection",
+    "observation": "The new task-consent workflow completed, but its generated extension remained personally approved and placed its marker over the later reading fixture. The actual captured selection was the extension marker."
+  },
+  "correction": "Withdraw generated approval after the task workflow, then restore its original enabled/agents preferences without approval. Do not alter product permission checks or deadlines.",
+  "realDataUsed": false,
+  "realKeychainUsed": false,
+  "installedAppChanged": false
+}
