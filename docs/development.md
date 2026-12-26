@@ -1,5 +1,9 @@
 # Development
 
+### Isolated browser stop diagnostics
+
+An isolated browser records its first stop reason and call stack in `browser-stop-diagnostic.json` under its private temporary data directory. The file is created once with mode `0600`; existing files and symlinks are not overwritten. Recording requires `HYDOR_ISOLATED=1`, a canonical `/tmp` data directory owned by the current user and no group/other directory access. It is disabled outside that fixture scope. This is diagnostic evidence, not a replacement for the original failing assertion; timeouts, native replies, permissions and approval decisions are unchanged.
+
 ### Owned-browser shutdown persistence correction
 
 The corrected shield now passes actual native normal/private blocking, allowance/reenabling, statistics reset and WebKit reload. Its remaining post-quit disk assertion exposed a separate backend lifecycle bug: the browser capability stopped watches but never closed its browser registry, and the final process-exit guard killed Chromium without running its synchronous cleanup. The generated latest tab snapshot was also absent.

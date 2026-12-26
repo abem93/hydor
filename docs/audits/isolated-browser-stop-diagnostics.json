@@ -1,0 +1,36 @@
+{
+  "status": "isolated-stop-diagnostics-ready-root-cause-not-yet-established",
+  "parentCommit": "05a4a6053afdd4dcf1f9b06e8af8d054dde148f8",
+  "sourceHash": "fa33e1fb9223ad5de61bc2fff6f5722868e276d62cdae41f23b4c9dc0023bee3",
+  "failure": {
+    "proof": "/private/tmp/hydor-native-personal-ridsgf/proof.json",
+    "proofSha256": "b5eb2fe075ec7dfa834ab1cf446e09c384835cf8b09ecf7b2548415129e55561",
+    "error": "Timeout: actual Save password bar after success",
+    "browserOpenAtFailure": false,
+    "secondaryState": "The browser did not start\nThe browser profile is already owned or needs verified crash recovery\nTry again\nBrowser settings",
+    "scope": "The actual Personal Browser stopped before the save-password question appeared; a later reopen was refused by its existing ownership guard. Root cause is not inferred from the final timeout."
+  },
+  "recording": {
+    "requiresIsolatedFlag": true,
+    "canonicalTemporaryDirectoryOnly": true,
+    "privateOwnedDirectoryOnly": true,
+    "exclusiveFirstFile": true,
+    "fileMode": "0600",
+    "boundedErrorAndStack": true,
+    "productionRecording": false,
+    "timeoutsChanged": false,
+    "nativeRepliesOrApprovalsChanged": false,
+    "failureHandlingChanged": false
+  },
+  "verification": {
+    "types": true,
+    "explicitScripts": 6,
+    "log": "/tmp/hydor-check-l9i9ebl2/run.log",
+    "logSha256": "81cc4c5d89f7983cc3600a2e04023ffaea3bc4c4a2059cab37ad8a66a5224757"
+  },
+  "remaining": [
+    "Build the exact diagnostic source and rerun the unchanged actual native Personal Browser case to capture the first stop cause.",
+    "The latest ten-case acceptance is incomplete; do not install or mark parity complete.",
+    "Real app/data/connections/Keychain/reviews remain unchanged."
+  ]
+}

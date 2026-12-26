@@ -290,7 +290,7 @@ export class Chromium {
     readonly headless: boolean = false,
   ) {
     this.cdp = cdp;
-    if (this.ownedZoom) this.resourceTargets = new OwnedResourceTargets(cdp, () => this.gone());
+    if (this.ownedZoom) this.resourceTargets = new OwnedResourceTargets(cdp, error => this.gone(error));
     cdp.onClose(() => this.gone());
     proc.on('exit', () => this.gone());
   }
@@ -374,10 +374,10 @@ export class Chromium {
           c.filterHelpers=new OwnedFilterHelpers(c.resourceTargets!,filterResource,{
             current:()=>!c.closed,partition:id=>c.filterPartition(id),workers:c.cdp,
             disposeContext:async id=>{c.contexts.delete(id);c.filterPartitions.delete(id);await c.cdp.send('Target.disposeBrowserContext',{browserContextId:id},undefined,5000);},
-            fatal:()=>c.gone(),
+            fatal:error=>c.gone(error),
           });
           await c.filterHelpers.open();
-          if (filterOptions) void c.startOwnedFilters(filterOptions).catch(() => {void c.close(true).catch(() => {});});
+          if (filterOptions) void c.startOwnedFilters(filterOptions).catch(error => {c.recordIsolatedStop(error);void c.close(true).catch(() => {});});
         }
       }
     } catch (e) {
@@ -599,7 +599,7 @@ export class Chromium {
         let effects: OwnedFilterEffects | undefined;
         if (this.filterHelpers) {
           effects = new OwnedFilterEffects({frames: () => tab.filterFrames, enabled: () => !!this.filterEffectEngine && !this.closed,
-            plan: frame => this.effectPlan(tab, frame), documents: () => this.filterDocuments(tab), fatal: () => this.gone()});
+            plan: frame => this.effectPlan(tab, frame), documents: () => this.filterDocuments(tab), fatal: error => this.gone(error)});
           this.filterEffectTabs.set(tab, effects);
         }
         if (this.ownedPersonal && !this.chrome.shell) tab.configureFilterFrames(() => {
@@ -895,8 +895,18 @@ export class Chromium {
     void this.filterStopped.catch(error => console.error('[browser] filter shutdown:', error instanceof Error ? error.message : 'failed'));
   }
 
-  gone() {
+  private recordIsolatedStop(reason?: unknown) {
+    if (process.env.HYDOR_ISOLATED !== '1') return;
+    try {
+      const dir=fs.realpathSync(config.dataDir),stat=fs.statSync(dir);
+      if (!/^\/(?:private\/)?tmp\//.test(dir) || (stat.mode&0o077)!==0 || process.getuid&&stat.uid!==process.getuid()) return;
+      const error=reason instanceof Error?reason:undefined;
+      fs.writeFileSync(path.join(dir,'browser-stop-diagnostic.json'),JSON.stringify({at:Date.now(),profile:this.profile,reason:error?.message.slice(0,512),reasonStack:error?.stack?.slice(0,4096),caller:new Error('Isolated browser stop').stack?.slice(0,4096)}),{flag:'wx',mode:0o600});
+    } catch {}
+  }
+  gone(reason?: unknown) {
     if (this.closed) return;
+    this.recordIsolatedStop(reason);
     this.closed = true;
     this.requests.close();
     this.filterNetwork?.clear();this.filterStats?.close();
