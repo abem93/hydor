@@ -1,7 +1,9 @@
 // Error-classification unit contract; genuine native retirement is exercised separately.
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import {missingFilterDocument} from './owned-filter-documents.ts';
+import {missingFilterDocument, OwnedFilterDocuments, stopFilterPageRuntime} from './owned-filter-documents.ts';
+import {createFilterPartition} from './owned-filter-partition.ts';
+import type {ResourceTarget} from './owned-resource-request.ts';
 const target={tabId:4,frameId:19,documentId:'10000000000040008000000000000001'};
 const expected=['No document with id '+target.documentId+' in tab with id 4','No tab with id: 4','No frame with ID: 19'];
 for(const message of expected){
@@ -13,3 +15,56 @@ for(const message of [undefined,null,{},true,19,'No frame with ID: 20','No frame
  assert.equal(vm.runInNewContext('('+missingFilterDocument.toString()+')(message,target)',{message,target}),false);
 }
 console.log('PASS retirement error contract: exact native tab/document/frame absence only, serialized helper parity, wrong identity and unknown errors refused. No native browser acceptance is claimed here.');
+
+// Protocol-unit replies model a native misroute; they are not native browser acceptance.
+for (const mode of ['gone', 'original', 'repeat', 'unknown', 'same-document', 'wrong-nonce', 'extra', 'error', 'wrong-success', 'installation']) {
+  const id = 'a'.repeat(32), nonce = '20000000-0000-4000-8000-000000000001';
+  const row = {...target, nonce}, calls: any[] = [], deadlines: number[] = [];
+  let wrongEffects = 0, originalEffects = 0;
+  const world = (value: string, stop: () => boolean) => {
+    const context = vm.createContext({});
+    Object.defineProperty(context, '__hydorFilterFrame', {value: Object.freeze({nonce: value})});
+    vm.runInContext('globalThis.runtimeKey = Symbol.for("hydor.filter-page-runtime.v1")', context);
+    Object.defineProperty(context, context.runtimeKey, {value: Object.freeze({stop})});
+    return context;
+  };
+  const replacement = world('30000000-0000-4000-8000-000000000001', () => {wrongEffects++;return true;});
+  const original = world(nonce, () => {originalEffects++;return true;});
+  const helperWorld = {location: {href: 'chrome-extension://' + id + '/helper.html'}, chrome: {
+    runtime: {id}, extension: {inIncognitoContext: false}, scripting: {
+      executeScript(options: any) {
+        calls.push(JSON.parse(JSON.stringify({target: options.target, world: options.world, args: options.args})));
+        assert.equal(options.args[1], nonce);
+        if (calls.length > 1 && mode === 'gone') throw Error('No document with id ' + target.documentId + ' in tab with id 4');
+        if (calls.length > 1 && mode === 'unknown') throw Error('Generated transport uncertainty');
+        const correct = calls.length > 1 && mode === 'original';
+        const result = vm.runInContext('(' + options.func.toString() + ')("generated-token",' + JSON.stringify(nonce) + ')', correct ? original : replacement);
+        const answer: any = {documentId: correct || mode === 'same-document' ? target.documentId : '40000000000040008000000000000001', frameId: target.frameId, result};
+        if (mode === 'wrong-nonce') answer.result.nonce = 'wrong';
+        if (mode === 'extra') answer.result.extra = true;
+        if (mode === 'error') answer.error = {};
+        if (mode === 'wrong-success') answer.result = true;
+        return [answer];
+      },
+    },
+  }};
+  const helper: ResourceTarget = {
+    async send(method, params: any, timeout) {
+      assert.equal(method, 'Runtime.evaluate');deadlines.push(timeout!);
+      try {return {result: {value: await vm.runInNewContext(params.expression, helperWorld)}};}
+      catch (error) {return {exceptionDetails: {text: String(error)}, result: {type: 'object'}};}
+    },
+    on: () => () => {}, onClose: () => () => {}, close: async () => {},
+  };
+  const controller = new OwnedFilterDocuments(id, false, helper, () => assert.fail('No lifecycle work is started in this unit fixture'), createFilterPartition());
+  const work = Reflect.apply(Reflect.get(OwnedFilterDocuments.prototype, 'runtimeExecution'), controller, [row, stopFilterPageRuntime.toString(), ['generated-token', nonce], mode !== 'installation']) as Promise<void>;
+  if (mode === 'gone' || mode === 'original') await work;
+  else await assert.rejects(work, /runtime effect was not confirmed|helper did not finish/);
+  assert.equal(calls.length, mode === 'repeat' ? 3 : ['gone', 'original', 'unknown'].includes(mode) ? 2 : 1, mode);
+  assert.equal(wrongEffects, 0, 'The replacement runtime is never stopped');
+  assert.equal(originalEffects, mode === 'original' ? 1 : 0);
+  assert(calls.every(call => JSON.stringify(call) === JSON.stringify(calls[0])), 'Retries preserve target, world and arguments');
+  assert(deadlines.every((value, i) => value > 0 && value <= 5000 && (!i || value <= deadlines[i - 1])), 'Retries share the original deadline');
+  await controller.close();
+}
+console.log('PASS bounded retirement retry contract: explicit no-effect refusal only, original target/deadline retained, installation and unknown replies fail, replacement runtime untouched. Unit protocol fixture only.');

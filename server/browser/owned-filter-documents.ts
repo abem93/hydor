@@ -60,6 +60,14 @@ export function missingFilterDocument(message: unknown, target: {tabId:number;fr
 }
 
 
+/** A nonce mismatch is an explicit no-effect refusal, never a cleanup acknowledgement. */
+export function stopFilterPageRuntime(token: string, nonce: string) {
+  const identity = Object.getOwnPropertyDescriptor(globalThis, '__hydorFilterFrame');
+  if (identity?.value?.nonce !== nonce) return {refused: 'Unexpected retired filter document', nonce};
+  const manager = Object.getOwnPropertyDescriptor(globalThis, Symbol.for('hydor.filter-page-runtime.v1'))?.value;
+  return manager ? manager.stop(token) : true;
+}
+
 /** A verified, script-disabled helper lease must belong to the same normal/private browser context. */
 export class OwnedFilterDocuments {
   private documents = new WeakMap<FilterDocumentBinding, DocumentRecord>();
@@ -210,24 +218,36 @@ export class OwnedFilterDocuments {
   private trackRuntime(work: Promise<void>) {
     this.runtimeWork.add(work);void work.catch(error=>{if(!this.terminated&&!(error instanceof RetiredFilterDocument))this.halt(error as Error);}).finally(()=>this.runtimeWork.delete(work));return work;
   }
-  private runtimeExecution(row: DocumentRecord, func: string, args: unknown[], absent = false): Promise<void> {
+  private async runtimeExecution(row: DocumentRecord, func: string, args: unknown[], absent = false): Promise<void> {
     const injection={target:{tabId:row.tabId,documentIds:[row.documentId]},world:'ISOLATED'};
-    return this.helper.send('Runtime.evaluate',{
-      expression:this.expression(`(async()=>{try{return {gone:false,results:await chrome.scripting.executeScript({...${JSON.stringify(injection)},func:${func},args:${JSON.stringify(args)}})};}catch(error){if(${absent}&&(${missingFilterDocument.toString()})(error?.message,${JSON.stringify({tabId:row.tabId,frameId:row.frameId,documentId:row.documentId})}))return {gone:true};throw error;}})()`),
-      awaitPromise:true,returnByValue:true,
-    },5000).then(reply=>{
+    const deadline = performance.now() + 5000;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const remaining = Math.ceil(deadline - performance.now());
+      if (remaining <= 0) throw new Error('The page filter runtime acknowledgement timed out');
+      const reply = await this.helper.send('Runtime.evaluate',{
+        expression:this.expression(`(async()=>{try{return {gone:false,results:await chrome.scripting.executeScript({...${JSON.stringify(injection)},func:${func},args:${JSON.stringify(args)}})};}catch(error){if(${absent}&&(${missingFilterDocument.toString()})(error?.message,${JSON.stringify({tabId:row.tabId,frameId:row.frameId,documentId:row.documentId})}))return {gone:true};throw error;}})()`),
+        awaitPromise:true,returnByValue:true,
+      },remaining);
       if(reply.exceptionDetails||!reply.result){
         const error=new Error('The browser filter helper did not finish');
         if(process.env.HYDOR_ISOLATED==='1')Object.defineProperty(error,'cause',{value:{kind:'owned-filter-runtime-ack',absent,expectedDocument:row.documentId,exceptionText:typeof reply.exceptionDetails?.text==='string'?reply.exceptionDetails.text.slice(0,256):undefined,exceptionMessage:typeof reply.exceptionDetails?.exception?.description==='string'?reply.exceptionDetails.exception.description.split('\n')[0].slice(0,512):undefined,hasResult:Boolean(reply.result)}});
         throw error;
       }
       const value=this.value(reply);if(absent&&value?.gone===true)return;
+      const result = value?.gone === false && Array.isArray(value.results) && value.results.length === 1 ? value.results[0] : undefined;
+      const refused = result?.result;
+      // Retry only a proven no-effect refusal; keep the same immutable document target and deadline.
+      if (absent && attempt < 2 && typeof result?.documentId === 'string' && DOCUMENT.test(result.documentId) && result.documentId !== row.documentId && !Object.hasOwn(result, 'error') && refused?.refused === 'Unexpected retired filter document' && refused.nonce === row.nonce && Object.keys(refused).length === 2) {
+        await new Promise(resolve => setTimeout(resolve, Math.min(25, Math.max(0, deadline - performance.now()))));
+        continue;
+      }
       if(value?.gone!==false||!Array.isArray(value.results)||value.results.length!==1||value.results[0].documentId!==row.documentId||value.results[0].result!==true){
         const error=new Error('The page filter runtime effect was not confirmed');
         if(process.env.HYDOR_ISOLATED==='1')Object.defineProperty(error,'cause',{value:{kind:'owned-filter-runtime-ack',absent,expectedDocument:row.documentId,gone:value?.gone===true?true:value?.gone===false?false:typeof value?.gone,count:Array.isArray(value?.results)?value.results.length:null,results:Array.isArray(value?.results)?value.results.slice(0,2).map((result:unknown)=>{if(!result||typeof result!=='object')return {type:typeof result};const r=result as Record<string,unknown>;return {document:typeof r.documentId==='string'?r.documentId.slice(0,64):typeof r.documentId,frame:typeof r.frameId==='number'?r.frameId:null,resultType:typeof r.result,hasResult:Object.hasOwn(r,'result'),result:r.result===true?true:r.result===false?false:null,hasError:Object.hasOwn(r,'error')};}):null}});
         throw error;
       }
-    });
+      return;
+    }
   }
   /** Only trusted engine output and the already-attested native binding enter this private runtime. */
   async startPageRuntime(binding: FilterDocumentBinding, program: FilterPageProgram): Promise<void> {
@@ -273,7 +293,7 @@ export class OwnedFilterDocuments {
       if(this.terminated)return;
       for(const token of [...runtime.tokens]){
         const answer=await this.runtimeMessage({op:'close-runtime',runtime:token});if(typeof answer?.ok!=='boolean')throw Error('The page filter relay did not close');
-        await this.runtimeExecution(row,`function(token,nonce){const identity=Object.getOwnPropertyDescriptor(globalThis,'__hydorFilterFrame');if(identity?.value?.nonce!==nonce)throw Error('Unexpected retired filter document');const manager=Object.getOwnPropertyDescriptor(globalThis,Symbol.for('hydor.filter-page-runtime.v1'))?.value;return manager?manager.stop(token):true;}`,[token,row.nonce],true);
+        await this.runtimeExecution(row,stopFilterPageRuntime.toString(),[token,row.nonce],true);
       }
     };
     // Repeat after startup acknowledgement so a late install cannot survive an earlier stop.

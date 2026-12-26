@@ -1,0 +1,23 @@
+{
+  "status": "source-checks-pass-packaged-reproduction-pending",
+  "parentCommit": "d75bbb6633f16902fdeb04b98c12fe6befca1fde",
+  "before": {
+    "proof": "/tmp/hydor-native-personal-diagnostics-7wuia7ig/proof.json",
+    "sha256": "9b92be97f7bd4a84aa29db203379dcd846c6218125d53f446d49f8ba86bad599",
+    "result": "The unchanged native Personal Browser workflow fails at the actual Save password bar. The first stop records retired cleanup requesting one document and receiving a different document with an unconfirmed serialized error. Existing guards refuse that result."
+  },
+  "change": "A captured-nonce mismatch returns an explicit no-effect refusal before manager access. Only retired cleanup may retry that exact refusal from a different native document, at most twice using the identical original tab/document/world/arguments and one original five-second deadline. A refusal never confirms cleanup. Original-document success or exact native absence is still required; installation, unknown errors and exhausted or malformed replies fail.",
+  "sourceCheck": {
+    "log": "/tmp/hydor-check-x82ygtu4/run.log",
+    "sha256": "7a3ddb991fd033ece5bfcc8839c5aea26d6ae27e289a7c2dafbeb5bb895165f2",
+    "types": true,
+    "testsPassed": 7
+  },
+  "unitScope": "Generated protocol replies test successful original-document retry, exact absence, bounded repeated refusal, unknown failure, same-document refusal, wrong nonce, extra fields, error, wrong-document success and installation refusal. No native acceptance is claimed from these replies.",
+  "nativeScope": "Genuine normal/private iframe removal and same-frame navigation retain original cleanup assertions, original-document absence and stale-installation refusal. The separate packaged Personal Browser reproduction remains required.",
+  "installedAppChanged": false,
+  "realDataCopied": false,
+  "realKeychainUsed": false,
+  "handoffPerformed": false,
+  "finalReadiness": "not-ready-for-installation; packaged browser, Linux and existing physical/provider/recovery/backup/idle gates remain open"
+}

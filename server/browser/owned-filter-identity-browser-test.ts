@@ -330,14 +330,14 @@ try{
   }));
   assert.equal(proof.earlyFrameCases.length,6);proof.nestedSandboxSharedRendererMainAndPrivateEarlyEffects=true;
   proof.removedRuntimeFrames=[];
-  for(const privateMode of [false,true]){
+  for(const privateMode of [false,true])for(const retirement of ['remove','navigate'] as const){
     const p=await page(privateMode?privateContext.browserContextId:undefined),h=privateMode?privateHelper:normalHelper;
     await p.navigate('/root');const tree=await p.s.send('Page.getFrameTree'),frame=tree.frameTree.childFrames[0].frame.id;
     const bound=await bind(p,h,frame);assert(bound.document.frameId>0);
     await h.documents.startPageRuntime(bound.binding,{extended:[],observe:true,features:()=>null});
     let acquired!:()=>void,release!:()=>void,held=false;
     const pending=new Promise<void>(resolve=>{acquired=resolve;}),gate=new Promise<void>(resolve=>{release=resolve;}),before=h.s.send.bind(h.s);
-    const record:Record<string,unknown>={privateMode,expectedFrame:bound.document.frameId,expectedDocument:bound.document.documentId};proof.removedRuntimeFrames.push(record);
+    const record:Record<string,unknown>={privateMode,retirement,expectedFrame:bound.document.frameId,expectedDocument:bound.document.documentId};proof.removedRuntimeFrames.push(record);
     h.s.send=(async(method:string,params:Record<string,unknown>={},timeout?:number)=>{
       const cleanup=method==='Runtime.evaluate'&&String(params.expression).includes('Unexpected retired filter document')&&String(params.expression).includes(bound.document.documentId);
       if(cleanup&&!held){held=true;acquired();await gate;}
@@ -346,8 +346,11 @@ try{
       return reply;
     })as typeof h.s.send;
     try{
-      await p.evaluate('document.querySelector("iframe").remove()');await pending;
-      const after=await p.s.send('Page.getFrameTree');assert(!after.frameTree.childFrames.some((child:any)=>child.frame.id===frame));
+      if(retirement==='remove')await p.evaluate('document.querySelector("iframe").remove()');
+      else await p.navigate('/same?replacement',frame);
+      await pending;
+      const after=await p.s.send('Page.getFrameTree');if(retirement==='remove')assert(!after.frameTree.childFrames.some((child:any)=>child.frame.id===frame));
+      else{const replacement=await bind(p,h,frame);assert.notEqual(replacement.document.documentId,bound.document.documentId);record.replacementDocument=replacement.document.documentId;}
       release();await h.documents.flushRetired();
       record.retirementConfirmed=true;assert.deepEqual(controllerFailures,[]);
       await assert.rejects(h.documents.startPageRuntime(bound.binding,{extended:[],observe:true,features:()=>null}),/document changed|Unknown filter document binding/);
