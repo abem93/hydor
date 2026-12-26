@@ -2,6 +2,8 @@
 
 ## Current status: not ready for handoff
 
+The current npm registry advisory check for source `6d2091b07` reports zero advisories in the root production dependencies, root full dependency set and retained Electron dependency set. Exact copied lockfiles were queried with installation and scripts disabled. This point-in-time result does not clear Rust dependencies, native binaries, package behavior or unreported vulnerabilities. Browser cleanup approval and full parity/handoff gates remain open. See [dependency advisory evidence](../docs/audits/dependency-advisories-6d2091b0.json).
+
 The tracked-source audit now covers immutable source `cc5ff3ef3`: all 7,822 files (244,311,864 bytes) were read and matched to indexed Git blobs. The calibrated offline scanner reported 43 snapshot and 45 history candidates. All are accounted for as unchanged reviewed code/test blocks, immutable prior findings, public extension identity metadata or independently verified source digests. No newly established credential exposure was found in this bounded review; no provider credential validity was tested and no matched values were exported. Root/desktop/native dependency locks and manifests plus the license are unchanged since the prior checkpoint. This is not semantic, binary, dependency-advisory or installation clearance. The QA driver was restored, the VM stopped and the cleanup approval gate remains intact. See [current source-audit scope](../docs/audits/current-source-audit-cc5ff3ef.json).
 
 

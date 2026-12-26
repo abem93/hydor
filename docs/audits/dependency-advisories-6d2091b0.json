@@ -1,0 +1,183 @@
+{
+  "sourceCommit": "6d2091b07528477f4d9adc43513fc0735dc6cb57",
+  "cases": [
+    {
+      "case": "runtime-production",
+      "source": ".",
+      "sourceLockSha256": "2837ee67ed5ab9eea83bd2425c1744ddb311badd04295c46297ade99f4fe6c54",
+      "startedUTC": "2026-12-26T13:07:22.409411+00:00",
+      "exit": 0,
+      "report": "/tmp/hydor-dependency-advisories-vlcohi2i/runtime-production/audit.json",
+      "reportSha256": "18b74c7f2df017a9feb9e3edee6ce6db57f3d4e40ddbe154b257c34ca559c733",
+      "packagesInstalled": false,
+      "scriptsExecuted": false,
+      "originalMetadataUnchanged": true,
+      "registry": "https://registry.npmjs.org/",
+      "validAuditReport": true,
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "dependencies": {
+          "prod": 224,
+          "dev": 462,
+          "optional": 125,
+          "peer": 8,
+          "peerOptional": 0,
+          "total": 713
+        }
+      },
+      "errorCode": null,
+      "findings": [],
+      "reportContents": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 224,
+            "dev": 462,
+            "optional": 125,
+            "peer": 8,
+            "peerOptional": 0,
+            "total": 713
+          }
+        }
+      }
+    },
+    {
+      "case": "root-all",
+      "source": ".",
+      "sourceLockSha256": "2837ee67ed5ab9eea83bd2425c1744ddb311badd04295c46297ade99f4fe6c54",
+      "startedUTC": "2026-12-26T13:07:22.880584+00:00",
+      "exit": 0,
+      "report": "/tmp/hydor-dependency-advisories-vlcohi2i/root-all/audit.json",
+      "reportSha256": "18b74c7f2df017a9feb9e3edee6ce6db57f3d4e40ddbe154b257c34ca559c733",
+      "packagesInstalled": false,
+      "scriptsExecuted": false,
+      "originalMetadataUnchanged": true,
+      "registry": "https://registry.npmjs.org/",
+      "validAuditReport": true,
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "dependencies": {
+          "prod": 224,
+          "dev": 462,
+          "optional": 125,
+          "peer": 8,
+          "peerOptional": 0,
+          "total": 713
+        }
+      },
+      "errorCode": null,
+      "findings": [],
+      "reportContents": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 224,
+            "dev": 462,
+            "optional": 125,
+            "peer": 8,
+            "peerOptional": 0,
+            "total": 713
+          }
+        }
+      }
+    },
+    {
+      "case": "retained-electron-all",
+      "source": "desktop",
+      "sourceLockSha256": "91dfa32138da5dd5bb02cccf1324240aea3f4993a4807d835d664935e2f4b434",
+      "startedUTC": "2026-12-26T13:07:23.294732+00:00",
+      "exit": 0,
+      "report": "/tmp/hydor-dependency-advisories-vlcohi2i/retained-electron-all/audit.json",
+      "reportSha256": "fb85109f715d5a2172e49333f152e940be4eeb4cd84af8b8951182e2c793a511",
+      "packagesInstalled": false,
+      "scriptsExecuted": false,
+      "originalMetadataUnchanged": true,
+      "registry": "https://registry.npmjs.org/",
+      "validAuditReport": true,
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "dependencies": {
+          "prod": 1,
+          "dev": 267,
+          "optional": 23,
+          "peer": 21,
+          "peerOptional": 0,
+          "total": 267
+        }
+      },
+      "errorCode": null,
+      "findings": [],
+      "reportContents": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 1,
+            "dev": 267,
+            "optional": 23,
+            "peer": 21,
+            "peerOptional": 0,
+            "total": 267
+          }
+        }
+      }
+    }
+  ],
+  "metadataOnlyRegistryQueries": true,
+  "realDataProfilesOrKeychainRead": false,
+  "applicationSourceChanged": false,
+  "cleanupApprovalGateBypassed": false,
+  "readyToInstall": false,
+  "scopeLimits": [
+    "Point-in-time npm registry advisory query of exact copied root and retained desktop lockfiles; no package installation or lifecycle scripts.",
+    "Does not audit Rust crates, native binaries, transitive behavior or unreported vulnerabilities; zero registry advisories is not a general safety clearance.",
+    "The renderer cleanup proposal remains unimplemented and approval-gated. Native workflow parity, remaining platform/provider tests, recovery, backup and idle handoff remain incomplete."
+  ]
+}
