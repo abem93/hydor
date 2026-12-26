@@ -44,6 +44,7 @@ interface StyleRecord {
   active: boolean;
   retiring: boolean;
   bytes: number;
+  marker: string;
   ready: Promise<void>;
   cancelling?: Promise<void>;
   releasing?: Promise<void>;
@@ -349,10 +350,11 @@ export class OwnedFilterDocuments {
     if (!row) throw new Error('Unknown filter document binding');this.check(row);
     if (typeof css !== 'string' || !css.length || Buffer.byteLength(css, 'utf8') > 2 * 1024 * 1024) throw new Error('Invalid filter stylesheet');
     await this.sweep(false);this.check(row);
-    const uniqueCSS = `/* hydor-filter-${randomUUID()} */\n${css}`, bytes = Buffer.byteLength(uniqueCSS, 'utf8');
+    const marker=randomUUID();
+    const uniqueCSS = `/* hydor-filter-${marker} */\n${css}\n@property --hydor-filter-${marker}{syntax:"*";inherits:false;initial-value:0}\n:root{--hydor-filter-${marker}:${marker}!important}`, bytes = Buffer.byteLength(uniqueCSS, 'utf8');
     if (this.pending.size >= 64 || this.installed.size >= 4096 || this.bytes + bytes > 64 * 1024 * 1024) throw new Error('Too many pending filter styles');
     let ready!: () => void;
-    const ticket = opaque<PendingFilterStyle>(), style: StyleRecord = {document: row, active: true, retiring: false, bytes, ready: new Promise(resolve => {ready = resolve;})};
+    const ticket = opaque<PendingFilterStyle>(), style: StyleRecord = {document: row, active: true, retiring: false, bytes, marker, ready: new Promise(resolve => {ready = resolve;})};
     this.styles.set(ticket, style);this.pending.add(style);this.installed.add(style);this.bytes += bytes;
     const injection = {target: {tabId: row.tabId, documentIds: [row.documentId]}, css: uniqueCSS, origin: 'USER'};
     try {
@@ -386,6 +388,28 @@ export class OwnedFilterDocuments {
       if (!(error instanceof RetiredFilterDocument)) {this.halt(error as Error);await this.release(style);}
       throw error;
     } finally {ready();}
+  }
+  /** Read the actual USER stylesheet in its captured isolated world before resuming page scripts. */
+  async confirmStyleApplied(ticket: PendingFilterStyle): Promise<void> {
+    const style = this.styles.get(ticket);
+    if (!style?.active || !style.objectId) throw new Error('Unknown pending filter stylesheet');
+    const row = style.document, deadline = performance.now() + 2000;
+    while (true) {
+      this.check(row);
+      if (style.retiring) throw new RetiredFilterDocument();
+      const remaining = deadline - performance.now();
+      if (remaining <= 0) throw new Error('The document stylesheet was not applied before resume');
+      const reply = await row.scope.session.send('Runtime.evaluate', {
+        uniqueContextId: row.scope.context.uniqueId,
+        expression: `(()=>{const identity=Object.getOwnPropertyDescriptor(globalThis,'__hydorFilterFrame');if(identity?.value?.nonce!==${JSON.stringify(row.nonce)}||chrome.runtime.id!==${JSON.stringify(this.id)}||chrome.extension.inIncognitoContext!==${this.incognito})throw Error('Unexpected filter stylesheet document');const root=document.documentElement;return !!root&&getComputedStyle(root).getPropertyValue(${JSON.stringify('--hydor-filter-'+style.marker)}).trim()===${JSON.stringify(style.marker)};})()`,
+        returnByValue: true, awaitPromise: false,
+      }, remaining).catch(error => {this.check(row);throw error;});
+      this.check(row);
+      const applied = this.value(reply);
+      if (applied === true) return;
+      if (applied !== false) throw new Error('The document stylesheet application was not confirmed');
+      await new Promise(resolve => setTimeout(resolve, 10));
+    }
   }
   /** Call after resuming the target debugger. Native CSS can take effect before its acknowledgement. */
   async completeStyle(ticket: PendingFilterStyle): Promise<void> {

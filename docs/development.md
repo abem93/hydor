@@ -2,6 +2,10 @@
 
 Nested Linux browser-child fixtures use fresh private directories directly under `/tmp`, keeping Chromium's singleton socket below its native path-length limit. Each child still has separate home, data, agent profiles and temporary files; no sandbox option or assertion is relaxed.
 
+### Stylesheet registration before document resume
+
+The owned browser now confirms a unique marker from each actual USER stylesheet in its captured isolated document before resuming page scripts. This uses a read-only computed-style query with a bounded deadline; the asynchronous insertion acknowledgement is still drained after resume. A pending or failed confirmation cannot resume the page, and retired-document reads do not confirm effects. Protocol-control checks and genuine normal/private nested-frame checks are separate. The original Linux early-inline style failure remains the before-state evidence; exact-source Linux and packaged acceptance remain required. No navigation-retirement error is relaxed by this change.
+
 ### Isolated browser stop diagnostics
 
 An isolated browser records its first stop reason and call stack in `browser-stop-diagnostic.json` under its private temporary data directory. The file is created once with mode `0600`; existing files and symlinks are not overwritten. Recording requires `HYDOR_ISOLATED=1`, a canonical `/tmp` data directory owned by the current user and no group/other directory access. It is disabled outside that fixture scope. Unconfirmed runtime acknowledgements include bounded result-shape metadata in this isolated record. A native helper exception also records its first message line; injected cleanup code receives only internal runtime identifiers, never page content or credential values. This is diagnostic evidence, not a replacement for the original failing assertion; timeouts, native replies, permissions and approval decisions are unchanged.

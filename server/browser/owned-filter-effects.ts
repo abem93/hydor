@@ -65,7 +65,7 @@ export class OwnedFilterEffects {
       catch (error) {if (!this.live(scope)) {this.retire(state);return {finish};}throw error;}
       if (!this.live(scope)) {this.retire(state);return {finish};}
       if (scripts.length) await state.documents.runScripts(state.binding, scripts);
-      if (styles) state.ticket = await state.documents.insertStyle(state.binding, styles);
+      if (styles) {state.ticket = await state.documents.insertStyle(state.binding, styles);await state.documents.confirmStyleApplied(state.ticket);}
       return {finish};
     } catch (error) {
       this.retire(state);if (error instanceof RetiredFilterDocument) return {finish};throw error;

@@ -17,6 +17,8 @@ function fixture(incognito = false) {
   const mainWorld = vm.createContext({}), mainWorlds=new Map([['generated-main-world',mainWorld]]), isolatedWorlds=new Map<string,vm.Context>(), nonces=new Map<string,string>(), metadataByNonce=new Map<string,any>();
   const isolated=(uniqueId:string,value:string)=>{const context=vm.createContext({chrome:{runtime:{id},extension:{inIncognitoContext:incognito}}});vm.runInContext(`Object.defineProperty(globalThis,'__hydorFilterFrame',{value:Object.freeze({version:1,nonce:${JSON.stringify(value)}})})`,context);isolatedWorlds.set(uniqueId,context);nonces.set(uniqueId,value);return context;};
   const isolatedWorld=isolated('generated-unique-context',nonce);
+  Object.assign(isolatedWorld,{document:{documentElement:{}},getComputedStyle:()=>({getPropertyValue:(name:string)=>{for(const css of applied){const match=css.match(/:root\{(--hydor-filter-[0-9a-f-]{36}):([0-9a-f-]{36})!important\}$/);if(match?.[1]===name)return match[2];}return '';}})});
+
   const session = {async send(method: string, params: any) {
     calls.push({method, params});
     if (method === 'Runtime.releaseObjectGroup') {if (fail === 'main-cleanup') throw new Error('Generated main cleanup failure');if (holdMainCleanup) await new Promise<void>(resolve => suspended.push(resolve));return {};}
@@ -27,6 +29,7 @@ function fixture(incognito = false) {
       catch (error) {return observed({result: {type: 'object', objectId: 'generated-exception'}, exceptionDetails: {text: String(error)}});}
     }
     assert(isolatedWorlds.has(params.uniqueContextId));
+    if(params.expression.includes('getComputedStyle'))return observed({result:{value:vm.runInContext(params.expression,isolatedWorlds.get(params.uniqueContextId)!)}});
     if(params.expression.includes('hydor.filter-script-initialization.v1')){try{return observed({result:{value:vm.runInContext(params.expression,isolatedWorlds.get(params.uniqueContextId)!)}});}catch(error){return observed({exceptionDetails:{text:String(error)},result:{type:'undefined'}});}}
     const frameIdentity=params.uniqueContextId==='generated-unique-context'?identity:{...identity,nonce:nonces.get(params.uniqueContextId)};
     return observed({result: {value: params.expression.includes('getOwnPropertyDescriptor') ? frameIdentity : true}});
@@ -69,7 +72,7 @@ function fixture(incognito = false) {
   const css = 'body::after{content:"generated \\" text"}\n#fixture{display:none!important}';
   const ticket = await f.controller.insertStyle(binding, css), inserted = f.inserted[0];
   assert.deepEqual(inserted.target, {tabId: 4, documentIds: ['10000000000040008000000000000001']});assert.equal(inserted.origin, 'USER');
-  assert(inserted.css.endsWith(css));assert.match(inserted.css,/^\/\* hydor-filter-[0-9a-f-]{36} \*\/\n/);
+  assert(inserted.css.includes('\n'+css+'\n'));assert.match(inserted.css,/^\/\* hydor-filter-[0-9a-f-]{36} \*\/\n/);
   await f.controller.completeStyle(ticket);assert.equal(f.removed.length,0);assert.equal(f.applied.size,1);
   await assert.rejects(f.controller.completeStyle(ticket), /Unknown pending/);
   await assert.rejects(f.controller.insertStyle({} as FilterDocumentBinding, 'body{}'), /Unknown filter/);
@@ -261,4 +264,16 @@ for (const fail of ['main', 'main-cleanup']) {
  const f=fixture(),descriptor={...f.scope,mainWorld:{uniqueId:'generated-main-world',isDefault:true as const}},binding=await f.controller.bind(descriptor);
  f.after=()=>{f.current=false;};await assert.rejects(f.controller.runScripts(binding,['globalThis.marker=1']),/document changed/);assert.equal(f.mainWorld.marker,undefined);
  f.after=()=>{};f.current=true;const next=await f.controller.bind(descriptor);assert.deepEqual(await f.controller.runScripts(next,['globalThis.marker=2']),{applied:0,failed:0,skipped:true});assert.equal(f.mainWorld.marker,undefined,'A canceled initialization attempt is never replayed automatically');await f.controller.close();assert.equal(f.fatals.length,0);
+}
+
+{
+ const f=fixture();f.hold=true;const binding=await f.controller.bind(f.scope),ticket=await f.controller.insertStyle(binding,'#fixture{display:none!important}');
+ await f.controller.confirmStyleApplied(ticket);assert.equal(f.fatals.length,0,'Native computed registration need not await the helper insertion promise');
+ f.unpause();await f.controller.completeStyle(ticket);await f.controller.close();
+}
+
+{
+ const f=fixture(),binding=await f.controller.bind(f.scope),ticket=await f.controller.insertStyle(binding,'#fixture{display:none!important}');
+ f.after=()=>{f.current=false;};await assert.rejects(f.controller.confirmStyleApplied(ticket),/document changed/);f.after=()=>{};
+ f.controller.forget(binding);await assert.rejects(f.controller.completeStyle(ticket),/document changed/);await f.controller.close();assert.equal(f.fatals.length,0,'A canceled read does not confirm a retired document');
 }

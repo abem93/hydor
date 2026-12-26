@@ -158,8 +158,9 @@ try{
   assert.deepEqual(denied,{ok:false});assert.equal(await normal.evaluate('typeof globalThis.__hydorFilterFrame'),'undefined');
   const root=await bind(normal,normalHelper,rootFrame),left=await bind(normal,normalHelper,leftFrame),right=await bind(normal,normalHelper,rightFrame);
   assert.equal(root.document.frameId,0);assert.equal(left.document.tabId,right.document.tabId);assert.notEqual(left.document.frameId,right.document.frameId);assert.notEqual(left.document.documentId,right.document.documentId);
-  const leftStyle=await normalHelper.documents.insertStyle(left.binding,'#fixture{display:none!important}');await normalHelper.documents.completeStyle(leftStyle);
+  const leftStyle=await normalHelper.documents.insertStyle(left.binding,'#fixture{display:none!important}');await normalHelper.documents.confirmStyleApplied(leftStyle);await normalHelper.documents.completeStyle(leftStyle);
   assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',left.context.uniqueId),'none');assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display',right.context.uniqueId),'block');
+  const registration=await normal.evaluate(`(()=>{const root=getComputedStyle(document.documentElement),child=getComputedStyle(document.getElementById('fixture'));return [...root].filter(name=>name.startsWith('--hydor-filter-')&&root.getPropertyValue(name).trim()!=='0').map(name=>({root:root.getPropertyValue(name).trim(),child:child.getPropertyValue(name).trim()}));})()`,left.context.uniqueId);assert.equal(registration.length,1);assert.match(registration[0].root,/^[0-9a-f-]{36}$/);assert.equal(registration[0].child,'0','The registration marker does not inherit into page descendants');proof.nonInheritedStyleRegistration=true;
   await normalHelper.documents.runScripts(left.binding,['globalThis.generatedBoundFilterScript="left-only"']);
   for(const [frameId,wanted]of[[leftFrame,'left-only'],[rightFrame,undefined]]as const){const scope=normal.tab.filterFrames!.scope(frameId)!;assert(scope.mainWorld);const value=await scope.session.send('Runtime.evaluate',{uniqueContextId:scope.mainWorld.uniqueId,expression:'globalThis.generatedBoundFilterScript',returnByValue:true});assert.equal(value.result.value,wanted);}
   proof.mainWorldBoundToOnlySameUrlPeer=true;
@@ -254,7 +255,7 @@ try{
       try{
         const frame=(await early.s.send('Page.getFrameTree')).frameTree.frame.id,binding=await bind(early,h,frame);
         const scriptEffects=await h.documents.runScripts(binding.binding,trustedScripts);assert.deepEqual(scriptEffects,{applied:1,failed:0});
-        pending=await h.documents.insertStyle(binding.binding,'html{--hydor-filter-identity-probe:ready!important}');
+        pending=await h.documents.insertStyle(binding.binding,'html{--hydor-filter-identity-probe:ready!important}');await h.documents.confirmStyleApplied(pending);
         let applied=false;for(let i=0;i<100;i++){if(await early.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready"')){applied=true;break;}await new Promise(r=>setTimeout(r,10));}
         earlyResult={...scenario,boundBeforeResume:true,styleObservedWhilePaused:applied,mainWorldScriptBeforeResume:true};
         if(scenario.cancel){
@@ -302,7 +303,7 @@ try{
             const url=early.tab.filterFrames!.page(frameId,'Script').sourceUrl,request=Request.fromRawDetails({url,type:'main_frame'});
             const calculated=cosmeticsFor(scriptEngine,{url,hostname:request.hostname,domain:request.domain,getBaseRules:true,getInjectionRules:true,getRulesFromHostname:true,getRulesFromDOM:false});assert.equal(calculated.scripts.length,1);
             assert.deepEqual(await h.documents.runScripts(binding.binding,calculated.scripts),{applied:1,failed:0});
-            pending=await h.documents.insertStyle(binding.binding,'html{--hydor-filter-identity-probe:ready!important}');
+            pending=await h.documents.insertStyle(binding.binding,'html{--hydor-filter-identity-probe:ready!important}');await h.documents.confirmStyleApplied(pending);
             let styled=false;for(let i=0;i<100;i++){if(await early.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--hydor-filter-identity-probe").trim()==="ready"',scope.context.uniqueId)){styled=true;break;}await new Promise(resolve=>setTimeout(resolve,10));}
             assert(styled,'CSS is observed while the exact child document is paused');
             results.set(frameId,{frameId,session:session.id,styledWhilePaused:styled,scriptBeforeResume:true});

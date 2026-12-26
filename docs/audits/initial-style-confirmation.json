@@ -1,0 +1,81 @@
+{
+  "status": "source-fix-mac-verified-exact-committed-linux-and-package-pending",
+  "parentCommit": "c3df4a6188934c5f3ecb270a033825cc64f6a564",
+  "runtimeSourceSha256": {
+    "server/browser/owned-filter-documents.ts": "193faa539dae81d5de1951a197cacf16905c7efba39f488122dcbbcba02ccaaa",
+    "server/browser/owned-filter-effects.ts": "5ee06838352b97929b20f99703289ad35925bbc77798ad4dc06e14a6abacc68c"
+  },
+  "before": {
+    "sourceCommit": "d39b8da32aaf2f842e04121bc26c03d09eb776e7",
+    "log": "/tmp/hydor-linux-fixture-host-iljxmmfc/guest-run.log",
+    "sha256": "1ccc45df1a9786766ab5a9264b424991df8a734871d24eb4e26afd4b6f0ffd56",
+    "signal": "The earliest inline script in a private cross-process frame observed display block instead of none; insertion had started but its effect was not guaranteed before debugger resume."
+  },
+  "change": "Each initial USER stylesheet includes a unique non-inheriting registration marker. A bounded monotonic read-only probe verifies that marker in the captured immutable isolated context before page scripts resume. The final insertion acknowledgement is still drained after resume. A pending or failed confirmation cannot resume scripts; canceled reads do not acknowledge effects. No navigation-retirement error, sandbox or approval is relaxed.",
+  "macVerification": {
+    "broadRun": {
+      "passed": 135,
+      "total": 136,
+      "log": "/tmp/hydor-check-tnzztcop/run.log",
+      "sha256": "c73c45497478e84cb468ddbfff5d455e5aaa9563001f973992fb47440c0b8cc6",
+      "soleFailure": "A unit fixture invoked a real Chromium lifecycle method on a plain object without the class prototype; production browser instances have it."
+    },
+    "focusedFixtureCorrection": {
+      "types": true,
+      "scriptsPassed": 2,
+      "log": "/tmp/hydor-check-3btk276f/run.log",
+      "sha256": "ed7880410fc761f68bf992d8b940be08e43f0d1aebc912d2bd41f01e3a6164c5",
+      "scope": "Prototype-backed cleanup fixture retains all original assertions; badge failure-only page reads preserve the original assertion and successful path."
+    },
+    "coverage": "Cumulative evidence, not a claimed all-green single broad rerun. Runtime code is unchanged between the broad run and the two fixture-only corrections.",
+    "nativeIdentity": {
+      "proof": "/tmp/hydor-check-tnzztcop/tmp/hydor-filter-identity-proof-eYKImX/proof.json",
+      "sha256": "86cb066c7c021add5d0354449962fa1a8a1901a17768c191ea41bd5c9c98af7d",
+      "normalPrivateEarlyCases": 4,
+      "nestedSiblingCrossProcessSandboxCases": 6,
+      "nonInheritedMarker": true
+    },
+    "genuineBackend": {
+      "proof": "/tmp/hydor-check-tnzztcop/tmp/hydor-filter-host-proof-JZWPOA/proof.json",
+      "sha256": "fcf8148c35f1a5e2a2df76cae024abdcbcdf13d3b6615baaf82397fda83f1bd2",
+      "automaticEarlyFrameCases": 8,
+      "normalPrivateNativeHelperRootLossCases": 2
+    }
+  },
+  "diagnosticBasis": {
+    "proof": "/tmp/hydor-css-registration-42zk8vxu/proof.json",
+    "nativeRootPresentAtDocumentStart": 20,
+    "nativeStartPausesObserved": 20,
+    "nativeRegularStylesheetHeaders": 48,
+    "userStylesheetsExposedThroughCSSHeaders": 0,
+    "scope": "Generated diagnostic only; no fake native metadata. This guided the computed-style approach, not release acceptance."
+  },
+  "documentation": {
+    "guideLanguages": [
+      "en",
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "el",
+      "ja",
+      "zh"
+    ],
+    "headingsAndLinkOrderUnchanged": true,
+    "shippedVectorsRegenerated": true,
+    "vectorsLog": "/tmp/hydor-check-buo32a24/run.log",
+    "sourceGuideFindChecks": "/tmp/hydor-check-ud2i05kh/run.log",
+    "readmeHeader": "Moved status prose out of the logo heading while updating current scope."
+  },
+  "linuxAfterFix": "pending exact clean committed source",
+  "nativePackageAfterFix": "pending",
+  "remaining": [
+    "Navigation-retirement acknowledgement failure in the native Personal Browser.",
+    "Intermittent same-URL badge mismatch; failure-only native page diagnostics are included, no cause or fix claimed.",
+    "Current complete Linux regression, physical/device/provider checks, and human recovery/backup/fresh-idle handoff."
+  ],
+  "installedAppChanged": false,
+  "realDataUsed": false,
+  "realKeychainUsed": false,
+  "liveHandoffPerformed": false
+}

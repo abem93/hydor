@@ -1454,6 +1454,8 @@ In der Tauri-Vorschau speichert **Menü → Screenshot oder PDF** einen PNG-Scre
 
 In der macOS-Vorschau von Tauri startet der Werbeblocker mit deinen gespeicherten Einstellungen, wenn du deinen eigenen Browser öffnest. Das Schild funktioniert in normalen und privaten Tabs: Damit kannst du Werbung auf einer Website erlauben, wieder blockieren oder die Statistik ansehen. Die Ausnahme gilt für den Hostnamen, auch bei Entwicklungsvorschauen mit einer Portnummer.
 
+In der Tauri-Version werden die ersten ausblendenden CSS-Regeln angewendet, bevor die eigenen Skripte der Seite laufen, auch in eingebetteten Seiten.
+
 Dein eigener Browser blockiert Werbung und Tracker, wie es ein Werbeblocker tut. Er stoppt die Anfragen an Werbe- und Tracking-Server, blendet die leeren Stellen aus, die sie hinterlassen, und die als gesponsert markierten Kästen (auch mit den erweiterten Regeln von uBlock Origin, die eine Anzeige an ihren Wörtern oder ihrer Form erkennen), und gibt einer Seite harmlose Platzhalter für die blockierten Werbeskripte, damit eine Seite, die danach sucht, weiter funktioniert.
 
 ![Das geöffnete Schild in der Adressleiste: auf dieser Seite blockierte Werbung und Tracker, die Hosts und Werbung auf dieser Website blockieren](images/web-shield.webp)
@@ -2066,6 +2068,8 @@ Die Tauri-Kandidatin liest jetzt den Status von Bedienungshilfen und Bildschirma
 Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste losgelassen wird. Eine andere Sitzung kann die Eingabe erst nach der Bereinigung übernehmen. Schlägt sie fehl, meldet Stop einen Fehler und die nativen Stopptasten bleiben für einen erneuten Versuch aktiv. Die Bereinigung einer älteren Aktion kann die Eingabe einer neueren Sitzung nicht freigeben. Auch das Ende eines Turns, das Entfernen einer Sitzung oder das Abschalten der Computernutzung löst die Bereinigung aus.
 
 ## Einen Agenten fragen
+
+- Warum wartet Tauri auf die ersten ausblendenden CSS-Regeln, bevor eine Seite ihre eigenen Skripte ausführt?
 
 - Wie erlaube ich in einer Entwicklungsvorschau in Tauri Werbung und blockiere sie wieder?
 

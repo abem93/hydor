@@ -1,5 +1,9 @@
 # Features
 
+### Initial blocking styles before site scripts
+
+The owned Tauri browser confirms its initial USER stylesheet in the captured isolated document before site scripts resume, including embedded normal/private pages. The final asynchronous API acknowledgement still finishes after resume. Pending or failed confirmation cannot resume a possibly affected page; a retired-document read cannot confirm it. Protocol controls and actual Chromium frame/CSP checks pass on Mac. Exact-source Linux and packaged acceptance remain pending, and the separate navigation-retirement and intermittent badge failures remain open. No installed app or real data changed.
+
 ### Owned-browser shutdown persistence correction
 
 The corrected shield now passes actual native normal/private blocking, allowance/reenabling, statistics reset and WebKit reload. Its remaining post-quit disk assertion exposed a separate backend lifecycle bug: the browser capability stopped watches but never closed its browser registry, and the final process-exit guard killed Chromium without running its synchronous cleanup. The generated latest tab snapshot was also absent.
