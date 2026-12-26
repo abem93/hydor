@@ -10,7 +10,7 @@ const fixture = (profile: string) => {
   const dir = fs.mkdtempSync(path.join(root, profile ? 'named-' : 'fresh-')); fs.writeFileSync(path.join(dir, 'generated'), 'fixture');
   let release!: () => void, dispatcherClosed = false, effectsClosed = 0;
   const stopped = new Promise<void>(resolve => {release = resolve;});
-  const browser = {closed: false, profile, dir, stopped, profileRemoved: Promise.resolve(), requests: {close() {dispatcherClosed = true;}}, cdp: {close() {}}, proc: {kill() {}}, proxy: {close() {}}, filterEffectTabs: new Map([[{}, {shutdown() {effectsClosed++;}}]]), tabs: new Map(), dropTab() {}} as unknown as Chromium;
+  const browser = Object.assign(Object.create(Chromium.prototype), {closed: false, profile, dir, stopped, profileRemoved: Promise.resolve(), requests: {close() {dispatcherClosed = true;}}, cdp: {close() {}}, proc: {kill() {}}, proxy: {close() {}}, filterEffectTabs: new Map([[{}, {shutdown() {effectsClosed++;}}]]), tabs: new Map(), dropTab() {}}) as Chromium;
   return {browser, dir, release, dispatcherClosed: () => dispatcherClosed, effectsClosed: () => effectsClosed};
 };
 try {
