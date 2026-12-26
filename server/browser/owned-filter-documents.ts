@@ -210,6 +210,11 @@ export class OwnedFilterDocuments {
       expression:this.expression(`(async()=>{try{return {gone:false,results:await chrome.scripting.executeScript({...${JSON.stringify(injection)},func:${func},args:${JSON.stringify(args)}})};}catch(error){if(${absent}&&(error?.message===${JSON.stringify('No document with id '+row.documentId+' in tab with id '+row.tabId)}||error?.message===${JSON.stringify('No tab with id: '+row.tabId)}))return {gone:true};throw error;}})()`),
       awaitPromise:true,returnByValue:true,
     },5000).then(reply=>{
+      if(reply.exceptionDetails||!reply.result){
+        const error=new Error('The browser filter helper did not finish');
+        if(process.env.HYDOR_ISOLATED==='1')Object.defineProperty(error,'cause',{value:{kind:'owned-filter-runtime-ack',absent,expectedDocument:row.documentId,exceptionText:typeof reply.exceptionDetails?.text==='string'?reply.exceptionDetails.text.slice(0,256):undefined,exceptionMessage:typeof reply.exceptionDetails?.exception?.description==='string'?reply.exceptionDetails.exception.description.split('\n')[0].slice(0,512):undefined,hasResult:Boolean(reply.result)}});
+        throw error;
+      }
       const value=this.value(reply);if(absent&&value?.gone===true)return;
       if(value?.gone!==false||!Array.isArray(value.results)||value.results.length!==1||value.results[0].documentId!==row.documentId||value.results[0].result!==true){
         const error=new Error('The page filter runtime effect was not confirmed');

@@ -43,5 +43,14 @@
   },
   "installedAppChanged": false,
   "realDataCopied": false,
-  "realKeychainUsed": false
+  "realKeychainUsed": false,
+  "nativeExceptionFollowup": {
+    "sourceCommit": "56a094d4014adca7440975f00eb5285557e276ff",
+    "proof": "/tmp/hydor-native-personal-diagnostics-6uy4pvry/proof.json",
+    "proofSha256": "18dcb62ffab476fcbc1c446db025a4523b335b038051fc85d90543d598dd945c",
+    "result": "Native exception during exact-document retirement, before result-shape validation. Added isolated first-line helper exception diagnostic; no functional fix claimed.",
+    "checks": "/tmp/hydor-check-0m2pkvqm/run.log",
+    "typesAndThreeTestsPassed": true,
+    "productionHandlingChanged": false
+  }
 }
