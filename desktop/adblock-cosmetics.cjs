@@ -29,8 +29,13 @@ function cosmeticsFor(e, p) {
   const { matches, allowGenericHides } = e.matchCosmeticFilters({ ...p, getExtendedRules: true });
   const filters = [];
   const scripts = [];
+  const seen = new Set();
   for (const { filter, exception } of matches) {
     if (!filter || exception !== undefined) continue;
+    // Ancestor matching can return the same rule more than once.
+    const id = filter.getId();
+    if (seen.has(id)) continue;
+    seen.add(id);
     if (filter.isScriptInject()) {
       const code = scriptOf(e, filter);
       if (code) scripts.push(code);

@@ -1,0 +1,171 @@
+{
+  "status": "automatic-document-effects-verified-with-injected-engine-production-configuration-incomplete",
+  "parentCommit": "36f00364841cc2b6b135ff397ae15e97c03c9254",
+  "sourceHashes": {
+    "desktop/adblock-cosmetics.cjs": "25d314e206f8de69f9491160465302759ab8eccb1f6517746ad366e217612b55",
+    "desktop/filter-helper/frame.js": "362cc96927b06f38fc1ec702a424064719493332d7f4ab0bca7c434d95918bb0",
+    "server/browser/owned-filter-resource.ts": "53b4e83cae74d63995aa81242133d27b10b75f8b278fc9daf5f1374f64df2d65",
+    "server/browser/owned-filter-effects.ts": "5a7271afb46930f80d91705c44391ebecddd292c45df0365111729b0a39eb962",
+    "server/browser/owned-filter-effects-test.ts": "72bd3704a4e2bcb38cd1963ca71e07fe9013fceb88244bbdeb057349775330a9",
+    "server/browser/owned-filter-frames.ts": "544a50153b474c2163fa8a6a3773b43a6e33963d2286c3806acb5eedb8052485",
+    "server/browser/owned-filter-documents.ts": "0674b45f5017a3afa367c638fbd97b93c5b48aa5f2231a4eafb2c99898ba2934",
+    "server/browser/owned-filter-host-browser-test.ts": "2ca25b2e7b07de0d50ce3281221d3bc47158ef2150a101cd1baa73c0cbcae9b3",
+    "server/browser/owned-filter-cosmetics-test.ts": "b5c38047bd9fcca5da7e778302569309fef0b24ebca321fd870ebf77e3ae568d",
+    "server/browser/session.ts": "41efbde6e1bf2620bad24ea4f7685ad0f2a62cd85e2c8785619e7270515ba9a4",
+    "server/browser/tab.ts": "4183b2721e96a1b44d75bae8581e82508e4e76c7ef805bd29bbb42f576c1c108",
+    "server/browser/owned-tab-lifecycle.ts": "d811abcda7ea33457f1cc722fdce0db93b2ba11b3c7c3129fb0b359c31bf4d72",
+    "server/browser/owned-tab-lifecycle-test.ts": "abc359a950a9d7676fe2fa9025d68310da89604be28f2adeb260734b2121deb1",
+    "server/browser/profile-cleanup-test.ts": "3a4f71504e09b6bcc030d557ae67ce275e2dfb2136a6ecbac7e337867c75b56e"
+  },
+  "before": [
+    {
+      "log": "/tmp/hydor-check-4ioymp_h/run.log",
+      "sha256": "a41d2b807c314c7127bfb3e23f423c7ea7fb1e71d9abf8fb837fb13a7a73d1ef",
+      "signal": "Same-policy invalidation during bind continued scripts: 1 instead of 0"
+    },
+    {
+      "log": "/tmp/hydor-check-p4flw4xo/run.log",
+      "sha256": "85d6567b1a51fa687c2b0cee4e6b3f5948789600a9b2a008f0d57eb7f1cf029f",
+      "signal": "Distinct ancestor domains returned the same rule twice: 2 scriptlets instead of 1"
+    },
+    {
+      "log": "/tmp/hydor-check-afn8uee1/run.log",
+      "sha256": "154dee16c8017d5a2da6af79afd703f66870b45fa9c056161d07419dce15f160",
+      "signal": "Ownership lost during sleep barrier did not reject before freeze"
+    }
+  ],
+  "fixtureCorrection": {
+    "log": "/tmp/hydor-check-v__okt7r/run.log",
+    "sha256": "6a7fdc988276008bfc1618ea54f85e7f5aac508bcccd078d1ef88eb5346f9e74",
+    "signal": "117/118 passed; profile-cleanup hand-built browser lacked the newly required coordinator map; fixture updated to assert shutdown and released records"
+  },
+  "after": {
+    "check": "/tmp/hydor-check-gd1yx6gf/run.log",
+    "checkSha256": "cf7e754f7482382f13f1f61d4240cc0266a83b9c07a3a410928c505a3d188a26",
+    "types": true,
+    "explicitIsolatedScripts": 118,
+    "proof": "/tmp/hydor-check-gd1yx6gf/tmp/hydor-filter-host-proof-KGmGt4/proof.json",
+    "proofSha256": "05c08a46e3092a264bd0d5a4d80b3fd83d1d2d09c77fcb042306cf48ed32b056",
+    "observed": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/159.0.8154.113",
+        "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "jsVersion": "15.9.128.73"
+      },
+      "generatedDataOnly": true,
+      "genuineBackendIPC": true,
+      "realKeychainUsed": false,
+      "protectedVaultAcceptance": false,
+      "applicationNetworkFilteringEnabled": false,
+      "automaticProductionConfigurationEnabled": false,
+      "documentEffectEngineConfigured": true,
+      "automaticDocumentStartEffects": true,
+      "automaticNormalWakeRestoresStylesWithoutScriptReplay": true,
+      "pageDebuggerStatementDoesNotStall": true,
+      "automaticEarlyFrameCases": [
+        {
+          "private": false,
+          "route": "/automatic-siblings",
+          "frames": 3,
+          "nativeSessions": 1,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": false,
+          "route": "/automatic-cross",
+          "frames": 3,
+          "nativeSessions": 2,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": false,
+          "route": "/automatic-srcdoc",
+          "frames": 2,
+          "nativeSessions": 1,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": false,
+          "route": "/automatic-sandbox",
+          "frames": 2,
+          "nativeSessions": 2,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": true,
+          "route": "/automatic-siblings",
+          "frames": 3,
+          "nativeSessions": 1,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": true,
+          "route": "/automatic-cross",
+          "frames": 3,
+          "nativeSessions": 2,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": true,
+          "route": "/automatic-srcdoc",
+          "frames": 2,
+          "nativeSessions": 1,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": true,
+          "route": "/automatic-sandbox",
+          "frames": 2,
+          "nativeSessions": 2,
+          "allEarliestScriptsObservedEffects": true
+        }
+      ],
+      "twoPrivatePartitionsIsolated": true,
+      "retiringPrivatePopupRejected": true,
+      "popupCloseFaultContainedInPrivateContext": true,
+      "normalPrivateStyles": true,
+      "hiddenHelpersNotAdopted": true,
+      "staleGenerationRefused": true,
+      "nativeContextSelectionRefusedStaleUI": true,
+      "uiContextClearedBeforeCleanup": true,
+      "normalSurvivesPrivateDisposal": true,
+      "privateCookiesForgotten": true,
+      "closedOwnerCleanupKeepsNativeLease": true,
+      "nativeDisposalFaultInjected": true,
+      "faultWaitsForOwnedBrowserExit": true,
+      "persistentProfilePreserved": true
+    }
+  },
+  "verified": [
+    "Native fixed-extension readiness identity and frame reconciliation",
+    "Coalesced exact-document effects before earliest page script; CSS acknowledgement after resume",
+    "Normal/private siblings, cross-process nesting, srcdoc and sandbox timing",
+    "Normal freeze/wake restores styles without script replay",
+    "Policy invalidation epoch cancels a pending bind even with unchanged policy",
+    "Shared cosmetic filter-ID deduplication across ancestor domains",
+    "Ownership rechecked after asynchronous pre-freeze barriers",
+    "Terminal coordinator shutdown issues no late native commands; disconnect releases coordinators"
+  ],
+  "limits": {
+    "applicationNetworkFilteringEnabled": false,
+    "automaticProductionConfigurationEnabled": false,
+    "proceduralRuntimeConnected": false,
+    "statisticsTransportConnected": false,
+    "cachedDocumentRestorationObserved": false,
+    "currentSourcePackagedAcceptance": false,
+    "physicalAcceptance": false,
+    "realKeychainUsed": false,
+    "realDataCopied": false,
+    "signedInstalledAppChanged": false,
+    "liveHandoffPerformed": false
+  },
+  "remaining": [
+    "Default settings/list lifecycle and disable/site-allowance retirement coordination",
+    "Procedural runtime, network responder and statistics transport",
+    "Explicit blank timing, worker/WebSocket and body-streaming/performance checks",
+    "Current source package/Linux/physical/provider/iPad acceptance",
+    "Human recovery import, cold backup and freshly idle handoff"
+  ]
+}

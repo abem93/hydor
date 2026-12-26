@@ -249,7 +249,7 @@ try{
   proof.earlyCases=[];
   await Promise.all([{private:false,cancel:false},{private:false,cancel:true},{private:true,cancel:false},{private:true,cancel:true}].map(async scenario=>{
     const early=await page(scenario.private?privateContext.browserContextId:undefined),h=scenario.private?privateHelper:normalHelper;let earlyResult:Record<string,unknown>|undefined;
-    const ready=new Promise<void>(resolve=>early.s.on('Debugger.paused',()=>{void(async()=>{
+    const ready=new Promise<void>(resolve=>early.s.on('Debugger.paused',event=>{if(event.callFrames?.[0]?.functionName==='hydorFilterStart'){void early.s.send('Debugger.resume');return;}void(async()=>{
       let pending:PendingFilterStyle|undefined;
       try{
         const frame=(await early.s.send('Page.getFrameTree')).frameTree.frame.id,binding=await bind(early,h,frame);

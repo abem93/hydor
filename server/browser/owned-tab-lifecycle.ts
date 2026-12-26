@@ -22,14 +22,14 @@ export class OwnedTabLifecycle {
         if(typeof url!=='string'||url.length>4000||! /^(https?:\/\/|file:\/\/|chrome-extension:\/\/)/i.test(url))throw new HttpError(400,'Invalid saved tab address');
       }
       tab.suspendFilterFrames();
-      try {await tab.stopCast();} catch (error) {tab.resumeFilterFrames();throw error;}
+      try {await tab.settleFilterEffects();this.require(tab);await tab.stopCast();this.require(tab);} catch (error) {tab.resumeFilterFrames();await tab.restoreFilterEffects();throw error;}
       this.frozen.set(tab,{url});tab.asleep=true;tab.sleepAt=Date.now();tab.owner.changed();
       try { await tab.s.send('Page.setWebLifecycleState',{state:'frozen'}); }
       catch(error) {
         // A timed-out command may have reached Chromium. Keep input blocked unless resume is confirmed.
         try {
           await tab.s.send('Page.setWebLifecycleState',{state:'active'});
-          this.frozen.delete(tab);tab.asleep=false;tab.sleepAt=0;tab.resumeFilterFrames();tab.owner.changed();
+          this.frozen.delete(tab);tab.asleep=false;tab.sleepAt=0;tab.resumeFilterFrames();await tab.restoreFilterEffects();tab.owner.changed();
         } catch {}
         throw error;
       }
@@ -45,7 +45,7 @@ export class OwnedTabLifecycle {
       tab.resumeFilterFrames();
       // Only an unloaded restored tab navigates. A frozen live document never replays a request.
       const url=state.url;delete state.url;
-      try { if(url) { const error=await tab.navigate(url);if(error)throw new Error(error); } }
+      try { if(url) { const error=await tab.navigate(url);if(error)throw new Error(error); } await tab.restoreFilterEffects(); }
       finally { this.frozen.delete(tab);tab.asleep=false;tab.sleepAt=0;tab.refreshNav();tab.owner.changed(); }
     });
   }

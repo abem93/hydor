@@ -61,6 +61,12 @@ try {
   assert.equal(context.generatedTrusted, true);
   assert.equal(context.generatedUntrusted, undefined);
   assert.equal(context.GeneratedDependency, undefined, 'Repeated dependency classes remain block scoped');
+  const inherited = cosmeticsFor(engine, {...initial, url: 'https://sub.site.generated.invalid/', hostname: 'sub.site.generated.invalid', ancestors: [{hostname: 'site.generated.invalid', domain: 'generated.invalid'}]});
+  assert.deepEqual(inherited.scripts.toSorted(), result.scripts.toSorted(), 'A rule matching both the frame and its ancestor must emit one script');
+  const inheritedContext = vm.createContext({generatedValues: [] as string[]});vm.runInContext(inherited.scripts.join('\n'), inheritedContext, {timeout: 1000});assert.deepEqual([...inheritedContext.generatedValues].sort(), ['50%', '%20', '$&', 'café'].sort());
+  const crossEngine=FiltersEngine.parse('127.0.0.1,localhost##+js(generated-mark, once%)',CONFIG);crossEngine.updateResources(fs.readFileSync(resources,'utf8'),'cross-generated');
+  const cross=cosmeticsFor(crossEngine,{...initial,url:'http://localhost/generated',hostname:'localhost',domain:'localhost',ancestors:[{hostname:'127.0.0.1',domain:'127.0.0.1'}]});
+  assert.equal(cross.scripts.length,1,'The same rule returned for different ancestor domains emits once');
   const later = cosmeticsFor(engine, {...page, classes: ['generic-bait', 'excepted-bait'], getBaseRules: false, getInjectionRules: false, getRulesFromHostname: false, getRulesFromDOM: true});
   assert.match(later.styles, /generic-bait/);
   assert.doesNotMatch(later.styles, /excepted-bait/);

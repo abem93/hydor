@@ -8,10 +8,10 @@ const allocated: string[] = [];
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'hydor-profile-cleanup-'));
 const fixture = (profile: string) => {
   const dir = fs.mkdtempSync(path.join(root, profile ? 'named-' : 'fresh-')); fs.writeFileSync(path.join(dir, 'generated'), 'fixture');
-  let release!: () => void, dispatcherClosed = false;
+  let release!: () => void, dispatcherClosed = false, effectsClosed = 0;
   const stopped = new Promise<void>(resolve => {release = resolve;});
-  const browser = {closed: false, profile, dir, stopped, profileRemoved: Promise.resolve(), requests: {close() {dispatcherClosed = true;}}, cdp: {close() {}}, proc: {kill() {}}, proxy: {close() {}}, tabs: new Map(), dropTab() {}} as unknown as Chromium;
-  return {browser, dir, release, dispatcherClosed: () => dispatcherClosed};
+  const browser = {closed: false, profile, dir, stopped, profileRemoved: Promise.resolve(), requests: {close() {dispatcherClosed = true;}}, cdp: {close() {}}, proc: {kill() {}}, proxy: {close() {}}, filterEffectTabs: new Map([[{}, {shutdown() {effectsClosed++;}}]]), tabs: new Map(), dropTab() {}} as unknown as Chromium;
+  return {browser, dir, release, dispatcherClosed: () => dispatcherClosed, effectsClosed: () => effectsClosed};
 };
 try {
   const first = newEphemeralProfile(), second = newEphemeralProfile(); allocated.push(first, second);
@@ -28,6 +28,8 @@ try {
     assert.doesNotThrow(() => Chromium.prototype.gone.call(f.browser), 'Disconnect callbacks must not throw a profile-removal race');
   } finally {fs.rmSync = original;}
   assert(f.dispatcherClosed(), 'Disconnect closes pending request dispatch before profile cleanup');
+  assert.equal(f.effectsClosed(), 1, 'Disconnect shuts down pending document-effect coordinators');
+  assert.equal((f.browser as any).filterEffectTabs.size, 0, 'Disconnected effect coordinators are released');
   assert(fs.existsSync(f.dir), 'The process must stop before its temporary profile is removed');
   let ended = false; const closing = Chromium.prototype.close.call(f.browser).then(() => {ended = true;});
   await new Promise(r => setTimeout(r, 0)); assert(!ended); f.release(); await closing;

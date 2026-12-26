@@ -6,17 +6,17 @@ import {APP_ROOT} from '../config.ts';
 
 export const OWNED_FILTER_HELPER_ID = 'oedjkfadljpblhlbaiijffogecjkbjjb';
 const FILES: Record<string, {bytes: number; sha256: string}> = {
-  "manifest.json": {
-    "bytes": 1077,
-    "sha256": "78e7db1aee2b265d7b7932e371519a24b89aa75e373f0da6a2115bb78e4a201b"
+  "frame.js": {
+    "bytes": 496,
+    "sha256": "362cc96927b06f38fc1ec702a424064719493332d7f4ab0bca7c434d95918bb0"
   },
   "helper.html": {
     "bytes": 72,
     "sha256": "0ff4d194254446044edf64eeffeb128684416ae29c0ddafa720d60324a4aa1e7"
   },
-  "frame.js": {
-    "bytes": 423,
-    "sha256": "feb53129f3cb139956d486a2e78fc1bc89ae5d022d96cff7b9e208e0871c9014"
+  "manifest.json": {
+    "bytes": 1077,
+    "sha256": "78e7db1aee2b265d7b7932e371519a24b89aa75e373f0da6a2115bb78e4a201b"
   },
   "worker.js": {
     "bytes": 2255,

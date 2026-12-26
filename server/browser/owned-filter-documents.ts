@@ -38,7 +38,7 @@ interface StyleRecord {
   releasing?: Promise<void>;
   removed?: boolean;
 }
-class RetiredFilterDocument extends Error {constructor() {super('The filtered browser document changed');}}
+export class RetiredFilterDocument extends Error {constructor() {super('The filtered browser document changed');}}
 const NONCE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DOCUMENT = /^[0-9a-f]{32}$/i;
 const opaque = <T>(): T => Object.freeze(Object.create(null)) as T;
@@ -70,10 +70,10 @@ export class OwnedFilterDocuments {
   }
   private checkScope(scope: FilterDocumentScope) {
     const main = scope.mainWorld;
-    if (main && (main.isDefault !== true || typeof main.uniqueId !== 'string' || !main.uniqueId || main.uniqueId.length > 256 || main.uniqueId === scope.context.uniqueId)) throw new Error('The filtered browser document changed');
-    if (this.closed || this.halted || scope.partition !== this.partition || scope.context.origin !== this.origin || scope.context.isDefault !== false || typeof scope.context.uniqueId !== 'string' || !scope.context.uniqueId || scope.context.uniqueId.length > 256 || typeof scope.context.frameId !== 'string' || !scope.context.frameId || !scope.current()) throw new Error('The filtered browser document changed');
+    if (main && (main.isDefault !== true || typeof main.uniqueId !== 'string' || !main.uniqueId || main.uniqueId.length > 256 || main.uniqueId === scope.context.uniqueId)) throw new RetiredFilterDocument();
+    if (this.closed || this.halted || scope.partition !== this.partition || scope.context.origin !== this.origin || scope.context.isDefault !== false || typeof scope.context.uniqueId !== 'string' || !scope.context.uniqueId || scope.context.uniqueId.length > 256 || typeof scope.context.frameId !== 'string' || !scope.context.frameId || !scope.current()) throw new RetiredFilterDocument();
   }
-  private check(row: DocumentRecord) {if (!this.current(row)) throw new Error('The filtered browser document changed');}
+  private check(row: DocumentRecord) {if (!this.current(row)) throw new RetiredFilterDocument();}
   private retire(row: DocumentRecord) {row.active = false;this.live.delete(row);const off = row.offRetire;delete row.offRetire;off?.();}
   private halt(error: Error) {
     if (this.halted) return;
@@ -120,7 +120,7 @@ export class OwnedFilterDocuments {
         if (this.live.size >= 2048) throw new Error('Too many filter document bindings');
         const binding = opaque<FilterDocumentBinding>(), row: DocumentRecord = {scope, tabId: d.tabId, documentId: d.documentId, nonce: identity.nonce, active: true};
         this.documents.set(binding, row);this.live.add(row);
-        try {const off = scope.onRetire?.(() => this.forget(binding));if (!row.active) {off?.();throw new Error('The filtered browser document changed');}row.offRetire = off;this.check(row);return binding;}
+        try {const off = scope.onRetire?.(() => this.forget(binding));if (!row.active) {off?.();throw new RetiredFilterDocument();}row.offRetire = off;this.check(row);return binding;}
         catch (error) {this.forget(binding);throw error;}
       }
       await new Promise(resolve => setTimeout(resolve, 10));

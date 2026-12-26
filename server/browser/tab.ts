@@ -243,15 +243,17 @@ export class Tab {
   }
 
   /** Owned browsing metadata includes private and handed-over tabs, separate from password access. */
-  private filterConfig?: {authority: () => FilterFrameAuthority | undefined; fatal: (error: Error) => void; prepare?: FilterSessionPreparation};
+  private filterConfig?: {authority: () => FilterFrameAuthority | undefined; fatal: (error: Error) => void; prepare?: FilterSessionPreparation; settle?: () => Promise<void>; restore?: () => Promise<void>};
   private filterFrameRegistry?: OwnedFilterFrames;
   private filtersSuspended = false;
   get filterFrames() {return this.filterFrameRegistry;}
   get hasFilterFrames() {return !!this.filterConfig;}
-  configureFilterFrames(authority: () => FilterFrameAuthority | undefined, fatal: (error: Error) => void, prepare?: FilterSessionPreparation) {
+  configureFilterFrames(authority: () => FilterFrameAuthority | undefined, fatal: (error: Error) => void, prepare?: FilterSessionPreparation, lifecycle?: {settle(): Promise<void>; restore(): Promise<void>}) {
     if (this.offs.length || this.closed || this.filterConfig) throw new Error('Frame metadata requires a new owned tab');
-    this.filterConfig = {authority, fatal, prepare};
+    this.filterConfig = {authority, fatal, prepare, settle: lifecycle?.settle, restore: lifecycle?.restore};
   }
+  async settleFilterEffects() {await this.filterConfig?.settle?.();}
+  async restoreFilterEffects() {await this.filterConfig?.restore?.();}
   invalidateFilterFrames() {this.filterFrameRegistry?.invalidate();}
   suspendFilterFrames() {this.filtersSuspended = true;this.invalidateFilterFrames();}
   resumeFilterFrames() {this.filtersSuspended = false;this.invalidateFilterFrames();}
@@ -516,6 +518,7 @@ export class Tab {
     this.prev = null;
     this.fileChooser = null;
     this.owner = owner;
+    void this.restoreFilterEffects().catch(error => this.filterConfig?.fatal(error));
     owner.changed();
   }
 

@@ -167,6 +167,38 @@ export class OwnedFilterFrames {
       if (cleanup) entry.offs.push(cleanup);
     } catch (error) {this.detach(session.id);throw error;}
   }
+  /** Reconcile native metadata while a document-start helper is paused before queued commit events. */
+  async refreshSession(id: string): Promise<void> {
+    const entry = this.entries.get(id);if (!entry?.active || this.closed) return;
+    const cutoff = this.sequence, tree = await entry.session.send('Page.getFrameTree');
+    if (this.closed || !entry.active || this.entries.get(id) !== entry) return;
+    if (!tree.frameTree?.frame || !token(tree.frameTree.frame.id)) throw new Error('The browser frame tree is unavailable');
+    const seed = (node: any, parent?: string, depth = 0) => {
+      if (depth > 64) throw new Error('The browser frame tree is too deep');
+      if ((this.frames.get(node.frame?.id)?.stamp ?? 0) > cutoff) return;
+      const frame = this.commit(entry, node.frame, parent, cutoff);
+      for (const child of node.childFrames ?? []) seed(child, frame.id, depth + 1);
+    };
+    seed(tree.frameTree);
+  }
+  fixedContext(session: string, id: number) {
+    const entry = this.entries.get(session), context = entry?.contexts.get(id);
+    return !this.closed && entry?.active && context && !context.isDefault ? Object.freeze({frameId: context.frame.id, uniqueId: context.uniqueId}) : undefined;
+  }
+  scopeForContext(session: string, id: number, uniqueId: string) {
+    const context = this.fixedContext(session, id);if (context?.uniqueId !== uniqueId) return undefined;
+    const scope = this.scope(context.frameId);return scope?.context.uniqueId === uniqueId ? scope : undefined;
+  }
+  scopes(): FilterDocumentScope[] {return [...this.frames.keys()].flatMap(id => {const scope = this.scope(id);return scope?.mainWorld ? [scope] : [];});}
+  cosmeticFrame(id: string): {url: string; ancestors: string[]} | undefined {
+    if (!this.refresh()) return;
+    let frame = this.frames.get(id);if (!frame || !this.connected(frame)) return;
+    for (let n = 0; frame && /^(about:blank|about:srcdoc)([?#]|$)/i.test(frame.url) && frame.parent && n < 64; n++) frame = this.frames.get(frame.parent);
+    if (!frame || !web(frame.url)) return;
+    const url = frame.url, ancestors: string[] = [];
+    for (let n = 0; frame.parent && n < 64; n++) {frame = this.frames.get(frame.parent);if (!frame) break;if (web(frame.url)) ancestors.push(frame.url);}
+    return {url, ancestors};
+  }
   detach(id: string) {
     const entry = this.entries.get(id);if (!entry) return;
     if (entry.main) {this.close();return;}

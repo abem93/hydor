@@ -1,3 +1,6 @@
+import {Request} from '@ghostery/adblocker';
+import {OwnedAdblockEngine} from './owned-adblock-engine.ts';
+import {OwnedFilterEffects, type FilterEffectPlan} from './owned-filter-effects.ts';
 import {createFilterPartition, type FilterPartition} from './owned-filter-partition.ts';
 import {OwnedFilterHelpers} from './owned-filter-helpers.ts';
 import {bundledFilterHelper} from './owned-filter-resource.ts';
@@ -105,6 +108,9 @@ function extensionsOf(profile: string): { id: string; path: string }[] {
 export class Chromium {
   private resourceTargets?: OwnedResourceTargets;
   private filterHelpers?: OwnedFilterHelpers;
+  private filterEffectEngine?: OwnedAdblockEngine;
+  private filterEffectTabs = new Map<Tab, OwnedFilterEffects>();
+  private filterClosing = false;
   private normalFilterPartition = createFilterPartition();
   private filterPartitions = new Map<string, FilterPartition>();
   private filterTabContexts = new WeakMap<Tab, string | undefined>();
@@ -166,6 +172,27 @@ export class Chromium {
     const documents = await this.filterHelpers.open(context);
     if (!current() || (tab.incognito && owner.privateCtx !== context)) throw new HttpError(409, 'The browser filter context changed');
     return documents;
+  }
+  /** Internal engine injection; normal settings/list lifecycle owns the engine, never a page or route. */
+  async configureOwnedEffects(source: OwnedAdblockEngine): Promise<void> {
+    if (!this.ownedZoom || !this.filterHelpers || this.closed || this.filterClosing || !(source instanceof OwnedAdblockEngine)) throw new HttpError(409, 'The owned browser is unavailable');
+    this.filterEffectEngine = source;
+    for (const [tab, effects] of this.filterEffectTabs) {effects.invalidate();await effects.enable();if (!tab.asleep) await effects.restore();}
+  }
+  async settleOwnedEffects(tab: Tab): Promise<void> {await this.filterEffectTabs.get(tab)?.settle();}
+  private effectPlan(tab: Tab, frame: string): FilterEffectPlan | undefined {
+    const source = this.filterEffectEngine, registry = tab.filterFrames;
+    if (!source || !registry || !deps || this.closed || this.filterClosing || tab.closed || this.tabs.get(tab.liveId) !== tab) return;
+    const page = registry.page(frame, 'Script'), info = registry.cosmeticFrame(frame), prefs = browsingPrefs(deps.db);
+    if (!page.allowed || !info || !prefs.adblock) return;
+    const host = hostOf(page.url);if (prefs.allowAds.some(site => host === site || host.endsWith('.' + site))) return;
+    const engine = source.engine;if (!engine) return;
+    const request = Request.fromRawDetails({url: info.url, type: 'main_frame'});
+    const ancestors = info.ancestors.map(url => {const parent = Request.fromRawDetails({url, type: 'main_frame'});return {hostname: parent.hostname, domain: parent.domain};});
+    const result = source.cosmetics({url: info.url, hostname: request.hostname, domain: request.domain, ancestors, getBaseRules: true, getInjectionRules: true, getRulesFromHostname: true, getRulesFromDOM: false});
+    if (!result?.active) return;
+    const signature = (value: typeof prefs) => JSON.stringify([value.adblock, value.cookieBanners, value.adLists, value.allowAds]), captured = signature(prefs);
+    return {scripts: result.scripts, styles: result.styles, current: () => !this.closed && this.filterEffectEngine === source && source.engine === engine && !!deps && signature(browsingPrefs(deps.db)) === captured};
   }
   readonly pageZoom=new OwnedPageZoom();
   get ownedZoom() {return !this.native&&this.profile===BROWSING_PROFILE&&process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&process.env.HYDOR_OWNED_BROWSER==='streamed'&&process.connected===true;}
@@ -504,11 +531,17 @@ export class Chromium {
     const filterPartition = this.filterPartition(filterContext);
     const setup = (async () => {
       try {
+        let effects: OwnedFilterEffects | undefined;
+        if (this.filterHelpers) {
+          effects = new OwnedFilterEffects({frames: () => tab.filterFrames, enabled: () => !!this.filterEffectEngine && !this.closed,
+            plan: frame => this.effectPlan(tab, frame), documents: () => this.filterDocuments(tab), fatal: () => this.gone()});
+          this.filterEffectTabs.set(tab, effects);
+        }
         if (this.ownedPersonal && !this.chrome.shell) tab.configureFilterFrames(() => {
           const actual = ownerOf(tab);
           return !this.closed && !tab.closed && this.tabs.get(tab.liveId) === tab && !actual.closed && actual.chromium === this && (!priv || (actual.privateCtx === filterContext && this.contexts.get(filterContext!) === actual))
             ? {partition: filterPartition, owner: actual, generation: actual.takeovers, driver: actual.driver, private: tab.incognito} : undefined;
-        }, () => this.gone());
+        }, () => this.gone(), effects?.prepare, effects ? {settle: () => effects!.settle(), restore: () => effects!.restore()} : undefined);
         if (!this.native && this.profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri' && owner.key === BROWSING_KEY && !priv) {
           try {tab.configurePasswords(personalPasswordPreload(), () => !owner.closed && owner.driver === 'user' && tab.owner === owner);}
           catch {throw new Error('The personal browser password resource is unavailable');}
@@ -543,6 +576,7 @@ export class Chromium {
   }
 
   private dropTab(t: Tab) {
+    this.filterEffectTabs.get(t)?.shutdown();this.filterEffectTabs.delete(t);
     this.ownedTabs.forget(t);
     if (this.tabs.get(t.liveId) !== t) return;
     this.tabs.delete(t.liveId);
@@ -743,9 +777,14 @@ export class Chromium {
     }
     if(!this.closing)this.closing=(async()=>{
       if(!this.closed){
-        this.filterHelpers?.shutdown();
-        this.gracefulClose=true;
-        try{await this.cdp.send('Browser.close',{},undefined,5000);}catch{}
+        this.filterClosing = true;
+        try {await Promise.all([...this.filterEffectTabs.values()].map(effects => effects.settle()));} catch {this.gone();}
+        if (!this.closed) {
+          for (const effects of this.filterEffectTabs.values()) effects.shutdown();
+          this.filterHelpers?.shutdown();
+          this.gracefulClose=true;
+          try{await this.cdp.send('Browser.close',{},undefined,5000);}catch{}
+        }
       }
       let timer:ReturnType<typeof setTimeout>|undefined;
       try{
@@ -764,6 +803,7 @@ export class Chromium {
     if (this.closed) return;
     this.closed = true;
     this.requests.close();
+    for (const effects of this.filterEffectTabs.values()) effects.shutdown();this.filterEffectTabs.clear();
     this.filterHelpers?.shutdown();
     this.filterPartitions?.clear();
     this.resourceTargets?.shutdown();

@@ -15,6 +15,9 @@ import {Chromium, setBrowserDeps, type SessionBrowser} from './session.ts';
 import {setBrowserSettings} from './settings.ts';
 import {OWNED_FILTER_HELPER_ID} from './owned-filter-resource.ts';
 import type {Tab} from './tab.ts';
+import {OwnedAdblockEngine} from './owned-adblock-engine.ts';
+import {AD_FILTER_LISTS} from '../../shared/browser.ts';
+import {RESOURCES_URL} from '../../desktop/adblock-lists.cjs';
 assert(process.env.HYDOR_ISOLATED === '1' && process.env.DATA_DIR?.startsWith('/tmp/'));
 const pause = () => new Promise(resolve => setTimeout(resolve, 10));
 async function childRun() {
@@ -26,9 +29,17 @@ async function childRun() {
     res.setHeader('content-type','text/html');res.setHeader('cache-control','no-store');
     if(req.url==='/normal')res.setHeader('Set-Cookie','generatedRealm=normal; SameSite=Lax; Path=/');
     if(req.url==='/private')res.setHeader('Set-Cookie','generatedRealm=private; SameSite=Lax; Path=/');
+    const route=new URL(req.url??'/', 'http://generated.invalid').pathname;
+    if(route.startsWith('/automatic')){
+      res.setHeader('content-security-policy',"script-src 'nonce-fixture' 'strict-dynamic'; require-trusted-types-for 'script'");
+      const leaf='<!doctype html><html><head><style>.automatic-ad{display:block!important}</style></head><body><p class="automatic-ad">Generated automatic ad</p><script nonce="fixture">window.generatedEarlyAutomatic={marker:window.generatedHostFilter,style:getComputedStyle(document.querySelector(".automatic-ad")).display};</script><script nonce="fixture">debugger;window.generatedAfterDebugger=true;</script></body></html>';
+      const address=site.address(),port=address&&typeof address==='object'?address.port:0;
+      const children=route==='/automatic-siblings'?'<iframe src="/automatic-leaf"></iframe><iframe src="/automatic-leaf"></iframe>':route==='/automatic-cross'?'<iframe src="http://localhost:'+port+'/automatic-middle"></iframe>':route==='/automatic-middle'?'<iframe src="/automatic-leaf"></iframe>':route==='/automatic-sandbox'?'<iframe sandbox="allow-scripts" src="/automatic-leaf"></iframe>':route==='/automatic-srcdoc'?'<iframe srcdoc="'+leaf.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'"></iframe>':'';
+      res.end(leaf.replace('</body>',children+'</body>'));return;
+    }
     res.end('<!doctype html><style>#fixture{display:block!important}</style><p id="fixture">Generated backend helper page</p>');
   });
-  let engine:Chromium|undefined;
+  let engine:Chromium|undefined, filter:OwnedAdblockEngine|undefined;
   const disconnected = () => {void Promise.resolve(engine?.close(true)).finally(()=>process.exit(1));};
   process.once('disconnect',disconnected);
   try {
@@ -36,7 +47,7 @@ async function childRun() {
     const chrome=pickRunnableChrome('');assert(chrome,'Actual Chromium is required');engine=await Chromium.start(BROWSING_PROFILE,chrome,true);
     const host=engine,proc=host.proc as unknown as import('node:child_process').ChildProcess;
     assert(proc.spawnargs.includes('--use-mock-keychain'));assert(proc.spawnargs.includes('--password-store=basic'));assert(!proc.spawnargs.includes('--no-sandbox'));assert.equal(host.ownedZoom,true);
-    const proof:Record<string,unknown>={browser:await host.cdp.send('Browser.getVersion'),generatedDataOnly:true,genuineBackendIPC:true,realKeychainUsed:false,protectedVaultAcceptance:false,applicationFilterEngineEnabled:false};
+    const proof:Record<string,unknown>={browser:await host.cdp.send('Browser.getVersion'),generatedDataOnly:true,genuineBackendIPC:true,realKeychainUsed:false,protectedVaultAcceptance:false,applicationNetworkFilteringEnabled:false,automaticProductionConfigurationEnabled:false,documentEffectEngineConfigured:true};
     const extensions=await host.cdp.send('Extensions.getExtensions');assert.equal(extensions.extensions.length,1);assert.equal(extensions.extensions[0].id,OWNED_FILTER_HELPER_ID);assert.equal(host.ownedExtensionId(OWNED_FILTER_HELPER_ID),undefined);
     assert.equal(host.tabs.size,0,'The eagerly initialized helper is never adopted as a session tab');
     const ownerFor=(key:string)=>{
@@ -55,6 +66,28 @@ async function childRun() {
       for(let i=0;i<300;i++){const scope=tab.filterFrames?.scope(frame);if(scope)return scope;await pause();}
       throw new Error('The actual backend frame registry did not expose the fixed helper world');
     };
+    const allowedLists=new Set(AD_FILTER_LISTS.flatMap(list=>list.urls));
+    filter=new OwnedAdblockEngine({dir:path.join(config.dataDir,'generated-effect-lists'),fetch:async url=>{
+      const address=String(url);assert(address===RESOURCES_URL||allowedLists.has(address),'Generated list responses never leave the fixed catalog');
+      return new Response(address===RESOURCES_URL?JSON.stringify({scriptlets:[{name:'generated-host.js',aliases:[],dependencies:[],body:'function generatedHost(value){globalThis.generatedHostFilter=value;globalThis.generatedHostCount=(globalThis.generatedHostCount||0)+1;}'}],redirects:[]}):'! Expires: 4 days\n127.0.0.1,localhost##.automatic-ad\n127.0.0.1,localhost##+js(generated-host, ready50%)\n');
+    }});filter.configure({adblock:true,cookieBanners:true,adLists:[]});assert(await filter.refresh());await host.configureOwnedEffects(filter);
+    const automaticOwner=ownerFor(BROWSING_KEY),automatic=await host.newTab(automaticOwner,undefined);await loaded(automatic,'/automatic');await host.settleOwnedEffects(automatic);
+    assert.deepEqual(await automatic.evaluateMain('window.generatedEarlyAutomatic'),{marker:'ready50%',style:'none'});assert.equal(await automatic.evaluateMain('window.generatedAfterDebugger'),true);
+    assert.equal(await automatic.evaluateMain('window.generatedHostCount'),1);await host.sleepTab(automatic);await host.wakeTab(automaticOwner,automatic);await host.settleOwnedEffects(automatic);
+    assert.equal(await automatic.evaluateMain('window.generatedHostCount'),1);assert.equal(await automatic.evaluate('getComputedStyle(document.querySelector(".automatic-ad")).display'),'none');
+    proof.automaticDocumentStartEffects=true;proof.automaticNormalWakeRestoresStylesWithoutScriptReplay=true;proof.pageDebuggerStatementDoesNotStall=true;
+    await host.closeTab(automatic);assert(!host.closed);assert.equal(host.tabs.size,0);
+    const automaticFrames:Record<string,unknown>[]=[];
+    for(const privateMode of [false,true])for(const scenario of [{route:'/automatic-siblings',count:3},{route:'/automatic-cross',count:3},{route:'/automatic-srcdoc',count:2},{route:'/automatic-sandbox',count:2}]){
+      const owner=ownerFor(BROWSING_KEY),ctx=privateMode?await host.privateContext(owner):undefined,tab=await host.newTab(owner,ctx);await loaded(tab,scenario.route);await host.settleOwnedEffects(tab);
+      const scopes=tab.filterFrames!.scopes();assert.equal(scopes.length,scenario.count,JSON.stringify({privateMode,...scenario}));const sessions=new Set(scopes.map(scope=>scope.session));
+      if(scenario.route==='/automatic-cross')assert(sessions.size>=2,'The actual backend exercises cross-process frame preparation');
+      if(scenario.route==='/automatic-siblings')assert.equal(sessions.size,1);
+      for(const scope of scopes){assert(scope.mainWorld);const result=await scope.session.send('Runtime.evaluate',{uniqueContextId:scope.mainWorld.uniqueId,expression:'({early:window.generatedEarlyAutomatic,afterDebugger:window.generatedAfterDebugger,count:window.generatedHostCount})',returnByValue:true});assert.deepEqual(result.result.value,{early:{marker:'ready50%',style:'none'},afterDebugger:true,count:1},JSON.stringify({privateMode,...scenario}));}
+      automaticFrames.push({private:privateMode,route:scenario.route,frames:scopes.length,nativeSessions:sessions.size,allEarliestScriptsObservedEffects:true});
+      if(ctx){owner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(tab);assert(!host.closed);
+    }
+    proof.automaticEarlyFrameCases=automaticFrames;
     const normalOwner=ownerFor('generated-browsing-task'),normal=await host.newTab(normalOwner,undefined);await loaded(normal,'/normal');
     const normalDocs=await host.filterDocuments(normal),normalScope=await scopeFor(normal),normalBinding=await normalDocs.bind(normalScope);
     const normalStyle=await normalDocs.insertStyle(normalBinding,'#fixture{display:none!important}');await normalDocs.completeStyle(normalStyle);assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');
@@ -100,7 +133,7 @@ async function childRun() {
     proof.nativeDisposalFaultInjected=true;proof.faultWaitsForOwnedBrowserExit=true;proof.persistentProfilePreserved=true;
     await new Promise<void>((resolve,reject)=>process.send!({kind:'filter-host-proof',proof},error=>error?reject(error):resolve()));
   } finally {
-    await engine?.close();site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));db.close();process.removeListener('disconnect',disconnected);
+    await engine?.close();await filter?.close();site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));db.close();process.removeListener('disconnect',disconnected);
   }
 }
 if(process.env.HYDOR_TEST_FILTER_HOST_CHILD==='1') {
