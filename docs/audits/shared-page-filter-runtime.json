@@ -1,0 +1,93 @@
+{
+  "status": "shared-procedural-dom-runtime-component-verified-host-transport-pending",
+  "parentCommit": "d524259cc4c3546b3854a069ca9f9dfa38f8a6bf",
+  "sourceHashes": {
+    "desktop/adblock-frame-runtime.cjs": "95becd20d4dfaa444e27211abecb1d68abd8898b18887bffc76a94855b4e3d5d",
+    "desktop/adblock-frame-runtime.d.cts": "0f770dc9f9fd18887e99f2222a5d61544cd378697ec35bffc8abe0a7eaeff4a4",
+    "desktop/adblock-preload.cjs": "431d2c3ab3e41fbc48f441ca177eb7a47d604c9c6ab57dc346237d96d4db3f6e",
+    "desktop/adblock.cjs": "a53c6aafc1dad11ef13e6e85b2ba0568ec754ce4b5f8dde8832030bd6dff15ed",
+    "desktop/electron-builder.cjs": "e326c83da5b4831a096b7c6740b47af0ec456645423899ee42fad53e3fbe21a9",
+    "tauri-client/scripts/stage-runtime.mjs": "bbd080a4fed111dd90ab9e5895a8d8599729207a901d23d7500b1172d3c91ac4",
+    "tauri-client/src-tauri/src/runtime.rs": "60348be4cb2431853d8486e3395ed97136ec43797d6072c16ceb7da6d93f55d3",
+    "server/browser/owned-filter-page-runtime-test.ts": "719facdf29c47fe61d91428cfe098f964a894bd747b0d214495f99bddca1174a",
+    "server/browser/owned-filter-page-runtime-browser-test.ts": "d98ea99a18001a984460e479fbc38001181c0d4797433ee3d5b59be6a025ed17"
+  },
+  "extraction": {
+    "originalPreloadSha256": "1471532c3083a7565ed06df54fffc5830f8a38d01f07e7b563b92731b6c94d97",
+    "behavior": "Existing procedural evaluator and feature/mutation flow moved to a self-contained shared browser function. Electron retains synchronous initial scripts, USER styles and feature IPC; both packaging declarations require the resource.",
+    "newLifecycle": "Idempotent stop disconnects observer, clears pending timers/features and load listener, and ignores late replies. Serialized function retains its own strict mode.",
+    "dependenciesChanged": false,
+    "helperPermissionsChanged": false
+  },
+  "verification": {
+    "log": "/tmp/hydor-check-a7k28c97/run.log",
+    "sha256": "1c2195619f1ede2c5b48ac647ba61758dd1e58828d25583c7804664ea4f5bd93",
+    "types": true,
+    "explicitIsolatedScripts": 122,
+    "proof": "/tmp/hydor-check-a7k28c97/tmp/hydor-page-filter-runtime-proof-bn2Zan/proof.json",
+    "proofSha256": "4a47c0679c8af5edf3d9c04836c0fec69aa36539ca7cbf6317fcc1c6e895f104",
+    "nativeComponent": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/159.0.8154.113",
+        "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "jsVersion": "15.9.128.73"
+      },
+      "generatedDataOnly": true,
+      "realKeychainUsed": false,
+      "componentOnly": true,
+      "hostFeatureTransportConnected": false,
+      "USERStyleOriginAcceptance": false,
+      "cases": [
+        {
+          "privateMode": false,
+          "realSelectorEvaluator": true,
+          "initialProceduralHideAndRemove": true,
+          "mutationFeaturesAndProceduralEffects": true,
+          "isolatedFromPage": true,
+          "stopPreventsLaterEffects": true,
+          "lateReplyIgnored": true
+        },
+        {
+          "privateMode": true,
+          "realSelectorEvaluator": true,
+          "initialProceduralHideAndRemove": true,
+          "mutationFeaturesAndProceduralEffects": true,
+          "isolatedFromPage": true,
+          "stopPreventsLaterEffects": true,
+          "lateReplyIgnored": true
+        }
+      ]
+    },
+    "focusedLog": "/tmp/hydor-check-omwpzkwz/run.log",
+    "focusedSha256": "a77191789ff99a16034a94d1cdc0c3e2fd336d8d764a5b6d6bea1c4c20c31bcd"
+  },
+  "retainedInitialFailure": {
+    "log": "/tmp/hydor-check-_jt3884k/run.log",
+    "sha256": "10a74633701ffcde3fd64624b04707471a1656af56502e3f4cd9e7d183c25b61",
+    "cause": "A missing test-stub brace failed TypeScript/esbuild. The test was corrected and rerun; no product acceptance deadline or assertion was relaxed."
+  },
+  "limits": {
+    "productionHostFeatureTransportConnected": false,
+    "productionRuntimePolicyOwnershipConnected": false,
+    "selectorResourceStartupConnected": false,
+    "ordinaryFilteringActivated": false,
+    "newNativePackageAccepted": false,
+    "ElectronNativeUILaunched": false,
+    "USERStyleOriginProvedByThisComponent": false,
+    "currentLinuxAccepted": false,
+    "physicalAcceptance": false,
+    "realDataUsed": false,
+    "realKeychainUsed": false,
+    "installedAppChanged": false,
+    "handoffPerformed": false
+  },
+  "remaining": [
+    "Exact native-document feature transport and selector-resource startup",
+    "Runtime policy/ownership retirement, rebind and wake coordination",
+    "Authenticated filtering controls/statistics; worker/WebSocket and buffered response performance acceptance",
+    "Unsolicited root-target loss with a pending main-frame stream",
+    "Ordinary activation and current package/Linux/provider/physical/iPad acceptance; complete human recovery/backup/idle handoff"
+  ]
+}

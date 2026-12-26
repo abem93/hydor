@@ -43,6 +43,7 @@ const { hubOf } = require('./request-hub.cjs');
 const { createListStore } = require('./adblock-lists.cjs');
 const { workerSource, ENV, CONFIG, buildEngine } = require('./adblock-build.cjs');
 const { cosmeticsFor } = require('./adblock-cosmetics.cjs');
+const { startFrameRuntime } = require('./adblock-frame-runtime.cjs');
 
 /** The session as the blocker is given it: its webRequest handlers go through the hub, which shares them with the extensions. */
 const facadeOf = (ses) => hubOf(ses).facade;
@@ -389,7 +390,8 @@ function createAdblock({ log, dir, modulePath, onBlocked, engine: givenEngine = 
         log('the ad blocker has no procedural filters', String((e && e.message) || e));
       }
       const own = fs.readFileSync(path.join(__dirname, 'adblock-preload.cjs'), 'utf8');
-      const text = selectors ? `'use strict';\nconst __adblockSelectors = (function () {\nconst module = { exports: {} };\nconst exports = module.exports;\n${selectors}\n;return module.exports;\n})();\n${own}` : own;
+      const frameRuntime = `'use strict';\nconst __adblockFrameRuntime = ${startFrameRuntime.toString()};\n`;
+      const text = frameRuntime + (selectors ? `'use strict';\nconst __adblockSelectors = (function () {\nconst module = { exports: {} };\nconst exports = module.exports;\n${selectors}\n;return module.exports;\n})();\n${own}` : own);
       const hash = crypto.createHash('sha1').update(text).digest('hex').slice(0, 12);
       const file = path.join(dir, `preload-${hash}.cjs`);
       fs.mkdirSync(dir, { recursive: true });

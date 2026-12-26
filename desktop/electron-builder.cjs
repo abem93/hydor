@@ -17,7 +17,7 @@ module.exports = {
   productName: 'Hydor',
   copyright: 'Copyright © Hydor Devs',
   directories: { output: 'dist', buildResources: 'resources' },
-  files: ['main.cjs', 'glow.cjs', 'notices.cjs', 'badge.cjs', 'cli-link.cjs', 'awake.cjs', 'links.cjs', 'browser.cjs', 'grab.cjs', 'grab-page.cjs', 'reveal.cjs', 'quick.cjs', 'quick-window.cjs', 'adblock.cjs', 'adblock-lists.cjs', 'adblock-build.cjs', 'adblock-cosmetics.cjs', 'adblock-preload.cjs', 'adblock-stats.cjs', 'tweaks.cjs', 'tweaks-preload.cjs', 'tweaks-live.cjs', 'tweaks-page.cjs', 'markup-page.cjs', 'pick-preload.cjs', 'serp-core.cjs', 'request-hub.cjs', 'preload.cjs', 'extensions.cjs', 'extension-preload.cjs', 'vault-key.cjs', 'passwords.cjs', 'passwords-preload.cjs', 'package.json'],
+  files: ['main.cjs', 'glow.cjs', 'notices.cjs', 'badge.cjs', 'cli-link.cjs', 'awake.cjs', 'links.cjs', 'browser.cjs', 'grab.cjs', 'grab-page.cjs', 'reveal.cjs', 'quick.cjs', 'quick-window.cjs', 'adblock.cjs', 'adblock-lists.cjs', 'adblock-build.cjs', 'adblock-cosmetics.cjs', 'adblock-frame-runtime.cjs', 'adblock-preload.cjs', 'adblock-stats.cjs', 'tweaks.cjs', 'tweaks-preload.cjs', 'tweaks-live.cjs', 'tweaks-page.cjs', 'markup-page.cjs', 'pick-preload.cjs', 'serp-core.cjs', 'request-hub.cjs', 'preload.cjs', 'extensions.cjs', 'extension-preload.cjs', 'vault-key.cjs', 'passwords.cjs', 'passwords-preload.cjs', 'package.json'],
   // Electron's switches, set in the packed program (before it is signed). Off: the extra rights Electron gives file:// pages,
   // with which a page opened from your disk (Hydor opens .html files: a mail's attachment, a download) could read any other
   // file of yours with fetch() or through a frame, and send it away. As in Chrome, it then reads only itself. Hydor's own

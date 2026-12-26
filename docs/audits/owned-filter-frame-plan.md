@@ -131,3 +131,9 @@ A genuine backend regression reproduced whole-browser loss when navigating away 
 ## Native child-frame retirement boundary
 
 Normal/private native cross-process child removal passes with the keeper document unchanged and no scriptlet replay. The shared engine returns no CSP directives for child-frame requests, so no child CSP body stream exists to retire. An invalid probe assumed otherwise; its three diagnostics and the source boundary are retained in [frame-retirement evidence](owned-filter-frame-retirement.json). This corrects the test scope without changing production behavior. Unsolicited root-target closure with a pending main-frame stream remains separate from these child checks.
+
+## Shared procedural and DOM runtime component
+
+The original preload's procedural evaluation and mutation/feature flow are extracted into a self-contained shared browser function. Electron retains first-script/USER-style ordering and the same feature channel. An idempotent stop operation retires observers, timers, load listeners and queued features, and discards late replies. Both packages declare the resource; native integrity lists require it.
+
+Real normal/private generated worlds verify real selector/engine output for procedural hide/removal, generic and mutation rules, page isolation, observer retirement and pending replies. This component uses DOM styles and a generated local feature callback. It does not prove the production feature bridge or replace USER-origin style acceptance. Exact-document transport, runtime selection/rebinding, policy/ownership retirement and selector-resource startup remain the next integration work. See [shared runtime evidence](shared-page-filter-runtime.json).

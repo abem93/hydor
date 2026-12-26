@@ -14,6 +14,8 @@ Earlier 834×768 and 999×570 hidden-WebKit workspace checks remain separately s
 
 Installation remains gated on the remaining browser operations and visible/physical/provider checks, current dependency-advisory verification, complete human recovery import, consistent cold backup and fresh idle-review handoff. The signed Electron app, real data, connections and Keychain remain untouched. No live startup marker, install, release or handoff was performed. This is Abraham Mejia’s personal fork, independent of BulkLoads.
 
+The shared procedural/DOM runtime is now extracted from the original preload and declared in both packages. Real normal/private component cases verify procedural hide/removal, generic and mutation rules, isolation, observer stop and late-reply rejection. Current types and 122 isolated browser/preparation checks pass; the production exact-document feature bridge and policy/ownership integration remain pending. See [shared runtime evidence](shared-page-filter-runtime.json).
+
 ## Historical candidate checkpoints
 
 The following checkpoints retain their original source boundaries and test results. They do not replace the current checkpoint or prove current installation readiness.

@@ -963,3 +963,11 @@ The first full navigation batch passed 119/120 and retained a generic page-load 
 ### Native child-frame retirement scope
 
 Generated normal/private cross-process frame-removal cases now verify native child-session disappearance, one remaining scope, an unchanged keeper loader and no scriptlet replay. The shared engine explicitly applies CSP directives only to main-frame requests, as the original Electron adapter also does; child responses continue without acquiring a CSP body stream. The discarded child-stream probe and its diagnostics are retained in [frame-retirement evidence](audits/owned-filter-frame-retirement.json). This is no production behavior change. Unsolicited root-target closure with a pending main-frame stream remains unverified.
+
+### Shared page-filter DOM runtime
+
+`desktop/adblock-frame-runtime.cjs` now holds the existing procedural evaluator and DOM feature/mutation flow as a self-contained browser function. Electron serializes it into the same preload, preserving synchronous first scripts and USER styles before runtime startup and the existing feature IPC contract. Both Electron and Tauri packaging declarations include the shared resource; Tauri's required checksum lists include it. No dependency or helper permission changed.
+
+The reusable runtime returns an idempotent stop operation. Retirement disconnects its observer, clears its timers and queued features, removes the pending load listener, and ignores late feature replies. Generated real normal/private isolated-world cases use the unchanged selector evaluator and real engine output to verify procedural hide/removal, generic and mutation rules, page isolation, observer retirement and late replies. These component checks use DOM styles; they do not replace the separate native USER-style controller proof or establish host transport. See [shared runtime evidence](audits/shared-page-filter-runtime.json).
+
+Tauri's exact-document feature transport, policy/ownership retirement connection and selector-resource startup are still pending. Ordinary application filtering remains disabled. No installed app, data, connections or Keychain were used or changed.
