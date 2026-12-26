@@ -68,8 +68,17 @@
       results.forkUpdateStatus = true;
       const desktop = await wait(() => window.hydorDesktop, 'restricted native bridge');
       assert(Object.isFrozen(desktop), 'native bridge is immutable');
-      assert(Object.keys(desktop).sort().join(',') === 'browserMode,chooseFolder,defaultBrowser,fullDiskAccess,noticeSettings,notices,onNotices,onOpenLink,openExternal,passwords,printPage,quick,reveal,signIn,stopComputer,testNotice,vault', 'only the scoped file/control, notification, Quick settings and vault methods are exposed');
+      assert(Object.keys(desktop).sort().join(',') === 'browserFiltering,browserMode,chooseFolder,defaultBrowser,fullDiskAccess,noticeSettings,notices,onNotices,onOpenLink,openExternal,passwords,printPage,quick,reveal,signIn,stopComputer,testNotice,vault', 'only the scoped file/control, notification, Quick settings and vault methods are exposed');
       assert(desktop.printPage === undefined, 'settings page has no personal-browser printing capability');
+      const filtering=desktop.browserFiltering;
+      assert(filtering&&Object.isFrozen(filtering)&&Object.keys(filtering).sort().join(',')==='adblockPage,adblockReset,adblockStats,adblockUpdate','only four frozen filtering actions are exposed');
+      const filterStats=await filtering.adblockStats();assert(filterStats.total.ads===7&&filterStats.total.trackers===3,'actual native/private-pipe statistics read generated persisted counts');
+      const filterRoute=location.pathname+location.search;history.replaceState(null,'','/settings?s=browser');assert((await filtering.adblockStats()).total.ads===7,'filtering capability accepts actual Settings query routes');history.replaceState(null,'',filterRoute);
+      let pageGuard=false,pageNative=false;try{await filtering.adblockPage('generated-foreign');}catch{pageGuard=true;}try{await window.__TAURI_INTERNALS__.invoke('filtering_action',{op:'page',fields:{target:'generated-foreign'}});}catch{pageNative=true;}assert(pageGuard&&pageNative,'Settings cannot read personal tab counters at either boundary');
+      assert(await filtering.adblockReset()===true,'actual native/private-pipe reset acknowledgement');const resetStats=await filtering.adblockStats();assert(resetStats.total.ads===0&&resetStats.total.trackers===0,'statistics reset is read back through the real private pipe');
+      let filterFieldsDenied=false;try{await window.__TAURI_INTERNALS__.invoke('filtering_action',{op:'update',fields:{url:'https://generated.invalid/not-a-filter-source'}});}catch{filterFieldsDenied=true;}assert(filterFieldsDenied,'native filtering update refuses arbitrary fields without fetching');
+      results.filteringPrivateStats=true;results.filteringPrivateReset=true;results.filteringSettingsQuery=true;
+
       let rootPrintDenied=false;
       try { await window.__TAURI_INTERNALS__.invoke('print_browser', {target:'generated-foreign-target'}); } catch { rootPrintDenied=true; }
       assert(rootPrintDenied, 'native printing refuses a non-browser page');
@@ -104,6 +113,8 @@
       for (const path of ['/m/foreign/settings', '/p/shared', '/api/files/raw']) {
         history.replaceState(null, '', path);
         assert(desktop.browserMode === undefined, 'forwarded pages lose owned browsing capability');
+        assert(desktop.browserFiltering===undefined,'foreign context loses filtering capability');let filterGuard=false,filterNative=false;try{await filtering.adblockStats();}catch{filterGuard=true;}try{await window.__TAURI_INTERNALS__.invoke('filtering_action',{op:'stats',fields:{}});}catch{filterNative=true;}assert(filterGuard&&filterNative,'captured filtering bridge and actual native command refuse '+path);
+
         let guarded = false, native = false;
         try { await desktop.chooseFolder(''); } catch { guarded = true; }
         try { await invoke('choose_folder', {current:''}); } catch (error) { native = /not allowed|only in this Mac/i.test(String(error)); }

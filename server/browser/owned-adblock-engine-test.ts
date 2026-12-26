@@ -45,6 +45,7 @@ try {
   assert.equal(calls.length, 0, 'Configuration alone never downloads lists');
   const first = engine.refresh(); assert.equal(engine.refresh(), first, 'Concurrent ordinary updates share one job');
   assert.equal(await first, true, JSON.stringify(diagnostics)); assert(engine.engine);
+  assert.equal(fs.statSync(path.join(root,'main')).mode&0o077,0,'New filter cache directories are private');const cold=make('before-browser/adblock');instances.push(cold);cold.configure(prefs);assert(await cold.refresh());assert.equal(fs.statSync(path.join(root,'before-browser')).mode&0o077,0,'An initial list update does not create a shared browser parent');
   assert(engine.engine.match(request('ads.generated.invalid')).match);
   assert.match(engine.cosmetics(frame)!.styles, /generated-bait/, 'Owned engines use the shared desktop calculation');
   const tracker = engine.engine.match(request('tracker.generated.invalid'));

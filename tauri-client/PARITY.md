@@ -1,5 +1,12 @@
 # Tauri replacement acceptance gate
 
+### Native filtering controls and first-launch storage checkpoint
+
+Actual hidden native WebKit checks now cover the existing filtering shield/statistics/reset UI and real private IPC: generated persisted counts appear, reset requires the shared confirmation and is read back from disk, Settings query routes work, and captured/direct calls are denied from forwarded/shared contexts. The earlier package workspace probe stopped at an outdated bridge allowlist; it now includes the new four-action frozen filtering interface and checks its narrow scope. These preflight UI checks used packaged product source `13aaa9f70` with updated fixture code, not a claim that the current package is accepted.
+
+A reproduced cold-start bug is also fixed: statistics reset or an initial filter-list write could create `browser` parents with nonprivate defaults, preventing the first owned browser launch. Both writers now create new directories as private (`0700`) without changing existing directories or weakening the profile validator. Genuine private-IPC checks reset before the first real Chromium launch and verify the lifecycle succeeds; cache/statistics checks cover private new parents and unchanged existing modes. A new source-matched package and complete packaged acceptance remain required. Ordinary filtering activation, remaining browser/performance/device/provider checks and human recovery/backup/idle handoff remain open. No installed app or real data changed. See [native preflight and storage evidence](../docs/audits/native-filter-storage-preflight.json).
+
+
 ### Owned browser feature batching source checkpoint
 
 The private owned-browser runtime now splits valid page features into sequential requests bounded by the existing per-kind count and encoded JSON size. Queue heads and compaction retain pending values without array-argument overflow, and rotating kind order gives classes, IDs and links a turn. Mutations arriving during a request stay queued; stopping clears the queue and prevents later sends. Existing Electron IPC remains unbatched unless a host explicitly supplies transport limits.

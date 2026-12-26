@@ -16,6 +16,8 @@ const executable=process.env.HYDOR_TAURI_EXE||path.join(app,'Contents/MacOS/hydo
 const scratch=fs.realpathSync(fs.mkdtempSync('/tmp/hydor-native-personal-'));
 const home=path.join(scratch,'home'),data=path.join(scratch,'data'),folder=path.join(home,'generated-passwords');
 for(const p of [home,data,folder,path.join(home,'Downloads'),path.join(home,'.claude'),path.join(home,'.codex')])fs.mkdirSync(p,{recursive:true,mode:0o700});
+fs.mkdirSync(path.join(data,'browser/adblock'),{recursive:true,mode:0o700});for(const dir of [path.join(data,'browser'),path.join(data,'browser/adblock')])assert.equal(fs.statSync(dir).mode&0o077,0,'Generated statistics parents remain private');
+const {createStats}=createRequire(import.meta.url)(path.join(root,'desktop/adblock-stats.cjs'));const filterStats=createStats({file:path.join(data,'browser/adblock/stats.json'),timers:false});for(let i=0;i<10;i++)filterStats.record({kind:i<7?'ad':'tracker',host:'generated-personal-stats.invalid',site:'generated-personal-stats.invalid',type:'script'});filterStats.flush();
 const generated=crypto.randomBytes(32);fs.writeFileSync(path.join(data,'vault.key'),generated,{mode:0o600});
 const received=[],requests=[];
 const pages=http.createServer((req,res)=>{
@@ -101,6 +103,7 @@ try{
  for(const field of ['taskExtensionDefaultOff','taskExtensionConsentUI','taskExtensionScript','taskExtensionSwitchRevokes','taskExtensionReenabled','taskExtensionFreshExcluded','taskExtensionPersonalReviewRevokes','taskExtensionReload'])assert.equal(result[field],true,field);
  for(const field of ['extensionBadgeUI','extensionBadgePerTab','extensionBadgeTitle','extensionBadgePrivateCleared','extensionBadgeDisabledCleared','extensionBadgeReadNoTab'])assert.equal(result[field],true,field);
  assert(result.extensionPopupUI&&result.extensionOptionsUI&&result.extensionStoredSetting&&result.extensionPopupReload&&result.extensionContentPrivilegeBoundary&&result.extensionRemovedUI,'Generated extension popup/Options/storage/reload/removal and content privilege boundary');
+ assert(result.filterStatisticsUI&&result.filterResetUI&&result.filterShieldUI,'Actual filtering shield/statistics/reset UI crosses native private IPC');const filterSaved=JSON.parse(fs.readFileSync(path.join(data,'browser/adblock/stats.json'),'utf8'));assert.equal(filterSaved.ads,0);assert.equal(filterSaved.trackers,0);
  assert.equal(result.passkeysSettingsTruthful,true,'Settings describes the actual native capability after reload');
  assert.equal(result.passkeysActualMode,true,'Saved mode changes do not misreport a running browser');
  assert.equal(result.passkeysLiveState,true,'Settings receives browser changes without remaining on Browser');

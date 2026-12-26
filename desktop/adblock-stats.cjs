@@ -70,7 +70,7 @@ function createStats({ file, log = () => {}, now = Date.now, timers = true }) {
       // Days older than the kept ones are dropped as it is written.
       const oldest = dayOf(now() - KEEP_DAYS * 24 * 3600 * 1000);
       for (const d of Object.keys(s.days)) if (d < oldest) delete s.days[d];
-      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
       const tmp = `${file}.${process.pid}.tmp`;
       fs.writeFileSync(tmp, JSON.stringify(s));
       fs.renameSync(tmp, file);

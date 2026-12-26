@@ -59,7 +59,7 @@ function createListStore({ dir, fetch: fetchImpl, now = Date.now, log = () => {}
   const metaFile = (id) => path.join(listsDir, `${safeId(id)}.json`);
 
   function write(file, data) {
-    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
     const tmp = `${file}.${process.pid}.tmp`;
     fs.writeFileSync(tmp, data);
     fs.renameSync(tmp, file);

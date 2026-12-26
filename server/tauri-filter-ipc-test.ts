@@ -18,6 +18,7 @@ if(process.env.HYDOR_FILTER_IPC_CHILD==='1'){
  const {default:http}=await import('node:http');
  const db=openDb(path.join(config.dataDir,'generated-filter-ipc.db'));
  setBrowserDeps({db,broadcast(){},toSubscribers(){},sessions:{summary:()=>undefined}}as any);setBrowserSettings(db,{headless:true,blockPrivate:false});registerFilterControls(db);
+ await new Promise<void>(resolve=>{const resume=(message:any)=>{if(message?.type==='fixture-continue'){process.off('message',resume);resolve();}};process.on('message',resume);process.send!({type:'fixture-controls-ready'});});
  let hits=0,fetches=0;
  const site=http.createServer((req,res)=>{if(req.url==='/generated-ad.js'){hits++;res.setHeader('content-type','application/javascript');res.end('window.generatedAdRan=true;');}else{res.setHeader('content-type','text/html');res.end('<!doctype html><p>Generated control page</p><script src="/generated-ad.js"></script>');}});
  site.listen(0,'127.0.0.1');await once(site,'listening');const origin='http://127.0.0.1:'+(site.address()as import('node:net').AddressInfo).port;
@@ -48,7 +49,7 @@ if(process.env.HYDOR_FILTER_IPC_CHILD==='1'){
  const wait=(type:string)=>new Promise<any>((resolve,reject)=>{const timer=setTimeout(()=>{events.delete(type);reject(Error('Generated filter IPC wait failed: '+type+' '+output));},15000);events.set(type,value=>{events.delete(type);clearTimeout(timer);resolve(value);});});
  const ask=(op:string,payload={})=>new Promise<any>((resolve,reject)=>{const id=crypto.randomUUID(),timer=setTimeout(()=>{pending.delete(id);reject(Error('Generated filter IPC action failed: '+op+' '+output));},15000);pending.set(id,{resolve,timer});broker.request({type:'filter-client-request',id,generation:1,expiresAt:Date.now()+12000,op,payload});});
  try{
-  const ready=await wait('fixture-ready');
+  await wait('fixture-controls-ready');assert.equal((await ask('stats')).answer.stats.total.ads,0);assert.equal((await ask('reset')).answer.ok,true);assert.equal(fs.statSync(path.join(env.DATA_DIR!,'browser')).mode&0o077,0,'Reset before the first browser keeps its parent private');const opening=wait('fixture-ready');child.send({type:'fixture-continue'});const ready=await opening;
   const normal=await ask('page',{target:ready.normal});assert.equal(normal.ok,true,JSON.stringify(normal));assert.equal(normal.answer.page.trackers,1);
   const privatePage=await ask('page',{target:ready.private});assert.equal(privatePage.ok,true);assert.equal(privatePage.answer.page.trackers,1);assert.equal(privatePage.answer.page.siteTotal,0);assert.equal(privatePage.answer.page.since,0);
   const stats=await ask('stats');assert.equal(stats.ok,true);assert.equal(stats.answer.stats.total.trackers,2);assert.equal(stats.answer.stats.sites[0].count,1);
@@ -57,7 +58,7 @@ if(process.env.HYDOR_FILTER_IPC_CHILD==='1'){
   const closing=wait('fixture-closed');child.send({type:'fixture-close'});await closing;
   assert.equal((await ask('stats')).answer.stats.total.trackers,0);assert.equal((await ask('update')).answer.ok,true);
   const inspected=wait('fixture-inspected');child.send({type:'fixture-inspect'});const report=await inspected;assert(report.closed);assert(report.statsFile);assert(report.fetches>ready.fetches);
-  fs.writeFileSync(path.join(root,'proof.json'),JSON.stringify({genuinePrivateIPC:true,realBrowserRegistry:true,realNormalPrivateBlocking:true,privateSinceAndSiteTotalZero:true,resetDurableWithoutClearingPageCounts:true,idleMetadataAndExplicitUpdateWithoutBrowser:true,generatedDataOnly:true,realKeychainUsed:false,nativeWindowAcceptance:false},null,2));
+  fs.writeFileSync(path.join(root,'proof.json'),JSON.stringify({genuinePrivateIPC:true,firstIdleResetPreservesBrowserRoot:true,realBrowserRegistry:true,realNormalPrivateBlocking:true,privateSinceAndSiteTotalZero:true,resetDurableWithoutClearingPageCounts:true,idleMetadataAndExplicitUpdateWithoutBrowser:true,generatedDataOnly:true,realKeychainUsed:false,nativeWindowAcceptance:false},null,2));
   console.log('Proof: '+path.join(root,'proof.json'));console.log('PASS genuine private filtering IPC: real registry and normal/private Chromium counters, protected target refusal, durable reset with retained page counts, idle metadata/update without relaunch. Native WebKit UI acceptance is separate.');
  }finally{
   broker.reset();for(const p of pending.values())clearTimeout(p.timer);pending.clear();

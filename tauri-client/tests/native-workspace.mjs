@@ -95,6 +95,12 @@ if(process.env.HYDOR_TEST_STALE_OWNER==='1'){
  assert(Number.isInteger(ready.supervisorPid)&&ready.supervisorPid>1);assert.throws(()=>process.kill(ready.supervisorPid,0));
  fs.writeFileSync(path.join(data,'tauri-host.lock'),JSON.stringify({pid:ready.supervisorPid}),{mode:0o600});
 }
+if(!engineering&&!responsive&&!media&&process.env.HYDOR_BRIDGE_ONLY!=='1'){
+ fs.mkdirSync(path.join(data,'browser/adblock'),{recursive:true,mode:0o700});for(const dir of [path.join(data,'browser'),path.join(data,'browser/adblock')])assert.equal(fs.statSync(dir).mode&0o077,0,'Generated statistics parents remain private');
+ const {createStats}=createRequire(import.meta.url)(path.join(root,'desktop/adblock-stats.cjs'));
+ const stats=createStats({file:path.join(data,'browser/adblock/stats.json'),timers:false});
+ for(let i=0;i<10;i++)stats.record({kind:i<7?'ad':'tracker',host:'generated-workspace.invalid',site:'generated-workspace.invalid',type:'script'});stats.flush();
+}
 // GUI regression can exclude all native Keychain access; protected-vault acceptance uses
 // native-headless.mjs with the production namespace compiled out.
 settings.nativeVault = false; settings.bridgeFixtureFolder = dirs[0]; fs.writeFileSync(config, JSON.stringify(settings));
@@ -121,6 +127,7 @@ try {
  if(media){for(const key of ['mediaMenu','mediaToggles','mediaExactState','mediaChangedDocumentDenied','mediaControlRevoked'])assert.equal(result[key],true,key);}
  if(responsive){for(const key of ['compactResize','heightPersistence','terminalWorktree','terminalReattach','browserLayout'])assert.equal(result[key],true,key);}
  if(!engineering&&!responsive&&!media&&process.env.HYDOR_BRIDGE_ONLY!=='1'){assert.equal(result.fullDiskAccess,true,'Actual fixed native privacy settings action');assert.equal(result.forkUpdateStatus,true,'Actual rendered fork update status');assert.equal(result.eventReconnect,true,'Actual event transport replacement after online');assert.equal(result.sessionContextMenu,true,'Actual per-session streamed context menu');assert.equal(result.sessionRichEditing,true,'Actual per-session rich-editor paste/copy/undo');assert.equal(result.sessionIframeEditing,true,'Actual per-session cross-process iframe editing');assert(browserEvents.includes('generated-child-loaded'),'Generated cross-process iframe reached its explicitly allowed fixture server');assert.equal(result.contextLongPressNoClick,true,'Context long press cannot click the generated form');assert(browserEvents.some(url=>url.includes('type=input&target=INPUT&value=native-qa')), 'Generated page received typed QA text');assert(browserEvents.some(url=>url.includes('type=pointerdown&target=BUTTON')), 'Generated page received QA button pointer');}
+ if(!engineering&&!responsive&&!media&&process.env.HYDOR_BRIDGE_ONLY!=='1'){for(const key of ['filteringPrivateStats','filteringPrivateReset','filteringSettingsQuery'])assert.equal(result[key],true,key);const stats=JSON.parse(fs.readFileSync(path.join(data,'browser/adblock/stats.json'),'utf8'));assert.equal(stats.ads,0);assert.equal(stats.trackers,0);}
  assert(!fs.existsSync(path.join(data, 'vault.key')), 'No plaintext scratch vault key');
  if(engineering){assert.equal(git(['-C',repo,'rev-parse','HEAD']),gitHashes.main,'Main branch unchanged');assert.equal(git(['-C',dirs[0],'log','-1','--format=%s']),'Native engineering selected change');assert.equal(git(['-C',dirs[0],'status','--porcelain']),'?? untracked.txt','Only the excluded generated file remains');assert.equal(fs.readFileSync(path.join(dirs[0],'untracked.txt'),'utf8'),'Generated untracked file\n');assert.equal(git(['-C',repo,'remote']), '','No external Git remote');}
  if(visible){assert.equal(result.documentVisibility,'visible','Actual workspace document must be visible');result.visibleConsole={before:visibleBefore,after:requireVisibleConsole()};result.visibleVerification=true;}else{assert.equal(result.documentVisibility,'hidden','Default workspace fixture must remain hidden');result.visibleVerification=false;}
