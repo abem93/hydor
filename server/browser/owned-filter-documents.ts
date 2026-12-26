@@ -22,6 +22,7 @@ interface DocumentRecord {
   scope: FilterDocumentScope;
   tabId: number;
   documentId: string;
+  nonce: string;
   active: boolean;
   offRetire?: () => void;
   scriptsStarted?: boolean;
@@ -117,7 +118,7 @@ export class OwnedFilterDocuments {
         const d = reply.document;
         if (reply.version !== 1 || !d || !Number.isSafeInteger(d.tabId) || d.tabId < 0 || !Number.isSafeInteger(d.frameId) || d.frameId < 0 || typeof d.documentId !== 'string' || !DOCUMENT.test(d.documentId) || d.incognito !== this.incognito) throw new Error('Invalid browser filter document identity');
         if (this.live.size >= 2048) throw new Error('Too many filter document bindings');
-        const binding = opaque<FilterDocumentBinding>(), row: DocumentRecord = {scope, tabId: d.tabId, documentId: d.documentId, active: true};
+        const binding = opaque<FilterDocumentBinding>(), row: DocumentRecord = {scope, tabId: d.tabId, documentId: d.documentId, nonce: identity.nonce, active: true};
         this.documents.set(binding, row);this.live.add(row);
         try {const off = scope.onRetire?.(() => this.forget(binding));if (!row.active) {off?.();throw new Error('The filtered browser document changed');}row.offRetire = off;this.check(row);return binding;}
         catch (error) {this.forget(binding);throw error;}
@@ -127,7 +128,7 @@ export class OwnedFilterDocuments {
     throw new Error('The browser filter document did not register');
   }
   /** Internal trusted filter output only. Native unique contexts cannot retarget a replacement document. */
-  async runScripts(binding: FilterDocumentBinding, scripts: readonly string[]): Promise<{applied: number; failed: number}> {
+  async runScripts(binding: FilterDocumentBinding, scripts: readonly string[]): Promise<{applied: number; failed: number; skipped?: true}> {
     const row = this.documents.get(binding);
     if (!row) throw new Error('Unknown filter document binding');this.check(row);
     if (!row.scope.mainWorld) throw new Error('The filtered document main world is unavailable');
@@ -140,6 +141,27 @@ export class OwnedFilterDocuments {
     const objectGroup = `hydor-filter-scripts-${randomUUID()}`;
     let applied = 0, failed = 0;
     try {
+      let reserved: unknown;
+      try {
+        reserved = this.value(await row.scope.session.send('Runtime.evaluate', {
+          uniqueContextId: row.scope.context.uniqueId, objectGroup, awaitPromise: false, returnByValue: true,
+          expression: `(()=>{
+            const key=Symbol.for('hydor.filter-script-initialization.v1'), identity=Object.getOwnPropertyDescriptor(globalThis,'__hydorFilterFrame');
+            if(identity?.value?.nonce!==${JSON.stringify(row.nonce)}||chrome.runtime.id!==${JSON.stringify(this.id)}||chrome.extension.inIncognitoContext!==${this.incognito})throw Error('Unexpected filter document initialization');
+            const previous=Object.getOwnPropertyDescriptor(globalThis,key);
+            if(previous){
+              const value=previous.value;
+              if(previous.writable!==false||previous.configurable!==false||previous.enumerable!==false||!Object.isFrozen(value)||value?.version!==1||value.nonce!==${JSON.stringify(row.nonce)}||value.documentId!==${JSON.stringify(row.documentId)}||value.tabId!==${row.tabId})throw Error('Unexpected filter script initialization state');
+              return false;
+            }
+            Object.defineProperty(globalThis,key,{value:Object.freeze({version:1,nonce:${JSON.stringify(row.nonce)},documentId:${JSON.stringify(row.documentId)},tabId:${row.tabId}})});
+            return true;
+          })()`,
+        }, 2000));
+        if (typeof reserved !== 'boolean') throw new Error('The filter script reservation was not confirmed');
+      } catch (error) {this.halt(error as Error);throw error;}
+      this.check(row);
+      if (!reserved) return {applied: 0, failed: 0, skipped: true};
       for (const code of codes) {
         this.check(row);
         let result: any;

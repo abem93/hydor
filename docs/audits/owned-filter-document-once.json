@@ -1,0 +1,85 @@
+{
+  "status": "native-document-replay-regression-fixed-automatic-filtering-incomplete",
+  "parentCommit": "02d144b4b7597ff2e01e0e20c4468c6730161e45",
+  "sourceHashes": {
+    "server/browser/owned-filter-documents.ts": "5769bc5a14faee56311de57116ba1cdb179d759c3833ce7f7056c51a2d6fbfe7",
+    "server/browser/owned-filter-documents-test.ts": "c904306389053cb4e85796fe33bbab0481a5279bb2b0903041392731e3a256d3",
+    "server/browser/owned-filter-identity-browser-test.ts": "b095e00e53a58416964953a568091f6988392f677cbd0f53a8bb37031eafc85e"
+  },
+  "before": {
+    "sourceCommit": "02d144b4b7597ff2e01e0e20c4468c6730161e45",
+    "controllerSha256": "c50ad3e1c1fdc0c6a0922ae8df7b435a98836069f0e2cc2b6063f2af36f86401",
+    "finalRegressionSha256": "b095e00e53a58416964953a568091f6988392f677cbd0f53a8bb37031eafc85e",
+    "log": "/tmp/hydor-script-once-before-8uupogsw/attempt3/run.log",
+    "logSha256": "14476adc35fc071f19a6956346a10db92eed09b8d2f38022be58ed60026331b4",
+    "exit": 1,
+    "signal": "Two concurrent script batches on separate bindings initialized the same native document twice (2 != 1). Binding metadata was obtained sequentially; simultaneous metadata-bind requests are not claimed."
+  },
+  "after": {
+    "fullCheck": "/tmp/hydor-check-02djmm0i/run.log",
+    "fullCheckSha256": "fba016f7c20cbc1edabf1b0134c8a2acbf1847c07226405fab033e475c465a82",
+    "types": true,
+    "explicitIsolatedScripts": 117,
+    "proof": "/tmp/hydor-check-02djmm0i/tmp/hydor-filter-identity-proof-hFoaNh/proof.json",
+    "proofSha256": "095717211aa42a36cf8072e0ef2d882f4dedb0c6a028657f230a9c9af0382f19",
+    "browser": "Chrome/159.0.8154.113",
+    "lifetimes": [
+      {
+        "private": false,
+        "concurrentBindingsOnce": true,
+        "reboundOnce": true,
+        "freezeWakeOnce": true,
+        "privateSleepRefused": false,
+        "ownerTransferOnce": true,
+        "reloadInitializesNewDocument": true,
+        "markerFrozenAndPageInaccessible": true,
+        "pageOwnedSymbolAndDomNamesAreSeparate": true,
+        "historyRestoredSameDocument": false,
+        "historyNavigationType": "Navigation"
+      },
+      {
+        "private": true,
+        "concurrentBindingsOnce": true,
+        "reboundOnce": true,
+        "freezeWakeOnce": null,
+        "privateSleepRefused": true,
+        "ownerTransferOnce": true,
+        "reloadInitializesNewDocument": true,
+        "markerFrozenAndPageInaccessible": true,
+        "pageOwnedSymbolAndDomNamesAreSeparate": true,
+        "historyRestoredSameDocument": false,
+        "historyNavigationType": "Navigation"
+      }
+    ]
+  },
+  "verified": [
+    "Atomic initialization-attempt reservation in attested isolated world, bound to nonce/native document/tab identity",
+    "Symbol marker frozen and non-enumerable; page-owned same-key symbols and named DOM frames remain separate",
+    "Concurrent batches on distinct bindings execute once; rebind and owner transfer do not replay",
+    "Normal product freeze/wake does not replay; private product sleep remains refused",
+    "New-document reload initializes anew; observed history navigation also loaded new documents",
+    "Canceled/partial attempts retain their reservation and are not replayed automatically",
+    "Existing byte/concurrency admission and mandatory object-group cleanup remain covered"
+  ],
+  "limits": {
+    "applicationFilteringEnabled": false,
+    "automaticEffectsCoordinatorConnected": false,
+    "cachedDocumentRestorationObserved": false,
+    "privateSleepSupported": false,
+    "simultaneousMetadataBindAcceptance": false,
+    "newSourcePackageAccepted": false,
+    "linuxOrOlderBrowserAcceptance": false,
+    "physicalAcceptance": false,
+    "realKeychainUsed": false,
+    "realDataCopied": false,
+    "signedInstalledAppChanged": false,
+    "liveHandoffPerformed": false
+  },
+  "remaining": [
+    "Automatic network/effects coordinator and interrupted-initialization handling",
+    "Inherited-document early timing, procedural runtime and bounded feature transport",
+    "Configuration/allowance cleanup, statistics, worker/WebSocket and performance acceptance",
+    "Current Linux/older-browser, package/physical/provider/iPad acceptance",
+    "Complete original recovery import, consistent cold backup and freshly idle handoff"
+  ]
+}

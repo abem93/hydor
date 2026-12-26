@@ -1,6 +1,7 @@
 import {createFilterPartition} from './owned-filter-partition.ts';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import {randomUUID} from 'node:crypto';
 import {OwnedFilterDocuments, type FilterDocumentBinding, type PendingFilterStyle} from './owned-filter-documents.ts';
 import type {ResourceTarget} from './owned-resource-request.ts';
 
@@ -13,22 +14,26 @@ function fixture(incognito = false) {
   let metadata: any = {ok: true, found: true, version: 1, document: {tabId: 4, frameId: 7, documentId, incognito}};
   let identity: any = {extension: id, incognito, version: 1, nonce, frozen: true, writable: false, configurable: false, enumerable: false};
   const observed = (result: any) => {after(++stage);return result;};
-  const mainWorld = vm.createContext({});
+  const mainWorld = vm.createContext({}), mainWorlds=new Map([['generated-main-world',mainWorld]]), isolatedWorlds=new Map<string,vm.Context>(), nonces=new Map<string,string>(), metadataByNonce=new Map<string,any>();
+  const isolated=(uniqueId:string,value:string)=>{const context=vm.createContext({chrome:{runtime:{id},extension:{inIncognitoContext:incognito}}});vm.runInContext(`Object.defineProperty(globalThis,'__hydorFilterFrame',{value:Object.freeze({version:1,nonce:${JSON.stringify(value)}})})`,context);isolatedWorlds.set(uniqueId,context);nonces.set(uniqueId,value);return context;};
+  const isolatedWorld=isolated('generated-unique-context',nonce);
   const session = {async send(method: string, params: any) {
     calls.push({method, params});
     if (method === 'Runtime.releaseObjectGroup') {if (fail === 'main-cleanup') throw new Error('Generated main cleanup failure');if (holdMainCleanup) await new Promise<void>(resolve => suspended.push(resolve));return {};}
     assert.equal(method, 'Runtime.evaluate');
-    if (params.uniqueContextId === 'generated-main-world') {
+    if (mainWorlds.has(params.uniqueContextId)) {
       if (fail === 'main') throw new Error('Generated main command failure');
-      try {const value = vm.runInContext(params.expression, mainWorld, {timeout: params.timeout});if (holdMain) await new Promise<void>(resolve => suspended.push(resolve));return observed({result: {type: 'undefined', value}});}
+      try {const value = vm.runInContext(params.expression, mainWorlds.get(params.uniqueContextId)!, {timeout: params.timeout});if (holdMain) await new Promise<void>(resolve => suspended.push(resolve));return observed({result: {type: 'undefined', value}});}
       catch (error) {return observed({result: {type: 'object', objectId: 'generated-exception'}, exceptionDetails: {text: String(error)}});}
     }
-    assert.equal(params.uniqueContextId, 'generated-unique-context');
-    return observed({result: {value: params.expression.includes('getOwnPropertyDescriptor') ? identity : true}});
+    assert(isolatedWorlds.has(params.uniqueContextId));
+    if(params.expression.includes('hydor.filter-script-initialization.v1')){try{return observed({result:{value:vm.runInContext(params.expression,isolatedWorlds.get(params.uniqueContextId)!)}});}catch(error){return observed({exceptionDetails:{text:String(error)},result:{type:'undefined'}});}}
+    const frameIdentity=params.uniqueContextId==='generated-unique-context'?identity:{...identity,nonce:nonces.get(params.uniqueContextId)};
+    return observed({result: {value: params.expression.includes('getOwnPropertyDescriptor') ? frameIdentity : true}});
   }};
   const world = {
     location: {href: 'chrome-extension://' + id + '/helper.html'},
-    chrome: {runtime: {id, sendMessage(message: any) {assert.equal(message.op, 'lookup');assert.equal(message.nonce, nonce);return metadata;}}, extension: {inIncognitoContext: incognito}, scripting: {
+    chrome: {runtime: {id, sendMessage(message: any) {assert.equal(message.op, 'lookup');assert(message.nonce===nonce||metadataByNonce.has(message.nonce));return message.nonce===nonce?metadata:metadataByNonce.get(message.nonce);}}, extension: {inIncognitoContext: incognito}, scripting: {
       insertCSS(options: any) {inserted.push(JSON.parse(JSON.stringify(options)));applied.add(options.css);return hold ? new Promise<void>(resolve => suspended.push(resolve)) : Promise.resolve();},
       removeCSS(options: any) {removed.push(JSON.parse(JSON.stringify(options)));if (removalFailure) return Promise.reject(new Error(removalMessage));applied.delete(options.css);return Promise.resolve();},
     }},
@@ -55,7 +60,8 @@ function fixture(incognito = false) {
   };
   const controller = new OwnedFilterDocuments(id, incognito, helper, error => {fatals.push(error);}, partition);
   const scope = {partition, session, context: {uniqueId: 'generated-unique-context', origin: 'chrome-extension://' + id, frameId: 'generated-frame', isDefault: false}, current: () => current, onRetire: (fn: () => void) => {retirees.add(fn);return () => {retirees.delete(fn);};}};
-  return {controller, scope, mainWorld, calls, inserted, removed, applied, fatals, world, handles, retire() {for (const fn of [...retirees]) fn();}, unpause() {hold = false;holdMain = false;holdMainCleanup = false;for (const resolve of suspended.splice(0)) resolve();}, get listeners() {return retirees.size;}, get closed() {return closed;}, set current(value: boolean) {current = value;}, set after(value: typeof after) {after = value;}, set fail(value: string) {fail = value;}, set metadata(value: any) {metadata = value;}, set identity(value: any) {identity = value;}, set hold(value: boolean) {hold = value;}, set holdMain(value: boolean) {holdMain = value;}, set holdMainCleanup(value: boolean) {holdMainCleanup = value;}, set removalFailure(value: boolean) {removalFailure = value;}, set removalMessage(value: string) {removalMessage = value;}};
+  const frame=(index:number)=>{const value=randomUUID(),uniqueId='generated-unique-context-'+index,mainId='generated-main-world-'+index;isolated(uniqueId,value);mainWorlds.set(mainId,vm.createContext({}));metadataByNonce.set(value,{ok:true,found:true,version:1,document:{tabId:4,frameId:7+index,documentId:(index+100).toString(16).padStart(32,'0'),incognito}});return {...scope,context:{...scope.context,uniqueId,frameId:'generated-frame-'+index},mainWorld:{uniqueId:mainId,isDefault:true as const}};};
+  return {controller, scope, frame, mainWorld, isolatedWorld, calls, inserted, removed, applied, fatals, world, handles, retire() {for (const fn of [...retirees]) fn();}, unpause() {hold = false;holdMain = false;holdMainCleanup = false;for (const resolve of suspended.splice(0)) resolve();}, get listeners() {return retirees.size;}, get closed() {return closed;}, set current(value: boolean) {current = value;}, set after(value: typeof after) {after = value;}, set fail(value: string) {fail = value;}, set metadata(value: any) {metadata = value;}, set identity(value: any) {identity = value;}, set hold(value: boolean) {hold = value;}, set holdMain(value: boolean) {holdMain = value;}, set holdMainCleanup(value: boolean) {holdMainCleanup = value;}, set removalFailure(value: boolean) {removalFailure = value;}, set removalMessage(value: string) {removalMessage = value;}};
 }
 {
   const f = fixture(), binding = await f.controller.bind(f.scope);
@@ -200,7 +206,7 @@ for (const codes of [Array(129).fill('void 0'), ['x'.repeat(1024*1024+1)], Array
 }
 {
   const f = fixture(), binding = await f.controller.bind({...f.scope, mainWorld: {uniqueId: 'generated-main-world', isDefault: true}});
-  f.after = () => {f.current = false;};await assert.rejects(f.controller.runScripts(binding, ['globalThis.marker=1', 'globalThis.marker=2']), /document changed/);
+  f.after = () => {if(f.mainWorld.marker===1)f.current = false;};await assert.rejects(f.controller.runScripts(binding, ['globalThis.marker=1', 'globalThis.marker=2']), /document changed/);
   assert.equal(f.mainWorld.marker, 1, 'Retirement prevents every remaining script in the captured batch');
   assert.equal(f.calls.filter(call => call.method === 'Runtime.releaseObjectGroup').length, 1);assert.equal(f.fatals.length, 0);await f.controller.close();
 }
@@ -213,22 +219,22 @@ for (const fail of ['main', 'main-cleanup']) {
 {
   const f = fixture(), binding = await f.controller.bind({...f.scope, mainWorld: {uniqueId: 'generated-main-world', isDefault: true}});f.holdMain = true;
   const running = f.controller.runScripts(binding, ['globalThis.marker=1']);const observed = running.then(() => 'resolved', error => String(error));
-  const closing = f.controller.close();await new Promise(resolve => setTimeout(resolve, 0));
+  await new Promise(resolve=>setImmediate(resolve));assert.equal(f.mainWorld.marker,1);const closing = f.controller.close();await new Promise(resolve => setTimeout(resolve, 0));
   assert.equal(f.closed, 0, 'Helper teardown waits for the exact in-flight script and handle cleanup');
   f.unpause();assert.match(await observed, /document changed/);await closing;assert.equal(f.closed, 1);assert.equal(f.fatals.length, 0);
 }
 {
   const f = fixture(), pending: Promise<{applied: number; failed: number}>[] = [];f.holdMainCleanup = true;
-  for(let i=0;i<64;i++){const binding=await f.controller.bind({...f.scope,mainWorld:{uniqueId:'generated-main-world',isDefault:true}});pending.push(f.controller.runScripts(binding,['void 0']));}
-  const extra=await f.controller.bind({...f.scope,mainWorld:{uniqueId:'generated-main-world',isDefault:true}});
+  for(let i=0;i<64;i++){const binding=await f.controller.bind(f.frame(i));pending.push(f.controller.runScripts(binding,['void 0']));}
+  const extra=await f.controller.bind(f.frame(1000));
   const before=f.calls.length,outcome=f.controller.runScripts(extra,['void 0']).then(()=> 'accepted',error=>String(error));const admitted=f.calls.length!==before;
   f.unpause();for(const result of await Promise.all(pending))assert.deepEqual(result,{applied:1,failed:0});assert.match(await outcome,/Too many pending/);assert(!admitted,'Cleanup-pending batches retain their admission slots without another native call');await f.controller.close();assert.equal(f.fatals.length,0);
 }
 
 {
   const f=fixture(),pending:Promise<{applied:number;failed:number}>[]=[],code='/*'+'x'.repeat(1024*1024-4)+'*/';f.holdMain=true;
-  for(let i=0;i<4;i++){const binding=await f.controller.bind({...f.scope,mainWorld:{uniqueId:'generated-main-world',isDefault:true}});pending.push(f.controller.runScripts(binding,Array(4).fill(code)));}
-  const extra=await f.controller.bind({...f.scope,mainWorld:{uniqueId:'generated-main-world',isDefault:true}}),before=f.calls.length;
+  for(let i=0;i<4;i++){const binding=await f.controller.bind(f.frame(i));pending.push(f.controller.runScripts(binding,Array(4).fill(code)));}
+  const extra=await f.controller.bind(f.frame(1000)),before=f.calls.length;
   const outcome=f.controller.runScripts(extra,[code]).then(()=> 'accepted',error=>String(error)),admitted=f.calls.length!==before;
   f.unpause();for(const result of await Promise.all(pending))assert.deepEqual(result,{applied:4,failed:0});assert.match(await outcome,/Too many pending/);assert(!admitted,'Aggregate script bytes are bounded before native execution');await f.controller.close();assert.equal(f.fatals.length,0);
 }
@@ -236,4 +242,23 @@ for (const fail of ['main', 'main-cleanup']) {
   const f=fixture(),binding=await f.controller.bind({...f.scope,mainWorld:{uniqueId:'generated-main-world',isDefault:true}});f.holdMain=true;
   const outcome=f.controller.runScripts(binding,['void 0']).then(()=> 'resolved',error=>String(error));f.controller.shutdown();const before=f.calls.length;
   f.unpause();assert.match(await outcome,/document changed/);assert.equal(f.calls.length,before,'Terminating a browser never sends late script cleanup commands');await f.controller.close();assert.equal(f.closed,0);assert.equal(f.fatals.length,0);
+}
+
+{
+ const f=fixture(),descriptor={...f.scope,mainWorld:{uniqueId:'generated-main-world',isDefault:true as const}},a=await f.controller.bind(descriptor),b=await f.controller.bind(descriptor);
+ const results=await Promise.all([f.controller.runScripts(a,['globalThis.once=(globalThis.once||0)+1']),f.controller.runScripts(b,['globalThis.once=(globalThis.once||0)+1'])]);
+ assert.equal(f.mainWorld.once,1);assert.equal(results.filter(result=>result.skipped).length,1);
+ f.controller.forget(a);f.controller.forget(b);const fresh=await f.controller.bind(descriptor);assert.deepEqual(await f.controller.runScripts(fresh,['globalThis.once++']),{applied:0,failed:0,skipped:true});assert.equal(f.mainWorld.once,1);
+ assert.equal(vm.runInContext("Object.isFrozen(globalThis[Symbol.for('hydor.filter-script-initialization.v1')])&&Object.getOwnPropertyDescriptor(globalThis,Symbol.for('hydor.filter-script-initialization.v1')).writable===false",f.isolatedWorld),true);
+ assert.equal(vm.runInContext("globalThis[Symbol.for('hydor.filter-script-initialization.v1')]",f.mainWorld),undefined);await f.controller.close();assert.equal(f.fatals.length,0);
+}
+{
+ const f=fixture(),binding=await f.controller.bind({...f.scope,mainWorld:{uniqueId:'generated-main-world',isDefault:true}});
+ vm.runInContext("globalThis[Symbol.for('hydor.filter-script-initialization.v1')]={version:1}",f.isolatedWorld);await assert.rejects(f.controller.runScripts(binding,['globalThis.marker=1']),/did not finish/);assert.equal(f.mainWorld.marker,undefined);assert.equal(f.fatals.length,1);await f.controller.close();
+}
+
+{
+ const f=fixture(),descriptor={...f.scope,mainWorld:{uniqueId:'generated-main-world',isDefault:true as const}},binding=await f.controller.bind(descriptor);
+ f.after=()=>{f.current=false;};await assert.rejects(f.controller.runScripts(binding,['globalThis.marker=1']),/document changed/);assert.equal(f.mainWorld.marker,undefined);
+ f.after=()=>{};f.current=true;const next=await f.controller.bind(descriptor);assert.deepEqual(await f.controller.runScripts(next,['globalThis.marker=2']),{applied:0,failed:0,skipped:true});assert.equal(f.mainWorld.marker,undefined,'A canceled initialization attempt is never replayed automatically');await f.controller.close();assert.equal(f.fatals.length,0);
 }

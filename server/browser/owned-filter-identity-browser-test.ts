@@ -214,6 +214,35 @@ try{
   assert.equal(cross.tab.filterFrames!.scope(crossFrame),undefined);assert.equal(cross.tab.filterFrames!.scope(nestedFrame),undefined);await assert.rejects(normalHelper.documents.insertStyle(nested.binding,'body{}'),/Unknown filter document binding/);proof.actualOopNestedFrameSourceAndStyle=true;proof.removedParentRetiresNestedBindings=true;
   const sandbox=await page();await sandbox.navigate('/sandbox');let sandboxTree=await sandbox.s.send('Page.getFrameTree');proof.sandboxRootChildCount=sandboxTree.frameTree.childFrames?.length??0;proof.sandboxAttachedSessions=sandbox.tab.frames.size;let sandboxFrame=sandboxTree.frameTree.childFrames?.[0]?.frame?.id;if(!sandboxFrame){const child=[...sandbox.tab.frames.values()][0];assert(child,'Sandbox child has an actual attached session');sandboxTree=await child.send('Page.getFrameTree');sandboxFrame=sandboxTree.frameTree.frame.id;}proof.sandboxNativeFrame=sandboxTree.frameTree;proof.sandboxRegistryPage=sandbox.tab.filterFrames!.page(sandboxFrame,'Script');const sandboxBinding=await bind(sandbox,normalHelper,sandboxFrame);
   const sandboxStyle=await normalHelper.documents.insertStyle(sandboxBinding.binding,'#fixture{display:none!important}');await normalHelper.documents.completeStyle(sandboxStyle);assert.equal(await sandbox.evaluate('getComputedStyle(document.getElementById("fixture")).display',sandboxBinding.context.uniqueId),'none');proof.sandboxFrameDocumentBoundStyle=true;
+  proof.scriptInitializationLifetimes=[];
+  for(const realm of [{private:false,context:undefined,helper:normalHelper},{private:true,context:privateContext.browserContextId as string,helper:privateHelper}]){
+    const once=await page(realm.context);await once.navigate('/script-once');const frame=(await once.s.send('Page.getFrameTree')).frameTree.frame.id;
+    await once.evaluate("(()=>{const frame=document.createElement('iframe');frame.name='hydor.filter-script-initialization.v1';document.body.append(frame);globalThis[Symbol.for('hydor.filter-script-initialization.v1')]=Object.freeze({pageOnly:true});})()");
+    const history=await once.s.send('Page.getNavigationHistory'),originalEntry=history.entries[history.currentIndex];assert.equal(originalEntry.url,origin+'/script-once');
+    const a=await bind(once,realm.helper,frame),b=await bind(once,realm.helper,frame),code='globalThis.generatedFilterOnceCount=(globalThis.generatedFilterOnceCount||0)+1';
+    const concurrent=await Promise.all([realm.helper.documents.runScripts(a.binding,[code]),realm.helper.documents.runScripts(b.binding,[code])]);
+    assert.equal(await once.evaluate('window.generatedFilterOnceCount'),1,'Concurrent bindings initialize the actual document only once');
+    assert.deepEqual(concurrent.sort((x,y)=>x.applied-y.applied),[{applied:0,failed:0,skipped:true},{applied:1,failed:0}]);
+    assert.deepEqual(await once.evaluate("globalThis[Symbol.for('hydor.filter-script-initialization.v1')]"),{pageOnly:true},'Page-owned symbols and named DOM frames cannot reach isolated initialization state');
+    const lifecycle=new OwnedTabLifecycle(tab=>tab===once.tab&&!tab.closed);
+    if(realm.private)await assert.rejects(lifecycle.sleep(once.tab),/Only an open personal tab can sleep/);else{await lifecycle.sleep(once.tab);await lifecycle.wake(once.tab);}
+    const awake=await bind(once,realm.helper,frame);assert.equal(awake.document.documentId,a.document.documentId);
+    assert.deepEqual(await realm.helper.documents.runScripts(awake.binding,[code]),{applied:0,failed:0,skipped:true});assert.equal(await once.evaluate('window.generatedFilterOnceCount'),1);
+    const nextOwner={...once.tab.owner,takeovers:1,driver:'agent' as const};once.tab.reown(nextOwner);const transferred=await bind(once,realm.helper,frame);
+    assert.deepEqual(await realm.helper.documents.runScripts(transferred.binding,[code]),{applied:0,failed:0,skipped:true});assert.equal(await once.evaluate('window.generatedFilterOnceCount'),1);
+    const marker=await once.evaluate('(()=>{const d=Object.getOwnPropertyDescriptor(globalThis,Symbol.for("hydor.filter-script-initialization.v1"));return {frozen:Object.isFrozen(d.value),writable:d.writable,configurable:d.configurable,enumerable:d.enumerable};})()',transferred.context.uniqueId);
+    assert.deepEqual(marker,{frozen:true,writable:false,configurable:false,enumerable:false});
+    await once.navigate('/script-once?reload');const reloaded=await bind(once,realm.helper,frame);assert.notEqual(reloaded.document.documentId,a.document.documentId);
+    assert.deepEqual(await realm.helper.documents.runScripts(reloaded.binding,[code]),{applied:1,failed:0});assert.equal(await once.evaluate('window.generatedFilterOnceCount'),1);
+    let historyNavigationType:string|undefined;const offHistory=once.s.on('Page.frameNavigated',event=>{if(event.frame.id===frame&&event.frame.url===originalEntry.url)historyNavigationType=event.type;});
+    await once.s.send('Page.navigateToHistoryEntry',{entryId:originalEntry.id});let returned=false;
+    for(let i=0;i<200;i++){try{if(await once.evaluate('location.href')===originalEntry.url&&await once.evaluate('document.readyState')==='complete'){returned=true;break;}}catch{}await new Promise(resolve=>setTimeout(resolve,10));}offHistory();assert(returned,'Native history navigation returned to the generated page');
+    const restored=await bind(once,realm.helper,frame),sameDocument=restored.document.documentId===a.document.documentId;
+    const prior=await once.evaluate('window.generatedFilterOnceCount');assert.equal(prior,sameDocument?1:undefined);
+    assert.deepEqual(await realm.helper.documents.runScripts(restored.binding,[code]),sameDocument?{applied:0,failed:0,skipped:true}:{applied:1,failed:0});assert.equal(await once.evaluate('window.generatedFilterOnceCount'),1);
+    proof.scriptInitializationLifetimes.push({private:realm.private,concurrentBindingsOnce:true,reboundOnce:true,freezeWakeOnce:realm.private?null:true,privateSleepRefused:realm.private,ownerTransferOnce:true,reloadInitializesNewDocument:true,markerFrozenAndPageInaccessible:true,pageOwnedSymbolAndDomNamesAreSeparate:true,historyRestoredSameDocument:sameDocument,historyNavigationType});
+  }
+  assert.equal(proof.scriptInitializationLifetimes.length,2);proof.nativeDocumentScriptInitializationOnce=true;
   const scriptEngine=FiltersEngine.parse('127.0.0.1,localhost##+js(generated-probe, 50%)');
   scriptEngine.updateResources(JSON.stringify({scriptlets:[{name:'generated-probe.js',aliases:[],dependencies:[],body:'function generatedProbe(value){(globalThis.generatedFilterScriptlets??=[]).push(value);}' }],redirects:[]}), 'generated');
   const trustedScripts=cosmeticsFor(scriptEngine,{url:origin+'/early',hostname:'127.0.0.1',domain:'127.0.0.1',getBaseRules:true,getInjectionRules:true,getRulesFromHostname:true,getRulesFromDOM:false}).scripts;assert.equal(trustedScripts.length,1);
