@@ -54,7 +54,9 @@ try {
   assert(engine.status().rules > 0); assert.equal(engine.status().updating, false);
   const count = calls.length;
   offline = true;
+  const freshSnapshot = engine.engine;
   assert.equal(await engine.refresh(), true); assert.equal(calls.length, count, 'Fresh cache loads without any network call');
+  assert.equal(engine.engine === freshSnapshot, true, 'Fresh unchanged caches preserve the current engine identity');
   await engine.close(); assert.equal(engine.engine, null);assert.equal(engine.cosmetics(frame), null, 'Closed engines cannot supply page effects');
   const restart = make('main'); instances.push(restart); restart.configure(prefs);
   assert.equal(await restart.refresh(), true); assert.equal(calls.length, count, 'Serialized engine survives a process-owner restart');

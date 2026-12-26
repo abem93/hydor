@@ -40,19 +40,26 @@ async function childRun() {
     }
     res.end('<!doctype html><style>#fixture{display:block!important}</style><p id="fixture">Generated backend helper page</p>');
   });
-  let engine:Chromium|undefined, filter:OwnedAdblockEngine|undefined;
+  let engine:Chromium|undefined;
   const disconnected = () => {void Promise.resolve(engine?.close(true)).finally(()=>process.exit(1));};
   process.once('disconnect',disconnected);
   try {
     site.listen(0,'127.0.0.1');await once(site,'listening');const origin='http://127.0.0.1:'+(site.address()as import('node:net').AddressInfo).port;
-    const chrome=pickRunnableChrome('');assert(chrome,'Actual Chromium is required');engine=await Chromium.start(BROWSING_PROFILE,chrome,true);
+    const allowedLists=new Set(AD_FILTER_LISTS.flatMap(list=>list.urls));let filterDownloads=0,offlineLists=false,pauseList:(()=>void)|undefined,abortedList=false;
+    const filterOptions={dir:path.join(config.dataDir,'generated-effect-lists'),fetch:(async (url,init={})=>{
+      const address=String(url);assert(address===RESOURCES_URL||allowedLists.has(address),'Generated list responses never leave the fixed catalog');filterDownloads++;if(offlineLists)throw Error('Generated offline lists');if(pauseList){const started=pauseList;pauseList=undefined;started();await new Promise<never>((_,reject)=>init.signal!.addEventListener('abort',()=>{abortedList=true;reject(init.signal!.reason);},{once:true}));}
+      return new Response(address===RESOURCES_URL?JSON.stringify({scriptlets:[{name:'generated-host.js',aliases:[],dependencies:[],body:'function generatedHost(value){globalThis.generatedHostFilter=value;globalThis.generatedHostCount=(globalThis.generatedHostCount||0)+1;}'}],redirects:[]}):'! Expires: 4 days\n127.0.0.1,localhost##.automatic-ad\n127.0.0.1,localhost##+js(generated-host, ready50%)\n');
+    }) as typeof fetch};
+    const chrome=pickRunnableChrome('');assert(chrome,'Actual Chromium is required');await assert.rejects(Chromium.start('generated-filter-task',chrome,true,filterOptions),/requires the owned browsing host/);engine=await Chromium.start(BROWSING_PROFILE,chrome,true,filterOptions);
+    assert(await engine.refreshOwnedFilters());assert(filterDownloads>0,'The backend constructs and builds its own engine');
+    const restartMarker=path.join(engine.dir,'generated-filter-restart-marker');fs.writeFileSync(restartMarker,'generated restart state');let updateStarted!:()=>void;const updateBegan=new Promise<void>(resolve=>{updateStarted=resolve;});pauseList=updateStarted;const pendingUpdate=engine.refreshOwnedFilters(true);await updateBegan;await engine.close();assert.equal(await pendingUpdate,false);assert(abortedList,'Closing the browser aborts its pending list request');const beforeRestart=filterDownloads;offlineLists=true;engine=await Chromium.start(BROWSING_PROFILE,chrome,true,filterOptions);assert(await engine.refreshOwnedFilters());assert.equal(filterDownloads,beforeRestart,'A clean browser restart uses the matching offline cache');assert.equal(fs.readFileSync(restartMarker,'utf8'),'generated restart state');offlineLists=false;
     const host=engine,proc=host.proc as unknown as import('node:child_process').ChildProcess;
     assert(proc.spawnargs.includes('--use-mock-keychain'));assert(proc.spawnargs.includes('--password-store=basic'));assert(!proc.spawnargs.includes('--no-sandbox'));assert.equal(host.ownedZoom,true);
     const proof:Record<string,unknown>={browser:await host.cdp.send('Browser.getVersion'),generatedDataOnly:true,genuineBackendIPC:true,realKeychainUsed:false,protectedVaultAcceptance:false,applicationNetworkFilteringEnabled:false,automaticProductionConfigurationEnabled:false,documentEffectEngineConfigured:true};
     const extensions=await host.cdp.send('Extensions.getExtensions');assert.equal(extensions.extensions.length,1);assert.equal(extensions.extensions[0].id,OWNED_FILTER_HELPER_ID);assert.equal(host.ownedExtensionId(OWNED_FILTER_HELPER_ID),undefined);
     assert.equal(host.tabs.size,0,'The eagerly initialized helper is never adopted as a session tab');
-    const ownerFor=(key:string)=>{
-      const owner={key,chromium:host,takeovers:0,driver:'user',closed:false,pendingTabs:0,privateOpening:0,privateCtx:undefined as string|undefined,tabs:[] as Tab[],
+    const ownerFor=(key:string,backend:Chromium=host)=>{
+      const owner={key,chromium:backend,takeovers:0,driver:'user',closed:false,pendingTabs:0,privateOpening:0,privateCtx:undefined as string|undefined,tabs:[] as Tab[],
         policy:()=>({blockPrivate:false,allow:[],block:[],local:[]}),viewportFor:()=>({w:1000,h:700}),changed:()=>{},dialog:()=>{},newId:()=>1,forget:()=>{},opening:()=>0,
         adopt:(tab:Tab)=>owner.tabs.push(tab),tabGone:(tab:Tab)=>{owner.tabs=owner.tabs.filter(t=>t!==tab);}};
       return owner as unknown as SessionBrowser;
@@ -67,14 +74,11 @@ async function childRun() {
       for(let i=0;i<300;i++){const scope=tab.filterFrames?.scope(frame);if(scope)return scope;await pause();}
       throw new Error('The actual backend frame registry did not expose the fixed helper world');
     };
-    const allowedLists=new Set(AD_FILTER_LISTS.flatMap(list=>list.urls));
-    filter=new OwnedAdblockEngine({dir:path.join(config.dataDir,'generated-effect-lists'),fetch:async url=>{
-      const address=String(url);assert(address===RESOURCES_URL||allowedLists.has(address),'Generated list responses never leave the fixed catalog');
-      return new Response(address===RESOURCES_URL?JSON.stringify({scriptlets:[{name:'generated-host.js',aliases:[],dependencies:[],body:'function generatedHost(value){globalThis.generatedHostFilter=value;globalThis.generatedHostCount=(globalThis.generatedHostCount||0)+1;}'}],redirects:[]}):'! Expires: 4 days\n127.0.0.1,localhost##.automatic-ad\n127.0.0.1,localhost##+js(generated-host, ready50%)\n');
-    }});filter.configure({adblock:true,cookieBanners:true,adLists:[]});assert(await filter.refresh());await host.configureOwnedEffects(filter);
+    const foreignEngine=new OwnedAdblockEngine({dir:path.join(config.dataDir,'generated-foreign-filter')});await assert.rejects(host.configureOwnedEffects(foreignEngine),/unavailable/);await foreignEngine.close();proof.foreignEngineOverrideRefused=true;
+    assert(host.ownedFilterStatus()!.ids.includes('easylist-cookies'));setBrowsingPrefs(db,{cookieBanners:false});assert(await host.refreshOwnedFilters());assert(!host.ownedFilterStatus()!.ids.includes('easylist-cookies'));setBrowsingPrefs(db,{cookieBanners:true});assert(await host.refreshOwnedFilters());assert(host.ownedFilterStatus()!.ids.includes('easylist-cookies'));proof.managedListSelectionFollowsPrefs=true;proof.backendOwnsFilterEngine=true;proof.privateStartupOptionUsed=true;proof.nativeBrowserRestartUsesOfflineCache=true;proof.pendingRefreshAbortedOnClose=true;proof.gracefulRestartPreservesProfile=true;proof.otherProfileStartupRefused=true;
     const automaticOwner=ownerFor(BROWSING_KEY),automatic=await host.newTab(automaticOwner,undefined);await loaded(automatic,'/automatic');await host.settleOwnedEffects(automatic);
     assert.deepEqual(await automatic.evaluateMain('window.generatedEarlyAutomatic'),{marker:'ready50%',style:'none'});assert.equal(await automatic.evaluateMain('window.generatedAfterDebugger'),true);
-    assert.equal(await automatic.evaluateMain('window.generatedHostCount'),1);await host.sleepTab(automatic);await host.wakeTab(automaticOwner,automatic);await host.settleOwnedEffects(automatic);
+    assert.equal(await automatic.evaluateMain('window.generatedHostCount'),1);const beforeForce=filterDownloads;assert(await host.refreshOwnedFilters(true));assert(filterDownloads>beforeForce);assert.equal(await automatic.evaluateMain('window.generatedHostCount'),1);proof.forcedListRefreshDoesNotReplayScripts=true;await host.sleepTab(automatic);await host.wakeTab(automaticOwner,automatic);await host.settleOwnedEffects(automatic);
     assert.equal(await automatic.evaluateMain('window.generatedHostCount'),1);assert.equal(await automatic.evaluate('getComputedStyle(document.querySelector(".automatic-ad")).display'),'none');
     proof.automaticDocumentStartEffects=true;proof.automaticNormalWakeRestoresStylesWithoutScriptReplay=true;proof.pageDebuggerStatementDoesNotStall=true;
     await host.closeTab(automatic);assert(!host.closed);assert.equal(host.tabs.size,0);
@@ -93,13 +97,13 @@ async function childRun() {
     for(const privateMode of [false,true]){
       const owner=ownerFor(BROWSING_KEY),ctx=privateMode?await host.privateContext(owner):undefined,tab=await host.newTab(owner,ctx);await loaded(tab,'/automatic-cross');await host.settleOwnedEffects(tab);
       let policyStage=0;const check=async(expected:string)=>{const stage=++policyStage,scopes=tab.filterFrames!.scopes();assert.equal(scopes.length,3,'Policy checks retain all native frames');for(const scope of scopes){const result=await scope.session.send('Runtime.evaluate',{uniqueContextId:scope.mainWorld!.uniqueId,expression:'({style:getComputedStyle(document.querySelector(".automatic-ad")).display,count:window.generatedHostCount})',returnByValue:true});assert.deepEqual(result.result.value,{style:expected,count:1},JSON.stringify({privateMode,stage,frame:scope.context.frameId}));}};
-      setBrowsingPrefs(db,{adblock:false});await host.refreshOwnedEffects();await check('block');
-      setBrowsingPrefs(db,{adblock:true,allowAds:['127.0.0.1']});await host.refreshOwnedEffects();await check('block');
+      setBrowsingPrefs(db,{adblock:false});await host.refreshOwnedFilters();await check('block');
+      setBrowsingPrefs(db,{adblock:true,allowAds:['127.0.0.1']});await host.refreshOwnedFilters();await check('block');
       const allowedTab=await host.newTab(owner,ctx);await loaded(allowedTab,'/automatic');await host.settleOwnedEffects(allowedTab);assert.equal(await allowedTab.evaluateMain('window.generatedHostCount'),undefined);assert.equal(await allowedTab.evaluate('getComputedStyle(document.querySelector(".automatic-ad")).display'),'block');await host.closeTab(allowedTab);
-      setBrowsingPrefs(db,{allowAds:['localhost']});await host.refreshOwnedEffects();await check('none');
-      setBrowsingPrefs(db,{allowAds:[]});await host.refreshOwnedEffects();await check('none');
-      setBrowsingPrefs(db,{allowAds:['127.0.0.1']});const allowing=host.refreshOwnedEffects();setBrowsingPrefs(db,{allowAds:[]});const blocking=host.refreshOwnedEffects();await Promise.all([allowing,blocking]);await check('none');
-      if(!ctx){await host.sleepTab(tab);setBrowsingPrefs(db,{adblock:false});await host.refreshOwnedEffects();await host.wakeTab(owner,tab);await host.settleOwnedEffects(tab);await check('block');setBrowsingPrefs(db,{adblock:true});await host.refreshOwnedEffects();await check('none');}
+      setBrowsingPrefs(db,{allowAds:['localhost']});await host.refreshOwnedFilters();await check('none');
+      setBrowsingPrefs(db,{allowAds:[]});await host.refreshOwnedFilters();await check('none');
+      setBrowsingPrefs(db,{allowAds:['127.0.0.1']});const allowing=host.refreshOwnedFilters();setBrowsingPrefs(db,{allowAds:[]});const blocking=host.refreshOwnedFilters();await Promise.all([allowing,blocking]);await check('none');
+      if(!ctx){await host.sleepTab(tab);setBrowsingPrefs(db,{adblock:false});await host.refreshOwnedFilters();await host.wakeTab(owner,tab);await host.settleOwnedEffects(tab);await check('block');setBrowsingPrefs(db,{adblock:true});await host.refreshOwnedFilters();await check('none');}
       policyCases.push({private:privateMode,disableRemovesStyles:true,topSiteAllowanceCoversCrossOriginFrames:true,allowedNewDocumentHasNoScriptEffect:true,childHostAllowanceDoesNotExemptTopSite:true,reenableDoesNotReplayScripts:true,rapidChangesUseLatestPolicy:true,frozenPolicyChange:!privateMode});
       if(ctx){owner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(tab);assert(!host.closed);
     }
@@ -147,9 +151,11 @@ async function childRun() {
     }) as typeof host.cdp.send;
     await host.disposeContext(failureContext);assert(injected);assert(host.closed);assert.throws(()=>process.kill(proc.pid!,0),{code:'ESRCH'});assert.equal(fs.readFileSync(marker,'utf8'),'generated persistent profile');
     proof.nativeDisposalFaultInjected=true;proof.faultWaitsForOwnedBrowserExit=true;proof.persistentProfilePreserved=true;
+    await host.close();const afterClose=filterDownloads;assert.equal(await host.refreshOwnedFilters(),false);assert.equal(filterDownloads,afterClose);proof.closedHostRejectsLaterFilterRefresh=true;
+
     await new Promise<void>((resolve,reject)=>process.send!({kind:'filter-host-proof',proof},error=>error?reject(error):resolve()));
   } finally {
-    await engine?.close();await filter?.close();site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));db.close();process.removeListener('disconnect',disconnected);
+    await engine?.close();site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));db.close();process.removeListener('disconnect',disconnected);
   }
 }
 if(process.env.HYDOR_TEST_FILTER_HOST_CHILD==='1') {

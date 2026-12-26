@@ -1,5 +1,6 @@
 import {Request} from '@ghostery/adblocker';
-import {OwnedAdblockEngine} from './owned-adblock-engine.ts';
+import {OwnedAdblockEngine, type OwnedAdblockOptions} from './owned-adblock-engine.ts';
+import {OwnedFilterLifecycle} from './owned-filter-lifecycle.ts';
 import {OwnedFilterEffects, type FilterEffectPlan} from './owned-filter-effects.ts';
 import {createFilterPartition, type FilterPartition} from './owned-filter-partition.ts';
 import {OwnedFilterHelpers} from './owned-filter-helpers.ts';
@@ -109,6 +110,9 @@ export class Chromium {
   private resourceTargets?: OwnedResourceTargets;
   private filterHelpers?: OwnedFilterHelpers;
   private filterEffectEngine?: OwnedAdblockEngine;
+  private filterLifecycle?: OwnedFilterLifecycle;
+  private filterStopped: Promise<void> = Promise.resolve();
+  private filterStopping = false;
   private filterEffectTabs = new Map<Tab, OwnedFilterEffects>();
   private filterEffectPolicy?: {source: OwnedAdblockEngine; engine: object | null; signature: string};
   private filterEffectRefresh: Promise<void> = Promise.resolve();
@@ -175,9 +179,21 @@ export class Chromium {
     if (!current() || (tab.incognito && owner.privateCtx !== context)) throw new HttpError(409, 'The browser filter context changed');
     return documents;
   }
+  /** Private startup option until all filtering adapters pass release acceptance. */
+  startOwnedFilters(options: OwnedAdblockOptions): Promise<boolean> {
+    if (!this.ownedZoom || !this.filterHelpers || !deps || this.closed || this.filterClosing || this.filterLifecycle) throw new HttpError(409, 'The owned browser filter lifecycle is unavailable');
+    this.filterLifecycle = new OwnedFilterLifecycle(options, () => browsingPrefs(deps!.db), source => this.closed || this.filterClosing ? Promise.resolve() : this.configureOwnedEffects(source));
+    return this.filterLifecycle.refresh();
+  }
+  ownedFilterStatus() {return this.filterLifecycle?.source.status();}
+  async refreshOwnedFilters(force = false): Promise<boolean> {
+    if (this.closed || this.filterClosing) return false;
+    if (this.filterLifecycle) return this.filterLifecycle.refresh(force);
+    await this.refreshOwnedEffects();return false;
+  }
   /** Internal engine injection; normal settings/list lifecycle owns the engine, never a page or route. */
   async configureOwnedEffects(source: OwnedAdblockEngine): Promise<void> {
-    if (!this.ownedZoom || !this.filterHelpers || this.closed || this.filterClosing || !(source instanceof OwnedAdblockEngine)) throw new HttpError(409, 'The owned browser is unavailable');
+    if (!this.ownedZoom || !this.filterHelpers || this.closed || this.filterClosing || !(source instanceof OwnedAdblockEngine) || this.filterLifecycle && this.filterLifecycle.source !== source) throw new HttpError(409, 'The owned browser is unavailable');
     this.filterEffectEngine = source;
     await this.refreshOwnedEffects();
   }
@@ -252,10 +268,11 @@ export class Chromium {
     proc.on('exit', () => this.gone());
   }
 
-  static async start(profile: string, chrome: ChromeInfo, headless: boolean): Promise<Chromium> {
+  static async start(profile: string, chrome: ChromeInfo, headless: boolean, filterOptions?: OwnedAdblockOptions): Promise<Chromium> {
     // The desktop app's own browser keeps its profiles itself (in its own folder): no folder here.
     const own = chrome.path === DESKTOP_CHROME;
     const personal = profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri';
+    if (filterOptions && (!personal || own || chrome.shell || !deps || process.connected !== true || process.env.HYDOR_OWNED_BROWSER !== 'streamed')) throw new HttpError(409, 'Filter startup requires the owned browsing host');
     const managedTask = !!profile&&profile!==BROWSING_PROFILE&&!!deps&&process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&(process.env.HYDOR_OWNED_BROWSER==='streamed'||nativeVaultHost)&&process.connected===true;
     const reviewedTask = managedTask&&!chrome.shell;
     if(managedTask&&own)throw new Error('Tauri task profiles require an owned Chromium executable');
@@ -315,6 +332,7 @@ export class Chromium {
     const c = (self = new Chromium(profile, chrome, dir, proc, cdp, proxy, null, stopped, headless));
     try {
       await c.init();
+      if (filterOptions && !c.ownedZoom) throw new Error('Filter startup requires the owned browsing host');
       if((personal||reviewedTask)&&deps&&process.connected===true){
         c.extensionScope=reviewedTask?'agents':'browsing';
         const filterResource=c.ownedZoom?bundledFilterHelper():undefined;
@@ -331,6 +349,7 @@ export class Chromium {
             fatal:()=>c.gone(),
           });
           await c.filterHelpers.open();
+          if (filterOptions) void c.startOwnedFilters(filterOptions).catch(() => {void c.close(true).catch(() => {});});
         }
       }
     } catch (e) {
@@ -785,6 +804,7 @@ export class Chromium {
     if(this.closed&&!force&&!this.closing){
       await this.stopped;
       await this.profileRemoved;
+      await this.filterStopped;
       return;
     }
     if(force){
@@ -795,6 +815,7 @@ export class Chromium {
     if(!this.closing)this.closing=(async()=>{
       if(!this.closed){
         this.filterClosing = true;
+        this.stopOwnedFilters();
         try {await Promise.all([...this.filterEffectTabs.values()].map(effects => effects.settle()));} catch {this.gone();}
         if (!this.closed) {
           for (const effects of this.filterEffectTabs.values()) effects.shutdown();
@@ -812,14 +833,22 @@ export class Chromium {
       this.gone();
       await this.stopped;
       await this.profileRemoved;
+      await this.filterStopped;
     })();
     await this.closing;
+  }
+
+  private stopOwnedFilters() {
+    if (!this.filterLifecycle || this.filterStopping) return;
+    this.filterStopping = true;this.filterStopped = this.filterLifecycle.close();
+    void this.filterStopped.catch(error => console.error('[browser] filter shutdown:', error instanceof Error ? error.message : 'failed'));
   }
 
   gone() {
     if (this.closed) return;
     this.closed = true;
     this.requests.close();
+    if (this.filterLifecycle) this.stopOwnedFilters();
     for (const effects of this.filterEffectTabs.values()) effects.shutdown();this.filterEffectTabs.clear();
     this.filterHelpers?.shutdown();
     this.filterPartitions?.clear();

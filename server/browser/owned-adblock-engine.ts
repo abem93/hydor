@@ -163,7 +163,7 @@ export class OwnedAdblockEngine {
     this.fetchController = new AbortController(); this.downloaded = 0; this.updating = true; this.error = '';
     const lists = this.lists.map(l => ({...l, urls: [...l.urls]})), ids = lists.map(l => l.id);
     try {
-      if (!force && lists.every(l => !this.store.due(l.id)) && !this.store.resources.due() && this.readCache(this.key(lists), ids)) return true;
+      if (!force && lists.every(l => !this.store.due(l.id)) && !this.store.resources.due() && (this.snapshot?.key === this.key(lists) || this.readCache(this.key(lists), ids))) return true;
       const fetched = await this.store.sync(lists, {force});
       if (fetched.failed.length) this.error = 'Some filter lists could not be updated';
       if (!this.valid(generation)) return false;
