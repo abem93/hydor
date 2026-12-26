@@ -1,0 +1,202 @@
+{
+  "sourceCommit": "cc5ff3ef3de6b47c3486288b735a0042c80a6856",
+  "status": "tracked-source-inventory-and-bounded-offline-secret-review-complete",
+  "archive": "/Users/abrahammejia/Hydor/tauri-review-builds/upstream-0.162/source-audit-cc5ff3ef",
+  "inventory": {
+    "trackedFiles": 7822,
+    "bytesRead": 244311864,
+    "classification": {
+      "text": 6963,
+      "binary": 859
+    },
+    "modeCounts": {
+      "100644": 7778,
+      "100755": 44
+    },
+    "allBytesMatchIndexedBlobs": true,
+    "symlinks": 0,
+    "submodules": 0,
+    "unmergedEntries": 0,
+    "lexicalIndicatorRows": 1950,
+    "lexicalCategoryCounts": {
+      "filesystem-mutation": 963,
+      "network-request-or-listener": 396,
+      "shell-or-process": 442,
+      "permission-or-secret-boundary": 45,
+      "native-command-boundary": 9,
+      "dynamic-evaluation": 95
+    },
+    "sourceCleanBeforeAndAfter": true
+  },
+  "lockfiles": [
+    {
+      "path": "package-lock.json",
+      "sha256": "2837ee67ed5ab9eea83bd2425c1744ddb311badd04295c46297ade99f4fe6c54",
+      "packageEntries": 714,
+      "resolvedHosts": {
+        "registry.npmjs.org": 707
+      },
+      "resolvedURLsWithUserInfo": [],
+      "installScriptPackages": [
+        {
+          "package": "node_modules/better-sqlite3",
+          "version": "13.0.3"
+        },
+        {
+          "package": "node_modules/cbor-extract",
+          "version": "2.2.3"
+        },
+        {
+          "package": "node_modules/esbuild",
+          "version": "0.28.2"
+        },
+        {
+          "package": "node_modules/fsevents",
+          "version": "2.3.3"
+        },
+        {
+          "package": "node_modules/node-pty",
+          "version": "1.1.0"
+        },
+        {
+          "package": "node_modules/protobufjs",
+          "version": "7.6.6"
+        },
+        {
+          "package": "node_modules/zeromq",
+          "version": "6.8.0"
+        }
+      ]
+    },
+    {
+      "path": "desktop/package-lock.json",
+      "sha256": "91dfa32138da5dd5bb02cccf1324240aea3f4993a4807d835d664935e2f4b434",
+      "packageEntries": 268,
+      "resolvedHosts": {
+        "registry.npmjs.org": 267
+      },
+      "resolvedURLsWithUserInfo": [],
+      "installScriptPackages": [
+        {
+          "package": "node_modules/electron-winstaller",
+          "version": "5.4.0"
+        }
+      ]
+    }
+  ],
+  "dependencyLocksManifestsAndLicenseUnchangedSince": "7fff02e6b992012ccb1a4fa5358db993f063fceb",
+  "scanner": {
+    "version": "8.30.1",
+    "sha256": "00e91bbe655bd7c47753e8cfe61cb76ea1a5d7e7702fe161ee40102b46b3823b",
+    "syntheticCalibration": {
+      "detected": true,
+      "scannerReportRedacted": true,
+      "scannerDiagnosticsRedacted": true,
+      "exportPipelineUsesFixedMetadataFieldsOnly": true
+    },
+    "snapshotCandidates": 43,
+    "historyCandidates": 45,
+    "reachableCommits": 3414,
+    "assessmentCounts": [
+      {
+        "mode": "history",
+        "assessment": "prior-reviewed-source-candidate",
+        "count": 20
+      },
+      {
+        "mode": "history",
+        "assessment": "public-extension-identity-metadata",
+        "count": 1
+      },
+      {
+        "mode": "history",
+        "assessment": "source-provenance-digest-candidate",
+        "count": 24
+      },
+      {
+        "mode": "snapshot",
+        "assessment": "prior-reviewed-source-candidate",
+        "count": 19
+      },
+      {
+        "mode": "snapshot",
+        "assessment": "public-extension-identity-metadata",
+        "count": 1
+      },
+      {
+        "mode": "snapshot",
+        "assessment": "source-provenance-digest-candidate",
+        "count": 23
+      }
+    ],
+    "allCandidatesAccountedFor": true,
+    "newlyEstablishedCredentialExposure": false,
+    "publicIdentityReview": {
+      "currentAndHistoryRows": 2,
+      "parsedAsPublicSPKI": true,
+      "privateCredential": false,
+      "derSha256": "e439a503b9f1b7b1088955e6429a19917e51e09db2ea79e1833899fd33d55662",
+      "providerCredentialValidityChecked": false
+    },
+    "guideDigestReview": {
+      "sourcePath": "docs/guide/90-api.md",
+      "matchedCommittedRevision": "721f5d5d57c809e1e9f4e75d2ceb5631402718c3",
+      "committedRevisionsCompared": 559,
+      "matchedValuesExported": false
+    },
+    "providerCredentialValidityChecked": false,
+    "matchedValuesExported": false,
+    "nonzeroFindingExitCodesRetained": true,
+    "inlineAllowCommentsDisabled": true,
+    "sourceIgnoreDisabled": true,
+    "defaultRuleAllowlistsActive": true,
+    "maxTargetMegabytes": 64,
+    "maxDecodeDepth": 5,
+    "archiveTraversal": false
+  },
+  "isolation": {
+    "noAuditedRepositoryScriptsExecuted": true,
+    "dependencyAndBuildTreesExcluded": true,
+    "noRealDataProfilesOrKeychainRead": true,
+    "noNetworkOrRegistryUploads": true,
+    "noPackagesInstalled": true,
+    "guestUserId": 1000,
+    "hostFilesystemMounts": false,
+    "ipDefaultRouteAbsent": true,
+    "cgroupReadOnly": true,
+    "driverRestored": true,
+    "ownedVMStopped": true
+  },
+  "scopeLimits": [
+    "Byte identity, selected lexical indicators and default secret rules do not prove semantic or malware safety.",
+    "Binary files were read and hashed; nested archive contents and binary behavior were not analyzed.",
+    "Existing dependencies and lifecycle hooks are not cleared merely because lockfiles are unchanged; current advisory review remains separate.",
+    "The browser cleanup proposal still requires explicit approval, and native/physical/provider/recovery/backup/fresh-idle handoff gates remain open."
+  ],
+  "semanticSafetyCleared": false,
+  "readyToInstall": false,
+  "applicationCleanupChanged": false,
+  "cleanupApprovalGateBypassed": false,
+  "evidenceSha256": {
+    "scanner-prior-state.json": "e9ee00265cc0c30830441f1b71610bb11b9ca3605182fa44d52a24982136c7cc",
+    "scanner-guest.py": "708d7117efb3d5a8f242d63343e494a1d9475377f67603e676cbd0ae4767d38b",
+    "inventory-driver.py": "c90a03a0b3d8ddab5e8c3ff5eb4b6344a73c32ca3f18418ae18a1dac186a073b",
+    "scanner-source-stage.log": "6467af65a791f014033565a0a1ca27cc3ffeecdd0a707c797581734f77e3c4be",
+    "triage-first-pass.py": "d9e0416be0712e90e9c5f166614e0e3a61790a904ae92dedd7e0cf31468a08c4",
+    "inventory-dependency-metadata.json": "39dcc1c30cee261826f8fa8abc1667be92441afcb6ba744cb97da7503f9910d9",
+    "scanner-stop.log": "bb11e4ca080f51200cadcea35ccddad14e88d8a0c63523256d06dc2af88074f8",
+    "scanner-proof.json": "e142f27aaaddea717eaf25e232338f524eb2a4b581eb0a882c6bf490e28db593",
+    "inventory-changes-since-initial-release.txt": "063c8f61d09871f283cd11b8f7845b0949bda1cca2e540f52c5ada5a0abbf5a1",
+    "scanner-candidate-assessment.json": "21d145cf612f80bf8ea8d223f8fec2d5bc85a5f9a0a963ffec46f1c951c2accb",
+    "scanner-stage.py": "e0f163662f556251e740d62b5477d1ba34e82a63227617273b8a715856e85a24",
+    "inventory-lexical-indicators.json": "8c2fdc66a7066a0c5607b6bd4b6c9519603441d406053ff016f916d604fbc7da",
+    "scanner-host.py": "f9fe379376666f0af4746b77a4c4f1617c80b0cebf7b24404f77861032e1da69",
+    "scanner-run.log": "2dba10ea3d447db070e10b150f1772d5c7c7496e60af264c170e3cc499e16994",
+    "scanner-containment.log": "d9d7b85d1ed8311de6ff5254bd804b1bf75e7a379ff423bb5787336215e6dbb3",
+    "triage-completion.py": "ae171dcb981566ada134ba04bc2444f7e227cd0bbc1091789d1338502560e36f",
+    "scanner-sanitized-guest-proof.json": "ac99b23d7201da9c5905fbcf4885b550119a78964aa69b230081ab0270cabbb4",
+    "inventory-proof.json": "699cb195abee215a08640bb51e0d5b2c1dc7d100edb4bca22ca9310f67af3e7a",
+    "inventory-file-manifest.json": "8886c9d857c06c446a15648fd3024986cfe065abf00af1a60c5e8558635b51a1",
+    "scanner-start.log": "53237c7ea6afef0029f6bbdc985ee99fcf0af8c73d29b70b24e76ac4dd64f64b"
+  }
+}

@@ -6,6 +6,9 @@ The installed application is a build output. An upstream desktop update can repl
 
 ## Current source and channels
 
+The tracked-source audit now covers immutable source `cc5ff3ef3`: all 7,822 files (244,311,864 bytes) were read and matched to indexed Git blobs. The calibrated offline scanner reported 43 snapshot and 45 history candidates. All are accounted for as unchanged reviewed code/test blocks, immutable prior findings, public extension identity metadata or independently verified source digests. No newly established credential exposure was found in this bounded review; no provider credential validity was tested and no matched values were exported. Root/desktop/native dependency locks and manifests plus the license are unchanged since the prior checkpoint. This is not semantic, binary, dependency-advisory or installation clearance. The QA driver was restored, the VM stopped and the cleanup approval gate remains intact. See [current source-audit scope](audits/current-source-audit-cc5ff3ef.json).
+
+
 The latest isolated response capture confirms three explicit nonce refusals, not a hidden native exception. The separate stylesheet failure now has matching native renderer-crash events for its exact captured session and target. No cleanup behavior or production permission was changed. Automatic review rejected a proposed cleanup change under the supplied three-failed-fixes stop rule; [the bounded proposal](audits/renderer-crash-cleanup-proposal.md) awaits explicit approval. See [verified native evidence](audits/native-renderer-crash-evidence.json).
 
 
