@@ -1,5 +1,12 @@
 # Development
 
+### Owned filter worker recovery source checkpoint
+
+The private owned-filter path now detects real worker replacement, restores current normal/private document observers with fresh tokens, and fences replies from older worker runs. A native monitor resumes only the fixed worker after checking its URL, type and exact browser context; it also handles a restarted private worker that reuses its inspector target. Retirement drains temporary attachments, and terminal shutdown issues no late commands. Expired feature requests retry their original values; stale replies do not close a healthy browser.
+
+Generated native checks confirm normal/private stops and recovery without document reload or scriptlet replay, including genuine feature acknowledgements held across restart. Two further cases use the real 20-second expiry and observe fresh request sequences for the same features. Protocol checks cover foreign-context refusal, duplicate-start coalescing, retirement, terminal silence and failed-resume cleanup. These checks do not clear backlog/large-page performance, all target-loss/ownership transitions, ordinary filtering activation, current packaged/Linux/physical/provider/iPad acceptance, or human recovery/backup/fresh-idle handoff. No installed app, user data, connections, Keychain or reviews changed. See [worker recovery evidence](audits/owned-filter-worker-recovery.json).
+
+
 ### Owned filtering controls source checkpoint
 
 The owned Tauri window now connects the existing shield, page counts, statistics, reset and manual list update through four fixed operations on its private backend pipe. Requests are restricted to the owned local Browser or Settings page and current backend generation; per-page reads also require a live personal tab under user control. Shared, forwarded, foreign, agent-driven and headless contexts do not gain these controls. No HTTP route or Electron native page-view capability was added.

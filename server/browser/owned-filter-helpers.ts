@@ -1,4 +1,6 @@
 import {isFilterPartition, type FilterPartition} from './owned-filter-partition.ts';
+import {OwnedFilterWorkers} from './owned-filter-workers.ts';
+import type {Cdp} from './cdp.ts';
 import {OwnedFilterDocuments} from './owned-filter-documents.ts';
 import {verifyFilterHelper, type FilterHelperResource} from './owned-filter-resource.ts';
 import type {OwnedResourceTargets, ResourceContext} from './owned-resource-targets.ts';
@@ -12,6 +14,7 @@ interface Helper {
   target?: ResourceTarget;
   offClose?: () => void;
   cleaning?: Promise<void>;
+  workers?:OwnedFilterWorkers;
 }
 interface HelperOptions {
   current(): boolean;
@@ -19,6 +22,7 @@ interface HelperOptions {
   disposeContext(id: string): Promise<void>;
   fatal(error: Error): void;
   now?: () => number;
+  workers?:Pick<Cdp,'send'>;
 }
 /** Owns the fixed helper's normal/private leases. Context IDs come only from this host's native allocations. */
 export class OwnedFilterHelpers {
@@ -49,6 +53,7 @@ export class OwnedFilterHelpers {
   private clean(helper: Helper): Promise<void> {
     helper.accepting = false;helper.offClose?.();helper.offClose = undefined;
     return helper.cleaning ??= (async () => {
+      await helper.workers?.close();helper.workers=undefined;
       if (helper.documents) await helper.documents.close();
       else await helper.target?.close();
       helper.documents = undefined;helper.target = undefined;
@@ -80,6 +85,7 @@ export class OwnedFilterHelpers {
           if (!result.exceptionDetails && result.result?.value === true) break;
           await new Promise(resolve => setTimeout(resolve, 10));
         }
+        if(this.options.workers)helper.workers=await OwnedFilterWorkers.start(target,this.options.workers,this.resource.id,id,()=>!this.closed&&helper.accepting&&this.options.current(),error=>this.stop(error));
         helper.documents = new OwnedFilterDocuments(this.resource.id, !!helper.context, target, error => this.stop(error), helper.partition);
         this.check(helper);return helper.documents;
       } catch (error) {
@@ -127,7 +133,7 @@ export class OwnedFilterHelpers {
   shutdown() {
     if (this.terminal) return;this.closed = true;this.terminal = true;
     for (const helper of [this.normal, ...this.contexts.values()]) {
-      helper.accepting = false;helper.offClose?.();helper.offClose = undefined;helper.documents?.shutdown();helper.documents = undefined;helper.target = undefined;
+      helper.accepting = false;helper.offClose?.();helper.offClose = undefined;helper.workers?.shutdown();helper.workers=undefined;helper.documents?.shutdown();helper.documents = undefined;helper.target = undefined;
     }
     this.contexts.clear();this.disposals.clear();
   }

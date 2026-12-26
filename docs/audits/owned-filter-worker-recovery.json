@@ -1,0 +1,150 @@
+{
+  "status": "worker-restart-and-real-expiry-source-verified-not-install-ready",
+  "parentCommit": "92d3bf82a990dbfe3770a6419685a471b4f2e2d8",
+  "sourceHashes": {
+    "desktop/filter-helper/worker.js": "a7682dc6e8333ef4a3c8aa37e40adf59766325fc3b5596dea3463a35f93ad23b",
+    "server/browser/owned-filter-documents.ts": "f21fa042eb6a9a33fe4a9c5e66dd78c8a9f7a1a8c117a4ac15ef4520a69212c0",
+    "server/browser/owned-filter-feature-helper-test.ts": "8f8de703e9b98ab18cbf57a12ff9ea304e75e06f2dd4855331b5ae304861a011",
+    "server/browser/owned-filter-helper-test.ts": "20361fbec845b66ebc580fc11e881b582536a1b82a5ac1503dfeda959aa217f7",
+    "server/browser/owned-filter-helpers.ts": "59d113210826954eae9d4baebd5a115cd6a76d893757e3376729ca47cfad2796",
+    "server/browser/owned-filter-host-browser-test.ts": "328f909676cfa58cff58221dfa752738950e3bb05fc917bf2cdc8a479eba35fa",
+    "server/browser/owned-filter-resource.ts": "9e32a1ad681ff72ab2bde033f88c4f59c8f71464d2b9c64796c85654fc503b61",
+    "server/browser/owned-filter-workers-test.ts": "53c72dc54191567946d65c6160ef80c8a8a7bc3584a9a63fab2e1e71232b8e68",
+    "server/browser/owned-filter-workers.ts": "1e9b9fb08a0462e406cf22b65d76e05bc5e9dd686670f65dc8eaae362d2e5d63",
+    "server/browser/session.ts": "68a4115d4f3daf007cc4988c7c00528ef618bfcb1a6e9fd607f0f3f2e7da9b89"
+  },
+  "architecture": {
+    "workerIdentity": "Random per-worker-run identity is supplied only by the authenticated helper; each recovery uses fresh runtime tokens under the same attested document.",
+    "retirement": "Previous and replacement tokens remain tracked until the native installation acknowledgement; cleanup repeats after any in-flight startup.",
+    "privateRestart": "A fixed native worker monitor checks helper and worker URL/type/context before temporary attachment and debugger resume. Duplicate start signals coalesce; retired owners cannot resume and terminal hosts send no late commands.",
+    "expiry": "Real expiry returns an explicit retry, preserving values. Late consumed/expired replies and older-run replies are distinguished from unknown failures.",
+    "bounds": {
+      "runtimeRowsPerSplitContext": 2048,
+      "featureRequestsPerSplitContext": 64,
+      "workerResumesPerHelper": 4,
+      "featureExpiryMs": 20000,
+      "nativeMessageDeadlineMs": 5000
+    },
+    "newPublicRoutes": false,
+    "newExtensionPermissions": false,
+    "scriptletsReplayed": false
+  },
+  "verification": {
+    "types": true,
+    "selectedScripts": 124,
+    "fullCheckLog": "/tmp/hydor-check-8brt1f26/run.log",
+    "fullCheckSha256": "a552b1bebf768d24eb1e4cb9b0f74e7086150bd40b91143e7ac2fd9f99f0966c",
+    "nativeProof": "/tmp/hydor-check-8brt1f26/tmp/hydor-filter-host-proof-bmKr4w/proof.json",
+    "nativeProofSha256": "33f7b01acd15a273fd8b24cd7712d20f7e624dbeb6d4ad0d69845c2cda161045",
+    "nativeWorkerRestartCases": [
+      {
+        "privateMode": false,
+        "heldOriginalNativeFeatureReply": false,
+        "nativeWorkerStopped": true,
+        "nativeWorkerIncarnationChanged": true,
+        "sameDocument": true,
+        "newGenericRulesRecovered": true,
+        "scriptletsNotReplayed": true
+      },
+      {
+        "privateMode": false,
+        "heldOriginalNativeFeatureReply": true,
+        "nativeWorkerStopped": true,
+        "nativeWorkerIncarnationChanged": true,
+        "sameDocument": true,
+        "newGenericRulesRecovered": true,
+        "scriptletsNotReplayed": true
+      },
+      {
+        "privateMode": true,
+        "heldOriginalNativeFeatureReply": false,
+        "nativeWorkerStopped": true,
+        "nativeWorkerIncarnationChanged": true,
+        "sameDocument": true,
+        "newGenericRulesRecovered": true,
+        "scriptletsNotReplayed": true
+      },
+      {
+        "privateMode": true,
+        "heldOriginalNativeFeatureReply": true,
+        "nativeWorkerStopped": true,
+        "nativeWorkerIncarnationChanged": true,
+        "sameDocument": true,
+        "newGenericRulesRecovered": true,
+        "scriptletsNotReplayed": true
+      }
+    ],
+    "nativeExpiredFeatureCases": [
+      {
+        "privateMode": false,
+        "originalNativeJobHeldPastRealTwentySecondExpiry": true,
+        "oldReplyAcknowledgedExpired": true,
+        "genuineRetrySequenceObserved": true,
+        "retriedFeaturesFiltered": true,
+        "scriptletsNotReplayed": true
+      },
+      {
+        "privateMode": true,
+        "originalNativeJobHeldPastRealTwentySecondExpiry": true,
+        "oldReplyAcknowledgedExpired": true,
+        "genuineRetrySequenceObserved": true,
+        "retriedFeaturesFiltered": true,
+        "scriptletsNotReplayed": true
+      }
+    ],
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.113",
+      "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.73"
+    },
+    "additionalChecksAndBuild": [
+      {
+        "command": "npm run check -- --jobs=1 server/guide/guide-test.ts server/tauri-build-test.ts server/tauri-filter-requests-test.ts server/tauri-filter-bridge-test.ts server/tauri-filter-ipc-test.ts server/tauri-browser-bridge-test.ts server/tauri-environment-test.ts",
+        "log": "/tmp/hydor-check-08kt623f/run.log",
+        "sha256": "36b407c4d40018fccbb7863908ba14e12f12521d4ece5c6726e02d2d601ac232",
+        "exit": 0
+      },
+      {
+        "command": "npm run build",
+        "log": "/tmp/hydor-check-lfpbug_3/run.log",
+        "sha256": "5db2c4dafdfc1c9bdf78314a6152ea67c24c1e784661c16d84981bf6b6e25a63",
+        "exit": 0
+      }
+    ],
+    "sourceMatchedPackagedAcceptance": false,
+    "physicalDeviceAcceptance": false
+  },
+  "retainedBeforeSignals": [
+    {
+      "log": "/tmp/hydor-check-75cpf749/run.log",
+      "finding": "Confirmed native worker stop left a new generic feature unfiltered."
+    },
+    {
+      "log": "/tmp/hydor-check-_jxnjzuf/run.log",
+      "finding": "Recovery passed the feature assertion, but the probe incorrectly required a new inspector target ID; replaced with actual stopped events and fresh worker-run identities."
+    },
+    {
+      "log": "/tmp/hydor-check-4x1vja4h/run.log",
+      "finding": "Native trace proved a restarted private worker remained starting on its reused target without a fresh attachment; the unchanged five-second take-runtime-features request timed out."
+    },
+    {
+      "log": "/tmp/hydor-check-5jff8ewb/run.log",
+      "finding": "New generated monitor mock had a generic-return typing error; corrected the fixture annotation without weakening production types."
+    }
+  ],
+  "protocolReference": "https://chromedevtools.github.io/devtools-protocol/tot/ServiceWorker/",
+  "limits": [
+    "Ordinary filtering startup remains gated.",
+    "Backlog, large-page performance and remaining root-target-loss/ownership cases remain open.",
+    "Current exact-package, Linux and physical macOS/provider/iPad/external-display acceptance remain open.",
+    "The latest accepted native review package remains f205a9192, not this source.",
+    "Installed app, real profiles/data/connections/Keychain/reviews remain untouched; human recovery/backup/fresh-idle handoff is required."
+  ],
+  "initialBroaderCheck": {
+    "log": "/tmp/hydor-check-bbdi9v5x/run.log",
+    "result": "123 of 124 passed; all native cases passed. The older VM fixture lacked Web Crypto; its environment was corrected and a fresh complete check was required."
+  },
+  "documentation": "No new user label, setting, HTTP route or guide instruction was introduced; current source/parity checkpoints are updated."
+}

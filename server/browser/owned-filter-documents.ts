@@ -37,7 +37,7 @@ export interface FilterPageProgram {
   observe: boolean;
   features(values: FrameFeatures): CosmeticResult | null;
 }
-interface PageRuntime {token: string; row: DocumentRecord; binding: FilterDocumentBinding; program: FilterPageProgram; starting: Promise<void>; retired: boolean; styles: Set<string>}
+interface PageRuntime {token: string; tokens:Set<string>; incarnation?:string; row: DocumentRecord; binding: FilterDocumentBinding; program: FilterPageProgram; starting: Promise<void>; retired: boolean; styles: Set<string>}
 interface StyleRecord {
   document: DocumentRecord;
   objectId?: string;
@@ -218,28 +218,37 @@ export class OwnedFilterDocuments {
   async startPageRuntime(binding: FilterDocumentBinding, program: FilterPageProgram): Promise<void> {
     const row=this.documents.get(binding);if(!row)throw Error('Unknown filter document binding');this.check(row);
     if(row.runtime)throw Error('The page filter runtime was already started');
-    const runtime:PageRuntime={token:randomUUID(),row,binding,program,starting:Promise.resolve(),retired:false,styles:new Set()};row.runtime=runtime;this.pageRuntimes.set(runtime.token,runtime);
-    runtime.starting=Promise.resolve().then(async()=>{
-      this.check(row);
-      const document={tabId:row.tabId,frameId:row.frameId,documentId:row.documentId,incognito:this.incognito};this.check(row);
-      const opened=await this.runtimeMessage({op:'open-runtime',runtime:runtime.token,document});if(opened?.ok!==true)throw Error('The page filter relay could not open');this.check(row);
-      const code=`function(options){
-        const expected=options.document,identity=Object.getOwnPropertyDescriptor(globalThis,'__hydorFilterFrame');
-        if(chrome.runtime.id!==options.extension||chrome.extension.inIncognitoContext!==expected.incognito||identity?.value?.nonce!==options.nonce)throw Error('Unexpected page filter document');
-        const key=Symbol.for('hydor.filter-page-runtime.v1'),descriptor=Object.getOwnPropertyDescriptor(globalThis,key);let manager=descriptor?.value;
-        if(manager){if(descriptor.writable!==false||descriptor.configurable!==false||descriptor.enumerable!==false||manager.version!==1||!Object.isFrozen(manager)||manager.nonce!==options.nonce||manager.documentId!==expected.documentId||manager.tabId!==expected.tabId)throw Error('Unexpected page filter state');}
-        else{let current;manager=Object.freeze({version:1,nonce:options.nonce,documentId:expected.documentId,tabId:expected.tabId,
-          active(token){return current?.token===token;},
-          start(token,create){if(current?.token===token)return true;current?.runtime.stop();current={token,runtime:create()};return true;},
-          stop(token){if(current?.token===token){current.runtime.stop();current=undefined;}return true;}});Object.defineProperty(globalThis,key,{value:manager});}
-        const module={exports:{}},exports=module.exports;${ownedFilterSelectors()};const selectors=module.exports;
-        return manager.start(options.token,()=>(${startFrameRuntime.toString()})({first:options.first,selectors,insertCSS(){},features:async values=>{while(manager.active(options.token)){const answer=await chrome.runtime.sendMessage({op:'runtime-features',runtime:options.token,values});if(answer?.ok===true)return answer.value;if(answer?.retry!==true)return null;await new Promise(resolve=>setTimeout(resolve,25));}return null;}}));
-      }`;
-      await this.runtimeExecution(row,code,[{document,extension:this.id,nonce:row.nonce,token:runtime.token,first:{extended:program.extended,observe:program.observe}}]);this.check(row);
-      if(!this.runtimeTimer)this.runtimeTimer=setInterval(()=>this.pollPageRuntimes(),50).unref();
-    });
+    const runtime:PageRuntime={token:randomUUID(),row,binding,program,tokens:new Set(),starting:Promise.resolve(),retired:false,styles:new Set()};runtime.tokens.add(runtime.token);row.runtime=runtime;this.pageRuntimes.set(runtime.token,runtime);
+    runtime.starting=Promise.resolve().then(()=>this.installPageRuntime(runtime));
     this.trackRuntime(runtime.starting);
     try{await runtime.starting;}catch(error){if(error instanceof RetiredFilterDocument)return;throw error;}
+  }
+  private async installPageRuntime(runtime:PageRuntime){
+    const {row,program}=runtime;
+    this.check(row);
+    const document={tabId:row.tabId,frameId:row.frameId,documentId:row.documentId,incognito:this.incognito};this.check(row);
+    const opened=await this.runtimeMessage({op:'open-runtime',runtime:runtime.token,document});if(opened?.ok!==true||typeof opened.incarnation!=='string'||!NONCE.test(opened.incarnation))throw Error('The page filter relay could not open');runtime.incarnation=opened.incarnation;this.check(row);
+    const code=`function(options){
+      const expected=options.document,identity=Object.getOwnPropertyDescriptor(globalThis,'__hydorFilterFrame');
+      if(chrome.runtime.id!==options.extension||chrome.extension.inIncognitoContext!==expected.incognito||identity?.value?.nonce!==options.nonce)throw Error('Unexpected page filter document');
+      const key=Symbol.for('hydor.filter-page-runtime.v1'),descriptor=Object.getOwnPropertyDescriptor(globalThis,key);let manager=descriptor?.value;
+      if(manager){if(descriptor.writable!==false||descriptor.configurable!==false||descriptor.enumerable!==false||manager.version!==1||!Object.isFrozen(manager)||manager.nonce!==options.nonce||manager.documentId!==expected.documentId||manager.tabId!==expected.tabId)throw Error('Unexpected page filter state');}
+      else{let current;manager=Object.freeze({version:1,nonce:options.nonce,documentId:expected.documentId,tabId:expected.tabId,
+        active(token){return current?.token===token;},
+        start(token,create){if(current?.token===token)return true;current?.runtime.stop();current={token,runtime:create()};return true;},
+        stop(token){if(current?.token===token){current.runtime.stop();current=undefined;}return true;}});Object.defineProperty(globalThis,key,{value:manager});}
+      const module={exports:{}},exports=module.exports;${ownedFilterSelectors()};const selectors=module.exports;
+      return manager.start(options.token,()=>(${startFrameRuntime.toString()})({first:options.first,selectors,insertCSS(){},features:async values=>{while(manager.active(options.token)){const answer=await chrome.runtime.sendMessage({op:'runtime-features',runtime:options.token,values});if(answer?.ok===true)return answer.value;if(answer?.retry!==true)return null;await new Promise(resolve=>setTimeout(resolve,25));}return null;}}));
+    }`;
+    await this.runtimeExecution(row,code,[{document,extension:this.id,nonce:row.nonce,token:runtime.token,first:{extended:program.extended,observe:program.observe}}]);this.check(row);
+    if(!this.runtimeTimer)this.runtimeTimer=setInterval(()=>this.pollPageRuntimes(),50).unref();
+  }
+  private async recoverPageRuntime(runtime:PageRuntime){
+    if(runtime.retired||!this.current(runtime.row))return;
+    const previous=runtime.token;this.pageRuntimes.delete(previous);
+    runtime.token=randomUUID();runtime.tokens.add(runtime.token);runtime.incarnation=undefined;this.pageRuntimes.set(runtime.token,runtime);
+    const restarting=runtime.starting.then(()=>this.installPageRuntime(runtime));runtime.starting=restarting;this.trackRuntime(restarting);
+    try{await restarting;runtime.tokens.delete(previous);}catch(error){if(!(error instanceof RetiredFilterDocument))throw error;}
   }
   private stopPageRuntime(row: DocumentRecord) {
     const runtime=row.runtime;if(!runtime)return;delete row.runtime;runtime.retired=true;this.pageRuntimes.delete(runtime.token);
@@ -247,8 +256,10 @@ export class OwnedFilterDocuments {
     if(this.terminated)return;
     const stop=async()=>{
       if(this.terminated)return;
-      const answer=await this.runtimeMessage({op:'close-runtime',runtime:runtime.token});if(typeof answer?.ok!=='boolean')throw Error('The page filter relay did not close');
-      await this.runtimeExecution(row,`function(token,nonce){const identity=Object.getOwnPropertyDescriptor(globalThis,'__hydorFilterFrame');if(identity?.value?.nonce!==nonce)throw Error('Unexpected retired filter document');const manager=Object.getOwnPropertyDescriptor(globalThis,Symbol.for('hydor.filter-page-runtime.v1'))?.value;return manager?manager.stop(token):true;}`,[runtime.token,row.nonce],true);
+      for(const token of [...runtime.tokens]){
+        const answer=await this.runtimeMessage({op:'close-runtime',runtime:token});if(typeof answer?.ok!=='boolean')throw Error('The page filter relay did not close');
+        await this.runtimeExecution(row,`function(token,nonce){const identity=Object.getOwnPropertyDescriptor(globalThis,'__hydorFilterFrame');if(identity?.value?.nonce!==nonce)throw Error('Unexpected retired filter document');const manager=Object.getOwnPropertyDescriptor(globalThis,Symbol.for('hydor.filter-page-runtime.v1'))?.value;return manager?manager.stop(token):true;}`,[token,row.nonce],true);
+      }
     };
     // Repeat after startup acknowledgement so a late install cannot survive an earlier stop.
     const stopping=(async()=>{await stop();await runtime.starting.catch(()=>{});await stop();})();this.trackRuntime(stopping);
@@ -257,7 +268,8 @@ export class OwnedFilterDocuments {
     if(this.runtimePoll||this.closed||this.halted||!this.pageRuntimes.size)return;
     const polling=(async()=>{
       const answer=await this.runtimeMessage({op:'take-runtime-features'});
-      if(answer?.ok!==true||!Array.isArray(answer.jobs)||answer.jobs.length>64)throw Error('The page filter relay returned invalid jobs');
+      if(answer?.ok!==true||typeof answer.incarnation!=='string'||!NONCE.test(answer.incarnation)||!Array.isArray(answer.jobs)||answer.jobs.length>64)throw Error('The page filter relay returned invalid jobs');
+      for(const runtime of [...this.pageRuntimes.values()])if(runtime.incarnation&&runtime.incarnation!==answer.incarnation)await this.recoverPageRuntime(runtime);
       for(const job of answer.jobs){
         const runtime=this.pageRuntimes.get(job.runtime);if(!runtime)continue;
         const row=runtime.row;let value:{extended:CosmeticResult['extended']}|null=null;
@@ -272,7 +284,8 @@ export class OwnedFilterDocuments {
           }
         }catch(error){if(!(error instanceof RetiredFilterDocument))throw error;}
         if(this.terminated)return;
-        const replied=await this.runtimeMessage({op:'reply-runtime-features',runtime:runtime.token,seq:job.seq,value});
+        const replied=await this.runtimeMessage({op:'reply-runtime-features',runtime:job.runtime,incarnation:answer.incarnation,seq:job.seq,value});
+        if(replied?.ok===false&&((replied.expired===true&&replied.incarnation===answer.incarnation)||(replied.restarted===true&&typeof replied.incarnation==='string'&&NONCE.test(replied.incarnation)&&replied.incarnation!==answer.incarnation)))continue;
         if(replied?.ok!==true&&!runtime.retired&&this.current(row))throw Error('The page filter relay did not finish');
       }
     })();

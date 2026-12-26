@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import {webcrypto} from 'node:crypto';
 import {APP_ROOT} from '../config.ts';
 
 const dir = path.join(APP_ROOT, 'desktop/filter-helper');
@@ -10,7 +11,7 @@ function fixture(incognito = false) {
   let listener: (message: unknown, sender: any, reply: (data: any) => void) => boolean;
   let now = 0;
   const id = 'a'.repeat(32);
-  vm.runInNewContext(code, {performance: {now: () => now}, chrome: {extension: {inIncognitoContext: incognito}, runtime: {id, getURL: (name: string) => 'chrome-extension://' + id + '/' + name, onMessage: {addListener(fn: typeof listener) {listener = fn;}}}}});
+  vm.runInNewContext(code, {crypto:webcrypto,performance: {now: () => now}, chrome: {extension: {inIncognitoContext: incognito}, runtime: {id, getURL: (name: string) => 'chrome-extension://' + id + '/' + name, onMessage: {addListener(fn: typeof listener) {listener = fn;}}}}});
   const send = (message: unknown, sender: any) => {let value: any;listener(message, sender, reply => {assert.equal(value, undefined);value = JSON.parse(JSON.stringify(reply));});return value;};
   const source = {id, url: 'https://generated.invalid/frame?private=not-stored', tab: {id: 4}, frameId: 7, documentId: '10000000000040008000000000000001', documentLifecycle: 'active'};
   const helper = {id, url: 'chrome-extension://' + id + '/helper.html'};

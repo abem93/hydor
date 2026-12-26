@@ -369,7 +369,7 @@ export class Chromium {
         await c.syncOwnedExtensions();
         if(filterResource){
           c.filterHelpers=new OwnedFilterHelpers(c.resourceTargets!,filterResource,{
-            current:()=>!c.closed,partition:id=>c.filterPartition(id),
+            current:()=>!c.closed,partition:id=>c.filterPartition(id),workers:c.cdp,
             disposeContext:async id=>{c.contexts.delete(id);c.filterPartitions.delete(id);await c.cdp.send('Target.disposeBrowserContext',{browserContextId:id},undefined,5000);},
             fatal:()=>c.gone(),
           });

@@ -19,8 +19,8 @@ const FILES: Record<string, {bytes: number; sha256: string}> = {
     "sha256": "78e7db1aee2b265d7b7932e371519a24b89aa75e373f0da6a2115bb78e4a201b"
   },
   "worker.js": {
-    "bytes": 6023,
-    "sha256": "b3de02ea8d40a6d1fa57a2fd5066975992760e462148ef7ffe1133deaaf97a48"
+    "bytes": 6631,
+    "sha256": "a7682dc6e8333ef4a3c8aa37e40adf59766325fc3b5596dea3463a35f93ad23b"
   }
 };
 declare const resourceBrand: unique symbol;
