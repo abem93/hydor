@@ -1,5 +1,10 @@
 # Tauri replacement acceptance gate
 
+### Internal browser-page loss verified
+
+Generated actual Chromium checks now close the exact normal and private filtering helper roots while an original feature reply is held. Each destructive case has a separate genuine backend IPC child and fresh profile. Both verify owned-process exit, stale document-capability refusal, no later filter refresh and retention of the generated persistent profile. The existing ownership guard and product code are unchanged. The first profile-reuse refusal and later assertion-wording mismatch remain recorded. This strengthens failure-path evidence for the unchanged runtime of package `c751c6f40`; it does not activate ordinary filtering or clear physical/provider/live-data handoff gates. See [root-loss evidence](../docs/audits/owned-filter-root-loss.json).
+
+
 ### Current standalone package: nine isolated checks passed
 
 Standalone package `c751c6f40` passes exact source/server/web/license/signature verification and nine generated-data scenarios: package integrity, headless HTTP, core workspace, engineering, tablet workspace, Personal Browser, file choices, Files and incoming links. The native workspace verifies Scheduled editing/history, calendar-last placement, saved Active filtering, parent/internal visibility, pinned ordering, directory-correct terminals and session browser controls. The 834-pixel tablet check retains terminal output and reattachment, resized-panel persistence and a usable browser. Git discovery, diffs, worktree isolation, stash/restore and selected commits pass without an external remote. Actual filtering statistics/reset UI and private-scope controls also pass. The archived self-contained app and evidence are recorded in [package evidence](../docs/audits/native-storage-package.json).

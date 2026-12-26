@@ -91,6 +91,32 @@ async function childRun() {
       for(let i=0;i<300;i++){const scope=tab.filterFrames?.scope(frame);if(scope)return scope;await pause();}
       throw new Error('The actual backend frame registry did not expose the fixed helper world');
     };
+    const rootLoss=process.env.HYDOR_TEST_FILTER_ROOT_LOSS_MODE;
+    if(rootLoss==='normal'||rootLoss==='private'){
+      const privateMode=rootLoss==='private',lostHost=host,lostOwner=ownerFor(BROWSING_KEY,lostHost),lostContext=privateMode?await lostHost.privateContext(lostOwner):undefined,lostTab=await lostHost.newTab(lostOwner,lostContext);
+      const waitLossRuntime=async(tab:Tab,expression:string)=>{for(let i=0;i<300;i++){if(await tab.evaluateMain<boolean>(expression))return;await pause();}assert.fail('Generated root-loss page runtime was not ready');};
+      await loaded(lostTab,'/runtime-page');await waitLossRuntime(lostTab,`getComputedStyle(document.getElementById('runtime-generic')).display==='none'`);await lostHost.settleOwnedEffects(lostTab);
+      const docs=await lostHost.filterDocuments(lostTab),scope=await scopeFor(lostTab),binding=await docs.bind(scope),lostProc=lostHost.proc as unknown as import('node:child_process').ChildProcess;
+      const retained=path.join(lostHost.dir,'generated-root-loss-marker');fs.writeFileSync(retained,'generated persistent root-loss profile');
+      const {targetInfos}=await lostHost.cdp.send('Target.getTargets');const helpers=targetInfos.filter((target:any)=>target.url==='chrome-extension://'+OWNED_FILTER_HELPER_ID+'/helper.html'&&(!privateMode||target.browserContextId===lostContext));
+      assert.equal(helpers.length,1,'Select exactly the actual normal/private helper root');
+      let taken!:()=>void,release!:()=>void,held=false;const acquired=new Promise<void>(resolve=>{taken=resolve;}),gate=new Promise<void>(resolve=>{release=resolve;}),before=lostHost.cdp.send.bind(lostHost.cdp);
+      lostHost.cdp.send=(async(method:string,params:Record<string,unknown>={},session?:string,timeout?:number)=>{
+        const result=await before(method,params,session,timeout),jobs=result.result?.value?.jobs;
+        if(!held&&method==='Runtime.evaluate'&&String(params.expression).includes('take-runtime-features')&&Array.isArray(jobs)&&jobs.some((job:any)=>job.values?.ids?.includes('root-loss-pending'))){held=true;taken();await gate;}return result;
+      })as typeof lostHost.cdp.send;
+      try{
+        await lostTab.evaluateMain(`(()=>{const node=document.createElement('div');node.id='root-loss-pending';node.className='runtime-pending-generic';document.body.append(node);})()`);await acquired;
+        const closed=await lostHost.cdp.send('Target.closeTarget',{targetId:helpers[0].targetId});assert.notEqual(closed.success,false);
+        for(let i=0;!lostHost.closed;i++){assert(i<300,'Actual helper target loss must retire its owned browser');await pause();}
+        release();await lostHost.close();assert.throws(()=>process.kill(lostProc.pid!,0),{code:'ESRCH'});
+        assert.equal(fs.readFileSync(retained,'utf8'),'generated persistent root-loss profile');
+        await assert.rejects(docs.insertStyle(binding,'body{display:none!important}'),/closed|document changed|stopped|Unknown filter document binding/);
+        await assert.rejects(lostHost.filterDocuments(lostTab),/unavailable|changed/);const downloadsAfterLoss=filterDownloads;assert.equal(await lostHost.refreshOwnedFilters(),false);assert.equal(filterDownloads,downloadsAfterLoss);
+        proof.nativeHelperRootLossCases=[{privateMode,actualRootTargetDestroyed:true,heldOriginalNativeFeatureAcknowledgement:true,ownedProcessExited:true,staleDocumentCapabilityRefused:true,lateFilterRefreshRefused:true,persistentProfileRetained:true}];
+      }finally{release();lostHost.cdp.send=before;await lostHost.close();}
+      await new Promise<void>((resolve,reject)=>process.send!({kind:'filter-host-proof',proof},error=>error?reject(error):resolve()));return;
+    }
     const foreignEngine=new OwnedAdblockEngine({dir:path.join(config.dataDir,'generated-foreign-filter')});await assert.rejects(host.configureOwnedEffects(foreignEngine),/unavailable/);await foreignEngine.close();proof.foreignEngineOverrideRefused=true;
     assert(host.ownedFilterStatus()!.ids.includes('easylist-cookies'));setBrowsingPrefs(db,{cookieBanners:false});assert(await host.refreshOwnedFilters());assert(!host.ownedFilterStatus()!.ids.includes('easylist-cookies'));setBrowsingPrefs(db,{cookieBanners:true});assert(await host.refreshOwnedFilters());assert(host.ownedFilterStatus()!.ids.includes('easylist-cookies'));proof.managedListSelectionFollowsPrefs=true;proof.backendOwnsFilterEngine=true;proof.privateStartupOptionUsed=true;proof.nativeBrowserRestartUsesOfflineCache=true;proof.pendingRefreshAbortedOnClose=true;proof.gracefulRestartPreservesProfile=true;proof.otherProfileStartupRefused=true;
     const automaticOwner=ownerFor(BROWSING_KEY),automatic=await host.newTab(automaticOwner,undefined);await loaded(automatic,'/automatic');await host.settleOwnedEffects(automatic);
@@ -371,15 +397,21 @@ async function childRun() {
 if(process.env.HYDOR_TEST_FILTER_HOST_CHILD==='1') {
   try{await childRun();}catch(error){console.error(error);process.exitCode=1;}finally{if(process.connected)process.disconnect();}
 }else{
-  const root=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-host-'));const env:NodeJS.ProcessEnv={...process.env,HYDOR_TEST_FILTER_HOST_CHILD:'1'};
-  for(const [key,name]of [['HOME','home'],['DATA_DIR','data'],['CLAUDE_CONFIG_DIR','claude'],['CODEX_HOME','codex'],['TMPDIR','tmp']]){const dir=path.join(root,name);fs.mkdirSync(dir,{mode:0o700});env[key]=dir;}
-  const child=fork(process.argv[1],[],{env,execArgv:[],stdio:['ignore','pipe','pipe','ipc']});let stdout='',stderr='',proof:Record<string,unknown>|undefined,timedOut=false;
-  child.stdout!.on('data',data=>{stdout=(stdout+data).slice(-1024*1024);});child.stderr!.on('data',data=>{stderr=(stderr+data).slice(-1024*1024);});
-  child.on('message',(message:any)=>{if(message?.kind==='filter-host-proof')proof=message.proof;});
-  const timeout=setTimeout(()=>{timedOut=true;if(child.connected)child.disconnect();setTimeout(()=>child.kill('SIGKILL'),5000).unref();},90_000);
-  try{
-    const [code,signal]=await once(child,'close');assert(!timedOut,'The actual backend helper fixture exceeded its deadline');assert.equal(signal,null);assert.equal(code,0,stdout+'\n'+stderr);assert(proof);
-    const proofRoot=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-host-proof-'));fs.writeFileSync(path.join(proofRoot,'proof.json'),JSON.stringify(proof,null,2));console.log('Proof: '+path.join(proofRoot,'proof.json'));
-    console.log('PASS actual backend helper lifecycle: genuine IPC, verified runtime, hidden normal/private startup, tab-generation fencing, styles, cookie/context disposal, closed-owner cleanup and physical owned-process exit on injected disposal failure. Native vault, installed UI and full filtering remain separate.');
-  }finally{clearTimeout(timeout);if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');fs.rmSync(root,{recursive:true,force:true,maxRetries:10,retryDelay:200});}
+  const proofs:Record<string,Record<string,unknown>>={};
+  for(const scenario of ['baseline','normal','private']){
+    const root=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-host-'));const env:NodeJS.ProcessEnv={...process.env,HYDOR_TEST_FILTER_HOST_CHILD:'1'};
+    delete env.HYDOR_TEST_FILTER_ROOT_LOSS_MODE;if(scenario!=='baseline')env.HYDOR_TEST_FILTER_ROOT_LOSS_MODE=scenario;
+    for(const [key,name]of [['HOME','home'],['DATA_DIR','data'],['CLAUDE_CONFIG_DIR','claude'],['CODEX_HOME','codex'],['TMPDIR','tmp']]){const dir=path.join(root,name);fs.mkdirSync(dir,{mode:0o700});env[key]=dir;}
+    const child=fork(process.argv[1],[],{env,execArgv:[],stdio:['ignore','pipe','pipe','ipc']});let stdout='',stderr='',proof:Record<string,unknown>|undefined,timedOut=false;
+    child.stdout!.on('data',data=>{stdout=(stdout+data).slice(-1024*1024);});child.stderr!.on('data',data=>{stderr=(stderr+data).slice(-1024*1024);});
+    child.on('message',(message:any)=>{if(message?.kind==='filter-host-proof')proof=message.proof;});
+    const timeout=setTimeout(()=>{timedOut=true;if(child.connected)child.disconnect();setTimeout(()=>child.kill('SIGKILL'),5000).unref();},90_000);
+    try{
+      const [code,signal]=await once(child,'close');assert(!timedOut,'Actual backend helper fixture exceeded its deadline: '+scenario);assert.equal(signal,null);assert.equal(code,0,scenario+'\n'+stdout+'\n'+stderr);assert(proof);proofs[scenario]=proof;
+      if(scenario!=='baseline'){const cases=proof.nativeHelperRootLossCases as Record<string,unknown>[];assert.equal(cases.length,1);assert.equal(cases[0].privateMode,scenario==='private');assert.equal(cases[0].ownedProcessExited,true);}
+    }finally{clearTimeout(timeout);if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');fs.rmSync(root,{recursive:true,force:true,maxRetries:10,retryDelay:200});}
+  }
+  const proof={...proofs.baseline,nativeHelperRootLossCases:[...(proofs.normal.nativeHelperRootLossCases as unknown[]),...(proofs.private.nativeHelperRootLossCases as unknown[])]};
+  const proofRoot=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-host-proof-'));fs.writeFileSync(path.join(proofRoot,'proof.json'),JSON.stringify(proof,null,2));console.log('Proof: '+path.join(proofRoot,'proof.json'));
+  console.log('PASS actual backend helper lifecycle: genuine IPC, normal/private native roots and contexts, held native replies, owned-process exit on root loss/disposal failure, stale-capability refusal and profile retention. Native vault, installed UI and ordinary filtering remain separate.');
 }

@@ -1,0 +1,65 @@
+{
+  "status": "normal-private-root-loss-verified-no-runtime-change",
+  "parentCommit": "ab28b3d0f5c2f0d6e23591985449eca91fc236c5",
+  "packagedSourceCommit": "c751c6f40872566a6ddebae0aa4dd9de6c08698c",
+  "testFile": "server/browser/owned-filter-host-browser-test.ts",
+  "testSha256": "98a0a3369a8c04b14ccfcf5d2446705b5bcfc3368e6374e2c5315baeb196d78d",
+  "proof": "/tmp/hydor-check-rp0q0r1q/tmp/hydor-filter-host-proof-eNCFNc/proof.json",
+  "proofSha256": "95752f5cf315c6ff7edbe84c298b0b9ed4922e66903b3b23c6ab741d3f5ab3f1",
+  "cases": [
+    {
+      "privateMode": false,
+      "actualRootTargetDestroyed": true,
+      "heldOriginalNativeFeatureAcknowledgement": true,
+      "ownedProcessExited": true,
+      "staleDocumentCapabilityRefused": true,
+      "lateFilterRefreshRefused": true,
+      "persistentProfileRetained": true
+    },
+    {
+      "privateMode": true,
+      "actualRootTargetDestroyed": true,
+      "heldOriginalNativeFeatureAcknowledgement": true,
+      "ownedProcessExited": true,
+      "staleDocumentCapabilityRefused": true,
+      "lateFilterRefreshRefused": true,
+      "persistentProfileRetained": true
+    }
+  ],
+  "verification": {
+    "types": true,
+    "explicitSuites": 3,
+    "log": "/tmp/hydor-check-rp0q0r1q/run.log",
+    "logSha256": "1ad3e8853badd4ded707316b30ca8482d28a45783140b56f3bc021b228649b4e",
+    "baselineLifecycleAlsoPassed": true
+  },
+  "retainedBeforeSignals": [
+    {
+      "log": "/tmp/hydor-check-oya_w2tt/run.log",
+      "cause": "The initial fixture attempted reuse of a force-stopped profile. The existing ownership guard correctly refused it; destructive scenarios now use separate backend children and fresh profiles."
+    },
+    {
+      "log": "/tmp/hydor-check-kse63c3o/run.log",
+      "cause": "The normal case reached owned-process exit but its stale-capability assertion omitted the explicit Unknown filter document binding refusal after terminal shutdown; that precise refusal is now accepted."
+    }
+  ],
+  "scope": {
+    "actualBackendIPC": true,
+    "actualChromium": true,
+    "actualNativeTargetClose": true,
+    "heldOriginalNativeReply": true,
+    "freshProfilePerDestructiveCase": true,
+    "ownershipGuardChanged": false,
+    "productCodeChanged": false,
+    "realKeychainUsed": false,
+    "installedAppChanged": false,
+    "realDataCopied": false,
+    "ordinaryFilteringActivated": false,
+    "physicalAcceptance": false
+  },
+  "remaining": [
+    "Ordinary filtering activation and remaining sustained-load/performance acceptance.",
+    "Current Linux and visible/physical Mac/iPad/provider acceptance.",
+    "Human recovery import, cold backup and fresh reviews-idle handoff before installation."
+  ]
+}
