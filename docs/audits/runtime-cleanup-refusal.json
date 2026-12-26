@@ -1,5 +1,5 @@
 {
-  "status": "source-checks-pass-packaged-reproduction-pending",
+  "status": "source-checks-pass-native-workflow-still-fails-on-separate-removed-frame-error",
   "parentCommit": "d75bbb6633f16902fdeb04b98c12fe6befca1fde",
   "before": {
     "proof": "/tmp/hydor-native-personal-diagnostics-7wuia7ig/proof.json",
@@ -19,5 +19,18 @@
   "realDataCopied": false,
   "realKeychainUsed": false,
   "handoffPerformed": false,
-  "finalReadiness": "not-ready-for-installation; packaged browser, Linux and existing physical/provider/recovery/backup/idle gates remain open"
+  "finalReadiness": "not-ready-for-installation; packaged browser, Linux and existing physical/provider/recovery/backup/idle gates remain open",
+  "packagedAfter": {
+    "sourceCommit": "1fa741fda640ef9e87210aaf4d46c36dc952c0f0",
+    "proof": "/tmp/hydor-native-personal-diagnostics-ma8hfn6f/proof.json",
+    "sha256": "df6e4181b3a4c28d9d26b930b42c6a03dc6e9024c53ab33b4ce012ec644ec2ad",
+    "result": "The unchanged native workflow still fails. First stop is the exact native Frame with ID 5 was removed error. This does not prove all original misroute cases resolved."
+  },
+  "linuxAfter": {
+    "proof": "/tmp/hydor-linux-runtime-refusal-host-ai7ppb0u/proof.json",
+    "sha256": "92d31f7c7a9ad98934fe270ec71cfb086d3680a5326debf60314e41af7a0def6",
+    "testsPassed": 9,
+    "testsTotal": 10,
+    "remainingFailure": "Filtering IPC restart counter times out. Original assertions and deadlines unchanged; driver restored and owned VM stopped."
+  }
 }

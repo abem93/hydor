@@ -54,5 +54,12 @@
   "realDataCopied": false,
   "realKeychainUsed": false,
   "handoffPerformed": false,
-  "finalReadiness": "not-ready-for-installation"
+  "finalReadiness": "not-ready-for-installation",
+  "focusedFollowup": {
+    "types": true,
+    "testsPassed": 4,
+    "log": "/tmp/hydor-check-lgslf1pg/run.log",
+    "sha256": "4c1c71b63ca7bf7acbde410f0268c5618b6e69c51a3f3309c34e3cbd40dfe044",
+    "scope": "Exact absence/refusal unit contract, actual filtering IPC, guide and package structure. The separately failing eight-case stylesheet cleanup and native packaged workflow remain open."
+  }
 }

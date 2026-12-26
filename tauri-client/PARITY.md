@@ -2,9 +2,11 @@
 
 ## Current status: not ready for handoff
 
-Code checkpoint `d39b8da32` fixes the verified Linux child-fixture singleton socket overflow without changing application code, sandbox flags, assertions or deadlines. Mac types and three affected scripts pass. The uninstrumented Linux run at the original parent depth gets both children past startup and passes the IPC suite, but the badge and private earliest-style checks still fail. Four later diagnostic badge passes do not clear its intermittent failure. See [exact scope](../docs/audits/linux-nested-browser-temp.json).
+The current candidate confirms initial USER styles before scripts resume and retains exact original-document cleanup guards. Source `1fa741fda` passed types and seven focused Mac checks and built a separate Tauri package, but the original Personal Browser workflow still failed on a native removed-frame error. Its focused Linux subset passed nine of ten checks; restart counter timeout remains unresolved. The dedicated QA driver was restored and VM stopped.
 
-The newer native Personal Browser still stops on an unconfirmed document-retirement acknowledgement. Both immutable-session experiments were rejected and removed; no session-loss or wrong-document response is accepted as success. The last completely accepted nine-case package remains `c751c6f40`; it is historical acceptance, not acceptance of this newer source. Browser lifecycle/style/badge parity, current full Linux regression, physical/device/provider checks and human recovery/backup/fresh-idle handoff remain open. No installed app, real data, connections, Keychain or reviews changed. See [retirement evidence](../docs/audits/filter-frame-retirement.json).
+The newer exact removed-frame handling has actual normal/private pending-injection evidence and four passing focused checks. Its expanded eight-check run passes seven; final stylesheet cleanup fails when a native frame is not ready. Eight bounded original-target diagnostic probes did not resolve that state. Not-ready, debugger-session loss and wrong-document replies are not accepted as destruction. See [refusal evidence](../docs/audits/runtime-cleanup-refusal.json) and [native removal and stylesheet failure](../docs/audits/native-frame-removal.json).
+
+The last completely accepted nine-case package remains `c751c6f40`; it is historical acceptance. Current packaged browser, stylesheet lifecycle, intermittent badge, full Linux regression, physical/device/provider checks and human recovery/backup/fresh-idle handoff remain open. No installed app, real data, connections, Keychain or reviews changed. No installation, release promotion or handoff occurred.
 
 ### Owned-browser shutdown persistence correction
 
