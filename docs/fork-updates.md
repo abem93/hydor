@@ -6,6 +6,9 @@ The installed application is a build output. An upstream desktop update can repl
 
 ## Current source and channels
 
+The latest rebuilt source `865bbf536` still fails the original native Personal Browser workflow at Save password: retired main-document cleanup receives a different iframe/document result and is refused. Its package integrity, source/server/web matching, arm64 architecture, strict ad-hoc signature and 244-entry native notices pass; that does not establish workflow parity. Three later Linux restart diagnostic attempts pass, but do not clear the earlier intermittent failure. A copied cache-flag experiment reaches a later popup assertion, while a separate copied stylesheet regression still fails. The failing stylesheet tab is complete and not discarded. No cache flag, unknown-error waiver, installation or handoff was adopted. See [latest lifecycle evidence](audits/browser-lifecycle-checkpoint-865bbf53.json).
+
+
 `origin` is `abem93/hydor`; `upstream` is `algoprog/hydor`. The reviewed upstream baseline remains 0.162.0 at `cdbb036f9d7fc74107bf39e75a8a3acc3a1050c8`. The last fully accepted nine-case package is `c751c6f40`, covering Scheduled tasks, persistent Active filtering, pinned/parent grouping, directory-correct terminals, session browser, engineering, tablet layout, Personal Browser, Files and incoming links. That historical package does not accept newer source.
 
 The current candidate confirms initial USER styles before scripts resume and retains exact original-document cleanup guards. Source `1fa741fda` passed types and seven focused Mac checks and built a separate Tauri package, but the original Personal Browser workflow still failed on a native removed-frame error. Its focused Linux subset passed nine of ten checks; restart counter timeout remains unresolved. The dedicated QA driver was restored and VM stopped.

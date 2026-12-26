@@ -2,6 +2,9 @@
 
 ## Current status: not ready for handoff
 
+The latest rebuilt source `865bbf536` still fails the original native Personal Browser workflow at Save password: retired main-document cleanup receives a different iframe/document result and is refused. Its package integrity, source/server/web matching, arm64 architecture, strict ad-hoc signature and 244-entry native notices pass; that does not establish workflow parity. Three later Linux restart diagnostic attempts pass, but do not clear the earlier intermittent failure. A copied cache-flag experiment reaches a later popup assertion, while a separate copied stylesheet regression still fails. The failing stylesheet tab is complete and not discarded. No cache flag, unknown-error waiver, installation or handoff was adopted. See [latest lifecycle evidence](../docs/audits/browser-lifecycle-checkpoint-865bbf53.json).
+
+
 The current candidate confirms initial USER styles before scripts resume and retains exact original-document cleanup guards. Source `1fa741fda` passed types and seven focused Mac checks and built a separate Tauri package, but the original Personal Browser workflow still failed on a native removed-frame error. Its focused Linux subset passed nine of ten checks; restart counter timeout remains unresolved. The dedicated QA driver was restored and VM stopped.
 
 The newer exact removed-frame handling has actual normal/private pending-injection evidence and four passing focused checks. Its expanded eight-check run passes seven; final stylesheet cleanup fails when a native frame is not ready. Eight bounded original-target diagnostic probes did not resolve that state. Not-ready, debugger-session loss and wrong-document replies are not accepted as destruction. See [refusal evidence](../docs/audits/runtime-cleanup-refusal.json) and [native removal and stylesheet failure](../docs/audits/native-frame-removal.json).

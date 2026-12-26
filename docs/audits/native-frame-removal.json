@@ -61,5 +61,14 @@
     "log": "/tmp/hydor-check-lgslf1pg/run.log",
     "sha256": "4c1c71b63ca7bf7acbde410f0268c5618b6e69c51a3f3309c34e3cbd40dfe044",
     "scope": "Exact absence/refusal unit contract, actual filtering IPC, guide and package structure. The separately failing eight-case stylesheet cleanup and native packaged workflow remain open."
+  },
+  "latestFullNativeWorkflow": {
+    "sourceCommit": "865bbf53675a536f0501e31c0efb38de18de17c0",
+    "proof": {
+      "path": "/tmp/hydor-native-personal-diagnostics-hl92izhv/proof.json",
+      "sha256": "1ad959610eba2d671c5443b4fa356b62e860a86ebf070e6efe5060f28b9800c2"
+    },
+    "result": "The exact native removed-frame branch does not resolve the full workflow; a main-document cleanup still receives a different iframe/document result. Unknown state continues to fail.",
+    "checkpoint": "browser-lifecycle-checkpoint-865bbf53.json"
   }
 }

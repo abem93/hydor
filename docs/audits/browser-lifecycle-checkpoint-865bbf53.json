@@ -1,0 +1,114 @@
+{
+  "status": "published-source-builds-native-browser-parity-still-fails",
+  "testedSourceCommit": "865bbf53675a536f0501e31c0efb38de18de17c0",
+  "build": {
+    "path": "/tmp/hydor-current-package-build-wginpkrm/proof.json",
+    "sha256": "8621e33ad4c5b33f5f8580ac3bd984ae2b11837608734148cf61144bd1586bbb"
+  },
+  "postScenarioPackageIntegrity": {
+    "sourceCommit": "865bbf53675a536f0501e31c0efb38de18de17c0",
+    "sourceArchiveSha256": "bb7ff3f99b4884078e301beaaaf338e33ba285b43a66f0de15e95856cc12b00a",
+    "criticalHashes": 25,
+    "sourceFilesMatched": 7581,
+    "macMetadataFiles": 7581,
+    "compiledServerMatched": true,
+    "webAssetsMatched": 636,
+    "agentToolFilesMatched": 36,
+    "productionReact": true,
+    "strictSignature": true,
+    "browserRegistrationMatched": true,
+    "architecture": "arm64",
+    "nativeLicenseEntries": 244,
+    "missingLicenseTexts": 0,
+    "fixedParsers": {
+      "parse5": {
+        "version": "8.1.1",
+        "copies": 1
+      },
+      "domutils": {
+        "version": "4.1.0",
+        "copies": 1
+      }
+    },
+    "packageLaunched": false,
+    "liveHandoffPerformed": false
+  },
+  "originalNativeWorkflow": {
+    "proof": {
+      "path": "/tmp/hydor-native-personal-diagnostics-hl92izhv/proof.json",
+      "sha256": "1ad959610eba2d671c5443b4fa356b62e860a86ebf070e6efe5060f28b9800c2"
+    },
+    "fixtureError": "Timeout: actual Save password bar after success",
+    "firstStop": "The page filter runtime effect was not confirmed",
+    "detail": {
+      "kind": "owned-filter-runtime-ack",
+      "absent": true,
+      "expectedFrame": 0,
+      "expectedDocument": "54F976192623775C358B10BCBE7927E6",
+      "gone": false,
+      "count": 1,
+      "results": [
+        {
+          "document": "C929D611846DBADDC7A5F622CE52D9CD",
+          "frame": 4,
+          "resultType": "object",
+          "hasResult": true,
+          "result": null,
+          "hasError": false
+        }
+      ]
+    },
+    "result": "Original main-document retirement still receives a different iframe/document result. Existing nonce and result checks reject it; no unknown response is accepted."
+  },
+  "linuxRestartDiagnostics": {
+    "proof": {
+      "path": "/tmp/hydor-linux-restart-state-host-_k7aimfb/proof.json",
+      "sha256": "e46b2bc4726e09aada436184d0f44629c30a284b8c3f0aad1e01c295827285d0"
+    },
+    "attempts": 3,
+    "attemptsPassed": 3,
+    "scope": "Bounded diagnostic followup only. These later passes do not establish a fix for the original nine-of-ten run, clear intermittent failures or replace a full current-source suite."
+  },
+  "cacheComparisons": {
+    "invalidInitial": {
+      "path": "/tmp/hydor-native-personal-diagnostics-4gmki39m/proof.json",
+      "sha256": "1e4b04e4b28467e653c9ff01dcb1bc31702fc87a2f9858b9cbc112e771d54904"
+    },
+    "invalidReason": "Initial wrapper feature switch could be overridden by a later launcher switch; no cache conclusion is drawn.",
+    "correctedNative": {
+      "path": "/tmp/hydor-native-personal-diagnostics-eaqeiunm/proof.json",
+      "sha256": "5beb43be3ea92eee26dc4cbbd20f79a16e2c68126329386ef54519a81d66fce9"
+    },
+    "correctedResult": "With the preserved feature list and cache flag appended, the copied fixture progresses beyond the prior Save password failure but later times out at the existing extension-popup empty-storage assertion. This is not acceptance or proof of cache causality.",
+    "identityAndStyles": {
+      "path": "/tmp/hydor-identity-cache-30cc9vdg/proof.json",
+      "sha256": "5459da833329b965091121edf385dc75385b9e809bba78e6501a6e49013716c3"
+    },
+    "identityResult": "The separate copied identity/style regression still fails final stylesheet cleanup. No application flag change was adopted.",
+    "originalAssertionsUnchanged": true,
+    "applicationSourceChanged": false
+  },
+  "notDiscardedWitness": {
+    "proof": {
+      "path": "/tmp/hydor-native-tab-lifetime-2covnna0/proof.json",
+      "sha256": "e777218484566902b3eabcc940bffcdcacc110ea4750109d8deff0efa27b3b42"
+    },
+    "nativeResult": {
+      "id": 1104252522,
+      "discarded": false,
+      "status": "complete",
+      "autoDiscardable": true,
+      "active": false
+    },
+    "result": "Native tab exists, is complete and is not discarded while original document stylesheet removal reports a not-ready frame. This read is not evidence that the old document has been destroyed."
+  },
+  "doubtfulAssumption": "The native document-targeted helper can always address the original execution world and confirm cleanup after navigation. Wrong-document replies, detached debugger sessions and not-ready frames do not by themselves supply a usable destruction witness. Further cleanup fixes are paused after unsuccessful approaches; no error is waived.",
+  "nextRequiredProof": "Verify an original-document lifecycle mechanism across root/iframe navigation, cache restoration, policy changes and renderer loss before another cleanup control-flow change. Capture a bounded native result shape to distinguish explicit no-effect refusal from other serialized objects; preserve unknown-state failure.",
+  "finalReadiness": "not-ready-for-installation",
+  "installedAppChanged": false,
+  "realDataCopied": false,
+  "realKeychainUsed": false,
+  "liveHandoffPerformed": false,
+  "tauriFixtureProcessStopped": true,
+  "ownedQA_VMStopped": true
+}
