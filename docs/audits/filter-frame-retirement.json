@@ -1,5 +1,5 @@
 {
-  "status": "scoped-source-fix-verified-native-package-acceptance-pending",
+  "status": "scoped-error-fix-insufficient-native-browser-parity-blocked",
   "parentCommit": "bc4984fb54aab05d9e81c31019a2dd440aa8155f",
   "before": {
     "proof": "/tmp/hydor-native-personal-diagnostics-_pm2k5_v/proof.json",
@@ -16,10 +16,52 @@
     "nativeCleanup": "Actual normal/private iframe removal with original cleanup command held before dispatch; native confirms missing document and stale runtime installation is refused. This checks the existing absence path, not reproduction of the narrow navigation race."
   },
   "fixtureCorrection": "The new stale-installation assertion permits either retired-document or unknown-binding refusal, both legitimate outcomes of the same cleanup. No product validation or original acceptance timeout changed.",
-  "fullNativePersonalBrowserAfterFix": "pending",
+  "fullNativePersonalBrowserAfterFix": {
+    "exit": 1,
+    "sourceCommit": "c5eacd2a34cb314b2f69d931d25c03e80f396823",
+    "proof": "/tmp/hydor-native-personal-diagnostics-f0_zefp7/proof.json",
+    "proofSha256": "a37a4e42b751164a52ef2829250c17f1e34de37127e6218d5cecb836684a374c",
+    "firstStop": {
+      "at": 1798275876854,
+      "profile": "browsing",
+      "reason": "The page filter runtime effect was not confirmed",
+      "reasonStack": "Error: The page filter runtime effect was not confirmed\n    at file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:236660:27\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async stop5 (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:236748:13)\n    at async file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:236752:11",
+      "detail": {
+        "kind": "owned-filter-runtime-ack",
+        "absent": true,
+        "expectedDocument": "9AC20B51CA45C15C0E48BEA883F2AFD5",
+        "gone": false,
+        "count": 1,
+        "results": [
+          {
+            "document": "71F821AF261734879A9B51DABF25C4FF",
+            "frame": 4,
+            "resultType": "object",
+            "hasResult": true,
+            "result": null,
+            "hasError": false
+          }
+        ]
+      },
+      "caller": "Error: Isolated browser stop\n    at _Chromium.recordIsolatedStop (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:247758:312)\n    at _Chromium.gone (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:247764:14)\n    at Object.fatal (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:247192:37)\n    at OwnedFilterHelpers.stop (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:237463:26)\n    at OwnedFilterDocuments.uncertain (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:237538:120)\n    at OwnedFilterDocuments.halt (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:236480:16)\n    at file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:236641:83\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+    },
+    "finding": "The original cleanup received a replacement document ID. Existing nonce and result identity checks refused it and stopped the browser; no wrong-document response was accepted."
+  },
   "linuxCurrentRun": "pending; prior 05a4a605 full run has 844/847 passed and three unresolved failures",
   "installedAppChanged": false,
   "realDataCopied": false,
   "realKeychainUsed": false,
-  "handoffPerformed": false
+  "handoffPerformed": false,
+  "rejectedImmutableContextProposal": {
+    "status": "not-committed-not-pushed-source-restored",
+    "patch": "/tmp/hydor-immutable-runtime-cleanup-rejected.patch",
+    "patchSha256": "7fb4bd35e04390eb5fed2c7055bd39a17becb2f4a93c0c5076f68eb085f3f079",
+    "sourceChecks": "types and five of six scripts pass; actual host fixture fails with native Session with given id not found during navigation",
+    "log": "/tmp/hydor-check-ya1ts9xl/run.log",
+    "logSha256": "c6b7e404df26e972de21d4cd10c65441b231586f5c9fd7de7af1f6ef248b5948",
+    "actualMissingContextProbe": "/tmp/hydor-check-q8ezk1t0/tmp/hydor-filter-identity-proof-OllXXP/proof.json",
+    "doubtfulAssumption": "The original frame debugger session remains reachable until immutable-context cleanup finishes. Cross-process navigation can detach it first; session loss alone must not be treated as proof of native context destruction.",
+    "nextRequiredProof": "Design and verify an authoritative native retirement witness that distinguishes actual world destruction from debugger-session detachment, without retargeting execution or accepting unknown acknowledgements."
+  },
+  "finalReadiness": "not-ready-for-installation; native browser, Linux failures and existing physical/provider/recovery/backup/idle handoff gates remain open"
 }
