@@ -56,7 +56,7 @@ const DOCUMENT = /^[0-9a-f]{32}$/i;
 const opaque = <T>(): T => Object.freeze(Object.create(null)) as T;
 /** Native scripting errors are scoped by the exact tab/document injection that produced them. */
 export function missingFilterDocument(message: unknown, target: {tabId:number;frameId:number;documentId:string}): boolean {
-  return message==='No document with id '+target.documentId+' in tab with id '+target.tabId || message==='No tab with id: '+target.tabId || message==='No frame with ID: '+target.frameId;
+  return message==='No document with id '+target.documentId+' in tab with id '+target.tabId || message==='No tab with id: '+target.tabId || message==='No frame with ID: '+target.frameId || message==='Frame with ID '+target.frameId+' was removed.';
 }
 
 
@@ -230,7 +230,7 @@ export class OwnedFilterDocuments {
       },remaining);
       if(reply.exceptionDetails||!reply.result){
         const error=new Error('The browser filter helper did not finish');
-        if(process.env.HYDOR_ISOLATED==='1')Object.defineProperty(error,'cause',{value:{kind:'owned-filter-runtime-ack',absent,expectedDocument:row.documentId,exceptionText:typeof reply.exceptionDetails?.text==='string'?reply.exceptionDetails.text.slice(0,256):undefined,exceptionMessage:typeof reply.exceptionDetails?.exception?.description==='string'?reply.exceptionDetails.exception.description.split('\n')[0].slice(0,512):undefined,hasResult:Boolean(reply.result)}});
+        if(process.env.HYDOR_ISOLATED==='1')Object.defineProperty(error,'cause',{value:{kind:'owned-filter-runtime-ack',absent,expectedFrame:row.frameId,expectedDocument:row.documentId,exceptionText:typeof reply.exceptionDetails?.text==='string'?reply.exceptionDetails.text.slice(0,256):undefined,exceptionMessage:typeof reply.exceptionDetails?.exception?.description==='string'?reply.exceptionDetails.exception.description.split('\n')[0].slice(0,512):undefined,hasResult:Boolean(reply.result)}});
         throw error;
       }
       const value=this.value(reply);if(absent&&value?.gone===true)return;
@@ -243,7 +243,7 @@ export class OwnedFilterDocuments {
       }
       if(value?.gone!==false||!Array.isArray(value.results)||value.results.length!==1||value.results[0].documentId!==row.documentId||value.results[0].result!==true){
         const error=new Error('The page filter runtime effect was not confirmed');
-        if(process.env.HYDOR_ISOLATED==='1')Object.defineProperty(error,'cause',{value:{kind:'owned-filter-runtime-ack',absent,expectedDocument:row.documentId,gone:value?.gone===true?true:value?.gone===false?false:typeof value?.gone,count:Array.isArray(value?.results)?value.results.length:null,results:Array.isArray(value?.results)?value.results.slice(0,2).map((result:unknown)=>{if(!result||typeof result!=='object')return {type:typeof result};const r=result as Record<string,unknown>;return {document:typeof r.documentId==='string'?r.documentId.slice(0,64):typeof r.documentId,frame:typeof r.frameId==='number'?r.frameId:null,resultType:typeof r.result,hasResult:Object.hasOwn(r,'result'),result:r.result===true?true:r.result===false?false:null,hasError:Object.hasOwn(r,'error')};}):null}});
+        if(process.env.HYDOR_ISOLATED==='1')Object.defineProperty(error,'cause',{value:{kind:'owned-filter-runtime-ack',absent,expectedFrame:row.frameId,expectedDocument:row.documentId,gone:value?.gone===true?true:value?.gone===false?false:typeof value?.gone,count:Array.isArray(value?.results)?value.results.length:null,results:Array.isArray(value?.results)?value.results.slice(0,2).map((result:unknown)=>{if(!result||typeof result!=='object')return {type:typeof result};const r=result as Record<string,unknown>;return {document:typeof r.documentId==='string'?r.documentId.slice(0,64):typeof r.documentId,frame:typeof r.frameId==='number'?r.frameId:null,resultType:typeof r.result,hasResult:Object.hasOwn(r,'result'),result:r.result===true?true:r.result===false?false:null,hasError:Object.hasOwn(r,'error')};}):null}});
         throw error;
       }
       return;

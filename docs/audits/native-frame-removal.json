@@ -1,0 +1,58 @@
+{
+  "status": "native-removed-frame-contract-verified-full-cleanup-still-fails",
+  "parentCommit": "1fa741fda640ef9e87210aaf4d46c36dc952c0f0",
+  "packagedBefore": {
+    "path": "/tmp/hydor-native-personal-diagnostics-ma8hfn6f/proof.json",
+    "sha256": "df6e4181b3a4c28d9d26b930b42c6a03dc6e9024c53ab33b4ce012ec644ec2ad"
+  },
+  "nativePendingInjection": {
+    "proof": {
+      "path": "/tmp/hydor-check-6c7_lp_q/tmp/hydor-filter-identity-proof-7WFcta/proof.json",
+      "sha256": "070237f0aa4689e1340b62cf1085abe0fd7b4555b89a6c4d27656aed7e9fdc29"
+    },
+    "cases": [
+      {
+        "privateMode": false,
+        "expectedFrame": 57,
+        "expectedDocument": "BFB41D3A4DAE9C94206D2AA6EDA9E27B",
+        "nativeError": "Frame with ID 57 was removed."
+      },
+      {
+        "privateMode": true,
+        "expectedFrame": 60,
+        "expectedDocument": "AE5212334C2A3819273382DE8220867F",
+        "nativeError": "Frame with ID 60 was removed."
+      }
+    ],
+    "scope": "Actual cross-process child is paused by a native debugger statement, original-document injection is issued, parent removes the child and the native API reports that same recorded frame. No native reply or event is fabricated. Both normal and private cases complete; the overall fixture still fails later in stylesheet cleanup."
+  },
+  "sourceCheck": {
+    "proof": {
+      "path": "/tmp/hydor-check-6c7_lp_q/run.log",
+      "sha256": "335d7dc60a0605e4abd4e4b140a47cfdd42445c65be661c610a61d1ffb550310"
+    },
+    "types": true,
+    "testsPassed": 7,
+    "testsTotal": 8,
+    "remainingFailure": "The retired filter stylesheet was not removed; exact native message Frame with ID 37 is not ready. This is retained as failure, never accepted as absence."
+  },
+  "boundedReadinessProbe": {
+    "proof": {
+      "path": "/tmp/hydor-style-readiness-v34pgfhw/proof.json",
+      "sha256": "8be136488efec1b2b3692e5e2382d8c9626526a7f06dee28c9a1410e202e9f88"
+    },
+    "result": "The original native not-ready result persisted across eight original-target removal probes. No retry fix was added; the unchanged original failure remains. Diagnostic side effects are confined to unique generated styles."
+  },
+  "references": [
+    {
+      "url": "https://chromium.googlesource.com/chromium/src/+/main/extensions/browser/script_executor.cc",
+      "scope": "Current source emits removed-frame error from RenderFrameDeleted and not-ready before dispatch for non-live render frames. This is supporting design evidence, not a claim that the exact installed browser tag was retrieved."
+    }
+  ],
+  "doubtfulAssumption": "An original document-targeted cleanup can always complete immediately through the native frame mapping after navigation or renderer loss. Not-ready is a distinct unconfirmed state; it must not be promoted to destruction. Further stylesheet application changes are paused pending a verified lifetime contract.",
+  "installedAppChanged": false,
+  "realDataCopied": false,
+  "realKeychainUsed": false,
+  "handoffPerformed": false,
+  "finalReadiness": "not-ready-for-installation"
+}

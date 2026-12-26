@@ -8,7 +8,7 @@ The owned browser now confirms a unique marker from each actual USER stylesheet 
 
 ### Retired page-runtime refusal retries
 
-A retired-runtime stop checks its captured nonce before any effect. If native injection returns a different document and that guard explicitly confirms no effect, cleanup may retry the same original document request twice within its existing five-second deadline. Refusal never acknowledges cleanup; success still requires the original document's positive result or its exact native absence. Installation, unknown replies, malformed refusals and exhausted retries retain their failure behavior. Unit protocol fixtures check the refusal contract separately from actual normal/private frame navigation and the packaged browser workflow.
+A retired-runtime stop checks its captured nonce before any effect. If native injection returns a different document and that guard explicitly confirms no effect, cleanup may retry the same original document request twice within its existing five-second deadline. Refusal never acknowledges cleanup; success still requires the original document's positive result or its exact native absence. Installation, unknown replies, malformed refusals and exhausted retries retain their failure behavior. The native removed-frame error must name the recorded frame exactly. A not-ready frame is not classified as absent. Unit protocol fixtures check the refusal contract separately from actual normal/private frame navigation and the packaged browser workflow.
 
 ### Isolated browser stop diagnostics
 

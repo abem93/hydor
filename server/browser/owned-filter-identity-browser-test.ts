@@ -13,7 +13,7 @@ import {CdpSession} from './cdp.ts';
 import {pickRunnableChrome} from './chrome.ts';
 import {launchOwnedBrowser} from './owned-engine.ts';
 import {OwnedResourceTargets, type ResourceContext} from './owned-resource-targets.ts';
-import {OwnedFilterDocuments, type PendingFilterStyle} from './owned-filter-documents.ts';
+import {OwnedFilterDocuments, missingFilterDocument, type PendingFilterStyle} from './owned-filter-documents.ts';
 import {bundledFilterHelper} from './owned-filter-resource.ts';
 import {OwnedExtensionRuntime} from './owned-extension-runtime.ts';
 import {OwnedExtensionReviews, type ReviewSource} from './owned-extension-reviews.ts';
@@ -356,6 +356,28 @@ try{
       await assert.rejects(h.documents.startPageRuntime(bound.binding,{extended:[],observe:true,features:()=>null}),/document changed|Unknown filter document binding/);
       record.staleInstallationRefused=true;
     }finally{release();h.s.send=before;}
+  }
+  proof.pendingRemovedFrameInjections=[];
+  for(const privateMode of [false,true]){
+    const p=await page(privateMode?privateContext.browserContextId:undefined),h=privateMode?privateHelper:normalHelper;
+    await p.navigate('/cross');const child=[...p.tab.frames.values()][0];assert(child&&child!==p.s);
+    const tree=await child.send('Page.getFrameTree'),frame=tree.frameTree.frame.id,bound=await bind(p,h,frame);
+    let paused=false;const off=child.on('Debugger.paused',()=>{paused=true;});
+    try{
+      await child.send('Debugger.enable');const scope=p.tab.filterFrames?.scope(frame);assert(scope?.mainWorld);
+      const pausing=child.send('Runtime.evaluate',{uniqueContextId:scope.mainWorld.uniqueId,expression:'debugger;true',returnByValue:true},5000);void pausing.catch(()=>{});
+      for(let i=0;!paused;i++){assert(i<100,'Native child debugger pause is observed');await new Promise(resolve=>setTimeout(resolve,10));}
+      const key='generatedPendingFrameInjection'+bound.document.frameId;
+      const expression=`(()=>{const pending=chrome.scripting.executeScript({target:{tabId:${bound.document.tabId},documentIds:[${JSON.stringify(bound.document.documentId)}]},world:'ISOLATED',func:()=>true}).then(results=>({results}),error=>({nativeError:error.message}));globalThis[${JSON.stringify(key)}]=true;return pending;})()`;
+      const pending=h.call(expression);void pending.catch(()=>{});
+      for(let i=0;!await h.call(`globalThis[${JSON.stringify(key)}]===true`);i++){assert(i<100,'Native helper issued the original-document injection');await new Promise(resolve=>setTimeout(resolve,10));}
+      await p.evaluate('document.querySelector("iframe").remove()');
+      const answer=await pending;assert.equal(typeof answer.nativeError,'string',JSON.stringify(answer));
+      proof.pendingRemovedFrameInjections.push({privateMode,expectedFrame:bound.document.frameId,expectedDocument:bound.document.documentId,nativeError:answer.nativeError});
+      assert(missingFilterDocument(answer.nativeError,bound.document),JSON.stringify(answer));
+      assert(!missingFilterDocument(answer.nativeError,{...bound.document,frameId:bound.document.frameId+1}), 'A native removed-frame reply cannot confirm a different frame');
+      await h.call(`delete globalThis[${JSON.stringify(key)}]`);
+    }finally{off();await child.send('Debugger.resume',{},1000).catch(()=>{});}
   }
   offRawContexts();assert.deepEqual(frameFailures,[]);proof.actualTabFrameRegistryUsed=true;proof.frameRegistryFailures=frameFailures;
   await Promise.all(controllers.map(controller=>controller.close()));assert.deepEqual(controllerFailures,[]);proof.helperCleanupCompleted=true;proof.documentControllerUsed=true;proof.managedHelperLeasesUsed=true;proof.controllerFailures=controllerFailures;

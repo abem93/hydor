@@ -5,12 +5,12 @@ import {missingFilterDocument, OwnedFilterDocuments, stopFilterPageRuntime} from
 import {createFilterPartition} from './owned-filter-partition.ts';
 import type {ResourceTarget} from './owned-resource-request.ts';
 const target={tabId:4,frameId:19,documentId:'10000000000040008000000000000001'};
-const expected=['No document with id '+target.documentId+' in tab with id 4','No tab with id: 4','No frame with ID: 19'];
+const expected=['No document with id '+target.documentId+' in tab with id 4','No tab with id: 4','No frame with ID: 19','Frame with ID 19 was removed.'];
 for(const message of expected){
  assert.equal(missingFilterDocument(message,target),true);
  assert.equal(vm.runInNewContext('('+missingFilterDocument.toString()+')(message,target)',{message,target}),true,'Serialized helper keeps the same exact error contract');
 }
-for(const message of [undefined,null,{},true,19,'No frame with ID: 20','No frame with ID: 019','No frame with ID: 19.','No frame with ID: 19\n','Error: No frame with ID: 19','No tab with id: 5','No document with id other in tab with id 4','No document with id '+target.documentId+' in tab with id 5','Cannot access contents of the page','Unexpected retired filter document']){
+for(const message of [undefined,null,{},true,19,'No frame with ID: 20','Frame with ID 19 is not ready','Frame with ID 19 is showing error page','Frame with ID 20 was removed.','Frame with ID 019 was removed.','Frame with ID 19 was removed','Frame with ID 19 was removed.\n','No frame with ID: 019','No frame with ID: 19.','No frame with ID: 19\n','Error: No frame with ID: 19','No tab with id: 5','No document with id other in tab with id 4','No document with id '+target.documentId+' in tab with id 5','Cannot access contents of the page','Unexpected retired filter document']){
  assert.equal(missingFilterDocument(message,target),false,'Unknown, mismatched and malformed errors remain unconfirmed');
  assert.equal(vm.runInNewContext('('+missingFilterDocument.toString()+')(message,target)',{message,target}),false);
 }
