@@ -38,6 +38,9 @@ await network.respond(request('https://frame.generated.invalid/', {resourceType:
 assert.equal(calls.at(-1)?.method, 'Fetch.failRequest');
 await network.respond(request('https://ads.generated.invalid/', {resourceType: 'Document'}), session.id);
 assert.equal(calls.at(-1)?.method, 'Fetch.continueRequest', 'Main navigation is never an ad block');
+const childResponseStart=calls.length;
+await network.respond(request('https://site.generated.invalid/child', {resourceType:'Document',frameId:'child',responseStatusCode:200,responseHeaders:[{name:'Content-Security-Policy',value:"img-src 'none'"}]}),session.id);
+assert.equal(calls.at(-1)?.method,'Fetch.continueResponse');assert(!calls.slice(childResponseStart).some(call=>call.method==='Fetch.takeResponseBodyAsStream'),'The shared engine only applies CSP response streaming to main-frame requests');
 const original = [{name: 'Content-Security-Policy', value: 'img-src https:'}, {name: 'Set-Cookie', value: 'generated=1; Secure'}];
 await network.respond(request('https://site.generated.invalid/', {resourceType: 'Document', responseStatusCode: 200, responseHeaders: original}), session.id);
 const csp = calls.at(-1)!; assert.equal(csp.method, 'Fetch.fulfillRequest');

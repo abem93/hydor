@@ -1,0 +1,70 @@
+{
+  "status": "native-child-frame-removal-verified-csp-stream-scope-corrected",
+  "parentCommit": "1313d330633dadd41516c3b1b2ef025d0c5e9476",
+  "sourceHashes": {
+    "server/browser/owned-filter-host-browser-test.ts": "b478323f429a581570776abafd21a618318928d2ed41a9a07faabd071c073d39",
+    "server/browser/owned-adblock-network-test.ts": "83ee60f1792248323c51618424c35d4405299b1e6647b3b15f6b8605d2c2cd70"
+  },
+  "scopeEvidence": {
+    "engine": "node_modules/@ghostery/adblocker/dist/esm/engine/engine.js",
+    "engineSha256": "1978a12aa5b2d212da0c05e1df46ba60f97256ed4507b4c6d64872146afc4632",
+    "fact": "getCSPDirectives returns undefined for requests that are not main-frame. The Electron adapter calls the same engine; child responses do not acquire CSP body streams.",
+    "electronAdapter": "node_modules/@ghostery/adblocker-electron/dist/esm/index.js",
+    "electronAdapterSha256": "78bdc24bf27e8ebcbbc2865ca9965cf7b1ff2e2864f0eec07aa97eea97b0eb07"
+  },
+  "discardedProbe": {
+    "assumption": "A cross-process child response could acquire a CSP body stream.",
+    "outcome": "Invalid assumption. Three retained probe/diagnostic runs never acquired the expected stream; the last also caught an invalid test-only id access. The invalid probe was removed, with no production behavior change.",
+    "runs": [
+      {
+        "log": "/tmp/hydor-check-uvomxdqt/run.log",
+        "sha256": "a217661fa4f29e6e2c1934ee0d874154870ffb3bdc4bdcba363d9d93c1220e60"
+      },
+      {
+        "log": "/tmp/hydor-check-j78_e1ue/run.log",
+        "sha256": "c4958e35e5fe161a95aeb10d888d0fba212f72979d41a5e755b29cee0cc30dcd"
+      },
+      {
+        "log": "/tmp/hydor-check-1_d86hnw/run.log",
+        "sha256": "2ea7d51024007a95d714539f0c2d2e9a22c1b6285cc532addd4858eaa5ce1914"
+      }
+    ]
+  },
+  "after": {
+    "types": true,
+    "isolatedChecks": 3,
+    "log": "/tmp/hydor-check-lpowm7_g/run.log",
+    "sha256": "25ec4dde2894f2738a224847c261ea2998c9326a316b0caf827a4ed5654e73ae",
+    "proof": "/tmp/hydor-check-lpowm7_g/tmp/hydor-filter-host-proof-io5wxe/proof.json",
+    "proofSha256": "8491a843f41a3bf55ae48205d6891caf8b91a4c3b1157ec0014354f0c5708b33",
+    "observed": [
+      {
+        "privateMode": false,
+        "removedNativeChildSessions": 1,
+        "remainingNativeScopes": 1,
+        "keeperSameDocument": true,
+        "scriptletsNotReplayed": true
+      },
+      {
+        "privateMode": true,
+        "removedNativeChildSessions": 1,
+        "remainingNativeScopes": 1,
+        "keeperSameDocument": true,
+        "scriptletsNotReplayed": true
+      }
+    ]
+  },
+  "limits": {
+    "productionBehaviorChanged": false,
+    "ordinaryActivationEnabled": false,
+    "currentPackageAccepted": false,
+    "realDataUsed": false,
+    "installedAppChanged": false,
+    "handoffPerformed": false
+  },
+  "remaining": [
+    "Unsolicited root-target closure with a pending main-frame stream is not proved by child-frame removal.",
+    "Procedural/DOM runtime, authenticated controls, workers/WebSockets and buffered-body performance.",
+    "Ordinary activation and current package/Linux/physical/provider/iPad acceptance; human recovery/backup/idle handoff."
+  ]
+}

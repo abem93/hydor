@@ -199,6 +199,16 @@ async function childRun() {
       }finally{host.cdp.send=sendBeforeNavigation;offNavigation();offFailure();if(ctx){navigationOwner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(navigationTab);}
     }
     await host.closeTab(navigationKeeper);proof.acquiredNavigationCases=navigationCases;
+    const frameKeeperOwner=ownerFor(BROWSING_KEY),frameKeeper=await host.newTab(frameKeeperOwner,undefined);await loaded(frameKeeper,'/automatic');const frameKeeperLoader=frameKeeper.loaderId,frameRemovalCases:Record<string,unknown>[]=[];
+    for(const privateMode of [false,true]){
+      const frameOwner=ownerFor(BROWSING_KEY),ctx=privateMode?await host.privateContext(frameOwner):undefined,frameTab=await host.newTab(frameOwner,ctx);await loaded(frameTab,'/automatic-cross');await host.settleOwnedEffects(frameTab);
+      const before=frameTab.filterFrames!.scopes();assert.equal(before.length,3);const childIds=[...frameTab.frames.values()].map(session=>session.id);assert(childIds.length>0,'The fixture includes an actual cross-process child');
+      await frameTab.evaluateMain('document.querySelector("iframe").remove()');for(let i=0;i<300&&frameTab.frames.size;i++)await pause();await host.settleOwnedEffects(frameTab);
+      assert(!host.closed);assert.equal(frameTab.frames.size,0);assert.equal(frameTab.filterFrames!.scopes().length,1);assert.equal(frameKeeper.loaderId,frameKeeperLoader);assert.equal(await frameKeeper.evaluateMain('window.generatedHostCount'),1);assert.equal(await frameTab.evaluateMain('window.generatedHostCount'),1);
+      frameRemovalCases.push({privateMode,removedNativeChildSessions:childIds.length,remainingNativeScopes:1,keeperSameDocument:true,scriptletsNotReplayed:true});
+      if(ctx){frameOwner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(frameTab);
+    }
+    await host.closeTab(frameKeeper);proof.nativeChildFrameRemovalCases=frameRemovalCases;
     const normalOwner=ownerFor('generated-browsing-task'),normal=await host.newTab(normalOwner,undefined);await loaded(normal,'/normal');
     const normalDocs=await host.filterDocuments(normal),normalScope=await scopeFor(normal),normalBinding=await normalDocs.bind(normalScope);
     const normalStyle=await normalDocs.insertStyle(normalBinding,'#fixture{display:none!important}');await normalDocs.completeStyle(normalStyle);assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');

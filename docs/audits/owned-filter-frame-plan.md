@@ -127,3 +127,7 @@ Types and all 120 isolated scripts pass. Five real normal/private/context/closed
 ## Navigation cancellation after stream acquisition
 
 A genuine backend regression reproduced whole-browser loss when navigating away from an acquired, still-loading CSP response. The captured native session reported exact document cancellation, but the responder attempted fulfillment afterward. The responder now matches that native network ID, stops further response effects, confirms stream cleanup and avoids a second answer. Normal/private native cases keep a keeper loader and its single scriptlet invocation unchanged. Unknown acquisition/close/fulfillment remain errors, including cancellation during a possible fulfillment. See [navigation evidence](owned-filter-navigation.json). Unsolicited native detach, ownership transitions, procedural runtime, authenticated controls and current package/physical gates remain open.
+
+## Native child-frame retirement boundary
+
+Normal/private native cross-process child removal passes with the keeper document unchanged and no scriptlet replay. The shared engine returns no CSP directives for child-frame requests, so no child CSP body stream exists to retire. An invalid probe assumed otherwise; its three diagnostics and the source boundary are retained in [frame-retirement evidence](owned-filter-frame-retirement.json). This corrects the test scope without changing production behavior. Unsolicited root-target closure with a pending main-frame stream remains separate from these child checks.
