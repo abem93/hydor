@@ -324,6 +324,15 @@ export class OwnedFilterDocuments {
       awaitPromise: wait, returnByValue: true,
     }, 2000).then(result => this.value(result));
   }
+  private styleError(message: string, style: StyleRecord, result: any): Error {
+    const error=new Error(message);
+    if(process.env.HYDOR_ISOLATED==='1'){
+      const raw=result?.failure?.message;
+      const nativeMessage=typeof raw==='string'?raw.replace(/\b(?:https?|file|chrome-extension|chrome):\/\/[^\s"'<>]+/g,'<url>').slice(0,512):undefined;
+      Object.defineProperty(error,'cause',{value:{kind:'owned-filter-style-operation',status:typeof result?.status==='string'?result.status.slice(0,32):typeof result?.status,operation:result?.failure?.operation==='insert'?'insert':result?.failure?.operation==='remove'?'remove':undefined,nativeMessage,tab:style.document.tabId,frame:style.document.frameId,document:style.document.documentId}});
+    }
+    return error;
+  }
   private cancel(style: StyleRecord): Promise<void> {
     style.retiring = true;
     if (!style.active || !style.objectId) return Promise.resolve();
@@ -339,7 +348,7 @@ export class OwnedFilterDocuments {
         if (!style.active && style.removed) return;
         const result = await this.call(style, wait ? 'finish' : 'snapshot', wait);
         if (result?.status === 'removed') {style.removed = true;await this.release(style);}
-        else if (!['pending', 'retiring'].includes(result?.status) || wait) throw new Error('The retired filter stylesheet was not removed');
+        else if (!['pending', 'retiring'].includes(result?.status) || wait) throw this.styleError('The retired filter stylesheet was not removed',style,result);
       } catch (error) {this.halt(error as Error);await this.release(style).catch(() => {});throw error;}
     }));
   }
@@ -362,13 +371,14 @@ export class OwnedFilterDocuments {
         expression: this.expression(`(()=>{
           const injection=${JSON.stringify(injection)};
           Object.freeze(injection.target.documentIds);Object.freeze(injection.target);Object.freeze(injection);
-          let wanted=true,status='pending',removal;
-          const snapshot=()=>({status});
+          let wanted=true,status='pending',removal,failure;
+          const noteFailure=(operation,error)=>{if(${process.env.HYDOR_ISOLATED==='1'})failure={operation,message:typeof error?.message==='string'?error.message.split('\\n')[0].slice(0,512):typeof error};};
+          const snapshot=()=>({status,...(${process.env.HYDOR_ISOLATED==='1'}&&status==='failed'&&failure?{failure}:{})});
           const remove=async()=>{try{await chrome.scripting.removeCSS(injection);}catch(error){
-            if(error?.message!==${JSON.stringify('No document with id ' + row.documentId + ' in tab with id ' + row.tabId)}&&error?.message!==${JSON.stringify('No tab with id: ' + row.tabId)})throw error;
+            if(error?.message!==${JSON.stringify('No document with id ' + row.documentId + ' in tab with id ' + row.tabId)}&&error?.message!==${JSON.stringify('No tab with id: ' + row.tabId)}){noteFailure('remove',error);throw error;}
           }};
           let applied;try{applied=Promise.resolve(chrome.scripting.insertCSS(injection));}catch(error){applied=Promise.reject(error);}
-          applied.then(()=>{if(wanted)status='applied';},()=>{if(wanted)status='failed';});
+          applied.then(()=>{if(wanted)status='applied';},error=>{noteFailure('insert',error);if(wanted)status='failed';});
           const cancel=()=>{
             // Unique stylesheet text makes both removals safe for newer insertions.
             if(wanted){wanted=false;status='retiring';const first=remove();
@@ -426,10 +436,10 @@ export class OwnedFilterDocuments {
         this.retire(style.document);this.retireStyles(style.document);await this.cancel(style);
         if (style.removed) {await this.release(style);throw new RetiredFilterDocument();}
         result = await this.call(style, 'finish', true);
-        if (result?.status !== 'removed') throw new Error('The retired filter stylesheet was not removed');
+        if (result?.status !== 'removed') throw this.styleError('The retired filter stylesheet was not removed',style,result);
         style.removed = true;await this.release(style);throw new RetiredFilterDocument();
       }
-      if (result?.status !== 'applied') throw new Error('The document stylesheet did not finish');
+      if (result?.status !== 'applied') throw this.styleError('The document stylesheet did not finish',style,result);
       this.pending.delete(style);
     } catch (error) {
       if (!(error instanceof RetiredFilterDocument)) {this.halt(error as Error);await this.release(style);}

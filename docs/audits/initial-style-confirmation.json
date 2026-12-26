@@ -1,5 +1,5 @@
 {
-  "status": "source-fix-mac-verified-exact-committed-linux-and-package-pending",
+  "status": "initial-style-source-checks-pass-later-native-stylesheet-retirement-fails",
   "parentCommit": "c3df4a6188934c5f3ecb270a033825cc64f6a564",
   "runtimeSourceSha256": {
     "server/browser/owned-filter-documents.ts": "193faa539dae81d5de1951a197cacf16905c7efba39f488122dcbbcba02ccaaa",
@@ -67,7 +67,20 @@
     "sourceGuideFindChecks": "/tmp/hydor-check-ud2i05kh/run.log",
     "readmeHeader": "Moved status prose out of the logo heading while updating current scope."
   },
-  "linuxAfterFix": "pending exact clean committed source",
+  "linuxAfterFix": {
+    "sourceCommit": "648710f3409109a08d8b8750196d57194092aea4",
+    "proof": "/tmp/hydor-linux-style-host-69unrjlu/proof.json",
+    "proofSha256": "fdb2a4f97a99f40da999995fe2e21c28c9e7930581b28adc00bf3d95a533fc49",
+    "log": "/tmp/hydor-linux-style-host-69unrjlu/guest-run.log",
+    "logSha256": "ccb6705933062936705b75714933f354d8124d6d2e30b5c7761a21a0670567cd",
+    "passed": 8,
+    "total": 9,
+    "sourceClean": true,
+    "observerOrModifiedAssertions": false,
+    "result": "Native identity/normal/private/CSP marker checks pass; the genuine host gets beyond initial-style cases and then fails later in retired stylesheet removal at /network-csp. This is not an all-green host run.",
+    "nativeIdentityProof": "/tmp/hydor-linux-style-host-69unrjlu/guest-native-identity-proof.json",
+    "nativeIdentityProofSha256": "55cddb07399ca67ac6366ff5a961af05ce27efbd29c638013246178d67c92a7e"
+  },
   "nativePackageAfterFix": "pending",
   "remaining": [
     "Navigation-retirement acknowledgement failure in the native Personal Browser.",
@@ -77,5 +90,18 @@
   "installedAppChanged": false,
   "realDataUsed": false,
   "realKeychainUsed": false,
-  "liveHandoffPerformed": false
+  "liveHandoffPerformed": false,
+  "isolatedStylesheetDiagnostic": {
+    "checks": "/tmp/hydor-check-_4i39h8e/run.log",
+    "checksSha256": "efd0c58c1a0ef20d5b01ccc23d1100e47d5c2b9e909dfce2c5f6eafdceec02b8",
+    "typesAndSevenScriptsPassed": true,
+    "productionErrorBehaviorChanged": false,
+    "cleanupResultValidationChanged": false,
+    "scope": "Only isolated helper snapshots retain the failed insert/remove operation and bounded first native message. Error projection removes URLs, excludes stylesheet/page values, and uses the existing private temporary-data diagnostic guard. Unit checks prove no cause metadata outside isolated mode.",
+    "next": "Reproduce the unchanged host failure on a clean diagnostic build and inspect the original native error before changing any cleanup rule."
+  },
+  "controlledRemovalProbe": {
+    "proof": "/tmp/hydor-retired-css-wjm5gy_m/proof.json",
+    "scope": "One generated normal frame returned native removed:true after target disappearance; a later diagnostic frame-discovery assertion interrupted the run. No reproduction or general cleanup correctness is claimed."
+  }
 }

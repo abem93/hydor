@@ -277,3 +277,13 @@ for (const fail of ['main', 'main-cleanup']) {
  f.after=()=>{f.current=false;};await assert.rejects(f.controller.confirmStyleApplied(ticket),/document changed/);f.after=()=>{};
  f.controller.forget(binding);await assert.rejects(f.controller.completeStyle(ticket),/document changed/);await f.controller.close();assert.equal(f.fatals.length,0,'A canceled read does not confirm a retired document');
 }
+
+for(const isolated of [true,false]){
+ const saved=process.env.HYDOR_ISOLATED;process.env.HYDOR_ISOLATED=isolated?'1':'0';
+ try{
+  const f=fixture(),binding=await f.controller.bind(f.scope),ticket=await f.controller.insertStyle(binding,'#fixture{display:none!important}');await f.controller.completeStyle(ticket);
+  f.removalFailure=true;f.removalMessage='Generated native refusal at https://generated.invalid/?private=value';f.controller.forget(binding);
+  await assert.rejects(f.controller.flushRetired(),error=>{const cause=(error as Error).cause as {kind?:string;operation?:string;nativeMessage?:string}|undefined;if(isolated){assert.equal(cause?.kind,'owned-filter-style-operation');assert.equal(cause?.operation,'remove');assert.equal(cause?.nativeMessage,'Generated native refusal at <url>');}else assert.equal(cause,undefined);return true;});
+  await f.controller.close().catch(()=>{});
+ }finally{if(saved===undefined)delete process.env.HYDOR_ISOLATED;else process.env.HYDOR_ISOLATED=saved;}
+}
