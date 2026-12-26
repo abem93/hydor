@@ -1,5 +1,12 @@
 # Development
 
+### Current standalone package: nine isolated checks passed
+
+Standalone package `c751c6f40` passes exact source/server/web/license/signature verification and nine generated-data scenarios: package integrity, headless HTTP, core workspace, engineering, tablet workspace, Personal Browser, file choices, Files and incoming links. The native workspace verifies Scheduled editing/history, calendar-last placement, saved Active filtering, parent/internal visibility, pinned ordering, directory-correct terminals and session browser controls. The 834-pixel tablet check retains terminal output and reattachment, resized-panel persistence and a usable browser. Git discovery, diffs, worktree isolation, stash/restore and selected commits pass without an external remote. Actual filtering statistics/reset UI and private-scope controls also pass. The archived self-contained app and evidence are recorded in [package evidence](audits/native-storage-package.json).
+
+These are hidden native WebKit checks with generated data, not physical-device or protected live-vault acceptance. The package is ad-hoc signed, not notarized. Ordinary filtering activation, remaining browser/performance/Linux/device/provider gates and human recovery/backup/fresh-idle handoff remain open. The installed app, real data, saved connections, Keychain and reviews were untouched; no installation or handoff occurred.
+
+
 ### Native filtering controls and first-launch storage checkpoint
 
 Actual hidden native WebKit checks now cover the existing filtering shield/statistics/reset UI and real private IPC: generated persisted counts appear, reset requires the shared confirmation and is read back from disk, Settings query routes work, and captured/direct calls are denied from forwarded/shared contexts. The earlier package workspace probe stopped at an outdated bridge allowlist; it now includes the new four-action frozen filtering interface and checks its narrow scope. These preflight UI checks used packaged product source `13aaa9f70` with updated fixture code, not a claim that the current package is accepted.
