@@ -29,7 +29,8 @@ export interface FilterPause {
   responseHeaders?: {name: string; value: string}[];
 }
 type Session = Pick<CdpSession, 'id'> & {send(method: string, params?: object, timeoutMs?: number): Promise<unknown>};
-type Entry = {session: Session; page: (frameId?:string, resourceType?:string, requestUrl?:string) => FilterPage; blocked: (block: FilterBlock) => void};
+interface StreamWork {requestId: string; stream?: string; acquiring: boolean; started: boolean; closed: boolean; committing: boolean; closing?: Promise<void>; aborting?: Promise<void>}
+type Entry = {session: Session; page: (frameId?:string, resourceType?:string, requestUrl?:string) => FilterPage; blocked: (block: FilterBlock) => void; retiring: boolean; pending: Set<Promise<boolean>>; streams: Set<StreamWork>};
 const TYPES: Record<string, string> = {Document: 'subFrame', Stylesheet: 'stylesheet', Image: 'image', Media: 'media', Font: 'font', Script: 'script', XHR: 'xhr', Fetch: 'xhr', Ping: 'ping', WebSocket: 'websocket'};
 const hostOf = (url: string) => {try {return new URL(url).hostname.toLowerCase().replace(/\.$/, '');} catch {return '';}};
 const web = (url: string) => /^https?:\/\//i.test(url);
@@ -48,19 +49,35 @@ export class OwnedAdblockNetwork {
   allows(host: string) {return this.allowedSites.some(site => host === site || host.endsWith('.' + site));}
   async attach(session: Session, page: (frameId?:string, resourceType?:string, requestUrl?:string) => FilterPage, blocked: (block: FilterBlock) => void): Promise<() => void> {
     if (this.sessions.has(session.id)) throw new Error('This browser frame already has a filter responder');
-    const entry = {session, page, blocked}; this.sessions.set(session.id, entry);
+    const entry: Entry = {session, page, blocked, retiring:false, pending:new Set(), streams:new Set()}; this.sessions.set(session.id, entry);
     try {await session.send('Fetch.enable', {patterns: [{urlPattern: '*', requestStage: 'Request'}, {urlPattern: '*', requestStage: 'Response'}]});}
     catch (error) {this.sessions.delete(session.id); throw error;}
     return () => {if (this.sessions.get(session.id) === entry) this.sessions.delete(session.id);};
   }
   has(session: string | undefined) {return !!session && this.sessions.has(session);}
   clear() {this.sessions.clear();}
-  private async responsePolicy(entry: Entry, p: FilterPause, initial: FilterPage, headers: {name: string; value: string}[], approved: () => boolean, filterCurrent: () => boolean) {
+  private closeStream(entry: Entry, work: StreamWork, timeout = 1000): Promise<void> {
+    if(work.closing)return work.closing;if(!work.stream)return Promise.resolve();
+    work.closing=entry.session.send('IO.close',{handle:work.stream},timeout).then(()=>{work.closed=true;work.stream=undefined;},()=>{throw new UncertainFilterStream('The filtered response stream could not be closed');});return work.closing;
+  }
+  private abort(entry: Entry, work: StreamWork): Promise<void> {
+    return work.aborting??=entry.session.send('Fetch.failRequest',{requestId:work.requestId,errorReason:'Aborted'},3000).then(()=>{});
+  }
+  /** Drain known requests while their captured native sessions still exist. New pauses are denied by the host. */
+  async retire(sessionIds: string[]): Promise<void> {
+    const entries=[...new Set(sessionIds)].flatMap(id=>{const entry=this.sessions.get(id);return entry?[entry]:[];});for(const entry of entries)entry.retiring=true;
+    const cancel=entries.flatMap(entry=>[...entry.streams].filter(work=>work.stream&&!work.committing).map(async work=>{await this.closeStream(entry,work);await this.abort(entry,work);}));
+    let timer:ReturnType<typeof setTimeout>|undefined;
+    const drain=(async()=>{await Promise.all(cancel);for(;;){const pending=entries.flatMap(entry=>[...entry.pending]);if(!pending.length)return;await Promise.all(pending);}})();
+    try {await Promise.race([drain,new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(new Error('The browser response cleanup did not finish')),5000);})]);} finally {if(timer)clearTimeout(timer);}
+  }
+  private async responsePolicy(entry: Entry, p: FilterPause, initial: FilterPage, headers: {name: string; value: string}[], approved: () => boolean, filterCurrent: () => boolean, work: StreamWork) {
     const deadline = Date.now() + 30_000, chunks: Buffer[] = [];
-    let stream: string | undefined, length = 0, empty = 0;
+    let length = 0, empty = 0;
     const validate = () => {
       if (!approved()) throw new Error('The filtered request approval changed');
       if (!filterCurrent()) throw new RetiredFilterPolicy('The browser filter policy changed');
+      if(entry.retiring)throw new RetiredFilterPolicy('The browser response is retiring');
       const current = entry.page(p.frameId,p.resourceType,p.request.url);
       if (this.sessions.get(entry.session.id) !== entry || !current.allowed || current.url !== initial.url || current.sourceUrl !== initial.sourceUrl || current.mainFrame !== initial.mainFrame || current.document !== initial.document || current.private !== initial.private) throw new Error('The filtered document changed');
       if (Date.now() >= deadline) throw new Error('The filtered response took too long');
@@ -68,11 +85,12 @@ export class OwnedAdblockNetwork {
     const send = async (method: string, params: object) => {validate(); const result = await entry.session.send(method, params, Math.max(1, deadline - Date.now())); validate(); return result;};
     try {
       validate();
+      work.acquiring=true;
       const taken = await entry.session.send('Fetch.takeResponseBodyAsStream', {requestId: p.requestId}, Math.max(1, deadline - Date.now())) as {stream?: unknown};
       if (typeof taken.stream !== 'string' || !taken.stream) throw new Error('The response stream is unavailable');
-      stream = taken.stream; validate();
+      work.stream = taken.stream;work.started=true;work.acquiring=false;validate();
       for (;;) {
-        const chunk = await send('IO.read', {handle: stream, size: 64 * 1024}) as {data?: unknown; base64Encoded?: unknown; eof?: unknown};
+        const chunk = await send('IO.read', {handle: work.stream, size: 64 * 1024}) as {data?: unknown; base64Encoded?: unknown; eof?: unknown};
         if (typeof chunk.data !== 'string' || chunk.data.length > 90_000 || typeof chunk.eof !== 'boolean') throw new Error('The response stream is invalid');
         const bytes = Buffer.from(chunk.data, chunk.base64Encoded ? 'base64' : 'utf8');
         if (bytes.length > 64 * 1024 || length + bytes.length > 16 * 1024 * 1024 || this.buffered + bytes.length > 64 * 1024 * 1024) throw new Error('The filtered response is too large');
@@ -81,24 +99,25 @@ export class OwnedAdblockNetwork {
         if (!bytes.length && ++empty > 8) throw new Error('The response stream stopped');
         if (bytes.length) empty = 0;
       }
-      validate(); await entry.session.send('IO.close', {handle: stream}, Math.max(1, deadline - Date.now())); stream = undefined; validate();
+      validate();await this.closeStream(entry,work,Math.max(1,deadline-Date.now()));validate();
       const body = Buffer.concat(chunks);
       // A body override makes the additional policy take effect. The header-only real-browser test left the inline script running.
       const copied = headers.filter(h => !['content-length', 'transfer-encoding', 'content-encoding', 'cache-control'].includes(h.name.toLowerCase()));
       validate();
+      work.committing=true;
       await entry.session.send('Fetch.fulfillRequest', {requestId: p.requestId, responseCode: p.responseStatusCode, responseHeaders: [...copied, {name: 'Content-Length', value: String(body.length)}, {name: 'Cache-Control', value: 'no-store'}], body: body.toString('base64')}, Math.max(1, deadline-Date.now()));
       if (!approved() || this.sessions.get(entry.session.id) !== entry || !entry.page(p.frameId,p.resourceType,p.request.url).allowed) throw new Error('The filtered frame changed');
     } finally {
       this.buffered -= length;
-      if (stream) {
-        try {await entry.session.send('IO.close', {handle: stream}, 1000);}
-        catch {throw new UncertainFilterStream('The filtered response stream could not be closed');}
-      }
+      await this.closeStream(entry,work);
     }
   }
-  async respond(p: FilterPause, sid: string | undefined, approved: () => boolean = () => true): Promise<boolean> {
-    const entry = sid ? this.sessions.get(sid) : undefined;
-    if (!entry) return false;
+  respond(p: FilterPause, sid: string | undefined, approved: () => boolean = () => true): Promise<boolean> {
+    const entry=sid?this.sessions.get(sid):undefined;if(!entry)return Promise.resolve(false);
+    const operation=Promise.resolve().then(()=>this.run(entry,p,sid!,approved));entry.pending.add(operation);void operation.then(()=>entry.pending.delete(operation),()=>entry.pending.delete(operation));return operation;
+  }
+  private async run(entry: Entry, p: FilterPause, sid: string, approved: () => boolean): Promise<boolean> {
+    if(entry.retiring){await entry.session.send('Fetch.failRequest',{requestId:p.requestId,errorReason:'Aborted'},3000);return true;}
     if (!approved()) throw new Error('The filtered request approval changed');
     const page = entry.page(p.frameId,p.resourceType,p.request.url), engine = this.source.engine;
     if (!page.allowed) return false;
@@ -119,9 +138,10 @@ export class OwnedAdblockNetwork {
       if (csp.length > 64 * 1024 || /[\r\n]/.test(csp)) throw new Error('The filter policy is invalid');
       const headers = p.responseHeaders ?? [];
       if (!Number.isInteger(p.responseStatusCode) || p.responseStatusCode! < 100 || p.responseStatusCode! > 599 || headers.length > 512) throw new Error('The response headers could not be filtered');
-      const version=this.policyVersion;
-      try {await this.responsePolicy(entry, p, page, [...headers, {name: 'Content-Security-Policy', value: csp}], approved,()=>this.source.engine===engine&&this.policyVersion===version);}
-      catch(error){if(!(error instanceof RetiredFilterPolicy))throw error;await send('Fetch.failRequest',{requestId,errorReason:'Aborted'});}
+      const version=this.policyVersion,work:StreamWork={requestId,acquiring:false,started:false,closed:false,committing:false};entry.streams.add(work);
+      try {await this.responsePolicy(entry, p, page, [...headers, {name: 'Content-Security-Policy', value: csp}], approved,()=>this.source.engine===engine&&this.policyVersion===version,work);}
+      catch(error){if(error instanceof UncertainFilterStream||work.committing||work.acquiring||(!(error instanceof RetiredFilterPolicy)&&!(entry.retiring&&(!work.started||work.closed))))throw error;await this.abort(entry,work);}
+      finally {entry.streams.delete(work);}
       return true;
     }
     if (main) {await go(); return true;}

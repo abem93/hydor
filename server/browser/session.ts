@@ -114,6 +114,7 @@ export class Chromium {
   private filterEffectEngine?: OwnedAdblockEngine;
   private filterLifecycle?: OwnedFilterLifecycle;
   private filterNetwork?: OwnedAdblockNetwork;
+  private retiringFilterTabs = new WeakSet<Tab>();
   private filterStats?: OwnedFilterStats;
   private filterStopped: Promise<void> = Promise.resolve();
   private filterStopping = false;
@@ -477,6 +478,7 @@ export class Chromium {
   }
 
   async disposeContext(ctx: string) {
+    if(this.filterNetwork)await this.retireFilterTabs([...this.tabs.values()].filter(tab=>this.filterTabContexts.get(tab)===ctx));
     const helpers = this.filterHelpers;
     try {
       if (helpers?.hasContext(ctx)) await helpers.disposeContext(ctx);
@@ -651,7 +653,15 @@ export class Chromium {
     if (owner.tabs.includes(t)) owner.tabGone(t);
   }
 
+  private async retireFilterTabs(tabs: Tab[]) {
+    if(!this.filterNetwork)return;
+    const selected=new Set(tabs);for(const tab of selected){this.retiringFilterTabs.add(tab);tab.suspendFilterFrames();}
+    try {await Promise.all([this.filterNetwork.retire([...this.sessions].filter(([,tab])=>selected.has(tab)).map(([id])=>id)),...tabs.map(tab=>this.filterEffectTabs.get(tab)?.settle())]);}
+    catch(error){await this.close(true);throw error;}
+  }
+
   async closeTab(t: Tab) {
+    if(this.filterNetwork)await this.retireFilterTabs([t]);
     if (t.asleep && !this.ownedPersonal) {
       // No page to close: the desktop app forgets the history it kept.
       this.asleepTabs.delete(t.targetId);
@@ -720,7 +730,7 @@ export class Chromium {
     return {
       current: () => {
         if (this.closed || lookup() !== tab) return false;
-        if (tab && (!owner || tab.closed || this.tabs.get(tab.liveId) !== tab || ownerOf(tab) !== owner || owner.closed || owner.chromium !== this || owner.takeovers !== generation || owner.driver !== driver)) return false;
+        if (tab && (this.retiringFilterTabs.has(tab) || !owner || tab.closed || this.tabs.get(tab.liveId) !== tab || ownerOf(tab) !== owner || owner.closed || owner.chromium !== this || owner.takeovers !== generation || owner.driver !== driver)) return false;
         if (tab?.incognito) {const context = this.filterTabContexts.get(tab);if (!context || owner!.privateCtx !== context || this.contexts.get(context) !== owner) return false;}
         return JSON.stringify(read()) === stamp;
       },

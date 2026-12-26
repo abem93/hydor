@@ -1,0 +1,237 @@
+{
+  "status": "managed-stream-close-regression-fixed-ordinary-activation-incomplete",
+  "parentCommit": "2161ab3b6864a9e3e71ca9e76f41f1c992e6a3f5",
+  "sourceHashes": {
+    "server/browser/owned-adblock-network.ts": "b68073e1e089c790609bd2654b7ff427edf7eabbee7765a04d6b0194bc72850d",
+    "server/browser/owned-adblock-network-test.ts": "43c3c29cb4d33834dbc52636e52c12df60c8f5166207f3f35d6be64f6f637672",
+    "server/browser/session.ts": "3096cd3b0caec29392a40176f04862cb041139fc86dfd83712032a8986219872",
+    "server/browser/owned-filter-host-browser-test.ts": "f9a01b73068f83608f6fe3ca387202a9ec6c2e84c78567a546680bf415844e22"
+  },
+  "before": {
+    "log": "/tmp/hydor-check-f_legd4j/run.log",
+    "sha256": "06f2d1a87b7d3ef3343db5e6227b1da9f705158ea0c10fbb15fd93cc018e96ef",
+    "sourceHashes": {
+      "server/browser/session.ts": "aeec9d4b00cea0bd15aa19ef0409f883e606b0c6fa2c268956cda546aca29fd1",
+      "server/browser/owned-adblock-network.ts": "98d7229887e56ef0ecdf275bfdc56dc7cca5403072b92a3e30f6384d16e7df67",
+      "server/browser/owned-filter-host-browser-test.ts": "a88d5eff2c318ca6ad61357fa929a14304a7707973698284e47529ec3867a436"
+    },
+    "signal": "Closing a tab after native response-stream acquisition stopped the browser and a separate keeper tab."
+  },
+  "reviewRegression": {
+    "log": "/tmp/hydor-check-v83e2r9s/run.log",
+    "sha256": "e142a69df43a80eded4e6b0110e9e2030a2f3b4df925419d182f69d69f020fa2",
+    "signal": "The initial retirement path treated an unconfirmed acquisition as a known cancellation. An explicit acquisition-in-flight flag now preserves uncertainty; no abort claims an unconfirmed handle was cleaned."
+  },
+  "after": {
+    "log": "/tmp/hydor-check-ayaik3cy/run.log",
+    "sha256": "0bc3fedf52cd9cb31fd91d421a1d4aa5cd8103255543f3a33fe8b4b352cf706a",
+    "types": true,
+    "explicitIsolatedScripts": 120,
+    "proof": "/tmp/hydor-check-ayaik3cy/tmp/hydor-filter-host-proof-KVzUvP/proof.json",
+    "proofSha256": "4a8d6e556beae59ee7efe97be455009fd4bc8b0a4d0e3315dcd32cba6a8b91b7",
+    "observed": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/159.0.8154.113",
+        "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "jsVersion": "15.9.128.73"
+      },
+      "generatedDataOnly": true,
+      "genuineBackendIPC": true,
+      "realKeychainUsed": false,
+      "protectedVaultAcceptance": false,
+      "defaultApplicationNetworkFilteringEnabled": false,
+      "privateStartupNetworkFilteringEnabled": true,
+      "automaticProductionConfigurationEnabled": false,
+      "documentEffectEngineConfigured": true,
+      "foreignEngineOverrideRefused": true,
+      "managedListSelectionFollowsPrefs": true,
+      "backendOwnsFilterEngine": true,
+      "privateStartupOptionUsed": true,
+      "nativeBrowserRestartUsesOfflineCache": true,
+      "pendingRefreshAbortedOnClose": true,
+      "gracefulRestartPreservesProfile": true,
+      "otherProfileStartupRefused": true,
+      "forcedListRefreshDoesNotReplayScripts": true,
+      "automaticDocumentStartEffects": true,
+      "automaticNormalWakeRestoresStylesWithoutScriptReplay": true,
+      "pageDebuggerStatementDoesNotStall": true,
+      "automaticEarlyFrameCases": [
+        {
+          "private": false,
+          "route": "/automatic-siblings",
+          "frames": 3,
+          "nativeSessions": 1,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": false,
+          "route": "/automatic-cross",
+          "frames": 3,
+          "nativeSessions": 2,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": false,
+          "route": "/automatic-srcdoc",
+          "frames": 2,
+          "nativeSessions": 1,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": false,
+          "route": "/automatic-sandbox",
+          "frames": 2,
+          "nativeSessions": 2,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": true,
+          "route": "/automatic-siblings",
+          "frames": 3,
+          "nativeSessions": 1,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": true,
+          "route": "/automatic-cross",
+          "frames": 3,
+          "nativeSessions": 2,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": true,
+          "route": "/automatic-srcdoc",
+          "frames": 2,
+          "nativeSessions": 1,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": true,
+          "route": "/automatic-sandbox",
+          "frames": 2,
+          "nativeSessions": 2,
+          "allEarliestScriptsObservedEffects": true
+        }
+      ],
+      "documentPolicyCases": [
+        {
+          "private": false,
+          "disableRemovesStyles": true,
+          "topSiteAllowanceCoversCrossOriginFrames": true,
+          "allowedNewDocumentHasNoScriptEffect": true,
+          "childHostAllowanceDoesNotExemptTopSite": true,
+          "reenableDoesNotReplayScripts": true,
+          "rapidChangesUseLatestPolicy": true,
+          "frozenPolicyChange": true
+        },
+        {
+          "private": true,
+          "disableRemovesStyles": true,
+          "topSiteAllowanceCoversCrossOriginFrames": true,
+          "allowedNewDocumentHasNoScriptEffect": true,
+          "childHostAllowanceDoesNotExemptTopSite": true,
+          "reenableDoesNotReplayScripts": true,
+          "rapidChangesUseLatestPolicy": true,
+          "frozenPolicyChange": false
+        }
+      ],
+      "nativeNetworkCases": [
+        {
+          "private": false,
+          "blockedBeforeServer": true,
+          "scriptAndBinarySurrogates": true,
+          "firstNavigationCspAndCompressedBodies": true,
+          "originalPolicyAndCookieRetained": true,
+          "privateTotalsOnly": false,
+          "personalBrowsingRetainsUnrestrictedPolicy": true
+        },
+        {
+          "private": true,
+          "blockedBeforeServer": true,
+          "scriptAndBinarySurrogates": true,
+          "firstNavigationCspAndCompressedBodies": true,
+          "originalPolicyAndCookieRetained": true,
+          "privateTotalsOnly": true,
+          "personalBrowsingRetainsUnrestrictedPolicy": true
+        }
+      ],
+      "adAllowanceCannotBypassTaskApproval": true,
+      "crossProcessChildRetainsTaskApproval": true,
+      "guardReconfigurationRetainsResponseInterception": true,
+      "policyChangeAfterStreamAcquisitionCancelsOnlyRequest": true,
+      "managedStreamClosureCases": [
+        {
+          "kind": "normal-tab",
+          "closeAcks": 1,
+          "abortAcks": 1,
+          "fulfills": 0,
+          "keeperSameDocument": true,
+          "cleanupBeforeNativeDestruction": true
+        },
+        {
+          "kind": "private-tab",
+          "closeAcks": 1,
+          "abortAcks": 1,
+          "fulfills": 0,
+          "keeperSameDocument": true,
+          "cleanupBeforeNativeDestruction": true
+        },
+        {
+          "kind": "private-context",
+          "closeAcks": 1,
+          "abortAcks": 1,
+          "fulfills": 0,
+          "keeperSameDocument": true,
+          "cleanupBeforeNativeDestruction": true
+        }
+      ],
+      "twoPrivatePartitionsIsolated": true,
+      "retiringPrivatePopupRejected": true,
+      "popupCloseFaultContainedInPrivateContext": true,
+      "normalPrivateStyles": true,
+      "hiddenHelpersNotAdopted": true,
+      "staleGenerationRefused": true,
+      "nativeContextSelectionRefusedStaleUI": true,
+      "uiContextClearedBeforeCleanup": true,
+      "normalSurvivesPrivateDisposal": true,
+      "privateCookiesForgotten": true,
+      "closedOwnerCleanupKeepsNativeLease": true,
+      "nativeDisposalFaultInjected": true,
+      "faultWaitsForOwnedBrowserExit": true,
+      "persistentProfilePreserved": true,
+      "closedHostRejectsLaterFilterRefresh": true,
+      "privateHostAbsentFromSavedStatistics": true
+    }
+  },
+  "verified": [
+    "Backend-managed tab/private-context closure denies new request grants, cancels known unfulfilled responses and drains native work before target destruction",
+    "Captured normal tab, private tab and whole private-context native sessions each acknowledge one stream close and one request abort with zero fulfillments",
+    "Native target/context destruction is observed after those acknowledgements",
+    "Keeper tab retains the same native loader and one scriptlet invocation; the owned browser stays available",
+    "Late successful acquisition is closed and aborted without reading its retired body",
+    "Unconfirmed acquisition and cleanup errors remain errors; work that may have begun fulfillment is never downgraded to known cancellation",
+    "Duplicate cancel/cleanup paths share native command promises; new pauses on retiring entries are denied",
+    "Existing approval-first, private-statistics, network/CSP, helper/context, cache/restart and disposal-fault checks pass"
+  ],
+  "limits": {
+    "scope": "Managed backend tab/context closure before fulfillment; arbitrary native detach, navigation/ownership changes and later fulfillment timing remain separate acceptance gates.",
+    "ordinaryApplicationActivationEnabled": false,
+    "proceduralRuntimeConnected": false,
+    "authenticatedControlsConnected": false,
+    "currentSourcePackageAccepted": false,
+    "currentLinuxAcceptance": false,
+    "physicalAcceptance": false,
+    "realKeychainUsed": false,
+    "realDataUsed": false,
+    "installedAppChangedByThisWork": false,
+    "liveHandoffPerformed": false
+  },
+  "remaining": [
+    "Additional fulfillment/teardown timing, navigation/ownership and unsolicited native-frame retirement acceptance",
+    "Procedural/DOM runtime, authenticated owned controls, workers/WebSockets and buffered-body performance",
+    "Ordinary activation and source-matched package/Linux/provider/physical/iPad acceptance",
+    "Human complete recovery import, cold backup and freshly idle handoff"
+  ]
+}

@@ -88,3 +88,20 @@ bodyMode='close-fails';afterSend=method=>{if(method==='IO.read')enabled=false;};
 network.configure(['unrelated.generated.invalid']);afterSend=method=>{if(method==='IO.read')network.configure(['unrelated.generated.invalid']);};assert.equal(await network.respond(response,session.id),true);assert.equal(calls.at(-1)?.method,'Fetch.fulfillRequest','Unchanged allowances do not retire a buffered response');afterSend=()=>{};network.configure([]);
 detach(); assert.equal(network.has(session.id), false); assert.equal(await network.respond(request('https://ads.generated.invalid/a.js'), session.id), false);
 console.log('Owned filter responder: real rules, surrogate bytes/no-cache, CSP preservation, top/subframe distinction, allowed sites, privacy marker and closed-frame refusal passed. Caller policy and browser integration are separate.');
+
+{
+ let began!:()=>void,release!:()=>void;const started=new Promise<void>(resolve=>{began=resolve;}),gate=new Promise<void>(resolve=>{release=resolve;}),trace:string[]=[];
+ const retiring=new OwnedAdblockNetwork({engine,kind:()=> 'ad'}),session={id:'unknown-acquisition',async send(method:string){trace.push(method);if(method==='Fetch.takeResponseBodyAsStream'){began();await gate;throw Error('Generated unconfirmed acquisition');}return {};}};
+ await retiring.attach(session,()=>({url:'https://site.generated.invalid/',sourceUrl:'https://site.generated.invalid/',mainFrame:'root',private:false,allowed:true}),()=>{});
+ const reading=retiring.respond(response,session.id);await started;const closing=retiring.retire([session.id]);release();const results=await Promise.allSettled([reading,closing]);assert.equal(results.every(result=>result.status==='rejected'),true,'Unconfirmed stream acquisition remains uncertain during retirement');assert(!trace.includes('Fetch.failRequest'),'An unconfirmed acquired handle cannot be treated as cleaned up');
+}
+
+for(const mode of ['reading','late-acquisition','close-fails']){
+ let began!:()=>void,release!:()=>void;const started=new Promise<void>(resolve=>{began=resolve;}),gate=new Promise<void>(resolve=>{release=resolve;}),trace:string[]=[];
+ const retiring=new OwnedAdblockNetwork({engine,kind:()=> 'ad'}),session={id:'retirement-'+mode,async send(method:string){trace.push(method);if(method==='Fetch.takeResponseBodyAsStream'){if(mode==='late-acquisition'){began();await gate;}return {stream:'owned-retiring-stream'};}if(method==='IO.read'){began();await gate;return {data:'generated',eof:true};}if(method==='IO.close'){release();if(mode==='close-fails')throw Error('Generated cleanup failure');}return {};}};
+ const off=await retiring.attach(session,()=>({url:'https://site.generated.invalid/',sourceUrl:'https://site.generated.invalid/',mainFrame:'root',private:false,allowed:true}),()=>{});
+ const reading=retiring.respond(response,session.id);await started;const closing=retiring.retire([session.id]);if(mode==='late-acquisition')release();const results=await Promise.allSettled([reading,closing]);
+ if(mode==='close-fails'){assert(results.every(result=>result.status==='rejected'&&result.reason instanceof UncertainFilterStream));assert(!trace.includes('Fetch.failRequest'));}
+ else {assert(results.every(result=>result.status==='fulfilled'));assert.equal(trace.filter(method=>method==='IO.close').length,1);assert.equal(trace.filter(method=>method==='Fetch.failRequest').length,1);assert(!trace.includes('Fetch.fulfillRequest'));assert.equal(await retiring.respond(request('https://ads.generated.invalid/'),session.id,()=>false),true,'New work on a retiring session is denied, never granted');assert.equal(trace.at(-1),'Fetch.failRequest');}
+ off();assert(!retiring.has(session.id));
+}
