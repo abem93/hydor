@@ -46,3 +46,9 @@ console.log('PASS effect coordinator protocol control: before/after-resume order
 {
  const f=fixture();f.hold();await f.effects.prepare(f.session,true);f.parsed();f.pause();await f.started;const before=f.trace.length;f.effects.shutdown();f.release();await f.effects.settle();assert.equal(f.trace.length,before,'Terminal coordinator shutdown sends no late effect or resume commands');assert.equal(f.scripts,0);assert.equal(f.listeners(),0);
 }
+
+{
+ const f=fixture();f.hold();const restoring=f.effects.restore();await f.started;let settled=false;
+ const barrier=f.effects.settle().then(()=>{settled=true;});await new Promise<void>(resolve=>setImmediate(resolve));
+ try {assert.equal(settled,false,'Restoration participates in the sleep/shutdown barrier');} finally {f.release();await Promise.all([restoring,barrier]);f.effects.shutdown();}
+}

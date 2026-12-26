@@ -121,7 +121,10 @@ export class OwnedFilterEffects {
   }
   async restore(): Promise<void> {
     await this.settle();if (this.closed || this.failed || !this.options.enabled()) return;
-    for (const scope of this.options.frames()?.scopes() ?? []) {const prepared = await this.begin(scope);await prepared.finish();}
+    const restoring = (async () => {
+      for (const scope of this.options.frames()?.scopes() ?? []) {const prepared = await this.begin(scope);await prepared.finish();}
+    })();
+    this.remember(restoring);await restoring;
   }
   shutdown() {this.closed = true;this.epoch++;for (const row of [...this.sessions.values()]) this.forget(row);for (const state of this.states) {state.off?.();state.off = undefined;}this.states.clear();this.retired.clear();this.starting = new WeakMap();}
 }

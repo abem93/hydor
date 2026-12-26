@@ -1,0 +1,89 @@
+{
+  "status": "restoration-quiescence-regression-fixed",
+  "parentCommit": "5e5c9473b7bca44f5c93f36541585acd835797d8",
+  "sourceHashes": {
+    "server/browser/owned-filter-effects.ts": "dad9820058c32e8e4331269004d0c2630ce9d23c8811cdf3fb6c365c5b382896",
+    "server/browser/owned-filter-effects-test.ts": "04558c4dde93225ef38cff11e43324a194a6e11c0fd551152dc9a01a210b8128"
+  },
+  "before": {
+    "log": "/tmp/hydor-check-0g4auth_/run.log",
+    "sha256": "4a9ea29acba749dd3adb9d8b331ae01d2ff8b426ca2158cb6ebf427ba9cdf2f5",
+    "signal": "settle resolved while restore was still awaiting a document bind"
+  },
+  "after": {
+    "log": "/tmp/hydor-check-xpkwm54m/run.log",
+    "sha256": "b72b2ddc6ee5432c03c321996fc852037ccaf3481436e3d86b7d0ade5db5bda8",
+    "types": true,
+    "explicitIsolatedScripts": 5,
+    "proof": "/tmp/hydor-check-xpkwm54m/tmp/hydor-filter-host-proof-CMEQth/proof.json",
+    "proofSha256": "05c08a46e3092a264bd0d5a4d80b3fd83d1d2d09c77fcb042306cf48ed32b056",
+    "automaticEarlyFrameCases": [
+      {
+        "private": false,
+        "route": "/automatic-siblings",
+        "frames": 3,
+        "nativeSessions": 1,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": false,
+        "route": "/automatic-cross",
+        "frames": 3,
+        "nativeSessions": 2,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": false,
+        "route": "/automatic-srcdoc",
+        "frames": 2,
+        "nativeSessions": 1,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": false,
+        "route": "/automatic-sandbox",
+        "frames": 2,
+        "nativeSessions": 2,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": true,
+        "route": "/automatic-siblings",
+        "frames": 3,
+        "nativeSessions": 1,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": true,
+        "route": "/automatic-cross",
+        "frames": 3,
+        "nativeSessions": 2,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": true,
+        "route": "/automatic-srcdoc",
+        "frames": 2,
+        "nativeSessions": 1,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": true,
+        "route": "/automatic-sandbox",
+        "frames": 2,
+        "nativeSessions": 2,
+        "allEarliestScriptsObservedEffects": true
+      }
+    ]
+  },
+  "scope": "Restoration after owner/configuration changes now participates in the same tracked work barrier as readiness-pause initialization. The regression holds a bind pending and verifies settle waits until it completes. Genuine backend frame/wake and profile/session lifecycle checks also pass.",
+  "limits": {
+    "currentSourceFull118Check": false,
+    "previousSourceFull118Check": "5e5c9473b7bca44f5c93f36541585acd835797d8",
+    "productionConfigurationEnabled": false,
+    "newPackageAccepted": false,
+    "realDataUsed": false,
+    "installedAppChanged": false,
+    "liveHandoffPerformed": false
+  }
+}
