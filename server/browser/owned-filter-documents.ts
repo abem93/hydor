@@ -211,7 +211,11 @@ export class OwnedFilterDocuments {
       awaitPromise:true,returnByValue:true,
     },5000).then(reply=>{
       const value=this.value(reply);if(absent&&value?.gone===true)return;
-      if(value?.gone!==false||!Array.isArray(value.results)||value.results.length!==1||value.results[0].documentId!==row.documentId||value.results[0].result!==true)throw Error('The page filter runtime effect was not confirmed');
+      if(value?.gone!==false||!Array.isArray(value.results)||value.results.length!==1||value.results[0].documentId!==row.documentId||value.results[0].result!==true){
+        const error=new Error('The page filter runtime effect was not confirmed');
+        if(process.env.HYDOR_ISOLATED==='1')Object.defineProperty(error,'cause',{value:{kind:'owned-filter-runtime-ack',absent,expectedDocument:row.documentId,gone:value?.gone===true?true:value?.gone===false?false:typeof value?.gone,count:Array.isArray(value?.results)?value.results.length:null,results:Array.isArray(value?.results)?value.results.slice(0,2).map((result:unknown)=>{if(!result||typeof result!=='object')return {type:typeof result};const r=result as Record<string,unknown>;return {document:typeof r.documentId==='string'?r.documentId.slice(0,64):typeof r.documentId,frame:typeof r.frameId==='number'?r.frameId:null,resultType:typeof r.result,hasResult:Object.hasOwn(r,'result'),result:r.result===true?true:r.result===false?false:null,hasError:Object.hasOwn(r,'error')};}):null}});
+        throw error;
+      }
     });
   }
   /** Only trusted engine output and the already-attested native binding enter this private runtime. */

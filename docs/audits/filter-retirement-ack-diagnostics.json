@@ -1,0 +1,47 @@
+{
+  "status": "retirement-stop-traced-bounded-acknowledgement-metadata-pending-native-reproduction",
+  "parentCommit": "68feb140b599d6c3a57599eba62df5c1d68da42d",
+  "sourceHashes": {
+    "docs/development.md": "fe5a0d0e29cb8b9d302f8c354333f192ac8865a5b39de63b0dc4b85f3671cf9d",
+    "server/browser/owned-filter-documents.ts": "f79fdd75a8d5e7674afc15e312f9e85e8da4bad8240050adcb5f58c1ebde7291",
+    "server/browser/session.ts": "e77e258d61a5274e05633de7fc01438012706ef48842deb4394166f36301569c"
+  },
+  "trace": {
+    "proof": "/tmp/hydor-native-personal-diagnostics-6ug4gp_e/proof.json",
+    "proofSha256": "9d1b5e0488e54f02e80cbfb5651e6519a7f205a47988e602eb696cc2cb64d061",
+    "firstStop": {
+      "at": 1798273682440,
+      "profile": "browsing",
+      "reason": "The page filter runtime effect was not confirmed",
+      "reasonStack": "Error: The page filter runtime effect was not confirmed\n    at file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:236651:199\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async stop5 (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:236732:13)\n    at async file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:236739:11",
+      "caller": "Error: Isolated browser stop\n    at _Chromium.recordIsolatedStop (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:247742:229)\n    at _Chromium.gone (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:247748:14)\n    at Object.fatal (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:247176:37)\n    at OwnedFilterHelpers.stop (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:237447:26)\n    at OwnedFilterDocuments.uncertain (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:237522:120)\n    at OwnedFilterDocuments.halt (file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:236477:16)\n    at file:///Users/abrahammejia/.codex/worktrees/workstation-upstream/hydor/tauri-client/src-tauri/target/release/bundle/macos/Hydor%20Tauri.app/Contents/Resources/runtime/server/dist/server/index.js:236638:83\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+    },
+    "scope": "The unchanged native Personal Browser failed at the password question after exact-document filter retirement rejected an unconfirmed native acknowledgement. No functional repair is claimed until the actual acknowledgement shape is captured."
+  },
+  "diagnostics": {
+    "isolatedOnly": true,
+    "expectedDocumentAndAtMostTwoNativeResultShapes": true,
+    "pageContentOrCredentialValuesRecorded": false,
+    "executionOrResultValidationChanged": false,
+    "timeoutsOrApprovalsChanged": false
+  },
+  "checks": {
+    "types": true,
+    "latestScripts": 2,
+    "log": "/tmp/hydor-check-h5q_emxz/run.log",
+    "logSha256": "d6b310ea0551eca308ca7fbdff7512cd0ce760a297dc8dfc2aac73d0259aff9b",
+    "earlierFourScriptLog": "/tmp/hydor-check-z7m0jct3/run.log"
+  },
+  "linuxBaseline": {
+    "sourceCommit": "05a4a6053afdd4dcf1f9b06e8af8d054dde148f8",
+    "passed": 844,
+    "total": 847,
+    "proof": "/tmp/hydor-shutdown-linux-host-t4p0a105/proof.json",
+    "driverRestored": true,
+    "ownedVMStopped": true,
+    "notCleared": true
+  },
+  "installedAppChanged": false,
+  "realDataCopied": false,
+  "realKeychainUsed": false
+}

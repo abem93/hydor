@@ -901,7 +901,7 @@ export class Chromium {
       const dir=fs.realpathSync(config.dataDir),stat=fs.statSync(dir);
       if (!/^\/(?:private\/)?tmp\//.test(dir) || (stat.mode&0o077)!==0 || process.getuid&&stat.uid!==process.getuid()) return;
       const error=reason instanceof Error?reason:undefined;
-      fs.writeFileSync(path.join(dir,'browser-stop-diagnostic.json'),JSON.stringify({at:Date.now(),profile:this.profile,reason:error?.message.slice(0,512),reasonStack:error?.stack?.slice(0,4096),caller:new Error('Isolated browser stop').stack?.slice(0,4096)}),{flag:'wx',mode:0o600});
+      fs.writeFileSync(path.join(dir,'browser-stop-diagnostic.json'),JSON.stringify({at:Date.now(),profile:this.profile,reason:error?.message.slice(0,512),reasonStack:error?.stack?.slice(0,4096),detail:(error?.cause as {kind?:string}|undefined)?.kind==='owned-filter-runtime-ack'?error?.cause:undefined,caller:new Error('Isolated browser stop').stack?.slice(0,4096)}),{flag:'wx',mode:0o600});
     } catch {}
   }
   gone(reason?: unknown) {
