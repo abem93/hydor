@@ -53,6 +53,11 @@ export class RetiredFilterDocument extends Error {constructor() {super('The filt
 const NONCE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DOCUMENT = /^[0-9a-f]{32}$/i;
 const opaque = <T>(): T => Object.freeze(Object.create(null)) as T;
+/** Native scripting errors are scoped by the exact tab/document injection that produced them. */
+export function missingFilterDocument(message: unknown, target: {tabId:number;frameId:number;documentId:string}): boolean {
+  return message==='No document with id '+target.documentId+' in tab with id '+target.tabId || message==='No tab with id: '+target.tabId || message==='No frame with ID: '+target.frameId;
+}
+
 
 /** A verified, script-disabled helper lease must belong to the same normal/private browser context. */
 export class OwnedFilterDocuments {
@@ -207,7 +212,7 @@ export class OwnedFilterDocuments {
   private runtimeExecution(row: DocumentRecord, func: string, args: unknown[], absent = false): Promise<void> {
     const injection={target:{tabId:row.tabId,documentIds:[row.documentId]},world:'ISOLATED'};
     return this.helper.send('Runtime.evaluate',{
-      expression:this.expression(`(async()=>{try{return {gone:false,results:await chrome.scripting.executeScript({...${JSON.stringify(injection)},func:${func},args:${JSON.stringify(args)}})};}catch(error){if(${absent}&&(error?.message===${JSON.stringify('No document with id '+row.documentId+' in tab with id '+row.tabId)}||error?.message===${JSON.stringify('No tab with id: '+row.tabId)}))return {gone:true};throw error;}})()`),
+      expression:this.expression(`(async()=>{try{return {gone:false,results:await chrome.scripting.executeScript({...${JSON.stringify(injection)},func:${func},args:${JSON.stringify(args)}})};}catch(error){if(${absent}&&(${missingFilterDocument.toString()})(error?.message,${JSON.stringify({tabId:row.tabId,frameId:row.frameId,documentId:row.documentId})}))return {gone:true};throw error;}})()`),
       awaitPromise:true,returnByValue:true,
     },5000).then(reply=>{
       if(reply.exceptionDetails||!reply.result){

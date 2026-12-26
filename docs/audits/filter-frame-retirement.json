@@ -1,0 +1,25 @@
+{
+  "status": "scoped-source-fix-verified-native-package-acceptance-pending",
+  "parentCommit": "bc4984fb54aab05d9e81c31019a2dd440aa8155f",
+  "before": {
+    "proof": "/tmp/hydor-native-personal-diagnostics-_pm2k5_v/proof.json",
+    "sha256": "4efb8873062f3725e8848fc9fad7b65e24c5e69bee5f7b4ba074eb4a7db4605c",
+    "result": "Native Personal Browser fails before the actual Save password bar because an exact-document retirement call receives the native missing-frame exception. The diagnostic did not record the expected frame number; the fix still requires exact matching to the internal recorded frame."
+  },
+  "change": "Only retired-runtime cleanup recognizes No frame with ID followed by its recorded frame ID, from the native executeScript call already scoped to its exact tab/document. Installation does not use this exception path. Existing exact missing-tab/document paths are unchanged. Wrong IDs, unknown errors and unconfirmed result shapes still fail closed.",
+  "checks": {
+    "types": true,
+    "scriptsPassed": 5,
+    "log": "/tmp/hydor-check-8v8xvp_6/run.log",
+    "logSha256": "e71448df3986da0c337b2f67828232df8abec6bb55f150fd045db1929d4b9303",
+    "classification": "Unit-only exact error matching and serialized-function contract; no fabricated native acceptance.",
+    "nativeCleanup": "Actual normal/private iframe removal with original cleanup command held before dispatch; native confirms missing document and stale runtime installation is refused. This checks the existing absence path, not reproduction of the narrow navigation race."
+  },
+  "fixtureCorrection": "The new stale-installation assertion permits either retired-document or unknown-binding refusal, both legitimate outcomes of the same cleanup. No product validation or original acceptance timeout changed.",
+  "fullNativePersonalBrowserAfterFix": "pending",
+  "linuxCurrentRun": "pending; prior 05a4a605 full run has 844/847 passed and three unresolved failures",
+  "installedAppChanged": false,
+  "realDataCopied": false,
+  "realKeychainUsed": false,
+  "handoffPerformed": false
+}

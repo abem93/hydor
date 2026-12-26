@@ -328,6 +328,31 @@ try{
     for(const frameId of frames){const scope=early.tab.filterFrames?.scope(frameId);assert(scope?.mainWorld);const observed=await scope.session.send('Runtime.evaluate',{uniqueContextId:scope.mainWorld.uniqueId,expression:'({styled:window.generatedEarlyIdentityStyled,scripts:window.generatedEarlyFilterScripts})',returnByValue:true});assert.deepEqual(observed.result.value,{styled:true,scripts:['50%']},JSON.stringify(record));}
   }));
   assert.equal(proof.earlyFrameCases.length,6);proof.nestedSandboxSharedRendererMainAndPrivateEarlyEffects=true;
+  proof.removedRuntimeFrames=[];
+  for(const privateMode of [false,true]){
+    const p=await page(privateMode?privateContext.browserContextId:undefined),h=privateMode?privateHelper:normalHelper;
+    await p.navigate('/root');const tree=await p.s.send('Page.getFrameTree'),frame=tree.frameTree.childFrames[0].frame.id;
+    const bound=await bind(p,h,frame);assert(bound.document.frameId>0);
+    await h.documents.startPageRuntime(bound.binding,{extended:[],observe:true,features:()=>null});
+    let acquired!:()=>void,release!:()=>void,held=false;
+    const pending=new Promise<void>(resolve=>{acquired=resolve;}),gate=new Promise<void>(resolve=>{release=resolve;}),before=h.s.send.bind(h.s);
+    const record:Record<string,unknown>={privateMode,expectedFrame:bound.document.frameId,expectedDocument:bound.document.documentId};proof.removedRuntimeFrames.push(record);
+    h.s.send=(async(method:string,params:Record<string,unknown>={},timeout?:number)=>{
+      const cleanup=method==='Runtime.evaluate'&&String(params.expression).includes('Unexpected retired filter document')&&String(params.expression).includes(bound.document.documentId);
+      if(cleanup&&!held){held=true;acquired();await gate;}
+      const reply=await before(method,params,timeout);
+      if(cleanup){record.nativeException=reply.exceptionDetails?.exception?.description?.split('\n')[0];record.nativeValue=reply.result?.value;}
+      return reply;
+    })as typeof h.s.send;
+    try{
+      await p.evaluate('document.querySelector("iframe").remove()');await pending;
+      const after=await p.s.send('Page.getFrameTree');assert(!after.frameTree.childFrames.some((child:any)=>child.frame.id===frame));
+      release();await h.documents.flushRetired();
+      record.retirementConfirmed=true;assert.deepEqual(controllerFailures,[]);
+      await assert.rejects(h.documents.startPageRuntime(bound.binding,{extended:[],observe:true,features:()=>null}),/document changed|Unknown filter document binding/);
+      record.staleInstallationRefused=true;
+    }finally{release();h.s.send=before;}
+  }
   offRawContexts();assert.deepEqual(frameFailures,[]);proof.actualTabFrameRegistryUsed=true;proof.frameRegistryFailures=frameFailures;
   await Promise.all(controllers.map(controller=>controller.close()));assert.deepEqual(controllerFailures,[]);proof.helperCleanupCompleted=true;proof.documentControllerUsed=true;proof.managedHelperLeasesUsed=true;proof.controllerFailures=controllerFailures;
   await leases.disposeContext(privateLeaseContext);await Promise.all([...leaseOperations]);for(const off of leaseOffs)off();leases.shutdown();assert.deepEqual(controllerFailures,[]);
