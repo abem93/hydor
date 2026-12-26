@@ -1,0 +1,273 @@
+{
+  "status": "acknowledged-completion-close-regression-fixed-ordinary-activation-incomplete",
+  "parentCommit": "3cc61cc4c4f7bebe05d19f089a967c361654595f",
+  "sourceHashes": {
+    "server/browser/session.ts": "10e6b08df0c895e9b9ba1cea8022676b124b473eb90945481bfc0bf444333c0c",
+    "server/browser/owned-request-dispatcher.ts": "77a728caecd9b9b6ca4ba273cb4df1983633352ea515f88f585758ef5427f321",
+    "server/browser/owned-request-dispatcher-test.ts": "98e3b7f183991bcd494faaf219bd8d87396798245587776763caa98da0ea944d",
+    "server/browser/owned-adblock-network.ts": "5ec611606dea72194f367492165620a76c6fc83afe8fbb2f78aa0ead5892997a",
+    "server/browser/owned-adblock-network-test.ts": "5ab44d5ce4d65d0de070a45abea5c229dba8743cd4786c0b68ea685622386264",
+    "server/browser/owned-filter-host-browser-test.ts": "4dbeca1d1080031caa13fb9ce315ce535126c3befa575846f12be4f82865e9e2"
+  },
+  "before": {
+    "log": "/tmp/hydor-check-g8rmee9i/run.log",
+    "sha256": "51f26b054cc05dba99bbce10da1afaa972bf10e4470b534570861423d9c668cf",
+    "sourceHashes": {
+      "server/browser/session.ts": "3096cd3b0caec29392a40176f04862cb041139fc86dfd83712032a8986219872",
+      "server/browser/owned-adblock-network.ts": "b68073e1e089c790609bd2654b7ff427edf7eabbee7765a04d6b0194bc72850d",
+      "server/browser/owned-request-dispatcher.ts": "0222752549e097dd7db2a179f2918b2a38e2cb52e11a6d9200f905169c4a5583",
+      "server/browser/owned-filter-host-browser-test.ts": "b2787461265ba2e83dc75dee0911ae476e6583fd3c20c6a48c151a8afef06a88"
+    },
+    "signal": "After a real native fulfillment acknowledgement was held before backend delivery, managed close stopped the browser and keeper instead of recognizing the completed decision."
+  },
+  "after": {
+    "log": "/tmp/hydor-check-nwm2hxfa/run.log",
+    "sha256": "b67aa438e24a2119500b4c8c4f6a72348500c90513b46758f0d24d0bba704a78",
+    "types": true,
+    "explicitIsolatedScripts": 120,
+    "proof": "/tmp/hydor-check-nwm2hxfa/tmp/hydor-filter-host-proof-90Rd9t/proof.json",
+    "proofSha256": "ea662ff91c40d632f2624a20b54a75d677f2b63bc31fb4d7a3f44d0e5d99f441",
+    "observed": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/159.0.8154.113",
+        "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "jsVersion": "15.9.128.73"
+      },
+      "generatedDataOnly": true,
+      "genuineBackendIPC": true,
+      "realKeychainUsed": false,
+      "protectedVaultAcceptance": false,
+      "defaultApplicationNetworkFilteringEnabled": false,
+      "privateStartupNetworkFilteringEnabled": true,
+      "automaticProductionConfigurationEnabled": false,
+      "documentEffectEngineConfigured": true,
+      "foreignEngineOverrideRefused": true,
+      "managedListSelectionFollowsPrefs": true,
+      "backendOwnsFilterEngine": true,
+      "privateStartupOptionUsed": true,
+      "nativeBrowserRestartUsesOfflineCache": true,
+      "pendingRefreshAbortedOnClose": true,
+      "gracefulRestartPreservesProfile": true,
+      "otherProfileStartupRefused": true,
+      "forcedListRefreshDoesNotReplayScripts": true,
+      "automaticDocumentStartEffects": true,
+      "automaticNormalWakeRestoresStylesWithoutScriptReplay": true,
+      "pageDebuggerStatementDoesNotStall": true,
+      "automaticEarlyFrameCases": [
+        {
+          "private": false,
+          "route": "/automatic-siblings",
+          "frames": 3,
+          "nativeSessions": 1,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": false,
+          "route": "/automatic-cross",
+          "frames": 3,
+          "nativeSessions": 2,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": false,
+          "route": "/automatic-srcdoc",
+          "frames": 2,
+          "nativeSessions": 1,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": false,
+          "route": "/automatic-sandbox",
+          "frames": 2,
+          "nativeSessions": 2,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": true,
+          "route": "/automatic-siblings",
+          "frames": 3,
+          "nativeSessions": 1,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": true,
+          "route": "/automatic-cross",
+          "frames": 3,
+          "nativeSessions": 2,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": true,
+          "route": "/automatic-srcdoc",
+          "frames": 2,
+          "nativeSessions": 1,
+          "allEarliestScriptsObservedEffects": true
+        },
+        {
+          "private": true,
+          "route": "/automatic-sandbox",
+          "frames": 2,
+          "nativeSessions": 2,
+          "allEarliestScriptsObservedEffects": true
+        }
+      ],
+      "documentPolicyCases": [
+        {
+          "private": false,
+          "disableRemovesStyles": true,
+          "topSiteAllowanceCoversCrossOriginFrames": true,
+          "allowedNewDocumentHasNoScriptEffect": true,
+          "childHostAllowanceDoesNotExemptTopSite": true,
+          "reenableDoesNotReplayScripts": true,
+          "rapidChangesUseLatestPolicy": true,
+          "frozenPolicyChange": true
+        },
+        {
+          "private": true,
+          "disableRemovesStyles": true,
+          "topSiteAllowanceCoversCrossOriginFrames": true,
+          "allowedNewDocumentHasNoScriptEffect": true,
+          "childHostAllowanceDoesNotExemptTopSite": true,
+          "reenableDoesNotReplayScripts": true,
+          "rapidChangesUseLatestPolicy": true,
+          "frozenPolicyChange": false
+        }
+      ],
+      "nativeNetworkCases": [
+        {
+          "private": false,
+          "blockedBeforeServer": true,
+          "scriptAndBinarySurrogates": true,
+          "firstNavigationCspAndCompressedBodies": true,
+          "originalPolicyAndCookieRetained": true,
+          "privateTotalsOnly": false,
+          "personalBrowsingRetainsUnrestrictedPolicy": true
+        },
+        {
+          "private": true,
+          "blockedBeforeServer": true,
+          "scriptAndBinarySurrogates": true,
+          "firstNavigationCspAndCompressedBodies": true,
+          "originalPolicyAndCookieRetained": true,
+          "privateTotalsOnly": true,
+          "personalBrowsingRetainsUnrestrictedPolicy": true
+        }
+      ],
+      "adAllowanceCannotBypassTaskApproval": true,
+      "crossProcessChildRetainsTaskApproval": true,
+      "guardReconfigurationRetainsResponseInterception": true,
+      "policyChangeAfterStreamAcquisitionCancelsOnlyRequest": true,
+      "managedStreamClosureCases": [
+        {
+          "kind": "normal-tab",
+          "closeAcks": 1,
+          "abortAcks": 1,
+          "fulfills": 0,
+          "keeperSameDocument": true,
+          "cleanupBeforeNativeDestruction": true
+        },
+        {
+          "kind": "private-tab",
+          "closeAcks": 1,
+          "abortAcks": 1,
+          "fulfills": 0,
+          "keeperSameDocument": true,
+          "cleanupBeforeNativeDestruction": true
+        },
+        {
+          "kind": "private-context",
+          "closeAcks": 1,
+          "abortAcks": 1,
+          "fulfills": 0,
+          "keeperSameDocument": true,
+          "cleanupBeforeNativeDestruction": true
+        }
+      ],
+      "confirmedCompletionClosureCases": [
+        {
+          "kind": "normal-tab",
+          "fulfillAcks": 1,
+          "commitAborts": 0,
+          "keeperSameDocument": true,
+          "nativeDestructionAfterDelivery": true
+        },
+        {
+          "kind": "private-tab",
+          "fulfillAcks": 1,
+          "commitAborts": 0,
+          "keeperSameDocument": true,
+          "nativeDestructionAfterDelivery": true
+        },
+        {
+          "kind": "private-context",
+          "fulfillAcks": 1,
+          "commitAborts": 0,
+          "keeperSameDocument": true,
+          "nativeDestructionAfterDelivery": true
+        },
+        {
+          "kind": "closed-owner",
+          "fulfillAcks": 1,
+          "commitAborts": 0,
+          "keeperSameDocument": true,
+          "nativeDestructionAfterDelivery": true
+        },
+        {
+          "kind": "closed-private-context",
+          "fulfillAcks": 1,
+          "commitAborts": 0,
+          "keeperSameDocument": true,
+          "nativeDestructionAfterDelivery": true
+        }
+      ],
+      "twoPrivatePartitionsIsolated": true,
+      "retiringPrivatePopupRejected": true,
+      "popupCloseFaultContainedInPrivateContext": true,
+      "normalPrivateStyles": true,
+      "hiddenHelpersNotAdopted": true,
+      "staleGenerationRefused": true,
+      "nativeContextSelectionRefusedStaleUI": true,
+      "uiContextClearedBeforeCleanup": true,
+      "normalSurvivesPrivateDisposal": true,
+      "privateCookiesForgotten": true,
+      "closedOwnerCleanupKeepsNativeLease": true,
+      "nativeDisposalFaultInjected": true,
+      "faultWaitsForOwnedBrowserExit": true,
+      "persistentProfilePreserved": true,
+      "closedHostRejectsLaterFilterRefresh": true,
+      "privateHostAbsentFromSavedStatistics": true
+    }
+  },
+  "verified": [
+    "Optional post-acknowledgement ownership check is separate from admission; old implementations default to the original current check",
+    "Dispatcher never calls the filter for a denied admission even if completion ownership is true; closed dispatcher invalidates both",
+    "Responder consults completion ownership only after successful native fulfillment and only during managed retirement",
+    "Host still checks original tab/owner/native-context binding, takeover generation, driver and policy; expected closing markers are tolerated only for selected retiring tabs",
+    "Actual normal/private tab, private context, closed owner and closed private-context cases retain the keeper native document and one scriptlet invocation",
+    "Each native case observes one actual fulfillment acknowledgement, zero abort attempts and native destruction after acknowledgement delivery",
+    "Protocol units keep revoked completion ownership and unconfirmed fulfillment rejected, without a second answer",
+    "Existing acquisition/cleanup uncertainty, approval precedence, private persistence, cache and managed pre-fulfillment close checks pass"
+  ],
+  "limits": {
+    "nativeTestMethod": "The test delays delivery only after the original native send resolves successfully; no native result or permission/visibility outcome is fabricated.",
+    "ordinaryApplicationActivationEnabled": false,
+    "proceduralRuntimeConnected": false,
+    "authenticatedControlsConnected": false,
+    "unsolicitedDetachOrNavigationAcceptance": false,
+    "currentSourcePackageAccepted": false,
+    "currentLinuxAcceptance": false,
+    "physicalAcceptance": false,
+    "realKeychainUsed": false,
+    "realDataUsed": false,
+    "installedAppChangedByThisWork": false,
+    "liveHandoffPerformed": false
+  },
+  "remaining": [
+    "Navigation/ownership changes and unsolicited native target/frame retirement while responses are pending",
+    "Procedural/DOM runtime, authenticated owned controls, workers/WebSockets and buffered-body performance",
+    "Ordinary activation and source-matched package/Linux/provider/physical/iPad acceptance",
+    "Human complete recovery import, cold backup and freshly idle handoff"
+  ]
+}

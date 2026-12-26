@@ -105,3 +105,10 @@ for(const mode of ['reading','late-acquisition','close-fails']){
  else {assert(results.every(result=>result.status==='fulfilled'));assert.equal(trace.filter(method=>method==='IO.close').length,1);assert.equal(trace.filter(method=>method==='Fetch.failRequest').length,1);assert(!trace.includes('Fetch.fulfillRequest'));assert.equal(await retiring.respond(request('https://ads.generated.invalid/'),session.id,()=>false),true,'New work on a retiring session is denied, never granted');assert.equal(trace.at(-1),'Fetch.failRequest');}
  off();assert(!retiring.has(session.id));
 }
+
+for(const mode of ['confirmed','revoked','unconfirmed']){
+ let began!:()=>void,release!:()=>void,admit=true;const started=new Promise<void>(resolve=>{began=resolve;}),gate=new Promise<void>(resolve=>{release=resolve;}),trace:string[]=[];
+ const retiring=new OwnedAdblockNetwork({engine,kind:()=> 'ad'}),session={id:'completion-'+mode,async send(method:string){trace.push(method);if(method==='Fetch.takeResponseBodyAsStream')return {stream:'completion-stream'};if(method==='IO.read')return {data:'generated',eof:true};if(method==='Fetch.fulfillRequest'){began();await gate;if(mode==='unconfirmed')throw Error('Generated unconfirmed fulfillment');}return {};}};
+ await retiring.attach(session,()=>({url:'https://site.generated.invalid/',sourceUrl:'https://site.generated.invalid/',mainFrame:'root',private:false,allowed:true}),()=>{});
+ const reading=retiring.respond(response,session.id,()=>admit,()=>mode!=='revoked');await started;admit=false;const closing=retiring.retire([session.id]);release();const results=await Promise.allSettled([reading,closing]);assert(results.every(result=>result.status===(mode==='confirmed'?'fulfilled':'rejected')));assert.equal(trace.filter(method=>method==='Fetch.fulfillRequest').length,1);assert.equal(trace.filter(method=>method==='IO.close').length,1);assert(!trace.includes('Fetch.failRequest'),'A possibly fulfilled request is never answered again');
+}

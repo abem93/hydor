@@ -2,11 +2,13 @@ import type {FilterPause} from './owned-adblock-network.ts';
 
 export interface RequestApproval {
   current(): boolean;
+  /** Ownership after an acknowledged effect; never authorizes a new request. */
+  finishing?(): boolean;
   check(): Promise<string | null>;
   blocked(why: string): void;
 }
 interface RequestFilter {
-  respond(pause: FilterPause, session: string | undefined, approved: () => boolean): Promise<boolean>;
+  respond(pause: FilterPause, session: string | undefined, approved: () => boolean, finishing?: () => boolean): Promise<boolean>;
 }
 interface DispatcherOptions {
   resourceOwns(session?: string): boolean;
@@ -55,7 +57,7 @@ export class OwnedRequestDispatcher {
     };
     if (why) {await deny(why);return;}
     try {
-      if (await this.filtering?.respond(pause, session, () => {try {return !this.closed && approval?.current() === true;} catch {return false;}})) return;
+      if (await this.filtering?.respond(pause, session, () => {try {return !this.closed && approval?.current() === true;} catch {return false;}}, () => {try {return !this.closed && (approval?.finishing ? approval.finishing() : approval?.current()) === true;} catch {return false;}})) return;
     } catch (error) {
       // A filter may already have fulfilled the request or taken its body. Never answer it again.
       this.stop(error instanceof Error ? error : new Error('The browser filter response failed'));return;

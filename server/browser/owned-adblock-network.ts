@@ -71,7 +71,7 @@ export class OwnedAdblockNetwork {
     const drain=(async()=>{await Promise.all(cancel);for(;;){const pending=entries.flatMap(entry=>[...entry.pending]);if(!pending.length)return;await Promise.all(pending);}})();
     try {await Promise.race([drain,new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(new Error('The browser response cleanup did not finish')),5000);})]);} finally {if(timer)clearTimeout(timer);}
   }
-  private async responsePolicy(entry: Entry, p: FilterPause, initial: FilterPage, headers: {name: string; value: string}[], approved: () => boolean, filterCurrent: () => boolean, work: StreamWork) {
+  private async responsePolicy(entry: Entry, p: FilterPause, initial: FilterPage, headers: {name: string; value: string}[], approved: () => boolean, filterCurrent: () => boolean, work: StreamWork, finishing: () => boolean) {
     const deadline = Date.now() + 30_000, chunks: Buffer[] = [];
     let length = 0, empty = 0;
     const validate = () => {
@@ -106,17 +106,18 @@ export class OwnedAdblockNetwork {
       validate();
       work.committing=true;
       await entry.session.send('Fetch.fulfillRequest', {requestId: p.requestId, responseCode: p.responseStatusCode, responseHeaders: [...copied, {name: 'Content-Length', value: String(body.length)}, {name: 'Cache-Control', value: 'no-store'}], body: body.toString('base64')}, Math.max(1, deadline-Date.now()));
+      if(entry.retiring&&finishing())return;
       if (!approved() || this.sessions.get(entry.session.id) !== entry || !entry.page(p.frameId,p.resourceType,p.request.url).allowed) throw new Error('The filtered frame changed');
     } finally {
       this.buffered -= length;
       await this.closeStream(entry,work);
     }
   }
-  respond(p: FilterPause, sid: string | undefined, approved: () => boolean = () => true): Promise<boolean> {
+  respond(p: FilterPause, sid: string | undefined, approved: () => boolean = () => true, finishing: () => boolean = approved): Promise<boolean> {
     const entry=sid?this.sessions.get(sid):undefined;if(!entry)return Promise.resolve(false);
-    const operation=Promise.resolve().then(()=>this.run(entry,p,sid!,approved));entry.pending.add(operation);void operation.then(()=>entry.pending.delete(operation),()=>entry.pending.delete(operation));return operation;
+    const operation=Promise.resolve().then(()=>this.run(entry,p,sid!,approved,finishing));entry.pending.add(operation);void operation.then(()=>entry.pending.delete(operation),()=>entry.pending.delete(operation));return operation;
   }
-  private async run(entry: Entry, p: FilterPause, sid: string, approved: () => boolean): Promise<boolean> {
+  private async run(entry: Entry, p: FilterPause, sid: string, approved: () => boolean, finishing: () => boolean): Promise<boolean> {
     if(entry.retiring){await entry.session.send('Fetch.failRequest',{requestId:p.requestId,errorReason:'Aborted'},3000);return true;}
     if (!approved()) throw new Error('The filtered request approval changed');
     const page = entry.page(p.frameId,p.resourceType,p.request.url), engine = this.source.engine;
@@ -139,7 +140,7 @@ export class OwnedAdblockNetwork {
       const headers = p.responseHeaders ?? [];
       if (!Number.isInteger(p.responseStatusCode) || p.responseStatusCode! < 100 || p.responseStatusCode! > 599 || headers.length > 512) throw new Error('The response headers could not be filtered');
       const version=this.policyVersion,work:StreamWork={requestId,acquiring:false,started:false,closed:false,committing:false};entry.streams.add(work);
-      try {await this.responsePolicy(entry, p, page, [...headers, {name: 'Content-Security-Policy', value: csp}], approved,()=>this.source.engine===engine&&this.policyVersion===version,work);}
+      try {await this.responsePolicy(entry, p, page, [...headers, {name: 'Content-Security-Policy', value: csp}], approved,()=>this.source.engine===engine&&this.policyVersion===version,work,finishing);}
       catch(error){if(error instanceof UncertainFilterStream||work.committing||work.acquiring||(!(error instanceof RetiredFilterPolicy)&&!(entry.retiring&&(!work.started||work.closed))))throw error;await this.abort(entry,work);}
       finally {entry.streams.delete(work);}
       return true;

@@ -161,6 +161,19 @@ async function childRun() {
       finally {host.cdp.send=sendBeforeClose;offClosing();if(ctx){closingOwner.privateCtx=undefined;await host.disposeContext(ctx);}}
     }
     await host.closeTab(keeper);proof.managedStreamClosureCases=closureCases;
+    const commitKeeperOwner=ownerFor(BROWSING_KEY),commitKeeper=await host.newTab(commitKeeperOwner,undefined);await loaded(commitKeeper,'/automatic');const commitKeeperLoader=commitKeeper.loaderId,completionCases:Record<string,unknown>[]=[];
+    for(const kind of ['normal-tab','private-tab','private-context','closed-owner','closed-private-context']){
+      const commitOwner=ownerFor(BROWSING_KEY),ctx=kind.includes('private')?await host.privateContext(commitOwner):undefined,commitTab=await host.newTab(commitOwner,ctx),commitUrl=origin+'/network-csp?closing=committed-'+kind;let commitId:string|undefined,commitSession:string|undefined,acknowledged!:()=>void,releaseAck!:()=>void,fulfillAcks=0,commitAborts=0,delivered=false;const destructions:boolean[]=[];
+      const nativeAcknowledged=new Promise<void>(resolve=>{acknowledged=resolve;}),ackGate=new Promise<void>(resolve=>{releaseAck=resolve;}),sendBeforeCommit=host.cdp.send.bind(host.cdp),offCommit=host.cdp.on('Fetch.requestPaused',(p,sid)=>{if(p.request.url===commitUrl&&p.responseStatusCode!==undefined){commitId=p.requestId;commitSession=sid;}});
+      host.cdp.send=(async(method:string,params:Record<string,unknown>={},session?:string,timeout?:number)=>{
+        if(method==='Target.closeTarget'&&params.targetId===commitTab.liveId||method==='Target.disposeBrowserContext'&&ctx!==undefined&&params.browserContextId===ctx)destructions.push(delivered);
+        const own=commitId!==undefined&&params.requestId===commitId&&session===commitSession;if(own&&method==='Fetch.failRequest')commitAborts++;const reply=await sendBeforeCommit(method,params,session,timeout);
+        if(own&&method==='Fetch.fulfillRequest'){fulfillAcks++;acknowledged();await ackGate;delivered=true;}return reply;
+      }) as typeof host.cdp.send;
+      try {const navigating=commitTab.s.send('Page.navigate',{url:commitUrl});void navigating.catch(()=>{});await nativeAcknowledged;if(kind.startsWith('closed-'))commitOwner.closed=true;let closing:Promise<void>;if(kind.endsWith('context')){commitOwner.privateCtx=undefined;closing=host.disposeContext(ctx!);}else closing=host.closeTab(commitTab);releaseAck();const results=await Promise.allSettled([navigating,closing]);assert.equal(results[1].status,'fulfilled');const alive=await commitKeeper.evaluate<boolean>('document.readyState==="complete"').catch(()=>false);assert.equal(!host.closed&&alive,true,'Confirmed completion during close must preserve the browser');assert.equal(commitKeeper.loaderId,commitKeeperLoader);assert.equal(await commitKeeper.evaluateMain('window.generatedHostCount'),1);assert.equal(fulfillAcks,1);assert.equal(commitAborts,0);assert(destructions.length>0&&destructions.every(Boolean),'Native destruction waits for delivery of the confirmed acknowledgement');completionCases.push({kind,fulfillAcks,commitAborts,keeperSameDocument:true,nativeDestructionAfterDelivery:true});}
+      finally {releaseAck();host.cdp.send=sendBeforeCommit;offCommit();if(ctx){commitOwner.privateCtx=undefined;await host.disposeContext(ctx);}}
+    }
+    await host.closeTab(commitKeeper);proof.confirmedCompletionClosureCases=completionCases;
     const normalOwner=ownerFor('generated-browsing-task'),normal=await host.newTab(normalOwner,undefined);await loaded(normal,'/normal');
     const normalDocs=await host.filterDocuments(normal),normalScope=await scopeFor(normal),normalBinding=await normalDocs.bind(normalScope);
     const normalStyle=await normalDocs.insertStyle(normalBinding,'#fixture{display:none!important}');await normalDocs.completeStyle(normalStyle);assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');

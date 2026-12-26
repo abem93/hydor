@@ -70,3 +70,10 @@ console.log('PASS guarded request dispatch: transfer precedence, approval before
   dispatcher.setFilter({respond:async()=>{current=false;return false;}});
   await dispatcher.dispatch(pause);assert.equal(attempts,1);dispatcher.close();
 }
+
+{
+ let filtered=0;const replies:string[]=[];const dispatcher=new OwnedRequestDispatcher({resourceOwns:()=>false,approval:()=>({current:()=>false,finishing:()=>true,check:async()=>null,blocked:()=>{}}),send:async method=>{replies.push(method);},fatal:()=>assert.fail('Denied admission cannot become a completion')});dispatcher.setFilter({respond:async()=>{filtered++;return true;}});await dispatcher.dispatch(pause);assert.equal(filtered,0);assert.deepEqual(replies,['Fetch.failRequest']);dispatcher.close();
+}
+{
+ let current=true,stable=true;const dispatcher=new OwnedRequestDispatcher({resourceOwns:()=>false,approval:()=>({current:()=>current,finishing:()=>stable,check:async()=>null,blocked:()=>{}}),send:async()=>assert.fail('A handled decision is never answered twice'),fatal:()=>assert.fail('A completion fence does not grant admission')});dispatcher.setFilter({respond:async(_pause,_session,admit,finish)=>{assert(admit());assert(finish!());current=false;assert(!admit());assert(finish!());stable=false;assert(!finish!());dispatcher.close();stable=true;assert(!finish!(),'Closed dispatcher invalidates completion too');return true;}});await dispatcher.dispatch(pause);
+}

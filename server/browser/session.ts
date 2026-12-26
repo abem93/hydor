@@ -727,13 +727,16 @@ export class Chromium {
     };
     const raw = read(), policy = {...raw, allow: [...raw.allow], block: [...raw.block], local: [...raw.local]};
     const stamp = JSON.stringify(policy), generation = owner?.takeovers, driver = owner?.driver;
+    const sameContext = (finishing = false) => {
+      const retiring=!!tab&&finishing&&this.retiringFilterTabs.has(tab);
+      if (this.closed || lookup() !== tab) return false;
+      if (tab && (!owner || tab.closed || this.tabs.get(tab.liveId) !== tab || ownerOf(tab) !== owner || owner.closed&&!retiring || owner.chromium !== this || owner.takeovers !== generation || owner.driver !== driver)) return false;
+      if (tab?.incognito) {const context=this.filterTabContexts.get(tab);if(!context||this.contexts.get(context)!==owner||!retiring&&owner!.privateCtx!==context)return false;}
+      return JSON.stringify(read()) === stamp;
+    };
     return {
-      current: () => {
-        if (this.closed || lookup() !== tab) return false;
-        if (tab && (this.retiringFilterTabs.has(tab) || !owner || tab.closed || this.tabs.get(tab.liveId) !== tab || ownerOf(tab) !== owner || owner.closed || owner.chromium !== this || owner.takeovers !== generation || owner.driver !== driver)) return false;
-        if (tab?.incognito) {const context = this.filterTabContexts.get(tab);if (!context || owner!.privateCtx !== context || this.contexts.get(context) !== owner) return false;}
-        return JSON.stringify(read()) === stamp;
-      },
+      current: () => !(tab&&this.retiringFilterTabs.has(tab))&&sameContext(),
+      finishing: () => sameContext(true),
       check: () => refusal(p.request.url, p.resourceType, policy, config.port),
       blocked: (why: string) => {if (tab) noteBlocked(tab, p.request.url, why);},
     };
