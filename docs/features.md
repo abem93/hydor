@@ -1,5 +1,12 @@
 # Features
 
+### Ordinary owned-browser filtering startup connected
+
+Opening the owned Tauri personal browser now starts its existing filtering lifecycle with the saved preferences and private backend cache. The scope remains the owned personal host: headless/shared/Electron/task contexts gain no new startup permission, and no HTTP route or native capability is added. A genuine private-IPC regression now uses ordinary `ensureBrowser` startup, with no private filter-start call; fixed-catalog synthetic responses verify actual normal/private request blocking, private counters, durable reset and idle updates. The previously missing startup fails before the change and passes afterward. A further regression confirms that opening normal/private tabs during an idle list update previously left their frame network hooks unattached. Those hooks and counters are now installed before waiting; both already-open tab sets filter their later requests once the update completes.
+
+A new native fixture is prepared to verify actual shield allowance/reenabling, statistics reset and reload against generated local pages and a fresh synthetic catalog cache. Source-matched package acceptance for this startup change is pending; the last accepted nine-case package remains `c751c6f40`. Remaining performance/Linux/physical/provider and human recovery/backup/fresh-idle handoff gates stay open. Real data, Keychain, reviews and the installed app are untouched. See [source evidence](audits/owned-filter-default-startup.json).
+
+
 ### Current standalone package: nine isolated checks passed
 
 Standalone package `c751c6f40` passes exact source/server/web/license/signature verification and nine generated-data scenarios: package integrity, headless HTTP, core workspace, engineering, tablet workspace, Personal Browser, file choices, Files and incoming links. The native workspace verifies Scheduled editing/history, calendar-last placement, saved Active filtering, parent/internal visibility, pinned ordering, directory-correct terminals and session browser controls. The 834-pixel tablet check retains terminal output and reattachment, resized-panel persistence and a usable browser. Git discovery, diffs, worktree isolation, stash/restore and selected commits pass without an external remote. Actual filtering statistics/reset UI and private-scope controls also pass. The archived self-contained app and evidence are recorded in [package evidence](audits/native-storage-package.json).

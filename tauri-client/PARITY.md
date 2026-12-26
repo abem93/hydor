@@ -1,5 +1,12 @@
 # Tauri replacement acceptance gate
 
+### Ordinary owned-browser filtering startup connected
+
+Opening the owned Tauri personal browser now starts its existing filtering lifecycle with the saved preferences and private backend cache. The scope remains the owned personal host: headless/shared/Electron/task contexts gain no new startup permission, and no HTTP route or native capability is added. A genuine private-IPC regression now uses ordinary `ensureBrowser` startup, with no private filter-start call; fixed-catalog synthetic responses verify actual normal/private request blocking, private counters, durable reset and idle updates. The previously missing startup fails before the change and passes afterward. A further regression confirms that opening normal/private tabs during an idle list update previously left their frame network hooks unattached. Those hooks and counters are now installed before waiting; both already-open tab sets filter their later requests once the update completes.
+
+A new native fixture is prepared to verify actual shield allowance/reenabling, statistics reset and reload against generated local pages and a fresh synthetic catalog cache. Source-matched package acceptance for this startup change is pending; the last accepted nine-case package remains `c751c6f40`. Remaining performance/Linux/physical/provider and human recovery/backup/fresh-idle handoff gates stay open. Real data, Keychain, reviews and the installed app are untouched. See [source evidence](../docs/audits/owned-filter-default-startup.json).
+
+
 ### Internal browser-page loss verified
 
 Generated actual Chromium checks now close the exact normal and private filtering helper roots while an original feature reply is held. Each destructive case has a separate genuine backend IPC child and fresh profile. Both verify owned-process exit, stale document-capability refusal, no later filter refresh and retention of the generated persistent profile. The existing ownership guard and product code are unchanged. The first profile-reuse refusal and later assertion-wording mismatch remain recorded. This strengthens failure-path evidence for the unchanged runtime of package `c751c6f40`; it does not activate ordinary filtering or clear physical/provider/live-data handoff gates. See [root-loss evidence](../docs/audits/owned-filter-root-loss.json).

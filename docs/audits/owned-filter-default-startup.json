@@ -1,0 +1,90 @@
+{
+  "status": "ordinary-owned-filter-startup-and-idle-update-race-verified-source-package-pending",
+  "parentCommit": "be87f2a1c2da9e08b3063018557b17ffca02ff93",
+  "sourceHashes": {
+    "server/browser/session.ts": "094e78a9e6331173cda8f549e9355cea05f54d6009424f80529acc0e1d2d94a4",
+    "server/tauri-filter-ipc-test.ts": "9234cec0894bfe42b4799047003f201925b3ee220171164a5b7b45768894777f",
+    "server/find/shipped-vectors.json": "eb6e202c303ae7443a0155b7402ff4a030040cbb56090bebeec08ff659226736",
+    "tauri-client/tests/native-personal-browser.mjs": "25d1d1b90534c7ee2768c512caf0e7ea9587ec4591a6c06bea701d10348ad8c0",
+    "tauri-client/tests/native-filtering.mjs": "9ac556e90e5fe01106fb50af9368b9a3640f7458a1d73f51096223355202be9b",
+    "tauri-client/tests/filtering-proof.js": "f083ed33c714ef83a7296831d3a7d6f65666dffeedee5f1f7e94c42be9c9354f",
+    "tauri-client/tests/filter-cache.mjs": "40fcec88a877494c8b4e92afd8509e9a2dfd1be94aa014c2be6056bc52b6699f"
+  },
+  "privateIPCProof": "/tmp/hydor-check-qnenfp75/tmp/hydor-filter-ipc-i6mmIH/proof.json",
+  "privateIPCProofSha256": "9a5794874088e62da1789d23b6abb79d24031f887a57b951ae09f8bba5ed56c6",
+  "privateIPCAssertions": {
+    "genuinePrivateIPC": true,
+    "ordinaryBrowserStartupFiltering": true,
+    "openedDuringIdleListUpdate": true,
+    "existingNormalPrivateFramesFiltered": true,
+    "privateStartupOptionsUsed": false,
+    "fixedCatalogSyntheticFetchOnly": true,
+    "firstIdleResetPreservesBrowserRoot": true,
+    "realBrowserRegistry": true,
+    "realNormalPrivateBlocking": true,
+    "privateSinceAndSiteTotalZero": true,
+    "resetDurableWithoutClearingPageCounts": true,
+    "idleMetadataAndExplicitUpdateWithoutBrowser": true,
+    "generatedDataOnly": true,
+    "realKeychainUsed": false,
+    "nativeWindowAcceptance": false
+  },
+  "beforeSignals": [
+    {
+      "log": "/tmp/hydor-check-g8qral_c/run.log",
+      "cause": "Ordinary ensureBrowser startup did not attach filtering without the private fourth startup argument."
+    },
+    {
+      "log": "/tmp/hydor-check-a6cbgr2g/run.log",
+      "cause": "Tabs opened during a held idle list update reached the generated server twice, despite a ready one-rule engine, because their network hooks were never attached."
+    }
+  ],
+  "focusedVerification": {
+    "types": true,
+    "scripts": 5,
+    "log": "/tmp/hydor-check-qnenfp75/run.log",
+    "logSha256": "6cbef881a55bb1f3fc27293be26e50ddb0b8fafeafc35da05fc6e2b6d9cebdb2"
+  },
+  "guide": {
+    "topic": "07-web.md",
+    "allEightLanguagesUpdated": true,
+    "headingsAndLinkOrderUnchanged": true,
+    "newUILabels": false,
+    "vectorsLog": "/tmp/hydor-check-qcr7ve04/run.log",
+    "vectorsLogSha256": "2d5eabce1206a77cba606f3fd4df756bca242318b4bb3923506167ee410402af"
+  },
+  "nativeFixture": {
+    "file": "tauri-client/tests/native-filtering.mjs",
+    "status": "prepared-not-yet-run",
+    "cache": "Fresh fixed-catalog synthetic list/resource files through the actual shared store. The packaged engine builds its own cache; no public list request is needed.",
+    "checks": [
+      "Actual ordinary Browser entry and normal/private request blocking.",
+      "Actual shield allow/block switches, private metadata, statistics/reset and reload.",
+      "Independent generated HTTP request ledger and unchanged live-backend PID."
+    ]
+  },
+  "scope": {
+    "ordinaryTauriPersonalFilteringEnabled": true,
+    "existingPreferencesUsed": true,
+    "newPublicRoutes": false,
+    "newNativePermissions": false,
+    "nonPersonalStartupWidened": false,
+    "genuineBackendIPC": true,
+    "generatedDataOnly": true,
+    "installedAppChanged": false,
+    "realKeychainUsed": false,
+    "realDataCopied": false,
+    "liveHandoffPerformed": false
+  },
+  "remaining": [
+    "A clean source-matched macOS rebuild and ten-case native/package acceptance.",
+    "Sustained-load/performance and current Linux/visible/physical Mac/iPad/provider checks.",
+    "Human recovery import, cold backup and fresh reviews-idle handoff before installation."
+  ],
+  "broadVerification": {
+    "types": true,
+    "explicitScripts": 134,
+    "log": "/tmp/hydor-check-78faahdy/run.log",
+    "logSha256": "6dfa9e6e56af8f1465f74f187708229df950de5bd9ba54bf266d46fcbb1b1af6"
+  }
+}

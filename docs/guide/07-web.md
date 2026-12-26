@@ -1453,6 +1453,8 @@ In the Tauri preview, **Menu → Screenshot or PDF** saves a PNG of the visible 
 
 ### Block ads and trackers
 
+In the macOS Tauri preview, opening your own browser starts the ad blocker with your saved settings. The shield works in normal and private tabs: use it to allow ads on a site, block them again or view statistics.
+
 Your own browser blocks ads and trackers, as an ad blocker does. It stops the requests to ad and tracking servers, hides the empty places they leave and the boxes marked as sponsored (with uBlock Origin’s advanced rules too, the ones that find an ad by its words or its shape), and gives a page harmless stand-ins for the ad scripts it blocks, so a page that checks for them goes on working.
 
 ![The shield in the address bar opened: ads and trackers blocked on this page, the hosts, and Block ads on this site](images/web-shield.webp)
@@ -2065,6 +2067,8 @@ The Tauri candidate now reads macOS Accessibility and Screen Recording permissio
 Stop also waits for a button held between tool calls to be released. Another session cannot take over the input until cleanup finishes. If cleanup fails, Stop reports failure and the native stop keys stay armed so you can retry. Cleanup from an older action cannot release a newer session’s input. Ending a turn, removing a session or disabling computer use also schedules cleanup.
 
 ## Ask an agent
+
+- How do I allow ads on a site in Tauri and block them again?
 
 - How do I sign in with a passkey in Tauri’s browser window?
 

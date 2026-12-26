@@ -1,4 +1,6 @@
 <h1 align="center">
+
+The owned Tauri personal browser now starts its ad blocker from your saved settings; isolated actual-browser/private-channel checks pass. A matching package and native shield-switch acceptance are pending. See [current startup evidence](docs/audits/owned-filter-default-startup.json).
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/media/hydor-logo-dark.svg" />
     <img src="docs/media/hydor-logo-light.svg" width="260" alt="Hydor" />

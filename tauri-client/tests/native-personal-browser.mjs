@@ -8,6 +8,7 @@ import readline from 'node:readline';
 import {createRequire} from 'node:module';
 import {spawn,spawnSync} from 'node:child_process';
 import {spawnHost} from './host.mjs';
+import {seedFilterCache} from './filter-cache.mjs';
 assert.equal(process.env.HYDOR_TEST_NO_KEYCHAIN,'1','Native personal-browser fixture must never use Keychain');
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../..');
 const app=path.join(root,'tauri-client/src-tauri/target/release/bundle/macos/Hydor Tauri.app');
@@ -18,6 +19,7 @@ const home=path.join(scratch,'home'),data=path.join(scratch,'data'),folder=path.
 for(const p of [home,data,folder,path.join(home,'Downloads'),path.join(home,'.claude'),path.join(home,'.codex')])fs.mkdirSync(p,{recursive:true,mode:0o700});
 fs.mkdirSync(path.join(data,'browser/adblock'),{recursive:true,mode:0o700});for(const dir of [path.join(data,'browser'),path.join(data,'browser/adblock')])assert.equal(fs.statSync(dir).mode&0o077,0,'Generated statistics parents remain private');
 const {createStats}=createRequire(import.meta.url)(path.join(root,'desktop/adblock-stats.cjs'));const filterStats=createStats({file:path.join(data,'browser/adblock/stats.json'),timers:false});for(let i=0;i<10;i++)filterStats.record({kind:i<7?'ad':'tracker',host:'generated-personal-stats.invalid',site:'generated-personal-stats.invalid',type:'script'});filterStats.flush();
+await seedFilterCache(root,data,'||never-generated.invalid^');
 const generated=crypto.randomBytes(32);fs.writeFileSync(path.join(data,'vault.key'),generated,{mode:0o600});
 const received=[],requests=[];
 const pages=http.createServer((req,res)=>{
@@ -84,7 +86,7 @@ try{
  const quote=s=>"'"+s.replaceAll("'","'\\''")+"'";
  fs.writeFileSync(wrapper,`#!/bin/sh\nif [ "$1" != "--version" ]; then printf '%s\\n' "$@" > ${quote(path.join(home,'generated-browser-args-'))}$$.txt; fi\nexec ${quote(chrome.path)} --use-mock-keychain --password-store=basic "$@"\n`,{mode:0o700});
  await call('/api/browser/settings',{enabled:true,chrome:wrapper,headless:true},'PUT');
- await call('/api/browser/browsing/prefs',{home:pageOrigin+'/a',suggest:false,importOffered:true},'PATCH');
+ await call('/api/browser/browsing/prefs',{home:pageOrigin+'/a',suggest:false,importOffered:true,adblock:true,cookieBanners:true,adLists:[]},'PATCH');
  const denied=await fetch(`http://127.0.0.1:${port}/api/browser/browsing/open`,{method:'POST',headers,body:'{}'});assert.equal(denied.status,409,'Non-native bootstrap cannot open the personal browser');
  const badgePath='/api/browser/extensions/'+installed.extension.id+'/badge';assert.equal((await fetch(`http://127.0.0.1:${port}`+badgePath,{headers})).status,409,'Non-native bootstrap cannot inspect personal badge status');assert.equal((await fetch(`http://127.0.0.1:${port}`+badgePath)).status,401,'Unauthenticated badge inspection denied');
  const zoomDenied=await fetch(`http://127.0.0.1:${port}/api/browser/browsing/tabs/generated/zoom`,{method:'POST',headers,body:JSON.stringify({op:'in'})});assert.equal(zoomDenied.status,409,'Non-native bootstrap cannot zoom personal pages');

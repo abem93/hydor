@@ -187,18 +187,20 @@ export class Chromium {
     if (!current() || (tab.incognito && owner.privateCtx !== context)) throw new HttpError(409, 'The browser filter context changed');
     return documents;
   }
-  /** Private startup option until all filtering adapters pass release acceptance. */
+  /** Starts the owned personal browser filter lifecycle with backend-owned storage and preferences. */
   async startOwnedFilters(options: OwnedAdblockOptions): Promise<boolean> {
     if (!this.ownedZoom || !this.filterHelpers || !deps || this.closed || this.filterClosing || this.filterStarting || this.filterLifecycle) throw new HttpError(409, 'The owned browser filter lifecycle is unavailable');
     this.filterStarting=true;
     try{
       const db=deps.db;this.filterControls=ownedFilterControls(db,()=>browsingPrefs(db));
-      const pending=this.filterControls.attach(this,options);if(pending)await pending.catch(()=>false);
-      if(this.closed||this.filterClosing)throw new HttpError(409,'The owned browser closed before filter startup');
+      const pending=this.filterControls.attach(this,options);
       this.filterLifecycle = new OwnedFilterLifecycle(options, () => browsingPrefs(db), source => this.closed || this.filterClosing ? Promise.resolve() : this.configureOwnedEffects(source));
       this.filterNetwork = new OwnedAdblockNetwork(this.filterLifecycle.source);
       this.filterStats = new OwnedFilterStats({file:path.join(options.dir,'stats.json'),log:options.log,now:options.now});
-      this.requests.setFilter(this.filterNetwork);return await this.filterLifecycle.refresh();
+      this.requests.setFilter(this.filterNetwork);
+      if(pending)await pending.catch(()=>false);
+      if(this.closed||this.filterClosing)throw new HttpError(409,'The owned browser closed before filter startup');
+      return await this.filterLifecycle.refresh();
     }finally{this.filterStarting=false;}
   }
   async updateOwnedFilterLists(){const ready=await this.refreshOwnedFilters(true);return ready&&this.filterLifecycle?.source.confirmedUpdate()===true;}
@@ -297,6 +299,7 @@ export class Chromium {
     // The desktop app's own browser keeps its profiles itself (in its own folder): no folder here.
     const own = chrome.path === DESKTOP_CHROME;
     const personal = profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri';
+    if (!filterOptions && personal && !own && !chrome.shell && deps && process.connected === true && process.env.HYDOR_OWNED_BROWSER === 'streamed') filterOptions = {dir: path.join(config.dataDir, 'browser/adblock')};
     if (filterOptions && (!personal || own || chrome.shell || !deps || process.connected !== true || process.env.HYDOR_OWNED_BROWSER !== 'streamed')) throw new HttpError(409, 'Filter startup requires the owned browsing host');
     const managedTask = !!profile&&profile!==BROWSING_PROFILE&&!!deps&&process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&(process.env.HYDOR_OWNED_BROWSER==='streamed'||nativeVaultHost)&&process.connected===true;
     const reviewedTask = managedTask&&!chrome.shell;
