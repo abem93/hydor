@@ -1,5 +1,5 @@
 {
-  "status": "valid-feature-batching-source-verified-oversized-values-and-release-gates-open",
+  "status": "valid-feature-batching-source-verified-desktop-value-boundary-preserved-release-gates-open",
   "parentCommit": "d5c0946abb0b23205160cb8a677eb8866409dc73",
   "sourceHashes": {
     "desktop/adblock-frame-runtime.cjs": "b46e9a3d8dfd540ef30bb303ee51c79018f1d97f89be88d444873c881adba73f",
@@ -11,7 +11,7 @@
   "behavior": {
     "native": "Sequential requests preserve valid queued values under the existing 5000-per-kind and 262144-serialized-JS-character bounds. Round-robin kind order, cursor compaction and stop fences avoid dropping valid neighbors.",
     "desktop": "The existing unbatched Electron IPC remains the default; queue append no longer uses a spread call that overflows at large argument counts.",
-    "oversizedValues": "Values >=400 characters remain unsupported by this staged native adapter. They are isolated and refused before native IPC. Full oversized-value parity is explicitly NOT claimed.",
+    "oversizedValues": "The actual Electron handler ignores individual values >=400 characters. The native adapter preserves this boundary and filters them before native IPC without discarding valid neighbors; this is not an additional parity gap.",
     "newPublicRoutes": false,
     "newExtensionPermissions": false,
     "nativeBoundsRelaxed": false,
@@ -19,7 +19,6 @@
   },
   "verification": {
     "types": true,
-    "selectedFullCheckScripts": 3,
     "checksAndProductionBuild": [
       {
         "command": "npm run check -- --jobs=1",
@@ -80,7 +79,9 @@
       "Stopping prevents queued late sends"
     ],
     "nativeWindowAcceptance": false,
-    "sourceMatchedPackageAcceptance": false
+    "sourceMatchedPackageAcceptance": false,
+    "selectedChangedFileScripts": 3,
+    "scopeCorrection": "The prescribed default check narrowed to3 of126 browser scripts. This record describes those selected checks, not a full browser run. Broader explicit verification and the actual desktop normalization contract are recorded in owned-filter-feature-parity.json."
   },
   "before": {
     "log": "/tmp/hydor-check-1z8iz91b/run.log",
@@ -98,11 +99,14 @@
     }
   ],
   "limits": [
-    "Individual oversized-feature handling remains an explicit parity gate.",
     "Sustained multi-frame queue pressure/fairness, large-page performance and remaining ownership/root-target-loss cases remain open.",
     "Ordinary filtering activation is still gated.",
     "Current exact package, Linux, physical macOS/provider/iPad/external-display/PWA acceptance and human recovery/backup/fresh-idle handoff remain unfinished.",
     "Latest accepted native review package remains f205a9192; no installed app, real data/profiles/connections/Keychain/reviews changed."
   ],
-  "documentation": "No new user labels, settings, HTTP routes, guide instructions or capabilities; source/parity checkpoints updated and guide verification retained."
+  "documentation": "No new user labels, settings, HTTP routes, guide instructions or capabilities; source/parity checkpoints updated and guide verification retained.",
+  "parityCorrection": {
+    "reason": "The earlier interpretation of400-character handling was wrong: desktop/adblock.cjs already normalizes each kind with slice(0,5000) then string length<400.",
+    "followupEvidence": "owned-filter-feature-parity.json"
+  }
 }
