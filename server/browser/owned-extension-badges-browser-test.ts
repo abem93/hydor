@@ -46,7 +46,9 @@ try{
  for(const index of [0,1,0]){
   selected=pages[index];await actions.trigger(id,selected);let badge:Awaited<ReturnType<typeof reader.read>>|undefined;
   for(let n=0;n<100;n++){badge=await reader.read(id,selected);if(badge.text===(index===0?'A':'B'))break;await new Promise(resolve=>setTimeout(resolve,20));}
-  assert.equal(badge?.text,index===0?'A':'B','Same-URL peers retain their own action badge');assert.equal(badge?.color,'rgba(24,80,160,1)');assert.equal(badge?.title,'Generated global title');
+  let pageState:unknown;
+  if(badge?.text!==(index===0?'A':'B'))pageState=await Promise.all(pages.map(async page=>{try{return {target:page.targetId,state:(await page.s.send('Runtime.evaluate',{expression:'({url:location.href,owner:document.documentElement.dataset.qaOwner})',returnByValue:true},2000)).result?.value};}catch(error){return {target:page.targetId,error:String(error)};}}));
+  assert.equal(badge?.text,index===0?'A':'B','Same-URL peers retain their own action badge'+(pageState?' '+JSON.stringify(pageState):''));assert.equal(badge?.color,'rgba(24,80,160,1)');assert.equal(badge?.title,'Generated global title');
  }
  for(let n=0;n<100&&!pages.every(page=>streamed.has((page.s as CdpSession).id));n++)await new Promise(resolve=>setTimeout(resolve,20));assert(pages.every(page=>streamed.has((page.s as CdpSession).id)),'Both normal pages produce actual picture-stream frames');
  const before=await readTabs();assert.equal(before.length,3,'Only the initial blank page and two generated normal pages exist');const staticBadge=await reader.read(staticId,selected);assert.equal(staticBadge.text,'');assert.equal(staticBadge.title,'Generated static title');assert.deepEqual(await readTabs(),before,'Hidden status reads add no Chrome tabs and do not change selection');
