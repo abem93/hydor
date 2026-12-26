@@ -110,6 +110,8 @@ export class Chromium {
   private filterHelpers?: OwnedFilterHelpers;
   private filterEffectEngine?: OwnedAdblockEngine;
   private filterEffectTabs = new Map<Tab, OwnedFilterEffects>();
+  private filterEffectPolicy?: {source: OwnedAdblockEngine; engine: object | null; signature: string};
+  private filterEffectRefresh: Promise<void> = Promise.resolve();
   private filterClosing = false;
   private normalFilterPartition = createFilterPartition();
   private filterPartitions = new Map<string, FilterPartition>();
@@ -177,7 +179,22 @@ export class Chromium {
   async configureOwnedEffects(source: OwnedAdblockEngine): Promise<void> {
     if (!this.ownedZoom || !this.filterHelpers || this.closed || this.filterClosing || !(source instanceof OwnedAdblockEngine)) throw new HttpError(409, 'The owned browser is unavailable');
     this.filterEffectEngine = source;
-    for (const [tab, effects] of this.filterEffectTabs) {effects.invalidate();await effects.enable();if (!tab.asleep) await effects.restore();}
+    await this.refreshOwnedEffects();
+  }
+  /** Revoke changed policy immediately, then settle cleanup and restore eligible awake documents. */
+  refreshOwnedEffects(): Promise<void> {
+    const source = this.filterEffectEngine;
+    if (!source || !deps || this.closed || this.filterClosing) return Promise.resolve();
+    const prefs = browsingPrefs(deps.db), engine = source.engine;
+    const signature = JSON.stringify([prefs.adblock, prefs.cookieBanners, prefs.adLists, prefs.allowAds]);
+    const old = this.filterEffectPolicy;
+    if (old?.source === source && old.engine === engine && old.signature === signature) return this.filterEffectRefresh;
+    this.filterEffectPolicy = {source, engine, signature};
+    for (const effects of this.filterEffectTabs.values()) effects.invalidate();
+    const refreshing = Promise.all([...this.filterEffectTabs].map(async ([tab, effects]) => {
+      await effects.enable();if (!tab.asleep) await effects.restore();
+    })).then(() => {}, error => {this.gone();throw error;});
+    this.filterEffectRefresh = refreshing;return refreshing;
   }
   async settleOwnedEffects(tab: Tab): Promise<void> {await this.filterEffectTabs.get(tab)?.settle();}
   private effectPlan(tab: Tab, frame: string): FilterEffectPlan | undefined {
@@ -185,7 +202,7 @@ export class Chromium {
     if (!source || !registry || !deps || this.closed || this.filterClosing || tab.closed || this.tabs.get(tab.liveId) !== tab) return;
     const page = registry.page(frame, 'Script'), info = registry.cosmeticFrame(frame), prefs = browsingPrefs(deps.db);
     if (!page.allowed || !info || !prefs.adblock) return;
-    const host = hostOf(page.url);if (prefs.allowAds.some(site => host === site || host.endsWith('.' + site))) return;
+    const host = new URL(page.url).hostname.toLowerCase().replace(/\.$/, '');if (prefs.allowAds.some(site => host === site || host.endsWith('.' + site))) return;
     const engine = source.engine;if (!engine) return;
     const request = Request.fromRawDetails({url: info.url, type: 'main_frame'});
     const ancestors = info.ancestors.map(url => {const parent = Request.fromRawDetails({url, type: 'main_frame'});return {hostname: parent.hostname, domain: parent.domain};});

@@ -1,0 +1,137 @@
+{
+  "status": "document-policy-refresh-and-hostname-allowances-verified-automatic-engine-startup-incomplete",
+  "parentCommit": "835df700146bb418631dbcd56df2c5d574b5fc44",
+  "sourceHashes": {
+    "server/browser/session.ts": "501a9563f6dec4983e6bf64ce16790cc7c58fd16e20c94ca4a8981eede14299b",
+    "server/browser/browsing.ts": "57c44a8e80b1749c863f982ece2d33f975b3d63011b0d2626cca7c86253cd067",
+    "server/browser/browsing-test.ts": "88b31ebcdd921a6eb80965b211fd7407659512678ca7927e994f974fed3fd177",
+    "server/browser/owned-filter-host-browser-test.ts": "e9c0bde28b96fdf31690f6b3bc1f2159b43f45e51fe9e1cb5b27b8d75a06722b"
+  },
+  "before": {
+    "log": "/tmp/hydor-check-w3ox7td1/run.log",
+    "sha256": "92cef985091ec78e28c5cf9a35cc077fb4e7c33e3a537cf66d565b3ff61c9f5a",
+    "signal": "Global disable removed styles, but top-site allowance on a nondefault port reapplied them. The approval helper included the port; filter allowances require a normalized hostname. Diagnostic stage/frame labels identified stage 2 without changing the style/count expectations."
+  },
+  "after": {
+    "log": "/tmp/hydor-check-prrh4ij_/run.log",
+    "sha256": "0f5d164f1fde15993e1ea283f207ce94fb5852f34da33fb0a1505a52188d8b0a",
+    "types": true,
+    "explicitIsolatedScripts": 8,
+    "proof": "/tmp/hydor-check-prrh4ij_/tmp/hydor-filter-host-proof-PCoAU2/proof.json",
+    "proofSha256": "1be9894b369a049478fc5099065eeb11ed5911259e9bd7855378929411c7fcae",
+    "browser": "Chrome/159.0.8154.113",
+    "documentPolicyCases": [
+      {
+        "private": false,
+        "disableRemovesStyles": true,
+        "topSiteAllowanceCoversCrossOriginFrames": true,
+        "allowedNewDocumentHasNoScriptEffect": true,
+        "childHostAllowanceDoesNotExemptTopSite": true,
+        "reenableDoesNotReplayScripts": true,
+        "rapidChangesUseLatestPolicy": true,
+        "frozenPolicyChange": true
+      },
+      {
+        "private": true,
+        "disableRemovesStyles": true,
+        "topSiteAllowanceCoversCrossOriginFrames": true,
+        "allowedNewDocumentHasNoScriptEffect": true,
+        "childHostAllowanceDoesNotExemptTopSite": true,
+        "reenableDoesNotReplayScripts": true,
+        "rapidChangesUseLatestPolicy": true,
+        "frozenPolicyChange": false
+      }
+    ],
+    "automaticEarlyFrameCases": [
+      {
+        "private": false,
+        "route": "/automatic-siblings",
+        "frames": 3,
+        "nativeSessions": 1,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": false,
+        "route": "/automatic-cross",
+        "frames": 3,
+        "nativeSessions": 2,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": false,
+        "route": "/automatic-srcdoc",
+        "frames": 2,
+        "nativeSessions": 1,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": false,
+        "route": "/automatic-sandbox",
+        "frames": 2,
+        "nativeSessions": 2,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": true,
+        "route": "/automatic-siblings",
+        "frames": 3,
+        "nativeSessions": 1,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": true,
+        "route": "/automatic-cross",
+        "frames": 3,
+        "nativeSessions": 2,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": true,
+        "route": "/automatic-srcdoc",
+        "frames": 2,
+        "nativeSessions": 1,
+        "allEarliestScriptsObservedEffects": true
+      },
+      {
+        "private": true,
+        "route": "/automatic-sandbox",
+        "frames": 2,
+        "nativeSessions": 2,
+        "allEarliestScriptsObservedEffects": true
+      }
+    ]
+  },
+  "verified": [
+    "Existing settings route notifies each running host; invalid patches do not notify or change tabs/navigation",
+    "Changed prefs or engine identity synchronously invalidate old effects; unchanged snapshots reuse the pending refresh",
+    "Normal/private global disable removes owned styles",
+    "Top-site allowance covers cross-origin child frames on a nondefault port",
+    "A child-host allowance does not exempt the top site",
+    "New allowed documents receive no scriptlet/style effect",
+    "Reenable restores styles without replaying existing scriptlets",
+    "Rapid allowance changes finish at the latest policy",
+    "Normal frozen-tab policy changes apply on wake; private sleep remains unsupported",
+    "Approval host-and-port matching remains unchanged and confirm-test.ts passes"
+  ],
+  "limits": {
+    "engineExplicitlyInjectedInNativeFixture": true,
+    "automaticEngineCreationAndListLifecycleConnected": false,
+    "applicationNetworkFilteringEnabled": false,
+    "proceduralRuntimeConnected": false,
+    "statisticsTransportConnected": false,
+    "currentSourceFull118Check": false,
+    "lastFull118Source": "5e5c9473b7bca44f5c93f36541585acd835797d8",
+    "newPackageAccepted": false,
+    "realKeychainUsed": false,
+    "realDataUsed": false,
+    "installedAppChanged": false,
+    "liveHandoffPerformed": false
+  },
+  "remaining": [
+    "Automatic owned engine/cache/list lifecycle and completion notifications",
+    "Network/procedural/statistics integration and workflow/performance acceptance",
+    "Concurrent context/tab teardown during preference changes",
+    "Current source package/Linux/physical/provider/iPad acceptance",
+    "Human complete recovery import, cold backup and freshly idle handoff"
+  ]
+}

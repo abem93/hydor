@@ -919,6 +919,14 @@ async function realBrowser() {
       assert.equal(b.driver, 'user');
       assert.equal(b.profile, 'browsing');
     });
+    await check('real: validated preference changes notify the running document-effect host', async () => {
+      const browser=browserOf(BROWSING_KEY)!,host=browser.chromium,original=host.refreshOwnedEffects,prefs=browsingPrefs(db),tabs=browser.tabs.length,url=browser.active!.url;let refreshes=0;
+      host.refreshOwnedEffects=()=>{refreshes++;return original.call(host);};
+      try {
+        await assert.rejects(call('PATCH','/api/browser/browsing/prefs',{adblock:'invalid'}));assert.equal(refreshes,0,'Invalid preferences never start effect changes');
+        const saved=await call('PATCH','/api/browser/browsing/prefs',{adblock:!prefs.adblock,allowAds:[]});assert.equal(saved.adblock,!prefs.adblock);assert.equal(refreshes,1,'The settings route notifies each running host');assert.equal(browser.tabs.length,tabs);assert.equal(browser.active!.url,url);
+      } finally {host.refreshOwnedEffects=original;await call('PATCH','/api/browser/browsing/prefs',{adblock:prefs.adblock,allowAds:prefs.allowAds});}
+    });
     await check('real: a new tab, the address bar, back and forward, and the icon', async () => {
       const b = browserOf(BROWSING_KEY)!;
       await call('POST', '/api/browser/browsing/tabs', { url: `${base}/other` });

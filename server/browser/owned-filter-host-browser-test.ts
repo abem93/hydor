@@ -18,6 +18,7 @@ import type {Tab} from './tab.ts';
 import {OwnedAdblockEngine} from './owned-adblock-engine.ts';
 import {AD_FILTER_LISTS} from '../../shared/browser.ts';
 import {RESOURCES_URL} from '../../desktop/adblock-lists.cjs';
+import {setBrowsingPrefs} from './browsing.ts';
 assert(process.env.HYDOR_ISOLATED === '1' && process.env.DATA_DIR?.startsWith('/tmp/'));
 const pause = () => new Promise(resolve => setTimeout(resolve, 10));
 async function childRun() {
@@ -88,6 +89,21 @@ async function childRun() {
       if(ctx){owner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(tab);assert(!host.closed);
     }
     proof.automaticEarlyFrameCases=automaticFrames;
+    const policyCases:Record<string,unknown>[]=[];
+    for(const privateMode of [false,true]){
+      const owner=ownerFor(BROWSING_KEY),ctx=privateMode?await host.privateContext(owner):undefined,tab=await host.newTab(owner,ctx);await loaded(tab,'/automatic-cross');await host.settleOwnedEffects(tab);
+      let policyStage=0;const check=async(expected:string)=>{const stage=++policyStage,scopes=tab.filterFrames!.scopes();assert.equal(scopes.length,3,'Policy checks retain all native frames');for(const scope of scopes){const result=await scope.session.send('Runtime.evaluate',{uniqueContextId:scope.mainWorld!.uniqueId,expression:'({style:getComputedStyle(document.querySelector(".automatic-ad")).display,count:window.generatedHostCount})',returnByValue:true});assert.deepEqual(result.result.value,{style:expected,count:1},JSON.stringify({privateMode,stage,frame:scope.context.frameId}));}};
+      setBrowsingPrefs(db,{adblock:false});await host.refreshOwnedEffects();await check('block');
+      setBrowsingPrefs(db,{adblock:true,allowAds:['127.0.0.1']});await host.refreshOwnedEffects();await check('block');
+      const allowedTab=await host.newTab(owner,ctx);await loaded(allowedTab,'/automatic');await host.settleOwnedEffects(allowedTab);assert.equal(await allowedTab.evaluateMain('window.generatedHostCount'),undefined);assert.equal(await allowedTab.evaluate('getComputedStyle(document.querySelector(".automatic-ad")).display'),'block');await host.closeTab(allowedTab);
+      setBrowsingPrefs(db,{allowAds:['localhost']});await host.refreshOwnedEffects();await check('none');
+      setBrowsingPrefs(db,{allowAds:[]});await host.refreshOwnedEffects();await check('none');
+      setBrowsingPrefs(db,{allowAds:['127.0.0.1']});const allowing=host.refreshOwnedEffects();setBrowsingPrefs(db,{allowAds:[]});const blocking=host.refreshOwnedEffects();await Promise.all([allowing,blocking]);await check('none');
+      if(!ctx){await host.sleepTab(tab);setBrowsingPrefs(db,{adblock:false});await host.refreshOwnedEffects();await host.wakeTab(owner,tab);await host.settleOwnedEffects(tab);await check('block');setBrowsingPrefs(db,{adblock:true});await host.refreshOwnedEffects();await check('none');}
+      policyCases.push({private:privateMode,disableRemovesStyles:true,topSiteAllowanceCoversCrossOriginFrames:true,allowedNewDocumentHasNoScriptEffect:true,childHostAllowanceDoesNotExemptTopSite:true,reenableDoesNotReplayScripts:true,rapidChangesUseLatestPolicy:true,frozenPolicyChange:!privateMode});
+      if(ctx){owner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(tab);assert(!host.closed);
+    }
+    proof.documentPolicyCases=policyCases;
     const normalOwner=ownerFor('generated-browsing-task'),normal=await host.newTab(normalOwner,undefined);await loaded(normal,'/normal');
     const normalDocs=await host.filterDocuments(normal),normalScope=await scopeFor(normal),normalBinding=await normalDocs.bind(normalScope);
     const normalStyle=await normalDocs.insertStyle(normalBinding,'#fixture{display:none!important}');await normalDocs.completeStyle(normalStyle);assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');

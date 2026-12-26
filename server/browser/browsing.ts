@@ -922,6 +922,7 @@ export function browsingRoutes(d: Deps) {
   /** Tells the app how to block ads (once the browser has started, and at each change of the settings). */
   const tellPrefs = () => {
     const p = browsingPrefs(db);
+    for (const host of new Set(openBrowsers().map(browser => browser.chromium))) void host.refreshOwnedEffects().catch(() => {});
     tellDesktop({ type: 'browser-prefs', adblock: p.adblock, allowAds: p.allowAds, cookieBanners: p.cookieBanners, adLists: adListsToUse(p), darkPages: p.darkPages, darkExcept: p.darkExcept, autoplay: p.autoplay, zoom: p.zoom, spellcheck: p.spellcheck, aiGiveHosts: giveHosts(db, aiSites.adapters) });
     // The AI sites' adapters are looked at once a site has a switch on.
     aiSites.start();
