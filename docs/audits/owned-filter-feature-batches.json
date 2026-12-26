@@ -1,0 +1,108 @@
+{
+  "status": "valid-feature-batching-source-verified-oversized-values-and-release-gates-open",
+  "parentCommit": "d5c0946abb0b23205160cb8a677eb8866409dc73",
+  "sourceHashes": {
+    "desktop/adblock-frame-runtime.cjs": "b46e9a3d8dfd540ef30bb303ee51c79018f1d97f89be88d444873c881adba73f",
+    "desktop/adblock-frame-runtime.d.cts": "3702403c4e575c9f7af3e90c6b7f18f6a1263e5825ad1996524a7a1ea34e7257",
+    "server/browser/owned-filter-documents.ts": "39307d06cbb649ba2eb76ee82cb4b54c66b81893ea092022ded8bb5c13a8c2bb",
+    "server/browser/owned-filter-feature-batches-test.ts": "f141be262ca5af0a6df80a14675d6046f04588a328d478cf019c304b40dc195f",
+    "server/browser/owned-filter-host-browser-test.ts": "0c23375484edc6fc6716e8d3cf86a2aab6b89df1754ad959853307a5684f57e7"
+  },
+  "behavior": {
+    "native": "Sequential requests preserve valid queued values under the existing 5000-per-kind and 262144-serialized-JS-character bounds. Round-robin kind order, cursor compaction and stop fences avoid dropping valid neighbors.",
+    "desktop": "The existing unbatched Electron IPC remains the default; queue append no longer uses a spread call that overflows at large argument counts.",
+    "oversizedValues": "Values >=400 characters remain unsupported by this staged native adapter. They are isolated and refused before native IPC. Full oversized-value parity is explicitly NOT claimed.",
+    "newPublicRoutes": false,
+    "newExtensionPermissions": false,
+    "nativeBoundsRelaxed": false,
+    "scriptletsReplayed": false
+  },
+  "verification": {
+    "types": true,
+    "selectedFullCheckScripts": 3,
+    "checksAndProductionBuild": [
+      {
+        "command": "npm run check -- --jobs=1",
+        "log": "/tmp/hydor-check-j06j8p82/run.log",
+        "sha256": "83646bf3a127410440b2eb1ed4f1ced783c60b0dea57404a860ce8bbad771141",
+        "exit": 0
+      },
+      {
+        "command": "npm run check -- --jobs=1 server/guide/guide-test.ts server/tauri-build-test.ts server/tauri-filter-requests-test.ts server/tauri-filter-bridge-test.ts server/tauri-filter-ipc-test.ts server/tauri-browser-bridge-test.ts server/tauri-environment-test.ts",
+        "log": "/tmp/hydor-check-_c0qjkvu/run.log",
+        "sha256": "4ab5eede1bfbcde35576b64de2341ca29be0f00806697073ecba22a14c2a8b2b",
+        "exit": 0
+      },
+      {
+        "command": "npm run build",
+        "log": "/tmp/hydor-check-7cufm6x_/run.log",
+        "sha256": "5db2c4dafdfc1c9bdf78314a6152ea67c24c1e784661c16d84981bf6b6e25a63",
+        "exit": 0
+      }
+    ],
+    "nativeProof": "/tmp/hydor-check-j06j8p82/tmp/hydor-filter-host-proof-eG1Cnh/proof.json",
+    "nativeProofSha256": "5d975d1ac81dca200f1cd368e90b71febe9515e18b80b15f80b1463a06abe66e",
+    "nativeFeatureBatchCases": [
+      {
+        "privateMode": false,
+        "uniqueShortFeaturesDelivered": 5200,
+        "nearLimitFeaturesDelivered": 1000,
+        "maximumFeaturesPerKind": 5000,
+        "maximumSerializedFeatureCharacters": 261790,
+        "unsupportedLongFeatureDoesNotDiscardValidSiblings": true,
+        "scriptletsNotReplayed": true
+      },
+      {
+        "privateMode": true,
+        "uniqueShortFeaturesDelivered": 5200,
+        "nearLimitFeaturesDelivered": 1000,
+        "maximumFeaturesPerKind": 5000,
+        "maximumSerializedFeatureCharacters": 261790,
+        "unsupportedLongFeatureDoesNotDiscardValidSiblings": true,
+        "scriptletsNotReplayed": true
+      }
+    ],
+    "retainedWorkerRestartCases": 4,
+    "retainedRealExpiryCases": 2,
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.113",
+      "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.73"
+    },
+    "runtimeTests": [
+      "150000-value unbatched desktop delivery without argument overflow",
+      "Exact per-kind delivery across bounded batches",
+      "Escaped JSON expansion respects existing serialized-character limit",
+      "Unsupported values are isolated from valid siblings",
+      "Mutations queued behind one active transport request survive compaction",
+      "Stopping prevents queued late sends"
+    ],
+    "nativeWindowAcceptance": false,
+    "sourceMatchedPackageAcceptance": false
+  },
+  "before": {
+    "log": "/tmp/hydor-check-1z8iz91b/run.log",
+    "sha256": "a8d8121cab7f2c3de8e82608cc450143c09940c292e9c597dc2e2d8431c70619",
+    "signal": "A genuine generated page mutation with5200 features left the matching tail element unfiltered."
+  },
+  "focusedAfter": [
+    {
+      "log": "/tmp/hydor-check-__jovhzr/run.log",
+      "sha256": "fdd047960104b06c3cb7744c93f63557653966fc00b840c26a11813d5f6b8ab7"
+    },
+    {
+      "log": "/tmp/hydor-check-w5d112mw/run.log",
+      "sha256": "56a240b8fa4698f04adfd65a297c43ac72304f7d2fba9440f1cbd441da528347"
+    }
+  ],
+  "limits": [
+    "Individual oversized-feature handling remains an explicit parity gate.",
+    "Sustained multi-frame queue pressure/fairness, large-page performance and remaining ownership/root-target-loss cases remain open.",
+    "Ordinary filtering activation is still gated.",
+    "Current exact package, Linux, physical macOS/provider/iPad/external-display/PWA acceptance and human recovery/backup/fresh-idle handoff remain unfinished.",
+    "Latest accepted native review package remains f205a9192; no installed app, real data/profiles/connections/Keychain/reviews changed."
+  ],
+  "documentation": "No new user labels, settings, HTTP routes, guide instructions or capabilities; source/parity checkpoints updated and guide verification retained."
+}

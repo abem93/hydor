@@ -78,14 +78,49 @@ function startFrameRuntime(options) {
   }
   let asking = false;
   const waiting = { classes: [], ids: [], hrefs: [] };
+  const kinds = ['classes', 'ids', 'hrefs'];
+  const heads = {classes: 0, ids: 0, hrefs: 0};
+  const batch = options.featureBatch;
+  let batchKind = 0;
+  if (batch && (!Number.isSafeInteger(batch.items) || batch.items < 1 || !Number.isSafeInteger(batch.characters) || batch.characters < 40 || !Number.isSafeInteger(batch.stringCharacters) || batch.stringCharacters < 1)) throw Error('Invalid page feature batch limits');
+  const queued = () => kinds.some(kind => heads[kind] < waiting[kind].length);
+  function compact() {
+    for (const kind of kinds) {
+      if (heads[kind] === waiting[kind].length) {waiting[kind].length = 0;heads[kind] = 0;}
+      else if (heads[kind] >= 4096 && heads[kind] * 2 >= waiting[kind].length) {waiting[kind].splice(0, heads[kind]);heads[kind] = 0;}
+    }
+  }
+  function takeFeatures() {
+    const msg = {classes: [], ids: [], hrefs: []};
+    if (!batch) {
+      for (const kind of kinds) {msg[kind] = waiting[kind].slice(heads[kind]);waiting[kind].length = 0;heads[kind] = 0;}
+      return msg;
+    }
+    const base = JSON.stringify(msg).length, turnKinds = kinds.map((_, index) => kinds[(batchKind + index) % kinds.length]);batchKind = (batchKind + 1) % kinds.length;
+    let characters = base, count = 0, progressed;
+    do {
+      progressed = false;
+      for (const kind of turnKinds) {
+        if (heads[kind] >= waiting[kind].length || msg[kind].length >= batch.items) continue;
+        const value = waiting[kind][heads[kind]], oversized = value.length >= batch.stringCharacters;
+        const cost = oversized ? 0 : JSON.stringify(value).length + (msg[kind].length ? 1 : 0);
+        // A separately rejected value must not discard valid neighboring features.
+        if (oversized || cost + base > batch.characters) {
+          if (!count) {heads[kind]++;msg[kind].push(value);compact();return msg;}
+          continue;
+        }
+        if (characters + cost > batch.characters) continue;
+        heads[kind]++;msg[kind].push(value);characters += cost;count++;progressed = true;
+      }
+    } while (progressed);
+    compact();return msg;
+  }
   function ask(f) {
     if (!active) return;
-    waiting.classes.push(...f.classes);
-    waiting.ids.push(...f.ids);
-    waiting.hrefs.push(...f.hrefs);
-    if (asking || (!waiting.classes.length && !waiting.ids.length && !waiting.hrefs.length)) return;
+    for (const kind of kinds) for (const value of f[kind]) waiting[kind].push(value);
+    if (asking || !queued()) return;
     asking = true;
-    const msg = { classes: waiting.classes.splice(0), ids: waiting.ids.splice(0), hrefs: waiting.hrefs.splice(0) };
+    const msg = takeFeatures();
     Promise.resolve().then(() => active ? features(msg) : null)
       .then((r) => {
         if (active && r) {
@@ -138,6 +173,7 @@ function startFrameRuntime(options) {
     active = false;observer?.disconnect();clearTimeout(timer);clearTimeout(passTimer);
     document.removeEventListener('DOMContentLoaded', loaded);nodes.clear();extended.clear();
     waiting.classes.length = waiting.ids.length = waiting.hrefs.length = 0;
+    heads.classes = heads.ids = heads.hrefs = 0;
     known.classes.clear();known.ids.clear();known.hrefs.clear();
   }});
 }

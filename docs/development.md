@@ -1,5 +1,12 @@
 # Development
 
+### Owned browser feature batching source checkpoint
+
+The private owned-browser runtime now splits valid page features into sequential requests bounded by the existing per-kind count and encoded JSON size. Queue heads and compaction retain pending values without array-argument overflow, and rotating kind order gives classes, IDs and links a turn. Mutations arriving during a request stay queued; stopping clears the queue and prevents later sends. Existing Electron IPC remains unbatched unless a host explicitly supplies transport limits.
+
+Generated normal/private Chromium checks deliver all 5,200 unique short features and 1,000 near-limit features while retaining the helper's 5,000-per-kind and 262,144-character message limits, with no scriptlet replay. Generated runtime checks cover 150,000-value Electron compatibility, JSON escaping, exact delivery, unsupported-value isolation, pending mutations and stop. Individual values of 400 or more characters remain unsupported by this staged native adapter; they are isolated and refused before native IPC rather than discarding valid neighbors. This is an open parity gate, not accepted full large-value support. Queue saturation/fairness under sustained multi-frame load, other performance/ownership/target-loss cases, ordinary activation, current package/Linux/device/provider acceptance and human recovery/backup/idle handoff remain open. No installed app or real data changed. See [feature batching evidence](audits/owned-filter-feature-batches.json).
+
+
 ### Owned filter worker recovery source checkpoint
 
 The private owned-filter path now detects real worker replacement, restores current normal/private document observers with fresh tokens, and fences replies from older worker runs. A native monitor resumes only the fixed worker after checking its URL, type and exact browser context; it also handles a restarted private worker that reuses its inspector target. Retirement drains temporary attachments, and terminal shutdown issues no late commands. Expired feature requests retry their original values; stale replies do not close a healthy browser.

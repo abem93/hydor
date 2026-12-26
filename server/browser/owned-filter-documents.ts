@@ -238,7 +238,7 @@ export class OwnedFilterDocuments {
         start(token,create){if(current?.token===token)return true;current?.runtime.stop();current={token,runtime:create()};return true;},
         stop(token){if(current?.token===token){current.runtime.stop();current=undefined;}return true;}});Object.defineProperty(globalThis,key,{value:manager});}
       const module={exports:{}},exports=module.exports;${ownedFilterSelectors()};const selectors=module.exports;
-      return manager.start(options.token,()=>(${startFrameRuntime.toString()})({first:options.first,selectors,insertCSS(){},features:async values=>{while(manager.active(options.token)){const answer=await chrome.runtime.sendMessage({op:'runtime-features',runtime:options.token,values});if(answer?.ok===true)return answer.value;if(answer?.retry!==true)return null;await new Promise(resolve=>setTimeout(resolve,25));}return null;}}));
+      return manager.start(options.token,()=>(${startFrameRuntime.toString()})({first:options.first,selectors,featureBatch:{items:5000,characters:262144,stringCharacters:400},insertCSS(){},features:async values=>{if(!['classes','ids','hrefs'].every(kind=>values[kind].every(value=>value.length<400)))return null;while(manager.active(options.token)){const answer=await chrome.runtime.sendMessage({op:'runtime-features',runtime:options.token,values});if(answer?.ok===true)return answer.value;if(answer?.retry!==true)return null;await new Promise(resolve=>setTimeout(resolve,25));}return null;}}));
     }`;
     await this.runtimeExecution(row,code,[{document,extension:this.id,nonce:row.nonce,token:runtime.token,first:{extended:program.extended,observe:program.observe}}]);this.check(row);
     if(!this.runtimeTimer)this.runtimeTimer=setInterval(()=>this.pollPageRuntimes(),50).unref();
