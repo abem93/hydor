@@ -2,6 +2,9 @@
 
 ## Current status: not ready for handoff
 
+The latest isolated response capture confirms three explicit nonce refusals, not a hidden native exception. The separate stylesheet failure now has matching native renderer-crash events for its exact captured session and target. No cleanup behavior or production permission was changed. Automatic review rejected a proposed cleanup change under the supplied three-failed-fixes stop rule; [the bounded proposal](../docs/audits/renderer-crash-cleanup-proposal.md) awaits explicit approval. See [verified native evidence](../docs/audits/native-renderer-crash-evidence.json).
+
+
 The latest rebuilt source `865bbf536` still fails the original native Personal Browser workflow at Save password: retired main-document cleanup receives a different iframe/document result and is refused. Its package integrity, source/server/web matching, arm64 architecture, strict ad-hoc signature and 244-entry native notices pass; that does not establish workflow parity. Three later Linux restart diagnostic attempts pass, but do not clear the earlier intermittent failure. A copied cache-flag experiment reaches a later popup assertion, while a separate copied stylesheet regression still fails. The failing stylesheet tab is complete and not discarded. No cache flag, unknown-error waiver, installation or handoff was adopted. See [latest lifecycle evidence](../docs/audits/browser-lifecycle-checkpoint-865bbf53.json).
 
 

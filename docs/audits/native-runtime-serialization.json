@@ -1,5 +1,5 @@
 {
-  "status": "isolated-serialization-diagnostics-verified-native-capture-pending",
+  "status": "native-refusal-shape-captured-workflow-still-fails",
   "parentCommit": "04836eeb69aa7bd88e2572e0924c478d9e350fb2",
   "change": "Only HYDOR_ISOLATED helper replies capture bounded native Error fields before DevTools by-value serialization loses non-enumerable properties. Attempt number, guarded-refusal flag and nonce-match boolean are recorded; no nonce value is recorded and URLs are redacted. Cleanup decisions, immutable targets and deadlines are unchanged. Non-isolated replies have no diagnostics property.",
   "unitVerification": {
@@ -9,7 +9,14 @@
     "sha256": "0304aa4cebef0fcbebbd8ba52740c81483064eac8479124b37c02f77c67c410b",
     "scope": "Protocol-unit native Error object and error-field metadata survive JSON loss, refusal/retry/identity decisions stay unchanged, outside-isolation reply and error cause omit diagnostics. No native acceptance is claimed from these fixtures."
   },
-  "nativeWorkflow": "pending exact clean package rebuild and original failing workflow",
+  "nativeWorkflow": {
+    "sourceCommit": "380139402cd937d0c788fbc3af02136c48785a05",
+    "proof": {
+      "path": "/tmp/hydor-native-personal-diagnostics-fj1cevk1/proof.json",
+      "sha256": "98300846c8fc6ecf4a9b93860b556e29eae3cb82b984808f769f4a79d0c4c7e1"
+    },
+    "result": "The original workflow still times out at Save password. Three exact-original-document cleanup attempts return explicit no-effect nonce refusals from a different iframe/document. No hidden native Error was found and no refusal is accepted as cleanup."
+  },
   "applicationReadyToInstall": false,
   "installedAppChanged": false,
   "realDataUsed": false,

@@ -1,0 +1,83 @@
+{
+  "status": "exact-renderer-crash-confirmed-cleanup-change-awaits-approval",
+  "testedSourceCommit": "380139402cd937d0c788fbc3af02136c48785a05",
+  "nativeRuntimeRefusal": {
+    "proof": {
+      "path": "/tmp/hydor-native-personal-diagnostics-fj1cevk1/proof.json",
+      "sha256": "98300846c8fc6ecf4a9b93860b556e29eae3cb82b984808f769f4a79d0c4c7e1"
+    },
+    "attempt": 3,
+    "guardRefusal": true,
+    "nonceMatches": true,
+    "expectedFrame": 0,
+    "returnedFrame": 4,
+    "result": "Bounded retries are insufficient; no unknown response is waived."
+  },
+  "nativeRendererCrash": {
+    "proof": {
+      "path": "/tmp/hydor-native-renderer-signals-01nj9z9s/proof.json",
+      "sha256": "0c0bcfb5640504b2832392e060140a4a25121fdcf28b9b69642e0140e6f075b8"
+    },
+    "failure": {
+      "kind": "owned-filter-style-operation",
+      "status": "failed",
+      "operation": "remove",
+      "nativeMessage": "Frame with ID 34 is not ready",
+      "tab": 1537452251,
+      "frame": 34,
+      "document": "FEF0ABE0C4CEF09867361660AC47A2E3"
+    },
+    "capturedWorld": {
+      "document": "FEF0ABE0C4CEF09867361660AC47A2E3",
+      "extensionFrame": 34,
+      "nativeFrame": "A78787222FB9B8EDD1D0328AAD40F259",
+      "session": "010C35875FFC3EEE3BDAF27C4D25942D",
+      "world": "-8749365287463872783.-5336183416888828019",
+      "incognito": false
+    },
+    "matchingNativeEvents": [
+      {
+        "at": 1798288072402,
+        "method": "Inspector.targetCrashed",
+        "session": "010C35875FFC3EEE3BDAF27C4D25942D"
+      },
+      {
+        "at": 1798288072402,
+        "method": "Target.targetCrashed",
+        "target": "A78787222FB9B8EDD1D0328AAD40F259",
+        "status": "crashed",
+        "errorCode": 0
+      }
+    ],
+    "result": "The failed stylesheet belongs to the same native session and target for which Chrome emitted both renderer-crash events. Session loss alone was never used as proof. No event or native reply was fabricated."
+  },
+  "lifecycleReads": {
+    "document": {
+      "path": "/tmp/hydor-webnavigation-lifecycle-agxpd79u/proof.json",
+      "sha256": "0c4a9a08dc15bcf25cce4f3099eef88d5912e44c3142249bfb6a4a0c20d11ce7"
+    },
+    "frameAddress": {
+      "path": "/tmp/hydor-frame-address-gkdeowqp/proof.json",
+      "sha256": "20eb97d7a7c6956da9423c053b2a3fb02d04b4abe79894f13b29ceeb515d6e35"
+    },
+    "resumeProbe": {
+      "path": "/tmp/hydor-shared-pause-08vzo590/proof.json",
+      "sha256": "fbfaf5d865778734a15755a46b10a351c83d5b2512010cdeeccd190fb5b43042"
+    },
+    "result": "Chrome navigation metadata can still report the frame active while its renderer no longer answers. A separate generated observer held webNavigation permission only in the scratch browser; application permissions did not change. Debugger resume did not repair the renderer."
+  },
+  "permissionGate": {
+    "source": "User-supplied AGENTS.md instructions, Output style exception",
+    "instruction": "After three failed fixes, stop and name the doubtful assumption.",
+    "automaticReview": "Rejected the proposed cleanup-behavior change; no process ran and no proposed change was applied. Further cleanup implementation requires explicit user approval.",
+    "doubtfulAssumption": "A detached or not-ready original frame can always be cleaned up by the original helper target. Native renderer destruction is a different state requiring a positive, captured-world witness."
+  },
+  "proposal": "renderer-crash-cleanup-proposal.md",
+  "applicationCleanupChanged": false,
+  "productionPermissionsChanged": false,
+  "installedAppChanged": false,
+  "realDataUsed": false,
+  "realKeychainUsed": false,
+  "liveHandoffPerformed": false,
+  "readyToInstall": false
+}
