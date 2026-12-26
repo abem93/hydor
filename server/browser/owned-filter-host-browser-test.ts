@@ -81,7 +81,8 @@ async function childRun() {
     const loaded=async(tab:Tab,route:string,base=origin)=>{
       await tab.s.send('Page.navigate',{url:base+route});
       for(let i=0;i<300;i++){if(await tab.evaluate<boolean>(`location.href===${JSON.stringify(base+route)}&&document.readyState==='complete'`).catch(()=>false))return;await pause();}
-      assert.fail('The generated backend page did not finish');
+      const state=await tab.evaluate('({url:location.href,ready:document.readyState})').catch(error=>({error:String(error)}));
+      assert.fail('The generated backend page did not finish: '+JSON.stringify({route,base,closed:host.closed,state}));
     };
     const scopeFor=async(tab:Tab)=>{
       const frame=(await tab.s.send('Page.getFrameTree')).frameTree.frame.id;
@@ -174,6 +175,30 @@ async function childRun() {
       finally {releaseAck();host.cdp.send=sendBeforeCommit;offCommit();if(ctx){commitOwner.privateCtx=undefined;await host.disposeContext(ctx);}}
     }
     await host.closeTab(commitKeeper);proof.confirmedCompletionClosureCases=completionCases;
+    const navigationKeeperOwner=ownerFor(BROWSING_KEY),navigationKeeper=await host.newTab(navigationKeeperOwner,undefined);await loaded(navigationKeeper,'/automatic');
+    const navigationKeeperLoader=navigationKeeper.loaderId,navigationCases:Record<string,unknown>[]=[];
+    for(const privateMode of [false,true]){
+      const navigationOwner=ownerFor(BROWSING_KEY),ctx=privateMode?await host.privateContext(navigationOwner):undefined,navigationTab=await host.newTab(navigationOwner,ctx),navigationUrl=origin+'/network-csp-race?navigating='+privateMode;
+      let requestId:string|undefined,requestSession:string|undefined,nativeNetworkId:string|undefined,stream:string|undefined,acquired!:()=>void,cancellation!:()=>void,closeAcks=0,abortAcks=0,fulfills=0;
+      const acquiredStream=new Promise<void>(resolve=>{acquired=resolve;}),cancellationSeen=new Promise<void>(resolve=>{cancellation=resolve;}),sendBeforeNavigation=host.cdp.send.bind(host.cdp),nativeCancellations:unknown[]=[];
+      const offNavigation=host.cdp.on('Fetch.requestPaused',(p,sid)=>{if(p.request.url===navigationUrl&&p.responseStatusCode!==undefined){requestId=p.requestId;requestSession=sid;nativeNetworkId=p.networkId;}});
+      const offFailure=host.cdp.on('Network.loadingFailed',(p,sid)=>{if(p.requestId===nativeNetworkId&&sid===requestSession){nativeCancellations.push(p);if(p.canceled===true&&p.errorText==='net::ERR_ABORTED')cancellation();}});
+      host.cdp.send=(async(method:string,params:Record<string,unknown>={},session?:string,timeout?:number)=>{
+        const own=requestId!==undefined&&params.requestId===requestId&&session===requestSession;if(own&&method==='Fetch.fulfillRequest')fulfills++;
+        const reply=await sendBeforeNavigation(method,params,session,timeout);
+        if(own&&method==='Fetch.takeResponseBodyAsStream'){stream=reply.stream;acquired();}if(method==='IO.close'&&stream!==undefined&&params.handle===stream)closeAcks++;if(own&&method==='Fetch.failRequest')abortAcks++;return reply;
+      })as typeof host.cdp.send;
+      try {
+        const firstNavigation=navigationTab.s.send('Page.navigate',{url:navigationUrl});void firstNavigation.catch(()=>{});await acquiredStream;
+        const nextNavigation=loaded(navigationTab,'/automatic');void nextNavigation.catch(()=>{});
+        await cancellationSeen;for(const response of pendingBodies)if(!response.destroyed)response.end('<p>Navigated response end</p>');
+        const result=await Promise.allSettled([firstNavigation,nextNavigation]);
+        const alive=await navigationKeeper.evaluate<boolean>('document.readyState==="complete"').catch(()=>false);
+        assert.equal(!host.closed&&alive,true,'Navigating one loading tab must keep the owned browser alive');assert.equal(result[1].status,'fulfilled');assert.equal(navigationKeeper.loaderId,navigationKeeperLoader);assert.equal(await navigationKeeper.evaluateMain('window.generatedHostCount'),1);assert.equal(closeAcks,1);assert.equal(fulfills,0);assert.equal(abortAcks,0);assert.equal(nativeCancellations.length,1);
+        navigationCases.push({privateMode,closeAcks,abortAcks,fulfills,nativeCancellations,keeperSameDocument:true});
+      }finally{host.cdp.send=sendBeforeNavigation;offNavigation();offFailure();if(ctx){navigationOwner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(navigationTab);}
+    }
+    await host.closeTab(navigationKeeper);proof.acquiredNavigationCases=navigationCases;
     const normalOwner=ownerFor('generated-browsing-task'),normal=await host.newTab(normalOwner,undefined);await loaded(normal,'/normal');
     const normalDocs=await host.filterDocuments(normal),normalScope=await scopeFor(normal),normalBinding=await normalDocs.bind(normalScope);
     const normalStyle=await normalDocs.insertStyle(normalBinding,'#fixture{display:none!important}');await normalDocs.completeStyle(normalStyle);assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');

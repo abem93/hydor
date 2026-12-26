@@ -20,6 +20,7 @@ export interface FilterSource {
 }
 export interface FilterPause {
   requestId: string;
+  networkId?: string;
   request: {url: string};
   resourceType: string;
   frameId?: string;
@@ -28,9 +29,9 @@ export interface FilterPause {
   responseStatusText?: string;
   responseHeaders?: {name: string; value: string}[];
 }
-type Session = Pick<CdpSession, 'id'> & {send(method: string, params?: object, timeoutMs?: number): Promise<unknown>};
-interface StreamWork {requestId: string; stream?: string; acquiring: boolean; started: boolean; closed: boolean; committing: boolean; closing?: Promise<void>; aborting?: Promise<void>}
-type Entry = {session: Session; page: (frameId?:string, resourceType?:string, requestUrl?:string) => FilterPage; blocked: (block: FilterBlock) => void; retiring: boolean; pending: Set<Promise<boolean>>; streams: Set<StreamWork>};
+type Session = Pick<CdpSession, 'id'> & {send(method: string, params?: object, timeoutMs?: number): Promise<unknown>; on?: CdpSession['on']};
+interface StreamWork {requestId: string; networkId?: string; canceled: boolean; stream?: string; acquiring: boolean; started: boolean; closed: boolean; committing: boolean; closing?: Promise<void>; aborting?: Promise<void>}
+type Entry = {session: Session; page: (frameId?:string, resourceType?:string, requestUrl?:string) => FilterPage; blocked: (block: FilterBlock) => void; retiring: boolean; pending: Set<Promise<boolean>>; streams: Set<StreamWork>; off?: () => void};
 const TYPES: Record<string, string> = {Document: 'subFrame', Stylesheet: 'stylesheet', Image: 'image', Media: 'media', Font: 'font', Script: 'script', XHR: 'xhr', Fetch: 'xhr', Ping: 'ping', WebSocket: 'websocket'};
 const hostOf = (url: string) => {try {return new URL(url).hostname.toLowerCase().replace(/\.$/, '');} catch {return '';}};
 const web = (url: string) => /^https?:\/\//i.test(url);
@@ -50,17 +51,22 @@ export class OwnedAdblockNetwork {
   async attach(session: Session, page: (frameId?:string, resourceType?:string, requestUrl?:string) => FilterPage, blocked: (block: FilterBlock) => void): Promise<() => void> {
     if (this.sessions.has(session.id)) throw new Error('This browser frame already has a filter responder');
     const entry: Entry = {session, page, blocked, retiring:false, pending:new Set(), streams:new Set()}; this.sessions.set(session.id, entry);
+    entry.off=session.on?.('Network.loadingFailed',p=>{
+      if(p.canceled!==true||p.errorText!=='net::ERR_ABORTED'||p.type!=='Document'||typeof p.requestId!=='string')return;
+      for(const work of entry.streams)if(work.networkId===p.requestId)work.canceled=true;
+    });
     try {await session.send('Fetch.enable', {patterns: [{urlPattern: '*', requestStage: 'Request'}, {urlPattern: '*', requestStage: 'Response'}]});}
-    catch (error) {this.sessions.delete(session.id); throw error;}
-    return () => {if (this.sessions.get(session.id) === entry) this.sessions.delete(session.id);};
+    catch (error) {entry.off?.();this.sessions.delete(session.id); throw error;}
+    return () => {entry.off?.();if (this.sessions.get(session.id) === entry) this.sessions.delete(session.id);};
   }
   has(session: string | undefined) {return !!session && this.sessions.has(session);}
-  clear() {this.sessions.clear();}
+  clear() {for(const entry of this.sessions.values())entry.off?.();this.sessions.clear();}
   private closeStream(entry: Entry, work: StreamWork, timeout = 1000): Promise<void> {
     if(work.closing)return work.closing;if(!work.stream)return Promise.resolve();
     work.closing=entry.session.send('IO.close',{handle:work.stream},timeout).then(()=>{work.closed=true;work.stream=undefined;},()=>{throw new UncertainFilterStream('The filtered response stream could not be closed');});return work.closing;
   }
   private abort(entry: Entry, work: StreamWork): Promise<void> {
+    if(work.canceled)return Promise.resolve();
     return work.aborting??=entry.session.send('Fetch.failRequest',{requestId:work.requestId,errorReason:'Aborted'},3000).then(()=>{});
   }
   /** Drain known requests while their captured native sessions still exist. New pauses are denied by the host. */
@@ -75,6 +81,7 @@ export class OwnedAdblockNetwork {
     const deadline = Date.now() + 30_000, chunks: Buffer[] = [];
     let length = 0, empty = 0;
     const validate = () => {
+      if(work.canceled)throw new RetiredFilterPolicy('The native browser canceled the response');
       if (!approved()) throw new Error('The filtered request approval changed');
       if (!filterCurrent()) throw new RetiredFilterPolicy('The browser filter policy changed');
       if(entry.retiring)throw new RetiredFilterPolicy('The browser response is retiring');
@@ -139,9 +146,12 @@ export class OwnedAdblockNetwork {
       if (csp.length > 64 * 1024 || /[\r\n]/.test(csp)) throw new Error('The filter policy is invalid');
       const headers = p.responseHeaders ?? [];
       if (!Number.isInteger(p.responseStatusCode) || p.responseStatusCode! < 100 || p.responseStatusCode! > 599 || headers.length > 512) throw new Error('The response headers could not be filtered');
-      const version=this.policyVersion,work:StreamWork={requestId,acquiring:false,started:false,closed:false,committing:false};entry.streams.add(work);
+      const version=this.policyVersion,work:StreamWork={requestId,networkId:p.networkId,canceled:false,acquiring:false,started:false,closed:false,committing:false};entry.streams.add(work);
       try {await this.responsePolicy(entry, p, page, [...headers, {name: 'Content-Security-Policy', value: csp}], approved,()=>this.source.engine===engine&&this.policyVersion===version,work,finishing);}
-      catch(error){if(error instanceof UncertainFilterStream||work.committing||work.acquiring||(!(error instanceof RetiredFilterPolicy)&&!(entry.retiring&&(!work.started||work.closed))))throw error;await this.abort(entry,work);}
+      catch(error){if(error instanceof UncertainFilterStream||work.committing||work.acquiring)throw error;
+        // The captured native request is already terminal. Confirm stream cleanup without a second answer.
+        if(work.canceled&&(!work.started||work.closed))return true;
+        if(!(error instanceof RetiredFilterPolicy)&&!(entry.retiring&&(!work.started||work.closed)))throw error;await this.abort(entry,work);}
       finally {entry.streams.delete(work);}
       return true;
     }

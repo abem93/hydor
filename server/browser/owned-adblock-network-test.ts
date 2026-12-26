@@ -112,3 +112,22 @@ for(const mode of ['confirmed','revoked','unconfirmed']){
  await retiring.attach(session,()=>({url:'https://site.generated.invalid/',sourceUrl:'https://site.generated.invalid/',mainFrame:'root',private:false,allowed:true}),()=>{});
  const reading=retiring.respond(response,session.id,()=>admit,()=>mode!=='revoked');await started;admit=false;const closing=retiring.retire([session.id]);release();const results=await Promise.allSettled([reading,closing]);assert(results.every(result=>result.status===(mode==='confirmed'?'fulfilled':'rejected')));assert.equal(trace.filter(method=>method==='Fetch.fulfillRequest').length,1);assert.equal(trace.filter(method=>method==='IO.close').length,1);assert(!trace.includes('Fetch.failRequest'),'A possibly fulfilled request is never answered again');
 }
+
+for(const mode of ['canceled','retiring-canceled','other-request','not-canceled','other-error','other-type','unknown-close','unknown-acquisition','committing']){
+ const trace:string[]=[];let retirement:Promise<void>|undefined;let nativeFailure:((params:any)=>void)|undefined,unsubscribed=0;
+ const responder=new OwnedAdblockNetwork({engine,kind:()=> 'ad'});
+ const emit=()=>nativeFailure!({requestId:mode==='other-request'?'other-network':'owned-network',canceled:mode!=='not-canceled',errorText:mode==='other-error'?'net::ERR_FAILED':'net::ERR_ABORTED',type:mode==='other-type'?'Script':'Document'});
+ const native={id:'native-cancel-'+mode,on(method:string,fn:(params:any)=>void){assert.equal(method,'Network.loadingFailed');nativeFailure=fn;return()=>{unsubscribed++;};},async send(method:string){trace.push(method);
+   if(method==='Fetch.takeResponseBodyAsStream'){if(mode==='unknown-acquisition'){emit();throw Error('Generated unknown acquisition');}return {stream:'native-cancel-stream'};}
+   if(method==='IO.read'){if(mode!=='committing')emit();if(mode==='retiring-canceled')retirement=responder.retire([native.id]);return {data:'generated',eof:true};}
+   if(method==='IO.close'&&mode==='unknown-close')throw Error('Generated unconfirmed close');
+   if(method==='Fetch.fulfillRequest'&&mode==='committing'){emit();throw Error('Generated unconfirmed fulfillment');}return {};
+ }};
+ const off=await responder.attach(native,()=>({url:'https://site.generated.invalid/',sourceUrl:'https://site.generated.invalid/',mainFrame:'root',private:false,allowed:true}),()=>{});
+ const reading=responder.respond({...response,networkId:'owned-network'},native.id);
+ if(['unknown-close','unknown-acquisition','committing'].includes(mode))await assert.rejects(reading);else assert.equal(await reading,true);
+ if(retirement)await retirement;
+ assert.equal(trace.includes('Fetch.fulfillRequest'),['other-request','not-canceled','other-error','other-type','committing'].includes(mode));
+ assert(!trace.includes('Fetch.failRequest'),'A native terminal request is never answered twice');
+ assert.equal(trace.filter(method=>method==='IO.close').length,mode==='unknown-acquisition'?0:1);off();assert.equal(unsubscribed,1);
+}

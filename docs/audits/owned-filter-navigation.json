@@ -1,0 +1,100 @@
+{
+  "status": "native-acquired-navigation-cancellation-fixed-ordinary-activation-incomplete",
+  "parentCommit": "676234688d4e58b9d62a4d07da40a995fe2a5ec7",
+  "sourceHashes": {
+    "server/browser/owned-adblock-network.ts": "e6e6bcb9312e5b55f9a2d24ba8d0fee9371f76f312b15873c623a90a504fc637",
+    "server/browser/owned-adblock-network-test.ts": "57f1b87d8b0600f677fd7b51c0d551839c3d75f5f31431393cb663b65562218d",
+    "server/browser/owned-filter-host-browser-test.ts": "0f46737c2001b44252c2b59e5b146f99275c9eafc23eb458932193c4e538be20"
+  },
+  "before": {
+    "log": "/tmp/hydor-check-ic33p7iy/run.log",
+    "sha256": "880f7adf7b7a8c8d3ff5b17d0c348619c504775d29bb4aed8d72697ea0c2a12d",
+    "sourceHashes": {
+      "server/browser/owned-adblock-network.ts": "5ec611606dea72194f367492165620a76c6fc83afe8fbb2f78aa0ead5892997a",
+      "server/browser/session.ts": "10e6b08df0c895e9b9ba1cea8022676b124b473eb90945481bfc0bf444333c0c",
+      "server/browser/owned-filter-host-browser-test.ts": "873057db48ec1d341d0b60b6bbfb5f83d3f154695985d52ec9b63a8c29880568"
+    },
+    "signal": "Normal navigation away after actual response-stream acquisition canceled the native document request, but attempted fulfillment closed the browser and keeper."
+  },
+  "after": {
+    "log": "/tmp/hydor-check-fhrt7ekg/run.log",
+    "sha256": "e593686d01d2b00ceae3fd94870e8d714745df84a95cf9d0cda539a90bfb835b",
+    "types": true,
+    "explicitIsolatedScripts": 120,
+    "proof": "/tmp/hydor-check-fhrt7ekg/tmp/hydor-filter-host-proof-EL8pka/proof.json",
+    "proofSha256": "1a635588329a468c672fbb948185a7243fc3d3643f7351d3251f0d03c349ee2f",
+    "observed": [
+      {
+        "privateMode": false,
+        "closeAcks": 1,
+        "abortAcks": 0,
+        "fulfills": 0,
+        "nativeCancellations": [
+          {
+            "requestId": "C408DE0007A276D939B84B28B502E47B",
+            "timestamp": 215867.229463,
+            "type": "Document",
+            "errorText": "net::ERR_ABORTED",
+            "canceled": true
+          }
+        ],
+        "keeperSameDocument": true
+      },
+      {
+        "privateMode": true,
+        "closeAcks": 1,
+        "abortAcks": 0,
+        "fulfills": 0,
+        "nativeCancellations": [
+          {
+            "requestId": "89E937CB88852CDA281F62450E577A30",
+            "timestamp": 215867.314448,
+            "type": "Document",
+            "errorText": "net::ERR_ABORTED",
+            "canceled": true
+          }
+        ],
+        "keeperSameDocument": true
+      }
+    ],
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.113",
+      "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.73"
+    }
+  },
+  "retainedPriorRun": {
+    "log": "/tmp/hydor-check-pquwa6m3/run.log",
+    "sha256": "0d655c2783b06fd485840427eec81674d3398fc7579b8e8020d1f256203502eb",
+    "result": "119/120 with a generic generated-page loading timeout. The fixture gained route/state diagnostics and passed its focused rerun without product changes. Exact timeout cause is unverified.",
+    "focusedDiagnosticRun": "/tmp/hydor-check-nxz0fzxv/run.log",
+    "focusedDiagnosticSha256": "c528e351325425560a4d4f12a4bf7c16a100a6c88ac0fdf52a0ba32665e98364"
+  },
+  "boundaries": [
+    "Only the matching native session and network request can report document cancellation; no URL or page message supplies authority.",
+    "Native canceled=true, net::ERR_ABORTED and Document are required. Acquired stream closure must still succeed. No second request answer follows confirmed cancellation.",
+    "Unknown acquisition, stream closure or possible fulfillment remain errors. Mismatched request IDs, cancellation flags, error codes and resource types do not retire the request.",
+    "Concurrent managed retirement also avoids a duplicate abort after native cancellation."
+  ],
+  "limits": {
+    "ordinaryApplicationActivationEnabled": false,
+    "proceduralRuntimeConnected": false,
+    "authenticatedControlsConnected": false,
+    "unsolicitedDetachAcceptance": false,
+    "currentSourcePackageAccepted": false,
+    "currentLinuxAcceptance": false,
+    "physicalAcceptance": false,
+    "realKeychainUsed": false,
+    "realDataUsed": false,
+    "installedAppChangedByThisWork": false,
+    "liveHandoffPerformed": false
+  },
+  "remaining": [
+    "Native detach and ownership transitions with pending responses",
+    "Procedural runtime, authenticated controls, workers/WebSockets and buffered-body performance",
+    "Ordinary activation and current package/Linux/provider/physical/iPad acceptance",
+    "Human complete recovery import, cold backup and fresh idle handoff"
+  ]
+}
