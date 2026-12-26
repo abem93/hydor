@@ -1,5 +1,11 @@
 # Tauri replacement acceptance gate
 
+## Current status: not ready for handoff
+
+Code checkpoint `d39b8da32` fixes the verified Linux child-fixture singleton socket overflow without changing application code, sandbox flags, assertions or deadlines. Mac types and three affected scripts pass. The uninstrumented Linux run at the original parent depth gets both children past startup and passes the IPC suite, but the badge and private earliest-style checks still fail. Four later diagnostic badge passes do not clear its intermittent failure. See [exact scope](../docs/audits/linux-nested-browser-temp.json).
+
+The newer native Personal Browser still stops on an unconfirmed document-retirement acknowledgement. Both immutable-session experiments were rejected and removed; no session-loss or wrong-document response is accepted as success. The last completely accepted nine-case package remains `c751c6f40`; it is historical acceptance, not acceptance of this newer source. Browser lifecycle/style/badge parity, current full Linux regression, physical/device/provider checks and human recovery/backup/fresh-idle handoff remain open. No installed app, real data, connections, Keychain or reviews changed. See [retirement evidence](../docs/audits/filter-frame-retirement.json).
+
 ### Owned-browser shutdown persistence correction
 
 The corrected shield now passes actual native normal/private blocking, allowance/reenabling, statistics reset and WebKit reload. Its remaining post-quit disk assertion exposed a separate backend lifecycle bug: the browser capability stopped watches but never closed its browser registry, and the final process-exit guard killed Chromium without running its synchronous cleanup. The generated latest tab snapshot was also absent.

@@ -1,5 +1,5 @@
 {
-  "status": "verified-native-startup-cause-source-fix-linux-after-check-pending",
+  "status": "socket-startup-fixed-two-later-native-failures-remain",
   "parentCommit": "7c8579844ab550f017faf093e05ae53571423100",
   "change": "Only two Linux child-fixture roots move directly under /tmp. mkdtemp keeps each root private; each child retains its own home, data, agent profiles and temporary directory. macOS behavior, application code, sandbox flags, assertions and deadlines are unchanged.",
   "before": {
@@ -19,11 +19,35 @@
     "log": "/tmp/hydor-check-_ylta8if/run.log",
     "sha256": "df63d77d67525fc376c4dec3fab0171c59dd8637574a88bb6f34c979b16ff796"
   },
-  "afterLinux": "pending exact committed-source verification under the original deep parent temporary path",
+  "afterLinux": {
+    "sourceCommit": "d39b8da32aaf2f842e04121bc26c03d09eb776e7",
+    "proof": "/tmp/hydor-linux-fixture-host-iljxmmfc/proof.json",
+    "proofSha256": "6ff763aea3234d913cd3af6319d568d8c26b38480c4cd449ccf17d0d472da1d2",
+    "log": "/tmp/hydor-linux-fixture-host-iljxmmfc/guest-run.log",
+    "logSha256": "1ccc45df1a9786766ab5a9264b424991df8a734871d24eb4e26afd4b6f0ffd56",
+    "unmodifiedSource": true,
+    "nativeObserverEnabled": false,
+    "originalDeepParentRetained": true,
+    "passed": 1,
+    "total": 3,
+    "startupResult": "Both formerly aborting baseline/IPC children start; the IPC suite passes. The host suite then fails before its later root-loss cases.",
+    "remainingFailures": [
+      "Same-URL selected-tab badge: B instead of A.",
+      "Private cross-process earliest inline script sees style block instead of none."
+    ],
+    "allChecksPassed": false
+  },
   "fullLinux": "pending; prior full run was 844/847, not all green",
   "nativeBrowserParity": "still incomplete; no application cleanup fix is included",
   "realDataUsed": false,
   "installedAppChanged": false,
   "realKeychainUsed": false,
-  "handoffPerformed": false
+  "handoffPerformed": false,
+  "badgeDiagnostic": {
+    "proof": "/tmp/hydor-badge-state-host-suavj8zz/proof.json",
+    "proofSha256": "e39d5ed07ef4131138830b1f2daa90eede035b81d05ca62875698df23336ba3e",
+    "attempts": 4,
+    "passed": 4,
+    "scope": "Failure-only generated page-state reads; restored afterward. No failure occurred, so this does not establish a cause or clear the earlier intermittent mismatch."
+  }
 }

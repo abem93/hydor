@@ -63,5 +63,30 @@
     "doubtfulAssumption": "The original frame debugger session remains reachable until immutable-context cleanup finishes. Cross-process navigation can detach it first; session loss alone must not be treated as proof of native context destruction.",
     "nextRequiredProof": "Design and verify an authoritative native retirement witness that distinguishes actual world destruction from debugger-session detachment, without retargeting execution or accepting unknown acknowledgements."
   },
-  "finalReadiness": "not-ready-for-installation; native browser, Linux failures and existing physical/provider/recovery/backup/idle handoff gates remain open"
+  "finalReadiness": "not-ready-for-installation; native browser, Linux failures and existing physical/provider/recovery/backup/idle handoff gates remain open",
+  "nativeDestructionWitnessFollowup": {
+    "status": "rejected-not-committed-source-restored",
+    "patch": "/tmp/hydor-native-context-witness-rejected.patch",
+    "patchSha256": "3025f2770e5b6d0d2c993e46a7069a775e13afbfc6e76bcbcee3d83d751fe615",
+    "sourceCheckLog": "/tmp/hydor-check-393skq7z/run.log",
+    "sourceCheckLogSha256": "077e5365cb3817476a86ae16438b782403511e6edc4636e28a4f3baba6504240",
+    "result": "Types and six of seven scripts pass; full host still fails when the old frame debugger session has detached before its context destruction can be confirmed. A registry invalidation is not native destruction."
+  },
+  "nativeLifecycleObservation": {
+    "sourceCommit": "7c8579844ab550f017faf093e05ae53571423100",
+    "observer": "/tmp/hydor-linux-trace-host-274iwv3z/guest-chromium-startup.jsonl",
+    "observerSha256": "c1d5399e7decffcf574b9a46c364158f4bd3027662c4508820ecc1f5885e2974",
+    "detachedSessions": 241,
+    "contextBearingDetachesWithoutPriorDestructionOrClear": 66,
+    "thoseWithLaterTargetDestroyed": 66,
+    "scope": "Bounded diagnostic-only native message observation; no command/reply mutation. Later target destruction is correlation, not proof of execution-world lifetime or back-forward-cache safety.",
+    "nextRequiredProof": "Verify a target/document lifetime contract across real cross-process navigation, removal, debugger-only detachment, live policy changes and back-forward restoration before another application cleanup change. Keep nonce/result identity checks and unknown-state failure behavior intact.",
+    "references": [
+      "https://raw.githubusercontent.com/ChromeDevTools/devtools-protocol/master/pdl/js_protocol.pdl",
+      "https://raw.githubusercontent.com/ChromeDevTools/devtools-protocol/master/pdl/domains/Target.pdl"
+    ],
+    "referenceScope": "Protocol design references only; latest definitions are not proof of the installed engine implementation.",
+    "observerRecords": 2115,
+    "nativeProtocolEvents": 1681
+  }
 }
