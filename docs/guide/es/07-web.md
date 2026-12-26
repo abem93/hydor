@@ -1451,7 +1451,7 @@ En la vista previa de Tauri, **Menú → Captura de pantalla o PDF** guarda en D
 
 ### Bloquear anuncios y rastreadores
 
-En la versión preliminar de Tauri para macOS, al abrir tu propio navegador se inicia el bloqueador de anuncios con tu configuración guardada. El escudo funciona en pestañas normales y privadas: úsalo para permitir anuncios en un sitio, volver a bloquearlos o ver las estadísticas.
+En la versión preliminar de Tauri para macOS, al abrir tu propio navegador se inicia el bloqueador de anuncios con tu configuración guardada. El escudo funciona en pestañas normales y privadas: úsalo para permitir anuncios en un sitio, volver a bloquearlos o ver las estadísticas. La excepción se aplica al nombre de host, incluidas las vistas previas de desarrollo que usan un puerto.
 
 Tu propio navegador bloquea anuncios y rastreadores, como lo hace un bloqueador de anuncios. Detiene las solicitudes a los servidores de anuncios y de seguimiento, oculta los huecos vacíos que dejan y los cuadros marcados como patrocinados (también con las reglas avanzadas de uBlock Origin, las que encuentran un anuncio por sus palabras o por su forma), y da a la página sustitutos inofensivos de los scripts de anuncios que bloquea, de modo que una página que comprueba si están siga funcionando.
 
@@ -2067,7 +2067,7 @@ Stop también espera a que se suelte un botón mantenido entre llamadas a herram
 
 ## Pregunta a un agente
 
-- ¿Cómo permito anuncios en un sitio en Tauri y vuelvo a bloquearlos?
+- ¿Cómo permito anuncios en una vista previa de desarrollo en Tauri y vuelvo a bloquearlos?
 
 - ¿Cómo inicio sesión con una llave de acceso en la ventana del navegador de Tauri?
 

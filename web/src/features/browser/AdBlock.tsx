@@ -14,7 +14,7 @@ import { Legend, StackedColumns, useInterval } from '../../components/charts';
 import { LOCALE } from '../../i18n/locale';
 import { adblockCounts, adblockBrowser, useStreamAdblock, loadAdblockPage, loadAdblockStats, navigate, resetAdblockStats, savePrefs, usePrefs, useAdblockStats, useTabState } from './browsing';
 import { Note, Panel } from './Panel';
-import { hostOf } from './store';
+import { adblockSiteOf } from '@shared/adblock-site';
 
 /** Where the shield's popover sends you: the Browser page opens the settings at Ads, or the statistics panel (a count, so each press does it). */
 export const useAdBlockUI = create<{ settings: number; stats: number }>(() => ({
@@ -48,7 +48,7 @@ export function AdBlockButton({ tab }: { tab: BrowserTab }) {
   const blocked = useTabState((s) => s.byTab[tab.id]?.blocked) ?? 0;
   if (!prefs || !adblockBrowser() || !/^https?:/i.test(tab.url)) return null;
   const on = prefs.adblock;
-  const allowed = on && prefs.allowAds.includes(hostOf(tab.url));
+  const allowed = on && prefs.allowAds.includes(adblockSiteOf(tab.url));
   const working = on && !allowed;
   const count = blocked > 999 ? '999+' : whole(blocked);
   const label = !on ? 'The ad blocker is off' : allowed ? 'Ads are allowed on this site' : `Ad blocker: ${count} blocked on this page`;
@@ -79,7 +79,7 @@ function AdBlockPopover({ anchor, open, onClose, tab }: { anchor: React.RefObjec
   const prefs = usePrefs((s) => s.prefs);
   const blocked = useTabState((s) => s.byTab[tab.id]?.blocked) ?? 0;
   const [page, setPage] = useState<AdblockPage | null>(null);
-  const host = hostOf(tab.url);
+  const host = adblockSiteOf(tab.url);
   const on = !!prefs?.adblock;
   const allowed = !!prefs?.allowAds.includes(host);
   // The details are read when it opens and again whenever the page's count moves; those of the last read stay meanwhile.

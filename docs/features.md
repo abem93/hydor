@@ -1,5 +1,12 @@
 # Features
 
+### Development-preview blocker allowance correction
+
+The actual native-window filtering case confirmed normal/private blocking, then exposed a shared shield defect: the UI saved a preview host with its port, while both the retained Electron blocker and owned backend accept hostname allowances. The shield now uses a dedicated hostname helper for its allowance value and lookup; address display, credential origins, task guards and blocker rules keep their existing helpers. Generated URL cases verify preview ports, subdomain/private-tenant preservation, www/trailing-dot/IDN normalization and the actual retained desktop acceptance contract.
+
+The failed `352542f59` native case and generated saved preference are retained as before-state evidence. This source correction needs a fresh package and complete native acceptance; the last accepted nine-case package remains `c751c6f40`. Real data, Keychain, reviews and the installed app remain untouched. See [preview allowance evidence](audits/adblock-preview-allowance.json).
+
+
 ### Ordinary owned-browser filtering startup connected
 
 Opening the owned Tauri personal browser now starts its existing filtering lifecycle with the saved preferences and private backend cache. The scope remains the owned personal host: headless/shared/Electron/task contexts gain no new startup permission, and no HTTP route or native capability is added. A genuine private-IPC regression now uses ordinary `ensureBrowser` startup, with no private filter-start call; fixed-catalog synthetic responses verify actual normal/private request blocking, private counters, durable reset and idle updates. The previously missing startup fails before the change and passes afterward. A further regression confirms that opening normal/private tabs during an idle list update previously left their frame network hooks unattached. Those hooks and counters are now installed before waiting; both already-open tab sets filter their later requests once the update completes.

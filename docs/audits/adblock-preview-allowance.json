@@ -1,0 +1,59 @@
+{
+  "status": "shared-shield-preview-port-correction-source-verified-new-package-pending",
+  "parentCommit": "352542f5999cb09aa49969f607a160e8b062d95b",
+  "sourceHashes": {
+    "shared/adblock-site.ts": "98611324fc3d43ab143cf76220c07d0f9ad0b36221e1a8ecc7ea03c11dfd20c1",
+    "web/src/features/browser/AdBlock.tsx": "b9250ddd3e90be89f9e2b4f10d55954bfaef2e47e19cf774965a81442ba7b019",
+    "server/browser/adblock-site-test.ts": "1022a7ad165575f00cb3e559d7197e4e1f9133be92a3b4e26dd6dc4fa20f0efb",
+    "server/find/shipped-vectors.json": "22529a0dfd87d399b189b6dce7c76b32887dd4c7a6fe5a6e74a68dd374664849"
+  },
+  "before": {
+    "packagedSourceCommit": "352542f5999cb09aa49969f607a160e8b062d95b",
+    "proof": "/private/tmp/hydor-native-filtering-8ZXgMH/proof.json",
+    "proofSha256": "ded60a12a56696aaecb199aa9dbe2fc1e022b33731a9d5da30545fd358a518e7",
+    "error": "Error: Timeout: real site allowance saved",
+    "generatedSavedAllowance": [
+      "127.0.0.1:54408"
+    ],
+    "generatedHTTPRequests": [],
+    "liveBackendUnchanged": true,
+    "scope": "The actual hidden native fixture passed earlier normal/private blocking assertions, then the hostname-preference check timed out. Generated preferences retained the port, while the actual desktop normalizer rejects port values."
+  },
+  "change": {
+    "adblockAllowanceValue": "Canonical HTTP(S) hostname, without preview port or leading www/trailing dot.",
+    "adblockLookupUsesSameHelper": true,
+    "displayAndCredentialOriginHelpersUnchanged": true,
+    "networkAndTaskGuardsUnchanged": true,
+    "newPublicRoutes": false,
+    "newNativePermissions": false,
+    "existingSavedAllowancesMigrated": false
+  },
+  "focusedVerification": {
+    "types": true,
+    "scripts": 4,
+    "log": "/tmp/hydor-check-86epmb3p/run.log",
+    "logSha256": "aa0c84533bb1fee459c7d66bdbfa4cf387283a84c3d0d8ce03b7f61103ee041e",
+    "actualRetainedDesktopNormalizerChecked": true
+  },
+  "guide": {
+    "allEightLanguagesUpdated": true,
+    "headingsAndLinkOrderUnchanged": true,
+    "newUILabels": false,
+    "vectorsLog": "/tmp/hydor-check-xo6etj0o/run.log",
+    "vectorsLogSha256": "2d5eabce1206a77cba606f3fd4df756bca242318b4bb3923506167ee410402af"
+  },
+  "limits": [
+    "New source-matched package and complete ten-case native acceptance remain pending.",
+    "No install or live-data handoff; source 352542f59 package failed native allowance acceptance and was not archived as accepted.",
+    "Remaining performance/Linux/physical/provider/recovery/backup/fresh-idle gates remain open."
+  ],
+  "realDataCopied": false,
+  "realKeychainUsed": false,
+  "installedAppChanged": false,
+  "broadVerification": {
+    "types": true,
+    "explicitScripts": 135,
+    "log": "/tmp/hydor-check-djm4_yfz/run.log",
+    "logSha256": "9e3e1cf3b722aee6da488cb37de1144b70e24316e780b8f969bb8c7cd186d196"
+  }
+}

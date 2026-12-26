@@ -1452,7 +1452,7 @@ In der Tauri-Vorschau speichert **Menü → Screenshot oder PDF** einen PNG-Scre
 
 ### Werbung und Tracker blockieren
 
-In der macOS-Vorschau von Tauri startet der Werbeblocker mit deinen gespeicherten Einstellungen, wenn du deinen eigenen Browser öffnest. Das Schild funktioniert in normalen und privaten Tabs: Damit kannst du Werbung auf einer Website erlauben, wieder blockieren oder die Statistik ansehen.
+In der macOS-Vorschau von Tauri startet der Werbeblocker mit deinen gespeicherten Einstellungen, wenn du deinen eigenen Browser öffnest. Das Schild funktioniert in normalen und privaten Tabs: Damit kannst du Werbung auf einer Website erlauben, wieder blockieren oder die Statistik ansehen. Die Ausnahme gilt für den Hostnamen, auch bei Entwicklungsvorschauen mit einer Portnummer.
 
 Dein eigener Browser blockiert Werbung und Tracker, wie es ein Werbeblocker tut. Er stoppt die Anfragen an Werbe- und Tracking-Server, blendet die leeren Stellen aus, die sie hinterlassen, und die als gesponsert markierten Kästen (auch mit den erweiterten Regeln von uBlock Origin, die eine Anzeige an ihren Wörtern oder ihrer Form erkennen), und gibt einer Seite harmlose Platzhalter für die blockierten Werbeskripte, damit eine Seite, die danach sucht, weiter funktioniert.
 
@@ -2067,7 +2067,7 @@ Stop wartet auch darauf, dass eine zwischen Werkzeugaufrufen gehaltene Taste los
 
 ## Einen Agenten fragen
 
-- Wie erlaube ich in Tauri Werbung auf einer Website und blockiere sie wieder?
+- Wie erlaube ich in einer Entwicklungsvorschau in Tauri Werbung und blockiere sie wieder?
 
 - Wie melde ich mich mit einem Passkey in Tauris Browserfenster an?
 

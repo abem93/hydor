@@ -1451,7 +1451,7 @@ Dans l’aperçu Tauri, **Menu → Capture d’écran ou PDF** enregistre dans T
 
 ### Bloquer les publicités et les traqueurs
 
-Dans la version préliminaire de Tauri pour macOS, ouvrir votre propre navigateur démarre le bloqueur de publicités avec vos réglages enregistrés. Le bouclier fonctionne dans les onglets normaux et privés : utilisez-le pour autoriser les publicités sur un site, les bloquer à nouveau ou consulter les statistiques.
+Dans la version préliminaire de Tauri pour macOS, ouvrir votre propre navigateur démarre le bloqueur de publicités avec vos réglages enregistrés. Le bouclier fonctionne dans les onglets normaux et privés : utilisez-le pour autoriser les publicités sur un site, les bloquer à nouveau ou consulter les statistiques. L’autorisation s’applique au nom d’hôte, y compris pour les aperçus de développement qui utilisent un port.
 
 Votre propre navigateur bloque les publicités et les traqueurs, comme le fait un bloqueur de publicités. Il arrête les requêtes vers les serveurs de publicité et de suivi, masque les emplacements vides qu’elles laissent et les encadrés signalés comme sponsorisés (également avec les règles avancées d’uBlock Origin, celles qui repèrent une publicité d’après ses mots ou sa forme), et fournit à une page des substituts inoffensifs aux scripts publicitaires qu’il bloque, de sorte qu’une page qui vérifie leur présence continue de fonctionner.
 
@@ -2067,7 +2067,7 @@ Stop attend aussi le relâchement d’un bouton maintenu entre deux appels d’o
 
 ## Demander à un agent
 
-- Comment autoriser les publicités sur un site dans Tauri, puis les bloquer à nouveau ?
+- Comment autoriser les publicités dans un aperçu de développement dans Tauri, puis les bloquer à nouveau ?
 
 - Comment me connecter avec une clé d’accès dans la fenêtre du navigateur de Tauri ?
 
