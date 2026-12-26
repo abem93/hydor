@@ -1,5 +1,7 @@
 # Aspecto, idioma y actualizaciones
 
+Al salir de Tauri normalmente, la app guarda tus pestañas normales y las estadísticas pendientes del bloqueador de anuncios, y cierra sus navegadores. Si hay que detener un navegador por la fuerza, primero se guardan los recuentos pendientes. Cerrar la ventana mantiene el backend en ejecución.
+
 La vista previa de Tauri para macOS tiene un icono en la barra de menús con **Open Hydor**, **Quick Ask**, **Open in Browser**, **Settings…**, **Check for Updates…** y **Quit Hydor**. **Stop** se activa mientras un agente controla el ordenador. Cerrar la ventana mantiene el backend en ejecución; salir detiene el backend de la aplicación. En esta vista previa, la opción de actualización abre General; las actualizaciones automáticas de Tauri aún no están disponibles. Puedes activar el inicio al iniciar sesión en General; usa una entrada propia de Tauri y no se activa automáticamente en las versiones de vista previa.
 
 El fork de Tauri recibe cambios mediante actualizaciones de código revisadas y sus propias compilaciones. Las actualizaciones del Electron original no deben reemplazarlo. Los cambios del servidor y la interfaz compartidos requieren revisión; las correcciones exclusivas de Electron necesitan comprobarse por separado para Tauri. Esta vista previa no tiene un actualizador automático del fork.
@@ -723,6 +725,8 @@ Algunas opciones pertenecen al navegador en el que las eliges, así que cada dis
 El resto lo guarda la app y es igual en todos los dispositivos: los temas que creaste, **Reanudar tras los límites de uso**, **Eliminar sesiones inactivas**, **Iniciar cuando arranque esta computadora**, **Actualizar automáticamente**, si se hizo el recorrido y los consejos (activados o desactivados, y cuáles se mostraron).
 
 ## Pregunta a un agente
+
+- ¿Al salir de Tauri se guardan mis pestañas y las estadísticas del bloqueador?
 
 - “¿Qué hago si los datos de agentes no se cargan durante el recorrido de bienvenida?”
 - «¿Qué pasa con mis consejos si elijo **Omitir el recorrido** o cierro el recorrido de bienvenida con Esc?»

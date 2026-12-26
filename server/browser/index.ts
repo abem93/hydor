@@ -18,7 +18,7 @@ import { overviewRoutes } from './overview.ts';
 import { shopCheckRoutes } from './product/routes.ts';
 import { startBrowserVectors } from './meaning.ts';
 import { browserRoutes } from './routes.ts';
-import { closeBrowser, killAll, openBrowsers, reapStale, setBrowserDeps, sweepIdle, turnEndedFor } from './session.ts';
+import { closeAll, closeBrowser, killAll, openBrowsers, reapStale, setBrowserDeps, sweepIdle, turnEndedFor } from './session.ts';
 import { browserSettings } from './settings.ts';
 import { dropSteps, pruneSteps } from './steps.ts';
 import { BROWSER_INSTRUCTIONS, browserTools } from './tools.ts';
@@ -117,5 +117,7 @@ export const browser: Feature = {
       }
     });
   },
-  stop: () => stopWatches(),
+  async stop() {
+    try {await stopWatches();} finally {await closeAll();}
+  },
 };

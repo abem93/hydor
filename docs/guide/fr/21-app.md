@@ -1,5 +1,7 @@
 # Apparence, langue et mises à jour
 
+Lorsque vous quittez Tauri normalement, l’app enregistre vos onglets normaux et les statistiques en attente du bloqueur de publicités, puis ferme ses navigateurs. Si un navigateur doit être arrêté de force, les compteurs en attente sont enregistrés avant cet arrêt. Fermer la fenêtre laisse le backend en cours d’exécution.
+
 L’aperçu Tauri pour macOS possède une icône dans la barre des menus avec **Open Hydor**, **Quick Ask**, **Open in Browser**, **Settings…**, **Check for Updates…** et **Quit Hydor**. **Stop** est activé lorsqu’un agent contrôle l’ordinateur. Fermer la fenêtre laisse le backend fonctionner ; quitter arrête le backend de l’application. Dans cet aperçu, l’option de mise à jour ouvre Général ; les mises à jour automatiques de Tauri ne sont pas encore disponibles. Vous pouvez activer le démarrage à la connexion dans Général ; il utilise une entrée propre à Tauri et n’est pas activé automatiquement dans les versions d’aperçu.
 
 Le fork Tauri reçoit les changements par des mises à jour du code relues et ses propres compilations. Les mises à jour Electron d’origine ne doivent pas le remplacer. Les changements du serveur et de l’interface partagés restent à examiner ; les corrections propres à Electron nécessitent une vérification distincte pour Tauri. Cette préversion ne dispose pas de mise à jour automatique du fork.
@@ -723,6 +725,8 @@ Certains choix appartiennent au navigateur dans lequel vous les faites, de sorte
 Le reste est conservé par l’app et est identique sur tous les appareils : les thèmes que vous avez créés, **Reprendre après les limites d’utilisation**, **Supprimer les sessions inactives**, **Démarrer au démarrage de cet ordinateur**, **Mettre à jour automatiquement**, le fait que la visite guidée ait été suivie, et les astuces (activées ou non, et lesquelles ont été affichées).
 
 ## Demander à un agent
+
+- Quitter Tauri enregistre-t-il mes onglets et les statistiques du bloqueur ?
 
 - “Que faire si les détails des agents ne se chargent pas pendant la visite de bienvenue ?”
 - « Qu’arrive-t-il à mes astuces si je choisis **Passer la visite** ou si je ferme la visite de bienvenue avec Échap ? »

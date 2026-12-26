@@ -1,5 +1,7 @@
 # Aparência, idioma e atualizações
 
+Ao sair normalmente do Tauri, o app salva suas abas normais e as estatísticas pendentes do bloqueador de anúncios e fecha seus navegadores. Se for necessário interromper um navegador à força, as contagens pendentes são salvas primeiro. Fechar a janela mantém o backend em execução.
+
 A prévia do Tauri para macOS tem um ícone na barra de menus com **Open Hydor**, **Quick Ask**, **Open in Browser**, **Settings…**, **Check for Updates…** e **Quit Hydor**. **Stop** fica habilitado enquanto um agente controla o computador. Fechar a janela mantém o backend em execução; sair encerra o backend da aplicação. Nesta prévia, a opção de atualização abre Geral; as atualizações automáticas do Tauri ainda não estão disponíveis. Você pode habilitar a inicialização ao entrar em Geral; ela usa uma entrada própria do Tauri e não é ativada automaticamente nas versões de prévia.
 
 O fork do Tauri recebe alterações por atualizações de código revisadas e suas próprias compilações. As atualizações do Electron original não devem substituí-lo. Alterações no servidor e na interface compartilhados ainda exigem revisão; correções exclusivas do Electron precisam de uma avaliação separada para o Tauri. Esta versão de prévia não tem atualizador automático do fork.
@@ -723,6 +725,8 @@ Algumas escolhas pertencem ao navegador em que você as faz, então cada disposi
 O resto é guardado pelo app e é igual em todos os dispositivos: os temas que você criou, **Retomar após limites de uso**, **Excluir sessões inativas**, **Iniciar quando este computador ligar**, **Atualizar automaticamente**, se o tour foi feito e as dicas (ativadas ou não, e quais já foram mostradas).
 
 ## Peça a um agente
+
+- Ao sair do Tauri, minhas abas e as estatísticas do bloqueador são salvas?
 
 - “O que faço se os dados dos agentes não carregarem no tour de boas-vindas?”
 - “O que acontece com as minhas dicas se eu escolher **Pular o tour** ou fechar o tour de boas-vindas com Esc?”

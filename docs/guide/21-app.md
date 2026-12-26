@@ -1,5 +1,7 @@
 # Look, language and updates
 
+On a normal quit, Tauri saves your normal browser tabs and pending ad-blocker statistics and closes its browsers. If shutdown must force a browser to stop, pending blocker counts are flushed first. Closing the window keeps its backend running.
+
 The macOS Tauri preview has a menu-bar icon with **Open Hydor**, **Quick Ask**, **Open in Browser**, **Settings…**, **Check for Updates…** and **Quit Hydor**. **Stop** is enabled while an agent controls the computer. Closing the window keeps its backend running; quitting stops the backend it owns. In this preview, the update item opens General; automatic Tauri updates remain unavailable. You can enable login autostart in General; it uses a separate Tauri login item and is not enabled automatically in preview builds.
 
 The Tauri fork receives changes through reviewed source updates and its own builds. Original Electron updates must not replace it. Changes to the shared server and interface still need review; Electron-only fixes need a separate Tauri applicability check. The current preview has no automatic fork updater.
@@ -723,6 +725,8 @@ Some choices belong to the browser you make them in, so each device can differ:
 The rest is kept by the app and is the same on every device: themes you made, **Resume after usage limits**, **Delete inactive sessions**, **Start when this computer starts**, **Update automatically**, whether the tour was taken, and the tips (on or off, and which were shown).
 
 ## Ask an agent
+
+- Does quitting Tauri save my browser tabs and blocker statistics?
 
 - “What if agent details fail to load during the welcome tour?”
 - "What happens to my tips if I choose **Skip the tour** or close the welcome tour with Esc?"

@@ -1,5 +1,12 @@
 # Workstation fork: safety gate and implementation plan
 
+### Owned-browser shutdown persistence correction
+
+The corrected shield now passes actual native normal/private blocking, allowance/reenabling, statistics reset and WebKit reload. Its remaining post-quit disk assertion exposed a separate backend lifecycle bug: the browser capability stopped watches but never closed its browser registry, and the final process-exit guard killed Chromium without running its synchronous cleanup. The generated latest tab snapshot was also absent.
+
+Normal capability stop now closes owned browsers so their existing profile/state writers finish; the final exit guard runs synchronous cleanup and statistics flush before retaining forced process termination. The global shutdown time bound, permissions, request guards and credential storage are unchanged. Genuine IPC/Chromium regressions verify both paths before fixture cleanup, with a generated persistent cookie retained across graceful browser-process restart. Exact-package post-quit counters and normal-tab persistence still require a rebuilt candidate and complete acceptance. No real data, connections, Keychain, installed app or reviews were changed. See [shutdown evidence](owned-browser-shutdown.json).
+
+
 ### Development-preview blocker allowance correction
 
 The actual native-window filtering case confirmed normal/private blocking, then exposed a shared shield defect: the UI saved a preview host with its port, while both the retained Electron blocker and owned backend accept hostname allowances. The shield now uses a dedicated hostname helper for its allowance value and lookup; address display, credential origins, task guards and blocker rules keep their existing helpers. Generated URL cases verify preview ports, subdomain/private-tenant preservation, www/trailing-dot/IDN normalization and the actual retained desktop acceptance contract.

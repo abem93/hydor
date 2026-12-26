@@ -1,0 +1,103 @@
+{
+  "status": "owned-browser-normal-and-fallback-shutdown-source-verified-package-pending",
+  "parentCommit": "0ffcef8a11682ea419f38253bab8d85b05d3e200",
+  "sourceHashes": {
+    "server/browser/index.ts": "021fdc093d78e9185857231f4465399ed9dc1f96fe7a7f8d306a1a25229737f0",
+    "server/browser/session.ts": "007e56e5f4e018902aab91187bc326a91a9d937c07def82f9b66f5b0cf0a9dee",
+    "server/tauri-filter-ipc-test.ts": "8f5fb7442322750eac285ad3e666d992c8289b8d7554de464dc613995423a7a9",
+    "tauri-client/tests/native-filtering.mjs": "41c99754fa7bf91f0bba20fd245337b3cd78933f8d0759b2dc5e68f7cfde6f9b",
+    "server/find/shipped-vectors.json": "7394b828a6c3e860d6589254a71ac4664ff7afe5b99a06b2bbd1ea63daa6868a"
+  },
+  "nativeBefore": {
+    "packagedSourceCommit": "0ffcef8a11682ea419f38253bab8d85b05d3e200",
+    "proof": "/private/tmp/hydor-native-filtering-RNZR8X/proof.json",
+    "proofSha256": "081367e4cd3f9af88cd280c49a19103e7cd5bbbbf5df5922e8e9ca0110c53f6b",
+    "javascriptAssertionsPassed": true,
+    "driverPassed": false,
+    "driverLog": "/tmp/hydor-current-package-acceptance-2ym17d6w/filtering/run.log",
+    "driverLogSha256": "0c9a54106c39c4688450762defc70a7f9ecb405c4bcb3c3db40a9061b52866ad",
+    "diskCountersAfterQuit": {
+      "ads": 0,
+      "trackers": 0
+    },
+    "normalTabSnapshotPresent": false,
+    "scope": "Real hidden WebKit controls and actual normal/private blocking passed, but the driver failed its post-quit disk counter assertion. No accepted package archive was created."
+  },
+  "sourceBefore": {
+    "log": "/tmp/hydor-check-m_g5n485/run.log",
+    "cause": "Actual feature stop left its owned browser open and pending count unwritten; the final exit guard also returned before flushing the next generated count. The initial fixture hook call additionally needed its required context argument; that was corrected without changing the observed runtime failures."
+  },
+  "focusedVerification": {
+    "types": true,
+    "scripts": 4,
+    "log": "/tmp/hydor-check-7vd6nphm/run.log",
+    "logSha256": "827eda16141f4e6b7dabef3cacc2f7d72ec6d14b07a20a29f9557d73b1164bea",
+    "genuinePrivateIPCProof": "/tmp/hydor-check-7vd6nphm/tmp/hydor-filter-ipc-VZwvak/proof.json",
+    "proofSha256": "47c8b872d461960bd359757a8905b7a4e5977b81e54c350d144d5e98e77ad54c",
+    "assertions": {
+      "genuinePrivateIPC": true,
+      "normalProfileCookieRetainedAfterFeatureStop": true,
+      "normalFeatureStopClosesOwnedBrowser": true,
+      "normalFeatureStopFlushesPendingStats": true,
+      "exitGuardFlushesSynchronously": true,
+      "ordinaryBrowserStartupFiltering": true,
+      "openedDuringIdleListUpdate": true,
+      "existingNormalPrivateFramesFiltered": true,
+      "privateStartupOptionsUsed": false,
+      "fixedCatalogSyntheticFetchOnly": true,
+      "firstIdleResetPreservesBrowserRoot": true,
+      "realBrowserRegistry": true,
+      "realNormalPrivateBlocking": true,
+      "privateSinceAndSiteTotalZero": true,
+      "resetDurableWithoutClearingPageCounts": true,
+      "idleMetadataAndExplicitUpdateWithoutBrowser": true,
+      "generatedDataOnly": true,
+      "realKeychainUsed": false,
+      "nativeWindowAcceptance": false
+    },
+    "earlierFiveScriptLog": "/tmp/hydor-check-wqy3_a0a/run.log"
+  },
+  "change": {
+    "normalFeatureStopClosesOwnedBrowsers": true,
+    "finalExitRunsSynchronousCleanupBeforeKill": true,
+    "globalShutdownDeadlineChanged": false,
+    "forcedExitFallbackRetained": true,
+    "credentialStorageChanged": false,
+    "approvalBoundariesChanged": false,
+    "newPublicRoutes": false,
+    "newNativePermissions": false
+  },
+  "nativeFixture": {
+    "pendingExactPackageRun": true,
+    "postQuitDiskAssertions": [
+      "Pending generated blocker count persisted.",
+      "Latest generated normal tab in SQLite restart snapshot.",
+      "Closed private tab absent from saved normal-tab list."
+    ]
+  },
+  "guide": {
+    "allEightAppGuideLanguagesUpdated": true,
+    "headingsAndLinkOrderUnchanged": true,
+    "newUILabels": false,
+    "vectorsLog": "/tmp/hydor-check-ecxichw8/run.log",
+    "vectorsLogSha256": "2d5eabce1206a77cba606f3fd4df756bca242318b4bb3923506167ee410402af"
+  },
+  "scope": {
+    "generatedDataOnly": true,
+    "realKeychainUsed": false,
+    "realDataCopied": false,
+    "installedAppChanged": false,
+    "liveHandoffPerformed": false
+  },
+  "remaining": [
+    "Clean source-matched rebuild and complete ten-case native/package acceptance.",
+    "Current Linux, remaining performance and visible/physical/provider checks.",
+    "Human recovery import, cold backup and fresh reviews-idle handoff before installation."
+  ],
+  "broadVerification": {
+    "types": true,
+    "explicitScripts": 135,
+    "log": "/tmp/hydor-check-7_vfxu41/run.log",
+    "logSha256": "f1306d034df7bbca9145a32ccd0abbcf00785e5b497f720426dce5c7b942f496"
+  }
+}

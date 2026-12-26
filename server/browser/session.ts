@@ -1754,10 +1754,9 @@ export async function pageLine(b: SessionBrowser): Promise<string> {
 
 /** The server is exiting: no browser outlives it. */
 export function killAll() {
-  for (const c of processes.values()) {
-    try {
-      c.proc.kill('SIGKILL');
-    } catch {}
+  for (const c of [...processes.values()]) {
+    try {c.gone();} catch {}
+    try {c.proc.kill('SIGKILL');} catch {}
   }
 }
 

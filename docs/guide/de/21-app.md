@@ -1,5 +1,7 @@
 # Aussehen, Sprache und Updates
 
+Wenn du Tauri normal beendest, speichert die App deine normalen Browser-Tabs und noch nicht gespeicherten Werbeblocker-Statistiken und schließt ihre Browser. Muss ein Browser beim Beenden zwangsweise gestoppt werden, werden ausstehende Zählerstände zuerst gespeichert. Wenn du nur das Fenster schließt, läuft das Backend weiter.
+
 Die macOS-Tauri-Vorschau hat ein Symbol in der Menüleiste mit **Open Hydor**, **Quick Ask**, **Open in Browser**, **Settings…**, **Check for Updates…** und **Quit Hydor**. **Stop** ist aktiviert, während ein Agent den Computer steuert. Das Schließen des Fensters lässt das Backend weiterlaufen; beim Beenden wird das eigene Backend gestoppt. In dieser Vorschau öffnet der Update-Eintrag die allgemeinen Einstellungen; automatische Tauri-Updates sind noch nicht verfügbar. Den Start bei der Anmeldung kannst du in den allgemeinen Einstellungen aktivieren. Er nutzt einen eigenen Tauri-Anmeldeeintrag und wird in Vorschau-Builds nicht automatisch aktiviert.
 
 Der Tauri-Fork erhält Änderungen durch geprüfte Quellcode-Updates und eigene Builds. Updates der ursprünglichen Electron-App dürfen ihn nicht ersetzen. Änderungen am gemeinsamen Server und an der Oberfläche müssen weiterhin geprüft werden; reine Electron-Fixes brauchen eine gesonderte Prüfung für Tauri. Die aktuelle Vorschau hat keinen automatischen Fork-Updater.
@@ -723,6 +725,8 @@ Manche Einstellungen gehören zu dem Browser, in dem du sie vornimmst, sodass je
 Der Rest wird von der App gespeichert und ist auf jedem Gerät gleich: von dir erstellte Designs, **Nach dem Zurücksetzen von Nutzungslimits fortsetzen**, **Inaktive Sitzungen löschen**, **Beim Start dieses Computers starten**, **Automatisch aktualisieren**, ob die Tour gemacht wurde und die Tipps (an oder aus und welche schon angezeigt wurden).
 
 ## Einen Agenten fragen
+
+- Speichert Tauri beim Beenden meine Browser-Tabs und die Werbeblocker-Statistik?
 
 - “Was kann ich tun, wenn Agentendaten in der Willkommenstour nicht laden?”
 - „Was passiert mit meinen Tipps, wenn ich **Tour überspringen** wähle oder die Willkommenstour mit Esc schließe?“
