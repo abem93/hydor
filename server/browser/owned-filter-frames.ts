@@ -223,10 +223,11 @@ export class OwnedFilterFrames {
     }
     return '';
   }
-  page(frameId?: string, resourceType?: string): FilterPage {
+  page(frameId?: string, resourceType?: string, requestUrl?: string): FilterPage {
     const authority = this.refresh(), main = this.frames.get(this.main), frame = frameId ? this.frames.get(frameId) : undefined;
     const source = resourceType === 'Document' && frame && frame.id !== this.main ? this.frames.get(frame.parent ?? '') : frame;
-    const url = this.url(main), sourceUrl = this.url(source);
+    const pendingMain = resourceType === 'Document' && frame === main && requestUrl && web(requestUrl);
+    const url = pendingMain ? requestUrl : this.url(main), sourceUrl = pendingMain ? requestUrl : this.url(source);
     return {url, sourceUrl, mainFrame: this.main, private: authority?.private ?? false, allowed: !!authority && !!frame && this.connected(frame) && !!url && !!sourceUrl, document: frame ? `${this.generation}:${frame.version}:${frame.loader}` : undefined};
   }
   private contextCurrent(context: Context): boolean {

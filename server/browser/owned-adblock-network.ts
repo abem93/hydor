@@ -3,6 +3,7 @@ import type {BlockedKind} from '../../shared/browser.ts';
 import type {CdpSession} from './cdp.ts';
 
 export class UncertainFilterStream extends Error {}
+class RetiredFilterPolicy extends Error {}
 
 export interface FilterPage {
   url: string;
@@ -28,7 +29,7 @@ export interface FilterPause {
   responseHeaders?: {name: string; value: string}[];
 }
 type Session = Pick<CdpSession, 'id'> & {send(method: string, params?: object, timeoutMs?: number): Promise<unknown>};
-type Entry = {session: Session; page: (frameId?:string, resourceType?:string) => FilterPage; blocked: (block: FilterBlock) => void};
+type Entry = {session: Session; page: (frameId?:string, resourceType?:string, requestUrl?:string) => FilterPage; blocked: (block: FilterBlock) => void};
 const TYPES: Record<string, string> = {Document: 'subFrame', Stylesheet: 'stylesheet', Image: 'image', Media: 'media', Font: 'font', Script: 'script', XHR: 'xhr', Fetch: 'xhr', Ping: 'ping', WebSocket: 'websocket'};
 const hostOf = (url: string) => {try {return new URL(url).hostname.toLowerCase().replace(/\.$/, '');} catch {return '';}};
 const web = (url: string) => /^https?:\/\//i.test(url);
@@ -38,12 +39,14 @@ export class OwnedAdblockNetwork {
   private sessions = new Map<string, Entry>();
   private buffered = 0;
   private allowedSites: string[] = [];
+  private policyVersion = 0;
   constructor(private source: FilterSource) {}
   configure(allowAds: string[]) {
-    this.allowedSites = [...new Set(allowAds.map(h => h.trim().toLowerCase().replace(/^\.+|\.+$/g, '')).filter(h => h.length <= 253 && /^[a-z0-9][a-z0-9.-]*$/.test(h)))];
+    const sites = [...new Set(allowAds.map(h => h.trim().toLowerCase().replace(/^\.+|\.+$/g, '')).filter(h => h.length <= 253 && /^[a-z0-9][a-z0-9.-]*$/.test(h)))].sort();
+    if(JSON.stringify(sites)!==JSON.stringify(this.allowedSites)){this.policyVersion++;this.allowedSites=sites;}
   }
   allows(host: string) {return this.allowedSites.some(site => host === site || host.endsWith('.' + site));}
-  async attach(session: Session, page: (frameId?:string, resourceType?:string) => FilterPage, blocked: (block: FilterBlock) => void): Promise<() => void> {
+  async attach(session: Session, page: (frameId?:string, resourceType?:string, requestUrl?:string) => FilterPage, blocked: (block: FilterBlock) => void): Promise<() => void> {
     if (this.sessions.has(session.id)) throw new Error('This browser frame already has a filter responder');
     const entry = {session, page, blocked}; this.sessions.set(session.id, entry);
     try {await session.send('Fetch.enable', {patterns: [{urlPattern: '*', requestStage: 'Request'}, {urlPattern: '*', requestStage: 'Response'}]});}
@@ -52,12 +55,13 @@ export class OwnedAdblockNetwork {
   }
   has(session: string | undefined) {return !!session && this.sessions.has(session);}
   clear() {this.sessions.clear();}
-  private async responsePolicy(entry: Entry, p: FilterPause, initial: FilterPage, headers: {name: string; value: string}[], approved: () => boolean) {
+  private async responsePolicy(entry: Entry, p: FilterPause, initial: FilterPage, headers: {name: string; value: string}[], approved: () => boolean, filterCurrent: () => boolean) {
     const deadline = Date.now() + 30_000, chunks: Buffer[] = [];
     let stream: string | undefined, length = 0, empty = 0;
     const validate = () => {
       if (!approved()) throw new Error('The filtered request approval changed');
-      const current = entry.page(p.frameId,p.resourceType);
+      if (!filterCurrent()) throw new RetiredFilterPolicy('The browser filter policy changed');
+      const current = entry.page(p.frameId,p.resourceType,p.request.url);
       if (this.sessions.get(entry.session.id) !== entry || !current.allowed || current.url !== initial.url || current.sourceUrl !== initial.sourceUrl || current.mainFrame !== initial.mainFrame || current.document !== initial.document || current.private !== initial.private) throw new Error('The filtered document changed');
       if (Date.now() >= deadline) throw new Error('The filtered response took too long');
     };
@@ -83,7 +87,7 @@ export class OwnedAdblockNetwork {
       const copied = headers.filter(h => !['content-length', 'transfer-encoding', 'content-encoding', 'cache-control'].includes(h.name.toLowerCase()));
       validate();
       await entry.session.send('Fetch.fulfillRequest', {requestId: p.requestId, responseCode: p.responseStatusCode, responseHeaders: [...copied, {name: 'Content-Length', value: String(body.length)}, {name: 'Cache-Control', value: 'no-store'}], body: body.toString('base64')}, Math.max(1, deadline-Date.now()));
-      if (!approved() || this.sessions.get(entry.session.id) !== entry || !entry.page(p.frameId,p.resourceType).allowed) throw new Error('The filtered frame changed');
+      if (!approved() || this.sessions.get(entry.session.id) !== entry || !entry.page(p.frameId,p.resourceType,p.request.url).allowed) throw new Error('The filtered frame changed');
     } finally {
       this.buffered -= length;
       if (stream) {
@@ -96,7 +100,7 @@ export class OwnedAdblockNetwork {
     const entry = sid ? this.sessions.get(sid) : undefined;
     if (!entry) return false;
     if (!approved()) throw new Error('The filtered request approval changed');
-    const page = entry.page(p.frameId,p.resourceType), engine = this.source.engine;
+    const page = entry.page(p.frameId,p.resourceType,p.request.url), engine = this.source.engine;
     if (!page.allowed) return false;
     const response = p.responseStatusCode !== undefined || p.responseErrorReason !== undefined;
     const requestId = p.requestId;
@@ -115,7 +119,9 @@ export class OwnedAdblockNetwork {
       if (csp.length > 64 * 1024 || /[\r\n]/.test(csp)) throw new Error('The filter policy is invalid');
       const headers = p.responseHeaders ?? [];
       if (!Number.isInteger(p.responseStatusCode) || p.responseStatusCode! < 100 || p.responseStatusCode! > 599 || headers.length > 512) throw new Error('The response headers could not be filtered');
-      await this.responsePolicy(entry, p, page, [...headers, {name: 'Content-Security-Policy', value: csp}], approved);
+      const version=this.policyVersion;
+      try {await this.responsePolicy(entry, p, page, [...headers, {name: 'Content-Security-Policy', value: csp}], approved,()=>this.source.engine===engine&&this.policyVersion===version);}
+      catch(error){if(!(error instanceof RetiredFilterPolicy))throw error;await send('Fetch.failRequest',{requestId,errorReason:'Aborted'});}
       return true;
     }
     if (main) {await go(); return true;}
@@ -133,7 +139,8 @@ export class OwnedAdblockNetwork {
     }
     if (!replaced) await send('Fetch.failRequest', {requestId, errorReason: 'BlockedByClient'});
     // Only completed CDP decisions count. A closed target cannot publish a late page statistic.
-    if (this.sessions.get(sid!) === entry && entry.page(p.frameId,p.resourceType).allowed) {
+    const current = entry.page(p.frameId,p.resourceType,p.request.url);
+    if (this.sessions.get(sid!) === entry && current.allowed && current.url === page.url && current.document === page.document) {
       const host = hostOf(p.request.url);
       entry.blocked({host, site: hostOf(top).replace(/^www\./, ''), kind: this.source.kind(match.filter?.getId(), host), type, private: page.private});
     }

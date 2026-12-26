@@ -107,3 +107,10 @@ for (const closeDuringPrepare of [false, true]) {
   const f = fixture(async () => {throw new Error('Generated filter preparation refusal');});
   await assert.rejects(f.registry.attach(f.main.s, true), /preparation refusal/);assert.equal(f.main.listenerCount(), 0);assert.equal(f.registry.scope('root'), undefined);
 }
+
+{
+ const f=fixture();f.tree.frame.url='about:blank';await f.registry.attach(f.main.s,true);
+ assert(!f.registry.page('root','Document').allowed);
+ const pending=f.registry.page('root','Document','https://pending.generated.invalid/');assert(pending.allowed);assert.equal(pending.url,'https://pending.generated.invalid/');assert.equal(pending.sourceUrl,pending.url);
+ assert(!f.registry.page('unknown','Document','https://pending.generated.invalid/').allowed,'A URL cannot supply missing native frame authority');f.authority=undefined;assert(!f.registry.page('root','Document','https://pending.generated.invalid/').allowed);f.registry.close();
+}

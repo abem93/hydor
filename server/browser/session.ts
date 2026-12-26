@@ -1,6 +1,8 @@
 import {Request} from '@ghostery/adblocker';
 import {OwnedAdblockEngine, type OwnedAdblockOptions} from './owned-adblock-engine.ts';
 import {OwnedFilterLifecycle} from './owned-filter-lifecycle.ts';
+import {OwnedAdblockNetwork} from './owned-adblock-network.ts';
+import {OwnedFilterStats} from './owned-filter-stats.ts';
 import {OwnedFilterEffects, type FilterEffectPlan} from './owned-filter-effects.ts';
 import {createFilterPartition, type FilterPartition} from './owned-filter-partition.ts';
 import {OwnedFilterHelpers} from './owned-filter-helpers.ts';
@@ -111,6 +113,8 @@ export class Chromium {
   private filterHelpers?: OwnedFilterHelpers;
   private filterEffectEngine?: OwnedAdblockEngine;
   private filterLifecycle?: OwnedFilterLifecycle;
+  private filterNetwork?: OwnedAdblockNetwork;
+  private filterStats?: OwnedFilterStats;
   private filterStopped: Promise<void> = Promise.resolve();
   private filterStopping = false;
   private filterEffectTabs = new Map<Tab, OwnedFilterEffects>();
@@ -183,9 +187,14 @@ export class Chromium {
   startOwnedFilters(options: OwnedAdblockOptions): Promise<boolean> {
     if (!this.ownedZoom || !this.filterHelpers || !deps || this.closed || this.filterClosing || this.filterLifecycle) throw new HttpError(409, 'The owned browser filter lifecycle is unavailable');
     this.filterLifecycle = new OwnedFilterLifecycle(options, () => browsingPrefs(deps!.db), source => this.closed || this.filterClosing ? Promise.resolve() : this.configureOwnedEffects(source));
+    this.filterNetwork = new OwnedAdblockNetwork(this.filterLifecycle.source);
+    this.filterStats = new OwnedFilterStats({file:path.join(options.dir,'stats.json'),log:options.log,now:options.now});
+    this.requests.setFilter(this.filterNetwork);
     return this.filterLifecycle.refresh();
   }
   ownedFilterStatus() {return this.filterLifecycle?.source.status();}
+  ownedFilterSummary() {return this.filterStats?.summary(this.ownedFilterStatus());}
+  ownedFilterPage(tab: Tab) {if(this.closed||this.tabs.get(tab.liveId)!==tab)throw new HttpError(409,'The browser tab changed');return this.filterStats?.page(tab);}
   async refreshOwnedFilters(force = false): Promise<boolean> {
     if (this.closed || this.filterClosing) return false;
     if (this.filterLifecycle) return this.filterLifecycle.refresh(force);
@@ -202,6 +211,7 @@ export class Chromium {
     const source = this.filterEffectEngine;
     if (!source || !deps || this.closed || this.filterClosing) return Promise.resolve();
     const prefs = browsingPrefs(deps.db), engine = source.engine;
+    this.filterNetwork?.configure(prefs.allowAds);
     const signature = JSON.stringify([prefs.adblock, prefs.cookieBanners, prefs.adLists, prefs.allowAds]);
     const old = this.filterEffectPolicy;
     if (old?.source === source && old.engine === engine && old.signature === signature) return this.filterEffectRefresh;
@@ -577,7 +587,13 @@ export class Chromium {
           const actual = ownerOf(tab);
           return !this.closed && !tab.closed && this.tabs.get(tab.liveId) === tab && !actual.closed && actual.chromium === this && (!priv || (actual.privateCtx === filterContext && this.contexts.get(filterContext!) === actual))
             ? {partition: filterPartition, owner: actual, generation: actual.takeovers, driver: actual.driver, private: tab.incognito} : undefined;
-        }, () => this.gone(), effects?.prepare, effects ? {settle: () => effects!.settle(), restore: () => effects!.restore()} : undefined);
+        }, () => this.gone(), effects ? async (session, main) => {
+          const old = this.sessions.get(session.id);if(old && old!==tab)throw new Error('The browser frame session changed');this.sessions.set(session.id,tab);
+          const offEffects=await effects!.prepare(session,main);let offNetwork:(()=>void)|undefined;
+          try {offNetwork=await this.filterNetwork?.attach(session,(frame,type,url)=>tab.filterFrames!.page(frame,type,url),block=>this.filterStats?.record(tab,block));}
+          catch(error){offEffects?.();if(this.sessions.get(session.id)===tab)this.sessions.delete(session.id);throw error;}
+          return ()=>{offNetwork?.();offEffects?.();if(this.sessions.get(session.id)===tab)this.sessions.delete(session.id);};
+        } : undefined, effects ? {settle: () => effects!.settle(), restore: () => effects!.restore()} : undefined);
         if (!this.native && this.profile === BROWSING_PROFILE && process.env.HYDOR_DESKTOP_FLAVOR === 'tauri' && owner.key === BROWSING_KEY && !priv) {
           try {tab.configurePasswords(personalPasswordPreload(), () => !owner.closed && owner.driver === 'user' && tab.owner === owner);}
           catch {throw new Error('The personal browser password resource is unavailable');}
@@ -613,6 +629,7 @@ export class Chromium {
 
   private dropTab(t: Tab) {
     this.filterEffectTabs.get(t)?.shutdown();this.filterEffectTabs.delete(t);
+    this.filterStats?.forget(t);
     this.ownedTabs.forget(t);
     if (this.tabs.get(t.liveId) !== t) return;
     this.tabs.delete(t.liveId);
@@ -694,7 +711,10 @@ export class Chromium {
   private requestApproval(p: FilterPause, sid?: string) {
     const lookup = () => (p.frameId ? this.frames.get(p.frameId) : undefined) ?? (sid ? this.sessions.get(sid) : undefined);
     const tab = lookup(), owner = tab ? ownerOf(tab) : undefined;
-    const read = () => tab ? ownerOf(tab).policy() : globalPolicy();
+    const read = () => {
+      if(!tab)return globalPolicy();const actual=ownerOf(tab);
+      return this.filterNetwork?.has(sid)&&this.profile===BROWSING_PROFILE&&actual.key===BROWSING_KEY&&actual.driver==='user'&&!tab.guarded?this.sharedPolicy():actual.policy();
+    };
     const raw = read(), policy = {...raw, allow: [...raw.allow], block: [...raw.block], local: [...raw.local]};
     const stamp = JSON.stringify(policy), generation = owner?.takeovers, driver = owner?.driver;
     return {
@@ -713,10 +733,10 @@ export class Chromium {
   async guardTab(t: Tab) {
     if (this.profile !== BROWSING_PROFILE) return;
     t.guarded = true;
-    const on = { patterns: [{ urlPattern: '*', requestStage: 'Request' }] };
-    await t.s.send('Fetch.enable', on);
+    const patterns = (id: string) => ({patterns: this.filterNetwork?.has(id) ? [{urlPattern:'*',requestStage:'Request'},{urlPattern:'*',requestStage:'Response'}] : [{urlPattern:'*',requestStage:'Request'}]});
+    await t.s.send('Fetch.enable', patterns(t.s.id));
     // Frames in processes of their own (other sites' iframes) have their own sessions.
-    for (const f of t.frames.values()) await f.send('Fetch.enable', on).catch(() => {});
+    for (const f of t.frames.values()) await f.send('Fetch.enable', patterns(f.id)).catch(() => {});
   }
 
 
@@ -848,6 +868,7 @@ export class Chromium {
     if (this.closed) return;
     this.closed = true;
     this.requests.close();
+    this.filterNetwork?.clear();this.filterStats?.close();
     if (this.filterLifecycle) this.stopOwnedFilters();
     for (const effects of this.filterEffectTabs.values()) effects.shutdown();this.filterEffectTabs.clear();
     this.filterHelpers?.shutdown();

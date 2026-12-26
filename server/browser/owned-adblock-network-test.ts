@@ -77,5 +77,14 @@ afterSend = method => {if (method === 'IO.read') approved = false;};
 await assert.rejects(network.respond(response,session.id,()=>approved), /approval changed/);afterSend = () => {};
 assert(calls.slice(policyRace).some(call=>call.method==='IO.close'), 'Policy revocation still closes its owned response stream');
 assert(!calls.slice(policyRace).some(call=>call.method==='Fetch.fulfillRequest'), 'A changed approval policy cannot receive the buffered response');
+
+for(const change of ['disabled','site-allowed']){
+ const start=calls.length;network.configure([]);enabled=true;
+ afterSend=method=>{if(method==='IO.read'){if(change==='disabled')enabled=false;else network.configure(['site.generated.invalid']);}};
+ try {assert.equal(await network.respond(response,session.id),true);assert.equal(calls.at(-1)?.method,'Fetch.failRequest','Changed filter policy aborts an unfulfilled buffered response');assert.equal(calls.at(-1)?.params.errorReason,'Aborted');assert(!calls.slice(start).some(call=>call.method==='Fetch.fulfillRequest'));assert.equal(calls.slice(start).filter(call=>call.method==='IO.close').length,1);}
+ finally {afterSend=()=>{};enabled=true;network.configure([]);}
+}
+bodyMode='close-fails';afterSend=method=>{if(method==='IO.read')enabled=false;};await assert.rejects(network.respond(response,session.id),UncertainFilterStream,'Unknown cleanup cannot become a known policy cancellation');afterSend=()=>{};enabled=true;bodyMode='normal';
+network.configure(['unrelated.generated.invalid']);afterSend=method=>{if(method==='IO.read')network.configure(['unrelated.generated.invalid']);};assert.equal(await network.respond(response,session.id),true);assert.equal(calls.at(-1)?.method,'Fetch.fulfillRequest','Unchanged allowances do not retire a buffered response');afterSend=()=>{};network.configure([]);
 detach(); assert.equal(network.has(session.id), false); assert.equal(await network.respond(request('https://ads.generated.invalid/a.js'), session.id), false);
 console.log('Owned filter responder: real rules, surrogate bytes/no-cache, CSP preservation, top/subframe distinction, allowed sites, privacy marker and closed-frame refusal passed. Caller policy and browser integration are separate.');

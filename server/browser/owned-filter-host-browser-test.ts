@@ -19,6 +19,8 @@ import {OwnedAdblockEngine} from './owned-adblock-engine.ts';
 import {AD_FILTER_LISTS} from '../../shared/browser.ts';
 import {RESOURCES_URL} from '../../desktop/adblock-lists.cjs';
 import {setBrowsingPrefs} from './browsing.ts';
+import {gzipSync,brotliCompressSync} from 'node:zlib';
+import type {Policy} from './guard.ts';
 assert(process.env.HYDOR_ISOLATED === '1' && process.env.DATA_DIR?.startsWith('/tmp/'));
 const pause = () => new Promise(resolve => setTimeout(resolve, 10));
 async function childRun() {
@@ -26,11 +28,21 @@ async function childRun() {
   process.env.HYDOR_DESKTOP_FLAVOR = 'tauri';process.env.HYDOR_OWNED_BROWSER = 'streamed';
   const db = openDb(path.join(config.dataDir, 'generated-helper-host.db'));
   setBrowserDeps({db} as Deps);setBrowserSettings(db, {headless:true,blockPrivate:false});
+  const pendingBodies=new Set<http.ServerResponse>();
+  const hits=new Map<string,number>();let deniedHits=0,deniedOrigin='';const deniedSite=http.createServer((_req,res)=>{deniedHits++;res.setHeader('content-type','application/javascript');res.end('window.generatedDenied=true;');});
   const site = http.createServer((req,res) => {
     res.setHeader('content-type','text/html');res.setHeader('cache-control','no-store');
     if(req.url==='/normal')res.setHeader('Set-Cookie','generatedRealm=normal; SameSite=Lax; Path=/');
     if(req.url==='/private')res.setHeader('Set-Cookie','generatedRealm=private; SameSite=Lax; Path=/');
     const route=new URL(req.url??'/', 'http://generated.invalid').pathname;
+    hits.set(route,(hits.get(route)??0)+1);
+    if(route==='/network-blocked.js'||route==='/network-surrogate.js'||route==='/network-ordinary.js'){res.setHeader('content-type','application/javascript');res.end(route==='/network-ordinary.js'?'window.generatedOrdinary=true;':'window.generatedOriginal=true;');return;}
+    if(route==='/network-pixel'||route==='/network-surrogate.gif'){res.setHeader('content-type','image/gif');res.end(Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7','base64'));return;}
+    if(route==='/network-csp-race'){res.setHeader('content-security-policy',"img-src 'none'");res.write('<!doctype html><p>Generated pending response</p>');pendingBodies.add(res);res.once('close',()=>pendingBodies.delete(res));return;}
+    if(route.startsWith('/network-csp')){res.setHeader('content-security-policy',"img-src 'none'");res.setHeader('set-cookie','generatedNetworkCsp=kept; SameSite=Lax; Path=/');let body=Buffer.from('<!doctype html><script>window.generatedCspRan=true;</script><p>CSP body</p><img src="/network-pixel">');if(route.endsWith('-gzip')){body=gzipSync(body);res.setHeader('content-encoding','gzip');}if(route.endsWith('-br')){body=brotliCompressSync(body);res.setHeader('content-encoding','br');}res.end(body);return;}
+    if(route==='/network-page'){res.end('<!doctype html><script src="/network-blocked.js"></script><script src="/network-surrogate.js"></script><script src="/network-ordinary.js"></script><iframe src="/network-frame"></iframe><img id="replacement" src="/network-surrogate.gif">');return;}
+    if(route==='/network-guard'||route==='/network-guard-child'){const address=site.address(),port=address&&typeof address==='object'?address.port:0,child=route==='/network-guard'?'<iframe src="http://localhost:'+port+'/network-guard-child"></iframe>':'';res.end('<!doctype html><script src="'+deniedOrigin+'/guard.js"></script><script src="/network-ordinary.js"></script>'+child);return;}
+
     if(route.startsWith('/automatic')){
       res.setHeader('content-security-policy',"script-src 'nonce-fixture' 'strict-dynamic'; require-trusted-types-for 'script'");
       const leaf='<!doctype html><html><head><style>.automatic-ad{display:block!important}</style></head><body><p class="automatic-ad">Generated automatic ad</p><script nonce="fixture">window.generatedEarlyAutomatic={marker:window.generatedHostFilter,style:getComputedStyle(document.querySelector(".automatic-ad")).display};</script><script nonce="fixture">debugger;window.generatedAfterDebugger=true;</script></body></html>';
@@ -44,29 +56,31 @@ async function childRun() {
   const disconnected = () => {void Promise.resolve(engine?.close(true)).finally(()=>process.exit(1));};
   process.once('disconnect',disconnected);
   try {
+    deniedSite.listen(0,'127.0.0.1');await once(deniedSite,'listening');deniedOrigin='http://127.0.0.1:'+(deniedSite.address()as import('node:net').AddressInfo).port;
     site.listen(0,'127.0.0.1');await once(site,'listening');const origin='http://127.0.0.1:'+(site.address()as import('node:net').AddressInfo).port;
+    const networkRules=[origin,origin.replace('127.0.0.1','localhost')].flatMap(base=>[ '|'+base+'/network-blocked.js$script','|'+base+'/network-frame$subdocument','|'+base+'/network-surrogate.js$script,redirect=noop.js','|'+base+'/network-surrogate.gif$image,redirect=1x1.gif',"|"+base+"/network-csp$csp=script-src 'none'"] ).join('\n');
     const allowedLists=new Set(AD_FILTER_LISTS.flatMap(list=>list.urls));let filterDownloads=0,offlineLists=false,pauseList:(()=>void)|undefined,abortedList=false;
     const filterOptions={dir:path.join(config.dataDir,'generated-effect-lists'),fetch:(async (url,init={})=>{
       const address=String(url);assert(address===RESOURCES_URL||allowedLists.has(address),'Generated list responses never leave the fixed catalog');filterDownloads++;if(offlineLists)throw Error('Generated offline lists');if(pauseList){const started=pauseList;pauseList=undefined;started();await new Promise<never>((_,reject)=>init.signal!.addEventListener('abort',()=>{abortedList=true;reject(init.signal!.reason);},{once:true}));}
-      return new Response(address===RESOURCES_URL?JSON.stringify({scriptlets:[{name:'generated-host.js',aliases:[],dependencies:[],body:'function generatedHost(value){globalThis.generatedHostFilter=value;globalThis.generatedHostCount=(globalThis.generatedHostCount||0)+1;}'}],redirects:[]}):'! Expires: 4 days\n127.0.0.1,localhost##.automatic-ad\n127.0.0.1,localhost##+js(generated-host, ready50%)\n');
+      return new Response(address===RESOURCES_URL?JSON.stringify({scriptlets:[{name:'generated-host.js',aliases:[],dependencies:[],body:'function generatedHost(value){globalThis.generatedHostFilter=value;globalThis.generatedHostCount=(globalThis.generatedHostCount||0)+1;}'}],redirects:[{name:'noop.js',aliases:[],contentType:'application/javascript',body:'window.generatedSurrogate=true;'},{name:'1x1.gif',aliases:[],contentType:'image/gif;base64',body:'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'}]}):'! Expires: 4 days\n127.0.0.1,localhost##.automatic-ad\n127.0.0.1,localhost##+js(generated-host, ready50%)\n'+networkRules);
     }) as typeof fetch};
     const chrome=pickRunnableChrome('');assert(chrome,'Actual Chromium is required');await assert.rejects(Chromium.start('generated-filter-task',chrome,true,filterOptions),/requires the owned browsing host/);engine=await Chromium.start(BROWSING_PROFILE,chrome,true,filterOptions);
     assert(await engine.refreshOwnedFilters());assert(filterDownloads>0,'The backend constructs and builds its own engine');
     const restartMarker=path.join(engine.dir,'generated-filter-restart-marker');fs.writeFileSync(restartMarker,'generated restart state');let updateStarted!:()=>void;const updateBegan=new Promise<void>(resolve=>{updateStarted=resolve;});pauseList=updateStarted;const pendingUpdate=engine.refreshOwnedFilters(true);await updateBegan;await engine.close();assert.equal(await pendingUpdate,false);assert(abortedList,'Closing the browser aborts its pending list request');const beforeRestart=filterDownloads;offlineLists=true;engine=await Chromium.start(BROWSING_PROFILE,chrome,true,filterOptions);assert(await engine.refreshOwnedFilters());assert.equal(filterDownloads,beforeRestart,'A clean browser restart uses the matching offline cache');assert.equal(fs.readFileSync(restartMarker,'utf8'),'generated restart state');offlineLists=false;
     const host=engine,proc=host.proc as unknown as import('node:child_process').ChildProcess;
     assert(proc.spawnargs.includes('--use-mock-keychain'));assert(proc.spawnargs.includes('--password-store=basic'));assert(!proc.spawnargs.includes('--no-sandbox'));assert.equal(host.ownedZoom,true);
-    const proof:Record<string,unknown>={browser:await host.cdp.send('Browser.getVersion'),generatedDataOnly:true,genuineBackendIPC:true,realKeychainUsed:false,protectedVaultAcceptance:false,applicationNetworkFilteringEnabled:false,automaticProductionConfigurationEnabled:false,documentEffectEngineConfigured:true};
+    const proof:Record<string,unknown>={browser:await host.cdp.send('Browser.getVersion'),generatedDataOnly:true,genuineBackendIPC:true,realKeychainUsed:false,protectedVaultAcceptance:false,defaultApplicationNetworkFilteringEnabled:false,privateStartupNetworkFilteringEnabled:true,automaticProductionConfigurationEnabled:false,documentEffectEngineConfigured:true};
     const extensions=await host.cdp.send('Extensions.getExtensions');assert.equal(extensions.extensions.length,1);assert.equal(extensions.extensions[0].id,OWNED_FILTER_HELPER_ID);assert.equal(host.ownedExtensionId(OWNED_FILTER_HELPER_ID),undefined);
     assert.equal(host.tabs.size,0,'The eagerly initialized helper is never adopted as a session tab');
-    const ownerFor=(key:string,backend:Chromium=host)=>{
+    const ownerFor=(key:string,backend:Chromium=host,policy:Policy={blockPrivate:false,allow:[],block:[],local:[]})=>{
       const owner={key,chromium:backend,takeovers:0,driver:'user',closed:false,pendingTabs:0,privateOpening:0,privateCtx:undefined as string|undefined,tabs:[] as Tab[],
-        policy:()=>({blockPrivate:false,allow:[],block:[],local:[]}),viewportFor:()=>({w:1000,h:700}),changed:()=>{},dialog:()=>{},newId:()=>1,forget:()=>{},opening:()=>0,
+        policy:()=>policy,viewportFor:()=>({w:1000,h:700}),changed:()=>{},dialog:()=>{},newId:()=>1,forget:()=>{},opening:()=>0,
         adopt:(tab:Tab)=>owner.tabs.push(tab),tabGone:(tab:Tab)=>{owner.tabs=owner.tabs.filter(t=>t!==tab);}};
       return owner as unknown as SessionBrowser;
     };
-    const loaded=async(tab:Tab,route:string)=>{
-      await tab.s.send('Page.navigate',{url:origin+route});
-      for(let i=0;i<300;i++){if(await tab.evaluate<boolean>(`location.href===${JSON.stringify(origin+route)}&&document.readyState==='complete'`).catch(()=>false))return;await pause();}
+    const loaded=async(tab:Tab,route:string,base=origin)=>{
+      await tab.s.send('Page.navigate',{url:base+route});
+      for(let i=0;i<300;i++){if(await tab.evaluate<boolean>(`location.href===${JSON.stringify(base+route)}&&document.readyState==='complete'`).catch(()=>false))return;await pause();}
       assert.fail('The generated backend page did not finish');
     };
     const scopeFor=async(tab:Tab)=>{
@@ -108,6 +122,30 @@ async function childRun() {
       if(ctx){owner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(tab);assert(!host.closed);
     }
     proof.documentPolicyCases=policyCases;
+    const networkCases:Record<string,unknown>[]=[];
+    for(const privateMode of [false,true]){
+      const owner=ownerFor(BROWSING_KEY,host,{blockPrivate:true,allow:[],block:['127.0.0.1','localhost'],local:[]}),ctx=privateMode?await host.privateContext(owner):undefined,tab=await host.newTab(owner,ctx),base=privateMode?origin.replace('127.0.0.1','localhost'):origin,before=host.ownedFilterSummary()!;
+      await loaded(tab,'/network-page',base);assert.equal(await tab.evaluateMain('window.generatedOriginal'),undefined);assert.equal(await tab.evaluateMain('window.generatedOrdinary'),true);assert.equal(await tab.evaluateMain('window.generatedSurrogate'),true);assert(await tab.evaluate('document.getElementById("replacement").complete&&document.getElementById("replacement").naturalWidth===1'));
+      for(const path of ['/network-blocked.js','/network-surrogate.js','/network-frame','/network-surrogate.gif'])assert.equal(hits.get(path)??0,0,'Blocked resources never reach the generated server');const page=host.ownedFilterPage(tab)!;assert.equal(page.ads+page.trackers,4);assert(page.hosts.length>0);
+      const after=host.ownedFilterSummary()!;assert.equal(after.total.ads+after.total.trackers-before.total.ads-before.total.trackers,4);if(privateMode){assert.equal(page.siteTotal,0);assert.deepEqual(after.hosts,before.hosts);assert.deepEqual(after.sites,before.sites);assert(page.hosts.some(row=>row.host==='localhost'));}
+      for(const suffix of ['','-gzip','-br']){const fresh=await host.newTab(owner,ctx);await loaded(fresh,'/network-csp'+suffix,base);assert.equal(await fresh.evaluateMain('window.generatedCspRan'),undefined);assert.equal(hits.get('/network-pixel')??0,0);assert((await fresh.evaluate<string>('document.cookie')).includes('generatedNetworkCsp=kept'));await host.closeTab(fresh);}
+      networkCases.push({private:privateMode,blockedBeforeServer:true,scriptAndBinarySurrogates:true,firstNavigationCspAndCompressedBodies:true,originalPolicyAndCookieRetained:true,privateTotalsOnly:privateMode,personalBrowsingRetainsUnrestrictedPolicy:true});
+      if(ctx){owner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(tab);assert(!host.closed);
+    }
+    const task=ownerFor('generated-network-review',host,{blockPrivate:false,allow:[],block:['127.0.0.1:'+new URL(deniedOrigin).port],local:[]}),guarded=await host.newTab(task,undefined);setBrowsingPrefs(db,{allowAds:['127.0.0.1']});await host.refreshOwnedFilters();await loaded(guarded,'/network-guard');assert.equal(deniedHits,0);assert.equal(await guarded.evaluateMain('window.generatedDenied'),undefined);assert(guarded.blocked.filter(row=>row.why.includes('blocked sites')).length>=2);assert(new Set(guarded.filterFrames!.scopes().map(scope=>scope.session)).size>=2,'Guarded cross-origin child uses its native renderer session');setBrowsingPrefs(db,{allowAds:[]});await host.refreshOwnedFilters();await host.guardTab(guarded);await loaded(guarded,'/network-csp');assert.equal(await guarded.evaluateMain('window.generatedCspRan'),undefined);await host.closeTab(guarded);proof.nativeNetworkCases=networkCases;proof.adAllowanceCannotBypassTaskApproval=true;proof.crossProcessChildRetainsTaskApproval=true;proof.guardReconfigurationRetainsResponseInterception=true;
+
+    const raceOwner=ownerFor(BROWSING_KEY),raceTab=await host.newTab(raceOwner,undefined),raceUrl=origin+'/network-csp-race';let raceId:string|undefined,raceSession:string|undefined,stream:string|undefined,taken!:()=>void,aborted!:()=>void,attemptedFulfill=0,closeAcks=0,abortAcks=0;
+    const acquired=new Promise<void>(resolve=>{taken=resolve;}),canceled=new Promise<void>(resolve=>{aborted=resolve;}),sendBeforeRace=host.cdp.send.bind(host.cdp),offPause=host.cdp.on('Fetch.requestPaused',(p,sid)=>{if(p.request.url===raceUrl&&p.responseStatusCode!==undefined){raceId=p.requestId;raceSession=sid;}});
+    host.cdp.send=(async(method:string,params:Record<string,unknown>={},session?:string,timeout?:number)=>{
+      const own=params.requestId===raceId&&session===raceSession&&raceId!==undefined;if(own&&method==='Fetch.fulfillRequest')attemptedFulfill++;
+      const reply=await sendBeforeRace(method,params,session,timeout);
+      if(own&&method==='Fetch.takeResponseBodyAsStream'){assert.equal(typeof reply.stream,'string');stream=reply.stream;taken();}
+      if(method==='IO.close'&&params.handle===stream&&stream!==undefined)closeAcks++;
+      if(own&&method==='Fetch.failRequest'){assert.equal(params.errorReason,'Aborted');abortAcks++;aborted();}return reply;
+    }) as typeof host.cdp.send;
+    try {const navigating=raceTab.s.send('Page.navigate',{url:raceUrl});await acquired;setBrowsingPrefs(db,{adblock:false});await host.refreshOwnedFilters();for(const response of pendingBodies)if(!response.destroyed)response.end('<p>Generated end</p>');await canceled;await navigating;assert.equal(attemptedFulfill,0);assert.equal(closeAcks,1);assert.equal(abortAcks,1);assert(!host.closed);process.kill(proc.pid!,0);setBrowsingPrefs(db,{adblock:true});await host.refreshOwnedFilters();await loaded(raceTab,'/network-page');assert.equal(await raceTab.evaluateMain('window.generatedSurrogate'),true);}
+    finally {host.cdp.send=sendBeforeRace;offPause();await host.closeTab(raceTab);}
+    proof.policyChangeAfterStreamAcquisitionCancelsOnlyRequest=true;
     const normalOwner=ownerFor('generated-browsing-task'),normal=await host.newTab(normalOwner,undefined);await loaded(normal,'/normal');
     const normalDocs=await host.filterDocuments(normal),normalScope=await scopeFor(normal),normalBinding=await normalDocs.bind(normalScope);
     const normalStyle=await normalDocs.insertStyle(normalBinding,'#fixture{display:none!important}');await normalDocs.completeStyle(normalStyle);assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');
@@ -151,11 +189,11 @@ async function childRun() {
     }) as typeof host.cdp.send;
     await host.disposeContext(failureContext);assert(injected);assert(host.closed);assert.throws(()=>process.kill(proc.pid!,0),{code:'ESRCH'});assert.equal(fs.readFileSync(marker,'utf8'),'generated persistent profile');
     proof.nativeDisposalFaultInjected=true;proof.faultWaitsForOwnedBrowserExit=true;proof.persistentProfilePreserved=true;
-    await host.close();const afterClose=filterDownloads;assert.equal(await host.refreshOwnedFilters(),false);assert.equal(filterDownloads,afterClose);proof.closedHostRejectsLaterFilterRefresh=true;
+    await host.close();const afterClose=filterDownloads;assert.equal(await host.refreshOwnedFilters(),false);assert.equal(filterDownloads,afterClose);proof.closedHostRejectsLaterFilterRefresh=true;const savedStats=fs.readFileSync(path.join(filterOptions.dir,'stats.json'),'utf8');assert(!savedStats.includes('localhost'),'Private hostname is absent from persisted statistics');proof.privateHostAbsentFromSavedStatistics=true;
 
     await new Promise<void>((resolve,reject)=>process.send!({kind:'filter-host-proof',proof},error=>error?reject(error):resolve()));
   } finally {
-    await engine?.close();site.closeAllConnections();await new Promise<void>(resolve=>site.close(()=>resolve()));db.close();process.removeListener('disconnect',disconnected);
+    await engine?.close();site.closeAllConnections();deniedSite.closeAllConnections();await Promise.all([new Promise<void>(resolve=>site.close(()=>resolve())),new Promise<void>(resolve=>deniedSite.close(()=>resolve()))]);db.close();process.removeListener('disconnect',disconnected);
   }
 }
 if(process.env.HYDOR_TEST_FILTER_HOST_CHILD==='1') {
