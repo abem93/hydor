@@ -53,7 +53,7 @@ if(process.env.HYDOR_FILTER_IPC_CHILD==='1'){
 }else{
  assert(process.env.HYDOR_ISOLATED==='1'&&process.env.DATA_DIR?.startsWith('/tmp/'));
  const {createFilterRequests}=createRequire(import.meta.url)(path.resolve('tauri-client/native/filter-requests.cjs'));
- const root=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-ipc-'));const env:NodeJS.ProcessEnv={...process.env,HYDOR_FILTER_IPC_CHILD:'1',HYDOR_DESKTOP:'mac',HYDOR_DESKTOP_APP:path.join(root,'generated-fixture.app'),HYDOR_DESKTOP_FLAVOR:'tauri',HYDOR_OWNED_BROWSER:'streamed'};
+ const root=fs.mkdtempSync(path.join(process.platform==='linux'?'/tmp':os.tmpdir(),'hydor-filter-ipc-'));const env:NodeJS.ProcessEnv={...process.env,HYDOR_FILTER_IPC_CHILD:'1',HYDOR_DESKTOP:'mac',HYDOR_DESKTOP_APP:path.join(root,'generated-fixture.app'),HYDOR_DESKTOP_FLAVOR:'tauri',HYDOR_OWNED_BROWSER:'streamed'};
  for(const[key,name]of [['HOME','home'],['DATA_DIR','data'],['CLAUDE_CONFIG_DIR','claude'],['CODEX_HOME','codex'],['TMPDIR','tmp']]){const dir=path.join(root,name);fs.mkdirSync(dir,{mode:0o700});env[key]=dir;}
  const child=fork(fileURLToPath(import.meta.url),[],{env,execArgv:[],stdio:['ignore','pipe','pipe','ipc']});let output='';child.stdout!.on('data',data=>{output=(output+data).slice(-20000);});child.stderr!.on('data',data=>{output=(output+data).slice(-20000);});
  const pending=new Map<string,{resolve:(value:any)=>void;timer:ReturnType<typeof setTimeout>}>();

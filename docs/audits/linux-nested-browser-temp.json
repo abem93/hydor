@@ -1,0 +1,29 @@
+{
+  "status": "verified-native-startup-cause-source-fix-linux-after-check-pending",
+  "parentCommit": "7c8579844ab550f017faf093e05ae53571423100",
+  "change": "Only two Linux child-fixture roots move directly under /tmp. mkdtemp keeps each root private; each child retains its own home, data, agent profiles and temporary directory. macOS behavior, application code, sandbox flags, assertions and deadlines are unchanged.",
+  "before": {
+    "sourceCommit": "7c8579844ab550f017faf093e05ae53571423100",
+    "uninstrumentedComparison": "/tmp/hydor-linux-three-host-xzhy_cqf/proof.json",
+    "originalDepth": "Both child fixtures abort at startup; full stderr confirms fatal singleton socket path overflow.",
+    "traceProof": "/tmp/hydor-linux-trace-host-274iwv3z/proof.json",
+    "traceSha256": "1a37c997fad4ff1e666dcbd04bd8117317a726d6fa6ec831d65e9b8521b2ab74",
+    "nativeStderr": "/tmp/hydor-linux-trace-host-274iwv3z/guest-chromium-startup.jsonl",
+    "nativeStderrSha256": "c1d5399e7decffcf574b9a46c364158f4bd3027662c4508820ecc1f5885e2974",
+    "shortPrivateTemp": "The diagnostic-only observed run passes all three suites with only the parent temporary depth changed; it is not uninstrumented release acceptance.",
+    "badgeFailure": "Intermittent badge mismatch remains unresolved; no badge behavior or assertion is changed by this fix."
+  },
+  "macChecks": {
+    "types": true,
+    "scriptsPassed": 3,
+    "log": "/tmp/hydor-check-_ylta8if/run.log",
+    "sha256": "df63d77d67525fc376c4dec3fab0171c59dd8637574a88bb6f34c979b16ff796"
+  },
+  "afterLinux": "pending exact committed-source verification under the original deep parent temporary path",
+  "fullLinux": "pending; prior full run was 844/847, not all green",
+  "nativeBrowserParity": "still incomplete; no application cleanup fix is included",
+  "realDataUsed": false,
+  "installedAppChanged": false,
+  "realKeychainUsed": false,
+  "handoffPerformed": false
+}

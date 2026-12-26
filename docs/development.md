@@ -1,5 +1,7 @@
 # Development
 
+Nested Linux browser-child fixtures use fresh private directories directly under `/tmp`, keeping Chromium's singleton socket below its native path-length limit. Each child still has separate home, data, agent profiles and temporary files; no sandbox option or assertion is relaxed.
+
 ### Isolated browser stop diagnostics
 
 An isolated browser records its first stop reason and call stack in `browser-stop-diagnostic.json` under its private temporary data directory. The file is created once with mode `0600`; existing files and symlinks are not overwritten. Recording requires `HYDOR_ISOLATED=1`, a canonical `/tmp` data directory owned by the current user and no group/other directory access. It is disabled outside that fixture scope. Unconfirmed runtime acknowledgements include bounded result-shape metadata in this isolated record. A native helper exception also records its first message line; injected cleanup code receives only internal runtime identifiers, never page content or credential values. This is diagnostic evidence, not a replacement for the original failing assertion; timeouts, native replies, permissions and approval decisions are unchanged.

@@ -399,7 +399,7 @@ if(process.env.HYDOR_TEST_FILTER_HOST_CHILD==='1') {
 }else{
   const proofs:Record<string,Record<string,unknown>>={};
   for(const scenario of ['baseline','normal','private']){
-    const root=fs.mkdtempSync(path.join(os.tmpdir(),'hydor-filter-host-'));const env:NodeJS.ProcessEnv={...process.env,HYDOR_TEST_FILTER_HOST_CHILD:'1'};
+    const root=fs.mkdtempSync(path.join(process.platform==='linux'?'/tmp':os.tmpdir(),'hydor-filter-host-'));const env:NodeJS.ProcessEnv={...process.env,HYDOR_TEST_FILTER_HOST_CHILD:'1'};
     delete env.HYDOR_TEST_FILTER_ROOT_LOSS_MODE;if(scenario!=='baseline')env.HYDOR_TEST_FILTER_ROOT_LOSS_MODE=scenario;
     for(const [key,name]of [['HOME','home'],['DATA_DIR','data'],['CLAUDE_CONFIG_DIR','claude'],['CODEX_HOME','codex'],['TMPDIR','tmp']]){const dir=path.join(root,name);fs.mkdirSync(dir,{mode:0o700});env[key]=dir;}
     const child=fork(process.argv[1],[],{env,execArgv:[],stdio:['ignore','pipe','pipe','ipc']});let stdout='',stderr='',proof:Record<string,unknown>|undefined,timedOut=false;
