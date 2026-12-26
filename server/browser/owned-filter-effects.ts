@@ -1,10 +1,10 @@
 import type {CdpSession} from './cdp.ts';
 import type {OwnedFilterFrames, FilterSessionPreparation} from './owned-filter-frames.ts';
-import {OwnedFilterDocuments, RetiredFilterDocument, type FilterDocumentScope, type FilterDocumentBinding, type PendingFilterStyle} from './owned-filter-documents.ts';
+import {OwnedFilterDocuments, RetiredFilterDocument, type FilterDocumentScope, type FilterDocumentBinding, type PendingFilterStyle, type FilterPageProgram} from './owned-filter-documents.ts';
 import {OWNED_FILTER_HELPER_ID} from './owned-filter-resource.ts';
 
 type Session = Pick<CdpSession, 'id' | 'send' | 'on'>;
-export interface FilterEffectPlan {scripts: string[]; styles: string; current(): boolean}
+export interface FilterEffectPlan {scripts: string[]; styles: string; runtime?: FilterPageProgram; current(): boolean}
 interface Options {
   frames(): OwnedFilterFrames | undefined;
   enabled(): boolean;
@@ -48,10 +48,12 @@ export class OwnedFilterEffects {
     const plan = this.options.plan(base.context.frameId);if (!plan || !plan.current()) return empty;
     const scope: FilterDocumentScope = {...base, current: () => epoch === this.epoch && base.current() && plan.current()}, scripts = [...plan.scripts], styles = plan.styles;
     const state: FrameState = {scope, retired: false};
+    let runtimeStarted=false;
     const finish = () => state.finished ??= (async () => {
       try {if (state.ticket && state.documents) await state.documents.completeStyle(state.ticket);}
       catch (error) {if (!(error instanceof RetiredFilterDocument)) throw error;}
       if (state.documents) await state.documents.flushRetired();
+      if(plan.runtime&&!runtimeStarted&&state.documents&&state.binding&&this.live(scope)) {runtimeStarted=true;await state.documents.startPageRuntime(state.binding,plan.runtime);}
     })();
     if (this.states.size >= 2048) throw new Error('Too many active filter documents');
     this.states.add(state);state.off = base.onRetire?.(() => this.retire(state));

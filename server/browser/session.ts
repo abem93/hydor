@@ -236,7 +236,11 @@ export class Chromium {
     const result = source.cosmetics({url: info.url, hostname: request.hostname, domain: request.domain, ancestors, getBaseRules: true, getInjectionRules: true, getRulesFromHostname: true, getRulesFromDOM: false});
     if (!result?.active) return;
     const signature = (value: typeof prefs) => JSON.stringify([value.adblock, value.cookieBanners, value.adLists, value.allowAds]), captured = signature(prefs);
-    return {scripts: result.scripts, styles: result.styles, current: () => !this.closed && this.filterEffectEngine === source && source.engine === engine && !!deps && signature(browsingPrefs(deps.db)) === captured};
+    const current=()=>!this.closed&&this.filterEffectEngine===source&&source.engine===engine&&!!deps&&signature(browsingPrefs(deps.db))===captured;
+    return {scripts:result.scripts,styles:result.styles,current,runtime:{extended:result.extended,observe:!!engine.config.enableMutationObserver,features:values=>{
+      if(!current())return null;
+      return source.cosmetics({url:info.url,hostname:request.hostname,domain:request.domain,ancestors,...values,getBaseRules:false,getInjectionRules:false,getRulesFromHostname:false,getRulesFromDOM:true});
+    }}};
   }
   readonly pageZoom=new OwnedPageZoom();
   get ownedZoom() {return !this.native&&this.profile===BROWSING_PROFILE&&process.env.HYDOR_DESKTOP_FLAVOR==='tauri'&&process.env.HYDOR_OWNED_BROWSER==='streamed'&&process.connected===true;}

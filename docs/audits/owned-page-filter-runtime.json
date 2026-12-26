@@ -1,0 +1,166 @@
+{
+  "status": "owned-procedural-dom-runtime-connected-and-verified-private-startup-only",
+  "parentCommit": "3b03025005c589865592d28a28b52a579227dfa0",
+  "sourceHashes": {
+    "desktop/filter-helper/worker.js": "b3de02ea8d40a6d1fa57a2fd5066975992760e462148ef7ffe1133deaaf97a48",
+    "server/browser/owned-filter-documents.ts": "571c3e9eb850ec510d1ed6d6b0ac4a308a691d42c449ce4c88ce14ac51299688",
+    "server/browser/owned-filter-effects.ts": "cd8a655aa29874f0741cf1076ffc870c65e659decb58d16147dcf36dc53873a1",
+    "server/browser/owned-filter-host-browser-test.ts": "42934d815fb617113de2460258ce380cd10176693a6e281a3e223986f767f381",
+    "server/browser/owned-filter-resource.ts": "b918aa4c047ea08e33f78143843ae76dd7a86f97df497f08ed4c9054b302913b",
+    "server/browser/session.ts": "fd7749e6ee39475f4655279c75bbb4921f08da045018fd935d6ebd628f33fe7f",
+    "server/browser/owned-filter-feature-helper-test.ts": "26263c4c0856c39cde9a120e8d9ced886070c159b7581d95e677d592591a3afd",
+    "server/browser/owned-filter-page-source.ts": "b2ee7dbe1198f37176418fa13c73f483892aacc3771b79ec2f0f12d22925ce1d",
+    "tauri-client/scripts/stage-runtime.mjs": "cc93b9dcd5774097125426bcbe20730974bff45ea57155e0cc0c9d73e6e9a0d0",
+    "tauri-client/src-tauri/src/runtime.rs": "a1fe5b58dea0d4670e8b90999fad8f66aaeb1fe92db6d345401ed17ed18a4a78"
+  },
+  "architecture": {
+    "authority": "The consumed native helper lookup selects tab/frame/document/private identity. Only helper.html opens, takes, answers and closes a runtime. Content messages must match that browser-supplied identity.",
+    "effects": "The captured native scope and engine/preferences are checked again; generic styles use existing native USER-style insertion and retirement. Only extended rules return to content.",
+    "retirement": "The native relay and isolated runtime stop immediately and again after startup settles. Unknown effects still fail closed; known scope retirement does not manufacture a protocol failure.",
+    "bounds": {
+      "runtimesPerSplitContext": 2048,
+      "pendingFeatureRequestsPerSplitContext": 64,
+      "perDocumentOutstanding": 1,
+      "stringsPerKind": 5000,
+      "stringCharactersExclusive": 400,
+      "serializedFeatureCharacters": 262144,
+      "requestExpiryMs": 20000,
+      "activeHelperPollMs": 50,
+      "queuePressure": "Explicit retry while the same runtime remains active."
+    },
+    "selectorRuntime": {
+      "path": "node_modules/@ghostery/adblocker-extended-selectors/dist/adblocker.umd.min.js",
+      "bytes": 14134,
+      "sha256": "23dd32657bd86d9db5e359149dda382c7bcda3a62b691c0d80e2bfebd6e1e2c7",
+      "sameExistingDependency": true,
+      "nativeRequiredChecksumsAdded": true
+    },
+    "newPublicRoute": false,
+    "newExtensionPermission": false,
+    "newPageOrExternalMessageListener": false,
+    "privateFeaturesPersisted": false
+  },
+  "verification": {
+    "types": true,
+    "explicitIsolatedScripts": 123,
+    "log": "/tmp/hydor-check-vnvwsytq/run.log",
+    "sha256": "f849f495c4b2caccfbd5e214d9d7c6696beb5483166bf144e114449e770a824f",
+    "proof": "/tmp/hydor-check-vnvwsytq/tmp/hydor-filter-host-proof-zgPqMN/proof.json",
+    "proofSha256": "165cdcf0578ed5707d7ec25d7c22722bd4806c64d47963168e3fa6df4e9191b9",
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.113",
+      "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.73"
+    },
+    "ordinaryCases": [
+      {
+        "privateMode": false,
+        "genuineBackendIPC": true,
+        "realEngineAndNativeRelay": true,
+        "proceduralHideAndRemoval": true,
+        "mutationFeatures": true,
+        "USERStylesOverrideImportantAuthorCSS": true,
+        "pageCannotAccessRuntimeManager": true,
+        "disableStopsLaterEffectsAndRemovesStyles": true,
+        "reenableWithoutScriptReplay": true
+      },
+      {
+        "privateMode": true,
+        "genuineBackendIPC": true,
+        "realEngineAndNativeRelay": true,
+        "proceduralHideAndRemoval": true,
+        "mutationFeatures": true,
+        "USERStylesOverrideImportantAuthorCSS": true,
+        "pageCannotAccessRuntimeManager": true,
+        "disableStopsLaterEffectsAndRemovesStyles": true,
+        "reenableWithoutScriptReplay": true
+      }
+    ],
+    "heldFeatureDeliveryCases": [
+      {
+        "privateMode": false,
+        "heldOriginalNativeTakeAcknowledgement": true,
+        "retirementFinishesBeforeHeldJobDelivery": true,
+        "lateJobCannotApplyStyles": true,
+        "reenableRecalculatesWithoutScriptReplay": true
+      },
+      {
+        "privateMode": true,
+        "heldOriginalNativeTakeAcknowledgement": true,
+        "retirementFinishesBeforeHeldJobDelivery": true,
+        "lateJobCannotApplyStyles": true,
+        "reenableRecalculatesWithoutScriptReplay": true
+      }
+    ],
+    "heldStartupAcknowledgementCases": [
+      {
+        "privateMode": false,
+        "heldOriginalNativeInstallAcknowledgement": true,
+        "nativeRelayClosedBeforeAcknowledgementDelivery": true,
+        "startupRetirementKeepsBrowserAlive": true,
+        "retiredRuntimeCannotApplyLaterEffects": true,
+        "reenableWithoutScriptReplay": true
+      },
+      {
+        "privateMode": true,
+        "heldOriginalNativeInstallAcknowledgement": true,
+        "nativeRelayClosedBeforeAcknowledgementDelivery": true,
+        "startupRetirementKeepsBrowserAlive": true,
+        "retiredRuntimeCannotApplyLaterEffects": true,
+        "reenableWithoutScriptReplay": true
+      }
+    ],
+    "otherNativeChecksRetained": {
+      "frameRemoval": 2,
+      "earlyFrameScenarios": "see complete native proof",
+      "managedStreamClose": 3,
+      "acknowledgedResponseClose": 5,
+      "navigationCancellation": 2
+    },
+    "focusedRuns": [
+      {
+        "log": "/tmp/hydor-check-zv_ls19c/run.log",
+        "sha256": "f3bacbb2c03626620b025161ade53f4138fdd7f10dc42e602ed89f85780d9a72"
+      },
+      {
+        "log": "/tmp/hydor-check-_jmkdlo8/run.log",
+        "sha256": "c9d00f9ed0f0bdfb59011e6a5214f6517f774c810ee88e230ac9b913ad0ace70"
+      },
+      {
+        "log": "/tmp/hydor-check-v72wwlra/run.log",
+        "sha256": "15175277df09a234a9cde066f95768461e376a408f04822065153bd7642e6464"
+      },
+      {
+        "log": "/tmp/hydor-check-zv9jw6gi/run.log",
+        "sha256": "d56eca3d3e6ff75f71bfd010904ef4ab571902a2a73f27cad0f6264d0ffd297c"
+      },
+      {
+        "log": "/tmp/hydor-check-5t9nta8d/run.log",
+        "sha256": "0f54a8b0e4a3dde424d8cc3f5ef31ff60c13651ce6d04ef5534b79bd06e42730"
+      }
+    ]
+  },
+  "limits": {
+    "ordinaryApplicationFilteringActivated": false,
+    "authenticatedControlsConnected": false,
+    "workerRestartOrPerformanceAcceptance": false,
+    "WebSocketCoverageAccepted": false,
+    "unmanagedRootTargetLossWithPendingCspStreamAccepted": false,
+    "currentSourcePackageAccepted": false,
+    "currentLinuxAccepted": false,
+    "physicalAcceptance": false,
+    "realDataUsed": false,
+    "realKeychainUsed": false,
+    "installedAppChanged": false,
+    "liveHandoffPerformed": false
+  },
+  "remaining": [
+    "Authenticated filtering controls/statistics and ordinary activation",
+    "Worker restart/backlog/expiry, WebSocket and buffered response performance acceptance",
+    "Unmanaged root-target closure and ownership transitions with pending main-frame responses",
+    "Current exact package/Linux/dependency/source review and provider/physical/iPad acceptance",
+    "Complete human recovery import, cold backup and a freshly idle handoff"
+  ]
+}

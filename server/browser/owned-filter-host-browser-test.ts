@@ -40,6 +40,7 @@ async function childRun() {
     if(route==='/network-pixel'||route==='/network-surrogate.gif'){res.setHeader('content-type','image/gif');res.end(Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7','base64'));return;}
     if(route==='/network-csp-race'){res.setHeader('content-security-policy',"img-src 'none'");res.write('<!doctype html><p>Generated pending response</p>');pendingBodies.add(res);res.once('close',()=>pendingBodies.delete(res));return;}
     if(route.startsWith('/network-csp')){res.setHeader('content-security-policy',"img-src 'none'");res.setHeader('set-cookie','generatedNetworkCsp=kept; SameSite=Lax; Path=/');let body=Buffer.from('<!doctype html><script>window.generatedCspRan=true;</script><p>CSP body</p><img src="/network-pixel">');if(route.endsWith('-gzip')){body=gzipSync(body);res.setHeader('content-encoding','gzip');}if(route.endsWith('-br')){body=brotliCompressSync(body);res.setHeader('content-encoding','br');}res.end(body);return;}
+    if(route==='/runtime-page'){res.setHeader('content-security-policy',"script-src 'nonce-fixture' 'strict-dynamic'; require-trusted-types-for 'script'");res.end('<!doctype html><style>.runtime-generic,.runtime-procedural,.runtime-later{display:block!important}</style><div id="runtime-generic" class="runtime-generic">Generated generic</div><div id="runtime-procedural" class="runtime-procedural">Generated Sponsored content</div><div id="runtime-remove" class="runtime-remove">Generated removal</div>');return;}
     if(route==='/network-page'){res.end('<!doctype html><script src="/network-blocked.js"></script><script src="/network-surrogate.js"></script><script src="/network-ordinary.js"></script><iframe src="/network-frame"></iframe><img id="replacement" src="/network-surrogate.gif">');return;}
     if(route==='/network-guard'||route==='/network-guard-child'){const address=site.address(),port=address&&typeof address==='object'?address.port:0,child=route==='/network-guard'?'<iframe src="http://localhost:'+port+'/network-guard-child"></iframe>':'';res.end('<!doctype html><script src="'+deniedOrigin+'/guard.js"></script><script src="/network-ordinary.js"></script>'+child);return;}
 
@@ -62,7 +63,7 @@ async function childRun() {
     const allowedLists=new Set(AD_FILTER_LISTS.flatMap(list=>list.urls));let filterDownloads=0,offlineLists=false,pauseList:(()=>void)|undefined,abortedList=false;
     const filterOptions={dir:path.join(config.dataDir,'generated-effect-lists'),fetch:(async (url,init={})=>{
       const address=String(url);assert(address===RESOURCES_URL||allowedLists.has(address),'Generated list responses never leave the fixed catalog');filterDownloads++;if(offlineLists)throw Error('Generated offline lists');if(pauseList){const started=pauseList;pauseList=undefined;started();await new Promise<never>((_,reject)=>init.signal!.addEventListener('abort',()=>{abortedList=true;reject(init.signal!.reason);},{once:true}));}
-      return new Response(address===RESOURCES_URL?JSON.stringify({scriptlets:[{name:'generated-host.js',aliases:[],dependencies:[],body:'function generatedHost(value){globalThis.generatedHostFilter=value;globalThis.generatedHostCount=(globalThis.generatedHostCount||0)+1;}'}],redirects:[{name:'noop.js',aliases:[],contentType:'application/javascript',body:'window.generatedSurrogate=true;'},{name:'1x1.gif',aliases:[],contentType:'image/gif;base64',body:'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'}]}):'! Expires: 4 days\n127.0.0.1,localhost##.automatic-ad\n127.0.0.1,localhost##+js(generated-host, ready50%)\n'+networkRules);
+      return new Response(address===RESOURCES_URL?JSON.stringify({scriptlets:[{name:'generated-host.js',aliases:[],dependencies:[],body:'function generatedHost(value){globalThis.generatedHostFilter=value;globalThis.generatedHostCount=(globalThis.generatedHostCount||0)+1;}'}],redirects:[{name:'noop.js',aliases:[],contentType:'application/javascript',body:'window.generatedSurrogate=true;'},{name:'1x1.gif',aliases:[],contentType:'image/gif;base64',body:'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'}]}):'! Expires: 4 days\n127.0.0.1,localhost##.automatic-ad\n127.0.0.1,localhost##+js(generated-host, ready50%)\n##.runtime-generic\n##.runtime-later\n##.runtime-pending-generic\n127.0.0.1,localhost##div.runtime-procedural:has-text(Generated Sponsored)\n127.0.0.1,localhost##.runtime-remove:remove()\n'+networkRules);
     }) as typeof fetch};
     const chrome=pickRunnableChrome('');assert(chrome,'Actual Chromium is required');await assert.rejects(Chromium.start('generated-filter-task',chrome,true,filterOptions),/requires the owned browsing host/);engine=await Chromium.start(BROWSING_PROFILE,chrome,true,filterOptions);
     assert(await engine.refreshOwnedFilters());assert(filterDownloads>0,'The backend constructs and builds its own engine');
@@ -209,6 +210,59 @@ async function childRun() {
       if(ctx){frameOwner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(frameTab);
     }
     await host.closeTab(frameKeeper);proof.nativeChildFrameRemovalCases=frameRemovalCases;
+    const pageRuntimeCases:Record<string,unknown>[]=[];
+    const waitRuntime=async(tab:Tab,expression:string)=>{for(let i=0;i<300;i++){if(await tab.evaluateMain<boolean>(expression))return;await pause();}assert.fail('The genuine host runtime did not satisfy: '+expression);};
+    for(const privateMode of [false,true]){
+      const runtimeOwner=ownerFor(BROWSING_KEY),ctx=privateMode?await host.privateContext(runtimeOwner):undefined,runtimeTab=await host.newTab(runtimeOwner,ctx);await loaded(runtimeTab,'/runtime-page');
+      await waitRuntime(runtimeTab,`getComputedStyle(document.getElementById('runtime-generic')).display==='none'&&getComputedStyle(document.getElementById('runtime-procedural')).display==='none'&&!document.getElementById('runtime-remove')`);
+      assert.equal(await runtimeTab.evaluateMain('window.generatedHostCount'),1);
+      assert.equal(await runtimeTab.evaluateMain(`Object.getOwnPropertyDescriptor(globalThis,Symbol.for('hydor.filter-page-runtime.v1'))===undefined`),true,'The page cannot access the fixed helper runtime manager');
+      await runtimeTab.evaluateMain(`(()=>{const node=document.createElement('div');node.id='runtime-later';node.className='runtime-later';node.textContent='Generated later';document.body.append(node);const procedural=document.createElement('div');procedural.id='runtime-later-procedural';procedural.className='runtime-procedural';procedural.textContent='Generated Sponsored later';document.body.append(procedural);})()`);
+      await waitRuntime(runtimeTab,`getComputedStyle(document.getElementById('runtime-later')).display==='none'&&getComputedStyle(document.getElementById('runtime-later-procedural')).display==='none'`);
+      setBrowsingPrefs(db,{adblock:false});await host.refreshOwnedFilters();await runtimeTab.evaluateMain(`(()=>{const node=document.createElement('div');node.id='runtime-after-stop';node.className='runtime-procedural';node.textContent='Generated Sponsored after stop';document.body.append(node);})()`);await new Promise(resolve=>setTimeout(resolve,250));
+      assert(!host.closed);assert.equal(await runtimeTab.evaluateMain(`getComputedStyle(document.getElementById('runtime-after-stop')).display`),'block');assert.equal(await runtimeTab.evaluateMain(`getComputedStyle(document.getElementById('runtime-generic')).display`),'block');
+      setBrowsingPrefs(db,{adblock:true});await host.refreshOwnedFilters();await waitRuntime(runtimeTab,`getComputedStyle(document.getElementById('runtime-generic')).display==='none'&&getComputedStyle(document.getElementById('runtime-after-stop')).display==='none'`);assert.equal(await runtimeTab.evaluateMain('window.generatedHostCount'),1);
+      pageRuntimeCases.push({privateMode,genuineBackendIPC:true,realEngineAndNativeRelay:true,proceduralHideAndRemoval:true,mutationFeatures:true,USERStylesOverrideImportantAuthorCSS:true,pageCannotAccessRuntimeManager:true,disableStopsLaterEffectsAndRemovesStyles:true,reenableWithoutScriptReplay:true});
+      if(ctx){runtimeOwner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(runtimeTab);
+    }
+    proof.nativePageRuntimeCases=pageRuntimeCases;
+    const pendingRuntimeCases:Record<string,unknown>[]=[];
+    for(const privateMode of [false,true]){
+      const pendingOwner=ownerFor(BROWSING_KEY),ctx=privateMode?await host.privateContext(pendingOwner):undefined,pendingTab=await host.newTab(pendingOwner,ctx);await loaded(pendingTab,'/runtime-page');await waitRuntime(pendingTab,`getComputedStyle(document.getElementById('runtime-generic')).display==='none'`);await host.settleOwnedEffects(pendingTab);
+      let taken!:()=>void,release!:()=>void,held=false;const acquired=new Promise<void>(resolve=>{taken=resolve;}),gate=new Promise<void>(resolve=>{release=resolve;}),before=host.cdp.send.bind(host.cdp);
+      host.cdp.send=(async(method:string,params:Record<string,unknown>={},session?:string,timeout?:number)=>{
+        const result=await before(method,params,session,timeout),jobs=result.result?.value?.jobs;
+        if(!held&&method==='Runtime.evaluate'&&String(params.expression).includes('take-runtime-features')&&Array.isArray(jobs)&&jobs.some((job:any)=>job.values?.ids?.includes('runtime-pending'))){held=true;taken();await gate;}return result;
+      })as typeof host.cdp.send;
+      try{
+        await pendingTab.evaluateMain(`(()=>{const node=document.createElement('div');node.id='runtime-pending';node.className='runtime-pending-generic';node.textContent='Generated pending feature';document.body.append(node);})()`);await acquired;
+        assert.equal(await pendingTab.evaluateMain(`getComputedStyle(document.getElementById('runtime-pending')).display`),'block');
+        setBrowsingPrefs(db,{adblock:false});await host.refreshOwnedFilters();release();await new Promise(resolve=>setTimeout(resolve,150));assert(!host.closed);assert.equal(await pendingTab.evaluateMain(`getComputedStyle(document.getElementById('runtime-pending')).display`),'block','A held native feature job cannot apply after policy retirement');
+        host.cdp.send=before;setBrowsingPrefs(db,{adblock:true});await host.refreshOwnedFilters();await waitRuntime(pendingTab,`getComputedStyle(document.getElementById('runtime-pending')).display==='none'`);assert.equal(await pendingTab.evaluateMain('window.generatedHostCount'),1);
+        pendingRuntimeCases.push({privateMode,heldOriginalNativeTakeAcknowledgement:true,retirementFinishesBeforeHeldJobDelivery:true,lateJobCannotApplyStyles:true,reenableRecalculatesWithoutScriptReplay:true});
+      }finally{release();host.cdp.send=before;if(ctx){pendingOwner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(pendingTab);}
+    }
+    proof.pendingNativePageRuntimeCases=pendingRuntimeCases;
+    const startingRuntimeCases:Record<string,unknown>[]=[];
+    for(const privateMode of [false,true]){
+      const startingOwner=ownerFor(BROWSING_KEY),ctx=privateMode?await host.privateContext(startingOwner):undefined,startingTab=await host.newTab(startingOwner,ctx);
+      let installed!:()=>void,closed!:()=>void,release!:()=>void,held=false;const nativeInstalled=new Promise<void>(resolve=>{installed=resolve;}),nativeClosed=new Promise<void>(resolve=>{closed=resolve;}),gate=new Promise<void>(resolve=>{release=resolve;}),before=host.cdp.send.bind(host.cdp);
+      host.cdp.send=(async(method:string,params:Record<string,unknown>={},session?:string,timeout?:number)=>{
+        const result=await before(method,params,session,timeout),expression=String(params.expression);
+        if(!held&&method==='Runtime.evaluate'&&expression.includes('const expected=options.document')&&expression.includes('hydor.filter-page-runtime.v1')){held=true;installed();await gate;}
+        if(held&&method==='Runtime.evaluate'&&expression.includes('close-runtime')&&result.result?.value?.ok===true)closed();return result;
+      })as typeof host.cdp.send;
+      try{
+        const opening=startingTab.s.send('Page.navigate',{url:origin+'/runtime-page'});void opening.catch(()=>{});await nativeInstalled;
+        setBrowsingPrefs(db,{adblock:false});const retiring=host.refreshOwnedFilters();void retiring.catch(()=>{});await nativeClosed;release();await retiring;await opening;
+        assert(!host.closed,'Retiring an acknowledged runtime startup keeps the browser alive');host.cdp.send=before;
+        await startingTab.evaluateMain(`(()=>{const node=document.createElement('div');node.id='starting-after-stop';node.className='runtime-procedural';node.textContent='Generated Sponsored after startup stop';document.body.append(node);})()`);await new Promise(resolve=>setTimeout(resolve,150));assert.equal(await startingTab.evaluateMain(`getComputedStyle(document.getElementById('starting-after-stop')).display`),'block');
+        setBrowsingPrefs(db,{adblock:true});await host.refreshOwnedFilters();await waitRuntime(startingTab,`getComputedStyle(document.getElementById('starting-after-stop')).display==='none'`);assert.equal(await startingTab.evaluateMain('window.generatedHostCount'),1);
+        startingRuntimeCases.push({privateMode,heldOriginalNativeInstallAcknowledgement:true,nativeRelayClosedBeforeAcknowledgementDelivery:true,startupRetirementKeepsBrowserAlive:true,retiredRuntimeCannotApplyLaterEffects:true,reenableWithoutScriptReplay:true});
+      }finally{release();host.cdp.send=before;if(ctx){startingOwner.privateCtx=undefined;await host.disposeContext(ctx);}else await host.closeTab(startingTab);}
+    }
+    proof.startingNativePageRuntimeCases=startingRuntimeCases;
+
     const normalOwner=ownerFor('generated-browsing-task'),normal=await host.newTab(normalOwner,undefined);await loaded(normal,'/normal');
     const normalDocs=await host.filterDocuments(normal),normalScope=await scopeFor(normal),normalBinding=await normalDocs.bind(normalScope);
     const normalStyle=await normalDocs.insertStyle(normalBinding,'#fixture{display:none!important}');await normalDocs.completeStyle(normalStyle);assert.equal(await normal.evaluate('getComputedStyle(document.getElementById("fixture")).display'),'none');

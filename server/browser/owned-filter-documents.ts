@@ -1,3 +1,6 @@
+import {startFrameRuntime, type FrameFeatures} from '../../desktop/adblock-frame-runtime.cjs';
+import type {CosmeticResult} from '../../desktop/adblock-cosmetics.cjs';
+import {ownedFilterSelectors} from './owned-filter-page-source.ts';
 import {isFilterPartition, type FilterPartition} from './owned-filter-partition.ts';
 // Internal document capabilities. Application routes never accept a frame, tab, document or context ID.
 import {randomUUID} from 'node:crypto';
@@ -21,12 +24,20 @@ export interface FilterDocumentScope {
 interface DocumentRecord {
   scope: FilterDocumentScope;
   tabId: number;
+  frameId: number;
   documentId: string;
   nonce: string;
   active: boolean;
   offRetire?: () => void;
   scriptsStarted?: boolean;
+  runtime?: PageRuntime;
 }
+export interface FilterPageProgram {
+  extended: CosmeticResult['extended'];
+  observe: boolean;
+  features(values: FrameFeatures): CosmeticResult | null;
+}
+interface PageRuntime {token: string; row: DocumentRecord; binding: FilterDocumentBinding; program: FilterPageProgram; starting: Promise<void>; retired: boolean; styles: Set<string>}
 interface StyleRecord {
   document: DocumentRecord;
   objectId?: string;
@@ -59,6 +70,10 @@ export class OwnedFilterDocuments {
   private halted = false;
   private closing?: Promise<void>;
   private offClose: () => void;
+  private pageRuntimes = new Map<string, PageRuntime>();
+  private runtimeWork = new Set<Promise<void>>();
+  private runtimeTimer?: ReturnType<typeof setInterval>;
+  private runtimePoll?: Promise<void>;
   private readonly origin: string;
   constructor(private id: string, private incognito: boolean, private helper: ResourceTarget, private uncertain: (error: Error) => void, private readonly partition: FilterPartition) {
     if (!/^[a-p]{32}$/.test(id) || typeof incognito !== 'boolean' || !isFilterPartition(partition)) throw new Error('Invalid filter helper identity');
@@ -74,7 +89,7 @@ export class OwnedFilterDocuments {
     if (this.closed || this.halted || scope.partition !== this.partition || scope.context.origin !== this.origin || scope.context.isDefault !== false || typeof scope.context.uniqueId !== 'string' || !scope.context.uniqueId || scope.context.uniqueId.length > 256 || typeof scope.context.frameId !== 'string' || !scope.context.frameId || !scope.current()) throw new RetiredFilterDocument();
   }
   private check(row: DocumentRecord) {if (!this.current(row)) throw new RetiredFilterDocument();}
-  private retire(row: DocumentRecord) {row.active = false;this.live.delete(row);const off = row.offRetire;delete row.offRetire;off?.();}
+  private retire(row: DocumentRecord) {this.stopPageRuntime(row);row.active = false;this.live.delete(row);const off = row.offRetire;delete row.offRetire;off?.();}
   private halt(error: Error) {
     if (this.halted) return;
     this.halted = true;for (const row of [...this.live]) this.retire(row);
@@ -118,7 +133,7 @@ export class OwnedFilterDocuments {
         const d = reply.document;
         if (reply.version !== 1 || !d || !Number.isSafeInteger(d.tabId) || d.tabId < 0 || !Number.isSafeInteger(d.frameId) || d.frameId < 0 || typeof d.documentId !== 'string' || !DOCUMENT.test(d.documentId) || d.incognito !== this.incognito) throw new Error('Invalid browser filter document identity');
         if (this.live.size >= 2048) throw new Error('Too many filter document bindings');
-        const binding = opaque<FilterDocumentBinding>(), row: DocumentRecord = {scope, tabId: d.tabId, documentId: d.documentId, nonce: identity.nonce, active: true};
+        const binding = opaque<FilterDocumentBinding>(), row: DocumentRecord = {scope, tabId: d.tabId, frameId: d.frameId, documentId: d.documentId, nonce: identity.nonce, active: true};
         this.documents.set(binding, row);this.live.add(row);
         try {const off = scope.onRetire?.(() => this.forget(binding));if (!row.active) {off?.();throw new RetiredFilterDocument();}row.offRetire = off;this.check(row);return binding;}
         catch (error) {this.forget(binding);throw error;}
@@ -182,6 +197,88 @@ export class OwnedFilterDocuments {
       finally {this.scriptBatches--;this.scriptBytes -= bytes;this.runningScripts.delete(done);finished();}
     }
   }
+
+  private runtimeMessage(message: object): Promise<any> {
+    return this.helper.send('Runtime.evaluate',{expression:this.expression(`chrome.runtime.sendMessage(${JSON.stringify(message)})`),awaitPromise:true,returnByValue:true},5000).then(value=>this.value(value));
+  }
+  private trackRuntime(work: Promise<void>) {
+    this.runtimeWork.add(work);void work.catch(error=>{if(!this.terminated&&!(error instanceof RetiredFilterDocument))this.halt(error as Error);}).finally(()=>this.runtimeWork.delete(work));return work;
+  }
+  private runtimeExecution(row: DocumentRecord, func: string, args: unknown[], absent = false): Promise<void> {
+    const injection={target:{tabId:row.tabId,documentIds:[row.documentId]},world:'ISOLATED'};
+    return this.helper.send('Runtime.evaluate',{
+      expression:this.expression(`(async()=>{try{return {gone:false,results:await chrome.scripting.executeScript({...${JSON.stringify(injection)},func:${func},args:${JSON.stringify(args)}})};}catch(error){if(${absent}&&(error?.message===${JSON.stringify('No document with id '+row.documentId+' in tab with id '+row.tabId)}||error?.message===${JSON.stringify('No tab with id: '+row.tabId)}))return {gone:true};throw error;}})()`),
+      awaitPromise:true,returnByValue:true,
+    },5000).then(reply=>{
+      const value=this.value(reply);if(absent&&value?.gone===true)return;
+      if(value?.gone!==false||!Array.isArray(value.results)||value.results.length!==1||value.results[0].documentId!==row.documentId||value.results[0].result!==true)throw Error('The page filter runtime effect was not confirmed');
+    });
+  }
+  /** Only trusted engine output and the already-attested native binding enter this private runtime. */
+  async startPageRuntime(binding: FilterDocumentBinding, program: FilterPageProgram): Promise<void> {
+    const row=this.documents.get(binding);if(!row)throw Error('Unknown filter document binding');this.check(row);
+    if(row.runtime)throw Error('The page filter runtime was already started');
+    const runtime:PageRuntime={token:randomUUID(),row,binding,program,starting:Promise.resolve(),retired:false,styles:new Set()};row.runtime=runtime;this.pageRuntimes.set(runtime.token,runtime);
+    runtime.starting=Promise.resolve().then(async()=>{
+      this.check(row);
+      const document={tabId:row.tabId,frameId:row.frameId,documentId:row.documentId,incognito:this.incognito};this.check(row);
+      const opened=await this.runtimeMessage({op:'open-runtime',runtime:runtime.token,document});if(opened?.ok!==true)throw Error('The page filter relay could not open');this.check(row);
+      const code=`function(options){
+        const expected=options.document,identity=Object.getOwnPropertyDescriptor(globalThis,'__hydorFilterFrame');
+        if(chrome.runtime.id!==options.extension||chrome.extension.inIncognitoContext!==expected.incognito||identity?.value?.nonce!==options.nonce)throw Error('Unexpected page filter document');
+        const key=Symbol.for('hydor.filter-page-runtime.v1'),descriptor=Object.getOwnPropertyDescriptor(globalThis,key);let manager=descriptor?.value;
+        if(manager){if(descriptor.writable!==false||descriptor.configurable!==false||descriptor.enumerable!==false||manager.version!==1||!Object.isFrozen(manager)||manager.nonce!==options.nonce||manager.documentId!==expected.documentId||manager.tabId!==expected.tabId)throw Error('Unexpected page filter state');}
+        else{let current;manager=Object.freeze({version:1,nonce:options.nonce,documentId:expected.documentId,tabId:expected.tabId,
+          active(token){return current?.token===token;},
+          start(token,create){if(current?.token===token)return true;current?.runtime.stop();current={token,runtime:create()};return true;},
+          stop(token){if(current?.token===token){current.runtime.stop();current=undefined;}return true;}});Object.defineProperty(globalThis,key,{value:manager});}
+        const module={exports:{}},exports=module.exports;${ownedFilterSelectors()};const selectors=module.exports;
+        return manager.start(options.token,()=>(${startFrameRuntime.toString()})({first:options.first,selectors,insertCSS(){},features:async values=>{while(manager.active(options.token)){const answer=await chrome.runtime.sendMessage({op:'runtime-features',runtime:options.token,values});if(answer?.ok===true)return answer.value;if(answer?.retry!==true)return null;await new Promise(resolve=>setTimeout(resolve,25));}return null;}}));
+      }`;
+      await this.runtimeExecution(row,code,[{document,extension:this.id,nonce:row.nonce,token:runtime.token,first:{extended:program.extended,observe:program.observe}}]);this.check(row);
+      if(!this.runtimeTimer)this.runtimeTimer=setInterval(()=>this.pollPageRuntimes(),50).unref();
+    });
+    this.trackRuntime(runtime.starting);
+    try{await runtime.starting;}catch(error){if(error instanceof RetiredFilterDocument)return;throw error;}
+  }
+  private stopPageRuntime(row: DocumentRecord) {
+    const runtime=row.runtime;if(!runtime)return;delete row.runtime;runtime.retired=true;this.pageRuntimes.delete(runtime.token);
+    if(!this.pageRuntimes.size&&this.runtimeTimer){clearInterval(this.runtimeTimer);this.runtimeTimer=undefined;}
+    if(this.terminated)return;
+    const stop=async()=>{
+      if(this.terminated)return;
+      const answer=await this.runtimeMessage({op:'close-runtime',runtime:runtime.token});if(typeof answer?.ok!=='boolean')throw Error('The page filter relay did not close');
+      await this.runtimeExecution(row,`function(token,nonce){const identity=Object.getOwnPropertyDescriptor(globalThis,'__hydorFilterFrame');if(identity?.value?.nonce!==nonce)throw Error('Unexpected retired filter document');const manager=Object.getOwnPropertyDescriptor(globalThis,Symbol.for('hydor.filter-page-runtime.v1'))?.value;return manager?manager.stop(token):true;}`,[runtime.token,row.nonce],true);
+    };
+    // Repeat after startup acknowledgement so a late install cannot survive an earlier stop.
+    const stopping=(async()=>{await stop();await runtime.starting.catch(()=>{});await stop();})();this.trackRuntime(stopping);
+  }
+  private pollPageRuntimes() {
+    if(this.runtimePoll||this.closed||this.halted||!this.pageRuntimes.size)return;
+    const polling=(async()=>{
+      const answer=await this.runtimeMessage({op:'take-runtime-features'});
+      if(answer?.ok!==true||!Array.isArray(answer.jobs)||answer.jobs.length>64)throw Error('The page filter relay returned invalid jobs');
+      for(const job of answer.jobs){
+        const runtime=this.pageRuntimes.get(job.runtime);if(!runtime)continue;
+        const row=runtime.row;let value:{extended:CosmeticResult['extended']}|null=null;
+        try{
+          if(!runtime.retired&&this.current(row)){
+            const values=job.values;if(!values||!['classes','ids','hrefs'].every(key=>Array.isArray(values[key])&&values[key].length<=5000&&values[key].every((item:unknown)=>typeof item==='string'&&item.length<400)))throw Error('The page filter features are invalid');
+            const result=runtime.program.features(values);this.check(row);
+            if(result?.active){
+              if(result.styles&&!runtime.styles.has(result.styles)){const ticket=await this.insertStyle(runtime.binding,result.styles);await this.completeStyle(ticket);runtime.styles.add(result.styles);}
+              this.check(row);value={extended:result.extended};
+            }
+          }
+        }catch(error){if(!(error instanceof RetiredFilterDocument))throw error;}
+        if(this.terminated)return;
+        const replied=await this.runtimeMessage({op:'reply-runtime-features',runtime:runtime.token,seq:job.seq,value});
+        if(replied?.ok!==true&&!runtime.retired&&this.current(row))throw Error('The page filter relay did not finish');
+      }
+    })();
+    this.runtimePoll=polling;void polling.catch(error=>{if(!this.terminated&&!this.closed)this.halt(error as Error);}).finally(()=>{if(this.runtimePoll===polling)this.runtimePoll=undefined;});
+  }
+
   private retireStyles(row: DocumentRecord) {
     for (const style of this.installed) if (style.document === row) {
       style.retiring = true;void this.cancel(style).catch(error => this.halt(error as Error));
@@ -219,7 +316,7 @@ export class OwnedFilterDocuments {
     }));
   }
   /** After resuming paused documents, confirm their retired styles are removed. */
-  flushRetired(): Promise<void> {return this.sweep(true);}
+  async flushRetired(): Promise<void> {await Promise.all([...this.runtimeWork]);await this.sweep(true);}
   async insertStyle(binding: FilterDocumentBinding, css: string): Promise<PendingFilterStyle> {
     const row = this.documents.get(binding);
     if (!row) throw new Error('Unknown filter document binding');this.check(row);
@@ -300,7 +397,7 @@ export class OwnedFilterDocuments {
   }
   /** Only after the owning browser is being terminated: no native document can be reused by this host. */
   shutdown() {
-    this.closed = true;this.halted = true;this.terminated = true;this.offClose?.();
+    this.closed = true;this.halted = true;this.terminated = true;if(this.runtimeTimer)clearInterval(this.runtimeTimer);this.runtimeTimer=undefined;this.offClose?.();
     for (const row of [...this.live]) this.retire(row);
     for (const style of this.installed) {style.active = false;style.retiring = true;delete style.objectId;}
     this.installed.clear();this.pending.clear();this.bytes = 0;
@@ -308,11 +405,11 @@ export class OwnedFilterDocuments {
   }
   close(): Promise<void> {
     if (this.closing) return this.closing;
-    this.closed = true;this.offClose?.();
+    this.closed = true;this.offClose?.();if(this.runtimeTimer)clearInterval(this.runtimeTimer);this.runtimeTimer=undefined;
     for (const row of [...this.live]) {this.retire(row);this.retireStyles(row);}
     for (const style of this.installed) {style.retiring = true;void this.cancel(style).catch(error => this.halt(error as Error));}
     this.closing = (async () => {
-      try {await Promise.all([...this.runningScripts]);if (this.terminated) return;await Promise.all([...this.installed].map(style => style.ready));await this.sweep(true);}
+      try {await Promise.all([...this.runningScripts,...this.runtimeWork]);await this.runtimePoll;if (this.terminated) return;await Promise.all([...this.installed].map(style => style.ready));await this.sweep(true);}
       finally {if (!this.terminated) await this.helper.close();}
     })();
     return this.closing;
