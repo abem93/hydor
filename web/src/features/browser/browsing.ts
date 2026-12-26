@@ -31,7 +31,7 @@ import { canReveal, reveal } from '../../lib/reveal';
 import { agentKey, lastAgent, startSettings } from '../../lib/start';
 import { activeBase } from '../../lib/theme';
 import { toast, toastError, useApp, useToasts } from '../../lib/store';
-import { desktopBrowser, nativePages, type TabStateChange } from './PageView';
+import { desktopBrowser, nativePages, type TabStateChange, type DesktopBrowserBridge } from './PageView';
 import { useBrowser } from './store';
 import { rememberedAccount } from '../accounts/accounts';
 
@@ -724,12 +724,29 @@ export async function reopenClosed(index?: number) {
 // ---- the ad blocker: what it blocked, its statistics and its filter lists ---------------------------------------
 
 /** Whether the desktop app tells this page what the ad blocker counted (an older one does not). */
-export const adblockCounts = (): boolean => !!desktopBrowser()?.adblockStats;
+type FilteringBridge=Pick<DesktopBrowserBridge,'adblockPage'|'adblockStats'|'adblockReset'|'adblockUpdate'>;
+export const adblockBrowser=():FilteringBridge|undefined=>machineId?undefined:desktopBrowser()??(window as unknown as {hydorDesktop?:{browserFiltering?:FilteringBridge}}).hydorDesktop?.browserFiltering;
+export const adblockCounts = (): boolean => !!adblockBrowser()?.adblockStats;
+
+/** The streamed address-bar shield follows the same counters without claiming native page-view capability. */
+export function useStreamAdblock(tab:BrowserTab){
+  const streamed=streamedBrowserHere()&&!!adblockBrowser();
+  useEffect(()=>{
+    if(!streamed)return;
+    let live=true,busy=false;
+    useTabState.setState(state=>({byTab:{...state.byTab,[tab.id]:{...state.byTab[tab.id],blocked:0}}}));
+    const read=async()=>{if(busy)return;busy=true;try{
+      const page=await loadAdblockPage(tab.id),current=useBrowser.getState().views[KEY]?.tabs.find(value=>value.id===tab.id);
+      if(live&&current?.url===tab.url&&current.loadedAt===tab.loadedAt)useTabState.setState(state=>({byTab:{...state.byTab,[tab.id]:{...state.byTab[tab.id],blocked:page?page.ads+page.trackers:0}}}));
+    }finally{busy=false;}};
+    void read();const timer=window.setInterval(()=>{void read();},1000);return()=>{live=false;window.clearInterval(timer);};
+  },[streamed,tab.id,tab.url,tab.loadedAt]);
+}
 
 /** What was blocked on a tab's page, by host (null when the app cannot say). */
 export const loadAdblockPage = (tab: string): Promise<AdblockPage | null> => {
-  const f = desktopBrowser()?.adblockPage;
-  return f ? f.call(desktopBrowser(), tab).then((p) => p ?? null, () => null) : Promise.resolve(null);
+  const bridge=adblockBrowser(),f=bridge?.adblockPage;
+  return f ? f.call(bridge, tab).then((p) => p ?? null, () => null) : Promise.resolve(null);
 };
 
 /** The blocker's statistics and the state of its lists, as the desktop app last said (null: none yet, or an older app). */
@@ -737,7 +754,7 @@ export const useAdblockStats = create<{ stats: AdblockStats | null; loaded: bool
 
 /** Reads them again. */
 export async function loadAdblockStats(): Promise<AdblockStats | null> {
-  const b = desktopBrowser();
+  const b = adblockBrowser();
   const stats = b?.adblockStats ? await b.adblockStats().catch(() => null) : null;
   useAdblockStats.setState({ stats, loaded: true });
   return stats;
@@ -745,7 +762,7 @@ export async function loadAdblockStats(): Promise<AdblockStats | null> {
 
 /** Forgets the statistics (the counts start again from now). */
 export async function resetAdblockStats(): Promise<boolean> {
-  const b = desktopBrowser();
+  const b = adblockBrowser();
   if (!b?.adblockReset) return false;
   const ok = await b.adblockReset().catch(() => false);
   await loadAdblockStats();
@@ -754,7 +771,7 @@ export async function resetAdblockStats(): Promise<boolean> {
 
 /** Fetches the filter lists again (the statistics say meanwhile that it is updating), and reads the state they ended in. */
 export async function updateAdblockLists(): Promise<boolean> {
-  const b = desktopBrowser();
+  const b = adblockBrowser();
   if (!b?.adblockUpdate) return false;
   const now = useAdblockStats.getState().stats;
   if (now) useAdblockStats.setState({ stats: { ...now, lists: { ...now.lists, updating: true, error: undefined } } });

@@ -1,3 +1,4 @@
+import {registerFilterControls} from './owned-filter-private.ts';
 // Your own browsing, on the server: the Browser page's API. A browser of your own (key 'browsing', profile 'browsing',
 // which keeps your sign-ins), its tabs (kept between runs), your settings for it (home page, search engine, ad
 // blocker), its history and the address bar's suggestions (history.ts), recently closed tabs, clearing browsing data,
@@ -888,6 +889,7 @@ let recorder: HistoryRecorder | null = null;
 
 export function browsingRoutes(d: Deps) {
   const { app, db } = d;
+  registerFilterControls(db);
   const printJobs=new OwnedPrintJobs(path.join(config.dataDir,'print-jobs'),async target=>{
     requireDesktop();
     const b=browserOf(BROWSING_KEY),t=b?.tabs.find(tab=>tab.targetId===target);

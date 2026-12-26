@@ -94,10 +94,25 @@
     importTrash: token => passwordCall('import-trash',{token:String(token)}),
     passkeys: () => passwordCall('passkeys'),
   });
+  const filterHere = op => own() && (location.pathname === '/browser' || op !== 'page' && location.pathname === '/settings');
+  const filterCall = (op, fields = {}) => {
+    if (!filterHere(op)) return Promise.reject(new Error('Filtering belongs to this Mac’s Browser or Settings page'));
+    return invoke('filtering_action', {op, fields}).then(answer => {
+      if (!filterHere(op)) throw new Error('The owned filtering page changed');
+      return answer;
+    });
+  };
+  const browserFiltering = Object.freeze({
+    adblockPage: target => filterCall('page', {target:String(target || '')}).then(answer => answer.page),
+    adblockStats: () => filterCall('stats').then(answer => answer.stats),
+    adblockReset: () => filterCall('reset').then(answer => answer.ok === true),
+    adblockUpdate: () => filterCall('update').then(answer => answer.ok === true),
+  });
   Object.defineProperty(window, 'hydorDesktop', { value: Object.freeze({
     get defaultBrowser() { return own() ? defaultBrowser : undefined; },
     get onOpenLink() { return own() ? openLink : undefined; },
     get passwords() { return own() ? passwords : undefined; },
+    get browserFiltering() { return filterHere('stats') ? browserFiltering : undefined; },
     get browserMode() { return own() ? 'streamed' : undefined; },
     get printPage() { return own() && location.pathname === '/browser' ? target => invoke('print_browser', {target:String(target || '')}) : undefined; },
     vault: Object.freeze({

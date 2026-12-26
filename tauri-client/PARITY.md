@@ -1,5 +1,12 @@
 # Tauri replacement acceptance gate
 
+### Owned filtering controls source checkpoint
+
+The owned Tauri window now connects the existing shield, page counts, statistics, reset and manual list update through four fixed operations on its private backend pipe. Requests are restricted to the owned local Browser or Settings page and current backend generation; per-page reads also require a live personal tab under user control. Shared, forwarded, foreign, agent-driven and headless contexts do not gain these controls. No HTTP route or Electron native page-view capability was added.
+
+Generated real private-channel and Chromium checks verify normal/private counts, private timestamp/site-total zero, durable reset retaining the current page's counts, and metadata/manual refresh after closing the browser without reopening it. Explicit refresh works while blocking is off without activating page filtering, and a failed network refresh does not claim success merely because a cache remains usable. Rust tests/release compilation and the shared web/server build pass. These are source and generated-data checks: ordinary filtering activation, native-window visual acceptance, worker recovery/performance, a source-matched accepted package, current Linux/physical/provider/iPad checks and human recovery/backup/idle handoff remain open. The installed app, user data, saved connections and reviews were not changed. See [filtering control evidence](../docs/audits/owned-filter-controls.json).
+
+
 Status: standalone macOS candidate built with its own Node, tmux, server and production dependencies. Not install-ready: normal managed startup is gated and live data handoff is unverified.
 
 The latest scoped native review package remains `f205a9192`; see [package evidence](../docs/audits/helper-host-package.json). Newer source connects document/list/network/statistics and the shared procedural/DOM runtime. Types and 123 isolated browser/preparation checks pass, with normal/private native behavior, policy retirement and held genuine acknowledgements verified. Ordinary activation, authenticated controls, worker/performance recovery and a current accepted package remain open. See [current source evidence](../docs/audits/owned-page-filter-runtime.json).

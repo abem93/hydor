@@ -1,0 +1,114 @@
+{
+  "status": "owned-filter-controls-source-verified-not-install-ready",
+  "parentCommit": "1fda089b3f8ebb4494d693f8cbb3579ccbbb38c8",
+  "sourceHashes": {
+    "server/browser/browsing.ts": "ac2782698ac8a34df9b1b58d95edb5daa9093e37725551256457b8a273e681aa",
+    "server/browser/owned-adblock-engine-test.ts": "40da075d50bd99c66da123a5f7fa7d8abad544678b67286b828966fb475f615e",
+    "server/browser/owned-adblock-engine.ts": "ba2423b16497c2b7d2c3e19362f31239c36b93bf3b18649d13c4de45ddd69aea",
+    "server/browser/owned-filter-controls-test.ts": "b19916b419bcb6d6f60c3943b9995a7e5d8a941da5d214b7519dcbd22b433740",
+    "server/browser/owned-filter-controls.ts": "0ecbc7db59992edb09e6ad574cf642ce2727eb1419be5396d939232ac48c81d2",
+    "server/browser/owned-filter-private.ts": "74eeda6cdecdf83d9826b68ba8a47aa61862e88235bb766802e951c39dbb6e02",
+    "server/browser/owned-filter-stats-test.ts": "ac0615db181c45fc9f5b7f0709847fb15d498fadc317c34c8b1a2bfc583148d7",
+    "server/browser/owned-filter-stats.ts": "cb8f486910ca992a0052a3aff4185291734f8b6445d8f20823ef88ccedf2f4d7",
+    "server/browser/session.ts": "64cd7893aa888f1396f46f05669569208ca0dc3d1a2ae8029b5707e92cf5dc55",
+    "server/tauri-filter-bridge-test.ts": "9e2fc9a704e2a1a75974e23726c41d7339e86cadcdb0c911e0a13d08eefcd40b",
+    "server/tauri-filter-ipc-test.ts": "e1ec485d72a0e540e8dd7fca7e35dc408f148a8611963324da6a2da1065b31f7",
+    "server/tauri-filter-requests-test.ts": "3d8d3ac813dd92e5f83a414848828aa54853147a8238bb13d2c514406f77e6cf",
+    "tauri-client/native/filter-requests.cjs": "83685222df40a5b742087abbba9dc848ebb63a3635de7873302635af522f08ba",
+    "tauri-client/scripts/stage-runtime.mjs": "decc7e282d6106d2d88cec84cfddea8986c992e0a5fc9963fbec360dfdbe6aaf",
+    "tauri-client/src-tauri/build.rs": "3c0ae6954f71834c6169ffa0c35711315af3d0f7f41dda24f1a99106a2cde658",
+    "tauri-client/src-tauri/src/backend-host.cjs": "9d2e163e7fb1ca34aad7f6467b0a7f2fad521a47acd7e857e4c8357c866b7b66",
+    "tauri-client/src-tauri/src/desktop-bridge.js": "4f20c9f7e3c78adf92cb2f75233aab5be0161dcf674ff620ab0a72218aa04121",
+    "tauri-client/src-tauri/src/filter_ui.rs": "b08797c906cef6bfbaf2dad57fdd5c516bea1b1f3e2b51aeed2003ee47f9335b",
+    "tauri-client/src-tauri/src/main.rs": "34d7db1c8dddd6841701c68da8b03dd17c4cc3ede0bad65be245f3eb9d9d1ccb",
+    "tauri-client/src-tauri/src/runtime.rs": "d5b81d194c1300e43f17f9f2e9f30fb0921b090d24e04786d697cc2312d95e1c",
+    "web/src/features/browser/AdBlock.tsx": "2a03ff5acca9164646f62ade86f0d722b0bdee3397268d5c5a15d371e52f1102",
+    "web/src/features/browser/browsing.ts": "5a81c2ca16e45265f146ee5f2bc3e981616489a8c4b9c079c75ce626f25cb5c2"
+  },
+  "architecture": {
+    "transport": "Four fixed operations on the owned native private pipe; no HTTP routes or raw browser protocol capability.",
+    "authorization": "Native local window/path and active generation before and after response; live user-owned personal tab required for page reads.",
+    "bounds": {
+      "pending": 8,
+      "replyBytes": 131072,
+      "pageHostRows": 50,
+      "summaryHostRows": 20,
+      "summarySiteRows": 20,
+      "historyDays": 30
+    },
+    "privacy": "Private page since/siteTotal remain zero; reset durably clears global history while retaining current page counters.",
+    "refresh": "Manual list refresh may run while disabled without enabling filtering; successful transport is distinct from usable cached engine.",
+    "frontend": "Existing labels/components are reused; streamed counters do not advertise Electron native page views."
+  },
+  "verification": {
+    "types": true,
+    "explicitIsolatedScripts": 129,
+    "log": "/tmp/hydor-check-z_aisf47/run.log",
+    "logSha256": "83f008a192d8cd5a3f3addce8b9291732ebb1c819a679ac49127af3ef2dffd40",
+    "privateIPCProof": "/tmp/hydor-check-z_aisf47/tmp/hydor-filter-ipc-AaiNRB/proof.json",
+    "privateIPCProofSha256": "83861ba0ed776e615c2920c7b1286cf6b40a0c4ad5c3b0e70ef47ae6f2af071e",
+    "privateIPC": {
+      "genuinePrivateIPC": true,
+      "realBrowserRegistry": true,
+      "realNormalPrivateBlocking": true,
+      "privateSinceAndSiteTotalZero": true,
+      "resetDurableWithoutClearingPageCounts": true,
+      "idleMetadataAndExplicitUpdateWithoutBrowser": true,
+      "generatedDataOnly": true,
+      "realKeychainUsed": false,
+      "nativeWindowAcceptance": false
+    },
+    "nativeCompileProof": "/tmp/hydor-filter-rust-xh1961ea/proof.json",
+    "nativeCompileProofSha256": "68bdba7f94cef18a6a47352d664d02f3eca0ba1d401fc1c985c0c9938ef387b6",
+    "nativeCompile": {
+      "sourceBase": "1fda089b3f8ebb4494d693f8cbb3579ccbbb38c8",
+      "sourceHashes": {
+        "tauri-client/src-tauri/src/filter_ui.rs": "b08797c906cef6bfbaf2dad57fdd5c516bea1b1f3e2b51aeed2003ee47f9335b",
+        "tauri-client/src-tauri/src/main.rs": "34d7db1c8dddd6841701c68da8b03dd17c4cc3ede0bad65be245f3eb9d9d1ccb",
+        "tauri-client/src-tauri/src/backend-host.cjs": "9d2e163e7fb1ca34aad7f6467b0a7f2fad521a47acd7e857e4c8357c866b7b66",
+        "tauri-client/src-tauri/src/desktop-bridge.js": "4f20c9f7e3c78adf92cb2f75233aab5be0161dcf674ff620ab0a72218aa04121",
+        "tauri-client/src-tauri/build.rs": "3c0ae6954f71834c6169ffa0c35711315af3d0f7f41dda24f1a99106a2cde658"
+      },
+      "exit": 0,
+      "cargoLockUnchanged": true,
+      "isolatedHomeAndData": true,
+      "nativeUILaunched": false,
+      "KeychainCalled": false,
+      "installedAppChanged": false,
+      "log": "/tmp/hydor-filter-rust-xh1961ea/run.log"
+    },
+    "buildLog": "/tmp/hydor-check-hhxn9zec/run.log",
+    "buildLogSha256": "ce8a18f7a3fb6259abbd6ced20e484dfec42a9d5e17797a3fe560d8bceab5b39",
+    "serverAndSharedWebBuild": true
+  },
+  "retainedBeforeSignals": [
+    {
+      "log": "/tmp/hydor-check-9a_z2x_3/run.log",
+      "finding": "Private page timestamp differed from Electron zero; corrected."
+    },
+    {
+      "log": "/tmp/hydor-check-j5cn62al/run.log",
+      "finding": "Explicit refresh while disabled was refused; both refresh admission and fetch admission corrected."
+    },
+    {
+      "log": "/tmp/hydor-check-_3i5zmz1/run.log",
+      "finding": "First refresh fix did not pass the fetch-admission assertion; retained."
+    },
+    {
+      "log": "/tmp/hydor-check-tdmyntpk/run.log",
+      "finding": "Generated duplicated privacy rule correctly counted as tracker, not ad; fixture corrected without changing classification."
+    },
+    {
+      "log": "/tmp/hydor-check-8o38hgt0/run.log",
+      "finding": "Generated child lacked desktop app-path prerequisite and never registered the listener; fixture now matches real launcher environment."
+    }
+  ],
+  "limits": [
+    "Ordinary filtering activation remains gated.",
+    "Native WebKit visual controls and source-matched package acceptance remain unverified.",
+    "Worker recovery, backlog/expiry performance, root-target-loss and other browser release gates remain open.",
+    "Current Linux, physical macOS/provider/iPad and external-display acceptance remain open.",
+    "No installed app, real data, connections, Keychain or reviews were changed; human recovery/backup/fresh-idle handoff remains required."
+  ],
+  "documentation": "Existing user-facing labels, settings, API routes, capabilities and guide instructions are unchanged; internal source/parity checkpoints are updated."
+}

@@ -1,3 +1,4 @@
+import {ownedFilterControls,type OwnedFilterControls} from './owned-filter-controls.ts';
 import {Request} from '@ghostery/adblocker';
 import {OwnedAdblockEngine, type OwnedAdblockOptions} from './owned-adblock-engine.ts';
 import {OwnedFilterLifecycle} from './owned-filter-lifecycle.ts';
@@ -118,6 +119,8 @@ export class Chromium {
   private filterStats?: OwnedFilterStats;
   private filterStopped: Promise<void> = Promise.resolve();
   private filterStopping = false;
+  private filterStarting = false;
+  private filterControls?:OwnedFilterControls;
   private filterEffectTabs = new Map<Tab, OwnedFilterEffects>();
   private filterEffectPolicy?: {source: OwnedAdblockEngine; engine: object | null; signature: string};
   private filterEffectRefresh: Promise<void> = Promise.resolve();
@@ -185,14 +188,21 @@ export class Chromium {
     return documents;
   }
   /** Private startup option until all filtering adapters pass release acceptance. */
-  startOwnedFilters(options: OwnedAdblockOptions): Promise<boolean> {
-    if (!this.ownedZoom || !this.filterHelpers || !deps || this.closed || this.filterClosing || this.filterLifecycle) throw new HttpError(409, 'The owned browser filter lifecycle is unavailable');
-    this.filterLifecycle = new OwnedFilterLifecycle(options, () => browsingPrefs(deps!.db), source => this.closed || this.filterClosing ? Promise.resolve() : this.configureOwnedEffects(source));
-    this.filterNetwork = new OwnedAdblockNetwork(this.filterLifecycle.source);
-    this.filterStats = new OwnedFilterStats({file:path.join(options.dir,'stats.json'),log:options.log,now:options.now});
-    this.requests.setFilter(this.filterNetwork);
-    return this.filterLifecycle.refresh();
+  async startOwnedFilters(options: OwnedAdblockOptions): Promise<boolean> {
+    if (!this.ownedZoom || !this.filterHelpers || !deps || this.closed || this.filterClosing || this.filterStarting || this.filterLifecycle) throw new HttpError(409, 'The owned browser filter lifecycle is unavailable');
+    this.filterStarting=true;
+    try{
+      const db=deps.db;this.filterControls=ownedFilterControls(db,()=>browsingPrefs(db));
+      const pending=this.filterControls.attach(this,options);if(pending)await pending.catch(()=>false);
+      if(this.closed||this.filterClosing)throw new HttpError(409,'The owned browser closed before filter startup');
+      this.filterLifecycle = new OwnedFilterLifecycle(options, () => browsingPrefs(db), source => this.closed || this.filterClosing ? Promise.resolve() : this.configureOwnedEffects(source));
+      this.filterNetwork = new OwnedAdblockNetwork(this.filterLifecycle.source);
+      this.filterStats = new OwnedFilterStats({file:path.join(options.dir,'stats.json'),log:options.log,now:options.now});
+      this.requests.setFilter(this.filterNetwork);return await this.filterLifecycle.refresh();
+    }finally{this.filterStarting=false;}
   }
+  async updateOwnedFilterLists(){const ready=await this.refreshOwnedFilters(true);return ready&&this.filterLifecycle?.source.confirmedUpdate()===true;}
+  resetOwnedFilterStats(){if(this.closed||!this.filterStats)return false;this.filterStats.reset();return true;}
   ownedFilterStatus() {return this.filterLifecycle?.source.status();}
   ownedFilterSummary() {return this.filterStats?.summary(this.ownedFilterStatus());}
   ownedFilterPage(tab: Tab) {if(this.closed||this.tabs.get(tab.liveId)!==tab)throw new HttpError(409,'The browser tab changed');return this.filterStats?.page(tab);}
@@ -877,6 +887,7 @@ export class Chromium {
 
   private stopOwnedFilters() {
     if (!this.filterLifecycle || this.filterStopping) return;
+    this.filterControls?.release(this);
     this.filterStopping = true;this.filterStopped = this.filterLifecycle.close();
     void this.filterStopped.catch(error => console.error('[browser] filter shutdown:', error instanceof Error ? error.message : 'failed'));
   }

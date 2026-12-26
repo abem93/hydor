@@ -12,7 +12,7 @@ import { useCountUp } from '../../lib/motion';
 import { Badge, Button, cx, Popover, Switch, Throbber, useConfirm } from '../../components/ui';
 import { Legend, StackedColumns, useInterval } from '../../components/charts';
 import { LOCALE } from '../../i18n/locale';
-import { adblockCounts, desktopBrowser, loadAdblockPage, loadAdblockStats, navigate, resetAdblockStats, savePrefs, usePrefs, useAdblockStats, useTabState } from './browsing';
+import { adblockCounts, adblockBrowser, useStreamAdblock, loadAdblockPage, loadAdblockStats, navigate, resetAdblockStats, savePrefs, usePrefs, useAdblockStats, useTabState } from './browsing';
 import { Note, Panel } from './Panel';
 import { hostOf } from './store';
 
@@ -41,11 +41,12 @@ const KIND: Record<BlockedKind, string> = { ad: 'Ad', tracker: 'Tracker' };
 
 /** The shield in the address bar: lit with this page's count while the blocker works on the site, off when ads are allowed here or the blocker is off. Nothing on a page that is not on the web. */
 export function AdBlockButton({ tab }: { tab: BrowserTab }) {
+  useStreamAdblock(tab);
   const ref = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const prefs = usePrefs((s) => s.prefs);
   const blocked = useTabState((s) => s.byTab[tab.id]?.blocked) ?? 0;
-  if (!prefs || !desktopBrowser() || !/^https?:/i.test(tab.url)) return null;
+  if (!prefs || !adblockBrowser() || !/^https?:/i.test(tab.url)) return null;
   const on = prefs.adblock;
   const allowed = on && prefs.allowAds.includes(hostOf(tab.url));
   const working = on && !allowed;

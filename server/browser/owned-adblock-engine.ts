@@ -37,6 +37,8 @@ export class OwnedAdblockEngine {
   private fetchController?: AbortController;
   private worker?: Worker;
   private downloaded = 0;
+  private explicitFetch = false;
+  private acknowledgedGeneration = -1;
   private updating = false;
   private error = '';
   private store: ReturnType<typeof createListStore>;
@@ -45,7 +47,7 @@ export class OwnedAdblockEngine {
     if (!path.isAbsolute(options.dir)) throw new Error('The filter cache needs an absolute path');
     this.now = options.now ?? Date.now;
     this.store = createListStore({dir: options.dir, now: this.now, log: options.log, fetch: (url, init = {}) => {
-      if (this.closed || !this.enabled || !this.fetchController || this.fetchController.signal.aborted) return Promise.reject(new Error('Filter update stopped'));
+      if (this.closed || !this.enabled && !this.explicitFetch || !this.fetchController || this.fetchController.signal.aborted) return Promise.reject(new Error('Filter update stopped'));
       const signal = AbortSignal.any([this.fetchController.signal, ...(init.signal ? [init.signal] : [])]);
       return (async () => {
         const address = new URL(typeof url === 'string' || url instanceof URL ? String(url) : url.url);
@@ -84,6 +86,7 @@ export class OwnedAdblockEngine {
     const s = this.snapshot;
     return !this.closed && this.enabled && s && s.ids.join(',') === this.lists.map(l => l.id).join(',') ? s.engine : null;
   }
+  confirmedUpdate(){return !this.closed&&this.acknowledgedGeneration===this.generation;}
   cosmetics(input: CosmeticInput): CosmeticResult | null {
     const engine = this.engine;
     return engine ? cosmeticsFor(engine, input) : null;
@@ -100,7 +103,7 @@ export class OwnedAdblockEngine {
   }
   /** Resolves whether the requested snapshot is available; status reports update failures separately. */
   refresh(force = false): Promise<boolean> {
-    if (this.closed || !this.enabled) return Promise.resolve(false);
+    if (this.closed || !this.enabled && !force) return Promise.resolve(false);
     const generation = this.generation;
     if (this.inflight?.generation === generation && (!force || this.inflight.force)) return this.inflight.promise;
     const promise = this.serial.then(() => this.update(generation, force)).finally(() => {if (this.inflight?.promise === promise) this.inflight = undefined;});
@@ -115,7 +118,7 @@ export class OwnedAdblockEngine {
     if (worker) await worker.terminate();
     await this.serial;
   }
-  private valid(generation: number) {return !this.closed && this.enabled && generation === this.generation;}
+  private valid(generation: number, explicit = false) {return !this.closed && (this.enabled || explicit) && generation === this.generation;}
   private key(lists: AdblockList[]) {
     return [VERSION, this.store.resources.info()?.hash ?? '', ...lists.map(l => `${l.id}:${this.store.info(l.id)?.hash ?? ''}`)].join('|');
   }
@@ -159,24 +162,25 @@ export class OwnedAdblockEngine {
     });
   }
   private async update(generation: number, force: boolean): Promise<boolean> {
-    if (!this.valid(generation)) return false;
-    this.fetchController = new AbortController(); this.downloaded = 0; this.updating = true; this.error = '';
+    if (!this.valid(generation, force)) return false;
+    this.acknowledgedGeneration=-1;this.fetchController = new AbortController(); this.explicitFetch=force; this.downloaded = 0; this.updating = true; this.error = '';
     const lists = this.lists.map(l => ({...l, urls: [...l.urls]})), ids = lists.map(l => l.id);
     try {
       if (!force && lists.every(l => !this.store.due(l.id)) && !this.store.resources.due() && (this.snapshot?.key === this.key(lists) || this.readCache(this.key(lists), ids))) return true;
       const fetched = await this.store.sync(lists, {force});
+      if(this.valid(generation,force)&&fetched.fetched.length+fetched.unchanged.length>0)this.acknowledgedGeneration=generation;
       if (fetched.failed.length) this.error = 'Some filter lists could not be updated';
-      if (!this.valid(generation)) return false;
+      if (!this.valid(generation, force)) return false;
       if (this.store.resources.due() || force) {
         if (await this.store.resources.refresh() === 'failed') this.error = 'Some filter resources could not be updated';
       }
-      if (!this.valid(generation)) return false;
+      if (!this.valid(generation, force)) return false;
       const have = lists.filter(l => this.store.info(l.id));
       if (have.length !== lists.length) throw new Error('The selected filter lists are unavailable');
       const key = this.key(lists);
       if (this.snapshot?.key === key || this.readCache(key, ids)) return true;
       const built = await this.build({lists: have.map(l => ({id: l.id, file: this.store.textFile(l.id), trusted: l.id.startsWith('ublock-'), privacy: ['easyprivacy', 'ublock-privacy'].includes(l.id)})), resources: this.store.resources.info() ? this.store.resources.file : null, env: ENV, config: CONFIG});
-      if (!this.valid(generation)) return false;
+      if (!this.valid(generation, force)) return false;
       const stamps = have.map(l => this.store.info(l.id)!.fetchedAt), updatedAt = stamps.length ? Math.max(...stamps) : null;
       const engine = FiltersEngine.deserialize(built.bytes);
       this.write('engine.bin', built.bytes);
@@ -185,9 +189,9 @@ export class OwnedAdblockEngine {
       if (fetched.failed.length) this.error = 'Some filter lists could not be updated';
       return true;
     } catch (error) {
-      if (!this.valid(generation)) return false;
+      if (!this.valid(generation, force)) return false;
       this.error = 'The filter lists could not be updated'; this.options.log?.(this.error, error);
       return this.engine !== null;
-    } finally {if (generation === this.generation) this.updating = false;}
+    } finally {this.explicitFetch=false;if (generation === this.generation) this.updating = false;}
   }
 }

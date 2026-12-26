@@ -20,6 +20,8 @@ mod password_ui;
 mod password_import;
 #[cfg(not(feature = "vault-fixture"))]
 mod print_ui;
+#[cfg(not(feature = "vault-fixture"))]
+mod filter_ui;
 #[cfg_attr(feature = "vault-fixture", allow(dead_code))]
 mod ownership;
 #[cfg(feature = "vault-fixture")]
@@ -187,7 +189,7 @@ fn main() {
     }
     tauri::Builder::default()
         .on_permission_request(media_permission::request)
-        .invoke_handler(tauri::generate_handler![desktop_bridge::choose_folder, desktop_bridge::full_disk_access, native_links::browser_defaults, native_links::take_open_links, desktop_bridge::reveal_file, desktop_bridge::refresh_sign_in, vault_ui::vault_action, password_ui::password_action, print_ui::print_browser, desktop_bridge::open_external, desktop_bridge::stop_computer, notifications::listen_notices, notifications::notices_state, notifications::test_notice, notifications::notice_settings, quick::quick_settings, quick::quick_window])
+        .invoke_handler(tauri::generate_handler![desktop_bridge::choose_folder, desktop_bridge::full_disk_access, native_links::browser_defaults, native_links::take_open_links, desktop_bridge::reveal_file, desktop_bridge::refresh_sign_in, vault_ui::vault_action, password_ui::password_action, print_ui::print_browser, filter_ui::filtering_action, desktop_bridge::open_external, desktop_bridge::stop_computer, notifications::listen_notices, notifications::notices_state, notifications::test_notice, notifications::notice_settings, quick::quick_settings, quick::quick_window])
         .setup(|app| {
             app.manage(vault_ui::VaultUi::default());
             app.manage(password_ui::PasswordUi::default());
@@ -249,6 +251,7 @@ fn main() {
                 let scratch_data = if scratch { Some(std::path::PathBuf::from(config_value["dataDir"].as_str().ok_or("Missing scratch data directory")?)) } else { None };
                 let available = Arc::new(std::sync::atomic::AtomicBool::new(false));
                 print_ui::install(app, input.clone(), format!("http://127.0.0.1:{}",config_value["port"].as_u64().ok_or("Missing native port")?), std::path::Path::new(config_value["dataDir"].as_str().ok_or("Missing managed data directory")?), scratch)?;
+                filter_ui::install(app,input.clone(),format!("http://127.0.0.1:{}",config_value["port"].as_u64().ok_or("Missing native port")?))?;
                 let host = ManagedHost { child, input: input.clone(), scratch_data, stopped: false, available: available.clone(), _ownership: ownership };
                 let mut reader = BufReader::new(stdout);
                 let mut power = power::Power::new();
@@ -258,6 +261,7 @@ fn main() {
                     let mut message: serde_json::Value = serde_json::from_str(&line)?;
                     if password_ui::event(app.handle(), &mut message) { continue; }
                     if print_ui::event(app.handle(), &message) { continue; }
+                    if filter_ui::event(app.handle(), &message) { continue; }
                     vault_ui::event(app.handle(), &message);
                     if notifications::frame(app.handle(), &message) { continue; }
                     if message["type"] == "vault-request" { write_reply(&input, &vault::answer(&message, scratch))?; }
@@ -278,6 +282,7 @@ fn main() {
                         if let Ok(mut message) = serde_json::from_str::<serde_json::Value>(&line) {
                             if password_ui::event(&native, &mut message) { continue; }
                             if print_ui::event(&native, &message) { continue; }
+                            if filter_ui::event(&native, &message) { continue; }
                             vault_ui::event(&native, &message);
                             if notifications::frame(&native, &message) { continue; }
                             if message["type"] == "vault-request" { let _ = write_reply(&input, &vault::answer(&message, scratch)); }
@@ -303,6 +308,7 @@ fn main() {
                     vault_ui::disconnected(&native);
                     password_ui::disconnected(&native);
                     print_ui::disconnected(&native);
+                    filter_ui::disconnected(&native);
                     // Do not leave the owned server running blind if the private event channel is lost.
                     let _ = write_reply(&input, &serde_json::json!({"type":"shutdown"}));
                     desktop_bridge::signed_in(&native, false);
@@ -502,6 +508,7 @@ fn main() {
             if let tauri::RunEvent::Exit = event {
                 password_ui::shutdown(app);
                 print_ui::disconnected(app);
+                filter_ui::disconnected(app);
                 if let Some(host) = app.try_state::<Mutex<ManagedHost>>() {
                     if let Ok(mut host) = host.lock() { host.shutdown(); }
                 }

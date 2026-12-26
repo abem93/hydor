@@ -63,10 +63,13 @@ try {
   assert(restart.engine?.match(request('ads.generated.invalid')).match);
   const beforeFailure = restart.engine;
   assert.equal(await restart.refresh(true), true, 'A failed refresh retains a matching selected-list snapshot');
+  assert.equal(restart.confirmedUpdate(),false,'A usable cached engine does not claim a failed network update succeeded');
   assert.equal(restart.engine, beforeFailure); assert(calls.length > count, 'A later forced refresh is not swallowed by an already resolved promise');
   const beforeOff = calls.length;
   restart.configure({...prefs, adblock: false}); assert.equal(restart.engine, null);assert.equal(restart.cosmetics(frame), null, 'Disabled engines cannot supply page effects');
-  assert.equal(await restart.refresh(true), false); assert.equal(calls.length, beforeOff, 'Disabled blocking never downloads');
+  assert.equal(await restart.refresh(), false); assert.equal(calls.length,beforeOff,'Disabled blocking never downloads automatically');
+  offline=false;assert.equal(await restart.refresh(true),true,'An explicit user refresh works while blocking remains off, as in the original desktop');assert(calls.length>beforeOff);assert.equal(restart.engine,null);assert.equal(restart.cosmetics(frame),null);assert.equal(restart.confirmedUpdate(),true);
+
   restart.configure({...prefs, cookieBanners: false}); assert.equal(restart.engine, null, 'A prior cookie-list snapshot cannot satisfy changed consent');
   assert.equal(await restart.refresh(), true); assert(!restart.status().ids.includes('easylist-cookies'));
   await restart.close();

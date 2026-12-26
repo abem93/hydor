@@ -45,6 +45,7 @@ fn main() {
             "vault_action",
             "password_action",
             "print_browser",
+            "filtering_action",
             "open_external",
             "stop_computer",
             "listen_notices",

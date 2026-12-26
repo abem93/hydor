@@ -17,9 +17,9 @@ export class OwnedFilterStats {
   const old=page.hosts.get(block.host);page.hosts.set(block.host,{count:(old?.count??0)+1,kind:block.kind});
   if(page.hosts.size>1000){const keep=[...page.hosts].sort((a,b)=>b[1].count-a[1].count).slice(0,500);page.hosts=new Map(keep);}
  }
- page(tab: Tab): AdblockPage {const page=this.state(tab),site=hostOf(tab.url),summary=this.store.summary();return {ads:page.ads,trackers:page.trackers,hosts:[...page.hosts].sort((a,b)=>b[1].count-a[1].count||a[0].localeCompare(b[0])).slice(0,50).map(([host,value])=>({host,...value})),site,siteTotal:tab.incognito?0:this.store.siteTotal(site),since:summary.since};}
+ page(tab: Tab): AdblockPage {const page=this.state(tab),site=hostOf(tab.url),summary=this.store.summary();return {ads:page.ads,trackers:page.trackers,hosts:[...page.hosts].sort((a,b)=>b[1].count-a[1].count||a[0].localeCompare(b[0])).slice(0,50).map(([host,value])=>({host,...value})),site,siteTotal:tab.incognito?0:this.store.siteTotal(site),since:tab.incognito?0:summary.since};}
  summary(lists?: AdblockStats['lists']) {return this.store.summary(lists);}
  forget(tab: Tab) {this.pages.delete(tab);}
- reset() {if(!this.closed){this.store.reset();this.pages=new WeakMap();}}
+ reset() {if(!this.closed){this.store.reset();this.store.flush();}}
  close() {if(this.closed)return;this.closed=true;this.pages=new WeakMap();this.store.flush();}
 }

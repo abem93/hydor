@@ -159,6 +159,9 @@ const printRequests=c.nativeDesktop===true&&c.headless!==true ? require(path.joi
   send:(proc,message,callback)=>proc.send(message,callback),
   reply:message=>process.stdout.write(JSON.stringify(message)+'\n'),
 }) : null;
+const filterRequests=c.nativeDesktop===true&&c.headless!==true ? require(path.join(c.serverRoot,'desktop/tauri-filter-requests.cjs')).createFilterRequests({
+  current:()=>({generation,available:available&&!stopping,child}),send:(proc,message,callback)=>proc.send(message,callback),reply:message=>process.stdout.write(JSON.stringify(message)+'\n'),
+}) : null;
 let noticesRestored=false;
 
 function answerComputer(id,ok) {
@@ -199,7 +202,7 @@ function forgetPermissionRequests(){for(const pending of permissionRequests.valu
 function stopReply(id,ok,stopped=0) { process.stdout.write(JSON.stringify({type:'computer-stop-reply',id,ok,stopped})+'\n'); }
 function forgetStops() { for(const [id,pending] of computerStops){clearTimeout(pending.timer);stopReply(id,false);}computerStops.clear(); }
 function finish() {
-  vaultUi?.reset();passwordRequests?.reset();printRequests?.reset();
+  vaultUi?.reset();passwordRequests?.reset();printRequests?.reset();filterRequests?.reset();
   notices?.close();
   clearTimeout(timer); clearTimeout(retry); clearTimeout(startupRetry);
   if(locked&&scratch)try {
@@ -210,7 +213,7 @@ function finish() {
   process.exit(exitCode);
 }
 function stop(code=0) {
-  if(stopping)return; stopping=true;vaultUi?.reset();passwordRequests?.reset();printRequests?.reset();exitCode=code;clearTimeout(timer);clearTimeout(retry);clearTimeout(startupRetry);
+  if(stopping)return; stopping=true;vaultUi?.reset();passwordRequests?.reset();printRequests?.reset();filterRequests?.reset();exitCode=code;clearTimeout(timer);clearTimeout(retry);clearTimeout(startupRetry);
   if(!child || child.exitCode !== null || child.signalCode !== null)return finish();
   child.kill('SIGTERM'); const kill=setTimeout(()=>child?.kill('SIGKILL'),15000);kill.unref();
 }
@@ -222,6 +225,7 @@ readline.createInterface({input:process.stdin}).on('line',line=>{
     if(message.type==='vault-client-request'){vaultUi?.request(message);return;}
     if(message.type==='password-client-request'){passwordRequests?.request(message);return;}
     if(message.type==='print-client-request'){printRequests?.request(message);return;}
+    if(message.type==='filter-client-request'){filterRequests?.request(message);return;}
     if(message.type==='notification-reply'||message.type==='notification-event'){notices?.receive(message);return;}
     if(message.type==='notification-in-view'&&message.generation===generation){notices?.inView();return;}
     if(message.type==='notification-client-request'&&notices&&available&&message.generation===generation&&typeof message.id==='string'&&/^[0-9a-f-]{36}$/.test(message.id)&&['state','test','quick-failed','quick-shortcut'].includes(message.op)){
@@ -281,7 +285,7 @@ function launch() {
   timer = setTimeout(()=>stop(1),30000);
   proc.on('error',()=>stop(1));
   proc.on('exit',()=>{
-    vaultUi?.reset();passwordRequests?.reset();printRequests?.reset();
+    vaultUi?.reset();passwordRequests?.reset();printRequests?.reset();filterRequests?.reset();
     available=false;signingIn=false;forgetStops();forgetComputerRequests();forgetPermissionRequests();
     process.stdout.write(JSON.stringify({type:'backend-stopped',generation})+'\n');
     clearTimeout(timer);
@@ -298,6 +302,7 @@ function launch() {
       if(vaultUi?.answer(proc,m))return;
       if(passwordRequests?.answer(proc,m))return;
       if(printRequests?.answer(proc,m))return;
+      if(filterRequests?.answer(proc,m))return;
       if(m.type==='notice'&&notices){void notices.notify(m).catch(()=>{});return;}
       if(m.type==='awake'&&!scratch) { process.stdout.write(JSON.stringify({type:'awake',on:m.on===true,pid:proc.pid})+'\n');return; }
       if(m.type==='ask'&&c.nativeVault===true&&['vault-store','vault-seal','vault-unseal'].includes(m.what)) { process.stdout.write(JSON.stringify({...m,type:'vault-request'})+'\n');return; }
